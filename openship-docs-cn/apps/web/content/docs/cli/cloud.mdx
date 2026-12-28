@@ -1,0 +1,72 @@
+---
+title: 管理 Openship Cloud
+description: 从你的笔记本、CI 运行器或另一台服务器部署并运维 Cloud 项目。
+---
+
+使用 Cloud 令牌直接连接 Openship Cloud。远程命令需要 Node.js 22 及以上版本并能访问 API 网络；不需要 Docker，也不需要本地安装 Openship。
+
+## 连接并选择工作区
+
+```bash
+openship login --cloud
+openship --context cloud access workspaces
+openship --context cloud --organization org_123 --json project list
+openship --context cloud --organization org_123 server managed list
+```
+
+登录时用 `--organization org_123` 保存组织，或在每条命令前单独提供。API 会校验该令牌的成员身份与资源授权。要管理某个自托管安装实例，可在另一个上下文里配置其自托管 API URL 与它自己的令牌，然后使用同样的 project 与 service 命令。
+
+## 部署代码或重新部署项目
+
+```bash
+openship --context cloud --organization org_123 deploy \
+  --folder --name my-app --server srv_123 --watch
+
+openship --context cloud --organization org_123 deploy \
+  --project proj_123 --watch
+
+openship --context cloud --organization org_123 service list --project proj_123
+openship --context cloud --organization org_123 project server-logs proj_123 --follow
+```
+
+第一条命令要在源码目录里执行：CLI 会通过 SDK 的源码暂存（staging）流程上传该目录，并在选定的服务器上构建。第二条命令重新部署项目已保存的源，即使不在其检出目录中也能使用。ID 请使用资源命令返回的那些。`--watch` 会检查最终结果，并报告待处理的决策或失败。
+
+桌面或自托管的项目也可以运行在已关联的托管服务器（managed server）上。用本地上下文连接，先执行 `server managed available`，再执行 `server managed connect <cloud-server-id>`，然后部署到返回的本地服务器 ID。项目记录仍保留在那台控制器上。要管理直接存放在 Cloud 中的记录，请使用 Cloud 上下文。所有者的 Cloud 关联绝不会扩大受限令牌的权限范围。
+
+## 查看或购买容量
+
+```bash
+openship --context cloud billing plans
+openship --context cloud billing state --server srv_123
+openship --context cloud billing usage --server srv_123 --group-by day
+openship --context cloud billing subscription get --server srv_123
+```
+
+`--server` 解析的正是那台服务器的计费工作区。它不会改选其他订阅。若已知某个保留的计费工作区，请用 `--workspace`。
+
+要获得另一台托管服务器，先创建它的条目，再从 `billing plans` 的套餐中请求一次结算（checkout）：
+
+```bash
+openship --context cloud server managed create "Production"
+openship --context cloud billing subscription create <plan-id> \
+  --server <new-server-id> --idempotency-key <checkout-key>
+```
+
+在返回的 URL 完成支付。若某次购买的响应丢失、需要重试，请先用 `billing checkout list` 和 `billing checkout get <id>` 查看状态。创建结算单并不代表支付或开通已经完成。
+
+对于已有的订阅，在确认容量变更之前先核对确切的报价：
+
+```bash
+openship --context cloud billing change preview <plan-id> \
+  --server srv_123 --idempotency-key <change-key>
+openship --context cloud billing change apply <quote-id> \
+  --server srv_123 --confirm-restart --yes
+```
+
+服务器会校验这笔报价的变更、当前状态、归属权与重启同意。自定义容量使用 `billing quote` 以及返回的资源和 `quoteReference`。参见 [billing 参考](/docs/cli/reference/billing)与[托管服务器参考](/docs/cli/reference/server/managed)。
+
+## JSON 配置与常用操作
+
+复杂命令接受 JSON 文件，或用 `-` 表示标准输入。`--schema` 会在不访问 API 的情况下打印当前输入的 schema，例如 `openship project options proj_123 --schema` 或 `openship migration project --schema`。
+
+隔离环境用 `project environment`，运行时限制用 `project resources`，托管数据用 `project database` 与 `project volume`，恢复用 `backup`，问题与更新用 `monitoring`，仓库与服务器端构建访问用 `github`。可用性取决于所选的控制器与提供方；不支持的操作会直接报错，不会切换到其他目标。

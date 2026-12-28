@@ -1,0 +1,54 @@
+---
+title: 监控与自动化
+description: 查看健康状况、配置通知、管理 Webhook 并读取审计事件。
+---
+
+这些命令使用与控制面相同的 SDK 操作、校验与权限。把全局 `--json` 放在命令之前可获得结构化输出。
+
+## 健康与问题
+
+```bash
+openship monitoring issues
+openship monitoring summary
+openship monitoring health
+openship monitoring scan
+```
+
+问题（issue）结果包含计数与引擎的恢复动作。健康结果包含工作负载状态、扫描新鲜度与观察器（watcher）能力。扫描只是请求一次当前观测；它不会悄悄开启周期性工作。经授权的实例管理员可以用 `monitoring watch enable` 或 `monitoring watch disable` 来配置已有的健康任务。CLI 使用引擎返回的观察器 ID 与能力，包括 Cloud 与原生模式下的限制。
+
+`project pending <id>` 与 `project incidents <id>` 检查单个项目。实例级的 `monitoring rescan` 与 `monitoring rescan status` 需要自托管管理权限；`--health-only` 可避免运行基础设施与更新任务。
+
+## 通知
+
+```bash
+openship notification categories
+openship notification channel create channel.json
+openship notification channel test channel_123
+openship notification subscription set deploy.failed --channel channel_123
+openship notification deliveries list --limit 50
+```
+
+通道（channel）文件包含它的 `kind`、`label` 与提供方 `config`，与通知 API 的定义一致。`channel test` 命令会发送一条真实的测试通知，若投递失败则以非零状态码退出。`notification defaults` 管理组织默认值；`subscription` 管理个人的投递选择。
+
+## 传入 Webhook
+
+```bash
+openship webhook list --project proj_123
+openship webhook create webhook.json --project proj_123
+openship webhook deliveries --project proj_123 --limit 50
+```
+
+JSON 定义使用共享的 Webhook 契约来指定名称、动作与认证。返回的带凭据 URL 与密钥请妥善保密。`update` 用于修改配置，`rotate --yes` 用于轮换凭据，`invoke` 用于以调用者的权限执行一个动作。投递分页会返回 `nextCursor`；把它作为 `--cursor` 传入即可取下一页。
+
+## 审计
+
+```bash
+openship audit list
+openship audit list --query filters.json
+openship audit facets
+openship audit settings get
+```
+
+审计查询接受共享的过滤、日期与分页字段，例如 `{"resourceType":"project","resourceId":"proj_123","limit":50}`。管理员可以用 `audit settings set <file>` 更新日志记录与保留策略。
+
+每个参数与选项见[命令参考](/docs/cli/reference)。

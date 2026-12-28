@@ -1,0 +1,95 @@
+---
+title: billing change
+description: openship billing change 的命令、参数与选项。
+cliGroup: openship billing change
+---
+
+示例请参见[工作流指南](/docs/cli/cloud)。`--json` 等全局 flag 放在命令之前；参见[全局选项](/docs/cli/reference#全局选项)。
+
+## openship billing change
+
+按确切报价预览并确认一次订阅变更
+
+```text
+openship billing change [options] [command]
+```
+
+| 子命令 | 用途 |
+| --- | --- |
+| [`preview [options] <plan>`](/docs/cli/reference/billing/change#openship-billing-change-preview) | 生成一份报价，写明价格与受影响项目的重启 |
+| [`apply [options] <quote>`](/docs/cli/reference/billing/change#openship-billing-change-apply) | 确认一份已审阅的报价及其列出的服务器重启 |
+| [`get [options] <id>`](/docs/cli/reference/billing/change#openship-billing-change-get) | 读取一次排队中、已应用或失败的变更 |
+| [`cancel [options] <id>`](/docs/cli/reference/billing/change#openship-billing-change-cancel) | 在当前状态允许时取消一次变更 |
+
+## openship billing change apply
+
+确认一份已审阅的报价及其列出的服务器重启
+
+```text
+openship billing change apply [options] <quote>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `quote` | change preview 返回的确切报价 ID |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--server <id>` | 使用这台托管服务器的计费工作区 |
+| `--workspace <id>` | 计费工作区 ID，包括保留的订阅 |
+| `--confirm-restart` | 确认知悉本报价中列出的重启 |
+| `-y, --yes` | 确认这次订阅变更 |
+
+## openship billing change cancel
+
+在当前状态允许时取消一次变更
+
+```text
+openship billing change cancel [options] <id>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | 变更 ID |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--server <id>` | 使用这台托管服务器的计费工作区 |
+| `--workspace <id>` | 计费工作区 ID，包括保留的订阅 |
+| `-y, --yes` | 确认取消 |
+
+## openship billing change get
+
+读取一次排队中、已应用或失败的变更
+
+```text
+openship billing change get [options] <id>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | 变更 ID |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--server <id>` | 使用这台托管服务器的计费工作区 |
+| `--workspace <id>` | 计费工作区 ID，包括保留的订阅 |
+
+## openship billing change preview
+
+生成一份报价，写明价格与受影响项目的重启
+
+```text
+openship billing change preview [options] <plan>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `plan` | 下一个套餐的 ID |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--server <id>` | 使用这台托管服务器的计费工作区 |
+| `--workspace <id>` | 计费工作区 ID，包括保留的订阅 |
+| `--idempotency-key <key>` | 本次变更请求的稳定键值 |
+| `--custom <file>` | JSON 自定义资源与 quoteReference |

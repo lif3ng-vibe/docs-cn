@@ -1,0 +1,103 @@
+---
+title: project routing protection
+description: openship project routing protection 的命令、参数与选项。
+cliGroup: openship project routing protection
+---
+
+示例请参见[项目指南](/docs/cli/projects)。`--json` 等全局 flag 放在命令之前；参见[全局选项](/docs/cli/reference#全局选项)。
+
+## openship project routing protection
+
+用边缘密码保护自托管的 HTTPS 主机名
+
+```text
+openship project routing protection [options] [command]
+```
+
+| 子命令 | 用途 |
+| --- | --- |
+| [`list <id>`](/docs/cli/reference/project/routing/protection#openship-project-routing-protection-list) | 读取保护状态（不含凭据） |
+| [`protect [options] <id> <hostname>`](/docs/cli/reference/project/routing/protection#openship-project-routing-protection-protect) | 设置或更改密码；已有的浏览器会话将失效 |
+| [`retry [options] <id> <hostname>`](/docs/cli/reference/project/routing/protection#openship-project-routing-protection-retry) | 重试已保存的边缘更新 |
+| [`revoke [options] <id> <hostname>`](/docs/cli/reference/project/routing/protection#openship-project-routing-protection-revoke) | 让所有浏览器会话退出登录 |
+| [`unlock [options] <id> <hostname>`](/docs/cli/reference/project/routing/protection#openship-project-routing-protection-unlock) | 移除密码保护，把该主机名公开 |
+
+## openship project routing protection list
+
+读取保护状态（不含凭据）
+
+```text
+openship project routing protection list [options] <id>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | 项目 ID |
+
+## openship project routing protection protect
+
+设置或更改密码；已有的浏览器会话将失效
+
+```text
+openship project routing protection protect [options] <id> <hostname>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | 项目 ID |
+| `hostname` | 精确匹配的自定义主机名 |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--password-file <file>` | 密码文件，或用 - 表示 stdin（永远不要用命令行传密码） |
+
+## openship project routing protection retry
+
+重试已保存的边缘更新
+
+```text
+openship project routing protection retry [options] <id> <hostname>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | 项目 ID |
+| `hostname` | 精确匹配的自定义主机名 |
+
+| 选项 | 含义 |
+| --- | --- |
+| `-y, --yes` | 确认将该主机名公开（仅 unlock） |
+
+## openship project routing protection revoke
+
+让所有浏览器会话退出登录
+
+```text
+openship project routing protection revoke [options] <id> <hostname>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | 项目 ID |
+| `hostname` | 精确匹配的自定义主机名 |
+
+| 选项 | 含义 |
+| --- | --- |
+| `-y, --yes` | 确认将该主机名公开（仅 unlock） |
+
+## openship project routing protection unlock
+
+移除密码保护，把该主机名公开
+
+```text
+openship project routing protection unlock [options] <id> <hostname>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | 项目 ID |
+| `hostname` | 精确匹配的自定义主机名 |
+
+| 选项 | 含义 |
+| --- | --- |
+| `-y, --yes` | 确认将该主机名公开（仅 unlock） |

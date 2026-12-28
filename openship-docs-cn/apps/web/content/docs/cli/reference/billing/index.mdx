@@ -1,0 +1,172 @@
+---
+title: billing
+description: openship billing 的命令、参数与选项。
+cliGroup: openship billing
+---
+
+示例请参见[工作流指南](/docs/cli/cloud)。`--json` 等全局 flag 放在命令之前；参见[全局选项](/docs/cli/reference#全局选项)。
+
+## openship billing
+
+管理 Cloud 套餐、服务器订阅、用量与支付结算单
+
+```text
+openship billing [options] [command]
+```
+
+| 子命令 | 用途 |
+| --- | --- |
+| [`plans [options]`](/docs/cli/reference/billing#openship-billing-plans) | 显示当前套餐目录与价格 |
+| [`quote [options]`](/docs/cli/reference/billing#openship-billing-quote) | 按当前目录价格为自定义服务器容量报价 |
+| [`state [options]`](/docs/cli/reference/billing#openship-billing-state) | 显示生效的套餐、额度与计费状态 |
+| [`resources [options]`](/docs/cli/reference/billing#openship-billing-resources) | 显示实测的计算与流量用量 |
+| [`allowances [options]`](/docs/cli/reference/billing#openship-billing-allowances) | 显示额度使用情况及其消耗的资源 |
+| [`alerts`](/docs/cli/reference/billing#openship-billing-alerts) | 显示点数与充值告警 |
+| [`usage [options]`](/docs/cli/reference/billing#openship-billing-usage) | 读取某个日期范围的计量用量 |
+| [`portal [options]`](/docs/cli/reference/billing#openship-billing-portal) | 创建一个用于管理本订阅支付的链接 |
+| [`subscription`](/docs/cli/reference/billing/subscription#openship-billing-subscription) | 购买、查看或变更托管服务器订阅 |
+| [`change`](/docs/cli/reference/billing/change#openship-billing-change) | 按确切报价预览并确认一次订阅变更 |
+| [`checkout`](/docs/cli/reference/billing/checkout#openship-billing-checkout) | 找回已有的支付结算单，而不会再次发起购买 |
+| [`topup`](/docs/cli/reference/billing#openship-billing-topup) | 通过支付结算单添加用量点数 |
+| [`manage`](/docs/cli/reference/billing/manage#openship-billing-manage) | 为你自己的服务器提供托管管理；范围限定在当前组织 |
+
+## openship billing alerts
+
+显示点数与充值告警
+
+```text
+openship billing alerts [options]
+```
+
+## openship billing allowances
+
+显示额度使用情况及其消耗的资源
+
+```text
+openship billing allowances [options]
+```
+
+| 选项 | 含义 |
+| --- | --- |
+| `--server <id>` | 使用这台托管服务器的计费工作区 |
+| `--workspace <id>` | 计费工作区 ID，包括保留的订阅 |
+
+## openship billing plans
+
+显示当前套餐目录与价格
+
+```text
+openship billing plans [options]
+```
+
+| 选项 | 含义 |
+| --- | --- |
+| `--locale <locale>` | 目录语言 |
+
+## openship billing portal
+
+创建一个用于管理本订阅支付的链接
+
+```text
+openship billing portal [options]
+```
+
+| 选项 | 含义 |
+| --- | --- |
+| `--server <id>` | 使用这台托管服务器的计费工作区 |
+| `--workspace <id>` | 计费工作区 ID，包括保留的订阅 |
+
+## openship billing quote
+
+按当前目录价格为自定义服务器容量报价
+
+```text
+openship billing quote [options]
+```
+
+| 选项 | 含义 |
+| --- | --- |
+| `--cpu <cores>` | CPU 核数 |
+| `--memory <mb>` | 内存（MiB） |
+| `--disk <gb>` | 存储（GiB） |
+
+## openship billing resources
+
+显示实测的计算与流量用量
+
+```text
+openship billing resources [options]
+```
+
+| 选项 | 含义 |
+| --- | --- |
+| `--server <id>` | 使用这台托管服务器的计费工作区 |
+| `--workspace <id>` | 计费工作区 ID，包括保留的订阅 |
+
+## openship billing state
+
+显示生效的套餐、额度与计费状态
+
+```text
+openship billing state [options]
+```
+
+| 选项 | 含义 |
+| --- | --- |
+| `--server <id>` | 使用这台托管服务器的计费工作区 |
+| `--workspace <id>` | 计费工作区 ID，包括保留的订阅 |
+
+## openship billing topup
+
+通过支付结算单添加用量点数
+
+```text
+openship billing topup [options] [command]
+```
+
+| 子命令 | 用途 |
+| --- | --- |
+| [`packs`](/docs/cli/reference/billing#openship-billing-topup-packs) | 列出当前的充值包 |
+| [`create [options] <pack>`](/docs/cli/reference/billing#openship-billing-topup-create) | 创建一个充值结算单；在返回的 URL 完成支付 |
+
+## openship billing topup create
+
+创建一个充值结算单；在返回的 URL 完成支付
+
+```text
+openship billing topup create [options] <pack>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `pack` | `topup packs` 中的充值包 ID |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--server <id>` | 使用这台托管服务器的计费工作区 |
+| `--workspace <id>` | 计费工作区 ID，包括保留的订阅 |
+| `--idempotency-key <key>` | 本次充值请求的稳定键值 |
+
+## openship billing topup packs
+
+列出当前的充值包
+
+```text
+openship billing topup packs [options]
+```
+
+## openship billing usage
+
+读取某个日期范围的计量用量
+
+```text
+openship billing usage [options]
+```
+
+| 选项 | 含义 |
+| --- | --- |
+| `--server <id>` | 使用这台托管服务器的计费工作区 |
+| `--workspace <id>` | 计费工作区 ID，包括保留的订阅 |
+| `--from <timestamp>` | 开始时间戳 |
+| `--to <timestamp>` | 结束时间戳 |
+| `--group-by <period>` | 用量分桶粒度（可选："hour"、"day"） |

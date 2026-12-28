@@ -1,0 +1,154 @@
+---
+title: mail domain
+description: openship mail domain 的命令、参数与选项。
+cliGroup: openship mail domain
+---
+
+示例请参见[自托管指南](/docs/cli/self-host)。`--json` 等全局 flag 放在命令之前；参见[全局选项](/docs/cli/reference#全局选项)。
+
+## openship mail domain
+
+管理邮件域名、其依赖项与 DNS
+
+```text
+openship mail domain [options] [command]
+```
+
+| 子命令 | 用途 |
+| --- | --- |
+| [`list <server>`](/docs/cli/reference/mail/domain#openship-mail-domain-list) | 列出已配置的邮件域名 |
+| [`create [options] <id> [file]`](/docs/cli/reference/mail/domain#openship-mail-domain-create) | 创建一个域名；检查返回的任何 DNS 警告 |
+| [`update [options] <parent> <id> [file]`](/docs/cli/reference/mail/domain#openship-mail-domain-update) | 更新域名容量与启用状态 |
+| [`get <server> <domain>`](/docs/cli/reference/mail/domain#openship-mail-domain-get) | 读取一个邮件域名 |
+| [`dependents <server> <domain>`](/docs/cli/reference/mail/domain#openship-mail-domain-dependents) | 删除前统计受影响的邮箱与别名数量 |
+| [`dns <server> <domain>`](/docs/cli/reference/mail/domain#openship-mail-domain-dns) | 读取所需记录及其确认状态 |
+| [`dns-plan [options] <server> <domain>`](/docs/cli/reference/mail/domain#openship-mail-domain-dns-plan) | 预览邮件 DNS 变更并返回一个计划 ID |
+| [`dns-apply [options] <server> <domain>`](/docs/cli/reference/mail/domain#openship-mail-domain-dns-apply) | 应用已审核的邮件 DNS 变更 |
+| [`dns-ack [options] <server> <domain>`](/docs/cli/reference/mail/domain#openship-mail-domain-dns-ack) | 确认你已发布所需的记录 |
+| [`pending-dns <server>`](/docs/cli/reference/mail/domain#openship-mail-domain-pending-dns) | 列出仍需配置 DNS 的域名 |
+| [`remove [options] <server> <domain>`](/docs/cli/reference/mail/domain#openship-mail-domain-remove) | 删除一个域名；--cascade 会连带删除依赖它的账号 |
+
+## openship mail domain create
+
+创建一个域名；检查返回的任何 DNS 警告
+
+```text
+openship mail domain create [options] <id> [file]
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | 资源 ID |
+| `file` | JSON 输入文件，或用 - 表示 stdin |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--schema` | 只打印可接受的 JSON schema，不发起请求 |
+
+## openship mail domain dependents
+
+删除前统计受影响的邮箱与别名数量
+
+```text
+openship mail domain dependents [options] <server> <domain>
+```
+
+## openship mail domain dns
+
+读取所需记录及其确认状态
+
+```text
+openship mail domain dns [options] <server> <domain>
+```
+
+## openship mail domain dns-ack
+
+确认你已发布所需的记录
+
+```text
+openship mail domain dns-ack [options] <server> <domain>
+```
+
+| 选项 | 含义 |
+| --- | --- |
+| `-y, --yes` | 确认这次 DNS 操作 |
+
+## openship mail domain dns-apply
+
+应用已审核的邮件 DNS 变更
+
+```text
+openship mail domain dns-apply [options] <server> <domain>
+```
+
+| 选项 | 含义 |
+| --- | --- |
+| `--plan <id>` | dns-plan 返回的计划 ID |
+| `-y, --yes` | 确认这次 DNS 操作 |
+
+## openship mail domain dns-plan
+
+预览邮件 DNS 变更并返回一个计划 ID
+
+```text
+openship mail domain dns-plan [options] <server> <domain>
+```
+
+| 选项 | 含义 |
+| --- | --- |
+| `--credential <id>` | 要使用的 DNS 连接 |
+
+## openship mail domain get
+
+读取一个邮件域名
+
+```text
+openship mail domain get [options] <server> <domain>
+```
+
+## openship mail domain list
+
+列出已配置的邮件域名
+
+```text
+openship mail domain list [options] <server>
+```
+
+## openship mail domain pending-dns
+
+列出仍需配置 DNS 的域名
+
+```text
+openship mail domain pending-dns [options] <server>
+```
+
+## openship mail domain remove
+
+删除一个域名；--cascade 会连带删除依赖它的账号
+
+```text
+openship mail domain remove [options] <server> <domain>
+```
+
+| 选项 | 含义 |
+| --- | --- |
+| `--cascade` | 同时移除依赖它的邮箱与别名 |
+| `-y, --yes` | 确认删除 |
+
+## openship mail domain update
+
+更新域名容量与启用状态
+
+```text
+openship mail domain update [options] <parent> <id> [file]
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `parent` | 父级资源 ID |
+| `id` | 资源 ID 或名称 |
+| `file` | JSON 输入文件，或用 - 表示 stdin |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--schema` | 只打印可接受的 JSON schema，不发起请求 |

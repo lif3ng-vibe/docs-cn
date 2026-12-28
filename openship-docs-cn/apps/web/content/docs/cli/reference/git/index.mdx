@@ -1,0 +1,155 @@
+---
+title: git
+description: openship git 的命令、参数与选项。
+cliGroup: openship git
+---
+
+示例请参见[工作流指南](/docs/cli/access)。`--json` 等全局 flag 放在命令之前；参见[全局选项](/docs/cli/reference#全局选项)。
+
+## openship git
+
+通过已连接的 Git 提供方浏览并更新源
+
+```text
+openship git [options] [command]
+```
+
+| 子命令 | 用途 |
+| --- | --- |
+| [`repos [options] [file]`](/docs/cli/reference/git#openship-git-repos) | 列出可访问的仓库，含提供方、命名空间与分页 |
+| [`repo [options] [file]`](/docs/cli/reference/git#openship-git-repo) | 查看仓库元数据 |
+| [`branches [options] [file]`](/docs/cli/reference/git#openship-git-branches) | 列出仓库分支 |
+| [`files [options] [file]`](/docs/cli/reference/git#openship-git-files) | 列出允许的源路径内的文件 |
+| [`tree [options] [file]`](/docs/cli/reference/git#openship-git-tree) | 读取允许范围内的仓库树 |
+| [`file [options] [file]`](/docs/cli/reference/git#openship-git-file) | 读取一个允许范围内的源文件 |
+| [`detect [options] [file]`](/docs/cli/reference/git#openship-git-detect) | 在不暴露源码内容的情况下检测构建配置 |
+| [`publish [options] [file]`](/docs/cli/reference/git#openship-git-publish) | 发布一个已审阅的源码补丁 |
+
+## openship git branches
+
+列出仓库分支
+
+```text
+openship git branches [options] [file]
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `file` | JSON 输入文件，或用 `-` 表示标准输入 |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--schema` | 打印可接受的 JSON schema，不发起请求 |
+
+## openship git detect
+
+在不暴露源码内容的情况下检测构建配置
+
+```text
+openship git detect [options] [file]
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `file` | JSON 输入文件，或用 `-` 表示标准输入 |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--schema` | 打印可接受的 JSON schema，不发起请求 |
+
+## openship git file
+
+读取一个允许范围内的源文件
+
+```text
+openship git file [options] [file]
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `file` | JSON 输入文件，或用 `-` 表示标准输入 |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--schema` | 打印可接受的 JSON schema，不发起请求 |
+
+## openship git files
+
+列出允许的源路径内的文件
+
+```text
+openship git files [options] [file]
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `file` | JSON 输入文件，或用 `-` 表示标准输入 |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--schema` | 打印可接受的 JSON schema，不发起请求 |
+
+## openship git publish
+
+发布一个已审阅的源码补丁
+
+```text
+openship git publish [options] [file]
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `file` | JSON 输入文件，或用 `-` 表示标准输入 |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--schema` | 打印可接受的 JSON schema，不发起请求 |
+| `-y, --yes` | 确认本次操作 |
+
+## openship git repo
+
+查看仓库元数据
+
+```text
+openship git repo [options] [file]
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `file` | JSON 输入文件，或用 `-` 表示标准输入 |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--schema` | 打印可接受的 JSON schema，不发起请求 |
+
+## openship git repos
+
+列出可访问的仓库，含提供方、命名空间与分页
+
+```text
+openship git repos [options] [file]
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `file` | JSON 输入文件，或用 `-` 表示标准输入 |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--schema` | 打印可接受的 JSON schema，不发起请求 |
+
+## openship git tree
+
+读取允许范围内的仓库树
+
+```text
+openship git tree [options] [file]
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `file` | JSON 输入文件，或用 `-` 表示标准输入 |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--schema` | 打印可接受的 JSON schema，不发起请求 |

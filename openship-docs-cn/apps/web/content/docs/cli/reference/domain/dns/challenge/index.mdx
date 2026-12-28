@@ -1,0 +1,83 @@
+---
+title: domain dns challenge
+description: openship domain dns challenge 的命令、参数与选项。
+cliGroup: openship domain dns challenge
+---
+
+示例请参见[工作流指南](/docs/cli/projects)。`--json` 等全局 flag 放在命令之前；参见[全局选项](/docs/cli/reference#全局选项)。
+
+## openship domain dns challenge
+
+管理一次 DNS 证书质询
+
+```text
+openship domain dns challenge [options] [command]
+```
+
+| 子命令 | 用途 |
+| --- | --- |
+| [`get <id>`](/docs/cli/reference/domain/dns/challenge#openship-domain-dns-challenge-get) | 查看当前质询与所需的 TXT 记录 |
+| [`start [options] <id>`](/docs/cli/reference/domain/dns/challenge#openship-domain-dns-challenge-start) | 通过共享的证书流程发起一次证书质询 |
+| [`check [options] <id>`](/docs/cli/reference/domain/dns/challenge#openship-domain-dns-challenge-check) | 检查某次质询尝试的 TXT 记录 |
+| [`cancel [options] <id>`](/docs/cli/reference/domain/dns/challenge#openship-domain-dns-challenge-cancel) | 取消某次质询尝试 |
+
+## openship domain dns challenge cancel
+
+取消某次质询尝试
+
+```text
+openship domain dns challenge cancel [options] <id>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | 域名 ID |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--attempt <id>` | `start`/`get` 返回的确切质询尝试 ID |
+
+## openship domain dns challenge check
+
+检查某次质询尝试的 TXT 记录
+
+```text
+openship domain dns challenge check [options] <id>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | 域名 ID |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--attempt <id>` | `start`/`get` 返回的确切质询尝试 ID |
+
+## openship domain dns challenge get
+
+查看当前质询与所需的 TXT 记录
+
+```text
+openship domain dns challenge get [options] <id>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | 域名 ID |
+
+## openship domain dns challenge start
+
+通过共享的证书流程发起一次证书质询
+
+```text
+openship domain dns challenge start [options] <id>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | 域名 ID |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--mode <mode>` | 使用 DNS 提供方或自行添加 TXT 记录（可选："automatic"、"manual"，默认："automatic"） |
+| `--force` | 即使当前证书仍在有效期内也申请新证书 |

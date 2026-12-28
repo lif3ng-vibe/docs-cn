@@ -1,0 +1,354 @@
+---
+title: migration
+description: openship migration 的命令、参数与选项。
+cliGroup: openship migration
+---
+
+示例请参见[自托管指南](/docs/cli/self-host)。`--json` 等全局 flag 放在命令之前；参见[全局选项](/docs/cli/reference#全局选项)。
+
+## openship migration
+
+在已授权的服务器（包括 OpenShip Cloud）之间发现、导入、搬移与复制 Docker 工作负载
+
+```text
+openship migration [options] [command]
+```
+
+| 子命令 | 用途 |
+| --- | --- |
+| [`source`](/docs/cli/reference/migration#openship-migration-source) | 管理仅供迁移使用的 SSH 源；它们不能执行一般的服务器命令 |
+| [`scan [options] <server>`](/docs/cli/reference/migration#openship-migration-scan) | 读取 Docker 服务、容器 ID、路由与卷，环境变量值会被遮蔽 |
+| [`repo-compose [options] [file]`](/docs/cli/reference/migration#openship-migration-repo-compose) | 读取仓库的 Compose 服务，环境变量值会被遮蔽 |
+| [`preview [options] [file]`](/docs/cli/reference/migration#openship-migration-preview) | 在搬移之前查看传输量、被阻断的服务、冲突与停机时间 |
+| [`adopt [options] [file]`](/docs/cli/reference/migration#openship-migration-adopt) | 把发现的服务就地注册到自托管控制器上 |
+| [`reimport [options] [file]`](/docs/cli/reference/migration#openship-migration-reimport) | 按原 ID 找回一个已扫描到的孤立 Openship 项目 |
+| [`start [options] [file]`](/docs/cli/reference/migration#openship-migration-start) | 启动已审核的 Docker 迁移；保持 killOriginals 为 false 以便审核切换 |
+| [`project [options] [file]`](/docs/cli/reference/migration#openship-migration-project) | 搬移或复制一个已有项目；该运行会等待显式确认切换 |
+| [`reveal-env [options] [file]`](/docs/cli/reference/migration#openship-migration-reveal-env) | 只打印某个源容器中被请求的环境变量键（含机密） |
+| [`get <id>`](/docs/cli/reference/migration#openship-migration-get) | 读取持久化状态、日志、传输进度、待处理提示与切换令牌 |
+| [`active <server>`](/docs/cli/reference/migration#openship-migration-active) | 在启动或重新接入之前查找正在进行的一次运行 |
+| [`list [options]`](/docs/cli/reference/migration#openship-migration-list) | 列出某个服务器或项目的最多 50 条运行记录 |
+| [`events <id>`](/docs/cli/reference/migration#openship-migration-events) | 不重启迁移而重新接入其进度 |
+| [`respond [options] <id>`](/docs/cli/reference/migration#openship-migration-respond) | 对 migration get 返回的那个待处理决定作出响应 |
+| [`resume [options] <id> [file]`](/docs/cli/reference/migration#openship-migration-resume) | 用已审核的路径覆盖或跳过项恢复一次未完成的运行 |
+| [`cutover [options] <id>`](/docs/cli/reference/migration#openship-migration-cutover) | 确认已审核的目标；绝不会凭空生成切换令牌或更改退役选择 |
+| [`cancel [options] <id>`](/docs/cli/reference/migration#openship-migration-cancel) | 请求取消并回滚；轮询 migration get 直到它结束 |
+| [`cleanup-target [options] <id>`](/docs/cli/reference/migration#openship-migration-cleanup-target) | 删除一次失败迁移复制到目标的卷；源数据保持不变 |
+| [`remove [options] <id>`](/docs/cli/reference/migration#openship-migration-remove) | 删除一条已结束运行的历史记录；迁移得到的项目与数据保留 |
+
+## openship migration active
+
+在启动或重新接入之前查找正在进行的一次运行
+
+```text
+openship migration active [options] <server>
+```
+
+## openship migration adopt
+
+把发现的服务就地注册到自托管控制器上
+
+```text
+openship migration adopt [options] [file]
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `file` | JSON 输入文件，或用 - 表示 stdin |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--schema` | 只打印可接受的 JSON schema，不发起请求 |
+| `-y, --yes` | 确认这次操作 |
+
+## openship migration cancel
+
+请求取消并回滚；轮询 migration get 直到它结束
+
+```text
+openship migration cancel [options] <id>
+```
+
+| 选项 | 含义 |
+| --- | --- |
+| `-y, --yes` | 确认操作 |
+
+## openship migration cleanup-target
+
+删除一次失败迁移复制到目标的卷；源数据保持不变
+
+```text
+openship migration cleanup-target [options] <id>
+```
+
+| 选项 | 含义 |
+| --- | --- |
+| `-y, --yes` | 确认操作 |
+
+## openship migration cutover
+
+确认已审核的目标；绝不会凭空生成切换令牌或更改退役选择
+
+```text
+openship migration cutover [options] <id>
+```
+
+| 选项 | 含义 |
+| --- | --- |
+| `--token-file <file>` | 这次运行的确认令牌，或用 - 表示 stdin |
+| `--originals <choice>` | 保留源容器，或授权销毁它们（可选值："retain"、"retire"） |
+| `-y, --yes` | 确认切换 |
+
+## openship migration events
+
+不重启迁移而重新接入其进度
+
+```text
+openship migration events [options] <id>
+```
+
+## openship migration get
+
+读取持久化状态、日志、传输进度、待处理提示与切换令牌
+
+```text
+openship migration get [options] <id>
+```
+
+## openship migration list
+
+列出某个服务器或项目的最多 50 条运行记录
+
+```text
+openship migration list [options]
+```
+
+| 选项 | 含义 |
+| --- | --- |
+| `--server <id>` | 源服务器或目标服务器 |
+| `--project <id>` | 项目 ID |
+
+## openship migration preview
+
+在搬移之前查看传输量、被阻断的服务、冲突与停机时间
+
+```text
+openship migration preview [options] [file]
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `file` | JSON 输入文件，或用 - 表示 stdin |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--schema` | 只打印可接受的 JSON schema，不发起请求 |
+
+## openship migration project
+
+搬移或复制一个已有项目；该运行会等待显式确认切换
+
+```text
+openship migration project [options] [file]
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `file` | JSON 输入文件，或用 - 表示 stdin |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--schema` | 只打印可接受的 JSON schema，不发起请求 |
+| `-y, --yes` | 确认这次操作 |
+
+## openship migration reimport
+
+按原 ID 找回一个已扫描到的孤立 Openship 项目
+
+```text
+openship migration reimport [options] [file]
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `file` | JSON 输入文件，或用 - 表示 stdin |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--schema` | 只打印可接受的 JSON schema，不发起请求 |
+| `-y, --yes` | 确认这次操作 |
+
+## openship migration remove
+
+删除一条已结束运行的历史记录；迁移得到的项目与数据保留
+
+```text
+openship migration remove [options] <id>
+```
+
+| 选项 | 含义 |
+| --- | --- |
+| `-y, --yes` | 确认操作 |
+
+## openship migration repo-compose
+
+读取仓库的 Compose 服务，环境变量值会被遮蔽
+
+```text
+openship migration repo-compose [options] [file]
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `file` | JSON 输入文件，或用 - 表示 stdin |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--schema` | 只打印可接受的 JSON schema，不发起请求 |
+
+## openship migration respond
+
+对 migration get 返回的那个待处理决定作出响应
+
+```text
+openship migration respond [options] <id>
+```
+
+| 选项 | 含义 |
+| --- | --- |
+| `--prompt <id>` | 当前待处理提示的 ID |
+| `--action <id>` | 该提示提供的某个操作 |
+| `-y, --yes` | 确认所提供的操作 |
+
+## openship migration resume
+
+用已审核的路径覆盖或跳过项恢复一次未完成的运行
+
+```text
+openship migration resume [options] <id> [file]
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | 资源 ID |
+| `file` | JSON 输入文件，或用 - 表示 stdin |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--schema` | 只打印可接受的 JSON schema，不发起请求 |
+| `-y, --yes` | 确认这次操作 |
+
+## openship migration reveal-env
+
+只打印某个源容器中被请求的环境变量键（含机密）
+
+```text
+openship migration reveal-env [options] [file]
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `file` | JSON 输入文件，或用 - 表示 stdin |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--schema` | 只打印可接受的 JSON schema，不发起请求 |
+| `-y, --yes` | 确认这次操作 |
+
+## openship migration scan
+
+读取 Docker 服务、容器 ID、路由与卷，环境变量值会被遮蔽
+
+```text
+openship migration scan [options] <server>
+```
+
+| 选项 | 含义 |
+| --- | --- |
+| `--flat-docker` | 把托管容器也纳入 Docker 扫描 |
+| `--follow` | 流式输出扫描进度 |
+| `--timeout <ms>` | 限制流式扫描的时长（默认：120000） |
+
+## openship migration source
+
+管理仅供迁移使用的 SSH 源；它们不能执行一般的服务器命令
+
+```text
+openship migration source [options] [command]
+```
+
+| 子命令 | 用途 |
+| --- | --- |
+| [`list`](/docs/cli/reference/migration#openship-migration-source-list) | 列出已注册的迁移源 |
+| [`test [options] [file]`](/docs/cli/reference/migration#openship-migration-source-test) | 校验源访问，并返回其 SSH 指纹但不保存 |
+| [`add [options] [file]`](/docs/cli/reference/migration#openship-migration-source-add) | 用 JSON 文件或 stdin 提供的凭据连接一个源 |
+| [`remove [options] <id>`](/docs/cli/reference/migration#openship-migration-source-remove) | 删除已保存的迁移访问；源上的工作负载与数据保留 |
+
+## openship migration source add
+
+用 JSON 文件或 stdin 提供的凭据连接一个源
+
+```text
+openship migration source add [options] [file]
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `file` | JSON 输入文件，或用 - 表示 stdin |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--schema` | 只打印可接受的 JSON schema，不发起请求 |
+
+## openship migration source list
+
+列出已注册的迁移源
+
+```text
+openship migration source list [options]
+```
+
+## openship migration source remove
+
+删除已保存的迁移访问；源上的工作负载与数据保留
+
+```text
+openship migration source remove [options] <id>
+```
+
+| 选项 | 含义 |
+| --- | --- |
+| `-y, --yes` | 确认断开 |
+
+## openship migration source test
+
+校验源访问，并返回其 SSH 指纹但不保存
+
+```text
+openship migration source test [options] [file]
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `file` | JSON 输入文件，或用 - 表示 stdin |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--schema` | 只打印可接受的 JSON schema，不发起请求 |
+
+## openship migration start
+
+启动已审核的 Docker 迁移；保持 killOriginals 为 false 以便审核切换
+
+```text
+openship migration start [options] [file]
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `file` | JSON 输入文件，或用 - 表示 stdin |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--schema` | 只打印可接受的 JSON schema，不发起请求 |
+| `-y, --yes` | 确认这次操作 |
