@@ -1,0 +1,37 @@
+---
+title: 云托管指南
+description: 选择 Web 应用的托管位置、为服务器定容，用 Docker 部署，并带着恢复方案迁移生产数据。
+---
+
+先解决眼前这个决定。一个小型 Next.js 应用用一个镜像就能跑起来。加上一个 worker、一个数据库和一个队列之后，下一个决定往往是如何在一次发布期间让这些服务保持互联。
+
+## 我该把应用跑在哪里？
+
+<Cards>
+  <Card title="托管云还是自己的 VPS？" href="/docs/cloud/hosting-options" description="对比由谁运行控制台、由谁维护主机、由谁承担服务商账单。" />
+  <Card title="我需要多少内存？" href="/docs/cloud/size-a-server" description="用内存计算器把构建与重叠发布也计算在内。" />
+</Cards>
+
+如果应用在 CPU 空闲时仍要等待数据库连接，请在购买更多算力之前先[计算 PostgreSQL 连接预算](/docs/cloud/postgres-connection-pools)。
+
+## 让一次发布先跑起来
+
+| 你的起点 | 接下来做什么 |
+| --- | --- |
+| 一个装满成品 HTML、CSS 和 JavaScript 的文件夹 | [看看免费静态托管是否够用](/docs/guides/free-static-hosting) |
+| Git 里的一个 Next.js 应用 | [构建 standalone 镜像并检查静态资源](/docs/cloud/nextjs-docker) |
+| 一个比数据库先启动的 API | [为 PostgreSQL 和 Redis 添加 Compose 健康检查](/docs/cloud/compose-healthchecks) |
+| 一个返回 502 的 HTTPS 域名 | [沿一次请求从边缘追到应用](/docs/cloud/diagnose-502) |
+
+## 迁移生产流量
+
+<Cards>
+  <Card title="从 Railway 迁出" href="/docs/cloud/railway-volumes" description="盘点写入方与卷，为停机做预算，并验证导入后的环境。" />
+  <Card title="从 Vercel 迁出" href="/docs/cloud/vercel-postgres" description="决定 PostgreSQL 留在原地，还是随应用一起迁移。" />
+</Cards>
+
+无论迁哪一个，都请先[演练一次 PostgreSQL 恢复](/docs/cloud/postgres-restore-drill)。目的地跑通之后，再[切换 DNS 并验证 HTTPS](/docs/cloud/dns-cutover)。旧数据要保留到你为新系统上收到的写入准备好了恢复路径为止。
+
+## 已经想好去哪了？
+
+[发起一次托管部署](/deployments)、[连接你的云账号](/cloud-providers)，或[把 OpenShip 装到你的服务器上](/docs/getting-started/installation)。各项[任务指南](/docs/guides)逐一讲解控制台里的设置。

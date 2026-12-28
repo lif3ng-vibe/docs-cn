@@ -1,0 +1,47 @@
+---
+title: 修复 Docker 部署后的 502 Bad Gateway
+description: 找出自定义域名、边缘代理与 Docker 服务之间出问题的一跳。在重新构建之前，先检查路由、监听与日志。
+---
+
+502 意味着网关没能从上游拿到可用的响应。第一步是弄清应答的到底是哪个网关——CDN、外部代理和 OpenShip 边缘都可能在请求路径上。把同一个镜像重新构建一遍，很少能解释是哪一跳出了问题。
+
+## 追踪一次请求
+
+用一个已知的只读路径。把下面的主机名换成你自己运营的。记录 UTC 时间、响应码和请求 ID（如果有的话）。不要把 cookie 和认证头写进共享日志。
+
+```sh
+date -u
+curl --silent --show-error --max-time 10 --output /dev/null \
+  --write-out 'status=%{http_code} remote=%{remote_ip} time=%{time_total}\n' \
+  https://app.example.com/health
+```
+
+打开项目在那个分钟的[请求与运行时日志](/docs/guides/logs-monitoring)。找到当前正在承载流量的部署。历史里一次成功的构建，可能属于一个从未接过流量的版本。
+
+<DocsScreenshot name="route" alt="OpenShip 中自定义域名 shop.example.com、暴露端口 3000 与一条 A 记录" caption="把主机名和它的目标服务放在一起检查，当一个项目跑着多个服务时尤其如此。" />
+
+## 对照证据确定下一步检查
+
+| 证据 | 检查 |
+| --- | --- |
+| 客户端 DNS 解析或 TLS 协商失败 | 先[核实 DNS 与证书](/docs/troubleshooting/domains-ssl)，再排查应用。 |
+| CDN 报 502 而源站没有看到请求 | 检查 CDN 的源站主机名、端口和协议，并确认请求日志是否已开启。 |
+| 代理报 connection refused | 确认目标服务在运行、监听可达，且路由用的是正确端口。 |
+| 请求中途连接被重置 | 把时间戳与进程退出、重启以及[内存压力](/docs/cloud/size-a-server)对照。 |
+| 一个 URL 失败而另一个正常 | 对比路由前缀、路径处理方式，以及该处理器的应用日志。 |
+
+## 从服务内部检查端口
+
+对一个有已知健康检查端点的 Node.js 服务，打开它的终端，测试它的**容器**端口。按需替换 3000 和路径。本示例要求 Node.js 18 或更高版本。
+
+```sh
+node -e "fetch('http://127.0.0.1:3000/health', {signal: AbortSignal.timeout(5000)}).then(r => console.log(r.status)).catch(e => { console.error(e.message); process.exitCode = 1 })"
+```
+
+有响应只能证明进程在回环地址上可达。其他容器仍需要容器网络里可达的监听。在启动日志里找 `0.0.0.0:3000` 这样的绑定地址。在 **Domains & Routes** 里，把域名映射到目标服务及其容器端口。`20012:3000` 这类 Docker 宿主机映射，容器内部用的仍是 3000。
+
+## 恢复并验证
+
+如果服务从未启动，检查[依赖就绪情况](/docs/cloud/compose-healthchecks)和缺失的变量。如果应用本身正常而某次部署报过路由警告，修正映射并重试路由。走外部入口（external ingress）时，也要检查你自己运营的代理。
+
+用公开主机名重放最初那个请求。确认响应体对应的是目标版本，并测试一条真正用到数据库的读路径。如果新版本一直失败，在切换版本之前先检查[回滚兼容性](/docs/guides/rollback-redeploy)——schema 变更可能让旧代码跑起来不再安全。

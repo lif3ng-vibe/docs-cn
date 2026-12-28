@@ -1,0 +1,42 @@
+---
+title: Git 提供方
+description: 面向已连接 Git 提供方的共享仓库操作。
+---
+
+`git` 集合用提供方 ID 完成浏览、检测与经审查的源码变更。GitHub 用 `github`，GitLab 用 `gitlab`，Gitea 用 `gitea`。三者都支持仓库浏览、技术栈检测、克隆与 push 部署。GitLab 经由[工作区连接](/docs/api/credentials)支持 OAuth、访问令牌与本地 GitLab CLI。GitHub App 安装、OAuth 与设备登录见 [GitHub API](/docs/api/github)。
+
+打开 **Settings → Git → GitLab** 或 **New Project → Repositories → GitLab → Connect GitLab**。GitLab.com 可选择浏览器授权，或输入个人、群组或项目访问令牌。自托管的 GitLab 则在 **GitLab URL** 中填入 HTTPS 实例源（origin）。自托管实例上的签名 push 部署要求 GitLab 19.1 或更高版本。只读令牌需要 `read_api` 与 `read_repository`。自动部署需要 `api`、管理项目 Webhook 的权限以及一个可达的 webhook 端点。
+
+对 Gitea，在同一个选择器中选 **Gitea**，并填入 HTTPS 实例源与访问令牌。勾选 `read:user` 与 `read:repository`。Auto Deploy 还需要 `write:repository`、仓库管理员权限以及一个可达的 webhook URL。
+
+把仓库列表返回的 `owner` 传给后续操作。例如，`https://git.example.com:8443` 上的 `team/api` 仓库，其 owner 是 `@git.example.com:8443/team`。这样不同实例上同名的仓库才不会混淆。
+
+要在 GitLab.com 上启用浏览器授权，注册一个机密（confidential）的 GitLab OAuth 应用，回调地址为控制台的完整源（origin）加上 `/connections/callback`。勾选 `api` 与 `read_repository`。在 OpenShip API 上设置 `OPENSHIP_CONNECTION_GITLAB_CLIENT_ID` 与 `OPENSHIP_CONNECTION_GITLAB_CLIENT_SECRET`，然后重启。
+
+桌面端会在系统浏览器中打开授权页面。授权完成后选择 **Return to OpenShip Desktop**。
+
+在桌面端与自托管控制器上，具备工作区管理员权限的实例管理员也可以选择 **glab CLI**——先以 API 的操作系统用户身份运行 `glab auth login --hostname gitlab.com`。CLI 用于认证控制器本地的克隆。必须在构建服务器上运行的私有克隆则需工作区 OAuth 连接或访问令牌。每个工作区可以同时保持 GitHub 与 GitLab 的连接。
+
+```ts
+const repository = await ship.git.getRepo({ provider: "github", owner: "acme", repo: "app" });
+const branches = await ship.git.listBranches({ provider: "gitlab", owner: "acme/platform", repo: "app" });
+```
+
+owner 是完整的提供方命名空间。在 REST 请求中把它编码为一个 URL 路径段。未知的提供方会被拒绝；它们绝不会使用其他提供方的凭据。
+
+仅有仓库访问权即可读取元数据与做部署检测。读取源码需要源码内容权限；发布需要对每个变更路径的写权限。不可用的能力会返回明确的错误。对 HTTP、原生、SDK、CLI 与 MCP 调用方而言，租户与仓库授权都在同一批平台操作内完成。
+
+{/* api-operations:start */}
+
+| 操作 | SDK | REST API |
+| --- | --- | --- |
+| 列出调用方可见的仓库。 | `git.listRepos(input)` | `GET /api/git/:provider/repos`<br />`git:read` |
+| 读取仓库元数据。 | `git.getRepo(input)` | `GET /api/git/:provider/repos/:owner/:repo`<br />`git:read` |
+| 列出分支。 | `git.listBranches(input)` | `GET /api/git/:provider/repos/:owner/:repo/branches`<br />`git:read` |
+| 在已授权的源码路径内浏览文件。 | `git.listFiles(input)` | `GET /api/git/:provider/repos/:owner/:repo/files`<br />`git:read` |
+| 读取获准访问的仓库树。 | `git.listTree(input)` | `GET /api/git/:provider/repos/:owner/:repo/tree`<br />`git:read` |
+| 在已授权的源码路径内读取一个文件。 | `git.getFile(input)` | `GET /api/git/:provider/repos/:owner/:repo/file`<br />`git:read` |
+| 检测部署设置而不返回源码内容。 | `git.detectStack(input)` | `GET /api/git/:provider/repos/:owner/:repo/detect`<br />`git:read` |
+| 以源码写权限发布经审查的变更。 | `git.publishChange(input)` | `POST /api/git/:provider/repos/:owner/:repo/changes`<br />`git:write` |
+
+{/* api-operations:end */}
