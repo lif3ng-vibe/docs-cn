@@ -1,15 +1,37 @@
 ---
 title: 计费
-description: 读取套餐并管理订阅、点数与用量。
+description: 读取当前的 Cloud 价格、预览套餐变更并管理订阅、用量与支付。
 ---
 
 import { TypeTable } from 'fumadocs-ui/components/type-table';
 
-计费（billing）涵盖套餐、订阅、点数（credit）与用量。套餐列表在每个安装上都是公开的。
-Openship 定义其价格、命名空间点数、限制与结账文案。支付与续订由 Oblien 收款并应用已保存的报价。每个
-组织映射到一个由 Openship 解析的、不可变的提供方命名空间。
+`GET /api/billing/plans` 在每种安装形态上都会公开价格与限制。新的月付与年付 Cloud 套餐在付费周期内包含服务器容量；只有旧的计量式订阅才使用算力点数。付款与续订由 Oblien 收款并应用已保存的报价。每个 Cloud 算力订阅都拥有一台托管服务器，并映射到一个不可变的提供方命名空间。Manage 订阅则拥有一个独立的、由组织持有的计费命名空间，且不授予算力。
 账号操作需要已配置的 Cloud 计费。自托管的 HTTP 路由可以代理已连接用户的 Cloud 计费账号；固定的 SDK 作用域则要求直连一套兼容的 Cloud API 连接。
 参见 [Cloud 兼容性](/docs/api/sdk/compatibility#cloud)。
+
+## 托管管理（Manage）
+
+`billing.getManagement()` 返回已认证组织的 Manage 定价、经验证的访问权限、已连接服务器数量与已保存的订阅。这些操作没有 Cloud Space 选择器：一份管理订阅归属于整个组织。
+
+当 `trial.status` 为 `eligible` 时，经验证的工作区所有者可以调用一次 `billing.startManagementTrial()`。它不接受参数，并返回更新后的管理状态。生效中或已过期的试用包含 UTC 时间戳 `trial.endsAt`。在试用期间重试会保持同一个截止时间。
+
+用 `purchaseManagement({ servers: 3, idempotencyKey })` 发起结账或评估一次额度变更。响应结果不确定时请复用同一个键。价格与 Cloud 包含内容由服务器端计算；调用方无法提交报价或命名空间。对返回的报价，评审之后调用 `confirmManagementChange({ quoteId })`。
+
+`resumeManagementCheckout()` 与 `cancelManagementCheckout()` 用于恢复或取消一笔未完成的付款。`cancelManagementChange()` 取消一条符合条件的待生效变更。`cancelManagementSubscription()` 在付费周期结束后停止续订；`resumeManagementSubscription()` 以原样有效的条款恢复续订。`createManagementPortal()` 打开这份订阅的账单与支付详情。
+
+所有读取要求计费读权限，所有变更操作要求计费管理员权限。HTTP、TypeScript SDK 与 CLI 使用同一套操作契约。定价、Cloud 包含内容与取消行为参见[计费指南](/docs/guides/billing#你的基础设施openship-manage)。
+
+## 选择计费归属
+
+在计费入参中传入 `workspaceId`（读取时作为查询参数，写入时放在 JSON 请求体里）。它选定一台托管服务器的订阅、余额、用量、结账与门户。服务器的 `cloud.id` 就是这个计费选择器；应用的部署位置使用 `serverId`。当组织只有一台托管服务器时，省略是合法的；有多台服务器则必须明确指定。读取操作不会创建服务器，也不会购买套餐。参见[托管服务器生命周期](/docs/api/servers#托管云服务器)。
+
+共享 Docker 部署的实时用量取自宿主机的实测值。提供方命名空间的分配是它所购买的宿主机容量，而不是项目存储使用量。通过 `servers.previewResize` 与 `servers.resize` 调整该宿主机的规格。
+
+### Actions 预算
+
+`billing.getActionsBudget()` 读取该组织独立的、预付费的工作流预算。它没有 `workspaceId` 选择器，也不会动用托管服务器的每月额度。响应包含美元换算单位、可用与已用的提供方点数、实时用量费率、估算的 VM 分钟数、runner 就绪状态以及最近的充值记录。CPU、实测内存与流量消耗同一个余额。金额保留亚分精度；展示时除以 `unitsPerDollar`。不可用的余额或估算值是 `null`，不是零。
+
+`getActionsPurchase({ purchaseId })` 向提供方核验已保存的付款。核验通过的履约会更新充值历史；可消费余额与用量扣减由 Oblien 掌管。付款恢复会分别启用 Cloud runner 配置；设置重试期间已确认的充值仍然可见。工作流权限并不授予这些计费读写的访问权。响应不包含提供方凭据与支付 URL；结账 URL 只由明确的购买操作返回。购买需要已配置的 Cloud 计费与有效的实时费率；在提供结账入口前先检查 `purchasesAvailable`。参见 [Cloud Actions 充值](/docs/guides/actions#cloud-actions-充值)。
 
 ## 列出套餐
 
@@ -35,19 +57,20 @@ curl "$OPENSHIP_URL/api/billing/plans"
 
 传入 `?locale=<lang>`——或发送 `Accept-Language` 头——即可选择语言。不受支持的标签会回退到其基础语言，再回退到英语；实际使用的语言区域会在响应中返回。
 
-信封为 `{ data: { provider: "oblien", locale, annual, ui, plans } }`。`annual.enabled` 用于报告是否发布了年付条款；实际年价请从各套餐读取。
+信封为 `{ data: { provider: "oblien", locale, annual, ui, plans, custom } }`。`annual.enabled` 用于报告是否发布了年付条款；实际年价请从各套餐读取。
 `ui` 携带定价 UI 所需的短标签——`/月`（`/mo`）后缀、"自定义"和"免费"字样、"最受欢迎"徽章——均为现成翻译，因为营销站点可能没有自己的词典。
+`custom` 提供受支持的资源区间与额外的月付费率。缺失时表示该 API 不提供自助的 Custom 配置。
 
 `plans` 中每条记录形如：
 
 <TypeTable
   type={{
-    id: { type: 'string', description: '稳定的档位 id——free、starter、pro、team、enterprise。永不本地化；发起订阅时回传的就是它。' },
+    id: { type: 'string', description: '稳定的档位 id——free、hobby、starter、pro、team、enterprise。永不本地化；发起订阅时回传的就是它。' },
     name: { type: 'string', description: 'Openship 显示名称。不要以此作为逻辑判断依据。' },
     description: { type: 'string', description: 'Openship 的结账描述文案。' },
     popular: { type: 'boolean', description: '恰好在此档位上渲染"最受欢迎"徽章。' },
     price: { type: 'object', description: '按最小单位（美分）计的月付与年付价格。任一侧为 null 表示该周期不可购买。' },
-    monthlyCredits: { type: 'number | null', description: '每月包含的点数额度，以 milli-credits 计。null 表示不设上限。' },
+    monthlyCredits: { type: 'number | null', description: '每月包含的点数额度，以 milli-credits 计。null 表示未报告每月额度；并不证明用量不受限制。' },
     limits: { type: 'object', description: 'Openship 应用额度，包括工作负载、运行中服务、项目、机器档位、构建分钟数、域名数与席位数。' },
     features: { type: 'string[]', description: 'Openship 特性条目文案。原样渲染。' },
     contactSales: { type: 'string | null', description: '档位无自助价格时引导买家的去处——mailto 或 URL。可购买档位为 null。' },
@@ -60,13 +83,41 @@ curl "$OPENSHIP_URL/api/billing/plans"
 - **应用限额为 `null` 表示"不设上限"**，绝不是零。缺失的流量容量代表未知；自定义报价不继承平台流量档位。年付条款未发布期间 `annual.enabled` 为
   `false`，与此同时每个 `price.annual` 也都是 `null` 保持一致——此期间请隐藏年付入口。
 
-价格、点数、加购包与限制来自 `@repo/core` 中 Openship 的服务器端目录。API、控制台与[定价页](/pricing)读取同一份已发布的目录。月付套餐为 $5 / $20 / $40 / $99；在明确的年付条款发布之前不显示年付结账。已关联的本地安装可在不发送本地凭据的情况下读取 SaaS 公开目录。
+价格、点数、加购包与限制来自 `@repo/core` 中 Openship 的服务器端目录。API、控制台与[定价页](/pricing)读取同一份已发布的目录。新的月付 Cloud 套餐为 $20 / $39 / $99。既有 $5 Hobby 套餐的续订保留其已保存的条款，但新结账会拒绝这个已退役的报价。在明确的年付条款发布之前不显示年付结账。已关联的本地安装可在不发送本地凭据的情况下读取 SaaS 公开目录。
 
 新的结账会发送一个通用 Oblien `offer`。其中包含服务器端选定的价格、点数、宽限期与 VM 上限；带版本的元数据记录 Openship 套餐、应用额度、组织与不可变命名空间。客户无法提交自己的价格、报价或命名空间。既有 Oblien 目录下的订阅仍可读取，而所有新购买都使用 Openship 的目录。
 
 付款资金进入转售方的 Oblien 钱包，不会改变转售账号的平台订阅。每个客户订阅都归属其命名空间。续订使用已保存的报价与应用额度，因此目录的编辑不会改变既有客户的条款。宽限期默认为零，可在目录中配置。点数与美元价格相互独立，也不代表固定 CPU 分钟数的承诺。
 
-工作区数量是命名空间额度；CPU、内存与磁盘上限作用于每台 VM。Openship 直接从其目录提交 `billing.resourceLimits`。VM 规格字段默认为 `null`，此时继承 Oblien 容量；转售方可以声明更严格的上限。Oblien 会解析账号、平台与已保存的客户限制，并在 VM 操作上强制执行。Openship 不计算 CPU/内存预算、不拉取账号配额去适配报价，也不会在续订时重写已保存的购买条款。一个 Compose 项目必须装进一台 VM；服务可以跨多个项目。
+每份订阅购买一台托管服务器，包含其标称的 CPU、内存与磁盘。项目与服务共享这台服务器，新的付费套餐不设数量上限。容器限制是服务器内部的上限，而不是额外的 VM 预留。Oblien 强制执行已保存报价的宿主机限制。Openship 不会在续订时重写已保存的购买条款。
+
+## 自定义资源报价
+
+使用 `billing.quoteCustomPlan`（`GET /api/billing/subscription/quote`）计算一个月度报价。入参是 `cpuCores`、`memoryMb` 与 `diskGb`；资源区间来自目录。这个受权限控制的读取不会预留容量、创建服务器或发起结账。
+
+```ts
+const quote = await ship.billing.quoteCustomPlan({
+  cpuCores: 1,
+  memoryMb: 4096,
+  diskGb: 50,
+});
+console.log(quote.priceCents, quote.monthlyCredits, quote.breakdown);
+
+// After the customer reviews the monthly terms:
+const { checkoutUrl } = await ship.billing.createSubscription({
+  workspaceId: 'cws_...',
+  planTierId: quote.basePlanTierId,
+  interval: 'monthly',
+  custom: { resources: quote.resources, quoteReference: quote.reference },
+  idempotencyKey: crypto.randomUUID(),
+});
+```
+
+Custom 采用最便宜的零售组合，再加上额外资源。所选配置保持精确，即使折扣由更大的组合提供。结账时会重新计算每一项条款。价格、资源选择或指纹发生变化会返回 `BILLING_QUOTE_CHANGED`；重试前请重新获取并评审一份新报价。客户端提交的价格、点数与提供方身份都会被拒绝。
+
+已付费状态通过 `plan.configuration` 与 `subscription.configuration` 识别 Custom。`offerReference` 标识已保存的条款；`tier` 仍然是用于应用额度的基础组合。请展示已保存套餐的名称、价格与资源限制，而不是它当前在目录中的组合。续订会保留这份已保存的契约。
+
+订阅变更付款完成后，既有服务器资源通过 `servers.previewResize` 与 `servers.resize` 应用。请评审受影响的项目并确认其重启。仅付款本身不会重启既有服务器。磁盘缩容在结账与调整规格之前就会被拒绝。新订阅仍走既有的托管服务器开通流程。
 
 ## 订阅与用量
 
@@ -74,7 +125,7 @@ curl "$OPENSHIP_URL/api/billing/plans"
 <Tab value="SDK">
 
 ```ts
-const state = await ship.billing.getState();
+const state = await ship.billing.getState({ workspaceId: 'cws_...' });
 console.log(state);
 ```
 
@@ -82,7 +133,7 @@ console.log(state);
 <Tab value="REST API">
 
 ```bash
-curl "$OPENSHIP_URL/api/billing/state" \
+curl "$OPENSHIP_URL/api/billing/state?workspaceId=cws_..." \
   -H "Authorization: Bearer $OPENSHIP_TOKEN"
 ```
 
@@ -91,14 +142,58 @@ curl "$OPENSHIP_URL/api/billing/state" \
 
 `GET /state` 是一次调用即可渲染控制台计费页面的快照：活动档位、所处周期、点数余额，以及套餐容量的使用情况。`GET /usage` 返回用量图表背后的计量序列。`GET /subscription` 返回权益的档位/状态/周期和一个 `subscription` 对象（从未订阅时为 `null`）。该对象包含
 `tier`、`status`、`interval`（`monthly` 或 `annual`）、`currentPeriod`、
-`cancelAtPeriodEnd` 与 `canceledAt`。已排定的取消在付费周期结束前，权益仍可能是有效的。
+`cancelAtPeriodEnd`、`canceledAt`，以及可选的 `pendingChange`。已排定的取消在付费周期结束前，权益仍可能是有效的。
 
-`POST /subscription` 接受 `{ planTierId, interval, idempotencyKey? }` 并返回
-`{ checkoutUrl }`。重试同一笔购买时请使用稳定的请求键。付款完成后 Oblien 只替换该组织的订阅，并以所选全价开始新周期，不做自动按比例折算。浏览器返回 URL 并不授予访问权限：以签名的 Oblien 事件和新鲜的权益读取为准确认当前套餐。
+`billing.getCreditAlerts()`（`GET /api/billing/credit-alerts`）读取当前组织所有托管服务器的点数状态，无需选择其中一台。它的 `items` 标识每份订阅，并保留 Oblien 的告警状态与阈值。`unavailableWorkspaceIds` 标识读取失败的订阅；那些余额是未知，而非零。这次读取不会开通服务器或购买点数。
+
+`POST /subscription` 接受 `{ planTierId, interval, workspaceId?, idempotencyKey?, custom? }` 并返回
+`{ checkoutUrl }`。重试同一笔购买时请使用稳定的请求键。只有所选服务器当前没有生效订阅时，这才会开启一份新订阅。既有契约（包括已排定取消的契约）会返回
+`409 BILLING_PLAN_CHANGE_UNAVAILABLE`；它们不能以全价被替换。
+对生效中的转售订阅，请改用下面的套餐变更操作。浏览器返回 URL 并不授予访问权限：以签名的 Oblien 事件和新鲜的权益读取为准确认当前套餐。
+
+### 更改既有服务器的套餐
+
+```ts
+const quote = await ship.billing.previewSubscriptionChange({
+  workspaceId: 'cws_...',
+  planTierId: 'pro',
+  idempotencyKey: crypto.randomUUID(),
+});
+// Present quote.current/next, amountDueNow, effectiveAt and resize to the user.
+// Only after explicit payment and affected-project restart confirmation:
+const change = await ship.billing.confirmSubscriptionChange({
+  workspaceId: 'cws_...',
+  quoteId: quote.id,
+  confirmRestart: true,
+});
+const latest = await ship.billing.getSubscriptionChange({
+  workspaceId: 'cws_...', changeId: change.id,
+});
+// If the user cancels a pending, cancelable change:
+// await ship.billing.cancelSubscriptionChange({ workspaceId: 'cws_...', changeId: change.id });
+```
+
+| 操作 | 路由 | 权限 |
+| --- | --- | --- |
+| 预览 | `POST /api/billing/subscription/change/preview` | `billing:write` |
+| 确认 | `POST /api/billing/subscription/change` | `billing:admin` |
+| 状态 | `GET /api/billing/subscription/change?workspaceId=...&changeId=...` | `billing:read` |
+| 取消 | `POST /api/billing/subscription/change/cancel` | `billing:admin` |
+
+预览与确认还要求对服务器及受影响项目的写权限。提供方命名空间与可信的零售报价由后端推导。Custom 变更接受与结账相同的 `custom: { resources, quoteReference }` 选择。它们保留既有的计费周期；Custom 仅有月付。金额为美分（USD），与其他计费价格一致。
+
+容量升级按比例折算，并在付款确认后生效。资源缩减与计费模式变更则等到续订时才生效，即使价格因此上涨。`queued`、`payment_pending`、
+`scheduled` 及其他待定状态不会授予新套餐。付款待定期间可以展示一个校验过的
+`paymentUrl`。只有 `applied` 才确认新条款；`serverUpdate` 用于区分待处理/排队中的容量操作与需要重新评审的重启确认。进度与恢复由既有的服务器操作提供。磁盘无法原地缩容。
+
+报价最多十分钟内过期。过期或报价变化后，请使用新的预览键。对结果不确定的确认请求，用同一个 `quoteId` 重试；Openship
+会在接受之前持久化其提供方重试键。签名事件与后台恢复会在跳转或重启之后继续推进。不接受任何客户端提供的价格、
+命名空间、点数或元数据。MCP 暴露预览与状态；付款确认仍留在计费模块中。
 
 `POST /cancel` 在周期结束时停止续订并返回 `{ cancelAt, subscription }`。
 `POST /resume` 撤销已排定的取消并返回 `{ subscription }`。
 两者都幂等可重复。取消会保留已付费的周期；它不删除资源。已终止的订阅需要重新结账。
+在取消或恢复续订之前，先取消一条待生效的套餐变更。
 
 ```ts
 await ship.billing.cancelSubscription();
@@ -106,6 +201,30 @@ const { subscription } = await ship.billing.getSubscription();
 console.log(subscription?.cancelAtPeriodEnd);
 await ship.billing.resumeSubscription();
 ```
+
+## 恢复未完成的付款
+
+```ts
+const pending = await ship.billing.listCheckouts({ workspaceId: 'cws_...' });
+```
+
+Cloud 可以省略 `workspaceId`，以列出当前组织内所有未完成的付款。已连接的桌面端与自托管控制台也可以使用 Cloud 库存 ID，或在不创建本地执行链接的情况下列出该账号的付款。
+显式的本地链接保留其本地服务器与工作区 ID。本地作用域的
+SDK 与自动化调用方必须使用一条经过授权的本地链接；其凭据不授予对拥有者 Cloud 库存的访问。
+
+列表读取的是已保存的报价与提供方状态；它不会重放一次购买。
+每个条目包含用于恢复的 `id`、服务器、已保存的价格、状态、`canResume`
+与 `canCancel`。
+
+客户选择操作之后，调用 `resumeCheckout({ workspaceId, id })`
+或 `cancelCheckout({ workspaceId, id })`。两者都要求确切的条目与服务器。
+恢复会复用最初的请求与支付 URL。`ready` 结果包含
+`checkoutUrl`；原样重定向过去，并且不要把它写进日志或分析系统。
+
+取消使用匹配的提供方容量报价。`canceling` 表示
+结果仍待定：重试同一操作，不要另起一笔结账，也不要删除服务器。`expired` 确认该结账已关闭。
+`processing` 表示付款已提交，必须另行核验。
+取消不会取消一份已付款的订阅。没有受支持取消操作的付款可以恢复、等待过期，或转交支持团队。
 
 ## 校验结账
 
@@ -116,7 +235,9 @@ const checkout = await ship.billing.getCheckout({ checkoutId: 'cs_...' });
 `GET /api/billing/checkout?checkoutId=cs_...` 需要 `billing:read`。Openship 在向 Oblien 询问那个特定会话之前，会先解析当前组织的命名空间。无法读取其他组织的结账。响应包含 `id`、`kind`、`status`、`paymentStatus`、`fulfilled`、
 `fulfillmentStatus` 与 `creditsGranted`（milli-credits），不包含转售方钱包或支付提供方的标识符。
 
-成功 URL 中包含 `session_id`。返回 URL 或一个先前活跃的订阅都不能证明新的付款。控制台只确认"已付款、履约完成且净入账为正"的结账；订阅类购买还要求预期的档位与周期处于生效状态。未完成的交付保持待处理状态，而退款、争议与失败会被明确展示。Webhook 事件与向提供方的新鲜读取始终是权威依据。
+成功 URL 中包含 `session_id`。返回 URL 或一个先前活跃的订阅都不能证明新的付款。控制台会核验付款与已完成的履约。点数购买要求净入账为正；
+月付订阅要求预期的已保存报价与已付费容量，并且欢迎流程会等待托管服务器就绪。
+未完成的交付保持待处理状态，而退款、争议与失败会被明确展示。Webhook 事件与向提供方的新鲜读取始终是权威依据。
 
 ## 资源用量
 
@@ -147,20 +268,33 @@ curl "$OPENSHIP_URL/api/billing/resources" \
 
 需要 `billing:read`。Openship 会解析通过认证组织的命名空间；调用方无需提供命名空间，也不能查询其他客户的账号。REST 响应把资源快照包裹在 `{ data }` 中。
 
-`compute` 报告计费周期内构建与运行中应用累计的 vCPU 小时数、内存 GB 小时数、磁盘 I/O GB 与网络 GB。这些计量消耗共享的 Cloud 额度，并不是额外的运行小时配额。
+`compute` 报告计费周期内构建与运行中应用累计的 vCPU 小时数、内存 GB 小时数、磁盘 I/O GB 与网络 GB。在预付费服务器套餐上，这些计量展示的是所购容量之内的用量。只有计量式套餐才扣减算力点数。
 `edge` 报告请求次数、入站与出站带宽、总带宽，以及 `limits.bandwidthGb` 中的每月带宽上限。每组都带有自己的 `period`，因为即使在年付套餐上，edge 额度也是按月重置的。
 
 展示各组计量数据之前，先读取该组的 `status`。当某组提供方不可用时，该组返回 `"unavailable"` 且计量为 `null`，而另一组可以保持可用。`null` 的计量不代表零用量，也不代表无限资源。`measuredAt` 标识快照时间。
 
+## 托管服务器容量
+
+每份订阅购买一台托管服务器。容器的 CPU 与内存上限共享这台服务器，不会为每个项目分配新的 VM。请通过[服务器 API](/docs/api/servers) 读取实测用量并评估升级。
+调整规格的预览会列出受影响的项目，应用时要求明确确认重启。worker 会保留已停止的应用，并在报告完成前核验提供方分配。
+
 ## 加购包与客户门户
 
-`GET /topup-packs` 列出来自同一目录的一次性点数加购包；
+预付费服务器套餐会以 `409 BILLING_TOPUPS_NOT_APPLICABLE` 拒绝算力加购。
+对符合条件的计量式套餐，`GET /topup-packs` 列出一次性点数加购包。
 `POST /topup` 为其中一包打开结账页。以此方式购买的点数叠加在套餐额度之上；只有未用完的已购余量能在续订后保留。结账与计费状态中的加购资格要求持有生效中或试用期内的付费订阅，且 Oblien 当前权益为 `active` 或 `credit_exhausted`。已过期或逾期未付的权益无法凭借陈旧的"生效中"订阅记录获取资格；权益读取不可用时会阻止购买。
 加购不能提高资源/项目/构建限制，也不能激活订阅。
 Openship 从不自行重置或赠送点数。
 
 `POST /portal` 返回 `{ portalUrl }`，指向该组织的账单、支付方式与取消入口。与 cancel/resume 一样，它需要 `billing:admin`，因为托管门户可以停止续订。它绝不会暴露 API 密钥所有者的计费门户。共享的旧式计费必须先拆分，才能继续进行管理或购买。
+
 在新购买被禁用时，门户/取消/恢复仍然可用。计费状态中的 `capabilities` 对象会报告哪些操作可用。删除组织仍然需要联系支持团队，以协调提供方计费的关闭与资源清理。
+
+## 已连接账号的报告
+
+传入 `{ month: "2026-11" }` 读取已存储的报告。加上 `scopes: "all"` 可以把 Azure 资源组报告也包含进来，即使存在订阅总额。只对同一币种内不重叠的 scope 求和。列出报告绝不会发起提供方导入。
+
+管理员可以用 `{ credentialId, month }` 为一个已选择加入的账号导入报告。请分别检查 `costAccess`、`usageAccess` 与 `invoiceAccess`。如果某次刷新失败，`previousCostsAt`、`previousUsageAt` 或 `previousInvoicesAt` 会标识所保留数据的时间戳。参见[提供方访问要求](/docs/guides/cloud-account-destinations#已连接提供方的计费)。
 
 ## 操作
 
@@ -171,18 +305,58 @@ Openship 从不自行重置或赠送点数。
 | 操作 | SDK | REST API |
 | --- | --- | --- |
 | 读取套餐目录，可按语言本地化。 | `billing.listPlans(input?)` | `GET /api/billing/plans`<br />`Handler authentication` |
-| 读取当前计费状态。 | `billing.getState()` | `GET /api/billing/state`<br />`billing:read` |
+| 读取当前计费状态。 | `billing.getState(input?)` | `GET /api/billing/state`<br />`billing:read` |
+| 读取组织内所有托管服务器的提供方点数告警，读取失败的订阅会单独标识。 | `billing.getCreditAlerts()` | `GET /api/billing/credit-alerts`<br />`billing:read` |
 | 校验本组织的一次结账及其点数发放。 | `billing.getCheckout(input)` | `GET /api/billing/checkout`<br />`billing:read` |
-| 读取计算用量、edge 流量与带宽限制。 | `billing.getResources()` | `GET /api/billing/resources`<br />`billing:read` |
-| 读取订阅与续订状态。 | `billing.getSubscription()` | `GET /api/billing/subscription`<br />`billing:read` |
-| 创建订阅结账或订阅变更。 | `billing.createSubscription(input)` | `POST /api/billing/subscription`<br />`billing:write` |
-| 在付费周期结束时停止续订。 | `billing.cancelSubscription()` | `POST /api/billing/cancel`<br />`billing:admin` |
-| 恢复已排定的订阅续订。 | `billing.resumeSubscription()` | `POST /api/billing/resume`<br />`billing:admin` |
+| 列出未完成的服务器付款及其已保存的报价条款与经过核验的恢复操作。不会发起付款，也不暴露托管 URL。 | `billing.listCheckouts(input?)` | `GET /api/billing/checkouts`<br />`billing:read` |
+| 恢复所指的那笔已保存结账，或报告它已提交或已过期。仍需浏览器完成付款授权。 | `billing.resumeCheckout(input)` | `POST /api/billing/checkout/resume`<br />`billing:write` |
+| 请求提供方确认取消一笔未完成的容量结账。结果未知时保持可跟踪、可重试。 | `billing.cancelCheckout(input)` | `POST /api/billing/checkout/cancel`<br />`billing:admin` |
+| 读取计算用量、edge 流量与带宽限制。 | `billing.getResources(input?)` | `GET /api/billing/resources`<br />`billing:read` |
+| 读取订阅与续订状态。 | `billing.getSubscription(input?)` | `GET /api/billing/subscription`<br />`billing:read` |
+| 在不购买的情况下为 Custom 服务器估算月价与用量额度。 | `billing.quoteCustomPlan(input)` | `GET /api/billing/subscription/quote`<br />`billing:read` |
+| 为新的或已终止的服务器订阅发起托管结账。 | `billing.createSubscription(input)` | `POST /api/billing/subscription`<br />`billing:write` |
+| 保存一个会过期的提供方报价，含按比例折算、生效日期与受影响项目的重启评审；不收费。 | `billing.previewSubscriptionChange(input)` | `POST /api/billing/subscription/change/preview`<br />`billing:write` |
+| 确认一份已保存的套餐变更报价与重启同意。升级在付款后生效；降级等到付费续订。 | `billing.confirmSubscriptionChange(input)` | `POST /api/billing/subscription/change`<br />`billing:admin` |
+| 读取所选服务器的提供方套餐变更与容量更新状态。 | `billing.getSubscriptionChange(input)` | `GET /api/billing/subscription/change`<br />`billing:read` |
+| 在保留底层订阅的前提下，取消一条待生效且可取消的变更。 | `billing.cancelSubscriptionChange(input)` | `POST /api/billing/subscription/change/cancel`<br />`billing:admin` |
+| 在付费周期结束时停止续订。 | `billing.cancelSubscription(input?)` | `POST /api/billing/cancel`<br />`billing:admin` |
+| 恢复已排定的订阅续订。 | `billing.resumeSubscription(input?)` | `POST /api/billing/resume`<br />`billing:admin` |
 | 创建点数加购结账。 | `billing.createTopup(input)` | `POST /api/billing/topup`<br />`billing:write` |
 | 列出可用的点数加购包。 | `billing.listTopupPacks()` | `GET /api/billing/topup-packs`<br />`billing:read` |
-| 创建计费门户会话。 | `billing.createPortal()` | `POST /api/billing/portal`<br />`billing:admin` |
+| 创建计费门户会话。 | `billing.createPortal(input?)` | `POST /api/billing/portal`<br />`billing:admin` |
 | 读取请求周期的计费用量。 | `billing.getUsage(input?)` | `GET /api/billing/usage`<br />`billing:read` |
-| 读取详细的额度分配与消耗。 | `billing.listAllowanceDetail()` | `GET /api/billing/allowances`<br />`billing:read` |
+| 读取详细的额度分配与消耗。 | `billing.listAllowanceDetail(input?)` | `GET /api/billing/allowances`<br />`billing:read` |
+
+### Actions 预算
+
+| 操作 | SDK | REST API |
+| --- | --- | --- |
+| 读取独立的预付费 Actions 余额、runner 费率与最近的充值记录。金额以 unitsPerDollar 计；不会创建命名空间或结账。 | `billing.getActionsBudget()` | `GET /api/billing/actions`<br />`billing:read` |
+| 用经过核验的提供方回执核对一笔自有 Actions 购买。返回付款状态，不含支付 URL。 | `billing.getActionsPurchase(input)` | `GET /api/billing/actions/purchase`<br />`billing:read` |
+| 用已批准的充值金额与幂等键发起一笔预付费 Actions 结账。要求已配置的 Cloud 计费与有效的实时用量费率。 | `billing.createActionsCheckout(input)` | `POST /api/billing/actions/checkout`<br />`billing:write` |
+| 恢复最初的 Actions 结账，不产生另一笔付款。要求已配置的 Cloud 计费与有效的实时用量费率。 | `billing.resumeActionsCheckout(input)` | `POST /api/billing/actions/checkout/resume`<br />`billing:write` |
+
+### 托管管理（Manage）
+
+| 操作 | SDK | REST API |
+| --- | --- | --- |
+| 读取托管管理定价、试用资格、访问权限与已连接服务器额度。 | `billing.getManagement()` | `GET /api/billing/manage`<br />`billing:read` |
+| 以经验证的工作区所有者身份开始一个月的 Manage Basic 试用。无需银行卡。 | `billing.startManagementTrial()` | `POST /api/billing/manage/trial`<br />`billing:admin` |
+| 用幂等键创建或恢复 Manage 结账，或为一次额度变更报价。 | `billing.purchaseManagement(input)` | `POST /api/billing/manage/checkout`<br />`billing:admin` |
+| 确认评审过的额度报价；付费升级只有在结算后才生效。 | `billing.confirmManagementChange(input)` | `POST /api/billing/manage/change`<br />`billing:admin` |
+| 恢复已保存的 Manage 结账，不产生另一笔付款。 | `billing.resumeManagementCheckout()` | `POST /api/billing/manage/checkout/resume`<br />`billing:admin` |
+| 取消一条待生效的额度变更，不结束当前付费周期。 | `billing.cancelManagementChange()` | `POST /api/billing/manage/change/cancel`<br />`billing:admin` |
+| 取消已保存的未付款 Manage 结账。 | `billing.cancelManagementCheckout()` | `POST /api/billing/manage/checkout/cancel`<br />`billing:admin` |
+| 停止 Manage 续订；客户的工作负载与数据仍留在其基础设施上。 | `billing.cancelManagementSubscription()` | `POST /api/billing/manage/cancel`<br />`billing:admin` |
+| 在覆盖条款仍然有效期间，以经过核验的已保存价格恢复续订。 | `billing.resumeManagementSubscription()` | `POST /api/billing/manage/resume`<br />`billing:admin` |
+| 打开 Manage 订阅的支付详情与账单。 | `billing.createManagementPortal()` | `POST /api/billing/manage/portal`<br />`billing:admin` |
+
+### 提供方账单
+
+| 操作 | SDK | REST API |
+| --- | --- | --- |
+| 列出月度账号报告，含费用、用量、账单摘要与访问状态。 | `billing.listProviderBilling(input)` | `GET /api/billing/provider-reports`<br />`billing:read` |
+| 从所选提供方账号导入一个月的账单数据。 | `billing.importProviderBilling(input)` | `POST /api/billing/provider-reports/import`<br />`billing:admin` |
 
 ### HTTP 端点
 
@@ -191,4 +365,26 @@ Openship 从不自行重置或赠送点数。
 | 接收经过认证的 Oblien 计费事件。 | HTTP only | `POST /api/billing/oblien-webhook`<br />`Handler authentication` |
 | 已退役的 Stripe webhook；返回 410，不影响计费。 | HTTP only | `POST /api/billing/webhook/stripe`<br />`Handler authentication` |
 
+### 托管账号管理
+
+| 操作 | SDK | REST API |
+| --- | --- | --- |
+| 为所选的合作伙伴命名空间打开一个一次性的控制台链接。要求经过授权的组织管理员与一个已登录的浏览器会话。 | HTTP only | `POST /api/billing/namespace-link`<br />`billing:admin` |
+| 在票据绑定的命名空间内，用短时效的合作伙伴订单票据换取报价或结账。 | HTTP only | `POST /api/billing/namespace-purchase`<br />`Handler authentication` |
+
 {/* api-operations:end */}
+
+## 从 CLI 管理
+
+这些命令使用你所选 Openship 上下文中的活动组织。它们与控制台使用相同的付费额度与授权检查。
+
+```bash
+openship billing manage get
+openship billing manage purchase --servers 3 --idempotency-key manage-purchase-0001
+openship billing manage apply QUOTE_ID --yes
+openship billing manage checkout resume
+openship billing manage checkout cancel --yes
+openship billing manage cancel --yes
+```
+
+`purchase` 对新订阅返回支付 URL，对既有订阅返回一份报价。在 `apply` 之前请核对其应付金额。`cancel` 终止续订；工作负载与数据仍留在你的服务器上。用 `resume` 按已保存的条款恢复续订，用 `cancel-change` 取消一条待生效变更，或用 `portal` 查看支付详情。

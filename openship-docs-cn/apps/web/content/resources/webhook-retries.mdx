@@ -1,0 +1,41 @@
+---
+title: "如何重试一个 Webhook 而不把它处理两遍"
+description: "复现一次丢失的确认应答，并用同一事件的两次投递测试持久化收件箱。"
+date: "2026-12-16"
+category: "工程"
+imageAlt: "PostgreSQL 只存下事件 evt_17 的一份副本"
+author: "Openship 团队"
+---
+
+Webhook 发送方可能在你的应用已经提交完工作之后才超时。这时候的重试，等于把一件你已经接受过的东西又投递了一遍。给每个通过验证的事件一个持久身份，只持久化一次，并在提交成功之后尽快应答。
+
+## 演练一次重复投递
+
+这个 PostgreSQL 例子用一张临时表，在同一批里做两次完全相同的投递，模拟的是验证之后的数据库决策。来源账号与提供方也是键的一部分，这样两个互不相干的账号可以各自独立接收同一个事件 ID。
+
+```sql
+CREATE TEMP TABLE inbox (
+  provider text, account text, event_id text,
+  PRIMARY KEY (provider, account, event_id)
+);
+INSERT INTO inbox VALUES
+  ('demo', 'shop-a', 'evt_17'),
+  ('demo', 'shop-a', 'evt_17')
+ON CONFLICT DO NOTHING
+RETURNING account, event_id;
+SELECT count(*) FROM inbox;
+```
+
+## 看看返回了哪些行
+
+只返回一行，最终计数是一。真实的处理函数里，要存下足够的已验证载荷或一个持久引用，才能处理这个事件。提交失败时，返回一个失败应答，好让发送方在支持重试的时候再来。如果完全相同的重复项已经安全入库，直接应答即可，不要再排一个任务。
+
+## 想清楚一次重试意味着什么
+
+相信一次投递之前，先按提供方的说明验签。账号范围要从通过验证的集成里推导出来。不要把原始载荷或签名密钥写进日志。
+
+第二个事件 ID 仍可能描述同一笔业务动作。一个收据任务可以为一张发票预留一个唯一操作，并在每次尝试时把同一个操作 ID 交给邮件提供方。测试一下发出发票与标记完成之间的空档。给失败的投递准备一套重放流程——有的提供方会自动重试，有的需要你手动重发。
+
+[顺着日志追踪每一次投递](/docs/guides/logs-monitoring)
+
+参考 · [Stripe Webhook](https://docs.stripe.com/webhooks) · [GitHub Webhook 投递](https://docs.github.com/en/webhooks/using-webhooks/best-practices-for-using-webhooks)

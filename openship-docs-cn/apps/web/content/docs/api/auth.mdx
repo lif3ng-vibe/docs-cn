@@ -13,9 +13,16 @@ import { TypeTable } from 'fumadocs-ui/components/type-table';
 
 最后一条路由 `GET|POST /api/auth/*` 会把原始请求转发给 Better Auth 的处理器。普通登录流程所需的一切都在这里——本模块没有单独的 schema，因为请求与响应的形状由 Better Auth 决定。它提供的端点（全部位于 `/api/auth` 下）包括：
 
-- **凭据登录**——`POST /sign-in/email`、`POST /sign-up/email`、`POST /sign-out`、`POST /forget-password`、
-  `POST /reset-password`、`POST /verify-email`。密码为 8–128 个字符；只有在配置了 SMTP 时才会发送重置与验证邮件。
-- **OAuth**——`POST /sign-in/social` 与 `GET /callback/:provider`，面向 GitHub 和 Google（各自仅在配置了对应的客户端 ID/密钥时启用）。
+- **凭据登录**——`POST /sign-in/email`、`POST /sign-up/email` 与 `POST /sign-out`。密码为 8–128 个字符。邮箱验证与密码重置通过 `POST /email-otp/send-verification-otp`、`POST /email-otp/verify-email` 和
+  `POST /email-otp/reset-password` 使用验证码完成；投递依赖可用的实例邮件或 Cloud 邮件。
+- **OAuth 与 OIDC**——`POST /sign-in/social` 与 `GET /callback/:provider`，面向 GitHub 和 Google（各自仅在配置了对应的客户端 ID/密钥时启用）；另外还有 `POST /sign-in/oauth2`（`providerId: "oidc"`）与
+  `GET /oauth2/callback/oidc`，在配置了 `OIDC_ISSUER`、`OIDC_CLIENT_ID` 和
+  `OIDC_CLIENT_SECRET` 时面向通用 OpenID Connect 提供方。
+- **通行密钥**——`GET /passkey/generate-register-options`、`POST /passkey/verify-registration`、
+  `GET /passkey/generate-authenticate-options`、`POST /passkey/verify-authentication`、
+  `GET /passkey/list-user-passkeys` 与 `POST /passkey/delete-passkey`。请通过 Better Auth 的浏览器客户端完成 WebAuthn 流程；直接发送原始凭据永远无法替代它。
+- **两步验证**——`POST /two-factor/enable` 会在校验当前密码后返回认证器 URI 与恢复码。`POST /two-factor/verify-totp` 用于确认注册或一次待完成的登录。`POST /two-factor/verify-backup-code` 用于核销一个恢复码。关闭保护（`POST /two-factor/disable`）与重新生成恢复码（`POST /two-factor/generate-backup-codes`）都需要当前密码。仅有 OAuth 登录方式的账号可以通过
+  `POST /account-security/set-password` 配合一个较新的已认证会话来首次设置密码。
 - **组织**——`/organization/*`：创建、`set-active`、`list`、`invite-member`、`accept-invitation`、
   `update-member-role`、`remove-member`、`leave` 等。成员列表读取另有额外保护，受限/成员角色无法读取管理员层级的数据。
 - **MCP OAuth 2.1**——`/mcp/authorize`、`/mcp/token`、`/mcp/register`（动态客户端注册）、
@@ -26,6 +33,8 @@ import { TypeTable } from 'fumadocs-ui/components/type-table';
 Better Auth 的组织插件只携带角色标签（`owner`、`admin`、`member` 或 `restricted`）。
 其余 API 的实际授权依据资源授权进行解析——参见[权限](/docs/security/permissions)。
 </Callout>
+
+对启用了两步验证的账号，主登录流程会返回 `{ "twoFactorRedirect": true }`，而不是一个可用的会话。请保留已签名的挑战 cookie，并提交认证器代码或恢复码；只有验证成功才会签发会话。社交登录回调会重定向到控制台的 `/two-factor` 页面，并在验证完成后继续前往经验证的目标地址。账号安全端点只在托管本地账号的部署形态下可用，包括 Openship Cloud 的账号服务与自托管 VPS 安装。参见[鉴权与会话](/docs/security/auth#两步验证)。
 
 ## 获取当前会话
 

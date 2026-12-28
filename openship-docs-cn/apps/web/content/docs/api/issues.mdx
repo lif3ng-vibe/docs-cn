@@ -31,6 +31,13 @@ curl "$OPENSHIP_URL/api/issues?status=open" \
 每个问题都包含其严重程度、来源、目标、消息以及受支持的处置动作（如有）。
 计数按 `outage`、`actionRequired`、`advisory` 和 `total` 分组。
 
+## 清除已解决的历史
+
+桌面端与自托管的组织所有者/管理员可以调用 `ship.issues.clearHistory()`
+（或 `DELETE /api/issues/history`）。响应为 `{ deleted: number }`。这会永久删除当前组织中已解决的事故，包括超出信息流上限的历史记录。活动事故、之后的恢复记录、其他组织、审计日志与通知
+不受影响。列表响应会为当前调用方暴露 `canClearHistory`；只读与受限凭据无法使用该操作。控制台要求确认，
+`openship monitoring clear-history --yes` 则在 CLI 上暴露同一操作。
+
 ## 检查工作负载健康
 
 <Tabs items={['SDK', 'REST API']} groupId="api-transport" persist>
@@ -78,9 +85,10 @@ curl "$OPENSHIP_URL/api/issues/health" \
 | --- | --- | --- |
 | 读取可见的活跃或已解决问题及其建议操作。 | `issues.list(input?)` | `GET /api/issues`<br />`project:list` |
 | 按严重程度读取问题计数。 | `issues.summary()` | `GET /api/issues/summary`<br />`project:list` |
-| 读取缓存的工作负载健康快照。 | `issues.health()` | `GET /api/issues/health`<br />`project:list` · 自托管 |
-| 在不启用调度器的情况下刷新当前工作负载健康。 | `issues.scanHealth()` | `POST /api/issues/health/scan`<br />`project:list` · 自托管 |
+| 读取缓存的工作负载健康快照。 | `issues.health()` | `GET /api/issues/health`<br />`project:list` |
+| 在不启用调度器的情况下刷新当前工作负载健康。 | `issues.scanHealth()` | `POST /api/issues/health/scan`<br />`project:list` |
 | 运行适用的问题检查器，或仅运行容器/服务器健康检查。 | `issues.rescan(input?)` | `POST /api/issues/rescan`<br />`job:write` · 自托管 |
 | 读取问题重新扫描的状态。 | `issues.rescanStatus()` | `GET /api/issues/rescan/status`<br />`job:read` · 自托管 |
+| 永久清除当前组织中已解决的事故历史；保留活动事故与其后的恢复记录。仅限所有者/管理员。 | `issues.clearHistory()` | `DELETE /api/issues/history`<br />`project:admin` · 自托管 |
 
 {/* api-operations:end */}

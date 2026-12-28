@@ -8,7 +8,7 @@ import { TypeTable } from "fumadocs-ui/components/type-table";
 通知 API 决定由谁、以何种方式收到诸如部署失败、SSL 证书即将过期等事件的消息。你可以注册**渠道**（告警发往何处——邮件、Webhook（网络回调）、Slack、Discord、Microsoft Teams 或应用内铃铛）、开关**订阅**（哪些事件类别送达哪个渠道）、为组织新成员设置全局**默认项**，以及读取**投递记录**（铃铛图标背后的告警信息流）。在控制台中对应 **Settings → Notifications** 页面。渠道、订阅与投递记录按用户维度隔离；默认项按组织维度隔离。
 
 <Callout title="每个实例均可用" type="info">
-  该模块在自托管与云端实例上均内置提供。没有专门的 `openship` CLI 命令——请通过控制台或直接调用这些端点来管理通知。
+  该模块在自托管与云端实例上均内置提供。请通过控制台、[通知 CLI](/docs/cli/reference/notification) 或下方的端点来管理通知。
 </Callout>
 
 ## 事件类别
@@ -72,7 +72,7 @@ curl -X POST "$OPENSHIP_URL/api/notifications/channels" \
 <TypeTable
   type={{
     kind: {
-      type: '"email" | "webhook" | "in_app" | "slack" | "discord" | "msteams" | "telegram"',
+      type: '"email" | "webhook" | "in_app" | "slack" | "discord" | "msteams" | "telegram" | "x"',
       description: "渠道类型。其他取值一律拒绝。",
       required: true,
     },
@@ -145,7 +145,17 @@ curl -X POST "$OPENSHIP_URL/api/notifications/channels" \
   `https://api.telegram.org/bot<token>/getUpdates` 并读取 `result[].message.chat.id`——群组 id 为负数。编辑 Telegram 渠道但不重新提交 `botToken` 时，会继续沿用已存储的令牌。
 </Callout>
 
-新渠道默认 `enabled: true`。`in_app` 渠道立即就是 `verified` 状态；其他类型初始均未验证，必须先（通过一次测试发送）完成验证才能投递——用 `PATCH` 翻转 `verified`。
+<Callout title="连接一个 X 账号" type="info">
+  `x` 渠道以空的 `config` 创建；令牌绝不会来自请求。调用
+  `ship.notifications.authorizeX(channelId)`（`POST /api/notifications/channels/:id/x/authorize`），并以渠道所有者身份在已登录 OpenShip 的浏览器中打开返回的 `authorizeUrl`。批准后，X 会重定向到
+  `/api/notifications/x/callback`，它会检查所有者、一次性的十分钟 state 与 PKCE
+  verifier，加密存储令牌并返回设置 → 通知。响应会报告连接状态与账号身份。发送一次测试来验证该渠道。
+
+  运营者需要注册一个启用了 OAuth 2.0、具备读写权限的 X 应用，回调 URL 设为 `<public API URL>/api/notifications/x/callback`，然后设置 `X_CLIENT_ID`（对保密的 "Web App" 客户端还要设置
+  `X_CLIENT_SECRET`）。发帖是**公开的**：一条 X 帖子会携带事件标题与描述、项目与服务名称，以及站点 origin。私信、URL 路径、查询字符串与日志摘录不会出现在帖子中。X 绝不会作为组织默认目的地。
+</Callout>
+
+新渠道默认 `enabled: true`。`in_app` 渠道立即就是 `verified` 状态；其他类型初始均未验证。一次成功的测试投递即可验证该渠道。只有服务器能设置 `verified`。
 
 ## 更新渠道
 
@@ -219,6 +229,27 @@ curl -X PUT "$OPENSHIP_URL/api/notifications/subscriptions" \
   }}
 />
 
+### 应用失败订阅
+
+对工作区中你可以访问的所有项目，使用 `application.failure`。要订阅单个项目，在后面加冒号与其项目 ID。例如，把 `proj_123` 与 `chan_123` 换成你的项目与渠道 ID：
+
+```bash
+openship notification channel list
+openship notification subscription set application.failure:proj_123 --channel chan_123
+openship notification subscription list
+```
+
+项目订阅不会停用既有的工作区级订阅。你的应用还需要[写入一条结构化的失败行](/docs/guides/logs-monitoring#application-failure-alerts)。
+
+如果一次扫描中同一项目有多个失败分组到期，OpenShip 会为每个已订阅渠道发送一条告警。主失败保留其惯用的 `level`、`journey`、`code` 与 `count` 字段。
+错误的优先级高于警告，其次按更高计数优先。Webhook 消费方可以在 `payload.additionalFailures` 中读取其他最多 63 个分组的同样四个字段。只有一个失败分组时会省略该数组。`payload.scannedAtMs` 是以 Unix 毫秒计的扫描时间。参见[提醒计划](/docs/guides/logs-monitoring#when-you-get-a-reminder)。
+
+### 慢响应订阅
+
+先在项目上启用 **Top Paths**。工作区使用 `application.slow`，单个项目使用 `application.slow:proj_123`。每条通知会归组到期的路由。
+`payload.route`、`payload.maxMs` 与 `payload.count` 描述最慢的那条。`payload.additionalRoutes` 列出其余的。
+参见[慢响应告警](/docs/guides/logs-monitoring#slow-response-alerts)。
+
 ## 组织默认项
 
 默认项为组织新成员预填订阅网格。设置默认项仅管理员可用（`notifications:admin`）；读取则不受限。
@@ -240,7 +271,7 @@ PUT /api/notifications/defaults
       required: true,
     },
     defaultChannelKind: {
-      type: '"email" | "webhook" | "in_app" | "slack" | "discord" | "msteams" | "telegram"',
+      type: '"email" | "webhook" | "in_app" | "slack" | "discord" | "msteams" | "telegram" | "x"',
       description: "默认项路由到哪种渠道类型。",
       default: '"email"',
     },
@@ -274,12 +305,18 @@ curl "$OPENSHIP_URL/api/notifications/deliveries?unseen=true&limit=20" \
 </Tab>
 </Tabs>
 
+要读取更早的投递，把上一页最后一条投递的 ID 作为 `before` 传入，并携带相同的过滤条件与 limit。结果仍限定在已登录用户、活动组织与当前项目权限之内。新的投递不会移动较旧的页。空响应表示没有更早的可见投递，或该游标已被保留策略清除；省略 `before` 可从最新一页刷新。读取历史不会把投递标记为已读。
+
 <TypeTable
   type={{
     unseen: {
       type: "boolean",
       description: "传 ?unseen=true 只返回未读投递。",
       default: "false",
+    },
+    before: {
+      type: "string",
+      description: "上一页的最后一条投递 ID。省略则返回最新一页。",
     },
     limit: {
       type: "integer",
@@ -292,7 +329,7 @@ curl "$OPENSHIP_URL/api/notifications/deliveries?unseen=true&limit=20" \
 ## 错误
 
 <Callout title="400 —— 渠道无效或字段缺失" type="warn">
-  `kind` 不属于 `email`/`webhook`/`in_app`/`slack`/`discord`/`msteams`/`telegram`、`label`
+  `kind` 不属于 `email`/`webhook`/`in_app`/`slack`/`discord`/`msteams`/`telegram`/`x`、`label`
   缺失，或 `config` 未通过对应 kind 的校验（邮箱格式错误、Webhook URL 不是
   `http(s)`、Slack URL 不是 `https://hooks.slack.com/...`、Discord URL 不是
   `https://discord.com/api/webhooks/...`、Teams URL 不是 https Workflow 或
@@ -307,6 +344,8 @@ curl "$OPENSHIP_URL/api/notifications/deliveries?unseen=true&limit=20" \
 
 {/* api-operations:start */}
 
+### 资源方法
+
 | 操作 | SDK | REST API |
 | --- | --- | --- |
 | 列出支持的通知类别与事件。 | `notifications.categories()` | `GET /api/notifications/categories`<br />`notifications:read` |
@@ -320,8 +359,15 @@ curl "$OPENSHIP_URL/api/notifications/deliveries?unseen=true&limit=20" \
 | 统计用户未读通知数。 | `notifications.unseenCount()` | `GET /api/notifications/deliveries/unseen-count`<br />`notifications:read` |
 | 更新渠道配置或轮换凭据。 | `notifications.updateChannel(id, input)` | `PATCH /api/notifications/channels/:id`<br />`notifications:write` |
 | 测试渠道的投递配置。 | `notifications.testChannel(id)` | `POST /api/notifications/channels/:id/test`<br />`notifications:write` |
+| 开始把一个 X 账号连接到一个 X 渠道；返回 X 同意 URL。 | `notifications.authorizeX(id)` | `POST /api/notifications/channels/:id/x/authorize`<br />`notifications:write` |
 | 移除投递渠道。 | `notifications.removeChannel(id)` | `DELETE /api/notifications/channels/:id`<br />`notifications:write` |
 | 移除订阅。 | `notifications.removeSubscription(id)` | `DELETE /api/notifications/subscriptions/:id`<br />`notifications:write` |
 | 将所选通知标记为已读。 | `notifications.markSeen(id)` | `POST /api/notifications/deliveries/:id/seen`<br />`notifications:write` |
+
+### HTTP 端点
+
+| 操作 | SDK | REST API |
+| --- | --- | --- |
+| 以已登录的渠道所有者身份，用一次性 state 与 PKCE 完成 X 账号同意。 | 仅 HTTP | `GET /api/notifications/x/callback`<br />`notifications:write` · 桌面端、自托管、Cloud |
 
 {/* api-operations:end */}

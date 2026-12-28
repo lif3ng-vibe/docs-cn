@@ -59,6 +59,12 @@ await ship.projects.connectBundle("consumer_project", {
 
 ## 添加服务
 
+在**服务 → 添加 → 从仓库**（拓扑视图里也可用）中，从项目已连接的 GitHub 仓库里选择一个构建上下文与 Dockerfile。浏览器使用项目的分支。仓库浏览不可用时，你也可以手动输入路径。控制台里的这两处路径都以仓库根为起点；Dockerfile 必须位于所选上下文之内。没有连接仓库的项目会提供一个跳转到其源设置的链接。
+
+保存会创建服务配置。之后用它常规的**部署**操作，在项目的部署目标上构建并启动它，包括自托管与 Cloud 服务器。这与既有 Compose 服务使用相同的服务 API 和构建流水线。目录镜像、自定义镜像以及到既有服务的连接仍是独立的源选择。
+
+控制台会把所选路径转换为既有的 API 约定：`build` 相对于项目的 Compose 目录，`dockerfile` 相对于该构建上下文。对于一个根目录为 `deploy/compose` 的项目，选择 `apps/api` 与 `apps/api/Dockerfile.prod` 会发送 `build: "../../apps/api"` 与 `dockerfile: "Dockerfile.prod"`。
+
 服务行是一个联合类型：`kind: "compose"` 使用容器字段（image、build、ports……），而
 `kind: "monorepo"` 使用子应用构建字段（rootDirectory、framework……）。两组字段都被接受
 且均可选；`kind` 决定哪一组是事实来源。未知键会被拒绝。
@@ -108,7 +114,7 @@ curl -X POST "$OPENSHIP_URL/api/projects/proj_123/services" \
     environment: { type: 'Record<string, string>', description: '固化进服务的 Compose 环境默认值。更新时该 map 采用合并而非整体替换，且接受 null——参见更新服务。' },
     volumes: { type: 'string[]', description: '卷映射（最多 50 条，每条 ≤500 字符）。' },
     command: { type: 'string', description: '覆盖容器命令（上限 1000）。' },
-    advanced: { type: 'object', description: '扩展的 compose 设置。目前是一个 healthcheck 块：{ test, interval, timeout, retries, startPeriod, disable }。未知键会被拒绝。' },
+    advanced: { type: 'object', description: '扩展的 Compose 设置，包括 healthcheck、readiness 与 extraHosts（主机名到 IPv4/IPv6 地址或 Docker host-gateway）。未知键会被拒绝；null 会移除单个设置项。' },
     exposed: { type: 'boolean', description: '该服务是否有公开路由。' },
     exposedPort: { type: 'string', description: '要公开暴露的容器端口（上限 50）。' },
     domain: { type: 'string', description: '该服务的免费子域名标签（上限 255）。' },
@@ -267,15 +273,42 @@ await ship.services.mergeEnvVars("proj_123", "svc_456", {
 ```
 
 `GET .../env` 只列出服务覆盖行（机密值打码）。
+
+要从服务编辑器更新一个共享项目源，先用同样的部分编辑调用
+`POST .../env/review`（`services.reviewEnvVars`）。
+它返回 `changes`，其中包含每个可编辑的 `key`、其 `projectKey`、受影响的服务
+名称与键，以及一个不透明的 `revision`。值本身永不返回。把这些变更展示给用户确认，然后把原始编辑连同以下内容发送给 `PATCH .../env`：
+
+```ts
+const edit = {
+  environment: "production" as const,
+  upserts: [{ key: "LOG_LEVEL", value: "info", sourceId: null }],
+  deletes: [],
+};
+const review = await ship.services.reviewEnvVars("proj_123", "svc_456", edit);
+// Display review.changes and let the user choose shared keys before saving.
+const selectedKeys = review.changes.map(change => change.key);
+await ship.services.mergeEnvVars("proj_123", "svc_456", {
+  ...edit,
+  ...(selectedKeys.length ? { shared: { keys: selectedKeys, revision: review.revision } } : {}),
+});
+```
+
+省略 `shared` 即只保存服务级覆盖。选中的键会一次性更新其既有的
+项目源；未选中的编辑仍保留在服务本地。需要项目写权限。过期的审核会返回 `ENVIRONMENT_CHANGED`，不会产生部分
+写入。响应会列出 `affectedServices`；用既有的 apply/redeploy
+操作更新它们正在运行的容器。仓库文件保持不变。
+该变更作用于项目范围：继承了这些值的项目应用也会在它们的下一次部署时收到。
+
 `PUT .../env` **整体替换**某个环境的这些覆盖——发送你想保留的每一条
-覆盖。这两个端点都不代表继承而来的 Compose 层或
-共享项目层。
+覆盖。这个替换端点只写服务覆盖层。
 
 ```
 GET /api/projects/:id/services/:serviceId/env
 PUT /api/projects/:id/services/:serviceId/env
 GET /api/projects/:id/services/:serviceId/environment
 PATCH /api/projects/:id/services/:serviceId/env
+POST /api/projects/:id/services/:serviceId/env/review
 ```
 
 <Tabs items={['SDK', 'REST API']} groupId="api-transport" persist>
@@ -405,7 +438,8 @@ curl -X POST "$OPENSHIP_URL/api/projects/proj_123/services/svc_456/env-reveal" \
 | 接受旧版源审核并保留已保存的环境值。 | `services.acceptDrift(parentId, id)` | `POST /api/projects/:id/services/:serviceId/drift/accept`<br />`project:service:write` |
 | 化解漂移时保留当前配置。 | `services.keepDrift(parentId, id)` | `POST /api/projects/:id/services/:serviceId/drift/keep`<br />`project:service:write` |
 | 读取生效的已保存服务环境，可选与 Docker 比对。 | `services.getEnvironment(parentId, id, input?)` | `GET /api/projects/:id/services/:serviceId/environment`<br />`project:service:read` |
-| 保存指定的服务覆盖项，不替换无关值。 | `services.mergeEnvVars(parentId, id, input)` | `PATCH /api/projects/:id/services/:serviceId/env`<br />`project:service:write` |
+| 保存指定的环境编辑，可选地更新经审核的共享项目值。 | `services.mergeEnvVars(parentId, id, input)` | `PATCH /api/projects/:id/services/:serviceId/env`<br />`project:service:write` |
+| 在更新共享环境值之前审核受影响的服务。 | `services.reviewEnvVars(parentId, id, input)` | `POST /api/projects/:id/services/:serviceId/env/review`<br />`project:service:write` |
 | 读取服务环境覆盖项，机密打码。 | `services.listEnvVars(parentId, id, input?)` | `GET /api/projects/:id/services/:serviceId/env`<br />`project:service:read` |
 | 应用服务环境变量变更。 | `services.setEnvVars(parentId, id, input)` | `PUT /api/projects/:id/services/:serviceId/env`<br />`project:service:write` |
 | 揭示经授权的服务环境值。 | `services.revealEnv(parentId, id, input)` | `POST /api/projects/:id/services/:serviceId/env-reveal`<br />`project:service:write` |

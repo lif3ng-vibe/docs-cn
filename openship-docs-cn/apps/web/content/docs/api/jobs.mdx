@@ -4,10 +4,22 @@ description: 创建命令任务、运行它们，并查看计划与结果。
 ---
 
 任务（job）在一台或多台已授权服务器上运行命令。任务可以手动运行、按 cron 计划运行、在指定时间
-运行一次，或响应已配置的事件。这一面（surface）要求自托管安装。
+运行一次，或响应已配置的事件。自托管任务面向已连接的服务器。
+托管任务可以面向组织托管的 Cloud 服务器，或其通过 Openship Manage 接入的自有服务器，使用相同的操作与调度器。
 
 任务方法使用任务的 **`key`**。运行方法使用**运行 ID**（run ID）。写入命令任务还需要对每台目标
-服务器的管理访问权限。
+服务器的管理访问权限。同一个目标权限同时保护配置、
+运行历史与输出。即使是客户管理员，Cloud 也不暴露内部系统任务。
+
+Cloud 用户可以把一台托管服务器与项目共享，或创建一台带独立订阅的专用服务器。命令使用该服务器的容量与用量额度。需要一份生效中的订阅、可用的余额与一台运行中的服务器；执行任务绝不会开通服务器。手动触发的计费拒绝会返回 `CLOUD_BILLING_BLOCKED`，并附带目标的 `workspaceId` 与 `serverId`。
+定时尝试会把失败记录进运行历史。
+
+Manage 任务通过已保存的客户 SSH 连接执行，并使用该 SSH 用户的权限。
+它们要求每个已连接目标都有生效中的 Manage 访问权。所有权、目标资格与
+计费访问会在每次尝试（包括重试）以及获取连接时检查。
+SSH 目的地会经过校验，重连时会固定主机密钥。托管任务无法使用
+控制面主机、运营者 SSH 凭据或仅限迁移的连接。SSH 失败时，该次运行
+直接失败，不会回退到本地执行。Manage 访问过期后，已保存的任务仍然可读、可删除。
 
 ## 创建命令任务
 
@@ -112,16 +124,16 @@ curl -N "$OPENSHIP_URL/api/jobs/runs/run_123/stream" \
 
 | 操作 | SDK | REST API |
 | --- | --- | --- |
-| 流式读取一次任务运行的实时输出。 | `jobs.streamRun(id, options?)` | `GET /api/jobs/runs/:runId/stream`<br />`job:read` · 自托管 |
-| 列出可用的系统任务与自定义任务。 | `jobs.list()` | `GET /api/jobs`<br />`job:read` · 自托管 |
-| 创建带调度与目标配置的自定义命令任务。 | `jobs.create(input)` | `POST /api/jobs`<br />`job:write` · 自托管 |
-| 列出可触发自定义任务的事件。 | `jobs.triggerEvents()` | `GET /api/jobs/trigger-events`<br />`job:read` · 自托管 |
-| 连同任务一起读取已计划的备份保留策略。 | `jobs.backupSchedules()` | `GET /api/jobs/backup-schedules`<br />`job:read` · 自托管 |
-| 读取任务的配置与近期运行。 | `jobs.get(id)` | `GET /api/jobs/:key`<br />`job:read` · 自托管 |
-| 修改计划或自定义任务配置。 | `jobs.update(id, input)` | `PATCH /api/jobs/:key`<br />`job:write` · 自托管 |
-| 删除一个自定义任务；系统任务可以改为禁用。 | `jobs.remove(id)` | `DELETE /api/jobs/:key`<br />`job:write` · 自托管 |
-| 立即触发一个任务。 | `jobs.run(id)` | `POST /api/jobs/:key/run`<br />`job:write` · 自托管 |
-| 读取一个任务的运行历史。 | `jobs.listRuns(id, input?)` | `GET /api/jobs/:key/runs`<br />`job:read` · 自托管 |
-| 读取一次已记录的运行、结果与捕获的输出。 | `jobs.getRun(id)` | `GET /api/jobs/runs/:runId`<br />`job:read` · 自托管 |
+| 流式读取一次任务运行的实时输出。 | `jobs.streamRun(id, options?)` | `GET /api/jobs/runs/:runId/stream`<br />`job:read` |
+| 列出可用的系统任务与自定义任务。 | `jobs.list()` | `GET /api/jobs`<br />`job:read` |
+| 创建带调度与目标配置的自定义命令任务。 | `jobs.create(input)` | `POST /api/jobs`<br />`job:write` |
+| 列出可触发自定义任务的事件。 | `jobs.triggerEvents()` | `GET /api/jobs/trigger-events`<br />`job:read` |
+| 连同任务一起读取已计划的备份保留策略。 | `jobs.backupSchedules()` | `GET /api/jobs/backup-schedules`<br />`job:read` |
+| 读取任务的配置与近期运行。 | `jobs.get(id)` | `GET /api/jobs/:key`<br />`job:read` |
+| 修改计划或自定义任务配置。 | `jobs.update(id, input)` | `PATCH /api/jobs/:key`<br />`job:write` |
+| 删除一个自定义任务；系统任务可以改为禁用。 | `jobs.remove(id)` | `DELETE /api/jobs/:key`<br />`job:write` |
+| 立即触发一个任务。 | `jobs.run(id)` | `POST /api/jobs/:key/run`<br />`job:write` |
+| 读取一个任务的运行历史。 | `jobs.listRuns(id, input?)` | `GET /api/jobs/:key/runs`<br />`job:read` |
+| 读取一次已记录的运行、结果与捕获的输出。 | `jobs.getRun(id)` | `GET /api/jobs/runs/:runId`<br />`job:read` |
 
 {/* api-operations:end */}
