@@ -19,6 +19,7 @@ on:
           - all
           - codegraph
           - orca
+          - orca-mirror
           - mattpocock-skills
           - agency-agents
           - ai-coding-dictionary
