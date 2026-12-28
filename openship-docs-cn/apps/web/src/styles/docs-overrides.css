@@ -51,3 +51,18 @@
     display: none;
   }
 }
+
+/* DocsDetails（上游增量移植）：补充步骤折叠块 */
+.docs-details {
+  margin: 20px 0;
+  border: 1px solid var(--color-fd-border, var(--border, #e5e7eb));
+  border-radius: 12px;
+  padding: 12px 16px;
+}
+.docs-details summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.docs-details[open] summary {
+  margin-bottom: 8px;
+}
