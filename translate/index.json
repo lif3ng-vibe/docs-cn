@@ -1,0 +1,25 @@
+[
+  {
+    "workflow": "translate",
+    "issue": "36",
+    "runId": "52338329949",
+    "phase": "sync",
+    "archivedAt": "2026-12-28T16:58:54.039Z",
+    "sessionCount": 1,
+    "sid": [
+      "0cdd27cd-df2a-48be-ae16-db63c42f260d"
+    ],
+    "sessions": [
+      {
+        "projectKey": "-home-runner-work-docs-cn-docs-cn",
+        "file": "0cdd27cd-df2a-48be-ae16-db63c42f260d.jsonl",
+        "bytes": 2422825,
+        "kind": "main",
+        "mtimeMs": 1798477133936.985,
+        "firstPrompt": "你是本仓库（docs-cn hub）的文档站增量同步执行器。先读 .claude/skills/publishing-docs-cn/SKILL.md 的「CI 模式」节与目标站点项目内构建配方（README/SKILL），再读仓库根 sync-changes.json（检查脚本已算好的变更清单）。 任务参数： - 站点 slug：agency-agents（项目目录 ./agency-agents-docs-cn/；分支 translate/agency-agents 已就…"
+      }
+    ],
+    "skipped": [],
+    "firstPrompt": "你是本仓库（docs-cn hub）的文档站增量同步执行器。先读 .claude/skills/publishing-docs-cn/SKILL.md 的「CI 模式」节与目标站点项目内构建配方（README/SKILL），再读仓库根 sync-changes.json（检查脚本已算好的变更清单）。 任务参数： - 站点 slug：agency-agents（项目目录 ./agency-agents-docs-cn/；分支 translate/agency-agents 已就…"
+  }
+]
