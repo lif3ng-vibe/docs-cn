@@ -1,3 +1,9 @@
+---
+title: "在 LiteLLM 中使用 Black Forest Labs FLUX 图像生成"
+sidebar_label: "Black Forest Labs 图像生成"
+description: "在 Python SDK 或 AI 网关上用 FLUX Pro 1.1、FLUX Pro 1.1 Ultra 与 FLUX Dev 生成图像，设置 aspect_ratio、seed 与 safety_tolerance。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

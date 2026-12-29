@@ -206,13 +206,13 @@ lite claude disconnect work                          # 移除该凭据及其模�
 
 这份令牌有效期为一年，因此请在 `status` 显示的到期时间之前运行 `reconnect`。`disconnect` 不会在 Anthropic 侧吊销令牌，请到你的 Claude 账户中吊销它。
 
-把客户端指向其中一个模型即可，例如 `lite claude --model claude-subscription-sonnet`。要把这些子命令中的某个词作为提示词传给 Claude Code，先加一个 `--`，例如 `lite claude -- status`。想让 Claude Code 跑在你自己的订阅上而不在代理上存储令牌，参见[经网关使用 Claude 订阅](../tutorials/claude_code_gateway.md#claude-subscription)。
+把客户端指向其中一个模型即可，例如 `lite claude --model claude-subscription-sonnet`。要把这些子命令中的某个词作为提示词传给 Claude Code，先加一个 `--`，例如 `lite claude -- status`。想让 Claude Code 跑在你自己的订阅上而不在代理上存储令牌，参见[经网关使用 Claude 订阅](https://docs.litellm.ai/docs/tutorials/claude_code_gateway#claude-subscription)。
 
 ### `lite login` 的凭据
 
 `lite login` 签发的令牌是一种短期的会话级智能体凭据，不是受管的虚拟密钥（virtual key）。它的作用域限于你认证时所用的用户和团队，继承该用户与团队的模型和预算，并在代理上受到与同团队虚拟密钥完全相同的约束，包括防护栏（guardrails）、路由、日志与花费追踪。花费会记入共享的团队与用户预算，因此同时运行多个智能体（或多次登录）并不会让每个会话各自拥有独立预算；它们消耗的是同一份团队和用户额度，也没有单独的会话级上限。
 
-这种凭据按设计就是短期的（默认 24 小时，可通过 `LITELLM_CLI_JWT_EXPIRATION_HOURS` 配置），需要重新运行 `lite login` 才能刷新。用户或团队设置的变更会反映到这份凭据上，无需重新登录 <SinceVersion v="1.103.0" />。它不会出现在密钥界面（Keys UI）中，也无法在会话中途轮换（管理员可以按照[以管理员身份结束用户会话](./cli_sso#end-a-users-session-as-an-admin)中的方式将其结束）。`lite claude`、`lite codex`、`lite opencode` 和 `lite copilot` 在默认部署上都能使用它。如果你确实需要长期有效、可轮换、且能在密钥界面中看到的密钥，请在仪表板（dashboard）中创建专用虚拟密钥，然后通过 `--api-key` 或 `LITELLM_PROXY_API_KEY` 传入。
+这种凭据按设计就是短期的（默认 24 小时，可通过 `LITELLM_CLI_JWT_EXPIRATION_HOURS` 配置），需要重新运行 `lite login` 才能刷新。用户或团队设置的变更会反映到这份凭据上，无需重新登录 <SinceVersion v="1.103.0" />。它不会出现在密钥界面（Keys UI）中，也无法在会话中途轮换（管理员可以按照[以管理员身份结束用户会话](./cli_sso#以管理员身份结束用户会话)中的方式将其结束）。`lite claude`、`lite codex`、`lite opencode` 和 `lite copilot` 在默认部署上都能使用它。如果你确实需要长期有效、可轮换、且能在密钥界面中看到的密钥，请在仪表板（dashboard）中创建专用虚拟密钥，然后通过 `--api-key` 或 `LITELLM_PROXY_API_KEY` 传入。
 
 `lite login` 把凭据保存在操作系统钥匙串（macOS Keychain、Windows 凭据管理器或 Linux Secret Service）中，服务名为 `litellm-cli`，账户名为 `credential`。`~/.litellm/token.json` 里只存放非机密的那一半：网关 URL、你的用户 ID、邮箱和角色、认证头名称，以及登录时间戳。该文件以 `0600` 权限创建于 `0700` 权限的目录中。访问钥匙串需要 `keyring` 包，它随 `cli` extra 一起安装，所以想用钥匙串存储的话，请用 `pip install 'litellm[cli]'` 安装，而不是裸装 `pip install litellm` 或 `pip install 'litellm[proxy]'`。通过 `litellm.get_litellm_gateway_api_key()` 读回凭据的代码出于同样的原因也需要 `keyring`：没有它，即使 `lite login` 已经把凭据存入钥匙串，这个调用也看不到钥匙串条目，只会返回 `None`。
 

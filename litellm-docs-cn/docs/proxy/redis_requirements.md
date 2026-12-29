@@ -45,11 +45,11 @@ litellm_settings:
 | [响应缓存](./caching.md) | 缓存条目只留在创建它的那个 worker 上，命中率大约下降为原来的 worker 数量分之一。语义缓存（semantic caching）必须依赖 Redis。 |
 | 虚拟密钥（virtual key）与团队缓存失效 | 密钥删除、预算修改和团队成员变动，要等其他 worker 的本地缓存条目过期后才会传播过去。 |
 | 存入数据库的配置变更（即在 UI 中新增、删除或编辑模型，以及设置修改） | 其他 worker 要到下一轮周期性重载时才会应用，而非立即生效。 |
-| 用于花费写入的 [Redis 事务缓冲区](./prod.md#redis-%E4%BA%8B%E5%8A%A1%E7%BC%93%E5%86%B2%E5%8C%BA) | 不可用。每个 worker 都直接把花费更新写入数据库，而这正是高流量下该缓冲区要防范的故障模式。 |
-| 定时任务（预算重置、密钥轮换、过期会话清理、数据库花费落库） | 选举唯一执行者的 Pod 锁依赖 Redis，于是每个 worker 都会运行任务，并在同一批数据库行上相互争抢。[花费日志清理](./spend_logs_deletion.md#%E6%B8%85%E7%90%86%E4%BB%BB%E5%8A%A1%E7%9A%84%E8%BF%90%E8%A1%8C%E6%97%B6%E6%9C%BA)是唯一例外：它通过 Postgres 中的 `LiteLLM_ScheduledJobRun` 表协调，每个调度周期只运行一次（有无 Redis 均如此）。 |
+| 用于花费写入的 [Redis 事务缓冲区](./prod.md#redis-事务缓冲区) | 不可用。每个 worker 都直接把花费更新写入数据库，而这正是高流量下该缓冲区要防范的故障模式。 |
+| 定时任务（预算重置、密钥轮换、过期会话清理、数据库花费落库） | 选举唯一执行者的 Pod 锁依赖 Redis，于是每个 worker 都会运行任务，并在同一批数据库行上相互争抢。[花费日志清理](./spend_logs_deletion.md#清理任务的运行时机)是唯一例外：它通过 Postgres 中的 `LiteLLM_ScheduledJobRun` 表协调，每个调度周期只运行一次（有无 Redis 均如此）。 |
 | [共享健康检查](./shared_health_check.md) | 每个 worker 都会对所有部署跑自己的后台健康检查，发往提供商的健康检查流量成倍增加。 |
 | [请求优先级排序](../scheduler.md) | 优先级队列按 worker 各自维护，排序只对落在同一 worker 上的请求有效。 |
 | SSO 与 CLI 的 `litellm login` | 当浏览器重定向落在与发起登录不同的 worker 上时，登录流程可能失败。 |
 | [MCP](../mcp_oauth.md) 出站 OAuth 凭据 | Token 按 worker 分别缓存，各 worker 独立刷新；提供商若在每次使用后轮换刷新令牌，就会使其余 worker 的令牌失效。 |
 | 后台响应与轮询 | 轮询获取的响应只有在产生它的那个 worker 上才可读取。 |
-| [按模型划分的批处理 Token 池](../batches.md#%E8%B7%B3%E8%BF%87%E8%BE%93%E5%85%A5%E6%96%87%E4%BB%B6%E9%A2%84%E8%AF%BB) | 每个 worker 都维护自己的池，实际限制等于池上限乘以 worker 数量。由另一个 worker 完成收尾的批处理会一直处于计费占用状态，直到其预留（reservation）在 8 天后过期为止。 |
+| [按模型划分的批处理 Token 池](../batches.md#跳过输入文件预读) | 每个 worker 都维护自己的池，实际限制等于池上限乘以 worker 数量。由另一个 worker 完成收尾的批处理会一直处于计费占用状态，直到其预留（reservation）在 8 天后过期为止。 |

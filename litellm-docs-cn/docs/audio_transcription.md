@@ -126,7 +126,7 @@ transcript = client.audio.transcriptions.create(
 - [Fireworks AI](./providers/fireworks_ai.md#语音转写)
 - [Groq](./providers/groq.md#whisper-语音转文字)
 - [Deepgram](./providers/deepgram.md)
-- [Google AI Studio (Gemini)](./providers/gemini.md#audio-transcription-speech-to-text)
+- [Google AI Studio (Gemini)](./providers/gemini.md#语音转写speech-to-text)
 - [Mistral (Voxtral)](./providers/mistral.md#语音转写)
 - [OVHcloud AI Endpoints](./providers/ovhcloud.md)
 

@@ -36,4 +36,4 @@ credentials-1  | Open http://localhost:4318/ui/ and paste this setup token: <you
 
 用 `docker compose down` 停止 Lens。数据会保留；加上 `--volumes` 则会删除数据。
 
-接下来：[编码代理会话](../coding-agents.md)、[在服务器上运行 Lens](./server.md)，或[将 Lens 接入你的网关](./litellm.md)。如果启动失败，请参阅[故障排查](./configuration.md#%E6%95%85%E9%9A%9C%E6%8E%92%E6%9F%A5)。
+接下来：[编码代理会话](../coding-agents.md)、[在服务器上运行 Lens](./server.md)，或[将 Lens 接入你的网关](./litellm.md)。如果启动失败，请参阅[故障排查](./configuration.md#故障排查)。

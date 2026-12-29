@@ -53,7 +53,7 @@ flowchart TB
 | [Google Cloud global external Application Load Balancer](https://docs.cloud.google.com/load-balancing/docs/https) | HTTP 代理 | 一个前端即可触达多个区域的受支持后端。后端类型决定了可用的路由与健康控制。 |
 | [Azure Traffic Manager](https://learn.microsoft.com/en-us/azure/traffic-manager/traffic-manager-routing-methods) | DNS | 通过性能、加权、地理或优先级策略来选择端点。 |
 | [Azure Front Door](https://learn.microsoft.com/en-us/azure/frontdoor/routing-methods) | HTTP 代理 | 通过健康、优先级、延迟和权重来选择区域源站。权重只在其他设置下符合条件的源站之间生效。 |
-| [HAProxy](https://www.haproxy.com/documentation/haproxy-configuration-tutorials/reliability/health-checks/) | 自托管代理 | 后端代表区域入口端点。使用健康检查以及加权或备份服务器。参见[故障转移示例](./failover.md#%E7%A4%BA%E4%BE%8B%E4%BD%BF%E7%94%A8-haproxy-%E7%9A%84%E4%B8%BB%E5%A4%87%E6%A8%A1%E5%BC%8F)。 |
+| [HAProxy](https://www.haproxy.com/documentation/haproxy-configuration-tutorials/reliability/health-checks/) | 自托管代理 | 后端代表区域入口端点。使用健康检查以及加权或备份服务器。参见[故障转移示例](./failover.md#示例使用-haproxy-的主备模式)。 |
 
 对于 Cloud Run，无服务器 NEG 不支持普通的负载均衡器健康检查。请使用[受支持的无服务器健康与异常检测机制](https://docs.cloud.google.com/load-balancing/docs/negs/serverless-neg-concepts)，并在区域故障和依赖故障期间对它们进行测试。启用了 IAP 的后端服务无法使用异常检测（outlier detection）。
 

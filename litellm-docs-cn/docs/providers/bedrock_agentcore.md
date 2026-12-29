@@ -1,3 +1,9 @@
+---
+title: "通过 LiteLLM 使用 Bedrock AgentCore Agents"
+sidebar_label: "Bedrock AgentCore"
+description: "在 Python SDK 或 AI 网关上，通过 LiteLLM 以 OpenAI 格式调用 Bedrock AgentCore 智能体运行时，并可经由 A2A 网关发起调用。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
@@ -323,11 +329,11 @@ curl -X POST http://localhost:4000/a2a/my-agentcore-runtime/message/send \
 
 每个 AgentCore 运行时会话都是一个独立的 microVM：复用同一个 `X-Amzn-Bedrock-AgentCore-Runtime-Session-Id` 可以保留对话上下文，而把两个调用方混入同一个会话则会让上下文在它们之间泄露。LiteLLM 按以下顺序确定会话 ID：
 
-1. A2A 请求中的 **`params.message.contextId`**，其作用域限定在调用方 API 密钥内，因此两个密钥不会在同一个 `contextId` 上撞车。这是按对话隔离会话的推荐方式。
+1. A2A 请求中的 **`params.message.contextId`**，其作用域限定在调用方 API 密钥内。当 `custom_auth` 返回经过校验的 `user_id` 时，LiteLLM 还会把会话限定到该用户。这样可以在共享网关密钥的背后为不同用户隔离会话。
 2. 智能体 `litellm_params` 中的 **`runtimeSessionId`**（参见[可用参数](#可用参数)），仅在请求未携带 `contextId` 时使用。所有省略 `contextId` 的调用方共享这一个会话。
 3. 两者都未设置时，使用新生成的 ID。每个请求拥有独立会话，因此不会保留多轮对话上下文。
 
-要让对话跨轮次延续，请在该对话的每次 `message/send` 或 `message/stream` 调用中携带相同的 `contextId`，并为每个新对话或终端用户使用不同的 `contextId`：
+要让对话跨轮次延续，请在该对话的每次 `message/send` 或 `message/stream` 调用中携带相同的 `contextId`，并为每个新对话使用不同的 `contextId`：
 
 ```bash showLineNumbers
 curl -X POST http://localhost:4000/a2a/my-agentcore-runtime/message/send \
@@ -348,7 +354,9 @@ curl -X POST http://localhost:4000/a2a/my-agentcore-runtime/message/send \
   }'
 ```
 
-AWS 要求运行时会话 ID 的长度在 33-256 个字符之间。LiteLLM 在校验前会给 `contextId` 加上调用密钥的 16 字符哈希前缀，因此 `contextId` 本身至少需要 16 个字符；UUID（36 个字符）轻松达标。超出该范围的 `contextId`（或已配置的 `runtimeSessionId`）会在请求到达 AWS 之前就被拒绝，返回 HTTP 400 和 JSON-RPC `-32602` 错误，而不是静默回退到共享会话。
+AWS 要求运行时会话 ID 的长度在 33-256 个字符之间。对按密钥限定作用域的会话，LiteLLM 在校验长度前会加上一个 16 字符哈希和一个分隔符，因此请使用 16–239 个字符的 `contextId`。对返回了经过校验的用户 ID 而没有 API 密钥的自定义认证，LiteLLM 接受 33–256 个字符的 `contextId`，并用哈希把运行时会话 ID 控制在 AWS 限制之内。UUID 两个范围都满足。超出该范围的 `contextId`（或已配置的 `runtimeSessionId`）会在请求到达 AWS 之前就被拒绝，返回 HTTP 400 和 JSON-RPC `-32602` 错误，而不是静默回退到共享会话。
+
+把 AgentCore 会话升级为按用户限定作用域后，那些由 `custom_auth` 以经过校验的用户 ID 完成认证、且携带上下文的既有对话，会开启一个新的运行时会话。
 
 ### 身份验证 {#a2a-gateway-authentication}
 
@@ -418,6 +426,20 @@ curl -X POST http://localhost:4000/v1/agents \
 - **`x-a2a-{agent_name_or_id}-{header}` 约定**：由调用方自主转发，无需管理员配置
 
 请注意，`litellm_params` 处理的 SigV4 / Bearer 身份验证与上述智能体级请求头转发**相互独立**。身份验证请求头由 AWS 签名器按请求计算；用户透传请求头则在签名完成后合并进请求。
+
+### 已验证调用方令牌的转发
+
+<SinceVersion v="1.114.0" />
+
+要把 `custom_auth` 钩子中经过验证的调用方 Bearer 令牌转发给指定的 AgentCore 运行时，请在 `config.yaml` 的 `general_settings.agentcore_caller_token_runtime_arns` 下列出获批的运行时 ARN，并在 `custom_auth` 中使用 `litellm.a2a_protocol.providers.bedrock_agentcore.caller_token` 的 `set_agentcore_caller_token(request, SecretStr(token))` 附加令牌：
+
+```yaml
+general_settings:
+  agentcore_caller_token_runtime_arns:
+    - "arn:aws:bedrock-agentcore:us-east-1:123456789012:runtime/my_agent_runtime"
+```
+
+每个条目都必须是完整的 AgentCore 运行时 ARN，且该设置仅支持 YAML（通过设置 API 更新会返回 `400`）。当目标运行时 ARN 命中允许清单时，LiteLLM 会把令牌拆成 4,000 字符的分块（总量最多 32,000 字符），分放到 `X-Amzn-Bedrock-AgentCore-Runtime-Custom-Gateway-Token-0`、`-1` 等请求头中，把令牌排除在 A2A 日志钩子之外，并在自定义认证拒绝时丢弃它。
 
 ### RBAC 与追踪 ID
 

@@ -17,7 +17,7 @@ description: 用 max_budget 限定一个 LiteLLM 团队在其密钥、项目与�
 
 组织内的团队，其 `max_budget` 不能超过组织预算。非代理管理员的调用者，在组织外创建团队时，其 `max_budget` 不能超过自己的个人 `max_budget`。
 
-只有当 `general_settings.team_admin_editable_team_fields` 列出 `max_budget` 时，团队管理员才能修改上限；只有当列表中还包含 `raise_max_budget` 时才能调高。他们永远不能移除上限，也不能修改 `budget_duration`。见[选择团队管理员可编辑的字段](./access_control.md#%E9%80%89%E6%8B%A9%E5%9B%A2%E9%98%9F%E7%AE%A1%E7%90%86%E5%91%98%E5%8F%AF%E7%BC%96%E8%BE%91%E7%9A%84%E5%AD%97%E6%AE%B5)。
+只有当 `general_settings.team_admin_editable_team_fields` 列出 `max_budget` 时，团队管理员才能修改上限；只有当列表中还包含 `raise_max_budget` 时才能调高。他们永远不能移除上限，也不能修改 `budget_duration`。见[选择团队管理员可编辑的字段](./access_control.md#选择团队管理员可编辑的字段)。
 
 ## 设置预算 {#add-budgets-to-teams}
 
@@ -39,6 +39,6 @@ curl -X POST "$LITELLM_BASE_URL/team/new" \
 | `soft_budget` | `/team/new`、`/team/update` | 低于 `max_budget` 的告警阈值，从不拦截。见[软预算与预算告警](https://docs.litellm.ai/docs/proxy/budget_alerts)。 |
 | `team_member_budget` | `/team/new`、`/team/update` | 每个成员的默认上限。见[团队成员预算](https://docs.litellm.ai/docs/proxy/team_member_budgets)。 |
 | `team_info.spend`、`team_info.budget_reset_at` | `GET /team/info?team_id=<team_id>` 响应 | 当前周期的团队花费及重置时间。 |
-| `litellm_remaining_team_budget_metric` | [Prometheus](./prometheus.md#%E5%9B%A2%E9%98%9F%E9%A2%84%E7%AE%97) | 每个团队的剩余预算，与 `litellm_team_max_budget_metric`、`litellm_team_budget_remaining_hours_metric` 并列。 |
+| `litellm_remaining_team_budget_metric` | [Prometheus](./prometheus.md#团队预算) | 每个团队的剩余预算，与 `litellm_team_max_budget_metric`、`litellm_team_budget_remaining_hours_metric` 并列。 |
 
 [预算功能](https://docs.litellm.ai/docs/proxy/budgets)列出了哪些层级支持窗口、结转、告警等能力。

@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 上的 Hugging Face API：推理配置"
+sidebar_label: "HuggingFace"
+description: "通过 Python SDK 或 AI 网关，经 LiteLLM 调用 Hugging Face Inference Providers 与专属 Inference Endpoints，支持流式、工具与嵌入。"
+---
+
 import Image from '@theme/IdealImage';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -63,7 +69,7 @@ completion(model="huggingface/meta-llama/Llama-3.3-70B-Instruct", messages=messa
 ```
 
 
-<a target="_blank" href="https://colab.research.google.com/github/BerriAI/litellm/blob/main/cookbook/LiteLLM_HuggingFace.ipynb">
+<a target="_blank" href="https://colab.research.google.com/github/BerriAI/litellm/blob/89a6b5fbb26b632ef0faf633b0d3cf317d73deaa/cookbook/LiteLLM_HuggingFace.ipynb">
   <img src="https://colab.research.google.com/assets/colab-badge.svg" alt="在 Colab 中打开"/>
 </a>
 
@@ -194,7 +200,7 @@ print(response)
 
 <TabItem value="endpoints" label="推理端点">
 
-<a target="_blank" href="https://colab.research.google.com/github/BerriAI/litellm/blob/main/cookbook/LiteLLM_HuggingFace.ipynb">
+<a target="_blank" href="https://colab.research.google.com/github/BerriAI/litellm/blob/89a6b5fbb26b632ef0faf633b0d3cf317d73deaa/cookbook/LiteLLM_HuggingFace.ipynb">
   <img src="https://colab.research.google.com/assets/colab-badge.svg" alt="在 Colab 中打开"/>
 </a>
 

@@ -1,0 +1,126 @@
+---
+title: 提供商插件目录
+description: 查找 LiteLLM 社区提供商插件，查看已测试版本，并在 SDK 或网关中配置 Python 包。
+---
+
+import ProviderDirectory from '@site/src/components/ProviderDirectory';
+
+# 提供商插件目录
+
+<SinceVersion v="1.117.0" />
+
+提供商插件要求所用版本包含 [#59245](https://github.com/BerriAI/litellm/pull/59245)。1.116.x 及更早版本不支持插件。
+
+浏览面向 LiteLLM SDK 与网关的社区 Python 包。内置提供商见[全部提供商](./index.mdx)。
+
+插件运行在 LiteLLM 内部，可以访问提示词与凭据。安装包之前请先核查其来源与依赖。使用带 `litellm.providers.v1` 支持的 LiteLLM 构建。
+
+<ProviderDirectory />
+
+## 提交插件 {#submit}
+
+在 PyPI 上发布一个带版本号的包。通过 `litellm.providers.v1` 入口点导出 handler，并为 Add Model 提供展示元数据。在干净的环境中测试该包。
+
+向 [litellm-docs 提交 pull request](https://github.com/BerriAI/litellm-docs/compare)，附上一张 PNG（路径 `static/img/provider-plugins/<prefix>.png`）和 [providerPlugins.json](https://github.com/BerriAI/litellm-docs/blob/main/src/data/providerPlugins.json) 中的一条新条目。把下面这些示例值替换为你自己的。
+
+```json
+{
+  "name": "Example Cloud",
+  "prefix": "examplecloud",
+  "distribution": "examplecloud-provider",
+  "version": "1.0.0",
+  "maintainer": "Example Cloud team",
+  "source": "https://example.com/source/v1.0.0",
+  "logo": "/img/provider-plugins/examplecloud.png",
+  "litellm": "1.117.0",
+  "models": ["chat"],
+  "features": ["Chat", "Streaming"],
+  "setup": "Set EXAMPLE_API_KEY on the gateway. Example Cloud receives prompts and bills per token."
+}
+```
+
+入口点名称必须与前缀完全一致。模型 ID 列表不带该前缀。写明已测试的 LiteLLM 版本、支持的功能、凭据配置、数据去向与计费条款。在文档仓库根目录运行 `node scripts/check-provider-plugins.cjs`。
+
+在 PR 中附上一个可复现请求及其结果。LiteLLM 维护者会在合并前核查包所有者、来源、logo、版本与测试证据。下一次文档构建会发布该条目；每个新版本通过 PR 更新同一条目。Bug 请报给包维护者。
+
+## 本地示例 {#local-example}
+
+下面这个示例统计最后一条纯文本消息的词数，不需要任何外部账号。把下面两个文件保存到一个空目录。
+
+`pyproject.toml`
+
+```toml
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "local-wordcount"
+version = "0.1.0"
+dependencies = ["litellm>=1.117.0"]
+
+[project.entry-points."litellm.providers.v1"]
+wordcount = "wordcount:handler"
+```
+
+`wordcount.py`
+
+```python
+from litellm import CustomLLM, ModelResponse
+
+
+class WordCount(CustomLLM):
+    def completion(self, model, messages, **kwargs):
+        count = len(messages[-1]["content"].split())
+        return ModelResponse(
+            model=model,
+            choices=[{"message": {"role": "assistant", "content": str(count)}}],
+        )
+
+    async def acompletion(self, **kwargs):
+        return self.completion(**kwargs)
+
+
+handler = WordCount()
+```
+
+在运行 LiteLLM 的环境中执行 `python -m pip install .`。然后在另一个目录运行下面的 SDK 示例，两次调用都会打印 `3`。
+
+```python
+import asyncio
+import litellm
+from litellm.provider_plugins import register_provider_plugin
+
+register_provider_plugin("wordcount", "local-wordcount")
+params = dict(model="wordcount/local", messages=[{"role":"user","content":"one two three"}])
+print(litellm.completion(**params).choices[0].message.content)
+print(asyncio.run(litellm.acompletion(**params)).choices[0].message.content)
+```
+
+## Decisions 与 SystemOne {#decisions}
+
+当插件的 handler 重写 `decisions_config(model)` 时，它就能服务 `/v1/systemone` 与 `/v1/decisions`。对回答决策问题的模型返回一个 `BaseDecisionsConfig`，其余模型返回 `None`。LiteLLM 传入的模型 ID 不带插件前缀。未重写该方法的 handler 仍只支持对话，LiteLLM 会拒绝其模型的任何决策请求。
+
+基础配置会把 SystemOne 请求发送到 `<api_base>/v1/systemone`，并携带 bearer 密钥。自带这类 API 的提供商只需设置自己的默认 API base 与密钥变量。
+
+```python
+from litellm import CustomLLM
+from litellm.llms.base_llm.decisions.transformation import BaseDecisionsConfig
+
+
+class ExampleCloudDecisions(BaseDecisionsConfig):
+    api_key_env = ("EXAMPLE_API_KEY",)
+
+    def get_default_api_base(self):
+        return "https://api.example.com"
+
+
+class ExampleCloud(CustomLLM):
+    def decisions_config(self, model):
+        return ExampleCloudDecisions() if model == "decider-1" else None
+
+
+handler = ExampleCloud()
+```
+
+插件服务这些路由时，在目录条目的 `features` 中列出 `Decisions`。

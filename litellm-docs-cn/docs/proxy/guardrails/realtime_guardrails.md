@@ -230,7 +230,7 @@ guardrails:
           action: BLOCK
 ```
 
-`skip_system_message_in_guardrail` 与 `skip_tool_message_in_guardrail` 也可以在 `litellm_settings` 中为所有防护栏统一设置，详见[防护栏快速上手](/docs/proxy/guardrails/quick_start#%E5%9C%A8%E9%98%B2%E6%8A%A4%E6%A0%8F%E8%AF%84%E4%BC%B0%E4%B8%AD%E8%B7%B3%E8%BF%87-system-%E6%B6%88%E6%81%AF)中的说明。
+`skip_system_message_in_guardrail` 与 `skip_tool_message_in_guardrail` 也可以在 `litellm_settings` 中为所有防护栏统一设置，详见[防护栏快速上手](/docs/proxy/guardrails/quick_start#在防护栏评估中跳过-system-消息)中的说明。
 
 在 Bedrock Nova Sonic 上，无论客户端为文本消息指定什么角色，LiteLLM 都会把它当作 `user` 消息筛查。因此在 Nova Sonic 上，`skip_system_message_in_guardrail` 不会跳过客户端的 `system` 文本。
 
@@ -279,7 +279,7 @@ Nova Sonic 无法取消响应，也无法丢弃它已经听到的轮次。因此
 
 对于设置了 `on_violation: end_session` 的 `litellm_content_filter` 防护栏，或会话已达到 `end_session_after_n_fails` 违规次数的情况，文本消息或工具输出被拦截也会在错误事件之后关闭会话，且不朗读提示。`guardrail: bedrock` 防护栏会忽略这两项设置，因此文本消息或工具输出被拦截后会话仍保持开启。
 
-防护栏自身失败时的行为因防护栏而异。如果 Bedrock Guardrails 返回 HTTP 错误（例如 AWS 错误，或来自 AWS 前置网关的错误页面），LiteLLM 会将其视为拦截，客户端会看到 `guardrail_violation` 错误，错误消息即拦截原因。Bedrock Guardrails 在超时、收到无法解析的成功回复、以及连接被拒绝时会终止会话。Generic Guardrail API 在上述任一情况外加 HTTP 错误时终止会话。防护栏以此方式终止会话时，客户端会收到一个携带 `"type": "guardrail_error"` 的 `error` 事件，消息为 `A guardrail could not check this request, so the session was ended`，随后会话关闭。<SinceVersion v="1.116.0" /> 在 OpenAI 会话上，客户端收到的将是 `server_error` 事件，会话以 1011 关闭码关闭。设置了 `unreachable_fallback: fail_open` 或 `fail_on_error: false` 的 Generic Guardrail API 防护栏，在其配置覆盖的失败场景下会放行未经检查的文本（参见 [Error handling](/docs/adding_provider/generic_guardrail_api#%E9%94%99%E8%AF%AF%E5%A4%84%E7%90%86unreachable_fallback-%E4%B8%8E-fail_on_error)）。Presidio 防护栏在其分析器返回 HTTP 错误时会放行未经脱敏的文本，除非它设置了 `pii_entities_config` 或 `output_parse_pii`——此时同样的错误会按拦截处理。分析器不可达的 Presidio 防护栏会终止会话。
+防护栏自身失败时的行为因防护栏而异。如果 Bedrock Guardrails 返回 HTTP 错误（例如 AWS 错误，或来自 AWS 前置网关的错误页面），LiteLLM 会将其视为拦截，客户端会看到 `guardrail_violation` 错误，错误消息即拦截原因。Bedrock Guardrails 在超时、收到无法解析的成功回复、以及连接被拒绝时会终止会话。Generic Guardrail API 在上述任一情况外加 HTTP 错误时终止会话。防护栏以此方式终止会话时，客户端会收到一个携带 `"type": "guardrail_error"` 的 `error` 事件，消息为 `A guardrail could not check this request, so the session was ended`，随后会话关闭。<SinceVersion v="1.116.0" /> 在 OpenAI 会话上，客户端收到的将是 `server_error` 事件，会话以 1011 关闭码关闭。设置了 `unreachable_fallback: fail_open` 或 `fail_on_error: false` 的 Generic Guardrail API 防护栏，在其配置覆盖的失败场景下会放行未经检查的文本（参见 [Error handling](/docs/adding_provider/generic_guardrail_api#错误处理unreachable_fallback-与-fail_on_error)）。Presidio 防护栏在其分析器返回 HTTP 错误时会放行未经脱敏的文本，除非它设置了 `pii_entities_config` 或 `output_parse_pii`——此时同样的错误会按拦截处理。分析器不可达的 Presidio 防护栏会终止会话。
 
 ## 按 API 密钥控制防护栏
 

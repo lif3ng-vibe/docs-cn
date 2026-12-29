@@ -1,3 +1,9 @@
+---
+title: "通过 LiteLLM 使用 Docker Model Runner：本地模型"
+sidebar_label: "Docker Model Runner"
+description: "通过 Python SDK 或 AI 网关，使用 docker_model_runner/ 前缀经 LiteLLM 调用本地 Docker Model Runner 模型。需设置 API base 与引擎。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

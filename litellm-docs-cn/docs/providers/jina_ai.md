@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 上的 Jina AI API：嵌入与重排序"
+sidebar_label: "Jina AI"
+description: "通过 LiteLLM 使用 jina-embeddings-v3 嵌入文本、用 jina-reranker-v2-base-multilingual 重排序结果，并可传入 dimensions 等 Jina AI 参数。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

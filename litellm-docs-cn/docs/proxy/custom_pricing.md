@@ -260,7 +260,7 @@ model_list:
 - `input_cost_per_token_priority` / `output_cost_per_token_priority` - 优先级/PayGo 定价（Vertex AI Gemini、Bedrock）
 - `input_cost_per_token_flex` / `output_cost_per_token_flex` - 批处理/flex 定价
 - `ocr_cost_per_page` / `annotation_cost_per_page` - `/v1/ocr` 调用的按页定价（Mistral OCR）
-- `ocr_cost_per_page_batches` / `annotation_cost_per_page_batches` - 通过 `/v1/batches` 处理的 OCR 页面的按页定价；未设置时回退到同步的按页键。见 [Batch OCR 成本追踪](../providers/mistral_batches#batch-ocr-%E6%88%90%E6%9C%AC%E8%BF%BD%E8%B8%AA)
+- `ocr_cost_per_page_batches` / `annotation_cost_per_page_batches` - 通过 `/v1/batches` 处理的 OCR 页面的按页定价；未设置时回退到同步的按页键。见 [Batch OCR 成本追踪](../providers/mistral_batches#batch-ocr-成本追踪)
 
 这些键会随着新模型对多模态的处理方式不断演进。最新版本见 [https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json](https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json)。
 
@@ -268,8 +268,8 @@ model_list:
 
 对于支持多档定价的提供商（例如 Vertex AI PayGo、Bedrock 服务层级），LiteLLM 会根据响应自动套用正确的成本：
 
-- **Vertex AI Gemini**：使用 `usageMetadata.trafficType`（`ON_DEMAND_PRIORITY` → priority，`FLEX`/`BATCH` → flex）。见 [Vertex AI - PayGo / 优先级成本追踪](../providers/vertex.md#%E7%94%A8%E6%B3%95)。
-- **Bedrock**：使用响应中的 `serviceTier`。见 [Bedrock - 用量 - 服务层级](../providers/bedrock.md#%E5%85%BC%E5%AE%B9-openai-%E7%9A%84-service_tier-%E5%8F%82%E6%95%B0)。
+- **Vertex AI Gemini**：使用 `usageMetadata.trafficType`（`ON_DEMAND_PRIORITY` → priority，`FLEX`/`BATCH` → flex）。见 [Vertex AI - PayGo / 优先级成本追踪](../providers/vertex.md#用法)。
+- **Bedrock**：使用响应中的 `serviceTier`。见 [Bedrock - 用量 - 服务层级](../providers/bedrock.md#兼容-openai-的-service_tier-参数)。
 
 ## 零成本模型（跳过预算检查）
 

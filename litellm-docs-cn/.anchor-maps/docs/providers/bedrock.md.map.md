@@ -1,5 +1,8 @@
+# 锚点映射：docs/providers/bedrock.md
+
 AWS Bedrock | AWS Bedrock | aws-bedrock
 Authentication | 认证 | 认证
+Data retention mode for newer Claude models | 新版 Claude 模型的数据保留模式 | 新版-claude-模型的数据保留模式
 Usage | 用法 | 用法
 LiteLLM Proxy Usage | LiteLLM 代理用法 | litellm-代理用法
 1. Setup config.yaml | 1. 设置 config.yaml | 1-设置-configyaml
@@ -8,9 +11,10 @@ LiteLLM Proxy Usage | LiteLLM 代理用法 | litellm-代理用法
 Set temperature, top p, etc. | 设置 temperature、top p 等参数 | 设置-temperaturetop-p-等参数
 Pass provider-specific params | 传递提供商特有参数 | 传递提供商特有参数
 Usage - Request Metadata | 用法 - 请求元数据 | 用法---请求元数据
+Forward key, team, and org identity from the proxy | 从代理转发密钥、团队与组织标识 | 从代理转发密钥团队与组织标识
 Usage - Function Calling / Tool calling | 用法 - 函数调用 / 工具调用 | 用法---函数调用--工具调用
 Usage - Vision | 用法 - 视觉 | 用法---视觉
-Usage - 'thinking' / 'reasoning content' | 用法 - “thinking” / 推理内容 | 用法---thinking--推理内容
+Usage - 'thinking' / 'reasoning content' | 用法 - "thinking" / 推理内容 | 用法---thinking--推理内容
 Pass `thinking` to Anthropic models | 向 Anthropic 模型传递 `thinking` | 向-anthropic-模型传递-thinking
 Usage - Bedrock search citations in `/chat/completions` | 用法 - `/chat/completions` 中的 Bedrock 搜索引用 | 用法---chatcompletions-中的-bedrock-搜索引用
 Request shape | 请求结构 | 请求结构
@@ -22,6 +26,7 @@ Usage - Structured Output / JSON mode | 用法 - 结构化输出 / JSON 模式 |
 Usage - Latency Optimized Inference | 用法 - 延迟优化推理 | 用法---延迟优化推理
 Usage - Service Tier | 用法 - 服务层级 | 用法---服务层级
 OpenAI-compatible `service_tier` parameter | 兼容 OpenAI 的 `service_tier` 参数 | 兼容-openai-的-service_tier-参数
+Tiers Bedrock cannot serve | Bedrock 无法提供的服务层级 | bedrock-无法提供的服务层级
 Native Bedrock `serviceTier` parameter | Bedrock 原生 `serviceTier` 参数 | bedrock-原生-servicetier-参数
 Usage - Bedrock Guardrails | 用法 - Bedrock 防护栏 | 用法---bedrock-防护栏
 Selective Content Moderation with `guarded_text` | 使用 `guarded_text` 进行选择性内容审核 | 使用-guarded_text-进行选择性内容审核
@@ -50,6 +55,7 @@ Usage with Base64 Video | 使用 Base64 视频 | 使用-base64-视频
 Important Notes | 重要说明 | 重要说明
 Provisioned throughput models | 预置吞吐量模型 | 预置吞吐量模型
 Supported AWS Bedrock Models | 支持的 AWS Bedrock 模型 | 支持的-aws-bedrock-模型
+Latest model aliases | 最新模型别名 | 最新模型别名
 Bedrock Embedding | Bedrock 嵌入 | bedrock-嵌入
 API keys | API 密钥 | api-密钥
 Usage | 用法 | 用法

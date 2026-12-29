@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 上的 Bytez API：Python SDK 与网关"
+sidebar_label: "Bytez"
+description: "在 Python SDK 或 AI 网关上向 Gemma 3 等 Bytez 模型发送对话、图像、音频与视频提示词，支持 repetition_penalty 等 Hugging Face 参数。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

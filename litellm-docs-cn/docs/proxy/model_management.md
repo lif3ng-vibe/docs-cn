@@ -214,7 +214,7 @@ general_settings:
 
 设为 `true` 后，除非 `litellm_params` 把 `rpm` 和 `tpm` 都设置为正值，否则 `POST /model/new` 会返回 `400`。在 Admin UI 的 Add Model 表单中，可在 Advanced Settings 下的 LiteLLM Params 字段里填写，例如 `{"rpm": 100, "tpm": 100000}`。检查只针对经 API 或 Admin UI 添加的模型，因此 `config.yaml` 的 `model_list` 中的模型即使没有 `rpm` 或 `tpm` 也照常加载。
 
-该设置也接受与 [`enforce_project_model_quota`](project_management#%E6%8C%89%E6%8F%90%E4%BE%9B%E5%95%86%E4%B8%8E%E6%8C%89%E6%A8%A1%E5%9E%8B%E7%9A%84%E8%A6%81%E6%B1%82) 相同的 `default`、`providers` 和 `models` 映射，优先级规则也一致 <SinceVersion v="1.109.0" />。低于 1.109.0 的代理会把整个映射当作 `true`，对每个新模型都要求两项限额。新模型按 `model_name` 与 `models` 条目匹配（团队模型则按它调用的模型匹配），并按 `litellm_params` 中的提供商与 `providers` 条目匹配。
+该设置也接受与 [`enforce_project_model_quota`](project_management#按提供商与按模型的要求) 相同的 `default`、`providers` 和 `models` 映射，优先级规则也一致 <SinceVersion v="1.109.0" />。低于 1.109.0 的代理会把整个映射当作 `true`，对每个新模型都要求两项限额。新模型按 `model_name` 与 `models` 条目匹配（团队模型则按它调用的模型匹配），并按 `litellm_params` 中的提供商与 `providers` 条目匹配。
 
 ```yaml
 general_settings:

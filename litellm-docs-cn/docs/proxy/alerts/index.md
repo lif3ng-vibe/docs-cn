@@ -36,6 +36,6 @@ slug: /proxy/alerts
 
 ## 仪表板之外的通知
 
-请求失败、慢请求、预算事件以及其他受支持的事件，请使用 [Slack 和 webhook](../alerting.md)。你也可以配置[邮件通知](../email.md)或 [PagerDuty](../pagerduty.md)。邮件还涵盖[密钥到期告警](../email.md#4-%E9%85%8D%E7%BD%AE%E5%AF%86%E9%92%A5%E8%BF%87%E6%9C%9F%E5%91%8A%E8%AD%A6%E5%8F%AF%E9%80%89)，在密钥到期前提醒其所有者。
+请求失败、慢请求、预算事件以及其他受支持的事件，请使用 [Slack 和 webhook](../alerting.md)。你也可以配置[邮件通知](../email.md)或 [PagerDuty](../pagerduty.md)。邮件还涵盖[密钥到期告警](../email.md#4-配置密钥过期告警可选)，在密钥到期前提醒其所有者。
 
 性能发现结果出现在仪表板和 [Alerts API](./api.md) 中。它们不会发送邮件、Slack 或 webhook 通知。**Performance monitoring** 开关只控制性能检测。你已有的通知设置和模型弃用告警不受影响，继续正常工作。

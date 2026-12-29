@@ -1,7 +1,16 @@
+---
+title: "LiteLLM AI 网关上的 NVIDIA NIM API"
+sidebar_label: "Nvidia NIM"
+description: "通过 LiteLLM 运行 Llama 3、Mixtral、Phi-3、Nemotron 等 NVIDIA NIM 模型并支持流式，用 nv-embedqa-e5-v5 生成文本嵌入。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
 # Nvidia NIM
+
+NVIDIA NIM 是一个用简单 API 部署和使用 AI 模型的平台；LiteLLM 通过 `nvidia_nim/` 前缀从 Python SDK 或 AI 网关调用这些模型，支持对话与嵌入。
+
 https://docs.api.nvidia.com/nim/reference/
 
 :::tip

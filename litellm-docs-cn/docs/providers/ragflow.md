@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 上的 RAGFlow API：对话与智能体"
+sidebar_label: "RAGFlow"
+description: "通过 LiteLLM Python SDK 或 AI 网关 config.yaml，按 ID 以 OpenAI 格式请求调用 RAGFlow 的对话与智能体端点，支持流式。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

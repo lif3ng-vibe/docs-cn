@@ -39,4 +39,4 @@ general_settings:
 
 ## 批处理请求
 
-`POST /batches` 请求指定的是输入文件而不是提示词，因此 LiteLLM 无法在提交时对批处理任务计价。为提交而做的预留会在提交响应返回后释放，LiteLLM 会在批处理完成时记录其成本。使用[批处理限流](../batches.md#batches-api-%E9%99%90%E6%B5%81%E7%9A%84%E5%B7%A5%E4%BD%9C%E6%96%B9%E5%BC%8F)来控制批处理吞吐量。
+`POST /batches` 请求指定的是输入文件而不是提示词，因此 LiteLLM 无法在提交时对批处理任务计价。为提交而做的预留会在提交响应返回后释放，LiteLLM 会在批处理完成时记录其成本。使用[批处理限流](../batches.md#batches-api-限流的工作方式)来控制批处理吞吐量。

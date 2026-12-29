@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 上的 LlamaGate API：Python SDK 与网关"
+sidebar_label: "LlamaGate"
+description: "通过 Python SDK 或 AI 网关，在 LlamaGate 上调用 Llama 3.1、DeepSeek R1、Qwen Coder 以及 Qwen 3 VL 等视觉模型，支持流式与图像输入。"
+---
+
 # LlamaGate
 
 ## 概览

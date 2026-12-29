@@ -68,7 +68,7 @@ WHERE param_name = 'environment_variables';
 
 ### 吊销管理界面会话与虚拟密钥 {#revoking-ui-sessions-and-virtual-keys}
 
-轮换盐密钥和主密钥并不会让已经打开的管理界面（Admin UI）会话失效。每次 UI 登录都会在 `litellm-dashboard` 团队里创建一个 24 小时后过期的虚拟密钥，代理会像检查其他虚拟密钥一样检查它，因此两把密钥都换掉之后，它仍保有自己的访问权限。`GET /key/list` 可能不返回这些密钥，所以那种按列表逐一删除密钥的清理方式可能漏掉它们。正确做法是在所有代理实例都停止时，直接在数据库里删除它们，时机选在上文第 2 步和第 4 步之间。这样从第一次启动起这些密钥就会被拒绝，所有人重新登录 Admin UI。例外是配置了 [`litellm_settings.enable_redis_auth_cache: true`](./caching_redis#%E8%99%9A%E6%8B%9F%E5%AF%86%E9%92%A5%E8%AE%A4%E8%AF%81%E7%BC%93%E5%AD%98redis) 的部署：此时缓存的密钥还会存进 Redis，而代理重启不会清空 Redis，被删除的密钥在其条目过期前仍可能被接受。让实例保持停止状态，至少停满下文所述的缓存时长。
+轮换盐密钥和主密钥并不会让已经打开的管理界面（Admin UI）会话失效。每次 UI 登录都会在 `litellm-dashboard` 团队里创建一个 24 小时后过期的虚拟密钥，代理会像检查其他虚拟密钥一样检查它，因此两把密钥都换掉之后，它仍保有自己的访问权限。`GET /key/list` 可能不返回这些密钥，所以那种按列表逐一删除密钥的清理方式可能漏掉它们。正确做法是在所有代理实例都停止时，直接在数据库里删除它们，时机选在上文第 2 步和第 4 步之间。这样从第一次启动起这些密钥就会被拒绝，所有人重新登录 Admin UI。例外是配置了 [`litellm_settings.enable_redis_auth_cache: true`](./caching_redis#虚拟密钥认证缓存redis) 的部署：此时缓存的密钥还会存进 Redis，而代理重启不会清空 Redis，被删除的密钥在其条目过期前仍可能被接受。让实例保持停止状态，至少停满下文所述的缓存时长。
 
 ```sql
 DELETE FROM "LiteLLM_VerificationToken" WHERE team_id = 'litellm-dashboard';

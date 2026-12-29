@@ -749,7 +749,7 @@ Anthropic 系的梯级同样用 `thinking`，它就是普通的 `litellm_params`
       thinking: {type: enabled, budget_tokens: 8192}
 ```
 
-力度级别是逐模型的能力，请确认模型支持你要的梯级。在 `/v1/chat/completions` 上，对 GPT 模型的 `xhigh` 梯级请求，只有当该模型在[模型成本表](https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json)中的条目设置了 `supports_xhigh_reasoning_effort: true` 时，LiteLLM 才会放行，否则返回 400，报错 `xhigh is not supported for <model>`；没有条目的部署名同样会吃到这个 400。`/v1/responses` 只有在该条目把标志显式设为 `false` 时才返回这个 400。部署在自己的 [`reasoning_effort_levels`](../reasoning_content#openai-responses-api-%E7%9A%84%E8%87%AA%E5%8A%A8%E6%91%98%E8%A6%81%E6%8E%A7%E5%88%B6) 中列出了 `xhigh` 时，无论条目怎么说都会发送 `xhigh`；列表里没有 `xhigh` 的部署则改发它声明的某个级别。路由器别名上的 `drop_params: true` 会丢弃被拒绝的 `xhigh`，调用于是以模型默认力度运行，这可能低于 `low` 梯级。被改派到另一级别和两级别都被丢弃的请求都会返回 200，但并没有以 `xhigh` 运行。还有两点要记住。成本追踪按各梯级的底层模型计价，这样搭出来的阶梯在花费里表现为一个模型的多个力度级别，而不是多个独立模型。`session_affinity` 固定的是梯级的 `model_name`；TTL 在缓存命中时刷新，升级请求可以把固定关系上移一层，而不是卡在一个硬性的固定时长锁上。
+力度级别是逐模型的能力，请确认模型支持你要的梯级。在 `/v1/chat/completions` 上，对 GPT 模型的 `xhigh` 梯级请求，只有当该模型在[模型成本表](https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json)中的条目设置了 `supports_xhigh_reasoning_effort: true` 时，LiteLLM 才会放行，否则返回 400，报错 `xhigh is not supported for <model>`；没有条目的部署名同样会吃到这个 400。`/v1/responses` 只有在该条目把标志显式设为 `false` 时才返回这个 400。部署在自己的 [`reasoning_effort_levels`](../reasoning_content#openai-responses-api-的自动摘要控制) 中列出了 `xhigh` 时，无论条目怎么说都会发送 `xhigh`；列表里没有 `xhigh` 的部署则改发它声明的某个级别。路由器别名上的 `drop_params: true` 会丢弃被拒绝的 `xhigh`，调用于是以模型默认力度运行，这可能低于 `low` 梯级。被改派到另一级别和两级别都被丢弃的请求都会返回 200，但并没有以 `xhigh` 运行。还有两点要记住。成本追踪按各梯级的底层模型计价，这样搭出来的阶梯在花费里表现为一个模型的多个力度级别，而不是多个独立模型。`session_affinity` 固定的是梯级的 `model_name`；TTL 在缓存命中时刷新，升级请求可以把固定关系上移一层，而不是卡在一个硬性的固定时长锁上。
 
 ## Python SDK
 

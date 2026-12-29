@@ -1,7 +1,7 @@
 # 流式响应与异步补全
 
-- [流式响应](#流式响应)
-- [异步补全](#异步补全)
+- [流式响应](https://docs.litellm.ai/docs/../src/pages/stream#流式响应)
+- [异步补全](https://docs.litellm.ai/docs/../src/pages/stream#异步补全)
 
 ## 流式响应
 LiteLLM 支持向 completion 函数传入 `stream=True` 参数，以流式返回模型响应。

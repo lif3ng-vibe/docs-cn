@@ -1,3 +1,9 @@
+---
+title: "通过 LiteLLM 使用 Helicone AI 网关：配置"
+sidebar_label: "Helicone"
+description: "通过 LiteLLM Python SDK 把 OpenAI 与 Anthropic 请求路由到 Helicone 的 AI 网关，支持流式、自定义属性请求头、缓存与回退。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

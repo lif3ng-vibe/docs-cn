@@ -1,3 +1,9 @@
+---
+title: "通过 LiteLLM 使用 AWS Polly 文本转语音"
+sidebar_label: "AWS Polly 文本转语音（tts）"
+description: "在 Python SDK 或 AI 网关上通过 LiteLLM 使用 AWS Polly 文本转语音：选择 Polly 引擎与音色、发送 SSML，并把 OpenAI 音色名映射到 Polly。"
+---
+
 # AWS Polly 文本转语音（tts）
 
 ## 概览

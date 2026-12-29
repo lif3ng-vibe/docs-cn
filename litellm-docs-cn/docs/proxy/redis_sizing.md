@@ -72,7 +72,7 @@ ElastiCache Serverless 支持响应缓存。[Valkey 语义缓存](./caching_sema
 
 正常运行期间应避免发生逐出（eviction）。逐出不仅会清掉缓存的响应，还可能清掉速率限制计数器或排队中的花费更新。如果使用了事务缓冲区，请配置受支持的持久化，并在故障转移时测试排队更新的恢复。
 
-在大约 1K RPS 或 10 个网关实例规模以上，请使用 [Redis 事务缓冲区](./prod.md#redis-%E4%BA%8B%E5%8A%A1%E7%BC%93%E5%86%B2%E5%8C%BA)来减轻 Postgres 的写入压力，并把队列的峰值大小计入 Redis 内存预算。
+在大约 1K RPS 或 10 个网关实例规模以上，请使用 [Redis 事务缓冲区](./prod.md#redis-事务缓冲区)来减轻 Postgres 的写入压力，并把队列的峰值大小计入 Redis 内存预算。
 
 ### 连接预算
 

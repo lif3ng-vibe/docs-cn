@@ -56,4 +56,4 @@ model_list:
 
 ## 请求何时计为 $0
 
-当请求所用的模型或某项费率在成本表中缺失时，该请求会计为 $0，但仍会以 `spend = 0` 记录日志。若模型条目上明明有非零费率，请求却仍计为 $0，代理还会把它计入 `litellm_zero_cost_requests_total` Prometheus 指标。如何解读该警告并补齐缺失费率，见[计为 $0 的请求](./cost_tracking#%E8%AE%A1%E4%BB%B7%E4%B8%BA-0-%E7%9A%84%E8%AF%B7%E6%B1%82)。
+当请求所用的模型或某项费率在成本表中缺失时，该请求会计为 $0，但仍会以 `spend = 0` 记录日志。若模型条目上明明有非零费率，请求却仍计为 $0，代理还会把它计入 `litellm_zero_cost_requests_total` Prometheus 指标。如何解读该警告并补齐缺失费率，见[计为 $0 的请求](./cost_tracking#计价为-0-的请求)。

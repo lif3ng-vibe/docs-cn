@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 上的 MiniMax API：对话、语音与视频"
+sidebar_label: "MiniMax"
+description: "以 Anthropic 或 OpenAI 格式与 MiniMax-M2.1 对话，支持思考模式与工具；用 speech-2.6-hd 文本转语音，用 MiniMax-H3 生成视频。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
@@ -381,6 +387,16 @@ response = litellm.completion(
 # Access cost information
 print(f"Cost: ${response._hidden_params.get('response_cost', 0)}")
 ```
+
+## 最新模型别名
+
+<SinceVersion v="1.109.0" />
+
+`minimax/<家族名>-latest` 形式的名称会跟随模型家族演进——当 LiteLLM 把家族指向更新的模型时，你的应用始终保留同一个模型字符串。可以像其他任何 MiniMax 模型名一样使用它们。LiteLLM 会把当前目标模型发给 MiniMax，并按该模型的价格计费。别名的工作原理与全部提供商的完整清单见 [Latest model aliases](https://docs.litellm.ai/docs/model_latest_aliases)。
+
+| 别名 | 模型家族 |
+| --- | --- |
+| `minimax/minimax-latest` | MiniMax |
 
 ## MiniMax - 文本转语音（TTS）
 

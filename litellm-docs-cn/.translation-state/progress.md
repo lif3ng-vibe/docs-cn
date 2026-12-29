@@ -14,7 +14,7 @@
 | B3 | docs/proxy changed 后半（health→virtual_keys；diff 53 / 整页 66，含 lens 重构树） | 119 | ✅（commit 见 git log） |
 | B4 | docs/proxy 新增全树：lens 25 / deploy 18 / access_management 7 / agent_identity 7 / customer_management 6 / 根散页 35 / alerts·configuration·global_control_plane·guardrails 16 / security 1 + 配套静态资源 | 115 | ✅（commit 见 git log） |
 | B4.5 | proxy 六日增量追平（62a186db→9ede3b0e）：diff 67 + 新页 supply_chain / local_quick_start / coordination_redis + 侧栏 8 处 + providers 侧栏整树对齐 216 id | 70 | ✅（commit 见 git log） |
-| B5 | docs/providers 全量（diff 187 / 整页 39，按 9ede3b0e 最新内容执行） | 226 | 🔄 进行中 |
+| B5 | docs/providers 全量（diff 187 / 整页 39，按 9ede3b0e 最新内容执行；含 index.mdx 全部提供商真页 + plugins.mdx 插件目录 + 侧栏整树 216 id + github_copilot 6 图） | 226 | ✅（commit 见 git log） |
 | B6 | docs 根散页 + completion + src/pages 6 页 + 首页小改（diff 75 / 整页 32） | 107 | ⬜ |
 | B7 | observability / tutorials / search / troubleshoot（diff 101 / 整页 23） | 124 | ⬜ |
 | B8 | 中小目录（harness、pass_through、auto_router、enterprise、integrations、self_hosted、learn、guides 等；diff 59 / 整页 55） | 114 | ⬜ |
@@ -38,4 +38,4 @@
 
 ## 下一步
 
-B1 已完成并推送。按 B2 → B10 顺序执行，每批 commit + push + 回帖进度；批内子代理按 /tmp/litellm-batches/<B>-chunks/ 分片清单执行。
+B1–B5 已完成并推送。剩余 B6（108）→ B7（126）→ B8（106）→ B9（106）→ B10（收官：全站构建 + 粗体/残留/锚点/死链终检 + 外指内化回修）。批清单与 diff/整译分片在 /tmp/litellm-batches/（B6–B9 的 pages.txt、*-chunk-*.txt、*-diffs/、*-whole/ 已生成）。B6 侧栏挂载方案已定（14 id，3 个类目级条目推迟至 B8/B9 页面齐后）。锚点回修脚本 /tmp/fix-anchors.cjs（slug 级 map 回修 + 外指兜底），下一批构建前先 `node scripts-cn/extract-anchors.cjs anchors-cn.json` 刷新实测锚点再跑。

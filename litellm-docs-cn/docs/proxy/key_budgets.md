@@ -44,4 +44,4 @@ curl -X POST "$LITELLM_BASE_URL/key/update" \
 | `x-litellm-key-spend`, `x-litellm-key-max-budget` | [响应头](./response_headers.md) | 包含本次响应在内的密钥花费，以及其上限。 |
 | `reset_to` | `POST /key/{key}/reset_spend` | 将 `spend` 重设为一个介于 0 与当前花费之间、且不超过上限的值，不改变上限。代理管理员或密钥所属团队的管理员可以调用。 |
 
-[预算功能](./budgets.md#%E9%A2%84%E7%AE%97%E5%8A%9F%E8%83%BD)列出了哪些范围支持预算窗口、结转、告警等。
+[预算功能](./budgets.md#预算功能)列出了哪些范围支持预算窗口、结转、告警等。

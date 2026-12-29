@@ -824,7 +824,7 @@ litellm_settings:
 
 对符合条件的普通密钥来说，这份配置的列表会作用于密钥本身，与其所有者的角色无关。请只列出这些密钥需要的路由。由于这些路由来自代理管理员，非代理管理员的所有者之后无法通过 `/key/update` 修改它们，这也包括在 Admin UI 中为密钥挑选其他密钥类型。代理管理员则可以；需要完全访问的所有者可以创建 `default` 密钥类型的密钥。这些路由会在密钥创建时复制进去，因此之后再修改或移除这个默认值，已有密钥仍保留它们已经拿到的路由。
 
-以 AI APIs 预设创建的服务账号会继承[符合条件的默认路由](./service_accounts.md#ai-api-%E5%AF%86%E9%92%A5%E7%9A%84%E9%BB%98%E8%AE%A4%E8%B7%AF%E7%94%B1)。省略 `key_type` 的服务账号请求会跳过该路由默认值。
+以 AI APIs 预设创建的服务账号会继承[符合条件的默认路由](./service_accounts.md#ai-api-密钥的默认路由)。省略 `key_type` 的服务账号请求会跳过该路由默认值。
 
 设置 `litellm_settings:default_key_generate_params`：
 ```yaml

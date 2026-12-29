@@ -15,7 +15,7 @@ description: 为密钥、用户、团队、团队成员、客户、组织、项�
 
 每个范围为每个条目各维护一个花费计数器。当该条目上第一个成功请求结束时（哪怕花费为 0 美元），窗口即开启，并从那一刻起持续 `time_period` 时长，因此日历边界、[重置任务](./budget_reset_and_tz.md#reset-job)和该范围自身的 `budget_duration` 都不会影响它。`1mo` 窗口在下个月同一天的同一 UTC 时刻结束；若目标月份更短，则在当月最后一天结束。在调用提供商之前，LiteLLM 会把已记录的花费与覆盖该请求的每一个按模型上限相比较——涵盖密钥、密钥所有者、团队、团队成员、客户、组织、项目和标签——其中任何一项达到上限，请求就会被拒绝并返回 [`budget_exceeded` 错误](./budget_exceeded_errors.md)。该范围的其他模型照常可用，被限额模型上的花费仍会计入所有总体预算。
 
-`/key/info`、`/user/info` 和 `/team/info` 会返回 `model_max_budget_usage`，其中每个条目的 `current_spend` 来自与强制执行相同的计数器，`budget_reset_at` <SinceVersion v="1.107.0" /> 则是当前窗口结束的 UTC 时刻。没有窗口开启时 `budget_reset_at` 为 `null`，缺少或含有无效 `time_period` 的条目会被省略。要测试某个密钥的上限，请使用一个对该模型没有设置[预算回退](./budget_fallbacks.md)的密钥，用它向被限额的模型发送请求，并从 `/key/info` 读取 `info.model_max_budget_usage`，做法见[设置你的第一个预算](./budgets.md#%E8%AE%BE%E7%BD%AE%E4%BD%A0%E7%9A%84%E7%AC%AC%E4%B8%80%E4%B8%AA%E9%A2%84%E7%AE%97)。一旦某条目的 `current_spend` 达到其 `budget_limit`，该模型的下一个请求就会收到 `budget_exceeded` 错误，而密钥的其他模型照常可用。如果配置了回退，该请求会改发到回退模型。
+`/key/info`、`/user/info` 和 `/team/info` 会返回 `model_max_budget_usage`，其中每个条目的 `current_spend` 来自与强制执行相同的计数器，`budget_reset_at` <SinceVersion v="1.107.0" /> 则是当前窗口结束的 UTC 时刻。没有窗口开启时 `budget_reset_at` 为 `null`，缺少或含有无效 `time_period` 的条目会被省略。要测试某个密钥的上限，请使用一个对该模型没有设置[预算回退](./budget_fallbacks.md)的密钥，用它向被限额的模型发送请求，并从 `/key/info` 读取 `info.model_max_budget_usage`，做法见[设置你的第一个预算](./budgets.md#设置你的第一个预算)。一旦某条目的 `current_spend` 达到其 `budget_limit`，该模型的下一个请求就会收到 `budget_exceeded` 错误，而密钥的其他模型照常可用。如果配置了回退，该请求会改发到回退模型。
 
 ### 条目格式 {#genericbudgetinfo}
 

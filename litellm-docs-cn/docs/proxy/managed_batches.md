@@ -184,7 +184,7 @@ curl -s -X POST "${LITELLM_BASE_URL}/v1/batches/${BATCH_ID}/cancel" \
 
 有团队但没有用户的密钥可以访问该团队的所有批处理；既没有用户也没有团队的密钥只能访问它自己创建的批处理。
 
-如果还想让每个团队的批处理数据存到各自的存储里，可以在团队 metadata 中用 `allowed_s3_buckets` 列出各团队的存储桶，并让调用方在上传和创建批处理时指明所用存储桶；或者让每个团队拥有自己的批处理模型和存储桶。两种做法参见 [Bedrock 批处理](../providers/bedrock_batches#%E6%94%AF%E6%8C%81%E5%93%AA%E4%BA%9B%E6%A8%A1%E5%9E%8B)。
+如果还想让每个团队的批处理数据存到各自的存储里，可以在团队 metadata 中用 `allowed_s3_buckets` 列出各团队的存储桶，并让调用方在上传和创建批处理时指明所用存储桶；或者让每个团队拥有自己的批处理模型和存储桶。两种做法参见 [Bedrock 批处理](../providers/bedrock_batches#支持哪些模型)。
 
 ## 批处理生命周期
 

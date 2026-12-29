@@ -17,7 +17,7 @@ L7 代理可以缓冲短暂的流量突发、限制并发请求数，并把流�
 
 ## 容量规划
 
-在多个节点和可用区之间保留热备副本，并为故障 Pod 与滚动更新峰值预留余量。内存要按并发请求、排队负载和流式响应来估算；数据库连接数则要按最大副本数、worker 数量和迁移任务来分配。参见 [规格与扩缩容](../sizing.md)、[连接数上限](../../prod.md#%E9%99%90%E5%88%B6%E6%95%B0%E6%8D%AE%E5%BA%93%E8%BF%9E%E6%8E%A5%E6%95%B0)与[使用 Helm 部署 GKE](../cloud/gcp.md#gke-with-helm)。
+在多个节点和可用区之间保留热备副本，并为故障 Pod 与滚动更新峰值预留余量。内存要按并发请求、排队负载和流式响应来估算；数据库连接数则要按最大副本数、worker 数量和迁移任务来分配。参见 [规格与扩缩容](../sizing.md)、[连接数上限](../../prod.md#限制数据库连接数)与[使用 Helm 部署 GKE](../cloud/gcp.md#gke-with-helm)。
 
 ## 负载均衡
 
@@ -54,7 +54,7 @@ backend gateways
 
 ## 准入控制
 
-启用[按 worker 的准入控制](../../server_tuning.md#%E5%8D%95-worker-%E5%87%86%E5%85%A5%E6%8E%A7%E5%88%B6)，并配置一个小队列：
+启用[按 worker 的准入控制](../../server_tuning.md#单-worker-准入控制)，并配置一个小队列：
 
 ```yaml
 general_settings:
@@ -105,6 +105,6 @@ gateway:
           ignoreNullValues: "false"
 ```
 
-设置你的命名空间、metrics Service 的 job 标签、地址和阈值，并确认这两个 gauge 确实存在。`ignoreNullValues: "false"` 会把缺失结果视为错误；请为指标故障配置 [KEDA fallback](../autoscaling.md#keda-%E6%9B%BF%E4%BB%A3%E6%96%B9%E6%A1%88)。
+设置你的命名空间、metrics Service 的 job 标签、地址和阈值，并确认这两个 gauge 确实存在。`ignoreNullValues: "false"` 会把缺失结果视为错误；请为指标故障配置 [KEDA fallback](../autoscaling.md#keda-替代方案)。
 
 保持热备容量：短队列能吸收流量突发，但无法保证请求可以等待新 Pod 启动完成。当 worker 被阻塞时，metrics sidecar 可能返回冻结的计数器，因此在监控抓取失败之外，还要监控外部健康探针和请求延迟。

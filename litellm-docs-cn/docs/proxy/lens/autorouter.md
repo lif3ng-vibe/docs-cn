@@ -15,7 +15,7 @@ import {ReportScreenshot as LensScreenshot} from '@site/src/components/LensRepor
 ## 创建路由器
 
 1. 从你的 [LiteLLM 网关](./deployment/litellm.md)打开 **Lens**。在 **Internal**（内部）视图中，打开 **Work** 并选择 **Work type**，再选定要使用的团队和日期范围。
-2. 选择 **Export as Autorouter**。只有当所选范围包含带难度评分的会话时，该按钮才会出现。如果 **Work** 处于锁定状态，请先[配置分析模型](./work.md#%E9%80%89%E6%8B%A9%E5%B7%A5%E4%BD%9C%E7%B1%BB%E5%88%AB)。
+2. 选择 **Export as Autorouter**。只有当所选范围包含带难度评分的会话时，该按钮才会出现。如果 **Work** 处于锁定状态，请先[配置分析模型](./work.md#选择工作类别)。
 3. 检查 **Router name** 和 **Model family**。Lens 会按每个工作类型的平均难度为其建议一个模型，你可以把任意一行改成网关所服务的其他模型。**Expected savings** 会把所选会话的实际花费，与它们在建议模型上的预估花费进行对比。
 4. 要让该团队的密钥能够调用这个路由器，请为对应团队保留 **Add this model to team** 的勾选状态。在拥有添加模型权限的情况下，选择 **Create autorouter**，Lens 会确认 **Autorouter created**。在 **Demo data** 中，你可以按相同步骤操作而不会真正创建网关模型。
 

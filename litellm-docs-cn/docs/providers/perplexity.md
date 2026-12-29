@@ -1,7 +1,18 @@
+---
+title: "LiteLLM 上的 Perplexity API：Sonar 与 Agent API"
+sidebar_label: "Perplexity AI"
+description: "通过 Python SDK 或 AI 网关，以 perplexity/ 前缀调用 Perplexity Sonar 模型与 Agent API，支持网页搜索与推理。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
 # Perplexity AI (pplx-api)
+
+Perplexity 提供 Sonar 系列模型和带网页搜索工具的 Agent API；LiteLLM 通过 `perplexity/` 前缀从 Python SDK 或 AI 网关调用两者。
+
+要通过 Perplexity 的 Orchestrator API 调用 Claude、GPT、Gemini、Grok 等其他厂商的模型（模型 ID 形如 `anthropic/claude-haiku-5-5`），请使用 [Perplexity Orchestrator 提供商](./perplexity_orchestrator.md)。
+
 https://www.perplexity.ai
 
 ## API 密钥
@@ -41,7 +52,7 @@ for chunk in response:
 
 ## 推理力度
 
-需要 v1.72.6 及以上版本。
+<SinceVersion v="1.72.6" />
 
 :::info
 
@@ -121,7 +132,7 @@ curl http://0.0.0.0:4000/v1/chat/completions \
 
 ## Agent API（Responses API）
 
-需要 v1.72.6 及以上版本。
+<SinceVersion v="1.72.6" />
 
 
 ### 使用预设
@@ -472,8 +483,6 @@ response = responses(
         {"type": "fetch_url"}
     ],
     instructions="Use web_search to find relevant information and fetch_url to retrieve detailed content from sources. Provide citations for all claims.",
-    max_output_tokens=1000,
-    temperature=0.7,
 )
 
 print(f"Response ID: {response.id}")

@@ -1,8 +1,16 @@
+---
+title: "LiteLLM 上的 Novita AI API：Python SDK 与网关"
+sidebar_label: "Novita AI"
+description: "通过 LiteLLM 运行 DeepSeek R1 Turbo、Qwen3、Llama 4 Maverick 等 Novita AI 模型，支持工具调用、JSON 模式与 min_p、top_k 采样。"
+---
+
 import Image from '@theme/IdealImage';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
 # Novita AI
+
+Novita AI 是一个通过简单 API 提供模型服务的 AI 云平台；LiteLLM 通过 `novita/` 前缀从 Python SDK 或 AI 网关调用这些模型，支持工具调用与 JSON 模式。
 
 | 属性 | 说明 |
 |-------|-------|
@@ -86,7 +94,7 @@ $ litellm --config /path/to/config.yaml
 ```bash
 curl -X POST 'http://0.0.0.0:4000/chat/completions' \
 -H 'Content-Type: application/json' \
--H 'Authorization: Bearer sk_sujEQQEjTRxGUiMLN3TJh2KadRX4pw2TLWRoIKeoYZ0' \
+-H "Authorization: Bearer $LITELLM_API_KEY" \
 -d '{
   "model": "deepseek-r1-turbo",
   "messages": [

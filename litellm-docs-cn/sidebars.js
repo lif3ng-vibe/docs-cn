@@ -1329,7 +1329,7 @@ const sidebars = {
     {
       type: "category",
       label: "提供商",
-      link: { type: "doc", id: "providers/index", label: "全部提供商" },
+      link: { type: "doc", id: "providers/index" },
       items: [
         { type: "doc", id: "providers/index", label: "全部提供商" },
         { type: "doc", id: "providers/plugins", label: "提供商插件目录" },

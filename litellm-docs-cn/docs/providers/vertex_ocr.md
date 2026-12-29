@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 搭配 Vertex AI Mistral OCR"
+sidebar_label: "Vertex AI OCR"
+description: "在 Python SDK 或 AI 网关中通过 LiteLLM，用 Gemini Enterprise Agent Platform（原 Vertex AI）上的 Mistral OCR 从 PDF 与图片中提取文本。"
+---
+
 # Vertex AI OCR
 
 ## 概览
@@ -234,6 +240,6 @@ Deepseek OCR 仅支持 global 区域。
 ## 支持的模型
 
 - `mistral-ocr-2505` - Vertex AI 上最新的 Mistral OCR 模型
-- `deepseek-ocr-maas` - Vertex AI 上最新的 Deepseek OCR 模型
+- `deepseek-ocr-maas` - Vertex AI 上最新的 DeepSeek OCR 模型
 
 使用 Vertex AI 提供商前缀：`vertex_ai/<model-name>`

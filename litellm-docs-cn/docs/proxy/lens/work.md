@@ -13,7 +13,7 @@ import {ReportScreenshot as LensScreenshot} from '@site/src/components/LensRepor
 
 <LensScreenshot src="/img/lens/company-work-demo.png" alt="In the Work breakdown with Demo data on, code review accounts for 31.4% of spend across 32 sessions. Debugging has more sessions and a smaller share." maxWidth="min(100%, 960px)" />
 
-选择一个工作类型即可打开它的[追踪记录](./traces.md#%E6%A3%80%E6%9F%A5%E4%B8%80%E6%AC%A1%E8%BF%90%E8%A1%8C)。日期范围和用户或团队的选择会自动沿用。要比较模型，选择 **Model**，然后按 **Spend**、**Tokens** 或 **Sessions** 排序
+选择一个工作类型即可打开它的[追踪记录](./traces.md#检查一次运行)。日期范围和用户或团队的选择会自动沿用。要比较模型，选择 **Model**，然后按 **Spend**、**Tokens** 或 **Sessions** 排序
 
 要用这些工作类型为将来的请求做路由，请[根据你的流量构建一个自动路由器](./autorouter.md)。
 

@@ -12,8 +12,8 @@ description: 将委派智能体的模型花费归因到通过 Okta 登录的员�
 
 ## 开始之前
 
-- [以委派模式设置 Okta 智能体](./okta_setup.md#%E9%80%89%E9%A1%B9-b%E5%A7%94%E6%B4%BE%E6%99%BA%E8%83%BD%E4%BD%93%E4%BB%A3%E8%A1%A8%E5%91%98%E5%B7%A5%E8%A1%8C%E4%BA%8B)。如果智能体已存在，请[为其绑定 Okta 应用](./okta_setup.md#%E5%B0%86-okta-%E5%BA%94%E7%94%A8%E7%BB%91%E5%AE%9A%E5%88%B0%E5%B7%B2%E6%9C%89%E6%99%BA%E8%83%BD%E4%BD%93)，并把模式设为 `delegated`。
-- [配置员工并授予调用方权限](./okta_setup.md#%E6%AD%A5%E9%AA%A4-4%E4%B8%BA%E5%91%98%E5%B7%A5%E5%BC%80%E9%80%9A%E8%B4%A6%E6%88%B7%E5%B9%B6%E6%8E%88%E4%BA%88%E8%B0%83%E7%94%A8%E6%96%B9%E8%AE%BF%E9%97%AE%E6%9D%83%E9%99%90%E4%BB%85%E5%A7%94%E6%B4%BE)。例如，如果 `user_id_jwt_field` 是 `sub`，那么已登录员工的 `sub` 必须与其 LiteLLM `user_id` 一致。
+- [以委派模式设置 Okta 智能体](./okta_setup.md#选项-b委派智能体代表员工行事)。如果智能体已存在，请[为其绑定 Okta 应用](./okta_setup.md#将-okta-应用绑定到已有智能体)，并把模式设为 `delegated`。
+- [配置员工并授予调用方权限](./okta_setup.md#步骤-4为员工开通账户并授予调用方访问权限仅委派)。例如，如果 `user_id_jwt_field` 是 `sub`，那么已登录员工的 `sub` 必须与其 LiteLLM `user_id` 一致。
 - 确认员工和智能体都能调用测试中使用的模型别名。
 - 让员工通过 Okta Authorization Code 流程登录你的应用，并申请 `litellm.invoke` 作用域（scope）。在 shell 中把 `OKTA_ACCESS_TOKEN` 设为返回的访问令牌，把 `LITELLM_BASE_URL` 设为你的网关 URL，并确保 `curl` 可用。
 - 以代理管理员身份打开 `http://localhost:4000/ui`（换成你网关的地址）。确认你能打开 **Logs**。

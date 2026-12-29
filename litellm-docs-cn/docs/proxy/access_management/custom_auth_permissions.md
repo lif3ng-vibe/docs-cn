@@ -155,7 +155,7 @@ return UserAPIKeyAuth(api_key=api_key, team_id="eng-team")
 | `UserAPIKeyAuth` 上的 `models` | 密钥级白名单 | 你在自定义身份验证中返回的值 |
 | `UserAPIKeyAuth` 上的 `project_id` | 项目级白名单 | **LiteLLM 数据库中项目记录**上的 `models` |
 
-空的 `models` 列表（`[]`）表示不做限制。名称必须与配置中的模型组一致（支持通配符）。参见[项目管理](../project_management.md)与[配置项](/docs/proxy/config_settings#litellm_settings-%E5%8F%82%E8%80%83)。
+空的 `models` 列表（`[]`）表示不做限制。名称必须与配置中的模型组一致（支持通配符）。参见[项目管理](../project_management.md)与[配置项](/docs/proxy/config_settings#litellm_settings-参考)。
 
 ## 密钥级强制执行 {#key-level-enforcement}
 
@@ -178,4 +178,4 @@ return UserAPIKeyAuth(
 )
 ```
 
-在设置了 `end_user_id` 的情况下，这条路径也会执行终端用户预算以及按模型的终端用户预算。若要拒绝已过期的凭证，请按[令牌过期](../custom_auth.md#%E4%BB%A4%E7%89%8C%E6%9C%89%E6%95%88%E6%9C%9F)中的说明返回其原始过期时间。
+在设置了 `end_user_id` 的情况下，这条路径也会执行终端用户预算以及按模型的终端用户预算。若要拒绝已过期的凭证，请按[令牌过期](../custom_auth.md#令牌有效期)中的说明返回其原始过期时间。

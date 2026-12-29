@@ -29,5 +29,6 @@ Setting Organization-ID for completion calls | 为补全调用设置 Organizatio
 Set `ssl_verify=False` | 设置 `ssl_verify=False` | 设置-ssl_verifyfalse
 Using OpenAI Proxy with LiteLLM | 在 LiteLLM 中使用 OpenAI 代理 | 在-litellm-中使用-openai-代理
 Forwarding Org ID for Proxy requests | 为代理请求转发 Org ID | 为代理请求转发-org-id
-GPT-5 Pro Special Notes | GPT-5 Pro 特别说明 | gpt-5-pro-特别说明
 Video Generation | 视频生成 | 视频生成
+Latest model aliases | 最新模型别名 | 最新模型别名
+OpenAI Realtime Translation | OpenAI 实时翻译 | openai-实时翻译

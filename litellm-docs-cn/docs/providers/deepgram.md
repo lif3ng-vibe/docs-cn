@@ -1,3 +1,9 @@
+---
+title: "通过 LiteLLM 使用 Deepgram 语音转文本"
+sidebar_label: "Deepgram"
+description: "通过 litellm.transcription() 或 LiteLLM AI 网关上 OpenAI 兼容的 /audio/transcriptions 端点，使用 Deepgram Nova-2 转写音频。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

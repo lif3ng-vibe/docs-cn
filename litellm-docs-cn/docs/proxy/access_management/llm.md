@@ -7,7 +7,7 @@ description: 管理团队与应用的模型访问权限。
 
 {/* keep-version-note */}
 
-以[代理管理员](../access_control.md#%E5%85%A8%E5%B1%80%E4%BB%A3%E7%90%86%E8%A7%92%E8%89%B2)身份登录，并[添加你的模型](../docker_quick_start.md#3-%E6%B7%BB%E5%8A%A0%E7%AC%AC%E4%B8%80%E4%B8%AA%E6%A8%A1%E5%9E%8B)。
+以[代理管理员](../access_control.md#全局代理角色)身份登录，并[添加你的模型](../docker_quick_start.md#3-添加第一个模型)。
 
 ## 为团队授权
 
@@ -19,11 +19,11 @@ description: 管理团队与应用的模型访问权限。
 
 打开 **Virtual Keys → Create New Key**，为密钥命名，选择 **Team**，并将密钥类型选为 **AI APIs**。
 
-在 **Models** 下勾选该应用需要的模型，或选择 **All Team Models**。点击 **Create Key**。生产环境的应用请改用[服务账号密钥](../service_accounts.md#%E7%94%A8%E6%B3%95)。
+在 **Models** 下勾选该应用需要的模型，或选择 **All Team Models**。点击 **Create Key**。生产环境的应用请改用[服务账号密钥](../service_accounts.md#用法)。
 
 [![包含 Team、Models 与 AI APIs 密钥类型的 Create New Key 表单](../../../img/claude_code_max/create-key-modal.png)](../../../img/claude_code_max/create-key-modal.png "查看完整大图")
 
-直接勾选模型时，密钥和团队都必须允许该模型。[模型访问组](../model_access_groups.md#%E9%80%9A%E8%BF%87-ui-%E7%AE%A1%E7%90%86%E8%AE%BF%E9%97%AE%E7%BB%84)可以额外授予更多模型。
+直接勾选模型时，密钥和团队都必须允许该模型。[模型访问组](../model_access_groups.md#通过-ui-管理访问组)可以额外授予更多模型。
 
 ## 通过 IdP 管理访问
 
@@ -31,7 +31,7 @@ description: 管理团队与应用的模型访问权限。
 
 ## 测试访问
 
-使用应用的静态 API 凭证或映射的 JWT，按照[对话补全示例](../docker_quick_start.md#6-%E4%BB%8E%E5%BA%94%E7%94%A8%E8%B0%83%E7%94%A8%E7%BD%91%E5%85%B3)发起调用。允许的模型应当成功；超出其权限范围的已配置模型应返回模型访问错误。
+使用应用的静态 API 凭证或映射的 JWT，按照[对话补全示例](../docker_quick_start.md#6-从应用调用网关)发起调用。允许的模型应当成功；超出其权限范围的已配置模型应返回模型访问错误。
 
 ## 变更或移除访问
 

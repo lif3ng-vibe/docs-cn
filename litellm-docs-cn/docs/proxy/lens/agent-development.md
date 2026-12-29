@@ -18,7 +18,7 @@ import {ReportScreenshot as LensScreenshot} from '@site/src/components/LensRepor
 
 ## 标记要查看的运行
 
-打开 **Signals** 并选择 **Configure alerts**。规则会标记超时时长或包含失败模型调用的运行。模型信号会检查捕获的内容是否满足你描述的条件，例如提示注入（prompt injection）。打开某个匹配项并选择 **Open trace**，即可查看其背后的运行。[设置你的第一个告警](./alerts.md#%E8%AE%BE%E7%BD%AE%E4%BD%A0%E7%9A%84%E7%AC%AC%E4%B8%80%E4%B8%AA%E5%91%8A%E8%AD%A6)
+打开 **Signals** 并选择 **Configure alerts**。规则会标记超时时长或包含失败模型调用的运行。模型信号会检查捕获的内容是否满足你描述的条件，例如提示注入（prompt injection）。打开某个匹配项并选择 **Open trace**，即可查看其背后的运行。[设置你的第一个告警](./alerts.md#设置你的第一个告警)
 
 ## 测试修复
 
@@ -26,7 +26,7 @@ import {ReportScreenshot as LensScreenshot} from '@site/src/components/LensRepor
 
 | 如果你想…… | 打开 |
 | --- | --- |
-| 找出某个慢请求把时间花在了哪里 | [Traces](./traces.md#%E6%A3%80%E6%9F%A5%E8%AF%B7%E6%B1%82%E8%80%97%E6%97%B6) |
+| 找出某个慢请求把时间花在了哪里 | [Traces](./traces.md#检查请求耗时) |
 | 把匹配的运行发送到 Slack 频道 | [Slack 通知](./slack.md) |
 | 无需重新部署即可对提示词版本化并晋升 | [Prompt Management](./prompt-management.md) |
 | 对比各模型的质量、成本和延迟 | [Model optimizations](./model-optimizations.md) |

@@ -63,7 +63,7 @@ general_settings:
   performance_alerts_enabled: false
 ```
 
-设置了这一项后，UI 和 API 都无法重新开启监控。请移除该覆盖项或把它设为 `true`，重启后再检查 **Performance monitoring** 开关。你也可以[通过 API 读取或修改监控设置](./api.md#%E7%9B%91%E6%8E%A7)。
+设置了这一项后，UI 和 API 都无法重新开启监控。请移除该覆盖项或把它设为 `true`，重启后再检查 **Performance monitoring** 开关。你也可以[通过 API 读取或修改监控设置](./api.md#监控)。
 
 ## 时机与覆盖范围
 

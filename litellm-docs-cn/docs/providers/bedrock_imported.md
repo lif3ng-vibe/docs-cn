@@ -1,3 +1,9 @@
+---
+title: "通过 LiteLLM 使用 Bedrock 导入模型"
+sidebar_label: "Bedrock 导入模型"
+description: "通过 LiteLLM 调用 DeepSeek R1、Qwen3、Qwen2、Kimi K2 Thinking 等 Bedrock 导入模型，提供 config.yaml 配置与 AI 网关测试请求。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

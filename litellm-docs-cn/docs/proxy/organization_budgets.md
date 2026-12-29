@@ -48,4 +48,4 @@ curl -X POST "$LITELLM_BASE_URL/organization/new" \
 | `spend`、`litellm_budget_table` | `GET /organization/info?organization_id=<organization_id>` 响应 | 当前花费，以及当前生效的上限和重置日期。代理管理员、代理管理员查看者和组织管理员可读取。 |
 | `max_budget_in_organization` | `/organization/member_update` | 按成员存储并追踪、但从不强制执行的金额。 |
 
-[预算功能](./budgets.md#%E9%A2%84%E7%AE%97%E5%8A%9F%E8%83%BD)列出了哪些范围支持预算周期、结转、告警等其余特性。
+[预算功能](./budgets.md#预算功能)列出了哪些范围支持预算周期、结转、告警等其余特性。

@@ -3,6 +3,7 @@ Overview | 概览 | 概览
 Setup | 设置 | 设置
 API Key & Base URL & API Version | API 密钥与 Base URL 和 API 版本 | api-密钥与-base-url-和-api-版本
 Supported Models | 支持的模型 | 支持的模型
+gpt-image models | gpt-image 模型 | gpt-image-模型
 Image Editing | 图像编辑 | 图像编辑
 Usage - LiteLLM Python SDK | 用法 - LiteLLM Python SDK | 用法---litellm-python-sdk
 Usage - LiteLLM Proxy Server | 用法 - LiteLLM 代理服务器 | 用法---litellm-代理服务器

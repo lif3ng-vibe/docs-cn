@@ -314,7 +314,7 @@ LiteLLM 会把该属性的值当作用户身份存储，并在之后每次登录
 GENERIC_USER_EXTRA_ATTRIBUTES="department,employee_id,manager,groups"
 ```
 
-在你的[自定义 SSO 回调](./custom_sso.md#%E8%AF%BB%E5%8F%96%E6%9B%B4%E5%A4%9A%E6%8F%90%E4%BE%9B%E5%95%86%E5%AD%97%E6%AE%B5)中通过 `userIDPInfo.extra_fields` 读取这些值。
+在你的[自定义 SSO 回调](./custom_sso.md#读取更多提供商字段)中通过 `userIDPInfo.extra_fields` 读取这些值。
 
 **嵌套字段路径**：
 
@@ -352,7 +352,7 @@ GENERIC_USER_EXTRA_ATTRIBUTES="org_info.department,org_info.cost_center,metadata
 
 <a id="use-username-password-when-sso-is-on"></a>
 
-SSO 开启时，访问 `/fallback/login` 即可用用户名和密码登录。对于数据库中设有密码的用户，即使 `disable_env_credential_login` 已开启，这条路也走得通。参见[为 SSO 故障保留一个应急管理员账号](./ui.md#%E9%99%90%E5%88%B6%E7%99%BB%E5%BD%95%E5%A4%B1%E8%B4%A5%E5%B0%9D%E8%AF%95)。
+SSO 开启时，访问 `/fallback/login` 即可用用户名和密码登录。对于数据库中设有密码的用户，即使 `disable_env_credential_login` 已开启，这条路也走得通。参见[为 SSO 故障保留一个应急管理员账号](./ui.md#限制登录失败尝试)。
 
 <Image img={require('../../img/fallback_login.png')} />
 

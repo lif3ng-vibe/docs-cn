@@ -241,7 +241,7 @@ gateway turn 保持前缀稳定。OpenAI 会自行缓存长提示词，而 Claud
 
 ## 自动路由器背后的压缩
 
-由[自动路由器](./auto_routing.md)服务的请求会发起两次调用：一次用于分类请求，一次调用它路由到的模型。默认情况下，两次调用看到相同的压缩文本。从 v1.101.0 起，路由器可以通过 `auto_router_routing_compression` 与 `auto_router_model_compression` 为每一跳指定压缩防护栏，或对任一跳设为 `none`。设置任一字段后，路由器将接管其自身请求的压缩，并抑制上述防护栏对它们的作用——无论这些防护栏挂载在密钥、团队还是请求体上。参见[压缩](./auto_routing.md#%E4%B8%8A%E4%B8%8B%E6%96%87%E7%AA%97%E5%8F%A3)。
+由[自动路由器](./auto_routing.md)服务的请求会发起两次调用：一次用于分类请求，一次调用它路由到的模型。默认情况下，两次调用看到相同的压缩文本。从 v1.101.0 起，路由器可以通过 `auto_router_routing_compression` 与 `auto_router_model_compression` 为每一跳指定压缩防护栏，或对任一跳设为 `none`。设置任一字段后，路由器将接管其自身请求的压缩，并抑制上述防护栏对它们的作用——无论这些防护栏挂载在密钥、团队还是请求体上。参见[压缩](./auto_routing.md#上下文窗口)。
 
 ## Claude Code 使用场景
 

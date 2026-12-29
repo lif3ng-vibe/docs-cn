@@ -1,5 +1,5 @@
 ---
-title: OpenAI Fast 与 Ultrafast 模式
+title: LiteLLM 上的 OpenAI Fast 与 Ultrafast 模式
 sidebar_label: Fast 与 Ultrafast 模式
 description: 通过 LiteLLM 管理界面（Admin UI）或 config.yaml 设置 OpenAI Fast 与 Ultrafast 模式，经 Responses API 调用，并在 Codex 中开放。
 ---
@@ -239,6 +239,8 @@ Fast 模式请改用 `model="openai/gpt-6.1-sol"` 与 `service_tier="priority"`�
 
 用 `model_info.service_tiers: ["priority"]` 提供 `/fast`。对 Astra 则用 `["priority", "ultrafast"]`，同时提供 `/fast` 和 `/ultrafast`。Codex CLI 0.159 及以上版本还要求把 `model_catalog_url` 指向网关的 `/v1/models` 端点，并设置 `[features] api_key_model_discovery = true`。照着 [Codex 模型目录配置](../../proxy/client_setup/codex_cli.md#model-catalog-and-service-tiers)操作，选中你的网关模型，再选择模式。
 
+用 `lite codex` 启动 Codex 的用户可以跳过这两项目录设置。每次启动时，`lite codex` 都会把网关的模型连同各自的服务层级与显示名称写入一个目录文件，并让 Codex 指向它。这需要 `lite` v1.112.0 或更新版本——更早的版本写入文件时会丢失网关的显示名称与服务层级；同时网关需要 v1.106.0 或更新版本。`lite codex --skip-verify` 不写目录文件，因此和直接用 `codex` 一样需要那两项设置。以订阅方式启动（传 `--subscription`，或执行过 `lite config set codex_subscription true`）同样不写目录文件。详见 [`lite codex` 的模型与服务层级](../../proxy/client_setup/codex_cli.md#lite-codex)。 <SinceVersion v="1.112.0" />
+
 如果用户可以随意开关模式，就省略部署里的 `litellm_params.service_tier`，只保留 `model_info.service_tiers`。否则，客户端停止发送层级时仍会继承部署默认值。宣告某个层级并不意味着在 OpenAI 侧获得了该层级的访问权限。
 
 ## 验证与故障排查
@@ -252,6 +254,6 @@ Fast 模式请改用 `model="openai/gpt-6.1-sol"` 与 `service_tier="priority"`�
 | Fast 或 Ultrafast 请求的花费看起来与 Standard 相同 | 确认模型的 `*_priority` 或 `*_ultrafast` 定价字段，或配置自定义定价。提供商访问权限与 LiteLLM 成本追踪是两回事。 |
 | 请求实际用了另一个层级 | 检查客户端传入的 `service_tier`，它会覆盖部署默认值。确认所选别名路由到了预期的部署。 |
 | Fast 请求返回 `service_tier: "default"` | 流量爬坡过快时 OpenAI 会降级请求。请查看提供商的爬坡限制；仅凭 HTTP 200 不能证明走了 Fast 处理。 |
-| Codex 不显示 `/fast` 或 `/ultrafast` | 同时检查目录设置与模型的 `service_tiers`。多个部署共用一个别名时，每个部署都要配置该列表。目录缓存与版本要求见 Codex 指南。 |
+| Codex 不显示 `/fast` 或 `/ultrafast` | 检查模型的 `service_tiers`。如果用的是原版 `codex` 或 `lite codex --skip-verify`，还要同时检查那两项目录设置。如果 `lite codex` 打印出 `not syncing Codex models from the proxy` 或 `Codex keeps its own display names and service tiers`，先修复它在消息后面给出的原因。`lite codex` 版本低于 v1.112.0，或密钥无法读取 `/v1/model/info` 时，会不加警告地丢弃网关的层级。多个部署共用一个别名时，每个部署都要配置该列表。目录缓存与版本要求见 Codex 指南。 |
 
 以上示例使用 HTTP Responses 请求。对于反复的智能体（agent）工具调用，OpenAI 建议保持 WebSocket 长连接以减少连接开销；参见 [LiteLLM 的 Responses WebSocket 指南](../../response_api.md#websocket-模式)。

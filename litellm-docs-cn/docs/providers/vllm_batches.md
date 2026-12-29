@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 搭配 vLLM 批处理与 Files API"
+sidebar_label: "vLLM - Batch + Files API"
+description: "通过 LiteLLM AI 网关对托管的 vLLM 服务器运行 OpenAI Batch API 任务：由 LiteLLM 保存输入文件、逐行执行并返回结果。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

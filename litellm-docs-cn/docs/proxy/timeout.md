@@ -38,7 +38,7 @@ $ litellm --config /path/to/config.yaml
 </TabItem>
 </Tabs>
 
-在既没有路由器超时也没有部署超时的情况下，`litellm_settings.request_timeout`（或环境变量 `REQUEST_TIMEOUT`）会作为代理级默认值。它同样适用于原生 `/v1/responses` 和 `/v1/messages` 流，在那里限制每一次等待下一个分块的时间。因此，停滞的上游会让流以错误结束，而不是一直挂起。完整的优先级顺序参见[透传路由上的请求超时](./pass_through#%E8%AF%B7%E6%B1%82%E8%B6%85%E6%97%B6)。
+在既没有路由器超时也没有部署超时的情况下，`litellm_settings.request_timeout`（或环境变量 `REQUEST_TIMEOUT`）会作为代理级默认值。它同样适用于原生 `/v1/responses` 和 `/v1/messages` 流，在那里限制每一次等待下一个分块的时间。因此，停滞的上游会让流以错误结束，而不是一直挂起。完整的优先级顺序参见[透传路由上的请求超时](./pass_through#请求超时)。
 
 ### 按模型自定义超时与流式超时
 
@@ -189,7 +189,7 @@ curl -N http://localhost:4000/v1/messages \
 
 `timeout` 和 `stream_timeout` 限制的是请求允许运行多久。还有另一个问题：代理前面的负载均衡器和反向代理常常会关闭看起来空闲的连接，即使客户端实际上仍在等待响应。对于首个 token 之前有很长静默间隙的模型（例如扩展思考或自适应思考模型）以及其他慢速提供商，流式请求很容易在任何内容返回之前就撞上这些空闲连接超时。
 
-在部署的 `litellm_params` 下设置 `keepalive_seconds`，让连接在这些间隙中保持存活。如果流静默超过 `keepalive_seconds`，代理会通过该连接下发一个 SSE 注释帧（`: ping`），并每隔 `keepalive_seconds` 重复一次，直到流真正恢复。注释帧是 SSE 规范的一部分，客户端和中间代理都应直接忽略它们，因此完全不会影响你的应用看到的内容。但它们确实会影响失败的呈现方式。一旦发出过心跳，响应就已以 200 状态开始，此时发生的错误会以 SSE 帧而非 HTTP 错误状态码出现。每条路由发送的帧参见[流式错误](/docs/proxy/error_reference#%E6%B5%81%E5%BC%8F%E9%94%99%E8%AF%AF)。
+在部署的 `litellm_params` 下设置 `keepalive_seconds`，让连接在这些间隙中保持存活。如果流静默超过 `keepalive_seconds`，代理会通过该连接下发一个 SSE 注释帧（`: ping`），并每隔 `keepalive_seconds` 重复一次，直到流真正恢复。注释帧是 SSE 规范的一部分，客户端和中间代理都应直接忽略它们，因此完全不会影响你的应用看到的内容。但它们确实会影响失败的呈现方式。一旦发出过心跳，响应就已以 200 状态开始，此时发生的错误会以 SSE 帧而非 HTTP 错误状态码出现。每条路由发送的帧参见[流式错误](/docs/proxy/error_reference#流式错误)。
 
 ```yaml
 model_list:

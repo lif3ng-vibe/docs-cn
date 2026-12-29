@@ -152,7 +152,7 @@ general_settings:
     end_user_id_jwt_field: "customer.id"
 ```
 
-是否创建缺失的用户记录，由[用户与团队预置设置](./jwt_user_team_auth.md#2-map-the-claims)控制。`team_id_upsert: true` 可以创建缺失的团队；当团队策略必须先由管理员定义、之后才授予访问时，请保持其关闭。JWT 终端用户追踪参见[旧版客户 ID 优先级](./legacy_end_users.md#1-%E5%B8%A6-customer-id-%E5%8F%91%E8%B5%B7-llm-api-%E8%B0%83%E7%94%A8)；v1.111 起推荐的花费追踪配置参见[客户管理](./customers.md)。
+是否创建缺失的用户记录，由[用户与团队预置设置](./jwt_user_team_auth.md#2-map-the-claims)控制。`team_id_upsert: true` 可以创建缺失的团队；当团队策略必须先由管理员定义、之后才授予访问时，请保持其关闭。JWT 终端用户追踪参见[旧版客户 ID 优先级](./legacy_end_users.md#1-带-customer-id-发起-llm-api-调用)；v1.111 起推荐的花费追踪配置参见[客户管理](./customers.md)。
 
 如果 JWT 只标识应用而不标识客户，参见[如何同时发送 JWT 与客户请求头](./customer_management/jwt-customer-identity.md#app-jwt-customer-headers)。
 
@@ -205,7 +205,7 @@ general_settings:
 
 ### 2. 解析命名空间对应的团队
 
-`my-app` 命名空间必须与某个既有 LiteLLM 团队的 `team_alias` 匹配。测试之前，先[创建团队并分配其模型访问权限](./access_management/llm.md#%E4%B8%BA%E5%9B%A2%E9%98%9F%E6%8E%88%E6%9D%83)：用 `my-app` 作为它的别名，并包含已配置的 `my-model` 模型。API 设置与团队强制设定参见 [JWT 团队权限](./access_management/jwt_permissions.md#control-model-access-with-teams)。
+`my-app` 命名空间必须与某个既有 LiteLLM 团队的 `team_alias` 匹配。测试之前，先[创建团队并分配其模型访问权限](./access_management/llm.md#为团队授权)：用 `my-app` 作为它的别名，并包含已配置的 `my-model` 模型。API 设置与团队强制设定参见 [JWT 团队权限](./access_management/jwt_permissions.md#control-model-access-with-teams)。
 
 ### 3. 挂载带匹配受众的令牌
 
@@ -580,7 +580,7 @@ with OpenAI(
 
 ## 把 JWT 绑定到已注册的智能体
 
-设置 `agent_id_jwt_field`，从验证通过的声明中识别一个[已注册智能体](../a2a.md#%E6%B7%BB%E5%8A%A0%E6%99%BA%E8%83%BD%E4%BD%93)。LiteLLM 先按 `agent_id` 查找该值，再按 `agent_name` 查找。
+设置 `agent_id_jwt_field`，从验证通过的声明中识别一个[已注册智能体](../a2a.md#添加智能体)。LiteLLM 先按 `agent_id` 查找该值，再按 `agent_name` 查找。
 
 ```yaml
 general_settings:
@@ -590,7 +590,7 @@ general_settings:
     team_id_jwt_field: "team"
 ```
 
-声明存在但不匹配任何已注册智能体时，请求以 `403` 被拒绝，管理员令牌也不例外。声明缺失则保持正常认证流程不变。解析成功后，调用方会使用该智能体的[策略与花费归属](./access_management/jwt_permissions.md#%E5%B7%B2%E6%B3%A8%E5%86%8C%E6%99%BA%E8%83%BD%E4%BD%93%E7%AD%96%E7%95%A5)。
+声明存在但不匹配任何已注册智能体时，请求以 `403` 被拒绝，管理员令牌也不例外。声明缺失则保持正常认证流程不变。解析成功后，调用方会使用该智能体的[策略与花费归属](./access_management/jwt_permissions.md#已注册智能体策略)。
 
 选择一个只由应当被视为智能体的调用方携带的声明。例如，Microsoft Entra ID 的 `azp` 声明也可能出现在受委派的用户令牌上；映射它会把那些用户一并绑定或拒绝。
 
@@ -610,7 +610,7 @@ general_settings:
 | 发现文档缺少 `jwks_uri` | 提供真实的发现 URL，或提供路径不含 `/.well-known/openid-configuration` 的 JWKS URL。 |
 | `Missing JWT Public Key URL` | 令牌未匹配任何 issuer 条目，且未配置全局 JWKS URL。添加预期的 issuer。 |
 | JWKS 端点不可达导致 `503` | 检查代理到提供商的出站访问，以及配置的缓存与过期密钥（stale-key）时间窗。 |
-| 团队或模型访问被拒绝 | 参见 [JWT 权限故障排查](./access_management/jwt_permissions.md#%E6%95%85%E9%9A%9C%E6%8E%92%E6%9F%A5)。 |
+| 团队或模型访问被拒绝 | 参见 [JWT 权限故障排查](./access_management/jwt_permissions.md#故障排查)。 |
 
 <a id="all-jwt-params"></a>
 

@@ -18,7 +18,7 @@ description: 为 LiteLLM 规划网关、PostgreSQL 和 Redis 的容量，然后�
 
 | 需要决定的事项 | 指南 |
 | --- | --- |
-| 网关的 CPU、内存与 worker 数量 | [容量与 worker](../prod.md#%E5%AE%B9%E9%87%8F%E8%A7%84%E5%88%92%E4%B8%8E-worker) |
+| 网关的 CPU、内存与 worker 数量 | [容量与 worker](../prod.md#容量规划与-worker) |
 | 数据库的计算、存储与连接上限 | [数据库容量规划](../db_sizing.md) |
 | 哪些功能需要共享状态 | [哪些功能需要 Redis](../redis_requirements.md) |
 | Redis 的内存与连接容量 | [Redis 容量规划](../redis_sizing.md) |

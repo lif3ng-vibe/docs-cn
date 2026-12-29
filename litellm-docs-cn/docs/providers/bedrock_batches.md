@@ -1,3 +1,9 @@
+---
+title: "通过 LiteLLM 进行 Bedrock 批处理推理"
+sidebar_label: "Bedrock 批处理"
+description: "通过 LiteLLM AI 网关运行 Amazon Bedrock 批处理推理：在 config.yaml 中设置 mode: batch、上传 JSONL 文件、创建批处理并获取结果。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
@@ -270,7 +276,48 @@ print(result.text)
 
 ### 文件写到哪里？
 
-指定 `target_model_names` 时，文件会写入 Bedrock 批处理模型配置中设置的 S3 存储桶。
+指定 `target_model_names` 时，文件会写入 Bedrock 批处理模型配置中设置的 S3 存储桶——除非上传时指定了它自己被允许的存储桶（参见[客户端可以按请求选择 S3 存储桶吗？](#客户端可以按请求选择-s3-存储桶吗)）。Bedrock 会把批处理输出写入批处理创建请求携带的 `s3_output_bucket_name`，其次写入模型的 `s3_output_bucket_name`，都没有时则写入输入文件所在的存储桶。
+
+### 如何让每个团队的批处理数据落在自己的存储桶里？
+
+最简单的方式是把每个团队的存储桶列在该团队的元数据里，让团队的调用方在上传和创建批处理时指明自己的存储桶，做法见[客户端可以按请求选择 S3 存储桶吗？](#客户端可以按请求选择-s3-存储桶吗)。这样所有团队共用一个批处理模型，而每个团队只能使用自己清单上的存储桶。
+
+如果不想让调用方传递存储桶，也可以给每个团队配备独立的批处理模型和独立的存储桶，然后把每个团队限制在自己的模型上。这样一来，团队的输入文件和批处理输出就只会落进该团队自己的存储桶。
+
+```yaml showLineNumbers title="litellm_config.yaml"
+model_list:
+  - model_name: "bedrock-batch-team-a"
+    litellm_params:
+      model: bedrock/us.amazon.nova-lite-v1:0
+      s3_bucket_name: team-a-batch-bucket
+      s3_output_bucket_name: team-a-batch-bucket
+      s3_region_name: us-east-1
+      aws_batch_role_arn: arn:aws:iam::123456789012:role/LiteLLMBedrockBatchRole
+    model_info:
+      mode: batch
+  - model_name: "bedrock-batch-team-b"
+    litellm_params:
+      model: bedrock/us.amazon.nova-lite-v1:0
+      s3_bucket_name: team-b-batch-bucket
+      s3_output_bucket_name: team-b-batch-bucket
+      s3_region_name: us-east-1
+      aws_batch_role_arn: arn:aws:iam::123456789012:role/LiteLLMBedrockBatchRole
+    model_info:
+      mode: batch
+```
+
+创建团队时只授予其批处理模型，再用该 `team_id` 创建团队的密钥：
+
+```bash showLineNumbers title="create_team.sh"
+curl -L -X POST 'https://{PROXY_BASE_URL}/team/new' \
+-H 'Authorization: Bearer ${PROXY_API_KEY}' \
+-H 'Content-Type: application/json' \
+-d '{"team_alias": "team-a", "models": ["bedrock-batch-team-a"]}'
+```
+
+团队 A 的密钥在上传时把 `target_model_names` 设为 `bedrock-batch-team-a`。团队 A 的密钥在上传或创建批处理时若指名 `bedrock-batch-team-b` 会被拒绝，因此团队 A 的记录永远不会进入团队 B 的存储桶。下载批处理输出时读取的是运行该批处理的模型所在存储桶，而[托管批处理访问规则](../proxy/managed_batches#访问控制)会阻止其他团队读取结果。
+
+`aws_batch_role_arn` 中的 IAM 角色需要对每个输入存储桶有读权限、对每个输出存储桶有写权限，LiteLLM 使用的 S3 凭证也需要对所有这些存储桶有读写权限。如果还想在 AWS 层面把团队隔离开，可以给每个团队的模型配置各自的角色和凭证，并把权限范围限定在该团队的存储桶上。
 
 ### 支持哪些模型？
 
@@ -335,7 +382,7 @@ export AWS_S3_ENCRYPTION_KEY_ID=arn:aws:kms:us-west-2:123456789012:key/12345678-
 
 Bedrock 会校验输入和输出存储桶是否属于 `s3BucketOwner` 中指定的账户，该字段缺失时默认为运行批处理任务的账户。如果存储桶属于另一个账户，即使存储桶策略已授予访问权限，任务也会因 S3 权限错误而校验失败。把 `s3_bucket_owner` 设置为存储桶所属账户的 ID，LiteLLM 就会在输入和输出数据配置中都带上这个值
 
-经由代理调用时，`/v1/batches` 请求体中传入的 `s3_bucket_owner` 优先于部署的 `litellm_params` 值，后者又优先于 `AWS_S3_BUCKET_OWNER` 环境变量。这与路由器（router）对其余部署参数（如 `s3_bucket_name`、`s3_encryption_key_id`）的优先级顺序一致。三者都未设置时会省略该字段，Bedrock 保持默认行为
+经由代理调用时，`/v1/batches` 请求体中传入的 `s3_bucket_owner` 优先于部署的 `litellm_params` 值，后者又优先于 `AWS_S3_BUCKET_OWNER` 环境变量。这与路由器（router）对其余部署参数（如 `s3_encryption_key_id`）的优先级顺序一致。三者都未设置时会省略该字段，Bedrock 保持默认行为
 
 ```yaml
 model_list:
@@ -349,6 +396,54 @@ model_list:
 
 ```bash
 export AWS_S3_BUCKET_OWNER=123456789012
+```
+
+### 客户端可以按请求选择 S3 存储桶吗？
+
+默认不行。代理会拒绝客户端请求体中的 `s3_bucket_name`、`s3_output_bucket_name`、`s3_endpoint_url` 和 `allow_legacy_cloud_file_ids`，因为代理是用部署的 AWS 凭证来读写这些存储桶的。存储桶来自部署的 `litellm_params` 或 `AWS_S3_BUCKET_NAME` 环境变量。
+
+要让客户端从一组固定的存储桶中选择，请把某个团队可用的存储桶以 `allowed_s3_buckets` 的形式列入该团队的元数据。该团队的密钥随后在上传批处理输入文件到 `POST /v1/files` 时可以把其中某个存储桶作为 `s3_bucket_name` 传入，在用 `POST /v1/batches` 创建批处理时作为 `s3_output_bucket_name` 传入。该存储桶会在这一次请求中覆盖模型的存储桶。不在团队清单上的存储桶会被拒绝并返回 401，未携带存储桶的请求则继续使用模型的存储桶。
+
+`PATCH /team/{team_id}` 会把该键合并进团队现有的元数据，而 `POST /team/update` 会整体替换元数据对象。只有代理管理员能在 `POST /team/new` 或更新团队时设置 `allowed_s3_buckets`。组织管理员、团队管理员以及被允许创建团队的用户都不能增删或修改它，即使 `team_admin_editable_team_fields` 允许团队管理员编辑团队元数据的其余部分也一样，因为这份清单能让团队用代理的 AWS 凭证读写那些存储桶。条目还可以带前缀，例如 `team-a-batch-bucket/tenant`，把该团队的文件限制在该前缀之下。条目按精确、区分大小写的字符串匹配，因此 `team-a-batch-bucket/tenant` 只允许该值本身，而不允许该存储桶的其他前缀或子路径。该值必须是字符串列表；其他形状会被当作空列表处理，结果是该团队无法选择存储桶。
+
+```bash showLineNumbers title="allow_team_buckets.sh"
+curl -X PATCH 'http://localhost:4000/team/team-a' \
+  -H "Authorization: Bearer $LITELLM_MASTER_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"metadata": {"allowed_s3_buckets": ["team-a-batch-bucket"]}}'
+```
+
+```bash showLineNumbers title="upload_and_create.sh"
+curl http://localhost:4000/v1/files \
+  -H "Authorization: Bearer $TEAM_A_KEY" \
+  -F purpose="batch" \
+  -F target_model_names="bedrock-batch-claude" \
+  -F s3_bucket_name="team-a-batch-bucket" \
+  -F file="@batch_input.jsonl"
+
+curl http://localhost:4000/v1/batches \
+  -H "Authorization: Bearer $TEAM_A_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "input_file_id": "<file id from the upload>",
+    "endpoint": "/v1/chat/completions",
+    "completion_window": "24h",
+    "s3_output_bucket_name": "team-a-batch-bucket"
+  }'
+```
+
+LiteLLM 会记录它创建的每个托管文件和批处理输出的 S3 位置，因此获取批处理、下载输出文件、删除文件以及追踪批处理成本，都会从数据实际写入的存储桶读取，调用方无需再次传入存储桶。把某个存储桶从团队清单中移除后，新的上传和批处理不能再使用它，而已存放在那里的文件对其所有者仍然可读。
+
+批处理成本是根据 Bedrock 写出的输出文件计算的，因此请不要在 AWS 中给团队成员对其存储桶的直接写入或删除权限。应当只有 LiteLLM 使用的 S3 凭证和 `aws_batch_role_arn` 中的批处理角色能改动其中的对象，否则成员可以替换已完成的输出文件，从而改变批处理的计费结果。
+
+为了防止一个团队读取另一个团队的批处理，还应开启 [`require_managed_files`](../proxy/managed_batches#访问控制)。开启后，只有创建文件或批处理的团队才能对其进行操作，原始的 `s3://` ID 会被拒绝。
+
+要对所有团队都放行某个存储桶，请改为把它列在 `general_settings.allowed_client_side_s3_buckets` 中。`allowed_client_side_s3_endpoint_urls` 对 `s3_endpoint_url` 起同样的作用。设置 `allow_client_side_credentials: true` 仍会让这些字段接受任意取值，这同时也让任何调用方可以发送任何存储桶，等于关闭了按团队的清单。当团队必须待在自己的存储桶里时，请保持它关闭。
+
+```yaml
+general_settings:
+  allowed_client_side_s3_buckets:
+    - shared-batch-bucket
 ```
 
 ### LiteLLM 如何获取 Bedrock 输出文件详情？

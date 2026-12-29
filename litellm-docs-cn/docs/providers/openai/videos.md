@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 上的 OpenAI 视频生成 (Sora)"
+sidebar_label: "OpenAI Video Generation"
+description: "通过 Python SDK 或 AI 网关，经 LiteLLM 的 /v1/videos 端点用 OpenAI Sora 生成视频：创建、查询状态、下载与 remix 视频。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

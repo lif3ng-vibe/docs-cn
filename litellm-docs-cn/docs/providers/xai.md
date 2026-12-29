@@ -1,7 +1,15 @@
+---
+title: "LiteLLM 上的 xAI Grok API：Python SDK 与 AI 网关"
+sidebar_label: "xAI"
+description: "调用 xAI Grok 4.5，可选 low、medium 或 high 推理力度，支持视觉输入、JSON 响应、流式输出与 grok-latest 别名，并可读取推理 token。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
 # xAI
+
+xAI 打造了 Grok 系列模型；LiteLLM 通过 `xai/` 前缀，在 Python SDK 或 AI 网关中调用每一个 xAI 模型，支持流式、视觉与推理。
 
 https://docs.x.ai/docs
 
@@ -45,6 +53,16 @@ response = completion(
 # env variable
 os.environ['XAI_API_KEY']
 ```
+
+## 最新模型别名
+
+<SinceVersion v="1.109.0" />
+
+`xai/<family>-latest` 名称会跟随模型系列演进，LiteLLM 会把它们指向更新的模型，因此你的应用始终使用同一个模型字符串。用法与任何其他 xAI 模型名一致。LiteLLM 会向 xAI 发送当前的目标模型，并按该模型的价格计费。别名的工作方式与跨提供商的完整列表见[最新模型别名](https://docs.litellm.ai/docs/model_latest_aliases)。
+
+| 别名 | 模型系列 |
+| --- | --- |
+| `xai/grok-latest` | Grok |
 
 ## 使用示例
 

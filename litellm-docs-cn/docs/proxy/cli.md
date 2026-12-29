@@ -126,7 +126,7 @@ MAX_REQUEST_HEADER_SIZE=131072 litellm --config config.yaml --run_gunicorn
    - **默认值**：`None`
    - **类型**：`int`
    - worker 处理完该数量的请求后重启。有助于缓解内存随时间增长的问题。
-   - 每次回收都会断开位于 keep-alive 反向代理背后的请求，并且自 v1.108.0 起，还会取消在 `GRACEFUL_SHUTDOWN_TIMEOUT` 之后仍在运行的请求。只应把它作为内存增长问题的最后手段使用，参见[回收 worker](./server_tuning.md#%E5%9B%9E%E6%94%B6-worker)。
+   - 每次回收都会断开位于 keep-alive 反向代理背后的请求，并且自 v1.108.0 起，还会取消在 `GRACEFUL_SHUTDOWN_TIMEOUT` 之后仍在运行的请求。只应把它作为内存增长问题的最后手段使用，参见[回收 worker](./server_tuning.md#回收-worker)。
    - uvicorn：映射到 `limit_max_requests`
    - gunicorn：映射到 `max_requests`
    - **用法**：
@@ -562,7 +562,7 @@ database:
 
 ### --health
    - **类型**：`bool`（开关）
-   - 向一个已在 `http://<--host>:<--port>` 上运行的代理调用 `GET /health`，默认值与密钥规则与 `--test` 相同，并打印包含 `healthy_endpoints`、`unhealthy_endpoints`、`healthy_count` 和 `unhealthy_count` 的 JSON 响应。它报告的是运行中代理所服务的模型，完全不读取 config.yaml。[来自 API 的模型健康状态](./health.md#model-health-from-the-api)说明了该检查何时会对每个模型发起真实请求。
+   - 向一个已在 `http://<--host>:<--port>` 上运行的代理调用 `GET /health`，默认值与密钥规则与 `--test` 相同，并打印包含 `healthy_endpoints`、`unhealthy_endpoints`、`healthy_count` 和 `unhealthy_count` 的 JSON 响应。它报告的是运行中代理所服务的模型，完全不读取 config.yaml。[来自 API 的模型健康状态](./health.md#通过-api-获取模型健康状态)说明了该检查何时会对每个模型发起真实请求。
    - 发送密钥自 <SinceVersion v="1.113.0" /> 起（首次出现在 `v1.113.0-dev.1` 预发布版中）。更早的版本（包括 1.108 LTS 系列）不发送密钥，因此设置了主密钥的代理会返回 401。
    - 在 v1.113.0 及更高版本且 `openai` 包为 3.x 时（即全新 `pip install` 或 `uv tool install` 会装到的版本），`litellm --health` 在发送任何请求之前就会以 `TypeError: 'Timeout' object cannot be interpreted as an integer` 崩溃。Docker 镜像不受影响。解决办法是在同一环境中运行 `pip install 'openai<3'`；对于 `uv tool install`，则用 `uv tool install --force 'litellm[proxy]==X.Y.Z' --with 'openai<3'` 重新安装同一版本，其中 `X.Y.Z` 是 `litellm --version` 输出的版本号。
    - **用法**：

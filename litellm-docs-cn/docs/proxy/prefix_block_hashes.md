@@ -79,7 +79,7 @@ model_list:
       configurable_clientside_auth_params: ["turn_off_message_logging"]
 ```
 
-之后客户端就可以在请求体中发送 `"turn_off_message_logging": true`。如果客户端没有相应的客户端侧权限，代理认证可以在回调尚未运行之前就拒绝这一覆盖。回调的失败放行行为不会绕过认证。全局设置与请求头控制见[消息日志控制](./logging.md#%E8%84%B1%E6%95%8F%E6%B6%88%E6%81%AF%E4%B8%8E%E5%93%8D%E5%BA%94%E5%86%85%E5%AE%B9)。
+之后客户端就可以在请求体中发送 `"turn_off_message_logging": true`。如果客户端没有相应的客户端侧权限，代理认证可以在回调尚未运行之前就拒绝这一覆盖。回调的失败放行行为不会绕过认证。全局设置与请求头控制见[消息日志控制](./logging.md#脱敏消息与响应内容)。
 
 worker 的并发处理数受 `TOKEN_COUNTER_MAX_CONCURRENT_COUNTS` 限制（每个进程默认 4 个）。如果所有哈希槽位都已占满，请求会直接跳过哈希，而不是排队等待槽位。非对话类调用类型以及没有非空 `messages` 列表的请求也保持原样。支持的调用类型为 `completion` 和 `acompletion`。
 

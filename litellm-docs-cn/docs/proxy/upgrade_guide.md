@@ -48,9 +48,9 @@ gateway:
 
 **这些设置只作用于新建的 Pod。** 替换之前，先检查现有 Pod 的关停设置。如果它们无法排空你最长的请求，就先启动替代容量，把旧 Pod 从新流量中摘除，等活跃请求完成后再终止它们。
 
-保持 chart 的 [`/health/readiness` 探针](./health.md#%E6%8E%A2%E9%92%88%E7%AB%AF%E7%82%B9)处于启用状态。使用 KEDA 时，设置 `gateway.keda.minReplicaCount: 2`；没有自动扩缩时，设置 `gateway.replicaCount: 2`。对独立的 backend/UI 组件应用等价设置。
+保持 chart 的 [`/health/readiness` 探针](./health.md#探针端点)处于启用状态。使用 KEDA 时，设置 `gateway.keda.minReplicaCount: 2`；没有自动扩缩时，设置 `gateway.replicaCount: 2`。对独立的 backend/UI 组件应用等价设置。
 
-`preStop` 延迟给流量路由留出了更新时间；随后服务器会在关停时排空请求。终止宽限期要大于 **preStop + 服务器排空 + 清理时间**。对齐 ingress 超时并测试流式请求能否完整结束；参见[关停设置](./server_tuning.md#%E8%AE%A9%E9%87%8D%E5%90%AF%E6%97%A0%E6%84%9F%E8%BF%9B%E8%A1%8C)。
+`preStop` 延迟给流量路由留出了更新时间；随后服务器会在关停时排空请求。终止宽限期要大于 **preStop + 服务器排空 + 清理时间**。对齐 ingress 超时并测试流式请求能否完整结束；参见[关停设置](./server_tuning.md#让重启无感进行)。
 
 `maxUnavailable: 0` 会在更新期间保持可用副本的期望数量，但扩容出的 Pod 仍需要可调度的 CPU、内存和数据库连接。PodDisruptionBudget 只管自愿驱逐，并不控制 Deployment 自身的滚动更新。参见 Kubernetes 的[滚动更新设置](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/#rolling-update-deployment)和 [Pod 终止流程](https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/#pod-termination-flow)。
 

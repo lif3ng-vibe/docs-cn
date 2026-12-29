@@ -12,7 +12,7 @@ description: 为 LiteLLM 网关配置 Okta 目录集成，实现 OIDC SSO、即�
 
 :::info 目录可用性
 
-下方的目录配置流程适用于 Okta 应用目录中已提供 **LiteLLM Gateway** 的情况。如果不可用，请改用[自定义 Okta OIDC 应用配置](./admin_ui_sso.md#%E7%AC%AC-1-%E6%AD%A5%E5%9C%A8-okta-%E4%B8%AD%E5%88%9B%E5%BB%BA-oidc-%E5%BA%94%E7%94%A8)。持有已生成测试实例的 OIN 审核人员，可使用该实例的凭据继续执行[配置 LiteLLM SSO](https://docs.litellm.ai/docs/proxy/okta_oin#2-configure-litellm-sso)。
+下方的目录配置流程适用于 Okta 应用目录中已提供 **LiteLLM Gateway** 的情况。如果不可用，请改用[自定义 Okta OIDC 应用配置](./admin_ui_sso.md#第-1-步在-okta-中创建-oidc-应用)。持有已生成测试实例的 OIN 审核人员，可使用该实例的凭据继续执行[配置 LiteLLM SSO](https://docs.litellm.ai/docs/proxy/okta_oin#2-configure-litellm-sso)。
 
 :::
 
@@ -143,4 +143,4 @@ JIT 在交互式 SSO 过程中创建 LiteLLM 用户。而 XAA 资源访问要求
 | XAA 拒绝受众或资源 | 检查 LiteLLM 资源应用注册的签发者、网关的 `PROXY_BASE_URL` 以及 ID-JAG 受众。全程使用同一个稳定源。 |
 | XAA 只授权一类 API | 确认资源连接和令牌请求中包含了目标作用域。LLM 与 MCP 组合访问需要同时具备两个作用域和裸源资源标识符。 |
 
-更多登录故障排查内容见 [LiteLLM OIDC SSO 指南](./admin_ui_sso.md#%E6%95%85%E9%9A%9C%E6%8E%92%E6%9F%A5)。如需针对具体部署的帮助，请联系你的 LiteLLM 管理员或既有的 LiteLLM 企业版支持渠道。反馈时请附上 LiteLLM 版本、受影响的流程和报错信息；不要提供客户端密钥、令牌和密码。
+更多登录故障排查内容见 [LiteLLM OIDC SSO 指南](./admin_ui_sso.md#故障排查)。如需针对具体部署的帮助，请联系你的 LiteLLM 管理员或既有的 LiteLLM 企业版支持渠道。反馈时请附上 LiteLLM 版本、受影响的流程和报错信息；不要提供客户端密钥、令牌和密码。

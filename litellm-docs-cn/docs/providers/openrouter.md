@@ -1,7 +1,13 @@
+---
+title: "在 Python 中通过 LiteLLM 调用 OpenRouter API"
+sidebar_label: "OpenRouter"
+description: "调用任意 OpenRouter 模型，传递 transforms 与 route，生成文本嵌入，用 Gemini 图像模型创建或编辑图像，并通过代理访问 Jev 决策模型。"
+---
+
 # OpenRouter
 LiteLLM 支持 [OpenRouter](https://openrouter.ai/docs) 的所有文本 / 对话 / 视觉 / 嵌入模型
 
-<a target="_blank" href="https://colab.research.google.com/github/BerriAI/litellm/blob/main/cookbook/LiteLLM_OpenRouter.ipynb">
+<a target="_blank" href="https://colab.research.google.com/github/BerriAI/litellm/blob/89a6b5fbb26b632ef0faf633b0d3cf317d73deaa/cookbook/LiteLLM_OpenRouter.ipynb">
   <img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/>
 </a>
 
@@ -92,6 +98,24 @@ response = embedding(
     input=["good morning from litellm", "this is another item"],
 )
 print(response)
+```
+
+## 文本转语音
+
+<SinceVersion v="1.115.0" />
+
+通过 SDK 或代理的 [`POST /v1/audio/speech`](../text_to_speech.md) 路由，使用带 `openrouter/` 前缀的语音模型。在环境中设置 `OPENROUTER_API_KEY`。`input` 传一个字符串，`voice` 传该模型支持的音色 ID 字符串。在上游模型支持的情况下，还可以传入 `response_format`、`speed` 与 `instructions`。
+
+```python
+from litellm import speech
+
+audio = speech(
+    model="openrouter/google/gemini-3.1-flash-tts-preview",
+    input="Hello from LiteLLM.",
+    voice="Kore",
+    response_format="mp3",
+)
+audio.stream_to_file("speech.mp3")
 ```
 
 ## 图像生成

@@ -316,7 +316,7 @@ curl http://localhost:4000/key/generate \
 
 如果密钥还设置了 `allowed_cache_controls`，那么要么把它的 `cache` 所设置的每个控制项（即本例中的 `no-cache` 与 `no-store`）都放进列表，要么把列表留空。空列表还有一个效果：解除对客户端可发送哪些控制项的限制。代理目前也会对照该列表检查密钥自身的控制项，因此只要其中一项不在列表里，该密钥上的所有请求都会以 403 失败。
 
-当密钥设置了 `cache` 时，请求自身的缓存控制项只有在请求以 `"use-cache": true` 显式开启时才会生效。<SinceVersion v="1.111.0" /> 此时密钥的控制项会叠加在其上，两者设置同一控制项时以密钥为准。未发送 `"use-cache": true` 的请求，其自身的缓存控制项会被丢弃，仅应用密钥的控制项。`Cache-Control` 请求头中的控制项遵循与请求体 `cache` 字段相同的规则。设置了 `"no-cache": true` 或 `"use-cache": false` 的密钥，同样会丢弃请求的控制项及其 `use-cache`。因此在 [`default_off`](#set-caching-default-off-opt-in-only) 代理上，该密钥的请求永远不会被缓存（下文所述的 `cache_params` 情形除外）。如果密钥还设置了 `allowed_cache_controls`，那么只有当请求的每个控制项（包括 `use-cache`）都在该列表内时才会生效；否则它们会被无声丢弃，请求会按未发送 `cache` 字段的情况处理。
+当密钥设置了 `cache` 时，请求自身的缓存控制项只有在请求以 `"use-cache": true` 显式开启时才会生效。<SinceVersion v="1.111.0" /> 此时密钥的控制项会叠加在其上，两者设置同一控制项时以密钥为准。未发送 `"use-cache": true` 的请求，其自身的缓存控制项会被丢弃，仅应用密钥的控制项。`Cache-Control` 请求头中的控制项遵循与请求体 `cache` 字段相同的规则。设置了 `"no-cache": true` 或 `"use-cache": false` 的密钥，同样会丢弃请求的控制项及其 `use-cache`。因此在 [`default_off`](#将缓存设为默认关闭仅限显式开启) 代理上，该密钥的请求永远不会被缓存（下文所述的 `cache_params` 情形除外）。如果密钥还设置了 `allowed_cache_controls`，那么只有当请求的每个控制项（包括 `use-cache`）都在该列表内时才会生效；否则它们会被无声丢弃，请求会按未发送 `cache` 字段的情况处理。
 
 在密钥（或其用户、其团队）的元数据中设置带 `"enabled": true` 的 `cache_params`，即使在 `default_off` 代理上也能在不使用 `use-cache` 的情况下开启缓存。<SinceVersion v="1.113.0" /> 这是管理界面（Admin UI）中密钥／用户／团队页面上的"响应缓存"设置所保存的元数据 `cache_params`，与 `litellm_settings` 下代理级的 `cache_params` 是两回事。对密钥而言，它看起来像这样：
 
@@ -387,11 +387,11 @@ curl -i http://localhost:4000/v1/chat/completions   -H "Authorization: Bearer $L
 # x-litellm-ignored-cache-controls: ttl,no-store
 ```
 
-这与虚拟密钥上的 `allowed_cache_controls` 不同，后者会以 403 拒绝列表之外的控制项（设置了 `cache` 元数据的密钥除外——此时请求的控制项只会被丢弃，参见[按密钥的缓存控制](#per-key-cache-controls)）。它也与提供商的提示词缓存（prompt caching）无关，例如 Anthropic 在消息块上的 `cache_control`，本设置不会触及。
+这与虚拟密钥上的 `allowed_cache_controls` 不同，后者会以 403 拒绝列表之外的控制项（设置了 `cache` 元数据的密钥除外——此时请求的控制项只会被丢弃，参见[按密钥的缓存控制](#按密钥的缓存控制)）。它也与提供商的提示词缓存（prompt caching）无关，例如 Anthropic 在消息块上的 `cache_control`，本设置不会触及。
 
 ### 优先级顺序
 
-`litellm_settings` 中的代理级设置决定缓存是否开启，并提供默认 `ttl`。模型的 `cache` 会为其部署覆盖这些默认值。接下来是请求的控制项，按以下顺序解析：虚拟密钥的元数据，然后是请求体的 `cache` 字段，最后是 `Cache-Control` 请求头。在设置了 `cache` 元数据的密钥上，只有当请求发送 `"use-cache": true` 时，请求体与请求头的控制项才会生效（[按密钥的缓存控制](#per-key-cache-controls)对此有说明）。其结果会在模型允许的每个控制项上覆盖模型的值，因此模型的 `allowed_response_cache_overrides` 同样适用于来自虚拟密钥的控制项。当代理完全没有配置缓存时，任何请求或密钥设置都无法将其打开。在 `default_off` 代理上，`cache_params` 设置可以把缓存打开（[按密钥的缓存控制](#per-key-cache-controls)对此有说明）。
+`litellm_settings` 中的代理级设置决定缓存是否开启，并提供默认 `ttl`。模型的 `cache` 会为其部署覆盖这些默认值。接下来是请求的控制项，按以下顺序解析：虚拟密钥的元数据，然后是请求体的 `cache` 字段，最后是 `Cache-Control` 请求头。在设置了 `cache` 元数据的密钥上，只有当请求发送 `"use-cache": true` 时，请求体与请求头的控制项才会生效（[按密钥的缓存控制](#按密钥的缓存控制)对此有说明）。其结果会在模型允许的每个控制项上覆盖模型的值，因此模型的 `allowed_response_cache_overrides` 同样适用于来自虚拟密钥的控制项。当代理完全没有配置缓存时，任何请求或密钥设置都无法将其打开。在 `default_off` 代理上，`cache_params` 设置可以把缓存打开（[按密钥的缓存控制](#按密钥的缓存控制)对此有说明）。
 
 ## 将缓存设为默认关闭（仅限显式开启）
 
@@ -489,7 +489,7 @@ litellm_settings:
     excluded_call_types: ["embedding", "aembedding"]
 ```
 
-被排除的调用类型既不读缓存也不写缓存，因此在排除之前已缓存的条目不会再被返回。该设置不会删除既有条目；它们原有的过期与淘汰规则照旧生效。不设置或设为空的 `excluded_call_types` 不会带来任何变化，`supported_call_types: []` 或 `null` 依旧什么都不缓存。嵌入默认仍是缓存的。关于何时使用该设置，参见[防止嵌入把速率限制与花费数据挤出缓存](./caching_redis.md#%E9%98%B2%E6%AD%A2%E5%B5%8C%E5%85%A5%E6%8A%8A%E9%80%9F%E7%8E%87%E9%99%90%E5%88%B6%E4%B8%8E%E8%8A%B1%E8%B4%B9%E6%95%B0%E6%8D%AE%E6%8C%A4%E5%87%BA%E7%BC%93%E5%AD%98)。
+被排除的调用类型既不读缓存也不写缓存，因此在排除之前已缓存的条目不会再被返回。该设置不会删除既有条目；它们原有的过期与淘汰规则照旧生效。不设置或设为空的 `excluded_call_types` 不会带来任何变化，`supported_call_types: []` 或 `null` 依旧什么都不缓存。嵌入默认仍是缓存的。关于何时使用该设置，参见[防止嵌入把速率限制与花费数据挤出缓存](./caching_redis.md#防止嵌入把速率限制与花费数据挤出缓存)。
 
 ## 仅为代理开启缓存，而不作用于实际的 LLM API 调用
 

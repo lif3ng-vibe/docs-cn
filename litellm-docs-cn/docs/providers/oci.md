@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 上的 Oracle OCI Generative AI"
+sidebar_label: "Oracle Cloud Infrastructure (OCI)"
+description: "通过 Python SDK 或 AI 网关，经由 LiteLLM 调用 Oracle Cloud Infrastructure (OCI) Generative AI 模型，支持流式、工具调用与嵌入。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
@@ -117,7 +123,7 @@ LiteLLM 会依次尝试以下来源，取第一个命中者作为 realm 域名�
 3. OCI SDK 同样会读取的区域元数据：先看 `~/.oci/regions-config.json`（JSON 数组），再看 `OCI_REGION_METADATA` 环境变量（单个 JSON 对象）。其中 `regionIdentifier` 与目标区域匹配的条目会提供 `realmDomainComponent`。
 4. 商业域兜底，即 `oraclecloud.com`。
 
-设置 `api_base` 会完全跳过这一解析流程，参见[用 api_base 覆盖端点](#用-api_base-覆盖端点)。
+设置 `api_base` 会完全跳过这一解析流程，参见[用 api_base 覆盖端点](https://docs.litellm.ai/docs/providers/oci#用-api_base-覆盖端点)。
 
 由于 compartment OCID 本身已标明所属域，政府域部署所需的参数与商业域完全相同：
 

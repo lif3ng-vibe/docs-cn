@@ -61,7 +61,7 @@ export START_DATE="$END_DATE"
 | `budget_limits` | 数组或 `null`；默认 `null` | 额外的花费上限，每项把 `budget_duration` 设为 `"1mo"`（按月）或 `"12mo"`（按年），并带一个 `max_budget`；每种时长最多一项。其他取值（包括 `"1y"`）返回 `422`。每个窗口各自重置，达到上限时会拦截请求。PATCH 会整体替换该数组。 |
 | `cap_policy` | `"pause_until_reset"`、`"pause_allow_increase"` 或 `null`；默认 `null` | 成员达到上限后可以做什么。`null` 和 `"pause_until_reset"` 等待重置；`"pause_allow_increase"` 允许成员[申请临时提额](https://docs.litellm.ai/docs/proxy/customer_management/api_reference#budget-increase-requests)。 |
 
-携带客户身份请求头时，LiteLLM 会在推理之前依次检查组织、团队与成员预算。请求必须通过所有适用的限额，且每个限额都有独立的花费计数器：团队预算统计整个团队的花费，而共用同一模板的成员各自统计自己的花费。任一范围达到或超过 `max_budget`，或命中某个 `budget_limits` 窗口，都会产生[预算错误](./track-customer-spend.md#%E5%9C%A8%E5%AE%A2%E6%88%B7%E7%AB%AF%E5%A4%84%E7%90%86%E9%A2%84%E7%AE%97%E6%8B%92%E7%BB%9D)；组织优先于团队和成员。完整示例见[共享团队预算还是按成员额度](./track-customer-spend.md#%E5%85%B1%E4%BA%AB%E5%9B%A2%E9%98%9F%E9%A2%84%E7%AE%97%E6%88%96%E6%AF%8F%E6%88%90%E5%91%98%E9%A2%9D%E5%BA%A6)。LiteLLM 也会检查各范围的模型访问权限与速率限制。不带这些请求头的请求不会进入这套层级强制执行路径。
+携带客户身份请求头时，LiteLLM 会在推理之前依次检查组织、团队与成员预算。请求必须通过所有适用的限额，且每个限额都有独立的花费计数器：团队预算统计整个团队的花费，而共用同一模板的成员各自统计自己的花费。任一范围达到或超过 `max_budget`，或命中某个 `budget_limits` 窗口，都会产生[预算错误](./track-customer-spend.md#在客户端处理预算拒绝)；组织优先于团队和成员。完整示例见[共享团队预算还是按成员额度](./track-customer-spend.md#共享团队预算或每成员额度)。LiteLLM 也会检查各范围的模型访问权限与速率限制。不带这些请求头的请求不会进入这套层级强制执行路径。
 
 展示余额时，请把已在途的请求和后台记账考虑在内。
 
@@ -108,7 +108,7 @@ curl "$LITELLM_BASE_URL/management/v1/customer_portal/limits" \
 }
 ```
 
-企业版会移除这些限制。当 `limits_apply` 为 `false` 时，数值字段仍会报告免费版阈值。请求在达到容量时以及许可过期后的行为，参见[免费版行为](./track-customer-spend.md#%E5%85%8D%E8%B4%B9%E5%B1%82%E9%99%90%E5%88%B6)。
+企业版会移除这些限制。当 `limits_apply` 为 `false` 时，数值字段仍会报告免费版阈值。请求在达到容量时以及许可过期后的行为，参见[免费版行为](./track-customer-spend.md#免费层限制)。
 
 ## 客户组织
 
@@ -274,7 +274,7 @@ curl --request POST \
 
 ## 成员预算模板
 
-模板属于某个客户组织。更新模板会改变其成员继承的设置；每个成员保留自己的花费计数器，因此模板不会像[团队预算](./track-customer-spend.md#%E5%85%B1%E4%BA%AB%E5%9B%A2%E9%98%9F%E9%A2%84%E7%AE%97%E6%88%96%E6%AF%8F%E6%88%90%E5%91%98%E9%A2%9D%E5%BA%A6)那样把花费合并统计。更改默认模板只影响新成员，不会重新指派已有成员。
+模板属于某个客户组织。更新模板会改变其成员继承的设置；每个成员保留自己的花费计数器，因此模板不会像[团队预算](./track-customer-spend.md#共享团队预算或每成员额度)那样把花费合并统计。更改默认模板只影响新成员，不会重新指派已有成员。
 
 | Method | Path | 结果 |
 | --- | --- | --- |
@@ -503,7 +503,7 @@ Webhook 接受成功的 `2xx` 响应，超时为 10 秒。投递是尽力而为�
 | `403` | 免费版创建限制。类型为 `urn:litellm:error:customer-hierarchy-free-tier-limit`，标题为 `Customer Management free tier limit reached`，详情为 `Customer Management free tier limit reached: up to 5 customer organizations, 5 teams per organization and 5 members per team without a LiteLLM Enterprise license. Upgrade to Enterprise to remove the limits: https://www.litellm.ai/enterprise`。请升级到企业版或释放免费容量后重试。 |
 | `404` | 资源或父级不存在。先查询或创建父级。 |
 | `409` | ID 重复、父级仍有子级，或模板仍是默认或被引用。 |
-| `422` | 请求体、预算取值或模板选择无效，或成员缺少预算。推理时的预算拒绝默认也使用 `422`，其推理错误体的类型为 `budget_exceeded`。参见[在客户端处理预算拒绝](./track-customer-spend.md#%E5%9C%A8%E5%AE%A2%E6%88%B7%E7%AB%AF%E5%A4%84%E7%90%86%E9%A2%84%E7%AE%97%E6%8B%92%E7%BB%9D)。 |
+| `422` | 请求体、预算取值或模板选择无效，或成员缺少预算。推理时的预算拒绝默认也使用 `422`，其推理错误体的类型为 `budget_exceeded`。参见[在客户端处理预算拒绝](./track-customer-spend.md#在客户端处理预算拒绝)。 |
 | `429` | 推理请求超出配置的速率限制。当部署设置 `budget_exceeded_status_code: 429` 时，预算拒绝也使用 `429`；通过错误体区分二者。 |
 | `503` | 管理数据库不可用。 |
 

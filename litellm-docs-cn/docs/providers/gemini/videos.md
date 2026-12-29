@@ -1,3 +1,9 @@
+---
+title: "通过 LiteLLM 生成 Gemini Veo 视频"
+sidebar_label: "Gemini 视频生成（Veo）"
+description: "通过 Python SDK 或 AI 网关，使用 gemini/ 前缀经 LiteLLM 调用 Google Veo 生成视频。支持尺寸到宽高比的映射、状态轮询与成本追踪。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

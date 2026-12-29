@@ -20,7 +20,7 @@ import { ControlPlaneArchitecture } from '@site/src/components/ControlPlaneArchi
 
 使用该 UI 管理相互独立的部署。每个 worker 保留自己的密钥、团队和预算，在某个 worker 上创建的密钥无法在另一个 worker 上通过身份验证。
 
-对于共享同一数据库的多区域代理，请使用[专用管理实例](../multi_region.md#%E5%8F%AF%E9%80%89%E4%B8%93%E7%94%A8%E7%AE%A1%E7%90%86%E5%AE%9E%E4%BE%8B)。
+对于共享同一数据库的多区域代理，请使用[专用管理实例](../multi_region.md#可选专用管理实例)。
 
 ## 架构
 

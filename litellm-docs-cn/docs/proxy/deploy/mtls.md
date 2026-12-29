@@ -34,7 +34,7 @@ general_settings:
 
 关闭绕过 ingress 的其他监听器、node port 和默认服务 URL。将该策略应用于 API 主机名上的每条路由。这些示例只暴露 `/v1/` 并保留 `Authorization`。
 
-后端 HTTPS 与前端 mTLS 分开配置。LiteLLM 的 [`--ssl_certfile_path` 与 `--ssl_keyfile_path` 选项](../cli.md#ssltls-%E9%85%8D%E7%BD%AE)提供其服务器证书和私钥，但这些参数不配置客户端证书校验。
+后端 HTTPS 与前端 mTLS 分开配置。LiteLLM 的 [`--ssl_certfile_path` 与 `--ssl_keyfile_path` 选项](../cli.md#ssltls-配置)提供其服务器证书和私钥，但这些参数不配置客户端证书校验。
 
 ## AWS Application Load Balancer
 
@@ -298,7 +298,7 @@ proxy_set_header litellm_user_api_key "";
 proxy_set_header X-MTLS-LiteLLM-Key "Bearer $mtls_litellm_key";
 ```
 
-在同一份 LiteLLM 配置中加入[自定义密钥请求头](../virtual_keys.md#%E5%9C%A8%E8%87%AA%E5%AE%9A%E4%B9%89%E8%AF%B7%E6%B1%82%E5%A4%B4%E4%B8%AD%E4%BC%A0%E9%80%92-litellm-%E5%AF%86%E9%92%A5)：
+在同一份 LiteLLM 配置中加入[自定义密钥请求头](../virtual_keys.md#在自定义请求头中传递-litellm-密钥)：
 
 ```yaml
 general_settings:

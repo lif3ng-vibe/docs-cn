@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 上的 Replicate API：Python SDK 与网关"
+sidebar_label: "Replicate"
+description: "在 Replicate 或你自己的 Replicate 部署上调用 Llama 3、Llama 2 与 Mistral，设置自定义提示词模板，并传入 seed、min_tokens 与 top_k。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

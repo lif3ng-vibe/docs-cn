@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 上的 Galadriel API：配置与模型"
+sidebar_label: "Galadriel"
+description: "通过 LiteLLM Python SDK 向 Galadriel 的无服务器 Llama 3.1（8B、70B、405B）与 Mistral Nemo 发送对话请求，可使用 llama3.1:70b 这类短名称。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

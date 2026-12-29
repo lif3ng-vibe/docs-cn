@@ -194,4 +194,4 @@ asyncio.run(main())
 
 要从调用 `litellm.completion()` 的进程进行追踪，请将 `LENS_TRACING_KEY` 设为 [Lens 追踪配置](./first-trace.md)中的专用密钥。将 `LENS_URL` 设为 OTLP 追踪 URL（去掉末尾的 `/v1/traces`），并保留所有 `/lens-ingest` 前缀。在补全调用之前设置 `litellm.callbacks = ["lens"]`。该辅助函数已经包含 `config.metadata`，因此你不需要自定义请求头。这些关联字段只用于标识配置和修订版本，不会携带提示词内容或变量值。
 
-作为模型消息发送的渲染后提示词，与其他任何请求遵循相同的日志设置。对于受监管的部署，请[启用消息脱敏](../logging.md#%E8%84%B1%E6%95%8F%E6%B6%88%E6%81%AF%E4%B8%8E%E5%93%8D%E5%BA%94%E5%86%85%E5%AE%B9)（设置 `litellm_settings.turn_off_message_logging: true`），并在运行生产网关时不要加 `--detailed_debug`。详细的调试日志可能包含完整的请求负载。
+作为模型消息发送的渲染后提示词，与其他任何请求遵循相同的日志设置。对于受监管的部署，请[启用消息脱敏](../logging.md#脱敏消息与响应内容)（设置 `litellm_settings.turn_off_message_logging: true`），并在运行生产网关时不要加 `--detailed_debug`。详细的调试日志可能包含完整的请求负载。

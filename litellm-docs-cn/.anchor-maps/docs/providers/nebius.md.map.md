@@ -8,3 +8,4 @@ Supported Parameters | 支持的参数 | 支持的参数
 Chat Completion Parameters | 对话补全参数 | 对话补全参数
 Embedding Parameters | 嵌入参数 | 嵌入参数
 Error Handling | 错误处理 | 错误处理
+Reasoning effort | 推理力度 | 推理力度

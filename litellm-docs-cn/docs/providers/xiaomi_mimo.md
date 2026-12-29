@@ -1,3 +1,9 @@
+---
+title: "LiteLLM AI 网关上的 Xiaomi MiMo API"
+sidebar_label: "Xiaomi MiMo"
+description: "调用 mimo-v2-flash 等 Xiaomi MiMo 模型，支持流式回复并可调节 temperature 与 top_p，随后加入 LiteLLM AI 网关的 config.yaml。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

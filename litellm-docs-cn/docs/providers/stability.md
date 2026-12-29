@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 上的 Stability AI 图像生成"
+sidebar_label: "Stability AI"
+description: "用 SD 3.5 与 Stable Image Ultra 生成图像，并通过 Stability AI 或 AWS Bedrock 进行局部重绘、放大、扩图、擦除物体或移除背景。"
+---
+
 # Stability AI
 https://stability.ai/
 

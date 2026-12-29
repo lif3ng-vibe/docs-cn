@@ -10,7 +10,7 @@ LiteLLM 支持的一系列特殊请求头。
 
 `x-litellm-timeout` Optional[float]：请求的超时时间，单位为秒。
 
-`x-litellm-priority` Optional[int]：请求在[调度器](../scheduler#%E8%BF%9B%E9%98%B6redis-%E7%BC%93%E5%AD%98)队列中的优先级。值越小越先执行，优先级高于请求体中的 `priority`。<SinceVersion v="1.109.0" />
+`x-litellm-priority` Optional[int]：请求在[调度器](../scheduler#进阶redis-缓存)队列中的优先级。值越小越先执行，优先级高于请求体中的 `priority`。<SinceVersion v="1.109.0" />
 
 `x-litellm-stream-timeout` Optional[float]：等待响应第一个分块的超时时间，单位为秒，仅对流式请求生效。[演示视频](https://www.loom.com/share/8da67e4845ce431a98c901d4e45db0e5)
 

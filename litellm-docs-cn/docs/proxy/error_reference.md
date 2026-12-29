@@ -25,7 +25,7 @@
 | `error.type` | string or null | 粗粒度的分类。源自网关的错误携带 LiteLLM 特有的值，如 `budget_exceeded`、`key_model_access_denied`；源自提供商的错误携带 OpenAI 风格的值，如 `throttling_error`、`invalid_request_error`，且经常为 `null`。把它当作提示即可，别当作首要判断依据 |
 | `error.param` | string or null | 出错的请求参数（网关能识别时）。缺少必填字段时为 `messages`，模型访问被拒时为 `model`，虚拟密钥（virtual key）问题时为 `key` |
 | `error.code` | string | 几乎总是字符串形式的 HTTP 状态码（`"429"` 而非 `429`）。对某些提供商错误来说，这里是提供商自己的错误码字符串，例如 `"invalid_api_key"` 或 `"context_length_exceeded"` |
-| `error.provider_specific_fields` | object | 可选。仅在提供商返回了值得保留的结构化细节时出现，最典型的是 Azure OpenAI 的 `innererror` 内容过滤明细。参见[异常映射](/docs/exception_mapping#%E8%AE%BF%E9%97%AE%E6%8F%90%E4%BE%9B%E5%95%86%E7%89%B9%E5%AE%9A%E7%9A%84%E9%94%99%E8%AF%AF%E8%AF%A6%E6%83%85) |
+| `error.provider_specific_fields` | object | 可选。仅在提供商返回了值得保留的结构化细节时出现，最典型的是 Azure OpenAI 的 `innererror` 内容过滤明细。参见[异常映射](/docs/exception_mapping#访问提供商特定的错误详情) |
 
 有三种形态与上面不同，值得了解。
 
@@ -80,7 +80,7 @@
 | `request_id` | string | 可选。请求 `x-request-id` 头的值，仅在客户端发送了该头时存在。网关已调用提供商之后才失败的流式请求没有这个字段。`/anthropic/` 路由上的提供商错误会改为携带 Anthropic 自己的 `request_id`，见下文 |
 | `error.provider_specific_fields` | object | 可选。与 OpenAI 形态响应体携带的提供商细节相同 |
 | `error.litellm_call_id` | string | 可选。`general_settings.include_call_id_in_error_body` 开启时设置。参见[报告问题](#报告问题) |
-| `error.details` | object | 可选，自 v1.111.0 起。[消息会话线程](/docs/anthropic_unified#%E8%AF%B7%E6%B1%82%E6%A0%BC%E5%BC%8F)错误的机器可读码，例如 `{"error_code": "thread_not_found"}` |
+| `error.details` | object | 可选，自 v1.111.0 起。[消息会话线程](/docs/anthropic_unified#请求格式)错误的机器可读码，例如 `{"error_code": "thread_not_found"}` |
 
 这些路由上没有 `error.code` 和 `error.param`，请从 HTTP 状态行读取状态。
 
@@ -92,7 +92,7 @@
 
 :::
 
-网关在请求到达 Messages 处理器之前抛出的错误（认证、模型访问、预算、请求体格式错误、请求大小限制，以及[准入控制](/docs/proxy/server_tuning#%E4%BB%8E-s3-%E6%88%96-gcs-%E5%8A%A0%E8%BD%BD-configyaml)）会按下面的方式把状态码映射到 `error.type`：
+网关在请求到达 Messages 处理器之前抛出的错误（认证、模型访问、预算、请求体格式错误、请求大小限制，以及[准入控制](/docs/proxy/server_tuning#从-s3-或-gcs-加载-configyaml)）会按下面的方式把状态码映射到 `error.type`：
 
 | 状态码 | `error.type` |
 |---|---|
@@ -325,7 +325,7 @@ except litellm.RateLimitError as e:
 
 <SinceVersion v="1.113.0" />
 
-提供商可能已经创建成功的请求不会被重试，也不会回退。这包括：等待提供商应答时超时的创建请求、发出之后断开连接的创建请求，以及没带 `x-should-retry: true` 却收到 504、或带 `x-should-retry: false` 却收到 408 或 5xx 的创建请求。还包括：上传到某个模型组、但该组里另一个部署已经创建过的文件；LiteLLM 无法读取应答的 video/character/container 创建请求（返回 502）；以及提供商已创建、而 LiteLLM 既无法记录也无法取消的托管批处理 <SinceVersion v="1.117.0" />。哪些失败仍会重试，见[超时的创建请求只发送一次](/docs/proxy/reliability#creates-that-time-out-are-sent-once)。网关会按错误本应具有的状态码返回。对超时而言，该状态码在向 OpenAI 或 Azure 创建文件或批处理时是 500，在其他提供商（Mistral 等）以及 video 和 container 创建上是 408，因此请依据 `x-should-retry: false` 响应头而非状态码来判断。网关会加上这个头，并在 `error.message` 末尾附上一条说明。在 `enable_loadbalancing_on_batch_endpoints` 下各行指明某个模型组的文件上传，以及发送到模型组的 video 或 container 创建，还会在该说明之前多出 `LiteLLM: model group '<name>' failed with the error above. No fallback was attempted.`。批处理创建和用 `model` 字段指明所属组的上传则不会。下面是在无数据库代理上向 OpenAI 上传文件超时的例子：
+提供商可能已经创建成功的请求不会被重试，也不会回退。这包括：等待提供商应答时超时的创建请求、发出之后断开连接的创建请求，以及没带 `x-should-retry: true` 却收到 504、或带 `x-should-retry: false` 却收到 408 或 5xx 的创建请求。还包括：上传到某个模型组、但该组里另一个部署已经创建过的文件；LiteLLM 无法读取应答的 video/character/container 创建请求（返回 502）；以及提供商已创建、而 LiteLLM 既无法记录也无法取消的托管批处理 <SinceVersion v="1.117.0" />。哪些失败仍会重试，见[超时的创建请求只发送一次](/docs/proxy/reliability#超时的创建请求只发送一次)。网关会按错误本应具有的状态码返回。对超时而言，该状态码在向 OpenAI 或 Azure 创建文件或批处理时是 500，在其他提供商（Mistral 等）以及 video 和 container 创建上是 408，因此请依据 `x-should-retry: false` 响应头而非状态码来判断。网关会加上这个头，并在 `error.message` 末尾附上一条说明。在 `enable_loadbalancing_on_batch_endpoints` 下各行指明某个模型组的文件上传，以及发送到模型组的 video 或 container 创建，还会在该说明之前多出 `LiteLLM: model group '<name>' failed with the error above. No fallback was attempted.`。批处理创建和用 `model` 字段指明所属组的上传则不会。下面是在无数据库代理上向 OpenAI 上传文件超时的例子：
 
 ```json
 {
@@ -400,7 +400,7 @@ content-type: application/json
 {"type":"error","error":{"type":"api_error","message":"Timeout on reading data from socket"}}
 ```
 
-响应一旦开启，状态码就已是 200，错误以 SSE 帧的形式到达。[保活心跳](/docs/proxy/timeout#%E4%B8%8A%E6%B8%B8%E5%AE%8C%E5%85%A8%E6%9C%AA%E5%93%8D%E5%BA%94%E5%89%8D%E7%9A%84%E9%9D%99%E9%BB%98%E6%9C%9F)会在首个分块之前就把响应打开，因为提供商安静时网关会发送 `: ping` 注释。调用提供商失败时（例如连不上提供商），流会以一个 Anthropic `error` 事件结束且没有 `data: [DONE]`，Anthropic SDK 会将其作为错误抛出：
+响应一旦开启，状态码就已是 200，错误以 SSE 帧的形式到达。[保活心跳](/docs/proxy/timeout#上游完全未响应前的静默期)会在首个分块之前就把响应打开，因为提供商安静时网关会发送 `: ping` 注释。调用提供商失败时（例如连不上提供商），流会以一个 Anthropic `error` 事件结束且没有 `data: [DONE]`，Anthropic SDK 会将其作为错误抛出：
 
 ```
 HTTP/1.1 200 OK

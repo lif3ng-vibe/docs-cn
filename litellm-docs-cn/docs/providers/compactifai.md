@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 上的 CompactifAI API：配置与模型"
+sidebar_label: "CompactifAI"
+description: "通过 Python SDK 或 AI 网关调用 CompactifAI 压缩后的 Llama、Mistral 与 CodeLlama 模型，支持流式、函数调用与异步请求。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

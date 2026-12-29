@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 搭配 Vertex AI 语音转文本"
+sidebar_label: "Vertex AI Audio Transcription"
+description: "在 Python SDK 或 AI 网关中通过 LiteLLM，用 Gemini Enterprise Agent Platform（原 Vertex AI）上的 Gemini 与 Chirp 3 模型转写音频。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
@@ -5,13 +11,15 @@ import TabItem from '@theme/TabItem';
 
 | 属性 | 说明 |
 |-------|-------|
-| 描述 | Vertex AI 上的 Gemini 语音转文本（speech-to-text），经 OpenAI `/v1/audio/transcriptions` 端点调用；以及 Chirp 流式语音转文本，经 `/v1/realtime` 调用 |
-| LiteLLM 中的提供商路由 | `vertex_ai/gemini-3.5-transcribe-preview`（批处理）、`vertex_ai/chirp_3`（实时，[见下文](#chirp-实时转写)） |
-| 支持的 OpenAI 参数 | `language`、`response_format`（`json`、`text`） |
+| 描述 | Vertex AI 上的 Gemini 语音转文本（speech-to-text）与 Google Cloud Speech-to-Text 上的 Chirp 3 语音转文本，经 OpenAI `/v1/audio/transcriptions` 端点调用；以及 Chirp 流式语音转文本，经 `/v1/realtime` 调用 |
+| LiteLLM 中的提供商路由 | `vertex_ai/gemini-3.5-transcribe-preview`（批处理）、`vertex_ai/chirp_3`（[批处理](#chirp-3-转写)与[实时](#chirp-实时转写)） |
+| 支持的 OpenAI 参数 | `language`、`keywords`（Gemini 转写模型）、`response_format`（`json`、`text`） |
 
-Vertex AI 上的 Gemini 转写模型部署在 `global` 位置；未设置 `vertex_location` 时，LiteLLM 默认就使用它。如果你配置了区域位置（config 文件、`litellm.vertex_location`，或 `VERTEXAI_LOCATION` / `VERTEX_LOCATION` 环境变量），该值优先生效，而模型不可用的区域会从 Vertex 返回 404，因此这几类模型请固定使用 `vertex_location: global`。
+经 AI 网关调用时，`response_format: text` 目前对本页所有模型都返回与 `json` 相同的 JSON 内容，因此请求 `text` 的 OpenAI SDK 客户端拿到的会是字符串形式的这段 JSON。
 
-更想用 API 密钥而不是 GCP 服务账号？同一模型也可通过 [Google AI Studio](./gemini.md#audio-transcription-speech-to-text) 以 `gemini/gemini-3.5-transcribe` 的形式使用。
+Vertex AI 上的 Gemini 转写模型部署在 `global` 位置；未设置 `vertex_location` 时，LiteLLM 默认就使用它。如果你配置了区域位置（config 文件、`litellm.vertex_location`，或 `VERTEXAI_LOCATION` / `VERTEX_LOCATION` 环境变量），该值优先生效，而模型不可用的区域会从 Vertex 返回 404，因此这几类模型请固定使用 `vertex_location: global`。这只对 Gemini 成立，因为 Speech-to-Text 不会从 `global` 提供 `vertex_ai/chirp_3`，它的可用位置见 [Chirp 3 转写](#chirp-3-转写)。
+
+更想用 API 密钥而不是 GCP 服务账号？同一模型也可通过 [Google AI Studio](./gemini.md#语音转写speech-to-text) 以 `gemini/gemini-3.5-transcribe` 的形式使用。
 
 ## 快速上手
 
@@ -85,11 +93,64 @@ print(response.text)
 
 ## 支持的参数
 
-`language` 接受两位字母代码或 BCP-47 标签，发送给 Gemini 前会归一化为 BCP-47。`response_format` 支持 `json`（默认）和 `text`；Vertex AI 上的 Gemini 转写不返回词级时间戳，因此 `verbose_json`、`srt` 和 `vtt` 会被 400 拒绝，除非设置了 `drop_params`——此时这些参数被丢弃，返回纯文本转写结果。
+对 Gemini 转写模型，`language` 接受两位字母代码或 BCP-47 标签，发送给 Gemini 前会归一化为 BCP-47。`response_format` 支持 `json`（默认）和 `text`；Vertex AI 上的 Gemini 转写不返回词级时间戳，因此 `verbose_json`、`srt` 和 `vtt` 会被 400 拒绝，除非设置了 `drop_params`——此时这些参数被丢弃，返回纯文本转写结果。
+
+`keywords` 接受一个字符串或字符串列表，并以 `customVocabulary` 的形式发送给 Gemini 转写模型。它能帮助模型正确拼写产品名等非标准词。LiteLLM 最多发送 1,000 个词条，且词条总长度超过 10,000 字符后就停止发送；空白或非文本的条目会被跳过。设置了自定义词表后，Vertex AI 在长录音中会更频繁地略过片段，而响应不会提示这一点。因此 LiteLLM 对超过 30 分钟的录音不会附带 keywords。时长从 `soundfile` 库能打开的 MP3、WAV 等容器中读取；读不出时长的音频（如 M4A）会保留 keywords。请把长录音切成不超过 30 分钟的片段，确保每一段都带上 keywords。
 
 ## 用量与成本追踪
 
-Vertex AI 按模态拆分上报 Token 用量，LiteLLM 分别追踪音频输入 Token 和文本输出 Token，因此花费日志与 `x-litellm-response-cost` 响应头都能体现 Google 公布的语音转写按 Token 计费价格。
+对 Gemini 转写模型，Vertex AI 按模态拆分上报 Token 用量，LiteLLM 分别追踪音频输入 Token 和文本输出 Token，因此花费日志与 `x-litellm-response-cost` 响应头都能体现 Google 公布的语音转写按 Token 计费价格。
+
+## Chirp 3 转写
+
+`vertex_ai/chirp_3` 通过同一个 `/v1/audio/transcriptions` 端点，把音频发送给 Google Cloud Speech-to-Text v2 的 Chirp 3 模型。批处理 Chirp 3 转写自 <SinceVersion v="1.93.0" /> 起可用。Chirp 3 调用的是 Speech-to-Text API 而非 Vertex AI，因此需要在项目上启用该 API，并给服务账号授予带有 `speech.recognizers.recognize` 权限的角色，例如 `roles/speech.client`。模型 id 是带下划线的 `chirp_3`。LiteLLM 会按原样把名字传给 Google，所以 `vertex_ai/chirp-3` 会报 400：`The model "chirp-3" does not exist in the location named "us"`。
+
+Speech-to-Text 从 `us` 和 `eu` 两个多区域提供 Chirp 3，因此请把 `vertex_location` 设为其中之一。未设置位置时 LiteLLM 使用 `us`，但 config、`litellm.vertex_location` 或 `VERTEXAI_LOCATION` / `VERTEX_LOCATION` 环境变量中的位置优先生效，其他位置会失败。截至 2026 年 10 月，`global` 以及 `us-central1` 这类区域会返回 400：`The model "chirp_3" does not exist in the location named "us-central1"`。Google 不再提供 Chirp 3 的区域（如 `europe-west2`）返回 403，提示该模型 `is no longer generally available in region europe-west2`。没有 Speech-to-Text 端点的 Vertex AI 区域（如 `us-east5`）则会返回 HTML 404 页面。同一个部署还要服务实时转写时，请在 config 中设置 `vertex_location`，因为实时端点读取 `VERTEXAI_LOCATION` 而不读 `VERTEX_LOCATION`。Google 的 [Chirp 3 页面](https://docs.cloud.google.com/speech-to-text/docs/models/chirp-3)列出了当前可用的位置。
+
+### LiteLLM Python SDK
+
+```python showLineNumbers title="Chirp 3 Quick Start"
+from litellm import transcription
+
+audio_file = open("speech.wav", "rb")
+response = transcription(
+    model="vertex_ai/chirp_3",
+    file=audio_file,
+    language="en",
+    vertex_project="your-project-id",
+    vertex_location="us",
+    vertex_credentials="/path/to/service_account.json",
+)
+print(response.text)
+```
+
+### LiteLLM AI 网关
+
+```yaml showLineNumbers title="config.yaml"
+model_list:
+  - model_name: chirp-3
+    litellm_params:
+      model: vertex_ai/chirp_3
+      vertex_project: "your-project-id"
+      vertex_location: us
+      vertex_credentials: "/path/to/service_account.json"
+```
+
+```bash showLineNumbers title="Chirp 3 Quick Start"
+curl http://0.0.0.0:4000/v1/audio/transcriptions \
+  -H "Authorization: Bearer $LITELLM_API_KEY" \
+  -F file=@speech.wav \
+  -F model=chirp-3 \
+  -F language=en
+```
+
+LiteLLM 会把每个请求发送到同步的 Speech-to-Text `recognize` 方法，该方法最多接受一分钟音频（且不超过 10 MB，见 Google 的[配额页面](https://docs.cloud.google.com/speech-to-text/docs/quotas)），更长的文件会返回 400：`Audio can be of a maximum of 60 seconds.`。请把更长的音频切成一分钟以内的片段。
+
+同一部署自 v1.103.0 起也服务下方的[实时端点](#chirp-实时转写)，并且 `/health` 会用不带任何 `model_info` 的转写请求来检查它，因为模型成本表把 `vertex_ai/chirp_3` 列为 `audio_transcription` 模型。
+
+`language` 接受 BCP-47 标签。常见语言的纯两位字母代码会展开为默认区域（`en` 变为 `en-US`，`pt` 变为 `pt-BR`），其他值按原样发送，因此 `nl` 这样的纯代码会返回 400：`The language "nl" is not supported by the model "chirp_3"`，而 `nl-NL` 可用。省略 `language` 时由 Google 检测语言。`response_format` 接受 `json`（默认）或 `text`，其他值会被 400 拒绝，除非设置了 `drop_params`——此时它们被丢弃。响应会携带 Google 上报的 `language` 以及按秒计费的 `duration`。Chirp 3 按音频秒数计费（模型成本表中的 `input_cost_per_second`），LiteLLM 会在 `x-litellm-response-cost` 响应头中返回该计费时长对应的成本。
+
+想用 Chirp 3 HD 音色做文本转语音，见 [Vertex AI 文本转语音](./vertex_speech.md)（`vertex_ai/chirp`）。
 
 ## Chirp 实时转写
 
@@ -117,7 +178,7 @@ model_list:
       vertex_credentials: "/path/to/service_account.json"
 ```
 
-`vertex_credentials` 未设置时回退到 `VERTEXAI_CREDENTIALS` 环境变量；`vertex_project` 和 `vertex_location` 依次回退到 `litellm.vertex_project`、`litellm.vertex_location`，再到 `VERTEXAI_PROJECT` 和 `VERTEXAI_LOCATION`。位置默认为 `us`，并据此选择区域端点 `<location>-speech.googleapis.com`（`global` 对应 `speech.googleapis.com`），请选择 Speech-to-Text 实际提供该模型的位置。`api_base` 为可选参数，且只有其中的主机名会被使用。Chirp 部署不支持实时健康检查：请改用 `mode: audio_transcription` 做健康检查，它走同一部署提供的批处理 `/v1/audio/transcriptions` 端点
+`vertex_credentials` 未设置时回退到 `VERTEXAI_CREDENTIALS` 环境变量；`vertex_project` 和 `vertex_location` 依次回退到 `litellm.vertex_project`、`litellm.vertex_location`，再到 `VERTEXAI_PROJECT` 和 `VERTEXAI_LOCATION`。位置默认为 `us`，并据此选择区域端点 `<location>-speech.googleapis.com`（`global` 对应 `speech.googleapis.com`），请选择 Speech-to-Text 实际提供该模型的位置；对 Chirp 3 就是 `us` 或 `eu`。`api_base` 为可选参数，且只有其中的主机名会被使用。Chirp 部署不支持实时健康检查，因此请不设置 `model_info.mode` 或将其设为 `audio_transcription`，这样 `/health` 会走同一部署提供的批处理 `/v1/audio/transcriptions` 端点
 
 ```bash showLineNumbers title="启动 LiteLLM 代理"
 litellm --config /path/to/config.yaml
@@ -170,7 +231,7 @@ ws://localhost:4000/v1/realtime?model=chirp-3&intent=transcription
 | 语音事件 | 无 | 每条语句前后出现 `input_audio_buffer.speech_started` 和 `speech_stopped` |
 | 结束轮次 | `input_audio_buffer.commit`（或 `input_audio_buffer.end`）结束当前轮次并产生 `completed`；下一次 `append` 开启新轮次 | 语句自行完成；`commit` 或 `end` 会结束进行中的轮次 |
 
-无效的 `session.update`（编码、声道数、采样率、会话类型、turn detection 类型有误，或指定了别的模型）会以代码 `1006` 关闭连接，且不发出 `error` 事件；原因会以 `Error in client ack messages: ...` 记录在调试级别。append 中出现无效 base64 或奇数个 PCM 字节也会以同样方式关闭连接
+无效的 `session.update`（编码、声道数、采样率、会话类型、turn detection 类型有误，或指定了别的模型）会先产生一个类型为 `invalid_request_error` 的 `error` 事件，指出问题所在，随后连接以代码 `1011` 关闭。append 中出现无效 base64 或奇数个 PCM 字节也会得到同样的结果。在 1.116.0 之前，连接会以代码 `1006` 而非 `1011` 关闭。
 
 ### 5. 流式传输音频
 

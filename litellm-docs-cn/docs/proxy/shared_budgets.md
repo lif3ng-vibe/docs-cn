@@ -50,6 +50,6 @@ curl -X POST "$LITELLM_BASE_URL/customer/new" \
 
 带有 [`budget_limits` 窗口](./budget_windows.md)的记录不能绑定到本页的任何范围，向已被其中某个范围使用的记录添加窗口也会被拒绝。
 
-在 `/key/generate` 中把 `soft_budget` 与 `budget_id` 一起发送，会为密钥创建一条新的私有记录并丢弃共享记录；[密钥默认值](./default_budgets.md#%E9%99%90%E5%88%B6)可以填充新密钥自身的限制，之后这些限制会优先于记录的值。
+在 `/key/generate` 中把 `soft_budget` 与 `budget_id` 一起发送，会为密钥创建一条新的私有记录并丢弃共享记录；[密钥默认值](./default_budgets.md#限制)可以填充新密钥自身的限制，之后这些限制会优先于记录的值。
 
 用 `{"id": "pro-tier"}` 调用 `POST /budget/delete` 会把该记录从其上的密钥、客户、项目、标签和模型访问组上解除绑定，它们随之失去这些限制。组织或客户管理正在使用的记录无法删除。

@@ -44,7 +44,7 @@ general_settings:
 
 `enforce_team_based_model_access` 要求存在一个已解析的团队来授予对所请求模型的访问权限。在没有显式选择团队时，LiteLLM 会选择第一个能访问该模型的声明团队；如果没有任何团队授予该模型，请求将被拒绝。调用方的团队如何解析，参见[团队选择](../jwt_user_team_auth.md#select-team-via-request-header)与[数据库团队成员关系](../jwt_user_team_auth.md#use-database-team-memberships)。
 
-若要在管理界面（Admin UI）中管理同样的授权，参见 [LLM 访问](./llm.md#%E4%B8%BA%E5%9B%A2%E9%98%9F%E6%8E%88%E6%9D%83)。MCP 与智能体资源请分别使用 [MCP 访问](./mcp.md)与[智能体访问控制](./agents.md)。
+若要在管理界面（Admin UI）中管理同样的授权，参见 [LLM 访问](./llm.md#为团队授权)。MCP 与智能体资源请分别使用 [MCP 访问](./mcp.md)与[智能体访问控制](./agents.md)。
 
 ## 从指定邮箱域名创建用户 {#upsert-users--allowed-email-domains}
 
@@ -196,7 +196,7 @@ general_settings:
 
 ## 已注册智能体策略
 
-当通过验证的 JWT[标识了一个已注册智能体](../jwt_auth_reference.md#%E6%8A%8A-jwt-%E7%BB%91%E5%AE%9A%E5%88%B0%E5%B7%B2%E6%B3%A8%E5%86%8C%E7%9A%84%E6%99%BA%E8%83%BD%E4%BD%93)时，LiteLLM 会应用该智能体的 trace-ID 要求、MCP 限制与花费归属。这些策略请配置在智能体上。例如：
+当通过验证的 JWT[标识了一个已注册智能体](../jwt_auth_reference.md#把-jwt-绑定到已注册的智能体)时，LiteLLM 会应用该智能体的 trace-ID 要求、MCP 限制与花费归属。这些策略请配置在智能体上。例如：
 
 ```yaml
 agents:
@@ -225,4 +225,4 @@ agents:
 
 遇到团队或模型访问被拒时，请检查声明映射、已有的团队 ID 或别名、所选团队的模型授权，以及任何 `x-litellm-team-id` 选择。即使令牌有效，也仍需具备对所请求资源和路由的权限。
 
-签名、签发者、受众或签名密钥相关的错误，请参见 [JWT 故障排查](../jwt_auth_reference.md#%E6%95%85%E9%9A%9C%E6%8E%92%E6%9F%A5)。
+签名、签发者、受众或签名密钥相关的错误，请参见 [JWT 故障排查](../jwt_auth_reference.md#故障排查)。

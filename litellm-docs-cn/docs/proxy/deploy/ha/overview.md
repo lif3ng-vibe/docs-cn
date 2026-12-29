@@ -48,7 +48,7 @@ flowchart LR
 
 `/health/liveliness` 用于判断进程存活，`/health/readiness` 用于判断实例能否接收流量。两者都不会发起 LLM 请求。可以额外加一个受控的合成请求，用来检查身份验证、模型访问权限和提供商连通性。参见[健康检查](../../health.md)。
 
-默认情况下，配置的数据库不可达时 readiness 会返回 503。如果启用 `allow_requests_on_db_unavailable`，数据库中断期间 readiness 可以保持 200。该设置会改变中断期间的身份验证与配额执行行为，启用前请先阅读[优雅应对数据库不可用](../../prod.md#%E4%BC%98%E9%9B%85%E5%BA%94%E5%AF%B9%E6%95%B0%E6%8D%AE%E5%BA%93%E4%B8%8D%E5%8F%AF%E7%94%A8)。多个区域共享数据库时，请使用[多区域健康策略](../multi_region/failover.md#%E9%80%89%E6%8B%A9%E5%81%A5%E5%BA%B7%E7%AD%96%E7%95%A5)。
+默认情况下，配置的数据库不可达时 readiness 会返回 503。如果启用 `allow_requests_on_db_unavailable`，数据库中断期间 readiness 可以保持 200。该设置会改变中断期间的身份验证与配额执行行为，启用前请先阅读[优雅应对数据库不可用](../../prod.md#优雅应对数据库不可用)。多个区域共享数据库时，请使用[多区域健康策略](../multi_region/failover.md#选择健康策略)。
 
 ## 验证恢复
 

@@ -25,7 +25,7 @@ import { RequestFlowDiagram, RouterFlowDiagram, ImageFlowDiagram } from '@site/s
 
 5. [**LiteLLM Router**](../routing)：LiteLLM Router 负责 LLM API 部署（deployment）的负载均衡（load balancing）、回退（fallback）与重试（retry）。
 
-6. [**litellm.completion() / litellm.embedding()**：](../index.md#litellm-python-sdk) 借助 litellm Python SDK，以 OpenAI API 格式调用 LLM（负责格式转换与参数映射）。
+6. [**litellm.completion() / litellm.embedding()**：](https://docs.litellm.ai/docs/proxy/architecture#litellm-python-sdk) 借助 litellm Python SDK，以 OpenAI API 格式调用 LLM（负责格式转换与参数映射）。
 
 7. **请求后处理**：响应返回客户端之后，还会执行以下**异步**任务：
    - [将日志写入 Lunary、MLflow、LangFuse 或其他日志目的地](./logging)

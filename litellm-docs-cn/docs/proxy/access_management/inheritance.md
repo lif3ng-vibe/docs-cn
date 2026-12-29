@@ -38,7 +38,7 @@ flowchart TD
 
 分配给密钥的、经过授权的[访问组](../access_groups.md)可以放行其团队不允许的模型和 MCP 服务器。对于智能体，团队也必须允许该智能体。收回访问权限时，除了密钥自身的权限，还要检查访问组权限。
 
-被标记为[对所有密钥可用](../../mcp_control.md#%E5%85%AC%E5%85%B1-mcp-%E6%9C%8D%E5%8A%A1%E5%99%A8allow_all_keys)的 MCP 服务器也可能因此放行访问。设置 `general_settings.mcp_allow_all_keys_respects_mcp_scope: true`，可以让虚拟密钥的 MCP 限制同样作用于这些服务器。
+被标记为[对所有密钥可用](../../mcp_control.md#公共-mcp-服务器allow_all_keys)的 MCP 服务器也可能因此放行访问。设置 `general_settings.mcp_allow_all_keys_respects_mcp_scope: true`，可以让虚拟密钥的 MCP 限制同样作用于这些服务器。
 
 ## 无团队的密钥
 
@@ -55,7 +55,7 @@ flowchart TD
 | 选择 | 含义 |
 | --- | --- |
 | 密钥模型列表为空 | 密钥不额外增加模型限制。团队与用户限制仍按上文所述适用。**All Team Models** 使用的就是所分配团队的模型列表。 |
-| 密钥未选择任何 MCP 服务器 | 密钥默认继承其团队的 MCP 服务器。[要求每把密钥显式声明 MCP 权限](../../mcp_control.md#%E8%A6%81%E6%B1%82%E5%AF%86%E9%92%A5%E8%87%AA%E8%A1%8C%E5%AE%9A%E4%B9%89-mcp-%E8%AE%BF%E9%97%AE%E6%9D%83%E9%99%90)可关闭这一行为。**No MCP Servers** 会阻断该密钥的所有 MCP 访问。 |
+| 密钥未选择任何 MCP 服务器 | 密钥默认继承其团队的 MCP 服务器。[要求每把密钥显式声明 MCP 权限](../../mcp_control.md#要求密钥自行定义-mcp-访问权限)可关闭这一行为。**No MCP Servers** 会阻断该密钥的所有 MCP 访问。 |
 | 密钥与团队都未设置智能体限制 | 智能体访问默认开放。设置 `general_settings.agent_access_default_deny: true` 可要求非管理员密钥显式声明智能体权限。 |
 
 若要彻底拦截某个应用的请求，可以封锁或删除其虚拟密钥。

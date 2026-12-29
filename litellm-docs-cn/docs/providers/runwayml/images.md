@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 上的 RunwayML 图像生成"
+sidebar_label: "RunwayML"
+description: "用 RunwayML gen4_image 把文本提示词变成五种尺寸的图像，支持同步或异步调用并自动轮询任务，在 LiteLLM 中追踪成本。"
+---
+
 # RunwayML 图像生成
 
 ## 概述

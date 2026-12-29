@@ -46,7 +46,7 @@ model_list:
 | `model` | 该调用实际解析到的底层模型或部署。用于提供商层面的成本排查。 |
 | metadata 中的 `original_model_group` | 回退发生前的模型组。与路由到的模型组配合使用，可将回退流量归属到其原始路由。 |
 
-回退可能改变 `model_group`，因此只按该字段聚合，会把一份负载拆散到主路由与回退路由上。要做原始路由维度的报告，优先使用 `metadata.original_model_group`，缺失时再回退到 `model_group`。团队范围的部署可能使用内部模型组名，因此合并多份报告前，请先核对内部名称与团队公开名称的映射。在搭建报告之前，先测试一次直连请求和一次强制回退，并检查[回退元数据](./reliability.md#%E4%B8%8A%E4%B8%8B%E6%96%87%E7%AA%97%E5%8F%A3%E5%9B%9E%E9%80%80%E8%B0%83%E7%94%A8%E5%89%8D%E6%A3%80%E6%9F%A5%E4%B8%8E%E5%9B%9E%E9%80%80)。
+回退可能改变 `model_group`，因此只按该字段聚合，会把一份负载拆散到主路由与回退路由上。要做原始路由维度的报告，优先使用 `metadata.original_model_group`，缺失时再回退到 `model_group`。团队范围的部署可能使用内部模型组名，因此合并多份报告前，请先核对内部名称与团队公开名称的映射。在搭建报告之前，先测试一次直连请求和一次强制回退，并检查[回退元数据](./reliability.md#上下文窗口回退调用前检查与回退)。
 
 ### 在多条路由间共享一个预算
 
@@ -520,7 +520,7 @@ curl --get 'http://localhost:4000/user/daily/activity/aggregated' \
 ## 自定义标签
 
 :::tip[查看请求标签完整文档]
-全部标签选项（包括 `x-litellm-tags` 请求头、请求体 `tags` 字段以及基于配置的标签）的完整文档，见专门的[请求标签](./request_tags.md)页面。要标记来自 W3C `baggage` 请求头的请求（OpenTelemetry 客户端已在发送该请求头），参见[将 Baggage 值映射为标签](./tag_budgets.md#%E8%AE%BE%E7%BD%AE%E6%A0%87%E7%AD%BE%E9%80%9F%E7%8E%87%E9%99%90%E5%88%B6)。
+全部标签选项（包括 `x-litellm-tags` 请求头、请求体 `tags` 字段以及基于配置的标签）的完整文档，见专门的[请求标签](./request_tags.md)页面。要标记来自 W3C `baggage` 请求头的请求（OpenTelemetry 客户端已在发送该请求头），参见[将 Baggage 值映射为标签](./tag_budgets.md#设置标签速率限制)。
 :::
 
 前提条件：

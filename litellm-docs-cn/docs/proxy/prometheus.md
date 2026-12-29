@@ -295,7 +295,7 @@ sum by (requested_model) (rate(litellm_output_tokens_metric_total[5m]))
 
 ### 动态速率限制器
 
-当 `dynamic_rate_limiter_v3` 与 `prometheus` 回调一起运行时上报。这些数值如何计算，见 [动态速率限制](./dynamic_rate_limit.md#%E4%BB%BD%E9%A2%9D%E4%B8%8E%E9%99%90%E6%B5%81%E7%9A%84-prometheus-%E6%8C%87%E6%A0%87)。份额持有者可以是团队、密钥或客户组织，每条序列只填充其持有者的标签。
+当 `dynamic_rate_limiter_v3` 与 `prometheus` 回调一起运行时上报。这些数值如何计算，见 [动态速率限制](./dynamic_rate_limit.md#份额与限流的-prometheus-指标)。份额持有者可以是团队、密钥或客户组织，每条序列只填充其持有者的标签。
 
 | 指标名          | 说明                          |
 |----------------------|--------------------------------------|

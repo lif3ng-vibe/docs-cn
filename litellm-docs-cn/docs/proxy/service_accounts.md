@@ -89,7 +89,7 @@ litellm_settings:
 
 配置的列表必须包含 `llm_api_routes`。可附加的额外路由有 `/key/spend/report`、`/key/info`、`/key/health`、`/model/info`、`/v1/model/info`、`/v2/model/info` 和 `/model_group/info`。对这类密钥，代理会忽略其他配置项，包括管理路由组与通配符。花费报告与密钥信息路由的作用范围限定为调用方密钥本身，即使同一团队下还有其他密钥也不例外。
 
-[默认路由](./virtual_keys.md#2-%E4%BC%A0%E5%85%A5%E6%96%87%E4%BB%B6%E8%B7%AF%E5%BE%84%E7%9B%B8%E5%AF%B9%E4%BA%8E-configyaml)在创建时生效。在 API 中不传 `key_type`，则保持服务账号的常规路由行为，包括在团队授予该权限时创建团队密钥的能力。
+[默认路由](./virtual_keys.md#2-传入文件路径相对于-configyaml)在创建时生效。在 API 中不传 `key_type`，则保持服务账号的常规路由行为，包括在团队授予该权限时创建团队密钥的能力。
 
 ## 示例：要求所有服务账号请求都带 `user` 参数
 

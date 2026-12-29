@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 上的 OpenAI Responses API"
+sidebar_label: "OpenAI - Response API"
+description: "通过 Python SDK 或 AI 网关，经 LiteLLM 使用 OpenAI Responses API，支持可复用提示词、计算机操作、MCP 工具、函数调用与工具搜索。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
@@ -700,6 +706,8 @@ print(final_response.output)
 工具搜索（tool search）让模型在运行时动态加载所需工具，而不必把每个工具的定义都塞进提示词。把函数归入**命名空间**（namespaces），并加上 `defer_loading: true` 标记，模型就只会加载自己真正需要的 schema，从而节省 token。
 
 需要 `gpt-5.4` 或更高版本。完整细节见 [OpenAI Tool Search 文档](https://developers.openai.com/api/docs/guides/tools-tool-search)。
+
+Claude 模型在 `/v1/responses` 上也接受同样的 `tool_search` 工具。详见[通过 Responses API 在 Claude 上使用工具搜索](../anthropic_tool_search.md#responses-api)。
 
 <Tabs>
 <TabItem value="sdk" label="LiteLLM Python SDK">

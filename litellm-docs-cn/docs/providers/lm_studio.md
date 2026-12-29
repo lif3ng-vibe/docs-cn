@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 上的 LM Studio：本地模型配置"
+sidebar_label: "LM Studio"
+description: "通过 Python SDK 或 AI 网关，把 LiteLLM 指向你机器上 LM Studio 已加载的模型，进行对话、流式、嵌入与 JSON Schema 输出。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
@@ -138,7 +144,7 @@ for chunk in response:
 
 ## 支持的参数
 
-支持的参数详见 [支持的参数](../completion/input.md#已转换的-openai-参数)。
+支持的参数详见 [支持的参数](https://docs.litellm.ai/docs/completion/input#已转换的-openai-参数)。
 
 ## 嵌入（Embedding）
 

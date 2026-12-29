@@ -1,3 +1,9 @@
+---
+title: "LiteLLM AI 网关上的 AWS SageMaker API"
+sidebar_label: "AWS Sagemaker"
+description: "在 Python SDK 或 AI 网关上，通过 LiteLLM 使用 `sagemaker/` 前缀调用 AWS SageMaker 端点：设置 AWS 凭证、流式输出、运行嵌入模型。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem'
 
@@ -293,7 +299,7 @@ print(response)
 
 ## 传递提供商特定参数
 
-如果你传给 LiteLLM 一个非 OpenAI 参数，LiteLLM 会认为它是提供商（provider）特定参数，并以 kwarg 的形式放进请求体。[了解更多](../completion/input.md#litellm-专属参数)
+如果你传给 LiteLLM 一个非 OpenAI 参数，LiteLLM 会认为它是提供商（provider）特定参数，并以 kwarg 的形式放进请求体。[了解更多](https://docs.litellm.ai/docs/completion/input#litellm-专属参数)
 
 <Tabs>
 <TabItem value="sdk" label="SDK">
@@ -376,6 +382,47 @@ response = completion(
             max_tokens=80
         )
 ```
+
+#### 在部署上固定推理组件
+
+<SinceVersion v="1.109.0" />
+
+当代理部署或 SDK `Router` 部署设置了 `model_id` 时，LiteLLM 会调用该推理组件，并忽略请求体里的任何 `model_id`（除非该部署按下面的方式允许客户端自选）。部署也可以通过 `extra_headers` 中的 `X-Amzn-SageMaker-Inference-Component` 请求头来固定组件，这种固定同样以相同方式优先于请求体。在 `sagemaker_chat/` 部署上，如果部署已经固定了组件，LiteLLM 会丢弃客户端自带的 `X-Amzn-SageMaker-Inference-Component` 请求头（不区分大小写）。
+
+```yaml
+model_list:
+  - model_name: my-llama
+    litellm_params:
+      model: sagemaker_chat/<your-endpoint-name>
+      model_id: <llama-inference-component>
+  - model_name: my-mistral
+    litellm_params:
+      model: sagemaker_chat/<your-endpoint-name>
+      extra_headers:
+        X-Amzn-SageMaker-Inference-Component: <mistral-inference-component>
+```
+
+这个请求仍会发往 `<llama-inference-component>`：
+
+```bash
+curl http://0.0.0.0:4000/v1/chat/completions \
+  -H "Authorization: Bearer $LITELLM_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model": "my-llama", "model_id": "<mistral-inference-component>", "messages": [{"role": "user", "content": "hi"}]}'
+```
+
+要让客户端在某个部署上自选组件，请把 `model_id` 列入该部署的 `configurable_clientside_auth_params`。带 `model_id` 的请求会发往该组件，不带 `model_id` 的请求则发往部署自身的 `model_id`。`general_settings.allow_client_side_credentials: true` 并不允许客户端覆盖已固定的组件。
+
+```yaml
+model_list:
+  - model_name: my-endpoint
+    litellm_params:
+      model: sagemaker_chat/<your-endpoint-name>
+      model_id: <default-inference-component>
+      configurable_clientside_auth_params: ["model_id"]
+```
+
+既没有设置 `model_id` 也没有设置该请求头的部署，仍会使用请求里的 `model_id`。在 1.109.0 之前，请求体里的 `model_id` 会替换掉部署上的设置，因此客户端可以把一个已固定的部署发往同一端点上的另一个组件。
 
 ### 以参数形式传递凭证 - Completion()
 把 AWS 凭证作为参数直接传给 litellm.completion
@@ -573,6 +620,21 @@ model_list:
 </Tabs>
 
 `litellm_params` 中的提供商特定键会按原样放进请求体，因此只保留你的容器能接受的那些键即可。
+
+### 在嵌入端点上拒绝对话调用
+
+<SinceVersion v="1.109.0" />
+
+嵌入容器在完成到 SageMaker 的往返之后，会用容器自身的错误来回应一个对话请求；如果它把提示词当作待嵌入的文本，则会返回一条空的助手消息。要让代理在对话调用离开代理之前就拒绝它，请列出该部署服务的端点并开启强制校验：
+
+```yaml
+    model_info:
+      mode: embedding
+      supported_endpoints: ["/v1/embeddings"]
+      enforce_supported_endpoints: true
+```
+
+之后，发往该模型的对话式请求会走配置好的回退，或者收到一个指明端点与受支持端点列表的 400，而 `/v1/embeddings` 不受影响。覆盖了哪些路由、回退如何处理，参见[在非对话模型上拒绝对话调用](../proxy/model_management.md#拒绝对非对话模型的对话调用)。
 
 
 

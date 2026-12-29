@@ -158,7 +158,7 @@ litellm /path/to/config.yaml
   - `x-litellm-response-cost-margin-amount` - 添加的加价总额（单位：美元）
   - `x-litellm-response-cost-margin-percent` - 应用的加价百分比
 
-<SinceVersion v="1.113.2" /> 返回 `usage.cost` 的 Fireworks AI 路由器调用（如 [FireRouter](../providers/fireworks_ai.md#%E6%88%90%E6%9C%AC%E8%BF%BD%E8%B8%AA)）会按 Fireworks 上报的成本原样记录，并跳过 `cost_margin_config`（包括 `global` 加价），因此这类响应没有 `x-litellm-response-cost-margin-amount` 和 `x-litellm-response-cost-margin-percent` 头。直接调用 Fireworks 模型仍会应用已配置的加价。
+<SinceVersion v="1.113.2" /> 返回 `usage.cost` 的 Fireworks AI 路由器调用（如 [FireRouter](../providers/fireworks_ai.md#成本追踪)）会按 Fireworks 上报的成本原样记录，并跳过 `cost_margin_config`（包括 `global` 加价），因此这类响应没有 `x-litellm-response-cost-margin-amount` 和 `x-litellm-response-cost-margin-percent` 头。直接调用 Fireworks 模型仍会应用已配置的加价。
 
 ## 加价计算示例
 

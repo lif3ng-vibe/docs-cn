@@ -345,7 +345,7 @@ curl -X POST "https://<your-litellm-proxy>/team/permissions_bulk_update" \
   -d '{"permissions": ["/spend/logs"], "apply_to_all_teams": true}'
 ```
 
-要让每个新建团队都共享其追踪记录，包括 [SCIM](../identity_provisioning.md) 依据身份提供商中的组创建的团队，请在 [`default_team_params`](../self_serve.md#%E4%B8%BA%E6%96%B0%E5%9B%A2%E9%98%9F%E8%AE%BE%E7%BD%AE%E9%BB%98%E8%AE%A4%E5%8F%82%E6%95%B0) 中设置该权限。此后，身份提供商中的组成员关系将决定谁能看到哪些追踪记录，无需逐团队操作：
+要让每个新建团队都共享其追踪记录，包括 [SCIM](../identity_provisioning.md) 依据身份提供商中的组创建的团队，请在 [`default_team_params`](../self_serve.md#为新团队设置默认参数) 中设置该权限。此后，身份提供商中的组成员关系将决定谁能看到哪些追踪记录，无需逐团队操作：
 
 ```yaml
 litellm_settings:

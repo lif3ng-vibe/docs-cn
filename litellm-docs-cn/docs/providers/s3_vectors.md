@@ -1,3 +1,9 @@
+---
+title: "把 AWS S3 Vectors 用作 LiteLLM 向量存储"
+sidebar_label: "AWS S3 Vectors"
+description: "把 Amazon S3 Vectors 用作 LiteLLM RAG 背后的向量存储：配置 config.yaml、写入文档、检索存储库，并在对话补全中使用。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

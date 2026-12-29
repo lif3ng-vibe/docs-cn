@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 搭配火山引擎（Volcengine）API"
+sidebar_label: "Volcano Engine (Volcengine)"
+description: "通过 LiteLLM 调用火山引擎（Volcengine）对话端点，用豆包嵌入模型生成文本嵌入，并把豆包 Seedance 视频作为异步任务生成。"
+---
+
 # 火山引擎（Volcengine）
 https://www.volcengine.com/docs/82379/1263482
 

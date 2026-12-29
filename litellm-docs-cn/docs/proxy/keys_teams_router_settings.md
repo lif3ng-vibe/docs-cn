@@ -143,7 +143,7 @@ import Image from '@theme/IdealImage';
 
 让团队内所有密钥套用一致的路由器设置：
 
-- 设置团队级回退链，提升可靠性；配合 `fallback_on_saturation: true`，只要所请求的模型触及动态限流器的 `saturation_threshold`，就立即沿着回退链走（参见[在首选模型饱和之前先回退](./dynamic_rate_limit.md#%E5%9C%A8%E9%A6%96%E9%80%89%E6%A8%A1%E5%9E%8B%E9%A5%B1%E5%92%8C%E4%B9%8B%E5%89%8D%E5%85%88%E5%9B%9E%E9%80%80)）
+- 设置团队级回退链，提升可靠性；配合 `fallback_on_saturation: true`，只要所请求的模型触及动态限流器的 `saturation_threshold`，就立即沿着回退链走（参见[在首选模型饱和之前先回退](./dynamic_rate_limit.md#在首选模型饱和之前先回退)）
 - 配置团队专属的超时策略
 - 让团队成员的密钥统一重试策略
 

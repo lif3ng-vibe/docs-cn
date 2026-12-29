@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 上的 Nscale API：欧盟主权推理"
+sidebar_label: "Nscale (EU Sovereign)"
+description: "通过 Python SDK 或 AI 网关，在 Nscale 的欧盟主权云上用 Llama 4 Scout 与 Llama 3.3 70B 生成文本，用 Stable Diffusion XL 生成图像。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

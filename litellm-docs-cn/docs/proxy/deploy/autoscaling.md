@@ -142,7 +142,7 @@ HPA 方案要确认两项自定义指标对每个网关 Pod 都返回当前值�
 
 ## 副本数上限与 chart 默认值
 
-设置 `maxReplicas` 时要考虑集群容量和 PostgreSQL 连接预算。除非启用 `database.connectionPool`，每个 worker 都有各自的连接池。该连接池限制的是每个网关 Pod 的连接数。要为后端 Pod、迁移和滚动更新预留连接。参见[数据库连接上限](../prod.md#%E9%99%90%E5%88%B6%E6%95%B0%E6%8D%AE%E5%BA%93%E8%BF%9E%E6%8E%A5%E6%95%B0)。
+设置 `maxReplicas` 时要考虑集群容量和 PostgreSQL 连接预算。除非启用 `database.connectionPool`，每个 worker 都有各自的连接池。该连接池限制的是每个网关 Pod 的连接数。要为后端 Pod、迁移和滚动更新预留连接。参见[数据库连接上限](../prod.md#限制数据库连接数)。
 
 | 组件 | 默认启用 HPA | 默认副本范围 | 默认目标值 |
 | --- | --- | --- | --- |
@@ -152,4 +152,4 @@ HPA 方案要确认两项自定义指标对每个网关 Pod 都返回当前值�
 
 CPU 和内存目标值以容器 resource requests 的百分比表示利用率。
 
-要固定网关副本数，同时禁用 `gateway.hpa.enabled` 和 `gateway.keda.enabled`，然后设置 `gateway.replicaCount`。后端和 UI 使用各自的 `hpa.enabled` 和 `replicaCount` 字段。所有配置项见 [Helm values 参考](./helm.md#valuesyaml-%E5%8F%82%E8%80%83)。
+要固定网关副本数，同时禁用 `gateway.hpa.enabled` 和 `gateway.keda.enabled`，然后设置 `gateway.replicaCount`。后端和 UI 使用各自的 `hpa.enabled` 和 `replicaCount` 字段。所有配置项见 [Helm values 参考](./helm.md#valuesyaml-参考)。

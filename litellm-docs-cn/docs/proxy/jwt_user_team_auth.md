@@ -12,7 +12,7 @@ LiteLLM 验证 JWT，读取已配置的身份声明，并把它们解析为 Lite
 
 ## 前提条件
 
-开始之前，先[连接身份提供商](./token_auth.md#usage)，并把代理连接到它的数据库。[预置团队及其模型访问权限](./access_management/llm.md#%E4%B8%BA%E5%9B%A2%E9%98%9F%E6%8E%88%E6%9D%83)，然后在测试之前配置好 [JWT 团队权限](./access_management/jwt_permissions.md#control-model-access-with-teams)。下面的请求使用一个已配置的、名为 `my-model` 的模型。
+开始之前，先[连接身份提供商](./token_auth.md#usage)，并把代理连接到它的数据库。[预置团队及其模型访问权限](./access_management/llm.md#为团队授权)，然后在测试之前配置好 [JWT 团队权限](./access_management/jwt_permissions.md#control-model-access-with-teams)。下面的请求使用一个已配置的、名为 `my-model` 的模型。
 
 ## 设置步骤
 
@@ -137,13 +137,13 @@ general_settings:
 
 | 问题 | 检查项 |
 | --- | --- |
-| 签名、issuer、受众或签名密钥错误 | 参见 [JWT 令牌校验](./jwt_auth_reference.md#%E6%95%85%E9%9A%9C%E6%8E%92%E6%9F%A5)。 |
+| 签名、issuer、受众或签名密钥错误 | 参见 [JWT 令牌校验](./jwt_auth_reference.md#故障排查)。 |
 | 用户或团队解析不出来 | 核对已配置的声明路径与取值是否与数据库记录一致。仅当提供商签发的是名称而非 ID 时，才使用别名设置。 |
 | 团队选择请求头返回 `403` | 选择令牌授予的团队；启用数据库回退时，也可以选择既有的数据库归属。 |
-| 令牌被接受但模型请求被拒绝 | 在 [JWT 权限](./access_management/jwt_permissions.md#%E6%95%85%E9%9A%9C%E6%8E%92%E6%9F%A5)中检查解析出的团队的授权与路由策略。 |
+| 令牌被接受但模型请求被拒绝 | 在 [JWT 权限](./access_management/jwt_permissions.md#故障排查)中检查解析出的团队的授权与路由策略。 |
 
 ## 相关指南
 
-[JWT 配置参考](./jwt_auth_reference.md)涵盖[终端用户与组织追踪](./jwt_auth_reference.md#tracking-end-users--internal-users--team--org)和[已注册智能体身份](./jwt_auth_reference.md#%E6%8A%8A-jwt-%E7%BB%91%E5%AE%9A%E5%88%B0%E5%B7%B2%E6%B3%A8%E5%86%8C%E7%9A%84%E6%99%BA%E8%83%BD%E4%BD%93)。要以既有虚拟密钥的身份完成认证，请[把 JWT 声明映射到该密钥](./jwt_key_mapping.md)。
+[JWT 配置参考](./jwt_auth_reference.md)涵盖[终端用户与组织追踪](./jwt_auth_reference.md#tracking-end-users--internal-users--team--org)和[已注册智能体身份](./jwt_auth_reference.md#把-jwt-绑定到已注册的智能体)。要以既有虚拟密钥的身份完成认证，请[把 JWT 声明映射到该密钥](./jwt_key_mapping.md)。
 
 [邮箱域名限制](./access_management/jwt_permissions.md#upsert-users--allowed-email-domains)、管理员访问、角色、作用域（scopes）、路由、成员归属同步与团队封锁，都在 [JWT 权限](./access_management/jwt_permissions.md)中配置。

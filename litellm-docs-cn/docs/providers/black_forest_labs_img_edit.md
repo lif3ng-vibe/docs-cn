@@ -1,3 +1,9 @@
+---
+title: "在 LiteLLM 中使用 Black Forest Labs FLUX 图像编辑"
+sidebar_label: "Black Forest Labs 图像编辑"
+description: "在 Python SDK 或 AI 网关的 /images/edits 路由上，用 FLUX Kontext Pro 与 Max、FLUX Pro Fill、FLUX Pro Expand 编辑、内补与外扩图像。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

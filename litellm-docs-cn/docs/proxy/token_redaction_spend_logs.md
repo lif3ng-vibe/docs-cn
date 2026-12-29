@@ -9,7 +9,7 @@ description: 在已存储的花费日志内容中掩蔽已知 Token 形态的密
 
 LiteLLM 会把已存储花费日志内容中已知 Token 形态的密钥替换为 `REDACTED_BY_LITELM`。`general_settings.redact_tokens_in_spend_logs` 开关**默认开启**。不设置该开关或将其设为 `true` 都会启用脱敏；如需退出，请显式设为 `false`。
 
-该设置只作用于通过 `store_prompts_in_spend_logs: true` 保留的内容，本身并不会启用提示词存储。已[选择关闭提示词存储](./ui_logs.md#%E4%B8%BA%E5%8D%95%E4%B8%AA%E5%AF%86%E9%92%A5%E6%88%96%E5%9B%A2%E9%98%9F%E5%85%B3%E9%97%AD%E6%8F%90%E7%A4%BA%E8%AF%8D%E5%AD%98%E5%82%A8)的密钥或团队仍不会存储任何请求或响应内容。
+该设置只作用于通过 `store_prompts_in_spend_logs: true` 保留的内容，本身并不会启用提示词存储。已[选择关闭提示词存储](./ui_logs.md#为单个密钥或团队关闭提示词存储)的密钥或团队仍不会存储任何请求或响应内容。
 
 ## 配置
 
@@ -28,7 +28,7 @@ general_settings:
   redact_tokens_in_spend_logs: false
 ```
 
-保留你现有的模型与数据库配置。如何启用花费日志内容，参见[请求与响应存储](./ui_logs.md#%E5%9C%A8%E6%97%A5%E5%BF%97%E9%A1%B5%E9%9D%A2%E8%BF%BD%E8%B8%AA%E8%AF%B7%E6%B1%82%E4%B8%8E%E5%93%8D%E5%BA%94%E5%86%85%E5%AE%B9)。
+保留你现有的模型与数据库配置。如何启用花费日志内容，参见[请求与响应存储](./ui_logs.md#在日志页面追踪请求与响应内容)。
 
 ## 涵盖的存储内容
 

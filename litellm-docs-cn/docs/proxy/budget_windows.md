@@ -29,7 +29,7 @@ curl -X POST "$LITELLM_BASE_URL/key/generate" \
 | 虚拟密钥 | `/key/generate` 或 `/key/update`，或管理界面（Admin UI）密钥表单中 **Optional Settings** > **Budget Settings** > **Advanced Budget Settings** 下的 **Budget Windows**，提供每小时、每天、每周和每月窗口 |
 | 团队 | `/team/new` 或 `/team/update` |
 | 内部用户 <SinceVersion v="1.111.0" /> | `/user/new`、`/user/update` 或 `/user/bulk_update`。仅在适用用户[个人预算](./internal_user_budgets.md)时检查 |
-| 客户 <SinceVersion v="1.111.0" /> | 客户管理（Customer Management）中组织、团队、成员覆盖（member overrides）和模板的[预算对象](./customer_management/api_reference.md#%E9%A2%84%E7%AE%97%E5%AF%B9%E8%B1%A1) |
+| 客户 <SinceVersion v="1.111.0" /> | 客户管理（Customer Management）中组织、团队、成员覆盖（member overrides）和模板的[预算对象](./customer_management/api_reference.md#预算对象) |
 
 组织、项目、团队成员、标签、模型访问组以及通过 `/customer/new` 创建的客户只有一个 `budget_duration`、没有窗口；含窗口的 `/budget/new` 记录只能服务于客户管理。
 

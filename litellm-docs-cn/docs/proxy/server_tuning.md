@@ -8,7 +8,7 @@ import TabItem from '@theme/TabItem';
 
 # 服务器调优
 
-只有在默认配置不够用时才需要翻到这一页。大多数部署应当每个 pod 运行一个 Uvicorn worker 并横向扩容，如[生产环境检查清单](./prod.md#%E5%AE%B9%E9%87%8F%E8%A7%84%E5%88%92%E4%B8%8E-worker)所述。下文这些选项适用于：把多个 worker 塞进一个容器、在代理层终结 TLS、提供 HTTP/2，或者无法在宿主机上挂载配置文件的场景。所有标志见 [CLI 参考](./cli.md)。
+只有在默认配置不够用时才需要翻到这一页。大多数部署应当每个 pod 运行一个 Uvicorn worker 并横向扩容，如[生产环境检查清单](./prod.md#容量规划与-worker)所述。下文这些选项适用于：把多个 worker 塞进一个容器、在代理层终结 TLS、提供 HTTP/2，或者无法在宿主机上挂载配置文件的场景。所有标志见 [CLI 参考](./cli.md)。
 
 ## Uvicorn 与 Gunicorn
 
@@ -22,7 +22,7 @@ LiteLLM 代理服务器默认运行在 [Uvicorn](https://uvicorn.dev/) 上。改
 
 :::tip[推荐做法]
 
-在 Kubernetes 上，请运行**每个 pod 一个 Uvicorn worker**，并通过**横向扩容**（更多 pod）而非纵向扩容（每个 pod 更多 worker）来提升容量。每个 pod 一个进程可以让负载下的延迟保持可预测，让 Horizontal Pod Autoscaler 更准确地使用[生产环境检查清单中的阈值](./prod.md#%E8%87%AA%E5%8A%A8%E6%89%A9%E7%BC%A9%E5%AE%B9)，也让滚动重启无感进行，因为 Kubernetes 会逐个排空 pod。只有当你必须把多个 worker 塞进一个容器时才使用 Gunicorn。
+在 Kubernetes 上，请运行**每个 pod 一个 Uvicorn worker**，并通过**横向扩容**（更多 pod）而非纵向扩容（每个 pod 更多 worker）来提升容量。每个 pod 一个进程可以让负载下的延迟保持可预测，让 Horizontal Pod Autoscaler 更准确地使用[生产环境检查清单中的阈值](./prod.md#自动扩缩容)，也让滚动重启无感进行，因为 Kubernetes 会逐个排空 pod。只有当你必须把多个 worker 塞进一个容器时才使用 Gunicorn。
 
 :::
 
@@ -71,7 +71,7 @@ CMD ["--port", "4000", "--config", "./proxy_server_config.yaml", "--num_workers"
 
 - 使用 [`RollingUpdate`](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/#rolling-update-deployment) 策略（Deployment 的默认值），让新 pod 在旧 pod 被终止前先变为 Ready。
 - 在 `/health/readiness` 上保留[就绪探针](https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/)，这样 Kubernetes 只会把流量发给能服务的 pod，并在终止开始时立即停止向其路由。
-- 将 [`terminationGracePeriodSeconds`](https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/#pod-termination) 设置得明显高于你最长的预期请求（LiteLLM 的请求超时默认为 600 秒；见[推荐配置](./prod.md#%E8%AE%BE%E7%BD%AE%E8%AF%B7%E6%B1%82%E8%B6%85%E6%97%B6)）。终止时 Kubernetes 发送 `SIGTERM`，Uvicorn 和 Gunicorn 都会[优雅地](https://uvicorn.dev/deployment/)先排空进行中的请求再退出。从 v1.108.0 起，该排空最多等待 `GRACEFUL_SHUTDOWN_TIMEOUT`（默认 30 秒），然后取消仍在运行的部分，因此请把它调高到覆盖你最长的请求，并让 `terminationGracePeriodSeconds` 保持在其之上。
+- 将 [`terminationGracePeriodSeconds`](https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/#pod-termination) 设置得明显高于你最长的预期请求（LiteLLM 的请求超时默认为 600 秒；见[推荐配置](./prod.md#设置请求超时)）。终止时 Kubernetes 发送 `SIGTERM`，Uvicorn 和 Gunicorn 都会[优雅地](https://uvicorn.dev/deployment/)先排空进行中的请求再退出。从 v1.108.0 起，该排空最多等待 `GRACEFUL_SHUTDOWN_TIMEOUT`（默认 30 秒），然后取消仍在运行的部分，因此请把它调高到覆盖你最长的请求，并让 `terminationGracePeriodSeconds` 保持在其之上。
 - 也可以加一个小的 [`preStop` 钩子](https://kubernetes.io/docs/concepts/containers/container-lifecycle-hooks/#container-hooks)（例如 `sleep 5`），给负载均衡器留出在服务器开始关闭之前把 pod 注销的时间，消除流量仍可能到达正在终止的 pod 的短暂窗口。
 
 ```yaml title="Kubernetes Deployment snippet for hitless rolling restarts"
@@ -198,7 +198,7 @@ docker run docker.litellm.ai/berriai/litellm:latest \
     --num_workers 4
 ```
 
-使用 Granian 启用 TLS 时，`--ssl_certfile_path` 与 `--ssl_keyfile_path` 都是必需的。Granian 不支持：`--max_requests_before_restart` 和 `--ciphers`（仅 Hypercorn 支持）。见 [CLI 服务器后端选项](/docs/proxy/cli#%E6%9C%8D%E5%8A%A1%E5%99%A8%E5%90%8E%E7%AB%AF%E9%80%89%E9%A1%B9)。
+使用 Granian 启用 TLS 时，`--ssl_certfile_path` 与 `--ssl_keyfile_path` 都是必需的。Granian 不支持：`--max_requests_before_restart` 和 `--ciphers`（仅 Hypercorn 支持）。见 [CLI 服务器后端选项](/docs/proxy/cli#服务器后端选项)。
 
 ## 单 worker 准入控制
 
@@ -220,7 +220,7 @@ retry-after: 1
 {"error":{"message":"Worker at capacity: 64 in-flight, 64 queued requests. Retry later.","type":"overloaded_error","code":"503"}}
 ```
 
-在 `/v1/messages` 以及 [Anthropic Messages 路由上的报错](/docs/proxy/error_reference#anthropic-messages-%E8%B7%AF%E7%94%B1%E4%B8%8A%E7%9A%84%E9%94%99%E8%AF%AF)中列出的其他路由上，同样的拒绝会保持相同的状态码与 `retry-after` 头，并改用 Anthropic 的错误体。 <SinceVersion v="1.110.0" />
+在 `/v1/messages` 以及 [Anthropic Messages 路由上的报错](/docs/proxy/error_reference#anthropic-messages-路由上的错误)中列出的其他路由上，同样的拒绝会保持相同的状态码与 `retry-after` 头，并改用 Anthropic 的错误体。 <SinceVersion v="1.110.0" />
 
 ```
 HTTP/1.1 503 Service Unavailable
@@ -233,7 +233,7 @@ retry-after: 1
 
 上限按 worker 进程计，在 uvicorn 与 Granian 上行为一致。以 `--num_workers 4` 启动并设置 `max_in_flight_requests_per_worker: 64` 的 pod 最多接纳 256 个并发请求，N 个副本的部署则接纳 N 倍，因此请按你实测的单 worker 吞吐量来定值，而不是按部署总量。它与 HPA 配合得很好：已饱和的副本用 `503` 甩掉负载，而不是在新增副本启动期间不断累积延迟。它还与 `global_max_parallel_requests` 互补——后者是通过 Redis 协调的部署级限制：用全局限制约束提供商上的总负载，用单 worker 限制保证任何一个事件循环都不会被淹没，同时不必依赖 Redis。
 
-可以用 `/health/backlog`（字段 `in_flight_requests`、`admitted_requests`、`queued_requests`、`rejected_requests`）或 Prometheus 指标 `litellm_admission_admitted_requests`、`litellm_admission_queued_requests`、`litellm_admission_rejected_requests_total{reason="queue_full"|"queue_timeout"}` 来监控；见 [Pod 健康指标](/docs/proxy/prometheus#pod-%E5%81%A5%E5%BA%B7%E6%8C%87%E6%A0%87)。持续的 `queue_timeout` 拒绝说明 worker 已达容量，需要更多副本；`queue_full` 拒绝说明负载尖峰到来得比队列消化的速度更快，请调大队列或增加容量。
+可以用 `/health/backlog`（字段 `in_flight_requests`、`admitted_requests`、`queued_requests`、`rejected_requests`）或 Prometheus 指标 `litellm_admission_admitted_requests`、`litellm_admission_queued_requests`、`litellm_admission_rejected_requests_total{reason="queue_full"|"queue_timeout"}` 来监控；见 [Pod 健康指标](/docs/proxy/prometheus#pod-健康指标)。持续的 `queue_timeout` 拒绝说明 worker 已达容量，需要更多副本；`queue_full` 拒绝说明负载尖峰到来得比队列消化的速度更快，请调大队列或增加容量。
 
 ## 请求头缓冲区大小
 
@@ -260,7 +260,7 @@ docker run docker.litellm.ai/berriai/litellm:latest \
 
 或设置环境变量 `KEEPALIVE_TIMEOUT=95`。
 
-`--keepalive_timeout` 与 `KEEPALIVE_TIMEOUT` 作用于从客户端和负载均衡器到 LiteLLM 的入站连接。对于从 LiteLLM 到上游 LLM 提供商的出站空闲连接，请全局设置 `AIOHTTP_KEEPALIVE_TIMEOUT`，或在 `litellm_params` 下按部署设置 `keepalive_timeout`；见 [上游连接 Keep-Alive 超时](./timeout#%E4%B8%8A%E6%B8%B8%E8%BF%9E%E6%8E%A5-keep-alive-%E8%B6%85%E6%97%B6)。
+`--keepalive_timeout` 与 `KEEPALIVE_TIMEOUT` 作用于从客户端和负载均衡器到 LiteLLM 的入站连接。对于从 LiteLLM 到上游 LLM 提供商的出站空闲连接，请全局设置 `AIOHTTP_KEEPALIVE_TIMEOUT`，或在 `litellm_params` 下按部署设置 `keepalive_timeout`；见 [上游连接 Keep-Alive 超时](./timeout#上游连接-keep-alive-超时)。
 
 ## 管道化请求
 

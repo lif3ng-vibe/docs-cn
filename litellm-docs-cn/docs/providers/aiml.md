@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 上的 AI/ML API：对话、嵌入与图像"
+sidebar_label: "AI/ML API"
+description: "通过 LiteLLM Python SDK 调用 Llama、Qwen 等 AI/ML API 模型，支持同步与异步对话、流式、嵌入以及 dall-e-3 图像生成。"
+---
+
 # AI/ML API
 https://aimlapi.com/
 

@@ -39,4 +39,4 @@ model_list:
 
 ## 限制
 
-预算检查只运行一次，在路由器选择回退之前。当一个免费模型通过路由器的 `fallbacks` 回退到付费模型时，`general_settings.enforce_fallback_budget` <SinceVersion v="1.103.0" />（默认开启）会在付费模型运行之前，重新检查密钥的 `max_budget`、覆盖该密钥的所有者 [`max_budget`](./internal_user_budgets.md)，以及团队成员 <SinceVersion v="1.107.0" />和组织、项目与标签 <SinceVersion v="1.114.0-rc.1" />上的按模型上限。其他预算不会重新检查。参见[在回退上强制执行预算](./reliability.md#%E5%9B%9E%E9%80%80%E6%97%B6%E5%BC%BA%E5%88%B6%E6%89%A7%E8%A1%8C%E9%A2%84%E7%AE%97)。一个 Token 价格为零但按其他单位计费的部署（例如 `input_cost_per_second`）同样算作免费，因此请不要为它设置 Token 价格。
+预算检查只运行一次，在路由器选择回退之前。当一个免费模型通过路由器的 `fallbacks` 回退到付费模型时，`general_settings.enforce_fallback_budget` <SinceVersion v="1.103.0" />（默认开启）会在付费模型运行之前，重新检查密钥的 `max_budget`、覆盖该密钥的所有者 [`max_budget`](./internal_user_budgets.md)，以及团队成员 <SinceVersion v="1.107.0" />和组织、项目与标签 <SinceVersion v="1.114.0-rc.1" />上的按模型上限。其他预算不会重新检查。参见[在回退上强制执行预算](./reliability.md#回退时强制执行预算)。一个 Token 价格为零但按其他单位计费的部署（例如 `input_cost_per_second`）同样算作免费，因此请不要为它设置 Token 价格。

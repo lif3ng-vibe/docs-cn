@@ -72,14 +72,14 @@ export PROXY_ADMIN_ID="116544810872468347480"
 
 1. 在 [Azure 门户](https://portal.azure.com/)中打开你的应用注册（App Registration）。
 2. 进入 **App roles**（应用角色）> **Create app role**（创建应用角色）
-3. 参考 LiteLLM [支持的角色](../access_control.md#%E5%85%A8%E5%B1%80%E4%BB%A3%E7%90%86%E8%A7%92%E8%89%B2)来配置应用角色：
+3. 参考 LiteLLM [支持的角色](../access_control.md#全局代理角色)来配置应用角色：
    - **Display name**（显示名称）：Admin Viewer（或你偏好的显示名称）
    - **Value**（值）：`proxy_admin_viewer`（必须与某个 LiteLLM 角色值完全一致）
 4. 点击 **Apply**（应用）保存角色
 5. 对你想使用的每个 LiteLLM 角色重复上述操作
 
 
-支持的取值为 `proxy_admin`、`proxy_admin_viewer`、`internal_user` 和 `internal_user_viewer`。分配角色前请先阅读[角色权限](../access_control.md#%E5%85%A8%E5%B1%80%E4%BB%A3%E7%90%86%E8%A7%92%E8%89%B2)。
+支持的取值为 `proxy_admin`、`proxy_admin_viewer`、`internal_user` 和 `internal_user_viewer`。分配角色前请先阅读[角色权限](../access_control.md#全局代理角色)。
 
 <Image img={require('../../../img/app_roles.png')} style={{ width: '900px', height: 'auto' }} />
 
@@ -116,7 +116,7 @@ export PROXY_ADMIN_ID="116544810872468347480"
 GENERIC_USER_ROLE_ATTRIBUTE="claims.role"
 ```
 
-支持的取值为 `proxy_admin`、`proxy_admin_viewer`、`internal_user` 和 `internal_user_viewer`。分配角色前请先阅读[角色权限](../access_control.md#%E5%85%A8%E5%B1%80%E4%BB%A3%E7%90%86%E8%A7%92%E8%89%B2)。
+支持的取值为 `proxy_admin`、`proxy_admin_viewer`、`internal_user` 和 `internal_user_viewer`。分配角色前请先阅读[角色权限](../access_control.md#全局代理角色)。
 
 ## 通过 SAML 分配角色与团队
 
@@ -164,7 +164,7 @@ general_settings:
 }
 ```
 
-如果不确定提供商发送了什么，可以用 [SSO 调试流程](../admin_ui_sso.md#%E8%B0%83%E8%AF%95-sso-jwt-%E5%AD%97%E6%AE%B5)查看收到的声明。
+如果不确定提供商发送了什么，可以用 [SSO 调试流程](../admin_ui_sso.md#调试-sso-jwt-字段)查看收到的声明。
 
 ### 步骤 2：在 LiteLLM 上创建团队
 
@@ -207,4 +207,4 @@ litellm_settings:
       allowed_user_roles: ["proxy_admin"]
 ```
 
-全部可选项请参见[限制密钥生成](../virtual_keys.md#%E7%8E%AF%E5%A2%83%E5%8F%98%E9%87%8F)。
+全部可选项请参见[限制密钥生成](../virtual_keys.md#环境变量)。

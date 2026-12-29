@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 上的 Eden AI API：Python SDK 与网关"
+sidebar_label: "Eden AI"
+description: "通过 Python SDK 或 AI 网关经 Eden AI 访问 1000 多个模型，覆盖对话、嵌入、音频、图像与视频，支持回退与 Eden 上报的成本。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
@@ -124,7 +130,7 @@ from litellm import completion
 os.environ["EDENAI_API_KEY"] = ""  # your Eden AI API key
 
 response = completion(
-    model="edenai/gpt-5-mini",
+    model="edenai/{{openai_small}}",
     messages=[{"content": "Hello, how are you?", "role": "user"}],
     extra_body={
         "fallbacks": ["anthropic/claude-sonnet-latest"],
@@ -215,7 +221,7 @@ import litellm
 os.environ["EDENAI_API_KEY"] = ""  # your Eden AI API key
 
 speech = litellm.speech(
-    model="edenai/openai/tts-1",
+    model="edenai/openai/tts-1-1106",
     input="Hello, how are you?",
     voice="alloy",
     response_format="mp3",
@@ -224,7 +230,7 @@ speech.stream_to_file("hello.mp3")
 
 with open("hello.mp3", "rb") as audio:
     transcript = litellm.transcription(
-        model="edenai/openai/whisper-1",
+        model="edenai/groq/whisper-large-v3-turbo",
         file=audio,
         language="en",
     )
@@ -244,7 +250,7 @@ import litellm
 os.environ["EDENAI_API_KEY"] = ""  # your Eden AI API key
 
 response = litellm.image_generation(
-    model="edenai/openai/gpt-image-1-mini",
+    model="edenai/openai/gpt-image-2.6-flare",
     prompt="A watercolor lighthouse at dawn",
     size="1024x1024",
     quality="low",
@@ -306,17 +312,17 @@ model_list:
     litellm_params:
       model: edenai/openai/text-embedding-3-small
       api_key: os.environ/EDENAI_API_KEY
-  - model_name: whisper-1
+  - model_name: whisper-large-v3-turbo
     litellm_params:
-      model: edenai/openai/whisper-1
+      model: edenai/groq/whisper-large-v3-turbo
       api_key: os.environ/EDENAI_API_KEY
-  - model_name: tts-1
+  - model_name: tts-1-1106
     litellm_params:
-      model: edenai/openai/tts-1
+      model: edenai/openai/tts-1-1106
       api_key: os.environ/EDENAI_API_KEY
-  - model_name: gpt-image-1-mini
+  - model_name: gpt-image-2.6-flare
     litellm_params:
-      model: edenai/openai/gpt-image-1-mini
+      model: edenai/openai/gpt-image-2.6-flare
       api_key: os.environ/EDENAI_API_KEY
   - model_name: p-video
     litellm_params:
@@ -420,18 +426,18 @@ curl http://localhost:4000/v1/embeddings \
 curl http://localhost:4000/v1/audio/speech \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer your-proxy-api-key" \
-  -d '{"model": "tts-1", "input": "Hello, how are you?", "voice": "alloy"}' \
+  -d '{"model": "tts-1-1106", "input": "Hello, how are you?", "voice": "alloy"}' \
   --output hello.mp3
 
 curl http://localhost:4000/v1/audio/transcriptions \
   -H "Authorization: Bearer your-proxy-api-key" \
-  -F model=whisper-1 \
+  -F model=whisper-large-v3-turbo \
   -F file=@hello.mp3
 
 curl http://localhost:4000/v1/images/generations \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer your-proxy-api-key" \
-  -d '{"model": "gpt-image-1-mini", "prompt": "A watercolor lighthouse at dawn", "size": "1024x1024", "quality": "low"}'
+  -d '{"model": "gpt-image-2.6-flare", "prompt": "A watercolor lighthouse at dawn", "size": "1024x1024", "quality": "low"}'
 ```
 
 视频任务走 OpenAI 视频路由：在 `/v1/videos` 创建，轮询 `/v1/videos/{id}` 直到 `status` 变为 `completed`，再从 `/v1/videos/{id}/content` 下载：

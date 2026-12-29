@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 上的 Inception Mercury API：配置"
+sidebar_label: "Inception"
+description: "通过 Python SDK 或 AI 网关调用 Inception 的 Mercury 2 扩散 LLM 与 Mercury Edit 2 FIM 自动补全，支持流式、工具与 reasoning_effort。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

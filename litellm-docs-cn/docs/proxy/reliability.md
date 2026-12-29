@@ -659,13 +659,13 @@ router_settings:
 
 <SinceVersion v="1.113.0" />
 
-把一次对话补全发送两次，代价只是多得到一个回答。但把一个创建请求发送两次，可能在提供商那里产生两条计费记录。因此当创建请求以「提供商可能已经创建」的方式失败时，LiteLLM 只会发送一次。这覆盖 `POST /v1/files` 和 `POST /v1/batches`，以及 `POST /v1/videos` 及其 remix、edit、extension 和 character 路径上的视频创建，还有 `POST /v1/containers` <SinceVersion v="1.116.0" />（最早出现在 `v1.116.0-rc.1`）。其余所有创建请求（包括图像生成）在超时后仍会重试。对上述创建请求，LiteLLM 会跳过 `num_retries`、`retry_policy`、到下一个 `order` 的[基于顺序的回退](./load_balancing.md#how-order-based-fallback-works)，以及[加权故障转移](../routing.md#weighted-failover)。视频与容器创建还会跳过 `fallbacks`。文件与批处理创建则完全不回退到其他模型组。
+把一次对话补全发送两次，代价只是多得到一个回答。但把一个创建请求发送两次，可能在提供商那里产生两条计费记录。因此当创建请求以「提供商可能已经创建」的方式失败时，LiteLLM 只会发送一次。这覆盖 `POST /v1/files` 和 `POST /v1/batches`，以及 `POST /v1/videos` 及其 remix、edit、extension 和 character 路径上的视频创建，还有 `POST /v1/containers` <SinceVersion v="1.116.0" />（最早出现在 `v1.116.0-rc.1`）。其余所有创建请求（包括图像生成）在超时后仍会重试。对上述创建请求，LiteLLM 会跳过 `num_retries`、`retry_policy`、到下一个 `order` 的[基于顺序的回退](./load_balancing.md#基于-order-的回退如何工作)，以及[加权故障转移](../routing.md#加权故障转移)。视频与容器创建还会跳过 `fallbacks`。文件与批处理创建则完全不回退到其他模型组。
 
 在 LiteLLM 等待响应超时、请求发出后连接中断，或提供商返回不带 `x-should-retry: true` 的 504、或带 `x-should-retry: false` 的 408 或 5xx 时，提供商可能已经创建了该项。如果提供商对文件或批处理创建返回 200 但 LiteLLM 无法解析响应，它仍会不带该头、不带说明地再次发送。当失败并不暗示提供商已创建该项时（例如连接被拒、连接超时、429、500、502 或 503），LiteLLM 仍会照常重试与回退。在 OpenAI 和 Azure 上，只有当失败属于从未到达提供商的那类（例如连接被拒、连接超时），或响应包含 `x-should-retry: true`，或在没有该头时状态码为 408、409、429 或除 504 之外的 5xx，部署才会带 `max_retries` 重新发送文件或批处理创建。
 
 开启 `enable_loadbalancing_on_batch_endpoints` 后，各行指明某个模型组的批处理文件会上传到该组最低 `order` 的每个健康部署。只要其中任何一个创建了文件，路由器就不会再向该组发送这次上传，即使另一个部署返回 429。
 
-代理会返回错误并附带 `x-should-retry: false` 头（OpenAI SDK 将其理解为「不要重试」），然后在 `error.message` 里附加一条说明，提示提供商可能已经创建了该项。LiteLLM 没有拿到新对象的 id，因此在重新发送之前，需要先确认第一次创建是否真的成功了。[可能已存在的创建请求](./error_reference.md#creates-that-may-already-exist)列出了每条说明以及该去哪里查找。
+代理会返回错误并附带 `x-should-retry: false` 头（OpenAI SDK 将其理解为「不要重试」），然后在 `error.message` 里附加一条说明，提示提供商可能已经创建了该项。LiteLLM 没有拿到新对象的 id，因此在重新发送之前，需要先确认第一次创建是否真的成功了。[可能已存在的创建请求](https://docs.litellm.ai/docs/proxy/error_reference#creates-that-may-already-exist)列出了每条说明以及该去哪里查找。
 
 LiteLLM 无法阻止你自己的客户端再次发送创建请求。在代理来得及响应之前，OpenAI SDK 会因自身超时到期而重发请求，也会重发那些从代理前置负载均衡器拿到不带该头的 504 的请求。所以要么给客户端设置比代理更长的超时，要么在客户端上为创建请求设置 `max_retries=0`。
 
@@ -1261,7 +1261,7 @@ general_settings:
 
 代理会在尝试每个回退目标之前，重新核对调用密钥和用户的预算，因此这一行为无需任何配置。超出预算的目标会被跳过；如果不再有预算允许的目标，调用方会拿到主模型自身的错误。主模型尝试本身永远不会被拦截，所以零成本模型在达到上限时仍能继续使用，零成本的回退目标也总是被允许。该检查覆盖 `fallbacks`、`context_window_fallbacks`、`content_policy_fallbacks` 和 `default_fallbacks`。
 
-这项回退检查覆盖密钥的整体 `max_budget`、覆盖该密钥的用户整体 `max_budget`，以及团队成员的按模型上限，还包括组织、项目和标签的按模型上限 <SinceVersion v="1.114.0-rc.1" />。它不会重新检查团队或团队成员的整体预算、终端用户/组织/全局预算、普通的密钥/用户/团队 `model_max_budget`，也不会检查密钥的滚动 `budget_limits`。它读取花费时并不预留额度，因此并发回退可能突破上限。不要把原始模型别名的预算当作跨所有回退组统一执行的上限；参见[别名报告与预算](./cost_tracking.md#%E8%BF%BD%E8%B8%AA%E5%85%AC%E5%BC%80%E6%A8%A1%E5%9E%8B%E5%88%AB%E5%90%8D)。
+这项回退检查覆盖密钥的整体 `max_budget`、覆盖该密钥的用户整体 `max_budget`，以及团队成员的按模型上限，还包括组织、项目和标签的按模型上限 <SinceVersion v="1.114.0-rc.1" />。它不会重新检查团队或团队成员的整体预算、终端用户/组织/全局预算、普通的密钥/用户/团队 `model_max_budget`，也不会检查密钥的滚动 `budget_limits`。它读取花费时并不预留额度，因此并发回退可能突破上限。不要把原始模型别名的预算当作跨所有回退组统一执行的上限；参见[别名报告与预算](./cost_tracking.md#追踪公开模型别名)。
 
 ```yaml keep-model-ids
 model_list:

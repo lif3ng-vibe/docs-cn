@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 上的 PublicAI API：Python SDK 与网关"
+sidebar_label: "PublicAI"
+description: "通过 LiteLLM Python SDK 或 AI 网关 config.yaml，以流式与自定义 base URL 在 PublicAI 上调用瑞士 Apertus 8B 与 70B instruct 模型。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

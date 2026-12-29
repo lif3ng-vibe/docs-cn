@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 上的 Perplexity 嵌入"
+sidebar_label: "Perplexity Embeddings"
+description: "通过 SDK 或 AI 网关，用 Perplexity 的 0.6b 与 4b 模型创建 pplx-embed v1 嵌入，然后降低输出维度或切换为二进制编码。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

@@ -24,3 +24,4 @@ MilvusRESTClient | MilvusRESTClient | milvusrestclient
 3. Search the collection | 3. 搜索集合 | 3-搜索集合
 Complete Example | 完整示例 | 完整示例
 How It Works | 工作原理 | 工作原理
+Search fallbacks | 搜索回退 | 搜索回退

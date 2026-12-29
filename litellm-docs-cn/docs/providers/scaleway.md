@@ -1,3 +1,8 @@
+---
+title: "LiteLLM 搭配 Scaleway Generative APIs"
+sidebar_label: "Scaleway"
+description: "在 LiteLLM Python SDK 或 AI 网关中运行 Scaleway Generative APIs 的 Qwen3 235B 等对话模型，并用 Whisper large v3 转写音频。"
+---
 
 # Scaleway
 LiteLLM 支持 [Scaleway Generative APIs 上提供的所有模型 ↗](https://www.scaleway.com/en/docs/generative-apis/reference-content/supported-models/)。

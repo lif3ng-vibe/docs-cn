@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 上的 GMI Cloud API：Python SDK 与网关"
+sidebar_label: "GMI Cloud"
+description: "通过 LiteLLM Python SDK 或 AI 网关使用 GMI Cloud 上的 Claude、GPT-5 与 DeepSeek-V3.2 模型，支持流式与标准 OpenAI 对话参数。"
+---
+
 # GMI Cloud
 
 ## 概览

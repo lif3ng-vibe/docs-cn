@@ -37,7 +37,7 @@ general_settings:
 
 <Image img={require('../../img/ui_request_logs_content.png')}/>
 
-如果不想把这些内容存入数据库，Logs 页面也可以改为从 [Azure Blob Storage](./logging#%E5%9C%A8-logs-%E9%A1%B5%E9%9D%A2%E6%9F%A5%E7%9C%8B%E8%AF%B7%E6%B1%82%E4%B8%8E%E5%93%8D%E5%BA%94%E5%86%85%E5%AE%B9) 加载 <SinceVersion v="1.115.0" />
+如果不想把这些内容存入数据库，Logs 页面也可以改为从 [Azure Blob Storage](./logging#在-logs-页面查看请求与响应内容) 加载 <SinceVersion v="1.115.0" />
 
 存储的内容默认会对已知的 token 形态机密做脱敏。具体覆盖哪些模式以及如何退出，参见[花费日志中的 Token 脱敏](https://docs.litellm.ai/docs/proxy/token_redaction_spend_logs)。发给提供商的请求与返回给客户端的响应不受影响。
 
@@ -63,7 +63,7 @@ curl -X POST 'http://0.0.0.0:4000/team/update' \
 
 受限密钥发起的请求仍会写入一条包含成本、Token 数与身份信息的花费日志，只是其中的 `proxy_server_request` 与 `response` 为空。覆盖范围包括对话、透传、排队与失败的请求，以及由 LiteLLM 执行的批处理行。
 
-只要密钥或其所属团队中任意一方设置为 `false`，提示词就不会被存储。密钥设置为 `true` 无法覆盖团队设置的 `false`，客户端也无法通过请求 `metadata` 或 `litellm-disable-message-redaction` 请求头重新开启存储。当代理整体关闭存储时，在密钥或团队上设置 `true` 也不会启用存储。与[消息脱敏](./logging.md#%E8%84%B1%E6%95%8F%E6%B6%88%E6%81%AF%E4%B8%8E%E5%93%8D%E5%BA%94%E5%86%85%E5%AE%B9)不同，该设置只影响花费日志；其他日志回调仍会收到这些内容。
+只要密钥或其所属团队中任意一方设置为 `false`，提示词就不会被存储。密钥设置为 `true` 无法覆盖团队设置的 `false`，客户端也无法通过请求 `metadata` 或 `litellm-disable-message-redaction` 请求头重新开启存储。当代理整体关闭存储时，在密钥或团队上设置 `true` 也不会启用存储。与[消息脱敏](./logging.md#脱敏消息与响应内容)不同，该设置只影响花费日志；其他日志回调仍会收到这些内容。
 
 ## 追踪工具调用
 

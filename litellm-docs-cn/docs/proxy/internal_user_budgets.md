@@ -34,4 +34,4 @@ curl -X POST "$LITELLM_BASE_URL/user/new" \
 | `budget_duration` | `/user/new`、`/user/update` | 用户花费的重置周期，例如 `1mo`。不设置则预算永不重置。 |
 | `user_info.spend`、`user_info.budget_reset_at` | `GET /user/info?user_id=<user-id>` 响应 | 用户当前周期的花费（含团队范围的请求），以及下次重置时间。 |
 
-[预算功能](./budgets.md#%E9%A2%84%E7%AE%97%E5%8A%9F%E8%83%BD)列出了哪些范围支持预算窗口、结转、告警等功能。
+[预算功能](./budgets.md#预算功能)列出了哪些范围支持预算窗口、结转、告警等功能。

@@ -23,15 +23,15 @@ description: 通过 HTTP API 注册模型、创建团队和虚拟密钥、更新
 | 修改受支持的网关设置 | `POST /config/update` | YAML 之外的设置存入数据库。需要数据库配置存储。 | 网关会刷新其配置。请查看该设置的文档说明行为。 |
 | 修改归 YAML 管的模型或设置 | 编辑对应的 `config.yaml` 条目 | 文件 | 文件变更后重新加载或重启代理。归属规则见下文。 |
 
-上表只列出常见任务。API 支持情况因资源和设置而异。请查阅 [API 参考](https://docs.litellm.ai/api-reference/)和你运行中的网关的 API 文档，确认请求结构与所需权限。更多操作和设置见[模型管理](../model_management.md#%E8%87%AA%E5%8A%A8%E5%8C%96api)、[虚拟密钥](../virtual_keys.md)和[配置参考](../config_settings.md)。
+上表只列出常见任务。API 支持情况因资源和设置而异。请查阅 [API 参考](https://docs.litellm.ai/api-reference/)和你运行中的网关的 API 文档，确认请求结构与所需权限。更多操作和设置见[模型管理](../model_management.md#自动化api)、[虚拟密钥](../virtual_keys.md)和[配置参考](../config_settings.md)。
 
-自动生成的 OpenAPI 文档未包含管理界面所用的 `/config/update` 和 `/config/field/update` 端点。这两个端点的存储与归属规则见 [YAML 与数据库设置](../configs.md#configyaml-%E4%B8%8E%E6%95%B0%E6%8D%AE%E5%BA%93%E8%AE%BE%E7%BD%AE)。
+自动生成的 OpenAPI 文档未包含管理界面所用的 `/config/update` 和 `/config/field/update` 端点。这两个端点的存储与归属规则见 [YAML 与数据库设置](../configs.md#configyaml-与数据库设置)。
 
 ## 开始之前
 
-将网关连接到 PostgreSQL 并设置 `LITELLM_MASTER_KEY`。在网关的环境变量中设置 `STORE_MODEL_IN_DB=True`，或在 YAML 中设置 `general_settings.store_model_in_db: true`。保持凭据加密密钥不变。参见[数据库模型存储](../model_management.md#%E6%95%B0%E6%8D%AE%E5%BA%93%E6%A8%A1%E5%9E%8B%E4%B8%8E-configyaml-%E6%A8%A1%E5%9E%8B)。
+将网关连接到 PostgreSQL 并设置 `LITELLM_MASTER_KEY`。在网关的环境变量中设置 `STORE_MODEL_IN_DB=True`，或在 YAML 中设置 `general_settings.store_model_in_db: true`。保持凭据加密密钥不变。参见[数据库模型存储](../model_management.md#数据库模型与-configyaml-模型)。
 
-如果你运行多个 worker 或副本，请[配置共享 Redis](../redis_requirements.md#%E9%85%8D%E7%BD%AE-redis)，用于速率限制和缓存失效，包括跨 worker 的密钥吊销。
+如果你运行多个 worker 或副本，请[配置共享 Redis](../redis_requirements.md#配置-redis)，用于速率限制和缓存失效，包括跨 worker 的密钥吊销。
 
 示例使用一个有权访问管理端点的代理管理员凭据。请把该凭据保存在你的平台服务中，只给客户端应用发放下文创建的推理密钥。为自动化选择凭据时，参见[角色与权限](../access_control.md)。
 
@@ -178,7 +178,7 @@ curl --fail-with-body -sS -X POST "$LITELLM_API_BASE/key/delete" \
 
 模型适用另一条规则：与 YAML 模型同 `model_name` 的数据库模型，会作为一份部署与之并存，而不是替换文件中的条目。修改数据库模型用 `PATCH /model/{model_id}/update`；YAML 模型则在其文件中编辑。
 
-v1.103.0 之前，数据库设置优先于 YAML。存储要求、刷新行为和版本差异见 [YAML 与数据库设置](../configs.md#configyaml-%E4%B8%8E%E6%95%B0%E6%8D%AE%E5%BA%93%E8%AE%BE%E7%BD%AE)。
+v1.103.0 之前，数据库设置优先于 YAML。存储要求、刷新行为和版本差异见 [YAML 与数据库设置](../configs.md#configyaml-与数据库设置)。
 
 ## 管理请求故障排查
 

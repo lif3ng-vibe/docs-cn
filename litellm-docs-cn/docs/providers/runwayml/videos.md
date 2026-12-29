@@ -1,3 +1,9 @@
+---
+title: "通过 LiteLLM 生成 RunwayML 视频"
+sidebar_label: "RunwayML - 视频生成"
+description: "在 Python SDK 或 AI 网关上通过 LiteLLM 用 RunwayML Gen-4 从文本与图片生成视频，可查询任务状态、下载内容并追踪成本。"
+---
+
 # RunwayML - 视频生成
 
 LiteLLM 支持 RunwayML 的 Gen-4 视频生成 API，可以通过文本提示词和图片生成视频。

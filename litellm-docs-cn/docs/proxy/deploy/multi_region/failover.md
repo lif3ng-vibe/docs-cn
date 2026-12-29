@@ -29,7 +29,7 @@ flowchart LR
 | 显式降级服务 | 设置 `allow_requests_on_db_unavailable: true` 后，即使数据库不可用，readiness 也可保持 200。 | 只有在降级后的认证与配额执行策略可接受时才路由流量。数据库状态和失败操作需单独监控。 |
 | 仅进程存活探针 | 依赖不可用时 liveliness 仍可返回 200。 | 用它监控进程即可。它不能证明该区域能承接正常流量。 |
 
-在选择健康策略之前，先确定数据库中断期间允许哪些操作。不要只为了让流量继续而用 liveness 取代 readiness。`allow_requests_on_db_unavailable` 可能让请求绕过对虚拟密钥的正常数据库检查。请遵循[优雅应对数据库不可用](../../prod.md#%E4%BC%98%E9%9B%85%E5%BA%94%E5%AF%B9%E6%95%B0%E6%8D%AE%E5%BA%93%E4%B8%8D%E5%8F%AF%E7%94%A8)中的私有网络限制，并审查其错误行为。用你部署的版本测试未缓存密钥、缓存过期、预算和模型凭据。
+在选择健康策略之前，先确定数据库中断期间允许哪些操作。不要只为了让流量继续而用 liveness 取代 readiness。`allow_requests_on_db_unavailable` 可能让请求绕过对虚拟密钥的正常数据库检查。请遵循[优雅应对数据库不可用](../../prod.md#优雅应对数据库不可用)中的私有网络限制，并审查其错误行为。用你部署的版本测试未缓存密钥、缓存过期、预算和模型凭据。
 
 增加一个低流量的测试请求来验证带认证的模型访问。PostgreSQL 和 Redis 的健康状态需分别监控。如果某个共享的提供商模型故障，应让区域继续为其他可用模型服务。设置故障判定与恢复阈值，避免短暂事故期间流量快速来回切换。
 
@@ -53,7 +53,7 @@ backend litellm_regions
 
 当没有常规服务器可用时，backup 服务器会承接新流量。连续三次探针失败会摘除区域 A，连续三次成功后它重新具备接管资格。探针超时和连接失败都会影响检测时间。`retries 0` 禁用后端重试，由客户端决定是否重试失败的操作。frontend 的超时和流式处理要与 backend 匹配。参见 [HAProxy health checks](https://www.haproxy.com/documentation/haproxy-configuration-tutorials/reliability/health-checks/)与 [server options](https://docs.haproxy.org/3.2/configuration.html#5.2)。
 
-该配置会在区域 A 恢复后自动让它重新成为主用。如果要手动回切（failback），可在它通过你的检查之前不让它参与路由，再通过 ingress 管控流程恢复。为你的[托管路由服务](./routing.md#%E5%AE%9E%E7%8E%B0%E7%A4%BA%E4%BE%8B)配置同等的健康、优先级与恢复设置。
+该配置会在区域 A 恢复后自动让它重新成为主用。如果要手动回切（failback），可在它通过你的检查之前不让它参与路由，再通过 ingress 管控流程恢复。为你的[托管路由服务](./routing.md#实现示例)配置同等的健康、优先级与恢复设置。
 
 ## 区分区域故障与共享层故障
 

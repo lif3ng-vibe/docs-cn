@@ -1,3 +1,9 @@
+---
+title: "通过 LiteLLM 使用 Azure AI OCR（Mistral、Cohere Parse）"
+sidebar_label: "Azure AI OCR（Mistral、Cohere Parse）"
+description: "在 Azure AI 上用 Mistral Document AI 从 PDF 与图片中提取文本，或用 Cohere Parse 解析图片，通过 litellm.ocr() 或 AI 网关 /ocr 路由调用。"
+---
+
 # Azure AI OCR（Mistral、Cohere Parse）
 
 ## 概述

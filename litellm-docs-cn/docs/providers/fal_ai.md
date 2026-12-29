@@ -1,3 +1,9 @@
+---
+title: "通过 LiteLLM 进行 Fal AI 图像生成"
+sidebar_label: "Fal AI"
+description: "通过 Python SDK 或 AI 网关，在 Fal AI 上使用 FLUX Pro v1.1 Ultra、Imagen 4 preview、Recraft v3 与 Stable Diffusion 3.5 生成图像，支持同步与异步。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
@@ -13,6 +19,10 @@ Fal AI 让你快速、可扩展地使用 FLUX、Stable Diffusion、Imagen 等最
 | LiteLLM 上的提供商路由 | `fal_ai/` |
 | 提供商文档 | [Fal AI 官方文档 ↗](https://fal.ai/models) |
 | 支持的操作 | [`/images/generations`](#图像生成) |
+
+:::info 透传路由访问权限
+<SinceVersion v="1.114.0" /> 调用 `/fal_ai` 透传路由的非管理员虚拟密钥（virtual key），必须在密钥或其所属团队的 `allowed_passthrough_routes` 中列有 `/fal_ai`，否则代理会返回 `403`。参见[限制密钥与团队可访问的路由](../proxy/pass_through.md#限制密钥与团队可访问的路由)。
+:::
 
 ## 设置
 

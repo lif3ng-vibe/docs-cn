@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 上的 NVIDIA Riva 语音转文本"
+sidebar_label: "Nvidia Riva (Speech-to-Text)"
+description: "通过 LiteLLM 的 /audio/transcriptions 用 NVIDIA Riva 转写音频，支持 NVCF 托管或自托管 Riva，并为 AI 网关提供 config.yaml 配置。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

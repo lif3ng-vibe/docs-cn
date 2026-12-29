@@ -1,8 +1,16 @@
+---
+title: "LiteLLM AI 网关上的 Anthropic Claude API"
+sidebar_label: "Anthropic"
+description: "通过 Python SDK 或 AI 网关调用 Claude，支持提示词缓存、工具与 MCP 调用、思考模式、视觉、PDF 输入、beta 引用以及 Files API。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
 # Anthropic
 LiteLLM 支持所有 Anthropic 模型。
+
+常见的 Anthropic 故障排查与回退配置参见 [529 overloaded_error](https://docs.litellm.ai/docs/errors/anthropic/overloaded-error)、[429 rate_limit_error](https://docs.litellm.ai/docs/errors/anthropic/rate-limit-error)、[400 invalid_request_error](https://docs.litellm.ai/docs/errors/anthropic/invalid-request-error)、[401 和 403 认证错误](https://docs.litellm.ai/docs/errors/anthropic/authentication-error)以及[内容过滤策略](https://docs.litellm.ai/docs/errors/anthropic/content-filtering-policy)。
 
 - `claude-haiku-5-5`
 - `claude-sonnet-5`
@@ -24,7 +32,7 @@ LiteLLM 支持所有 Anthropic 模型。
 | 属性 | 说明 |
 |-------|-------|
 | 简介 | Claude 是 Anthropic 打造的高性能、可信赖且智能的 AI 平台，擅长语言、推理、分析、编程等各类任务。也可通过 Azure Foundry 使用。 |
-| LiteLLM 中的提供商路由 | `anthropic/`（在模型名前加上此前缀，即可将请求路由到 Anthropic，例如 `anthropic/claude-3-5-sonnet-20240620`）。对于 Azure Foundry 部署，请使用 `azure_ai/claude-*`（参见 [Azure Anthropic 文档](../providers/azure/azure_anthropic)） |
+| LiteLLM 中的提供商路由 | `anthropic/`（在模型名前加上此前缀，即可将请求路由到 Anthropic，例如 `anthropic/claude-3-5-sonnet-20240620`）。对于 Azure Foundry 部署，请使用 `azure_ai/claude-*`（参见 [Azure Anthropic 文档](../providers/azure/azure_anthropic)）。由 Anthropic 运行、通过 Google Cloud 计费的 Claude 请使用 `anthropic_google_cloud/`（参见 [Claude on Google Cloud](../providers/anthropic_google_cloud)） |
 | 提供商文档 | [Anthropic ↗](https://docs.anthropic.com/en/docs/build-with-claude/overview), [Azure Foundry Claude ↗](https://learn.microsoft.com/en-us/azure/ai-services/foundry-models/claude) |
 | 提供商 API 端点 | https://api.anthropic.com（或 Azure Foundry 端点：`https://<resource-name>.services.ai.azure.com/anthropic`） |
 | 支持的端点 | `/chat/completions`、`/v1/messages`（透传，passthrough） |
@@ -32,7 +40,7 @@ LiteLLM 支持所有 Anthropic 模型。
 
 ## 支持的 OpenAI 参数
 
-可在代码中查看，[见此处](../completion/input.md#已转换的-openai-参数)
+可在代码中查看，[见此处](https://docs.litellm.ai/docs/completion/input#已转换的-openai-参数)
 
 ```
 "stream",
@@ -602,6 +610,19 @@ print(response)
 | claude-2  | `completion('claude-2', messages)` | `os.environ['ANTHROPIC_API_KEY']`       |
 | claude-instant-1.2  | `completion('claude-instant-1.2', messages)` | `os.environ['ANTHROPIC_API_KEY']`       |
 | claude-instant-1  | `completion('claude-instant-1', messages)` | `os.environ['ANTHROPIC_API_KEY']`       |
+
+## 最新模型别名
+
+<SinceVersion v="1.109.0" />
+
+`anthropic/<家族名>-latest` 形式的名称会跟随模型家族演进——当 LiteLLM 把家族指向更新的模型时，你的应用始终使用同一个模型名。它们的用法与其他任何 Anthropic 模型名完全相同。LiteLLM 会把当前目标模型发给 Anthropic，并按该模型的价格计费。别名的工作原理与全部提供商的完整清单见 [Latest model aliases](https://docs.litellm.ai/docs/model_latest_aliases)。
+
+| 别名 | 模型家族 |
+| --- | --- |
+| `anthropic/claude-opus-latest` | Claude Opus |
+| `anthropic/claude-sonnet-latest` | Claude Sonnet |
+| `anthropic/claude-haiku-latest` | Claude Haiku |
+| `anthropic/claude-fable-latest` | Claude Fable |
 
 ## **提示词缓存**
 
@@ -1276,7 +1297,7 @@ except Exception as e:
 
 ### 上下文管理（Beta）
 
-Anthropic 的[上下文编辑（context editing）](https://docs.claude.com/en/docs/build-with-claude/context-editing) API 可以自动清理较早的工具结果或思考块（thinking blocks）。现在调用 Anthropic 模型时，LiteLLM 会透传原生的 `context_management` 负载，并自动附上所需的 `context-management-2025-06-27` beta 请求头。
+Anthropic 的[上下文编辑（context editing）](https://docs.claude.com/en/docs/build-with-claude/context-editing) API 可以自动清理较早的工具结果或思考块（thinking blocks）。现在调用 Anthropic 模型时，LiteLLM 会透传原生的 `context_management` 负载，并自动附上所需的 `context-management-2025-06-27` beta 请求头。在[某些情况](https://docs.litellm.ai/docs/claude_code_context_management#clear_thinking_20251015-without-thinking)下，如果请求发出时不带思考模式，LiteLLM 会把其中的 `clear_thinking_20251015` 编辑项移除，因为 Claude 对此会直接返回 400。
 
 ```python
 from litellm import completion
@@ -1394,9 +1415,7 @@ curl http://0.0.0.0:4000/v1/chat/completions \
 </TabItem>
 <TabItem value="web_search" label="Web Search">
 
-:::info
-自 v1.70.1+ 起支持
-:::
+<SinceVersion v="1.70.1" />
 
 LiteLLM 会把 OpenAI 的 `search_context_size` 参数映射为 Anthropic 的 `max_uses` 参数。
 

@@ -1,7 +1,16 @@
+---
+title: "LiteLLM AI 网关上的 Mistral AI API"
+sidebar_label: "Mistral AI"
+description: "调用 Mistral Large、Codestral 与 Magistral，支持工具调用与推理力度；用 Voxtral 转写音频、克隆音色合成语音，并生成文本嵌入。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
 # Mistral AI API
+
+Mistral AI 通过 Mistral API 提供其对话、推理、嵌入与音频模型；LiteLLM 通过 `mistral/` 前缀从 Python SDK 或 AI 网关调用它们。
+
 https://docs.mistral.ai/api/
 
 ## API 密钥
@@ -382,6 +391,29 @@ curl --location 'http://0.0.0.0:4000/v1/audio/transcriptions' \
 --header "Authorization: Bearer $LITELLM_API_KEY" \
 --form 'file=@"audio.wav"' \
 --form 'model="voxtral"'
+```
+
+## Token 计数
+
+<SinceVersion v="1.111.0" />
+
+LiteLLM 通过 Mistral 的 `/v1/responses/input_tokens` 端点，为 Mistral 模型提供上游原生的 token 计数。用法与细节见 [Token 计数](../count_tokens.md)。
+
+部署在 Azure 上的 Mistral（配置了 Azure 的 `api_base`、设置了 `MISTRAL_AZURE_API_BASE`，或仅设置了 `MISTRAL_AZURE_API_KEY`）则改用 LiteLLM 的本地分词器计数，提示词和 Azure 密钥都不会发往 `api.mistral.ai`。
+
+```python
+import asyncio
+import litellm
+
+async def main():
+    result = await litellm.acount_tokens(
+        model="mistral/mistral-large-4",
+        messages=[{"role": "user", "content": "Hello, how are you?"}],
+    )
+    print(f"Token count: {result.total_tokens}")
+    print(f"Tokenizer: {result.tokenizer_type}")  # "mistral_api"
+
+asyncio.run(main())
 ```
 
 ## 文件与批处理 API

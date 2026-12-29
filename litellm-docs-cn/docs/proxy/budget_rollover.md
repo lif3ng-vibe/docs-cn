@@ -36,7 +36,7 @@ curl -X POST "$LITELLM_BASE_URL/user/update" \
 
 ## 限制
 
-用户的额度会提高其[个人预算](./internal_user_budgets.md)的上限，因此只在个人预算生效的地方生效，且不会提高该用户的 `budget_limits` 窗口。只有当代理管理员把 `team_member_rollover_max_budget` 列入 `team_admin_editable_team_fields` 时，团队管理员才能修改它，详见[选择团队管理员可编辑的字段](./access_control.md#%E9%80%89%E6%8B%A9%E5%9B%A2%E9%98%9F%E7%AE%A1%E7%90%86%E5%91%98%E5%8F%AF%E7%BC%96%E8%BE%91%E7%9A%84%E5%AD%97%E6%AE%B5)。
+用户的额度会提高其[个人预算](./internal_user_budgets.md)的上限，因此只在个人预算生效的地方生效，且不会提高该用户的 `budget_limits` 窗口。只有当代理管理员把 `team_member_rollover_max_budget` 列入 `team_admin_editable_team_fields` 时，团队管理员才能修改它，详见[选择团队管理员可编辑的字段](./access_control.md#选择团队管理员可编辑的字段)。
 
 `budget_limits` 窗口的结转超支只保存在其花费计数器中，而该计数器位于 Redis 或各 worker 的内存里，因此周期内丢失该计数器就会丢失这部分结转超支。
 

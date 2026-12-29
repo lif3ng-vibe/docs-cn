@@ -52,7 +52,7 @@ import {ReportScreenshot as LensScreenshot} from '@site/src/components/LensRepor
 | Has the reimbursement for jamie@example.com been paid? | 在报销助手的模型收到请求之前 **Block**。 |
 | Has expense report EXP-1042 been paid? | **Pass**，让助手可以查询该报销单。 |
 
-当两者表现都符合预期时，使用你复制的名称[将该防护栏附加到报销助手的请求上](../guardrails/decision_model.md#3-%E5%8F%91%E9%80%81%E8%AF%B7%E6%B1%82)。
+当两者表现都符合预期时，使用你复制的名称[将该防护栏附加到报销助手的请求上](../guardrails/decision_model.md#3-发送请求)。
 
 ## 4. 找出接下来会出问题的五件事
 

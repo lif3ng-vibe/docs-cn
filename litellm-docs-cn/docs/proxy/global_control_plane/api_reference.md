@@ -11,7 +11,7 @@ description: 控制平面端点、身份验证、作用域、查询参数、响�
 
 ## 概述
 
-这些路径使用默认的 `/api/v1` 前缀。可通过设置 [`CONTROL_PLANE_API_PREFIX`](./configuration.md#%E6%9C%8D%E5%8A%A1%E5%99%A8) 来更改。身份验证与服务设置参见[配置](./configuration.md)。
+这些路径使用默认的 `/api/v1` 前缀。可通过设置 [`CONTROL_PLANE_API_PREFIX`](./configuration.md#服务器) 来更改。身份验证与服务设置参见[配置](./configuration.md)。
 
 ## 身份验证
 
@@ -63,7 +63,7 @@ JWT 凭证使用 [RFC 7519](https://www.rfc-editor.org/rfc/rfc7519.html) 定义�
 
 可选的 OIDC `scope` 声明会将角色授权收窄到其列出的作用域，不能增加权限。缺少或为 `null` 的声明会保留完整的角色授权；空声明，或仅包含 `openid profile` 之类取值的声明，则不会授予任何控制平面作用域。
 
-数据平面访问与作用域相互独立。调用者的 `litellm_dataplanes` 声明限定了这些作用域适用于哪些数据平面。缺少或为空的声明，或包含 `"*"` 的声明，授予整个机群的访问权限。每个数据平面仍会检查自己的权限。角色与声明设置参见[身份验证](./configuration.md#%E8%BA%AB%E4%BB%BD%E9%AA%8C%E8%AF%81)。
+数据平面访问与作用域相互独立。调用者的 `litellm_dataplanes` 声明限定了这些作用域适用于哪些数据平面。缺少或为空的声明，或包含 `"*"` 的声明，授予整个机群的访问权限。每个数据平面仍会检查自己的权限。角色与声明设置参见[身份验证](./configuration.md#身份验证)。
 
 #### 角色 {#roles}
 
@@ -140,9 +140,9 @@ Authorization: Bearer REPLACE_WITH_ADMIN_CREDENTIAL
 
 ### 运行时数据平面写入
 
-使用 PUT 或 DELETE 之前，需要启用[运行时配置存储](./configuration.md#%E8%BF%90%E8%A1%8C%E6%97%B6%E9%85%8D%E7%BD%AE)。调用者需要同时具备 `dataplanes:write` 和机群范围绑定。仅限指定数据平面的令牌会收到 `403`，即使它指定了正在修改的条目也一样。
+使用 PUT 或 DELETE 之前，需要启用[运行时配置存储](./configuration.md#运行时配置)。调用者需要同时具备 `dataplanes:write` 和机群范围绑定。仅限指定数据平面的令牌会收到 `403`，即使它指定了正在修改的条目也一样。
 
-PUT 接受完整的注册表规格，而不是补丁。其字段包括 `url`、可选的 `name`、`service_token`、`oidc_exchange` 和 `allow_insecure_http`，至少需要一种凭证方式。[注册表字段参考](./configuration.md#%E6%B3%A8%E5%86%8C%E8%A1%A8%E6%9D%A1%E7%9B%AE)列出了凭证字段及默认值。URL 不能包含 userinfo；明文 HTTP 需要 `allow_insecure_http: true`。请求体中不要发送 `id`、`source` 或 `credentials`。
+PUT 接受完整的注册表规格，而不是补丁。其字段包括 `url`、可选的 `name`、`service_token`、`oidc_exchange` 和 `allow_insecure_http`，至少需要一种凭证方式。[注册表字段参考](./configuration.md#注册表条目)列出了凭证字段及默认值。URL 不能包含 userinfo；明文 HTTP 需要 `allow_insecure_http: true`。请求体中不要发送 `id`、`source` 或 `credentials`。
 
 ```http
 PUT /api/v1/dataplanes/eu-runtime
@@ -181,7 +181,7 @@ Authorization: Bearer REPLACE_WITH_ADMIN_CREDENTIAL
 
 当存储未配置或未迁移、发布或持久化失败，或严格审计投递无法预留容量时，所有运行时 PUT 和 DELETE 路由都返回 `503`。经过身份验证的写入尝试都会被审计，包括作用域与绑定被拒绝的情况。未知的作用域或被继承角色会返回 `400`；请求模型校验失败会返回 `422`，例如缺少数据平面 URL，或角色规格中包含多余字段。
 
-PUT 或 DELETE 成功即确认持久化完成，但实时读取与权限检查遵循流式消费者，可能在任何副本（包括执行写入的那一台）上短暂滞后。在依赖新状态之前，请先轮询读取 API。部署与恢复参见[运行时配置](./configuration.md#%E8%BF%90%E8%A1%8C%E6%97%B6%E9%85%8D%E7%BD%AE)。
+PUT 或 DELETE 成功即确认持久化完成，但实时读取与权限检查遵循流式消费者，可能在任何副本（包括执行写入的那一台）上短暂滞后。在依赖新状态之前，请先轮询读取 API。部署与恢复参见[运行时配置](./configuration.md#运行时配置)。
 
 ## 机群
 
@@ -204,7 +204,7 @@ PUT 或 DELETE 成功即确认持久化完成，但实时读取与权限检查�
 
 ### 纳管团队的预算
 
-启用[运行时配置](./configuration.md#%E8%BF%90%E8%A1%8C%E6%97%B6%E9%85%8D%E7%BD%AE)，并在每个目标数据平面上配置服务令牌。每个请求都需要具备对所有目标数据平面的访问权限。纳管与协调操作使用所配置的服务令牌，不会冒充操作者身份。默认情况下，只有 `admin` 角色和控制平面主密钥可以纳管团队或更改期望预算。
+启用[运行时配置](./configuration.md#运行时配置)，并在每个目标数据平面上配置服务令牌。每个请求都需要具备对所有目标数据平面的访问权限。纳管与协调操作使用所配置的服务令牌，不会冒充操作者身份。默认情况下，只有 `admin` 角色和控制平面主密钥可以纳管团队或更改期望预算。
 
 | 方法 | 路径 | 所需作用域 | 行为 |
 | --- | --- | --- | --- |
@@ -254,7 +254,7 @@ PUT 或 DELETE 成功即确认持久化完成，但实时读取与权限检查�
 | `group_by` | `/daily`、`/top` | `/daily` 为 `dataplane`，`/top` 为 `model` | 可选 `dataplane`、`model`、`model_group`、`provider`、`endpoint`、`api_key` 或 `team`。 |
 | `limit` | `/top` | `10` | 返回的分组数量，范围 `1` 到 `100`。 |
 
-默认窗口覆盖 30 天（含结束日期）。最大窗口默认为 366 天。[`CONTROL_PLANE_USAGE_MAX_WINDOW_DAYS`](./configuration.md#%E6%9C%BA%E7%BE%A4) 可更改此上限；设置为小于 30 的值时也会限制默认窗口。如果起始日期晚于结束日期，或窗口超出上限，API 返回 `400`。
+默认窗口覆盖 30 天（含结束日期）。最大窗口默认为 366 天。[`CONTROL_PLANE_USAGE_MAX_WINDOW_DAYS`](./configuration.md#机群) 可更改此上限；设置为小于 30 的值时也会限制默认窗口。如果起始日期晚于结束日期，或窗口超出上限，API 返回 `400`。
 
 请求示例：
 
@@ -300,9 +300,9 @@ Authorization: Bearer <token>
 
 响应使用数据平面的状态码和响应体，并附加 `X-LiteLLM-Dataplane: <id>`。数据平面的错误保留其上游响应格式。重定向返回 `502`。
 
-在连接失败，或上游返回 `502`、`503`、`504` 之后，读取请求可以重试，默认[重试三次](./configuration.md#%E7%AE%A1%E7%90%86%E8%AF%B7%E6%B1%82)。控制平面只发送一次写入。请求体上限为 1 MB，数据平面响应上限为 64 MiB。
+在连接失败，或上游返回 `502`、`503`、`504` 之后，读取请求可以重试，默认[重试三次](./configuration.md#管理请求)。控制平面只发送一次写入。请求体上限为 1 MB，数据平面响应上限为 64 MiB。
 
-启用[严格审计投递](./configuration.md#%E5%AE%A1%E8%AE%A1%E6%97%A5%E5%BF%97)时，控制平面可以在转发之前以 `503` 拒绝写入。
+启用[严格审计投递](./configuration.md#审计日志)时，控制平面可以在转发之前以 `503` 拒绝写入。
 
 ## 审计日志 {#audit-events}
 
@@ -323,7 +323,7 @@ Authorization: Bearer <token>
 
 受数据平面限制的调用者只能读取这些数据平面的事件。读取 `control-plane` 事件需要机群范围访问权限和 `audit:read`。
 
-OCSF 端点会检查返回记录的完整性。`sequence_gaps` 统计返回记录之间不连续的序列号。出现缺口可能是因为过滤或本地保留策略。事件覆盖范围、导出与保留参见[审计设置](./configuration.md#%E5%AE%A1%E8%AE%A1%E6%97%A5%E5%BF%97)。
+OCSF 端点会检查返回记录的完整性。`sequence_gaps` 统计返回记录之间不连续的序列号。出现缺口可能是因为过滤或本地保留策略。事件覆盖范围、导出与保留参见[审计设置](./configuration.md#审计日志)。
 
 ## 健康检查与 API Schema
 

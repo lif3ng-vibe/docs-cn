@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 上的 Featherless AI API：配置"
+sidebar_label: "Featherless AI"
+description: "通过 LiteLLM Python SDK 运行 Featherless AI 托管的 Qwerky、Qwen2.5、OpenHands LM 与 DeepSeek-V3 模型，支持标准与流式对话补全。"
+---
+
 # Featherless AI
 https://featherless.ai/
 

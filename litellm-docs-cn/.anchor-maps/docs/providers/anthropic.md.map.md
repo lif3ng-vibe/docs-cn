@@ -28,6 +28,7 @@
 #### Required env variables | 必需的环境变量 | 必需的环境变量
 ### 3. Test it | 3. 测试 | 3-测试
 ## Supported Models | 支持的模型 | 支持的模型
+## Latest model aliases | 最新模型别名 | 最新模型别名
 ## **Prompt Caching** | **提示词缓存** | 提示词缓存
 ### Caching - Large Context Caching | 缓存：大上下文缓存 | 缓存大上下文缓存
 ### Caching - Tools definitions | 缓存：工具定义 | 缓存工具定义

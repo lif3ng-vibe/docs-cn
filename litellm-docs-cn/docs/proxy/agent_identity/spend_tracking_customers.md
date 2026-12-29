@@ -37,7 +37,7 @@ curl --include --fail-with-body "$LITELLM_BASE_URL/v1/chat/completions" \
 其中：
 
 - `LITELLM_BASE_URL` 是网关的根 URL，例如 `http://localhost:4000`。
-- `OKTA_ACCESS_TOKEN` 是该智能体的 Okta 访问令牌，来自[获取令牌](./okta_setup.md#%E8%8E%B7%E5%8F%96%E4%BB%A4%E7%89%8C)。
+- `OKTA_ACCESS_TOKEN` 是该智能体的 Okta 访问令牌，来自[获取令牌](./okta_setup.md#获取令牌)。
 - `Acme` 是客户组织别名。
 - `acme-alice` 是客户成员 ID。
 - `my-allowed-model` 是该智能体可以调用的模型别名。
@@ -65,7 +65,7 @@ curl --include --fail-with-body "$LITELLM_BASE_URL/v1/chat/completions" \
 2. 选择 **Acme**，用 **Select Time Range** 把这次请求的时间范围包含进来。
 3. 在 **Top customer members** 下选择 **Alice**。表格会在名称下方显示成员 ID `acme-alice`。如果你注册成员时没有别名，就直接选择 `acme-alice`。查看请求数和花费。零成本请求也会显示请求次数和 Token 数。
 
-记账在后台运行。如果记账完成后请求仍未出现，请检查日期范围和两个请求头。如果新组织或新成员缺失，请检查[客户管理容量限制](../customer_management/track-customer-spend.md#%E5%85%8D%E8%B4%B9%E5%B1%82%E9%99%90%E5%88%B6)。
+记账在后台运行。如果记账完成后请求仍未出现，请检查日期范围和两个请求头。如果新组织或新成员缺失，请检查[客户管理容量限制](../customer_management/track-customer-spend.md#免费层限制)。
 
 ## 在既有集成中追踪扁平的终端用户 ID
 
@@ -89,4 +89,4 @@ curl --include --fail-with-body "$LITELLM_BASE_URL/v1/chat/completions" \
 ## 接下来做什么？
 
 - [设置预算并查看客户用量](../customer_management/track-customer-spend.md)。
-- [从旧版终端用户追踪迁移到客户管理](../customers.md#%E4%BB%8E%E6%97%A7%E7%89%88%E7%BB%88%E7%AB%AF%E7%94%A8%E6%88%B7%E8%BF%BD%E8%B8%AA%E8%BF%81%E7%A7%BB)。
+- [从旧版终端用户追踪迁移到客户管理](../customers.md#从旧版终端用户追踪迁移)。

@@ -1,3 +1,9 @@
+---
+title: "LiteLLM AI 网关上的 CoralBricks API"
+sidebar_label: "CoralBricks"
+description: "通过 Python SDK 或 AI 网关在 CoralBricks 上运行 GLM-5.3 Fast 与 DeepSeek V4.1 Flash Fast，覆盖 chat、Responses 与 Messages 路由，并支持成本追踪。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

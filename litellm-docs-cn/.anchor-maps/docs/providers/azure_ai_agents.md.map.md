@@ -10,6 +10,7 @@ LiteLLM Proxy | LiteLLM 代理 | litellm-代理
 1. Configure your model in config.yaml | 1. 在 config.yaml 中配置模型 | 1-在-configyaml-中配置模型
 2. Start the LiteLLM Proxy | 2. 启动 LiteLLM 代理 | 2-启动-litellm-代理
 3. Make requests to your Azure AI Foundry Agents | 3. 向 Azure AI Foundry Agents 发起请求 | 3-向-azure-ai-foundry-agents-发起请求
+Foundry agents through the Responses API | 通过 Responses API 使用 Foundry Agent | 通过-responses-api-使用-foundry-agent
 Environment Variables | 环境变量 | 环境变量
 Conversation Continuity (Thread Management) | 对话连续性（Thread 管理） | 对话连续性thread-管理
 Provider-specific Parameters | 提供商专属参数 | 提供商专属参数

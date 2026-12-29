@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 搭配 Vertex AI Veo 视频生成"
+sidebar_label: "Vertex AI 视频生成（Veo）"
+description: "在 Python SDK 或 AI 网关中通过 LiteLLM，于 Gemini Enterprise Agent Platform（原 Vertex AI）上生成 Veo 视频，并支持成本追踪。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
@@ -290,6 +296,10 @@ print(response.usage)  # {"duration_seconds": 5.0}
 ```
 
 对按分辨率计价的模型，`usage` 还会带上 `video_resolution`（`720p` 或 `1080p`），成本按该档位的每秒费率计算，详见 [size 与分辨率对照](#size-与分辨率对照)。
+
+## 速率限制
+
+在代理上，创建 Veo 视频、每次编辑、每次状态查询和每次内容下载都各计为一次请求，占用 RPM 限额；视频调用上报的 token 数为 0，因此不消耗 TPM 限额，但若其他流量已把 TPM 限额占满，这些调用仍会被拒绝。详见[视频生成的速率限制](../../proxy/rate_limits.md#rate-limits-for-video-generation)。
 
 ## 故障排查
 

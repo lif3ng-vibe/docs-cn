@@ -46,7 +46,7 @@ PostgreSQL 保存共享的密钥、团队、用户、配置与花费记录。请
 
 主备部署中要定期演练备节点，检查凭据是否过期、配额是否充足、配置是否缺失。
 
-身份验证缓存、配置重载、只读副本延迟与批量花费写入都可能让更新在区域之间延迟生效。见[身份验证缓存](./caching_redis.md#%E8%99%9A%E6%8B%9F%E5%AF%86%E9%92%A5%E8%AE%A4%E8%AF%81%E7%BC%93%E5%AD%98redis)与[数据库只读副本](./db_read_replica.md)。
+身份验证缓存、配置重载、只读副本延迟与批量花费写入都可能让更新在区域之间延迟生效。见[身份验证缓存](./caching_redis.md#虚拟密钥认证缓存redis)与[数据库只读副本](./db_read_replica.md)。
 
 ## 跨区域许可
 
@@ -79,7 +79,7 @@ PostgreSQL 保存共享的密钥、团队、用户、配置与花费记录。请
 
 :::
 
-区域级 Redis 还会为共享后台任务创建各自独立的所有权锁。跨区域的全库清理、预算重置与导出操作需要统筹协调。演练故障转移时，要确认每个任务由哪个区域接管。见[后台任务所有权](./prod.md#%E7%94%A8%E4%B8%93%E7%94%A8-worker-%E8%BF%90%E8%A1%8C%E5%90%8E%E5%8F%B0%E4%BB%BB%E5%8A%A1)。
+区域级 Redis 还会为共享后台任务创建各自独立的所有权锁。跨区域的全库清理、预算重置与导出操作需要统筹协调。演练故障转移时，要确认每个任务由哪个区域接管。见[后台任务所有权](./prod.md#用专用-worker-运行后台任务)。
 
 ## 部署步骤
 
@@ -93,7 +93,7 @@ PostgreSQL 保存共享的密钥、团队、用户、配置与花费记录。请
 
 为每个区域提供到共享数据库的私有网络路由，只放行必要的数据库连接。根据所用云平台，选择 [AWS VPC peering](https://docs.aws.amazon.com/vpc/latest/peering/what-is-vpc-peering.html)、[Google Cloud VPC](https://docs.cloud.google.com/vpc/docs/vpc) 或 [Azure VNet peering](https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-peering-overview)。确认托管数据库支持你的路由与 DNS 配置。
 
-使用 TLS 并校验数据库服务器证书。在服务实例与迁移任务中挂载所需的 CA 证书包。见[数据库 TLS](./prod.md#%E6%A0%A1%E9%AA%8C%E6%95%B0%E6%8D%AE%E5%BA%93%E6%9C%8D%E5%8A%A1%E5%99%A8%E8%AF%81%E4%B9%A6%E8%87%AA%E5%AE%9A%E4%B9%89-ca%E5%A6%82-aws-rds)。跨区域的数据库调用会引入网络延迟，请从每个区域分别实测身份验证、管理操作与连接恢复的耗时。
+使用 TLS 并校验数据库服务器证书。在服务实例与迁移任务中挂载所需的 CA 证书包。见[数据库 TLS](./prod.md#校验数据库服务器证书自定义-ca如-aws-rds)。跨区域的数据库调用会引入网络延迟，请从每个区域分别实测身份验证、管理操作与连接恢复的耗时。
 
 ### 3. 在各区域部署代理实例
 
@@ -154,7 +154,7 @@ DATABASE_URL_READ_REPLICA="postgresql://litellm:<password>@db-reader.region-b.in
 
 ### 6. 验证
 
-从一个区域创建虚拟密钥（virtual key），再通过另一个区域的端点用它发起模型请求。确认响应正常后，到 Admin UI 中查看花费记录。注意留出时间给已配置的缓存、花费写入以及可能存在的只读副本延迟。密钥创建步骤见[快速上手](./docker_quick_start.md#5-%E5%88%9B%E5%BB%BA%E8%99%9A%E6%8B%9F%E5%AF%86%E9%92%A5)。
+从一个区域创建虚拟密钥（virtual key），再通过另一个区域的端点用它发起模型请求。确认响应正常后，到 Admin UI 中查看花费记录。注意留出时间给已配置的缓存、花费写入以及可能存在的只读副本延迟。密钥创建步骤见[快速上手](./docker_quick_start.md#5-创建虚拟密钥)。
 
 依次模拟每个区域不可用，测试路由表现；再单独演练共享数据库故障——它可能同时影响两个区域。记录错误率、流式响应的完整度、恢复时间，以及存活区域所需的空闲容量。
 

@@ -138,7 +138,7 @@ ORDER BY finished_at;
 
 ## 滚动升级与花费日志清理
 
-[花费日志清理](./spend_logs_deletion.md#%E6%B8%85%E7%90%86%E4%BB%BB%E5%8A%A1%E7%9A%84%E8%BF%90%E8%A1%8C%E6%97%B6%E6%9C%BA)使用 `LiteLLM_ScheduledJobRun`，该表由迁移 `20261105000000_scheduled_job_runs` 创建。旧版本用进程内定时器加 Redis 锁来调度清理，没有 Redis 时则不加锁。两个调度器互不协调，因此会同时运行，直到最后一个旧实例下线。
+[花费日志清理](./spend_logs_deletion.md#清理任务的运行时机)使用 `LiteLLM_ScheduledJobRun`，该表由迁移 `20261105000000_scheduled_job_runs` 创建。旧版本用进程内定时器加 Redis 锁来调度清理，没有 Redis 时则不加锁。两个调度器互不协调，因此会同时运行，直到最后一个旧实例下线。
 
 两者使用相同的保留截止时间，并在各自的语句超时内小批量删除。重叠会增加重复工作和删除负载。对大表或缓慢的发布，可以在升级前取消保留设置、升级后再恢复，或者为这部分额外负载预留容量。
 

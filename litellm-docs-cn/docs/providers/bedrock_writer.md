@@ -1,3 +1,9 @@
+---
+title: "通过 LiteLLM 在 Bedrock 上使用 Writer Palmyra"
+sidebar_label: "Bedrock - Writer Palmyra"
+description: "在 Python SDK 或 AI 网关上，通过 LiteLLM 调用 AWS Bedrock 上的 Writer Palmyra 模型：config.yaml 配置、多步工具调用与 PDF 输入。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

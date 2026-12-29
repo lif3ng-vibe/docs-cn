@@ -1631,7 +1631,7 @@ litellm_settings:
   cold_storage_custom_logger: azure_storage
 ```
 
-开启该设置后，每个请求都会写成文件系统中的一个独立文件，路径为 `<date>/time-<HH-MM-SS-ffffff>_<request id>.json`，例如 `2026-12-13/time-14-05-09-123456_chatcmpl-abc.json`，该路径会以 `metadata.cold_storage_object_key` 的形式保存在花费日志行上。当你在 [Logs 页面](./ui_logs) 打开这一行时，代理会读取该文件并展示其中的请求与响应。同一个文件也为 [Responses API 会话管理](../response_api#%E7%94%A8%E6%B3%95) 的 `previous_response_id` 后续调用提供数据
+开启该设置后，每个请求都会写成文件系统中的一个独立文件，路径为 `<date>/time-<HH-MM-SS-ffffff>_<request id>.json`，例如 `2026-12-13/time-14-05-09-123456_chatcmpl-abc.json`，该路径会以 `metadata.cold_storage_object_key` 的形式保存在花费日志行上。当你在 [Logs 页面](./ui_logs) 打开这一行时，代理会读取该文件并展示其中的请求与响应。同一个文件也为 [Responses API 会话管理](../response_api#用法) 的 `previous_response_id` 后续调用提供数据
 
 <Image img={require('../../img/azure_storage_logs_page.png')} />
 

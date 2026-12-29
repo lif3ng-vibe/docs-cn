@@ -9,7 +9,7 @@ description: 对 LiteLLM 密钥、用户、团队、Agent 与客户的每分钟�
 
 速率限制（rate limits）约束调用方经由代理发送流量的速度，衡量维度为每分钟请求数（RPM）、每分钟 Token 数（TPM）以及同时在途的请求数。代理管理员可以设置其中任意一种，其他角色则可以在[其权限](./access_control.md)允许的范围内设置。如果想以美元限制花费，请参见[预算](./budgets.md)。
 
-标签（tag）、MCP 服务器和部署（deployment）也带有各自的限制，分别由[标签速率限制](./tag_budgets.md#%E8%AE%BE%E7%BD%AE%E6%A0%87%E7%AD%BE%E9%80%9F%E7%8E%87%E9%99%90%E5%88%B6)、[MCP 服务器速率限制](../mcp_control.md#mcp-%E6%9C%8D%E5%8A%A1%E5%99%A8%E7%BA%A7%E9%80%9F%E7%8E%87%E9%99%90%E5%88%B6)和[部署速率限制](./load_balancing.md#%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8B)描述。[速率限制层级](./rate_limit_tiers.md)让多个密钥共享一份预算的限制，[动态速率限制](./dynamic_rate_limit.md)按优先级共享模型的容量，[ITPM 和 OTPM 限制](./io_token_rate_limits.md)则分别限制输入与输出 Token。
+标签（tag）、MCP 服务器和部署（deployment）也带有各自的限制，分别由[标签速率限制](./tag_budgets.md#设置标签速率限制)、[MCP 服务器速率限制](../mcp_control.md#mcp-服务器级速率限制)和[部署速率限制](./load_balancing.md#快速上手)描述。[速率限制层级](./rate_limit_tiers.md)让多个密钥共享一份预算的限制，[动态速率限制](./dynamic_rate_limit.md)按优先级共享模型的容量，[ITPM 和 OTPM 限制](./io_token_rate_limits.md)则分别限制输入与输出 Token。
 
 ## 设置速率限制 {#set-rate-limits}
 
@@ -17,7 +17,7 @@ description: 对 LiteLLM 密钥、用户、团队、Agent 与客户的每分钟�
 
 限流器从不检查调用方的角色，只检查调用方身份所携带的限制。主密钥（master key）本身不带任何密钥、用户、团队或组织限制。JWT 不带密钥限制，除非它映射到一个虚拟密钥（virtual key）；代理管理员的 JWT 还会同时去掉管理员的用户限制。在没有设置 `master_key` 时，代理不会查找虚拟密钥，因此它们的密钥、用户和团队限制都不生效。请使用已设置好限制的虚拟密钥来测试限流。
 
-密钥在 `/key/generate` 和 `/key/update` 上设置限制，内部用户在 `/user/new` 和 `/user/update` 上设置，团队在 `/team/new` 和 `/team/update` 上设置，团队成员在 `/team/member_update` 上设置，组织在 `/organization/new` 和 `/organization/update` 上设置，Agent 则在 `POST /v1/agents` 和 `PATCH /v1/agents/{agent_id}` 上设置。项目只接受按模型的限制，在 `/project/new` 和 `/project/update` 上设置。客户限制保存在客户的预算上，由[客户管理](./customers.md)介绍；[旧版终端用户](./legacy_end_users.md#%E8%AE%BE%E7%BD%AE%E5%AE%A2%E6%88%B7%E9%A2%84%E7%AE%97)则从一条 `/budget/new` 记录中读取 `tpm_limit` 和 `rpm_limit`。
+密钥在 `/key/generate` 和 `/key/update` 上设置限制，内部用户在 `/user/new` 和 `/user/update` 上设置，团队在 `/team/new` 和 `/team/update` 上设置，团队成员在 `/team/member_update` 上设置，组织在 `/organization/new` 和 `/organization/update` 上设置，Agent 则在 `POST /v1/agents` 和 `PATCH /v1/agents/{agent_id}` 上设置。项目只接受按模型的限制，在 `/project/new` 和 `/project/update` 上设置。客户限制保存在客户的预算上，由[客户管理](./customers.md)介绍；[旧版终端用户](./legacy_end_users.md#设置客户预算)则从一条 `/budget/new` 记录中读取 `tpm_limit` 和 `rpm_limit`。
 
 | 字段 | 设置位置 | 作用 |
 | --- | --- | --- |
@@ -43,7 +43,7 @@ curl -X POST "$LITELLM_BASE_URL/key/generate" \
   -d '{"rpm_limit": 60, "tpm_limit": 100000, "max_parallel_requests": 5, "model_rpm_limit": {"{{openai_large}}": 10}}'
 ```
 
-超出限制的请求会收到带 `retry-after` 头的 HTTP 429 响应，错误体会指明是哪一项限制，详见[这是哪个 429？](./error_reference.md#%E8%BF%99%E4%B8%AA-429-%E6%98%AF%E5%93%AA%E7%A7%8D)。成功的响应会为每一项生效的限制携带 `x-ratelimit-<scope>-remaining-requests`、`x-ratelimit-<scope>-remaining-tokens` 以及对应的 `x-ratelimit-<scope>-limit-*` 头，例如 `x-ratelimit-api_key-remaining-requests` 或 `x-ratelimit-model_per_key-remaining-tokens`。
+超出限制的请求会收到带 `retry-after` 头的 HTTP 429 响应，错误体会指明是哪一项限制，详见[这是哪个 429？](./error_reference.md#这个-429-是哪种)。成功的响应会为每一项生效的限制携带 `x-ratelimit-<scope>-remaining-requests`、`x-ratelimit-<scope>-remaining-tokens` 以及对应的 `x-ratelimit-<scope>-limit-*` 头，例如 `x-ratelimit-api_key-remaining-requests` 或 `x-ratelimit-model_per_key-remaining-tokens`。
 
 ### TPM 限额类型 {#tpm-rate-limit-type}
 
@@ -71,13 +71,13 @@ LiteLLM 执行 TPM 限制的方式是：在调用前预留该请求的预估 Tok
 
 ### 按模型的速率限制与回退机制 {#per-model-rate-limits-and-fallbacks}
 
-当请求超出某个按模型的限制，且 `router_settings.fallbacks` 为该模型列出了回退（fallback）时，LiteLLM 会在回退模型上重试该请求，该重试按调用方自身针对该模型的按模型限制放行。<SinceVersion v="1.111.0" /> 客户端会从回退模型得到 200，[回退响应头](./response_headers.md#%E9%87%8D%E8%AF%95%E4%B8%8E%E5%9B%9E%E9%80%80%E5%93%8D%E5%BA%94%E5%A4%B4)会指明把它送往回退的那项限制。非按模型的限制（例如密钥或客户的 `tpm_limit`）同样会拒绝回退，因此客户端仍会收到 429。
+当请求超出某个按模型的限制，且 `router_settings.fallbacks` 为该模型列出了回退（fallback）时，LiteLLM 会在回退模型上重试该请求，该重试按调用方自身针对该模型的按模型限制放行。<SinceVersion v="1.111.0" /> 客户端会从回退模型得到 200，[回退响应头](./response_headers.md#重试与回退响应头)会指明把它送往回退的那项限制。非按模型的限制（例如密钥或客户的 `tpm_limit`）同样会拒绝回退，因此客户端仍会收到 429。
 
 `general_settings.disable_fallbacks_on_per_model_rate_limits: true` 让按模型的限制成为硬上限，直接返回 429 而不尝试回退，对其他速率限制没有影响。<SinceVersion v="1.108.0" />
 
 ## Agent 速率限制 {#agent-rate-limits}
 
-通过 [Agent 网关](../a2a.md)注册的 Agent 可以设置 `tpm_limit` 和 `rpm_limit`（对其所有会话合计限制），以及 `session_tpm_limit` 和 `session_rpm_limit`（对每个会话单独限制）。这些限制统计的调用包括：经网关调用该 Agent 的请求、使用属于该 Agent 的密钥发出的调用，以及在 `metadata.agent_id` 中指明该 Agent 的调用。会话指代理为请求解析出的会话 ID，参见[请求头](./request_headers.md#litellm-%E8%AF%B7%E6%B1%82%E5%A4%B4)的说明。没有会话 ID 的请求只受 Agent 级限制约束，除非 `general_settings.missing_session_id: generate` 为它生成一个新会话。要限制单个会话的调用次数或花费，请参见 [Agent 会话预算](../a2a_iteration_budgets.md)。
+通过 [Agent 网关](../a2a.md)注册的 Agent 可以设置 `tpm_limit` 和 `rpm_limit`（对其所有会话合计限制），以及 `session_tpm_limit` 和 `session_rpm_limit`（对每个会话单独限制）。这些限制统计的调用包括：经网关调用该 Agent 的请求、使用属于该 Agent 的密钥发出的调用，以及在 `metadata.agent_id` 中指明该 Agent 的调用。会话指代理为请求解析出的会话 ID，参见[请求头](./request_headers.md#litellm-请求头)的说明。没有会话 ID 的请求只受 Agent 级限制约束，除非 `general_settings.missing_session_id: generate` 为它生成一个新会话。要限制单个会话的调用次数或花费，请参见 [Agent 会话预算](../a2a_iteration_budgets.md)。
 
 ## 视频生成的速率限制 {#rate-limits-for-video-generation}
 

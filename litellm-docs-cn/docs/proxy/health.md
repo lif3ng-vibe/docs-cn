@@ -207,7 +207,7 @@ model_list:
 
 会输出音频的 OpenAI 和 Azure 对话模型（如 `gpt-audio-1.5` 和 `gpt-audio-mini`）会拒绝输入或输出中不含音频的请求。对话探针会向这些模型请求文本加音频输出——使用 [`health_check_voice`](https://docs.litellm.ai/docs/proxy/health#health-check-tuning-reference) 语音的一段 `wav` 音频——因此无需 `model_info.health_check_params` 覆盖即可通过默认探测。你在 `health_check_params` 里设置的值仍然优先；若其中的 `modalities` 列表不含 `"audio"`，探针就只请求文本。
 
-LiteLLM 依据 `base_model` 识别这些模型，先读 `model_info` 再读 `litellm_params`，否则按部署的模型名称判断。因此自定义命名的 Azure 部署只有在 `base_model` 指明其模型时才会走音频探针，与[成本追踪](./custom_pricing.md#%E8%AE%BE%E7%BD%AE-base_model-%E4%BB%A5%E8%BF%BD%E8%B8%AA%E6%88%90%E6%9C%AC%E4%BE%8B%E5%A6%82-azure-%E9%83%A8%E7%BD%B2)的做法相同。
+LiteLLM 依据 `base_model` 识别这些模型，先读 `model_info` 再读 `litellm_params`，否则按部署的模型名称判断。因此自定义命名的 Azure 部署只有在 `base_model` 指明其模型时才会走音频探针，与[成本追踪](./custom_pricing.md#设置-base_model-以追踪成本例如-azure-部署)的做法相同。
 
 ```yaml
 model_list:
@@ -231,7 +231,7 @@ model_list:
 | `health_check_max_tokens_reasoning` | unset | 未设置 `health_check_max_tokens` 时，推理模型使用的 `max_tokens` |
 | `health_check_max_tokens_non_reasoning` | unset | 未设置 `health_check_max_tokens` 时，非推理模型使用的 `max_tokens` |
 | `health_check_reasoning_effort` | unset | 探测请求上的 `reasoning_effort`（仅 chat、completion、batch、responses 模式） |
-| `health_check_voice` | `alloy` | `audio_speech` 探测使用的语音，也用于[会输出音频的 OpenAI 和 Azure 模型](https://docs.litellm.ai/docs/proxy/health#audio-output-chat-models)的对话探针 <SinceVersion v="1.109.0" />。自 v1.107.0 起，Gemini TTS 部署会把 `alloy` 及其他 OpenAI 语音名映射为 Gemini 预置语音（`alloy` 对应 `Kore`，见[映射表](../providers/gemini#%E6%94%AF%E6%8C%81%E7%9A%84%E5%8F%82%E6%95%B0)），默认值因此可以直接用；要直接指定某个 Gemini 语音，可设为 `Kore` 之类的名称，早期版本需要这样做 |
+| `health_check_voice` | `alloy` | `audio_speech` 探测使用的语音，也用于[会输出音频的 OpenAI 和 Azure 模型](https://docs.litellm.ai/docs/proxy/health#audio-output-chat-models)的对话探针 <SinceVersion v="1.109.0" />。自 v1.107.0 起，Gemini TTS 部署会把 `alloy` 及其他 OpenAI 语音名映射为 Gemini 预置语音（`alloy` 对应 `Kore`，见[映射表](../providers/gemini#支持的参数)），默认值因此可以直接用；要直接指定某个 Gemini 语音，可设为 `Kore` 之类的名称，早期版本需要这样做 |
 | `health_check_model` | unset | 通配路由探测时调用的具体模型 |
 | `disable_background_health_check` | false | 后台循环跳过该模型 |
 

@@ -28,7 +28,7 @@ import {ReportScreenshot as LensScreenshot} from '@site/src/components/LensRepor
 
 ## 3. 打开会话
 
-选择一个工作类型，即可打开与之对应的 **Traces**。Lens 会沿用同一个团队和日期范围。打开某个会话，即可查看它的消息、模型调用、工具调用和已记录成本。对某条开销特别大的会话，**Overview > Highest-spend sessions** 可以直接定位到它。[阅读一条追踪记录](./traces.md#%E6%A3%80%E6%9F%A5%E4%B8%80%E6%AC%A1%E8%BF%90%E8%A1%8C)
+选择一个工作类型，即可打开与之对应的 **Traces**。Lens 会沿用同一个团队和日期范围。打开某个会话，即可查看它的消息、模型调用、工具调用和已记录成本。对某条开销特别大的会话，**Overview > Highest-spend sessions** 可以直接定位到它。[阅读一条追踪记录](./traces.md#检查一次运行)
 
 [Insights](./insights.md) 会列出所选范围和时段内的预估节省金额。展开某条建议并选择 **View supporting traces**，即可看到哪些会话构成了这个估算。
 

@@ -29,7 +29,7 @@ description: 导入客户，在 LLM 请求中传入客户身份，并为你的�
 
 持有有效虚拟密钥（virtual key）的请求仍可正常工作，但需通过常规的认证、模型访问、预算和速率限制检查。如果某项限制阻止了自动注册，新的组织别名或成员 ID 就不会在该客户层级自动注册和追踪。代理会记录一条 `CUSTOMER TRACKING OFF` 警告。请求中已存在的其他客户层级仍会被追踪。
 
-当任一免费层限制达到上限时，Customers 仪表板会显示横幅提示。如果企业版许可过期，已有的记录会继续被追踪，即使其数量超出免费层限制。这些限制只约束新建操作，不影响已有的追踪。代理管理员可以通过[限额 API](./api_reference.md#%E5%AE%A2%E6%88%B7%E7%AE%A1%E7%90%86%E5%AE%B9%E9%87%8F%E4%B8%8A%E9%99%90) 查看当前容量。
+当任一免费层限制达到上限时，Customers 仪表板会显示横幅提示。如果企业版许可过期，已有的记录会继续被追踪，即使其数量超出免费层限制。这些限制只约束新建操作，不影响已有的追踪。代理管理员可以通过[限额 API](./api_reference.md#客户管理容量上限) 查看当前容量。
 
 ## 开始之前
 
@@ -153,7 +153,7 @@ curl --request PATCH "$LITELLM_BASE_URL/management/v1/customer_members/acme-alic
   }'
 ```
 
-组织和团队也使用同样的创建、检索、更新流程。需要可重复的组织和成员导入时，使用 [upsert 端点](./api_reference.md#%E9%87%8D%E8%AF%95%E4%B8%80%E6%AC%A1%E5%AE%A2%E6%88%B7%E5%AF%BC%E5%85%A5)。
+组织和团队也使用同样的创建、检索、更新流程。需要可重复的组织和成员导入时，使用 [upsert 端点](./api_reference.md#重试一次客户导入)。
 
 ## 2. 为 Alice 发送请求 {#3-send-a-request-for-alice}
 
@@ -223,7 +223,7 @@ print(result["messages"][-1].text)
 
 已存在的成员 ID 不带组织请求头也能解析出父级。当传入已存在的组织别名和一个新的成员 ID 时，LiteLLM 会把该成员注册到 `org-acme:default` 下，并分配组织的默认成员模板。只传别名时，用量会归因到组织。
 
-关于首次请求的注册与团队选择，参见[推理身份请求头](./api_reference.md#%E6%8E%A8%E7%90%86%E8%AF%B7%E6%B1%82%E7%9A%84%E5%AE%A2%E6%88%B7%E5%BD%92%E5%B1%9E)。
+关于首次请求的注册与团队选择，参见[推理身份请求头](./api_reference.md#推理请求的客户归属)。
 
 如果想把客户身份放在 JWT 而不是请求头中传递，参见[来自 JWT 声明的客户身份](./jwt-customer-identity.md)。如果 JWT 标识的是你的应用、而客户身份来自请求头，参见[如何在同一个请求中同时传递两者](./jwt-customer-identity.md#app-jwt-customer-headers)。
 
@@ -275,7 +275,7 @@ curl --get "$LITELLM_BASE_URL/management/v1/customer_members/daily/activity" \
   --data-urlencode "page_size=100"
 ```
 
-这些端点对存储的记录行分页。跟随 `metadata.has_more` 递增 `page`，直到它为 `false`。每页的总量只累加一次；同一个日期可能出现在多页上。参见[分页契约](./api_reference.md#%E7%94%A8%E9%87%8F%E5%88%86%E9%A1%B5)。不要把组织、团队、成员的总量相加：它们包含同样的请求。
+这些端点对存储的记录行分页。跟随 `metadata.has_more` 递增 `page`，直到它为 `false`。每页的总量只累加一次；同一个日期可能出现在多页上。参见[分页契约](./api_reference.md#用量分页)。不要把组织、团队、成员的总量相加：它们包含同样的请求。
 
 记账在后台异步执行。如果请求成功后用量迟迟没有出现，请检查记账是否完成、UTC 日期以及身份请求头。零成本模型可能报告了请求数和 token 数，但花费为 0 美元。
 
@@ -332,7 +332,7 @@ callback_settings:
       X-Source: litellm
 ```
 
-把这些条目与现有配置合并。如果你已经有回调列表，把 `customer_budget_webhook` 加进去即可。需要通过密钥存储注入的值，使用 `CUSTOMER_BUDGET_WEBHOOK_URL` 和 `CUSTOMER_BUDGET_WEBHOOK_HEADERS`；参见[配置优先级](./api_reference.md#%E5%AE%A2%E6%88%B7%E9%A2%84%E7%AE%97%E4%BA%8B%E4%BB%B6)。
+把这些条目与现有配置合并。如果你已经有回调列表，把 `customer_budget_webhook` 加进去即可。需要通过密钥存储注入的值，使用 `CUSTOMER_BUDGET_WEBHOOK_URL` 和 `CUSTOMER_BUDGET_WEBHOOK_HEADERS`；参见[配置优先级](./api_reference.md#客户预算事件)。
 
 一笔正数的花费更新提交后，LiteLLM 会检查受影响的组织、团队和成员。花费达到或超过 `soft_budget` 会产生 `soft_budget_crossed`；达到或超过 `max_budget` 会产生 `budget_crossed`。一次更新可能在多个层级同时产生这两类事件。免费请求以及在推理之前就被拒绝的请求不会产生客户预算花费事件。
 
@@ -550,7 +550,7 @@ except APIStatusError as error:
         raise
 ```
 
-立刻重试没有用：请求在到达提供商之前就被拒绝，响应也不带 `Retry-After` 头。同一个请求可以在耗尽的预算或窗口重置之后、在获批的[预算提升申请](./api_reference.md#%E9%A2%84%E7%AE%97%E6%8F%90%E9%A2%9D%E7%94%B3%E8%AF%B7)之后，或管理员调高上限之后成功。没有 `budget_duration` 也没有窗口的预算不会自动重置，无论消息文本怎么说，因此在告诉客户何时可以重试之前，先从管理 API 读取 `budget_reset_at` 和 `budget_limits[].reset_at`。
+立刻重试没有用：请求在到达提供商之前就被拒绝，响应也不带 `Retry-After` 头。同一个请求可以在耗尽的预算或窗口重置之后、在获批的[预算提升申请](./api_reference.md#预算提额申请)之后，或管理员调高上限之后成功。没有 `budget_duration` 也没有窗口的预算不会自动重置，无论消息文本怎么说，因此在告诉客户何时可以重试之前，先从管理 API 读取 `budget_reset_at` 和 `budget_limits[].reset_at`。
 
 两个 SDK 默认都会对 `429` 做两次带退避的重试，之后你的代码才会看到异常。使用默认 `422` 时，拒绝在第一次请求后就到达你的 `except` 块。使用配置后的 `429` 时，上面的检查仍然能识别出拒绝，但前提是 SDK 已经把请求发了三次。要避免这些额外请求，可以保留默认 `422`，或给客户端传 `max_retries=0`，或对单次调用使用 `client.with_options(max_retries=0)`，并且只在与预算无关的错误时才在自己的代码里重试。
 
@@ -768,7 +768,7 @@ Frank 的 `effective_budget` 现在有一个 50 美元的月度窗口和模板�
 
 ## 未能解析的客户身份 {#fail-open-handling-pending}
 
-如果 LiteLLM 无法注册一个未知的组织或成员，它会记录一条警告并继续处理，只是不追踪该客户层级。已解析的层级仍会被追踪，请求的其他认证、模型、预算和速率限制也照常执行。组织、成员或团队身份存在冲突时返回 `403`。设置完成后要验证用量，而不要把一次成功的模型响应当作归因成功的证明。参见[身份处理](./api_reference.md#%E6%8E%A8%E7%90%86%E8%AF%B7%E6%B1%82%E7%9A%84%E5%AE%A2%E6%88%B7%E5%BD%92%E5%B1%9E)。
+如果 LiteLLM 无法注册一个未知的组织或成员，它会记录一条警告并继续处理，只是不追踪该客户层级。已解析的层级仍会被追踪，请求的其他认证、模型、预算和速率限制也照常执行。组织、成员或团队身份存在冲突时返回 `403`。设置完成后要验证用量，而不要把一次成功的模型响应当作归因成功的证明。参见[身份处理](./api_reference.md#推理请求的客户归属)。
 
 ## 故障排查
 

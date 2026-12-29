@@ -13,7 +13,7 @@ import TabItem from '@theme/TabItem';
 
 :::info 新集成推荐用法
 
-新集成请使用[客户管理](./customers.md)（自 v1.111 起可用），按组织、团队和成员追踪客户与终端用户的花费。本页的旧版 API 仍然受支持。在改动现有集成之前，请先阅读[从旧版追踪迁移](./customers.md#%E4%BB%8E%E6%97%A7%E7%89%88%E7%BB%88%E7%AB%AF%E7%94%A8%E6%88%B7%E8%BF%BD%E8%B8%AA%E8%BF%81%E7%A7%BB)。
+新集成请使用[客户管理](./customers.md)（自 v1.111 起可用），按组织、团队和成员追踪客户与终端用户的花费。本页的旧版 API 仍然受支持。在改动现有集成之前，请先阅读[从旧版追踪迁移](./customers.md#从旧版终端用户追踪迁移)。
 
 :::
 
@@ -213,7 +213,7 @@ curl -X POST 'http://localhost:4000/chat/completions' \
 }
 ```
 
-[查看 Webhook 规范](./alerting.md#webhook-%E4%BA%8B%E4%BB%B6%E7%9A%84-api-%E8%A7%84%E8%8C%83)
+[查看 Webhook 规范](./alerting.md#webhook-事件的-api-规范)
 
 </TabItem>
 </Tabs>
@@ -256,7 +256,7 @@ litellm_settings:
 
 ## 限制客户可用的模型
 
-在客户上设置 `models`，限制代表该客户发起的请求可以调用哪些模型。携带该客户 ID（`user` 字段或 `x-litellm-customer-id` 请求头）的请求，如果所请求的模型不在列表中，会被以 403 拒绝（自 1.117.0 起，[Anthropic Messages 路由](./error_reference.md#anthropic-messages-%E8%B7%AF%E7%94%B1%E4%B8%8A%E7%9A%84%E9%94%99%E8%AF%AF)返回 404），即使虚拟密钥和团队本允许也不例外。列表为空或缺失表示客户不施加模型限制。客户列表只用于收紧访问：密钥和团队自身的模型限制仍然叠加在其上生效，因此把某模型列入客户列表永远不会让密钥获得对该模型的访问权。
+在客户上设置 `models`，限制代表该客户发起的请求可以调用哪些模型。携带该客户 ID（`user` 字段或 `x-litellm-customer-id` 请求头）的请求，如果所请求的模型不在列表中，会被以 403 拒绝（自 1.117.0 起，[Anthropic Messages 路由](./error_reference.md#anthropic-messages-路由上的错误)返回 404），即使虚拟密钥和团队本允许也不例外。列表为空或缺失表示客户不施加模型限制。客户列表只用于收紧访问：密钥和团队自身的模型限制仍然叠加在其上生效，因此把某模型列入客户列表永远不会让密钥获得对该模型的访问权。
 
 条目遵循与密钥和团队 `models` 相同的规则，因此 `anthropic/*` 这类通配符或模型访问组名在这里同样可用
 

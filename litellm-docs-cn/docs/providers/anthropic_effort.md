@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 中的 Anthropic Effort 参数"
+sidebar_label: "Anthropic Effort 参数"
+description: "在 LiteLLM 中使用 Anthropic 的 effort 参数，在 Python SDK 或 AI 网关上权衡 Claude 回答的深度与 token 消耗，支持工具调用与思考模式。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 搭配 Vertex AI Agent Engine"
+sidebar_label: "Vertex AI Agent Engine"
+description: "通过 LiteLLM Python SDK、AI 网关或 A2A，以 OpenAI 格式调用 Gemini Enterprise Agent Platform（原 Vertex AI）上的 Agent Engine 智能体。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

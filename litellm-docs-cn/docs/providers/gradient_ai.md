@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 上的 GradientAI API：配置与 Agents"
+sidebar_label: "GradientAI"
+description: "通过 LiteLLM Python SDK 调用 DigitalOcean GradientAI 无服务器模型或自己的 GradientAI Agent，支持流式与 k 等知识库参数。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

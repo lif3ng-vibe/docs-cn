@@ -1,3 +1,9 @@
+---
+title: "通过 LiteLLM 使用 Azure AI Speech 文本转语音"
+sidebar_label: "Azure AI Speech（认知服务）"
+description: "在 Python SDK 或 AI 网关上，用 Azure AI Speech 神经语音把文本转成语音：OpenAI 音色映射、原始 SSML 与按字符计费的成本。"
+---
+
 # Azure AI Speech (Cognitive Services)
 
 Azure AI Speech 是 Azure 认知服务（Cognitive Services）的文本转语音（text-to-speech）API，与 Azure OpenAI 相互独立。它提供高质量的神经语音（neural voice），语言覆盖更广，并支持高级语音定制。

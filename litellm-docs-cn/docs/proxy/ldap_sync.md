@@ -9,7 +9,7 @@ description: 按计划把 LDAP 组同步到 LiteLLM 团队，匹配已有用户�
 
 <EnterpriseFeature free />
 
-让 LiteLLM 团队成员资格与选定的 LDAP 组保持一致。代理按计划读取目录，创建缺失的团队，并向这些团队添加或移除**已有 LiteLLM 用户**。它从不删除团队或用户，也不创建用户、修改用户档案或全局角色，也不处理登录。它还可以选择[停用目录账号已禁用的用户](#deactivate-users-whose-directory-account-is-disabled)。
+让 LiteLLM 团队成员资格与选定的 LDAP 组保持一致。代理按计划读取目录，创建缺失的团队，并向这些团队添加或移除**已有 LiteLLM 用户**。它从不删除团队或用户，也不创建用户、修改用户档案或全局角色，也不处理登录。它还可以选择[停用目录账号已禁用的用户](#停用目录账号已禁用的用户)。
 
 如果身份提供商（identity provider）需要开通用户与团队，请使用 [SCIM](../tutorials/scim_litellm.md)。LDAP 同步从你的目录拉取组成员关系；SCIM 则接收来自身份提供商的更新。不要让两者管理同一个团队名册。
 

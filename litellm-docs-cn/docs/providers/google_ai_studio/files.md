@@ -1,3 +1,9 @@
+---
+title: "通过 LiteLLM 使用 Gemini Files API（Beta）"
+sidebar_label: "[BETA] Google AI Studio (Gemini) Files API"
+description: "Beta：通过 LiteLLM AI 网关向 Google AI Studio（Gemini）上传大型媒体文件供 generateContent 使用，包含 config.yaml 配置与 Azure Blob Storage。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

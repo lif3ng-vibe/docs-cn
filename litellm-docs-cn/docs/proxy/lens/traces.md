@@ -16,7 +16,7 @@ slug: /proxy/lens/traces
 2. 选择 **Steps → Waterfall**。顺着响应所等待的步骤看下去。选择一个条形可以看到它的 **Duration**。相互重叠的条形是并行执行的。如果一次仓库搜索花了 8 秒才让模型开始工作，就去排查那个搜索工具。
 3. 对于经过 LiteLLM 的缓慢模型调用，选择模型步骤。在 **Request → Spend log** 下，如果出现了匹配的 `request_id`，就复制它。在网关的 **Logs** 中搜索这个 ID 并打开对应条目。比较 **Duration** 和 **LiteLLM Overhead**，并检查 **Retries**。如果开销占了等待时间的大部分，就去排查网关。对于启动缓慢的流式响应，在可用时查看 **Time to First Token**。
 
-如果你拿到了网关响应，可以比较其中[延迟响应头](../response_headers.md#%E5%BB%B6%E8%BF%9F%E5%93%8D%E5%BA%94%E5%A4%B4)里的 `x-litellm-response-duration-ms` 和 `x-litellm-overhead-duration-ms`。举例来说，假设一次未缓存、非流式的调用花了 8000 ms，其中网关开销为 100 ms。在提供商只尝试一次的情况下，提供商往返耗时约 7.9 秒（含网络时间）。
+如果你拿到了网关响应，可以比较其中[延迟响应头](../response_headers.md#延迟响应头)里的 `x-litellm-response-duration-ms` 和 `x-litellm-overhead-duration-ms`。举例来说，假设一次未缓存、非流式的调用花了 8000 ms，其中网关开销为 100 ms。在提供商只尝试一次的情况下，提供商往返耗时约 7.9 秒（含网络时间）。
 
 如果你只有模型步骤的耗时，那么网关、提供商和网络之间的拆分就无从得知。如果开发者感受到的等待比追踪记录显示的更长，请比较同一请求在客户端侧的计时。
 

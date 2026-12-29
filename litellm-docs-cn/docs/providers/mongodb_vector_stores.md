@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 上的 MongoDB Atlas Vector Search"
+sidebar_label: "MongoDB - Vector Store (BETA)"
+description: "通过 MongoDB Sidecar 把 MongoDB Vector Search 索引用作 LiteLLM 向量存储（beta）：连接索引，在对话中检索上下文，并从 Python 搜索。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
@@ -105,49 +111,50 @@ docker compose up -d --force-recreate litellm mongodb-sidecar
 </TabItem>
 <TabItem value="helm" label="Kubernetes / Helm">
 
-在 LiteLLM 命名空间中创建名为 `mongodb-sidecar` 的 Kubernetes Secret，包含 `connection-string` 和 `api-key` 两个键。对于 LiteLLM 的 `litellm-helm` chart，可以通过其现有的 `extraContainers` 设置加入 Sidecar：
+在 LiteLLM 命名空间中创建名为 `mongodb-sidecar` 的 Kubernetes Secret，包含 `connection-string` 和 `api-key` 两个键。对于 [LiteLLM chart](../proxy/deploy/helm.md)，在两种部署模式下都可以通过 `gateway.extraContainers` 加入 Sidecar：
 
 ```yaml title="values-mongodb.yaml"
-extraEnvVars:
-  - name: MONGODB_SIDECAR_API_KEY
-    valueFrom:
-      secretKeyRef:
-        name: mongodb-sidecar
-        key: api-key
-extraContainers:
-  - name: mongodb-sidecar
-    image: ghcr.io/berriai/litellm-mongodb:v0.1.0-beta.1
-    ports:
-      - name: mongodb-http
-        containerPort: 8080
-    env:
-      - name: MONGODB_CONNECTION_STRING
-        valueFrom:
-          secretKeyRef:
-            name: mongodb-sidecar
-            key: connection-string
-      - name: MONGODB_SIDECAR_API_KEY
-        valueFrom:
-          secretKeyRef:
-            name: mongodb-sidecar
-            key: api-key
-    securityContext:
-      runAsNonRoot: true
-      runAsUser: 10001
-      runAsGroup: 10001
-      allowPrivilegeEscalation: false
-      capabilities:
-        drop: [ALL]
-    livenessProbe:
-      httpGet:
-        path: /health/liveness
-        port: mongodb-http
-    startupProbe:
-      httpGet:
-        path: /health/liveness
-        port: mongodb-http
-      failureThreshold: 30
-      periodSeconds: 2
+gateway:
+  extraEnv:
+    - name: MONGODB_SIDECAR_API_KEY
+      valueFrom:
+        secretKeyRef:
+          name: mongodb-sidecar
+          key: api-key
+  extraContainers:
+    - name: mongodb-sidecar
+      image: ghcr.io/berriai/litellm-mongodb:v0.1.0-beta.1
+      ports:
+        - name: mongodb-http
+          containerPort: 8080
+      env:
+        - name: MONGODB_CONNECTION_STRING
+          valueFrom:
+            secretKeyRef:
+              name: mongodb-sidecar
+              key: connection-string
+        - name: MONGODB_SIDECAR_API_KEY
+          valueFrom:
+            secretKeyRef:
+              name: mongodb-sidecar
+              key: api-key
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        allowPrivilegeEscalation: false
+        capabilities:
+          drop: [ALL]
+      livenessProbe:
+        httpGet:
+          path: /health/liveness
+          port: mongodb-http
+      startupProbe:
+        httpGet:
+          path: /health/liveness
+          port: mongodb-http
+        failureThreshold: 30
+        periodSeconds: 2
 ```
 
 把这些值合并进你现有的 chart 配置，保留原有的额外环境变量和容器。MongoDB 注册的 `api_base` 设为 `http://127.0.0.1:8080`；同一 Pod 内的容器共享网络。不需要额外的 Service，也没有强制的 chart 依赖。

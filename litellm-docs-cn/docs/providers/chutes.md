@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 上的 Chutes API：Python SDK 与网关"
+sidebar_label: "Chutes"
+description: "在 Python SDK 或 AI 网关上调用部署在 Chutes（一个 OpenAI 兼容的推理服务平台）上的 LLM，支持流式、temperature、top_p 与 max_tokens。"
+---
+
 # Chutes
 
 ## 概览

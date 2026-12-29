@@ -29,3 +29,4 @@ Quick Start | 快速上手 | 快速上手
 Rerank | 重排序（Rerank） | 重排序rerank
 Quick Start | 快速上手 | 快速上手
 Supported Models | 支持的模型 | 支持的模型
+Latest model aliases | 最新模型别名 | 最新模型别名

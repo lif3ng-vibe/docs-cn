@@ -1,3 +1,9 @@
+---
+title: "通过 LiteLLM 使用 Gemini File Search 实现 RAG"
+sidebar_label: "Gemini File Search"
+description: "经 LiteLLM 使用 Gemini File Search 实现检索增强生成（RAG）：把文件导入向量存储、执行检索、设置自定义分块与元数据过滤，并提取引用。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

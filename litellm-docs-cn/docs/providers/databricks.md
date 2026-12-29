@@ -1,3 +1,9 @@
+---
+title: "LiteLLM AI 网关上的 Databricks API"
+sidebar_label: "Databricks"
+description: "通过 Python SDK 或 AI 网关，经 LiteLLM 调用 Databricks 模型服务端点。可使用 OAuth M2M 或 PAT，支持思考模型与嵌入。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
@@ -217,7 +223,7 @@ response = completion(
 </Tabs>
 
 ## 传递额外参数 - max_tokens 与 temperature
-litellm.completion 支持的全部参数见[这里](../completion/input.md#已转换的-openai-参数)
+litellm.completion 支持的全部参数见[这里](https://docs.litellm.ai/docs/completion/input#已转换的-openai-参数)
 
 ```python
 # !uv add litellm
@@ -446,6 +452,28 @@ curl http://0.0.0.0:4000/v1/chat/completions \
 | databricks-mixtral-8x7b-instruct    | `completion(model='databricks/databricks-mixtral-8x7b-instruct', messages=messages)`   | 
 | databricks-mpt-30b-instruct    | `completion(model='databricks/databricks-mpt-30b-instruct', messages=messages)`   | 
 | databricks-mpt-7b-instruct    | `completion(model='databricks/databricks-mpt-7b-instruct', messages=messages)`   | 
+
+## 最新模型别名
+
+<SinceVersion v="1.109.0" />
+
+`databricks/<家族名>-latest` 形式的名称会跟随模型家族演进——当 LiteLLM 把家族指向更新的模型时，你的应用始终保留同一个模型字符串。可以像其他任何 Databricks 模型名一样使用它们。LiteLLM 会把当前目标模型发给 Databricks，并按该模型的价格计费。别名的工作原理与全部提供商的完整清单见 [Latest model aliases](https://docs.litellm.ai/docs/model_latest_aliases)。
+
+| 别名 | 模型家族 |
+| --- | --- |
+| `databricks/gpt-luna-latest` | GPT Luna |
+| `databricks/gpt-sol-latest` | GPT Sol |
+| `databricks/gpt-terra-latest` | GPT Terra |
+| `databricks/gpt-astra-latest` | GPT Astra |
+| `databricks/gpt-mini-latest` | GPT Mini |
+| `databricks/claude-opus-latest` | Claude Opus |
+| `databricks/claude-sonnet-latest` | Claude Sonnet |
+| `databricks/claude-haiku-latest` | Claude Haiku |
+| `databricks/claude-fable-latest` | Claude Fable |
+| `databricks/grok-latest` | Grok |
+| `databricks/kimi-latest` | Kimi |
+| `databricks/glm-latest` | GLM |
+| `databricks/glm-flash-latest` | GLM Flash |
 
 
 ## 嵌入模型

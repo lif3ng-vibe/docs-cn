@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 中的 Gemini Lyria 音乐生成"
+sidebar_label: "Gemini Lyria（音乐生成）"
+description: "了解 LiteLLM 如何把 Google Lyria 3 Clip 与 Pro preview 音乐模型登记在 gemini/ 提供商名下，并在成本映射表中提供按首计费的价格以支持花费追踪。"
+---
+
 # Gemini Lyria（音乐生成）
 
 Google Lyria 3 preview 模型已收录在 LiteLLM 的[模型成本映射表](https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json)中，登记在 `gemini/` 提供商名下，用于提供元数据并支持花费追踪（spend tracking）。

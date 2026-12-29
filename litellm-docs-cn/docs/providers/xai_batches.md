@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 搭配 xAI Batch API"
+sidebar_label: "xAI Batch API"
+description: "通过 LiteLLM 的 /v1/files 与 /v1/batches 端点运行 xAI 批处理任务：在 config.yaml 中加入 xAI、上传输入文件、创建并轮询批处理，同时追踪成本。"
+---
+
 # xAI Batch API
 
 LiteLLM 把兼容 OpenAI 的 `/v1/files` 和 `/v1/batches` 端点路由到 xAI 的 [Files](https://docs.x.ai/developers/files/managing-files) 和 [Batch](https://docs.x.ai/developers/advanced-api-usage/batch-api) API。xAI 对批处理请求按优惠费率计费，且不计入速率限制（rate limit），大多数批处理按尽力而为原则在 24 小时内完成。并非所有 xAI 模型都接受批处理请求，选模型前请先查看 xAI 的模型列表

@@ -17,3 +17,4 @@ Supported Parameters | 支持的参数 | 支持的参数
 Usage | 用法 | 用法
 Advanced Usage with Parameters | 带参数的高级用法 | 带参数的高级用法
 Multiple Images Edit | 多图编辑 | 多图编辑
+Text to Speech | 文本转语音 | 文本转语音

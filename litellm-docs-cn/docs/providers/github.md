@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 上的 GitHub Models API：配置"
+sidebar_label: "Github"
+description: "通过 Python SDK 或 AI 网关调用 Llama 3.2 11B Vision、Mixtral 等 GitHub Models，支持流式与工具调用，并附 LangChain 客户端示例。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

@@ -1,8 +1,15 @@
+---
+title: "LiteLLM 上的 Cohere API：对话、嵌入与重排序"
+sidebar_label: "Cohere"
+description: "通过 Python SDK 或 AI 网关使用 Cohere Command A 与 Command R 对话模型、支持 input_type 的 Embed v3，以及 rerank 与 Parse OCR，兼容 v1 或 v2 对话 API。"
+---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
 # Cohere
+
+Cohere 提供 Command 系列对话模型以及嵌入与重排序模型；LiteLLM 通过 Python SDK 或 AI 网关，使用 `cohere_chat/` 前缀调用对话模型，使用 `cohere/` 前缀调用重排序模型。
 
 ## API 密钥
 

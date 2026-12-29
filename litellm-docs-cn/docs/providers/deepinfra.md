@@ -1,7 +1,16 @@
+---
+title: "LiteLLM 上的 DeepInfra API：对话与重排序"
+sidebar_label: "DeepInfra"
+description: "通过 Python SDK 或 AI 网关调用 DeepInfra 上的 Llama 3、Llama 2 与 CodeLlama 对话模型，支持流式，并可在 /rerank 端点上使用 Qwen3 重排序模型。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
 # DeepInfra
+
+LiteLLM 通过 Python SDK 或 AI 网关，使用 `deepinfra/` 前缀调用所有 DeepInfra 模型，并为 DeepInfra 重排序模型提供兼容 Cohere 的 `/rerank` 端点。
+
 https://deepinfra.com/
 
 :::tip
@@ -147,6 +156,9 @@ curl -L -X POST 'http://0.0.0.0:4000/rerank' \
 | ------------------ | ----------- | ----------------------------------------------- |
 | `query`            | `str`       | 用于对文档进行重排序的查询       |
 | `documents`        | `list[str]` | 待重排序的文档列表                         |
+| `top_n`            | `int`       | <SinceVersion v="1.115.0" /> 最多返回这么多条结果。省略则返回全部结果。 |
+
+<SinceVersion v="1.115.0" /> 结果按相关度得分从高到低排序。请使用每条结果的 `index` 定位原始文档，不要假设结果保持了输入顺序。
 
 
 ### 提供商专属参数

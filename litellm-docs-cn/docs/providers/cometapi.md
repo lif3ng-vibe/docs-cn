@@ -1,7 +1,13 @@
+---
+title: "通过 LiteLLM 在 Python 中使用 CometAPI"
+sidebar_label: "CometAPI"
+description: "通过 LiteLLM Python SDK 访问 CometAPI 500 多个模型中的 GPT-5、gpt-oss、Claude Opus 4.1 等，支持同步与异步流式以及错误处理。"
+---
+
 # CometAPI
 LiteLLM 支持 [CometAPI](https://www.cometapi.com/) 旗下的全部 AI 模型。CometAPI 通过统一的 API 接口提供 500 多个 AI 模型的访问，其中既有 GPT-5、Claude Opus 4.1 这样的前沿模型，也包括其他多款先进的语言模型。
 
-<a target="_blank" href="https://colab.research.google.com/github/BerriAI/litellm/blob/main/cookbook/LiteLLM_CometAPI.ipynb">
+<a target="_blank" href="https://colab.research.google.com/github/BerriAI/litellm/blob/89a6b5fbb26b632ef0faf633b0d3cf317d73deaa/cookbook/LiteLLM_CometAPI.ipynb">
   <img src="https://colab.research.google.com/assets/colab-badge.svg" alt="在 Colab 中打开"/>
 </a>
 

@@ -542,4 +542,4 @@ model_list:
 }
 ```
 
-这个上限与团队的 `model_tpm_limit` 共用每分钟窗口，只需设置 `LITELLM_ENABLE_PTU_COST_ATTRIBUTION=True`；份额过滤本身（部署向哪些团队开放）不需要该标志即可生效。配置方法、按份额分摊成本，以及用量路由上的 PTU 小时数，见 [Azure PTU 固定成本归属](./ptu_flat_cost.md#%E6%88%90%E6%9C%AC%E5%A6%82%E4%BD%95%E8%AE%A1%E7%AE%97)
+这个上限与团队的 `model_tpm_limit` 共用每分钟窗口，只需设置 `LITELLM_ENABLE_PTU_COST_ATTRIBUTION=True`；份额过滤本身（部署向哪些团队开放）不需要该标志即可生效。配置方法、按份额分摊成本，以及用量路由上的 PTU 小时数，见 [Azure PTU 固定成本归属](./ptu_flat_cost.md#成本如何计算)

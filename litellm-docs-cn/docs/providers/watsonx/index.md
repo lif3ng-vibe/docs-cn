@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 搭配 IBM watsonx.ai API：配置指南"
+sidebar_label: "WatsonX"
+description: "在 IBM watsonx.ai 上与 Llama、Granite 与 Mixtral 对话，调用部署空间中的微调模型，用 Slate 生成文本嵌入，并使用 Zen API 密钥认证。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
@@ -21,7 +27,7 @@ os.environ["WATSONX_ZENAPIKEY"] = "" # Zen API key (use for long-term api token)
 
 ## 用法
 
-<a target="_blank" href="https://colab.research.google.com/github/BerriAI/litellm/blob/main/cookbook/liteLLM_IBM_Watsonx.ipynb">
+<a target="_blank" href="https://colab.research.google.com/github/BerriAI/litellm/blob/89a6b5fbb26b632ef0faf633b0d3cf317d73deaa/cookbook/liteLLM_IBM_Watsonx.ipynb">
   <img src="https://colab.research.google.com/assets/colab-badge.svg" alt="在 Colab 中打开"/>
 </a>
 

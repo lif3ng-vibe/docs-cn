@@ -6,7 +6,7 @@ slug: "/proxy/lens/deployment/server"
 
 # 服务器上的 Docker Compose
 
-先安装 Docker 和 2.24 或更新版本的 Docker Compose，然后在服务器上运行 [v0.13.0 发行包](https://github.com/BerriAI/lens/releases/tag/v0.13.0)。它不需要 Git，按 digest 拉取已发布的镜像，并且可以在运行前先[校验](./releases.md#%E6%A0%A1%E9%AA%8C%E5%8F%91%E5%B8%83%E7%89%88%E6%9C%AC)：
+先安装 Docker 和 2.24 或更新版本的 Docker Compose，然后在服务器上运行 [v0.13.0 发行包](https://github.com/BerriAI/lens/releases/tag/v0.13.0)。它不需要 Git，按 digest 拉取已发布的镜像，并且可以在运行前先[校验](./releases.md#校验发布版本)：
 
 ```sh
 curl -fLO https://github.com/BerriAI/lens/releases/download/v0.13.0/lens-install-0.13.0.tar.gz

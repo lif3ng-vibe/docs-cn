@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 搭配 Vertex AI 批量预测"
+sidebar_label: "Vertex Batch APIs"
+description: "用 LiteLLM Batch API 在 Gemini Enterprise Agent Platform（原 Vertex AI）上运行批量预测：在 config.yaml 中设置 gcs_bucket_name。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
@@ -213,20 +219,26 @@ curl --request GET \
     "status": "completed",
     "cancelled_at": null,
     "cancelling_at": null,
-    "completed_at": null,
+    "completed_at": 1758328296,
     "error_file_id": null,
     "errors": null,
     "expired_at": null,
     "expires_at": null,
     "failed_at": null,
     "finalizing_at": null,
-    "in_progress_at": null,
+    "in_progress_at": 1758328101,
     "metadata": null,
     "output_file_id": "gs://my-batch-bucket/litellm-vertex-files/publishers/google/models/{{gemini_flash}}/prediction-model-2025-09-19T21:26:51.569037Z/predictions.jsonl",
-    "request_counts": null,
+    "request_counts": {
+        "completed": 19,
+        "failed": 1,
+        "total": 20
+    },
     "usage": null
 }
 ```
+
+`in_progress_at` 对应任务在 Vertex AI 上的 `startTime`。任务结束的时间是其 `endTime`，按结束方式分别写入 `completed_at`、`failed_at`、`cancelled_at` 或 `expired_at`。当 Vertex AI 没有返回 `endTime` 时，会改用任务的 `updateTime`。`request_counts` 来自任务的 `completionStats`，其中 `total` 是成功、失败与未完成行数的总和。当 Vertex AI 没有返回 `completionStats`，或因为无法统计行数而上报 `-1` 时，该字段为 `null`。
 
 #### 5. 获取文件内容
 

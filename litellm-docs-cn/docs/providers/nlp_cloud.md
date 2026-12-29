@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 上的 NLP Cloud API：配置"
+sidebar_label: "NLP Cloud"
+description: "通过 LiteLLM Python SDK 调用 NLP Cloud 的 dolphin 与 chatdolphin 模型，流式返回回复，并可访问微调 Llama 2 等其他托管模型。"
+---
+
 # NLP Cloud
 
 LiteLLM 支持 NLP Cloud 上的所有 LLM。

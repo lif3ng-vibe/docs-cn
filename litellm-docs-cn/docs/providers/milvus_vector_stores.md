@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 上的 Milvus 向量存储"
+sidebar_label: "Milvus - Vector Store"
+description: "通过 Python SDK 或 AI 网关，把 Milvus 作为向量存储用于 LiteLLM 的 RAG 搜索，提供 config.yaml 配置与原生 Milvus 形式的透传 API。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
@@ -651,6 +657,10 @@ for i in range(5):
     print(f"Search {i} results: {results}")
     print(f"Search {i} latency: {round(t1-t0, 4)} seconds")
 ```
+
+#### 搜索回退
+
+[YAML 配置的回退机制](https://docs.litellm.ai/docs/completion/knowledgebase#define-vector-store-fallbacks)支持对物理集合名相同的多个 Milvus 存储执行 `POST /milvus/v2/vectordb/entities/search`。混合搜索与写入不做故障转移。
 
 #### 完整示例
 

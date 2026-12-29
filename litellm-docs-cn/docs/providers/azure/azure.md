@@ -1,3 +1,8 @@
+---
+title: "LiteLLM AI 网关上的 Azure OpenAI API"
+sidebar_label: "Azure OpenAI"
+description: "在 Python SDK 或 AI 网关上，通过 Entra ID 认证与 Batches 路由 Azure OpenAI 部署，包括 GPT-5、o 系列、视觉与音频模型。"
+---
 
 import Image from '@theme/IdealImage';
 import Tabs from '@theme/Tabs';
@@ -5,14 +10,17 @@ import TabItem from '@theme/TabItem';
 
 # Azure OpenAI
 
+Azure OpenAI 服务通过 REST API 提供 GPT-5、GPT-4o 等 OpenAI 模型的访问；LiteLLM 让 Python SDK 或 AI 网关用 `azure/` 前缀、经由同一套 OpenAI 格式 API 调用你在 Azure 上的部署。
+
 ## 概述
 
 | 属性 | 说明 |
 |-------|-------|
 | 描述 | Azure OpenAI 服务通过 REST API 提供 OpenAI 旗下强大的语言模型，涵盖 o1、o1-mini、GPT-5、GPT-4o、GPT-4o mini、GPT-4 Turbo with Vision、GPT-4、GPT-3.5-Turbo 以及 Embeddings 系列模型；此外还支持通过 Azure Foundry 使用 Claude 模型。 |
-| LiteLLM 中的提供商路由 | `azure/`、[`azure/o_series/`](#o-系列模型)、[`azure/gpt5_series/`](#gpt-5-模型)。经 Azure Foundry 使用的 Claude 模型则改走 [`azure_ai/claude-*`](/docs/providers/azure/azure_anthropic) 路由。 |
-| 支持的操作 | [`/chat/completions`](#azure-openai-对话补全模型)、[`/responses`](/docs/providers/azure/azure_responses)、[`/completions`](#azure-instruct-模型)、[`/embeddings`](/docs/providers/azure/azure_embedding)、[`/audio/speech`](/docs/providers/azure/azure_speech)、[`/audio/transcriptions`](/docs/audio_transcription)、`/fine_tuning`、[`/batches`](#azure-batches-api)、`/files`、[`/images`](/docs/image_generation#azure-openai-图像生成模型) |
+| LiteLLM 中的提供商路由 | `azure/`、[`azure/o_series/`](https://docs.litellm.ai/docs/providers/azure/azure#o-系列模型)、[`azure/gpt5_series/`](https://docs.litellm.ai/docs/providers/azure/azure#gpt-5-模型)。经 Azure Foundry 使用的 Claude 模型则改走 [`azure_ai/claude-*`](/docs/providers/azure/azure_anthropic) 路由。 |
+| 支持的操作 | [`/chat/completions`](https://docs.litellm.ai/docs/providers/azure/azure#azure-openai-对话补全模型)、[`/responses`](/docs/providers/azure/azure_responses)、[`/completions`](https://docs.litellm.ai/docs/providers/azure/azure#azure-instruct-模型)、[`/embeddings`](/docs/providers/azure/azure_embedding)、[`/audio/speech`](/docs/providers/azure/azure_speech)、[`/audio/transcriptions`](/docs/audio_transcription)、`/fine_tuning`、[`/batches`](https://docs.litellm.ai/docs/providers/azure/azure#azure-batches-api)、`/files`、[`/images`](/docs/image_generation#azure-openai-图像生成模型) |
 | 官方提供商文档 | [Azure OpenAI ↗](https://learn.microsoft.com/en-us/azure/ai-services/openai/overview)、[Azure Foundry Claude ↗](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/use-foundry-models-claude) |
+| 错误指南 | [内容过滤（400）](https://docs.litellm.ai/docs/errors/azure/content-filter)、[404 DeploymentNotFound](https://docs.litellm.ai/docs/errors/azure/deployment-not-found)、[429 RateLimitError](https://docs.litellm.ai/docs/errors/azure/rate-limit-error)、[401 和 403 认证错误](https://docs.litellm.ai/docs/errors/azure/authentication-error) |
 
 ## API 密钥与参数
 api_key、api_base、api_version 等参数可以直接传给 `litellm.completion`，也可以设置为 `litellm.api_key` 参数。
@@ -151,18 +159,12 @@ print(response)
 <TabItem value="langchain" label="Langchain">
 
 ```python
-from langchain.chat_models import ChatOpenAI
-from langchain.prompts.chat import (
-    ChatPromptTemplate,
-    HumanMessagePromptTemplate,
-    SystemMessagePromptTemplate,
-)
-from langchain.schema import HumanMessage, SystemMessage
+from langchain_openai import ChatOpenAI
+from langchain_core.messages import HumanMessage, SystemMessage
 
 chat = ChatOpenAI(
     openai_api_base="http://0.0.0.0:4000", # set openai_api_base to the LiteLLM Proxy
-    model = "{{openai_small}}",
-    temperature=0.1
+    model = "{{openai_small}}"
 )
 
 messages = [
@@ -173,7 +175,7 @@ messages = [
         content="test from litellm. tell me why it's amazing in 1 sentence"
     ),
 ]
-response = chat(messages)
+response = chat.invoke(messages)
 
 print(response)
 ```
@@ -197,9 +199,53 @@ model_list:
       api_key: os.environ/AZURE_API_KEY
 ```
 
+#### Foundry 项目的 `/openai/v1` 基地址
 
+<SinceVersion v="1.111.0" />
 
+Azure 会拒绝 Microsoft Foundry 项目 `/openai/v1` 路径上的一切 `api-version`，报错为 `api-version query parameter is not allowed when using /v1 path`。当 `api_base` 是以 `/openai/v1` 结尾的项目基地址（例如 `https://<resource>.services.ai.azure.com/api/projects/<project>/openai/v1`）时，LiteLLM 会不带 `api-version` 地把 `azure/` 的 Responses 与对话补全调用发到那里，即使部署设置了 `api_version` 也一样（首次出现在 `v1.111.0-rc.1`，1.108.x LTS 线上是 `v1.108.9`）。无需修改配置。请保留结尾的 `/openai/v1`，否则调用仍可能带上 `api-version` 并失败。视调用类型而定，LiteLLM 会把密钥放在 `api-key` 请求头或 `Authorization: Bearer <key>` 中发送，因此 Foundry 前面的网关必须两种都接受。
 
+```yaml showLineNumbers title="config.yaml"
+model_list:
+  - model_name: my-azure-deployment
+    litellm_params:
+      model: azure/<deployment>
+      api_base: https://<resource>.services.ai.azure.com/api/projects/<project>/openai/v1
+      api_key: os.environ/AZURE_API_KEY
+```
+
+嵌入、图像生成、图像编辑、语音、转写、`azure_text/` 文本补全、文件与批处理调用在项目基地址上仍会失败。请把这些部署指向资源本身 `https://<resource>.services.ai.azure.com`，并按本页其余部分所示使用带日期的 `api_version`。
+
+#### 用 `api_version: none` 不发送 `api-version`
+
+<SinceVersion v="1.111.0" />
+
+Foundry 前面的网关（例如 Azure API Management）可能用一个隐藏了 `/api/projects/<project>` 路径的 URL 来提供项目服务。这样 LiteLLM 无法识别这是项目基地址，会像对待其他 Azure 资源一样加上 `api-version`。在该部署上设置 `api_version: none`，Responses 与对话补全调用就不会发送 `api-version`（首次出现在 `v1.111.0-rc.1`，1.108.x LTS 线上是 `v1.108.9`）。该值不区分大小写。在 Python SDK 中请以字符串形式传入 `api_version="none"`，因为 Python 的 `None` 会把这个设置留在未设置状态。指向项目的网关与项目基地址支持相同的调用类型，因此其余调用类型的部署仍请指向资源本身，如上文所示。
+
+```yaml showLineNumbers title="config.yaml"
+model_list:
+  - model_name: my-azure-deployment
+    litellm_params:
+      model: azure/<deployment>
+      api_base: https://<gateway-host>/<path-that-hides-the-project>
+      api_key: os.environ/AZURE_API_KEY
+      api_version: none
+```
+
+```shell
+curl http://0.0.0.0:4000/v1/responses \
+  -H "Authorization: Bearer $LITELLM_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"model": "my-azure-deployment", "input": "What is 2+2? Answer in one word."}'
+```
+
+LiteLLM 会把请求发往 `https://<gateway-host>/<path-that-hides-the-project>/openai/v1/responses` 且不带 `api-version`，响应中带有模型的回答，例如 `Four`。已经以 `/openai/v1` 结尾的 `api_base` 不会追加第二个 `/openai/v1`。
+
+设置 `none` 后，Responses 调用（包括 retrieve、delete 与 input items）不发送 `api-version`，对话补全也一样。在资源基地址上，嵌入调用同样不发送 `api-version`。网关必须同时接受两种密钥请求头，如上文所述。
+
+在网关之后，同一部署上设置的 `responses_api_version` 仍会优先于 `none` 并发送给 Azure，因此请不要在该部署上设置它。
+
+`none` 覆盖 Responses、对话补全与嵌入。其他调用类型（例如图像生成、图像编辑、语音、音频转写、`azure_text/` 文本补全、文件与批处理调用）尚未支持它，仍会发送 `api-version`，因此请不要在这些部署上使用 `none`。
 
 ## Azure OpenAI 对话补全模型
 
@@ -230,7 +276,21 @@ model_list:
 | gpt-3.5-turbo-16k    | `completion('azure/<your deployment name>', messages)` |
 | gpt-3.5-turbo-16k-0613    | `completion('azure/<your deployment name>', messages)`
 
-## Azure OpenAI 视觉模型 
+## 最新模型别名
+
+<SinceVersion v="1.109.0" />
+
+`azure/<家族名>-latest` 形式的名称会跟随模型家族演进——当 LiteLLM 把家族指向更新的模型时，你的应用始终保留同一个模型字符串。可以像其他任何 Azure OpenAI 模型名一样使用它们。LiteLLM 会把当前目标模型发给 Azure OpenAI，并按该模型的价格计费。别名的工作原理与全部提供商的完整清单见 [Latest model aliases](https://docs.litellm.ai/docs/model_latest_aliases)。
+
+| 别名 | 模型家族 |
+| --- | --- |
+| `azure/gpt-luna-latest` | GPT Luna |
+| `azure/gpt-sol-latest` | GPT Sol |
+| `azure/gpt-terra-latest` | GPT Terra |
+| `azure/gpt-astra-latest` | GPT Astra |
+| `azure/gpt-mini-latest` | GPT Mini |
+
+## Azure OpenAI 视觉模型
 | 模型名            | 调用方式                                                   |
 |-----------------------|-----------------------------------------------------------------|
 | gpt-4-vision   | `completion(model="azure/<your deployment name>", messages=messages)` |
@@ -516,6 +576,10 @@ curl http://localhost:4000/v1/chat/completions \
 
 </TabItem>
 </Tabs>
+
+## Azure 实时翻译
+
+要做实时语音到语音翻译，请把 `azure/gpt-realtime-translate` 与你的 `api_base`、`api_key` 一起加入配置，然后连接代理上的 `/v1/realtime/translations`。配置、WebSocket 客户端、WebRTC 与定价参见[实时翻译](https://docs.litellm.ai/docs/realtime_translation)。
 
 ## Azure Instruct 模型
 
@@ -1056,7 +1120,7 @@ print("list_batches_response=", list_batches_response)
 
 ```yaml
 model_list:
-  - model_name: "batch-gpt-4o-mini"
+  - model_name: "batch-model"
     litellm_params:
       model: "azure/{{openai_small}}"
       api_key: os.environ/AZURE_API_KEY
@@ -1073,7 +1137,7 @@ litellm_settings:
 
 1. 上传文件
 
-只需在 .jsonl 文件里把 `model` 设为 `batch-gpt-4o-mini`。
+只需在 .jsonl 文件里把 `model` 设为 `batch-model`。
 
 ```bash
 curl http://localhost:4000/v1/files \
@@ -1087,9 +1151,9 @@ curl http://localhost:4000/v1/files \
 注意：`model` 应填你的 Azure 部署名称。
 
 ```json
-{"custom_id": "task-0", "method": "POST", "url": "/chat/completions", "body": {"model": "batch-gpt-4o-mini", "messages": [{"role": "system", "content": "You are an AI assistant that helps people find information."}, {"role": "user", "content": "When was Microsoft founded?"}]}}
-{"custom_id": "task-1", "method": "POST", "url": "/chat/completions", "body": {"model": "batch-gpt-4o-mini", "messages": [{"role": "system", "content": "You are an AI assistant that helps people find information."}, {"role": "user", "content": "When was the first XBOX released?"}]}}
-{"custom_id": "task-2", "method": "POST", "url": "/chat/completions", "body": {"model": "batch-gpt-4o-mini", "messages": [{"role": "system", "content": "You are an AI assistant that helps people find information."}, {"role": "user", "content": "What is Altair Basic?"}]}}
+{"custom_id": "task-0", "method": "POST", "url": "/chat/completions", "body": {"model": "batch-model", "messages": [{"role": "system", "content": "You are an AI assistant that helps people find information."}, {"role": "user", "content": "When was Microsoft founded?"}]}}
+{"custom_id": "task-1", "method": "POST", "url": "/chat/completions", "body": {"model": "batch-model", "messages": [{"role": "system", "content": "You are an AI assistant that helps people find information."}, {"role": "user", "content": "When was the first XBOX released?"}]}}
+{"custom_id": "task-2", "method": "POST", "url": "/chat/completions", "body": {"model": "batch-model", "messages": [{"role": "system", "content": "You are an AI assistant that helps people find information."}, {"role": "user", "content": "What is Altair Basic?"}]}}
 ```
 
 预期响应（OpenAI 兼容格式）
@@ -1108,7 +1172,7 @@ curl http://0.0.0.0:4000/v1/batches \
     "input_file_id": "file-f0be81f654454113a922da60acb0eea6",
     "endpoint": "/v1/chat/completions",
     "completion_window": "24h",
-    "model": "batch-gpt-4o-mini"
+    "model": "batch-model"
   }'
 ```
 
@@ -1154,7 +1218,7 @@ curl http://0.0.0.0:4000/v1/batches?limit=2 \
 
 `Router` 会挑选未触达速率限制、已用 Token 最少的部署，从而避免请求失败。
 
-生产环境中，[Router 会连接 Redis 缓存](#redis-队列)来追踪多个部署间的用量。
+生产环境中，[Router 会连接 Redis 缓存](https://docs.litellm.ai/docs/providers/azure/azure#redis-队列)来追踪多个部署间的用量。
 
 #### 快速上手
 

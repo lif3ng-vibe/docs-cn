@@ -15,7 +15,7 @@ import { GlobalControlPlaneArchitecture } from '@site/src/components/GlobalContr
 
 将控制平面部署在管理网络中，并通过专用 HTTPS 连接到每个数据平面。企业运维人员使用控制平面端点，应用程序使用各自区域的推理端点。
 
-控制平面使用专用的 PostgreSQL 和 Redis 来保存[运行时配置](./configuration.md#%E8%BF%90%E8%A1%8C%E6%97%B6%E9%85%8D%E7%BD%AE)。每个数据平面保留自己的存储。
+控制平面使用专用的 PostgreSQL 和 Redis 来保存[运行时配置](./configuration.md#运行时配置)。每个数据平面保留自己的存储。
 
 服务设置参见[配置](./configuration.md)。各数据平面的副本数、可用区与模型提供商连接，参见[云端部署指南](../deploy/cloud/overview.md)。
 

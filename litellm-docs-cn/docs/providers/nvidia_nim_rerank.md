@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 上的 NVIDIA NIM 重排序"
+sidebar_label: "Nvidia NIM - Rerank"
+description: "使用 llama-3.2-nv-rerankqa-1b-v2 等 NVIDIA NIM 模型为搜索与 RAG 重排序文档，选择 /v1/ranking 端点并设置 truncate。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

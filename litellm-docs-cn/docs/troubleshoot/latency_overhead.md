@@ -38,7 +38,7 @@ curl http://localhost:4000/health/backlog \
 1. **检查每个 pod 上的 `in_flight_requests`**：通过 `/health/backlog` 或 `litellm_in_flight_requests` Prometheus gauge 查询，判断请求是否在 LiteLLM 开始处理之前就已排队。遇到原因不明的延迟，先从这里查起。
 2. **收集 `x-litellm-overhead-duration-ms` 响应头**，它反映 LiteLLM 在每个请求上的总开销。
 3. **是否开启了 DEBUG 日志**？这是大负载场景下延迟的头号诱因。
-4. **是否在发送大型 base64 负载**？（如图片、PDF）参见[大负载开销](#大负载开销)。
+4. **是否在发送大型 base64 负载**？（如图片、PDF）参见[大负载开销](https://docs.litellm.ai/docs/troubleshoot/latency_overhead#大负载开销)。
 5. **开启详细的计时响应头**，精确定位时间花在哪里。
 
 ## 诊断响应头

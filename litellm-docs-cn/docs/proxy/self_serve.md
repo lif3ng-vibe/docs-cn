@@ -45,7 +45,7 @@ curl -X POST '<PROXY_BASE_URL>/user/new' \
 }
 ```
 
-[基于角色的访问控制](./access_control.md#%E5%85%A8%E5%B1%80%E4%BB%A3%E7%90%86%E8%A7%92%E8%89%B2)列出了每个角色能做什么。
+[基于角色的访问控制](./access_control.md#全局代理角色)列出了每个角色能做什么。
 
 </TabItem>
 </Tabs>
@@ -148,7 +148,7 @@ LiteLLM 企业版：启用 [SSO 登录](./admin_ui_sso.md)
 
 ## 可用角色
 
-[基于角色的访问控制](./access_control.md#%E7%94%A8%E6%88%B7%E8%A7%92%E8%89%B2)列出了每个代理角色和团队角色能做什么；[身份与租户](./multi_tenant_architecture.md#identities)解释了用户、团队和密钥之间的关系。
+[基于角色的访问控制](./access_control.md#用户角色)列出了每个代理角色和团队角色能做什么；[身份与租户](./multi_tenant_architecture.md#identities)解释了用户、团队和密钥之间的关系。
 
 
 ## 将 SSO 用户自动加入团队

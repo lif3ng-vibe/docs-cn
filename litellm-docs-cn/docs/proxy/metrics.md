@@ -1,10 +1,10 @@
 # GET 每日花费与用量指标
 
-本页原先介绍的 `GET /daily_metrics` 端点已从代理中移除。每日花费与用量现由 `GET /user/daily/activity` 提供，它返回每日的花费、Token 数与请求数，并可按模型、模型组、提供商、端点、API 密钥与 MCP 服务器拆分。完整响应结构见[每日花费拆分 API](./cost_tracking#%E6%AF%8F%E6%97%A5%E8%8A%B1%E8%B4%B9%E6%98%8E%E7%BB%86-api) 一节，全部参数见 [API 参考](https://docs.litellm.ai/api-reference/#tag/Budget~20~26~20Spend~20Tracking/get_user_daily_activity_user_daily_activity_get)。
+本页原先介绍的 `GET /daily_metrics` 端点已从代理中移除。每日花费与用量现由 `GET /user/daily/activity` 提供，它返回每日的花费、Token 数与请求数，并可按模型、模型组、提供商、端点、API 密钥与 MCP 服务器拆分。完整响应结构见[每日花费拆分 API](./cost_tracking#每日花费明细-api) 一节，全部参数见 [API 参考](https://docs.litellm.ai/api-reference/#tag/Budget~20~26~20Spend~20Tracking/get_user_daily_activity_user_daily_activity_get)。
 
 ## 请求格式
 
-用户、团队与组织级的 `/daily/activity/aggregated` 端点还提供[防护栏花费拆分](./cost_tracking#%E9%98%B2%E6%8A%A4%E6%A0%8F%E8%8A%B1%E8%B4%B9%E7%BB%86%E5%88%86)，包括按密钥统计的成本，以及暂无已知价格的用量单位。防护栏花费已包含在现有的花费总额中。
+用户、团队与组织级的 `/daily/activity/aggregated` 端点还提供[防护栏花费拆分](./cost_tracking#防护栏花费细分)，包括按密钥统计的成本，以及暂无已知价格的用量单位。防护栏花费已包含在现有的花费总额中。
 
 ```shell
 curl -X GET "http://0.0.0.0:4000/user/daily/activity?start_date=2025-03-20&end_date=2025-03-27" \
@@ -47,4 +47,4 @@ curl -X GET "http://0.0.0.0:4000/user/daily/activity?start_date=2025-03-20&end_d
 }
 ```
 
-要查看单次请求的日志，请使用 [`GET /spend/logs`](./cost_tracking#-%E8%8A%B1%E8%B4%B9%E6%97%A5%E5%BF%97-api%E5%8D%95%E7%AC%94%E4%BA%A4%E6%98%93%E6%97%A5%E5%BF%97)。
+要查看单次请求的日志，请使用 [`GET /spend/logs`](./cost_tracking#-花费日志-api单笔交易日志)。

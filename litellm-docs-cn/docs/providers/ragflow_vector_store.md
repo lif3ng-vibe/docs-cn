@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 上的 RAGFlow 向量存储"
+sidebar_label: "RAGFlow Vector Stores"
+description: "通过 Python SDK 或 AI 网关，把 RAGFlow 数据集作为 LiteLLM 向量存储创建与管理，支持分块方法、摄取管道与解析器配置。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import Image from '@theme/IdealImage';

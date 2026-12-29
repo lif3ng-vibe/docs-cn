@@ -1987,11 +1987,6 @@
   "external": "https://docs.litellm.ai/docs/model_latest_aliases"
  },
  {
-  "file": "docs/providers/lyceum.md",
-  "original": "/docs/anthropic_unified",
-  "external": "https://docs.litellm.ai/docs/anthropic_unified"
- },
- {
   "file": "docs/providers/opencode_console.md",
   "original": "./opencode_go.md",
   "external": "https://docs.litellm.ai/docs/providers/opencode_go"
@@ -2029,5 +2024,466 @@
   "original": "../proxy/keep_prices_up_to_date.md#air-gapped-and-egress-restricted-deployments",
   "external": "https://docs.litellm.ai/docs/proxy/keep_prices_up_to_date#air-gapped-and-egress-restricted-deployments",
   "reason": "anchor"
+ },
+ {
+  "file": "docs/providers/anthropic.md",
+  "original": "/docs/errors/anthropic/overloaded-error",
+  "external": "https://docs.litellm.ai/docs/errors/anthropic/overloaded-error"
+ },
+ {
+  "file": "docs/providers/anthropic.md",
+  "original": "/docs/errors/anthropic/rate-limit-error",
+  "external": "https://docs.litellm.ai/docs/errors/anthropic/rate-limit-error"
+ },
+ {
+  "file": "docs/providers/anthropic.md",
+  "original": "/docs/errors/anthropic/invalid-request-error",
+  "external": "https://docs.litellm.ai/docs/errors/anthropic/invalid-request-error"
+ },
+ {
+  "file": "docs/providers/anthropic.md",
+  "original": "/docs/errors/anthropic/authentication-error",
+  "external": "https://docs.litellm.ai/docs/errors/anthropic/authentication-error"
+ },
+ {
+  "file": "docs/providers/anthropic.md",
+  "original": "/docs/errors/anthropic/content-filtering-policy",
+  "external": "https://docs.litellm.ai/docs/errors/anthropic/content-filtering-policy"
+ },
+ {
+  "file": "docs/providers/anthropic.md",
+  "original": "../model_latest_aliases.md",
+  "external": "https://docs.litellm.ai/docs/model_latest_aliases"
+ },
+ {
+  "file": "docs/providers/azure/azure.md",
+  "original": "/docs/errors/azure/content-filter",
+  "external": "https://docs.litellm.ai/docs/errors/azure/content-filter"
+ },
+ {
+  "file": "docs/providers/azure/azure.md",
+  "original": "/docs/errors/azure/deployment-not-found",
+  "external": "https://docs.litellm.ai/docs/errors/azure/deployment-not-found"
+ },
+ {
+  "file": "docs/providers/azure/azure.md",
+  "original": "/docs/errors/azure/rate-limit-error",
+  "external": "https://docs.litellm.ai/docs/errors/azure/rate-limit-error"
+ },
+ {
+  "file": "docs/providers/azure/azure.md",
+  "original": "/docs/errors/azure/authentication-error",
+  "external": "https://docs.litellm.ai/docs/errors/azure/authentication-error"
+ },
+ {
+  "file": "docs/providers/azure/azure.md",
+  "original": "../../model_latest_aliases.md",
+  "external": "https://docs.litellm.ai/docs/model_latest_aliases"
+ },
+ {
+  "file": "docs/providers/azure/azure.md",
+  "original": "/docs/realtime_translation",
+  "external": "https://docs.litellm.ai/docs/realtime_translation"
+ },
+ {
+  "file": "docs/providers/azure_ai.md",
+  "original": "../model_latest_aliases.md",
+  "external": "https://docs.litellm.ai/docs/model_latest_aliases"
+ },
+ {
+  "file": "docs/providers/github_copilot.md",
+  "original": "/docs/subscriptions",
+  "external": "https://docs.litellm.ai/docs/subscriptions"
+ },
+ {
+  "file": "docs/providers/github_copilot.md",
+  "original": "../model_latest_aliases.md",
+  "external": "https://docs.litellm.ai/docs/model_latest_aliases"
+ },
+ {
+  "file": "docs/providers/baseten.md",
+  "original": "../model_latest_aliases.md",
+  "external": "https://docs.litellm.ai/docs/model_latest_aliases"
+ },
+ {
+  "file": "docs/providers/baseten.md",
+  "original": "../response_api_native_passthrough.md",
+  "external": "https://docs.litellm.ai/docs/providers/response_api_native_passthrough"
+ },
+ {
+  "file": "docs/providers/bedrock_mantle.md",
+  "original": "../model_latest_aliases.md",
+  "external": "https://docs.litellm.ai/docs/model_latest_aliases"
+ },
+ {
+  "file": "docs/providers/chatgpt.md",
+  "original": "/docs/subscriptions",
+  "external": "https://docs.litellm.ai/docs/subscriptions"
+ },
+ {
+  "file": "docs/providers/dashscope.md",
+  "original": "../model_latest_aliases.md",
+  "external": "https://docs.litellm.ai/docs/model_latest_aliases"
+ },
+ {
+  "file": "docs/providers/databricks.md",
+  "original": "../model_latest_aliases.md",
+  "external": "https://docs.litellm.ai/docs/model_latest_aliases"
+ },
+ {
+  "file": "docs/providers/deepseek.md",
+  "original": "../model_latest_aliases.md",
+  "external": "https://docs.litellm.ai/docs/model_latest_aliases"
+ },
+ {
+  "file": "docs/providers/fireworks_ai.md",
+  "original": "../model_latest_aliases.md",
+  "external": "https://docs.litellm.ai/docs/model_latest_aliases"
+ },
+ {
+  "file": "docs/providers/fireworks_ai.md",
+  "original": "../completion/developer_role.md",
+  "external": "https://docs.litellm.ai/docs/completion/developer_role"
+ },
+ {
+  "file": "docs/providers/openai.md",
+  "original": "/docs/errors/openai/rate-limit-error",
+  "external": "https://docs.litellm.ai/docs/errors/openai/rate-limit-error"
+ },
+ {
+  "file": "docs/providers/openai.md",
+  "original": "/docs/errors/openai/context-length-exceeded",
+  "external": "https://docs.litellm.ai/docs/errors/openai/context-length-exceeded"
+ },
+ {
+  "file": "docs/providers/openai.md",
+  "original": "/docs/errors/openai/invalid-api-key",
+  "external": "https://docs.litellm.ai/docs/errors/openai/invalid-api-key"
+ },
+ {
+  "file": "docs/providers/openai.md",
+  "original": "/docs/errors/openai/content-policy-violation",
+  "external": "https://docs.litellm.ai/docs/errors/openai/content-policy-violation"
+ },
+ {
+  "file": "docs/providers/openai.md",
+  "original": "/docs/errors/openai/server-error",
+  "external": "https://docs.litellm.ai/docs/errors/openai/server-error"
+ },
+ {
+  "file": "docs/providers/openai.md",
+  "original": "../model_latest_aliases.md",
+  "external": "https://docs.litellm.ai/docs/model_latest_aliases"
+ },
+ {
+  "file": "docs/providers/openai.md",
+  "original": "/docs/realtime_translation",
+  "external": "https://docs.litellm.ai/docs/realtime_translation"
+ },
+ {
+  "file": "docs/providers/minimax.md",
+  "original": "../model_latest_aliases.md",
+  "external": "https://docs.litellm.ai/docs/model_latest_aliases"
+ },
+ {
+  "file": "docs/providers/moonshot.md",
+  "original": "../model_latest_aliases.md",
+  "external": "https://docs.litellm.ai/docs/model_latest_aliases"
+ },
+ {
+  "file": "docs/providers/togetherai.md",
+  "original": "../model_latest_aliases.md",
+  "external": "https://docs.litellm.ai/docs/model_latest_aliases"
+ },
+ {
+  "file": "docs/providers/xai.md",
+  "original": "../model_latest_aliases.md",
+  "external": "https://docs.litellm.ai/docs/model_latest_aliases"
+ },
+ {
+  "file": "docs/providers/zai.md",
+  "original": "../model_latest_aliases.md",
+  "external": "https://docs.litellm.ai/docs/model_latest_aliases"
+ },
+ {
+  "file": "docs/providers/vertex_partner.md",
+  "original": "../model_latest_aliases.md",
+  "external": "https://docs.litellm.ai/docs/model_latest_aliases"
+ },
+ {
+  "file": "docs/providers/vertex.md",
+  "original": "/docs/errors/vertex-ai/resource-exhausted",
+  "external": "https://docs.litellm.ai/docs/errors/vertex-ai/resource-exhausted"
+ },
+ {
+  "file": "docs/providers/vertex.md",
+  "original": "/docs/errors/vertex-ai/permission-denied",
+  "external": "https://docs.litellm.ai/docs/errors/vertex-ai/permission-denied"
+ },
+ {
+  "file": "docs/providers/vertex.md",
+  "original": "/docs/errors/vertex-ai/invalid-argument",
+  "external": "https://docs.litellm.ai/docs/errors/vertex-ai/invalid-argument"
+ },
+ {
+  "file": "docs/providers/vertex.md",
+  "original": "/docs/errors/vertex-ai/not-found",
+  "external": "https://docs.litellm.ai/docs/errors/vertex-ai/not-found"
+ },
+ {
+  "file": "docs/providers/lyceum.md",
+  "original": "/docs/anthropic_unified",
+  "external": "https://docs.litellm.ai/docs/anthropic_unified"
+ },
+ {
+  "file": "docs/providers/vertex_embedding.md",
+  "original": "../embedding/supported_embedding#combined-multimodal-embeddings",
+  "external": "https://docs.litellm.ai/docs/providers/embedding/supported_embedding#combined-multimodal-embeddings"
+ },
+ {
+  "file": "docs/providers/anthropic.md",
+  "original": "#已转换的-openai-参数",
+  "external": "https://docs.litellm.ai/docs/completion/input#已转换的-openai-参数",
+  "reason": "anchor-pending-b6-b9"
+ },
+ {
+  "file": "docs/providers/anthropic.md",
+  "original": "#clear_thinking_20251015-without-thinking",
+  "external": "https://docs.litellm.ai/docs/claude_code_context_management#clear_thinking_20251015-without-thinking",
+  "reason": "anchor-pending-b6-b9"
+ },
+ {
+  "file": "docs/providers/aws_sagemaker.md",
+  "original": "#litellm-专属参数",
+  "external": "https://docs.litellm.ai/docs/completion/input#litellm-专属参数",
+  "reason": "anchor-pending-b6-b9"
+ },
+ {
+  "file": "docs/providers/azure_ai/azure_ai_vector_stores_passthrough.md",
+  "original": "#define-vector-store-fallbacks",
+  "external": "https://docs.litellm.ai/docs/completion/knowledgebase#define-vector-store-fallbacks",
+  "reason": "anchor-pending-b6-b9"
+ },
+ {
+  "file": "docs/providers/azure_ai.md",
+  "original": "#已转换的-openai-参数",
+  "external": "https://docs.litellm.ai/docs/completion/input#已转换的-openai-参数",
+  "reason": "anchor-pending-b6-b9"
+ },
+ {
+  "file": "docs/providers/azure_ai_vector_stores.md",
+  "original": "#define-vector-store-fallbacks",
+  "external": "https://docs.litellm.ai/docs/completion/knowledgebase#define-vector-store-fallbacks",
+  "reason": "anchor-pending-b6-b9"
+ },
+ {
+  "file": "docs/providers/bedrock.md",
+  "original": "#litellm-specific-params",
+  "external": "https://docs.litellm.ai/docs/completion/input#litellm-specific-params",
+  "reason": "anchor-pending-b6-b9"
+ },
+ {
+  "file": "docs/providers/bedrock_vector_store.md",
+  "original": "#search-by-image",
+  "external": "https://docs.litellm.ai/docs/vector_stores/search#search-by-image",
+  "reason": "anchor-pending-b6-b9"
+ },
+ {
+  "file": "docs/providers/databricks.md",
+  "original": "#已转换的-openai-参数",
+  "external": "https://docs.litellm.ai/docs/completion/input#已转换的-openai-参数",
+  "reason": "anchor-pending-b6-b9"
+ },
+ {
+  "file": "docs/providers/gemini.md",
+  "original": "#gemini-ai-嵌入模型",
+  "external": "https://docs.litellm.ai/docs/embedding/supported_embedding#gemini-ai-嵌入模型",
+  "reason": "anchor-pending-b6-b9"
+ },
+ {
+  "file": "docs/providers/lm_studio.md",
+  "original": "#已转换的-openai-参数",
+  "external": "https://docs.litellm.ai/docs/completion/input#已转换的-openai-参数",
+  "reason": "anchor-pending-b6-b9"
+ },
+ {
+  "file": "docs/providers/milvus_vector_stores.md",
+  "original": "#define-vector-store-fallbacks",
+  "external": "https://docs.litellm.ai/docs/completion/knowledgebase#define-vector-store-fallbacks",
+  "reason": "anchor-pending-b6-b9"
+ },
+ {
+  "file": "docs/providers/nebius.md",
+  "original": "#reasoning-effort-levels",
+  "external": "https://docs.litellm.ai/docs/reasoning_content#reasoning-effort-levels",
+  "reason": "anchor-pending-b6-b9"
+ },
+ {
+  "file": "docs/providers/opensearch_vector_stores.md",
+  "original": "#define-vector-store-fallbacks",
+  "external": "https://docs.litellm.ai/docs/completion/knowledgebase#define-vector-store-fallbacks",
+  "reason": "anchor-pending-b6-b9"
+ },
+ {
+  "file": "docs/providers/strands_decider.md",
+  "original": "#use-a-deployed-decision-model",
+  "external": "https://docs.litellm.ai/docs/auto_router/decision_classifiers#use-a-deployed-decision-model",
+  "reason": "anchor-pending-b6-b9"
+ },
+ {
+  "file": "docs/providers/vertex.md",
+  "original": "#vertex-ai",
+  "external": "https://docs.litellm.ai/docs/decisions#vertex-ai",
+  "reason": "anchor-pending-b6-b9"
+ },
+ {
+  "file": "docs/providers/vertex.md",
+  "original": "#litellmembedding-的输入参数",
+  "external": "https://docs.litellm.ai/docs/embedding/supported_embedding#litellmembedding-的输入参数",
+  "reason": "anchor-pending-b6-b9"
+ },
+ {
+  "file": "docs/providers/vertex_embedding.md",
+  "original": "#litellmembedding-的输入参数",
+  "external": "https://docs.litellm.ai/docs/embedding/supported_embedding#litellmembedding-的输入参数",
+  "reason": "anchor-pending-b6-b9"
+ },
+ {
+  "file": "docs/providers/vertex_speech.md",
+  "original": "#音色名称",
+  "external": "https://docs.litellm.ai/docs/providers/gemini#音色名称",
+  "reason": "anchor-pending-b6-b9"
+ },
+ {
+  "file": "docs/proxy/architecture.md",
+  "original": "#litellm-python-sdk",
+  "external": "https://docs.litellm.ai/docs/proxy/architecture#litellm-python-sdk",
+  "reason": "anchor-pending-b6-b9"
+ },
+ {
+  "file": "docs/proxy/config_settings.md",
+  "original": "#remove-the-server-name-from-tool-names",
+  "external": "https://docs.litellm.ai/docs/mcp_config_reference#remove-the-server-name-from-tool-names",
+  "reason": "anchor-pending-b6-b9"
+ },
+ {
+  "file": "docs/proxy/config_settings.md",
+  "original": "#let-a-users-grant-add-to-the-teams",
+  "external": "https://docs.litellm.ai/docs/mcp_control#let-a-users-grant-add-to-the-teams",
+  "reason": "anchor-pending-b6-b9"
+ },
+ {
+  "file": "docs/proxy/config_settings.md",
+  "original": "#map-scim-username-to-user_id-microsoft-entra-id",
+  "external": "https://docs.litellm.ai/docs/tutorials/scim_litellm#map-scim-username-to-user_id-microsoft-entra-id",
+  "reason": "anchor-pending-b6-b9"
+ },
+ {
+  "file": "docs/proxy/config_settings.md",
+  "original": "#spend-logs-metadata-on-the-server-span",
+  "external": "https://docs.litellm.ai/docs/observability/opentelemetry_v2#spend-logs-metadata-on-the-server-span",
+  "reason": "anchor-pending-b6-b9"
+ },
+ {
+  "file": "docs/proxy/load_balancing.md",
+  "original": "#加密内容亲和性多区域负载均衡",
+  "external": "https://docs.litellm.ai/docs/response_api#加密内容亲和性多区域负载均衡",
+  "reason": "anchor-pending-b6-b9"
+ },
+ {
+  "file": "docs/proxy/management_cli.md",
+  "original": "#claude-subscription",
+  "external": "https://docs.litellm.ai/docs/tutorials/claude_code_gateway#claude-subscription",
+  "reason": "anchor-pending-b6-b9"
+ },
+ {
+  "file": "docs/proxy/reliability.md",
+  "original": "#creates-that-may-already-exist",
+  "external": "https://docs.litellm.ai/docs/proxy/error_reference#creates-that-may-already-exist",
+  "reason": "anchor-pending-b6-b9"
+ },
+ {
+  "file": "docs/text_to_speech.md",
+  "original": "#音色名称",
+  "external": "https://docs.litellm.ai/docs/providers/gemini#音色名称",
+  "reason": "anchor-pending-b6-b9"
+ },
+ {
+  "file": "docs/embedding/supported_embedding.md",
+  "original": "#示例",
+  "external": "https://docs.litellm.ai/docs/embedding/supported_embedding#示例",
+  "reason": "anchor-pending-b8-b10"
+ },
+ {
+  "file": "docs/embedding/supported_embedding.md",
+  "original": "#gemini-embedding-2-preview多模态",
+  "external": "https://docs.litellm.ai/docs/embedding/supported_embedding#gemini-embedding-2-preview多模态",
+  "reason": "anchor-pending-b8-b10"
+ },
+ {
+  "file": "docs/embedding/supported_embedding.md",
+  "original": "#视频片段与显式-mime-类型",
+  "external": "https://docs.litellm.ai/docs/embedding/supported_embedding#视频片段与显式-mime-类型",
+  "reason": "anchor-pending-b8-b10"
+ },
+ {
+  "file": "docs/providers/azure/azure.md",
+  "original": "#o-系列模型",
+  "external": "https://docs.litellm.ai/docs/providers/azure/azure#o-系列模型",
+  "reason": "anchor-pending-b8-b10"
+ },
+ {
+  "file": "docs/providers/azure/azure.md",
+  "original": "#gpt-5-模型",
+  "external": "https://docs.litellm.ai/docs/providers/azure/azure#gpt-5-模型",
+  "reason": "anchor-pending-b8-b10"
+ },
+ {
+  "file": "docs/providers/azure/azure.md",
+  "original": "#azure-openai-对话补全模型",
+  "external": "https://docs.litellm.ai/docs/providers/azure/azure#azure-openai-对话补全模型",
+  "reason": "anchor-pending-b8-b10"
+ },
+ {
+  "file": "docs/providers/azure/azure.md",
+  "original": "#azure-instruct-模型",
+  "external": "https://docs.litellm.ai/docs/providers/azure/azure#azure-instruct-模型",
+  "reason": "anchor-pending-b8-b10"
+ },
+ {
+  "file": "docs/providers/azure/azure.md",
+  "original": "#azure-batches-api",
+  "external": "https://docs.litellm.ai/docs/providers/azure/azure#azure-batches-api",
+  "reason": "anchor-pending-b8-b10"
+ },
+ {
+  "file": "docs/providers/azure/azure.md",
+  "original": "#redis-队列",
+  "external": "https://docs.litellm.ai/docs/providers/azure/azure#redis-队列",
+  "reason": "anchor-pending-b8-b10"
+ },
+ {
+  "file": "docs/providers/oci.md",
+  "original": "#用-api_base-覆盖端点",
+  "external": "https://docs.litellm.ai/docs/providers/oci#用-api_base-覆盖端点",
+  "reason": "anchor-pending-b8-b10"
+ },
+ {
+  "file": "docs/troubleshoot/latency_overhead.md",
+  "original": "#大负载开销",
+  "external": "https://docs.litellm.ai/docs/troubleshoot/latency_overhead#大负载开销",
+  "reason": "anchor-pending-b8-b10"
+ },
+ {
+  "file": "src/pages/stream.md",
+  "original": "#流式响应",
+  "external": "https://docs.litellm.ai/docs/../src/pages/stream#流式响应",
+  "reason": "anchor-pending-b8-b10"
+ },
+ {
+  "file": "src/pages/stream.md",
+  "original": "#异步补全",
+  "external": "https://docs.litellm.ai/docs/../src/pages/stream#异步补全",
+  "reason": "anchor-pending-b8-b10"
  }
 ]

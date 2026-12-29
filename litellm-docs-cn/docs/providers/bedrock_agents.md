@@ -1,3 +1,9 @@
+---
+title: "通过 LiteLLM 使用 Bedrock Agents：InvokeAgent API"
+sidebar_label: "Bedrock Agents"
+description: "在 Python SDK 或 AI 网关上，通过 LiteLLM 用 `bedrock/agent/` 模型前缀以 OpenAI 格式调用 Bedrock Agents，并支持提供商专属参数。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

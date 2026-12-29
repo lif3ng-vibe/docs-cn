@@ -62,6 +62,6 @@ import TabItem from '@theme/TabItem';
 
 你可以把部署设置保留在 YAML 中，同时通过 UI、管理 API 或 Terraform 管理资源。每一项设置或资源只选一个地方维护。每种方式都支持一组操作，请针对你要做的任务查阅其指南和参考。
 
-从 v1.103.0 起，YAML 设置优先于数据库值，UI 无法修改这些设置。模型适用另一条规则：网关会把来自 UI 或 API 的模型与 YAML 模型一并提供服务。受影响的配置段、刷新行为及更早版本的行为见 [YAML 与数据库设置](../configs.md#configyaml-%E4%B8%8E%E6%95%B0%E6%8D%AE%E5%BA%93%E8%AE%BE%E7%BD%AE)。
+从 v1.103.0 起，YAML 设置优先于数据库值，UI 无法修改这些设置。模型适用另一条规则：网关会把来自 UI 或 API 的模型与 YAML 模型一并提供服务。受影响的配置段、刷新行为及更早版本的行为见 [YAML 与数据库设置](../configs.md#configyaml-与数据库设置)。
 
 权限相关见[访问管理](../access_management/inheritance.md)；凭据与网络控制相关见[安全](../security/overview.md)。

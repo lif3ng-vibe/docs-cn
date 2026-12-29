@@ -9,6 +9,7 @@ Alpaca LLMs | Alpaca LLM | alpaca-llm
 Other Chat LLMs | 其他对话 LLM | 其他对话-llm
 Code LLMs | 代码 LLM | 代码-llm
 Language LLMs | 语言 LLM | 语言-llm
+Latest model aliases | 最新模型别名 | 最新模型别名
 Prompt Templates | 提示词模板 | 提示词模板
 Using Llama2 Instruct models | 使用 Llama2 Instruct 模型 | 使用-llama2-instruct-模型
 Using another model | 使用其他模型 | 使用其他模型

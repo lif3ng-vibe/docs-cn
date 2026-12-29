@@ -1,7 +1,16 @@
+---
+title: "LiteLLM 上的 DeepSeek API：Python SDK 与网关"
+sidebar_label: "Deepseek"
+description: "通过 Python SDK 或 AI 网关调用 DeepSeek 的对话、coder、flash、V4 Pro 与 reasoner 模型，支持流式、思考模式与低峰期成本追踪。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
 # Deepseek
+
+DeepSeek 打造了 DeepSeek 对话与推理模型；LiteLLM 通过 Python SDK 或 AI 网关，使用 `deepseek/` 前缀调用它们，包括思考模式。
+
 https://deepseek.com/
 
 **我们支持所有 DeepSeek 模型，发送补全（completion）请求时只需加上 `deepseek/` 前缀**
@@ -56,6 +65,16 @@ for chunk in response:
 | deepseek-flash | `completion(model="deepseek/deepseek-flash", messages)` | 
 | deepseek-v4-pro | `completion(model="deepseek/deepseek-v4-pro", messages)` | 
 
+## 最新模型别名
+
+<SinceVersion v="1.109.0" />
+
+`deepseek/<家族名>-latest` 形式的名称会跟随模型家族演进——当 LiteLLM 把家族指向更新的模型时，你的应用始终保留同一个模型字符串。可以像其他任何 DeepSeek 模型名一样使用它们。LiteLLM 会把当前目标模型发给 DeepSeek，并按该模型的价格计费。别名的工作原理与全部提供商的完整清单见 [Latest model aliases](https://docs.litellm.ai/docs/model_latest_aliases)。
+
+| 别名 | 模型家族 |
+| --- | --- |
+| `deepseek/deepseek-pro-latest` | DeepSeek Pro |
+| `deepseek/deepseek-flash-latest` | DeepSeek Flash |
 
 ## 推理模型
 | 模型名               | 调用方式                                                                                                                                                      |

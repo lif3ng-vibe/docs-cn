@@ -1,7 +1,15 @@
+---
+title: "LiteLLM 上的 Moonshot AI (Kimi) API：配置"
+sidebar_label: "Moonshot AI"
+description: "在全球或中国站端点上调用 Moonshot AI 的 moonshot-v1 与 Kimi 模型（含 kimi-k2.5 视觉模型），LiteLLM 会替你处理温度参数限制。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
 # Moonshot AI
+
+Moonshot AI 提供 moonshot-v1 与 Kimi 系列模型；LiteLLM 通过 `moonshot/` 前缀从 Python SDK 或 AI 网关调用它们，并替你绕开 Moonshot 的参数限制。
 
 ## 概览
 
@@ -218,6 +226,16 @@ curl http://localhost:4000/v1/chat/completions \
 </Tabs>
 
 要了解 LiteLLM 代理的更多详细用法，请参阅 [LiteLLM 代理文档](../providers/litellm_proxy)。
+
+## 最新模型别名
+
+<SinceVersion v="1.109.0" />
+
+`moonshot/<家族名>-latest` 形式的名称会跟随模型家族演进——当 LiteLLM 把家族指向更新的模型时，你的应用始终保留同一个模型字符串。可以像其他任何 Moonshot 模型名一样使用它们。LiteLLM 会把当前目标模型发给 Moonshot，并按该模型的价格计费。别名的工作原理与全部提供商的完整清单见 [Latest model aliases](https://docs.litellm.ai/docs/model_latest_aliases)。
+
+| 别名 | 模型家族 |
+| --- | --- |
+| `moonshot/kimi-latest` | Kimi |
 
 ## 图像与视觉支持
 

@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 上的 Baseten API：Python SDK 与网关"
+sidebar_label: "Baseten"
+description: "在 Python SDK 或 AI 网关上调用 Baseten Model API 与专属部署：提供 gpt-oss-120b 示例、流式输出、-latest 别名与 /v1/responses。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
@@ -104,3 +110,21 @@ response = client.chat.completions.create(
     messages=[{"role": "user", "content": "Hello!"}]
 )
 ```
+
+## 最新模型别名
+
+<SinceVersion v="1.109.0" />
+
+`baseten/<家族名>-latest` 形式的名称会跟随模型家族演进——当 LiteLLM 把家族指向更新的模型时，你的应用始终保留同一个模型字符串。可以像其他任何 Baseten 模型名一样使用它们。LiteLLM 会把当前目标模型发给 Baseten，并按该模型的价格计费。别名的工作原理与全部提供商的完整清单见 [Latest model aliases](https://docs.litellm.ai/docs/model_latest_aliases)。
+
+| 别名 | 模型家族 |
+| --- | --- |
+| `baseten/kimi-latest` | Kimi |
+| `baseten/glm-latest` | GLM |
+| `baseten/glm-flash-latest` | GLM Flash |
+| `baseten/deepseek-pro-latest` | DeepSeek Pro |
+| `baseten/deepseek-flash-latest` | DeepSeek Flash |
+
+## Responses API（`/v1/responses`）
+
+Baseten 的 Model API 自身就提供 `/v1/responses`。要把 `/v1/responses` 请求不经转换地转发给它（而不是经由 `/v1/chat/completions` 桥接），请在该部署的 `model_info` 下加 `supported_endpoints: ["/v1/responses"]`，参见[原生 /v1/responses 透传](https://docs.litellm.ai/docs/providers/response_api_native_passthrough)。

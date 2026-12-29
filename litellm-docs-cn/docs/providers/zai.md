@@ -1,7 +1,16 @@
+---
+title: "LiteLLM 搭配 Z.AI（智谱）GLM API：配置指南"
+sidebar_label: "Z.AI (Zhipu AI)"
+description: "在 SDK 或 AI 网关中调用 Z.AI（智谱）从 glm-4.7 到免费的 glm-4.5-flash 的 GLM 模型，支持流式输出、按模型计价与 -latest 别名。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
 # Z.AI (Zhipu AI)
+
+Z.AI（智谱）提供 GLM 系列模型；LiteLLM 通过 `zai/` 前缀，在 Python SDK 或 AI 网关中调用 GLM 的文本与对话模型。
+
 https://z.ai/
 
 **我们支持 Z.AI GLM 的文本/对话模型，发送补全（completion）请求时只需在模型名前加上 `zai/` 前缀**
@@ -60,6 +69,17 @@ for chunk in response:
 | glm-4.5-airx | `completion(model="zai/glm-4.5-airx", messages)` | 高速轻量版 |
 | glm-4-32b-0414-128k | `completion(model="zai/glm-4-32b-0414-128k", messages)` | 32B 参数模型 |
 | glm-4.5-flash | `completion(model="zai/glm-4.5-flash", messages)` | **免费档** |
+
+## 最新模型别名
+
+<SinceVersion v="1.109.0" />
+
+`zai/<family>-latest` 名称会跟随模型系列演进，LiteLLM 会把它们指向更新的模型，因此你的应用始终使用同一个模型字符串。用法与任何其他 Z.AI 模型名一致。LiteLLM 会向 Z.AI 发送当前的目标模型，并按该模型的价格计费。别名的工作方式与跨提供商的完整列表见[最新模型别名](https://docs.litellm.ai/docs/model_latest_aliases)。
+
+| 别名 | 模型系列 |
+| --- | --- |
+| `zai/glm-latest` | GLM |
+| `zai/glm-flash-latest` | GLM Flash |
 
 ## 模型价格
 

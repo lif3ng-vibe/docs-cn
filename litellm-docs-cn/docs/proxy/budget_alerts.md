@@ -13,11 +13,11 @@ description: 当密钥、团队、项目、用户、标签或代理的预算接�
 
 LiteLLM 会在每次响应后记录花费，并在下一个请求到达时检查预算，因此在花费越过阈值后，第一个请求就会触发告警。该请求仍会被正常处理，除非花费已达到 `max_budget`，此时它会收到 [`budget_exceeded` 错误](./budget_exceeded_errors.md)。
 
-Slack、Microsoft Teams 和 webhook 目的地会收到一个事件，其中的 `event_group` 标明所属范围，例如 `key`、`team`、`team_member`、`user`、`project`、`organization`、`proxy`、`tag` 或 `model_access_group`。当花费达到 `soft_budget` 时 `event` 为 `soft_budget_crossed`；当 `max_budget` 只剩 15% 或更少时为 `threshold_crossed`；当预算用完时为 `budget_crossed`。带软预算的密钥还会在其消费速率按趋势将在预算重置前（若密钥没有 `budget_duration`，则在月末前）超出软预算时发送 `projected_limit_exceeded`。当软预算只剩 15% 或更少时，该告警会改为以 `threshold_crossed` 或 `budget_crossed` 的形式发出。[webhook 事件的 API 规范](./alerting.md#webhook-%E4%BA%8B%E4%BB%B6%E7%9A%84-api-%E8%A7%84%E8%8C%83)列出了 webhook 的字段。
+Slack、Microsoft Teams 和 webhook 目的地会收到一个事件，其中的 `event_group` 标明所属范围，例如 `key`、`team`、`team_member`、`user`、`project`、`organization`、`proxy`、`tag` 或 `model_access_group`。当花费达到 `soft_budget` 时 `event` 为 `soft_budget_crossed`；当 `max_budget` 只剩 15% 或更少时为 `threshold_crossed`；当预算用完时为 `budget_crossed`。带软预算的密钥还会在其消费速率按趋势将在预算重置前（若密钥没有 `budget_duration`，则在月末前）超出软预算时发送 `projected_limit_exceeded`。当软预算只剩 15% 或更少时，该告警会改为以 `threshold_crossed` 或 `budget_crossed` 的形式发出。[webhook 事件的 API 规范](./alerting.md#webhook-事件的-api-规范)列出了 webhook 的字段。
 
 <EnterpriseFeature feature="Emailing budget alerts" />
 
-邮件告警需要在 `general_settings.alerting` 中配置 `email`，并完成[邮件集成](./email.md#1-%E9%85%8D%E7%BD%AE%E9%82%AE%E4%BB%B6%E9%9B%86%E6%88%90)。邮件会在 `max_budget` 的整数百分比处发出，每个百分比各有自己的接收人；[邮件通知](./email.md#3-%E9%85%8D%E7%BD%AE%E9%A2%84%E7%AE%97%E5%91%8A%E8%AD%A6%E5%8F%AF%E9%80%89)列出了每个范围下谁会收到邮件。
+邮件告警需要在 `general_settings.alerting` 中配置 `email`，并完成[邮件集成](./email.md#1-配置邮件集成)。邮件会在 `max_budget` 的整数百分比处发出，每个百分比各有自己的接收人；[邮件通知](./email.md#3-配置预算告警可选)列出了每个范围下谁会收到邮件。
 
 在 `alerting_args.budget_alert_ttl` 时间窗口内，每条 Slack、Teams、webhook 或 SMTP 告警对每个「范围 + 事件 + 目的地」组合只发送一次；因此「只剩 5%」的告警（同样是 `threshold_crossed`）会等到 15% 告警的窗口结束后才发送。每封百分比或软预算邮件在 `EMAIL_BUDGET_ALERT_TTL` 窗口内对每个「范围 + 阈值」只发送一次。两个窗口默认都是 24 小时，且预算重置不会清空它们，因此只要花费仍高于阈值，同一条告警可能在一天后再次发送。如果有多个 worker 或 pod，请配置 [Redis](./redis_requirements.md)，让它们共享这些窗口；否则每个进程各持有一份窗口，可能重复发送同一条告警。
 
@@ -26,7 +26,7 @@ Slack、Microsoft Teams 和 webhook 目的地会收到一个事件，其中的 `
 | 范围 | 告警内容 |
 | --- | --- |
 | 整个代理 | 剩余 15% 和用完时的 `litellm_settings.max_budget`，通过 Slack、Teams 和 webhook 发送 |
-| 组织 | [`max_budget` 各百分比处的邮件](./email.md#organization-budget-thresholds-and-recipients) <SinceVersion v="1.115.0" />；以及当请求因超出 `max_budget` 被拒绝时，通过 Slack、Teams 和 webhook 发送。组织的 `soft_budget` 不会触发任何告警 |
+| 组织 | [`max_budget` 各百分比处的邮件](./email.md#组织预算阈值与接收人) <SinceVersion v="1.115.0" />；以及当请求因超出 `max_budget` 被拒绝时，通过 Slack、Teams 和 webhook 发送。组织的 `soft_budget` 不会触发任何告警 |
 | 团队 | `max_budget` 各百分比处的邮件 <SinceVersion v="1.112.0" />；旧版[团队软预算](#team-soft-budget-alerts)（剩余 15% 时也会发送 `threshold_crossed`）；以及当请求因超出 `max_budget` 被拒绝时的 Slack、Teams 和 webhook 告警 |
 | 团队成员 | 成员预算各百分比处的邮件 <SinceVersion v="1.105.0" />。当花费达到最低百分比后，剩余 15% 和用完时还会通过 Slack、Teams 和 webhook 发送 |
 | 项目 | 通过 Slack、Teams、webhook 和邮件发送的 `soft_budget`；以及当请求因超出 `max_budget` 被拒绝时的 Slack、Teams 和 webhook 告警 |
@@ -43,7 +43,7 @@ Slack、Microsoft Teams 和 webhook 目的地会收到一个事件，其中的 `
 | --- | --- | --- |
 | `alerting` | `general_settings` | 启用告警目的地。`slack` 发送到 `SLACK_WEBHOOK_URL`，`ms_teams` 发送到 `MS_TEAMS_WEBHOOK_URL`，`webhook` 发送到 `WEBHOOK_URL`，`email` 则使用邮件集成 |
 | `alert_types` | `general_settings` | 如果设置该项，则必须像默认列表一样包含 `budget_alerts`，Slack、Teams、webhook 和 SMTP 告警才能生效。百分比与软预算邮件会忽略它 |
-| `alert_to_webhook_url` | `general_settings` | 将 `budget_alerts` 映射到单独的 Slack 频道。参见[告警](./alerting.md#%E5%B0%86-slack-%E9%A2%91%E9%81%93%E6%98%A0%E5%B0%84%E5%88%B0%E5%91%8A%E8%AD%A6%E7%B1%BB%E5%9E%8B) |
+| `alert_to_webhook_url` | `general_settings` | 将 `budget_alerts` 映射到单独的 Slack 频道。参见[告警](./alerting.md#将-slack-频道映射到告警类型) |
 | `alerting_args.budget_alert_ttl` | `general_settings` | 同一条 Slack、Teams、webhook 或 SMTP 告警再次发送前需等待的秒数，默认 86400 |
 | `soft_budget` | `/key/generate`、`/key/update`、`/project/new`、`/project/update`、`/tag/new`、`/tag/update`、`PUT /access_group/{access_group}/budget`，以及用于[团队软预算](#team-soft-budget-alerts)的 `/team/new` 或 `/team/update` | 触发软预算告警的花费金额（美元） |
 | `metadata.max_budget_alert_emails` | 密钥、团队或组织。在管理界面中为密钥表单里的 **Budget Alert Thresholds** 和团队设置中的 **Team Budget Alerts** | 将 `max_budget` 的整数百分比映射到接收人 |
@@ -77,7 +77,7 @@ curl -X POST "$LITELLM_BASE_URL/key/generate" \
 
 <EnterpriseFeature feature="The team soft budget email" />
 
-当团队花费达到 `soft_budget` 时，会向团队 `metadata.soft_budget_alerting_emails` 中的地址发送邮件，该字段可以是列表或逗号分隔的字符串。即使 `general_settings.alerting` 中没有 `email` 也照样生效，且无需重启，但需要完成[邮件集成](./email.md#1-%E9%85%8D%E7%BD%AE%E9%82%AE%E4%BB%B6%E9%9B%86%E6%88%90)。`general_settings.alerting` 中的 Slack、Teams 和 webhook 目的地也会收到该告警。没有接收人的软预算不会在任何地方发送告警。如果团队设置了 `max_budget`，软预算必须低于它；没有设置 `max_budget` 的团队同样可以使用此告警。在 `EMAIL_BUDGET_ALERT_TTL` 窗口内，每个团队至多发送一封邮件。
+当团队花费达到 `soft_budget` 时，会向团队 `metadata.soft_budget_alerting_emails` 中的地址发送邮件，该字段可以是列表或逗号分隔的字符串。即使 `general_settings.alerting` 中没有 `email` 也照样生效，且无需重启，但需要完成[邮件集成](./email.md#1-配置邮件集成)。`general_settings.alerting` 中的 Slack、Teams 和 webhook 目的地也会收到该告警。没有接收人的软预算不会在任何地方发送告警。如果团队设置了 `max_budget`，软预算必须低于它；没有设置 `max_budget` 的团队同样可以使用此告警。在 `EMAIL_BUDGET_ALERT_TTL` 窗口内，每个团队至多发送一封邮件。
 
 ### 配置团队软预算 {#team-soft-budget-setup}
 

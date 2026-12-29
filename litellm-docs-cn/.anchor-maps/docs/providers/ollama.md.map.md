@@ -18,3 +18,4 @@ Test the server container | 测试服务器容器 | 测试服务器容器
 Making a request to this server | 向服务器发起请求 | 向服务器发起请求
 Responses from this server | 服务器的响应 | 服务器的响应
 Calling Docker Container (host.docker.internal) | 调用 Docker 容器（host.docker.internal） | 调用-docker-容器hostdockerinternal
+Ollama API key | Ollama API key | ollama-api-key

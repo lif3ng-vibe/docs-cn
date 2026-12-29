@@ -22,3 +22,4 @@ Usage with LiteLLM Proxy | 通过 LiteLLM 代理使用 | 通过-litellm-代理�
 Files and Batches API | 文件与批处理 API | 文件与批处理-api
 Sample Usage - Embedding | 使用示例：嵌入 | 使用示例嵌入
 Supported Models | 支持的模型 | 支持的模型
+Token Counting | Token 计数 | token-计数

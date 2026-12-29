@@ -1,7 +1,16 @@
+---
+title: "LiteLLM 上的 Cerebras API：Python SDK 与网关"
+sidebar_label: "Cerebras"
+description: "在 Python SDK 或 AI 网关上调用 llama3-70b-instruct 等 Cerebras 模型，支持流式输出与通过 response_format 的 JSON 模式。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
 # Cerebras
+
+LiteLLM 让 Python SDK 或 AI 网关用 `cerebras/` 前缀调用每一个 Cerebras 模型；设置 `CEREBRAS_API_KEY` 完成认证。
+
 https://inference-docs.cerebras.ai/api-reference/chat-completions
 
 :::tip

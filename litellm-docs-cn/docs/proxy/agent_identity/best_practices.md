@@ -52,7 +52,7 @@ curl -X PATCH "http://localhost:4000/v1/agents/<AGENT_ID>" \
 
 ### Okta：来自 `https://<org>.okta.com` 的直接令牌无法绑定到智能体
 
-LiteLLM 只会从自定义授权服务器（`https://<org>.okta.com/oauth2/<server-id>`）解析直接的 Okta 访问令牌。组织授权服务器（`https://<org>.okta.com`）只用于在 `POST /token` 上进行[入站 ID-JAG](./subagents_and_mcp.md#%E9%80%9A%E8%BF%87%E5%85%A5%E7%AB%99-okta-cross-app-accessid-jag%E8%B0%83%E7%94%A8-litellm%E4%BB%85-okta)。
+LiteLLM 只会从自定义授权服务器（`https://<org>.okta.com/oauth2/<server-id>`）解析直接的 Okta 访问令牌。组织授权服务器（`https://<org>.okta.com`）只用于在 `POST /token` 上进行[入站 ID-JAG](./subagents_and_mcp.md#通过入站-okta-cross-app-accessid-jag调用-litellm仅-okta)。
 
 ### Entra：除非清单版本设为 2，否则新 API 应用会签发 v1 令牌
 

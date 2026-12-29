@@ -1,3 +1,9 @@
+---
+title: "通过 LiteLLM 使用 Bedrock Knowledge Bases"
+sidebar_label: "Bedrock Knowledge Bases"
+description: "把 AWS Bedrock Knowledge Bases 作为向量存储接入 LiteLLM：在 Python SDK 或 AI 网关上按元数据过滤结果、把结果限定给某个用户。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import Image from '@theme/IdealImage';
@@ -323,6 +329,27 @@ vector_store_registry:
 
 </TabItem>
 </Tabs>
+
+## 以图搜图
+
+<SinceVersion v="1.111.0" />
+
+基于 Amazon Nova Multimodal Embeddings 构建的知识库可以用图像来查询。这是 AWS 的[多模态知识库指南](https://docs.aws.amazon.com/bedrock/latest/userguide/kb-multimodal-test-and-query.html)唯一支持图像查询的模型。把图像作为 `query_image` 发给 `POST /v1/vector_stores/{id}/search`，并将 `query` 留空。匹配到的图像会以 `image` 内容条目返回。基于纯文本嵌入模型构建的知识库会返回 Bedrock 的 400 `Image input is only supported for multimodal embedding models`。
+
+```bash
+{
+  printf '{"query_image": {"type": "base64", "media_type": "image/jpeg", "data": "'
+  base64 < red-circle.jpg | tr -d '\n'
+  printf '"}}'
+} > search.json
+
+curl http://localhost:4000/v1/vector_stores/YOUR_KNOWLEDGE_BASE_ID/search \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer $LITELLM_API_KEY" \
+  -d @search.json
+```
+
+SDK 示例、响应格式以及 `drop_params` 会改变哪些错误，参见[以图搜索](https://docs.litellm.ai/docs/vector_stores/search#search-by-image)。
 
 ## 访问搜索结果
 

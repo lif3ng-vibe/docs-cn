@@ -78,9 +78,9 @@ spec:
                 command: ["sh", "-c", "sleep 10"]
 ```
 
-Kubernetes 会把 `preStop` 钩子计入 Pod 的终止宽限期。这段 sleep 给端点变更留出生效时间，但不会排空请求。让应用服务器和入站的超时设置与这份关闭预算相匹配，并用一条接近最大时长的流来测试。参见 [Pod 终止](https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/#pod-termination)与[服务器调优](../../server_tuning.md#%E8%AE%A9%E9%87%8D%E5%90%AF%E6%97%A0%E6%84%9F%E8%BF%9B%E8%A1%8C)。
+Kubernetes 会把 `preStop` 钩子计入 Pod 的终止宽限期。这段 sleep 给端点变更留出生效时间，但不会排空请求。让应用服务器和入站的超时设置与这份关闭预算相匹配，并用一条接近最大时长的流来测试。参见 [Pod 终止](https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/#pod-termination)与[服务器调优](../../server_tuning.md#让重启无感进行)。
 
-LiteLLM 还提供一个可选的[排空端点](../../health.md#%E5%85%B6%E4%BB%96%E5%81%A5%E5%BA%B7%E7%AB%AF%E7%82%B9)。启用后，设置 `DRAIN_ENDPOINT_TOKEN` 以要求 `X-Drain-Token` 请求头。把访问限制在内部调用方。
+LiteLLM 还提供一个可选的[排空端点](../../health.md#其他健康端点)。启用后，设置 `DRAIN_ENDPOINT_TOKEN` 以要求 `X-Drain-Token` 请求头。把访问限制在内部调用方。
 
 ## 保持迁移兼容
 

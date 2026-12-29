@@ -245,4 +245,4 @@ curl -X POST 'http://localhost:4000/jwt/key/mapping/update' \
 
 令牌校验的配置见[身份提供商配置](./token_auth.md)；要直接解析调用方身份，见[把身份映射到用户与团队](https://docs.litellm.ai/docs/proxy/jwt_user_team_auth)。被关联凭据的管理见[虚拟密钥](./virtual_keys.md)；映射管理角色与策略行为见 [JWT 权限](https://docs.litellm.ai/docs/proxy/access_management/jwt_permissions)。
 
-Claude Code 客户端的配置见[使用身份提供商令牌](./client_setup/claude_code.md#%E4%BD%BF%E7%94%A8%E8%BA%AB%E4%BB%BD%E6%8F%90%E4%BE%9B%E5%95%86%E4%BB%A4%E7%89%8C)。
+Claude Code 客户端的配置见[使用身份提供商令牌](./client_setup/claude_code.md#使用身份提供商令牌)。

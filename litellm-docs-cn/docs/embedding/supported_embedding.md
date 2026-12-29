@@ -167,7 +167,7 @@ curl -X POST 'http://0.0.0.0:4000/v1/embeddings' \
 
 [**查看保留参数**](https://github.com/BerriAI/litellm/blob/2f5f85cb52f36448d1f8bbfbd3b8af8167d0c4c8/litellm/main.py#L3130)
 
-[**查看示例**](#示例)
+[**查看示例**](https://docs.litellm.ai/docs/embedding/supported_embedding#示例)
 :::
 
 ### 必填字段
@@ -512,8 +512,8 @@ print(response)
 | 模型名称           | 函数调用                                         |
 | :---               | :---                                                  |
 | text-embedding-004 | `embedding(model="gemini/text-embedding-004", input)` |
-| gemini-embedding-2-preview | `embedding(model="gemini/gemini-embedding-2-preview", input)` | [多模态文档](#gemini-embedding-2-preview多模态) |
-| gemini-embedding-2 *(GA)* | `embedding(model="gemini/gemini-embedding-2", input)` | [多模态文档](#gemini-embedding-2-preview多模态) · [GA 说明](https://docs.litellm.ai/blog//blog/gemini_embedding_2_ga) |
+| gemini-embedding-2-preview | `embedding(model="gemini/gemini-embedding-2-preview", input)` | [多模态文档](https://docs.litellm.ai/docs/embedding/supported_embedding#gemini-embedding-2-preview多模态) |
+| gemini-embedding-2 *(GA)* | `embedding(model="gemini/gemini-embedding-2", input)` | [多模态文档](https://docs.litellm.ai/docs/embedding/supported_embedding#gemini-embedding-2-preview多模态) · [GA 说明](https://docs.litellm.ai/blog//blog/gemini_embedding_2_ga) |
 
 ### Gemini Embedding 2 Preview（多模态）
 
@@ -521,7 +521,7 @@ print(response)
 
 :::info[响应结构]
 
-走 Gemini API 路径（`gemini/gemini-embedding-2-preview`）时，每个输入元素都会返回**各自**的嵌入（索引为 `0..N-1`），与 OpenAI 的 `/embeddings` 语义一致。LiteLLM 会路由到 Gemini 的 `batchEmbedContents` 端点，为每个输入构造一个 `EmbedContentRequest`。Vertex AI 路径则不同，它会把所有部分合并为单一向量；参见 [Vertex AI 嵌入文档](../providers/vertex_embedding#gemini-embedding-2-preview多模态)。
+走 Gemini API 路径（`gemini/gemini-embedding-2-preview`）时，每个输入元素都会返回**各自**的嵌入（索引为 `0..N-1`），与 OpenAI 的 `/embeddings` 语义一致。LiteLLM 会路由到 Gemini 的 `batchEmbedContents` 端点，为每个输入构造一个 `EmbedContentRequest`。Vertex AI 路径则不同，它会把所有部分合并为单一向量；参见 [Vertex AI 嵌入文档](https://docs.litellm.ai/docs/embedding/supported_embedding#gemini-embedding-2-preview多模态)。
 
 :::
 
@@ -529,7 +529,7 @@ print(response)
 **输入格式**：
 - **Data URI**：`data:image/png;base64,<encoded_data>`
 - **Gemini 文件引用**：`files/abc123`（预先通过 Gemini Files API 上传）
-- **文件内容块**：`{"type": "file", "file": {...}}`，与对话补全接受的块相同，适用于媒体部分需要显式 MIME 类型或视频片段的场景（见[下文](#视频片段与显式-mime-类型)）
+- **文件内容块**：`{"type": "file", "file": {...}}`，与对话补全接受的块相同，适用于媒体部分需要显式 MIME 类型或视频片段的场景（见[下文](https://docs.litellm.ai/docs/embedding/supported_embedding#视频片段与显式-mime-类型)）
 
 **支持的 MIME 类型**：`image/png`, `image/jpeg`, `audio/mpeg`, `audio/wav`, `video/mp4`, `video/quicktime`, `application/pdf`
 
@@ -621,7 +621,7 @@ curl -X POST http://localhost:4000/embeddings \
 </TabItem>
 </Tabs>
 
-这适合把多模态实体（例如带名称 + 照片的商品）表示为单一向量，供搜索与检索使用。仅 Gemini API 支持此用法；Vertex AI 无论输入形态如何，始终返回单一合并向量（参见 [Vertex AI 嵌入文档](../providers/vertex_embedding#gemini-embedding-2-preview多模态)）。
+这适合把多模态实体（例如带名称 + 照片的商品）表示为单一向量，供搜索与检索使用。仅 Gemini API 支持此用法；Vertex AI 无论输入形态如何，始终返回单一合并向量（参见 [Vertex AI 嵌入文档](https://docs.litellm.ai/docs/embedding/supported_embedding#gemini-embedding-2-preview多模态)）。
 
 #### 视频片段与显式 MIME 类型
 

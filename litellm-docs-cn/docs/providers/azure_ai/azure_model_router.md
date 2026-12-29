@@ -1,3 +1,9 @@
+---
+title: "通过 LiteLLM 使用 Azure Model Router"
+sidebar_label: "Azure Model Router"
+description: "在 Python SDK 或 AI 网关上，用 `azure_ai/model_router/` 前缀经 LiteLLM 调用 Azure Model Router：流式响应并追踪按模型计费的成本。"
+---
+
 # Azure Model Router
 
 Azure Model Router 是 Azure AI Foundry 中的一项功能，会根据你的需求自动把请求路由到最合适的可用模型。这样你只需一个端点，它就能为每个请求智能选出最优模型。

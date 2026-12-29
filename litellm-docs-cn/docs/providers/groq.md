@@ -1,7 +1,16 @@
+---
+title: "LiteLLM 上的 Groq API：Python SDK 与网关"
+sidebar_label: "Groq"
+description: "通过 Python SDK 或 AI 网关在 Groq 上运行 Llama 3.3、Llama 4 Scout 与 Maverick 以及 Qwen3，支持流式、工具、视觉与 Whisper 语音转写。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
 # Groq
+
+LiteLLM 通过 Python SDK 或 AI 网关，使用 `groq/` 前缀经同一个 OpenAI 格式 API 调用所有 Groq 模型，包括 Llama 对话模型与 Whisper 语音转文字。
+
 https://groq.com/
 
 :::tip
@@ -160,6 +169,10 @@ print(response)
 | openai/gpt-oss-120b | `completion(model="groq/openai/gpt-oss-120b", messages)` |
 | openai/gpt-oss-20b | `completion(model="groq/openai/gpt-oss-20b", messages)` |
 | openai/gpt-oss-safeguard-20b | `completion(model="groq/openai/gpt-oss-safeguard-20b", messages)` |
+
+## Groq 不接受的 OpenAI 参数
+
+<SinceVersion v="1.117.0" /> Groq 不支持 `prompt_cache_key`、`prompt_cache_retention`、`safety_identifier`、`modalities`、`audio`、`prediction` 与 `top_logprobs`。设置了其中任一参数的对话补全会抛出 `litellm.UnsupportedParamsError`；若开启了 [`drop_params`](../completion/drop_params)，则会不带该参数继续执行。开启 `drop_params` 后，对于 Groq 本身接受但会拒绝某些取值的参数，LiteLLM 也会丢弃被拒绝的取值：大于 1 的 `n`、`logprobs: true`、`store: true` 以及非空的 `logit_bias`。
 
 ## Groq 工具调用与函数调用示例
 

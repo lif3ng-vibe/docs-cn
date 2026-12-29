@@ -10,7 +10,7 @@ description: 逐步点击指南，将 Okta 智能体接入 LiteLLM，支持自�
 
 按照本指南将一个 Okta 应用接入 LiteLLM 智能体，并验证一次模型请求。如果你管理 Okta，请完成步骤 1，然后把签发者 URI、受众（audience）和 client ID 交给管理 LiteLLM 的人。如果你管理 LiteLLM，请在步骤 2–5 中使用这些值。任何 client secret 都请通过你的密钥管理器传递，不要与配置值放在一起。
 
-LiteLLM 不会从 Okta 导入或同步智能体。在步骤 3 中，请注册一个新智能体，或[把应用绑定到已有智能体](https://docs.litellm.ai/docs/proxy/agent_identity/okta_setup#bind-an-okta-app-to-an-existing-agent)。本指南覆盖直接的 Okta 访问令牌；令牌交换请参见 [Okta Cross App Access](./subagents_and_mcp.md#%E9%80%9A%E8%BF%87%E5%85%A5%E7%AB%99-okta-cross-app-accessid-jag%E8%B0%83%E7%94%A8-litellm%E4%BB%85-okta)。
+LiteLLM 不会从 Okta 导入或同步智能体。在步骤 3 中，请注册一个新智能体，或[把应用绑定到已有智能体](https://docs.litellm.ai/docs/proxy/agent_identity/okta_setup#bind-an-okta-app-to-an-existing-agent)。本指南覆盖直接的 Okta 访问令牌；令牌交换请参见 [Okta Cross App Access](./subagents_and_mcp.md#通过入站-okta-cross-app-accessid-jag调用-litellm仅-okta)。
 
 {/* TODO: Add a Loom walkthrough of the Okta console and LiteLLM setup. */}
 
@@ -42,7 +42,7 @@ LiteLLM 不会从 Okta 导入或同步智能体。在步骤 3 中，请注册一
    - **Audience**（例如 `api://litellm-gateway`）
 
 :::tip 直接令牌需要自定义授权服务器
-直接的 Okta 访问令牌要求自定义授权服务器 URL 带 `/oauth2/<server-id>`（例如 `https://acme.okta.com/oauth2/default`）。不带 `/oauth2/<server-id>` 的组织 URL（即 `https://acme.okta.com`）只能用于[入站 Okta Cross App Access（ID-JAG）](./subagents_and_mcp.md#%E9%80%9A%E8%BF%87%E5%85%A5%E7%AB%99-okta-cross-app-accessid-jag%E8%B0%83%E7%94%A8-litellm%E4%BB%85-okta)。LiteLLM 会拒绝在组织 URL 上以 `autonomous` 模式创建 Okta 智能体，或把智能体切换到这种配置，返回 400 <SinceVersion v="1.117.0" />。你需要改用自定义授权服务器的 issuer，或把 `execution_mode` 设为 `delegated` 或 `both`。
+直接的 Okta 访问令牌要求自定义授权服务器 URL 带 `/oauth2/<server-id>`（例如 `https://acme.okta.com/oauth2/default`）。不带 `/oauth2/<server-id>` 的组织 URL（即 `https://acme.okta.com`）只能用于[入站 Okta Cross App Access（ID-JAG）](./subagents_and_mcp.md#通过入站-okta-cross-app-accessid-jag调用-litellm仅-okta)。LiteLLM 会拒绝在组织 URL 上以 `autonomous` 模式创建 Okta 智能体，或把智能体切换到这种配置，返回 400 <SinceVersion v="1.117.0" />。你需要改用自定义授权服务器的 issuer，或把 `execution_mode` 设为 `delegated` 或 `both`。
 :::
 
 ### 1b. 为 LiteLLM 添加一个 scope

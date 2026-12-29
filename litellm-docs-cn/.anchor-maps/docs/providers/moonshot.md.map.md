@@ -10,3 +10,4 @@ Moonshot AI Limitations & LiteLLM Handling | Moonshot AI 限制与 LiteLLM 处�
 Temperature Range Limitation | Temperature 取值范围限制 | temperature-取值范围限制
 Temperature + Multiple Outputs Limitation | Temperature 与多输出组合的限制 | temperature-与多输出组合的限制
 Tool Choice "Required" Not Supported | Tool Choice "Required" 不受支持 | tool-choice-required-不受支持
+Latest model aliases | 最新模型别名 | 最新模型别名

@@ -82,7 +82,7 @@ curl -s http://localhost:4000/model/cost_map/source \
 | 场景 | 处理方式 | 详情 |
 |---|---|---|
 | 一个或少数几个部署需要不同的价格（协议价、区域变体、模型尚未收录） | 在 `model_info` 或 `litellm_params` 中为该部署设置价格 | [自定义 LLM 定价](./custom_pricing) |
-| Azure 或其他部署名无法标识底层模型 | 设置 `base_model`，让该部署使用该模型在价格表中的条目并持续获得其更新 | [自定义 LLM 定价](./custom_pricing#%E8%AE%BE%E7%BD%AE-base_model-%E4%BB%A5%E8%BF%BD%E8%B8%AA%E6%88%90%E6%9C%AC%E4%BE%8B%E5%A6%82-azure-%E9%83%A8%E7%BD%B2) |
+| Azure 或其他部署名无法标识底层模型 | 设置 `base_model`，让该部署使用该模型在价格表中的条目并持续获得其更新 | [自定义 LLM 定价](./custom_pricing#设置-base_model-以追踪成本例如-azure-部署) |
 | 不经代理直接使用 SDK | 启动时调用 `litellm.register_model()` | [Token 用量与成本](../completion/token_usage#9-register_model) |
 | 代理无法访问 GitHub | 把上游文件镜像到它能访问的 URL、S3 或 GCS 位置，并设置 `LITELLM_MODEL_COST_MAP_URL` | [物理隔离与出站受限的部署](https://docs.litellm.ai/docs/proxy/keep_prices_up_to_date#air-gapped-and-egress-restricted-deployments) |
 | 修正覆盖的模型太多，按部署配置已无法维护 | 自托管一份完整的价格表副本 | [自托管价格表](https://docs.litellm.ai/docs/proxy/keep_prices_up_to_date#serve-your-own-cost-map) |
@@ -176,8 +176,8 @@ URL 要设置在代理的进程环境中。保存在 `config.yaml` 的 `environm
 
 ## 提前公布的价格变动
 
-当提供商公布一个在未来某天生效的价格时，价格表条目会以 `scheduled_pricing` 记录它，LiteLLM 会在那个时间点切换到新费率，无需重载恰好落在正确时刻。代理仍然必须加载过包含该计划的表，这也是保持周期性重载开启的又一个理由。同一字段也适用于自定义表和 `register_model()`；参见[定时生效的价格](../provider_registration/add_model_pricing#%E7%A4%BA%E4%BE%8B)。
+当提供商公布一个在未来某天生效的价格时，价格表条目会以 `scheduled_pricing` 记录它，LiteLLM 会在那个时间点切换到新费率，无需重载恰好落在正确时刻。代理仍然必须加载过包含该计划的表，这也是保持周期性重载开启的又一个理由。同一字段也适用于自定义表和 `register_model()`；参见[定时生效的价格](../provider_registration/add_model_pricing#示例)。
 
 ## 故障排查
 
-如果重载后你期待的模型或价格仍然缺失，常见原因是该条目尚未合入 `main`，或各副本持有不同的修订版本。[重载价格数据后模型缺失](../troubleshoot/missing_model)对这两种情况都有讲解。如果某个请求被按 `$0` 或意外费率计费，参见[当请求成本为 $0 时](./model_cost_map#%E8%AF%B7%E6%B1%82%E4%BD%95%E6%97%B6%E8%AE%A1%E4%B8%BA-0)。
+如果重载后你期待的模型或价格仍然缺失，常见原因是该条目尚未合入 `main`，或各副本持有不同的修订版本。[重载价格数据后模型缺失](../troubleshoot/missing_model)对这两种情况都有讲解。如果某个请求被按 `$0` 或意外费率计费，参见[当请求成本为 $0 时](./model_cost_map#请求何时计为-0)。

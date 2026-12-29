@@ -1,3 +1,9 @@
+---
+title: "通过 LiteLLM 在 Python 中调用 Anyscale Endpoints API"
+sidebar_label: "Anyscale"
+description: "通过 LiteLLM Python SDK 查询 Anyscale Endpoints 上的 Llama 2、Mistral 7B Instruct 与 CodeLlama 34B 模型，支持标准与流式对话补全。"
+---
+
 # Anyscale
 https://app.endpoints.anyscale.com/
 

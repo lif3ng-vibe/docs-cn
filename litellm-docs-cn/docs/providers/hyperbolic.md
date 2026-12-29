@@ -1,3 +1,9 @@
+---
+title: "LiteLLM AI 网关上的 Hyperbolic API"
+sidebar_label: "Hyperbolic"
+description: "通过 Python SDK 或 AI 网关访问 Hyperbolic 的 DeepSeek V3、DeepSeek R1 与 Qwen 2.5 模型，支持流式、函数调用与自定义 API base。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

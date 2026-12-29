@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 上的 OpenAI 文本转语音"
+sidebar_label: "OpenAI - Text-to-speech"
+description: "通过 Python SDK 或 AI 网关，经 LiteLLM 的 /audio/speech 端点使用 OpenAI 文本转语音，支持异步调用与受支持的 TTS 模型。"
+---
+
 import Image from '@theme/IdealImage';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -14,7 +20,7 @@ import TabItem from '@theme/TabItem';
 | 回退（fallbacks） | ✅ | 在支持的模型之间生效 |
 | 负载均衡（load balancing） | ✅ | 在支持的模型之间生效 |
 | 防护栏（guardrails） | ✅ | 应用于输入文本 |
-| 支持的模型 | tts-1, tts-1-hd, gpt-4o-mini-tts | |
+| 支持的模型 | tts-1-1106, tts-1-hd-1106 | |
 
 ## **LiteLLM Python SDK 用法**
 ### 快速上手
@@ -28,7 +34,7 @@ os.environ["OPENAI_API_KEY"] = "sk-.."
 
 speech_file_path = Path(__file__).parent / "speech.mp3"
 response = speech(
-        model="openai/tts-1",
+        model="openai/tts-1-1106",
         voice="alloy",
         input="the quick brown fox jumped over the lazy dogs",
     )
@@ -47,7 +53,7 @@ os.environ["OPENAI_API_KEY"] = "sk-.."
 async def test_async_speech(): 
     speech_file_path = Path(__file__).parent / "speech.mp3"
     response = await aspeech(
-            model="openai/tts-1",
+            model="openai/tts-1-1106",
             voice="alloy",
             input="the quick brown fox jumped over the lazy dogs",
             api_base=None,
@@ -73,7 +79,7 @@ curl http://0.0.0.0:4000/v1/audio/speech \
   -H "Authorization: Bearer $LITELLM_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "tts-1",
+    "model": "tts-1-1106",
     "input": "The quick brown fox jumped over the lazy dog.",
     "voice": "alloy"
   }' \
@@ -83,9 +89,9 @@ curl http://0.0.0.0:4000/v1/audio/speech \
 **配置**
 
 ```bash
-- model_name: tts
+- model_name: tts-1-1106
   litellm_params:
-    model: openai/tts-1
+    model: openai/tts-1-1106
     api_key: os.environ/OPENAI_API_KEY
 ```
 
@@ -99,9 +105,8 @@ litellm --config /path/to/config.yaml
 
 | 模型 | 示例 |
 |-------|-------------|
-| tts-1 | speech(model="tts-1", voice="alloy", input="Hello, world!") |
-| tts-1-hd | speech(model="tts-1-hd", voice="alloy", input="Hello, world!") |
-| gpt-4o-mini-tts | speech(model="gpt-4o-mini-tts", voice="alloy", input="Hello, world!") |
+| tts-1-1106 | speech(model="tts-1-1106", voice="alloy", input="Hello, world!") |
+| tts-1-hd-1106 | speech(model="tts-1-hd-1106", voice="alloy", input="Hello, world!") |
 
 
 ## ✨ 企业版 LiteLLM 代理——设置最大请求文件大小
@@ -109,9 +114,9 @@ litellm --config /path/to/config.yaml
 当你想限制发送到 `audio/transcriptions` 的请求文件大小时，可以使用这一配置。
 
 ```yaml
-- model_name: whisper
+- model_name: gpt-transcribe
   litellm_params:
-    model: whisper-1
+    model: gpt-transcribe
     api_key: sk-*******
     max_file_size_mb: 0.00001 # 👈 max file size in MB  (Set this intentionally very small for testing)
   model_info:
@@ -123,7 +128,7 @@ litellm --config /path/to/config.yaml
 curl --location 'http://localhost:4000/v1/audio/transcriptions' \
 --header "Authorization: Bearer $LITELLM_API_KEY" \
 --form 'file=@"/Users/ishaanjaffer/Github/litellm/tests/gettysburg.wav"' \
---form 'model="whisper"'
+--form 'model="gpt-transcribe"'
 ```
 
 

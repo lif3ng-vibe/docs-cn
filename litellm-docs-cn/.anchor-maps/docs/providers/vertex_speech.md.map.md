@@ -3,6 +3,7 @@ Chirp3 HD Voices | Chirp3 HD 音色 | chirp3-hd-音色
 Quick Start | 快速上手 | 快速上手
 LiteLLM Python SDK | LiteLLM Python SDK | litellm-python-sdk
 LiteLLM AI Gateway | LiteLLM AI 网关 | litellm-ai-网关
+Regional Endpoints | 区域端点 | 区域端点
 Voice Mapping | 音色映射 | 音色映射
 Using Google Cloud Voices Directly | 直接使用 Google Cloud 音色 | 直接使用-google-cloud-音色
 LiteLLM Python SDK | LiteLLM Python SDK | litellm-python-sdk

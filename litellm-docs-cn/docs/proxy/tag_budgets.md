@@ -305,7 +305,7 @@ curl -X POST 'http://0.0.0.0:4000/chat/completions' \
 
 还有几类路由因已知缺陷而以同样方式跳过映射：`/v1/evals` 各路由，以及带有提供商前缀、但前缀并非某个[透传路由](../pass_through/intro)名称的批处理与文件请求，例如 `/litellm_proxy/v1/batches`、`/hosted_vllm/v1/files` 或 `/xai/v1/batches`。前缀确实是透传路由名称的（如 `/openai/`、`/azure/`、`/vertex_ai/`、`/bedrock/` 或 `/openai_like/`）则会被映射。`/v1/batches` 与 `/v1/files` 也会被映射：它们从请求中挑选提供商，例如上传时的 `target_model_names`、`custom-llm-provider` 请求头或 `custom_llm_provider` 字段，请求没有指明时则发给 OpenAI。
 
-后台发起的 `/v1/responses` 调用会沿用创建它的请求所映射的标签，因此即使后续的读取请求不带 baggage，它完成时计费的花费也会记到该标签上。输入文件在上传时带了 `target_model_names` 的批处理，也会以同样方式保留批处理创建请求的标签。提供商执行该批处理时，其花费由[批处理成本轮询器](./managed_batches#%E5%8F%AF%E8%A7%82%E6%B5%8B%E6%80%A7)写入，该轮询器每隔 `proxy_batch_polling_interval` 秒运行一次（默认一小时），每次运行最多处理 `MAX_OBJECTS_PER_POLL_CYCLE` 个批处理，因此标签预算要在批处理完成之后一段时间才能看到这笔花费。输入文件上传时未带 `target_model_names` 的 OpenAI 批处理，则在取回它的 `GET /v1/batches/{batch_id}` 调用上计费，这笔花费不带映射标签。
+后台发起的 `/v1/responses` 调用会沿用创建它的请求所映射的标签，因此即使后续的读取请求不带 baggage，它完成时计费的花费也会记到该标签上。输入文件在上传时带了 `target_model_names` 的批处理，也会以同样方式保留批处理创建请求的标签。提供商执行该批处理时，其花费由[批处理成本轮询器](./managed_batches#可观测性)写入，该轮询器每隔 `proxy_batch_polling_interval` 秒运行一次（默认一小时），每次运行最多处理 `MAX_OBJECTS_PER_POLL_CYCLE` 个批处理，因此标签预算要在批处理完成之后一段时间才能看到这笔花费。输入文件上传时未带 `target_model_names` 的 OpenAI 批处理，则在取回它的 `GET /v1/batches/{batch_id}` 调用上计费，这笔花费不带映射标签。
 
 映射标签只驱动花费追踪与预算。在 `enable_tag_filtering` 之下，它们绝不会用于选择部署、附加标签范围的策略或选择标签模式的防护栏，除非调用方、密钥、团队或项目本身已带有相同标签。`reject_clientside_metadata_tags` 不会拦截映射标签，因为它们由管理员配置。不过 baggage 值仍由客户端选择，因此任何密钥都可以发送其他服务的值并花掉该标签的预算，而 `tag_prefix` 规则允许调用方挑选该前缀下的任意标签。要限制调用方只能使用你创建的标签，请使用精确 `value` 规则或 `require_budgeted_tag`。
 

@@ -4,6 +4,7 @@ LiteLLM Python SDK | LiteLLM Python SDK | litellm-python-sdk
 LiteLLM AI Gateway | LiteLLM AI 网关 | litellm-ai-网关
 Supported Params | 支持的参数 | 支持的参数
 Usage and Cost Tracking | 用量与成本追踪 | 用量与成本追踪
+Chirp 3 Transcription | Chirp 3 转写 | chirp-3-转写
 Chirp Realtime Transcription | Chirp 实时转写 | chirp-实时转写
 1. Install the Speech-to-Text client | 1. 安装 Speech-to-Text 客户端 | 1-安装-speech-to-text-客户端
 2. Add the model to your config | 2. 在配置中添加模型 | 2-在配置中添加模型

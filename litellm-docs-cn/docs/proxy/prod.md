@@ -33,12 +33,12 @@ import GitHubSourceCard from '@site/src/components/GitHubSourceCard';
 
 在承接生产流量之前，先落实这些基线控制项。完整的加固指南见[安全最佳实践](./security_best_practices.md)。
 
-- **不要把网关暴露在公网上。** 将 LiteLLM 部署在内部负载均衡器、私有 Ingress 或 VPN 之后的私有网络（VPC 或 VNet）中，并把 PostgreSQL 和 Redis 放在没有公网端点的私有子网。如果外部客户端必须访问它，请在前置一个带 IP 白名单或 mTLS 的反向代理或 API 网关，收敛暴露的路由，并让管理界面不落在公网边缘。见[限制网络访问](./security_best_practices.md#5-restrict-network-access)与[云上部署](./deploy/cloud/overview.md)。
-- **为登录限流设置 `trusted_proxy_ranges`。** 把 `general_settings.trusted_proxy_ranges` 配置为你的负载均衡器或 Ingress 的 CIDR 网段（客户端直连时设为 `[]`），这样按 IP 统计的管理界面登录限流才会生效。见[限制管理界面登录失败次数](./security_best_practices.md#limit-failed-admin-ui-sign-in-attempts)。
-- **禁用环境凭据登录与公开 API 文档。** 创建独立的 `proxy_admin` 账户（或接入 SSO），设置 `disable_env_credential_login: true`，并设置 `NO_DOCS="True"` 和 `NO_OPENAPI="True"`，让 `/` 与 `/openapi.json` 不会在未认证的情况下暴露。见[禁用管理界面的环境凭据登录](./security_best_practices.md#disable-environment-credential-login-to-the-admin-ui)与[禁用 API 文档](./security_best_practices.md#9-disable-api-documentation-in-production)。
-- **把主密钥与 salt key 存进密钥管理器。** 通过你的密钥存储设置 `LITELLM_MASTER_KEY` 和 `LITELLM_SALT_KEY`，而不是写进 `config.yaml`；添加模型之后不要更改 salt key。见[设置主密钥](#设置主密钥)、[设置 salt key](#设置-salt-key)与[保护密钥并审查审计日志](./security_best_practices.md#6-protect-secrets-and-review-audit-logs)。
-- **固定并校验发布版本。** 部署不可变的版本标签或镜像 digest，并在上线前校验镜像签名。见[运行受支持的稳定版本](./security_best_practices.md#2-run-a-supported-stable-release)、[镜像校验](./docker_image_security.md)与[升级指南](./upgrade_guide.md)。
-- **限制存储与导出的内容。** 对敏感工作负载，保持提示词存储与消息日志关闭、对回调脱敏，并为花费日志与备份设置保留期。见[回调脱敏](./logging.md#redact-messages-response-content)、[花费日志存储](./ui_logs.md)与[添加防护栏](./security_best_practices.md#8-add-guardrails-for-sensitive-workloads-optional)。
+- **不要把网关暴露在公网上。** 将 LiteLLM 部署在内部负载均衡器、私有 Ingress 或 VPN 之后的私有网络（VPC 或 VNet）中，并把 PostgreSQL 和 Redis 放在没有公网端点的私有子网。如果外部客户端必须访问它，请在前置一个带 IP 白名单或 mTLS 的反向代理或 API 网关，收敛暴露的路由，并让管理界面不落在公网边缘。见[限制网络访问](./security_best_practices.md#5-限制网络访问)与[云上部署](./deploy/cloud/overview.md)。
+- **为登录限流设置 `trusted_proxy_ranges`。** 把 `general_settings.trusted_proxy_ranges` 配置为你的负载均衡器或 Ingress 的 CIDR 网段（客户端直连时设为 `[]`），这样按 IP 统计的管理界面登录限流才会生效。见[限制管理界面登录失败次数](./security_best_practices.md#限制管理界面登录失败次数)。
+- **禁用环境凭据登录与公开 API 文档。** 创建独立的 `proxy_admin` 账户（或接入 SSO），设置 `disable_env_credential_login: true`，并设置 `NO_DOCS="True"` 和 `NO_OPENAPI="True"`，让 `/` 与 `/openapi.json` 不会在未认证的情况下暴露。见[禁用管理界面的环境凭据登录](./security_best_practices.md#禁用环境变量凭据登录管理界面admin-ui)与[禁用 API 文档](./security_best_practices.md#9-在生产环境禁用-api-文档)。
+- **把主密钥与 salt key 存进密钥管理器。** 通过你的密钥存储设置 `LITELLM_MASTER_KEY` 和 `LITELLM_SALT_KEY`，而不是写进 `config.yaml`；添加模型之后不要更改 salt key。见[设置主密钥](#设置主密钥)、[设置 salt key](#设置-salt-key)与[保护密钥并审查审计日志](./security_best_practices.md#6-保护密钥并审查审计日志)。
+- **固定并校验发布版本。** 部署不可变的版本标签或镜像 digest，并在上线前校验镜像签名。见[运行受支持的稳定版本](./security_best_practices.md#2-运行受支持的稳定版本)、[镜像校验](./docker_image_security.md)与[升级指南](./upgrade_guide.md)。
+- **限制存储与导出的内容。** 对敏感工作负载，保持提示词存储与消息日志关闭、对回调脱敏，并为花费日志与备份设置保留期。见[回调脱敏](./logging.md#脱敏消息与响应内容)、[花费日志存储](./ui_logs.md)与[添加防护栏](./security_best_practices.md#8-为敏感工作负载添加防护栏可选)。
 
 ## 配置
 
@@ -73,7 +73,7 @@ general_settings:
 
 ### 调优跨 Pod 的配置重载
 
-设置 `store_model_in_db: true` 后，每个 Pod 会通过后台任务轮询数据库，与运行期添加的配置（模型、凭据、防护栏（guardrails）、通用设置等）保持同步。Pod 之间没有推送机制；配置变更后，Pod 最多在一个轮询周期内收敛。该周期默认 30 秒且可调整：需要更快收敛就调小；大量 Pod 打到繁忙数据库上时，可以调大以减轻负载。同一周期也决定了 Pod 重新读取[存放在存储桶中的配置](./configs#%E5%AD%98%E5%82%A8%E6%A1%B6%E9%85%8D%E7%BD%AE%E5%8F%98%E6%9B%B4%E6%97%A0%E9%9C%80%E9%87%8D%E5%90%AF%E5%8D%B3%E5%8F%AF%E7%94%9F%E6%95%88)的频率。
+设置 `store_model_in_db: true` 后，每个 Pod 会通过后台任务轮询数据库，与运行期添加的配置（模型、凭据、防护栏（guardrails）、通用设置等）保持同步。Pod 之间没有推送机制；配置变更后，Pod 最多在一个轮询周期内收敛。该周期默认 30 秒且可调整：需要更快收敛就调小；大量 Pod 打到繁忙数据库上时，可以调大以减轻负载。同一周期也决定了 Pod 重新读取[存放在存储桶中的配置](./configs#存储桶配置变更无需重启即可生效)的频率。
 
 ```yaml
 general_settings:

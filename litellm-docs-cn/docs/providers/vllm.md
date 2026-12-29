@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 搭配 vLLM：自托管模型配置"
+sidebar_label: "vLLM"
+description: "通过 `hosted_vllm/` 前缀和你的 api_base，在 Python SDK 或 AI 网关中经 LiteLLM 调用托管的 vLLM 服务器，可用于对话、嵌入与重排序。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
@@ -678,7 +684,7 @@ def default_pt(messages):
     return " ".join(message["content"] for message in messages)
 ```
 
-[LiteLLM 提示词模板的实现代码](https://github.com/BerriAI/litellm/blob/main/litellm/llms/prompt_templates/factory.py)
+[LiteLLM 提示词模板的实现代码](https://github.com/BerriAI/litellm/blob/main/litellm/litellm_core_utils/prompt_templates/factory.py)
 
 
 #### 已内置提示词模板的模型

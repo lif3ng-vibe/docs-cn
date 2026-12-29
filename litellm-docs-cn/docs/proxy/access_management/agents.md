@@ -7,17 +7,17 @@ description: 管理团队与应用的智能体访问权限。
 
 {/* keep-version-note */}
 
-以[代理管理员](../access_control.md#%E5%85%A8%E5%B1%80%E4%BB%A3%E7%90%86%E8%A7%92%E8%89%B2)身份登录，并[注册你的智能体](../../a2a.md#%E6%B7%BB%E5%8A%A0%E6%99%BA%E8%83%BD%E4%BD%93)。
+以[代理管理员](../access_control.md#全局代理角色)身份登录，并[注册你的智能体](../../a2a.md#添加智能体)。
 
 ## 为团队授权
 
 打开 **Teams → Create Team**，展开 **Agent Settings**，选择 **Allowed Agents**，然后创建团队。
 
-要在多个团队之间复用同一份智能体列表，可以为团队分配[访问组](../access_groups.md#5-%E5%B0%86%E8%AE%BF%E9%97%AE%E7%BB%84%E6%8C%82%E5%88%B0%E5%9B%A2%E9%98%9F%E4%B8%8A)。
+要在多个团队之间复用同一份智能体列表，可以为团队分配[访问组](../access_groups.md#5-将访问组挂到团队上)。
 
 ## 为应用授权
 
-打开 **Virtual Keys → Create New Key**，为密钥命名并选择所属团队。在 **Agent Settings** 下勾选该应用需要的智能体，然后点击 **Create Key**。生产环境的应用请改用[服务账号密钥](../service_accounts.md#%E7%94%A8%E6%B3%95)。
+打开 **Virtual Keys → Create New Key**，为密钥命名并选择所属团队。在 **Agent Settings** 下勾选该应用需要的智能体，然后点击 **Create Key**。生产环境的应用请改用[服务账号密钥](../service_accounts.md#用法)。
 
 [![已展开 Allowed Agents 选择器的 Agent Settings 设置面板](../../../img/agent_key.png)](../../../img/agent_key.png "查看完整大图")
 

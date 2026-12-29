@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 上的 EmpirioLabs AI API：配置"
+sidebar_label: "EmpirioLabs AI"
+description: "通过 LiteLLM Python SDK 或 AI 网关调用 EmpirioLabs AI 托管的 Qwen3.7、DeepSeek V4、GLM-5.1 与 Kimi K2.6，支持流式与 reasoning_effort。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

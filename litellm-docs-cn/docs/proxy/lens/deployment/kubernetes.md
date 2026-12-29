@@ -22,7 +22,7 @@ helm upgrade --install lens oci://ghcr.io/berriai/charts/lens \
 
 Argo CD 等 GitOps 工具在没有集群访问权限的情况下渲染 chart，此时自动生成的凭据会在每次同步时发生变化。这类场景请使用[预置的 Secret](./storage.md#gitops)
 
-首次启动时，Lens Pod 会停留在 `Init` 状态，直到内置的 ClickHouse 开始响应。如果使用你自己的 ClickHouse，Lens 会不断重启，直到连接成功。持续失败时，请进行[存储与启动诊断](./configuration.md#%E6%95%85%E9%9A%9C%E6%8E%92%E6%9F%A5)
+首次启动时，Lens Pod 会停留在 `Init` 状态，直到内置的 ClickHouse 开始响应。如果使用你自己的 ClickHouse，Lens 会不断重启，直到连接成功。持续失败时，请进行[存储与启动诊断](./configuration.md#故障排查)
 
 ## 暴露 Lens {#ingress}
 

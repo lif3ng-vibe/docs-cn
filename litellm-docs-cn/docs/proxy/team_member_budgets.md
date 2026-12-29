@@ -54,4 +54,4 @@ curl -X POST "$LITELLM_BASE_URL/team/update" \
 | `budget_duration` | `/team/member_add`、`/team/member_update` | 成员自有预算的重置周期。在 `/team/member_update` 上覆盖默认值的预算沿用默认值的周期；否则不带 `budget_duration` 的预算永不重置。 |
 | `team_memberships` | `GET /team/info?team_id=<team_id>` 响应 | 每个成员的当前周期 `spend`、`total_spend`、`litellm_budget_table` 中的预算，以及 `budget_source`（取值为 `team_default`、`custom` 或 `none`）。 |
 
-[预算功能](./budgets.md#%E9%A2%84%E7%AE%97%E5%8A%9F%E8%83%BD)列出了哪些范围支持窗口、结转、告警等功能。
+[预算功能](./budgets.md#预算功能)列出了哪些范围支持窗口、结转、告警等功能。

@@ -195,7 +195,7 @@ curl http://0.0.0.0:4000/v1/audio/speech \
   --output gemini_speech.mp3
 ```
 
-从 v1.107.0 起，`alloy` 这类 OpenAI 音色名称会映射到 Gemini 的预置音色（`alloy` 对应 `Kore`）。如果想直接指定，可以传入 `Kore`、`Puck` 这类 Gemini 音色名称；完整映射见 [Gemini 提供商文档](./providers/gemini#音色名称)。
+从 v1.107.0 起，`alloy` 这类 OpenAI 音色名称会映射到 Gemini 的预置音色（`alloy` 对应 `Kore`）。如果想直接指定，可以传入 `Kore`、`Puck` 这类 Gemini 音色名称；完整映射见 [Gemini 提供商文档](https://docs.litellm.ai/docs/providers/gemini#音色名称)。
 
 ### Vertex AI 文本转语音
 

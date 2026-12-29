@@ -1,3 +1,9 @@
+---
+title: "LiteLLM AI 网关上的 Together AI API"
+sidebar_label: "Together AI"
+description: "在 Together AI 上调用 Llama、CodeLlama、Qwen 与 GLM 模型，用 chat_template_kwargs 切换 thinking，使用 -latest 别名，并通过 LiteLLM 重排序文档。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
@@ -75,6 +81,20 @@ TogetherAI 使用示例——注意：LiteLLM 支持部署在 TogetherAI 上的�
 | Austism/chronos-hermes-13b          | `completion('together_ai/Austism/chronos-hermes-13b', messages)`          | `os.environ['TOGETHERAI_API_KEY']` |
 | upstage/SOLAR-0-70b-16bit           | `completion('together_ai/upstage/SOLAR-0-70b-16bit', messages)`           | `os.environ['TOGETHERAI_API_KEY']` |
 | WizardLM/WizardLM-70B-V1.0          | `completion('together_ai/WizardLM/WizardLM-70B-V1.0', messages)`          | `os.environ['TOGETHERAI_API_KEY']` |
+
+## 最新模型别名
+
+<SinceVersion v="1.109.0" />
+
+`together_ai/<family>-latest` 名称会跟随模型系列演进，LiteLLM 会把它们指向更新的模型，因此你的应用始终使用同一个模型字符串。用法与任何其他 Together AI 模型名一致。LiteLLM 会向 Together AI 发送当前的目标模型，并按该模型的价格计费。别名的工作方式与跨提供商的完整列表见[最新模型别名](https://docs.litellm.ai/docs/model_latest_aliases)。
+
+| 别名 | 模型系列 |
+| --- | --- |
+| `together_ai/kimi-latest` | Kimi |
+| `together_ai/glm-latest` | GLM |
+| `together_ai/glm-flash-latest` | GLM Flash |
+| `together_ai/deepseek-pro-latest` | DeepSeek Pro |
+| `together_ai/qwen-flash-latest` | Qwen Flash |
 
 
 ## 提示词模板
