@@ -217,7 +217,7 @@ curl -X POST 'http://0.0.0.0:4000/key/generate' \
 ```
 
 ```shell
-# {"permissions":{"pii_masking":true},"key":"sk-jNm1Zar7XfNdZXp49Z1kSQ"}  
+# {"permissions":{"pii_masking":true},"key":"sk-your-key"}  
 ```
 
 </TabItem>
@@ -228,13 +228,13 @@ curl --location 'http://0.0.0.0:4000/key/update' \
     --header "Authorization: Bearer $LITELLM_API_KEY" \
     --header 'Content-Type: application/json' \
     --data '{
-        "key": "sk-jNm1Zar7XfNdZXp49Z1kSQ",
+        "key": "sk-your-key",
         "permissions": {"pii_masking": true}
 }'
 ```
 
 ```shell
-# {"permissions":{"pii_masking":true},"key":"sk-jNm1Zar7XfNdZXp49Z1kSQ"}  
+# {"permissions":{"pii_masking":true},"key":"sk-your-key"}  
 ```
 
 </TabItem>
@@ -244,14 +244,14 @@ curl --location 'http://0.0.0.0:4000/key/update' \
 
 ```shell
 curl --location 'http://0.0.0.0:4000/chat/completions' \
-    --header 'Authorization: Bearer sk-jNm1Zar7XfNdZXp49Z1kSQ' \
+    --header 'Authorization: Bearer sk-your-key' \
     --header 'Content-Type: application/json' \
     --data '{
     "model": "llama3",
     "messages": [
         {
         "role": "user",
-        "content": "does my phone number look correct - +1 412-612-9992"
+        "content": "does my phone number look correct - +1 202-555-0123"
         }
     ]
 }'
@@ -305,10 +305,10 @@ curl --location 'http://0.0.0.0:4000/chat/completions' \
 }
 ```
 
-在回调写入的服务器日志中，应该看不到 `+1 412-612-9992`。
+在回调写入的服务器日志中，应该看不到 `+1 202-555-0123`。
 
 :::info
-本次请求运行了 `pii_masking` 防护栏，因为 API 密钥 sk-jNm1Zar7XfNdZXp49Z1kSQ 设置了 `"permissions": {"pii_masking": true}`
+本次请求运行了 `pii_masking` 防护栏，因为 API 密钥 sk-your-key 设置了 `"permissions": {"pii_masking": true}`
 :::
 
 

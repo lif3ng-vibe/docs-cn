@@ -70,7 +70,7 @@ litellm --config /path/to/config.yaml
 
 :::tip
 
-想限制只有你的公司域名可以访问，请在 `litellm_jwtauth` 下添加 `user_allowed_email_domain: "yourcompany.com"`。所有可用的 claim 映射与访问控制见[基于 JWT 的认证](../proxy/token_auth)。
+想限制只有你的公司域名可以访问，请在 `litellm_jwtauth` 下添加 `user_allowed_email_domain: "yourcompany.com"`。claim 查找见 [JWT 身份映射](../proxy/jwt_user_team_auth)，访问控制见 [JWT 权限](../proxy/access_management/jwt_permissions)。
 
 :::
 
@@ -183,7 +183,8 @@ done
 
 ## 相关文档
 
-- [OIDC - 基于 JWT 的认证](../proxy/token_auth)：所有 `litellm_jwtauth` 选项
+- [JWT 配置参考](../proxy/jwt_auth_reference)：令牌校验与身份 claim
+- [JWT 权限](../proxy/access_management/jwt_permissions)：角色、作用域与路由
 - [JWT → 虚拟密钥映射](../proxy/jwt_key_mapping)：按用户密钥、预算与模型访问
 - [预配身份与签发密钥](../proxy/identity_provisioning)：JWT 认证、SCIM 与密钥自动注册如何配合
 - [Claude Code Gateway（SSO 登录）](./claude_code_gateway)：开发者经由代理的 SSO 用 `/login` 登录，无需辅助脚本

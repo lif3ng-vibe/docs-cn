@@ -50,6 +50,7 @@ response = litellm.completion(
 - `compression_ratio`：被移除 Token 的占比
 - `cache`：存根键到原始完整内容的键值映射
 - `tools`：用于按需还原的检索工具定义（`litellm_content_retrieve`）
+- `compression_skipped_reason`：仅在消息原样返回时出现，例如 `below_trigger`；或当压缩后的消息加上检索工具并不会比原文更小时为 `no_savings`
 
 ## 参数
 
@@ -68,6 +69,8 @@ response = litellm.completion(
 - 系统消息、最后一条用户消息和最后一条助手消息始终保留。
 - 如果某条相关消息放不进剩余预算，`compress()` 可能保留其截断版本。
 - 被压缩掉的内容不会丢失；它们存放在 `cache` 中，可凭 `litellm_content_retrieve` 取回。
+- 使用 `CallTypes.anthropic_messages` 时，工具调用保留在对话中。当较早的工具交互放不进目标预算时，只有其工具结果文本被替换成存根，模型可凭 `litellm_content_retrieve` 读回完整结果。
+- 使用 `CallTypes.anthropic_messages` 时，包含图像或文档的消息会整条发送，即使放不进目标预算。
 
 ## 处理检索工具调用
 
@@ -101,6 +104,16 @@ litellm_settings:
 3. 检测模型响应中的检索类 `tool_use` 块。
 4. 从压缩缓存中解析检索键。
 5. 借助 agentic 循环重新调用模型，并返回最终答案。
+
+LiteLLM 只压缩它能够应答检索工具、且压缩后对话仍然有效的请求。以下请求会原样发送：
+
+- 提供商不经原生 Anthropic Messages API 调用的部署，例如 OpenAI、Gemini 或 Bedrock Converse。若要压缩自行提供 `/v1/messages` 服务的自托管模型，可在部署的 `model_info` 中设置 `supported_endpoints: ["/v1/messages"]`。
+- 模型会进行思考（thinking）的流式请求，无论是请求显式开启思考，还是模型默认就会思考。
+- 在把思考块绑定到对话历史的模型上（模型映射表或部署 `model_info` 中的 `supports_thinking_block_binding`），任何模型会思考的请求——无论是否流式——都会原样发送。
+
+当 LiteLLM 统计到的输入 Token 超过模型上下文窗口的一半时，被排除消息中的图像和文档也会被替换成存根，且这些消息只有文本部分可被读回。
+
+这些规则暂不适用于 GitHub Copilot 部署，它们仍沿用较早的压缩行为。
 
 ## 性能
 
@@ -151,5 +164,5 @@ python tests/eval_swe_bench.py --model {{openai_large}} --problems 10 \
 ### 运行 HumanEval 风格评测
 
 ```bash
-python scripts/eval_compression.py --model {{openai_large}} --problems 5
+python litellm/scripts/eval_compression.py --model {{openai_large}} --problems 5
 ```

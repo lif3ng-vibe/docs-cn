@@ -1,3 +1,9 @@
+---
+title: "LiteLLM AI 网关的 AgentOps 追踪"
+sidebar_label: "AgentOps"
+description: "通过 OpenTelemetry v2 与 config.yaml 回调，把 LiteLLM 追踪记录从 Python SDK 或 AI 网关发送到 AgentOps，以及 AgentOps 接收的 gen_ai span。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

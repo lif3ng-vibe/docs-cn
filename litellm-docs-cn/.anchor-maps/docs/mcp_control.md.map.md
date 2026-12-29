@@ -32,6 +32,7 @@ Usage Examples | 使用示例 | 使用示例
 ## Per-entity Tool-Level Permissions {#per-entity-tool-level-permissions} | 按实体划分的工具级权限 {#per-entity-tool-level-permissions} | per-entity-tool-level-permissions
 ### `mcp_tool_permissions` API | `mcp_tool_permissions` API | mcp_tool_permissions-api
 ### Entitling a person rather than a credential {#per-user-tool-permissions} | 授权给人，而非授权给凭证 {#per-user-tool-permissions} | per-user-tool-permissions
+### Let a user's grant add to the team's | 让用户的授权叠加到团队授权上 | 让用户的授权叠加到团队授权上
 ## Rate Limiting per MCP Server | MCP 服务器级速率限制 | mcp-服务器级速率限制
 ### Global limit on an MCP server | MCP 服务器上的全局限额 | mcp-服务器上的全局限额
 ## Dashboard View Modes | 仪表板视图模式 | 仪表板视图模式

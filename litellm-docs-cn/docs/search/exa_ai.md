@@ -1,4 +1,12 @@
+---
+title: "LiteLLM 的 Exa AI 搜索 API：Python 与网关"
+sidebar_label: "Exa AI Search"
+description: "把 Exa AI 搜索接入 LiteLLM：在 Python SDK 中调用 search() 或在 AI 网关上调用 /v1/search，支持神经搜索或关键词搜索与结果高亮。"
+---
+
 # Exa AI 搜索
+
+[Exa](https://exa.ai) 是一个面向 AI 应用构建的搜索引擎，支持神经（基于嵌入）搜索与关键词搜索；LiteLLM 通过 Python SDK 中的一个 `search()` 调用与 AI 网关上的 `/v1/search` 端点将其暴露出来。
 
 **获取 API 密钥：** [https://exa.ai](https://exa.ai)
 

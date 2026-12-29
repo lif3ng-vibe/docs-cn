@@ -1,3 +1,9 @@
+---
+title: "LiteLLM Python SDK 的 Slack 日志记录"
+sidebar_label: "Slack"
+description: "用一个自定义回调把 LiteLLM Python SDK 的调用结果发到 Slack 频道，把每个响应发送到你创建的 Slack incoming webhook URL。"
+---
+
 import Image from '@theme/IdealImage';
 
 # Slack

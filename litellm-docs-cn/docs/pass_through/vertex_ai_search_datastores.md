@@ -85,3 +85,7 @@ for result in response.json().get("results", []):
     data = result["document"]["derivedStructData"]
     print(f"{data['title']}: {data['link']}")
 ```
+
+## 搜索回退
+
+[在 YAML 中配置的向量存储回退](../completion/knowledgebase.md#define-vector-store-fallbacks)同样支持原生数据存储的 `:search` 请求。回退目标必须是 `vertex_ai/search_api` 数据存储；引擎（engine）路由与写入请求不会回退。

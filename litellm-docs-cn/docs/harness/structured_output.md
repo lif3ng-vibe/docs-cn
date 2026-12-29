@@ -1,8 +1,10 @@
 ---
-title: 结构化输出
+title: litellm.agent() 的结构化输出
+sidebar_label: 结构化输出
+description: 向 litellm.agent() 传入 Pydantic 模型，校验最终答案并从结果中读取带类型的数据。
 ---
 
-# 结构化输出
+# `litellm.agent()` 的结构化输出
 
 把 Pydantic 模型作为 `output=` 传入。运行时照常工作，最终答案会被校验进 `result.output`。
 

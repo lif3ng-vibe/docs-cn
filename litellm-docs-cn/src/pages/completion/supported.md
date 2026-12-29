@@ -4,11 +4,8 @@
 
 | 模型名称       | 函数调用                          | 所需环境变量                |
 |------------------|----------------------------------------|--------------------------------------|
-| gpt-3.5-turbo    | `completion('gpt-3.5-turbo', messages)` | `os.environ['OPENAI_API_KEY']`       |
-| gpt-3.5-turbo-16k    | `completion('gpt-3.5-turbo-16k', messages)` | `os.environ['OPENAI_API_KEY']`       |
-| gpt-3.5-turbo-16k-0613    | `completion('gpt-3.5-turbo-16k-0613', messages)` | `os.environ['OPENAI_API_KEY']`       |
-| gpt-4            | `completion('gpt-4', messages)`         | `os.environ['OPENAI_API_KEY']`       |
-| gpt-5-pro        | `completion('gpt-5-pro', messages)`    | `os.environ['OPENAI_API_KEY']`       |
+| gpt-5.5          | `completion('gpt-5.5', messages)`       | `os.environ['OPENAI_API_KEY']`       |
+| gpt-5.5-pro      | `completion('gpt-5.5-pro', messages)`  | `os.environ['OPENAI_API_KEY']`       |
 
 ## Azure OpenAI 对话补全模型
 调用 Azure 时，需在 `model` 前加上 `azure/` 前缀。如果你的 Azure 部署（deployment）名称为 `gpt-v-2`，则将 `model` 设为 `azure/gpt-v-2`。
@@ -22,7 +19,7 @@
 
 | 模型名称       | 函数调用                              | 所需环境变量                |
 |------------------|--------------------------------------------|--------------------------------------|
-| text-davinci-003 | `completion('text-davinci-003', messages)` | `os.environ['OPENAI_API_KEY']`       |
+| gpt-5.4-mini | `completion('text-completion-openai/gpt-5.4-mini', messages)` | `os.environ['OPENAI_API_KEY']`       |
 
 ### Cohere 模型
 

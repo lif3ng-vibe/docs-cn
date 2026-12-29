@@ -11,7 +11,7 @@ description: 使用 lite configure 将 Claude Code 或 Codex 接入团队的 Aut
 ## 1. 安装 LiteLLM CLI
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/BerriAI/litellm/main/scripts/install-cli.sh | sh
+curl -fsSL https://raw.githubusercontent.com/BerriAI/litellm/main/litellm/scripts/install-cli.sh | sh
 ```
 
 其他安装方式参见 [LiteLLM Proxy CLI](/docs/proxy/management_cli#快速上手)。

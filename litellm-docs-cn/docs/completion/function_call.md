@@ -24,8 +24,8 @@ assert litellm.supports_parallel_function_calling(model="gpt-4") == False
 ## 并行函数调用
 并行函数调用指模型同时发起多个函数调用的能力，这些调用产生的效果与结果可以并行处理。
 
-## 快速上手：gpt-3.5-turbo-1106
-<a target="_blank" href="https://colab.research.google.com/github/BerriAI/litellm/blob/main/cookbook/Parallel_function_calling.ipynb">
+## 快速上手
+<a target="_blank" href="https://colab.research.google.com/github/BerriAI/litellm/blob/89a6b5fbb26b632ef0faf633b0d3cf317d73deaa/cookbook/Parallel_function_calling.ipynb">
   <img src="https://colab.research.google.com/assets/colab-badge.svg" alt="在 Colab 中打开"/>
 </a>
 
@@ -36,7 +36,7 @@ assert litellm.supports_parallel_function_calling(model="gpt-4") == False
 - 第 3 步：把 `get_current_weather` 函数的运行结果发回给模型
 
 
-### 完整代码：使用 `gpt-3.5-turbo-1106` 的并行函数调用
+### 完整代码：并行函数调用
 
 ```python
 import litellm
@@ -134,7 +134,7 @@ test_parallel_function_call()
 ```
 
 ### 说明：并行函数调用
-下面逐步拆解上面的代码片段，说明 `gpt-3.5-turbo-1106` 上并行函数调用的执行过程。
+下面逐步拆解上面的代码片段，说明 `{{openai_small}}` 上并行函数调用的执行过程。
 ### 第 1 步：在 litellm.completion() 中把 `tools` 设为 `get_current_weather`
 ```python
 import litellm

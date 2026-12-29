@@ -84,7 +84,7 @@ agents:
 | `body` | no | 作为请求正文发送的 JSON 对象 |
 | `auth` | no | 下方任意一种认证结构 |
 
-`auth` 块按 `type` 区分类型。`{"type": "bearer", "token": "..."}` 会发送 `Authorization: Bearer <token>`；`{"type": "api_key", "header_name": "X-API-Key", "key": "..."}` 会把密钥放在你指定的请求头中发送；`{"type": "basic", "username": "...", "password": "..."}` 会发送 `Authorization: Basic` 请求头。如果端点无需认证，省略 `auth` 即可。
+`auth` 块按 `type` 区分类型。`{"type": "bearer", "token": "..."}` 会发送 `Authorization: Bearer <token>`；`{"type": "api_key", "header_name": "X-API-Key", "api_key": "..."}` 会把密钥放在你指定的请求头中发送；`{"type": "basic", "username": "...", "password": "..."}` 会发送 `Authorization: Basic` 请求头。如果端点无需认证，省略 `auth` 即可。
 
 ## 触发终止开关
 
@@ -127,7 +127,7 @@ LiteLLM 会严格按配置内容发送请求，超时时间 10 秒，且不跟�
 
 ## 审计日志
 
-每次真正到达 webhook 的触发，无论返回是否为 2xx，都会以 Agent id 为对象，向 `LiteLLM_AgentsTable` 表写入一条 `kill_switch_fired` 审计记录。该记录包含触发者（用户和密钥）、目标 URL、方法、webhook 返回的状态码和截断后的正文，以及传输错误（如有）。终止开关的配置本身，包括 auth、自定义请求头、body 和查询参数，绝不会写入记录。审计日志需要设置 `litellm_settings.store_audit_logs: true`，参见[审计日志](./proxy/multiple_admins)。
+每次真正到达 webhook 的触发，无论返回是否为 2xx，都会以 Agent id 为对象，向 `LiteLLM_AgentsTable` 表写入一条 `kill_switch_fired` 审计记录。该记录包含触发者（用户和密钥）、目标 URL、方法、webhook 返回的状态码和截断后的正文，以及传输错误（如有）。终止开关的配置本身，包括 auth、自定义请求头、body 和查询参数，绝不会写入记录。审计日志需要企业版许可；有许可时默认开启，除非把 `store_audit_logs` 设为 `false`，或者该项未设置而环境变量 `LITELLM_STORE_AUDIT_LOGS` 为 `false`，参见[审计日志](./proxy/audit_logs)。
 
 在管理界面中打开 **Logs**，切换到 **Audit Logs** 标签页，把操作筛选为 **Kill switch fired**（或把表筛选为 **Agents**）。点击任意一行即可查看完整负载。
 

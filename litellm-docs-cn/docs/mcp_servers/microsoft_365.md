@@ -24,7 +24,7 @@ Microsoft Graph 是 Microsoft 365 背后的 API，开源的 [ms-365-mcp-server](
 
 ## 身份验证
 
-- **方法**：对接 Microsoft Entra ID 的 OAuth 2.0 授权码加 PKCE 流程。Entra 不支持动态客户端注册，所以你需要自己注册一个应用，并把它的 client ID 和 secret 提供给 LiteLLM。随后 LiteLLM 会为该服务器发布 OAuth 发现文档，把 MCP 客户端指向它自己挡在 Entra 之前的登录端点（即下文的 `per_server_oauth_discovery: true`）。
+- **方法**：对接 Microsoft Entra ID 的 OAuth 2.0 授权码加 PKCE 流程。Entra 不支持动态客户端注册，所以你需要自己注册一个应用，并把它的 client ID 和 secret 提供给 LiteLLM。LiteLLM 同时支持携带虚拟密钥（virtual key）的客户端与不带密钥（keyless）的客户端，两者的 OAuth 发现配置不同，见下文。
 - **应用注册**：在 [Microsoft Entra 管理中心](https://entra.microsoft.com)的 **App registrations** 下创建一个。接下来要添加 Web 重定向 URI、一个客户端机密，以及 Microsoft Graph 的委托权限。
 - **同意授权**：每个用户在首次登录时批准这些委托权限。如果租户限制用户自行同意，则需要管理员在应用注册的 **API permissions** 页面统一授予一次。
 
@@ -33,6 +33,14 @@ Microsoft Graph 是 Microsoft 365 背后的 API，开源的 [ms-365-mcp-server](
 Microsoft Graph 只接受 Entra ID 签发的访问令牌，因此无论是 Okta 令牌还是 LiteLLM 单点登录（SSO）的凭据，都顶替不了 Graph 令牌，LiteLLM 也不会在两者之间做转换。能沿用下来的是登录这件事本身。当你的 Microsoft 365 租户把身份验证联合到 Okta 或其他身份提供商时，LiteLLM 发起的 Entra 登录会像其他 Microsoft 365 登录一样重定向过去，用户看到的是自己熟悉的 SSO 页面，返回之后 Entra 再签发 Graph 令牌。每个用户只需这样做一次，之后由 LiteLLM 负责刷新令牌。
 
 这种部署里还会遇到另外三种 LiteLLM 认证模式，但没有一种能取代上面的流程。[On-behalf-of 令牌交换](../mcp_obo_auth.md)交换的是客户端已经出示给 LiteLLM 的 Entra ID 令牌，因此只适用于用户用 Entra ID 令牌而非 Okta 登录 LiteLLM 的场景。[ID-JAG](../mcp_id_jag.md) 从 Okta 授权服务器获取令牌，而 Graph 并不信任它。[OAuth 透传](../mcp_oauth_passthrough.md)原样转发客户端的 Bearer 令牌、不做任何交换，客户端仍然得自己去拿 Graph 令牌。
+
+### 携带或不携带虚拟密钥
+
+**携带虚拟密钥时**，设置 `per_server_oauth_discovery: true`，并在 MCP 请求和中继的令牌请求里通过 `x-litellm-api-key` 传入 LiteLLM 虚拟密钥。按服务器区分的中继会发布发现文档，并挡在 Entra 的授权与令牌端点前面。它需要 LiteLLM 密钥来识别用户，才能把 Graph 令牌存到对应用户名下。下文的配置与请求头示例都采用这种模式。
+
+**不带虚拟密钥时**，省略 `per_server_oauth_discovery` 或设为 `false`。配置[代理 SSO](../proxy/admin_ui_sso.md)，设置代理的 `master_key`，并把这台服务器授予对应的 LiteLLM 用户或其所属团队。连接 MCP 客户端时不带 LiteLLM 密钥请求头。该服务器的受保护资源元数据会指向网关共享的 `/mcp` 授权服务器。用户先登录 LiteLLM，然后连接页面会启动上游的 Entra 授权码流程，并把该用户的 Graph 令牌存下来。客户端会拿到一个网关会话令牌，用于后续 MCP 调用。
+
+如果连接页面显示 "The connection cannot continue"，原因是已登录用户没有该服务器的授权（`state: stale`），请检查用户与团队权限。不开启中继并不会阻碍上游登录。在默认的用户缓存设置下，新授权最多可能要等一分钟才出现在连接页面上，期间用户缓存会过期。
 
 ## 端点
 
@@ -104,7 +112,7 @@ mcp_servers:
       - Sites.Read.All
 ```
 
-`oauth2_flow: authorization_code` 选择的是交互式按用户流程，为必填项；`auth_type: oauth2` 的服务器如果缺了这一项，代理会拒绝启动。`per_server_oauth_discovery: true` 让 LiteLLM 自己为 `/microsoft_365/mcp` 发布 OAuth 发现文档，用自家的 `/microsoft_365/authorize` 和 `/microsoft_365/token` 端点挡在上面那些 Entra URL 之前。不开启的话，该服务器的受保护资源元数据会把 MCP 客户端引向网关共享的 `/mcp` 授权服务器，用户会被带去登录 LiteLLM 而不是 Entra，浏览器最终停在 "The connection cannot continue" 页面，Graph 令牌也就永远存不下来。存储 MCP 服务器还需要 `store_model_in_db: true`，见[前置条件](../mcp.md#前提条件)。
+`oauth2_flow: authorization_code` 选择的是交互式按用户流程，为必填项；`auth_type: oauth2` 的服务器如果缺了这一项，代理会拒绝启动。`per_server_oauth_discovery: true` 让 LiteLLM 自己为 `/microsoft_365/mcp` 发布 OAuth 发现文档，用自家的 `/microsoft_365/authorize` 和 `/microsoft_365/token` 端点挡在上面那些 Entra URL 之前。这个中继需要 LiteLLM 虚拟密钥；不带密钥的客户端请省略该设置或设为 `false`，并按[携带或不携带虚拟密钥](#携带或不携带虚拟密钥)操作。不开启的话，该服务器的受保护资源元数据会把 MCP 客户端引向网关共享的 `/mcp` 授权服务器，用户会被带去登录 LiteLLM 而不是 Entra，浏览器最终停在 "The connection cannot continue" 页面，Graph 令牌也就永远存不下来。存储 MCP 服务器还需要 `store_model_in_db: true`，见[前置条件](../mcp.md#前提条件)。
 
 </TabItem>
 <TabItem value="ui" label="LiteLLM UI">
@@ -123,7 +131,7 @@ mcp_servers:
 | **Token URL** | `https://login.microsoftonline.com/<tenant-id>/oauth2/v2.0/token` |
 | **Scopes** | 第 1 步中配置的委托权限 |
 
-点击 **Create MCP Server**。表单里暂时还没有 `per_server_oauth_discovery` 字段，需要通过管理 API 开启，`server_id` 用服务器页面上显示的那个：
+点击 **Create MCP Server**。对携带虚拟密钥的客户端，需要开启按服务器中继。表单里暂时还没有 `per_server_oauth_discovery` 字段，需要通过管理 API 开启，`server_id` 用服务器页面上显示的那个。不带密钥的客户端跳过这一步：
 
 ```bash showLineNumbers
 curl -X PUT http://localhost:4000/v1/mcp/server \
@@ -147,11 +155,19 @@ export PROXY_BASE_URL=https://llm.example.com
 
 ### 第 5 步：让用户有权访问该服务器
 
-LiteLLM 会把每个 Entra 令牌存储到密钥背后的那个 LiteLLM 用户名下，因此该密钥或其所属团队需要在 `object_permission.mcp_servers` 里配好这台服务器，且密钥背后必须有对应用户。缺少这一步的密钥虽然能完成登录，却没地方保存令牌，于是下次会话要重新登录，代理日志里会出现 `OAuth credential storage not authorized`。参见 [MCP 权限管理](../mcp_control.md)。通过 SSO 登录 LiteLLM 的用户已经有对应的 LiteLLM 用户，只要把这台服务器授予其身份提供商组映射到的团队即可。
+LiteLLM 会把每个 Entra 令牌存储到某个 LiteLLM 用户名下。携带虚拟密钥时，该密钥或其所属团队需要在 `object_permission.mcp_servers` 里配好这台服务器，且密钥背后必须有对应用户。缺少这一步的密钥虽然能完成登录，却没地方保存令牌，于是下次会话要重新登录，代理日志里会出现 `OAuth credential storage not authorized`。不带密钥的客户端，请把服务器直接授予已登录用户或其所属团队，包括其身份提供商组映射到的团队。新授权最多可能要等一分钟才出现在连接页面上。参见 [MCP 权限管理](../mcp_control.md)。
 
 ### 第 6 步：从智能体连接
 
 网关把每台服务器挂在 `http://localhost:4000/{server_name}/mcp` 下，因此 `microsoft_365` 可以通过 `http://localhost:4000/microsoft_365/mcp` 访问。
+
+对不带密钥的 Claude Code 客户端，按[携带或不携带虚拟密钥](#携带或不携带虚拟密钥)所述关闭中继，然后不带密钥请求头添加服务器：
+
+```bash showLineNumbers
+claude mcp add --transport http microsoft_365 http://localhost:4000/microsoft_365/mcp
+```
+
+在 Claude Code 里打开 `/mcp` 启动网关登录与上游同意授权流程。下面各标签页中的示例改用虚拟密钥中继。
 
 <Tabs>
 <TabItem value="claude-code" label="Claude Code">
@@ -163,21 +179,7 @@ claude mcp add --transport http microsoft_365 http://localhost:4000/microsoft_36
 
 在 Claude Code 里执行 `/mcp` 就能看到这台服务器并启动 Entra 登录。Claude Code 会缓存它向网关注册的 OAuth 客户端，因此如果你是在添加服务器之后才开启 `per_server_oauth_discovery`，需要把服务器移除后重新添加。
 
-通过 SSO 登录 LiteLLM 的用户没有可粘贴的 `sk-` 密钥。执行 `lite login`（[CLI 身份验证](../proxy/cli_sso.md)）之后，可以让 Claude Code 用 `headersHelper` 自行获取请求头；它是一条命令，输出为 JSON 格式的请求头：
-
-```json title=".mcp.json" showLineNumbers
-{
-  "mcpServers": {
-    "microsoft_365": {
-      "type": "http",
-      "url": "http://localhost:4000/microsoft_365/mcp",
-      "headersHelper": "printf '{\"x-litellm-api-key\": \"Bearer %s\"}' \"$(lite auth print-token)\""
-    }
-  }
-}
-```
-
-随后的 Microsoft 登录会存储到 SSO 创建的那个 LiteLLM 用户名下，因此同一个人在不同密钥和会话之间共用同一份 Graph 令牌。
+Microsoft 登录会存储到密钥背后的那个 LiteLLM 用户名下，因此同一个人在不同密钥和会话之间共用同一份 Graph 令牌。
 
 </TabItem>
 <TabItem value="claude-desktop" label="Claude Desktop">
@@ -252,6 +254,6 @@ claude mcp add --transport http microsoft_365 http://localhost:4000/microsoft_36
 可以用 `object_permission` 按密钥或按团队授予这台服务器，并用 `mcp_rpm_limit` 给每台服务器的调用量设上限，两者都见 [MCP 权限管理](../mcp_control.md)。Graph 自带按用户的限流，所以失控的智能体先拖慢的是该用户自己的 Outlook 和 Teams 客户端，而不是别人的。
 :::
 
-:::warning[把 LiteLLM 密钥放进 `x-litellm-api-key`]
+:::warning[对携带虚拟密钥的客户端，把 LiteLLM 密钥放进 `x-litellm-api-key`]
 交互式 OAuth 需要把 `Authorization` 头留给上游令牌。如果客户端把 LiteLLM API 密钥放在 `Authorization: Bearer sk-...` 里发送，OAuth 流程就不会执行，LiteLLM 会把你的 LiteLLM 密钥转发给 Graph 服务器，再被传给 Microsoft，最终被 Graph 以 `InvalidAuthenticationToken` 拒绝。参见 [OAuth 调试](../mcp_oauth.md#oauth-调试)和 [MCP 故障排查指南](../mcp_troubleshoot.md)。
 :::

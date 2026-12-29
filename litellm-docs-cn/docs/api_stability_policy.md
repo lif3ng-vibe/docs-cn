@@ -4,7 +4,7 @@
 
 ## OpenAPI 规范即公开 API
 
-凡出现在代理 OpenAPI 规范中的端点（endpoint）都是公开的。规范默认在 `/openapi.json` 提供，并在 `/` 以 Swagger UI 呈现（可通过 `DOCS_URL` 配置，参见 [UI 设置](./proxy/ui.md)）。对于公开端点，我们致力于维持其行为契约：路径与 HTTP 方法、请求与响应结构、认证要求以及默认行为。
+凡出现在代理 OpenAPI 规范中的端点（endpoint）都是公开的。规范默认在 `/openapi.json` 提供，并在 `/` 以 Scalar 呈现（可通过 `DOCS_URL` 配置，参见 [UI 设置](./proxy/ui.md)）。对于公开端点，我们致力于维持其行为契约：路径与 HTTP 方法、请求与响应结构、认证要求以及默认行为。
 
 纯新增的变更不属于破坏性变更（breaking change），可在任意版本中发布：新增端点、新增可选请求字段、新增响应字段均属此类，客户端应忽略自己不认识的响应字段。反之，凡是删除或重命名字段、修改默认值、收紧端点的调用权限，或其他需要采取行动才能维持既有行为的变更，都算破坏性变更。破坏性变更会在发布该版本的[发布说明](https://docs.litellm.ai/release_notes)顶部的 `Breaking Changes` 专门小节中标出，并遵循[发布周期](./proxy/release_cycle.md)的版本号规则。
 
@@ -22,7 +22,7 @@
 curl -s http://localhost:4000/openapi.json | jq '.paths | keys'
 ```
 
-设置 `NO_DOCS` 或 `NO_OPENAPI`（参见[环境变量](./proxy/config_settings.md#环境变量参考)）会让代理停止提供 Swagger UI 和 `/openapi.json`，但不会改变哪些端点是公开的。想查看公开接口面，请从未设置这些标志的代理获取规范，或在本地运行同一版本来获取。
+设置 `NO_DOCS` 或 `NO_OPENAPI`（参见[环境变量](./proxy/config_settings.md#环境变量参考)）会让代理停止提供 Scalar 和 `/openapi.json`，但不会改变哪些端点是公开的。想查看公开接口面，请从未设置这些标志的代理获取规范，或在本地运行同一版本来获取。
 
 ## 相关页面
 

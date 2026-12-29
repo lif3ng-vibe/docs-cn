@@ -15,7 +15,7 @@
 | B4 | docs/proxy 新增全树：lens 25 / deploy 18 / access_management 7 / agent_identity 7 / customer_management 6 / 根散页 35 / alerts·configuration·global_control_plane·guardrails 16 / security 1 + 配套静态资源 | 115 | ✅（commit 见 git log） |
 | B4.5 | proxy 六日增量追平（62a186db→9ede3b0e）：diff 67 + 新页 supply_chain / local_quick_start / coordination_redis + 侧栏 8 处 + providers 侧栏整树对齐 216 id | 70 | ✅（commit 见 git log） |
 | B5 | docs/providers 全量（diff 187 / 整页 39，按 9ede3b0e 最新内容执行；含 index.mdx 全部提供商真页 + plugins.mdx 插件目录 + 侧栏整树 216 id + github_copilot 6 图） | 226 | ✅（commit 见 git log） |
-| B6 | docs 根散页 + completion + src/pages 6 页 + 首页小改（diff 75 / 整页 32） | 107 | ⬜ |
+| B6 | docs 根散页 + completion + src/pages 6 页 + 首页小改（diff 75 / 整页 32）；上轮残留 32 页核对采用 + 本 run 9 整译 + 68 diff 落译 + routing.md 补节 | 108 | ✅（commit 见 git log） |
 | B7 | observability / tutorials / search / troubleshoot（diff 101 / 整页 23） | 124 | ⬜ |
 | B8 | 中小目录（harness、pass_through、auto_router、enterprise、integrations、self_hosted、learn、guides 等；diff 59 / 整页 55） | 114 | ⬜ |
 | B9 | projects / errors / router / skills_gateway / artifacts（整页 105 / diff 1） | 106 | ⬜ |
@@ -38,4 +38,10 @@
 
 ## 下一步
 
-B1–B5 已完成并推送。剩余 B6（108）→ B7（126）→ B8（106）→ B9（106）→ B10（收官：全站构建 + 粗体/残留/锚点/死链终检 + 外指内化回修）。批清单与 diff/整译分片在 /tmp/litellm-batches/（B6–B9 的 pages.txt、*-chunk-*.txt、*-diffs/、*-whole/ 已生成）。B6 侧栏挂载方案已定（14 id，3 个类目级条目推迟至 B8/B9 页面齐后）。锚点回修脚本 /tmp/fix-anchors.cjs（slug 级 map 回修 + 外指兜底），下一批构建前先 `node scripts-cn/extract-anchors.cjs anchors-cn.json` 刷新实测锚点再跑。
+B1–B5 已完成并推送。上轮 run 被手动取消于 B6 中途，残留以 commit 352b9abb4 落分支；本 run（/continue，2026-12-29）核对结论：
+
+- **采用**：WIP 提交内 32 个 B6 页面（26 changed + 6 新页）——标题结构与上游 HEAD 逐页对账 31/32 全齐，新增 6 页中 5 页 ZH 全量、subscriptions/model_latest_aliases 的 PARTIAL 判定经核实为代码块/组件 props 占比所致（可见文案已译）；sidebars.js 21 行为 B6 新页 14 id 挂载，予以保留
+- **补做**：docs/routing.md 缺 1 标题（EN:55 CN:54），随 B6 diff chunk 补齐；B6 余 68 个 changed 页 diff 落译 + 9 个新页整译，本轮重算分片（/tmp/litellm-batches/ 已重建：B6–B9 全部 chunk/diff/en 材料，基于 sync-changes.json 9ede3b0e）
+- 剩余批次：B6（77 页在制）→ B7（126）→ B8（106）→ B9（106）→ B10（收官：全站带 base 构建 + 粗体/残留/锚点/死链终检 + 外指内化回修）
+- 锚点管线：构建 → `node scripts-cn/extract-anchors.cjs anchors-cn.json` → `node scripts-cn/repair-anchors.cjs` → 复建核验（/tmp/fix-anchors.cjs 已随上轮失效，用仓库内 scripts-cn 工具链）
+- 配套资产：img/mcp/toolset_editor_*.png 3 张已随本 run 移植（mcp_toolsets 新节引用）

@@ -1,13 +1,13 @@
 ---
 title: 自定义你的分类器
 sidebar_label: 自定义你的分类器
-description: 用启发式 v1 与 v2、启发式优先与混合 LLM 链、自托管分类器、自定义提示词、上下文和校准预测来调优 Auto Router 分类。附 UI 截图与对应的 YAML 示例。
+description: 用启发式、LLM 裁判、自托管分类器和校准预测来调优 Auto Router 分类，或借助 NVIDIA NeMo Switchyard 按工具历史路由。
 ---
 
 import NavigationCards from '@site/src/components/NavigationCards';
 import { SlidersHorizontal, Gauge, BrainCircuit, GitBranch, Split, Target, Combine, Server, Braces } from 'lucide-react';
 
-Auto Router 的分类器决定由哪个分层（tier）来处理一次请求。
+Auto Router 决定由哪个模型处理一次请求。大多数分类器会分配一个分层（tier）；Switchyard 则根据 Agent 的工具历史在两个模型之间挑选。
 
 ## 选择分类器
 
@@ -17,13 +17,14 @@ variant="cards"
 items={[
   { title: "Heuristic v1", icon: <SlidersHorizontal size={18} />, tone: "local", description: "本地关键词与模式打分，权重可调。不调用分类器 API。", to: "#调优启发式-v1" },
   { title: "Heuristic v2", icon: <Gauge size={18} />, tone: "local", description: "对四个分层做本地成功率估计。可调最低成功阈值。", to: "#调优启发式-v2" },
-  { title: "Always use the judge", icon: <BrainCircuit size={18} />, tone: "judge", description: "每次分类运行都由 LLM 选择分层。", to: "#调优-llm-裁判" },
+  { title: "LLM as a judge", icon: <BrainCircuit size={18} />, tone: "judge", description: "每次分类运行都由 LLM 选择分层。", to: "#调优-llm-裁判" },
   { title: "Heuristic first", icon: <GitBranch size={18} />, tone: "chain", description: "v1 或 v2 本地判到分层上限，其余请求交给 LLM。", to: "#启发式优先" },
   { title: "Hybrid", icon: <Split size={18} />, tone: "chain", description: "v1 或 v2 本地判断；接近决策边界时询问 LLM。", to: "#混合模式" },
   { title: "Capability", icon: <Target size={18} />, tone: "forecast", description: "预测高效求解器能否完成任务；不能则改用能力更强的求解器。", to: "#capability-模式" },
   { title: "Fuse v2", icon: <Combine size={18} />, tone: "forecast", description: "比较两份求解器预测，在可接受的质量差距内做出选择。", to: "#fuse-v2" },
-  { title: "OSS classifier", icon: <Server size={18} />, description: "连接自托管的 Laya 或 Bespoke Nimble，或托管的 Jev 分类器。", to: "#接入自托管分类器" },
+  { title: "Decision Model", icon: <Server size={18} />, description: "连接自托管的 Laya 或 Bespoke Nimble，或托管的 Jev 分类器。", to: "#接入自托管分类器" },
   { title: "Custom classifier", icon: <Braces size={18} />, description: "用你自己的 Python 插件路由，在网关启动时配置。", to: "#自定义分类器仅限启动配置" },
+  { title: "Switchyard", icon: <GitBranch size={18} />, description: "按工具历史路由编码 Agent 的轮次，不确定的轮次可选交给裁判。", to: "#使用-nvidia-nemo-switchyard" },
 ]}
 />
 
@@ -55,7 +56,7 @@ items={[
 
 ## 从一份完整配置开始
 
-下文所有设置都位于 `model_list[].litellm_params.complexity_router_config` 内，除非另有明确说明。`complexity_router_default_model` 是 `litellm_params` 下的同级字段。
+本指南中的复杂度路由器设置都位于 `model_list[].litellm_params.complexity_router_config` 内，除非另有明确说明。`complexity_router_default_model` 是 `litellm_params` 下的同级字段。
 
 这个示例对应启发式优先 v2 的截图：成功阈值 `0.6`、本地上限 `MEDIUM`。这些值只是演示控件用法；采用前请先在自己的流量上评估。
 
@@ -171,7 +172,7 @@ classifier_llm_config:
 | Complex to Reasoning / `tier_boundaries.complex_reasoning` | `0.60` | 达到或超过此值的分数为 `REASONING`。 |
 | Short below / `token_thresholds.simple` | `15` | 估算 token 数低于此值时，token 维度打 `-1` 分。 |
 | Long above / `token_thresholds.complex` | `400` | 估算 token 数高于此值时，token 维度打 `1` 分；介于两个阈值之间打 `0` 分。 |
-| Minimum score / `reasoning_override_min_score` | 跟随 `simple_medium` | 达到此下限后，两个及以上推理标记即可升级到 `REASONING`。设为 `0` 恢复仅凭标记升级。 |
+| Minimum score / `reasoning_override_min_score` | 跟随 `simple_medium` | 达到此下限后，两个及以上推理标记即可把 v1 的结果升级到 `REASONING`。设为 `0` 会把下限降到零。v2 不应用该覆盖。 |
 
 UI 接受 `-1` 到 `1` 的边界值和推理下限，以及非负整数 token 阈值。边界要保持递增，短文本阈值要低于长文本阈值。分数恰好等于分层边界时选择更高的那一层。
 
@@ -215,6 +216,15 @@ dimension_weights:
 | Reasoning keywords | `reasoning_keywords` | 出厂推理词表；同时提供推理覆盖标记。 |
 | Technical keywords | `technical_keywords` | 出厂技术词表；自定义技术关键词追加到这份替换后的列表。 |
 | Simple keywords | `simple_keywords` | 出厂简单请求词表；用你的列表替换它。 |
+
+要使用 `reasoning_keywords` 和双标记推理覆盖来路由，请选择 `classifier_type: heuristic`。在你现有的 `complexity_router_config` 下添加以下设置，并保留你的分层映射。省略 `reasoning_keywords` 则使用内置词表；提供非空列表则替换它。
+
+```yaml title="使用推理标记覆盖"
+classifier_type: heuristic
+reasoning_override_min_score: 0
+```
+
+加权分数仍必须达到配置的下限，所以分数为负时即使下限为 `0` 也无法达标。这些打分关键词列表与 [`keyword_tier_rules`](#规则与恢复) 是两回事，后者可以在任一分类器运行之前直接选好分层。
 
 ```yaml title="追加领域词汇而不替换内置词表"
 custom_technical_keywords: [kafka, terraform, postgresql]
@@ -267,7 +277,13 @@ YAML 默认 `binary`；UI 新增行默认 `match_count`。上限为最多 16 个
 
 选择 **Heuristics > Heuristic v2**。**Heuristic tuning > Success threshold** 对应 `heuristic_v2_success_threshold`，取值 `0` 到 `1`。留空时使用所选产物的 `routing_threshold`，目前内置 `ultrafeedback` 产物为 `0.75`。
 
-v2 预测每个内置分层的成功概率，并选择第一个达到阈值的分层。调高阈值总体上偏向更强的分层，或在链式中产生更多裁判调用。这些是任务成功率估计，不是 v1 分数，也不是类别标签的置信度。v1 的权重、关键词、token 阈值和自定义维度对 v2 不起作用。
+v2 预测每个内置分层的成功概率，并选择第一个达到阈值的分层。调高阈值总体上偏向更强的分层，或在链式中产生更多裁判调用。
+
+:::note v1 的评分设置不适用于 v2
+
+`heuristic_v2` 不会读取 `reasoning_keywords`，也不会应用 `reasoning_override_min_score`，即使下限设为 `0` 也一样。其余打分关键词列表、`dimension_weights`、`token_thresholds` 和 `tier_boundaries` 都不影响它的概率与分层选择。链式中的 `local_heuristic: heuristic_v2` 同样如此。要用推理标记覆盖，请使用 [`classifier_type: heuristic`](#关键词列表)。单独的 [`keyword_tier_rules`](#规则与恢复) 路由覆盖仍会在分类之前运行。
+
+:::
 
 ```yaml title="独立 v2"
 classifier_type: heuristic_v2
@@ -275,6 +291,14 @@ heuristic_v2_success_threshold: 0.75
 ```
 
 没有任何分层达标时，独立 v2 选择 `REASONING`；v2 链则询问裁判。[v2 链截图](#启发式优先)展示了阈值控件和本地上限。
+
+### v2 如何计算成功概率
+
+内置的 `ultrafeedback` 产物包含每个分层、请求类型和相似提示词分组的成功与观测计数。v2 用内置规则识别请求类型，然后按长度、代码与数学标记、选择题格式以及非 ASCII 字符占比对提示词分组。
+
+对每个分层，全局估计为 `(successes + 1) / (observations + 2)`。请求类型估计把自身的计数与作为先验的全局估计结合；分组估计则以请求类型估计为先验。两者都用 `(successes + prior_mass * prior_mean) / (observations + prior_mass)` 计算，缺失的统计量沿用更广的估计。这样稀疏观测也能贴近更广的数据。
+
+随后 v2 会把每个分层的概率抬升到至少不低于任何更低分层的最高概率。这些由数据集得出的成功估计决定某分层是否达到 `heuristic_v2_success_threshold`。分类完全在本地运行，不调用分类器 LLM。
 
 ### 自定义训练产物（仅限 YAML）
 
@@ -456,6 +480,118 @@ classifier_llm_config:
 
 使用你的服务器接受的鉴权值，并确认它支持结构化输出。同一个别名也可用于启发式优先/混合链。自托管裁判不会改变所选补全模型的运行位置。
 
+## 使用 NVIDIA NeMo Switchyard
+
+<SinceVersion v="1.110.0" />
+
+Switchyard 的 Stage Router 会查看 Agent 的工具轨迹，包括最近的工具调用及其结果。它可以把常规轮次交给高效（efficient）模型，在出现重复失败等信号时升级到能力更强的（capable）模型，并在恢复后再降回来。当工具信号不足以判断时，可选的 LLM 裁判或决策模型会做出路由决策。回答由被选中的求解器生成。Switchyard 支持 Chat Completions、Anthropic Messages 和 Responses。
+
+Switchyard 是一种独立的 Auto Router 策略。在 `litellm_params` 下使用 `model: auto_router/switchyard` 和 `switchyard_router_config`，放在 `complexity_router_config` 之外。以 pip 方式安装代理时，用 `pip install 'litellm[proxy,switchyard]'` 带上可选依赖。
+
+在仪表板中，代理管理员可以打开 **Models + Endpoints > Auto-Routers > Add Auto Router**，选择 **Switchyard**，然后挑选 capable 与 efficient 模型组。只有想选择裁判时才启用 **Classifier**。
+
+### 最小配置
+
+```yaml title="config.yaml" keep-model-ids
+model_list:
+  - model_name: claude-haiku
+    litellm_params:
+      model: anthropic/claude-haiku-5-5
+      api_key: os.environ/ANTHROPIC_API_KEY
+  - model_name: claude-opus
+    litellm_params:
+      model: anthropic/claude-opus-5-5
+      api_key: os.environ/ANTHROPIC_API_KEY
+  - model_name: switchyard-route
+    litellm_params:
+      model: auto_router/switchyard
+      switchyard_router_config:
+        models:
+          capable: claude-opus
+          efficient: claude-haiku
+```
+
+在网关上设置 `ANTHROPIC_API_KEY`，用 `litellm --config config.yaml` 启动，并以 `model: switchyard-route` 发送请求。未配置裁判时，置信度低的轮次会使用选择器的默认模型。
+
+### 带 LLM 裁判的完整配置
+
+这个示例同时用高效模型组充当裁判。
+
+```yaml title="config.yaml" keep-model-ids
+model_list:
+  - model_name: claude-haiku
+    litellm_params:
+      model: anthropic/claude-haiku-5-5
+      api_key: os.environ/ANTHROPIC_API_KEY
+  - model_name: claude-opus
+    litellm_params:
+      model: anthropic/claude-opus-5-5
+      api_key: os.environ/ANTHROPIC_API_KEY
+  - model_name: switchyard-route
+    litellm_params:
+      model: auto_router/switchyard
+      switchyard_router_config:
+        algorithm: stage_router
+        models:
+          capable: claude-opus
+          efficient: claude-haiku
+          judge: claude-haiku
+        options:
+          picker: efficient_first
+          confidence_threshold: 0.7
+          recent_window: 8
+          tool_semantics:
+            observe: [project_read_file]
+            mutate: [project_edit_file]
+          only_on_wrong_signal_escalation: true
+        classifier:
+          kind: llm
+          base_threshold: 0.5
+          threshold_step: 0.0
+          recent_turn_window: 4
+          max_output_tokens: 4096
+          response_format_type: json_schema
+          prompt: null
+```
+
+要使用[决策模型](/docs/decisions#proxy-setup)（如 TypeSafe Jev），添加其部署并把 `models.judge` 设为它的模型组。把整段 LLM `classifier` 块替换为：
+
+```yaml title="决策模型分类器"
+classifier:
+  kind: decision
+  cutoff: 0.6
+  instructions: null
+  evidence: {}
+```
+
+### 配置选项
+
+所有键都相对于 `switchyard_router_config`。同时提供 `models.judge` 和 `classifier` 即启用裁判，两者都省略则不启用。三个模型字段都要填写具体的模型组。路由器不能把自身设为目标，capable 与 efficient 模型组也必须不同。
+
+| 键 | 默认值 | 用途与可接受的取值 |
+| --- | --- | --- |
+| `algorithm` | `stage_router` | Stage Router 是唯一支持的算法。 |
+| `models.capable` | 必填 | 升级轮次使用的模型组。 |
+| `models.efficient` | 必填 | 常规轮次使用的模型组。 |
+| `models.judge` | 无 | 无法判定轮次使用的模型组。`llm` 用对话补全模型，`decision` 用决策模型。 |
+| `options.picker` | `efficient_first` | 设定偏向与默认目标。成本优先用 `efficient_first`；质量优先的实验性路由用 `capable_first`。 |
+| `options.confidence_threshold` | 无裁判时 `0.5`，有裁判时 `0.7` | 取值 `0` 到 `1`。置信度低于该值时使用裁判或选择器的默认目标。严重错误仍可选中 capable 模型。 |
+| `options.recent_window` | 内置 Switchyard 库中为 `3` | 正整数，设定 Stage Router 给最近多少条工具结果打分。 |
+| `options.tool_semantics` | 无 | 把 `observe`、`mutate`、`plan` 或 `new` 映射到自定义工具名列表。内置工具名不能重新归类。 |
+| `options.only_on_wrong_signal_escalation` | `true` | 把 Switchyard 的可选升级提示限定为信号驱动的升级。LiteLLM 不配置该提示，因此改动此设置没有效果。 |
+| `classifier.kind` | 该块存在时为 `llm` | 选 `llm` 或 `decision`。省略整块即禁用裁判。 |
+| `classifier.base_threshold` | `0.5` | 仅 LLM。裁判对高效模型能否完成任务的估计所用的基础阈值。取 `0` 到 `1`。 |
+| `classifier.threshold_step` | `0.0` | 仅 LLM。裁判能力边界的步长。取 `0` 到 `1`；`base_threshold + 2 * threshold_step` 不得超过 `1`。 |
+| `classifier.recent_turn_window` | 无 | 仅 LLM。正整数，限制传给裁判的最近轮次数。 |
+| `classifier.max_output_tokens` | `4096` | 仅 LLM。正整数，限制裁判的输出上限。 |
+| `classifier.response_format_type` | `json_schema` | 仅 LLM。按裁判的支持情况选 `json_schema` 或 `json_object`。 |
+| `classifier.prompt` | Switchyard 内置提示词 | 仅 LLM。覆盖裁判提示词的字符串。 |
+| `classifier.cutoff` | `0.6` | 仅决策模型。取 `0` 到 `1`。capable 模型的优势概率超过该截断值时胜出。 |
+| `classifier.instructions` | Switchyard 内置指令 | 仅决策模型。自定义指令，字符串或映射。 |
+| `classifier.evidence` | 空映射 | 仅决策模型。传给分类器的证据映射。 |
+
+裁判失败时，Switchyard 使用选择器的默认目标。如果 LiteLLM 无法为 Switchyard 翻译请求，或 Switchyard 无法返回有效的路由目标，LiteLLM 会使用 capable 模型组。
+
 ## 预测求解器成功率
 
 在 **LLM > Routing approach** 下，**Capability** 和 **Fuse v2** 预测任务能否成功，而不是直接选择复杂度标签。两者都有 **Efficient solver**、**Capable solver** 和 **Judge model** 控件。两者都使用打包好的提示词，并在预测无效或分类器失败时选择 capable solver。不要给这两种模式添加通用的提示词/评分标准覆盖、本地启发式链或 `classifier_fallback: default_model`。
@@ -554,7 +690,7 @@ UI 从 `/public/complexity_router/fuse_presets` 加载预设，并显示其模�
 | `tier_model_configs` | 空；按分层、按模型存储 `litellm_params`。YAML 也可以在 `tiers` 中使用结构化模型条目。 |
 | `tier_labels` | 空的部分映射。在 UI/日志和 LLM 评分标准中重命名内置分层，不改 YAML 键。 |
 | Add a non-reasoning tier / `enable_non_reasoning_tier` | `false`。在 `SIMPLE` 之下增加 `NON_REASONING`；需要映射模型以及纯 LLM、OSS 或自定义分类器。启发式/链/预测都无法产出它。 |
-| Edit tiers / `tier_definitions` | 未设置。2-8 个分层的有序自定义分类体系；自定义名称需要描述，且必须与 `tiers` 完全一致。需要 LLM、OSS 或自定义分类器。 |
+| Edit tiers / `tier_definitions` | 未设置。2-32 个分层的有序自定义分类体系；自定义名称需要描述，且必须与 `tiers` 完全一致。需要 LLM、OSS 或自定义分类器。 |
 | Fallback Tier / `fallback_tier` | 自定义分类体系下必填；必须是其中某个分层的名称。取代启发式/默认模型的分类器恢复。 |
 
 自定义分类体系不能与评分标准预设、整段系统提示词替换、分层标签、自适应路由、会话亲和、非空升级关键词、停滞任务升级或路由插件组合使用。请使用分节级指令/示例和一个回退分层。
@@ -602,6 +738,8 @@ classifier_fallback: heuristic
 | Once per session | `classification_mode: every_request`, `session_affinity: true` | 固定首个模型，固定有效期间跳过后续分类。 |
 
 复用需要可解析的客户端会话 ID 和有效的持有决策。状态缺失或过期时仍会分类。路由插件会抑制常规重放路径，自定义分类体系不支持每会话一次模式。
+
+Claude Code 会为主 Agent 及其所有子 Agent 发送同一个 `x-claude-code-session-id`。在 **Every new user message** 模式下，每个子 Agent 各自持有自己的决策，键为该会话 ID 加上 `x-claude-code-agent-id`，因此子 Agent 的提问不会改变主 Agent 的分层，主 Agent 的提问也不会改变子 Agent 的分层。Claude Code v2.1.273 及以上版本还能用 `x-claude-code-request-class` 标记每个请求，但只有在设置了 `CLAUDE_CODE_GATEWAY_HINT_HEADERS=1` 时才会随网关请求发送。通过代理使用 Claude Code 的开发者请设置它；这样即使某个 Claude Code 版本改动了这类请求的措辞，路由器也能把 Agent 摘要之类的辅助请求当作日常事务处理。
 
 在 **Sessions and efficiency > Affinity** 中，**Pin one model deployment per tier** 对应 `deployment_affinity`（默认 `true`）。它在每个已分类分层内复用模型/部署，同时仍允许重新分类和分层切换。**How long a pin survives idle** 对应 `session_affinity_ttl_seconds`（默认 `3600`，正整数），复用时刷新。即使 `deployment_affinity` 为 false，会话亲和也隐含部署固定。
 
@@ -652,7 +790,7 @@ reminder_markers:
 | Semantic keyword matching | `semantic_keyword_matching: false`, `embedding_model: null`, `match_threshold: 0.5` | 对同一组规则改用嵌入相似度而非字面匹配。需要嵌入模型；阈值 `0` 到 `1`。会增加一次嵌入调用。 |
 | Escalation Keywords | `escalation_keywords` 默认 `["LITELLM ESCALATE"]` | 精确且区分大小写的短语使分层提升一级。`[]` 关闭该功能。 |
 | Plan-Mode Override | `plan_mode_min_tier: null`, `plan_mode_patterns: null` | 存在代理 plan-mode 标记时的可选最低分层。附加 pattern 是区分大小写的字面哨兵值。不改写会话固定。 |
-| Housekeeping Routing | `route_housekeeping_to_cheapest_tier: true`, `housekeeping_patterns: null` | 识别出的会话标题调用跳过分类，用最便宜的分层；关键词规则/固定仍优先，升级可以抬高结果。附加哨兵值区分大小写。 |
+| Housekeeping Routing | `route_housekeeping_to_cheapest_tier: true`, `housekeeping_patterns: null` | 识别出的会话标题调用、Claude Code 的 Agent 进度摘要与提示词建议，以及带 `x-claude-code-request-class: auxiliary` 标记的请求，都会跳过分类、使用最便宜的分层，且永远不会成为持有决策；关键词规则/固定仍优先，升级可以抬高结果。附加哨兵值区分大小写。 |
 | Modality Routing | `modality_routing: false`, `modality_pin_override: false` | 图片轮次上把明确不支持视觉的模型替换为能力更强的高分层/默认模型。该覆盖允许在已固定会话中仅对该轮次生效。视觉支持未知不视为明确不支持。 |
 | Context Window Escalation | `enable_context_window_escalation: false`, `context_window_escalation_buffer: 0.95` | 只在装得下的模型中选择，或移到已证实装得下的最近更高分层。buffer 大于 `0` 且不超过 `1`。上下文窗口未知的模型不能证明装得下或装不下。 |
 | Stalled Task Escalation | `stall_escalation_enabled: false`, `stall_escalation_window: 6`, `stall_escalation_repeat_threshold: 3` | 把最近重复/失败的工具调用提升一层。重复次数至少 `2`，且不超过为正的窗口。与会话亲和或 `classification_mode: user_turn` 不兼容。 |

@@ -43,7 +43,7 @@ UI 开发有两种方式：
 这种方式在端口 3000 上以热重载运行 UI，代理则运行在端口 4000。
 
 ```bash
-cd ui/litellm-dashboard
+cd litellm/ui/litellm-dashboard
 npm install
 npm run dev
 ```
@@ -62,11 +62,11 @@ npm run dev
 
 这种方式会构建 UI 并复制到代理中，改动需要重新构建。
 
-1. 在 `ui/litellm-dashboard/src/` 中修改代码
+1. 在 `litellm/ui/litellm-dashboard/src/` 中修改代码
 
 2. 构建 UI
 ```bash
-cd ui/litellm-dashboard
+cd litellm/ui/litellm-dashboard
 npm install
 npm run build
 ```
@@ -74,14 +74,14 @@ npm run build
 构建完成后，把产物复制到代理：
 
 ```bash
-cp -r out/* ../../litellm/proxy/_experimental/out/
+cp -r out/* ../../proxy/_experimental/out/
 ```
 
 然后重启代理，访问 `http://localhost:4000/ui` 即可使用 UI。
 
 ## 4. 提交 PR 前的检查清单
 
-提交 pull request 之前，请先在 `ui/litellm-dashboard/` 目录下于本地确认以下检查都能通过：
+提交 pull request 之前，请先在 `litellm/ui/litellm-dashboard/` 目录下于本地确认以下检查都能通过：
 
 **运行与改动相关的测试**：
 
@@ -117,4 +117,4 @@ git commit -m "feat: description of your changes"
 git push origin feat/your-feature-name
 ```
 
-4. 按照 [PR 模板](https://github.com/BerriAI/litellm/blob/main/.github/pull_request_template.md) 在 GitHub 上创建 Pull Request
+4. 按照 [PR 模板](https://github.com/BerriAI/litellm/blob/main/.github/PULL_REQUEST_TEMPLATE/general.md) 在 GitHub 上创建 Pull Request

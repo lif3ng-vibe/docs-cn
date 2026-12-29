@@ -12,11 +12,26 @@ export const Logo = ({ src }) => (
   <img src={src} alt="" />
 );
 
-## 可观测性集成
+## 推荐的可观测性方案
+
+<NavigationCards
+columns={1}
+items={[
+  {
+    icon: <Logo src="/img/brand/litellm-monogram-blue.svg" />,
+    title: "LiteLLM Lens（原生）",
+    description: "追踪 AI 会话、排查失败，并按用户与团队跟踪花费。",
+    to: "/docs/proxy/lens",
+  },
+]}
+/>
+
+## 其他可观测性选项 {#observability-integrations}
 
 <NavigationCards
 columns={3}
 items={[
+  { icon: <Logo src="/img/hex/hex-logo-blue.svg" />, title: "Hex", description: "在 Hex 中分析团队每日成本，再到 LiteLLM 设置预算与路由。", to: "/blog/hex-litellm-roi" },
   { icon: <Logo src="/img/integrations/langfuse.png" />, title: "Langfuse", description: "LLM 可观测性与分析。", to: "/docs/observability/langfuse_integration" },
   { icon: <Logo src="/img/integrations/datadog.png" />, title: "Datadog", description: "指标、追踪与仪表盘。", to: "/docs/observability/datadog" },
   { icon: <Logo src="/img/integrations/grafana.png" />, title: "Grafana Cloud", description: "LLM 追踪、GenAI 指标与仪表盘。", to: "/docs/observability/grafana_cloud" },
@@ -30,6 +45,7 @@ items={[
   { icon: <Logo src="/img/integrations/posthog.png" />, title: "PostHog", description: "产品分析。", to: "/docs/observability/posthog_integration" },
   { icon: <Logo src="/img/integrations/splunk.png" />, title: "Splunk Observability Cloud", description: "向 Splunk 发送 OTLP 追踪。", to: "/docs/observability/splunk_observability_cloud" },
   { icon: <Logo src="/img/integrations/signoz.png" />, title: "SigNoz", description: "支持按团队摄入密钥的 OTLP 追踪。", to: "/docs/observability/signoz" },
+  { icon: <Logo src="/img/integrations/mixpanel.svg" />, title: "Mixpanel", description: "带用户归因的 OTLP 追踪。", to: "/docs/observability/mixpanel" },
 ]}
 />
 

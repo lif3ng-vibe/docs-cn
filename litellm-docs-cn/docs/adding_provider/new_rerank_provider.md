@@ -131,7 +131,7 @@ elif _custom_llm_provider == "your_provider":
 
 ## 4. 添加测试
 
-在 [`tests/llm_translation`](https://github.com/BerriAI/litellm/tree/main/tests/llm_translation) 中添加测试文件。
+在 [`tests/unit/llms`](https://github.com/BerriAI/litellm/tree/main/tests/unit/llms) 中添加测试文件。
 
 ```python
 def test_basic_rerank_cohere():

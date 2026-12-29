@@ -17,14 +17,17 @@ import TabItem from '@theme/TabItem';
 | 支持的提供商（provider） | 所有对话补全（Chat Completion）提供商 | |
 
 ### 用法
+
+LiteLLM 会把针对对话模型的文本补全请求发到该模型的对话补全端点，并以文本补全格式返回结果。若要直接调用 OpenAI 的旧版 `/v1/completions` 端点，参见 [OpenAI（文本补全）](./providers/text_completion_openai.md)。
+
 <Tabs>
 <TabItem value="python" label="LiteLLM Python SDK">
 
-```python
+```python keep-model-ids
 from litellm import text_completion
 
 response = text_completion(
-    model="gpt-3.5-turbo-instruct",
+    model="gpt-5.4-mini",
     prompt="Say this is a test",
     max_tokens=7
 )
@@ -35,15 +38,11 @@ response = text_completion(
 
 1. 在 config.yaml 中定义模型
 
-```yaml
+```yaml keep-model-ids
 model_list:
-  - model_name: gpt-3.5-turbo-instruct
+  - model_name: gpt-5.4-mini
     litellm_params:
-      model: text-completion-openai/gpt-3.5-turbo-instruct # The `text-completion-openai/` prefix will call openai.completions.create
-      api_key: os.environ/OPENAI_API_KEY
-  - model_name: text-davinci-003
-    litellm_params:
-      model: text-completion-openai/text-davinci-003
+      model: openai/gpt-5.4-mini
       api_key: os.environ/OPENAI_API_KEY
 ```
 
@@ -56,7 +55,7 @@ litellm --config config.yaml
 <Tabs>
 <TabItem value="python" label="OpenAI Python SDK">
 
-```python
+```python keep-model-ids
 from openai import OpenAI
 
 # set base_url to your proxy server
@@ -64,7 +63,7 @@ from openai import OpenAI
 client = OpenAI(api_key="<proxy-api-key>", base_url="http://0.0.0.0:4000")
 
 response = client.completions.create(
-    model="gpt-3.5-turbo-instruct",
+    model="gpt-5.4-mini",
     prompt="Say this is a test",
     max_tokens=7
 )
@@ -75,12 +74,12 @@ print(response)
 
 <TabItem value="curl" label="Curl 请求">
 
-```shell
+```shell keep-model-ids
 curl --location 'http://0.0.0.0:4000/completions' \
     --header 'Content-Type: application/json' \
     --header "Authorization: Bearer $LITELLM_API_KEY" \
     --data '{
-        "model": "gpt-3.5-turbo-instruct",
+        "model": "gpt-5.4-mini",
         "prompt": "Say this is a test",
         "max_tokens": 7
     }'
@@ -118,6 +117,8 @@ LiteLLM 会接收 [OpenAI 文本补全（Text Completion）参数](https://platf
 - `top_p`: *number* - 温度采样的替代方案，称为核采样（nucleus sampling）。
 - `user`: *string* - 代表终端用户的唯一标识符
 
+在 OpenAI 上，`best_of`、`echo`、`suffix` 以及整数形式的 `logprobs` 只在 `text-completion-openai/` 前缀下生效（该前缀调用旧版 `/v1/completions` 端点）；`openai/` 前缀下的对话模型会对它们返回 400。参见 [OpenAI（文本补全）](./providers/text_completion_openai.md)。
+
 ## 输出格式
 以下是调用补全接口时会得到的精确 JSON 输出格式：
 
@@ -128,13 +129,13 @@ LiteLLM 会接收 [OpenAI 文本补全（Text Completion）参数](https://platf
 
 <TabItem value="non-streaming" label="非流式响应">
 
-```python
+```python keep-model-ids
 {
   "id": "cmpl-uqkvlQyYK7bGYrRHQ0eXlWi7",
   "object": "text_completion",
   "created": 1589478378,
-  "model": "gpt-3.5-turbo-instruct",
-  "system_fingerprint": "fp_44709d6fcb",
+  "model": "gpt-5.4-mini",
+  "system_fingerprint": null,
   "choices": [
     {
       "text": "\n\nThis is indeed a test",
@@ -154,7 +155,7 @@ LiteLLM 会接收 [OpenAI 文本补全（Text Completion）参数](https://platf
 </TabItem>
 <TabItem value="streaming" label="流式响应">
 
-```python
+```python keep-model-ids
 {
   "id": "cmpl-7iA7iJjj8V2zOkCGvWF2hAkDWBQZe",
   "object": "text_completion",
@@ -167,8 +168,8 @@ LiteLLM 会接收 [OpenAI 文本补全（Text Completion）参数](https://platf
       "finish_reason": null
     }
   ],
-  "model": "gpt-3.5-turbo-instruct",
-  "system_fingerprint": "fp_44709d6fcb",
+  "model": "gpt-5.4-mini",
+  "system_fingerprint": null,
 }
 
 ```

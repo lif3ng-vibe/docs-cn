@@ -1,4 +1,12 @@
+---
+title: "LiteLLM 接入 Google Programmable Search Engine API"
+sidebar_label: "Google Programmable Search Engine（PSE）"
+description: "在 LiteLLM 中加入 Google Programmable Search：在 Python SDK 调用 search()，或在 AI 网关调用 /v1/search，支持日期、语言与文件类型过滤。"
+---
+
 # Google Programmable Search Engine（PSE）
+
+[Google Programmable Search Engine](https://programmablesearchengine.google.com/) 面向整个 Web 或仅你选定的站点返回 Google 搜索结果；LiteLLM 通过 Python SDK 里的一次 `search()` 调用和 AI 网关上的 `/v1/search` 端点把它暴露出来。
 
 **获取 API 密钥：** [Google Cloud Console](https://console.cloud.google.com/apis/credentials)  
 **创建搜索引擎：** [Programmable Search Engine](https://programmablesearchengine.google.com/)

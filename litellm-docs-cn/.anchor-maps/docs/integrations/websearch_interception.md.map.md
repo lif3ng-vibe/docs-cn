@@ -26,3 +26,4 @@ Supported APIs | 支持的 API | 支持的-api
 Response Format Detection | 响应格式检测 | 响应格式检测
 Performance | 性能 | 性能
 Contributing | 参与贡献 | 参与贡献
+Intercept Every Provider | 拦截所有提供商 | 拦截所有提供商

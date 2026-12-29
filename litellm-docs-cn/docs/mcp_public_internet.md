@@ -210,7 +210,7 @@ mcp_servers:
     url: https://exa.ai/mcp
     auth_type: api_key
     auth_value: os.environ/EXA_API_KEY
-    available_on_public_internet: false  # internal only (default)
+    available_on_public_internet: false  # internal only (defaults to true)
 ```
 
 </TabItem>
@@ -265,15 +265,14 @@ general_settings:
 | 关注点 | 控制项 | 默认行为 |
 |---|---|---|
 | 外部（非私有 CIDR）调用者能否在 MCP 工具端点（列表/调用）看到这台服务器？ | 服务器上的 `available_on_public_internet` | `True`（默认可见；改为 `false` 可限制为仅私有 CIDR 可见） |
-| 这台服务器是否会出现在无需认证的 `GET /public/mcp_hub` 公告中？ | `litellm.public_mcp_servers` 列表，受 `litellm.public_mcp_hub_strict_whitelist` 控制 | Hub 严格白名单默认**开启**，只有显式列在 `public_mcp_servers` 中的服务器才会被公告 |
+| 这台服务器是否会出现在无需认证的 `GET /public/mcp_hub` 公告中？ | `litellm.public_mcp_servers` 列表 | 只有显式列在 `public_mcp_servers` 中的服务器才会被公告 |
 
-在**默认的严格白名单模式**下，`available_on_public_internet: true`（默认值）不会让服务器出现在 Hub 中。要把服务器公告到 Hub，还需要把它加入 `public_mcp_servers`：
+`available_on_public_internet: true`（默认值）不会让服务器出现在 Hub 中。要把服务器公告到 Hub，还需要把它加入 `public_mcp_servers`：
 
 ```yaml title="服务器同时在 Hub 公告且对外部调用者可见（默认）" showLineNumbers
 litellm_settings:
   public_mcp_servers:
     - deepwiki
-  # public_mcp_hub_strict_whitelist defaults to true
 
 mcp_servers:
   deepwiki:
@@ -281,4 +280,4 @@ mcp_servers:
     # available_on_public_internet defaults to true
 ```
 
-如果设置 `litellm.public_mcp_hub_strict_whitelist: false`，Hub 会退回到公告所有 `available_on_public_internet: true` 的服务器。本页介绍的基于 IP 的访问过滤仍然独立作用于实际工具端点。
+本页介绍的基于 IP 的访问过滤仍然独立作用于实际工具端点。

@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 的 OpenTelemetry 追踪：v1 配置"
+sidebar_label: "OpenTelemetry v1"
+description: "用 v1 集成把 LiteLLM 追踪记录发送到 Jaeger、Zipkin、Datadog 等任意 OpenTelemetry collector：span 层级、traceparent 与脱敏。"
+---
+
 import Image from '@theme/IdealImage';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -395,9 +401,29 @@ callback_settings:
 
 `gen_ai.token.type` 无法被过滤。它是一个结构性的区分维度，在过滤之后才打到输入与输出 Token 序列上，以保证二者可区分；在 `include_list` 或 `exclude_list` 中列出它会在启动时被拒绝，而不是被静默忽略。
 
+### 从 metadata 字段发出单个值
+
+有些 `metadata.*` 字段（例如 `metadata.requester_metadata`）承载了很多值，其中一些每次请求都会变化。要保留这类字段内部的某个单一值，把它的点路径加入 `include_list`：
+
+```yaml
+callback_settings:
+  otel:
+    attributes:
+      include_list:
+        - gen_ai.request.model
+        - metadata.requester_metadata.component
+        - metadata.requester_metadata.context.platform
+```
+
+这样配置后，发送 `"metadata": {"component": "batch", "context": {"platform": "aws"}}` 的请求会产生带 `metadata.requester_metadata.component="batch"` 与 `metadata.requester_metadata.context.platform="aws"` 的指标，该字段里的其他内容一概不带。
+
+路径以下面列出的某个 `metadata.*` 名称开头，后接其内部的键，用点分隔。值以字符串形式发出。若请求没有该路径，或路径指向对象或列表，该请求的指标就省略这个属性。路径只在 `include_list` 中生效；`exclude_list` 会拒绝它们，想排除就在那里排除整个字段。
+
+每个不同的值都会创建自己的时间序列，所以要挑选取值来自较小、固定集合的值，例如组件名或区域名。`metadata.requester_metadata` 下的值来自调用方的请求，若某个值每次请求都变（例如请求 ID），就会每个请求多出一条序列。
+
 ### 有效的属性名
 
-两份列表在启动时都会对照下面的集合做校验。未知名称会抛出配置错误，因此一个拼写错误绝不可能静默退回到发出全部属性。有效名称是 `gen_ai.*` 核心属性、`hidden_params`，以及这些 `metadata.*` 键：
+两份列表在启动时都会对照下面的集合做校验，且 `include_list` 还接受 [metadata 字段内部的路径](#emit-one-value-from-a-metadata-field)。未知名称会抛出配置错误，因此一个拼写错误绝不可能静默退回到发出全部属性。有效名称是 `gen_ai.*` 核心属性、`hidden_params`，以及这些 `metadata.*` 键：
 
 - `gen_ai.operation.name`
 - `gen_ai.system`
@@ -449,6 +475,7 @@ callback_settings:
 | `OTEL_SEMCONV_STABILITY_OPT_IN` | 未设置 | 设为 `gen_ai_latest_experimental` 以切换到[最新 GenAI 语义约定](#opt-in-to-latest-genai-semantic-conventions)。按 OTEL 规范支持逗号分隔 |
 | `OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT` | 未设置 → 回退到旧的 `message_logging`（默认 `True` → `SPAN_AND_EVENT`） | `NO_CONTENT` / `SPAN_ONLY` / `EVENT_ONLY` / `SPAN_AND_EVENT`。也接受布尔形式（`true`→`EVENT_ONLY`，`false`→`NO_CONTENT`） |
 | `LITELLM_OTEL_INTEGRATION_ENABLE_METRICS` | `false` | 启用 OTLP 指标（TTFT、TPOT、响应时长、成本、Token 用量、操作时长） |
+| `OTEL_METRIC_EXPORT_INTERVAL` | `5000` | <SinceVersion v="1.114.0" /> 指标导出频率，单位毫秒。在默认的累积（cumulative）时间性下，每个代理 worker 的导出都会重发该 worker 迄今记录的全部序列，因此把间隔调长（例如 `60000`）可以减少按数据点计费的后端需要摄取的数据点。若取值不是不小于 `1000` 的有限数值，则保留 `5000` 并记录一条警告；其他服务已设置的值对 LiteLLM 同样生效。当应用已经自建 OpenTelemetry `MeterProvider` 时，handler 会复用它，间隔由该 provider 的 reader 决定。带 `skip_set_global=True` 的 handler 会自建 reader，转而遵循此变量。`langfuse_otel` 仅在其 Langfuse 密钥未设置而回退到这些 `OTEL_*` 设置时才记录指标 |
 | `LITELLM_OTEL_INTEGRATION_ENABLE_EVENTS` | `false` | 启用 OTLP 语义日志（`gen_ai.content.prompt`/`gen_ai.content.completion`，semconv 模式下为 `gen_ai.client.inference.operation.details`） |
 | `OTEL_IGNORE_CONTEXT_PROPAGATION` | `false` | 为 `true` 时忽略入站 `traceparent` 请求头与任何活跃 span——每条 LiteLLM 追踪都自成一根 |
 | `DEBUG_OTEL` | `false` | 把导出器与 span 创建的诊断信息打印到 stderr |
@@ -558,14 +585,15 @@ semconv 模式下发出的操作名：`chat`（默认）、`embeddings`（调用
 
 | 属性 | 默认模式 | Semconv 模式 |
 |---|---|---|
-| `gen_ai.operation.name` | litellm 的 `call_type`（例如 `acompletion`） | semconv 操作（`chat`、`embeddings`、`text_completion`） |
+| `gen_ai.operation.name` | litellm 的 `call_type`（例如 `acompletion`） | semconv 操作（`chat`、`embeddings`、`text_completion`）；`pass_through_endpoints` 下的路由读作 `litellm.passthrough`，任何透传目标都可以用 [`x-litellm-operation-name`](../proxy/pass_through_cost_tracking#naming-the-operation) 指定自己的名称 |
 | `gen_ai.system` | 提供商名称（例如 `openai`） | 不变 |
 | `gen_ai.provider.name` | 不设置 | 提供商名称（按规范改名的 Required 属性） |
 | `gen_ai.framework` | `litellm` | `litellm` |
 | `gen_ai.request.model` | 模型 | 模型 |
 | `gen_ai.request.max_tokens`、`temperature`、`top_p` | 请求中设置了时 | 请求中设置了时 |
 | `gen_ai.request.frequency_penalty`、`presence_penalty`、`top_k`、`seed`、`stop_sequences`、`stream`、`choice.count` | 不设置 | 请求中设置了时 |
-| `gen_ai.response.model`、`gen_ai.response.id`、`gen_ai.response.finish_reasons` | 响应中存在时 | 不变 |
+| `gen_ai.response.model`、`gen_ai.response.id` | 响应中存在时 | 不变 |
+| `gen_ai.response.finish_reasons` | 响应中存在时，为字符串数组，例如 `["stop"]`。Responses API 调用会把响应的 `status` 记在这里，例如 `["completed"]` | 不变 |
 | `gen_ai.usage.input_tokens`、`gen_ai.usage.output_tokens`、`gen_ai.usage.total_tokens` | 存在时 | 不变 |
 | `gen_ai.usage.cache_creation.input_tokens`、`gen_ai.usage.cache_read.input_tokens` | 不设置 | 响应中存在时 |
 | `gen_ai.input.messages`、`gen_ai.output.messages`、`gen_ai.system_instructions` | 消息内容捕获允许时，为 JSON 编码的 `{role, parts: [...]}` 对象数组 | 不变 |

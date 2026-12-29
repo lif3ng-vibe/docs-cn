@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 自定义回调：记录任意 LLM 事件"
+sidebar_label: "Custom Callbacks"
+description: "编写 LiteLLM 自定义回调类或回调函数，从 Python SDK 记录成功、失败与调用前事件，并追踪每次调用的 API 成本。"
+---
+
 # 自定义回调（Custom Callbacks）
 
 :::info
@@ -66,6 +72,8 @@ asyncio.run(completion())
 **仅代理可用的钩子**（只在 LiteLLM 代理上生效）：
 - `async_post_call_success_hook` - 访问用户数据并修改响应
 - `async_pre_call_hook` - 在发送前修改请求
+
+代理钩子会把调用方信息放进 `user_api_key_dict`。对于通过 Claude Code 网关或 `lite login` 登录的开发者，[在自定义回调中识别开发者](../tutorials/claude_code_gateway_reference.md#identify-the-developer-in-a-custom-callback)列出了标识其身份的各个字段。
 
 ### 按尝试部署钩子
 
@@ -256,6 +264,20 @@ def custom_callback(kwargs, completion_response, start_time, end_time):
 - `response_cost` - 计算出的成本
 - `cache_hit` - 响应是否来自缓存
 - `litellm_params.metadata` - 你传入的自定义元数据
+
+### 读取提供商上报的模型
+
+在 Python SDK 对话补全的成功钩子里，即使在流式调用中提供商返回的是另一个名称，`response_obj.model` 与 `kwargs["standard_logging_object"]["response"]["model"]` 仍可能包含所请求的模型名；而在非流式调用中，这些字段可能包含提供商返回的名称。
+
+要在 `log_success_event` 或 `async_log_success_event` 中读取提供商侧的模型，两种调用模式都用同一个查询即可。当回调元数据里没有提供商模型时，它返回 `None`。
+
+```python
+def provider_response_model(kwargs):
+    params = kwargs.get("litellm_params") or {}
+    metadata = params.get("metadata") or {}
+    hidden = metadata.get("hidden_params") or {}
+    return hidden.get("provider_response_model")
+```
 
 ## 实用示例
 

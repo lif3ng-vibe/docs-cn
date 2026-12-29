@@ -1,3 +1,9 @@
+---
+title: "LiteLLM AI 网关的 Arize AX 追踪"
+sidebar_label: "Arize AX"
+description: "将 LiteLLM 追踪数据从 Python SDK 或 AI 网关发送到 Arize AX，支持按团队与按密钥的凭据、追踪采样以及第二后端。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
@@ -7,7 +13,7 @@ import TabItem from '@theme/TabItem';
 
 Arize AX 与 [Arize Phoenix](https://arize.com/phoenix/) 是两个不同的产品：Phoenix 是面向本地开发、实验与自托管工作流的开源追踪与评估项目。LiteLLM 同时支持这两个后端，但它们使用的回调、凭据与端点各不相同。如果你要把追踪数据发送到 Phoenix，请改用 [Arize Phoenix 配置指南](./phoenix_integration)。
 
-关于生产环境评估工作流，可参考 Arize 的[智能体评估指南](https://arize.com/guides/ai-agent-handbook/agent-evaluation/)与 [LLM 评估指南](https://arize.com/resources/llm-evaluation/)，其中给出了利用追踪数据调试失败、比较模型行为、提升智能体可靠性的示例。
+关于生产环境评估工作流，可参考 Arize 的[智能体评估指南](https://arize.com/ai-agents/agent-evaluation/)与 [LLM 评估指南](https://arize.com/resources/llm-evaluation/)，其中给出了利用追踪数据调试失败、比较模型行为、提升智能体可靠性的示例。
 
 :::info
 我们希望知道如何把回调做得更好！欢迎与 LiteLLM [创始人](https://calendly.com/d/4mp-gd3-k5k/berriai-1-1-onboarding-litellm-hosted-version)约聊，或加入我们的 [discord](https://discord.gg/wuPM9dRgDw)
@@ -100,7 +106,7 @@ curl -L -X POST 'http://0.0.0.0:4000/v1/chat/completions' \
 
 ## Arize 会展示什么
 
-打开你的 Arize 项目；追踪记录会出现在 `ARIZE_PROJECT_NAME` 指定的项目下。每个请求都会在请求根节点下显示为一个 `chat <model>` span。
+打开你的 Arize 项目；追踪记录会出现在 `ARIZE_PROJECT_NAME` 指定的项目下，或团队 / 密钥各自的 [`arize_project_name`](#send-a-teams-or-keys-traces-to-its-own-project) 指定的项目下。每个请求都会在请求根节点下显示为一个 `chat <model>` span。
 
 `openinference` 映射器会在 LLM 调用 span 上，把 OpenInference 词汇与规范的 `gen_ai.*` 键一并打上，因此 Arize 能读取它的原生架构，同时不会丢失规范键。这涵盖 `llm.model_name` 与 `llm.provider`、`llm.token_count.*` 用量拆分、`llm.invocation_parameters`、内容捕获开启时的 `llm.input_messages.*` 与 `llm.output_messages.*` 消息数组，以及工具定义对应的 `llm.tools.*`。权威词汇表见[完整属性表](./opentelemetry_v2#seeing-your-traces)或 [OpenInference 规范](https://github.com/Arize-ai/openinference/blob/main/spec/semantic_conventions.md)。
 
@@ -116,7 +122,7 @@ curl -L -X POST 'http://0.0.0.0:4000/v1/chat/completions' \
 |---|---|---|
 | `ARIZE_SPACE_ID` | 是 | `ARIZE_SPACE_KEY` 是已弃用的旧名，为向后兼容仍会读取；新配置请使用 `ARIZE_SPACE_ID` |
 | `ARIZE_API_KEY` | 是 | |
-| `ARIZE_PROJECT_NAME` | 否 | 指定追踪记录落入的项目名。没有强制校验，缺少它 span 也不会被拒收，但建议设置，确保追踪数据按预期分组 |
+| `ARIZE_PROJECT_NAME` | 否 | 指定追踪记录落入的项目名。没有强制校验，缺少它 span 也不会被拒收，但建议设置，确保追踪数据按预期分组。拥有独立 Arize 凭据的团队或密钥可以[自选项目](#send-a-teams-or-keys-traces-to-its-own-project) |
 | `ARIZE_ENDPOINT` | 否 | gRPC 端点，默认 `https://otlp.arize.com/v1` |
 | `ARIZE_HTTP_ENDPOINT` | 否 | 若要走 HTTP 导出，用它替代 `ARIZE_ENDPOINT` |
 
@@ -136,6 +142,34 @@ litellm_settings:
 ### 按团队与按密钥配置凭据 {#pass-arize-spacekey-per-request}
 
 Arize 支持按请求携带凭据，因此不同团队或不同密钥可以写入不同的 Arize 空间，无需另起代理。按[按密钥 / 按团队凭据](./opentelemetry_v2#per-key--per-team-credentials-multi-tenant)的说明，在团队或密钥上设置 `arize_space_id` 与 `arize_api_key`。
+
+### 把团队或密钥的追踪发送到它自己的项目 {#send-a-teams-or-keys-traces-to-its-own-project}
+
+一个 Arize 空间可以为每个密钥各存一个项目。在承载该团队 / 密钥自身 `arize_space_id` 与 `arize_api_key` 的 `callback_vars` 里加上 `arize_project_name`，该租户的追踪记录就会落入这个项目，而不是 `ARIZE_PROJECT_NAME` 指定的那个项目。同一空间下、项目不同的两个密钥会各自独立导出；不填该字段、或将其设为 `null` 或空字符串的密钥，则继续使用 `ARIZE_PROJECT_NAME` 项目。
+
+```shell
+curl -X POST 'http://localhost:4000/key/generate' \
+  -H "Authorization: Bearer $LITELLM_API_KEY" -H 'Content-Type: application/json' \
+  -d '{
+    "metadata": {
+      "logging": [{
+        "callback_name": "arize",
+        "callback_type": "success",
+        "callback_vars": {
+          "arize_space_id": "...",
+          "arize_api_key": "...",
+          "arize_project_name": "checkout-service"
+        }
+      }]
+    }
+  }'
+```
+
+已有密钥可在 `/key/update` 上传同一个字段，团队则在 `/team/<team-id>/callback` 上设置。代理发送项目名的方式与发送 `ARIZE_PROJECT_NAME` 相同，即作为该租户导出数据上的 `model_id` 资源属性。它只在鉴权时解析出的密钥或团队上读取项目名，因此调用方无法通过在请求体或元数据里塞入 `arize_project_name` 来挪动自己的追踪数据。
+
+当该条目通过 `litellm_credential_name` 从存储凭据中获取 Arize 凭据时，凭据里同样可以存放 `arize_project_name`。条目 `callback_vars` 里直接设置的项目名优先于凭据中的项目名。
+
+这项设置需要 `LITELLM_OTEL_V2=true`，且只与租户自身的 Arize 凭据搭配生效。依赖代理 Arize 空间的密钥会继续导出到 `ARIZE_PROJECT_NAME` 项目。在 `arize` 以外的回调上、仅在 `failure` 时触发的回调上、在未启用 OpenTelemetry v2 的代理上、或以非字符串的取值，通过 `/key/generate`、`/key/update` 或 `/team/<team-id>/callback` 保存该设置都会返回错误。
 
 ## OpenTelemetry 完整参考
 

@@ -1,4 +1,12 @@
+---
+title: "LiteLLM 接入 Parallel AI 搜索 API（面向智能体）"
+sidebar_label: "Parallel AI 搜索"
+description: "在 LiteLLM 中加入 Parallel AI 网页搜索：在 Python SDK 调用 search()，或在 AI 网关调用 /v1/search，支持 base 与 pro 处理器及搜索拦截。"
+---
+
 # Parallel AI 搜索
+
+[Parallel AI](https://www.parallel.ai) 是一个面向 AI 智能体构建的网页搜索 API；LiteLLM 通过 Python SDK 里的一次 `search()` 调用和 AI 网关上的 `/v1/search` 端点把它暴露出来。
 
 **获取 API 密钥：** [https://www.parallel.ai](https://www.parallel.ai)
 

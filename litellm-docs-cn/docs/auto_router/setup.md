@@ -1,7 +1,8 @@
 ---
-title: 管理员设置
+title: Auto Router 管理员设置
 sidebar_label: 管理员设置
 description: 通过仪表板、Agent 技能、config.yaml、模型管理 API 或 lite autoroute 创建并配置 Auto Router。
+keywords: [auto router setup, configure auto router]
 ---
 
 import NavigationCards from '@site/src/components/NavigationCards';
@@ -141,7 +142,7 @@ JEV 与 LLM 分类器使用相同的历史记录默认值：最多回看三条�
 
 内置 JEV 分类与内置 LLM 分类器采用相同的许可策略。自定义 `instructions` 与 `tier_definitions` 使用现有的企业版自定义分类器能力。JEV 也支持 `enable_non_reasoning_tier`。
 
-默认值、上下文、恢复、鉴权与计费见 [JEV 参考](/docs/proxy/auto_routing#jev-分类器)；质量与成本范围的实测对比见[实测对比](https://docs.litellm.ai/blog//blog/jev-auto-router-benchmark)；直接调用 System One 见 [TypeSafe 透传](/docs/pass_through/typesafe)。
+默认值、上下文、恢复、鉴权与计费见 [JEV 参考](/docs/proxy/auto_routing#jev-分类器)；质量与成本范围的实测对比见[实测对比](https://docs.litellm.ai/blog//blog/jev-auto-router-benchmark)；通过 `/v1/systemone` 或 `/v1/decisions` 调用 Jev（包括图片请求）见[统一决策端点](https://docs.litellm.ai/docs/decisions#migrate-from-typesafe-pass-through)。
 
 ## 模型管理 API
 

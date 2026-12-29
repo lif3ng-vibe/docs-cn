@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 的 SigNoz 追踪：Python SDK 与网关"
+sidebar_label: "SigNoz"
+description: "通过 signoz 回调把 LiteLLM 追踪记录发送到 SigNoz Cloud 或自托管实例，把每个团队或虚拟密钥路由到自己的账户，并添加指标。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

@@ -9,25 +9,25 @@ import Image from '@theme/IdealImage';
 ### 基准测试输出
 <Image img={require('../../img/bench_llm.png')} />
 
-## 准备：
-```
-git clone https://github.com/BerriAI/litellm
-```
-cd 到 `litellm/cookbook/benchmark` 目录
+## 准备
 
-代码位置：
-https://github.com/BerriAI/litellm/tree/main/cookbook/benchmark
-```
-cd litellm/cookbook/benchmark
+[已归档的基准测试示例](https://github.com/BerriAI/litellm/tree/89a6b5fbb26b632ef0faf633b0d3cf317d73deaa/cookbook/benchmark)已从 `main` 分支移除。进入它的目录之前，先检出归档的提交：
+
+```bash
+git clone https://github.com/BerriAI/litellm.git
+cd litellm
+git checkout 89a6b5fbb26b632ef0faf633b0d3cf317d73deaa
+cd cookbook/benchmark
 ```
 
 ### 安装依赖
 ```
-uv add litellm click tqdm tabulate termcolor
+uv venv
+uv pip install litellm click tqdm tabulate termcolor
 ```
 
 ### 配置 - 在 benchmark.py 中设置 LLM API 密钥与 LLM
-在 `benchmark/benchmark.py` 中选择你的 LLM、LLM API 密钥和问题
+在 `benchmark.py` 中选择你的 LLM、LLM API 密钥和问题
 
 支持的 LLM：https://docs.litellm.ai/docs/providers
 
@@ -49,7 +49,7 @@ questions = [
 
 ## 运行 benchmark.py
 ```
-python3 benchmark.py
+uv run --no-project python benchmark.py
 ```
 
 ## 预期输出
@@ -138,7 +138,7 @@ import time
 
 # optional use litellm dashboard to view logs
 # litellm.use_client = True
-# litellm.token = "ishaan_2@berri.ai" # set your email
+# litellm.token = "bob@example.com" # set your email
 
 
 # set API keys
@@ -270,7 +270,7 @@ import time
 
 # optional use litellm dashboard to view logs
 # litellm.use_client = True
-# litellm.token = "ishaan_2@berri.ai" # set your email
+# litellm.token = "bob@example.com" # set your email
 
 os.environ['TOGETHERAI_API_KEY'] = ""
 os.environ['OPENAI_API_KEY'] = ""

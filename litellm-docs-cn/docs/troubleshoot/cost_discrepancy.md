@@ -2,7 +2,7 @@
 
 LiteLLM 与提供商账单之间的费用差异，通常出在三个环节之一：Token 采集（ingestion）、LiteLLM 使用的成本公式，或是模型价格表（model map）里过期或错误的价格。本页会带你逐步判断自己属于哪种情况。
 
-如果是 OpenAI，LiteLLM 可以替你完成这项比对。[花费捕获率检查](../proxy/spend_capture_rate)会通过 Organization Costs API 读取 OpenAI 账单，与 LiteLLM 在相同 UTC 日期内追踪到的花费做对比，并在捕获比例跌破阈值时告警。使用其他提供商，或者想弄清检查报出的差异从何而来，请按下面的步骤操作。
+对于 OpenAI、Anthropic、Amazon Bedrock、Azure 与 Google Vertex AI，LiteLLM 可以替你完成这项比对。[提供商成本对账](../proxy/spend_capture_rate)会读取提供商的账单，与 LiteLLM 在相同 UTC 日期内追踪到的花费做对比，并在捕获比例超出配置的范围时告警。<SinceVersion v="1.114.2" /> 使用前需设置 `LITELLM_ENABLE_EXPERIMENTAL_SPEND_RECONCILIATION=true`。当该开关未开启、提供商不受支持，或你需要排查检查报出的差异时，请按下面的步骤操作。
 
 ## 第 1 步：选定时间范围
 
@@ -204,6 +204,6 @@ LiteLLM 会展示所选模型各类 Token 的用量，例如提示词（prompt�
 ## 延伸阅读
 
 - [花费追踪](../proxy/cost_tracking)
-- [花费捕获率](../proxy/spend_capture_rate)
-- [从 GitHub 同步模型价格](https://docs.litellm.ai/docs/proxy/keep_prices_up_to_date)
+- [提供商成本对账](../proxy/spend_capture_rate)
+- [让模型价格保持最新](../proxy/keep_prices_up_to_date)
 - [Reload Price Data 后模型缺失](./missing_model)

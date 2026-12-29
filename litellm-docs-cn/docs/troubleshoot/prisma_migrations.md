@@ -142,7 +142,7 @@ export PRISMA_QUERY_ENGINE_BINARY=/opt/prisma/binaries/prisma-query-engine-debia
 
 官方镜像已经避开了这个问题：构建时把 Prisma CLI 和引擎固定放在所有用户可读的 `/opt/prisma`，任何 uid 都能解析到它们。`v1.95.0` 是第一个对两种镜像变体都做到这一点的稳定版本。标准镜像从 `v1.94.0` 起就已如此，但整个 `1.94.x` 系列的 `litellm-non_root` 都没有这个修复，所以在 `v1.94.1` 或更早版本上做非 root 部署，仍需要上面那两个变量。自定义镜像和直接 `pip install` 的部署不在两项修复的覆盖范围内，始终需要这两个变量。
 
-镜像发布在 `ghcr.io/berriai`，同步副本在 `docker.litellm.ai/berriai`；`ghcr.io/berriai/litellm-non_root:v1.95.0` 是非 root 变体。
+镜像发布在 `ghcr.io/berriai`，同步副本在 `docker.litellm.ai/berriai`。v1.111.0 之前，在可用时使用独立的非 root 变体，例如 `ghcr.io/berriai/litellm-non_root:v1.95.0`。v1.111.0 及以后，使用[标准镜像](../proxy/docker_quick_start.md#non-root-docker-image)，它默认就以非 root 运行。
 
 ---
 
@@ -199,3 +199,53 @@ ALTER COLUMN "updated_at" SET NOT NULL;
 然后正常升级。不要手工往 `_prisma_migrations` 里插记录，也不要运行 `prisma migrate resolve --applied`；让 `prisma migrate deploy` 在发现列已就位时自行记录这条迁移。
 
 如果你更愿意让代理在启动时自己完成重写，就把超时调大，免得 Prisma 客户端在语句执行到一半时被杀。从 v1.101.0 起，`prisma migrate deploy` 有了自己的独立上限 `LITELLM_PRISMA_MIGRATE_DEPLOY_TIMEOUT`（默认 600 秒）。在 v1.99.x 和 v1.100.x 上，它受 `LITELLM_PRISMA_COMMAND_TIMEOUT`（默认 60 秒）约束，该变量同时覆盖所有其他 Prisma 命令。调大超时只是不再触发这个重试循环：重写完成之前，代理依然不可用，表也依然被锁着，所以无论选哪种方式，都要把这次重启当作维护窗口来安排。
+
+---
+
+### 6. 现有行无法承载 schema 变更时报 `Database migration cannot proceed`
+
+**v1.109.0 及以后的症状**：代理或迁移作业在开始提供服务之前退出，日志里带有 PostgreSQL 针对第一条现有数据承载不了的迁移所报的原始错误，例如 `index row size 2976 exceeds btree version 4 maximum 2704 for index "LiteLLM_SpendLogs_api_key_startTime_idx"` 或 `column "team_alias" of relation "LiteLLM_TeamTable" contains null values`。该迁移会整体回滚，其后的迁移都不会执行，因此表结构停留在一致的旧版本上，旧 Pod 继续提供服务。`_prisma_migrations` 会为它留下一条失败记录，导致之后的每次启动都因 `Migration completion could not be verified` 而中止；所以修好数据之后，要像[第 2 节](#2-new-migrations-cannot-be-applied-before-the-error-is-recovered-from)那样用 `prisma migrate resolve --rolled-back <migration_name>` 把它标记为已回滚，再重新开始。下面的 dry run 会在任何记录写入之前就失败，帮你省掉这一步。想在升级之前就看到这个错误，可以用新镜像运行 `litellm --check_migrations_against_existing_data`，它会把待执行的迁移放进一个会回滚的事务里运行，参见[数据库迁移](../proxy/database_migrations.md#dry-run-the-migrations-before-the-upgrade)。
+
+**v1.108.0 的症状**：代理或迁移作业在第一条迁移运行之前就以状态码 2 退出，报 `Existing rows would make a pending schema change fail`，并以只读统计的方式列出涉及的行：
+
+```
+LiteLLM Proxy: Database migration cannot proceed. Existing rows would make a pending schema change fail:
+  "LiteLLM_SpendLogs".api_key, startTime: 2 row(s) with an index entry over 2704 bytes, largest 3232 bytes (api_key up to 3207 bytes)
+    blocks: CREATE INDEX "LiteLLM_SpendLogs_api_key_startTime_idx" (request-log index)
+    fix:    Shorten or hash the long "LiteLLM_SpendLogs" (api_key, startTime) values so every row's index entry fits.
+```
+
+`_prisma_migrations` 不受影响。统计在 `LITELLM_MIGRATION_DATA_CHECK_TIMEOUT`（默认 600 秒）下运行，统计没能完成同样视为拒绝，所以在 `LiteLLM_SpendLogs` 很大时，要么调大该值，要么升级到 v1.109.0——从那个版本起，已有数据不再阻止启动。
+
+**v1.103.0 到 v1.107.x 的症状**：同样的行会在升级过程中失败，日志报 `index row size 2976 exceeds btree version 4 maximum 2704 for index "LiteLLM_SpendLogs_api_key_startTime_idx"`。在 v1.103.x 和 v1.104.x 上，该索引是在迁移 `20260823000000_add_spend_logs_api_key_starttime_index` 里创建的，于是这条迁移失败、其后的迁移都不执行，Pod 带着升级了一半的表结构启动，请求会报 `column t.tpd_limit does not exist` 之类的错误。从 v1.105.0 起，索引改为在迁移之后作为请求日志索引来构建，于是迁移照常应用、索引被留下 `INVALID` 状态，作业每次重跑都以状态码 1 退出并报 `Database setup failed after multiple retries ... check your database connection`。
+
+**原因**：v1.99.0 之前，代理在写入 `LiteLLM_SpendLogs.api_key` 时只对 `sk-` 开头的虚拟密钥做哈希；JWT 或透传 bearer 令牌按原样存储，有时长达数 KB。一条 btree 条目必须装进 8 KB 页面的三分之一，即连同条目头和所有被索引列在内共 2704 字节，对 `("api_key", "startTime")` 来说，留给密钥的只有 2684 字节。v1.99.0 之后写入的行保存的是 64 字符哈希，从不受影响。
+
+**修复方法**：先统计行数：
+
+```sql
+SELECT count(*), max(octet_length("api_key"))
+FROM "LiteLLM_SpendLogs"
+WHERE octet_length("api_key") > 2684;
+```
+
+然后就地哈希原始密钥，使用的正是今天代理写入的同一哈希：
+
+```sql
+UPDATE "LiteLLM_SpendLogs"
+SET api_key = encode(sha256(convert_to(regexp_replace(api_key, '^[Bb][Ee][Aa][Rr][Ee][Rr] ', ''), 'UTF8')), 'hex')
+WHERE api_key <> ''
+  AND api_key !~ '^[0-9a-fA-F]{64}$'
+  AND api_key !~ '^hashed-jwt-[0-9A-Fa-f]{64}$';
+```
+
+这是一种做法，且幂等（已哈希的行不匹配任何模式，会被跳过）。在我们的测试中，每 10 万条历史行约耗时 8 秒，且不阻塞插入。代理以原始密钥写入的行保留其消费记录，现在能在哈希后的密钥下找到，与 v1.99.0 之后写入的行一致。
+
+在 v1.108.0 及以后，重新启动代理或作业即可完成索引构建。在更早的版本上，还要清理上次失败留下的东西。如果索引被留成了无效状态，就删掉它，让下次启动时重建：
+
+```sql
+SELECT indexrelid::regclass FROM pg_index WHERE NOT indisvalid;
+DROP INDEX CONCURRENTLY "LiteLLM_SpendLogs_api_key_startTime_idx";
+```
+
+如果有迁移失败了，像[第 2 节](#2-new-migrations-cannot-be-applied-before-the-error-is-recovered-from)那样删除对应记录并重启。

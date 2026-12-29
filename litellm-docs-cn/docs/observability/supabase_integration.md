@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 的 Supabase 日志：追踪 LLM 花费"
+sidebar_label: "Supabase"
+description: "用 success 与 failure 回调把 LiteLLM Python SDK 请求记录到 Supabase 表，并用一张 SQL 表查看跨 LLM 提供商的总花费。"
+---
+
 # Supabase
 
 :::tip

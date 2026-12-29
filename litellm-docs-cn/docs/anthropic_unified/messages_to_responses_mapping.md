@@ -1,8 +1,8 @@
 # v1/messages → /responses 参数映射
 
-当你向 `/v1/messages` 发送请求、目标是 OpenAI 或 Azure 模型时，LiteLLM 会在内部经由 OpenAI Responses API 完成路由。本页逐项记录了每个参数在两个方向上的转换规则。
+当你向 `/v1/messages` 发送请求、目标是 `openai/*` 模型，或其他提供商的少数仅支持 Responses 的部署（例如 `perplexity/perplexity/sonar`）时，LiteLLM 会在内部经由 OpenAI Responses API 完成路由。带 `stop_sequences` 的请求，以及在任何请求上开启 `use_chat_completions_url_for_anthropic_messages` 的情况，都会改走对话补全。本页逐项记录了每个参数在两个方向上的转换规则。
 
-转换逻辑位于 `litellm/llms/anthropic/experimental_pass_through/responses_adapters/transformation.py`。
+转换逻辑位于 `litellm/llms/anthropic/messages/responses_adapters/transformation.py`。
 
 
 ## 请求：Anthropic → Responses API
@@ -22,10 +22,10 @@
 | `tool_choice` | `tool_choice` | 类型做了重映射，参见下文 tool_choice 部分 |
 | `thinking` | `reasoning` | `budget_tokens` 映射为 effort 等级，参见下文 thinking 部分 |
 | `output_format` 或 `output_config.format` | `text` | 包装为 `{"format": {"type": "json_schema", "name": "structured_output", "schema": ..., "strict": ...}}`。`strict` 从请求的 `strict` 标志复制而来，默认为 `false`，因此带可选属性的 schema 也能透传；设为 `strict: true` 可选择启用 OpenAI 严格模式，该模式要求每个属性都列入 `required` |
-| `context_management` | `context_management` | 从 Anthropic 的字典格式转换为 OpenAI 的数组格式，参见下文 context_management 部分 |
+| `context_management` | `context_management` | 仅 `compact_20260112` 会被转换，参见下文 context_management 部分。其他 edit 会在请求被翻译前由 LiteLLM 执行 |
 | `metadata.user_id` | `user` | 从 metadata 对象中提取，并截断到 64 个字符 |
 | `metadata.user_id` | `prompt_cache_key` | 同一个值，截断到 64 个字符（OpenAI 的键长度上限），让同一用户的请求持续命中同一个提示词缓存（prompt cache）。`user_id` 为空或 null 时不设置；若请求体中显式带了 `prompt_cache_key`，则以请求体里的为准 |
-| `stop_sequences` | ❌ 不映射 | 静默丢弃 |
+| `stop_sequences` | ❌ 不映射 | 带 `stop_sequences` 的请求会改走对话补全，而不是这条路径 |
 | `top_k` | ❌ 不映射 | 静默丢弃 |
 | `speed` | ❌ 不映射 | 仅用于在原生路径上设置 Anthropic beta 请求头 |
 
@@ -82,7 +82,7 @@
 
 ### context_management
 
-Anthropic 使用带 `edits` 数组的嵌套字典；OpenAI 使用扁平的 compaction 对象数组。
+Anthropic 使用带 `edits` 数组的嵌套字典；OpenAI 使用扁平的 compaction 对象数组。只有 `compact_20260112` 会变成 compaction 对象。LiteLLM 会在这次翻译之前对消息执行 `clear_tool_uses_20250919`，详见[上下文管理](../claude_code_context_management.md)文档。
 
 ```
 Anthropic input:

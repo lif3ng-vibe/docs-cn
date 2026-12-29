@@ -6,14 +6,14 @@ import TabItem from '@theme/TabItem';
 
 ## OpenAI
 
+OpenAI 将于 2027 年 1 月 14 日停用这些基础模型，每个微调模型也将随其基础模型一同失效（[OpenAI 弃用公告](https://developers.openai.com/api/docs/deprecations)）。
 
 | 模型名称                | 调用方式                                                          |
 |---------------------------|-----------------------------------------------------------------|
-| 微调后的 `gpt-4-0613`    | `response = completion(model="ft:gpt-4-0613", messages=messages)`     |
-| 微调后的 `gpt-4o-2024-05-13` | `response = completion(model="ft:gpt-4o-2024-05-13", messages=messages)` |
-| 微调后的 `gpt-3.5-turbo-0125` | `response = completion(model="ft:gpt-3.5-turbo-0125", messages=messages)` |
-| 微调后的 `gpt-3.5-turbo-1106` | `response = completion(model="ft:gpt-3.5-turbo-1106", messages=messages)` |
-| 微调后的 `gpt-3.5-turbo-0613` | `response = completion(model="ft:gpt-3.5-turbo-0613", messages=messages)` |
+| 微调后的 `gpt-4.1-2025-04-14` | `response = completion(model="ft:gpt-4.1-2025-04-14", messages=messages)` |
+| 微调后的 `gpt-4.1-mini-2025-04-14` | `response = completion(model="ft:gpt-4.1-mini-2025-04-14", messages=messages)` |
+| 微调后的 `gpt-4o-2024-08-06` | `response = completion(model="ft:gpt-4o-2024-08-06", messages=messages)` |
+| 微调后的 `gpt-4o-mini-2024-07-18` | `response = completion(model="ft:gpt-4o-mini-2024-07-18", messages=messages)` |
 
 
 ## Vertex AI

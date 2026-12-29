@@ -1,11 +1,13 @@
 ---
-title: 快速上手
+title: litellm.agent() 快速上手
+sidebar_label: 快速上手
+description: 安装一个 harness，发起第一次 litellm.agent() 调用，并在 Python 中流式接收编码智能体的事件。
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# 快速上手
+# `litellm.agent()` 快速上手
 
 ## 1. 安装 {#1-install}
 
@@ -16,6 +18,7 @@ import TabItem from '@theme/TabItem';
 | Claude Code | `pip install litellm starlette uvicorn` | `npm install -g @anthropic-ai/claude-code` |
 | Codex | `pip install litellm starlette uvicorn` | `npm install -g @openai/codex` |
 | OpenCode | `pip install litellm starlette uvicorn` | `npm install -g opencode-ai` |
+| [Pi](./pi.md) | `pip install litellm starlette uvicorn` | `npm install -g @earendil-works/pi-coding-agent` |
 | Deep Agents | `pip install litellm deepagents langchain-litellm`（Python 3.11+）{/* keep-python-version */} | 无 |
 | Tool Loop | `pip install litellm` | 无 |
 

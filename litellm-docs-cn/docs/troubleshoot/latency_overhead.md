@@ -106,6 +106,8 @@ export MAX_PAYLOAD_SIZE_FOR_DEBUG_LOG=102400
 
 回调负载（发送给 Langfuse 等的内容）包含消息正文。过大的 base64 字符串会在日志负载中被自动截断为大小占位符。
 
+这里涵盖 data URI（例如内联图片与文件）、Anthropic 的 base64 source 数据，以及 OpenAI 的 `input_audio` 数据 <SinceVersion v="1.116.0" />。提供商仍会收到完整内容，因为被改动的只是发给回调的那份副本。
+
 截断阈值可自行控制：
 
 ```bash

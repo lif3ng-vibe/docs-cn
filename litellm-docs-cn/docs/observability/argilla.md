@@ -1,3 +1,9 @@
+---
+title: "Argilla 记录 LiteLLM 日志：构建 LLM 数据集"
+sidebar_label: "Argilla"
+description: "把 LiteLLM 调用从 Python SDK 或 AI 网关记录到 Argilla 数据集以构建标注数据，含字段映射与记录调用的采样率。"
+---
+
 import Image from '@theme/IdealImage';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';

@@ -6,6 +6,8 @@ title: "添加模型价格与上下文窗口"
 
 **[model_prices_and_context_window.json](https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json)**
 
+对于尚无条目的新模型 ID，[回退泛化规则](../fallback_generalizations.md)可以推断提供商与能力默认值。精确条目优先；随包发布的规则不提供价格。
+
 ### 规格示例
 
 下面是包含全部可用字段的完整规格：
@@ -56,6 +58,8 @@ title: "添加模型价格与上下文窗口"
 }
 ```
 
+示例只展示了最常见的字段。每一项能力、限额与推理字段及其取值，见[模型成本图字段参考](../proxy/model_cost_map_fields)。
+
 ### 批处理价格键
 
 如果条目带有 `*_batches` 键，Batch API 的请求行就按这些键计费；不带这些键的条目按标准费率的一半计费。
@@ -72,6 +76,33 @@ title: "添加模型价格与上下文窗口"
 | `cache_creation_input_token_cost_above_272k_tokens_batches` | 缓存写入 Token，提示词超过 272K |
 
 `above_272k` 这组键适用于提示词超过 272K Token 的批处理行；272K 正是 OpenAI 计费时采用的长上下文阈值。条目缺少的任何分层键，都会按同类型 Token 的平价 `*_batches` 费率回退计费。
+
+### 定时生效的价格
+
+当提供商提前宣布价格调整（例如在某个日期结束的促销）时，可以把它作为 `scheduled_pricing` 加进条目。顶层价格保持为当前生效的价格，每条定时记录写明生效时刻，并只列出届时会变化的价格键。
+
+```json
+{
+    "sample_spec": {
+        "input_cost_per_token": 1e-06,
+        "output_cost_per_token": 5e-06,
+        "scheduled_pricing": [
+            {
+                "effective_at": "2026-12-01T00:00:00Z",
+                "source": "https://example.com/pricing",
+                "input_cost_per_token": 2e-06,
+                "output_cost_per_token": 1e-05
+            }
+        ]
+    }
+}
+```
+
+`effective_at` 必须是带 `Z` 或 UTC 偏移、精确到秒的时间戳，例如 `2026-12-01T00:00:00Z` 或 `2026-12-01T00:00:00-08:00`。不带时间的纯日期（例如 `2026-12-01`）会被成本图 schema 检查拒绝，并在运行时被跳过。`source` 是可选的公告链接。
+
+LiteLLM 每个 UTC 小时检查一次定时价格，时机是该小时内的首次价格或模型信息查询。届时，所有 `effective_at` 已过期的记录都会按从旧到新的顺序写入内存中的条目，因此两条记录同时改动某个键时，较新的那条生效。被设为 `null` 的价格键会被移除。恰好整点的时间会准时切换，其他时间则在下一个 UTC 小时开始时切换。此后请求按新价格计费，`get_model_info`、`/model/info` 与管理界面展示的也是新价格。计费使用的是成本计算那一刻成本图中的价格，因此在切换之后才结束的批处理也会按新价格计费。切换不需要重新加载成本图，所以只使用随包成本图、没有出站网络访问的代理，只要升级到带有该条目的版本就会切换。独立的 Rust 网关尚未读取 `scheduled_pricing`。
+
+一个促销需要两条记录：一条写促销开始时的促销价格，另一条写促销结束、恢复常规价格。通过 `register_model`、部署的 `model_info` 或按请求自定义价格设置的价格，仍然优先于定时价格。
 
 ### 示例
 

@@ -5,11 +5,7 @@ import TabItem from '@theme/TabItem';
 
 本指南介绍如何在使用 `chat/completions` 时生成图像。注意：如果你希望在 Responses API 上获得这一能力，请[在此](https://github.com/BerriAI/litellm/issues/new)提交功能请求。
 
-:::info
-
-需要 LiteLLM v1.76.1 及以上版本
-
-:::
+<SinceVersion v="1.76.1" />
 
 支持的提供商：
 - Google AI Studio（`gemini`）

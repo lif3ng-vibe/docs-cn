@@ -5,7 +5,7 @@ import TabItem from '@theme/TabItem';
 
 通过 LiteLLM 代理，将 CopilotKit SDK 与任意 LLM 提供商搭配使用。
 
-> **注意：** CopilotKit SDK 与 LiteLLM 代理的集成需要 LiteLLM v1.81.7-nightly 或更高版本。
+> **注意：** CopilotKit SDK 需要 LiteLLM 代理 <SinceVersion v="1.81.7-nightly" />
 
 
 ## 快速上手

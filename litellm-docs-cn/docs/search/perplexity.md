@@ -1,4 +1,12 @@
+---
+title: "LiteLLM 的 Perplexity 搜索 API：配置"
+sidebar_label: "Perplexity AI Search"
+description: "把 Perplexity 网页搜索接入 LiteLLM：在 Python SDK 中调用 search() 或在 AI 网关上调用 /v1/search，使用 PERPLEXITYAI_API_KEY 与 max_results。"
+---
+
 # Perplexity AI 搜索
+
+[Perplexity Search API](https://docs.perplexity.ai/api-reference/search-post) 从 Perplexity 的搜索索引返回排序后的网页结果；LiteLLM 通过 Python SDK 中的一个 `search()` 调用与 AI 网关上的 `/v1/search` 端点将其暴露出来。
 
 **获取 API 密钥：** [https://www.perplexity.ai/settings/api](https://www.perplexity.ai/settings/api)
 

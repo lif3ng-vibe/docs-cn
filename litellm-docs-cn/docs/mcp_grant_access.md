@@ -227,7 +227,7 @@ curl "http://localhost:4000/mcp-rest/tools/list" \
 
 当 IdP 把用户从用户组移除时，LiteLLM 会将其移出团队，并删除其在该团队下的密钥。用户被重新加回时，需要重新创建团队密钥。
 
-如果调用方使用 JWT 而非虚拟密钥认证，令牌只有在解析到该 SCIM 团队时才能拿到团队的 MCP 授权，例如在配置为 `team_ids_jwt_field` 的声明（claim）中列出该团队的 `team_id`，参见[用团队控制模型访问](https://docs.litellm.ai/docs/proxy/token_auth#用团队控制模型访问)。
+如果调用方使用 JWT 而非虚拟密钥认证，令牌只有在解析到该 SCIM 团队时才能拿到团队的 MCP 授权，例如在配置为 `team_ids_jwt_field` 的声明（claim）中列出该团队的 `team_id`，参见[用团队控制模型访问](./proxy/access_management/jwt_permissions#用团队控制模型访问)。
 
 ### 不支持将声明直接映射为访问权限
 
@@ -253,7 +253,7 @@ Key requests MCP servers not allowed by team '<team-id>': ['<server-id>']. Team 
 
 不在团队中的密钥，代理管理员可以授予任意服务器；非管理员调用方只能给这类密钥授予 `allow_all_keys` 服务器。密钥已持有的服务器在 `/key/update` 时按存量保留，因此缩小团队的服务器列表不会破坏已有密钥，除非你尝试添加新的服务器。
 
-组织、内部用户、最终用户和 agent 的授权位于密钥和团队之上，只会进一步收窄结果。收窄发生在 `tools/list` 时，也会在 `tools/call` 时再次执行，因此有效集合之外的工具既不会被列出，也无法调用。
+组织、内部用户、最终用户和 agent 的授权位于密钥和团队之上，只会进一步收窄结果。唯一的例外是内部用户的授权在 [`mcp_user_permissions_mode: additive`](./mcp_control#let-a-users-grant-add-to-the-teams) 下会叠加到团队授权上。收窄发生在 `tools/list` 时，也会在 `tools/call` 时再次执行，因此有效集合之外的工具既不会被列出，也无法调用。
 
 ### 具体示例
 

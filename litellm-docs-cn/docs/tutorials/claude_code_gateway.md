@@ -8,6 +8,8 @@ import Image from '@theme/IdealImage';
 
 这套流程支持 LiteLLM 的任何 SSO 提供商（Google、Microsoft Entra ID、Okta，或通过通用客户端接入的任何 OIDC 提供商）。它与 [Claude Code with Okta SSO (JWT Auth)](./claude_code_okta_sso) 不同——后者靠一个辅助脚本获取 IdP 令牌、再由 Claude Code 把该令牌当作 API 密钥发送；这里没有需要分发的脚本，登录本身就是 Claude Code 的功能，而且代理可以把[托管设置](#4-push-managed-settings-from-the-proxy)推送给每个已登录的客户端。开发者的机器上需要 Claude Code v2.1.195 或更高版本
 
+要为这类会话选择个人或团队成员预算，参见[为不使用 SCIM 的 SSO 用户设置月度额度](../proxy/identity_provisioning.md#set-monthly-allowances-for-sso-users-without-scim)（无需发放虚拟密钥，也无需配置 SCIM）。
+
 ## 工作原理
 
 Claude Code 从托管设置文件读取网关 URL，获取网关的 OAuth discovery 文档，并请开发者确认一次信任该网关。随后它发起 [OAuth device authorization](https://www.rfc-editor.org/rfc/rfc8628) 流程：终端显示一个短码并打开浏览器进入 LiteLLM 的 SSO 登录页，开发者用你的身份提供商登录并确认短码，而一直在轮询令牌端点的 Claude Code 便收到一张 LiteLLM CLI 令牌和一个刷新令牌。CLI 令牌是一张限定在该开发者用户与团队上的 JWT，默认 24 小时有效，Claude Code 会在过期前用刷新令牌续期，所以持续使用 Claude Code 的开发者不会被踢回浏览器（见[会话生命周期与登出](#session-lifetime-and-sign-out)）。Claude Code 把两者都保存下来，用 CLI 令牌拉取托管设置，并把它作为 bearer 令牌把每个推理请求发往 `/claude_code_gateway/v1/messages`。底层上，该网关复用了代理既有的 [CLI SSO device flow](../proxy/cli_sso)，因此凡是适用于 `lite login` 的东西（SSO 提供商、团队成员关系、模型访问、预算）在这里同样适用
@@ -146,6 +148,8 @@ curl -X POST http://localhost:4000/claude_code_gateway/oauth/revoke \
 这个 URL 就是 discovery 文档中的 `issuer`，带上 `/claude_code_gateway` 路径。如果开发者的机器经由公司代理走 HTTPS，请把 LiteLLM 主机加进 `NO_PROXY`，让 CLI 直连它；如果你的内网使用了你自有的公网 IPv4 段，请在 `gatewayInternalNetworks` 托管设置中列出这些网段（需要 Claude Code v2.1.268 或更高版本）；这两点在 Anthropic 的[网关前置条件](https://code.claude.com/docs/en/claude-apps-gateway#prerequisites)中都有说明
 
 文件就位后，运行 `claude`（或在运行中的会话里执行 `/login`）。网关界面会显示托管设置里的 URL
+
+要跳过团队选择、把花费归到单一团队，请让管理员[为网关登录设置默认团队](./claude_code_gateway_reference.md#set-a-default-team-for-gateway-sign-in)。
 
 <Image img={require('../../img/claude_code_gateway/gateway_detected.png')} style={{ width: '800px', height: 'auto' }} />
 

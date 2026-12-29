@@ -1,4 +1,12 @@
+---
+title: "配合 LiteLLM 使用 Linkup 搜索 API：Python 与网关"
+sidebar_label: "Linkup 搜索"
+description: "在 LiteLLM 中加入 Linkup 网页搜索：在 Python SDK 中调用 search() 或在 AI 网关上调用 /v1/search，支持深度搜索、带来源的答案与日期过滤。"
+---
+
 # Linkup 搜索
+
+[Linkup](https://linkup.so) 是一个面向 AI 应用的网页搜索 API，返回搜索结果或附带来源的答案；LiteLLM 通过 Python SDK 中的一个 `search()` 调用和 AI 网关上的 `/v1/search` 端点把它暴露出来。
 
 **获取 API 密钥：** [https://linkup.so](https://linkup.so)
 

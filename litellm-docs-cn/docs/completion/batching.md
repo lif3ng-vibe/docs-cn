@@ -17,7 +17,7 @@ LiteLLM 支持以下用法：
 
 在 batch_completion 方法中，你传入一个 `messages` 列表，其中每个子列表都会被交给 `litellm.completion()` 处理，从而在单次 API 调用中高效处理多条提示词。
 
-<a target="_blank" href="https://colab.research.google.com/github/BerriAI/litellm/blob/main/cookbook/LiteLLM_batch_completion.ipynb">
+<a target="_blank" href="https://colab.research.google.com/github/BerriAI/litellm/blob/89a6b5fbb26b632ef0faf633b0d3cf317d73deaa/cookbook/LiteLLM_batch_completion.ipynb">
   <img src="https://colab.research.google.com/assets/colab-badge.svg" alt="在 Colab 中打开"/>
 </a>
 

@@ -1,8 +1,10 @@
 ---
-title: 事件
+title: litellm.agent() 的流式事件
+sidebar_label: 事件
+description: 了解 litellm.agent() 流式输出的规范化事件：输出文本、工具调用、审批与回合完成。
 ---
 
-# 事件
+# `litellm.agent()` 的流式事件
 
 `litellm.agent(..., stream=True)` 产出八种事件。每个适配器把自己运行时的原生事件翻译成它们。
 
@@ -52,16 +54,16 @@ for event in litellm.agent(Harness.CLAUDE_CODE, "Add type hints to utils.py", sa
 
 做同一件事的内置工具在所有 harness 上共享同一个 `name`，UI 代码不必按运行时分支处理。`native_name` 始终保留运行时的原始名称。
 
-| `name` | Claude Code | Codex | OpenCode | Deep Agents | Tool Loop |
-|---|---|---|---|---|---|
-| `read` | `Read` | | `read` | `read_file` | |
-| `write` | `Write` | | `write` | `write_file` | |
-| `edit` | `Edit` | | `edit` | `edit_file` | |
-| `bash` | `Bash` | command execution | `bash` | `execute` | |
-| `glob` | `Glob` | | `glob` | `glob` | |
-| `grep` | `Grep` | | `grep` | `grep` | |
-| `ls` | `LS` | | `list` | `ls` | |
-| `web_search` | `WebSearch` | web search | `webfetch` | | |
+| `name` | Claude Code | Codex | OpenCode | Pi | Deep Agents | Tool Loop |
+|---|---|---|---|---|---|---|
+| `read` | `Read` | | `read` | `read` | `read_file` | |
+| `write` | `Write` | | `write` | `write` | `write_file` | |
+| `edit` | `Edit` | | `edit` | `edit` | `edit_file` | |
+| `bash` | `Bash` | command execution | `bash` | `bash`, `powershell` | `execute` | |
+| `glob` | `Glob` | | `glob` | `find` | `glob` | |
+| `grep` | `Grep` | | `grep` | `grep` | `grep` | |
+| `ls` | `LS` | | `list` | `ls` | `ls` | |
+| `web_search` | `WebSearch` | web search | `webfetch` |  | | |
 
 不在上表中的工具在 `name` 里保留原生名称。
 

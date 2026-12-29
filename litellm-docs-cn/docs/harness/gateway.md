@@ -6,7 +6,7 @@ description: 用 litellm.agent() 对着一把 LiteLLM AI 网关虚拟密钥运�
 
 # 配合 LiteLLM AI 网关使用
 
-推荐把 `litellm.agent()` 对着一个 [LiteLLM AI 网关](/docs/proxy/docker_quick_start)运行。Claude Code、Codex、OpenCode、Deep Agents 与 Tool Loop 使用不同的模型 API 与凭据传递方式；经网关后它们共享同一把虚拟密钥、同一组模型组与回退机制，且每次调用都会带着发起它的 harness 标签落入网关花费日志
+推荐把 `litellm.agent()` 对着一个 [LiteLLM AI 网关](/docs/proxy/docker_quick_start)运行。Claude Code、Codex、OpenCode、Pi、Deep Agents 与 Tool Loop 使用不同的模型 API 与凭据传递方式；经网关后它们共享同一把虚拟密钥、同一组模型组与回退机制，且每次调用都会带着发起它的 harness 标签落入网关花费日志
 
 CLI 运行时只看得到宿主机上本地端点的每会话令牌，端点在转发给网关时附加你的虚拟密钥。Deep Agents 与 Tool Loop 则从你的 Python 进程携虚拟密钥直接调用网关。提供商密钥只放在网关上，永远不会到达你的机器
 
@@ -14,7 +14,7 @@ CLI 运行时只看得到宿主机上本地端点的每会话令牌，端点在�
 
 ```mermaid
 flowchart LR
-    R[Claude Code / Codex / OpenCode<br/>in sandbox] -->|session token| E[local endpoint<br/>on host]
+    R[Claude Code / Codex / OpenCode / Pi<br/>in sandbox] -->|session token| E[local endpoint<br/>on host]
     E -->|virtual key<br/>x-litellm-tags: harness,codex| G[LiteLLM AI Gateway]
     D[Deep Agents<br/>in your process] -->|virtual key| G
     T[Tool Loop<br/>in your process] -->|virtual key| G
@@ -27,7 +27,7 @@ flowchart LR
 
 ## 1. 配置网关 {#1-configure-the-gateway}
 
-为每类 harness 配一个适合它的模型组：Claude Code 为 Claude 调优，Codex 为 OpenAI 推理模型调优，OpenCode、Deep Agents 与 Tool Loop 可与任何支持其 API 的组搭配
+为每类 harness 配一个适合它的模型组：Claude Code 为 Claude 调优，Codex 为 OpenAI 推理模型调优，OpenCode、Pi、Deep Agents 与 Tool Loop 可与任何支持其 API 的组搭配
 
 ```yaml title="config.yaml"
 model_list:
@@ -47,9 +47,9 @@ model_list:
   # 原生支持 Responses API 的 OpenAI 推理模型
   - model_name: gpt
     litellm_params:
-      model: openai/gpt-5
+      model: openai/{{openai_large}}
       api_key: os.environ/OPENAI_API_KEY
-  # 供 OpenCode、Deep Agents 与 Tool Loop 使用的更便宜通用模型
+  # 供 OpenCode、Pi、Deep Agents 与 Tool Loop 使用的更便宜通用模型
   - model_name: gemini
     litellm_params:
       model: gemini/gemini-2.5-pro
@@ -105,13 +105,14 @@ result = litellm.agent(
 
 ## 4. 挑选 harness {#4-choosing-a-harness}
 
-五个 harness 接受同一套调用，但各自擅长的工作不同，且使用与各自运行时匹配的网关路由
+六个 harness 接受同一套调用，但各自擅长的工作不同，且使用与各自运行时匹配的网关路由
 
 | Harness | 网关路由 | 最佳模型组 | 适用场景 |
 |---|---|---|---|
 | Claude Code | `/v1/messages` | Claude（Anthropic、Bedrock 或 Vertex） | 真实仓库里跨多文件的大改动 |
 | Codex | `/v1/responses` | OpenAI 推理模型 | 规格明确、推理深度能换来收益的硬任务 |
 | OpenCode | `/v1/chat/completions` | 任意 | 在非 Claude 或自托管模型上跑编码智能体 |
+| [Pi](./pi.md) | `/v1/chat/completions` | 任意支持工具调用的模型 | Pi 的文件与 shell 工具，附带会话与技能 |
 | Deep Agents | `/v1/chat/completions`（经 `litellm_proxy/`） | 任意 | 需要调用你自己的 Python 函数的智能体 |
 | Tool Loop | `/v1/chat/completions`（经 `litellm_proxy/`） | 任意支持工具调用的模型 | 围绕你自己的 Python 函数的最小循环 |
 
@@ -162,6 +163,10 @@ litellm.agent(
     permissions="edit",
 )
 ```
+
+### Pi
+
+Pi 经相同的网关模型组使用 Chat Completions。选择 `Harness.PI`，并在沙箱里安装 Pi CLI。它支持 `"read-only"`、`"edit"` 和 `"full"`、单独的工具过滤、技能、结构化输出与会话恢复。完整示例与 `PiOptions` 见 [Pi 指南](./pi.md)。
 
 ### Deep Agents
 

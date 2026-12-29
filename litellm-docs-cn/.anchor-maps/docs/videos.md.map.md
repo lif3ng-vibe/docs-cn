@@ -31,3 +31,4 @@ Video Generation Request Example | 视频生成请求示例 | 视频生成请求
 Response Format | 响应格式 | 响应格式
 Response Fields | 响应字段 | 响应字段
 Supported Providers | 支持的提供商 | 支持的提供商
+Custom Video Providers | 自定义视频提供商 | 自定义视频提供商

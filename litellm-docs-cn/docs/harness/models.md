@@ -1,9 +1,10 @@
 ---
-title: 模型与路由
+title: litellm.agent() 的模型与路由
 sidebar_label: 模型与路由
+description: 为 litellm.agent() 选择模型，并通过 LiteLLM AI 网关或直接向提供商路由模型调用。
 ---
 
-# 模型与路由
+# `litellm.agent()` 的模型与路由
 
 `model=` 遵循与 `litellm.completion` 相同的约定。带 `litellm_proxy/` 前缀的模型发往网关，其余模型经 LiteLLM SDK 直接调用。
 

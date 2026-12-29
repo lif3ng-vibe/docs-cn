@@ -289,6 +289,14 @@ curl -X POST "http://localhost:4000/v1/vector_stores/vs_692658d337c4819183f2ad84
 | `wait_for_import` | boolean | `true` | 是否等待导入完成 |
 | `import_timeout` | integer | `600` | 等待时的超时时间（秒） |
 
+:::info[非管理员密钥的项目与区域]
+非代理管理员（proxy admin）的密钥只能向代理自身配置的 Vertex 项目和区域导入。项目取 `VERTEXAI_PROJECT`，区域取 `VERTEXAI_LOCATION`，否则为 `us-central1`。传入指向其他位置的 `vertex_project`、`vertex_location`，或指向别处的完整 `projects/<project>/locations/<location>/ragCorpora/<id>` 语料库名称，都会返回 `400`，错误信息为 `Rejected Request: vertex_project picks a Vertex project or region other than the proxy's`。如果代理没有设置 Vertex 项目，调用方指定的任何项目都会被拒绝。语料库名称必须是不含 `.` 或 `..` 段的完整路径。Google 返回的语料库名称带项目编号，因此以项目编号命名的语料库会被发送到代理自己的项目，此时密钥必须有权使用保存在该项目 ID 下的存储。
+
+来自配置文件或由代理管理员、代理管理员密钥创建的向量存储，以及设置了 `general_settings.allow_client_side_credentials: true` 的情况，会保留调用方传入的值。
+
+<SinceVersion v="1.111.0" />
+:::
+
 :::info[Vertex AI 前置条件]
 1. 在 Vertex AI 控制台或通过 API 创建 RAG 语料库
 2. 创建用于文件上传的 GCS 存储桶

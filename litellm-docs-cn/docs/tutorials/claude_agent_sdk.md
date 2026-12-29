@@ -85,21 +85,25 @@ async with ClaudeSDKClient(options=options) as client:
 
 ## 完整示例
 
-我们的 [cookbook 示例](https://github.com/BerriAI/litellm/tree/main/cookbook/anthropic_agent_sdk)包含一个完整的交互式 CLI 智能体，它可以：
+我们的[已归档 cookbook 示例](https://github.com/BerriAI/litellm/tree/89a6b5fbb26b632ef0faf633b0d3cf317d73deaa/cookbook/anthropic_agent_sdk)包含一个完整的交互式 CLI 智能体，它可以：
 - 实时流式输出响应
 - 在多个模型之间动态切换
 - 从代理拉取可用模型列表
 
+cookbook 已从 `main` 分支移除。进入示例目录前，请先切到归档提交：
+
 ```bash
-# Clone and run the example
 git clone https://github.com/BerriAI/litellm.git
-cd litellm/cookbook/anthropic_agent_sdk
-uv add -r requirements.txt
-python main.py
+cd litellm
+git checkout 89a6b5fbb26b632ef0faf633b0d3cf317d73deaa
+cd cookbook/anthropic_agent_sdk
+uv venv
+uv pip install -r requirements.txt
+uv run --no-project python main.py
 ```
 
 ## 相关资源
 
 - [Claude Agent SDK 文档](https://github.com/anthropics/anthropic-agent-sdk)
 - [LiteLLM 代理快速上手](../proxy/quick_start)
-- [完整 Cookbook 示例](https://github.com/BerriAI/litellm/tree/main/cookbook/anthropic_agent_sdk)
+- [完整 Cookbook 示例](https://github.com/BerriAI/litellm/tree/89a6b5fbb26b632ef0faf633b0d3cf317d73deaa/cookbook/anthropic_agent_sdk)

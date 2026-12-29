@@ -46,7 +46,7 @@ LiteLLM AI 网关充当 Claude Code 插件的中央注册中心。管理员可�
 
 ### 第 6 步：启用/停用插件
 
-新插件一经添加即处于启用状态。通过开关控制哪些插件出现在公开市场中。启用的插件对所有人可见。被停用的插件只对通过 **Allowed Skills**（`object_permission.skills`）获得授权的密钥或团队可见，详见[私有技能](../skills_gateway.md#私有技能)。
+新插件一经添加即处于启用状态。通过开关控制哪些插件出现在公开市场中。启用的插件对所有人可见。被停用的插件只对通过 **Allowed Skills**（`object_permission.skills`）获得授权的密钥或团队可见，详见[私有技能](../skills_gateway/access.md)。
 
 <Image img={require('../../img/claude_code_marketplace/step11_enable_plugin.jpeg')} style={{ width: '800px', height: 'auto' }} />
 
@@ -65,6 +65,8 @@ claude plugin marketplace add http://your-litellm-proxy:4000/claude-code/marketp
 ```bash
 claude plugin marketplace add "http://your-litellm-proxy:4000/claude-code/marketplace.json?key=sk-..."
 ```
+
+只有当 `claude_code_marketplace_auth_required` 处于关闭状态时，`?key=` 形式才有效。如果你的代理要求市场必须携带密钥，请像[要求市场携带密钥](#require-a-key-for-the-marketplace)一节所示，通过 `settings.json` 添加。
 
 <Image img={require('../../img/claude_code_marketplace/step12_cli_marketplace.jpeg')} style={{ width: '800px', height: 'auto' }} />
 
@@ -92,16 +94,60 @@ claude plugin install my-plugin@litellm
 
 <Image img={require('../../img/claude_code_marketplace/step16_cli_complete.jpeg')} style={{ width: '800px', height: 'auto' }} />
 
+## 要求市场携带密钥
+
+<SinceVersion v="1.109.0" />
+
+默认情况下，`GET /claude-code/marketplace.json` 会把启用的插件提供给任何能访问代理的人。要求使用 LiteLLM 密钥，请在代理配置中开启 `claude_code_marketplace_auth_required`：
+
+```yaml
+general_settings:
+  claude_code_marketplace_auth_required: true
+```
+
+该设置是布尔值，默认为 `false`。带引号的 `"true"`（例如来自环境变量或保存在数据库里的值）也会将其开启。在 `config.yaml` 中，非布尔值会让代理在启动时失败，并抛出指名该设置的校验错误。
+
+开启后，该端点只从请求头读取密钥，可以是 `Authorization: Bearer <key>` 或 `x-litellm-api-key: Bearer <key>`，不再接受 `?key=` 查询参数。不带密钥、密钥未知或带 `?key=` 参数的请求会得到 `401`，并附 `WWW-Authenticate: Bearer` 响应头；在 Claude Code 中添加市场时会显示 `HTTP 401`。`allowed_routes` 不包含 `/claude-code/marketplace.json` 的密钥会得到 `403`。该设置还会让 `GET /public/skill_hub` 返回空列表，因此公开模型中心的 Skills 标签页为空。如果你还设置了 `allow_requests_on_db_unavailable: true`，那么数据库故障期间代理无法校验的密钥会得到 `503`，而不是目录。
+
+然后每位工程师把密钥加到自己 `~/.claude/settings.json` 里市场来源的 `headers` 中。不要放在项目的 `.claude/settings.json` 里，那个文件通常会被提交进仓库：
+
+```json
+{
+  "extraKnownMarketplaces": {
+    "litellm": {
+      "source": {
+        "source": "url",
+        "url": "https://<your-proxy>/claude-code/marketplace.json",
+        "headers": {
+          "Authorization": "Bearer <your-litellm-key>"
+        }
+      }
+    }
+  }
+}
+```
+
+如果你之前用 `/plugin marketplace add` 添加过市场，先在 Claude Code 中运行 `/plugin marketplace remove litellm`。然后照旧用 `/plugin install <plugin>@litellm` 安装插件。代理要求密钥后，管理界面会在技能页面的 **How to Use** 之下的 **See one-time setup** 中显示同样的代码片段。
+
+这会把密钥以明文保存在设置文件里。要让一条命令来输出请求头，可以在 `https://` 的 `url` 来源上设置 Claude Code 的 [`headersHelper`](https://code.claude.com/docs/en/settings-reference#marketplace-source-types)，这需要 Claude Code v2.1.238 或更高版本。
+
 ## API 参考
 
-### 公开端点（无需认证）
+### 市场端点（默认公开，除非要求密钥）
 
 #### GET `/claude-code/marketplace.json`
 
-返回供 Claude Code 发现用的市场目录。不带密钥时只列出启用的插件；带上 `?key=sk-...` 时还会列出授予该密钥或其团队的已停用插件。
+返回供 Claude Code 发现用的市场目录。除非开启了 `claude_code_marketplace_auth_required`，该端点是公开的；开启后需要在请求头里携带 LiteLLM 密钥，参见[要求市场携带密钥](#require-a-key-for-the-marketplace)。该设置关闭时，不带密钥的请求列出启用的插件，带 `?key=sk-...` 的请求还会列出授予该密钥或其团队的已停用插件。设置开启时，请求头里的密钥起到同样的作用。
 
 ```bash
 curl http://localhost:4000/claude-code/marketplace.json
+```
+
+设置开启时，把密钥放在请求头里发送：
+
+```bash
+curl http://localhost:4000/claude-code/marketplace.json \
+  -H "Authorization: Bearer sk-..."
 ```
 
 **响应**：
@@ -326,8 +372,11 @@ claude plugin install internal-tools@litellm
 ## 故障排查
 
 **插件没有出现在市场中**：
-- 确认插件在管理界面中处于**启用**状态，或者它已授予你的密钥，并且你添加市场时带了 `?key=`
+- 确认插件在管理界面中处于**启用**状态，或者它已授予你的密钥，并且你添加市场时带了 `?key=`。只有当 `claude_code_marketplace_auth_required` 关闭时 `?key=` 参数才有效；开启后，请像[要求市场携带密钥](#require-a-key-for-the-marketplace)所示，把密钥放进市场来源的 `headers` 里
 - 运行 `claude plugin marketplace update litellm` 刷新目录的本地副本
+
+**添加市场时出现 `HTTP 401`**：
+- 代理开启了 `claude_code_marketplace_auth_required`，且请求头里没有拿到有效密钥。请像[要求市场携带密钥](#require-a-key-for-the-marketplace)所示，把你的 LiteLLM 密钥加进市场来源的 `headers` 里
 
 **安装失败**：
 - 确认工程师的机器能访问该 git 仓库

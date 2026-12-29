@@ -1,3 +1,9 @@
+---
+title: "LiteLLM Python SDK 的 Pydantic Logfire 追踪"
+sidebar_label: "Logfire"
+description: "通过 logfire 回调把 LiteLLM Python SDK 的追踪记录发送到 Pydantic Logfire，查看每次调用的质量、成本与延迟生产追踪。"
+---
+
 import Image from '@theme/IdealImage';
 
 # Logfire

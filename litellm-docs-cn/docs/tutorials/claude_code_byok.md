@@ -1,6 +1,6 @@
 # 搭配自带密钥（BYOK）使用 Claude Code
 
-通过 LiteLLM 代理，让 Claude Code 使用你自己的 Anthropic 凭据。Claude Code 有两种向 Anthropic 认证的方式：`/login` 以 `Authorization: Bearer <token>` 的形式发送 OAuth 令牌（绑定你的 Claude.ai Free、Pro、Max 或 Enterprise 席位），而配置好的 Anthropic API 密钥则以 `x-api-key` 发送。LiteLLM 会把这两种凭据原样转发给 Anthropic，而不是使用代理侧配置的密钥，因此你直接向 Anthropic 付费，同时仍能享受 LiteLLM 的路由、日志与防护栏能力。
+通过 LiteLLM 代理，让 Claude Code 使用你自己的 Anthropic 凭据。Claude Code 有两种向 Anthropic 认证的方式：`/login` 会以 `Authorization: Bearer <token>` 的形式发送 OAuth 令牌（绑定你的 Claude 账号），而配置好的 Anthropic API 密钥则会以 `x-api-key` 发送。LiteLLM 会在对 Anthropic 的请求中使用这条转发来的凭据，因此你直接向 Anthropic 付费，同时仍能享受 LiteLLM 的路由、日志与防护栏能力。
 
 ## 工作原理
 
@@ -134,7 +134,19 @@ x-litellm-user-id: my-user-id"
 - 该设置可以放在 `litellm_settings` 或 `general_settings`，取决于你的配置结构。
 - 开启调试日志 `LITELLM_LOG=DEBUG`，查看实际转发的是哪把密钥。
 
+### 一个用户触顶之后，所有人都看到模型不可用
+
+如果一个状态正常的账号收到 `429 No deployments available for selected model`，请让代理管理员检查是否已存在该部署的冷却记录。可以等它过期，或按下面的步骤清除。
+
+在过期前提前恢复会短暂中断代理流量。请让代理管理员执行：
+
+1. 停掉所有使用受影响部署的代理 worker。
+2. 如果配置了 Redis，用你的 Redis 管理工具只删除该部署的 `deployment:<model_id>:cooldown` 键。使用该部署的 `model_info.id`，而不是模型名；如果配置了 Redis namespace 前缀，也要一并带上。保留所有其他键。
+3. 启动代理 worker，用状态正常的账号发一个请求，并在 **Logs** 中确认成功。
+
+有 Redis 时，只重启 worker 可能会把旧条目重新加载回来。没有 Redis 时，重启所有 worker 即可清除内存中的冷却状态。这种恢复方式不会重置提供商侧的账号配额。
+
 ## 相关文档
 
 - [Forward Client Headers](./../proxy/forward_client_headers.md) — BYOK 与请求头转发的完整文档
-- [Claude Code Max 订阅](./claude_code_max_subscription.md) — 通过 LiteLLM 搭配 OAuth/Max 订阅使用 Claude Code
+- [在 Claude Code 中使用 Claude Ultra 及其他 Claude 订阅](./claude_code_max_subscription.md)

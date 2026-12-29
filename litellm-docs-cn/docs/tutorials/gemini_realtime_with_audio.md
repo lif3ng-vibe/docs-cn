@@ -1,8 +1,6 @@
 # 调用带音频输入/输出的 Gemini Realtime API
 
-:::info
-需要 LiteLLM 代理 v1.70.1 及以上版本
-:::
+<SinceVersion v="1.70.1" />
 
 1. 为 LiteLLM 代理设置 config.yaml
 

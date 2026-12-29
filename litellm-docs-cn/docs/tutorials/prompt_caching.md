@@ -57,11 +57,7 @@ LiteLLM 可以自动把提示词缓存检查点注入到你发往 LLM 提供商�
 
 ## Claude 模型的自动检查点
 
-:::info
-
-需要 LiteLLM v1.94.0
-
-:::
+<SinceVersion v="1.94.0" />
 
 下文的所有内容都需要你决定检查点放在*哪里*。如果你要的只是 Claude 的常见情形，一个开关就能替你搞定。
 
@@ -125,7 +121,7 @@ litellm_settings:
 
 ### OpenAI GPT-5.6 及更新版本 {#openai-gpt-56-and-newer}
 
-当部署解析到一个支持[显式提示词缓存断点](https://developers.openai.com/api/docs/guides/prompt-caching#prompt-cache-breakpoints)的 OpenAI 模型时，同一套 `cache_control_injection_points` 同样生效；这类模型在成本映射表中带有 `supports_prompt_cache_breakpoint` 标记（`openai/` 上的 GPT-5.6 及更新版本）。LiteLLM 看的是解析后的部署，而不是进来请求的形态，所以一份配置模式就能覆盖 Anthropic 与 OpenAI 混合的模型舰队，`/v1/messages` 上 Anthropic 形态的客户端也能拿到 OpenAI 的标记
+当部署解析到一个支持[显式提示词缓存断点](https://developers.openai.com/api/docs/guides/prompt-caching#prompt-cache-breakpoints)的 OpenAI 模型时，同一套 `cache_control_injection_points` 同样生效；这类模型在成本映射表中带有 `supports_prompt_cache_breakpoint` 标记（`openai/` 上的 GPT-5.6 及更新版本）。部署也可以改为在 `model_info` 里设置 `supports_openai_prompt_cache_breakpoint`，它优先于旧名称，且需要一个包含 [PR #52180](https://github.com/BerriAI/litellm/pull/52180) 的 LiteLLM 版本。这两个标记都不控制 Bedrock Converse 的 `cachePoint` 块，参见 [Bedrock 缓存点](../completion/prompt_caching.md#control-bedrock-converse-cache-points)。LiteLLM 看的是解析后的部署，而不是进来请求的形态，所以一份配置模式就能覆盖 Anthropic 与 OpenAI 混合的模型舰队，`/v1/messages` 上 Anthropic 形态的客户端也能拿到 OpenAI 的标记
 
 | Anthropic 目标 | OpenAI GPT-5.6+ 目标 |
 |---|---|

@@ -12,3 +12,4 @@ Calculate Cost | 计算成本 | 计算成本
 Usage | 用法 | 用法
 Check Model Support | 检查模型支持 | 检查模型支持
 Read More | 延伸阅读 | 延伸阅读
+Control Bedrock Converse cache points | 控制 Bedrock Converse 缓存点 | 控制-bedrock-converse-缓存点

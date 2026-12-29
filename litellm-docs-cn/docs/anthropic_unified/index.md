@@ -1,5 +1,6 @@
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
+import SinceVersion from '@site/src/components/SinceVersion';
 
 # /v1/messages
 
@@ -453,6 +454,72 @@ curl -L -X POST 'http://0.0.0.0:4000/v1/messages' \
 </TabItem>
 </Tabs>
 
+## 消息线程（beta）
+
+Anthropic 的[消息线程](https://platform.claude.com/docs/en/build-with-claude/message-threads)（message threads）会在多轮对话之间把会话保存在 Anthropic 的服务器上。首个请求用完整提示词创建线程，之后的每个请求只发送新消息加上上一条响应的 `id`，模型可以更早开始作答，你也无需再为重发历史记录付费。<SinceVersion v="1.111.0" />
+
+在原生 Anthropic 部署上（`anthropic/`、Microsoft Foundry 的 `azure_ai/` Claude 部署，以及 AWS 上的 Claude Platform `bedrock/claude_platform/` 部署），LiteLLM 会透传请求体中的 `thread` 字段，替你添加 `message-threads-2026-08-12` beta 请求头，并原样返回响应的 `id`，因此客户端从代理拿到的 id 就是它后续续接所用的 id。流式请求的处理方式相同。Google Cloud 上的 Claude `anthropic_google_cloud/` 部署也以同样方式透传。<SinceVersion v="1.116.0" />
+
+用完整提示词创建线程：
+
+```bash
+curl -X POST http://0.0.0.0:4000/v1/messages \
+  -H "x-api-key: $LITELLM_API_KEY" \
+  -H "content-type: application/json" \
+  -d '{
+    "model": "anthropic/claude-sonnet-5-5",
+    "max_tokens": 1024,
+    "system": "You are a terse assistant.",
+    "messages": [{"role": "user", "content": "My name is Ada."}],
+    "thread": {"type": "create"}
+  }'
+```
+
+接着只发送新消息和你刚拿到的响应 `id` 来续写线程。续写请求不能携带 `system` 或 `tools`，因为线程中已经存储了这些内容：
+
+```bash
+curl -X POST http://0.0.0.0:4000/v1/messages \
+  -H "x-api-key: $LITELLM_API_KEY" \
+  -H "content-type: application/json" \
+  -d '{
+    "model": "anthropic/claude-sonnet-5-5",
+    "max_tokens": 1024,
+    "messages": [{"role": "user", "content": "What is my name?"}],
+    "thread": {"type": "continue", "previous_message_id": "msg_01XFDUDYJgAACzvnptvVoYEL"}
+  }'
+```
+
+Anthropic SDK 的线程辅助方法（Python 与 TypeScript SDK 中的 `client.beta.messages.threads`）经由代理使用时的行为与直接调用 Anthropic 一致。当 Anthropic 无法续写某个线程时，它会返回 404 并把 `error.details.error_code` 设为 `thread_not_found`，代理会原样转发该状态码与错误码，因此辅助方法重放完整对话的机制仍然有效。
+
+在不原生支持线程的部署上——即所有经过格式转换的提供商（例如 `openai/`、Bedrock 和 Vertex AI），以及任何 `model_info.supported_endpoints` 会把 `/v1/messages` 转发给 OpenAI 兼容服务器的部署——创建请求会在发起任何上游调用之前收到 400，`error.details.error_code` 为 `thread_unsupported_request`，与 Anthropic 对无法建线程的请求给出的答复一致。以 `unsupported_request_behavior="continue_unthreaded"` 创建的 SDK 线程辅助方法随后会不带线程地发送对话。开启 `drop_params` 后，LiteLLM 会改为不带线程地处理创建请求并记录一条警告：
+
+```yaml
+litellm_settings:
+  drop_params: true
+```
+
+在这类部署上，续写请求总是在任何上游调用之前收到 404 `thread_not_found`，因此 SDK 线程辅助方法会重放完整对话，而不是得到一个无视前几轮内容的回答。
+
+代理上的每个密钥共享该部署的 Anthropic 凭证，因此 LiteLLM 会把每个线程响应的 `id` 绑定到接收它的虚拟密钥（virtual key）；当请求没有密钥时，则绑定到登录用户、团队、终端用户、组织和智能体。用另一个密钥发起的续写会在所有路由上收到 404 `thread_not_found`，SDK 辅助方法随即用完整对话开启一个新线程。在 `/v1/messages`、`/v1/chat/completions` 和 `/v1/responses` 上，续写时引用本代理从未在线程中返回过的 `id` 也会得到同样的 404，因此在代理之外或透传路由上开启的线程无法在此续写。只有从 `/v1/messages` 开启的线程会被绑定，因此像 `/anthropic/v1/messages` 这类用部署凭证转发请求的透传路由，会原样转发一个代理从未绑定的 `id`。最先收到某个 `id` 的密钥将保留它，因此响应缓存命中把同一个 `id` 返回给另一个密钥时，并不会移交该线程。绑定持续一小时，比 Anthropic 保留空闲线程的时间更长。
+
+当代理有多个 worker 或 pod 时，需要为代理配置 Redis，让每个 worker 都能看到这些绑定关系。否则，落到另一个 worker 上的续写请求会收到 404，SDK 辅助方法会重放对话。只要设置 Redis 环境变量即可：
+
+```bash
+export REDIS_HOST=redis.internal
+export REDIS_PORT=6379
+export REDIS_PASSWORD=<your-redis-password>
+litellm --config config.yaml --num_workers 4
+```
+
+包含多个部署的模型组可能把续写请求发到一个其 Anthropic 凭证看不到该线程的部署上，这会返回 404 `thread_not_found`，并使 SDK 辅助方法重放对话。开启部署亲和性（deployment affinity），让每个密钥始终落到创建其线程的那个部署：
+
+```yaml
+router_settings:
+  optional_pre_call_checks: ["deployment_affinity"]
+```
+
+`anthropic-beta` 值的集合是线程的固定字段之一，如果某一轮的集合与创建请求不一致，Anthropic 会以 `thread_fingerprint_mismatch` 拒绝该轮。创建请求仍会获得 LiteLLM 基于其 `tools` 和 `messages` 添加的 beta 请求头，例如 advisor 工具的请求头。代理会把创建请求发送的完整集合随线程绑定一起存储，并添加到 `/v1/messages`、`/v1/chat/completions` 和 `/v1/responses` 上的每一次续写中，因此续写无需你自行发送这些请求头即可与创建请求匹配。当你直接调用 LiteLLM Python SDK（不经代理）时，没有任何东西存储该集合，因此每次续写都要自己发送创建请求的 beta 请求头。
+
 ## 请求格式
 ---
 
@@ -498,6 +565,10 @@ curl -L -X POST 'http://0.0.0.0:4000/v1/messages' \
 #### 可选字段
 - **metadata**（对象）：  
   包含请求的附加元数据（例如以 `user_id` 作为不透明标识符）。
+- **resumption**（对象）：  
+  请求 Anthropic 返回可恢复的响应（例如 `{"type": "enabled"}`）。LiteLLM 会将其透传，并在 `anthropic/` 部署上添加 `resumption-2026-10-08` beta 请求头。Bedrock、Vertex AI 和 Azure AI 部署都会丢弃该字段，请求将按普通请求运行。
+- **server_timeout_minutes**（整数）：  
+  Anthropic 继续处理该请求的时长（例如 `30`）。与 `resumption` 在相同的部署上透传或丢弃，并使用相同的 beta 请求头。
 - **stop_sequences**（字符串数组）：  
   自定义停止序列，生成的文本中一旦出现，模型就会停止。
 - **stream**（布尔值）：  

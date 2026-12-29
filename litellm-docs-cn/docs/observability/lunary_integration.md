@@ -1,3 +1,9 @@
+---
+title: "Lunary 追踪接入 LiteLLM：Python SDK 与网关"
+sidebar_label: "Lunary"
+description: "把 LiteLLM 的调用从 Python SDK 或 AI 网关发送到 Lunary，并在 Lunary 中追踪 LangChain ChatLiteLLM、提示词模板与自定义链。"
+---
+
 import Image from '@theme/IdealImage';
 
 # Lunary

@@ -4,7 +4,7 @@ LiteLLM 会把所有提供商（provider）的异常统一映射为对应的 Ope
 
 所有异常都可以从 `litellm` 导入，例如 `from litellm import BadRequestError`。
 
-如果你是通过 AI 网关而非 SDK 发起调用，请参阅[错误参考](/docs/proxy/error_reference)，了解 JSON 错误负载、响应头，以及如何区分网关错误与提供商错误。
+如果你是通过 AI 网关而非 SDK 发起调用，请参阅[错误参考](/docs/proxy/error_reference)，了解 JSON 错误负载、响应头，以及如何区分网关错误与提供商错误。各提供商的故障排查指南与回退（failover）配置，见[提供商错误指南](https://docs.litellm.ai/docs/errors)。
 
 ## LiteLLM 异常
 

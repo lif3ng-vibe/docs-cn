@@ -15,6 +15,8 @@ LiteLLM 支持 Priority PayGo。
 
 ### 发送优先级请求
 
+传入 `service_tier="priority"`（或 `"flex"`），LiteLLM 就会替你发送下面的请求头 <SinceVersion v="1.112.0" />。[Gemini `service_tier` 文档](../providers/gemini.md#usage---service_tier)列出了全部取值。在较旧版本上，或想在整个部署上设置该请求头时，请自行发送。
+
 使用这个请求头：
 
 `X-Vertex-AI-LLM-Shared-Request-Type: priority`
@@ -84,11 +86,14 @@ curl -X POST \
 
 **`trafficType` → `service_tier` 映射**
 
-| `usageMetadata.trafficType` | `service_tier` | 使用的定价键 |
+| `usageMetadata.trafficType` | 响应中的 `service_tier` | 使用的定价键 |
 |---|---|---|
-| `ON_DEMAND` | `None` | `input_cost_per_token` |
+| `ON_DEMAND` | `"default"` | `input_cost_per_token` |
 | `ON_DEMAND_PRIORITY` | `"priority"` | `input_cost_per_token_priority` |
-| `FLEX` / `BATCH` | `"flex"` | `input_cost_per_token_flex` |
+| `ON_DEMAND_FLEX`、`FLEX` 或 `BATCH` | `"flex"` | `input_cost_per_token_flex` |
+| `PROVISIONED_THROUGHPUT` 或其他任何值 | `"default"` | `input_cost_per_token` |
+
+响应会携带这个 `service_tier` <SinceVersion v="1.112.0" />。
 
 如果缺少某个层级专属的定价键，LiteLLM 会回退到标准定价键。
 
@@ -96,7 +101,7 @@ curl -X POST \
 
 ## 标准 PayGo 与预配吞吐量（Provisioned Throughput）
 
-这是与优先级路由不同的另一个请求头：
+这是与优先级路由不同的另一个请求头。只发送 `X-Vertex-AI-LLM-Shared-Request-Type` 会优先使用预配吞吐量，随后才回退到 Priority 或 Flex PayGo。加上 `X-Vertex-AI-LLM-Request-Type: shared` 则强制只走 PayGo。
 
 | 请求头值 | 行为 |
 |---|---|

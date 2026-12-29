@@ -1,3 +1,9 @@
+---
+title: "PostHog 记录 LiteLLM AI 网关日志"
+sidebar_label: "PostHog"
+description: "把 LiteLLM 的补全、嵌入与错误事件从 Python SDK 或 AI 网关发送到 PostHog，支持按团队记录日志与自定义实例。"
+---
+
 # PostHog
 
 ## 什么是 PostHog？

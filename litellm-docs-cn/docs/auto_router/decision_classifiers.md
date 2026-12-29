@@ -187,7 +187,7 @@ curl http://localhost:4000/v1/chat/completions \
   }'
 ```
 
-如果仪表板里看不到该提供商，请确认你的网关和仪表板包含上文可用性说明中列出的改动。旧版仪表板将该分类器标注为 **JEV Classifier**。
+如果仪表板的 **Decision model** 列表里缺少某个决策模型，请检查该部署使用的决策模型是否来自[提供商列表](/docs/decisions#supported-providers)，并确认你的网关带有决策分类器支持 <SinceVersion v="1.104.3" />。在更旧的构建上，请核对网关和仪表板是否包含上文可用性说明中列出的改动。旧版仪表板将该分类器标注为 **JEV Classifier**。
 
 ## 调用原生决策 API
 

@@ -1,3 +1,6 @@
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
 # 贡献代码
 
 ## 提交 PR 前的检查清单
@@ -127,7 +130,7 @@ uv sync --group dev --extra proxy
 
 ### 2. 添加测试
 
-- 把你的测试放进 [`tests/test_litellm/` 目录](https://github.com/BerriAI/litellm/tree/main/tests/litellm)。
+- 把你的测试放进 [`tests/unit/` 目录](https://github.com/BerriAI/litellm/tree/main/tests/unit)。
 - 该目录与 `litellm/` 目录一一对应，且**只**应包含 mock 测试。
 - **不要**在这个目录里发起真实的 LLM API 调用。
 
@@ -176,7 +179,7 @@ git clone https://github.com/BerriAI/litellm.git
 第 2 步：进入 UI 仪表板目录
 
 ```shell
-cd ui/litellm-dashboard
+cd litellm/litellm/ui/litellm-dashboard
 ```
 
 第 3 步：安装依赖
@@ -226,15 +229,33 @@ npm run build
 
 ```shell
 git clone https://github.com/BerriAI/litellm.git
+cd litellm
 ```
 
 第 2 步：构建 Docker 镜像
 
-使用 `Dockerfile.non_root` 构建：
+先检出你想构建的发布版本，然后在仓库根目录运行对应版本的命令。已发布的镜像参见[按版本选择 non-root 镜像](../proxy/docker_quick_start.md#non-root-docker-image)。
+
+<Tabs>
+<TabItem value="before-v1-111-0" label="v1.111.0 之前">
+
+使用单独的 non-root Dockerfile（可用时）。它以 `nobody`（UID/GID `65534:65534`）运行。
 
 ```shell
 docker build -f docker/Dockerfile.non_root -t litellm_test_image .
 ```
+
+</TabItem>
+<TabItem value="v1-111-0-and-later" label="v1.111.0 及之后" default>
+
+使用标准 Dockerfile。它以 `nonroot`（UID/GID `65532:65532`）运行。
+
+```shell
+docker build -f litellm/deploy/docker/Dockerfile -t litellm_test_image .
+```
+
+</TabItem>
+</Tabs>
 
 第 3 步：运行 Docker 镜像
 

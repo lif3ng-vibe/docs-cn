@@ -9,3 +9,4 @@ Step 2: If that doesn't work, use `prisma db push` | 第 2 步：如果仍然不
 3. Migration state mismatch after version rollback | 3. 版本回退后的迁移状态不一致 | 3-版本回退后的迁移状态不一致
 4. `PermissionError` while resolving the query engine | 4. 解析查询引擎时出现 `PermissionError` | 4-解析查询引擎时出现-permissionerror
 5. Upgrade to v1.99.0 or later stalls on `20260818000000_add_spend_log_timestamps` (PostgreSQL 10) | 5. 升级到 v1.99.0 及以上版本时卡在 `20260818000000_add_spend_log_timestamps`（PostgreSQL 10） | 5-升级到-v1990-及以上版本时卡在-20260818000000_add_spend_log_timestampspostgresql-10
+6. `Database migration cannot proceed` on rows the schema change cannot take | 6. 现有行无法承载 schema 变更时报 `Database migration cannot proceed` | 6-现有行无法承载-schema-变更时报-database-migration-cannot-proceed

@@ -1070,12 +1070,31 @@ print(response._hidden_params["model_id"])  # same deployment for every call wit
 - 如果被固定的部署正处于冷却中，或已不在该模型组里，请求会回退到路由策略，在其余健康部署中选择。固定记录会保留，因此该部署恢复健康后，会话会回到它上面。v1.97.0 之前的版本则会把会话重新固定到策略选中的部署。
 - 负载均衡发生在会话之间而不是请求之间：只要会话还活跃，它就一直使用同一个部署。
 
+#### 故障转移后保留替换部署
+
+该选项详见 [PR #48206](https://github.com/BerriAI/litellm/pull/48206)。
+
+要在原部署恢复后仍把会话保持在成功接管的替换部署上，请把以下内容加入代理配置并重启：
+
+```yaml
+router_settings:
+  optional_pre_call_checks: ["session_affinity"]
+  session_affinity_repin_on_failover: true
+```
+
+对于异步 Router SDK 请求，在现有会话亲和配置之外，向 `Router()` 传入 `session_affinity_repin_on_failover=True`。该选项默认为 `false`；关闭时不会增加任何重新固定的缓存读取、Redis 调用或后台任务。
+
+只有当处理替换部署的成功响应时，原部署仍处于冷却中或已从路由中移除，固定记录才会移动。失败或不完整的响应、临时性的请求过滤都不会移动固定记录。原部署恢复后，替换部署继续保持固定，并受现有亲和 TTL 约束。`priority` 路由组保持其现有行为。
+
+在启用 Redis 时，会话选择会读取共享的固定记录，因此其他 worker 的本地缓存不会把会话送回原部署。重新固定在现有的成功回调中执行，因此已经在处理中的请求可以在新固定记录生效之前，在不同的替换部署上完成。
+
 #### 配置项
 
 | 配置项 | 说明 |
 |---|---|
 | `optional_pre_call_checks` | 加入 `session_affinity` 以按会话 id 固定。加入 `deployment_affinity` 可以改为按调用方固定，也可以与会话 id 同时使用（会话固定优先）。在代理上，调用方指虚拟密钥；请求不带密钥时则为已认证用户 id（JWT 认证）。`responses_api_deployment_check` 与 `encrypted_content_affinity` 见 [Responses API 会话连续性](./response_api.md#会话连续性负载均衡)。 |
 | `deployment_affinity_ttl_seconds` | 固定记录的空闲 TTL，单位为秒。默认 `3600`。 |
+| `session_affinity_repin_on_failover` | 冷却或移除后保留成功的替换部署。默认 `false`，启动时设置。适用于代理与异步 Router 请求。参见[重新固定](#keep-the-replacement-after-failover)。 |
 | `model_group_affinity_config` | 只为部分模型组启用亲和，例如 `{"{{openai_large}}": ["session_affinity"]}`。未列出的组使用全局的 `optional_pre_call_checks`。 |
 
 `deployment_affinity_ttl_seconds` 与 `model_group_affinity_config` 在启动时读取：在 `config.yaml`（或 `Router()` 上）设置它们，然后重启代理。`optional_pre_call_checks` 也可以在运行中的代理上通过 `POST /config/update` 修改，请求体为 `{"router_settings": {"optional_pre_call_checks": [...]}}`，前提是该键没有在 `config.yaml` 中设置（配置文件中的值优先，发送不同的值会返回 400）。这次调用需要管理员密钥、一个数据库以及 `STORE_MODEL_IN_DB=True`。新列表会替换旧列表并存入数据库，因此每个轮询数据库的实例都会应用它。新列表中的名称立即开启；被省略的名称中，`prompt_caching`、`enforce_model_rate_limits` 与 `encrypted_content_affinity`（最后一项自 v1.104.0 起）会立即关闭，而 `session_affinity`、`deployment_affinity`、`responses_api_deployment_check` 与 `router_budget_limiting` 会保持开启直到重启。`GET /router/settings` 显示已存储的列表，即配置文件与数据库合并后的结果。

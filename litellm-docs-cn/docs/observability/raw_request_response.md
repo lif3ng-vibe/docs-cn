@@ -1,3 +1,9 @@
+---
+title: "在 LiteLLM 中记录原始 LLM 请求与响应"
+sidebar_label: "原始请求/响应日志"
+description: "在 Langfuse、OpenTelemetry 等日志工具中查看 LiteLLM 发给每个提供商的原始请求，并返回原始 OpenAI 响应头。"
+---
+
 import Image from '@theme/IdealImage';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';

@@ -3,6 +3,7 @@ When should you use this server | 何时使用此服务器 | 何时使用此服�
 Key features | 核心特性 | 核心特性
 Authentication | 身份验证 | 身份验证
 Single sign-on through Okta or another identity provider | 通过 Okta 或其他身份提供商单点登录 | 通过-okta-或其他身份提供商单点登录
+With or without a virtual key | 携带或不携带虚拟密钥 | 携带或不携带虚拟密钥
 Endpoint | 端点 | 端点
 Connect via LiteLLM MCP Gateway | 通过 LiteLLM MCP 网关连接 | 通过-litellm-mcp-网关连接
 Step 1: Register an Entra ID app | 第 1 步：注册 Entra ID 应用 | 第-1-步注册-entra-id-应用

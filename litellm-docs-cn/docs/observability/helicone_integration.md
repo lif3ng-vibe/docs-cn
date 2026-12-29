@@ -1,3 +1,9 @@
+---
+title: "Helicone 记录 LiteLLM AI 网关日志"
+sidebar_label: "Helicone"
+description: "以提供商或回调的方式，把 LiteLLM 请求从 Python SDK 或 AI 网关记录到 Helicone，支持会话追踪以及重试与回退选项。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

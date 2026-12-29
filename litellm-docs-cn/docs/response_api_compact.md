@@ -7,7 +7,7 @@ import TabItem from '@theme/TabItem';
 
 | 特性 | 支持情况 |
 |---------|-----------|
-| 支持的 LiteLLM 版本 | 1.72.0+ |
+| 支持的 LiteLLM 版本 | <SinceVersion v="1.72.0" /> |
 | 支持的提供商（provider） | `openai` |
 
 ## 用法

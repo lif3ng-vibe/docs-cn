@@ -1,4 +1,12 @@
+---
+title: "配合 LiteLLM 使用 Serper Google 搜索 API：配置指南"
+sidebar_label: "Serper 搜索"
+description: "把 Serper 的 Google 结果接入 LiteLLM：在 Python SDK 中调用 search() 或在 AI 网关上调用 /v1/search，支持国家、语言与时间过滤。"
+---
+
 # Serper 搜索
+
+[Serper](https://serper.dev) 是一个提供 Google 搜索结果的 API；LiteLLM 通过 Python SDK 中的一个 `search()` 调用和 AI 网关上的 `/v1/search` 端点把它暴露出来。
 
 **获取 API 密钥：** [https://serper.dev](https://serper.dev)
 

@@ -20,3 +20,4 @@ Optional Fields | 可选字段 | 可选字段
 Response Format | 响应格式 | 响应格式
 Example Response | 响应示例 | 响应示例
 Response fields | 响应字段 | 响应字段
+Message threads (beta) | 消息线程（beta） | 消息线程beta

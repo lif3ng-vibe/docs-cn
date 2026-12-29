@@ -1,3 +1,9 @@
+---
+title: "把 LiteLLM 从 OpenTelemetry v1 迁移到 v2"
+sidebar_label: "迁移到 OpenTelemetry v2"
+description: "把 LiteLLM AI 网关的追踪从 OpenTelemetry v1 迁到 v2：根 span、防护栏与推理 span 的变化，旧属性名，上线与回滚。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
@@ -6,6 +12,8 @@ import TabItem from '@theme/TabItem';
 OpenTelemetry v2 是对 LiteLLM 追踪的重写。HTTP 服务端 span 由标准的 FastAPI 插桩负责，而不是由 LiteLLM 负责；span 模型是带类型的；供应商属性词汇通过映射器链组合而成。本指南介绍从 [v1 OpenTelemetry 集成](./opentelemetry_integration)迁到 [v2](./opentelemetry_v2) 时会有哪些变化，以及如何在不破坏现有仪表板的前提下完成迁移。
 
 ## 开启 v2
+
+如果你目前用的是基于 SDK 的 `langfuse` 回调，请改为遵循 [Langfuse SDK 迁移到 OpenTelemetry v2 指南](./langfuse_to_otel_v2_migration)。替换该回调会改变摄取量、内容捕获与元数据语义。这里的说明只覆盖既有的 OTel 回调。
 
 设置功能开关并重启代理：
 

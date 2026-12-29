@@ -1,3 +1,9 @@
+---
+title: "Vantage 成本导出接入 LiteLLM AI 网关"
+sidebar_label: "Vantage"
+description: "通过 API 或环境变量把 LiteLLM AI 网关的花费以 FOCUS 1.2 成本报表导出到 Vantage，支持 dry run 与字段映射。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

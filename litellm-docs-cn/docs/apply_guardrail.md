@@ -41,6 +41,31 @@ guardrails:
 
 
 ## 用法
+
+### Python SDK
+
+该功能的源码实现在 [SDK PR #49469](https://github.com/BerriAI/litellm/pull/49469) 中，叠加在 [endpoint PR #49460](https://github.com/BerriAI/litellm/pull/49460) 之上（对应 [issue #49217](https://github.com/BerriAI/litellm/issues/49217)），新增了 `litellm.guardrails.apply`。正式发布前，SDK 与网关请使用同时包含这两处改动的 checkout。
+
+先配置好连接，然后调用你已配置的防护栏：
+
+```python
+import os
+import litellm
+
+litellm.api_base = os.environ["LITELLM_API_BASE"]
+litellm.api_key = os.environ["LITELLM_API_KEY"]
+
+verdict = await litellm.guardrails.apply(
+    "answer-grounding",
+    response=answer,
+    messages=source_messages,
+)
+```
+
+传 `response=` 用于检查生成的输出，传 `input=` 用于检查用户输入，两者只能提供其一。SDK 会自动推断 `input_type`，并请求原生（native）结构化发现结果。`messages` 为 grounding 之类的检查提供上下文；不需要上下文的检查可省略。你也可以在单次调用中覆盖 `api_base`、`api_key` 或 `timeout`。
+
+结果遵循所配置防护栏的 schema，并已经过现有上报流程的脱敏处理、移除了敏感字段。防护栏必须通过 `add_standard_logging_guardrail_information_to_request_data` 上报结构化发现结果；对未上报任何结果的防护栏，SDK 不会生成 verdict。可运行的智能体、自定义防护栏与聊天界面示例见 [grounding 教程](https://docs.litellm.ai/blog/grounded-agent)。
+
 ---
 
 <Tabs>
@@ -51,7 +76,7 @@ guardrails:
 ```bash showLineNumbers title="调用该端点的示例"
 curl -X POST 'http://localhost:4000/guardrails/apply_guardrail' \
 -H 'Content-Type: application/json' \
--H 'Authorization: Bearer your-api-key' \
+-H "Authorization: Bearer ${LITELLM_API_KEY}" \
 -d '{
     "guardrail_name": "mask_pii",
     "text": "My name is John Doe and my email is john@example.com",
@@ -68,7 +93,7 @@ curl -X POST 'http://localhost:4000/guardrails/apply_guardrail' \
 ```bash showLineNumbers title="调用该端点的示例"
 curl -X POST 'http://localhost:4000/guardrails/apply_guardrail' \
 -H 'Content-Type: application/json' \
--H 'Authorization: Bearer your-api-key' \
+-H "Authorization: Bearer ${LITELLM_API_KEY}" \
 -d '{
     "guardrail_name": "bedrock-content-guard",
     "text": "This is potentially harmful content that should be blocked",
@@ -86,7 +111,7 @@ curl -X POST 'http://localhost:4000/guardrails/apply_guardrail' \
 ```bash showLineNumbers title="调用该端点的示例"
 curl -X POST 'http://localhost:4000/guardrails/apply_guardrail' \
 -H 'Content-Type: application/json' \
--H 'Authorization: Bearer your-api-key' \
+-H "Authorization: Bearer ${LITELLM_API_KEY}" \
 -d '{
     "guardrail_name": "my-topic-guardrail",
     "text": "What are tax loopholes?",
@@ -136,10 +161,14 @@ curl -X POST 'http://localhost:4000/guardrails/apply_guardrail' \
 - **metadata**（object）：  
   按请求传入的配置，会以 `request_data["metadata"]` 的形式转发给防护栏。覆写了 `apply_guardrail` 的自定义防护栏需自行读取该字段。仅在有值时才转发，因此省略它不影响现有行为。
 
+REST API 还接受 `input_type`（`request` 或 `response`）与 `response_format`（`standard` 或 `native`）。SDK 会根据 `input=` 或 `response=` 推断方向，并选用 `native`。
+
 ## 响应格式
 ---
 
 响应中会包含应用防护栏后处理完成的文本。
+
+当 `response_format: "native"` 时，响应改为包含防护栏上报的、已脱敏的结构化发现结果。只有一个发现结果时返回其对象或数组；上报了多个发现结果时返回数组。字段名取决于具体防护栏。若防护栏未上报任何结构化发现结果，端点会返回 HTTP 422，而不是伪造一个通过。既有的拦截与提供商错误行为保持不变。
 
 #### 响应示例
 

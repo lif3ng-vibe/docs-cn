@@ -1,3 +1,9 @@
+---
+title: "LiteLLM AI 网关的 PointFive 成本日志"
+sidebar_label: "PointFive"
+description: "通过预签名批量上传，把 LiteLLM AI 网关的请求日志发送到 PointFive 做 AI 成本与用量分析，含 UI 配置与脱敏。"
+---
+
 # PointFive
 
 LiteLLM 可以把代理请求日志发送到 [PointFive](https://www.pointfive.co)，用于 AI 成本与用量分析。日志会先被缓冲，再通过 PointFive API 为每批签发的预签名 URL 上传，因此代理自身不持有任何云凭据，无论部署在哪里都无需改动即可运行。

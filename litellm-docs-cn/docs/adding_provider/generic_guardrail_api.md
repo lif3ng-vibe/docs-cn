@@ -368,7 +368,7 @@ response = client.chat.completions.create(
 
 ## 实现示例
 
-完整参考实现见 [mock_bedrock_guardrail_server.py](https://github.com/BerriAI/litellm/blob/main/cookbook/mock_guardrail_server/mock_bedrock_guardrail_server.py)。
+完整参考实现见 [mock_bedrock_guardrail_server.py](https://github.com/BerriAI/litellm/blob/89a6b5fbb26b632ef0faf633b0d3cf317d73deaa/cookbook/mock_guardrail_server/mock_bedrock_guardrail_server.py)。
 
 **最小化 FastAPI 示例**：
 

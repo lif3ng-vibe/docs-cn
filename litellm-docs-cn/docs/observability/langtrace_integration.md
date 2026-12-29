@@ -1,3 +1,9 @@
+---
+title: "LiteLLM AI 网关的 Langtrace 追踪"
+sidebar_label: "Langtrace"
+description: "把 LiteLLM 追踪记录从 Python SDK 或 AI 网关发送到 Langtrace——直接发到它的 /api/trace 端点，或经 OpenTelemetry Collector 走 OTel v2。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

@@ -1,3 +1,9 @@
+---
+title: "Greenscale 记录 LiteLLM 日志：GenAI 花费"
+sidebar_label: "Greenscale"
+description: "通过 greenscale 回调把 LiteLLM Python SDK 的调用记录到 Greenscale，追踪 GenAI 花费，并附带项目、应用与客户元数据标记。"
+---
+
 # Greenscale
 
 

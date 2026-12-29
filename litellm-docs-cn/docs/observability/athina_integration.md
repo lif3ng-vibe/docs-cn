@@ -1,3 +1,9 @@
+---
+title: "LiteLLM Python SDK 的 Athina 日志记录"
+sidebar_label: "Athina"
+description: "通过 athina 回调把 LiteLLM 补全日志记录到 Athina（Python SDK），为评估添加元数据，或使用自托管的 Athina 服务器。"
+---
+
 import Image from '@theme/IdealImage';
 
 # Athina

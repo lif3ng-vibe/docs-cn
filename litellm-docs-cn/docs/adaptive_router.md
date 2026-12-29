@@ -1,8 +1,12 @@
-# [BETA] 自适应路由器
+---
+sidebar_label: 自适应路由器
+---
+
+# 自适应路由器
 
 :::info
 
-Beta 功能。欢迎通过 [Discord](https://discord.gg/wuPM9dRgDw) 或 [Slack](https://join.slack.com/t/litellmossslack/shared_invite/zt-3o7nkuyfr-p_kbNJj8taRfXGgQI1~YyA) 反馈使用体验。
+欢迎通过 [Discord](https://discord.gg/wuPM9dRgDw) 或 [Slack](https://join.slack.com/t/litellmossslack/shared_invite/zt-3o7nkuyfr-p_kbNJj8taRfXGgQI1~YyA) 反馈使用体验。
 
 :::
 

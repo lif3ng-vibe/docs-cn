@@ -3,11 +3,7 @@ import TabItem from '@theme/TabItem';
 
 # "思考" / "推理内容"
 
-:::info
-
-需要 LiteLLM v1.63.0+
-
-:::
+<SinceVersion v="1.63.0" />
 
 支持的提供商：
 - Deepseek (`deepseek/`)
@@ -575,7 +571,7 @@ curl http://0.0.0.0:4000/v1/responses \
 
 :::info
 
-Claude 4.6+ 会以 `400 "thinking.type.enabled" is not supported for this model. Use "thinking.type.adaptive" and "output_config.effort" to control thinking behavior.` 的报错拒绝传统形式。LiteLLM 只对模型映射中已知支持自适应思考的模型发出新形式，所以撞上这个报错通常说明模型比你的 LiteLLM 安装版本更新。经 Bedrock、Vertex AI 或 Azure AI 路由的 Opus 4.8 需要 v1.89.0 及以上版本（[PR #29702](https://github.com/BerriAI/litellm/pull/29702)）
+Claude 4.6+ 会以 `400 "thinking.type.enabled" is not supported for this model. Use "thinking.type.adaptive" and "output_config.effort" to control thinking behavior.` 的报错拒绝传统形式。LiteLLM 只对模型映射中已知支持自适应思考的模型发出新形式，所以撞上这个报错通常说明模型比你的 LiteLLM 安装版本更新。经 Bedrock、Vertex AI 或 Azure AI 路由的 Opus 4.8 在 <SinceVersion v="1.89.0" /> 及以上版本可用（[PR #29702](https://github.com/BerriAI/litellm/pull/29702)）
 
 :::
 

@@ -1,3 +1,9 @@
+---
+title: "Sentry 错误追踪接入 LiteLLM"
+sidebar_label: "Sentry"
+description: "把 LiteLLM 在补全、异步补全与流式调用中的异常和面包屑发送到 Sentry，支持 PII 清洗与消息脱敏。"
+---
+
 # Sentry
 import Image from '@theme/IdealImage';
 

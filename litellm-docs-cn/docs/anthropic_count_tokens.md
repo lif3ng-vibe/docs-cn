@@ -12,7 +12,7 @@ import TabItem from '@theme/TabItem';
 | 成本追踪（cost tracking） | ❌ | 仅统计 Token，不产生费用 |
 | 日志（logging） | ✅ | 适用于所有集成方式 |
 | 终端用户追踪 | ✅ | |
-| 支持的提供商（provider） | Anthropic、Vertex AI (Claude)、Bedrock (Claude)、Gemini、Vertex AI | 自动路由到各提供商专用的 Token 统计 API |
+| 支持的提供商（provider） | Anthropic、Vertex AI (Claude)、Bedrock (Claude)、Gemini、Vertex AI、Mistral | 自动路由到各提供商专用的 Token 统计 API |
 
 ## 快速上手
 
@@ -98,6 +98,11 @@ model_list:
     litellm_params:
       model: bedrock/us.anthropic.{{anthropic}}
       aws_region_name: us-west-2
+
+  - model_name: mistral-large-4
+    litellm_params:
+      model: mistral/mistral-large-4
+      api_key: os.environ/MISTRAL_API_KEY
 ```
 
 ## 请求参数
@@ -139,6 +144,7 @@ model_list:
 |----------|----------------------|
 | Anthropic | [Anthropic Token 统计 API](https://docs.anthropic.com/en/docs/build-with-claude/token-counting) |
 | OpenAI | [OpenAI Responses API `/input_tokens`](https://platform.openai.com/docs/api-reference/responses/input-tokens)，参见 [Token 统计](./count_tokens.md) |
+| Mistral | [Mistral Responses API `/v1/responses/input_tokens`](https://docs.mistral.ai/api/endpoint/responses#operation-count_input_tokens_v1_responses_input_tokens_post)，参见 [Token 统计](./count_tokens.md) |
 | Vertex AI (Claude) | Vertex AI Partner Models Token Counter |
 | Bedrock (Claude) | AWS Bedrock CountTokens API；被其拒绝的 Claude 模型则改走 bedrock-mantle，参见 [Bedrock Claude 模型](./count_tokens.md#bedrock-claude-模型) |
 | Gemini | Google AI Studio countTokens API |

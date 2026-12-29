@@ -1,3 +1,9 @@
+---
+title: "Weights & Biases 记录 LiteLLM Python SDK 日志"
+sidebar_label: "Weights & Biases"
+description: "安装 wandb 并设置密钥后，通过 wandb 回调把 LiteLLM Python SDK 跨所有提供商的响应记录到 Weights & Biases。"
+---
+
 import Image from '@theme/IdealImage';
 
 # Weights & Biases

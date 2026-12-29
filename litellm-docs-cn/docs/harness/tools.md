@@ -1,9 +1,10 @@
 ---
-title: 工具与技能
+title: litellm.agent() 的工具与技能
 sidebar_label: 工具与技能
+description: 配置调用 litellm.agent() 时 harness 可用的内置工具、自定义工具与技能。
 ---
 
-# 工具与技能
+# `litellm.agent()` 的工具与技能
 
 ## 关闭内置工具
 
@@ -37,7 +38,7 @@ litellm.agent(
 )
 ```
 
-类型注解与 docstring 会成为工具的 schema。同步函数在 worker 线程中运行，异步函数会被 await。给 Claude Code、Codex 或 OpenCode 传 `tools=` 会抛 `CapabilityUnsupported`
+类型注解与 docstring 会成为工具的 schema。同步函数在 worker 线程中运行，异步函数会被 await。给 Claude Code、Codex、OpenCode 或 Pi 传 `tools=` 会抛 `CapabilityUnsupported`
 
 ## 技能
 

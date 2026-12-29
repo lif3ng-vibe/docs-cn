@@ -1,17 +1,21 @@
 ---
-title: Agents (litellm.agent)
+title: LiteLLM SDK 中的 Agents
 slug: /harness
 sidebar_label: 概览
-description: 用 Python 通过 litellm.agent() 驱动 Claude Code、Codex、OpenCode、Deep Agents 与 Tool Loop，模型调用统一经 LiteLLM AI 网关路由。
+description: 用 Python 通过 litellm.agent()（包含在 LiteLLM SDK 中）运行智能体。选择 harness、流式读取结果，并跟踪用量与成本。
 ---
 
-# Agents（`litellm.agent`）
+# LiteLLM SDK 中的 Agents
+
+用 `litellm.agent()` 从 Python 运行 Claude Code、Codex、OpenCode、Pi、Deep Agents 或 Tool Loop。它与 `completion()` 同属一个 `litellm` 包。为每个任务挑选 harness 与模型，流式读取输出，并从结果里读取用量与成本。
+
+从 [Agent 快速上手](./quickstart.md)开始，安装 SDK 和你选定的 harness，然后跑你的第一个任务。
 
 :::info Beta
 `litellm.agent()` 目前处于 beta 阶段。API 可能在版本之间发生变化。
 :::
 
-用 `litellm.agent()` 启动一个智能体，以同一套 Python API 驱动 Claude Code、Codex、OpenCode、Deep Agents 或 Tool Loop。模型调用统一经 LiteLLM AI 网关路由，五个 harness 共享同一把虚拟密钥、同一组模型组与回退机制，并在同一处查看花费
+把模型调用经 LiteLLM AI 网关路由，各 harness 共享同一把虚拟密钥、同一组模型组与回退机制，并在同一处查看花费
 
 ```python title="fix_flaky.py"
 import litellm
@@ -35,6 +39,8 @@ for f in result.files:
 
 代理配置、虚拟密钥、如何挑选 harness 以及按 harness 查看花费，见 [配合 LiteLLM AI 网关使用](./gateway.md)。不带前缀时模型会经 LiteLLM SDK 直接调用，见 [模型与路由](./models.md#sdk-mode)。
 
+想在自己的任务上比较不同 harness 与模型，参见[评估 Agent](./evaluation.md)：定义带类型的任务与成功检查，独立试跑多次，比较通过率、成本与耗时。
+
 ## 支持的 harness
 
 | Harness | 运行时 | 运行位置 |
@@ -42,6 +48,7 @@ for f in result.files:
 | [`Harness.CLAUDE_CODE`](./claude_code.md) | Anthropic 的 Claude Code CLI | 你的沙箱 |
 | [`Harness.CODEX`](./codex.md) | OpenAI 的 Codex CLI | 你的沙箱 |
 | [`Harness.OPENCODE`](./opencode.md) | OpenCode CLI | 你的沙箱 |
+| [`Harness.PI`](./pi.md) | Pi 编码智能体 CLI | 你的沙箱 |
 | [`Harness.DEEPAGENTS`](./deepagents.md) | LangChain Deep Agents | 你的 Python 进程，工具作用于你的沙箱 |
 | [`Harness.TOOL_LOOP`](./tool_loop.md) | LiteLLM 工具调用循环 | 你的 Python 进程，调用你的工具 |
 

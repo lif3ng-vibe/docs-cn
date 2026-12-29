@@ -1,3 +1,7 @@
+---
+keywords: [mcp tool calls, use mcp tools, call mcp tools]
+---
+
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -6,6 +10,25 @@ import Image from '@theme/IdealImage';
 # 使用 MCP
 
 本文介绍如何将 LiteLLM 用作 MCP（Model Context Protocol）网关，涵盖 Responses API、Cursor IDE 和 OpenAI SDK 三种用法。关于端点、传输方式与鉴权模式如何取舍，请参阅 [MCP 配置参考](./mcp_config_reference)。
+
+### 用 `/mcp` 一次接入
+
+你不需要为每台 MCP 服务器单独配置一个客户端入口。把任意 MCP 客户端指向 `/mcp` 并配上一把 LiteLLM 密钥，它就能拿到该密钥可访问的所有服务器上的工具，每个工具名都带其服务器名前缀（例如 `github_mcp-search_issues`）。如果你的客户端只连一台服务器、且需要原始工具名，请参见[从工具名中移除服务器名](./mcp_config_reference#remove-the-server-name-from-tool-names)。
+
+```json title="一个入口即可访问该密钥可用的所有 MCP 服务器" showLineNumbers
+{
+  "mcpServers": {
+    "LiteLLM": {
+      "url": "http://localhost:4000/mcp",
+      "headers": {
+        "x-litellm-api-key": "Bearer sk-<your-litellm-api-key>"
+      }
+    }
+  }
+}
+```
+
+密钥能看到哪些服务器和工具，由代理上密钥、团队与组织的 MCP 权限决定（参见 [MCP 权限管理](./mcp_control)）。给密钥再授予一台服务器，或把某台服务器加进该密钥已有的访问组时，客户端在下一次工具列举时就会自动拿到它，无需改动客户端配置。`/github_mcp/mcp` 这类按服务器的 URL，或 `x-mcp-servers` 请求头，只能在这个集合内收窄范围，绝不会授予密钥原本没有的访问权限。
 
 ### 在 LiteLLM UI 上使用
 

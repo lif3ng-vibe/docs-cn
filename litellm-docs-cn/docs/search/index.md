@@ -1,8 +1,14 @@
+---
+title: "LiteLLM 中面向 AI 智能体的网页搜索 API"
+sidebar_label: "概览"
+description: "在 Python SDK 用一次 search() 调用、或在 AI 网关用 /v1/search，查询 21 个面向 AI 智能体的网页搜索 API，支持成本追踪与按密钥访问。"
+---
+
 # 概览
 
 | 功能 | 支持情况 | 
 |---------|-----------|
-| 支持的提供商 | `perplexity`, `tavily`, `parallel_ai`, `exa_ai`, `brave`, `google_pse`, `dataforseo`, `firecrawl`, `searxng`, `linkup`, `duckduckgo`, `searchapi`, `serper`, `you_com`, `apiserpent`, `agentcore`, `nimble`, `bing_grounding` |
+| 支持的提供商 | `perplexity`, `tavily`, `parallel_ai`, `exa_ai`, `brave`, `google_pse`, `dataforseo`, `firecrawl`, `searxng`, `linkup`, `duckduckgo`, `searchapi`, `serper`, `you_com`, `apiserpent`, `agentcore`, `nimble`, `bing_grounding`, `deepseek`, `webiq`, `seltz` |
 | 成本追踪 | ✅ |
 | 日志 | ✅ |
 | 负载均衡 | ❌ |
@@ -13,10 +19,7 @@ LiteLLM 遵循 [Perplexity API 的 Search API 请求/响应规范](https://docs.
 
 :::
 
-:::info
-
-自 LiteLLM v1.78.7 及以上版本支持
-:::
+<SinceVersion v="1.78.7" />
 
 ## **LiteLLM Python SDK 用法**
 ### 快速上手 
@@ -264,7 +267,7 @@ LiteLLM 遵循 **Perplexity Search API 规范**。
 | 参数 | 类型 | 是否必填 | 描述 |
 |-----------|------|----------|-------------|
 | `query` | string or array | 是 | 搜索查询。可以是单个字符串，也可以是字符串数组 |
-| `search_provider` | string | 是（SDK） | 要使用的搜索提供商：`"perplexity"`、`"tavily"`、`"parallel_ai"`、`"exa_ai"`、`"brave"`、`"google_pse"`、`"dataforseo"`、`"firecrawl"`、`"searxng"`、`"linkup"`、`"duckduckgo"`、`"searchapi"`、`"serper"`、`"you_com"`、`"apiserpent"`、`"agentcore"` 或 `"bing_grounding"` |
+| `search_provider` | string | 是（SDK） | 要使用的搜索提供商：`"perplexity"`、`"tavily"`、`"parallel_ai"`、`"exa_ai"`、`"brave"`、`"google_pse"`、`"dataforseo"`、`"firecrawl"`、`"searxng"`、`"linkup"`、`"duckduckgo"`、`"searchapi"`、`"serper"`、`"you_com"`、`"apiserpent"`、`"agentcore"`、`"bing_grounding"`、`"deepseek"` 或 `"seltz"` |
 | `search_tool_name` | string | 是（代理） | 在 `config.yaml` 中配置的搜索工具名称 |
 | `max_results` | integer | 否 | 返回结果的最大数量（1-20）。默认：10 |
 | `search_domain_filter` | array | 否 | 用于过滤结果的域名列表（最多 20 个域名） |
@@ -315,6 +318,12 @@ query = ["AI developments", "machine learning trends"]
 | `results[].url` | string | 搜索结果的 URL |
 | `results[].snippet` | string | 结果中的文本摘要 |
 | `results[].date` | string | 可选的发布日期或最后更新日期 |
+| `results[].raw_content` | string or null | 可选。来自 Tavily 等提供商的完整页面内容 |
+| `results[].score` | number | 可选。提供商给出的相关性评分 |
+| `results[].favicon` | string or null | 可选。提供商的 favicon URL |
+| `provider_metadata` | object | 可选。提供商特有的响应字段，例如 Tavily 的答案、图片与请求 ID |
+
+提供商特有字段取决于上游返回了什么。完整页面内容与响应元数据信封见 [Tavily 的响应示例](./tavily.md#response)。
 
 ## **支持的提供商**
 
@@ -338,5 +347,6 @@ query = ["AI developments", "machine learning trends"]
 | Bedrock AgentCore | `AGENTCORE_GATEWAY_URL`（必填）、AWS 凭证或 `AGENTCORE_GATEWAY_TOKEN` | `agentcore` |
 | Nimble | `NIMBLE_API_KEY` | `nimble` |
 | Grounding with Bing（Microsoft Foundry） | `BING_GROUNDING_PROJECT_ENDPOINT`、`BING_GROUNDING_MODEL`（必填）、`api_key` 或 `BING_GROUNDING_TOKEN` 或 azure-identity | `bing_grounding` |
+| Seltz | `SELTZ_API_KEY` | `seltz` |
 
 详细的配置步骤与各提供商特有的参数，见各提供商的专属文档。

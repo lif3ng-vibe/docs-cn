@@ -1,3 +1,9 @@
+---
+title: "LiteLLM AI 网关的 Parseable 追踪"
+sidebar_label: "Parseable"
+description: "从 Python SDK 或 AI 网关经 OpenTelemetry 把 LiteLLM 的追踪、日志与指标发送到 Parseable，并提供用量、Token 与成本仪表板。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

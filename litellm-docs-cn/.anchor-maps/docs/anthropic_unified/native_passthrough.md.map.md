@@ -3,3 +3,4 @@ Opt in with `supported_endpoints` | 用 `supported_endpoints` 开启 | 用-suppo
 `cache_control` is reduced to its portable core | `cache_control` 会精简为可移植的核心字段 | cache_control-会精简为可移植的核心字段
 Native `/v1/responses` passthrough | 原生 `/v1/responses` 透传 | 原生-v1responses-透传
 `previous_response_id` on stateless backends | 无状态后端上的 `previous_response_id` | 无状态后端上的-previous_response_id
+Thinking and effort | 思考与努力程度 | 思考与努力程度

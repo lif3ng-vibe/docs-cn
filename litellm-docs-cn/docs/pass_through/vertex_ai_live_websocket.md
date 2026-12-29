@@ -1,3 +1,5 @@
+import SinceVersion from '@site/src/components/SinceVersion';
+
 # Vertex AI Live API WebSocket 透传
 
 LiteLLM 现已支持 Vertex AI Live API 的 WebSocket 透传，可与 Gemini 模型进行实时双向通信。
@@ -51,7 +53,35 @@ default_vertex_config:
 
 - `vertex_project`（可选）：Google Cloud 项目 ID（可在 config 中设置）
 - `vertex_location`（可选）：Vertex AI 区域（可在 config 中设置，默认：us-central1）
-- `model`（可选）：模型名称，用于确定全局模型对应的 Vertex 区域
+- `model`（可选）：模型名称，用于确定全局模型对应的 Vertex 区域，并用于挑选一个 `use_in_pass_through` 部署
+
+### 固定的部署
+
+当 `model` 指向一个启用 `use_in_pass_through` 的 Vertex AI 部署，且代理没有设置 `default_vertex_config` 或 `DEFAULT_VERTEXAI_PROJECT` 时，会话会使用该部署的项目与区域。若 `vertex_project` 或 `vertex_location` 查询参数与该部署的取值不一致，连接会以代码 `1008` 和原因 `Rejected Request: vertex_location is pinned by the deployment, see configurable_clientside_auth_params` 关闭。若这对 `vertex_project` 与 `vertex_location` 匹配的是另一个启用 `use_in_pass_through` 的部署，则会话改经那个部署连接。
+
+要让调用方自行选择区域或项目，可以把该参数列入部署的 `configurable_clientside_auth_params`，或在代理范围内设置 `general_settings.allow_client_side_credentials: true`。
+
+当代理设置了 `default_vertex_config` 时，它设置的字段会以同样的方式固定会话。与该取值不同的 `vertex_project` 或 `vertex_location` 查询参数会让连接以代码 `1008` 和原因 `Rejected Request: vertex_location is pinned by default_vertex_config, see allow_client_side_credentials` 关闭。`default_vertex_config` 未设置的区域仍由调用方决定，因为它只是选择由哪个 Google 端点来服务会话。而没有被任何配置固定的项目则不然，因为它决定了代理凭证消耗的是谁的配额与账单。此时，若 `vertex_project` 不是代理自己的 `VERTEXAI_PROJECT` 或 `DEFAULT_VERTEXAI_PROJECT`，连接会以代码 `1008` 和原因 `Rejected Request: vertex_project must come from the proxy's configuration, see allow_client_side_credentials` 关闭。`default_vertex_config` 没有按字段单独放行的机制，因此只有 `general_settings.allow_client_side_credentials: true` 能解除它的固定。
+
+Google 的 SDK 会把 setup 消息中的 `model` 作为完整的 `projects/<project>/locations/<location>/publishers/google/models/<model>` 路径发送。代理会在转发消息之前，把路径中的项目与区域改写为会话自身的项目与区域，从而保证会话始终落在管理员选择的项目和区域上。以二进制帧发送的 setup 消息也会被同样改写；不是 UTF-8 文本的 setup 消息会让连接以代码 `1008` 关闭。开启 `allow_client_side_credentials: true` 时，路径按原样转发。
+
+```yaml
+model_list:
+  - model_name: gemini-live
+    litellm_params:
+      model: vertex_ai/gemini-3.8-live
+      vertex_project: my-project
+      vertex_location: us-central1
+      vertex_credentials: os.environ/GOOGLE_APPLICATION_CREDENTIALS
+      use_in_pass_through: true
+      configurable_clientside_auth_params: ["vertex_location"] # optional, lets callers pick the region
+```
+
+```javascript
+const ws = new WebSocket('ws://localhost:4000/vertex_ai/live?model=gemini-live');
+```
+
+<SinceVersion v="1.111.0" />
 
 ### 连接示例
 
@@ -176,8 +206,10 @@ import websockets
 
 async def chat_with_gemini():
     uri = "ws://localhost:4000/vertex_ai/live?vertex_project=your-project-id"
-    
-    async with websockets.connect(uri) as websocket:
+
+    headers = {"Authorization": "Bearer sk-<your-litellm-api-key>"}
+
+    async with websockets.connect(uri, additional_headers=headers) as websocket:
         # Setup
         setup = {
             "setup": {
@@ -252,6 +284,8 @@ ws.onmessage = function(event) {
 ```
 Vertex AI auth failed: set a use_in_pass_through vertex model, default_vertex_config, or DEFAULT_VERTEXAI_* env
 ```
+
+凡是把某个固定部署或 `default_vertex_config` 设置的字段改掉的 `vertex_project` / `vertex_location` 查询参数，或者代理没有对应配置的 `vertex_project`，都会在任何 Vertex AI 调用之前以代码 `1008` 关闭连接。参见[固定的部署](#pinned-deployments)。
 
 ## 认证
 

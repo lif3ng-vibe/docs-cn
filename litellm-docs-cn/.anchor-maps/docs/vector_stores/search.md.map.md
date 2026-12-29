@@ -15,3 +15,7 @@ Using Gemini File Search | 使用 Gemini File Search | 使用-gemini-file-search
 LiteLLM Proxy Server | LiteLLM 代理服务器 | litellm-代理服务器
 Setting Up Vector Stores | 设置向量存储 | 设置向量存储
 Using Vector Stores with Chat Completions | 在对话补全中使用向量存储 | 在对话补全中使用向量存储
+Using Amazon OpenSearch | 使用 Amazon OpenSearch | 使用-amazon-opensearch
+Search by image | 按图片搜索 | 按图片搜索
+Errors and `drop_params` | 报错与 `drop_params` | 报错与-drop_params
+Fallbacks | 回退机制 | fallbacks

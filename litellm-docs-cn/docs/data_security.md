@@ -36,16 +36,16 @@
 
 我们高度重视安全社区在保护我们的系统与用户方面发挥的作用。
 
-正式的漏洞披露政策见 [LiteLLM 仓库中的 `security.md`](https://github.com/BerriAI/litellm/blob/main/security.md)，其中包含我们的漏洞赏金计划信息。
+正式的漏洞披露政策见 [LiteLLM 仓库中的 `SECURITY.md`](https://github.com/BerriAI/litellm/blob/main/.github/SECURITY.md)，其中包含我们的漏洞赏金计划信息。
 
-报告漏洞的首选渠道是通过 [GitHub Security Advisories](https://github.com/BerriAI/litellm/security/advisories/new) 提交私密漏洞报告。如果无法使用 GitHub，把同样的细节发邮件至 [support@berri.ai](mailto:support@berri.ai) 也可以，只是处理起来可能更慢。
+企业客户请将漏洞报告至 [support@berri.ai](mailto:support@berri.ai)。其他用户的首选报告方式是 [LiteLLM 漏洞披露表单](https://security.litellm.ai/vdp)。通过表单提交的报告会进入 HackerOne 上的 LiteLLM 项目并在那里分诊处理，提交时不需要 HackerOne 账号。请不要通过起草 GitHub Security Advisory（GHSA）的方式向我们报告漏洞。如果你不是客户且无法使用该表单，把同样的细节发邮件至 [support@berri.ai](mailto:support@berri.ai) 也可以，只是处理起来可能更慢。
 
 请注意：为抵御低质量的 AI 垃圾报告，所有漏洞报告都必须附上视频或屏幕录像，完整演示漏洞的利用过程。
 
 ## 漏洞扫描
 
 - LiteLLM 对所有构建出的 Docker 镜像运行 [`grype`](https://github.com/anchore/grype) 安全扫描。
-    - 参见 [ci/cd 上的 `grype litellm` 检查](https://github.com/BerriAI/litellm/blob/main/.circleci/config.yml#L1099)。
+    - 参见[已归档的 `grype litellm` CI 检查](https://github.com/BerriAI/litellm/blob/89a6b5fbb26b632ef0faf633b0d3cf317d73deaa/.circleci/config.yml#L1099)。
     - 当前状态：✅ 通过。未发现高危/严重级别漏洞。
 
 ## 法律/合规常见问题

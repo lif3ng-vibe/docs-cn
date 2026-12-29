@@ -3,6 +3,7 @@ Supported Guardrail Types | 支持的防护栏类型 | 支持的防护栏类型
 Configuration | 配置 | 配置
 Bedrock Guardrail Configuration | Bedrock 防护栏配置 | bedrock-防护栏配置
 Usage | 用法 | 用法
+Python SDK | Python SDK | python-sdk
 Testing from the Admin UI | 从管理界面测试 | 从管理界面测试
 Request Format | 请求格式 | 请求格式
 Example Request Body | 请求体示例 | 请求体示例

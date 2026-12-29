@@ -1,3 +1,9 @@
+---
+title: "LiteLLM AI 网关的 Qualifire 日志记录"
+sidebar_label: "Qualifire"
+description: "从 Python SDK 或 AI 网关把 LiteLLM 调用发送到 Qualifire 做评估与可观测性，包含环境变量配置与记录内容的说明。"
+---
+
 import Image from '@theme/IdealImage';
 
 # Qualifire

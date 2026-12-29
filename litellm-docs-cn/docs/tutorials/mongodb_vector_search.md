@@ -22,9 +22,9 @@ MongoDB 向量存储目前是 LiteLLM 的 **BETA** 功能。该集成只搜索�
 | 用途 | 提供商 | 提供商模型 | 代理上的名称 |
 |---|---|---|---|
 | 嵌入文档与搜索查询 | OpenAI | `text-embedding-3-small` | `text-embedding-3-small` |
-| 生成对话回答 | OpenAI | `gpt-4o-mini` | `gpt-4o-mini` |
+| 生成对话回答 | OpenAI | `{{openai_small}}` | `{{openai_small}}` |
 
-如果使用配置文件，LiteLLM 模型标识是 `openai/text-embedding-3-small` 和 `openai/gpt-4o-mini`。请在嵌入部署上设置 `model_info.mode: embedding`，这样管理界面才会把它识别为嵌入模型。本例使用嵌入模型的默认 **1536 维**。
+如果使用配置文件，LiteLLM 模型标识是 `openai/text-embedding-3-small` 和 `openai/{{openai_small}}`。请在嵌入部署上设置 `model_info.mode: embedding`，这样管理界面才会把它识别为嵌入模型。本例使用嵌入模型的默认 **1536 维**。
 
 ## 准备示例文档
 
@@ -173,7 +173,7 @@ curl -X POST 'http://localhost:4000/v1/chat/completions' \
   -H "Authorization: Bearer $LITELLM_API_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
-    "model": "gpt-4o-mini",
+    "model": "{{openai_small}}",
     "messages": [
       {
         "role": "system",

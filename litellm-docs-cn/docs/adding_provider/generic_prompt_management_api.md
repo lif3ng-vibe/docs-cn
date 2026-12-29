@@ -53,7 +53,7 @@ async def get_prompt(prompt_id: str):
             {"role": "user", "content": "Help me with {task}"}
         ],
         "prompt_template_model": "{{openai_large}}",
-        "prompt_template_optional_params": {"temperature": 0.7}
+        "prompt_template_optional_params": {"max_tokens": 500}
     }
 ```
 
@@ -112,9 +112,7 @@ GET /beta/litellm_prompt_management?prompt_id=hello-world-prompt-2bac&project_na
   ],
   "prompt_template_model": "{{openai_large}}",
   "prompt_template_optional_params": {
-    "temperature": 0.7,
-    "max_tokens": 500,
-    "top_p": 0.9
+    "max_tokens": 500
   }
 }
 ```
@@ -244,7 +242,7 @@ response = client.chat.completions.create(
 
 ## 实现示例
 
-完整参考实现（含多个示例提示词、鉴权逻辑和若干便捷端点）见 [mock_prompt_management_server.py](https://github.com/BerriAI/litellm/blob/main/cookbook/mock_prompt_management_server/mock_prompt_management_server.py)。
+完整参考实现（含多个示例提示词、鉴权逻辑和若干便捷端点）见 [mock_prompt_management_server.py](https://github.com/BerriAI/litellm/blob/89a6b5fbb26b632ef0faf633b0d3cf317d73deaa/cookbook/mock_prompt_management_server/mock_prompt_management_server.py)。
 
 **最简 FastAPI 示例**：
 
@@ -271,7 +269,6 @@ PROMPTS = {
         ],
         "prompt_template_model": "{{openai_large}}",
         "prompt_template_optional_params": {
-            "temperature": 0.7,
             "max_tokens": 500
         }
     },
@@ -289,7 +286,6 @@ PROMPTS = {
         ],
         "prompt_template_model": "{{openai_large}}",
         "prompt_template_optional_params": {
-            "temperature": 0.3,
             "max_tokens": 1000
         }
     }
@@ -409,7 +405,6 @@ curl "http://localhost:8080/beta/litellm_prompt_management?prompt_id=hello-world
   ],
   "prompt_template_model": "{{openai_large}}",
   "prompt_template_optional_params": {
-    "temperature": 0.7,
     "max_tokens": 500
   }
 }
@@ -490,18 +485,18 @@ LiteLLM 将使用客户端指定的模型，忽略提示词中的模型。
 
 客户端参数会与提示词参数合并，且提示词参数优先：
 ```python
-# Prompt returns: {"temperature": 0.7, "max_tokens": 500}
-# Client sends: {"temperature": 0.9, "top_p": 0.95}
-# Final params: {"temperature": 0.7, "max_tokens": 500, "top_p": 0.95}
+# Prompt returns: {"max_tokens": 500, "reasoning_effort": "low"}
+# Client sends: {"max_tokens": 1000, "seed": 7}
+# Final params: {"max_tokens": 500, "reasoning_effort": "low", "seed": 7}
 ```
 
 **设置 `ignore_prompt_manager_optional_params: true` 时**：
 
 只使用客户端参数：
 ```python
-# Prompt returns: {"temperature": 0.7, "max_tokens": 500}
-# Client sends: {"temperature": 0.9, "top_p": 0.95}
-# Final params: {"temperature": 0.9, "top_p": 0.95}
+# Prompt returns: {"max_tokens": 500, "reasoning_effort": "low"}
+# Client sends: {"max_tokens": 1000, "seed": 7}
+# Final params: {"max_tokens": 1000, "seed": 7}
 ```
 
 ## 安全注意事项

@@ -1,8 +1,10 @@
 ---
-title: 会话
+title: litellm.agent() 的会话
+sidebar_label: 会话
+description: 使用 litellm.agent_session() 让工作目录与对话历史跨多个智能体回合保持存活。
 ---
 
-# 会话
+# `litellm.agent()` 的会话
 
 会话让工作目录与对话历史跨回合保持存活。`litellm.agent()` 为单回合创建会话，结束后关闭；需要多回合时用 `litellm.agent_session()`
 

@@ -1,3 +1,5 @@
+import SinceVersion from '@site/src/components/SinceVersion';
+
 # VLLM
 
 面向 VLLM 的透传端点——以原生格式调用提供商特有的端点（不做任何转换）。
@@ -27,11 +29,7 @@ curl -L -X GET 'http://0.0.0.0:4000/vllm/metrics' \
 
 1. 把一个 VLLM 托管的模型加入你的 LiteLLM 代理 
 
-:::info
-
-需要 LiteLLM v1.72.0 及以上版本。 
-
-:::
+<SinceVersion v="1.72.0" />
 
 ```yaml
 model_list:
@@ -66,6 +64,34 @@ curl -X 'POST' \
 }'
 ```
 
+
+## 向以 `--api-key` 启动的 vLLM 服务器认证
+
+<SinceVersion v="1.110.0" />
+
+以 `vllm serve <model> --api-key <key>` 启动的 vLLM 服务器只接受 `Authorization: Bearer <key>`。把同一个密钥交给 LiteLLM，它就会在 `/vllm` 调用中向上游发送该请求头。
+
+对 `model_list` 中的模型，直接在模型上设置 `api_key`。LiteLLM 会把它作为 `Authorization: Bearer <key>` 发送，与该模型在 `/chat/completions` 上发送的请求头相同。没有 `api_key` 的模型在设置了 `HOSTED_VLLM_API_KEY` 时会发送它，行为与 `/chat/completions` 一致。没有 `api_base` 的模型在设置了 `HOSTED_VLLM_API_BASE` 时发往它，否则发往 `VLLM_API_BASE`。既没有密钥、又被发往 `VLLM_API_BASE` 服务器的模型会发送 `VLLM_API_KEY`。其余情况下一概不发送认证请求头。
+
+```yaml
+model_list:
+  - model_name: "my-vllm-model"
+    litellm_params:
+      model: hosted_vllm/vllm-1.72
+      api_base: https://my-vllm-server.com
+      api_key: os.environ/MY_VLLM_SERVER_KEY
+```
+
+对转发到 `VLLM_API_BASE` 的请求，请设置 `VLLM_API_KEY`。LiteLLM 会把它同时作为 `Authorization: Bearer <key>` 和 `x-api-key` 发送。
+
+```bash
+export VLLM_API_BASE="https://my-vllm-server.com"
+export VLLM_API_KEY="<key your vLLM server was started with>"
+```
+
+服务器前面如果有校验 JWT 的网格（例如 Istio 的 `RequestAuthentication`），会拒绝不是 JWT 的 bearer。如果你的网关在这种网格后面检查 `x-api-key`，请把网格 `jwtRules` 的 `fromHeaders` 指向另一个请求头，让它不再读取 `Authorization`。
+
+模型的 `api_base` 与 `VLLM_API_BASE` 既可以是服务器根地址，也可以以 `/v1` 结尾。当 base 以 `/v1` 结尾时，`/vllm/v1/chat/completions` 和 `/vllm/chat/completions` 都会到达服务器的 `/v1/chat/completions`。`/v1` 之外的路径（例如 `/tokenize` 或 `/metrics`）则需要把 base 设为服务器根地址。
 
 ## 示例
 
@@ -146,7 +172,7 @@ curl -L -X POST 'https://my-vllm-server.com/chat/completions' \
 
 使用它可以避免把你的 VLLM 服务器直接暴露给开发者，同时仍然让他们能用 VLLM 端点。
 
-凡是 `model` 不在你的 `model_list` 中的请求，都会被转发到 `VLLM_API_BASE` 所设置的服务器。如果该变量缺失，代理会抛出 `VLLM_API_BASE is not set`。`HOSTED_VLLM_API_BASE` 只会被翻译路由（例如 `/chat/completions`）上的 `hosted_vllm/...` 提供商读取，因此对 `/vllm` 透传调用没有影响。
+凡是 `model` 不在你的 `model_list` 中的请求，都会被转发到 `VLLM_API_BASE` 所设置的服务器。如果该变量缺失，代理会抛出 `VLLM_API_BASE is not set`。`HOSTED_VLLM_API_BASE` 不会改变这些请求的去向；它只为 `model_list` 中没有 `api_base` 的 `hosted_vllm/...` 模型设置服务器。
 
 ### 用法
 

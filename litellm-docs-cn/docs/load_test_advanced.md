@@ -71,7 +71,7 @@ litellm_settings:
 
 2. `uv add locust`
 
-3. 在本地创建一个名为 `locustfile.py` 的文件，从[此处](https://github.com/BerriAI/litellm/blob/main/.github/workflows/locustfile.py)的 litellm 负载测试中复制其内容
+3. 在本地创建一个名为 `locustfile.py` 的文件，从[此处](https://github.com/BerriAI/litellm/blob/df2a36dd27fa222623f08ab9a6d794ad88287888/.github/workflows/locustfile.py)的 litellm 负载测试中复制其内容
 
 4. 启动 locust
   在第 2 步创建的 `locustfile.py` 所在目录中运行 `locust`
@@ -139,7 +139,7 @@ litellm_settings:
 
 2. `uv add locust`
 
-3. 在本地创建一个名为 `locustfile.py` 的文件，从[此处](https://github.com/BerriAI/litellm/blob/main/.github/workflows/locustfile.py)的 litellm 负载测试中复制其内容
+3. 在本地创建一个名为 `locustfile.py` 的文件，从[此处](https://github.com/BerriAI/litellm/blob/df2a36dd27fa222623f08ab9a6d794ad88287888/.github/workflows/locustfile.py)的 litellm 负载测试中复制其内容
 
 4. 启动 locust
   在第 2 步创建的 `locustfile.py` 所在目录中运行 `locust`

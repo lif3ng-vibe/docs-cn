@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 的 Google Cloud Storage（GCS）日志记录"
+sidebar_label: "Google Cloud Storage"
+description: "通过 gcs_bucket 回调把 LiteLLM AI 网关的请求日志写入 Google Cloud Storage（GCS）存储桶——这是一项企业版功能，写入标准日志负载。"
+---
+
 import Image from '@theme/IdealImage';
 
 # Google Cloud Storage

@@ -38,15 +38,16 @@ LiteLLM 支持按密钥、团队、组织这三类实体（entity）管理 MCP �
 
 ## 权限层级
 
-权限可以在六个不同的层级上设置。当同一个请求命中多个层级时，LiteLLM 会对各层级的列表取**交集**（以最严格的为准），唯独组织层级例外，它充当的是**上限**。
+权限可以在六个不同的层级上设置。当同一个请求命中多个层级时，LiteLLM 会对各层级的列表取**交集**（以最严格的为准），唯有两处例外：组织层级充当的是**上限**，而挂在密钥上的访问组（Access Groups）会在密钥与团队的结果之上**追加**服务器。
 
 | 层级 | 来源 | 组合方式 |
 |---|---|---|
 | **密钥** | 虚拟密钥（virtual key）上的 `object_permission.mcp_servers` / `object_permission.mcp_access_groups` | 如果密钥带有显式列表，则直接采用该列表。 |
-| **团队** | 团队上的相同字段 | 如果密钥与团队都有列表，结果为两者的**交集**（仅保留同时出现在两个列表中的服务器）。如果只有团队有列表，则密钥继承该列表。 |
+| **团队** | 团队上的相同字段，加上团队 `access_group_ids` 中[访问组](./proxy/access_groups)的 MCP 服务器 | 如果密钥与团队都有列表，结果为两者的**交集**（仅保留同时出现在两个列表中的服务器）。如果只有团队有列表，则密钥继承该列表。 |
+| **密钥访问组** | 密钥 `access_group_ids` 中[访问组](./proxy/access_groups)的 MCP 服务器 | 在密钥/团队的结果之上**追加**，因此即使团队没有列出某台服务器，挂在密钥上的访问组也能触达它。下方的层级仍然适用。 |
 | **终端用户** | 与 `x-litellm-end-user-id` 匹配的 `LiteLLM_EndUserTable` 行上的相同字段 | 与当前结果取交集。如果请求中没有终端用户 ID，则跳过该层级。 |
 | **Agent** | 由 `x-litellm-agent-id` 识别的 Agent，或密钥绑定的 Agent（生成密钥时设置 `agent_id`）上的相同字段 | 与当前结果取交集。如果没有适用的 Agent，则跳过该层级。 |
-| **内部用户** | 请求所认证的内部用户（即真人用户）上的相同字段 | 与当前结果取交集，因此只会缩小范围。如果该用户没有任何授权记录，则跳过该层级。 |
+| **内部用户** | 请求所认证的内部用户（即真人用户）上的相同字段 | 与当前结果取交集，因此只会缩小范围。如果该用户没有任何授权记录，则跳过该层级。设置了 [`mcp_user_permissions_mode: additive`](#让用户的授权叠加到团队授权上) 时，则改为叠加到团队的授权之上。 |
 | **组织** | 密钥/团队所属组织上的相同字段 | 充当**上限**；最终允许的服务器集合会与组织列表取交集。如果组织没有列表，则不追加任何限制。 |
 
 如果所有层级都没有列表，请求就可以访问**全部** MCP 服务器（默认开放）。
@@ -707,7 +708,7 @@ curl --location '<your-litellm-proxy-base-url>/v1/responses' \
 {
   "mcpServers": {
     "LiteLLM": {
-      "url": "litellm_proxy",
+      "url": "http://localhost:4000/mcp",
       "headers": {
         "x-litellm-api-key": "Bearer sk-<your-litellm-api-key>",
         "x-mcp-servers": "alias_1,Server2"
@@ -766,7 +767,7 @@ mcp_servers:
 {
   "mcpServers": {
     "LiteLLM": {
-      "url": "litellm_proxy",
+      "url": "http://localhost:4000/mcp",
       "headers": {
         "x-litellm-api-key": "Bearer sk-<your-litellm-api-key>",
         "x-mcp-servers": "dev_group"
@@ -947,6 +948,22 @@ Tool 'delete_repo' is not allowed for your key/team on server 'issue_tracker'. C
 :::note[管理员角色不等于豁免]
 拥有管理员角色、且密钥级没有显式 `mcp_servers` 列表的调用者，通常能看到整个 MCP 服务器注册表。一旦这个人自己身上带有授权，这条捷径就不再适用，授权照样约束他；管理员角色拓宽的是凭证能触达的范围，挂在人身上的范围不受影响。
 :::
+
+
+### 让用户的授权叠加到团队授权上
+
+<SinceVersion v="1.117.0" />
+
+默认情况下，内部用户的授权只会收窄范围：给某个人单独挂一台服务器，就会把团队里所有不在这份列表中的服务器全部排除掉。在 `general_settings` 下设置 `mcp_user_permissions_mode: additive`，可以把用户的服务器、工具集（toolset）、访问组与工具叠加到团队授权之上。设为 `restrictive` 或不设置该选项，则保持默认行为。
+
+```yaml title="config.yaml" showLineNumbers
+general_settings:
+  mcp_user_permissions_mode: additive
+```
+
+举个例子：某团队授权了 `team_wiki`，团队里的用户 `alice` 自己的 `object_permission.mcp_servers` 列出了 `user_wiki`，用这个 `team_id` 和 `user_id` 创建一把本身没有任何 MCP 授权的密钥。不设置该选项时，这把密钥在两台服务器上都列不出任何工具，因为两份列表没有任何交集。设为 `additive` 后，同一把密钥能同时列出 `team_wiki` 与 `user_wiki` 的工具。
+
+密钥自身的范围仍然约束这把密钥，终端用户、Agent 与组织的限制也照常生效。在此模式下，代理管理员能看到所有服务器，除非其密钥或登录会话被限定到某个团队或特定服务器。开启 [`require_key_mcp_access_defined`](#要求密钥自行定义-mcp-访问权限) 时，本身没有任何 MCP 授权的密钥也拿不到其用户的授权。
 
 
 ## MCP 服务器级速率限制

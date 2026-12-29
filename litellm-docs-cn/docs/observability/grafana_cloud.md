@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 的 Grafana Cloud 追踪：OTLP 配置"
+sidebar_label: "Grafana Cloud"
+description: "通过 OTLP 把 LiteLLM AI 网关的追踪记录与 GenAI 指标发送到 Grafana Cloud，含 Basic auth 令牌配置、现成仪表板与 Prometheus 指标。"
+---
+
 # Grafana Cloud
 
 通过 OTLP 把 LiteLLM 的追踪记录与 GenAI 指标发送到 [Grafana Cloud](https://grafana.com/products/cloud/)
@@ -81,7 +87,7 @@ callback_settings:
 
 ## 仪表板
 
-LiteLLM 在 [cookbook/litellm_proxy_server/grafana_dashboard/dashboard_genai_otel](https://github.com/BerriAI/litellm/tree/main/cookbook/litellm_proxy_server/grafana_dashboard/dashboard_genai_otel) 提供了针对这些指标的仪表板。通过 **Dashboards > New > Import** 导入 JSON，并选择你的 Prometheus 数据源
+LiteLLM 在 [cookbook/litellm_proxy_server/grafana_dashboard/dashboard_genai_otel](https://github.com/BerriAI/litellm/tree/main/litellm/integrations/prometheus_helpers/grafana_dashboards/dashboard_genai_otel) 提供了针对这些指标的仪表板。通过 **Dashboards > New > Import** 导入 JSON，并选择你的 Prometheus 数据源
 
 内容包括花费、token、请求数与 p95 时长的统计卡片，随后是请求速率、每小时花费、按输入与输出拆分的 token 吞吐量，以及 p95 时长、首 token 时间与提供商生成耗时，全部按模型拆分
 

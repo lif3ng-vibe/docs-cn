@@ -1,3 +1,9 @@
+---
+title: "Mavvrik 成本导出接入 LiteLLM AI 网关"
+sidebar_label: "Mavvrik"
+description: "把 LiteLLM AI 网关的花费以 FOCUS 1.2 成本报表的形式导出到 Mavvrik，经签名 URL 上传 gzip 压缩的 CSV，并在 config.yaml 中配置。"
+---
+
 # Mavvrik
 
 LiteLLM 可以把代理花费数据以 [FOCUS 1.2](https://focus.finops.org/) 格式的成本报表导出到 [Mavvrik](https://mavvrik.ai)。这让你能够在 Mavvrik 成本管理平台内追踪并分析 LLM 花费。

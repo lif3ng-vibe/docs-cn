@@ -244,7 +244,7 @@ async def async_delete_secret(
 
 ## 示例
 
-完整可运行的示例见 [cookbook/litellm_proxy_server/secret_manager/my_secret_manager.py](https://github.com/BerriAI/litellm/blob/main/cookbook/litellm_proxy_server/secret_manager/my_secret_manager.py)，其中包含：
+完整可运行的示例见 [cookbook/litellm_proxy_server/secret_manager/my_secret_manager.py](https://github.com/BerriAI/litellm/blob/89a6b5fbb26b632ef0faf633b0d3cf317d73deaa/cookbook/litellm_proxy_server/secret_manager/my_secret_manager.py)，其中包含：
 
 - 内存密钥管理器的实现  
 - 与 LiteLLM 代理的集成  

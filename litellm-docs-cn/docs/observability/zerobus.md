@@ -1,3 +1,9 @@
+---
+title: "Databricks Zerobus 记录 LiteLLM AI 网关日志"
+sidebar_label: "Databricks Zerobus"
+description: "使用 Databricks Zerobus Ingest，把 LiteLLM AI 网关的请求日志发送到 Unity Catalog 的 Delta 表，通过服务主体以 YAML 或管理界面配置。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import ZerobusArchitecture from '@site/src/components/ZerobusArchitecture';
