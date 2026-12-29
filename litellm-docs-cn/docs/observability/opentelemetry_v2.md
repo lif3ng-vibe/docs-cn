@@ -1199,6 +1199,40 @@ LITELLM_OTEL_LANGFUSE_DESTINATION_SPAN_SCOPE=llm_only   # default for key and te
 
 防护栏与 MCP span 在 `llm_only` 下会被丢弃，因此在任何模型被调用之前就拦截了请求的防护栏，在那个 Langfuse 项目里不会留下任何痕迹。如果你依赖 Langfuse 来查看这些，请保持 `full`
 
+### 按租户选择提示词捕获 {#choose-prompt-capture-per-tenant}
+
+团队或密钥可以选择自己的目的地是否接收提示词与响应，不受代理全局捕获设置的影响。在其凭据旁边的 `langfuse_otel`、`arize`、`weave_otel`、`newrelic` 或 `mixpanel` 回调中设置 `capture_message_content`：
+
+```shell
+curl -X POST 'http://localhost:4000/team/<team-id>/callback' \
+  -H "Authorization: Bearer $LITELLM_API_KEY" -H 'Content-Type: application/json' \
+  -d '{
+    "callback_name": "langfuse_otel",
+    "callback_type": "success",
+    "callback_vars": {
+      "langfuse_public_key": "pk-lf-...",
+      "langfuse_secret_key": "sk-lf-...",
+      "capture_message_content": "span_only"
+    }
+  }'
+```
+
+| 团队取值 | 该租户目的地会收到什么 |
+|------------|------------------------------------------|
+| `span_only` | 提示词与响应，即使全局捕获为 `no_content` |
+| `no_content` | 不含提示词与响应内容，即使全局捕获开启 |
+| 未设置 | 代理加载了你自己的同后端回调时，取该回调的模式，否则取全局模式 |
+
+全局模式由 `callback_settings.otel.capture_message_content` 决定，未设置时为 `OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT`（见[捕获提示词与响应](#capturing-prompts--responses)）。对「未设置」而言，「你自己的同后端回调」指：团队 `langfuse_otel` 条目跟随代理自身的 `langfuse_otel` 导出器，团队 `arize` 条目跟随代理自身的 `arize`，依此类推；只导出到 Langfuse 的代理上的团队 `arize` 条目则跟随全局模式。`litellm_settings.callbacks` 的顺序不影响结果。代理自身的 `langfuse_otel` 与 `arize` 导出器只读取 `OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT`，因此跟随它们的团队条目在该环境变量未开启捕获时得到 `no_content`
+
+该取值只改变该租户的副本。全局捕获为 `no_content` 时，`span_only` 租户会拿到提示词与响应，而你自己的导出器、普通 `otel` 收集器和其他租户仍只拿到元数据。全局捕获开启时，`no_content` 租户只拿到元数据，其余人保留内容
+
+`no_content` 会移除代理写入的每一种词汇表的内容属性：`gen_ai.input.messages`、`gen_ai.output.messages`、`gen_ai.system_instructions`、MCP 的 `gen_ai.tool.call.arguments` 与 `gen_ai.tool.call.result`、`langfuse.observation.input` 与 `output`、OpenInference 的 `input.value`、`output.value` 与 `llm.input_messages.*` / `llm.output_messages.*` 键、Langtrace 的 `llm.prompts` 与 `llm.completions`，以及 `weave.output`。span 本身仍会到达，带着追踪与 span id、树中的位置、模型、token 用量、成本与声明的工具定义。当 `no_content` 租户的目的地与你某个自有导出器是同一账户时，该账户只收到一份副本，且不含内容
+
+可接受的取值是 `no_content` 与 `span_only`。`event_only` 与 `span_and_event` 仍只是代理级取值，因为 OTel v2 只把内容写入 span 属性。团队回调路由、`/key/generate` 与 `/key/update` 会拒绝以下情形：任何其他取值；该字段出现在不属于上述四种的回调上；该字段出现在仅 failure 的条目上；代理未以 `LITELLM_OTEL_V2=true` 运行时在任何回调上设置该字段；以及同一后端的两条条目取值不一致。不同后端的条目可以使用不同取值。调用方无法按请求设置它
+
+升级时要注意：过去没有取值的已存团队或密钥条目，会收到 `litellm_settings.callbacks` 中第一个 OTel 回调捕获的内容。在代理自己也加载同一回调的情况下（例如 `callbacks: ["otel", "langfuse_otel"]`），这类条目现在会跟随代理自身针对该后端的导出器。请在每个需要保留提示词与响应的条目上设置 `capture_message_content: span_only`
+
 ### 为单个团队或密钥添加请求元数据键
 
 <SinceVersion v="1.111.0" />

@@ -115,3 +115,9 @@ Tavily 响应保留标准的 `title`、`url` 与 `snippet` 字段。`snippet` �
 ```
 
 `provider_metadata` 会保留 `results` 之外的每一个 Tavily 顶层字段。取决于请求与 Tavily 的响应，其中包括 `answer`、`images`、`request_id`、`response_time` 与 `usage`。想要这些可选值，请在请求里带上 `include_answer`、`include_images` 或 `include_favicon`。同样的响应映射适用于 Python SDK 与网关的搜索端点。
+
+## 成本
+
+LiteLLM 依据[模型成本表](/docs/proxy/model_cost_map)为每次 Tavily 搜索计价。携带 `search_depth: "advanced"` 的搜索按 `tavily/search-advanced` 条目计费（与 Tavily 对其收取的 2 个额度一致）；其他深度或不带深度的搜索按 `tavily/search` 计费。这适用于 SDK、代理上的每个 `/search` 路由，以及代理为 [Web search 拦截](/docs/integrations/websearch_interception)执行的搜索。
+
+要为所有深度设置你自己的费率，请在搜索工具上设置 `input_cost_per_query`，参见[按查询自定义定价](/docs/search#custom-per-query-pricing)。通过 `litellm.register_model` 为 `tavily/search` 注册的价格会持续作用于 advanced 搜索，直到你同样注册 `tavily/search-advanced`。

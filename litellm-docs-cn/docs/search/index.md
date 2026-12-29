@@ -190,6 +190,23 @@ curl http://0.0.0.0:4000/v1/search/my-search \
   }'
 ```
 
+### 按查询自定义定价 {#custom-per-query-pricing}
+
+在搜索工具的 `litellm_params` 下设置 `input_cost_per_query`，即可为每次搜索查询收取你自己的价格。LiteLLM 对该工具会改用这个价格而不是成本表价格，因此 `x-litellm-response-cost` 与花费日志会反映你实际支付的费率。它对所有搜索提供商都生效；未设置的工具则继续使用该提供商的成本表价格。
+
+```yaml showLineNumbers title="config.yaml with a custom price"
+search_tools:
+  - search_tool_name: exa-search
+    litellm_params:
+      search_provider: exa_ai
+      api_key: os.environ/EXA_API_KEY
+      input_cost_per_query: 0.05
+```
+
+一个包含多条查询的请求会按每条查询计费一次。`0` 仍表示免费工具，不会被当作未设置。
+
+在管理界面（Admin UI）中打开 **Search Tools**，在新增或编辑搜索工具时设置 **Cost per Query (USD)**。工具详情页会显示已配置的价格（未设置时显示 `Provider default`）。编辑时清空该字段即移除自定义价格，工具恢复使用成本表。
+
 ### 限制搜索工具访问 {#restrict-search-tool-access}
 
 在密钥或团队上设置 `object_permission` 下的 `search_tools`，即可限定它可以调用哪些搜索工具。该允许清单作用于 `/search`、`/v1/search`、`/search/{search_tool_name}`、网页搜索拦截、搜索工具之间的路由器回退，以及 `/search_tools/list`

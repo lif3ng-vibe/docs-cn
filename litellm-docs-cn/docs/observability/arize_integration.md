@@ -171,6 +171,33 @@ curl -X POST 'http://localhost:4000/key/generate' \
 
 这项设置需要 `LITELLM_OTEL_V2=true`，且只与租户自身的 Arize 凭据搭配生效。依赖代理 Arize 空间的密钥会继续导出到 `ARIZE_PROJECT_NAME` 项目。在 `arize` 以外的回调上、仅在 `failure` 时触发的回调上、在未启用 OpenTelemetry v2 的代理上、或以非字符串的取值，通过 `/key/generate`、`/key/update` 或 `/team/<team-id>/callback` 保存该设置都会返回错误。
 
+### 按团队或密钥抽样追踪 {#sample-a-teams-or-keys-traces}
+
+要只把某个租户的一部分请求发送到其 Arize 空间，可在同一 `callback_vars` 里加入 `arize_success_sampling_rate` 与 `arize_error_sampling_rate`。两者都取 `0.0` 到 `1.0` 之间的数值：`0.1` 约保留十分之一的请求，`0.0` 一个不留，未设置的速率则保留全部请求。带有失败 span 的请求按错误速率判定，其余请求按成功速率判定，因此错误速率高于成功速率时会保留更多失败样本。保存超出该范围的速率，或在 `arize` 以外的回调上保存，都会返回错误。
+
+```shell
+curl -X POST 'http://localhost:4000/team/<team-id>/callback' \
+  -H "Authorization: Bearer $LITELLM_API_KEY" -H 'Content-Type: application/json' \
+  -d '{
+    "callback_name": "arize",
+    "callback_type": "success_and_failure",
+    "callback_vars": {
+      "arize_space_id": "...",
+      "arize_api_key": "...",
+      "arize_success_sampling_rate": "0.1",
+      "arize_error_sampling_rate": "1.0"
+    }
+  }'
+```
+
+设置 `LITELLM_OTEL_V2=true` 时，代理会以整个请求为单位决定保留或丢弃——从 HTTP 请求 span 到模型调用再到花费写入——判定依据是该请求的 trace ID。对同一 trace ID 与结果，每个 pod 和 worker 都会得出相同结论，因此当调用方（通常是智能体或内部服务）用一个 W3C `traceparent` 发送多个请求时，租户要么看到全部，要么一个都看不到，无论负载均衡如何分发。没有 `traceparent` 的请求会自行开启追踪并独立参与抽样。
+
+同一追踪中结局不同的请求，在两个速率不相等时仍可能被分开。成功速率 `0.1`、错误速率 `1.0` 时，一条第三次请求失败的追踪通常只显示那个失败的请求。只要错误速率不低于成功速率，被保留的成功请求所在追踪也总会保留其失败请求。
+
+由于判定取决于 trace ID，复用同一 trace ID 的调用方每次都会得到相同结果，调用方也可以挑一个总是保留或总是丢弃的 trace ID，就像 OpenTelemetry 的 `TraceIdRatioBased` 采样器那样。这些速率只稀疏化租户自己的 Arize 空间；你的代理级导出器，以及 [`additive` 模式](./opentelemetry_v2#keep-your-own-copy-as-well)保留的副本，仍会收到每个请求。
+
+未设置 `LITELLM_OTEL_V2` 的 OpenTelemetry v1 会对每个请求独立随机抽取，因此共享一条追踪的请求可能在某个 pod 上被保留、在另一个 pod 上被丢弃。
+
 ## OpenTelemetry 完整参考
 
 本页只覆盖 Arize 专属的配置。span 属性、提示词与响应捕获、指标、分布式追踪，以及哪些路由会被追踪，请参见 [OpenTelemetry v2 指南](./opentelemetry_v2)。
