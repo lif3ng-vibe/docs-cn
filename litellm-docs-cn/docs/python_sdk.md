@@ -101,6 +101,14 @@ LiteLLM 支持的全部端点，请参考[支持的端点](https://docs.litellm.
 | 缓存响应 | [缓存](/docs/caching/all_caches) |
 | 从 Python 运行智能体 | [LiteLLM SDK 中的智能体](/docs/harness) |
 
+## 线程与并发
+
+SDK 不是线程安全的。`litellm.api_key`、`litellm.callbacks`、`litellm.cache` 等设置以及日志配置都是进程级全局的，SDK 不会对它们加锁。
+
+不支持自由线程（no-GIL）Python 构建。
+
+要并发发送大量请求，请在单个事件循环上使用异步函数（例如 `acompletion()`）。也可以把请求发送到 [AI 网关](/docs/simple_proxy)。
+
 ## SDK 还是 AI 网关
 
 如果只有一个 Python 应用向 LLM 发送请求，用 SDK 即可。如果有多个应用同时发送请求，或者需要虚拟密钥（virtual key）、花费追踪（spend tracking）或集中存放日志，请使用 [AI 网关](/docs/simple_proxy)。

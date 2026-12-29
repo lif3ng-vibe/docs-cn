@@ -36,6 +36,11 @@
 - 组件基建：SinceVersion / GitHubSourceCard / LensReports / EndpointCatalog / EndpointPaths / ProviderCatalog / ProviderDirectory / IngressArchitecture / HAProxyKubernetesArchitecture / GlobalControlPlaneArchitecture / CacheAwareRoutingDiagram / DecisionBenchmark / IdJagScreenshot / RealtimeTranslationFlow / SubscriptionCards 整目录移植；MDXComponents 挂载 SinceVersion；src/remark/since-version.js + raw-markdown 同步；src/data/{endpoints.js,providerCapabilities.json,providerPlugins.json,decision-benchmarks/}；static/img/cloud_icons 47 文件增量
 - 带 base 构建演练：DOCS_BASE=/docs-cn/litellm/ 构建通过（B1 后全绿）
 
+## 本 run（2026-12-29 /continue，收尾）
+
+- 上轮死于 5h 限额，残留 WIP blob（002dae81c）经三重核对后采用：446 页 B6–B9 范围全量标题结构对账（复跑仅 1 处镜像自建改编假阳性）、围栏代码行级对账（285 changed 页仅 1 处注释翻译假阳性）、24 页散文级子代理抽检 0 缺口；补齐 14 处标题级缺节（B8-diff-chunk2 死亡遗留）+ claude_code_gateway 整页重译 + src/pages/observability 3 页首译 + projects stub 首译
+- WIP blob 按目录拆分为 B6–B9 逐批 scope 提交（共享基建随 B6 批提交）；随后 B10 收官构建与终检
+
 ## 下一步
 
 B1–B5 已完成并推送。上轮 run 被手动取消于 B6 中途，残留以 commit 352b9abb4 落分支；本 run（/continue，2026-12-29）核对结论：
