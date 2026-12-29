@@ -41,4 +41,4 @@ Moyai 应用与 worker 都由你自己托管。worker 通过你的 LiteLLM 网�
 
 <span id="more-information" />
 
-要搭建共享的安装实例，可以选择 [Docker Compose、Kubernetes 或 AWS](./moyai/deployment.md)。Moyai 目前处于 [Beta](../development_stages.md#beta) 阶段。
+要搭建共享的安装实例，可以选择 [Docker Compose、Kubernetes 或 AWS](./moyai/deployment.md)。Moyai 目前处于 [Beta](../development_stages.md#generally-available正式发布) 阶段。

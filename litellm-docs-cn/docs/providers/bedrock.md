@@ -2903,7 +2903,7 @@ An error occurred (AccessDenied) when calling the AssumeRole operation: User: ar
 }
 ```
 
-**注意：**要使 AssumeRole 成功，目标角色自身也必须（通过其信任策略）信任发起调用的 IAM 身份。更多细节见 [AWS AssumeRole 文档](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-role-api.html)。
+**注意**：要使 AssumeRole 成功，目标角色自身也必须（通过其信任策略）信任发起调用的 IAM 身份。更多细节见 [AWS AssumeRole 文档](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-role-api.html)。
 
 #### 会话标签的信任策略
 

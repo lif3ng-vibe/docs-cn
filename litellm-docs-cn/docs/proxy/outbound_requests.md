@@ -44,9 +44,9 @@ litellm --config config.yaml
 
 离线模式不会改变对配置中各目标发出的请求（例如 LLM 提供商、日志回调、防护栏服务商、密钥管理器、SSO、邮件以及告警）。它也不会改变以下任何一项：
 
-- **模型信息刷新。**对于带 `api_base` 的 `openai`、`openai_like`、`text-completion-openai` 和 `hosted_vllm` 部署，代理会每 5 分钟调用一次 `{api_base}/v1/models`。设置 `general_settings.disable_model_info_refresh: true` 可将其关闭。
-- **许可证校验。**设置了 `LITELLM_LICENSE` 时，如果代理无法在本地验证密钥签名，就会向 `license.litellm.ai` 校验该密钥。
-- **请求中的图片 URL。**当请求包含图片 URL 时，Token 统计以及若干提供商（例如 Bedrock）会下载该图片。
+- **模型信息刷新**。对于带 `api_base` 的 `openai`、`openai_like`、`text-completion-openai` 和 `hosted_vllm` 部署，代理会每 5 分钟调用一次 `{api_base}/v1/models`。设置 `general_settings.disable_model_info_refresh: true` 可将其关闭。
+- **许可证校验**。设置了 `LITELLM_LICENSE` 时，如果代理无法在本地验证密钥签名，就会向 `license.litellm.ai` 校验该密钥。
+- **请求中的图片 URL**。当请求包含图片 URL 时，Token 统计以及若干提供商（例如 Bedrock）会下载该图片。
 
 ### Hugging Face 模型查询
 
@@ -60,8 +60,8 @@ litellm --config config.yaml
 
 代理使用 Prisma CLI 执行数据库迁移：
 
-- **Prisma CLI 安装。**采用 pip 安装时，首次启动会从 `registry.npmjs.org` 和 `binaries.prisma.sh` 下载 Prisma CLI 及其引擎，并在尚未安装 Node.js 时从 `nodejs.org` 下载。LiteLLM Docker 镜像已内置这些组件，并设置了 `PRISMA_OFFLINE_MODE=true`。
-- **Prisma 版本检查。**Prisma CLI 会到 `checkpoint.prisma.io` 检查更新。设置 `CHECKPOINT_DISABLE=1` 可将其关闭。
+- **Prisma CLI 安装**。采用 pip 安装时，首次启动会从 `registry.npmjs.org` 和 `binaries.prisma.sh` 下载 Prisma CLI 及其引擎，并在尚未安装 Node.js 时从 `nodejs.org` 下载。LiteLLM Docker 镜像已内置这些组件，并设置了 `PRISMA_OFFLINE_MODE=true`。
+- **Prisma 版本检查**。Prisma CLI 会到 `checkpoint.prisma.io` 检查更新。设置 `CHECKPOINT_DISABLE=1` 可将其关闭。
 
 ### 分词器文件
 
@@ -75,6 +75,6 @@ LiteLLM 内置了 `cl100k_base`、`o200k_base` 和 `p50k_base` 这几个 tiktoke
 
 这类请求来自使用管理界面或 API 文档的用户浏览器，而非来自代理：
 
-- **MCP 服务器图标。**管理界面中的 MCP 服务器目录和 OpenAPI 选择器会从 `cdn.simpleicons.org` 和 `raw.githubusercontent.com` 拉取图标。若这些域名被屏蔽，图标将无法显示。
+- **MCP 服务器图标**。管理界面中的 MCP 服务器目录和 OpenAPI 选择器会从 `cdn.simpleicons.org` 和 `raw.githubusercontent.com` 拉取图标。若这些域名被屏蔽，图标将无法显示。
 
 管理界面和 `/` 路径下的 API 参考文档都由自身提供脚本，API 参考文档使用系统字体。

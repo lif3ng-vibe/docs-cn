@@ -119,7 +119,7 @@ litellm_settings:
     enabled_providers: ["bedrock"]
 ```
 
-按[拦截用法示例](../integrations/websearch_interception.md#usage-examples)所示，发送带有受支持网页搜索工具的模型请求。仅启用该回调并不会为每个模型请求都加上网页搜索。LiteLLM 会把拦截到的搜索路由给 `webiq-search`，并沿用其现有的工具转换、流式与模型续写行为
+按[拦截用法示例](../integrations/websearch_interception.md#python-sdk)所示，发送带有受支持网页搜索工具的模型请求。仅启用该回调并不会为每个模型请求都加上网页搜索。LiteLLM 会把拦截到的搜索路由给 `webiq-search`，并沿用其现有的工具转换、流式与模型续写行为
 
 ## 参数
 

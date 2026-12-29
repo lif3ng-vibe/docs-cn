@@ -2,7 +2,7 @@
 
 只需在 LiteLLM 中注册一次 MCP（Model Context Protocol）服务器，之后用户和服务账号（service account）就能用各自的上游凭据来调用它。若凭据由 LiteLLM 存储，请为每个服务账号分配一个独立的机器用户（machine user），并把它的虚拟密钥（virtual key）挂到该用户名下
 
-已存储的 BYOK（bring your own key，自带密钥）密钥、按用户环境变量（per-user env vars）和按用户 OAuth 令牌，都归属于 `(user_id, server_id)`，而不是某一把具体的虚拟密钥。**同一个 `user_id` 下的两把密钥会共用该服务器存储的那份凭据**。当服务账号需要各自独立的上游身份时，请使用不同的机器用户。要让一把密钥在不用机器用户的情况下拥有自己的已存储凭据，可以在服务器上保存[命名账号](#named-accounts-on-a-server)
+已存储的 BYOK（bring your own key，自带密钥）密钥、按用户环境变量（per-user env vars）和按用户 OAuth 令牌，都归属于 `(user_id, server_id)`，而不是某一把具体的虚拟密钥。**同一个 `user_id` 下的两把密钥会共用该服务器存储的那份凭据**。当服务账号需要各自独立的上游身份时，请使用不同的机器用户。要让一把密钥在不用机器用户的情况下拥有自己的已存储凭据，可以在服务器上保存[命名账号](#byok-服务器按用户的-api-密钥)
 
 ## 为服务账号存储凭据
 
@@ -38,7 +38,7 @@ curl -X POST "http://localhost:4000/v1/mcp/server/{server_id}/user-credential" \
 | 方式 | 凭据由谁提供 | 存储在哪里 | 归属键 | 无 `user_id` 的密钥是否可用 |
 |---|---|---|---|---|
 | [每次请求的请求头](#每次请求的请求头覆盖) | 客户端，随每次请求提供 | 不存储在 LiteLLM 的任何地方 | 不适用 | 可以，仅限支持的认证模式 |
-| [命名账号](#named-accounts-on-a-server)（`auth_profiles`） | 由代理管理员为每个账号配置一次 | LiteLLM 数据库，加密存储，或 `config.yaml` | 创建密钥时所指定的账号 | 可以 |
+| [命名账号](#byok-服务器按用户的-api-密钥)（`auth_profiles`） | 由代理管理员为每个账号配置一次 | LiteLLM 数据库，加密存储，或 `config.yaml` | 创建密钥时所指定的账号 | 可以 |
 | [BYOK 服务器](#byok-服务器按用户的-api-密钥)（`is_byok`） | 每个用户一次 | LiteLLM 数据库，加密存储 | `(user_id, server_id)` | 否 |
 | [按用户的环境变量](#按用户的环境变量)（`env_vars` 配合 `scope: user`） | 每个用户一次 | LiteLLM 数据库，加密存储 | `(user_id, server_id)` | 否 |
 | [按用户的 OAuth](#按用户的-oauth)（`auth_type: oauth2`，授权码模式） | 每个用户经 OAuth 流程提供 | LiteLLM 数据库，加密存储 | `(user_id, server_id)` | 否 |
@@ -48,7 +48,7 @@ curl -X POST "http://localhost:4000/v1/mcp/server/{server_id}/user-credential" \
 
 服务器级设置参见 [MCP 非 OAuth 认证](./mcp_authentication.md)与 [MCP OAuth](./mcp_oauth.md)。
 
-已存储的凭据使用从 `LITELLM_SALT_KEY` 派生的密钥加密。要把该密钥托管到 AWS KMS，参见[用 KMS 保护已存储的 MCP 凭据](./secret_managers/aws_kms.md#protect-stored-mcp-credentials-with-kms)
+已存储的凭据使用从 `LITELLM_SALT_KEY` 派生的密钥加密。要把该密钥托管到 AWS KMS，参见[用 KMS 保护已存储的 MCP 凭据](./secret_managers/aws_kms.md#托管密钥v1)
 
 ## 每次请求的请求头覆盖
 
@@ -98,7 +98,7 @@ curl -X POST "http://localhost:4000/key/generate" \
 
 账号以加密形式存储。`PUT /v1/mcp/server` 上的 `auth_profiles` 会整体替换该列表；未携带密文提交的账号会保留已存储的密文。如果某个账号被移除时仍有密钥指向它，这些密钥的工具调用会失败，直到该账号被重新添加。
 
-在 `config.yaml` 中，带 `auth_profiles` 的服务器必须固定其 [`server_id`](./mcp.md#pinning-server_id)，也就是密钥在 `mcp_auth_profiles` 中使用的 ID
+在 `config.yaml` 中，带 `auth_profiles` 的服务器必须固定其 [`server_id`](./mcp.md#转发客户端-_meta)，也就是密钥在 `mcp_auth_profiles` 中使用的 ID
 
 ```yaml title="config.yaml"
 mcp_servers:
@@ -187,4 +187,4 @@ curl -X POST "http://localhost:4000/v1/mcp/server/{server_id}/user-credential" \
 
 ## 不支持的场景
 
-系统没有按团队覆盖已存储凭据的对象，密钥也无法存储自己的请求头覆盖。当然，密钥和团队仍通过访问列表（`object_permission.mcp_servers`）控制可以调用哪些 MCP 服务器，上游凭据则来自上文列出的机制之一。需要网关存储凭据时，可以使用[命名账号](#named-accounts-on-a-server)，或为每个服务账号使用一个独立的机器用户。没有用户时，就把凭据留在客户端，并采用上游支持的转发模式。DCR 桥接则受上文所述交互式配置要求的约束
+系统没有按团队覆盖已存储凭据的对象，密钥也无法存储自己的请求头覆盖。当然，密钥和团队仍通过访问列表（`object_permission.mcp_servers`）控制可以调用哪些 MCP 服务器，上游凭据则来自上文列出的机制之一。需要网关存储凭据时，可以使用[命名账号](#byok-服务器按用户的-api-密钥)，或为每个服务账号使用一个独立的机器用户。没有用户时，就把凭据留在客户端，并采用上游支持的转发模式。DCR 桥接则受上文所述交互式配置要求的约束

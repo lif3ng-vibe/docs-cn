@@ -38,7 +38,7 @@ OpenAI 会在两种不同情况下返回 HTTP `429`：一是当你的组织触�
 
 LiteLLM 把 OpenAI 的 `429` 响应映射为 `litellm.RateLimitError`（继承自 `openai.RateLimitError`），并带上 `llm_provider="openai"` 与 `status_code=429`。
 
-要判断一个 `429` 究竟来自 OpenAI，还是来自 LiteLLM AI 网关自身的虚拟密钥限流器，可以查看响应头和 `error.message`。message 里含 `OpenAIException` 且不带 `rate_limited_by` 响应头的响应来自 OpenAI；带 `rate_limited_by`、`rate_limit_type` 和 `retry-after` 的则来自 LiteLLM 的限流器。在 Python SDK 中，比较 `e.category == RateLimitErrorCategory.VENDOR_RATE_LIMIT` 与 `LITELLM_RATE_LIMIT` 即可区分。参见[这个 429 是哪种？](/docs/proxy/error_reference#which-429-is-this)。
+要判断一个 `429` 究竟来自 OpenAI，还是来自 LiteLLM AI 网关自身的虚拟密钥限流器，可以查看响应头和 `error.message`。message 里含 `OpenAIException` 且不带 `rate_limited_by` 响应头的响应来自 OpenAI；带 `rate_limited_by`、`rate_limit_type` 和 `retry-after` 的则来自 LiteLLM 的限流器。在 Python SDK 中，比较 `e.category == RateLimitErrorCategory.VENDOR_RATE_LIMIT` 与 `LITELLM_RATE_LIMIT` 即可区分。参见[这个 429 是哪种？](/docs/proxy/error_reference#重试与回退)。
 
 ## 修复：跨部署负载均衡，并跨提供商回退
 
@@ -128,5 +128,5 @@ except litellm.RateLimitError as e:
 ## 相关指南
 
 - [OpenAI 提供商文档](/docs/providers/openai)
-- [错误参考：这个 429 是哪种？](/docs/proxy/error_reference#which-429-is-this)
+- [错误参考：这个 429 是哪种？](/docs/proxy/error_reference#重试与回退)
 - [回退（提供商故障转移）](/docs/proxy/reliability)

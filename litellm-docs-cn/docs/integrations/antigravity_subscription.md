@@ -11,7 +11,7 @@ description: 用你的 Google 订阅把 Antigravity CLI 接到 LiteLLM，运行�
 
 ## 前置条件
 
-安装 Antigravity（`agy`）与 [Lite CLI](../proxy/management_cli.md#quick-start)。你需要一个带 Antigravity 订阅的 Google 账号，以及一个支持 Antigravity 订阅的 HTTPS LiteLLM 网关，且已启用 [CLI 登录](../proxy/cli_sso.md)和基于数据库的请求日志。没有需要打开的订阅开关。
+安装 Antigravity（`agy`）与 [Lite CLI](../proxy/management_cli.md#通过-cli-认证)。你需要一个带 Antigravity 订阅的 Google 账号，以及一个支持 Antigravity 订阅的 HTTPS LiteLLM 网关，且已启用 [CLI 登录](../proxy/cli_sso.md)和基于数据库的请求日志。没有需要打开的订阅开关。
 
 ## 1. 登录 LiteLLM
 

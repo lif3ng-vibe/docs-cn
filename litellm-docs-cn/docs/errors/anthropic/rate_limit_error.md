@@ -38,7 +38,7 @@ import TabItem from '@theme/TabItem';
 
 LiteLLM 会把 Anthropic 的 `429` 响应映射为 `litellm.RateLimitError`（继承自 `openai.RateLimitError`），并带上 `llm_provider="anthropic"` 与 `status_code=429`。
 
-在 `/v1/messages` 与 `/claude_code_gateway` 路由上，网关侧限流的 `error.message` 会以 `Rate limit exceeded for` 开头；而上游 Anthropic 的 `429` 会在 `error.message` 中标明 `AnthropicException`（或在 `/anthropic/` 透传路由上携带 Anthropic 的 `request-id` 响应头）。参见 [Anthropic Messages 路由上的错误](/docs/proxy/error_reference#errors-on-the-anthropic-messages-routes)。
+在 `/v1/messages` 与 `/claude_code_gateway` 路由上，网关侧限流的 `error.message` 会以 `Rate limit exceeded for` 开头；而上游 Anthropic 的 `429` 会在 `error.message` 中标明 `AnthropicException`（或在 `/anthropic/` 透传路由上携带 Anthropic 的 `request-id` 响应头）。参见 [Anthropic Messages 路由上的错误](/docs/proxy/error_reference#响应头)。
 
 ## 修复：在多个密钥间分摊流量，或溢出到 Bedrock / Vertex AI
 

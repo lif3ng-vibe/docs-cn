@@ -36,7 +36,7 @@ import TabItem from '@theme/TabItem';
 }
 ```
 
-在 Anthropic Messages 路由（`/v1/messages`、`/claude_code_gateway/v1/messages` 与 `/anthropic/`）上，LiteLLM 会保留 HTTP `529` 与 Anthropic 的 `overloaded_error` 类型，让 Anthropic SDK 和 Claude Code 按原生方式处理。参见 [Anthropic Messages 路由上的错误](/docs/proxy/error_reference#errors-on-the-anthropic-messages-routes)。
+在 Anthropic Messages 路由（`/v1/messages`、`/claude_code_gateway/v1/messages` 与 `/anthropic/`）上，LiteLLM 会保留 HTTP `529` 与 Anthropic 的 `overloaded_error` 类型，让 Anthropic SDK 和 Claude Code 按原生方式处理。参见 [Anthropic Messages 路由上的错误](/docs/proxy/error_reference#响应头)。
 
 ## LiteLLM 如何映射该错误
 
@@ -120,4 +120,4 @@ except litellm.InternalServerError as e:
 
 - [Anthropic 提供商文档](/docs/providers/anthropic)
 - [AWS Bedrock ThrottlingException（429）](/docs/errors/bedrock/throttling-exception)
-- [错误参考：Anthropic Messages 路由](/docs/proxy/error_reference#errors-on-the-anthropic-messages-routes)
+- [错误参考：Anthropic Messages 路由](/docs/proxy/error_reference#响应头)

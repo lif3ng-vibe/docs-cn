@@ -98,7 +98,7 @@ LiteLLM 会自动把 OpenAI 风格的参数映射为 Veo 的格式：
 | OpenAI 参数 | Veo 参数 | 说明 | 示例 |
 |------------------|---------------|-------------|---------|
 | `prompt` | `prompt` | 视频的文字描述 | "A cat playing" |
-| `size` | `aspectRatio`，适用时还包括 **`resolution`** | 标准宽高值会映射为横屏/竖屏，**并且**映射为 API 的 `720p` 或 `1080p` | 见下文 |
+| `size` | `aspectRatio`，适用时还包括 **`resolution`** | 标准宽高值会映射为横屏/竖屏，并且映射为 API 的 `720p` 或 `1080p` | 见下文 |
 | `seconds` | `durationSeconds` | 时长（秒） | "8" → 8 |
 | `input_reference` | `image` | 用于生成动态效果的参考图片 | 文件对象或路径 |
 | `model` | `model` | 要使用的模型 | "gemini/veo-3.0-generate-preview" |

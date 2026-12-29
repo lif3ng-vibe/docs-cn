@@ -343,7 +343,7 @@ jq -n --arg team_id "$TEAM_ID" \
 
 把该策略保存为 `litellm-token-policy.json`。如果你使用其他团队 ID，请替换其中全部三处 `data-platform`。将该策略挂到专门用于此团队的工作负载角色上。
 
-**团队 ID 放在 `Condition` 里，而不是 `Resource` 里。**这些 STS 操作不支持资源级权限，因此 AWS 要求 `"Resource": "*"`。`aws:RequestTag/litellm_team_id` 条件控制工作负载能在其令牌中写入哪个团队。参见 [AWS STS 授权参考](https://docs.aws.amazon.com/service-authorization/latest/reference/list_sts.html)。
+**团队 ID 放在 `Condition` 里，而不是 `Resource` 里**。这些 STS 操作不支持资源级权限，因此 AWS 要求 `"Resource": "*"`。`aws:RequestTag/litellm_team_id` 条件控制工作负载能在其令牌中写入哪个团队。参见 [AWS STS 授权参考](https://docs.aws.amazon.com/service-authorization/latest/reference/list_sts.html)。
 
 ```json title="litellm-token-policy.json"
 {

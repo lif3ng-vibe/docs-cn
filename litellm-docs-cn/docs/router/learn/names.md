@@ -19,8 +19,8 @@ import TabItem from '@theme/TabItem';
 | 模型组 | `gpt-4o` | `gpt-4o` | 具有该 `model_name` 的部署 |
 | 别名 | `model_group_alias={"gpt-4": "gpt-4o"}` | `gpt-4` | 目标组。`{"model": "gpt-4o", "hidden": true}` 还会在模型列表中隐藏该别名 |
 | 路由组 | `routing_groups=[{"group_name": "fast", "models": [...]}]` | `fast` | 每个成员组的全部部署，参见[策略、路由组与子路由器](strategies.md) |
-| 通配 | `model_name` 为 `openai/*` 的部署，参见[通配](#wildcards) | `openai/gpt-4o-mini` | 该部署，请求的模型会填进它的参数 |
-| 团队公开名称 | `model_info` 中的 `team_public_model_name`，参见[团队与访问](teams_and_access.md#team-deployments) | `my-gpt` | 该团队的部署，仅对该团队成员生效 |
+| 通配 | `model_name` 为 `openai/*` 的部署，参见[通配](#部署-id) | `openai/gpt-4o-mini` | 该部署，请求的模型会填进它的参数 |
+| 团队公开名称 | `model_info` 中的 `team_public_model_name`，参见[团队与访问](teams_and_access.md#访问组) | `my-gpt` | 该团队的部署，仅对该团队成员生效 |
 | 部署 id | `gpt-4o-eastus` | `gpt-4o-eastus` | 那一个部署，即使它正在冷却也会被服务 |
 | 指名部署 | 某部署的 `litellm_params.model` | `azure/gpt-4o`，并带 `specific_deployment=True` | litellm 模型恰好等于该名称的部署 |
 | 其他任何名称 | | `unknown-model` | 若设置了 `default_deployment` 则用它，否则用 `default_fallbacks` 的第一个模型组，否则报错 |

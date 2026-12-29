@@ -387,7 +387,7 @@ curl -L -X POST 'http://0.0.0.0:4000/v1/vector_stores/my-search-app/search' \
 
 结构化数据存储会把每条记录放在 `attributes.structData` 下返回。
 
-对 Google 的搜索默认走 HTTP/2 <SinceVersion v="1.109.0" />。要继续使用 HTTP/1.1，请在 `litellm_settings` 下设置 `http2: false`。参见 [Vertex AI Search 向量存储](../proxy/server_tuning.md#vertex-ai-search-vector-stores)。
+对 Google 的搜索默认走 HTTP/2 <SinceVersion v="1.109.0" />。要继续使用 HTTP/1.1，请在 `litellm_settings` 下设置 `http2: false`。参见 [Vertex AI Search 向量存储](../proxy/server_tuning.md#granian-asgi-服务器-beta)。
 
 </TabItem>
 </Tabs>
@@ -562,7 +562,7 @@ LiteLLM 会对它尝试的每个存储做图片搜索，因此对会收到图片
 
 ## 回退机制 {#fallbacks}
 
-代理为 `POST /v1/vector_stores/{id}/search` 支持[以 YAML 配置的向量存储回退](../completion/knowledgebase.md#define-vector-store-fallbacks)，并带有冷却（cooldown）与实际服务存储的响应头。主存储与回退目标都必须在配置中注册；通过 API/管理界面创建的数据库存储尚不支持回退路由。
+代理为 `POST /v1/vector_stores/{id}/search` 支持[以 YAML 配置的向量存储回退](../completion/knowledgebase.md#配置主存储与备用存储)，并带有冷却（cooldown）与实际服务存储的响应头。主存储与回退目标都必须在配置中注册；通过 API/管理界面创建的数据库存储尚不支持回退路由。
 
 ## 设置向量存储
 

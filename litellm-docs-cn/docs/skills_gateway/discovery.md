@@ -8,7 +8,7 @@ description: 启用公开的 Agent Skills 发现索引，查看它暴露了哪�
 
 <SinceVersion v="1.102.0" />
 
-使用公开的 Agent Skills 发现索引，在 Codex 与 Claude Code 中安装技能。私有技能请[用授权密钥下载 ZIP 包](./api.md#browse-and-download)或[使用 Claude Code marketplace](./claude_code.md#use-private-skills)。
+使用公开的 Agent Skills 发现索引，在 Codex 与 Claude Code 中安装技能。私有技能请[用授权密钥下载 ZIP 包](./api.md#版本与更新)或[使用 Claude Code marketplace](./claude_code.md#在-settings-中配置-marketplace)。
 
 ## 选择要暴露哪些技能
 

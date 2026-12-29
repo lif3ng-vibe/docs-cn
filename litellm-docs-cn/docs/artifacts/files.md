@@ -6,7 +6,7 @@ description: 将本地报告及其截图、一份 Markdown 文档或单张图片
 
 <SinceVersion v="1.115.0" />
 
-当你本地磁盘上已经有报告时，可以使用 `litellm_publish_files`。[已连接的智能体](../mcp_artifacts.md#connect-your-client)需要有权读取你选定的文件，并向你的网关发送一个 HTTP POST。网关还需要[共享 Redis](#gateway-setup)。
+当你本地磁盘上已经有报告时，可以使用 `litellm_publish_files`。[已连接的智能体](../mcp_artifacts.md#发布页面)需要有权读取你选定的文件，并向你的网关发送一个 HTTP POST。网关还需要[共享 Redis](#自定义-mcp-客户端)。
 
 ## 发布带截图的报告
 

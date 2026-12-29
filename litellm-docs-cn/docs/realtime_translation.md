@@ -103,9 +103,9 @@ litellm --config /path/to/config.yaml
 
 | 你想做什么 | 连接方式 | 前往 |
 | --- | --- | --- |
-| 翻译录制好的音频文件，或试用该模型 | WebSocket，来自脚本 | [翻译音频文件](#translate-an-audio-file) |
-| 翻译服务器收到的实时音频，例如电话或媒体流 | WebSocket，来自你的服务器 | [在服务器应用中翻译实时音频](#translate-live-audio-in-a-server-app) |
-| 翻译浏览器或移动应用中的麦克风音频 | WebRTC，来自设备 | [在浏览器或移动应用中翻译麦克风音频](#translate-microphone-audio-in-a-browser-or-mobile-app) |
+| 翻译录制好的音频文件，或试用该模型 | WebSocket，来自脚本 | [翻译音频文件](#在服务器应用中翻译实时音频) |
+| 翻译服务器收到的实时音频，例如电话或媒体流 | WebSocket，来自你的服务器 | [在服务器应用中翻译实时音频](#在浏览器或移动应用中翻译麦克风音频) |
+| 翻译浏览器或移动应用中的麦克风音频 | WebRTC，来自设备 | [在浏览器或移动应用中翻译麦克风音频](#参考) |
 
 ## 翻译音频文件
 
@@ -186,7 +186,7 @@ async def translate(pcm: bytes, language: str = "fr") -> None:
 
 当音频来自浏览器或移动应用的麦克风时请使用 WebRTC。浏览器不会拿到你的 LiteLLM 密钥，音频直接在浏览器与提供商之间传输。流程与 [realtime WebRTC](/docs/proxy/realtime_webrtc) 相同，只是走翻译路由。
 
-**第 1 步。**在你的服务器上，用 LiteLLM 密钥获取一个短期令牌，并在同一请求中设置目标语言：
+**第 1 步**。在你的服务器上，用 LiteLLM 密钥获取一个短期令牌，并在同一请求中设置目标语言：
 
 ```bash
 curl -X POST http://localhost:4000/v1/realtime/translations/client_secrets \
@@ -197,7 +197,7 @@ curl -X POST http://localhost:4000/v1/realtime/translations/client_secrets \
 
 响应中的 `value` 就是令牌，只有 LiteLLM 能解密它。
 
-**第 2 步。**在浏览器中，携带该令牌发送 SDP offer：
+**第 2 步**。在浏览器中，携带该令牌发送 SDP offer：
 
 ```javascript
 const pc = new RTCPeerConnection();
@@ -255,7 +255,7 @@ LiteLLM 按模型的 `input_cost_per_second` 对每秒输入音频计费。截�
 
 秒数取自 `session.closed` 中的 `usage.input_seconds`。提供商没有发送该值时，LiteLLM 会统计你的客户端发送的音频秒数。因此请务必发送 `session.close` 并等待 `session.closed`。只收到 error 事件的会话（例如模型未知）会记为失败，LiteLLM 不对其计费。
 
-WebRTC 上音频不经过代理。代理用自己的连接加入每个呼叫，并按从加入到呼叫结束的秒数计费。代理无法加入的呼叫返回 `503` 且不会开始。重连与 `meter_webrtc_calls` 设置见[计费与限制](/docs/proxy/realtime_webrtc#billing-and-limits)。
+WebRTC 上音频不经过代理。代理用自己的连接加入每个呼叫，并按从加入到呼叫结束的秒数计费。代理无法加入的呼叫返回 `503` 且不会开始。重连与 `meter_webrtc_calls` 设置见[计费与限制](/docs/proxy/realtime_webrtc#计费与限制)。
 
 想使用别的价格，请在部署上设置 `input_cost_per_second`：
 
@@ -272,7 +272,7 @@ model_list:
 
 防护栏读不到翻译后的音频。因此当 `pre_call`、`post_call` 或 `realtime_input_transcription` 防护栏作用于翻译会话时，LiteLLM 会终止它：WebSocket 以代码 1008 关闭，WebRTC 路由返回 400。
 
-这些模式中 `default_on: true` 的防护栏会禁止代理上所有密钥使用翻译。要让某个密钥使用翻译，请在创建该密钥或其团队时设置 `disable_global_guardrails: true`。该设置是[企业版](/docs/enterprise)功能，且只关闭 `default_on` 防护栏。密钥或团队显式挂载的防护栏、或请求中点名的防护栏仍会阻止翻译。`during_call` 模式的防护栏，以及配置了 [`stream_scope: non_streaming`](/docs/proxy/guardrails/quick_start#run-on-streaming-or-non-streaming-requests-only-with-stream_scope) 的 `post_call` 防护栏，不会阻止翻译。
+这些模式中 `default_on: true` 的防护栏会禁止代理上所有密钥使用翻译。要让某个密钥使用翻译，请在创建该密钥或其团队时设置 `disable_global_guardrails: true`。该设置是[企业版](/docs/enterprise)功能，且只关闭 `default_on` 防护栏。密钥或团队显式挂载的防护栏、或请求中点名的防护栏仍会阻止翻译。`during_call` 模式的防护栏，以及配置了 [`stream_scope: non_streaming`](/docs/proxy/guardrails/quick_start#校验) 的 `post_call` 防护栏，不会阻止翻译。
 
 其他 realtime 会话上的防护栏见 [realtime 防护栏](/docs/proxy/guardrails/realtime_guardrails)。
 
@@ -282,7 +282,7 @@ model_list:
 | --- | --- | --- |
 | 音频停止约 10 秒后会话关闭 | Azure 在收不到输入时会关闭翻译会话 | 音频结束时发送 `session.close`。cookbook 脚本会补 1.5 秒静音，让模型把最后一句说完。 |
 | 握手以 403 失败 | 密钥缺失、无效、超出预算，或无权使用该模型 | 把密钥的 `models` 与配置中的 `model_name` 对一下 |
-| WebSocket 立即以 1008 关闭 | 会话命中了防护栏 | 见[防护栏](#guardrails) |
+| WebSocket 立即以 1008 关闭 | 会话命中了防护栏 | 见[防护栏](#故障排查) |
 | 报错说提供商不受支持 | 翻译仅支持 OpenAI 与 Azure，`azure_ai` 仅限 WebSocket | 改用这些提供商上的部署 |
 | 翻译不清晰，或没有声音 | 音频不是 24 kHz 单声道 PCM16 | 发送前先转换采样率与格式 |
 

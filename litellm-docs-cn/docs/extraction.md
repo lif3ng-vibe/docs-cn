@@ -10,8 +10,8 @@
 | 日志 | 是 | 代理以调用类型 `aextraction` 记录该调用 |
 | 虚拟密钥 | 是 | 正常的代理密钥认证、模型访问、密钥花费以及 RPM 与 TPM 限制。TPM 限制按每次调用的输入 Token 计算 |
 | 负载均衡、回退机制 | 是 | 与 `/v1/decisions` 一样经过路由器 |
-| 防护栏 | 是 | 统一的 `apply_guardrail` 防护栏，参见[防护栏](#guardrails) |
-| 图像输入 | 是 | 最多 4 张图像，参见[图像](#images) |
+| 防护栏 | 是 | 统一的 `apply_guardrail` 防护栏，参见[防护栏](#定价) |
+| 图像输入 | 是 | 最多 4 张图像，参见[图像](#错误) |
 | 流式 | 否 | `stream: true` 会返回 400，或在 `drop_params` 下被丢弃 |
 
 ## 支持的提供商
@@ -127,7 +127,7 @@ curl -X POST 'http://0.0.0.0:4000/v1/extraction' \
 | `model` | string | 代理模型名；在 SDK 中为 `<provider>/<model>` |
 | `state` | string | 要读取的文本。文本答案是它上面的片段（span）。只有在发送图像时才可以为空 |
 | `fields` | object | 至少一个命名字段。每个键都会成为 `answers` 中的一个键 |
-| `images` | array，可选 | 最多 4 张图像，参见[图像](#images) |
+| `images` | array，可选 | 最多 4 张图像，参见[图像](#错误) |
 | `reference_date` | string，可选 | 一个 ISO 日期，用于锚定未写年份的日期 |
 | `options` | object，可选 | `include_quantiles: true` 会为估计值附加 99 个百分位。`return_state_text: true` 会返回片段所索引的文本 |
 

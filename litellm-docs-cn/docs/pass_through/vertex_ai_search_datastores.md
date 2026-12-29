@@ -88,4 +88,4 @@ for result in response.json().get("results", []):
 
 ## 搜索回退
 
-[在 YAML 中配置的向量存储回退](../completion/knowledgebase.md#define-vector-store-fallbacks)同样支持原生数据存储的 `:search` 请求。回退目标必须是 `vertex_ai/search_api` 数据存储；引擎（engine）路由与写入请求不会回退。
+[在 YAML 中配置的向量存储回退](../completion/knowledgebase.md#配置主存储与备用存储)同样支持原生数据存储的 `:search` 请求。回退目标必须是 `vertex_ai/search_api` 数据存储；引擎（engine）路由与写入请求不会回退。

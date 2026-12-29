@@ -95,6 +95,24 @@ model_list:
       use_ssl: true
 ```
 
+### 仅离线模型（Parakeet TDT、Whisper）
+
+一些 Riva NIM 只加载离线 ASR 引擎，因此流式请求会以 `INVALID_ARGUMENT: Unavailable model requested ... type=online` 失败。在该部署上设置 `riva_offline: true`，LiteLLM 就会把整个重采样后的缓冲区通过一元 `Recognize` RPC 发送，而不是 `StreamingRecognize`。 <SinceVersion v="1.108.0" />
+
+词级时间戳的工作方式与流式模式相同：发送 `response_format=verbose_json` 时要一并带上 `timestamp_granularities[]=word`，因为只传 `verbose_json` 不会返回 `words`。一些离线 NIM（例如 Whisper Large v3）返回的转写文本不带词级时间。
+
+Parakeet TDT 会把一些词从 `words` 里漏掉，除非在该部署上设置 `verbatim_transcripts: true`，而 `text` 仍然包含每个词。需要每个词的时间戳时（例如在播放器里定位到某个词）请设置它。
+
+```yaml
+model_list:
+  - model_name: parakeet-tdt
+    litellm_params:
+      model: nvidia_riva/nvidia/parakeet-0.6b-tdt
+      api_base: localhost:50051
+      riva_offline: true
+      language: multi
+```
+
 ## LiteLLM 代理用法
 
 ### 1. 将模型加入配置

@@ -35,7 +35,7 @@ model_list:
 
 `gpt-*` 把 GPT 模型经由 ChatGPT 路由，包括供 Codex 图像生成工具使用的 `gpt-image-2`。`codex-*` 还会承接 `codex-auto-review` 这类 Codex 请求（用于执行审批检查）。你不需要为每个模型单独建条目，不需要 OpenAI API 密钥，也不用在代理上放 ChatGPT 认证文件。你的订阅决定了能用哪些模型。
 
-如果代理自己配置了 ChatGPT 登录（例如通过 [ChatGPT 提供商指南](../providers/chatgpt.md)设置），那么 `/v1` 上未带 ChatGPT 登录态的 ChatGPT 模型请求就会使用它。任何被允许使用 ChatGPT 模型的密钥（例如通过 [`chatgpt-native` 访问组](#restrict-a-key-with-an-access-group)）都能只凭自己的 LiteLLM 密钥使用这个共享账号。因此，如果你的用户各有自己的订阅，请不要设置代理的 ChatGPT 登录。
+如果代理自己配置了 ChatGPT 登录（例如通过 [ChatGPT 提供商指南](../providers/chatgpt.md)设置），那么 `/v1` 上未带 ChatGPT 登录态的 ChatGPT 模型请求就会使用它。任何被允许使用 ChatGPT 模型的密钥（例如通过 [`chatgpt-native` 访问组](#限制)）都能只凭自己的 LiteLLM 密钥使用这个共享账号。因此，如果你的用户各有自己的订阅，请不要设置代理的 ChatGPT 登录。
 
 ## 第 2 步：创建并保存虚拟密钥
 
@@ -123,11 +123,11 @@ model_list:
 
 在**代理的环境**中设置 `OPENAI_API_KEY` 并重启代理。Codex 配置、`codex-*` 部署以及虚拟密钥对两个模式的访问权限都保持不变。
 
-Luna 会回退到 API Luna；Astra 会回退到 API Astra。模型必须同时对你的订阅和 API 账号可用。查看 **Logs** 可确认由哪个部署处理了请求及其 API 成本。更多选项见[部署排序](../proxy/load_balancing.md#deployment-ordering-priority)。
+Luna 会回退到 API Luna；Astra 会回退到 API Astra。模型必须同时对你的订阅和 API 账号可用。查看 **Logs** 可确认由哪个部署处理了请求及其 API 成本。更多选项见[部署排序](../proxy/load_balancing.md#基于-order-的回退如何工作)。
 
 ## 在 Codex 中选用其他 LiteLLM 模型（可选） {#native-mixed-models}
 
-在 LiteLLM 原生 Codex 路由上，Codex CLI 的 `/model` 选择器除 ChatGPT 模型外，还会列出你的密钥可用的其他 LiteLLM 模型 <SinceVersion v="1.110.0" />。把第 3 步中 `[model_providers.litellm_subscription]` 块的 `base_url` 改为原生路由，块内其余保持不变。`lite codex --subscription` 总是让 Codex 指向 `/v1`，所以要得到选择器，请使用下面这段 `config.toml`，并像[第 2 步](#step-2-create-and-save-a-virtual-key)那样把密钥放进 `~/.codex/.env`：
+在 LiteLLM 原生 Codex 路由上，Codex CLI 的 `/model` 选择器除 ChatGPT 模型外，还会列出你的密钥可用的其他 LiteLLM 模型 <SinceVersion v="1.110.0" />。把第 3 步中 `[model_providers.litellm_subscription]` 块的 `base_url` 改为原生路由，块内其余保持不变。`lite codex --subscription` 总是让 Codex 指向 `/v1`，所以要得到选择器，请使用下面这段 `config.toml`，并像[第 2 步](#第-3-步接入-codex)那样把密钥放进 `~/.codex/.env`：
 
 ```toml title="~/.codex/config.toml"
 model_provider = "litellm_subscription"
@@ -213,7 +213,7 @@ model_list:
 
 ## 限制
 
-模型访问与配额由你的 ChatGPT 套餐决定。达到上限后想继续使用，请配置[可选的付费回退](#step-5-add-a-paid-fallback-optional)。ChatGPT 请求在 LiteLLM 中记录的成本为 0 美元，请用请求或 Token 速率限制来约束用量。
+模型访问与配额由你的 ChatGPT 套餐决定。达到上限后想继续使用，请配置[可选的付费回退](#native-mixed-models)。ChatGPT 请求在 LiteLLM 中记录的成本为 0 美元，请用请求或 Token 速率限制来约束用量。
 
 <details>
 <summary>凭据如何处理</summary>

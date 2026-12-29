@@ -104,4 +104,4 @@ Selected model: {{openai_small}}
 
 [选择分类器](https://docs.litellm.ai/docs/autorouter_sdk/classifiers)可以按提示词复杂度、关键词或你自己的 Python 逻辑来路由；[配置路由](https://docs.litellm.ai/docs/autorouter_sdk/routing)可以使用模型池、把一段会话固定在同一个模型上，或处理长提示词；[查看与评估](https://docs.litellm.ai/docs/autorouter_sdk/evaluation)可以观察路由决策，并把回答与固定模型做对比。
 
-完整的配置项列表见[配置参考](./proxy/auto_routing.md#full-config)。要通过 HTTP 服务多个应用，参见[网关设置](/docs/auto_router/setup)。
+完整的配置项列表见[配置参考](./proxy/auto_routing.md#图片请求与纯文本层级)。要通过 HTTP 服务多个应用，参见[网关设置](/docs/auto_router/setup)。

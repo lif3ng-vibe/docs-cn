@@ -143,7 +143,7 @@ mcp_servers:
 
 对发送 LiteLLM 虚拟密钥的客户端，当上游服务器不发布 OAuth 元数据时（例如 [ms-365-mcp-server](./mcp_servers/microsoft_365.md) 背后的 Microsoft Graph），启用 `per_server_oauth_discovery: true`。此时 LiteLLM 会为 `/{mcp_server_name}/mcp` 发布发现文档，并用自带的 `/{mcp_server_name}/authorize` 与 `/{mcp_server_name}/token` 端点代理上述提供商 URL。该选项仅在 `auth_type: oauth2`、`oauth2_flow: authorization_code` 且未设置 `delegate_auth_to_upstream` 时可用。
 
-这条中转链路要求在 `x-litellm-api-key` 中携带 LiteLLM 虚拟密钥，包括其令牌请求在内。无密钥客户端必须关闭 `per_server_oauth_discovery`，改用网关共享的 `/mcp` 授权服务器，并配置代理 SSO、`master_key`，以及针对该服务器的用户或团队授权。该流程先让用户登录 LiteLLM，再执行上游授权确认，并存储用户的上游令牌。在使用默认用户缓存设置时，新授权最长可能需要一分钟才会出现在连接页面上。参见[有无虚拟密钥的区别](./mcp_servers/microsoft_365.md#with-or-without-a-virtual-key)。
+这条中转链路要求在 `x-litellm-api-key` 中携带 LiteLLM 虚拟密钥，包括其令牌请求在内。无密钥客户端必须关闭 `per_server_oauth_discovery`，改用网关共享的 `/mcp` 授权服务器，并配置代理 SSO、`master_key`，以及针对该服务器的用户或团队授权。该流程先让用户登录 LiteLLM，再执行上游授权确认，并存储用户的上游令牌。在使用默认用户缓存设置时，新授权最长可能需要一分钟才会出现在连接页面上。参见[有无虚拟密钥的区别](./mcp_servers/microsoft_365.md#端点)。
 
 对静态客户端，LiteLLM 会在本地处理 `POST /{mcp_server_name}/register`：返回 MCP 服务器名作为 `client_id`、`dummy` 作为 `client_secret`，以及客户端提交的 `redirect_uris`。授权与令牌交换仍使用配置中的上游凭证。
 
@@ -326,7 +326,7 @@ MCP 代理的 `/v1/mcp/server/oauth/<server_id>/authorize` 端点会校验调用
 
 ### 出站 OAuth 端点校验与重定向 {#outbound-oauth-endpoint-validation-and-redirects}
 
-<SinceVersion v="1.112.9" /> 发往已发现的 MCP OAuth 端点（令牌、注册、授权、JWKS 与令牌交换 URL）的出站请求会经过 SSRF 防护校验，并固定到解析出的 IP 地址上，遵循 `user_url_validation` 与 `user_url_allowed_hosts`（参见 [config settings](./proxy/config_settings#litellm_settings---reference)）。MCP OAuth POST 请求上的 HTTP 重定向默认禁用，仅当 `user_url_validation` 为 `false` 时才会跟随；认证探测只在重定向仍停留在服务器起始来源时跟随，JWKS 获取只在重定向仍停留在 issuer 来源时跟随。由管理员显式配置的 OAuth 端点 URL（`config.yaml` 或管理 MCP 服务器端点中的 `token_url`、`registration_url`、`token_exchange_endpoint` 与 `id_jag_resource_token_endpoint`）按配置原样信任。
+<SinceVersion v="1.112.9" /> 发往已发现的 MCP OAuth 端点（令牌、注册、授权、JWKS 与令牌交换 URL）的出站请求会经过 SSRF 防护校验，并固定到解析出的 IP 地址上，遵循 `user_url_validation` 与 `user_url_allowed_hosts`（参见 [config settings](./proxy/config_settings#litellm_settings-参考)）。MCP OAuth POST 请求上的 HTTP 重定向默认禁用，仅当 `user_url_validation` 为 `false` 时才会跟随；认证探测只在重定向仍停留在服务器起始来源时跟随，JWKS 获取只在重定向仍停留在 issuer 来源时跟随。由管理员显式配置的 OAuth 端点 URL（`config.yaml` 或管理 MCP 服务器端点中的 `token_url`、`registration_url`、`token_exchange_endpoint` 与 `id_jag_resource_token_endpoint`）按配置原样信任。
 
 ## 机器对机器（M2M）认证
 

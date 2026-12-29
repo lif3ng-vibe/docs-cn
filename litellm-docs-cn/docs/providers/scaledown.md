@@ -92,7 +92,7 @@ print(fields)
 
 返回内容包含 `vendor`、`amount` 等字段。对有多个匹配结果的标量字段，LiteLLM 采用 ScaleDown 的第一个匹配，该结果按置信度排序。没有匹配的字段可能缺失。适配器会移除提供商添加的跨度锚点和取值包装器，完整负载中仍保留匹配、置信度和跨度信息。
 
-**schema 只描述要提取什么，并不保证通过 JSON Schema 校验。**ScaleDown 可能为声明为字符串的字段返回数字、漏掉必填字段，或返回枚举之外的值。请在你的应用里校验结果。LiteLLM 会在发起上游调用前拒绝 `strict: true`，包括由 Pydantic 模型生成的 strict schema。
+**schema 只描述要提取什么，并不保证通过 JSON Schema 校验**。ScaleDown 可能为声明为字符串的字段返回数字、漏掉必填字段，或返回枚举之外的值。请在你的应用里校验结果。LiteLLM 会在发起上游调用前拒绝 `strict: true`，包括由 Pydantic 模型生成的 strict schema。
 
 还可以额外传入 `threshold` 和 `top_n`。提取指令应写在属性描述里。提取不支持系统消息。
 

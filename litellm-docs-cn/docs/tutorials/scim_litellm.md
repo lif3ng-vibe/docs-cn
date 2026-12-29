@@ -74,7 +74,7 @@ import Image from '@theme/IdealImage';
 
 <Image img={require('../../img/msft_auto_team.png')}  style={{ width: '900px', height: 'auto' }} />
 
-> **注意：**当用户通过 SCIM 被取消预配时，LiteLLM 会封锁该用户拥有的所有虚拟密钥，并把它们从认证缓存中移除，立即撤销访问。这些密钥会保留在数据库中以保留花费历史。参见[停用与取消预配](#deactivation-and-deprovisioning)。
+> **注意**：当用户通过 SCIM 被取消预配时，LiteLLM 会封锁该用户拥有的所有虚拟密钥，并把它们从认证缓存中移除，立即撤销访问。这些密钥会保留在数据库中以保留花费历史。参见[停用与取消预配](#deactivation-and-deprovisioning)。
 
 ## 用户属性映射 {#user-attribute-mapping}
 

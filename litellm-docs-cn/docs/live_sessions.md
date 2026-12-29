@@ -24,9 +24,9 @@ GPT-Live 是 OpenAI 的全双工语音 API。它的模型（例如 `gpt-live-1`�
 
 | 模型 | 用途 | 代理上的路由 | 文档 |
 | --- | --- | --- | --- |
-| `gpt-live-1` | 全双工语音对话 | `WS /v1/live/sessions`，或 [WebRTC](#start-a-session-from-a-browser-over-webrtc) | [GPT-Live](/docs/live_sessions) |
+| `gpt-live-1` | 全双工语音对话 | `WS /v1/live/sessions`，或 [WebRTC](#认证与错误) | [GPT-Live](/docs/live_sessions) |
 | `gpt-realtime` 及其他 Realtime 模型 | 按回合进行、支持工具的语音或文本对话 | `WS /v1/realtime`，或 [WebRTC](/docs/proxy/realtime_webrtc) | [Realtime](/docs/realtime) |
-| `gpt-live-transcribe` | 实时语音转文本 | `WS /v1/realtime?intent=transcription` | [实时转写](/docs/realtime#live-transcription-with-gpt-live-transcribe) |
+| `gpt-live-transcribe` | 实时语音转文本 | `WS /v1/realtime?intent=transcription` | [实时转写](/docs/realtime#azure-ga-与-beta-实时协议对比) |
 | `gpt-realtime-translate` | 实时语音翻译 | `WS /v1/realtime/translations` | [实时翻译](/docs/realtime_translation) |
 
 `gpt-live-transcribe` 名字里带 "live"，但它不是 GPT-Live 模型，而是运行在 Realtime 路由上。
@@ -110,7 +110,7 @@ wss://litellm-domain/v1/live/sessions/{session.id}/attach
 
 连接时请使用创建该会话的 LiteLLM 密钥。用其他密钥连接，套接字会以代码 1008 与 `Unknown session` 关闭。
 
-LiteLLM 对 WebRTC 会话的计费方式与 WebSocket 相同。代理会用自己的连接加入每个会话，读取提供商上报的秒数；无法加入的会话返回 `503` 且不会启动。[WebRTC 指南](/docs/proxy/realtime_webrtc#billing-and-limits)介绍的速率限制、重连与 `meter_webrtc_calls` 设置在这里同样适用。
+LiteLLM 对 WebRTC 会话的计费方式与 WebSocket 相同。代理会用自己的连接加入每个会话，读取提供商上报的秒数；无法加入的会话返回 `503` 且不会启动。[WebRTC 指南](/docs/proxy/realtime_webrtc#计费与限制)介绍的速率限制、重连与 `meter_webrtc_calls` 设置在这里同样适用。
 
 ## 认证与错误
 
@@ -138,6 +138,6 @@ WebSocket 打开时 LiteLLM 会校验虚拟密钥。密钥依次从 `Authorizati
 
 ## 限制
 
-防护栏不在 Live 会话上运行。如果会话配置了 `pre_call`、`post_call` 或 `realtime_input_transcription` 防护栏，LiteLLM 会发送一个内容为 `Guardrails are not supported on OpenAI Live sessions` 的 `error` 事件，并以代码 1011 关闭会话。密钥上的防护栏与 `default_on: true` 的防护栏都适用，因此处于上述模式之一的 `default_on` 防护栏会关闭代理上的每个 Live 会话。不要指望密钥或团队的[选择退出](/docs/proxy/guardrails/realtime_guardrails#turn-off-global-guardrails-for-a-key-or-team)能让 Live 会话启动。目前在这条 WebSocket 路由上退出确实生效，但 WebRTC 上不生效——无论密钥或团队是否退出，会话都会被拒绝。其他模式（如 `during_call`）的防护栏与 `guardrails` 查询参数不会关闭会话，会话将在没有它们的情况下运行。
+防护栏不在 Live 会话上运行。如果会话配置了 `pre_call`、`post_call` 或 `realtime_input_transcription` 防护栏，LiteLLM 会发送一个内容为 `Guardrails are not supported on OpenAI Live sessions` 的 `error` 事件，并以代码 1011 关闭会话。密钥上的防护栏与 `default_on: true` 的防护栏都适用，因此处于上述模式之一的 `default_on` 防护栏会关闭代理上的每个 Live 会话。不要指望密钥或团队的[选择退出](/docs/proxy/guardrails/realtime_guardrails#为密钥或团队关闭全局防护栏)能让 Live 会话启动。目前在这条 WebSocket 路由上退出确实生效，但 WebRTC 上不生效——无论密钥或团队是否退出，会话都会被拒绝。其他模式（如 `during_call`）的防护栏与 `guardrails` 查询参数不会关闭会话，会话将在没有它们的情况下运行。
 
 LiteLLM 会在 WebSocket 路由以及通过 `POST /v1/live/sessions` 创建的 WebRTC 会话上检查并计费 Live 会话。`/v1/live/sessions/{session_id}/` 下的呼叫控制路由（如 `hangup` 与 `accept`）在代理上没有 Live 路由。`/openai/v1/live/sessions` 上的 [OpenAI 透传](/docs/pass_through/openai_passthrough)会把请求作为普通透传调用转发给 OpenAI，LiteLLM 不会把它们当作 Live 会话计费，因此这类使用永远不会计入密钥花费或预算。代理管理员可以把密钥的 `allowed_routes` 设为 `["/v1/live/sessions"]`，从而把密钥限制在 Live 路由上。

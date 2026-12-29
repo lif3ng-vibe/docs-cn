@@ -82,9 +82,9 @@ import TabItem from '@theme/TabItem';
 
 4. **故障排查**
 
-   - **`localhost:4000` 连接被拒绝：**本地网关没有在运行，或者你用的是公司网关但没有保存它的 URL。
-   - **响应的是错误的网关：**shell 里的 `LITELLM_PROXY_URL` 会覆盖已保存的 URL，请把它取消设置。
-   - **SSO 登录失败：**需要管理员开启 CLI 登录。参见[通过 CLI 认证](#通过-cli-认证)。
+   - **`localhost:4000` 连接被拒绝**：本地网关没有在运行，或者你用的是公司网关但没有保存它的 URL。
+   - **响应的是错误的网关**：shell 里的 `LITELLM_PROXY_URL` 会覆盖已保存的 URL，请把它取消设置。
+   - **SSO 登录失败**：需要管理员开启 CLI 登录。参见[通过 CLI 认证](#通过-cli-认证)。
 
 ## 通过 CLI 认证
 

@@ -25,7 +25,7 @@ import {ReportScreenshot as LensScreenshot} from '@site/src/components/LensRepor
 
 <span id="1-write-the-question" />
 
-**信号（signal）**是 Lens 在已记录的追踪记录上运行的一项检查。在 **Signals** 中选择 **Add signal > Custom signal**。将其命名为 **Email address in request**，**Evaluate with** 保持为 **Decision model**，并输入这个 **Yes/No** 问题。
+**信号**（signal）是 Lens 在已记录的追踪记录上运行的一项检查。在 **Signals** 中选择 **Add signal > Custom signal**。将其命名为 **Email address in request**，**Evaluate with** 保持为 **Decision model**，并输入这个 **Yes/No** 问题。
 
 > 员工的请求中是否包含电子邮件地址？
 

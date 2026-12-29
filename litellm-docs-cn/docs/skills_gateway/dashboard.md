@@ -18,7 +18,7 @@ description: 上传技能、审阅成员提交、发布新版本，并查看每�
 
 要[一次性导入一个 GitHub 技能](./github_import.md)或添加 skills.sh 链接，请选择 **Add from URL** 与 **Store a copy in LiteLLM**。旧版仪表板把这个入口叫作 **Import URL**。
 
-要上传你自己的文件，请先在 [`SKILL.md`](./api.md#upload-or-import) 顶部写好名称和描述，然后按以下步骤操作。
+要上传你自己的文件，请先在 [`SKILL.md`](./api.md#浏览与下载) 顶部写好名称和描述，然后按以下步骤操作。
 
 1. 把 `SKILL.md` 与技能所需的文件打成 ZIP。`SKILL.md` 要放在压缩包根目录或一个顶级文件夹内。ZIP 不要超过 10 MiB。
 2. 选择 **Register your skill**（早期版本叫 **Add Skill**），选择 **Upload ZIP**，然后选择你的文件。
@@ -34,7 +34,7 @@ description: 上传技能、审阅成员提交、发布新版本，并查看每�
 
 1. 以代理管理员身份打开 **Submissions**，在待审提交上选择 **Review**。
 2. 比较 **Currently published** 与 **Proposed**。选择 **Download submitted ZIP** 可以检查上传的压缩包。
-3. 如果管理员已[配置扫描器](./api.md#optional-security-scans)，请选择 **Scan for threats**。查看发现的问题、风险分数以及分析不完整的提示。
+3. 如果管理员已[配置扫描器](./api.md#下载计数与历史)，请选择 **Scan for threats**。查看发现的问题、风险分数以及分析不完整的提示。
 4. 选择 **Approve and publish**，或填写可选理由后选择 **Reject**。
 
 ![审阅对话框对比已发布技能与提案，并提供 Reject 与 Approve and publish 按钮。](../../img/skills_gateway/review-submission.png)
@@ -54,7 +54,7 @@ description: 上传技能、审阅成员提交、发布新版本，并查看每�
 
 在 **Version history** 中，选择较早版本旁的 **Download retained ZIP** 即可下载它。你需要当前拥有该技能的访问权限，并且存在保留的归档。来源引用（source-reference）条目只包含元数据，不含外部文件。
 
-新技能从 `1.0.0` 开始。没有历史记录的已有技能，发布一次更新即可开始记录版本。API 示例参见[版本与更新](./api.md#versions-and-updates)。
+新技能从 `1.0.0` 开始。没有历史记录的已有技能，发布一次更新即可开始记录版本。API 示例参见[版本与更新](./api.md#提交与审批)。
 
 ## 查看谁下载了技能
 
@@ -64,7 +64,7 @@ description: 上传技能、审阅成员提交、发布新版本，并查看每�
 
 *一个测试技能的下载历史示例。*
 
-总数包含通过网关的重复下载和匿名下载。匿名下载没有单独的历史记录。共享密钥会归属到其所有者名下，你无法区分使用同一把密钥的不同用户。下载记录不能证明安装或技能执行。管理员 API 参见[下载计数与历史](./api.md#download-counts-and-history)。
+总数包含通过网关的重复下载和匿名下载。匿名下载没有单独的历史记录。共享密钥会归属到其所有者名下，你无法区分使用同一把密钥的不同用户。下载记录不能证明安装或技能执行。管理员 API 参见[下载计数与历史](./api.md#后续步骤)。
 
 ## 下一步
 

@@ -108,6 +108,18 @@ general_settings:
 
 以下四项设置约束单次运行的工作量。每项设置都还有一个对应的环境变量，用于设定该项的默认值。两者不可互换：同时存在时，以 `general_settings` 中的键为准（逐项生效）。凡时长解析器无法识别的值、以及非正值，都会回退到默认值。
 
+#### `maximum_spend_logs_size`（可选）
+
+体积规则。取形如 `"180GB"`、`"512MB"` 或 `"1.5TB"` 的存储容量值，按 `pg_size_pretty` 的方式以 1024 为幂计算。当 `LiteLLM_SpendLogs` 加上 `LiteLLM_SpendLogToolIndex` 的存量数据超过该值时，最先删除的是最旧的花费日志，直到两张表降到 `maximum_spend_logs_cleanup_target_size` 以下。未设置表示不启用体积规则。它与 `maximum_spend_logs_retention_period` 相互独立：任一规则命中即删除该行。
+
+#### `maximum_spend_logs_cleanup_target_size`（可选）
+
+体积触发的运行要清理到的水位，例如 `"20GB"`。必须低于 `maximum_spend_logs_size`；目标不低于它时会记录 `ERROR` 日志，运行改为清理到 `maximum_spend_logs_size`。未设置时效果相同：表一回到限额以下，运行即停止。
+
+#### `maximum_spend_logs_size_check_interval`（可选）
+
+体积规则的检查频率。默认 `1d`。设置了 `maximum_spend_logs_cleanup_cron` 时忽略此项，届时由 cron 同时驱动按龄清理与按体积清理。
+
 #### `maximum_spend_logs_cleanup_batch_size`（可选）
 
 每条 `DELETE` 语句删除的行数。默认 `1000`。环境变量默认值：`SPEND_LOG_CLEANUP_BATCH_SIZE`。

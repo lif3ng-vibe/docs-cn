@@ -173,7 +173,7 @@ general_settings:
     primary_secret_name: "litellm_secrets" # Read multiple keys from one Vault secret
 ```
 
-`primary_secret_name` 让你从单个 KV v2 secret 中读取多个密钥，工作方式与 [AWS Secrets Manager](./aws_secret_manager.md#using-kv-pairs-in-1-aws-secret) 相同。例如，名为 “litellm_secrets” 的 secret 内容如下：
+`primary_secret_name` 让你从单个 KV v2 secret 中读取多个密钥，工作方式与 [AWS Secrets Manager](./aws_secret_manager.md#担任-iam-角色) 相同。例如，名为 “litellm_secrets” 的 secret 内容如下：
 
 ```json
 {

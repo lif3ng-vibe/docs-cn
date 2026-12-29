@@ -10,7 +10,7 @@ import DecisionBenchmark from '@site/src/components/DecisionBenchmark';
 
 这组基准测试让 LiteLLM 支持的每个[决策模型](../decisions.md)完成三份工作：作为防护栏、作为 Auto Router 分类器、以及作为 Lens Signals 的 LLM 评审。2026 年 10 月，每个模型都通过 LiteLLM 代理在 `/v1/decisions` 上收到相同的请求。自托管模型运行在没有 GPU 的 8 核 CPU 上，因此其延迟与托管模型不具可比性。
 
-表中每一行都是该提供商上的模型，对应[支持的提供商表格](../decisions.md#supported-providers)。GPT-6 Luna 的各行运行在 `openai/gpt-6-luna` 上。这些数字只对相应提供商成立。同一模型换一家托管方，得分可能不同；有些托管方根本不经 LiteLLM 提供 `/v1/decisions`，例如 AWS Bedrock 上的 GPT-6 Luna。
+表中每一行都是该提供商上的模型，对应[支持的提供商表格](../decisions.md#vertex-ai)。GPT-6 Luna 的各行运行在 `openai/gpt-6-luna` 上。这些数字只对相应提供商成立。同一模型换一家托管方，得分可能不同；有些托管方根本不经 LiteLLM 提供 `/v1/decisions`，例如 AWS Bedrock 上的 GPT-6 Luna。
 
 最好的模型取决于用途。GPT-6 Luna 作为防护栏和 Lens 评审都位居第一梯队，但在 Auto Router 测试里，它把 80 条提示词中的 15 条送到了更便宜的层级。Decision-1 在路由上并列第二，但对 Lens 告警只有 44% 选对了证据。
 

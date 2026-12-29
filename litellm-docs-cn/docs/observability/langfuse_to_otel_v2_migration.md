@@ -20,13 +20,13 @@ description: "从 langfuse SDK 回调迁移到基于 OpenTelemetry v2 的 langfu
 | **追踪量**：V2 默认发送整棵请求树 | 每个请求都会增加 HTTP、鉴权、Postgres、Redis、防护栏、MCP 与消费写入的 span，`/model/info` 这类管理调用也会各自成为一条追踪。相同请求速率下，Langfuse 的摄入量可能增长一个数量级甚至更多 | 为你自己的项目设置 `LITELLM_OTEL_LANGFUSE_SPAN_SCOPE=llm_only`，为密钥与团队项目设置 `LITELLM_OTEL_LANGFUSE_DESTINATION_SPAN_SCOPE=llm_only` <SinceVersion v="1.111.0" />。在更早的版本上，为每个密钥和团队回调设置 `langfuse_span_scope: llm_only` |
 | **提示词捕获**：V2 默认不捕获消息内容 | Langfuse 中输入与输出为空 | 设置 `OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT=span_only`。这对代理上所有 V2 OTel 回调生效。密钥或团队可用 `capture_message_content` <SinceVersion v="1.108.0" /> 单独覆盖 |
 | **默认主机**：不设 `LANGFUSE_HOST` 时，V2 发往美区云（`https://us.cloud.langfuse.com`），而 SDK 回调用的是欧区云（`https://cloud.langfuse.com`）；`LANGFUSE_BASE_URL` 不会被读取 | 导出发到错误区域，并以 401 失败 | 显式设置 `LANGFUSE_HOST` |
-| **已存储的密钥与团队回调**：保存下来的 `langfuse` 条目不会被自动转换 | 这些密钥和团队仍通过 SDK 回调记录；一旦加上 `langfuse_otel`，则会重复记录 | 把每一条重新注册为 `langfuse_otel`，并删除旧条目（[第 3 步](#3-move-key-and-team-callbacks)） |
+| **已存储的密钥与团队回调**：保存下来的 `langfuse` 条目不会被自动转换 | 这些密钥和团队仍通过 SDK 回调记录；一旦加上 `langfuse_otel`，则会重复记录 | 把每一条重新注册为 `langfuse_otel`，并删除旧条目（[第 3 步](#4-在预发环境验证)） |
 | **密钥字段名**：V2 只读 `langfuse_secret_key` | 用旧字段 `langfuse_secret` 保存的条目会把日志记到你的项目而不是该租户的项目，且不报错 | 重新注册时使用 `langfuse_secret_key` |
 | **自定义租户主机**：密钥或团队上的 `langfuse_host` 需要加入白名单 | 该租户的追踪不会发往其主机，代理会记录一条警告 | 把主机加入 `provider_url_destination_allowed_hosts` |
 | **其他 OTel 回调**：`LITELLM_OTEL_V2=true` 会把代理上所有 OTel 回调切到 V2，`logfire` 除外 | 你的 `otel`、Arize、Phoenix 等导出也会随之变化 | 设置该开关前，先对照[通用 V2 迁移指南](./opentelemetry_v2_migration)逐一检查 |
 | **自托管服务器**：V2 导出到 `/api/public/otel/v1/traces` | Langfuse v2 服务器返回 HTTP 404 | 先升级服务器。SDK 回调自 v1.104.0 起就用同一端点，因此你的现有配置在那次发布及之后能正常工作的服务器没有问题 |
 
-元数据字段的结构也会变化。在你依赖仪表板、过滤条件或脱敏逻辑之前，先阅读[字段变化](#field-changes)。
+元数据字段的结构也会变化。在你依赖仪表板、过滤条件或脱敏逻辑之前，先阅读[字段变化](#改用完整追踪)。
 
 ## 迁移
 
@@ -101,7 +101,7 @@ litellm_settings:
 
 ### 5. 灰度上线
 
-分阶段上线。在代理日志中留意 exporter 报错——404 表示服务器没有 OTLP 端点，401 表示密钥对或区域不对——同时关注 Langfuse 摄入量。参照[字段变化](#field-changes)更新仪表板与已保存的过滤条件。
+分阶段上线。在代理日志中留意 exporter 报错——404 表示服务器没有 OTLP 端点，401 表示密钥对或区域不对——同时关注 Langfuse 摄入量。参照[字段变化](#改用完整追踪)更新仪表板与已保存的过滤条件。
 
 ## 回滚
 
@@ -117,7 +117,7 @@ litellm_settings:
 | `session_id`、`langfuse_session_id` 请求头 | 不变 |
 | `tags` | 不变。密钥标签、团队标签以及 `x-litellm-tags` 请求头都会包含 |
 | `trace_release`、`trace_version`、`LANGFUSE_TRACING_ENVIRONMENT` | 会被映射 <SinceVersion v="1.111.0" />。`LANGFUSE_RELEASE` 不会被读取 |
-| `trace_id`、`langfuse_trace_id` 请求头 | 发送相同值的调用会共享同一条追踪 <SinceVersion v="1.113.0" />（见 [`langfuse_otel` 的 trace ID](./langfuse_integration#trace-id-with-langfuse_otel)）。两者同时存在时，W3C `traceparent` 请求头优先。`x-litellm-trace-id` 请求头不会用来命名追踪。 |
+| `trace_id`、`langfuse_trace_id` 请求头 | 发送相同值的调用会共享同一条追踪 <SinceVersion v="1.113.0" />（见 [`langfuse_otel` 的 trace ID](./langfuse_integration#trace-与-generation-参数)）。两者同时存在时，W3C `traceparent` 请求头优先。`x-litellm-trace-id` 请求头不会用来命名追踪。 |
 | `existing_trace_id`、`update_trace_keys` | 被忽略。V2 无法向已有追踪追加调用，也不能以任何方式修改它；对 `existing_trace_id` 只会记录一次警告 |
 | `generation_id`、`parent_observation_id` | 被忽略。观察 ID 就是 LiteLLM 调用 ID，调用方可以通过 `x-litellm-call-id` 请求头设置 |
 | `trace_metadata`、自定义 generation 元数据 | 不再透传。用 `LITELLM_OTEL_BAGGAGE_METADATA_KEYS` 把需要的键加入白名单，见[每个 span 上的请求身份](./opentelemetry_v2#request-identity-on-every-span) |

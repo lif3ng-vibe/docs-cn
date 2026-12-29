@@ -157,7 +157,7 @@ model_list:
 
 LiteLLM 把 OpenAI 的 `reasoning_effort` 转换为 Gemini 的 `thinking` 参数。[代码](https://github.com/BerriAI/litellm/blob/620664921902d7a9bfb29897a7b27c1a7ef4ddfb/litellm/llms/vertex_ai/gemini/vertex_and_google_ai_studio_gemini.py#L362)
 
-**成本优化：**使用 `reasoning_effort="none"`（OpenAI 标准）可大幅节省成本，最多便宜 96%。[Google 文档](https://ai.google.dev/gemini-api/docs/openai)
+**成本优化**：使用 `reasoning_effort="none"`（OpenAI 标准）可大幅节省成本，最多便宜 96%。[Google 文档](https://ai.google.dev/gemini-api/docs/openai)
 
 :::info
 注意：Gemini 2.5 Pro 模型无法关闭推理。
@@ -2128,9 +2128,9 @@ response = completion(
 </Tabs>
 
 :::info
-**Gemini 3+ 按部分分辨率：**每张图像或每段视频都可以有自己的 `detail` 设置，因此可以在一个请求中混用不同分辨率（例如高清图表搭配低清图标）。`image_url` 与 `file` 两种内容类型都支持。
+**Gemini 3+ 按部分分辨率**：每张图像或每段视频都可以有自己的 `detail` 设置，因此可以在一个请求中混用不同分辨率（例如高清图表搭配低清图标）。`image_url` 与 `file` 两种内容类型都支持。
 
-**Gemini 2.x 全局分辨率：**多张图像的 `detail` 不同时，LiteLLM 取其中最高的分辨率，并通过 `generationConfig` 的 `mediaResolution` 全局应用（例如一张图像为 `"low"`、另一张为 `"high"`，则所有图像都按 `"high"` 处理）。
+**Gemini 2.x 全局分辨率**：多张图像的 `detail` 不同时，LiteLLM 取其中最高的分辨率，并通过 `generationConfig` 的 `mediaResolution` 全局应用（例如一张图像为 `"low"`、另一张为 `"high"`，则所有图像都按 `"high"` 处理）。
 :::
 
 ## 视频元数据控制
@@ -2146,7 +2146,7 @@ LiteLLM 通过 `video_metadata` 字段为所有 Gemini 模型（2.x 与 3+）提
 | `end_offset` | 字符串 | 视频片段处理的结束时间 | `"60s"` |
 
 :::note
-**字段名转换：**LiteLLM 会自动为 Gemini API 把 snake_case 字段名转换为 camelCase：
+**字段名转换**：LiteLLM 会自动为 Gemini API 把 snake_case 字段名转换为 camelCase：
 - `start_offset` → `startOffset`
 - `end_offset` → `endOffset`
 - `fps` 保持不变
@@ -2154,7 +2154,7 @@ LiteLLM 通过 `video_metadata` 字段为所有 Gemini 模型（2.x 与 3+）提
 
 :::warning
 - **建议用于视频文件：**`video_metadata` 为视频文件设计，其他媒体类型的错误处理交由 Vertex AI API 负责
-- **支持的文件格式：**支持 `gs://`、`https://` 与 base64 编码的视频文件
+- **支持的文件格式**：支持 `gs://`、`https://` 与 base64 编码的视频文件
 :::
 
 **用法示例：**
@@ -2387,7 +2387,7 @@ LiteLLM 遵循 OpenAI 格式，接受以 base64 编码字符串发送内联数�
 data:<mime_type>;base64,<encoded_data>
 ```
 
-** LITELLM 调用 **
+**LITELLM 调用**
 
 ```python
 import litellm
@@ -2422,7 +2422,7 @@ response = litellm.completion(
 )
 ```
 
-** 等价的 GOOGLE API 调用 **
+**等价的 GOOGLE API 调用**
 
 ```python
 # Initialize a Gemini model appropriate for your use case.

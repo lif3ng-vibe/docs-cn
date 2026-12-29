@@ -36,9 +36,9 @@ import TabItem from '@theme/TabItem';
 
 ## LiteLLM 如何映射该错误
 
-LiteLLM 把 OpenAI 的 `500` 错误映射为 `litellm.InternalServerError`（继承自 `openai.InternalServerError`），把 `503` 错误映射为 `litellm.ServiceUnavailableError`。注意：尚未到达 OpenAI 就发生的网络或 DNS 故障同样会以 HTTP `500` 呈现，`error.message` 里是 `Connection error.`；参见[错误参考：HTTP 状态码](/docs/proxy/error_reference#http-status-codes)。
+LiteLLM 把 OpenAI 的 `500` 错误映射为 `litellm.InternalServerError`（继承自 `openai.InternalServerError`），把 `503` 错误映射为 `litellm.ServiceUnavailableError`。注意：尚未到达 OpenAI 就发生的网络或 DNS 故障同样会以 HTTP `500` 呈现，`error.message` 里是 `Connection error.`；参见[错误参考：HTTP 状态码](/docs/proxy/error_reference#网关错误类型)。
 
-当流式请求在 HTTP `200` 已发出之后于流中途失败时，LiteLLM 会发出一帧 SSE `data: {"error": ...}`，而不是改变 HTTP 状态码。参见[流式错误](/docs/proxy/error_reference#streaming-errors)。
+当流式请求在 HTTP `200` 已发出之后于流中途失败时，LiteLLM 会发出一帧 SSE `data: {"error": ...}`，而不是改变 HTTP 状态码。参见[流式错误](/docs/proxy/error_reference#异常参考)。
 
 ## 修复：配置重试、冷却与提供商故障转移
 
@@ -112,6 +112,6 @@ except (litellm.InternalServerError, litellm.ServiceUnavailableError) as e:
 
 ## 相关指南
 
-- [错误参考：重试与回退](/docs/proxy/error_reference#retries-and-fallbacks)
-- [错误参考：流式错误](/docs/proxy/error_reference#streaming-errors)
+- [错误参考：重试与回退](/docs/proxy/error_reference#可能已存在的创建请求)
+- [错误参考：流式错误](/docs/proxy/error_reference#异常参考)
 - [回退（提供商故障转移）](/docs/proxy/reliability)

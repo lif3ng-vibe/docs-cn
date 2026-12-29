@@ -126,4 +126,4 @@ except litellm.RateLimitError as e:
 
 - [Vertex AI 提供商文档](/docs/providers/vertex)
 - [回退机制（提供商故障转移）](/docs/proxy/reliability)
-- [错误参考：这是哪种 429？](/docs/proxy/error_reference#which-429-is-this)
+- [错误参考：这是哪种 429？](/docs/proxy/error_reference#重试与回退)

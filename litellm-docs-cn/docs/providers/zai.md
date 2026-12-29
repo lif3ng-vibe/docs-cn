@@ -60,7 +60,7 @@ for chunk in response:
 
 | 模型名称 | 调用方式 | 说明 |
 |------------|---------------|-------|
-| glm-4.7 | `completion(model="zai/glm-4.7", messages)` | **最新旗舰模型**，200K 上下文，**支持推理** |
+| glm-4.7 | `completion(model="zai/glm-4.7", messages)` | **最新旗舰模型**，200K 上下文，支持推理 |
 | glm-4.6 | `completion(model="zai/glm-4.6", messages)` | 200K 上下文 |
 | glm-4.5 | `completion(model="zai/glm-4.5", messages)` | 128K 上下文 |
 | glm-4.5v | `completion(model="zai/glm-4.5v", messages)` | 视觉模型 |

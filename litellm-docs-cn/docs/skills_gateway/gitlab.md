@@ -12,7 +12,7 @@ import SyncScript from './_sync_script.mdx';
 
 使用 GitLab CI/CD，在每次合并到 `main` 之后自动把技能同步到 [LiteLLM Skills Hub](../skills_gateway.md)。该工作流会检查每个合并请求；合并完成后，它会重复这些检查，并为每个新增或变更的技能上传一个 ZIP 包。
 
-你的仓库可以保持私有。runner 通过 HTTPS 把文件发送给 LiteLLM，LiteLLM 既不轮询你的仓库，也不需要 Git 凭据。如果只需从公开的 GitHub 仓库做一次性导入，请使用[导入 URL](./dashboard.md#upload-a-skill)。
+你的仓库可以保持私有。runner 通过 HTTPS 把文件发送给 LiteLLM，LiteLLM 既不轮询你的仓库，也不需要 Git 凭据。如果只需从公开的 GitHub 仓库做一次性导入，请使用[导入 URL](./dashboard.md#审阅提交)。
 
 :::warning 技能可见性
 
@@ -24,7 +24,7 @@ import SyncScript from './_sync_script.mdx';
 
 使用一个带 `main` 分支的项目。你需要有保护分支、配置合并检查与管理 CI/CD 变量的权限。请使用支持容器镜像的 GitLab runner。Python 镜像自带 Git 以及 Python {{python_min_version}} 或更高版本。上传任务的 runner 必须能通过 HTTPS 访问你的网关。
 
-请让 LiteLLM 管理员确认 Skills Hub 的数据库迁移已完成。获取一个专用的成员密钥，并让它对你想更新的技能有写权限。成员密钥提交的变更需要[管理员审批](./dashboard.md#review-a-submission)。
+请让 LiteLLM 管理员确认 Skills Hub 的数据库迁移已完成。获取一个专用的成员密钥，并让它对你想更新的技能有写权限。成员密钥提交的变更需要[管理员审批](./dashboard.md#发布新版本)。
 
 ## 准备仓库
 
@@ -124,7 +124,7 @@ skills-sync:
 
 打开 **Build > Pipelines**，选中 `main` 最新提交对应的流水线，并打开 `skills-sync`。如果找不到该任务，请检查 `main` 是否已受保护。第一次用成员密钥上传时，留意 `SUBMITTED pdf-summarizer for LiteLLM approval` 及其后的提交 ID。
 
-请一位代理管理员[批准该提交](./dashboard.md#review-a-submission)。在 **Skills Hub** 中打开 `pdf-summarizer`，确认 **Version** 显示 `1.0.0`。在同一个提交上再运行一次该任务，应看到 `UNCHANGED pdf-summarizer`。
+请一位代理管理员[批准该提交](./dashboard.md#发布新版本)。在 **Skills Hub** 中打开 `pdf-summarizer`，确认 **Version** 显示 `1.0.0`。在同一个提交上再运行一次该任务，应看到 `UNCHANGED pdf-summarizer`。
 
 后续运行可借助任务日志排查。
 
@@ -136,7 +136,7 @@ skills-sync:
 | `CHECKED 0 skill(s)` | 该提交不包含任何技能。脚本会直接退出，不联系 LiteLLM。 |
 | `HTTP 409` | 重试前，先比较 Skills Hub 中的当前版本与 Git 变更。 |
 
-脚本会把已提交的文件与[已发布的 ZIP 包](./api.md#browse-and-download)进行比较，每次比较都会计为一次下载。删除文件夹不会影响已发布的技能；重命名文件夹及其技能则会创建一个独立条目。若要把原技能从公开发现中移除，请[取消发布它](./access.md#make-a-skill-private)。
+脚本会把已提交的文件与[已发布的 ZIP 包](./api.md#版本与更新)进行比较，每次比较都会计为一次下载。删除文件夹不会影响已发布的技能；重命名文件夹及其技能则会创建一个独立条目。若要把原技能从公开发现中移除，请[取消发布它](./access.md#向密钥或团队授权)。
 
 ## 预览变更或按计划重试
 
@@ -146,5 +146,5 @@ skills-sync:
 
 ## 后续步骤
 
-- [在 Skills Hub 中审查一次提交](./dashboard.md#review-a-submission)。
-- [查看版本历史与下载情况](./dashboard.md#publish-a-new-version)。
+- [在 Skills Hub 中审查一次提交](./dashboard.md#发布新版本)。
+- [查看版本历史与下载情况](./dashboard.md#查看谁下载了技能)。

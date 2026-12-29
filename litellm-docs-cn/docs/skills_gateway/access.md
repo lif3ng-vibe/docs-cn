@@ -52,5 +52,5 @@ curl --fail-with-body https://your-proxy/skill-hub/skills/internal-runbook   -H 
 
 ## 后续步骤
 
-- [用 LiteLLM 密钥下载私有技能](./api.md#browse-and-download)。
-- [在 Claude Code 中使用私有技能](./claude_code.md#use-private-skills)。
+- [用 LiteLLM 密钥下载私有技能](./api.md#版本与更新)。
+- [在 Claude Code 中使用私有技能](./claude_code.md#在-settings-中配置-marketplace)。

@@ -41,7 +41,7 @@ import TabItem from '@theme/TabItem';
 
 LiteLLM 会匹配 Bedrock 返回的 `ThrottlingException` 和 `throttlingException`，并抛出 `litellm.RateLimitError`（继承自 `openai.RateLimitError`），带上 `llm_provider="bedrock"` 和 `status_code=429`。
 
-在一个模型组包含多份部署时，LiteLLM 路由器（Router）收到 `429` 后会自动把该部署置入冷却，并把后续请求路由到其余健康的部署。在 OpenAI 形态的代理路由上，Bedrock 的 `429` 会在 `error.message` 中点名 `BedrockException`，且不带网关的 `rate_limited_by` 响应头；带 `retry-after` 和 `rate_limited_by` 响应头的 `429` 则来自 LiteLLM 的虚拟密钥（virtual key）或团队限流。参见[这是哪种 429？](/docs/proxy/error_reference#which-429-is-this)。
+在一个模型组包含多份部署时，LiteLLM 路由器（Router）收到 `429` 后会自动把该部署置入冷却，并把后续请求路由到其余健康的部署。在 OpenAI 形态的代理路由上，Bedrock 的 `429` 会在 `error.message` 中点名 `BedrockException`，且不带网关的 `rate_limited_by` 响应头；带 `retry-after` 和 `rate_limited_by` 响应头的 `429` 则来自 LiteLLM 的虚拟密钥（virtual key）或团队限流。参见[这是哪种 429？](/docs/proxy/error_reference#重试与回退)。
 
 ## 修复：跨区域负载均衡与自动回退
 
@@ -139,4 +139,4 @@ except litellm.RateLimitError as e:
 
 - [AWS Bedrock 提供商文档](/docs/providers/bedrock)
 - [回退机制（提供商故障转移）](/docs/proxy/reliability)
-- [错误参考：这是哪种 429？](/docs/proxy/error_reference#which-429-is-this)
+- [错误参考：这是哪种 429？](/docs/proxy/error_reference#重试与回退)

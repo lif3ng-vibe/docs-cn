@@ -11,7 +11,7 @@ LiteLLM 通过调用各提供商（provider）专属的 token 计数 API 来提�
 |---------|---------|
 | SDK 方法 | `litellm.acount_tokens()` |
 | 代理端点 | `/v1/messages/count_tokens`（Anthropic 格式）、`/v1/responses/input_tokens`（OpenAI 格式） |
-| 本地计数 | SDK 与没有计数 API 的提供商使用本地计数。代理上，提供商计数失败会直接返回错误。参见[代理错误](#proxy-errors-instead-of-local-estimates) |
+| 本地计数 | SDK 与没有计数 API 的提供商使用本地计数。代理上，提供商计数失败会直接返回错误。参见[代理错误](#无计数-api-模型的本地估算) |
 
 ## 支持的提供商
 
@@ -27,7 +27,7 @@ LiteLLM 通过调用各提供商（provider）专属的 token 计数 API 来提�
 | Azure AI (Claude) | Azure AI Anthropic Messages `/count_tokens` | Anthropic Messages |
 | Claude on Google Cloud | Claude on Google Cloud 针对该部署所在工作区的 `count_tokens` | Anthropic Messages |
 | DeepSeek | DeepSeek Anthropic API `count_tokens` | Anthropic Messages |
-| xAI (grok)，以及选择加入的 Azure AI grok | xAI `/v1/tokenize-text`，外加成本映射表的 framing（参见 [xAI grok 模型](#xai-grok-models)） | grok 聊天模板中的文本 |
+| xAI (grok)，以及选择加入的 Azure AI grok | xAI `/v1/tokenize-text`，外加成本映射表的 framing（参见 [xAI grok 模型](#azure-ai-grok)） | grok 聊天模板中的文本 |
 | 没有计数 API 的提供商（Groq、Together AI、Fireworks AI、OpenRouter、自托管 vLLM 等） | 本地 tiktoken 计数；若为模型设置了分词器，则用其 Hugging Face 分词器 | N/A |
 
 ## SDK 用法
@@ -112,7 +112,7 @@ TokenCountResponse(
 
 ### SDK 回退行为
 
-在 SDK 中，如果提供商没有计数 API 或缺少 API 密钥，`acount_tokens()` 会改用本地 tiktoken 计数。代理计数路由不会这样做，而是直接返回错误。参见[代理错误：不再返回本地估算](#proxy-errors-instead-of-local-estimates)。
+在 SDK 中，如果提供商没有计数 API 或缺少 API 密钥，`acount_tokens()` 会改用本地 tiktoken 计数。代理计数路由不会这样做，而是直接返回错误。参见[代理错误：不再返回本地估算](#无计数-api-模型的本地估算)。
 
 ```python
 # Unsupported provider → automatic fallback
@@ -131,7 +131,7 @@ bedrock-runtime 的 CountTokens API 会以 400 拒绝部分 Claude 模型（撰�
 
 凭证除了 `bedrock:CountTokens`，还需要 IAM 操作 `bedrock-mantle:CountTokens`。缺少该权限时 Mantle 会返回 403；SDK 此时会改用本地分词器，代理计数路由则直接返回该 403。Bedrock API 密钥（`AWS_BEARER_TOKEN_BEDROCK`）会作为 bearer token 发送给 Mantle，因此同样受这条策略约束。
 
-设置 `BEDROCK_MANTLE_API_BASE` 可以把 Mantle 调用指向另一台主机（例如 VPC 端点）。`api_base` 和 `aws_bedrock_runtime_endpoint` 只对 bedrock-runtime 生效。对于非 Claude 模型（例如 Amazon Nova），或该区域内 Mantle 不提供服务的 Claude 模型，SDK 会使用本地计数，代理则返回 AWS 的 400 或 404。如果部署设置了 [`token_count_framing` 或其他 framing 键](#local-estimates-for-models-without-a-count-api)，代理会改为返回本地估算值。若该区域没有 Mantle 主机，代理会返回 500。
+设置 `BEDROCK_MANTLE_API_BASE` 可以把 Mantle 调用指向另一台主机（例如 VPC 端点）。`api_base` 和 `aws_bedrock_runtime_endpoint` 只对 bedrock-runtime 生效。对于非 Claude 模型（例如 Amazon Nova），或该区域内 Mantle 不提供服务的 Claude 模型，SDK 会使用本地计数，代理则返回 AWS 的 400 或 404。如果部署设置了 [`token_count_framing` 或其他 framing 键](#工具请求与-responses-api-的-framing)，代理会改为返回本地估算值。若该区域没有 Mantle 主机，代理会返回 500。
 
 ## 代理用法
 
@@ -218,7 +218,7 @@ curl -X POST "http://localhost:4000/v1/messages/count_tokens" \
 | 设置了 `litellm.disable_token_counter`，且提供商没有计数 API | 返回 503 |
 | Anthropic、OpenAI、Azure AI Claude、Mistral 或 Claude on Google Cloud 部署的计数 API 在超时前没有返回。 | 返回 408 <SinceVersion v="1.111.0" /> |
 
-如果部署设置了 `token_count_framing` 或其他 framing 键，代理会用本地估算值替代提供商的 400 或 404。参见[无计数 API 模型的本地估算](#local-estimates-for-models-without-a-count-api)。`model_info` 里带 `custom_tokenizer` 的 Vertex AI partner model 仍会使用本地计数，不会返回那个 400。`xai/` 部署会用本地估算值替代 xAI 返回的任何错误，除非设置了 `litellm.disable_token_counter`。参见[xAI grok 模型](#xai-grok-models)。`deepseek/` 部署会用本地估算值替代 DeepSeek 返回的 400、404、405、408、422、429 或 5xx；设置了 `litellm.disable_token_counter` 时则返回 503。`bedrock_mantle/` 部署会用本地估算值替代 Mantle 返回的任何错误；设置了 `litellm.disable_token_counter` 时则返回错误本身。<SinceVersion v="1.117.0" />
+如果部署设置了 `token_count_framing` 或其他 framing 键，代理会用本地估算值替代提供商的 400 或 404。参见[无计数 API 模型的本地估算](#工具请求与-responses-api-的-framing)。`model_info` 里带 `custom_tokenizer` 的 Vertex AI partner model 仍会使用本地计数，不会返回那个 400。`xai/` 部署会用本地估算值替代 xAI 返回的任何错误，除非设置了 `litellm.disable_token_counter`。参见[xAI grok 模型](#azure-ai-grok)。`deepseek/` 部署会用本地估算值替代 DeepSeek 返回的 400、404、405、408、422、429 或 5xx；设置了 `litellm.disable_token_counter` 时则返回 503。`bedrock_mantle/` 部署会用本地估算值替代 Mantle 返回的任何错误；设置了 `litellm.disable_token_counter` 时则返回错误本身。<SinceVersion v="1.117.0" />
 
 这项变更不适用于没有计数 API 的提供商（例如 Groq），它们会继续使用本地计数。SDK 函数 `litellm.acount_tokens()` 也会继续使用本地计数。
 
@@ -246,7 +246,7 @@ router_settings:
 
 要让提供商无法计数的模型得到本地估算值，在该部署的 `model_info` 里设置 `token_count_framing`。它是一个 token 数。代理会把这个数加到本地估算值上，用于覆盖本地分词器看不到的聊天模板 token；对没有计数 API 的提供商，也会把它加到每个本地估算值上。如果请求恰好属于某个更细分 framing 键的适用范围，代理会改用那个键的值。
 
-framing 键只会把提供商的 400 或 404 变成本地估算值。framing 键包括 `token_count_framing` 以及[工具请求与 Responses API 的 framing](#framing-for-tool-requests-and-the-responses-api)中的三个键。其中任何一个都会为发往该部署的每个请求打开本地估算（包括该键并不适用的请求）。在 v1.107.0 到 v1.109.x 上，只有 `token_count_framing` 会这样做。从 v1.110.0 起，如果只设置了 `token_count_tool_framing`，不带函数工具的对话请求会按成本映射表条目的 `token_count_framing` 值得到本地估算（条目没有该值则不加 framing）。所以请把 `token_count_framing` 也一并设置。对 401、403、429 或 5xx 错误，代理只返回错误本身。你需要为模型组的每个部署都设置 framing 键；未设置的部署会继续返回 400。
+framing 键只会把提供商的 400 或 404 变成本地估算值。framing 键包括 `token_count_framing` 以及[工具请求与 Responses API 的 framing](#自定义命名部署的分词器)中的三个键。其中任何一个都会为发往该部署的每个请求打开本地估算（包括该键并不适用的请求）。在 v1.107.0 到 v1.109.x 上，只有 `token_count_framing` 会这样做。从 v1.110.0 起，如果只设置了 `token_count_tool_framing`，不带函数工具的对话请求会按成本映射表条目的 `token_count_framing` 值得到本地估算（条目没有该值则不加 framing）。所以请把 `token_count_framing` 也一并设置。对 401、403、429 或 5xx 错误，代理只返回错误本身。你需要为模型组的每个部署都设置 framing 键；未设置的部署会继续返回 400。
 
 另一种做法：设置 `token_count_model`，改用提供商能够计数的另一个模型来计数。使用 `model`、`region` 和 `litellm_provider` 三个键，其中 `region` 和 `litellm_provider` 可选。`litellm_provider` 指明对 `model` 计数的提供商（例如 `xai`）。以 `xai/` 开头的 `model` 隐含 `litellm_provider: xai`。xAI 相关内容参见 [Azure AI grok](#azure-ai-grok)。设置了 `token_count_model` 后，提供商返回的 400 或 404 会改用该模型计数，而不是本地估算。如果用 `token_count_model` 计数也失败，代理会返回错误。每个本地估算值仍会应用 framing 键（例如对没有计数 API 的提供商，或不带 `call_endpoint=true` 的 `/utils/token_counter` 请求）。
 
@@ -286,7 +286,7 @@ model_list:
 | `token_count_responses_framing` | 原生 Responses 请求 |
 | `token_count_responses_tool_framing` | 带函数工具的原生 Responses 请求 |
 
-代理会为每个本地估算值加一层 framing。来自提供商计数 API 的计数则完全不加 framing。唯一的例外是来自 xAI 的计数：xAI 只统计文本、不统计隐藏提示词，因此会加上 framing。参见[xAI grok 模型](#xai-grok-models)。只带 `prompt` 的 `/utils/token_counter` 请求完全不加 framing，除非它为提供商有计数 API 的 chat 部署设置了 `call_endpoint=true`；此时 prompt 按一条用户消息计数，并按与 `messages` 相同的方式加 framing。更细分的键会取代 `token_count_framing`，而不是叠加。例如在 `token_count_framing: 149` 与 `token_count_tool_framing: 302` 下，只带一个函数工具的请求会加 302 个 token，而不是 451。
+代理会为每个本地估算值加一层 framing。来自提供商计数 API 的计数则完全不加 framing。唯一的例外是来自 xAI 的计数：xAI 只统计文本、不统计隐藏提示词，因此会加上 framing。参见[xAI grok 模型](#azure-ai-grok)。只带 `prompt` 的 `/utils/token_counter` 请求完全不加 framing，除非它为提供商有计数 API 的 chat 部署设置了 `call_endpoint=true`；此时 prompt 按一条用户消息计数，并按与 `messages` 相同的方式加 framing。更细分的键会取代 `token_count_framing`，而不是叠加。例如在 `token_count_framing: 149` 与 `token_count_tool_framing: 302` 下，只带一个函数工具的请求会加 302 个 token，而不是 451。
 
 函数工具指有名字的工具（Anthropic 的 `web_search` 工具除外）。这包括 OpenAI 函数工具、Anthropic 自定义工具，以及 `web_fetch`、`code_execution` 等 Anthropic 内置工具。只带 Anthropic `web_search` 工具、或只带完全无名字工具（例如 Responses 的 `web_search` 和 `file_search` 工具）的请求，按无函数工具请求的键处理。
 
@@ -420,7 +420,7 @@ curl -X POST "http://localhost:4000/v1/messages/count_tokens" \
 
 同样的请求发到 `/v1/messages`，xAI 会按 1222 个输入 token 计费（含缓存 token）。`/v1/responses/input_tokens` 与 `/utils/token_counter?call_endpoint=true` 的计数方式相同。在 SDK 中，`litellm.acount_tokens(model="xai/grok-4.7", ...)` 同样用 `tokenize-text` 计数，加上成本映射表的 framing，并返回 `tokenizer_type: "xai_api"`。
 
-framing 来自成本映射表条目的 [`token_count_framing`](https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json) 与 `token_count_tool_framing` 字段。`model_info` 的值优先于这些值，规则与[工具请求与 Responses API 的 framing](#framing-for-tool-requests-and-the-responses-api)一致。xAI 可能改动其隐藏提示词，因此内置值可能过时。如果成本映射表和 `model_info` 都没有为该模型设置 `token_count_framing`，代理就不会调用 xAI，而是返回本地估算值（`xai/grok-4.20-multi-agent` 就是一例）。要让 xAI 为该模型计数，需在 `model_info` 里设置 `token_count_framing`。
+framing 来自成本映射表条目的 [`token_count_framing`](https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json) 与 `token_count_tool_framing` 字段。`model_info` 的值优先于这些值，规则与[工具请求与 Responses API 的 framing](#自定义命名部署的分词器)一致。xAI 可能改动其隐藏提示词，因此内置值可能过时。如果成本映射表和 `model_info` 都没有为该模型设置 `token_count_framing`，代理就不会调用 xAI，而是返回本地估算值（`xai/grok-4.20-multi-agent` 就是一例）。要让 xAI 为该模型计数，需在 `model_info` 里设置 `token_count_framing`。
 
 代理使用部署的 `api_key` 与 `api_base` 调用 xAI；部署未设置时使用 `XAI_API_KEY` 与 `XAI_API_BASE`。既没有密钥也没有 `XAI_API_KEY` 的部署最终会得到本地估算值。
 
@@ -463,7 +463,7 @@ curl -X POST "http://localhost:4000/v1/messages/count_tokens" \
 
 代理绝不会把 Azure 部署的 `api_key` 或 `api_base` 发给 xai，而是使用 `XAI_API_KEY` 与 `XAI_API_BASE`。未设置 `XAI_API_KEY` 时返回 401，并在错误中指明 `XAI_API_KEY`。调用 xAI 失败时代理只返回错误（不给估算值），因为你明确要求了 xAI 计数。错误会带有 xAI 的状态码与消息；xAI 超时、无法连接或响应中没有 token id 时则为 502。
 
-计数包含 Azure 部署的 framing，因为 Azure 有自己的隐藏提示词。代理按[工具请求与 Responses API 的 framing](#framing-for-tool-requests-and-the-responses-api)所述，从 `base_model` 拉取成本映射表条目。撰写本文时，只有 `azure_ai/grok-4-1-fast-reasoning` 与 `azure_ai/grok-4-1-fast-non-reasoning` 条目（及其 `eu/`、`us/` 副本）有实测的 `token_count_framing`。其他 Azure AI Grok 模型请在 `model_info` 里设置 `token_count_framing` 以及工具请求用的 `token_count_tool_framing`。`token_count_framing` 未知时，代理会记录一条警告，并表现得像没有设置 `token_count_model` 一样。
+计数包含 Azure 部署的 framing，因为 Azure 有自己的隐藏提示词。代理按[工具请求与 Responses API 的 framing](#自定义命名部署的分词器)所述，从 `base_model` 拉取成本映射表条目。撰写本文时，只有 `azure_ai/grok-4-1-fast-reasoning` 与 `azure_ai/grok-4-1-fast-non-reasoning` 条目（及其 `eu/`、`us/` 副本）有实测的 `token_count_framing`。其他 Azure AI Grok 模型请在 `model_info` 里设置 `token_count_framing` 以及工具请求用的 `token_count_tool_framing`。`token_count_framing` 未知时，代理会记录一条警告，并表现得像没有设置 `token_count_model` 一样。
 
 ## 代理配置
 

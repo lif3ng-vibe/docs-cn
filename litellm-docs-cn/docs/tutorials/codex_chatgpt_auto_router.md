@@ -147,7 +147,7 @@ export LITELLM_API_KEY="$(lite auth print-token)" && [ -n "$LITELLM_API_KEY" ] &
 
 | 问题 | 解决办法 |
 |---|---|
-| `LiteLLM Virtual Key expected ... This key has the structure of a JWT` | Codex 没有发送网关密钥，代理便把 `Authorization` 里的 ChatGPT 登录当作密钥读取。确认发送请求的进程里设置了 `LITELLM_API_KEY`，并参见[Codex 的后台服务器](#codexs-background-server)。 |
+| `LiteLLM Virtual Key expected ... This key has the structure of a JWT` | Codex 没有发送网关密钥，代理便把 `Authorization` 里的 ChatGPT 登录当作密钥读取。确认发送请求的进程里设置了 `LITELLM_API_KEY`，并参见[Codex 的后台服务器](#限制)。 |
 | 被路由的请求报 `ChatGPT device-code login needs a human` | 在路由器上设置 `context_compaction: false` 并重启代理。 |
 | 提示词超过 100k Token | Codex 不认识该模型名。检查目录条目与 `model_catalog_json`，然后重启后台服务器或改用 `--no-daemon`。 |
 | `lite auth print-token` 提示 `Not authenticated for this server` | 你的登录对应的是另一个代理，不是 `lite` 的默认值。传入 `--base-url`，或执行 `lite config set base_url <proxy-url>`。 |

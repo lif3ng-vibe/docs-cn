@@ -69,7 +69,7 @@ lite auth print-token
 
 `lite login --pkce` 会先打开你的身份提供商的登录页，再打开一个 LiteLLM 授权页面，你在那里选择用于归集请求的团队并点击 Approve。`lite auth print-token` 会打印得到的密钥，它以 `litellm_login_` 开头；把它作为第 2 步中的 API 密钥粘贴进去。此后选择器会列出该用户与团队可达的对话模型，花费也会记在登录用户名下
 
-密钥会在 `LITELLM_CLI_JWT_EXPIRATION_HOURS`（默认 24 小时）后过期，而扩展会一直保留你粘贴的密钥，不会续期。当请求开始以认证错误失败时，再次运行 `lite auth print-token`（它无需浏览器登录即可续期密钥），然后通过连接行上的齿轮图标选择 `Update API Key` 粘贴新值。如果它打印 `Key expired. Run 'lite login --pkce' again.`，请先重新登录。想减少这种操作的频率，可以在代理上调高 `LITELLM_CLI_JWT_EXPIRATION_HOURS`。管理员要吊销某位开发者的密钥，参见[以管理员身份结束用户会话](../proxy/cli_sso#end-a-users-session-as-an-admin)
+密钥会在 `LITELLM_CLI_JWT_EXPIRATION_HOURS`（默认 24 小时）后过期，而扩展会一直保留你粘贴的密钥，不会续期。当请求开始以认证错误失败时，再次运行 `lite auth print-token`（它无需浏览器登录即可续期密钥），然后通过连接行上的齿轮图标选择 `Update API Key` 粘贴新值。如果它打印 `Key expired. Run 'lite login --pkce' again.`，请先重新登录。想减少这种操作的频率，可以在代理上调高 `LITELLM_CLI_JWT_EXPIRATION_HOURS`。管理员要吊销某位开发者的密钥，参见[以管理员身份结束用户会话](../proxy/cli_sso#多个-worker-或副本)
 
 ### 第 3 步：选择模型及其推理力度
 

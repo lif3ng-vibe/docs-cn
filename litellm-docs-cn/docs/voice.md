@@ -34,7 +34,7 @@ keywords:
 | --- | --- | --- | --- |
 | [进行带回合和工具的语音对话](/docs/realtime) | `gpt-realtime-2.1` 及其他 Realtime 模型 | `WS /v1/realtime` | OpenAI、Azure、xAI、Gemini、Vertex AI、Bedrock |
 | [进行全双工语音对话](/docs/live_sessions) | `gpt-live-1` | `WS /v1/live/sessions` | OpenAI、Azure |
-| [把实时语音转成文本](/docs/realtime#live-transcription-with-gpt-live-transcribe) | `gpt-live-transcribe` | `WS /v1/realtime?intent=transcription` | OpenAI、Azure |
+| [把实时语音转成文本](/docs/realtime#azure-ga-与-beta-实时协议对比) | `gpt-live-transcribe` | `WS /v1/realtime?intent=transcription` | OpenAI、Azure |
 | [翻译实时语音](/docs/realtime_translation) | `gpt-realtime-translate` | `WS /v1/realtime/translations` | OpenAI、Azure |
 
 每项任务都链接到它的配置指南。
@@ -50,7 +50,7 @@ keywords:
 | 你的服务器，例如电话或媒体流 | WebSocket | 你的服务器持有 LiteLLM 密钥并发送音频 |
 | 浏览器或移动应用中的麦克风 | [WebRTC](/docs/proxy/realtime_webrtc) | 浏览器拿到的是一个短时令牌，音频直达提供商、不经过代理 |
 
-WebRTC 适用于 OpenAI 与 Azure 上的 Realtime 模型、`gpt-live-transcribe` 与 `gpt-realtime-translate`。`gpt-live-1` 有自己的 [WebRTC 路由](/docs/live_sessions#start-a-session-from-a-browser-over-webrtc)。LiteLLM 会对 WebRTC 呼叫计费并计入预算；翻译 WebRTC 呼叫按呼叫持续的时间计费。
+WebRTC 适用于 OpenAI 与 Azure 上的 Realtime 模型、`gpt-live-transcribe` 与 `gpt-realtime-translate`。`gpt-live-1` 有自己的 [WebRTC 路由](/docs/live_sessions#认证与错误)。LiteLLM 会对 WebRTC 呼叫计费并计入预算；翻译 WebRTC 呼叫按呼叫持续的时间计费。
 
 ## 跑通第一个会话
 
@@ -152,6 +152,6 @@ OpenAI 与 Azure 的配置在 [Realtime](/docs/realtime) 页面上，包括 Azur
 - [xAI Grok Voice](/docs/providers/xai_realtime)
 - [Google AI Studio Gemini Live](/docs/providers/google_ai_studio/realtime)
 - [Vertex AI Gemini Live](/docs/providers/vertex_realtime)
-- [Vertex AI Chirp 转写](/docs/providers/vertex_transcription#chirp-realtime-transcription)
+- [Vertex AI Chirp 转写](/docs/providers/vertex_transcription#1-安装-speech-to-text-客户端)
 - [Bedrock Nova Sonic](/docs/providers/bedrock_realtime_with_audio)
-- [Meta Muse Voice 转写](/docs/providers/meta#muse-voice-realtime-transcription)
+- [Meta Muse Voice 转写](/docs/providers/meta#1-将模型加入配置)

@@ -62,7 +62,7 @@ litellm --config config.yaml
 | Databricks `ai_decide`、Fireworks AI、Laya 与 Bespoke Nimble（含 Add Model 表单）、配置与 SDK 中部署自己的 [`supports_box_questions`](#其他部署上的-box-问题) 取值 | `v1.107.0-rc.1` |
 | [Nace Drex](./providers/nace.md) | `v1.109.0-rc.1` |
 | 部署自己的 [`supports_audio_input` 与 `supports_video_input`](#其他部署上的音频与视频) 取值，以及把剪辑请求只发给组内接受剪辑的部署 | `v1.110.0` |
-| [Nace 上的图像输入](./providers/nace.md#images)（`drex-v2.0` 之外的所有模型 id） | `v1.111.0-rc.1` |
+| [Nace 上的图像输入](./providers/nace.md#sdk)（`drex-v2.0` 之外的所有模型 id） | `v1.111.0-rc.1` |
 | OpenAI 上的 [JSON 输入](#json-输入) | `v1.112.0-rc.1`，以及 1.108.x LTS 线上的 `v1.108.14` |
 | [另一个 LiteLLM 代理](#通过-litellm-代理发送决策调用)作为提供商，配合 `litellm_proxy/` 模型 | `v1.112.0-rc.1`，以及 1.108.x LTS 线上的 `v1.108.15` |
 | [Vertex AI 上的 Gemini Decision 2](#vertex-ai) | `v1.116.0-rc.1` |
@@ -87,12 +87,12 @@ litellm --config config.yaml
 | [Gemini](./providers/gemini.md#decisions) | `gemini/gemini-decision-2` 或 `gemini/gemini-decision-1` | `GEMINI_API_KEY` | `/v1/decisions`、`/v1/systemone` | 是 |
 | [Vertex AI](#vertex-ai) | `vertex_ai/gemini-decision-2` | `vertex_credentials`、`VERTEXAI_CREDENTIALS` 或 Google Application Default Credentials | `/v1/decisions`、`/v1/systemone` | 是 |
 | [TypeSafe Jev](https://docs.typesafe.ai/api) | `typesafe/jev-latest` | `TYPESAFE_API_KEY`，可选 `TYPESAFE_API_BASE` | `/v1/systemone` | 配合[图像请求头](#typesafe-图像box-问题与长上下文) |
-| [OpenRouter](./providers/openrouter.md#decisions-jev) | `openrouter/typesafe/jev-1.14` | `OPENROUTER_API_KEY`，可选 `OPENROUTER_API_BASE` | `/v1/systemone` | 否 |
+| [OpenRouter](./providers/openrouter.md#通过-v1systemone-与-v1decisions) | `openrouter/typesafe/jev-1.14` | `OPENROUTER_API_KEY`，可选 `OPENROUTER_API_BASE` | `/v1/systemone` | 否 |
 | [Fireworks AI](https://docs.fireworks.ai)（私密预览） | `fireworks_ai/accounts/fireworks/routers/rune` | `FIREWORKS_AI_API_KEY` 或 `FIREWORKS_API_KEY`，可选 `FIREWORKS_API_BASE` | `/v1/systemone` | 否 |
 | [Perplexity](https://docs.perplexity.ai/docs/decisions/quickstart) | `perplexity/pplx-decider-v1-27b` | `PERPLEXITYAI_API_KEY` 或 `PERPLEXITY_API_KEY`，可选 `PERPLEXITY_API_BASE` | `/v1/systemone` | 否 |
 | [Cloudflare Clef](https://developers.cloudflare.com/workers-ai/models/clef/) | `cloudflare/clef`、`cloudflare/clef-flash` 或 `cloudflare/clef-omni` | `CLOUDFLARE_API_KEY` 和 `CLOUDFLARE_ACCOUNT_ID`，或 `api_base` | `/v1/systemone` | 是 |
 | [Databricks](https://docs.databricks.com/aws/en/sql/language-manual/functions/ai_decide) | `databricks/databricks-openjev-qwen35-4b` | `DATABRICKS_API_KEY` 或 `DATABRICKS_TOKEN`，`DATABRICKS_API_BASE` 必填 | `/v1/systemone` | 否 |
-| [Databricks `ai_decide`](./providers/databricks.md#decisions-ai_decide) | `databricks/ai_decide` | `DATABRICKS_API_KEY` 或 `DATABRICKS_TOKEN`，`DATABRICKS_API_BASE` 必填 | `/v1/systemone` | 否 |
+| [Databricks `ai_decide`](./providers/databricks.md#decisionsai_decide) | `databricks/ai_decide` | `DATABRICKS_API_KEY` 或 `DATABRICKS_TOKEN`，`DATABRICKS_API_BASE` 必填 | `/v1/systemone` | 否 |
 | [Microsoft Foundry](https://ai.azure.com/catalog/models/Microsoft-Decision-1) | `azure_ai/<deployment>`，配合 `base_model: azure_ai/Microsoft-Decision-1` | `AZURE_AI_API_KEY`，`AZURE_AI_API_BASE` 必填 | `/v1/systemone` | 否 |
 | [Nace Drex](./providers/nace.md) | `nace/drex-max-v1.2`、`nace/drex-latest` | `NACE_API_KEY`，可选 `NACE_API_BASE` | `/v1/systemone` | `drex-v2.0` 之外的所有模型 id；见[可用性与支持的特性](#可用性与支持的特性) |
 | [Eevo](https://eevo.io/docs) | `eevo/eevo-1`（始终是最新版本）或 `eevo/eevo-1.4` | `EEVO_API_KEY`，可选 `EEVO_API_BASE` | `/v1/systemone` | 是（PNG 与 JPEG） |
@@ -143,7 +143,7 @@ model_list:
       vertex_credentials: /path/to/service_account.json
 ```
 
-部署上的 `api_base` 指向 Private Service Connect 端点或位于 Vertex AI 之前的网关，并使用该部署的凭据。除非 base 已以 `/v1` 或 `/v1beta1` 结尾，LiteLLM 会在其后追加 `/v1`，然后再追加 `/projects/<project>/locations/<location>/decisions`。请求自带 `api_base` 或 `base_url` 时，除非管理员[允许客户端凭据](./proxy/clientside_auth.md#pass-user-llm-api-keys--api-base)，代理会拒绝该请求。即使管理员允许，请求还必须自带 Google access token 作为 `api_key`，否则返回 400。同样，代理的 Google 凭据永远不会发给客户端指定的主机。管理员当然也可以[允许请求自带 `vertex_location` 或 `vertex_project`](./proxy/clientside_auth.md#pass-provider-specific-params-eg-region-project-id-etc)，可以全代理放开，也可以在模型组的每个部署上逐个列出。请求中的取值会替代部署上的取值，调用按最终落到的位置计价。
+部署上的 `api_base` 指向 Private Service Connect 端点或位于 Vertex AI 之前的网关，并使用该部署的凭据。除非 base 已以 `/v1` 或 `/v1beta1` 结尾，LiteLLM 会在其后追加 `/v1`，然后再追加 `/projects/<project>/locations/<location>/decisions`。请求自带 `api_base` 或 `base_url` 时，除非管理员[允许客户端凭据](./proxy/clientside_auth.md#1-为提供商启用可配置的客户端侧鉴权凭据)，代理会拒绝该请求。即使管理员允许，请求还必须自带 Google access token 作为 `api_key`，否则返回 400。同样，代理的 Google 凭据永远不会发给客户端指定的主机。管理员当然也可以[允许请求自带 `vertex_location` 或 `vertex_project`](./proxy/clientside_auth.md#已存储的凭据litellm_credential_name)，可以全代理放开，也可以在模型组的每个部署上逐个列出。请求中的取值会替代部署上的取值，调用按最终落到的位置计价。
 
 ### Eevo
 
@@ -195,7 +195,7 @@ Eevo 预览版的多选 choice 问题可在 `/v1/systemone` 上使用。在 choi
 
 `laya/*` 或 `bespoke/*` 部署只接受上表提供商表格中的模型名，其他任何名字都会在请求离开代理之前返回 400。Ollama 以 `bespoke/nimble` 伺服 Nimble。API base 必须是不含凭据、查询串和片段的 HTTP 或 HTTPS URL。`LAYA_API_KEY` 与 `BESPOKE_API_KEY` 只会发给 `api_base` 与 `LAYA_API_BASE` 或 `BESPOKE_API_BASE` 一致（忽略结尾的 `/` 或 `/v1`）的部署，部署上设置的 `api_key` 始终优先。两者的定价都是 $0，因为硬件费用由你承担；要在部署上设置自定义定价（Custom Pricing）来追踪花费
 
-Laya、Nimble 和 Jev 也可以为 Auto Router 挑选模型档位。请求示例与分类器配置见[调用原生决策 API](./auto_router/decision_classifiers.md#call-a-native-decision-api)
+Laya、Nimble 和 Jev 也可以为 Auto Router 挑选模型档位。请求示例与分类器配置见[调用原生决策 API](./auto_router/decision_classifiers.md#调用原生决策-api)
 
 ## 基准测试
 
@@ -298,7 +298,7 @@ curl -X POST 'http://0.0.0.0:4000/v1/decisions' \
 
 ### 图像输入
 
-OpenAI、Gemini、Vertex AI、Cloudflare Clef、Nace、Eevo 和 TypeSafe 都接受 `input_image` 部分。TypeSafe 只有配合[图像请求头](#typesafe-图像box-问题与长上下文)才接受。[Eevo](#eevo) 只接受 PNG 或 JPEG。[Nace](./providers/nace.md#images) 只接受 data URL，且仅限 `drex-v2.0` 之外的模型 id。`image_url` 是图像 URL 或 data URL。`detail` 可选，仅 OpenAI 使用。
+OpenAI、Gemini、Vertex AI、Cloudflare Clef、Nace、Eevo 和 TypeSafe 都接受 `input_image` 部分。TypeSafe 只有配合[图像请求头](#typesafe-图像box-问题与长上下文)才接受。[Eevo](#eevo) 只接受 PNG 或 JPEG。[Nace](./providers/nace.md#sdk) 只接受 data URL，且仅限 `drex-v2.0` 之外的模型 id。`image_url` 是图像 URL 或 data URL。`detail` 可选，仅 OpenAI 使用。
 
 ```bash showLineNumbers
 curl -X POST 'http://0.0.0.0:4000/v1/decisions' \
@@ -801,7 +801,7 @@ model_list:
 
 ## 决策路由与透传路由
 
-[OpenRouter 透传](./providers/openrouter.md#through-the-openrouter-pass-through)在 `/openrouter/alpha/decisions` 上只把原始请求转发给 OpenRouter。`/v1/decisions` 与 `/v1/systemone` 使用 `model_list` 中的模型，因此你可以更换提供商、做负载均衡并按部署设置密钥，而无需修改请求体
+[OpenRouter 透传](./providers/openrouter.md#通过-openrouter-透传)在 `/openrouter/alpha/decisions` 上只把原始请求转发给 OpenRouter。`/v1/decisions` 与 `/v1/systemone` 使用 `model_list` 中的模型，因此你可以更换提供商、做负载均衡并按部署设置密钥，而无需修改请求体
 
 ## 从 TypeSafe 透传迁移
 

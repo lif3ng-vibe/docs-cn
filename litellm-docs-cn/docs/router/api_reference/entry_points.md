@@ -126,7 +126,7 @@ Router 构建完成之后，这是修改它的唯一途径。路由器会在改�
 
 ## 生命周期
 
-`observe(logging_obj=None, *, request_scoped=False)` 返回路由器的 `RoutingObservers`，它们会接收路由器的路由事件。传入 `request_scoped=True` 时，路由器不再全局注册自己的回调，而传入某个请求的 `logging_obj` 会把这些回调绑定到该请求。`register_plugin(strategy)` 用一个 `CustomRoutingStrategyBase` 整体替换选路逻辑，参见[自定义策略](../learn/strategies.md#custom-strategies)。`retire()` 释放路由器的全局回调注册与路由状态，供被替换的 Router 使用（原为 `discard`）。在已退役的路由器上调用会失败。
+`observe(logging_obj=None, *, request_scoped=False)` 返回路由器的 `RoutingObservers`，它们会接收路由器的路由事件。传入 `request_scoped=True` 时，路由器不再全局注册自己的回调，而传入某个请求的 `logging_obj` 会把这些回调绑定到该请求。`register_plugin(strategy)` 用一个 `CustomRoutingStrategyBase` 整体替换选路逻辑，参见[自定义策略](../learn/strategies.md#自定义策略)。`retire()` 释放路由器的全局回调注册与路由状态，供被替换的 Router 使用（原为 `discard`）。在已退役的路由器上调用会失败。
 
 ## `RoutingContext`
 

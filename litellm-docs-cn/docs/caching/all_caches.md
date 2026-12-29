@@ -589,7 +589,7 @@ litellm.enable_cache(
 )
 ```
 
-被排除的调用类型会跳过缓存的读取与写入，包括在排除之前已缓存的条目。不设置或置空 `excluded_call_types` 不产生任何变化；`supported_call_types=None` 或 `[]` 时仍然什么都不缓存。批量嵌入任务为何可能填满共享 Redis，参见[避免嵌入挤掉限流与消费记录](../proxy/caching_redis.md#keep-embeddings-from-evicting-rate-limits-and-spend)。
+被排除的调用类型会跳过缓存的读取与写入，包括在排除之前已缓存的条目。不设置或置空 `excluded_call_types` 不产生任何变化；`supported_call_types=None` 或 `[]` 时仍然什么都不缓存。批量嵌入任务为何可能填满共享 Redis，参见[避免嵌入挤掉限流与消费记录](../proxy/caching_redis.md#ssl)。
 
 ## 自定义缓存键
 定义一个返回缓存键的函数

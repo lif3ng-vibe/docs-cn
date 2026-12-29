@@ -578,7 +578,7 @@ Langtrace 在自定义路径上只摄取 JSON 的 OTLP，因此 litellm 会经�
 #### 配置说明
 
 - 认证是 HTTP Basic（`Authorization: Basic <base64(project_token:)>`），由 `MIXPANEL_PROJECT_TOKEN` 自动构造。
-- Mixpanel 要求每个 span 都带非空的 `user.id` 属性，没有该属性的 span 会被丢弃。LiteLLM 只在发给 Mixpanel 的 span 上添加 `user.id`，其他后端不加；取值来源见 [Setting `user.id`](./mixpanel#setting-userid)。
+- Mixpanel 要求每个 span 都带非空的 `user.id` 属性，没有该属性的 span 会被丢弃。LiteLLM 只在发给 Mixpanel 的 span 上添加 `user.id`，其他后端不加；取值来源见 [Setting `user.id`](./mixpanel#按团队与按密钥路由)。
 - 把 `MIXPANEL_REGION` 设为 `us`（默认）、`eu` 或 `in`，即可选择 `https://ingestion-<region>.mixpanel.com/v1/ai/otel/traces`。
 - 支持按团队与按密钥的路由，通过 `mixpanel_project_token` 与 `mixpanel_region` 实现。见 [Mixpanel](./mixpanel)。
 
@@ -636,7 +636,7 @@ OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT="span_and_event"
 
 | 属性 | 何时设置 |
 |---|---|
-| `gen_ai.operation.name` | 总是（`chat`、`text_completion`、`embeddings`）；`pass_through_endpoints` 下的路由读作 `litellm.passthrough`，任何透传目标都可以用 [`x-litellm-operation-name`](../proxy/pass_through_cost_tracking#naming-the-operation) 指定自己的名称 |
+| `gen_ai.operation.name` | 总是（`chat`、`text_completion`、`embeddings`）；`pass_through_endpoints` 下的路由读作 `litellm.passthrough`，任何透传目标都可以用 [`x-litellm-operation-name`](../proxy/pass_through_cost_tracking#读回这些值) 指定自己的名称 |
 | `gen_ai.provider.name` | 总是 |
 | `gen_ai.request.model` | 总是（面向用户的模型组名称） |
 | `gen_ai.request.temperature`、`top_p`、`top_k`、`max_tokens` | 请求中设置了时 |
@@ -829,7 +829,7 @@ LITELLM_OTEL_BAGGAGE_METADATA_KEYS=user_api_key_org_id,user_api_key_user_id,user
 
 当 `otel` 是 `callbacks` 中唯一的 OTel v2 回调，且某项设置同时出现在 `callback_settings.otel` 与环境变量中时，YAML 值胜出。`arize`、`langfuse_otel` 这类预设只从环境变量读取这三项设置；与预设并列列出的 `otel` 回调也一样，因此只要 `callbacks` 里有预设，就把它们设为环境变量。
 
-这些是运维者控制的代理级设置，通过 `/team/{team_id}/callback` 添加的目的地以及密钥的日志设置都使用代理的列表。密钥或团队无法更改这些列表，但它自己的目的地可以导出额外的请求元数据键。见[为单个团队或密钥添加请求元数据键](#add-request-metadata-keys-for-one-team-or-key)。
+这些是运维者控制的代理级设置，通过 `/team/{team_id}/callback` 添加的目的地以及密钥的日志设置都使用代理的列表。密钥或团队无法更改这些列表，但它自己的目的地可以导出额外的请求元数据键。见[为单个团队或密钥添加请求元数据键](#值得了解)。
 
 ### 请求元数据 {#request-metadata}
 
@@ -1025,7 +1025,7 @@ callback_settings:
 
 `gen_ai.token.type` 永远不会被过滤掉。它是在过滤器运行之后才打到 `gen_ai.client.token.usage` 上的，因此无论你设置哪份列表，输入/输出拆分都能保留；而且在 `include_list` 或 `exclude_list` 中点名它都会被拒绝。
 
-v2 不支持在元数据字段内取路径，例如 `metadata.requester_metadata.component`——v1 在 `include_list` 中接受它（见 [emit one value from a metadata field](./opentelemetry_integration#emit-one-value-from-a-metadata-field)）。v2 会记录一条警告、忽略该路径，并在没有它的情况下发出指标。请改用 [`metric_metadata_keys`](#add-caller-metadata-keys-to-metrics)。
+v2 不支持在元数据字段内取路径，例如 `metadata.requester_metadata.component`——v1 在 `include_list` 中接受它（见 [emit one value from a metadata field](./opentelemetry_integration#有效的属性名)）。v2 会记录一条警告、忽略该路径，并在没有它的情况下发出指标。请改用 [`metric_metadata_keys`](#add-caller-metadata-keys-to-metrics)。
 
 ### 把调用方元数据键加进指标 {#add-caller-metadata-keys-to-metrics}
 

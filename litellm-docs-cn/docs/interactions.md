@@ -347,7 +347,7 @@ curl -X DELETE "http://localhost:4000/v1beta/interactions/{interaction_id}?model
 
 ## **后台任务与成本追踪**
 
-`background: true` 的请求会在 Google 完成之前就返回，因此代理会持续轮询该交互，并在其达到最终状态后记录花费。轮询使用创建该交互的部署的凭据。`BACKGROUND_INTERACTION_COST_POLL_TIMEOUT_SECONDS` 控制持续尝试的时长；默认值为 7800 秒，这样 120 分钟的 Deep Research 运行也能完成结算。超时结束时仍在运行的任务不会被计费，其预算预留会被释放。其余轮询设置见[设置参考](./proxy/config_settings.md#environment-variables---reference)。
+`background: true` 的请求会在 Google 完成之前就返回，因此代理会持续轮询该交互，并在其达到最终状态后记录花费。轮询使用创建该交互的部署的凭据。`BACKGROUND_INTERACTION_COST_POLL_TIMEOUT_SECONDS` 控制持续尝试的时长；默认值为 7800 秒，这样 120 分钟的 Deep Research 运行也能完成结算。超时结束时仍在运行的任务不会被计费，其预算预留会被释放。其余轮询设置见[设置参考](./proxy/config_settings.md#环境变量参考)。
 
 较旧的版本缺少其中部分能力。更早的改动带来了三块内容：Vertex AI 上的后台任务自 [#45743](https://github.com/BerriAI/litellm/pull/45743) 起改用部署自身的凭据轮询；`agent_config` 自 [#48750](https://github.com/BerriAI/litellm/pull/48750) 起会被透传；以 `requires_continuation` 结束的后台任务自 [#50151](https://github.com/BerriAI/litellm/pull/50151) 起可以完成结算。其余能力来自新增本节的那次改动。在它之前：通过代理的 GET、取消和删除总是发往 Google AI Studio；取消在 Vertex AI 上走 `:cancel`；同时带 `model` 和 `agent` 的请求只会发送模型；仅 agent 的交互记录日志时没有模型名并按 $0 计费，而被路由的则按部署的模型定价；`deep-research-preview-04-2026` 没有 Vertex 定价行；轮询超时默认为 3600 秒。
 

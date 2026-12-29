@@ -80,6 +80,92 @@ model_list:
 
 `cost_per_ptu_per_hour` 请取自你的 Azure 合同而非公开标价；PTU 价格是协商出来的，随地区和承诺期限而不同。
 
+## 跨团队共享一个部署
+
+一个部门预留了 50 个 PTU 并让两个团队共用时，只需用 `model_info.ptu_shares` 代替 `team_id`，以 PTU 为单位把划分声明一次：
+
+```bash
+curl -X POST http://localhost:4000/model/new \
+  -H "Authorization: Bearer $LITELLM_MASTER_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model_name": "gpt-4.1-ptu",
+    "litellm_params": {
+      "model": "azure/<your-deployment-name>",
+      "api_key": "os.environ/AZURE_API_KEY",
+      "api_base": "os.environ/AZURE_API_BASE"
+    },
+    "model_info": {
+      "base_model": "gpt-4.1",
+      "ptu_count": 50,
+      "cost_per_ptu_per_hour": 1.0,
+      "ptu_effective_from": "2026-01-01T00:00:00Z",
+      "ptu_shares": {"<team a id>": 30, "<team b id>": 20}
+    }
+  }'
+```
+
+或者在 `config.yaml` 中：
+
+```yaml
+model_list:
+  - model_name: gpt-4.1-ptu
+    litellm_params:
+      model: azure/<your-deployment-name>
+      api_key: os.environ/AZURE_API_KEY
+      api_base: os.environ/AZURE_API_BASE
+    model_info:
+      id: gpt-4.1-ptu-shared
+      base_model: gpt-4.1
+      ptu_count: 50
+      cost_per_ptu_per_hour: 1.0
+      ptu_effective_from: "2026-01-01T00:00:00Z"
+      ptu_shares:
+        <team a id>: 30
+        <team b id>: 20
+```
+
+`ptu_shares` 与 `team_id` 不能同时设置，各份额必须正好加总等于 `ptu_count`，且以整数 PTU 计。会让容量无人认领、或分出去超过预留量的划分，会在 `POST /model/new` 处被 400 拒绝，错误信息会说明已分配的 PTU 数量；没有同时声明 `ptu_count` 与 `cost_per_ptu_per_hour` 的划分同样被拒，因为它既没有加总的依据，也没有可供归集的固定成本。在 `config.yaml` 中，无论是否设置 `LITELLM_ENABLE_PTU_COST_ATTRIBUTION`，代理加载模型时都会丢弃这样的条目：启动日志会点名该部署及原因，代理在缺少它的状态下继续启动，而请求该模型名会得到一个 no healthy deployments 的 400。通过 API 操作时，划分中的每个团队都必须已存在：`POST /model/new` 与 `PATCH /model/{model_id}/update` 会以 400 拒绝点名了未知团队的划分并指明该团队，与它们拒绝未知 `team_id` 的方式一致。
+
+已经通过 `team_id` 归一个团队所有的部署，不会因 `PATCH` 而切换成 `ptu_shares`：`team_id` 行是团队范围的，带有内部路由名，并会出现在该团队的模型列表里；而共享行是代理全局的，因此该补丁会被同样的 400 拒绝。要拆分它，请删除该部署，再用 `ptu_shares` 和相同的 `model_info.id` 重新注册，这样已按该 id 写入的固定成本记录会得以保留。
+
+共享部署保留其公开模型名，并继续出现在模型列表中，但代理只会把它服务给 `ptu_shares` 中点名的团队。来自其他团队的密钥、不属于任何团队的密钥以及主密钥，请求它都会得到 400，无论是否设置 `LITELLM_ENABLE_PTU_COST_ATTRIBUTION`，因为声明的划分本身就是一条访问规则；而下文的上限、成本分摊与 PTU 小时数才需要该标志：
+
+```
+Deployment gpt-4.1-ptu is reserved for the teams holding a PTU share of it
+```
+
+持有份额的团队只会由它持有份额的那些部署服务。同一模型名下的开放部署则服务未持份额的团队，因此一个团队的上限与 PTU 小时数只统计其预留所服务的流量。要把团队超出份额的溢出流量送往按量付费容量，请使用 Azure 的溢出目标（见 [溢出请求](#溢出请求) 一节），而不是在共享部署旁再放一个开放部署。
+
+在持有份额期间，`ptu_shares` 中点名的团队不能被删除。`POST /team/delete`、对拥有此类团队的组织执行的 `DELETE /organization/delete`，以及 SCIM 的 `DELETE /scim/v2/Groups/{id}`，都会返回 400 并点名该部署，直到份额移交给其他团队为止，否则被删除的团队会继续为无人能用的 PTU 付费。组织删除会在移除任何内容之前先做检查，因此被拒绝的调用不会影响任何团队。
+
+### 每个份额是一条按分钟上限
+
+Azure 用每分钟归一化 Token 来衡量预置吞吐部署的容量：未缓存输入 Token 全额计入，缓存输入按模型的缓存比率计入（GPT-6 系列为十分之一，其余为零），输出 Token 按模型的输出/输入比加权，再除以模型每 PTU 的输入 TPM。LiteLLM 内置了这张表，取自 [Azure 预置吞吐容量页](https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/provisioned-throughput-sizing#deployment-parameters-and-throughput-values-by-model)，并把每个份额换算成同一单位的按分钟上限：
+
+```
+team ceiling per minute = share x input TPM per PTU for the model
+tokens charged per request = uncached input + cached input x cached ratio + output x output ratio
+```
+
+团队 A 的 30 个 gpt-4.1 PTU（每 PTU 3,000 输入 TPM，输出按 4 倍计）等于每分钟 90,000 个归一化 Token。每个请求在调用前先按这些单位预留其输入加上输出预算（`max_tokens`；未设置时用代理的输出下限，其大小保证绝不超过份额的四分之一），并在响应返回后按其上报的用量结算，因此并发突发请求加起来也突破不了份额。第一个超出的请求会收到带 `retry-after` 头的 429，团队 B 的 20 个 PTU 不受影响：
+
+```
+Rate limit exceeded for model_per_team_ptu: <team a id>:gpt-4.1-ptu. Limit type: tokens. Current limit: 90000, Remaining: 0. Limit resets at: ...
+```
+
+根本装不下的请求——例如仅 `max_tokens` 就超过份额在一分钟内容量的请求——会改为得到 400，因为再空的分钟也容纳不了它，`retry-after` 只会让客户端白重试。大的输出预算需要大的份额：gpt-5.4 与 gpt-5.4-mini 的输出按 6 倍计，仅 `max_tokens: 32000` 就是 192,000 个归一化 Token，需要超过 80 个 gpt-5.4 PTU 或 24 个 gpt-5.4-mini PTU 的份额。
+
+份额较小时，未带 `max_tokens` 的请求会被代理代为写入一个。当以输出 Token 计的份额（上限除以输出比）低于 4,096 时，代理会把 `max_tokens` 设为 1,024 或其四分之一中较小的一个——与它在任何这么小的 `tpm_limit` 下写入的上限相同——更长的回复会以 `finish_reason: length` 停止。3 个 gpt-5.4-mini PTU 会把未设上限的回复截到 987 个输出 Token，1 个 gpt-5.4 PTU 则是 100 个。客户端自带 `max_tokens` 时永远不会被改写，因此在小份额上需要长回复的团队应当自行设置。
+
+该上限与团队的 `model_tpm_limit` 共用同一个每分钟窗口，读取与重置方式和你已设置的其他限制一致，而且除了 `LITELLM_ENABLE_PTU_COST_ATTRIBUTION` 之外不需要任何其他配置。容量表条目先按 `model_info.base_model` 查找，再按 `litellm_params` 中的模型查找，因为 Azure 部署名是任意的。共享部署或预留给单个团队的 Azure 部署，若其模型在表中没有条目，会在启动时记录警告、不设上限、也不上报 PTU 小时数；把 `base_model` 设为 Azure 模型名即可修复。其他提供商上的单团队预留只参与固定成本归集，不需要容量表，因此不会告警。
+
+无论请求以何种名称指到共享部署——模型组、`model_group_alias`、路由组、部署的 `model_info.id`、其提供商模型，或路由器借以服务它的 `ptu-*` 之类通配模式——都计入其团队的上限。通配名称只计入路由器实际服务它的那个模式，即匹配到的最具体模式，因此由开放的 `*` 路由服务的请求从不占用份额，而未持份额的团队即使 `*` 也能匹配，在共享模式匹配的名称上仍会得到 400。
+
+上限在代理路由之前、按请求点名的模型检查。回退跳进共享组的那一跳不检查该上限，经由 `/azure` 透传路由的调用同样不检查——它不做任何速率限制检查，其 Token 也不计入上限。横跨多个模型组中共享部署的路由组，会把它的全部流量计入其中一个模型组（模型列表中的第一个），因此请让每个路由组只对应一个共享模型组。
+
+通过 `team_id` 归一个团队所有的部署没有上限，因为该团队已独占全部容量，但其用量仍会上报 PTU 小时数。
+
 ## 成本如何计算
 
 每日 00:15 UTC 会运行一个任务，按团队和模型为前一天各写入一行记录：

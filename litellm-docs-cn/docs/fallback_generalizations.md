@@ -110,7 +110,7 @@ output_cost_per_token: 0
 
 托管完整的 JSON 文档，并在导入 LiteLLM 之前设置 `LITELLM_MODEL_COST_MAP_URL`。例如指向 `https://example.com/model_prices_and_context_window.json`。启动时拉取失败会回退到内置映射，因此如果规则没有生效，请检查启动警告。
 
-`LITELLM_LOCAL_MODEL_COST_MAP=True` 会选用安装包内的 `litellm/model_prices_and_context_window_backup.json`，而不是拉取远程映射。想在该模式下使用自定义规则，你需要把编辑好的完整映射打包到那个位置。该标志不是路径。若想改为从磁盘加载编辑后的完整映射，请把 `LITELLM_MODEL_COST_MAP_URL` 设为 `file://` URL <SinceVersion v="1.117.0" />（例如[从本地文件读取映射](./proxy/keep_prices_up_to_date.md#reading-the-map-from-a-local-file)）。加载在每个部署上的具体行为参见[模型成本映射加载](./proxy/model_cost_map.md)。
+`LITELLM_LOCAL_MODEL_COST_MAP=True` 会选用安装包内的 `litellm/model_prices_and_context_window_backup.json`，而不是拉取远程映射。想在该模式下使用自定义规则，你需要把编辑好的完整映射打包到那个位置。该标志不是路径。若想改为从磁盘加载编辑后的完整映射，请把 `LITELLM_MODEL_COST_MAP_URL` 设为 `file://` URL <SinceVersion v="1.117.0" />（例如[从本地文件读取映射](./proxy/keep_prices_up_to_date.md#从完整的上游文件出发)）。加载在每个部署上的具体行为参见[模型成本映射加载](./proxy/model_cost_map.md)。
 
 `litellm.register_model` 注册的是单个模型条目，而不是当前生效的泛化规则；它的 URL 注册路径会显式移除 `fallback_generalizations` 块。代理没有专门的 `config.yaml` 规则设置。代理部署的 `model_info` 与自定义定价描述的是一份部署，而不是正则规则。规则请通过加载的成本映射文档提供。
 

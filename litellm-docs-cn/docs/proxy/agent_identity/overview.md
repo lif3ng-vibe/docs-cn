@@ -20,16 +20,16 @@ description: 让每个 AI 智能体在 LiteLLM 中拥有自己的 Okta 或 Micro
 
 ## 智能体的两种运行方式
 
-- **自主（autonomous，无人类参与）：**后台任务或流水线从 Okta 或 Microsoft Entra 获取自己的令牌并调用 LiteLLM。LiteLLM 校验令牌、强制执行智能体的权限，并记录 `metadata.actor_agent_id`。
-- **委派（delegated，代表已登录员工行事）：**聊天助手代表一位员工行事。令牌同时标识智能体和员工。LiteLLM 校验令牌、检查该员工是否有权调用该智能体、应用智能体的权限，并记录 `metadata.actor_agent_id` 和 `metadata.verified_human_user_id`。
+- **自主（autonomous，无人类参与**）：后台任务或流水线从 Okta 或 Microsoft Entra 获取自己的令牌并调用 LiteLLM。LiteLLM 校验令牌、强制执行智能体的权限，并记录 `metadata.actor_agent_id`。
+- **委派（delegated，代表已登录员工行事**）：聊天助手代表一位员工行事。令牌同时标识智能体和员工。LiteLLM 校验令牌、检查该员工是否有权调用该智能体、应用智能体的权限，并记录 `metadata.actor_agent_id` 和 `metadata.verified_human_user_id`。
 
 ## 智能体权限的运作方式
 
 每次委派调用时，LiteLLM 会依次执行三项检查：
 
-1. **令牌校验：**LiteLLM 校验 Okta 或 Entra 的签名、签发者、受众、有效的绑定、执行模式以及所需的 scope 或角色。
-2. **调用方访问权限：**LiteLLM 检查通过校验的员工是否有权调用该智能体，途径可以是在用户上直接授权，也可以通过其团队（`object_permission.agents`）。
-3. **模型与 MCP 授权：**受管的模型调用会检查智能体的 `object_permission` 允许列表，外加适用的访问组与调用方限制。委派的 MCP 工具调用则要求智能体和通过校验的员工都对该工具有访问权。
+1. **令牌校验**：LiteLLM 校验 Okta 或 Entra 的签名、签发者、受众、有效的绑定、执行模式以及所需的 scope 或角色。
+2. **调用方访问权限**：LiteLLM 检查通过校验的员工是否有权调用该智能体，途径可以是在用户上直接授权，也可以通过其团队（`object_permission.agents`）。
+3. **模型与 MCP 授权**：受管的模型调用会检查智能体的 `object_permission` 允许列表，外加适用的访问组与调用方限制。委派的 MCP 工具调用则要求智能体和通过校验的员工都对该工具有访问权。
 
 管理员与一个权限受限的助手对话时，绝不会用他的管理员权限去扩大智能体自身的允许列表。
 

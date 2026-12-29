@@ -340,7 +340,7 @@ query = ["AI developments", "machine learning trends"]
 | `results[].favicon` | string or null | 可选。提供商的 favicon URL |
 | `provider_metadata` | object | 可选。提供商特有的响应字段，例如 Tavily 的答案、图片与请求 ID |
 
-提供商特有字段取决于上游返回了什么。完整页面内容与响应元数据信封见 [Tavily 的响应示例](./tavily.md#response)。
+提供商特有字段取决于上游返回了什么。完整页面内容与响应元数据信封见 [Tavily 的响应示例](./tavily.md#响应)。
 
 ## **支持的提供商**
 

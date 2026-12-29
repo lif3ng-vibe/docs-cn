@@ -14,15 +14,15 @@ import Image from '@theme/IdealImage';
 
 <EnterpriseFeature feature="SSO">从 v1.76.0 起，SSO 对最多 5 个用户免费。超过之后需要企业版许可证。</EnterpriseFeature>
 
-这套流程支持 LiteLLM 的任何 SSO 提供商（Google、Microsoft Entra ID、Okta，或通过通用客户端接入的任何 OIDC 提供商）。它与 [Claude Code with Okta SSO (JWT Auth)](./claude_code_okta_sso) 不同——后者靠一个辅助脚本获取 IdP 令牌、再由 Claude Code 把该令牌当作 API 密钥发送；这里完全没有需要分发的辅助脚本，登录全部由 Claude Code 自己处理，代理只需把[托管设置](#4-push-managed-settings-from-the-proxy)推送给每个已登录的客户端。开发者的机器上需要 Claude Code v2.1.195 或更高版本。
+这套流程支持 LiteLLM 的任何 SSO 提供商（Google、Microsoft Entra ID、Okta，或通过通用客户端接入的任何 OIDC 提供商）。它与 [Claude Code with Okta SSO (JWT Auth)](./claude_code_okta_sso) 不同——后者靠一个辅助脚本获取 IdP 令牌、再由 Claude Code 把该令牌当作 API 密钥发送；这里完全没有需要分发的辅助脚本，登录全部由 Claude Code 自己处理，代理只需把[托管设置](#把全组织文档存进-postgresql)推送给每个已登录的客户端。开发者的机器上需要 Claude Code v2.1.195 或更高版本。
 
 ## 工作原理
 
-Claude Code 从托管设置文件读取网关 URL，获取网关的 OAuth discovery 文档，并请开发者确认一次信任该网关。随后它发起 [OAuth device authorization](https://www.rfc-editor.org/rfc/rfc8628) 流程：终端显示一个短码并打开浏览器进入 LiteLLM 登录页。开发者通过自己的身份提供商或管理界面（Admin UI）登录表单 <SinceVersion v="1.114.0" /> 登录；如果身属多个团队 <SinceVersion v="1.109.0" /> 且未配置[默认团队](#set-a-default-team-for-gateway-sign-in)，还需要选择团队，然后确认短码。此时一直在轮询令牌端点的 Claude Code 已经拿到一张 LiteLLM CLI 令牌和一个刷新令牌。CLI 令牌是一张由代理加密的 LiteLLM 凭据，限定在该开发者的用户与团队上，默认 24 小时有效。它不携带身份提供商声明，[自定义回调](#identify-the-developer-in-a-custom-callback)改为从代理填充的字段中读取开发者身份。之后 Claude Code 会在 CLI 令牌过期前用刷新令牌续期，因此持续使用 Claude Code 的开发者不会被踢回浏览器（见[会话生命周期与登出](#session-lifetime-and-sign-out)）。两个令牌都会保存，托管设置用 CLI 令牌拉取，而每个推理请求都以 CLI 令牌作为 bearer 令牌发往 `/claude_code_gateway/v1/messages`。底层上，该网关复用了代理既有的 [CLI SSO device flow](../proxy/cli_sso)，因此凡是适用于 `lite login` 的东西（SSO 提供商、团队成员关系、模型访问、预算）在这里同样适用。
+Claude Code 从托管设置文件读取网关 URL，获取网关的 OAuth discovery 文档，并请开发者确认一次信任该网关。随后它发起 [OAuth device authorization](https://www.rfc-editor.org/rfc/rfc8628) 流程：终端显示一个短码并打开浏览器进入 LiteLLM 登录页。开发者通过自己的身份提供商或管理界面（Admin UI）登录表单 <SinceVersion v="1.114.0" /> 登录；如果身属多个团队 <SinceVersion v="1.109.0" /> 且未配置[默认团队](#2-在命令行上验证)，还需要选择团队，然后确认短码。此时一直在轮询令牌端点的 Claude Code 已经拿到一张 LiteLLM CLI 令牌和一个刷新令牌。CLI 令牌是一张由代理加密的 LiteLLM 凭据，限定在该开发者的用户与团队上，默认 24 小时有效。它不携带身份提供商声明，[自定义回调](#部署拓扑)改为从代理填充的字段中读取开发者身份。之后 Claude Code 会在 CLI 令牌过期前用刷新令牌续期，因此持续使用 Claude Code 的开发者不会被踢回浏览器（见[会话生命周期与登出](#4-从代理推送托管设置)）。两个令牌都会保存，托管设置用 CLI 令牌拉取，而每个推理请求都以 CLI 令牌作为 bearer 令牌发往 `/claude_code_gateway/v1/messages`。底层上，该网关复用了代理既有的 [CLI SSO device flow](../proxy/cli_sso)，因此凡是适用于 `lite login` 的东西（SSO 提供商、团队成员关系、模型访问、预算）在这里同样适用。
 
 ## 1. 打开网关
 
-在 `general_settings` 中启用网关。`anthropic/*` 通配在这里很关键：Claude Code 会自己决定请求哪些模型名，所以代理必须能解析它发来的任何名称。在通配旁边放一个具名别名，还能给你一个稳定的名字用于授予团队。[设置默认模型](#set-the-default-model)讲的是如何更改 Claude Code 默认使用的模型。
+在 `general_settings` 中启用网关。`anthropic/*` 通配在这里很关键：Claude Code 会自己决定请求哪些模型名，所以代理必须能解析它发来的任何名称。在通配旁边放一个具名别名，还能给你一个稳定的名字用于授予团队。[设置默认模型](#5-遥测)讲的是如何更改 Claude Code 默认使用的模型。
 
 ```yaml
 model_list:
@@ -50,13 +50,13 @@ export PROXY_BASE_URL="https://litellm.internal.example.com"
 litellm --config config.yaml
 ```
 
-没有 SSO 提供商的代理也能用 <SinceVersion v="1.114.0" />。浏览器会先走管理界面（Admin UI）的用户名/密码登录表单，再回到短码页。每个开发者都需要一个带密码的 LiteLLM 用户（例如通过 [Admin UI 邀请链接](../proxy/ui#invite-other-users)创建）。仍需修改管理员所设密码的用户会先完成修改，再回到同一登录流程。创建时未指定角色的用户也能登录，其角色就是代理在其他场合会给该用户分配的角色（若 `default_internal_user_params` 有设置，则为 `internal_user` 或 `internal_user_viewer`）。配置了[自定义 UI SSO 处理器](../proxy/custom_sso)的代理，即使同时配有 SSO 提供商，也会通过该处理器完成浏览器登录 <SinceVersion v="1.114.0" />。登录表单依赖管理界面（Admin UI），因此设置了 `DISABLE_ADMIN_UI`、又没有 SSO 提供商和自定义 UI SSO 处理器的代理只会显示 “Admin UI is Disabled” 页面。
+没有 SSO 提供商的代理也能用 <SinceVersion v="1.114.0" />。浏览器会先走管理界面（Admin UI）的用户名/密码登录表单，再回到短码页。每个开发者都需要一个带密码的 LiteLLM 用户（例如通过 [Admin UI 邀请链接](../proxy/ui#模型管理)创建）。仍需修改管理员所设密码的用户会先完成修改，再回到同一登录流程。创建时未指定角色的用户也能登录，其角色就是代理在其他场合会给该用户分配的角色（若 `default_internal_user_params` 有设置，则为 `internal_user` 或 `internal_user_viewer`）。配置了[自定义 UI SSO 处理器](../proxy/custom_sso)的代理，即使同时配有 SSO 提供商，也会通过该处理器完成浏览器登录 <SinceVersion v="1.114.0" />。登录表单依赖管理界面（Admin UI），因此设置了 `DISABLE_ADMIN_UI`、又没有 SSO 提供商和自定义 UI SSO 处理器的代理只会显示 “Admin UI is Disabled” 页面。
 
 短码页会显示浏览器当前登录的账户 <SinceVersion v="1.114.0" />，主密钥对应的管理员是 `default_user_id`。在没有 SSO 的代理上，如果开发者的浏览器已经以其他人身份登录了仪表板，需要先从仪表板登出，再重新执行 `/login`。
 
 `PROXY_BASE_URL` 是开发者实际访问的源站。网关会从它构造 discovery 文档、令牌端点和浏览器验证 URL，因此在负载均衡器或 TLS 终结器后面，它必须写面向公网的源站名，而不是 pod 地址。Claude Code 只会登录主机名解析为私有地址的网关（RFC 1918、链路本地、CGNAT `100.64.0.0/10`、IPv6 ULA `fc00::/7` 或回环地址），因为受信任的网关可以推送会在开发者机器上执行命令的设置。请把代理放在 TLS 之后的内部主机名上；CLI 会在首次连接时按主机名固定 TLS 证书。回环地址上的明文 `http://`（如下文截图所示）可用于本地测试。
 
-有两个可选设置可以调整流程。`LITELLM_CLI_JWT_EXPIRATION_HOURS` 设定会话令牌在两次续期之间的有效期（默认 `24`）。Claude Code 会在过期前用刷新令牌续期会话令牌，因此开发者的登录状态可以延续超过这个时长。当 14 天没有任何续期、某次续期被拒绝，或开发者执行 `/logout` 时，会话结束（见[会话生命周期与登出](#session-lifetime-and-sign-out)）。请把它保持在 `336` 及以下，否则会话令牌活得比 14 天的刷新令牌还久，就超出了本应续期它的那张令牌的寿命，开发者会在它过期后重新回到 `/login`。`general_settings` 下的 `allow_cli_sso_verification_uri_complete: true` 会在设备授权响应里附加 `verification_uri_complete`，它把短码带在 URL 中，支持的客户端打开浏览器页面时短码已经填好。它默认关闭，因为手输短码正是把浏览器页面与发起登录的终端绑定的环节（见[预填验证码](../proxy/cli_sso#pre-fill-the-verification-code)）。
+有两个可选设置可以调整流程。`LITELLM_CLI_JWT_EXPIRATION_HOURS` 设定会话令牌在两次续期之间的有效期（默认 `24`）。Claude Code 会在过期前用刷新令牌续期会话令牌，因此开发者的登录状态可以延续超过这个时长。当 14 天没有任何续期、某次续期被拒绝，或开发者执行 `/logout` 时，会话结束（见[会话生命周期与登出](#4-从代理推送托管设置)）。请把它保持在 `336` 及以下，否则会话令牌活得比 14 天的刷新令牌还久，就超出了本应续期它的那张令牌的寿命，开发者会在它过期后重新回到 `/login`。`general_settings` 下的 `allow_cli_sso_verification_uri_complete: true` 会在设备授权响应里附加 `verification_uri_complete`，它把短码带在 URL 中，支持的客户端打开浏览器页面时短码已经填好。它默认关闭，因为手输短码正是把浏览器页面与发起登录的终端绑定的环节（见[预填验证码](../proxy/cli_sso#归因元数据oidc-声明)）。
 
 当存在多个 worker 或副本时，浏览器侧登录与终端轮询可能落在不同进程上，而登录状态保存在代理的 CLI SSO 缓存里。哪些刷新令牌已被使用或撤销的记录同样保存在这个缓存中，一个从未见过该记录的进程会接受另一个进程已经轮换或撤销过的刷新令牌。请配置 Redis（在环境中设置 `REDIS_HOST`、`REDIS_PORT` 和 `REDIS_PASSWORD`，或在 `general_settings.coordination_redis` 中配置）让这个缓存被共享，或者只运行单个 worker。Redis 不可用时，续期和登出会回答 `503 temporarily_unavailable` 而不是贸然猜测，Claude Code 会继续使用手上的会话令牌并稍后再次续期。
 
@@ -215,7 +215,7 @@ curl -X POST http://localhost:4000/claude_code_gateway/oauth/revoke \
 
 Claude Code 会把会话令牌与刷新令牌一起保存。在会话令牌过期前 5 分钟（默认有效期为 24 小时），它会向令牌端点提交刷新令牌，并保存返回的新会话令牌和刷新令牌。这意味着持续使用 Claude Code 的开发者不会被踢回浏览器。每张刷新令牌一次性使用，有效期为 14 天。每次续期都会签发新的刷新令牌，因此一个会话 14 天内没有任何续期，它最终会过期；Claude Code 手中的会话令牌到期后就会要求 `/login`。同一台机器上的两个 Claude Code 终端会共享保存的凭据，但各自独立续期。后续期的那个终端出示的是第一个终端已经轮换过的刷新令牌（代理访问日志里的 `/claude_code_gateway/oauth/token` 会出现一个或多个 `400`），因此会被拒绝，随后它会改用第一个终端保存的凭据。
 
-每个请求和每次续期都会重新读取该开发者在 LiteLLM 中的用户记录和团队成员关系。把他从签发会话的团队中移除后，他对 `/claude_code_gateway/v1/messages` 的下一个请求会得到 `403`。删除该用户，或通过 SCIM 停用内部用户，则会得到 `401`。在 LiteLLM 中停用或删除该用户、或把他移出团队后，下一次续期会被拒绝并返回 `400 invalid_grant`，当前会话令牌到期后（`LITELLM_CLI_JWT_EXPIRATION_HOURS` 之内）Claude Code 便要求 `/login`。未配置协调用 Redis 的代理存在缓存延迟，以及哪些操作能让会话恢复，见[以管理员身份结束用户会话](../proxy/cli_sso#end-a-users-session-as-an-admin)。只在身份提供商处解除对开发者的配置并不会终止进行中的会话，因为续期检查的是 LiteLLM 中的用户与团队状态，而不是身份提供商中的状态。因此该会话会一直续期，直到 14 天没有发生续期为止。想更早结束会话，还必须在 LiteLLM 中停用该用户。
+每个请求和每次续期都会重新读取该开发者在 LiteLLM 中的用户记录和团队成员关系。把他从签发会话的团队中移除后，他对 `/claude_code_gateway/v1/messages` 的下一个请求会得到 `403`。删除该用户，或通过 SCIM 停用内部用户，则会得到 `401`。在 LiteLLM 中停用或删除该用户、或把他移出团队后，下一次续期会被拒绝并返回 `400 invalid_grant`，当前会话令牌到期后（`LITELLM_CLI_JWT_EXPIRATION_HOURS` 之内）Claude Code 便要求 `/login`。未配置协调用 Redis 的代理存在缓存延迟，以及哪些操作能让会话恢复，见[以管理员身份结束用户会话](../proxy/cli_sso#多个-worker-或副本)。只在身份提供商处解除对开发者的配置并不会终止进行中的会话，因为续期检查的是 LiteLLM 中的用户与团队状态，而不是身份提供商中的状态。因此该会话会一直续期，直到 14 天没有发生续期为止。想更早结束会话，还必须在 LiteLLM 中停用该用户。
 
 `/logout` 会把会话令牌和刷新令牌发往 discovery 文档中的 `revocation_endpoint`，即 `POST /claude_code_gateway/oauth/revoke`，然后删除本地保存的凭据。撤销刷新令牌实际上就终止了这次登录，因为从它轮换出的所有刷新令牌（无论现在在哪一方手里）从这一刻起都会被拒绝。会话令牌本身是自包含的，完全不会被撤销，只会继续有效直至过期。
 
@@ -269,7 +269,7 @@ curl -s http://localhost:4000/claude_code_gateway/managed/settings \
 
 ### 把全组织文档存进 PostgreSQL
 
-在连接了 PostgreSQL 的代理上，启用 `general_settings.store_model_in_db` 并从 YAML 中省略 `claude_code_gateway_managed_settings`，让数据库接管这个字段。没有 `store_model_in_db` 时，代理会在启动时忽略数据库中保存的文档，只有处理过写入的那个 worker 能看到它。此后代理管理员可以通过 config API 替换整份文档。v1.113.5 及更早版本的 Swagger 不列出这个端点。下面的示例用 `$PROXY_BASE_URL` 表示代理源站，用 `$LITELLM_MASTER_KEY` 作为管理员凭据。参见[文件与数据库的归属](../proxy/configs.md#configyaml-vs-database-settings)。
+在连接了 PostgreSQL 的代理上，启用 `general_settings.store_model_in_db` 并从 YAML 中省略 `claude_code_gateway_managed_settings`，让数据库接管这个字段。没有 `store_model_in_db` 时，代理会在启动时忽略数据库中保存的文档，只有处理过写入的那个 worker 能看到它。此后代理管理员可以通过 config API 替换整份文档。v1.113.5 及更早版本的 Swagger 不列出这个端点。下面的示例用 `$PROXY_BASE_URL` 表示代理源站，用 `$LITELLM_MASTER_KEY` 作为管理员凭据。参见[文件与数据库的归属](../proxy/configs.md#llm-配置-model_list)。
 
 ```bash
 curl --fail-with-body -X POST "$PROXY_BASE_URL/config/field/update" \

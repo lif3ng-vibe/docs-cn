@@ -376,15 +376,15 @@ curl https://litellm.example.com/.well-known/litellm-cli-auth
 
 已经从你的 IdP 拿到 ID-JAG（Identity Assertion Authorization Grant，即跨应用访问配置）的 agent，可以不用浏览器，直接以 `jwt-bearer` 授权类型把它 POST 到 `PROXY_BASE_URL/token`，换取同样的代理凭据。IdP 侧配置、LiteLLM 配置、请求与响应以及故障排查都见 [LiteLLM 作为资源应用](https://docs.litellm.ai/docs/proxy/id_jag/resource_app)。下面这些是网关在其之上额外强制执行的规则。
 
-**元数据。**网关自己的文档位于 `PROXY_BASE_URL/.well-known/oauth-authorization-server`（issuer 为裸 origin，token 端点为 `PROXY_BASE_URL/token`）；只有当上一页所述前提条件满足时，它才会在 `grant_types_supported` 中列出该授权类型；聚合文档 `PROXY_BASE_URL/.well-known/oauth-authorization-server/mcp` 也会列出它。如果恰好只配置了一个 OAuth2 MCP 服务器，根文档就是上游的文档，不会列出该授权类型，此时请使用 `/.well-known/oauth-authorization-server/mcp`。
+**元数据**。网关自己的文档位于 `PROXY_BASE_URL/.well-known/oauth-authorization-server`（issuer 为裸 origin，token 端点为 `PROXY_BASE_URL/token`）；只有当上一页所述前提条件满足时，它才会在 `grant_types_supported` 中列出该授权类型；聚合文档 `PROXY_BASE_URL/.well-known/oauth-authorization-server/mcp` 也会列出它。如果恰好只配置了一个 OAuth2 MCP 服务器，根文档就是上游的文档，不会列出该授权类型，此时请使用 `/.well-known/oauth-authorization-server/mcp`。
 
-**受众（aud）。**文档记载的 `aud` 是裸 origin `PROXY_BASE_URL`（例如 `https://litellm.example.com`）；网关绝不会从请求的 `Host` 中取值。`https://litellm.example.com/mcp`（MCP 资源标识符）也被接受；由于它命名的是 MCP 资源，其签出的凭据上限仅限 MCP 路由。在该受众下，不带 `scope` 或带 `litellm:mcp` 都会签出仅限 MCP 的凭据，响应中的 `scope` 为 `litellm:mcp`；而该受众下的 `litellm:llm` 会被拒绝，返回 `400 invalid_scope`。访问 LLM 路由时请使用裸 origin 作为受众。
+**受众（aud**）。文档记载的 `aud` 是裸 origin `PROXY_BASE_URL`（例如 `https://litellm.example.com`）；网关绝不会从请求的 `Host` 中取值。`https://litellm.example.com/mcp`（MCP 资源标识符）也被接受；由于它命名的是 MCP 资源，其签出的凭据上限仅限 MCP 路由。在该受众下，不带 `scope` 或带 `litellm:mcp` 都会签出仅限 MCP 的凭据，响应中的 `scope` 为 `litellm:mcp`；而该受众下的 `litellm:llm` 会被拒绝，返回 `400 invalid_scope`。访问 LLM 路由时请使用裸 origin 作为受众。
 
-**作用域（scope）。**断言的 `scope` 声明决定凭据的收窄范围，响应中的 `scope` 就是实际强制执行的范围。`litellm:mcp` 只开放 MCP 网关路由（`/mcp` 及其工具与 SSE 路径、`/token`、`/introspect`），其余一律不开放。`litellm:llm` 只开放 LLM API 路由（`/chat/completions`、`/v1/messages`、`/responses`、embeddings、提供商透传路由、`pass_through_endpoints` 下添加的端点以及 `GET /auto_router/session`，但不包括 `GET /v1/mcp/server`），其余一律不开放。两者同时出现则两组都开放。该限制体现为凭据的 `allowed_routes`，代理认证会在每条路由上像校验虚拟密钥那样强制执行它。因此 `litellm:mcp` 凭据访问 `/chat/completions` 会得到 `403`，`litellm:llm` 凭据访问 `/mcp` 会得到 `403`。不带 `scope` 声明的断言会签出完整凭据，与 `lite login` 完全一致。任何其他 scope 取值都会被拒绝，返回 `400 invalid_scope`，并在描述中给出这两个受支持的取值。
+**作用域（scope**）。断言的 `scope` 声明决定凭据的收窄范围，响应中的 `scope` 就是实际强制执行的范围。`litellm:mcp` 只开放 MCP 网关路由（`/mcp` 及其工具与 SSE 路径、`/token`、`/introspect`），其余一律不开放。`litellm:llm` 只开放 LLM API 路由（`/chat/completions`、`/v1/messages`、`/responses`、embeddings、提供商透传路由、`pass_through_endpoints` 下添加的端点以及 `GET /auto_router/session`，但不包括 `GET /v1/mcp/server`），其余一律不开放。两者同时出现则两组都开放。该限制体现为凭据的 `allowed_routes`，代理认证会在每条路由上像校验虚拟密钥那样强制执行它。因此 `litellm:mcp` 凭据访问 `/chat/completions` 会得到 `403`，`litellm:llm` 凭据访问 `/mcp` 会得到 `403`。不带 `scope` 声明的断言会签出完整凭据，与 `lite login` 完全一致。任何其他 scope 取值都会被拒绝，返回 `400 invalid_scope`，并在描述中给出这两个受支持的取值。
 
-**客户端认证。**按照 RFC 6749 第 2.3.1 节的要求，HTTP Basic 凭据会先做表单编码再进行 base64，因此 `client_id` 或密钥中的空格会变成 `+` 或 `%20`。
+**客户端认证**。按照 RFC 6749 第 2.3.1 节的要求，HTTP Basic 凭据会先做表单编码再进行 base64，因此 `client_id` 或密钥中的空格会变成 `+` 或 `%20`。
 
-**拒绝情形。**每份断言只能兑换一次。再次提交同一个 `jti` 会返回 `400 invalid_grant`，描述为 `the assertion has already been redeemed`。`client_id` 未列入白名单或密钥错误会返回 `401 invalid_client`。断言本身有任何问题（签名、`typ`、`iss`、`aud`、`exp`，与提交方应用不匹配的 `client_id` 声明，`cnf` 声明——网关不校验持有证明，或网关不认识的 `sub`）都会返回 `400 invalid_grant`，并带通用描述 `assertion was rejected`；具体原因在代理日志中。没有刷新令牌：凭据过期后，兑换一份新的 ID-JAG 即可。ID-JAG 绝不会被接受为 `/mcp` 上的 Bearer 令牌。
+**拒绝情形**。每份断言只能兑换一次。再次提交同一个 `jti` 会返回 `400 invalid_grant`，描述为 `the assertion has already been redeemed`。`client_id` 未列入白名单或密钥错误会返回 `401 invalid_client`。断言本身有任何问题（签名、`typ`、`iss`、`aud`、`exp`，与提交方应用不匹配的 `client_id` 声明，`cnf` 声明——网关不校验持有证明，或网关不认识的 `sub`）都会返回 `400 invalid_grant`，并带通用描述 `assertion was rejected`；具体原因在代理日志中。没有刷新令牌：凭据过期后，兑换一份新的 ID-JAG 即可。ID-JAG 绝不会被接受为 `/mcp` 上的 Bearer 令牌。
 
 ### 安全规则
 

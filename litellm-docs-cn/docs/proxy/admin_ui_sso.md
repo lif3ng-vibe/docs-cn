@@ -6,7 +6,7 @@ import TabItem from '@theme/TabItem';
 
 通过 OpenID Connect（OIDC）——构建在 OAuth 2.0 之上的身份层——登录管理界面（Admin UI）。如果你使用 SAML 提供商，请参阅 [SAML SSO](./saml_sso.md)。
 
-如果要在 **Okta Integration Network（OIN）**中接入 LiteLLM 网关，请按照 [Okta OIN 配置指南](https://docs.litellm.ai/docs/proxy/okta_oin)操作。该指南涵盖目录应用、部署配置、IdP 与 SP 发起的登录、即时开通（Just-In-Time provisioning）以及 XAA 资源访问。
+如果要在 **Okta Integration Network**（OIN）中接入 LiteLLM 网关，请按照 [Okta OIN 配置指南](https://docs.litellm.ai/docs/proxy/okta_oin)操作。该指南涵盖目录应用、部署配置、IdP 与 SP 发起的登录、即时开通（Just-In-Time provisioning）以及 XAA 资源访问。
 
 <EnterpriseFeature feature="SSO">自 v1.76.0 起，SSO（单点登录）对最多 5 名用户免费；超出则需要企业版（enterprise）许可。</EnterpriseFeature>
 

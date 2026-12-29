@@ -133,7 +133,7 @@ print(response.choices[0].message.content)
 
 [LiteLLM SDK Observability 仪表板](https://github.com/parseablehq/dashboards/blob/main/litellm-sdk-observability/litellm-sdk-observability-sql.json)包含九个部分共 50 个面板。它的 SQL 查询把 LiteLLM 的日志、追踪与指标结合起来，覆盖请求健康度、延迟、Token 用量、花费与遥测质量。
 
-在 Parseable 中导入该 JSON 模板。把 **Logs Dataset** 设为 `<sdk-logs-dataset>`，**Traces Dataset** 设为 `<sdk-traces-dataset>`，**Metrics Dataset** 设为 `<sdk-metrics-dataset>`。用 Service、Environment、Request Model、Provider 与 Log Level 变量来筛选仪表板面板。
+在 Parseable 中导入该 JSON 模板。把 **Logs Dataset** 设为 `<sdk-logs-dataset>`**，Traces Dataset** 设为 `<sdk-traces-dataset>`**，Metrics Dataset** 设为 `<sdk-metrics-dataset>`。用 Service、Environment、Request Model、Provider 与 Log Level 变量来筛选仪表板面板。
 
 ### 模型与用量
 

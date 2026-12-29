@@ -34,7 +34,7 @@ import Image from '@theme/IdealImage';
 | **Team**（`team`） | 首次发布该页面所用的密钥所属团队的成员。 |
 | **Organization**（`org`） | 持有链接且已登录的页面所属组织成员。 |
 | **Everyone on this gateway**（`everyone`） | 所有已登录用户都可以在 **Explore** 中找到它。 |
-| **Public link**（`public`） | 任何持有链接的人都无需登录即可访问，前提是管理员启用了[公开链接](./setup.md#settings-reference)。 |
+| **Public link**（`public`） | 任何持有链接的人都无需登录即可访问，前提是管理员启用了[公开链接](./setup.md#防护栏与日志)。 |
 
 任何可见范围都支持邀请，但受[共享限制](./sharing-limits.md)约束。复制链接本身不会授予访问权限。仅凭组织链接或公开链接，不会把页面列进接收者的库或 Explore 中。页面更新后链接保持不变，读者看到的一直是最新内容。
 

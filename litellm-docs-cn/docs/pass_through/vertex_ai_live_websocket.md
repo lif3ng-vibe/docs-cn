@@ -285,7 +285,7 @@ ws.onmessage = function(event) {
 Vertex AI auth failed: set a use_in_pass_through vertex model, default_vertex_config, or DEFAULT_VERTEXAI_* env
 ```
 
-凡是把某个固定部署或 `default_vertex_config` 设置的字段改掉的 `vertex_project` / `vertex_location` 查询参数，或者代理没有对应配置的 `vertex_project`，都会在任何 Vertex AI 调用之前以代码 `1008` 关闭连接。参见[固定的部署](#pinned-deployments)。
+凡是把某个固定部署或 `default_vertex_config` 设置的字段改掉的 `vertex_project` / `vertex_location` 查询参数，或者代理没有对应配置的 `vertex_project`，都会在任何 Vertex AI 调用之前以代码 `1008` 关闭连接。参见[固定的部署](#连接示例)。
 
 ## 认证
 

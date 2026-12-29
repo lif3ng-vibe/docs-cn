@@ -38,7 +38,7 @@ import TabItem from '@theme/TabItem';
 
 LiteLLM 把 Anthropic `401`（以及包含 `Invalid API Key` 的报错信息）映射为 `litellm.AuthenticationError`，把 Anthropic `403` 映射为 `litellm.PermissionDeniedError`。两者都不会在同一部署上重试。
 
-如果你是在 `/v1/messages` 或 `/claude_code_gateway/v1/messages` 上调用 LiteLLM AI 网关，请先确认错误来自 Anthropic 还是网关：网关的认证拒绝会包含 `litellm_error_type`（例如 `token_not_found_in_db`、`expired_key` 或 `key_model_access_denied`），而上游 Anthropic 的拒绝会在 `error.message` 中标明 `AnthropicException`。参见 [Anthropic Messages 路由上的错误](/docs/proxy/error_reference#errors-on-the-anthropic-messages-routes)。
+如果你是在 `/v1/messages` 或 `/claude_code_gateway/v1/messages` 上调用 LiteLLM AI 网关，请先确认错误来自 Anthropic 还是网关：网关的认证拒绝会包含 `litellm_error_type`（例如 `token_not_found_in_db`、`expired_key` 或 `key_model_access_denied`），而上游 Anthropic 的拒绝会在 `error.message` 中标明 `AnthropicException`。参见 [Anthropic Messages 路由上的错误](/docs/proxy/error_reference#响应头)。
 
 ## 修复：校验 `ANTHROPIC_API_KEY` 并配置回退部署
 
@@ -90,4 +90,4 @@ except litellm.PermissionDeniedError as e:
 
 - [错误诊断：提供商还是网关](/docs/proxy/error_diagnosis)
 - [Anthropic 提供商文档](/docs/providers/anthropic)
-- [错误参考：Anthropic Messages 路由](/docs/proxy/error_reference#errors-on-the-anthropic-messages-routes)
+- [错误参考：Anthropic Messages 路由](/docs/proxy/error_reference#响应头)

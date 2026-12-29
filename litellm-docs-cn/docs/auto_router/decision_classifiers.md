@@ -30,7 +30,7 @@ description: 将自托管的 Laya 或 Bespoke Nimble 端点接入 LiteLLM Auto R
 
 ## 使用已部署的决策模型 {#use-a-deployed-decision-model}
 
-任何服务于 [`/v1/decisions`](/docs/decisions) 的 `model_list` 条目都可以为路由器分类请求。把 `opensource_classifier_config` 内的 `deployment_name` 设置为该条目的 `model_name`。LiteLLM 随后会经由该部署发送分类器调用，因此该调用使用部署的端点、凭据与价格，而且连接只需为路由器和 decision 路由配置一次。[decision 提供商列表](/docs/decisions#supported-providers)中的每个提供商都支持这种方式，包括 Strands Decider 与 Cloudflare Clef。
+任何服务于 [`/v1/decisions`](/docs/decisions) 的 `model_list` 条目都可以为路由器分类请求。把 `opensource_classifier_config` 内的 `deployment_name` 设置为该条目的 `model_name`。LiteLLM 随后会经由该部署发送分类器调用，因此该调用使用部署的端点、凭据与价格，而且连接只需为路由器和 decision 路由配置一次。[decision 提供商列表](/docs/decisions#vertex-ai)中的每个提供商都支持这种方式，包括 Strands Decider 与 Cloudflare Clef。
 
 <SinceVersion v="1.104.3" />
 
@@ -121,9 +121,9 @@ model_list:
         classifier_fallback: default_model
 ```
 
-`small-solver` 与 `large-solver` 是上文示例中的补全部署。LiteLLM 在拼接 `/v1/systemone` 之前会先去掉 `api_base` 末尾的 `/v1`，所以你用于 vLLM chat completions 的 base URL 在这里同样可用。`mode: decisions` 会把该部署列在仪表板的 **Decisions Model** 下，你可以在那里选择 `qwen-decider`。Qwen3-0.6B 让示例足以在 CPU 上运行，但测试中它会把困难提示评为 `SIMPLE` 并发给 small solver。在承载真实流量之前，请按[评估质量与成本](#evaluate-quality-and-cost)所述，在你自己的提示上检查模型选取的层级。在测试中，不支持 bf16 的 CPU 上默认 bf16 权重会让第一次 `/v1/systemone` 调用挂起，而 `vllm serve Qwen/Qwen3-0.6B --dtype float32 --enforce-eager` 可正常工作。
+`small-solver` 与 `large-solver` 是上文示例中的补全部署。LiteLLM 在拼接 `/v1/systemone` 之前会先去掉 `api_base` 末尾的 `/v1`，所以你用于 vLLM chat completions 的 base URL 在这里同样可用。`mode: decisions` 会把该部署列在仪表板的 **Decisions Model** 下，你可以在那里选择 `qwen-decider`。Qwen3-0.6B 让示例足以在 CPU 上运行，但测试中它会把困难提示评为 `SIMPLE` 并发给 small solver。在承载真实流量之前，请按[评估质量与成本](#评估质量与成本)所述，在你自己的提示上检查模型选取的层级。在测试中，不支持 bf16 的 CPU 上默认 bf16 权重会让第一次 `/v1/systemone` 调用挂起，而 `vllm serve Qwen/Qwen3-0.6B --dtype float32 --enforce-eager` 可正常工作。
 
-在 Ollama 上，Bespoke Nimble 通过 [`provider: bespoke`](#nimble-self-hosted-system-one-server) 连接。Ollama 或任何 OpenAI 兼容服务器上只提供 chat completions 的模型，仍可以用 `classifier_type: llm` 充当 LLM 评审来分类请求，参见[自托管 OpenAI 兼容评审](./optimize_classifier.md#a-self-hosted-openai-compatible-judge)。
+在 Ollama 上，Bespoke Nimble 通过 [`provider: bespoke`](#nimble-self-hosted-system-one-server) 连接。Ollama 或任何 OpenAI 兼容服务器上只提供 chat completions 的模型，仍可以用 `classifier_type: llm` 充当 LLM 评审来分类请求，参见[自托管 OpenAI 兼容评审](./optimize_classifier.md#自托管-openai-兼容裁判)。
 
 ## 选择分类器
 
@@ -304,7 +304,7 @@ curl http://localhost:4000/v1/chat/completions \
   }'
 ```
 
-如果仪表板的 **Decision model** 列表里缺少某个决策模型，请检查该部署使用的决策模型是否来自[提供商列表](/docs/decisions#supported-providers)，并确认你的网关带有决策分类器支持 <SinceVersion v="1.104.3" />。在更旧的构建上，请核对网关和仪表板是否包含上文可用性说明中列出的改动。旧版仪表板将该分类器标注为 **JEV Classifier**。
+如果仪表板的 **Decision model** 列表里缺少某个决策模型，请检查该部署使用的决策模型是否来自[提供商列表](/docs/decisions#vertex-ai)，并确认你的网关带有决策分类器支持 <SinceVersion v="1.104.3" />。在更旧的构建上，请核对网关和仪表板是否包含上文可用性说明中列出的改动。旧版仪表板将该分类器标注为 **JEV Classifier**。
 
 ## 调用原生决策 API
 

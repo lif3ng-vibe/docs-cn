@@ -353,7 +353,7 @@ curl -i 'http://localhost:4000/v1/vector_stores/vs_primary/search' \
 
 ### 故障转移、冷却与响应头
 
-HTTP `408`、`429` 和 `5xx` 响应，以及连接失败和超时，都会触发搜索故障转移。其他 `4xx` 响应——包括认证、授权和索引缺失错误——是终结性的。查询嵌入（embedding）失败不会触发向量存储故障转移；请在[嵌入模型组](../providers/azure_ai_vector_stores.md#embed-queries-through-a-model-group)上配置嵌入层面的容错能力。
+HTTP `408`、`429` 和 `5xx` 响应，以及连接失败和超时，都会触发搜索故障转移。其他 `4xx` 响应——包括认证、授权和索引缺失错误——是终结性的。查询嵌入（embedding）失败不会触发向量存储故障转移；请在[嵌入模型组](../providers/azure_ai_vector_stores.md#单个嵌入部署)上配置嵌入层面的容错能力。
 
 一次可重试的存储失败会立即把该存储置于冷却状态，时长为 `router_settings.cooldown_time` 秒（默认 5 秒）。冷却期间搜索会跳过它。时间到期后，它重新变为可用，并由线上流量进行检验。这一机制不使用模型路由的失败次数阈值。如果所有目标都在冷却中，LiteLLM 会返回带 `Retry-After` 的 `503`。
 

@@ -31,7 +31,7 @@ items={[
 <NavigationCards
 columns={3}
 items={[
-  { icon: <Logo src="/img/hex/hex-logo-blue.svg" />, title: "Hex", description: "在 Hex 中分析团队每日成本，再到 LiteLLM 设置预算与路由。", to: "/blog/hex-litellm-roi" },
+  { icon: <Logo src="/img/hex/hex-logo-blue.svg" />, title: "Hex", description: "在 Hex 中分析团队每日成本，再到 LiteLLM 设置预算与路由。", to: "https://docs.litellm.ai/blog/hex-litellm-roi" },
   { icon: <Logo src="/img/integrations/langfuse.png" />, title: "Langfuse", description: "LLM 可观测性与分析。", to: "/docs/observability/langfuse_integration" },
   { icon: <Logo src="/img/integrations/datadog.png" />, title: "Datadog", description: "指标、追踪与仪表盘。", to: "/docs/observability/datadog" },
   { icon: <Logo src="/img/integrations/grafana.png" />, title: "Grafana Cloud", description: "LLM 追踪、GenAI 指标与仪表盘。", to: "/docs/observability/grafana_cloud" },

@@ -96,7 +96,7 @@ curl --fail-with-body -X PUT "$SUBMISSION/approve" \
   -d '{"expected_revision":0}'
 ```
 
-预期得到 `"action": "approved"` 或 `"action": "rejected"`。如果收到 `409`，请[审查最新的提交](./api.md#submissions-and-approval)。
+预期得到 `"action": "approved"` 或 `"action": "rejected"`。如果收到 `409`，请[审查最新的提交](./api.md#检查提案中的文件)。
 
 </details>
 
@@ -108,7 +108,7 @@ curl --fail-with-body "$LITELLM_URL/skill-hub/skills/view-usage" \
   -H "Authorization: Bearer $LITELLM_API_KEY"
 ```
 
-对新技能而言，预期得到 `"name": "view-usage"` 与 `"version": "1.0.0"`。要安装它，请[下载 ZIP](./api.md#browse-and-download)。
+对新技能而言，预期得到 `"name": "view-usage"` 与 `"version": "1.0.0"`。要安装它，请[下载 ZIP](./api.md#版本与更新)。
 
 </details>
 
@@ -151,7 +151,7 @@ curl --fail-with-body -X POST \
 </TabItem>
 </Tabs>
 
-如果文件一致，LiteLLM 保留当前版本；如果文件有差异，代理管理员可以直接发布新版本。成员提交变更后需要[管理员审批](./dashboard.md#review-a-submission)。
+如果文件一致，LiteLLM 保留当前版本；如果文件有差异，代理管理员可以直接发布新版本。成员提交变更后需要[管理员审批](./dashboard.md#发布新版本)。
 
 </details>
 
@@ -165,4 +165,4 @@ curl --fail-with-body -X POST \
 ## 接下来
 
 - [选择谁能安装技能](./access.md)。
-- [在智能体中安装技能](../skills_gateway.md#install-a-skill)。
+- [在智能体中安装技能](../skills_gateway.md#与网关集成)。

@@ -1002,6 +1002,30 @@ curl http://0.0.0.0:4000/v1/chat/completions \
 </TabItem>
 </Tabs>
 
+#### 思维签名与工具调用 id
+
+Vertex AI 上的 Gemini 会随工具调用一起返回思维签名，LiteLLM 的处理方式与 Gemini API 相同。默认情况下，携带签名的工具调用，其 id 会容纳整个签名，形如 `call_123__thought__<thought-signature>`，通常长达数百个字符。对限制 id 长度的客户端，可在部署上或按请求设置 `thought_signature_in_tool_call_id: false` <SinceVersion v="1.109.0" />。此时 id 会变短，例如 `call_467312`，签名只出现在该工具调用的 `provider_specific_fields.thought_signature` 中。
+
+```yaml
+model_list:
+  - model_name: {{gemini_flash}}
+    litellm_params:
+      model: vertex_ai/{{gemini_flash}}
+      vertex_project: "project-id"
+      vertex_location: "global"
+      thought_signature_in_tool_call_id: false
+```
+
+[缩短工具调用 id](/docs/providers/gemini#缩短工具调用-id)介绍了按请求设置的方式、取值错误时的行为，以及下一轮对话中签名如何回传给模型。
+
+### **长输出**
+
+在会以 `continuationToken` 结束请求的模型（如 Gemini 4 Argon）上，LiteLLM 会带着该 token 重发请求，直到答案完成或 `max_tokens` 用尽，因此 `max_tokens` 可以超过 Google 的单次请求上限。[长输出](https://docs.litellm.ai/blog/gemini-4-argon#long-outputs)介绍了它的工作方式、报告的用量以及所需的超时设置。
+
+不带输出上限的请求只发送一次，并停在 Google 自身的单次请求上限上。从 v1.108.0 起，可把环境变量 `LITELLM_GEMINI_DEFAULT_MAX_OUTPUT_TOKENS` 设为一个整数，为这类请求提供输出预算。它作用于经代理或 Python SDK 发起的对话补全、文本补全与 Responses API 请求，从不作用于 `/v1/messages`（后者要求显式 `max_tokens`）。LiteLLM 会把该预算钳制在成本映射中该模型的 `max_output_tokens` 之内，且请求本身携带的输出上限优先。以下情况不适用：成本映射未列为对话模型的模型（如图像模型）；成本映射 `supported_output_modalities` 不含 text 的模型；`modalities` 要求 text 以外内容的请求；用 `continuation_token` 续接的请求；以及 `vertex_ai/` 模型上的原生 `:generateContent` 路由。取值过大会让非流式请求运行与答案等长的时间，因此长答案请用流式，或调高客户端超时。[环境变量参考](/docs/proxy/config_settings#环境变量参考)列出了每一种情况。
+
+成本映射中的 `supports_continuation: true` 标记一个能以 `continuationToken` 结束请求的模型 <SinceVersion v="1.110.0" />。`gemini/gemini-4-argon`、`vertex_ai/gemini-4-argon` 和 `vertex_ai/gemini-4-argon-cyber-permissive` 已设置该标记。发送请求前可用 `litellm.supports_continuation("vertex_ai/gemini-4-argon")` 或 `litellm.get_model_info("vertex_ai/gemini-4-argon")["supports_continuation"]` 读取，也可通过代理在 `GET /model/info` 和 `GET /v1/model/info` 上读取（每个部署的 `model_info` 都带该字段）；在 `GET /model_group/info` 上，只要模型组内任一部署支持，组就会报告 `true`。对成本映射未标记的模型，`get_model_info` 和 `/model/info` 返回 `None`（`null`），因此请判断是否为 `true` 而不是 `false`。部署在 `config.yaml` 或管理界面（Admin UI）中自带的 `model_info` 只覆盖该部署的成本映射值，成本映射尚未标记的模型可在那里设置 `supports_continuation: true`。该标记只说明模型的能力，不会开启或关闭续接。无论标记如何，LiteLLM 只在有输出上限（来自 `max_tokens` 或 `LITELLM_GEMINI_DEFAULT_MAX_OUTPUT_TOKENS`）且只要一个选项（`n` 为 1）时才重发请求。某次答案是否被截断仍以响应为准：在 `/chat/completions` 上，该答案以 `finish_reason: "length"` 结束并携带 `provider_specific_fields.continuation_token`，[长输出](https://docs.litellm.ai/blog/gemini-4-argon#long-outputs)展示了如何把它传回以继续生成。
+
 
 ### **上下文缓存**
 

@@ -14,11 +14,11 @@ Microsoft Entra <SinceVersion v="1.105.0" /> · Okta <SinceVersion v="1.114.0" /
 
 在生产环境运行智能体身份（Agent Identity）之前，请遵循以下五项实践：
 
-1. **为每个智能体创建一个 IdP 应用。**为每个智能体角色单独创建 Okta 应用或 Microsoft Entra 应用注册。共享的 client ID 会把审计轨迹混在一起，并迫使互不相关的智能体共用同一套权限。
-2. **锁定 `execution_mode`。**后台工作进程设为 `autonomous`，面向用户的助手设为 `delegated`。只有当一个智能体确实同时以两种方式运行时才使用 `both`。
-3. **保持受众校验开启，并要求显式的 scope 或角色。**受众（audience）校验会拒绝为其他 API 签发的令牌。`required_scopes`（Okta 与委派 Entra）和 `required_roles`（自主 Entra）可进一步限制智能体令牌在 LiteLLM 上必须携带哪些权限。
-4. **保持 `object_permission` 最小化。**只给每个智能体其工作流所需的模型和 MCP 工具。委派调用绝不会用员工的管理员权限来扩大智能体的允许列表。
-5. **在 `/team/update` 时保留已有列表。**调用 `POST /team/update` 之前，先获取该团队当前的 `team_info.object_permission`，以免覆盖已有的 `agents` 或 `mcp_access_groups`。
+1. **为每个智能体创建一个 IdP 应用**。为每个智能体角色单独创建 Okta 应用或 Microsoft Entra 应用注册。共享的 client ID 会把审计轨迹混在一起，并迫使互不相关的智能体共用同一套权限。
+2. **锁定 `execution_mode`**。后台工作进程设为 `autonomous`，面向用户的助手设为 `delegated`。只有当一个智能体确实同时以两种方式运行时才使用 `both`。
+3. **保持受众校验开启，并要求显式的 scope 或角色**。受众（audience）校验会拒绝为其他 API 签发的令牌。`required_scopes`（Okta 与委派 Entra）和 `required_roles`（自主 Entra）可进一步限制智能体令牌在 LiteLLM 上必须携带哪些权限。
+4. **保持 `object_permission` 最小化**。只给每个智能体其工作流所需的模型和 MCP 工具。委派调用绝不会用员工的管理员权限来扩大智能体的允许列表。
+5. **在 `/team/update` 时保留已有列表**。调用 `POST /team/update` 之前，先获取该团队当前的 `team_info.object_permission`，以免覆盖已有的 `agents` 或 `mcp_access_groups`。
 
 ## 阻止受管智能体发起新调用
 
@@ -42,9 +42,9 @@ curl -X PATCH "http://localhost:4000/v1/agents/<AGENT_ID>" \
 
 选择**禁用**可以临时暂停一个智能体，选择**解绑**则永久移除其身份绑定：
 
-- **禁用（`{"enabled": false}`）：**从下一次调用起，LiteLLM 会拒绝以该受管智能体身份认证的后续请求。这覆盖直接的 Okta 令牌、Entra 令牌以及盖戳（stamped）ID-JAG 令牌。绑定会保持当前 `revision`，因此之后再设置 `{"enabled": true}`，可以让未过期的盖戳 ID-JAG 令牌重新生效。
-- **解绑（`{"identity": null}`）：**LiteLLM 会把绑定标记为不活跃、轮换其 `revision` 并禁用该智能体。解绑期间，盖戳 ID-JAG 令牌会失败并报 `Agent execution is disabled`。当你绑定新身份并重新启用智能体后，旧的盖戳令牌会失败并报 `Agent binding changed; redeem a new assertion`。重新绑定并启用之后，请在 `POST /token` 兑换一份新的断言（assertion）。
-- **已退役身份保护（`retired_identities`）：**一旦某个 `client_id` 或 Okta `workload_principal_id` 被绑定到某个智能体，LiteLLM 会把它记录到该组织或租户的 `retired_identities` 中。把同一 ID 绑定到另一个智能体会返回 `409 Conflict`，从而防止旧令牌或旧日志跨智能体混用。
+- **禁用（`{"enabled": false}`**）：从下一次调用起，LiteLLM 会拒绝以该受管智能体身份认证的后续请求。这覆盖直接的 Okta 令牌、Entra 令牌以及盖戳（stamped）ID-JAG 令牌。绑定会保持当前 `revision`，因此之后再设置 `{"enabled": true}`，可以让未过期的盖戳 ID-JAG 令牌重新生效。
+- **解绑（`{"identity": null}`**）：LiteLLM 会把绑定标记为不活跃、轮换其 `revision` 并禁用该智能体。解绑期间，盖戳 ID-JAG 令牌会失败并报 `Agent execution is disabled`。当你绑定新身份并重新启用智能体后，旧的盖戳令牌会失败并报 `Agent binding changed; redeem a new assertion`。重新绑定并启用之后，请在 `POST /token` 兑换一份新的断言（assertion）。
+- **已退役身份保护（`retired_identities`**）：一旦某个 `client_id` 或 Okta `workload_principal_id` 被绑定到某个智能体，LiteLLM 会把它记录到该组织或租户的 `retired_identities` 中。把同一 ID 绑定到另一个智能体会返回 `409 Conflict`，从而防止旧令牌或旧日志跨智能体混用。
 
 禁用和解绑都不会撤销已进入 LiteLLM 的请求，也不会在其他服务上吊销原始的 IdP 令牌。
 

@@ -112,7 +112,7 @@ except litellm.BadRequestError as e:
 
 ## 修复：data retention mode 'default' is not available for this model
 
-如果报错信息为 `data retention mode 'default' is not available for this model`，说明该模型需要一种你的账户尚未设置的 AWS 数据保留模式。AWS 将 Claude Fable 5、Fable 5.1、Fable 5.2 与 Opus 5.6 列为需要该设置的模型。请在 LiteLLM 调用的每个区域里把模式设置为 `aws_review`；没有任何 LiteLLM 设置能代替这一步。具体命令及其对你数据的影响，参见[新版 Claude 模型的数据保留模式](/docs/providers/bedrock#data-retention-mode-for-newer-claude-models)。
+如果报错信息为 `data retention mode 'default' is not available for this model`，说明该模型需要一种你的账户尚未设置的 AWS 数据保留模式。AWS 将 Claude Fable 5、Fable 5.1、Fable 5.2 与 Opus 5.6 列为需要该设置的模型。请在 LiteLLM 调用的每个区域里把模式设置为 `aws_review`；没有任何 LiteLLM 设置能代替这一步。具体命令及其对你数据的影响，参见[新版 Claude 模型的数据保留模式](/docs/providers/bedrock#用法)。
 
 ```bash
 aws bedrock put-account-data-retention --mode aws_review --region us-east-1

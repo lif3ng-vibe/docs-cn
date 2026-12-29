@@ -107,7 +107,7 @@ wire_api = "responses"
 
 启动时，Codex 会带上你的虚拟密钥调用 `GET /v1/models?client_version=<its version>`，网关则以 Codex 自己的目录格式应答。此后 `/model` 选择器按 `model_list` 顺序列出网关的对话模型：设置了 `model_info.display_name` 的以该名称显示，否则用 `model_name`。`openai/*` 这类通配条目以及非对话模型（例如嵌入模型）会被排除。Codex 已经认识的模型（通过 `model_name`，或通过 `litellm_params.model` 中的上游模型识别）在你的名称下沿用 Codex 自带的元数据（推理等级、提示词、工具支持，以及上下文窗口——除非你[在它的部署上设置上限](#context-window)），所以由 `openai/gpt-6.1-sol` 支撑的 `my-coding-model` 会获得与 Codex 自带 `gpt-6.1-sol` 相同的推理等级和提示词。<SinceVersion v="1.110.0" /> 网关会与发起请求的那个 Codex 版本的目录做匹配（每个版本只从 GitHub 上该版本的 tag 拉取一次），因此新版 Codex 自带的模型无需升级网关即被视为已知。<SinceVersion v="1.115.0" /> 对列表中每个所有部署都把请求发往 `api.openai.com` 的模型（包括经 `model_group_alias` 或 `openai/*` 路由到达的部署），网关还会每小时用该模型自己的密钥（部署未设密钥时用 `OPENAI_API_KEY`）调用 OpenAI 的 Codex 目录端点，OpenAI 的条目会替换版本自带目录中该模型的条目。任何部署使用其他 `api_base`、经 LiteLLM 代理转发，或使用 FedRAMP 密钥或 `oidc/` 密钥引用的模型，都不会把密钥发到该目录端点，并保留版本自带的条目。设置 `LITELLM_DISABLE_CODEX_OPENAI_CATALOG=true` 可以完全不询问 OpenAI。拉取失败会在一小时后重试。列表响应最多等待这些拉取 3 秒，然后返回已到达的部分（其余在 Codex 下次刷新时补齐）。在 GitHub 对某个版本作出应答之前，以及始终在 `LITELLM_OFFLINE_MODE=true` 时，网关会用自己保存的 Codex 内置目录副本应答。其他任何模型都会得到与 `codex -m <unknown name>` 相同的回退元数据：能用，但没有推理力度（reasoning effort）选项。它的上下文窗口取该名称下所有部署（包括其他团队的部署）中最大的 `max_input_tokens`，都没有设置时则取成本映射（cost map）的上限。
 
-**服务层级的前提条件：**请让网关管理员配置该模型的 [Fast 与 Ultrafast 设置](../../providers/openai/ultrafast.md#用-configyaml-设置)。在 Codex 中选中该网关模型，如有可用层级则使用 `/fast` 或 `/ultrafast`。
+**服务层级的前提条件**：请让网关管理员配置该模型的 [Fast 与 Ultrafast 设置](../../providers/openai/ultrafast.md#用-configyaml-设置)。在 Codex 中选中该网关模型，如有可用层级则使用 `/fast` 或 `/ultrafast`。
 
 Codex 会把目录缓存 5 分钟，存放在其主目录下的 `models_cache.json`。缓存过期后的下一次启动会反映网关侧的模型、服务层级与上下文窗口变更。
 

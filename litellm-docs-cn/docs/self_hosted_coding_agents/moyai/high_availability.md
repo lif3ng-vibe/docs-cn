@@ -29,7 +29,7 @@ flowchart LR
 - **共享状态。** 两个副本连到同一个 PostgreSQL writer 端点、同一个 Temporal namespace 和同一个私有对象桶。使用支持跨可用区故障转移的 PostgreSQL 服务，以及两个可用区都能访问的 Temporal 服务。用外部 PostgreSQL 与 Temporal 时，设置 `postgresql.enabled: false` 与 `temporal.bundled: false`，并提供 `temporal.address` 与 `temporal.namespace`。把 `MOYAI_DATABASE_URL` 放进 `databaseSecret` 指定的 Secret 里。
 - **流量。** 公网与 broker 的 URL 都要经过能同时到达两个可用区就绪后端的 ingress。如果你自行管理 NetworkPolicy，请在切换前放行带 `app.kubernetes.io/component=moyai-ha` 标签的新 Pod。
 
-默认情况下，每个应用 Pod 都运行 API、broker、协调器（coordinator）与 worker。两个 Pod 都对外服务。后台任务由其中一个协调器持有的 PostgreSQL advisory lock 保证独占。worker 轮询同一个 Temporal 队列。针对有计划的节点排水（drain），chart 自带 `maxUnavailable: 1` 的 PodDisruptionBudget。参见 [LiteLLM 网关单区域 HA 模式](../../proxy/deploy/ha/overview.md#make-one-region-resilient)。
+默认情况下，每个应用 Pod 都运行 API、broker、协调器（coordinator）与 worker。两个 Pod 都对外服务。后台任务由其中一个协调器持有的 PostgreSQL advisory lock 保证独占。worker 轮询同一个 Temporal 队列。针对有计划的节点排水（drain），chart 自带 `maxUnavailable: 1` 的 PodDisruptionBudget。参见 [LiteLLM 网关单区域 HA 模式](../../proxy/deploy/ha/overview.md#保护数据服务)。
 
 ## 先激活单个 Pod
 

@@ -24,7 +24,7 @@
 | 端点 | 协议 | 适用场景 | 所需请求头 | 服务器范围 | 预期响应 |
 |----------|----------|----------|------------------|--------------|-------------------|
 | `/mcp` | MCP JSON-RPC（streamable HTTP） | 直接的 MCP 客户端（Claude Desktop/Code、Cursor、MCP Inspector、FastMCP）要看到密钥可访问的全部服务器 | `x-litellm-api-key: Bearer sk-...`；可选 `x-mcp-servers: <name1>,<group1>` 收窄范围 | 密钥/团队有权使用的全部服务器，可用 `x-mcp-servers` 收窄 | MCP `initialize` / `tools/list` / `tools/call` JSON-RPC 响应；工具名带服务器别名前缀（如 `github_mcp-search_issues`） |
-| `/{server_name}/mcp` 或 `/mcp/{server_name}` | MCP JSON-RPC（streamable HTTP） | 直接的 MCP 客户端只看一个服务器（或逗号分隔列表 `/{name1,name2}/mcp`）。两种 URL 形式行为一致 | `x-litellm-api-key: Bearer sk-...` | 仅指定服务器、工具集或访问组 | 相同的 JSON-RPC 响应，限定在该服务器。对于单服务器场景，可以[从工具名中移除服务器名](#remove-the-server-name-from-tool-names) |
+| `/{server_name}/mcp` 或 `/mcp/{server_name}` | MCP JSON-RPC（streamable HTTP） | 直接的 MCP 客户端只看一个服务器（或逗号分隔列表 `/{name1,name2}/mcp`）。两种 URL 形式行为一致 | `x-litellm-api-key: Bearer sk-...` | 仅指定服务器、工具集或访问组 | 相同的 JSON-RPC 响应，限定在该服务器。对于单服务器场景，可以[从工具名中移除服务器名](#更新保存了旧名称的客户端) |
 | `/toolset/{toolset_name}/mcp` | MCP JSON-RPC（streamable HTTP） | 直接的 MCP 客户端只看某个[工具集](./mcp_toolsets)里的工具 | `x-litellm-api-key: Bearer sk-...` | 指定工具集 | 相同的 JSON-RPC 响应，限定在该工具集 |
 | `tools` 内的 `server_url: "litellm_proxy"` | LLM API（`/v1/responses` 或 `/v1/chat/completions`） | 让 LLM 在一次补全中发现并执行 MCP 工具。`litellm_proxy` 是字面哨兵值，不是 URL | LLM 请求带 `Authorization: Bearer sk-...`；按服务器上游凭据经 `x-mcp-...` 头或工具的 `headers` 对象提供 | 全部有权服务器，或用 `litellm_proxy/mcp/<server_alias>` 指定服务器或工具集 | Responses / Chat Completions 输出；`require_approval: "never"` 允许直接执行模型选中的工具 |
 | `GET /v1/mcp/server` | REST | 列出已配置的服务器，取真实 `server_id` / `server_name` | `Authorization: Bearer sk-...` 或 `x-litellm-api-key: sk-...` | 密钥可见的全部服务器 | 服务器对象 JSON 数组 |

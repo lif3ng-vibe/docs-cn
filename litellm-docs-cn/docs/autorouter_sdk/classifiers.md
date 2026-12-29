@@ -99,4 +99,4 @@ response = await router.acompletion(
 
 如果你的分类器抛错、超时或返回未知层级，这套配置会使用快速上手的默认模型 `capable`。
 
-接下来，可以[配置路由](./routing.md)，或[查看分类器的决策](./evaluation.md)。托管决策分类器与语义关键词匹配参见[分类参考](/docs/proxy/auto_routing#classification)。
+接下来，可以[配置路由](./routing.md)，或[查看分类器的决策](./evaluation.md)。托管决策分类器与语义关键词匹配参见[分类参考](/docs/proxy/auto_routing#jev-分类器)。

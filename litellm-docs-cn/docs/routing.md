@@ -200,7 +200,7 @@ Router 提供多种策略，把你的调用分发到多个部署。**我们推�
 
 你也可以设置 `weight` 参数，指定什么情况下优先选哪个模型。
 
-部署还可以在 `litellm_params` 中、与 `rpm` 和 `tpm` 并列地携带每日限额：`rpd`（每个 UTC 日的请求数）与 `tpd`（每个 UTC 日的 token 数）。可选的 `daily_reset_time`（UTC 时区 `"HH:MM"`）可以移动每日计数归零的时刻；不设置则在 UTC 午夜归零。它们不改变部署的挑选方式，而是通过 [`enforce_model_rate_limits`](./proxy/load_balancing#enforce-model-rate-limits) 强制执行：把每日配额已用完的部署上的请求转移到同组的其他部署上。
+部署还可以在 `litellm_params` 中、与 `rpm` 和 `tpm` 并列地携带每日限额：`rpd`（每个 UTC 日的请求数）与 `tpd`（每个 UTC 日的 token 数）。可选的 `daily_reset_time`（UTC 时区 `"HH:MM"`）可以移动每日计数归零的时刻；不设置则在 UTC 午夜归零。它们不改变部署的挑选方式，而是通过 [`enforce_model_rate_limits`](./proxy/load_balancing#快速上手) 强制执行：把每日配额已用完的部署上的请求转移到同组的其他部署上。
 
 <Tabs>
 <TabItem value="rpm" label="基于 RPM 的随机挑选">
@@ -1094,7 +1094,7 @@ router_settings:
 |---|---|
 | `optional_pre_call_checks` | 加入 `session_affinity` 以按会话 id 固定。加入 `deployment_affinity` 可以改为按调用方固定，也可以与会话 id 同时使用（会话固定优先）。在代理上，调用方指虚拟密钥；请求不带密钥时则为已认证用户 id（JWT 认证）。`responses_api_deployment_check` 与 `encrypted_content_affinity` 见 [Responses API 会话连续性](./response_api.md#会话连续性负载均衡)。 |
 | `deployment_affinity_ttl_seconds` | 固定记录的空闲 TTL，单位为秒。默认 `3600`。 |
-| `session_affinity_repin_on_failover` | 冷却或移除后保留成功的替换部署。默认 `false`，启动时设置。适用于代理与异步 Router 请求。参见[重新固定](#keep-the-replacement-after-failover)。 |
+| `session_affinity_repin_on_failover` | 冷却或移除后保留成功的替换部署。默认 `false`，启动时设置。适用于代理与异步 Router 请求。参见[重新固定](#加权部署)。 |
 | `model_group_affinity_config` | 只为部分模型组启用亲和，例如 `{"{{openai_large}}": ["session_affinity"]}`。未列出的组使用全局的 `optional_pre_call_checks`。 |
 
 `deployment_affinity_ttl_seconds` 与 `model_group_affinity_config` 在启动时读取：在 `config.yaml`（或 `Router()` 上）设置它们，然后重启代理。`optional_pre_call_checks` 也可以在运行中的代理上通过 `POST /config/update` 修改，请求体为 `{"router_settings": {"optional_pre_call_checks": [...]}}`，前提是该键没有在 `config.yaml` 中设置（配置文件中的值优先，发送不同的值会返回 400）。这次调用需要管理员密钥、一个数据库以及 `STORE_MODEL_IN_DB=True`。新列表会替换旧列表并存入数据库，因此每个轮询数据库的实例都会应用它。新列表中的名称立即开启；被省略的名称中，`prompt_caching`、`enforce_model_rate_limits` 与 `encrypted_content_affinity`（最后一项自 v1.104.0 起）会立即关闭，而 `session_affinity`、`deployment_affinity`、`responses_api_deployment_check` 与 `router_budget_limiting` 会保持开启直到重启。`GET /router/settings` 显示已存储的列表，即配置文件与数据库合并后的结果。
@@ -1117,7 +1117,7 @@ router_settings:
 
 发往 `order=1` 部署的请求失败时（连接错误、404、429 等），路由器会自动尝试 `order=2` 的部署，然后是 `order=3`，依此类推。每一级 order 都有自己的一组重试机会，之后才升级到下一级。所有 order 级别都耗尽后，路由器会回退到已配置的任何回退机制（fallbacks）。
 
-上下文窗口错误会先匹配对应的 `context_window_fallbacks` 规则，再轮到后面的 order 层级。当没有规则匹配被请求的组时，即使其他组配置了上下文窗口规则，后面的 order 层级乃至通用回退仍然可用。内容策略错误保持各自独立的回退处理。判定表和完整配置见 [context error fallback precedence](./proxy/reliability.md#context-error-fallback-precedence)。
+上下文窗口错误会先匹配对应的 `context_window_fallbacks` 规则，再轮到后面的 order 层级。当没有规则匹配被请求的组时，即使其他组配置了上下文窗口规则，后面的 order 层级乃至通用回退仍然可用。内容策略错误保持各自独立的回退处理。判定表和完整配置见 [context error fallback precedence](./proxy/reliability.md#上下文错误的回退优先级)。
 
 如果跳转到的部署无法解密失败部署的加密推理内容（提供商不同，或 API 密钥不同），会丢弃这些推理条目并保留其摘要，从而让这次跳转正常作答，而不是以 `invalid_encrypted_content` 失败；见[回退机制](./proxy/reliability.md#explanation)。
 
@@ -1244,7 +1244,7 @@ model_list:
 - `ContextWindowExceededError` 与 `ContentPolicyViolationError` 不触发这套机制，它们仍走各自专用的回退路径。
 - 仅限异步：`router.acompletion()` 及其他异步入口支持该机制，同步的 `router.completion()` 路径仍走常规回退。
 - 冷却依然生效：超过 `allowed_fails` 的部署会独立于加权故障转移进入冷却。
-- 提供商可能已经持有（例如超时的）文件、批处理、视频、角色（character）或容器创建请求不触发这套机制，这类请求[只发送一次](./proxy/reliability.md#creates-that-time-out-are-sent-once)。
+- 提供商可能已经持有（例如超时的）文件、批处理、视频、角色（character）或容器创建请求不触发这套机制，这类请求[只发送一次](./proxy/reliability.md#超时的创建请求只发送一次)。
 
 **order 与 weight 的关系**
 
@@ -1642,9 +1642,9 @@ print(f"response: {response}")
 
 通过 `/images/generations` 或 `/images/edits` 发起的 Gemini 图像请求（无论经由 Gemini 还是 Vertex AI）被拒绝时会以 400 `ContentPolicyViolationError` 返回，而没有返回图像时会以 422 `UnprocessableEntityError` 返回 <SinceVersion v="1.113.0" />。这两种错误都不会在 `num_retries` 下重试，`RetryPolicy` 也不再重试它们（无论设置了多少次）<SinceVersion v="1.115.0" />，因为每次重试都是提供商通常会计费的一次调用。在没有 `order` 层级、没有加权故障转移也没有回退的组里，请求会为它要的每张图像发起一次调用并返回错误。在 1.108.x LTS 线上，同样的两种错误自 `v1.108.19` 起会以相同方式抛出，但 `RetryPolicy` 仍会重试它们。
 
-其他路由当然会继续处理请求，而每一阶段都是又一次上游调用。没有返回图像的回答会跳过其 [`order`](#部署顺序优先级) 层级的其他部署，进入下一层级，然后是 `fallbacks`。开启[加权故障转移](#加权故障转移)时，在没有 `order` 层级的组里，它会转移到组内其他部署，最多 `max_fallbacks` 次（即使 `num_retries` 和 `RetryPolicy` 不会重试它）。有 `order` 层级时，加权故障转移只在最后才介入，正如那一节所述。拒绝会绕过加权故障转移，直接走组内的 [`content_policy_fallbacks`](./proxy/reliability.md#content-policy-violation-fallback)（如果有配置），否则进入下一个 `order` 层级，再到 `fallbacks`。经 `/chat/completions` 调用时，只返回文本的 Gemini 图像模型会返回正常响应。
+其他路由当然会继续处理请求，而每一阶段都是又一次上游调用。没有返回图像的回答会跳过其 [`order`](#部署顺序优先级) 层级的其他部署，进入下一层级，然后是 `fallbacks`。开启[加权故障转移](#加权故障转移)时，在没有 `order` 层级的组里，它会转移到组内其他部署，最多 `max_fallbacks` 次（即使 `num_retries` 和 `RetryPolicy` 不会重试它）。有 `order` 层级时，加权故障转移只在最后才介入，正如那一节所述。拒绝会绕过加权故障转移，直接走组内的 [`content_policy_fallbacks`](./proxy/reliability.md#内容政策违规回退)（如果有配置），否则进入下一个 `order` 层级，再到 `fallbacks`。经 `/chat/completions` 调用时，只返回文本的 Gemini 图像模型会返回正常响应。
 
-提供商可能已经持有（例如超时的）文件/批处理/视频/角色/容器创建请求永远不会被重试，无论 `num_retries` 或 `RetryPolicy` 怎么设置。参见 [Creates that time out are sent once](./proxy/reliability.md#creates-that-time-out-are-sent-once)。
+提供商可能已经持有（例如超时的）文件/批处理/视频/角色/容器创建请求永远不会被重试，无论 `num_retries` 或 `RetryPolicy` 怎么设置。参见 [Creates that time out are sent once](./proxy/reliability.md#超时的创建请求只发送一次)。
 
 [**查看所有异常类型**](https://github.com/BerriAI/litellm/blob/ccda616f2f881375d4e8586c76fe4662909a7d22/litellm/types/router.py#L436)
 

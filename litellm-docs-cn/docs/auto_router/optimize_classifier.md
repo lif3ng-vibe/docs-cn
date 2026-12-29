@@ -48,7 +48,7 @@ items={[
 
 ![顶层分类器家族、路由方式、分类频率与裁判模型控件](../../img/auto_router/classifier/classifier-selection.jpg)
 
-对于 LLM 复杂度路由器，**Local checks before the judge** 用于选择链式方式。**Heuristic tuning** 存放所选本地评分器的设置，**LLM tuning** 存放裁判设置。**Always use the judge** 会隐藏启发式调优。OSS 提供商使用单独的 **Classifier tuning** 分区。
+对于 LLM 复杂度路由器，**Local checks before the judge** 选择链式方式。**Heuristic tuning** 存放所选本地评分器的设置，**LLM tuning** 存放裁判设置。**Always use the judge** 会隐藏启发式调优。OSS 提供商使用单独的 **Classifier tuning** 分区。
 
 ![选中 Always use the judge，只有 LLM tuning 而没有 heuristic tuning 分区](../../img/auto_router/classifier/always-judge.jpg)
 

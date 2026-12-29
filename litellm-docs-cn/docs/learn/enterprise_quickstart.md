@@ -287,11 +287,11 @@ gateway:
         store_model_in_db: true
 ```
 
-加入你数据库提供商的 TLS 设置，以[校验数据库证书](../proxy/prod.md#verify-the-database-server-certificate-custom-ca-eg-aws-rds)。生产环境中用 Redis 协调各副本。Redis 设置见 [Helm 指南](../proxy/deploy/helm.md)。
+加入你数据库提供商的 TLS 设置，以[校验数据库证书](../proxy/prod.md#错峰调度后台任务)。生产环境中用 Redis 协调各副本。Redis 设置见 [Helm 指南](../proxy/deploy/helm.md)。
 
 #### 3. 使用 Helm 部署
 
-使用发布到你 registry 的 [OCI chart](../proxy/deploy/helm.md#install-the-chart)。把 `YOUR_ORG` 替换为你的 registry 命名空间：
+使用发布到你 registry 的 [OCI chart](../proxy/deploy/helm.md#valuesyaml-参考)。把 `YOUR_ORG` 替换为你的 registry 命名空间：
 
 ```bash
 helm upgrade --install mydeploy oci://ghcr.io/YOUR_ORG/charts/litellm \
@@ -299,7 +299,7 @@ helm upgrade --install mydeploy oci://ghcr.io/YOUR_ORG/charts/litellm \
   -f values-enterprise.yaml --wait --timeout 30m
 ```
 
-chart 会在应用发布之前执行数据库迁移。使用 Argo CD 时，请改用 [Argo CD 安装方式](../proxy/deploy/helm.md#install-the-chart)。
+chart 会在应用发布之前执行数据库迁移。使用 Argo CD 时，请改用 [Argo CD 安装方式](../proxy/deploy/helm.md#valuesyaml-参考)。
 
 #### 4. 将服务暴露到本地
 

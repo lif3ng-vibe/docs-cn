@@ -123,7 +123,7 @@ curl -X POST 'http://localhost:4000/v1/chat/completions' \
 
 ## 搜索回退
 
-在 `config.yaml` 中[定义向量存储回退](../completion/knowledgebase.md#define-vector-store-fallbacks)，即可把搜索路由到备用存储。该特性仅靠配置实现：管理 API 与管理界面注册的存储仍然支持普通搜索，但不能配置回退，也不能充当回退目标。
+在 `config.yaml` 中[定义向量存储回退](../completion/knowledgebase.md#配置主存储与备用存储)，即可把搜索路由到备用存储。该特性仅靠配置实现：管理 API 与管理界面注册的存储仍然支持普通搜索，但不能配置回退，也不能充当回退目标。
 
 ## 管理 API 参考
 

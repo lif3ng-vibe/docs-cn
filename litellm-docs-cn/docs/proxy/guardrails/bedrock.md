@@ -147,6 +147,38 @@ curl -i http://localhost:4000/v1/chat/completions \
 
 </Tabs>
 
+## 图片与附件
+
+`pre_call` 与 `during_call` 防护栏除了检查文本，也会检查请求附带的内容。覆盖范围包括 `/v1/chat/completions`、`/v1/messages`、`/v1/responses` 以及 Bedrock Converse 透传（`/bedrock/model/{model}/converse`），还包括工具结果里返回的附件。缩小消息扫描范围的设置（如 `experimental_use_latest_role_message_only`）会以同样的方式缩小附件检查的范围。
+
+| 附件类型 | 处理方式 |
+|---|---|
+| 行内 base64 PNG 或 JPEG，最大 4 MB、单边不超过 8000 像素 | 作为图片发送给 ApplyGuardrail。图片被拦截时返回 HTTP 400 |
+| Converse `guardContent` 图片 | 与其他图片一样，在调用模型前扫描 |
+| 文本文档（源为 `text` 或 `content` 的 Messages 或 Converse `document`） | 作为文本扫描。文档被拦截时返回 HTTP 400 |
+| 任何文档的标题、名称与上下文（包括 PDF） | 作为文本扫描 |
+| PDF、文件、音频、视频、GIF、WebP、以 URL、文件 ID 或 S3 位置发送的图片、超过尺寸限制的图片，以及以 `bytes` 或 `s3Location` 发送的 Converse 文档 | Bedrock 无法扫描，请求返回 HTTP 400 |
+
+对无法扫描的附件返回的 400 会指明被拒绝的内容，例如 `Bedrock guardrail cannot scan 1 attachment(s) (file), so the request was blocked`。若想让这类附件不经扫描直接放行，请设置 `skip_unscannable_attachments: true`。LiteLLM 能扫描的图片、文本文档，以及每个文档的标题、名称与上下文仍会照常检查。
+
+```yaml showLineNumbers title="litellm proxy config.yaml"
+guardrails:
+  - guardrail_name: "bedrock-pre-guard"
+    litellm_params:
+      guardrail: bedrock
+      mode: "pre_call"
+      guardrailIdentifier: ff6ujrregl1q
+      guardrailVersion: "DRAFT"
+      aws_region_name: os.environ/AWS_REGION
+      skip_unscannable_attachments: true
+```
+
+| 参数 | 默认值 | 说明 |
+|-----------|---------|-------------|
+| `skip_unscannable_attachments` | `false` | 让 Bedrock 无法扫描的附件不经扫描直接放行，而不是返回 HTTP 400 |
+
+图片会按每批最多 20 张随一次 ApplyGuardrail 调用发送给 Bedrock，文本文档会额外增加一次调用，因此带附件的请求会发起额外的 Bedrock 调用，每一次都单独计费，并作为各自的防护栏条目记录在请求的花费日志中。Bedrock 不可达时，带图片或文本文档的请求会失败，与纯文本请求一样。文档文本无法改写，因此本应掩码文档内容的策略会改为拦截请求；`mask_request_content` 只作用于消息文本。嵌套超过三层的文档会被拒绝，Bedrock `/invoke` 透传请求体则不检查附件。
+
 ## 流式处理
 
 流式响应在 `post_call` 阶段扫描。默认情况下流会被缓冲：所有分块都会被暂扣，直到拼装完成的响应通过一次 ApplyGuardrail OUTPUT 扫描，因此在拦截发生前，任何被标记的内容都不会到达客户端。扫描完成前客户端看不到任何内容，随后整个响应一次性送达。

@@ -117,7 +117,7 @@ items={[
     icon: <Logo src="/img/hex/hex-logo-blue.svg" />,
     title: "Hex",
     description: "在 Hex 中分析团队每日成本，再到 LiteLLM 设置预算与路由。",
-    to: "/blog/hex-litellm-roi",
+    to: "https://docs.litellm.ai/blog/hex-litellm-roi",
   },
   {
     icon: <Logo src="/img/integrations/langfuse.png" />,

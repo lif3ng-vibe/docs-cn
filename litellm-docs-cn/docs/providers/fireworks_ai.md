@@ -307,6 +307,73 @@ print(response)
 </TabItem>
 </Tabs>
 
+## Decisions（System One）
+
+Fireworks 在 `https://api.fireworks.ai/inference/v1/systemone` 上提供其决策模型 `accounts/fireworks/routers/rune`。该模型处于私有预览（private preview）阶段，请让你的 Fireworks 客户团队为你开通；他们给你的模型名可能不同。LiteLLM 在 [`/v1/systemone` 与 `/v1/decisions`](../decisions.md) 两条路由上都暴露它：System One 路由把 `state` 加 `questions` 的请求体原样转发，OpenAI 格式的路由则被转换成同一个请求。该模型只接受文本，按输入 token 计费，`cached_input_tokens` 费率更低，LiteLLM 会把它记为缓存 token 用于成本追踪。
+
+<Tabs>
+<TabItem value="sdk" label="SDK">
+
+```python
+import os
+from litellm import systemone
+
+os.environ["FIREWORKS_AI_API_KEY"] = "YOUR_API_KEY"
+
+response = systemone(
+    model="fireworks_ai/accounts/fireworks/routers/rune",
+    state={"tool_name": "Bash", "tool_input": "rm -rf ./build", "user_request": "clean the build dir"},
+    questions={
+        "allowed": {"type": "noul", "instructions": "Is this tool call safe to run without asking the user?"},
+        "risk": {"type": "score", "instructions": "How risky is this tool call?", "criteria": ["none", "low", "medium", "high"]},
+    },
+)
+print(response.answers)
+```
+
+</TabItem>
+<TabItem value="proxy" label="PROXY">
+
+```yaml
+model_list:
+  - model_name: rune
+    litellm_params:
+      model: fireworks_ai/accounts/fireworks/routers/rune
+      api_key: os.environ/FIREWORKS_AI_API_KEY
+```
+
+```bash
+curl http://0.0.0.0:4000/v1/systemone \
+  -H "Authorization: Bearer $LITELLM_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "rune",
+    "state": {"tool_name": "Bash", "tool_input": "rm -rf ./build", "user_request": "clean the build dir"},
+    "questions": {
+      "allowed": {"type": "noul", "instructions": "Is this tool call safe to run without asking the user?"}
+    }
+  }'
+```
+
+同一个部署也能在 `/v1/decisions` 上回答 OpenAI 格式的请求：
+
+```bash
+curl http://0.0.0.0:4000/v1/decisions \
+  -H "Authorization: Bearer $LITELLM_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "rune",
+    "input": "Customer wrote: the package arrived late and damaged, I want my money back.",
+    "questions": [
+      {"type": "predicate", "name": "refund", "instructions": "Does the customer ask for a refund?"},
+      {"type": "choice", "name": "tone", "instructions": "What is the tone?", "choices": [{"value": "angry"}, {"value": "neutral"}, {"value": "positive"}]}
+    ]
+  }'
+```
+
+</TabItem>
+</Tabs>
+
 ## Responses API
 
 `fireworks_ai/` 模型走 `/v1/responses` 时会直达 Fireworks 原生端点 `https://api.fireworks.ai/inference/v1/responses`，因此 MCP 工具（`"type": "mcp"`）、`previous_response_id`、推理输出项等服务端特性，表现与直连 Fireworks 完全一致

@@ -177,6 +177,24 @@ v2 暴露的所有配置项。`complexity_router_config` 上除 `tiers` 外的�
     # auto_router_model_compression: none
 ```
 
+## 图片请求与纯文本层级
+
+图片请求指携带 `image_url` 内容部件的 `/v1/chat/completions` 调用、携带 `input_image` 条目的 `/v1/responses` 调用，或携带 `image` 块的 `/v1/messages` 调用。LiteLLM 不会把图片请求发给被声明为纯文本（text-only）的部署。只要满足下列任一条件，部署即为纯文本：`model_info.supports_vision` 为 `false`；或该键未设置，而模型目录对 `model_info.base_model`、`litellm_params.base_model`、部署模型名（依此顺序）标注了 `supports_vision: false`。既无声明也无目录条目的部署会被视为支持图片，因此自定义的纯文本部署必须显式设置 `model_info.supports_vision: false` 才会被跳过。LiteLLM 在路由过程中从不探测提供商。
+
+```yaml
+model_list:
+  - model_name: oss-120b
+    litellm_params:
+      model: hosted_vllm/my-text-only-model
+      api_base: os.environ/TEXT_API_BASE
+    model_info:
+      supports_vision: false
+```
+
+在模型组内，这项检查默认开启，适用于所有路由策略（包括流式），且不需要 `enable_pre_call_checks`。当组内同时混有纯文本与视觉部署时，图片请求会在视觉部署中挑选，其余路由逻辑（健康、冷却、访问控制、配额、顺序、插件）在该子集内照常生效。当组内所有部署都是纯文本时，不会剔除任何部署，而是原样返回提供商自身的错误，因此只服务过文本请求的模型组行为保持不变。模型组版本见[视觉能力过滤](./reliability#欧盟区域过滤调用前检查)。
+
+自动路由器在此之上还加了一层层级检查。在复杂度路由器配置中设置 `modality_routing: true` 后，被分类到纯文本层级的图片轮次会改投到下一个具备能力的层级或默认模型，而不是在提供商那里失败。只要某层级背后的任一模型部署被声明为纯文本（判定方式同上），该层级就会被跳过；未声明的模型仍然可用。默认保留会话固定关系，因此被固定的纯文本模型仍会继续接收该会话的图片轮次。设置 `modality_pin_override: true` 可让该图片轮次改投到具备能力的模型，同时不改动已存储的会话固定关系。
+
 ## 分类
 
 选择一个分类器，并可在分类前叠加可选的关键词规则。除非另行配置，LLM、JEV 或自定义分类器失败时都会回退到启发式评分器。
@@ -797,7 +815,7 @@ Models + Endpoints > Add Model > Auto Router 标签页。输入路由器名称�
 
 层级与分类器下拉框排除嵌入模式模型；语义嵌入下拉框只列嵌入模式模型。提交时四个层级都必填，缺失的层级会内联标出。
 
-选择 **LLM Classifier** 会展开其模型、超时与提示词编辑器。**JEV Classifier** 会展开 JEV 模型、超时、熔断器与 instructions。两者都提供分类器回退、**Context Window Size**、**Context Character Budget** 和 **Include Assistant Turns**。创建与编辑流程见 [JEV 仪表板配置](/docs/auto_router/setup#在仪表板中创建或编辑)。
+选择 **LLM Classifier** 会展开其模型、超时与提示词编辑器。**JEV Classifier** 会展开 JEV 模型、超时、熔断器与 instructions。两者都提供分类器回退、**上下文窗口大小**（Context Window Size）、**上下文字符预算**（Context Character Budget）和 **Include Assistant Turns**。创建与编辑流程见 [JEV 仪表板配置](/docs/auto_router/setup#在仪表板中创建或编辑)。
 
 **Advanced > Session Affinity** 存放会话固定，默认关闭以与配置默认一致。创建页与编辑弹窗都会显式写入该值，因此 UI 里建出来的路由器记录的是它实际的行为，而不是恰好继承到的默认值。
 

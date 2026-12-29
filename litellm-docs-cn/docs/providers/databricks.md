@@ -475,6 +475,44 @@ curl http://0.0.0.0:4000/v1/chat/completions \
 | `databricks/glm-latest` | GLM |
 | `databricks/glm-flash-latest` | GLM Flash |
 
+## Decisions（ai_decide）
+
+Databricks 以 [`ai_decide` AI 函数](https://docs.databricks.com/aws/en/sql/language-manual/functions/ai_decide)的形式提供 OpenJev，该函数在你的工作区的 `POST /api/2.0/ai-functions/ai-decide` 上回答决策问题。该函数处于 Beta 阶段，因此工作区管理员必须先开启 `ai_decide` 预览。LiteLLM 把它暴露在[统一决策路由](/docs/decisions)上——`/v1/systemone` 接收 System One 请求体，`/v1/decisions` 接收 OpenAI Decisions 格式——也可用作 Auto Router 分类器。把它加入 `model_list`：
+
+```yaml title="config.yaml"
+model_list:
+  - model_name: databricks-decider
+    litellm_params:
+      model: databricks/ai_decide
+      api_base: os.environ/DATABRICKS_API_BASE
+      api_key: os.environ/DATABRICKS_API_KEY
+```
+
+`DATABRICKS_API_BASE` 填 `https://<workspace-host>`。上文对话部署使用的 `/serving-endpoints` URL 同样可用，因为 LiteLLM 会在拼接 AI 函数路径之前先去掉这个后缀。LiteLLM 不会向 AI 函数发送 `model` 字段，因为它自己挑选模型。决策路由上任何其他 `databricks/<端点>` 名称仍会发往该 serving 端点的 `/invocations` 路由。
+
+```bash
+curl http://localhost:4000/v1/systemone \
+  -H "Authorization: Bearer $LITELLM_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "databricks-decider",
+    "state": "My invoice has two identical charges for the same month",
+    "questions": {
+      "is_billing": {"type": "noul", "instructions": "Is this a billing problem?"},
+      "intent": {
+        "type": "choice",
+        "instructions": "What does the customer want?",
+        "criteria": {"refund": "Money back", "explanation": "Understand the charge", "cancel": "Close the account"}
+      },
+      "urgency": {"type": "score", "instructions": "How urgent is this?", "criteria": ["low", "medium", "high"]}
+    }
+  }'
+```
+
+LiteLLM 会解开 Databricks 返回的 `response` 外层包装，因此答案以与其他决策提供商相同的结构返回，`metadata` 会保留。`noul` 答案的 `probability` 以 System One 的字段名 `noul` 返回。AI 函数不报告 token 用量，也不返回模型名，因此 `usage` 为零，花费日志按零成本把调用记录为 `databricks/ai_decide`，`/v1/systemone` 返回 `model: null`。Databricks 在你的工作区上对 AI 函数计费，且未公布单 token 价格。`/health` 会用 System One 请求探测该部署，因此不需要 `model_info.mode`。发到 `/v1/decisions` 的 OpenAI 格式请求体会以同一个 System One 请求到达 Databricks，答案再以 OpenAI 格式返回。
+
+要用同一个 AI 函数为 Auto Router 流量做路由，请按 [OSS 分类器指南](/docs/auto_router/decision_classifiers#databricks-ai-decide)的说明设置 `opensource_classifier_config.provider: databricks` 和 `model: ai_decide`。
+
 
 ## 嵌入模型
 

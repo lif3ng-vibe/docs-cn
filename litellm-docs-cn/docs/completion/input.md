@@ -335,7 +335,7 @@ messages=[{"role": "user", "content": [
 
 - `merge_reasoning_content_in_choices`: *boolean (optional)* - 针对流式响应，把 `reasoning_content` 包在 `<think>` 标签里并入 `content`，供期望在 content 中看到推理内容的客户端使用
 
-- `thought_signature_in_tool_call_id`: *boolean (optional)* <SinceVersion v="1.109.0" /> - 对于 Gemini API 与 Vertex AI 上的 Gemini 模型，设为 `false` 可让思考签名（thought signature）不进入工具调用 ID，保持 ID 足够短。参见[保持工具调用 ID 简短](../providers/gemini.md#keep-tool-call-ids-short)。
+- `thought_signature_in_tool_call_id`: *boolean (optional)* <SinceVersion v="1.109.0" /> - 对于 Gemini API 与 Vertex AI 上的 Gemini 模型，设为 `false` 可让思考签名（thought signature）不进入工具调用 ID，保持 ID 足够短。参见[保持工具调用 ID 简短](../providers/gemini.md#json-模式)。
 
 - `prompt_id`: *string (optional)* - 传给提示词管理钩子的受管提示词 ID。参见 [提示词管理](../prompt_management.md)。
 

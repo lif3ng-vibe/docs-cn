@@ -423,7 +423,7 @@ callback_settings:
 
 ### 有效的属性名
 
-两份列表在启动时都会对照下面的集合做校验，且 `include_list` 还接受 [metadata 字段内部的路径](#emit-one-value-from-a-metadata-field)。未知名称会抛出配置错误，因此一个拼写错误绝不可能静默退回到发出全部属性。有效名称是 `gen_ai.*` 核心属性、`hidden_params`，以及这些 `metadata.*` 键：
+两份列表在启动时都会对照下面的集合做校验，且 `include_list` 还接受 [metadata 字段内部的路径](#有效的属性名)。未知名称会抛出配置错误，因此一个拼写错误绝不可能静默退回到发出全部属性。有效名称是 `gen_ai.*` 核心属性、`hidden_params`，以及这些 `metadata.*` 键：
 
 - `gen_ai.operation.name`
 - `gen_ai.system`
@@ -585,7 +585,7 @@ semconv 模式下发出的操作名：`chat`（默认）、`embeddings`（调用
 
 | 属性 | 默认模式 | Semconv 模式 |
 |---|---|---|
-| `gen_ai.operation.name` | litellm 的 `call_type`（例如 `acompletion`） | semconv 操作（`chat`、`embeddings`、`text_completion`）；`pass_through_endpoints` 下的路由读作 `litellm.passthrough`，任何透传目标都可以用 [`x-litellm-operation-name`](../proxy/pass_through_cost_tracking#naming-the-operation) 指定自己的名称 |
+| `gen_ai.operation.name` | litellm 的 `call_type`（例如 `acompletion`） | semconv 操作（`chat`、`embeddings`、`text_completion`）；`pass_through_endpoints` 下的路由读作 `litellm.passthrough`，任何透传目标都可以用 [`x-litellm-operation-name`](../proxy/pass_through_cost_tracking#读回这些值) 指定自己的名称 |
 | `gen_ai.system` | 提供商名称（例如 `openai`） | 不变 |
 | `gen_ai.provider.name` | 不设置 | 提供商名称（按规范改名的 Required 属性） |
 | `gen_ai.framework` | `litellm` | `litellm` |

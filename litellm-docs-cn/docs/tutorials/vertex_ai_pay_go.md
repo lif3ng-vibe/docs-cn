@@ -15,7 +15,7 @@ LiteLLM 支持 Priority PayGo。
 
 ### 发送优先级请求
 
-传入 `service_tier="priority"`（或 `"flex"`），LiteLLM 就会替你发送下面的请求头 <SinceVersion v="1.112.0" />。[Gemini `service_tier` 文档](../providers/gemini.md#usage---service_tier)列出了全部取值。在较旧版本上，或想在整个部署上设置该请求头时，请自行发送。
+传入 `service_tier="priority"`（或 `"flex"`），LiteLLM 就会替你发送下面的请求头 <SinceVersion v="1.112.0" />。[Gemini `service_tier` 文档](../providers/gemini.md#长输出)列出了全部取值。在较旧版本上，或想在整个部署上设置该请求头时，请自行发送。
 
 使用这个请求头：
 

@@ -69,6 +69,12 @@ router_settings:
   redis_port: 1992
 ```
 
+## Kubernetes pod 发现
+
+使用[缓存感知路由](./cache_aware_routing.md)可以发现 Kubernetes headless service 背后的推理 pod，并把同一会话的请求固定到同一个 pod 上，以便复用提示词缓存。未携带显式会话 ID 的请求则采用轮询（round robin）。
+
+该指南覆盖了 `kubernetes_pod_discovery` 配置、会话 ID、重试行为、发现设置与多集群路由。
+
 ## 强制执行模型速率限制
 
 严格执行为各部署设置的 RPM/TPM 限制（每分钟请求数/每分钟 Token 数）。超出限制时，请求会在到达 LLM 提供商**之前**被拦截，并返回 `429 Too Many Requests` 错误。

@@ -11,7 +11,7 @@ import TabItem from '@theme/TabItem';
 
 ## 启用 Artifacts
 
-Artifacts 默认关闭。先把网关连接到 Postgres，再以代理管理员身份登录仪表板（Admin UI），打开 **Artifacts** 并选择 **Enable Artifacts**。之后你就可以立即[发布私有页面](../mcp_artifacts.md#publish-a-page)。
+Artifacts 默认关闭。先把网关连接到 Postgres，再以代理管理员身份登录仪表板（Admin UI），打开 **Artifacts** 并选择 **Enable Artifacts**。之后你就可以立即[发布私有页面](../mcp_artifacts.md#tools)。
 
 要在 `config.yaml` 中管理启用状态，请把下面的设置加入现有的 `general_settings`，然后重启网关。
 
@@ -30,7 +30,7 @@ general_settings:
 
 主 `/mcp` 端点会暴露内置的 `artifacts` 服务器，并受 [MCP 权限](../mcp_grant_access.md)约束。如果你把连接限制到特定服务器、某个工具集（toolset）或某个 OAuth 资源，请把 `artifacts` 纳入其范围。带有 `no-mcp-servers` 的密钥无法使用这些工具。
 
-管理员密钥在通过 MCP 发布、共享或删除时也以其所有者身份执行。要管理其他用户的页面，请使用[仪表板](./sharing.md#who-can-open-a-page)。
+管理员密钥在通过 MCP 发布、共享或删除时也以其所有者身份执行。要管理其他用户的页面，请使用[仪表板](./sharing.md#从代理查找页面)。
 
 ## 存储
 
@@ -102,5 +102,5 @@ general_settings:
 |---|---|
 | 工具可见，但发布时提示 Artifacts 已禁用 | 检查仪表板开关以及显式设置的 `artifacts_enabled` 值。仅列出工具并不能确认已启用。 |
 | 没有 Artifacts 工具 | 检查数据库连通性、密钥所属用户、服务器范围以及工具授权，然后重新连接 MCP 客户端。 |
-| 只缺 `litellm_publish_files` | 检查[共享的 Redis 与两个发布权限](./files.md#gateway-setup)。 |
+| 只缺 `litellm_publish_files` | 检查[共享的 Redis 与两个发布权限](./files.md#自定义-mcp-客户端)。 |
 | 读者无法打开链接 | 用被邀请的账户登录，检查可见性、当前成员关系与共享限制。对不存在和不可访问的页面，网关返回相同的 404。 |

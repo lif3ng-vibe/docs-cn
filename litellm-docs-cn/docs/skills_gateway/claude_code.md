@@ -12,7 +12,7 @@ description: 把 LiteLLM marketplace 添加到 Claude Code，安装公开与私�
 
 ## 开始之前
 
-把 `https://your-proxy` 替换为你的网关 URL，把 `grill-me` 替换为一个已发布的技能。要先把技能加进来，可以[在仪表板上传 ZIP 包](./dashboard.md#upload-a-skill)，或[调用 Skills Hub API](./api.md#upload-or-import)。
+把 `https://your-proxy` 替换为你的网关 URL，把 `grill-me` 替换为一个已发布的技能。要先把技能加进来，可以[在仪表板上传 ZIP 包](./dashboard.md#审阅提交)，或[调用 Skills Hub API](./api.md#浏览与下载)。
 
 ## 安装一个技能 {#quick-start}
 
@@ -96,7 +96,7 @@ curl -X POST https://your-proxy/claude-code/plugins/grill-me/disable \
 | 字段 | 说明 |
 |-------|-------------|
 | `name` | 唯一的 kebab-case 标识符（`^[a-z0-9-]+$`），用于 `/plugin install <name>@litellm`。创建时设置，之后固定不变 |
-| `source` | Claude Code 从哪里抓取技能。参见[来源格式](#source-formats) |
+| `source` | Claude Code 从哪里抓取技能。参见[来源格式](#api-reference) |
 | `description` | 在 hub 中显示的简短描述 |
 | `domain` | Skill Hub 中的一级分组（例如 `Engineering`、`Productivity`） |
 | `namespace` | domain 内的二级分组（例如 `quality`、`meetings`） |

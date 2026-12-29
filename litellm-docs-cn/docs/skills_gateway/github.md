@@ -239,7 +239,7 @@ jobs:
 
 打开 **Actions** > **LiteLLM skills**。选择 `main` 上最新的一次运行，打开 **sync** > **Sync reviewed skills**。
 
-找到 `SUBMITTED weekly-usage`。把提交 ID 发给代理管理员，在[仪表板](./dashboard.md#review-a-submission)或[通过 API](./api.md#submissions-and-approval) 审批。批准后，在同一个提交上重跑该任务。应看到 `UNCHANGED weekly-usage`。
+找到 `SUBMITTED weekly-usage`。把提交 ID 发给代理管理员，在[仪表板](./dashboard.md#发布新版本)或[通过 API](./api.md#检查提案中的文件) 审批。批准后，在同一个提交上重跑该任务。应看到 `UNCHANGED weekly-usage`。
 
 <details>
 <summary>读懂同步日志</summary>
@@ -253,9 +253,9 @@ jobs:
 | `CHECKED 0 skill(s)` | 把技能文件夹提交到 `skills/` 之下。 |
 | `HTTP 409` | 重试前先比较已发布版本与提交。 |
 
-重命名技能会创建一个新条目。删除文件夹后，已发布的技能仍然可用，直到管理员[将其下架](./access.md#make-a-skill-private)。
+重命名技能会创建一个新条目。删除文件夹后，已发布的技能仍然可用，直到管理员[将其下架](./access.md#向密钥或团队授权)。
 
-每次比较都会下载已发布的 ZIP，并计入[下载总数](./api.md#download-counts-and-history)。
+每次比较都会下载已发布的 ZIP，并计入[下载总数](./api.md#后续步骤)。
 
 </details>
 
@@ -273,4 +273,4 @@ jobs:
 ## 下一步
 
 - [选择谁可以安装技能](./access.md)。
-- [查看版本历史](./api.md#versions-and-updates)。
+- [查看版本历史](./api.md#提交与审批)。

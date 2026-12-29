@@ -13,7 +13,7 @@ import Image from '@theme/IdealImage';
 
 ### 用 `/mcp` 一次接入
 
-你不需要为每台 MCP 服务器单独配置一个客户端入口。把任意 MCP 客户端指向 `/mcp` 并配上一把 LiteLLM 密钥，它就能拿到该密钥可访问的所有服务器上的工具，每个工具名都带其服务器名前缀（例如 `github_mcp-search_issues`）。如果你的客户端只连一台服务器、且需要原始工具名，请参见[从工具名中移除服务器名](./mcp_config_reference#remove-the-server-name-from-tool-names)。
+你不需要为每台 MCP 服务器单独配置一个客户端入口。把任意 MCP 客户端指向 `/mcp` 并配上一把 LiteLLM 密钥，它就能拿到该密钥可访问的所有服务器上的工具，每个工具名都带其服务器名前缀（例如 `github_mcp-search_issues`）。如果你的客户端只连一台服务器、且需要原始工具名，请参见[从工具名中移除服务器名](./mcp_config_reference#更新保存了旧名称的客户端)。
 
 ```json title="一个入口即可访问该密钥可用的所有 MCP 服务器" showLineNumbers
 {

@@ -145,7 +145,7 @@ curl --location 'http://0.0.0.0:4000/chat/completions' \
 
 ### 决策调用
 
-<SinceVersion v="1.117.0" /> 对于[决策](../decisions)调用，span 的 output 保存调用方得到的答案，span 的 metadata 则携带 `decision_confidence`，每个返回了 `confidence` 的问题对应一个数值。键就是问题名称；若问题没有名称，或两个问题共用一个名称，则改用问题的位置作键（`"0"`、`"1"`）。开启[脱敏](#redacting-messages-and-responses)后，span 不携带任何答案，也没有 `decision_confidence`。
+<SinceVersion v="1.117.0" /> 对于[决策](../decisions)调用，span 的 output 保存调用方得到的答案，span 的 metadata 则携带 `decision_confidence`，每个返回了 `confidence` 的问题对应一个数值。键就是问题名称；若问题没有名称，或两个问题共用一个名称，则改用问题的位置作键（`"0"`、`"1"`）。开启[脱敏](#datadog-custom-metrics)后，span 不携带任何答案，也没有 `decision_confidence`。
 
 ### 脱敏消息与响应
 
@@ -339,7 +339,7 @@ LiteLLM 支持自定义以下 Datadog 环境变量
 | `POD_NAME` | Pod 名称标签（Kubernetes 部署时有用） | "unknown" | ❌ 否 |
 
 \* **直连 API（默认）时必需**：必须设置 `DD_API_KEY` 与 `DD_SITE`  
-\* **DataDog Agent 模式下可选**：设置 `LITELLM_DD_AGENT_HOST` 即启用 Agent 模式；**Datadog Logs** 不再需要 `DD_API_KEY` 与 `DD_SITE`。（**注意：Datadog LLM Observability 仍然必须设置 `DD_API_KEY`**）
+\* **DataDog Agent 模式下可选**：设置 `LITELLM_DD_AGENT_HOST` 即启用 Agent 模式；**Datadog Logs** 不再需要 `DD_API_KEY` 与 `DD_SITE`。（注意：Datadog LLM Observability 仍然必须设置 `DD_API_KEY`）
 
 ## 自动标签
 

@@ -66,7 +66,7 @@ claude plugin marketplace add http://your-litellm-proxy:4000/claude-code/marketp
 claude plugin marketplace add "http://your-litellm-proxy:4000/claude-code/marketplace.json?key=sk-..."
 ```
 
-只有当 `claude_code_marketplace_auth_required` 处于关闭状态时，`?key=` 形式才有效。如果你的代理要求市场必须携带密钥，请像[要求市场携带密钥](#require-a-key-for-the-marketplace)一节所示，通过 `settings.json` 添加。
+只有当 `claude_code_marketplace_auth_required` 处于关闭状态时，`?key=` 形式才有效。如果你的代理要求市场必须携带密钥，请像[要求市场携带密钥](#api-参考)一节所示，通过 `settings.json` 添加。
 
 <Image img={require('../../img/claude_code_marketplace/step12_cli_marketplace.jpeg')} style={{ width: '800px', height: 'auto' }} />
 
@@ -137,7 +137,7 @@ general_settings:
 
 #### GET `/claude-code/marketplace.json`
 
-返回供 Claude Code 发现用的市场目录。除非开启了 `claude_code_marketplace_auth_required`，该端点是公开的；开启后需要在请求头里携带 LiteLLM 密钥，参见[要求市场携带密钥](#require-a-key-for-the-marketplace)。该设置关闭时，不带密钥的请求列出启用的插件，带 `?key=sk-...` 的请求还会列出授予该密钥或其团队的已停用插件。设置开启时，请求头里的密钥起到同样的作用。
+返回供 Claude Code 发现用的市场目录。除非开启了 `claude_code_marketplace_auth_required`，该端点是公开的；开启后需要在请求头里携带 LiteLLM 密钥，参见[要求市场携带密钥](#api-参考)。该设置关闭时，不带密钥的请求列出启用的插件，带 `?key=sk-...` 的请求还会列出授予该密钥或其团队的已停用插件。设置开启时，请求头里的密钥起到同样的作用。
 
 ```bash
 curl http://localhost:4000/claude-code/marketplace.json
@@ -259,7 +259,7 @@ curl -X DELETE http://localhost:4000/claude-code/plugins/my-plugin \
   -H "Authorization: Bearer sk-..."
 ```
 
-## 在 Claude Desktop 中自动安装插件
+## 在 Claude Desktop 中自动安装插件 {#auto-install-plugins-in-claude-desktop}
 
 <SinceVersion v="1.107.0" />
 
@@ -420,11 +420,11 @@ claude plugin install internal-tools@litellm
 ## 故障排查
 
 **插件没有出现在市场中**：
-- 确认插件在管理界面中处于**启用**状态，或者它已授予你的密钥，并且你添加市场时带了 `?key=`。只有当 `claude_code_marketplace_auth_required` 关闭时 `?key=` 参数才有效；开启后，请像[要求市场携带密钥](#require-a-key-for-the-marketplace)所示，把密钥放进市场来源的 `headers` 里
+- 确认插件在管理界面中处于**启用**状态，或者它已授予你的密钥，并且你添加市场时带了 `?key=`。只有当 `claude_code_marketplace_auth_required` 关闭时 `?key=` 参数才有效；开启后，请像[要求市场携带密钥](#api-参考)所示，把密钥放进市场来源的 `headers` 里
 - 运行 `claude plugin marketplace update litellm` 刷新目录的本地副本
 
 **添加市场时出现 `HTTP 401`**：
-- 代理开启了 `claude_code_marketplace_auth_required`，且请求头里没有拿到有效密钥。请像[要求市场携带密钥](#require-a-key-for-the-marketplace)所示，把你的 LiteLLM 密钥加进市场来源的 `headers` 里
+- 代理开启了 `claude_code_marketplace_auth_required`，且请求头里没有拿到有效密钥。请像[要求市场携带密钥](#api-参考)所示，把你的 LiteLLM 密钥加进市场来源的 `headers` 里
 
 **安装失败**：
 - 确认工程师的机器能访问该 git 仓库

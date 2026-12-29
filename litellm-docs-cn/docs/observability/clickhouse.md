@@ -6,7 +6,7 @@ description: "通过 clickhouse 回调，把 LiteLLM 的每个请求各写一行
 
 # ClickHouse
 
-`clickhouse` 回调会把代理的每个请求各写一行到你自行运行的 ClickHouse 服务器的 `spend_logs` 表中 <SinceVersion v="1.108.0" />。它同时记录成功与失败，消费金额、Token 数、密钥、团队和模型信息与 Postgres 消费日志一致，因此你可以在 ClickHouse 中查询大规模请求量，同时由 Postgres 继续承载密钥、团队和预算。代理的 `litellm_` 指标也可以经 OpenTelemetry Collector 落到同一个 ClickHouse，详见[指标](#metrics)。
+`clickhouse` 回调会把代理的每个请求各写一行到你自行运行的 ClickHouse 服务器的 `spend_logs` 表中 <SinceVersion v="1.108.0" />。它同时记录成功与失败，消费金额、Token 数、密钥、团队和模型信息与 Postgres 消费日志一致，因此你可以在 ClickHouse 中查询大规模请求量，同时由 Postgres 继续承载密钥、团队和预算。代理的 `litellm_` 指标也可以经 OpenTelemetry Collector 落到同一个 ClickHouse，详见[指标](#查询示例)。
 
 该回调与 [LiteLLM Lens](../proxy/lens/index.md) 相互独立，后者运行自己的 ClickHouse。
 
@@ -117,7 +117,7 @@ ClickHouse 的行照常写入，密钥消费、预算以及 Usage 页面背后�
 
 ## 指标
 
-设置 `prometheus_metrics_export_mode: otlp` <SinceVersion v="1.116.0" /> 后，每个代理 worker 改为通过 OTLP 推送 `litellm_` 指标，而不是提供 `/metrics` 端点；配备 [`clickhouse` exporter](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/exporter/clickhouseexporter) 的 OpenTelemetry Collector 会把这些指标写入 ClickHouse。指标与标签名称与 [Prometheus 页面](../proxy/prometheus)所列一致，[通过 OTLP 推送指标](../proxy/prometheus#push-metrics-over-otlp-instead-of-scraping)对该模式有完整说明
+设置 `prometheus_metrics_export_mode: otlp` <SinceVersion v="1.116.0" /> 后，每个代理 worker 改为通过 OTLP 推送 `litellm_` 指标，而不是提供 `/metrics` 端点；配备 [`clickhouse` exporter](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/exporter/clickhouseexporter) 的 OpenTelemetry Collector 会把这些指标写入 ClickHouse。指标与标签名称与 [Prometheus 页面](../proxy/prometheus)所列一致，[通过 OTLP 推送指标](../proxy/prometheus#将-prometheus-抓取与推理流量隔离)对该模式有完整说明
 
 ```yaml title="config.yaml"
 litellm_settings:

@@ -11,7 +11,7 @@ description: 把 Antigravity CLI 接到 LiteLLM AI 网关上的 Gemini 模型，
 
 ## 前置条件
 
-安装 Antigravity（`agy`）与 [Lite CLI](../proxy/management_cli.md#quick-start)。准备一个 HTTPS 的 LiteLLM 网关，其上有一个你能访问的 [Gemini 模型](../proxy/model_management.md)，并启用基于数据库的请求日志。你还需要[CLI 登录](../proxy/cli_sso.md)，或一个能访问该模型的 [LiteLLM 虚拟密钥](../proxy/virtual_keys.md)。
+安装 Antigravity（`agy`）与 [Lite CLI](../proxy/management_cli.md#通过-cli-认证)。准备一个 HTTPS 的 LiteLLM 网关，其上有一个你能访问的 [Gemini 模型](../proxy/model_management.md)，并启用基于数据库的请求日志。你还需要[CLI 登录](../proxy/cli_sso.md)，或一个能访问该模型的 [LiteLLM 虚拟密钥](../proxy/virtual_keys.md)。
 
 ## 1. 登录 LiteLLM
 

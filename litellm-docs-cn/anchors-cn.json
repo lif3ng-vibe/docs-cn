@@ -58,7 +58,7 @@
    "在-configyaml-中定义智能体": "h4 在 config.yaml 中定义智能体​",
    "添加-azure-ai-foundry-智能体": "h3 添加 Azure AI Foundry 智能体​",
    "添加-vertex-ai-agent-engine": "h3 添加 Vertex AI Agent Engine​",
-   "添��加-bedrock-agentcore-智能体": "h3 添加 Bedrock AgentCore 智能体​",
+   "添加-bedrock-agentcore-智能体": "h3 添加 Bedrock AgentCore 智能体​",
    "添加-langgraph-智能体": "h3 添加 LangGraph 智能体​",
    "添加-pydantic-ai-智能体": "h3 添加 Pydantic AI 智能体​",
    "协议版本": "h2 协议版本​",
@@ -258,6 +258,7 @@
    "返回改写后的消息": "h4 返回改写后的消息​",
    "litellm-配置": "h2 LiteLLM 配置​",
    "错误处理unreachable_fallback-与-fail_on_error": "h3 错误处理：unreachable_fallback 与 fail_on_error​",
+   "重试num_retries": "h3 重试：num_retries​",
    "静态与动态请求头": "h3 静态与动态请求头​",
    "示例pillar-security": "h3 示例：Pillar Security​",
    "使用方法": "h2 使用方法​",
@@ -292,7 +293,7 @@
    "缓存": "h3 缓存​",
    "模型覆盖行为": "h3 模型覆盖行为​",
    "参数合并行为": "h3 参数合并行为​",
-   "安全注意�事项": "h2 安全注意事项​",
+   "安全注意事项": "h2 安全注意事项​",
    "适用场景": "h2 适用场景​",
    "何时使用": "h2 何时使用​",
    "故障排查": "h2 故障排查​",
@@ -337,6 +338,7 @@
    "网关管理": "h3 网关管理​",
    "auto-router": "h3 Auto Router​",
    "面向智能体的文档": "h2 面向智能体的文档​",
+   "文档-mcp-服务器": "h2 文档 MCP 服务器​",
    "更多提示词": "h2 更多提示词​",
    "liteadmin-mcp": "h2 LiteAdmin MCP​",
    "lite-cli": "h2 lite CLI​",
@@ -392,13 +394,14 @@
    "流式示例": "h4 流式示例​",
    "非流式示例-1": "h4 非流式示例​",
    "流式示例-1": "h4 流式示例​",
-   "非流式示例-2": "h4 非流式示例​",
+   "�非流式示例-2": "h4 非流式示例​",
    "流式示例-2": "h4 流式示例​",
    "非流式示例-3": "h4 非流式示例​",
    "流式示例-3": "h4 流式示例​",
    "非流式示例-4": "h4 非流式示例​",
    "流式示例-4": "h4 流式示例​",
    "litellm-代理服务器": "h3 LiteLLM 代理服务器​",
+   "消息线程beta": "h2 消息线程（beta）​",
    "请求格式": "h2 请求格式​",
    "请求体示例": "h4 请求体示例​",
    "必填字段": "h4 必填字段​",
@@ -426,8 +429,8 @@
   "anchors": {
    "用-supported_endpoints-开启": "h2 用 supported_endpoints 开启​",
    "cache_control-会精简为可移植的核心字段": "h2 cache_control 会精简为可移植的核心字段​",
-   "原生-v1responses-透传": "h2 原生 /v1/responses 透传​",
-   "无状态后端上的-previous_response_id": "h3 无状态后端上的 previous_response_id​"
+   "思考与努力程度": "h2 思考与努力程度​",
+   "原生-v1responses-透传": "h2 原生 /v1/responses 透传​"
   }
  },
  "docs/anthropic_unified/structured_output/index": {
@@ -458,6 +461,7 @@
    "配置": "h2 配置​",
    "bedrock-防护栏配置": "h3 Bedrock 防护栏配置​",
    "用法": "h2 用法​",
+   "python-sdk": "h3 Python SDK​",
    "从管理界面测试": "h2 从管理界面测试​",
    "请求格式": "h2 请求格式​",
    "请求体示例": "h4 请求体示例​",
@@ -467,6 +471,51 @@
    "响应示例": "h4 响应示例​",
    "响应字段": "h4 响应字段​",
    "错误响应": "h4 错误响应​"
+  }
+ },
+ "docs/artifacts/files/index": {
+  "title": "",
+  "anchors": {
+   "发布带截图的报告": "h2 发布带截图的报告​",
+   "网关设置": "h2 网关设置​",
+   "自定义-mcp-客户端": "h2 自定义 MCP 客户端​"
+  }
+ },
+ "docs/artifacts/setup/index": {
+  "title": "",
+  "anchors": {
+   "启用-artifacts": "h2 启用 Artifacts​",
+   "哪些密钥可以使用-artifacts": "h2 哪些密钥可以使用 Artifacts​",
+   "存储": "h2 存储​",
+   "设置参考": "h2 设置参考​",
+   "防护栏与日志": "h2 防护栏与日志​",
+   "清理": "h2 清理​",
+   "故障排查": "h2 故障排查​"
+  }
+ },
+ "docs/artifacts/sharing/index": {
+  "title": "",
+  "anchors": {
+   "共享页面": "h2 共享页面​",
+   "谁可以打开页面": "h2 谁可以打开页面​",
+   "从代理查找页面": "h2 从代理查找页面​",
+   "通过代理更改访问权限": "h2 通过代理更改访问权限​"
+  }
+ },
+ "docs/artifacts/sharing-limits/index": {
+  "title": "",
+  "anchors": {
+   "查看生效的限制": "h2 查看生效的限制​",
+   "设置网关默认值与团队例外": "h2 设置网关默认值与团队例外​",
+   "删除例外": "h2 删除例外​"
+  }
+ },
+ "docs/artifacts/viewer/index": {
+  "title": "",
+  "anchors": {
+   "选择目标地址": "h2 选择目标地址​",
+   "在配置中管理目标地址": "h2 在配置中管理目标地址​",
+   "页面的展示方式": "h2 页面的展示方式​"
   }
  },
  "docs/audio_transcription/index": {
@@ -481,7 +530,8 @@
    "测试": "h3 测试​",
    "支持的提供商": "h2 支持的提供商​",
    "回退机制": "h2 回退机制​",
-   "测试回退机制": "h3 测试回退机制​"
+   "测试回退机制": "h3 测试回退机制​",
+   "企业版-litellm-代理---设置最大请求文件大小": "h2 企业版 LiteLLM 代理 - 设置最大请求文件大小​"
   }
  },
  "docs/auth_overview/index": {
@@ -491,7 +541,7 @@
    "2-litellm--后端网关向-agent-或-mcp-服务器认证": "h2 2. LiteLLM → 后端（网关向 Agent 或 MCP 服务器认证）​",
    "mcpauth_type-枚举": "h3 MCP：auth_type 枚举​",
    "a2a从-litellm_params-推断认证模式": "h3 A2A：从 litellm_params 推断认证模式​",
-   "零信�任附加层仅-mcp": "h3 零信任附加层（仅 MCP）​",
+   "零信任附加层仅-mcp": "h3 零信任附加层（仅 MCP）​",
    "3-按用户透传请求头": "h2 3. 按用户透传请求头​",
    "4-授权rbac-与访问组": "h2 4. 授权：RBAC 与访问组​",
    "5-追踪-id-与身份传递": "h2 5. 追踪 ID 与身份传递​",
@@ -517,12 +567,15 @@
   "anchors": {
    "你需要托管什么": "h2 你需要托管什么​",
    "请求上下文与数据流": "h3 请求上下文与数据流​",
+   "use-a-deployed-decision-model": "h2 使用已部署的决策模型​",
+   "vllm": "h3 vLLM​",
    "选择分类器": "h2 选择分类器​",
    "将分类器连接到网关": "h2 将分类器连接到网关​",
    "laya-self-hosted-http-server": "h3 连接 Laya​",
    "nimble-self-hosted-system-one-server": "h3 连接 Nimble​",
    "端点与认证设置": "h3 端点与认证设置​",
    "jev-托管版-typesafe-api": "h3 Jev 托管版 TypeSafe API​",
+   "databricks-ai-decide": "h3 Databricks：ai_decide AI 函数​",
    "通过仪表板配置": "h2 通过仪表板配置​",
    "configure-the-router": "h2 在 YAML 中配置路由器​",
    "测试路由并发送请求": "h2 测试路由并发送请求​",
@@ -535,6 +588,11 @@
   "title": "",
   "anchors": {
    "影子评估": "h2 影子评估​",
+   "可选的评分规则打分": "h2 可选的评分规则打分​",
+   "开启评分规则任务": "h3 开启评分规则任务​",
+   "启动评分规则任务": "h3 启动评分规则任务​",
+   "读取并解读分数": "h3 读取并解读分数​",
+   "回滚前先停止任务": "h3 回滚前先停止任务​",
    "在自己的提示词上评估-jev": "h2 在自己的提示词上评估 JEV​",
    "切换之后的节省": "h2 切换之后的节省​",
    "解读单次决策": "h2 解读单次决策​"
@@ -559,9 +617,9 @@
  "docs/auto_router/index": {
   "title": "",
   "anchors": {
+   "在仪表板中配置": "h2 在仪表板中配置​",
    "实测结果": "h2 实测结果​",
-   "快速上手": "h2 快速上手​",
-   "深入了解": "h2 深入了解​",
+   "配置与评估": "h2 配置与评估​",
    "发布博文": "h2 发布博文​"
   }
  },
@@ -579,12 +637,17 @@
    "关键词列表": "h3 关键词列表​",
    "自定义维度": "h3 自定义维度​",
    "调优启发式-v2": "h2 调优启发式 v2​",
+   "v2-如何计算成功概率": "h3 v2 如何计算成功概率​",
    "自定义训练产物仅限-yaml": "h3 自定义训练产物（仅限 YAML）​",
    "调优-llm-裁判": "h2 调优 LLM 裁判​",
    "提示词与评分标准": "h3 提示词与评分标准​",
    "失败策略与对话上下文": "h3 失败策略与对话上下文​",
    "接入自托管分类器": "h2 接入自托管分类器​",
    "自托管-openai-兼容裁判": "h3 自托管 OpenAI 兼容裁判​",
+   "使用-nvidia-nemo-switchyard": "h2 使用 NVIDIA NeMo Switchyard​",
+   "最小配置": "h3 最小配置​",
+   "带-llm-裁判的完整配置": "h3 带 LLM 裁判的完整配置​",
+   "配置选项": "h3 配置选项​",
    "预测求解器成功率": "h2 预测求解器成功率​",
    "capability-模式": "h3 Capability 模式​",
    "fuse-v2": "h3 Fuse v2​",
@@ -640,7 +703,7 @@
   "anchors": {
    "需要额外配置吗": "h2 需要额外配置吗？​",
    "在网关上启用追踪": "h2 在网关上启用追踪​",
-   "将追踪发送到-lens": "h3 将追踪发送到 Lens​",
+   "将追踪发��送到-lens": "h3 将追踪发送到 Lens​",
    "验证-auto-router-请求": "h2 验证 Auto Router 请求​",
    "可用的遥测数据": "h2 可用的遥测数据​",
    "可自恢复的分类器失败": "h3 可自恢复的分类器失败​",
@@ -658,6 +721,41 @@
    "codex": "h3 Codex​",
    "实时会话节省": "h2 实时会话节省​",
    "撤销设置": "h2 撤销设置​"
+  }
+ },
+ "docs/autorouter_sdk/classifiers/index": {
+  "title": "",
+  "anchors": {
+   "使用本地启发式": "h2 使用本地启发式​",
+   "使用-llm-分类器": "h2 使用 LLM 分类器​",
+   "把命中的关键词路由到某个层级": "h2 把命中的关键词路由到某个层级​",
+   "用-python-编写分类器": "h2 用 Python 编写分类器​"
+  }
+ },
+ "docs/autorouter_sdk/evaluation/index": {
+  "title": "",
+  "anchors": {
+   "查看选中的模型": "h2 查看选中的模型​",
+   "读取路由决策": "h2 读取路由决策​",
+   "与固定模型对比": "h2 与固定模型对比​"
+  }
+ },
+ "docs/autorouter_sdk/index": {
+  "title": "",
+  "anchors": {
+   "1-安装并设置-api-密钥": "h2 1. 安装并设置 API 密钥​",
+   "2-创建路由器": "h2 2. 创建路由器​",
+   "3-发送请求": "h2 3. 发送请求​",
+   "后续步骤": "h2 后续步骤​"
+  }
+ },
+ "docs/autorouter_sdk/routing/index": {
+  "title": "",
+  "anchors": {
+   "将模型分配到层级": "h2 将模型分配到层级​",
+   "从池中选择": "h2 从池中选择​",
+   "让对话保持在同一模型上": "h2 让对话保持在同一模型上​",
+   "处理超出模型上下文窗口的提示词": "h2 处理超出模型上下文窗口的提示词​"
   }
  },
  "docs/batches/index": {
@@ -687,10 +785,13 @@
    "batches-api-限流的工作方式": "h2 Batches API 限流的工作方式​",
    "litellm-统计哪些用量": "h3 LiteLLM 统计哪些用量​",
    "排队-token-限制": "h3 排队 Token 限制​",
+   "项目内按模型的限额": "h4 项目内按模型的限额​",
+   "每个模型的共享池": "h4 每个模型的共享池​",
+   "团队内按模型的配额": "h4 团队内按模型的配额​",
    "运行行为": "h3 运行行为​",
    "跳过输入文件预读": "h3 跳过输入文件预读​",
    "batches-api-成本追踪的工作方式": "h2 Batches API 成本追踪的工作方式​",
-   "swagger-api-参考": "h2 Swagger API 参考​"
+   "api-参考": "h2 API 参考​"
   }
  },
  "docs/bedrock_converse/index": {
@@ -729,20 +830,22 @@
    "short-prompt-chat-performance-test-results": "h2 短提示词对话性能测试结果​",
    "测试方法-2": "h3 测试方法​",
    "logging-callbacks": "h2 日志回调性能测试结果​",
-   "测试方法-3": "h3 测试方法​"
+   "测试方法-3": "h3 测试方法​",
+   "per-pod-streaming-benchmarks": "h2 单 Pod 性能测试结果​",
+   "测试方法-4": "h3 测试方法​"
   }
  },
  "docs/caching/all_caches/index": {
   "title": "",
   "anchors": {
-   "初始化缓存内存rediss3-存储桶gcs-存储桶redis-语义磁盘缓存qdrant-语义": "h2 初始化缓存：内存、Redis、S3 存储桶、GCS 存储桶、Redis 语义、磁盘缓存、Qdrant 语义​",
+   "初始化缓存内存rediss3-存储桶gcs-存储桶redis-语义qdrant-语义": "h2 初始化缓存：内存、Redis、S3 存储桶、GCS 存储桶、Redis 语义、Qdrant 语义​",
    "快速上手": "h3 快速上手​",
-   "快速上手-1": "h3 快速上手​",
    "在每次-litellm-调用时开启或关闭缓存": "h2 在每次 LiteLLM 调用时开启或关闭缓存​",
    "缓存上下文管理器启用禁用更新缓存": "h2 缓存上下文管理器：启用、禁用、更新缓存​",
    "启用缓存": "h3 启用缓存​",
    "禁用缓存": "h3 禁用缓存​",
    "更新缓存参数redis-主机端口等": "h3 更新缓存参数（Redis 主机、端口等）​",
+   "从缓存中排除调用类型": "h3 从缓存中排除调用类型​",
    "自定义缓存键": "h2 自定义缓存键​",
    "如何编写自定义的缓存读写函数": "h2 如何编写自定义的缓存读写函数​",
    "1-初始化缓存": "h3 1. 初始化缓存​",
@@ -770,6 +873,22 @@
    "流式响应的缓存": "h2 流式响应的缓存​",
    "用法": "h3 用法​",
    "用法---embedding": "h2 用法 - Embedding()​"
+  }
+ },
+ "docs/claude_code_auto_mode/index": {
+  "title": "",
+  "anchors": {
+   "配置": "h2 配置​",
+   "用决策模型作为分类器": "h3 用决策模型作为分类器​",
+   "工作原理": "h2 工作原理​",
+   "调整分类器": "h2 调整分类器​",
+   "验证": "h2 验证​",
+   "响应": "h2 响应​",
+   "非流式": "h3 非流式​",
+   "流式": "h3 流式​",
+   "分类器失败时": "h2 分类器失败时​",
+   "分类器不可用时": "h2 分类器不可用时​",
+   "成本与日志": "h2 成本与日志​"
   }
  },
  "docs/claude_code_compatibility/index": {
@@ -804,8 +923,36 @@
    "禁用上下文管理": "h2 禁用上下文管理​",
    "单次请求省略该字段": "h3 单次请求：省略该字段​",
    "按模型additional_drop_params": "h3 按模型：additional_drop_params​",
+   "clear_thinking_20251015-且不带思考": "h2 clear_thinking_20251015 且不带思考​",
    "提供商支持矩阵": "h2 提供商支持矩阵​",
    "注意事项": "h2 注意事项​"
+  }
+ },
+ "docs/compare/litellm-vs-bifrost/index": {
+  "title": "",
+  "anchors": {
+   "基准测试对比50-rps全功能开启": "h2 基准测试对比（50 RPS，全功能开启）​",
+   "功能与架构对比": "h2 功能与架构对比​",
+   "何时选-litellm-还是-bifrost": "h2 何时选 LiteLLM 还是 Bifrost​",
+   "litellm-快速上手": "h2 LiteLLM 快速上手​"
+  }
+ },
+ "docs/compare/litellm-vs-new-api/index": {
+  "title": "",
+  "anchors": {
+   "架构与能力对比": "h2 架构与能力对比​",
+   "rust-快速路径的性能": "h2 Rust 快速路径的性能​",
+   "何时选-litellm-还是-new-api": "h2 何时选 LiteLLM 还是 New API​",
+   "在-litellm-上快速接入亚太提供商": "h2 在 LiteLLM 上快速接入亚太提供商​"
+  }
+ },
+ "docs/compare/litellm-vs-openrouter/index": {
+  "title": "",
+  "anchors": {
+   "架构与功能对比": "h2 架构与功能对比​",
+   "延迟开销": "h2 延迟开销​",
+   "何时选-litellm-还是-openrouter": "h2 何时选 LiteLLM 还是 OpenRouter​",
+   "在-litellm-中使用-openrouter": "h2 在 LiteLLM 中使用 OpenRouter​"
   }
  },
  "docs/completion/anthropic_advisor_tool/index": {
@@ -874,6 +1021,14 @@
    "网络搜索工具web_search_20250305": "h3 网络搜索工具（web_search_20250305）​"
   }
  },
+ "docs/completion/developer_role/index": {
+  "title": "",
+  "anchors": {
+   "各后端收到什么": "h2 各后端收到什么​",
+   "聊天模板要求-system-消息必须置首的模型": "h2 聊天模板要求 system 消息必须置首的模型​",
+   "原生-responses-api-路由": "h2 原生 Responses API 路由​"
+  }
+ },
  "docs/completion/document_understanding/index": {
   "title": "",
   "anchors": {
@@ -891,6 +1046,7 @@
    "默认行为": "h2 默认行为​",
    "快速上手": "h2 快速上手​",
    "openai-代理用法": "h2 OpenAI 代理用法​",
+   "代理上的-claude-code-与-codex": "h3 代理上的 Claude Code 与 Codex​",
    "在-completion-中传入-drop_params": "h2 在 completion(..) 中传入 drop_params​",
    "指定要丢弃的参数": "h2 指定要丢弃的参数​",
    "移除嵌套字段": "h3 移除嵌套字段​",
@@ -903,10 +1059,10 @@
   "title": "",
   "anchors": {
    "检查模型是否支持函数调用": "h2 检查模型是否支持函数调用​",
-   "检查模型是否支持并行函数调用": "h2 检查模型是否支持并行函数调用​",
+   "检查模型是否支持并行函�数调用": "h2 检查模型是否支持并行函数调用​",
    "并行函数调用": "h2 并行函数调用​",
-   "快速上手gpt-35-turbo-1106": "h2 快速上手：gpt-3.5-turbo-1106​",
-   "完整代码使用-gpt-35-turbo-1106-的并行函数调用": "h3 完整代码：使用 gpt-3.5-turbo-1106 的并行函数调用​",
+   "快速上手": "h2 快速上手​",
+   "完整代码并行函数调用": "h3 完整代码：并行函数调用​",
    "说明并行函数调用": "h3 说明：并行函数调用​",
    "第-1-步在-litellmcompletion-中把-tools-设为-get_current_weather": "h3 第 1 步：在 litellm.completion() 中把 tools 设为 get_current_weather​",
    "第-2-步解析模型响应并执行函数": "h3 第 2 步：解析模型响应并执行函数​",
@@ -999,6 +1155,11 @@
    "vertex-ai-rag-engine": "h3 Vertex AI RAG Engine​",
    "pg-vector": "h3 PG Vector​",
    "openai-vector-stores": "h3 OpenAI Vector Stores​",
+   "配置向量存储回退": "h2 配置向量存储回退​",
+   "配置主存储与备用存储": "h3 配置主存储与备用存储​",
+   "通过统一-api-搜索": "h3 通过统一 API 搜索​",
+   "通过原生透传-api-搜索": "h3 通过原生透传 API 搜索​",
+   "故障转移冷却与响应头": "h3 故障转移、冷却与响应头​",
    "进阶用法": "h2 进阶用法​",
    "记录向量存储用量": "h3 记录向量存储用量​",
    "列出可用的向量存储": "h3 列出可用的向量存储​",
@@ -1029,13 +1190,13 @@
    "场景-a孤立工具调用缺少工具结果": "h3 场景 A：孤立工具调用（缺少工具结果）​",
    "场景-b孤立工具结果tool_call_id-无效": "h3 场景 B：孤立工具结果（tool_call_id 无效）​",
    "场景-c空消息内容": "h3 场景 C：空消息内容​",
-   "配��置": "h2 配置​",
+   "配置": "h2 配置​",
    "全局启用": "h3 全局启用​",
    "不支持按请求覆盖": "h3 不支持按请求覆盖​",
    "支持的提供商": "h2 支持的提供商​",
    "实现细节": "h2 实现细节​",
    "工作原理": "h3 工作原理​",
-   "代码位置": "h3 代码位置​",
+   "代码位�置": "h3 代码位置​",
    "日志": "h3 日志​",
    "最佳实践": "h2 最佳实践​",
    "1-在生产工作流中启用": "h3 1. 在生产工作流中启用​",
@@ -1113,6 +1274,7 @@
    "bedrock-mantle-显式缓存断点openai-gpt-56-及更新版本": "h3 Bedrock Mantle 显式缓存断点（OpenAI GPT-5.6 及更新版本）​",
    "anthropic-示例": "h3 Anthropic 示例​",
    "bedrock-示例": "h3 Bedrock 示例​",
+   "控制-bedrock-converse-缓存点": "h4 控制 Bedrock Converse 缓存点​",
    "google-ai-studio--vertex-aigemini示例": "h3 Google AI Studio / Vertex AI（Gemini）示例​",
    "vertex-ai": "h4 Vertex AI​",
    "deepseek-示例": "h3 DeepSeek 示例​",
@@ -1229,7 +1391,10 @@
    "代理始终包含流式用量信息": "h3 代理：始终包含流式用量信息​",
    "配置": "h4 配置​",
    "工作原理": "h4 工作原理​",
-   "示例": "h4 示例​"
+   "示例": "h4 示例​",
+   "代理在流式用量中包含成本": "h3 代理：在流式用量中包含成本​",
+   "配置-1": "h4 配置​",
+   "示例-1": "h4 示例​"
   }
  },
  "docs/completion/vision/index": {
@@ -1249,7 +1414,7 @@
    "litellm-python-sdk": "h3 LiteLLM Python SDK​",
    "litellm-代理proxy": "h3 LiteLLM 代理（Proxy）​",
    "支持的模型": "h2 支持的模型​",
-   "使用示例": "h2 使用示例​",
+   "使用��示例": "h2 使用示例​",
    "基础网页内容抓取": "h3 基础网页内容抓取​",
    "研究与分析": "h3 研究与分析​",
    "内容对比": "h3 内容对比​",
@@ -1275,6 +1440,7 @@
    "网络搜索成本追踪": "h2 网络搜索成本追踪​",
    "各提供商如何对网络搜索收费": "h3 各提供商如何对网络搜索收费​",
    "定价配置": "h3 定价配置​",
+   "google-的免费-grounding-额度": "h3 Google 的免费 grounding 额度​",
    "litellm-如何统计搜索用量": "h3 LiteLLM 如何统计搜索用量​"
   }
  },
@@ -1385,11 +1551,17 @@
    "基本用法": "h3 基本用法​",
    "含工具与系统消息": "h3 含工具与系统消息​",
    "响应格式": "h3 响应格式​",
-   "回退行为": "h3 回退行为​",
+   "sdk-回退行为": "h3 SDK 回退行为​",
    "bedrock-claude-模型": "h3 Bedrock Claude 模型​",
    "代理用法": "h2 代理用法​",
    "openai-格式v1responsesinput_tokens": "h3 OpenAI 格式：/v1/responses/input_tokens​",
    "anthropic-格式v1messagescount_tokens": "h3 Anthropic 格式：/v1/messages/count_tokens​",
+   "代理错误不再返回本地估算": "h3 代理错误：不再返回本地估算​",
+   "无计数-api-模型的本地估算": "h3 无计数 API 模型的本地估算​",
+   "工具请求与-responses-api-的-framing": "h3 工具请求与 Responses API 的 framing​",
+   "自定义命名部署的分词器": "h3 自定义命名部署的分词器​",
+   "xai-grok-模型": "h3 xAI grok 模型​",
+   "azure-ai-grok": "h4 Azure AI grok​",
    "代理配置": "h2 代理配置​"
   }
  },
@@ -1423,26 +1595,55 @@
    "仍有问题": "h2 仍有问题？​"
   }
  },
+ "docs/decisions/benchmark/index": {
+  "title": "",
+  "anchors": {
+   "防护栏": "h2 防护栏​",
+   "auto-router-分类": "h2 Auto Router 分类​",
+   "llm-评审lens-signals": "h2 LLM 评审（Lens Signals）​"
+  }
+ },
  "docs/decisions/index": {
   "title": "",
   "anchors": {
+   "proxy-setup": "h2 在 LiteLLM 代理中使用决策模型​",
+   "可用性与支持的特性": "h2 可用性与支持的特性​",
    "支持的提供商": "h2 支持的提供商​",
-   "自托管-laya-与-nimble": "h2 自托管 Laya 与 Nimble​",
-   "代理服务器配置": "h2 代理服务器配置​",
+   "vertex-ai": "h3 Vertex AI​",
+   "eevo": "h3 Eevo​",
+   "自托管-laya-与-nimble": "h3 自托管 Laya 与 Nimble​",
+   "基准测试": "h2 基准测试​",
    "v1decisions": "h2 /v1/decisions​",
    "图像输入": "h3 图像输入​",
+   "json-输入": "h3 JSON 输入​",
    "v1systemone": "h2 /v1/systemone​",
+   "音频与视频输入": "h2 音频与视频输入​",
+   "其他部署上的音频与视频": "h3 其他部署上的音频与视频​",
+   "typesafe-图像box-问题与长上下文": "h2 TypeSafe 图像、box 问题与长上下文​",
+   "其他部署上的-box-问题": "h3 其他部署上的 box 问题​",
    "sdk-用法": "h2 SDK 用法​",
+   "通过-litellm-代理发送决策调用": "h3 通过 LiteLLM 代理发送决策调用​",
    "限制": "h2 限制​",
    "在-admin-ui-中试用": "h2 在 Admin UI 中试用​",
    "添加决策模型": "h3 添加决策模型​",
    "decisions-演练场": "h3 Decisions 演练场​",
-   "决策路由与-typesafe-透传": "h2 决策路由与 TypeSafe 透传​"
+   "把决策模型用作防护栏": "h2 把决策模型用作防护栏​",
+   "决策路由与透传路由": "h2 决策路由与透传路由​",
+   "从-typesafe-透传迁移": "h2 从 TypeSafe 透传迁移​"
   }
  },
  "docs/default_code_snippet/index": {
   "title": "",
   "anchors": {}
+ },
+ "docs/development_stages/index": {
+  "title": "",
+  "anchors": {
+   "experimental实验阶段": "h2 Experimental（实验阶段）​",
+   "beta公测阶段": "h2 Beta（公测阶段）​",
+   "generally-available正式发布": "h2 Generally Available（正式发布）​",
+   "当前的-beta-产品": "h2 当前的 Beta 产品​"
+  }
  },
  "docs/embedding/async_embedding/index": {
   "title": "",
@@ -1556,6 +1757,13 @@
    "如何不重启就获得新模型的-day-0-支持": "h3 如何不重启就获得新模型的 day-0 支持？​"
   }
  },
+ "docs/enterprise/lts_pilot/index": {
+  "title": "",
+  "anchors": {
+   "受支�持的版本": "h2 受支持的版本​",
+   "停留在最新的-lts-补丁": "h2 停留在最新的 LTS 补丁​"
+  }
+ },
  "docs/enterprise/moving_from_oss/index": {
   "title": "",
   "anchors": {
@@ -1569,22 +1777,252 @@
    "后续步骤": "h2 后续步骤​"
   }
  },
+ "docs/enterprise/private_registry/index": {
+  "title": "",
+  "anchors": {
+   "如何使用该仓库": "h2 如何使用该仓库​",
+   "申请访问": "h2 申请访问​"
+  }
+ },
+ "docs/enterprise/private_registry_setup/index": {
+  "title": "",
+  "anchors": {
+   "凭证": "h2 凭证​",
+   "直接拉取--shell": "h2 直接拉取 / Shell​",
+   "kubernetes--helm": "h2 Kubernetes / Helm​",
+   "步骤-1创建可自动续期的镜像拉取-secret": "h3 步骤 1：创建可自动续期的镜像拉取 Secret​",
+   "步骤-2把-chart-指向私有仓库": "h3 步骤 2：把 chart 指向私有仓库​",
+   "步骤-3登录-helm-并部署": "h3 步骤 3：登录 Helm 并部署​",
+   "附录external-secrets-yaml": "h2 附录：External Secrets YAML​"
+  }
+ },
  "docs/enterprise/support/index": {
   "title": "",
   "anchors": {
    "标准支持": "h2 标准支持​",
-   "247-支持-sla": "h2 24/7 支持 SLA​",
-   "支持范围": "h2 支持范围​",
-   "报告安全漏洞": "h2 报告安全漏洞​"
+   "247-生产支持": "h2 24/7 生产支持​",
+   "支持范围": "h2 支持范围​"
   }
  },
  "docs/enterprise/version_support/index": {
   "title": "",
   "anchors": {
    "支持窗口如何滚动": "h2 支持窗口如何滚动​",
-   "为什么是四条线": "h2 为什么是四条线​",
+   "lts-支持": "h2 LTS 支持​",
+   "为什么是四�条线": "h2 为什么是四条线​",
    "查询你的版本状态": "h2 查询你的版本状态​",
    "推荐的升级做法": "h2 推荐的升级做法​"
+  }
+ },
+ "docs/errors/anthropic/authentication-error/index": {
+  "title": "",
+  "anchors": {
+   "错误负载": "h2 错误负载​",
+   "litellm-如何映射该错误": "h2 LiteLLM 如何映射该错误​",
+   "修复校验-anthropic_api_key-并配置回退部署": "h2 修复：校验 ANTHROPIC_API_KEY 并配置回退部署​",
+   "相关指南": "h2 相关指南​"
+  }
+ },
+ "docs/errors/anthropic/content-filtering-policy/index": {
+  "title": "",
+  "anchors": {
+   "错误负载": "h2 错误负载​",
+   "litellm-如何映射该错误": "h2 LiteLLM 如何映射该错误​",
+   "解决办法捕获-contentpolicyviolationerror-或配置-content_policy_fallbacks": "h2 解决办法：捕获 ContentPolicyViolationError 或配置 content_policy_fallbacks​",
+   "相关指南": "h2 相关指南​"
+  }
+ },
+ "docs/errors/anthropic/invalid-request-error/index": {
+  "title": "",
+  "anchors": {
+   "错误负载": "h2 错误负载​",
+   "litellm-如何映射该错误": "h2 LiteLLM 如何映射该错误​",
+   "修复丢弃不支持的参数并配置-context_window_fallbacks": "h2 修复：丢弃不支持的参数并配置 context_window_fallbacks​",
+   "相关指南": "h2 相关指南​"
+  }
+ },
+ "docs/errors/anthropic/overloaded-error/index": {
+  "title": "",
+  "anchors": {
+   "错误负载": "h2 错误负载​",
+   "litellm-如何映射该错误": "h2 LiteLLM 如何映射该错误​",
+   "解决办法故障转移到-aws-bedrock-或-vertex-ai-上的-claude": "h2 解决办法：故障转移到 AWS Bedrock 或 Vertex AI 上的 Claude​",
+   "相关指南": "h2 相关指南​"
+  }
+ },
+ "docs/errors/anthropic/rate-limit-error/index": {
+  "title": "",
+  "anchors": {
+   "错误负载": "h2 错误负载​",
+   "litellm-如何映射该错误": "h2 LiteLLM 如何映射该错误​",
+   "修复在多个密钥间分摊流量或溢出到-bedrock--vertex-ai": "h2 修复：在多个密钥间分摊流量，或溢出到 Bedrock / Vertex AI​",
+   "相关指南": "h2 相关指南​"
+  }
+ },
+ "docs/errors/azure/authentication-error/index": {
+  "title": "",
+  "anchors": {
+   "错误负载": "h2 错误负载​",
+   "litellm-如何映射该错误": "h2 LiteLLM 如何映射该错误​",
+   "修复让凭证与资源的认证模式保持一致api-密钥-vs-entra-id": "h2 修复：让凭证与资源的认证模式保持一致（API 密钥 vs Entra ID）​",
+   "相关指南": "h2 相关指南​"
+  }
+ },
+ "docs/errors/azure/content-filter/index": {
+  "title": "",
+  "anchors": {
+   "错误负载": "h2 错误负载​",
+   "litellm-如何映射该错误": "h2 LiteLLM 如何映射该错误​",
+   "解决办法检查-provider_specific_fields-或配置-content_policy_fallbacks": "h2 解决办法：检查 provider_specific_fields 或配置 content_policy_fallbacks​",
+   "相关指南": "h2 相关指南​"
+  }
+ },
+ "docs/errors/azure/deployment-not-found/index": {
+  "title": "",
+  "anchors": {
+   "错误负载": "h2 错误负载​",
+   "litellm-如何映射该错误": "h2 LiteLLM 如何映射该错误​",
+   "修复让部署名称基础-url-与-api-版本保持一致": "h2 修复：让部署名称、基础 URL 与 API 版本保持一致​",
+   "相关指南": "h2 相关指南​"
+  }
+ },
+ "docs/errors/azure/rate-limit-error/index": {
+  "title": "",
+  "anchors": {
+   "错误负载": "h2 错误负载​",
+   "litellm-如何映射该错误": "h2 LiteLLM 如何映射该错误​",
+   "修复ptu-到-paygo-的优先级溢出与多区域池化": "h2 修复：PTU 到 PayGo 的优先级溢出与多区域池化​",
+   "相关指南": "h2 相关指南​"
+  }
+ },
+ "docs/errors/bedrock/access-denied-exception/index": {
+  "title": "",
+  "anchors": {
+   "错误负载": "h2 错误负载​",
+   "litellm-如何映射该错误": "h2 LiteLLM 如何映射该错误​",
+   "修复核查-iam-角色区域与跨区域配置文件的权限": "h2 修复：核查 IAM 角色、区域与跨区域配置文件的权限​",
+   "相关指南": "h2 相关指南​"
+  }
+ },
+ "docs/errors/bedrock/service-unavailable-timeout/index": {
+  "title": "",
+  "anchors": {
+   "错误负载": "h2 错误负载​",
+   "litellm-如何映射该错误": "h2 LiteLLM 如何映射该错误​",
+   "修复调整超时重试与故障转移部署": "h2 修复：调整超时、重试与故障转移部署​",
+   "相关指南": "h2 相关指南​"
+  }
+ },
+ "docs/errors/bedrock/throttling-exception/index": {
+  "title": "",
+  "anchors": {
+   "错误负载": "h2 错误负载​",
+   "litellm-如何映射该错误": "h2 LiteLLM 如何映射该错误​",
+   "修复跨区域负载均衡与自动回退": "h2 修复：跨区域负载均衡与自动回退​",
+   "aws-侧的其他检查": "h2 AWS 侧的其他检查​",
+   "相关指南": "h2 相关指南​"
+  }
+ },
+ "docs/errors/bedrock/validation-exception/index": {
+  "title": "",
+  "anchors": {
+   "错误负载": "h2 错误负载​",
+   "litellm-如何映射该错误": "h2 LiteLLM 如何映射该错误​",
+   "修复丢弃不支持的参数并配置上下文窗口回退": "h2 修复：丢弃不支持的参数并配置上下文窗口回退​",
+   "修复data-retention-mode-default-is-not-available-for-this-model": "h2 修复：data retention mode 'default' is not available for this model​",
+   "修复不支持按需吞吐量": "h2 修复：不支持按需吞吐量​",
+   "相关指南": "h2 相关指南​"
+  }
+ },
+ "docs/errors/index": {
+  "title": "",
+  "anchors": {
+   "aws-bedrock": "h2 AWS Bedrock​",
+   "openai": "h2 OpenAI​",
+   "anthropic": "h2 Anthropic​",
+   "azure-openai": "h2 Azure OpenAI​",
+   "google-vertex-ai-与-gemini": "h2 Google Vertex AI 与 Gemini​"
+  }
+ },
+ "docs/errors/openai/content-policy-violation/index": {
+  "title": "",
+  "anchors": {
+   "错误负载": "h2 错误负载​",
+   "litellm-如何映射该错误": "h2 LiteLLM 如何映射该错误​",
+   "修复捕获-contentpolicyviolationerror-或配置-content_policy_fallbacks": "h2 修复：捕获 ContentPolicyViolationError 或配置 content_policy_fallbacks​",
+   "相关指南": "h2 相关指南​"
+  }
+ },
+ "docs/errors/openai/context-length-exceeded/index": {
+  "title": "",
+  "anchors": {
+   "错误负载": "h2 错误负载​",
+   "litellm-如何映射该错误": "h2 LiteLLM 如何映射该错误​",
+   "修复用-context_window_fallbacks-路由超长提示词": "h2 修复：用 context_window_fallbacks 路由超长提示词​",
+   "相关指南": "h2 相关指南​"
+  }
+ },
+ "docs/errors/openai/invalid-api-key/index": {
+  "title": "",
+  "anchors": {
+   "错误负载": "h2 错误负载​",
+   "litellm-如何映射该错误": "h2 LiteLLM 如何映射该错误​",
+   "修复规范引用环境变量避免使用过期密钥": "h2 修复：规范引用环境变量，避免使用过期密钥​",
+   "相关指南": "h2 相关指南​"
+  }
+ },
+ "docs/errors/openai/rate-limit-error/index": {
+  "title": "",
+  "anchors": {
+   "错误负载": "h2 错误负载​",
+   "litellm-如何映射该错误": "h2 LiteLLM 如何映射该错误​",
+   "修复跨部署负载均衡并跨提供商回退": "h2 修复：跨部署负载均衡，并跨提供商回退​",
+   "相关指南": "h2 相关指南​"
+  }
+ },
+ "docs/errors/openai/server-error/index": {
+  "title": "",
+  "anchors": {
+   "错误负载": "h2 错误负载​",
+   "litellm-如何映射该错误": "h2 LiteLLM 如何映射该错误​",
+   "修复配置重试冷却与提供商故障转移": "h2 修复：配置重试、冷却与提供商故障转移​",
+   "相关指南": "h2 相关指南​"
+  }
+ },
+ "docs/errors/vertex-ai/invalid-argument/index": {
+  "title": "",
+  "anchors": {
+   "错误负载": "h2 错误负载​",
+   "litellm-如何映射该错误": "h2 LiteLLM 如何映射该错误​",
+   "修复启�用-drop_params-并处理负载与政策拒绝": "h2 修复：启用 drop_params 并处理负载与政策拒绝​",
+   "相关指南": "h2 相关指南​"
+  }
+ },
+ "docs/errors/vertex-ai/not-found/index": {
+  "title": "",
+  "anchors": {
+   "错误负载": "h2 错误负载​",
+   "litellm-如何映射该错误": "h2 LiteLLM 如何映射该错误​",
+   "解决办法使用支持的-vertex_location-或-global-端点": "h2 解决办法：使用支持的 vertex_location 或 global 端点​",
+   "相关指南": "h2 相关指南​"
+  }
+ },
+ "docs/errors/vertex-ai/permission-denied/index": {
+  "title": "",
+  "anchors": {
+   "错误负载": "h2 错误负载​",
+   "litellm-如何映射该错误": "h2 LiteLLM 如何映射该错误​",
+   "解决办法授予-rolesaiplatformuser-并显式传入-vertex-凭据": "h2 解决办法：授予 roles/aiplatform.user 并显式传入 Vertex 凭据​",
+   "相关指南": "h2 相关指南​"
+  }
+ },
+ "docs/errors/vertex-ai/resource-exhausted/index": {
+  "title": "",
+  "anchors": {
+   "错误负载": "h2 错误负载​",
+   "litellm-如何映射该错误": "h2 LiteLLM 如何映射该错误​",
+   "解决办法合并多个-gcp-区域或-global并添加回退": "h2 解决办法：合并多个 GCP 区域（或 global）并添加回退​",
+   "相关指南": "h2 相关指南​"
   }
  },
  "docs/evals_api/index": {
@@ -1623,6 +2061,20 @@
    "azure-openai访问内容政策违规的内部错误": "h4 Azure OpenAI：访问内容政策违规的内部错误​",
    "实现细节": "h2 实现细节​",
    "自定义映射表": "h2 自定义映射表​"
+  }
+ },
+ "docs/extraction/index": {
+  "title": "",
+  "anchors": {
+   "支持的提供商": "h2 支持的提供商​",
+   "代理配置": "h2 代理配置​",
+   "请求": "h2 请求​",
+   "响应": "h2 响应​",
+   "图像": "h2 图像​",
+   "错误": "h2 错误​",
+   "防护栏": "h2 防护栏​",
+   "定价": "h2 定价​",
+   "sdk-用法": "h2 SDK 用法​"
   }
  },
  "docs/extras/code_quality/index": {
@@ -1702,6 +2154,19 @@
    "发起请求": "h4 发起请求​"
   }
  },
+ "docs/fallback_generalizations/index": {
+  "title": "",
+  "anchors": {
+   "看一个未映射模型的解析过程": "h2 看一个未映射模型的解析过程​",
+   "匹配的工作方式": "h2 匹配的工作方式​",
+   "路由规则": "h3 路由规则​",
+   "能力规则": "h3 能力规则​",
+   "为已映射条目补全缺失字段": "h3 为已映射条目补全缺失字段​",
+   "规则字段与校验": "h2 规则字段与校验​",
+   "自定义规则": "h2 自定义规则​",
+   "实现": "h2 实现​"
+  }
+ },
  "docs/files_endpoints/index": {
   "title": "",
   "anchors": {
@@ -1720,7 +2185,7 @@
    "vertex-ai": "h3 Vertex AI​",
    "bedrock": "h3 Bedrock​",
    "anthropic": "h3 Anthropic​",
-   "swagger-api-参考": "h2 Swagger API 参考​"
+   "api-参考": "h2 API 参考​"
   }
  },
  "docs/fine_tuning/index": {
@@ -1831,6 +2296,8 @@
   "title": "",
   "anchors": {
    "1-自定义-ca-证书包": "h2 1. 自定义 CA 证书包​",
+   "同时信任公共与内部-ca": "h3 同时信任公共与内部 CA​",
+   "在-docker-或-kubernetes-中挂载证书包": "h3 在 Docker 或 Kubernetes 中挂载证书包​",
    "2-禁用-ssl-验证": "h2 2. 禁用 SSL 验证​",
    "3-调低安全等级": "h2 3. 调低安全等级​",
    "4-证书认证": "h2 4. 证书认证​",
@@ -1851,6 +2318,7 @@
   "title": "",
   "anchors": {
    "函数": "h2 函数​",
+   "评估": "h2 评估​",
    "选项": "h2 选项​",
    "result": "h2 Result​",
    "session": "h2 Session​",
@@ -1909,6 +2377,20 @@
    "回合内的模型错误": "h2 回合内的模型错误​"
   }
  },
+ "docs/harness/evaluation/index": {
+  "title": "",
+  "anchors": {
+   "1-配置你的-ai-网关": "h2 1. 配置你的 AI 网关​",
+   "2-定义任务与目标": "h2 2. 定义任务与目标​",
+   "3-运行对比": "h2 3. 运行对比​",
+   "4-查看结果": "h2 4. 查看结果​",
+   "异步执行": "h2 异步执行​",
+   "用模型给写作或研究类任务评分": "h2 用模型给写作或研究类任务评分​",
+   "评估会改动文件的任务": "h2 评估会改动文件的任务​",
+   "选择沙箱与执行限制": "h2 选择沙箱与执行限制​",
+   "排查一次运行": "h2 排查一次运行​"
+  }
+ },
  "docs/harness/events/index": {
   "title": "",
   "anchors": {
@@ -1927,6 +2409,7 @@
    "claude-code": "h3 Claude Code​",
    "codex": "h3 Codex​",
    "opencode": "h3 OpenCode​",
+   "pi": "h3 Pi​",
    "deep-agents": "h3 Deep Agents​",
    "tool-loop": "h3 Tool Loop​",
    "5-comparing-harnesses": "h2 5. 对比 harness​",
@@ -1970,8 +2453,18 @@
  "docs/harness/permissions/index": {
   "title": "",
   "anchors": {
-   "各-harness-的支持情况": "h2 各 harness 的支持情况​",
+   "各-harness-的�支持情况": "h2 各 harness 的支持情况​",
    "审批": "h2 审批​"
+  }
+ },
+ "docs/harness/pi/index": {
+  "title": "",
+  "anchors": {
+   "安装并运行": "h2 安装并运行​",
+   "共享的智能体-api": "h2 共享的智能体 API​",
+   "权限与工具": "h2 权限与工具​",
+   "pi-选项": "h2 Pi 选项​",
+   "路由与用量核算": "h2 路由与用量核算​"
   }
  },
  "docs/harness/quickstart/index": {
@@ -2048,7 +2541,6 @@
    "使用蒙版局部重绘": "h4 使用蒙版局部重绘​",
    "外绘扩图": "h4 外绘扩图​",
    "gemini-基础图像编辑": "h4 Gemini 基础图像编辑​",
-   "支持蒙版的-imagen-图像编辑": "h4 支持蒙版的 Imagen 图像编辑​",
    "基础图像编辑-2": "h4 基础图像编辑​",
    "多图编辑-2": "h4 多图编辑​",
    "基础图像编辑-3": "h4 基础图像编辑​",
@@ -2085,7 +2577,7 @@
    "用法-3": "h4 用法​",
    "openrouter-图像生成模型": "h2 OpenRouter 图像生成模型​",
    "用法-4": "h4 用法​",
-   "openai-兼容��的图像生成模型": "h2 OpenAI 兼容的图像生成模型​",
+   "openai-兼容的图像生成模型": "h2 OpenAI 兼容的图像生成模型​",
    "用法-5": "h3 用法​",
    "bedrock-上的-stable-diffusion": "h2 Bedrock 上的 Stable Diffusion​",
    "用法-6": "h3 用法​",
@@ -2123,6 +2615,77 @@
    "下一步探索方向": "h2 下一步探索方向​"
   }
  },
+ "docs/integrations/antigravity_gateway/index": {
+  "title": "",
+  "anchors": {
+   "前置条件": "h2 前置条件​",
+   "1-登录-litellm": "h2 1. 登录 LiteLLM​",
+   "2-把-antigravity-接到网关": "h2 2. 把 Antigravity 接到网关​",
+   "3-发送提示词": "h2 3. 发送提示词​",
+   "4-在日志中查看结果": "h2 4. 在日志中查看结果​",
+   "使用虚拟密钥": "h2 使用虚拟密钥​",
+   "后续步骤": "h2 后续步骤​"
+  }
+ },
+ "docs/integrations/antigravity_subscription/index": {
+  "title": "",
+  "anchors": {
+   "前置条件": "h2 前置条件​",
+   "1-登录-litellm": "h2 1. 登录 LiteLLM​",
+   "2-把-antigravity-接到你的订阅": "h2 2. 把 Antigravity 接到你的订阅​",
+   "3-发送提示词": "h2 3. 发送提示词​",
+   "4-在日志中查看结果": "h2 4. 在日志中查看结果​",
+   "后续步骤": "h2 后续步骤​"
+  }
+ },
+ "docs/integrations/coding_tools/claude_code/index": {
+  "title": "",
+  "anchors": {}
+ },
+ "docs/integrations/coding_tools/claude_desktop_cowork/index": {
+  "title": "",
+  "anchors": {}
+ },
+ "docs/integrations/coding_tools/codex/index": {
+  "title": "",
+  "anchors": {}
+ },
+ "docs/integrations/coding_tools/cursor/index": {
+  "title": "",
+  "anchors": {}
+ },
+ "docs/integrations/coding_tools/gemini_cli/index": {
+  "title": "",
+  "anchors": {}
+ },
+ "docs/integrations/coding_tools/github_copilot/index": {
+  "title": "",
+  "anchors": {}
+ },
+ "docs/integrations/coding_tools/goose/index": {
+  "title": "",
+  "anchors": {}
+ },
+ "docs/integrations/coding_tools/openclaw/index": {
+  "title": "",
+  "anchors": {}
+ },
+ "docs/integrations/coding_tools/opencode/index": {
+  "title": "",
+  "anchors": {}
+ },
+ "docs/integrations/coding_tools/openwebui/index": {
+  "title": "",
+  "anchors": {}
+ },
+ "docs/integrations/coding_tools/qwen_code_cli/index": {
+  "title": "",
+  "anchors": {}
+ },
+ "docs/integrations/coding_tools/retool_assist/index": {
+  "title": "",
+  "anchors": {}
+ },
  "docs/integrations/community/index": {
   "title": "",
   "anchors": {
@@ -2134,11 +2697,12 @@
  "docs/integrations/index": {
   "title": "",
   "anchors": {
+   "ai-tools": "h2 AI 编程工具​",
    "可观测性observability": "h2 可观测性（observability）​",
+   "其他可观测性选项": "h3 其他可观测性选项​",
    "告警与监控": "h2 告警与监控​",
    "防护栏guardrails提供商": "h2 防护栏（guardrails）提供商​",
    "策略": "h2 策略​",
-   "ai-工具": "h2 AI 工具​",
    "agent-sdk": "h2 Agent SDK​",
    "提示词管理": "h2 提示词管理​",
    "用-ai-代理管理": "h2 用 AI 代理管理​"
@@ -2164,7 +2728,7 @@
    "示例多智能体系统": "h2 示例：多智能体系统​",
    "最佳实践": "h2 最佳实践​",
    "故障排查": "h2 故障排查​",
-   "连�接问题": "h3 连接问题​",
+   "连接问题": "h3 连接问题​",
    "配置调试": "h3 配置调试​",
    "常见代理问题": "h3 常见代理问题​",
    "api-密钥问题": "h3 API 密钥问题​",
@@ -2176,7 +2740,8 @@
  "docs/integrations/observability_integrations/index": {
   "title": "",
   "anchors": {
-   "可观测性集成": "h2 可观测性集成​"
+   "推荐的可观测性方案": "h2 推荐的可观测性方案​",
+   "observability-integrations": "h2 其他可观测性选项​"
   }
  },
  "docs/integrations/websearch_interception/index": {
@@ -2193,6 +2758,7 @@
    "配置": "h2 配置​",
    "websearch-拦截参数": "h3 WebSearch 拦截参数​",
    "提供商取值": "h3 提供商取值​",
+   "拦截所有提供商": "h3 拦截所有提供商​",
    "搜索提供商": "h2 搜索提供商​",
    "完整配置示例": "h2 完整配置示例​",
    "使用示例": "h2 使用示例​",
@@ -2224,6 +2790,11 @@
    "请求响应格式": "h2 请求/响应格式​",
    "请求参数": "h3 请求参数​",
    "响应格式": "h3 响应格式​",
+   "长解码答案超过-google-单次请求输出上限": "h2 长解码（答案超过 Google 单次请求输出上限）​",
+   "vertex-ai": "h2 Vertex AI​",
+   "vertex-ai-上的-deep-research": "h3 Vertex AI 上的 Deep Research​",
+   "在-vertex-ai-上获取取消和删除": "h3 在 Vertex AI 上获取、取消和删除​",
+   "后台任务与成本追踪": "h2 后台任务与成本追踪​",
    "调用非-interactions-api-端点interactions-到-responses-的桥接": "h2 调用非 Interactions API 端点（/interactions 到 /responses 的桥接）​",
    "python-sdk-用法": "h4 Python SDK 用法​",
    "litellm-代理用法": "h4 LiteLLM 代理用法​",
@@ -2276,7 +2847,7 @@
    "3-创建-deploymentyaml": "h4 3. 创建 deployment.yaml​",
    "4-创建-serviceyaml": "h4 4. 创建 service.yaml​",
    "5-启动服务器": "h4 5. 启动服务器​",
-   "1-为许可证与提供商密钥创建-secret": "h4 1. 为许可证与提供商密钥创建 Secret​",
+   "1-创建-secret": "h4 1. 创建 Secret​",
    "2-创建-values-enterpriseyaml": "h4 2. 创建 values-enterprise.yaml​",
    "3-使用-helm-部署": "h4 3. 使用 Helm 部署​",
    "4-将服务暴露到本地": "h4 4. 将服务暴露到本地​",
@@ -2329,6 +2900,18 @@
    "python-hugging-face-分词器": "h3 Python Hugging Face 分词器​",
    "安装体积": "h2 安装体积​",
    "与-litellm-的关系": "h2 与 litellm 的关系​"
+  }
+ },
+ "docs/live_sessions/index": {
+  "title": "",
+  "anchors": {
+   "我需要哪条语音路由": "h2 我需要哪条语音路由​",
+   "把模型加入配置": "h2 把模型加入配置​",
+   "连接": "h2 连接​",
+   "从浏览器通过-webrtc-发起会话": "h2 从浏览器通过 WebRTC 发起会话​",
+   "认证与错误": "h2 认证与错误​",
+   "花费追踪": "h2 花费追踪​",
+   "限制": "h2 限制​"
   }
  },
  "docs/load_test/index": {
@@ -2404,6 +2987,8 @@
    "静态请求头": "h3 静态请求头​",
    "服务器变量": "h3 服务器变量​",
    "固定-server_id": "h3 固定 server_id​",
+   "转发客户端-_meta": "h3 转发客户端 _meta​",
+   "跳过工具输出校验": "h3 跳过工具输出校验​",
    "mcp-实战演练": "h3 MCP 实战演练​",
    "mcp-别名": "h3 MCP 别名​",
    "将-openapi-规范转换为-mcp-服务器": "h2 将 OpenAPI 规范转换为 MCP 服务器​",
@@ -2431,8 +3016,18 @@
    "litellm-python-sdk-mcp-桥接": "h2 LiteLLM Python SDK MCP 桥接​",
    "1-列出可用的-mcp-工具": "h3 1. 列出可用的 MCP 工具​",
    "2-列出并调用-mcp-工具": "h3 2. 列出并调用 MCP 工具​",
-   "litellmexperimental_mcp_clientcall_openai_tool-的工作原理": "h4 litellm.experimental_mcp_client.call_openai_tool 的工作原理​",
+   "litellmmcp_clientcall_openai_tool-的工作原理": "h4 litellm.mcp_client.call_openai_tool 的工作原理​",
    "常见问题faq": "h2 常见问题（FAQ）​"
+  }
+ },
+ "docs/mcp_artifacts/index": {
+  "title": "",
+  "anchors": {
+   "快速上手": "h2 快速上手​",
+   "连接你的客户端": "h3 连接你的客户端​",
+   "发布页面": "h3 发布页面​",
+   "tools": "h2 从自定义客户端发布​",
+   "存储": "h2 存储​"
   }
  },
  "docs/mcp_authentication/index": {
@@ -2460,6 +3055,10 @@
    "2-将-agentcore-mcp-服务器添加到-configyaml": "h3 2. 将 AgentCore MCP 服务器添加到 config.yaml​",
    "3-启动代理": "h3 3. 启动代理​",
    "使用-mcp-工具": "h2 使用 MCP 工具​",
+   "gpu-backed-tools": "h2 为 LiteLLM MCP 网关添加 GPU 支撑的工具​",
+   "注册-mcp-端点": "h3 注册 MCP 端点​",
+   "授权并调用工具": "h3 授权并调用工具​",
+   "gpu-lambda-endpoint": "h3 通过 AgentCore Gateway 暴露 GPU Lambda 函数​",
    "配置参考": "h2 配置参考​",
    "工作原理": "h2 工作原理​",
    "使用临时凭证sts": "h2 使用临时凭证（STS）​",
@@ -2488,6 +3087,9 @@
    "protocol-version": "h2 协议版本​",
    "两层认证": "h2 两层认证​",
    "endpoint-matrix": "h2 端点矩阵​",
+   "从工具名中移除服务器名": "h2 从工具名中移除服务器名​",
+   "更新保存了旧名称的客户端": "h3 更新保存了旧名称的客户端​",
+   "工具保留服务器名的情形": "h3 工具保留服务器名的情形​",
    "transport-matrix": "h2 传输矩阵​",
    "upstream-auth-matrix": "h2 上游认证矩阵​",
    "deprecated-x-mcp-auth": "h3 已废弃：x-mcp-auth​",
@@ -2529,6 +3131,7 @@
    "per-entity-tool-level-permissions": "h2 按实体划分的工具级权限​",
    "mcp_tool_permissions-api": "h3 mcp_tool_permissions API​",
    "per-user-tool-permissions": "h3 授权给人，而非授权给凭证​",
+   "让用户的授权叠加到团队授权上": "h3 让用户的授权叠加到团队授权上​",
    "mcp-服务器级速率限制": "h2 MCP 服务器级速率限制​",
    "mcp-服务器上的全局限额": "h3 MCP 服务器上的全局限额​",
    "仪表板视图模式": "h2 仪表板视图模式​",
@@ -2557,6 +3160,7 @@
    "开放端口的问题": "h3 开放端口的问题​",
    "mcp-服务器可访问公网": "h3 MCP 服务器可访问公网​",
    "访问控制": "h3 访问控制​",
+   "禁用-prompts-或-resources": "h3 禁用 prompts 或 resources​",
    "相关文档": "h2 相关文档​"
   }
  },
@@ -2575,7 +3179,7 @@
    "1-将用户组预配为团队": "h3 1. 将用户组预配为团队​",
    "2-为该团队授予-mcp-访问权限": "h3 2. 为该团队授予 MCP 访问权限​",
    "3-给成员发放团队密钥": "h3 3. 给成员发放团队密钥​",
-   "不支持将声明�直接映射为访问权限": "h3 不支持将声明直接映射为访问权限​",
+   "不支持将声明直接映射为访问权限": "h3 不支持将声明直接映射为访问权限​",
    "密钥与团队授权如何生效": "h2 密钥与团队授权如何生效​",
    "具体示例": "h3 具体示例​",
    "相关文档": "h2 相关文档​"
@@ -2587,6 +3191,7 @@
    "mcp-防护栏支持的模式": "h3 MCP 防护栏支持的模式​",
    "配置示例": "h3 配置示例​",
    "扫描-mcp-工具结果": "h4 扫描 MCP 工具结果​",
+   "防护栏拦截-mcp-工具时让请求失败": "h3 防护栏拦截 MCP 工具时让请求失败​",
    "发现时扫描工具描述": "h3 发现时扫描工具描述​",
    "使用示例": "h3 使用示例​",
    "测试-mcp-调用前防护栏": "h4 测试 MCP 调用前防护栏​",
@@ -2606,6 +3211,8 @@
    "第二段用-jwt-bearer-获取访问令牌": "h3 第二段：用 jwt-bearer 获取访问令牌​",
    "调用-id-jag-mcp-服务器": "h2 调用 ID-JAG MCP 服务器​",
    "仅凭虚拟密钥主体令牌取自存储": "h3 仅凭虚拟密钥，主体令牌取自存储​",
+   "哪些-sso-登录会捕获断言": "h3 哪些 SSO 登录会捕获断言​",
+   "以-saml-sso-作为请求方应用": "h3 以 SAML SSO 作为请求方应用​",
    "连接时的凭证错误": "h2 连接时的凭证错误​",
    "缓存行为": "h2 缓存行为​",
    "故障排查": "h2 故障排查​"
@@ -2628,6 +3235,7 @@
    "公网来源的解析顺序": "h4 公网来源的解析顺序​",
    "allowing-additional-first-party-redirect_uri-origins": "h4 允许额外的第一方 redirect_uri 来源​",
    "为什么要有同源校验": "h4 为什么要有同源校验​",
+   "outbound-oauth-endpoint-validation-and-redirects": "h3 出站 OAuth 端点校验与重定向​",
    "机器对机器m2m认证": "h2 机器对机器（M2M）认证​",
    "配置-1": "h3 配置​",
    "界面配置": "h3 界面配置​",
@@ -2636,6 +3244,10 @@
    "工作原理-1": "h3 工作原理​",
    "使用模拟服务器测试": "h3 使用模拟服务器测试​",
    "配置参考": "h3 配置参考​",
+   "large-oauth-grants-and-redis": "h2 大型 OAuth 授权与 Redis 状态​",
+   "为-oauth-状态配置-redis": "h3 为 OAuth 状态配置 Redis​",
+   "为大型回调重定向调高反向代理限制": "h3 为大型回调重定向调高反向代理限制​",
+   "通过代理日志验证": "h3 通过代理日志验证​",
    "oauth-调试": "h2 OAuth 调试​",
    "启用调试模式": "h3 启用调试模式​",
    "读取调试响应头": "h3 读取调试响应头​",
@@ -2659,8 +3271,13 @@
    "oauth_delegate": "h2 oauth_delegate​",
    "配置-1": "h3 配置​",
    "工作原理-1": "h3 工作原理​",
+   "client-specific-metadata": "h3 提供按客户端区分的元数据​",
+   "校验公开文档": "h4 校验公开文档​",
+   "选择仪表板dashboard使用的-issuer": "h4 选择仪表板（dashboard）使用的 issuer​",
    "安全权衡-1": "h3 安全权衡​",
    "配置参考-1": "h3 配置参考​",
+   "validating-forwarded-token-audiences-and-scopes": "h2 校验转发令牌的受众与作用域​",
+   "team-attribution-on-passthrough-servers": "h2 透传服务器上的团队归属​",
    "multi-server-aggregate-requests": "h2 多服务器聚合请求​",
    "previewing-tools-in-the-admin-ui": "h2 在管理界面（Admin UI）中预览工具​",
    "intentional-limits": "h2 有意为之的限制​",
@@ -2686,6 +3303,9 @@
    "配置字段": "h3 配置字段​",
    "在其他请求头中发送交换令牌": "h3 在其他请求头中发送交换令牌​",
    "令牌交换请求": "h2 令牌交换请求​",
+   "workos-connect": "h2 WorkOS Connect​",
+   "配置令牌交换": "h3 配置令牌交换​",
+   "验证交换结果": "h3 验证交换结果​",
    "microsoft-entra-idazure-ad": "h2 Microsoft Entra ID（Azure AD）​",
    "调用-obo-mcp-服务器": "h2 调用 OBO MCP 服务器​",
    "缓存行为": "h2 缓存行为​",
@@ -2710,6 +3330,7 @@
    "为服务账号存储凭据": "h2 为服务账号存储凭据​",
    "各方式速览": "h2 各方式速览​",
    "每次请求的请求头覆盖": "h2 每次请求的请求头覆盖​",
+   "服务器上的命名账号": "h2 服务器上的命名账号​",
    "byok-服务器按用户的-api-密钥": "h2 BYOK 服务器（按用户的 API 密钥）​",
    "按用户的环境变量": "h2 按用户的环境变量​",
    "按用户的-oauth": "h2 按用户的 OAuth​",
@@ -2744,7 +3365,7 @@
    "工具命名": "h2 工具命名​",
    "1-列出-mcp-服务器": "h2 1. 列出 MCP 服务器​",
    "2-列出工具": "h2 2. 列出工具​",
-   "��所有服务器": "h3 所有服务器​",
+   "所有服务器": "h3 所有服务器​",
    "单个服务器推荐用于发现工具": "h3 单个服务器（推荐用于发现工具）​",
    "3-调用工具": "h2 3. 调用工具​",
    "请求体": "h3 请求体​",
@@ -2831,6 +3452,7 @@
    "核心特性": "h2 核心特性​",
    "身份验证": "h2 身份验证​",
    "通过-okta-或其他身份提供商单点登录": "h3 通过 Okta 或其他身份提供商单点登录​",
+   "携带或不携带虚拟密钥": "h3 携带或不携带虚拟密钥​",
    "端点": "h2 端点​",
    "通过-litellm-mcp-网关连接": "h2 通过 LiteLLM MCP 网关连接​",
    "第-1-步注册-entra-id-应用": "h3 第 1 步：注册 Entra ID 应用​",
@@ -2865,7 +3487,8 @@
    "快速上手": "h2 快速上手​",
    "为所有新密钥默认开启": "h2 为所有新密钥默认开启​",
    "工作原理": "h2 工作原理​",
-   "搜索算法": "h3 搜索算法​",
+   "排序": "h3 排序​",
+   "schema-发现端点mcpproxy": "h2 Schema 发现端点（/mcp/proxy）​",
    "前提条件": "h2 前提条件​",
    "访问控制": "h2 访问控制​",
    "工具搜索与语义过滤如何选择": "h2 工具搜索与语义过滤如何选择​"
@@ -2880,9 +3503,10 @@
    "2-打开-toolsets-标签页": "h3 2. 打开 Toolsets 标签页​",
    "3-点击-new-toolset": "h3 3. 点击 “New Toolset”​",
    "4-输入名称": "h3 4. 输入名称​",
-   "5-添加第一个工具": "h3 5. 添加第一个工具​",
-   "6-从第二个服务器添加工具": "h3 6. 从第二个服务器添加工具​",
+   "5-查找并选择工具": "h3 5. 查找并选择工具​",
+   "6-检查所选工具": "h3 6. 检查所选工具​",
    "7-创建工具集": "h3 7. 创建工具集​",
+   "编辑工具集": "h2 编辑工具集​",
    "在-playground-中使用工具集": "h2 在 Playground 中使用工具集​",
    "1-进入-playground": "h3 1. 进入 Playground​",
    "2-从-mcp-servers-中选择你的工具集": "h3 2. 从 MCP Servers 中选择你的工具集​",
@@ -2919,6 +3543,7 @@
  "docs/mcp_usage/index": {
   "title": "",
   "anchors": {
+   "用-mcp-一��次接入": "h3 用 /mcp 一次接入​",
    "在-litellm-ui-上使用": "h3 在 LiteLLM UI 上使用​",
    "通过-responses-api-使用": "h3 通过 Responses API 使用​",
    "指定-mcp-工具": "h4 指定 MCP 工具​",
@@ -2968,6 +3593,35 @@
    "错误码": "h2 错误码​"
   }
  },
+ "docs/migrate/from-portkey/index": {
+  "title": "",
+  "anchors": {
+   "功能对比": "h2 功能对比​",
+   "50-rps-下的性能": "h2 50 RPS 下的性能​",
+   "第-1-步把-x-portkey-config-翻译成-configyaml": "h2 第 1 步：把 x-portkey-config 翻译成 config.yaml​",
+   "portkey-配置迁移前": "h3 Portkey 配置（迁移前）​",
+   "litellm-configyaml迁移后": "h3 LiteLLM config.yaml（迁移后）​",
+   "第-2-步启动-litellm-网关": "h2 第 2 步：启动 LiteLLM 网关​",
+   "第-3-步更新应用客户端": "h2 第 3 步：更新应用客户端​",
+   "迁移前portkey-sdk": "h3 迁移前（Portkey SDK）​",
+   "迁移后经-litellm-使用标准-openai-sdk": "h3 迁移后（经 LiteLLM 使用标准 OpenAI SDK）​",
+   "第-4-步开启治理与可观测性": "h2 第 4 步：开启治理与可观测性​"
+  }
+ },
+ "docs/migrate/from-tensorzero/index": {
+  "title": "",
+  "anchors": {
+   "概念映射": "h2 概念映射​",
+   "第-1-步把-tensorzerotoml-翻译成-configyaml": "h2 第 1 步：把 tensorzero.toml 翻译成 config.yaml​",
+   "tensorzero-tensorzerotoml迁移前": "h3 TensorZero tensorzero.toml（迁移前）​",
+   "litellm-configyaml迁移后": "h3 LiteLLM config.yaml（迁移后）​",
+   "第-2-步启动-litellm-网关": "h2 第 2 步：启动 LiteLLM 网关​",
+   "第-3-步更新应用客户端": "h2 第 3 步：更新应用客户端​",
+   "迁移前tensorzero-python-sdk": "h3 迁移前（TensorZero Python SDK）​",
+   "迁移后经-litellm-使用标准-openai-sdk": "h3 迁移后（经 LiteLLM 使用标准 OpenAI SDK）​",
+   "第-4-步替换可观测性存储并加入治理": "h2 第 4 步：替换可观测性存储并加入治理​"
+  }
+ },
  "docs/migration/index": {
   "title": "",
   "anchors": {
@@ -2979,6 +3633,15 @@
   "anchors": {
    "新-beta-功能的引入": "h2 新 Beta 功能的引入​",
    "beta-功能转入企业版时的政策": "h2 Beta 功能转入企业版时的政策​"
+  }
+ },
+ "docs/model_latest_aliases/index": {
+  "title": "",
+  "anchors": {
+   "python-sdk": "h2 Python SDK​",
+   "ai-网关": "h2 AI 网关​",
+   "支持的别名": "h2 支持的别名​",
+   "托管别名": "h3 托管别名​"
   }
  },
  "docs/moderation/index": {
@@ -3024,6 +3687,8 @@
    "高级用法": "h2 高级用法​",
    "同时发送到-arize-与其他后端": "h3 同时发送到 Arize 与其他后端​",
    "pass-arize-spacekey-per-request": "h3 按团队与按密钥配置凭据​",
+   "send-a-teams-or-keys-traces-to-its-own-project": "h3 把团队或密钥的追踪发送到它自己的项目​",
+   "sample-a-teams-or-keys-traces": "h3 按团队或密钥抽样追踪​",
    "opentelemetry-完整参考": "h2 OpenTelemetry 完整参考​",
    "支持与交流": "h2 支持与交流​"
   }
@@ -3076,6 +3741,18 @@
    "快速开始": "h3 快速开始​"
   }
  },
+ "docs/observability/clickhouse/index": {
+  "title": "",
+  "anchors": {
+   "消费日志": "h2 消费日志​",
+   "1-创建表": "h3 1. 创建表​",
+   "2-启用回调": "h3 2. 启用回调​",
+   "每行包含的内容": "h3 每行包含的内容​",
+   "不把消费日志写入-postgres": "h3 不把消费日志写入 Postgres​",
+   "指标": "h2 指标​",
+   "查询示例": "h2 查询示例​"
+  }
+ },
  "docs/observability/cloudzero/index": {
   "title": "",
   "anchors": {
@@ -3115,6 +3792,7 @@
    "使用你的自定义回调函数": "h2 使用你的自定义回调函数​",
    "异步回调函数": "h2 异步回调函数​",
    "kwargs-里有什么": "h2 kwargs 里有什么？​",
+   "读取提供商上报的模型": "h3 读取提供商上报的模型​",
    "实用示例": "h2 实用示例​",
    "追踪-api-成本": "h3 追踪 API 成本​",
    "记录发给-llm-的输入": "h3 记录发给 LLM 的输入​",
@@ -3131,6 +3809,8 @@
    "datadog-llm-observability": "h2 Datadog LLM Observability​",
    "直连-api": "h4 直连 API​",
    "通过-datadog-agent": "h4 通过 DataDog Agent​",
+   "会话": "h3 会话​",
+   "决策调用": "h3 决策调用​",
    "脱敏消息与响应": "h3 脱敏消息与响应​",
    "datadog-custom-metrics": "h2 Datadog 自定义指标​",
    "datadog-cloud-cost-management": "h2 Datadog Cloud Cost Management​",
@@ -3151,6 +3831,7 @@
  "docs/observability/focus/index": {
   "title": "",
   "anchors": {
+   "导出列与请求计量": "h2 导出列与请求计量​",
    "概览": "h2 概览​",
    "环境变量": "h2 环境变量​",
    "通用配置": "h3 通用配置​",
@@ -3223,7 +3904,24 @@
    "缓存与速率限制": "h3 缓存与速率限制​",
    "方式-2使用回调": "h2 方式 2：使用回调​",
    "会话追踪与追踪链路": "h2 会话追踪与追踪链路​",
-   "重试与回退机�制": "h2 重试与回退机制​"
+   "重试与回退机制": "h2 重试与回退机制​"
+  }
+ },
+ "docs/observability/hex/index": {
+  "title": "",
+  "anchors": {
+   "连接-postgres": "h2 连接 Postgres​",
+   "导入团队成本模板": "h2 导入团队成本模板​",
+   "在-litellm-中完成闭环": "h2 在 LiteLLM 中完成闭环​",
+   "其他模板": "h2 其他模板​",
+   "受限视图选项": "h2 受限视图选项​",
+   "准备消费视图": "h3 准备消费视图​",
+   "在-hex-中添加连接": "h3 在 Hex 中添加连接​",
+   "导入并运行仪表板": "h3 导入并运行仪表板​",
+   "补充业务价值以计算-roi": "h2 补充业务价值以计算 ROI​",
+   "发布并保持更新": "h2 发布并保持更新​",
+   "解读指标": "h2 解读指标​",
+   "模板维护": "h2 模板维护​"
   }
  },
  "docs/observability/humanloop/index": {
@@ -3254,14 +3952,16 @@
    "高级用法": "h3 高级用法​",
    "设置自定义-generation-名称传入-metadata": "h4 设置自定义 Generation 名称，传入 Metadata​",
    "设置自定义-trace-idtrace-user-idtrace-metadatatrace-versiontrace-release-与-tags": "h4 设置自定义 Trace ID、Trace User ID、Trace Metadata、Trace Version、Trace Release 与 Tags​",
+   "langfuse_otel-的-trace-id": "h4 langfuse_otel 的 Trace ID​",
    "trace-与-generation-参数": "h4 Trace 与 Generation 参数​",
    "generation-专属参数": "h4 Generation 专属参数​",
    "多个-langfuse-项目按请求传入凭据": "h4 多个 Langfuse 项目（按请求传入凭据）​",
    "对特定调用禁用日志记录": "h4 对特定调用禁用日志记录​",
    "use-langchain-chatlitellm--langfuse": "h3 结合 LangChain ChatLiteLLM 与 Langfuse​",
    "从-langfuse-日志中脱敏消息与响应内容": "h3 从 Langfuse 日志中脱敏消息与响应内容​",
-   "对所有-langfuse-日志脱敏消息与��响应": "h4 对所有 Langfuse 日志脱敏消息与响应​",
+   "对所有-langfuse-日志脱敏消息与响应": "h4 对所有 Langfuse 日志脱敏消息与响应​",
    "对特定的-langfuse-日志脱敏消息与响应": "h4 对特定的 Langfuse 日志脱敏消息与响应​",
+   "图片与其他-base64-媒体": "h3 图片与其他 Base64 媒体​",
    "故障排查与常见错误": "h2 故障排查与常见错误​",
    "数据没有记录到-langfuse": "h3 数据没有记录到 Langfuse？​",
    "支持与交流": "h2 支持与交流​"
@@ -3270,6 +3970,21 @@
  "docs/observability/langfuse_otel_integration/index": {
   "title": "",
   "anchors": {}
+ },
+ "docs/observability/langfuse_to_otel_v2_migration/index": {
+  "title": "",
+  "anchors": {
+   "破坏性变更": "h2 破坏性变更​",
+   "迁移": "h2 迁移​",
+   "1-准备": "h3 1. 准备​",
+   "2-切换代理回调": "h3 2. 切换代理回调​",
+   "3-迁移密钥与团队回调": "h3 3. 迁移密钥与团队回调​",
+   "4-在预发环境�验证": "h3 4. 在预发环境验证​",
+   "5-灰度上线": "h3 5. 灰度上线​",
+   "回滚": "h2 回滚​",
+   "字段变化": "h2 字段变化​",
+   "改用完整追踪": "h2 改用完整追踪​"
+  }
  },
  "docs/observability/langsmith_integration/index": {
   "title": "",
@@ -3352,6 +4067,18 @@
    "相关链接": "h2 相关链接​"
   }
  },
+ "docs/observability/mixpanel/index": {
+  "title": "",
+  "anchors": {
+   "前提条件": "h2 前提条件​",
+   "快速上手": "h2 快速上手​",
+   "设置-userid": "h2 设置 user.id​",
+   "按团队与按密钥路由": "h2 按团队与按密钥路由​",
+   "提示词与补全内容": "h2 提示词与补全内容​",
+   "与其他回调共用-mixpanel": "h2 与其他回调共用 Mixpanel​",
+   "环境变量": "h2 环境变量​"
+  }
+ },
  "docs/observability/mlflow/index": {
   "title": "",
   "anchors": {
@@ -3424,6 +4151,7 @@
    "control-metric-attribute-cardinality": "h2 控制指标属性基数​",
    "丢弃高基数属性exclude_list": "h3 丢弃高基数属性（exclude_list）​",
    "只发出明确的集合include_list": "h3 只发出明确的集合（include_list）​",
+   "从-metadata-字段发出单个值": "h3 从 metadata 字段发出单个值​",
    "有效的属性名": "h3 有效的属性名​",
    "configuration-reference": "h2 配置参考​",
    "导出器与资源": "h3 导出器与资源​",
@@ -3440,7 +4168,7 @@
    "litellm代理根与-llm-span": "h4 litellm.*（代理根与 LLM span）​",
    "llm代理根与-llm-span": "h4 llm.*（代理根与 LLM span）​",
    "llmprovider原始提供商请求响应仅默认模式": "h4 llm.{provider}.*（原始提供商请求/响应，仅默认模式）​",
-   "metadata代理�根有时为-llm-span": "h4 metadata.*（代理根，有时为 LLM span）​",
+   "metadata代理根有时为-llm-span": "h4 metadata.*（代理根，有时为 LLM span）​",
    "防护栏-span-属性": "h4 防护栏 span 属性​",
    "服务钩子-span-属性": "h4 服务钩子 span 属性​",
    "异常属性": "h4 异常属性​",
@@ -3453,6 +4181,7 @@
   "title": "",
   "anchors": {
    "你会得到什么": "h2 你会得到什么​",
+   "重试与回退": "h3 重试与回退​",
    "入门": "h2 入门​",
    "1-send-traces-to-any-otlp-collector": "h3 1. 把追踪发送到任意 OTLP 收集器​",
    "send-to-more-than-one-collector": "h4 发送到多个收集器​",
@@ -3483,15 +4212,19 @@
    "signoz-会展示什么": "h4 SigNoz 会展示什么​",
    "signoz-预设添加的属性": "h4 SigNoz 预设添加的属性​",
    "配置说明-7": "h4 配置说明​",
+   "mixpanel-会展示什么": "h4 Mixpanel 会展示什么​",
+   "mixpanel-映射器添加的属性": "h4 mixpanel 映射器添加的属性​",
+   "配置说明-8": "h4 配置说明​",
    "通用-otlp-后端会展示什么": "h4 通用 OTLP 后端会展示什么​",
    "添加的属性": "h4 添加的属性​",
-   "配置说明-8": "h4 配置说明​",
-   "捕获提示词与响应": "h2 捕获提示词与响应​",
+   "配置说明-9": "h4 配置说明​",
+   "capturing-prompts--responses": "h2 捕获提示词与响应​",
    "span-attributes": "h2 Span 属性​",
    "llm-调用-span规范的-gen_ai--litellm": "h3 LLM 调用 span：规范的 gen_ai.* + litellm.*​",
    "tool-definitions-are-capped": "h4 工具定义有上限​",
    "chat-messages-are-capped": "h4 对话消息有上限​",
    "其他-span-类型": "h3 其他 span 类型​",
+   "which-guardrails-ran": "h4 运行了哪些防护栏​",
    "attribute-conventions": "h2 属性约定​",
    "openinference-tool-calls-and-metadata": "h2 OpenInference 工具调用与元数据​",
    "输出消息上的工具调用": "h3 输出消息上的工具调用​",
@@ -3499,9 +4232,17 @@
    "起作用的是映射器而不只是端点": "h3 起作用的是映射器，而不只是端点​",
    "属性预算": "h3 属性预算​",
    "request-identity-on-every-span": "h2 每个 span 上的请求身份​",
+   "各属性及其控制设置": "h3 各属性及其控制设置​",
+   "settings": "h3 设置​",
+   "request-metadata": "h3 请求元数据​",
+   "team-metadata": "h3 团队元数据​",
+   "哪些-span-携带这些属性": "h3 哪些 span 携带这些属性​",
+   "spend-logs-metadata-on-the-server-span": "h2 服务端 span 上的花费日志元数据​",
    "metrics": "h2 指标​",
+   "how-often-metrics-are-exported": "h3 指标导出频率​",
    "记录了什么": "h3 记录了什么​",
    "control-metric-attribute-cardinality": "h3 控制指标属性基数​",
+   "add-caller-metadata-keys-to-metrics": "h3 把调用方元数据键加进指标​",
    "哪些路由会被追踪": "h2 哪些路由会被追踪​",
    "per-key--per-team-credentials-multi-tenant": "h2 按密钥 / 按团队凭据（多租户）​",
    "哪些预设支持按请求凭据": "h3 哪些预设支持按请求凭据​",
@@ -3511,9 +4252,11 @@
    "同时保留你自己的副本": "h3 同时保留你自己的副本​",
    "把租户发到它自己的-langfuse-主机": "h3 把租户发到它自己的 Langfuse 主机​",
    "send-only-the-model-calls-to-langfuse": "h3 只把模型调用发送给 Langfuse​",
-   "keep-redis-and-postgres-spans-out-of-tenant-traces": "h3 不让 Redis 与 Postgres span 进入租户追踪​",
+   "choose-prompt-capture-per-tenant": "h3 按租户选择提示词捕获​",
+   "为单个团队或密钥添加请求元数据键": "h3 为单个团队或密钥添加请求元数据键​",
    "值得了解": "h3 值得了解​",
    "分布式追踪": "h2 分布式追踪​",
+   "keeping-redis-postgres-spans-out-of-traces": "h2 把 Redis/Postgres span 从追踪中排除​",
    "配置参考": "h2 配置参考​",
    "故障排查": "h2 故障排查​",
    "支持": "h2 支持​"
@@ -3605,7 +4348,7 @@
   "title": "",
   "anchors": {
    "什么是-posthog": "h2 什么是 PostHog？​",
-   "与-litellm-代理llm-网关搭配使用": "h2 与 LiteLLM 代理（LLM 网关）搭配使用​",
+   "与-litellm-代理llm-��网关搭配使用": "h2 与 LiteLLM 代理（LLM 网关）搭配使用​",
    "按团队记录日志": "h3 按团队记录日志​",
    "与-litellm-python-sdk-搭配使用": "h2 与 LiteLLM Python SDK 搭配使用​",
    "快速开始": "h3 快速开始​",
@@ -3657,7 +4400,7 @@
   "title": "",
   "anchors": {
    "日志记录": "h2 日志记录​",
-   "返��回原始响应头": "h2 返回原始响应头​"
+   "返回原始响应头": "h2 返回原始响应头​"
   }
  },
  "docs/observability/scrub_data/index": {
@@ -3749,6 +4492,22 @@
   "title": "",
   "anchors": {}
  },
+ "docs/observability/ternary/index": {
+  "title": "",
+  "anchors": {
+   "概览": "h2 概览​",
+   "前提条件": "h2 前提条件​",
+   "配置": "h2 配置​",
+   "环境变量": "h3 环境变量​",
+   "代理配置": "h3 代理配置​",
+   "工作原理": "h2 工作原理​",
+   "隐私": "h2 隐私​",
+   "成本来源估算与账单": "h2 成本来源（估算与账单）​",
+   "focus-字段映射": "h2 FOCUS 字段映射​",
+   "token-明细": "h3 Token 明细​",
+   "相关链接": "h2 相关链接​"
+  }
+ },
  "docs/observability/vantage/index": {
   "title": "",
   "anchors": {
@@ -3756,7 +4515,7 @@
    "前置要求": "h2 前置要求​",
    "通过-api-配置": "h2 通过 API 配置​",
    "1-初始化凭据": "h3 1. 初始化凭据​",
-   "2-预览数�据dry-run": "h3 2. 预览数据（dry run）​",
+   "2-预览数据dry-run": "h3 2. 预览数据（dry run）​",
    "3-导出到-vantage": "h3 3. 导出到 Vantage​",
    "4-在-vantage-中验证": "h3 4. 在 Vantage 中验证​",
    "通过环境变量配置": "h2 通过环境变量配置​",
@@ -3792,7 +4551,7 @@
    "配置参考": "h2 配置参考​",
    "数据与隐私": "h2 数据与隐私​",
    "投递行为": "h2 投递行为​",
-   "故障排查": "h2 故障排查​"
+   "故障�排查": "h2 故障排查​"
   }
  },
  "docs/ocr/index": {
@@ -3868,14 +4627,11 @@
    "概览": "h2 概览​",
    "什么时候使用": "h3 什么时候使用？​",
    "用法示例": "h2 用法示例​",
-   "assistants-api": "h3 Assistants API​",
+   "vector-stores-api": "h3 Vector Stores API​",
    "创建-azure-openai-客户端": "h4 创建 Azure OpenAI 客户端​",
-   "创建一个-assistant": "h4 创建一个 Assistant​",
-   "创建一个-thread": "h4 创建一个 Thread​",
-   "向-thread-添加一条消息": "h4 向 Thread 添加一条消息​",
-   "运行-assistant": "h4 运行 Assistant​",
-   "获取消息": "h4 获取消息​",
-   "删除-assistant": "h4 删除 Assistant​"
+   "创建一个向量存储": "h4 创建一个向量存储​",
+   "列出向量存储": "h4 列出向量存储​",
+   "删除向量存储": "h4 删除向量存储​"
   }
  },
  "docs/pass_through/azure_speech/index": {
@@ -3898,12 +4654,15 @@
    "2-用配置启动代理": "h3 2. 用配置启动代理​",
    "3-调用-bedrock-converse-端点": "h3 3. 调用 Bedrock Converse 端点​",
    "4-调用-bedrock-converse-stream-端点": "h3 4. 调用 Bedrock Converse Stream 端点​",
+   "converse-stream-上的-post_call-防护栏": "h4 /converse-stream 上的 post_call 防护栏​",
    "configyaml-下支持的-bedrock-端点": "h3 config.yaml 下支持的 Bedrock 端点​",
    "跨多个部署的负载均衡": "h3 跨多个部署的负载均衡​",
    "1-在-configyaml-中定义多个部署": "h4 1. 在 config.yaml 中定义多个部署​",
    "2-用配置启动代理-1": "h4 2. 用配置启动代理​",
    "3-调用端点请求会被自动负载均衡": "h4 3. 调用端点——请求会被自动负载均衡​",
    "在负载均衡下使用-boto3-sdk": "h4 在负载均衡下使用 boto3 SDK​",
+   "configyaml-模型上的-bedrock-防护栏": "h3 config.yaml 模型上的 Bedrock 防护栏​",
+   "来自-bedrock-请求元数据的会话-id": "h3 来自 Bedrock 请求元数据的会话 ID​",
    "示例": "h2 示例​",
    "示例-1converse-api": "h3 示例 1：Converse API​",
    "litellm-代理调用": "h4 LiteLLM 代理调用​",
@@ -3955,11 +4714,11 @@
   "title": "",
   "anchors": {
    "快速上手": "h2 快速上手​",
-   "1-把你的-cursor-api-密钥交��给代理": "h3 1. 把你的 Cursor API 密钥交给代理​",
+   "1-把你的-cursor-api-密钥交给代理": "h3 1. 把你的 Cursor API 密钥交给代理​",
    "2-启动一个-cursor-智能体": "h3 2. 启动一个 Cursor 智能体​",
    "3-查看日志": "h3 3. 查看日志​",
    "示例": "h2 示例​",
-   "�列出可用模型": "h3 列出可用模型​",
+   "列出可用模型": "h3 列出可用模型​",
    "查看智能体状态": "h3 查看智能体状态​",
    "列出所有智能体": "h3 列出所有智能体​",
    "向智能体追加后续指令": "h3 向智能体追加后续指令​",
@@ -3975,11 +4734,20 @@
    "端点": "h2 端点​",
    "配置": "h2 配置​",
    "认证": "h2 认证​",
-   "查询参数": "h2 查询参数​",
+   "�查询参数": "h2 查询参数​",
    "用法": "h2 用法​",
    "哪些会转发哪些不会": "h2 哪些会转发，哪些不会​",
    "成本追踪": "h2 成本追踪​",
    "已知限制": "h2 已知限制​"
+  }
+ },
+ "docs/pass_through/eu_jev/index": {
+  "title": "",
+  "anchors": {
+   "快速上手": "h2 快速上手​",
+   "虚拟密钥与速率限制": "h2 虚拟密钥与速率限制​",
+   "配置与管理界面admin-ui中的模型": "h2 配置与管理界面（Admin UI）中的模型​",
+   "成本追踪": "h2 成本追踪​"
   }
  },
  "docs/pass_through/gigachat/index": {
@@ -4059,14 +4827,12 @@
    "什么时候使用": "h2 什么时候使用？​",
    "用法示例": "h2 用法示例​",
    "嵌入": "h3 嵌入​",
-   "assistants-api": "h3 Assistants API​",
-   "创建-openai-客户端": "h4 创建 OpenAI 客户端​",
-   "创建一个-assistant": "h4 创建一个 Assistant​",
-   "创建一个-thread": "h4 创建一个 Thread​",
-   "向-thread-添加一条消息": "h4 向 Thread 添加一条消息​",
-   "运行-assistant": "h4 运行 Assistant​",
-   "获取消息": "h4 获取消息​",
-   "删除-assistant": "h4 删除 Assistant​"
+   "agents-api": "h3 Agents API​",
+   "创建一个会话": "h4 创建一个会话​",
+   "流式进行后续回合": "h4 流式进行后续回合​",
+   "支持的路由": "h4 支持的路由​",
+   "openai-beta-请求头的处理方式": "h4 OpenAI-Beta 请求头的处理方式​",
+   "日志与花费": "h4 日志与花费​"
   }
  },
  "docs/pass_through/tinyfish/index": {
@@ -4095,11 +4861,7 @@
  },
  "docs/pass_through/typesafe/index": {
   "title": "",
-  "anchors": {
-   "快速上手": "h2 快速上手​",
-   "try-it-in-the-admin-ui": "h2 在管理界面中试用​",
-   "成本追踪": "h2 成本追踪​"
-  }
+  "anchors": {}
  },
  "docs/pass_through/vertex_ai/index": {
   "title": "",
@@ -4115,14 +4877,14 @@
    "用法示例-2": "h2 用法示例​",
    "gemini-apigenerate-content": "h3 Gemini API（Generate Content）​",
    "embeddings-api": "h3 Embeddings API​",
-   "imagen-api": "h3 Imagen API​",
    "count-tokens-api": "h3 Token 计数 API​",
    "tuning-api": "h3 Tuning API​",
    "高级": "h2 高级​",
    "配合虚拟密钥使用": "h3 配合虚拟密钥使用​",
    "在请求头中发送-tags": "h3 在请求头中发送 tags​",
    "在-vertex-ai-上使用-anthropic-beta-特性": "h3 在 Vertex AI 上使用 Anthropic Beta 特性​",
-   "使用-x-pass--前缀转发自定义请求头": "h3 使用 x-pass- 前缀转发自定义请求头​"
+   "使用-x-pass--前缀转发自定义请求头": "h3 使用 x-pass- 前缀转发自定义请求头​",
+   "removing-anthropic-beta-values-vertex-ai-rejects": "h3 移除 Vertex AI 拒绝的 Anthropic Beta 值​"
   }
  },
  "docs/pass_through/vertex_ai_live_websocket/index": {
@@ -4135,6 +4897,7 @@
    "用法": "h2 用法​",
    "websocket-端点": "h3 WebSocket 端点​",
    "查询参数": "h3 查询参数​",
+   "固定的部署": "h3 固定的部署​",
    "连接示例": "h3 连接示例​",
    "成本追踪": "h2 成本追踪​",
    "支持的成本追踪": "h3 支持的成本追踪​",
@@ -4168,7 +4931,8 @@
    "端点": "h2 端点​",
    "示例": "h2 示例​",
    "带过滤条件的搜索": "h3 带过滤条件的搜索​",
-   "python": "h3 Python​"
+   "python": "h3 Python​",
+   "搜索回退": "h2 搜索回退​"
   }
  },
  "docs/pass_through/vllm/index": {
@@ -4176,6 +4940,7 @@
   "anchors": {
    "用法示例": "h4 用法示例​",
    "快速上手": "h2 快速上手​",
+   "向以---api-key-启动的-vllm-服务器认证": "h2 向以 --api-key 启动的 vLLM 服务器认证​",
    "示例": "h2 示例​",
    "示例-1metrics-端点": "h3 示例 1：Metrics 端点​",
    "litellm-代理调用": "h4 LiteLLM 代理调用​",
@@ -4246,7 +5011,7 @@
  "docs/projects/LiteLLM Proxy/index": {
   "title": "",
   "anchors": {
-   "litellm-proxy": "h3 LiteLLM Proxy​"
+   "litellm-代理": "h3 LiteLLM 代理​"
   }
  },
  "docs/projects/OpenInterpreter/index": {
@@ -4277,6 +5042,16 @@
   "title": "",
   "anchors": {}
  },
+ "docs/projects/SAEF/index": {
+  "title": "",
+  "anchors": {
+   "快速上手": "h2 快速上手​",
+   "选择区域": "h2 选择区域​",
+   "记录每次调用": "h2 记录每次调用​",
+   "碳排放之外的成本": "h2 碳排放之外的成本​",
+   "注意事项": "h2 注意事项​"
+  }
+ },
  "docs/projects/SalesGPT/index": {
   "title": "",
   "anchors": {}
@@ -4289,7 +5064,107 @@
   "title": "",
   "anchors": {}
  },
+ "docs/projects/agent-zero/index": {
+  "title": "",
+  "anchors": {}
+ },
+ "docs/projects/agenticseek/index": {
+  "title": "",
+  "anchors": {}
+ },
+ "docs/projects/agno/index": {
+  "title": "",
+  "anchors": {}
+ },
+ "docs/projects/aider/index": {
+  "title": "",
+  "anchors": {}
+ },
+ "docs/projects/babyagi/index": {
+  "title": "",
+  "anchors": {}
+ },
+ "docs/projects/camel/index": {
+  "title": "",
+  "anchors": {}
+ },
+ "docs/projects/caveman/index": {
+  "title": "",
+  "anchors": {}
+ },
+ "docs/projects/cognee/index": {
+  "title": "",
+  "anchors": {}
+ },
+ "docs/projects/crewai/index": {
+  "title": "",
+  "anchors": {}
+ },
+ "docs/projects/data-formulator/index": {
+  "title": "",
+  "anchors": {}
+ },
+ "docs/projects/db-gpt/index": {
+  "title": "",
+  "anchors": {}
+ },
  "docs/projects/dbally/index": {
+  "title": "",
+  "anchors": {}
+ },
+ "docs/projects/deepresearch/index": {
+  "title": "",
+  "anchors": {}
+ },
+ "docs/projects/dify/index": {
+  "title": "",
+  "anchors": {}
+ },
+ "docs/projects/dspy/index": {
+  "title": "",
+  "anchors": {}
+ },
+ "docs/projects/evidently/index": {
+  "title": "",
+  "anchors": {}
+ },
+ "docs/projects/goose/index": {
+  "title": "",
+  "anchors": {}
+ },
+ "docs/projects/gpt-researcher/index": {
+  "title": "",
+  "anchors": {}
+ },
+ "docs/projects/headroom/index": {
+  "title": "",
+  "anchors": {}
+ },
+ "docs/projects/hindsight/index": {
+  "title": "",
+  "anchors": {}
+ },
+ "docs/projects/ifixai/index": {
+  "title": "",
+  "anchors": {}
+ },
+ "docs/projects/instructor/index": {
+  "title": "",
+  "anchors": {}
+ },
+ "docs/projects/langbot/index": {
+  "title": "",
+  "anchors": {}
+ },
+ "docs/projects/langchain/index": {
+  "title": "",
+  "anchors": {}
+ },
+ "docs/projects/langflow/index": {
+  "title": "",
+  "anchors": {}
+ },
+ "docs/projects/llama_index/index": {
   "title": "",
   "anchors": {}
  },
@@ -4297,7 +5172,31 @@
   "title": "",
   "anchors": {}
  },
+ "docs/projects/lm-evaluation-harness/index": {
+  "title": "",
+  "anchors": {}
+ },
+ "docs/projects/mem0/index": {
+  "title": "",
+  "anchors": {}
+ },
+ "docs/projects/memori/index": {
+  "title": "",
+  "anchors": {}
+ },
  "docs/projects/mini-swe-agent/index": {
+  "title": "",
+  "anchors": {}
+ },
+ "docs/projects/mlflow/index": {
+  "title": "",
+  "anchors": {}
+ },
+ "docs/projects/moneyprinterturbo/index": {
+  "title": "",
+  "anchors": {}
+ },
+ "docs/projects/onyx/index": {
   "title": "",
   "anchors": {}
  },
@@ -4314,11 +5213,95 @@
    "相关资源": "h2 相关资源​"
   }
  },
+ "docs/projects/openclaw/index": {
+  "title": "",
+  "anchors": {}
+ },
+ "docs/projects/opencode/index": {
+  "title": "",
+  "anchors": {}
+ },
+ "docs/projects/openjarvis/index": {
+  "title": "",
+  "anchors": {}
+ },
+ "docs/projects/openviking/index": {
+  "title": "",
+  "anchors": {}
+ },
+ "docs/projects/opik/index": {
+  "title": "",
+  "anchors": {}
+ },
+ "docs/projects/pageindex/index": {
+  "title": "",
+  "anchors": {}
+ },
+ "docs/projects/pandas-ai/index": {
+  "title": "",
+  "anchors": {}
+ },
+ "docs/projects/parlant/index": {
+  "title": "",
+  "anchors": {}
+ },
  "docs/projects/pgai/index": {
   "title": "",
   "anchors": {}
  },
+ "docs/projects/phoenix/index": {
+  "title": "",
+  "anchors": {}
+ },
+ "docs/projects/promptfoo/index": {
+  "title": "",
+  "anchors": {}
+ },
+ "docs/projects/ragaai-catalyst/index": {
+  "title": "",
+  "anchors": {}
+ },
+ "docs/projects/rd-agent/index": {
+  "title": "",
+  "anchors": {}
+ },
+ "docs/projects/resume-matcher/index": {
+  "title": "",
+  "anchors": {}
+ },
+ "docs/projects/shell-gpt/index": {
+  "title": "",
+  "anchors": {}
+ },
+ "docs/projects/skyvern/index": {
+  "title": "",
+  "anchors": {}
+ },
  "docs/projects/smolagents/index": {
+  "title": "",
+  "anchors": {}
+ },
+ "docs/projects/storm/index": {
+  "title": "",
+  "anchors": {}
+ },
+ "docs/projects/strix/index": {
+  "title": "",
+  "anchors": {}
+ },
+ "docs/projects/swe-agent/index": {
+  "title": "",
+  "anchors": {}
+ },
+ "docs/projects/trendradar/index": {
+  "title": "",
+  "anchors": {}
+ },
+ "docs/projects/txtai/index": {
+  "title": "",
+  "anchors": {}
+ },
+ "docs/projects/voicestudio/index": {
   "title": "",
   "anchors": {}
  },
@@ -4335,6 +5318,7 @@
   "anchors": {
    "规格示例": "h3 规格示例​",
    "批处理价格键": "h3 批处理价格键​",
+   "定时生效的价格": "h3 定时生效的价格​",
    "示例": "h3 示例​",
    "anthropic-claude": "h4 Anthropic Claude​",
    "vertex-ai-gemini": "h4 Vertex AI Gemini​",
@@ -4417,7 +5401,7 @@
   "anchors": {
    "身份验证": "h2 身份验证​",
    "用法": "h2 用法​",
-   "1-设置-configyaml": "h3 1. 设置 config.yaml​",
+   "1-��设置-configyaml": "h3 1. 设置 config.yaml​",
    "2-启动代理": "h3 2. 启动代理​",
    "3-测试": "h3 3. 测试​",
    "支持的模型": "h2 支持的模型​",
@@ -4443,7 +5427,7 @@
    "静态密钥优先": "h3 静态密钥优先​",
    "改用环境变量配置": "h3 改用环境变量配置​",
    "身份源": "h3 身份源​",
-   "token-��文件默认": "h4 Token 文件（默认）​",
+   "token-文件默认": "h4 Token 文件（默认）​",
    "secret-引用默认": "h4 Secret 引用（默认）​",
    "以-litellm-作为签发方": "h4 以 LiteLLM 作为签发方​",
    "keycloak": "h4 Keycloak​",
@@ -4742,7 +5726,7 @@
    "api-密钥与配置": "h2 API 密钥与配置​",
    "用法---litellm-python-sdk": "h2 用法 - LiteLLM Python SDK​",
    "基础补全": "h3 基础补全​",
-   "使用-api-密钥参数�进行补全": "h3 使用 API 密钥参数进行补全​",
+   "使用-api-密钥参数进行补全": "h3 使用 API 密钥参数进行补全​",
    "使用-azure-ad-token-进行补全": "h3 使用 Azure AD Token 进行补全​",
    "流式传输": "h3 流式传输​",
    "工具调用": "h3 工具调用​",
@@ -4822,7 +5806,7 @@
    "用-api_version-none-不发送-api-version": "h4 用 api_version: none 不发送 api-version​",
    "azure-openai-对话补全模型": "h2 Azure OpenAI 对话补全模型​",
    "最新模型别名": "h2 最新模型别名​",
-   "azure-openai-视觉模型": "h2 Azure OpenAI 视觉模型​",
+   "azure-openai-视觉模�型": "h2 Azure OpenAI 视觉模型​",
    "用法": "h4 用法​",
    "用法使用-azure-视觉增强": "h4 用法：使用 Azure 视觉增强​",
    "o-系列模型": "h2 O 系列模型​",
@@ -5146,7 +6130,7 @@
    "从代理转发密钥团队与组织标识": "h3 从代理转发密钥、团队与组织标识​",
    "用法---函数调用--工具调用": "h2 用法 - 函数调用 / 工具调用​",
    "用法---视觉": "h2 用法 - 视觉​",
-   "用法---thinking--推理内容": "h2 用法 - \"thinking\" / 推理内容​",
+   "用�法---thinking--推理内容": "h2 用法 - \"thinking\" / 推理内容​",
    "向-anthropic-模型传递-thinking": "h3 向 Anthropic 模型传递 thinking​",
    "用法---chatcompletions-中的-bedrock-搜索引用": "h2 用法 - /chat/completions 中的 Bedrock 搜索引用​",
    "请求结构": "h3 请求结构​",
@@ -5226,7 +6210,7 @@
    "提供商特有参数": "h2 提供商特有参数​",
    "可用参数": "h3 可用参数​",
    "litellm-a2a-gateway": "h2 LiteLLM A2A Gateway​",
-   "1-注册智能体": "h3 1. 注册智能体​",
+   "1-注册智��能体": "h3 1. 注册智能体​",
    "更新或轮换凭证": "h3 更新或轮换凭证​",
    "2-通过-a2a-调用": "h3 2. 通过 A2A 调用​",
    "会话隔离": "h3 会话隔离​",
@@ -5327,7 +6311,7 @@
   "title": "",
   "anchors": {
    "支持的模型": "h2 支持的模型​",
-   "��用法": "h2 用法​",
+   "用法": "h2 用法​",
    "基本用法": "h3 基本用法​",
    "设置可选参数": "h3 设置可选参数​",
    "1-设置-configyaml": "h3 1. 设置 config.yaml​",
@@ -5497,7 +6481,7 @@
    "black-forest-labs-专属参数": "h3 Black Forest Labs 专属参数​",
    "工作原理": "h2 工作原理​",
    "入门": "h2 入门​",
-   "其他资源": "h2 其他资源​"
+   "其他�资源": "h2 其他资源​"
   }
  },
  "docs/providers/bytez/index": {
@@ -5603,10 +6587,12 @@
  "docs/providers/cloudflare_workers/index": {
   "title": "",
   "anchors": {
+   "对话与决策模型端点": "h2 对话与决策模型端点​",
    "api-密钥": "h2 API 密钥​",
    "使用示例": "h2 使用示例​",
    "使用示例流式": "h2 使用示例（流式）​",
    "支持的模型": "h2 支持的模型​",
+   "clairic-抽取": "h2 Clairic 抽取​",
    "图像生成": "h2 图像生成​"
   }
  },
@@ -5658,6 +6644,7 @@
    "2-启动代理": "h3 2. 启动代理​",
    "3-测试": "h3 3. 测试​",
    "支持的模型": "h2 支持的模型​",
+   "north-large-01-2026-的成本追踪": "h3 north-large-01-2026 的成本追踪​",
    "嵌入embedding": "h2 嵌入（embedding）​",
    "为-v3-模型设置-input_type": "h3 为 v3 模型设置 input_type​",
    "支持的嵌入模型": "h3 支持的嵌入模型​",
@@ -5674,7 +6661,7 @@
    "用法": "h2 用法​",
    "另一种用法显式传入-api-密钥": "h3 另一种用法：显式传入 API 密钥​",
    "流式用法": "h2 流式用法​",
-   "异步流式用��法": "h2 异步流式用法​",
+   "异步流式用法": "h2 异步流式用法​",
    "cometapi-模型": "h2 CometAPI 模型​",
    "环境变量": "h2 环境变量​",
    "错误处理": "h2 错误处理​"
@@ -5711,7 +6698,7 @@
    "responses-api-1": "h2 Responses API​",
    "anthropic-messages-兼容性": "h2 Anthropic Messages 兼容性​",
    "成本追踪": "h2 成本追踪​",
-   "自定义端�点": "h2 自定义端点​"
+   "自定义端点": "h2 自定义端点​"
   }
  },
  "docs/providers/coreweave/index": {
@@ -5800,6 +6787,7 @@
    "向-anthropic-模型传递-thinking": "h3 向 Anthropic 模型传递 thinking​",
    "支持的-databricks-对话补全模型": "h2 支持的 Databricks 对话补全模型​",
    "最新模型别名": "h2 最新模型别名​",
+   "decisionsai_decide": "h2 Decisions（ai_decide）​",
    "嵌入模型": "h2 嵌入模型​",
    "传递-databricks-特有参数---instruction": "h3 传递 Databricks 特有参数 - \"instruction\"​",
    "支持的-databricks-嵌入模型": "h2 支持的 Databricks 嵌入模型​"
@@ -5860,7 +6848,7 @@
    "概述": "h2 概述​",
    "快速上手": "h2 快速上手​",
    "安装": "h3 安装​",
-   "环境变��量": "h2 环境变量​",
+   "环境变量": "h2 环境变量​",
    "api-base-结构": "h2 API Base 结构​",
    "用法litellm-python-sdk": "h2 用法：LiteLLM Python SDK​",
    "非流式": "h3 非流式​",
@@ -6010,9 +6998,10 @@
    "1-在-configyaml-中设置-fireworks-ai-模型": "h3 1. 在 config.yaml 中设置 Fireworks AI 模型​",
    "2-启动代理": "h3 2. 启动代理​",
    "3-测试": "h3 3. 测试​",
+   "decisionssystem-one": "h2 Decisions（System One）​",
    "responses-api": "h2 Responses API​",
    "文档内联": "h2 文档内联​",
-   "禁用��自动添加": "h3 禁用自动添加​",
+   "禁用自动添加": "h3 禁用自动添加​",
    "推理力度reasoning-effort": "h2 推理力度（Reasoning Effort）​",
    "用户与会话归因": "h2 用户与会话归因​",
    "会话-id": "h3 会话 ID​",
@@ -6064,7 +7053,7 @@
    "文本转语音tts音频输出": "h2 文本转语音（TTS）音频输出​",
    "支持的模型": "h3 支持的模型​",
    "限制": "h3 限制​",
-   "音色��名称": "h3 音色名称​",
+   "音色名称": "h3 音色名称​",
    "快速上手": "h3 快速上手​",
    "高级用法": "h3 高级用法​",
    "语音转写speech-to-text": "h2 语音转写（Speech-to-Text）​",
@@ -6124,7 +7113,7 @@
   "title": "",
   "anchors": {
    "模型": "h2 模型​",
-   "litellm-行为": "h2 LiteLLM 行为​",
+   "litellm-行��为": "h2 LiteLLM 行为​",
    "鉴权": "h2 鉴权​"
   }
  },
@@ -6364,7 +7353,7 @@
    "支持的模型全部-groq-模型均受支持": "h2 支持的模型——全部 Groq 模型均受支持​",
    "groq-不接受的-openai-参数": "h2 Groq 不接受的 OpenAI 参数​",
    "groq-工具调用与函数调用示例": "h2 Groq 工具调用与函数调用示例​",
-   "groq-视觉示例": "h2 Groq 视觉示例​",
+   "groq-视觉��示例": "h2 Groq 视觉示例​",
    "whisper-语音转文字": "h2 Whisper 语音转文字​"
   }
  },
@@ -6375,7 +7364,7 @@
    "helicone-是什么": "h2 Helicone 是什么？​",
    "必需变量": "h2 必需变量​",
    "用法---litellm-python-sdk": "h2 用法 - LiteLLM Python SDK​",
-   "非��流式": "h3 非流式​",
+   "非流式": "h3 非流式​",
    "流式": "h3 流式​",
    "使用自定义属性": "h3 使用自定义属性​",
    "文本补全": "h3 文本补全​",
@@ -6680,7 +7669,7 @@
    "api-密钥": "h2 API 密钥​",
    "使用示例": "h2 使用示例​",
    "使用示例流式": "h2 使用示例：流式​",
-   "配合-litellm-代理服务器使用": "h2 配合 LiteLLM 代理服务器使用​",
+   "配合-litellm-代理服务器使�用": "h2 配合 LiteLLM 代理服务器使用​",
    "支持的参数": "h2 支持的参数​",
    "嵌入embedding": "h2 嵌入（Embedding）​",
    "结构化输出structured-output": "h2 结构化输出（Structured Output）​"
@@ -6719,7 +7708,7 @@
    "必需变量": "h2 必需变量​",
    "支持的模型": "h2 支持的模型​",
    "muse-voice-实时转写": "h2 Muse Voice 实时转写​",
-   "1-将模型加入配置": "h3 1. 将模型加入配置​",
+   "1-将模型加��入配置": "h3 1. 将模型加入配置​",
    "2-连接": "h3 2. 连接​",
    "3-配置会话": "h3 3. 配置会话​",
    "4-流式传输音频": "h3 4. 流式传输音频​",
@@ -6742,7 +7731,7 @@
    "必需变量": "h2 必需变量​",
    "支持的模型": "h2 支持的模型​",
    "用法litellm-python-sdk": "h2 用法：LiteLLM Python SDK​",
-   "非�流式": "h3 非流式​",
+   "非流式": "h3 非流式​",
    "流式": "h3 流式​",
    "函数调用": "h3 函数调用​",
    "工具调用": "h3 工具调用​",
@@ -6842,7 +7831,8 @@
    "音色映射": "h3 音色映射​",
    "流式输出websocket": "h4 流式输出（WebSocket）​",
    "错误处理": "h3 错误处理​",
-   "附加参数extra_body": "h4 附加参数（extra_body）​"
+   "附加参数extra_body": "h4 附加参数（extra_body）​",
+   "minimax---视频生成": "h2 MiniMax - 视频生成​"
   }
  },
  "docs/providers/mistral/index": {
@@ -6853,7 +7843,7 @@
    "使用示例流式": "h2 使用示例：流式​",
    "通过-litellm-代理使用": "h2 通过 LiteLLM 代理使用​",
    "1-在-configyaml-中配置-mistral-模型": "h3 1. 在 config.yaml 中配置 Mistral 模型​",
-   "2-启动�代理": "h3 2. 启动代理​",
+   "2-启动代理": "h3 2. 启动代理​",
    "3-测试": "h3 3. 测试​",
    "支持的模型": "h2 支持的模型​",
    "函数调用function-calling": "h2 函数调用（Function Calling）​",
@@ -6868,6 +7858,14 @@
    "使用可选参数": "h3 使用可选参数​",
    "mistral-专属参数": "h3 Mistral 专属参数​",
    "通过-litellm-代理使用-2": "h3 通过 LiteLLM 代理使用​",
+   "文本转语音": "h2 文本转语音​",
+   "sdk-用法-1": "h3 SDK 用法​",
+   "音色": "h3 音色​",
+   "响应格式": "h3 响应格式​",
+   "音色克隆": "h3 音色克隆​",
+   "不支持的参数": "h3 不支持的参数​",
+   "通过-litellm-代理使用-3": "h3 通过 LiteLLM 代理使用​",
+   "成本追踪": "h3 成本追踪​",
    "token-计数": "h2 Token 计数​",
    "文件与批处理-api": "h2 文件与批处理 API​",
    "使用示例嵌入": "h2 使用示例：嵌入​",
@@ -6878,7 +7876,7 @@
   "title": "",
   "anchors": {
    "1-在-configyaml-中添加-mistral-模型": "h2 1. 在 config.yaml 中添加 Mistral 模型​",
-   "2-上传��批处理输入文件": "h2 2. 上传批处理输入文件​",
+   "2-上传批处理输入文件": "h2 2. 上传批处理输入文件​",
    "3-创建批处理任务": "h2 3. 创建批处理任务​",
    "4-轮询批处理任务并下载输出": "h2 4. 轮询批处理任务并下载输出​",
    "列出文件": "h2 列出文件​",
@@ -6912,7 +7910,7 @@
    "用法---litellm-代理": "h2 用法 - LiteLLM 代理​",
    "最新模型别名": "h2 最新模型别名​",
    "图像与视觉支持": "h2 图像与视觉支持​",
-   "moonshot-ai-限制�与-litellm-处理方式": "h2 Moonshot AI 限制与 LiteLLM 处理方式​",
+   "moonshot-ai-限制与-litellm-处理方式": "h2 Moonshot AI 限制与 LiteLLM 处理方式​",
    "temperature-取值范围限制": "h3 Temperature 取值范围限制​",
    "temperature-与多输出组合的限制": "h3 Temperature 与多输出组合的限制​",
    "tool-choice-required-不受支持": "h3 Tool Choice \"Required\" 不受支持​"
@@ -7090,7 +8088,7 @@
    "理解模型解析": "h3 理解模型解析​",
    "api-参数": "h2 API 参数​",
    "必填参数": "h3 必填参数​",
-   "可选参��数": "h3 可选参数​",
+   "可选参数": "h3 可选参数​",
    "nvidia-专属参数": "h3 NVIDIA 专属参数​",
    "身份验证": "h2 身份验证​",
    "自定义-api-base-url": "h2 自定义 API Base URL​",
@@ -7106,6 +8104,7 @@
    "nvcfnvidia-托管": "h3 NVCF（NVIDIA 托管）​",
    "自托管无-tls": "h3 自托管（无 TLS）​",
    "自托管前置-tls-入口": "h3 自托管（前置 TLS 入口）​",
+   "仅离线模型parakeet-tdtwhisper": "h3 仅离线模型（Parakeet TDT、Whisper）​",
    "litellm-代理用法": "h2 LiteLLM 代理用法​",
    "1-将模型加入配置": "h3 1. 将模型加入配置​",
    "2-启动代理": "h3 2. 启动代理​",
@@ -7141,9 +8140,9 @@
    "嵌入模型": "h3 嵌入模型​",
    "认证": "h2 认证​",
    "方式一手动凭据": "h3 方式一：手动凭据​",
-   "方式二oci-sdk-signer": "h3 方式二：OCI SDK Signer​",
+   "方式�二oci-sdk-signer": "h3 方式二：OCI SDK Signer​",
    "区域与政府域": "h2 区域与政府域​",
-   "�用-api_base-覆盖端点": "h3 用 api_base 覆盖端点​",
+   "用-api_base-覆盖端点": "h3 用 api_base 覆盖端点​",
    "用法": "h2 用法​",
    "litellm-代理用法": "h2 LiteLLM 代理用法​",
    "1-配置-configyaml": "h3 1. 配置 config.yaml​",
@@ -7321,7 +8320,7 @@
    "python-sdk": "h3 Python SDK​",
    "litellm-网关": "h3 LiteLLM 网关​",
    "api-格式与会话": "h2 API 格式与会话​",
-   "模型与定��价": "h2 模型与定价​",
+   "模型与定价": "h2 模型与定价​",
    "配置参考": "h2 配置参考​"
   }
  },
@@ -7372,7 +8371,10 @@
    "支持的参数-1": "h3 支持的参数​",
    "用法-2": "h3 用法​",
    "带参数的高级用法-1": "h3 带参数的高级用法​",
-   "多图编辑": "h3 多图编辑​"
+   "多图编辑": "h3 多图编辑​",
+   "decisions-jev": "h2 Decisions（Jev）​",
+   "通过-v1systemone-与-v1decisions": "h3 通过 /v1/systemone 与 /v1/decisions​",
+   "通过-openrouter-透传": "h3 通过 /openrouter 透传​"
   }
  },
  "docs/providers/opensearch_vector_stores/index": {
@@ -7612,7 +8614,7 @@
    "高级解析器配置": "h3 高级解析器配置​",
    "支持的分块方法": "h2 支持的分块方法​",
    "ragflow-专属参数": "h2 RAGFlow 专属参数​",
-   "错误处理": "h2 错误处理​",
+   "�错误处理": "h2 错误处理​",
    "已知限制": "h2 已知限制​",
    "延伸阅读": "h2 延伸阅读​"
   }
@@ -7630,10 +8632,10 @@
    "3-测试": "h4 3. 测试​",
    "进阶用法---携带额外参数": "h3 进阶用法 - 携带额外参数​",
    "支持的参数": "h3 支持的参数​",
-   "使用非-openai-参数": "h3 使用非 OpenAI 参数​",
+   "使用非-openai-参��数": "h3 使用非 OpenAI 参数​",
    "支持的图像生成模型": "h3 支持的图像生成模型​",
    "图像编辑": "h2 图像编辑​",
-   "用��法---litellm-python-sdk-1": "h3 用法 - LiteLLM Python SDK​",
+   "用法---litellm-python-sdk-1": "h3 用法 - LiteLLM Python SDK​",
    "用法---litellm-代理服务器-1": "h3 用法 - LiteLLM 代理服务器​",
    "1-配置-configyaml-1": "h4 1. 配置 config.yaml​",
    "2-启动代理-1": "h4 2. 启动代理​",
@@ -7791,7 +8793,7 @@
    "快速上手": "h2 快速上手​",
    "第-1-步安装-litellm": "h3 第 1 步：安装 LiteLLM​",
    "第-2-步设置凭据": "h3 第 2 步：设置凭据​",
-   "第-3-步发起第一个请求": "h3 第 3 步：发起第一个请求​",
+   "第-3-步发起�第一个请求": "h3 第 3 步：发起第一个请求​",
    "第-4-步验证配置可选": "h3 第 4 步：验证配置（可选）​",
    "认证": "h2 认证​",
    "环境变量参考": "h3 环境变量参考​",
@@ -7872,7 +8874,7 @@
    "概述": "h2 概述​",
    "可用模型": "h2 可用模型​",
    "必需变量": "h2 必需变量​",
-   "用法---litellm-python-sdk": "h2 用法 - LiteLLM Python SDK​",
+   "用��法---litellm-python-sdk": "h2 用法 - LiteLLM Python SDK​",
    "非流式": "h3 非流式​",
    "流式": "h3 流式​",
    "函数调用": "h3 函数调用​",
@@ -8137,6 +9139,8 @@
    "从-vertex-ai-sdk-迁移到-litellmgrounding": "h4 从 Vertex AI SDK 迁移到 LiteLLM（GROUNDING）​",
    "思考--reasoning_content": "h3 思考 / reasoning_content​",
    "向-gemini-模型传递-thinking-参数": "h4 向 Gemini 模型传递 thinking 参数​",
+   "思维签名与工具调用-id": "h4 思维签名与工具调用 id​",
+   "长输出": "h3 长输出​",
    "上下文缓存": "h3 上下文缓存​",
    "统一端点": "h4 统一端点​",
    "直接调用提供商-api": "h4 直接调用提供商 API​",
@@ -8429,6 +9433,7 @@
    "截断长文档": "h3 截断长文档​",
    "图像编辑": "h2 图像编辑​",
    "向-vllm-发送视频-url": "h2 向 vLLM 发送视频 URL​",
+   "decisions": "h2 Decisions​",
    "已废弃适用于打包安装的-vllm": "h2 （已废弃）适用于打包安装的 vllm​",
    "用法---litellmcompletion": "h3 用法 - litellm.completion​",
    "批量补全": "h3 批量补全​",
@@ -8459,14 +9464,15 @@
    "使用示例": "h2 使用示例​",
    "使用示例流式": "h2 使用示例：流式​",
    "使用示例嵌入": "h2 使用示例：嵌入​",
-   "�支持的嵌入模型": "h3 支持的嵌入模型​",
+   "支持的嵌入模型": "h3 支持的嵌入模型​",
    "嵌入参数": "h3 嵌入参数​",
    "支持的模型-全部-volcengine-模型都支持": "h2 支持的模型：💥 全部 Volcengine 模型都支持​",
    "使用示例litellm-代理": "h2 使用示例：LiteLLM 代理​",
    "configyaml-配置": "h3 Config.yaml 配置​",
    "发送请求": "h3 发送请求​",
    "对话补全": "h4 对话补全​",
-   "嵌入": "h4 嵌入​"
+   "嵌入": "h4 嵌入​",
+   "视频生成": "h2 视频生成​"
   }
  },
  "docs/providers/voyage/index": {
@@ -8572,7 +9578,7 @@
    "1-在-configyaml-中添加-xai": "h2 1. 在 config.yaml 中添加 xAI​",
    "2-上传批处理输入文件": "h2 2. 上传批处理输入文件​",
    "3-创建批处理": "h2 3. 创建批处理​",
-   "4-轮询批处理并下载结果": "h2 4. 轮询批处理并下载结果​",
+   "4-轮询批处理并��下载结果": "h2 4. 轮询批处理并下载结果​",
    "列表取消与删除": "h2 列表、取消与删除​",
    "python-sdk": "h2 Python SDK​",
    "成本追踪": "h2 成本追踪​"
@@ -8670,7 +9676,7 @@
    "用量仪表板的可见性": "h2 用量仪表板的可见性​",
    "每种角色能做什么": "h2 每种角色能做什么？​",
    "全局代理角色-1": "h2 全局代理角色​",
-   "代理管理员proxy-admin完全访问": "h3 代理管理员（Proxy Admin）：完全访问​",
+   "代理管理员proxy-admin完全访�问": "h3 代理管理员（Proxy Admin）：完全访问​",
    "代理管理员查看者proxy-admin-viewer平台级只读访问": "h3 代理管理员查看者（Proxy Admin Viewer）：平台级只读访问​",
    "内部用户internal-user": "h3 内部用户（Internal User）​",
    "内部用户查看者internal-user-viewer只读访问": "h3 内部用户查看者（Internal User Viewer）：只读访问​",
@@ -8686,7 +9692,7 @@
    "如何配置团队成员权限": "h3 如何配置团队成员权限​",
    "查看当前权限": "h4 查看当前权限​",
    "更新团队成员权限": "h4 更新团队成员权限​",
-   "谁��可以配置这些权限": "h3 谁可以配置这些权限？​",
+   "谁可以配置这些权限": "h3 谁可以配置这些权限？​",
    "快速对照": "h2 快速对照​",
    "全局代理角色-2": "h3 全局代理角色​",
    "组织团队专属角色-2": "h3 组织/团队专属角色​",
@@ -8716,7 +9722,7 @@
    "简化入职配置": "h3 简化入职配置​",
    "集中更新": "h3 集中更新​",
    "访问组与模型访问组的区别": "h2 访问组与模型访问组的区别​",
-   "相关文�档": "h2 相关文档​"
+   "相关文档": "h2 相关文档​"
   }
  },
  "docs/proxy/access_management/agents/index": {
@@ -8789,7 +9795,7 @@
   "title": "",
   "anchors": {
    "为团队授权": "h2 为团队授权​",
-   "为�应用授权": "h2 为应用授权​",
+   "为应用授权": "h2 为应用授权​",
    "通过-idp-管理访问": "h2 通过 IdP 管理访问​",
    "测试访问": "h2 测试访问​",
    "变更或移除访问": "h2 变更或移除访问​"
@@ -8901,7 +9907,7 @@
    "将-okta-员工匹配到-litellm-用户": "h3 将 Okta 员工匹配到 LiteLLM 用户​",
    "授予团队调用该智能体的权限": "h3 授予团队调用该智能体的权限​",
    "步骤-5获取-okta-令牌并发送测试请求": "h2 步骤 5：获取 Okta 令牌并发送测试请求​",
-   "获取令牌": "h3 获取令牌​",
+   "��获取令牌": "h3 获取令牌​",
    "使用-okta-令牌调用-litellm": "h3 使用 Okta 令牌调用 LiteLLM​",
    "验证步骤-5": "h3 验证步骤 5​",
    "接下来做什么": "h2 接下来做什么？​"
@@ -8983,7 +9989,7 @@
    "mcp-服务器": "h2 MCP 服务器​",
    "使用方法-1": "h3 使用方法​",
    "1-添加-mcp-服务器": "h4 1. 添加 MCP 服务器​",
-   "2-公�开-mcp-服务器": "h4 2. 公开 MCP 服务器​",
+   "2-公开-mcp-服务器": "h4 2. 公开 MCP 服务器​",
    "3-查看公开-mcp-服务器": "h4 3. 查看公开 MCP 服务器​"
   }
  },
@@ -9131,6 +10137,7 @@
    "快速上手proxy": "h2 快速上手（Proxy）​",
    "与你的-agent-一起配置": "h2 与你的 agent 一起配置​",
    "完整配置": "h2 完整配置​",
+   "图片请求与纯文本层级": "h2 图片请求与纯文本层级​",
    "分类": "h2 分类​",
    "jev-分类器": "h3 JEV 分类器​",
    "发送给-jev-的上下文": "h4 发送给 JEV 的上下文​",
@@ -9534,7 +10541,7 @@
    "以管理员身份结束用户会话": "h3 以管理员身份结束用户会话​",
    "多个-worker-或副本": "h3 多个 worker 或副本​",
    "原生客户端契约": "h2 原生客户端契约​",
-   "发现文档": "h3 发现文档​",
+   "��发现文档": "h3 发现文档​",
    "步骤-1": "h3 步骤​",
    "兑换身份断言rfc-7523": "h3 兑换身份断言（RFC 7523）​",
    "安全规则": "h3 安全规则​",
@@ -9558,12 +10565,14 @@
  "docs/proxy/client_setup/claude_desktop/index": {
   "title": "",
   "anchors": {
+   "虚拟密钥配置演示": "h2 虚拟密钥配置演示​",
    "快速参考": "h2 快速参考​",
    "llm-设置": "h2 LLM 设置​",
-   "1-��启用开发者模式": "h3 1. 启用开发者模式​",
+   "1-启用开发者模式": "h3 1. 启用开发者模式​",
    "2-打开第三方推理配置": "h3 2. 打开第三方推理配置​",
    "3-填入网关-url-和虚拟密钥": "h3 3. 填入网关 URL 和虚拟密钥​",
    "4-验证": "h3 4. 验证​",
+   "托管配置": "h2 托管配置​",
    "mcp-设置": "h2 MCP 设置​",
    "1-添加网关连接器": "h3 1. 添加网关连接器​",
    "2-测试连接": "h3 2. 测试连接​",
@@ -9635,7 +10644,7 @@
    "步骤-1定义用户模型列表与配置": "h4 步骤 1：定义用户模型列表与配置​",
    "步骤-2在-extra_body-中传入-user_config": "h4 步骤 2：在 extra_body 中传入 user_config​",
    "步骤-1定义用户模型列表与配置-1": "h4 步骤 1：定义用户模型列表与配置​",
-   "步骤-2将-user_config-�作为参数传给-openaichatcompletionscreate": "h4 步骤 2：将 user_config 作为参数传给 openai.chat.completions.create​",
+   "步骤-2将-user_config-作为参数传给-openaichatcompletionscreate": "h4 步骤 2：将 user_config 作为参数传给 openai.chat.completions.create​",
    "传入用户-llm-api-密钥与-api-地址": "h3 传入用户 LLM API 密钥与 API 地址​",
    "1-为提供商启用可配置的客户端侧鉴权凭据": "h4 1. 为提供商启用可配置的客户端侧鉴权凭据​",
    "2-测试一下": "h4 2. 测试一下​",
@@ -9727,7 +10736,7 @@
    "把设置保存在文件中": "h3 把设置保存在文件中​",
    "在浏览器中修改": "h3 在浏览器中修改​",
    "接入你的内部平台": "h3 接入你的内部平台​",
-   "以��代码方式管理资源": "h3 以代码方式管理资源​",
+   "以代码方式管理资源": "h3 以代码方式管理资源​",
    "同时使用多种方式": "h2 同时使用多种方式​"
   }
  },
@@ -9743,7 +10752,7 @@
   "title": "",
   "anchors": {
    "开始之前": "h2 开始之前​",
-   "将模型和设置保存��到数据库": "h2 将模型和设置保存到数据库​",
+   "将模型和设置保存到数据库": "h2 将模型和设置保存到数据库​",
    "常见任务": "h2 常见任务​",
    "设置同时存在于-yaml-时": "h2 设置同时存在于 YAML 时​"
   }
@@ -9768,7 +10777,7 @@
   "title": "",
   "anchors": {
    "追踪公开模型别名": "h2 追踪公开模型别名​",
-   "在多条路由间共享一个预算": "h3 在多条路由间共享一个预算​",
+   "在多条路由间共享一个�预算": "h3 在多条路由间共享一个预算​",
    "如何用-litellm-追踪花费": "h2 如何用 LiteLLM 追踪花费​",
    "计价为-0-的请求": "h3 计价为 $0 的请求​",
    "spend-list-endpoints-spendkeys-and-spendusers": "h3 允许非代理管理员访问 /spend 端点​",
@@ -9810,7 +10819,7 @@
    "概览": "h2 概览​",
    "优先级链": "h3 优先级链​",
    "快速上手": "h2 快速上手​",
-   "第-1-步创建凭据": "h3 第 1 步：创建凭据​",
+   "第-1-�步创建凭据": "h3 第 1 步：创建凭据​",
    "第-2-步在团队上设置-model_config": "h3 第 2 步：在团队上设置 model_config​",
    "第-3-步发起请求": "h3 第 3 步：发起请求​",
    "按模型覆盖": "h2 按模型覆盖​",
@@ -9886,7 +10895,7 @@
    "1-创建自定义提示词管理器": "h3 1. 创建自定义提示词管理器​",
    "2-在-litellm-configyaml-中配置提示词管理器": "h3 2. 在 LiteLLM config.yaml 中配置提示词管理器​",
    "3-启动-litellm-网关": "h3 3. 启动 LiteLLM 网关​",
-   "4-测试自定义提�示词管理器": "h3 4. 测试自定义提示词管理器​",
+   "4-测试自定义提示词管理器": "h3 4. 测试自定义提示词管理器​",
    "直接使用-litellm-sdk": "h3 直接使用 LiteLLM SDK​"
   }
  },
@@ -9981,7 +10990,7 @@
   "title": "",
   "anchors": {
    "免费层限制": "h2 免费层限制​",
-   "�开始之前": "h2 开始之前​",
+   "开始之前": "h2 开始之前​",
    "2-import-a-customer": "h2 1. 导入客户​",
    "创建组织与默认成员预算": "h3 创建组织与默认成员预算​",
    "创建团队": "h3 创建团队​",
@@ -10274,7 +11283,7 @@
    "身份转发-2": "h3 身份转发​",
    "gcp": "h2 Google Cloud IAP​",
    "配置-3": "h3 配置​",
-   "�身份转发-3": "h3 身份转发​"
+   "身份转发-3": "h3 身份转发​"
   }
  },
  "docs/proxy/deploy/index": {
@@ -10397,7 +11406,7 @@
    "请求头格式与大小写敏感性": "h2 请求头格式与大小写敏感性​",
    "请求头的预期格式": "h3 请求头的预期格式​",
    "大小写敏感性": "h3 大小写敏感性​",
-   "关闭动态回��调管理企业版": "h2 关闭动态回调管理（企业版）​",
+   "关闭动态回调管理企业版": "h2 关闭动态回调管理（企业版）​",
    "适用场景": "h3 适用场景​",
    "禁用方法": "h3 禁用方法​",
    "生效后的行为": "h3 生效后的行为​",
@@ -10833,6 +11842,7 @@
    "mode-的取值": "h4 mode 的取值​",
    "2-启动-litellm-网关": "h3 2. 启动 LiteLLM 网关​",
    "3-测试请求": "h3 3. 测试请求​",
+   "图片与附件": "h2 图片与附件​",
    "流式处理": "h2 流式处理​",
    "上下文接地contextual-grounding": "h2 上下文接地（Contextual Grounding）​",
    "无需创建资源的检查invokeguardrailchecks": "h2 无需创建资源的检查：InvokeGuardrailChecks​",
@@ -10843,7 +11853,7 @@
    "仅扫描会话中的新增输入文本": "h2 仅扫描会话中的新增输入文本​",
    "把工具调用和工具描述作为文本扫描": "h2 把工具调用和工具描述作为文本扫描​",
    "实验性功能仅发送最新用户消息": "h2 实验性功能：仅发送最新用户消息​",
-   "禁用-bedrock-拦截时的异常": "h2 禁用 Bedrock 拦截时的异常​",
+   "�禁用-bedrock-拦截时的异常": "h2 禁用 Bedrock 拦截时的异常​",
    "配置": "h3 配置​",
    "行为对比": "h3 行为对比​"
   }
@@ -11047,7 +12057,7 @@
    "1-获取凭证": "h3 1. 获取凭证​",
    "2-配置-configyaml": "h3 2. 配置 config.yaml​",
    "3-启动代理": "h3 3. 启动代理​",
-   "选择防护栏模式": "h2 选择防护栏模式​",
+   "选择防护栏�模式": "h2 选择防护栏模式​",
    "cygnal-在-post_call-时收到什么": "h3 Cygnal 在 post_call 时收到什么​",
    "cygnal-未返回可用分数时": "h3 Cygnal 未返回可用分数时​",
    "与-claude-code-配合使用": "h2 与 Claude Code 配合使用​",
@@ -11077,7 +12087,7 @@
  "docs/proxy/guardrails/guardrail_policies/index": {
   "title": "",
   "anchors": {
-   "为什么使用策略": "h2 为什么使用策略？​",
+   "为什�么使用策略": "h2 为什么使用策略？​",
    "快速上手": "h2 快速上手​",
    "为特定团队添加防护栏": "h2 为特定团队添加防护栏​",
    "为特定团队移除防护栏": "h2 为特定团队移除防护栏​",
@@ -11098,7 +12108,7 @@
  "docs/proxy/guardrails/guardrails_ai/index": {
   "title": "",
   "anchors": {
-   "�前置条件": "h2 前置条件​",
+   "前置条件": "h2 前置条件​",
    "使用方法": "h2 使用方法​",
    "-按项目api-密钥控制防护栏": "h2 ✨ 按项目（API 密钥）控制防护栏​"
   }
@@ -11449,7 +12459,7 @@
    "阻断时的脱敏详情": "h3 阻断时的脱敏详情​",
    "fail-open故障放行配置": "h3 Fail-Open（故障放行）配置​",
    "自定义违规消息": "h3 自定义违规消息​",
-   "行为与限制": "h2 行为与限制​",
+   "行为�与限制": "h2 行为与限制​",
    "事务追踪": "h3 事务追踪​",
    "流式": "h3 流式​",
    "mcp-工具安全": "h2 MCP 工具安全​",
@@ -11508,7 +12518,7 @@
    "为什么推荐双模式": "h3 为什么推荐双模式​",
    "配置参考": "h2 配置参考​",
    "核心参数": "h3 核心参数​",
-   "pillar-专属参数": "h3 Pillar 专属参数​",
+   "pillar-专属参��数": "h3 Pillar 专属参数​",
    "配置示例": "h2 配置示例​",
    "响应详情级别": "h2 响应详情级别​",
    "最小响应": "h3 最小响应​",
@@ -11550,7 +12560,7 @@
    "1-创建带防护栏的策略": "h2 1. 创建带防护栏的策略​",
    "2-为策略添加标签绑定": "h2 2. 为策略添加标签绑定​",
    "3-查看绑定的影响范围": "h2 3. 查看绑定的影响范围​",
-   "4-��创建带标签的密钥": "h2 4. 创建带标签的密钥​",
+   "4-创建带标签的密钥": "h2 4. 创建带标签的密钥​",
    "5-测试密钥并验证策略已生效": "h2 5. 测试密钥并验证策略已生效​"
   }
  },
@@ -11716,7 +12726,7 @@
    "在响应中查看防护栏结果-oss": "h3 在响应中查看防护栏结果 （OSS）​",
    "开放给你的用户-企业版": "h3 开放给你的用户 （企业版）​",
    "1-查看可用防护栏": "h3 1. 查看可用防护栏​",
-   "2-应用防护栏": "h3 2. 应用防护栏​",
+   "2-��应用防护栏": "h3 2. 应用防护栏​",
    "3-用-mock-llm-补全测试": "h3 3. 用 Mock LLM 补全测试​",
    "4--向防护栏传递动态参数": "h3 4. ✨ 向防护栏传递动态参数​",
    "代理管理控制": "h2 代理管理控制​",
@@ -11842,7 +12852,7 @@
    "1-定义自定义防护栏": "h3 1. 定义自定义防护栏​",
    "2-配置-configyaml": "h3 2. 配置 config.yaml​",
    "3-启动代理": "h3 3. 启动代理​",
-   "4-��用会话测试": "h3 4. 用会话测试​",
+   "4-用会话测试": "h3 4. 用会话测试​",
    "配置参考": "h2 配置参考​",
    "防护栏的-litellm_params": "h3 防护栏的 litellm_params​",
    "环境变量": "h3 环境变量​",
@@ -12219,7 +13229,7 @@
    "3-挂载带匹配受众的令牌": "h3 3. 挂载带匹配受众的令牌​",
    "4-从-pod-调用-litellm": "h3 4. 从 Pod 调用 LiteLLM​",
    "aws-iam-workload-authentication": "h2 对 AWS IAM 工作负载进行身份验证​",
-   "开�始之前": "h3 开始之前​",
+   "开始之前": "h3 开始之前​",
    "1-查找你的-aws-账户的-issuer": "h3 1. 查找你的 AWS 账户的 issuer​",
    "2-创建-litellm-团队": "h3 2. 创建 LiteLLM 团队​",
    "3-允许工作负载为该团队请求令牌": "h3 3. 允许工作负载为该团队请求令牌​",
@@ -12451,7 +13461,7 @@
  "docs/proxy/lens/company-usage/index": {
   "title": "",
   "anchors": {
-   "1-选择要��查看谁的用量": "h2 1. 选择要查看谁的用量​",
+   "1-选择要查看谁的用量": "h2 1. 选择要查看谁的用量​",
    "2-找到花费背后的工作": "h2 2. 找到花费背后的工作​",
    "3-打开会话": "h2 3. 打开会话​"
   }
@@ -12512,7 +13522,7 @@
   "anchors": {
    "1-获取-lens-地址": "h2 1. 获取 Lens 地址​",
    "2-创建两个连接密钥": "h2 2. 创建两个连接密钥​",
-   "3-将密钥添�加到-lens": "h2 3. 将密钥添加到 Lens​",
+   "3-将密钥添加到-lens": "h2 3. 将密钥添加到 Lens​",
    "4-配置-litellm": "h2 4. 配置 LiteLLM​",
    "helm": "h3 Helm​",
    "docker-compose": "h3 Docker Compose​",
@@ -12946,13 +13956,13 @@
   "anchors": {
    "gateway-permissions": "h2 使用你已有的权限​",
    "log-in-with-litellm": "h3 使用你的 LiteLLM 登录凭证登录​",
-   "理解层级结构": "h2 理解层级结构​",
+   "理解层级结�构": "h2 理解层级结构​",
    "谁可以读取追踪记录": "h2 谁可以读取追踪记录​",
    "为团队和密钥启用-lens": "h2 为团队和密钥启用 Lens​",
    "设置团队默认值": "h3 设置团队默认值​",
    "检查密钥": "h3 检查密钥​",
    "user-collection-privacy": "h2 管理用户采集隐私​",
-   "让采集器经由网关路由": "h3 让采集器经由网关路由​",
+   "让采�集器经由网关路由": "h3 让采集器经由网关路由​",
    "在-lens-中细分流量": "h2 在 Lens 中细分流量​"
   }
  },
@@ -13081,7 +14091,7 @@
    "存储-pdf-文件": "h4 存储 PDF 文件​",
    "跨提供商使用同一个文件-id": "h4 跨提供商使用同一个文件 ID​",
    "完整示例": "h3 完整示例​",
-   "�文件权限": "h2 文件权限​",
+   "文件权限": "h2 文件权限​",
    "1-配置-configyaml-1": "h3 1. 配置 config.yaml​",
    "2-启动代理-1": "h3 2. 启动代理​",
    "3-给用户发放密钥": "h3 3. 给用户发放密钥​",
@@ -13130,6 +14140,7 @@
    "路由策略": "h3 路由策略​",
    "快速上手---负载均衡": "h2 快速上手 - 负载均衡​",
    "第-1-步---在配置中设置部署": "h4 第 1 步 - 在配置中设置部署​",
+   "kubernetes-pod-发现": "h2 Kubernetes pod 发现​",
    "强制执行模型速率限制": "h2 强制执行模型速率限制​",
    "快速上手": "h3 快速上手​",
    "工作原理": "h3 工作原理​",
@@ -13193,6 +14204,7 @@
    "gcs-存储桶上的预期日志": "h4 GCS 存储桶上的预期日志​",
    "gcs-存储桶上记录的字段": "h4 GCS 存储桶上记录的字段​",
    "从-google-cloud-console-获取-service_accountjson": "h4 从 Google Cloud Console 获取 service_account.json​",
+   "批处理行项目": "h4 批处理行项目​",
    "google-cloud-storage---pubsub-主题": "h2 Google Cloud Storage - PubSub 主题​",
    "用法-1": "h4 用法​",
    "deepeval": "h2 Deepeval​",
@@ -13201,6 +14213,7 @@
    "按小时分文件夹": "h3 按小时分文件夹​",
    "对象键中的团队别名前缀": "h3 对象键中的团队别名前缀​",
    "对象键中的密钥别名前缀": "h3 对象键中的密钥别名前缀​",
+   "批处理行项目-1": "h4 批处理行项目​",
    "aws-sqs": "h2 AWS SQS​",
    "azure-blob-storage": "h2 Azure Blob Storage​",
    "用法-3": "h4 用法​",
@@ -13418,7 +14431,7 @@
    "4-测试": "h3 4. 测试​",
    "查看与清除预算": "h2 查看与清除预算​",
    "哪些请求会消耗预算池": "h2 哪些请求会消耗预算池​",
-   "相关阅读": "h2 相关阅读​"
+   "�相关阅读": "h2 相关阅读​"
   }
  },
  "docs/proxy/model_access_groups/index": {
@@ -13591,7 +14604,7 @@
    "s3-示例": "h3 S3 示例​",
    "将审计日志发送到单独的-s3-存储桶": "h3 将审计日志发送到单独的 S3 存储桶​",
    "进阶": "h2 进阶​",
-   "将管��理操作归属到用户": "h3 将管理操作归属到用户​",
+   "将管理操作归属到用户": "h3 将管理操作归属到用户​",
    "1-允许管理员密钥设置该请求头": "h4 1. 允许管理员密钥设置该请求头​",
    "2-在请求头中设置-litellm-changed-by": "h4 2. 在请求头中设置 LiteLLM-Changed-By​",
    "3-生成的审计日志": "h4 3. 生成的审计日志​",
@@ -13714,10 +14727,10 @@
    "限制密钥与团队可访问的路由": "h3 限制密钥与团队可访问的路由​",
    "默认查询参数-1": "h3 默认查询参数​",
    "工作原理": "h4 工作原理​",
-   "配��置示例-1": "h4 配置示例​",
+   "配置示例-1": "h4 配置示例​",
    "请求示例": "h4 请求示例​",
    "用例": "h4 用例​",
-   "高级��自定义适配器": "h2 高级：自定义适配器​",
+   "高级自定义适配器": "h2 高级：自定义适配器​",
    "1-创建适配器": "h3 1. 创建适配器​",
    "2-配置端点": "h3 2. 配置端点​",
    "3-测试自定义端点": "h3 3. 测试自定义端点​",
@@ -13832,7 +14845,7 @@
   "title": "",
   "anchors": {
    "何时使用此功能": "h2 何时使用此功能​",
-   "使用定价计��算器": "h2 使用定价计算器​",
+   "使用定价计算器": "h2 使用定价计算器​",
    "第-1-步进入设置": "h3 第 1 步：进入设置​",
    "第-2-步打开成本追踪": "h3 第 2 步：打开成本追踪​",
    "第-3-步打开定价计算器": "h3 第 3 步：打开定价计算器​",
@@ -14026,7 +15039,7 @@
    "第-2-步打开成本追踪cost-tracking": "h3 第 2 步：打开成本追踪（Cost Tracking）​",
    "第-3-步选择-feeprice-margin": "h3 第 3 步：选择 Fee/Price Margin​",
    "第-4-步新增提供商加价": "h3 第 4 步：新增提供商加价​",
-   "��第-5-步选择提供商": "h3 第 5 步：选择提供商​",
+   "第-5-步选择提供商": "h3 第 5 步：选择提供商​",
    "第-6-步选择加价类型": "h3 第 6 步：选择加价类型​",
    "第-7-步填写加价数值": "h3 第 7 步：填写加价数值​",
    "第-8-步保存加价配置": "h3 第 8 步：保存加价配置​",
@@ -14055,6 +15068,8 @@
   "anchors": {
    "启用功能": "h2 启用功能​",
    "配置部署": "h2 配置部署​",
+   "跨团队共享一个部署": "h2 跨团队共享一个部署​",
+   "每个份额是一条按分钟上限": "h3 每个份额是一条按分钟上限​",
    "成本如何计算": "h2 成本如何计算​",
    "溢出请求": "h2 溢出请求​",
    "读取成本": "h2 读取成本​",
@@ -14075,7 +15090,7 @@
    "测试": "h3 测试​",
    "进阶通配模式": "h2 进阶：通配模式​",
    "语法": "h3 语法​",
-   "示�例": "h3 示例​",
+   "示例": "h3 示例​",
    "将某一路径下的所有路由设为公开": "h4 将某一路径下的所有路由设为公开​",
    "仅管理员路由不支持通配符": "h4 仅管理员路由不支持通配符​",
    "测试通配路由": "h3 测试通配路由​"
@@ -14244,7 +15259,7 @@
   "title": "",
   "anchors": {
    "配置设置": "h2 配置设置​",
-   "发��起请求": "h2 发起请求​",
+   "发起请求": "h2 发起请求​",
    "方式-1使用配置中的标记自动": "h3 方式 1：使用配置中的标记（自动）​",
    "方式-2使用-x-litellm-tags-请求头": "h3 方式 2：使用 x-litellm-tags 请求头​",
    "方式-3在请求体中使用-tags": "h3 方式 3：在请求体中使用 tags​",
@@ -14345,7 +15360,7 @@
    "jwt": "h3 JWT​",
    "scim": "h3 SCIM​",
    "5-限制网络访问": "h2 5. 限制网络访问​",
-   "6-保护密钥并审查审计日志": "h2 6. 保护密钥并审查审计日志​",
+   "6-保护密钥�并审查审计日志": "h2 6. 保护密钥并审查审计日志​",
    "7-避免通过错误响应和响应头泄露内部信息": "h2 7. 避免通过错误响应和响应头泄露内部信息​",
    "8-为敏感工作负载添加防护栏可选": "h2 8. 为敏感工作负载添加防护栏（可选）​",
    "8-在-tls-终止的反向代理后面配置-secure-cookie": "h2 8. 在 TLS 终止的反向代理后面配置 Secure cookie​",
@@ -14538,7 +15553,7 @@
    "按需检查": "h2 按需检查​",
    "管理界面": "h2 管理界面​",
    "如何解读这个数值": "h2 如何解读这个数值​",
-   "另请参阅": "h2 另请参阅​"
+   "另请�参阅": "h2 另请参阅​"
   }
  },
  "docs/proxy/spend_logs_deletion/index": {
@@ -14554,6 +15569,9 @@
    "maximum_spend_logs_retention_period必填": "h4 maximum_spend_logs_retention_period（必填）​",
    "maximum_spend_logs_retention_interval可选": "h4 maximum_spend_logs_retention_interval（可选）​",
    "maximum_spend_logs_cleanup_cron可选": "h4 maximum_spend_logs_cleanup_cron（可选）​",
+   "maximum_spend_logs_size可选": "h4 maximum_spend_logs_size（可选）​",
+   "maximum_spend_logs_cleanup_target_size可选": "h4 maximum_spend_logs_cleanup_target_size（可选）​",
+   "maximum_spend_logs_size_check_interval可选": "h4 maximum_spend_logs_size_check_interval（可选）​",
    "maximum_spend_logs_cleanup_batch_size可选": "h4 maximum_spend_logs_cleanup_batch_size（可选）​",
    "maximum_spend_logs_cleanup_max_batches可选": "h4 maximum_spend_logs_cleanup_max_batches（可选）​",
    "maximum_spend_logs_cleanup_run_budget可选": "h4 maximum_spend_logs_cleanup_run_budget（可选）​",
@@ -14862,6 +15880,7 @@
    "4-首次登录": "h3 4. 首次登录​",
    "5-创建自己的管理员账号并停用环境变量凭据登录": "h3 5. 创建自己的管理员账号并停用环境变量凭据登录​",
    "6-配置根路径重定向-url": "h3 6. 配置根路径重定向 URL​",
+   "为-sso-故障保留一个应急break-glass管理员账号": "h2 为 SSO 故障保留一个应急（break-glass）管理员账号​",
    "限制登录失败尝试": "h2 限制登录失败尝试​",
    "邀请其他用户": "h2 邀请其他用户​",
    "模型管理": "h2 模型管理​",
@@ -14984,7 +16003,7 @@
    "在-ui-中配置花费日志设置": "h2 在 UI 中配置花费日志设置​",
    "1-打开日志页面": "h3 1. 打开日志页面​",
    "2-打开日志设置": "h3 2. 打开日志设置​",
-   "3-开启在花费日志中存储�提示词可选": "h3 3. 开启在花费日志中存储提示词（可选）​",
+   "3-开启在花费日志中存储提示词可选": "h3 3. 开启在花费日志中存储提示词（可选）​",
    "4-设置保留期限可选": "h3 4. 设置保留期限（可选）​",
    "5-保存设置": "h3 5. 保存设置​",
    "6-验证查看日志中的请求与响应内容": "h3 6. 验证：查看日志中的请求与响应内容​",
@@ -15012,7 +16031,7 @@
    "3-监控状态": "h3 3. 监控状态​",
    "4-获取结果": "h3 4. 获取结果​",
    "成本追踪": "h2 成本追踪​",
-   "故障排查": "h2 故障排查​",
+   "��故障排查": "h2 故障排查​",
    "托管-vs-非托管": "h2 托管 vs 非托管​",
    "另请参阅": "h2 另请参阅​"
   }
@@ -15149,7 +16168,7 @@
    "2-启动代理": "h3 2. 启动代理​",
    "工作原理": "h2 工作原理​",
    "多个钩子": "h2 多个钩子​",
-   "异步钩子": "h2 异步钩子​",
+   "异步�钩子": "h2 异步钩子​",
    "参考": "h2 参考​"
   }
  },
@@ -15221,6 +16240,7 @@
    "sdk-的功能": "h2 SDK 的功能​",
    "sdk-函数": "h2 SDK 函数​",
    "常见任务": "h2 常见任务​",
+   "线程与并发": "h2 线程与并发​",
    "sdk-还是-ai-网关": "h2 SDK 还是 AI 网关​",
    "后续步骤": "h2 后续步骤​"
   }
@@ -15283,11 +16303,42 @@
    "在配置中添加模型": "h3 在配置中添加模型​",
    "启动代理": "h3 启动代理​",
    "测试": "h3 测试​",
+   "openai-live-会话gpt-live-1": "h2 OpenAI Live 会话（gpt-live-1）​",
+   "使用-gpt-live-transcribe-进行实时转写": "h2 使用 gpt-live-transcribe 进行实时转写​",
    "azure-ga-与-beta-实时协议对比": "h2 Azure GA 与 beta 实时协议对比​",
    "防护栏": "h2 防护栏​",
    "在密钥或团队上设置防护栏": "h3 在密钥或团队上设置防护栏​",
    "动态传入防护栏便于测试": "h3 动态传入防护栏（便于测试）​",
-   "日志记录": "h2 日志记录​"
+   "日志记录": "h2 日志记录​",
+   "回答中途挂断": "h3 回答中途挂断​"
+  }
+ },
+ "docs/realtime_translation/index": {
+  "title": "",
+  "anchors": {
+   "它是什么": "h2 它是什么​",
+   "工作方式": "h2 工作方式​",
+   "配置代理": "h2 配置代理​",
+   "1-把模型加入你的配置": "h3 1. 把模型加入你的配置​",
+   "2-启动代理": "h3 2. 启动代理​",
+   "选择你的使用场景": "h2 选择你的使用场景​",
+   "翻译音频文件": "h2 翻译音频文件​",
+   "在服务器应用中翻译实时音频": "h2 在服务器应用中翻译实时音频​",
+   "在浏览器或移动应用中翻译麦克风音频": "h2 在浏览器或移动应用中翻译麦克风音频​",
+   "参考": "h2 参考​",
+   "路由": "h3 路由​",
+   "事件": "h3 事件​",
+   "花费追踪": "h3 花费追踪​",
+   "防护栏": "h3 防护栏​",
+   "故障排查": "h2 故障排查​",
+   "faq": "h2 FAQ​",
+   "gpt-realtime-translate-是什么": "h3 gpt-realtime-translate 是什么？​",
+   "实时翻译要花多少钱": "h3 实时翻译要花多少钱？​",
+   "能在-azure-openai-上使用-gpt-realtime-translate-吗": "h3 能在 Azure OpenAI 上使用 gpt-realtime-translate 吗？​",
+   "实时翻译该用-websocket-还是-webrtc": "h3 实时翻译该用 WebSocket 还是 WebRTC？​",
+   "实时翻译与-realtime-api-有何不同": "h3 实时翻译与 Realtime API 有何不同？​",
+   "实时翻译能配合防护栏使用吗": "h3 实时翻译能配合防护栏使用吗？​",
+   "为什么音频停止后我的翻译会话就关闭了": "h3 为什么音频停止后我的翻译会话就关闭了？​"
   }
  },
  "docs/reasoning_content/index": {
@@ -15373,11 +16424,12 @@
    "使用示例": "h4 使用示例​",
    "1-在代理-configyaml-中启用会话连续性": "h4 1. 在代理 config.yaml 中启用会话连续性​",
    "2-使用-openai-python-sdk-向-litellm-代理发起请求": "h4 2. 使用 OpenAI Python SDK 向 LiteLLM 代理发起请求​",
-   "加�密内容亲和性多区域负载均衡": "h2 加密内容亲和性（多区域负载均衡）​",
+   "加密内容亲和性多区域负载均衡": "h2 加密内容亲和性（多区域负载均衡）​",
    "问题所在": "h3 问题所在​",
    "解决方案encrypted_content_affinity": "h3 解决方案：encrypted_content_affinity​",
    "工作原理": "h3 工作原理​",
-   "源部署无法承接该轮请求时": "h3 源部署无法承接该轮请求时​",
+   "源部��署无法承接该轮请求时": "h3 源部署无法承接该轮请求时​",
+   "声明共享加密边界": "h3 声明共享加密边界​",
    "配置-1": "h3 配置​",
    "各亲和性类型的适用场景": "h3 各亲和性类型的适用场景​",
    "按模型组的亲和性配置": "h2 按模型组的亲和性配置​",
@@ -15408,6 +16460,176 @@
    "响应格式": "h2 响应格式​"
   }
  },
+ "docs/response_api_native_passthrough/index": {
+  "title": "",
+  "anchors": {
+   "previous_response_id-在无状态后端上": "h2 previous_response_id 在无状态后端上​"
+  }
+ },
+ "docs/router/api_reference/code_map/index": {
+  "title": "",
+  "anchors": {
+   "python": "h2 Python​",
+   "litellmrouter_rust": "h3 litellm/router_rust/​",
+   "rust": "h2 Rust​",
+   "测试与检查": "h2 测试与检查​"
+  }
+ },
+ "docs/router/api_reference/configuration/index": {
+  "title": "",
+  "anchors": {
+   "部署": "h2 部署​",
+   "选择": "h2 选择​",
+   "可靠性": "h2 可靠性​",
+   "状态": "h2 状态​",
+   "健康检查": "h2 健康检查​",
+   "单部署覆盖": "h2 单部署覆盖​",
+   "常量": "h2 常量​"
+  }
+ },
+ "docs/router/api_reference/core_and_host/index": {
+  "title": "",
+  "anchors": {
+   "python-侧": "h2 Python 侧​",
+   "步骤协议": "h2 步骤协议​",
+   "rust-侧": "h2 Rust 侧​",
+   "host": "h3 Host​",
+   "routerrequest": "h3 RouterRequest​",
+   "attempt-与-output": "h3 Attempt 与 Output​",
+   "routerevent": "h3 RouterEvent​",
+   "failurekind": "h3 FailureKind​",
+   "构建期错误": "h3 构建期错误​"
+  }
+ },
+ "docs/router/api_reference/entry_points/index": {
+  "title": "",
+  "anchors": {
+   "registry-返回-routerregistry": "h2 registry() 返回 RouterRegistry​",
+   "settings-返回-routersettings": "h2 settings() 返回 RouterSettings​",
+   "health-返回-routerhealth": "h2 health() 返回 RouterHealth​",
+   "selectmodel-request_kwargsnone--kindpick-": "h2 select(model, request_kwargs=None, *, kind=\"pick\", ...)​",
+   "applychanges-与-aapplychanges": "h2 apply(changes) 与 aapply(changes)​",
+   "生命周期": "h2 生命周期​",
+   "routingcontext": "h2 RoutingContext​"
+  }
+ },
+ "docs/router/api_reference/index": {
+  "title": "",
+  "anchors": {}
+ },
+ "docs/router/api_reference/state_and_cache_keys/index": {
+  "title": "",
+  "anchors": {
+   "进程本地状态": "h2 进程本地状态​"
+  }
+ },
+ "docs/router/learn/concepts/index": {
+  "title": "",
+  "anchors": {
+   "配置了什么": "h2 配置了什么​",
+   "谁能用什么": "h2 谁能用什么​",
+   "如何挑选一个部署": "h2 如何挑选一个部署​",
+   "失败时会发生什么": "h2 失败时会发生什么​",
+   "状态": "h2 状态​",
+   "它是如何构建的": "h2 它是如何构建的​"
+  }
+ },
+ "docs/router/learn/core_and_hosts/index": {
+  "title": "",
+  "anchors": {
+   "核心持有什么": "h2 核心持有什么​",
+   "宿主回答什么": "h2 宿主回答什么​",
+   "今天的宿主": "h2 今天的宿主​",
+   "驱动核心": "h2 驱动核心​",
+   "结果由核心记录": "h2 结果由核心记录​",
+   "公开接口": "h2 公开接口​",
+   "配置是静态的": "h2 配置是静态的​",
+   "应用宿主": "h2 应用宿主​"
+  }
+ },
+ "docs/router/learn/deployments_and_model_groups/index": {
+  "title": "",
+  "anchors": {
+   "部署": "h2 部署​",
+   "身份标识": "h2 身份标识​",
+   "部署如何构建": "h2 部署如何构建​",
+   "模型组": "h2 模型组​",
+   "注册表": "h2 注册表​"
+  }
+ },
+ "docs/router/learn/names/index": {
+  "title": "",
+  "anchors": {
+   "名称的种类": "h2 名称的种类​",
+   "解析顺序": "h2 解析顺序​",
+   "别名": "h2 别名​",
+   "通配": "h2 通配​",
+   "部署-id": "h2 部署 id​",
+   "默认部署与默认回退": "h2 默认部署与默认回退​",
+   "解析结果": "h2 解析结果​"
+  }
+ },
+ "docs/router/learn/reliability/index": {
+  "title": "",
+  "anchors": {
+   "重试": "h2 重试​",
+   "重试策略": "h3 重试策略​",
+   "回退": "h2 回退​",
+   "order-回退": "h3 order 回退​",
+   "加权故障转移": "h3 加权故障转移​",
+   "流": "h2 流​",
+   "冷却": "h2 冷却​",
+   "允许失败次数": "h3 允许失败次数​"
+  }
+ },
+ "docs/router/learn/request_lifecycle/index": {
+  "title": "",
+  "anchors": {
+   "结构": "h2 结构​",
+   "逐步走一遍": "h2 逐步走一遍​",
+   "同步路径": "h2 同步路径​"
+  }
+ },
+ "docs/router/learn/selection/index": {
+  "title": "",
+  "anchors": {
+   "过滤器链": "h2 过滤器链​",
+   "各个过滤器": "h2 各个过滤器​",
+   "用-order-设置优先级": "h2 用 order 设置优先级​",
+   "捷径": "h2 捷径​",
+   "一个都不剩时": "h2 一个都不剩时​"
+  }
+ },
+ "docs/router/learn/shared_state/index": {
+  "title": "",
+  "anchors": {
+   "路由缓存": "h2 路由缓存​",
+   "实际含义": "h2 实际含义​",
+   "redis-故障": "h2 Redis 故障​"
+  }
+ },
+ "docs/router/learn/strategies/index": {
+  "title": "",
+  "anchors": {
+   "策略": "h2 策略​",
+   "simple-shuffle-中的权重": "h3 simple-shuffle 中的权重​",
+   "哪种策略生效": "h2 哪种策略生效​",
+   "路由组": "h2 路由组​",
+   "子路由器": "h2 子路由器​",
+   "路由插件": "h2 路由插件​",
+   "自定义策略": "h2 自定义策略​"
+  }
+ },
+ "docs/router/learn/teams_and_access/index": {
+  "title": "",
+  "anchors": {
+   "团队部署": "h2 团队部署​",
+   "访问组": "h2 访问组​",
+   "访问窗口": "h2 访问窗口​",
+   "ptu-份额": "h2 PTU 份额​",
+   "回退遵循同样的规则": "h2 回退遵循同样的规则​"
+  }
+ },
  "docs/router_architecture/index": {
   "title": "",
   "anchors": {}
@@ -15429,6 +16651,7 @@
    "运行时更新": "h4 运行时更新​",
    "会话亲和粘性会话": "h2 会话亲和（粘性会话）​",
    "工作原理": "h4 工作原理​",
+   "故障转移后保留替换部署": "h4 故障转移后保留替换部署​",
    "配置项": "h4 配置项​",
    "流量镜像--静默实验": "h2 流量镜像 / 静默实验​",
    "基础可靠性": "h2 基础可靠性​",
@@ -15531,6 +16754,7 @@
   "anchors": {
    "快速上手": "h2 快速上手​",
    "litellm-proxy": "h2 LiteLLM Proxy​",
+   "priority-请求头": "h3 Priority 请求头​",
    "进阶redis-缓存": "h2 进阶：Redis 缓存​",
    "sdk": "h3 SDK​",
    "proxy": "h3 PROXY​"
@@ -15607,6 +16831,18 @@
    "提供商特有参数": "h2 提供商特有参数​"
   }
  },
+ "docs/search/deepseek/index": {
+  "title": "",
+  "anchors": {
+   "litellm-python-sdk": "h2 LiteLLM Python SDK​",
+   "litellm-ai-网关": "h2 LiteLLM AI 网关​",
+   "1-配置-configyaml": "h3 1. 配置 config.yaml​",
+   "2-启动代理": "h3 2. 启动代理​",
+   "3-测试搜索端点": "h3 3. 测试搜索端点​",
+   "参数映射": "h2 参数映射​",
+   "提供商特有参数": "h2 提供商特有参数​"
+  }
+ },
  "docs/search/exa_ai/index": {
   "title": "",
   "anchors": {
@@ -15615,7 +16851,8 @@
    "1-配置-configyaml": "h3 1. 配置 config.yaml​",
    "2-启动代理": "h3 2. 启动代理​",
    "3-测试搜索端点": "h3 3. 测试搜索端点​",
-   "提供商特有参数": "h2 提供商特有参数​"
+   "提供商特有参数": "h2 提供商特有参数​",
+   "exa-响应字段": "h2 Exa 响应字段​"
   }
  },
  "docs/search/firecrawl/index": {
@@ -15658,6 +16895,7 @@
    "litellm-ai-网关用法": "h2 LiteLLM AI 网关用法​",
    "测试请求": "h3 测试请求​",
    "负载均衡": "h3 负载均衡​",
+   "custom-per-query-pricing": "h3 按查询自定义定价​",
    "restrict-search-tool-access": "h3 限制搜索工具访问​",
    "response-format": "h2 请求/响应格式​",
    "请求示例": "h3 请求示例​",
@@ -15682,6 +16920,7 @@
    "日期过滤": "h3 日期过滤​",
    "域名过滤": "h3 域名过滤​",
    "结构化输出": "h3 结构化输出​",
+   "成本": "h2 成本​",
    "响应格式": "h2 响应格式​"
   }
  },
@@ -15771,6 +17010,20 @@
    "json-格式未启用": "h3 JSON 格式未启用​"
   }
  },
+ "docs/search/seltz/index": {
+  "title": "",
+  "anchors": {
+   "litellm-python-sdk": "h2 LiteLLM Python SDK​",
+   "litellm-ai-网关": "h2 LiteLLM AI 网关​",
+   "1-配置-configyaml": "h3 1. 配置 config.yaml​",
+   "2-启动代理": "h3 2. 启动代理​",
+   "3-测试搜索端点": "h3 3. 测试搜索端点​",
+   "参数": "h2 参数​",
+   "响应": "h2 响应​",
+   "结果大小": "h3 结果大小​",
+   "成本": "h2 成本​"
+  }
+ },
  "docs/search/serper/index": {
   "title": "",
   "anchors": {
@@ -15790,7 +17043,20 @@
    "1-配置-configyaml": "h3 1. 配置 config.yaml​",
    "2-启动代理": "h3 2. 启动代理​",
    "3-测试搜索端点": "h3 3. 测试搜索端点​",
-   "提供商特有参数": "h2 提供商特有参数​"
+   "提供商特有参数": "h2 提供商特有参数​",
+   "响应": "h2 响应​",
+   "成本": "h2 成本​"
+  }
+ },
+ "docs/search/webiq/index": {
+  "title": "",
+  "anchors": {
+   "python-sdk": "h2 Python SDK​",
+   "网关": "h2 网关​",
+   "仪表板": "h2 仪表板​",
+   "router": "h2 Router​",
+   "网页搜索拦截": "h2 网页搜索拦截​",
+   "参数": "h2 参数​"
   }
  },
  "docs/search/you_com/index": {
@@ -15817,7 +17083,15 @@
  },
  "docs/secret_managers/aws_kms/index": {
   "title": "",
-  "anchors": {}
+  "anchors": {
+   "启动时解密v2": "h2 启动时解密（v2）​",
+   "前提要求": "h3 前提要求​",
+   "1-加密每个密钥值": "h3 1. 加密每个密钥值​",
+   "2-设置环境变量": "h3 2. 设置环境变量​",
+   "3-引用密钥并启动代理": "h3 3. 引用密钥并启动代理​",
+   "用-kms-保护已存储的-mcp-凭据": "h2 用 KMS 保护已存储的 MCP 凭据​",
+   "托管密钥v1": "h2 托管密钥（v1）​"
+  }
  },
  "docs/secret_managers/aws_secret_manager/index": {
   "title": "",
@@ -15873,7 +17147,9 @@
  },
  "docs/secret_managers/google_secret_manager/index": {
   "title": "",
-  "anchors": {}
+  "anchors": {
+   "存储虚拟密钥": "h2 存储虚拟密钥​"
+  }
  },
  "docs/secret_managers/hashicorp_vault/index": {
   "title": "",
@@ -15883,6 +17159,7 @@
    "2-tls-证书认证": "h3 2. TLS 证书认证​",
    "3-token-认证": "h3 3. Token 认证​",
    "命名空间": "h2 命名空间​",
+   "在-1-个-vault-secret-中使用多组键值对": "h2 在 1 个 Vault Secret 中使用多组键值对​",
    "工作原理": "h2 工作原理​",
    "密钥的预期格式": "h3 密钥的预期格式​",
    "团队级覆盖配置": "h3 团队级覆盖配置​"
@@ -15903,53 +17180,97 @@
  "docs/self_hosted_coding_agents/moyai/architecture/index": {
   "title": "",
   "anchors": {
-   "系统设计": "h2 系统设计​",
-   "两种部署布局": "h2 两种部署布局​",
-   "默认modal-应用与沙箱": "h3 默认：Modal 应用与沙箱​",
-   "可选render-应用temporal-编排modal-沙箱": "h3 可选：Render 应用、Temporal 编排、Modal 沙箱​",
-   "单个任务的完整流程从消息到回答": "h2 单个任务的完整流程：从消息到回答​",
-   "状态与检查点": "h2 状态与检查点​",
-   "只在安全边界做检查点": "h3 只在安全边界做检查点​",
-   "控制上下文规模同时不丢工具状态": "h3 控制上下文规模，同时不丢工具状态​",
-   "工作节点恢复与工具恢复": "h2 工作节点恢复与工具恢复​",
-   "重新挂接到存活的执行": "h3 重新挂接到存活的执行​",
-   "依据证据处理故障": "h3 依据证据处理故障​",
-   "凭证与访问边界": "h2 凭证与访问边界​",
-   "cost-accounting": "h2 成本核算​"
+   "one-task-from-message-to-answer": "h2 一个任务是如何运行的​",
+   "计算机后端": "h2 计算机后端​",
+   "state-and-checkpoints": "h2 重启之后哪些东西还在​",
+   "cost-accounting": "h2 模型成本​",
+   "eks-architecture": "h2 仅用 AWS 的目标架构​",
+   "选择支撑服务": "h3 选择支撑服务​"
+  }
+ },
+ "docs/self_hosted_coding_agents/moyai/aws/index": {
+  "title": "",
+  "anchors": {
+   "基础设施": "h2 基础设施​",
+   "开始之前": "h2 开始之前​",
+   "1-创建基础设施": "h2 1. 创建基础设施​",
+   "2-构建并固定应用镜像": "h2 2. 构建并固定应用镜像​",
+   "3-安装并登录": "h2 3. 安装并登录​",
+   "4-验证执行与恢复": "h2 4. 验证执行与恢复​"
+  }
+ },
+ "docs/self_hosted_coding_agents/moyai/deployment/index": {
+  "title": "",
+  "anchors": {
+   "docker-compose": "h2 Docker Compose​",
+   "kubernetes": "h2 Kubernetes​",
+   "备份与升级": "h2 备份与升级​"
+  }
+ },
+ "docs/self_hosted_coding_agents/moyai/gke/index": {
+  "title": "",
+  "anchors": {
+   "1-连接到你的集群": "h2 1. 连接到你的集群​",
+   "prepare-the-cluster": "h2 2. 准备 gVisor 节点池​",
+   "3-配置入口存储与凭证": "h2 3. 配置入口、存储与凭证​",
+   "4-构建并发布两个镜像": "h2 4. 构建并发布两个镜像​",
+   "5-保存你的-helm-values": "h2 5. 保存你的 Helm values​",
+   "install-the-chart": "h2 6. 安装 Moyai​",
+   "verify-a-workspace-and-its-checkpoint": "h2 7. 测试工作区并找回文件​"
+  }
+ },
+ "docs/self_hosted_coding_agents/moyai/helm/index": {
+  "title": "",
+  "anchors": {
+   "deploy-moyai-on-eks": "h2 1. 准备你的 EKS 集群​",
+   "2-添加你的凭据": "h2 2. 添加你的凭据​",
+   "3-下载并校验-chart": "h2 3. 下载并校验 chart​",
+   "4-保存安装设置": "h2 4. 保存安装设置​",
+   "5-选择智能体命令的运行位置": "h2 5. 选择智能体命令的运行位置​",
+   "eks-with-lambda-workspaces": "h3 EKS + Lambda MicroVM​",
+   "eks-with-kubernetes-computers": "h3 仅用 AWS 的架构（集群内 Pod）​",
+   "install-the-signed-chart": "h2 6. 安装 Moyai​",
+   "7-测试一个工作区": "h2 7. 测试一个工作区​"
+  }
+ },
+ "docs/self_hosted_coding_agents/moyai/high_availability/index": {
+  "title": "",
+  "anchors": {
+   "准备集群": "h2 准备集群​",
+   "先激活单个-pod": "h2 先激活单个 Pod​",
+   "把发布切换到-ha-模式": "h2 把发布切换到 HA 模式​",
+   "scale-workers-independently": "h2 扩缩 worker 池​",
+   "验证故障转移": "h2 验证故障转移​",
+   "升级-ha-安装": "h2 升级 HA 安装​"
   }
  },
  "docs/self_hosted_coding_agents/moyai/index": {
   "title": "",
   "anchors": {
-   "why-moyai": "h2 为什么选择 Moyai​",
-   "cost-comparison": "h3 Spend less on coding agents​",
-   "delegate-cloud-work": "h3 Close your laptop. Come back to a PR.​",
-   "budget-your-agents": "h3 One source of truth for model costs​",
-   "choose-your-stack": "h3 Choose your agent and model​",
-   "start-in-the-browser": "h2 让浏览器直接给 Moyai 派任务​",
-   "watch-a-task": "h2 看一个任务如何从请求变成 PR​",
-   "see-agent-spend": "h2 查看每位队友的花费​",
-   "put-moyai-to-work": "h2 从团队已知的 bug 入手​",
-   "prerequisites": "h2 开始配置之前​",
-   "try-moyai": "h2 Run your first cloud task.​"
+   "选择你的基础设施": "h2 选择你的基础设施​",
+   "see-agent-spend": "h2 托管与费用​"
   }
  },
  "docs/self_hosted_coding_agents/moyai/setup/index": {
   "title": "",
   "anchors": {
-   "开始之前": "h2 开始之前​",
-   "1-安装-moyai": "h2 1. 安装 Moyai​",
-   "2-连接-modal": "h2 2. 连接 Modal​",
-   "configure-litellm": "h2 3. 配置 LiteLLM​",
-   "添加模型并创建密钥": "h3 添加模型并创建密钥​",
-   "设置-moyai-的端点": "h3 设置 Moyai 的端点​",
-   "check-the-model-connection": "h3 检查模型连接​",
-   "4-部署并登录": "h2 4. 部署并登录​",
-   "5-验证任务与追问": "h2 5. 验证任务与追问​",
-   "6-连接-github-并提交一个小-pr": "h2 6. 连接 GitHub 并提交一个小 PR​",
-   "track-spend": "h2 7. 检查花费​",
-   "故障排查": "h2 故障排查​",
-   "停止或扩展部署": "h2 停止或扩展部署​"
+   "configure-litellm": "h2 1. 连接模型与沙箱​",
+   "2-启动-moyai": "h2 2. 启动 Moyai​",
+   "check-the-model-connection": "h2 3. 创建并下载一个文件​",
+   "track-spend": "h2 检查模型用量​",
+   "故障排查": "h2 故障排查​"
+  }
+ },
+ "docs/self_hosted_coding_agents/moyai/terraform/index": {
+  "title": "",
+  "anchors": {
+   "前置条件": "h2 前置条件​",
+   "部署-helm-release": "h2 部署 Helm release​",
+   "aws": "h3 AWS EKS​",
+   "执行部署": "h3 执行部署​",
+   "验证工作区": "h3 验证工作区​",
+   "java": "h3 运行一个 Java 应用​",
+   "输入参数参考": "h2 输入参数参考​"
   }
  },
  "docs/set_keys/index": {
@@ -16005,7 +17326,7 @@
    "删除技能": "h3 删除技能​",
    "异步用法": "h3 异步用法​",
    "litellm-代理用法": "h2 LiteLLM 代理用法​",
-   "身份验证": "h3 身份验证​",
+   "身份��验证": "h3 身份验证​",
    "基本用法": "h3 基本用法​",
    "创建技能": "h4 创建技能​",
    "列出技能-1": "h4 列出技能​",
@@ -16025,25 +17346,129 @@
    "支持的提供商": "h2 支持的提供商​"
   }
  },
+ "docs/skills_gateway/access/index": {
+  "title": "",
+  "anchors": {
+   "开始之前": "h2 开始之前​",
+   "将技能设为私有": "h2 将技能设为私有​",
+   "向密钥或团队授权": "h2 向密钥或团队授权​",
+   "验证访问权限": "h2 验证访问权限​",
+   "后续步骤": "h2 后续步骤​"
+  }
+ },
+ "docs/skills_gateway/api/index": {
+  "title": "",
+  "anchors": {
+   "开始之前": "h2 开始之前​",
+   "从-github-导入": "h2 从 GitHub 导入​",
+   "准备包": "h2 准备包​",
+   "上传或导入": "h2 上传或导入​",
+   "浏览与下载": "h2 浏览与下载​",
+   "版本与更新": "h2 版本与更新​",
+   "提交与审批": "h2 提交与审批​",
+   "检查提案中的文件": "h3 检查提案中的文件​",
+   "批准已审查的版本": "h3 批准已审查的版本​",
+   "找不到提交-id-时": "h3 找不到提交 ID 时​",
+   "可选的安全扫描": "h2 可选的安全扫描​",
+   "下载计数与历史": "h2 下载计数与历史​",
+   "后续步骤": "h2 后续步骤​"
+  }
+ },
+ "docs/skills_gateway/claude_code/index": {
+  "title": "",
+  "anchors": {
+   "开始之前": "h2 开始之前​",
+   "quick-start": "h2 安装一个技能​",
+   "使用私有技能": "h2 使用私有技能​",
+   "在-settings-中配置-marketplace": "h2 在 settings 中配置 marketplace​",
+   "注册外部来源": "h2 注册外部来源​",
+   "技能字段": "h2 技能字段​",
+   "来源格式": "h2 来源格式​",
+   "api-reference": "h2 旧版 API 参考​"
+  }
+ },
+ "docs/skills_gateway/dashboard/index": {
+  "title": "",
+  "anchors": {
+   "开始之前": "h2 开始之前​",
+   "上传技能": "h2 上传技能​",
+   "审阅提交": "h2 审阅提交​",
+   "发布新版本": "h2 发布新版本​",
+   "查看谁下载了技能": "h2 查看谁下载了技能​",
+   "下一步": "h2 下一步​"
+  }
+ },
+ "docs/skills_gateway/discovery/index": {
+  "title": "",
+  "anchors": {
+   "选择要暴露哪些技能": "h2 选择要暴露哪些技能​",
+   "启用索引": "h2 启用索引​",
+   "在-codex-与-claude-code-中安装": "h2 在 Codex 与 Claude Code 中安装​"
+  }
+ },
+ "docs/skills_gateway/github/index": {
+  "title": "",
+  "anchors": {
+   "开始之前": "h2 开始之前​",
+   "配置上传任务": "h2 配置上传任务​",
+   "准备仓库": "h2 准备仓库​",
+   "添加-workflow": "h2 添加 workflow​",
+   "在每次合并前强制审阅": "h2 在每次合并前强制审阅​",
+   "验证同步": "h2 验证同步​",
+   "下一步": "h2 下一步​"
+  }
+ },
+ "docs/skills_gateway/github_import/index": {
+  "title": "",
+  "anchors": {
+   "开始之前": "h2 开始之前​",
+   "导入技能": "h2 导入技能​",
+   "接下来": "h2 接下来​"
+  }
+ },
+ "docs/skills_gateway/gitlab/index": {
+  "title": "",
+  "anchors": {
+   "开始之前": "h2 开始之前​",
+   "准备仓库": "h2 准备仓库​",
+   "配置上传任务": "h2 配置上传任务​",
+   "添加流水线": "h2 添加流水线​",
+   "每次合并前要求审查": "h2 每次合并前要求审查​",
+   "验证同步": "h2 验证同步​",
+   "预览变更或按计划重试": "h2 预览变更或按计划重试​",
+   "后续步骤": "h2 后续步骤​"
+  }
+ },
  "docs/skills_gateway/index": {
   "title": "",
   "anchors": {
-   "工作原理": "h2 工作原理​",
-   "快速上手": "h2 快速上手​",
-   "1-注册技能": "h3 1. 注册技能​",
-   "2-发布与下架": "h3 2. 发布与下架​",
-   "3-浏览-skill-hub": "h3 3. 浏览 Skill Hub​",
-   "4-在-claude-code-中安装": "h3 4. 在 Claude Code 中安装​",
-   "私有技能": "h2 私有技能​",
-   "技能字段": "h2 技能字段​",
-   "来源格式": "h2 来源格式​",
-   "api-参考": "h2 API 参考​",
-   "agent-skills-发现索引": "h2 Agent Skills 发现索引​"
+   "分享技能": "h2 分享技能​",
+   "安装技能": "h2 安装技能​",
+   "与网关集成": "h2 与网关集成​"
+  }
+ },
+ "docs/subscriptions/index": {
+  "title": "",
+  "anchors": {
+   "选择你的订阅": "h2 选择你的订阅​"
   }
  },
  "docs/supported_endpoints/index": {
   "title": "",
-  "anchors": {}
+  "anchors": {
+   "all-endpoints": "h2 LiteLLM 支持哪些端点？​",
+   "how-it-works": "h2 LiteLLM 如何处理请求？​",
+   "request-paths": "h3 三种路径对比​",
+   "pass-through-endpoints": "h2 哪些提供商有透传端点？​",
+   "faq": "h2 常见问题​",
+   "litellm-支持哪些端点": "h3 LiteLLM 支持哪些端点？​",
+   "能向非-anthropic-模型发送-anthropic-格式的请求吗": "h3 能向非 Anthropic 模型发送 Anthropic 格式的请求吗？​",
+   "能从-chatcompletions-调用只支持-responses-api-的模型吗": "h3 能从 /chat/completions 调用只支持 Responses API 的模型吗？​",
+   "翻译端点与透传端点有什么区别": "h3 翻译端点与透传端点有什么区别？​",
+   "这些端点在-python-sdk-和-ai-网关里都能用吗": "h3 这些端点在 Python SDK 和 AI 网关里都能用吗？​",
+   "想要本页没有的端点怎么办": "h3 想要本页没有的端点怎么办？​",
+   "next-steps": "h2 后续步骤​"
+  }
  },
  "docs/text_completion/index": {
   "title": "",
@@ -16074,16 +17499,42 @@
    "vertex-ai-文本转语音": "h3 Vertex AI 文本转语音​",
    "python-sdk-用法-1": "h4 Python SDK 用法​",
    "litellm-代理用法-2": "h4 LiteLLM 代理用法​",
-   "aws-polly-文本转语音": "h3 AWS Polly 文本转语音​",
-   "-企业版-litellm-代理设置最大请求文件大小": "h2 ✨ 企业版 LiteLLM 代理：设置最大请求文件大小​"
+   "aws-polly-文本转语音": "h3 AWS Polly 文本转语音​"
+  }
+ },
+ "docs/tokenize/index": {
+  "title": "",
+  "anchors": {
+   "tokenize-还是-token-计数": "h2 /tokenize 还是 token 计数​",
+   "token-与-token-id": "h3 Token 与 token ID​",
+   "使用场景": "h3 使用场景​",
+   "网关快速上手": "h2 网关快速上手​",
+   "每次请求选择模型": "h3 每次请求选择模型​",
+   "python-sdk": "h2 Python SDK​",
+   "同步调用-vllm": "h3 同步调用 vLLM​",
+   "异步调用-watsonxai": "h3 异步调用 watsonx.ai​",
+   "支持的提供商": "h2 支持的提供商​",
+   "请求": "h2 请求​",
+   "vllm-选项": "h3 vLLM 选项​",
+   "watsonxai-选项": "h3 watsonx.ai 选项​",
+   "sdk-连接选项": "h3 SDK 连接选项​",
+   "响应": "h2 响应​"
   }
  },
  "docs/traffic_mirroring/index": {
   "title": "",
   "anchors": {
    "快速上手": "h2 快速上手​",
+   "responses-与-anthropic-messages": "h2 Responses 与 Anthropic Messages​",
+   "流式请求": "h2 流式请求​",
+   "多个静默模型": "h2 多个静默模型​",
    "工作原理": "h2 工作原理​",
-   "核心特性": "h2 核心特性​"
+   "核心特性": "h2 核心特性​",
+   "在日志中找到镜像调用": "h2 在日志中找到镜像调用​",
+   "花费日志": "h3 花费日志​",
+   "日志回调": "h3 日志回调​",
+   "prometheus": "h3 Prometheus​",
+   "datadog-cloud-cost-management": "h3 Datadog Cloud Cost Management​"
   }
  },
  "docs/troubleshoot/cost_discrepancy/index": {
@@ -16139,10 +17590,10 @@
    "x-litellm-overhead-duration-ms始终开启": "h3 x-litellm-overhead-duration-ms（始终开启）​",
    "x-litellm-callback-duration-ms始终开启": "h3 x-litellm-callback-duration-ms（始终开启）​",
    "详细耗时分解需手动开启": "h3 详细耗时分解（需手动开启）​",
-   "大负��载开销": "h2 大负载开销​",
+   "大负载开销": "h2 大负载开销​",
    "1-debug-日志最常见": "h3 1. DEBUG 日志（最常见）​",
    "2-日志负载中的-base64": "h3 2. 日志负载中的 Base64​",
-   "3-stdout-日志中的-base64-与超长行": "h3 3. stdout 日志中的 Base64 与超长行​",
+   "3-stdout-日志中�的-base64-与超长行": "h3 3. stdout 日志中的 Base64 与超长行​",
    "环境变量参考": "h2 环境变量参考​"
   }
  },
@@ -16205,7 +17656,18 @@
    "2-new-migrations-cannot-be-applied-before-the-error-is-recovered-from": "h3 2. New migrations cannot be applied before the error is recovered from​",
    "3-版本回退后的迁移状态不一致": "h3 3. 版本回退后的迁移状态不一致​",
    "4-解析查询引擎时出现-permissionerror": "h3 4. 解析查询引擎时出现 PermissionError​",
-   "5-升级到-v1990-及以上版本时卡在-20260818000000_add_spend_log_timestampspostgresql-10": "h3 5. 升级到 v1.99.0 及以上版本时卡在 20260818000000_add_spend_log_timestamps（PostgreSQL 10）​"
+   "5-升级到-v1990-及以上版本时卡在-20260818000000_add_spend_log_timestampspostgresql-10": "h3 5. 升级到 v1.99.0 及以上版本时卡在 20260818000000_add_spend_log_timestamps（PostgreSQL 10）​",
+   "6-现有行无法承载-schema-变更时报-database-migration-cannot-proceed": "h3 6. 现有行无法承载 schema 变更时报 Database migration cannot proceed​"
+  }
+ },
+ "docs/troubleshoot/python_310_deprecation/index": {
+  "title": "",
+  "anchors": {
+   "原因": "h2 原因​",
+   "哪些人受影响": "h2 哪些人受影响​",
+   "2027-年-2-月-1-日之后会发生什么": "h2 2027 年 2 月 1 日之后会发生什么​",
+   "如何迁移": "h2 如何迁移​",
+   "暂时无法升级-python-时": "h2 暂时无法升级 Python 时​"
   }
  },
  "docs/troubleshoot/rollback/index": {
@@ -16353,25 +17815,29 @@
    "故障排查": "h2 故障排查​",
    "请求失败报-invalid-x-api-key": "h3 请求失败，报 \"invalid x-api-key\"​",
    "代理返回-401": "h3 代理返回 401​",
-   "用的是代理密钥而不是我的-anthropic-密钥": "h3 用的是代理密钥而不是我的 Anthropic 密钥​",
+   "用的是代理密钥而不是我��的-anthropic-密钥": "h3 用的是代理密钥而不是我的 Anthropic 密钥​",
+   "一个用户触顶之后所有人都看到模型不可用": "h3 一个用户触顶之后，所有人都看到模型不可用​",
    "相关文档": "h2 相关文档​"
   }
  },
  "docs/tutorials/claude_code_customer_tracking/index": {
   "title": "",
   "anchors": {
-   "工作原理": "h2 工作原理​",
-   "为什么要设置客户请求头": "h2 为什么要设置客户请求头​",
-   "追踪选项": "h2 追踪选项​",
-   "环境变量": "h2 环境变量​",
-   "方式-1按客户追踪": "h2 方式 1：按客户追踪​",
-   "方式-2按标签追踪": "h2 方式 2：按标签追踪​",
-   "快速上手": "h2 快速上手​",
-   "1-设置环境变量": "h3 1. 设置环境变量​",
-   "2-使用-claude-code": "h3 2. 使用 Claude Code​",
-   "3-在-litellm-ui-中查看用量": "h3 3. 在 LiteLLM UI 中查看用量​",
-   "支持的请求头": "h2 支持的请求头​",
-   "相关文档": "h2 相关文档​"
+   "设置客户追踪": "h2 设置客户追踪​",
+   "添加项目或环境标签": "h2 添加项目或环境标签​",
+   "旧版终端用户追踪": "h2 旧版终端用户追踪​",
+   "工作原理": "h3 工作原理​",
+   "为什么要设置客户请求头": "h3 为什么要设置客户请求头​",
+   "追踪选项": "h3 追踪选项​",
+   "环境变量": "h3 环境变量​",
+   "方式-1按客户追踪": "h3 方式 1：按客户追踪​",
+   "方式-2按标签追踪": "h3 方式 2：按标签追踪​",
+   "快速上手": "h3 快速上手​",
+   "1-设置环境变量": "h4 1. 设置环境变量​",
+   "2-使用-claude-code": "h4 2. 使用 Claude Code​",
+   "3-在-litellm-ui-中查看用量": "h4 3. 在 LiteLLM UI 中查看用量​",
+   "支持的请求头": "h3 支持的请求头​",
+   "相关文档": "h3 相关文档​"
   }
  },
  "docs/tutorials/claude_code_cut_costs/index": {
@@ -16389,59 +17855,51 @@
  "docs/tutorials/claude_code_gateway/index": {
   "title": "",
   "anchors": {
+   "gateway-setup": "h2 Claude apps 网关设置​",
+   "3-point-claude-code-at-the-proxy": "h3 1. 配置 Claude Code​",
+   "3-sign-in": "h3 2. 登录​",
+   "lite-cli-sso": "h2 Lite CLI SSO​",
+   "配置一次": "h3 配置一次​",
+   "登录并启动": "h3 登录并启动​",
+   "claude-subscription": "h2 经网关使用 Claude 订阅​",
+   "配置一次-1": "h3 配置一次​",
+   "登录并启动-1": "h3 登录并启动​"
+  }
+ },
+ "docs/tutorials/claude_code_gateway_reference/index": {
+  "title": "",
+  "anchors": {
    "工作原理": "h2 工作原理​",
    "1-打开网关": "h2 1. 打开网关​",
+   "为网关登录设置默认团队": "h3 为网关登录设置默认团队​",
    "2-在命令行上验证": "h2 2. 在命令行上验证​",
    "3-把-claude-code-指向代理": "h2 3. 把 Claude Code 指向代理​",
-   "session-lifetime-and-sign-out": "h3 会话生命周期与登出​",
-   "4-push-managed-settings-from-the-proxy": "h2 4. 从代理推送托管设置​",
+   "会话生命周期与登出": "h3 会话生命周期与登出​",
+   "4-从代理推送托管设置": "h2 4. 从代理推送托管设置​",
+   "把全组织文档存进-postgresql": "h3 把全组织文档存进 PostgreSQL​",
+   "设置默认模型": "h3 设置默认模型​",
    "5-遥测": "h2 5. 遥测​",
+   "在自定义回调中识别开发者": "h2 在自定义回调中识别开发者​",
    "部署拓扑": "h2 部署拓扑​",
-   "known-limits": "h2 已知限制​",
+   "已知限制": "h2 已知限制​",
    "相关文档": "h2 相关文档​"
   }
  },
  "docs/tutorials/claude_code_max_subscription/index": {
   "title": "",
   "anchors": {
-   "快速上手视频": "h2 快速上手视频​",
    "前置要求": "h2 前置要求​",
-   "第-1-步配置-litellm-代理": "h2 第 1 步：配置 LiteLLM 代理​",
-   "第-2-步启动-litellm-代理": "h2 第 2 步：启动 LiteLLM 代理​",
-   "操作演练": "h2 操作演练​",
-   "第-1-部分在-litellm-中创建虚拟密钥": "h3 第 1 部分：在 LiteLLM 中创建虚拟密钥​",
-   "11-打开-virtual-keys-页面": "h4 1.1 打开 Virtual Keys 页面​",
-   "12-点击-create-new-key": "h4 1.2 点击 “Create New Key”​",
-   "13-选择模型": "h4 1.3 选择模型​",
-   "14-创建密钥": "h4 1.4 创建密钥​",
-   "第-2-部分用订阅登录-claude-code客户端侧": "h3 第 2 部分：用订阅登录 Claude Code（客户端侧）​",
-   "21-设置环境变量": "h4 2.1 设置环境变量​",
-   "环境变量说明": "h4 环境变量说明​",
-   "22-启动-claude-code": "h4 2.2 启动 Claude Code​",
-   "23-选择登录方式": "h4 2.3 选择登录方式​",
-   "24-在浏览器中登录": "h4 2.4 在浏览器中登录​",
-   "25-信任项目文件夹": "h4 2.5 信任项目文件夹​",
-   "第-3-部分通过-litellm-使用-claude-code": "h3 第 3 部分：通过 LiteLLM 使用 Claude Code​",
-   "31-在-claude-code-中发起请求": "h4 3.1 在 Claude Code 中发起请求​",
-   "32-在-litellm-仪表板中查看日志": "h4 3.2 在 LiteLLM 仪表板中查看日志​",
-   "33-查看请求详情": "h4 3.3 查看请求详情​",
-   "工作原理": "h2 工作原理​",
-   "请求头流程": "h3 请求头流程​",
-   "完整请求流程示例": "h3 完整请求流程示例​",
-   "套餐凭据与花费归属": "h2 套餐、凭据与花费归属​",
-   "支持的套餐": "h3 支持的套餐​",
+   "step-1-configure-litellm-proxy": "h2 第 1 步：配置代理​",
+   "第-2-步创建虚拟密钥": "h2 第 2 步：创建虚拟密钥​",
+   "第-3-步连接-claude-code": "h2 第 3 步：连接 Claude Code​",
+   "第-4-步验证请求": "h2 第 4 步：验证请求​",
+   "seeing-which-requests-were-billed-to-a-seat": "h3 确认订阅用量​",
+   "按用户连接": "h2 按用户连接​",
+   "attribution-and-cost": "h2 限额与计费​",
+   "工作原理": "h3 工作原理​",
    "哪些请求会使用订阅令牌": "h3 哪些请求会使用订阅令牌​",
    "凭据的存储刷新与撤销": "h3 凭据的存储、刷新与撤销​",
-   "attribution-and-cost": "h3 花费归属与成本​",
-   "高级配置": "h2 高级配置​",
-   "按模型转发请求头": "h3 按模型转发请求头​",
-   "预算控制": "h3 预算控制​",
-   "seeing-which-requests-were-billed-to-a-seat": "h3 查看哪些请求按席位计费​",
-   "故障排查": "h2 故障排查​",
-   "oauth-令牌未被转发": "h3 OAuth 令牌未被转发​",
-   "litellm-认证失败": "h3 LiteLLM 认证失败​",
-   "找不到模型": "h3 找不到模型​",
-   "相关文档": "h2 相关文档​"
+   "故障排查": "h2 故障排查​"
   }
  },
  "docs/tutorials/claude_code_okta_sso/index": {
@@ -16473,8 +17931,9 @@
    "第-2-步浏览可用插件": "h3 第 2 步：浏览可用插件​",
    "第-3-步安装插件": "h3 第 3 步：安装插件​",
    "第-4-步确认安装": "h3 第 4 步：确认安装​",
+   "要求市场携带密钥": "h2 要求市场携带密钥​",
    "api-参考": "h2 API 参考​",
-   "公开端点无需认证": "h3 公开端点（无需认证）​",
+   "市场端点默认公开除非要求密钥": "h3 市场端点（默认公开，除非要求密钥）​",
    "get-claude-codemarketplacejson": "h4 GET /claude-code/marketplace.json​",
    "管理端点需要认证": "h3 管理端点（需要认证）​",
    "post-claude-codeplugins": "h4 POST /claude-code/plugins​",
@@ -16484,6 +17943,7 @@
    "post-claude-codepluginsnameenable": "h4 POST /claude-code/plugins/{name}/enable​",
    "post-claude-codepluginsnamedisable": "h4 POST /claude-code/plugins/{name}/disable​",
    "delete-claude-codepluginsname": "h4 DELETE /claude-code/plugins/{name}​",
+   "auto-install-plugins-in-claude-desktop": "h2 在 Claude Desktop 中自动安装插件​",
    "插件来源格式": "h2 插件来源格式​",
    "示例搭建内部插件市场": "h2 示例：搭建内部插件市场​",
    "1-创建内部插件": "h3 1. 创建内部插件​",
@@ -16604,31 +18064,49 @@
    "使用-bedrockvertex-aiazure-foundry-模型": "h2 使用 Bedrock/Vertex AI/Azure Foundry 模型​",
    "claude-code-的-bedrock-专属设置": "h3 Claude Code 的 Bedrock 专属设置​",
    "1-优先使用-bedrock-invoke": "h4 1. 优先使用 Bedrock Invoke​",
-   "2-关闭-claude-code-针对-bedrock-的实验性-beta-请求头": "h4 2. 关闭 Claude Code 针对 Bedrock 的实验性 beta 请求头​"
+   "2-不要设置-claude_code_disable_experimental_betas": "h4 2. 不要设置 CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS​"
+  }
+ },
+ "docs/tutorials/codex_chatgpt_auto_router/index": {
+  "title": "",
+  "anchors": {
+   "前提条件": "h2 前提条件​",
+   "第-1-步添加路由器": "h2 第 1 步：添加路由器​",
+   "第-2-步把路由器加入-codex-的模型目录": "h2 第 2 步：把路由器加入 Codex 的模型目录​",
+   "第-3-步选择网关凭据": "h2 第 3 步：选择网关凭据​",
+   "第-4-步验证路由": "h2 第 4 步：验证路由​",
+   "codex-的后台服务器": "h2 Codex 的后台服务器​",
+   "限制": "h2 限制​",
+   "故障排查": "h2 故障排查​",
+   "相关页面": "h2 相关页面​"
   }
  },
  "docs/tutorials/codex_customer_tracking/index": {
   "title": "",
   "anchors": {
-   "工作原理": "h2 工作原理​",
-   "为什么要设置客户请求头": "h2 为什么要设置客户请求头​",
-   "方式-1按客户追踪": "h2 方式 1：按客户追踪​",
-   "方式-2按标签追踪": "h2 方式 2：按标签追踪​",
-   "方式-3从环境变量读取每位开发者的取值": "h2 方式 3：从环境变量读取每位开发者的取值​",
-   "方式-4自定义请求头名称": "h2 方式 4：自定义请求头名称​",
-   "快速上手": "h2 快速上手​",
-   "1-配置并运行-codex": "h3 1. 配置并运行 Codex​",
-   "2-在-litellm-ui-中查看用量": "h3 2. 在 LiteLLM UI 中查看用量​",
-   "3-查询每位客户的花费": "h3 3. 查询每位客户的花费​",
-   "支持的请求头": "h2 支持的请求头​",
-   "相关文档": "h2 相关文档​"
+   "配置客户追踪": "h2 配置客户追踪​",
+   "在多位开发者间共享配置": "h2 在多位开发者间共享配置​",
+   "添加项目或环境标签": "h2 添加项目或环境标签​",
+   "旧版终端用户追踪": "h2 旧版终端用户追踪​",
+   "工作原理": "h3 工作原理​",
+   "为什么要设置客户请求头": "h3 为什么要设置客户请求头​",
+   "方式-1按客户追踪": "h3 方式 1：按客户追踪​",
+   "方式-2按标签追踪": "h3 方式 2：按标签追踪​",
+   "方式-3从环境变量读取每位开发者的取值": "h3 方式 3：从环境变量读取每位开发者的取值​",
+   "方式-4自定义请求头名称": "h3 方式 4：自定义请求头名称​",
+   "快速上手": "h3 快速上手​",
+   "1-配置并运行-codex": "h4 1. 配置并运行 Codex​",
+   "2-在-litellm-ui-中查看用量": "h4 2. 在 LiteLLM UI 中查看用量​",
+   "3-查询每位客户的花费": "h4 3. 查询每位客户的花费​",
+   "支持的请求头": "h3 支持的请求头​",
+   "相关文档": "h3 相关文档​"
   }
  },
  "docs/tutorials/compare_llms/index": {
   "title": "",
   "anchors": {
    "基准测试输出": "h3 基准测试输出​",
-   "准备": "h2 准备：​",
+   "准备": "h2 准备​",
    "安装依赖": "h3 安装依赖​",
    "配置---在-benchmarkpy-中设置-llm-api-密钥与-llm": "h3 配置 - 在 benchmark.py 中设置 LLM API 密钥与 LLM​",
    "运行-benchmarkpy": "h2 运行 benchmark.py​",
@@ -16640,7 +18118,7 @@
   "title": "",
   "anchors": {
    "本教程末尾的输出效果": "h2 本教程末尾的输出效果：​",
-   "在同样的问题上调用-gpt-35-turbo-和-claude-2": "h2 在同样的问题上调用 gpt-3.5-turbo 和 claude-2​",
+   "在同样的问题上调用一个-openai-模型和一个-anthropic-模型": "h2 在同样的问题上调用一个 OpenAI 模型和一个 Anthropic 模型​",
    "litellm-的-completion-让你用同一种格式调用所有-llm": "h2 LiteLLM 的 completion() 让你用同一种格式调用所有 LLM​",
    "可视化结果": "h2 可视化结果​",
    "输出表格": "h2 输出表格​"
@@ -16674,6 +18152,20 @@
    "日活周活与月活用户": "h4 日活、周活与月活用户​",
    "litellm-如何识别编程工具": "h2 LiteLLM 如何识别编程工具​",
    "请求示例": "h3 请求示例​"
+  }
+ },
+ "docs/tutorials/cursor_cli_subscription/index": {
+  "title": "",
+  "anchors": {
+   "前提条件": "h2 前提条件​",
+   "第-1-步-准备网关访问": "h2 第 1 步. 准备网关访问​",
+   "第-2-步-登录-cursor": "h2 第 2 步. 登录 Cursor​",
+   "第-3-步-启用-http11-智能体传输": "h2 第 3 步. 启用 HTTP/1.1 智能体传输​",
+   "第-4-步-通过-litellm-启动会话": "h2 第 4 步. 通过 LiteLLM 启动会话​",
+   "第-5-步-验证一次请求与一次工具后续调用": "h2 第 5 步. 验证一次请求与一次工具后续调用​",
+   "保存启动命令": "h3 保存启动命令​",
+   "限制与访问控制": "h2 限制与访问控制​",
+   "故障排查": "h2 故障排查​"
   }
  },
  "docs/tutorials/cursor_integration/index": {
@@ -16842,6 +18334,21 @@
    "透传与原生-router-端点的对比": "h2 透传与原生 Router 端点的对比​",
    "通过环境变量配置": "h2 通过环境变量配置​",
    "相关资源": "h2 相关资源​"
+  }
+ },
+ "docs/tutorials/goose_integration/index": {
+  "title": "",
+  "anchors": {
+   "前提条件": "h2 前提条件​",
+   "第-1-步启动-litellm-代理": "h2 第 1 步：启动 LiteLLM 代理​",
+   "第-2-步安装-goose": "h2 第 2 步：安装 Goose​",
+   "第-3-步把-goose-接入-litellm": "h2 第 3 步：把 Goose 接入 LiteLLM​",
+   "第-4-步验证集成": "h2 第 4 步：验证集成​",
+   "配置参考": "h2 配置参考​",
+   "模型发现视觉与提示词缓存": "h3 模型发现、视觉与提示词缓存​",
+   "转发标签或元数据请求头": "h3 转发标签或元数据请求头​",
+   "故障排查": "h2 故障排查​",
+   "参考链接": "h2 参考链接​"
   }
  },
  "docs/tutorials/gradio_integration/index": {
@@ -17066,6 +18573,23 @@
   "title": "",
   "anchors": {}
  },
+ "docs/tutorials/openai_codex_byok/index": {
+  "title": "",
+  "anchors": {
+   "前提条件": "h2 前提条件​",
+   "第-1-步配置代理": "h2 第 1 步：配置代理​",
+   "第-2-步创建并保存虚拟密钥": "h2 第 2 步：创建并保存虚拟密钥​",
+   "第-3-步接入-codex": "h2 第 3 步：接入 Codex​",
+   "lite-cli": "h3 或用 lite 启动 CLI​",
+   "第-4-步验证请求": "h2 第 4 步：验证请求​",
+   "第-5-步添加付费回退可选": "h2 第 5 步：添加付费回退（可选）​",
+   "native-mixed-models": "h2 在 Codex 中选用其他 LiteLLM 模型（可选）​",
+   "用访问组限制密钥": "h3 用访问组限制密钥​",
+   "限制": "h2 限制​",
+   "pi": "h3 Pi​",
+   "故障排查": "h2 故障排查​"
+  }
+ },
  "docs/tutorials/openclaw_integration/index": {
   "title": "",
   "anchors": {
@@ -17123,6 +18647,21 @@
    "为花费追踪添加自定义请求头": "h2 为花费追踪添加自定义请求头​"
   }
  },
+ "docs/tutorials/openwebui_org_rollout/index": {
+  "title": "",
+  "anchors": {
+   "整体协作方式": "h2 整体协作方式​",
+   "第-1-步在你的-idp-中注册-open-webui": "h2 第 1 步：在你的 IdP 中注册 Open WebUI​",
+   "第-2-步配置-litellm-jwt-认证": "h2 第 2 步：配置 LiteLLM JWT 认证​",
+   "第-3-步在-litellm-中创建组织与团队": "h2 第 3 步：在 LiteLLM 中创建组织与团队​",
+   "第-4-步配置-open-webui-sso-与-litellm-连接": "h2 第 4 步：配置 Open WebUI SSO 与 LiteLLM 连接​",
+   "第-5-步在-open-webui-中把组映射到模型与权限": "h2 第 5 步：在 Open WebUI 中把组映射到模型与权限​",
+   "第-6-步与团队共享技能": "h2 第 6 步：与团队共享技能​",
+   "第-7-步使用-artifacts": "h2 第 7 步：使用 artifacts​",
+   "第-8-步验证归属与预算": "h2 第 8 步：验证归属与预算​",
+   "故障排查": "h2 故障排查​"
+  }
+ },
  "docs/tutorials/presidio_pii_masking/index": {
   "title": "",
   "anchors": {
@@ -17158,7 +18697,7 @@
    "5-测试策略": "h3 5. 测试策略​",
    "第-7-部分故障排查": "h2 第 7 部分：故障排查​",
    "问题防护栏失败presidio-返回非-json-响应": "h3 问题：防护栏失败：Presidio 返回非 JSON 响应​",
-   "问题presidio-检测�不到-pii": "h3 问题：Presidio 检测不到 PII​",
+   "问题presidio-检测不到-pii": "h3 问题：Presidio 检测不到 PII​",
    "问题presidio-容器无法启动": "h3 问题：Presidio 容器无法启动​",
    "问题高延迟": "h3 问题：高延迟​",
    "结语": "h2 结语​",
@@ -17221,7 +18760,7 @@
    "2-用公网-url-暴露-litellm": "h2 2. 用公网 URL 暴露 LiteLLM​",
    "使用-ngrok": "h3 使用 ngrok​",
    "其他方式": "h3 其他方式​",
-   "3-生成虚拟密钥": "h2 3. 生成虚拟密钥​",
+   "3-�生成虚拟密钥": "h2 3. 生成虚拟密钥​",
    "通过-litellm-界面": "h3 通过 LiteLLM 界面​",
    "4-在-retool-中把-litellm-添加为自定义提供商": "h2 4. 在 Retool 中把 LiteLLM 添加为自定义提供商​",
    "5-测试连接": "h2 5. 测试连接​",
@@ -17245,7 +18784,7 @@
    "5-运行代理循环": "h2 5. 运行代理循环​",
    "6-完整可运行示例": "h2 6. 完整可运行示例​",
    "经由-litellm-代理获得成本追踪与速率限制": "h2 经由 LiteLLM 代理获得成本追踪与速率限制​",
-   "端到端示例收件箱分诊代理": "h2 端到端示例：收件箱分诊代理​",
+   "端到��端示例收件箱分诊代理": "h2 端到端示例：收件箱分诊代理​",
    "故障排查": "h2 故障排查​",
    "相关资源": "h2 相关资源​"
   }
@@ -17261,6 +18800,7 @@
    "32-通过-sso-登录-litellm-界面": "h3 3.2 通过 SSO 登录 LiteLLM 界面​",
    "33-在-litellm-界面上查看新团队": "h3 3.3 在 LiteLLM 界面上查看新团队​",
    "user-attribute-mapping": "h2 用户属性映射​",
+   "map-scim-username-to-user_id-microsoft-entra-id": "h3 将 SCIM userName 映射到 user_id（Microsoft Entra ID）​",
    "预配一个已存在的用户": "h2 预配一个已存在的用户​",
    "分配代理管理员角色": "h2 分配代理管理员角色​",
    "向-scim-用户组授予-mcp-访问权限": "h2 向 SCIM 用户组授予 MCP 访问权限​",
@@ -17282,9 +18822,22 @@
   "title": "",
   "anchors": {
    "以文本补全格式使用-litellm": "h2 以文本补全格式使用 LiteLLM​",
-   "使用-gpt-35-turbo": "h3 使用 gpt-3.5-turbo​",
-   "使用-text-davinci-003": "h3 使用 text-davinci-003​",
-   "使用-llama2": "h3 使用 llama2​"
+   "使用-gpt-54-mini": "h3 使用 gpt-5.4-mini​",
+   "使用-openai-completions-端点": "h3 使用 OpenAI completions 端点​",
+   "使用-together-ai-上的开放模型": "h3 使用 Together AI 上的开放模型​"
+  }
+ },
+ "docs/tutorials/vercel_ai_sdk/index": {
+  "title": "",
+  "anchors": {
+   "用它能做什么": "h2 用它能做什么​",
+   "1-安装依赖": "h2 1. 安装依赖​",
+   "2-启动-litellm": "h2 2. 启动 LiteLLM​",
+   "3-创建-litellm-提供商": "h2 3. 创建 LiteLLM 提供商​",
+   "4-生成文本流式输出调用工具并返回结构化-json": "h2 4. 生成文本、流式输出、调用工具并返回结构化 JSON​",
+   "5-nextjs-app-router-流式对话usechat": "h2 5. Next.js App Router 流式对话（useChat）​",
+   "传递-litellm-标签与元数据": "h2 传递 LiteLLM 标签与元数据​",
+   "后续步骤": "h2 后续步骤​"
   }
  },
  "docs/tutorials/vertex_ai_pay_go/index": {
@@ -17329,7 +18882,7 @@
    "提供商路由": "h3 提供商路由​",
    "openai-api-参考管理类操作": "h3 OpenAI API 参考（管理类操作）​",
    "请求格式": "h2 请求格式​",
-   "请求体示例": "h4 请求体示例​",
+   "请求体示��例": "h4 请求体示例​",
    "可选字段": "h4 可选字段​",
    "响应格式": "h2 响应格式​",
    "响应示例": "h4 响应示例​",
@@ -17350,6 +18903,7 @@
    "注册向量存储": "h2 注册向量存储​",
    "使用已注册的存储": "h2 使用已注册的存储​",
    "检索到的上下文会经过调用前防护栏": "h3 检索到的上下文会经过调用前防护栏​",
+   "搜索回退": "h2 搜索回退​",
    "管理-api-参考": "h2 管理 API 参考​",
    "将密钥与团队限定到特定存储": "h2 将密钥与团队限定到特定存储​",
    "默认拒绝向量存储": "h2 默认拒绝向量存储​"
@@ -17370,8 +18924,12 @@
    "使用-milvus": "h4 使用 Milvus​",
    "使用-mongodbbeta": "h4 使用 MongoDB（BETA）​",
    "使用-valkey": "h4 使用 Valkey​",
+   "使用-amazon-opensearch": "h4 使用 Amazon OpenSearch​",
    "使用-gemini-file-search": "h4 使用 Gemini File Search​",
    "litellm-代理服务器": "h3 LiteLLM 代理服务器​",
+   "按图片搜索": "h2 按图片搜索​",
+   "报错与-drop_params": "h3 报错与 drop_params​",
+   "fallbacks": "h2 回退机制​",
    "设置向量存储": "h2 设置向量存储​",
    "在对话补全中使用向量存储": "h2 在对话补全中使用向量存储​"
   }
@@ -17407,6 +18965,7 @@
    "可选参数": "h3 可选参数​",
    "azure-视频生成": "h3 Azure 视频生成​",
    "litellm-代理用法": "h2 LiteLLM 代理用法​",
+   "自定义视频提供商": "h3 自定义视频提供商​",
    "角色编辑与扩展端点": "h3 角色、编辑与扩展端点​",
    "路由行为target_model_names编码-id-与提供商覆盖": "h4 路由行为（target_model_names、编码 ID 与提供商覆盖）​",
    "使用-target_model_names-创建角色": "h4 使用 target_model_names 创建角色​",
@@ -17420,7 +18979,7 @@
    "查询视频状态-1": "h3 查询视频状态​",
    "列出视频-1": "h3 列出视频​",
    "下载视频内容": "h3 下载视频内容​",
-   "视频混剪编辑": "h3 视频混剪（编辑）​",
+   "视频混剪编�辑": "h3 视频混剪（编辑）​",
    "完整流程示例": "h3 完整流程示例​",
    "请求响应格式": "h2 请求/响应格式​",
    "请求示例": "h3 请求示例​",
@@ -17431,12 +18990,23 @@
    "支持的提供商": "h2 支持的提供商​"
   }
  },
+ "docs/voice/index": {
+  "title": "",
+  "anchors": {
+   "选择路由": "h2 选择路由​",
+   "选择传输方式": "h2 选择传输方式​",
+   "跑通第一个会话": "h2 跑通第一个会话​",
+   "代理为语音会话做了什么": "h2 代理为语音会话做了什么​",
+   "提供商指南": "h2 提供商指南​"
+  }
+ },
  "docs/wildcard_routing/index": {
   "title": "",
   "anchors": {
    "第-1-步定义特定提供商的路由": "h2 第 1 步：定义特定提供商的路由​",
    "仅-proxy-第-2-步---运行-litellm-代理": "h2 [仅 PROXY] 第 2 步 - 运行 litellm 代理​",
    "第-3-步---测试": "h2 第 3 步 - 测试​",
+   "仅-proxy-团队级通配优先": "h2 [仅 PROXY] 团队级通配优先​",
    "仅-proxy-控制通配模型的访问权限": "h2 [仅 PROXY] 控制通配模型的访问权限​"
   }
  },
@@ -17453,25 +19023,25 @@
  "observability/callbacks/index": {
   "title": "",
   "anchors": {
-   "use-callbacks-to-send-output-data-to-posthog-sentry-etc": "h2 Use Callbacks to send Output Data to Posthog, Sentry etc​",
-   "quick-start": "h3 Quick Start​"
+   "使用回调把输出数据发送到-posthogsentry-等": "h2 使用回调把输出数据发送到 Posthog、Sentry 等​",
+   "快速开始": "h3 快速开始​"
   }
  },
  "observability/helicone_integration/index": {
   "title": "",
   "anchors": {
-   "use-helicone-to-log-requests-across-all-llm-providers-openai-azure-anthropic-cohere-replicate-palm": "h2 Use Helicone to log requests across all LLM Providers (OpenAI, Azure, Anthropic, Cohere, Replicate, PaLM)​",
-   "approach-1-use-callbacks": "h3 Approach 1: Use Callbacks​",
-   "approach-2-openai--azure-only-use-helicone-as-a-proxy": "h3 Approach 2: [OpenAI + Azure only] Use Helicone as a proxy​"
+   "使用-helicone-记录所有-llm-提供商openaiazureanthropiccoherereplicatepalm的请求": "h2 使用 Helicone 记录所有 LLM 提供商（OpenAI、Azure、Anthropic、Cohere、Replicate、PaLM）的请求​",
+   "方式-1使用回调": "h3 方式 1：使用回调​",
+   "方式-2仅-openai--azure-用-helicone-作为代理": "h3 方式 2：[仅 OpenAI + Azure] 用 Helicone 作为代理​"
   }
  },
  "observability/supabase_integration/index": {
   "title": "",
   "anchors": {
-   "use-supabase-to-log-requests-and-see-total-spend-across-all-llm-providers-openai-azure-anthropic-cohere-replicate-palm": "h2 Use Supabase to log requests and see total spend across all LLM Providers (OpenAI, Azure, Anthropic, Cohere, Replicate, PaLM)​",
-   "create-a-supabase-table": "h3 Create a supabase table​",
-   "use-callbacks": "h3 Use Callbacks​",
-   "additional-controls": "h3 Additional Controls​"
+   "使用-supabase-�记录请求并查看所有-llm-提供商openaiazureanthropiccoherereplicatepalm的总花费": "h2 使用 Supabase 记录请求并查看所有 LLM 提供商（OpenAI、Azure、Anthropic、Cohere、Replicate、PaLM）的总花费​",
+   "创建-supabase-表": "h3 创建 Supabase 表​",
+   "使用回调": "h3 使用回调​",
+   "其他控制": "h3 其他控制​"
   }
  },
  "stream/index": {

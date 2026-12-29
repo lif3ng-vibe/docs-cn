@@ -189,7 +189,7 @@ curl -X POST 'http://0.0.0.0:4000/bedrock/model/my-claude-model/converse-stream'
 调用方密钥上的 `post_call` 防护栏会在 `/converse-stream` 流式输出的同时进行扫描，方式与扫描 `/v1/chat/completions` 流相同：
 
 - `streaming_buffer_until_moderated: false` 时（大多数防护栏的默认值），代理会按 Bedrock 发送的节奏转发帧，每 `streaming_sampling_rate` 帧（默认 5）扫描一次文本，并在结尾再扫一次。文本会在防护栏给出判定之前到达客户端，且不应用脱敏。每次扫描都会暂停流，直到防护栏返回结果，因此慢防护栏会拉长长回答的耗时（Bedrock 防护栏下，一段 700 词的回答约花 50 秒而不是 12 秒）；改用 `streaming_end_of_stream_only: true` 可改为只在结尾扫描一次。
-- `streaming_buffer_until_moderated: true` 时（[Bedrock 防护栏](../proxy/guardrails/bedrock#streaming)的默认值），代理会先扣住整个流，完成扫描后再按内容块应用脱敏发送。
+- `streaming_buffer_until_moderated: true` 时（[Bedrock 防护栏](../proxy/guardrails/bedrock#上下文接地contextual-grounding)的默认值），代理会先扣住整个流，完成扫描后再按内容块应用脱敏发送。
 - 首帧之后被拦截会以 AWS `validationException` 事件结束流，AWS SDK 会将其抛成携带防护栏消息的 `EventStreamError`。首帧之前被拦截则返回 HTTP 错误。
 - 用自己的钩子而非 `apply_guardrail` 扫描响应的防护栏（例如未开启 `use_v2: true` 的 Noma 防护栏）、设置了 `mask_response_content: true` 的防护栏、开启 `streaming_buffer_release_on_scan: true` 的扣流防护栏、开启 `run_in_parallel: true` 的 post_call 防护栏，以及 post_call 策略管道，仍会扣住整个流并一次性扫描。对 Noma，请设置 `use_v2: true` 以便在流到达时扫描。
 

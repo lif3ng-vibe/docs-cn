@@ -1191,7 +1191,9 @@ curl --location 'http://0.0.0.0:4000/chat/completions' \
 5. 点击 “Keys” -> Add Key -> Create New Key -> JSON
 6. 保存 JSON 文件，并将其路径填入 `GCS_PATH_SERVICE_ACCOUNT`
 
+#### 批处理行项目
 
+如果还想把托管批处理（managed batches）的每个请求与响应都保留下来，按批次以子对象的形式存放在 `batch_line_items/` 目录下，请把 `gcs_bucket` 加入 `litellm_settings.batch_line_item_callbacks`。参见[存储每行的请求与响应](./managed_batches#保存每一行的请求与响应)
 
 ## Google Cloud Storage - PubSub 主题
 
@@ -1446,6 +1448,10 @@ litellm_settings:
 
 如果团队别名和密钥别名同时启用，路径会变成
 `my-test-path/my-team-alias/my-key-alias/...`
+
+#### 批处理行项目
+
+如果还想把托管批处理（managed batches）的每个请求与响应都保留下来，按批次以子对象的形式存放在 `<s3_path>/batch_line_items/` 目录下，请把 `s3_v2` 加入 `litellm_settings.batch_line_item_callbacks`。写入时使用同一套 `s3_callback_params`。参见[存储每行的请求与响应](./managed_batches#保存每一行的请求与响应)
 
 ## AWS SQS
 

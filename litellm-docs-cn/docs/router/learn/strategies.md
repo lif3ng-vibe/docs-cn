@@ -119,7 +119,7 @@ router_settings:
 | 复杂度路由器 | 提示词看起来有多难，把简单提示词送到更便宜的组 |
 | 质量路由器 | 提示词的复杂度映射到一个质量档位，再选路由偏好匹配该档位的模型 |
 | 自适应路由器 | 请求的类型（代码、写作、推理等），以及一个从历史响应中学习哪类请求用哪个模型最好、并与成本权衡的 bandit |
-| [Switchyard](../../auto_router/optimize_classifier.md#use-nvidia-nemo-switchyard) | 智能体近期的工具调用与结果，不确定的轮次可选配一个评审模型 |
+| [Switchyard](../../auto_router/optimize_classifier.md#使用-nvidia-nemo-switchyard) | 智能体近期的工具调用与结果，不确定的轮次可选配一个评审模型 |
 
 ![请求 smart 进入自动路由器，它对提示词分类并返回 gpt-4o-mini，随后路由器在该组内挑选](../img/strategies-4.svg)
 

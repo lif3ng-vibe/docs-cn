@@ -16,7 +16,7 @@ description: 用 Claude apps 网关登录、Lite CLI SSO 或经 LiteLLM 使用 C
 
 <span id="1-turn-the-gateway-on" />
 
-**前提条件：** Claude Code **v2.1.195 或更高**，以及一个[已开启 Claude apps 网关](./claude_code_gateway_reference.md#1-turn-the-gateway-on)的 LiteLLM 网关。开发者可以通过网关的自定义 UI SSO 处理器或 SSO 提供商登录；两者都没有时，也可以用网关管理界面（Admin UI）的用户名密码登录 <SinceVersion v="1.114.0" />。网关 URL 请向管理员索取。
+**前提条件：** Claude Code **v2.1.195 或更高**，以及一个[已开启 Claude apps 网关](./claude_code_gateway_reference.md#为网关登录设置默认团队)的 LiteLLM 网关。开发者可以通过网关的自定义 UI SSO 处理器或 SSO 提供商登录；两者都没有时，也可以用网关管理界面（Admin UI）的用户名密码登录 <SinceVersion v="1.114.0" />。网关 URL 请向管理员索取。
 
 ### 1. 配置 Claude Code {#3-point-claude-code-at-the-proxy}
 
@@ -43,7 +43,7 @@ description: 用 Claude apps 网关登录、Lite CLI SSO 或经 LiteLLM 使用 C
 
 运行 `claude`，或在已有会话中输入 `/login`。信任你的网关，在浏览器里登录 LiteLLM，并核对终端中出现的验证码。之后 Claude Code 会显示 **Cloud gateway**。发一条提示词，然后到 LiteLLM 的 **Logs** 里查看。
 
-想跳过团队选择、把花费归于单一团队，可让管理员[为网关登录设置默认团队](./claude_code_gateway_reference.md#set-a-default-team-for-gateway-sign-in)。
+想跳过团队选择、把花费归于单一团队，可让管理员[为网关登录设置默认团队](./claude_code_gateway_reference.md#2-在命令行上验证)。
 
 <span id="how-it-works" />
 <span id="2-verify-from-the-command-line" />
@@ -60,7 +60,7 @@ description: 用 Claude apps 网关登录、Lite CLI SSO 或经 LiteLLM 使用 C
 
 通过你所在组织的 SSO 登录 LiteLLM；网关没有配置 SSO 提供商时，用你的 LiteLLM 用户名和密码登录。推理会使用网关的提供商凭据，费用记在你所在组织头上，不需要 Claude 订阅。
 
-**前提条件：** [`lite` CLI](../proxy/management_cli.md)，以及一个[已配置 CLI SSO](../proxy/cli_sso.md#configuration) 的网关。
+**前提条件：** [`lite` CLI](../proxy/management_cli.md)，以及一个[已配置 CLI SSO](../proxy/cli_sso.md#jwt-token-expiration) 的网关。
 
 ### 配置一次
 
@@ -85,7 +85,7 @@ lite claude
 
 经由 LiteLLM 用你自己的 Claude 订阅做推理。你的 claude.ai 登录状态会保持有效。
 
-**前提条件：** [`lite` CLI](../proxy/management_cli.md)，以及一个已配置 [CLI 登录](../proxy/cli_sso.md#configuration)与 [Claude 订阅路由](./claude_code_max_subscription.md#step-1-configure-litellm-proxy)的网关。
+**前提条件：** [`lite` CLI](../proxy/management_cli.md)，以及一个已配置 [CLI 登录](../proxy/cli_sso.md#jwt-token-expiration)与 [Claude 订阅路由](./claude_code_max_subscription.md#step-1-configure-litellm-proxy)的网关。
 
 ### 配置一次
 

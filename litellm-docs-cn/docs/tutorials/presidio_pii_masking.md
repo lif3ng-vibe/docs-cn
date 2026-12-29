@@ -699,7 +699,7 @@ litellm_settings:
 
 ---
 
-**需要帮助？**加入我们的 [Discord 社区](https://discord.com/invite/wuPM9dRgDw)，或在 GitHub 上提交 issue！
+**需要帮助**？加入我们的 [Discord 社区](https://discord.com/invite/wuPM9dRgDw)，或在 GitHub 上提交 issue！
 
 ### 抑制误报
 

@@ -31,7 +31,7 @@ EKS 计算机使用 `isolated-sandbox` RuntimeClass，要求 EKS 1.36 及以上�
 
 后端选择属于安装级设置。更改它只影响新创建的计算机；已有的计算机与已接受的检查点保留原来的提供商与镜像。请保留恢复它们所需的凭证与镜像。更改默认值不会迁移已有的工作区。
 
-把 Moyai 托管到 EKS 上，并不会自动选择 Kubernetes 计算机，也不会把模型网关、数据库与 Temporal 服务搬到 AWS。这些组件要在 [AWS 支撑服务表](#choose-the-supporting-services)中分别选择。
+把 Moyai 托管到 EKS 上，并不会自动选择 Kubernetes 计算机，也不会把模型网关、数据库与 Temporal 服务搬到 AWS。这些组件要在 [AWS 支撑服务表](#选择支撑服务)中分别选择。
 
 ## 重启之后哪些东西还在 {#state-and-checkpoints}
 
@@ -43,7 +43,7 @@ EKS 计算机使用 `isolated-sandbox` RuntimeClass，要求 EKS 1.36 及以上�
 | 沙箱快照或检查点 | 替换计算机后要恢复的工作区文件 |
 | 安装卷 | 签名与加密密钥 |
 
-worker 重启后，Temporal 可以恢复继续工作。替换后的沙箱可以从最后一次被接受的检查点恢复文件。未保存的改动、内存与正在运行的进程都可能丢失。本地 Docker 试用用 SQLite 和一个命名卷代替 PostgreSQL 与对象存储。[团队部署与备份](./deployment.md#backups-and-upgrades)
+worker 重启后，Temporal 可以恢复继续工作。替换后的沙箱可以从最后一次被接受的检查点恢复文件。未保存的改动、内存与正在运行的进程都可能丢失。本地 Docker 试用用 SQLite 和一个命名卷代替 PostgreSQL 与对象存储。[团队部署与备份](./deployment.md#备份与升级)
 
 ## 模型成本 {#cost-accounting}
 
@@ -61,7 +61,7 @@ worker 重启后，Temporal 可以恢复继续工作。替换后的沙箱可以�
 
 | 组件 | 仅用 AWS 的目标 | 配置与替代方案 |
 | --- | --- | --- |
-| 智能体计算机 | 专用沙箱命名空间中的 EKS Job | `kubernetesSandbox.enabled: true` 会生成 `SANDBOX_PROVIDER=kubernetes`，并安装 RBAC、配额与网络策略。Modal 与 Lambda 仍是独立的[后端选项](#computer-backends)。 |
+| 智能体计算机 | 专用沙箱命名空间中的 EKS Job | `kubernetesSandbox.enabled: true` 会生成 `SANDBOX_PROVIDER=kubernetes`，并安装 RBAC、配额与网络策略。Modal 与 Lambda 仍是独立的[后端选项](#计算机后端)。 |
 | 应用数据库 | AWS 上的 PostgreSQL（例如 RDS），并校验 TLS | 在已有的 `databaseSecret` 中设置 `MOYAI_DATABASE_URL`。`postgresql.enabled` 选择 chart 自带的开发数据库。 |
 | 工作流服务 | 托管在 AWS 上、具备持久化能力的 Temporal | 设置 `temporal.address`、`temporal.namespace` 与 `temporal.tls`。这里的“外部”指 chart 之外，不一定在 AWS 之外。`temporal.bundled` 选择开发服务器；Temporal Cloud 是另一种选择。 |
 | 文件与检查点 | 带工作负载级权限的私有 S3 | 通过 `runtimeSecret` 提供 `OBJECT_STORAGE_*` 设置。Kubernetes 检查点使用该存储桶和专属的 `kubernetesSandbox.checkpointPrefix`。它们要求条件写入、SSE-S3 与 SHA-256 校验和。 |

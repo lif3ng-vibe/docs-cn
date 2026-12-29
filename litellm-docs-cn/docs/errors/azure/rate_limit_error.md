@@ -120,4 +120,4 @@ except litellm.RateLimitError as e:
 
 - [Azure OpenAI 提供商文档](/docs/providers/azure/)
 - [负载均衡与优先级排序](/docs/proxy/load_balancing)
-- [错误参考：这是哪种 429？](/docs/proxy/error_reference#which-429-is-this)
+- [错误参考：这是哪种 429？](/docs/proxy/error_reference#重试与回退)

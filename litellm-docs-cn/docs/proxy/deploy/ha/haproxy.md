@@ -11,7 +11,7 @@ import HAProxyKubernetesArchitecture from '@site/src/components/HAProxyKubernete
 
 {/* keep-version-note */}
 
-L7 代理可以缓冲短暂的流量突发、限制并发请求数，并把流量路由到健康的 LiteLLM 副本。本示例使用 **Kubernetes 上的 HAProxy**，并启用 LiteLLM 准入控制（admission control）与 KEDA 自动扩缩容。**HAProxy 与 KEDA 均为可选项**；如果现有的 ingress 与自动扩缩容组件已能提供下述控制能力，可直接复用。
+L7 代理可以缓冲短暂的流量突发、限制并发请求数，并把流量路由到健康的 LiteLLM 副本。本示例使用 **Kubernetes 上的 HAProxy**，并启用 LiteLLM 准入控制（admission control）与 KEDA 自动扩缩容。**HAProxy 与 KEDA** 均为可选项；如果现有的 ingress 与自动扩缩容组件已能提供下述控制能力，可直接复用。
 
 <HAProxyKubernetesArchitecture />
 

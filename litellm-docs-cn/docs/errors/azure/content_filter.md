@@ -108,6 +108,6 @@ except ContentPolicyViolationError as e:
 
 ## 相关指南
 
-- [异常映射：Azure 内容策略内部错误](/docs/exception_mapping#accessing-provider-specific-error-details)
+- [异常映射：Azure 内容策略内部错误](/docs/exception_mapping#azure-openai访问内容政策违规的内部错误)
 - [Azure OpenAI 提供商文档](/docs/providers/azure/)
 - [回退机制：内容策略回退](/docs/proxy/reliability)

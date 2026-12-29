@@ -74,7 +74,7 @@ jq -r .ecr.expiresAt creds.json
 
 前提是已安装 ESO，包括 ExternalSecret v1 和 Webhook 这两个 CRD。
 
-把[附录](#appendix-external-secrets-yaml)中的 YAML 保存为 `litellm-enterprise-external-secrets.yaml`。应用它，并等待拉取 Secret 就绪：
+把[附录](#附录external-secrets-yaml)中的 YAML 保存为 `litellm-enterprise-external-secrets.yaml`。应用它，并等待拉取 Secret 就绪：
 
 ```bash
 kubectl apply -f litellm-enterprise-external-secrets.yaml
@@ -110,7 +110,7 @@ migrationJob:
 
 ### 步骤 3：登录 Helm 并部署
 
-使用[直接拉取 / Shell](#direct--shell)一节中的 `creds.json` 和 `$REGISTRY`，让 Helm 登录仓库：
+使用[直接拉取 / Shell](#kubernetes--helm)一节中的 `creds.json` 和 `$REGISTRY`，让 Helm 登录仓库：
 
 ```bash
 jq -r .ecr.password creds.json \

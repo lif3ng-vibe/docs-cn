@@ -73,7 +73,7 @@ asyncio.run(completion())
 - `async_post_call_success_hook` - 访问用户数据并修改响应
 - `async_pre_call_hook` - 在发送前修改请求
 
-代理钩子会把调用方信息放进 `user_api_key_dict`。对于通过 Claude Code 网关或 `lite login` 登录的开发者，[在自定义回调中识别开发者](../tutorials/claude_code_gateway_reference.md#identify-the-developer-in-a-custom-callback)列出了标识其身份的各个字段。
+代理钩子会把调用方信息放进 `user_api_key_dict`。对于通过 Claude Code 网关或 `lite login` 登录的开发者，[在自定义回调中识别开发者](../tutorials/claude_code_gateway_reference.md#部署拓扑)列出了标识其身份的各个字段。
 
 ### 按尝试部署钩子
 

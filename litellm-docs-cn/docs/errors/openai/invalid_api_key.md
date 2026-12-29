@@ -95,4 +95,4 @@ except litellm.AuthenticationError as e:
 
 - [错误诊断：提供商还是网关](/docs/proxy/error_diagnosis)
 - [OpenAI 提供商文档](/docs/providers/openai)
-- [错误参考：网关错误类型](/docs/proxy/error_reference#gateway-error-types)
+- [错误参考：网关错误类型](/docs/proxy/error_reference#这个-429-是哪种)

@@ -15,7 +15,7 @@ description: "在有更新版本到来时保持同一个模型名。在 LiteLLM 
 
 ## Python SDK
 
-用 `pip install litellm` 安装 `litellm`，并把 `OPENAI_API_KEY` 设为你的 [OpenAI API 密钥](./providers/openai.md#required-api-keys)。
+用 `pip install litellm` 安装 `litellm`，并把 `OPENAI_API_KEY` 设为你的 [OpenAI API 密钥](./providers/openai.md#用法)。
 
 ```python
 from litellm import completion

@@ -338,6 +338,6 @@ litellm_settings:
 
 如果客户端在 OpenAI 或 Azure 实时会话的回答仍在流式输出时关闭连接，提供商仍会为已生成的内容收费。LiteLLM 会取消尚未完成的回答，等待提供商上报用量，然后带着这些 token 数量及其成本记录这次会话（这部分成本也会计入密钥的 `tpm_limit`）。 <SinceVersion v="1.116.0" />
 
-等待时长由 [`REALTIME_OPEN_RESPONSE_USAGE_WAIT_SECONDS`](./proxy/config_settings#environment-variables---reference) 控制，默认为 5 秒。`max_parallel_requests` 的槽位在客户端挂断后立即释放，因此应用可以立刻重连，而旧会话仍在等待。如果提供商在等待期内没有上报用量，会话会不带用量被记录，代理会为该会话记录一条警告。
+等待时长由 [`REALTIME_OPEN_RESPONSE_USAGE_WAIT_SECONDS`](./proxy/config_settings#环境变量参考) 控制，默认为 5 秒。`max_parallel_requests` 的槽位在客户端挂断后立即释放，因此应用可以立刻重连，而旧会话仍在等待。如果提供商在等待期内没有上报用量，会话会不带用量被记录，代理会为该会话记录一条警告。
 
 当 LiteLLM 在回答仍在流式输出时自行终止会话（例如无法把客户端消息转发给提供商，或在中继提供商事件时出错），同样适用这段等待。客户端会立刻收到一个 `error` 事件和一个 `1011` 关闭帧，被截断的回答会在提供商上报用量或等待超时后计费。

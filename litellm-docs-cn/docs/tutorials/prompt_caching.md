@@ -78,10 +78,10 @@ export LITELLM_ENABLE_ANTHROPIC_PROMPT_CACHING=true
 
 它添加的正是你本来要手写的那些 `cache_control_injection_points`：一个检查点放在系统提示词上，另一个放在最后一轮上，让稳定前缀保持缓存，而检查点随对话推进。这正是 Claude Code 这类客户端需要的，因为它自己从不设置 `cache_control`。
 
-- **默认关闭。**在你启用它之前，升级不会改变任何行为。
-- **仅限 Claude。**覆盖成本映射表（cost map）中标记为支持提示词缓存的 `anthropic/` 与 `bedrock/` 模型。`vertex_ai/` 与 `azure_ai/` 上的 Claude 不在覆盖范围内；对这些请使用 `cache_control_injection_points`。
-- **绝不双重注入。**如果请求已经带有自己的 `cache_control`，LiteLLM 会退让，以客户端的检查点为准。
-- **显式配置优先。**只有当没有设置 `cache_control_injection_points` 时，该开关才会补上。
+- **默认关闭**。在你启用它之前，升级不会改变任何行为。
+- **仅限 Claude**。覆盖成本映射表（cost map）中标记为支持提示词缓存的 `anthropic/` 与 `bedrock/` 模型。`vertex_ai/` 与 `azure_ai/` 上的 Claude 不在覆盖范围内；对这些请使用 `cache_control_injection_points`。
+- **绝不双重注入**。如果请求已经带有自己的 `cache_control`，LiteLLM 会退让，以客户端的检查点为准。
+- **显式配置优先**。只有当没有设置 `cache_control_injection_points` 时，该开关才会补上。
 - **遵守提供商 4 个 block 的限制**，客户端提供的 block 也计入其中。
 - **适用于 `/v1/messages` 与 `/chat/completions`。**
 
@@ -121,7 +121,7 @@ litellm_settings:
 
 ### OpenAI GPT-5.6 及更新版本 {#openai-gpt-56-and-newer}
 
-当部署解析到一个支持[显式提示词缓存断点](https://developers.openai.com/api/docs/guides/prompt-caching#prompt-cache-breakpoints)的 OpenAI 模型时，同一套 `cache_control_injection_points` 同样生效；这类模型在成本映射表中带有 `supports_prompt_cache_breakpoint` 标记（`openai/` 上的 GPT-5.6 及更新版本）。部署也可以改为在 `model_info` 里设置 `supports_openai_prompt_cache_breakpoint`，它优先于旧名称，且需要一个包含 [PR #52180](https://github.com/BerriAI/litellm/pull/52180) 的 LiteLLM 版本。这两个标记都不控制 Bedrock Converse 的 `cachePoint` 块，参见 [Bedrock 缓存点](../completion/prompt_caching.md#control-bedrock-converse-cache-points)。LiteLLM 看的是解析后的部署，而不是进来请求的形态，所以一份配置模式就能覆盖 Anthropic 与 OpenAI 混合的模型舰队，`/v1/messages` 上 Anthropic 形态的客户端也能拿到 OpenAI 的标记
+当部署解析到一个支持[显式提示词缓存断点](https://developers.openai.com/api/docs/guides/prompt-caching#prompt-cache-breakpoints)的 OpenAI 模型时，同一套 `cache_control_injection_points` 同样生效；这类模型在成本映射表中带有 `supports_prompt_cache_breakpoint` 标记（`openai/` 上的 GPT-5.6 及更新版本）。部署也可以改为在 `model_info` 里设置 `supports_openai_prompt_cache_breakpoint`，它优先于旧名称，且需要一个包含 [PR #52180](https://github.com/BerriAI/litellm/pull/52180) 的 LiteLLM 版本。这两个标记都不控制 Bedrock Converse 的 `cachePoint` 块，参见 [Bedrock 缓存点](../completion/prompt_caching.md#google-ai-studio--vertex-aigemini示例)。LiteLLM 看的是解析后的部署，而不是进来请求的形态，所以一份配置模式就能覆盖 Anthropic 与 OpenAI 混合的模型舰队，`/v1/messages` 上 Anthropic 形态的客户端也能拿到 OpenAI 的标记
 
 | Anthropic 目标 | OpenAI GPT-5.6+ 目标 |
 |---|---|
@@ -161,13 +161,13 @@ model_list:
 
 关于 OpenAI 映射的注意事项：
 
-- **仅限 block 级。**OpenAI 接受文本、图像和文件 block 上的标记。字符串形式的系统提示词或消息会先被包装成单 block 列表再放标记。助手 block 和工具结果不能携带断点，落在这些位置的注入点会被跳过
-- **`/v1/messages` 系统提示词。**OpenAI 不接受顶层 `instructions` 字段上的断点，所以当 Anthropic 的 `system` 携带检查点时，LiteLLM 会把它改写成一条开头的 `developer` 消息发送。OpenAI 把两种形态视为同一个缓存前缀，因此切换不会让缓存冷启动
-- **加在客户端标记旁边。**已经带有自己 `cache_control` 或 `prompt_cache_breakpoint` 标记的请求会保留它们，配置的检查点加在其旁边；客户端已标记的目标保持原样。Claude Code 设置自己的 `cache_control`，OpenAI 永远看不到它，因此在配置了检查点的 GPT-5.6 部署上，Claude Code 会话运行在你配置的检查点加上 OpenAI 自动检查点之上，与所有其他端点一样处于隐式模式
+- **仅限 block 级**。OpenAI 接受文本、图像和文件 block 上的标记。字符串形式的系统提示词或消息会先被包装成单 block 列表再放标记。助手 block 和工具结果不能携带断点，落在这些位置的注入点会被跳过
+- **`/v1/messages` 系统提示词**。OpenAI 不接受顶层 `instructions` 字段上的断点，所以当 Anthropic 的 `system` 携带检查点时，LiteLLM 会把它改写成一条开头的 `developer` 消息发送。OpenAI 把两种形态视为同一个缓存前缀，因此切换不会让缓存冷启动
+- **加在客户端标记旁边**。已经带有自己 `cache_control` 或 `prompt_cache_breakpoint` 标记的请求会保留它们，配置的检查点加在其旁边；客户端已标记的目标保持原样。Claude Code 设置自己的 `cache_control`，OpenAI 永远看不到它，因此在配置了检查点的 GPT-5.6 部署上，Claude Code 会话运行在你配置的检查点加上 OpenAI 自动检查点之上，与所有其他端点一样处于隐式模式
 - **遵守 4 个断点的限制**，先计入客户端提供的标记，因此会成为第五个的配置检查点会被跳过
-- **只对直连 OpenAI 的请求生效。**当部署对接 `api.openai.com`（或某个区域 `*.api.openai.com` 主机）时——即没有设置 `api_base`（或 `base_url`），或设置在这些主机上——映射才会对 GPT-5.6 或更新版本的 OpenAI 模型生效（成本映射表条目带 `supports_prompt_cache_breakpoint` 标志时按标志判断，否则按模型名中的 GPT 版本判断）。带有自定义 `api_base` 的部署（例如在 OpenAI 前面又架了一层 LiteLLM 代理或网关）保持现状，除非它的 `litellm_params` 也设置了 `prompt_cache_options`，那样它会主动加入。`litellm_proxy/` 部署与 Azure OpenAI 部署暂不支持
-- **`/v1/responses`。**标记落在被定位消息的 `input_text` block 上，字符串消息会先包装成单 block 列表。OpenAI 不接受顶层 `instructions` 字段上的标记，因此发在那里的系统提示词仍走隐式缓存；把它作为 `developer` 或 `system` 消息发送才能获得检查点。客户端发送的 `prompt_cache_options` 会原样转发
-- **成本上报不变。**OpenAI 的 `cached_tokens` 与 `cache_write_tokens` 已经分别以 `cache_read_input_tokens` 与 `cache_creation_input_tokens` 的形式在 `/v1/messages` 上返回，并以 `prompt_tokens_details` 的形式在 `/chat/completions` 上返回
+- **只对直连 OpenAI 的请求生效**。当部署对接 `api.openai.com`（或某个区域 `*.api.openai.com` 主机）时——即没有设置 `api_base`（或 `base_url`），或设置在这些主机上——映射才会对 GPT-5.6 或更新版本的 OpenAI 模型生效（成本映射表条目带 `supports_prompt_cache_breakpoint` 标志时按标志判断，否则按模型名中的 GPT 版本判断）。带有自定义 `api_base` 的部署（例如在 OpenAI 前面又架了一层 LiteLLM 代理或网关）保持现状，除非它的 `litellm_params` 也设置了 `prompt_cache_options`，那样它会主动加入。`litellm_proxy/` 部署与 Azure OpenAI 部署暂不支持
+- **`/v1/responses`**。标记落在被定位消息的 `input_text` block 上，字符串消息会先包装成单 block 列表。OpenAI 不接受顶层 `instructions` 字段上的标记，因此发在那里的系统提示词仍走隐式缓存；把它作为 `developer` 或 `system` 消息发送才能获得检查点。客户端发送的 `prompt_cache_options` 会原样转发
+- **成本上报不变**。OpenAI 的 `cached_tokens` 与 `cache_write_tokens` 已经分别以 `cache_read_input_tokens` 与 `cache_creation_input_tokens` 的形式在 `/v1/messages` 上返回，并以 `prompt_tokens_details` 的形式在 `/chat/completions` 上返回
 
 ## LiteLLM Python SDK 用法
 

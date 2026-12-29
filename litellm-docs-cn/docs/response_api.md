@@ -1165,7 +1165,7 @@ curl http://localhost:4000/v1/responses/{response_id} \
 在多份相同模型的部署之间使用 Responses API 时（例如多个 Azure OpenAI 端点），LiteLLM 提供会话连续性：携带 `previous_response_id` 的后续请求会被路由到生成原始响应的同一份部署。
 
 :::warning[这些检查的适用范围]
-`responses_api_deployment_check`、`encrypted_content_affinity`、`session_affinity` 与 `deployment_affinity` 作用于 `/v1/responses` 上的代理请求以及 `router.aresponses`。同步的 `router.responses` 会跳过它们，因此后续请求可能落到没有服务过第一轮的那份部署上。顶层 `routing_strategy` 为 `usage-based-routing`（旧版 v1 策略）时，每次调用（包括代理调用）都会跳过它们；没有通过 `router.select(..., kind="healthy")` 挑选部署的自定义策略同样如此。完整规则参见[会话亲和性](./routing.md#session-affinity-sticky-sessions)。
+`responses_api_deployment_check`、`encrypted_content_affinity`、`session_affinity` 与 `deployment_affinity` 作用于 `/v1/responses` 上的代理请求以及 `router.aresponses`。同步的 `router.responses` 会跳过它们，因此后续请求可能落到没有服务过第一轮的那份部署上。顶层 `routing_strategy` 为 `usage-based-routing`（旧版 v1 策略）时，每次调用（包括代理调用）都会跳过它们；没有通过 `router.select(..., kind="healthy")` 挑选部署的自定义策略同样如此。完整规则参见[会话亲和性](./routing.md#基础可靠性)。
 :::
 
 
@@ -1329,7 +1329,7 @@ follow_up = client.responses.create(
 `encrypted_content_affinity` 预检会把包含加密项的后续请求路由回源部署，而且**只在必要时**才这么做。
 
 :::warning[该检查的适用范围]
-`encrypted_content_affinity` 作用于 LLM API 路由（如 `/v1/responses`）上的代理请求，以及 `router.aresponses` 等异步 Router 方法。同步的 `router.responses` 会跳过它，因此携带加密项的后续请求可能落到没有创建这些项的部署上。顶层 `routing_strategy` 为 `usage-based-routing`（旧版 v1 策略）时，每次调用（包括代理调用）都会跳过它；没有通过 `router.select(..., kind="healthy")` 挑选部署的自定义策略同样如此。完整规则参见[会话亲和性](./routing.md#session-affinity-sticky-sessions)。
+`encrypted_content_affinity` 作用于 LLM API 路由（如 `/v1/responses`）上的代理请求，以及 `router.aresponses` 等异步 Router 方法。同步的 `router.responses` 会跳过它，因此携带加密项的后续请求可能落到没有创建这些项的部署上。顶层 `routing_strategy` 为 `usage-based-routing`（旧版 v1 策略）时，每次调用（包括代理调用）都会跳过它；没有通过 `router.select(..., kind="healthy")` 挑选部署的自定义策略同样如此。完整规则参见[会话亲和性](./routing.md#基础可靠性)。
 :::
 
 **主要优势**：
@@ -1352,7 +1352,7 @@ follow_up = client.responses.create(
 
 ### 源部署无法承接该轮请求时
 
-只有当源部署仍位于所路由模型组的健康池中时，固定才会生效。若源部署已不在池中（因出错进入冷却、被从配置移除，或该后续请求被路由到了别的模型组，例如 auto-router 切换档位，或客户端在各轮之间更换 `model`），LiteLLM 会先寻找同位部署，即解析出的 `api_base` 与 `api_key` 跟源部署完全一致的部署，并固定到它上面。不同区域或不同密钥的部署本身不会被视作同位，无论提供商本身是否接受，因此多区域模型组不存在同位，除非你[声明共享加密边界](#declaring-a-shared-encryption-boundary)。已被移出配置的源部署，或匹配不到任何部署的 ID，已经没有可匹配的凭据，会直接跳过同位搜索。
+只有当源部署仍位于所路由模型组的健康池中时，固定才会生效。若源部署已不在池中（因出错进入冷却、被从配置移除，或该后续请求被路由到了别的模型组，例如 auto-router 切换档位，或客户端在各轮之间更换 `model`），LiteLLM 会先寻找同位部署，即解析出的 `api_base` 与 `api_key` 跟源部署完全一致的部署，并固定到它上面。不同区域或不同密钥的部署本身不会被视作同位，无论提供商本身是否接受，因此多区域模型组不存在同位，除非你[声明共享加密边界](#配置-1)。已被移出配置的源部署，或匹配不到任何部署的 ID，已经没有可匹配的凭据，会直接跳过同位搜索。
 
 没有同位时，该轮请求会以降级形式被服务，而不是直接失败。在 Responses API 上，每个推理项保留其摘要文本，只丢失加密负载和 ID（没有任何可读文本的项会被整体丢弃）；在 `/v1/messages` 后续请求上，thinking 块会被整体丢弃。对话的其余部分不受影响，请求通过正常路由策略发往健康部署，模型在该轮重新推理。它返回的推理项会带上服务该轮的部署的 ID，因此后续各轮会固定到该部署。每次降级都会记录一条 router 警告，如果你在意跨轮推理连续性，请留意它：
 
@@ -1870,7 +1870,7 @@ general_settings:
   store_prompts_in_spend_logs: true
 ```
 
-`cold_storage_custom_logger: azure_storage` 的用法相同，配合 [Azure Blob Storage](./proxy/logging#view-request-and-response-content-on-the-logs-page) 回调使用 <SinceVersion v="1.115.0" />
+`cold_storage_custom_logger: azure_storage` 的用法相同，配合 [Azure Blob Storage](./proxy/logging#azure-sentinel) 回调使用 <SinceVersion v="1.115.0" />
 
 2. 发起请求 1，不带 `previous_response_id`（新会话）
 

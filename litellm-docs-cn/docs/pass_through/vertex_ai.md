@@ -496,7 +496,7 @@ curl http://localhost:4000/vertex_ai/v1/projects/${PROJECT_ID}/locations/us-east
 `x-pass-` 前缀对所有 LLM 透传端点都有效，不限于 Vertex AI。
 :::
 
-### 移除 Vertex AI 拒绝的 Anthropic Beta 值
+### 移除 Vertex AI 拒绝的 Anthropic Beta 值 {#removing-anthropic-beta-values-vertex-ai-rejects}
 
 <SinceVersion v="1.108.0" />
 

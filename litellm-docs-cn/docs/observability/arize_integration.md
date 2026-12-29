@@ -194,7 +194,7 @@ curl -X POST 'http://localhost:4000/team/<team-id>/callback' \
 
 同一追踪中结局不同的请求，在两个速率不相等时仍可能被分开。成功速率 `0.1`、错误速率 `1.0` 时，一条第三次请求失败的追踪通常只显示那个失败的请求。只要错误速率不低于成功速率，被保留的成功请求所在追踪也总会保留其失败请求。
 
-由于判定取决于 trace ID，复用同一 trace ID 的调用方每次都会得到相同结果，调用方也可以挑一个总是保留或总是丢弃的 trace ID，就像 OpenTelemetry 的 `TraceIdRatioBased` 采样器那样。这些速率只稀疏化租户自己的 Arize 空间；你的代理级导出器，以及 [`additive` 模式](./opentelemetry_v2#keep-your-own-copy-as-well)保留的副本，仍会收到每个请求。
+由于判定取决于 trace ID，复用同一 trace ID 的调用方每次都会得到相同结果，调用方也可以挑一个总是保留或总是丢弃的 trace ID，就像 OpenTelemetry 的 `TraceIdRatioBased` 采样器那样。这些速率只稀疏化租户自己的 Arize 空间；你的代理级导出器，以及 [`additive` 模式](./opentelemetry_v2#把租户发到它自己的-langfuse-主机)保留的副本，仍会收到每个请求。
 
 未设置 `LITELLM_OTEL_V2` 的 OpenTelemetry v1 会对每个请求独立随机抽取，因此共享一条追踪的请求可能在某个 pod 上被保留、在另一个 pod 上被丢弃。
 

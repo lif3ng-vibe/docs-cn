@@ -171,7 +171,7 @@ LiteLLM 支持的任何搜索提供商都能执行 Claude Code 的网页搜索�
 
 | 参数 | 类型 | 必填 | 说明 | 示例 |
 |-----------|------|----------|-------------|---------|
-| `enabled_providers` | List[String] | 否 | 要拦截网页搜索的提供商。省略时只拦截 Bedrock。自 v1.114.0 起，`[]` 同样表示只拦截 Bedrock，`["*"]` 则拦截所有提供商（包括 Anthropic）（[详情](../integrations/websearch_interception.md#intercept-every-provider)）。v1.114.0 之前，在 `config.yaml` 里设置其中任何一个都不会拦截任何内容 | `[bedrock, azure, vertex_ai]` |
+| `enabled_providers` | List[String] | 否 | 要拦截网页搜索的提供商。省略时只拦截 Bedrock。自 v1.114.0 起，`[]` 同样表示只拦截 Bedrock，`["*"]` 则拦截所有提供商（包括 Anthropic）（[详情](../integrations/websearch_interception.md#搜索提供商)）。v1.114.0 之前，在 `config.yaml` 里设置其中任何一个都不会拦截任何内容 | `[bedrock, azure, vertex_ai]` |
 | `search_tool_name` | String | 否 | `search_tools` 配置中的特定搜索工具。未设置时会使用第一个可用的搜索工具 | `perplexity-search` |
 
 ### 支持的提供商取值

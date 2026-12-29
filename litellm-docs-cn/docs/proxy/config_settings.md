@@ -284,7 +284,7 @@ router_settings:
 | disable_stop_sequence_limit | boolean | `false` | 若为 true，不再把 `stop` 参数截断为 OpenAI 规范允许的 4 个序列。 |
 | redact_user_api_key_info | boolean | `false` | 若为 true，从日志中脱敏用户 API 密钥相关信息。[代理日志](logging#脱敏-userapikeyinfo) |
 | mcp_aliases | object | `{}` | 把易记的别名映射到 MCP 服务器名，方便工具访问。每个服务器只使用第一个别名。[MCP 别名](../mcp#mcp-别名) |
-| mcp_tool_search | object | `null` | `mcp_tool_search` 虚拟工具与 `/mcp/proxy` 的 `search_tools` 如何为工具排序。字段包括 `embedding_model`（`model_list` 中的一个条目，未设置时保留关键词排序）、`top_k`（默认 `5`，取值 1 到 100）、`similarity_threshold`（默认 `0.0`，取值 0.0 到 1.0）以及 `core_tools`（默认 `[]`）。[MCP 工具搜索排序](../mcp_tool_search#搜索算法) |
+| mcp_tool_search | object | `null` | `mcp_tool_search` 虚拟工具与 `/mcp/proxy` 的 `search_tools` 如何为工具排序。字段包括 `embedding_model`（`model_list` 中的一个条目，未设置时保留关键词排序）、`top_k`（默认 `5`，取值 1 到 100）、`similarity_threshold`（默认 `0.0`，取值 0.0 到 1.0）以及 `core_tools`（默认 `[]`）。[MCP 工具搜索排序](../mcp_tool_search#排序) |
 | langfuse_default_tags | array of strings | `[]` | Langfuse 日志的默认标签。若你想控制 LiteLLM 代理把哪些 LiteLLM 专属字段作为标签记录，可使用此配置。默认情况下 LiteLLM 代理不记录任何 LiteLLM 专属字段标签。[更多文档](/docs/proxy/logging#litellm-标签---cache_hit-与-cache_key) |
 | set_verbose | boolean | `false` | [已废弃，参见调试文档](./debugging) 请改用 `--debug` 或 `--detailed_debug` CLI 标志，或将环境变量 `LITELLM_LOG` 设置为 "INFO"、"DEBUG" 或 "ERROR"。 |
 | json_logs | boolean | `false` | 若为 true，日志将采用 JSON 格式。若需要以 JSON 存储日志，只需设置 `litellm.json_logs = True`。目前只是把 LiteLLM 收到的原始 POST 请求以 JSON 记录。[更多文档](./debugging) |
@@ -488,7 +488,7 @@ router_settings:
 | oauth2_config_mappings | Dict[str, str] | `{}` | 定义 OAuth2 配置映射 |
 | pass_through_endpoints | List[Dict[str, Any]] | `null` | 定义透传端点。[文档](./pass_through) |
 | pass_through_request_timeout | float | `null` | 透传路由（自定义端点与原生提供商透传）的上游请求超时（秒）。默认：`600`。在自定义端点上，每个端点的 `timeout` 会覆盖它。在原生提供商透传路由上，部署或路由器超时以及显式设置的 `litellm_settings.request_timeout` 会覆盖它。[文档](./pass_through#请求超时) |
-| vertex_ai_pass_through_drop_anthropic_betas | List[str] | `null` | <SinceVersion v="1.108.0" /> Vertex AI 透传路由（`/vertex_ai/*` 与 `/vertex-ai/*`）在调用 Vertex AI 前移除的 `anthropic-beta` 取值，用于 Vertex AI 上的 Claude 不接受的 beta。以 `x-pass-anthropic-beta` 发送的取值也会被移除。去除首尾空格后精确匹配且区分大小写，客户端的其他取值保持原有顺序，没有剩余取值时不发送该头。一个列表适用于所有 Vertex AI Claude 模型。[移除 Vertex AI 不接受的 Anthropic beta 取值的文档](../pass_through/vertex_ai#使用-x-pass--前缀转发自定义请求头) |
+| vertex_ai_pass_through_drop_anthropic_betas | List[str] | `null` | <SinceVersion v="1.108.0" /> Vertex AI 透传路由（`/vertex_ai/*` 与 `/vertex-ai/*`）在调用 Vertex AI 前移除的 `anthropic-beta` 取值，用于 Vertex AI 上的 Claude 不接受的 beta。以 `x-pass-anthropic-beta` 发送的取值也会被移除。去除首尾空格后精确匹配且区分大小写，客户端的其他取值保持原有顺序，没有剩余取值时不发送该头。一个列表适用于所有 Vertex AI Claude 模型。[移除 Vertex AI 不接受的 Anthropic beta 取值的文档](../pass_through/vertex_ai#removing-anthropic-beta-values-vertex-ai-rejects) |
 | enable_oauth2_proxy_auth | boolean | `false` | （企业版功能）若为 true，启用 OAuth 2.0 认证 |
 | oauth2_proxy_resolve_user_role | boolean | `true` | <SinceVersion v="1.114.0" /> 为 `true` 且启用 `enable_oauth2_proxy_auth` 时，从数据库（`LiteLLM_UserTable`）解析登录用户的内部角色，而不是让 `user_role` 保持未设置。设为 `false` 可跳过数据库角色查询。 |
 | forward_openai_org_id | boolean | `false` | 若为 true，把 OpenAI Organization ID 转发给后端 LLM 调用（当后端为 OpenAI 时）。 |

@@ -154,7 +154,7 @@ litellm_settings:
   turn_off_message_logging: true
 ```
 
-给允许退出脱敏的每个密钥或团队的 metadata 加上 `allow_client_message_redaction_opt_out: true`，并让这些调用者在其内容可被记录的请求上发送 `LiteLLM-Disable-Message-Redaction: true`。代理会丢弃其他任何密钥上的这个请求头，因此只有密钥与请求双方都选择加入时内容才会导出。密钥的配置方法见[关闭消息脱敏](../proxy/logging#disable-message-redaction)。
+给允许退出脱敏的每个密钥或团队的 metadata 加上 `allow_client_message_redaction_opt_out: true`，并让这些调用者在其内容可被记录的请求上发送 `LiteLLM-Disable-Message-Redaction: true`。代理会丢弃其他任何密钥上的这个请求头，因此只有密钥与请求双方都选择加入时内容才会导出。密钥的配置方法见[关闭消息脱敏](../proxy/logging#从日志中去除文件图片与音频)。
 
 ## 与其他回调共用 Mixpanel
 

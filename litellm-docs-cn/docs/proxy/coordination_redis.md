@@ -140,7 +140,7 @@ litellm_settings:
 
 ## 协调 Redis 与路由器 Redis 的区别
 
-`router_settings.redis_host` / `redis_port` / `redis_password` 配置的是**路由器（Router）**的 Redis，里面保存负载均衡状态：部署冷却、基于用量的路由计数器，以及模型级别的 rpm/tpm 追踪。
+`router_settings.redis_host` / `redis_port` / `redis_password` 配置的是**路由器**（Router）的 Redis，里面保存负载均衡状态：部署冷却、基于用量的路由计数器，以及模型级别的 rpm/tpm 追踪。
 
 密钥、用户、团队和终端用户的速率限制，并行请求上限，花费，Pod 锁，共享健康检查，全都放在协调 Redis 上。当路由器没有自己的 Redis 时，代理会把协调 Redis 挂给它，因此对大多数部署而言，一个 `coordination_redis` 块就够了。只有在这种情形下才会发生挂载：只要显式设置了 `router_settings.redis_host`，路由器状态就始终用它；如果你想把路由状态放到另一个实例上，就设置它。
 

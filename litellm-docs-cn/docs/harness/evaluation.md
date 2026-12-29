@@ -260,4 +260,4 @@ report = litellm.agent_eval(
 | 运行超时 | 查看停止原因和判定详情，再相应调整执行或评分的超时时间。 |
 | 智能体跑完了但运行失败 | 检查评分结果。智能体回合正常结束不代表任务成功。 |
 
-带类型的评估输入与输出见 [API 参考](./api_reference.md#evaluations)。
+带类型的评估输入与输出见 [API 参考](./api_reference.md#选项)。

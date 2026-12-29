@@ -218,6 +218,7 @@ print(response)
 ## 支持的模型
 | 模型名称 | 函数调用 |
 |------------|----------------|
+| north-large-01-2026 | `litellm.completion('cohere_chat/north-large-01-2026', messages)` |
 | command-a-03-2025 | `litellm.completion('command-a-03-2025', messages)` |
 | command-r-plus-08-2024 | `litellm.completion('command-r-plus-08-2024', messages)` |  
 | command-r-08-2024 | `litellm.completion('command-r-08-2024', messages)` |
@@ -225,6 +226,22 @@ print(response)
 | command-r | `litellm.completion('command-r', messages)` |
 | command-light | `litellm.completion('command-light', messages)` |  
 | command-nightly | `litellm.completion('command-nightly', messages)` |
+
+### north-large-01-2026 的成本追踪
+
+Cohere 没有公布 `north-large-01-2026` 的单 token 价格，因此 LiteLLM 没有它的默认价格，在你自行设置之前会把它的花费记为 0 美元。在部署上设置你的合同价即可追踪成本：
+
+```yaml
+model_list:
+  - model_name: north-large
+    litellm_params:
+      model: cohere_chat/north-large-01-2026
+      api_key: os.environ/COHERE_API_KEY
+      input_cost_per_token: 0.000001
+      output_cost_per_token: 0.000002
+```
+
+请把示例中的两个价格替换成你的合同价（每 token 多少美元）。其他定价字段见[自定义定价](../proxy/custom_pricing.md)。
 
 
 ## 嵌入（embedding）

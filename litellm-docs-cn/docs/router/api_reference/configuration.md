@@ -129,7 +129,7 @@ router_settings:
 | `num_retries` | 落到此部署的请求的重试次数 |
 | `max_parallel_requests` | 并发上限 |
 | `timeout`, `stream_timeout` | 每次调用的超时 |
-| `stream_ttft_timeout` | 异步流在触发重试/回退之前，可以花多少秒到达首个模型输出。参见[超时](../../proxy/timeout.md#time-to-first-output-on-streams) |
+| `stream_ttft_timeout` | 异步流在触发重试/回退之前，可以花多少秒到达首个模型输出。参见[超时](../../proxy/timeout.md#为空闲流式连接发送保活心跳) |
 | `model_info.team_id` | 把部署限制给单个团队 |
 | `model_info.blocked` | 被管理员暂停 |
 
