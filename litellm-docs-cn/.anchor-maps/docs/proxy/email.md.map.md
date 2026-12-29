@@ -5,6 +5,7 @@ Usage | 使用方法 | 使用方法
 2. Create a new user | 2. 创建新用户 | 2-创建新用户
 3. Configure Budget Alerts (Optional) | 3. 配置预算告警（可选） | 3-配置预算告警可选
 Budget Alert Types | 预算告警类型 | 预算告警类型
+Organization budget thresholds and recipients | 组织预算阈值与接收人 | 组织预算阈值与接收人
 Per-key thresholds and recipients | 按密钥自定义阈值与接收人 | 按密钥自定义阈值与接收人
 Team budget thresholds and recipients | 团队预算阈值与接收人 | 团队预算阈值与接收人
 Legacy fixed-dollar team alerts | 旧版固定美元团队告警 | 旧版固定美元团队告警

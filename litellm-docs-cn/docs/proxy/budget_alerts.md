@@ -26,7 +26,7 @@ Slack、Microsoft Teams 和 webhook 目的地会收到一个事件，其中的 `
 | 范围 | 告警内容 |
 | --- | --- |
 | 整个代理 | 剩余 15% 和用完时的 `litellm_settings.max_budget`，通过 Slack、Teams 和 webhook 发送 |
-| 组织 | 当请求因超出 `max_budget` 被拒绝时，通过 Slack、Teams 和 webhook 发送。组织的 `soft_budget` 不会触发任何告警 |
+| 组织 | [`max_budget` 各百分比处的邮件](./email.md#organization-budget-thresholds-and-recipients) <SinceVersion v="1.115.0" />；以及当请求因超出 `max_budget` 被拒绝时，通过 Slack、Teams 和 webhook 发送。组织的 `soft_budget` 不会触发任何告警 |
 | 团队 | `max_budget` 各百分比处的邮件 <SinceVersion v="1.112.0" />；旧版[团队软预算](#team-soft-budget-alerts)（剩余 15% 时也会发送 `threshold_crossed`）；以及当请求因超出 `max_budget` 被拒绝时的 Slack、Teams 和 webhook 告警 |
 | 团队成员 | 成员预算各百分比处的邮件 <SinceVersion v="1.105.0" />。当花费达到最低百分比后，剩余 15% 和用完时还会通过 Slack、Teams 和 webhook 发送 |
 | 项目 | 通过 Slack、Teams、webhook 和邮件发送的 `soft_budget`；以及当请求因超出 `max_budget` 被拒绝时的 Slack、Teams 和 webhook 告警 |
@@ -46,7 +46,7 @@ Slack、Microsoft Teams 和 webhook 目的地会收到一个事件，其中的 `
 | `alert_to_webhook_url` | `general_settings` | 将 `budget_alerts` 映射到单独的 Slack 频道。参见[告警](./alerting.md#%E5%B0%86-slack-%E9%A2%91%E9%81%93%E6%98%A0%E5%B0%84%E5%88%B0%E5%91%8A%E8%AD%A6%E7%B1%BB%E5%9E%8B) |
 | `alerting_args.budget_alert_ttl` | `general_settings` | 同一条 Slack、Teams、webhook 或 SMTP 告警再次发送前需等待的秒数，默认 86400 |
 | `soft_budget` | `/key/generate`、`/key/update`、`/project/new`、`/project/update`、`/tag/new`、`/tag/update`、`PUT /access_group/{access_group}/budget`，以及用于[团队软预算](#team-soft-budget-alerts)的 `/team/new` 或 `/team/update` | 触发软预算告警的花费金额（美元） |
-| `metadata.max_budget_alert_emails` | 密钥或团队。在管理界面中为密钥表单里的 **Budget Alert Thresholds** 和团队设置中的 **Team Budget Alerts** | 将 `max_budget` 的整数百分比映射到接收人 |
+| `metadata.max_budget_alert_emails` | 密钥、团队或组织。在管理界面中为密钥表单里的 **Budget Alert Thresholds** 和团队设置中的 **Team Budget Alerts** | 将 `max_budget` 的整数百分比映射到接收人 |
 | `metadata.team_member_max_budget_alert_emails` | 团队 | 将团队中各成员预算的百分比映射到额外接收人 |
 | `default_key_max_budget_alert_emails` | `litellm_settings` | 所有密钥都会继承的百分比映射 |
 | `EMAIL_BUDGET_ALERT_MAX_SPEND_ALERT_PERCENTAGE` | 环境变量 | 密钥在没有任何百分比映射覆盖时的那一个邮件阈值，默认 0.8 |

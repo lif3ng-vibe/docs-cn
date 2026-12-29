@@ -103,9 +103,19 @@ general_settings:
 
 [软预算与预算告警](https://docs.litellm.ai/docs/proxy/budget_alerts)一节列出了告警可以重复发送的间隔设置，以及默认的 80% 阈值。
 
+#### 组织预算阈值与接收人
+
+<SinceVersion v="1.115.0" />
+
+在创建或更新带有正数 `max_budget` 的组织时，设置 `metadata.max_budget_alert_emails`。例如 `{"max_budget_alert_emails": {"50": ["finance@example.com"], "90": ["ops@example.com"]}}` 会在不同阈值分别通知 finance 和 ops。百分比请使用 1 到 100 的整数。
+
+在 `general_settings.alerting` 中启用 `email` 并配置好邮件集成后，只要记录到的组织花费跨过阈值，LiteLLM 就会把告警排入队列，即使之后没有新的请求到来。每个接收人在每个预算周期内、每个阈值只会收到一次通知；对于不重置的预算，则在整个生命周期内只通知一次。只有配置的接收人会收到这些告警。
+
 #### 按密钥自定义阈值与接收人
 
 默认情况下，最大预算告警只在一个阈值触发，并且只发给密钥所有者的邮箱；没有所有者邮箱的密钥什么都不会发。想自定义阈值并通知更多人，可以在密钥的 metadata 中设置 `max_budget_alert_emails`。其中每一项把该密钥 `max_budget` 的某个百分比映射到一组接收人，花费一旦跨过该百分比，就会通知这组人。
+
+<SinceVersion v="1.115.0" /> 密钥预算邮件会以密钥别名来标识密钥；未设置别名时，使用其密钥哈希的前 12 个字符。
 
 ```shell showLineNumbers
 curl -X POST 'http://0.0.0.0:4000/key/generate' \
@@ -334,7 +344,7 @@ LiteLLM 支持自定义邮件通知的多个方面。以下是全部可自定义
 | 邮件中包含 API 密钥 | `EMAIL_INCLUDE_API_KEY` | boolean | true | `"false"` | 是否在邮件中包含真实 API 密钥（为提升安全性可设为 false） |
 | Proxy Base URL | `PROXY_BASE_URL` | string | `http://0.0.0.0:4000` | `"https://proxy.your-company.com"` | LiteLLM Proxy 的基础 URL（用于生成邮件中的链接） |
 
-每个事件的正文与操作说明可以独立设置。未设置、为空或只含空白字符的取值都会使用内置文案。自定义操作说明会替换默认的指南与文档链接。邀请按钮、密钥可见性设置和轮换警告仍然生效。
+每个事件的正文与操作说明可以独立设置 <SinceVersion v="1.114.0" />。未设置、为空或只含空白字符的取值都会使用内置文案。自定义操作说明会替换默认的指南与文档链接。邀请按钮、密钥可见性设置和轮换警告仍然生效。
 
 例如，代理管理员可以用如下方式配置密钥创建邮件：
 

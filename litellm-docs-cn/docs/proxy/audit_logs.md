@@ -13,6 +13,8 @@ import Image from '@theme/IdealImage';
 
 作为代理管理员（Proxy Admin），你可以查知某个实体（密钥、团队、用户、模型、防护栏）是否被创建、更新、删除或重新生成、发生在何时，以及由谁执行。这对审计与合规很有用。
 
+通过 `/audit` 端点读取审计日志需要 `proxy_admin` 或 `proxy_admin_viewer` 角色，其他调用方会收到 `403` <SinceVersion v="1.114.0" />（该改动也已回移植到 `v1.108.32`、`v1.112.8` 和 `v1.113.6`）。{/* keep-version-note */}
+
 LiteLLM 会追踪以下实体和操作：
 
 - **实体**：密钥、团队、用户、模型、防护栏

@@ -17,8 +17,8 @@ import SinceVersion from '@site/src/components/SinceVersion';
 | ----------- | ---------------- | --------------------------------------------------------------------------------- |
 | `ttl`       | _Optional(int)_  | 按用户自定义的时长（秒）缓存响应                                                  |
 | `s-maxage`  | _Optional(int)_  | 只接受在用户自定义时间范围（秒）以内的缓存响应                                    |
-| `no-cache`  | _Optional(bool)_ | 为 true 时绕过缓存查询，重新获取一条全新响应                                        |
-| `no-store`  | _Optional(bool)_ | 不缓存该响应                                                                      |
+| `no-cache`  | _Optional(bool)_ | 为 true 时跳过缓存查询，重新获取一条全新响应。响应仍会写入缓存                     |
+| `no-store`  | _Optional(bool)_ | 为 true 时，响应不会写入缓存                                                       |
 | `namespace` | _Optional(str)_  | 将响应缓存到用户自定义的命名空间下                                                |
 
 每个缓存参数都可以按请求单独控制。下面给出每个参数的示例：
@@ -117,7 +117,7 @@ curl http://localhost:4000/v1/chat/completions \
 
 ### `no-cache`
 
-强制绕过缓存，返回全新响应。
+跳过缓存查询，获取一条全新响应。全新响应仍会写入缓存，因此还需同时设置 `no-store`，才能确保请求完全不进入缓存。
 
 <Tabs>
 <TabItem value="openai" label="OpenAI Python SDK">
@@ -295,24 +295,38 @@ curl http://localhost:4000/v1/chat/completions \
 </TabItem>
 </Tabs>
 
-请求头里只会读取 `no-cache` 与 `no-store`，`max-age`、`s-maxage` 等其他指令一律忽略。请求体 `cache` 字段中的值优先于请求头。当虚拟密钥设置了 `allowed_cache_controls` 时，不在该列表内的请求头指令会被忽略而不是拒绝。下文介绍的密钥元数据缓存控制，同样以这种方式优先于请求头。
+请求头里只会读取 `no-cache` 与 `no-store`，`max-age`、`s-maxage` 等其他指令一律忽略。请求体 `cache` 字段中的值优先于请求头。当虚拟密钥设置了 `allowed_cache_controls` 时，不在该列表内的请求头指令会被忽略而不是拒绝。下文介绍的密钥元数据缓存控制，同样以这种方式优先于请求头。对于设置了 `cache` 元数据的密钥，只有当请求体同时发送 `"use-cache": true` 时，请求头才会生效。因此，只能设置请求头的客户端，其请求头在这类密钥上会被忽略。
 
-有些 HTTP 客户端会在每个请求中默认发送 `Cache-Control: no-cache`（Postman 就是如此），这类请求会跳过缓存。
+有些 HTTP 客户端（例如 Postman）会在每个请求中默认发送 `Cache-Control: no-cache`，除非它们的密钥按上文所述配置为忽略请求头，否则这类请求永远拿不到缓存响应。
 
 ## 按密钥的缓存控制
 
-在虚拟密钥的元数据中设置 `cache` 字段，代理就会把它应用到使用该密钥发出的每个请求上，客户端无需任何改动。这是让某一类流量绕开缓存、其余场景照常缓存的常用做法。
+在虚拟密钥的元数据中设置 `cache` 字段，代理就会把它应用到使用该密钥发出的每个请求上，客户端无需任何改动。这是让某一类流量绕开缓存、其余场景照常缓存的常用做法。要做到这一点，需要同时设置 `no-cache` 与 `no-store`。只设 `no-cache` 只会跳过缓存读取，该密钥的响应仍会写入缓存。
 
 ```shell
 curl http://localhost:4000/key/generate \
   -H "Authorization: Bearer $LITELLM_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "metadata": {"cache": {"no-cache": true}}
+    "metadata": {"cache": {"no-cache": true, "no-store": true}}
   }'
 ```
 
-密钥级缓存控制支持：`ttl`、`s-maxage`、`no-cache`、`no-store`。
+密钥级缓存控制支持：`ttl`、`s-maxage`、`no-cache`、`no-store`。密钥还可以设置 `"use-cache": false`，它不会应用到请求上，但会让请求自身的控制项及其 `use-cache` 被丢弃（见下文说明）。在 `default_on` 代理上，该密钥的请求仍会被缓存。密钥自身的 `"use-cache": true` 会被忽略，因此在 `default_off` 代理上，每个请求仍需自行发送它，除非有 `cache_params` 设置把缓存打开（见下文说明）。
+
+如果密钥还设置了 `allowed_cache_controls`，那么要么把它的 `cache` 所设置的每个控制项（即本例中的 `no-cache` 与 `no-store`）都放进列表，要么把列表留空。空列表还有一个效果：解除对客户端可发送哪些控制项的限制。代理目前也会对照该列表检查密钥自身的控制项，因此只要其中一项不在列表里，该密钥上的所有请求都会以 403 失败。
+
+当密钥设置了 `cache` 时，请求自身的缓存控制项只有在请求以 `"use-cache": true` 显式开启时才会生效。<SinceVersion v="1.111.0" /> 此时密钥的控制项会叠加在其上，两者设置同一控制项时以密钥为准。未发送 `"use-cache": true` 的请求，其自身的缓存控制项会被丢弃，仅应用密钥的控制项。`Cache-Control` 请求头中的控制项遵循与请求体 `cache` 字段相同的规则。设置了 `"no-cache": true` 或 `"use-cache": false` 的密钥，同样会丢弃请求的控制项及其 `use-cache`。因此在 [`default_off`](#set-caching-default-off-opt-in-only) 代理上，该密钥的请求永远不会被缓存（下文所述的 `cache_params` 情形除外）。如果密钥还设置了 `allowed_cache_controls`，那么只有当请求的每个控制项（包括 `use-cache`）都在该列表内时才会生效；否则它们会被无声丢弃，请求会按未发送 `cache` 字段的情况处理。
+
+在密钥（或其用户、其团队）的元数据中设置带 `"enabled": true` 的 `cache_params`，即使在 `default_off` 代理上也能在不使用 `use-cache` 的情况下开启缓存。<SinceVersion v="1.113.0" /> 这是管理界面（Admin UI）中密钥／用户／团队页面上的"响应缓存"设置所保存的元数据 `cache_params`，与 `litellm_settings` 下代理级的 `cache_params` 是两回事。对密钥而言，它看起来像这样：
+
+```json
+{"metadata": {"cache_params": {"enabled": true}}}
+```
+
+在这类代理上使用精确缓存时，设置了 `no-cache` 或 `"use-cache": false` 的密钥仍然不会被缓存。使用语义缓存（semantic caching）时，该设置的优先级高于密钥的 `"use-cache": false`，并且只设了 `no-cache` 的密钥仍会写入其响应。在 `default_on` 代理上，该设置对这些密钥没有影响。同时设置了 `no-cache` 与 `no-store` 的密钥在任何情况下都不会被缓存。
+
+<SinceVersion v="1.113.0" /> 在设置了 `cache` 元数据的密钥上，请求的 `namespace` 总是被丢弃。
 
 ## 按模型的缓存控制
 
@@ -373,11 +387,11 @@ curl -i http://localhost:4000/v1/chat/completions   -H "Authorization: Bearer $L
 # x-litellm-ignored-cache-controls: ttl,no-store
 ```
 
-这与虚拟密钥上的 `allowed_cache_controls` 不同，后者会以 403 拒绝列表之外的控制项。它也与提供商的提示词缓存（prompt caching）无关，例如 Anthropic 在消息块上的 `cache_control`，本设置不会触及。
+这与虚拟密钥上的 `allowed_cache_controls` 不同，后者会以 403 拒绝列表之外的控制项（设置了 `cache` 元数据的密钥除外——此时请求的控制项只会被丢弃，参见[按密钥的缓存控制](#per-key-cache-controls)）。它也与提供商的提示词缓存（prompt caching）无关，例如 Anthropic 在消息块上的 `cache_control`，本设置不会触及。
 
 ### 优先级顺序
 
-`litellm_settings` 中的代理级设置决定缓存是否开启，并提供默认 `ttl`。模型的 `cache` 会为其部署覆盖这些默认值。接下来是请求的控制项，按以下顺序解析：虚拟密钥的元数据，然后是请求体的 `cache` 字段，最后是 `Cache-Control` 请求头。其结果会在模型允许的每个控制项上覆盖模型的值，因此模型的 `allowed_response_cache_overrides` 同样适用于来自虚拟密钥的控制项。当缓存对整个代理关闭时，任何请求或密钥设置都无法将其打开。
+`litellm_settings` 中的代理级设置决定缓存是否开启，并提供默认 `ttl`。模型的 `cache` 会为其部署覆盖这些默认值。接下来是请求的控制项，按以下顺序解析：虚拟密钥的元数据，然后是请求体的 `cache` 字段，最后是 `Cache-Control` 请求头。在设置了 `cache` 元数据的密钥上，只有当请求发送 `"use-cache": true` 时，请求体与请求头的控制项才会生效（[按密钥的缓存控制](#per-key-cache-controls)对此有说明）。其结果会在模型允许的每个控制项上覆盖模型的值，因此模型的 `allowed_response_cache_overrides` 同样适用于来自虚拟密钥的控制项。当代理完全没有配置缓存时，任何请求或密钥设置都无法将其打开。在 `default_off` 代理上，`cache_params` 设置可以把缓存打开（[按密钥的缓存控制](#per-key-cache-controls)对此有说明）。
 
 ## 将缓存设为默认关闭（仅限显式开启）
 
@@ -434,7 +448,7 @@ curl http://localhost:4000/v1/chat/completions \
   -H "Authorization: Bearer $LITELLM_API_KEY" \
   -d '{
     "model": "{{openai_small}}",
-    "cache": {"use-cache": True}
+    "cache": {"use-cache": true},
     "messages": [
       {"role": "user", "content": "Say this is a test"}
     ]
@@ -566,3 +580,19 @@ litellm_settings:
     type: "redis"
   enable_caching_on_provider_specific_optional_params: True  # Include provider-specific params in cache keys
 ```
+
+## 精确响应缓存的分区
+
+<SinceVersion v="1.114.0" />（同时已回移至 `v1.108.32`、`v1.112.8` 与 `v1.113.6`）{/* keep-version-note */}
+
+精确响应缓存条目会按调用方身份分区，因此一个虚拟密钥无法读取其他调用方的缓存响应。默认情况下，条目按虚拟密钥隔离（`exact_cache_scope: "key"`）。由于密钥之间默认不再共享缓存响应，如果此前多个密钥曾互相命中对方的缓存条目，升级后的缓存命中数会减少。在 `cache_params` 下设置 `exact_cache_scope: "team"`（或通过缓存设置 API），即可在同一团队的各密钥之间共享缓存响应：
+
+```yaml
+litellm_settings:
+  cache: true
+  cache_params:
+    type: "redis"
+    exact_cache_scope: "team"  # "key" (default) or "team"
+```
+
+在 `exact_cache_scope: "team"` 下，请求没有所属团队时会回退到按密钥分区。未经身份验证的调用方，或没有密钥／用户身份的调用方，不会共享一个全局缓存分区。

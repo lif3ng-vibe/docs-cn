@@ -1,7 +1,7 @@
 # litellm 增量同步进度（issue #30）
 
-- 任务：上游增量同步 a1378414cd700b49ae5efbc92de5d47b6555aaef（2026-10-26 基线）→ 62a186db83be9702e5a7732214652bbe2d876c60
-- 变更来源：仓库根 sync-changes.json（check-upstream 产出）；完整页级清单见本目录 [sync-plan.md](./sync-plan.md)
+- 任务：上游增量同步 a1378414cd700b49ae5efbc92de5d47b6555aaef（2026-10-26 基线）→ 62a186db（2026-12-23 批方案依据）→ 9ede3b0e（2026-12-29 本轮 check-upstream 重算）
+- 变更来源：仓库根 sync-changes.json（check-upstream 产出，本轮已刷新到 9ede3b0e）；完整页级清单见本目录 [sync-plan.md](./sync-plan.md)（62a186db 版）+ 各批清单 /tmp/litellm-batches/
 - 口径：docs/ + src/pages/ 的 .md/.mdx/.mdoc；blog 与 release_notes 建站即裁剪不建；removed 跟随上游删除
 - 规模：OVER_THRESHOLD=1，批方案已回帖 issue #30 等用户 /reply 确认后按批执行
 
@@ -13,7 +13,8 @@
 | B2 | docs/proxy changed 前半（access_control→headroom 字母序；diff 88 / 整页 30） | 118 | ✅（commit 见 git log） |
 | B3 | docs/proxy changed 后半（health→virtual_keys；diff 53 / 整页 66，含 lens 重构树） | 119 | ✅（commit 见 git log） |
 | B4 | docs/proxy 新增全树：lens 25 / deploy 18 / access_management 7 / agent_identity 7 / customer_management 6 / 根散页 35 / alerts·configuration·global_control_plane·guardrails 16 / security 1 + 配套静态资源 | 115 | ✅（commit 见 git log） |
-| B5 | docs/providers 全量（diff 182 / 整页 40） | 222 | ⬜ |
+| B4.5 | proxy 六日增量追平（62a186db→9ede3b0e）：diff 67 + 新页 supply_chain / local_quick_start / coordination_redis + 侧栏 8 处 + providers 侧栏整树对齐 216 id | 70 | ✅（commit 见 git log） |
+| B5 | docs/providers 全量（diff 187 / 整页 39，按 9ede3b0e 最新内容执行） | 226 | 🔄 进行中 |
 | B6 | docs 根散页 + completion + src/pages 6 页 + 首页小改（diff 75 / 整页 32） | 107 | ⬜ |
 | B7 | observability / tutorials / search / troubleshoot（diff 101 / 整页 23） | 124 | ⬜ |
 | B8 | 中小目录（harness、pass_through、auto_router、enterprise、integrations、self_hosted、learn、guides 等；diff 59 / 整页 55） | 114 | ⬜ |

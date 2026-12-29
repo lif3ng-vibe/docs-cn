@@ -201,6 +201,10 @@ guardrails:
 
 设 `on_flagged` 为 `"mask"`、`"monitor"` 或 `"inject_system_message"` 时，仅命中 PII 的标记会被就地掩码。就地掩码会同时保留两个跳过开关以及消息上的所有其他字段（工具消息的 `tool_call_id`、助手消息的 `tool_calls`、`name`、`cache_control` 等）：只有消息自身的 `content` 会被改写，被任一跳过开关排除的消息会原封不动地留在原位，而不是被丢弃。在两类更窄的场景下，由于脱敏后的结果无法安全写回，Lakera v2 仍会退回到拦截而非掩码：一是消息携带非字符串（多模态）内容，二是请求在对话补全 `messages` 之外混用 Responses API 的 `input` 字段，或带有 Responses API 的 `instructions` 字段，因为这两种情况下掩码没有可以安全作用的单一字段。
 
+## Lakera 返回错误时
+
+<SinceVersion v="1.117.0" /> 当 Lakera 以 HTTP 错误应答时（例如 API 密钥被拒或项目不存在），请求会失败，message 形如 `Guardrail '<guardrail_name>' failed: Lakera returned <status>: <Lakera's response body>`。对 `408`、`409`、`429` 和 `5xx` 错误，代理会保留原状态码以便客户端重试；其余一律返回 `400`。更早的版本会原样透传 Lakera 自己的状态码，因此填错 Lakera 密钥时看起来像是 LiteLLM 密钥的 `401`。
+
 ## Advisory 模式
 
 `on_flagged: "inject_system_message"` 适用于容易误报的检测器，比如提示注入（prompt injection）启发式规则在合法的指令性语言上触发的情况：运维方希望由 LLM 自己判断标记是否属实，而不是对每条被标记的请求一律硬拦截，或者毫无信号地直接放行。

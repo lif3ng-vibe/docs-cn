@@ -18,3 +18,4 @@ Deleting Cache Keys - `/cache/delete` | 删除缓存键：`/cache/delete` | 删�
 Viewing Cache Keys from responses | 查看响应中的缓存键 | 查看响应中的缓存键
 Provider-Specific Optional Parameters Caching | 提供商特有可选参数的缓存 | 提供商特有可选参数的缓存
 Enable Provider-Specific Parameter Caching | 开启提供商特有参数缓存 | 开启提供商特有参数缓存
+Exact Response Cache Partitioning | 精确响应缓存的分区 | 精确响应缓存的分区

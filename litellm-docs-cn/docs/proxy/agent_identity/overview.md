@@ -10,7 +10,7 @@ description: 让每个 AI 智能体在 LiteLLM 中拥有自己的 Okta 或 Micro
 
 当网关调用方需要自己的身份提供商凭据以及独立的模型和工具权限时，请使用 Agent Identity（智能体身份）。智能体使用来自 Okta 或 Microsoft Entra 的短时效令牌进行认证，而不是共享的 LiteLLM 虚拟密钥（virtual key）。
 
-<EnterpriseFeature feature="Agent Identity">需要 PostgreSQL 数据库和 JWT 认证（`general_settings.enable_jwt_auth: true`）。Microsoft Entra 支持自 v1.105.0（以及 v1.108.28 LTS）起提供；Okta 支持在 v1.114.0（含 dev 版本）中提供。</EnterpriseFeature> {/* keep-version-note */}
+<EnterpriseFeature feature="Agent Identity">需要 PostgreSQL 数据库和 JWT 认证（`general_settings.enable_jwt_auth: true`）。Microsoft Entra 支持自 v1.105.0（以及 v1.108.28 LTS）起提供；Okta 支持自 v1.114.0 起提供。</EnterpriseFeature> {/* keep-version-note */}
 
 ## 工作原理
 
@@ -42,8 +42,8 @@ description: 让每个 AI 智能体在 LiteLLM 中拥有自己的 Okta 或 Micro
 | 提供商或主题 | 可用性 | 你将配置的内容 | 指南 |
 | --- | --- | --- | --- |
 | Microsoft Entra | v1.105.0（v1.108.28 LTS） | Entra API 应用（v2 令牌）、智能体应用、`service_principal_id`、Microsoft SSO、`config.yaml` 以及测试调用 | [Microsoft Entra 设置](./entra_setup.md) |
-| Okta | v1.114.0（dev 版本） | Okta 自定义授权服务器、智能体应用、`config.yaml`、注册以及测试调用 | [Okta 设置](./okta_setup.md) |
-| 子智能体与 MCP | v1.114.0（Okta 链式调用/ID-JAG） | 多智能体链（Okta `act` 令牌）、MCP 服务器凭据模式以及入站 Okta ID-JAG | [子智能体与 MCP](./subagents_and_mcp.md) |
+| Okta | v1.114.0 | Okta 自定义授权服务器、智能体应用、`config.yaml`、注册以及测试调用 | [Okta 设置](./okta_setup.md) |
+| 子智能体与 MCP | Entra 按用户 MCP OAuth 为 v1.105.0+；Okta 链式调用/ID-JAG 为 v1.114.0+ | 多智能体链（Okta `act` 令牌）、MCP 服务器凭据模式以及入站 Okta ID-JAG | [子智能体与 MCP](./subagents_and_mcp.md) |
 | 生产环境与错误 | Microsoft Entra v1.105.0+；Okta v1.114.0+ | 安全清单、阻止受管智能体发起新调用、常见陷阱以及确切的错误修复方法 | [最佳实践与故障排查](./best_practices.md) |
 
 ## 追踪智能体花费

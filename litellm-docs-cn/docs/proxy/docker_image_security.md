@@ -202,6 +202,7 @@ docker image inspect "$LITELLM_IMAGE" \
 
 ## 延伸阅读
 
+- [供应链安全](./security/supply_chain.md)——涵盖 PyPI PEP 740 校验、wheel 与标签的核对，以及 LiteLLM 完整的发布加固姿态
 - [CI/CD v2 公告](https://docs.litellm.ai/blog/ci-cd-v2-improvements)——介绍 LiteLLM 的签名基础设施
 - [无密钥签名](https://docs.litellm.ai/blog/security-incident-oct-21-2026#keyless-signing)——2026 年 10 月 21 日事件博文解释了为何不再存储签名密钥
 - [镜像签名公告](https://github.com/BerriAI/litellm/discussions/48242)——列出了各版本分别用哪把密钥签名

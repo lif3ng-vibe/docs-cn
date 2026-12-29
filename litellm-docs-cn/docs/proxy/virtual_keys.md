@@ -70,6 +70,8 @@ curl 'http://0.0.0.0:4000/key/generate' \
 
 ## 按客户端 IP 限制密钥
 
+<SinceVersion v="1.115.0" />
+
 设置 `allowed_ips` 可以限定虚拟密钥的使用范围。列表中的每一项要么是精确的 IPv4 或 IPv6 地址，要么是一个 CIDR 网段。IPv4 映射的 IPv6 地址会按 IPv4 处理。如果列表非空，当客户端 IP 不匹配任何一项，或客户端 IP 缺失、无效时，LiteLLM 会返回 HTTP 403。
 
 创建一把受限密钥：
@@ -1049,6 +1051,27 @@ class LitellmUserRoles(str, enum.Enum):
     CUSTOMER = "customer"
 ```
 
+
+### 为团队成员批量生成密钥
+
+<SinceVersion v="1.114.0" />
+
+调用 `POST /team/key/bulk_generate` 可以为团队的每位成员各创建一把虚拟密钥，密钥归各成员所有。传入 `team_id`，并同时提供显式的 `user_ids` 列表或 `all_members_without_key: true`。可选的 `key_fields` 会应用到每一把生成的密钥上，且只接受 `duration`、`models`、`max_budget`、`budget_duration`、`tpm_limit`、`rpm_limit`、`max_parallel_requests`、`tags` 和 `metadata`（`guardrails` 等其他字段会被拒绝）。`key_alias_template` 为每把密钥命名（必须包含 `{user_id}`，可以包含 `{team_id}`），而 `send_invite_email: true` 会把密钥邮件发给每位成员，并逐成员报告 `email_status`。
+
+```bash
+curl --location 'http://0.0.0.0:4000/team/key/bulk_generate' \
+  --header "Authorization: Bearer $LITELLM_MASTER_KEY" \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "team_id": "my-team",
+    "all_members_without_key": true,
+    "key_fields": {"duration": "90d", "rpm_limit": 100},
+    "key_alias_template": "my-team-{user_id}",
+    "send_invite_email": true
+  }'
+```
+
+每位成员都会经过与 `/key/generate` 相同的检查，某一位失败不会影响其余成员。无论你传入的是 `all_members_without_key: true` 还是 `user_ids`，在团队中已拥有活跃（未被封锁、未过期）密钥的成员都会被跳过。每次调用最多处理 500 名成员：传入超过 500 个 `user_ids` 会返回 `400` 且不带 `members_remaining`，而 `all_members_without_key: true` 每次调用最多处理 500 名成员并返回 `members_remaining`，方便你重复调用。代理管理员可以直接调用该端点；当代理管理员把 `create_member_keys` 加入 `team_admin_editable_team_fields` 后，团队管理员也可以调用它。
 
 ## **后续步骤：为每个虚拟密钥设置预算与速率限制**
 

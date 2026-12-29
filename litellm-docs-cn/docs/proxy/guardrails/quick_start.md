@@ -741,7 +741,7 @@ curl --location 'http://0.0.0.0:4000/key/update' \
 
 <SinceVersion v="1.111.0" />
 
-防护栏名称在保存时会被校验。`/key/generate`、`/key/service-account/generate`、`/key/update`、`/key/regenerate`、`/team/new`、`/team/update`、`/user/new`、`/project/new` 和 `/project/update` 会对接收到的名称做检查：只要该名称既不是从 config.yaml 加载的，也不是数据库中处于启用状态的防护栏，无论它是通过 `guardrails` 还是通过 `metadata.guardrails` 传入，都会返回 400。`/v2/guardrails/list` 列出了合法名称。只有请求新增的名称会被检查，因此编辑时重新提交一个已有存储名称（其防护栏后来已被删除）仍然会成功。`metadata.guardrails` 的值如果不是名称列表，也会以 400 拒绝。[禁止团队开启/关闭防护栏](https://docs.litellm.ai/docs/proxy/guardrails/quick_start#禁止团队开启关闭防护栏)中描述的团队设置 `{"modify_guardrails": false}` 仍然被接受。
+防护栏名称在保存时会被校验。`/key/generate`、`/key/service-account/generate`、`/key/update`、`/key/regenerate`、`/team/new`、`/team/update`、`/user/new`、`/project/new` 和 `/project/update` 都会做同样的检查：只要该名称既不是从 config.yaml 加载的，也不是数据库中处于启用状态的防护栏，无论它是通过 `guardrails` 还是通过 `metadata.guardrails` 传入，都会返回 400。`/v2/guardrails/list` 会返回合法名称。加上 `?usable_only=true` 可以只返回对调用者会实际运行的防护栏（即不只是他们能读到的那些）。<SinceVersion v="1.117.0" /> 只有请求新增的名称会被检查，因此编辑时重新提交一个已有存储名称（其防护栏后来已被删除）仍然会成功。`metadata.guardrails` 的值如果不是名称列表，也会以 400 拒绝。[禁止团队开启/关闭防护栏](https://docs.litellm.ai/docs/proxy/guardrails/quick_start#禁止团队开启关闭防护栏)中描述的团队设置 `{"modify_guardrails": false}` 仍然被接受。
 
 ```json
 {

@@ -179,7 +179,7 @@ curl -X POST 'http://localhost:4000/project/new' \
 
 ## 多实例部署
 
-用 Redis 在多个代理副本之间共享计数器：
+ITPM/OTPM 是部署级限额，因此它们的计数器与路由器其余的负载均衡状态存放在一起；密钥、用户和团队层面的限额则改用[协调 Redis](./coordination_redis.md)。请用路由器的 Redis 在多个代理副本之间共享计数器：
 
 ```yaml showLineNumbers title="config.yaml"
 router_settings:

@@ -6,7 +6,7 @@ description: 配置多智能体委派：Okta 令牌交换、上游 MCP 服务器
 
 # 子智能体与 MCP
 
-<SinceVersion v="1.114.0" />
+Microsoft Entra 每用户 MCP OAuth <SinceVersion v="1.105.0" /> · Okta 智能体链与 ID-JAG <SinceVersion v="1.114.0" />
 
 本指南面向已在 LiteLLM 中跑通 Okta 或 Microsoft Entra 智能体的平台管理员。用下表判断哪些小节适用于你的身份提供商：
 

@@ -9,3 +9,4 @@ Pass User LLM API Keys / API Base | 传入用户 LLM API 密钥与 API 地址 | 
 2. Test it! | 2. 测试一下 | 2-测试一下
 Let clients choose a deployment's `model_id` | 让客户端选择部署的 `model_id` | 让客户端选择部署的-model_id
 Pass provider-specific params (e.g. Region, Project ID, etc.) | 传入提供商特有参数（如区域、项目 ID 等） | 传入提供商特有参数如区域项目-id-等
+Stored credentials (`litellm_credential_name`) | 已存储的凭据（`litellm_credential_name`） | 已存储的凭据litellm_credential_name

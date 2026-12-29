@@ -910,7 +910,7 @@ docker run --name litellm-proxy \
 每个实例上的每个 worker 都会定时重新读取存储桶文件，因此大多数改动无需重启 Pod 即可生效。上传修改后的文件，在一个刷新间隔内（默认 30 秒）每个 worker 都会应用以下部分。刚启动的 Pod 会在启动后约一分钟内做第一次检查，因为各 worker 的检查时间在间隔内错开：
 
 - 在 `model_list` 中，新增的模型开始对外提供，删除的模型被移除，修改过的 `litellm_params` 生效。
-- 在 `credential_list` 中，新增或修改的凭据会被引用它们的模型使用，删除的凭据被移除。
+- 在 `credential_list` 中，新增或修改的凭据会被引用它们的模型使用，删除的凭据被移除。在 `store_model_in_db: true` 时，数据库里存的凭据会优先于文件里同名的凭据；未开启时，文件里的凭据会像重启那样取代通过 API 创建的同名凭据。
 - 在 `router_settings` 中，管理界面在运行时同样可以修改的路由、重试、回退和别名类键会生效，例如 `model_group_alias` 和 `num_retries`。
 - 在 `litellm_settings` 中，管理界面在运行时同样可以修改的键会生效，例如 `cost_margin_config` 和 `public_model_groups`。
 - 在 `general_settings` 中，代理在处理请求期间会读取的键会生效，例如 `enforce_user_param` 和 `user_header_name`。
@@ -919,6 +919,8 @@ docker run --name litellm-proxy \
 从这些部分中删掉的键，会回到全新启动时本应得到的值：数据库里存有就用数据库的，否则用默认值。
 
 少数改动仍需重启，代理会记录一条警告并逐个列出改动的键。它们是其余的 `litellm_settings` 键，包括日志集成设置 `datadog_params`、`datadog_llm_observability_params`、`newrelic_params`、`pointfive_params` 和 `aws_sqs_callback_params`（每个 logger 只在启动时读取一次）；代理只在启动时读取的 `general_settings` 键，例如 `master_key`、`database_url`、`custom_auth`、`alerting` 和 `coordination_redis`；`router_settings` 中的 Redis 与缓存连接设置，例如 `redis_host`、`router_settings.content_policy_fallbacks`；以及带 `organization` 列表的 `model_list` 条目。在重启之前，代理会继续使用旧值。被修改的环境变量会立即设置，但代理只在启动时读取的那个变量也要等重启后才生效。
+
+关闭 `general_settings.enable_jwt_auth` 会在代理配有主密钥时于下一次刷新生效。开启它同样在下一次刷新生效，前提是 `litellm_jwtauth` 与代理启动时一致；JWT 鉴权处于关闭状态的代理会等到重启才以不同的 `litellm_jwtauth` 开启它。JWT 鉴权已开启的代理在上传改动 `litellm_jwtauth` 时会保持开启，并在下一次重启时加载新的限制。
 
 想调整检查频率，可在文件里设置 `proxy_config_reload_interval_seconds`，或设置 `PROXY_CONFIG_RELOAD_INTERVAL_SECONDS` 环境变量。该间隔在启动时读取。要像以前一样只在启动时加载存储桶文件，请设置 `LITELLM_CONFIG_BUCKET_RELOAD=false`。
 

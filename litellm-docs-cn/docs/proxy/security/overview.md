@@ -17,6 +17,7 @@ description: 保护你的 LiteLLM 网关，管理密钥，并了解网络与合�
 | 主题 | 涵盖内容 |
 | --- | --- |
 | [安全最佳实践](../security_best_practices.md) | 安全发布、访问控制、网络设置、密钥与审计日志。 |
+| [供应链安全](./supply_chain.md) | 校验 PyPI PEP 740 证明、Docker 与 Helm cosign 签名，以及发布加固控制项。 |
 | [基于 mTLS 的客户端认证](../deploy/mtls.md) | 在入口处校验客户端证书并强制使用 LiteLLM 密钥。 |
 | [身份感知代理（Identity-Aware Proxy）](../deploy/iap/overview.md) | 在流量到达 LiteLLM 之前校验身份与访问权限。 |
 | [SSL 与 HTTP 代理](../../guides/security_settings.md) | 配置证书校验、自定义 CA 证书包和出站 HTTP 代理。 |

@@ -85,6 +85,8 @@ model_list:
 | `x-litellm-model-id` | `7c9f2a1b3d8e4f0a2c6b5d9e1f3a7b8c` | 对应哪一行部署；配合 `/v1/model/info?litellm_model_id=...` 查询。 |
 | 响应体中的 `model` | 通常为 `my-chat-model` | 通常会改写以匹配客户端请求；上游 ID 仍保留在配置中。 |
 
+要让所有部署都返回上游模型名而不是请求所用别名，请设置 `general_settings.return_raw_model_name: true` <SinceVersion v="1.114.0" />。LiteLLM 只会剥掉自己添加的提供商前缀，因此本身已含斜杠的上游模型名会保持不变。
+
 ### 自动路由请求
 
 对于发往[自动路由器](./auto_routing.md)的请求，请求体中的 `model` 是客户端调用的路由别名，而上述响应头标明的仍是实际应答的那份部署。无法读取响应头的客户端（包括流式消费方）可以在路由器上设置 `return_raw_model_name`，让被选中的层级改由请求体的 `model` 字段返回；参见[从响应中读取被选中的模型](./auto_routing.md#从响应中读取路由选中的模型)。

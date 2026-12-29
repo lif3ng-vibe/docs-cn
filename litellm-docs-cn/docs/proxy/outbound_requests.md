@@ -15,7 +15,7 @@ litellm --config config.yaml
 
 只有 `true`（不区分大小写）会开启该模式，其他任何取值（例如 `1`、`yes`）都不会开启。
 
-离线模式会将模型成本映射冻结在你所用 LiteLLM 版本自带的副本上，因此在升级之前你将无法使用更新的模型。若想在不必开放整体出网的情况下保持成本映射最新，参见[气隙与限制出网的部署](https://docs.litellm.ai/docs/proxy/keep_prices_up_to_date#air-gapped-and-egress-restricted-deployments)。
+离线模式会将模型成本映射冻结在你所用 LiteLLM 版本自带的副本上，因此在升级之前你将无法使用更新的模型。唯一的例外是 `file://` 形式的 `LITELLM_MODEL_COST_MAP_URL` <SinceVersion v="1.117.0" />。由于从本地文件读取完全不依赖网络，离线模式仍然能够加载它。若想在不必开放整体出网的情况下保持成本映射最新，参见[气隙与限制出网的部署](https://docs.litellm.ai/docs/proxy/keep_prices_up_to_date#air-gapped-and-egress-restricted-deployments)。
 
 ## 离线模式会阻止的请求
 
@@ -29,7 +29,7 @@ litellm --config config.yaml
 | 最新版本 | `docs.litellm.ai` 和 `api.github.com` | `/get/latest_release_info`（由管理界面通知铃铛调用） | 返回 `null`，因此不会出现升级提示 | `LITELLM_DISABLE_LATEST_RELEASE_CHECK=true` |
 | 来自 OpenAI 的 Codex 目录 | `chatgpt.com` | 当某个 Codex `/v1/models` 列表中存在部署全部指向 `api.openai.com` 的模型时，会用该模型的密钥发起请求，之后每小时一次 | 使用 Codex 发行版自带的目录 | `LITELLM_DISABLE_CODEX_OPENAI_CATALOG=true` |
 | 泄露密码检查 | `api.pwnedpasswords.com` | 设置或修改用户密码以及密码登录时 | 跳过 | `general_settings.password_policy_check_breached_passwords: false` |
-| Hugging Face 分词器 | `huggingface.co` | 为 Cohere、Llama 2 和 Llama 3 模型统计 Token 时 | 改用 OpenAI 分词器统计 | `litellm_settings.disable_hf_tokenizer_download: true` |
+| Hugging Face 分词器 | `huggingface.co` | 为 Llama 2 和 Llama 3 模型（包括 `base_model` 属于它们的部署）统计 Token 时 | 改用 OpenAI 分词器统计 | `litellm_settings.disable_hf_tokenizer_download: true` |
 | Kimi K3 分词器 | `huggingface.co` | 为 Bedrock Kimi K3 模型统计 Token 时 | 从本地 Hugging Face 缓存读取该文件，若尚未缓存则估算 Token 数 | `litellm_settings.disable_hf_tokenizer_download: true` |
 
 泄露密码检查只会发送密码 SHA-1 哈希值的前 5 个字符，绝不会发送密码本身。

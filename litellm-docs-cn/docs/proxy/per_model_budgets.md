@@ -36,10 +36,10 @@ description: 为密钥、用户、团队、团队成员、客户、组织、项�
 | 范围 | 在哪里设置 `model_max_budget` |
 | --- | --- |
 | 虚拟密钥 | `/key/generate` 或 `/key/update`；当密钥未自行设置时，则为其 `budget_id` 指向的预算记录 |
-| 内部用户 <SinceVersion v="1.99.0" /> | `/user/new` 或 `/user/update` |
+| 内部用户 <SinceVersion v="1.99.0" /> | `/user/new`、`/user/update` 或 `/user/bulk_update`（在 `/user/update` 与 `/user/bulk_update` 上强制执行企业版权限检查 <SinceVersion v="1.114.0" />） |
 | 团队 <SinceVersion v="1.103.0" /> | `/team/new` 或 `/team/update`。每个条目的一个计数器覆盖整个团队 |
 | 团队成员 <SinceVersion v="1.107.0" /> | `/team/new` 或 `/team/update` 上的 `team_member_model_max_budget` 作用于所有成员；`/team/member_update` 上的 `model_max_budget` 作用于单个成员，传 `{}` 则恢复为团队默认值 |
-| 客户 <SinceVersion v="1.82.0" /> | 客户的[预算记录](./shared_budgets.md)或[默认客户预算](./default_budgets.md)。[客户管理](./customers.md)预算不支持该字段 |
+| 客户 <SinceVersion v="1.82.0" /> | 客户的[预算记录](./shared_budgets.md)、[默认客户预算](./default_budgets.md)，或在持有企业版权限时 `/customer/new` 上的 `model_max_budget` <SinceVersion v="1.114.0" />。[客户管理](./customers.md)预算不支持该字段 |
 | 组织、项目、标签 <SinceVersion v="1.114.0-rc.1" /> | `/organization/new`、`/organization/update`、`/project/new`、`/project/update`、`/tag/new` 或 `/tag/update`，或它们指向的预算记录 |
 
 模型访问组、智能体会话和整个代理自身都没有按模型上限，不过其他范围上的条目可以指定某个模型访问组。[预算路由](./provider_budget_routing.md)针对所有调用方限制单个部署的用量。密钥、内部用户、团队和团队成员的管理界面编辑表单中都有一个 **Per-Model Budgets** 区块。

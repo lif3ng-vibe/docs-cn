@@ -1,6 +1,6 @@
 # 安全最佳实践
 
-安全是 LiteLLM 的头等大事。生产环境与企业部署请采用以下实践。如需对照 2026 年 OWASP LLM Applications Top 10 逐项查看各防护措施（包括每项措施的局限），参见 [OWASP LLM Top 10 映射](./security_owasp_llm_top10)。
+请用这份清单加固生产环境与企业级的 LiteLLM 部署。本页只覆盖上线中的安全部分；容量规划（sizing）、worker、Redis、数据库调优与迁移等内容，请配合[生产环境最佳实践](./prod)逐步完成。如需对照 2026 年 OWASP LLM Applications Top 10 逐项查看各防护措施（包括每项措施的局限），参见 [OWASP LLM Top 10 映射](./security_owasp_llm_top10)。
 
 ## 1. 监控安全邮件并及时升级
 
@@ -65,7 +65,7 @@ general_settings:
 
 ## 5. 限制网络访问
 
-尽可能把 LiteLLM 网关部署在私有网络中，只暴露客户端需要的路由。部署前先检查[公开路由设置](./public_routes)。
+不要把 LiteLLM 网关暴露在公共互联网上。把它部署在私有网络（VPC 或 VNet）中，置于内部负载均衡器、私有入口或 VPN 之后，只有你的应用、CI 运行器和授权运维人员能够访问；同时把 PostgreSQL 和 Redis 放在没有公共端点的私有子网里。如果外部客户端必须访问网关，请在前面加一层强制 IP 白名单或 mTLS 的反向代理或 API 网关，在入口处或用[公开路由设置](./public_routes)限制暴露的路由，并把管理界面（Admin UI）与管理端点从公共边缘移开。私有网络参考架构参见[云上部署](./deploy/cloud/overview)。
 
 客户端到网关、网关到提供商的流量都应使用 TLS。保持证书校验开启；如果你的组织使用私有 CA，请配置[自定义 CA bundle](../guides/security_settings)。
 

@@ -10,7 +10,7 @@ import GitHubSourceCard from '@site/src/components/GitHubSourceCard';
 
 # 使用 litellm CLI 启动代理
 
-把 LiteLLM 安装为 Python 包，然后用 `litellm` 命令启动代理。若想改用容器方式运行，参见[快速上手（Docker）](./docker_quick_start)。
+把 LiteLLM 安装为 Python 包，然后用 `litellm` 命令启动代理。想要零配置、无数据库的本地编码代理（coding-agent）环境，参见[本地快速上手](./local_quick_start.md)；若想改用容器方式运行，参见[快速上手（Docker）](./docker_quick_start)。
 
 <GitHubSourceCard
   items={[

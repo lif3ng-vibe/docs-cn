@@ -12,6 +12,7 @@ Runtime write availability | 运行时写入可用性 | 运行时写入可用性
 Fleet | 机群 | 机群
 Models and teams | 模型与团队 | 模型与团队
 Adopted team budgets | 纳管团队的预算 | 纳管团队的预算
+Release, delete, or inspect drift | 释放、删除或检查漂移 | 释放、删除或检查漂移
 Usage | 用量 | usage
 Query parameters | 查询参数 | 查询参数
 Partial results | 部分结果 | 部分结果

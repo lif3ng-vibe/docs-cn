@@ -121,6 +121,12 @@ $ litellm --config /path/to/config.yaml
 </TabItem>
 </Tabs>
 
+:::note
+
+等待提供商应答而超时的创建请求在任何情况下都不会被重发（无论 LiteLLM 的 `num_retries` 或 `max_retries` 怎么设置），因为提供商可能已经收到它。这适用于文件上传和批处理创建 <SinceVersion v="1.113.0" />，以及视频和容器创建 <SinceVersion v="1.116.0" />（最早出现在 `v1.116.0-rc.1`）。连接超时仍会重试，因为请求实际上从未到达提供商。当然，如果你自己的客户端超时比代理的更短，它仍然可以重发创建请求。参见[超时的创建请求只发送一次](./reliability.md#超时的创建请求只发送一次)。
+
+:::
+
 ### 按服务层级的超时
 
 一份部署可以针对请求特定 `service_tier` 的调用单独设置超时。OpenAI 的 `flex` 层级比默认层级慢，按常规流量设定大小的 `timeout` 会过早掐断 flex 请求。在 `litellm_params` 下以层级名称为键设置 `timeout_by_service_tier` 和 `stream_timeout_by_service_tier`：
@@ -276,7 +282,7 @@ litellm_settings:
 
 `AIOHTTP_KEEPALIVE_TIMEOUT`（默认 `15` 秒）是 LiteLLM 在整个代理范围内，与上游 LLM 提供商之间保持空闲池化 TCP 连接打开的时长。如果某个提供商或自托管网关比其他提供商更激进地关闭空闲连接，调低该全局变量会让其他所有提供商付出过多 TCP 和 TLS 握手的代价，而调高它又可能在更激进的上游那里造成陈旧连接错误。
 
-在部署的 `litellm_params` 下设置 `keepalive_timeout`，仅为该部署覆盖上游空闲 keep-alive 超时。没有 `keepalive_timeout` 的部署继续使用 `AIOHTTP_KEEPALIVE_TIMEOUT`。该设置管理的是到上游提供商的出站连接池，与 `keepalive_seconds` 不同——后者是在流式静默间隙向客户端下发 SSE `: ping` 注释。
+<SinceVersion v="1.115.0" /> 在部署的 `litellm_params` 下设置 `keepalive_timeout`，仅为该部署覆盖上游空闲 keep-alive 超时。没有 `keepalive_timeout` 的部署继续使用 `AIOHTTP_KEEPALIVE_TIMEOUT`。该设置管理的是到上游提供商的出站连接池，与 `keepalive_seconds` 不同——后者是在流式静默间隙向客户端下发 SSE `: ping` 注释。
 
 ```yaml
 model_list:

@@ -328,6 +328,7 @@ litellm_settings:
 | 指标名 | 类型 | 说明 |
 |---|---|---|
 | `litellm_in_flight_requests` | Gauge | 该 uvicorn worker 上当前进行中的 HTTP 请求数，实时反映 Pod 的队列深度。多 worker 时对所有存活 worker 求和（`livesum`）。 |
+| `litellm_event_loop_lag_seconds` | Gauge | worker 事件循环的滞后秒数，每秒采样一次。接近 `0` 即健康。多 worker 时每个存活 worker 各有一条带 `pid` 标签的序列（`liveall`）。 |
 | `litellm_admission_admitted_requests` | Gauge | 当前占用每 worker 准入槽位的请求数。仅在启用 [每 worker 准入控制](./server_tuning#单-worker-准入控制) 时上报。跨存活 worker 求和（`livesum`）。 |
 | `litellm_admission_queued_requests` | Gauge | 正在等待每 worker 准入槽位的请求数。跨存活 worker 求和（`livesum`）。 |
 | `litellm_admission_rejected_requests_total` | Counter | 被准入控制以 `503` 拒绝的请求数，按 `reason` 打标签：`queue_full`（到达时队列已满）或 `queue_timeout`（等待 `admission_queue_timeout_seconds` 后仍未拿到槽位）。 |
@@ -339,6 +340,12 @@ LiteLLM 从 handler 开始执行时才计时。如果请求在 handler 运行前
 ```
 high in_flight_requests + high ALB TargetResponseTime → pod overloaded, scale out
 low  in_flight_requests + high ALB TargetResponseTime → delay is pre-ASGI (event loop blocking)
+```
+
+`litellm_event_loop_lag_seconds` 直接度量事件循环阻塞。如果它持续高于几百毫秒，即使 CPU 占用看起来不高，也应横向扩容。要取每个 Pod 中最差的 worker：
+
+```promql
+max by (pod) (litellm_event_loop_lag_seconds)
 ```
 
 也可以不经过 Prometheus，直接查看当前值：
@@ -357,7 +364,7 @@ curl http://localhost:4000/health/backlog \
 
 | 指标名          | 说明                          |
 |----------------------|--------------------------------------|
-| `litellm_proxy_failed_requests_metric`             | 来自代理的失败响应总数，即客户端没有从 litellm 代理拿到成功响应。标签：`"end_user", "hashed_api_key", "api_key_alias", "requested_model", "team", "team_alias", "user", "user_email", "exception_status", "exception_class", "route", "client_ip", "user_agent", "model_id", "api_provider"`          |
+| `litellm_proxy_failed_requests_metric`             | 来自代理的失败响应总数，即客户端没有从 litellm 代理拿到成功响应。标签：`"end_user", "hashed_api_key", "api_key_alias", "requested_model", "team", "team_alias", "user", "user_email", "exception_status", "exception_class", "route", "client_ip", "user_agent", "model_id", "api_provider"`。另包含 `service_tier` <SinceVersion v="1.115.0" />。          |
 | `litellm_proxy_total_requests_metric`             | 发往代理服务器的请求总数，即客户端侧的请求数。标签：`"end_user", "hashed_api_key", "api_key_alias", "requested_model", "team", "team_alias", "user", "status_code", "user_email", "route", "client_ip", "user_agent", "model_id", "api_provider"`。可选包含 `"stream"` 标签，见 [上报 Stream 标签](#上报-stream-标签)。          |
 
 ### 回调日志指标
@@ -395,7 +402,7 @@ curl http://localhost:4000/health/backlog \
 | 指标名          | 说明                          |
 |----------------------|--------------------------------------|
 | `litellm_guardrail_requests_total` | 防护栏调用总次数。标签：`"guardrail_name", "status", "hook_type"` |
-| `litellm_guardrail_actions_total` | 采取的防护栏动作总数（`masked`、`blocked`、`passed`、`flagged`、`intervened` 或 `error`）。默认标签：`"guardrail_name", "action", "team_alias", "hook_type"`。可选标签：`"pattern_name"`、`"api_key_alias"`。 |
+| `litellm_guardrail_actions_total` | <SinceVersion v="1.115.0" /> 采取的防护栏动作总数（`masked`、`blocked`、`passed`、`flagged`、`intervened` 或 `error`）。默认标签：`"guardrail_name", "action", "team_alias", "hook_type"`。可选标签：`"pattern_name"`、`"api_key_alias"`。 |
 | `litellm_guardrail_errors_total` | 防护栏执行过程中遇到的错误总数。标签：`"guardrail_name", "error_type", "hook_type"` |
 | `litellm_guardrail_latency_seconds` | 防护栏执行延迟（秒）的直方图。标签：`"guardrail_name", "status", "error_type", "hook_type"` |
 
@@ -464,6 +471,7 @@ litellm_settings:
 | `litellm_deployment_success_responses`              | 该部署成功的 LLM API 调用总数。标签：`"model_group", "requested_model", "litellm_model_name", "model_id", "api_base", "api_provider", "hashed_api_key", "api_key_alias", "team", "team_alias", "client_ip", "user_agent"` |
 | `litellm_deployment_failure_responses`              | 某个 LLM 部署失败的 LLM API 调用总数。标签：`"model_group", "requested_model", "litellm_model_name", "model_id", "api_base", "api_provider", "exception_status", "exception_class", "hashed_api_key", "api_key_alias", "team", "team_alias", "client_ip", "user_agent"` |
 | `litellm_deployment_total_requests`                 | 该部署的 LLM API 调用总数，即成功 + 失败。标签：`"model_group", "requested_model", "litellm_model_name", "model_id", "api_base", "api_provider", "hashed_api_key", "api_key_alias", "team", "team_alias", "client_ip", "user_agent"` |
+| `litellm_provider_filtered_responses_total` | <SinceVersion v="1.117.0" /> 被提供商自身内容过滤器拦截或截断的成功响应数，例如 Gemini 或 Vertex AI 返回带有安全拦截的 `200`。LiteLLM 缓存命中不计入。标签：`"model", "api_provider", "reason"`，其中 `reason` 是提供商的结束或拦截原因，例如 `SAFETY`，提供商未给出已知原因时为 `content_filter` |
 
 ### 剩余请求数与剩余 token 数
 
@@ -482,7 +490,7 @@ litellm_settings:
 
 | 指标名          | 说明                          |
 |----------------------|--------------------------------------|
-| `litellm_spend_capture_rate`       | 在 [定时捕获率检查](spend_capture_rate) 的窗口内，LiteLLM 记为花费的金额占提供商账单的比例（捕获花费 / 提供商账单）。上一次检查没有产生比率时为 `NaN`；所有配置了数据库但未配置该检查的代理上也为 `NaN`。标签：`"api_provider"` |
+| `litellm_spend_capture_rate`       | 在 [定时捕获率检查](spend_capture_rate) 的窗口内，LiteLLM 记为花费的金额占提供商账单的比例（捕获花费 / 提供商账单）。上一次检查没有产生比率时为 `NaN`；所有配置了数据库但未配置该检查、或 `LITELLM_ENABLE_EXPERIMENTAL_SPEND_RECONCILIATION` 未设为 `true` 的代理上也为 `NaN` <SinceVersion v="1.114.2" />。标签：`"api_provider"` |
 
 ### 部署状态 
 | 指标名          | 说明                          |
@@ -499,6 +507,8 @@ litellm_settings:
 | `litellm_deployment_cooled_down`             | 部署被 LiteLLM 负载均衡逻辑冷却的次数。标签：`"litellm_model_name", "model_id", "api_base", "api_provider", "exception_status"` |
 | `litellm_deployment_successful_fallbacks`           | 从主模型回退到备用模型的成功请求数。标签：`"requested_model", "fallback_model", "hashed_api_key", "api_key_alias", "team", "team_alias", "exception_status", "exception_class", "model_id"` |
 | `litellm_deployment_failed_fallbacks`               | 从主模型回退到备用模型的失败请求数。标签：`"requested_model", "fallback_model", "hashed_api_key", "api_key_alias", "team", "team_alias", "exception_status", "exception_class", "model_id"` |
+
+对流式请求而言，这两个回退计数器都是在回退的流结束时移动，而不是在开始时。流正常结束、或客户端停止读取的回退，会计入 `litellm_deployment_successful_fallbacks`。流在中途断开、或在 `/v1/messages` 或 `/v1/responses` 上向客户端发送错误事件的回退，会计入 `litellm_deployment_failed_fallbacks`。非流式请求则在回退调用返回时计数。
 
 ## 请求计数指标
 

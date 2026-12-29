@@ -443,6 +443,8 @@ curl -L -X GET 'http://localhost:4000/user/daily/activity?start_date=2025-03-20&
 
 与回退标签同名的字面模型名，会共用这些模型桶。`unattributed` 密钥桶没有可点击的密钥详情。
 
+没有携带虚拟密钥的登录用户（即 JWT、不返回密钥的自定义认证，或受信任的登录头）会以密钥 `jwt-session-<user_id>` 记账，这样花费日志、每日活跃度和用量页面都会为每个用户显示一把密钥。更早的版本会把这类请求记成空密钥，导致团队里所有用户都落到 `unattributed`（升级之前的那批行仍是空密钥）。这个会话密钥只是一个用量标签，不是虚拟密钥。没有用户 id 的请求仍会记成空密钥。超过 512 字节的用户 id，或以 `sha256:` 开头的用户 id，会记成 `jwt-session-sha256:<用户 id 的 SHA-256 十六进制摘要>` <SinceVersion v="1.117.0" />。`lite login` 会话也按同样方式记在 `cli-session-<user_id>` 之下。
+
 把报告身份传给 `api_key` 查询参数即可。例如要筛选字面存储密钥 `unattributed`，使用 `raw:unattributed`；字面存储密钥为 `raw:example` 时，使用 `raw:raw:example`。要改选缺失的密钥，则使用 `unattributed`。
 
 ```bash title="Filter an escaped API key identity"

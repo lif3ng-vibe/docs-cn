@@ -106,6 +106,8 @@ router_settings:
 
 `rpm` 和 `tpm` 可以设置在部署的顶层、`litellm_params` 内，或 `model_info` 内。`rpd`、`tpd` 和 `daily_reset_time` 则要放在 `litellm_params` 内。
 
+<SinceVersion v="1.115.0" /> 部署级 TPM 默认会把缓存命中的输入 token 计入。在该部署的 `litellm_params` 下设置 `tpm_counts_cached_tokens: false`，即可把提示词缓存读取从它的 TPM 用量中排除。缓存写入与输出 token 仍然计数。这项设置不影响代理的[调用方速率限制](./rate_limits.md)。
+
 ### 工作原理
 
 | 限制类型 | 执行方式 | 准确性 |
@@ -147,6 +149,8 @@ router_settings:
   redis_port: 6379
   redis_password: your-password
 ```
+
+`router_settings` 中的 Redis 存放路由器自身的负载均衡状态，包括模型级速率限制、冷却以及基于用量的路由计数器；密钥、用户和团队速率限制则使用[协调 Redis](./coordination_redis.md)，路由器在没有自己的 Redis 时也会回退到它。
 
 
 :::info
@@ -235,6 +239,8 @@ curl -X POST 'http://0.0.0.0:4000/chat/completions' \
 ## 使用多个 litellm 实例进行负载均衡（Kubernetes、自动扩缩容）
 
 LiteLLM Proxy 支持在多个 litellm 实例之间共享 rpm/tpm 用量，传入 `redis_host`、`redis_password` 和 `redis_port` 即可启用。（LiteLLM 会使用 Redis 来追踪 rpm/tpm 用量）
+
+这里覆盖的是路由器的部署级状态。虚拟密钥、用户和团队上的速率限制则记录在[协调 Redis](./coordination_redis.md) 上，通过 `general_settings.coordination_redis` 配置。
 
 配置示例
 
@@ -350,7 +356,7 @@ model_list:
 
 ### 基于 order 的回退如何工作
 
-当发往 `order=1` 部署的请求失败（连接错误、404、429 等）时，路由器会自动改试 `order=2` 的部署，接着是 `order=3`，依此类推。每个 order 层级在升级到下一层之前，都有自己的一组重试机会。
+当发往 `order=1` 部署的请求失败（连接错误、404、429 等）时，路由器会自动改试 `order=2` 的部署，接着是 `order=3`，依此类推。每个 order 层级在升级到下一层之前，都有自己的一组重试机会。提供商可能已创建成功的 file、batch、video、character 或 container 创建请求（例如超时的那一种）既不重试，也不会发往下一层级，见[超时的创建请求只发送一次](./reliability.md#creates-that-time-out-are-sent-once)。
 
 如果所有 order 层级都已耗尽，路由器会转入已配置的[模型级回退](./reliability.md)。
 

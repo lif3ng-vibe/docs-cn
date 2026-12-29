@@ -159,10 +159,12 @@ curl -X POST "http://0.0.0.0:4000/model/new" \
 | 操作 | 路由 | 说明 |
 | --- | --- | --- |
 | 列出模型 | `GET /model/info` | 返回完整模型列表，API 密钥已打码 |
-| 更新模型 | `PATCH /model/{model_id}/update` | 修改现有模型的 `litellm_params` 或 `model_info`。旧版 `POST /model/update` 只能修改 `litellm_params` |
+| 更新模型 | `PATCH /model/{model_id}/update` | 修改现有模型的 `litellm_params` 或 `model_info`。相比旧版 `POST /model/update`，优先使用这条路由 |
 | 删除模型 | `POST /model/delete` | 请求体为 `{"id": "<model_id>"}`，仅管理员可用。注意这是 POST，没有 DELETE 动词的路由 |
 
 创建或更新模型时可以附加任意的 `model_info` 字段，它们会原样透传给 `GET /model/info`，与映射出的成本和上下文数据并列返回。这正是给模型标注自定义元数据的机制：标注负责团队、描述或版本号等信息，之后再用程序读回。
+
+<SinceVersion v="1.115.0" /> 旧版 `POST /model/update` 会保留你省略的已存储 `litellm_params`。要移除诸如 `guardrails` 之类的额外参数，请把它以 `null` 传入。对于已声明的参数，例如 `use_in_pass_through`，`null` 会恢复为非空（non-null）默认值；若不存在非空默认值，则保留已存储的值。尤其要注意，`null` 不会清除已存储的凭据。要按名称移除参数，请在 PATCH 路由上使用 `litellm_params_to_remove`。
 
 ## 拒绝对非对话模型的对话调用
 

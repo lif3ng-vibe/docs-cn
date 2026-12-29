@@ -12,7 +12,7 @@ import TabItem from '@theme/TabItem';
 
 | 功能 | 你能做什么 | 试试 |
 |---|---|---|
-| [编程智能体](#通过代理运行编程智能体) | 通过代理运行 Claude Code、Codex 或 OpenCode | `lite claude` |
+| [编程智能体](#通过代理运行编程智能体) | 通过代理运行 Claude Code、Codex、OpenCode 或 Copilot CLI | `lite claude` |
 | [登录](#通过-cli-认证) | 使用 SSO 登录，或使用虚拟密钥 | `lite login` |
 | [模型管理](#模型管理) | 列出、添加、更新和删除模型 | `lite models list` |
 | [凭据管理](#凭据管理) | 管理提供商凭据 | `lite credentials list` |
@@ -151,6 +151,7 @@ EXPERIMENTAL_UI_LOGIN="True" litellm --config config.yaml
 lite claude
 lite codex
 lite opencode
+lite copilot
 ```
 
 智能体名之后的内容会原样转发给智能体，它自己的参数照常生效：
@@ -164,19 +165,54 @@ lite codex exec "summarize the repo"
 
 环境变量按智能体分别设置。Claude Code 拿到 `ANTHROPIC_BASE_URL`（代理根地址，它会在此基础上拼接 `/v1/messages`）和 `ANTHROPIC_AUTH_TOKEN`，同时清掉可能残留的 `ANTHROPIC_API_KEY`，确保代理令牌优先生效。Codex 和 OpenCode 拿到 `OPENAI_BASE_URL`（代理地址加 `/v1`）和 `OPENAI_API_KEY`。Codex 会忽略 `OPENAI_BASE_URL`，因此还会额外通过 `-c` 配置覆盖传入的自定义提供商把它指向代理（采用 HTTP/SSE Responses 传输，因为代理不支持 Responses 的 WebSocket 协议）。
 
+GitHub Copilot CLI 会把代理作为它的自定义模型提供商，因此无需任何 GitHub 登录。启动之前，`lite copilot` 会从 `/v1/models` 拉取你的密钥能看到的对话模型，并按列表给出的上下文窗口和输出上限，把其中最多 50 个写入 Copilot CLI 主目录（`~/.copilot`，或 `COPILOT_HOME`）下的 `litellm-providers-<hash>.json` 文件，然后把 `COPILOT_PROVIDERS_CONFIG` 指向它。`/model` 选择器随后会以 `litellm/<model>` 的形式列出它们，因此你可以在会话中途切换模型。文件之所以止步于 50 个模型，是因为 Copilot CLI 在每个请求中都会重复整份列表；当你的密钥能看到更多模型时，`lite copilot` 会说明这一点，而 `--model` 仍然可以从其中任何一个启动。第 50 个之后的模型会在已保存的 Copilot CLI 会话运行于其上时被加入（因此 `/resume` 继续可用），或者在自定义智能体（位于 Copilot CLI 主目录，或你仓库中的 `.github/agents`、`.claude/agents`）或 Copilot CLI 的 `settings.json` 以 `litellm/<model>` 的形式点名它时被加入。另一个终端在你启动之后才在此类模型上开始的会话，需要重新启动一次 `lite copilot` 才能被你恢复。输出上限只是告诉 Copilot CLI 何时总结一个较长的会话，并不会作为 `max_tokens` 发送。文件里不保存任何密钥（Copilot CLI 通过 `printenv COPILOT_PROVIDER_API_KEY` 读取密钥，而它是包装器仅为本次会话导出的），超过一周的生成文件会在下次启动时被清除。请求会发往代理的 `/v1/chat/completions`。
+
+没有模型时，Copilot CLI 无法在自定义提供商上启动，因此除非你传入 `--model my-proxy-model` 或导出 `COPILOT_MODEL`，否则 `lite copilot` 会从列表中的第一个对话模型启动。你可以直接写代理自己的模型名；当列表里没有它时（例如通配路由背后的模型），包装器会把它转换为 `litellm/my-proxy-model` 并加入文件。`--model auto` 或 `COPILOT_MODEL=auto` 会从列表中的第一个对话模型启动，除非代理列出了一个名为 `auto` 的模型。当代理什么都没列出时，`lite copilot` 会说明它忽略了 `auto`；如果代理在服务一个它没有列出的 `auto`（例如隐藏的别名），可以用 `--model litellm/auto` 从它启动。在下文所述的环境提供商上，Copilot CLI 会拒绝把 `auto` 用作模型名，因此名为 `auto` 的代理模型在那里需要另取一个名字。
+
+一旦指定了 providers 文件，Copilot CLI 就会忽略所有 `COPILOT_PROVIDER_*` 变量。因此当你自己导出其中一个时（`COPILOT_PROVIDER_API_KEY_COMMAND` 除外），例如为了在 `/v1/messages` 上运行而设置 `COPILOT_PROVIDER_TYPE=anthropic`，或为了 `/v1/responses` 而设置 `COPILOT_PROVIDER_WIRE_API=responses`，`lite copilot` 就不会写任何文件，而是让 Copilot CLI 留在环境提供商上：它会导出 `COPILOT_PROVIDER_BASE_URL`、`COPILOT_PROVIDER_TYPE`，并把你的密钥同时作为 `COPILOT_PROVIDER_API_KEY` 和 `COPILOT_PROVIDER_BEARER_TOKEN` 导出，`/model` 选择器不会列出任何代理模型，`COPILOT_MODEL` 和 `--model` 则按原样使用代理的模型名。在 Windows 上、在低于 1.0.113 的 Copilot CLI 上、或在无法读取 `copilot --version` 时启动，同样会留在环境提供商上。你的环境中已有的 `COPILOT_PROVIDER_API_KEY_COMMAND` 或 `COPILOT_PROVIDERS_CONFIG` 会在本次启动时被丢弃，因为 Copilot CLI 会用其中任何一个取代代理。当模型列表无法拉取，或者使用 `--skip-verify` 时，请自行设置 `COPILOT_MODEL` 或传入 `--model`。
+
 `--skip-verify` 会跳过启动前的密钥校验，在离线或非标准认证场景下很有用。这个参数属于包装器本身，所以要放在智能体自己的参数之前：
 
 ```bash
 lite claude --skip-verify --resume
 ```
 
-要固定模型，可以传入智能体自己的模型参数（`lite claude --model my-proxy-model` 或 `lite codex -m my-proxy-model`），也可以导出智能体读取的环境变量（Claude Code 对应 `ANTHROPIC_MODEL` / `ANTHROPIC_SMALL_FAST_MODEL`）；你已经设置好的值，包装器不会改动。智能体请求的模型必须存在于代理上，因为请求会落到代理的 `/v1/messages`（Anthropic）或 `/v1/chat/completions` 与 `/v1/responses`（OpenAI）端点上。
+要固定模型，可以传入智能体自己的模型参数（`lite claude --model my-proxy-model`、`lite codex -m my-proxy-model` 或 `lite copilot --model my-proxy-model`），也可以导出智能体读取的环境变量（Claude Code 对应 `ANTHROPIC_MODEL` / `ANTHROPIC_SMALL_FAST_MODEL`，Copilot CLI 对应 `COPILOT_MODEL`）；你已经设置好的值，包装器不会改动。智能体请求的模型必须存在于代理上，因为请求会落到代理的 `/v1/messages`（Anthropic）或 `/v1/chat/completions` 与 `/v1/responses`（OpenAI）端点上。
+
+要在不依赖 Docker 或数据库的情况下对接一个零配置的本地代理，可以给 `lite claude`、`lite codex`、`lite opencode`、`lite copilot` 或 `lite up` 传入 `--local`（以及可选的 `--local-port <port>`）。`lite` 会连接到一个已在运行的 `litellm --local` 实例，或在已安装 `litellm[proxy]` 时自动拉起一个，并且在没有传入 `--model` 时打开交互式模型选择器。参见[本地快速上手](./local_quick_start.md)。
+
+### 连接 Claude 订阅
+
+<SinceVersion v="1.117.0" />
+
+代理管理员可以用一条命令把一个 Claude 订阅作为模型添加到代理上。Claude Code 必须安装在你运行该命令的计算机上。
+
+```bash
+lite claude connect
+```
+
+它会运行官方的 `claude setup-token`，通过浏览器为你完成登录，把令牌作为名为 `claude-subscription` 的 `claude_subscription` 凭据存储到代理上，并在其上添加三个模型：`claude-subscription-haiku`、`claude-subscription-sonnet` 和 `claude-subscription-opus`。当它无法读取令牌时，会请你手动粘贴。传入 `--paste` 可以跳过登录，直接粘贴在另一台计算机上用 `claude setup-token` 生成的令牌。
+
+`connect` 和 `reconnect` 需要 `https://` 的代理 URL，因为这份令牌等同于密码。纯 `http://` 只适用于运行在同一台计算机上的代理。
+
+```bash
+lite claude connect work --model claude-sonnet-5-6   # 自定义名称，并以它本身添加一个模型
+lite claude status                                   # 列出订阅、其模型和到期时间
+lite claude reconnect work                           # 更换令牌，保留模型
+lite claude disconnect work                          # 移除该凭据及其模型
+```
+
+`--model NAME` 会添加名为 NAME 的 Claude 模型，并以该名称替代那三个默认模型；`--model NAME=CLAUDE_MODEL` 则会在 NAME 下添加另一个 Claude 模型，例如 `--model fast=claude-haiku-5-5`。要添加多个模型，重复传入该参数即可。再用另一个名称连接第二个账号，即可让它们共享同一批模型名，路由器会像对待其他部署一样在它们之间做负载均衡。
+
+这份令牌有效期为一年，因此请在 `status` 显示的到期时间之前运行 `reconnect`。`disconnect` 不会在 Anthropic 侧吊销令牌，请到你的 Claude 账户中吊销它。
+
+把客户端指向其中一个模型即可，例如 `lite claude --model claude-subscription-sonnet`。要把这些子命令中的某个词作为提示词传给 Claude Code，先加一个 `--`，例如 `lite claude -- status`。想让 Claude Code 跑在你自己的订阅上而不在代理上存储令牌，参见[经网关使用 Claude 订阅](../tutorials/claude_code_gateway.md#claude-subscription)。
 
 ### `lite login` 的凭据
 
 `lite login` 签发的令牌是一种短期的会话级智能体凭据，不是受管的虚拟密钥（virtual key）。它的作用域限于你认证时所用的用户和团队，继承该用户与团队的模型和预算，并在代理上受到与同团队虚拟密钥完全相同的约束，包括防护栏（guardrails）、路由、日志与花费追踪。花费会记入共享的团队与用户预算，因此同时运行多个智能体（或多次登录）并不会让每个会话各自拥有独立预算；它们消耗的是同一份团队和用户额度，也没有单独的会话级上限。
 
-这种凭据按设计就是短期的（默认 24 小时，可通过 `LITELLM_CLI_JWT_EXPIRATION_HOURS` 配置）；重新运行 `lite login` 即可刷新，同时会重新读取你最新的团队和用户设置。它不会出现在密钥界面（Keys UI）中，也无法在会话中途轮换或吊销；`lite claude`、`lite codex` 和 `lite opencode` 在默认部署上都能使用它。如果你需要长期有效、可轮换、且能在密钥界面中看到的密钥，请在仪表板（dashboard）中创建专用虚拟密钥，然后通过 `--api-key` 或 `LITELLM_PROXY_API_KEY` 传入。
+这种凭据按设计就是短期的（默认 24 小时，可通过 `LITELLM_CLI_JWT_EXPIRATION_HOURS` 配置），需要重新运行 `lite login` 才能刷新。用户或团队设置的变更会反映到这份凭据上，无需重新登录 <SinceVersion v="1.103.0" />。它不会出现在密钥界面（Keys UI）中，也无法在会话中途轮换（管理员可以按照[以管理员身份结束用户会话](./cli_sso#end-a-users-session-as-an-admin)中的方式将其结束）。`lite claude`、`lite codex`、`lite opencode` 和 `lite copilot` 在默认部署上都能使用它。如果你确实需要长期有效、可轮换、且能在密钥界面中看到的密钥，请在仪表板（dashboard）中创建专用虚拟密钥，然后通过 `--api-key` 或 `LITELLM_PROXY_API_KEY` 传入。
 
 `lite login` 把凭据保存在操作系统钥匙串（macOS Keychain、Windows 凭据管理器或 Linux Secret Service）中，服务名为 `litellm-cli`，账户名为 `credential`。`~/.litellm/token.json` 里只存放非机密的那一半：网关 URL、你的用户 ID、邮箱和角色、认证头名称，以及登录时间戳。该文件以 `0600` 权限创建于 `0700` 权限的目录中。访问钥匙串需要 `keyring` 包，它随 `cli` extra 一起安装，所以想用钥匙串存储的话，请用 `pip install 'litellm[cli]'` 安装，而不是裸装 `pip install litellm` 或 `pip install 'litellm[proxy]'`。通过 `litellm.get_litellm_gateway_api_key()` 读回凭据的代码出于同样的原因也需要 `keyring`：没有它，即使 `lite login` 已经把凭据存入钥匙串，这个调用也看不到钥匙串条目，只会返回 `None`。
 

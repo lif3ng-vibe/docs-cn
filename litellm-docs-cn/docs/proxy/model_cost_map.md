@@ -19,7 +19,7 @@ LiteLLM 依据模型成本表（model cost map）为每个请求计价，成本�
 | `input_cost_per_query` | 每次搜索或工具查询的美元价格 | `0.005` 即每 1000 次查询 $5 |
 | `input_cost_per_character` | 每个输入字符的美元价格 | `1.5e-05` 即每 100 万字符 $15 |
 
-费率的变体沿用同一单位，只是追加后缀。`_batches`、`_priority` 和 `_flex` 是批处理与服务档位费率；`_above_200k_tokens` 和 `_above_272k_tokens` 是长上下文费率，提示词一旦超过对应规模即适用；`cache_creation_input_token_cost_above_1hr` 是 1 小时提示词缓存写入费率（Anthropic）；`cache_creation_input_token_cost_above_12hr` 是 12 小时提示词缓存写入费率（OpenAI GPT-5.6 及更新版本，位于 `/responses`）。
+费率的变体沿用同一单位，只是追加后缀。`_batches`、`_priority` 和 `_flex` 是批处理与服务档位费率；`_above_200k_tokens` 和 `_above_272k_tokens` 是长上下文费率，提示词一旦超过对应规模即适用；`cache_creation_input_token_cost_above_1hr` 是 1 小时提示词缓存写入费率（Anthropic），没有该费率的模型会按其输入费率的 2 倍与 `cache_creation_input_token_cost` 的 1.6 倍中较高者计费，当该写入费率为 0 时则按 0 计；`cache_creation_input_token_cost_above_12hr` 是 12 小时提示词缓存写入费率（OpenAI GPT-5.6 及更新版本，位于 `/responses`）。
 
 要把厂商“每 100 万 Token $X”的报价换算成成本表数值，除以 1,000,000 即可。例如每 100 万 Token $2.50 就是 `2.5e-06`。
 

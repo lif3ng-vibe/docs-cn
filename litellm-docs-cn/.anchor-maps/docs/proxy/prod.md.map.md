@@ -1,7 +1,7 @@
 Production Best Practices | 生产环境最佳实践 | 生产环境最佳实践
+Security | 安全 | 安全
 Configuration | 配置 | 配置
 Set a master key | 设置主密钥 | 设置主密钥
-Set trusted proxy ranges | 设置可信代理网段 | 设置可信代理网段
 Turn on alerting | 开启告警 | 开启告警
 Batch spend writes | 批量写入花费数据 | 批量写入花费数据
 Tune config reload across pods | 调优跨 Pod 的配置重载 | 调优跨-Pod-的配置重载
@@ -9,8 +9,6 @@ Bound database connections | 限制数据库连接数 | 限制数据库连接数
 Keep error logs out of the database | 不要把错误日志写进数据库 | 不要把错误日志写进数据库
 Set a request timeout | 设置请求超时 | 设置请求超时
 Production logging | 生产环境日志 | 生产环境日志
-Limit stored and exported content | 限制存储与导出的内容 | 限制存储与导出的内容
-Pin and verify releases | 固定并校验发布版本 | 固定并校验发布版本
 Disable load_dotenv | 禁用 load_dotenv | 禁用-load_dotenv
 Set the salt key | 设置 salt key | 设置-salt-key
 Sizing and workers | 容量规划与 worker | 容量规划与-worker

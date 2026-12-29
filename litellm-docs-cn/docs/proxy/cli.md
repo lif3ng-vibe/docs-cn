@@ -516,7 +516,7 @@ database:
 ### --local
    - **默认值**：`False`
    - **类型**：`bool`（开关）
-   - 仅为向后兼容保留的空操作（no-op）开关。
+   - 以零配置、无数据库的本地编码代理（coding-agent）模式在 `127.0.0.1` 上启动代理（默认端口 `4000`）。从环境变量和本地拉取的 Ollama 模型（`127.0.0.1:11434/api/tags`）发现提供商 API 密钥，生成一个引用 `os.environ/<KEY>` 的临时 `0600` 配置；除非传入 `--config`，否则忽略继承而来的数据库／配置环境变量；在未设置 `LITELLM_MASTER_KEY` 时拒绝非环回（loopback）的 `--host` 值。与 `lite <agent> --local` 和 `lite up --local` 搭配使用。参见[本地快速上手](./local_quick_start.md)。
    - **用法**：
      ```shell
      litellm --local
@@ -526,16 +526,26 @@ database:
 
 ### --test
    - **类型**：`bool`（开关）
-   - 向本地代理发送一次测试性的对话补全请求（使用 `--host` 和 `--port`，若设置了 `LITELLM_MASTER_KEY` 则使用它）。
+   - 向一个已在 `http://<--host>:<--port>` 上运行的代理发送测试请求（默认为 `http://0.0.0.0:4000`，或在环境变量中设置了 `HOST` 与 `PORT` 时使用它们），因此请传入与代理实际监听一致的 `--port`。
+   - 该行为自 <SinceVersion v="1.113.0" /> 起，首次出现在 `v1.113.0-dev.1` 预发布版中。从 v1.61.17 起直到该版本之前（包括 1.108 LTS 系列），`litellm --test` 会以 `ValueError: Invalid test value` 停止。
+   - 仅当 `--host` 是本地地址（即 `localhost`、`127.0.0.1` 这类环回地址，或 `0.0.0.0`）时才发送 `Authorization: Bearer $LITELLM_MASTER_KEY`。其他任何 host 都会使用占位密钥，因此设置了主密钥（master key）的代理会返回 401，与未设置 `LITELLM_MASTER_KEY` 时的表现一致。
+   - 未传 `--model` 时，它会调用 `GET /v1/models?return_wildcard_routes=true`，并按名称（在任何通配路由之前）选取代理列出的第一个模型，跳过以 chat 或 responses 之外模式列出的模型（例如 embedding），并优先选择在 LiteLLM 模型成本表中尚未超过弃用日期的模型。如果代理完全没有按名称列出 chat 模型（例如 `model_name: openai/*` 这类仅有通配路由的配置），它会直接退出并提示 `lists no chat model by name, pass one with --model`。传入 `--model <name>` 时则跳过该调用，直接使用你指定的模型。名称中包含 `ollama` 且未传 `--api_base` 时，还会先在后台启动 `ollama serve`。
+   - 随后它会向该模型发送一次对话补全（`POST /chat/completions`）、一次流式对话补全（同一路由加 `stream: true`）和一次文本补全（`POST /completions`），并打印每个响应。
    - **用法**：
      ```shell
-     litellm --test
+     export LITELLM_MASTER_KEY=sk-your-key
+     litellm --test --port 4000
+     ```
+   - **在仅有通配路由的代理上使用**：
+     ```shell
+     export LITELLM_MASTER_KEY=sk-your-key
+     litellm --test --port 4000 --model openai/{{openai_small}}
      ```
 
 ### --test_async
    - **默认值**：`False`
    - **类型**：`bool`（开关）
-   - 调用异步端点 `/queue/requests` 和 `/queue/response`。
+   - 仅为向后兼容保留的空操作（no-op）开关。CLI 会直接忽略它，因此 `litellm --test_async` 与单纯的 `litellm` 一样启动代理。
    - **用法**：
      ```shell
      litellm --test_async
@@ -544,7 +554,7 @@ database:
 ### --num_requests
    - **默认值**：`10`
    - **类型**：`int`
-   - 向异步端点发送的请求数量（配合 `--test_async` 使用）。
+   - 仅为向后兼容保留的空操作（no-op）选项。CLI 会直接忽略它。
    - **用法**：
      ```shell
      litellm --test_async --num_requests 100
@@ -552,10 +562,13 @@ database:
 
 ### --health
    - **类型**：`bool`（开关）
-   - 对 config.yaml 中的所有模型执行健康检查。
+   - 向一个已在 `http://<--host>:<--port>` 上运行的代理调用 `GET /health`，默认值与密钥规则与 `--test` 相同，并打印包含 `healthy_endpoints`、`unhealthy_endpoints`、`healthy_count` 和 `unhealthy_count` 的 JSON 响应。它报告的是运行中代理所服务的模型，完全不读取 config.yaml。[来自 API 的模型健康状态](./health.md#model-health-from-the-api)说明了该检查何时会对每个模型发起真实请求。
+   - 发送密钥自 <SinceVersion v="1.113.0" /> 起（首次出现在 `v1.113.0-dev.1` 预发布版中）。更早的版本（包括 1.108 LTS 系列）不发送密钥，因此设置了主密钥的代理会返回 401。
+   - 在 v1.113.0 及更高版本且 `openai` 包为 3.x 时（即全新 `pip install` 或 `uv tool install` 会装到的版本），`litellm --health` 在发送任何请求之前就会以 `TypeError: 'Timeout' object cannot be interpreted as an integer` 崩溃。Docker 镜像不受影响。解决办法是在同一环境中运行 `pip install 'openai<3'`；对于 `uv tool install`，则用 `uv tool install --force 'litellm[proxy]==X.Y.Z' --with 'openai<3'` 重新安装同一版本，其中 `X.Y.Z` 是 `litellm --version` 输出的版本号。
    - **用法**：
      ```shell
-     litellm --health
+     export LITELLM_MASTER_KEY=sk-your-key
+     litellm --health --port 4000
      ```
 
 ## 其他选项

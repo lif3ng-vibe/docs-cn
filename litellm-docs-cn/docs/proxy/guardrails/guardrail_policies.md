@@ -357,6 +357,8 @@ policy_attachments:
 
 携带 `strict-opt-in` 标签的请求只执行 `strict-guardrail`；不携带的请求只执行 `standard-guardrail`，且其在 `/policies/resolve` 和策略模拟器中的 `matched_via` 会带 `default:` 前缀（例如 `default:scope:*`）。默认挂载同样遵循 `teams`、`keys`、`models` 和 `tags`，因此 `teams: [finance], default: true` 只对没有命中其他任何挂载的 finance 请求生效。不带 `default` 的挂载行为与之前完全一致。
 
+默认挂载只会为运行在同一个钩子上的覆盖挂载让位。当两条策略都是[流水线策略](./policy_flow_builder)（其防护栏只在各自流水线的 `mode` 上运行）时，作用于 `pre_call` 的默认挂载在请求命中非默认的 `post_call` 流水线时仍然保持生效，因此团队自己加了输出检查之后，默认的输入检查依然保留。不带流水线的策略视为在所有钩子上运行，因此它会关闭其范围内的每一个默认挂载。如果想让覆盖挂载继续跳过所有默认挂载，请把一条不带流水线的策略也附加到该覆盖挂载的范围上。 <SinceVersion v="1.117.0" />
+
 `POST /policies/attachments` 接受同样的字段，`GET /policies/attachments/list` 会返回它；管理界面的新建挂载表单里是一个 Default 开关，Attachments 标签页里则多出一列 Default。
 
 ## 策略流编排器（Policy Flow Builder）

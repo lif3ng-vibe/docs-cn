@@ -34,11 +34,14 @@ general_settings:
   maximum_spend_logs_cleanup_run_budget: "5m"   # Wall clock for the whole run
   maximum_spend_logs_cleanup_batch_timeout: "30s" # statement_timeout and lock_timeout per batch
 
-litellm_settings:
-  cache: true
-  cache_params:
-    type: redis
+  # Optional: Redis for distributed locking across multiple proxy instances
+  coordination_redis:
+    host: os.environ/REDIS_HOST
+    port: os.environ/REDIS_PORT
+    password: os.environ/REDIS_PASSWORD
 ```
+
+集群、Sentinel 与环境变量等选项参见[协调 Redis](./coordination_redis.md)。
 
 ### 清理任务的运行时机
 

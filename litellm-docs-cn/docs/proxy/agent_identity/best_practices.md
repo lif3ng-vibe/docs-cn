@@ -6,7 +6,7 @@ description: 生产环境安全实践、阻止受管智能体发起新调用、�
 
 # 最佳实践与故障排查
 
-<SinceVersion v="1.114.0" />
+Microsoft Entra <SinceVersion v="1.105.0" /> · Okta <SinceVersion v="1.114.0" />
 
 本指南涵盖生产环境安全设置、如何阻止来自受管智能体的调用、常见配置陷阱，以及 Okta 与 Microsoft Entra Agent Identity 相关错误的确切修复方法。
 

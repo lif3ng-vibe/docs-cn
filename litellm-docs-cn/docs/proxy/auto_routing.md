@@ -253,6 +253,8 @@ JEV 与 LLM 分类器共用同一套分类上下文构建逻辑。`classifier_co
 
 内置 JEV 分类无需企业版许可即可使用，政策与内置 LLM 分类器一致。替换 `instructions` 或定义 `tier_definitions` 则使用既有的企业版自定义分类器能力。设置 `tier_definitions` 时，每条描述都会成为对应的 Choice criterion。JEV 同样支持常规的 `enable_non_reasoning_tier` 配置。
 
+<SinceVersion v="1.115.0" /> 复杂度路由器的 `tier_definitions` 支持最多 32 个自定义条目。
+
 依赖授权把 JEV 识别为角色为 `evaluation` 的 `typesafe/<configured model>`，与路由器的层级、默认及嵌入依赖并列。受限密钥与团队成员需要对其可调用的依赖有访问权限。团队成员管理类写入不能提供 `api_key` 或 `api_base`，即使用户有权编辑路由器。选择 JEV 不会带来额外的模型或管理权限。
 
 #### Test Routing 与计费核算

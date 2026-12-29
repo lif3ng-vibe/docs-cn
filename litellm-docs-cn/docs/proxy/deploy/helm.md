@@ -178,7 +178,7 @@ helm upgrade --install litellm oci://ghcr.io/berriai/litellm/chart/litellm \
 | --- | --- | --- |
 | `ingress.enabled` | `false` | 创建 Ingress 资源。控制器需另行安装。 |
 | `ingress.className` | `""` | Kubernetes ingress class。请按已安装的控制器设置。 |
-| `ingress.controller` | `alb` | 选择 `alb` 或 `nginx` 的路径语法。 |
+| `ingress.controller` | `alb` | 选择 `alb`、`appgw` 或 `nginx` 的路径语法。<SinceVersion v="1.117.0" /> Azure Application Gateway Ingress Controller 请设为 `appgw`。 |
 | `ingress.host` | `""` | 路径路由共用的主机名。为空时创建不带 host 的规则。 |
 | `ingress.annotations` | `{}` | 控制器相关设置，例如内网 frontend、证书和监听端口。 |
 | `ingress.tls` | `[]` | 供支持的控制器使用的 Kubernetes ingress TLS 条目。 |
@@ -229,6 +229,7 @@ gateway 自动扩缩容可在 CPU 和内存之外增加 [RPS 与 TPS 目标](./a
 | `gateway.config.proxy_config` | `{}` | 由 gateway 和 backend 加载的 LiteLLM YAML 配置。参见[配置](../configuration/overview.md)。 |
 | `<component>.logLevel` | `INFO` | 组件日志级别。 |
 | `<component>.extraEnv`、`envSecrets`、`envConfigMaps` | 全为 `[]` | 环境变量，以及已有 Secret 或 ConfigMap 的名称。 |
+| `<component>.extraEnvMap` | `{}` | <SinceVersion v="1.115.0" /> 以名称为键的字面环境变量，适用于 `gateway`、`backend`、`ui` 和 `migrationJob`。分层 values 文件会合并这些键。map 条目会覆盖 `extraEnv` 中的同名变量；值为 `null` 的条目则省略该变量。`valueFrom` 条目请继续放在 `extraEnv` 中。 |
 | `<component>.volumes`、`volumeMounts` | 均为 `[]` | 额外的 Kubernetes 卷与容器挂载。 |
 | `<component>.service.type` | `ClusterIP` | Kubernetes Service 类型。 |
 | `gateway.service.port`、`backend.service.port`、`ui.service.port` | `4000`、`4001`、`3000` | Service 端口。monolith 使用 `gateway.service.port`。 |

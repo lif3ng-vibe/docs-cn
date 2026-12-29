@@ -9,9 +9,9 @@ description: 按计划把 LDAP 组同步到 LiteLLM 团队，匹配已有用户�
 
 <EnterpriseFeature free />
 
-让 LiteLLM 团队成员资格与选定的 LDAP 组保持一致。代理按计划读取目录，创建缺失的团队，并向这些团队添加或移除**已有 LiteLLM 用户**。它从不删除团队或用户，也不创建用户、修改用户档案或全局角色，也不处理登录。
+让 LiteLLM 团队成员资格与选定的 LDAP 组保持一致。代理按计划读取目录，创建缺失的团队，并向这些团队添加或移除**已有 LiteLLM 用户**。它从不删除团队或用户，也不创建用户、修改用户档案或全局角色，也不处理登录。它还可以选择[停用目录账号已禁用的用户](#deactivate-users-whose-directory-account-is-disabled)。
 
-如果身份提供商（identity provider）需要同时管理用户的开通与注销以及团队，请使用 [SCIM](../tutorials/scim_litellm.md)。LDAP 同步从你的目录拉取组成员关系；SCIM 则接收来自身份提供商的更新。不要让两者管理同一个团队名册。
+如果身份提供商（identity provider）需要开通用户与团队，请使用 [SCIM](../tutorials/scim_litellm.md)。LDAP 同步从你的目录拉取组成员关系；SCIM 则接收来自身份提供商的更新。不要让两者管理同一个团队名册。
 
 ## 开始之前
 
@@ -113,13 +113,41 @@ curl "$LITELLM_PROXY_URL/team/info?team_id=project-alpha" \
 
 修改 LDAP 身份而不更新匹配的 LiteLLM 字段，会让该用户变为未匹配。下一次同步可能移除该用户及其团队密钥。默认情况下，如果没有用户匹配，LiteLLM 会跳过已有成员的团队。在下一次运行前协调好身份变更。
 
+## 停用目录账号已禁用的用户
+
+在目录中禁用一个账号会阻止其登录，但对应的 LiteLLM 用户及其密钥仍然可用。把 `disabled_user_filter` 设为一个能选出已禁用账号的 LDAP 过滤器，每次运行还会额外停用这些账号匹配到的 LiteLLM 用户。该设置默认关闭，过滤器取决于你的目录。Active Directory 用 `userAccountControl` 的第 2 位标记已禁用账号：
+
+```yaml
+general_settings:
+  ldap_sync:
+    disabled_user_filter: "(userAccountControl:1.2.840.113556.1.4.803:=2)"
+```
+
+OpenLDAP 没有标准等价物，请使用你的目录所设置的属性，例如 `(pwdAccountLockedTime=000001010000Z)` 或 `(employeeType=disabled)`。
+
+任务会用该过滤器在 `user_search_base` 中搜索，从返回的每个用户条目读取 `user_match_attribute`，并按与组成员相同的匹配方式将其对应到 `litellm_match_field`。每个匹配到的用户都按 SCIM `active: false` 更新停用用户的方式停用：用户被标记为 inactive，其名下的每个密钥（个人的或团队的）都被封锁并停止鉴权。用户记录、其密钥、花费和团队成员关系都会保留。启用审计日志（`litellm_settings.store_audit_logs: true`，需企业版权限）时，每次停用都会为该用户写入一条审计日志，变更者为 `ldap_sync`。未启用时用户仍会停用，只是没有审计条目，代理会在启动时记录一条警告。
+
+只有匹配到已禁用目录条目的 LiteLLM 用户会被处理。本地管理员、服务账号以及其他没有目录匹配的用户不受影响；没有对应 LiteLLM 用户的已禁用账号也绝不会创建用户。如果已禁用账号搜索失败或返回部分结果，该次运行不会停用任何人。如果两个 LiteLLM 用户匹配到同一个已禁用身份，两者都保持活跃，并记录一条警告。如果过滤器未选中的账号与某个已禁用账号具有相同的 `user_match_attribute` 值——例如返聘人员保留了旧账号的邮箱——对应的 LiteLLM 用户保持活跃，并记录一条警告。过滤器和这项检查都只看到 `user_search_base` 之下的账号，因此请把它指向包含全部用户账号的子树。在 Active Directory 上请使用 `OU=People,DC=corp,DC=example,DC=org` 这类组织单元，而不是域根：从域根发起的搜索会返回 referral，任务会将其视为一次不完整的读取，于是本次运行中止，无人被停用。单次运行最多停用 200 个用户，其余由后续运行继续处理。新过滤器先用 `dry_run: true` 测试，因为过宽的过滤器会在一次运行中停用它匹配到的所有用户。`dry_run: true` 时，任务会为每个将被停用的用户记录 `LDAP sync dry_run deactivate user_id=...`，并且不写入任何内容。
+
+同步只会停用。在目录中重新启用账号并不会重新激活对应的 LiteLLM 用户。要重新激活，需发送一条把 `active` 设为 `true` 的 SCIM 更新，这同时会解封因停用而被封锁的密钥。SCIM 端点需要企业版权限：
+
+```bash
+curl -X PATCH "$LITELLM_PROXY_URL/scim/v2/Users/<user_id>" \
+  -H "Authorization: Bearer $LITELLM_MASTER_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"schemas": ["urn:ietf:params:scim:api:messages:2.0:PatchOp"], "Operations": [{"op": "replace", "path": "active", "value": true}]}'
+```
+
+从目录中删除的账号不会被停用，因为已删除的条目不再匹配任何过滤器。
+
 ## 每次运行做什么
 
 1. 某个 worker 获取共享 Redis 任务锁。其他 worker 跳过该次尝试。
 2. 在修改成员关系之前，先把选定的组和用户身份读取为目录快照。
-3. 对每个有效组，先找到已有的 LiteLLM 用户，再查找精确的团队 ID。
-4. 试运行时记录拟议变更。否则创建缺失的团队并对齐成员关系，保留原有角色并撤销被移除成员的团队密钥。
-5. 记录结果，并保持锁直到下一次计划 cron 触发前一秒，因此同一时刻稍晚触发计划的副本会跳过。名册未变化时不会重写。
+3. 设置了 `disabled_user_filter` 时，读取已禁用账号并停用其匹配的 LiteLLM 用户。
+4. 对每个有效组，先找到已有的 LiteLLM 用户，再查找精确的团队 ID。
+5. 试运行时记录拟议变更。否则创建缺失的团队并对齐成员关系，保留原有角色并撤销被移除成员的团队密钥。
+6. 记录结果，并保持锁直到下一次计划 cron 触发前一秒，因此同一时刻稍晚触发计划的副本会跳过。名册未变化时不会重写。
 
 成员关系变更按团队事务化，而不是覆盖整个运行。后续失败不会撤销已提交的组。每次运行的时间预算为 `max_run_seconds`（上限为 Redis 租约的一半，确保锁总是比运行更久）。超出预算的目录读取不做任何变更。写入开始后，预算在团队之间检查，因此已开始更新的团队总会完成。剩余团队在下一次计划运行时基于当前目录状态重试。如果代理在某个团队更新期间关闭，被移除成员的密钥在 `user_api_key_cache_ttl` 过期前仍可从鉴权缓存中使用，与其他密钥删除一样。
 
@@ -168,6 +196,7 @@ LDAP 访问控制可以像省略空属性那样隐藏一个属性。任务并不
 | `timeout_seconds` | `30` | LDAP 套接字/搜索超时上限，取值 1 到 120 秒。较短的 cron 间隔可能降低实际超时。 |
 | `dry_run` | `false` | 只记录计划变更，不写入用户、团队、成员关系或密钥。首次运行应显式设为 true。 |
 | `allow_empty_groups` | `false` | 允许解析不到任何 LiteLLM 用户的组移除已有成员团队的全部成员。默认跳过这类团队。 |
+| `disabled_user_filter` | `null` | 在 `user_search_base` 下选出已禁用账号的 LDAP 过滤器，例如 Active Directory 的 `(userAccountControl:1.2.840.113556.1.4.803:=2)`。设置后，匹配到的 LiteLLM 用户会被停用，其密钥会被封锁。 |
 
 ## 管理或停止任务
 

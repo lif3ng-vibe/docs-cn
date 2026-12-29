@@ -168,6 +168,10 @@ litellm_settings:
   redact_user_api_key_info: true
 ```
 
+### MCP 工具调用
+
+<SinceVersion v="1.117.0" /> 消息脱敏同样覆盖 [MCP 工具调用](../mcp)。LiteLLM 不会把工具的参数与结果写入日志中的工具调用记录，并在工具失败时以 `The MCP tool returned an error` 代替其返回的文本。工具名称、服务器、状态、耗时与成本仍会记录，MCP 服务器与客户端拿到的数据也与之前相同。从 `mcp_tool_call_metadata` 中读取 `arguments` 的自定义回调必须处理好该键缺失的情况。
+
 ### 关闭消息脱敏
 
 如果你已开启 `litellm.turn_off_message_logging`，可以为特定请求覆盖这一行为：设置请求头 `LiteLLM-Disable-Message-Redaction: true`。
@@ -339,6 +343,21 @@ print(response)
 ```
 LiteLLM.Info: "no-log request, skipping logging"
 ```
+
+#### 为 `no-log` 请求保留指标与花费
+
+默认情况下，带 `"no-log": true` 发送的请求会跳过每一个日志回调，因此它不会出现在指标、追踪记录和你其他日志工具中。设置 `no_log_mode: redact` 可以继续上报这些请求，同时隐藏提示词与响应。
+
+```yaml
+litellm_settings:
+  no_log_mode: redact  # default is "skip"
+```
+
+在 `redact` 模式下，`no-log` 请求会像开启了[消息脱敏](#脱敏消息与响应内容)的请求一样被记录。Token 数、成本、延迟、模型、密钥和团队仍会上报，请求照常计入预算与速率限制，其花费日志行不保存任何请求或响应内容。客户端无法关闭这层脱敏。
+
+脱敏并不能覆盖所有内容。工具定义、`/v1/messages` 请求的 `system` 提示词、MCP 工具调用的参数与结果、调用方传入的元数据和标签、提供商错误文本、自定义回调收到的原始响应或异常，以及 LiteLLM 自己发起的模型调用（例如 LLM-as-a-judge 防护栏），仍可能把提示词内容带进你的日志器。防护栏仍然能看到提示词。
+
+`s3_v2` 日志器和透传路由（例如 `/bedrock` 与 `/vertex_ai`）在两种模式下都会继续跳过 `no-log` 请求。`global_disable_no_log_param: true` 优先于 `no_log_mode`，会让代理忽略 `no-log`。
 
 ### ✨ 动态禁用指定回调
 

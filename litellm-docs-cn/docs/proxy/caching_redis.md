@@ -401,27 +401,25 @@ router_settings:
 
 代理校验**虚拟密钥**（virtual key，即客户的 API 密钥）时会把结果缓存起来，避免每个请求都查询数据库。默认情况下，这份缓存**只存在于各个 worker 进程内**，因此每次部署后，新 pod 或新增的 Uvicorn worker 都要各自预热缓存，预热完成前可能触发更多数据库读取。
 
-设置 `litellm_settings.enable_redis_auth_cache: true`，即可把虚拟密钥的认证数据镜像到 `litellm_settings.cache` / `cache_params` 所配置的**同一个 Redis 实例**中。此后 worker 和副本就能在整个集群范围内共享缓存的认证条目。
+设置 `litellm_settings.enable_redis_auth_cache: true`，即可把虚拟密钥的认证数据镜像到代理的 Redis 中。此后 worker 和副本就能在整个集群范围内共享缓存的认证条目。
 
 **前提条件**
 
-- `litellm_settings.cache` 必须为 **`true`**（代理的 Redis 会在缓存初始化阶段一并初始化）。参见[全部配置项](./config_settings)。
-- `cache_params.type` 必须为 **`redis`**（或按你的缓存配置使用 Redis Cluster）；认证缓存会挂载到该 Redis 客户端上。参见[受支持的 `cache_params`](./caching_settings.md#proxy-configyaml-中支持的-cache_params)。
+- 代理必须有一个 Redis 客户端。可以用 [`general_settings.coordination_redis`](./coordination_redis.md) 配置一个，或让认证缓存挂载到普通 Redis 响应缓存上（`litellm_settings.cache: true` 且 `cache_params.type: redis`，或 Redis Cluster；参见[受支持的 `cache_params`](./caching_settings.md#proxy-configyaml-中支持的-cache_params)）。语义缓存不提供 Redis 客户端；参见[协调 Redis 的解析方式](./coordination_redis.md#how-the-coordination-redis-is-resolved)。
 - 可选：设置 **`general_settings.user_api_key_cache_ttl`**（单位为秒）。启用 Redis 认证缓存后，TTL 会同时作用于内存层和 Redis 层，过期键的失效时机保持一致。
 
 示例：
 
 ```yaml
-litellm_settings:
-  cache: true
-  enable_redis_auth_cache: true
-  cache_params:
-    type: redis
+general_settings:
+  coordination_redis:
     host: os.environ/REDIS_HOST
     port: 6379
-
-general_settings:
+    password: os.environ/REDIS_PASSWORD
   user_api_key_cache_ttl: 300 # optional; seconds
+
+litellm_settings:
+  enable_redis_auth_cache: true
 ```
 
 :::tip

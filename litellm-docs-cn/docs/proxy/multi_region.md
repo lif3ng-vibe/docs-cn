@@ -71,7 +71,7 @@ PostgreSQL 保存共享的密钥、团队、用户、配置与花费记录。请
 
 各区域使用相同的发布版本与配置来源。为每个区域分别设置网络端点与提供商访问。共享的机密存入你的密钥管理器，并注入每个区域部署。
 
-为每个区域的 Redis 配置其本地副本，包括 `router_settings` 与其他基于 Redis 的缓存设置。见[生产环境 Redis 配置](./prod.md#redis)。
+通过 [`general_settings.coordination_redis`](./coordination_redis.md) 为每个区域的 Redis 配置其本地副本，或者按区域设置 `REDIS_HOST`、`REDIS_PORT` 和 `REDIS_PASSWORD`；没有显式配置块时，代理会用这些变量构建协调 Redis 客户端。`router_settings` 与其他基于 Redis 的缓存设置也要指向区域 Redis。见[生产环境 Redis 配置](./prod.md#redis)。
 
 :::important 区域级限制
 

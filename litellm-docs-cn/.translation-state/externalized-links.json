@@ -1900,5 +1900,134 @@
   "file": "docs/proxy/access_management/agents.md",
   "original": "/blog/ai-gateway-identity-and-finops",
   "external": "https://docs.litellm.ai/blog/ai_gateway_identity_and_finops"
+ },
+ {
+  "file": "docs/proxy/client_setup/codex_cli.md",
+  "original": "../local_quick_start.md",
+  "external": "https://docs.litellm.ai/docs/proxy/local_quick_start"
+ },
+ {
+  "file": "docs/proxy/security/supply_chain.md",
+  "original": "/blog/security-incident-oct-21-2026-attack-chain",
+  "external": "https://docs.litellm.ai/blog/security-incident-oct-21-2026-attack-chain"
+ },
+ {
+  "file": "docs/proxy/security/supply_chain.md",
+  "original": "/blog/security-update-march-2026",
+  "external": "https://docs.litellm.ai/blog/security-update-march-2026"
+ },
+ {
+  "file": "docs/proxy/security/supply_chain.md",
+  "original": "/blog/security-changes-after-oct-21-2026#commitments-and-dates",
+  "external": "https://docs.litellm.ai/blog/security-changes-after-oct-21-2026#commitments-and-dates"
+ },
+ {
+  "file": "docs/proxy/security/supply_chain.md",
+  "original": "/blog/security-changes-after-oct-21-2026",
+  "external": "https://docs.litellm.ai/blog/security-changes-after-oct-21-2026"
+ },
+ {
+  "file": "docs/proxy/security/supply_chain.md",
+  "original": "/blog/ci-cd-v2-improvements",
+  "external": "https://docs.litellm.ai/blog/ci-cd-v2-improvements"
+ },
+ {
+  "file": "docs/proxy/config_settings.md",
+  "original": "./coordination_redis",
+  "external": "https://docs.litellm.ai/docs/proxy/coordination_redis"
+ },
+ {
+  "file": "docs/proxy/config_settings.md",
+  "original": "../observability/clickhouse",
+  "external": "https://docs.litellm.ai/docs/observability/clickhouse"
+ },
+ {
+  "file": "docs/proxy/config_settings.md",
+  "original": "./keep_prices_up_to_date#reading-the-map-from-a-local-file",
+  "external": "https://docs.litellm.ai/docs/proxy/keep_prices_up_to_date"
+ },
+ {
+  "file": "docs/proxy/cli.md",
+  "original": "./local_quick_start.md",
+  "external": "https://docs.litellm.ai/docs/proxy/local_quick_start"
+ },
+ {
+  "file": "docs/proxy/quick_start.md",
+  "original": "./local_quick_start",
+  "external": "https://docs.litellm.ai/docs/proxy/local_quick_start"
+ },
+ {
+  "file": "docs/proxy/io_token_rate_limits.md",
+  "original": "./coordination_redis",
+  "external": "https://docs.litellm.ai/docs/proxy/coordination_redis"
+ },
+ {
+  "file": "docs/providers/bedrock.md",
+  "original": "/docs/errors/bedrock/throttling-exception",
+  "external": "https://docs.litellm.ai/docs/errors/bedrock/throttling-exception"
+ },
+ {
+  "file": "docs/providers/bedrock.md",
+  "original": "/docs/errors/bedrock/access-denied-exception",
+  "external": "https://docs.litellm.ai/docs/errors/bedrock/access-denied-exception"
+ },
+ {
+  "file": "docs/providers/bedrock.md",
+  "original": "/docs/errors/bedrock/validation-exception",
+  "external": "https://docs.litellm.ai/docs/errors/bedrock/validation-exception"
+ },
+ {
+  "file": "docs/providers/bedrock.md",
+  "original": "/docs/errors/bedrock/service-unavailable-timeout",
+  "external": "https://docs.litellm.ai/docs/errors/bedrock/service-unavailable-timeout"
+ },
+ {
+  "file": "docs/providers/bedrock.md",
+  "original": "../model_latest_aliases.md",
+  "external": "https://docs.litellm.ai/docs/model_latest_aliases"
+ },
+ {
+  "file": "docs/providers/lyceum.md",
+  "original": "/docs/anthropic_unified",
+  "external": "https://docs.litellm.ai/docs/anthropic_unified"
+ },
+ {
+  "file": "docs/providers/opencode_console.md",
+  "original": "./opencode_go.md",
+  "external": "https://docs.litellm.ai/docs/providers/opencode_go"
+ },
+ {
+  "file": "docs/proxy/local_quick_start.md",
+  "original": "../tutorials/vercel_ai_sdk",
+  "external": "https://docs.litellm.ai/docs/tutorials/vercel_ai_sdk"
+ },
+ {
+  "file": "docs/proxy/keep_prices_up_to_date.md",
+  "original": "#reading-the-map-from-a-local-file",
+  "external": "https://docs.litellm.ai/docs/proxy/keep_prices_up_to_date#reading-the-map-from-a-local-file",
+  "reason": "anchor"
+ },
+ {
+  "file": "docs/proxy/keep_prices_up_to_date.md",
+  "original": "#start-from-the-full-upstream-file",
+  "external": "https://docs.litellm.ai/docs/proxy/keep_prices_up_to_date#start-from-the-full-upstream-file",
+  "reason": "anchor"
+ },
+ {
+  "file": "docs/providers/gemini.md",
+  "original": "/blog/gemini-4-argon#long-outputs",
+  "external": "https://docs.litellm.ai/blog/gemini-4-argon#long-outputs"
+ },
+ {
+  "file": "docs/providers/nace.md",
+  "original": "../auto_router/decision_classifiers.md#use-a-deployed-decision-model",
+  "external": "https://docs.litellm.ai/docs/auto_router/decision_classifiers#use-a-deployed-decision-model",
+  "reason": "anchor"
+ },
+ {
+  "file": "docs/providers/nace.md",
+  "original": "../proxy/keep_prices_up_to_date.md#air-gapped-and-egress-restricted-deployments",
+  "external": "https://docs.litellm.ai/docs/proxy/keep_prices_up_to_date#air-gapped-and-egress-restricted-deployments",
+  "reason": "anchor"
  }
 ]

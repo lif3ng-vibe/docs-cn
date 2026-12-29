@@ -168,6 +168,8 @@ curl --fail-with-body -sS -X POST "$LITELLM_API_BASE/key/delete" \
   --data-binary @-
 ```
 
+响应中的 `deleted_keys` 只会包含确实找到并删除的密钥 <SinceVersion v="1.117.0" />。如果你同时发送多个密钥而其中某个不存在，调用仍会返回 HTTP 200，并且该密钥不会出现在 `deleted_keys` 里（所以你确实需要把发送的列表与返回结果比对一遍）。如果一个密钥都不存在，调用会返回 HTTP 404。按 `key_aliases` 删除时行为相同。
+
 重复第 4 步的补全请求，此时应认证失败。如果你运行多个副本，请逐一测试每个副本都会拒绝该密钥。团队和模型仍对其他应用可用。
 
 ## YAML 与 API 变更相遇时

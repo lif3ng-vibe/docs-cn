@@ -5,8 +5,8 @@ description: 将 LiteLLM 追踪到的 OpenAI、Anthropic、Amazon Bedrock、Azur
 
 # 提供商成本对账
 
-:::info[Beta]
-提供商成本对账目前处于 beta 阶段，在正式发布前，其设置、端点和仪表板标签页都可能变化。它将在即将发布的版本中提供，尚未进入当前稳定版本。
+:::info[Experimental]
+<SinceVersion v="1.114.2" /> 提供商成本对账目前是实验性功能，默认关闭。在代理上设置 `LITELLM_ENABLE_EXPERIMENTAL_SPEND_RECONCILIATION=true` 即可开启。没有这个标志时，`GET /spend/capture_rate` 会返回 `404`，定时的 `spend_capture_rate_check` 任务会跳过运行并把 `litellm_spend_capture_rate` 清为 `NaN`，管理界面也会隐藏 Provider Cost Reconciliation 标签页。标志关闭时，已保存的配置和已存储的账单都会保留。
 :::
 
 提供商成本对账把 LiteLLM 为某个提供商追踪到的花费，与该提供商在相同 UTC 日期开出的账单进行比对。它报告的数值是捕获率（capture rate），即账单中经过 LiteLLM 的部分所占比例：
@@ -22,6 +22,14 @@ capture_rate = captured_spend / provider_spend
 管理界面中没有账单数据源的配置表单。你要在代理配置中启用某个提供商，并按下面各节的说明，通过环境变量或云身份让代理获得该提供商账单的只读访问权限。LiteLLM 永远不会把账单凭证写入自己的数据库。
 
 ## 设置
+
+<SinceVersion v="1.114.2" /> 在代理上开启这个实验性功能标志：
+
+```bash
+export LITELLM_ENABLE_EXPERIMENTAL_SPEND_RECONCILIATION=true
+```
+
+该标志从进程环境或已配置的托管密钥管理器（最多每分钟轮询一次）读取，无法从管理界面切换，因此大多数部署在修改它之后都需要重启代理。
 
 在 [platform.openai.com/settings/organization/admin-keys](https://platform.openai.com/settings/organization/admin-keys) 创建一个 Admin API 密钥。只读的管理密钥就足够了。在代理上将其设置为 `OPENAI_ADMIN_KEY`：
 
@@ -182,7 +190,7 @@ general_settings:
 
 只有定时检查会设置该 gauge，下文的按需端点从不触碰它。没有产出捕获率的检查（提供商没有开单、账单凭证未设置，或账单无法读取）会把它设为 `NaN`，而不是保留上一个有效值，因此过期的捕获率不会被误读为当前值。`NaN` 在 PromQL 中比较结果为 false，所以下面的规则对它保持沉默；密钥缺失与账单不可读的情况则通过代理自身的告警通知你。
 
-凡是有数据库和 Prometheus 回调的代理都存在该 gauge，即使没有配置 `spend_capture_rate_check`：此时任务会把每个受支持提供商的 gauge 都设为 `NaN`，这样按指标名建立的仪表板或规则在检查开启之前就能找到该序列。设置了 `prometheus_metrics_config` 时，要把 `litellm_spend_capture_rate` 列入某个分组，否则它不会被输出。通过 `prometheus_exclude_labels` 排除 `api_provider` 会让 gauge 失去所有标签。
+凡是有数据库和 Prometheus 回调的代理都存在该 gauge，即使没有配置 `spend_capture_rate_check`，或未把 `LITELLM_ENABLE_EXPERIMENTAL_SPEND_RECONCILIATION` 设为 `true`：此时任务会把每个受支持提供商的 gauge 都设为 `NaN`，这样按指标名建立的仪表板或规则在检查开启之前就能找到该序列。设置了 `prometheus_metrics_config` 时，要把 `litellm_spend_capture_rate` 列入某个分组，否则它不会被输出。通过 `prometheus_exclude_labels` 排除 `api_provider` 会让 gauge 失去所有标签。
 
 一条在捕获率持续低于 0.9 一小时时触发的 Prometheus 告警规则：
 
@@ -245,6 +253,7 @@ curl "http://localhost:4000/spend/capture_rate?provider=openai&start_date=2026-0
 | --- | --- |
 | `400` | `end_date` 早于 `start_date`，或区间超过 180 天 |
 | `401` | 密钥不是代理管理员 |
+| `404` | 未把 `LITELLM_ENABLE_EXPERIMENTAL_SPEND_RECONCILIATION` 设为 `true` <SinceVersion v="1.114.2" /> |
 | `422` | 某个查询参数未通过校验，例如日期格式错误或 `threshold` 超出 (0, 1] |
 | `500` | 代理没有数据库 |
 | `502` | 无法读取提供商的账单。错误详情带有提供商返回的状态码与消息 |
@@ -252,7 +261,7 @@ curl "http://localhost:4000/spend/capture_rate?provider=openai&start_date=2026-0
 
 ## 管理界面
 
-代理管理员可以在仪表板的 Usage 下看到同样的比对，即 Errors 旁边的 Provider Cost Reconciliation 标签页，上面带有一个 Beta 徽章。它一次性读取所有提供商，默认显示截至今天的 30 个 UTC 日。比 settle days 字段（默认 3）更新的日期会以淡色显示且不计入合计，因为它们的账单尚未最终确定。三张卡片分别给出开单金额、LiteLLM 追踪到的金额和两者的差额，各自按提供商拆分；无法读取账单的提供商会标记为未连接，其在表格中的行会显示代理的错误。一张图表按天绘制追踪花费与账单的对比，下方是每日差额；每个提供商行可以展开为按天的行，并标出低于或超出界限。下界与上界默认为 0.9 与 1.1。该视图对每个提供商各调用一次 `GET /spend/capture_rate`，因此它会复用[已存储的账单](https://docs.litellm.ai/docs/proxy/spend_capture_rate#stored-bills)，而对未存储的日期，每个提供商都需要在代理上设置账单凭证。没有凭证或必需设置的提供商会列为未连接，并注明缺失的内容。
+当代理上设置了 `LITELLM_ENABLE_EXPERIMENTAL_SPEND_RECONCILIATION=true` 时（<SinceVersion v="1.114.2" />；该状态会通过 `GET /get/ui_settings` 以 `enable_spend_reconciliation` 只读暴露），代理管理员可以在仪表板的 Usage 下看到同样的比对，即 Errors 旁边的 Provider Cost Reconciliation 标签页，上面带有一个 Beta 徽章。标志关闭时，该标签页会被隐藏，`?tab=reconciliation` 会回退到默认标签页。它一次性读取所有提供商，默认显示截至今天的 30 个 UTC 日。比 settle days 字段（默认 3）更新的日期会以淡色显示且不计入合计，因为它们的账单尚未最终确定。三张卡片分别给出开单金额、LiteLLM 追踪到的金额和两者的差额，各自按提供商拆分；无法读取账单的提供商会标记为未连接，其在表格中的行会显示代理的错误。一张图表按天绘制追踪花费与账单的对比，下方是每日差额；每个提供商行可以展开为按天的行，并标出低于或超出界限。下界与上界默认为 0.9 与 1.1。该视图对每个提供商各调用一次 `GET /spend/capture_rate`，因此它会复用[已存储的账单](https://docs.litellm.ai/docs/proxy/spend_capture_rate#stored-bills)，而对未存储的日期，每个提供商都需要在代理上设置账单凭证。没有凭证或必需设置的提供商会列为未连接，并注明缺失的内容。
 
 ## 如何解读这个数值
 

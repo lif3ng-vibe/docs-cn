@@ -130,9 +130,10 @@ litellm_settings:
     ttl: 600 # ttl for caching
     disable_copilot_system_to_assistant: False # DEPRECATED - GitHub Copilot API supports system prompts.
 
-  # Virtual key auth cache — shares API key / virtual-key auth across workers via Redis.
+  # Virtual key auth cache - shares API key / virtual-key auth across workers via Redis.
   # Reduces DB round trips when caches are cold on new workers or pods.
-  # Requires litellm_settings.cache: true AND cache_params.type: redis above.
+  # Requires a Redis client on the proxy: general_settings.coordination_redis,
+  # or a plain-redis response cache (cache: true AND cache_params.type: redis above).
   enable_redis_auth_cache: false
 
 callback_settings:
@@ -147,6 +148,8 @@ general_settings:
   forward_client_headers_to_llm_api: boolean
   disable_spend_logs: boolean  # turn off writing each transaction to the db
   use_spend_logs_ledger: boolean  # if true, every request is accounted through the SpendLogs ledger. Unset or false, only customer usage requests are
+  return_raw_model_name: boolean  # if true, return the upstream model name instead of the requested alias in responses
+  agentcore_caller_token_runtime_arns: list  # YAML-only allowlist of Bedrock AgentCore runtime ARNs that receive verified caller tokens
   disable_requester_ip_address_logging: boolean  # if true, new spend log rows store no requester IP address
   disable_master_key_return: boolean  # turn off returning master key on UI (checked on '/user/info' endpoint)
   disable_blog_posts: boolean  # hide LiteLLM blog content in the Admin UI for every user
@@ -184,6 +187,20 @@ general_settings:
   maximum_daily_tag_spend_retention_period: 90d # Optional. Prune LiteLLM_DailyTagSpend rows for days older than this.
   user_mcp_management_mode: restricted  # or "view_all"
   access_group_rules: [{"attribute": "jwt_claims.groups", "contains": "Anthropic_Access", "access_group": "claude-models"}]  # grant Access Groups from JWT claims per request
+
+  # Coordination Redis - shared state across pods (rate limits, parallel request
+  # limits, spend buffer, pod lock, shared health checks). Independent of the
+  # response cache under litellm_settings.cache.
+  coordination_redis:
+    host: os.environ/REDIS_HOST
+    port: os.environ/REDIS_PORT
+    password: os.environ/REDIS_PASSWORD
+    # url: os.environ/REDIS_URL  # alternative to host/port/password
+    # ssl: true
+    # startup_nodes: [{host: ..., port: ...}]  # Redis Cluster
+    # sentinel_nodes: [[host, port]]           # Redis Sentinel
+    # service_name: mymaster
+    # sentinel_password: os.environ/REDIS_SENTINEL_PASSWORD
 
   # Database Settings
   database_url: string
@@ -245,7 +262,7 @@ router_settings:
     "InternalServerErrorAllowedFails": 20, # int 
   }
   content_policy_fallbacks: [{"{{anthropic}}": ["my-fallback-model"]}] # List[Dict[str, List[str]]]: Fallback model for content policy violations
-  fallbacks: [{"{{anthropic}}": ["my-fallback-model"]}] # List[Dict[str, List[str]]]: Fallback model for all errors
+  fallbacks: [{"{{anthropic}}": ["my-fallback-model"]}] # List[Dict[str, List[str]]]: Fallback model for all errors, except a create the provider may already have
 
 ```
 
@@ -260,6 +277,7 @@ router_settings:
 | callbacks | array of strings | `[]` | 回调列表，成功与失败时都会触发。[文档：代理日志回调](logging)，[文档：指标](prometheus) |
 | service_callback | array of strings | `[]` | 系统健康监控，把 Redis、Postgres 故障记录到指定服务（如 datadog、prometheus）。[文档：指标](prometheus) |
 | turn_off_message_logging | boolean | `false` | 若为 true，阻止消息与响应被记录到回调，但请求元数据仍会被记录。处理敏感数据时可用于隐私/合规场景。[代理日志](logging) |
+| no_log_mode | string | `skip` | 发送 `"no-log": true` 的请求会怎样处理。`skip` 让它不进入任何日志回调；`redact` 会记录该请求，但提示词与响应被脱敏，因此指标、追踪与预算仍然包含它。<SinceVersion v="1.117.0" /> [代理日志](logging#keep-metrics-and-spend-for-no-log-requests) |
 | modify_params | boolean | `false` | 若为 true，允许在请求发送给 LLM 提供商之前修改请求参数 |
 | reasoning_effort_rounding | string | `up` | 请求的 `reasoning_effort` 如何映射到部署在 `model_info.reasoning_effort_levels` 中声明的级别。`up` 至少发送与请求强度相当的最弱声明级别，`down` 至多发送与请求强度相当的最强声明级别。部署自身的 `model_info.reasoning_effort_rounding` 优先于本配置。<SinceVersion v="1.108.0" /> [更多文档](../reasoning_content#openai-responses-api-%E7%9A%84%E8%87%AA%E5%8A%A8%E6%91%98%E8%A6%81%E6%8E%A7%E5%88%B6) |
 | enable_preview_features | boolean | `false` | 若为 true，启用预览功能，例如支持流式的 Azure O1 模型。|
@@ -282,11 +300,11 @@ router_settings:
 | context_window_fallbacks | array of objects | `[]` | 遇到 ContextWindowExceededError 时使用的回退机制。[更多文档](./reliability#context-window-fallbacks) |
 | cache | boolean | `false` | 若为 true，启用缓存。[更多文档](./caching) |
 | cache_params | object | `{}` (`type` 默认为 `redis`) | 缓存参数。[更多文档](./caching_settings#proxy-configyaml-中支持的-cache_params) |
-| enable_redis_auth_cache | boolean | `false` | 为 `true` 时，把虚拟密钥（virtual key）鉴权负载存入 Redis（与响应缓存共用同一客户端），让每个 worker/pod 共享缓存的鉴权查询，减少缓存未命中时的重复数据库读取。**要求 `cache: true` 且 `cache_params.type: redis`**（Redis 或 Redis Cluster）。可选：设置 `general_settings.user_api_key_cache_ttl`，让 TTL 对内存与 Redis 一致生效。[更多文档](./caching_redis#虚拟密钥认证缓存redis) |
+| enable_redis_auth_cache | boolean | `false` | 为 `true` 时，把虚拟密钥（virtual key）鉴权负载存入代理的 Redis，让每个 worker/pod 共享缓存的鉴权查询，减少缓存未命中时的重复数据库读取。**要求代理上有 Redis 客户端**，来自 [`general_settings.coordination_redis`](./coordination_redis.md)，或来自普通 Redis 响应缓存（`cache: true` 且 `cache_params.type: redis`，或 Redis Cluster）。可选：设置 `general_settings.user_api_key_cache_ttl`，让 TTL 对内存与 Redis 一致生效。[更多文档](./caching_redis#虚拟密钥认证缓存redis) |
 | force_redis_hash_tag_grouping | boolean | `false` | 为 `true` 时，即使缓存是普通 Redis 连接而非 Redis Cluster，限流器也按哈希槽对 Redis Lua 脚本中的键分组。适用于仍会拒绝跨槽命令的单端点 Redis 服务，例如启用 Enterprise 集群策略的 Azure Managed Redis；不设置时这些服务的批量 `EVALSHA` 调用会因 `CROSSSLOT Keys in request don't hash to the same slot` 失败，速率限制退回按 pod 内存执行。 |
 | disable_end_user_cost_tracking | boolean | `false` | 若为 true，关闭 Prometheus 指标与代理花费日志表中的终端用户成本追踪。 |
 | enable_end_user_cost_tracking_prometheus_only | boolean | `false` | 若为 true，在 Prometheus 指标中包含 `end_user` 标签。默认关闭，以控制 Prometheus 基数。[更多文档](./prometheus#在-prometheus-上追踪-end_user) |
-| cost_discount_config | object | `{}` | 按提供商对成本计算应用百分比折扣。在 `litellm_settings` 下配置。[更多文档](./provider_discounts) |
+| cost_discount_config | object | `{}` | 按提供商或按 `<provider>/<model>` 对成本计算应用百分比折扣。在 `litellm_settings` 下配置。[更多文档](./provider_discounts) |
 | cost_margin_config | object | `{}` | 按提供商或全局对成本计算应用百分比/固定加成。在 `litellm_settings` 下配置。[更多文档](./provider_margins) |
 | key_generation_settings | object | `null`（无限制） | 限制哪些主体可以生成密钥。[更多文档](./virtual_keys.md#限制密钥生成) |
 | disable_add_transform_inline_image_block | boolean | `false` | 针对 Fireworks AI 模型：若为 true，当模型不是视觉模型时，不再自动在 image_url 的 URL 后追加 `#transform=inline`。 |
@@ -331,6 +349,8 @@ router_settings:
 | drain_endpoint_token | string | `null` | `/health/drain` 端点的共享密钥。设置后，排空调用必须携带匹配的 `X-Drain-Token` 请求头（以 `secrets.compare_digest` 比较），否则返回 401；kubelet 经 preStop 的 `httpGet.httpHeaders` 提供该头。也可通过环境变量 `DRAIN_ENDPOINT_TOKEN` 设置。 |
 | disable_spend_logs | boolean | `false` | 若为 true，关闭把每笔交易写入数据库 |
 | use_spend_logs_ledger | boolean | `null`（未设置） | <SinceVersion v="1.112.7" /> 选择哪些请求通过落库的 `LiteLLM_SpendLogDelivery` 行（SpendLogs 台账）来记入密钥、团队、用户与每日花费。未设置与 `false` 含义相同：计入客户组织的请求走台账，其余请求使用内存与 Redis 花费队列且不写 delivery 行，因此不服务客户用量请求的代理永远不会查询 `LiteLLM_SpendLogDelivery`。`true` 让所有请求都走台账。更早的版本把未设置当作 `true`，所以升级前请设置 `use_spend_logs_ledger: true` 以保持所有请求走台账。`false` 过去会在全局关闭台账并以 `503` 拒绝客户用量请求；这些请求现在会写入 delivery。[客户预算 webhook](https://docs.litellm.ai/docs/proxy/customer_management/track-customer-spend) |
+| return_raw_model_name | boolean | `false` | <SinceVersion v="1.114.0" /> 若为 `true`，响应体中的 `model` 字段保留上游提供商的模型名，不再改写为客户端请求的别名，并去掉 LiteLLM 添加的任何提供商前缀（例如 `openai/` 或 `anthropic/`）。未在 `config.yaml` 中固定时，也可以在管理界面 **Settings > Router Settings > General Settings** 下切换。[响应头与模型名](./response_headers.md#litellm-specific-headers) |
+| agentcore_caller_token_runtime_arns | array of strings | `[]` | <SinceVersion v="1.114.0" /> 仅限 YAML 的白名单，列出完整的 AWS Bedrock AgentCore runtime ARN（`arn:aws...:bedrock-agentcore:<region>:<account>:runtime/<id>`），这些 runtime 会收到由 `custom_auth` 经 `set_agentcore_caller_token` 附加的已验证调用方 bearer token。通过设置 API 更新时会被拒绝。[Bedrock AgentCore 调用方令牌转发](../providers/bedrock_agentcore.md#verified-caller-token-forwarding) |
 | disable_requester_ip_address_logging | boolean | `false` | <SinceVersion v="1.107.0" /> 若为 true，新写入的花费日志行在成功与失败行中都把 `LiteLLM_SpendLogs` 的 `requester_ip_address` 存为 null（包括列、元数据，以及启用 `store_prompts_in_spend_logs` 时存储的请求——后者还会丢弃 `x-forwarded-for`、`x-real-ip` 等常见客户端 IP 转发头，并掩码其余头中的 IP 地址），存储的错误消息（例如 `allowed_ips` 拒绝）中的 IP 地址也会被掩码，因此管理界面的日志页不显示 IP。防护栏、日志回调、指标与追踪仍会收到 IP，IP 感知的防护栏不受影响。配置了冷存储时，日志页的请求视图从你的存储桶加载，本设置不改变这一点。在开启本设置之前写入的行保留其 IP。设置 API 接受为真的任何值都会开启它（`true`、`"true"`、`"yes"`、`"on"`、`1`）。也可以在管理界面的 **Settings > Router Settings > General Settings** 下切换 |
 | disable_spend_updates | boolean | `false` | 若为 true，关闭所有花费更新写库，包括密钥/用户/团队的花费更新。 |
 | disable_master_key_return | boolean | `false` | 若为 true，管理界面不再返回主密钥。（在 '/user/info' 端点上检查） |
@@ -401,7 +421,7 @@ router_settings:
 | service_account_settings | List[Dict[str, Any]] | `null` | 若希望创建仅作用于服务账号密钥的配置，请设置 `service_account_settings` (服务账号文档)[./service_accounts.md] |
 | image_generation_model | str | `null` | 图像生成使用的默认模型，忽略请求中指定的模型 |
 | store_model_in_db | boolean | `false` | 若为 true，启用把模型与凭据信息存入数据库。 |
-| supported_db_objects | List[str] | `null` | 在 `store_model_in_db` 为 True 时，精细控制从数据库加载哪些对象类型。可用类型：`"models"`、`"mcp"`、`"guardrails"`、`"vector_stores"`、`"pass_through_endpoints"`、`"prompts"`、`"model_cost_map"`。未设置时加载全部对象类型（默认行为）。示例：`supported_db_objects: ["mcp"]` 只从数据库加载 MCP 服务器。 |
+| supported_db_objects | List[str] | `null` | 在 `store_model_in_db` 为 True 时，精细控制从数据库加载哪些对象类型。可用类型：`"models"`、`"mcp"`、`"guardrails"`、`"policies"`、`"vector_stores"`、`"vector_store_indexes"`、`"agents"`、`"pass_through_endpoints"`、`"prompts"`、`"model_cost_map"`、`"search_tools"`、`"tools"`、`"anthropic_beta_headers"`、`"sso_settings"`、`"cache_settings"`、`"semantic_filter_settings"`、`"config_overrides"`、`"websearch_interception_settings"`。未设置时加载全部对象类型（默认行为）。示例：`supported_db_objects: ["mcp"]` 只从数据库加载 MCP 服务器。 |
 | vector_store_deny_by_default | boolean | `false` | 若为 true，请求只能使用其密钥与团队（对无密钥的团队成员为其团队；两者皆无时为用户）的 `object_permission.vector_stores` 中列出的向量存储。缺失或空列表不授予任何向量存储。主密钥与仪表板会话不受限。[默认拒绝向量存储文档](../vector_stores/managed_vector_stores#默认拒绝向量存储) |
 | user_mcp_management_mode | string | `null` | 控制非管理员在 MCP 仪表板上能看到什么。`restricted`（默认）只列出用户所属团队被明确授权访问的 MCP 服务器。`view_all` 让所有用户看到完整的 MCP 服务器列表。工具的 list/call 始终遵循按密钥的权限，因此用户在无权限时仍无法执行 MCP 调用。 |
 | store_prompts_in_spend_logs | boolean | `false` | 若为 true，允许把提示词与响应存入花费日志表。密钥或团队可在其元数据中用 `store_prompts_in_spend_logs: false` 退出，参见 [UI 日志](./ui_logs.md#%E8%BF%BD%E8%B8%AA%E5%B7%A5%E5%85%B7%E8%B0%83%E7%94%A8)。 |
@@ -443,13 +463,15 @@ router_settings:
 | allow_cli_sso_verification_uri_complete | boolean | `false` | 默认 `false`。为 `true` 时，`POST /sso/cli/start` 还会返回 `verification_uri_complete`，`lite login` 打开浏览器验证页时已填入代码，用户只需确认。默认关闭，让代码必须手工输入。[CLI SSO 文档](./cli_sso.md#预填验证码) |
 | include_call_id_in_error_body | boolean | `false` | 默认 `false`。为 `true` 时，JSON 错误体还携带 `x-litellm-call-id` 响应头的值：在 OpenAI 形态路由与 `/v1/messages` 上作为 `error.litellm_call_id`，在透传路由上作为顶层 `litellm_call_id`，让只打印错误体的客户端也能点名要查询的请求。[问题反馈文档](./error_reference.md#报告问题) |
 | allow_client_side_credentials | boolean | `false` | 若为 true，允许向代理传递客户端凭据。（测试微调模型时有用）[客户端凭据文档](./virtual_keys.md) |
+| allow_non_admin_guardrail_opt_outs | boolean | `false` | <SinceVersion v="1.114.0" /> 为 `false` 时，只有代理管理员能在密钥或团队的 `metadata.opted_out_global_guardrails` 中添加条目；非管理员调用方会收到 `403`。设为 `true` 可允许非管理员退出 `default_on` 防护栏。[关闭全局防护栏](./guardrails/realtime_guardrails.md#turn-off-global-guardrails-for-a-key-or-team) |
 | allowed_client_side_s3_buckets | List[str] | `null`（默认全不允许） | 客户端可在请求体中作为 `s3_bucket_name` 或 `s3_output_bucket_name` 发送的 S3 存储桶名，例如在 `/v1/batches` 上。其他任何存储桶都会被拒绝，`allow_legacy_cloud_file_ids` 同样如此，除非已开启 `allow_client_side_credentials`，或部署在 `configurable_clientside_auth_params` 中列出了该字段。[按请求选择批处理存储桶的文档](../providers/bedrock_batches#%E5%BB%B6%E4%BC%B8%E9%98%85%E8%AF%BB) |
 | allowed_client_side_s3_endpoint_urls | List[str] | `null`（默认全不允许） | 客户端可在请求体中发送的精确 `s3_endpoint_url` 取值。其他任何取值都会被拒绝，除非已开启 `allow_client_side_credentials`，或部署在 `configurable_clientside_auth_params` 中列出了该字段。 |
 | admin_only_routes | List[str] | `null` | （企业版功能）仅管理员用户可访问的路由列表。[仅管理员路由文档](/docs/proxy/public_routes#同时定义公开仅管理员与允许路由) |
 | use_azure_key_vault | boolean | `false` | 若为 true，从 Azure Key Vault 加载密钥 |
 | use_google_kms | boolean | `false` | 若为 true，从 Google KMS 加载密钥 |
 | spend_report_frequency | str | `7d` | 指定花费报告的发送频率（例如 "1d"、"2d"、"30d"）[更多信息](./alerting.md) |
-| spend_capture_rate_check | object | `null`（关闭） | 每日核对 LiteLLM 记录的花费与提供商账单，比率低于 `threshold`（默认 0.9）或高于 `upper_threshold`（默认 1.1）时告警。键包括 `providers`、`threshold`、`upper_threshold`、`lookback_days`、`settle_days` 以及按提供商的账单过滤器。[提供商成本对账文档](./spend_capture_rate.md) |
+| spend_capture_rate_check | object | `null`（关闭） | 每日核对 LiteLLM 记录的花费与提供商账单，比率低于 `threshold`（默认 0.9）或高于 `upper_threshold`（默认 1.1）时告警。键包括 `providers`、`threshold`、`upper_threshold`、`lookback_days`、`settle_days` 以及按提供商的账单过滤器。<SinceVersion v="1.114.2" /> 需要 `LITELLM_ENABLE_EXPERIMENTAL_SPEND_RECONCILIATION=true`（环境变量或托管密钥管理器）；没有它时，计划任务会跳过本次运行，`GET /spend/capture_rate` 返回 `404`，管理界面中的标签页也会隐藏。[提供商成本对账文档](./spend_capture_rate.md) |
+| prompt_cache_alerts | boolean | `false` | <SinceVersion v="1.114.2" /> 注册提示词缓存命中率告警回调（需要数据库与共享 salt）。需要 `LITELLM_ENABLE_EXPERIMENTAL_PROMPT_CACHE_ALERTS=true`（环境变量或托管密钥管理器）；没有该开关时，即使设置了 `prompt_cache_alerts: true` 也不会触发告警，且 Usage 页会隐藏 Prompt Caching 标签页与低缓存命中率横幅。该开关关闭时，已保存的配置与告警会保留 |
 | key_expiry_alert_days | integer | `null`（关闭） | <SinceVersion v="1.111.0" /> 当密钥距过期剩余天数不足此值（1 到 365）时，向密钥所有者发送一次邮件提醒。适用于每个设置了过期时间且有所有者邮箱的密钥。密钥的 `metadata.key_expiry_alert_days` 可覆盖它。需要开启 `Virtual Key Expiring` 邮件事件。[密钥过期告警文档](./email.md#4-%E9%85%8D%E7%BD%AE%E5%AF%86%E9%92%A5%E8%BF%87%E6%9C%9F%E5%91%8A%E8%AD%A6%E5%8F%AF%E9%80%89) |
 | ui_access_mode | Literal["admin_only"] | `all` | 设置后仅管理员用户可访问管理界面。[文档](./ui.md#停用-admin-ui) |
 | max_failed_login_attempts_per_source | integer | `10` | 同一来源地址在 `failed_login_window_seconds` 窗口内、跨所有用户名的管理界面登录失败次数上限，超限后封禁该地址 `failed_login_block_seconds`。该值的一半（向下取整，至少 1）是单个用户名在该地址上的配额，只封禁该地址与用户名组合。按地址的限制仅在设置了 `trusted_proxy_ranges` 时生效（客户端直连时为 `[]`）；未设置时只有按用户名的一半生效。IPv6 地址按 /64 分组。[文档](./ui#限制登录失败尝试) |
@@ -468,6 +490,7 @@ router_settings:
 | pass_through_request_timeout | float | `null` | 透传路由（自定义端点与原生提供商透传）的上游请求超时（秒）。默认：`600`。在自定义端点上，每个端点的 `timeout` 会覆盖它。在原生提供商透传路由上，部署或路由器超时以及显式设置的 `litellm_settings.request_timeout` 会覆盖它。[文档](./pass_through#请求超时) |
 | vertex_ai_pass_through_drop_anthropic_betas | List[str] | `null` | <SinceVersion v="1.108.0" /> Vertex AI 透传路由（`/vertex_ai/*` 与 `/vertex-ai/*`）在调用 Vertex AI 前移除的 `anthropic-beta` 取值，用于 Vertex AI 上的 Claude 不接受的 beta。以 `x-pass-anthropic-beta` 发送的取值也会被移除。去除首尾空格后精确匹配且区分大小写，客户端的其他取值保持原有顺序，没有剩余取值时不发送该头。一个列表适用于所有 Vertex AI Claude 模型。[移除 Vertex AI 不接受的 Anthropic beta 取值的文档](../pass_through/vertex_ai#%E4%BD%BF%E7%94%A8-x-pass--%E5%89%8D%E7%BC%80%E8%BD%AC%E5%8F%91%E8%87%AA%E5%AE%9A%E4%B9%89%E8%AF%B7%E6%B1%82%E5%A4%B4) |
 | enable_oauth2_proxy_auth | boolean | `false` | （企业版功能）若为 true，启用 OAuth 2.0 认证 |
+| oauth2_proxy_resolve_user_role | boolean | `true` | <SinceVersion v="1.114.0" /> 为 `true` 且启用 `enable_oauth2_proxy_auth` 时，从数据库（`LiteLLM_UserTable`）解析登录用户的内部角色，而不是让 `user_role` 保持未设置。设为 `false` 可跳过数据库角色查询。 |
 | forward_openai_org_id | boolean | `false` | 若为 true，把 OpenAI Organization ID 转发给后端 LLM 调用（当后端为 OpenAI 时）。 |
 | forward_client_headers_to_llm_api | boolean | `false` | 若为 true，把客户端请求头（任意 `x-` 头与 `anthropic-beta` 头）转发给后端 LLM 调用 |
 | maximum_spend_logs_retention_period | str | `null`（清理关闭） | 设置花费日志在数据库中的最长保留时间，到期后自动清除 |
@@ -479,11 +502,14 @@ router_settings:
 | auto_redirect_ui_login_to_sso | boolean | `false` | 若为 true，自动把管理界面登录页重定向到 SSO 提供商 |
 | claude_code_marketplace_auth_required | boolean | `false` | 若为 true，`GET /claude-code/marketplace.json` 要求以 `Authorization: Bearer <key>` 或 `x-litellm-api-key: Bearer <key>` 形式携带 LiteLLM 密钥，且不再接受 `?key=` 查询参数。未带密钥、密钥未知或带 `?key=` 参数的请求会得到 `401` 与 `WWW-Authenticate: Bearer`；`allowed_routes` 不含该路由的密钥会得到 `403`。此时 `GET /public/skill_hub` 返回空列表。带引号的 `"true"` 也视为开启；`config.yaml` 中非布尔值会让代理在启动时停止。<SinceVersion v="1.109.0" /> [要求市场请求携带密钥](../tutorials/claude_code_plugin_marketplace.md#api-%E5%8F%82%E8%80%83) |
 | control_plane_url | string | `null` | 管理本实例的全局控制平面（Global Control Plane）的 URL。启用 `/v3/login` 与 `/v3/login/exchange` 端点，让控制平面界面能跨源向本实例认证。不与控制平面共享任何状态。[文档](./global_control_plane.md) |
+| coordination_redis | object | `null` | <SinceVersion v="1.93.0" /> 用于跨 pod 共享状态的 Redis 连接：密钥/用户/团队速率限制、并行请求限制、Redis 花费事务缓冲、pod 锁管理器以及共享健康检查。优先于借用普通 Redis 响应缓存，后者又优先于用 `REDIS_*` 环境变量构建客户端。支持 `host`/`port`/`password`、`url`、`ssl`、Cluster 的 `startup_nodes`，以及 Sentinel 的 `sentinel_nodes`/`service_name`/`sentinel_password`。[更多文档](./coordination_redis.md) |
 | custom_auth_run_common_checks | boolean | `false` | 若为 true，在自定义认证之外同时执行 LiteLLM 标准鉴权校验（密钥/团队/用户/项目模型白名单、预算、速率限制）。默认为 `false`，参见[自定义认证——强制预算与模型访问](https://docs.litellm.ai/docs/proxy/access_management/custom_auth_permissions#enforce-budgets-and-model-access) |
 | custom_ui_sso_sign_in_handler | string | `null` | 管理界面 SSO 登录逻辑的自定义处理器 |
 | database_connection_pool_timeout | integer | `60` (seconds) | 数据库连接池超时（秒） |
 | disable_error_logs | boolean | `false` | 若为 true，抑制错误的追踪与入库存储 |
 | disable_pre_routing_error_logs | boolean | `false` | 若为 true，代理在选择部署之前拒绝的请求（密钥无效或过期、预算超限、模型访问被拒、未知模型、请求体无法解析）不写入 `LiteLLM_SpendLogs` 与每日花费表。提供商错误、防护栏拦截与速率限制仍会记录。参见 [DB 信息](./db_info.md#%E7%A6%81%E7%94%A8-litellm_spendlogs) |
+| bill_all_guardrail_entries_on_failure | boolean | `false` | <SinceVersion v="1.112.9" /> 对失败的请求，代理默认只对代理记录的防护栏成本条目计费，忽略未记录或客户端提供的 `standard_logging_guardrail_information` 条目。设为 `true` 可对失败的调用上代理清理请求元数据之后新增的自定义防护栏费用也计费。 |
+| parse_request_body_like_route | boolean | `true` | <SinceVersion v="1.112.9" /> 在鉴权与路由处理期间以一致的方式解析请求体，让授权检查读到的 JSON 或表单字段与路由处理器读到的相同。设为 `false` 可恢复先前的授权请求体解析行为。 |
 | enable_health_check_routing | boolean | `false` | 若为 true，启用基于健康检查的请求路由，避开不健康的部署 |
 | background_health_check_model_groups | Optional[List[str]] | `null`（所有组） | 后台健康检查的模型组白名单（可选）。设置后只探测列出的组，健康检查路由也只作用于这些组；未列出的组保持原有路由行为。默认 None（所有组） |
 | health_check_ignore_transient_errors | boolean | `false` | 若为 true，健康检查中的 429（速率限制）与 408（超时）失败将被忽略，不影响路由与冷却 |
@@ -505,10 +531,13 @@ router_settings:
 | mcp_client_side_auth_header_name | string | `null` | 承载客户端 MCP 服务器凭据的 HTTP 请求头名称 |
 | mcp_disabled_capabilities | list | `null` | 网关停止提供的 MCP 能力，可为 `prompts` 和 `resources` 中的任意值。被禁用的能力不会出现在 `initialize` 与 `server/discover` 响应中，其列表调用不联系任何 MCP 服务器直接返回空列表，其 get/read 调用返回 `METHOD_NOT_FOUND`。未设置时照常声明 prompts 与 resources。[禁用 prompts 或 resources](../mcp_deployment.md#%E7%9B%B8%E5%85%B3%E6%96%87%E6%A1%A3) |
 | mcp_internal_ip_ranges | list | `null`（RFC1918 + 环回） | 视为内网的 CIDR 段，用于非公开 MCP 服务器的访问控制 |
+| mcp_remove_single_server_prefix | boolean | `false` | <SinceVersion v="1.117.0" /> 若为 `true`，连接单个 MCP 服务器 URL 的客户端看到的工具名不带服务器名，例如是 `ask_wiki_question` 而非 `deepwiki_mcp-ask_wiki_question`。[从工具名中移除服务器名](../mcp_config_reference#remove-the-server-name-from-tool-names) |
 | mcp_required_fields | list | `null` | MCP 服务器提交时必填的字段名列表 |
+| mcp_stdio_true_passthrough_key_sign_in | boolean | `true` | <SinceVersion v="1.114.0" /> 即使配置了 `auth_type: true_passthrough`，也让 `stdio` MCP 服务器保持正常的 LiteLLM 密钥认证，因为本地 stdio 进程没有上游 HTTP 认证边界。设为 `false` 可允许 stdio `true_passthrough` 服务器接受未认证的访问。[MCP OAuth 透传](../mcp_oauth_passthrough.md#fail-closed-behavior) |
 | mcp_trusted_proxy_ranges | list | `null` | 受信转发 `X-Forwarded-*` 请求头的代理 CIDR 段。MCP OAuth `authorize` 端点要从这些头推导公网来源、会话/SSO/SAML cookie 要在 TLS 终结的反向代理后依据 `X-Forwarded-Proto` 标记 `Secure`，都必须设置此项（同时需要 `use_x_forwarded_for: true`）。不设置时这些头被忽略，代理回退使用请求的字面 scheme/base URL。对于带 ingress 的部署，优先使用 [`PROXY_BASE_URL`](#环境变量参考)。尽管带 `mcp_` 前缀，这是 LiteLLM 处理 `X-Forwarded-*` 头的通用请求信任边界，并非 MCP 专属设置。参见[安全最佳实践——反向代理后的安全 cookie](./security_best_practices#8-在-tls-终止的反向代理后面配置-secure-cookie) 与 [MCP OAuth——反向代理与 ingress 配置](../mcp_oauth#reverse-proxy-and-ingress-configuration)。 |
 | trusted_proxy_ranges | list | `null` | 受信反向代理的 CIDR 段：为基于请求头的认证（`enable_oauth2_proxy_auth`、`custom_ui_sso_sign_in_handler`）提供身份头，其 `X-Forwarded-For` 作为管理界面登录限制的来源地址。客户端直连时设为 `[]`，改用对端地址。未设置时忽略 `X-Forwarded-For`，只应用按用户名的登录限制。[文档](./ui#限制登录失败尝试) |
 | require_end_user_mcp_access_defined | boolean | `false` | 若为 true，要求终端用户显式定义 MCP 访问权限 |
+| mcp_user_permissions_mode | string | `null` | <SinceVersion v="1.117.0" /> 内部用户的 MCP 授权如何与其团队的合并。`additive` 把用户的服务器、工具集、访问组与工具加到团队授予的内容之上。`restrictive`（或未设置）则用户的授权只能收窄团队授予的范围。[让用户的授权在团队之上做加法](../mcp_control#let-a-users-grant-add-to-the-teams) |
 | require_key_mcp_access_defined | boolean | `false` | 若为 true，MCP 服务器列表为空的密钥不再继承其团队的服务器；团队成为上限，密钥必须显式授予 MCP 服务器（直接授予或经访问组）。参见 [MCP 权限管理](../mcp_control#要求密钥自行定义-mcp-访问权限) |
 | role_permissions | list | `null` | 基于角色的权限配置列表 |
 | search_tools | list | `null` | 用于启用网页搜索能力的搜索工具配置列表 |
@@ -519,6 +548,8 @@ router_settings:
 | safeguards_classifier_transcript_char_budget | integer | 24000 | 发送给 Claude Code 自动模式分类器的对话总字符数。<SinceVersion v="1.114.0" /> [调优分类器的文档](https://docs.litellm.ai/docs/claude_code_auto_mode) |
 | safeguards_classifier_transcript_entry_char_limit | integer | 2000 | 发送给 Claude Code 自动模式分类器的每条消息、更早的工具调用与压缩摘要的字符数。<SinceVersion v="1.114.0" /> [调优分类器的文档](https://docs.litellm.ai/docs/claude_code_auto_mode) |
 | token_rate_limit_type | string | `total` | 速率限制计数方式："total"、"output" 或 "input" Token |
+| team_guardrails_apply_to_all_teams | boolean | `false` | <SinceVersion v="1.114.0" /> 为 `true` 时，团队提交的防护栏会运行在每个团队的请求上。为 `false` 时，团队提交的防护栏只运行在密钥属于提交团队的请求上。更改会在下一次数据库同步时应用到已加载的防护栏。[团队自带防护栏](./guardrails/team_based_guardrails.md#security-and-scoping-defaults) |
+| team_guardrails_resolve_os_environ | boolean | `false` | <SinceVersion v="1.114.0" /> 为 `true` 时，会像配置防护栏一样解析团队提交防护栏中 `api_key` 与 `api_base` 的 `os.environ/` 引用。为 `false` 时，这些值保持提交时的字面量。[团队自带防护栏](./guardrails/team_based_guardrails.md#security-and-scoping-defaults) |
 | use_redis_transaction_buffer | boolean | `false` | 若为 true，数据库事务先在 Redis 中缓冲再写入 |
 | use_shared_health_check | boolean | `false` | 若为 true，在多个代理实例间使用基于 Redis 的共享健康检查状态 |
 | user_header_mappings | dict | `null` | 通过查找规则把自定义请求头映射到用户 ID |
@@ -534,6 +565,23 @@ router_settings:
 | name | string | worker 选择器中显示的名称。必填 |
 | url | string | worker 实例的完整 URL，必须以 `http://` 或 `https://` 开头。必填 |
 
+### logging_settings 参考
+
+<SinceVersion v="1.117.0" /> 顶层键，用于按设施（facility）设置日志级别以及结构化访问日志。参见[按设施设置日志级别](./debugging#per-facility-log-levels)。
+
+| 名称 | 类型 | 默认值 | 说明 |
+|------|------|---------|-------------|
+| level | string | 未设置 | <SinceVersion v="1.117.0" /> 没有自带级别的设施统一使用的级别：`DEBUG`、`INFO`、`WARNING`、`ERROR` 或 `CRITICAL`。未设置时保持 `LITELLM_LOG` 与 `--debug` 给出的级别 |
+| facilities | dict | `{}` | <SinceVersion v="1.117.0" /> 每个设施的级别。键为 `access`、`database`、`proxy`、`router`、`sdk` 与 `server`。给 `access` 设置级别会开启结构化访问日志 |
+
+### scim_settings 参考
+
+顶层键，用于配置 SCIM 2.0 供给行为。参见 [SCIM with LiteLLM](../tutorials/scim_litellm.md#map-scim-username-to-user_id-microsoft-entra-id)。
+
+| 名称 | 类型 | 默认值 | 说明 |
+|------|------|---------|-------------|
+| attribute_mapping.userName | string | 未设置 | <SinceVersion v="1.114.2" /> 设为 `user_id` 后，读取时会以 `user_id` 作为 SCIM `userName` 返回，`userName eq` 过滤器只与 `user_id` 匹配，在 SCIM User schema 中把 `userName` 标记为不可变，创建时要求提供 `userName`，并拒绝冲突的邮箱换键（`409`）或 `userName` 变更（`400`，`scimType: "mutability"`）。不会迁移已有账号；启用前请先核对不匹配的用户 ID |
+
 ### router_settings 参考
 
 :::info
@@ -542,6 +590,15 @@ router_settings:
 `router_settings` 上的设置会覆盖 `litellm_settings` 上的同名配置。
 
 :::
+
+代理管理员可以在代理运行期间用 `PATCH /router/settings` 修改已保存的路由器配置。请求体只接受 `router_settings`，未提到的配置保持不变，传入其他配置段会返回 422。与 `POST /config/update` 一样，它需要数据库。<SinceVersion v="1.117.0" />
+
+```bash
+curl -X PATCH "http://localhost:4000/router/settings" \
+  -H "Authorization: Bearer $LITELLM_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"router_settings": {"num_retries": 1}}'
+```
 
 ```yaml
 router_settings:
@@ -575,7 +632,7 @@ router_settings:
     "InternalServerErrorAllowedFails": 20, # int
   }
   content_policy_fallbacks: [{"{{anthropic}}": ["my-fallback-model"]}] # List[Dict[str, List[str]]]: Fallback model for content policy violations
-  fallbacks: [{"{{anthropic}}": ["my-fallback-model"]}] # List[Dict[str, List[str]]]: Fallback model for all errors
+  fallbacks: [{"{{anthropic}}": ["my-fallback-model"]}] # List[Dict[str, List[str]]]: Fallback model for all errors, except a create the provider may already have
 ```
 
 | 名称 | 类型 | 默认值 | 说明 |
@@ -826,11 +883,13 @@ Redis 协调失败或队列操作超时时，请求按剩余预算恢复普通�
 | CHATGPT_USER_AGENT_SUFFIX | 追加到 ChatGPT User Agent 字符串之后的后缀 |
 | CIRCLE_OIDC_TOKEN | CircleCI 的 OpenID Connect 令牌 |
 | CIRCLE_OIDC_TOKEN_V2 | CircleCI OpenID Connect 令牌的第 2 版 |
-| CLI_JWT_EXPIRATION_HOURS | CLI 生成 JWT 令牌的过期时间（小时）。默认为 24 小时。也可通过 LITELLM_CLI_JWT_EXPIRATION_HOURS 设置 |
+| CLI_JWT_EXPIRATION_HOURS | CLI 会话令牌的过期时间（小时）。默认为 24 小时。也可通过 LITELLM_CLI_JWT_EXPIRATION_HOURS 设置 |
 | CLI_SSO_CLAIM_MAP | 以逗号分隔的白名单，把 OIDC claim 路径映射到 CLI SSO 的 LiteLLM 用户 `metadata` 键（例如 `employment_type->acme_employment_type,org_info.department->department`）。标量值也会在 `/sso/cli/poll` 中作为 `attribution_metadata` 返回。别名：`LITELLM_CLI_SSO_CLAIM_MAP` |
-| CLICKHOUSE_DATABASE | 追踪使用 ClickHouse 存储时，LiteLLM 写入花费日志与追踪记录的 ClickHouse 数据库。默认 `litellm` |
-| CLICKHOUSE_FLUSH_INTERVAL_SECONDS | LiteLLM 缓冲的 ClickHouse 行（如开启追踪时的花费日志）两次刷写之间的秒数。整批会提前刷写。默认 `1.0` |
-| CLICKHOUSE_URL | 追踪使用 ClickHouse 存储时，LiteLLM 写入花费日志与追踪记录的 ClickHouse HTTP 端点，例如 `http://default:<password>@clickhouse:8123`。ClickHouse 追踪必需。参见 [Lens](lens) |
+| CLICKHOUSE_BATCH_SIZE | `clickhouse` 回调每次插入的行数。刷写间隔到达前会先发送整批。默认 `10000`。参见 [ClickHouse](https://docs.litellm.ai/docs/observability/clickhouse) <SinceVersion v="1.105.0" />
+| CLICKHOUSE_DATABASE | 保存 `clickhouse` 回调写入的 `spend_logs` 表的 ClickHouse 数据库。默认 `litellm`。参见 [ClickHouse](https://docs.litellm.ai/docs/observability/clickhouse) |
+| CLICKHOUSE_FLUSH_INTERVAL_SECONDS | `clickhouse` 回调缓冲的行两次刷写之间的秒数。默认 `1.0` |
+| CLICKHOUSE_MAX_RETRIES | `clickhouse` 回调在丢弃正在重试的批次前允许的连续插入失败次数。默认 `3` <SinceVersion v="1.105.0" />
+| CLICKHOUSE_URL | `clickhouse` 回调写入花费日志的 ClickHouse HTTP 端点，例如 `https://<user>:<password>@<host>:8443`。该回调必需。参见 [ClickHouse](https://docs.litellm.ai/docs/observability/clickhouse) |
 | CLOUDFLARE_API_BASE | Cloudflare Workers AI 的基础 URL |
 | CLOUDZERO_API_KEY | 用于认证的 CloudZero API 密钥 |
 | CLOUDZERO_CONNECTION_ID | 用于数据提交的 CloudZero 连接 ID |
@@ -1320,6 +1379,7 @@ Redis 协调失败或队列操作超时时，请求按剩余预算恢复普通�
 | HIDDENLAYER_CLIENT_SECRET | HiddenLayer SaaS 认证的客户端密钥
 | HUGGINGFACE_API_BASE | Hugging Face API 的基础 URL
 | HUGGINGFACE_API_KEY | Hugging Face API 的 API 密钥
+| HUGGINGFACE_TOKENIZER_LOAD_RETRY_SECONDS | <SinceVersion v="1.109.0" /> 内置 Hugging Face tokenizer 加载失败（例如 Llama tokenizer 下载失败）后被记住的秒数，Token 计数在该时长之后才会再次尝试加载。在此期间计数使用 tiktoken。取值范围为 1 到 86400，超出该范围的值回退为默认值。默认为 60。
 | HUMANLOOP_PROMPT_CACHE_TTL_SECONDS | Humanloop 中缓存提示词的存活时间（秒）。默认 60
 | IAM_TOKEN_DB_AUTH | 设为 `True` 后，用短期 IAM 令牌认证 Amazon RDS 或 Amazon Aurora 上的 PostgreSQL。LiteLLM 用 boto3 生成并刷新令牌。此选项不支持 Google Cloud SQL，请改用带 `--auto-iam-authn` 的 Cloud SQL Auth Proxy。不能与 `AZURE_POSTGRESQL_AUTH` 同时使用。需要 `DATABASE_HOST`、`DATABASE_PORT`、`DATABASE_USER` 和 `DATABASE_NAME`。ECS 任务角色配置与重启行为参见 [`--iam_token_db_auth`](./cli#--iam_token_db_auth)。 |
 | IBM_GUARDRAILS_API_BASE | IBM Guardrails API 的基础 URL
@@ -1387,7 +1447,7 @@ Redis 协调失败或队列操作超时时，请求按剩余预算恢复普通�
 | LITELLM_BILLING_METRICS_EXPORT_INTERVAL_MS | 计费请求计量的推送节奏（毫秒）。默认 60000
 | LITELLM_BLOG_POSTS_URL | 获取 LiteLLM 博客文章 JSON 的自定义 URL。默认为 GitHub main 分支 URL
 | LITELLM_CLI_DISABLE_KEYRING | 在运行 `lite` CLI 的机器上设为 `1`、`true`、`yes` 或 `on`，让 CLI 不碰操作系统钥匙串，`lite login` 的凭据改存于 `~/.litellm/token.json`（`0600`）。默认未设置，即可访问钥匙串时凭据存入钥匙串
-| LITELLM_CLI_JWT_EXPIRATION_HOURS | CLI 生成的 JWT 令牌的过期时间（小时）。默认 24 小时
+| LITELLM_CLI_JWT_EXPIRATION_HOURS | CLI 会话令牌的过期时间（小时）。默认 24 小时
 | LITELLM_ENABLE_CLI_LOCAL_PROXY | <SinceVersion v="1.115.0" /> 在支持 `lite local-proxy` 的网关上设为 `true`，允许该命令以 PKCE 登录并续期其仅用于推理的网关凭据。默认禁用。需要 [CLI 浏览器 PKCE 登录](./cli_sso.md#%E4%BD%BF%E7%94%A8-pkce-%E8%BF%9B%E8%A1%8C%E6%B5%8F%E8%A7%88%E5%99%A8%E7%99%BB%E5%BD%95) |
 | LITELLM_PROXY_API_OAUTH_REDIRECT_URIS | 受信任的托管 `proxy:read` 授权精确 HTTPS 回调列表（逗号分隔），`proxy:read` 允许模型列表和聚合用量报表。默认为空。不允许管理操作或模型调用。参见[托管应用登录](./cli_sso.md#托管应用登录)
 | LITELLM_PROXY_API_OAUTH_ADMIN_REDIRECT_URIS | 受信任的请求托管 `proxy:admin` 授权的精确 HTTPS 回调列表（逗号分隔）。需要现任 `proxy_admin` 明确同意；网关会在使用时重新校验角色和既有策略。默认为空。列入名单的应用也可请求 `proxy:read`。参见[托管应用登录](./cli_sso.md#托管应用登录)
@@ -1408,6 +1468,8 @@ Redis 协调失败或队列操作超时时，请求按剩余预算恢复普通�
 | LITELLM_MODIFY_PARAMS | 设为 `true` 可让 LiteLLM 改写请求以使提供商接受，等同 `litellm_settings.modify_params: true`。它不仅改参数也改消息，例如为没有结果的工具调用补一个结果（参见[消息清理](../completion/message_sanitization)）、下调 `max_tokens` 以适配模型上限、在 Claude 模型上早前助手工具调用不带 thinking 块时丢弃 `thinking`，以及对使用 `cached_content` 的 Gemini 请求省略系统提示词与工具（否则 Gemini 会返回 400）。它是一个开关，不是参数列表。任何非空值都会开启它，`false`、`0` 和 `no` 也包括，所以保持不设置即为关闭。只从代理进程环境读取，不读取 config.yaml 的 `environment_variables`。默认关闭。
 | LITELLM_EMAIL | 与 LiteLLM 账号关联的邮箱
 | LITELLM_EMAIL_FALLBACK_LINKS_ANY_USER | <SinceVersion v="1.111.0" /> 设为 `true` 可保留 JWT 与 UI SSO 登录较早的邮箱回退行为。当登录按 id 匹配不到用户时，LiteLLM 会按邮箱查找用户。**默认情况下**，该查找会跳过已关联到其他登录 id 的用户；身份提供商发送 `email_verified: false` 时不匹配；也不会用别人已占用的邮箱填补用户的空邮箱。设为 `true` 时，该查找会像以前一样关联任何拥有该邮箱的用户。**默认为 false**
+| LITELLM_ENABLE_EXPERIMENTAL_PROMPT_CACHE_ALERTS | <SinceVersion v="1.114.2" /> 设为 `true` 可启用提示词缓存告警（`general_settings.prompt_cache_alerts`）、Usage 页上的 Prompt Caching 标签页与分析图表，以及 Overview 上的低缓存命中率横幅。从进程环境或托管密钥管理器读取（至多每分钟轮询一次）；不能在管理界面中切换。**默认为 false**
+| LITELLM_ENABLE_EXPERIMENTAL_SPEND_RECONCILIATION | <SinceVersion v="1.114.2" /> 设为 `true` 可启用[提供商成本对账](./spend_capture_rate.md)，包括 `GET /spend/capture_rate`、计划执行的 `spend_capture_rate_check` 任务、对应的 Prometheus gauge，以及 Usage 页标签页。从进程环境或托管密钥管理器读取（至多每分钟轮询一次）；不能在管理界面中切换。**默认为 false**
 | LITELLM_EVENT_LOOP | <SinceVersion v="1.109.0" /> 默认 Uvicorn 服务器下代理运行所用的事件循环。Linux 与 macOS 上默认为 `uvloop`。设为 `asyncio` 可改用标准库 asyncio 循环，例如用于排除 uvloop 是 worker 崩溃原因的可能。其他取值保持 uvloop，Windows 始终使用 Uvicorn 自己的默认值。`--run_hypercorn` 始终运行在 asyncio 上，而 `--run_gunicorn` 与 `--run_granian` 选择各自的事件循环并忽略本变量。v1.108.x 上不可用。[文档](./server_tuning#%E5%9C%A8%E4%BB%A3%E7%90%86%E5%B1%82%E7%BB%88%E7%BB%93-tls)
 | LITELLM_FAVICON_URL | LiteLLM UI 网站图标的自定义 URL。设置后覆盖默认图标
 | LITELLM_GEMINI_DEFAULT_MAX_OUTPUT_TOKENS | <SinceVersion v="1.108.0" /> 经代理或 Python SDK、在 Google AI Studio 或 Vertex AI（Gemini Enterprise Agent Platform）上发起、且未带输出上限的 Gemini 对话补全、文本补全或 Responses API 请求的输出 Token 预算。在会返回 continuation token 的模型上（例如 Gemini 4 Argon），[长输出](https://docs.litellm.ai/blog/gemini-4-argon#long-outputs)会越过 Google 的单请求上限继续生成直到预算用完；在其他模型上就是普通的输出上限。上限取成本映射中该模型的 `max_output_tokens`，若部署自己的 `model_info.max_output_tokens` 更低则取后者。不适用于成本映射中缺失或被列为对话模型以外类型的模型（例如图像模型）、成本映射条目把文本排除在 `supported_output_modalities` 之外的对话模型（例如 Lyria 音乐模型）、`modalities` 要求文本以外内容的请求、`extra_body` 字段里带 snake_case `generation_config` 的请求、带 `continuation_token` 续接的请求、要求 `max_tokens` 的 `/v1/messages`、`gemini/` 或 `vertex_ai/` 模型的原生 `:generateContent` 路由，以及 Vertex AI 批处理作业。请求已携带的输出上限优先，例如其自身的 `max_tokens`、`max_completion_tokens` 或 `max_output_tokens`，或部署的 `litellm_params.max_tokens`。零、负数或非整数值视为未设置。低于模型自身单请求上限的值会更早截断较短的回答，thinking token 也计入其中。较大的值会让非流式请求运行与回答等长的时间，可能超过客户端超时。它约束的是输出 Token 而非成本，因为每次续接请求都会重发提示词。默认未设置
@@ -1449,7 +1511,7 @@ Redis 协调失败或队列操作超时时，请求按剩余预算恢复普通�
 | LITELLM_LOCAL_POLICY_TEMPLATES | 设为 "true" 时使用本地备份策略模板，而非从 GitHub 拉取。策略模板默认从 https://raw.githubusercontent.com/BerriAI/litellm/main/policy_templates.json 拉取，失败时自动回退到本地备份
 | LITELLM_LOCAL_WHATS_NEW | 设为 `True` 时只使用软件包内置的 What's new 发布列表，禁用从 GitHub 的远程拉取。默认为 `False`
 | LITELLM_LOG | 为 LiteLLM 启用详细日志
-| LITELLM_MODEL_COST_MAP_URL | 拉取模型成本表数据的 URL，可以是 HTTP(S)、`s3://bucket/key`（用代理的 AWS 凭据读取，参见[保持模型价格最新](https://docs.litellm.ai/docs/proxy/keep_prices_up_to_date)）或 `gs://bucket/object`（用 Google application default credentials 读取，参见[保持模型价格最新](https://docs.litellm.ai/docs/proxy/keep_prices_up_to_date)）。默认为 https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json
+| LITELLM_MODEL_COST_MAP_URL | 拉取模型成本表数据的 URL，可以是 HTTP(S)、`s3://bucket/key`（用代理的 AWS 凭据读取，参见[保持模型价格最新](https://docs.litellm.ai/docs/proxy/keep_prices_up_to_date)）、`gs://bucket/object`（用 Google application default credentials 读取，参见[保持模型价格最新](https://docs.litellm.ai/docs/proxy/keep_prices_up_to_date)），或 `file:///absolute/path.json` <SinceVersion v="1.117.0" />（从代理所在主机读取，只能来自进程环境，参见[保持模型价格最新](https://docs.litellm.ai/docs/proxy/keep_prices_up_to_date)）。默认为 https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json
 | LITELLM_LOGGER_NAME | OTEL logger 的名称 
 | LITELLM_METER_NAME | OTEL Meter 的名称 
 | LITELLM_OTEL_INTEGRATION_ENABLE_EVENTS | 为 OTEL 可选启用语义日志（semconv 模式下为 `gen_ai.content.prompt`/`gen_ai.content.completion` 或 `gen_ai.client.inference.operation.details`）。默认 `false`。参见 [OpenTelemetry](/docs/observability/opentelemetry_integration#configuration-reference)
@@ -1458,6 +1520,7 @@ Redis 协调失败或队列操作超时时，请求按剩余预算恢复普通�
 | LITELLM_OTEL_BAGGAGE_METADATA_KEYS | <SinceVersion v="1.88.0" /> 以 `litellm.metadata.<key>` 提升到 OTEL v2 span 上的请求元数据键白名单（逗号分隔）。默认 `user_api_key_org_id,user_api_key_user_id,user_api_key_alias,user_api_key_end_user_id,requester_ip_address`。设置它会替换默认列表。调用方放在请求体 `metadata` 中的键用 `requester_metadata.<key>`。也可在 config.yaml 的 `callback_settings.otel` 下以 `baggage_metadata_keys` 设置。参见 [OpenTelemetry v2](/docs/observability/opentelemetry_v2#request-identity-on-every-span)。
 | LITELLM_OTEL_BAGGAGE_PROMOTED_KEYS | <SinceVersion v="1.88.0" /> 请求中每个 OTEL v2 span 都会打上的身份属性列表（逗号分隔）。默认 `litellm.team.id,litellm.team.alias,litellm.team.metadata,litellm.api_key.hash,gen_ai.request.model,litellm.provider.model`；也接受 `litellm.end_user.id`。设置它会替换默认列表。也可在 config.yaml 的 `callback_settings.otel` 下以 `baggage_promoted_keys` 设置。参见 [OpenTelemetry v2](/docs/observability/opentelemetry_v2#request-identity-on-every-span)。
 | LITELLM_OTEL_BAGGAGE_TEAM_METADATA_KEYS | 团队存储元数据的子键白名单（逗号分隔），作为一个 JSON 属性 `litellm.team.metadata` 提升到 OTEL v2 span 上。默认为空，即在每个子键被显式列入白名单前，不向追踪后端发送任何团队自由格式元数据。也可在 config.yaml 的 `callback_settings.otel` 下以 `baggage_team_metadata_keys` 设置。参见 [OpenTelemetry v2](/docs/observability/opentelemetry_v2#%E5%9C%A8%E5%AF%86%E9%92%A5%E4%B8%8A%E8%AE%BE%E7%BD%AE)。
+| LITELLM_OTEL_SERVER_SPAN_METADATA_KEYS | <SinceVersion v="1.117.0" /> 逗号分隔的 `spend_logs_metadata.<key>` 条目，在防护栏运行之后复制到 OTEL v2 server span 上，作为 `litellm.spend_logs_metadata.<key>`。默认为空。也可在 config.yaml 的 `callback_settings.otel` 下以 `server_span_metadata_keys` 设置。参见 [server span 上的花费日志元数据](/docs/observability/opentelemetry_v2#spend-logs-metadata-on-the-server-span)。
 | LITELLM_ENABLE_PYROSCOPE | 为 true 时启用 Pyroscope CPU 剖析。剖析数据发送到 PYROSCOPE_SERVER_ADDRESS。默认关闭。参见 [Pyroscope 剖析](/docs/proxy/pyroscope_profiling)。
 | LITELLM_ENABLE_TEAM_STALE_ALIAS_BYPASS | 设为 `true` 时，若某团队的旧版 `model_aliases` 条目把公共模型名映射到内部 `model_name_<team_id>_<uuid>` 部署，且该公共名存在团队范围内的兄弟部署，则调用前处理可跳过这次改写，让负载均衡 / `order` 在兄弟部署间生效。为向后兼容默认 `false`。参见[团队范围的模型与旧版 model_aliases](./load_balancing#team-scoped-models-and-legacy-model_aliases)。检测到过期别名且此标志关闭时，代理可能记录一次性警告。
 | PYROSCOPE_APP_NAME | 上报给 Pyroscope 的应用名称。LITELLM_ENABLE_PYROSCOPE 为 true 时必填。无默认值。
@@ -1563,6 +1626,7 @@ Redis 协调失败或队列操作超时时，请求按剩余预算恢复普通�
 | MICROSOFT_USERINFO_ENDPOINT | Microsoft SSO 的自定义 userinfo 端点 URL（覆盖默认的 Microsoft Graph userinfo 端点）
 | MODEL_COST_MAP_MAX_SHRINK_RATIO | 将拉取到的模型成本表与本地备份校验时允许的最大缩减比例。拉取到的成本表小于备份的这一比例时予以拒绝。默认 0.5
 | MODEL_COST_MAP_MIN_MODEL_COUNT | 拉取到的成本表被视为有效所需的最少模型数。默认 50
+| MODEL_INFO_CACHE_SIZE | <SinceVersion v="1.117.0" /> 每个内存中的模型信息查询缓存（定价与能力数据）最多容纳的模型数。如果代理服务的模型数超过该值，请调大它，这样 `/model/info` 之类的操作就能复用先前的查询结果。设置了 `DEFAULT_MAX_LRU_CACHE_SIZE` 时默认取该值，否则为 8192。
 | MS_TEAMS_WEBHOOK_URL | Microsoft Teams 告警的传入 webhook URL，`general_settings.alerting` 包含 `ms_teams` 时使用。参见 [MS Teams 告警](./alerting#ms-teams-webhook)
 | NEW_RELIC_APP_NAME | New Relic AI 监控集成的应用名称 |
 | NEW_RELIC_LICENSE_KEY | New Relic 认证的许可证密钥 |

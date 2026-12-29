@@ -9,6 +9,7 @@ Air-gapped and egress-restricted deployments | 物理隔离与出站受限的部
 Serve your own cost map | 自托管价格表 | 自托管价格表
 Reading the map from S3 | 从 S3 读取价格表 | 从-s3-读取价格表
 Reading the map from Google Cloud Storage | 从 Google Cloud Storage 读取价格表 | 从-google-cloud-storage-读取价格表
+Reading the map from a local file | 从本地文件读取价格表 | 从本地文件读取价格表
 Start from the full upstream file | 从完整的上游文件出发 | 从完整的上游文件出发
 When the fetch of your map fails | 当你的价格表拉取失败时 | 当你的价格表拉取失败时
 Production checklist | 生产环境检查清单 | 生产环境检查清单

@@ -57,15 +57,14 @@ general_settings:
   # Health check interval (seconds)
   health_check_interval: 300  # 5 minutes
 
-# Redis configuration (required for shared health check)
-litellm_settings:
-  cache: true
-  cache_params:
-    type: redis
+  # Redis configuration (required for shared health check)
+  coordination_redis:
     host: your-redis-host
     port: 6379
     password: your-redis-password
 ```
+
+共享健康检查运行在代理的[协调 Redis](./coordination_redis.md) 上，它与 LLM 响应缓存相互独立配置。
 
 ### 环境变量
 
@@ -81,7 +80,7 @@ export DEFAULT_SHARED_HEALTH_CHECK_LOCK_TTL=60
 
 ## 前提条件
 
-- **Redis**：跨 Pod 协调共享状态所必需
+- **Redis**：跨 Pod 协调共享状态所必需。参见[协调 Redis](./coordination_redis.md)
 - **后台健康检查**：必须启用（`background_health_checks: true`）
 - **多 Pod**：2 个及以上代理实例时收益最明显
 
@@ -244,11 +243,8 @@ general_settings:
   # Health check details
   health_check_details: true
 
-litellm_settings:
   # Redis configuration
-  cache: true
-  cache_params:
-    type: redis
+  coordination_redis:
     host: redis-cluster.example.com
     port: 6379
     password: os.environ/REDIS_PASSWORD

@@ -11,12 +11,12 @@
 
 ### 配置
 
-#### JWT 令牌有效期
+#### 令牌有效期 {#jwt-token-expiration}
 
 默认情况下，CLI 认证令牌会在 **24 小时**后过期。你可以在启动 LiteLLM 代理时设置 `LITELLM_CLI_JWT_EXPIRATION_HOURS` 环境变量来自定义这个过期时间：
 
 ```bash
-# Set CLI JWT tokens to expire after 48 hours
+# Set CLI tokens to expire after 48 hours
 export LITELLM_CLI_JWT_EXPIRATION_HOURS=48
 litellm --config config.yaml
 ```
@@ -172,7 +172,7 @@ You can now use the CLI without specifying --api-key
 
 密钥与刷新令牌都存入操作系统钥匙串（`lite login` 存密钥的同一位置），其余记录写入 `~/.litellm/token.json`（权限 `0600`）。除了 `lite login` 写入的 `base_url`、`user_id`、`user_role` 字段之外，`--pkce` 记录还包含 `expires_at`、`client_id`、`token_endpoint`、`revocation_endpoint`、`resource` 和 `team_id`，这些字段本身都不能直接换来密钥。在没有可用钥匙串的机器上，密钥与刷新令牌会退回到同一个文件，`lite login` 也会明说；一旦如此，请把 `~/.litellm/token.json` 当作敏感信息对待，因为任何能读到它的人都能用刷新令牌换出一个可用密钥。用较早版本 `lite` 完成的 `--pkce` 登录会把刷新令牌留在文件里，直到下一次 `lite` 命令读取它并移入钥匙串。
 
-密钥会在 `LITELLM_CLI_JWT_EXPIRATION_HOURS` 之后过期（默认 24 小时，见 [JWT 令牌有效期](#jwt-令牌有效期)）。过期后无需重新登录：下一个需要密钥的 `lite` 命令会用刷新令牌续期，并保存新的密钥与刷新令牌对。每次续期都会轮换刷新令牌，已用过的刷新令牌会被拒绝。
+密钥会在 `LITELLM_CLI_JWT_EXPIRATION_HOURS` 之后过期（默认 24 小时，见 [令牌有效期](#jwt-token-expiration)）。过期后无需重新登录：下一个需要密钥的 `lite` 命令会用刷新令牌续期，并保存新的密钥与刷新令牌对。每次续期都会轮换刷新令牌，已用过的刷新令牌会被拒绝。
 
 ### 从其他工具使用凭据
 
@@ -230,7 +230,17 @@ lite logout
 
 重新登录（无论用 `lite login --pkce` 还是经典的 `lite login`）会对被替换的记录做同样的处理：先保存新凭据，再吊销上一次登录的刷新令牌，因此一旦你再次登录，旧副本 `token.json` 中的刷新令牌就无法续期。如果吊销时无法连接代理，登录仍会成功并明说这一点。
 
-管理员无法从仪表板吊销 `--pkce` 登录；只有持有者的 `lite logout` 能截断刷新令牌。每次续期都会在代理上重新读取该用户，因此停用该用户或把他移出团队会让下一次续期失败，密钥会在 `LITELLM_CLI_JWT_EXPIRATION_HOURS` 内耗尽。续期被拒绝时，`lite auth print-token` 以及其他所有 `lite` 命令都会把代理给出的原因打印到 stderr；密钥耗尽后，它们会提示你重新运行 `lite login --pkce`。
+### 以管理员身份结束用户会话
+
+`lite login` 的密钥在虚拟密钥表中没有对应行，因此封锁或删除该用户的虚拟密钥不会让它失效。它的花费会显示在密钥别名 `cli-session-<user_id>` 之下（这只是个标签，不是一把可以封锁的密钥）。使用该密钥发出的每个请求都会改为在代理上重新读取该用户及其团队归属 <SinceVersion v="1.103.0" />。如果把用户从密钥归属的团队中移除（`POST /team/member_delete`，该操作同时会删除他在该团队拥有的虚拟密钥），那么他的下一个请求会得到 `403`。如果用户被删除（`POST /user/delete`，同时删除其虚拟密钥与团队归属），或者内部用户经由 [SCIM](../tutorials/scim_litellm) 被停用（`active: false`），那么下一个请求会得到 `401`。管理界面里的移除团队成员与删除用户调用的正是这些路由。用刷新令牌续期也会以 `400 invalid_grant` 失败。在更早的版本中，团队移除或用户删除之后只有续期会被拒绝，因此密钥会继续工作，直到 `LITELLM_CLI_JWT_EXPIRATION_HOURS` 过期。
+
+真正处理你这处变更的 worker 会立即应用它。其余 worker 和副本只有在代理配有用于协调的 Redis（`general_settings.coordination_redis`、带 Redis 的 `litellm_settings.cache`，或按[多个 worker 或副本](#多个-worker-或副本)所述的 `REDIS_*` 环境变量）时，才会丢弃自己缓存的用户副本。只有 `router_settings` 里的 Redis 不够；没有协调 Redis 时，它们会继续接受该密钥，最长可达 `general_settings.user_api_key_cache_ttl`（默认 60 秒）。
+
+把用户移出团队只会让这把密钥失效，并切断该用户与团队的关联，但他仍然拥有访问权限。他可以再次登录，拿到一把不属于任何团队的密钥，直接使用其用户记录上的模型。在开启 `auto_enroll: true` 的 Claude Code 网关上，他下一次登录网关时会被重新加回团队。要真正切断一个开发者，你需要删除该用户，或（对内部用户）将其停用。只在 IdP 里停用用户并不会结束会话，因为代理检查的是自己的用户行；只有当你用 SCIM 或 [LDAP 同步](./ldap_sync) 在 LiteLLM 里停用他时，这才奏效。
+
+这些操作都不会真正吊销登录本身。如果你在密钥仍有效时（或在自登录时签发刷新令牌、或最近一次续期起的 14 天窗口内）简单地把变更撤回，密钥会重新生效并继续续期，不过因团队移除而删除的虚拟密钥不会恢复。定时团队同步或网关自动注册把用户拉回团队时也是如此。要永久结束一次登录，你必须让用户持续处于移除、删除或停用状态。只有持有者本人能吊销刷新令牌（通过 `lite logout` 或重新登录）。
+
+续期被拒绝时，`lite auth print-token` 以及其他所有 `lite` 命令都会把代理给出的原因打印到 stderr；密钥耗尽后，它们会提示你重新运行 `lite login --pkce`。
 
 ### 多个 worker 或副本
 

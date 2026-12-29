@@ -97,7 +97,7 @@ curl -s http://localhost:4000/model/cost_map/source \
 
 价格表位于 LiteLLM 仓库中的 [model_prices_and_context_window.json](https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json)，我们会随新模型和新价格例行更新它。代理会在启动时、`POST /reload/model_cost_map` 时以及已设置重载计划的触发时点（例如 `POST /schedule/model_cost_map_reload?hours=6`，参见[推荐配置方案](https://docs.litellm.ai/docs/proxy/keep_prices_up_to_date#the-recommended-setup)）从 `raw.githubusercontent.com` 下载它。在物理隔离的部署中该下载会失败，LiteLLM 会回退到随你安装版本附带的表。这份副本冻结在发布时刻，因此之后发布的模型不会出现在提供商列表和管理界面的模型选择器中，对它们的请求按 $0 计价。
 
-客户通常用以下三种方式之一处理。最简单的是在出站规则中放行 `https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json`，让下载成功，然后开启重载计划，这样新模型无需重启即可出现。如果不允许任何出站访问，就按计划把文件从我们的仓库镜像到内部仓库或存储桶，并把 `LITELLM_MODEL_COST_MAP_URL` 指向镜像，做法见[自托管价格表](https://docs.litellm.ai/docs/proxy/keep_prices_up_to_date#serve-your-own-cost-map)。如果你只关心少数几个模型，可以订阅 [models.litellm.ai/changelog](https://models.litellm.ai/changelog) 的 RSS 源（源地址是 `https://models.litellm.ai/changelog.xml`，`?providers=` 和 `?models=` 可以缩小范围），在你使用的模型被收录或调价时更新镜像或[按部署定价](./custom_pricing)。
+客户通常用以下三种方式之一处理。最简单的是在出站规则中放行 `https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json`，让下载成功，然后开启重载计划，这样新模型无需重启即可出现。如果不允许任何出站访问，就按计划把文件从我们的仓库镜像到内部仓库或存储桶，并把 `LITELLM_MODEL_COST_MAP_URL` 指向镜像（做法见[自托管价格表](https://docs.litellm.ai/docs/proxy/keep_prices_up_to_date#serve-your-own-cost-map)），或者随代理附带一份经过审核的副本，并用 [`file://` URL](https://docs.litellm.ai/docs/proxy/keep_prices_up_to_date#reading-the-map-from-a-local-file) 把该变量指向它。如果你只关心少数几个模型，可以订阅 [models.litellm.ai/changelog](https://models.litellm.ai/changelog) 的 RSS 源（源地址是 `https://models.litellm.ai/changelog.xml`，`?providers=` 和 `?models=` 可以缩小范围），在你使用的模型被收录或调价时更新镜像或[按部署定价](./custom_pricing)。
 
 无论选择哪种方式，首次部署后都应检查 `GET /model/cost_map/source`。当代理仍在使用内置副本时，它会报告 `source: "local"` 和一个 `fallback_reason`。要刻意跳过下载、直接使用内置副本，可以设置 `LITELLM_LOCAL_MODEL_COST_MAP=True` 或开启[离线模式](./outbound_requests)。
 
@@ -111,9 +111,11 @@ export LITELLM_MODEL_COST_MAP_URL="https://your-host.example.com/model_prices.js
 export LITELLM_MODEL_COST_MAP_URL="s3://my-bucket/prices/model_prices.json"
 # or from a private Google Cloud Storage bucket
 export LITELLM_MODEL_COST_MAP_URL="gs://my-bucket/prices/model_prices.json"
+# or from a file on the proxy's own host
+export LITELLM_MODEL_COST_MAP_URL="file:///etc/litellm/model_prices.json"
 ```
 
-代理会在启动时以 5 秒超时拉取该表，因此这个变量必须在代理启动前就设置在它的环境中（`.env` 文件、`docker run -e` 或 Kubernetes 的 `env:` 块）；在 `config.yaml` 的 `environment_variables` 下设置就太晚了。URL 可以是 HTTP(S)、`s3://` 或 `gs://`；不支持 `file://` 路径。如果要完全离线运行，可设置 `LITELLM_LOCAL_MODEL_COST_MAP=True`，它会跳过拉取并使用随包附带的备份表（`litellm/model_prices_and_context_window_backup.json`），你可以在自己的镜像中覆盖这个文件。
+代理会在启动时以 5 秒超时拉取该表，因此这个变量必须在代理启动前就设置在它的环境中（`.env` 文件、`docker run -e` 或 Kubernetes 的 `env:` 块）；在 `config.yaml` 的 `environment_variables` 下设置就太晚了。URL 可以是 HTTP(S)、`s3://`、`gs://` 或 `file://` <SinceVersion v="1.117.0" />。如果要完全离线运行，可设置 `LITELLM_LOCAL_MODEL_COST_MAP=True`，它会跳过拉取并使用随包附带的备份表（`litellm/model_prices_and_context_window_backup.json`），你可以在自己的镜像中覆盖这个文件。
 
 ### 从 S3 读取价格表
 
@@ -144,6 +146,18 @@ S3 错误不会重试。启动时若凭据缺失、出现 `AccessDenied` 或 `No
 HTTP 429 和 5xx 响应会重试，获取访问令牌失败也会重试，因为新启动的 GKE Pod 的元数据服务器在最初几秒可能拒绝请求。启动时，代理会在后台重试期间先提供内置表，然后安装存储桶中的表。401、403 或 404 不会重试；启动时回退到内置表并在 `fallback_reason` 中记录状态（例如 `Remote fetch failed: HTTP 403 from gs://my-bucket/prices/model_prices.json`），重载则保持当前表不变。
 
 设置 `STORAGE_EMULATOR_HOST` 后，拉取会指向该模拟器而非 `storage.googleapis.com`，且不发送凭据，与 Google 自家存储客户端的行为一致。不带协议的值（如 `localhost:4443`）会被读作 `http://localhost:4443`。对象名在第一个 `?` 或 `#` 处截断，因此包含这两个字符的对象名，以及 gsutil 的 `#generation` 后缀，均不受支持。
+
+### 从本地文件读取价格表
+
+<SinceVersion v="1.117.0" />
+
+`file://` URL 会从代理自己的文件系统读取价格表，因此物理隔离的代理完全不需要网络访问，就能使用一份经过审核的副本。路径必须是绝对路径（例如 `file:///etc/litellm/model_prices.json`）。`file://localhost/etc/litellm/model_prices.json` 这种形式也可以工作，路径中的 `%20` 会被读作空格。相对路径（例如 `file:model_prices.json`）以及指向其他主机的 URL 都会被拒绝。
+
+LiteLLM 会在代理处理第一个请求之前读取该文件（而不是像远程 URL 那样放在后台读取）。每个 uvicorn worker 在启动时最多等待 1 秒，超时仍未读到文件就会先提供服务自带的表。`POST /reload/model_cost_map`、计划重载以及 Rust 网关则会等待完整的 5 秒拉取超时。每次重载都会重新读取该文件，因此你可以就地编辑它，然后触发一次重载即可在不重启的情况下更改价格。
+
+该文件会经过与下载的表相同的校验（参见[从完整的上游文件出发](https://docs.litellm.ai/docs/proxy/keep_prices_up_to_date#start-from-the-full-upstream-file)），任何超过 100 MiB 的文件都会被拒绝。文件缺失、不可读或被拒绝时，代理在启动时会停留在内置表上（重载之后则停留在当前表），`GET /model/cost_map/source` 会在 `fallback_reason` 中给出原因。文件加载成功后，同一端点会报告 `"source": "remote"`，并附上 `file://` URL 以及该文件的 git blob id 作为 `source_revision`。
+
+URL 要设置在代理的进程环境中。保存在 `config.yaml` 的 `environment_variables` 下或数据库中的 `file://` URL 会被忽略，因此仅有管理界面或配置 API 的访问权限，并不能把代理指向其所在主机上的某个文件。[离线模式](./outbound_requests)仍会读取 `file://` URL，因为它不需要任何网络；而 `LITELLM_LOCAL_MODEL_COST_MAP=True` 仍然优先，会提供内置副本。`litellm.register_model()` 同样接受 `file://` URL（包括离线模式下）。
 
 ### 从完整的上游文件出发
 

@@ -11,7 +11,7 @@ import Image from '@theme/IdealImage';
 
 :::tip 使用你的 ChatGPT 订阅
 
-想保留自己的 ChatGPT 登录并让它经过网关，请按 [ChatGPT 订阅配置](https://docs.litellm.ai/docs/tutorials/openai_codex_byok)操作。该流程会另发一个 LiteLLM 密钥，并保留你的 Codex 订阅认证。在[原生路由](https://docs.litellm.ai/docs/tutorials/openai_codex_byok)下，Codex 的 `/model` 选择器会同时显示 ChatGPT 的模型和你的密钥可用的其他 LiteLLM 模型。
+想保留自己的 ChatGPT 登录并让它经过网关，请按 [ChatGPT 订阅配置](https://docs.litellm.ai/docs/tutorials/openai_codex_byok)操作。该流程会另发一个 LiteLLM 密钥，并保留你的 Codex 订阅认证。在[原生路由](https://docs.litellm.ai/docs/tutorials/openai_codex_byok)下，Codex 的 `/model` 选择器会同时显示 ChatGPT 的模型和你的密钥可用的其他 LiteLLM 模型。如果想要零配置、不需要 Docker 和 Postgres 的本地环境，运行 `litellm --local` 和 `lite codex --local`（参见[本地快速上手](./local_quick_start.md)）。
 
 :::
 

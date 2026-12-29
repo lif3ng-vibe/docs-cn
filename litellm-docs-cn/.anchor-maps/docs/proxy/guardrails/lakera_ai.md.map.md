@@ -6,4 +6,5 @@ Supported values for `mode` | `mode` 的可取值 | mode-的可取值
 2. Start LiteLLM Gateway | 2. 启动 LiteLLM 网关 | 2-启动-litellm-网关
 3. Test request | 3. 测试请求 | 3-测试请求
 Supported Params | 支持的参数 | 支持的参数
+When Lakera returns an error | Lakera 返回错误时 | lakera-返回错误时
 Advisory mode | Advisory 模式 | advisory-模式

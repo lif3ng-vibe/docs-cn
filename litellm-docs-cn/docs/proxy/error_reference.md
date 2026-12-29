@@ -55,7 +55,7 @@
 
 <SinceVersion v="1.110.0" />
 
-服务 Anthropic Messages API 的路由会用 [Anthropic 的错误格式](https://docs.claude.com/en/api/errors)返回网关自身的错误，因此 Anthropic SDK 和 Claude Code 读这些错误的方式与读 Anthropic 返回的错误完全一致。这些路由是 `/v1/messages`、`/v1/messages/count_tokens`、`/claude_code_gateway` 下的同两个路由，以及 `/anthropic/` 下的所有路由。模型列表路由（`/v1/models`、`/models` 和 `/claude_code_gateway/v1/models`）只在请求携带 `anthropic-version` 头时才使用这种格式，否则保持 OpenAI 响应体。其余所有路由都保持上文所述的 OpenAI 响应体。[流式错误](#流式错误)讲述了这些路由上的流式请求如何失败。
+服务 Anthropic Messages API 的路由会用 [Anthropic 的错误格式](https://docs.claude.com/en/api/errors)返回网关自身的错误，因此 Anthropic SDK 和 Claude Code 读这些错误的方式与读 Anthropic 返回的错误完全一致。这些路由是 `/v1/messages`、`/v1/messages/count_tokens`、`/claude_code_gateway` 下的同两个路由，以及 `/anthropic/` 下的所有路由。模型列表路由（`/v1/models`、`/models` 和 `/claude_code_gateway/v1/models`）只在请求携带 `anthropic-version` 头时才使用这种格式，否则保持 OpenAI 响应体。自 v1.117.0 起，同一个头也会让这些根下的单次模型查询（例如 `/v1/models/{model_id}`）以及 `/v1/skills` 及其子路由采用这种格式，这样 Anthropic SDK 的 `models.retrieve()` 和 skills 调用也能读到错误类型。此时这些路由上的请求校验错误是一个 422 `invalid_request_error`，message 拼接了无效字段，取代 FastAPI 的 `detail` 列表。`/v1/models` 下的 Gemini 路由（`generateContent`、`streamGenerateContent` 和 `countTokens`）以及 `/v1/skills/{skill_id}/archive` 下载，无论是否带这个头都保持各自的响应体。其余所有路由都保持上文所述的 OpenAI 响应体。[流式错误](#流式错误)讲述了这些路由上的流式请求如何失败。
 
 一个预算为零的密钥带上 `x-request-id: req-docs-check-1` 头调用 `/v1/messages` 时，会得到如下响应体，状态码与它在 `/v1/chat/completions` 上拿到的 422 相同：
 
@@ -111,7 +111,7 @@
 | 408 及其他 5xx | `api_error` |
 | 其他 4xx（例如预算拒绝的 422） | `invalid_request_error` |
 
-模型访问拒绝在这些路由上返回 404 `not_found_error` <SinceVersion v="1.117.0" />（Anthropic 自己的 API 对不提供服务的模型名返回的也是这个状态码）。适用于无权使用所请求模型的密钥、团队、用户、客户、组织、项目或智能体（agent），以及 teams、角色或 scopes 不允许该模型的 JWT。`error.litellm_error_type` 仍会标明网关类型（如 `team_model_access_denied` 或 `customer_model_access_denied`）。自 1.117.0 起，teams 不允许该模型的 JWT 在所有路由上都得到 `team_model_access_denied`，角色或 scopes 不允许的得到 `key_model_access_denied`（旧版本返回 `auth_error`）。Claude Code（在 2.1.337 和 2.1.341 上验证过）会把 `apiKeyHelper` 密钥收到的 403 当作过期凭证，并连续几分钟重新运行该 helper；收到 404 时只显示一次自己的提示（让用户用 `/model` 换一个模型），之后不再重试。旧版本返回的是 403（1.85.0 之前，密钥、团队、用户、组织和项目的拒绝返回 401），因此凡是捕获 Anthropic SDK `PermissionDeniedError` 来处理模型拒绝的代码，从 1.117.0 起还必须捕获 `NotFoundError`；只要还有代理运行旧版本，就应该两者都捕获。OpenAI 形态的路由对代理自身拒绝的模型仍返回 403。经 Anthropic 路由把请求转发给另一个 LiteLLM 代理时，转发方会在所有路由上原样返回那个代理的 404。
+模型访问拒绝在这些路由上返回 404 `not_found_error` <SinceVersion v="1.117.0" />（Anthropic 自己的 API 对不提供服务的模型名返回的也是这个状态码）。适用于无权使用所请求模型的密钥、团队、用户、客户、组织、项目或智能体（agent），以及 teams、角色或 scopes 不允许该模型的 JWT。`error.litellm_error_type` 仍会标明网关类型（如 `team_model_access_denied` 或 `customer_model_access_denied`）。自 1.117.0 起，teams 不允许该模型的 JWT 在所有路由上都得到 `team_model_access_denied`，角色或 scopes 不允许的得到 `key_model_access_denied`（旧版本返回 `auth_error`）。Claude Code（在 2.1.337 和 2.1.341 上验证过）会把 `apiKeyHelper` 密钥收到的 403 当作过期凭证，并连续几分钟重新运行该 helper；收到 404 时只显示一次自己的提示（让用户用 `/model` 换一个模型），之后不再重试。旧版本返回的是 403（1.85.0 之前，密钥、团队、用户、组织和项目的拒绝返回 401），因此凡是捕获 Anthropic SDK `PermissionDeniedError` 来处理模型拒绝的代码，从 1.117.0 起还必须捕获 `NotFoundError`；只要还有代理运行旧版本，就应该两者都捕获。OpenAI 形态的路由对代理自身拒绝的模型仍返回 403。skills 路由和单次模型查询在模型拒绝时也保持不带 `anthropic-version` 头时的状态码，这个头只改变响应体。经 Anthropic 路由把请求转发给另一个 LiteLLM 代理时，转发方会在所有路由上原样返回那个代理的 404。
 
 `/anthropic/` 路由没有 Messages 处理器，因此网关在这些路由上的自身错误（包括限流）都按上表映射，并携带 `error.litellm_error_type`。
 
@@ -150,6 +150,7 @@
 | `reset_at` | 网关限流 | 被超出的窗口重置的 UTC 时间戳 |
 | `x-litellm-key-rpm-limit`、`x-litellm-key-max-budget`、`x-litellm-key-spend` | 认证后的大多数失败 | 调用所用密钥的配置上限与当前花费，可据此确认瓶颈是否在密钥本身 |
 | `x-litellm-timeout` | 请求已到达某个部署（deployment）后的失败 | 该调用生效的超时值，单位为秒 |
+| `x-should-retry` | 提供商可能已创建成功的 file、batch、video、character 或 container 创建请求 | 恒为 `false`。OpenAI SDK 看到它会跳过自动重试。见[可能已存在的创建请求](#可能已存在的创建请求) |
 
 有三类响应头只出现在成功响应上，不要把失败处理逻辑建立在它们之上：`llm_provider-*`（上游自己的响应头，加前缀后原样转发）、`x-ratelimit-*`（上游的速率限制计数），以及 `x-litellm-attempted-retries` / `x-litellm-attempted-fallbacks`（成功前经历了多少次重试和回退跳转）。
 
@@ -319,6 +320,50 @@ except litellm.RateLimitError as e:
 回退细节由 `litellm.expose_router_debug_in_errors` 附加，默认开启。将其设为 `False` 即可从返回给调用方的 message 中剥离路由细节，包括已配置的回退目标名。重试次数会单独附加，形如 `LiteLLM Retried: 2 times, LiteLLM Max Retries: 2`。
 
 *成功*的回退在响应体中不可见，响应就是普通的 200。可以从 `x-litellm-attempted-fallbacks` 响应头检测到它；`x-litellm-model-group` 则标明实际承接请求的模型组。这两个响应头只在成功时存在，失败的链路只能靠 `error.message` 或网关日志还原。
+
+### 可能已存在的创建请求
+
+<SinceVersion v="1.113.0" />
+
+提供商可能已经创建成功的请求不会被重试，也不会回退。这包括：等待提供商应答时超时的创建请求、发出之后断开连接的创建请求，以及没带 `x-should-retry: true` 却收到 504、或带 `x-should-retry: false` 却收到 408 或 5xx 的创建请求。还包括：上传到某个模型组、但该组里另一个部署已经创建过的文件；LiteLLM 无法读取应答的 video/character/container 创建请求（返回 502）；以及提供商已创建、而 LiteLLM 既无法记录也无法取消的托管批处理 <SinceVersion v="1.117.0" />。哪些失败仍会重试，见[超时的创建请求只发送一次](/docs/proxy/reliability#creates-that-time-out-are-sent-once)。网关会按错误本应具有的状态码返回。对超时而言，该状态码在向 OpenAI 或 Azure 创建文件或批处理时是 500，在其他提供商（Mistral 等）以及 video 和 container 创建上是 408，因此请依据 `x-should-retry: false` 响应头而非状态码来判断。网关会加上这个头，并在 `error.message` 末尾附上一条说明。在 `enable_loadbalancing_on_batch_endpoints` 下各行指明某个模型组的文件上传，以及发送到模型组的 video 或 container 创建，还会在该说明之前多出 `LiteLLM: model group '<name>' failed with the error above. No fallback was attempted.`。批处理创建和用 `model` 字段指明所属组的上传则不会。下面是在无数据库代理上向 OpenAI 上传文件超时的例子：
+
+```json
+{
+  "error": {
+    "message": "Request timed out.\n\nThe provider may already have created this file, so check your newest files before you send it again",
+    "type": "internal_server_error",
+    "param": null,
+    "code": "500"
+  }
+}
+```
+
+在无数据库的代理上，请先在发送目标提供商处列出最近的文件或批处理，确认实际想创建的那一个，再重新发送。直接调用 `GET /v1/files` 或 `GET /v1/batches` 列出的是 OpenAI 账户。要列出 Azure 上传，可用 `GET /azure/v1/files` 或 `GET /v1/files?custom_llm_provider=azure`。这些列表路由不会读取 `files_settings`：它们列出的是调用方团队或密钥可用的该提供商某个部署的账户，否则使用该提供商的环境变量（如 `AZURE_API_KEY` 和 `OPENAI_API_KEY`）。因此两个密钥可能列出不同的账户。如果 `files_settings` 或模型组上传把创建请求发到了另一个账户，就需要通过该提供商自己的 API 去那个账户查看。如果 `enable_loadbalancing_on_batch_endpoints` 依据文件各行把上传路由到某个模型组，那么文件到达提供商时名为 `modified_file.jsonl`，所以要按这个文件名和上传时间查找。
+
+在有数据库的代理上，调用方的文件和批处理列表展示的是 LiteLLM 已记录的内容，超时的创建请求不会有记录。因此文件或批处理的说明文字会因调用者身份而异 <SinceVersion v="1.117.0" />。旧版本在所有代理上都使用无数据库版本的说明。代理管理员（`proxy_admin` 或 `proxy_admin_viewer`）会被提示去提供商自己的文件或批处理列表里查看。其他调用方则被告知该文件不会出现在自己的列表里，可以重新发送以获得可用的文件 id；如果是批处理，则应让 LiteLLM 管理员去提供商处查找（因为第二次发送可能把批处理跑两次）。只有 `proxy_admin` 能在 `GET /v1/containers` 中看到超时创建请求留下的容器，因此收到容器说明的其他调用方应让 LiteLLM 管理员去查找。
+
+video、character 和 container 创建请求在所有代理上都会附加各自的说明 <SinceVersion v="1.116.0" />（最早出现在 `v1.116.0-rc.1`）。下面就是这些说明，便于在日志里按其匹配：
+
+```text
+# file, no database
+The provider may already have created this file, so check your newest files before you send it again
+# batch, no database
+The provider may already have created this batch, so check your newest batches before you send it again
+# file, database, not an admin
+The provider may already have created this file, but LiteLLM has no record of it, so it will not show in your file list. Send it again to get a file id you can use
+# batch, database, not an admin
+The provider may already have created this batch, but LiteLLM has no record of it, so it will not show in your batch list and you cannot cancel it here. Ask your LiteLLM admin to look for it at the provider before you send it again, since a second send may run it twice
+# file, database, admin
+The provider may already have created this file, but LiteLLM has no record of it, so your file list here may not show it. Check the provider's own file list before you send it again
+# batch, database, admin
+The provider may already have created this batch, but LiteLLM has no record of it, so it will not show in your batch list. Look for it at the provider before you send it again, since a second send may run it twice
+# video
+The provider may already have created this video, so check with the provider before you send it again
+# character
+The provider may already have created this character, so check with the provider before you send it again
+# container
+The provider may already have created this container, so check your newest containers before you send it again
+```
 
 ## 流式错误
 

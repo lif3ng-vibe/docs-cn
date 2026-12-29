@@ -47,7 +47,7 @@ model_info:
 
 ## 费率的生效方式
 
-低谷费率会直接取代原本适用的费率，而不是在原有费率上打折。分层的 `above_{N}k` 定价也不例外：时段生效期间，整个请求都按统一的低谷费率计费。该块支持 `input_cost_per_token`、`output_cost_per_token`、`output_cost_per_reasoning_token`、`cache_read_input_token_cost` 与 `cache_creation_input_token_cost`，任何一项未设置时回退到标准费率。`output_cost_per_reasoning_token` 未设置时，推理 token 的计费方式与时段之外一致：模型有专门的推理费率就按该费率计，否则按输出费率计，低谷时段同样适用。1 小时以上的缓存创建费率（`cache_creation_input_token_cost_above_1hr`）始终不受影响。
+低谷费率会直接取代原本适用的费率，而不是在原有费率上打折。分层的 `above_{N}k` 定价也不例外：时段生效期间，整个请求都按统一的低谷费率计费。该块支持 `input_cost_per_token`、`output_cost_per_token`、`output_cost_per_reasoning_token`、`cache_read_input_token_cost` 与 `cache_creation_input_token_cost`，任何一项未设置时回退到标准费率。`output_cost_per_reasoning_token` 未设置时，推理 token 的计费方式与时段之外一致：模型有专门的推理费率就按该费率计，否则按输出费率计，低谷时段同样适用。模型自己的 1 小时以上缓存创建费率（`cache_creation_input_token_cost_above_1hr`）始终不受影响。没有该费率的模型，其 1 小时以上的写入按输入费率的两倍与其缓存创建费率的 1.6 倍中较高者计费，当该费率为 0 时按 0 计，因此在时段内，这类写入会遵循低谷费率。
 
 请求按其完成时刻计价：以标准费率开始、在时段内完成的请求整笔按低谷费率计费，而跨越时段结束边界的请求整笔按标准费率计费。
 

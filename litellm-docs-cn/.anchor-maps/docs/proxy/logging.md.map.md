@@ -3,9 +3,11 @@ Getting the LiteLLM Call ID | 获取 LiteLLM 调用 ID | 获取-litellm-调用-i
 Logging Features | 日志功能 | 日志功能
 Redact Messages, Response Content | 脱敏消息与响应内容 | 脱敏消息与响应内容
 Redacting UserAPIKeyInfo | 脱敏 UserAPIKeyInfo | 脱敏-userapikeyinfo
+MCP tool calls | MCP 工具调用 | mcp-工具调用
 Disable Message Redaction | 关闭消息脱敏 | 关闭消息脱敏
 Drop files, images, and audio from logs | 从日志中去除文件、图片与音频 | 从日志中去除文件、图片与音频
 Turn off all tracking/logging | 关闭所有追踪与日志 | 关闭所有追踪与日志
+Keep metrics and spend for `no-log` requests | 为 `no-log` 请求保留指标与花费 | 为-no-log-请求保留指标与花费
 ✨ Dynamically Disable specific callbacks | ✨ 动态禁用指定回调 | -动态禁用指定回调
 ✨ Conditional Logging by Virtual Keys, Teams | ✨ 按虚拟密钥与团队条件启用日志 | -按虚拟密钥与团队条件启用日志
 What gets logged? | 会记录哪些内容？ | 会记录哪些内容

@@ -50,8 +50,8 @@ JWT 凭证使用 [RFC 7519](https://www.rfc-editor.org/rfc/rfc7519.html) 定义�
 | 作用域 | 授权内容 | 默认角色 |
 | --- | --- | --- |
 | `dataplanes:read` | 读取注册表条目、检查数据平面健康状况并查看生效身份。 | `admin`, `editor`, `viewer` |
-| `fleet:read` | 跨数据平面列出模型与团队，并读取纳管团队的状态。 | `admin`, `editor`, `viewer` |
-| `fleet:write` | 纳管现有团队并设置其期望预算。 | `admin` |
+| `fleet:read` | 跨数据平面列出模型与团队，读取纳管团队的状态，并报告机群漂移。 | `admin`, `editor`, `viewer` |
+| `fleet:write` | 纳管现有团队、设置其期望预算，并删除或释放受管理的机群资源。 | `admin` |
 | `usage:read` | 读取用量汇总、每日用量与花费最高的对象。 | `admin`, `editor`, `viewer`, `usage_viewer` |
 | `proxy:read` | 将 `GET` 和 `HEAD` 请求转发到受支持的数据平面管理路由。 | `admin`, `editor`, `viewer` |
 | `proxy:write` | 将 `POST`、`PUT`、`PATCH` 和 `DELETE` 请求转发到受支持的数据平面管理路由。 | `admin`, `editor` |
@@ -218,9 +218,23 @@ PUT 或 DELETE 成功即确认持久化完成，但实时读取与权限检查�
 
 省略某个预算字段表示不管理它。使用 `null` 可以清除字段；`max_budget: 0` 表示零预算。协调器会读取每个团队，只更新有差异的字段。保持相同的 `budget_duration` 会保留现有的重置计划。区域侧的预算校验仍然生效。
 
-状态在修订版本应用之前为 `pending`；数据平面无法读取时为 `unreachable`；受管理的值匹配时为 `applied`；应用之后本地修改改变了受管理的值则为 `drifted`。漂移仅用于报告。要重新应用期望值，请提交新的 PUT。机群团队不支持创建、删除或花费协调。
+状态在修订版本应用之前为 `pending`；数据平面无法读取时为 `unreachable`；受管理的值匹配时为 `applied`；应用之后本地修改改变了受管理的值则为 `drifted`。<SinceVersion v="1.115.0" /> 协调会覆盖对受管理团队预算的区域侧修改。要保留一项修改，请在控制平面上更新预算，而不是在数据平面上。
 
 如果控制平面在某次区域更新已提交但尚未记录进度时停止，重试时会重新读取该团队，并在值一致时跳过写入。在此窗口内进行的本地修改可能在重试时被覆盖一次。
+
+### 释放、删除或检查漂移
+
+<SinceVersion v="1.115.0" />
+
+这些操作适用于受管理的团队、模型和虚拟密钥。在下方的路径中，把 `{resource}` 替换为 `teams`、`models` 或 `keys`。
+
+| 方法 | 路径 | 所需作用域 | 行为 |
+| --- | --- | --- | --- |
+| `POST` | `/api/v1/fleet/{resource}/{fleet_id}/release` | `fleet:write` | 停止管理区域资源但不删除它们。发送 `dataplanes` 列表以释放选定的目标，或发送空列表以释放全部。 |
+| `DELETE` | `/api/v1/fleet/{resource}/{fleet_id}` | `fleet:write` | 返回 `202` 并在每个目标上排队删除。删除团队还会在数据平面上删除其密钥。 |
+| `GET` | `/api/v1/fleet/drift` | `fleet:read` | 报告可见数据平面上的缺失资源、变更字段和协调状态。只有具备 `fleet:write` 的调用者才能看到未纳管的资源。响应包含 `items`、`partial` 和 `unreachable`。 |
+
+要停止在某目标上管理某个模型或密钥、但保留该区域资源，请使用释放。从资源的期望状态中移除该目标则会改为排队删除。
 
 ### 用量 {#usage}
 

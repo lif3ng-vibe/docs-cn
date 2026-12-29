@@ -143,6 +143,25 @@ guardrails:
       }
 ```
 
+`plugins_used` 会替换[默认使用的配置](#默认使用的配置)中的列表。省略它即可保留默认值。
+
+若想保留默认值但关掉其中几个检测器，把它们列在 `plugins_removed` 下：
+
+```yaml
+guardrails:
+  - guardrail_name: "hide-secrets"
+    litellm_params:
+      guardrail: "hide-secrets"
+      mode: "pre_call"
+      detect_secrets_config: {
+        "plugins_removed": [
+          {"name": "Base64HighEntropyString"}
+        ]
+      }
+```
+
+如果同时设置了 `plugins_used`，则会从你自己的列表中移除。匹配不到任何检测器的名称，或不是 `{"name": ...}` 条目列表的 `plugins_removed`，都会被忽略并在代理日志中记录一条警告。
+
 **2. 启动代理**
 
 带上 `--detailed_debug` 可获得更详细的日志，仅建议在开发环境使用。
@@ -236,7 +255,7 @@ _default_detect_secrets_config = {
         },
         {
             "name": "BittrexDetector",
-            "path": _custom_plugins_path + "/beamer_api_token.py",
+            "path": _custom_plugins_path + "/bittrex.py",
         },
         {
             "name": "BitbucketDetector",
@@ -244,7 +263,7 @@ _default_detect_secrets_config = {
         },
         {
             "name": "BeamerApiTokenDetector",
-            "path": _custom_plugins_path + "/bittrex.py",
+            "path": _custom_plugins_path + "/beamer_api_token.py",
         },
         {
             "name": "ClojarsApiTokenDetector",

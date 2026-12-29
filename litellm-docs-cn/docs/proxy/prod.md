@@ -1,6 +1,6 @@
 ---
 title: 生产环境最佳实践
-description: 在生产环境运行 LiteLLM 的检查清单：配置、容量规划与 worker、Redis，以及数据库与迁移。
+description: 在生产环境运行 LiteLLM 的检查清单：安全基线、配置、容量规划与 worker、Redis，以及数据库与迁移。
 ---
 
 import Tabs from '@theme/Tabs';
@@ -10,7 +10,7 @@ import GitHubSourceCard from '@site/src/components/GitHubSourceCard';
 
 # 生产环境最佳实践
 
-上线之前请通读本页。内容涵盖生产环境配置、机器规格与 worker 策略、Redis，以及数据库与迁移；各小节相互独立，你也可以把它当作现有部署的检查清单。关于 Postgres 和 Redis 实例本身该开多大（含 AWS、Azure、GCP 的实例推荐），参见[数据库容量规划](./db_sizing.md)与 [Redis 容量规划](./redis_sizing.md)。关于更深入的容器调优，例如替代服务器、在代理侧终结 TLS、keepalive、从对象存储加载配置，参见[服务器调优](./server_tuning.md)。
+上线之前请通读本页。内容涵盖安全基线、生产环境配置、机器规格与 worker 策略、Redis，以及数据库与迁移；各小节相互独立，你也可以把它当作现有部署的检查清单。完整的安全加固清单（RBAC、SSO/JWT、禁用环境凭据登录、Secure cookies 与上传限制），请结合[安全最佳实践](./security_best_practices.md)一起通读。关于 Postgres 和 Redis 实例本身该开多大（含 AWS、Azure、GCP 的实例推荐），参见[数据库容量规划](./db_sizing.md)与 [Redis 容量规划](./redis_sizing.md)。关于更深入的容器调优，例如替代服务器、在代理侧终结 TLS、keepalive、从对象存储加载配置，参见[服务器调优](./server_tuning.md)。
 
 <GitHubSourceCard
   items={[
@@ -29,6 +29,17 @@ import GitHubSourceCard from '@site/src/components/GitHubSourceCard';
   ]}
 />
 
+## 安全
+
+在承接生产流量之前，先落实这些基线控制项。完整的加固指南见[安全最佳实践](./security_best_practices.md)。
+
+- **不要把网关暴露在公网上。** 将 LiteLLM 部署在内部负载均衡器、私有 Ingress 或 VPN 之后的私有网络（VPC 或 VNet）中，并把 PostgreSQL 和 Redis 放在没有公网端点的私有子网。如果外部客户端必须访问它，请在前置一个带 IP 白名单或 mTLS 的反向代理或 API 网关，收敛暴露的路由，并让管理界面不落在公网边缘。见[限制网络访问](./security_best_practices.md#5-restrict-network-access)与[云上部署](./deploy/cloud/overview.md)。
+- **为登录限流设置 `trusted_proxy_ranges`。** 把 `general_settings.trusted_proxy_ranges` 配置为你的负载均衡器或 Ingress 的 CIDR 网段（客户端直连时设为 `[]`），这样按 IP 统计的管理界面登录限流才会生效。见[限制管理界面登录失败次数](./security_best_practices.md#limit-failed-admin-ui-sign-in-attempts)。
+- **禁用环境凭据登录与公开 API 文档。** 创建独立的 `proxy_admin` 账户（或接入 SSO），设置 `disable_env_credential_login: true`，并设置 `NO_DOCS="True"` 和 `NO_OPENAPI="True"`，让 `/` 与 `/openapi.json` 不会在未认证的情况下暴露。见[禁用管理界面的环境凭据登录](./security_best_practices.md#disable-environment-credential-login-to-the-admin-ui)与[禁用 API 文档](./security_best_practices.md#9-disable-api-documentation-in-production)。
+- **把主密钥与 salt key 存进密钥管理器。** 通过你的密钥存储设置 `LITELLM_MASTER_KEY` 和 `LITELLM_SALT_KEY`，而不是写进 `config.yaml`；添加模型之后不要更改 salt key。见[设置主密钥](#设置主密钥)、[设置 salt key](#设置-salt-key)与[保护密钥并审查审计日志](./security_best_practices.md#6-protect-secrets-and-review-audit-logs)。
+- **固定并校验发布版本。** 部署不可变的版本标签或镜像 digest，并在上线前校验镜像签名。见[运行受支持的稳定版本](./security_best_practices.md#2-run-a-supported-stable-release)、[镜像校验](./docker_image_security.md)与[升级指南](./upgrade_guide.md)。
+- **限制存储与导出的内容。** 对敏感工作负载，保持提示词存储与消息日志关闭、对回调脱敏，并为花费日志与备份设置保留期。见[回调脱敏](./logging.md#redact-messages-response-content)、[花费日志存储](./ui_logs.md)与[添加防护栏](./security_best_practices.md#8-add-guardrails-for-sensitive-workloads-optional)。
+
 ## 配置
 
 ### 设置主密钥
@@ -37,15 +48,6 @@ import GitHubSourceCard from '@site/src/components/GitHubSourceCard';
 
 ```bash
 export LITELLM_MASTER_KEY="sk-<long-random-value>"
-```
-
-### 设置可信代理网段
-
-管理界面登录失败次数会按来源地址限流（见[安全最佳实践](./security_best_practices.md#限制管理界面登录失败次数)）。该限制只有在代理能识别客户端真实地址时才会生效，因此请把 `general_settings.trusted_proxy_ranges` 设为 LiteLLM 前置负载均衡器或 Ingress 的 CIDR 网段；客户端直连时则设为 `[]`。若不设置，代理会在启动时告警，且只有较弱的按用户名限制生效。
-
-```yaml
-general_settings:
-  trusted_proxy_ranges: ["10.0.0.0/8"]   # or [] when clients connect directly
 ```
 
 ### 开启告警
@@ -131,14 +133,6 @@ litellm_settings:
 ```bash
 export LITELLM_LOG="ERROR"
 ```
-
-### 限制存储与导出的内容
-
-对敏感工作负载，保持消息日志与提示词存储处于关闭状态，只把运维元数据发送到经批准的目的地，并单独核查异常日志、回调、缓存与备份。为每个存储设置保留期，并用合成标记测试导出。参见[回调脱敏](./logging.md#%E8%84%B1%E6%95%8F%E6%B6%88%E6%81%AF%E4%B8%8E%E5%93%8D%E5%BA%94%E5%86%85%E5%AE%B9)、[花费日志存储](./ui_logs.md)与[安全最佳实践](./security_best_practices.md)。
-
-### 固定并校验发布版本
-
-在发布流水线中校验镜像签名、审批制品，并以不可变的 digest 部署。把提供商出站流量与部署权限控制在你的掌控范围内。参见[镜像校验](./docker_image_security.md)与[安全最佳实践](./security_best_practices.md)。按[升级指南](./upgrade_guide.md)测试兼容性、保住服务容量、排空请求并准备回滚。
 
 ### 禁用 load_dotenv
 
@@ -312,15 +306,19 @@ spec:
 
 ## Redis
 
-只要代理实例不止一个，就要部署 Redis（7.0 或更新版本）。镜像使用 `REDIS_HOST`、`REDIS_PORT` 和 `REDIS_PASSWORD` 来协调各 Pod。chart 中 `redis` 的 values 配置会设置这些变量，而 `general_settings.coordination_redis` 的设置会覆盖这些变量。响应缓存需按下文单独开启。哪些功能依赖 Redis，见[哪些功能依赖 Redis](./redis_requirements.md)。
+只要代理实例不止一个，就要部署 Redis（7.0 或更新版本）。镜像使用 `REDIS_HOST`、`REDIS_PORT` 和 `REDIS_PASSWORD` 来协调各 Pod。chart 中 `redis` 的 values 配置会设置这些变量，而 [`general_settings.coordination_redis`](./coordination_redis.md) 的设置会覆盖这些变量。响应缓存需按下文单独开启。哪些功能依赖 Redis，见[哪些功能依赖 Redis](./redis_requirements.md)。
 
 ```yaml
+general_settings:
+  coordination_redis:
+    host: os.environ/REDIS_HOST
+    port: os.environ/REDIS_PORT
+    password: os.environ/REDIS_PASSWORD
+
 router_settings:
   routing_strategy: simple-shuffle # (default) - recommended for best performance
-  redis_host: os.environ/REDIS_HOST
-  redis_port: os.environ/REDIS_PORT
-  redis_password: os.environ/REDIS_PASSWORD
 
+# Optional: LLM response cache
 litellm_settings:
   cache: True
   cache_params:
@@ -329,6 +327,8 @@ litellm_settings:
     port: os.environ/REDIS_PORT
     password: os.environ/REDIS_PASSWORD
 ```
+
+`general_settings.coordination_redis` 是每个 Pod 共享的 Redis，用于密钥、用户和团队速率限制、并行请求限制、花费事务缓冲区、Pod 锁以及共享健康检查。路由器会自动把它用于自身的负载均衡状态（冷却、基于用量的路由），因此只有当你想把路由状态放到另一个实例上时，才需要设置 `router_settings.redis_host`、`redis_port` 和 `redis_password`。LLM 响应缓存则保持在 `litellm_settings.cache` 与 `cache_params` 下单独配置，是否开启是可选的。
 
 高流量部署请保持默认的 `simple-shuffle` 路由策略；基于用量的路由会在请求路径上增加 Redis 查询。Redis 该开多大、各家云上选哪种托管服务，见 [Redis 容量规划](./redis_sizing.md)。
 
@@ -341,7 +341,7 @@ general_settings:
   use_redis_transaction_buffer: true
 ```
 
-用 Prometheus 指标 `litellm_pod_lock_manager_size`（哪个 Pod 持有落库锁）以及 `litellm_in_memory_spend_update_queue_size` / `litellm_redis_spend_update_queue_size` 仪表（分别在内存和 Redis 中排队等待的花费更新；`_daily_` 变体追踪按用户每日聚合）来监控。如果负载下看到 `Got exception from REDIS No connection available`，请调大 Redis `cache_params` 中的 `max_connections`。
+用 Prometheus 指标 `litellm_pod_lock_manager_size`（哪个 Pod 持有落库锁）以及 `litellm_in_memory_spend_update_queue_size` / `litellm_redis_spend_update_queue_size` 仪表（分别在内存和 Redis 中排队等待的花费更新；`_daily_` 变体追踪按用户每日聚合）来监控。如果负载下看到 `Got exception from REDIS No connection available`，请调大[协调 Redis](./coordination_redis.md) 的 `max_connections`——事务缓冲区使用的就是它，与响应缓存相互独立。
 
 ## 数据库与迁移
 

@@ -11,6 +11,12 @@ import TabItem from '@theme/TabItem';
 
 [Claude Code](https://docs.anthropic.com/en/docs/claude-code) 对接的是 Anthropic Messages API。LiteLLM 在 `/v1/messages` 端点提供这种格式，因此只需设置两个环境变量，就能把 Claude Code 指向网关，进而驱动你配置中的任意模型，而不限于 Anthropic 自家的。
 
+:::tip 在本地运行且不想用 Docker 或 Postgres？
+
+想要一个零配置的本地环境，自动发现 shell 里的提供商密钥和本地 Ollama 模型，可以运行 `litellm --local` 和 `lite claude --local`。参见[本地快速上手](../local_quick_start.md)。
+
+:::
+
 ## 快速参考
 
 | 设置项 | 取值 |

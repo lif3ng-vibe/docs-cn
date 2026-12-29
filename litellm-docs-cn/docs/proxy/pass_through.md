@@ -308,7 +308,7 @@ LiteLLM 仍会按上表从自己那份请求体副本中读取这些键。[端�
 
 ### 限制密钥与团队可访问的路由
 
-`auth: true` 的端点会对非管理员密钥返回 403，除非该密钥或其所属团队在 `allowed_passthrough_routes` 中列出了这条路由。密钥自己有列表时优先用密钥的，否则用团队的。要在宽泛授权之下收回某条路由，可将其加入 `denied_passthrough_routes`。密钥级或团队级的拒绝始终优先于允许，因此团队可以放行 `/custom-api`，同时让某个密钥乃至整个团队都访问不了 `/custom-api/admin`。
+`auth: true` 的端点会对非管理员密钥返回 403，除非该密钥或其所属团队在 `allowed_passthrough_routes` 中列出了这条路由。`/fal_ai` 透传路由会对非管理员密钥执行同样的 `allowed_passthrough_routes` 检查 <SinceVersion v="1.114.0" />。密钥自己有列表时优先用密钥的，否则用团队的。要在宽泛授权之下收回某条路由，可将其加入 `denied_passthrough_routes`。密钥级或团队级的拒绝始终优先于允许，因此团队可以放行 `/custom-api`，同时让某个密钥乃至整个团队都访问不了 `/custom-api/admin`。
 
 ```bash
 curl -X POST http://localhost:4000/key/generate \

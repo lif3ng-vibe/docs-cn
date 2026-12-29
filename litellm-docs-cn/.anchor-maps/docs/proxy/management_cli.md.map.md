@@ -5,6 +5,7 @@ Authentication using CLI | 通过 CLI 认证 | 通过-cli-认证
 Prerequisites | 前置条件 | 前置条件
 Steps | 步骤 | 步骤
 Run coding agents through the proxy | 通过代理运行编程智能体 | 通过代理运行编程智能体
+Connect a Claude subscription | 连接 Claude 订阅 | 连接-claude-订阅
 The `lite login` credential | `lite login` 的凭据 | lite-login-的凭据
 Main Commands | 主要命令 | 主要命令
 Models Management | 模型管理 | 模型管理

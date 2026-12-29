@@ -179,7 +179,7 @@ model_list:
 
 若不做上述声明，也没有在代理全局开启 `general_settings.allow_client_side_credentials: true`，请求体中设置了 `api_base` 或 `base_url` 的请求会被拒绝，并返回 `Rejected Request: api_base is not allowed in request body`。
 
-`api_key` 无需列入其中。请求体中的 `api_key` 在任何部署上都会被接受，无论该部署是不是通配路由，且只会在该次请求中替换部署已配置的密钥。若想把用户的密钥以提供商请求头的形式发送（例如 Anthropic 的 `x-api-key`），参见[透传 LLM 提供商鉴权请求头](./forward_client_headers.md#转发-llm-提供商认证请求头)。
+`api_key` 无需列入其中。请求体中的 `api_key` 在任何部署上都会被接受，无论该部署是不是通配路由，且只会在该次请求中替换部署已配置的密钥。请求体中作为 `api_key` 传入的 JSON 对象，或被转发的 `x-api-key` 请求头（例如一份凭据文档），会被拒绝，除非设置了 `general_settings.allow_client_side_credentials: true` <SinceVersion v="1.114.0" />。若想把用户的密钥以提供商请求头的形式发送（例如 Anthropic 的 `x-api-key`），参见[透传 LLM 提供商鉴权请求头](./forward_client_headers.md#转发-llm-提供商认证请求头)。
 
 （各提供商特有的鉴权参数请查阅[提供商文档](../providers/)，例如 `vertex_project`）
 
@@ -306,6 +306,17 @@ model_list:
 
 :::
 
+代理会以同样的方式拒绝请求体中的 `aws_access_key_id`、`aws_secret_access_key` 和 `aws_session_token`，报 `Rejected Request: aws_access_key_id is not allowed in request body`，前提是请求可达的某个部署使用 Bedrock、SageMaker、AWS Polly 或 AWS Textract，或者请求没有指定模型。`aws_region_name` 只有在这种部署自己设置了 `aws_region_name` 或某个 `litellm_credential_name` 时才会被拒绝。两者都不设置的部署仍会从请求中获取区域。启用方式相同：在每个部署的 `configurable_clientside_auth_params` 中列出该参数，或者设置 `general_settings.allow_client_side_credentials: true`。 <SinceVersion v="1.117.0" />
+
+```yaml
+model_list:
+  - model_name: bedrock-claude
+    litellm_params:
+      model: bedrock/anthropic.claude-haiku-5-5
+      aws_region_name: us-east-1
+      configurable_clientside_auth_params: ["aws_region_name"] # 👈 lets the request pick the region
+```
+
 凡是在代理请求体中传入的值，LiteLLM 都会对照已映射的 openai / litellm 鉴权参数进行检查。
 
 未被映射的参数将被视为提供商特有参数，并原样透传给提供商，进入 LLM API 的请求体。
@@ -333,3 +344,13 @@ response = client.chat.completions.create(
 
 print(response)
 ```
+
+### 已存储的凭据（`litellm_credential_name`）
+
+`litellm_credential_name` 按名称选择一个[可复用的提供商凭据](./model_management.md#可复用的提供商凭据)，因此默认情况下，代理会拒绝请求体中的这个参数。客户端 `user_config` 里给出的名称同样如此。发送它的密钥会得到 HTTP 401：
+
+```
+Rejected Request: litellm_credential_name is not allowed in request body. Clientside passthrough of a stored credential requires `general_settings.allow_client_side_credentials = true` in your proxy config.yaml. This proxy-wide setting also permits other credential and endpoint overrides.
+```
+
+代理管理密钥和主密钥仍然可以按名称指定已存储的凭据。把 `litellm_credential_name` 列入部署的 `configurable_clientside_auth_params` 并不会放行它。要让每个密钥都能指定，请设置 `general_settings.allow_client_side_credentials: true`，这也会对本页的其他凭据与端点字段对所有密钥放行。更推荐的做法是用 `litellm_credential_name` 把凭据挂到某个部署的 `litellm_params` 上，让客户端调用那个模型。
