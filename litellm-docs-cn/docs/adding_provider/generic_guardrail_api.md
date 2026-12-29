@@ -288,6 +288,26 @@ litellm_settings:
 
 默认采用 fail closed，正是因为防护栏通常是安全控制手段。每一次 fail-open 绕过都会以 critical 级别记录日志（`Generic Guardrail API error (fail-open) ...`），并附带 call id 与 trace id，便于你据此配置告警并审计其发生频率。
 
+### 重试：`num_retries`
+
+防护栏校验可能在发出后丢失：防护栏把请求拖过了 `timeout`，或负载均衡器关闭了承载该校验的空闲 keep-alive 连接。此时可设置 `num_retries` 让校验重发，而不是直接让请求失败。
+
+```yaml
+litellm_params:
+  guardrail: generic_guardrail_api
+  api_base: https://your-guardrail-api.com
+  timeout: 5
+  num_retries: 1
+```
+
+- `num_retries` 是首次之后的额外尝试次数。未设置或 `0` 表示每次校验只发送一次，这是默认值。上限为 `5`。
+- 每次重试都会与防护栏新建一条连接，并重新获得完整的 `timeout`，因此一次校验的最坏延迟是 `timeout x (num_retries + 1)`。
+- 只有在连接建立之后发生的失败才会重试：读或写超时、连接被重置、服务器断开且无响应。
+- 连接超时与连接被拒不由 `num_retries` 重试，因为不接受连接的端点很少能在同一请求内恢复。HTTP 错误状态码（例如 500 或 503）与 `BLOCKED` 判定从不重试。
+- 当所有尝试都失败时，请求的处理由 `unreachable_fallback` 与 `fail_on_error` 决定，与不重试时相同。
+
+只有当你的防护栏端点对同一输入调用两次是安全的时才开启重试——不按调用保存状态的分类型防护栏正属此类。每次重试都以 warning 级别记录日志（`Generic Guardrail API check timed out or lost its connection, retrying on a fresh connection`）。
+
 ### 静态与动态请求头
 
 你可以向防护栏端点发送两类请求头：

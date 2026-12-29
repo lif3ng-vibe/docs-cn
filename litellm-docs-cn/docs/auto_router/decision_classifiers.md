@@ -28,6 +28,103 @@ description: 将自托管的 Laya 或 Bespoke Nimble 端点接入 LiteLLM Auto R
 
 补全模型仍然会收到生成回答所需的请求。自行托管分类器不会改变补全的执行位置。历史窗口和字符预算的设置见[分类器上下文参考](/docs/proxy/auto_routing)。
 
+## 使用已部署的决策模型 {#use-a-deployed-decision-model}
+
+任何服务于 [`/v1/decisions`](/docs/decisions) 的 `model_list` 条目都可以为路由器分类请求。把 `opensource_classifier_config` 内的 `deployment_name` 设置为该条目的 `model_name`。LiteLLM 随后会经由该部署发送分类器调用，因此该调用使用部署的端点、凭据与价格，而且连接只需为路由器和 decision 路由配置一次。[decision 提供商列表](/docs/decisions#supported-providers)中的每个提供商都支持这种方式，包括 Strands Decider 与 Cloudflare Clef。
+
+<SinceVersion v="1.104.3" />
+
+[LiteLLM #45913](https://github.com/BerriAI/litellm/pull/45913) 引入了 decision 分类器，backport 已随 v1.104.3、v1.105.0 与 v1.106.0 发布。本页示例使用 v1.106.0 的名称。在 v1.104.x 与 v1.105.x 版本上，请写 `classifier_type: jev` 与 `jev_classifier_config` 来代替 `classifier_type: oss_classifier` 与 `opensource_classifier_config`，并为决策模型写 `mode: evaluation` 来代替 `mode: decisions`。
+
+对 Strands Decider，请把模型跑在你自己运营的服务器上，并将网关上的 `STRANDS_DECIDER_API_BASE` 指到该服务器的 base URL（不带 `/v1/systemone`）。仅当服务器要求 bearer token 时才设置 `STRANDS_DECIDER_API_KEY`。对 Cloudflare Clef，设置 `CLOUDFLARE_API_KEY` 与 `CLOUDFLARE_ACCOUNT_ID`。要使用更低成本的 Clef Flash 模型，请用 `cloudflare/clef-flash` 代替 `cloudflare/clef`。
+
+```yaml title="config.yaml"
+model_list:
+  - model_name: small-solver
+    litellm_params:
+      model: openai/{{openai_small}}
+      api_key: os.environ/OPENAI_API_KEY
+  - model_name: large-solver
+    litellm_params:
+      model: openai/{{openai_large}}
+      api_key: os.environ/OPENAI_API_KEY
+  - model_name: strands-decider
+    litellm_params:
+      model: strands_decider/strands-decider-2B-hobson-v19
+      api_base: os.environ/STRANDS_DECIDER_API_BASE
+  - model_name: clef
+    litellm_params:
+      model: cloudflare/clef
+      api_key: os.environ/CLOUDFLARE_API_KEY
+  - model_name: strands-router
+    litellm_params:
+      model: auto_router/complexity_router
+      complexity_router_default_model: large-solver
+      complexity_router_config:
+        classifier_type: oss_classifier
+        opensource_classifier_config:
+          deployment_name: strands-decider
+          timeout_ms: 15000
+        tiers:
+          SIMPLE: small-solver
+          MEDIUM: small-solver
+          COMPLEX: large-solver
+          REASONING: large-solver
+        classifier_fallback: default_model
+  - model_name: clef-router
+    litellm_params:
+      model: auto_router/complexity_router
+      complexity_router_default_model: large-solver
+      complexity_router_config:
+        classifier_type: oss_classifier
+        opensource_classifier_config:
+          deployment_name: clef
+          timeout_ms: 15000
+        tiers:
+          SIMPLE: small-solver
+          MEDIUM: small-solver
+          COMPLEX: large-solver
+          REASONING: large-solver
+        classifier_fallback: default_model
+```
+
+连接由部署持有，因此 `opensource_classifier_config` 会拒绝在 `deployment_name` 旁边出现 `api_base` 和 `api_key`，且 `provider` 和 `model` 在此无效。`timeout_ms` 设为你的决策模型预热后所需的时间。CPU 上的自托管模型可能远超 3000 ms 的默认值。
+
+响应头会显示运行了哪个分类器。路由后的请求对每个决策模型都返回 `x-litellm-complexity-router-cause: jev_classifier`，并附带携带分类器调用成本的 `x-litellm-classifier-cost`。花费日志把分类器调用记在部署的模型名下（例如 `strands_decider/strands-decider-2B-hobson-v19` 或 `cloudflare/clef`），并按该模型的成本表条目计价。Strands Decider 是自托管的，因此其 token 费率为零。
+
+### vLLM {#vllm}
+
+vLLM 自 [v0.32.0](https://github.com/vllm-project/vllm/releases/tag/v0.32.0)（由 [vllm-project/vllm#59299](https://github.com/vllm-project/vllm/pull/59299) 引入）起提供 `/v1/systemone`。它按 vLLM [Structured Decisions](https://github.com/vllm-project/vllm/blob/v0.32.0/docs/serving/online_serving/structured_decisions.md) 文档的描述回答 `choice`、`noul` 与 `score` 问题，支持其 [`READ_STRATEGIES`](https://github.com/vllm-project/vllm/blob/v0.32.0/vllm/entrypoints/generate/structured_decisions/strategies.py#L812) 列出的模型架构（包括 Qwen3 与 Qwen3.5），其他模型返回 501。路由器以 `choice` 问题请求层级。`provider` 不接受 `hosted_vllm`，因此请通过 `deployment_name` 连接 vLLM。以下配置自 <SinceVersion v="1.106.0" /> 起可用：
+
+```yaml title="config.yaml"
+model_list:
+  - model_name: qwen-decider
+    litellm_params:
+      model: hosted_vllm/Qwen/Qwen3-0.6B
+      api_base: http://vllm-server:8000/v1
+    model_info:
+      mode: decisions
+  - model_name: vllm-router
+    litellm_params:
+      model: auto_router/complexity_router
+      complexity_router_default_model: large-solver
+      complexity_router_config:
+        classifier_type: oss_classifier
+        opensource_classifier_config:
+          deployment_name: qwen-decider
+          timeout_ms: 15000
+        tiers:
+          SIMPLE: small-solver
+          MEDIUM: small-solver
+          COMPLEX: large-solver
+          REASONING: large-solver
+        classifier_fallback: default_model
+```
+
+`small-solver` 与 `large-solver` 是上文示例中的补全部署。LiteLLM 在拼接 `/v1/systemone` 之前会先去掉 `api_base` 末尾的 `/v1`，所以你用于 vLLM chat completions 的 base URL 在这里同样可用。`mode: decisions` 会把该部署列在仪表板的 **Decisions Model** 下，你可以在那里选择 `qwen-decider`。Qwen3-0.6B 让示例足以在 CPU 上运行，但测试中它会把困难提示评为 `SIMPLE` 并发给 small solver。在承载真实流量之前，请按[评估质量与成本](#evaluate-quality-and-cost)所述，在你自己的提示上检查模型选取的层级。在测试中，不支持 bf16 的 CPU 上默认 bf16 权重会让第一次 `/v1/systemone` 调用挂起，而 `vllm serve Qwen/Qwen3-0.6B --dtype float32 --enforce-eager` 可正常工作。
+
+在 Ollama 上，Bespoke Nimble 通过 [`provider: bespoke`](#nimble-self-hosted-system-one-server) 连接。Ollama 或任何 OpenAI 兼容服务器上只提供 chat completions 的模型，仍可以用 `classifier_type: llm` 充当 LLM 评审来分类请求，参见[自托管 OpenAI 兼容评审](./optimize_classifier.md#a-self-hosted-openai-compatible-judge)。
+
 ## 选择分类器
 
 | 分类器 | 运行位置 | 分类器模型 | `opensource_classifier_config.provider` |
@@ -115,6 +212,26 @@ opensource_classifier_config:
 `provider: jev` 使用 TypeSafe 的传输层和环境变量。`TYPESAFE_API_BASE` 可选，默认为 `https://api.typesafe.ai`。
 
 如果要为单个路由器指定端点，在 `opensource_classifier_config` 内同时提供 `api_base` 和匹配的 `api_key`。显式指定的端点不会继承 TypeSafe 的环境变量密钥。模型、超时、指令和熔断器（circuit breaker）相关字段参见 [Jev 参考](/docs/proxy/auto_routing#jev-分类器)，其中的示例沿用已发布版本支持的名称。
+
+### Databricks：ai_decide AI 函数 {#databricks-ai-decide}
+
+Databricks 在你的工作区的 `POST /api/2.0/ai-functions/ai-decide` 上以 `ai_decide` AI 函数的形式提供 OpenJev。该函数处于 Beta 阶段，因此工作区管理员必须先开启 `ai_decide` 预览。使用与其他 `databricks/` 模型相同的变量把 LiteLLM 指向你的工作区：
+
+```bash
+export DATABRICKS_API_BASE="https://<workspace-host>"
+export DATABRICKS_API_KEY="<databricks-token>"
+```
+
+`DATABRICKS_TOKEN` 会在 `DATABRICKS_API_KEY` 未设置时被读取，以 `/serving-endpoints` 结尾的 `DATABRICKS_API_BASE` 同样可用。使用 `provider: databricks` 并设置必需的 `model: ai_decide`。形如 `databricks-openjev-qwen35-4b` 的裸 serving 端点名称也可以，此时 LiteLLM 会把请求（含 `model`）改发到该端点的 `/invocations` 路由。在[完整路由器配置](#configure-the-router)中使用：
+
+```yaml
+opensource_classifier_config:
+  provider: databricks
+  model: ai_decide
+  timeout_ms: 5000
+```
+
+LiteLLM 向 `POST /api/2.0/ai-functions/ai-decide` 提交不带 `model` 字段的 System One 请求，并把分类器调用记录为 `databricks/ai_decide`。AI 函数不报告 token 用量，因此分类器调用按零成本入账，也不会返回 `x-litellm-classifier-cost` 响应头。路由器专属的 `api_base` 需要配套的 `api_key`，因此配置覆盖无法把工作区 token 发往另一台主机。
 
 ## 通过仪表板配置
 

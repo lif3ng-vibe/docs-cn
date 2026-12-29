@@ -121,6 +121,10 @@ curl -X POST 'http://localhost:4000/v1/chat/completions' \
 
 防护栏在扫描检索到的上下文时如果自身出错，同样会导致请求失败，而不会把未经扫描的上下文注入进去。
 
+## 搜索回退
+
+在 `config.yaml` 中[定义向量存储回退](../completion/knowledgebase.md#define-vector-store-fallbacks)，即可把搜索路由到备用存储。该特性仅靠配置实现：管理 API 与管理界面注册的存储仍然支持普通搜索，但不能配置回退，也不能充当回退目标。
+
 ## 管理 API 参考
 
 所有端点都需要 LiteLLM 密钥（`Authorization: Bearer ...`）。可以通过 `general_settings.disable_vector_stores_for_internal_users` 和 `allow_vector_stores_for_team_admins` 限制访问；代理管理员始终拥有访问权。

@@ -302,6 +302,37 @@ print(response_body['content'][0]['text'])
 
 代理会自动把你的 boto3 请求负载均衡到所有已配置的部署上。
 
+### config.yaml 模型上的 Bedrock 防护栏
+
+<SinceVersion v="1.108.0" />
+
+`config.yaml` 中模型上的 `guardrailConfig`（或界面上添加的模型）同样会作用于这些透传路由，方式与其在 `/v1/chat/completions` 上一致
+
+```yaml showLineNumbers
+model_list:
+  - model_name: my-claude-model
+    litellm_params:
+      model: bedrock/us.anthropic.{{anthropic}}
+      aws_region_name: us-west-2
+      guardrailConfig:
+        guardrailIdentifier: ff6ujrregl1q
+        guardrailVersion: DRAFT
+        trace: enabled
+```
+
+| 路由 | 代理如何发送防护栏 |
+|-------|-----------------------------------|
+| `/converse` | 请求体中的 `guardrailConfig` |
+| `/converse-stream` | 请求体中的 `guardrailConfig`，若你设置了 `streamProcessingMode` 也一并携带 |
+| `/invoke`、`/invoke-with-response-stream` | `X-Amzn-Bedrock-GuardrailIdentifier`、`X-Amzn-Bedrock-GuardrailVersion` 与 `X-Amzn-Bedrock-Trace` 请求头 |
+
+模型的防护栏会替换调用方在请求体或请求头中携带的任何防护栏，因此调用方无法将其关闭或另选一个。负载均衡下，每个请求都会套用服务它的部署所配置的防护栏。
+
+当 Bedrock 拦截请求时，`/converse` 返回 `stopReason: guardrail_intervened`，`/invoke` 返回 `amazon-bedrock-guardrailAction: INTERVENED`，均附带你的拦截消息；`trace` 启用时还会附带防护栏追踪。
+
+`/invoke` 路由只接受 `guardrailIdentifier`、`guardrailVersion` 与 `trace`。模型的 `guardrailConfig` 缺少 `guardrailVersion`、或引用了不存在的防护栏时，这些路由会返回 400，与 `/v1/chat/completions` 一致。
+
+透传会把请求体原样发给 Bedrock，因此 Bedrock 会检查其中的每条消息。要让 Bedrock 只检查 Converse 请求的一部分，可把该部分包进 `guardContent` 块，参见 [Selectively evaluate content](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-use-converse-api.html)。
 
 ### 来自 Bedrock 请求元数据的会话 ID
 
