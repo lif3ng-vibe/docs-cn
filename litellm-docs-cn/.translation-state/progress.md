@@ -16,7 +16,7 @@
 | B4.5 | proxy 六日增量追平（62a186db→9ede3b0e）：diff 67 + 新页 supply_chain / local_quick_start / coordination_redis + 侧栏 8 处 + providers 侧栏整树对齐 216 id | 70 | ✅（commit 见 git log） |
 | B5 | docs/providers 全量（diff 187 / 整页 39，按 9ede3b0e 最新内容执行；含 index.mdx 全部提供商真页 + plugins.mdx 插件目录 + 侧栏整树 216 id + github_copilot 6 图） | 226 | ✅（commit 见 git log） |
 | B6 | docs 根散页 + completion + src/pages 6 页 + 首页小改（diff 75 / 整页 32）；上轮残留 32 页核对采用 + 本 run 9 整译 + 68 diff 落译 + routing.md 补节 | 108 | ✅（commit 见 git log） |
-| B7 | observability / tutorials / search / troubleshoot（diff 101 / 整页 23） | 124 | ⬜ |
+| B7 | observability / tutorials / search / troubleshoot（diff 101 / 整页 23） | 124 | ✅（commit 见 git log） |
 | B8 | 中小目录（harness、pass_through、auto_router、enterprise、integrations、self_hosted、learn、guides 等；diff 59 / 整页 55） | 114 | ⬜ |
 | B9 | projects / errors / router / skills_gateway / artifacts（整页 105 / diff 1） | 106 | ⬜ |
 | B10 | 收官：全站带 base 构建 + 终检（CJK 粗体闭合 / 译态残留 / 锚点 / 死链）+ progress 对齐 → STATUS done | 0 | ⬜ |
