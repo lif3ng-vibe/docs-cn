@@ -379,7 +379,7 @@
       "stack": "Astro 7",
       "snap": "2026-12-12",
       "translatedAt": "2026-12-12",
-      "updatedAt": "2026-10-25"
+      "updatedAt": "2026-12-12"
     }
   },
   {
@@ -836,7 +836,7 @@
     "meta": {
       "pages": "docs 47 页（SDK 26 + Desktop 21）+ 营销 2 页全译",
       "stack": "上游原班 Astro 5 静态站（OW_DOCS_BASE 双产品构建免 sed，pagefind 搜索）；营销页为闭源静态 HTML 就地翻译镜像",
-      "snap": "2026-12-08（main@83dc779）",
+      "snap": "2026-12-04（main@83dc779）",
       "translatedAt": "2026-12-08",
       "updatedAt": "2026-12-04",
       "upstreamSha": "83dc779b6e6f36316b4886a7ba460b687d5ae183"
