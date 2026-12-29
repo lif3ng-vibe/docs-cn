@@ -18,7 +18,7 @@
 | B6 | docs 根散页 + completion + src/pages 6 页 + 首页小改（diff 75 / 整页 32）；上轮残留 32 页核对采用 + 本 run 9 整译 + 68 diff 落译 + routing.md 补节 | 108 | ✅（commit 见 git log） |
 | B7 | observability / tutorials / search / troubleshoot（diff 101 / 整页 23） | 124 | ✅（commit 见 git log） |
 | B8 | 中小目录（harness、pass_through、auto_router、enterprise、integrations、self_hosted、learn、guides 等；diff 59 / 整页 55） | 114 | ✅（commit 见 git log） |
-| B9 | projects / errors / router / skills_gateway / artifacts（整页 105 / diff 1） | 106 | ⬜ |
+| B9 | projects / errors / router / skills_gateway / artifacts（整页 105 / diff 1） | 106 | ✅（commit 见 git log） |
 | B10 | 收官：全站带 base 构建 + 终检（CJK 粗体闭合 / 译态残留 / 锚点 / 死链）+ progress 对齐 → STATUS done | 0 | ⬜ |
 
 ## 关键执行口径（用户已 /reply 确认，2026-12-23）
