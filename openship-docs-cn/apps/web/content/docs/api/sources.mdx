@@ -4,7 +4,7 @@ description: 暂存生成的文件或目录，检查源内容并部署。
 ---
 
 源会话（session）会保管上传的应用文件，直到部署完成。SDK 接受一个目录或一份
-内存中的文件映射。REST 则通过一个短效上传会话接受压缩归档。
+内存中的文件映射。REST 与 MCP 可直接接受 UTF-8 文件映射；更大的目录树与二进制文件则通过一个短效上传会话使用压缩归档。这些途径都不需要 Git。
 
 ## 部署生成的文件
 
@@ -34,7 +34,7 @@ if (!outcome.success) throw new Error(outcome.message ?? outcome.status);
 | `name` | 建议的项目名。 |
 | `projectId` | 部署到某个既有且已授权的项目。 |
 | `environment` | `production` 或 `preview`。 |
-| `serverId` | 已授权的目标服务器；省略时使用已配置的目标。 |
+| `serverId` | 已授权的执行服务器，包括 Cloud 工作区返回的 `serverId`；省略时使用已配置的目标。 |
 | `serviceIds` | 选定的、已探测到的服务。 |
 | `onStep` | 源工作流进度回调。 |
 | `signal` | 中止支持的源工作；已提交的部署需要显式取消。 |
@@ -44,13 +44,13 @@ if (!outcome.success) throw new Error(outcome.message ?? outcome.status);
 
 ## 上传源文件夹
 
-使用自定义上传器时，先开会话：
+使用自定义上传器时，先开一个绑定到既有已授权项目的会话：
 
 <Tabs items={['SDK', 'REST API']} groupId="api-transport" persist>
 <Tab value="SDK">
 
 ```ts
-const session = await ship.sources.open({ name: "my-site" });
+const session = await ship.sources.open({ projectId: "proj_my_site" });
 console.log(session.sessionId, session.upload);
 ```
 
@@ -61,11 +61,17 @@ console.log(session.sessionId, session.upload);
 curl -X POST "$OPENSHIP_URL/api/projects/folder/session" \
   -H "Authorization: Bearer $OPENSHIP_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{"name":"my-site"}'
+  -d '{"projectId":"proj_my_site"}'
 ```
 
 </Tab>
 </Tabs>
+
+对于仅限在其自建项目内操作的凭据，先用 `gitProvider: "upload"`
+及其部署目标 `serverId` 创建项目。把得到的 `projectId` 传给会话以及后续的
+`projects.ensure()` 调用。省略 `projectId` 会打开一个未绑定会话，并要求通配的项目
+写权限。桌面端 MCP 连接可以改用控制器本地路径；参见
+[在 Cloud 上部署桌面文件夹](/docs/api/mcp#在-cloud-上部署桌面文件夹)。
 
 响应包含 `sessionId`、`expiresAt` 与 `upload` 指引：
 
@@ -76,13 +82,15 @@ curl -X POST "$OPENSHIP_URL/api/projects/folder/session" \
 | `requiresAuth` | 仅在需要时才发送你的 bearer 凭据。 |
 | `withCredentials` | 浏览器上传是否需要携带凭据。 |
 
-把 gzip 压缩的 tar 归档发送到返回的 URL。务必使用提供的指引，因为上传目的地会随部署模式而不同。自托管中继是
-`POST /api/projects/folder/upload/:sessionId`，上传上限 300 MB。
+把 gzip 压缩的 tar 归档连同所提供的请求头与认证信息一起发送到返回的 URL。
+Cloud 与自托管实例共用 `POST /api/projects/folder/upload/:sessionId`，上限 300 MB。
+源文件会私下暂存，并在选定的执行服务器上为部署做好准备。
 
 SDK 也可以替你完成会话创建与上传两步：
 
 ```ts
 const staged = await ship.sources.stage({
+  projectId: "proj_my_site",
   name: "my-site",
   source: { type: "directory", path: "/absolute/path/to/site" },
 });
@@ -91,6 +99,25 @@ console.log(staged.sessionId, staged.expiresAt);
 
 目录打包会排除 `.git`、`node_modules` 与 `.DS_Store`。它强制路径、条目与大小
 限制，并拒绝逃逸的符号链接与特殊文件。SDK 不依赖系统的 `tar` 可执行文件。
+
+## 通过 JSON 或 MCP 发送源文件
+
+`POST /api/projects/folder/files` 使用与归档上传相同的源操作来暂存一棵文本源码树。它对应的 MCP 工具是 `post_projects_folder_files`，因此智能体无需单独的上传器、也无需访问 MCP 客户端的 OAuth 令牌即可提交源代码：
+
+```json
+{
+  "projectId": "proj_my_site",
+  "name": "my-site",
+  "files": {
+    "index.html": "<h1>Hello from Openship</h1>",
+    "assets/style.css": "body { margin: 0 }"
+  }
+}
+```
+
+完整的 JSON 请求体必须不超过 4MB，且至多包含 10,000 个文件。文件路径必须是相对 POSIX 路径，内容必须是 UTF-8 字符串。可选的 `serverId`、`stack` 与 `packageManager` 使用与归档会话相同的放置与提示。既有项目的服务器决定放置位置。仅可创建项目的凭据必须先创建项目并提供其 `projectId`；未绑定的源需要通配的项目写权限。
+
+响应包含一个已上传完毕的 `sessionId`、`expiresAt`，以及在适用时返回已解析的服务器/工作区 ID。之后继续使用下文的扫描、ensure 与构建操作。MCP 调用时，请在顶层带上选定的 `organizationId`。完整流程参见 [MCP 完整流程](/docs/guides/deploy-local-folder#mcp)。
 
 ## 检查已上传的源
 
@@ -124,6 +151,47 @@ curl -X POST "$OPENSHIP_URL/api/projects/folder/scan/session_123" \
 `deployments.buildAccess()`。共享字段记录在
 [projects](/docs/api/projects) 与 [deployments](/docs/api/deployments#deploy-wizard-buildaccess) 中。
 
+## 在 Cloud 上发布静态文件夹
+
+你可以把[一个已构建的文件夹](/docs/guides/deploy-local-folder)直接发布到一个 HTTPS 的
+`.opsh.io` 地址。该文件夹根目录必须有一个非空的 `index.html`，且只包含公开资源。每个组织在所有 Cloud 空间中获得一个站点，
+压缩前最大 25 MB、最多 1,000 个文件。发布过程不运行任何构建或服务器进程。
+
+请验证你的账户邮箱，并在两个请求中使用同一账户与限定作用域的令牌（如有）。
+OpenShip 会在发布之前再次检查权限。
+
+- 首次上传需要创建并部署项目的权限。带有**其自建项目**授权的限定作用域令牌
+  可以访问它创建的项目。
+- 要替换一个站点，请授予该项目的 `write` 权限或 `deployments:trigger` 能力。
+  仅可创建的授权无法替换别的项目。
+- 两个操作都要求对选定的 Cloud 服务器有 `write` 权限。
+
+1. 读取 `GET /api/projects/folder/static`。检查 `available`，如果组织在这里已有项目，
+   向用户展示 `project.hostname`。
+2. 用户确认发布之后，使用 `oblien/uploads`（Oblien SDK 5.6.0）里的 `zipFolder`
+   在浏览器中打包公开文件。用 `uploadDigest(zip)` 计算该 ZIP 的小写
+   SHA-256 摘要。
+3. 向 `POST /api/projects/folder/static/session` 发送 `name`、可选的 `serverId`、
+   `expected`、`archive: { size: zip.size, sha256 }` 以及一个由
+   `{ path, size }` 对组成的 `files` 数组。使用相对路径与未压缩的字节数。`expected` 首次上传设为
+   `new`，替换时设为 `project.activeDeploymentId`，重试一个已预留项目时设为
+   `project.projectId`。复用该项目的服务器。
+4. 在五分钟内开始传输。把返回的 `permit` 与该 ZIP 交给 `oblien/uploads` 的
+   `await uploadFile(permit, zip)`。SDK 会把分块直接发送给 Oblien 并校验摘要。要续传，使用同一个
+   permit 和完全相同的 ZIP。不要把 permit 与会话 ID 写进日志。
+5. 一旦 SDK 报告 `ready`，向 OpenShip 的 `POST /api/projects/folder/static/publish`
+   发送步骤 3 的 `{ sessionId }`。会话在签发十分钟后
+   过期。OpenShip 会在发布前验证已暂存的上传，
+   并返回 `projectId`、`serverId`、`hostname` 与 `activeDeploymentId`。
+6. 要让站点下线并释放其地址，请用
+   [`DELETE /api/projects/:id`](/docs/api/projects) 删除该项目。
+
+如果某个请求超时，重试前请先重新读取项目。遇到部署冲突
+（`409 STATIC_UPLOAD_CHANGED`）时，展示最新版本并再次向用户确认。
+每个组织每小时可以请求 15 张上传票据和 10 次发布尝试。免费空间每月（UTC 日历月）允许两个待处理上传、
+100 次成功的 Pages 部署
+以及 1 GB 的已完成上传。替换也计入部署上限。一次完成的上传即使你从未发布它也会计数。
+
 ## 操作一览
 
 {/* api-operations:start */}
@@ -141,6 +209,10 @@ curl -X POST "$OPENSHIP_URL/api/projects/folder/scan/session_123" \
 
 | 操作 | SDK | REST API |
 | --- | --- | --- |
-| 上传 gzip 压缩的 tar 包（自托管中继，300 MB 上限）。 | 仅 HTTP | `POST /api/projects/folder/upload/:sessionId`<br />`project:write` · 自托管 |
+| 通过 JSON 或 MCP 暂存 UTF-8 源文件，无需 Git（JSON 上限 4 MB）。 | 仅 HTTP | `POST /api/projects/folder/files`<br />`project:write` |
+| 检查免费上传的可用性，并读取项目、主地址与活动部署。 | 仅 HTTP | `GET /api/projects/folder/static`<br />`project:read` |
+| 为一个已构建站点预留项目并获取私有上传许可。 | 仅 HTTP | `POST /api/projects/folder/static/session`<br />`project:write` |
+| 用已签名的会话 ID 发布完成的上传。 | 仅 HTTP | `POST /api/projects/folder/static/publish`<br />`project:write` |
+| 上传 gzip 压缩的源归档（Cloud 与自托管，300 MB 上限）。 | 仅 HTTP | `POST /api/projects/folder/upload/:sessionId`<br />`project:write` |
 
 {/* api-operations:end */}

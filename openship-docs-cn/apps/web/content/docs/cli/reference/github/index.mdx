@@ -1,0 +1,118 @@
+---
+title: github
+description: openship github 的命令、参数与选项。
+cliGroup: openship github
+---
+
+示例请参见[工作流指南](/docs/cli/access)。`--json` 等全局 flag 放在命令之前；参见[全局选项](/docs/cli/reference#全局选项)。
+
+## openship github
+
+连接 GitHub，浏览仓库并管理部署源
+
+```text
+openship github [options] [command]
+```
+
+| 子命令 | 用途 |
+| --- | --- |
+| [`status`](/docs/cli/reference/github#openship-github-status) | 显示可用的连接方式与当前的 GitHub 访问状态 |
+| [`home`](/docs/cli/reference/github#openship-github-home) | 显示已连接的账号与最近的仓库 |
+| [`local-status`](/docs/cli/reference/github#openship-github-local-status) | 检查所选 Openship 实例上的 GitHub 凭据 |
+| [`connect [options]`](/docs/cli/reference/github#openship-github-connect) | 开始一次连接；按照返回的浏览器、设备或安装指引操作 |
+| [`poll [options]`](/docs/cli/reference/github#openship-github-poll) | 检查一次连接尝试是否已完成 |
+| [`claim [options] <installation>`](/docs/cli/reference/github#openship-github-claim) | 从提供给已认证用户的安装中选择一个 |
+| [`token <file>`](/docs/cli/reference/github#openship-github-token) | 设置实例的 GitHub 个人令牌（自托管管理员） |
+| [`disconnect [options]`](/docs/cli/reference/github#openship-github-disconnect) | 断开一个 GitHub 凭据来源 |
+| [`repo`](/docs/cli/reference/github/repo#openship-github-repo) | 浏览并管理此连接可用的仓库 |
+| [`source`](/docs/cli/reference/github/source#openship-github-source) | 配置自托管的 GitHub App 及其安装 |
+
+## openship github claim
+
+从提供给已认证用户的安装中选择一个
+
+```text
+openship github claim [options] <installation>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `installation` | github connect 提供的安装 ID |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--state <state>` | 精确匹配的连接尝试状态 |
+
+## openship github connect
+
+开始一次连接；按照返回的浏览器、设备或安装指引操作
+
+```text
+openship github connect [options]
+```
+
+| 选项 | 含义 |
+| --- | --- |
+| `--source <method>` | 连接方式（可选值："oauth"、"cli"） |
+| `--state <state>` | 继续这一次连接尝试 |
+
+## openship github disconnect
+
+断开一个 GitHub 凭据来源
+
+```text
+openship github disconnect [options]
+```
+
+| 选项 | 含义 |
+| --- | --- |
+| `--source <method>` | 要断开的凭据（可选值："oauth"、"cli"、"all"，默认："all"） |
+| `-y, --yes` | 确认断开 |
+
+## openship github home
+
+显示已连接的账号与最近的仓库
+
+```text
+openship github home [options]
+```
+
+## openship github local-status
+
+检查所选 Openship 实例上的 GitHub 凭据
+
+```text
+openship github local-status [options]
+```
+
+## openship github poll
+
+检查一次连接尝试是否已完成
+
+```text
+openship github poll [options]
+```
+
+| 选项 | 含义 |
+| --- | --- |
+| `--state <state>` | github connect 返回的尝试状态 |
+
+## openship github status
+
+显示可用的连接方式与当前的 GitHub 访问状态
+
+```text
+openship github status [options]
+```
+
+## openship github token
+
+设置实例的 GitHub 个人令牌（自托管管理员）
+
+```text
+openship github token [options] <file>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `file` | 令牌文件，或用 - 表示 stdin |

@@ -7,7 +7,7 @@ import { TypeTable } from 'fumadocs-ui/components/type-table';
 
 Cloud 端点把一个自托管安装连接到 Openship Cloud，并支持浏览器交接、托管路由与数据传输。自托管的连接路由与 Cloud 的控制面（control-plane）路由共用 `/api/cloud`；进程运行模式决定哪些可用。
 
-没有名为 `cloud` 的原生 SDK 组。要通过 SDK 管理 Cloud 项目，请使用 [remote client](/docs/api/sdk/client)，并传入规范的 Cloud API 与 Cloud 组织 ID。本地所有者的 Cloud 链接无法为固定的 SDK 作用域提供已验证的映射；参见
+没有名为 `cloud` 的原生 SDK 组。要通过 SDK 管理 Cloud 项目，请使用 [remote client](/docs/api/sdk/client)，并传入规范的 Cloud API 与 Cloud 组织 ID。本地所有者的 Cloud 链接并不授权固定请求或绑定/限定作用域的凭据去管理存储在 Cloud 的记录；参见
 [Cloud 兼容性](/docs/api/sdk/compatibility#cloud)。
 
 ## 自托管端点
@@ -120,21 +120,12 @@ POST /api/cloud/analytics
 
 <TypeTable
   type={{
-    operation: { type: '"timeseries" | "requests" | "streamToken"', description: '要执行哪种分析读取。', required: true },
+    operation: { type: '"timeseries"', description: '读取请求时间范围内的聚合流量计数。', required: true },
     domain: { type: 'string', description: '要读取分析数据的主机名（必须位于调用方的命名空间内）。', required: true },
-    params: { type: 'Record<string, unknown>', description: '透传给 Oblien 的、按操作而异的查询参数。' },
+    serverId: { type: 'string', description: '与项目关联的托管服务器。当主机名或唯一一台服务器足以确定命名空间时，较旧的客户端可以省略。' },
+    params: { type: 'Record<string, unknown>', description: '可选的 from 与 to 毫秒时间戳，以及 minute、hour 或 day 间隔。' },
   }}
 />
-
-### 控制台产品遥测
-
-```
-POST /api/cloud/telemetry
-```
-
-这个可选的第一方端点只接受白名单中的控制台页面事件与结账导航事件。它独立于上文的客户流量分析中继，也不是 SDK 或 MCP 操作。除非显式配置了生产环境的 Cloud 遥测，否则返回 `404`。
-
-请求必须来自已配置的控制台 Origin，已登录时使用浏览器的 cookie 会话，并且不得携带 bearer 授权。服务器在把事件关联到某个用户或组织之前会先验证当前会话。浏览器事件不得报告支付或其他业务结果；无法识别的属性与超过 4 KiB 的请求体都会被拒绝。
 
 ### Pages
 
@@ -195,6 +186,16 @@ POST /api/cloud/ingest-subgraph
     allowNonEmptyTarget: { type: 'boolean', description: '允许导入到已有数据行的目标。', default: 'false' },
   }}
 />
+
+```
+POST /api/cloud/promote-project
+```
+
+显式的项目晋升使用这个带回执的变体，请求体为 `{ dump, promotionId }`。源实例会在发起请求之前持久化传输 ID 与原始 Cloud 身份。Cloud 把回执与项目数据放进同一个事务提交。带着该回执重试会返回最初那次导入的计数，让源实例可以放心重试本地清理，而不必再次导入或覆盖。仅有匹配的项目 ID 并不足以授权清理；没有回执的更早重复项需要人工审查。两侧实例都必须支持该端点；较旧的 Cloud API 会在导入之前拒绝它。
+
+在本地清理开始之前，Openship 会阻塞配置写入，并再次核对源实例快照。在该检查之前提交的修改会以 `TRANSFER_SOURCE_CHANGED` 保留本地副本；清理期间尝试的修改会返回 `PROJECT_TRANSFER_IN_PROGRESS`。清理失败会释放这层保护，项目仍可编辑。导入之后受理的新构建会被保留，不会作为晋升的一部分被取消。
+
+晋升只传输配置；它不会迁移正在运行的工作负载或持久化的应用数据。把本地项目部署到已连接的 Cloud 服务器使用 `serverId`，不需要晋升。参见[桌面 MCP 工作流](/docs/api/mcp#在-cloud-上部署桌面文件夹)。
 
 ```
 POST /api/cloud/export-subgraph
@@ -262,12 +263,24 @@ POST /api/cloud/github/installation-token
 
 {/* api-operations:start */}
 
+### 托管服务器连接
+
+| 操作 | REST API |
+| --- | --- |
+| 在关联安装之前，核验已连接 Cloud 用户对确切请求组织中某台服务器的管理权。 | `POST /api/cloud/servers/:id/authorize`<br />`server:admin` |
+| 在所有权检查通过后签发命名空间范围内的服务器凭据；工作受理还会核验订阅。凭据保存在安装所在的服务器上，绝不能暴露给浏览器。 | `POST /api/cloud/servers/:id/connection`<br />`server:admin` |
+| 为已关联的安装领取持久的服务器活动记录（claim），并在执行前同步其项目注册表；断开连接后 claim 不会过期。 | `POST /api/cloud/servers/:id/activity`<br />`server:admin` |
+| 工作完成后释放同一用户的控制器与活动记录（claim），并更新其注册的项目。 | `POST /api/cloud/servers/:id/activity/release`<br />`server:admin` |
+| 在服务器数据行被移除后，使用计费管理权限、原始组织与确切的 operationId 读取一条持久的删除回执。 | `GET /api/cloud/server-deletions/:id`<br />`billing:admin` |
+
+### HTTP 端点
+
 | 操作 | REST API |
 | --- | --- |
 | 已连接的 cloud 账号（名称、邮箱、头像）。 | `GET /api/cloud/account`<br />`cloud:read` |
 | 为调用方命名空间内的主机名代理 Oblien 分析。 | `POST /api/cloud/analytics`<br />`cloud:write` |
-| 以精确 Origin 与已验证 cookie 身份检查，采集可选的托管控制台产品事件。 | `POST /api/cloud/telemetry`<br />`Handler authentication` |
 | 授权同意页签发一次性交接码（内联检查 cookie 会话）。 | `POST /api/cloud/connect-authorize`<br />`Handler authentication` |
+| 以用户码与 PKCE challenge 发起一次待确认的设备授权；签发凭据之前需要浏览器同意。 | `POST /api/cloud/device-authorize`<br />`Handler authentication` |
 | 完成连接弹窗：兑换 PKCE code 并保存 cloud bearer。 | `POST /api/cloud/connect-finalize`<br />`cloud:admin` · 自托管 |
 | 校验连接参数，然后 302 重定向到控制台授权同意页。 | `GET /api/cloud/connect-handoff`<br />`Handler authentication` |
 | 轮询本地 Cloud 连接的交接。 | `GET /api/cloud/connect-poll`<br />`Handler authentication` |
@@ -288,17 +301,18 @@ POST /api/cloud/github/installation-token
 | 友好的"GitHub 已连接"关窗页面。 | `GET /api/cloud/github/oauth-success`<br />`Handler authentication` |
 | 为调用方解析出的 GitHub OAuth 身份（login、头像）。 | `GET /api/cloud/github/user-status`<br />`cloud:read` |
 | 导入组织或项目范围的子图转储（有限流，50MB 上限）。 | `POST /api/cloud/ingest-subgraph`<br />`cloud:admin` |
+| 原子化导入一个项目及其晋升回执，或在重试时确认同一次原始导入（有限流，50MB 上限）。 | `POST /api/cloud/promote-project`<br />`cloud:admin` |
 | 创建一个 Cloud Page（代理 Oblien 的 `pages.create`）。 | `POST /api/cloud/pages`<br />`cloud:write` |
 | 按 slug 删除一个 Cloud Page。 | `POST /api/cloud/pages/delete`<br />`cloud:write` |
 | 按 slug 禁用一个 Cloud Page。 | `POST /api/cloud/pages/disable`<br />`cloud:write` |
 | 按 slug 启用一个 Cloud Page。 | `POST /api/cloud/pages/enable`<br />`cloud:write` |
 | Cloud 部署预检——slug / 自定义域名的可用性。 | `POST /api/cloud/preflight`<br />`cloud:write` |
+| 确认对已连接 Cloud 组织中某个资源的访问权，但不返回其内容。 | `POST /api/cloud/resource-access`<br />`cloud:read` |
 | 在验证客户命名空间所有权后，执行一条允许的 Pages 或路由操作。 | `POST /api/cloud/resource-proxy`<br />`cloud:write` |
 | 读取属于调用方 Cloud 命名空间的路由或证书。 | `GET /api/cloud/route-registry`<br />`cloud:read` |
 | 通过 SaaS 的邮件基础设施中继一封邀请邮件。 | `POST /api/cloud/send-invitation`<br />`cloud:write` |
 | 本实例的 Openship Cloud 连接状态。 | `GET /api/cloud/status`<br />`cloud:read` · 自托管 |
 | 删除一个项目在 SaaS 上的数据行（带回/对账）。 | `POST /api/cloud/teardown-project`<br />`cloud:admin` |
 | 为调用方的组织签发一个命名空间范围内的 Oblien 令牌。 | `POST /api/cloud/token`<br />`cloud:write` |
-| 列出组织的 Openship Cloud（Oblien）工作区，并附带漂移情况（云端/本地孤立项）。 | `GET /api/cloud/workspaces`<br />`cloud:read` · 自托管 |
 
 {/* api-operations:end */}

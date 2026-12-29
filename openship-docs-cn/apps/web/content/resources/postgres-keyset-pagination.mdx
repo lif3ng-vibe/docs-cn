@@ -1,0 +1,47 @@
+---
+title: "如何对时间戳相同的 PostgreSQL 结果做分页"
+description: "测试一个双列游标，让时间戳相同的几行订单一个都不丢。"
+date: "2026-12-16"
+category: "数据库"
+imageAlt: "两个结果页依次返回订单 14、13、12、11，没有遗漏"
+author: "Openship 团队"
+---
+
+如果一页正好断在同一秒下的那批订单中间，单靠时间戳标记不了从哪里继续：严格比较会跳过那一秒剩下的订单，不严格的比较又会重复一些。把时间戳和一个唯一 ID 组成一对，按两列一起排序。
+
+## 把页边界放进并列的那一组
+
+下面的临时表里有四笔订单，前三笔共享同一个时间戳。每页两行时，第一个查询返回 14 和 13。把最后一行的精确时间戳和 ID 作为下一个游标。
+
+```sql
+CREATE TEMP TABLE orders_demo (
+  id integer PRIMARY KEY,
+  placed_at timestamptz NOT NULL
+);
+INSERT INTO orders_demo VALUES
+  (14, '2026-01-05 09:00:00+00'),
+  (13, '2026-01-05 09:00:00+00'),
+  (12, '2026-01-05 09:00:00+00'),
+  (11, '2026-01-05 08:59:59+00');
+
+SELECT id, placed_at FROM orders_demo
+ORDER BY placed_at DESC, id DESC LIMIT 2;
+
+SELECT id, placed_at FROM orders_demo
+WHERE (placed_at, id) < ('2026-01-05 09:00:00+00', 13)
+ORDER BY placed_at DESC, id DESC LIMIT 2;
+```
+
+## 把两页都检查一遍
+
+第二个查询返回 12 和 11。ID 为 12 的那行时间与游标相同，但 ID 更小；一旦把 ID 从比较里去掉，它就丢了。本例用的是两列非空的降序排法；混合排序方向或可空列需要显式定义排序规则。
+
+## 让游标和查询绑在一起
+
+真正的游标请用绑定参数传入。保留时间戳精度，并且每个请求都要重新套用账号与权限过滤。对于访问频繁的按账号查看的列表，拿 `(account_id, placed_at DESC, id DESC)` 上的索引对照真实的数据分布测一测。
+
+在翻页之间插入一笔更新的订单再试一次：刷新第一页时，它会出现在游标上方。这对浏览场景很有用；而完整导出可能需要一个一致的数据库快照，因为更新、删除和排序键的变动仍会改变后续查询看到的内容。
+
+[规划数据库迁移](/docs/guides/database-migrations)
+
+参考 · [PostgreSQL LIMIT](https://www.postgresql.org/docs/current/queries-limit.html) · [行比较](https://www.postgresql.org/docs/current/functions-comparisons.html)

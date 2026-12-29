@@ -26,7 +26,59 @@ import { TypeTable } from 'fumadocs-ui/components/type-table';
 
 登录控制台时，Openship 会给你的浏览器一枚**签名的 httpOnly 会话 Cookie**。所谓 httpOnly，是指页面里运行的 JavaScript 读不到它——即使恶意脚本不知怎么在页面上跑了起来，也偷不走你的会话。浏览器在每个请求里自动携带这枚 Cookie；你从来不需要亲手碰它。
 
-Cookie 名称带有实例模式前缀——自托管安装是 `openship.session_token`，Openship Cloud 是 `openship-cloud.session_token`。
+Cookie 名称带有实例模式前缀——自托管安装是 `openship.session_token`，OpenShip Cloud 是 `openship-cloud.session_token`。
+
+### OAuth 与通用 OIDC（SSO）
+
+自托管实例可以通过环境变量启用社交登录（GitHub、Google）或通用的 OpenID Connect 身份提供方（Authentik、Keycloak、Okta、Microsoft Entra ID、Google Workspace）：
+
+- **GitHub / Google**：`GITHUB_CLIENT_ID` + `GITHUB_CLIENT_SECRET`，或 `GOOGLE_CLIENT_ID` + `GOOGLE_CLIENT_SECRET`。
+- **通用 OIDC**：`OIDC_ISSUER`、`OIDC_CLIENT_ID` 与 `OIDC_CLIENT_SECRET`（三者全部必填；只配一部分会被忽略并给出启动警告），外加可选的 `OIDC_DISPLAY_NAME` 作为登录按钮文字（默认 `"SSO"`）。OpenShip 从 `${OIDC_ISSUER}/.well-known/openid-configuration` 发现端点（仅在构造发现 URL 时去掉末尾斜杠），并请求 `openid email profile`。授权请求使用 PKCE，以及绑定到同一条一次性登录状态的 nonce。发现结果必须报告与配置完全一致的 issuer。生产环境的 issuer 与端点必须使用 HTTPS；本地开发仅环回地址允许 HTTP。来自发现、令牌、密钥与 UserInfo 端点的重定向一律拒绝。
+
+通用 OIDC 只在使用本地账号（`OPENSHIP_AUTH_MODE=local`）的自托管实例上可用。OpenShip Cloud 会忽略这些设置，保留其既有的登录提供方。免账号模式以及把登录委托给 Cloud 的实例，会拒绝 OIDC 登录与账号关联请求，直接调用 API 也不例外。
+
+ID 令牌必须带有 issuer JWKS 出具的合法非对称签名、正确的 issuer 与客户端受众（audience）、有效的过期与签发时间，以及匹配的 nonce。存在多个受众时要求匹配的授权方（`azp`）。如果档案声明（profile claims）来自 UserInfo，其 subject 必须与已验证的 ID 令牌一致。缺失或无效的 ID 令牌会导致登录失败；仅凭访问令牌不被接受。
+
+在身份提供方处登记这个回调地址。它是公开源加上 `/api/auth/oauth2/callback/oidc`：
+
+```
+https://openship.example.com/api/auth/oauth2/callback/oidc
+```
+
+本地环境用 `http://localhost:4000/api/auth/oauth2/callback/oidc`。设置了 `OPENSHIP_PUBLIC_URL` 时，用它替换 `https://openship.example.com`。
+
+OIDC 的账号关联与注册规则：
+
+- **必须提供已验证邮箱**：身份提供方必须为 OIDC 登录、账号关联和邀请注册返回布尔值 `email_verified: true`。未验证的地址不能认领邀请或既有账号。请检查提供方的 email 作用域映射；Authentik 的默认 email 映射可能需要配置后才会返回其已验证邮箱声明。
+- **账号按 issuer 划界**：OpenShip 用确切的 issuer 与 subject 组合来识别 OIDC 账号。更换身份提供方不会把旧 subject 的登录迁移到新 issuer。已验证的邮箱仍可按既有的账号关联规则完成关联；身份提供方的角色与组绝不会授予 OpenShip 权限。
+- **仅限邀请注册依旧强制**：初始管理员创建之后，自托管实例仍然只接受邀请注册。新的 OIDC 用户必须持有一份由实例管理员发出的、尚未过期的邀请；没有按邮箱域名自动加入这回事。
+- **零鉴权模式**：`authMode` 为 `"none"` 时，OIDC 提供方不予公示，OIDC 登录、关联与回调端点一律拒绝。GitHub 与 Google 在该模式下的处理与以往相同，同样不予公示。
+- **去开通**（v1 限制）：在身份提供方处移除用户能阻止其后续 OIDC 登录，但没有 SCIM 推送，已有的 OpenShip 会话在其过期（默认 30 天）或有管理员在 OpenShip 中移除该成员之前依然有效。
+
+### 通行密钥
+
+在 OpenShip Cloud 或使用本地账号的自托管实例上，登录后打开 **Settings → Security → Passkeys**。可以用 Face ID、Touch ID、Windows Hello、密码管理器或兼容的硬件安全密钥添加通行密钥（passkey）。注册要求一个较新的会话和一张可发现的凭据（discoverable credential），这样登录页无需用户名就能找到它。私钥留在你的认证器里；OpenShip 只保存公开的 WebAuthn 凭据。
+
+在登录页选择 **Sign in with a passkey**。如果启用了两步验证，需要先完成那一步才会签发会话。即使某个浏览器创建不了通行密钥，你也可以在设置里删除已保存的通行密钥。删除最后一枚通行密钥之前，请确保还有其他可用的登录方式。
+
+通行密钥要求 HTTPS，localhost 除外。它们绑定到配置的**控制台**主机名与浏览器源，与 API 主机无关。自托管公开实例使用 `OPENSHIP_PUBLIC_URL`；Cloud 使用其控制台运行时 URL。主机名请保持稳定：换域名就得在新域名上重新注册通行密钥，届时用密码或社交登录完成操作。
+
+### 两步验证
+
+在 OpenShip Cloud 或使用 `OPENSHIP_AUTH_MODE=local` 的自托管实例（包括 VPS）上，打开 **Settings → Security → Two-factor authentication**。认证器代码不需要邮件投递，也不需要额外的服务提供方。
+
+1. 选择 **Set up 2FA** 并确认当前密码。如果你只用过社交登录，请先选择 **Add password**；这一步要求一个较新的已登录会话，且不会取代社交登录。
+2. 用认证器应用扫描二维码，或手动输入设置密钥。
+3. 输入应用给出的六位数字。只有这一步验证成功，保护才会生效。
+4. 复制或下载恢复码，存放在安全的地方。每个恢复码只能用一次。
+
+启用两步验证后，密码、社交与通行密钥登录都必须先提供认证器代码或恢复码，才会创建可用会话。待完成的挑战十分钟后过期。浏览器接力、邀请与 MCP 授权在验证完成后继续。重置密码不会关闭两步验证。
+
+用 **Recovery codes** 更换恢复码，或用 **Turn off 2FA** 关闭保护；两者都要求输入密码。更换恢复码会使旧的一组失效。已启用的认证器无法通过重新开始设置来覆盖：请先显式关闭。请确保认证器或一枚恢复码随时可用——通过邮件重置密码不是绕过第二重因素的办法。
+
+这些控制不适用于免账号的本地模式。把登录委托给 OpenShip Cloud 的实例在 Cloud 上管理账号安全，而不是另存一份本地第二因素。
+
+鉴权相关数据表会在常规数据库升级中自动添加。请备份并妥善保存你安装的 `BETTER_AUTH_SECRET`——它负责加密认证器密钥与恢复码。实例迁移必须带上凭据才能保住启用了两步验证的账号；目标实例会用它自己的密钥重新加密。第二因素恢复不完整时，会在改动数据之前被拒绝。仅项目的迁移不搬运账号凭据。
 
 <Callout title="来自控制台自身源的 Bearer 令牌会被拒绝" type="warn">
 如果一个请求既带 `Bearer` 头，又带与控制台可信浏览器源相匹配的 `Origin`，Openship 会拒绝它（`401 BEARER_NOT_ALLOWED_FROM_BROWSER`）。Bearer 令牌是给 CLI 和服务器用的；令牌出现在浏览器标签页里，就是凭据被盗后重放的典型特征，所以这扇门直接关死。CLI 则完全不发 `Origin` 头，这正是它的令牌能被接受的原因。
@@ -92,6 +144,8 @@ openship token revoke <id>
 
 授权确认页上，你为智能体划定边界——**只读**，和/或一组特定的项目、服务器和仓库。你的选择保存为该客户端的绑定，并通过与限范围 PAT 完全相同的授权模型执行。不知怎么绕过授权确认的 OAuth 令牌**没有绑定，因此什么都拿不到**——不存在“已鉴权但未限定范围”这种状态。
 
+公开的自托管实例请先配置 `OPENSHIP_PUBLIC_URL` 或一个已验证的实例域名，再去连接 OAuth 客户端。OAuth 的 issuer 与 resource 使用这份受信任的配置；请求的 Host 与转发头无法注册另一台服务器。桌面应用自动使用其配置的本地源。
+
 已连接的智能体在**设置 → MCP**里管理，可以看到每个客户端并断开它（其令牌随即吊销）。不支持 OAuth 的客户端可以退而求其次，用普通 PAT 作为 Bearer 凭据鉴权。
 
 <Callout title="完整的 MCP 配置">
@@ -119,7 +173,7 @@ openship token revoke <id>
 Openship 总共认三种鉴权模式：
 
 - **`none`**——零鉴权环回，即上文所述。仅桌面应用默认使用；CLI 启动或公开实例绝不使用。
-- **`local`**——要求标准登录（通过 [Better Auth](https://www.better-auth.com/) 的邮箱 + 密码）。全新自托管安装的默认值，CLI（`openship up`）和公开实例也始终用它。
+- **`local`**——要求标准登录（通过 [Better Auth](https://www.better-auth.com/) 的邮箱 + 密码、已配置的 OAuth，或已注册的通行密钥）。全新自托管安装的默认值，CLI（`openship up`）和公开实例也始终用它。
 - **`cloud`**——桌面应用改用 Openship Cloud 账号登录，而非本地账号。
 
 <Callout title="创建第一个管理员" type="info">

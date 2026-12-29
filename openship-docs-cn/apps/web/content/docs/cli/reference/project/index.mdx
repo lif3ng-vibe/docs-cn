@@ -17,7 +17,7 @@ openship project|projects [options] [command]
 | 子命令 | 用途 |
 | --- | --- |
 | [`list\|ls`](/docs/cli/reference/project#openship-project-list) | 列出当前组织中的项目 |
-| [`get <id>`](/docs/cli/reference/project#openship-project-get) | 查看单个项目 |
+| [`get <id>`](/docs/cli/reference/project#openship-project-get) | 查看项目及其部署状态 |
 | [`rename <id> <name>`](/docs/cli/reference/project#openship-project-rename) | 修改项目的显示名称 |
 | [`release-image [options] <id>`](/docs/cli/reference/project#openship-project-release-image) | 跟踪并部署带版本号的预构建容器镜像 |
 | [`create [options]`](/docs/cli/reference/project#openship-project-create) | 创建项目 |
@@ -29,8 +29,207 @@ openship project|projects [options] [command]
 | [`disable <id>`](/docs/cli/reference/project#openship-project-disable) | 停止一个运行中的项目 |
 | [`sleep-mode <id> <mode>`](/docs/cli/reference/project#openship-project-sleep-mode) | 设置项目的休眠模式 |
 | [`transfer <id> <direction>`](/docs/cli/reference/project#openship-project-transfer) | 将项目升级到 Openship Cloud，或迁回来（仅自托管） |
-| [`logs [options] <id>`](/docs/cli/reference/project#openship-project-logs) | 查看或流式输出运行时（容器）日志 |
+| [`logs [options] <id>`](/docs/cli/reference/project#openship-project-logs) | 查看项目日志 |
 | [`server-logs [options] <id>`](/docs/cli/reference/project#openship-project-server-logs) | 查看或流式输出 HTTP 请求日志（edge/OpenResty） |
+| [`cluster`](/docs/cli/reference/project#openship-project-cluster) | 配置集群放置，并对已部署的工作负载扩缩容 |
+| [`database`](/docs/cli/reference/project/database#openship-project-database) | 管理项目数据库、副本、备份与应用连接 |
+| [`volume`](/docs/cli/reference/project/volume#openship-project-volume) | 管理项目副本卷与可恢复的备份 |
+| [`configure-roles [options] <id> [file]`](/docs/cli/reference/project#openship-project-configure-roles) | 使用当前镜像应用运行时角色，保留 web 与未变更的副本 |
+| [`options [options] <id> [file]`](/docs/cli/reference/project#openship-project-options) | 通过共享输入 schema 修改受支持的项目选项 |
+| [`clear-build-cache [options] <id>`](/docs/cli/reference/project#openship-project-clear-build-cache) | 清除此项目占用的宿主机构建缓存；该主机上的其他项目共享此缓存 |
+| [`deployments [options] <id>`](/docs/cli/reference/project#openship-project-deployments) | 分页读取完整的项目部署记录 |
+| [`clone-token`](/docs/cli/reference/project#openship-project-clone-token) | 管理此项目的显式克隆凭据 |
+| [`local`](/docs/cli/reference/project#openship-project-local) | 管理 OpenShip 实例上的文件夹；本机文件请使用 deploy --folder |
+| [`routing`](/docs/cli/reference/project/routing#openship-project-routing) | 管理项目路由规则，并重试路由同步 |
+| [`update <id> <file>`](/docs/cli/reference/project#openship-project-update) | 对项目的构建与运行时配置打补丁 |
+| [`environment\|environments`](/docs/cli/reference/project#openship-project-environment) | 管理隔离的项目环境（每个环境有自己的项目 ID） |
+| [`resources`](/docs/cli/reference/project#openship-project-resources) | 查看并配置项目的 CPU、内存、磁盘与构建限制 |
+| [`storage`](/docs/cli/reference/project#openship-project-storage) | 查看存储，并为应用绑定对象存储连接 |
+| [`connections`](/docs/cli/reference/project/connections#openship-project-connections) | 通过引擎将应用输出接入项目的环境 |
+| [`pending <id>`](/docs/cli/reference/project#openship-project-pending) | 显示待处理的部署、路由与证书操作 |
+| [`incidents <id>`](/docs/cli/reference/project#openship-project-incidents) | 显示此项目的监控事件 |
+| [`role-config <id>`](/docs/cli/reference/project#openship-project-role-config) | 从当前 Docker 发布读取可编辑的运行时角色设置 |
+| [`roles <id>`](/docs/cli/reference/project#openship-project-roles) | 显示当前的运行时角色、副本、状态与重启次数 |
+| [`drift <id>`](/docs/cli/reference/project#openship-project-drift) | 对比源与部署配置 |
+| [`rollback-capacity <id>`](/docs/cli/reference/project#openship-project-rollback-capacity) | 查看保留的回滚容量 |
+| [`info <id>`](/docs/cli/reference/project#openship-project-info) | 读取项目详情与部署配置 |
+| [`git-info <id>`](/docs/cli/reference/project#openship-project-git-info) | 读取已配置的仓库与源状态 |
+| [`session <id>`](/docs/cli/reference/project#openship-project-session) | 查找此项目当前的部署会话 |
+| [`check-ports <id>`](/docs/cli/reference/project#openship-project-check-ports) | 在部署目标上探测已配置的服务端口 |
+| [`check-output <id>`](/docs/cli/reference/project#openship-project-check-output) | 在实际部署位置检查已部署的静态输出 |
+| [`edge-config <id>`](/docs/cli/reference/project#openship-project-edge-config) | 读取生效的边缘路由配置 |
+| [`restart [options] <id>`](/docs/cli/reference/project#openship-project-restart) | 重启项目当前的部署 |
+| [`redeploy [options] <id>`](/docs/cli/reference/project#openship-project-redeploy) | 从最新源重新部署项目当前的部署 |
+
+## openship project check-output
+
+在实际部署位置检查已部署的静态输出
+
+```text
+openship project check-output [options] <id>
+```
+
+| 参数 | 说明 |
+| --- | --- |
+| `id` | 项目 ID |
+
+## openship project check-ports
+
+在部署目标上探测已配置的服务端口
+
+```text
+openship project check-ports [options] <id>
+```
+
+| 参数 | 说明 |
+| --- | --- |
+| `id` | 项目 ID |
+
+## openship project clear-build-cache
+
+清除此项目占用的宿主机构建缓存；该主机上的其他项目共享此缓存
+
+```text
+openship project clear-build-cache [options] <id>
+```
+
+| 参数 | 说明 |
+| --- | --- |
+| `id` | 项目 ID |
+
+| 选项 | 说明 |
+| --- | --- |
+| `-y, --yes` | 确认清空目标上共享的构建缓存 |
+
+## openship project clone-token
+
+管理此项目的显式克隆凭据
+
+```text
+openship project clone-token [options] [command]
+```
+
+| 子命令 | 用途 |
+| --- | --- |
+| [`get <id>`](/docs/cli/reference/project#openship-project-clone-token-get) | 查看凭据是否存在，但不显示其值 |
+| [`set <id> <file>`](/docs/cli/reference/project#openship-project-clone-token-set) | 保存项目专用的克隆令牌 |
+| [`clear <id>`](/docs/cli/reference/project#openship-project-clone-token-clear) | 移除此项目的显式克隆令牌 |
+
+## openship project clone-token clear
+
+移除此项目的显式克隆令牌
+
+```text
+openship project clone-token clear [options] <id>
+```
+
+| 参数 | 说明 |
+| --- | --- |
+| `id` | 项目 ID |
+
+## openship project clone-token get
+
+查看凭据是否存在，但不显示其值
+
+```text
+openship project clone-token get [options] <id>
+```
+
+| 参数 | 说明 |
+| --- | --- |
+| `id` | 项目 ID |
+
+## openship project clone-token set
+
+保存项目专用的克隆令牌
+
+```text
+openship project clone-token set [options] <id> <file>
+```
+
+| 参数 | 说明 |
+| --- | --- |
+| `id` | 项目 ID |
+| `file` | 令牌文件，或用 `-` 表示 stdin |
+
+## openship project cluster
+
+配置集群放置，并对已部署的工作负载扩缩容
+
+```text
+openship project cluster [options] [command]
+```
+
+| 子命令 | 用途 |
+| --- | --- |
+| [`get <project>`](/docs/cli/reference/project#openship-project-cluster-get) | 读取放置、副本以及变更所需的修订号 |
+| [`set [options] <id> [file]`](/docs/cli/reference/project#openship-project-cluster-set) | 设置或清除集群放置：Swarm 使用 acknowledgePlacement，Kubernetes 使用 stateless |
+| [`scale [options] <project> <replicas>`](/docs/cli/reference/project#openship-project-cluster-scale) | 对已审查的部署扩缩容；返回要跟进的新部署 ID |
+
+## openship project cluster get
+
+读取放置、副本以及变更所需的修订号
+
+```text
+openship project cluster get [options] <project>
+```
+
+| 参数 | 说明 |
+| --- | --- |
+| `project` | 项目 ID |
+
+## openship project cluster scale
+
+对已审查的部署扩缩容；返回要跟进的新部署 ID
+
+```text
+openship project cluster scale [options] <project> <replicas>
+```
+
+| 参数 | 说明 |
+| --- | --- |
+| `project` | 项目 ID |
+| `replicas` | 期望的副本数 |
+
+| 选项 | 说明 |
+| --- | --- |
+| `--deployment <id>` | 来自 cluster get 的活动部署 ID |
+| `--updated-at <timestamp>` | 来自 cluster get 的精确 updatedAt |
+
+## openship project cluster set
+
+设置或清除集群放置：Swarm 使用 acknowledgePlacement，Kubernetes 使用 stateless
+
+```text
+openship project cluster set [options] <id> [file]
+```
+
+| 参数 | 说明 |
+| --- | --- |
+| `id` | 资源 ID |
+| `file` | JSON 输入文件，或用 `-` 表示 stdin |
+
+| 选项 | 说明 |
+| --- | --- |
+| `--schema` | 只打印可接受的 JSON schema，不发起请求 |
+| `-y, --yes` | 确认此操作 |
+
+## openship project configure-roles
+
+使用当前镜像应用运行时角色，保留 web 与未变更的副本
+
+```text
+openship project configure-roles [options] <id> [file]
+```
+
+| 参数 | 说明 |
+| --- | --- |
+| `id` | 资源 ID |
+| `file` | JSON 输入文件，或用 `-` 表示 stdin |
+
+| 选项 | 说明 |
+| --- | --- |
+| `--schema` | 只打印可接受的 JSON schema，不发起请求 |
 
 ## openship project connect
 
@@ -59,13 +258,15 @@ openship project create [options]
 
 | 选项 | 说明 |
 | --- | --- |
-| `--name <name>` | 项目名称 |
+| `--name <name>` | 项目名称（未通过 --config 提供时必填） |
+| `--config <file>` | 完整项目配置的 JSON，或用 `-` 表示 stdin；flag 优先于已提供的字段 |
+| `--schema` | 打印完整的创建输入 schema，不发起请求 |
 | `--slug <slug>` | 自由子域名的 slug（slug.opsh.io） |
 | `--git-owner <owner>` | GitHub 所有者/组织 |
 | `--git-repo <repo>` | GitHub 仓库名 |
 | `--git-branch <branch>` | 要部署的 Git 分支 |
 | `--framework <framework>` | 技术栈/框架 ID |
-| `--local-path <path>` | 本地源路径 |
+| `--local-path <path>` | 控制器主机上的源路径；从本机上传请使用 deploy --folder |
 | `--port <port>` | 容器端口 |
 | `--type <type>` | 项目类型：app \| docker \| services \| monorepo |
 | `--server <id>` | 已注册的服务器 ID（参见 `openship server list`） |
@@ -89,12 +290,56 @@ openship project delete|rm [options] <id>
 | `--wipe-volumes` | 同时销毁持久化卷 |
 | `-y, --yes` | 跳过确认提示 |
 
+## openship project deployments
+
+分页读取完整的项目部署记录
+
+```text
+openship project deployments [options] <id>
+```
+
+| 参数 | 说明 |
+| --- | --- |
+| `id` | 项目 ID |
+
+| 选项 | 说明 |
+| --- | --- |
+| `--page <number>` | 页码 |
+| `--limit <number>` | 每页条数 |
+| `--environment <name>` | 按环境过滤 |
+| `--status <status>` | 部署状态 |
+| `--search <text>` | 搜索部署 |
+
 ## openship project disable
 
 停止一个运行中的项目
 
 ```text
 openship project disable [options] <id>
+```
+
+| 参数 | 说明 |
+| --- | --- |
+| `id` | 项目 ID |
+
+## openship project drift
+
+对比源与部署配置
+
+```text
+openship project drift [options] <id>
+```
+
+| 参数 | 说明 |
+| --- | --- |
+| `id` | 项目 ID |
+
+## openship project edge-config
+
+读取生效的边缘路由配置
+
+```text
+openship project edge-config [options] <id>
 ```
 
 | 参数 | 说明 |
@@ -124,7 +369,7 @@ openship project env [options] [command]
 | 子命令 | 用途 |
 | --- | --- |
 | [`get [options] <id>`](/docs/cli/reference/project#openship-project-env-get) | 列出环境变量（敏感值由 API 打码） |
-| [`set [options] <id>`](/docs/cli/reference/project#openship-project-env-set) | 合并环境变量：upsert KEY=VALUE 键值对，和/或删除键 |
+| [`set [options] <id> [pairs...]`](/docs/cli/reference/project#openship-project-env-set) | 合并环境变量：upsert KEY=VALUE 键值对，和/或删除键 |
 
 ## openship project env get
 
@@ -147,26 +392,108 @@ openship project env get [options] <id>
 合并环境变量：upsert KEY=VALUE 键值对，和/或删除键
 
 ```text
-openship project env set [options] <id>
+openship project env set [options] <id> [pairs...]
 ```
 
 | 参数 | 说明 |
 | --- | --- |
 | `id` | 项目 ID |
+| `pairs` | 要 upsert 的 KEY=VALUE 键值对（与 --set 相同） |
 
 | 选项 | 说明 |
 | --- | --- |
 | `--environment <env>` | 目标环境（默认："production"） |
 | `--set <pair>` | 要 upsert 的 KEY=VALUE（可重复）（默认：[]） |
 | `--unset <key>` | 要删除的 KEY（可重复）（默认：[]） |
-| `--secret` | 将所有 --set 的值标记为敏感值 |
+| `--secret` | 将所有 upsert 的值标记为敏感值 |
+
+## openship project environment
+
+管理隔离的项目环境（每个环境有自己的项目 ID）
+
+```text
+openship project environment|environments [options] [command]
+```
+
+| 子命令 | 用途 |
+| --- | --- |
+| [`list\|ls <id>`](/docs/cli/reference/project#openship-project-environment-list) | 列出此项目的环境及其项目 ID |
+| [`create [options] <id> <name>`](/docs/cli/reference/project#openship-project-environment-create) | 创建一个隔离环境；部署并关联返回的项目 ID |
+
+## openship project environment create
+
+创建一个隔离环境；部署并关联返回的项目 ID
+
+```text
+openship project environment create [options] <id> <name>
+```
+
+| 参数 | 说明 |
+| --- | --- |
+| `id` | 源项目 ID |
+| `name` | 环境名称 |
+
+| 选项 | 说明 |
+| --- | --- |
+| `--slug <slug>` | 环境 slug |
+| `--type <type>` | production \| preview \| development（默认："preview"） |
+| `--branch <branch>` | 该环境使用的 Git 分支 |
+| `--source-mode <mode>` | 此环境跟踪源的方式（可选值："branch"、"manual"） |
+
+## openship project environment list
+
+列出此项目的环境及其项目 ID
+
+```text
+openship project environment list|ls [options] <id>
+```
+
+| 参数 | 说明 |
+| --- | --- |
+| `id` | 项目 ID |
 
 ## openship project get
 
-查看单个项目
+查看项目及其部署状态
 
 ```text
 openship project get [options] <id>
+```
+
+| 参数 | 说明 |
+| --- | --- |
+| `id` | 项目 ID |
+
+## openship project git-info
+
+读取已配置的仓库与源状态
+
+```text
+openship project git-info [options] <id>
+```
+
+| 参数 | 说明 |
+| --- | --- |
+| `id` | 项目 ID |
+
+## openship project incidents
+
+显示此项目的监控事件
+
+```text
+openship project incidents [options] <id>
+```
+
+| 参数 | 说明 |
+| --- | --- |
+| `id` | 项目 ID |
+
+## openship project info
+
+读取项目详情与部署配置
+
+```text
+openship project info [options] <id>
 ```
 
 | 参数 | 说明 |
@@ -181,9 +508,59 @@ openship project get [options] <id>
 openship project list|ls [options]
 ```
 
+## openship project local
+
+管理 OpenShip 实例上的文件夹；本机文件请使用 deploy --folder
+
+```text
+openship project local [options] [command]
+```
+
+| 子命令 | 用途 |
+| --- | --- |
+| [`list`](/docs/cli/reference/project#openship-project-local-list) | 列出与控制器上文件夹关联的项目 |
+| [`scan <path>`](/docs/cli/reference/project#openship-project-local-scan) | 检查自托管控制器可访问的文件夹 |
+| [`import [options] [file]`](/docs/cli/reference/project#openship-project-local-import) | 将控制器上的一个文件夹注册为项目 |
+
+## openship project local import
+
+将控制器上的一个文件夹注册为项目
+
+```text
+openship project local import [options] [file]
+```
+
+| 参数 | 说明 |
+| --- | --- |
+| `file` | JSON 输入文件，或用 `-` 表示 stdin |
+
+| 选项 | 说明 |
+| --- | --- |
+| `--schema` | 只打印可接受的 JSON schema，不发起请求 |
+
+## openship project local list
+
+列出与控制器上文件夹关联的项目
+
+```text
+openship project local list [options]
+```
+
+## openship project local scan
+
+检查自托管控制器可访问的文件夹
+
+```text
+openship project local scan [options] <path>
+```
+
+| 参数 | 说明 |
+| --- | --- |
+| `path` | 控制器上的绝对路径 |
+
 ## openship project logs
 
-查看或流式输出运行时（容器）日志
+查看项目日志
 
 ```text
 openship project logs [options] <id>
@@ -196,7 +573,55 @@ openship project logs [options] <id>
 | 选项 | 说明 |
 | --- | --- |
 | `--tail <n>` | 最近日志行数 |
+| `--role <name>` | 读取某个活动运行时角色的日志，而不是 web 应用 |
+| `--replica <n>` | 角色副本编号（默认 1） |
+| `--deployment-id <id>` | 若该部署已不再活动则拒绝返回日志 |
 | `-f, --follow` | 流式输出日志，直到中断 |
+
+## openship project options
+
+通过共享输入 schema 修改受支持的项目选项
+
+```text
+openship project options [options] <id> [file]
+```
+
+| 参数 | 说明 |
+| --- | --- |
+| `id` | 资源 ID |
+| `file` | JSON 输入文件，或用 `-` 表示 stdin |
+
+| 选项 | 说明 |
+| --- | --- |
+| `--schema` | 只打印可接受的 JSON schema，不发起请求 |
+
+## openship project pending
+
+显示待处理的部署、路由与证书操作
+
+```text
+openship project pending [options] <id>
+```
+
+| 参数 | 说明 |
+| --- | --- |
+| `id` | 项目 ID |
+
+## openship project redeploy
+
+从最新源重新部署项目当前的部署
+
+```text
+openship project redeploy [options] <id>
+```
+
+| 参数 | 说明 |
+| --- | --- |
+| `id` | 项目 ID |
+
+| 选项 | 说明 |
+| --- | --- |
+| `-y, --yes` | 确认该操作 |
 
 ## openship project release-image
 
@@ -230,6 +655,96 @@ openship project rename [options] <id> <name>
 | `id` | 项目 ID |
 | `name` | 新显示名称 |
 
+## openship project resources
+
+查看并配置项目的 CPU、内存、磁盘与构建限制
+
+```text
+openship project resources [options] [command]
+```
+
+| 子命令 | 用途 |
+| --- | --- |
+| [`get <id>`](/docs/cli/reference/project#openship-project-resources-get) | 显示引擎侧的限制与可用容量 |
+| [`set <id> <file>`](/docs/cli/reference/project#openship-project-resources-set) | 修改资源限制；引擎会校验目标容量与 Cloud 策略 |
+
+## openship project resources get
+
+显示引擎侧的限制与可用容量
+
+```text
+openship project resources get [options] <id>
+```
+
+| 参数 | 说明 |
+| --- | --- |
+| `id` | 项目 ID |
+
+## openship project resources set
+
+修改资源限制；引擎会校验目标容量与 Cloud 策略
+
+```text
+openship project resources set [options] <id> <file>
+```
+
+| 参数 | 说明 |
+| --- | --- |
+| `id` | 项目 ID |
+| `file` | JSON 补丁，包含 production/build 资源选择、sleepMode 或 port |
+
+## openship project restart
+
+重启项目当前的部署
+
+```text
+openship project restart [options] <id>
+```
+
+| 参数 | 说明 |
+| --- | --- |
+| `id` | 项目 ID |
+
+| 选项 | 说明 |
+| --- | --- |
+| `-y, --yes` | 确认该操作 |
+
+## openship project role-config
+
+从当前 Docker 发布读取可编辑的运行时角色设置
+
+```text
+openship project role-config [options] <id>
+```
+
+| 参数 | 说明 |
+| --- | --- |
+| `id` | 项目 ID |
+
+## openship project roles
+
+显示当前的运行时角色、副本、状态与重启次数
+
+```text
+openship project roles [options] <id>
+```
+
+| 参数 | 说明 |
+| --- | --- |
+| `id` | 项目 ID |
+
+## openship project rollback-capacity
+
+查看保留的回滚容量
+
+```text
+openship project rollback-capacity [options] <id>
+```
+
+| 参数 | 说明 |
+| --- | --- |
+| `id` | 项目 ID |
+
 ## openship project server-logs
 
 查看或流式输出 HTTP 请求日志（edge/OpenResty）
@@ -248,6 +763,18 @@ openship project server-logs [options] <id>
 | `--domain <domain>` | 限定特定域名 |
 | `-f, --follow` | 流式输出请求日志，直到中断 |
 
+## openship project session
+
+查找此项目当前的部署会话
+
+```text
+openship project session [options] <id>
+```
+
+| 参数 | 说明 |
+| --- | --- |
+| `id` | 项目 ID |
+
 ## openship project sleep-mode
 
 设置项目的休眠模式
@@ -261,6 +788,61 @@ openship project sleep-mode [options] <id> <mode>
 | `id` | 项目 ID |
 | `mode` | 可选值：auto_sleep、always_on |
 
+## openship project storage
+
+查看存储，并为应用绑定对象存储连接
+
+```text
+openship project storage [options] [command]
+```
+
+| 子命令 | 用途 |
+| --- | --- |
+| [`get <id>`](/docs/cli/reference/project#openship-project-storage-get) | 显示存储绑定、卷与可用的提供方 |
+| [`bind <id> <file>`](/docs/cli/reference/project#openship-project-storage-bind) | 保存对象存储绑定；重新部署后其环境变量才会生效 |
+| [`unbind [options] <id>`](/docs/cli/reference/project#openship-project-storage-unbind) | 移除此项目的对象存储绑定 |
+
+## openship project storage bind
+
+保存对象存储绑定；重新部署后其环境变量才会生效
+
+```text
+openship project storage bind [options] <id> <file>
+```
+
+| 参数 | 说明 |
+| --- | --- |
+| `id` | 项目 ID |
+| `file` | JSON 存储绑定：bucket 与 sourceProjectId，或外部提供方凭据 |
+
+## openship project storage get
+
+显示存储绑定、卷与可用的提供方
+
+```text
+openship project storage get [options] <id>
+```
+
+| 参数 | 说明 |
+| --- | --- |
+| `id` | 项目 ID |
+
+## openship project storage unbind
+
+移除此项目的对象存储绑定
+
+```text
+openship project storage unbind [options] <id>
+```
+
+| 参数 | 说明 |
+| --- | --- |
+| `id` | 项目 ID |
+
+| 选项 | 说明 |
+| --- | --- |
+| `-y, --yes` | 跳过确认 |
+
 ## openship project transfer
 
 将项目升级到 Openship Cloud，或迁回来（仅自托管）
@@ -273,3 +855,16 @@ openship project transfer [options] <id> <direction>
 | --- | --- |
 | `id` | 项目 ID |
 | `direction` | 可选值：to-cloud、to-self-hosted |
+
+## openship project update
+
+对项目的构建与运行时配置打补丁
+
+```text
+openship project update [options] <id> <file>
+```
+
+| 参数 | 说明 |
+| --- | --- |
+| `id` | 项目 ID |
+| `file` | 使用共享项目更新契约的 JSON 补丁 |

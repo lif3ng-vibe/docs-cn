@@ -7,50 +7,29 @@ description: 在这一屏选择应用的运行位置、检查检测到的构建�
 
 向导位于 `/deploy/<source>`。当你按下 **Deploy**，它会把工作交接给 `/build/<id>` 的实时构建界面，那里持续流出日志直到你的应用上线。
 
-<Callout title="桌面端与浏览器端的差异">
-最开始的 **Deploy target** 一屏只出现在**桌面应用**里，那时你可以在自己的服务器、Openship Cloud 和本机之间做选择。在浏览器中打开的自托管或云端控制台上，向导会直接跳到 **Config**。
-</Callout>
+向导直接从 **Config** 一屏开始，顶部有一条 **Build & deploy** 摘要。点击它的编辑控件可以查看目的地、运行时、构建位置与回滚设置。这些控件在 Web 控制台和可选的桌面应用里都有；可选的选项取决于所选目的地。
 
-## 第 1 屏——部署目标（仅桌面应用）
+## Build & deploy 设置
 
-这是"你想让它跑在哪？"的一屏。标题为 **"Where do you want to deploy?"**，每个可部署的位置各对应一张卡片。
+### 部署目的地
 
-### 目标卡片
+在目的地选择器中选择一台已连接的服务器或一个云托管的 Cloud Space。在账号与权限允许时，你可以通过 SSH 接入自己的服务器，或加购 Cloud 容量。已保存的项目保留其目的地；修改部署设置不会移动其已有数据。参见[自定义服务器](/docs/guides/custom-servers)与[服务器到服务器迁移](/docs/guides/server-to-server-migration)。
 
-| 卡片 | 含义 |
-|---|---|
-| **Your server**（按名称显示） | 通过 SSH 部署到某台已连接的服务器。只有一台时按名称显示；多台则折叠成一张 **Your servers** 卡片，展开后出现选择器。 |
-| **Openship Cloud** | 部署到托管的云基础设施——无需设置服务器。如果你尚未连接 Cloud，该卡片会说明这一点，并在你继续时引导你完成连接。 |
+运行 OpenShip 控制器的机器与运行应用的机器可以是不同的。在受支持的路径上，构建位置设置让你在控制器上构建再传输结果。使用桌面应用时，控制器跑在你的电脑上；使用自托管 Web 时，它跑在你的 OpenShip 服务器上。
 
-如果你以自托管方式运行 OpenShip，卡片下方还有一个 **Add your own server** 按钮。它会在向导内直接打开**添加服务器**表单（名称、IP 地址、端口、用户名和认证方式——密码、SSH 密钥或 agent）；保存后新服务器会自动被选中，你不会丢失所在位置。完整流程参见[自定义服务器](/docs/guides/custom-servers)。
+### Cloud 资源限制
 
-<Callout title="在自己的机器上构建或运行" type="info">
-这个选择器里没有单独的"本地机器"目标卡片——两张卡片就是你的服务器和 Openship Cloud。在自己的电脑上执行**构建**是作为 **This Machine** 构建选项单独提供的（见下文 *Advanced*），当你有一台性能不错的笔记本和一台小 VPS 时，这是最快的路径。
-</Callout>
+云项目共享其所选 Cloud Space 的 CPU、内存与存储。在受支持的情况下，你可以在该空间的容量之内选择资源预设或自定义限制。项目资源限制不是一份独立的服务器订阅。云托管的构建在所选的 Cloud 目的地运行。
 
-### Power——云资源档位
+静态文件部署不需要常驻的应用进程。它的选项取决于你选择托管静态托管，还是从所选服务器对外提供文件。Compose 栈与容器工作负载保留其服务级资源设置。
 
-当**Openship Cloud** 被选中时，右侧会出现 **Power** 面板。你在这里为应用选择运行机型的规格：
+### 运行时与构建选项
 
-| 档位 | 适合 | 资源 |
-|---|---|---|
-| **Micro** | 业余项目、低流量 | 0.25 vCPU · 256 MB RAM · 4 GB disk |
-| **Low**（默认） | 小应用、轻量 API | 0.5 vCPU · 512 MB RAM · 8 GB disk |
-| **Medium** | 大多数生产应用 | 1 vCPU · 1 GB RAM · 16 GB disk |
-| **High** | 重负载、快速构建 | 2 vCPU · 2 GB RAM · 32 GB disk |
-| **Custom** | 自己动手调 | 打开对话框设置 vCPU、RAM（MB）和磁盘（GB） |
-
-<Callout title="静态站点不需要档位" type="info">
-如果项目只是一堆静态文件（没有常驻服务器），就没有机器规格可言——摘要会显示一个 **Static** 芯片，而非资源档位。
-</Callout>
-
-### Advanced（服务器目标）
-
-选定某台服务器后会出现 **Advanced** 区（默认折叠——多数人从不展开）。它的摘要行显示当前的构建位置；展开后包括：
+受支持的服务器部署可以检查：
 
 - **Runtime**——应用在服务器上的隔离方式。
-  - **Sandboxed**（推荐）——在隔离容器中运行；即便被攻破也触及不到宿主机。开销极小。
-  - **Direct**——直接在宿主机上运行。开销最低，但一旦被攻破即拥有完整的宿主机访问权。选择它会显示一条安全提示（在小机器上还会附一条内存方面的提示）。
+  - **Sandboxed**（推荐）——在带有自身依赖与运行时隔离的容器中运行。宿主机的更新、权限收紧与谨慎的挂载仍然重要。
+  - **Direct**——作为宿主进程运行，共享机器的环境。它的访问权取决于进程用户与宿主机权限。选择它会显示一条安全提示。
 - **Build location**——**This Machine**（本地构建，再传输产物——在强悍的机器上更快）或 **Remote**（在部署目标上构建——本机性能受限时最佳）。
 - **Clone location**——用于沙箱化/compose 服务器部署：**On your device** /
   **On Openship**（先 clone 再上传；到处可用）或 **On the server**（在服务器上 clone，不上传；大仓库首选）。
@@ -62,13 +41,9 @@ description: 在这一屏选择应用的运行位置、检查检测到的构建�
 
 ### 设为默认并继续
 
-勾选 **"Save as my default for every deployment"** 即可记住这个目标（和服务器），供下次使用——之后你可以在 Settings 里修改，或在本次选择器中按次修改。按 **Continue** 进入 Config。
+在自托管控制器上，**Save as default** 会记住所选目的地，供以后的项目使用。按 **Continue** 返回 Config。需要重新检查选择时，随时重新打开 **Build & deploy**。
 
-<Callout title="回到这里很快">
-部署过一次之后，向导会记住你上一次的选择，直接落在 **Config**，顶部有一条紧凑的 **Build & deploy** 摘要栏。点击该栏（带一支铅笔图标）即可重新打开这个选择器做一次性修改。
-</Callout>
-
-## 第 2 屏——Config
+## Config
 
 这一屏用于确认 OpenShip 检测到的内容，并设置它猜不出来的部分。主栏放设置项；右侧的吸附边栏放仓库信息、域名、**Deploy** 按钮和一张构建摘要。对大多数应用而言，检测到的默认值就是对的，你可以直接按 **Deploy**。
 
@@ -82,6 +57,10 @@ description: 在这一屏选择应用的运行位置、检查检测到的构建�
 - **Monorepo**——一个工作区表头，每个子应用一张卡片。
 
 再往下，多数流程还会显示 **Environment Variables**（可折叠——参见[环境变量](/docs/guides/environment-variables)）、**Project Name** 字段，以及（当检测到路由规则时）一个高级 **Routing** 区。
+
+GitHub 源还会显示 **GitHub deployment checks**（默认启用）。展开 **Customize checks** 可以选择部署结果、作用于全部还是选定服务，以及失败详情。这些偏好跟着项目走，切换分支或重新打开向导都不会丢。同样的控件也在 **Project → Source** 中。已连接的 GitHub App 需要 Checks 写权限；参见 [GitHub 部署 Checks](/docs/guides/deploy-from-github#github-部署-checks)。
+
+对于生成式服务器镜像或 worker 镜像，打开 **Advanced → Runtime install command**，安装部署之后应用需要的工具。基于 Debian 的 Laravel 镜像可以用 `apt-get update && apt-get install -y --no-install-recommends postgresql-client`。请选择与你的数据库兼容的客户端版本。这一步在 OpenShip 构建运行时镜像时运行，先于复制应用。使用该镜像的 Web 进程、worker 和 release 命令随后就能以它们通常的权限运行这些工具。这一步没有项目构建密钥的挂载。如果你的仓库自带 Dockerfile，请把软件包安装放进它的最后阶段。
 
 ### 边栏
 
@@ -120,7 +99,7 @@ description: 在这一屏选择应用的运行位置、检查检测到的构建�
 
 ### Build Terminal
 
-一个实时终端，逐行流出构建输出——像隔着玻璃看烤箱。你在这里读到的是真正发生的事。服务器应用部署成功后，同一面板会切换为 **Production Logs**，让你观察运行中的应用；部署失败则会加一条 "See logs for issue details" 提示。更多内容参见[日志与监控](/docs/guides/logs-monitoring)。
+构建终端按部署阶段流出输出。服务器应用部署成功后，同一面板会切换为 **Production Logs**，让你观察运行中的应用；部署失败则会加一条 "See logs for issue details" 提示。更多内容参见[日志与监控](/docs/guides/logs-monitoring)。
 
 ### 部署详情与操作
 

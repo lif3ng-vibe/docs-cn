@@ -1,0 +1,46 @@
+---
+title: "两个结账，一个座位。哪笔预订会赢？"
+description: "在 PostgreSQL 中强制每个座位只能预订一次，哪怕你的 API 有两个副本同时接收请求。"
+date: "2026-12-16"
+category: "数据库"
+imageAlt: "PostgreSQL 只插入一次座位 B12，并忽略第二笔预订"
+author: "Openship 团队"
+---
+
+两位顾客都看到座位 B12 空着，都点了预订。每个 API 进程都在对方写入之前读到了空结果。一个应用进程里持有的锁，管不到第二个容器。
+
+## 把座位的身份明确下来
+
+规则是同一场演出每个座位只能订一次，同一把椅子明天可以再卖。把这两个值一起作为数据库键。下面的例子在一次性会话里运行即可，它模拟了先到的那笔预订和随后冲突的那笔。
+
+```sql
+CREATE TEMP TABLE booking (
+  show_id integer,
+  seat text,
+  PRIMARY KEY (show_id, seat)
+);
+
+INSERT INTO booking VALUES (42, 'B12')
+ON CONFLICT (show_id, seat) DO NOTHING
+RETURNING *;
+
+INSERT INTO booking VALUES (42, 'B12')
+ON CONFLICT (show_id, seat) DO NOTHING
+RETURNING *;
+
+SELECT count(*) FROM booking;
+```
+
+## 用返回的行来做判断
+
+第一次插入返回 42 和 B12；第二次不返回任何行；最后的查询依然只有一条预订。只有在事务提交之后才能确认成功。结果是空的话，就请顾客另选座位。
+
+## 测试真实的并发竞争
+
+做并发测试时，请在隔离的数据库里用一张共享的测试表——临时表只对创建它的那条连接可见。在会话 A 开启事务并插入该行；在会话 B 尝试同样的插入，它可能会等 A 结束。提交 A 之后，B 应返回零行。换一个新座位重做一遍并回滚 A，这次 B 就能拿到座位。
+
+同一位顾客的重试需要一个独立的请求标识符，这样你才能把已有的预订原样返回给他。单靠座位冲突判断不出是不是同一个人按了两次预订。永远不要凭最初的余位检查就扣款。
+
+[规划数据库迁移](/docs/guides/database-migrations)
+
+参考 · [PostgreSQL · INSERT](https://www.postgresql.org/docs/current/sql-insert.html)

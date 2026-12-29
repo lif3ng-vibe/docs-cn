@@ -1,0 +1,33 @@
+---
+title: "为什么 Redis 在 TTL 到期之前就删了某个键？"
+description: "把过期与淘汰区分开，并测一测一个不断缩水的缓存会给数据库增加多少负载。"
+date: "2026-12-16"
+category: "数据库"
+imageAlt: "Redis 报告 1476 次淘汰、0 个过期键"
+author: "Openship 团队"
+---
+
+TTL 决定一个键何时过期；在某种淘汰策略（eviction policy）之下，Redis 也可能为了腾内存提前把它淘汰掉。只凭一个键不见了，判断不出它为什么消失。到正在服务这个键的实例上查一查计数器，并在变慢的那段时间前后做对比。
+
+## 在同一个节点上取两个样本做对比
+
+用配置好的 Redis 客户端执行这些只读命令，在正常流量跑了一分钟之后再重复一遍，并确认两次采样之间服务器没有重启。在一个限制 2 MB、策略为 `allkeys-lru` 的一次性 Redis 7 缓存里，我们写入了 1600 个 4 KiB、不带 TTL 的值。计数器记录了 1476 次淘汰和 0 次过期。
+
+```sh
+redis-cli INFO stats | grep -E '^(evicted_keys|expired_keys|keyspace_hits|keyspace_misses):'
+redis-cli INFO memory | grep -E '^(used_memory|maxmemory|maxmemory_policy):'
+```
+
+## 算一算未命中的代价
+
+假设这一分钟新增 900 次命中、100 次未命中和 80 次淘汰。命中率是 900 ÷ 1000，即 90%。同样的流量若达到 98%，未命中的查询只有 20 次。如果每次未命中都要读一行数据库，那就是每分钟多 80 次读取。在掏钱买内存之前，先把这个时间窗口与数据库延迟放在一起比一比。
+
+## 看看这个 Redis 实例里还住着谁
+
+丢掉一条缓存里的商品描述，代价是再查一次数据库；丢掉一条排队中的发票，代价可能是一单生意。把用完即弃的值和需要不同持久性保证的任务或会话分开存放。把策略改成 `noeviction` 后，写入可能在达到上限时失败——确认写入方能处理这些错误，并把持久化与恢复另行规划。
+
+这些计数器描述的是整个节点。要追查某一个键，还得跟踪显式删除、覆写，以及应用实际设置的 TTL。
+
+[查看日志与资源用量](/docs/guides/logs-monitoring)
+
+参考 · [Redis 淘汰策略](https://redis.io/docs/latest/develop/reference/eviction/)

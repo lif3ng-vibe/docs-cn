@@ -1,0 +1,87 @@
+---
+title: billing checkout
+description: openship billing checkout 的命令、参数与选项。
+cliGroup: openship billing checkout
+---
+
+示例请参见[工作流指南](/docs/cli/cloud)。`--json` 等全局 flag 放在命令之前；参见[全局选项](/docs/cli/reference#全局选项)。
+
+## openship billing checkout
+
+找回已有的支付结算单，而不会再次发起购买
+
+```text
+openship billing checkout [options] [command]
+```
+
+| 子命令 | 用途 |
+| --- | --- |
+| [`list [options]`](/docs/cli/reference/billing/checkout#openship-billing-checkout-list) | 列出进行中与可找回的结算单（checkout） |
+| [`get [options] <id>`](/docs/cli/reference/billing/checkout#openship-billing-checkout-get) | 读取支付与开通状态 |
+| [`resume [options] <id>`](/docs/cli/reference/billing/checkout#openship-billing-checkout-resume) | 续办这个已有的结算单 |
+| [`cancel [options] <id>`](/docs/cli/reference/billing/checkout#openship-billing-checkout-cancel) | 取消这个未支付的结算单 |
+
+## openship billing checkout cancel
+
+取消这个未支付的结算单
+
+```text
+openship billing checkout cancel [options] <id>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | `checkout list` 返回的操作 ID |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--server <id>` | 使用这台托管服务器的计费工作区 |
+| `--workspace <id>` | 计费工作区 ID，包括保留的订阅 |
+| `-y, --yes` | 确认取消 |
+
+## openship billing checkout get
+
+读取支付与开通状态
+
+```text
+openship billing checkout get [options] <id>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | 结算单 ID |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--server <id>` | 使用这台托管服务器的计费工作区 |
+| `--workspace <id>` | 计费工作区 ID，包括保留的订阅 |
+
+## openship billing checkout list
+
+列出进行中与可找回的结算单（checkout）
+
+```text
+openship billing checkout list [options]
+```
+
+| 选项 | 含义 |
+| --- | --- |
+| `--server <id>` | 使用这台托管服务器的计费工作区 |
+| `--workspace <id>` | 计费工作区 ID，包括保留的订阅 |
+
+## openship billing checkout resume
+
+续办这个已有的结算单
+
+```text
+openship billing checkout resume [options] <id>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | `checkout list` 返回的操作 ID |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--server <id>` | 使用这台托管服务器的计费工作区 |
+| `--workspace <id>` | 计费工作区 ID，包括保留的订阅 |

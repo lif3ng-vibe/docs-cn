@@ -1,0 +1,90 @@
+---
+title: Slack
+description: 创建一个 Slack 机器人，并在被允许的频道中使用 OpenShip 部署命令。
+---
+
+连接一个工作区机器人，然后让每位团队成员关联各自的 OpenShip 账号。OpenShip 只对发送命令的人私密回复。
+
+## 开始之前
+
+你需要有安装 Slack 应用和管理 OpenShip 设置的权限。默认的直连方式使用 **Socket Mode**，在桌面应用或私有服务器上即可工作，无需暴露 OpenShip。让 OpenShip 保持运行。请为这个连接器使用一个单独的 Slack 应用，以免改变其他机器人的交付模式。
+
+## 1. 创建 Slack 应用
+
+1. 打开 [Slack 的应用管理面板](https://api.slack.com/apps)，为你的工作区创建一个应用。
+2. 在 **OAuth & Permissions** 中添加机器人 scope `commands` 和 `chat:write`。把应用安装到你的工作区，并复制以 `xoxb-` 开头的 **Bot User OAuth Token**。
+3. 打开 **Socket Mode**。在 **Basic Information → App-Level Tokens** 中生成一个带 `connections:write` 的应用令牌，并复制 `xapp-…` 值。它与机器人令牌是分开的。
+4. 在浏览器中打开 Slack。它的工作区 URL 包含你的工作区 ID，例如 `T01234567`。打开目标频道的详情，复制其频道 ID，例如 `C01234567`。
+5. 把机器人邀请进你将允许的每个频道。
+
+这个连接器使用斜杠命令和 `chat.postEphemeral`；命令并不需要消息历史的 scope。Slack 的文档覆盖 [Socket Mode](https://docs.slack.dev/apis/events-api/using-socket-mode/)、[斜杠命令设置](https://docs.slack.dev/interactivity/implementing-slash-commands/)和[消息 scope](https://docs.slack.dev/reference/scopes/chat.write)。
+
+## 2. 在 OpenShip 中保存连接器
+
+打开 **Settings → Chat apps → Slack**。选择一个名称和机器人角色，然后填写：
+
+| 字段 | 值 |
+| --- | --- |
+| Slack workspace ID | `T…` 形式的工作区 ID。 |
+| Bot token | 应用的 `xoxb-…` 令牌。 |
+| Socket Mode app token | 带 `connections:write` 的 `xapp-…` 令牌。 |
+| Allowed channel IDs | 被允许执行命令的频道的确切 ID，用逗号分隔。 |
+
+保持选择 **Direct connection**。选择 **Save connector**，然后 **Enable bot**。等待 **Connected**。无需请求 URL 或入站端口。
+
+## 3. 注册命令
+
+在 Slack 应用的 **Slash Commands** 中，按如下内容创建一个命令：
+
+| 字段 | 值 |
+| --- | --- |
+| Command | `/openship` |
+| Request URL | 启用 Socket Mode 后不需要。 |
+| Short description | `Check and control OpenShip deployments` |
+| Usage hint | `help` |
+
+如果 Slack 要求你接受变更后的 scope，请保存并重新安装应用。这个命令连接不需要事件订阅和 Incoming Webhook。
+
+## 4. 关联并测试
+
+在一个被允许的频道中发送 `/openship help`，然后发送 `/openship link`。跟随浏览器的同意流程，并把验证命令发回该频道。发送 `/openship projects` 确认访问。准备好测试写操作时，请参照[部署示例](/docs/dashboard/chat-apps#你的第一条部署命令)。
+
+## 原生命令建议
+
+输入 `/` 时 Slack 会列出已注册的斜杠命令。它把命令名之后的所有内容都当作文本，所以 OpenShip 提供了单独的条目，例如 `/openship-projects`、`/openship-status` 和 `/openship-ask`，并附描述和参数提示。`/openship projects` 和其他既有命令仍然可用。
+
+1. 在 OpenShip 中，打开你连接的操作菜单 → **Native commands**。
+2. 选择 **Update connector**，然后 **Copy definitions**。
+3. 在 Slack 的应用设置中，以 JSON 模式打开 **App Manifest**。把复制的条目合并进 `features.slash_commands`，保留你的其他设置和无关命令。同名旧条目请替换，不要重复添加。
+4. 保存清单，如果 Slack 提示就重新安装应用。在一个被允许的频道中输入 `/openship-` 查看这些命令。
+
+这些定义来自机器人已保存的角色。更改角色之后请重复这一步。机器人令牌无法更新 Slack 的应用配置；[更新清单需要单独的配置令牌](https://docs.slack.dev/reference/methods/apps.manifest.update/)。OpenShip 不需要那个额外凭据。命令字段请阅读 Slack 的[清单参考](https://docs.slack.dev/reference/app-manifest/)。
+
+## 与你的助手对话
+
+要让机器人承担对话，请选择 **Assistant**。同时选择 **Control plane** 可以让同一个机器人处理部署命令。如果你还想要一个专门的部署命令机器人，请使用单独的提供方机器人/应用。选择加入之后，`/openship chats` 在这里列出你更早的会话，`/openship resume <conversation-id>` 继续其中一条，`/openship chat` 则在 OpenShip 中打开同一条会话。两个地方都可以继续。
+
+完成[助手选择加入](/docs/dashboard/chat-apps#与你的助手对话)，然后发送 `/openship ask Check my latest deployment`。后续消息使用同一命令，用 `/openship new` 或 `/openship stop` 管理会话。斜杠命令不需要额外的 scope。
+
+提及与私信的使用方式如下：
+
+1. 在 **OAuth & Permissions** 中添加 `app_mentions:read` 以接收提及。如果想要私信，再加 `im:history`。
+2. 打开 **Event Subscriptions**。启用 Socket Mode 后无需请求 URL。添加机器人事件 `app_mention`；如需私信可选择添加 `message.im`。更改 scope 后重新安装应用。
+3. 把确切的目标 ID 加进连接器的被允许频道，包括私信会话的 `D…` ID。要更改被允许的 ID，打开该连接的 **Settings**，更新 **Allowed channel IDs** 并保存。
+4. 带着问题提及机器人。在线程回复中再次提及它，Slack 才会把追问转发过来。在那个线程中回复仍只有你可见。私信可以直接用纯文本。
+
+不需要全频道的历史订阅。参见 Slack 的[应用提及事件](https://docs.slack.dev/reference/events/app_mention/)和[私信事件](https://docs.slack.dev/reference/events/message.im/)文档。
+
+## 可选的 Webhook 连接
+
+对于已有的公开 HTTPS 安装，请改选 **Webhook**。输入应用的 **Signing Secret**（位于 Basic Information）。保存并启用连接器，然后把它的 **Bot webhook URL** 配置为斜杠命令的 Request URL 以及可选的 Event Subscriptions URL。为这个应用关闭 Socket Mode；Slack 同一时间只使用一种交付模式。入站签名会对照原始请求进行校验。
+
+## 故障排查
+
+- **命令未知**：检查应用已安装，且斜杠命令名为 `/openship`。使用频道输入框；Slack 的自定义斜杠命令在消息线程内不起作用。
+- **命令没有结果**：启用 OpenShip 连接器，检查其工作区/频道 ID，并确认机器人和发送者都是频道成员。
+- **一直在重新连接**：检查 Socket Mode 已启用、应用令牌带 `connections:write`，且 OpenShip 能通过 HTTPS/WebSocket 访问 Slack。这个应用只使用一个连接器。
+- **Webhook 请求被拒绝**：确认签名密钥属于同一个应用，且你的代理保留请求体和 Slack 签名标头。
+- **已确认但没有最终回复**：保持 Slack 在线。[临时回复](https://docs.slack.dev/reference/methods/chat.postEphemeral/)不是持久的，可能无法送达不活跃的用户。在重复写操作之前，先查看 OpenShip 的部署历史。
+
+参见[全部命令与权限](/docs/dashboard/chat-apps#命令)。

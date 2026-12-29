@@ -5,17 +5,19 @@ description: 在脚本与 CI 中使用上下文、JSON 输出和显式项目 ID�
 
 ## 认证运行器
 
-将个人访问令牌存入你的 CI 密钥存储中，并显式传给 login：
+将个人访问令牌存入你的 CI 密钥存储中。CLI 会从环境变量读取一个临时（ephemeral）连接，而不会把令牌写入磁盘：
 
 ```bash
-openship login \
-  --token "$OPENSHIP_TOKEN" \
-  --api-url "$OPENSHIP_API_URL" \
-  --dashboard-url "$OPENSHIP_DASHBOARD_URL" \
-  --context ci
+export OPENSHIP_API_URL=https://api.openship.io
+export OPENSHIP_ORGANIZATION_ID=org_123
+# OPENSHIP_TOKEN 由你的 CI 密钥存储注入。
+openship --json project list
+openship deploy --project proj_123 --watch
 ```
 
-这些变量是你脚本的输入。CLI 使用已保存的上下文；它不会自动读取 `OPENSHIP_TOKEN` 或 `OPENSHIP_API_URL` 作为连接覆盖项。请为该任务使用一个带有其所需资源授权（grant）的令牌。
+请为该任务使用一个带有其所需资源授权（grant）的令牌。`OPENSHIP_CONTEXT` 会先选定一个已保存的上下文，然后再应用环境变量覆盖项。显式传入 `--context production` 时只使用已保存的连接，因此面向其他 API 的令牌不会泄漏进这次调用。只覆盖 API 而不提供替代令牌时，绝不会复用来自其他端点的已保存令牌。
+
+若需要持久登录，`openship login --cloud --token-file /run/secrets/openship` 会读取一个私有文件；`--token-file -` 则从 stdin 读取。两者都能避免把令牌放进命令参数。
 
 ## 使用显式 ID 与 JSON
 
@@ -26,11 +28,17 @@ openship deploy --project proj_123 --branch main --watch
 
 全局的 `--json` 要放在命令之前。结构化资源命令将 JSON 写入 stdout，将诊断信息写入 stderr。`OPENSHIP_JSON=1` 也可启用 JSON 输出。交互式安装命令保留其命令特有的行为；在无人值守使用它们之前，请先查看其帮助。
 
+长时间运行的事件命令会逐行输出 JSON 对象，每行带有 `event` 与 `data`。启动一个任务（job）、安装、部署或迁移，与观察其完成，是两个独立的步骤。断开连接后应重新附着到已有操作，而不是重新启动一次。
+
+login、logout 与上下文变更也会返回结构化 JSON。在 JSON 或非 TTY 模式下，login 与项目选择不会进行交互提示。请显式传入凭据与项目 ID。需要确认的命令在自动化中要求 `--yes`；`--json` 只是输出格式，并不代表确认删除。
+
 `--project` 可避免依赖目录关联。在自动化中使用 `init` 时，若 `--yes` 仍需要交互提示则会失败。
 
 ## 处理失败
 
 检查每条命令的退出状态。操作与参数错误会以非零状态码退出。一次部署的提交会在完成前先返回一个 ID；在将任务视为成功之前，请使用 `--watch` 或检查该部署。
+
+可使用 `deployment wait <id> --timeout <milliseconds>` 获取结构化的最终结果或待决事项。域名与证书校验会以 JSON 返回其结果，并在校验失败时以非零状态码退出，与人类可读模式的行为一致。以前依赖"未经校验的 JSON 结果也退出 0"的脚本，必须改为处理这个非零状态。无效的实例导入模式与格式错误的令牌过期值会在提交变更之前被拒绝。
 
 如果某个变更（mutation）的响应丢失了，请在重新提交之前先检查已保存的资源。客户端不会自动重放变更。停止观察并不会撤销一次部署。
 

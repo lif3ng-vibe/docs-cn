@@ -6,7 +6,7 @@ description: 签发访问票据并打开服务 Shell。
 import { TypeTable } from 'fumadocs-ui/components/type-table';
 
 服务终端 API 让你进入服务正在运行的容器内获得一个实时 Shell——与控制台里某个服务的 **Terminal** 标签页给你的那个 PTY 一模一样。你先用普通 HTTP 签发一张短期票据，
-再打开一个 WebSocket，把票据随连接携带并双向传输按键与输出。它在两种部署模式下都能用：在自托管实例上是对容器执行 `docker exec`；在 Openship Cloud 上则是你 Oblien 工作区里的一个 Shell。运行时会根据服务的活动部署自动选择。
+再打开一个 WebSocket，把票据随连接携带并双向传输按键与输出。运行时会根据服务的活动部署选择。该运行时支持交互式 Shell 时即可使用终端；不支持的运行时会返回能力错误。
 
 ## 签发票据
 
@@ -31,8 +31,9 @@ curl -X POST "$OPENSHIP_URL/api/services/terminal/ticket" \
 ```
 
 <Callout title="CLI 等价物" type="info">
-目前还没有可用的 CLI Shell——`openship service exec` 只是一个打印 “coming soon” 的占位实现（CLI
-不带 WebSocket 客户端）。请用控制台里服务的 **Terminal** 标签页，它就是围绕这些端点驱动的。
+  使用 `openship service terminal SERVICE_ID` 打开交互式 Shell，或用 `openship service exec
+  SERVICE_ID "COMMAND" --project PROJECT_ID` 运行一条命令。控制台的 **Terminal** 标签页与
+  SDK 使用同一套服务终端访问流程。参见下文示例。
 </Callout>
 
 ## 打开 WebSocket
@@ -93,13 +94,22 @@ WebSocket 通过发送一个 `{"type":"error"}` 帧并随后以特定代码关�
 请求的 `Origin` 不在受信源允许清单内。请从控制台自身的主机发起连接。
 </Callout>
 
+## SDK 与 CLI
+
+使用 `client.terminal.openService(serviceId, { origin, onData })`，与服务器终端走同一套经过认证的终端
+协议。该会话支持 `write`、`resize`、`close`，以及一个携带已确认退出结果的 `closed`
+promise。参见[终端传输](/docs/api/terminal#sdk-与-cli)。
+
+`openship service terminal <id> --project <project-id>` 打开一个交互式 PTY。脚本场景请使用 `openship service exec <id> "..." --project <project-id>`；
+它会保留远程命令的退出状态。
+
 ## 操作一览
 
 {/* api-operations:start */}
 
-| 操作 | REST API |
-| --- | --- |
-| 为某个服务签发一次性、短效的 WebSocket 认证票据。 | `POST /api/services/terminal/ticket`<br />`terminal:write` |
-| WebSocket 升级——认证发生在握手过程中（票据子协议或会话 Cookie）。 | `GET /api/services/terminal/ws/:serviceId`<br />`Handler authentication` |
+| 操作 | SDK | REST API |
+| --- | --- | --- |
+| 为某个服务签发一次性、短效的 WebSocket 认证票据。 | `terminal.openService(id, options)`<br />远程客户端 | `POST /api/services/terminal/ticket`<br />`terminal:write` |
+| WebSocket 升级——认证发生在握手过程中（票据子协议或会话 Cookie）。 | `terminal.openService(id, options)` | `GET /api/services/terminal/ws/:serviceId`<br />`Handler authentication` |
 
 {/* api-operations:end */}

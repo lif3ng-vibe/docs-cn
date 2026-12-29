@@ -1,0 +1,81 @@
+---
+title: mail alias
+description: openship mail alias 的命令、参数与选项。
+cliGroup: openship mail alias
+---
+
+示例请参见[自托管指南](/docs/cli/self-host)。`--json` 等全局 flag 放在命令之前；参见[全局选项](/docs/cli/reference#全局选项)。
+
+## openship mail alias
+
+管理转发与 catch-all 地址
+
+```text
+openship mail alias [options] [command]
+```
+
+| 子命令 | 用途 |
+| --- | --- |
+| [`list [options] <server>`](/docs/cli/reference/mail/alias#openship-mail-alias-list) | 列出某个域名的别名 |
+| [`create [options] <id> [file]`](/docs/cli/reference/mail/alias#openship-mail-alias-create) | 创建一个转发地址或 catch-all 地址 |
+| [`update [options] <parent> <id> [file]`](/docs/cli/reference/mail/alias#openship-mail-alias-update) | 启用或停用一个别名 |
+| [`remove [options] <server> <alias>`](/docs/cli/reference/mail/alias#openship-mail-alias-remove) | 按数字 ID 移除一个别名 |
+
+## openship mail alias create
+
+创建一个转发地址或 catch-all 地址
+
+```text
+openship mail alias create [options] <id> [file]
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | 资源 ID |
+| `file` | JSON 输入文件，或用 - 表示 stdin |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--schema` | 只打印可接受的 JSON schema，不发起请求 |
+
+## openship mail alias list
+
+列出某个域名的别名
+
+```text
+openship mail alias list [options] <server>
+```
+
+| 选项 | 含义 |
+| --- | --- |
+| `--domain <domain>` | 邮件域名 |
+
+## openship mail alias remove
+
+按数字 ID 移除一个别名
+
+```text
+openship mail alias remove [options] <server> <alias>
+```
+
+| 选项 | 含义 |
+| --- | --- |
+| `-y, --yes` | 确认移除 |
+
+## openship mail alias update
+
+启用或停用一个别名
+
+```text
+openship mail alias update [options] <parent> <id> [file]
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `parent` | 父级资源 ID |
+| `id` | 资源 ID 或名称 |
+| `file` | JSON 输入文件，或用 - 表示 stdin |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--schema` | 只打印可接受的 JSON schema，不发起请求 |

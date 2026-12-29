@@ -17,18 +17,23 @@ openship domain [options] [command]
 | 子命令 | 用途 |
 | --- | --- |
 | [`list [options]`](/docs/cli/reference/domain#openship-domain-list) | 列出项目的自定义域名 |
-| [`add [options] <hostname>`](/docs/cli/reference/domain#openship-domain-add) | 为项目添加自定义域名 |
+| [`add [options] <hostname>`](/docs/cli/reference/domain#openship-domain-add) | 添加自定义域名，并在下一次部署时接入路由 |
 | [`preview <hostname>`](/docs/cli/reference/domain#openship-domain-preview) | 预览某主机名所需的 DNS 记录（不保存任何变更） |
-| [`verify <id>`](/docs/cli/reference/domain#openship-domain-verify) | 对域名执行 DNS 验证 |
+| [`verify [options] <id>`](/docs/cli/reference/domain#openship-domain-verify) | 对域名执行 DNS 验证 |
 | [`primary <id>`](/docs/cli/reference/domain#openship-domain-primary) | 将某域名设为项目的主主机名 |
 | [`records <id>`](/docs/cli/reference/domain#openship-domain-records) | 显示既有域名的 DNS 记录 |
 | [`renew <id>`](/docs/cli/reference/domain#openship-domain-renew) | 为域名续期 SSL 证书 |
 | [`verify-ssl <id>`](/docs/cli/reference/domain#openship-domain-verify-ssl) | 复查某域名的 SSL 证书是否已签发且有效（不重新签发） |
 | [`renew-all`](/docs/cli/reference/domain#openship-domain-renew-all) | 为组织中所有临近到期的域名续期 SSL |
+| [`dns`](/docs/cli/reference/domain/dns#openship-domain-dns) | 规划并应用由提供方托管的 DNS 记录 |
+| [`get <id>`](/docs/cli/reference/domain#openship-domain-get) | 显示某个域名及其路由配置 |
+| [`remove\|rm [options] <id>`](/docs/cli/reference/domain#openship-domain-remove) | 移除一个域名及其托管的路由 |
+| [`upload-cert [options] <id>`](/docs/cli/reference/domain#openship-domain-upload-cert) | 通过共享的主机名与密钥校验安装手动证书 |
+| [`verify-pending [options]`](/docs/cli/reference/domain#openship-domain-verify-pending) | 在所选组织内重试符合条件的待验证域名 |
 
 ## openship domain add
 
-为项目添加自定义域名
+添加自定义域名，并在下一次部署时接入路由
 
 ```text
 openship domain add [options] <hostname>
@@ -42,6 +47,20 @@ openship domain add [options] <hostname>
 | --- | --- |
 | `-p, --project <id>` | 要挂载该域名的项目 ID |
 | `--primary` | 将该域名标记为项目的主域名（默认：false） |
+| `--service <name\|id>` | 所选项目中要指向的服务 |
+| `--port <port>` | 要路由的容器端口（服务端口有歧义时必填） |
+
+## openship domain get
+
+显示某个域名及其路由配置
+
+```text
+openship domain get [options] <id>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | 域名 ID |
 
 ## openship domain list
 
@@ -91,6 +110,22 @@ openship domain records [options] <id>
 | --- | --- |
 | `id` | 域名 ID |
 
+## openship domain remove
+
+移除一个域名及其托管的路由
+
+```text
+openship domain remove|rm [options] <id>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | 域名 ID |
+
+| 选项 | 含义 |
+| --- | --- |
+| `-y, --yes` | 跳过确认提示 |
+
 ## openship domain renew
 
 为域名续期 SSL 证书
@@ -111,6 +146,23 @@ openship domain renew [options] <id>
 openship domain renew-all [options]
 ```
 
+## openship domain upload-cert
+
+通过共享的主机名与密钥校验安装手动证书
+
+```text
+openship domain upload-cert [options] <id>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | 域名 ID |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--cert <file>` | PEM 证书链文件 |
+| `--key <file>` | PEM 私钥文件 |
+
 ## openship domain verify
 
 对域名执行 DNS 验证
@@ -122,6 +174,25 @@ openship domain verify [options] <id>
 | 参数 | 含义 |
 | --- | --- |
 | `id` | 域名 ID |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--force` | 对已验证过的主机名重新执行检查 |
+| `--follow` | 流式跟随 DNS 与证书的进度 |
+| `--timeout <ms>` | 到达该时限后停止跟随 |
+
+## openship domain verify-pending
+
+在所选组织内重试符合条件的待验证域名
+
+```text
+openship domain verify-pending [options]
+```
+
+| 选项 | 含义 |
+| --- | --- |
+| `--limit <number>` | 最多检查的域名数量 |
+| `--min-age <minutes>` | 待验证状态的最短存在时长（分钟） |
 
 ## openship domain verify-ssl
 

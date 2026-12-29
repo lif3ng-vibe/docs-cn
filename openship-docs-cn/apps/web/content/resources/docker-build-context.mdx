@@ -1,0 +1,42 @@
+---
+title: "monorepo 里 Docker COPY 失败了，构建上下文到底是哪个目录？"
+description: "在仓库根目录之下构建一个服务，同时让一个共享文件对 Docker 可见。"
+date: "2026-12-16"
+category: "Docker"
+imageAlt: "Docker COPY 在 apps/api 下失败，从仓库根目录构建则成功"
+author: "Openship 团队"
+---
+
+对本地 Docker 构建来说，最后一个路径参数选的是构建上下文（build context），`-f` 旗标选的是 Dockerfile。`COPY` 的本地源路径都是从上下文根目录开始解析的。只挪动 Dockerfile 的位置，并不能把隔壁的包拉进作用范围。
+
+## 在临时目录里复现这个目录结构
+
+这个例子把 Dockerfile 放在 `apps/api`，把一个共享文件放在 `packages`。用一个全新的 shell。构建命令末尾的那个点让 Docker 能访问这两个目录。文件在的时候，容器会打印出 `shared-ok`。
+
+```sh
+work=$(mktemp -d)
+cd "$work" || exit 1
+mkdir -p apps/api packages
+echo shared-ok > packages/message.txt
+cat > apps/api/Dockerfile <<'EOF'
+FROM alpine:3.21
+COPY packages/message.txt /message.txt
+CMD ["cat", "/message.txt"]
+EOF
+image=$(docker build -q -f apps/api/Dockerfile .) &&
+  docker run --rm "$image"
+```
+
+## 只改最后一个参数
+
+在同一个临时目录里，试试 `docker build -f apps/api/Dockerfile apps/api`。Docker 会到 `apps/api` 里面找 `packages/message.txt`，而那里根本没有这个文件。在源路径前面加 `../` 也无法让上下文之外的文件变得可用。
+
+## 在 Compose 里应用这个修法
+
+如果 `compose.yaml` 在仓库根目录，就把服务的 `build.context` 设为 `.`，把 `build.dockerfile` 设为 `apps/api/Dockerfile`。如果 Compose 文件在别的位置，要先从 Compose 项目目录解析出它的上下文，再从那个上下文解析 Dockerfile。
+
+把上下文放宽，意味着更多文件对构建器可见。检查上下文根目录的 `.dockerignore`，以及任何针对特定 Dockerfile 的 ignore 文件——后者的优先级更高。把本地环境文件、凭据、依赖和无关的构建产物排除在外。服务需要哪些文件就明确复制哪些。再确认那个共享的包仍然被送进了构建。
+
+[在 OpenShip 里配置 Compose 项目](/docs/guides/compose-multi-service)
+
+参考 · [Docker 构建上下文](https://docs.docker.com/build/concepts/context/)

@@ -1,14 +1,34 @@
 ---
 title: 邮件
-description: 从控制台运营你自己的邮件服务器——开通或收养一台服务器，走完设置向导，再从十个标签页的管理面板管理域名与邮箱。
+description: 在 OpenShip Cloud 中使用已验证的域名发送只发信件（send-only）地址，或搭建并管理一套自托管邮件服务器。
 ---
+
+## 托管发送额度
+
+在托管套餐上，**Overview → Monthly sending** 显示该套餐下所有地址合计的收件人用量。每张邮箱卡片显示它贡献的部分。你可以在邮箱卡片或 **Sending** 中的发件域名上设置一个可选的更低上限。每日与每月限制作用于出站投递。[按套餐划分的发送限制](/docs/api/mail#发送限制)
+
+## 从 OpenShip Cloud 发信
+
+在 **Emails → Sending** 下打开你的套餐，选择一个已验证的域名并创建 API 密钥。你的应用可以用 `noreply@example.com` 作为 From 地址，而无需创建收件箱或占用邮箱名额。该密钥可以用该已验证域名下的任意地址发信。
+
+对于 `support@example.com` 这类双向地址，请创建一个邮箱或一个转发到收件箱的别名，并把域名的 MX 指向接收邮件的服务器。你也可以把只发地址的回信引导到那个支持收件箱。[SDK 与 HTTP 示例参见](/docs/api/mail#从没有收件箱的地址发送)。
+
+要发新闻通讯，请先在此处为该域名启用邮箱发送，然后在网页邮箱里打开 **Newsletters**。营销权限、订阅者分组与活动队列参见[邮件通讯与营销活动](/docs/guides/email-webmail/newsletters)。
+
+## 网页邮箱中的发件人名称
+
+在 **Settings → General → Sender name** 中输入收件人应看到的名字，然后选择 **Save changes**。例如，撰写界面会显示 `Alex from Support <alex@example.com>`。留空则只显示地址。在共享、专用与自托管网页邮箱上，每个邮箱都有自己的这项设置。只想修改单封邮件的名称时，点击撰写界面 **From** 旁边的笔形图标。**Recipients will see** 会预览结果。选择 **Use mailbox default** 可恢复你惯用的名称。单封邮件的修改不影响下一封邮件的默认名称。定时发送的邮件保留入队时选定的名称。
+
+要在 Gmail 中核查一封已送达的邮件，打开 **More → Show original** 并查看 `From` 头。由你的应用发送的邮件，请在 API 请求里设置 `fromName`。想让每封邮件都用同一个名字，就在应用里保留一个默认值。[SDK 示例](/docs/api/mail#sdk-示例)
+
+## 自托管邮件服务器
 
 **Email Server** 界面（路由 `/emails`）是你在一台自己的服务器上建立起一套完整的自托管邮件服务器、并对其日常运营的地方——域名、邮箱、DNS、健康、备份。OpenShip 通过 SSH 安装整套技术栈（Postfix、Dovecot、反垃圾邮件、SSL、DKIM/SPF/DMARC），然后给你一个管理面板（admin panel），让你永远不必亲手碰那台机器。
 
 你可以运行多套。每套邮件服务器都各自驻留在一台主机上（每台服务器一套邮件设置），界面会把它们全部列出供你选择管理哪套——只有一台时直接进入其管理面板，多套则落在一个 **Mail servers** 列表上，并带一个 **Add mail server** 操作去开通或收养新的一套。
 
-<Callout title="仅限自托管">
-此界面通过 SSH 管理**你自己已连接服务器**上的邮件服务器。它不属于 Openship Cloud——你需要针对在 **Servers** 下添加的服务器来开通它。想要一段对整个流程（包括网页邮箱）的友好讲解，参见[邮件与网页邮箱](/docs/guides/email-webmail)。
+<Callout title="自托管设置">
+选择你在 **Servers** 下添加的一台服务器，通过 SSH 开通邮件服务。包括网页邮箱在内的完整设置讲解，参见[邮件与网页邮箱](/docs/guides/email-webmail)。
 </Callout>
 
 ## 为什么要自己运营——以及送达率是怎么回事
@@ -17,13 +37,11 @@ description: 从控制台运营你自己的邮件服务器——开通或收养�
 
 - **收件箱归你所有。** OpenShip 自托管那些服务商不提供的*接收*侧——真正的 Postfix +
   Dovecot 邮箱、IMAP/POP3 和网页邮箱——让你的消息、域名和邮箱数据都存在**你自己的**服务器上。基础设施和数据归你，而非供应商。
-- **发送侧借用人家的信誉。** 出站邮件可以直连 MX（direct-to-MX），也可以**经由可信服务商的 SMTP 中继**（Amazon SES 或任意 SMTP 中继）。走中继时，你的邮件继承服务商已预热、高信誉的发信 IP——即受托管发信方的送达率——其余一切仍留在你的机器上。OpenShip 会替你写好 Postfix 中继配置（`relayhost` + SASL），并对齐 SPF、DKIM 和 MAIL FROM（对 SES 有适配），让邮件通过认证。
+- **发送方式由你选择。** OpenShip 托管发送会把来自你已验证域名的出站消息经由 Sending API 路由发出。你也可以使用自定义 SMTP 中继（如 Amazon SES），或直接从自己的服务器发送。
 
-<Callout title="一个现实的承诺" type="info">
-经由可信服务商中继给你的是**该服务商的发信信誉**——这正是邮件真正进收件箱的关键，而且省去了自托管 IP 那场预热苦战。它不是字面上的 "100% delivery" 保证（没有哪个邮件系统能承诺这一点），但它补上了让自托管*发送*有风险的那个缺口，同时把**邮箱**——SES 无力回答的那部分——完全留给你。
+<Callout title="送达与信誉" type="info">
+使用中继时，邮件从提供方的 IP 发出。你域名的认证、信誉与消息内容仍会影响能否进收件箱。送达设置可以在 **Sending** 中查看。
 </Callout>
-
-中继是可选且限范围的：可以应用到**全部**域名，也可以只用于**选中的**发件人（其余仍直连 MX 送达）。更想用自己的 IP？带信誉预热的直连 MX 依然完全受支持。
 
 ## 界面随状态呈现什么
 
@@ -50,18 +68,22 @@ list**）用于把一条过时或标记错误的条目从列表中剥离——�
 
 ## 设置一台新邮件服务器
 
-设置表单标题为 **Mail Server Setup**。你需要填两样东西：
+在 **Mail Server Setup** 中，选择将承载你收件箱的服务器，并填写以下两个字段：
 
 - **Domain**——你的根域名，如 `example.com`。邮件服务器将驻留在 `mail.<domain>`。
 - **Admin Password**——`postmaster@<domain>` 邮箱的密码。可点 **Generate** 生成一个强随机密码（带显示切换）。之后可以从管理面板修改。
 
-如果还没选过服务器，这些字段上方会出现一个服务器选择器。按 **Start Setup** 开始。
+选择服务器发送出站邮件的方式。三种模式下，收进来的邮件都留在你的服务器上。
 
-边栏的 **What gets installed** 面板写明了整套技术栈：邮件服务器（Postfix、Dovecot、反垃圾邮件）、Let's Encrypt **SSL 证书**、**DNS 配置**（DKIM、SPF、DMARC）和**管理面板**。**Prerequisites** 框列出你需要先备齐的东西：
+- **OpenShip 托管发送**为默认选项。按 **Continue** 查看 Sending API 套餐。如有提示，连接你的 Cloud 账号。已有额度时选择 **Use this plan**，或选择一个档位并在完成结账期间保持设置页打开。在桌面应用中，点击浏览器里的 **Back to setup**；在浏览器中，若结账标签页一直开着，请切回设置页。Cloud 确认付款后，设置流程会选定你的新套餐。点 **Check plan** 可刷新。
+  然后按 **Connect domain**，发布要求的 DNS 记录并选择 **Verify**。选择 **Start Setup** 并完成接收侧的 DNS 步骤。桌面与自托管 OpenShip 会用已关联的 Cloud 账号为该已验证域名安装一把只发密钥。你需要计费与邮件服务器的管理员权限。重试时，设置流程会复用已安装的有效密钥。如果设置报告中继错误，请打开该服务器的 **Sending** 并为该域名启用 API 中继。
+  OpenShip API 中继支持文件、内嵌图片和回复。附件最多 10 个文件，每个 2 MB，合计 5 MB。每个收件人消耗 1 次发送，外加每 1 MB 附件 10 次发送，向上取整。[示例参见](/docs/api/mail#发送限制)。
+- **Custom SMTP** 让你选择服务商预设，或自行填写 SMTP 主机、端口和凭据。中继作用于所有域名。之后你可以在 **Sending** 中更改路由。
+- **Direct delivery** 使用你服务器的 IP，要求出站 TCP 端口 25 放行。
 
-- 一个可操作 DNS 的域名。
-- 出站端口 25 已获服务商放行，且入站 TCP 25、465、587、993 已在服务商的防火墙/安全组/安全列表/NSG 中放行。
-- 一台干净的 Ubuntu/Debian 服务器（推荐）。
+按 **Start Setup**。安装期间请保持标签页打开，以便服务器就绪后 OpenShip 能应用所选中继。如果设置被中断，安装完成后检查 **Sending**。对托管发送，选择你的已验证域名并选择 **Enable API relay**。
+
+你需要能操作该域名的 DNS，且入站 TCP 端口 25、465、587、993 已放行。我们推荐一台干净的 Ubuntu 或 Debian 服务器。设置会安装 Postfix、Dovecot、垃圾邮件过滤和一张 Let's Encrypt 证书，然后显示接收邮件所需的 DNS 记录。
 
 ### 观看安装过程
 
@@ -83,9 +105,11 @@ DMARC）列为一张卡片——一个类型芯片加 **Name** 与 **Value** 字
 **Auto-configure DNS** 会打开一个服务商选择器（Cloudflare、Hostinger、AWS Route 53、DigitalOcean、
 Namecheap、Google Cloud DNS）。直接的 API 推送尚未提供——目前每个服务商都显示 "coming soon" 注释，所以暂时请手动发布这些记录。
 
-### PTR 暂停——设置反向 DNS
+### 直连交付的反向 DNS
 
-你确认 DNS 之后，会出现一条天蓝色横幅：**Set reverse DNS (PTR) before continuing**。这是人们最容易漏掉的一步，因此单独标出。
+如果你选择了 **OpenShip 托管发送**或 **Custom SMTP**，发送 IP 由中继提供方管理。设置会跳过针对你服务器的反向 DNS 提示。
+
+对 **Direct delivery**，在你确认 DNS 之后，设置会显示 **Set reverse DNS (PTR) before continuing**。
 
 <Callout title="PTR 在 VPS 服务商面板配置，不在 DNS 服务商那里" type="warn">
 PTR（反向 DNS）记录是在你的 **VPS 服务商面板**（Hostinger、DigitalOcean、AWS 等）中配置的——**不是**在你的 DNS 服务商那里。没有匹配的 rDNS，Gmail 和 Outlook 会拒收你的出站邮件。
@@ -130,6 +154,12 @@ Storage、Messages）和 **Quick actions**（Add a mailbox、Add a domain、Revi
 该服务器托管的每个域名的表格，列为 **Domain**、**Mailboxes**、**Aliases**、**Default
 quota** 和 **Status**（Active / Disabled，安装域名带 **Primary** 标签）。**Add domain** 创建新域名——DKIM 自动生成，随后一个逐域名的 DNS 横幅会提示你在邮件开始收发前发布其 MX/SPF/DKIM/DMARC 记录。行操作可 **Edit**（描述、默认配额、启用状态）或 **Delete**（域名仍有邮箱或别名时带一个级联复选框）。新添加的域名会显示一条信誉预热横幅。
 
+自托管服务器默认会为每个新域名创建一个 `postmaster@` 邮箱。想把邮件转发到已有收件箱，打开 **Add domain → Advanced**，在 **Forward postmaster@ to** 中填入该地址。OpenShip 会把域名和别名一起保存。如果转发失败，请修正地址或服务器配置后重新添加域名。
+
+如果你的出站中继承接所有发件人，DNS 横幅会提醒你到提供方处验证新域名。要求验证的提供方在你完成这一步之前可能拒收邮件。
+
+在端口 587 和 465 上，标准的 OpenShip Mail 容器会从出站消息中移除 `User-Agent`、`X-Mailer` 和 `X-Android-Message-ID`。这条规则不会碰附带的邮件和端口 25 上的入站邮件。如果你配置了自定义 Postfix cleanup 服务、或给 cleanup 服务配了独立的头检查规则，以你的策略为准。
+
 ### Mailboxes
 
 始终经由顶部选择器限定在一个域名内（默认为主域名；该选择同步到 URL 的 `?domain=`）。表格列出 **Mailbox**、**Quota** 和 **Status**，引导账户带 **Postmaster** 标签。**Add mailbox** 收集局部名、全名、密码（带 **Generate**）和配额。删除提供**软删除**（去激活并排队清理）或**硬删除**（立即移除数据库行和 Maildir）；postmaster 账户受保护，不做硬删除。
@@ -137,6 +167,12 @@ quota** 和 **Status**（Active / Disabled，安装域名带 **Primary** 标签�
 ### Aliases
 
 同样限定在一个域名内。别名（alias）把邮件从一个地址转发到另一个——内部或外部均可——而 **catch-all** 会接住域名上所有未被邮箱或别名匹配到的地址。保存即生效；无需重启任何东西。
+
+在更新后的托管邮件引擎上，作为某个活动别名**直接目的地**的活动本地邮箱，可以用该别名发信。用目的地邮箱的用户名和密码做认证，并选择该别名作为发件人。别名本身没有密码。对于转发到多个本地邮箱的别名，每个直接目的地都可以把它用作发件人。
+
+外部转发地址、catch-all 和别名链不会授予发信权限。停用或删除别名会立即收回权限；目的地邮箱必须保持活动且启用 SMTP，且两个域名都必须处于活动状态。因此，创建一条转发到本地邮箱的规则，同时也授予该邮箱以别名身份发信的权限。
+
+这要求更新邮件引擎镜像，仅在控制面更新之外还需要这一步。现有的引擎更新/设置流程会启动该镜像，并在保留凭据与自定义 SQL 的同时对齐可识别的旧发件人映射默认值。旧式主机安装在其配置更新之前，保留其原生邮件策略。
 
 ### Notifications
 
@@ -151,6 +187,26 @@ contains* / *Subject contains* 进一步收窄，并扇出到一个或多个通�
 
 ### Sending
 
+#### 托管邮箱的 SMTP 设置
+
+在 **Emails → Sending** 中展开 **SMTP**。选择一个邮箱即可查看它的发件服务器、端口、安全设置和用户名。打开一个发件域名会把列表限定到该域名。你也可以从该地址的 **Mailboxes → Manage → SMTP** 进入。请以邮件服务和工作区计费的管理员身份登录。
+
+为你的已验证域名启用邮箱发送，然后在邮件应用中使用以下设置。
+
+| 设置 | 值 |
+| --- | --- |
+| 发件服务器 | **SMTP** 中为该邮箱显示的主机名 |
+| 端口 | `587` |
+| 安全 | 要求 STARTTLS 与证书校验 |
+| 用户名与 From 地址 | 你的完整邮箱地址 |
+| 密码 | 你的邮箱登录密码 |
+
+保留你现有的 IMAP 设置。Postfix 接收你的提交并经由 OpenShip API 中继路由，因此你的套餐把原生邮件应用、网页邮箱和 API 发送合并在同一份额度里。
+
+如果有旧设备仍在连接 `smtp.oblien.com`，请先把它切到邮箱服务器。确认发送正常后，在旧设备密码旁选择 **Revoke**。在发送附件或添加单独计量的套餐之前，先吊销所有直连提供方的密钥和密码。
+
+#### 邮件服务器交付
+
 接收永远留在这台服务器上；这个标签只决定出站邮件如何**离开**它：
 
 - **Direct delivery**（默认）——本服务器自行投递到每个收件方的 MX。最简单，但全新的 VPS IP 常被列入黑名单，且许多主机封锁出站端口 25。
@@ -164,7 +220,9 @@ contains* / *Subject contains* 进一步收窄，并扇出到一个或多个通�
 
 ### Health
 
-唯一的"一切正常吗？"一屏。顶部横幅汇总四个区块的总体判定：
+唯一的"一切正常吗？"一屏。如果 OpenShip 无法读取服务器，**Mail status unavailable** 会提供 **Retry status**。可用时已保存的详情仍然可见；在检查成功之前，当前健康状态为未知。连接失败不会提供设置或引擎修复，也不会启动或停止邮件服务。
+
+顶部横幅汇总四个区块的总体判定：
 
 - **Daemons**——每个邮件进程（Postfix、Dovecot、反垃圾邮件等）的实时 systemd 状态，按 10 秒轮询刷新。每行带一个 **Logs** 按钮和一个菜单，可对相应单元 **Start**、**Stop** 或 **Restart**。
 - **Public mail ports**——把服务器本地的监听表与 OpenShip 控制面到公网 DNS 地址的 TCP 25、465、587、993 连接探测合在一起。UI 轮询在 60 秒内复用同一次结果，因此这是有界的健康检查，而非持续的端口监控。
@@ -177,13 +235,13 @@ contains* / *Subject contains* 进一步收窄，并扇出到一个或多个通�
 
 ### Backup
 
-备份经由 OpenShip 的通用备份系统运行，所以邮件服务器只是又一个备份源。选择**备份什么**：账户、域名和别名（始终包含）、**Mailbox message data**（各 Maildir——可能很大），以及 **DKIM 密钥与私密信息**。
+备份经由 OpenShip 的通用备份系统运行，所以邮件服务器只是又一个备份源。选择**备份什么**：账户、域名和别名（始终包含）、**Mailbox message data**（Maildir、文件夹、队列与隔离区——可能很大），以及 **DKIM 密钥与私密信息**。新策略默认包含消息与密钥；已有的排除项会被保留。完整备份在复制期间暂停投递与 IMAP，随后恢复原本在运行的守护进程。
 
 <Callout title="备份可能包含私密信息" type="warn">
 包含密钥意味着压缩档里有密码哈希、DKIM 私钥和明文密钥。请确保备份目标保持私密。
 </Callout>
 
-选择一个**备份目标**（destination）（在[备份](/docs/dashboard/backups)页面管理）和一个**自动备份**计划（Manual only / Daily / Weekly），然后 **Save settings** 或 **Back up now**。**Recent backups** 列出每次运行；成功的运行提供**就地恢复**（Restore）和**迁移（Migrate）**（迁往另一台服务器）。
+选择一个**备份目标**（destination）（在[备份](/docs/dashboard/backups)页面管理）和一个**自动备份**计划（Manual only / Daily / Weekly），然后 **Save settings** 或 **Back up now**。**Recent backups** 列出每次运行；成功的运行提供**就地恢复**（Restore）和**迁移（Migrate）**（迁往另一台服务器）。先在目标邮件服务器上准备好相同的主域名和兼容的邮件/PostgreSQL 版本。恢复包含所有邮件表、附加域名、受管的邮箱/中继凭据和 DKIM 密钥；目的地保留其数据库角色凭据与 TLS 配置。切换之前请复查新的 DNS/PTR 记录。失败的部分恢复会保持停止状态，供复查与重试。Settings → Instance 导出默认不包含邮箱消息。
 
 ### Advanced
 

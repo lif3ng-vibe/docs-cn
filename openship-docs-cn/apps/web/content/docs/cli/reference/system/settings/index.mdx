@@ -1,0 +1,76 @@
+---
+title: system settings
+description: openship system settings 的命令、参数与选项。
+cliGroup: openship system settings
+---
+
+示例请参见[工作流指南](/docs/cli/self-host)。`--json` 等全局 flag 放在命令之前；参见[全局选项](/docs/cli/reference#全局选项)。
+
+## openship system settings
+
+读取或更新实例设置
+
+```text
+openship system settings [options] [command]
+```
+
+| 子命令 | 用途 |
+| --- | --- |
+| [`patch [options] [file]`](/docs/cli/reference/system/settings#openship-system-settings-patch) | 使用共享的 JSON 契约更新任意受支持的实例设置 |
+| [`reset [options]`](/docs/cli/reference/system/settings#openship-system-settings-reset) | 重置实例设置并回到初始化设置 |
+| [`get`](/docs/cli/reference/system/settings#openship-system-settings-get) | 显示当前实例设置 |
+| [`set [options]`](/docs/cli/reference/system/settings#openship-system-settings-set) | 更新实例级设置 |
+
+## openship system settings get
+
+显示当前实例设置
+
+```text
+openship system settings get [options]
+```
+
+## openship system settings patch
+
+使用共享的 JSON 契约更新任意受支持的实例设置
+
+```text
+openship system settings patch [options] [file]
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `file` | JSON 输入文件，或用 `-` 表示 stdin |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--schema` | 打印接受的 JSON schema，不发起请求 |
+
+## openship system settings reset
+
+重置实例设置并回到初始化设置
+
+```text
+openship system settings reset [options]
+```
+
+| 选项 | 含义 |
+| --- | --- |
+| `-y, --yes` | 确认重置实例 |
+
+## openship system settings set
+
+更新实例级设置
+
+```text
+openship system settings set [options]
+```
+
+| 选项 | 含义 |
+| --- | --- |
+| `--auth-mode <mode>` | 认证模式：none \| local \| cloud |
+| `--confirm <phrase>` | 认证模式设为 none 时必填："I-understand-no-auth" |
+| `--tunnel-provider <provider>` | 隧道提供方（空字符串表示清除） |
+| `--tunnel-token <token>` | 隧道令牌 |
+| `--default-build-mode <mode>` | 默认构建模式 |
+| `--default-rollback-window <n>` | 默认回滚窗口 |
+| `--invitation-mail-source <src>` | 邀请邮件来源：platform \| cloud |

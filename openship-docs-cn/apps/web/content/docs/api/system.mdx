@@ -137,19 +137,20 @@ home 目录），并标出哪些看起来是可部署的项目。被“部署本
 
 | 操作 | SDK | REST API |
 | --- | --- | --- |
+| 首启检查——是否已配置过服务器？ | `instance.onboardingStatus()`<br />远程客户端 | `GET /api/system/onboarding`<br />`Handler authentication` · 自托管 |
+| 首启搭建；持久化设置并创建第一台服务器。配置完成后返回 403。 | `instance.configureOnboarding(input)`<br />远程客户端 | `POST /api/system/onboarding`<br />`Handler authentication` · 自托管 |
+| 把零认证实例升级为邮箱/密码登录。 | `instance.upgradeToAuth(input)`<br />远程客户端 | `POST /api/system/upgrade-to-auth`<br />`Handler authentication` · 自托管 |
 | 在授权引导过程中创建初始管理员。 | 仅 HTTP | `POST /api/system/bootstrap-admin`<br />`Internal operator` · 自托管 |
+| 用私有安装凭据换取一个临时本地 CLI 管理员会话；需要 X-Internal-Token，并拒绝 Cloud/浏览器调用方。 | 仅 HTTP | `POST /api/system/cli-session`<br />`Internal operator` · 自托管 |
 | 开始本安装的 Cloud 账号连接。 | 仅 HTTP | `POST /api/system/cloud-connect`<br />`Internal operator` · 自托管 |
 | 读取本安装的 Cloud 连接状态。 | 仅 HTTP | `GET /api/system/cloud-status`<br />`Internal operator` · 自托管 |
 | 读取安装健康状况。 | 仅 HTTP | `GET /api/system/health`<br />`Internal operator` · 自托管 |
 | 通过一条符合条件的自托管邀请创建账号。 | 仅 HTTP | `POST /api/system/invite-signup`<br />`Handler authentication` · 自托管 |
-| 首启检查——是否已配置过服务器？ | 仅 HTTP | `GET /api/system/onboarding`<br />`Handler authentication` · 自托管 |
-| 首启搭建；持久化设置并创建第一台服务器。配置完成后返回 403。 | 仅 HTTP | `POST /api/system/onboarding`<br />`Handler authentication` · 自托管 |
 | 初始引导期间测试连接。 | 仅 HTTP | `POST /api/system/onboarding/test-connection`<br />`Handler authentication` · 自托管 |
 | 通过本地恢复边界重置管理员密码。 | 仅 HTTP | `POST /api/system/reset-admin-password`<br />`Internal operator` · 自托管 |
 | 把 Openship 安装注册为受管应用。 | 仅 HTTP | `POST /api/system/self-register`<br />`Internal operator` · 自托管 |
 | 流式接收安装注册进度。 | 仅 HTTP | `GET /api/system/self-register/stream`<br />`Internal operator` · 自托管 |
 | 读取桌面应用所需的实例配置。 | 仅 HTTP | `GET /api/system/setup`<br />`Internal operator` · 自托管 |
 | 从桌面应用推送实例配置。 | 仅 HTTP | `POST /api/system/setup`<br />`Internal operator` · 自托管 |
-| 把零认证实例升级为邮箱/密码登录。 | 仅 HTTP | `POST /api/system/upgrade-to-auth`<br />`Handler authentication` · 自托管 |
 
 {/* api-operations:end */}

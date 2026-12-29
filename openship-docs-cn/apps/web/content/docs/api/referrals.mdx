@@ -1,0 +1,67 @@
+---
+title: 推荐计划
+description: 账号专属的推荐链接、续费报表与现金提现请求。
+---
+
+推荐计划的各项操作都属于已认证的个人。它们不接受调用方指定的受益人、命名空间或佣金比例。绑定项目与组织的凭据无法访问个人收益。只读的账号凭据可以读取，但不能加入计划、创建链接或请求提现。
+
+请使用连接到 OpenShip Cloud 的远程 SDK。桌面端 HTTP 请求可以使用本人已关联的 Cloud 账号；固定的原生 SDK 范围无法把其本地权限扩展到 Cloud 账号。使用前需要提供方扩展（provider extension）与一个已启用的计划；计划停用时 `overview()` 会报告 `available: false`。
+
+```ts
+const overview = await client.referralProgram.overview();
+const links = await client.referralProgram.offers({ limit: 25, offset: 0 });
+const customers = await client.referralProgram.referrals({ limit: 25, offset: 0 });
+const request = await client.referralProgram.requestPayout({
+  amountCents: 5000,
+  idempotencyKey: crypto.randomUUID(),
+});
+```
+
+金额为整数美元美分；比例为基点（500 即 5%）。默认提现最低额为 $50，实际的单用户最低额见 `overview.member`。请求提现前先保存幂等键，响应不确定时复用它；更改金额则需要新的键。提现请求只是预留资金，并不实际打款。只有待处理的请求能由推荐人取消。审批与外部转账登记属于运营方的受信操作，没有面向租户的 API。
+
+`createOffer` 接受 `policyId`、`name`、`discountBps`、`idempotencyKey`，以及可选的 `planId` 与 `expiresAt`。策略决定佣金额度；客户折扣会从推荐人的份额中扣除。计划限制使用实时目录中的 VM 容量指纹。撤销链接会阻止新的预订，同时保留已接受的结账与订阅条款。
+
+删除前先撤销链接，即使它已过期或已停用。当链接列表返回 `status: "revoked"` 且 `canDelete: true` 时，调用 `client.referralProgram.deleteOffer({ id: link.id })`。用同一个链接 ID 安全重试即可。`409` 表示链接仍需先撤销；`404` 表示链接不存在或不属于你的账号。推荐码保持撤销状态，既有的被推荐客户、佣金与提现记录也保留各自的历史。
+
+符合条件的购买走常规订阅端点，附带可选的 `referralCode`。只有每月等值至少 $10 的按月或按年 Cloud VM 套餐才符合资格；Manage 套餐与点数充值不算。报表使用匿名化的客户标签，不涉及其邮箱、凭据或项目数据。
+
+客户侧的完整流程参见[推荐计划指南](/docs/guides/referrals)。
+
+{/* api-operations:start */}
+
+### 资源方法
+
+| 操作 | SDK | REST API |
+| --- | --- | --- |
+| 读取你的计划、提现最低额、净收益以及已预留或已支付的总额。 | `referralProgram.overview()` | `GET /api/referral-program`<br />`billing:read` |
+| 加入已配置的计划，不改动运营方的覆盖设置。 | `referralProgram.enroll()` | `POST /api/referral-program/enroll`<br />`billing:write` |
+| 列出你的链接与不可变的折扣/佣金条款。 | `referralProgram.offers(input?)` | `GET /api/referral-program/offers`<br />`billing:read` |
+| 在运营方授权的佣金预算内创建幂等的链接或推荐码。 | `referralProgram.createOffer(input)` | `POST /api/referral-program/offers`<br />`billing:write` |
+| 撤销你的链接使其不再接受新的推荐；已接受的合同保留其条款。 | `referralProgram.revokeOffer(input)` | `POST /api/referral-program/offers/revoke`<br />`billing:write` |
+| 从你的列表中移除已撤销的链接，同时保留推荐与收益历史。 | `referralProgram.deleteOffer(input)` | `POST /api/referral-program/offers/delete`<br />`billing:write` |
+| 列出匿名化的客户、续费、付费截止日期与奖励到期时间。 | `referralProgram.referrals(input?)` | `GET /api/referral-program/referrals`<br />`billing:read` |
+| 读取你某个被推荐客户的账单与佣金历史。 | `referralProgram.payments(input)` | `GET /api/referral-program/referrals/payments`<br />`billing:read` |
+| 列出你的现金提现请求及其审核状态。 | `referralProgram.payouts(input?)` | `GET /api/referral-program/payouts`<br />`billing:read` |
+| 保存私有的手动提现账户；请求各自保留不可变的目标快照。 | `referralProgram.setPayoutDestination(input)` | `POST /api/referral-program/payout-destination`<br />`billing:write` |
+| 为一次人工审核的提现预留已赚取的资金；金额为整数美元美分。 | `referralProgram.requestPayout(input)` | `POST /api/referral-program/payouts`<br />`billing:write` |
+| 取消一条待处理请求并恰好一次性释放其预留。 | `referralProgram.cancelPayout(input)` | `POST /api/referral-program/payouts/cancel`<br />`billing:write` |
+
+### HTTP 端点
+
+| 操作 | SDK | REST API |
+| --- | --- | --- |
+| 单个推荐码的公开商业条款；不含账号、客户或收益信息。 | HTTP only | `GET /api/referrals/:code`<br />`Handler authentication` |
+| `GET /api/referral-program` 的兼容别名。新客户端请使用 referral-program 路由。 | HTTP only | `GET /api/affiliates`<br />`billing:read` |
+| `POST /api/referral-program/enroll` 的兼容别名。新客户端请使用 referral-program 路由。 | HTTP only | `POST /api/affiliates/enroll`<br />`billing:write` |
+| `GET /api/referral-program/offers` 的兼容别名。新客户端请使用 referral-program 路由。 | HTTP only | `GET /api/affiliates/offers`<br />`billing:read` |
+| `POST /api/referral-program/offers` 的兼容别名。新客户端请使用 referral-program 路由。 | HTTP only | `POST /api/affiliates/offers`<br />`billing:write` |
+| `POST /api/referral-program/offers/revoke` 的兼容别名。新客户端请使用 referral-program 路由。 | HTTP only | `POST /api/affiliates/offers/revoke`<br />`billing:write` |
+| `POST /api/referral-program/offers/delete` 的兼容别名。新客户端请使用 referral-program 路由。 | HTTP only | `POST /api/affiliates/offers/delete`<br />`billing:write` |
+| `GET /api/referral-program/referrals` 的兼容别名。新客户端请使用 referral-program 路由。 | HTTP only | `GET /api/affiliates/referrals`<br />`billing:read` |
+| `GET /api/referral-program/referrals/payments` 的兼容别名。新客户端请使用 referral-program 路由。 | HTTP only | `GET /api/affiliates/referrals/payments`<br />`billing:read` |
+| `GET /api/referral-program/payouts` 的兼容别名。新客户端请使用 referral-program 路由。 | HTTP only | `GET /api/affiliates/payouts`<br />`billing:read` |
+| `POST /api/referral-program/payout-destination` 的兼容别名。新客户端请使用 referral-program 路由。 | HTTP only | `POST /api/affiliates/payout-destination`<br />`billing:write` |
+| `POST /api/referral-program/payouts` 的兼容别名。新客户端请使用 referral-program 路由。 | HTTP only | `POST /api/affiliates/payouts`<br />`billing:write` |
+| `POST /api/referral-program/payouts/cancel` 的兼容别名。新客户端请使用 referral-program 路由。 | HTTP only | `POST /api/affiliates/payouts/cancel`<br />`billing:write` |
+
+{/* api-operations:end */}

@@ -15,6 +15,22 @@ import { Step, Steps } from 'fumadocs-ui/components/steps';
 - 能访问该注册商的 **DNS 设置**页面——也就是添加记录的地方。你将把 Openship 给你的那两行记录粘贴进去。
 </Callout>
 
+自托管服务器如果藏在 Cloudflare Tunnel 后面，可以使用[托管隧道入口](/docs/guides/cloudflare-tunnel)来发布自定义主机名，并可选地用 Cloudflare Access 加以保护。
+
+代理设置、路由保护、配置查看与可信代理的差异，参见[自托管与 Cloud](/docs/guides/the-edge#自托管与-cloud)。
+
+## 部署时选择主主机名
+
+对于托管在 Cloudflare 的域名，选择 **Custom domain → Choose domain**。选择一个已有的工作区连接，或在可用时点击 **Connect Cloudflare** 在浏览器中登录并授权 zone 访问。在 Desktop 上，批准后选择 **Return to OpenShip Desktop**。选择你的 zone，输入子域名（例如 `app`），再选 **Use hostname**。这会向导中设定主机名。记录可以在稍后在项目的 DNS 面板中配置。Cloudflare 连接设置参见 [DNS API](/docs/api/dns)。
+
+在部署向导中，**Include www** 会加上配套的主机名。对 Cloud 与自托管目标，你输入的主机名保持为主，配套主机名以 HTTP `301` 重定向到它。在 **Domain behavior** 下，可以选择任一主机名为主，或选择 **Serve both** 让两个地址都服务应用。
+
+域名列表会显示哪个主机名在重定向、访客被送往哪里。
+
+Compose 服务使用同样的控件。在向导中打开某个服务的公共域名；在 **Domains & routes** 中添加域名时选择该服务。**Include www** 会把这一对主机名一起保存。用 **Edit route → Redirect** 可以把已有的服务主机名改成重定向，或选择 **Serve the app here** 撤销它。重定向不需要自己的容器端口；服务路由才需要。仅重定向的主机名不需要独立的应用端口或静态路径。已有项目保持现有选择，直到你更改它。两个主机名仍都需要 DNS 记录、验证和 HTTPS。
+
+通过 Desktop 打开的 Cloud 部署也有同样的选项。
+
 ## 步骤
 
 <Steps>
@@ -66,13 +82,15 @@ import { Step, Steps } from 'fumadocs-ui/components/steps';
 
 每个值都原样复制——不要手打，用 Copy 按钮。
 
-如果 DNS 托管在 Cloudflare，可在此面板中选择 **Connect a DNS provider**。属主或管理员可以在不离开部署设置的情况下，为相关 zone 添加一个带 **Zone:Read** 和 **DNS:Edit** 的令牌。连接保存在 **Settings → Credentials**，可在整个工作区复用。连接时会校验令牌；它不会改动 DNS 记录。
+如果 DNS 托管在 Cloudflare 或 DigitalOcean，可在此面板中选择 **Connect a DNS provider**。属主或管理员可以在不离开部署设置的情况下添加令牌：Cloudflare 使用带 **Zone:Read** 和 **DNS:Edit**、覆盖相关 zone 的令牌；DigitalOcean 使用带域名读取、创建、更新、删除权限的自定义作用域令牌。连接保存在 **Settings → Connections**，可在整个工作区复用。连接时会校验令牌；它不会改动 DNS 记录。
 
 凭据归属于你连接它们所在的实例。对于通过已连接的本地或桌面实例打开的 Cloud 项目，请在 Cloud 控制台里连接该提供方；本地凭据不会被复制到 Cloud。
 
 对已保存的域名，检查拟新增或变更的内容，然后点击 **Auto-configure DNS**。重指向一条记录之前会先展示旧值，未变化的记录会被跳过，冲突的记录集会留给人工处理。套用后记录列表会刷新。
 
-在新的部署过程中，你可以提前连接提供方。如果域名尚未保存，先部署，随后在其 DNS 设置中套用记录，或用 **Manual DNS setup** 现在就发布它们。Cloudflare 是目前唯一支持自动写入记录的提供方；其他提供方请用下面的手动步骤。
+在新的部署过程中，你可以提前连接提供方。如果域名尚未保存，先部署，随后在其 DNS 设置中套用记录，或用 **Manual DNS setup** 现在就发布它们。Cloudflare 与 DigitalOcean 是目前支持自动写入记录的提供方；其他提供方请用下面的手动步骤。
+
+DigitalOcean 的记录没有备注字段，因此 Openship 会用一条位于 `_openship-owner.<record name>` 的 TXT 记录来标记它创建的每条记录。这个标记就是 Openship 在你移除域名时判断哪些记录可以删除的依据。请保留这些 TXT 记录：删掉一条，对应的记录就变成由你自己管理的记录。只有当注册商把域名指向 DigitalOcean 的域名服务器后，DigitalOcean 才会对外提供该域名的记录。
 
 </Step>
 
@@ -110,6 +128,22 @@ import { Step, Steps } from 'fumadocs-ui/components/steps';
 
 </Steps>
 
+## 从边缘直接返回内容
+
+打开应用 **Domains** 标签页或项目 **Domains & Routes** 下的域名卡片。在 **Virtual routes** 中选择 **Add route**，即可在不改动、不重新部署应用的情况下返回一个小响应。单应用与 Compose 服务使用同一个编辑器。
+
+例如，创建 `/health`，选择状态 `200` 和内容类型 `application/json`，输入 `{"status":"ok"}`。再加上 `Cache-Control: no-store` 之类的响应头，然后选择 **Save response**。你可以在这个域名卡片上编辑、暂停或移除该响应。
+
+- **精确路径**只匹配你输入的路径；查询参数不影响匹配。
+- **路径前缀**还会匹配子路径。最长路径优先，同一路径上精确匹配胜出。
+- 初始选中 GET 和 HEAD。请求方法可以在编辑器里进一步收窄。
+- 内容是最多 64 KiB 的字面 UTF-8 文本，包括 JSON、HTML、XML 和自定义内容类型。状态 `204`、`205` 和 `304` 要求空响应体。`Content-Length` 这类协议头会自动管理。
+- 每个域名最多 64 条虚拟路由，包括已暂停的路由。
+
+既有的域名重定向、密码保护、访问策略和速率限制仍然生效。平台路径与证书验证路径是保留的。该功能要求域名由 OpenShip 边缘服务；Cloud、集群、外部入口以及仅重定向的域名不受支持。
+
+**Saved and applied** 表示边缘已确认更新。如果响应已保存但仍处于待处理状态，请更新或重连边缘，并使用该域名的 **Retry routing** 操作。较旧的边缘需要更新脚本并重新加载后才能服务虚拟响应。
+
 ## 泛域名
 
 在项目的 **Domains** 标签页或服务的公开路由中添加 `*.example.com`。Openship 会自动为 HTTPS 选择 DNS-01；HTTP 验证不能签发泛域名证书。泛域名证书覆盖 `app.example.com` 和 `api.example.com`，但不覆盖 `example.com` 或 `deep.app.example.com`。如果裸域也要服务应用，单独添加它。项目的主地址和要用浏览器打开的链接请选择具体的域名。
@@ -121,7 +155,7 @@ import { Step, Steps } from 'fumadocs-ui/components/steps';
 
 ### 自动提供方
 
-从 DNS 面板或 **Settings → Credentials** 连接 **Cloudflare**，使用对相关 zone 带 **Zone:Read** 和 **DNS:Edit** 的令牌。选择 **Automatic provider**，然后 **Enable HTTPS automatically**。Openship 会发布证书质询、等待 DNS、取得证书并移除临时 TXT 记录。保持该连接开启，Openship 才能自动续期证书。
+从 DNS 面板或 **Settings → Connections** 连接 **Cloudflare** 或 **DigitalOcean**，使用能编辑相关 zone DNS 记录的令牌。选择 **Automatic provider**，然后 **Enable HTTPS automatically**。Openship 会发布证书质询、等待 DNS、取得证书并移除临时 TXT 记录。保持该连接开启，Openship 才能自动续期证书。
 
 路由记录仍需指向部署服务器。DNS 证书质询成功只能证明你拥有该域名的控制权；它不能证明应用请求到达了正确的端口。
 
@@ -137,7 +171,7 @@ import { Step, Steps } from 'fumadocs-ui/components/steps';
 你可以离开页面、断开重连，或重启 Openship——已保存的质询仍可继续。重试进行中的尝试会复用其订单。请在面板显示的截止时间前完成；已过期或失效的质询需要重新发起。**Cancel challenge** 允许你放弃本次尝试或改换方式。已经开始安装的必须等它装完。
 
 <Callout title="手动 TXT 也意味着手动续期" type="warn">
-当证书距到期不足 14 天时，域名详情会提示续期需要关注。选择 **Renew SSL**，发布新的 TXT 值并完成检查。Openship 不会反复替手动域名无人值守地签发。要开启自动续期，请连接 Cloudflare，打开设置面板并选择 **Automatic provider**。
+当证书距到期不足 14 天时，域名详情会提示续期需要关注。选择 **Renew SSL**，发布新的 TXT 值并完成检查。Openship 不会反复替手动域名无人值守地签发。要开启自动续期，请连接一个 DNS 提供方，打开设置面板并选择 **Automatic provider**。
 </Callout>
 
 Cloud 项目以及标记了 **External ingress & TLS** 的域名走它们原有的托管或外部 HTTPS 流程。本地 TXT 面板只适用于 Openship 装在你自己的部署服务器上的证书。
@@ -233,7 +267,7 @@ Openship 确认 `CNAME` 与 TXT 之后，HTTPS 就由它接手。
 
 Openship 不允许的两件事，因为那两种都会弄坏站点而非仅坏设置：重定向到项目外的域名（那会让你自己拥有的域名变成给别人流量当跳板的开放重定向），以及制造循环——`A` → `B` → `A` 会让每个请求来回弹跳直到浏览器放弃。
 
-重定向是渲染进你服务器自己的边缘配置的，所以它是自托管特性。在 Openship Cloud 上由托管边缘接管路由（edge）；把额外的主机名直接指向同一个应用即可。
+自托管部署通过服务器自己的边缘配置落实重定向。Openship Cloud 则通过它的托管边缘落实同样的重定向意图。
 
 ## 自带证书
 

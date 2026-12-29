@@ -1,0 +1,63 @@
+---
+title: Microsoft Teams
+description: 将一个单租户的 Teams 机器人连接到 OpenShip 部署命令。
+---
+
+Teams 的设置需要一个单租户 Azure Bot、一个 Teams 应用，以及已知的会话信息。回复对会话成员可见。当项目信息需要保密时，请从与机器人的个人聊天开始。
+
+## 开始之前
+
+你需要有注册 Entra 应用、配置 Azure Bot，以及在租户中安装自定义 Teams 应用的权限。你的 OpenShip API 必须可以通过公开 HTTPS 访问。参见[连接器前置要求](/docs/dashboard/chat-apps#连接机器人)。
+
+这个连接器当前要求来自可信、经过身份验证的入站 Teams 机器人活动的确切 `conversation.id` 和 `serviceUrl`。它在设置过程中不会自动发现会话。对新机器人，先用你现有的机器人开发端点收集这些字段，再把它的消息端点移交给 OpenShip。团队 ID、频道链接或猜测的 service URL 都不能替代。参见 Microsoft 的[会话引用指南](https://learn.microsoft.com/en-us/microsoftteams/platform/bots/how-to/conversations/send-proactive-messages)。
+
+## 1. 注册机器人
+
+1. 创建一个单租户的 Microsoft Entra 应用。记录它的 **Application (client) ID** 和 **Directory (tenant) ID**。
+2. 创建一个客户端密钥，保存它的 **Value**，而不是其 secret ID。
+3. 用那个应用 ID、租户和单租户标识创建一个 **Azure Bot**。启用 **Microsoft Teams** 频道。
+4. 在 Teams Developer Portal 中创建一个 Teams 应用，按应用 ID 添加既有机器人，并启用你需要的 scope，例如 personal 或 team。
+5. 在目标 scope 中安装应用。你租户的应用策略必须允许它。
+
+Microsoft 的文档覆盖 [Azure Bot 配置](https://learn.microsoft.com/en-us/microsoftteams/platform/teams-sdk/teams/azure-configuration)和[在 Teams 中测试机器人](https://learn.microsoft.com/en-us/microsoftteams/platform/concepts/bots/bots-test)。这个 OpenShip 连接器不支持多租户注册和主权云（sovereign cloud）连接器端点。
+
+## 2. 确定被允许的会话
+
+通过它当前的开发端点给你的机器人发一条消息。从这条经过身份验证的活动中，只记录：
+
+| 活动字段 | OpenShip 字段 |
+| --- | --- |
+| `channelData.tenant.id` | Microsoft Entra 租户 ID。必须与注册的租户一致。 |
+| `conversation.id` | 被允许的会话 ID。 |
+| `serviceUrl` | Teams 连接器 service URL。 |
+
+设置笔记里不要保存消息内容和授权标头。service URL 必须是该活动中的 Microsoft 连接器 URL，使用 `smba.trafficmanager.net` 或 `smba.infra.teams.microsoft.com`（包括其子域）。OpenShip 会检查入站活动是否与配置的租户、会话和 service URL 匹配。如果不同会话使用不同的 service URL，请使用单独的连接器。
+
+## 3. 保存机器人并将其指向 OpenShip
+
+在 **Settings → Chat apps → Microsoft Teams** 中，选择一个名称和机器人角色。输入应用的 client ID、租户 ID、client secret 的值、连接器 service URL 和被允许的会话 ID。选择 **Save connector**，然后 **Enable bot**。
+
+把 **Bot webhook URL** 复制到 Azure Bot 的 **Messaging endpoint** 并保存。这一步把消息交付从开发端点移交到 OpenShip。机器人凭据在 OpenShip 中加密存储，设置 API 永远不会返回它们。
+
+## 4. 关联并测试
+
+在与机器人的个人会话中，发送 `/openship help`。在频道中，先提及机器人，再输入 `/openship help`。
+
+发送 `/openship link`，完成 OpenShip 的权限对话框，并从原始账号和会话发送返回的验证命令。用 `/openship projects` 检查访问。请参照[部署示例](/docs/dashboard/chat-apps#你的第一条部署命令)来测试一个需要确认的操作。
+
+## 与你的助手对话
+
+要让机器人承担对话，请选择 **Assistant**。同时选择 **Control plane** 可以让同一个机器人处理部署命令。如果你还想要一个专门的部署命令机器人，请使用单独的提供方机器人/应用。选择加入之后，`/openship chats` 在这里列出你更早的会话，`/openship resume <conversation-id>` 继续其中一条，`/openship chat` 则在 OpenShip 中打开同一条会话。两个地方都可以继续。（在 Discord 中，则是在命令的 **text** 选项里输入 `chats`、`resume <conversation-id>` 或 `chat`。）
+
+完成[助手选择加入](/docs/dashboard/chat-apps#与你的助手对话)。在与机器人的个人聊天中，发送 `Check my latest deployment` 或 `/openship ask Check my latest deployment`。在频道中，带着问题提及机器人，Teams 才会把它转发过来。用 `/openship new` 开启新会话，或用 `/openship stop` 停止你的轮次。
+
+回复对该会话的成员可见，所以涉及私密应用信息时请优先使用与机器人的个人聊天。每个人必须连接各自的代理。助手的上下文以发送者和提供方的会话 ID 为范围。
+
+## 故障排查
+
+- **机器人无法安装**：检查你租户的自定义应用策略、机器人 ID、启用的 scope，以及 Azure Bot 的 Teams 频道。
+- **请求被拒绝**：检查租户 ID 和应用 ID、确切的会话 ID 和 service URL，以及密钥的值/有效期。在代理上保留原始请求和 `Authorization` 标头。不要禁用签名检查。
+- **频道中没有回复**：提及机器人，并核实活动的 `conversation.id` 是被允许的。从链接复制的频道 ID 可能与这个值不同。
+- **配置更改后回复停止**：把当前经过身份验证的活动的 service URL 与已保存的那一个进行比对。用修正后的设置重建连接器，并更新其消息端点。
+
+参见[全部命令与隐私行为](/docs/dashboard/chat-apps#命令)。回复丢失并不代表部署失败；在重复写操作之前，请先查看其历史。

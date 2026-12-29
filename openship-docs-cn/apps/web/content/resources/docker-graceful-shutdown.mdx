@@ -1,0 +1,48 @@
+---
+title: "怎么检查 Docker 是不是过早停掉了你的 worker"
+description: "把一个一次性的 Node.js worker 跑两遍，观察关停期限切进一个任务时会发生什么。"
+date: "2026-12-16"
+category: "Docker"
+imageAlt: "容器日志显示一次 exit 0 的完整关停和一次 exit 137 的中断关停"
+author: "Openship 团队"
+---
+
+一个 worker 可能已经记录了收到停止信号，却仍然丢掉手头正在处理的任务。Docker 在发出停止信号后会等主进程退出。如果宽限期先到了，Docker 会强制终止进程。所以要测的不只是关停的第一行日志，还有任务的最后一行。
+
+## 跑一个有 1.2 秒清理时间的 worker
+
+这个测试用 Node 作为容器的主进程。它的信号处理函数会停止接活，并模拟一次最终写入。停容器之前先等到 `ready` 出现。如果启动超过一秒，就再跑一遍日志检查再继续。
+
+```sh
+(
+cid=$(docker run -d node:22-alpine node -e '
+  const tick = setInterval(() => {}, 1000)
+  process.once("SIGTERM", () => {
+    console.log("draining")
+    clearInterval(tick)
+    setTimeout(() => console.log("finished"), 1200)
+  })
+  console.log("ready")
+') || exit 1
+sleep 1
+docker logs "$cid" | grep ready || exit 1
+docker stop -t 5 "$cid"
+docker logs "$cid"
+docker inspect -f '{{.State.ExitCode}}' "$cid"
+docker rm "$cid"
+)
+```
+
+## 把宽限期缩短
+
+把 `-t 5` 换成 `-t 1` 再跑一遍。我们的第一次运行打印了 `draining`，然后是 `finished`，退出码 0。缩短后的那一次只打印了 `draining`，以 137 退出。137 也可能由别的原因产生。这里我们只改了超时时间，就看着最后那条消息消失了。
+
+## 根据真实任务来定这个期限
+
+测一测 worker 停止接新任务之后，正在执行的任务还需要多久。把最后一次数据库提交和队列确认也算进去。在 Compose 里为服务配置 `stop_grace_period`，并在一次受控重启中重复这个测试，以确认运行时确实用上了这个设置。
+
+期限再长也救不了根本收不到信号的进程。要确保 entrypoint 会把信号转发下去。如果任务一跑就是几个小时，那就记录进度检查点、让重试变得安全，而不是让每一次发布都一直挂着。
+
+[搭好一次 Compose 部署](/docs/guides/compose-multi-service)
+
+参考 · [Docker stop](https://docs.docker.com/reference/cli/docker/container/stop/) · [Compose stop_grace_period](https://docs.docker.com/reference/compose-file/services/#stop_grace_period)

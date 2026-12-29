@@ -1,0 +1,247 @@
+---
+title: github repo
+description: openship github repo 的命令、参数与选项。
+cliGroup: openship github repo
+---
+
+示例请参见[工作流指南](/docs/cli/access)。`--json` 等全局 flag 放在命令之前；参见[全局选项](/docs/cli/reference#全局选项)。
+
+## openship github repo
+
+浏览并管理此连接可用的仓库
+
+```text
+openship github repo [options] [command]
+```
+
+| 子命令 | 用途 |
+| --- | --- |
+| [`list [options]`](/docs/cli/reference/github/repo#openship-github-repo-list) | 以显式分页与过滤条件列出仓库 |
+| [`get [options] <repository>`](/docs/cli/reference/github/repo#openship-github-repo-get) | 查看一个仓库 |
+| [`create [options] <name>`](/docs/cli/reference/github/repo#openship-github-repo-create) | 创建一个 GitHub 仓库 |
+| [`remove [options] <repository>`](/docs/cli/reference/github/repo#openship-github-repo-remove) | 永久删除一个 GitHub 仓库 |
+| [`branches [options] <repository>`](/docs/cli/reference/github/repo#openship-github-repo-branches) | 列出分支，以及是否还有下一页 |
+| [`clone-token <repository>`](/docs/cli/reference/github/repo#openship-github-repo-clone-token) | 打印一个短期有效的克隆凭据；输出中包含机密信息 |
+| [`detect [options] <repository>`](/docs/cli/reference/github/repo#openship-github-repo-detect) | 检测技术栈、构建配置与 Compose 服务 |
+| [`files [options] <repository>`](/docs/cli/reference/github/repo#openship-github-repo-files) | 列出仓库某个路径下的文件 |
+| [`tree [options] <repository>`](/docs/cli/reference/github/repo#openship-github-repo-tree) | 列出仓库目录树 |
+| [`file [options] <repository> <path>`](/docs/cli/reference/github/repo#openship-github-repo-file) | 读取一个仓库文件及其修订版本 |
+| [`webhook`](/docs/cli/reference/github/repo#openship-github-repo-webhook) | 管理 GitHub 仓库上的 Openship 部署 webhook |
+
+## openship github repo branches
+
+列出分支，以及是否还有下一页
+
+```text
+openship github repo branches [options] <repository>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `repository` | owner/repo |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--page <number>` | 页码 |
+
+## openship github repo clone-token
+
+打印一个短期有效的克隆凭据；输出中包含机密信息
+
+```text
+openship github repo clone-token [options] <repository>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `repository` | owner/repo |
+
+## openship github repo create
+
+创建一个 GitHub 仓库
+
+```text
+openship github repo create [options] <name>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `name` | 仓库名称 |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--owner <name>` | GitHub 属主或组织 |
+| `--description <text>` | 仓库描述 |
+| `--public` | 创建公开仓库（默认：私有） |
+
+## openship github repo detect
+
+检测技术栈、构建配置与 Compose 服务
+
+```text
+openship github repo detect [options] <repository>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `repository` | owner/repo |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--branch <name>` | 要检查的分支 |
+| `--compose-path <path>` | 要检查的 Compose 文件 |
+
+## openship github repo file
+
+读取一个仓库文件及其修订版本
+
+```text
+openship github repo file [options] <repository> <path>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `repository` | owner/repo |
+| `path` | 文件路径 |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--branch <name>` | 分支 |
+
+## openship github repo files
+
+列出仓库某个路径下的文件
+
+```text
+openship github repo files [options] <repository>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `repository` | owner/repo |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--branch <name>` | 分支 |
+| `--path <path>` | 目录或文件路径 |
+
+## openship github repo get
+
+查看一个仓库
+
+```text
+openship github repo get [options] <repository>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `repository` | owner/repo |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--branches` | 同时包含第一页分支 |
+
+## openship github repo list
+
+以显式分页与过滤条件列出仓库
+
+```text
+openship github repo list [options]
+```
+
+| 选项 | 含义 |
+| --- | --- |
+| `--owner <name>` | 仓库属主过滤条件 |
+| `--org <name>` | 列出该 GitHub 组织的仓库 |
+| `--page <number>` | 页码 |
+| `--per-page <number>` | 每页数量 |
+| `--search <text>` | 仓库搜索 |
+| `--visibility <type>` | 可见性过滤条件（可选值："all"、"public"、"private"） |
+| `--sort <field>` | 排序方式（可选值："updated"、"name"、"stars"） |
+
+## openship github repo remove
+
+永久删除一个 GitHub 仓库
+
+```text
+openship github repo remove [options] <repository>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `repository` | owner/repo |
+
+| 选项 | 含义 |
+| --- | --- |
+| `-y, --yes` | 确认在 GitHub 上删除 |
+
+## openship github repo tree
+
+列出仓库目录树
+
+```text
+openship github repo tree [options] <repository>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `repository` | owner/repo |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--branch <name>` | 分支 |
+
+## openship github repo webhook
+
+管理 GitHub 仓库上的 Openship 部署 webhook
+
+```text
+openship github repo webhook [options] [command]
+```
+
+| 子命令 | 用途 |
+| --- | --- |
+| [`list <repository>`](/docs/cli/reference/github/repo#openship-github-repo-webhook-list) | 列出仓库 webhook |
+| [`register <repository>`](/docs/cli/reference/github/repo#openship-github-repo-webhook-register) | 注册仓库 webhook |
+| [`remove [options] <repository> <hook>`](/docs/cli/reference/github/repo#openship-github-repo-webhook-remove) | 删除一个仓库 webhook |
+
+## openship github repo webhook list
+
+列出仓库 webhook
+
+```text
+openship github repo webhook list [options] <repository>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `repository` | owner/repo |
+
+## openship github repo webhook register
+
+注册仓库 webhook
+
+```text
+openship github repo webhook register [options] <repository>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `repository` | owner/repo |
+
+## openship github repo webhook remove
+
+删除一个仓库 webhook
+
+```text
+openship github repo webhook remove [options] <repository> <hook>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `repository` | owner/repo |
+| `hook` | Webhook ID |
+
+| 选项 | 含义 |
+| --- | --- |
+| `-y, --yes` | 确认移除 webhook |

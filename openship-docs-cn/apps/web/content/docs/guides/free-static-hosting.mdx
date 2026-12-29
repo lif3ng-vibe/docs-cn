@@ -1,0 +1,41 @@
+---
+title: 免费托管一个静态站点
+description: 确认免费发布是否可用，准备静态导出，然后在 OpenShip Cloud 上发布或替换站点。
+---
+
+当 [OpenShip Cloud 定价](/pricing)列出免费静态托管时，每个组织可以在其所有 Cloud 空间中发布一个预构建站点。站点会得到一个以 `.opsh.io` 结尾的公网 HTTPS 地址。你不需要付款卡、Git 仓库，也不需要 VM。
+
+先验证邮箱，再选择一个你有权部署的 Cloud 空间。第一次上传需要创建并部署项目的权限。要替换站点，你需要对该项目及其 Cloud 服务器的部署权限。
+
+## 怎么发布一个文件夹
+
+1. 需要时先在本地构建。Vite 项目运行 `npm run build` 并选择 `dist`；设置了 `output: 'export'` 的 Next.js 运行 `next build` 并选择 `out`。纯 HTML 站点无需构建。
+2. 打开产物文件夹。顶层必须有一个非空的 `index.html`。清掉私密文件——拿到地址的人能读到每一个已发布的文件。
+3. 在 [OpenShip Cloud](https://app.openship.io) 中打开 **Library → Folder**，选择或拖入该文件夹。发布之前展开文件数量核对一遍路径。
+4. 选择 **Publish for free**。浏览器会把 ZIP 直接发给 Oblien。OpenShip 校验后发布站点并显示 HTTPS 地址。选择 **Open project** 可以查看部署历史。
+
+如果找不到 **Publish for free**，先检查所选的 Cloud 空间、邮箱验证与项目权限。如果你的组织已有站点，找 **Replace site**。如果 OpenShip 标记了某个文件，修正构建产物中指示的路径，然后重新选择该文件夹。
+
+## 哪些文件可以上传
+
+发布器接受 HTML、CSS、JavaScript、WebAssembly、图片、字体、音频与视频等浏览器资源。根目录下的 `robots.txt`、`sitemap.xml` 与 `manifest.json` 也可以。Next.js 静态导出生成的路由数据保留即可：只要对应的 HTML 页面与 Next.js 构建 manifest 存在，OpenShip 就能识别相关的文本与 JSON 文件。
+
+`data/`、`vendor/`、`build/` 与 `dist/` 中的公开资源会被包含。出现一个不受支持的路径就会阻止整个文件夹发布。请移除隐藏文件与目录（如 `.env`、`.git`）、`node_modules`、服务器与配置脚本、source map、PDF，以及无关的 JSON 或文本文件。
+
+## 有什么限制
+
+| 范围 | 限制 |
+| --- | --- |
+| 组织 | 所有 Cloud 空间合计一个站点 |
+| 站点 | 压缩前最多 1,000 个文件、25 MB（25,000,000 字节） |
+| 每组织每小时 | 15 次上传会话请求与 10 次发布尝试（含替换） |
+| 免费 Cloud 空间 | 同时进行两个上传 |
+| 免费 Cloud 空间每自然月（UTC） | 100 次部署与 1 GB 完成的上传 |
+
+## 怎么更新或下线站点
+
+打开 **Library → Folder**，选择新的产物并确认 **Replace site**。项目会保留其地址。每次替换都计为一次部署。上传失败时，最后发布的版本继续在线。想让站点下线并释放地址，请在该项目的设置中删除项目。
+
+## 什么时候需要计算资源
+
+如果你的应用需要在 OpenShip 上构建、服务端渲染、API、worker 或数据库，请使用[付费 Cloud 套餐](/pricing)或[你自己的服务器](/docs/getting-started/installation)。不用 Git、直接从源码构建，参见[部署本地文件夹](/docs/guides/deploy-local-folder)。

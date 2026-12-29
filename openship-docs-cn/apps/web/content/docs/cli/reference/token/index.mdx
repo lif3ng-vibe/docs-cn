@@ -19,6 +19,7 @@ openship token [options] [command]
 | [`list`](/docs/cli/reference/token#openship-token-list) | 列出你的个人访问令牌 |
 | [`create [options] <name>`](/docs/cli/reference/token#openship-token-create) | 新建一个个人访问令牌（密钥只显示一次） |
 | [`revoke <id>`](/docs/cli/reference/token#openship-token-revoke) | 吊销你的某个令牌 |
+| [`mcp`](/docs/cli/reference/token#openship-token-mcp) | 查看并吊销你账户授权的 MCP 客户端 |
 
 ## openship token create
 
@@ -36,7 +37,7 @@ openship token create [options] <name>
 | --- | --- |
 | `--read-only` | 拒绝写操作方法（POST/PUT/PATCH/DELETE）（默认：false） |
 | `--expires <days>` | N 天后过期（1–365）；省略则永不过期 |
-| `--grant <type:id:perms>` | 将令牌限定到某资源（可重复），例如 project:abc123:read,write（默认：[]） |
+| `--grant <type:id:perms>` | 将令牌限定到某资源（可重复），例如 project:abc123:read,write 或 project:abc123:domains:read,domains:write,domains:delete（默认：[]） |
 | `--full-access` | 新建一个以你自身完整权限为准的未限定（UNSCOPED）令牌（未提供 --grant 时必填）（默认：false） |
 
 ## openship token list
@@ -45,6 +46,74 @@ openship token create [options] <name>
 
 ```text
 openship token list [options]
+```
+
+## openship token mcp
+
+查看并吊销你账户授权的 MCP 客户端
+
+```text
+openship token mcp [options] [command]
+```
+
+| 子命令 | 用途 |
+| --- | --- |
+| [`list`](/docs/cli/reference/token#openship-token-mcp-list) | 列出已授权的 MCP 客户端及其资源范围 |
+| [`get <id>`](/docs/cli/reference/token#openship-token-mcp-get) | 查看此客户端的权限 |
+| [`authorize [options] [file]`](/docs/cli/reference/token#openship-token-mcp-authorize) | 以显式资源授权或完整权限授权一个 MCP 客户端 |
+| [`disconnect [options] <id>`](/docs/cli/reference/token#openship-token-mcp-disconnect) | 吊销某个 MCP 客户端的授权 |
+
+## openship token mcp authorize
+
+以显式资源授权或完整权限授权一个 MCP 客户端
+
+```text
+openship token mcp authorize [options] [file]
+```
+
+| 参数 | 说明 |
+| --- | --- |
+| `file` | JSON 输入文件，或用 `-` 表示 stdin |
+
+| 选项 | 说明 |
+| --- | --- |
+| `--schema` | 只打印可接受的 JSON schema，不发起请求 |
+| `-y, --yes` | 确认此操作 |
+
+## openship token mcp disconnect
+
+吊销某个 MCP 客户端的授权
+
+```text
+openship token mcp disconnect [options] <id>
+```
+
+| 参数 | 说明 |
+| --- | --- |
+| `id` | MCP 客户端 ID |
+
+| 选项 | 说明 |
+| --- | --- |
+| `-y, --yes` | 确认吊销 |
+
+## openship token mcp get
+
+查看此客户端的权限
+
+```text
+openship token mcp get [options] <id>
+```
+
+| 参数 | 说明 |
+| --- | --- |
+| `id` | MCP 客户端 ID |
+
+## openship token mcp list
+
+列出已授权的 MCP 客户端及其资源范围
+
+```text
+openship token mcp list [options]
 ```
 
 ## openship token revoke

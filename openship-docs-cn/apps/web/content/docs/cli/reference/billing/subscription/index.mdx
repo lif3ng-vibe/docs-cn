@@ -1,0 +1,83 @@
+---
+title: billing subscription
+description: openship billing subscription 的命令、参数与选项。
+cliGroup: openship billing subscription
+---
+
+示例请参见[工作流指南](/docs/cli/cloud)。`--json` 等全局 flag 放在命令之前；参见[全局选项](/docs/cli/reference#全局选项)。
+
+## openship billing subscription
+
+购买、查看或变更托管服务器订阅
+
+```text
+openship billing subscription [options] [command]
+```
+
+| 子命令 | 用途 |
+| --- | --- |
+| [`get [options]`](/docs/cli/reference/billing/subscription#openship-billing-subscription-get) | 读取当前订阅与续订状态 |
+| [`create [options] <plan>`](/docs/cli/reference/billing/subscription#openship-billing-subscription-create) | 创建一个结算单（checkout）；在返回的 URL 完成支付 |
+| [`cancel [options]`](/docs/cli/reference/billing/subscription#openship-billing-subscription-cancel) | 取消本订阅的续订 |
+| [`resume [options]`](/docs/cli/reference/billing/subscription#openship-billing-subscription-resume) | 恢复本订阅的续订 |
+
+## openship billing subscription cancel
+
+取消本订阅的续订
+
+```text
+openship billing subscription cancel [options]
+```
+
+| 选项 | 含义 |
+| --- | --- |
+| `--server <id>` | 使用这台托管服务器的计费工作区 |
+| `--workspace <id>` | 计费工作区 ID，包括保留的订阅 |
+| `-y, --yes` | 确认这次续订变更 |
+
+## openship billing subscription create
+
+创建一个结算单（checkout）；在返回的 URL 完成支付
+
+```text
+openship billing subscription create [options] <plan>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `plan` | `billing plans` 中的套餐 ID |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--server <id>` | 使用这台托管服务器的计费工作区 |
+| `--workspace <id>` | 计费工作区 ID，包括保留的订阅 |
+| `--interval <period>` | 计费周期（可选："monthly"、"annual"，默认："monthly"） |
+| `--custom <file>` | 来自 `billing quote` 的 JSON 资源与 quoteReference |
+| `--idempotency-key <key>` | 找回同一结算单请求时复用此键 |
+
+## openship billing subscription get
+
+读取当前订阅与续订状态
+
+```text
+openship billing subscription get [options]
+```
+
+| 选项 | 含义 |
+| --- | --- |
+| `--server <id>` | 使用这台托管服务器的计费工作区 |
+| `--workspace <id>` | 计费工作区 ID，包括保留的订阅 |
+
+## openship billing subscription resume
+
+恢复本订阅的续订
+
+```text
+openship billing subscription resume [options]
+```
+
+| 选项 | 含义 |
+| --- | --- |
+| `--server <id>` | 使用这台托管服务器的计费工作区 |
+| `--workspace <id>` | 计费工作区 ID，包括保留的订阅 |
+| `-y, --yes` | 确认这次续订变更 |

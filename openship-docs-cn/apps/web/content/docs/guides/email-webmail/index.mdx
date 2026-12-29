@@ -1,24 +1,60 @@
 ---
 title: 邮件与 Webmail
-description: 用 Openship 运行你自己的自托管邮件服务器和 Webmail 应用——开通、管理域名与邮箱，并把收件箱搬进浏览器。
+description: 用 Desktop 与自托管的 Openship 运行并管理你自己的邮件服务器，或在 Cloud 上通过 Webmail 连接现有的 IMAP/SMTP 邮箱。OpenShip Cloud 还提供托管邮箱和 Sending API。
 ---
 
 import { Step, Steps } from 'fumadocs-ui/components/steps';
 
-大多数人的邮箱都是租来的——Gmail、Outlook 之类。Openship 让你把整座邮局都自己开起来：在你自己的机器上跑一台真正的邮件服务器，用自己的域名收发邮件，甚至在浏览器里给你一个 Webmail 收件箱。这就是租一个邮政信箱和拥有整栋楼的差别。
+在自托管 Openship 和 Desktop 上，可以在已连接的主机上开通并管理邮件服务器。每台服务器有自己的域名、邮箱、发送、DNS 和健康配置。在 Cloud 上，你还可以通过 Webmail 连接现有的 IMAP/SMTP 账户。
 
-而且不止限于一台。每台邮件服务器运行在自己的主机上（每台服务器一套邮件配置），Openship 把它们都收进一个 **Mail servers**（邮件服务器）列表——想开几台开几台，并从一个地方切换。只有一台时直接进入其管理面板；超过一台后先落在列表上。
+本指南沿设置、DNS 验证和邮箱访问的顺序展开。在生产邮件依赖某台服务器之前，先评估它的送达率（deliverability）与反向 DNS。
 
-这是个大型、动手性强的功能，因此本指南只停留在地图层面：每个界面做什么、按什么顺序走。那些棘手的环节——确切的 DNS 记录和反向 DNS 设置——会在它们出现的地方点出，因为向导会带着你实时完成。
-
-<Callout title="仅限自托管" type="warn">
-邮件功能完全属于**自托管的 Openship**。只有当你在自己的基础设施上运行 Openship 时，侧边栏才出现 **Emails**（邮件）入口——它不是托管云的一部分。看不到它，说明你在托管套餐上。自托管参见[安装](/docs/getting-started/installation)。
+<Callout title="OpenShip Cloud 上的托管邮件">
+**Emails** 在 Cloud、Desktop 和自托管 Openship 上都可用。OpenShip Cloud 还能替你托管邮件：共享邮箱、一台专用邮件 VM，以及面向应用的 Sending API。购买新的 Compute 订阅时可以选择单独的 Mail 套餐。参见 [OpenShip Mail 套餐](/email#mail-pricing)与 [Mail API](/docs/api/mail)。本指南覆盖你自己的邮件服务器和连接现有邮箱。在你自己的主机上搭建与管理邮件服务器可通过 Desktop 和自托管 Openship 完成，参见[安装](/docs/getting-started/installation)。
 </Callout>
+
+## 在 Cloud 上连接现有邮箱
+
+打开 **Emails → Connect existing mail server**。标准的 Webmail 应用安装器会询问你的 IMAP 与 SMTP 主机、将运行该客户端的托管服务器，以及它的公开路由。端口可在后端的高级字段中配置；IMAP 与 SMTP 连接都要求 TLS。确认安装后，Webmail 应用会经由常规的应用流水线部署。
+
+用邮箱的邮件地址和密码登录部署好的 Webmail。邮箱与邮件投递仍由你现有的提供商负责；Openship 托管浏览器客户端。可以通过 **Apps** 或其项目页面管理该客户端，包括域名、设置、日志和重新部署。这一流程不会安装新的邮件服务器、不改动 MX 记录，也不会在你的提供商处创建邮箱。
+
+## 在 Webmail 中发送邮件通讯
+
+在邮箱中打开 **Newsletters** 即可创建订阅者分组、排期营销活动并跟踪发送进度。营销权限、导入已同意订阅的地址和管理退订，参见[邮件通讯与营销活动](/docs/guides/email-webmail/newsletters)。
+
+## 在 Webmail 中获取新邮件提醒
+
+在要监视的邮箱中打开 **Settings → Notifications**。每个邮箱最多可连接五个渠道。关闭 Webmail 或退出登录后，提醒仍然有效。
+
+1. 选择 **Telegram**、**Slack** 或 **Discord**。Telegram：先与你的机器人开启会话，再输入它的令牌和 chat ID。Slack 或 Discord：粘贴该频道的 incoming Webhook URL。专用 Mail 与独立 Webmail 还支持自定义的公网 HTTPS Webhook。
+2. 为渠道命名。在 **Message filters** 下，可以输入精确的发件人地址、主题中要查找的文本，或两者都填。消息必须匹配你设置的每一个过滤条件。两项都留空则所有新邮件都会提醒。
+3. 选择 **Test & connect**。Webmail 会发送一条测试；提供商接受后渠道即启用。
+
+Webmail 大约每分钟检查一次收件箱，并把匹配合并为一个计数。提醒可以包含指向 Webmail 的链接。发件人、主题、正文和附件都不会进入提醒内容。两次检查之间被移出收件箱的消息可能被错过。
+
+服务器会加密存储邮箱与渠道凭据。暂停一个渠道即可停止对它的检查并丢弃其后台邮箱凭据；恢复后从新邮件开始。用 **Manage** 修改过滤条件、发送测试或移除渠道。邮箱改密后请重新连接。服务器管理员在 **Emails → Notifications** 下单独管理自己的规则。
+
+## 将邮箱与 HubSpot 同步
+
+如果你的 Webmail 管理员启用了 HubSpot，打开 **Settings → Notifications → HubSpot**。每个邮箱可以连接一个 HubSpot 账户，该连接计入五渠道上限。
+
+1. 选择要同步的内容。默认情况下，Webmail 会记录收到的邮件并创建缺失的联系人。关闭 **Create missing contacts** 则只为已有联系人记录邮件。
+2. 可选：记录保存在 **Sent** 中的回复，或为每个新的来件会话开一张支持工单。用 **Message filters** 匹配联系人邮箱、主题文本，或两者。
+3. 选择 **Continue to HubSpot** 并授权该应用。回到 Webmail，核对账户、工单阶段和共享字段。选择 **Enable sync**，从新消息开始同步。
+
+HubSpot 会收到邮箱地址、发件人或第一个直接回复收件人、时间和方向。主题、纯文本和文件默认关闭。文本包含引用的回复，上限 32,000 字符。Webmail 每封消息最多上传十份私有附件，单份不超过 2 MiB，合计不超过 5 MiB；内嵌文件会被跳过。消息（含编码）超过 8 MiB 时，文本与附件都会跳过。
+
+退出登录后同步继续。暂停或移除渠道即可停止后续同步。已进入 HubSpot 的记录保留原处。用 **Manage** 修改过滤条件。要更改共享的数据，移除渠道后重新连接。
+
+## 搭建你自己的邮件服务器
+
+其余步骤适用于 Desktop 与自托管实例。
 
 <Callout title="前置要求">
 - Openship 自托管运行，且至少有一台**已连接的服务器**（推荐一台干净的 Ubuntu 或 Debian 机器）。还没有的话见[连接你自己的服务器](/docs/guides/custom-servers)。
 - 一个你掌控、可编辑 DNS 记录的**域名**。
-- 为出站邮件**开放 25 端口**——一些托管商默认封锁，开始前先确认。
+- 收信需要**入站 TCP 25 端口**。只有 **Direct delivery** 才需要出站 TCP 25 端口。
 - 能访问你的 **VPS 提供商面板**（为了后面的反向 DNS 步骤）。
 </Callout>
 
@@ -52,7 +88,17 @@ import { Step, Steps } from 'fumadocs-ui/components/steps';
 - **Domain**（域名）——你的裸域名，如 `example.com`（不带 `https://`，不带路径）。Openship 会显示你的邮件服务器将驻留在 `mail.example.com`。
 - **Admin Password**（管理员密码）——第一个邮箱 `postmaster@yourdomain` 的密码。设置完成后用它登录。懒得想一个？点击 **Generate**（生成）得到一个强随机密码，然后抄到安全的地方。
 
-右侧面板准确列出将要安装的内容——邮件套件、自动 **Let's Encrypt** SSL 证书、你需要的 DNS 记录以及管理面板——外加前置条件（一个可管 DNS 的域名、开放的 25 端口、一台干净的机器）。
+</Step>
+
+<Step>
+
+### 选择出站发送方式
+
+**OpenShip managed sending** 默认选中。点击 **Continue** 对比 Sending API 套餐。如果提示，先连接 Openship Cloud。如果已有发送额度，点 **Use this plan**。否则保持设置页打开，去选择一个套餐。结账后，若你用的是 Openship Desktop，点 **Back to setup**；若你用的是浏览器且结账标签页还开着，切回设置标签页。Cloud 确认收款后，设置流程会选定你的套餐。点 **Check plan** 刷新。
+
+点击 **Connect domain**，发布要求的 DNS 记录，然后点 **Verify**。安装完成后，Openship 会自动通过你关联的 Cloud 账户为该域名安装一把仅发送密钥。可以在 **Sending** 中查看中继。你的收件箱仍留在你的服务器上。API 中继通过 HTTPS 发送消息和附件，即使出站 25 端口被封也能发送。
+
+你也可以选择 **Custom SMTP** 输入自己提供商的凭据，或选择 **Direct delivery** 从你服务器的 IP 直接发送。两者都不需要 Cloud 账户。
 
 </Step>
 
@@ -60,7 +106,7 @@ import { Step, Steps } from 'fumadocs-ui/components/steps';
 
 ### 按 Start Setup 并看着它跑
 
-点击 **Start Setup**（开始设置）。Openship 连上你的服务器，一步步执行安装（系统更新、邮件套件、SSL 等），实时流式输出日志——就像隔着玻璃门看着烤箱。运行期间你什么都不用做。
+点击 **Start Setup**（开始设置）。Openship 连上你的服务器，一步步执行安装（系统更新、邮件套件、SSL 等），实时流式输出日志。在服务器就绪之前请保持设置标签页开着，以便 Openship 完成出站发送的配置。
 
 进行到一半时，它会两次停下来等你。这两次停顿就是接下来两步。
 
@@ -82,9 +128,11 @@ import { Step, Steps } from 'fumadocs-ui/components/steps';
 
 <Step>
 
-### 设置反向 DNS（PTR）
+### 为直发设置反向 DNS（PTR）
 
-接着是第二条横幅：**Set reverse DNS (PTR) before continuing**（继续之前先设置反向 DNS）。这条不一样——你要在 **VPS 提供商的面板**（Hostinger、DigitalOcean、AWS 等）里设置，而**不是**在 DNS 服务商那里。
+如果你选择的是中继，跳过这一步。OpenShip 托管发送会处理好发送 IP 及其信誉。你的域名和邮件内容也会影响进箱位置。
+
+对于 **Direct delivery**，设置流程会显示 **Set reverse DNS (PTR) before continuing**（继续之前先设置反向 DNS）。请在 **VPS 提供商的面板**（Hostinger、DigitalOcean、AWS 等）中设置该记录。
 
 横幅会显示你服务器的 IP 地址和要指向的值（`mail.yourdomain`）。在彼处设置，等几分钟生效，然后点击 **I've set the PTRs - continue**（PTR 已设置——继续）。
 
@@ -147,10 +195,10 @@ Openship 完成 SSL 步骤，页面翻到**管理面板**。你的邮件服务�
 
 两个选择：
 
-- **Deploy to**（部署到）——Webmail 应用应该跑在哪里。可以放在**这台邮件服务器**、**你的另一台服务器**，或（如果有提供）托管的 **Opshcloud** 选项。
+- **Deploy to**（部署到）——Webmail 应用应该跑在哪里。可以放在**这台邮件服务器**、**你的另一台服务器**，或你托管的某台 **Openship Cloud 服务器**上。共享服务器选择器会在需要时连接选定的 Cloud 服务器。重新部署已有 Webmail 时，会从其保存的目标开始。
 - **Domain**（域名）——人们打开以进入收件箱的网址。默认为 `mail.yourdomain`。无论选哪个，其 DNS 都必须指向部署目标——屏幕提示会说明你所选选项的要求。
 
-右侧的摘要面板会复述你的目标和域名。
+右侧的摘要面板会显示 Webmail 地址以及它所连接的邮件服务器。
 
 </Step>
 
@@ -170,7 +218,7 @@ Webmail 以前以预构建包的形式发布，而不是一个应用，那些旧
 
 ## CLI
 
-开通流程同样可以在 CLI 完成（Webmail 部署目前仅限控制台）。每个 `mail` 命令都仅限自托管。
+开通流程同样可以在 CLI 完成。`openship mail webmail` 暴露同样的部署工作流；其选项见 [mail 命令参考](/docs/cli/reference/mail#openship-mail-webmail)。每个 `mail` 命令都面向一个自托管的 Openship 实例，该实例可以把 Webmail 应用部署到一台已连接的 Cloud 服务器。
 
 ```bash
 # 在服务器上为你的域名开始安装（实时流式输出）
@@ -198,12 +246,20 @@ openship mail adopt <serverId>
 
 ## 故障排查
 
+<Callout title="Webmail 打开了，但登录连不上邮件服务器" type="warn">
+Webmail 从运行 Webmail 应用的那台服务器连接 IMAP。邮箱在 Gmail 或其他客户端里能用，并不能证明这台服务器能连上它。对于 Openship 托管的邮件服务器，应用设置应使用 `mail.<install-domain>`、IMAP 端口 **993** 和 SMTP 端口 **465**，即使邮箱在附加域名上、或外发邮件走中继，也应如此。Webmail 地址可能与这个后端主机名不同。
+
+当 Webmail 就跑在邮件服务器本机上时，Openship 会在服务配置中把这个后端主机名映射到 Docker 的 `host-gateway`。这避免了主机 DNS 解析器在容器内返回回环地址，同时保留了用于验证邮件证书的主机名。该映射会保存下来供重新部署与回滚使用。Cloud 与部署在其他服务器上的 Webmail 使用邮件服务器的普通 DNS 地址；外部后端的设置保持原样。IMAP 和 SMTP 都遵循容器的主机名映射；SMTP 在发送凭据之前仍要求经过验证的 TLS。已有安装需要更新后的控制面与 Webmail 镜像，然后执行一次 **Mail → Deploy webmail** 来保存映射。之后的项目重新部署会复用它。
+
+连接失败以及无效或过期的证书会显示邮件服务器连接错误。"邮箱或密码无效"专用于 IMAP 拒绝凭据。检查 Webmail 主机的 DNS 与网络路径、邮件服务器的客户端端口及其证书；保持 TLS 验证开启。修改邮箱密码或后端设置后，请重新登录以刷新保存的会话凭据。登录有 40 秒的浏览器时限，覆盖验证与会话确认。如果连接停滞，表单会显示 "Sign in timed out" 并允许再次尝试。
+</Callout>
+
 <Callout title="侧边栏看不到“Emails”入口" type="warn">
-只有自托管才有邮件功能。它只在 Openship 运行于你自己的基础设施上时出现。托管/云套餐上有意隐藏。
+自托管设置向导在 Desktop 与自托管实例上可用。在 Openship Cloud 上，打开 **Emails** 管理托管邮箱、专用邮件服务器和 Sending API 套餐。
 </Callout>
 
 <Callout title="“Check Port 25”步骤警告 25 端口被封锁" type="warn">
-这一步只是检查，不是高墙——即使警告，安装也会继续。直连 MX 发信需要出站 25 端口。很多托管商默认封锁，包括 AWS。你可以先完成设置，然后在 **Sending** 标签页把发信经由 SMTP 提供商中继（Amazon SES 等），再用 **Sending → Send test email** 确认邮件流通。
+安装可以继续。只有 **Direct delivery** 需要出站 TCP 25 端口。如果你的提供商封锁该端口，使用 **OpenShip managed sending** 或 **Custom SMTP**。安装完成后，用 **Sending → Send test email** 确认投递。
 </Callout>
 
 <Callout title="“Verify Public Mail Ports” 警告 TCP 25，但 465/587/993 都开着" type="warn">

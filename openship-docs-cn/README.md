@@ -1,9 +1,9 @@
 # openship-docs-cn — OpenShip 文档中文镜像（非官方翻译）
 
-[OpenShip](https://github.com/oblien/openship) 是一个开源的自托管部署平台（self-hosted deployment platform）。本仓库是其文档站 [openship.io/docs](https://openship.io/docs) 的**非官方中文镜像**：全站 164 篇 MDX 文档、营销落地页与界面文案的汉化，基于 fumadocs + Next.js 16 原班工具链，改为纯静态导出以便 GitHub Pages 托管。
+[OpenShip](https://github.com/oblien/openship) 是一个开源的自托管部署平台（self-hosted deployment platform）。本仓库是其文档站 [openship.io/docs](https://openship.io/docs) 的**非官方中文镜像**：全站 254 篇 MDX 文档与 39 篇 resources 博客文章、营销落地页与界面文案的汉化，基于 fumadocs + Next.js 16 原班工具链，改为纯静态导出以便 GitHub Pages 托管。
 
 - 上游仓库：<https://github.com/oblien/openship>
-- 快照 commit：`0ca13fe9c52f9fb5a447350f2d0ea1e8fbc657a3`（2026-09-30）
+- 快照 commit：`0ca13fe9c52f9fb5a447350f2d0ea1e8fbc657a3`（2026-09-30 首轮全量）；增量同步至 `7bfece6d6c490edb7fc80d9c16a7b34f771d6460`（2026-12-28，issue #38：新增 90 页 docs + 36 篇 resources、124 页上游增量合并、CLI 命令参考全树 50 页）
 - 许可：Apache-2.0（见 [LICENSE](./LICENSE)，本翻译为衍生作品）
 
 ## 本地运行
@@ -44,7 +44,8 @@ MSYS2_ENV_CONV_EXCL="NEXT_BASE_PATH;NEXT_PUBLIC_SITE_URL" \
 
 ```
 apps/web/            文档站（fumadocs-mdx + Next.js App Router）
-  content/docs/      164 篇 MDX 文档（已汉化）
+  content/docs/      254 篇 MDX 文档（已汉化）
+  content/resources/  39 篇博客文章（已汉化）
   src/               布局、组件、lib
 packages/core        上游 workspace 包（core）
 packages/contracts   上游 workspace 包（contracts）
@@ -57,4 +58,5 @@ GLOSSARY.md          术语表（翻译与终检的共同依据）
 
 - 翻译依据 `GLOSSARY.md` 统一术语；标题汉化后页内/跨页锚点链接经 `scripts/repair-anchors.mjs` 重算。
 - 图片沿用上游英文截图；正文中的英文示例输出保持原样。
-- 已知残留：`/resources` 的 3 篇文章与营销页代码注释保持必要原文——以全站终检结果为准。
+- 上游 resources 博客文章的多语言变体（.ar/.de/.es/.fr/.ja/.pt/.ru/.tr/.zh 机翻稿）不镜像，镜像为纯中文单语，以 base 英文文章汉化。
+- 已知残留：营销页代码注释保持必要原文——以全站终检结果为准。

@@ -1,0 +1,90 @@
+---
+title: 手动与开发安装
+description: 自己运行已发布的 Compose 技术栈，或安装一套隔离的开发构建。
+---
+
+标准的引导式安装请使用[安装](/docs/getting-started/installation)。本页覆盖由你自己管理 Compose 配置，或从源码构建 OpenShip 的安装方式。
+
+## 手动 Docker Compose
+
+**前置要求**：一台装有 Docker 和 Docker Compose 的 Linux 主机、Git，以及管理主机 Docker 守护进程所需的相应权限。边缘服务使用主机网络（host networking）。
+
+<Steps>
+<Step>
+
+### 获取自托管配置
+
+```bash
+git clone https://github.com/oblien/openship.git
+cd openship
+cp .env.example .env
+```
+
+使用 **`docker/docker-compose.yml`**。根目录的 `docker-compose.yml` 是从源码构建的 SaaS 控制面；它不是自托管的应用技术栈。
+
+</Step>
+<Step>
+
+### 配置密钥与访问
+
+启动之前先编辑 `.env`。设置所需的密钥，并连同你的恢复材料一起保留一份受保护的副本。把 `OPENSHIP_VERSION` 固定到某个已发布的版本，让升级可以复现。
+
+如需远程访问，请配置 `OPENSHIP_PUBLIC_URL`。使用你信任的反向代理时设置 `TRUST_PROXY=true`。公开 URL 不正确时，可能出现控制台能加载但身份验证失败的情况。
+
+</Step>
+<Step>
+
+### 启动并验证
+
+```bash
+docker compose --env-file .env -f docker/docker-compose.yml up -d
+```
+
+这套技术栈会拉取已发布的镜像，并运行 Postgres、Redis、API（`4000`）、控制台（`3001`）以及 OpenResty 边缘服务（`80`/`443`）。打开配置好的控制台 URL，创建管理员账号。
+
+API 挂载了 Docker socket。请把对控制面的访问当作特权级的主机访问来对待。
+
+</Step>
+<Step>
+
+### 配置主机操作
+
+手动 Compose 启动**不会**置备容器到主机的 SSH 通道。如果你需要主机端口接管、主机终端、邮件或其他主机级操作，请按照 `.env.example` 中 **Host operations from the container** 一节操作。使用[主机通道故障排查指南](/docs/troubleshooting/host-channel)验证该通道。
+
+</Step>
+</Steps>
+
+## 更新手动安装的技术栈
+
+备份控制面数据并保留 `.env`，然后修改固定的版本号并运行：
+
+```bash
+docker compose --env-file .env -f docker/docker-compose.yml pull
+docker compose --env-file .env -f docker/docker-compose.yml up -d
+```
+
+升级之后检查服务健康状况和身份验证。发布与恢复流程遵循[更新](/docs/guides/updating)。
+
+要改为从你本地的检出自行构建这套技术栈而不是拉取发布版本，加上 `-f docker/docker-compose.build.yml` 并使用 `up -d --build`。
+
+## 隔离的开发构建
+
+开发安装会从源码构建 CLI，并创建一个单独的 **`openship-dev`** 命令。它需要 Bun 和 Git，以及足以编译控制台的 CPU 和内存。
+
+```bash
+curl -fsSL https://get.openship.io/dev | sh
+```
+
+在运行脚本的那个 shell 上设置 `OPENSHIP_REF` 即可选择分支或标签：
+
+```bash
+curl -fsSL https://get.openship.io/dev | OPENSHIP_REF=my-branch sh
+```
+
+```bash
+openship-dev
+openship-dev up
+openship-dev update
+```
+
+开发安装使用 `~/.openship-dev`，配置和数据相互独立，并拥有自己的服务。它们是未经校验的源码构建，而不是经过签名的发布产物。生产环境请使用已发布的版本。

@@ -5,23 +5,25 @@ description: 直接把电脑上一个文件夹里的应用搬上线——不需�
 
 import { Step, Steps } from 'fumadocs-ui/components/steps';
 
-不是所有代码都住在 GitHub 上。有时它只是你笔记本上的一个文件夹——很久以前克隆的、下载的，或者从零开始写的。Openship 可以收下那个文件夹并把它搬上线，不需要 git 远端。想象成寄包裹而不是寄信：你把整盒文件交过去，Openship 拆包、看清里面是什么、构建它，再还给你一个真实的网址。
+从浏览器发布一个静态站点，或在没有 Git 远端的情况下从源码部署应用。也可以用 Desktop 或 CLI 部署本地项目。
 
 <Callout title="先准备好这些">
 - Openship 已在运行（你能看到控制台（dashboard））。如果没有，先从[安装](/docs/getting-started/installation)开始。
 - 磁盘上一个装着你应用的文件夹——网站、API，随便什么。
-- 你**不需要** Docker、服务器配置或任何特殊文件。Openship 读你的文件夹，其余自己想。
+- 需要构建或常驻运行的应用，还要一个容量足够的部署目标。
 </Callout>
 
 ## 实际上传的是什么
 
-Openship 只发送你的**源码文件**——你写的代码——其他一概不传。笨重的、可重建的东西会被跳过：`node_modules`、`.git`，以及 `dist`、`.next` 这类构建产物从不过网络。你的依赖会在构建期间重新安装，所以把它们留下正是你想要的。这既让上传保持精简，也让构建保持干净。
+对项目源码而言，浏览器会跳过依赖、Git 元数据和 `dist`、`.next` 这类构建产物。CLI 会跳过 `node_modules`、`.git` 和 `.DS_Store`，但保留构建产物，因此你也可以部署一个已经构建好的站点。依赖可以在构建期间重新安装。
 
 **桌面应用**是例外：它直接从磁盘读你的文件夹，什么都不上传。
 
 ## 在控制台里
 
-打开 **Library** 页面（**New project** 按钮也会把你落到这里）并选择 **Folder** 标签页。
+单个页面：拖入一个 HTML 文件，或用 **Choose HTML**（自托管安装上是 **HTML or ZIP**）选取。Openship 会把它放置为 `index.html`。要包含样式表、脚本或图片，请选择整个站点文件夹。
+
+打开 **Library** 页面（**New project** 按钮也会把你落到这里）并选择 **Folder** 标签页。在 Openship Cloud 和自托管实例上，无需关联 Git 即可使用文件夹上传。
 
 接下来看到什么取决于你如何使用 Openship。**桌面应用**可以直接读你电脑上的文件夹；**网页浏览器**（连着自托管或云端实例）看不到你的文件系统，所以改为上传一份文件夹副本。选择与你相符的标签页。
 
@@ -67,39 +69,39 @@ Openship 把你带到部署页面，检测到的技术栈已经填好——框�
 
 <Tab value="Web browser">
 
-在浏览器里，Openship 看不到你的磁盘——所以你先声明要部署什么，再把文件夹交过去，它打包并上传一份副本。
+### 免费发布一个静态站点
+
+如果 **Library → Folder** 里有 **Publish for free**，选择以 `index.html` 为根的构建产物。发布前先核对文件。要在同一地址更新已有站点，请确认 **Replace site**。
+
+可用性、权限、Vite 与 Next.js 导出、支持的文件和上传限制，参见[免费托管一个静态站点](/docs/guides/free-static-hosting)。
+
+### 上传一个源码项目
 
 <Steps>
 
 <Step>
 
-### 选择你的技术栈
+### 选择你的项目文件夹
 
-Folder 标签页会问 **"What are you deploying?"** 选择与你应用相符的格子（例如 Next.js、Vite 或 Express）。这告诉 Openship 该准备哪个构建环境。
-
-</Step>
-
-<Step>
-
-### 放入你的文件夹
-
-把项目文件夹拖进投放区，或点击浏览选取。面板会注明什么会被留下——`node_modules`、`.git` 和构建产物被跳过。选好后你会看到一行摘要：文件夹名和它包含多少个文件。
+把一个文件夹拖进投放区，或点击浏览选取。核对文件夹名与文件数量。源码上传时，Openship 会跳过依赖、Git 元数据和构建产物。
 
 </Step>
 
 <Step>
 
-### 点 Continue
+### 上传并扫描
 
-Openship 在**你的浏览器里**打包该文件夹并上传，然后把你带到部署页面。按钮会先短暂显示 **Packing folder…**，随后是 **Uploading…**——文件夹越大耗时越长。
+在 Cloud 上，先确认部署目标。上传会与那台服务器保持关联。选择 **Upload and scan**，在浏览器中打包文件并发送给 Openship。Openship 会从文件中检测框架、包管理器和构建设置。
 
 </Step>
 
 <Step>
 
-### 点 Deploy，看它上线
+### 审核并部署
 
-在部署页面点 **Deploy**。构建页面边跑边流式输出日志，完成后你得到一个可访问的链接。🎉
+核对检测到的设置，调整你的应用需要的任何项。选择 **Deploy** 开始构建并跟踪日志。
+
+在 Openship Cloud 上，不需要银行卡也能上传并审核文件夹。在托管算力上运行应用则需要一个付费的 Cloud 空间。
 
 </Step>
 
@@ -116,13 +118,15 @@ CLI 能用一条命令完成全部流程。运行 `openship deploy --folder` 显
 ```bash
 # 在你的项目文件夹内运行：
 openship deploy --folder --name my-app --watch
+# 或从任意位置上传一个目录：
+openship deploy ./my-app --name my-app --watch
 ```
 
 - `--name` 设定项目名（不给时用文件夹名）。
 - `--watch` 在终端里跟随构建日志直到结束。不打它的话，Openship 会打印一条稍后跟踪日志的命令。
 
 <Callout title="在 Git 仓库内部署？" type="info">
-`--folder` 也能直接上传 Git 检出里的文件。不打它时，Git 仓库内的 `openship deploy` 走 Git 流程。Git 之外，`--name` 也会让既有脚本选择文件夹上传。请在应用源码目录里运行：上传临时目录或它的任何上级目录都会被拒绝，以便让暂存归档保持在源码树之外。如果 `TMPDIR` 在你的应用里，请把它设到别处。
+`--folder` 或显式目录也能直接上传 Git 检出里的文件。两者都不打时，Git 仓库内的 `openship deploy` 走 Git 流程。Git 之外，`--name` 也会让既有脚本选择文件夹上传。请在应用源码目录里运行：上传临时目录或它的任何上级目录都会被拒绝，以便让暂存归档保持在源码树之外。如果 `TMPDIR` 在你的应用里，请把它设到别处。
 </Callout>
 
 ### 再次部署到同一个项目
@@ -137,6 +141,52 @@ openship deploy --folder # 把这个文件夹上传到已关联的项目
 ```
 
 `openship init` 会写一个小小的 `.openship/project.json`，之后的命令就知道这个文件夹属于哪个项目。它关联的是一个**已存在**的项目，所以先创建一个——通过文件夹部署或经控制台——然后运行 `openship init` 把以后的部署钉在它上面。
+
+## 部署应用 ZIP
+
+在 CI 或你自己的机器上构建应用，然后把产物部署到自托管的 Linux Docker。Openship 目前能识别框架依赖（framework-dependent）的 ASP.NET Core 产物。目标机只需要运行时镜像。在构建机上运行以下命令，并让 CLI 通过 HTTP 连接：
+
+```bash
+dotnet publish -c Release --no-self-contained -p:UseAppHost=false -o publish
+zip -qr release.zip publish
+openship deploy --artifact release.zip --name reports --watch
+```
+
+在自托管的浏览器控制台里，打开 **New Project > Folder > HTML or ZIP**，选择归档并点 **Inspect ZIP**。在进入部署页面之前，核对 DLL 与 ASP.NET Core 版本。如果有多个应用匹配，从列表中选择一个条目。扫描使用的正是这些已上传的文件。在 CLI 中，加 `--entry publish/Reports.dll`。
+
+把 DLL 以及配套的 `.runtimeconfig.json` 和 `.deps.json` 一起放在归档根目录或其下一层目录。被选中的目录会成为内容根，包括嵌套的静态文件和模板。Openship 会为 .NET 6、8、9 或 10 选择匹配的 ASP.NET 运行时镜像，并监听配置的端口（默认 8080）。生产环境请用 .NET 10。6、8 和 9 已[终止支持](https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core)。想要可移植产物，就不要指定运行时标识（RID）。如果你设置了 `-r linux-x64` 或 `-r linux-arm64`，请选择相同架构的服务器。在构建或切换流量之前，Openship 会检查目标 Docker 守护进程。Windows、自包含、单文件和原生 AOT 发布不受支持。
+
+ZIP 使用与文件夹相同的认证上传会话和服务器选择。切换流量之前，Openship 要求新应用的 HTTP 响应码低于 500。默认检查 `/`。如果你的应用需要不同的检查，启用 `/ready` 这样的就绪路径。CLI 会保留既有路由，让新应用保持私有。在控制台里加一个域名即可公开它。Openship 会生成运行时 Dockerfile。ZIP 内的文件（包括 `openship.json`）都是应用数据。不要把机密放进 ZIP，请在项目环境变量中设置。
+
+上传上限为 300 MB，最多 100,000 个条目，展开后 1 GiB。在内置控制台路由上，Edge 允许文件夹上传 300,000,000 字节，并在读取请求体或上下游读写之间允许 30 分钟空闲。其他路由保留各自的现有限制（默认 50 MiB）。显式的代理设置仍然生效。独立的反向代理可能施加更低的限制或更短的超时。CLI 为传输预留 30 分钟。
+
+要部署另一个版本，用同一个项目名上传，或使用 `--project`。重新部署会核查保留的 ZIP 与 Docker 输入。回滚在可用时使用保留的发布镜像。请把控制端的 published-apps 目录放在 Openship 数据目录之下的持久化存储上，并为每次被接纳的上传预留两份归档的空间。当最后一个需要它们的发布过期时，Openship 会一并回收 ZIP 与 Docker 上下文。活跃、被钉住、进行中、可重试以及保留用于回滚的发布都会保留其输入。因此，一次镜像已构建完成的失败构建，其输入会保留到更新的尝试取代它的重试为止。
+
+删除项目会在数据库行移除后清理该项目名下的发布文件。计划任务 **Deployment artifact cleanup** 会重试被中断的清理。无法识别的目录、归属不确定和清单不完整都会延后删除。临时上传会话单独按一小时过期。如果某个发布的输入已过期，请重新上传它的原始 ZIP。
+
+## MCP
+
+助手可以通过经过认证的 MCP 连接直接提交源码。不需要 Git 连接、单独的 HTTP 上传器，也不需要接触 MCP 客户端的 bearer 令牌。
+
+1. 用 `post_projects` 创建项目，设置 `name`、`gitProvider: "upload"` 和选定的 `serverId`。权限仅限自己所建项目的凭据必须在暂存源码之前完成这一步。
+2. 用类似这样的请求体调用 `post_projects_folder_files`：
+
+```json
+{
+  "projectId": "proj_123",
+  "name": "my-site",
+  "files": {
+    "index.html": "<h1>Hello from MCP</h1>",
+    "assets/style.css": "body { font-family: system-ui }"
+  }
+}
+```
+
+3. 用 `post_projects_folder_scan_by_sessionId` 扫描返回的 `sessionId`。
+4. 用 `post_projects_ensure` 套用检测到的构建设置，包括显式的 `projectId`、`gitProvider: "upload"` 和 `uploadSessionId`。检测到的服务如存在则原样传入。
+5. 用 `projectId` 和 `uploadSessionId` 调用 `post_deployments_build_access`。托管服务器使用 `buildStrategy: "server"`。跟随部署状态与日志确认完成。
+
+每次 MCP 调用都要在顶层传入选定的 `organizationId`。文件键必须是相对 POSIX 路径，值必须是 UTF-8 文本。完整 JSON 请求体上限 4MB、10,000 个文件。二进制文件或更大的项目请使用 CLI，或使用 `post_projects_folder_session` 返回的归档上传。上传会话一小时后过期。
 
 ## 故障排查
 

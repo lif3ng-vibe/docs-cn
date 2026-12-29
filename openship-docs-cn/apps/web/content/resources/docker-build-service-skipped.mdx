@@ -1,0 +1,33 @@
+---
+title: "Docker 构建完成了，我的 API 为什么一直没启动？"
+description: "通过一个小小的 PostgreSQL 与 Redis 实验，弄清构建好的镜像、运行中的容器和就绪的依赖之间的区别。"
+date: "2026-12-16"
+category: "指南"
+imageAlt: "Compose 报告 Redis 依赖健康，客户端成功退出"
+author: "Openship 团队"
+---
+
+构建日志里最后那行绿色的字，可能属于另一个服务。如果下一行说你的 API 因为 Redis 没有健康检查而被跳过，那么重新构建 API 只会给你多一个镜像，问题依旧。
+
+## 同一条日志里的三件事
+
+镜像在 Docker 能用它创建容器时就绪。容器在其进程启动时算运行中。而依赖要满足 `service_healthy`，必须等到配置好的检查成功之后。并行地拉取 Redis 和构建 API，只会改变两者的镜像各自什么时候到位，不能让一个缺失的检查凭空通过。
+
+## 一个可以重复的实验
+
+我们用 PostgreSQL 17、Redis 7 和一个短生命周期的 SQL 客户端跑了那个 [Compose 就绪示例](/docs/cloud/compose-healthchecks)。这个客户端同时依赖两个服务。所有宿主机端口我们都保持关闭。
+
+```text
+redis   healthy
+db      healthy
+probe   SELECT 1 → 1
+probe   exit 0
+```
+
+这就是我们观察到的序列的浓缩版。Redis 和 PostgreSQL 谁先完成都可以。关键细节是探针在两者之后才启动。它的退出码是零，因为它跑完了自己那一条查询。如果是 API 在这个时点退出，那就是另一回事了。
+
+## 这个实验证明了什么？
+
+那条 SQL 结果只能证明客户端能在私有网络上连到 PostgreSQL 并通过认证。至于真实用户的权限、缺了一张表，或者 worker 有没有能力消费 Redis 任务，它什么都不能告诉我们。
+
+排查被跳过的服务时，把**失败信息里点名的第一个依赖**记下来。把它当前的容器检查与 [OpenShip 导入的 Compose 配置](/docs/guides/compose-multi-service)对比一下。API 跑起来之后，实际请求一条只读的应用路由。如果公开端点仍然失败，就去[沿着代理追踪这个请求](/docs/cloud/diagnose-502)。

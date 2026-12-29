@@ -5,13 +5,11 @@ description: 把你自己运行的 Openship 连接到 Openship Cloud，把单个
 
 import { Step, Steps } from 'fumadocs-ui/components/steps';
 
-Openship 可以运行在两个地方。其一**你自己的实例**——你自己安装并管理的版本。其二 **Openship Cloud**——托管版本，由我们替你运行服务器、SSL 和全球网络。可以想象成一个工坊：你可以在自己的车库里干活，也可以在共享创客空间里租一张装备齐全的工作台。本指南讲的就是把这两者连接起来，并在其间迁移工作。
+把自托管实例连接到 Cloud 账户，或在多个部署目标之间迁移工作负载。这是几个相互独立的操作：
 
-人们常混淆三件事，先摆清楚：
-
-- **连接（Connecting）**——把你的实例关联到一个 Cloud 账户，让云功能点亮。不迁移任何东西。
-- **提升一个项目（Promoting）**——把某个现有项目交给 Cloud 运行。它会迁移。
-- **团队模式迁移**——把整个单用户实例改造成共享的多用户部署。
+- **连接**：解锁云功能，不迁移任何项目。
+- **提升一个项目**：把选定的项目移交给 Cloud 所有并部署。
+- **迁移控制面**：把安装数据转移到适合团队共享访问的实例上。
 
 <Callout title="先准备好这些">
 - 一个已经跑起来的自托管 Openship 实例（你能看到控制台（dashboard））。**Cloud** 设置标签页只出现在自托管实例上——Cloud 本身无物可连。
@@ -21,7 +19,7 @@ Openship 可以运行在两个地方。其一**你自己的实例**——你自�
 
 ## 把实例连接到 Openship Cloud
 
-这一步把你的实例关联到一个 Cloud 账户。它**不会**迁移任何项目——只是解锁部署到 Cloud 和使用 Cloud 支撑的功能这两个选项。
+这一步把你的实例关联到一个 Cloud 账户。已有的 Cloud 项目、应用和托管服务器会与你的本地资源并列出现。连接不会迁移项目，也不会复制它们的设置。
 
 <Steps>
 
@@ -37,7 +35,7 @@ Openship 可以运行在两个地方。其一**你自己的实例**——你自�
 
 ### 登录并授权
 
-点击 **Connect to Openship Cloud**。会弹出 Openship Cloud 的窗口，先要求登录，再**授权**这次连接——这就是"你允许吗？"的同意环节，和把应用关联到你的 Google 或 GitHub 账号是同一个道理。选择允许。
+点击 **Connect to Openship Cloud**。会弹出 Openship Cloud 的窗口并要求登录。在按 **Authorize** 之前，先在同意页面上核对账户与当前 **Organization**。用账户旁的 **Switch** 换一个账号登录，或用 Organization 旁的 **Switch** 换一个工作区。切换会保留本次连接请求，但需要你重新授权。如果组织列表加载不出来，点 **Try again**；此时连接仍未授权。
 
 窗口关闭后，卡片翻转为绿色 **Connected** 徽章，并显示你关联的 Cloud 账户。
 
@@ -46,12 +44,12 @@ Openship 可以运行在两个地方。其一**你自己的实例**——你自�
 </Steps>
 
 <Callout title="连接不会迁移任何东西" type="info">
-连接之后，你的项目仍在原处原样运行。连接只是给实例授予了与 Cloud 对话的权限。要真正迁移一个项目，见下一节。
+连接之后，你的项目仍在原处运行。打开一个 Cloud 项目时，会经由你的实例使用它的 Cloud 设置、历史与操作。本地项目继续使用本地设置。托管服务器的购买与计费留在 Cloud。要迁移项目，见下一节。
 </Callout>
 
 ### 断开连接
 
-在同一张卡片上，**Disconnect** 按钮解除账户关联。Openship 会先请你确认，因为**在你重新连接之前，云部署都会停止工作**，且断开还会连带断掉挂在云连接上的共享 GitHub 连接——之后通过 Cloud 接入的仓库都需要重新连接。
+在同一张卡片上，**Disconnect** 解除账户关联。运行中的工作负载会在各自服务器上继续运行，但在你重新连接之前，本安装无法管理 Cloud 资源，也无法通过该连接发起新的工作。Cloud 资源清单会立即刷新；显式建立的本地服务器链接仍然可见，但其连接不可用。使用共享 Cloud GitHub 连接的仓库同样需要重新连接。
 
 ## 把一个项目迁移到 Cloud（或迁回来）
 
@@ -74,38 +72,13 @@ openship project transfer <project-id> to-self-hosted
 项目的 id 可用 `openship project list` 查到。它们底层调用的是
 `POST /api/projects/:id/transfer/to-cloud` 和 `.../to-self-hosted`。
 
-## 把实例开放给团队（迁移）
+## 让实例对团队保持在线
 
-以上操作全都保持你的实例**单用户**——只有你能登录。当你准备好接纳同事，就把整个实例迁移到**多用户模式**。这是一次更大的、一次性的操作，这里只勾勒轮廓——完整流程见 [团队与成员](/docs/guides/teams-members)。
+选择 **Settings → Instance → Move to a server**。选定你自己的服务器或一台已关联的托管 Cloud 服务器，然后选择通过 Desktop 的纯 API 访问，或 API + 控制台。你的工作区和凭据一起迁移，现有应用仍留在各自的服务器上。Team 标签页链接到的就是同一个流程；没有单独的迁移选择器。
 
-前往 **Settings → Team**。实例还是单用户时，所有者会看到一张 **Team workspace** 卡片，带 **Migrate** 按钮。按下它打开 **Move to multi-user mode** 选择器，共三条路径：
+迁移控制面与把项目移交给 Openship Cloud 是两回事。由 Cloud 拥有的项目继续由 Cloud 管理，随迁的 Cloud 连接让你从迁移后的实例仍能访问它们。
 
-- **迁移到你的服务器**——通过 SSH 把 Openship 部署到你自己拥有的 VPS 上，并把数据迁移过去。无外部依赖。
-- **迁移到 Openship Cloud**——把你的数据推上 Cloud，由我们托管一切。你的本地实例变成一个指向 Cloud 的启动器。（需要上文提到的 Cloud 连接。）
-- **保持本地，经隧道暴露**——数据留在这台机器上；Openship 打开一条公网隧道，只要你的机器在线，同事就能访问。（同样需要 Cloud 连接。）
-
-<Callout title="随时可以切回来" type="info">
-迁移不是陷阱门。无论选哪条路，本地数据都留在磁盘上，你以后可以切回单用户模式。迁往 Cloud 也不会送出你的机密——加密字段会在上传前剥离。
-</Callout>
-
-### 用终端执行同样的迁移
-
-如果想写成脚本，`system migration` 命令对应上述三条路径，外加一条回退：
-
-```bash
-# 迁到自己的服务器（先运行一次只读的就绪检查）
-openship system migration preflight --server-id <id> --slug myteam
-openship system migration start     --server-id <id> --slug myteam
-
-# 迁到 Openship Cloud
-openship system migration start-cloud
-
-# 保持本地，经隧道暴露
-openship system migration start-tunnel --slug myteam
-
-# 撤销以上任一操作，回到单用户
-openship system migration switch-back
-```
+前置条件、恢复方式以及把最新数据移回 Desktop，参见[控制面迁移](/docs/guides/migrate-control-plane)。团队成员可以连接自己的 Desktop，而不必成为实例管理员。
 
 ## 故障排查
 

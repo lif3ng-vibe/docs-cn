@@ -1,0 +1,51 @@
+---
+title: 迁移后切换 DNS 并验证 HTTPS
+description: 在改 DNS 之前先测试目的地，保全邮件记录，同时验证裸域与 www 两个主机名，并判断何时回切才是安全的。
+---
+
+要等目的地能服务正确的应用、且数据检查全部通过之后，再迁移流量。导入项目不会动你的 DNS，它仍由你掌控。导入的自定义主机名仍需验证。`*.vercel.app`、`*.up.railway.app` 这类服务商自有的地址必须替换。
+
+## 变更窗口开始之前
+
+把每个受影响名称的现有 DNS 值、TTL、代理设置和服务目标都记录下来。根域和 `www` 要分开核查。把 API、静态资源或 Webhook 主机名也加进清单。保存一份 zone 副本，MX、SPF、DKIM、DMARC 等邮件记录保持原样不动。
+
+如果打算调低 [DNS TTL](https://developers.cloudflare.com/dns/manage-dns-records/reference/ttl/)，要留出旧 TTL 过期的时间再迁移。切换前一刻才把 TTL 从一小时改成五分钟，仍会有一些解析器沿用旧的应答。
+
+## 测试目的地
+
+打开 **Domains & Routes**，核对每个名称都映射到目标服务和端口。按这个目的地显示的记录来配。托管 Cloud 路由与直连服务器所需的记录可能不同。
+
+尽量用一个临时测试主机名。如果你运营的源站已经持有正式域名的有效证书，可以用 [curl 的 resolve 选项](https://curl.se/docs/manpage.html#--resolve)，把一次请求发往源站而主机名仍用正式的那个。下面的示例值请替换成你自己的。
+
+```sh
+curl --resolve app.example.com:443:192.0.2.20 \
+  --silent --show-error --max-time 10 --output /dev/null \
+  --write-out 'status=%{http_code} address=%{remote_ip}\n' \
+  https://app.example.com/health
+```
+
+这验证的是单条路由。它绕过了该名称的公共 DNS 解析，所以变更之后要把请求不带 `--resolve` 重放一遍。证书校验保持开启。如果你的源站只通过托管代理接收流量，请通过受支持的主机名来测试，而不是把源站直接暴露出来。
+
+## 一次只切一个主机名
+
+1. 如果数据库是分开的，先确认目的地是唯一允许接受新写入的环境。在客户端还持有缓存解析结果的期间，让旧主机保持在维护模式。
+2. 应用 OpenShip 显示的路由记录以及所需的所有权 TXT 记录。替换该主机名上冲突的旧记录。检查是否存在把 IPv6 客户端送往别处的旧 AAAA 记录。
+3. 在 OpenShip 里验证主机名并等待 HTTPS 就绪。走外部入口时，在终结 TLS 的代理上验证证书。
+4. 从不止一个网络对比 DNS 结果。下面的命令请换成你自己的域名。如果用了 CDN，公网地址可能属于代理，也要在那边检查配置的源站。
+
+```sh
+dig +short app.example.com A
+dig +short app.example.com AAAA
+dig +short app.example.com CNAME
+curl --silent --show-error --max-time 10 --output /dev/null \
+  --write-out 'status=%{http_code} address=%{remote_ip}\n' \
+  https://app.example.com/health
+```
+
+确认版本特有的响应、登录、根域与 `www` 之间预期的重定向，以及一次应用读取。查看新主机上的日志。如果 TLS 成功而应用返回 502，[测试上游](/docs/cloud/diagnose-502)。
+
+## 什么时候可以切回去？
+
+如果两个版本用的是同一个兼容的数据库，检查任务归属后即可恢复原路由。如果数据是复制过去的、且目的地已经接受了写入，先暂停写入方并核对差异。改记录合并不了两个数据库。
+
+检查全部通过后，把[迁移切换](/docs/guides/migrate-from-railway-vercel)标记为完成。流量稳定之后恢复正常 TTL，并在验证过恢复能力之后再退役旧资源。

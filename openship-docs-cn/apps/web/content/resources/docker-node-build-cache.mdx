@@ -1,0 +1,43 @@
+---
+title: "为什么改了一行 CSS，Docker 就把 npm 包重装一遍？"
+description: "构建两次、改一行代码，就能看出你的 Dockerfile 是不是在浪费依赖缓存。"
+date: "2026-12-16"
+category: "Docker"
+imageAlt: "Docker 复用 npm ci 并重新构建应用"
+author: "Openship 团队"
+---
+
+如果改个 CSS 就触发 `npm ci`，去看安装指令前面紧挨着的那条指令。一条宽泛的 `COPY . .` 会让安装依赖所有被包含进来的文件。哪怕只是改了个按钮的颜色，也能逼着 Docker 再下载一遍。
+
+## 把最贵的那步往前挪
+
+对单包的 Node 应用来说，先把包清单和 lockfile 放进镜像。这个例子假设 lockfile 已提交进仓库，而且安装脚本不需要其余源码就能运行。
+
+用 `.dockerignore` 把本地 `node_modules` 和生成的产物排除掉。否则第二次复制会把为 Linux 安装的那些包覆盖掉。这里给出的只是构建阶段，你现有的运行时阶段保留不动。
+
+```dockerfile
+FROM node:22-alpine AS build
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm ci
+COPY . .
+RUN npm run build
+```
+
+```sh
+docker build --progress=plain --target build -t cache-lab .
+```
+
+## 读懂第二次构建
+
+改一条 CSS 声明，再跑一遍同样的构建。缓存可用时，第一次复制和安装应该显示 `CACHED`；第二次复制和应用构建应该重新执行。改了 lockfile 则应该让安装失效。
+
+## 如果每次构建都从零开始
+
+先看看是不是换构建器了。本地 Docker、远程服务器和一个全新的 CI worker 各有各的缓存。在同一个 worker 上对比连续两次构建，再去动 Dockerfile。
+
+对 workspace 项目，要在安装之前把所有参与包的包清单都复制进去。如果 postinstall 脚本会读一个 schema 文件，把那个文件也复制进去。试着改一次 schema，确认失效的仍是正确的步骤。构建很快、发出去的却是昨天生成的 client，这个测试就是不及格。
+
+[连接仓库并复查构建](/docs/guides/deploy-from-github)
+
+参考 · [Docker · 构建缓存](https://docs.docker.com/build/cache/optimize/)

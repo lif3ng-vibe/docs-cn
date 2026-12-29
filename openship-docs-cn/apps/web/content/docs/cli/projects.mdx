@@ -26,15 +26,23 @@ openship config validate
 
 参见 [project 命令](/docs/cli/reference/project)、[link 选项](/docs/cli/reference/init)与[配置命令](/docs/cli/reference/config)。
 
+关联会记录其上下文、API 以及任何显式的组织作用域。在使用所关联的项目之前，命令会拒绝不匹配的连接。若要刻意选择另一个目标，请传 `--project`；或运行 `init --force` 替换该关联。
+
 ## 环境与源设置
 
 ```bash
 openship project env get proj_123
 openship project git branch proj_123 main
 openship project sleep-mode proj_123 always_on
+openship project environment create proj_123 Preview --type preview --branch feature
+openship project environment list proj_123
+openship project resources get proj_123
+openship project resources set proj_123 resources.json
 ```
 
 环境变量写入、自动部署（auto-deploy）、发布镜像、日志与项目拆除（teardown）请使用 project 参考。[环境变量](/docs/guides/environment-variables)一文解释了密钥的处理方式，以及变更何时会传导到运行中的应用。
+
+`project environment create` 会返回一个**拥有独立运行时的单独项目 ID**；请关联或部署该 ID 才能使用它。`project resources set` 接受诸如 `{"production":{"cpuCores":1,"memoryMb":1024}}` 这样的 JSON 补丁；引擎会强制执行目标在容量与策略上的约束。其他构建/运行时配置请使用 `project update <id> <file>`，对象存储绑定请使用 `project storage`，把应用的输出接入另一个项目的变量则使用 `project connections`。
 
 ## 服务
 
@@ -42,20 +50,33 @@ openship project sleep-mode proj_123 always_on
 openship service list --project proj_123
 openship service get svc_123 --project proj_123
 openship service logs svc_123 --project proj_123 --follow
+openship service env set svc_123 MODE=production --project proj_123
+openship service env inspect svc_123 --project proj_123 --runtime
+openship service env apply svc_123 --project proj_123
 ```
 
-服务隶属于项目。请提供 `--project`，或使用已关联的目录。[service 参考](/docs/cli/reference/service)涵盖创建、Compose 同步、漂移（drift）决策、环境变量、运行时控制与执行。
+服务隶属于项目。请提供必需的 `--project` 标志。[service 参考](/docs/cli/reference/service)涵盖创建、Compose 同步、漂移（drift）决策、环境变量、运行时控制与执行。
+
+普通 `env set` 只会修改指定的覆盖项。`--secret` 把提供的值标记为密钥；省略它则保留既有的密钥分类。`--replace` 会显式替换所选变量集的全部覆盖项。`env delete` 删除选定的覆盖项，让被继承的值重新生效。保存与删除变量都不会重启服务。`env apply` 沿用引擎既有的容器替换与回滚工作流；仅 `restart` 不会应用尚未生效的环境变量变更。
+
+`env inspect` 显示生效值并将密钥打码，只有加 `--runtime` 才会检查运行中的容器。`env reveal <service> <keys...>` 显式展示选定的值，且需要写权限。JSON 配置补丁（包括镜像、命令、构建设置、路由、端口与启用状态）请使用 `service update <service> <file> --project <id>`。
 
 ## 域名
 
 ```bash
 openship domain add app.example.com --project proj_123
+# 多服务项目：请选定一个服务及其容器端口。
+openship domain add api.example.com --project proj_123 --service api --port 3000
 openship domain records dom_123
 openship domain verify dom_123
 openship domain verify-ssl dom_123
 ```
 
+目标校验发生在认领主机名之前。所选项目或服务会保留其既有端点；新域名会在下一次部署后才可路由。多服务项目必须提供 `--service`；有多个端口的服务还须提供 `--port`。
+
 验证之前请先完成返回的 DNS 指引。DNS 提供方、TLS 与主域名参见[域名选项](/docs/cli/reference/domain)与[自定义域名指南](/docs/guides/custom-domains)。
+
+`dns providers`、`dns credentials` 与 `dns verify-zone` 管理自动化 DNS 访问。在 `domain dns apply` 之前请先 `domain dns plan` 查看提供方记录的变更。DNS 证书质询（challenge）请用 `domain dns challenge start` 发起，用 `get` 查看，并把返回的 attempt ID 传给 `check` 或 `cancel`。手动质询需要操作员自行添加 TXT 记录，续期时也是如此。
 
 ## 目录应用
 
