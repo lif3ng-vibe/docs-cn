@@ -5,12 +5,10 @@ description: 通过 SSH 添加你自己的机器，让 Openship 装好运行应�
 
 import { Step, Steps } from 'fumadocs-ui/components/steps';
 
-Openship 可以在你已经拥有的机器上运行应用——一台便宜的 VPS、一台闲置的主机、租来的云服务器。你把地址和一种通过 **SSH**（从终端安全控制远程计算机的标准方式）登录的办法交给 Openship，其余的它来做：连接、检查已装了什么、补齐缺失的部分。
-
-想象一下你雇了一位搬家师傅，他还会顺手组装家具。你把新住处的钥匙给他；他上门、自带工具、把房间收拾妥当。你什么都不用手动安装。
+通过 SSH 接入一台机器，检查它已安装的组件，并把它准备成一个部署目标。目标机器不需要完整的 Openship 控制面；选定的运行时与服务组件会装到服务器上。
 
 <Callout title="先准备好这些">
-- 自托管（self-hosted）的 Openship（接入自己的服务器是自托管功能——Openship Cloud 上由我们替你管机器）。
+- 一个自托管的 Openship 控制台、可选的桌面应用，或已为你的套餐开启服务器管理的 Openship Cloud。
 - 一台能通过 SSH 连上的服务器——Ubuntu、Debian 或类似的 Linux 都很适合。
 - 一种登录方式：**SSH 密钥**、**密码**，或你机器上的 **SSH agent**。
 - 就这些。你**不用**预先安装 Docker 或任何别的东西——缺什么 Openship 装什么。
@@ -157,6 +155,27 @@ openship server rate-limit <server-id> --rps 50 --burst 20
 ```
 
 可安装的组件有 `docker`、`git`、`openresty`、`certbot` 和 `rsync`。
+
+## 检查并部署到现有的 Docker Swarm
+
+在自托管或桌面控制端上，用常规的服务器连接方式接入一个 Swarm manager。它的 **Overview → Docker Swarm → Review stacks** 会显示服务、观测到的任务数、发布端口、挂载目标与节点健康状况。worker 则显示自己的成员身份，并要求你接入一个 manager 才能拿到清单。
+
+同样的检查也可以通过 SDK、API 和 MCP 完成：
+
+```bash
+openship server swarm <server-id>
+openship server swarm <server-id> --details
+```
+
+```ts
+const swarm = await ship.servers.inspectSwarm("server_example", { details: true });
+```
+
+对应的 HTTP 操作是 `GET /api/system/servers/:id/swarm?details=true`；MCP 工具是 `get_system_servers_by_id_swarm`。此操作要求服务器管理权限，因为 manager 能观察到整个集群。环境变量的值、凭据、加入令牌、节点地址和挂载源路径都被排除在外。刷新是手动的；一次失败的观测会以错误形式保留可见，而不是显示成空集群。
+
+要把新的 Openship 项目部署到这个 Swarm，请在 manager 的 Docker Swarm 卡片上选择 **Use for deployments**，或运行 `openship server connect-swarm SERVER_ID`。被连接的 manager 会成为受支持应用与 Compose 服务的计算目标，具备部署历史、日志、副本调整与回滚。镜像仓库设置、放置与数据约束参见 [Swarm 部署工作流](/docs/guides/mcp-clusters-and-scaling#已有的-docker-swarm)。
+
+连接 manager 不会初始化 Swarm、加入节点，也不会导入它已有的栈。既有的 Swarm 任务仍然不会被普通容器导入收录。Openship 不提供 Swarm 节点管理或分布式 Swarm 存储；有状态服务固定在 manager 上。边缘接管会拒绝属于 Swarm 的端口，因此请通过 manager 检查入口，而不是停掉单个任务。该目标可通过自托管与桌面控制端使用；它不会把集群转换成 k3s，也不在托管的 Cloud 上启用 Swarm 管理。
 
 ## 故障排查
 

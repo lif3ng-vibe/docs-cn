@@ -1,0 +1,104 @@
+---
+title: project routing
+description: openship project routing 的命令、参数与选项。
+cliGroup: openship project routing
+---
+
+示例请参见[项目指南](/docs/cli/projects)。`--json` 等全局 flag 放在命令之前；参见[全局选项](/docs/cli/reference#全局选项)。
+
+## openship project routing
+
+管理项目路由规则，并重试路由同步
+
+```text
+openship project routing [options] [command]
+```
+
+| 子命令 | 用途 |
+| --- | --- |
+| [`protection`](/docs/cli/reference/project/routing/protection#openship-project-routing-protection) | 用边缘密码保护自托管的 HTTPS 主机名 |
+| [`list <id>`](/docs/cli/reference/project/routing#openship-project-routing-list) | 读取已保存的路由规则 |
+| [`create [options] <id> [file]`](/docs/cli/reference/project/routing#openship-project-routing-create) | 创建一条项目或域名路由规则 |
+| [`update [options] <id> [file]`](/docs/cli/reference/project/routing#openship-project-routing-update) | 经共享的边缘清洗器更新一条具名路由规则 |
+| [`remove [options] <id> <rule>`](/docs/cli/reference/project/routing#openship-project-routing-remove) | 移除一条路由规则 |
+| [`retry [options] <id>`](/docs/cli/reference/project/routing#openship-project-routing-retry) | 重试已有的项目路由工作流 |
+
+## openship project routing create
+
+创建一条项目或域名路由规则
+
+```text
+openship project routing create [options] <id> [file]
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | 资源 ID |
+| `file` | JSON 输入文件，或用 - 表示 stdin |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--schema` | 只打印可接受的 JSON schema，不发起请求 |
+
+## openship project routing list
+
+读取已保存的路由规则
+
+```text
+openship project routing list [options] <id>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | 项目 ID |
+
+## openship project routing remove
+
+移除一条路由规则
+
+```text
+openship project routing remove [options] <id> <rule>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | 项目 ID |
+| `rule` | 规则 ID |
+
+| 选项 | 含义 |
+| --- | --- |
+| `-y, --yes` | 确认移除规则 |
+
+## openship project routing retry
+
+重试已有的项目路由工作流
+
+```text
+openship project routing retry [options] <id>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | 项目 ID |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--follow` | 流式输出路由与证书进度 |
+| `--timeout <ms>` | 到达该时限后停止跟踪 |
+
+## openship project routing update
+
+经共享的边缘清洗器更新一条具名路由规则
+
+```text
+openship project routing update [options] <id> [file]
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | 资源 ID |
+| `file` | JSON 输入文件，或用 - 表示 stdin |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--schema` | 只打印可接受的 JSON schema，不发起请求 |

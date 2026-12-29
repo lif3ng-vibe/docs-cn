@@ -1,0 +1,93 @@
+---
+title: 从 Railway 或 Vercel 迁移
+description: 连接平台，审阅其服务与数据，然后经由 Openship 常规的部署流程导入。
+---
+
+打开 **New project → Import existing project**，选择 **Railway** 或 **Vercel**。Railway 会把所选环境的完整内容导入一个 Openship 项目，其中包含它的各个服务。导入另一个源项目会创建另一个项目。仓库访问、部署、服务间私有连接、数据传输与目的地选择，走的都是与其他项目相同的工作流。
+
+想要一份完整的切换方案，参见 [Railway 挂载卷的迁移](/docs/cloud/railway-volumes)或 [Vercel 与 PostgreSQL 的迁移](/docs/cloud/vercel-postgres)。
+
+## 连接源
+
+组织管理员可以在导入流程中或 **Settings → Connections** 里添加连接。可以选择已有连接，在配置了 OAuth 时授权一个提供方账号，或直接填入 API 令牌。令牌在服务器上始终加密保存。
+
+**Test & connect** 会保存并验证新的令牌连接。对已保存的连接，用 **Test connection** 重新检查。源这一步还会检查项目访问权，并显示有多少项目可用；账号为空与访问检查失败会分别显示。
+
+- **Railway：** 选择令牌对应的账号、工作区或项目范围。工作区令牌还需要工作区 ID。项目令牌只能用于其所属项目与环境。
+- **Vercel：** 使用团队作用域令牌时填入团队 ID。选择项目及其 production 或 preview 环境。Openship 读取该环境中最新的就绪部署。
+
+Railway 导入需要以下权限：停止与部署服务、更新其配置、注册一把临时 SSH 密钥，以及读取挂载的存储。只有元数据权限的令牌不够用。
+
+## 发现与审阅
+
+选择源项目与环境。Railway 导入会保留全部服务，让它们的写入方、依赖与存储一起搬走。目的地项目只需命名一次。打开 **Configure** 查看每个服务的仓库或镜像、服务名、变量、存储与域名。缺失的机密会自动展开。私有仓库还需要 Openship 中有 [GitHub 访问权](/docs/guides/git-authentication)。
+
+GitHub 应用导入的是已部署的提交。推送自动部署默认关闭，等你启用。镜像服务走常规的镜像仓库拉取流程；镜像为私有时请添加一个镜像仓库连接。Railway 提供运行中镜像的 digest 时，Openship 会把它固定下来；否则审阅会警告镜像标签可能已经变化。自定义 Dockerfile 路径、HTTP 健康检查与重启策略在 Openship 能表达时会保留。
+
+可导出的变量会保留在服务器上。Railway 的 sealed 值与 Vercel 的 Secret/Sensitive 值需要重新录入。可选变量可以选择排除。Railway 私有地址通过项目私有网络上的服务名解析，保留原有的协议、凭据、数据库名与 URL 参数。无法解析的提供方引用会作为阻塞项显示，而不会被悄悄复制过去。
+
+用常规的服务器选择器选一个目的地。它的权限、订阅与容量检查照常生效。选择 **Check import** 在部署之前检查配置。被阻塞的服务留在编辑器里并显示问题所在。检查通过后会打开一个单独的审阅页面，列出这次导入的数据选择。更改选择或目的地后需要重新检查。
+
+## 选择数据的去向
+
+- **Railway 持久化卷：** Openship 会停掉完整的源项目，在其现有挂载上临时运行只用于导出的容器，并把每个选中的卷流式复制到新的目的地卷。数据库、队列、SQLite 与任意文件存储走同一条复制路径。文件、数据库目录、持久化的账号、属主、权限与符号链接一起搬运。所有卷都复制完成之后，目的地应用才会启动。目的地已有数据绝不会被覆盖。这要求应用镜像与存储格式相互兼容；它不是数据库版本升级，也不复制容器的临时文件。
+- **外部 PostgreSQL：** 保持现有连接不变，或复制其配置的数据库。复制需要知道其主版本，以及一个带 TLS 的直连公网 URL。补填缺失的 PostgreSQL URL 之后，审阅会把该数据库加入同一份选择列表。
+- **Empty storage**（空存储）：显式地不复制源数据，直接启动目的地。
+
+给 Railway 项目预留停机时间，并暂停可能重启或改动它的外部部署自动化或任务。Openship 会自动停止所选环境的服务，复制完成后恢复其原始配置，并保持停止状态等待切换。外部 PostgreSQL 复制则需要你自己暂停写入方，并保持暂停直到切换完成。
+
+<Callout type="warn" title="注意平台特有的依赖">
+  这并不是把提供方的每个功能都导出。Vercel Blob、Edge Config、提供方特有的函数，以及受支持 PostgreSQL 复制之外的外部存储都需要另行处理。Cron 服务、多副本、Railway 的 pre-deploy 命令、多个公网端口、非 GitHub 仓库、不受支持的构建设置与未解决的连接都会阻塞审阅。从源码构建的服务必须共用一个仓库与同一已部署修订；项目级的发布命令需要人工审阅。休眠中的服务导入后会持续运行。依赖成环需要审阅；包含多个私有服务地址的变量会保留下来，只是其中的服务名换成新名称。外部 PostgreSQL 逻辑复制不包含其他数据库或服务器级角色；Railway 卷复制则保留整个持久化目录。
+</Callout>
+
+## 导入、验证并收尾
+
+启动已审阅的导入。配置会再检查一遍，创建一个目的地项目及其服务，源生命周期与存储复制会记入一个恢复检查点。已保存的迁移页面显示进度、部署日志与指向导入项目的链接，刷新浏览器也不会丢。依赖先于其使用方部署，导入的容器必须通过运行时验证。
+
+### 迁移域名与流量
+
+导入不会改动 DNS，也不会迁移公网流量。审阅页与已保存的迁移页中的 **Domains & DNS** 会列出每个发现的主机名及其服务、需要采取的动作：
+
+- **Update DNS**（更新 DNS）：你可以保住的自定义域名，例如 `app.example.com`。
+- **Replace URL**（更换 URL）：提供方拥有的地址，例如 `my-app.up.railway.app` 或 `my-app.vercel.app`。这些地址无法转到 OpenShip。请选定一个新地址，并更新应用 URL、OAuth 回调 URL、Webhook 目的地以及其他使用旧地址的客户端。
+
+当导入进行到 **Verify apps and move traffic** 之后：
+
+1. 选择 **Review domains & DNS** 打开导入项目的 **Domains & Routes**。自定义域名与别名已经按服务器/Docker 迁移相同的路由流程分配给对应的服务。它们初始为未验证状态；导入绝不会替你把它们标记为已验证。需要时可以添加一个测试域名，验证应用及其复制过来的数据。
+2. 打开每个导入自定义域名的 DNS 设置。OpenShip 会显示该目的地所需的确切 DNS 记录，包括可能需要的所有权验证记录。在你的 DNS 提供方处应用这些记录，替换该主机名原有的路由记录。无关记录（包括邮件记录）请保留。如果你有受支持的 DNS 连接，可以在同一流程里通过 **Auto-configure DNS** 审阅并套用这些变更。
+3. 使用 OpenShip 的域名验证，等待 DNS 生效与 HTTPS 就绪，并测试公开 URL。都通过之后，再到迁移页面上选择 **Confirm cutover complete**。
+
+目的地可以是 OpenShip Cloud，也可以是你自己的服务器；请使用该目的地显示的记录，不要照抄旧的 Railway 或 Vercel 目标。DNS 设置与验证参见[自定义域名指南](/docs/guides/custom-domains)。除非确实需要公开访问，否则请保持数据库与其他内部服务私有。确认只是记录你的审阅结果；它不会改动 DNS，也不能自动证明流量已经迁移。
+
+源服务、域名与数据仍留在提供方那里，验证完成后再到那边退役它们。一次失败的 Railway 导入会保留已复制的数据与配置，停止这次导入启动的目的地工作负载，然后恢复原来的源部署。进程重启后的恢复使用同一个检查点。运维侧的改动或目的地不可达时，可能需要人工审阅后源端才会恢复。临时 SSH 授权会在完成或恢复后被撤销。重试之前请审阅保留下来的目的地项目；不完整的卷不会被覆盖。
+
+## 在你的安装上配置 OAuth
+
+不注册 OAuth 应用也能用 API 令牌。要提供账号授权，请在 Openship API 服务器上配置这些变量：
+
+| 提供方 | 变量 |
+| -------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| Railway  | `OPENSHIP_CONNECTION_RAILWAY_CLIENT_ID`, `OPENSHIP_CONNECTION_RAILWAY_CLIENT_SECRET`                                              |
+| Vercel   | `OPENSHIP_CONNECTION_VERCEL_CLIENT_ID`, `OPENSHIP_CONNECTION_VERCEL_CLIENT_SECRET`, `OPENSHIP_CONNECTION_VERCEL_INTEGRATION_SLUG` |
+
+注册确切的回调地址 `<canonical-dashboard-url>/connections/callback`。Vercel 使用带外部安装流程、且能访问项目、部署、域名与环境变量的 API 集成。Railway 使用支持 Authorization Code with PKCE 以及所需工作区范围的 OAuth 应用。客户端 secret 不要放进公开的控制台变量。
+
+## 相关指南
+
+<Cards>
+  <Card
+    title="服务器到服务器迁移"
+    href="/docs/guides/server-to-server-migration"
+    description="从一台服务器导入 Docker 工作负载，或迁移现有的 Openship 项目。"
+  />
+  <Card
+    title="自定义域名"
+    href="/docs/guides/custom-domains"
+    description="在迁移生产流量之前验证目的地路由。"
+  />
+  <Card
+    title="备份与恢复"
+    href="/docs/guides/backups-restore"
+    description="为导入的数据建立持续保护。"
+  />
+</Cards>

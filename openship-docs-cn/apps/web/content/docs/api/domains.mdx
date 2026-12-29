@@ -40,8 +40,9 @@ curl -X POST "$OPENSHIP_URL/api/domains" \
     isPrimary: { type: 'boolean', description: '将此域名设为项目的主域名。要求具体主机名，不能是泛域名。', default: 'false' },
     sslChallenge: { type: "'http-01' | 'dns-01'", description: '自托管目标使用的证书挑战类型。泛域名总是 dns-01；其他主机名默认 http-01。' },
     externalIngress: { type: 'boolean', description: 'TLS 在上游终结（Cloudflare Tunnel、负载均衡器等）。Openship Cloud 以 DNS TXT 验证所有权；自托管实例接受运营者配置。Openship 不签发证书。', default: 'false' },
+    operatorManagedOrigin: { type: 'boolean', description: '仅限带 externalIngress 的自托管自定义域名。设为 true 表示由你自己管理源路由。OpenShip 会跳过本地代理写入与移除。省略则保持当前设置；发送 false 则把控制权交还给 OpenShip。', default: 'false' },
     includeWww: { type: 'boolean', description: '同时把 www.<hostname> 认领为一个独立的域名——拥有自己的数据行、DNS 记录、验证与证书，创建为指向裸域名的 301。响应在 `www` 中携带其 id（或在 `wwwError` 中说明无法认领的原因），且 `records` 包含其 DNS 记录。', default: 'false' },
-    redirectTo: { type: 'string', description: '返回指向同一项目另一域名的重定向，而不是直接服务应用。必须是该项目自己的主机名；指向自身与循环都会被拒绝。仅限自托管。' },
+    redirectTo: { type: 'string', description: '返回指向同一项目另一域名的重定向，而不是直接服务应用。必须是该项目自己的主机名；指向自身与循环都会被拒绝。Cloud 与自托管部署均可用。' },
     redirectStatus: { type: 'number', description: '与 redirectTo 配合使用的重定向码：301、302、307 或 308。', default: '301' },
   }}
 />
@@ -78,8 +79,10 @@ curl -X POST "$OPENSHIP_URL/api/domains/preview" \
 </Tab>
 </Tabs>
 
-响应的 `mode` 告诉你适用哪种配置：`selfhosted`（指向你服务器的一条 A 记录）、`cloud`
-（指向 Openship Cloud 的一条 CNAME）或 `external`（只需一条 TXT 记录——TLS 由你自己在前端处理）。
+传入 `projectId` 即可预览当前部署的记录。首次部署之前，OpenShip 使用项目所选的服务器。传入 `serverId` 则改为预览指定的目的地。
+
+响应的 `mode` 告诉你适用哪种配置。`selfhosted` 返回指向你服务器的地址记录，当公网 IPv6 边缘地址已知时还包括 `AAAA`。
+`cloud` 返回指向 Openship Cloud 的一条 CNAME。`external` 模式下，TLS 由你自己的代理处理，OpenShip 可能返回一条 TXT 所有权记录。
 
 ## 验证域名
 
@@ -131,6 +134,12 @@ TXT 记录；在对方行动之前停止轮询。`completed`、`failed`、`cance
 已连接 DNS 提供方的模式会在 SSL 任务启用时自动续期。DNS 名称、记录清理与续期步骤参见
 [泛域名指南](/docs/guides/custom-domains#wildcard-domains)。
 
+## 访问控制
+
+一个项目授权覆盖它的域名：`read` 对应 `domain:read` 路由，`write` 对应 `domain:write`，
+`admin` 对应 `DELETE /api/domains/:id`（`domain:admin`）。令牌也可以改为持有针对项目的
+`domains:read`、`domains:write` 与 `domains:delete` 能力，它们到达同样的路由，且仅此而已。参见 [Capabilities](/docs/security/permissions#capabilities比-read--write--admin-更细)。
+
 ## 错误
 
 <Callout title="422 — 验证失败" type="warn">
@@ -156,7 +165,7 @@ DNS 记录尚未生效，或者不匹配。DNS 生效可能需要几分钟到几
 | 执行域名验证。 | `domains.verify(id, input?)` | `POST /api/domains/:id/verify`<br />`domain:write` |
 | 读取一个域名所需的 DNS 记录。 | `domains.records(id, input?)` | `GET /api/domains/:id/records`<br />`domain:read` |
 | 在应用之前预览 DNS 变更。 | `domains.dnsPlan(id, input?)` | `GET /api/domains/:id/dns/plan`<br />`domain:read` |
-| 应用已授权的 DNS 计划。 | `domains.dnsApply(id, input?)` | `POST /api/domains/:id/dns/apply`<br />`domain:write` |
+| 应用已授权的 DNS 计划。 | `domains.dnsApply(id, input)` | `POST /api/domains/:id/dns/apply`<br />`domain:write` |
 | 读取已保存的 DNS 证书尝试、TXT 记录、截止时间与日志。 | `domains.dnsChallenge(id)` | `GET /api/domains/:id/dns/challenge`<br />`domain:read` |
 | 启动自动提供方配置或手动 TXT 挑战；复用处于活动状态的尝试。仅限自托管目标。 | `domains.startDnsChallenge(id, input)` | `POST /api/domains/:id/dns/challenge`<br />`domain:write` |
 | 检查已保存尝试的 TXT、完成 ACME 验证并在服务主机上安装 HTTPS。 | `domains.checkDnsChallenge(id, input)` | `POST /api/domains/:id/dns/challenge/check`<br />`domain:write` |
@@ -164,7 +173,7 @@ DNS 记录尚未生效，或者不匹配。DNS 生效可能需要几分钟到几
 | 选择项目的主域名。 | `domains.setPrimary(id)` | `POST /api/domains/:id/primary`<br />`domain:write` |
 | 为一条域名记录请求证书续期。 | `domains.renewSsl(id)` | `POST /api/domains/:id/renew`<br />`domain:write` |
 | 检查该域名当前的证书。 | `domains.verifySsl(id)` | `POST /api/domains/:id/verify-ssl`<br />`domain:write` |
-| 安装指定的证书与私钥。 | `domains.uploadCert(id, input)` | `POST /api/domains/:id/certificate`<br />`domain:write` · 自托管 |
+| 安装指定的证书与私钥。 | `domains.uploadCert(id, input)` | `POST /api/domains/:id/certificate`<br />`domain:write` |
 | 预览域名连接所需的要求。 | `domains.preview(input)` | `POST /api/domains/preview`<br />`domain:read` |
 | 对符合条件的证书请求续期。 | `domains.renewAllSsl()` | `POST /api/domains/renew-all`<br />`domain:write` |
 | 验证调用方可见的待处理域名。 | `domains.verifyPending(input?)` | `POST /api/domains/verify-pending`<br />`domain:write` |

@@ -1,0 +1,67 @@
+---
+title: Discord
+description: 注册一个 OpenShip 斜杠命令，并连接一个 Discord 服务器机器人。
+---
+
+OpenShip 通过一条出站的 **Discord Gateway** 连接接收斜杠命令。每个用户都会收到私密回复，并关联各自的 OpenShip 账号。无需公开的 OpenShip URL、隧道，也无需 Message Content intent（消息内容意图）。
+
+## 开始之前
+
+你需要有在服务器中安装 Discord 应用的权限。让 OpenShip 保持运行并可访问互联网。使用一个专门的应用，并让它的 **Interactions Endpoint URL 保持为空**：Discord 通过 Gateway 或 Webhook 两者之一交付交互，而不是同时使用。
+
+## 1. 创建并安装应用
+
+1. 在 [Discord Developer Portal](https://discord.com/developers/applications) 中创建一个应用。
+2. 在 **General Information** 中复制它的 **Application ID**。在 **Bot** 中创建或复制它的机器人令牌。令牌要保密。让应用的 **Interactions Endpoint URL** 保持为空。
+3. 配置一个带 `applications.commands` 和 `bot` scope 的服务器安装。把应用安装到目标服务器；不要授予 Administrator 权限。
+4. 在 Discord 的 **User Settings → Advanced** 中启用 **Developer Mode**。右键点击你的服务器并复制其 **Server ID**，再复制将被允许执行命令的频道的 ID。
+
+安装与命令注册的细节请遵循 Discord 的[应用命令文档](https://docs.discord.com/developers/interactions/application-commands)。
+
+## 2. 保存连接器
+
+打开 **Settings → Chat apps → Discord**。选择一个名称和机器人角色，然后填写：
+
+| 字段 | 值 |
+| --- | --- |
+| Discord server ID | 服务器的 ID，也称 guild ID。 |
+| Application ID | Developer Portal 中的应用 ID。 |
+| Bot token | 同一应用的机器人令牌。 |
+| Allowed channel IDs | 确切的频道 ID，用逗号分隔。 |
+
+保持选择 **Direct connection**。选择 **Save connector**，然后 **Enable bot**，等待 **Connected**。OpenShip 向 Discord 完成身份验证，维持 Gateway 心跳，并在连接断开后恢复会话。它不会更改你的应用的端点设置。参见 [Discord 的交互交付模式](https://docs.discord.com/developers/interactions/receiving-and-responding)。
+
+## 3. 选择原生命令
+
+启用或保存连接器时，OpenShip 会向 Discord 注册 `/openship`。输入 `/openship` 选择一个子命令，比如 `projects`、`status` 或 `ask`；Discord 会显示所需的参数字段。只有该机器人所选角色对应的命令才会被注册。
+
+对既有机器人，在 OpenShip 中打开其操作菜单，选择 **Native commands → Refresh command menu**。注册只更新所配置 Discord 服务器中的那个名为 `/openship` 的命令。它不会替换其他应用命令。机器人需要 `applications.commands` 安装 scope。
+
+## 4. 关联并测试
+
+在被允许的频道中选择 `/openship link`，跟随 OpenShip 的同意页面，然后选择 `/openship verify`，把返回的代码粘贴到它的 **code** 字段。选择 `/openship projects` 可以列出你的已批准访问允许的项目。会改动部署的命令仍然需要确认。
+
+使用旧版 **text** 字段的注册在你刷新其菜单之前继续可用。在那个字段里输入命令和参数，例如 `status <project-id>`。
+
+## 与你的助手对话
+
+要让机器人承担对话，请选择 **Assistant**。同时选择 **Control plane** 可以让同一个机器人处理部署命令。如果你还想要一个专门的部署命令机器人，请使用单独的提供方机器人/应用。选择加入之后，`/openship chats` 在这里列出你更早的会话，`/openship resume <conversation-id>` 继续其中一条，`/openship chat` 则在 OpenShip 中打开同一条会话。两个地方都可以继续。选择对应的子命令并填写其参数字段。
+
+完成[助手选择加入](/docs/dashboard/chat-apps#与你的助手对话)。选择 `/openship ask`，然后在 **message** 中输入 `Check my latest deployment`。在同一频道中再用另一条 `ask` 命令追问。输入 `new` 开启新会话，或输入 `stop` 停止你的轮次。
+
+助手以私密方式回复，并附带指向 OpenShip 中完整会话的链接。普通的 Discord 频道消息和私信不会路由给助手；这个连接器通过 Gateway 接收斜杠交互，不会申请消息内容访问。每个发送者都有独立的会话，且必须连接各自的代理。
+
+## 可选的 Webhook 连接
+
+对于公开的 HTTPS 安装，选择 **Webhook**，提供应用的公钥，然后保存并启用连接器。把 **Bot webhook URL** 复制到应用的 **Interactions Endpoint URL**。Discord 用一个带签名的请求验证它。每个应用只使用一种交付模式。切换到出站连接器之前，需要先在 Discord 中清空那个端点。
+
+## 故障排查
+
+- **已连接但命令没有到达**：确保应用的 Interactions Endpoint URL 为空，且 `/openship` 命令已在该服务器中注册。
+- **一直在重新连接**：检查机器人令牌、互联网访问和 Gateway 连通性；在 OpenShip 中查看连接状态。桌面应用运行连接器时保持唤醒。
+- **Webhook 端点验证失败**：检查连接器已启用、其 URL 是公开 HTTPS，且其应用 ID 和公钥与 Discord 应用匹配。在代理上保留原始请求和签名标头。
+- **找不到命令**：检查安装 scope、注册时使用的服务器 ID，以及该频道中的 Discord **Use Application Commands** 权限。
+- **命令没有回应**：检查被允许的频道 ID、OpenShip 的可用性和当前的机器人凭据。在 OpenShip 中阅读连接器的问题消息。
+- **访问被拒绝**：机器人的安装没有授予项目访问权。每个人必须完成 OpenShip 关联并批准相关权限。
+
+在回复丢失后重复部署之前，请先在 OpenShip 中查看其历史。

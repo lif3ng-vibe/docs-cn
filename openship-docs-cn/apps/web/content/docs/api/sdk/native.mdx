@@ -6,6 +6,13 @@ description: 创建原生安装，并通过共享的平台操作进行部署。
 当你的 Node 应用自己管理安装时，使用 `createShip()`。它会创建隔离的 worker、存储
 和提供方。原生操作直接调用共享引擎，无需 API HTTP 监听器。
 
+在 Node 24 搭配 V8 13.6 时，反复关闭 PGlite worker 可能触发一个
+[上游 WebAssembly 崩溃](https://github.com/nodejs/node/issues/66366)。
+如果遇到这种情况，请用
+`node --no-wasm-code-gc native.mjs` 启动承载你安装的那个进程，并把 `native.mjs`
+替换为你的入口文件。这个临时变通方案会为该进程禁用已编译 WebAssembly 代码的
+清理，可能增加内存占用。SDK 不会改动你的运行时标志。
+
 ## 创建安装并部署
 
 先[安装 SDK](/docs/api/sdk/installation)，然后把 `OPENSHIP_ENCRYPTION_KEY` 设置为
@@ -36,21 +43,22 @@ try {
   if (!ship.operator) throw new Error("Host administration is required for this example");
   const person = await ship.operator.ensureIdentity({
     issuer: "my-product",
-    subject: "customer-123",
-    email: "customer@example.com",
+    subject: "host-operator",
+    email: "operator@example.test",
+    instanceAdmin: true,
   });
   const assertion = randomUUID();
   sessions.set(assertion, { user: person.user, sessionId: assertion });
   await ship.start();
-  const customer = await ship.scope({
+  const operatorScope = await ship.scope({
     identity: assertion,
     organizationId: person.personalOrganizationId,
   });
-  const submitted = await customer.deploy({
+  const submitted = await operatorScope.deploy({
     name: "generated-app",
     source: { type: "files", files: { "index.html": "<h1>Hello</h1>" } },
   });
-  const outcome = await customer
+  const outcome = await operatorScope
     .deployment(submitted.deployment_id)
     .wait({ timeoutMs: 60_000 });
   if (!outcome.success) throw new Error(outcome.message ?? outcome.status);
@@ -59,6 +67,11 @@ try {
   await ship.close({ mode: "drain" });
 }
 ```
+
+裸机（bare）构建直接在主机上运行。在创建其身份时，请使用设置了 `instanceAdmin: true`
+的可信操作员账户，并显式启用
+`policy.allowHostExecution`。既有身份保留其被赋予的角色。
+客户提交的代码请改用隔离（isolated）构建。
 
 这里使用了一个演示用的会话映射。嵌入方应用应当通过自己的认证服务验证断言
 （assertion）；参见[身份与作用域](/docs/api/sdk/identity)。

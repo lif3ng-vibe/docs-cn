@@ -152,7 +152,27 @@ OpenShip、OpenShip Cloud、OpenShip Edge、Openship CLI、`openship`（命令�
 | "note that ..." | 注意：…… |
 | 列表句尾 | 名词短语不带句号；完整句带句号 |
 
-## 五、终检补充批次（终检时分歧定稿后回写此处）
+## 五、增量同步新增术语（issue #38，2026-12-28）
+
+| 术语 | 定稿 |
+|---|---|
+| Cloud hosting | 云托管 |
+| managed server | 托管服务器 |
+| Manage（产品名） | 托管管理（Manage） |
+| referral / referral program | 推荐 / 推荐计划 |
+| referral link / code | 推荐链接 / 推荐码 |
+| commission | 佣金 |
+| payout | 提现 |
+| chat apps | 聊天应用 |
+| metered subscription | 计量式订阅 |
+| service credit | 服务补偿点数 |
+| 2FA | 两步验证 |
+| passkey | 通行密钥 |
+| recovery code | 恢复码 |
+| specialist agent | 专家智能体 |
+| adopt（服务器/实例） | 收编 |
+
+## 六、终检补充批次（终检时分歧定稿后回写此处）
 
 | 术语 | 分歧译法 | 定稿 |
 |---|---|---|

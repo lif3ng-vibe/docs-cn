@@ -1,36 +1,86 @@
 ---
 title: Cloud 支持
-description: 提交 Cloud 支持请求，并以运维者权限管理工单队列。
+description: 提交 Cloud 支持请求、跟进私人账户工单，并管理运维者队列。
 ---
 
-`https://openship.io/support` 与 `/contact` 使用同一个工单受理入口。该
-网站转发到 Cloud API 的 `POST /api/cloud/support`；其默认值为
-`https://api.openship.io`。开发环境网站可用 `OPENSHIP_CLOUD_API_URL` 选择不同的 Cloud API。网站不需要 SMTP 凭据或运维者
-令牌，且从不转发浏览器 Cookie 或声明的客户端 IP。
+`https://openship.io/support` 会把客户引导到已登录的控制台。
+新的支持请求需要账户会话。既有客户仍然可以通过邮件回复团队。公开的 `/contact` 表单处理一般咨询
+与账户访问问题，由 Cloudflare Turnstile 保护，令牌由 Cloud API 在
+`POST /api/cloud/support` 验证。它的浏览器请求直达 Cloud，
+这样基于 IP 的滥用控制可以使用真实的受信客户端地址。
 
-API 仅在 `CLOUD_MODE=true` 时挂载支持路由并启动投递 worker。工单数据对 Cloud 运维者私有，不进入
+Cloud API 仅在 `CLOUD_MODE=true` 时存储支持工单并启动投递 worker。本地安装通过
+既有的 Cloud 连接暴露一个仅限客户的转发。经过认证的工单对其创建者与 Cloud
+运维者私有。匿名请求仍然只有运维者可见。所有支持记录都不进入
 客户、项目与自托管实例的导出。
+
+## 已登录的工单中心
+
+`https://app.openship.io/support` 列出已登录客户的工单，带
+主题、打开/已解决状态、主题/引用号搜索、分页与会话
+历史。在 Cloud 以及已连接 Cloud 的自托管
+或桌面安装上，支持是侧边栏的最后一项。当连接需要处理时，对既有 Cloud 项目它
+也保持可见。在 Cloud 控制台里创建的结账可用性请求
+也会出现在同一历史中。
+
+浏览器请求需要会话 Cookie，写操作还要做常规的受信源检查。
+服务器侧的 Cloud 连接用其经过验证的用户会话作为 Bearer；
+这是会话凭据，不是 API 令牌。身份与联系信息来自该会话。
+API 令牌、组织所有权或匹配某个邮箱地址都不会授予
+访问权。更换所选团队不会改变工单归属。既有的
+匿名网站提交绝不会自动归属到某个账户。
+
+| 方法 | `/api/cloud/support` 下的路径 | 结果 |
+| --- | --- | --- |
+| GET | `/session` | 当前的支持账户；没有个人 Cloud 关联的本地安装返回 `account: null` |
+| GET | `/mine?status=open&search=build&limit=25` | 自己的工单与 `nextCursor`；把它作为 `before` 传入即可加载更多 |
+| POST | `/mine` | 用 `requestId`（UUID）、`category`、`subject` 与 `message` 保存一张工单；返回一份回执 |
+| GET | `/mine/<reference>` | 自己的报告与客户/支持回复 |
+| POST | `/mine/<reference>/replies` | 用 `requestId` 与 `message` 保存一条回复；返回会话 |
+| PATCH | `/mine/<reference>` | 把 `status` 设为 `open` 或 `resolved`；返回会话 |
+
+类别有 `deployment`、`billing`、`account` 与 `general`。主题最多
+200 字符，消息最多 12,000。每张账户每 15 分钟最多 5 张新工单；新回复
+30 条。响应不确定时，用相同的 UUID 与内容重试。已确认的重试不会创建另一条消息，也不会再消耗
+一个账户配额位。每个请求还要经过一个共享的 IP 洪水限制。客户的新回复会重新打开一张已解决的工单；重试一条
+更早的回复不会撤销之后的解决。
+
+回复使用既有的持久化邮件发件箱：客户回复通知支持
+邮箱，运维者回复出现在会话中并通过邮件发给
+客户。控制台不暴露投递尝试、错误、回执或内部
+地址。来信回复仍需要运维者的邮箱工作流；
+它们不会自动导入工单会话。
+
+### 已连接的自托管与桌面安装
+
+本地收件箱使用已登录者自己的、经过验证的 Cloud 关联。工单保存在
+Cloud，与 `app.openship.io/support` 相同的历史与邮件投递。
+共享的组织关联不会让队友访问其所有者的
+私人工单。没有个人关联的队友可以在 Cloud 里打开支持并
+登录。断开连接的安装提供设置与 Cloud 支持链接。
+
+本地客户端先读 `/session`，然后在每个工单请求中把返回的 `account.key` 放进
+`X-Openship-Support-Account`。该值标识这条
+连接，不是凭据。转发会对旧的或缺失的绑定返回
+`409 SUPPORT_ACCOUNT_CHANGED`，并丢弃来自已被替换连接的响应。
+账户变化时 UI 会清除私有状态，并在瞬时失败后保留草稿。Cloud 会话凭据留在服务器上；只有安全的客户响应
+与限流重试指引会到达浏览器。
+
+本地转发校验输入，且只暴露上述六个客户端点。
+公开受理与运维者端点仍仅限 Cloud。支持故障不会
+清除部署所用的 Cloud 连接。更新已连接安装之前先
+安装更新后的 Cloud API，以便会话与客户端点可用。
 
 ## 投递与邮箱配置
 
-开通 `support@openship.io` 以接收邮件。用可用的发件方配置 Cloud API 既有的
-`SMTP_HOST`、`SMTP_PORT`、`SMTP_USER`、`SMTP_PASS` 与 `SMTP_FROM`。例如在该邮箱开通后：
-
-```dotenv
-SMTP_HOST=mail.oblien.com
-SMTP_PORT=587
-SMTP_USER=support@openship.io
-SMTP_PASS=<mailbox-password>
-SMTP_FROM=Openship Support <support@openship.io>
-```
-
-使用与实际邮件服务器相匹配的凭据；把它们放进部署
-机密。这只是运维者配置示例，并非网站的凭据要求。创建工单不依赖 SMTP 是否可用。
+开通 `support@openship.io` 以接收回复。Cloud API 通过其既有的 Oblien 所有者客户端从 `noreply@openship.io` 发送支持
+消息。工单创建的成功与否不依赖出站投递。
 
 每次提交会原子地保存一条 `cloud_support_ticket` 和两条
-`cloud_support_message` 投递：一条发给客户的回执，与一条发给
-`support@openship.io` 的通知。客户回执包含一个稳定的引用号，不含
-回显的消息正文，并带有 `Reply-To: support@openship.io`。团队通知
+`cloud_support_message` 投递：一条发给客户的回执，与一条发给相应收件箱的通知——控制台工单发
+`support@openship.io`，公开联系发
+`CONTACT_EMAIL`。客户回执包含一个稳定的
+引用号，并以该收件箱作为回复地址，不含回显的消息正文。团队通知
 包含报告全文并把 Reply-To 设为请求者。普通来信与
 邮件回复会进入支持邮箱；该 API 不摄取 IMAP。
 
@@ -43,7 +93,7 @@ SMTP_FROM=Openship Support <support@openship.io>
 SQL 租约防止并发 worker 发送同一条已被认领的消息。
 失败按从一分钟到一小时的间隔退避，十次尝试后停止。
 工单与错误状态仍然可用，运维者可重试投递。
-已被接收的邮件不会在普通重试中被重发。与其他 SMTP 发件箱一样，若进程在 SMTP 接收之后、数据库确认之前崩溃，投递至少发生一次；此时会复用一个稳定的 Message-ID。
+每次重试都使用同一个 Oblien 幂等键，包括 worker 重启之后。
 
 ## 运维者 API
 
@@ -66,20 +116,25 @@ curl --fail-with-body 'https://api.openship.io/api/cloud/support/tickets?status=
 ```
 
 回复时发送 JSON，`requestId` 用新 UUID，回复放 `message`，
-并传 `resolve: true` 关闭工单。响应结果不确定而重试时复用该 UUID。202 响应表示回复已保存并入队，不代表 SMTP
-已送达。读取工单查看每条消息的 `deliveredAt`、`lastError` 与
+并传 `resolve: true` 关闭工单。响应结果不确定而重试时复用该 UUID。202 响应确认发件箱已将回复入队。读取工单查看每条消息的 `deliveredAt`、`lastError` 与
 `nextAttemptAt`。
 
-在网站之前先部署 API（包括迁移 `0152_cloud_support.sql`）。
-然后从 `/support` 提交一份测试报告，通过运维者 API 查看其引用号，并在配置好的邮箱中确认回执与团队通知。
+配置 Turnstile 密钥与联系收件箱，然后带着
+自动迁移（包括 `0229_support_intake_blocks.sql`）部署 API，先于网站。
+然后从已登录的控制台提交一份测试报告，通过运维者
+API 查看其引用号，并在配置好的邮箱中确认回执与团队通知。
 
 ## 验证
 
-`apps/api/test/modules/cloud-support` 覆盖网站到 API 的 HTTP 请求、真实
-SQL 持久化、共享的 SMTP 发件器、收件方拒绝与重试、并发
+`apps/api/test/modules/cloud-support` 覆盖网站到 API 的 HTTP 请求、真实的
+SQL 持久化、共享的 Oblien API 发件器、收件方拒绝与重试、并发
 提交去重、worker 租约恢复、运维者访问、回复、
-关闭工单、分页、输入校验与本地模式隔离。SMTP 测试使用
-回环服务器；不会向真实客户发信。
+关闭工单、分页、输入校验、跨账户隔离、匿名工单
+隐私、幂等的客户回复以及本地转发。连接集成
+测试通过既有的传输与认证中间件走一遍真实的 Cloud 会话，
+并拒绝 PAT 访问。控制台测试覆盖已连接与已断开的导航、
+桌面访问、个人与共享账户、草稿保留、连接变化
+以及导航后的过期响应。投递测试用 SDK 对一台回环 HTTP 服务器执行。
 
 ## 操作一览
 
@@ -87,11 +142,34 @@ SQL 持久化、共享的 SMTP 发件器、收件方拒绝与重试、并发
 
 | 操作 | REST API |
 | --- | --- |
-| 保存一份 Cloud 支持工单，并把确认邮件与团队邮件入队。公开受理只返回一份回执，并对重试去重。 | `POST /api/cloud/support`<br />`Handler authentication` |
+| 提交一条带服务器验证的机器人挑战的公开联系消息；客户支持需要已登录会话。 | `POST /api/cloud/support`<br />`Handler authentication` |
 | 列出 Cloud 支持工单，支持状态过滤与游标分页。需要内部运维者权限。 | `GET /api/cloud/support/tickets`<br />`Internal operator` |
 | 读取一张 Cloud 工单、其回复与邮件投递尝试。需要内部运维者权限。 | `GET /api/cloud/support/tickets/:id`<br />`Internal operator` |
 | 打开或关闭一张 Cloud 支持工单。需要内部运维者权限。 | `PATCH /api/cloud/support/tickets/:id`<br />`Internal operator` |
 | 保存并入队一条幂等的支持回复，可选在同一事务中关闭工单。需要内部运维者权限。 | `POST /api/cloud/support/tickets/:id/replies`<br />`Internal operator` |
 | 重试未送达的支持邮件，同时保留活动投递租约与已接收的消息。需要内部运维者权限。 | `POST /api/cloud/support/tickets/:id/retry`<br />`Internal operator` |
+| 列出已登录客户的工单，支持状态、搜索与游标分页。使用个人 Cloud 会话，在已连接的本地安装上同样适用。 | `GET /api/cloud/support/mine`<br />`Handler authentication` |
+| 读取私有的支持账户与连接绑定。本地安装要求调用者自己的、经过验证的 Cloud 关联；共享的组织凭据绝不会授予私人工单访问权。 | `GET /api/cloud/support/session`<br />`Handler authentication` |
+| 保存一份账户自有的 Cloud 支持工单，并把既有的回执与团队通知入队。 | `POST /api/cloud/support/mine`<br />`Handler authentication` |
+| 读取客户自己的会话，不含内部投递元数据。 | `GET /api/cloud/support/mine/:id`<br />`Handler authentication` |
+| 保存一条幂等的客户回复，通知支持并重新打开会话。 | `POST /api/cloud/support/mine/:id/replies`<br />`Handler authentication` |
+| 打开或关闭已登录客户自己的工单。 | `PATCH /api/cloud/support/mine/:id`<br />`Handler authentication` |
+| 列出运维者管理的发件方与 IP 受理阻断。 | `GET /api/cloud/support/blocks`<br />`Internal operator` |
+| 阻断一个精确的发件方邮箱或 IP 地址的受理。 | `POST /api/cloud/support/blocks`<br />`Internal operator` |
+| 移除一条运维者管理的发件方或 IP 受理阻断。 | `DELETE /api/cloud/support/blocks`<br />`Internal operator` |
 
 {/* api-operations:end */}
+
+## 公开联系表单与滥用控制
+
+公开联系提交包含既有的联系字段，带 `source: "contact"`
+与一个 `turnstileToken`。API 在保存新请求之前通过
+Cloudflare 校验该令牌的 action 与主机名。匿名的 `source: "support"` 请求
+会收到 `401 SUPPORT_SESSION_REQUIRED`。公开联系投递到 `CONTACT_EMAIL`；
+经过认证的支持投递到支持邮箱。
+
+实例运维者可以通过
+`GET`、`POST` 与 `DELETE /api/cloud/support/blocks` 列出、添加与移除精确的发件方/IP 阻断，使用内部
+运维者令牌认证。规则体包含 `kind`（`email` 或 `ip`）、`value` 与可选的
+`reason`。这些控制对客户账户不可用。它们会阻止受理，
+并抑制已阻断提交的入队投递。

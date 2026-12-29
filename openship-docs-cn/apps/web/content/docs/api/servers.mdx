@@ -5,13 +5,84 @@ description: 通过 SDK 或 REST API 注册与运维服务器。
 
 import { TypeTable } from 'fumadocs-ui/components/type-table';
 
-服务器是 Openship 构建与运行应用的宿主机。注册 SSH 连接信息、
-检查必需的组件，并安装目标机器所需的内容。服务器管理需要相应
-权限与主机执行策略。这些操作仅限自托管。
+服务器标识 Openship 在哪里构建与运行应用。Cloud 托管的实例与已连接的 SSH/本地主机使用同一个
+`serverId`。响应包含 `capabilities`；只提供该服务器支持的操作。
+`terminalSessionLimit` 字段报告支持的主机 shell 并发数。
+
+服务器管理需要服务器授权（server grant）。共享主机访问会影响该主机上的所有项目。已连接的主机使用各自的
+SSH 配置进行部署访问。托管云服务器在下方暴露它们自己的 SSH 与 Runtime API 控制项；
+Openship 会继续管理它们的基础镜像与边缘基础设施。
+
+## 托管云服务器
+
+常规 Cloud 流程会在客户选择套餐或创建项目时自动创建第一台共享服务器。要额外创建一台服务器：
+
+```ts
+const purchaseKey = crypto.randomUUID();
+const managed = await ship.servers.createManaged({ name: "Production", idempotencyKey: purchaseKey });
+const checkoutKey = crypto.randomUUID();
+const checkout = await ship.billing.createSubscription({
+  workspaceId: managed.id,
+  planTierId: "pro",
+  interval: "monthly",
+  idempotencyKey: checkoutKey,
+});
+```
+
+通过[计费工作流](/docs/api/billing)完成结账。经验证的付款会让服务器搭建进入队列。项目放置、
+服务器用量、终端访问和生命周期操作都使用 `managed.serverId`。`managed.id` 是
+订阅所有者标识，仅用于计费。
+响应不确定时，请保留创建键与结账键以便重试。
+创建操作会在你的组织内复用同一台服务器，包括它当前的
+名称；已删除的购买无法用旧键重新创建。
+
+自托管与桌面端安装在关联 Openship Cloud 账户之后，可以使用这些相同的托管服务器。
+用 `createManaged` 新建一台服务器，或列出并关联一台已有服务器：
+
+```ts
+const available = await ship.servers.availableManaged();
+const selected = available.servers[0];
+if (selected) {
+  const linked = await ship.servers.connectManaged({ serverId: selected.id });
+  console.log(linked.serverId); // This installation's deployment destination.
+}
+```
+
+关联要求你在 Cloud 中管理该服务器，并拥有在本地添加服务器的权限。关联会把 Cloud API、
+账户与组织固定下来。更换已连接的账户不能悄悄改向既有项目。项目
+配置留在创建它的那台安装上；托管服务器的订阅与主机生命周期仍由 Cloud 控制。
+
+`servers.ensure(id)`、`resize(id, input)`、`retry(id)` 与 `removeManaged(id, input)`
+会把持久化工作加入队列。轮询 `servers.get(id)` 并读取 `managed.operation` 以获取日志、
+错误与重试时机。HTTP 202 表示已接受；在宣称就绪之前，请先检查操作是否完成。读取操作绝不会创建或恢复服务器。
+
+`servers.usage(id)` 返回实测的主机用量与可访问的项目。缺失的测量值为
+`null`；绝不会用已购买的磁盘容量冒充实际使用字节。`servers.usageHistory(id, { from, to })` 返回某台已连接服务器存储的采样（默认最近 24 小时，保留 30 天）：每个区间的 CPU、内存、负载、
+磁盘、网络与磁盘 I/O，每个可读项目的占比，
+没有项目能解释的余量，以及最繁忙的进程。CPU 数字是整台服务器的占比。
+没有采样的区间为 `hasData: false`。
+`servers.previewResize(id)` 返回当前与已购买的规格、受影响的
+项目以及一个修订号。批准之后，把该修订号连同
+`confirmRestart: true` 和一个幂等键发送给 `servers.resize`。
+
+响应不确定时，复用同一个扩缩容键。套餐或项目成员关系变化后需要重新获取预览。磁盘缩容需要迁移。删除托管服务器还需要计费管理权限、没有项目、没有未结清的结账以及已结束的订阅。删除其中一个项目绝不会删除共享服务器或它的同伴。
+
+Cloud 在检查一台服务器是否为空或是否可以安全扩缩容时，会把已关联安装注册的项目计入。一台已关联的安装必须先完成或恢复它的活动操作，其他控制器才能改动那台服务器。对于记录存放在另一台安装上的项目，Cloud 无法报告完整的服务计数或构建分钟数；这些计费计数器会是 `null` 而不是部分合计。主机测量与提供方账单仍然可用。
+
+`servers.getNetworkSettings(id)` 读取互联网访问与由路由管理的入站端口。传入 `{ details: true }` 还可读取出站规则、IP 诊断以及编辑规则时所需的修订号。
+`updateNetworkSettings(id, { internetAccess, expectedInternetAccess, confirm: true })`
+修改出站互联网。要同时编辑目标允许列表，请附带 `egress`
+以及读取所得的 `expectedRevision`。禁用互联网会影响每个项目的外部 API
+与构建。入站、域名与私有连接仍由项目路由管理。主机终端使用常规的已认证终端端点；
+提供方对每台托管服务器同一时间只支持一个主机终端会话。
+
+通过 [MCP](/docs/api/mcp-tools) 使用这些相同的操作，并检查权限、
+能力与操作结果。部署、容量与恢复行为参见
+[托管服务器指南](/docs/guides/cloud-workspaces)。
 
 ## 注册服务器
 
-服务器是你部署到的 SSH 目标。响应永远不包含 SSH 机密——密码与密钥口令
+在自托管的 Openship 上，把你拥有的机器注册为 SSH 部署目标。响应永远不包含 SSH 机密——密码与密钥口令
 静态加密存储，只在 SSH 客户端内部解密。参见
 [自定义服务器指南](/docs/guides/custom-servers)。
 
@@ -56,6 +127,77 @@ curl -X POST "$OPENSHIP_URL/api/system/servers" \
 />
 
 `PATCH /api/system/servers/:id` 接受同样的字段，全部可选——只修改你发送的键。
+
+## 托管服务器访问与原生进程
+
+使用 Openship 的 `serverId`，而不是 Oblien VM ID。每个操作都会解析该
+服务器的组织、订阅与命名空间。API 密钥只读限制
+与服务器资源权限对原生 SDK、HTTP SDK 和 REST 同样适用。
+API 与控制台必须来自包含这些操作的发布版本。
+既有服务器列表与详情的响应结构保持不变。
+
+`managedInfo`、`managedSshStatus`、`managedRuntimeStatus` 与 `managedWorkloads`
+是安全读取，绝不会启动 VM。凭据、日志与所有变更都需要
+**`server:admin`**。网关凭据对该服务器上的每个项目授予完整访问权限。
+它们不会授予对另一台服务器、另一个命名空间或分销商账户的访问。
+
+<Tabs items={['SDK', 'REST API']} groupId="api-transport" persist>
+<Tab value="SDK">
+
+```ts
+const info = await ship.servers.managedInfo("srv_123");
+const processes = await ship.servers.managedWorkloads("srv_123");
+const access = await ship.servers.managedRuntimeCredential("srv_123", { confirm: true });
+// Store access.token as a secret; access.endpoint is the Runtime API origin.
+```
+
+</Tab>
+<Tab value="REST API">
+
+```bash
+curl -H "Authorization: Bearer $OPENSHIP_TOKEN" "$OPENSHIP_API/api/system/servers/srv_123/managed/info"
+curl -X POST -H "Authorization: Bearer $OPENSHIP_TOKEN" \
+  -H 'Content-Type: application/json' \
+  --data '{"confirm":true}' \
+  "$OPENSHIP_API/api/system/servers/srv_123/managed/runtime-api/credential"
+```
+
+</Tab>
+</Tabs>
+
+凭据响应为 `private, no-store`。揭示 Runtime 凭据不会启用一个已禁用的 API；请显式使用 `enableManagedRuntime`。Runtime API 驱动着 Openship 自身，
+因此不存在托管服务器禁用操作。`rotateManagedRuntimeCredential`
+需要当前凭据的 `expectedRevision` 外加 `confirm: true`。
+修订号过期会返回 `409 MANAGED_RUNTIME_TOKEN_CHANGED`；响应不确定时，请揭示当前
+令牌，而不是反复轮换。SSH 连接
+响应包含主机、端口、用户名、临时密码、有效期与主机密钥
+指纹。SSH 公钥替换只接受一个公钥，会影响对该服务器的 root
+访问；私钥会被拒绝。
+
+`getNetworkSettings(id, { details: true })`（REST：`?details=true`）会额外返回
+`egress`、`revision`、`ingressAll`、`privateIp`、`outboundIp` 与 `outboundMode`。
+省略该选项会为既有客户端保留原来的两字段响应。
+发送 `expectedInternetAccess`、`expectedRevision`、`internetAccess`、
+`egress` 与 `confirm: true` 来修改出站目标。单独使用 `*` 表示所有
+主机，或最多 50 个主机名/IP。禁用互联网时省略 `egress`；提供方会将其清空。带 `expectedRevision` 的写入返回详细响应；
+较早的仅互联网写入保留原响应。
+策略已变化会返回 `409 SERVER_NETWORK_SETTINGS_CHANGED`。
+该操作只修补出站字段；路由、私有对端与代理
+凭据仍由各自的控制流程管理。
+
+手动工作负载以 root 身份在共享服务器内部运行，并消耗其既有
+资源。它既不创建项目，也不创建公开路由。创建时接受
+名称、shell 命令、绝对 `workingDirectory`、形如 `KEY=value` 的 `environment` 条目，
+以及 `never`、`on-failure` 或 `always` 之一的 `restartPolicy`。
+创建后进程保存为**已停止**状态。超时之后，用完全相同的请求复用其 `idempotencyKey`；在该键下更换负载会返回冲突。
+然后用 `controlManagedWorkload` 配合 `start`、`stop` 或 `delete` 与 `confirm: true`。
+只有以手动工作负载身份创建的进程才能在这里改动；应用与
+平台工作负载会返回 `409 MANAGED_WORKLOAD_PROTECTED`。日志要求 tail 为
+1–500 行，最多返回 64 KiB。列表会省略命令与环境，并且在无法观测实时进程状态时显示 `unknown`。
+
+变更操作参与托管服务器既有的活动锁。进行中的
+构建、终端会话、迁移或生命周期操作可能延迟或拒绝变更。恢复、扩缩容、订阅变更与镜像选择保留各自的
+既有工作流；这些访问控制不会绕过计费，也不会取代 VM。
 
 ## 服务器健康检查与安装
 
@@ -442,119 +584,155 @@ amd64/arm64、systemd、root 或免密 sudo、已禁用 swap，以及未过滤�
 
 | 操作 | SDK | REST API |
 | --- | --- | --- |
-| 应用一份受管容器配置。 | `servers.applyContainer(id, input, options?)` | `POST /api/system/servers/:id/containers/:component/apply/stream`<br />`server:write` · 自托管 |
-| 流式跟进一次受管容器应用会话。 | `servers.containerApplyEvents(id, input, options?)` | `GET /api/system/servers/:id/containers/:component/apply/stream`<br />`server:read` · 自托管 |
-| 列出全部可访问服务器上的受管容器。 | `servers.listAllContainers()` | `GET /api/system/containers`<br />`server:read` · 自托管 |
-| 刷新全部可访问服务器上的受管容器状态。 | `servers.scanAllContainers()` | `POST /api/system/containers/scan`<br />`server:write` · 自托管 |
-| 列出存在可用更新的受管容器。 | `servers.containersBehind()` | `GET /api/system/containers/behind`<br />`server:read` · 自托管 |
-| 列出受管容器的健康或配置问题。 | `servers.containerIssues()` | `GET /api/system/containers/issues`<br />`server:read` · 自托管 |
-| 读取当前处于活动状态的容器应用会话。 | `servers.applyingContainers()` | `GET /api/system/containers/applying`<br />`server:read` · 自托管 |
-| 跨服务器应用请求的受管容器变更。 | `servers.applyAllContainers(input?)` | `POST /api/system/containers/apply-all`<br />`server:write` · 自托管 |
-| 列出单台服务器的受管容器。 | `servers.listContainers(id)` | `GET /api/system/servers/:id/containers`<br />`server:read` · 自托管 |
-| 刷新单台服务器的受管容器状态。 | `servers.scanContainers(id)` | `POST /api/system/servers/:id/containers/scan`<br />`server:write` · 自托管 |
-| 读取某容器的活动应用会话。 | `servers.containerApplySession(id, input)` | `GET /api/system/servers/:id/containers/:component/apply/session`<br />`server:read` · 自托管 |
+| 应用一份受管容器配置。 | `servers.applyContainer(id, input, options?)` | `POST /api/system/servers/:id/containers/:component/apply/stream`<br />`server:write` |
+| 流式跟进一次受管容器应用会话。 | `servers.containerApplyEvents(id, input, options?)` | `GET /api/system/servers/:id/containers/:component/apply/stream`<br />`server:read` |
+| 列出全部可访问服务器上的受管容器。 | `servers.listAllContainers()` | `GET /api/system/containers`<br />`server:read` |
+| 刷新全部可访问服务器上的受管容器状态。 | `servers.scanAllContainers()` | `POST /api/system/containers/scan`<br />`server:write` |
+| 列出存在可用更新的受管容器。 | `servers.containersBehind()` | `GET /api/system/containers/behind`<br />`server:read` |
+| 列出受管容器的健康或配置问题。 | `servers.containerIssues()` | `GET /api/system/containers/issues`<br />`server:read` |
+| 读取当前处于活动状态的容器应用会话。 | `servers.applyingContainers()` | `GET /api/system/containers/applying`<br />`server:read` |
+| 跨服务器应用请求的受管容器变更。 | `servers.applyAllContainers(input?)` | `POST /api/system/containers/apply-all`<br />`server:write` |
+| 列出单台服务器的受管容器。 | `servers.listContainers(id)` | `GET /api/system/servers/:id/containers`<br />`server:read` |
+| 刷新单台服务器的受管容器状态。 | `servers.scanContainers(id)` | `POST /api/system/servers/:id/containers/scan`<br />`server:write` |
+| 读取某容器的活动应用会话。 | `servers.containerApplySession(id, input)` | `GET /api/system/servers/:id/containers/:component/apply/session`<br />`server:read` |
 
 ### 组件与安装
 
 | 操作 | SDK | REST API |
 | --- | --- | --- |
-| 读取一次安装会话。 | `servers.getInstallSession(input?)` | `GET /api/system/install/session`<br />`server:read` · 自托管 |
-| 回答一个待处理的安装提示。 | `servers.respondToInstall(input)` | `POST /api/system/install/respond`<br />`server:admin` · 自托管 |
-| 提交所选组件的安装。 | `servers.installComponents(id, input, options?)` | `POST /api/system/install/stream`<br />`server:admin` · 自托管 |
-| 流式跟进安装进度。 | `servers.installEvents(input?, options?)` | `GET /api/system/install/stream`<br />`server:read` · 自托管 |
-| 列出该服务器上受管的组件。 | `servers.listModules(id)` | `GET /api/system/servers/:id/modules`<br />`server:read` · 自托管 |
-| 刷新受管组件状态。 | `servers.scanModules(id)` | `POST /api/system/servers/:id/modules/scan`<br />`server:write` · 自托管 |
-| 应用某受管组件的配置。 | `servers.applyModule(id, input)` | `POST /api/system/servers/:id/modules/:module/apply`<br />`server:write` · 自托管 |
-| 安装一个受管组件。 | `servers.installComponent(id, input)` | `POST /api/system/install`<br />`server:admin` · 自托管 |
-| 移除一个受管组件。 | `servers.removeComponent(id, input)` | `POST /api/system/remove`<br />`server:admin` · 自托管 |
+| 读取一次安装会话。 | `servers.getInstallSession(input?)` | `GET /api/system/install/session`<br />`server:read` |
+| 回答一个待处理的安装提示。 | `servers.respondToInstall(input)` | `POST /api/system/install/respond`<br />`server:admin` |
+| 提交所选组件的安装。 | `servers.installComponents(id, input, options?)` | `POST /api/system/install/stream`<br />`server:admin` |
+| 流式跟进安装进度。 | `servers.installEvents(input?, options?)` | `GET /api/system/install/stream`<br />`server:read` |
+| 列出该服务器上受管的组件。 | `servers.listModules(id)` | `GET /api/system/servers/:id/modules`<br />`server:read` |
+| 刷新受管组件状态。 | `servers.scanModules(id)` | `POST /api/system/servers/:id/modules/scan`<br />`server:write` |
+| 应用某受管组件的配置。 | `servers.applyModule(id, input)` | `POST /api/system/servers/:id/modules/:module/apply`<br />`server:write` |
+| 安装一个受管组件。 | `servers.installComponent(id, input)` | `POST /api/system/install`<br />`server:admin` |
+| 移除一个受管组件。 | `servers.removeComponent(id, input)` | `POST /api/system/remove`<br />`server:admin` |
 
 ### 服务器生命周期
 
 | 操作 | SDK | REST API |
 | --- | --- | --- |
-| 流式接收服务器监控数据。 | `servers.monitor(id, options?)` | `GET /api/system/monitor/stream`<br />`server:read` · 自托管 |
-| 列出已注册的服务器。 | `servers.list()` | `GET /api/system/servers`<br />`server:list` · 自托管 |
-| 注册一台 SSH 服务器。 | `servers.create(input)` | `POST /api/system/servers`<br />`server:write` · 自托管 |
-| 测试所提供的 SSH 连接配置。 | `servers.testConnection(input)` | `POST /api/system/test-connection`<br />`server:write` · 自托管 |
-| 读取与某服务器关联的私有网络和计算集群。 | `servers.infrastructure(id)` | `GET /api/system/servers/:id/infrastructure`<br />`server:read` · 自托管 |
-| 读取服务器的配置与状态。 | `servers.get(id)` | `GET /api/system/servers/:id`<br />`server:read` · 自托管 |
-| 读取服务器的可达性。 | `servers.reachability(id)` | `GET /api/system/servers/:id/reachability`<br />`server:read` · 自托管 |
-| 修改已注册服务器的配置。 | `servers.update(id, input)` | `PATCH /api/system/servers/:id`<br />`server:write` · 自托管 |
-| 检查移除该服务器会影响哪些工作负载。 | `servers.deletionPreview(id)` | `GET /api/system/servers/:id/deletion-preview`<br />`server:read` · 自托管 |
-| 按请求的工作负载清理策略移除服务器。 | `servers.remove(id, input?)` | `DELETE /api/system/servers/:id`<br />`server:admin` · 自托管 |
-| 在服务器上执行一条经过授权的命令。 | `servers.exec(id, input)` | `POST /api/system/servers/:id/exec`<br />`server:admin` · 自托管 |
-| 运行服务器健康检查。 | `servers.check(id, input?)` | `POST /api/system/check`<br />`server:admin` · 自托管 |
-| 扫描已授权服务器上的端口。 | `servers.scanPorts(id)` | `POST /api/system/servers/:id/ports/scan`<br />`server:read` · 自托管 |
+| 流式接收服务器监控数据。 | `servers.monitor(id, options?)` | `GET /api/system/monitor/stream`<br />`server:read` |
+| 列出可访问的已连接或托管服务器及其支持的能力。 | `servers.list()` | `GET /api/system/servers`<br />`server:list` |
+| 注册一台 SSH 服务器。 | `servers.create(input)` | `POST /api/system/servers`<br />`server:write` |
+| 测试所提供的 SSH 连接配置。 | `servers.testConnection(input)` | `POST /api/system/test-connection`<br />`server:write` |
+| 读取与某服务器关联的私有网络和计算集群。 | `servers.infrastructure(id)` | `GET /api/system/servers/:id/infrastructure`<br />`server:read` |
+| 读取服务器详情、托管套餐、提供方实时状态与持久化操作进度。 | `servers.get(id)` | `GET /api/system/servers/:id`<br />`server:read` |
+| 读取服务器的可达性。 | `servers.reachability(id)` | `GET /api/system/servers/:id/reachability`<br />`server:read` |
+| 修改已注册服务器的配置。 | `servers.update(id, input)` | `PATCH /api/system/servers/:id`<br />`server:write` |
+| 检查移除该服务器会影响哪些工作负载。 | `servers.deletionPreview(id)` | `GET /api/system/servers/:id/deletion-preview`<br />`server:read` |
+| 按请求的工作负载清理策略移除服务器。 | `servers.remove(id, input?)` | `DELETE /api/system/servers/:id`<br />`server:admin` |
+| 在服务器上执行一条经过授权的命令。 | `servers.exec(id, input)` | `POST /api/system/servers/:id/exec`<br />`server:admin` |
+| 运行服务器健康检查。 | `servers.check(id, input?)` | `POST /api/system/check`<br />`server:admin` |
+| 扫描已授权服务器上的端口。 | `servers.scanPorts(id)` | `POST /api/system/servers/:id/ports/scan`<br />`server:read` |
+| 按需检查已连接服务器的 CPU 与内存占用方，或按可读项目检查 Docker 存储。 | `servers.usageConsumers(id, input)` | `GET /api/system/servers/:id/usage/consumers`<br />`server:read` |
+| 读取已连接服务器的用量历史，含可读项目与占用最高的进程。 | `servers.usageHistory(id, input?)` | `GET /api/system/servers/:id/usage/history`<br />`server:read` |
 
 ### 私有网络
 
 | 操作 | SDK | REST API |
 | --- | --- | --- |
-| 读取基础设施可用性、服务商配置档与支持的网络操作。 | `servers.networkCapabilities()` | `GET /api/system/networks/capabilities`<br />`server:read` · 自托管 |
-| 列出组织拥有的私有网络及其最近一次验证。 | `servers.listNetworks()` | `GET /api/system/networks`<br />`server:read` · 自托管 |
-| 读取私有网络、其服务器挂载关系与验证报告。 | `servers.getNetwork(input)` | `GET /api/system/networks/:id`<br />`server:read` · 自托管 |
-| 用幂等请求 ID 保存一条既有私有网络。 | `servers.createNetwork(input)` | `POST /api/system/networks`<br />`server:admin` · 自托管 |
-| 用当前 revision 更新空闲原生网络的清点信息；使先前的验证失效。 | `servers.updateNetwork(input)` | `PATCH /api/system/networks/:id`<br />`server:admin` · 自托管 |
-| 验证私有连通性、时延与丢包；可选地对选定的一对测量有界吞吐。 | `servers.verifyNetwork(input)` | `POST /api/system/networks/:id/verify`<br />`server:admin` · 自托管 |
-| 按当前 revision 移除未使用的原生网络清点信息，保留服务器与外部网络。 | `servers.removeNetwork(input)` | `DELETE /api/system/networks/:id`<br />`server:admin` · 自托管 |
-| 用当前进度序列与幂等请求 ID，修改已停止搭建的私有连接策略。 | `servers.reviseManagedNetworkAccess(input)` | `PATCH /api/system/networks/preparations/:preparationId/connections`<br />`server:admin` · 自托管 |
-| 在选定服务器上准备缺失的组网工具、保留按步骤的日志，并产出一份可审核的计划。重复同一请求即可重试失败的准备流程。 | `servers.prepareManagedNetwork(input)` | `POST /api/system/networks/preparations`<br />`server:admin` · 自托管 |
-| 读取已保存的前置检查、安装日志、失败情况与由此产生的网络操作。 | `servers.getManagedNetworkPreparation(input)` | `GET /api/system/networks/preparations/:preparationId`<br />`server:read` · 自托管 |
-| 用当前进度序列丢弃已停止的搭建及其未应用的计划。已安装的工具与服务器保留；apply 一旦开始，必须先完成网络清理。 | `servers.discardManagedNetworkPreparation(input)` | `DELETE /api/system/networks/preparations/:preparationId`<br />`server:admin` · 自托管 |
-| 从已停止的初始搭建中移除一台服务器，并保存一个暂停状态的替代选择。仅在显式重试时才开始准备流程；诊断、服务、数据与已安装工具保留。 | `servers.removeManagedNetworkPreparationMember(input)` | `DELETE /api/system/networks/preparations/:preparationId/members/:serverId`<br />`server:admin` · 自托管 |
-| 从未完成的初始网络操作中移除一台服务器。在原始主机上恢复其变更，并保存剩余选择，直到显式重试准备流程前保持暂停。 | `servers.removeManagedNetworkOperationMember(input)` | `DELETE /api/system/networks/operations/:operationId/members/:serverId`<br />`server:admin` · 自托管 |
-| 列出最近仍需处理或网络审核的服务器准备流程。 | `servers.listManagedNetworkPreparations()` | `GET /api/system/networks/preparations`<br />`server:read` · 自托管 |
-| 订阅已保存的准备快照与完成事件。重连只读取进度；绝不会重启准备流程。 | `servers.managedNetworkPreparationEvents(id, options?)` | `GET /api/system/networks/preparations/:preparationId/stream`<br />`server:read` · 自托管 |
-| 订阅持久化的网络应用、验证与恢复进度。 | `servers.managedNetworkOperationEvents(id, options?)` | `GET /api/system/networks/operations/:operationId/stream`<br />`server:read` · 自托管 |
-| 订阅私有网络总览与未完成准备流程的快照。 | `servers.clusterEvents(options?)` | `GET /api/system/networks/stream`<br />`server:read` · 自托管 |
-| 检查服务器并持久化一份可审核的 WireGuard 计划，不改动主机网络。 | `servers.planManagedNetwork(input)` | `POST /api/system/networks/plans`<br />`server:admin` · 自托管 |
-| 读取受管网络计划、按主机进度、验证与恢复状态。 | `servers.getManagedNetworkOperation(input)` | `GET /api/system/networks/operations/:operationId`<br />`server:read` · 自托管 |
-| 应用一份已批准的网络计划、恢复被中断的操作，或恢复其先前的网络。 | `servers.applyManagedNetwork(input)` | `POST /api/system/networks/operations/:operationId/apply`<br />`server:admin` · 自托管 |
-| 原子地丢弃一份未应用的计划及其已停止的准备流程。活动的或未解决的主机变更必须经由网络操作恢复。 | `servers.discardManagedNetworkPlan(input)` | `DELETE /api/system/networks/operations/:operationId`<br />`server:admin` · 自托管 |
-| 检查某服务器的机器标识与私有网卡，不改其网络。 | `servers.inspectNetwork(id)` | `POST /api/system/servers/:id/network/inspect`<br />`server:admin` · 自托管 |
+| 读取基础设施可用性、服务商配置档与支持的网络操作。 | `servers.networkCapabilities()` | `GET /api/system/networks/capabilities`<br />`server:read` |
+| 列出组织拥有的私有网络及其最近一次验证。 | `servers.listNetworks()` | `GET /api/system/networks`<br />`server:read` |
+| 读取私有网络、其服务器挂载关系与验证报告。 | `servers.getNetwork(input)` | `GET /api/system/networks/:id`<br />`server:read` |
+| 用幂等请求 ID 保存一条既有私有网络。 | `servers.createNetwork(input)` | `POST /api/system/networks`<br />`server:admin` |
+| 用当前 revision 更新空闲原生网络的清点信息；使先前的验证失效。 | `servers.updateNetwork(input)` | `PATCH /api/system/networks/:id`<br />`server:admin` |
+| 验证私有连通性、时延与丢包；可选地对选定的一对测量有界吞吐。 | `servers.verifyNetwork(input)` | `POST /api/system/networks/:id/verify`<br />`server:admin` |
+| 按当前 revision 移除未使用的原生网络清点信息，保留服务器与外部网络。 | `servers.removeNetwork(input)` | `DELETE /api/system/networks/:id`<br />`server:admin` |
+| 用当前进度序列与幂等请求 ID，修改已停止搭建的私有连接策略。 | `servers.reviseManagedNetworkAccess(input)` | `PATCH /api/system/networks/preparations/:preparationId/connections`<br />`server:admin` |
+| 在选定服务器上准备缺失的组网工具、保留按步骤的日志，并产出一份可审核的计划。重复同一请求即可重试失败的准备流程。 | `servers.prepareManagedNetwork(input)` | `POST /api/system/networks/preparations`<br />`server:admin` |
+| 读取已保存的前置检查、安装日志、失败情况与由此产生的网络操作。 | `servers.getManagedNetworkPreparation(input)` | `GET /api/system/networks/preparations/:preparationId`<br />`server:read` |
+| 用当前进度序列丢弃已停止的搭建及其未应用的计划。已安装的工具与服务器保留；apply 一旦开始，必须先完成网络清理。 | `servers.discardManagedNetworkPreparation(input)` | `DELETE /api/system/networks/preparations/:preparationId`<br />`server:admin` |
+| 从已停止的初始搭建中移除一台服务器，并保存一个暂停状态的替代选择。仅在显式重试时才开始准备流程；诊断、服务、数据与已安装工具保留。 | `servers.removeManagedNetworkPreparationMember(input)` | `DELETE /api/system/networks/preparations/:preparationId/members/:serverId`<br />`server:admin` |
+| 从未完成的初始网络操作中移除一台服务器。在原始主机上恢复其变更，并保存剩余选择，直到显式重试准备流程前保持暂停。 | `servers.removeManagedNetworkOperationMember(input)` | `DELETE /api/system/networks/operations/:operationId/members/:serverId`<br />`server:admin` |
+| 列出最近仍需处理或网络审核的服务器准备流程。 | `servers.listManagedNetworkPreparations()` | `GET /api/system/networks/preparations`<br />`server:read` |
+| 订阅已保存的准备快照与完成事件。重连只读取进度；绝不会重启准备流程。 | `servers.managedNetworkPreparationEvents(id, options?)` | `GET /api/system/networks/preparations/:preparationId/stream`<br />`server:read` |
+| 订阅持久化的网络应用、验证与恢复进度。 | `servers.managedNetworkOperationEvents(id, options?)` | `GET /api/system/networks/operations/:operationId/stream`<br />`server:read` |
+| 订阅私有网络总览与未完成准备流程的快照。 | `servers.clusterEvents(options?)` | `GET /api/system/networks/stream`<br />`server:read` |
+| 检查服务器并持久化一份可审核的 WireGuard 计划，不改动主机网络。 | `servers.planManagedNetwork(input)` | `POST /api/system/networks/plans`<br />`server:admin` |
+| 读取受管网络计划、按主机进度、验证与恢复状态。 | `servers.getManagedNetworkOperation(input)` | `GET /api/system/networks/operations/:operationId`<br />`server:read` |
+| 应用一份已批准的网络计划、恢复被中断的操作，或恢复其先前的网络。 | `servers.applyManagedNetwork(input)` | `POST /api/system/networks/operations/:operationId/apply`<br />`server:admin` |
+| 原子地丢弃一份未应用的计划及其已停止的准备流程。活动的或未解决的主机变更必须经由网络操作恢复。 | `servers.discardManagedNetworkPlan(input)` | `DELETE /api/system/networks/operations/:operationId`<br />`server:admin` |
+| 检查某服务器的机器标识与私有网卡，不改其网络。 | `servers.inspectNetwork(id)` | `POST /api/system/servers/:id/network/inspect`<br />`server:admin` |
+
+### 计算目标
+
+| 操作 | SDK | REST API |
+| --- | --- | --- |
+| 读取一台 Linux VM、其启动盘与公网 IPv4 地址的公开区域 USD 费率。 | `providers.estimateComputeDestination(input)` | `POST /api/system/compute-destinations/estimate`<br />`server:admin` |
+| 读取已连接账户与区域下的 VM 规格 ID、vCPU 与 GiB 内存。 | `providers.listComputeSizes(input)` | `POST /api/system/compute-destinations/sizes`<br />`server:admin` |
+| 浏览已连接账户中的 Linux VM，或解析选定的 VM 以进行 SSH 搭建。 | `providers.listComputeMachines(input)` | `POST /api/system/compute-destinations/machines`<br />`server:admin` |
+| 列出提供方目标及其当前的开通状态。 | `providers.listComputeDestinations(input?)` | `GET /api/system/compute-destinations`<br />`server:admin` |
+| 用幂等请求 ID 在已连接的提供方账户中开通一个目标。 | `providers.createComputeDestination(input)` | `POST /api/system/compute-destinations`<br />`server:admin` |
+| 在预期的 revision 上更新 VM 规格、入站规则或控制器管理地址。 | `providers.resizeComputeDestination(input)` | `POST /api/system/compute-destinations/resize`<br />`server:admin` |
+| 针对其既有提供方资源恢复一次失败的目标操作。 | `providers.retryComputeDestination(input)` | `POST /api/system/compute-destinations/retry`<br />`server:admin` |
+| 移除一个未使用的目标及其关联的提供方资源。 | `providers.removeComputeDestination(input)` | `POST /api/system/compute-destinations/remove`<br />`server:admin` |
+| 把打包的 Worker 模块或静态资源发布到已绑定的 Cloudflare 账户。 | `providers.publishComputeWorker(input)` | `POST /api/system/compute-destinations/worker/publish`<br />`server:admin` |
+| 在已发布的 Cloudflare Worker 上连接或断开一个自定义主机名。 | `providers.setComputeWorkerDomain(input)` | `POST /api/system/compute-destinations/worker/domain`<br />`server:admin` |
+| 读取托管 VM 的提供方实时机型规格与电源状态。 | `providers.getComputeMachine(input)` | `POST /api/system/compute-destinations/machine`<br />`server:admin` |
+| 启动或停止一台托管 VM。OpenShip 会检查目标 revision，并持续跟踪该变更直到提供方确认其电源状态。 | `providers.setComputePower(input)` | `POST /api/system/compute-destinations/power`<br />`server:admin` |
+| 使用公开的提供方费率估算构建与托管成本。 | `providers.releasePricing(input)` | `GET /api/system/provider-resources/release-pricing`<br />`project:list` |
+| 列出关联到已连接提供方账户的可访问资源。每个托管项目在各发布之间只列出一次。 | `providers.listProviderResources(input)` | `GET /api/system/provider-resources`<br />`settings:read` |
+| 列出与所选云账户关联的部署服务器。 | `providers.listProviderAttachments(input?)` | `GET /api/system/provider-resources/attached-servers`<br />`server:list` |
+| 读取已授权 Oblien VM 的状态及其授权允许的操作。 | `providers.getConnectedVmPower(input)` | `POST /api/system/provider-resources/vm/power-state`<br />`server:admin` |
+| 启动或停止所有者在 Oblien 选定的 VM。需要 VM 电源授权。 | `providers.setConnectedVmPower(input)` | `POST /api/system/provider-resources/vm/power`<br />`server:admin` |
 
 ### 计算集群
 
 | 操作 | SDK | REST API |
 | --- | --- | --- |
-| 列出组织拥有的计算集群及其私有网络。 | `servers.listComputeClusters()` | `GET /api/system/compute-clusters`<br />`server:read` · 自托管 |
-| 读取一个计算集群及其选定服务器与私有网络。 | `servers.getComputeCluster(input)` | `GET /api/system/compute-clusters/:id`<br />`server:read` · 自托管 |
-| 用幂等请求 ID 把选定服务器归组到一条既有私有网络上。 | `servers.createComputeCluster(input)` | `POST /api/system/compute-clusters`<br />`server:admin` · 自托管 |
-| 用当前 revision 更新计算集群及其选定服务器。 | `servers.updateComputeCluster(input)` | `PATCH /api/system/compute-clusters/:id`<br />`server:admin` · 自托管 |
-| 按当前 revision 移除计算集群清点信息，保留其服务器与私有网络。 | `servers.removeComputeCluster(input)` | `DELETE /api/system/compute-clusters/:id`<br />`server:admin` · 自托管 |
+| 列出组织拥有的计算集群及其私有网络。 | `servers.listComputeClusters()` | `GET /api/system/compute-clusters`<br />`server:read` |
+| 读取一个计算集群及其选定服务器与私有网络。 | `servers.getComputeCluster(input)` | `GET /api/system/compute-clusters/:id`<br />`server:read` |
+| 用幂等请求 ID 把选定服务器归组到一条既有私有网络上。 | `servers.createComputeCluster(input)` | `POST /api/system/compute-clusters`<br />`server:admin` |
+| 用当前 revision 更新计算集群及其选定服务器。 | `servers.updateComputeCluster(input)` | `PATCH /api/system/compute-clusters/:id`<br />`server:admin` |
+| 按当前 revision 移除计算集群清点信息，保留其服务器与私有网络。 | `servers.removeComputeCluster(input)` | `DELETE /api/system/compute-clusters/:id`<br />`server:admin` |
 
 ### 集群运行时
 
 | 操作 | SDK | REST API |
 | --- | --- | --- |
-| 读取已保存的 K3s 搭建、验证与清理进度；搭建前为 null。 | `servers.getClusterRuntime(input)` | `GET /api/system/compute-clusters/:id/runtime`<br />`server:read` · 自托管 |
-| 用计算集群 revision 与幂等请求 ID 启动 K3s 自动搭建。 | `servers.setupClusterRuntime(input)` | `POST /api/system/compute-clusters/:id/runtime`<br />`server:admin` · 自托管 |
-| 用当前进度序列恢复失败或中断的搭建或移除。 | `servers.retryClusterRuntime(input)` | `POST /api/system/compute-clusters/:id/runtime/retry`<br />`server:admin` · 自托管 |
-| 在确认集群为空后移除有归属的运行时，保留 Docker 服务与组网。 | `servers.removeClusterRuntime(input)` | `DELETE /api/system/compute-clusters/:id/runtime`<br />`server:admin` · 自托管 |
-| 通过只读、可重放的 SSE 订阅已保存的运行时进度。 | `servers.clusterRuntimeEvents(id, options?)` | `GET /api/system/compute-clusters/:id/runtime/stream`<br />`server:read` · 自托管 |
+| 读取已保存的 K3s 搭建、验证与清理进度；搭建前为 null。 | `servers.getClusterRuntime(input)` | `GET /api/system/compute-clusters/:id/runtime`<br />`server:read` |
+| 用计算集群 revision 与幂等请求 ID 启动 K3s 自动搭建。 | `servers.setupClusterRuntime(input)` | `POST /api/system/compute-clusters/:id/runtime`<br />`server:admin` |
+| 用当前进度序列恢复失败或中断的搭建或移除。 | `servers.retryClusterRuntime(input)` | `POST /api/system/compute-clusters/:id/runtime/retry`<br />`server:admin` |
+| 在确认集群为空后移除有归属的运行时，保留 Docker 服务与组网。 | `servers.removeClusterRuntime(input)` | `DELETE /api/system/compute-clusters/:id/runtime`<br />`server:admin` |
+| 通过只读、可重放的 SSE 订阅已保存的运行时进度。 | `servers.clusterRuntimeEvents(id, options?)` | `GET /api/system/compute-clusters/:id/runtime/stream`<br />`server:read` |
 
 ### 共享存储
 
 | 操作 | SDK | REST API |
 | --- | --- | --- |
-| 读取已保存的存储搭建与容量，或在 observe=true 时请求当前磁盘与卷健康状况。 | `servers.getClusterStorage(input)` | `GET /api/system/compute-clusters/:id/storage`<br />`server:read` · 自托管 |
-| 在经审核的集群服务器与空目录之间启用共享存储。安装前置组件而不格式化磁盘；稳定请求 ID 避免重复搭建。 | `servers.setupClusterStorage(input)` | `POST /api/system/compute-clusters/:id/storage`<br />`server:admin` · 自托管 |
-| 用当前 sequence 显式恢复失败或中断的搭建或移除。 | `servers.retryClusterStorage(input)` | `POST /api/system/compute-clusters/:id/storage/retry`<br />`server:admin` · 自托管 |
-| 用当前存储 sequence 配置外部备份目标。既有目标会保留，以便其存档仍可恢复。 | `servers.configureClusterStorageBackup(input)` | `PATCH /api/system/compute-clusters/:id/storage/backup`<br />`server:admin` · 自托管 |
-| 用最新 sequence 移除一个空的存储安装。持久或保留中的卷会阻止移除；外部存档保留。 | `servers.removeClusterStorage(input)` | `DELETE /api/system/compute-clusters/:id/storage`<br />`server:admin` · 自托管 |
-| 通过可重放的 SSE 订阅已保存的存储搭建与移除进度。 | `servers.clusterStorageEvents(id, options?)` | `GET /api/system/compute-clusters/:id/storage/stream`<br />`server:read` · 自托管 |
+| 读取已保存的存储搭建与容量，或在 observe=true 时请求当前磁盘与卷健康状况。 | `servers.getClusterStorage(input)` | `GET /api/system/compute-clusters/:id/storage`<br />`server:read` |
+| 在经审核的集群服务器与空目录之间启用共享存储。安装前置组件而不格式化磁盘；稳定请求 ID 避免重复搭建。 | `servers.setupClusterStorage(input)` | `POST /api/system/compute-clusters/:id/storage`<br />`server:admin` |
+| 用当前 sequence 显式恢复失败或中断的搭建或移除。 | `servers.retryClusterStorage(input)` | `POST /api/system/compute-clusters/:id/storage/retry`<br />`server:admin` |
+| 用当前存储 sequence 配置外部备份目标。既有目标会保留，以便其存档仍可恢复。 | `servers.configureClusterStorageBackup(input)` | `PATCH /api/system/compute-clusters/:id/storage/backup`<br />`server:admin` |
+| 用最新 sequence 移除一个空的存储安装。持久或保留中的卷会阻止移除；外部存档保留。 | `servers.removeClusterStorage(input)` | `DELETE /api/system/compute-clusters/:id/storage`<br />`server:admin` |
+| 通过可重放的 SSE 订阅已保存的存储搭建与移除进度。 | `servers.clusterStorageEvents(id, options?)` | `GET /api/system/compute-clusters/:id/storage/stream`<br />`server:read` |
+
+### Docker Swarm
+
+| 操作 | SDK | REST API |
+| --- | --- | --- |
+| 为新项目部署连接一台已验证的既有 Swarm 管理节点。需要舰队管理权限。响应丢失后复用 requestId；不会改动既有的 stack 或节点。 | `servers.connectSwarm(id, input)` | `POST /api/system/servers/:id/swarm/connect`<br />`server:admin` |
+
+### Docker Swarm 检查
+
+| 操作 | SDK | REST API |
+| --- | --- | --- |
+| 检查一台已连接自托管 Docker 服务器上的成员关系。设 details=true 可查看管理节点的 stack、服务与节点。需要服务器管理权限；不会接管或改动工作负载。 | `servers.inspectSwarm(id, input?)` | `GET /api/system/servers/:id/swarm`<br />`server:admin` |
 
 ### 旧版网络方法
 
 | 操作 | SDK | REST API |
 | --- | --- | --- |
-| 私有网络能力的兼容方法；推荐用 networkCapabilities。 | `servers.clusterCapabilities()` | `GET /api/system/clusters/capabilities`<br />`server:read` · 自托管 |
-| 私有网络清点的兼容方法；推荐用 listNetworks。 | `servers.listClusters()` | `GET /api/system/clusters`<br />`server:read` · 自托管 |
-| 用旧版 clusterId 输入读取私有网络详情；推荐用 getNetwork。 | `servers.getCluster(input)` | `GET /api/system/clusters/:id`<br />`server:read` · 自托管 |
-| 用旧版方法创建私有网络清点信息；推荐用 createNetwork。 | `servers.createCluster(input)` | `POST /api/system/clusters`<br />`server:admin` · 自托管 |
-| 用旧版 clusterId 输入更新私有网络清点信息；推荐用 updateNetwork。 | `servers.updateCluster(input)` | `PATCH /api/system/clusters/:id`<br />`server:admin` · 自托管 |
-| 用旧版 clusterId 输入验证私有网络连通性；推荐用 verifyNetwork。 | `servers.verifyCluster(input)` | `POST /api/system/clusters/:id/verify`<br />`server:admin` · 自托管 |
-| 用旧版 clusterId 输入移除原生网络清点信息；推荐用 removeNetwork。 | `servers.removeCluster(input)` | `DELETE /api/system/clusters/:id`<br />`server:admin` · 自托管 |
+| 私有网络能力的兼容方法；推荐用 networkCapabilities。 | `servers.clusterCapabilities()` | `GET /api/system/clusters/capabilities`<br />`server:read` |
+| 私有网络清点的兼容方法；推荐用 listNetworks。 | `servers.listClusters()` | `GET /api/system/clusters`<br />`server:read` |
+| 用旧版 clusterId 输入读取私有网络详情；推荐用 getNetwork。 | `servers.getCluster(input)` | `GET /api/system/clusters/:id`<br />`server:read` |
+| 用旧版方法创建私有网络清点信息；推荐用 createNetwork。 | `servers.createCluster(input)` | `POST /api/system/clusters`<br />`server:admin` |
+| 用旧版 clusterId 输入更新私有网络清点信息；推荐用 updateNetwork。 | `servers.updateCluster(input)` | `PATCH /api/system/clusters/:id`<br />`server:admin` |
+| 用旧版 clusterId 输入验证私有网络连通性；推荐用 verifyNetwork。 | `servers.verifyCluster(input)` | `POST /api/system/clusters/:id/verify`<br />`server:admin` |
+| 用旧版 clusterId 输入移除原生网络清点信息；推荐用 removeNetwork。 | `servers.removeCluster(input)` | `DELETE /api/system/clusters/:id`<br />`server:admin` |
 
 ### Git 凭据
 
@@ -577,26 +755,92 @@ amd64/arm64、systemd、root 或免密 sudo、已禁用 swap，以及未过滤�
 | 启动一次已授权的端口转发。 | `servers.startTunnel(id, input)` | `POST /api/system/servers/:id/tunnels/:tunnelId/start`<br />`server:write` · 自托管 |
 | 停止一次端口转发。 | `servers.stopTunnel(id, input)` | `POST /api/system/servers/:id/tunnels/:tunnelId/stop`<br />`server:write` · 自托管 |
 | 移除一条端口转发配置。 | `servers.removeTunnel(id, input)` | `DELETE /api/system/servers/:id/tunnels/:tunnelId`<br />`server:write` · 自托管 |
-| 读取按服务器的请求速率限制配置。 | `servers.getRateLimit(id)` | `GET /api/system/servers/:id/rate-limit`<br />`server:read` · 自托管 |
-| 更新按服务器的请求速率限制。 | `servers.updateRateLimit(id, input)` | `PATCH /api/system/servers/:id/rate-limit`<br />`server:admin` · 自托管 |
+| 读取服务器错误页，以及未匹配主机或直接 IP 请求时的回退页。 | `servers.getEdgePages(id)` | `GET /api/system/servers/:id/edge-pages`<br />`server:read` |
+| 更新该服务器的默认边缘页；项目与主机名覆盖优先。 | `servers.updateEdgePages(id, input)` | `PUT /api/system/servers/:id/edge-pages`<br />`server:admin` |
+| 读取按服务器的请求速率限制配置。 | `servers.getRateLimit(id)` | `GET /api/system/servers/:id/rate-limit`<br />`server:read` |
+| 更新按服务器的请求速率限制。 | `servers.updateRateLimit(id, input)` | `PATCH /api/system/servers/:id/rate-limit`<br />`server:admin` |
+
+### 托管服务器
+
+| 操作 | SDK | REST API |
+| --- | --- | --- |
+| 创建一个服务器身份，不购买也不开通资源。 | `servers.createManaged(input)` | `POST /api/system/servers/managed`<br />`server:admin` |
+| 列出通过已连接 Cloud 账户可用的服务器，不创建资源也不复制项目。 | `servers.availableManaged()` | `GET /api/system/servers/managed/available`<br />`server:admin` |
+| 在验证其管理员与账户身份之后，把一台既有 Cloud 服务器关联到本组织；返回用于部署的本地 serverId。 | `servers.connectManaged(input)` | `POST /api/system/servers/managed/connect`<br />`server:admin` |
+| 把主机用量与可访问项目的磁盘数据，与已开通的容量分开测量。 | `servers.usage(id)` | `GET /api/system/servers/:id/usage`<br />`server:read` |
+| 把已订阅 Docker 主机的幂等开通或恢复工作加入队列。 | `servers.ensure(id)` | `POST /api/system/servers/:id/ensure`<br />`server:write` |
+| 用已保存的提供方身份与恢复检查点重试一次失败的服务器操作。 | `servers.retry(id)` | `POST /api/system/servers/:id/retry`<br />`server:admin` |
+| 预览已购买容量与可能重启的项目，不改动主机。 | `servers.previewResize(id)` | `GET /api/system/servers/:id/resize`<br />`server:read` |
+| 把一次经过审核的扩缩容连同修订号、请求键与显式重启确认一起加入队列。 | `servers.resize(id, input)` | `POST /api/system/servers/:id/resize`<br />`server:admin` |
+| 在订阅结束且提供方清理已确认之后移除一台空服务器。 | `servers.removeManaged(id, input)` | `DELETE /api/system/servers/:id/managed`<br />`server:admin` |
+| 不启动服务器即可读取出站互联网与由路由管理的入站；请求 details 可获得出站规则、IP 诊断与修订号。 | `servers.getNetworkSettings(id, input?)` | `GET /api/system/servers/:id/network-settings`<br />`server:read` |
+| 在确认其对每个项目的影响之后修改出站互联网；保留入站与私有连接。 | `servers.updateNetworkSettings(id, input)` | `PATCH /api/system/servers/:id/network-settings`<br />`server:admin` |
+
+### 观测
+
+| 操作 | SDK | REST API |
+| --- | --- | --- |
+| 读取可访问的部署服务器（包括已关联的托管服务器）及其能力与就绪状态。 | `servers.destinations()` | `GET /api/system/servers/destinations`<br />`server:list` |
+
+### 托管服务器控制
+
+| 操作 | SDK | REST API |
+| --- | --- | --- |
+| 读取当前出站连接与修订号，不含代理凭据。不会启动托管服务器。 | `servers.managedOutbound(id)` | `GET /api/system/servers/:id/managed/outbound`<br />`server:read` |
+| 为该自有服务器列出可用的托管出站 IP 与国家/地区，不含凭据或内部池标识。 | `servers.managedOutboundOptions(id)` | `GET /api/system/servers/:id/managed/outbound/options`<br />`server:read` |
+| 使用 expectedRevision 与 confirm:true 应用一个经过审核的托管 IP 或自定义公网 IPv4 HTTP/HTTPS 代理。会改变所有项目的出站连接；保留互联网策略、入站与路由。凭据永不返回也不审计。 | `servers.setManagedOutbound(id, input)` | `PATCH /api/system/servers/:id/managed/outbound`<br />`server:admin` |
+| 读取所选托管服务器的镜像、操作系统、生命周期与已购买配额。不启动 VM，也不返回其原始配置。 | `servers.managedInfo(id)` | `GET /api/system/servers/:id/managed/info`<br />`server:read` |
+| 读取有界的托管服务器启动日志尾部。需要服务器管理员权限；日志可能包含应用输出。 | `servers.managedBootLogs(id, input)` | `POST /api/system/servers/:id/managed/boot-logs`<br />`server:admin` |
+| 读取该托管服务器的 SSH 启用状态与公开连接说明。永不返回密码。 | `servers.managedSshStatus(id)` | `GET /api/system/servers/:id/managed/ssh`<br />`server:read` |
+| 以显式确认与预期的启用状态启用或禁用 SSH。会改变该服务器上的所有 SSH 用户。 | `servers.setManagedSsh(id, input)` | `PATCH /api/system/servers/:id/managed/ssh`<br />`server:admin` |
+| 替换该服务器上 root 的授权公钥。只接受一个 OpenSSH 公钥；绝不接受私钥。需要确认。 | `servers.setManagedSshKey(id, input)` | `PUT /api/system/servers/:id/managed/ssh/key`<br />`server:admin` |
+| 设置该托管服务器的 root SSH 密码。需要确认。密码永不返回也不审计。 | `servers.setManagedSshPassword(id, input)` | `PUT /api/system/servers/:id/managed/ssh/password`<br />`server:admin` |
+| 为该托管服务器签发一个短时效的 SSH 连接。需要服务器管理员权限与确认。把它的密码当作机密对待。 | `servers.managedSshConnection(id, input)` | `POST /api/system/servers/:id/managed/ssh/connection`<br />`server:admin` |
+| 读取托管服务器 Runtime API 的状态，不启用它也不返回令牌。 | `servers.managedRuntimeStatus(id)` | `GET /api/system/servers/:id/managed/runtime-api`<br />`server:read` |
+| 启用 Openship 用于部署与服务器管理的 Runtime API。需要服务器管理员权限与有效的服务器权益。 | `servers.enableManagedRuntime(id, input)` | `POST /api/system/servers/:id/managed/runtime-api/enable`<br />`server:admin` |
+| 揭示当前仅限工作区使用的 Runtime API 凭据。需要服务器管理员权限与确认。不会启用服务，也不签发账户/命名空间令牌。 | `servers.managedRuntimeCredential(id, input)` | `POST /api/system/servers/:id/managed/runtime-api/credential`<br />`server:admin` |
+| 在审核当前修订号之后轮换 Runtime API 凭据。会使既有令牌与会话失效。修订号过期无法重复一次已成功的轮换。 | `servers.rotateManagedRuntimeCredential(id, input)` | `POST /api/system/servers/:id/managed/runtime-api/rotate`<br />`server:admin` |
+| 列出带实时状态的原生托管进程，上限 100 条。区分手动、项目与系统工作负载；不返回环境或命令。 | `servers.managedWorkloads(id)` | `GET /api/system/servers/:id/managed/workloads`<br />`server:read` |
+| 读取该托管服务器上某个进程的有界日志。需要服务器管理员权限。进程 ID 限定在该服务器内。 | `servers.managedWorkloadLogs(id, input)` | `POST /api/system/servers/:id/managed/workloads/logs`<br />`server:admin` |
+| 在该服务器上创建一个已停止的手动原生进程。响应不确定时复用同一个幂等键。命令与环境仅管理员可见且不审计。创建后需显式启动。 | `servers.createManagedWorkload(id, input)` | `POST /api/system/servers/:id/managed/workloads`<br />`server:admin` |
+| 启动、停止或删除一个由服务器控制创建的手动进程。需要确认。项目与平台进程必须使用它们各自的生命周期控制。 | `servers.controlManagedWorkload(id, input)` | `POST /api/system/servers/:id/managed/workloads/control`<br />`server:admin` |
+
+### 安全维护
+
+| 操作 | SDK | REST API |
+| --- | --- | --- |
+| 读取缓存的主机公告（advisory）发现结果、权限与巡检新鲜度。 | `servers.security(id)` | `GET /api/system/servers/:id/security`<br />`server:read` |
+| 用有界命令巡检一台客户自管的 Ubuntu 主机；不安装任何东西。需要服务器管理员权限。 | `servers.checkSecurity(id)` | `POST /api/system/servers/:id/security/check`<br />`server:admin` |
+| 审核确切的 Ubuntu stable 软件包变更或一次独立的内核重启。返回一个绑定该服务器与操作者的限时批准；需要服务器管理员权限。 | `servers.planSecurityPatch(id, input)` | `POST /api/system/servers/:id/security/plan`<br />`server:admin` |
+| 在复核权限、公告与确切主机计划之后执行该已审核令牌。返回一个服务器运行 ID；需要服务器管理员权限。 | `servers.applySecurityPatch(id, input)` | `POST /api/system/servers/:id/security/apply`<br />`server:admin` |
+| 读取该服务器的补丁与重启运行的输出及验证状态。需要服务器管理员权限。 | `servers.securityRuns(id)` | `GET /api/system/servers/:id/security/runs`<br />`server:admin` |
+| 订阅该服务器运行已保存的步骤、实时日志与最终验证。重连只读取既有运行；需要服务器管理员权限。 | `servers.securityRunEvents(id, runId, options?)` | `GET /api/system/servers/:id/security/runs/:runId/stream`<br />`server:admin` |
+
+### 已连接的 VM
+
+| 操作 | SDK | REST API |
+| --- | --- | --- |
+| 读取已连接 VM 的私有、Edge 与公网 TCP 防火墙规则，以及其防火墙修订号。VM 所有者必须授予防火墙读取权限。 | `servers.getFirewall(id)` | `GET /api/system/servers/:id/firewall`<br />`server:read` |
+| 列出向当前组织提供服务器结账的提供方与区域。列表为空表示该安装没有购买提供方。 | 仅 HTTP | `GET /api/system/servers/purchase-providers`<br />`server:read` |
+| 为列出的提供方与区域创建一个托管结账链接。需要组织管理员使用已登录的浏览器会话。 | 仅 HTTP | `POST /api/system/servers/purchase-link`<br />`billing:admin` |
 
 ### 旧版网络 URL
 
 | 操作 | SDK | REST API |
 | --- | --- | --- |
-| `POST /api/system/networks/preparations` 的兼容别名。 | 仅 HTTP | `POST /api/system/clusters/network-preparations`<br />`server:admin` · 自托管 |
-| `GET /api/system/networks/preparations/:preparationId` 的兼容别名。 | 仅 HTTP | `GET /api/system/clusters/network-preparations/:preparationId`<br />`server:read` · 自托管 |
-| `DELETE /api/system/networks/preparations/:preparationId` 的兼容别名。 | 仅 HTTP | `DELETE /api/system/clusters/network-preparations/:preparationId`<br />`server:admin` · 自托管 |
-| `DELETE /api/system/networks/preparations/:preparationId/members/:serverId` 的兼容别名。 | 仅 HTTP | `DELETE /api/system/clusters/network-preparations/:preparationId/members/:serverId`<br />`server:admin` · 自托管 |
-| `DELETE /api/system/networks/operations/:operationId/members/:serverId` 的兼容别名。 | 仅 HTTP | `DELETE /api/system/clusters/network-operations/:operationId/members/:serverId`<br />`server:admin` · 自托管 |
-| `GET /api/system/networks/preparations` 的兼容别名。 | 仅 HTTP | `GET /api/system/clusters/network-preparations`<br />`server:read` · 自托管 |
-| `GET /api/system/networks/preparations/:preparationId/stream` 的兼容别名。 | 仅 HTTP | `GET /api/system/clusters/network-preparations/:preparationId/stream`<br />`server:read` · 自托管 |
-| `GET /api/system/networks/operations/:operationId/stream` 的兼容别名。 | 仅 HTTP | `GET /api/system/clusters/network-operations/:operationId/stream`<br />`server:read` · 自托管 |
-| `GET /api/system/networks/stream` 的兼容别名。 | 仅 HTTP | `GET /api/system/clusters/stream`<br />`server:read` · 自托管 |
-| `POST /api/system/networks/plans` 的兼容别名。 | 仅 HTTP | `POST /api/system/clusters/network-plans`<br />`server:admin` · 自托管 |
-| `GET /api/system/networks/operations/:operationId` 的兼容别名。 | 仅 HTTP | `GET /api/system/clusters/network-operations/:operationId`<br />`server:read` · 自托管 |
-| `POST /api/system/networks/operations/:operationId/apply` 的兼容别名。 | 仅 HTTP | `POST /api/system/clusters/network-operations/:operationId/apply`<br />`server:admin` · 自托管 |
-| `DELETE /api/system/networks/operations/:operationId` 的兼容别名。 | 仅 HTTP | `DELETE /api/system/clusters/network-operations/:operationId`<br />`server:admin` · 自托管 |
-| `PATCH /api/system/networks/preparations/:preparationId/connections` 的兼容别名。 | 仅 HTTP | `PATCH /api/system/clusters/network-preparations/:preparationId/connections`<br />`server:admin` · 自托管 |
+| `POST /api/system/networks/preparations` 的兼容别名。 | 仅 HTTP | `POST /api/system/clusters/network-preparations`<br />`server:admin` |
+| `GET /api/system/networks/preparations/:preparationId` 的兼容别名。 | 仅 HTTP | `GET /api/system/clusters/network-preparations/:preparationId`<br />`server:read` |
+| `DELETE /api/system/networks/preparations/:preparationId` 的兼容别名。 | 仅 HTTP | `DELETE /api/system/clusters/network-preparations/:preparationId`<br />`server:admin` |
+| `DELETE /api/system/networks/preparations/:preparationId/members/:serverId` 的兼容别名。 | 仅 HTTP | `DELETE /api/system/clusters/network-preparations/:preparationId/members/:serverId`<br />`server:admin` |
+| `DELETE /api/system/networks/operations/:operationId/members/:serverId` 的兼容别名。 | 仅 HTTP | `DELETE /api/system/clusters/network-operations/:operationId/members/:serverId`<br />`server:admin` |
+| `GET /api/system/networks/preparations` 的兼容别名。 | 仅 HTTP | `GET /api/system/clusters/network-preparations`<br />`server:read` |
+| `GET /api/system/networks/preparations/:preparationId/stream` 的兼容别名。 | 仅 HTTP | `GET /api/system/clusters/network-preparations/:preparationId/stream`<br />`server:read` |
+| `GET /api/system/networks/operations/:operationId/stream` 的兼容别名。 | 仅 HTTP | `GET /api/system/clusters/network-operations/:operationId/stream`<br />`server:read` |
+| `GET /api/system/networks/stream` 的兼容别名。 | 仅 HTTP | `GET /api/system/clusters/stream`<br />`server:read` |
+| `POST /api/system/networks/plans` 的兼容别名。 | 仅 HTTP | `POST /api/system/clusters/network-plans`<br />`server:admin` |
+| `GET /api/system/networks/operations/:operationId` 的兼容别名。 | 仅 HTTP | `GET /api/system/clusters/network-operations/:operationId`<br />`server:read` |
+| `POST /api/system/networks/operations/:operationId/apply` 的兼容别名。 | 仅 HTTP | `POST /api/system/clusters/network-operations/:operationId/apply`<br />`server:admin` |
+| `DELETE /api/system/networks/operations/:operationId` 的兼容别名。 | 仅 HTTP | `DELETE /api/system/clusters/network-operations/:operationId`<br />`server:admin` |
+| `PATCH /api/system/networks/preparations/:preparationId/connections` 的兼容别名。 | 仅 HTTP | `PATCH /api/system/clusters/network-preparations/:preparationId/connections`<br />`server:admin` |
 
 {/* api-operations:end */}

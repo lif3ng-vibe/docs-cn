@@ -1,0 +1,109 @@
+---
+title: access invitations
+description: openship access invitations 的命令、参数与选项。
+cliGroup: openship access invitations
+---
+
+示例请参见[工作流指南](/docs/cli/access)。`--json` 等全局 flag 放在命令之前；参见[全局选项](/docs/cli/reference#全局选项)。
+
+## openship access invitations
+
+管理工作区邀请
+
+```text
+openship access invitations [options] [command]
+```
+
+| 子命令 | 用途 |
+| --- | --- |
+| [`list`](/docs/cli/reference/access/invitations#openship-access-invitations-list) | 列出待处理的邀请 |
+| [`create <file>`](/docs/cli/reference/access/invitations#openship-access-invitations-create) | 邀请一名成员，可附带资源授权 |
+| [`accept <id>`](/docs/cli/reference/access/invitations#openship-access-invitations-accept) | 接受一个工作区邀请 |
+| [`reject <id>`](/docs/cli/reference/access/invitations#openship-access-invitations-reject) | 拒绝一个工作区邀请 |
+| [`cancel <id>`](/docs/cli/reference/access/invitations#openship-access-invitations-cancel) | 取消一个工作区邀请 |
+| [`resend [options] <id>`](/docs/cli/reference/access/invitations#openship-access-invitations-resend) | 重发一个已有的邀请 |
+| [`materialize <id>`](/docs/cli/reference/access/invitations#openship-access-invitations-materialize) | 从已接受的邀请中恢复资源授权 |
+
+## openship access invitations accept
+
+接受一个工作区邀请
+
+```text
+openship access invitations accept [options] <id>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | 邀请 ID |
+
+## openship access invitations cancel
+
+取消一个工作区邀请
+
+```text
+openship access invitations cancel [options] <id>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | 邀请 ID |
+
+## openship access invitations create
+
+邀请一名成员，可附带资源授权
+
+```text
+openship access invitations create [options] <file>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `file` | 包含 email、可选 role、grants 与 delivery 的 JSON 邀请 |
+
+## openship access invitations list
+
+列出待处理的邀请
+
+```text
+openship access invitations list [options]
+```
+
+## openship access invitations materialize
+
+从已接受的邀请中恢复资源授权
+
+```text
+openship access invitations materialize [options] <id>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | 已接受的邀请 ID |
+
+## openship access invitations reject
+
+拒绝一个工作区邀请
+
+```text
+openship access invitations reject [options] <id>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | 邀请 ID |
+
+## openship access invitations resend
+
+重发一个已有的邀请
+
+```text
+openship access invitations resend [options] <id>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | 邀请 ID |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--delivery <mode>` | email \| link |

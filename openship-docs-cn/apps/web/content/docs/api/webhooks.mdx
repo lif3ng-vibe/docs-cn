@@ -38,6 +38,7 @@ curl -X POST "$OPENSHIP_URL/api/projects/proj_123/incoming-webhooks" \
 | `name` | 显示名称；默认为 `Webhook`。 |
 | `authMode` | `token`（默认）、`hmac` 或 `none`；`none` 不允许用于任务。 |
 | `actionConfig.serviceId` / `serviceIds` | 把部署动作限定到本项目内的服务。 |
+| `actionConfig.acceptComposeChanges` | 接受当前 Compose 源作为本次部署已审核的版本。不传时，发生变化的 Compose 文件会以 `COMPOSE_REVIEW_REQUIRED`（HTTP 409）阻断部署，投递记录会列出新增、变更与移除的服务。 |
 | `actionConfig.jobKey` | 任务动作必填。 |
 
 返回的 hook 包含其 URL，以及在授权情形下的机密。请安全保管该机密。
@@ -78,6 +79,10 @@ curl -X POST "$OPENSHIP_URL/api/projects/proj_123/incoming-webhooks/hook_123/inv
 `deliveries(projectId)` 列出一个项目的事件。`hookDeliveries(projectId, hookId)` 选定一个 hook；
 `listDeliveries()` 列出所选组织内可见的事件。分页在选定页面之前就先过滤访问权限。
 
+失败的投递会在投递记录中记录底层失败原因。在控制台里，最近的投递显示在项目的 **Webhooks** 标签页上，失败行可以展开查看记录的错误文本（以及被拒部署中发生变化的 Compose 服务）。投递也可以通过 CLI（`openship webhook deliveries --project <id>`）或 `GET /api/projects/:id/webhook-deliveries` 检查。
+
+当一条接收式 Webhook 在动作内部执行失败时，HTTP 响应会返回状态 `502`，响应体中带机器可读的错误码（例如 `{"error":"Action failed","code":"COMPOSE_REVIEW_REQUIRED"}`）。认证失败与 hook 缺失返回不透明的 `404 {"error":"Not found"}`，使有效的 hook ID 无法被探测。
+
 ## 分发服务商 Webhook
 
 ```
@@ -92,6 +97,7 @@ POST /api/webhooks/:provider
 | `X-Hub-Signature-256` | 原始请求体的 HMAC-SHA256（`sha256=…`）。必填——缺失或不匹配即被拒绝。 |
 | `X-GitHub-Event` | 事件类型（`push`、`installation`、`check_run`、`ping`……）。决定走哪个 handler。 |
 | `X-GitHub-Delivery` | 唯一的投递 id。用于幂等——同一个重投的 id 只被认领一次，重复即丢弃。 |
+| `X-GitHub-Hook-ID` | 稳定的 Webhook 身份，用于区分投递速率限制；它不能替代签名校验。 |
 
 分发器：
 
@@ -120,6 +126,16 @@ GitHub 投递使用**按项目维度**的机密校验。分发器先在载荷中
 installation/ping 事件），则回退到实例的 `GITHUB_WEBHOOK_SECRET`。解析不出机密的投递无法被校验，
 会被拒绝——不存在不签名的通路，自托管也不例外。
 
+### 投递限制
+
+Webhook 入站对每个端点与源 IP 允许每分钟 120 个请求。接收式 hook 与
+备份凭据有各自独立的配额。GitHub hook 在提供 `X-GitHub-Hook-ID` 时使用它；没有可用
+hook ID 的投递共享该服务商端点的配额。查询字符串与投递 ID 不会重置配额。
+
+另一个每分钟每源 IP 6,000 个请求的独立上限约束全部 Webhook
+端点上的洪水。`429` 响应带有 `Retry-After` 与 `X-RateLimit-*` 请求头。请等待指示的
+间隔再重试；认证与签名校验仍然必需。
+
 ### 服务商注册
 
 `github` 在分发器启动时即注册，因此 `POST /api/webhooks/github` 始终可用。`stripe`
@@ -140,6 +156,8 @@ installation/ping 事件），则回退到实例的 `GITHUB_WEBHOOK_SECRET`。�
   组织所有者（即 GitHub App 安装的属主）审计。
 - **按服务智能路由**。对 monorepo/compose 项目，push 中变更的文件决定哪些
   服务需要重建；无关的 push 可以完全跳过。单应用项目始终重建。“下次重建所有服务”的待处理标志会强制完整部署一次。
+- **排在运行中的部署之后**。当 push 到达时其项目正在部署，它会被记录为
+  `queued`，并在那次部署完成后执行部署。排队的 push 会折叠到最新提交。
 - **幂等。**`X-GitHub-Delivery` id 会被持久认领，因此 at-least-once 的同一 push 重投会被丢弃，而不是部署两次。
 - **Cloud 转发**。在自托管机器上，若没有本地项目匹配，但该仓库/分支属于一个已关联的 **cloud** 项目，push 会被转发到 Openship Cloud，让云端副本重新部署。
 

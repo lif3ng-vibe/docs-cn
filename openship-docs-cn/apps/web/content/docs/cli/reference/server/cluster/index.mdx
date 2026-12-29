@@ -1,0 +1,95 @@
+---
+title: server cluster
+description: openship server cluster 的命令、参数与选项。
+cliGroup: openship server cluster
+---
+
+示例请参见[工作流指南](/docs/cli/self-host)。`--json` 等全局 flag 放在命令之前；参见[全局选项](/docs/cli/reference#全局选项)。
+
+## openship server cluster
+
+管理计算集群、扩缩容运行时与副本存储
+
+```text
+openship server cluster [options] [command]
+```
+
+| 子命令 | 用途 |
+| --- | --- |
+| [`list`](/docs/cli/reference/server/cluster#openship-server-cluster-list) | 列出计算集群 |
+| [`get <id>`](/docs/cli/reference/server/cluster#openship-server-cluster-get) | 读取集群成员与扩缩容就绪状态 |
+| [`create [options] [file]`](/docs/cli/reference/server/cluster#openship-server-cluster-create) | 在既有私有网络上创建计算集群 |
+| [`update [options] [file]`](/docs/cli/reference/server/cluster#openship-server-cluster-update) | 按所审阅的修订版本变更集群成员 |
+| [`remove [options] <id>`](/docs/cli/reference/server/cluster#openship-server-cluster-remove) | 按当前修订版本移除未使用的计算集群 |
+| [`runtime`](/docs/cli/reference/server/cluster/runtime#openship-server-cluster-runtime) | 安装或恢复共享的扩缩容运行时 |
+| [`storage`](/docs/cli/reference/server/cluster/storage#openship-server-cluster-storage) | 管理集群副本存储及其备份目标 |
+
+## openship server cluster create
+
+在既有私有网络上创建计算集群
+
+```text
+openship server cluster create [options] [file]
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `file` | JSON 输入文件，或用 `-` 表示 stdin |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--schema` | 打印接受的 JSON schema，不发起请求 |
+
+## openship server cluster get
+
+读取集群成员与扩缩容就绪状态
+
+```text
+openship server cluster get [options] <id>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | 计算集群 ID |
+
+## openship server cluster list
+
+列出计算集群
+
+```text
+openship server cluster list [options]
+```
+
+## openship server cluster remove
+
+按当前修订版本移除未使用的计算集群
+
+```text
+openship server cluster remove [options] <id>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | 计算集群 ID |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--revision <number>` | `cluster get` 返回的修订版本 |
+| `-y, --yes` | 确认移除集群 |
+
+## openship server cluster update
+
+按所审阅的修订版本变更集群成员
+
+```text
+openship server cluster update [options] [file]
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `file` | JSON 输入文件，或用 `-` 表示 stdin |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--schema` | 打印接受的 JSON schema，不发起请求 |
+| `-y, --yes` | 确认此操作 |

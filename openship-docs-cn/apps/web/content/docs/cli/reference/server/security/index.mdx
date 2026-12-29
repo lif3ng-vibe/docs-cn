@@ -1,0 +1,94 @@
+---
+title: server security
+description: openship server security 的命令、参数与选项。
+cliGroup: openship server security
+---
+
+示例请参见[工作流指南](/docs/cli/self-host)。`--json` 等全局 flag 放在命令之前；参见[全局选项](/docs/cli/reference#全局选项)。
+
+## openship server security
+
+查看服务器安全公告并审阅主机维护执行记录
+
+```text
+openship server security [options] [command]
+```
+
+| 子命令 | 用途 |
+| --- | --- |
+| [`get <id>`](/docs/cli/reference/server/security#openship-server-security-get) | 读取缓存的检查结果与检查结果的新鲜度 |
+| [`check <id>`](/docs/cli/reference/server/security#openship-server-security-check) | 检查主机但不安装软件包 |
+| [`runs <id>`](/docs/cli/reference/server/security#openship-server-security-runs) | 读取该服务器的补丁与重启历史 |
+| [`plan [options] <id> [file]`](/docs/cli/reference/server/security#openship-server-security-plan) | 审阅确切的软件包变更或一次内核重启；包规划会刷新 APT 索引 |
+| [`apply [options] <id> [file]`](/docs/cli/reference/server/security#openship-server-security-apply) | 应用已审阅的会过期令牌并返回一个服务器运行 ID |
+
+## openship server security apply
+
+应用已审阅的会过期令牌并返回一个服务器运行 ID
+
+```text
+openship server security apply [options] <id> [file]
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | 资源 ID |
+| `file` | JSON 输入文件，或用 `-` 表示 stdin |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--schema` | 打印接受的 JSON schema，不发起请求 |
+| `-y, --yes` | 确认此操作 |
+
+## openship server security check
+
+检查主机但不安装软件包
+
+```text
+openship server security check [options] <id>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | 服务器 ID |
+
+## openship server security get
+
+读取缓存的检查结果与检查结果的新鲜度
+
+```text
+openship server security get [options] <id>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | 服务器 ID |
+
+## openship server security plan
+
+审阅确切的软件包变更或一次内核重启；包规划会刷新 APT 索引
+
+```text
+openship server security plan [options] <id> [file]
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | 资源 ID |
+| `file` | JSON 输入文件，或用 `-` 表示 stdin |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--schema` | 打印接受的 JSON schema，不发起请求 |
+
+## openship server security runs
+
+读取该服务器的补丁与重启历史
+
+```text
+openship server security runs [options] <id>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | 服务器 ID |

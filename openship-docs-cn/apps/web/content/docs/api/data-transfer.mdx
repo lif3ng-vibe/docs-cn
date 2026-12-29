@@ -5,11 +5,29 @@ description: 导出、审阅并导入安装或项目数据。
 
 import { TypeTable } from 'fumadocs-ui/components/type-table';
 
-## 团队模式迁移
+## 实例位置
 
-按以下三条路径之一将单用户实例迁入团队模式（team mode），也可以反向迁回。这四条路由都要求组织管理员（org admin/owner）身份，并且除非 `teamMode === "single_user"`，否则拒绝（**409**）。参见 [cloud connect / 迁移指南](/docs/guides/cloud-connect-migration)。
+使用**设置 → 实例 → 实例位置**把整个控制器在桌面端（Desktop）与一台服务器之间搬迁。`/api/system/instance/*` 在两个方向上都使用同一个持久交接（handoff）：暂停并清空源实例、校验加密快照、退役源实例，然后激活接收方。恢复使用同一份已保存的快照；它绝不会重新激活过期的源数据。这些操作要求实例管理员，而配对一台桌面端只授予其登录用户既有的权限。
 
-预检与启动（路径 A——你自己的服务器）共用一个请求体：
+`POST /api/system/instance/provision` 接受 `{ serverId, access: "desktop" | "browser", domain: { kind: "custom" | "free", hostname }, confirmed: true }`。
+可选的 `mapping` 包含
+`sourceServerId` 与 `connectionServerId`，用于一条到源主机的、经过校验的 SSH 连接。
+常规部署引擎会安装兼容的 API 镜像并带持久化存储；`browser`
+还会安装控制台。服务器准备完成后才会暂停源实例。
+
+前置要求、凭据处理、API 地址、取消与恢复参见[迁移你的 Openship 实例](/docs/guides/migrate-control-plane)。下文的归档导入用于数据恢复，不会退役另一台控制器。
+
+## 更早的团队模式迁移端点
+
+这些路由保留给仍在使用更早团队模式工作流的客户端，并要求**实例管理员**。新的实例搬迁使用上文的交接。正向请求要求
+`teamMode === "single_user"`；切回要求实例此前处于团队模式。
+
+`POST /api/system/migration/start`、`client.instance.migrateToServer()` 与
+`openship system migration start` 保持禁用状态，返回 **501 `SERVER_MIGRATION_UNAVAILABLE`**。
+它们不会启动新的交接，也不会复制任何数据。请使用**设置 → 实例 → 实例位置**
+查看目的地并确认搬迁。
+
+更早的预检端点与这个已禁用的启动端点共用一个请求体：
 
 ```
 POST /api/system/migration/start
@@ -23,7 +41,7 @@ POST /api/system/migration/start
 />
 
 - `POST /api/system/migration/start-cloud`——路径 B，迁移到 Openship Cloud。请求体：`{ allowNonEmptyTarget?: boolean }`。
-- `POST /api/system/migration/start-tunnel`——路径 C，通过一条 edge 隧道暴露。请求体：`{ slug: string }`（必填）。
+- `POST /api/system/migration/start-tunnel` 返回 HTTP 410（`HOSTED_TUNNEL_RETIRED`）。旧的隧道实例数据仍保留在本地。请使用切回来清除已保存的隧道设置。
 - `POST /api/system/migration/switch-back`——反向执行以上任一路径。请求体：`{ abandonRemote?: boolean }`。
 
 <Callout title="切换回来会切断队友的访问" type="warn">
@@ -77,32 +95,74 @@ POST /api/system/data-transfer/import
 `PROJECT_IMPORT_REQUIRES_REVIEW`**；整实例 merge 的冲突返回 **409 `PK_COLLISION`**。要解决项目冲突，请选择项目范围并指定明确的 overwrite 选项。并发的迁移/导入返回 **503 `BUSY`**。
 </Callout>
 
-## 操作
+## SDK 与 CLI
+
+远端 `client.instance.previewExport`、`exportData` 与 `importData` 使用既有的实例管理员 handler。绑定组织或限定作用域的凭据无法通过省略其组织来导出其他工作区。响应丢失时，SDK 不会自动重试一次导入。
+
+```ts
+const preview = await client.instance.previewExport();
+const archive = await client.instance.exportData();
+// Store privately: current exports include plaintext credentials.
+const result = await destination.instance.importData({ file: archive, mode: "merge" });
+```
+
+SDK 中的导入要求显式的 `mode`。`selection` 支持项目 ID、冲突选择、服务器映射与包含的资源。数据库行与密钥信封对客户端是不透明的；归档校验与恢复由控制器负责。
+
+JSON 导出/导入使用 `openship system data-transfer`。直传配对与分块上传仍是控制台的恢复协议。旧版 `instance` 团队模式迁移调用保留 API 的能力限制；`migrations` 是独立的工作负载搬移/复制 API。
 
 {/* api-operations:start */}
 
-| 操作 | REST API |
-| --- | --- |
-| 接收一次已授权直传的一个分块。 | `PUT /api/system/data-transfer/direct/chunk/:sessionId/:index`<br />`Handler authentication` · 自托管 |
-| 收尾一次已接收的直传并流式输出进度。 | `POST /api/system/data-transfer/direct/chunk/:sessionId/finalize/stream`<br />`Handler authentication` · 自托管 |
-| 保持直传分块会话存活。 | `POST /api/system/data-transfer/direct/chunk/:sessionId/heartbeat`<br />`Handler authentication` · 自托管 |
-| 打开一次直传分块上传。 | `POST /api/system/data-transfer/direct/chunk/init`<br />`Handler authentication` · 自托管 |
-| 接收一次直传的整实例传输。 | `POST /api/system/data-transfer/direct/receive`<br />`Handler authentication` · 自托管 |
-| 把一个实例发送到已授权目标。 | `POST /api/system/data-transfer/direct/send`<br />`settings:admin` · 自托管 |
-| 把一个实例发送到已授权目标并流式输出进度。 | `POST /api/system/data-transfer/direct/send/stream`<br />`settings:admin` · 自托管 |
-| 创建一个直传会话。 | `POST /api/system/data-transfer/direct/session`<br />`settings:admin` · 自托管 |
-| 导出实例或所选项目（实例管理员）。 | `POST /api/system/data-transfer/export`<br />`settings:admin` · 自托管 |
-| 导入一个导出文件，≤500 MB，可指定范围与冲突选项（实例管理员）。 | `POST /api/system/data-transfer/import`<br />`settings:admin` · 自托管 |
-| 打开一个分块文件导入会话。 | `POST /api/system/data-transfer/import/session`<br />`settings:admin` · 自托管 |
-| 上传一个文件导入分块。 | `PUT /api/system/data-transfer/import/session/:sessionId/chunk/:index`<br />`settings:admin` · 自托管 |
-| 应用一次已审阅的文件导入并流式输出进度。 | `POST /api/system/data-transfer/import/session/:sessionId/finalize/stream`<br />`settings:admin` · 自托管 |
-| 预览一个已上传文件的所选范围、冲突与服务器映射。 | `POST /api/system/data-transfer/import/session/:sessionId/preview`<br />`settings:admin` · 自托管 |
-| 列出可导出的项目与实例数据行数（实例管理员）。 | `GET /api/system/data-transfer/preview`<br />`settings:admin` · 自托管 |
-| 预览一个项目选择及其依赖（实例管理员）。 | `POST /api/system/data-transfer/preview`<br />`settings:admin` · 自托管 |
-| 团队迁移就绪检查（只读）。 | `POST /api/system/migration/preflight`<br />`settings:admin` · 自托管 |
-| 将单用户迁移到 → 你自己的远端服务器。 | `POST /api/system/migration/start`<br />`settings:admin` · 自托管 |
-| 迁移到 → Openship Cloud。 | `POST /api/system/migration/start-cloud`<br />`settings:admin` · 自托管 |
-| 通过一条 edge 隧道暴露本实例。 | `POST /api/system/migration/start-tunnel`<br />`settings:admin` · 自托管 |
-| 反向迁移回单用户模式。 | `POST /api/system/migration/switch-back`<br />`settings:admin` · 自托管 |
+### HTTP 端点
+
+| 操作 | SDK | REST API |
+| --- | --- | --- |
+| 团队迁移就绪检查（只读）。 | `instance.preflightMigration(input)`<br />远端客户端 | `POST /api/system/migration/preflight`<br />`settings:admin` · 自托管 |
+| 更早的服务器迁移（501 不可用；请使用实例位置）。 | `instance.migrateToServer(input)`<br />远端客户端 | `POST /api/system/migration/start`<br />`settings:admin` · 自托管 |
+| 迁移到 → Openship Cloud。 | `instance.migrateToCloud(input?)`<br />远端客户端 | `POST /api/system/migration/start-cloud`<br />`settings:admin` · 自托管 |
+| 托管 Edge 隧道已退役（HTTP 410）。 | `instance.exposeTunnel(input)`<br />远端客户端 | `POST /api/system/migration/start-tunnel`<br />`settings:admin` · 自托管 |
+| 反向迁移回单用户模式。 | `instance.switchBack(input?)`<br />远端客户端 | `POST /api/system/migration/switch-back`<br />`settings:admin` · 自托管 |
+| 预览一个项目选择及其依赖（实例管理员）。 | `instance.previewExport(input?)`<br />远端客户端 | `POST /api/system/data-transfer/preview`<br />`settings:admin` · 自托管 |
+| 导出实例或所选项目（实例管理员）。 | `instance.exportData(input?)`<br />远端客户端 | `POST /api/system/data-transfer/export`<br />`settings:admin` · 自托管 |
+| 导入一个导出文件，≤500 MB，可指定范围与冲突选项（实例管理员）。 | `instance.importData(input)`<br />远端客户端 | `POST /api/system/data-transfer/import`<br />`settings:admin` · 自托管 |
+| 接收一次已授权直传的一个分块。 | 仅 HTTP | `PUT /api/system/data-transfer/direct/chunk/:sessionId/:index`<br />`Handler authentication` · 自托管 |
+| 收尾一次已接收的直传并流式输出进度。 | 仅 HTTP | `POST /api/system/data-transfer/direct/chunk/:sessionId/finalize/stream`<br />`Handler authentication` · 自托管 |
+| 保持直传分块会话存活。 | 仅 HTTP | `POST /api/system/data-transfer/direct/chunk/:sessionId/heartbeat`<br />`Handler authentication` · 自托管 |
+| 打开一次直传分块上传。 | 仅 HTTP | `POST /api/system/data-transfer/direct/chunk/init`<br />`Handler authentication` · 自托管 |
+| 接收一次直传的整实例传输。 | 仅 HTTP | `POST /api/system/data-transfer/direct/receive`<br />`Handler authentication` · 自托管 |
+| 把一个实例发送到已授权目标。 | 仅 HTTP | `POST /api/system/data-transfer/direct/send`<br />`settings:admin` · 自托管 |
+| 把一个实例发送到已授权目标并流式输出进度。 | 仅 HTTP | `POST /api/system/data-transfer/direct/send/stream`<br />`settings:admin` · 自托管 |
+| 创建一个直传会话。 | 仅 HTTP | `POST /api/system/data-transfer/direct/session`<br />`settings:admin` · 自托管 |
+| 打开一个分块文件导入会话。 | 仅 HTTP | `POST /api/system/data-transfer/import/session`<br />`settings:admin` · 自托管 |
+| 上传一个文件导入分块。 | 仅 HTTP | `PUT /api/system/data-transfer/import/session/:sessionId/chunk/:index`<br />`settings:admin` · 自托管 |
+| 应用一次已审阅的文件导入并流式输出进度。 | 仅 HTTP | `POST /api/system/data-transfer/import/session/:sessionId/finalize/stream`<br />`settings:admin` · 自托管 |
+| 预览一个已上传文件的所选范围、冲突与服务器映射。 | 仅 HTTP | `POST /api/system/data-transfer/import/session/:sessionId/preview`<br />`settings:admin` · 自托管 |
+| 列出可导出的项目与实例数据行数（实例管理员）。 | 仅 HTTP | `GET /api/system/data-transfer/preview`<br />`settings:admin` · 自托管 |
+
+### 实例位置
+
+| 操作 | SDK | REST API |
+| --- | --- | --- |
+| 为一个仅 API 的实例显示连接说明。 | 仅 HTTP | `GET /`<br />`Handler authentication` · 自托管 |
+| 显示如何通过桌面端登录一个仅 API 的实例。 | 仅 HTTP | `GET /login`<br />`Handler authentication` · 自托管 |
+| 显示要在桌面端打开的邀请地址；不暴露任何邀请数据。 | 仅 HTTP | `GET /accept-invite/:id`<br />`Handler authentication` · 自托管 |
+| 读取本安装的控制器角色与交接进度（实例管理员或受信任的桌面端恢复）。 | 仅 HTTP | `GET /api/system/instance`<br />`Handler authentication` · 自托管 |
+| 读取活动安装的身份与协议版本，不含账号数据。 | 仅 HTTP | `GET /api/system/instance/identity`<br />`Handler authentication` · 自托管 |
+| 搬迁之前检查可迁移凭据与源主机绑定（实例管理员，只读）。 | 仅 HTTP | `POST /api/system/instance/preflight`<br />`settings:admin` · 自托管 |
+| 为一次整实例交接创建一个十分钟时效的源或接收方能力（实例管理员）。 | 仅 HTTP | `POST /api/system/instance/offer`<br />`settings:admin` · 自托管 |
+| 使用另一实例的码启动一次已评审的搬迁；既有工作负载留在各自主机上。 | 仅 HTTP | `POST /api/system/instance/move`<br />`settings:admin` · 自托管 |
+| 通过常规部署引擎在所选服务器上部署仅 API 或 API 加控制台，然后交接控制权。 | 仅 HTTP | `POST /api/system/instance/provision`<br />`settings:admin` · 自托管 |
+| 恢复已保存的交接；已退役的源绝不会回退到其过期数据。 | 仅 HTTP | `POST /api/system/instance/resume`<br />`Handler authentication` · 自托管 |
+| 在退役之前取消，并只在源实例确认之后恢复接收方。 | 仅 HTTP | `POST /api/system/instance/cancel`<br />`Handler authentication` · 自托管 |
+| 用一次性设备码连接桌面端，不复制实例数据。 | 仅 HTTP | `POST /api/system/instance/connect`<br />`settings:admin` · 自托管 |
+| 把桌面端连接到一个已确认的 API 地址；仍需远程登录。 | 仅 HTTP | `POST /api/system/instance/connect-address`<br />`settings:admin` · 自托管 |
+| 恢复一个无关的、已暂停的本地实例；已迁移的源必须使用反向交接。 | 仅 HTTP | `POST /api/system/instance/disconnect`<br />`settings:admin` · 自托管 |
+| 用远程管理员授权把最新的远端实例拉回桌面端。 | 仅 HTTP | `POST /api/system/instance/return`<br />`settings:admin` · 自托管 |
+| 把当前桌面端数据搬回之前配对的服务器安装。 | 仅 HTTP | `POST /api/system/instance/move-previous`<br />`settings:admin` · 自托管 |
+| 为已登录用户自己的权限签发一个十分钟设备码。 | 仅 HTTP | `POST /api/system/instance/pair`<br />`Handler authentication` · 自托管 |
+| 原子化地把一次性码兑换为其签发用户的远端设备会话。 | 仅 HTTP | `POST /api/system/instance/pair/claim`<br />`Handler authentication` · 自托管 |
+| 用安装密钥把一个已置备的接收方绑定到一个交接；不激活它。 | 仅 HTTP | `POST /api/system/instance/bootstrap`<br />`Handler authentication` · 自托管 |
+| 以能力认证执行 bind、freeze、stage、prepare、retire、activate、complete 或 abort；激活要求源退役证明。 | 仅 HTTP | `POST /api/system/instance/peer/:id/:action`<br />`Handler authentication` · 自托管 |
+| 为已绑定的交接下载一个经过认证的加密快照分块。 | 仅 HTTP | `GET /api/system/instance/peer/:id/chunks/:index`<br />`Handler authentication` · 自托管 |
+| 为已绑定的接收方校验并存储一个加密快照分块。 | 仅 HTTP | `PUT /api/system/instance/peer/:id/chunks/:index`<br />`Handler authentication` · 自托管 |
 
 {/* api-operations:end */}

@@ -1,5 +1,6 @@
 {
   "title": "安全",
+  "icon": "shield-check",
   "pages": [
     "permissions",
     "isolation",

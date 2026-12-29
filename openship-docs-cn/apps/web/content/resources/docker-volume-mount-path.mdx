@@ -1,0 +1,41 @@
+---
+title: "为什么 Docker 重新部署之后，上传的文件就不见了"
+description: "用一个一次性卷和两个小文件，验证哪条路径能在容器替换后幸存。"
+date: "2026-12-16"
+category: "Docker"
+imageAlt: "/data 里的文件在容器替换后幸存，/tmp 里的文件消失了"
+author: "Openship 团队"
+---
+
+一次成功的上传只能证明应用能写文件，却说明不了文件落在哪儿。一个挂载在 `/data` 的卷，保不住写到 `/app/uploads` 的文件——除非那个目录真的落在挂载点之内。
+
+## 换掉容器，留下卷
+
+在开发用 Docker 宿主机上的同一个 shell 里运行这些命令。第一条命令以生成的名字创建一个新卷。第一个容器在挂载点内写一个文件，在它临时的可写层里写另一个。两个容器退出时都会自我删除。
+
+```sh
+vol=$(docker volume create) &&
+docker run --rm -v "$vol:/data" alpine:3.21 sh -c '
+  echo saved > /data/photo
+  echo transient > /tmp/photo
+' &&
+docker run --rm -v "$vol:/data:ro" alpine:3.21 sh -c '
+  cat /data/photo
+  test -f /tmp/photo || echo missing
+' &&
+docker volume rm "$vol"
+```
+
+## 改挂载之前先读懂证据
+
+预期第二个容器会先打印 `saved`，再打印 `missing`。如果只是重启第一个容器，那是个糟糕的测试，因为重启通常会保留可写层。而第二个容器拿到的是全新的可写层。
+
+## 旧文件还在，只是被盖住了
+
+把一个目录挂载到已有文件之上，会盖住原先的内容。新卷也可能从镜像里被填充。镜像里自带的示例文件会让持久化测试不可靠。改用真实应用上传一个名字独一无二的文件。
+
+在真实服务器上替换容器之前，先记下配置的上传路径、现有的挂载源与目的地，以及应用使用的账号。把现有文件和卷都备份一遍。如果旧容器仍是唯一存放上传文件的地方，任何重新部署之前先复制一份。
+
+[在 OpenShip 里选一个持久化路径](/docs/guides/persistent-storage)
+
+参考 · [Docker · 卷](https://docs.docker.com/engine/storage/volumes/)

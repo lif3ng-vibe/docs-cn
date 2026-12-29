@@ -43,12 +43,15 @@ import { TypeTable } from 'fumadocs-ui/components/type-table';
     id: { type: 'string', description: '稳定的 kebab-case slug。必须与文件名一致，且全局唯一。', required: true },
     name: { type: 'string', description: '目录中显示的名称。', required: true },
     description: { type: 'string', description: '目录卡片上的一行简介。', required: true },
+    marketplace: { type: 'AppMarketplaceContent', description: '可选的公开功能简介与 Markdown 文章。仅用于展示；绝不改变安装行为。' },
     kind: { type: '"template" | "flow"', description: 'template 实例化服务；flow 指向专属向导。', required: true },
     logo: { type: 'string', description: 'simpleicons slug，或映射到内置 SVG 的 id。参见添加应用。', required: true },
     category: { type: '"backend" | "database" | "cms" | "mail" | "analytics" | "automation" | "other"', description: '目录分组。封闭枚举——未知值校验失败。', required: true },
     tags: { type: 'string[]', description: '自由格式的关键词，用于目录搜索。' },
     framework: { type: 'string', description: '所建项目的技术栈 slug。template 应用通常为 "docker-compose"。' },
     services: { type: 'TemplateServiceSpec[]', description: '要运行的容器。template 应用实践中必填。' },
+    supportsCloud: { type: 'boolean', description: '默认 true。仅限自托管的应用设为 false。安装器会在创建项目之前拒绝云托管目标。需要 schemaVersion 2。' },
+    gpu: { type: '"recommended" | "required"', description: 'NVIDIA GPU 放置。recommended 提供 CPU 或 NVIDIA 两种模式；带 GPU 请求的服务默认为 required。需要 schemaVersion 2。' },
     configFields: { type: 'AppConfigField[]', description: '机器生成或派生的环境变量。绝不渲染为表单输入。' },
     flowHref: { type: 'string', description: 'kind:"flow" 专用——专属向导的内部路由。必须以 "/" 开头。' },
     settings: { type: 'AppSettingGroup[]', description: '精选设置表单，以及安装向导的输入项。' },
@@ -72,6 +75,30 @@ import { TypeTable } from 'fumadocs-ui/components/type-table';
   }}
 />
 
+## 公共应用页
+
+公开的[应用目录页](/apps)与安装器使用同一份目录。`name`、`description`、`logo`、`category` 和 `tags` 构成它的卡片与搜索。`unlisted` 条目保持隐藏；`available: false` 条目显示为"即将推出"，且没有安装按钮。部署设置与生成的机密绝不会进入网站的客户端数据。
+
+为应用详情页添加可选的 `marketplace` 内容：
+
+```json
+{
+  "marketplace": {
+    "features": [
+      { "title": "Private analytics", "description": "Understand your audience without tracking individual visitors." },
+      { "title": "Your own database", "description": "Keep analytics data on the infrastructure you choose." }
+    ],
+    "articleFile": "articles/umami.md"
+  }
+}
+```
+
+`features` 由短标题加可选描述组成。想要更长的综述，就编写 `packages/core/src/apps/catalog/articles/umami.md`，并用 `articleFile` 引用它。文件名必须符合 `articles/<slug>.md`；该目录之外的路径会被拒绝。也可以改用内联的 `article` Markdown 字符串。文章来源二选一，不要同时使用。
+
+编辑 JSON 或 Markdown 之后，从 `packages/core` 运行 `bun scripts/gen-catalog.ts`。生成器会把文件以 `marketplace.article` 的形式内嵌进发布的 `catalog.json`，并移除撰写路径，因此不需要单独请求文章。网站会渲染 Markdown 的标题、列表、代码、图片和安全链接；原始 HTML 一律按文本显示。没有文章的应用仍有总览、功能简介和所含服务。
+
+开发环境用打包目录预览尚未发布的改动。生产环境读取已发布的 GitHub 产物（10 分钟缓存），拉取失败时回退到打包目录。marketplace 内容仅用于展示，绝不改变安装行为。
+
 ## 服务
 
 每个条目成为所建项目里的一个容器。
@@ -84,7 +111,11 @@ import { TypeTable } from 'fumadocs-ui/components/type-table';
   type={{
     name: { type: 'string', description: '服务名，也是它在项目网络上的主机名。', required: true },
     image: { type: 'string', description: '要拉取的预构建镜像。请固定版本——未固定的标签在评审时会被拒绝。每个服务在 image | build 中恰好选一个。' },
-    resources: { type: '{ cpuCores, memoryMb, diskMb }', description: '初始可编辑的云服务限额：CPU 至少 0.25，内存取整 MB 至少 128，磁盘取整 MB 至少 64。提供时三个字段都必须给出。' },
+    replacesImages: { type: 'string[]', description: '确切下线的镜像名清单，可供运维评审后显式修复使用。绝不会自动应用到已安装的服务。' },
+    gpus: { type: 'ComposeGpu | ComposeGpu[]', description: 'GPU 模式下生效的 NVIDIA 请求；沿用与 Compose 及服务 API 相同的 count/deviceIds/capabilities/options 校验。需要 schemaVersion 2。' },
+    shmSize: { type: 'number', description: '容器私有 /dev/shm 的大小，单位字节（1 字节–1 TiB）。不提供主机 IPC，也不使用特权模式。需要 schemaVersion 2。' },
+    replacesBuilds: { type: 'string[]', description: '确切下线的内联配方的 SHA-256 指纹，可供运维评审后显式转换为本镜像。修复工具要求使用同一官方基础镜像，并保留自定义配方。' },
+    resources: { type: '{ cpuCores, memoryMb, diskMb }', description: '建议性的规格推荐：CPU 至少 0.25，内存取整 MB 至少 128，磁盘取整 MB 至少 64。提供时三个字段都必须给出。绝不会复制进已安装容器的限额。' },
     build: { type: 'ServiceBuild', description: '内联 Docker 构建上下文——用于 Openship 需要 BUILD 而非拉取的服务。与 image 互斥。参见构建镜像。' },
     ports: { type: 'string[]', description: 'Compose 风格的端口字符串，如 ["2368:2368"]。' },
     exposedPort: { type: 'number', description: '接收公开路由的容器端口。' },
@@ -97,20 +128,24 @@ import { TypeTable } from 'fumadocs-ui/components/type-table';
     healthcheck: { type: 'ComposeHealthcheck', description: '{ test, interval, timeout, retries, startPeriod, disable }。disable:true 可关掉镜像自带的健康检查。' },
     restart: { type: '"no" | "always" | "on-failure" | "unless-stopped"', description: '重启策略。' },
     command: { type: 'string', description: '覆盖容器命令。' },
+    entrypointArgv: { type: 'string[]', description: '精确覆盖镜像入口点（entrypoint），映射到现有的 Compose entrypoint。空数组会清空它。需要 minEngine >= 0.9.2。' },
+    commandArgv: { type: 'string[]', description: '精确的容器命令参数；适合通过解释器调用挂载的启动脚本。' },
   }}
 />
 
-### 服务资源默认值
+### 服务规格建议
 
-当栈里各组件需要不同规格时，声明 `resources`。在云上，安装器把每份规格保存为该服务正常的资源设置。自托管服务保持不设上限，除非运维另行配置。重新打开或重试失败的安装时，缺失的规格会在一个事务里补齐，同时保留显式设置的服务与项目资源、文件、环境变量和机密。目录更新不会改变已部署应用的规格，也不会改动已固化的部署快照。
+目录里的 `resources` 规格只是建议。它们绝不会变成 Cloud、桌面应用或已连接服务器上已安装的 CPU 或内存限额，重试安装也不会把它们复制进已保存的设置。`minResources` 描述的是推荐的主机容量。
 
-在云上，启用的服务共享一个工作区。其 CPU 是各服务限额之和向上取整，内存包含给 Docker 和操作系统预留的 512 MB，磁盘取各服务磁盘请求的最大值，下限 8 GB。源码构建会额外预留资源。Oblien 执行命名空间的每工作区与总量限额；模板无法抬高限额，也不能赠送点数。
+已安装的服务使用用户已保存的服务限额，仅省略的维度继承项目限额。两者都没有设置时，Docker 不会得到额外的 CPU 或内存上限。已有的保存设置与固化的部署快照保持不变；如果旧版安装器曾把目录规格存进了某项服务的设置，请显式把该服务的限额重置为完整容量（Full capacity）。
 
-Supabase 的规格申请 4 vCPU、8 GB 内存、40 GB 磁盘的工作区，依据其[公开的系统要求](https://supabase.com/docs/guides/self-hosting/docker#system-requirements)。按当前正式目录，它符合 Team 套餐的每工作区限额。已有的分配、更严格的已保存报价或显式的服务覆盖，仍可能导致不同的分配。依赖目录更新之前，请先部署支持资源规格的 API 版本；旧安装器会忽略这个可选字段。
+云服务共享所选的托管服务器。其购买的 VM 容量与计费独立于每容器限额。自动构建没有额外的 Docker CPU 或内存限制；云端的准入控制会避免它们与同一服务器上的其他构建重叠。目录更新无法调整服务器规格，也不能赠送点数。
 
 ## 构建镜像
 
-多数服务**拉取**预构建的 `image`。有些不行：上游提供的基础镜像还需要打进去额外的包和一个开通用的入口点——Neon 的计算节点是最典型的例子。这类服务改设 `build` 而不是 `image`。它是一个内联的 Docker 构建上下文，Openship 在部署时将其物化，并在部署主机上走常规 compose 构建流水线完成构建。用 build 就无需再覆盖入口点：Dockerfile 自己设置 `ENTRYPOINT`。
+优先使用发布好的 `image` 及其支持的环境设置。当安装脚本用镜像里已有的工具就能运行时，用顶层的 `files` 和 `commandArgv`。WordPress 与 Odoo 走的就是这条路：它们的启动辅助脚本以只读方式挂载，并在应用启动之前运行，客户无需构建镜像。初始账号的创建必须在公开安装器暴露之前完成，重新部署也必须保留既有账号和数据。
+
+当镜像确实需要额外软件或编译产物时——比如 PocketBase 的二进制安装——再使用 `build`。它是一个内联的 Docker 构建上下文，Openship 在部署时将其物化，并在部署主机上走常规 compose 构建流水线完成构建。当发布的镜像带有无法调用辅助脚本的可执行入口点时，用 `entrypointArgv` 搭配只读启动文件：保留镜像原生的初始化行为，并把模板门控到 Openship 0.9.2 或更新版本。用 build 也可以让 Dockerfile 自己设置 `ENTRYPOINT`。
 
 每个服务**恰好设置** `image` 或 `build` 之一。两者皆无（没东西可跑）与两者都有（含糊不清）都会被拒绝——`service "<name>" must set exactly one of image|build`。
 
@@ -368,6 +403,7 @@ schema 接受 `"pre-deploy"`，但**引擎尚未执行它**。不要依赖它。
     'requires[].label': { type: 'string | localized', description: '向导如何称呼这个所需物。', required: true },
     'requires[].envKey': { type: 'string', description: '选定的连接写入哪个环境变量键。', required: true },
     'requires[].category': { type: 'string', description: '把候选来源限定在该类别。' },
+    'requires[].bundleId': { type: 'string', description: '匹配某个特定的 provides 包并使用其第一个输出。避免把同一类别里不兼容的后端接进来。需要 schemaVersion 2。' },
     'requires[].mode': { type: '"internal" | "public"', description: '接入来源值的哪种形态。' },
     'requires[].optional': { type: 'boolean', description: '没有它安装也能继续。' },
   }}

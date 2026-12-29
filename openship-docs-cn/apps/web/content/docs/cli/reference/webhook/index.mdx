@@ -1,0 +1,135 @@
+---
+title: webhook
+description: openship webhook 的命令、参数与选项。
+cliGroup: openship webhook
+---
+
+示例请参见[工作流指南](/docs/cli/operations)。`--json` 等全局 flag 放在命令之前；参见[全局选项](/docs/cli/reference#全局选项)。
+
+## openship webhook
+
+管理入站的部署与任务 Webhook（网络回调）
+
+```text
+openship webhook [options] [command]
+```
+
+| 子命令 | 用途 |
+| --- | --- |
+| [`list [options]`](/docs/cli/reference/webhook#openship-webhook-list) | 列出某项目的入站 Webhook |
+| [`create [options] <file>`](/docs/cli/reference/webhook#openship-webhook-create) | 创建一个 Webhook；结果中的凭据务必妥善保管 |
+| [`update [options] <id> <file>`](/docs/cli/reference/webhook#openship-webhook-update) | 使用共享的授权规则更新一个 Webhook |
+| [`invoke [options] <id>`](/docs/cli/reference/webhook#openship-webhook-invoke) | 以当前调用方的身份执行此 Webhook 配置的动作 |
+| [`rotate [options] <id>`](/docs/cli/reference/webhook#openship-webhook-rotate) | 轮换一个 Webhook 的凭据 |
+| [`remove [options] <id>`](/docs/cli/reference/webhook#openship-webhook-remove) | 移除一个 Webhook |
+| [`deliveries [options]`](/docs/cli/reference/webhook#openship-webhook-deliveries) | 以游标分页的方式查看 Webhook 投递记录 |
+
+## openship webhook create
+
+创建一个 Webhook；结果中的凭据务必妥善保管
+
+```text
+openship webhook create [options] <file>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `file` | JSON 格式的 Webhook 定义 |
+
+| 选项 | 含义 |
+| --- | --- |
+| `-p, --project <id>` | 项目 ID |
+
+## openship webhook deliveries
+
+以游标分页的方式查看 Webhook 投递记录
+
+```text
+openship webhook deliveries [options]
+```
+
+| 选项 | 含义 |
+| --- | --- |
+| `-p, --project <id>` | 项目 ID |
+| `--hook <id>` | 只看某一个 Webhook 的投递记录 |
+| `--cursor <cursor>` | 从返回的 nextCursor 处继续 |
+| `--limit <n>` | 每页数量（默认："50"） |
+
+## openship webhook invoke
+
+以当前调用方的身份执行此 Webhook 配置的动作
+
+```text
+openship webhook invoke [options] <id>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | Webhook ID |
+
+| 选项 | 含义 |
+| --- | --- |
+| `-p, --project <id>` | 项目 ID |
+
+## openship webhook list
+
+列出某项目的入站 Webhook
+
+```text
+openship webhook list [options]
+```
+
+| 选项 | 含义 |
+| --- | --- |
+| `-p, --project <id>` | 项目 ID |
+
+## openship webhook remove
+
+移除一个 Webhook
+
+```text
+openship webhook remove [options] <id>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | Webhook ID |
+
+| 选项 | 含义 |
+| --- | --- |
+| `-p, --project <id>` | 项目 ID |
+| `-y, --yes` | 跳过确认 |
+
+## openship webhook rotate
+
+轮换一个 Webhook 的凭据
+
+```text
+openship webhook rotate [options] <id>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | Webhook ID |
+
+| 选项 | 含义 |
+| --- | --- |
+| `-p, --project <id>` | 项目 ID |
+| `-y, --yes` | 跳过确认 |
+
+## openship webhook update
+
+使用共享的授权规则更新一个 Webhook
+
+```text
+openship webhook update [options] <id> <file>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | Webhook ID |
+| `file` | JSON 格式的 Webhook 补丁 |
+
+| 选项 | 含义 |
+| --- | --- |
+| `-p, --project <id>` | 项目 ID |

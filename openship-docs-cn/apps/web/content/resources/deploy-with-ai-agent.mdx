@@ -1,0 +1,32 @@
+---
+title: "用 AI 代理从 Git 部署一个 Next.js 应用"
+description: "让 Claude Code、Codex 或 Cursor 在 OpenShip 里配置一个 staging 项目、设置一个环境变量并验证这次部署。"
+date: "2026-12-18"
+category: "指南"
+imageAlt: "OpenShip 展示 staging 上一个 Next.js 应用的构建命令、启动命令、端口与日志级别"
+author: "Openship 团队"
+---
+
+`main` 上的一处改动已经可以评审了。你想给团队一个能打开的 URL，而生产环境本来就跑在同一个仓库上。给代理单开一个 staging 项目，并把服务器的名字明确说出来。
+
+## 第一次部署之前先核对计划
+
+把 GitHub 连接到 OpenShip，并[通过 MCP 连接你的编辑器](/agents#mcp)。允许它访问仓库和 staging 服务器。代理需要项目写权限才能创建或配置项目，需要部署写权限才能发布它。
+
+> 查看 `main` 上的 `acme/storefront`。在 Staging 服务器上找到 `storefront-staging`。告诉我框架、构建命令、启动命令和端口。在做出任何修改之前停下。
+
+对这个应用来说，应有的设置是 Next.js、`npm run build`、`npm start` 和端口 `3000`。在 monorepo 里，要确认这些命令是在包含 storefront 的那个包里运行的。
+
+## 设一个变量，然后部署
+
+这个 storefront 会读取 `LOG_LEVEL` 并提供 `/health` 端点。把这两处换成你的应用真正用到的设置。
+
+> 复用 `storefront-staging`，如果不存在就在 Staging 上创建它。使用我们核对过的那些设置。只设置 `LOG_LEVEL=info`。部署 `main`，并返回部署 ID、URL 和健康检查结果。不要动生产环境。
+
+OpenShip 可以[更新单个变量](/docs/api/projects#环境变量)。机密值直接在控制台里输入。如果某个值被打了码，就别去动它。
+
+## 验证正在运行的版本
+
+打开 URL，核对部署的是哪个 commit。`/health` 返回 `200` 也可能来自一个更旧的发布。如果部署显示 `action_required`，先问清楚在等哪个决定，再重试。
+
+如果构建失败，[让代理提出一个修复方案](/blog/ai-agent-deployment-failures)。

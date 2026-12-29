@@ -8,7 +8,7 @@ cliGroup: openship server
 
 ## openship server
 
-管理自托管的 SSH 服务器
+管理 Cloud 与自托管的部署服务器
 
 ```text
 openship server [options] [command]
@@ -16,6 +16,25 @@ openship server [options] [command]
 
 | 子命令 | 用途 |
 | --- | --- |
+| [`managed`](/docs/cli/reference/server/managed#openship-server-managed) | 管理订阅所属的 Cloud 服务器与已连接的 Cloud 目标 |
+| [`network`](/docs/cli/reference/server/network#openship-server-network) | 管理私有网络与已审查的网络操作 |
+| [`cluster`](/docs/cli/reference/server/cluster#openship-server-cluster) | 管理计算集群、可扩缩容的运行时与副本存储 |
+| [`github`](/docs/cli/reference/server/github#openship-server-github) | 管理部署服务器上的 GitHub 凭据 |
+| [`tunnel`](/docs/cli/reference/server/tunnel#openship-server-tunnel) | 管理在所选 OpenShip 实例（而非本 CLI 机器）上开启的隧道 |
+| [`containers`](/docs/cli/reference/server/containers#openship-server-containers) | 通过引擎检查并更新基础设施容器 |
+| [`security`](/docs/cli/reference/server/security#openship-server-security) | 查看服务器安全公告并审查主机维护运行记录 |
+| [`swarm [options] <id>`](/docs/cli/reference/server#openship-server-swarm) | 查看现有 Docker Swarm，但不改动其服务 |
+| [`connect-swarm [options] <id>`](/docs/cli/reference/server#openship-server-connect-swarm) | 使用现有 Swarm 管理节点进行项目部署；保留已有的 stack |
+| [`destinations`](/docs/cli/reference/server#openship-server-destinations) | 列出部署目标及其支持的能力 |
+| [`get <id>`](/docs/cli/reference/server#openship-server-get) | 读取服务器详情、托管套餐与生命周期进度 |
+| [`reachability <id>`](/docs/cli/reference/server#openship-server-reachability) | 探测控制器当前与此服务器的连接 |
+| [`usage <id>`](/docs/cli/reference/server#openship-server-usage) | 读取当前资源使用量与项目分配 |
+| [`infrastructure <id>`](/docs/cli/reference/server#openship-server-infrastructure) | 读取网络、计算集群与共享存储的成员关系 |
+| [`deletion-preview <id>`](/docs/cli/reference/server#openship-server-deletion-preview) | 删除服务器前查看工作负载与保留的数据 |
+| [`scan-ports <id>`](/docs/cli/reference/server#openship-server-scan-ports) | 查看此服务器上的监听端口 |
+| [`configure <id> <file>`](/docs/cli/reference/server#openship-server-configure) | 修改服务器的名称、连接设置或构建缓存预算；省略的字段保持不变 |
+| [`exec [options] <id> <command>`](/docs/cli/reference/server#openship-server-exec) | 通过服务器的授权连接执行受限命令 |
+| [`network-settings`](/docs/cli/reference/server#openship-server-network-settings) | 查看或更改此服务器的互联网访问策略 |
 | [`list\|ls`](/docs/cli/reference/server#openship-server-list) | 列出当前组织中的服务器 |
 | [`add [options]`](/docs/cli/reference/server#openship-server-add) | 添加一台新服务器 |
 | [`rm\|remove <id>`](/docs/cli/reference/server#openship-server-rm) | 删除服务器 |
@@ -23,11 +42,13 @@ openship server [options] [command]
 | [`check [options] <serverId>`](/docs/cli/reference/server#openship-server-check) | 对已保存的服务器运行组件健康检查 |
 | [`update [options] <serverId>`](/docs/cli/reference/server#openship-server-update) | 检查并应用原生模块迁移（OpenResty 等） |
 | [`install [options] <serverId>`](/docs/cli/reference/server#openship-server-install) | 在服务器上安装组件 |
-| [`install-session [sessionId]`](/docs/cli/reference/server#openship-server-install-session) | 查看服务器安装会话 |
+| [`install-session [options] [sessionId]`](/docs/cli/reference/server#openship-server-install-session) | 查看服务器安装会话 |
+| [`install-events [options] [sessionId]`](/docs/cli/reference/server#openship-server-install-events) | 重新接入安装日志与提示，而不重新发起安装 |
+| [`uninstall [options] <serverId> <component>`](/docs/cli/reference/server#openship-server-uninstall) | 通过服务器的共享安装器移除组件 |
 | [`install-respond [options] <sessionId>`](/docs/cli/reference/server#openship-server-install-respond) | 响应安装过程中的提示 |
 | [`rate-limit [options] <serverId>`](/docs/cli/reference/server#openship-server-rate-limit) | 读取或更新每台服务器的 OpenResty 速率限制 |
 | [`monitor <serverId>`](/docs/cli/reference/server#openship-server-monitor) | 流式输出实时系统指标（SSE） |
-| [`ssh <serverId>`](/docs/cli/reference/server#openship-server-ssh) | 打开交互式 SSH 终端（即将推出） |
+| [`ssh\|terminal [options] <serverId>`](/docs/cli/reference/server#openship-server-ssh) | 通过所选控制器打开 Cloud 或自托管服务器终端 |
 
 ## openship server add
 
@@ -45,7 +66,9 @@ openship server add [options]
 | `--user <user>` | SSH 用户（默认："root"） |
 | `--auth-method <method>` | 认证方式（password\|key\|agent） |
 | `--password <password>` | SSH 密码（密码认证时使用） |
-| `--key-path <path>` | 私钥路径（密钥认证时使用） |
+| `--password-file <file>` | 本机上的 SSH 密码文件，或用 `-` 表示 stdin |
+| `--key-path <path>` | 控制器主机上的私钥路径 |
+| `--private-key-file <file>` | 从本机读取 SSH 密钥，或用 `-` 表示 stdin |
 | `--key-passphrase <passphrase>` | 私钥口令 |
 | `--jump-host <host>` | SSH 跳板 / 堡垒机 |
 | `--ssh-transport <transport>` | SSH 传输方式（direct\|cloudflare） |
@@ -63,6 +86,99 @@ openship server check [options] <serverId>
 | --- | --- |
 | `-c, --component <name...>` | 限定特定组件 |
 
+## openship server configure
+
+修改服务器的名称、连接设置或构建缓存预算；省略的字段保持不变
+
+```text
+openship server configure [options] <id> <file>
+```
+
+| 参数 | 说明 |
+| --- | --- |
+| `id` | 服务器 ID |
+| `file` | JSON 补丁，包含要修改的字段 |
+
+## openship server connect-swarm
+
+使用现有 Swarm 管理节点进行项目部署；保留已有的 stack
+
+```text
+openship server connect-swarm [options] <id>
+```
+
+| 参数 | 说明 |
+| --- | --- |
+| `id` | 已连接的 Swarm 管理节点服务器 ID |
+
+| 选项 | 说明 |
+| --- | --- |
+| `--name <name>` | 集群显示名称 |
+| `--request-id <uuid>` | 响应丢失后复用该值，实现幂等重试 |
+
+## openship server deletion-preview
+
+删除服务器前查看工作负载与保留的数据
+
+```text
+openship server deletion-preview [options] <id>
+```
+
+| 参数 | 说明 |
+| --- | --- |
+| `id` | 服务器 ID |
+
+## openship server destinations
+
+列出部署目标及其支持的能力
+
+```text
+openship server destinations [options]
+```
+
+## openship server exec
+
+通过服务器的授权连接执行受限命令
+
+```text
+openship server exec [options] <id> <command>
+```
+
+| 参数 | 说明 |
+| --- | --- |
+| `id` | 服务器 ID |
+| `command` | 在此服务器上运行的 shell 命令 |
+
+| 选项 | 说明 |
+| --- | --- |
+| `--cwd <path>` | 远程工作目录 |
+| `--timeout <ms>` | 命令截止时间（毫秒） |
+| `--max-output <bytes>` | 最大捕获输出量 |
+
+## openship server get
+
+读取服务器详情、托管套餐与生命周期进度
+
+```text
+openship server get [options] <id>
+```
+
+| 参数 | 说明 |
+| --- | --- |
+| `id` | 服务器 ID |
+
+## openship server infrastructure
+
+读取网络、计算集群与共享存储的成员关系
+
+```text
+openship server infrastructure [options] <id>
+```
+
+| 参数 | 说明 |
+| --- | --- |
+| `id` | 服务器 ID |
+
 ## openship server install
 
 在服务器上安装组件
@@ -73,8 +189,22 @@ openship server install [options] <serverId>
 
 | 选项 | 说明 |
 | --- | --- |
-| `-c, --component <name...>` | 要安装的组件（docker\|git\|edge\|rsync） |
+| `-c, --component <name...>` | 来自 server check 的组件名（例如 docker、git、edge、rsync） |
+| `--config <file>` | 安装器配置的 JSON，或用 `-` 表示 stdin |
+| `-y, --yes` | 确认重新安装或显式接管 edge |
 | `--follow` | 流式查看安装日志（SSE） |
+
+## openship server install-events
+
+重新接入安装日志与提示，而不重新发起安装
+
+```text
+openship server install-events [options] [sessionId]
+```
+
+| 选项 | 说明 |
+| --- | --- |
+| `--server <serverId>` | 选择该服务器当前的安装 |
 
 ## openship server install-respond
 
@@ -96,6 +226,10 @@ openship server install-respond [options] <sessionId>
 openship server install-session [options] [sessionId]
 ```
 
+| 选项 | 说明 |
+| --- | --- |
+| `--server <serverId>` | 选择该服务器当前的安装 |
+
 ## openship server list
 
 列出当前组织中的服务器
@@ -112,6 +246,48 @@ openship server list|ls [options]
 openship server monitor [options] <serverId>
 ```
 
+## openship server network-settings
+
+查看或更改此服务器的互联网访问策略
+
+```text
+openship server network-settings [options] [command]
+```
+
+| 子命令 | 用途 |
+| --- | --- |
+| [`get <id>`](/docs/cli/reference/server#openship-server-network-settings-get) | 读取互联网访问状态与入站端口 |
+| [`set [options] <id> <file>`](/docs/cli/reference/server#openship-server-network-settings-set) | 应用已审查的网络策略；状态过期时拒绝修改 |
+
+## openship server network-settings get
+
+读取互联网访问状态与入站端口
+
+```text
+openship server network-settings get [options] <id>
+```
+
+| 参数 | 说明 |
+| --- | --- |
+| `id` | 服务器 ID |
+
+## openship server network-settings set
+
+应用已审查的网络策略；状态过期时拒绝修改
+
+```text
+openship server network-settings set [options] <id> <file>
+```
+
+| 参数 | 说明 |
+| --- | --- |
+| `id` | 服务器 ID |
+| `file` | JSON 的 internetAccess、expectedInternetAccess 与 confirm 字段 |
+
+| 选项 | 说明 |
+| --- | --- |
+| `-y, --yes` | 确认策略变更 |
+
 ## openship server rate-limit
 
 读取或更新每台服务器的 OpenResty 速率限制
@@ -126,6 +302,18 @@ openship server rate-limit [options] <serverId>
 | `--burst <n>` | 突发额度 |
 | `--whitelist <cidr...>` | 不受限速的 CIDR 列表 |
 
+## openship server reachability
+
+探测控制器当前与此服务器的连接
+
+```text
+openship server reachability [options] <id>
+```
+
+| 参数 | 说明 |
+| --- | --- |
+| `id` | 服务器 ID |
+
 ## openship server rm
 
 删除服务器
@@ -134,13 +322,46 @@ openship server rate-limit [options] <serverId>
 openship server rm|remove [options] <id>
 ```
 
-## openship server ssh
+## openship server scan-ports
 
-打开交互式 SSH 终端（即将推出）
+查看此服务器上的监听端口
 
 ```text
-openship server ssh [options] <serverId>
+openship server scan-ports [options] <id>
 ```
+
+| 参数 | 说明 |
+| --- | --- |
+| `id` | 服务器 ID |
+
+## openship server ssh
+
+通过所选控制器打开 Cloud 或自托管服务器终端
+
+```text
+openship server ssh|terminal [options] <serverId>
+```
+
+| 选项 | 说明 |
+| --- | --- |
+| `--origin <url>` | 受信任的控制台来源（默认取已保存上下文的控制台） |
+| `--timeout <ms>` | 打开终端的最长时间（默认：30000） |
+
+## openship server swarm
+
+查看现有 Docker Swarm，但不改动其服务
+
+```text
+openship server swarm [options] <id>
+```
+
+| 参数 | 说明 |
+| --- | --- |
+| `id` | 已连接的服务器 ID；使用 Swarm 管理节点可查看 stack 清单 |
+
+| 选项 | 说明 |
+| --- | --- |
+| `--details` | 包含 stacks、服务、端口、挂载与节点 |
 
 ## openship server test-connection
 
@@ -157,11 +378,26 @@ openship server test-connection|test [options]
 | `--user <user>` | SSH 用户（默认："root"） |
 | `--auth-method <method>` | 认证方式（password\|key\|agent） |
 | `--password <password>` | SSH 密码 |
-| `--key-path <path>` | 私钥路径 |
+| `--password-file <file>` | 本机上的 SSH 密码文件，或用 `-` 表示 stdin |
+| `--key-path <path>` | 控制器主机上的私钥路径 |
+| `--private-key-file <file>` | 从本机读取 SSH 密钥，或用 `-` 表示 stdin |
 | `--key-passphrase <passphrase>` | 私钥口令 |
 | `--jump-host <host>` | SSH 跳板 / 堡垒机 |
 | `--ssh-transport <transport>` | SSH 传输方式（direct\|cloudflare） |
 | `--ssh-args <args>` | SSH 连接调优参数 |
+
+## openship server uninstall
+
+通过服务器的共享安装器移除组件
+
+```text
+openship server uninstall [options] <serverId> <component>
+```
+
+| 选项 | 说明 |
+| --- | --- |
+| `--config <file>` | 安装器配置的 JSON，或用 `-` 表示 stdin |
+| `-y, --yes` | 确认移除组件 |
 
 ## openship server update
 
@@ -175,3 +411,16 @@ openship server update [options] <serverId>
 | --- | --- |
 | `-c, --component <name...>` | 限定特定模块 |
 | `--check` | 只报告偏差；不实际应用 |
+| `-y, --yes` | 确认需要用户同意的迁移 |
+
+## openship server usage
+
+读取当前资源使用量与项目分配
+
+```text
+openship server usage [options] <id>
+```
+
+| 参数 | 说明 |
+| --- | --- |
+| `id` | 服务器 ID |

@@ -1,0 +1,30 @@
+---
+title: "把一次失败的部署变成一份草稿 Pull Request"
+description: "配置一个 OpenShip 代理去调查失败的构建、给出证据，并在 GitHub 上提出一处修改供人评审。"
+date: "2026-12-18"
+category: "指南"
+imageAlt: "一份修正 checkout 组件中 Cart 导入的草稿 Pull Request"
+author: "Openship 团队"
+---
+
+店铺前台的构建失败了，报错是 `Cannot find module './Cart'`。上一个发布仍在正常服务顾客。这时重启可能打断流量，而且下一次构建还是会带着那个坏掉的导入。
+
+## 从构建日志入手
+
+在 **AI Agents → Automations** 里，为 staging 应用创建一个 **Deployment failed** 触发器。选择一个[只读调查员](/blog/mcp-agent-permissions)，允许它读取相关的源码路径，再选择 **Investigate & notify**。给它一项具体的任务。
+
+> 在失败的构建里找出第一个错误。引用相关的日志行，定位对应的 commit，并对照该 commit 里的文件检查这个导入。如果无法确认原因，就说明缺了什么。
+
+为下一次失败启用这个流程。在本例中，`src/checkout.tsx` 导入了 `./Cart`，但该文件已移到 `src/ui/Cart.tsx`。这些证据足以支撑一个一行的修复。
+
+## 评审它提出的修改
+
+对之后的失败，选择 **Ask before fixing** 并允许 **Open a pull request**。连接应用的 GitHub 仓库，只向代理可以修改的路径授予写权限。改动访问权限后，重新检查一遍流程并再次启用。
+
+在会话或 **Run history** 里核对 base commit 与 diff。本例中只有那个导入应改成 `./ui/Cart`。如果 base 已经变了，就去调查更新的 commit。
+
+## 在 staging 上验证修复
+
+批准后会创建一个分支和一份草稿 PR。合并前先跑构建、测试 checkout 并审查 diff。[staging 部署](/blog/deploy-with-ai-agent)完成后，确认新 commit 已经上线。
+
+如果一个正在运行的应用失去响应，请改用单独的[服务健康自动化](/docs/dashboard/assistant#自动化)。

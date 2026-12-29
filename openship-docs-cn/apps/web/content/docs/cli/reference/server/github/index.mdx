@@ -1,0 +1,114 @@
+---
+title: server github
+description: openship server github 的命令、参数与选项。
+cliGroup: openship server github
+---
+
+示例请参见[工作流指南](/docs/cli/self-host)。`--json` 等全局 flag 放在命令之前；参见[全局选项](/docs/cli/reference#全局选项)。
+
+## openship server github
+
+管理部署服务器上的 GitHub 凭据
+
+```text
+openship server github [options] [command]
+```
+
+| 子命令 | 用途 |
+| --- | --- |
+| [`status <server>`](/docs/cli/reference/server/github#openship-server-github-status) | 读取该服务器的 GitHub 连接与部署密钥 |
+| [`connect <server>`](/docs/cli/reference/server/github#openship-server-github-connect) | 发起设备登录；按返回的验证 URL 与验证码操作 |
+| [`poll <server>`](/docs/cli/reference/server/github#openship-server-github-poll) | 查询设备登录进度 |
+| [`generate-key <server>`](/docs/cli/reference/server/github#openship-server-github-generate-key) | 生成服务器密钥并打印其公钥 |
+| [`deploy-keys <server>`](/docs/cli/reference/server/github#openship-server-github-deploy-keys) | 为该服务器改用按仓库配置的部署密钥 |
+| [`token <server> <file>`](/docs/cli/reference/server/github#openship-server-github-token) | 设置服务器的 GitHub 令牌，而不把它放进命令参数 |
+| [`disconnect [options] <server>`](/docs/cli/reference/server/github#openship-server-github-disconnect) | 移除该服务器的 GitHub 连接 |
+
+## openship server github connect
+
+发起设备登录；按返回的验证 URL 与验证码操作
+
+```text
+openship server github connect [options] <server>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `server` | 服务器 ID |
+
+## openship server github deploy-keys
+
+为该服务器改用按仓库配置的部署密钥
+
+```text
+openship server github deploy-keys [options] <server>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `server` | 服务器 ID |
+
+## openship server github disconnect
+
+移除该服务器的 GitHub 连接
+
+```text
+openship server github disconnect [options] <server>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `server` | 服务器 ID |
+
+| 选项 | 含义 |
+| --- | --- |
+| `-y, --yes` | 确认移除凭据 |
+
+## openship server github generate-key
+
+生成服务器密钥并打印其公钥
+
+```text
+openship server github generate-key [options] <server>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `server` | 服务器 ID |
+
+## openship server github poll
+
+查询设备登录进度
+
+```text
+openship server github poll [options] <server>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `server` | 服务器 ID |
+
+## openship server github status
+
+读取该服务器的 GitHub 连接与部署密钥
+
+```text
+openship server github status [options] <server>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `server` | 服务器 ID |
+
+## openship server github token
+
+设置服务器的 GitHub 令牌，而不把它放进命令参数
+
+```text
+openship server github token [options] <server> <file>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `server` | 服务器 ID |
+| `file` | 令牌文件，或用 `-` 表示 stdin |

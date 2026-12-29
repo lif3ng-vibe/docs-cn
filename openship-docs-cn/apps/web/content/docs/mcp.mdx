@@ -1,13 +1,104 @@
 ---
-title: MCP
-description: 让 Claude 等 AI 客户端通过 Model Context Protocol 以工具的形式驱动你的 Openship 实例。
+title: 使用 Claude Code、Cursor 或 Codex 部署（MCP）
+description: 让 Claude Code、Cursor、Codex 或任何 MCP 客户端通过 OpenShip 内置的 MCP 服务器，在你自己的服务器上部署、调试和回滚应用——用限定范围的权限取代 SSH 访问。
 ---
 
 import { Step, Steps } from 'fumadocs-ui/components/steps';
 
-**MCP**（Model Context Protocol，模型上下文协议）是一种标准协议，让 AI 客户端——Claude、Cursor、VS Code Copilot 等——以*工具*（tool）的形式调用一个应用的功能。把这类客户端指向 Openship，它就能列出你的项目、发起部署、查看日志、添加域名等等——而且使用的权限与你本人完全相同。
+要让 Claude Code、Cursor 或 Codex 把你的应用部署到你自己的服务器上，把智能体接入 OpenShip 内置的 **MCP 服务器**即可。之后它就能部署一个 Git 仓库或本地文件夹、跟踪构建过程、读取日志、设置环境变量、添加域名，并回滚到更早的发布。应用可以运行在你自己的服务器上（通过 SSH 接入 OpenShip），也可以运行在 OpenShip Cloud 上。
 
-关键在于：它不是通往 Openship 的另一扇更宽松的门。**每次工具调用都会重新走一遍完整的鉴权与权限校验流程**，因此智能体（agent）能看到和做到的，仅限于其凭据（credential）所允许的范围——绝无更多。
+智能体能做什么由你决定。它连接时，你会在浏览器里批准其访问：**只读或完全控制**，以及**面向全部资源，还是仅限特定的一组项目、服务器和仓库**。OpenShip 会在每次调用时重新校验这项权限，所以智能体绝不可能超出你批准的范围。
+
+## 快速开始
+
+不需要单独安装或运行任何 MCP 包。MCP 服务器是 OpenShip 的一部分：
+
+| OpenShip 运行在哪 | MCP 端点 |
+|---|---|
+| OpenShip Cloud | `https://api.openship.io/api/mcp` |
+| 自托管或桌面应用 | `https://<your-host>/api/mcp`（显示在 **Settings → MCP** 下） |
+
+**Claude Code**（带工作流引导与安装自检的插件；连接 OpenShip Cloud）：
+
+```bash
+claude plugin marketplace add oblien/openship
+claude plugin install openship@openship
+```
+
+或者直接连接一个自托管实例：
+
+```bash
+claude mcp add --transport http openship https://<your-host>/api/mcp
+```
+
+**Cursor**：把端点加进 `~/.cursor/mcp.json`，然后重启 Cursor。它会打开浏览器进行授权。
+
+```json
+{
+  "mcpServers": {
+    "openship": { "url": "https://<your-host>/api/mcp" }
+  }
+}
+```
+
+**Codex**：
+
+```bash
+codex plugin marketplace add oblien/openship
+codex plugin add openship@openship
+```
+
+然后在浏览器里批准这次连接（在 Claude Code 中运行 `/mcp`）。VS Code、Claude Desktop、Windsurf 与 Zed 的接入方式见[连接客户端](#连接客户端)，**Settings → MCP** 中也有每个客户端对应的准确配置片段。
+
+## 智体能做什么
+
+每个 MCP 工具都对应一条 OpenShip REST API 路由，并经过同样的权限校验。[工具目录](/docs/api/mcp-tools)列出了全部工具；`tools/list` 返回的则是你的凭据可以使用的那部分。
+
+| 任务 | 工具（示例） | 所需权限 |
+|---|---|---|
+| 部署一个 GitHub 仓库 | 引导式流程 `deploy-from-git`、`post_deployments` | 部署写入 |
+| 部署一个本地文件夹 | 引导式流程 `deploy-a-folder` | 项目与部署写入 |
+| 跟踪构建并读取日志 | `get_deployments_by_id`、`get_deployments_by_id_logs` | 读取 |
+| 设置环境变量 | `patch_projects_by_id_env` | 项目写入 |
+| 添加域名 | `post_domains` | 域名写入 |
+| 重新部署或回滚 | `post_deployments_by_id_redeploy`、`post_deployments_by_id_rollback` | 部署写入 / 管理员 |
+| 安装目录应用（WordPress、邮件等） | 引导式流程 `install-catalog-app`、`post_apps` | 项目写入 |
+| 备份与恢复 | 引导式流程 `backup-and-restore` | 项目与备份目标权限 |
+| 运行 k3s 或 Docker Swarm 工作负载（自托管） | 引导式流程 `cluster-and-scale` | 项目写入 |
+
+试着这样对智能体说：
+
+- "用 OpenShip 部署这个仓库。"
+- "排查一下我失败的 OpenShip 部署。"
+- "回滚我 API 的上一次部署，并把日志给我看。"
+
+## 用 MCP 还是 SSH 访问？
+
+你也可以给智能体 SSH 访问权，让它直接在服务器上执行命令。两条路都走得通，区别在于智能体能碰什么，以及事后你能得到什么。
+
+| | 带 SSH 访问的智能体 | 使用 OpenShip MCP 服务器的智能体 |
+|---|---|---|
+| 智能体能碰什么 | SSH 用户能碰的一切 | 仅限你批准的项目、服务器和仓库 |
+| 只读选项 | 取决于你如何配置服务器 | 有，连接时在浏览器中选择 |
+| 部署历史与回滚 | 靠你自己写的脚本 | 内置：每次部署都有记录，保留的发布可以恢复 |
+| 日志、域名与 HTTPS | 手动运行和配置 | 各有对应工具 |
+| 撤销访问 | 从服务器上移除密钥 | **Settings → MCP → Connected clients** 下的 **Disconnect** |
+| Shell 命令 | 始终可以 | 仅在具备服务器管理员权限时（`post_system_servers_by_id_exec`） |
+
+OpenShip 自己连接你的服务器也是走 SSH（参见[自定义服务器](/docs/guides/custom-servers)）。而通过 MCP，智能体经由 OpenShip 限定了范围的工具工作，不需要拿到 SSH 凭据。
+
+## 限制
+
+- **回滚**恢复的是一个被保留的发布镜像及其配置。它不会撤销数据库写入，也不会恢复卷；数据层面请使用[备份](/docs/guides/backups-restore)。有多少发布仍可恢复，取决于你的保留策略设置（[回滚与重新部署](/docs/guides/rollback-redeploy)）。
+- **托管智能体**（例如 Codex 云端任务）只能访问从它们运行的地方可达的端点。`localhost` 或私有网络里的实例对它们不可用；OpenShip Cloud 或公网主机名则可以。
+- **仅限自托管**：集群工具（k3s 与 Docker Swarm）和部分服务器工具在 OpenShip Cloud 控制器上不可用。
+- **接受不等于完成**：一次部署调用可能只是把工作启动起来。智能体应当持续跟踪返回的部署 ID，直到它报告最终状态。
+
+## 工作原理
+
+**MCP**（Model Context Protocol，模型上下文协议）是一种标准协议，让 AI 客户端——Claude、Cursor、VS Code Copilot 等——以*工具*（tool）的形式调用一个应用的功能。把这类客户端指向 OpenShip，它就能列出你的项目、发起部署、查看日志、添加域名等等——而且使用的权限与你本人完全相同。
+
+关键在于：它不是通往 OpenShip 的另一扇更宽松的门。**每次工具调用都会重新走一遍完整的鉴权与权限校验流程**，因此智能体（agent）能看到和做到的，仅限于其凭据（credential）所允许的范围——绝无更多。
 
 <Callout title="在控制台中的位置">
 以下所有配置都在 **Settings → MCP** 中完成。该标签页会显示你的实例的确切端点、各客户端的"接入"步骤（Claude Code、Codex、Cursor、VS Code、Claude Desktop、Windsurf、Zed），以及已连接客户端的列表。
@@ -15,7 +106,7 @@ import { Step, Steps } from 'fumadocs-ui/components/steps';
 
 ## 端点
 
-只有一个端点，自托管（self-hosted）与 Openship Cloud 上完全相同：
+只有一个端点，自托管（self-hosted）与 OpenShip Cloud 上完全相同：
 
 ```
 POST /api/mcp
@@ -31,13 +122,37 @@ POST /api/mcp
 
 ## 连接客户端
 
+### Codex 与 Claude Code 插件
+
+[OpenShip 插件](https://github.com/oblien/openship/tree/main/plugins/openship)把 MCP 连接与工作流引导、安装自检打包在一起。在任意目录下安装即可；插件由客户端自行下载，无需手动 clone，也无需构建 OpenShip。
+
+对 Codex：
+
+```bash
+codex plugin marketplace add oblien/openship
+codex plugin add openship@openship
+```
+
+带插件安装界面的 Codex 客户端也可以通过该界面，从已注册的 marketplace 安装 **OpenShip**。
+
+对 Claude Code：
+
+```bash
+claude plugin marketplace add oblien/openship
+claude plugin install openship@openship
+```
+
+重启客户端，完成浏览器授权（在 Claude Code 中使用 `/mcp`），再运行插件的自检技能（setup skill）验证访问。每个用户连接的都是自己的账号。该包默认连接 OpenShip Cloud。对于桌面版或自托管的 OpenShip，把从 **Settings → MCP** 复制的端点改到包内的 `mcp.json`（Codex）或 `.mcp.json`（Claude Code）中，然后从本地 marketplace 安装。分支预览与自定义包的刷新方式见插件 README。仓库分发与公开插件目录的上架是两回事。
+
+### 直接连接 MCP
+
 认证方式有两种，大多数客户端会自动替你选定一种。请使用与你客户端对应的标签页。
 
 <Tabs items={['OAuth (recommended)', 'Static token']}>
 
 <Tab value="OAuth (recommended)">
 
-Openship 是一个符合标准的 **OAuth 2.1** MCP 服务器，因此支持的客户端只需提供 URL 即可。
+OpenShip 是一个符合标准的 **OAuth 2.1** MCP 服务器，因此支持的客户端只需提供 URL 即可。
 
 <Steps>
 
@@ -81,9 +196,9 @@ codex mcp login openship
 </Callout>
 
 <Callout title="Codex：本地形态共享一份配置；托管任务则不然" type="warn">
-Codex 的 **CLI、桌面应用和 IDE 扩展**读取的都是同一份本地 MCP 配置，因此只需添加一次 Openship 即可覆盖三者。已经在运行的要重启一下——它们只在启动时读取配置。
+Codex 的 **CLI、桌面应用和 IDE 扩展**读取的都是同一份本地 MCP 配置，因此只需添加一次 OpenShip 即可覆盖三者。已经在运行的要重启一下——它们只在启动时读取配置。
 
-**托管**的 Codex 任务则是一个不同的环境。它不会继承你机器上的 MCP 配置，而且只有当该环境能通过网络访问到你的实例时，才能连上 `https://<your-host>/api/mcp`。对于私有或仅限局域网的自托管 Openship，它是连不上的——端点必须能被智能体实际运行的地方访问到。Openship Cloud，或部署在公网主机名上的自托管实例，是可以访问的；`localhost`/私有网络端点则不行。若要有意暴露一个实例，参见[远程访问](/docs/getting-started/installation)。
+**托管**的 Codex 任务则是一个不同的环境。它不会继承你机器上的 MCP 配置，而且只有当该环境能通过网络访问到你的实例时，才能连上 `https://<your-host>/api/mcp`。对于私有或仅限局域网的自托管 OpenShip，它是连不上的——端点必须能被智能体实际运行的地方访问到。OpenShip Cloud，或部署在公网主机名上的自托管实例，是可以访问的；`localhost`/私有网络端点则不行。若要有意暴露一个实例，参见[远程访问](/docs/getting-started/installation)。
 </Callout>
 
 </Tab>
@@ -133,7 +248,7 @@ claude mcp add --transport http openship https://<your-host>/api/mcp \
 
 ## 工具与 API 的对应关系
 
-要查看你的**工作区 ID**，让智能体不带参数调用 `get_permissions_workspaces` 即可。在 API 中 Openship 把它称为 `organizationId`。返回结果会列出工作区名称与 ID（包括空工作区），并标识当前工作区及任何凭据绑定。
+要查看你的**工作区 ID**，让智能体不带参数调用 `get_permissions_workspaces` 即可。在 API 中 OpenShip 把它称为 `organizationId`。返回结果会列出工作区名称与 ID（包括空工作区），并标识当前工作区及任何凭据绑定。
 
 安装应用或部署 Compose 时，在每次工具调用中把选定的 `organizationId` 与 `body` 一并传入。服务器会使用这个确切的工作区。如果存在多个可用目标，智能体的指令会要求它先确认目标再创建资源。示例参见[工作区选择](/docs/api/mcp#发现并选择工作区)。
 
@@ -141,7 +256,7 @@ claude mcp add --transport http openship https://<your-host>/api/mcp \
 
 工具并不是一套独立的功能——每个工具都**对应一条带权限标记的 REST 路由**，工具名就是由该路由的方法和路径构成的。所以 `get_projects` 对应 `GET /api/projects`，`post_domains` 对应 `POST /api/domains`，`patch_projects_by_id` 对应 `PATCH /api/projects/:id`。调用 `tools/list` 可以看到你的令牌能使用的确切工具集。
 
-并非每条路由都是工具：只有**主动选择加入**的路由才会成为工具，因此这个集合是 API 的精选切片，而非全部接口。每个暴露的工具还带有两个可供客户端展示的提示——`readOnlyHint`（该工具只读取）和 `destructiveHint`（它会删除或拆除某些东西）——这样智能体 UI 就能在破坏性调用执行前给出警示。
+并非每条路由都是工具：只有**主动选择加入**的路由才会成为工具，因此这个集合是 API 的精选切片，而非全部接口。每个暴露的工具还带有明确的 `readOnlyHint`、`destructiveHint` 与 `openWorldHint` 值，告诉客户端该工具是只读取、可能执行破坏性变更，还是可能与 OpenShip 之外的系统交互。
 
 | 工具名（示例） | REST 路由 | 参考 |
 |---|---|---|
@@ -155,10 +270,11 @@ claude mcp add --transport http openship https://<your-host>/api/mcp \
 | `get_notifications_channels` | `/api/notifications` | [通知 API](/docs/api/notifications) |
 | `get_settings`, `patch_settings_build_mode` | `/api/settings` | [设置 API](/docs/api/settings) |
 | `get_projects_by_projectId_backup_policies`, `post_backup_policies_by_policyId_run` | `/api/backups` | [备份 API](/docs/api/backups) |
-| `get_cloud_status`, `get_cloud_workspaces` | `/api/cloud` | [Cloud API](/docs/api/cloud) |
+| `get_cloud_status` | `/api/cloud` | [Cloud API](/docs/api/cloud) |
+| `get_system_servers_destinations` | `/api/system/servers/destinations` | [桌面文件夹 → Cloud](/docs/api/mcp#在-cloud-上部署桌面文件夹) |
 | `get_jobs`, `post_jobs_by_key_run` | `/api/jobs` | [任务指南](/docs/guides/jobs) |
 | `get_apps_catalog`, `post_apps` | `/api/apps` | [应用目录](/docs/api/apps) |
-| `get_updates`, `post_updates_scan` | `/api/updates` | [更新 Openship](/docs/guides/updating) |
+| `get_updates`, `post_updates_scan` | `/api/updates` | [更新 OpenShip](/docs/guides/updating) |
 
 <Callout title="凭据与鉴权永远不会被暴露" type="info">
 `tokens`、`auth` 和 `mcp` 模块被硬性禁止成为工具——全权限的 MCP 令牌无法给自己签发新凭据，也无法越出自己的范围。请在控制台或 [Tokens API](/docs/api/tokens) 中管理令牌与已连接客户端，而不是交给智能体。

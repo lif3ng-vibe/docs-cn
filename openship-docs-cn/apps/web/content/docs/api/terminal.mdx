@@ -1,18 +1,23 @@
 ---
 title: 服务器终端
-description: 签发访问票据并打开 SSH 会话。
+description: 签发访问票据，并在已连接或托管 Cloud 服务器上打开终端。
 ---
 
 import { TypeTable } from 'fumadocs-ui/components/type-table';
 
-终端 API 在你的某台 SSH 服务器上打开一个实时 Shell（PTY），并经 WebSocket
-把它流式推送到浏览器——即控制台中服务器的 **Terminal** 标签页，底层由 `xterm.js` 驱动。由于浏览器无法在
-`WebSocket()` 上设置 `Authorization` 请求头，认证被拆成两步：先用普通 HTTP 调用签发一张短期、一次性的
-**票据**，再在 WebSocket 升级的
+终端 API 通过 WebSocket 流式传输一个交互式 Shell。已连接服务器上的
+**Terminal** 标签页使用的就是这个 API。托管 Cloud 空间会在控制台中打开它的
+套餐视图。若要以编程方式访问，请查看下方的能力说明。
+
+浏览器无法在 WebSocket 上设置 `Authorization` 请求头。先用普通 HTTP
+请求签发一张短期、一次性的票据。WebSocket 升级在
 `Sec-WebSocket-Protocol` 请求头中出示该票据。
 
-<Callout title="仅限自托管" type="warn">
-该模块只在实例**不**处于 cloud 模式时挂载，且每条路由还额外受一个 local-only 中间件保护。在 Openship Cloud 上这些路径返回 **404**。（Cloud 的服务 Shell 走另一套子系统，`/api/services/terminal`。）
+<Callout title="服务器能力" type="info">
+使用服务器的 `capabilities.terminal` 与 `terminalSessionLimit` 字段判断可用性
+与并发 Shell 上限。托管 Cloud 服务器经提供方同一时间支持一个活动主机 Shell，
+覆盖 Docker 与裸机项目。SSH 服务器使用已配置的按用户上限
+（默认 3）。服务 Shell 使用 `/api/services/terminal`。
 </Callout>
 
 ## 签发票据
@@ -26,7 +31,7 @@ POST /api/terminal/ticket
 
 <TypeTable
   type={{
-    serverId: { type: 'string', description: '要打开 Shell 的 SSH 服务器。必须属于你的组织。', required: true },
+    serverId: { type: 'string', description: '要打开 Shell 的已连接或托管服务器。必须属于你的组织。', required: true },
   }}
 />
 
@@ -45,9 +50,10 @@ curl -X POST "$OPENSHIP_URL/api/terminal/ticket" \
 
 令牌在升级过程中第一次出示时即被消费——无法重放。每次连接尝试都签发一张新票据。
 
-<Callout title="尚无 CLI 等价物" type="info">
-`openship server ssh <serverId>` 目前只是打印 “coming soon” 的占位——CLI 不内置
-WebSocket 客户端，因此今天没有终端命令。请用控制台，或按下文所示直接驱动 WebSocket。
+<Callout title="CLI 等价物" type="info">
+使用 `openship server terminal SERVER_ID` 通过所选控制器打开交互式 Shell。
+脚本场景下，`openship server exec SERVER_ID "COMMAND"` 运行一条命令并保留其退出状态。
+下文的 SDK 与 CLI 示例使用与控制台相同的服务器访问与权限。
 </Callout>
 
 ## 打开 WebSocket
@@ -72,7 +78,8 @@ const ws = new WebSocket(`wss://your-host/api/terminal/ws/${serverId}`, [
 ]);
 ```
 
-升级过程按顺序执行校验：请求的 `Origin` 必须是受信源；票据必须有效（或存在同源会话 Cookie）；票据的 `serverId` 必须与路径一致；调用者必须持有
+升级过程按顺序执行校验：请求的 `Origin` 必须是受信源；出示的票据必须有效
+（仅在没有出示票据时才接受同源会话 Cookie）；票据的 `serverId` 必须与路径一致；调用者必须持有
 `server:admin`；服务器必须存在于组织中；且按用户的并发会话上限
 不得超出。任何一步失败，都会只向 socket 发送一个 `error` 控制帧，然后以 `4xxx` 代码关闭。
 
@@ -136,13 +143,41 @@ socket 没有显式关闭就断线时，Shell 会被**挂起（parked）**（保
 再打开新的。恢复连接不占用该上限。
 </Callout>
 
+## SDK 与 CLI
+
+远程 SDK 打开既有的票据与 WebSocket 工作流：
+
+```ts
+import { OpenshipClient } from "openship";
+
+const client = new OpenshipClient({
+  baseUrl: "https://ship.example.com",
+  token: process.env.OPENSHIP_TOKEN,
+});
+const session = await client.terminal.openServer("srv_123", {
+  origin: "https://ship.example.com", // Trusted dashboard origin for Node callers.
+  onData: bytes => process.stdout.write(bytes),
+});
+session.resize(120, 40);
+session.write("pwd\nexit\n");
+// session.close() explicitly ends the remote shell.
+const exit = await session.closed;
+```
+
+API 令牌只发送给 HTTP 票据端点。WebSocket 在其
+子协议中使用一次性票据；凭据绝不会附加到它的 URL。若恢复失败，显式恢复不会开启一个替代
+Shell。浏览器调用方使用浏览器自己的 Origin 请求头。
+
+交互式使用请用 `openship server ssh <id>` 或 `openship server terminal <id>`。CLI 使用已保存的
+控制台 origin；必要时用 `--origin` 覆盖。非交互脚本请使用 `server exec`。
+
 ## 操作一览
 
 {/* api-operations:start */}
 
-| 操作 | REST API |
-| --- | --- |
-| 为针对某台服务器的 WebSocket 握手签发一次性票据。 | `POST /api/terminal/ticket`<br />`terminal:write` · 自托管 |
-| 打开远端 PTY 的 WebSocket 升级。 | `GET /api/terminal/ws/:serverId`<br />`Handler authentication` · 自托管 |
+| 操作 | SDK | REST API |
+| --- | --- | --- |
+| 为针对某台服务器的 WebSocket 握手签发一次性票据。 | `terminal.openServer(id, options)`<br />远程客户端 | `POST /api/terminal/ticket`<br />`terminal:write` |
+| 打开远端 PTY 的 WebSocket 升级。 | `terminal.openServer(id, options)` | `GET /api/terminal/ws/:serverId`<br />`Handler authentication` |
 
 {/* api-operations:end */}

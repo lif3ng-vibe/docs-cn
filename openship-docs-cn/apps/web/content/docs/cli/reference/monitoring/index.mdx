@@ -1,0 +1,126 @@
+---
+title: monitoring
+description: openship monitoring 的命令、参数与选项。
+cliGroup: openship monitoring
+---
+
+示例请参见[监控与自动化](/docs/cli/operations)。`--json` 等全局 flag 放在命令之前；参见[全局选项](/docs/cli/reference#全局选项)。
+
+## openship monitoring
+
+借助平台的监控运维检查问题与工作负载健康状况
+
+```text
+openship monitoring [options] [command]
+```
+
+| 子命令 | 用途 |
+| --- | --- |
+| [`issues [options]`](/docs/cli/reference/monitoring#openship-monitoring-issues) | 列出问题及其数量与可用的修复操作 |
+| [`summary`](/docs/cli/reference/monitoring#openship-monitoring-summary) | 显示未处理问题的数量 |
+| [`clear-history [options]`](/docs/cli/reference/monitoring#openship-monitoring-clear-history) | 清除所选组织里已解决的事件；保留未处理的问题（自托管 owner/admin） |
+| [`health`](/docs/cli/reference/monitoring#openship-monitoring-health) | 显示工作负载健康状况、扫描新鲜度与 watcher 能力 |
+| [`scan`](/docs/cli/reference/monitoring#openship-monitoring-scan) | 经授权运行一次当前工作负载健康扫描 |
+| [`rescan [options]`](/docs/cli/reference/monitoring#openship-monitoring-rescan) | 运行共享的实例重扫（自托管管理员） |
+| [`watch`](/docs/cli/reference/monitoring#openship-monitoring-watch) | 配置已有的引擎健康 watcher |
+
+## openship monitoring clear-history
+
+清除所选组织里已解决的事件；保留未处理的问题（自托管 owner/admin）
+
+```text
+openship monitoring clear-history [options]
+```
+
+| 选项 | 含义 |
+| --- | --- |
+| `-y, --yes` | 确认永久删除已解决事件的历史记录 |
+
+## openship monitoring health
+
+显示工作负载健康状况、扫描新鲜度与 watcher 能力
+
+```text
+openship monitoring health [options]
+```
+
+## openship monitoring issues
+
+列出问题及其数量与可用的修复操作
+
+```text
+openship monitoring issues [options]
+```
+
+| 选项 | 含义 |
+| --- | --- |
+| `--status <status>` | 问题状态（可选值："open"、"resolved"，默认："open"） |
+
+## openship monitoring rescan
+
+运行共享的实例重扫（自托管管理员）
+
+```text
+openship monitoring rescan [options] [command]
+```
+
+| 子命令 | 用途 |
+| --- | --- |
+| [`status`](/docs/cli/reference/monitoring#openship-monitoring-rescan-status) | 查看当前的实例重扫 |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--health-only` | 只检查健康状况，不运行基础设施或更新任务 |
+
+## openship monitoring rescan status
+
+查看当前的实例重扫
+
+```text
+openship monitoring rescan status [options]
+```
+
+## openship monitoring scan
+
+经授权运行一次当前工作负载健康扫描
+
+```text
+openship monitoring scan [options]
+```
+
+## openship monitoring summary
+
+显示未处理问题的数量
+
+```text
+openship monitoring summary [options]
+```
+
+## openship monitoring watch
+
+配置已有的引擎健康 watcher
+
+```text
+openship monitoring watch [options] [command]
+```
+
+| 子命令 | 用途 |
+| --- | --- |
+| [`enable`](/docs/cli/reference/monitoring#openship-monitoring-watch-enable) | 在实例允许时启用持续的容器监控 |
+| [`disable`](/docs/cli/reference/monitoring#openship-monitoring-watch-disable) | 在实例允许时停用持续的容器监控 |
+
+## openship monitoring watch disable
+
+在实例允许时停用持续的容器监控
+
+```text
+openship monitoring watch disable [options]
+```
+
+## openship monitoring watch enable
+
+在实例允许时启用持续的容器监控
+
+```text
+openship monitoring watch enable [options]
+```

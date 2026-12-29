@@ -1,14 +1,17 @@
 {
   "title": "CLI",
+  "icon": "terminal",
   "pages": [
     "index",
     "---连接---",
     "run",
     "access",
+    "cloud",
     "native",
     "---工作流---",
     "deploy",
     "projects",
+    "operations",
     "self-host",
     "edge",
     "automation",

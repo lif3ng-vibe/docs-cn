@@ -1,0 +1,35 @@
+---
+title: "Openship 如何保护一个生产部署"
+description: "从第一条 SSH 连接到下一次安全补丁，看看是哪些选择让商店前台保持公开、管理工具保持私密。"
+date: "2026-12-17"
+category: "安全"
+imageAlt: "Openship 的安全盾牌，四周环绕着笔记本电脑、访问密钥、服务器与数据库"
+featured: true
+author: "Openship 团队"
+---
+
+你的商店前台要对所有人开放接单。排查支付失败的工程师需要读某一个项目的日志。这两件事都不需要把数据库公开，也不需要人手一份服务器的私钥。
+
+下面讲如何在 Openship 里划出这些边界，以及如何在一次发布之后检查它们依然稳固。
+
+## 让管理工具保持私密
+
+如果你是单人运维、手上已有一台 VPS，可以[用 Openship Desktop 通过 SSH 连接](/blog/openship-desktop-ssh-security)。控制台与 API 跑在你自己的电脑上；关掉应用之后，商店仍在 VPS 上照常服务顾客。Desktop 需要保持运行，才能执行它自己的后台检查。
+
+如果需要在合上笔记本之后仍有定时检查，请使用常驻运行的安装方式。如果想让 Openship 替你创建服务器，先[审阅云权限](/blog/cloud-deployment-permissions)再连接账号。创建基础设施与部署到已有机器，需要的访问级别并不相同。
+
+## 给每个人工作所需的访问权限
+
+把工程师以**受限**（restricted）成员的身份邀请进来，授予商店前台项目的只读访问，然后确认他能看到那次失败的部署。普通成员角色的权限要宽得多。把人邀请进生产工作区之前，先过一遍[角色与资源权限](/docs/security/permissions)。
+
+助手可以通过[一条只读的 MCP 连接](/blog/mcp-agent-permissions)排查同一件事故。它的访问要单独审阅。日志里可能包含客户信息，哪怕读日志的人没有任何修改权限。
+
+## 只把商店前台暴露出去
+
+把公开域名路由到 web 服务，让它通过服务名在[项目的 Docker 网络](/blog/docker-project-isolation)上访问 PostgreSQL 与 Redis。每次导入一份现成的 Compose 文件时，都要检查已发布的端口和挂载的目录。
+
+## 发布之后检查应用与服务器
+
+打开 **Monitoring → Security**。如果告警指向 web 服务，去[检查它运行中的镜像与运行时](/blog/security-advisories)；如果指向一个 Ubuntu 软件包，去[查看服务器补丁](/blog/ubuntu-security-patches)。修好其中一处，另一处的问题仍可能挂着。
+
+维护完成之后，再看一遍这些证据，并下一笔测试订单。两项检查都重要：前者告诉你现在跑的是哪个版本，后者告诉你顾客是否还能下单买东西。

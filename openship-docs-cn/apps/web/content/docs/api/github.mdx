@@ -283,6 +283,19 @@ DELETE /api/github/repos/:owner/:repo/webhooks
 
 ## 操作
 
+## 发布一次仓库变更
+
+`github.publishChange(input)` 与 `POST /api/github/repos/:owner/:repo/changes`
+共享同一个操作。提供一个唯一的 `requestId`、`pullRequest` 布尔值，以及一个包含
+`baseBranch`、精确 `baseSha`、`title`、`description` 与 `files`
+（`path` 与完整替换的 `content`）的 `patch`。最多支持
+10 个常规文本文件、总计 256 KB。源读写权限必须覆盖每一个文件。
+
+该操作会构建一棵 Git 树和一个 commit，重新检查基线分支，然后创建 `openship/changes/<requestId>`。它从不更新既有分支，
+也从不合并 PR。按要求会打开一个草稿 PR，并返回 `branch`、`commitSha`、
+`url` 与 `pullRequestUrl`。基线变化、受限的源路径、符号链接、
+子模块或目录替换都会失败收场。分支创建与 PR 创建是两个独立的 GitHub 操作：如果 PR 响应丢失，分支可能已经创建。重试前请先检查 GitHub；既有分支绝不会被覆盖。
+
 {/* api-operations:start */}
 
 ### 连接
@@ -335,6 +348,12 @@ DELETE /api/github/repos/:owner/:repo/webhooks
 | 选择默认的 GitHub App 源。 | `github.setDefaultSource(id)` | `POST /api/github/sources/:id/default`<br />`github:admin` · 自托管 |
 | 为 GitHub App 源生成安装地址。 | `github.createInstallUrl(id)` | `POST /api/github/sources/:id/install`<br />`github:admin` · 自托管 |
 | 移除一个 GitHub App 源。 | `github.deleteSource(id)` | `DELETE /api/github/sources/:id`<br />`github:admin` · 自托管 |
+
+### 仓库
+
+| 操作 | SDK | REST API |
+| --- | --- | --- |
+| 把一份精确的补丁作为一个 commit 发布到新分支，可选打开一个草稿 PR。要求实时的仓库写权限与经批准的源路径。 | `github.publishChange(input)` | `POST /api/github/repos/:owner/:repo/changes`<br />`github:write` |
 
 ### HTTP 端点
 

@@ -92,3 +92,12 @@ Openship 可以通过托管版 **Openship GitHub App**、工作区自有的 GitH
   <Card title="GitHub API" href="/docs/api/github" description="连接、仓库浏览和 Webhook 背后的端点。" />
   <Card title="常见报错" href="/docs/troubleshooting/common-errors" description="与 GitHub 无关的那些报错。" />
 </Cards>
+
+
+## 托管 App 已连接，但看不到任何仓库
+
+使用托管版 Openship GitHub App 的自托管实例，请保持连接着正确的 Cloud 工作区，然后在 **Settings → Git** 里选择 **Connect Openship App**。完成 GitHub 授权，并选择你想接入其安装的个人账号或组织。已有安装无需重新安装 App 即可直接选用；再走一遍同样的流程即可添加另一个已授权账号。
+
+只有 OAuth 身份并不能给工作区仓库访问权。安装归属声明（installation claims）会针对所选工作区验证并存储在 Cloud。刷新或重连不会把这些声明挪到别的工作区，自托管数据库也不会另存一份安装清单。
+
+如果连接尝试过期了，就重新发起一次。如果某个组织的审批还在等待中，请等其管理员批准该 App 之后再连接。Cloud/API 失败必须重试；安装查询暂不可用并不能证明该账号没有任何安装。

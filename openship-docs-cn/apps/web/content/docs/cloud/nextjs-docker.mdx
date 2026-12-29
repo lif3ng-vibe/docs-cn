@@ -1,0 +1,72 @@
+---
+title: 用 standalone Docker 镜像部署 Next.js 应用
+description: 用 standalone 输出构建 Next.js 服务器，随附其静态资源，设置容器端口，并在 OpenShip 上核对运行时配置。
+---
+
+对使用服务端渲染或路由处理器（route handlers）的 Next.js 应用，要构建一个 standalone 的 Node.js 服务器，并作为 Docker 服务部署。静态文件要和服务器一起带上。HTML 响应成功，也可能掩盖着一个缺失的 JavaScript 包。
+
+本示例假设仓库根目录是一个 npm 项目、`package-lock.json` 已提交，且应用兼容 Node.js 22。请先用预发布项目试。monorepo 则需要[与 workspace 相配的 output tracing 和路径](https://nextjs.org/docs/app/api-reference/config/next-config-js/output)。
+
+## 搭出最小可用的目录结构
+
+在现有的 Next.js 配置里设置 `output: "standalone"`，其余选项保持不变。没有配置文件的应用，就新建一个 `next.config.mjs`，内容如下。
+
+```js
+export default { output: "standalone" };
+```
+
+在 Dockerfile 旁边加一个 `.dockerignore`。把机密和本地构建产物挡在构建上下文之外。构建之前，再检查一遍仓库里的其他凭据。
+
+```text
+.git
+.next
+node_modules
+.env*
+.npmrc
+*.pem
+```
+
+把下面这份保存为 `Dockerfile`。顺带创建 public 目录，也让没有公共资源的应用可以直接用。两个阶段使用同一个发行版，原生依赖因此看到的运行时是兼容的。
+
+```dockerfile
+FROM node:22-bookworm-slim AS build
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm ci
+COPY . .
+RUN mkdir -p public && npm run build
+
+FROM node:22-bookworm-slim
+WORKDIR /app
+ENV NODE_ENV=production HOSTNAME=0.0.0.0 PORT=3000
+COPY --from=build --chown=node:node /app/.next/standalone ./
+COPY --from=build --chown=node:node /app/.next/static ./.next/static
+COPY --from=build --chown=node:node /app/public ./public
+USER node
+EXPOSE 3000
+CMD ["node", "server.js"]
+```
+
+## 连接域名之前先测试
+
+在装有 Docker 的开发机上，在仓库目录里运行以下命令。结束后用 Ctrl+C 停掉临时容器。
+
+```sh
+docker build -t next-preview .
+docker run --rm -p 127.0.0.1:3300:3000 next-preview
+```
+
+打开 `http://127.0.0.1:3300`。刷新一个嵌套 URL，走一遍服务端渲染的路由，并查看浏览器的网络面板。`/_next/static/` 下的请求应返回脚本或样式表，且 content type 符合预期。如果 HTML 正常但页面没有样式，检查运行时阶段里的第二个复制步骤，以及配置过的资源前缀（asset prefix）。
+
+## 部署同一套结构
+
+1. 提交配置文件和 Dockerfile。[选择仓库](/docs/guides/deploy-from-github)和你测过的那个分支。
+2. 选择 Dockerfile 构建方式，以及应用将要运行的[托管套餐或接入的服务器](/docs/cloud/hosting-options)。容器端口用 **3000**；3300 只是本地测试用的绑定端口。
+3. 在正确的阶段添加[环境变量](/docs/guides/environment-variables)。数据库凭据只放在服务端。Next.js 会在构建时替换静态引用到的 [`NEXT_PUBLIC_` 变量](https://nextjs.org/docs/app/guides/environment-variables)；要改动已烧进包里的公开 API 地址，就得重新构建。
+4. 部署后通过预览或测试域名重测那三个请求。如果代理够不到服务器，[排查 502](/docs/cloud/diagnose-502)。
+
+<DocsScreenshot name="build" alt="Next.js 构建日志，包含编译、类型检查与静态页面生成" caption="构建日志的结尾是镜像准备。启动之后也要检查真实页面及其资源。" />
+
+## 上第二个副本之前
+
+把用户上传内容放进[持久化存储](/docs/guides/persistent-storage)。想清楚副本之间如何共享会话与缓存，并核对[数据库连接预算](/docs/cloud/postgres-connection-pools)。写进单个可丢弃容器里的文件，可能在容器被替换时消失，其他副本也看不见它们。

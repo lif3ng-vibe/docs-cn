@@ -16,12 +16,16 @@ openship system [options] [command]
 
 | 子命令 | 用途 |
 | --- | --- |
-| [`settings`](/docs/cli/reference/system#openship-system-settings) | 读取或更新实例设置 |
-| [`onboarding`](/docs/cli/reference/system#openship-system-onboarding) | 实例首次运行配置 |
+| [`settings`](/docs/cli/reference/system/settings#openship-system-settings) | 读取或更新实例设置 |
+| [`onboarding`](/docs/cli/reference/system/onboarding#openship-system-onboarding) | 实例首次运行配置 |
 | [`upgrade-to-auth [options]`](/docs/cli/reference/system#openship-system-upgrade-to-auth) | 将无认证实例升级为邮箱/密码登录 |
 | [`browse [path]`](/docs/cli/reference/system#openship-system-browse) | 列出实例主机上的目录（默认为主目录） |
 | [`migration`](/docs/cli/reference/system/migration#openship-system-migration) | 团队模式迁移的生命周期管理 |
-| [`data-transfer`](/docs/cli/reference/system#openship-system-data-transfer) | 整实例导出 / 导入（仅所有者） |
+| [`data-transfer`](/docs/cli/reference/system#openship-system-data-transfer) | 实例与项目数据的导出 / 导入（仅实例管理员） |
+| [`info`](/docs/cli/reference/system#openship-system-info) | 读取产品模式、版本与对外声明的能力 |
+| [`notices`](/docs/cli/reference/system#openship-system-notices) | 读取此实例与工作区的安全公告 |
+| [`email`](/docs/cli/reference/system#openship-system-email) | 管理实例的邀请与认证邮件通道 |
+| [`untracked-sites`](/docs/cli/reference/system#openship-system-untracked-sites) | 检查未被 OpenShip 跟踪的边缘站点 |
 
 ## openship system browse
 
@@ -37,7 +41,7 @@ openship system browse [options] [path]
 
 ## openship system data-transfer
 
-整实例导出 / 导入（仅所有者）
+实例与项目数据的导出 / 导入（仅实例管理员）
 
 ```text
 openship system data-transfer [options] [command]
@@ -45,12 +49,13 @@ openship system data-transfer [options] [command]
 
 | 子命令 | 用途 |
 | --- | --- |
-| [`export [options]`](/docs/cli/reference/system#openship-system-data-transfer-export) | 将整个实例导出为 JSON 文件 |
+| [`preview [options] [file]`](/docs/cli/reference/system#openship-system-data-transfer-preview) | 导出前预览导出的行数、范围、项目与凭据 |
+| [`export [options]`](/docs/cli/reference/system#openship-system-data-transfer-export) | 将实例或项目数据（含明文凭据）导出到私有 JSON 文件 |
 | [`import [options]`](/docs/cli/reference/system#openship-system-data-transfer-import) | 导入实例导出文件 |
 
 ## openship system data-transfer export
 
-将整个实例导出为 JSON 文件
+将实例或项目数据（含明文凭据）导出到私有 JSON 文件
 
 ```text
 openship system data-transfer export [options]
@@ -58,7 +63,7 @@ openship system data-transfer export [options]
 
 | 选项 | 说明 |
 | --- | --- |
-| `--passphrase <passphrase>` | 用该口令加密保护敏感值 |
+| `--selection <file>` | 导出选择项的 JSON，或用 `-` 表示 stdin |
 | `--out <file>` | 将导出写入此文件，而不是 stdout |
 
 ## openship system data-transfer import
@@ -72,87 +77,130 @@ openship system data-transfer import [options]
 | 选项 | 说明 |
 | --- | --- |
 | `--file <path>` | 导出文件的路径 |
-| `--passphrase <passphrase>` | 导出时使用的口令 |
-| `--mode <mode>` | wipe（替换）\| merge（默认："wipe"） |
+| `--passphrase <passphrase>` | 旧版加密导出的口令 |
+| `--passphrase-file <file>` | 旧版口令文件，或用 `-` 表示 stdin |
+| `--selection <file>` | 以 JSON 提供导入选择项与已审查的服务器映射 |
+| `--mode <mode>` | wipe（替换）\| merge（可选值："wipe"、"merge"，默认："wipe"） |
 | `-y, --yes` | 跳过确认提示 |
 
-## openship system onboarding
+## openship system data-transfer preview
 
-实例首次运行配置
+导出前预览导出的行数、范围、项目与凭据
 
 ```text
-openship system onboarding [options] [command]
+openship system data-transfer preview [options] [file]
+```
+
+| 参数 | 说明 |
+| --- | --- |
+| `file` | JSON 输入文件，或用 `-` 表示 stdin |
+
+| 选项 | 说明 |
+| --- | --- |
+| `--schema` | 只打印可接受的 JSON schema，不发起请求 |
+
+## openship system email
+
+管理实例的邀请与认证邮件通道
+
+```text
+openship system email [options] [command]
 ```
 
 | 子命令 | 用途 |
 | --- | --- |
-| [`apply [options]`](/docs/cli/reference/system#openship-system-onboarding-apply) | 配置一个全新实例（已配置过则失败） |
+| [`get`](/docs/cli/reference/system#openship-system-email-get) | 读取邮件通道配置（凭据打码） |
+| [`set [options] [file]`](/docs/cli/reference/system#openship-system-email-set) | 更新实例的邮件通道凭据 |
+| [`test <address>`](/docs/cli/reference/system#openship-system-email-test) | 通过已配置的邮件通道发送一封测试邮件 |
 
-## openship system onboarding apply
+## openship system email get
 
-配置一个全新实例（已配置过则失败）
+读取邮件通道配置（凭据打码）
 
 ```text
-openship system onboarding apply [options]
+openship system email get [options]
 ```
+
+## openship system email set
+
+更新实例的邮件通道凭据
+
+```text
+openship system email set [options] [file]
+```
+
+| 参数 | 说明 |
+| --- | --- |
+| `file` | JSON 输入文件，或用 `-` 表示 stdin |
 
 | 选项 | 说明 |
 | --- | --- |
-| `--ssh-host <host>` | 目标服务器的 SSH 主机 |
-| `--ssh-port <n>` | SSH 端口（默认 22） |
-| `--ssh-user <user>` | SSH 用户（默认 root） |
-| `--ssh-auth-method <method>` | SSH 认证方式 |
-| `--ssh-password <password>` | SSH 密码 |
-| `--ssh-key-path <path>` | SSH 私钥路径 |
-| `--ssh-key-passphrase <pass>` | SSH 密钥口令 |
-| `--ssh-jump-host <host>` | SSH 跳板机 |
-| `--ssh-transport <transport>` | SSH 传输方式（direct\|cloudflare） |
-| `--ssh-args <args>` | SSH 连接调优参数 |
-| `--server-name <name>` | 服务器的显示名称 |
-| `--auth-mode <mode>` | 初始认证模式：none \| local \| cloud |
-| `--tunnel-provider <provider>` | 隧道提供方 |
-| `--tunnel-token <token>` | 隧道令牌 |
-| `--default-build-mode <mode>` | 默认构建模式 |
-| `--default-rollback-window <n>` | 默认回滚窗口 |
+| `--schema` | 只打印可接受的 JSON schema，不发起请求 |
 
-## openship system settings
+## openship system email test
 
-读取或更新实例设置
+通过已配置的邮件通道发送一封测试邮件
 
 ```text
-openship system settings [options] [command]
+openship system email test [options] <address>
+```
+
+| 参数 | 说明 |
+| --- | --- |
+| `address` | 测试邮件的收件人 |
+
+## openship system info
+
+读取产品模式、版本与对外声明的能力
+
+```text
+openship system info [options]
+```
+
+## openship system notices
+
+读取此实例与工作区的安全公告
+
+```text
+openship system notices [options]
+```
+
+## openship system untracked-sites
+
+检查未被 OpenShip 跟踪的边缘站点
+
+```text
+openship system untracked-sites [options] [command]
 ```
 
 | 子命令 | 用途 |
 | --- | --- |
-| [`get`](/docs/cli/reference/system#openship-system-settings-get) | 查看当前实例设置 |
-| [`set [options]`](/docs/cli/reference/system#openship-system-settings-set) | 更新实例级设置 |
+| [`list`](/docs/cli/reference/system#openship-system-untracked-sites-list) | 读取未跟踪的边缘站点与扫描就绪状态 |
+| [`remove [options] <hostname>`](/docs/cli/reference/system#openship-system-untracked-sites-remove) | 通过归属校验移除一个未跟踪的边缘站点 |
 
-## openship system settings get
+## openship system untracked-sites list
 
-查看当前实例设置
-
-```text
-openship system settings get [options]
-```
-
-## openship system settings set
-
-更新实例级设置
+读取未跟踪的边缘站点与扫描就绪状态
 
 ```text
-openship system settings set [options]
+openship system untracked-sites list [options]
 ```
+
+## openship system untracked-sites remove
+
+通过归属校验移除一个未跟踪的边缘站点
+
+```text
+openship system untracked-sites remove [options] <hostname>
+```
+
+| 参数 | 说明 |
+| --- | --- |
+| `hostname` | 扫描结果中的精确主机名 |
 
 | 选项 | 说明 |
 | --- | --- |
-| `--auth-mode <mode>` | 认证模式：none \| local \| cloud |
-| `--confirm <phrase>` | 认证模式为 none 时必填："I-understand-no-auth" |
-| `--tunnel-provider <provider>` | 隧道提供方（传空字符串即清除） |
-| `--tunnel-token <token>` | 隧道令牌 |
-| `--default-build-mode <mode>` | 默认构建模式 |
-| `--default-rollback-window <n>` | 默认回滚窗口 |
-| `--invitation-mail-source <src>` | 邀请邮件来源：platform \| cloud |
+| `-y, --yes` | 确认移除 |
 
 ## openship system upgrade-to-auth
 

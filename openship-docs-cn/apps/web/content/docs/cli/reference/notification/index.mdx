@@ -1,0 +1,162 @@
+---
+title: notification
+description: openship notification 的命令、参数与选项。
+cliGroup: openship notification
+---
+
+示例请参见[监控与自动化](/docs/cli/operations)。`--json` 等全局 flag 放在命令之前；参见[全局选项](/docs/cli/reference#全局选项)。
+
+## openship notification
+
+管理通知渠道、订阅与投递
+
+```text
+openship notification|notifications [options] [command]
+```
+
+| 子命令 | 用途 |
+| --- | --- |
+| [`categories`](/docs/cli/reference/notification#openship-notification-categories) | 列出通知类别与分组 |
+| [`channel`](/docs/cli/reference/notification/channel#openship-notification-channel) | 配置通知的投递渠道 |
+| [`subscription`](/docs/cli/reference/notification#openship-notification-subscription) | 选择每类事件使用哪个渠道 |
+| [`defaults`](/docs/cli/reference/notification#openship-notification-defaults) | 管理组织通知默认设置 |
+| [`deliveries`](/docs/cli/reference/notification#openship-notification-deliveries) | 查看通知投递尝试 |
+
+## openship notification categories
+
+列出通知类别与分组
+
+```text
+openship notification categories [options]
+```
+
+## openship notification defaults
+
+管理组织通知默认设置
+
+```text
+openship notification defaults [options] [command]
+```
+
+| 子命令 | 用途 |
+| --- | --- |
+| [`get`](/docs/cli/reference/notification#openship-notification-defaults-get) | 显示组织默认设置 |
+| [`set <file>`](/docs/cli/reference/notification#openship-notification-defaults-set) | 设置组织默认设置（需要 admin 权限） |
+
+## openship notification defaults get
+
+显示组织默认设置
+
+```text
+openship notification defaults get [options]
+```
+
+## openship notification defaults set
+
+设置组织默认设置（需要 admin 权限）
+
+```text
+openship notification defaults set [options] <file>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `file` | 包含 category、defaultEnabled 与 defaultChannelKinds 的 JSON 默认项 |
+
+## openship notification deliveries
+
+查看通知投递尝试
+
+```text
+openship notification deliveries [options] [command]
+```
+
+| 子命令 | 用途 |
+| --- | --- |
+| [`list [options]`](/docs/cli/reference/notification#openship-notification-deliveries-list) | 列出投递及其状态 |
+| [`unseen-count`](/docs/cli/reference/notification#openship-notification-deliveries-unseen-count) | 统计未读投递的数量 |
+| [`seen <id>`](/docs/cli/reference/notification#openship-notification-deliveries-seen) | 把一条投递标记为已读 |
+
+## openship notification deliveries list
+
+列出投递及其状态
+
+```text
+openship notification deliveries list [options]
+```
+
+| 选项 | 含义 |
+| --- | --- |
+| `--unseen` | 只看未读投递 |
+| `--limit <n>` | 最多返回的投递条数（默认："50"） |
+
+## openship notification deliveries seen
+
+把一条投递标记为已读
+
+```text
+openship notification deliveries seen [options] <id>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | 投递 ID |
+
+## openship notification deliveries unseen-count
+
+统计未读投递的数量
+
+```text
+openship notification deliveries unseen-count [options]
+```
+
+## openship notification subscription
+
+选择每类事件使用哪个渠道
+
+```text
+openship notification subscription [options] [command]
+```
+
+| 子命令 | 用途 |
+| --- | --- |
+| [`list`](/docs/cli/reference/notification#openship-notification-subscription-list) | 列出你的通知订阅 |
+| [`set [options] <category>`](/docs/cli/reference/notification#openship-notification-subscription-set) | 为某个类别与渠道启用或停用投递 |
+| [`remove\|rm <id>`](/docs/cli/reference/notification#openship-notification-subscription-remove) | 移除一条通知订阅 |
+
+## openship notification subscription list
+
+列出你的通知订阅
+
+```text
+openship notification subscription list [options]
+```
+
+## openship notification subscription remove
+
+移除一条通知订阅
+
+```text
+openship notification subscription remove|rm [options] <id>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | 订阅 ID |
+
+## openship notification subscription set
+
+为某个类别与渠道启用或停用投递
+
+```text
+openship notification subscription set [options] <category>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `category` | 通知类别 ID |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--channel <id>` | 渠道 ID |
+| `--disabled` | 停用该类别/渠道的订阅 |

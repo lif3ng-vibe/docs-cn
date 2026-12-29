@@ -1,0 +1,155 @@
+---
+title: billing manage
+description: openship billing manage 的命令、参数与选项。
+cliGroup: openship billing manage
+---
+
+示例请参见[工作流指南](/docs/cli/cloud)。`--json` 等全局 flag 放在命令之前；参见[全局选项](/docs/cli/reference#全局选项)。
+
+## openship billing manage
+
+为你自己的服务器提供托管管理；范围限定在当前组织
+
+```text
+openship billing manage [options] [command]
+```
+
+| 子命令 | 用途 |
+| --- | --- |
+| [`get`](/docs/cli/reference/billing/manage#openship-billing-manage-get) | 显示试用资格、服务器额度、订阅与待处理的变更 |
+| [`purchase [options]`](/docs/cli/reference/billing/manage#openship-billing-manage-purchase) | 创建支付链接，或在不确认的情况下预览一次额度变更 |
+| [`apply [options] <quote>`](/docs/cli/reference/billing/manage#openship-billing-manage-apply) | 确认一份已审阅的额度报价及其应付金额 |
+| [`start-trial [options]`](/docs/cli/reference/billing/manage#openship-billing-manage-start-trial) | 开始一次性的、为期一个月的 Manage Basic 试用，无需银行卡 |
+| [`cancel-change [options]`](/docs/cli/reference/billing/manage#openship-billing-manage-cancel-change) | 取消待处理的 Manage 额度变更 |
+| [`cancel [options]`](/docs/cli/reference/billing/manage#openship-billing-manage-cancel) | 取消 Manage 续订？应用与数据仍留在你的服务器上。 |
+| [`resume [options]`](/docs/cli/reference/billing/manage#openship-billing-manage-resume) | 按已保存的价格恢复 Manage 续订 |
+| [`portal`](/docs/cli/reference/billing/manage#openship-billing-manage-portal) | 打开 Manage 的支付详情与账单 |
+| [`checkout`](/docs/cli/reference/billing/manage#openship-billing-manage-checkout) | 找回或取消已保存的 Manage 结算单 |
+
+## openship billing manage apply
+
+确认一份已审阅的额度报价及其应付金额
+
+```text
+openship billing manage apply [options] <quote>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `quote` | `manage purchase` 返回的确切报价 ID |
+
+| 选项 | 含义 |
+| --- | --- |
+| `-y, --yes` | 确认这次订阅变更 |
+
+## openship billing manage cancel
+
+取消 Manage 续订？应用与数据仍留在你的服务器上。
+
+```text
+openship billing manage cancel [options]
+```
+
+| 选项 | 含义 |
+| --- | --- |
+| `-y, --yes` | 确认这次订阅变更 |
+
+## openship billing manage cancel-change
+
+取消待处理的 Manage 额度变更
+
+```text
+openship billing manage cancel-change [options]
+```
+
+| 选项 | 含义 |
+| --- | --- |
+| `-y, --yes` | 确认这次订阅变更 |
+
+## openship billing manage checkout
+
+找回或取消已保存的 Manage 结算单
+
+```text
+openship billing manage checkout [options] [command]
+```
+
+| 子命令 | 用途 |
+| --- | --- |
+| [`resume`](/docs/cli/reference/billing/manage#openship-billing-manage-checkout-resume) | 续办已有的结算单，不再发起新购买 |
+| [`cancel [options]`](/docs/cli/reference/billing/manage#openship-billing-manage-checkout-cancel) | 取消已保存且未支付的 Manage 结算单 |
+
+## openship billing manage checkout cancel
+
+取消已保存且未支付的 Manage 结算单
+
+```text
+openship billing manage checkout cancel [options]
+```
+
+| 选项 | 含义 |
+| --- | --- |
+| `-y, --yes` | 确认取消结算单 |
+
+## openship billing manage checkout resume
+
+续办已有的结算单，不再发起新购买
+
+```text
+openship billing manage checkout resume [options]
+```
+
+## openship billing manage get
+
+显示试用资格、服务器额度、订阅与待处理的变更
+
+```text
+openship billing manage get [options]
+```
+
+## openship billing manage portal
+
+打开 Manage 的支付详情与账单
+
+```text
+openship billing manage portal [options]
+```
+
+## openship billing manage purchase
+
+创建支付链接，或在不确认的情况下预览一次额度变更
+
+```text
+openship billing manage purchase [options]
+```
+
+| 选项 | 含义 |
+| --- | --- |
+| `--plan <plan>` | Manage 套餐（basic 或 priority） |
+| `--interval <interval>` | 计费周期（按月或按年）。变更时保留当前周期。 |
+| `--servers <count>` | 已连接服务器的总额度 |
+| `--idempotency-key <key>` | 复用此键即可找回同一笔购买 |
+
+## openship billing manage resume
+
+按已保存的价格恢复 Manage 续订
+
+```text
+openship billing manage resume [options]
+```
+
+| 选项 | 含义 |
+| --- | --- |
+| `-y, --yes` | 确认这次订阅变更 |
+
+## openship billing manage start-trial
+
+开始一次性的、为期一个月的 Manage Basic 试用，无需银行卡
+
+```text
+openship billing manage start-trial [options]
+```
+
+| 选项 | 含义 |
+| --- | --- |
+| `-y, --yes` | 立即开始试用 |

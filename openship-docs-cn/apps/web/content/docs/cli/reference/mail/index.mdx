@@ -27,10 +27,24 @@ openship mail [options] [command]
 | [`ptr-ack <serverId>`](/docs/cli/reference/mail#openship-mail-ptr-ack) | 确认反向 DNS（PTR）已配置 |
 | [`reset [options] <serverId>`](/docs/cli/reference/mail#openship-mail-reset) | 清除服务器上的安装状态文件（不会动到已安装的守护进程） |
 | [`forget <serverId>`](/docs/cli/reference/mail#openship-mail-forget) | 停止管理某台邮件服务器（删除数据库记录；套件与状态保持原样） |
-| [`health <serverId>`](/docs/cli/reference/mail#openship-mail-health) | 查看每个邮件守护进程的实时状态，以及邮件能否发出这台机器 |
+| [`health [options] <serverId>`](/docs/cli/reference/mail#openship-mail-health) | 查看每个邮件守护进程的实时状态，以及邮件能否发出这台机器 |
 | [`logs [options] <serverId> <component>`](/docs/cli/reference/mail#openship-mail-logs) | 查看某邮件组件的 journal 日志（快照） |
 | [`postmaster`](/docs/cli/reference/mail#openship-mail-postmaster) | 管理 postmaster 邮箱 |
 | [`build [options]`](/docs/cli/reference/mail#openship-mail-build) | 从源码检出在本地构建 openship-mail 引擎镜像 [dev] |
+| [`domain`](/docs/cli/reference/mail/domain#openship-mail-domain) | 管理邮件域名、其依赖项与 DNS |
+| [`mailbox`](/docs/cli/reference/mail/mailbox#openship-mail-mailbox) | 管理邮箱账户与存储上限 |
+| [`alias`](/docs/cli/reference/mail/alias#openship-mail-alias) | 管理转发与 catch-all 地址 |
+| [`certificate`](/docs/cli/reference/mail#openship-mail-certificate) | 通过 OpenShip 的共享边缘检查并续期邮件 TLS |
+| [`relay`](/docs/cli/reference/mail#openship-mail-relay) | 管理出站 SMTP 投递，不暴露已存储的密码 |
+| [`backup`](/docs/cli/reference/mail#openship-mail-backup) | 管理邮件备份策略；运行与恢复请使用 openship backup |
+| [`inbound`](/docs/cli/reference/mail/inbound#openship-mail-inbound) | 管理入站邮件的通知规则 |
+| [`stats <server>`](/docs/cli/reference/mail#openship-mail-stats) | 读取域名、账户与存储的汇总数据 |
+| [`dns-scan [options] <server>`](/docs/cli/reference/mail#openship-mail-dns-scan) | 检查邮件 DNS，不改动任何记录 |
+| [`test-email [options] <server>`](/docs/cli/reference/mail#openship-mail-test-email) | 向指定收件人发送一次投递测试 |
+| [`rotate-platform-mailbox [options] <server>`](/docs/cli/reference/mail#openship-mail-rotate-platform-mailbox) | 轮换 OpenShip 的私有投递凭据；绝不会打印其密码 |
+| [`component [options] <server> <key> <action>`](/docs/cli/reference/mail#openship-mail-component) | 控制受管的邮件组件；用 health 检查确认是否恢复 |
+| [`restart-all [options] <server>`](/docs/cli/reference/mail#openship-mail-restart-all) | 重启受管的邮件组件；投递可能出现短暂中断 |
+| [`webmail`](/docs/cli/reference/mail#openship-mail-webmail) | 通过常规的应用部署流程部署 webmail |
 
 ## openship mail adopt
 
@@ -43,6 +57,53 @@ openship mail adopt [options] <serverId>
 | 参数 | 说明 |
 | --- | --- |
 | `serverId` | 要接管的服务器 ID |
+
+## openship mail backup
+
+管理邮件备份策略；运行与恢复请使用 openship backup
+
+```text
+openship mail backup [options] [command]
+```
+
+| 子命令 | 用途 |
+| --- | --- |
+| [`get <server>`](/docs/cli/reference/mail#openship-mail-backup-get) | 读取当前的邮件备份策略 |
+| [`configure [options] <id> [file]`](/docs/cli/reference/mail#openship-mail-backup-configure) | 设置备份目标、计划与纳入备份的邮件数据；省略的保留策略将保持不变 |
+| [`runs <server>`](/docs/cli/reference/mail#openship-mail-backup-runs) | 读取最近 50 次邮件备份运行记录 |
+
+## openship mail backup configure
+
+设置备份目标、计划与纳入备份的邮件数据；省略的保留策略将保持不变
+
+```text
+openship mail backup configure [options] <id> [file]
+```
+
+| 参数 | 说明 |
+| --- | --- |
+| `id` | 资源 ID |
+| `file` | JSON 输入文件，或用 `-` 表示 stdin |
+
+| 选项 | 说明 |
+| --- | --- |
+| `--schema` | 只打印可接受的 JSON schema，不发起请求 |
+
+## openship mail backup get
+
+读取当前的邮件备份策略
+
+```text
+openship mail backup get [options] <server>
+```
+
+## openship mail backup runs
+
+读取最近 50 次邮件备份运行记录
+
+```text
+openship mail backup runs [options] <server>
+```
 
 ## openship mail build
 
@@ -65,6 +126,75 @@ openship mail build [options]
 openship mail cancel [options]
 ```
 
+## openship mail certificate
+
+通过 OpenShip 的共享边缘检查并续期邮件 TLS
+
+```text
+openship mail certificate [options] [command]
+```
+
+| 子命令 | 用途 |
+| --- | --- |
+| [`get <server>`](/docs/cli/reference/mail#openship-mail-certificate-get) | 查看邮件证书状态 |
+| [`check <server>`](/docs/cli/reference/mail#openship-mail-certificate-check) | 检查邮件证书状态 |
+| [`renew <server>`](/docs/cli/reference/mail#openship-mail-certificate-renew) | 续期到期证书，并通过既有边缘流程重载 SMTP/IMAP |
+| [`auto-renew [options] <server>`](/docs/cli/reference/mail#openship-mail-certificate-auto-renew) | 启用或停用定时续期；监控功能不受影响 |
+
+## openship mail certificate auto-renew
+
+启用或停用定时续期；监控功能不受影响
+
+```text
+openship mail certificate auto-renew [options] <server>
+```
+
+| 选项 | 说明 |
+| --- | --- |
+| `--state <state>` | 自动续期（可选值："on"、"off"） |
+
+## openship mail certificate check
+
+检查邮件证书状态
+
+```text
+openship mail certificate check [options] <server>
+```
+
+## openship mail certificate get
+
+查看邮件证书状态
+
+```text
+openship mail certificate get [options] <server>
+```
+
+## openship mail certificate renew
+
+续期到期证书，并通过既有边缘流程重载 SMTP/IMAP
+
+```text
+openship mail certificate renew [options] <server>
+```
+
+## openship mail component
+
+控制受管的邮件组件；用 health 检查确认是否恢复
+
+```text
+openship mail component [options] <server> <key> <action>
+```
+
+| 参数 | 说明 |
+| --- | --- |
+| `server` |  |
+| `key` |  |
+| `action` | start、stop 或 restart |
+
+| 选项 | 说明 |
+| --- | --- |
+| `-y, --yes` | 确认组件操作 |
+
 ## openship mail dns-ack
 
 确认 DNS 记录已发布（解除 DKIM 关卡）
@@ -76,6 +206,18 @@ openship mail dns-ack [options] <serverId>
 | 参数 | 说明 |
 | --- | --- |
 | `serverId` | 邮件服务器 ID |
+
+## openship mail dns-scan
+
+检查邮件 DNS，不改动任何记录
+
+```text
+openship mail dns-scan [options] <server>
+```
+
+| 选项 | 说明 |
+| --- | --- |
+| `--domain <domain>` | 要检查的域名 |
 
 ## openship mail forget
 
@@ -101,6 +243,10 @@ openship mail health [options] <serverId>
 | --- | --- |
 | `serverId` | 邮件服务器 ID |
 
+| 选项 | 说明 |
+| --- | --- |
+| `--refresh-reachability` | 绕过公网可达性缓存 |
+
 ## openship mail logs
 
 查看某邮件组件的 journal 日志（快照）
@@ -116,7 +262,7 @@ openship mail logs [options] <serverId> <component>
 
 | 选项 | 说明 |
 | --- | --- |
-| `-n, --lines <n>` | 行数（最多 1000）（默认："200"） |
+| `-n, --lines <n>` | 行数（最多 1000）（默认：200） |
 
 ## openship mail postmaster
 
@@ -145,6 +291,7 @@ openship mail postmaster set-password [options] <serverId>
 | 选项 | 说明 |
 | --- | --- |
 | `--password <password>` | 新密码（至少 12 个字符）；省略时交互提示输入 |
+| `--password-file <file>` | 密码文件，或用 `-` 表示 stdin（避免密钥出现在进程参数里） |
 
 ## openship mail ptr-ack
 
@@ -157,6 +304,58 @@ openship mail ptr-ack [options] <serverId>
 | 参数 | 说明 |
 | --- | --- |
 | `serverId` | 邮件服务器 ID |
+
+## openship mail relay
+
+管理出站 SMTP 投递，不暴露已存储的密码
+
+```text
+openship mail relay [options] [command]
+```
+
+| 子命令 | 用途 |
+| --- | --- |
+| [`get <server>`](/docs/cli/reference/mail#openship-mail-relay-get) | 读取打码后的中继设置 |
+| [`configure [options] <id> [file]`](/docs/cli/reference/mail#openship-mail-relay-configure) | 配置出站 SMTP；省略密码则保留已保存的密码 |
+| [`remove [options] <server>`](/docs/cli/reference/mail#openship-mail-relay-remove) | 停用中继，恢复为直连 SMTP 投递 |
+
+## openship mail relay configure
+
+配置出站 SMTP；省略密码则保留已保存的密码
+
+```text
+openship mail relay configure [options] <id> [file]
+```
+
+| 参数 | 说明 |
+| --- | --- |
+| `id` | 资源 ID |
+| `file` | JSON 输入文件，或用 `-` 表示 stdin |
+
+| 选项 | 说明 |
+| --- | --- |
+| `--schema` | 只打印可接受的 JSON schema，不发起请求 |
+| `-y, --yes` | 确认此操作 |
+
+## openship mail relay get
+
+读取打码后的中继设置
+
+```text
+openship mail relay get [options] <server>
+```
+
+## openship mail relay remove
+
+停用中继，恢复为直连 SMTP 投递
+
+```text
+openship mail relay remove [options] <server>
+```
+
+| 选项 | 说明 |
+| --- | --- |
+| `-y, --yes` | 确认切换为直连投递 |
 
 ## openship mail reset
 
@@ -173,6 +372,30 @@ openship mail reset [options] <serverId>
 | 选项 | 说明 |
 | --- | --- |
 | `-y, --yes` | 跳过确认提示 |
+
+## openship mail restart-all
+
+重启受管的邮件组件；投递可能出现短暂中断
+
+```text
+openship mail restart-all [options] <server>
+```
+
+| 选项 | 说明 |
+| --- | --- |
+| `-y, --yes` | 确认重启 |
+
+## openship mail rotate-platform-mailbox
+
+轮换 OpenShip 的私有投递凭据；绝不会打印其密码
+
+```text
+openship mail rotate-platform-mailbox [options] <server>
+```
+
+| 选项 | 说明 |
+| --- | --- |
+| `-y, --yes` | 确认轮换 |
 
 ## openship mail scan
 
@@ -209,8 +432,17 @@ openship mail setup [options] <serverId>
 | 选项 | 说明 |
 | --- | --- |
 | `-d, --domain <domain>` | 邮件域名（例如 example.com） |
-| `--start-step <n>` | 从指定步骤续跑（1-13） |
+| `--start-step <n>` | 从 mail status 返回的某个步骤续跑 |
 | `--config <json>` | 以 JSON 对象形式覆盖 iRedMail 配置 |
+| `--config-file <file>` | 安装配置文件，或用 `-` 表示 stdin（含密码时推荐使用） |
+
+## openship mail stats
+
+读取域名、账户与存储的汇总数据
+
+```text
+openship mail stats [options] <server>
+```
 
 ## openship mail status
 
@@ -230,4 +462,72 @@ openship mail status [options] [serverId]
 
 ```text
 openship mail steps [options]
+```
+
+## openship mail test-email
+
+向指定收件人发送一次投递测试
+
+```text
+openship mail test-email [options] <server>
+```
+
+| 选项 | 说明 |
+| --- | --- |
+| `--to <email>` | 一封真实测试邮件的收件人 |
+| `--from-domain <domain>` | 发件方已配置的邮件域名 |
+
+## openship mail webmail
+
+通过常规的应用部署流程部署 webmail
+
+```text
+openship mail webmail [options] [command]
+```
+
+| 子命令 | 用途 |
+| --- | --- |
+| [`targets <server>`](/docs/cli/reference/mail#openship-mail-webmail-targets) | 列出该邮件服务器可用的目标 |
+| [`deploy [options] [file]`](/docs/cli/reference/mail#openship-mail-webmail-deploy) | 部署 webmail 并返回供 openship deployment wait/logs 使用的 ID |
+| [`deploy-external [options] [file]`](/docs/cli/reference/mail#openship-mail-webmail-deploy-external) | 为外部 IMAP/SMTP 提供方部署 webmail |
+
+## openship mail webmail deploy
+
+部署 webmail 并返回供 openship deployment wait/logs 使用的 ID
+
+```text
+openship mail webmail deploy [options] [file]
+```
+
+| 参数 | 说明 |
+| --- | --- |
+| `file` | JSON 输入文件，或用 `-` 表示 stdin |
+
+| 选项 | 说明 |
+| --- | --- |
+| `--schema` | 只打印可接受的 JSON schema，不发起请求 |
+| `-y, --yes` | 确认此操作 |
+
+## openship mail webmail deploy-external
+
+为外部 IMAP/SMTP 提供方部署 webmail
+
+```text
+openship mail webmail deploy-external [options] [file]
+```
+
+| 参数 | 说明 |
+| --- | --- |
+| `file` | JSON 输入文件，或用 `-` 表示 stdin |
+
+| 选项 | 说明 |
+| --- | --- |
+| `--schema` | 只打印可接受的 JSON schema，不发起请求 |
+
+## openship mail webmail targets
+
+列出该邮件服务器可用的目标
+
+```text
+openship mail webmail targets [options] <server>
 ```

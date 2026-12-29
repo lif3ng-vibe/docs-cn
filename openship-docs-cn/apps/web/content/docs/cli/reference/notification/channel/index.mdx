@@ -1,0 +1,84 @@
+---
+title: notification channel
+description: openship notification channel 的命令、参数与选项。
+cliGroup: openship notification channel
+---
+
+示例请参见[监控与自动化](/docs/cli/operations)。`--json` 等全局 flag 放在命令之前；参见[全局选项](/docs/cli/reference#全局选项)。
+
+## openship notification channel
+
+配置通知的投递渠道
+
+```text
+openship notification channel [options] [command]
+```
+
+| 子命令 | 用途 |
+| --- | --- |
+| [`list`](/docs/cli/reference/notification/channel#openship-notification-channel-list) | 列出你的渠道 |
+| [`create <file>`](/docs/cli/reference/notification/channel#openship-notification-channel-create) | 创建一个渠道；返回的签名密钥只会显示一次 |
+| [`update <id> <file>`](/docs/cli/reference/notification/channel#openship-notification-channel-update) | 更新一个渠道 |
+| [`test <id>`](/docs/cli/reference/notification/channel#openship-notification-channel-test) | 向该渠道发送一条测试通知 |
+| [`remove\|rm [options] <id>`](/docs/cli/reference/notification/channel#openship-notification-channel-remove) | 移除一个通知渠道 |
+
+## openship notification channel create
+
+创建一个渠道；返回的签名密钥只会显示一次
+
+```text
+openship notification channel create [options] <file>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `file` | 包含 kind、label 与 provider 配置的 JSON 对象 |
+
+## openship notification channel list
+
+列出你的渠道
+
+```text
+openship notification channel list [options]
+```
+
+## openship notification channel remove
+
+移除一个通知渠道
+
+```text
+openship notification channel remove|rm [options] <id>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | 渠道 ID |
+
+| 选项 | 含义 |
+| --- | --- |
+| `-y, --yes` | 跳过确认 |
+
+## openship notification channel test
+
+向该渠道发送一条测试通知
+
+```text
+openship notification channel test [options] <id>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | 渠道 ID |
+
+## openship notification channel update
+
+更新一个渠道
+
+```text
+openship notification channel update [options] <id> <file>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | 渠道 ID |
+| `file` | 包含 label、enabled 或 config 的 JSON patch |

@@ -1,33 +1,56 @@
 ---
-title: Openship 文档
-description: 使用 Openship 部署应用、管理基础设施并构建集成。
+title: OpenShip 文档
+description: 部署你的第一个应用，连接你的基础设施，让生产环境持续运行。
+full: true
 ---
 
-Openship 能从 Git 仓库、本地文件夹、生成的文件和应用模板构建并部署应用。工作负载可以运行在你自己的机器、一台已连接的服务器（server），或 Openship Cloud 上。
+import { Icon } from '@repo/ui/icons';
 
-## 从这里开始
+## 快速上手
+
+先选好控制台（dashboard）跑在哪里。同一个平台，既支持你自己的服务器，也支持托管基础设施。
+
+<div className="docs-setup-grid">
+  <Card icon={<Icon name="server" />} title="自托管" href="/docs/getting-started/installation#运行-openship" description="在你的基础设施上运行 Web 控制台。管理这台服务器，或通过 SSH 接入其他服务器。" />
+  <Card icon={<Icon name="cloud" />} title="OpenShip Cloud" href="/docs/getting-started/installation#openship-cloud" description="使用托管控制台与 Cloud 容量，或通过托管管理（Manage）套餐接入你自己的服务器。" />
+  <Card icon={<Icon name="monitor" />} title="桌面应用" href="/docs/getting-started/installation" description="一个可选的本地控制面（control plane）。把应用部署到远程基础设施，而不必对外发布一个控制台。" />
+</div>
+
+## 构建与运维
+
+[云托管指南](/docs/cloud)会带着一个跑起来的应用走完全程——从第一次容量估算，到部署、迁移与恢复。
 
 <Cards>
-  <Card title="部署你的第一个应用" href="/docs/getting-started/quickstart" description="选择一种安装方式，连接你的代码，并完成一次部署（deployment）。" />
-  <Card title="安装 Openship" href="/docs/getting-started/installation" description="配置桌面应用、服务器，或检出开发环境源码。" />
-  <Card title="使用 CLI" href="/docs/cli" description="在终端或 CI 任务中部署和管理项目。" />
-  <Card title="使用 Ship SDK" href="/docs/api/sdk" description="用 JavaScript 或 TypeScript 部署；接入现有 API，或内嵌部署引擎。" />
+  <Card icon={<Icon name="git-branch" />} title="部署你的代码" href="/docs/guides#部署" description="Git 仓库、本地文件夹、Docker 镜像、Compose 技术栈、预览环境与自动部署。" />
+  <Card icon={<Icon name="layers" />} title="配置你的应用" href="/docs/guides#配置" description="域名、环境变量、路由、持久化存储与资源限制。" />
+  <Card icon={<Icon name="database" />} title="运维与恢复" href="/docs/guides#运维" description="日志、指标、定时备份、恢复、任务与服务器维护。" />
+  <Card icon={<Icon name="migration" />} title="迁往 OpenShip" href="/docs/guides#迁移" description="导入现有项目、在服务器之间搬移工作负载，并规划一次可控的切换。" />
+  <Card icon={<Icon name="dashboard" />} title="使用控制台" href="/docs/dashboard" description="熟悉项目、服务、服务器、备份与工作区设置。" />
+  <Card icon={<Icon name="help-circle" />} title="排查问题" href="/docs/troubleshooting" description="诊断部署、网络、访问与服务器方面的问题。" />
 </Cards>
 
-## 查找任务
+## 开发者参考
 
-| 任务 | 参阅 |
-| --- | --- |
-| 从 Git 或文件夹部署 | [部署指南](/docs/guides#deploy) |
-| 配置域名、密钥与存储 | [应用配置](/docs/guides#configure) |
-| 查看日志、备份数据或修复故障 | [运维操作](/docs/guides#operate) |
-| 迁移项目或安装 | [迁移指南](/docs/guides#move) |
-| 了解控制台（dashboard） | [控制台指南](/docs/dashboard) |
-| 调用 HTTP 端点 | [API 参考](/docs/api) |
-| 接入 AI 工具 | [MCP 指南](/docs/mcp) |
+<Cards>
+  <Card icon={<Icon name="code" />} title="API 与 TypeScript SDK" href="/docs/api" description="认证、请求、事件，以及完整的端点参考。" />
+  <Card icon={<Icon name="terminal" />} title="命令行" href="/docs/cli" description="在终端里部署、把工作流程自动化，并管理基础设施。" />
+  <Card icon={<Icon name="bot" />} title="MCP 与 AI 工具" href="/docs/mcp" description="让智能体接入 OpenShip，并把它访问资源的权限限定在范围内。" />
+  <Card icon={<Icon name="book" />} title="配置参考" href="/docs/reference/openship-json" description="项目配置、环境变量、部署阶段与资源限制。" />
+  <Card icon={<Icon name="network" />} title="架构" href="/docs/architecture/overview" description="控制面、运行时、数据归属与 Cloud 边界是如何工作的。" />
+  <Card icon={<Icon name="shield-check" />} title="安全" href="/docs/security/permissions" description="权限、密钥、隔离，以及每种部署模式各自的责任。" />
+</Cards>
+
+<div className="docs-callout-strip">
+  <Icon name="shield-check" size={24} aria-hidden="true" />
+  <div>
+    <p><strong>项目要上生产环境了</strong>？</p>
+    <p>在承接真实用户流量之前，检查访问控制、密钥、备份、容量与恢复方案。</p>
+    <a href="/docs/guides/production-readiness">查看生产就绪清单 →</a>
+  </div>
+</div>
 
 ## 核心概念
 
-**组织**（organization）拥有项目（project），并向其成员授予访问权限。**项目**保存源代码与配置。**部署**是对该项目的一次构建与发布。**服务**（service）是项目内的工作负载，例如一个应用或数据库。
+**项目**（project）把源代码、配置与部署历史连在一起。项目里的**服务**（service）是运行中的应用、worker 与数据库。一次**部署**（deployment）会把某个版本发布到选定的目标。
 
-环境、运行时（runtime）、服务器与域名等内容，参见[核心概念](/docs/getting-started/core-concepts)。
+组织、环境、控制面（control plane）、运行时（runtime）与域名等内容，参见[核心概念](/docs/getting-started/core-concepts)。

@@ -5,10 +5,12 @@ description: Openship 的声明式部署配置——如同 vercel.json 或 railw
 
 import { TypeTable } from "fumadocs-ui/components/type-table";
 
-`openship.json` 是仓库根目录下的一个文件，告诉 Openship 如何构建、运行、路由和扩缩容一个项目。它把你原本要在[部署向导](/docs/guides/deploy-from-github)里设置的东西固化下来，仓库因此变成“在 Openship 上随取随发”，[推送自动部署](/docs/guides/auto-deploy)和 `openship deploy` 也变得可预期——不再需要向导。
+`openship.json` 是仓库根目录下的一个文件，告诉 OpenShip 如何构建、运行、路由和扩缩容一个项目。它把你原本要在[部署向导](/docs/guides/deploy-from-github)里设置的东西固化下来，仓库因此变成"在 OpenShip 上随取随发"，[推送自动部署](/docs/guides/auto-deploy)和 `openship deploy` 也变得可预期——不再需要向导。
+
+刷新已保存子目录的项目的服务时，只要该子目录里存在 `openship.json`，OpenShip 就会用它；否则使用仓库根目录的清单，并保留既有的服务定义与环境变量默认值。已保存的构建目录依然生效。
 
 <Callout title="权威覆盖层">
-  Openship 先**自动检测**你的技术栈，再把 `openship.json` 里出现的每个字段叠加到检测结果之上。省略的字段保留检测值。所以一份好的 `openship.json` 应当**很小**——只声明你想覆盖或钉死的项，而不是把检测到的配置抄一遍。
+  OpenShip 先**自动检测**你的技术栈，再把 `openship.json` 里出现的每个字段叠加到检测结果之上。省略的字段保留检测值。所以一份好的 `openship.json` 应当**很小**——只声明你想覆盖或钉死的项，而不是把检测到的配置抄一遍。
 </Callout>
 
 加上 `$schema` 一行，编辑器就能自动补全并内联校验：
@@ -29,6 +31,26 @@ openship config validate   # 对照 schema 做检查
 ```
 
 它是 **JSON，不是 JSONC**——不能有注释，不能有尾逗号。
+
+## 展示信息
+
+为公开的[「用 OpenShip 部署」页面](/docs/guides/deploy-button)提供可选的品牌信息。这些字段不影响构建检测，也不影响部署设置。
+
+```json
+{
+  "display": {
+    "name": "My app",
+    "logo": "public/logo.svg"
+  }
+}
+```
+
+| 字段 | 取值 |
+| --- | --- |
+| `display.name` | 应用名，1–80 个字符。两侧空白会被裁掉；控制字符会被拒绝。 |
+| `display.logo` | 相对仓库根的路径，指向 PNG、JPEG、WebP 或 SVG，最长 512 个字符。URL、绝对路径、`..`、编码路径和内联图片数据都会被拒绝。 |
+
+两个字段都可选。公开页面在无需凭据的情况下从所选分支读取根清单，等页面渲染完成后再加载品牌信息并缓存。私有仓库保留仓库名和 GitHub 图标，仍走常规的鉴权部署流程。
 
 ## 构建
 
@@ -68,12 +90,50 @@ openship config validate   # 对照 schema 做检查
       type: "string",
       description: '构建所用的 Docker 镜像（如 "node:22"）。',
     },
+    runtimeVersion: {
+      type: "string",
+      description: "由所选技术栈解析的运行时版本。省略则保留检测到的默认值。参见下文运行时版本选择。",
+    },
+    runtimeImage: {
+      type: "string",
+      description: "生成的 Docker 构建可选的生产基础镜像。省略则使用该技术栈的托管默认。参见下文自定义运行时镜像。",
+    },
     productionPaths: {
       type: "string[]",
       description: "作为生产产物交付给运行时的路径。",
     },
   }}
 />
+
+## 运行时版本选择
+
+`runtimeVersion` 是一项由各运行时策略共享的设置，不是全局的 PHP 枚举。所选或检测到的技术栈会校验受支持的版本，并挑选匹配的构建/运行时镜像。显式选择目前对生成的 Docker 构建支持 PHP 8.3 与 8.4。其他运行时保持既有的仓库检测与默认值；显式选择了不受支持的版本，会在写入项目或构建之前失败，而不是被忽略。
+
+对 Laravel 和 Symfony 技术栈，可在部署向导的构建设置里选择版本，或在 `openship.json` 中声明：
+
+```json
+{
+  "framework": "laravel",
+  "runtimeVersion": "8.3",
+  "installCommand": "composer install --no-dev --optimize-autoloader"
+}
+```
+
+| 选择 | 构建器 | 运行时 |
+| --- | --- | --- |
+| 未声明（默认不变） | `php:8.4-cli` | `dunglas/frankenphp:1-php8.4-bookworm` |
+| `8.3` | `php:8.3-cli-bookworm` | `dunglas/frankenphp:1-php8.3-bookworm` |
+| `8.4` | `php:8.4-cli-bookworm` | `dunglas/frankenphp:1-php8.4-bookworm` |
+
+即使没有 JavaScript 资源构建，新的选择也会保持 Composer 安装启用。当源码里已经带有准备好的依赖时，你可以关闭构建。
+
+以上是当前经过测试的选择。其他 major/minor 或 patch 级别的选择会被拒绝。两个选定的阶段都会核实实际的 PHP major/minor 版本。生成的配方会在构建器与运行时里检查生产环境的 Composer 依赖，包括 PHP 及其扩展。[Composer 的平台检查](https://getcomposer.org/doc/03-cli.md#check-platform-reqs)以真实平台为准，即使 `config.platform` 或安装命令的 `--ignore-platform-reqs` 谎报了平台也不例外。不兼容的构建会在激活之前失败，当前部署继续可用。
+
+显式声明的 `buildImage` 会覆盖托管构建器，而选定的 FrankenPHP 运行时保持固定。自定义构建器必须提供所选 PHP 版本，并支持生成的 Composer/扩展安装流程；已知不兼容的官方 PHP 标签会被立即拒绝，自定义镜像则在构建过程中检查。更改版本会替换先前由托管给出的构建器默认值，但不会覆盖自定义构建器。用自定义构建器更换版本时，请把两项设置一并更新。
+
+这项项目级设置适用于自托管与云托管 Cloud Docker 目标上的生成 Docker 构建。它不能配置自备的 Dockerfile、Compose/monorepo 服务镜像、bare 运行时、静态站点或预构建镜像。这些路径上的显式选择会被拒绝，请改为在它们自己的镜像里配置 PHP。未写 `runtimeVersion` 的既有项目和用户 Dockerfile 一概不受影响。
+
+API 与 SDK 在项目创建、ensure/update 和构建选项中都接受 `runtimeVersion`。在项目选项里发送 `null` 可恢复默认 PHP 版本；自定义构建器覆盖保持不变。文件夹扫描、SDK 源码部署流程和 `openship deploy --folder` 都会保留仓库声明。CLI 用 `openship config validate` 校验该字段。版本与解析出的镜像引用会固化进每次部署快照；回滚复用的是该次发布保留的应用镜像，而不是最新的项目设置。OpenShip Edge、TLS、路由与资源监控仍走既有的部署路径。
 
 ## 运行时
 
@@ -94,8 +154,88 @@ openship config validate   # 对照 schema 做检查
       description:
         "跨部署保留的路径。省略则继承框架默认；[] 关闭持久化。",
     },
+    optimize: {
+      type: "boolean",
+      description:
+        "仅限 Laravel。为 web 角色选择性开启缓存预热。默认 false。true 会在 web 命令前加上 `php artisan optimize && `。参见下文 Laravel 缓存预热。",
+    },
   }}
 />
+
+## Laravel 缓存预热
+
+`php artisan optimize` 会预热 Laravel 的配置、路由、事件和视图缓存。预热过的 web 角色响应每个请求都更快。默认关闭，因此既有项目会保持原样的 web 命令，直到主动开启。
+
+预热只对 web 角色有帮助。它解决不了冷启动——冷启动的大头是 PHP opcode 编译，与缓存状态无关。worker 与调度器收益很小，让它们保持不预热。
+
+<Callout title="在启动时运行 optimize，绝不要在构建时" type="warn">
+`optimize` 会运行 `config:cache`。`config:cache` 会把它运行那一刻的环境冻结下来。此后，`config/*.php` 之外的每次 `env()` 调用都返回 `null`。
+
+请在启动时、也就是 OpenShip 注入运行时环境之后再预热缓存。不要在 `buildCommand` 里预热——那会冻结构建时的值。也不要在 `releaseCommands` 里预热——它运行在一个用完即弃的容器里，`bootstrap/cache` 会被丢弃。读取配置走 `config()`，并把 `env()` 留在 `config/*.php` 里。
+</Callout>
+
+### 开启开关
+
+设置 `optimize: true` 即为 web 角色预热。该开关只是在 web 命令前加前缀，命令其余部分不变。
+
+```json
+{
+  "framework": "laravel",
+  "optimize": true
+}
+```
+
+预热通过 `&&` 在服务器之前运行。`php artisan optimize` 一旦失败就会短路整条链，web 角色永远起不来。只有当该命令在你的运行时环境里稳定成功时才开启。
+
+`optimize: true` 总是在前面加 `php artisan optimize && `。不要再把 `php artisan optimize` 写进自定义的 `startCommand`，否则会跑两遍。重复无害，但浪费。
+
+### 直接覆盖 web 命令
+
+不开开关也能预热 web 角色：覆盖 `startCommand`，并保持 `exec` 形式。`optimize` 先跑，随后 `exec` 把 PID 1 交给 FrankenPHP，`SIGTERM` 仍能排空进行中的请求。
+
+```json
+{
+  "framework": "laravel",
+  "startCommand": "php artisan optimize && SERVER_NAME=\":$PORT\" exec frankenphp run --config /etc/frankenphp/Caddyfile --adapter caddyfile"
+}
+```
+
+<Callout title="monorepo 注意事项" type="warn">
+`optimize` 前缀和手写的 `startCommand` 覆盖都不会作用于 JavaScript workspace monorepo——即仓库根声明了 `pnpm`、`npm`、`yarn` 或 Bun workspace 的仓库——中选中的 Laravel 子应用。在这种布局里，子应用的 web 命令会从裸预设重新推导。这是既有行为，并非 `optimize` 特有。独立的 Laravel 仓库，以及根目录没有 JavaScript workspace 的 Laravel 仓库，都不受影响。
+</Callout>
+
+### 预热 worker 或调度器
+
+预热 worker 只有一次性的小小收益，所以优先只预热 web 角色。实在要预热 worker，就在 `roles` 里声明它，并保留你在那里声明的其他角色。给它的命令加 `php artisan optimize && ` 前缀，并保持 `exec` 形式。字段与规则见[运行时角色](#运行时角色)。
+
+```json
+{
+  "roles": [
+    { "name": "queue", "kind": "worker", "command": "php artisan optimize && exec php artisan queue:work", "stopGracePeriod": "90s" },
+    { "name": "scheduler", "kind": "scheduler", "command": "php artisan optimize && exec php artisan schedule:work", "stopSignal": "SIGTERM", "stopGracePeriod": "10s", "singleton": true }
+  ]
+}
+```
+
+以上只是停机预算的示例。要在已验证能优雅排空的 Laravel 版本上运行更长的计划任务，可能需要更大的宽限期。
+
+## 自定义运行时镜像
+
+Docker 源码构建在高级构建设置下提供 **Runtime image** 字段。它是一个生产**基础**镜像，与构建器和最终应用镜像相互独立。在 `openship.json` 里省略它，或通过项目选项发送 `runtimeImage: null`，即可恢复托管默认。
+
+```json
+{
+  "framework": "laravel",
+  "runtimeVersion": "8.3",
+  "runtimeImage": "registry.example.com/team/php-runtime:8.3"
+}
+```
+
+技术栈会选择自己的 Docker 配方，即使自定义镜像的名字不同。PHP 运行时基础镜像必须提供所选 PHP 版本、FrankenPHP、`install-php-extensions` 和 `www-data` 用户。配方会检查这些能力以及 Composer 的真实平台。已知不兼容的官方 PHP 镜像/版本组合会在保存设置之前被拒绝。其他自定义解释器镜像则在构建过程中比对构建器/运行时的真实指纹（运行时 ABI 或版本、架构，以及适用时的 libc）。编译型原生应用继续走部署就绪检查。构建失败不会替换正在运行的应用。
+
+覆盖镜像必须支持生成配方所需的 shell、目录与依赖安装方式。要换服务器实现或文件系统布局，请使用自己的 Dockerfile。bare 运行时、预构建镜像、静态产物抽取以及由服务自管的 Compose/monorepo 构建，都会拒绝项目级覆盖——这些路径自己管理镜像。
+
+省略选项会保留已保存的覆盖；`null` 清除它。更换版本会保留自定义镜像覆盖，并对新组合做校验。版本、解析出的镜像与覆盖标记都固化在每次部署快照里，因此保留镜像回滚恢复的是它原本的应用，不会改动当前项目设置。
 
 ## 发布命令
 
@@ -121,23 +261,165 @@ Rails 用 `db:prepare` 而不是 `db:migrate`，因为它在数据库为空时�
 
 每条命令拿到的环境变量与启动命令相同，预算 10 分钟。每次正向部署尝试各跑一遍，按列表顺序。失败、超时或取消都会中止激活，先前的应用继续运行。
 
-在 Docker 上，每条命令在一个临时容器里运行，使用候选镜像、项目的持久化挂载和已连接服务的网络。它不发布端口，也不重启。事后 Openship 会移除该容器及其匿名临时卷。在 Bare 上，命令在暂存的发布目录里运行，**在持久化路径链接之后**、监督者切换运行中应用之前。正向部署复用保留的 Bare 发布时，命令拿到的是一份临时拷贝，改不了在运行应用的文件。
+在 Docker 上，每条命令在一个临时容器里运行，使用候选镜像、项目的持久化挂载和已连接服务的网络。它不发布端口，也不重启。事后 OpenShip 会移除该容器及其匿名临时卷。在 Bare 上，命令在暂存的发布目录里运行，**在持久化路径链接之后**、监督者切换运行中应用之前。正向部署复用保留的 Bare 发布时，命令拿到的是一份临时拷贝，改不了在运行应用的文件。
 
 <Callout title="数据请用持久化存储" type="warn">
 在 Docker 发布容器里，只有数据库和挂载卷的变更能活下来。镜像本地的缓存生成、符号链接和收集好的静态资源请放进构建或启动命令。SQLite 文件请放在已声明的持久化路径下（如 `storage/`），这样发布命令和应用在 Docker 与 Bare 上用的才是同一个数据库。
 </Callout>
 
 <Callout title="运行时支持" type="warn">
-发布命令目前要求**单应用 Docker 或 Bare 部署**，包括无端口的 worker。应用可以挂载或连接数据库服务，不影响其单应用部署模式。
+发布命令运行在单应用 Docker 或 Bare 部署上，包括无端口的 worker。在自托管 Docker 和桌面应用上，同一个项目里的一个继承型源码应用还可以带有私有的镜像基础设施，例如 PostgreSQL 或 Redis。OpenShip 先置备这些服务，等待其声明的健康检查和启动稳定，然后在共享的项目网络上运行候选镜像的命令，最后才启动它的角色并激活 web。请给服务配置有意义的健康检查；容器就绪并不能证明你的应用凭据真的能用。
+
+主应用必须保留其继承的项目构建/运行时设置。多个源码应用、显式 Compose 项目、公开挂载的应用，以及主服务行的命令/环境变量/卷覆盖，仍走通用服务流水线。主应用保留其项目端口；额外的服务行端口与显式的跨服务路径表同样走通用流水线。位于另一个已连接项目里的数据库，不需要改变应用的形态就能继续工作。
 
 完整的 Compose/monorepo 部署、静态站点，以及不支持一次性命令的运行时，在配置了命令时会**在激活之前失败**。按服务的发布命令尚未实现。显式只针对所选服务的操作会跳过主应用的发布命令。
 </Callout>
 
 <Callout title="回滚与数据库变更" type="warn">
+应用回滚和仅改角色的配置会沿用当前已挂载的基础设施；它们不会恢复旧的数据库凭据、配置或数据。挂载服务的变更会在应用激活之前独立生效，即使后面的迁移或角色启动失败也保持生效。未变更的基础设施保留其容器和卷。要把应用及其挂载数据搬到另一台服务器，请使用迁移工作流。
+
+一次完整的应用构建在激活阶段失败后，**重试部署**会复用那个确切的镜像以及已保存的发布命令和角色，无需源码、无需重新构建。已确认的挂载基础设施继续运行，首次部署失败后也不例外。
+
 回滚会跳过发布命令，包括从 Git 重新构建的回滚。其他重新部署则运行保存在那次部署上的命令，即使复用了已有镜像。
 
-请使用幂等命令，并保证 schema 变更与先前的应用兼容。**回滚代码不会撤销数据库变更**，而且命令失败前可能已做了部分变更。Openship 不承诺跨多条命令的事务。
+请使用幂等命令，并保证 schema 变更与先前的应用兼容。**回滚代码不会撤销数据库变更**，而且命令失败前可能已做了部分变更。OpenShip 不承诺跨多条命令的事务。
 </Callout>
+
+## 运行时角色
+
+`roles` 声明**与 web 应用并肩运行、出自同一份构建镜像**的额外常驻进程：队列 worker 和调度器。每个副本都是独立的容器，因此 worker 可以单独扩缩容而不动 web 应用，调度器则精确只跑一份。
+
+```json
+{
+  "roles": [
+    {
+      "name": "queue",
+      "kind": "worker",
+      "command": "exec php artisan queue:work --tries=3",
+      "replicas": 2,
+      "stopGracePeriod": "90s"
+    },
+    {
+      "name": "scheduler",
+      "kind": "scheduler",
+      "command": "exec php artisan schedule:work"
+    }
+  ]
+}
+```
+
+从仓库扫描创建项目时，角色会从 `openship.json` 读取。与发布命令一样，既有项目保留已保存的角色，改动请走项目 API/SDK（`roles`；发送 `[]` 即删除）。该列表在每次部署时固化，一个项目最多 20 个角色。
+
+### 字段
+
+| 字段             | 规则                                                                                                                                                                   |
+| ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `name`            | 必填。DNS 标签：小写字母、数字和连字符，以字母或数字开头结尾，最长 63 个字符。项目内唯一。                                                                             |
+| `kind`            | 必填。`worker` 或 `scheduler`。`web` 会被拒绝：web 进程始终来自 `startCommand`。                                                                                       |
+| `command`         | 必填且非空。在 `sh -c` 下运行，与 web 应用同一镜像。                                                                                                                   |
+| `replicas`        | 可选，仅 worker。1–100 的整数，默认 1。单例上不能大于 1。                                                                                                              |
+| `singleton`       | 可选。只运行一个实例。`scheduler` 恒为单例，因此给 scheduler 设大于 1 的 replicas 是错误。                                                                             |
+| `health`          | 可选。`{ "kind": "process" }` 或 `{ "kind": "exec", "command": "..." }`。`exec` 需要非空的 `command`。`http` 会被拒绝，因为角色没有端口。                               |
+| `stopSignal`      | 可选。信号名（如 `SIGQUIT`）或正整数。省略时使用镜像的 `STOPSIGNAL`，镜像未设置则为 `SIGTERM`。                                                                        |
+| `stopGracePeriod` | 可选。发出停止信号后等待多久再杀掉进程：`90s`、`1m30s`、`10m`，或纯数字秒数。省略时使用 Docker 守护进程的默认停止超时。                                                |
+
+### 角色在哪里运行
+
+源码扫描会把匹配到的框架角色作为 `rolePresets` 暴露出来。这些只是建议，与已启用的 `roles` 相互独立；扫描仓库绝不会启动队列或调度器。显式的 `roles` 数组（包括 `[]`）会压掉建议。预设依据文件与依赖证据推断，其中可能包括开发依赖：启用建议的命令前请先审阅。显式角色仍是已保存的项目配置。备选的队列后端共享一个预设槽位；两者都匹配时谁都不建议。两个独立的 worker 不会因为都是 worker 就互相排斥。
+
+角色运行在**部署到 Docker 服务器的单应用项目**上，包括上文那种受限的"一个源码应用加私有镜像基础设施"形态。声明了角色的部署会在以下目标上**在构建开始之前**就被拒绝——不构建、不跑发布命令、不启容器：
+
+- OpenShip Cloud
+- 直连（bare）主机
+- Kubernetes
+- 常规多服务项目（Compose 或多个源码应用）
+- 静态站点
+
+把带角色的项目迁到另一台服务器同样会被拒绝。
+
+### 角色容器能拿到什么
+
+角色容器与 web 容器出自同一镜像，并拿到：
+
+- web 容器的环境变量，**但不含 `PORT`**
+- 项目的持久化存储
+- 相同的资源限额与重启策略
+
+它**不发布端口、没有路由、也没有网络别名**：只有 web 容器以应用的网络名应答。它会在**自己的进程启动之前**加入项目网络和所有已连接服务的网络，因此 worker 从第一条指令起就能连上数据库。
+
+### 部署顺序
+
+1. 构建运行。
+2. 发布命令运行。
+3. 角色启动。
+4. web 容器上线。
+
+**worker** 会与上一版的 worker 并肩启动。旧的继续运行，直到新的 web 容器上线才移除。
+
+**单例**（调度器，或 `singleton: true`）采用先停后接的交接方式。新角色只有在保持名称、有效单例状态（`kind: "scheduler"` 或 `singleton: true`）和命令都一致时，才算延续上一个角色。对被延续的单例，旧容器会在新容器启动之前停止并保留。
+
+延续性比较的是已保存的角色字段。它检测不到由新部署镜像、环境变量、继承的镜像设置或未变命令背后的应用代码引起的行为变化。
+
+没有被任何新角色延续的旧单例就是离任单例。重命名、改命令、名字互换，或对可扩缩容 worker 的改动，都会让单例变为离任。当这次部署还新增或修改了角色时，OpenShip 会在未变 worker 通过启动检查之后、任何新增或修改的角色启动之前，停止并保留每个离任单例。否则离任单例会一直运行到新 web 容器上线。
+
+回退一次失败的部署时，OpenShip 会尝试移除新容器并恢复被保留的单例。被延续的单例要等它的替代者确认移除之后才恢复；离任单例则要等每一个新增或修改的角色确认移除之后才恢复。
+
+这套顺序依据的是上一次部署保存的角色定义。缺了它们，只有保持名称的单例才会先停后接。运行时故障或被打断的部署可能留下未决的容器。重新部署之前请先对齐它们，必要时重启调度器。交接并不保证计划任务恰好执行一次，请保留应用层的防护，例如 Laravel 的 `onOneServer()`。
+
+### 启动检查
+
+每个角色容器都必须挺过稳定窗口，默认 **15 秒**。这项检查对角色总是运行，无论项目的就绪设置如何，因为角色没有端口可供探测。如果角色声明了 `exec` 健康命令，它会在窗口结束后运行一次。启动检查失败即部署失败，并触发上文描述的回退尝试。启动检查只在部署期间运行。此后，容器监控用与 web 容器相同的健康检查、事件历史和通知来盯住每个已记录的角色副本。它检查进程状态并执行重启；不会反复执行角色的 `health.command`。部署、有意停止的项目和监控端断网，都与其他工作负载适用相同的告警抑制规则。
+
+<Callout title="用 exec 让停止信号真正到达你的进程" type="warn">
+命令在 `sh -c` 下运行。不写 `exec`，shell 就一直是主进程，停止信号永远到不了你的 worker，结果它等不到干完活，宽限期一到就被杀掉。要写 `exec php artisan queue:work`，而不是 `php artisan queue:work`，并把 `stopSignal` 和 `stopGracePeriod` 设成与单个任务可能运行的时间相匹配。
+
+`exec` 让停止信号能到达你的进程。进程会不会退出取决于命令本身。例如 Laravel 12.70.0 的 `schedule:work` 以 PID 1 运行时，收到 SIGTERM 后仍继续跳动，直到宽限期结束时被杀。在那里，更长的宽限期只是推迟了调度器的替换。
+</Callout>
+
+### 生命周期
+
+- 项目的暂停、恢复和重启同样作用于它的角色。
+- 删除一次部署会移除它的角色容器。
+- 清空项目角色会在下一次部署时让正在运行的角色退役。
+- 退役失败会产生一条部署警告，点名受影响的角色和容器。部署对账会重试未完成的交接清理。在恢复未完成之前，保留策略不会回收其记录或产物。
+
+### 被打断的部署
+
+新部署会在创建 Docker 容器之前记录角色身份，并在发送停止请求之前记录单例停止意图。控制器重启之后，一次尚未发布的交接会先移除它的替代者，再恢复仍然在任的前任。一旦新的 web 发布通过了就绪与路由检查、且提交已被记录，恢复就会向前走完，而不是重启一个更旧的调度器。
+
+服务器不可达或清理结果不确定时，交接保持挂起。在恢复完成之前，另一次发布、项目编辑或运行时写入都会被拒绝，因此一次超时不可能给第二个调度器放行。被显式保留的容器原样不动；删除那次被取消的部署可以安全丢弃其替代者。
+
+更早的发布没有交接日志。如果更早的、未被追踪的角色进程仍在，新的角色发布会停下来，并列出需要人工复核的容器 ID。OpenShip 不会仅凭它们的标签写着另一个发布就删掉它们。
+
+### 状态与日志
+
+**Apps & Services** 和 **Topology** 会显示当前部署的角色、副本数、实时状态和观测到的重启次数。在某个副本上打开 **View logs**，即可在 **Monitoring & Logs** 下读取其输出。运行时日志选择器也会把角色副本与应用及其伴生服务一起列出。
+
+状态检查只探查运行时；它不会启动进程，也不会运行健康命令。服务器不可达时显示未知状态并提供 Retry。保存的日志链接钉在它所属的部署上，不会悄悄打开更新发布的容器。
+
+角色配置仍然在 `openship.json` 或项目 API 里设置。SDK 暴露同样的只读清单与日志选择：
+
+```ts
+const projectId = "proj_example";
+const runtime = await ship.projects.getRuntimeRoles(projectId);
+if (runtime.deploymentId) {
+  const logs = await ship.projects.runtimeLogs(projectId, {
+    role: "queue",
+    replica: 1,
+    deploymentId: runtime.deploymentId,
+    tail: 100,
+  });
+}
+```
+
+在 CLI 里：
+
+```bash
+openship project roles proj_example
+openship project logs proj_example --role queue --replica 1 --follow
+```
+
+在服务器上，角色容器名为 `openship-<project slug>-<deployment id>-<role>-<replica>`；`docker logs <name>` 仍可用于直接查看。
 
 ## 持久化存储
 
@@ -153,7 +435,7 @@ Rails 用 `db:prepare` 而不是 `db:migrate`，因为它在数据库为空时�
 
 省略该字段则继承框架自己的默认（Laravel 应用不配置也会保留 `storage/`）。声明 `[]` 则彻底关闭持久化——这与省略是两回事。
 
-命名卷按项目划界，两个都声明 `storage` 的项目绝不会共享同一个。Bare（非容器）部署时，同样的路径保留在发布目录之外，再以符号链接接进来。Openship Cloud 没有卷这个原语：声明的挂载在那边会被报告并跳过，上传请改用对象存储。
+命名卷按项目划界，两个都声明 `storage` 的项目绝不会共享同一个。Bare（非容器）部署时，同样的路径保留在发布目录之外，再以符号链接接进来。OpenShip Cloud 没有卷这个原语：声明的挂载在那边会被报告并跳过，上传请改用对象存储。
 
 Compose 服务在 [`services[].volumes`](#servicescompose) 下声明自己的挂载。
 
@@ -209,30 +491,42 @@ Compose 服务在 [`services[].volumes`](#servicescompose) 下声明自己的挂
       description: "按路径设置响应头。",
     },
     cleanUrls: { type: "boolean", description: "去掉 .html 扩展名。" },
+    spaFallback: { type: "boolean", default: "true", description: "缺失的静态路径用 index.html 兜底。设为 false 则返回真正的 404 响应。" },
     trailingSlash: { type: "boolean", description: "强制或移除尾部斜杠。" },
   }}
 />
+
+单页应用（包括典型的 Vite 构建）请保持 **SPA fallback** 开启，这样客户端路由在直接打开时才能工作。添加 `404.html` 不会改变这个默认值。多页静态站点请在 **Domains & routing → URL behavior** 里关闭它，或声明：
+
+```json
+{
+  "routes": { "spaFallback": false }
+}
+```
+
+项目 API 通过 `routingConfig.spaFallback` 接受同一个开关。关闭后，缺失路径返回 HTTP 404，构建产物顶层有 `404.html` 时使用它；否则静态服务器返回其标准错误页。既有文件、重定向和代理改写继续有效。显式开关的优先级高于从导入得来的指向 `index.html` 的 SPA 改写。
+
+保存时会通过正常的路由更新流程重新套用边缘路由。生成的静态容器在构建时使用同一兜底策略，所以改动后请**重新部署这些站点**。自定义 Dockerfile 和应用服务器自己掌管各自的兜底行为。
 
 ## 资源
 
 项目容器的 CPU/内存上限——一个命名档位，**或**显式数值（即成为 `custom` 档）。参见[休眠模式与资源](/docs/guides/sleep-mode-resources)。
 
-<Callout title="自托管默认不设限">
-在自托管实例上，默认是 **`unlimited`**——机器就是天花板，因为硬件是你自己的。只有刻意想给容器封顶时才设档位或显式数值。非零值会对照**目标机器的真实容量**校验，64 GB 的机器就能给容器 64 GB。
+<Callout title="默认用满服务器容量">
+无论已连接服务器还是云托管 Cloud 服务器，默认都是 **`unlimited`**。容器可以使用宿主机可用的 CPU 和内存，与该服务器上的其他应用共享。只有想额外给容器封顶时才选择档位或显式数值。
 
-在 Openship Cloud 上，工作区是计量计费的、必须定规格，因此 `unlimited` 不可用，省略时回退到 `low` 档。
-
+Cloud 订阅另行设定服务器的分配额度。修改项目的资源档位绝不会创建或调整服务器规格。
 </Callout>
 
 <TypeTable
   type={{
     tier: {
-      type: '"unlimited" | "micro" | "low" | "medium" | "high"',
-      description: '命名规格档。"unlimited" = 不设上限（仅自托管）。',
+      type: '"unlimited" | "micro" | "low" | "medium" | "high" | "xlarge"',
+      description: '命名容器限额。"unlimited" 使用服务器可用容量。',
     },
     cpuCores: { type: "number", description: "小数 vCPU 核数。0 = 不限。" },
     memoryMb: { type: "integer", description: "内存 MB。0 = 不限。" },
-    diskMb: { type: "integer", description: "磁盘 MB（仅云工作区）。0 = 不限。" },
+    diskMb: { type: "integer", description: "以 MB 计的资源元数据。托管服务器的磁盘分配由其订阅决定，与该项目的这个字段无关。" },
   }}
 />
 
@@ -304,7 +598,7 @@ Compose 服务在 [`services[].volumes`](#servicescompose) 下声明自己的挂
     resources: {
       type: "object",
       description:
-        "每服务的 CPU/内存上限，逐字段覆盖顶层 resources。同构；0 = 不限。对齐 compose 的 mem_limit / deploy.resources.limits。",
+        "每服务的 CPU/内存上限，逐字段覆盖顶层 resources。同构；0 = 不限。对齐 compose 的 mem_limit / deploy.resources.limits。swapDisabled 让容器在无 swap 下运行，并要求正的内存限额。",
     },
   }}
 />
@@ -313,11 +607,14 @@ Compose 服务在 [`services[].volumes`](#servicescompose) 下声明自己的挂
 
 顶层 `env` 既可用于 Dockerfile 构建，也可用于运行中的容器。服务需要显式覆盖，或想让配置文件写明它消费哪些 Dockerfile 参数时，用 `buildArgs`。服务自己的 `env` 只在运行时有效，绝不与兄弟构建共享。尽量把仅运行时的凭据放在服务 `env` 里：Docker 构建参数不是机密存储机制，可能残留在镜像元数据或构建缓存里。
 
-compose 文件自带的限额同样有效——Openship 会读取每个服务的 `mem_limit` / `cpus` 和 `deploy.resources.limits.{memory,cpus}`，并将其叠加在项目级设置之上。
+compose 文件自带的限额同样有效——OpenShip 会读取每个服务的 `mem_limit` / `cpus` 和 `deploy.resources.limits.{memory,cpus}`，并将其叠加在项目级设置之上。
+
+把服务的 `resources.swapDisabled` 设为 `true` 可为其 Docker 容器禁用 swap。这要求该服务有正的 `memoryMb`，或从项目继承到。OpenShip 会拒绝移除必需内存限额的编辑，并在替换运行中的容器之前拒绝无法核实 swap 限额支持的主机。这不会改动宿主机的 swap 配置，也不影响构建容器的限额。显式 `false` 在下一次部署恢复正常的 Docker swap 行为；省略该设置则在 Compose 同步时保留已保存的服务覆盖。
+
 
 ## monorepo
 
-`monorepo` 覆盖 Openship 检测到的子应用。`apps[]` 里的条目按 `rootDirectory` 与检测到的子应用配对并覆盖其构建设置——不是从零声明应用（应用由检测器找出）。
+`monorepo` 覆盖 OpenShip 检测到的子应用。`apps[]` 里的条目按 `rootDirectory` 与检测到的子应用配对并覆盖其构建设置——不是从零声明应用（应用由检测器找出）。
 
 每条覆盖的规范化 `rootDirectory` 必须互不相同。在同一个根上声明一个 web 进程加一个 worker，不是受支持的多应用声明。`openship config validate` 会拒绝重复的根；源码扫描会在配置诊断里报告未匹配的应用和工作区覆盖。
 
@@ -363,14 +660,15 @@ monorepo 请通过仓库导入流程创建，由它提供检测到的应用元�
 
 | `openship.json`                                                                                                | 部署向导 / API                                    |
 | -------------------------------------------------------------------------------------------------------------- | ------------------------------------------------- |
-| `framework`, `packageManager`, `*Command`, `outputDirectory`, `buildImage`, `productionPaths`, `rootDirectory` | 构建设置                                          |
+| `framework`, `packageManager`, `*Command`, `outputDirectory`, `buildImage`, `runtimeVersion`, `runtimeImage`, `productionPaths`, `rootDirectory` | 构建设置                                          |
 | `port`, `productionMode`, `runtime`                                                                            | 运行时设置（`hasServer`、运行时隔离）             |
 | `releaseCommands`                                                                                              | 构建设置 → 激活前                                 |
+| `roles`                                                                                                        | 控制台无对应字段：在 `openship.json` 或项目 API 里设置 |
 | `volumes`                                                                                                      | 配置 → 持久化存储                                 |
 | `env`                                                                                                          | 环境变量（播种为可编辑行）                        |
 | `domains`                                                                                                      | 公开端点 / 自定义域名                             |
 | `routes`                                                                                                       | 反向代理路由（`routingConfig`）                   |
-| `resources`                                                                                                    | 云资源档位 / 自定义规格                           |
+| `resources`                                                                                                    | 可选的容器资源限额                                |
 | `services`                                                                                                     | Compose 服务                                      |
 | `monorepo`                                                                                                     | monorepo 子应用 + 工作区                          |
 
@@ -378,3 +676,18 @@ monorepo 请通过仓库导入流程创建，由它提供检测到的应用元�
 
 - [指南：用 openship.json 部署](/docs/guides/openship-json)
 - [从 GitHub 部署](/docs/guides/deploy-from-github) · [推送自动部署](/docs/guides/auto-deploy)
+
+## 编辑运行中的角色配置
+
+对受支持的 Docker 应用，打开 **Apps & Services → Configure roles** 即可添加 worker 或调度器、调整 worker 副本数。应用（Apply）会创建一次配置部署，使用当前容器不可变的镜像和固化的环境。它不会重新构建、不会运行发布命令、不会重启 web、也不会改写域名。未变的副本保留其容器身份；变更的角色走正常的就绪、单例交接、取消、监控与恢复流程。调度器仍只运行一个实例。如果清理需要处理，请查看该配置部署的日志。
+
+编辑器从**当前发布**的定义出发。保存的同时也会更新项目期望的角色，供之后的部署使用。`openship.json` 里显式的 `roles` 数组会在下一次源码部署时覆盖这些项目设置；如果这份文件是你的权威来源，请同步更新仓库。失败的配置尝试不改动当前发布；其固化的角色依然是权威。正常的回滚通过既有的保留镜像部署路径恢复目标发布的固化角色定义与副本数。
+
+SDK 暴露 `ship.projects.getRuntimeRoleConfiguration(id)` 与 `ship.projects.configureRuntimeRoles(id, { expectedDeploymentId, expectedUpdatedAt, roles })`。期望的发布与项目时间戳来自配置读取，用以防止过期编辑。CLI 的对应命令是 `openship project role-config <id>` 与 `openship project configure-roles <id> <file>`。JSON 文件包含同样三个字段。这些控制在 Cloud、bare、集群、静态和常规多服务部署上不会启用运行时角色。上文那种"一个主应用加私有镜像基础设施"的形态使用同样的角色配置控制。
+
+
+## 自动部署路径
+
+`autoDeployPaths` 可选地包含 `include` 与 `exclude` 数组，元素是相对仓库的路径，每个数组最多 50 条模式。模式支持 `*` 与 `**`；目录穿越、绝对路径和其他 glob 运算符会被拒绝。所选应用的文件优先于仓库根的文件。
+
+这是推送影响范围策略，不是运行时设置。`include` 取代推断出的工作区路径；`exclude` 剔除匹配的变更。根构建配置、显式共享路径和强制部署请求仍然部署。省略 `include` 可保留自动的工作区依赖检测。行为与示例参见[推送自动部署](/docs/guides/auto-deploy#monorepo只部署发生变化的应用)。

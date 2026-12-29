@@ -1,0 +1,54 @@
+---
+title: domain dns
+description: openship domain dns 的命令、参数与选项。
+cliGroup: openship domain dns
+---
+
+示例请参见[工作流指南](/docs/cli/projects)。`--json` 等全局 flag 放在命令之前；参见[全局选项](/docs/cli/reference#全局选项)。
+
+## openship domain dns
+
+规划并套用由提供方托管的 DNS 记录
+
+```text
+openship domain dns [options] [command]
+```
+
+| 子命令 | 用途 |
+| --- | --- |
+| [`plan [options] <id>`](/docs/cli/reference/domain/dns#openship-domain-dns-plan) | 预览 DNS 记录变更，但不套用 |
+| [`apply [options] <id>`](/docs/cli/reference/domain/dns#openship-domain-dns-apply) | 通过共享的提供方流程套用 DNS 记录 |
+| [`challenge`](/docs/cli/reference/domain/dns/challenge#openship-domain-dns-challenge) | 管理一次 DNS 证书质询 |
+
+## openship domain dns apply
+
+通过共享的提供方流程套用 DNS 记录
+
+```text
+openship domain dns apply [options] <id>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | 域名 ID |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--plan <id>` | `dns plan` 生成的计划 ID |
+| `--server <id>` | 目标服务器 ID |
+
+## openship domain dns plan
+
+预览 DNS 记录变更，但不套用
+
+```text
+openship domain dns plan [options] <id>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | 域名 ID |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--server <id>` | 目标服务器 ID |
