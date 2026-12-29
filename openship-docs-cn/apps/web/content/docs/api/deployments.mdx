@@ -117,7 +117,7 @@ curl -X POST "$OPENSHIP_URL/api/deployments/build/access" \
     runtimeMode: { type: '"bare" | "docker"', description: '应用在目标上如何运行。' },
     serviceDeploymentMode: { type: '"services" | "single"', description: '多服务（compose/monorepo）还是单应用。' },
     services: { type: 'BuildService[]', description: 'Compose / 多服务定义（services 模式）。文件夹上传时省略此项，则使用扫描为该上传会话解析出的服务。' },
-    cloudResourceTier: { type: '"micro" | "low" | "medium" | "high" | "custom"', description: 'Cloud 资源档位。' },
+    cloudResourceTier: { type: '"unlimited" | "micro" | "low" | "medium" | "high" | "xlarge" | "custom"', description: '可选的容器限制。默认值使用所选服务器的可用容量。' },
     cloudResourceCustom: { type: '{ cpuCores; memoryMb; diskMb }', description: 'cloudResourceTier = \'custom\' 时的 CPU/内存/磁盘。' },
     cloneStrategy: { type: '"api-host" | "server"', description: '仓库 clone 在哪里发生。' },
   }}
@@ -328,6 +328,10 @@ curl -X POST "$OPENSHIP_URL/api/deployments/ssl/status" \
 有效 ID。
 </Callout>
 
+## 访问控制
+
+一个项目授权覆盖它的部署：`read` 对应 `deployment:read` 路由，`write` 对应 `deployment:write` 与发起部署，`admin` 对应取消、回滚与删除。令牌也可以改为持有针对项目的 `deployments:read` 与 `deployments:trigger`；取消、回滚或删除一次部署仍需要 `admin`。参见 [Capabilities](/docs/security/permissions#capabilities比-read--write--admin-更细)。
+
 ## 操作
 
 {/* api-operations:start */}
@@ -337,7 +341,7 @@ curl -X POST "$OPENSHIP_URL/api/deployments/ssl/status" \
 | 操作 | SDK | REST API |
 | --- | --- | --- |
 | 为已配置的项目提交一次部署。 | `deployments.create(input)` | `POST /api/deployments`<br />`deployment:write` |
-| 基于既有发布提交一次新部署。 | `deployments.redeploy(id, input?)` | `POST /api/deployments/:id/redeploy`<br />`deployment:write` |
+| 重建一次既有发布，或用其保留的已完成 Docker 镜像通过 reuseBuild 重试一次失败的尝试。 | `deployments.redeploy(id, input?)` | `POST /api/deployments/:id/redeploy`<br />`deployment:write` |
 | 提交前检测并准备源配置。 | `deployments.prepare(input)` | `POST /api/deployments/prepare`<br />`deployment:write` |
 | 提交一次已准备好的上传/构建工作流。 | `deployments.buildAccess(input)` | `POST /api/deployments/build/access`<br />`deployment:write` |
 | 启动一个已准备好的部署。 | `deployments.start(id)` | `POST /api/deployments/:id/build`<br />`deployment:write` |
@@ -360,9 +364,9 @@ curl -X POST "$OPENSHIP_URL/api/deployments/ssl/status" \
 
 | 操作 | SDK | REST API |
 | --- | --- | --- |
-| 请求取消，并返回是否仍有收尾动作待完成。 | `deployments.cancel(id)` | `POST /api/deployments/:id/cancel`<br />`deployment:write` |
+| 请求取消，并返回是否仍有收尾动作待完成。 | `deployments.cancel(id)` | `POST /api/deployments/:id/cancel`<br />`deployment:admin` |
 | 用提供的 action ID 回应一个待处理的部署 prompt。 | `deployments.respond(id, input)` | `POST /api/deployments/:id/build/respond`<br />`deployment:write` |
-| 通过回滚工作流恢复所选部署。 | `deployments.rollback(id)` | `POST /api/deployments/:id/rollback`<br />`deployment:write` |
+| 通过回滚工作流恢复所选部署。 | `deployments.rollback(id)` | `POST /api/deployments/:id/rollback`<br />`deployment:admin` |
 | 固定或解除固定已保留的回滚产物。 | `deployments.pin(id, input?)` | `POST /api/deployments/:id/pin`<br />`deployment:write` |
 | 接受一个等待 keep/reject 决策的发布。 | `deployments.keep(id)` | `POST /api/deployments/:id/keep`<br />`deployment:write` |
 | 拒绝一个被扣留的发布，并尽可能恢复先前部署。 | `deployments.reject(id)` | `POST /api/deployments/:id/reject`<br />`deployment:write` |

@@ -1,0 +1,266 @@
+---
+title: analytics
+description: openship analytics 的命令、参数与选项。
+cliGroup: openship analytics
+---
+
+示例请参见[工作流指南](/docs/cli/operations)。`--json` 等全局 flag 放在命令之前；参见[全局选项](/docs/cli/reference#全局选项)。
+
+## openship analytics
+
+读取项目流量、部署与运行时资源指标
+
+```text
+openship analytics [options] [command]
+```
+
+| 子命令 | 用途 |
+| --- | --- |
+| [`dashboard`](/docs/cli/reference/analytics#openship-analytics-dashboard) | 显示可访问项目与部署的汇总数据 |
+| [`summary [options] <project>`](/docs/cli/reference/analytics#openship-analytics-summary) | 显示请求、访客与带宽总量 |
+| [`traffic [options] <project>`](/docs/cli/reference/analytics#openship-analytics-traffic) | 显示流量总量与时间分桶 |
+| [`periods [options] <project>`](/docs/cli/reference/analytics#openship-analytics-periods) | 读取流量的时间分桶 |
+| [`geo [options] <project>`](/docs/cli/reference/analytics#openship-analytics-geo) | 读取流量地理分布与请求路径 |
+| [`deployments <project>`](/docs/cli/reference/analytics#openship-analytics-deployments) | 显示部署可靠性与构建时长 |
+| [`usage <project>`](/docs/cli/reference/analytics#openship-analytics-usage) | 读取项目当前的运行时用量 |
+| [`container <project>`](/docs/cli/reference/analytics#openship-analytics-container) | 读取运行时容器详情 |
+| [`resources <project>`](/docs/cli/reference/analytics#openship-analytics-resources) | 读取服务指标与目标容量 |
+| [`history [options] <project>`](/docs/cli/reference/analytics#openship-analytics-history) | 读取历史的 CPU、内存与网络用量 |
+| [`paths <project> <state>`](/docs/cli/reference/analytics#openship-analytics-paths) | 开启或关闭请求路径的收集 |
+| [`watch [options] <project>`](/docs/cli/reference/analytics#openship-analytics-watch) | 流式读取项目实时资源指标 |
+| [`server`](/docs/cli/reference/analytics#openship-analytics-server) | 检查某台服务器所处理域名的流量 |
+
+## openship analytics container
+
+读取运行时容器详情
+
+```text
+openship analytics container [options] <project>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `project` | 项目 ID |
+
+## openship analytics dashboard
+
+显示可访问项目与部署的汇总数据
+
+```text
+openship analytics dashboard [options]
+```
+
+## openship analytics deployments
+
+显示部署可靠性与构建时长
+
+```text
+openship analytics deployments [options] <project>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `project` | 项目 ID |
+
+## openship analytics geo
+
+读取流量地理分布与请求路径
+
+```text
+openship analytics geo [options] <project>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `project` | 项目 ID |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--from <timestamp>` | ISO 开始时间 |
+| `--to <timestamp>` | ISO 结束时间 |
+| `--domain <domain>` | 路由过滤条件 |
+
+## openship analytics history
+
+读取历史的 CPU、内存与网络用量
+
+```text
+openship analytics history [options] <project>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `project` | 项目 ID |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--from <timestamp>` | ISO 开始时间 |
+| `--to <timestamp>` | ISO 结束时间 |
+| `--service <key>` | history 结果中的 service key |
+
+## openship analytics paths
+
+开启或关闭请求路径的收集
+
+```text
+openship analytics paths [options] <project> <state>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `project` | 项目 ID |
+| `state` | on \| off |
+
+## openship analytics periods
+
+读取流量的时间分桶
+
+```text
+openship analytics periods [options] <project>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `project` | 项目 ID |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--from <timestamp>` | ISO 开始时间 |
+| `--to <timestamp>` | ISO 结束时间 |
+| `--domain <domain>` | 路由过滤条件 |
+
+## openship analytics resources
+
+读取服务指标与目标容量
+
+```text
+openship analytics resources [options] <project>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `project` | 项目 ID |
+
+## openship analytics server
+
+检查某台服务器所处理域名的流量
+
+```text
+openship analytics server [options] [command]
+```
+
+| 子命令 | 用途 |
+| --- | --- |
+| [`buckets [options] <server> <domain>`](/docs/cli/reference/analytics#openship-analytics-server-buckets) | 读取已存储的域名流量分桶 |
+| [`geo [options] <server> <domain>`](/docs/cli/reference/analytics#openship-analytics-server-geo) | 读取域名流量的地理分布 |
+| [`live <server> <domain>`](/docs/cli/reference/analytics#openship-analytics-server-live) | 读取域名当前的流量计数器 |
+
+## openship analytics server buckets
+
+读取已存储的域名流量分桶
+
+```text
+openship analytics server buckets [options] <server> <domain>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `server` | 服务器 ID |
+| `domain` | 主机名 |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--from <timestamp>` | ISO 开始时间 |
+| `--to <timestamp>` | ISO 结束时间 |
+
+## openship analytics server geo
+
+读取域名流量的地理分布
+
+```text
+openship analytics server geo [options] <server> <domain>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `server` | 服务器 ID |
+| `domain` | 主机名 |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--day <date>` | UTC 日期，格式 YYYYMMDD |
+
+## openship analytics server live
+
+读取域名当前的流量计数器
+
+```text
+openship analytics server live [options] <server> <domain>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `server` | 服务器 ID |
+| `domain` | 主机名 |
+
+## openship analytics summary
+
+显示请求、访客与带宽总量
+
+```text
+openship analytics summary [options] <project>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `project` | 项目 ID |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--domain <domain>` | 路由过滤条件 |
+
+## openship analytics traffic
+
+显示流量总量与时间分桶
+
+```text
+openship analytics traffic [options] <project>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `project` | 项目 ID |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--from <timestamp>` | ISO 开始时间 |
+| `--to <timestamp>` | ISO 结束时间 |
+| `--domain <domain>` | 路由过滤条件 |
+
+## openship analytics usage
+
+读取项目当前的运行时用量
+
+```text
+openship analytics usage [options] <project>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `project` | 项目 ID |
+
+## openship analytics watch
+
+流式读取项目实时资源指标
+
+```text
+openship analytics watch [options] <project>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `project` | 项目 ID |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--timeout <ms>` | 到达该时限后停止 |

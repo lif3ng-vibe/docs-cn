@@ -5,9 +5,23 @@ description: 连接 DNS 提供方并检查区域（zone）。
 
 import { TypeTable } from 'fumadocs-ui/components/type-table';
 
-添加自定义域名时，Openship 的常规做法是告诉你需要创建哪些 DNS 记录，然后等你手动创建。连接一个 DNS 提供方后，Openship 就能替你预览与应用这些记录，无需离开页面。应用 DNS 始终是一个显式动作：创建项目域名或保存服务路由都不会悄悄改动提供方的区域。在控制台里，凭据位于 **Settings → DNS**，每个待处理域名的记录面板中包含应用操作。
+连接一个 DNS 提供方，即可在部署时配置自定义主机名。你也可以稍后在 **Domains & Routes** 中某个待处理域名的记录面板里审阅并应用 DNS 变更。已保存的连接在**设置 → 连接**中管理。
 
-目前 Cloudflare 是唯一的提供方。提供方列表由 API 提供服务，而不是硬编码在控制台里，因此"我能连接什么"这个问题，以 `GET /api/dns/providers` 的回答为权威。
+DNS 集成支持 Cloudflare 与 DigitalOcean。API 在 `GET /api/dns/providers` 列出可用提供方。
+
+## 在 Routing 中选择主机名
+
+在 AWS 部署向导的 **Routing** 步骤中，包含地址保留 **Amazon CloudFront**，或为自有域名选择 **Cloudflare** 或 **DigitalOcean**。在服务器部署中，这些 DNS 提供方出现在 **Custom** 之下。OpenShip 会列出所选连接中的域名。如果你还没有账号，选择 **Connect Cloudflare** 或 **Connect DigitalOcean** 在浏览器中完成授权。返回后，Routing 会列出该账号的域名。**Use API token** 打开手动连接表单，在没有 OAuth 客户端的安装上也可用。选择一个域名，并可选地输入诸如 `app` 的子域名。受支持时，留空的子域名会选择根域。选择一个提供方即是让 OpenShip 在部署时配置 DNS。对外部 DNS 提供方，请选择 **Manual DNS setup**。
+
+对 AWS 托管，OpenShip 会复用一张已签发的证书或在 ACM 中申请一张，发布其验证 CNAME，并把主机名连接到 CloudFront。DigitalOcean DNS 在这个目标上要求一个子域名。对服务器部署，OpenShip 会为所选服务器应用路由与验证记录。Routing 会在你选定的 DNS 账号中检查确切的主机名。当它已有一条流量记录时，你可以看到当前目标，并选择 **Use a subdomain** 保留它，或在受支持时选择 **Replace on deploy**。OpenShip 在写入之前会再次检查该记录。如果记录变了，请重新评审。当一个主机名存在多条相互冲突的记录时，请换一个主机名，或到你的 DNS 提供方处检查这些记录。
+
+仅做 DNS 的客户端需要在 API 服务器上设置 `OPENSHIP_CLOUDFLARE_WORKER_OAUTH=off`。如果也想提供资源发现或 Worker 部署，请[添加 Cloudflare Worker 作用域](/docs/guides/cloud-account-destinations#设置-cloudflare-oauth)。
+
+**本地浏览器与 OpenShip Desktop**。OpenShip 的发布维护者只需注册一次 OAuth 客户端，采用 Authorization Code 加 S256 PKCE、令牌认证方式 `none`、refresh token，以及 `zone.read offline_access` 和可选的 `dns.write`。在 `packages/platform/src/engine/modules/credentials/cloudflare-public-client.json` 中注册两个精确的回调 URL，并在构建发布版之前填入其公开的 `clientId`。本地浏览器会回到发起该流程的控制台的 `http://localhost:3001/connections/callback`。桌面端使用 `https://app.openship.io/connections/callback`。该控制台必须提供回调页面，让用户可以选择 **Return to OpenShip Desktop**。桌面应用使用原始会话兑换 code。填入公开 ID 后，用户无需设置环境变量或粘贴令牌即可通过浏览器连接。本地浏览器开发时，把 `apps/api/.env` 中的 `OPENSHIP_LOCAL_CLOUDFLARE_PUBLIC_CLIENT_ID` 设为一个为 localhost 回调注册的测试客户端。桌面端使用发布版注册。两者都没有配置时，选择器接受一个带 Zone Read 与 DNS Edit 权限的 API 令牌。
+
+**托管控制台**。运营者可以配置一个服务端客户端，使用 `client_secret_basic` 与"确切的控制台 origin 加 `/connections/callback`"。在 API 上设置 `OPENSHIP_CONNECTION_CLOUDFLARE_CLIENT_ID` 与 `OPENSHIP_CONNECTION_CLOUDFLARE_CLIENT_SECRET`。已配置的服务端客户端优先于内置客户端。无论哪种注册，Cloudflare 都要求域名通过验证且公开可见，发布者账号之外的用户才能授权。[Cloudflare 客户端配置](https://developers.cloudflare.com/fundamentals/oauth/create-an-oauth-client/)
+
+DigitalOcean 的浏览器授权需要在 API 上设置 `OPENSHIP_CONNECTION_DIGITALOCEAN_CLIENT_ID` 与 `OPENSHIP_CONNECTION_DIGITALOCEAN_CLIENT_SECRET`，并注册控制台回调。该连接会请求 domain read、create、update 与 delete 作用域。
 
 ## 连接提供方
 
@@ -38,19 +52,28 @@ curl -X POST "$OPENSHIP_URL/api/dns/credentials" \
 
 <TypeTable
   type={{
-    provider: { type: '"cloudflare"', description: '要连接的提供方。必须是 GET /api/dns/providers 返回的名称之一。', required: true },
+    provider: { type: '"cloudflare" | "digitalocean"', description: '要连接的提供方。必须是 GET /api/dns/providers 返回的名称之一。', required: true },
     name: { type: 'string', description: '你给这条凭据的标签，例如 "Cloudflare production"。同一提供方在组织内唯一。', required: true },
     apiToken: { type: 'string', description: '提供方的 API 令牌。存储之前会先向提供方验证，不能用的令牌会在这里被拒绝，而不是日后悄悄失效。', required: true },
   }}
 />
 
-对于 Cloudflare，请在
-[dash.cloudflare.com/profile/api-tokens](https://dash.cloudflare.com/profile/api-tokens) 创建令牌，
-作用范围为 **Zone:Zone:Read** 与 **Zone:DNS:Edit**，并只授予你希望 Openship 托管的区域。
+对于 Cloudflare，请打开 [Account API tokens](https://dash.cloudflare.com/?to=/:account/api-tokens)。
+选择 **All Domains** 并授予 **Zone Read** 与 **DNS Edit**，即可管理整个账号的 DNS。
+选择 **Specified Domains** 则把访问限制到选定的区域。OpenShip 也接受带这些权限的用户 API 令牌。
+
+对于 DigitalOcean，请在
+[cloud.digitalocean.com/account/api/tokens](https://cloud.digitalocean.com/account/api/tokens) 创建一个自定义作用域的令牌，
+授予 **domain:read**、**domain:create**、**domain:update** 与 **domain:delete**。DigitalOcean 的记录没有
+comment 字段，因此 Openship 创建的每条记录都会在 `_openship-owner.<record name>` 处配对一个 TXT 所有权标记；移除域名时只删除带有匹配标记的记录。
 
 <Callout title="令牌自此之后只写不读" type="warn">
 它在落库时已加密（AES-256-GCM，密钥派生自 `BETTER_AUTH_SECRET`），没有任何端点会返回它——
-既不返回也不返回前缀。`tokenMasked` 固定为 `••••••••`。没有"查看"功能；要更换令牌，请断开这条凭据并重新连接一条新的。
+既不返回也不返回前缀。`tokenMasked` 固定为 `••••••••`。在**设置 → 连接**中编辑该连接即可轮换其令牌；把密钥留空则保留已存储的值。
+
+DNS 凭据列表会为 API、SDK 与 MCP 调用方暴露 `discoveryOnly`。OpenShip 会把仅发现型连接排除在 DNS 写入与 Tunnel 设置之外。Cloudflare 会在每张 API 令牌上强制执行实际权限。
+
+断开一条 Cloudflare OAuth 连接会吊销其授权。如果 OpenShip 无法确认吊销结果，请先在 Cloudflare 中吊销该授权。然后在**设置 → 连接**中确认你已吊销，再移除已保存的连接。
 
 轮换 `BETTER_AUTH_SECRET` 会使已存储的令牌无法解密。之后 Openship 再次尝试使用该凭据时，它会报告
 `status: "invalid"`，届时请重新连接。
@@ -107,8 +130,8 @@ DNS 提供方。服务层的自定义路由遵循同一契约：保存路由会�
 <Tab value="SDK">
 
 ```ts
-const result = await ship.domains.dnsPlan("dom_123");
-console.log(result);
+const plan = await ship.domains.dnsPlan("dom_123");
+console.log(plan);
 ```
 
 </Tab>
@@ -128,6 +151,10 @@ curl "$OPENSHIP_URL/api/domains/dom_123/dns/plan" \
     "status": "matched",
     "provider": "cloudflare",
     "zoneName": "example.com",
+    "zoneId": "zone_1",
+    "credentialName": "Production DNS",
+    "credentialId": "cred_1",
+    "planId": "8c97e2d9-b05e-4ec3-aabe-36c052a68ac6",
     "records": [
       { "name": "app.example.com", "type": "A", "action": "create", "desired": "203.0.113.10" }
     ]
@@ -137,13 +164,14 @@ curl "$OPENSHIP_URL/api/domains/dom_123/dns/plan" \
 
 计划会把每条记录分类为 `create`、`update`、`adopt`、`in-sync` 或 `conflict`。冲突会被报告而不是被覆盖。`status: "none"` 表示没有已连接的凭据托管该区域，此时请使用 `POST /api/domains`（或 `GET /api/domains/:id/records`）返回的记录手动添加。
 
-显式应用预览过的记录：
+请评审连接、区域与记录变更。项目 DNS 计划十分钟内过期，并且只接受来自同一用户、针对同一工作区、域名与目标服务器的一次 Apply。如果在预览时提供了 `serverId`，Apply 时也要带上。当评审过期或其输入已变化时，OpenShip 返回 `DNS_PLAN_STALE`。请重新获取一份新的预览再应用。
 
 <Tabs items={['SDK', 'REST API']} groupId="api-transport" persist>
 <Tab value="SDK">
 
 ```ts
-const result = await ship.domains.dnsApply("dom_123");
+// Supply the planId from the preview you reviewed.
+const result = await ship.domains.dnsApply("dom_123", { planId: "8c97e2d9-b05e-4ec3-aabe-36c052a68ac6" });
 console.log(result);
 ```
 
@@ -152,7 +180,9 @@ console.log(result);
 
 ```bash
 curl -X POST "$OPENSHIP_URL/api/domains/dom_123/dns/apply" \
-  -H "Authorization: Bearer $OPENSHIP_TOKEN"
+  -H "Authorization: Bearer $OPENSHIP_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"planId":"8c97e2d9-b05e-4ec3-aabe-36c052a68ac6"}'
 ```
 
 </Tab>
@@ -186,13 +216,30 @@ curl -X POST "$OPENSHIP_URL/api/domains/dom_123/dns/apply" \
 
 {/* api-operations:start */}
 
+### 资源方法
+
 | 操作 | SDK | REST API |
 | --- | --- | --- |
 | 列出支持的 DNS 提供方及其凭据字段。 | `dns.listProviders()` | `GET /api/dns/providers`<br />`settings:read` |
 | 列出组织的 DNS 凭据。 | `dns.listCredentials()` | `GET /api/dns/credentials`<br />`settings:read` |
+| 评审所选主机名的流量记录，以及它们能否在部署时被替换。 | `dns.inspectRoute(input)` | `POST /api/dns/inspect-route`<br />`settings:admin` |
+| 列出通过所选 Cloudflare 或 DigitalOcean DNS 连接可见的区域。 | `dns.listCredentialZones(input)` | `GET /api/dns/credentials/:id/zones`<br />`settings:read` |
 | 读取一条掩码后的 DNS 凭据。 | `dns.getCredential(input)` | `GET /api/dns/credentials/:id`<br />`settings:read` |
 | 存储一个 DNS 提供方凭据。 | `dns.addCredential(input)` | `POST /api/dns/credentials`<br />`settings:admin` |
 | 移除一条 DNS 凭据。 | `dns.removeCredential(input)` | `DELETE /api/dns/credentials/:id`<br />`settings:admin` |
 | 检查对所请求 DNS 区域的访问权限。 | `dns.verifyZone(input)` | `POST /api/dns/verify-zone`<br />`settings:read` |
+
+### Cloudflare Tunnel 入口
+
+| 操作 | SDK | REST API |
+| --- | --- | --- |
+| 读取已持久化的隧道连接，可按部署服务器过滤。 | `dns.listIngressConnections(input)` | `GET /api/dns/ingress`<br />`settings:read` |
+| 用一条已保存的 Cloudflare 凭据发现账号、命名隧道与可选的可复用 Access 策略。要求组织管理员。 | `dns.discoverIngress(input)` | `POST /api/dns/ingress/discover`<br />`settings:admin` |
+| 在自托管部署服务器上连接或创建一条命名 Cloudflare Tunnel。设置异步继续。 | `dns.connectIngress(input)` | `POST /api/dns/ingress`<br />`settings:admin` |
+| 为未来的自定义域名设置自动接入与 Access 策略默认值。既有主机名保留其设置。 | `dns.updateIngress(input)` | `PUT /api/dns/ingress/:id`<br />`settings:admin` |
+| 重试已持久化的隧道设置或清理，不另建连接。 | `dns.retryIngress(input)` | `POST /api/dns/ingress/:id/retry`<br />`settings:admin` |
+| 断开一台服务器的隧道，并把经所有权检查的清理加入队列。既有隧道与可复用策略会被保留。 | `dns.removeIngress(input)` | `DELETE /api/dns/ingress/:id`<br />`settings:admin` |
+| 读取一个项目域名持久化的隧道、DNS 与 Access 状态。 | `dns.getDomainIngress(input)` | `GET /api/dns/ingress/domains/:id`<br />`settings:read` |
+| 把一个自定义域名连接到其部署服务器隧道、修改其 Access 策略或请求断开。 | `dns.setDomainIngress(input)` | `PUT /api/dns/ingress/domains/:id`<br />`settings:admin` |
 
 {/* api-operations:end */}

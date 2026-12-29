@@ -1,0 +1,128 @@
+---
+title: server network preparation
+description: openship server network preparation 的命令、参数与选项。
+cliGroup: openship server network preparation
+---
+
+示例请参见[工作流指南](/docs/cli/self-host)。`--json` 等全局 flag 放在命令之前；参见[全局选项](/docs/cli/reference#全局选项)。
+
+## openship server network preparation
+
+准备托管网络并恢复被中断的准备过程
+
+```text
+openship server network preparation [options] [command]
+```
+
+| 子命令 | 用途 |
+| --- | --- |
+| [`list`](/docs/cli/reference/server/network/preparation#openship-server-network-preparation-list) | 列出进行中与可恢复的准备任务 |
+| [`get <id>`](/docs/cli/reference/server/network/preparation#openship-server-network-preparation-get) | 读取准备步骤、访问策略与序号 |
+| [`create [options] [file]`](/docs/cli/reference/server/network/preparation#openship-server-network-preparation-create) | 发起一次幂等的托管网络准备 |
+| [`access [options] [file]`](/docs/cli/reference/server/network/preparation#openship-server-network-preparation-access) | 修订某次准备已审阅的访问策略 |
+| [`remove-member [options] [file]`](/docs/cli/reference/server/network/preparation#openship-server-network-preparation-remove-member) | 使用确切序号从一次准备中移除一台主机 |
+| [`discard [options] [file]`](/docs/cli/reference/server/network/preparation#openship-server-network-preparation-discard) | 按当前序号丢弃所选的准备任务 |
+| [`events [options] <id>`](/docs/cli/reference/server/network/preparation#openship-server-network-preparation-events) | 流式输出准备进度 |
+
+## openship server network preparation access
+
+修订某次准备已审阅的访问策略
+
+```text
+openship server network preparation access [options] [file]
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `file` | JSON 输入文件，或用 `-` 表示 stdin |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--schema` | 打印接受的 JSON schema，不发起请求 |
+| `-y, --yes` | 确认此操作 |
+
+## openship server network preparation create
+
+发起一次幂等的托管网络准备
+
+```text
+openship server network preparation create [options] [file]
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `file` | JSON 输入文件，或用 `-` 表示 stdin |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--schema` | 打印接受的 JSON schema，不发起请求 |
+
+## openship server network preparation discard
+
+按当前序号丢弃所选的准备任务
+
+```text
+openship server network preparation discard [options] [file]
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `file` | JSON 输入文件，或用 `-` 表示 stdin |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--schema` | 打印接受的 JSON schema，不发起请求 |
+| `-y, --yes` | 确认此操作 |
+
+## openship server network preparation events
+
+流式输出准备进度
+
+```text
+openship server network preparation events [options] <id>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | 准备任务 ID |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--timeout <ms>` | 到达此时限后停止 |
+
+## openship server network preparation get
+
+读取准备步骤、访问策略与序号
+
+```text
+openship server network preparation get [options] <id>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | 准备任务 ID |
+
+## openship server network preparation list
+
+列出进行中与可恢复的准备任务
+
+```text
+openship server network preparation list [options]
+```
+
+## openship server network preparation remove-member
+
+使用确切序号从一次准备中移除一台主机
+
+```text
+openship server network preparation remove-member [options] [file]
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `file` | JSON 输入文件，或用 `-` 表示 stdin |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--schema` | 打印接受的 JSON schema，不发起请求 |
+| `-y, --yes` | 确认此操作 |

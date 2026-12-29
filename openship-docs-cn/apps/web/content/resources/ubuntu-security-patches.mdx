@@ -1,0 +1,30 @@
+---
+title: "如何在 Openship 里审阅一个 Ubuntu 安全补丁"
+description: "逐项检查每个软件包变更，选好维护窗口，并在重启之后核实实际在运行的内核。"
+date: "2026-12-17"
+category: "安全"
+imageAlt: "一台 Ubuntu 服务器：软件包更新已审阅，重启作为单独一步"
+author: "Openship 团队"
+---
+
+你的应用很健康，Monitoring 却仍然标出了它底下那台服务器。重新构建应用不会动主机上已安装的软件包。从检查结果点名的那台服务器开始。
+
+## 读一读拟议的变更
+
+在 **Monitoring → Security** 里打开这条检查结果，跟着它走到 **Servers → Runs**。**Check again** 会更新证据。**Review patch** 会刷新 APT 软件包信息，并列出 Openship 打算安装的确切版本，依赖也一并显示。
+
+这条流程适用于受支持的、由客户自己管理的 Ubuntu 主机上的指定软件包。它需要 Python 3、`python3-apt` 和相应的管理员权限。如果缺了前提条件，或有软件包被 hold（锁定版本），先弄清情况再动这台主机。
+
+## 针对这台服务器审阅一次
+
+假设这次修复还会更新一个后台任务用到的库。先确认那个任务怎么重启、未完成的任务能否跑完。点击 **Apply reviewed patch** 之前，确认最近有过一次备份，并选好维护窗口。
+
+这次批准与操作者、服务器连接、公告和确切的软件包方案绑定在一起，十分钟后过期。如果期间有队友改动了服务器，或 APT 选了不同的软件包版本，请重新审阅新的方案。
+
+## 检查在运行的内核
+
+安装新内核只是把文件写到磁盘上，旧内核可以一直运行到机器重启为止。对这类检查结果来说，**Review reboot** 是一个单独的决定。批准中断之前，先查清有哪些服务共用这台服务器。
+
+机器回来之后，重新打开那次运行。确认 Openship 已核实了在运行的内核，然后跑一个真实的应用请求。如果是库更新，再查查哪些长驻进程还需要重启。
+
+[服务器维护与验证](https://github.com/oblien/openship/blob/main/docs/security-advisories.md#customer-operated-server-maintenance) · [Ubuntu 的自动更新设置](https://documentation.ubuntu.com/server/how-to/software/automatic-updates/)

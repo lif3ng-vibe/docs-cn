@@ -1,0 +1,47 @@
+---
+title: "为什么 localhost 在你的笔记本上好使，到了 Docker Compose 里就不行"
+description: "从宿主机和从第二个容器分别追踪同一条 Redis 连接。"
+date: "2026-12-16"
+category: "Docker"
+imageAlt: "Compose 客户端从 cache 的 6379 端口收到 PONG"
+author: "Openship 团队"
+---
+
+一个 Redis 客户端在你的笔记本上连到 `127.0.0.1:16379`，一切正常。把这个客户端挪进一个 API 容器，这个地址就会指回 API 自己。而 Redis 进程其实在别处监听。
+
+## 用两个容器验证这条路
+
+把这段保存为空目录里的 `compose.yaml`。先启动 Redis，再用一个一次性的客户端。两个服务都会加入项目网络。服务名 `cache` 标识目的地，6379 是它内部的端口。
+
+```yaml
+services:
+  cache:
+    image: redis:7-alpine
+    ports:
+      - "127.0.0.1:16379:6379"
+  client:
+    image: redis:7-alpine
+    command: ["redis-cli", "-h", "cache", "-p", "6379", "ping"]
+```
+
+```sh
+docker compose up -d cache
+docker compose run --rm client
+docker compose down
+```
+
+运行客户端之前，先等 Redis 开始接受连接。这个简短的例子用的只是一个空的本地测试服务。如果 16379 端口已被占用，只改映射里中间那个数字即可。
+
+## 应用里该填哪个地址？
+
+对同一个网络上的 API 来说，用 `redis://cache:6379`。Docker 宿主机上的客户端则可以用那个回环映射。如果没有宿主机工具需要它，就删掉 ports 条目，再重复一次内部检查——应该照样返回 `PONG`。
+
+## 名字可能先于服务就绪解析成功
+
+解析失败说明两个服务不在同一个网络，或者名字写错了。连接被拒绝说明客户端找到了地址，但那一刻没有东西在接受那个端口。查看容器日志和服务的就绪检查。
+
+重建 cache 容器时，它的 IP 可能变化。在配置里保留服务名，并确保长生命周期的客户端在断开后会重新连接。
+
+[配置 Compose 项目](/docs/guides/compose-multi-service)
+
+参考 · [Docker · Compose 网络](https://docs.docker.com/compose/how-tos/networking/)

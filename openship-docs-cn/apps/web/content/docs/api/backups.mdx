@@ -50,6 +50,7 @@ curl -X POST "$OPENSHIP_URL/api/projects/proj_123/backup-policies" \
     payloadConfig: { type: 'object', description: '所选 payloadKind 的自由格式选项。', default: '{}' },
     preHook: { type: 'string', description: '备份开始前运行的 shell 命令。', default: 'null' },
     postHook: { type: 'string', description: '备份完成后运行的 shell 命令。', default: 'null' },
+    encryptionAtRest: { type: 'boolean', description: '上传前加密备份。请把运行元数据（包括原始 organizationId 与对象键）保存在服务器之外。Cloud 备份的密钥由 OpenShip Cloud 管理。自托管运维者必须另行妥善保管原始的 BETTER_AUTH_SECRET，绝不与他人共享。', default: 'false' },
     enabled: { type: 'boolean', description: '策略是否启用。', default: 'true' },
   }}
 />
@@ -75,6 +76,7 @@ PATCH /api/backup-policies/:policyId
     preHook: { type: 'string | null', description: '备份开始前运行的命令。' },
     postHook: { type: 'string | null', description: '备份完成后运行的命令。' },
     hookTimeoutSeconds: { type: 'number', description: '用于 pre/post 钩子的超时。' },
+    encryptionAtRest: { type: 'boolean', description: '上传前加密新的备份。请把运行元数据（包括原始 organizationId 与对象键）保存在服务器之外。Cloud 备份的密钥由 OpenShip Cloud 管理。自托管运维者必须另行妥善保管原始的 BETTER_AUTH_SECRET，绝不与他人共享。' },
     enabled: { type: 'boolean', description: '启用或禁用该策略。' },
     destinationId: { type: 'string', description: '把策略指向你组织内的另一个备份目标。' },
   }}
@@ -152,7 +154,13 @@ POST /api/backup-runs/:runId/restore/prepare
   }}
 />
 
-响应为 `{ data: { restoreId, confirmationToken } }`。执行时两个值都要传入：
+响应为 `{ data: { restoreId, confirmationToken } }`。请等到 `prepared` 状态，并在执行前查看流快照中的 `restore.meta.integrity`。运行 `openship backup run restore <runId> --follow` 时，CLI 会展示这一结果。
+
+- `sha256` 表示每个产物（artifact）都与记录的 SHA-256 摘要匹配。
+- `size-only` 表示至少有一个产物缺少可用的摘要，只核对了它的大小。
+- `deferred` 表示备份策略在准备阶段禁用了校验和验证。
+
+继续执行时，把恢复 ID 与确认令牌传给 apply：
 
 ```
 POST /api/backup-restores/:restoreId/apply
@@ -169,7 +177,13 @@ POST /api/backup-restores/:restoreId/apply
 
 ## 实时进度（SSE）
 
-运行与恢复都提供 Server-Sent Events 通道：先立即发出一条携带当前数据行的 `snapshot` 事件，然后是实时的 `transition` / `progress` 事件，最后是一条 `complete` 事件。终态包括 `succeeded`、`failed`、`cancelled` 与 `server_error`；到达终态后流即关闭（若数据行已处于终态则立刻关闭）。
+两条流都会先发送一条包含当前 `run` 或 `restore` 的初始 `snapshot`，随后在已保存状态发生变化时发送更新后的快照。中间状态的变化可能会被合并。恢复流还可能发送瞬态的 `warning` 事件。重连后，请从最新快照中读取校验结果。
+
+恢复过程中，`GET /api/backup-restores/:restoreId` 与流快照可能包含 `progress` 字段，其中有 `phase`、`bytesProcessed`、`totalBytes`、`percent` 以及可选的 `etaSeconds`。`preparing` 计数只覆盖为校验和验证而读取的产物。`applying` 计数会重新从零开始，覆盖全部输入字节。ETA 根据最近的采样估算剩余读取时间；当数据停止流动或输入读取完毕时它会消失。即使到了 100%，数据库回放与服务启动可能仍在进行——请等待 `succeeded`。
+
+到达 `prepared` 时，即使替换尚未开始，`bytesRestored` 也可能已经等于产物总大小。不要把它当作已写入目标数据的百分比。
+
+当状态达到 `succeeded`、`failed`、`cancelled` 或 `server_error` 时（包括初始快照已是终态的情况），流会发送 `complete` 并关闭。
 
 ```
 GET /api/backup-runs/:runId/stream

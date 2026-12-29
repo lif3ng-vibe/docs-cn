@@ -1,0 +1,134 @@
+---
+title: 运营自托管安装
+description: 管理控制面服务、自定义它的 Compose 技术栈、限制主机访问、自动化安装，并安全地移除。
+---
+
+本指南适用于**自托管的控制面**。部署到已连接服务器上的应用有各自独立的生命周期。初次安装请从[安装](/docs/getting-started/installation)开始。
+
+## 服务生命周期
+
+| 命令 | 效果 |
+| --- | --- |
+| `openship up` | 启动受支持的后台服务。 |
+| `openship up --foreground` | 在终端里运行；进程退出即停止。 |
+| `openship stop` | 停止 Openship，但保留安装数据。 |
+| `openship status` | 查看所选实例的健康状态与模式。 |
+| `openship doctor` | 诊断配置、连通性与运行时设置。 |
+
+后台服务支持因宿主机而异：
+
+- **Linux**：systemd，按需使用 system 级或 user 级 unit，并视情况启用 linger。
+- **macOS**：一个 launchd agent，登录时重新加载。
+- **Windows**：登录时运行的计划任务（受支持时）。无法注册服务时，请用前台模式或桌面端。
+
+没有 systemd 的 Linux 宿主机上，请使用受监管的前台进程或 Compose 技术栈。
+
+## 主机控制（加固）
+
+Compose 安装器会配置一条从 API 容器经 `host.docker.internal` 到宿主机的 SSH 通道。主机操作包括端口接管、配置与主机终端。这条通道需要一个可达的 SSH 守护进程，以及允许容器到宿主机流量的防火墙规则。
+
+`openship up` 会探测这条通道并主动提供所需规则；`openship doctor` 之后会复查它。容器技术栈健康并不能证明主机操作可用。修复参见[主机通道诊断](/docs/troubleshooting/host-channel)。
+
+对只管理远程服务器的控制面：
+
+```bash
+openship up --no-host-control
+```
+
+这会停用生成的主机密钥与主机操作，并把 **This Server**（本服务器）从部署目标中移除。它是 CLI 的安装选项，不是控制台开关。
+
+<Callout title="Docker 访问仍然是特权的" type="warn">
+使用该安装模式时，API 仍会挂载宿主机的 Docker socket。能访问 socket 就能控制宿主机。关闭主机控制并不能隔离一个已被攻破的控制面。
+</Callout>
+
+| 使用场景 | 主机控制设置 |
+| --- | --- |
+| 控制面也部署到自己的宿主机 | 保持启用，以执行所需的主机操作。 |
+| 控制面只管理远程服务器 | 用 `--no-host-control` 关闭。 |
+| 宿主机还运行敏感工作负载 | 优先用单独的控制面主机，并限制访问。 |
+
+控制台不该公开时，使用私有连接或受信任的认证代理。受支持的安装可用 `OPENSHIP_BIND_ADDR` 控制绑定地址。
+
+## 完全无人值守安装（headless）
+
+通过受保护的环境提供 **`OPENSHIP_ADMIN_PASSWORD`**，然后使用 `--non-interactive`（别名 `--yes`）以及必需的管理员/域名选项。不要把密码放进命令行参数、shell 历史、日志或源码控制。
+
+私有 Compose 安装：
+
+```bash
+openship up --non-interactive \
+  --admin-email admin@example.com --admin-name "Platform team" \
+  --domain-kind none
+```
+
+自定义主机名加托管 TLS：
+
+```bash
+openship up --non-interactive \
+  --admin-email admin@example.com --admin-name "Platform team" \
+  --domain-kind custom --hostname ops.example.com \
+  --acme-email admin@example.com --edge migrate
+```
+
+加 `--bare` 可走 bare 安装路径。两种安装模式都支持管理员引导（bootstrap）以及下面的域名模式。
+
+| 域名模式 | 要求 |
+| --- | --- |
+| `none` | 无公开域名；使用私有访问。 |
+| `byo` | 自带反向代理；提供 `--hostname` 或 `--public-url`。 |
+| `custom` | `--hostname`、ACME 联系邮箱、可达的入口，以及对既有端口占用的处置决定。 |
+| `free` | 一个连接到 Cloud 的实例和 `--slug`；首次连接免费域名需要一步交互式的浏览器操作。 |
+
+`--edge migrate` 在接管之前导入受支持的既有代理站点。`--edge takeover` 会停止既有代理，其站点随之停止服务，除非它们已在别处配置。`--edge cancel` 拒绝接管。在共享宿主机上自动化之前，先想清楚这个选择。
+
+管理员引导是幂等的：重新运行可能重置既有管理员的密码。必需输入缺失或无效时以非零码退出。证书签发是尽力而为：安装可能完成而 TLS 仍待处理，会报告原因并在之后重试。安装完成后请验证主机名。
+
+用 `openship up --dry-run` 查看计划的安装内容，而不实际开通。
+
+## 保存好安装密钥
+
+保留原安装用户的 `~/.openship` 目录及其配置的受保护副本。对 Compose 安装，数据库与加密密钥保存在 `~/.openship/compose/.env`。不要对既有数据库重新生成它们。
+
+如果启动时拒绝重新生成密钥，按[恢复流程](/docs/troubleshooting#症状openship-up-拒绝重新生成密钥)操作。应用备份与控制面备份保护的是不同的数据；两者都要规划。
+
+## 自定义 Compose 技术栈
+
+`openship up` 与 `openship update` 会重新生成 `~/.openship/compose`（或 `$OPENSHIP_HOME/compose`）里的 `docker-compose.yml`，对它的直接修改不会保留。把你的改动放进同目录下的 `docker-compose.override.yml`。Openship 绝不写入这个文件。只要它存在，CLI 就会在拉取、启动、停止与更新技术栈的 Compose 命令里把它放在最后一层，因此它的值优先。
+
+例如，让控制台跑在你自己在宿主机上构建的镜像上：
+
+```yaml
+services:
+  dashboard:
+    image: my-dashboard:local
+    pull_policy: never
+```
+
+每个使用本地镜像的服务都要设置 `pull_policy: never`。`openship up` 与 `openship update` 会先运行 `docker compose pull`，否则会以 `pull access denied` 失败并中止命令。从源码安装则改为从其检出目录构建 API、控制台与边缘，并以各服务的 `image` 名打标签，因此它会覆盖这里命名的本地镜像。
+
+运行 `openship update` 之前先保存 override 文件——它会带着这份 override 重建 API、控制台与边缘。更新失败时如何处理它，参见[更新 Openship](/docs/guides/updating)。
+
+## 移除 Openship
+
+继续之前先读一遍命令的确认提示：
+
+```bash
+openship uninstall
+```
+
+| 选项 | 效果 |
+| --- | --- |
+| `--keep-data` | 保留数据库与证书，移除运行中的技术栈。 |
+| `--keep-images` | 保留 Openship 容器镜像。 |
+| `--yes` | 跳过确认；确认过目标安装后再使用。 |
+
+卸载会移除 Openship 的技术栈与选定的安装数据。已部署的应用不会随控制面移除一起删除，无关的 Docker 资源也不会被清理。如果连应用的工作负载也要移除，请先显式删除相应项目。
+
+如果 Openship 此前接管了 `80`/`443` 端口，你可能需要手动重新启用之前的反向代理。即使应用容器仍在运行，移除边缘也可能中断公开路由。
+
+## 下一步
+
+<Cards>
+  <Card title="生产就绪" href="/docs/guides/production-readiness" description="检查访问、容量、监控、备份与恢复。" />
+  <Card title="迁移控制面" href="/docs/guides/migrate-control-plane" description="把安装数据与凭据转移到另一台机器。" />
+</Cards>

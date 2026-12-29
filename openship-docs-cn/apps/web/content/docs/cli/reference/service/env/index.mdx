@@ -1,0 +1,133 @@
+---
+title: service env
+description: openship service env 的命令、参数与选项。
+cliGroup: openship service env
+---
+
+示例请参见[工作流指南](/docs/cli/projects)。`--json` 等全局 flag 放在命令之前；参见[全局选项](/docs/cli/reference#全局选项)。
+
+## openship service env
+
+查看、编辑并套用一个服务的环境变量
+
+```text
+openship service env [options] [command]
+```
+
+| 子命令 | 用途 |
+| --- | --- |
+| [`get [options] <service>`](/docs/cli/reference/service/env#openship-service-env-get) | 列出某服务的环境变量（机密值已打码） |
+| [`set [options] <service> <pairs...>`](/docs/cli/reference/service/env#openship-service-env-set) | 为单个环境设置某服务的环境变量 |
+| [`inspect [options] <service>`](/docs/cli/reference/service/env#openship-service-env-inspect) | 显示生效的变量、其来源与待生效的运行时变更（机密值已打码） |
+| [`reveal [options] <service> <keys...>`](/docs/cli/reference/service/env#openship-service-env-reveal) | 打印明确选定的机密值；需要服务的写权限 |
+| [`delete\|unset [options] <service> <keys...>`](/docs/cli/reference/service/env#openship-service-env-delete) | 移除选定的服务级覆盖项；继承的值重新生效 |
+| [`apply [options] <service>`](/docs/cli/reference/service/env#openship-service-env-apply) | 通过引擎的替换与回滚工作流，把已保存的环境套用到运行中的容器 |
+
+## openship service env apply
+
+通过引擎的替换与回滚工作流，把已保存的环境套用到运行中的容器
+
+```text
+openship service env apply [options] <service>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `service` | 服务名称或 ID |
+
+| 选项 | 含义 |
+| --- | --- |
+| `-p, --project <id\|slug\|name>` | 技术栈（项目）的 id、slug 或名称 |
+
+## openship service env delete
+
+移除选定的服务级覆盖项；继承的值重新生效
+
+```text
+openship service env delete|unset [options] <service> <keys...>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `service` | 服务名称或 ID |
+| `keys` | 要移除的覆盖项键名 |
+
+| 选项 | 含义 |
+| --- | --- |
+| `-p, --project <id\|slug\|name>` | 技术栈（项目）的 id、slug 或名称 |
+| `-e, --env <environment>` | 环境：production \| preview \| development（默认："production"） |
+
+## openship service env get
+
+列出某服务的环境变量（机密值已打码）
+
+```text
+openship service env get [options] <service>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `service` | 服务名称或 ID |
+
+| 选项 | 含义 |
+| --- | --- |
+| `-p, --project <id\|slug\|name>` | 技术栈（项目）的 id、slug 或名称 |
+| `-e, --env <environment>` | 环境：production \| preview \| development |
+
+## openship service env inspect
+
+显示生效的变量、其来源与待生效的运行时变更（机密值已打码）
+
+```text
+openship service env inspect [options] <service>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `service` | 服务名称或 ID |
+
+| 选项 | 含义 |
+| --- | --- |
+| `-p, --project <id\|slug\|name>` | 技术栈（项目）的 id、slug 或名称 |
+| `-e, --env <environment>` | 环境：production \| preview \| development |
+| `--runtime` | 检查运行中的容器，确认已保存的值是否已套用 |
+
+## openship service env reveal
+
+打印明确选定的机密值；需要服务的写权限
+
+```text
+openship service env reveal [options] <service> <keys...>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `service` | 服务名称或 ID |
+| `keys` | 要显示的变量键名 |
+
+| 选项 | 含义 |
+| --- | --- |
+| `-p, --project <id\|slug\|name>` | 技术栈（项目）的 id、slug 或名称 |
+| `-e, --env <environment>` | 环境：production \| preview \| development |
+| `--source <source>` | 读取已保存的生效值或运行中的容器（可选值："effective"、"runtime"，默认："effective"） |
+| `--container <id>` | 读取运行时值时预期的容器 ID |
+
+## openship service env set
+
+为单个环境设置某服务的环境变量
+
+```text
+openship service env set [options] <service> <pairs...>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `service` | 服务名称或 ID |
+| `pairs` | KEY=VALUE 键值对 |
+
+| 选项 | 含义 |
+| --- | --- |
+| `-p, --project <id\|slug\|name>` | 技术栈（项目）的 id、slug 或名称 |
+| `-e, --env <environment>` | 环境：production \| preview \| development（默认："production"） |
+| `--secret` | 将所提供的变量标记为机密 |
+| `--replace` | 用给定的键值对替换该环境下的**全部**变量 |

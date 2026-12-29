@@ -5,12 +5,12 @@ description: 关联一个 GitHub 仓库并把它搬上线——一步一步来�
 
 import { Step, Steps } from 'fumadocs-ui/components/steps';
 
-这是人们用 Openship 做得最多的事：把住在 GitHub 上的某段代码变成一个真实可用、有自己网址的网站。这样想——你的代码是一份菜谱，Openship 就是照着烹饪并端上桌的厨房。你把菜谱指给 Openship 一次，剩下的它来做。
+关联一个仓库，审核它的构建与运行设置，然后部署到选定的目标。初次发布验证无误后，再开启自动部署。
 
 <Callout title="先准备好这些">
 - 一个 Openship 账户（能看到控制台（dashboard）就算已经在里面了）。
 - 一个放着你的应用的 GitHub 仓库。
-- 就这些。你**不需要** Docker、服务器或任何配置文件——Openship 会自己搞定。
+- 一个具备应用所需运行时组件与容量的部署目标。
 </Callout>
 
 ## 步骤
@@ -80,7 +80,7 @@ Openship 给你一份摘要：检测到了哪个框架、构建命令是什么�
 
 ### 看它上线
 
-你会落到构建页面，日志实时滚动——就像隔着玻璃门看着烤箱。构建完成后你会得到一个链接。点它，你的应用就上线了。🎉
+你会落到构建页面，日志实时滚动。构建完成后你会得到一个链接。点它，你的应用就上线了。🎉
 
 </Step>
 
@@ -91,6 +91,20 @@ Openship 给你一份摘要：检测到了哪个框架、构建命令是什么�
 默认情况下，你选择部署时才部署。如果希望 Openship **每次你向 GitHub 推送时都自动重新部署**，打开自动部署（auto-deploy）：
 
 打开你的项目 → **Source** 标签页 → 拨开 **Auto-deploy** 开关。从此以后，每次向你部署分支 `git push` 都会自动重新构建并发布。
+
+## GitHub 部署 Checks
+
+默认情况下，基于 GitHub 的项目会在被部署的提交上报告部署结果与各服务的结果，自托管 Openship 与 Openship Cloud 都是如此。这要求已连接的 GitHub App 对该仓库具有 **Checks: Read and write** 权限。仅凭克隆令牌无法启用该集成。
+
+打开 **Project → Source → GitHub deployment checks**，或在部署向导中使用同一个控件。可以关闭报告，或展开 **Customize checks** 选择总体结果、全部服务、特定服务，以及是否包含失败详情。这些设置作用于新的部署尝试。关闭报告也会关闭一次进行中尝试的未完成 Checks。
+
+Checks 会显示排队、运行中和已完成的结果，包括构建失败、取消与部分服务失败。每一项都链接到它在 Openship 中对应的部署。失败详情是经过脱敏的摘要，能读仓库的人可见；完整构建日志不会附上。GitHub 不可用时会后台重试投递，从不阻塞部署。连接问题会显示在这些设置旁边。
+
+Check 名称包含项目与环境：`Openship / <project> / <environment>`。服务 Checks 会追加 ` / <service>`。如果某条 GitHub 仓库规则要求旧的 `build:<service>` Check，请在其首次报告后选择新名称。
+
+GitHub 的 **Re-run** 操作会重试被记录的那次提交。服务 Check 重试该服务；总体 Check 重试整个项目。实例必须能被 GitHub Webhook 触达才能接收该操作。报告结果本身只需要一条出站的 GitHub 连接。
+
+这些部署结果与部署前要求的工作流 Checks 相互独立。后者在 [Project Actions](/docs/guides/actions) 中配置。
 
 ## CLI
 

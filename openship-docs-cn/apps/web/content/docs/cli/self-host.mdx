@@ -3,16 +3,19 @@ title: 服务器与运维
 description: 管理服务器、备份工作流、邮件与实例配置。
 ---
 
-这些操作需要与自托管安装实例之间具有已授权的连接。在原生模式下，提供方（provider）与主机权限仍然生效。
+连接到自托管安装实例，即可管理其 SSH 服务器、邮件与实例设置。在提供方支持的范围内，项目、备份与托管服务器操作同样支持 [Cloud](/docs/cli/cloud)。在原生模式下，主机与资源权限仍然生效。
 
 ## 服务器
 
 ```bash
 openship server list
 openship server check srv_123
+openship server add --host server.example.com --private-key-file /path/to/key
 ```
 
 通过 [server 参考](/docs/cli/reference/server)注册连接、安装组件、设置速率限制（rate limit）并监控服务器。[Servers API](/docs/api/servers) 还提供容器、Git 凭据（credential）与隧道操作。前置要求先从[服务器指南](/docs/guides/custom-servers)看起。
+
+`--private-key-file` 读取运行 CLI 的这台机器上的密钥，并通过控制器的常规凭据存储提交。`--key-path` 则指向控制器主机上已有的文件。`--password-file` 读取密码，不会把密码放进进程参数里。
 
 ## 备份与恢复
 
@@ -36,11 +39,35 @@ openship backup run list --project proj_123
 
 ## 邮件
 
-使用 [mail 命令](/docs/cli/reference/mail)开通（provision）或接入服务器、管理域名与邮箱，并检查投递健康状况。[邮件指南](/docs/guides/email-webmail)涵盖 DNS、中继（relay）配置与网页邮箱（webmail）。邮件命令目前需要 HTTP 上下文。
+使用 [mail 命令](/docs/cli/reference/mail)开通（provision）或接入服务器、管理域名与邮箱，并检查投递健康状况。[邮件指南](/docs/guides/email-webmail)涵盖 DNS、中继（relay）配置与网页邮箱（webmail）。邮件命令需要 HTTP 上下文。
+
+```bash
+openship mail certificate get srv_mail
+openship mail certificate check srv_mail
+openship mail certificate renew srv_mail
+openship mail certificate auto-renew srv_mail --state on
+```
+
+证书续期与监控复用平台的边缘证书工作流。安装过程会把 DNS/PTR 检查点报告为待办事项；中断的流不代表安装成功。续跑之前先用 `mail status` 确认状态。
 
 ## 安装设置与数据
 
 实例设置、初始引导、文件系统浏览与数据传输请使用 [system 命令](/docs/cli/reference/system)。设置功能已获得原生 SDK 支持；其余安装与迁移操作需要 HTTP。
+
+归档导出包含明文凭据。`system data-transfer export --out backup.json` 会创建一个私有文件，并拒绝覆盖已有文件。使用 `--selection selection.json` 选择要导出的项目、历史、凭据与依赖。`system data-transfer preview --schema` 描述了这份输入的格式。导入接受已审查的映射，以及显式的 `--mode merge` 或确认过的 `--mode wipe --yes`。整实例操作需要未绑定工作区的管理员凭据；仅有工作区成员身份并不足够。
+
+## 移动或复制工作负载
+
+```bash
+openship migration scan srv_source
+openship migration preview --schema
+openship migration preview move.json
+openship migration start move.json --yes
+openship migration get mig_123
+openship migration events mig_123
+```
+
+preview 与 start 沿用既有的迁移输入，包括精确的容器 ID。在执行 `migration cutover mig_123 --token-file token.txt --originals retain --yes` 之前，先检查返回的状态与目标。只有确实要授权移除源端时才选择 `retire`。CLI 绝不会擅自替换切换令牌，也不会重试一次结果不明确的启动。确切的待响应提示使用 `respond`；部分传输之后经过审查的路径覆盖或跳过项使用 `resume`。
 
 迁移安装实例请参考[控制面迁移](/docs/guides/migrate-control-plane)。迁移工作负载请参考[服务器到服务器迁移](/docs/guides/server-to-server-migration)。
 

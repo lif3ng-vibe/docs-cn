@@ -6,6 +6,58 @@ description: 检查项目可用更新，并通过部署工作流应用它们。
 更新功能把项目的已部署版本与其上游源做对比。列出操作不会重新部署任何东西。
 只包含调用者可见的项目。
 
+## 安全公告
+
+安全检查默认只做通报（notice-only）。公开的公告源带有签名，只包含声明式的镜像/运行时目标，绝不包含 shell 命令。资产清单留在你自己的
+Openship 安装里。既有的已验证通知渠道默认会收到匹配的安全告警；每个渠道由设置 → 通知控制。
+
+```ts
+// Global feed and affected apps, restricted to the current workspace and grants.
+// This read uses current cached observations; it never runs container commands.
+const feed = await ship.updates.advisories();
+console.log(feed.overview.projects, feed.overview.pendingProjects, feed.overview.unknownProjects);
+const security = await ship.updates.security("proj_123");
+console.log(security.findings, security.unknownServices, security.feedStale);
+
+// Explicitly refresh local observations without deploying.
+await ship.updates.checkSecurity("proj_123");
+
+// After reviewing the finding, use the ordinary deployment/health-check flow.
+const finding = security.findings.find((item) => item.canRefresh);
+if (finding && security.deploymentId && !security.feedStale) {
+  await ship.updates.applySecurity("proj_123", {
+    advisoryId: finding.id,
+    deploymentId: security.deploymentId,
+    serviceId: finding.serviceId,
+  });
+}
+```
+
+后端会再次校验该签名的公告，并拒绝已经变化的活动部署。刷新会保留已配置的版本与固定（pin）：一个被固定在受影响版本上的 Dockerfile 或镜像需要先改配置。构建成功本身并不能证明漏洞已修复。
+
+一个可选的项目策略允许对可变镜像服务标签只应用经过验证的修复。它要求一个已确认的受影响摘要与一个已签名的替换摘要、部署配置保持不变、持续的项目写权限以及健康检查。源码构建与仅涉及运行时版本的通报仍需手动处理。
+
+```ts
+// Explicit opt-in; never enabled by an advisory or a release update.
+await ship.updates.securityPolicy("proj_123", { autoRefresh: true });
+// Stop future automatic refreshes. Cancel an already executing deployment separately.
+await ship.updates.securityPolicy("proj_123", { autoRefresh: false });
+```
+
+共享的后端缓存每五分钟（有可用的 GitHub 凭据时）或每小时（没有时）用条件请求与速率限制退避轮询每个公开的 GitHub 公告源。检查只在 Openship 运行期间进行。缺失的资产清单会报告为未知，而不是安全。
+
+### 工作区扫描覆盖什么
+
+直接从已验证目录提供服务的静态发布没有可供检查的应用进程。如果该项目运行服务，每个启用的服务仍需要各自的证据。运行时探测失败会让受影响的应用处于部分检查状态。
+
+在自托管安装上，OpenShip 控制面是单独管理的。它被跟踪的服务可以保留未知观测，但工作区总览只统计应用项目。一次完成的工作区扫描不能说明 OpenShip 自身的补丁级别。请另行把已安装版本与
+[OpenShip 发布](https://github.com/oblien/openship/releases)对照。
+
+Openship 复用既有的已部署镜像摘要，并为每个项目保留一份当前运行时观测。新的或变化的运行时公告规则、一次部署变更、一次显式检查或补丁准入刷新都会更新该观测。普通的页面读取与公告签名续期会复用它；不存在定时容器扫描。只有公告源中点名的运行时家族会被探测，且不会下载镜像。镜像标签未变并不证明运行时未变：部署之后会重新收集证据。仅凭标签只会产生可能的匹配；确认匹配需要一个受影响的摘要或观测到的运行时版本。这是公告匹配，不是完整的软件包或应用依赖漏洞扫描器。
+
+Cloud 控制面的更新仍由运维者管理。客户应用的镜像与运行时（包括已连接的服务器）仍会收到这些限定范围的告警；应用自动变更默认保持关闭。覆盖范围、签名、自动更新限制与源元数据参见公开的
+[公告策略与发布指南](https://github.com/oblien/openship/blob/main/docs/security-advisories.md)。
+
 ## 查找可用更新
 
 <Tabs items={['SDK', 'REST API']} groupId="api-transport" persist>
@@ -79,6 +131,59 @@ curl -X POST "$OPENSHIP_URL/api/updates/proj_123/apply" \
 ID，而不是新版本已就绪的证明。[跟进该部署](/docs/api/deployments#等待决策与取消)
 并处理其最终结果。
 
+## 刷新镜像并重新部署
+
+在镜像发布方在既有标签下发布运行时修复之后，使用这个操作。它会刷新已配置的镜像、用新鲜的基础镜像重建源服务，并经由常规的健康检查与回滚策略部署。它会保留已部署的 Git 提交或发布版本，而不是带进更新的应用代码。无需先做更新扫描。
+
+<Tabs items={['SDK', 'REST API']} groupId="api-transport" persist>
+<Tab value="SDK">
+
+```ts
+// Omit serviceIds to update all eligible services in the project.
+const submitted = await ship.updates.updateRuntime("proj_123", {
+  serviceIds: ["svc_web"],
+});
+if (submitted.awaiting_actions) {
+  console.log(submitted.action_request_id);
+} else {
+  console.log(submitted.deployment_id);
+}
+```
+
+</Tab>
+<Tab value="REST API">
+
+```bash
+curl -X POST "$OPENSHIP_URL/api/updates/proj_123/runtime" \
+  -H "Authorization: Bearer $OPENSHIP_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"serviceIds":["svc_web"]}'
+```
+
+</Tab>
+</Tabs>
+
+该操作会保留已配置的标签与摘要固定。一个固定在某个摘要上的镜像无法获得以另一摘要发布的修复：先编辑它的镜像引用。重建一个源应用会刷新它的构建器与生产基础镜像；拉取新鲜基础镜像不需要清空层缓存。镜像发布方必须已经发布修复，这个操作才能装上它。在把一次安全更新视为完成之前，请跟进部署并在运行中的服务内部核实运行时版本。
+
+源更新需要一个已确认的已部署 Git 修订。本地上传、内联模板构建以及从另一次部署带入或被回滚/迁移重放的源镜像会被拒绝，而不是针对一个不确定的修订重建。请先显式部署那些源服务以建立它们的基线。仅镜像服务仍可用 `serviceIds` 独立更新。
+对于一个带附加 sidecar 的独立镜像发布应用，请显式选择 sidecar 服务；本操作不支持同时更新主发布镜像与那些服务。
+
+## 检查镜像与基础镜像摘要
+
+```ts
+const status = await ship.updates.checkRuntime("proj_123", { serviceIds: ["svc_web"] });
+for (const image of status.images) {
+  console.log(image.ref, image.currentDigest, image.latestDigest, image.status);
+}
+```
+
+REST 使用 `POST /api/updates/:projectId/runtime/check`，请求体带同样的可选 `serviceIds`。
+这个操作要求项目读权限，且不部署。它使用共享的镜像仓库解析器，并对每个被跟踪的标签做一次全新检查。源码构建会记录受支持的字面 Dockerfile 基础镜像所选的摘要；较老的构建与动态表达式在拿到基线之前保持 `unknown`。缺失的凭据、不可达的镜像仓库与缺失的已部署摘要同样保持 `unknown`。
+
+镜像状态为 `update_available`、`current`、`pinned` 与 `unknown`。响应包含
+`checkedAt` 与 `images`；它不检查解释器，也不在应用内部执行命令。
+摘要变化描述的是镜像内容，并不是安全修复的保证。
+
 ## 操作一览
 
 {/* api-operations:start */}
@@ -87,6 +192,18 @@ ID，而不是新版本已就绪的证明。[跟进该部署](/docs/api/deployme
 | --- | --- | --- |
 | 列出更新状态；behindOnly 过滤出有可用更新的项目。 | `updates.list(input?)` | `GET /api/updates`<br />`updates:read` |
 | 刷新组织的更新扫描。 | `updates.scan()` | `POST /api/updates/scan`<br />`updates:write` |
-| 对指定项目 ID 应用一个可用更新。 | `updates.apply(id)` | `POST /api/updates/:projectId/apply`<br />`project:write` |
+| 对指定项目 ID 应用一个可用更新。 | `updates.apply(id, input?)` | `POST /api/updates/:projectId/apply`<br />`project:write` |
+| 在已部署的源版本上刷新已配置的运行时镜像并重建选定的服务。 | `updates.updateRuntime(id, input?)` | `POST /api/updates/:projectId/runtime`<br />`project:write` |
+| 把已部署镜像与已记录的基础镜像摘要和镜像仓库比对。 | `updates.checkRuntime(id, input?)` | `POST /api/updates/:projectId/runtime/check`<br />`project:read` |
+| 读取部署分支提交处的字面 Dockerfile 或 Compose 镜像引用。需要仓库源访问权限。 | `updates.runtimeSource(id, input)` | `POST /api/updates/:projectId/runtime/source`<br />`project:read` |
+| 针对一个确切的提交预览一次源镜像变更，不写入也不部署。 | `updates.previewRuntimeSource(id, input)` | `POST /api/updates/:projectId/runtime/source/preview`<br />`project:read` |
+| 为一次经审核的源镜像变更创建 GitHub PR 草稿。需要项目与仓库/文件写权限；绝不合并或部署。 | `updates.publishRuntimeSource(id, input)` | `POST /api/updates/:projectId/runtime/source/publish`<br />`project:write` |
+| 读取工作区运行时公告检查设置以及更改它所需的权限。 | `updates.securityCheckPolicy()` | `GET /api/updates/security/policy`<br />`updates:read` |
+| 为该工作区启用或禁用运行时公告检查。仅所有者与管理员。 | `updates.setSecurityCheckPolicy(input)` | `PUT /api/updates/security/policy`<br />`updates:write` |
+| 从当前缓存的观测读取共享的发布/安全公告源与已授权的工作区发现结果。 | `updates.advisories()` | `GET /api/updates/advisories`<br />`updates:read` |
+| 刷新隔离的运行时观测，并与当前已验证的公告比对。 | `updates.checkSecurity(id)` | `POST /api/updates/:projectId/security/check`<br />`project:read` |
+| 把公开安全公告与限定范围的部署证据进行匹配。 | `updates.security(id)` | `GET /api/updates/:projectId/security`<br />`project:read` |
+| 选择加入或退出自动的已验证镜像补丁；默认关闭。 | `updates.securityPolicy(id, input)` | `PUT /api/updates/:projectId/security/policy`<br />`project:write` |
+| 在检查公告与活动部署之后刷新受影响的运行时。 | `updates.applySecurity(id, input)` | `POST /api/updates/:projectId/security/apply`<br />`project:write` |
 
 {/* api-operations:end */}

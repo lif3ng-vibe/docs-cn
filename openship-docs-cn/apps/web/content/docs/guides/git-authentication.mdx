@@ -11,6 +11,30 @@ Openship 构建你的应用前必须**先克隆你的仓库**。公开仓库是�
 在 Openship Cloud 上，连接 GitHub App 就够了。在桌面应用上，你本地的 `gh` 登录会自动派上用场。本页针对的是构建报告**无法对克隆做认证**的情况——几乎总是私有仓库部署到你自己的服务器。
 </Callout>
 
+## 部署前扫描私有仓库
+
+仓库准备使用共享的 GitHub 令牌解析器来获取元数据、分支、文件和 monorepo 检测。如果常规账户凭据缺失或被 GitHub 拒绝，自托管安装可以使用所选服务器上保存的令牌。未选择服务器时，只有当前组织的规范 **This Server** 符合资格；Openship 绝不会到其他已连接服务器上搜寻凭据。
+
+这要求同时具备对该仓库的访问权限和向该服务器部署的权限。既有的源内容权限照常生效。扫描不能创建 SSH 部署密钥、不能把 SSH 私钥当作 API 凭据，也不能用服务器令牌做 GitHub 写操作。Cloud 继续使用其账户凭据。
+
+SDK 调用方可以把同一个部署服务器传给准备流程：
+
+```ts
+const scan = await ship.deployments.prepare({
+  source: "github",
+  owner: "your-org",
+  repo: "your-private-repo",
+  branch: "main",
+  serverId: "your-server-id",
+});
+```
+
+CLI 也可以调用同一个端点，无需单独的扫描实现：
+
+```bash
+openship api /deployments/prepare --data '{"source":"github","owner":"your-org","repo":"your-private-repo","branch":"main","serverId":"your-server-id"}'
+```
+
 ## 先搞清楚：克隆在哪里运行？
 
 最要紧的一点：**在你的笔记本上好用的凭据不会自动在远程构建服务器上也好用。** Openship 可以在两个地方克隆：

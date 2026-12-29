@@ -1,0 +1,47 @@
+---
+title: "一个五分钟的定时任务跑了七分钟，会发生什么？"
+description: "在跳过一次、排队等候与合并错过的任务之间做选择。用两个 PostgreSQL 会话测试跳过策略。"
+date: "2026-12-16"
+category: "工程"
+imageAlt: "Openship 中每五分钟刷新一次订单合计的定时任务"
+author: "Openship 团队"
+---
+
+一个汇总任务在正午启动，12:07 才跑完。调度器在 12:05 又触发了一次。在想清楚怎么防止重叠之前，先判断每一次触发是不是都代表一份独立的工作。
+
+## 什么时候跳过是安全的
+
+控制台刷新每次都会读取最新的合计数据，跳过一次通常可以容忍。如果这个任务的每一份副本都连着同一个 PostgreSQL 数据库，并约定了相同的锁键，那么事务级咨询锁（advisory lock）就能选出唯一一个执行者。
+
+```sql
+-- A
+BEGIN;
+SELECT pg_try_advisory_xact_lock(8241, 1);
+
+-- B
+BEGIN;
+SELECT pg_try_advisory_xact_lock(8241, 1);
+ROLLBACK;
+
+-- A
+COMMIT;
+
+-- B
+BEGIN;
+SELECT pg_try_advisory_xact_lock(8241, 1);
+COMMIT;
+```
+
+## 验证锁的交接
+
+第一条查询之后让会话 A 保持打开。会话 B 应当立刻返回 false。结束两个事务，再在新事务里重试 B，这次应返回 true。受保护的更新要在同一条连接上、并且只在拿到 true 时才执行。
+
+## 当每次触发都代表工作量时
+
+一个每次只对一个时间窗口出账的账单生成器，需要持久记录上一个已完成窗口。如果下一次调用直接跳到现在，被跳过的那个时间段就丢了。把待处理窗口放进队列，或者把上次成功检查点以来的每个时间段都处理一遍。
+
+数据库事务要保持短小。对于耗时的文件导出或对另一个系统的调用，要记录一条认领（claim）并设计显式的重试。崩溃后锁消失了，并不能告诉你外部支付到底成没成功。
+
+[在 Openship 中调度一个任务](/docs/guides/jobs)
+
+参考 · [PostgreSQL · 咨询锁](https://www.postgresql.org/docs/current/explicit-locking.html#ADVISORY-LOCKS)

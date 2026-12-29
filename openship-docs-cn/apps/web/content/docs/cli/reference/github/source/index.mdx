@@ -1,0 +1,136 @@
+---
+title: github source
+description: openship github source 的命令、参数与选项。
+cliGroup: openship github source
+---
+
+示例请参见[工作流指南](/docs/cli/access)。`--json` 等全局 flag 放在命令之前；参见[全局选项](/docs/cli/reference#全局选项)。
+
+## openship github source
+
+配置自托管的 GitHub App 及其安装
+
+```text
+openship github source [options] [command]
+```
+
+| 子命令 | 用途 |
+| --- | --- |
+| [`list`](/docs/cli/reference/github/source#openship-github-source-list) | 列出已配置的 GitHub App 与回调就绪状态 |
+| [`manifest <name>`](/docs/cli/reference/github/source#openship-github-source-manifest) | 生成一个 GitHub App 注册 manifest |
+| [`convert <file>`](/docs/cli/reference/github/source#openship-github-source-convert) | 用配套的 state 与 code 完成 manifest 注册 |
+| [`create <file>`](/docs/cli/reference/github/source#openship-github-source-create) | 注册一个已有的 GitHub App |
+| [`update <id> <file>`](/docs/cli/reference/github/source#openship-github-source-update) | 更新一个已配置的 GitHub App |
+| [`verify <id>`](/docs/cli/reference/github/source#openship-github-source-verify) | 校验该 App 的配置 |
+| [`default <id>`](/docs/cli/reference/github/source#openship-github-source-default) | 将该 App 设为默认使用 |
+| [`install <id>`](/docs/cli/reference/github/source#openship-github-source-install) | 生成一个把该 App 安装到 GitHub 账号的 URL |
+| [`remove [options] <id>`](/docs/cli/reference/github/source#openship-github-source-remove) | 断开一个已配置的 GitHub App |
+
+## openship github source convert
+
+用配套的 state 与 code 完成 manifest 注册
+
+```text
+openship github source convert [options] <file>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `file` | GitHub 注册返回的 JSON state 与 code，或用 - 表示 stdin |
+
+## openship github source create
+
+注册一个已有的 GitHub App
+
+```text
+openship github source create [options] <file>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `file` | JSON 格式的 GitHub App 凭据，或用 - 表示 stdin |
+
+## openship github source default
+
+将该 App 设为默认使用
+
+```text
+openship github source default [options] <id>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | 源 ID |
+
+## openship github source install
+
+生成一个把该 App 安装到 GitHub 账号的 URL
+
+```text
+openship github source install [options] <id>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | 源 ID |
+
+## openship github source list
+
+列出已配置的 GitHub App 与回调就绪状态
+
+```text
+openship github source list [options]
+```
+
+## openship github source manifest
+
+生成一个 GitHub App 注册 manifest
+
+```text
+openship github source manifest [options] <name>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `name` | App 名称 |
+
+## openship github source remove
+
+断开一个已配置的 GitHub App
+
+```text
+openship github source remove [options] <id>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | 源 ID |
+
+| 选项 | 含义 |
+| --- | --- |
+| `-y, --yes` | 确认移除该源 |
+
+## openship github source update
+
+更新一个已配置的 GitHub App
+
+```text
+openship github source update [options] <id> <file>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | 源 ID |
+| `file` | JSON 格式的变更内容，或用 - 表示 stdin |
+
+## openship github source verify
+
+校验该 App 的配置
+
+```text
+openship github source verify [options] <id>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | 源 ID |

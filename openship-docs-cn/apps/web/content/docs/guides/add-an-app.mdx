@@ -3,7 +3,7 @@ title: 添加应用
 description: 编写目录 JSON 来制作一键安装的 Openship 应用——从一个裸服务逐字段搭建到完整提交——并介绍如何通过 Pull Request 提交，或私密上传到自己的组织。
 ---
 
-Openship 的 **Apps** 标签页是一个一键安装目录。每个条目就是一份 JSON 文件，而这份文件就是全部交付物：它描述了所需的容器、容器之间如何连接、要生成哪些机密、如何对外暴露，以及应用运行起来后用户能看到什么。
+Openship 的 **Apps** 标签页是一个一键安装目录。每个条目是一份 JSON 文件，描述所需的容器、容器之间如何连接、要生成哪些机密、如何对外暴露，以及应用运行起来后用户能看到什么。同一份条目还会驱动它在公共[应用页](/apps)上的展示，可附带功能摘要和一篇 Markdown 文章。
 
 本页带你从零开始编写一个应用。每个字段都在[应用目录 JSON 参考](/docs/reference/app-catalog)中有详细说明；这里我们把一个真实的应用从头到尾搭建出来。
 
@@ -18,20 +18,24 @@ Openship 的 **Apps** 标签页是一个一键安装目录。每个条目就是�
 
 ## Pull Request 包含什么
 
-一个文件：`packages/core/src/apps/catalog/<id>.json`，再加上重新生成的 `catalog.json`。可选附带一个 Logo SVG。仅此而已——不含任何代码。
+提交 `packages/core/src/apps/catalog/<id>.json` 和重新生成的 `catalog.json`。可选附带一篇 Markdown 文章和一个 Logo 资源文件。
 
 ```
 packages/core/src/apps/catalog/umami.json    ← the app you wrote
+packages/core/src/apps/catalog/articles/umami.md ← optional public overview
 packages/core/src/apps/catalog.json          ← regenerated (a drift test fails CI without it)
 apps/dashboard/public/app-logos/umami.svg    ← only if the logo is not on simpleicons
+apps/web/public/app-logos/umami.svg          ← the same bundled logo for the public page
 ```
+
+`marketplace.features` 与 `marketplace.articleFile` 的说明见[公共应用页](/docs/reference/app-catalog#公共应用页)。两个应用都使用 `packages/ui` 中共享的 `AppLogo` 渲染器；当现有来源取不到 Logo 时，在其中添加一条自带的品牌映射。
 
 ### 必须达到的门槛
 
 目录是**精选制，而非完全开放**——安装应用永远不会运行任意第三方代码。审核会精确聚焦以下几点：
 
 - **仅限开源。** 必须是有公开源码仓库的知名项目，任何人都能在安装前看清它是什么。
-- **官方或可信镜像，版本固定。** 使用项目自己发布、固定到具体版本的镜像（`postgres:16-alpine`、`qdrant/qdrant:v1.18.3`）——绝不使用未固定版本的 tag 或来源不明的发布者。
+- **官方或可信镜像，版本固定。** 使用项目自己发布、固定到具体版本的镜像（`postgres:16-alpine`、`qdrant/qdrant:v1.18.3`）——绝不使用未固定版本的 tag 或来源不明的发布者。优先使用已发布的镜像并配合环境变量设置、挂载的配置文件和启动命令；如果只需要一个小小的置备脚本，就不必在客户的服务器上构建新镜像。
 - **默认安全。** 凭据自动生成，绝不使用明文默认值。对外暴露的管理界面必须要求认证。
 - **完全可审计。** JSON 即全部真相——镜像、端口、环境变量、卷，全部集中在一个小文件里。没有任何内容取自私有源仓库。
 
@@ -309,10 +313,10 @@ Umami 需要 Postgres。把它作为第二个服务添加——并记住**服务
 
 ## 配个 Logo
 
-`logo` 是一个 id，由控制台的 `AppLogo` 组件解析：
+`logo` 是一个 id，由 `packages/ui/src/AppLogo.tsx` 中共享的 `AppLogo` 组件解析：
 
 - **在 [simpleicons](https://simpleicons.org) 上有？** 把 `logo` 设为对应的标识（`"umami"`、`"ghost"`、`"grafana"`）即可完成。
-- **没有，或图标渲染不对？** 把 SVG 放到 `apps/dashboard/public/app-logos/<id>.svg`，并添加一条 `LOGO_CONFIG` 条目把 id 映射到它。没有合适图标的应用会回退到通用字形。
+- **没有，或图标渲染不对？** 把 SVG 同时放到 `apps/dashboard/public/app-logos/<id>.svg` 和 `apps/web/public/app-logos/<id>.svg` 两处，然后添加一条 `BRAND_LOGO` 条目把 id 映射到它。没有可用图标的应用会得到一个回退图标。
 
 ## 重新生成并验证
 
@@ -362,7 +366,7 @@ bunx vitest run src/apps/catalog.test.ts    # 断言同步 + 每个应用都通�
 - [ ] *内嵌*机密的环境变量（连接 URL）已列入 `secretEnv`。
 - [ ] 用户输入的所有内容都是 `installStep` 设置，而非 `configField`。
 - [ ] `connection` 向用户呈现所需的 URL 和密钥，凭据带 `secret: true`。
-- [ ] Logo 可解析——simpleicons 标识，或自带 SVG 加 `LOGO_CONFIG` 条目。
+- [ ] Logo 可解析——simpleicons 标识，或配套的自带资源加共享的 `BRAND_LOGO` 条目。
 - [ ] 已运行 `bun scripts/gen-catalog.ts` 并提交 `catalog.json`。
 - [ ] `bunx vitest run src/apps/catalog.test.ts` 通过。
 - [ ] 若定义用到了新近加入的能力，已设置 `minEngine`。

@@ -1,0 +1,63 @@
+---
+title: 维护页与自定义错误页
+description: 用你的自托管边缘提供维护页、错误页与默认地址页。
+---
+
+打开项目的 **Domains & Routes → Pages & maintenance**。添加一个 HTML 文件，然后把它指派给维护模式或某个错误状态码。边缘无需启动你的应用，也无需联系控制面，就能把页面发出去。
+
+项目级默认值选 **All project domains**；也可以选中某个主机名单独配置。**Use project defaults** 会清除该主机名的覆盖项。新域名在发布时会继承项目默认值。
+
+## 维护
+
+打开 **Maintenance mode**，选择一个页面或继续用内置页面，然后选择 **Save & apply**。边缘会返回 **503 Service Unavailable** 并带上 `Retry-After` 头。它覆盖该主机名的页面、静态资源、API 请求与重定向。你的应用仍在运行；关闭维护模式即恢复其路由。
+
+显示维护页之前仍会先检查密码保护。证书与所有权验证路径保持可达。维护模式只作用于经过边缘的流量：它不会断开已有连接，也不会封锁直连的服务端口。请把之前缓存的公开内容从外部 CDN 中清除。
+
+## 错误页与继承
+
+在 **HTML files** 中上传或粘贴 HTML，然后选择 **Assign page** 把状态码映射到文件。一个文件可以服务多个状态码。支持的代码有 400、403、404、405、408、413、429、500、502、503 与 504。
+
+原始 HTTP 状态码保持不变。对被显式指派的状态码，边缘会替换响应体——应用自身返回该状态码的响应也不例外。未被指派的应用响应保持原样。登录失败与维护模式保留各自的响应，因此错误映射无法掩盖认证或维护状态。
+
+解析按状态码逐个进行：**主机名覆盖 → 项目默认 → 服务器默认**。移除指派即恢复继承。删除文件之前，先移除它的指派。启用 SPA fallback 的静态站点对缺失路径返回 200，所以想用自定义 404 页，就得在 **Routing → URL behavior** 下关掉这个回退。
+
+## 服务器默认值与直连 IP 访问
+
+打开 **Servers → 你已连接的服务器 → Edge pages** 设置默认错误页。**Default address page** 选择直连 IP 请求以及没有路由应用的主机名所看到的 HTML。它返回 404，与你的项目路由无关。HTTPS 仍需要受信任的证书；一张 HTML 页面修不了 TLS 证书警告。
+
+整台服务器范围的更改需要服务器管理员权限。它们使用现有的配置校验与重载事务。重载失败会恢复先前的配置。
+
+## HTML 与预览
+
+每个文件最多包含 **64 KiB 的 UTF-8 HTML**。请使用内联 CSS 与内嵌资源，这样应用宕机时页面也照常可用。一个媒体库最多存 12 个文件；一个项目的默认值与主机名覆盖合计上限 2 MiB。
+
+控制台预览处于不透明沙箱中，会阻止脚本、表单与外部资源。在公开站点上，维护与错误 HTML 会按原样输出，包括脚本。只放你信得过、可以在该站点源上运行的代码。HTML 作为响应数据存储；它绝不会被当作服务器脚本执行，也不会插值进 nginx 指令。
+
+## 应用状态与支持
+
+**Applied** 表示边缘已接受该配置。**Pending** 表示项目已保存更改但边缘尚未应用；用 **Save & apply** 重试即可。维护更改处于 Pending 并不意味着站点已经暂停。没有已发布路由的项目会显示这些设置将在部署时生效。
+
+项目设置在重新部署与路由重试后依然保留。边缘已保存的配置在重启后继续服务，不依赖控制面。普通的路由与代理编辑不会动维护设置。并发编辑页面时，保存前需要先重新加载。
+
+请使用较新的自托管 OpenResty 边缘。托管 Cloud 与集群目标不暴露这些设置。提供方拥有的服务器无法通过这个 API 定制。如果较旧的边缘缺少页面运行时，请通过现有的服务器基础设施流程更新它，然后重试。
+
+## API 与 SDK
+
+读取项目会返回已保存的配置、其修订号与应用状态：
+
+```ts
+const projectId = "your-project-id";
+const current = await ship.projects.getEdgePages(projectId);
+await ship.projects.updateEdgePages(projectId, {
+  expectedRevision: current.revision,
+  config: {
+    defaults: {
+      files: [{ id: "maintenance", name: "maintenance.html", html: "<h1>Back shortly</h1>" }],
+      errors: [{ status: 503, pageId: "maintenance" }],
+      maintenance: { enabled: true, pageId: "maintenance", retryAfter: 300 },
+    },
+  },
+});
+```
+
+HTTP 端点是 `GET` 与 `PUT /api/projects/:id/edge-pages`。服务器默认值使用 `GET` 与 `PUT /api/system/servers/:id/edge-pages`，或 `ship.servers.getEdgePages(serverId)` 与 `ship.servers.updateEdgePages(serverId, config)`。服务器配置包含 `files`、`errors` 与可选的 `defaultPageId`；维护模式属于项目或主机名。改页面请使用这些专用操作，而不要走项目通用的路由更新。

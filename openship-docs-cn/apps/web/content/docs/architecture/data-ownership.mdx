@@ -5,7 +5,7 @@ description: 自托管时你的数据存在哪、如何全量导出导入以实�
 
 import { Step, Steps } from 'fumadocs-ui/components/steps';
 
-Openship 明明白白地告诉你每份数据存在哪，这正是自托管值得信赖的原因。自己运行 Openship 时，你的数据就放在**你自己的机器或服务器上**的数据库里——而且随时可以把全部数据打进一个文件带走。把它想成一只属于你的文件柜：柜子是你的，钥匙是你的，想搬走整个柜子也不必问任何人。
+自托管资源存储在你运营的安装里，归云端所有的资源则存储在上游。数据传输、应用存储与控制面恢复各有不同的范围；请妥善保管使用备份所需的凭据与加密密钥。
 
 ## 你的数据存在哪（自托管）
 
@@ -36,23 +36,23 @@ Openship 依据你的配置选择数据库：
 
 | 入口 | 操作方式 |
 |---|---|
-| **控制台** | **设置 → 实例**中的**导出**与**导入**卡片（仅限自托管、所有者） |
+| **控制台** | **设置 → 实例**中的**导出**与**导入**卡片（自托管，仅限实例管理员） |
 | **CLI** | `openship system data-transfer export` 与 `openship system data-transfer import` |
 | **API** | `POST /api/system/data-transfer/export` 与 `POST /api/system/data-transfer/import` |
 
 ### 文件里有什么
 
-导出内容涵盖实例里的每张表——用户、项目、部署、域名、服务器、设置等等。机密信息（环境变量值、访问令牌、SSH 凭据、备份目标密钥、Webhook 密钥）在数据库中静态存储时就是*加密*的。导出时它们**绝不会以原始密文形式留在文件里**：Openship 会把每个机密单独取出，将整组机密封装进一个单独的包，用**你自设的口令**（passphrase）上锁。口令会经过缓慢、抗内存的密钥派生（scrypt），包本身用 AES-256-GCM 封装，因此只有持有口令的人才能打开。导入时，目标安装会**用它自己的**密钥重新加密每个机密。
+导出内容包含整个实例（或所选项目）及其勾选的依赖项。环境变量值、访问令牌、SSH 凭据、备份密钥等机密在数据库中是加密的。当前的下载会把选中的机密以**明文 JSON** 形式写入，并保留空值。导入时，Openship 会用目标安装自己的密钥重新加密这些值。
 
-<Callout title="口令可选——但请先读这段" type="warn">
-**跳过**口令，导出文件就**完全不携带机密**——导入后你得手动重新录入环境变量和凭据。**设置**了口令，就要保管好：口令是打开密封机密的唯一钥匙，口令输错（或遗失）无法找回。它会在*任何数据写入之前*校验，因此口令不对时导入会干净地中止。
+<Callout title="导出文件请保密" type="warn">
+任何能读到当前导出文件的人，都能读到其中包含的凭据。CLI 会以仅所有者可读的权限创建输出文件，并拒绝覆盖已存在的文件。不需要凭据时，可在导出选择里用 `includeSecrets: false` 省略它们。旧的加密导出文件仍可用其原口令导入。
 </Callout>
 
 ### 导入模式
 
 导入时，你可以选择它与现有内容如何合并：
 
-- **替换**（wipe）——清空实例，整文件装载。这会替换当前用户和会话，因此导入后控制台会重新加载，用导入的数据为你登录。这是默认模式。
+- **替换**（wipe）——清空实例，整文件装载。这会替换当前用户和会话，因此导入后控制台会重新加载，用导入的数据为你登录。CLI 要求显式确认。
 - **合并**——只插入尚不存在的行，并且**只**为实际新增的行重新还原机密，因此目标侧已有的行绝不会被覆盖。
 
 ### 把实例搬到新机器
@@ -63,10 +63,10 @@ Openship 依据你的配置选择数据库：
 
 ### 从旧安装导出
 
-打开**设置 → 实例**，在**导出数据**卡片里设置口令（输入两遍确认），然后按**导出并下载**。浏览器会保存一个 `openship-export-…json` 文件。终端里则是：
+打开**设置 → 实例**，核对导出选择，然后下载文件。浏览器会保存一个 `openship-export-…json` 文件。终端里则是：
 
 ```bash
-openship system data-transfer export --passphrase 'your-secret' --out openship-export.json
+openship system data-transfer export --out openship-export.json
 ```
 
 </Step>
@@ -75,10 +75,10 @@ openship system data-transfer export --passphrase 'your-secret' --out openship-e
 
 ### 在新安装上导入
 
-在新机器上安装 Openship，以所有者身份登录，然后前往**设置 → 实例**，按**从文件导入……**。选择文件、输入同一口令、为干净的搬迁选择**全部替换**，然后确认。或者用 CLI：
+在新机器上安装 Openship，以实例管理员身份登录，然后前往**设置 → 实例**，按**从文件导入……**。选择文件，为干净的搬迁选择**全部替换**，然后确认。或者用 CLI：
 
 ```bash
-openship system data-transfer import --file openship-export.json --passphrase 'your-secret' --mode wipe
+openship system data-transfer import --file openship-export.json --mode wipe --yes
 ```
 
 </Step>
@@ -87,7 +87,7 @@ openship system data-transfer import --file openship-export.json --passphrase 'y
 
 ### 完成
 
-新实例现在拥有你的项目、设置，以及（如果你用了口令）你的机密——已用新安装的密钥重新加密。原先指向旧机器的一切仍指向旧机器，准备好了就重新部署。
+新实例现在拥有你的项目、设置，以及包含在内的机密——已用新安装的密钥重新加密。原先指向旧机器的一切仍指向旧机器，准备好了就重新部署。
 
 </Step>
 

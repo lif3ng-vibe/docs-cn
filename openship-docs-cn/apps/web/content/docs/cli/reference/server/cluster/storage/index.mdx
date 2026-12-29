@@ -1,0 +1,124 @@
+---
+title: server cluster storage
+description: openship server cluster storage 的命令、参数与选项。
+cliGroup: openship server cluster storage
+---
+
+示例请参见[工作流指南](/docs/cli/self-host)。`--json` 等全局 flag 放在命令之前；参见[全局选项](/docs/cli/reference#全局选项)。
+
+## openship server cluster storage
+
+管理集群副本存储及其备份目标
+
+```text
+openship server cluster storage [options] [command]
+```
+
+| 子命令 | 用途 |
+| --- | --- |
+| [`get [options] <id>`](/docs/cli/reference/server/cluster/storage#openship-server-cluster-storage-get) | 读取存储状态、磁盘与当前序号 |
+| [`setup [options] [file]`](/docs/cli/reference/server/cluster/storage#openship-server-cluster-storage-setup) | 以显式磁盘与容量预留配置副本存储 |
+| [`retry [options] <id>`](/docs/cli/reference/server/cluster/storage#openship-server-cluster-storage-retry) | 按所审阅的序号重试存储 |
+| [`remove [options] <id>`](/docs/cli/reference/server/cluster/storage#openship-server-cluster-storage-remove) | 按所审阅的序号移除存储 |
+| [`backup [options] <id> <destination>`](/docs/cli/reference/server/cluster/storage#openship-server-cluster-storage-backup) | 按当前序号设置存储备份目标 |
+| [`events [options] <id>`](/docs/cli/reference/server/cluster/storage#openship-server-cluster-storage-events) | 流式输出存储进度 |
+
+## openship server cluster storage backup
+
+按当前序号设置存储备份目标
+
+```text
+openship server cluster storage backup [options] <id> <destination>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | 计算集群 ID |
+| `destination` | 备份目标 ID |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--sequence <number>` | `storage get` 返回的当前序号 |
+
+## openship server cluster storage events
+
+流式输出存储进度
+
+```text
+openship server cluster storage events [options] <id>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | 计算集群 ID |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--timeout <ms>` | 到达此时限后停止 |
+
+## openship server cluster storage get
+
+读取存储状态、磁盘与当前序号
+
+```text
+openship server cluster storage get [options] <id>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | 计算集群 ID |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--observe` | 从集群刷新存储健康状况 |
+
+## openship server cluster storage remove
+
+按所审阅的序号移除存储
+
+```text
+openship server cluster storage remove [options] <id>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | 计算集群 ID |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--sequence <number>` | `storage get` 返回的当前序号 |
+| `-y, --yes` | 确认存储变更 |
+
+## openship server cluster storage retry
+
+按所审阅的序号重试存储
+
+```text
+openship server cluster storage retry [options] <id>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | 计算集群 ID |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--sequence <number>` | `storage get` 返回的当前序号 |
+| `-y, --yes` | 确认存储变更 |
+
+## openship server cluster storage setup
+
+以显式磁盘与容量预留配置副本存储
+
+```text
+openship server cluster storage setup [options] [file]
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `file` | JSON 输入文件，或用 `-` 表示 stdin |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--schema` | 打印接受的 JSON schema，不发起请求 |
+| `-y, --yes` | 确认此操作 |

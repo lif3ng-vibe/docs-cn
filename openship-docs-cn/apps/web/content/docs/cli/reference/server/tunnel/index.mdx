@@ -1,0 +1,91 @@
+---
+title: server tunnel
+description: openship server tunnel 的命令、参数与选项。
+cliGroup: openship server tunnel
+---
+
+示例请参见[工作流指南](/docs/cli/self-host)。`--json` 等全局 flag 放在命令之前；参见[全局选项](/docs/cli/reference#全局选项)。
+
+## openship server tunnel
+
+管理在所选 Openship 实例（而非本 CLI 所在机器）上打开的隧道
+
+```text
+openship server tunnel [options] [command]
+```
+
+| 子命令 | 用途 |
+| --- | --- |
+| [`list <server>`](/docs/cli/reference/server/tunnel#openship-server-tunnel-list) | 列出已保存的隧道与当前监听器 |
+| [`save <server> <file>`](/docs/cli/reference/server/tunnel#openship-server-tunnel-save) | 在控制器上保存一份隧道配置 |
+| [`start <server> <tunnel>`](/docs/cli/reference/server/tunnel#openship-server-tunnel-start) | 在控制器上启动此隧道 |
+| [`stop <server> <tunnel>`](/docs/cli/reference/server/tunnel#openship-server-tunnel-stop) | 在控制器上停止此隧道 |
+| [`remove [options] <server> <tunnel>`](/docs/cli/reference/server/tunnel#openship-server-tunnel-remove) | 在控制器上移除此隧道 |
+
+## openship server tunnel list
+
+列出已保存的隧道与当前监听器
+
+```text
+openship server tunnel list [options] <server>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `server` | 服务器 ID |
+
+## openship server tunnel remove
+
+在控制器上移除此隧道
+
+```text
+openship server tunnel remove [options] <server> <tunnel>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `server` | 服务器 ID |
+| `tunnel` | 隧道 ID |
+
+| 选项 | 含义 |
+| --- | --- |
+| `-y, --yes` | 确认移除隧道 |
+
+## openship server tunnel save
+
+在控制器上保存一份隧道配置
+
+```text
+openship server tunnel save [options] <server> <file>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `server` | 服务器 ID |
+| `file` | 含 JSON 的 remotePort、可选的 remoteHost、localPort 与 autoStart；用 `-` 从 stdin 读取 |
+
+## openship server tunnel start
+
+在控制器上启动此隧道
+
+```text
+openship server tunnel start [options] <server> <tunnel>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `server` | 服务器 ID |
+| `tunnel` | 隧道 ID |
+
+## openship server tunnel stop
+
+在控制器上停止此隧道
+
+```text
+openship server tunnel stop [options] <server> <tunnel>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `server` | 服务器 ID |
+| `tunnel` | 隧道 ID |

@@ -3,18 +3,47 @@ title: 连接与访问
 description: 进行认证、选择安装实例、管理令牌并调用 HTTP 端点。
 ---
 
-CLI 将若干命名的**上下文**（context）存储在 `~/.openship/config.json` 中。每个上下文包含一个 API URL、控制台 URL 和个人访问令牌。同一时间只有一个上下文处于激活状态。
+CLI 将若干命名的**上下文**（context）存储在 `~/.openship/config.json` 中。每个上下文包含一个 API URL、控制台 URL、个人访问令牌，以及可选的固定组织。其中一个上下文是已保存的默认上下文；`openship --context production <command>` 可在一次调用中选用另一个上下文。
 
-## 登录
+每条命令会在整个调用期间锁定自己的连接设置。在另一个终端里切换或更新上下文，只会影响下一条命令——即便当前命令正在翻页输出、上传或追踪日志，也不受影响。
+
+## 选择连接目标
+
+同一套 CLI 既能在你的笔记本电脑上使用，也能在 Openship 服务器上使用：
+
+| 目标 | 认证方式 | 从这里开始 |
+| --- | --- | --- |
+| 本服务器上安装的 Openship | 对安装实例所有者自动生效，使用其受保护的本地凭据 | `openship --local project list` |
+| 远程自托管安装实例 | 使用个人访问令牌登录一次 | `openship login --api-url https://ship.example.com --context production` |
+| Openship Cloud | 使用 Cloud 个人访问令牌登录一次 | `openship login --cloud` |
+
+在一台全新的机器上，`openship` 会提供三个选择：Cloud、已有的自托管安装实例，或在本机上安装 Openship。选择一种连接并不会启动本地服务器。当没有保存任何端点时，`openship login` 也会提供 Cloud/自托管的引导式选择。
+
+## 在安装服务器上
+
+请以安装 Openship 的那个操作系统账户运行 CLI。未配置远程连接时，普通的资源命令会自动发现已安装的服务。使用 `--local` 可显式选择它，即便在登录 Cloud 或其他服务器之后也是如此：
+
+```bash
+openship --local project list
+openship --local server list
+openship --local service list --project proj_123
+```
+
+CLI 会读取现有的私有安装凭据，探测实际的 API 端口，并通过环回（loopback）取得一个临时管理员会话。它使用正常的 API 权限，并在命令结束后登出。它不会把该会话保存进你的上下文，也不会开启匿名 API 访问。被中断进程的会话会在 24 小时内过期；下一次本地认证会清理过期会话。
+
+CLI 托管的裸机安装与 Docker Compose 安装均受支持。如果你是在另一个操作系统账户或自定义的 `OPENSHIP_HOME` 下安装的，请以该账户运行，或以适当的权限使用正确的安装主目录。仅仅装了 CLI，或只是同一台服务器上的另一个用户，并不会因此获得访问权限。自动本地认证要求服务器版本包含该功能；旧版本服务器在升级前仍可使用现有的 PAT 登录。
+
+`--local` 会忽略已保存的和来自环境的远程凭据。显式指定的远程端点/上下文或令牌绝不会回退到本地管理员权限。本地的 setup、start、stop 与密码恢复仍会独立于当前激活的远程上下文来管理这台机器。
+
+## 登录 Cloud 或远程服务器
 
 ```bash
 openship login \
   --api-url https://ship.example.com \
-  --dashboard-url https://ship.example.com \
   --context production
 ```
 
-CLI 会打开控制台的令牌页面并提示输入令牌。在脚本中，可传 `--token "$OPENSHIP_TOKEN"`。登录会在存储令牌之前先验证它，并选定该上下文。本地默认 API 是 `http://localhost:4000`；本地控制台默认是 `http://localhost:3001`。
+CLI 会打开控制台的令牌页面并提示输入令牌，且不会回显输入。在脚本中，请使用 `--token-file /path/to/token`，或用 `--token-file -` 从 stdin 读取。登录会在存储令牌之前先验证它，并选定该上下文。保存的凭据会以仅所有者可读的权限原子化写入。对大多数自托管安装而言，公开的控制台 URL 同时也是 API URL；当二者使用不同域名（origin）时才需要传 `--dashboard-url`。登录会复用已保存连接的端点；重设其 API 目标时也会同步更新默认控制台地址。已安装服务记住的端口优先于本地默认值（API 端口 4000、控制台端口 3001）。
 
 ## 切换上下文
 
@@ -22,9 +51,11 @@ CLI 会打开控制台的令牌页面并提示输入令牌。在脚本中，可�
 openship context list
 openship context use production
 openship status
+openship --context cloud project list
+openship --local project list
 ```
 
-`context add` 存储端点与令牌但不做验证，需要验证时请使用 `login`。`context rm` 删除一个非激活的上下文。`logout` 清除令牌但保留其端点信息。
+`context add` 存储端点与令牌但不做验证，需要验证时请使用 `login`。`context rm` 删除一个非激活的上下文。`logout` 清除令牌但保留其端点信息。修改某个上下文的 API 会清空其原有的令牌、组织与能力缓存；请为新端点重新认证。如果设置了 `OPENSHIP_TOKEN`，`logout` 会提示环境变量认证仍然生效；取消设置该变量即可停止使用。
 
 ```bash
 openship logout --context production
@@ -32,17 +63,44 @@ openship logout --context production
 
 全部选项参见 [context](/docs/cli/reference/context)、[login](/docs/cli/reference/login) 与 [logout](/docs/cli/reference/logout) 参考。
 
+## 选择组织
+
+```bash
+openship access workspaces
+openship login --cloud --organization org_123 --token-file /path/to/cloud-token
+openship --organization org_123 --json project list
+openship --organization org_123 init --project proj_123
+```
+
+`--organization` 使用 SDK 的固定作用域，并要求服务器支持该功能。它绝不会授予凭据本身不具备的访问权限。部署用它创建的链接（link）时，请使用相同的组织选项。原生（native）配置会选择自己的组织。
+
+`OPENSHIP_API_URL`、`OPENSHIP_TOKEN`、`OPENSHIP_ORGANIZATION_ID` 与 `OPENSHIP_CONTEXT` 可为 CI 选择一个临时连接，它们不会被保存。显式传入的 `--context` 会选用该上下文的完整连接，并忽略环境中的连接变量。参见 [automation](/docs/cli/automation)。
+
+`access` 还管理团队工作区、成员、邀请与资源授权。参见 [access 参考](/docs/cli/reference/access)。这些变更会经过平台既有的权限检查。
+
+## 存储提供方凭据
+
+```bash
+openship credential providers
+openship credential create registry.json
+openship credential list
+openship credential verify credential_123
+```
+
+JSON 文件包含 `provider`、`name`、可选的 `selector` 以及提供方的 `values`。提供方发现（provider discovery）会描述所需的字段。读取时密钥以掩码形式返回；校验失败会以非零状态码退出。
+
 ## 创建令牌
 
 为每个令牌选择明确的访问权限：
 
 ```bash
 openship token create deploy-bot --grant project:proj_123:read,write
+openship token create edge-domains --expires 90 --grant project:proj_123:domains:read,domains:write,domains:delete
 openship token create report-reader --read-only --expires 30 --full-access
 openship token list
 ```
 
-`--grant` 与 `--full-access` 二选一传入；两者都省略会被拒绝。完全访问（full-access）令牌以你本人的权限行事。有范围限制的凭据无法铸造不受限制的凭据。
+令牌授权（grant）的权限可以是级别（`read`、`write`、`admin`），也可以是诸如 `domains:delete` 这样的[能力](/docs/security/permissions#能力capabilities比-read--write--admin-更细)（capability）。`--grant` 与 `--full-access` 二选一传入；两者都省略会被拒绝。完全访问（full-access）令牌以你本人的权限行事。有范围限制的凭据无法铸造不受限制的凭据。
 
 创建新令牌时请立即复制其密钥；之后再读取时只能看到元数据。按令牌 ID 吊销：
 

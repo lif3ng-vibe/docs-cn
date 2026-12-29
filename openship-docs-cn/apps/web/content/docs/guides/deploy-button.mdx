@@ -1,0 +1,127 @@
+---
+title: OpenShip 部署按钮
+description: 让别人把你的仓库或目录应用部署到 OpenShip Cloud 或他们自己的服务器。
+---
+
+在你的 README 里加一个按钮，指向 [openship.io/deploy](https://openship.io/deploy)。访客在登录之前先选择 **OpenShip Cloud** 或 **Your own server**。打开链接本身不会安装、购买或部署任何东西。
+
+## 添加按钮
+
+对你自己的 GitHub 仓库——**无需目录收录，也无需审批**：
+
+```md
+[![Deploy with OpenShip](https://openship.io/deploy.svg)](https://openship.io/deploy?repo=b3duZXIvcmVwbw)
+```
+
+对 OpenShip 应用目录里的应用：
+
+```md
+[![Deploy with OpenShip](https://openship.io/deploy.svg)](https://openship.io/deploy?app=n8n)
+```
+
+把你的仓库 URL 粘贴到 [openship.io/deploy](https://openship.io/deploy) 即可生成按钮。仓库链接用与控制台相同的无填充 Base64url 格式编码 `owner/repo`；上文中的 `b3duZXIvcmVwbw` 解码后就是 `owner/repo`。`repo` 参数里放完整 GitHub URL 的旧链接依然有效。应用链接使用目录 ID，例如 `n8n`。
+
+`repo` 与 `app` 只传**其中一个**。仓库链接默认使用默认分支，除非你加上 URL 编码的 `branch` 参数。被编码的只有仓库引用；部署设置仍保留在仓库的 `openship.json` 中。公开页面提供 **Light** 与 **Dark** 两种按钮预览。选好样式后用 **Copy Markdown**。样式只改变按钮图片；两者走的是同一条部署流程。
+
+| 按钮 | 图片 URL |
+| ------ | -------------------------------------- |
+| Dark（深色） | `https://openship.io/deploy.svg`       |
+| Light（浅色） | `https://openship.io/deploy-light.svg` |
+
+项目托管在你自己的仓库里就用 `repo`。`app` 只用于已存在的目录 ID。创建部署按钮不需要把你的项目提交到 OpenShip 应用目录。
+
+### 推荐码
+
+把你现有的 Cloud 推荐码追加到按钮 URL 后面：
+
+```md
+[![Deploy with OpenShip](https://openship.io/deploy.svg)](https://openship.io/deploy?repo=b3duZXIvcmVwbw&ref=AF-YOURCODE)
+```
+
+推荐码会随这次 Cloud 部署一路经过登录与套餐选择。结账时按常规推荐流程校验推荐码及其适用套餐。访客在付款前可以移除或更改它。自托管安装不适用 Cloud 推荐折扣。
+
+## 配置你的仓库
+
+一个可选的 [`openship.json`](/docs/reference/openship-json) 保存着与普通 Git 部署相同的部署默认值。按钮不会引入另一种清单格式。
+
+```json
+{
+  "$schema": "https://openship.io/openship.schema.json",
+  "framework": "nextjs",
+  "port": 3000
+}
+```
+
+OpenShip 先检测技术栈，再应用 `openship.json` 中受支持的字段。Docker Compose 与受支持的 monorepo 配置沿用现有的设置流程。机密不要放进公开仓库或部署链接。用户会在设置界面里填自己的机密、核对域名与存储，并选择部署目的地。私有仓库仍要求目的地实例中存在有访问权的连接。
+
+### 加上你的名字与标志
+
+在仓库根目录的 `openship.json` 里加上可选的 `display` 字段：
+
+```json
+{
+  "$schema": "https://openship.io/openship.schema.json",
+  "display": {
+    "name": "Mindwire",
+    "logo": "public/logo.svg"
+  }
+}
+```
+
+logo 路径相对于仓库根目录，如果文件放在 `public/` 里就带上这个前缀。支持 PNG、JPEG、WebP 与 SVG 文件。无需目录收录。
+
+部署页面会先以仓库名与 GitHub 图标立即出现，然后在后台从链接所指分支（或仓库默认分支）加载品牌信息。OpenShip 读取公开文件不需要 GitHub 凭据，并把 display 字段缓存 30 分钟；清单缺失或不可用时缓存 5 分钟。私有仓库以及无效或缺失的 logo 保持回退样式。品牌加载绝不会阻塞选择部署目的地。
+
+`display` 只定制公开预览。它不会给部署出的项目改名，也不会改动其构建设置。在你的品牌信息旁边，仓库链接始终可见。
+
+### 带服务的仓库
+
+你的仓库也可以只放一个带镜像服务的 `openship.json`，或一个 Docker Compose 文件。不需要目录模板。例如：
+
+```json
+{
+  "$schema": "https://openship.io/openship.schema.json",
+  "services": [
+    {
+      "name": "web",
+      "image": "nginx:stable-alpine",
+      "exposed": true,
+      "exposedPort": "80"
+    },
+    {
+      "name": "cache",
+      "image": "valkey/valkey:8-alpine",
+      "volumes": ["cache-data:/data"]
+    }
+  ]
+}
+```
+
+把文件提交到仓库根目录，并把 README 按钮指向该仓库。常规的设置界面会把它们作为同一个项目的服务载入，供你在任一目的地上审阅。该文件使用的是[部署配置 schema](/docs/reference/openship-json)，而不是 OpenShip 目录模板格式。不要把应用目录条目粘贴进 `openship.json`。
+
+## 按钮的去向
+
+| 选择 | 接下来 |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| OpenShip Cloud | 按需登录，然后在 Cloud 套餐上配置该应用。沿用已有的套餐选择与结账流程。 |
+| Your own server | 通过 SSH 运行安装命令，然后在该服务器的 OpenShip 控制台里审阅应用。不需要 Cloud 账号。 |
+| OpenShip Manage | 登录 Cloud，配置部署，并选择运行它的已连接服务器。 |
+
+源与分支在登录之后依然保留。部署链接只是一个起点：常规的工作区权限、目的地访问与部署检查照常生效。使用 OpenShip Manage 时，可以在配置表单里选择服务器。对仓库部署，点击 **Deploy** 时如果还没选服务器，也可以当场选一个。对目录应用，用安装操作旁边的目的地选择器。**Add Server** 让你不离开表单就能连接一台服务器。
+
+## 在你的服务器上开始
+
+```sh
+curl -fsSL https://get.openship.io | sh -s -- --repo 'https://github.com/owner/repo'
+```
+
+如果已装好 CLI：
+
+```sh
+openship launch --repo 'https://github.com/owner/repo' --branch 'main'
+openship launch --app 'n8n'
+```
+
+`launch` 始终使用**这台机器上的安装**，不管 CLI 当前选中的 Cloud 上下文是什么。它在安装或启动 OpenShip 之前会先询问，复用已有设置，并打印一个指向常规部署向导的链接。请在那里完成配置与部署；启动器不会在后台替你提交部署。私有的控制台还会拿到 SSH 隧道指引。
+
+引导命令需要交互式终端。对已配置好的实例做脚本化部署时，请使用现有的 [CLI 部署命令](/docs/cli/deploy)。

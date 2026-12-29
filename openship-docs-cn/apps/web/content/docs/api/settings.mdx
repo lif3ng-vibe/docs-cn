@@ -6,6 +6,48 @@ description: 读取并更新你的构建、部署、路由与 Git 偏好。
 用户设置作用于当前认证的用户。没有可供选择的设置 ID。引用服务器时
 会对照当前组织与访问授权检查；不可访问的默认服务器会被隐藏。实例级配置请用[安装设置](/docs/api/system)。
 
+## 个人外观
+
+`GET /api/settings/appearance` 对未设置的偏好返回 `{ "appearance": null }`，否则返回一个外观库。`PUT /api/settings/appearance` 接受同样的包装结构。传入 `null` 即清除已保存的外观。两个端点都只作用于当前认证的用户，并沿用既有的设置权限；没有用户 ID 选择器。其他设置与凭据保持不变。
+
+```ts
+const { appearance } = await ship.settings.getAppearance();
+await ship.settings.setAppearance({ appearance });
+// Clear the saved personal appearance.
+await ship.settings.setAppearance({ appearance: null });
+```
+
+一个外观库包含 `version: 1`、一个 `active` 预设（`light`、`dim`、`dark`、`system`）或自定义主题 ID，以及 `themes`。每个主题包含 `version: 1`、`id`、`name`、`base`、`tokens`、`typography` 与可选的内嵌 `fonts`。缺失的令牌覆盖会继承基础主题。令牌引用可以使用同类型的已注册变量，且不得形成循环。未知令牌、可执行 CSS、远程字体引用、不受支持的版本与过大的载荷都会被拒绝。
+
+```json
+{
+  "version": 1,
+  "active": "ocean",
+  "themes": [{
+    "version": 1,
+    "id": "ocean",
+    "name": "Ocean",
+    "base": "dim",
+    "tokens": { "--th-bg-page": "#142333", "--radius": "12px" },
+    "typography": {
+      "sans": "system", "mono": "systemMono",
+      "size": 16, "monoSize": 13, "lineHeight": 1.5, "weight": 400
+    },
+    "fonts": []
+  }]
+}
+```
+
+同一份外观库 JSON 也可以通过 CLI 导出、导入和重置。`set` 还接受控制台导出的单个主题，并按 ID 把它合并进当前库。
+
+```bash
+openship --json settings appearance get > appearance.json
+openship settings appearance set appearance.json
+openship settings appearance reset
+```
+
+字体选项中，界面可用 `gellix`、`system`、`serif` 或 `custom`，等宽可用 `mono`、`systemMono` 或 `custom`。选择 `custom` 需要提供带 `role`、`name` 与 base64 WOFF2 `data` 的匹配字体资产。每个字体上限 256 KiB；整个外观库上限 1 MiB 与 32 个主题。所有客户端校验同一套 schema。既有实例通过一次增量迁移获得一个可空列；老用户保留其默认外观。
+
 ## 读取偏好
 
 <Tabs items={['SDK', 'REST API']} groupId="api-transport" persist>
@@ -162,5 +204,8 @@ curl -X PATCH "$OPENSHIP_URL/api/settings/transfer" \
 | 选择源传输到构建服务器的方式。 | `settings.setCloneStrategy(input)` | `PATCH /api/settings/clone-strategy-preference`<br />`settings:write` |
 | 设置源传输偏好。 | `settings.setTransferPreferences(input)` | `PATCH /api/settings/transfer`<br />`settings:write` |
 | 配置将 Git 身份转发到构建服务器。 | `settings.setGitForwarding(input)` | `PATCH /api/settings/forward-git`<br />`settings:write` |
+| 读取当前认证用户已保存的外观与可移植主题库。 | `settings.getAppearance()` | `GET /api/settings/appearance`<br />`settings:read` |
+| 保存或重置个人外观、经校验的令牌与内嵌 WOFF2 字体。 | `settings.setAppearance(input)` | `PUT /api/settings/appearance`<br />`settings:write` |
+| 保存当前认证用户的控制台语言（用于聊天回复与助手轮次），不改动其他偏好。 | `settings.setLocale(input)` | `PATCH /api/settings/locale`<br />`settings:write` |
 
 {/* api-operations:end */}

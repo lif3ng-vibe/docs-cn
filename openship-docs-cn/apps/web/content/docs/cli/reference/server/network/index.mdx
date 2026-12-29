@@ -1,0 +1,147 @@
+---
+title: server network
+description: openship server network 的命令、参数与选项。
+cliGroup: openship server network
+---
+
+示例请参见[工作流指南](/docs/cli/self-host)。`--json` 等全局 flag 放在命令之前；参见[全局选项](/docs/cli/reference#全局选项)。
+
+## openship server network
+
+管理私有网络与已审阅的网络操作
+
+```text
+openship server network [options] [command]
+```
+
+| 子命令 | 用途 |
+| --- | --- |
+| [`capabilities`](/docs/cli/reference/server/network#openship-server-network-capabilities) | 显示网络提供方与可用操作 |
+| [`list`](/docs/cli/reference/server/network#openship-server-network-list) | 列出私有网络 |
+| [`get <id>`](/docs/cli/reference/server/network#openship-server-network-get) | 读取网络成员、修订版本与验证状态 |
+| [`inspect-host <server>`](/docs/cli/reference/server/network#openship-server-network-inspect-host) | 检查一台服务器的网络接口与入网就绪状态 |
+| [`create [options] [file]`](/docs/cli/reference/server/network#openship-server-network-create) | 登记一个私有网络及其已有的主机接口 |
+| [`update [options] [file]`](/docs/cli/reference/server/network#openship-server-network-update) | 使用其确切的当前修订版本更新网络 |
+| [`verify [options] [file]`](/docs/cli/reference/server/network#openship-server-network-verify) | 在已保存的修订版本上验证连通性与可选的吞吐量 |
+| [`remove [options] <id>`](/docs/cli/reference/server/network#openship-server-network-remove) | 在当前状态允许时移除此网络 |
+| [`events [options]`](/docs/cli/reference/server/network#openship-server-network-events) | 流式输出私有网络的变更 |
+| [`preparation`](/docs/cli/reference/server/network/preparation#openship-server-network-preparation) | 准备托管网络并恢复被中断的准备过程 |
+| [`operation`](/docs/cli/reference/server/network/operation#openship-server-network-operation) | 审阅并执行确切的托管网络计划 |
+
+## openship server network capabilities
+
+显示网络提供方与可用操作
+
+```text
+openship server network capabilities [options]
+```
+
+## openship server network create
+
+登记一个私有网络及其已有的主机接口
+
+```text
+openship server network create [options] [file]
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `file` | JSON 输入文件，或用 `-` 表示 stdin |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--schema` | 打印接受的 JSON schema，不发起请求 |
+
+## openship server network events
+
+流式输出私有网络的变更
+
+```text
+openship server network events [options]
+```
+
+| 选项 | 含义 |
+| --- | --- |
+| `--timeout <ms>` | 到达此时限后停止 |
+
+## openship server network get
+
+读取网络成员、修订版本与验证状态
+
+```text
+openship server network get [options] <id>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | 网络 ID |
+
+## openship server network inspect-host
+
+检查一台服务器的网络接口与入网就绪状态
+
+```text
+openship server network inspect-host [options] <server>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `server` | 服务器 ID |
+
+## openship server network list
+
+列出私有网络
+
+```text
+openship server network list [options]
+```
+
+## openship server network remove
+
+在当前状态允许时移除此网络
+
+```text
+openship server network remove [options] <id>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | 网络 ID |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--revision <number>` | `network get` 返回的修订版本 |
+| `-y, --yes` | 确认移除 |
+
+## openship server network update
+
+使用其确切的当前修订版本更新网络
+
+```text
+openship server network update [options] [file]
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `file` | JSON 输入文件，或用 `-` 表示 stdin |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--schema` | 打印接受的 JSON schema，不发起请求 |
+| `-y, --yes` | 确认此操作 |
+
+## openship server network verify
+
+在已保存的修订版本上验证连通性与可选的吞吐量
+
+```text
+openship server network verify [options] [file]
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `file` | JSON 输入文件，或用 `-` 表示 stdin |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--schema` | 打印接受的 JSON schema，不发起请求 |

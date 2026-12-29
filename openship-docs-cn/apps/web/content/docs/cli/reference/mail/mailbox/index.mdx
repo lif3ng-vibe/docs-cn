@@ -1,0 +1,91 @@
+---
+title: mail mailbox
+description: openship mail mailbox 的命令、参数与选项。
+cliGroup: openship mail mailbox
+---
+
+示例请参见[自托管指南](/docs/cli/self-host)。`--json` 等全局 flag 放在命令之前；参见[全局选项](/docs/cli/reference#全局选项)。
+
+## openship mail mailbox
+
+管理邮箱账号与存储上限
+
+```text
+openship mail mailbox [options] [command]
+```
+
+| 子命令 | 用途 |
+| --- | --- |
+| [`list [options] <server>`](/docs/cli/reference/mail/mailbox#openship-mail-mailbox-list) | 列出某个域名下的邮箱（不含密码） |
+| [`get <server> <email>`](/docs/cli/reference/mail/mailbox#openship-mail-mailbox-get) | 读取邮箱配置 |
+| [`create [options] <id> [file]`](/docs/cli/reference/mail/mailbox#openship-mail-mailbox-create) | 创建一个账号；从 JSON 文件或 stdin 读取其密码 |
+| [`update [options] <parent> <id> [file]`](/docs/cli/reference/mail/mailbox#openship-mail-mailbox-update) | 更新一个邮箱；省略 password 即保留原密码 |
+| [`remove [options] <server> <email>`](/docs/cli/reference/mail/mailbox#openship-mail-mailbox-remove) | 移除一个账号；除非提供 --hard，否则保留已存邮件 |
+
+## openship mail mailbox create
+
+创建一个账号；从 JSON 文件或 stdin 读取其密码
+
+```text
+openship mail mailbox create [options] <id> [file]
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | 资源 ID |
+| `file` | JSON 输入文件，或用 - 表示 stdin |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--schema` | 只打印可接受的 JSON schema，不发起请求 |
+
+## openship mail mailbox get
+
+读取邮箱配置
+
+```text
+openship mail mailbox get [options] <server> <email>
+```
+
+## openship mail mailbox list
+
+列出某个域名下的邮箱（不含密码）
+
+```text
+openship mail mailbox list [options] <server>
+```
+
+| 选项 | 含义 |
+| --- | --- |
+| `--domain <domain>` | 邮件域名 |
+
+## openship mail mailbox remove
+
+移除一个账号；除非提供 --hard，否则保留已存邮件
+
+```text
+openship mail mailbox remove [options] <server> <email>
+```
+
+| 选项 | 含义 |
+| --- | --- |
+| `--hard` | 同时永久删除已存邮件 |
+| `-y, --yes` | 确认移除 |
+
+## openship mail mailbox update
+
+更新一个邮箱；省略 password 即保留原密码
+
+```text
+openship mail mailbox update [options] <parent> <id> [file]
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `parent` | 父级资源 ID |
+| `id` | 资源 ID 或名称 |
+| `file` | JSON 输入文件，或用 - 表示 stdin |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--schema` | 只打印可接受的 JSON schema，不发起请求 |

@@ -1,0 +1,37 @@
+---
+title: "为什么裸域好用，www 却不行？"
+description: "迁移之后，对两个主机名都查一遍首个响应、证书和最终 URL。"
+date: "2026-12-16"
+category: "迁移"
+imageAlt: "Openship 中的主域名、目标端口与 SSL 状态"
+author: "Openship 团队"
+---
+
+浏览器必须先连上 `www.example.com`，才能跟着重定向走到 `example.com`。第一个名字缺一条 DNS 记录或证书无效，访问就在那里停住了。只测最终的主页，这两种故障一个也测不出来。
+
+## 在两个主机名上测一条真实的路径
+
+把示例域名和路径换成你自己的一个公开页面。第一个请求打印响应头，不跟随重定向；第二个最多跟五跳，并显示访客最终落在哪。带一个无害的查询参数，就能看出有没有重定向把参数丢了。
+
+```sh
+for host in example.com www.example.com; do
+  url="https://$host/docs/start?ref=check"
+  curl -sS -o /dev/null -D - "$url"
+  curl -sSL --max-redirs 5 -o /dev/null \
+    -w '%{http_code} %{num_redirects} %{url_effective}\n' "$url"
+done
+```
+
+## 解读第一个故障
+
+如果主机名解析不了，去查它的 A、AAAA 或 CNAME 记录。如果证书校验失败，去查边缘所出证书上的确切主机名。如果第一个响应是 404，先检查项目的域名映射，再去改重定向规则。
+
+## 发现藏在两条看似正确的规则之间的循环
+
+假设 CDN 把 `www` 转给裸域，而应用又把裸域转回 `www`。两个主机名都能解析，单看每一跳响应都像一次合法的重定向。跟着链走一遍，循环就现形了。选一个首选主机，让应用、代理和规范页面的 URL 全部对齐。
+
+偏好裸域的站点，裸域页面应返回 200，另一个名字则应落到裸域的同一路径上。一条把所有访客都送去主页的重定向，哪怕最后响应是 200，也会毁掉书签。
+
+[照着 DNS 切换清单走一遍](/docs/cloud/dns-cutover)
+
+参考 · [curl](https://curl.se/docs/manpage.html#--location)

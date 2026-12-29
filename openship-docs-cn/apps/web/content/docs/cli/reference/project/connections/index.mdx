@@ -1,0 +1,103 @@
+---
+title: project connections
+description: openship project connections 的命令、参数与选项。
+cliGroup: openship project connections
+---
+
+示例请参见[项目指南](/docs/cli/projects)。`--json` 等全局 flag 放在命令之前；参见[全局选项](/docs/cli/reference#全局选项)。
+
+## openship project connections
+
+通过引擎把应用的输出接入一个项目的环境
+
+```text
+openship project connections [options] [command]
+```
+
+| 子命令 | 用途 |
+| --- | --- |
+| [`list <id>`](/docs/cli/reference/project/connections#openship-project-connections-list) | 列出该项目收到的应用连接 |
+| [`candidates <id>`](/docs/cli/reference/project/connections#openship-project-connections-candidates) | 列出能够提供连接输出的应用 |
+| [`consumers <id>`](/docs/cli/reference/project/connections#openship-project-connections-consumers) | 列出消费该项目输出的项目 |
+| [`create <id> <file>`](/docs/cli/reference/project/connections#openship-project-connections-create) | 接入一个应用输出；重新部署后生效 |
+| [`bundle <id> <file>`](/docs/cli/reference/project/connections#openship-project-connections-bundle) | 以原子方式接入多个应用输出；重新部署后生效 |
+| [`remove\|rm [options] <id> <connection>`](/docs/cli/reference/project/connections#openship-project-connections-remove) | 移除一条应用连接 |
+
+## openship project connections bundle
+
+以原子方式接入多个应用输出；重新部署后生效
+
+```text
+openship project connections bundle [options] <id> <file>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | 目标项目 ID |
+| `file` | 包含 sourceProjectId 与 items 的 JSON 连接捆绑 |
+
+## openship project connections candidates
+
+列出能够提供连接输出的应用
+
+```text
+openship project connections candidates [options] <id>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | 项目 ID |
+
+## openship project connections consumers
+
+列出消费该项目输出的项目
+
+```text
+openship project connections consumers [options] <id>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | 项目 ID |
+
+## openship project connections create
+
+接入一个应用输出；重新部署后生效
+
+```text
+openship project connections create [options] <id> <file>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | 目标项目 ID |
+| `file` | 包含 sourceProjectId、outputId、envKey 与可选 mode 的 JSON 连接 |
+
+## openship project connections list
+
+列出该项目收到的应用连接
+
+```text
+openship project connections list [options] <id>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | 项目 ID |
+
+## openship project connections remove
+
+移除一条应用连接
+
+```text
+openship project connections remove|rm [options] <id> <connection>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | 目标项目 ID |
+| `connection` | 连接 ID |
+
+| 选项 | 含义 |
+| --- | --- |
+| `-y, --yes` | 跳过确认 |

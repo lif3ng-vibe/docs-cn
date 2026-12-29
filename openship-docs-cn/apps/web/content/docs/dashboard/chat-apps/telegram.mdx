@@ -1,0 +1,85 @@
+---
+title: Telegram
+description: 使用长轮询和明确的聊天允许清单，在本地连接一个 Telegram 机器人。
+---
+
+Telegram 的回复在会话中可见。如果项目名称和部署状态需要保密，请从与机器人的私聊开始。
+
+## 开始之前
+
+你需要一个机器人令牌，以及你想要允许的确切聊天 ID。默认的直连方式使用**长轮询（long polling）**，在桌面应用或私有服务器上即可工作，无需公开 URL。让 OpenShip 保持运行。使用一个专用的机器人，不要给它设置 Webhook 或其他轮询器；设置了 Webhook 的时候，Telegram 不允许轮询。
+
+## 1. 创建机器人并收集聊天 ID
+
+1. 打开 [BotFather](https://t.me/BotFather)，运行 `/newbot`，选择一个名称和用户名，并私下保存它的令牌。
+2. 打开与这个新机器人的私聊并发送一条消息。对群组而言，把机器人加进来，并发送一条指名给它的命令，例如 `/openship@YourBot help`。
+3. 在启用连接器之前，先在你的私有终端环境中设置 `TELEGRAM_BOT_TOKEN`，并查看一条更新：
+
+```bash
+curl --fail-with-body "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/getUpdates"
+```
+
+使用目标会话中的 `message.chat.id`。群聊 ID 可能是负数；负号要保留。聊天标题或用户名不是聊天 ID。不要分享完整的更新内容，其中包含发送者和消息信息。
+
+[`getUpdates`](https://core.telegram.org/bots/api#getupdates) 在配置了 Webhook 时无法使用。对既有机器人，请从它现有的可信集成获取 ID；不要为了查看更新而移除一个正在工作的 Webhook。在这个命令流程中保持 Telegram 的群组隐私模式开启。
+
+## 2. 保存连接器
+
+在 **Settings → Chat apps → Telegram** 中，选择一个名称和机器人角色，保持选择 **Direct connection**，然后填写：
+
+| 字段 | 值 |
+| --- | --- |
+| Bot token from BotFather | 你的机器人令牌。 |
+| Allowed chat IDs | 确切的私聊/群聊 ID，用逗号分隔。 |
+
+选择 **Save connector**，然后 **Enable bot**。等待 **Connected**。OpenShip 会轮询 Telegram，并在每条被接受的更新之后保存更新游标，所以重启不会重复执行命令。无需 Webhook 密钥、URL 或入站端口。连接器启用之后，请停止任何手动的 `getUpdates` 调用。
+
+## 3. 检查连接
+
+如果 OpenShip 报告已存在 Webhook，它不会去动它。请换一个新机器人，或有意识地退役旧集成，并调用 Telegram 的 `deleteWebhook`（不带 `drop_pending_updates`）。然后暂停并重新启用连接器。两个轮询器使用同一个令牌也会冲突；每个机器人只运行一个连接器。
+
+### 可选的 Webhook 连接
+
+对于公开的 HTTPS 安装，选择 **Webhook**，输入一个随机的 Webhook 密钥（16–256 个字母、数字、下划线或连字符），保存并启用连接器。把 `OPENSHIP_WEBHOOK_URL` 设为它的 **Bot webhook URL**，把 `TELEGRAM_WEBHOOK_SECRET` 设为在 OpenShip 中输入的确切密钥。把它们和 `TELEGRAM_BOT_TOKEN` 一起放进你的私有终端环境后，运行：
+
+```bash
+curl --fail-with-body --request POST \
+  "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/setWebhook" \
+  --data-urlencode "url=${OPENSHIP_WEBHOOK_URL}" \
+  --data-urlencode "secret_token=${TELEGRAM_WEBHOOK_SECRET}" \
+  --data-urlencode 'allowed_updates=["message","callback_query"]'
+```
+
+检查响应包含 `ok: true`。`secret_token` 用于验证入站请求。这条命令会替换该机器人的 Webhook，所以只使用为这个连接创建的机器人。参见 Telegram 的 [`setWebhook` 文档](https://core.telegram.org/bots/api#setwebhook)。
+
+## 4. 关联并测试
+
+在一个被允许的会话中发送 `/start` 并点击 **Connect account**，或发送 `/openship link`。机器人会先发送说明，然后在下一条单独的消息里给出 URL。打开它，批准权限，并从同一账号和会话发回验证命令。然后点击 **Choose a project** 或发送 `/projects`。
+
+项目按钮会打开状态和操作。**Restart** 和 **Redeploy** 会说明将要发生什么，并需要在五分钟内通过单独的 **Confirm** 按钮或 `/openship confirm <code>` 确认。按钮不能被其他人使用，且在连接或已关联账号变化后失效。`/help` 显示完整的命令参考。
+
+也可以发送不带 ID 的 `/status`、`/logs`、`/restart` 或 `/redeploy` 来选择一个项目。命令和按钮使用相同的权限检查。回复遵循在 OpenShip 中选择的语言；账号关联之前使用机器人所有者的语言。
+
+启用或保存机器人时，OpenShip 会注册命令菜单，并在所有者语言变化时刷新它。输入 `/` 或打开 **Menu** 选择 `/projects`、`/status` 或 `/ask` 等命令，带描述和参数提示。在群组中要指名机器人：`/projects@YourBot` 或 `/status@YourBot <project-id>`。既有的 `/openship projects` 语法仍然可用。
+
+对既有机器人，在 OpenShip 中从其操作菜单选择 **Native commands → Refresh command menu**。这会使用 Telegram 的 [setMyCommands API](https://core.telegram.org/bots/api#setmycommands) 更新你专用机器人的默认菜单。菜单反映机器人所选的角色；项目操作仍会检查发送者自己的 OpenShip 权限。指名给其他机器人的命令会被忽略。
+
+## 与你的助手对话
+
+要让机器人承担对话，请选择 **Assistant**。同时选择 **Control plane** 可以让同一个机器人处理部署命令。如果你还想要一个专门的部署命令机器人，请使用单独的提供方机器人/应用。选择加入之后，`/openship chats` 在这里列出你更早的会话，`/openship resume <conversation-id>` 继续其中一条，`/openship chat` 则在 OpenShip 中打开同一条会话。两个地方都可以继续。
+
+完成[助手选择加入](/docs/dashboard/chat-apps#与你的助手对话)。在与机器人的私聊中，发送一条普通消息，例如 `Check my latest deployment`，或 `/openship ask Check my latest deployment`。再用一条消息继续追问，用 `/openship new` 开启新会话，用 `/openship stop` 停止你的轮次。
+
+在群组中，保持隐私模式开启，并用 `/openship@YourBot ask <message>` 把消息指名给机器人。回复对整个群组可见。每个发送者都连接各自的代理；一个人的选择加入不会为所有人开启访问。Telegram 的话题（topics）保持各自独立的会话上下文。
+
+## 故障排查
+
+- **Webhook 模式下按钮无效**：注册 Webhook 时在 `allowed_updates` 中包含 `callback_query`。直连方式已经请求了它。
+- **按钮已过期**：重新请求菜单或操作。使用创建该按钮的同一账号和会话。
+- **没有响应**：核实聊天 ID、启用状态和机器人用户名。在群组中，把命令指名给你的机器人。
+- **Webhook 被拒绝**：确保两处密钥副本一致，且代理保留 `X-Telegram-Bot-Api-Secret-Token`。
+- **另一个接收器正在使用该机器人**：停止另一个轮询器，或换一个机器人。连接器启用期间不要手动运行 `getUpdates`。
+- **Webhook 投递错误**：在 [Telegram Bot API](https://core.telegram.org/bots/api#getwebhookinfo) 上查看 `getWebhookInfo`。检查其 URL 和最近的投递错误。不要公开张贴这些输出。
+- **群组升级为超级群组**：其聊天 ID 可能变化。用新的确切 ID 重建连接器。如果使用 Webhook，也一并更新端点。
+
+参见[全部命令与确认行为](/docs/dashboard/chat-apps#命令)。在重试回复未送达的写操作之前，请先检查部署历史。

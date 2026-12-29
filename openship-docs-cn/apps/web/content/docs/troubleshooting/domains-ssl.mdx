@@ -113,6 +113,12 @@ Openship Cloud 从云提供商那里获取证书状态。连接 Cloudflare 能�
 想知道全世界现在看到的是什么，直接查这条记录——例如 `dig TXT _openship-challenge.app.example.com` 或 `dig A app.example.com`。如果你自己的查询还没返回新值，Openship 也不会看到；那是生效延迟，不是 Openship 的问题。
 </Callout>
 
+## HTTP-01 在证书签发期间返回 502
+
+Compose 安装上，OpenResty 在公网 80 端口接收验证请求，并把 challenge 转发给边缘网络命名空间里 `127.0.0.1:49180` 上的 Certbot。Certbot 只有在应答 challenge 时才会打开那个监听。因此在一个健康的安装上，两次签发之间对编造令牌的请求也可能返回 502。
+
+如果是真实的签发失败了，打开它的证书错误，把主机名、IP 和时间与 `docker logs --since 5m openship-edge` 里的请求对照。重试期间，在边缘容器里用 `docker exec openship-edge netstat -ltn` 检查监听。如果 Certbot 报告绑定冲突，请在部署服务器上找出占用该端口的进程。在 API 上发布 49180 端口会占掉 Certbot 需要的地址。如果签发请求根本没到边缘，请同时检查 A 与 AAAA 记录，以及服务器前面的代理。
+
 ## SSL 卡在 “Provisioning”（或没有签发证书）
 
 <Callout type="error" title="症状 / 现象">
@@ -160,6 +166,16 @@ SSL 操作要求域名已**验证**——对未验证域名执行会返回 *"Dom
 <Callout title="想清楚再开" type="warn">
 如果你的边缘**并不**处理 HTTPS，就别开 External ingress——否则域名能验证通过，却只能以纯 HTTP 服务，谁也不会发证书。拿不准就关着，让 Openship 签发证书。
 </Callout>
+
+### 你的代理同时管理源站路由
+
+默认情况下，**External ingress & TLS** 把本地 HTTP 路由留给 OpenShip。如果你的隧道转发到 OpenShip 边缘，请保持这个默认值。
+
+如果你自己的代理直接转发到某个服务，请在自托管项目上打开 **Domains & Routes**，并为该主机名启用 **Manage the origin route myself**。也可以在 `POST /api/domains` 上同时传 `externalIngress: true` 与 `operatorManagedOrigin: true`。操作前先断开该主机名上任何由 OpenShip 管理的隧道。
+
+OpenShip 会保留既有的虚拟主机，即使你删除域名也是如此。它的配置、TLS 和清理由你负责。请确认它转发到正确的服务，并自行移除过时的配置。部署与 **Retry routing** 仍会更新项目的其他路由。**Monitoring** 会显示哪些路由由你管理。流量统计依赖 OpenShip 能观察到的请求。
+
+要把路由交还，请关闭该选项并选择 **Retry routing**。外部 TLS 会保持启用，直到你单独更改它。迁往 Cloud、集群或托管提供方之前，请先把控制权交还给 OpenShip。在你自己的服务器之间搬移时，请先在目标机上配好代理与证书，再切换流量。
 
 ## 还是没解决？
 

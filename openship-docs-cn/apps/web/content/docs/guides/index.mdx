@@ -1,9 +1,11 @@
 ---
-title: 指南
+title: 任务指南
 description: 选好任务，跟着步骤走，需要更多细节时再查对应的 CLI 或 SDK 参考。
 ---
 
-刚接触 Openship？先完成[快速开始](/docs/getting-started/quickstart)。
+按你想达成的结果来选。全新安装从[快速开始](/docs/getting-started/quickstart)起步；生产环境团队还应完成[生产就绪清单](/docs/guides/production-readiness)。
+
+完整的实操示例参见[云托管指南](/docs/cloud)。在把访客切到新主机之前，你可以先演练一次数据库恢复、给部署定容，或核对迁移涉及的 DNS。
 
 ## 部署
 
@@ -23,6 +25,9 @@ description: 选好任务，跟着步骤走，需要更多细节时再查对应�
 | --- | --- |
 | 在仓库里声明配置 | [openship.json](/docs/guides/openship-json) |
 | 设置环境变量与机密 | [环境变量](/docs/guides/environment-variables) |
+| 限制某条路由的访问 | [密码保护的路由](/docs/guides/route-password-protection) |
+| 在边缘直接返回固定响应 | [静态响应路由](/docs/guides/static-response-routes) |
+| 经由出站隧道发布 | [Cloudflare Tunnel](/docs/guides/cloudflare-tunnel) |
 | 添加主机名与 HTTPS | [自定义域名](/docs/guides/custom-domains) |
 | 让数据跨部署留存 | [持久化与对象存储](/docs/guides/persistent-storage) |
 | 设置 CPU、内存与休眠行为 | [资源与睡眠](/docs/guides/sleep-mode-resources) |
@@ -34,20 +39,26 @@ description: 选好任务，跟着步骤走，需要更多细节时再查对应�
 | 任务 | 指南 |
 | --- | --- |
 | 查看流量、日志与健康状态 | [日志与监控](/docs/guides/logs-monitoring) |
+| 准备一次生产发布 | [生产就绪](/docs/guides/production-readiness) |
+| 运行工作流 | [Actions](/docs/guides/actions) |
+| 扩缩容受支持的集群工作负载 | [集群与扩缩容](/docs/guides/mcp-clusters-and-scaling) |
 | 定时执行命令 | [定时任务](/docs/guides/jobs) |
 | 保护并恢复数据 | [备份与恢复](/docs/guides/backups-restore) |
 | 接入一台 SSH 服务器 | [自定义服务器](/docs/guides/custom-servers) |
 | 管理反向代理 | [The edge](/docs/guides/the-edge) |
-| 更新 Openship | [更新](/docs/guides/updating) |
+| 维护自托管控制面 | [服务生命周期与无人值守安装](/docs/guides/self-hosted-operations) |
+| 更新 OpenShip | [更新](/docs/guides/updating) |
 | 管理访问 | [团队与成员](/docs/guides/teams-members) |
 | 运行邮件与网页邮箱 | [邮件](/docs/guides/email-webmail) |
+| 选择托管容量 | [Cloud Space](/docs/guides/cloud-workspaces) |
 | 管理 Cloud 费用 | [计费](/docs/guides/billing) |
 
 ## 迁移
 
 | 任务 | 指南 |
 | --- | --- |
-| 从其他平台导入 | [Coolify、Dokploy 与 Dokku](/docs/guides/migrate-from-coolify-dokploy-dokku) |
+| 从 Railway 或 Vercel 导入 | [平台连接与迁移](/docs/guides/migrate-from-railway-vercel) |
+| 从其他 Docker 平台导入 | [Coolify、Dokploy 与 Dokku](/docs/guides/migrate-from-coolify-dokploy-dokku) |
 | 在服务器之间迁移 | [服务器到服务器迁移](/docs/guides/server-to-server-migration) |
 | 迁移 Openship 自己的数据 | [控制面迁移](/docs/guides/migrate-control-plane) |
 | 连接或迁往 Cloud | [Cloud 连接与迁移](/docs/guides/cloud-connect-migration) |

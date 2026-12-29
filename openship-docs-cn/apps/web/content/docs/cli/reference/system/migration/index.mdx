@@ -17,7 +17,7 @@ openship system migration [options] [command]
 | 子命令 | 用途 |
 | --- | --- |
 | [`preflight [options]`](/docs/cli/reference/system/migration#openship-system-migration-preflight) | 迁到自有服务器前的就绪检查（只读） |
-| [`start [options]`](/docs/cli/reference/system/migration#openship-system-migration-start) | 将本实例迁移到你自己的服务器上 |
+| [`start [options]`](/docs/cli/reference/system/migration#openship-system-migration-start) | 早期的迁移入口；迁移请使用"设置 → 实例 → 实例位置" |
 | [`start-cloud [options]`](/docs/cli/reference/system/migration#openship-system-migration-start-cloud) | 将本实例迁移到 Openship Cloud |
 | [`start-tunnel [options]`](/docs/cli/reference/system/migration#openship-system-migration-start-tunnel) | 通过边缘隧道将本实例暴露出去 |
 | [`switch-back [options]`](/docs/cli/reference/system/migration#openship-system-migration-switch-back) | 反向迁移回单用户模式（队友将失去访问权限） |
@@ -38,7 +38,7 @@ openship system migration preflight [options]
 
 ## openship system migration start
 
-将本实例迁移到你自己的服务器上
+早期的迁移入口；迁移请使用"设置 → 实例 → 实例位置"
 
 ```text
 openship system migration start [options]
