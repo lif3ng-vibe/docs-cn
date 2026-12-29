@@ -248,7 +248,7 @@ ${body}
 <p class="foot">数据源 <a href="${escapeHtml(repoUrl)}/tree/${escapeHtml(branch)}" target="_blank" rel="noopener">claude-sessions 分支</a> · CI 归档自动渲染${generatedAt ? ` · 渲染于 ${timeEl(isoToMs(generatedAt)) || escapeHtml(generatedAt)}` : ''} · 非官方内部工具页</p>
 </main>
 <script>
-// 时间按浏览器本地时区显示（issue #35 修改）：服务端已渲染 UTC 文本兜底，这里改写文本；
+// 时间按浏览器所在时区显示（issue #35 修改）：服务端已渲染 UTC 文本兜底，这里改写文本；
 // title 属性保留 UTC 原值可悬停对照
 (function () {
   var els = document.querySelectorAll('time[data-ts]');
@@ -257,7 +257,7 @@ ${body}
     if (!isFinite(ms) || !ms) continue;
     var d = new Date(ms);
     var p = function (n) { return (n < 10 ? '0' : '') + n; };
-    els[i].textContent = d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds()) + ' 本地时区';
+    els[i].textContent = d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());
   }
 })();
 </script>
@@ -642,7 +642,7 @@ ${entry.firstPrompt ? `<p class="meta-line">首条提示：${escapeHtml(String(e
       generatedAt: now,
       body: `
 <h1>CI Claude 会话预览</h1>
-<p class="sub">request 提案/执行、translate 翻译/对照登记的全部 claude 会话归档（数据源 <a href="${escapeHtml(`${repoUrl}/tree/${branch}`)}" target="_blank" rel="noopener">${escapeHtml(branch)} 分支</a>）。仅最近 ${maxRuns} 个 run 渲染会话全文，更早的 run 走分支查看。时间按浏览器本地时区显示（悬停看 UTC）。</p>
+<p class="sub">request 提案/执行、translate 翻译/对照登记的全部 claude 会话归档（数据源 <a href="${escapeHtml(`${repoUrl}/tree/${branch}`)}" target="_blank" rel="noopener">${escapeHtml(branch)} 分支</a>）。仅最近 ${maxRuns} 个 run 渲染会话全文，更早的 run 走分支查看。时间按浏览器所在时区显示（悬停看 UTC 原值）。</p>
 <div class="stats"><span>${wfs.length} 条 workflow 线</span><span>${totalRuns} 个 run</span><span>${totalSessions} 个会话文件</span></div>
 ${wfSections.join('\n')}`,
       repoUrl,

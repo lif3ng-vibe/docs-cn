@@ -158,8 +158,9 @@ test('buildViewer：列表页/run 页/会话页齐备；相对链接成立；HTM
     assert.match(list, /data-ts="1798\d{9}"/, 'run 归档时间带 data-ts');
     assert.match(list, /2026-12-28 11:00:00 UTC/, 'UTC 文本兜底（无 JS 可读）');
     assert.match(list, /title="UTC 2026-12-28 11:00:00 UTC"/, 'title 悬停看 UTC 原值');
-    assert.match(list, /时间按浏览器本地时区显示/, '时区说明');
-    assert.match(list, /querySelectorAll\('time\[data-ts\]'\)/, '本地时区改写脚本内联');
+    assert.match(list, /时间按浏览器所在时区显示/, '时区说明（不得出现「本地时区」字样）');
+    assert.match(list, /querySelectorAll\('time\[data-ts\]'\)/, '时区改写脚本内联');
+    assert.ok(!list.includes('本地时区'), '页面全文无「本地时区」字样');
 
     // run 页：主会话 + 子代理徽章与链接
     const run = readFileSync(path.join(out, 'request/issue-35/200/index.html'), 'utf8');
