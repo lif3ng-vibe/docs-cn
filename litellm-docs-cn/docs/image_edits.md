@@ -14,9 +14,9 @@ LiteLLM 提供图像编辑功能，对应 OpenAI 的 `/images/edits` API 端点�
 | 回退机制 | ✅ | 可在支持的模型之间使用 |
 | 负载均衡 | ✅ | 可在支持的模型之间使用 |
 | 支持的操作 | 创建图像编辑 | 支持单张与多张图像 |
-| 支持的 LiteLLM SDK 版本 | 1.63.8+ | Gemini 支持需 1.79.3+ |
-| 支持的 LiteLLM 代理版本 | 1.71.1+ | Gemini 支持需 1.79.3+ |
-| 支持的 LLM 提供商 | **OpenAI**、**Gemini (Google AI Studio)**、**Vertex AI**、**OpenRouter**、**Stability AI**、**AWS Bedrock (Stability)**、**Black Forest Labs**、**Azure AI (FLUX)**、**Hosted vLLM (vLLM-Omni)** | Gemini 支持新的 `gemini-2.5-flash-image` 系列。Vertex AI 同时支持 Gemini 与 Imagen 模型。OpenRouter 通过对话补全（chat completion）路由图像编辑请求。Stability AI 与 Bedrock Stability 支持多种图像编辑操作。Black Forest Labs 支持 FLUX Kontext 模型。Hosted vLLM 则路由到 vLLM-Omni 服务器的 OpenAI 兼容 `/v1/images/edits` 端点。 |
+| 支持的 LiteLLM SDK 版本 | <SinceVersion v="1.63.8" /> | Gemini 支持 <SinceVersion v="1.79.3" /> |
+| 支持的 LiteLLM 代理版本 | <SinceVersion v="1.71.1" /> | Gemini 支持 <SinceVersion v="1.79.3" /> |
+| 支持的 LLM 提供商 | **OpenAI**、**Gemini (Google AI Studio)**、**Vertex AI**、**OpenRouter**、**Stability AI**、**AWS Bedrock (Stability)**、**Black Forest Labs**、**Azure AI (FLUX)**、**Hosted vLLM (vLLM-Omni)** | Gemini 现已支持新的 `gemini-2.5-flash-image` 系列。Vertex AI 支持 Gemini 图像模型。OpenRouter 通过对话补全（chat completion）路由图像编辑请求。Stability AI 与 Bedrock Stability 都支持多种图像编辑操作。Black Forest Labs 支持 FLUX Kontext 模型。Hosted vLLM 则路由到 vLLM-Omni 服务器的 OpenAI 兼容 `/v1/images/edits` 端点。 |
 
  #### ⚡️在 [models.litellm.ai](https://models.litellm.ai/) 查看所有支持的模型与提供商
 
@@ -34,7 +34,7 @@ import litellm
 
 # Edit an image with a prompt
 response = litellm.image_edit(
-    model="gpt-image-1",
+    model="gpt-image-2.6-flare",
     image=open("original_image.png", "rb"),
     prompt="Add a red hat to the person in the image",
     n=1,
@@ -50,7 +50,7 @@ import litellm
 
 # Edit multiple images with a prompt
 response = litellm.image_edit(
-    model="gpt-image-1",
+    model="gpt-image-2.6-flare",
     image=[
         open("image1.png", "rb"),
         open("image2.png", "rb"),
@@ -70,13 +70,12 @@ import litellm
 
 # Edit an image with a mask to specify the area to edit
 response = litellm.image_edit(
-    model="gpt-image-1",
+    model="gpt-image-2.6-flare",
     image=open("original_image.png", "rb"),
     mask=open("mask_image.png", "rb"),  # Transparent areas will be edited
     prompt="Replace the background with a beach scene",
     n=2,
-    size="512x512",
-    response_format="url"
+    size="1024x1024"
 )
 
 print(response)
@@ -89,12 +88,11 @@ import asyncio
 
 async def edit_image():
     response = await litellm.aimage_edit(
-        model="gpt-image-1",
+        model="gpt-image-2.6-flare",
         image=open("original_image.png", "rb"),
         prompt="Make the image look like a painting",
         n=1,
-        size="1024x1024",
-        response_format="b64_json"
+        size="1024x1024"
     )
     return response
 
@@ -110,15 +108,14 @@ import asyncio
 
 async def edit_multiple_images():
     response = await litellm.aimage_edit(
-        model="gpt-image-1",
+        model="gpt-image-2.6-flare",
         image=[
             open("portrait1.png", "rb"),
             open("portrait2.png", "rb")
         ],
         prompt="Add professional lighting to the portraits",
         n=1,
-        size="1024x1024",
-        response_format="url"
+        size="1024x1024"
     )
     return response
 
@@ -133,12 +130,11 @@ import litellm
 
 # Edit image with additional parameters
 response = litellm.image_edit(
-    model="gpt-image-1",
+    model="gpt-image-2.6-flare",
     image=open("portrait.png", "rb"),
     prompt="Add sunglasses and a smile",
     n=3,
     size="1024x1024",
-    response_format="url",
     user="user-123",
     timeout=60,
     extra_headers={"Custom-Header": "value"}
@@ -146,7 +142,7 @@ response = litellm.image_edit(
 
 print(f"Generated {len(response.data)} image variations")
 for i, image_data in enumerate(response.data):
-    print(f"Image {i+1}: {image_data.url}")
+    print(f"Image {i+1}: {len(image_data.b64_json)} base64 characters")
 ```
 
 ```
@@ -278,29 +274,6 @@ response = litellm.image_edit(
 print(response)
 ```
 
-#### 支持蒙版的 Imagen 图像编辑
-```python showLineNumbers title="Vertex AI Imagen Image Edit"
-import os
-import litellm
-
-# Set Vertex AI credentials
-os.environ["VERTEXAI_PROJECT"] = "your-gcp-project-id"
-os.environ["VERTEXAI_LOCATION"] = "us-central1"
-os.environ["GOOGLE_APPLICATION_CREDENTIALS"] = "/path/to/service-account.json"
-
-# Imagen supports mask for inpainting
-response = litellm.image_edit(
-    model="vertex_ai/imagen-3.0-capability-001",
-    image=open("original_image.png", "rb"),
-    mask=open("mask_image.png", "rb"),  # Optional: for inpainting
-    prompt="Turn this into watercolor style scenery",
-    n=2,  # Number of variations
-    size="1024x1024",
-)
-
-print(response)
-```
-
 </TabItem>
 
 <TabItem value="openrouter" label="OpenRouter">
@@ -373,9 +346,9 @@ print(response)
 首先，将以下配置添加到 litellm 代理的 config.yaml 中：
 ```yaml showLineNumbers title="OpenAI Proxy Configuration"
 model_list:
-  - model_name: gpt-image-1
+  - model_name: gpt-image-2.6-flare
     litellm_params:
-      model: gpt-image-1
+      model: gpt-image-2.6-flare
       api_key: os.environ/OPENAI_API_KEY
 ```
 
@@ -399,7 +372,7 @@ client = OpenAI(
 
 # Edit an image
 response = client.images.edit(
-    model="gpt-image-1",
+    model="gpt-image-2.6-flare",
     image=open("original_image.png", "rb"),
     prompt="Add a red hat to the person in the image",
     n=1,
@@ -413,27 +386,25 @@ print(response)
 ```bash showLineNumbers title="cURL Image Edit Request"
 curl -X POST "http://localhost:4000/v1/images/edits" \
   -H "Authorization: Bearer your-api-key" \
-  -F "model=gpt-image-1" \
+  -F "model=gpt-image-2.6-flare" \
   -F "image=@original_image.png" \
   -F "mask=@mask_image.png" \
   -F "prompt=Add a beautiful sunset in the background" \
   -F "n=1" \
-  -F "size=1024x1024" \
-  -F "response_format=url"
+  -F "size=1024x1024"
 ```
 
 #### cURL 多图示例
 ```bash showLineNumbers title="cURL Multiple Images Edit Request"
 curl -X POST "http://localhost:4000/v1/images/edits" \
   -H "Authorization: Bearer your-api-key" \
-  -F "model=gpt-image-1" \
+  -F "model=gpt-image-2.6-flare" \
   -F "image=@image1.png" \
   -F "image=@image2.png" \
   -F "image=@image3.png" \
   -F "prompt=Apply artistic filter to all images" \
   -F "n=1" \
-  -F "size=1024x1024" \
-  -F "response_format=url"
+  -F "size=1024x1024"
 ```
 
 ```
@@ -508,13 +479,6 @@ model_list:
       vertex_project: os.environ/VERTEXAI_PROJECT
       vertex_location: os.environ/VERTEXAI_LOCATION
       vertex_credentials: os.environ/GOOGLE_APPLICATION_CREDENTIALS
-
-  - model_name: vertex-imagen-image-edit
-    litellm_params:
-      model: vertex_ai/imagen-3.0-capability-001
-      vertex_project: os.environ/VERTEXAI_PROJECT
-      vertex_location: os.environ/VERTEXAI_LOCATION
-      vertex_credentials: os.environ/GOOGLE_APPLICATION_CREDENTIALS
 ```
 
 2. 启动 LiteLLM 代理服务器：
@@ -529,18 +493,6 @@ curl -X POST "http://0.0.0.0:4000/v1/images/edits" \
   -F "model=vertex-gemini-image-edit" \
   -F "image=@original_image.png" \
   -F "prompt=Add neon lights in the background" \
-  -F "size=1024x1024"
-```
-
-4. 使用蒙版进行 Imagen 图像编辑：
-```bash showLineNumbers title="Vertex AI Imagen Proxy Image Edit with Mask"
-curl -X POST "http://0.0.0.0:4000/v1/images/edits" \
-  -H "Authorization: Bearer <YOUR-LITELLM-KEY>" \
-  -F "model=vertex-imagen-image-edit" \
-  -F "image=@original_image.png" \
-  -F "mask=@mask_image.png" \
-  -F "prompt=Turn this into watercolor style scenery" \
-  -F "n=2" \
   -F "size=1024x1024"
 ```
 
@@ -607,21 +559,33 @@ curl -X POST "http://0.0.0.0:4000/v1/images/edits" \
 
 | 参数 | 类型 | 说明 | 是否必填 |
 |-----------|------|-------------|----------|
-| `image` | `FileTypes` | 要编辑的图像。必须是有效的 PNG 文件，小于 4MB，且为正方形。 | ✅ |
+| `image` | `FileTypes` | 要编辑的图像，或图像列表。OpenAI 的 `gpt-image` 系列最多接受 16 张，每张为小于 50MB 的 PNG、WebP 或 JPEG 文件。 | ✅ |
 | `prompt` | `str` | 描述期望编辑效果的文本。 | ✅ |
-| `model` | `str` | 用于图像编辑的模型 | 可选（默认为 `dall-e-2`） |
+| `model` | `str` | 用于图像编辑的模型 | ✅ |
 | `mask` | `str` | 一张附加图像，其完全透明的区域指示原图中需要编辑的位置。必须是有效的 PNG 文件，小于 4MB，且与 `image` 尺寸相同。 | 可选 |
-| `n` | `int` | 要生成的图像数量。必须在 1 到 10 之间。 | 可选（默认为 1） |
-| `size` | `str` | 生成图像的尺寸。必须是 `256x256`、`512x512` 或 `1024x1024` 之一。 | 可选（默认为 `1024x1024`） |
-| `response_format` | `str` | 生成图像的返回格式。必须是 `url` 或 `b64_json` 之一。 | 可选（默认为 `url`） |
+| `n` | `int` | 要生成的图像数量（必须在 1 到 10 之间）。 | 可选（默认为 1） |
+| `size` | `str` | 生成图像的尺寸。OpenAI 的 `gpt-image` 系列可使用 `1024x1024`、`1536x1024`、`1024x1536` 或 `auto` 等取值。低于模型最小像素数的尺寸（如 `512x512`）会被拒绝。 | 可选 |
+| `response_format` | `str` | 生成图像的返回格式。必须是 `url` 或 `b64_json`。OpenAI 的 `gpt-image` 系列始终返回 `b64_json`，并会拒绝该参数。 | 可选 |
 | `user` | `str` | 代表你的终端用户的唯一标识符。 | 可选 |
 
 
 ## 响应格式
 
-响应遵循 OpenAI Images API 的格式：
+响应遵循 OpenAI Images API 的格式。OpenAI 的 `gpt-image` 系列会把每张图像作为 `b64_json` 返回：
 
 ```python showLineNumbers title="Image Edit Response Structure"
+{
+    "created": 1677649800,
+    "data": [
+        {
+            "b64_json": "iVBORw0KGgoAAAANSUhEUgAA..."
+        }
+    ]
+}
+```
+
+返回托管图像 URL 的提供商则会在每一条目中放入 `url`：
+```python showLineNumbers title="URL Response Structure"
 {
     "created": 1677649800,
     "data": [
@@ -630,18 +594,6 @@ curl -X POST "http://0.0.0.0:4000/v1/images/edits" \
         },
         {
             "url": "https://example.com/edited_image_2.png"
-        }
-    ]
-}
-```
-
-对于 `b64_json` 格式：
-```python showLineNumbers title="Base64 Response Structure"
-{
-    "created": 1677649800,
-    "data": [
-        {
-            "b64_json": "iVBORw0KGgoAAAANSUhEUgAA..."
         }
     ]
 }

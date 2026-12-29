@@ -284,6 +284,7 @@ const sidebars = {
             "tutorials/claude_code_plugin_marketplace",
             "tutorials/claude_code_beta_headers",
             "claude_code_context_management",
+            "claude_code_auto_mode",
           ]
         },
         {
@@ -637,6 +638,7 @@ const sidebars = {
             "proxy/keep_prices_up_to_date",
             "proxy/model_cost_map_fields",
             "proxy/model_updates_feed",
+            { type: "doc", id: "fallback_generalizations", label: "回退泛化" },
             "proxy/request_tags",
             "proxy/spend_capture_rate",
             "proxy/billing",
@@ -1096,6 +1098,7 @@ const sidebars = {
         "mcp_deployment",
         "mcp_semantic_filter",
         "mcp_tool_search",
+        "mcp_artifacts",
         "mcp_control",
         "mcp_grant_access",
         "mcp_cost",
@@ -1160,13 +1163,7 @@ const sidebars = {
     {
       type: "category",
       label: "支持的端点",
-      link: {
-        type: "generated-index",
-        title: "Supported Endpoints",
-        description:
-          "Learn how to deploy + call models from different providers on LiteLLM",
-        slug: "/supported_endpoints",
-      },
+      link: { type: "doc", id: "supported_endpoints" },
       items: [
         { type: "ref", id: "audio_transcription" },
         { type: "ref", id: "text_to_speech" },
@@ -1253,6 +1250,7 @@ const sidebars = {
         "count_tokens",
         "anthropic_count_tokens",
         "decisions",
+        "extraction",
         "moderation",
         "ocr",
         {
@@ -1295,10 +1293,13 @@ const sidebars = {
         },
         "realtime",
         "proxy/realtime_webrtc",
+        "live_sessions",
+        "realtime_translation",
         "rerank",
         { type: "ref", id: "response_api" },
         "prompt_management",
         "response_api_compact",
+        "response_api_native_passthrough",
         {
           type: "category",
           label: "/search",
@@ -1334,6 +1335,7 @@ const sidebars = {
         { type: "doc", id: "providers/index", label: "全部提供商" },
         { type: "doc", id: "providers/plugins", label: "提供商插件目录" },
         { type: "link", label: "模型与定价", href: "https://models.litellm.ai" },
+        { type: "doc", id: "model_latest_aliases", label: "最新模型别名" },
         {
           type: "doc",
           id: "provider_registration/index",
@@ -1719,6 +1721,7 @@ const sidebars = {
         "proxy/docker_image_security",
         "migration_policy",
         "api_stability_policy",
+        "development_stages",
         { type: "ref", id: "shared_responsibility" },
         "proxy/release_cycle",
         "load_test_advanced",
@@ -1844,6 +1847,7 @@ const learnSidebar = {
     { type: "doc", id: "learn/autorouter_cli", label: "lite autoroute" },
 
     // ── Guides ────────────────────────────────────────────────────────
+    { type: "doc", id: "subscriptions", label: "订阅" },
     {
       type: "category",
       label: "指南",
@@ -1912,6 +1916,7 @@ const learnSidebar = {
             slug: "/guides/multimodal_io"
           },
           items: [
+            "voice",
             "completion/vision",
             "completion/audio",
             "completion/document_understanding",
@@ -1952,6 +1957,7 @@ const learnSidebar = {
             "completion/message_trimming",
             "completion/prompt_caching",
             "completion/prompt_formatting",
+            "completion/developer_role",
           ],
         },
         {
@@ -2131,6 +2137,7 @@ const autoRouterSidebar = {
     { type: "doc", id: "auto_router/setup", className: "autorouter-nav-item" },
     { type: "doc", id: "auto_router/optimize_classifier", className: "autorouter-nav-item" },
     { type: "doc", id: "auto_router/decision_classifiers", className: "autorouter-nav-item" },
+    { type: "doc", id: "autorouter_sdk", label: "Autorouter SDK", className: "autorouter-nav-item" },
     { type: "doc", id: "auto_router/user_setup", className: "autorouter-nav-item" },
     { type: "doc", id: "auto_router/recommended_configurations", className: "autorouter-nav-item" },
     { type: "doc", id: "auto_router/benchmarks", className: "autorouter-nav-item" },

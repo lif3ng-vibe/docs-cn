@@ -17,6 +17,7 @@ keywords:
 import Image from '@theme/IdealImage';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
+import GitHubSourceCard from '@site/src/components/GitHubSourceCard';
 
 
 # Router - 负载均衡
@@ -35,9 +36,26 @@ LiteLLM 负责：
 :::
 
 
+<GitHubSourceCard
+  items={[
+    {
+      title: 'Router 实现',
+      path: 'litellm/router.py',
+      description: '查看核心 Router 类中的负载均衡、重试、冷却与回退执行逻辑。',
+      href: 'https://github.com/BerriAI/litellm/blob/main/litellm/router.py',
+    },
+    {
+      title: '路由策略',
+      path: 'litellm/router_strategy',
+      description: '浏览基于延迟、用量、成本与标签的部署挑选策略。',
+      href: 'https://github.com/BerriAI/litellm/tree/main/litellm/router_strategy',
+    },
+  ]}
+/>
+
+
 ## 负载均衡
 （特别感谢 [@paulpierre](https://www.linkedin.com/in/paulpierre/) 与 [sweep proxy](https://docs.sweep.dev/blogs/openai-proxy) 对本实现的贡献）
-[**查看代码**](https://github.com/BerriAI/litellm/blob/main/litellm/router.py)
 
 ### 快速上手
 
@@ -181,6 +199,8 @@ Router 提供多种策略，把你的调用分发到多个部署。**我们推�
 如果未提供 `rpm` 或 `tpm`，则随机挑选一个部署。
 
 你也可以设置 `weight` 参数，指定什么情况下优先选哪个模型。
+
+部署还可以在 `litellm_params` 中、与 `rpm` 和 `tpm` 并列地携带每日限额：`rpd`（每个 UTC 日的请求数）与 `tpd`（每个 UTC 日的 token 数）。可选的 `daily_reset_time`（UTC 时区 `"HH:MM"`）可以移动每日计数归零的时刻；不设置则在 UTC 午夜归零。它们不改变部署的挑选方式，而是通过 [`enforce_model_rate_limits`](./proxy/load_balancing#enforce-model-rate-limits) 强制执行：把每日配额已用完的部署上的请求转移到同组的其他部署上。
 
 <Tabs>
 <TabItem value="rpm" label="基于 RPM 的随机挑选">
@@ -370,7 +390,7 @@ router = Router(model_list=model_list,
 				redis_password=os.environ["REDIS_PASSWORD"], 
 				redis_port=os.environ["REDIS_PORT"], 
                 routing_strategy="simple-shuffle", # 👈 RECOMMENDED - best performance
-				enable_pre_call_checks=True, # enables router rate limits for concurrent calls
+				enable_pre_call_checks=True, # filters deployments by context window and region
 				)
 
 response = await router.acompletion(model="{{openai_small}}", 
@@ -441,7 +461,7 @@ curl --location 'http://localhost:4000/v1/chat/completions' \
 
 它会缓存并根据请求发出与响应返回的时间，持续更新各部署的响应时间。
 
-[**如何测试**](https://github.com/BerriAI/litellm/blob/main/tests/local_testing/test_lowest_latency_routing.py)
+[**如何测试**](https://github.com/BerriAI/litellm/blob/main/tests/unit/router_strategy/test_lowest_latency.py)
 
 ```python
 from litellm import Router 
@@ -452,7 +472,7 @@ model_list = [{ ... }]
 # init router
 router = Router(model_list=model_list,
 				routing_strategy="latency-based-routing",# 👈 set routing strategy
-				enable_pre_call_checks=True, # enables router rate limits for concurrent calls
+				enable_pre_call_checks=True, # filters deployments by context window and region
 				)
 
 ## CALL 1+2
@@ -575,7 +595,7 @@ router = Router(model_list=model_list,
 				redis_password=os.environ["REDIS_PASSWORD"], 
 				redis_port=os.environ["REDIS_PORT"], 
                 routing_strategy="usage-based-routing",
-				enable_pre_call_checks=True, # enables router rate limits for concurrent calls
+				enable_pre_call_checks=True, # filters deployments by context window and region
 				)
 
 response = await router.acompletion(model="{{openai_small}}", 
@@ -591,7 +611,7 @@ print(response)
 
 选择正在处理的调用数最少的部署。
 
-[**如何测试**](https://github.com/BerriAI/litellm/blob/main/tests/local_testing/test_least_busy_routing.py)
+[**如何测试**](https://github.com/BerriAI/litellm/blob/main/tests/unit/router_strategy/test_least_busy.py)
 
 ```python
 from litellm import Router 
@@ -769,7 +789,7 @@ model_list =  [
 	{
 		"model_name": "{{openai_small}}",
 		"litellm_params": {"model": "{{openai_large}}"},
-		"model_info": {"id": "openai-gpt-4o"},
+		"model_info": {"id": "openai-{{openai_large}}"},
 	},
 	{
 		"model_name": "{{openai_small}}",
@@ -966,9 +986,13 @@ router_settings:
 
 ## 会话亲和（粘性会话）
 
-把一段对话中的每个请求都固定到服务过其首个请求的那个部署上。会话亲和（session affinity）是一种路由器调用前检查（pre-call check）：它在路由策略挑选部署之前运行，把候选范围缩小到被固定的那一个，因此与本页的每一种策略（`simple-shuffle`、`least-busy`、`usage-based-routing-v2`、`latency-based-routing`、`cost-based-routing`）以及路由组都能搭配使用。
+把一段对话中的每个请求都固定到服务过其首个请求的那个部署上。会话亲和（session affinity）是一种路由器调用前检查（pre-call check）：它在路由策略挑选部署之前运行，把候选范围缩小到被固定的那一个。顶层 `routing_strategy` 为 `simple-shuffle`、`least-busy`、`usage-based-routing-v2`、`latency-based-routing` 或 `cost-based-routing` 时它都生效；此外在任何非 `priority` 策略的路由组内也生效。它在 `lar1`（只支持异步调用）下同样可用。
 
 当模型组背后的部署彼此不共享状态（例如提供商侧的提示词缓存），或者一段对话必须留在同一区域时，可以使用它。
+
+:::warning[会话亲和的适用范围]
+会话亲和作用于 LLM API 路由（如 `/v1/chat/completions`、`/v1/responses` 和 `/v1/embeddings`）上的代理请求，以及异步 Router 方法（如 `acompletion`、`aresponses` 和 `aembedding`）。点名路由器模型的透传路由（如 `/bedrock/model/<model>/converse`）同样适用，但中继路由 `/vllm`、`/azure`、`/azure_ai` 和 `/nvidia_nim` 不携带会话 id，因此那里只有 `deployment_affinity` 生效。Vertex AI 透传挑选部署时两个检查都不做。同步 Router 方法（如 `completion`、`responses` 和 `embedding`）会跳过它，因此同一个会话 id 可能每次调用落到不同的部署上。顶层 `routing_strategy` 为 `usage-based-routing`（旧版 v1 策略）时，包括代理和所有路由组在内，每次调用也都会跳过它。通过 `router.set_custom_routing_strategy` 设置的自定义策略同样如此，除非其异步方法从 `router.select(model, request_kwargs, kind="healthy")` 的返回中挑选（`lar1` 就是这么做的）。这些规则同样适用于 `deployment_affinity`，以及 Responses API 检查 `responses_api_deployment_check` 和 `encrypted_content_affinity`。在 `priority` 路由组内，`session_affinity` 和 `deployment_affinity` 永不固定，而 Responses API 检查仍然生效。要从 SDK 侧把会话保持在同一个部署上，请在上述某个顶层策略下调用异步方法。
+:::
 
 <Tabs>
 <TabItem value="proxy" label="Proxy">
@@ -987,7 +1011,7 @@ model_list:
       api_base: https://westus.openai.azure.com
 
 router_settings:
-  routing_strategy: simple-shuffle          # any strategy
+  routing_strategy: simple-shuffle          # any strategy but usage-based-routing (v1)
   optional_pre_call_checks: ["session_affinity"]
   deployment_affinity_ttl_seconds: 3600     # optional, default 3600
 ```
@@ -1021,7 +1045,7 @@ router = Router(
             "litellm_params": {"model": "azure/{{openai_large}}", "api_key": "...", "api_base": "https://westus.openai.azure.com"},
         },
     ],
-    routing_strategy="simple-shuffle",                 # any strategy
+    routing_strategy="simple-shuffle",                 # any strategy but usage-based-routing (v1)
     optional_pre_call_checks=["session_affinity"],
     deployment_affinity_ttl_seconds=3600,              # optional, default 3600
 )
@@ -1052,7 +1076,7 @@ print(response._hidden_params["model_id"])  # same deployment for every call wit
 |---|---|
 | `optional_pre_call_checks` | 加入 `session_affinity` 以按会话 id 固定。加入 `deployment_affinity` 可以改为按调用方固定，也可以与会话 id 同时使用（会话固定优先）。在代理上，调用方指虚拟密钥；请求不带密钥时则为已认证用户 id（JWT 认证）。`responses_api_deployment_check` 与 `encrypted_content_affinity` 见 [Responses API 会话连续性](./response_api.md#会话连续性负载均衡)。 |
 | `deployment_affinity_ttl_seconds` | 固定记录的空闲 TTL，单位为秒。默认 `3600`。 |
-| `model_group_affinity_config` | 只为部分模型组启用亲和，例如 `{"gpt-4.1": ["session_affinity"]}`。未列出的组使用全局的 `optional_pre_call_checks`。 |
+| `model_group_affinity_config` | 只为部分模型组启用亲和，例如 `{"{{openai_large}}": ["session_affinity"]}`。未列出的组使用全局的 `optional_pre_call_checks`。 |
 
 `deployment_affinity_ttl_seconds` 与 `model_group_affinity_config` 在启动时读取：在 `config.yaml`（或 `Router()` 上）设置它们，然后重启代理。`optional_pre_call_checks` 也可以在运行中的代理上通过 `POST /config/update` 修改，请求体为 `{"router_settings": {"optional_pre_call_checks": [...]}}`，前提是该键没有在 `config.yaml` 中设置（配置文件中的值优先，发送不同的值会返回 400）。这次调用需要管理员密钥、一个数据库以及 `STORE_MODEL_IN_DB=True`。新列表会替换旧列表并存入数据库，因此每个轮询数据库的实例都会应用它。新列表中的名称立即开启；被省略的名称中，`prompt_caching`、`enforce_model_rate_limits` 与 `encrypted_content_affinity`（最后一项自 v1.104.0 起）会立即关闭，而 `session_affinity`、`deployment_affinity`、`responses_api_deployment_check` 与 `router_budget_limiting` 会保持开启直到重启。`GET /router/settings` 显示已存储的列表，即配置文件与数据库合并后的结果。
 
@@ -1073,6 +1097,8 @@ print(response._hidden_params["model_id"])  # same deployment for every call wit
 在 `litellm_params` 中设置 `order` 来为部署排定优先级。数值越小，优先级越高。当多个部署具有相同的 `order` 时，由路由策略在它们之间挑选。
 
 发往 `order=1` 部署的请求失败时（连接错误、404、429 等），路由器会自动尝试 `order=2` 的部署，然后是 `order=3`，依此类推。每一级 order 都有自己的一组重试机会，之后才升级到下一级。所有 order 级别都耗尽后，路由器会回退到已配置的任何回退机制（fallbacks）。
+
+上下文窗口错误会先匹配对应的 `context_window_fallbacks` 规则，再轮到后面的 order 层级。当没有规则匹配被请求的组时，即使其他组配置了上下文窗口规则，后面的 order 层级乃至通用回退仍然可用。内容策略错误保持各自独立的回退处理。判定表和完整配置见 [context error fallback precedence](./proxy/reliability.md#context-error-fallback-precedence)。
 
 如果跳转到的部署无法解密失败部署的加密推理内容（提供商不同，或 API 密钥不同），会丢弃这些推理条目并保留其摘要，从而让这次跳转正常作答，而不是以 `invalid_encrypted_content` 失败；见[回退机制](./proxy/reliability.md#explanation)。
 
@@ -1193,16 +1219,17 @@ model_list:
 **行为**
 
 - 仅在 `routing_strategy="simple-shuffle"`（默认值）时生效。
-- 出现可重试的失败时，失败部署的 ID 会被排除，并按照 `weight` / `rpm` / `tpm` 从同一模型组中剩余的同伴里重新挑选部署。
+- 提供商调用失败时，失败部署的 ID 会被排除，并按照 `weight` / `rpm` / `tpm` 从同一模型组中剩余的同伴里重新挑选部署。
 - 排除会跨跳累积：每次重试都把上一次的失败加入排除集合，因此刚失败的部署在同一条请求链路中不会再被选中。
 - 受 `max_fallbacks` 上限约束（默认 `5`）。
 - `ContextWindowExceededError` 与 `ContentPolicyViolationError` 不触发这套机制，它们仍走各自专用的回退路径。
 - 仅限异步：`router.acompletion()` 及其他异步入口支持该机制，同步的 `router.completion()` 路径仍走常规回退。
 - 冷却依然生效：超过 `allowed_fails` 的部署会独立于加权故障转移进入冷却。
+- 提供商可能已经持有（例如超时的）文件、批处理、视频、角色（character）或容器创建请求不触发这套机制，这类请求[只发送一次](./proxy/reliability.md#creates-that-time-out-are-sent-once)。
 
 **order 与 weight 的关系**
 
-如果同一个组还使用了 `order`，order 过滤会**先于**加权挑选执行。因此加权故障转移只在当前最小 order 层级的部署之间重新挑选。晋升到下一个 order 层级则通过既有的基于 order 的回退路径完成。
+如果同一个组还使用了 `order`，失败的请求会直接进入下一个 order 层级，不再尝试本层级的其他部署。只有当没有更靠后的 order 层级、也没有 `fallbacks` 可用时，加权故障转移才会运行，并且它会从最低的 order 层级中挑选，因此在那里已经失败过的部署可能被再次调用。
 
 **配置**
 
@@ -1369,13 +1396,15 @@ print(f"response: {response}")
 
 ```yaml
 router_settings:
-  allowed_fails: 3 # cooldown model if it fails > 1 call in a minute. 
+  allowed_fails: 3 # cool a deployment down once it fails more than 3 calls
   cooldown_time: 30 # (in seconds) how long to cooldown model if fails/min > allowed_fails
 ```
 
 默认值：
-- allowed_fails: 3
+- allowed_fails: 未设置
 - cooldown_time: 5s（constants.py 中的 `DEFAULT_COOLDOWN_TIME_SECONDS`）
+
+没有设置 `allowed_fails` 时，路由器采用 [部署何时进入冷却？](#部署何时进入冷却)中的规则。只要你在 config.yaml 的 `router_settings` 或 `Router(...)` 中设置了任何值（包括 3），路由器就会改为按失败次数计数：一个部署在 `cooldown_time` 内失败次数超过该值就会冷却。429、401 或 404 会计入该限额，而不是让部署立即冷却（唯一的例外是[部署何时进入冷却？](#部署何时进入冷却)中描述的另一台 LiteLLM 代理的模型访问 404，它永远不会计入）。从管理界面（Admin UI）或 `/config/update` 保存的值只有在不等于 3 时才会计数，因为管理界面每次保存都会把默认值写回去。在 v1.109.0 之前，路由器会把显式的 3 视为未设置，继续使用那些规则。
 
 **按模型设置**
 
@@ -1463,13 +1492,15 @@ model_list:
 
 #### 部署何时进入冷却？
 
-路由器会根据以下条件自动冷却部署：
+未设置 `allowed_fails` 和 `allowed_fails_policy` 时，路由器会根据以下条件冷却部署：
 
 | 条件 | 触发时机 | 冷却时长 |
 |-----------|---------|-------------------|
 | **速率限制**（429） | 收到 429 响应时立即触发 | 5 秒（默认） |
 | **失败率过高** | 当前一分钟内失败超过 50% | 5 秒（默认） |
 | **不可重试错误** | 401（认证）、404（未找到）、408（超时） | 5 秒（默认） |
+
+来自另一台 LiteLLM 代理、且只是拒绝调用方使用该模型的 404（也就是说其响应体的 `litellm_error_type` 属于模型访问类型，如 `team_model_access_denied`，即使中间还有另一台代理把这个响应体传了过来也一样）在任何情况下都不会冷却该部署 <SinceVersion v="1.117.0" />，因为它不能说明部署的健康状况。LiteLLM 代理从 1.117.0 起会在其 Anthropic 路由上返回这个 404，更早版本返回的是 403，所以当一台代理经由这些路由把请求转给另一台时，要先升级发送请求的那台。较旧的发送方代理会把新代理的 404 当作冷却依据，从而在冷却期内实际上阻断该部署的所有其他调用方。
 
 冷却期间，该部署会暂时移出可用池，其他健康部署继续服务请求。
 
@@ -1589,6 +1620,12 @@ print(f"response: {response}")
 - 想自定义冷却一个部署前每分钟的 `allowed_fails` 次数，使用 `AllowedFailsPolicy`
 
 `RetryPolicy` 为每种错误类型提供一个字段（`AuthenticationErrorRetries`、`TimeoutErrorRetries`、`RateLimitErrorRetries`、`ContentPolicyViolationErrorRetries`、`BadRequestErrorRetries`、`NotFoundErrorRetries`、`InternalServerErrorRetries`、`ServiceUnavailableErrorRetries`），外加一个 `DefaultRetries`，覆盖上述字段都不适用的错误。越具体的字段优先级越高：无论提供商的错误体映射到哪个异常类，任何 404 响应都由 `NotFoundErrorRetries` 管辖；提供商报告为无效请求的 4xx 则由 `BadRequestErrorRetries` 覆盖；`DefaultRetries` 最后生效。未设置的字段会让位给下一个，因此只设置 `DefaultRetries` 的策略也会重试 404；想让 404 不被重试，请设置 `NotFoundErrorRetries: 0`。
+
+通过 `/images/generations` 或 `/images/edits` 发起的 Gemini 图像请求（无论经由 Gemini 还是 Vertex AI）被拒绝时会以 400 `ContentPolicyViolationError` 返回，而没有返回图像时会以 422 `UnprocessableEntityError` 返回 <SinceVersion v="1.113.0" />。这两种错误都不会在 `num_retries` 下重试，`RetryPolicy` 也不再重试它们（无论设置了多少次）<SinceVersion v="1.115.0" />，因为每次重试都是提供商通常会计费的一次调用。在没有 `order` 层级、没有加权故障转移也没有回退的组里，请求会为它要的每张图像发起一次调用并返回错误。在 1.108.x LTS 线上，同样的两种错误自 `v1.108.19` 起会以相同方式抛出，但 `RetryPolicy` 仍会重试它们。
+
+其他路由当然会继续处理请求，而每一阶段都是又一次上游调用。没有返回图像的回答会跳过其 [`order`](#部署顺序优先级) 层级的其他部署，进入下一层级，然后是 `fallbacks`。开启[加权故障转移](#加权故障转移)时，在没有 `order` 层级的组里，它会转移到组内其他部署，最多 `max_fallbacks` 次（即使 `num_retries` 和 `RetryPolicy` 不会重试它）。有 `order` 层级时，加权故障转移只在最后才介入，正如那一节所述。拒绝会绕过加权故障转移，直接走组内的 [`content_policy_fallbacks`](./proxy/reliability.md#content-policy-violation-fallback)（如果有配置），否则进入下一个 `order` 层级，再到 `fallbacks`。经 `/chat/completions` 调用时，只返回文本的 Gemini 图像模型会返回正常响应。
+
+提供商可能已经持有（例如超时的）文件/批处理/视频/角色/容器创建请求永远不会被重试，无论 `num_retries` 或 `RetryPolicy` 怎么设置。参见 [Creates that time out are sent once](./proxy/reliability.md#creates-that-time-out-are-sent-once)。
 
 [**查看所有异常类型**](https://github.com/BerriAI/litellm/blob/ccda616f2f881375d4e8586c76fe4662909a7d22/litellm/types/router.py#L436)
 
@@ -1811,8 +1848,8 @@ router = Router(model_list=model_list, enable_pre_call_checks=True)
 
 ```python keep-model-ids
 """
-- Give a gpt-3.5-turbo model group with different context windows (4k vs. 16k)
-- Send a 5k prompt
+- Give a model group two deployments with different context windows (a 4k Azure deployment and a larger OpenAI one)
+- Send a prompt of about 40k tokens, too long for the 4k deployment
 - Assert it works
 """
 from litellm import Router
@@ -1820,7 +1857,7 @@ import os
 
 model_list = [
 	{
-		"model_name": "gpt-3.5-turbo",  # model group name
+		"model_name": "chat-model",  # model group name
 		"litellm_params": {  # params for litellm completion/embedding call
 			"model": "azure/chatgpt-v-2",
 			"api_key": os.getenv("AZURE_API_KEY"),
@@ -1833,9 +1870,9 @@ model_list = [
 		}
 	},
 	{
-		"model_name": "gpt-3.5-turbo",  # model group name
+		"model_name": "chat-model",  # model group name
 		"litellm_params": {  # params for litellm completion/embedding call
-			"model": "gpt-3.5-turbo-1106",
+			"model": "{{openai_small}}",
 			"api_key": os.getenv("OPENAI_API_KEY"),
 		},
 	},
@@ -1846,7 +1883,7 @@ router = Router(model_list=model_list, enable_pre_call_checks=True)
 text = "What is the meaning of 42?" * 5000
 
 response = router.completion(
-	model="gpt-3.5-turbo",
+	model="chat-model",
 	messages=[
 		{"role": "system", "content": text},
 		{"role": "user", "content": "Who was Alexander?"},
@@ -1936,14 +1973,14 @@ async def test_acompletion_caching_on_router_caching_groups():
 		litellm.set_verbose = True
 		model_list = [
 			{
-				"model_name": "openai-gpt-4o-mini",
+				"model_name": "openai-model",
 				"litellm_params": {
 					"model": "{{openai_small}}",
 					"api_key": os.getenv("OPENAI_API_KEY"),
 				},
 			},
 			{
-				"model_name": "azure-gpt-4o-mini",
+				"model_name": "azure-model",
 				"litellm_params": {
 					"model": "azure/chatgpt-v-2",
 					"api_key": os.getenv("AZURE_API_KEY"),
@@ -1959,11 +1996,11 @@ async def test_acompletion_caching_on_router_caching_groups():
 		start_time = time.time()
 		router = Router(model_list=model_list, 
 				cache_responses=True, 
-				caching_groups=[("openai-gpt-4o-mini", "azure-gpt-4o-mini")])
-		response1 = await router.acompletion(model="openai-gpt-4o-mini", messages=messages, temperature=1)
+				caching_groups=[("openai-model", "azure-model")])
+		response1 = await router.acompletion(model="openai-model", messages=messages, temperature=1)
 		print(f"response1: {response1}")
 		await asyncio.sleep(1) # add cache is async, async sleep for cache to get set
-		response2 = await router.acompletion(model="azure-gpt-4o-mini", messages=messages, temperature=1)
+		response2 = await router.acompletion(model="azure-model", messages=messages, temperature=1)
 		assert response1.id == response2.id
 		assert len(response1.choices[0].message.content) > 0
 		assert response1.choices[0].message.content == response2.choices[0].message.content
@@ -2100,7 +2137,7 @@ response = router.completion(
 ```python keep-model-ids
 from litellm import Router
 
-fallback_dict = {"gpt-4o-mini": "gpt-4.1"}
+fallback_dict = {"gpt-5.4-mini": "{{openai_large}}"}
 
 router = Router(model_list=model_list, 
                 default_litellm_params={"context_window_fallback_dict": fallback_dict})
@@ -2109,7 +2146,7 @@ user_message = "Hello, whats the weather in San Francisco??"
 messages = [{"content": user_message, "role": "user"}]
 
 # normal call 
-response = router.completion(model="gpt-4o-mini", messages=messages)
+response = router.completion(model="gpt-5.4-mini", messages=messages)
 
 print(f"response: {response}")
 ```

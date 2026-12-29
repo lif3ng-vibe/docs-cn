@@ -2485,5 +2485,190 @@
   "original": "#异步补全",
   "external": "https://docs.litellm.ai/docs/../src/pages/stream#异步补全",
   "reason": "anchor-pending-b8-b10"
+ },
+ {
+  "file": "docs/realtime.md",
+  "original": "/docs/live_sessions",
+  "external": "https://docs.litellm.ai/docs/live_sessions"
+ },
+ {
+  "file": "docs/realtime.md",
+  "original": "/docs/realtime_translation",
+  "external": "https://docs.litellm.ai/docs/realtime_translation"
+ },
+ {
+  "file": "docs/claude_code_context_management.md",
+  "original": "/docs/completion/drop_params#claude-code-and-codex-on-the-proxy",
+  "external": "https://docs.litellm.ai/docs/completion/drop_params#claude-code-and-codex-on-the-proxy"
+ },
+ {
+  "file": "docs/decisions.md",
+  "original": "./decisions/benchmark.md",
+  "external": "https://docs.litellm.ai/docs/decisions/benchmark"
+ },
+ {
+  "file": "docs/decisions.md",
+  "original": "./decisions/benchmark.md",
+  "external": "https://docs.litellm.ai/docs/decisions/benchmark"
+ },
+ {
+  "file": "docs/decisions.md",
+  "original": "./extraction.md",
+  "external": "https://docs.litellm.ai/docs/extraction"
+ },
+ {
+  "file": "docs/mcp_artifacts.md",
+  "original": "./artifacts/setup.md#enable-artifacts",
+  "external": "https://docs.litellm.ai/docs/artifacts/setup"
+ },
+ {
+  "file": "docs/mcp_artifacts.md",
+  "original": "./artifacts/setup.md#storage",
+  "external": "https://docs.litellm.ai/docs/artifacts/setup"
+ },
+ {
+  "file": "docs/mcp_artifacts.md",
+  "original": "./artifacts/files.md",
+  "external": "https://docs.litellm.ai/docs/artifacts/files"
+ },
+ {
+  "file": "docs/mcp_artifacts.md",
+  "original": "./artifacts/sharing.md",
+  "external": "https://docs.litellm.ai/docs/artifacts/sharing"
+ },
+ {
+  "file": "docs/mcp_artifacts.md",
+  "original": "./artifacts/sharing-limits.md",
+  "external": "https://docs.litellm.ai/docs/artifacts/sharing-limits"
+ },
+ {
+  "file": "docs/mcp_artifacts.md",
+  "original": "./artifacts/viewer.md",
+  "external": "https://docs.litellm.ai/docs/artifacts/viewer"
+ },
+ {
+  "file": "docs/mcp_artifacts.md",
+  "original": "./artifacts/setup.md#troubleshooting",
+  "external": "https://docs.litellm.ai/docs/artifacts/setup"
+ },
+ {
+  "file": "docs/subscriptions.md",
+  "original": "/docs/tutorials/openai_codex_byok",
+  "external": "https://docs.litellm.ai/docs/tutorials/openai_codex_byok"
+ },
+ {
+  "file": "docs/subscriptions.md",
+  "original": "/docs/tutorials/cursor_cli_subscription",
+  "external": "https://docs.litellm.ai/docs/tutorials/cursor_cli_subscription"
+ },
+ {
+  "file": "docs/skills_gateway.md",
+  "original": "./skills_gateway/github.md",
+  "external": "https://docs.litellm.ai/docs/skills_gateway/github"
+ },
+ {
+  "file": "docs/skills_gateway.md",
+  "original": "./skills_gateway/dashboard.md#upload-a-skill",
+  "external": "https://docs.litellm.ai/docs/skills_gateway/dashboard"
+ },
+ {
+  "file": "docs/skills_gateway.md",
+  "original": "./skills_gateway/api.md#upload-or-import",
+  "external": "https://docs.litellm.ai/docs/skills_gateway/api"
+ },
+ {
+  "file": "docs/skills_gateway.md",
+  "original": "./skills_gateway/gitlab.md",
+  "external": "https://docs.litellm.ai/docs/skills_gateway/gitlab"
+ },
+ {
+  "file": "docs/skills_gateway.md",
+  "original": "./skills_gateway/dashboard.md#review-a-submission",
+  "external": "https://docs.litellm.ai/docs/skills_gateway/dashboard"
+ },
+ {
+  "file": "docs/skills_gateway.md",
+  "original": "./skills_gateway/api.md#submissions-and-approval",
+  "external": "https://docs.litellm.ai/docs/skills_gateway/api"
+ },
+ {
+  "file": "docs/skills_gateway.md",
+  "original": "./skills_gateway/api.md#optional-security-scans",
+  "external": "https://docs.litellm.ai/docs/skills_gateway/api"
+ },
+ {
+  "file": "docs/skills_gateway.md",
+  "original": "./skills_gateway/dashboard.md#publish-a-new-version",
+  "external": "https://docs.litellm.ai/docs/skills_gateway/dashboard"
+ },
+ {
+  "file": "docs/skills_gateway.md",
+  "original": "./skills_gateway/dashboard.md#see-who-downloads-a-skill",
+  "external": "https://docs.litellm.ai/docs/skills_gateway/dashboard"
+ },
+ {
+  "file": "docs/skills_gateway.md",
+  "original": "./skills_gateway/claude_code.md",
+  "external": "https://docs.litellm.ai/docs/skills_gateway/claude_code"
+ },
+ {
+  "file": "docs/skills_gateway.md",
+  "original": "./skills_gateway/claude_code.md#api-reference",
+  "external": "https://docs.litellm.ai/docs/skills_gateway/claude_code"
+ },
+ {
+  "file": "docs/skills_gateway.md",
+  "original": "./skills_gateway/claude_code.md#skill-fields",
+  "external": "https://docs.litellm.ai/docs/skills_gateway/claude_code"
+ },
+ {
+  "file": "docs/skills_gateway.md",
+  "original": "./skills_gateway/claude_code.md#source-formats",
+  "external": "https://docs.litellm.ai/docs/skills_gateway/claude_code"
+ },
+ {
+  "file": "docs/skills_gateway.md",
+  "original": "./skills_gateway/discovery.md",
+  "external": "https://docs.litellm.ai/docs/skills_gateway/discovery"
+ },
+ {
+  "file": "docs/skills_gateway.md",
+  "original": "./skills_gateway/access.md",
+  "external": "https://docs.litellm.ai/docs/skills_gateway/access"
+ },
+ {
+  "file": "docs/skills_gateway.md",
+  "original": "/docs/skills_gateway/github_import?method=dashboard",
+  "external": "https://docs.litellm.ai/docs/skills_gateway/github_import?method=dashboard"
+ },
+ {
+  "file": "docs/skills_gateway.md",
+  "original": "/docs/skills_gateway/github_import?method=api",
+  "external": "https://docs.litellm.ai/docs/skills_gateway/github_import?method=api"
+ },
+ {
+  "file": "docs/autorouter_sdk.md",
+  "original": "/docs/providers",
+  "external": "https://docs.litellm.ai/docs/providers"
+ },
+ {
+  "file": "docs/autorouter_sdk.md",
+  "original": "./autorouter_sdk/classifiers.md",
+  "external": "https://docs.litellm.ai/docs/autorouter_sdk/classifiers"
+ },
+ {
+  "file": "docs/autorouter_sdk.md",
+  "original": "./autorouter_sdk/routing.md",
+  "external": "https://docs.litellm.ai/docs/autorouter_sdk/routing"
+ },
+ {
+  "file": "docs/autorouter_sdk.md",
+  "original": "./autorouter_sdk/evaluation.md",
+  "external": "https://docs.litellm.ai/docs/autorouter_sdk/evaluation"
+ },
+ {
+  "file": "docs/response_api.md",
+  "original": "./response_api_native_passthrough.md",
+  "external": "https://docs.litellm.ai/docs/response_api_native_passthrough"
  }
 ]

@@ -1,0 +1,43 @@
+[claude-code:unrecognized_model] {"model":"glm-5.3-flash[1m]","query_source":"sdk"}
+Wave 1 进行中（chunk1 diff 落译 + B5 整译 chunk1），supply_chain 新页已交付并抽查合格。B4.5/B5/B6/B7/B8/B9 的分片、diff、整译源与侧栏增量清单全部备好。等代理完成通知后继续下一波。
+
+**当前状态**：
+- 已完成：B4.5 侧栏 8 处挂载 + providers 侧栏整树对齐（216 id 与上游零差异）+ supply_chain 新页
+- 运行中：B45-diff-chunk1（10 页，含 config_settings 大表）、B5-whole-chunk1（10 页 providers 整译）
+- 排队：B4.5 余 2 新页 + 3 diff 分片；B5 余 3 整译分片 + 4 diff 分片
+
+预置的重复条目非本批引入，不动。已记下收尾待办：3 个新页落地后，把 chunk1 外指的 `local_quick_start`、`coordination_redis` 链接回化为站内链接。
+
+当前运行中：B45-chunk2（19 页 diff）、B5-whole-chunk1（10 页 providers 整译）。等通知继续。
+
+运行中：B5-whole-chunk1（providers 整译）、B4.5 两新页。队列：B45-chunk3/4、B5 余 6 分片。等通知。
+
+抽查合格（frontmatter/术语/组件保留/锚点映射齐全，bedrock 3102 行整页重译完成）。两个槽在跑：B4.5 两新页、B45-chunk3。等通知。
+
+运行中：B45-chunk3（19 页）、B45-chunk4 重跑（19 页）。B4.5 的 70 项中已完成约 45 项。等通知。
+
+progress.md 已更新 B4.5 行。等 chunk4 与 B5-whole-chunk2 通知后：B4.5 构建核验 → commit → push → 回帖。
+
+B4.5 静态扫描全净（70 文件，粗体闭合/标点零问题）。等 B5-whole-chunk2 完成即构建核验并提交 B4.5。
+
+B4.5 已 commit（b79665f9c）+ push + 回帖完成。当前双槽运行 B5-whole-chunk3 与 B5-diff-chunk1（47 页）。B5 余 4 个分片排队，预计 ~07:25 全部落地后合批构建验证。
+
+图片已随批移植（6 张），lyceum 链接已内化、外指条目移除（399 条）。运行中：B5-diff-chunk1（47 页）、B5-whole-chunk4（11 页）。后续 diff-2/3/4（140 页）排队。
+
+分片文件已修复，diff-chunk2（clarifai→，47 页）已启动。运行中：B5-whole-chunk4、B5-diff-chunk2。余 diff-chunk3/4 排队，预计 ~07:20 合批构建。
+
+虚惊——是我核对清单漏了 `.md` 后缀（同一段列表里 index.mdx/plugins.mdx 带后缀就“在”）。listdir 209 个文件含全部 31 个新页。一切正常。继续等 diff-chunk2/3。
+
+B5 回帖正文备好（构建结果与外指计数待构建后定稿）。等 diff-chunk3/4 完成即进入收官序列：构建 → commit → push → 回帖 → 临期收敛。
+
+diff-chunk3 完成（47/47，含 4 处如实跳过）。只剩 diff-chunk4（46 页）。它完成后：合批构建 → B5 commit/push/回帖 → 临期收敛。
+
+等待构建完成通知。
+
+构建进行中（编译阶段，0 错误）。等完成通知。
+
+progress.md 就绪。等第三次构建结果。
+
+等待第 4 次构建结果。
+
+第 5 次构建运行。预备 B6 侧栏编辑内容（构建绿并提交 B5 后应用）。等待结果。

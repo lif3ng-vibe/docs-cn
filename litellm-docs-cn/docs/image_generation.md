@@ -28,7 +28,7 @@ import os
 # set api keys 
 os.environ["OPENAI_API_KEY"] = ""
 
-response = image_generation(prompt="A cute baby sea otter", model="dall-e-3")
+response = image_generation(prompt="A cute baby sea otter", model="gpt-image-2.6-flare")
 
 print(f"response: {response}")
 ```
@@ -39,9 +39,9 @@ print(f"response: {response}")
 
 ```yaml showLineNumbers
 model_list:
-  - model_name: gpt-image-1 ### RECEIVED MODEL NAME ###
+  - model_name: gpt-image-2.5-flare ### RECEIVED MODEL NAME ###
     litellm_params: # all params accepted by litellm.image_generation()
-      model: azure/gpt-image-1 ### MODEL NAME sent to `litellm.image_generation()` ###
+      model: azure/gpt-image-2.5-flare ### MODEL NAME sent to `litellm.image_generation()` ###
       api_base: https://my-endpoint-europe-berri-992.openai.azure.com/
       api_key: "os.environ/AZURE_API_KEY_EU" # does os.getenv("AZURE_API_KEY_EU")
 
@@ -65,7 +65,7 @@ curl -X POST 'http://0.0.0.0:4000/v1/images/generations' \
 -H 'Content-Type: application/json' \
 -H "Authorization: Bearer $LITELLM_API_KEY" \
 -d '{
-    "model": "gpt-image-1",
+    "model": "gpt-image-2.5-flare",
     "prompt": "A cute baby sea otter",
     "n": 1,
     "size": "1024x1024"
@@ -77,7 +77,7 @@ curl -X POST 'http://0.0.0.0:4000/v1/images/generations' \
 
 ```python showLineNumbers
 from openai import OpenAI
-client = openai.OpenAI(
+client = OpenAI(
     api_key="sk-<your-litellm-api-key>",
     base_url="http://0.0.0.0:4000"
 )
@@ -85,7 +85,7 @@ client = openai.OpenAI(
 
 image = client.images.generate(
     prompt="A cute baby sea otter",
-    model="dall-e-3",
+    model="gpt-image-2.5-flare",
 )
 
 print(image)
@@ -124,17 +124,15 @@ print(image)
 
 - `model`: *string (optional)* 用于图像生成的模型，默认为 openai/gpt-image-1。
 
-- `n`: *int (optional)* 要生成的图像数量，取值必须在 1 到 10 之间。dall-e-3 仅支持 n=1。
+- `n`: *int (optional)* 要生成的图像数量，取值必须在 1 到 10 之间。
 
 - `quality`: *string (optional)* 生成图像的质量。
-  *   `auto`（默认值）会为给定模型自动选择最佳质量。
-  *   `gpt-image-1` 支持 `high`、`medium` 和 `low`。
-  *   `dall-e-3` 支持 `hd` 和 `standard`。
-  *   `dall-e-2` 仅提供 `standard` 一个选项。
+  *   `auto`（默认值）会为当前模型自动选择最佳质量。
+  *   OpenAI `gpt-image` 系列模型支持 `high`、`medium` 和 `low`，其中 2.5 与 2.6 系列还支持 `xhigh` 和 `max`。
 
-- `response_format`: *string (optional)* 生成图像的返回格式，取值必须为 url 或 b64_json。
+- `response_format`: *string (optional)* 生成图像的返回格式，取值必须为 url 或 b64_json。OpenAI 的 `gpt-image` 系列模型始终返回 `b64_json`，并会拒绝该参数，因此对这些模型可以省略该参数或设置 `drop_params=True`。
 
-- `size`: *string (optional)* 生成图像的尺寸。`gpt-image-1` 的取值必须为 `1024x1024`、`1536x1024`（横向）、`1024x1536`（纵向）或 `auto`（默认值）；`dall-e-2` 的取值必须为 `256x256`、`512x512` 或 `1024x1024`；`dall-e-3` 的取值必须为 `1024x1024`、`1792x1024` 或 `1024x1792`。
+- `size`: *string (optional)* 生成图像的尺寸。OpenAI `gpt-image` 系列模型可使用 `1024x1024`、`1536x1024`（横向）、`1024x1536`（纵向）或 `auto`（默认值）等尺寸。低于模型最小像素数的尺寸（例如 `512x512`）会被拒绝。
 
 - `timeout`: *integer* - 等待 API 响应的最长时间（秒），默认为 600 秒（10 分钟）。
 
@@ -142,7 +140,7 @@ print(image)
 
 - `api_base`: *string (optional)* - 调用模型所用的 API 端点。
 
-- `api_version`: *string (optional)* - （Azure 专用）本次调用使用的 API 版本；Azure 上的 dall-e-3 必须提供。
+- `api_version`: *string (optional)* - （Azure 专用）本次调用使用的 API 版本。
 
 - `api_key`: *string (optional)* - 用于请求认证与授权的 API 密钥。若未提供，则使用默认 API 密钥。
 
@@ -151,15 +149,18 @@ print(image)
 ### `litellm.image_generation()` 的输出
 
 ```python
-
 {
-    "created": 1703658209,
+    "created": 1797394566,
+    "background": "opaque",
     "data": [{
-        'b64_json': None, 
-        'revised_prompt': 'Adorable baby sea otter with a coat of thick brown fur, playfully swimming in blue ocean waters. Its curious, bright eyes gleam as it is surfaced above water, tiny paws held close to its chest, as it playfully spins in the gentle waves under the soft rays of a setting sun.', 
-        'url': 'https://oaidalleapiprodscus.blob.core.windows.net/private/org-ikDc4ex8NB5ZzfTf8m5WYVB7/user-JpwZsbIXubBZvan3Y3GchiiB/img-dpa3g5LmkTrotY6M93dMYrdE.png?st=2023-12-27T05%3A23%3A29Z&se=2023-12-27T07%3A23%3A29Z&sp=r&sv=2021-08-06&sr=b&rscd=inline&rsct=image/png&skoid=6aaadede-4fb3-4698-a8f6-684d7786b067&sktid=a48cca56-e6da-484e-a814-9c849652bcb3&skt=2023-12-26T13%3A22%3A56Z&ske=2023-12-27T13%3A22%3A56Z&sks=b&skv=2021-08-06&sig=hUuQjYLS%2BvtsDdffEAp2gwewjC8b3ilggvkd9hgY6Uw%3D'
+        "b64_json": "iVBORw0KGgoAAAANSUhEUgAA...",
+        "revised_prompt": None,
+        "url": None
     }],
-    "usage": {'prompt_tokens': 0, 'completion_tokens': 0, 'total_tokens': 0}
+    "output_format": "png",
+    "quality": "high",
+    "size": "1402x1122",
+    "usage": {"input_tokens": 12, "output_tokens": 1674, "total_tokens": 1686}
 }
 ```
 
@@ -170,14 +171,13 @@ print(image)
 from litellm import image_generation
 import os
 os.environ['OPENAI_API_KEY'] = ""
-response = image_generation(model='gpt-image-1', prompt="cute baby otter")
+response = image_generation(model='gpt-image-2.6-flare', prompt="cute baby otter")
 ```
 
 | 模型名称           | 函数调用                               | 所需环境变量                |
 |----------------------|---------------------------------------------|--------------------------------------|
-| gpt-image-1 | `image_generation(model='gpt-image-1', prompt="cute baby otter")` | `os.environ['OPENAI_API_KEY']`       |
-| dall-e-3 | `image_generation(model='dall-e-3', prompt="cute baby otter")` | `os.environ['OPENAI_API_KEY']`       |
-| dall-e-2 | `image_generation(model='dall-e-2', prompt="cute baby otter")` | `os.environ['OPENAI_API_KEY']`       |
+| gpt-image-2.6-flare | `image_generation(model='gpt-image-2.6-flare', prompt="cute baby otter")` | `os.environ['OPENAI_API_KEY']`       |
+| gpt-image-2.6-sunburst | `image_generation(model='gpt-image-2.6-sunburst', prompt="cute baby otter")` | `os.environ['OPENAI_API_KEY']`       |
 
 ## Azure OpenAI 图像生成模型
 
@@ -205,9 +205,8 @@ print(response)
 
 | 模型名称           | 函数调用                               |
 |----------------------|---------------------------------------------|
-| gpt-image-1 | `image_generation(model="azure/<your deployment name>", prompt="cute baby otter")` |
-| dall-e-3 | `image_generation(model="azure/<your deployment name>", prompt="cute baby otter")` |
-| dall-e-2 | `image_generation(model="azure/<your deployment name>", prompt="cute baby otter")` |
+| gpt-image-2.5-flare | `image_generation(model="azure/<your deployment name>", prompt="cute baby otter")` |
+| gpt-image-2.5-sunburst | `image_generation(model="azure/<your deployment name>", prompt="cute baby otter")` |
 
 ## Xinference 图像生成模型
 
@@ -303,9 +302,9 @@ print(f"response: {response}")
 ```python showLineNumbers
 response = litellm.image_generation(
     prompt="An olympic size swimming pool",
-    model="vertex_ai/imagegeneration@006",
-    vertex_ai_project="adroit-crow-413218",
-    vertex_ai_location="us-central1",
+    model="vertex_ai/gemini-3.1-flash-image",
+    vertex_ai_project="your-project-id",
+    vertex_ai_location="global",
 )
 print(f"response: {response}")
 ```

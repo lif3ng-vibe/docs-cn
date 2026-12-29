@@ -2,12 +2,22 @@ import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import Image from '@theme/IdealImage';
 import LiteLLMFlow from '@site/src/components/LiteLLMFlow';
+import GitHubSourceCard from '@site/src/components/GitHubSourceCard';
 
 # 智能体网关（A2A 协议）概览
 
-在 LiteLLM AI 网关上接入 A2A（Agent-to-Agent）智能体（agent），以 A2A 协议调用智能体，并在 LiteLLM 日志中追踪请求与响应记录。你还可以管理哪些团队、哪些密钥可以访问已接入的智能体。
+通过 LiteLLM 注册并调用 A2A 智能体（agent），控制哪些团队和密钥可以调用每个智能体，并在日志中查看请求与响应。
+
+使用 [Agent Identity](./proxy/agent_identity/overview.md) 可以把智能体接入 Okta 或 Microsoft Entra。对以 Okta Agent Identity 认证的模型请求，可以按[客户](./proxy/agent_identity/spend_tracking_customers.md)或[员工](./proxy/agent_identity/spend_tracking_internal_users.md)追踪花费。
 
 <LiteLLMFlow copyCommand={false} agentPrompt={false} highlight="A2A Agent" />
+
+<GitHubSourceCard
+  title="A2A 智能体网关源码"
+  path="litellm/a2a_protocol"
+  description="查看 LiteLLM 开源的 A2A 协议实现、提供商适配器与流式处理器。"
+  href="https://github.com/BerriAI/litellm/tree/main/litellm/a2a_protocol"
+/>
 
 | 功能 | 支持情况 |
 |---------|-----------|
@@ -75,7 +85,7 @@ curl -s http://localhost:4000/v1/agents \
 
 在 `config.yaml` 中声明的智能体不会存入数据库，因此无法在管理界面（Admin UI）中编辑或删除。要修改它们，请更改配置文件并重启网关。
 
-`agents` 键从下一个版本（`v1.95.0` 之后）开始才能被正确读取。更早的版本请使用 `agent_list`，并注意：在挂接了数据库的网关上，通过配置定义的智能体会被丢弃。
+`agents` 键自 <SinceVersion v="1.96.0" /> 起才能被正确读取。更早的版本请使用 `agent_list`，并注意：在挂接了数据库的网关上，通过配置定义的智能体会被丢弃。
 
 :::
 
@@ -83,7 +93,7 @@ curl -s http://localhost:4000/v1/agents \
 
 参阅[这份指南，将你的 Azure AI Foundry 智能体接入 LiteLLM 智能体网关](./providers/azure_ai_agents#litellm-a2a-网关)
 
-在当前 Foundry 门户中创建的智能体暴露的是 A2A 端点而非 Assistants API；注册这类智能体时，请按[基于 A2A 的 Foundry 智能体](./providers/azure_ai_agents#通过-a2a-使用-foundry-agent)所示，在 `agents:` 下配置 Entra 凭据。
+在当前 Foundry 门户中创建的智能体并不讲 Assistants API。你可以把它的名称当作模型、经由项目级 Responses API 来调用（见[通过 Responses API 使用 Foundry Agent](./providers/azure_ai_agents#通过-responses-api-使用-foundry-agent)），或者按[基于 A2A 的 Foundry 智能体](./providers/azure_ai_agents#通过-a2a-使用-foundry-agent)所示，把它的 A2A 端点注册到 `agents:` 下并配置 Entra 凭据。
 
 ### 添加 Vertex AI Agent Engine
 
@@ -137,7 +147,7 @@ LiteLLM 代理基于 **a2a-sdk 1.x** 路由 A2A 智能体，并可按智能体�
 
 ### 依赖项
 
-LiteLLM 代理的 A2A 路由需要 **a2a-sdk >= 1.1.0**（已包含在 `proxy` / `proxy-dev` 依赖组中）。如果你在自己的代码中调用智能体，请安装匹配的 SDK 版本：
+LiteLLM 代理的 A2A 路由需要 **a2a-sdk >= 1.1.0**（已包含在 `proxy` / `proxy-dev` 依赖组中）。如果你在自己的代码中调用智能体，就需要安装匹配的 SDK 版本：{/* keep-version-note */}
 
 ```bash
 pip install "a2a-sdk>=1.1.0,<2.0"
@@ -497,6 +507,7 @@ MCP 客户端可以通过一个虚拟工具获得同样的搜索能力。密钥�
 ```console title="在 /mcp-rest 上调用 agent_search" showLineNumbers
 $ curl -s -X POST http://localhost:4000/mcp-rest/tools/call \
     -H "Authorization: Bearer $KEY" \
+    -H "Content-Type: application/json" \
     -d '{"name":"agent_search","arguments":{"query":"check how many units are left in stock","top_k":1}}' \
   | jq -r '.content[0].text | fromjson'
 [

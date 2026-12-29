@@ -13,6 +13,7 @@ Reverse proxy and ingress configuration | 反向代理与入口配置 | reverse-
 Origin resolution order | 公网来源的解析顺序 | 公网来源的解析顺序
 Allowing additional first-party redirect_uri origins | 允许额外的第一方 redirect_uri 来源 | allowing-additional-first-party-redirect_uri-origins
 Why the same-origin check exists | 为什么要有同源校验 | 为什么要有同源校验
+Outbound OAuth endpoint validation and redirects | 出站 OAuth 端点校验与重定向 | outbound-oauth-endpoint-validation-and-redirects
 Machine-to-Machine (M2M) Auth | 机器对机器（M2M）认证 | 机器对机器m2m认证
 Setup | 配置 | 配置-1
 UI Setup | 界面配置 | 界面配置
@@ -21,6 +22,10 @@ Sending the token on a different header | 在其他请求头中携带令牌 | �
 How It Works | 工作原理 | 工作原理-1
 Test with Mock Server | 使用模拟服务器测试 | 使用模拟服务器测试
 Config Reference | 配置参考 | 配置参考
+Large OAuth Grants and Redis State | 大型 OAuth 授权与 Redis 状态 | large-oauth-grants-and-redis
+Configure Redis for OAuth state | 为 OAuth 状态配置 Redis | 为-oauth-状态配置-redis
+Raise reverse proxy limits for large callback redirects | 为大型回调重定向调高反向代理限制 | 为大型回调重定向调高反向代理限制
+Verify with proxy logs | 通过代理日志验证 | 通过代理日志验证
 Debugging OAuth | OAuth 调试 | oauth-调试
 Enable Debug Mode | 启用调试模式 | 启用调试模式
 Reading the Debug Response Headers | 读取调试响应头 | 读取调试响应头

@@ -28,8 +28,8 @@ import TabItem from '@theme/TabItem';
 每一行就是 [OpenAI 批处理文件格式](https://platform.openai.com/docs/guides/batch) 中的一个请求。每行都必须包含 `custom_id`、`method`、`url` 和 `body`：
 
 ```json showLineNumbers title="mydata.jsonl"
-{"custom_id": "request-1", "method": "POST", "url": "/v1/chat/completions", "body": {"model": "gpt-4o", "messages": [{"role": "system", "content": "You are a helpful assistant."}, {"role": "user", "content": "Hello world!"}], "max_tokens": 1000}}
-{"custom_id": "request-2", "method": "POST", "url": "/v1/chat/completions", "body": {"model": "gpt-4o", "messages": [{"role": "system", "content": "You are an unhelpful assistant."}, {"role": "user", "content": "Hello world!"}], "max_tokens": 1000}}
+{"custom_id": "request-1", "method": "POST", "url": "/v1/chat/completions", "body": {"model": "{{openai_large}}", "messages": [{"role": "system", "content": "You are a helpful assistant."}, {"role": "user", "content": "Hello world!"}], "max_completion_tokens": 1000}}
+{"custom_id": "request-2", "method": "POST", "url": "/v1/chat/completions", "body": {"model": "{{openai_large}}", "messages": [{"role": "system", "content": "You are an unhelpful assistant."}, {"role": "user", "content": "Hello world!"}], "max_completion_tokens": 1000}}
 ```
 
 <Tabs>
@@ -39,19 +39,30 @@ import TabItem from '@theme/TabItem';
 
 ```yaml showLineNumbers title="config.yaml"
 model_list:
-  - model_name: gpt-4o
+  - model_name: {{openai_large}}
     litellm_params:
-      model: openai/gpt-4o
+      model: openai/{{openai_large}}
       api_key: os.environ/OPENAI_API_KEY
+
+files_settings:
+  - custom_llm_provider: openai
+    api_key: os.environ/OPENAI_API_KEY
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY
 ```
 
 ```bash
 $ export OPENAI_API_KEY="sk-..."
+$ export LITELLM_MASTER_KEY="sk-$(openssl rand -hex 32)"
+$ printf 'Local proxy key: %s\n' "$LITELLM_MASTER_KEY"
 
 $ litellm --config config.yaml
 
 # RUNNING on http://0.0.0.0:4000
 ```
+
+另开一个终端，把 `LITELLM_API_KEY` 设为上面打印出来的本地代理密钥，然后执行下面列出的请求。
 
 **创建用于批处理补全的文件**
 
@@ -99,7 +110,7 @@ curl http://localhost:4000/v1/batches \
 
 ```python
 import litellm
-import os
+import os 
 import asyncio
 
 os.environ["OPENAI_API_KEY"] = "sk-.."
@@ -119,7 +130,7 @@ print("Response from creating file=", file_obj)
 
 ```python
 import litellm
-import os
+import os 
 import asyncio
 
 create_batch_response = await litellm.acreate_batch(
@@ -155,7 +166,7 @@ while True:
     )
     
     status = retrieved_batch.status
-    print(f"⏳ Batch status: {status}")
+    print(f"Batch status: {status}")
     
     if status == "completed" and retrieved_batch.output_file_id:
         print("✅ Batch complete. Output file ID:", retrieved_batch.output_file_id)
@@ -207,15 +218,15 @@ print("list_batches_response=", list_batches_response)
 
 ### 配置
 
-```yaml
+```yaml keep-model-ids
 model_list:
-  - model_name: gpt-4o-account-1
+  - model_name: openai-account-1
     litellm_params:
       model: openai/{{openai_large}}
       api_key: sk-account-1-key
       api_base: https://api.openai.com/v1
   
-  - model_name: gpt-4o-account-2
+  - model_name: openai-account-2
     litellm_params:
       model: openai/{{openai_large}}
       api_key: sk-account-2-key
@@ -223,7 +234,7 @@ model_list:
   
   - model_name: azure-batches
     litellm_params:
-      model: azure/{{openai_large}}
+      model: azure/gpt-5.6-terra
       api_key: azure-key-123
       api_base: https://my-resource.openai.azure.com
       api_version: "2024-02-01"
@@ -236,38 +247,38 @@ model_list:
 上传文件时若带有模型参数，LiteLLM 会把模型信息编码进文件 ID，后续所有操作都会自动使用对应的凭据。
 
 ```bash
-# 第 1 步：上传文件并指定模型
+# Step 1: Upload file with model
 curl http://localhost:4000/v1/files \
   -H "Authorization: Bearer $LITELLM_API_KEY" \
-  -H "x-litellm-model: gpt-4o-account-1" \
+  -H "x-litellm-model: openai-account-1" \
   -F purpose="batch" \
   -F file="@batch.jsonl"
 
-# 响应中包含编码后的文件 ID：
+# Response includes encoded file ID:
 # {
-#   "id": "file-bGl0ZWxsbTpmaWxlLUxkaUwzaVYxNGZRVlpYcU5KVEdkSjk7bW9kZWwsZ3B0LTRvLWFjY291bnQtMQ",
+#   "id": "file-bGl0ZWxsbTpmaWxlLUxkaUwzaVYxNGZRVlpYcU5KVEdkSjk7bW9kZWwsb3BlbmFpLWFjY291bnQtMQ",
 #   ...
 # }
 
-# 第 2 步：创建批处理，自动路由到 gpt-4o-account-1
+# Step 2: Create batch - automatically routes to openai-account-1
 curl http://localhost:4000/v1/batches \
   -H "Authorization: Bearer $LITELLM_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "input_file_id": "file-bGl0ZWxsbTpmaWxlLUxkaUwzaVYxNGZRVlpYcU5KVEdkSjk7bW9kZWwsZ3B0LTRvLWFjY291bnQtMQ",
+    "input_file_id": "file-bGl0ZWxsbTpmaWxlLUxkaUwzaVYxNGZRVlpYcU5KVEdkSjk7bW9kZWwsb3BlbmFpLWFjY291bnQtMQ",
     "endpoint": "/v1/chat/completions",
     "completion_window": "24h"
   }'
 
-# 批处理 ID 同样编码了模型信息：
+# Batch ID is also encoded with model:
 # {
-#   "id": "batch_bGl0ZWxsbTpiYXRjaF82OTIwM2IzNjg0MDQ4MTkwYTA3ODQ5NDY3YTFjMDJkYTttb2RlbCxncHQtNG8tYWNjb3VudC0x",
-#   "input_file_id": "file-bGl0ZWxsbTpmaWxlLUxkaUwzaVYxNGZRVlpYcU5KVEdkSjk7bW9kZWwsZ3B0LTRvLWFjY291bnQtMQ",
+#   "id": "batch_bGl0ZWxsbTpiYXRjaF82OTIwM2IzNjg0MDQ4MTkwYTA3ODQ5NDY3YTFjMDJkYTttb2RlbCxvcGVuYWktYWNjb3VudC0x",
+#   "input_file_id": "file-bGl0ZWxsbTpmaWxlLUxkaUwzaVYxNGZRVlpYcU5KVEdkSjk7bW9kZWwsb3BlbmFpLWFjY291bnQtMQ",
 #   ...
 # }
 
-# 第 3 步：获取批处理，自动路由到 gpt-4o-account-1
-curl http://localhost:4000/v1/batches/batch_bGl0ZWxsbTpiYXRjaF82OTIwM2IzNjg0MDQ4MTkwYTA3ODQ5NDY3YTFjMDJkYTttb2RlbCxncHQtNG8tYWNjb3VudC0x \
+# Step 3: Retrieve batch - automatically routes to openai-account-1
+curl http://localhost:4000/v1/batches/batch_bGl0ZWxsbTpiYXRjaF82OTIwM2IzNjg0MDQ4MTkwYTA3ODQ5NDY3YTFjMDJkYTttb2RlbCxvcGVuYWktYWNjb3VudC0x \
   -H "Authorization: Bearer $LITELLM_API_KEY"
 ```
 
@@ -281,10 +292,10 @@ curl http://localhost:4000/v1/batches/batch_bGl0ZWxsbTpiYXRjaF82OTIwM2IzNjg0MDQ4
 为每个请求单独指定模型，而不把模型编码进 ID。
 
 ```bash
-# 通过模型请求头创建批处理
+# Create batch with model header
 curl http://localhost:4000/v1/batches \
   -H "Authorization: Bearer $LITELLM_API_KEY" \
-  -H "x-litellm-model: gpt-4o-account-2" \
+  -H "x-litellm-model: openai-account-2" \
   -H "Content-Type: application/json" \
   -d '{
     "input_file_id": "file-abc123",
@@ -292,8 +303,8 @@ curl http://localhost:4000/v1/batches \
     "completion_window": "24h"
   }'
 
-# 或使用查询参数
-curl "http://localhost:4000/v1/batches?model=gpt-4o-account-2" \
+# Or use query parameter
+curl "http://localhost:4000/v1/batches?model=openai-account-2" \
   -H "Authorization: Bearer $LITELLM_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
@@ -302,8 +313,8 @@ curl "http://localhost:4000/v1/batches?model=gpt-4o-account-2" \
     "completion_window": "24h"
   }'
 
-# 列出指定模型的批处理
-curl "http://localhost:4000/v1/batches?model=gpt-4o-account-2" \
+# List batches for specific model
+curl "http://localhost:4000/v1/batches?model=openai-account-2" \
   -H "Authorization: Bearer $LITELLM_API_KEY"
 ```
 
@@ -337,33 +348,33 @@ curl http://localhost:4000/v1/batches \
 ### 完整的多账户示例
 
 ```bash
-# 上传文件到账户 1
+# Upload file to Account 1
 FILE_1=$(curl -s http://localhost:4000/v1/files \
-  -H "x-litellm-model: gpt-4o-account-1" \
+  -H "x-litellm-model: openai-account-1" \
   -F purpose="batch" \
   -F file="@batch1.jsonl" | jq -r '.id')
 
-# 上传文件到账户 2
+# Upload file to Account 2
 FILE_2=$(curl -s http://localhost:4000/v1/files \
-  -H "x-litellm-model: gpt-4o-account-2" \
+  -H "x-litellm-model: openai-account-2" \
   -F purpose="batch" \
   -F file="@batch2.jsonl" | jq -r '.id')
 
-# 在账户 1 上创建批处理（由编码文件 ID 自动路由）
+# Create batch on Account 1 (auto-routed via encoded file ID)
 BATCH_1=$(curl -s http://localhost:4000/v1/batches \
   -d "{\"input_file_id\": \"$FILE_1\", \"endpoint\": \"/v1/chat/completions\", \"completion_window\": \"24h\"}" | jq -r '.id')
 
-# 在账户 2 上创建批处理（由编码文件 ID 自动路由）
+# Create batch on Account 2 (auto-routed via encoded file ID)
 BATCH_2=$(curl -s http://localhost:4000/v1/batches \
   -d "{\"input_file_id\": \"$FILE_2\", \"endpoint\": \"/v1/chat/completions\", \"completion_window\": \"24h\"}" | jq -r '.id')
 
-# 获取两个批处理（自动路由到正确的账户）
+# Retrieve both batches (auto-routed to correct accounts)
 curl http://localhost:4000/v1/batches/$BATCH_1
 curl http://localhost:4000/v1/batches/$BATCH_2
 
-# 按账户列出批处理
-curl "http://localhost:4000/v1/batches?model=gpt-4o-account-1"
-curl "http://localhost:4000/v1/batches?model=gpt-4o-account-2"
+# List batches per account
+curl "http://localhost:4000/v1/batches?model=openai-account-1"
+curl "http://localhost:4000/v1/batches?model=openai-account-2"
 ```
 
 ### SDK 中使用模型路由
@@ -376,13 +387,13 @@ import asyncio
 file_obj = await litellm.acreate_file(
     file=open("batch.jsonl", "rb"),
     purpose="batch",
-    model="gpt-4o-account-1",  # Route to specific account
+    model="openai-account-1",  # Route to specific account
 )
 
 print(f"File ID: {file_obj.id}")
 # File ID is encoded with model info
 
-# Create batch - automatically uses gpt-4o-account-1 credentials
+# Create batch - automatically uses openai-account-1 credentials
 batch = await litellm.acreate_batch(
     completion_window="24h",
     endpoint="/v1/chat/completions",
@@ -404,7 +415,7 @@ batch2 = await litellm.acreate_batch(
     completion_window="24h",
     endpoint="/v1/chat/completions",
     input_file_id="file-regular-id",
-    model="gpt-4o-account-2",  # Explicit routing
+    model="openai-account-2",  # Explicit routing
 )
 ```
 
@@ -414,14 +425,14 @@ LiteLLM 使用 base64 把模型信息编码进文件与批处理 ID：
 
 ```
 Original:  file-abc123
-Encoded:   file-bGl0ZWxsbTpmaWxlLWFiYzEyMzttb2RlbCxncHQtNG8tdGVzdA
-           └─┬─┘ └──────────────────┬──────────────────────┘
-          prefix      base64(litellm:file-abc123;model,gpt-4o-test)
+Encoded:   file-bGl0ZWxsbTpmaWxlLWFiYzEyMzttb2RlbCxvcGVuYWktdGVzdA
+           └─┬─┘ └───────────────────────┬────────────────────────┘
+          prefix      base64(litellm:file-abc123;model,openai-test)
 
 Original:  batch_xyz789
-Encoded:   batch_bGl0ZWxsbTpiYXRjaF94eXo3ODk7bW9kZWwsZ3B0LTRvLXRlc3Q
-           └──┬──┘ └──────────────────┬──────────────────────┘
-           prefix       base64(litellm:batch_xyz789;model,gpt-4o-test)
+Encoded:   batch_bGl0ZWxsbTpiYXRjaF94eXo3ODk7bW9kZWwsb3BlbmFpLXRlc3Q
+           └──┬──┘ └────────────────────────┬────────────────────────┘
+           prefix       base64(litellm:batch_xyz789;model,openai-test)
 ```
 
 这种编码：
@@ -502,7 +513,7 @@ general_settings:
   max_batch_file_records: 1000
 ```
 
-记录数超过上限的 `purpose="batch"` 上传会被拒绝并返回 HTTP `413`，文件不会转发给提供商：
+记录数超过上限的 `purpose="batch"` 上传会被拒绝并返回 HTTP `413`，文件不会转发给提供商。
 
 ```json
 {
@@ -633,7 +644,7 @@ curl -X POST 'http://localhost:4000/key/generate' \
 
 只有代理管理员能设置或修改 `batch_enqueued_token_limit`。其他角色在密钥或团队请求中试图写入该项时会返回 `403`。
 
-密钥或团队设有排队 Token 限制后，批处理提交只受这份配额约束：
+密钥或团队设置了 `batch_enqueued_token_limit` 之后，批处理提交就只受排队 Token 配额约束，也就是这一配额加上下文的各个按模型限额：
 
 1. 客户端创建批处理时，LiteLLM 会按文件的预估 Token 数（输入 Token 加上每条记录的输出上限）占用配额。
 2. 如果配额装不下，LiteLLM 返回 `429` 并指明是排队 Token 限制，不把批处理提交给提供商。
@@ -644,17 +655,147 @@ curl -X POST 'http://localhost:4000/key/generate' \
 
 规划时有两点需要注意：
 
-- `disable_batch_input_file_rate_limiting` 和 `skip_batch_input_file_rate_limiting_for_providers` 优先生效。只要它们起作用，LiteLLM 就完全不做排队 Token 统计。
+- `disable_batch_input_file_rate_limiting` 和 `skip_batch_input_file_rate_limiting_for_providers` 优先生效。只要它们起作用，LiteLLM 就完全不做排队 Token 统计。它们不适用于配置了模型白名单的 API 密钥。
 - 对于 LiteLLM 始终未能观察到终态的批处理（例如只直接向提供商轮询的批处理），其预留额度会在 8 天后过期。
+
+#### 项目内按模型的限额
+
+<SinceVersion v="1.111.0" />
+
+当多个应用共用一个团队时，可以把每个应用作为一个独立的 project（项目）运行，并在项目 metadata 中设置 `model_batch_enqueued_token_limit`，限制每个应用在各个模型上能占用的排队 Token 数。
+
+```bash
+curl -X POST 'http://localhost:4000/project/update' \
+  -H "Authorization: Bearer $LITELLM_MASTER_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"project_id": "batch-app-project", "metadata": {"model_batch_enqueued_token_limit": {"gpt-5.5": 2000}}}'
+```
+
+项目中的每个密钥在同一个模型上共享一个计数器，因此自带 custom auth、会不断轮换 token 的调用方，最终也会撞上同一个限额。装不下的批处理会收到 `429`：
+
+```json
+{"error": {"message": "Batch enqueued token limit exceeded for project_model: batch-app-project:gpt-5.5. Batch requires 1221 tokens but only 779 enqueued tokens remaining out of 2000 enqueued token limit. Tokens free up as running batches complete or are cancelled.", "type": "throttling_error", "param": null, "code": "429"}}
+```
+
+批处理的计费方式：
+
+- 批处理会同时计入它路由到的模型，以及其记录的 `body.model` 中列出的每个受限模型。没有 `body.model` 的记录，则计入批处理所路由到的模型。
+- 托管文件（上传时带 `target_model_names`）只计入批处理所路由到的模型，因为 LiteLLM 在上传时就会把记录改写成部署（deployment）模型。
+- 解析到同一个模型组（model group）的各个名称（例如别名与其模型组，或某个部署 ID）会共享一个计数器，取其中最严格的限额。`-latest` 模型名按它所指向模型的限额计费；`gpt-5.5-2026-04-23` 这类带日期的快照按其不带日期名称的限额计费。
+- Token 的退还方式与密钥和团队配额相同：要么在 LiteLLM 返回显示批处理已进入终态的响应时，要么在 8 天后。
+- 只有在所有代理实例都运行过支持该功能的版本之后再设置项目限额，回滚之前也要牢记这一点。运行旧版本、正在服务批处理终态的实例只会退还密钥和团队配额；它漏退的项目 Token 会一直被占用，直到该项目和模型下没有任何批处理预留满 8 天。因此一个持续发送批处理的项目会持续占用这些 Token。如果这占满了项目限额，就需要调大限额腾出空间。
+
+与其他限额如何叠加：
+
+- 如果密钥/团队还设有 `batch_enqueued_token_limit`，批处理必须同时满足所有配额，其他批处理限额不再参与（如上文所述）。
+- 如果没有密钥或团队级的限制，且批处理路由到的模型与其记录中列出的所有模型都由项目限额约束，那么按分钟的批处理限额（密钥、团队、用户和最终用户的 TPM/RPM，加上项目的按模型 TPM、ITPM 和 OTPM）对该批处理都视同不存在。每日 `tpd_limit` 上限仍然生效。
+- 只要其中任何一个模型没有项目限额，批处理就要在项目预留之外，再受常规批处理限额约束。
+
+只有代理管理员能在项目上设置或修改 `model_batch_enqueued_token_limit`，团队管理员尝试这样做会收到 `403`。每个取值都必须是正整数，否则 `/project/new` 和 `/project/update` 都会返回 `400`；如果项目的模型配额总和会超过该模型的[共享池](#每个模型的共享池)，这两个接口同样返回 `400`。
+
+该限额作用于请求能解析到项目的调用方：
+
+- 使用 custom auth 时，请在 `general_settings` 下配置 `custom_auth_run_common_checks: true`，这样 LiteLLM 才会加载项目的 metadata。
+- 原生 JWT 鉴权不会分配项目，因此 JWT 调用方不受该限额约束。
+
+#### 每个模型的共享池
+
+<SinceVersion v="1.114.0" />
+
+要把所有调用方的排队 Token 合在一起设上限（即同一个模型上的所有调用方），请在该模型 `model_list` 条目的 `model_info` 下设置 `batch_enqueued_token_limit`。调用该模型的每个密钥、每个团队和每个项目都从同一个池里取额度：
+
+```yaml showLineNumbers title="config.yaml"
+model_list:
+  - model_name: {{openai_large}}
+    litellm_params:
+      model: openai/{{openai_large}}
+      api_key: os.environ/OPENAI_API_KEY
+    model_info:
+      batch_enqueued_token_limit: 2000
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY
+  database_url: os.environ/DATABASE_URL
+  coordination_redis:
+    host: os.environ/REDIS_HOST
+    port: os.environ/REDIS_PORT
+```
+
+该配置放在 `model_info` 里，因此 LiteLLM 永远不会把它发给提供商。同一个模型组的多个部署都设置了它时，取最小值。只通过通配路由（wildcard routing，如 `openai/*`）提供的模型会从该路由的池里取额度，除非另有具名的 `model_list` 条目在服务它。
+
+为该模型上传一个批处理输入文件，然后创建批处理：
+
+```bash
+curl http://localhost:4000/v1/files \
+  -H "Authorization: Bearer $LITELLM_API_KEY" \
+  -H "x-litellm-model: {{openai_large}}" \
+  -F purpose="batch" \
+  -F file="@batch.jsonl"
+
+curl http://localhost:4000/v1/batches \
+  -H "Authorization: Bearer $LITELLM_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"input_file_id": "file-abc123", "endpoint": "/v1/chat/completions", "completion_window": "24h"}'
+```
+
+池里剩余额度装不下的批处理会收到 `429`，报错信息会点名对应模型，即使调用方没有其他批处理限制也一样。当某个团队的 1224 Token 批处理还在排队时，另一个团队提交同样的批处理会得到：
+
+```json
+{"error": {"message": "Batch enqueued token limit exceeded for model: {{openai_large}}. Batch requires 1224 tokens but only 776 enqueued tokens remaining out of 2000 enqueued token limit. Tokens free up as running batches complete or are cancelled.", "type": "throttling_error", "param": null, "code": "429"}}
+```
+
+只要任何一个模型设置了池，每次创建批处理都会下载并统计其输入文件，无论调用方是否有其他批处理限制。`disable_batch_input_file_rate_limiting` 和 `skip_batch_input_file_rate_limiting_for_providers` 仍然不做这次读取，被它们跳过的批处理不会计入任何池。但对配置了模型白名单的 API 密钥，它们完全不会跳过（这种情况下批处理始终会计入池）。在池已就绪的情况下，某个选择退出的设置第一次跳过批处理时，每个 worker 都会记录一条警告。通过提供商透传创建的批处理（例如 [`/openai_passthrough/v1/batches`](./pass_through/openai_passthrough.md)）永不计入池。
+
+池通过负责限流的那个 Redis 共享：优先是 `general_settings.coordination_redis`（来自配置文件或保存在 Admin UI 里），其次是 `litellm_settings` 下的 Redis `cache`，再次是由 `REDIS_HOST` 和 `REDIS_PORT` 或 `REDIS_URL` 环境变量指定的 Redis（参见 [Redis 与 Valkey 缓存](./proxy/caching_redis.md)）。只要有其中之一，池就会在所有代理实例和 worker 之间共享。仅在 `router_settings` 里指定的 Redis 主机不参与共享。没有 Redis、或 Redis 调用失败时，各 worker 各自持有自己的池，实际限额等于池大小乘以 worker 数。如果 Redis 只由 `REDIS_*` 环境变量指定，且启动时没有响应，各 worker 会保留自己的池，直到代理重启。保存在 Admin UI 里的 `coordination_redis` 会在下次重启时生效。没有 Redis 时，只有做出批处理预留的那个 worker 能退还 Token，因此由另一个 worker 服务终态的批处理会一直保持计费状态，直到 8 天后预留过期；而重启会清空所有预留，即便那些批处理仍在运行。
+
+批处理的计费方式：
+
+- 批处理所路由到的模型会从自己的池里一次性扣除整个批处理，而每条记录则从服务它的那个模型的池里扣除各自的 Token。与项目限额不同，`-latest` 名称或带日期的快照不会计入其不带日期名称的池。
+- 当 LiteLLM 返回显示批处理已进入终态的响应时，Token 会被退还。否则每笔预留都在做出 8 天后过期，不管池还多忙。
+- 只有当每个代理实例都运行 v1.114.0 或更高版本后，才能添加池和团队配额，回滚之前也要牢记这一点。服务批处理终态的旧版本实例会跳过池和团队配额的 Token 退还，对应 Token 会继续被占用 8 天。
+
+与其他限额如何叠加：
+
+- 由于池由所有调用方共享，它不会解除按分钟（TPM 与 RPM）或每日的批处理限额。
+- 密钥或团队级的 `batch_enqueued_token_limit`，或覆盖该批处理的项目限额，仍然会解除上文列出的那些限额，同时批处理还必须落在池的范围之内。
+
+#### 团队内按模型的配额
+
+<SinceVersion v="1.114.0" />
+
+要在多个团队之间切分一个池，可以在团队 metadata 中设置 `model_batch_enqueued_token_limit`，限制每个团队在每个模型上能占用的排队 Token 数。它的取值与项目所用的一样，是模型名到正整数的映射：
+
+```bash
+curl -X PATCH 'http://localhost:4000/team/<team-b-id>' \
+  -H "Authorization: Bearer $LITELLM_MASTER_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"metadata": {"model_batch_enqueued_token_limit": {"{{openai_large}}": 800}}}'
+```
+
+`PATCH /team/{team_id}` 只是把这份映射合并进团队的其他 metadata。`POST /team/update` 则会整体替换 `metadata` 对象，因此使用它时，团队想保留的每个 metadata 键都要一并传回，包括团队级的 `batch_enqueued_token_limit`（如果有）。
+
+配额只是限制团队本身，并不预留容量，因此团队 B 的 800 不会从其他团队那里扣走任何额度。超出团队配额的批处理会收到 `429`，报错信息点名 `team_model: <team_id>:{{openai_large}}`（项目限额则点名 `project_model:`）。它的计费方式与[项目限额](#项目内按模型的限额)相同，Token 的退还方式与池相同。
+
+当模型设有池时，如果各团队的配额加总超过池的大小，`/team/new`、`/team/update` 和 `PATCH /team/{team_id}` 都会返回 `400`，并且不会保存任何内容。若团队 A 已有 1500，上面的请求会得到：
+
+```json
+{"error": {"message": "Team allocations in model_batch_enqueued_token_limit for model {{openai_large}} would add up to 2300 enqueued tokens, over the model's model_info.batch_enqueued_token_limit pool of 2000. Lower this team's allocation or another team's first.", "type": "invalid_request_error", "param": null, "code": "400"}}
+```
+
+团队配额与项目配额分别汇总，项目的配额不会对照其所在团队的配额做任何校验。每次只校验请求新增或调大的那部分配额，所以调小配额总是能成功，即使总量已经超过池。同时保存的两个请求各自只对照此前已保存的配额做校验，因此它们加总可能越过池。共享同一个通配池的多个模型，其配额会全部加在一起。池可以新增或缩小，已保存的配额不会因此重新校验，但每次创建批处理仍然必须装得进池。
+
+团队配额只限制该团队的批处理。它完全不会像团队级 `batch_enqueued_token_limit` 那样解除该团队本应受的按分钟或每日批处理限额，因此那些限额依然生效。
+
+只有代理管理员能在团队上设置或修改 `model_batch_enqueued_token_limit`，其他角色会收到 `403`。每个取值都必须是正整数（否则 `/team/new`、`/team/update` 和 `PATCH /team/{team_id}` 都会返回 `400`）。在 v1.114.0 之前，LiteLLM 会直接忽略团队上的这个键，那时组织管理员或有权限编辑团队 metadata 的团队管理员可以保存它。在那段时间保存下来的值，现在会限制该团队的批处理，并在新增或调大其他团队配额时计入总量。因此升级之前请先检查团队 metadata。
 
 ### 运行行为
 
 | 行为 | 运行影响 |
 | --- | --- |
-| 统计基于提交的文件 | 批处理 TPM 和 RPM 计数不会与提供商的最终用量对账。最终成本追踪单独进行。 |
-| 完整文件无法下载或评估 | LiteLLM 记录错误并提交批处理，但不计入 TPM 或 RPM。如果你的部署（deployment）需要严格执行限流，请监控这类错误。 |
+| 统计基于提交的文件 | 批处理 TPM 和 RPM 计数不会与提供商的实际用量对账。最终成本追踪单独进行。 |
+| 完整文件无法下载或评估 | LiteLLM 会记录错误并提交批处理，不计入 TPM、RPM，也不占用任何排队 Token 限制或池。如果你们的部署（deployment）需要严格执行限流，请特别留意这类错误。 |
 | 未配置适用的速率限制 | LiteLLM 会直接提交批处理，不为了限流统计而下载文件。 |
-| API 密钥配置了模型白名单 | LiteLLM 会在提交前读取文件并校验每个 `body.model`。 |
+| API 密钥配置了模型白名单 | LiteLLM 会在提交前读取文件并校验每一个 `body.model`。 |
 
 ### 跳过输入文件预读
 
@@ -672,7 +813,7 @@ general_settings:
 
 提供商专属选项使用所选路由上配置的提供商，不会采用客户端传入的 `custom_llm_provider` 值。
 
-对于配置了模型白名单的 API 密钥，LiteLLM 仍须读取文件来校验每个 `body.model` 值。这种情况下，上述设置只跳过 TPM 和 RPM 计数更新，文件下载与模型校验照常进行。
+对于配置了模型白名单的 API 密钥，LiteLLM 仍须读取文件来校验每个 `body.model` 值，因此上述设置完全不起作用。这类批处理仍会计入 TPM、RPM、排队 Token 限制以及池。密钥的白名单指它自己的 `models` 列表或访问组（access groups）；团队的模型列表不算数，所以上述设置照样会跳过没有自带列表的密钥发出的批处理，即使该密钥所属团队的模型列表里有模型也一样。
 
 以下选项不受支持：
 
@@ -683,7 +824,7 @@ general_settings:
 
 ## Batches API 成本追踪的工作方式
 
-✨ **企业版功能**：自动化批处理成本追踪需要 LiteLLM 企业版许可。
+**企业版**：自动化批处理成本追踪需要 LiteLLM 企业版许可。
 
 对于托管批处理，LiteLLM 会在后台监控提供商侧的作业。当作业进入终态时，LiteLLM 会：
 
@@ -699,4 +840,4 @@ general_settings:
 
 批处理成本追踪不会改动提交时预留的 TPM 或 RPM 计数，这些计数仍基于上文的输入文件计算方式。
 
-## [Swagger API 参考](https://docs.litellm.ai/api-reference/#/batch)
+## [API 参考](https://docs.litellm.ai/api-reference/#tag/batch)

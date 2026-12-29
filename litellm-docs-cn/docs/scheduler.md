@@ -67,7 +67,7 @@ curl -X POST 'http://localhost:4000/chat/completions' \
 -H 'Content-Type: application/json' \
 -H "Authorization: Bearer $LITELLM_API_KEY" \
 -D '{
-    "model": "gpt-3.5-turbo-fake-model",
+    "model": "{{openai_small}}-fake-model",
     "messages": [
         {
         "role": "user",
@@ -106,6 +106,56 @@ print(response)
 
 </TabItem>
 </Tabs>
+
+### Priority 请求头
+
+把 `x-litellm-priority` 请求头设为一个整数，即可设置调度器请求队列的优先级，适合那些加请求头比加请求体字段更方便的客户端。数值越小，优先级越高。该请求头会覆盖请求体中的 `priority`；如果它的值不是整数，会得到与请求体 `priority` 非法时相同的 400 错误。空请求头视同未设置。开启 `drop_params` 时，非整数的请求头值会被忽略，改用请求体 `priority` 或 `default_priority`。 <SinceVersion v="1.109.0" />
+
+代理在 chat completions 与 text completions 路由上读取该请求头，例如 `/v1/chat/completions`、`/v1/completions` 以及 Azure 风格的 `/openai/deployments/{model}/chat/completions`，前提是请求由 router 处理。它也会在 `/queue/chat/completions` 上读取。其他路由——如 `/v1/responses`、`/v1/messages`、`/v1/embeddings` 与 `/cursor/chat/completions`——会忽略该请求头；以 `litellm --model` 启动且不带配置文件的代理同样忽略。
+
+<Tabs>
+<TabItem value="curl" label="curl">
+
+```bash
+curl -X POST 'http://localhost:4000/v1/chat/completions' \
+-H 'Content-Type: application/json' \
+-H "Authorization: Bearer $LITELLM_API_KEY" \
+-H 'x-litellm-priority: 0' \
+-d '{
+    "model": "{{openai_small}}",
+    "messages": [
+        {
+        "role": "user",
+        "content": "what is the meaning of the universe?"
+        }],
+    "priority": 5
+}'
+```
+
+</TabItem>
+<TabItem value="openai-sdk" label="OpenAI SDK">
+
+```python
+import openai
+
+client = openai.OpenAI(
+    api_key="anything",
+    base_url="http://localhost:4000/v1"
+)
+
+response = client.chat.completions.create(
+    model="{{openai_small}}",
+    messages=[{"role": "user", "content": "Write a short poem"}],
+    extra_headers={"x-litellm-priority": "0"},
+)
+
+print(response)
+```
+
+</TabItem>
+</Tabs>
+
+响应中也可以携带名为 `x-litellm-priority` 的请求头。在 `/queue/chat/completions` 上，它承载请求入队时使用的优先级。开启动态限流器后，每个非流式响应（包括 429）都会携带该密钥的优先级档位，例如 `premium` 或 `default`。该档位来自密钥元数据中的 `priority`，与这里的调度器队列优先级是两回事，不要把它当作请求头发回来。
 
 ## 进阶：Redis 缓存
 
@@ -146,7 +196,7 @@ except Exception as e:
 
 ```yaml
 model_list:
-    - model_name: gpt-3.5-turbo-fake-model
+    - model_name: {{openai_small}}-fake-model
       litellm_params:
         model: {{openai_small}}
         mock_response: "hello world!" 
@@ -172,7 +222,7 @@ curl -X POST 'http://localhost:4000/queue/chat/completions' \
 -H 'Content-Type: application/json' \
 -H "Authorization: Bearer $LITELLM_API_KEY" \
 -D '{
-    "model": "gpt-3.5-turbo-fake-model",
+    "model": "{{openai_small}}-fake-model",
     "messages": [
         {
         "role": "user",

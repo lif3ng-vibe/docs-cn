@@ -38,5 +38,5 @@ LiteLLM Proxy - Walk through MCP Gateway | LiteLLM 代理 MCP 网关导览 | lit
 LiteLLM Python SDK MCP Bridge | LiteLLM Python SDK MCP 桥接 | litellm-python-sdk-mcp-桥接
 1. List Available MCP Tools | 1. 列出可用的 MCP 工具 | 1-列出可用的-mcp-工具
 2. List and Call MCP Tools | 2. 列出并调用 MCP 工具 | 2-列出并调用-mcp-工具
-How `litellm.experimental_mcp_client.call_openai_tool` works | `litellm.experimental_mcp_client.call_openai_tool` 的工作原理 | litellmexperimental_mcp_clientcallopopenai_tool-的工作原理
+How `litellm.mcp_client.call_openai_tool` works | `litellm.mcp_client.call_openai_tool` 的工作原理 | litellmmcp_clientcallopopenai_tool-的工作原理
 FAQ | 常见问题（FAQ） | 常见问题faq
