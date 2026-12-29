@@ -1,0 +1,61 @@
+---
+title: 聊天应用
+description: 基于会话授权的聊天连接器与发送者关联，部署命令则使用常规的 OpenShip 权限。
+---
+
+聊天应用（Chat apps）的变更使用已登录用户的会话。Bearer 令牌无法创建、启用或关联连接器。MCP 只通过常规的 `settings:read` 权限与工作区范围暴露连接状态与设置指引。工作区管理员安装连接器；每个聊天发送者自行批准自己的访问。提供方设置与命令参见 [Chat apps 指南](/docs/dashboard/chat-apps)。
+
+## 设置与关联
+
+`GET /api/chat-apps` 返回工作区连接、调用方的关联状态与工作区 ID，不含凭据。`GET /api/chat-apps/setup?provider=slack&purpose=commands` 会准备好既有的连接表单，返回其字段、步骤以及一个绑定工作区的设置链接。可选的 `transport` 选择 `outbound` 或 `webhook`；Teams 要求 `webhook`。准备设置不会创建任何东西。内置助手会渲染一个内联的 **Connect** 动作，在打开共享表单之前先检查当前工作区与已登录用户的管理权限。
+
+创建一个处于暂停状态的连接器需要受支持的 `provider`、确切的 `channelIds` 与该提供方的凭据。可选的 `purpose` 为 `assistant`、`commands`（API 默认值）或 `both`。角色在命令分发时强制生效；选择 `assistant` 或 `both` 也允许在该连接器上进行助手会话。每个发送者仍须以已批准的 Assistant 访问权限连接自己的智能体。凭据只写（write-only），并在 OpenShip 数据库中加密存储。Bot 的连接不会安装或联系 Mindwire；只有显式连接的助手才使用 Assistant 运行时。更新其启用状态或 bot 角色需要当前的 `revision`；过期的 revision 会被拒绝。`PATCH /:id/purpose` 更改角色并使先前的聊天绑定失效。
+
+`GET /:id/configuration` 只向工作区所有者或管理员返回可编辑的设置，绝不返回凭据。`PUT /:id/configuration` 接受与创建时相同的设置（`provider` 除外），外加当前的 `revision` 与必填的 `purpose`。提供方保持固定。发送空的 `credentials` 对象可保留已保存的凭据；也可以只包含要替换的值。名称、角色、目标 ID 与传输方式经由同一条连接器更新路径保存。在更改提供方设置之前 bot 会先暂停，若更新无法确认则保持暂停。相同 revision 的并发保存不可能同时成功。
+
+`transport` 对 Slack、Discord 与 Telegram 默认为 `outbound`，对 Teams 默认为 `webhook`。outbound 接收器运行在 OpenShip 内，不需要公网 API URL；webhook 则要求公网 HTTPS。Slack outbound 使用带 `connections:write` 的 `credentials.appToken` 以及 `botToken`；Discord 与 Telegram outbound 只用 bot 令牌，不需要 webhook 密钥或签名密钥。Teams 拒绝 outbound 模式。outbound 视图会暴露打码后的 `receiver` 状态与错误；其 `webhookUrl` 为空。
+
+已签名的聊天命令会创建一个短时效的关联质询。`POST /pairing` 启动共享的 MCP OAuth 同意流程。`POST /pairing/complete` 以 PKCE 交换授权码，并校验原始会话与工作区。它返回一条验证命令，必须由原来的聊天发送者在同一会话中发送。仅靠浏览器回调并不能关联账号。
+
+## 原生命令
+
+`POST /:id/commands/sync` 接受 `{ revision }`，并要求对已启用的连接器持有所有者/管理员会话。它复用配置更新的闸门：OpenShip 把当前按角色过滤后的命令目录发布到 Telegram 或 Discord。启用状态的保存与启用 bot 都会执行同样的同步。提供方失败会让本地命令闸门保持暂停。暂停不需要提供方或助手连接。
+
+Slack 别名通过同一次更新准备；其注册信息位于 Slack 应用清单中。原生命令别名与 Discord 子命令会归一化为既有的命令事件。它们保留发送者白名单、账号同意、租户隔离、授权、幂等性与部署确认。
+
+## 投递与执行
+
+提供方套接字、Telegram 轮询与 webhook 校验均由 OpenShip 掌管。两种传输方式使用相同的提供方解码器、目标白名单与加密收件箱。数据库会在多个 API 副本之间为每个连接器选出唯一的 outbound 接收器。过期或暂停的接收器无法把消息加入队列，且每个事件在确认前都会去重。outbound 连接器会拒绝其 webhook 路由。
+
+Webhook 签名在解析或入队之前先对原始字节进行校验：Slack 的 HMAC 与时间戳、Discord 的 Ed25519 与时间戳、Telegram 的密钥，以及 Microsoft Bot Framework 的 JWT（使用所配置的租户、应用与服务 URL）。只有通过校验且被允许的事件才会到达既有的命令分发器。
+
+命令使用已关联用户的常规 OAuth 授权与既有的路由分发器。重新部署与重启要求一个有时效的确认，绑定到发送者、会话、连接器 revision 与活跃部署。持久化的执行回执在投递重试时防止重放。结果不确定的执行不会被自动再次运行；请先查看部署历史再下发下一条命令。
+
+## HTTP 端点
+
+`PATCH /:id/assistant-policy` 接受 `{ enabled, revision }`，并要求工作区管理员会话。它允许在该连接器上进行助手消息，但不会连接任何发送者的智能体。`PUT /:id/assistant` 接受已登录用户的 `identityId`、其 `revision` 与 `enabled`。启用还要求 `provider` 与可选的 `model`、一个已启用且访问获批的 Assistant，以及一个已连接的原生智能体。不能配置其他用户的身份。过期的 revision 会失败且不做任何更改。
+
+助手消息使用既有的 Assistant 运行时与授权；命令操作保留各自的 Chat 授权。会话绑定到当前的身份与连接器 revision，以及提供方的工作区、发送者、频道与线程。持久化回执先于执行落库，并存储加密的待回复上下文，使被回收的提供方租约观察到原始轮次而不是重放它。
+
+{/* api-operations:start */}
+
+| 操作 | REST API |
+| --- | --- |
+| 读取工作区的聊天连接器，而不启动助手。 | `GET /api/chat-apps`<br />`settings:read` · 桌面端、自托管、Cloud |
+| 为 `provider`、可选的 `purpose` 与 `transport` 准备既有的连接表单。返回绑定工作区的设置指引，不创建连接器也不授予权限。 | `GET /api/chat-apps/setup`<br />`settings:read` · 桌面端、自托管、Cloud |
+| 以加密的提供方凭据保存一个暂停状态的连接器；要求工作区管理员会话。outbound 连接在本地即可工作；webhook 连接要求公网 HTTPS。 | `POST /api/chat-apps`<br />`settings:write` · 桌面端、自托管、Cloud |
+| 用当前连接器 revision 启用或暂停命令。暂停会先关闭本地命令闸门，然后再停止接收器。 | `PATCH /api/chat-apps/:id`<br />`settings:write` · 桌面端、自托管、Cloud |
+| 读取可编辑的 bot 设置，不含提供方凭据；要求在连接器所在工作区持有所有者或管理员会话。 | `GET /api/chat-apps/:id/configuration`<br />`settings:read` · 桌面端、自托管、Cloud |
+| 用当前 revision 保存名称、bot 角色、允许的目标、传输方式与可选的替换凭据。提供方更新失败会暂停连接器。 | `PUT /api/chat-apps/:id/configuration`<br />`settings:write` · 桌面端、自托管、Cloud |
+| 移除加密的提供方凭据与已关联的 OpenShip 授权。 | `DELETE /api/chat-apps/:id`<br />`settings:write` · 桌面端、自托管、Cloud |
+| 只断开已登录用户的聊天身份及其 OpenShip 授权。 | `POST /api/chat-apps/:id/unlink`<br />`settings:write` · 桌面端、自托管、Cloud |
+| 用当前连接器 revision 允许或暂停助手聊天；要求工作区管理员会话。 | `PATCH /api/chat-apps/:id/assistant-policy`<br />`settings:write` · 桌面端、自托管、Cloud |
+| 用当前连接器 revision 选择 Assistant、部署命令或组合型 bot；要求工作区管理员会话。 | `PATCH /api/chat-apps/:id/purpose`<br />`settings:write` · 桌面端、自托管、Cloud |
+| 用其当前身份 revision 与已批准的 Assistant 访问权限，连接或断开已登录发送者自己的助手。 | `PUT /api/chat-apps/:id/assistant`<br />`settings:write` · 桌面端、自托管、Cloud |
+| 为一个绑定发送者、短时效的聊天质询启动常规 MCP 同意流程。 | `POST /api/chat-apps/pairing`<br />`settings:write` · 桌面端、自托管、Cloud |
+| 以绑定会话的 PKCE 交换同意码，并返回一条发送者验证命令。 | `POST /api/chat-apps/pairing/complete`<br />`settings:write` · 桌面端、自托管、Cloud |
+| 仅重定向到 OpenShip 设置；授权码交换与发送者验证仍各自单独进行。 | `GET /api/chat-apps/callback`<br />`Handler authentication` · 桌面端、自托管、Cloud |
+| 在加密入队之前校验原始提供方签名与目标白名单。 | `POST /api/chat-apps/webhooks/:id`<br />`Handler authentication` · 桌面端、自托管、Cloud |
+| 用当前 revision 为已启用的连接器刷新原生命令定义。Telegram 与 Discord 会发布各自的菜单；Slack 需要生成的清单条目。要求工作区管理员会话。 | `POST /api/chat-apps/:id/commands/sync`<br />`settings:write` · 桌面端、自托管、Cloud |
+
+{/* api-operations:end */}

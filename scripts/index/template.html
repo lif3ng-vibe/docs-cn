@@ -15,6 +15,7 @@
 					if (p.skin) r.dataset.skin = p.skin;
 					if (p.cardStyle) r.dataset.cardStyle = p.cardStyle;
 					if (p.tagLang) r.dataset.tagLang = p.tagLang;
+					if (p.sort) r.dataset.sort = p.sort; // 排序徽标防闪烁；脏值无 CSS 匹配，主脚本会回落
 					['desc', 'tags', 'meta', 'btns'].forEach(function (k) {
 						if (k in p) {
 							r.dataset['show' + k.charAt(0).toUpperCase() + k.slice(1)] = p[k] ? '1' : '0';
@@ -78,7 +79,7 @@
 			</div>
 			<footer>
 				<span>收录 {{SITE_COUNT}} 站 · {{LAST_SNAP}} 更新</span>
-				<span><a href="https://github.com/lif3ng-vibe/docs-cn" target="_blank" rel="noopener">GitHub</a> · 翻译遵循各上游许可</span>
+				<span><a href="https://github.com/lif3ng-vibe/docs-cn" target="_blank" rel="noopener">GitHub</a> · <a href="sessions/" title="CI Claude 会话归档预览（claude-sessions 分支自动渲染）">Claude 会话</a> · 翻译遵循各上游许可</span>
 			</footer>
 		</main>
 		<button id="to-top" type="button" hidden aria-label="返回顶部">
@@ -106,6 +107,10 @@
 			<fieldset>
 				<legend>关键词搜索</legend>
 				<div class="seg">{{SEARCH_MODE_RADIOS}}</div>
+			</fieldset>
+			<fieldset>
+				<legend>排序</legend>
+				<div class="seg">{{SORT_RADIOS}}</div>
 			</fieldset>
 			<fieldset>
 				<legend>卡片显示</legend>

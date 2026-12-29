@@ -1,0 +1,189 @@
+---
+title: project database
+description: openship project database 的命令、参数与选项。
+cliGroup: openship project database
+---
+
+示例请参见[项目指南](/docs/cli/projects)。`--json` 等全局 flag 放在命令之前；参见[全局选项](/docs/cli/reference#全局选项)。
+
+## openship project database
+
+管理项目数据库、副本、备份与应用连接
+
+```text
+openship project database [options] [command]
+```
+
+| 子命令 | 用途 |
+| --- | --- |
+| [`list <project>`](/docs/cli/reference/project/database#openship-project-database-list) | 列出项目数据库及其操作序号 |
+| [`imports <project>`](/docs/cli/reference/project/database#openship-project-database-imports) | 列出可导入数据库的备份产物 |
+| [`get [options] <project> <database>`](/docs/cli/reference/project/database#openship-project-database-get) | 读取数据库健康状况、备份与进度 |
+| [`create [options] <id> [file]`](/docs/cli/reference/project/database#openship-project-database-create) | 开通一个数据库，可选择从导入、副本或备份创建 |
+| [`update [options] <id> [file]`](/docs/cli/reference/project/database#openship-project-database-update) | 在已审核的序号上应用数据库配置 |
+| [`retry [options] <project> <database>`](/docs/cli/reference/project/database#openship-project-database-retry) | 在当前序号上恢复一次失败的数据库操作 |
+| [`backup [options] <project> <database>`](/docs/cli/reference/project/database#openship-project-database-backup) | 在已审核的序号上启动一次数据库备份 |
+| [`connect [options] <id> [file]`](/docs/cli/reference/project/database#openship-project-database-connect) | 把一个数据库绑定到环境变量键；null 表示解绑，替换需提供其序号 |
+| [`remove [options] <id> [file]`](/docs/cli/reference/project/database#openship-project-database-remove) | 移除一个具名数据库，须明确选择保留还是删除数据 |
+| [`events [options] <project>`](/docs/cli/reference/project/database#openship-project-database-events) | 流式输出健康状况与操作进度 |
+
+## openship project database backup
+
+在已审核的序号上启动一次数据库备份
+
+```text
+openship project database backup [options] <project> <database>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `project` | 项目 ID |
+| `database` | 数据库 ID |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--sequence <number>` | 当前数据库序号 |
+
+## openship project database connect
+
+把一个数据库绑定到环境变量键；null 表示解绑，替换需提供其序号
+
+```text
+openship project database connect [options] <id> [file]
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | 资源 ID |
+| `file` | JSON 输入文件，或用 - 表示 stdin |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--schema` | 只打印可接受的 JSON schema，不发起请求 |
+
+## openship project database create
+
+开通一个数据库，可选择从导入、副本或备份创建
+
+```text
+openship project database create [options] <id> [file]
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | 资源 ID |
+| `file` | JSON 输入文件，或用 - 表示 stdin |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--schema` | 只打印可接受的 JSON schema，不发起请求 |
+
+## openship project database events
+
+流式输出健康状况与操作进度
+
+```text
+openship project database events [options] <project>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `project` | 项目 ID |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--timeout <ms>` | 到达该时限后停止 |
+
+## openship project database get
+
+读取数据库健康状况、备份与进度
+
+```text
+openship project database get [options] <project> <database>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `project` | 项目 ID |
+| `database` | 数据库 ID |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--observe` | 刷新观测到的数据库健康状况 |
+
+## openship project database imports
+
+列出可导入数据库的备份产物
+
+```text
+openship project database imports [options] <project>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `project` | 项目 ID |
+
+## openship project database list
+
+列出项目数据库及其操作序号
+
+```text
+openship project database list [options] <project>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `project` | 项目 ID |
+
+## openship project database remove
+
+移除一个具名数据库，须明确选择保留还是删除数据
+
+```text
+openship project database remove [options] <id> [file]
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | 资源 ID |
+| `file` | JSON 输入文件，或用 - 表示 stdin |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--schema` | 只打印可接受的 JSON schema，不发起请求 |
+| `-y, --yes` | 确认这次操作 |
+
+## openship project database retry
+
+在当前序号上恢复一次失败的数据库操作
+
+```text
+openship project database retry [options] <project> <database>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `project` | 项目 ID |
+| `database` | 数据库 ID |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--sequence <number>` | 当前数据库序号 |
+
+## openship project database update
+
+在已审核的序号上应用数据库配置
+
+```text
+openship project database update [options] <id> [file]
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | 资源 ID |
+| `file` | JSON 输入文件，或用 - 表示 stdin |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--schema` | 只打印可接受的 JSON schema，不发起请求 |
+| `-y, --yes` | 确认这次操作 |

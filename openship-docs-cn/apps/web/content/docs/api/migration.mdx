@@ -1,18 +1,193 @@
 ---
 title: 迁移
-description: 发现、收编并在服务器之间搬移服务。
+description: 关联既有的 AWS 或 Cloudflare 部署，并在服务器之间搬移服务。
 ---
 
 import { TypeTable } from 'fumadocs-ui/components/type-table';
 
-Migration API 把你手工部署到某台服务器的工作负载——Compose 套件与零散容器——纳入 Openship 管理。
-它通过 SSH 检查服务器的 Docker，返回可收编的套件，然后从你挑选的项创建一个 Openship `services`
-项目。在控制台中这是**迁移向导**；没有等价的 CLI。
+## 原地关联一个部署
 
-<Callout title="仅限自托管" type="info">
-该模块只在实例运行于自托管模式时挂载——收编一次部署需要对由你管理的服务器取得 SSH 访问，
-而 Openship Cloud 没有这个概念。在云实例上这些路由不挂载，返回 `404`。
-</Callout>
+在 **Import an existing project** 中选择 Cloudflare 或 AWS。选择一条已保存的连接或新增一条，
+然后选择部署类型与区域（如适用）。你需要工作区管理员访问权，以及管理所有项目的权限。提供方连接需要对
+所选资源的读权限。
+
+- **Cloudflare** 支持 Workers（包括静态资源）与 Pages 项目。在连接上启用 Workers 并选择账号。Pages 还需要读取 Pages 项目的权限。
+- **AWS** 允许你[发现整个账号](#发现一个-aws-账号)的应用，或挑选一种资源类型与区域。一个共享的 ECS 集群可以包含多个相互独立的项目。
+
+选择一个部署以查看其详情，为它命名，然后选择 **Import project**。
+该项目会出现在 OpenShip 中，带一个 **Linked** 徽标。OpenShip 保存一份快照
+与对连接的引用。它只保存变量名。代码、流量、DNS 与数据原地不动。从 **Projects** 打开该项目并选择 **Refresh**，即可读取最新详情。
+
+- **Overview** 显示应用类型、提供方与可用的控制项。
+- **Apps & Services** 显示工作负载、服务分配与相关资源。
+- **Topology** 显示提供方报告的组件、路由与服务分配。
+  仅有引用不会创建路由。发现建议与推断匹配不授权任何变更。
+- **Domains & Routes** 在可用时显示观测到的主机名。关联一个部署
+  并不授予 OpenShip 对 DNS 记录的所有权。
+- **Deployments** 显示当前部署与可用的发布历史。
+  受支持的操作请使用 **Manage deployment**。
+- **Settings → Unlink project** 移除本地项目并让部署继续运行。
+  移除连接之前先解链其项目。
+
+如果一次较早的导入只包含基础设施，打开 **Overview → Import an application**
+选择真正的工作负载，然后在 **Settings** 中解链旧条目。
+
+### 发现一个 AWS 账号
+
+在 **Import an existing project** 中选择 **Amazon Web Services**。选择一条已保存的连接，
+或选择 **Add connection** 打开 **设置 → 连接**。保存后，OpenShip 会带着新选中的连接回到导入流程。选择 **Discover my AWS account**。
+这要求工作区管理权限以及覆盖整个工作区的项目管理权限。发现只读取已连接的账号。该连接在 AWS 侧可以只有
+只读权限。
+
+OpenShip 会请求其区域目录中已启用的商业区域，并一次性检查全局资源。如果该角色无法调用 `ec2:DescribeRegions`，发现会检查全局资源与
+连接的默认区域。区域选择器仍然可用于特定区域。
+每次同时运行两个页面。每个页面有 60 秒的截止时间，最多可返回 5,000 个资源。
+控制台在跨所有页面达到 10,000 个资源时停止。请用区域选择器收窄
+庞大的清单。每条建议最多显示 100 个资源，并向上游追踪最多四层连接。
+用 **Stop scan** 保留已完成的页面。展开未完成的检查可以看到缺失的权限、
+超时或上限。如果第一遍在 30 秒内完成，OpenShip 会对最多两个超时的服务清单各重试一次。**Retry** 只重复受影响的范围并保留其余结果。
+如果扫描票据过期，请刷新扫描。一次部分扫描无法证明某个资源不存在。
+
+按应用、资源名称或 ID 搜索。一条建议可能来自一个 CloudFormation 栈、
+一个应用标签，或单个资源及其连接。匹配的 `Application`、`Project` 或
+`App` 标签优先于栈归属。账号区域与 `Environment` 或 `Stage`
+标签会把不同部署区分开。小写的标签键同样有效。标签只是关于分组的提示，
+绝不是所有权的证明。没有标签的资源也可能出现。
+
+**Suggested projects** 优先突出应用型部署。可以从 CloudFront 站点、S3 网站、
+Amplify 应用、Lambda 函数、Lambda Web Function、App Runner 服务、Elastic Beanstalk 环境
+或一个或多个 ECS 服务入手。**All resources** 还会列出基础设施。证书、DNS 区域、
+数据库、存储、服务器、集群与路由资源可以伴随一个工作负载出现。它们
+无法独自创建项目。当某个支撑资源恰好匹配一个应用时，其行
+会打开该应用供评审。
+
+例如，选中你的站点并选择 **Add related resources** 以纳入一个 Lambda 函数。
+在匹配的端点中寻找它的数据库。要使用该函数的部署控制项，
+请把它选为主部署。这样站点与数据库会以只读引用的形式出现。
+
+1. 打开一条建议。在 **Topology** 中检查所选资源及其检测到的连接。
+   推断出的匹配会被标注。仅有共享标签不会画出连接。
+2. 选择 **Primary deployment**。取消勾选无关的资源。用 **Add related resources**
+   在扫描结果中寻找其他资源。添加引用不会创建流量路由或推断的
+   连接。一个关联最多可包含来自该账号的 48 个只读引用。一个共享依赖可能出现在多个项目上。
+3. 对 ECS，在同一个集群中选择服务，并在既有的服务选择器中检查数据库与卷分配。
+   其他集群需要单独的项目。
+4. 评审名称、ID 与区域。**Import project** 只保存快照，不部署、
+   不搬移流量、也不改变提供方所有权。只有主部署能提供下文的
+   受支持控制项。一份 Compose 草稿只包含所选的 ECS 工作负载。
+5. **Refresh** 会重新核对最初的选择。如果某个所选资源消失了，OpenShip
+   会保留上一次的快照。**Unlink project** 则把提供方资源原地保留。
+
+月度估算按美东（北弗吉尼亚）费率以 730 小时计算。它涵盖应用负载均衡器的基础价格、
+标准容量上所申请的 Linux x86 Fargate 副本，以及有公开按需费率的合格运行中共享 Linux EC2 实例。计数显示
+所选内容中有多大比例有价。存储、数据传输、请求数、额外的负载均衡器
+容量、折扣与无价服务均不包含。一条短横线表示没有估算。打开 **View account billing** 查看账号级报告。扫描不会请求 Cost
+Explorer 报告，也不会把账号账单分摊到某个项目。
+
+#### AWS 发现覆盖范围
+
+| 清单类别 | 扫描可以连接什么 |
+| --- | --- |
+| `route53`、`cloudfront`、`acm`、`alb` | 托管区域别名与 CNAME 目标、分发源（含 VPC 源）、负载均衡器目标组与默认监听器证书。区域与分发是全球性的。 |
+| `ecs`、`rds`、`elasticache`、`efs` | ECS 服务、确切的数据库与缓存端点、Service Connect 别名与已挂载文件系统 ID。包含 RDS 实例与集群、复制组与无服务器缓存。 |
+| `apigateway`、`apigatewayv2`、`lambda`、`lambda-web` | 与 Lambda 函数 ARN、Lambda 事件源和 Web Functions 的 REST、HTTP 与 WebSocket API 集成。阶段变量与动态解析的目标可能需要人工评审。 |
+| `rule`、`schedule`、`sqs`、`sns`、`dynamodb` | 默认总线规则、Scheduler 目标、SQS 与 Lambda 订阅、队列与流映射，以及推断的表或队列绑定。一个定时的 ECS 任务可以与某个服务共享集群和任务修订版本。它独立运行。 |
+| `s3`、`ec2` | 启用了网站功能的存储桶，以及与服务器清单相同的合格 Linux 机器。关联不授予任何 SSH 访问权。 |
+| `eks`、`apprunner`、`beanstalk`、`amplify` | 集群、服务、环境与应用元数据。评审可以读取集群版本、App Runner 规格、环境负载均衡器与 Amplify 分支。Kubernetes 对象与容器数据仍留在外部。 |
+
+只授予预期清单所需的读取权限。栈分组使用
+`cloudformation:ListStacks` 与 `cloudformation:ListStackResources`。标签建议使用
+`tag:GetResources`。每个家族都需要各自的 list 或 describe 权限。关系可能
+还需要任务定义、目标组、监听器、VPC 源、托管区域记录、
+API 集成、Lambda 事件映射、计划详情与订阅列表。发现
+只保留名称与选定的元数据。它不存储原始配置、密钥值、DNS
+记录内容或任意标签映射。请使用非敏感的名称与分组标签。
+
+每个区域页面最多检查 100 个 ECS 集群与 500 个服务、60 个活动栈、100 条规则
+与 100 个 ECS 计划详情。富化对每一类最多覆盖 80 个区域、负载均衡器或 API。
+非常大的分组会按最多 100 个一组拆分。有歧义的标识符保持未匹配。
+一个共享的区域、队列或数据库并不意味着共享所有权。
+
+### 管理原始部署
+
+在一个已关联项目上选择 **Manage deployment**，并在选择 **Apply to production** 之前评审实际目标。这需要覆盖整个工作区的项目与服务器管理权限，
+以及提供方写权限。导入本身只读取提供方数据。
+
+- **ECS** 允许你把一个已导入服务扩缩容到 1–100 个副本、重新部署其当前
+  任务定义，或在其家族中选择另一个活动修订版本。一次选择一个服务。
+  这些控制项要求管理员连接与一次稳定的 ECS 滚动部署。
+  新修订版本可能改变任务配置与成本。请先检查健康与兼容性。
+- **Workers** 可以切换到另一个可部署版本。**Pages** 可以回滚到较早的一次成功的生产部署。**Lambda** 可以把一个既有别名移动到一个已发布版本。
+  **Lambda Web** 支持把一个手工管理的端点切换到活动修订版本。
+  分流仍由提供方控制。
+- **CloudFront** 可以使所有路径失效。其他已关联资源支持检查与刷新。
+
+这些动作把原始资源留在其既有的提供方 ID 之下。OpenShip 不会
+接管基础设施栈、复制凭据或启用自动构建。新的 Compose 草稿是独立的。请与任何外部部署自动化协调变更。
+
+调用 `providerControls` 时传入 `projectId`、`identity`，对 ECS 还要传 `service`。选择一个返回的
+`kind` 与 `target`。把同样的作用域、五分钟时效的 `proof` 与
+`confirmed: true` 发给 `changeProvider`。需要时，副本数使用十进制字符串，或把返回的版本 ID 作为 `value`。提交回执会记录提供方的受理。
+刷新以检查发布进度。如果响应丢失，请先检查实际状态再重试。
+控制器中断后，一笔待处理的提交最多可能需要两分钟才会解锁。
+
+### 导入 API
+
+对 API，把 `connectionId`、`provider`、`kind` 与适用的 `region` 发给
+`POST /api/migration/providers/inventory`。对 Cloudflare，使用 `worker` 或 `pages`。
+对 AWS，inventory 接受[覆盖范围表](#aws-发现覆盖范围)中的类别。
+评审与导入要求一个部署类别（`cloudfront`、`s3`、`amplify`、`apprunner`、
+`beanstalk`、`lambda`、`lambda-web` 或 `ecs`）及其 `resourceId`。要发现分组，调用 `migrations.discoverProvider` 或
+`POST /api/migration/providers/discover`，在 `connectionId` 中传连接 ID、在 `provider` 中传 `"aws"`。
+用 `pages`（作用域与票据）中返回的每个 `page` 对象重复调用。票据 30 分钟过期，并绑定用户、工作区、连接修订版本与账号。不透明的地址只能在同一次扫描内匹配。控制台使用 `@repo/core` 的 `suggestApplications`。
+对相关引用，在评审与导入时都发送 `related`——一个由 `kind`、`id` 与区域 `region` 组成的对象数组。ECS 服务使用下文描述的选择。把同样的选择与 `name` 及
+返回的 `proof` 一起发送以导入。凭证 15 分钟后过期。部署或连接变更后请重新评审。刷新与解链都接受 `projectId` 与项目 `providerImport` 字段中的
+`identity`。
+
+### 从共享 ECS 集群导入服务
+
+打开 **AWS → ECS applications** 并选择集群。按名称或容器镜像过滤，选出属于同一个应用的服务。**Select all** 只作用于可见且可用的行。
+一个服务在一个工作区中只能属于一个已关联项目。同一集群中的不同应用可以共享数据资源。
+
+**Data & storage** 会依据容器环境变量中的精确端点匹配建议 RDS、Aurora 与 ElastiCache 连接，并依据挂载卷建议 EFS 连接。只保存变量名。
+展开一个资源可以添加或移除服务关联。使用密钥、代理或自定义 DNS 的连接请人工检查。**Topology** 会显示你的选择、检测到的 Service Connect
+链路与负载均衡器目标。检查某个服务可以看到其容器端口与监听器规则。
+OpenShip 只读取元数据。更改这些关联不会重新配置 AWS 网络。
+
+该连接需要列出 ECS 集群与服务、以及描述服务与任务定义的权限。针对 RDS、ElastiCache、EFS 与 Elastic Load Balancing 的额外读权限
+可以启用这些资源的发现。刷新会保留所选服务与关联。
+如果所选服务消失或被替换，会保留最后一份快照。
+
+**Convert to Compose** 会用所选容器镜像、TCP 端口、变量名与受支持的任务规格创建一个独立的私有草稿。这要求一条具备管理员访问权与服务器管理权限的 AWS 连接。
+常规部署向导会打开，但不会授权一次部署。在部署之前请评审特定于副本的设置、填写必填变量、检查镜像访问，
+并配置连接、存储、启动命令与路由。估算只覆盖拟议的草稿。既有资源、数据、DNS、凭据与流量都留在原始应用上。对多容器任务，请显式选择应用容器。Sidecar 留在
+AWS 中，不进入草稿。数据库镜像可以关联以供检查。转换要求每个服务有一个受支持的应用镜像，且最多 32 个服务。
+
+对 API，带 `kind: "ecs"` 与集群 `resourceId` 调用 `review` 来发现服务
+与资源。第一次响应只用于选择。再带一个如下所示的 `ecs` 字段调用 `review`，
+使用来自同一账号、区域与集群的 ID。
+
+```json
+{
+  "ecs": {
+    "services": ["shop-web", "shop-worker"],
+    "resources": [
+      { "kind": "rds", "id": "db-EXAMPLE", "services": ["shop-web"] },
+      { "kind": "efs", "id": "fs-example", "services": ["shop-web", "shop-worker"] }
+    ]
+  }
+}
+```
+
+把同样的选择与新的 proof 发给 `import`。只要服务请用 `resources: []`。
+加 `asDraft: true` 可以创建一份独立的 Compose 草稿。对多容器任务，为每个这样的服务在
+`containers` 中加入一个条目，例如 `[{"service":"shop-web","container":"app"}]`。一个关联最多接受 100 个服务与
+100 个关联资源。
+
+## 服务器迁移
+
+服务器迁移流程通过 SSH 检查 Docker，并从你选定的 Compose 套件或单个容器创建一个 OpenShip `services` 项目。服务器扫描要求
+自托管实例。
 
 ## 扫描服务器
 
@@ -71,6 +246,8 @@ curl -X POST "$OPENSHIP_URL/api/migration/adopt" \
 接受。`routesByServiceName` 为每个服务接受一组路由，保留别名、监听端口、路径前缀与精确匹配。
 环境值保存在服务的生产环境作用域。
 
+一个主机名可以只包含显式路径，例如 `/api/` 与一个精确的 `/health`，而在 `/` 处没有服务。迁移会把这一选择保留为项目自有路由：匹配的请求到达其所选服务，未匹配的路径返回 `404`。一个精确的 `/` 匹配不会变成 catch-all。如果既有的源 catch-all 被省略，运行会要求你确认所选路径，或取消并先复查它们，然后才创建项目记录或改动源容器。当任一所选服务没有活着的上游时，路由重试会保留上一次的完整路由表。
+
 选择了路由时，迁移会在改动源容器之前先准备好目标端边缘。如果必须替换另一个代理，运行会等待
 同意。从 `GET /api/migration/migrations/:id` 读取 `pendingPrompt`（也包含在流式快照中），然后用
 以下方式应答：
@@ -107,26 +284,42 @@ Openship 无法连通或检查该服务器的 Docker（SSH 不可达、Docker �
 
 {/* api-operations:start */}
 
-| 操作 | REST API |
-| --- | --- |
-| 列出活跃的服务器迁移会话。 | `GET /api/migration/active`<br />`server:read` · 自托管 |
-| 用选中的已发现服务创建一个 Openship 项目。 | `POST /api/migration/adopt`<br />`server:write` · 自托管 |
-| 从已审阅的计划启动一次服务器迁移。 | `POST /api/migration/migrate`<br />`server:write` · 自托管 |
-| 删除一条符合条件（eligible）的迁移记录。 | `DELETE /api/migration/migrations/:id`<br />`server:write` · 自托管 |
-| 读取迁移进度与状态。 | `GET /api/migration/migrations/:id`<br />`server:read` · 自托管 |
-| 请求取消一次迁移。 | `POST /api/migration/migrations/:id/cancel`<br />`server:write` · 自托管 |
-| 清理在迁移目标上创建的资源。 | `POST /api/migration/migrations/:id/cleanup-target`<br />`server:write` · 自托管 |
-| 把流量切换到准备好的迁移目标。 | `POST /api/migration/migrations/:id/cutover`<br />`server:write` · 自托管 |
-| 恢复一次被打断的迁移。 | `POST /api/migration/migrations/:id/resume`<br />`server:write` · 自托管 |
-| 应答一个待处理的迁移提示，包括边缘接管同意。 | `POST /api/migration/migrations/:id/respond`<br />`server:write` · 自托管 |
-| 流式输出迁移进度。 | `GET /api/migration/migrations/:id/stream`<br />`server:read` · 自托管 |
-| 预览一个迁移计划。 | `POST /api/migration/preview`<br />`server:write` · 自托管 |
-| 导入一个发现的项目。 | `POST /api/migration/project`<br />`server:write` · 自托管 |
-| 从其源端刷新一个已导入的项目。 | `POST /api/migration/reimport`<br />`server:write` · 自托管 |
-| 从一个仓库读取用于导入的 Compose 配置。 | `POST /api/migration/repo-compose`<br />`server:read` · 自托管 |
-| 透露一次已授权导入中显式请求的环境值。 | `POST /api/migration/reveal-env`<br />`server:write` · 自托管 |
-| 列出迁移历史。 | `GET /api/migration/runs`<br />`server:read` · 自托管 |
-| 检查一台服务器的 Docker 并返回可收编的套件——只读，不做任何改变。 | `POST /api/migration/scan`<br />`server:write` · 自托管 |
-| 流式输出服务器发现进度。 | `GET /api/migration/scan/stream`<br />`server:write` · 自托管 |
+| 操作 | SDK | REST API |
+| --- | --- | --- |
+| 列出活动组织中仅限迁移的 SSH 连接。 | `migrations.listSources()`<br />远端客户端 | `GET /api/migration/sources`<br />`server:read` |
+| 校验并保存一条公网 SSH 源，凭据加密、主机密钥固定。不启用外部 Cloud 部署目的地。 | `migrations.createSource(input)`<br />远端客户端 | `POST /api/migration/sources`<br />`server:write` |
+| 测试一条公网 SSH 源但不保存，并返回其主机指纹。 | `migrations.testSource(input)`<br />远端客户端 | `POST /api/migration/sources/test`<br />`server:write` |
+| 规划一次账号扫描，或读取签名过的一页资源、关系与覆盖问题。 | `migrations.discoverProvider(input)`<br />远端客户端 | `POST /api/migration/providers/discover`<br />`settings:admin` |
+| 列出一条 AWS 或 Cloudflare 连接可见的部署，并标出本工作区中已关联的项目。 | `migrations.providerInventory(input)`<br />远端客户端 | `POST /api/migration/providers/inventory`<br />`settings:admin` |
+| 检查一个部署。对 ECS，先发现集群，再评审所选服务与资源以获得凭证。 | `migrations.reviewProvider(input)`<br />远端客户端 | `POST /api/migration/providers/review`<br />`settings:admin` |
+| 原地关联一个已评审的部署，或为所选 ECS 服务创建一份独立的私有 Compose 草稿。 | `migrations.importProvider(input)`<br />远端客户端 | `POST /api/migration/providers/import`<br />`settings:admin` |
+| 评审一个已关联部署的实际目标与可用操作。 | `migrations.providerControls(input)`<br />远端客户端 | `POST /api/migration/providers/controls`<br />`settings:admin` |
+| 用一份新鲜的评审凭证，对原始提供方部署应用一次已确认的操作。 | `migrations.changeProvider(input)`<br />远端客户端 | `POST /api/migration/providers/change`<br />`settings:admin` |
+| 从同一个提供方账号刷新已关联项目的详情。 | `migrations.refreshProvider(input)`<br />远端客户端 | `POST /api/migration/providers/refresh`<br />`settings:admin` |
+| 在 OpenShip 中移除项目关联，原始部署原地保留。 | `migrations.unlinkProvider(input)`<br />远端客户端 | `POST /api/migration/providers/unlink`<br />`settings:admin` |
+| 列出通过所选 Railway 或 Vercel 连接可访问的项目与环境。 | `migrations.platformProjects(input)`<br />远端客户端 | `GET /api/migration/platforms/projects`<br />`settings:admin` |
+| 在加密的导入草稿中发现提供方服务、源修订版本、变量名、存储与域名。不改动源资源，也不返回密钥。 | `migrations.discoverPlatform(input)`<br />远端客户端 | `POST /api/migration/platforms/discover`<br />`settings:admin` |
+| 在部署之前评审所选服务、目标、缺失的密钥与数据选项。不受支持的源配置仍是显式的阻塞项。 | `migrations.reviewPlatform(input)`<br />远端客户端 | `POST /api/migration/platforms/review`<br />`settings:admin` |
+| 在所需的源写入与 worker 暂停确认之后，启动一次已评审的平台导入。使用既有的迁移运行与常规部署操作；保留源资源。 | `migrations.importPlatform(input)`<br />远端客户端 | `POST /api/migration/platforms/import`<br />`server:write` |
+| 检查一台服务器的 Docker 并返回可收编的套件——只读，不做任何改变。 | `migrations.scan(input)`<br />远端客户端 | `POST /api/migration/scan`<br />`server:write` |
+| 透露一次已授权导入中显式请求的环境值。 | `migrations.revealEnv(input)`<br />远端客户端 | `POST /api/migration/reveal-env`<br />`server:admin` |
+| 从一个仓库读取用于导入的 Compose 配置。 | `migrations.repoCompose(input)`<br />远端客户端 | `POST /api/migration/repo-compose`<br />`server:read` |
+| 用选中的已发现服务创建一个 Openship 项目。 | `migrations.adopt(input)`<br />远端客户端 | `POST /api/migration/adopt`<br />`server:write` · 自托管 |
+| 从其源端刷新一个已导入的项目。 | `migrations.reimport(input)`<br />远端客户端 | `POST /api/migration/reimport`<br />`server:write` · 自托管 |
+| 预览一个迁移计划。 | `migrations.preview(input)`<br />远端客户端 | `POST /api/migration/preview`<br />`server:write` |
+| 从已审阅的计划启动一次服务器迁移。 | `migrations.start(input)`<br />远端客户端 | `POST /api/migration/migrate`<br />`server:write` |
+| 导入一个发现的项目。 | `migrations.moveProject(input)`<br />远端客户端 | `POST /api/migration/project`<br />`server:write` |
+| 列出活跃的服务器迁移会话。 | `migrations.active(input)`<br />远端客户端 | `GET /api/migration/active`<br />`server:read` |
+| 列出迁移历史。 | `migrations.listRuns(input)`<br />远端客户端 | `GET /api/migration/runs`<br />`server:read` |
+| 断开一条空闲的迁移源，不删除其外部服务器或工作负载。 | `migrations.removeSource(id)`<br />远端客户端 | `DELETE /api/migration/sources/:serverId`<br />`server:write` |
+| 读取迁移进度与状态。 | `migrations.get(id)`<br />远端客户端 | `GET /api/migration/migrations/:id`<br />`server:read` |
+| 把流量切换到准备好的迁移目标。 | `migrations.cutover(id, input)`<br />远端客户端 | `POST /api/migration/migrations/:id/cutover`<br />`server:write` |
+| 请求取消一次迁移。 | `migrations.cancel(id)`<br />远端客户端 | `POST /api/migration/migrations/:id/cancel`<br />`server:write` |
+| 应答一个待处理的迁移提示，包括边缘接管同意。 | `migrations.respond(id, input)`<br />远端客户端 | `POST /api/migration/migrations/:id/respond`<br />`server:write` |
+| 恢复一次被打断的迁移。 | `migrations.resume(id, input)`<br />远端客户端 | `POST /api/migration/migrations/:id/resume`<br />`server:write` |
+| 清理在迁移目标上创建的资源。 | `migrations.cleanupTarget(id)`<br />远端客户端 | `POST /api/migration/migrations/:id/cleanup-target`<br />`server:write` |
+| 删除一条符合条件（eligible）的迁移记录。 | `migrations.remove(id)`<br />远端客户端 | `DELETE /api/migration/migrations/:id`<br />`server:write` |
+| 流式输出迁移进度。 | `migrations.events(id, options?)`<br />远端客户端 | `GET /api/migration/migrations/:id/stream`<br />`server:read` |
+| 流式输出服务器发现进度。 | `migrations.scanEvents(input, options?)`<br />远端客户端 | `GET /api/migration/scan/stream`<br />`server:write` |
 
 {/* api-operations:end */}

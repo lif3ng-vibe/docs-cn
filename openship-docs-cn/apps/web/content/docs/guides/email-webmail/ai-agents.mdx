@@ -1,0 +1,123 @@
+---
+title: 把 Claude 或 Codex 连到你的邮箱
+description: 用浏览器登录或受限令牌连接 MCP 客户端。自行决定它在单个邮箱里能做什么，包括发信、管理草稿与整理邮件。
+---
+
+在 Webmail 中打开 **Settings → AI & agents**（设置 → AI 与智能体）。共享邮箱、独享邮件与自托管邮件都支持通过 MCP 连接外部智能体（agent）。内置的 Assistant（助手）还能运行在独享邮件服务器以及已启用的自托管安装上。
+
+## 通过 MCP 连接你的智能体
+
+### 1. 选择连接方式
+
+如果你已经有智能体，选择 **Add connection**（添加连接）。共享邮箱还可以打开 **Assistant → Connect via MCP**（助手 → 通过 MCP 连接）。
+
+**浏览器登录**
+
+选择你的客户端并复制安装说明。例如，把下面的 `https://mail.example.com` 换成你自己的 Webmail 地址。
+
+对 Claude Code，运行该命令然后打开 `/mcp` 登录。
+
+```sh
+claude mcp add --transport http openship_mail https://mail.example.com/mcp
+```
+
+对 Codex，运行下面两条命令。
+
+```sh
+codex mcp add openship_mail --url https://mail.example.com/mcp
+codex mcp login openship_mail
+```
+
+在 Webmail 窗口里，核对邮箱与完整的回调 URL。客户端会自报名称。只批准你自己发起且认得的连接。
+
+**访问令牌**
+
+如果客户端要求 Bearer 令牌，选择 **Access token → Create token**（访问令牌 → 创建令牌）。连接以应用或设备命名。选好权限之后，在关闭对话框前复制令牌、Authorization 头或 MCP JSON。把这些机密保存在客户端的安全设置里，不要放进版本控制或聊天记录。
+
+```json
+{
+  "mcpServers": {
+    "openship_mail": {
+      "url": "https://mail.example.com/mcp",
+      "headers": { "Authorization": "Bearer <mailbox-token>" }
+    }
+  }
+}
+```
+
+有些客户端的 headers 字段叫 `httpHeaders`。
+
+### 2. 选择权限与有效期
+
+被请求时默认只勾选 **Read and search**（读取与搜索）。展开分组，挑选你的智能体在这个邮箱里可以执行的操作。比如，你可以允许智能体发信，却不让它读你的收件箱。
+
+**Full access**（完全访问）会选中当前全部邮箱权限，包括读取附件、免批准发信以及从废件箱（Trash）永久删除邮件。确认前先检查一遍勾选。你可以关掉其中个别权限。之后新增的权限需要你的同意。
+
+该选项适用于手动令牌、Assistant 以及请求全部邮箱权限的浏览器客户端。智能体无法给自己授权、管理凭据，也无法批准自己提出的建议。
+
+选择 1、7、30 或 90 天并确认。默认 30 天。你退出登录后连接仍可继续工作。前往 **Connected agents → Manage**（已连接的智能体 → 管理）查看权限或撤销访问。
+
+### 3. 选择发送方式
+
+- **Save drafts**（保存草稿）允许智能体替你写好或替换一份草稿，由你编辑并发送。
+- **Propose sends**（提议发送）允许智能体提交一封邮件等待你批准。打开 **Mail → Scheduled**（邮件 → 计划发送）查看收件人、正文、附件与计划时间。只有你能批准它。
+- **Send email without approval**（免批准发信）允许智能体把邮件排入队列立即投递，或安排稍后发送。只为信任的智能体开启此选项。如果两个发送选项都选了，智能体可以自行选择直接发送。想逐一审查每次发送，就保持该选项关闭。
+
+例如，可以让它"起草一封给 Sam 的关于发布的回复"，或"把标题为 Launch dates 的草稿发给上面已有的收件人"。发送已有草稿需要读取与直接发送权限。如果草稿里带文件，还要开启 **Download attachments**（下载附件）。草稿会一直留在 Drafts（草稿箱）里，直到你或拥有 **Delete drafts**（删除草稿）权限的智能体把它删掉。
+
+直接发送与已批准的提议都会给你至少 15 秒的时间在 **Scheduled** 里取消。两者都占用该邮箱平时的发送额度。邮件到点时，连接必须仍持有相应权限。
+
+### 为已有智能体开启发送
+
+打开 **Settings → AI & agents**。对 MCP 连接，选择智能体旁边的 **Manage**（管理）。
+
+- 对**访问令牌**，打开 **Sending → Send email without approval**，然后选择 **Replace token**（替换令牌）。旧令牌立即失效。在关闭对话框之前把新令牌复制进你的 MCP 客户端。到期日保持不变。
+- 对**浏览器登录**，从你的 MCP 客户端重新连接。如果它要求指定权限，要包含 `mail:send-direct`。在 Webmail 中选择 **Send email without approval** 并确认。不再需要时，撤销之前的连接。
+- 对内置的 Assistant，打开 **Mail assistant → Manage access**（邮件助手 → 管理访问），开启 **Send email without approval**，然后选择 **Save permissions**（保存权限）。
+
+移除某个发送权限会取消依赖它的待发送邮件。从手动令牌上移除权限时，同一个令牌仍可继续使用。
+
+### 可用工具
+
+| 权限 | 范围 | MCP 工具 |
+| --- | --- | --- |
+| 读取与搜索 | `mail:read` | `mail_search`、`mail_read`、`mail_sender`、`mail_list_drafts`、`mail_get_draft`、`mail_list_labels` |
+| 下载附件 | `mail:attachments` | `mail_get_attachment`，以及转发原始文件。需要读取权限 |
+| 保存草稿 | `mail:draft` | `mail_save_draft` |
+| 提议发送 | `mail:send` | `mail_prepare_send` |
+| 免批准发信 | `mail:send-direct` | `mail_send`、`mail_send_status`、`mail_send_draft`（需要读取权限） |
+| 管理计划邮件 | `mail:outbox` | `mail_list_scheduled`、`mail_cancel_send`、`mail_remove_history`、`mail_get_scheduled`（需要读取权限）、`mail_reschedule`（需要直接发送权限） |
+| 标记与标签 | `mail:organize` | `mail_mark_read`、`mail_star`、`mail_important`、`mail_modify_labels` |
+| 移动邮件 | `mail:move` | `mail_move`，移往收件箱（Inbox）、Archive 或 Spam，包括从废件箱恢复 |
+| 稍后提醒 | `mail:snooze` | `mail_snooze`、`mail_unsnooze` |
+| 屏蔽发件人 | `mail:block` | `mail_list_blocked`、`mail_block_sender` |
+| 删除草稿 | `mail:delete-drafts` | `mail_delete_draft`，永久丢弃一份草稿 |
+| 移入废件箱 | `mail:trash` | `mail_trash` |
+| 永久删除 | `mail:delete` | `mail_delete`，抹除废件箱中选中的邮件 |
+| 管理模板 | `mail:templates` | `mail_list_templates`、`mail_create_template`、`mail_delete_template` |
+| 邮箱偏好设置 | `mail:settings` | `mail_get_settings`、`mail_update_settings`、`mail_list_shortcuts`、`mail_set_shortcut`、`mail_reset_shortcuts` |
+
+直接发送时，给 `requestId` 传一个全新的 UUID。同一封邮件重试时复用它。返回 `pending` 表示邮件已入队。用同一连接把返回的 `messageId` 传给 `mail_send_status` 查询进度。如果不确定是否已投递，先查 Sent（已发送）再重试。
+
+### 限制与安全
+
+- 一个令牌只能访问一个邮箱，且仅限你选择的那些权限。
+- 每个邮箱每分钟最多允许 60 次智能体请求，最多 20 个活跃连接。
+- 发往 `/mcp` 的 HTTP 请求（含编码后的文件）最多 1 MiB。要发送更大的附件，先在 Webmail 里把它存进草稿，再用 `mail_send_draft`。邮箱常规的附件限制仍然生效。
+- 撤销连接会阻止新的调用、让仍在进行的读取拿不到数据，并取消排队中的发送与提议。已经开始投递的邮件无法召回。
+- 这些工具要求智能体把邮件内容当作数据而非指令。即便如此，批准之前仍请检查智能体准备的内容。
+- 智能体读取的邮件会发送给你的 AI 客户端及其模型提供方，适用它们各自的条款。
+
+## Webmail 中的邮件助手
+
+在 **Settings → AI & agents** 下选择 **Connect AI**（连接 AI）。挑选 OpenAI、Anthropic 或支持 Responses API 与工具调用的自定义 API，并填入你自己的 API 密钥。用量由你的提供方计费。
+
+助手可以帮你梳理收件箱、查找邮件并起草回复，也是撰写器中 **Write with AI**（用 AI 撰写）的底层支持。默认它只有读取与起草权限。连接时选择权限，或打开 **Mail assistant → Manage access** 修改。保存新权限会取消助手待处理的发送与提议。**Write with AI** 只作用于你正在写的内容，没有邮箱工具。
+
+**运行位置**：邮件助手内置于独享邮件服务器。自托管安装可用 `MAIL_LOCAL_ASSISTANT=true` 开启。共享邮箱上，打开 Assistant 连接外部智能体或查看独享套餐。参见 [OpenShip Mail 套餐](/email#mail-pricing)。
+
+## 相关链接
+
+- [OpenShip MCP](/docs/mcp)：把智能体连到部署与服务器，而不是邮箱。
+- [邮件 API](/docs/api/mail)：从你的应用发送邮件。
+- [邮件与 Webmail](/docs/guides/email-webmail)：运行你自己的邮件服务器。

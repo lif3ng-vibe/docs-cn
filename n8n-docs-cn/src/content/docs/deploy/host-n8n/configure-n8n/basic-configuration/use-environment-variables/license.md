@@ -1,0 +1,31 @@
+---
+title: "许可证"
+description: "用于配置 n8n 许可证设置的环境变量，包括隐藏用量页面、管理许可证激活与自动续期设置，以及指定用于检索许可证的服务器 URL。"
+---
+
+
+用于配置 n8n 许可证设置的环境变量，包括隐藏用量页面、管理许可证激活与自动续期设置，以及指定用于检索许可证的服务器 URL。
+
+:::note
+**基于文件的配置**
+
+你可以为单个变量添加 `_FILE` 后缀，将其配置放在单独的文件中提供。详情请参阅[将敏感数据保存在单独的文件中](/deploy/host-n8n/configure-n8n/basic-configuration/#keeping-sensitive-data-in-separate-files)。
+:::
+
+要启用某些许可功能，你必须先激活许可证。你可以通过 UI 操作，也可以通过设置环境变量来完成。更多信息请参阅[许可证密钥](/deploy/host-n8n/configure-n8n/manage-your-license/)。
+
+| 变量                                      | 类型    | 默认值                         | 说明                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| ----------------------------------------- | ------- | ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `N8N_HIDE_USAGE_PAGE`                     | boolean | `false`                        | 在应用中隐藏**套餐与用量**页面。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| `N8N_LICENSE_ACTIVATION_KEY`              | String  | `''`                           | 用于初始化许可证的激活密钥。如果 n8n 实例已经激活，则不适用。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| `N8N_LICENSE_AUTO_RENEW_ENABLED`          | Boolean | `true`                         | <p>启用（true）或禁用（false）许可证自动续期。<br>如果禁用，你需要每 10 天手动续期一次许可证：进入<strong>设置</strong> > <strong>套餐与用量</strong>，然后按 <code>F5</code>。未能续期许可证将禁用所有许可功能。</p>                                                                                                                                                                                                                                                              |
+| `N8N_LICENSE_CERT`                        | String  | `''`                           | 由 n8n 提供的 Base64 编码许可证证书。用于特殊场景（例如物理隔离环境），此时用它代替 `N8N_LICENSE_ACTIVATION_KEY`。                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| `N8N_LICENSE_DETACH_FLOATING_ON_SHUTDOWN` | Boolean | `true`                         | <p>控制实例在关闭时是否将<a href="/key-concept-glossary/#entitlement-n8n">浮动权益（floating entitlements）</a>释放回权益池。设为 <code>true</code> 允许其他实例复用这些权益，设为 <code>false</code> 则保留它们。<br>对于必须始终保持许可功能可用的生产实例，请将其设为 <code>false</code>。<br>启用 multi-main 模式时此设置被忽略：所有 main 实例共享一个席位，关闭某个 main 实例并不会释放它。</p> |
+| `N8N_LICENSE_SERVER_URL`                  | String  | `https://license.n8n.io/v1`    | 用于检索许可证的服务器 URL。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| `N8N_LICENSE_TENANT_ID`                   | Number  | `1`                            | 与许可证关联的租户 ID。除非 n8n 明确指示，否则不要设置此变量。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| `https_proxy_license_server`              | String  | `https://user:pass@proxy:port` | 用于检索许可证的 HTTPS 请求代理服务器 URL。此变量名必须为小写。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+
+## 相关资源
+
+* [环境变量](/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/)
+

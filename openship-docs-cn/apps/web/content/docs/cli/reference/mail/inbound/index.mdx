@@ -1,0 +1,86 @@
+---
+title: mail inbound
+description: openship mail inbound 的命令、参数与选项。
+cliGroup: openship mail inbound
+---
+
+示例请参见[自托管指南](/docs/cli/self-host)。`--json` 等全局 flag 放在命令之前；参见[全局选项](/docs/cli/reference#全局选项)。
+
+## openship mail inbound
+
+管理收信通知规则
+
+```text
+openship mail inbound [options] [command]
+```
+
+| 子命令 | 用途 |
+| --- | --- |
+| [`list <server>`](/docs/cli/reference/mail/inbound#openship-mail-inbound-list) | 列出规则及其暂停状态 |
+| [`create [options] <id> [file]`](/docs/cli/reference/mail/inbound#openship-mail-inbound-create) | 为已有的通知渠道创建一条规则 |
+| [`update [options] <parent> <id> [file]`](/docs/cli/reference/mail/inbound#openship-mail-inbound-update) | 更新一条规则；pausedReason=null 表示显式解除暂停 |
+| [`remove [options] <server> <rule>`](/docs/cli/reference/mail/inbound#openship-mail-inbound-remove) | 移除一条规则，并释放不再需要的已捕获邮件 |
+| [`test <server>`](/docs/cli/reference/mail/inbound#openship-mail-inbound-test) | 预览匹配结果，不发送通知也不删除已捕获的邮件 |
+
+## openship mail inbound create
+
+为已有的通知渠道创建一条规则
+
+```text
+openship mail inbound create [options] <id> [file]
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | 资源 ID |
+| `file` | JSON 输入文件，或用 - 表示 stdin |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--schema` | 只打印可接受的 JSON schema，不发起请求 |
+
+## openship mail inbound list
+
+列出规则及其暂停状态
+
+```text
+openship mail inbound list [options] <server>
+```
+
+## openship mail inbound remove
+
+移除一条规则，并释放不再需要的已捕获邮件
+
+```text
+openship mail inbound remove [options] <server> <rule>
+```
+
+| 选项 | 含义 |
+| --- | --- |
+| `-y, --yes` | 确认移除 |
+
+## openship mail inbound test
+
+预览匹配结果，不发送通知也不删除已捕获的邮件
+
+```text
+openship mail inbound test [options] <server>
+```
+
+## openship mail inbound update
+
+更新一条规则；pausedReason=null 表示显式解除暂停
+
+```text
+openship mail inbound update [options] <parent> <id> [file]
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `parent` | 父级资源 ID |
+| `id` | 资源 ID 或名称 |
+| `file` | JSON 输入文件，或用 - 表示 stdin |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--schema` | 只打印可接受的 JSON schema，不发起请求 |

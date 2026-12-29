@@ -26,7 +26,7 @@
       "ai-agent",
       "multi-agent"
     ],
-    "orig": "https://www.onorca.dev/docs",
+    "orig": "https://orca.dev/docs",
     "repo": "https://github.com/stablyai/orca",
     "meta": {
       "stack": "Starlight",
@@ -35,6 +35,25 @@
       "updatedAt": "2026-12-13",
       "upstreamSha": "8f08ab945d29b53a81daa00ac4e9144989e88853"
     }
+  },
+  {
+    "name": "Orca（线上镜像）",
+    "slug": "orca-mirror",
+    "desc": "orca.dev 官网全站镜像汉化（非官方翻译）——营销页/docs 文档站/changelog/插件目录逐页翻译，Next.js 渲染产物原位汉化，交互与水合零损伤。",
+    "tags": [
+      "ai-agent",
+      "multi-agent"
+    ],
+    "orig": "https://orca.dev/",
+    "repo": "https://github.com/stablyai/orca",
+    "meta": {
+      "pages": "206 页（docs 75 + 营销/法务/下载/插件约 53 + changelog 25 + 平台页 6 等）",
+      "stack": "构建产物镜像（Next.js SSR + RSC payload 原位翻译）",
+      "snap": "2026-12-26",
+      "translatedAt": "2026-12-26",
+      "updatedAt": "2026-12-26"
+    },
+    "check": "html"
   },
   {
     "name": "Matt Pocock Skills",
@@ -69,12 +88,12 @@
     "repo": "https://github.com/msitarzewski/agency-agents",
     "en": "agency-agents-en",
     "meta": {
-      "pages": "326 篇",
+      "pages": "331 篇",
       "stack": "Starlight",
-      "snap": "2026-10-08",
-      "translatedAt": "2026-10-08",
-      "updatedAt": "2026-10-08",
-      "upstreamSha": "99613887d38df51bc7292d51fc2dcb4f7b820335",
+      "snap": "2026-12-28",
+      "translatedAt": "2026-12-28",
+      "updatedAt": "2026-12-28",
+      "upstreamSha": "fd23acfd643df79c208da537d94a2ba7afc1fe6a",
       "upstreamDocs": "md"
     }
   },
@@ -202,10 +221,10 @@
     "meta": {
       "pages": "164 篇",
       "stack": "fumadocs + Next.js 16",
-      "snap": "2026-09-30",
-      "translatedAt": "2026-09-30",
-      "updatedAt": "2026-09-30",
-      "upstreamSha": "069bbcfa08d612e2da3a16f98063acea99930729"
+      "snap": "2026-12-28",
+      "translatedAt": "2026-12-28",
+      "updatedAt": "2026-12-28",
+      "upstreamSha": "7bfece6d6c490edb7fc80d9c16a7b34f771d6460"
     }
   },
   {
@@ -360,7 +379,7 @@
       "stack": "Astro 7",
       "snap": "2026-12-12",
       "translatedAt": "2026-12-12",
-      "updatedAt": "2026-10-25"
+      "updatedAt": "2026-12-12"
     }
   },
   {
@@ -780,6 +799,7 @@
       "stack": "Mintlify 原班工具链（export + prefix-dist 部署链）",
       "snap": "2026-11（d3d0af88）",
       "translatedAt": "2026-12-01",
+      "updatedAt": "2026-12-01",
       "upstreamSha": "d3d0af88"
     }
   },
@@ -816,7 +836,7 @@
     "meta": {
       "pages": "docs 47 页（SDK 26 + Desktop 21）+ 营销 2 页全译",
       "stack": "上游原班 Astro 5 静态站（OW_DOCS_BASE 双产品构建免 sed，pagefind 搜索）；营销页为闭源静态 HTML 就地翻译镜像",
-      "snap": "2026-12-08（main@83dc779）",
+      "snap": "2026-12-04（main@83dc779）",
       "translatedAt": "2026-12-08",
       "updatedAt": "2026-12-04",
       "upstreamSha": "83dc779b6e6f36316b4886a7ba460b687d5ae183"
@@ -901,6 +921,26 @@
       "translatedAt": "2026-12-23",
       "updatedAt": "2026-12-22",
       "upstreamSha": "6cf6489aed742ba0a0e42d15b2ebdc35a0af5cc7"
+    }
+  },
+  {
+    "name": "n8n",
+    "slug": "n8n",
+    "desc": "n8n 工作流自动化与智能体平台官方文档全站中文镜像——1471 页全集：快速上手、部署托管、构建工作流、AI 智能体、集成节点参考（967 页）与管理运维。",
+    "tags": [
+      "ai-agent",
+      "learning",
+      "sdk-api"
+    ],
+    "orig": "https://docs.n8n.io/",
+    "repo": "https://github.com/n8n-io/n8n-docs",
+    "meta": {
+      "pages": "1471 页",
+      "stack": "Starlight",
+      "snap": "2026-12-24",
+      "translatedAt": "2026-12-24",
+      "updatedAt": "2026-12-24",
+      "upstreamSha": "10be55e99d76e03522f83ffc954157ffccc6e935"
     }
   }
 ]

@@ -1,19 +1,248 @@
 ---
 title: 邮件
-description: 搭建并运维一台自托管邮件服务器。
+description: 在 OpenShip Cloud 中从已验证的域名发送邮件，并管理你的邮件服务器。
 ---
 
 import { TypeTable } from 'fumadocs-ui/components/type-table';
 
-Mail API 驱动 Openship 的自托管邮件功能：它通过 SSH 在你的一台服务器上安装
-[iRedMail](https://www.iredmail.org) 套件，跟踪安装向导的进度，然后为运行中的服务器开放一个
-管理面板——域名、邮箱、统计、备份、DNS 健康以及逐组件控制——外加一键部署 Webmail。
-在控制台中这是 **邮件** 页面。
+## 发送邮件
 
-<Callout title="仅限自托管">
-这里的每条路由都由 `localOnly` 把关，并且**绝不挂载于 Openship Cloud**——该模块只在自托管实例上
-动态导入。在云实例上这些路径返回 `404`。
-</Callout>
+在 Cloud 控制台中，工作区所有者与管理员可以连接发信域名、验证其 DNS 记录并签发应用密钥。网站验证是独立的。每个密钥都可以从其已验证域名上的任意地址发信。管理员可以列出并吊销自己的密钥。发送与重试要求签发者保留发件人访问权。计费管理员可以管理所有密钥、移除域名、开通邮箱并变更套餐。
+
+在 OpenShip Cloud 中，打开 **Emails → Sending**，选择一个已验证的域名并选择 **Create API key**。把密钥复制到你应用的服务端密钥保管处。这是一枚 OpenShip 个人访问令牌（PAT），只带一个授权 `mail_sender:write`，且只针对该域名。OpenShip 依据密钥的域名解析出工作区与发送套餐。可随时在同一界面吊销密钥。
+
+正在从 Resend 迁移？[从 Resend 迁移](/docs/guides/email-webmail/switch-from-resend)给出了字段映射，并排展示两侧的发送调用。
+
+在 `/api/mail/sending/*` 上使用可选的 `serviceId` 查询参数，即可选择 `GET /api/mail/managed/plans` 返回的某个 Cloud 邮件服务。省略它则选择工作区的默认发送额度。已关联的自托管控制台会通过既有的 Cloud 连接转发所选服务。`POST /api/mail/send` 端点依据发送凭据判定归属。
+
+### 从没有收件箱的地址发送
+
+一枚 `example.com` 的密钥可以从该确切域名下的任意地址发信，包括 `noreply@example.com`。这个地址无需邮箱或邮箱密码即可发送。该密钥向 OpenShip SDK 或 HTTP API 认证你的应用，并授予整个域名的发送权限。
+
+默认情况下，回复会发往 `from` 地址。要接收回复，该域名的 MX 必须把邮件路由到一台能通过邮箱、别名或 catch-all 接收该地址的服务器。要从 `noreply@example.com` 发送通知、并把回复汇集到既有的支持收件箱，请按下文所示设置 `replyTo`。
+
+```sh
+curl https://api.openship.io/api/mail/send \
+  -H "Authorization: Bearer $OPENSHIP_MAIL_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"from":"noreply@example.com","fromName":"Acme","replyTo":["support@example.com"],"to":["reader@example.org"],"subject":"Welcome","text":"Your account is ready.","idempotencyKey":"welcome-user-123"}'
+```
+
+提供 `text`、`html`，或两者都提供。在附件计费之前，`to`、`cc` 与 `bcc` 中的每个收件人消耗一次发送，每次请求最多 50 个收件人。为每封邮件使用不同的 `idempotencyKey`。重试时复用同一个键与载荷。同一个键搭配不同的载荷会返回 HTTP 409。
+
+如果响应丢失，请用原始的键与载荷重试。OpenShip 可能已经把邮件排入队列。换一个新键可能发出第二份副本。对从 Cloud 套餐预留的发送，OpenShip 会加密保存消息及其文件的一份临时重试副本。回执到达或初次确认拒绝时即清除该副本。若投递结果不确定，Cloud 最多可重试 15 分钟。下一轮清理会移除过期的副本。结果未知期间，发送额度保持预留状态。
+
+上面的示例把 From 头设为 `Acme <noreply@example.com>`。地址保持在 `from` 中，显示名通过 `fromName` 单独传入。API 与 SDK 接受最长 128 个字符的单行 Unicode 名称。省略 `fromName` 时只发送地址，即使同一邮箱在 Webmail 中保存了名称也是如此。权限与发送限制都以地址为准。
+
+HTTP 202 返回形如 `{"id":"msg_…","state":"queued","reason":null}` 的回执。queued 回执表示 OpenShip 已受理该提交以进行处理。投递可能稍后发生。
+
+### 发送字段
+
+`POST /api/mail/send` 与 `client.mail.send()` 只接受下列字段。任何其他字段都会被拒绝。
+
+| 字段 | 必填 | 规则 |
+| --- | --- | --- |
+| `from` | 是 | 已验证域名下的一个邮箱地址 |
+| `fromName` | 否 | 显示名，单行 1–128 个字符 |
+| `to` | 是 | 邮箱地址数组 |
+| `cc`、`bcc` | 否 | 邮箱地址数组 |
+| `replyTo` | 否 | 最多 50 个邮箱地址的数组 |
+| `category` | 否 | 默认为 `transactional`。邮件列表请用 `marketing` |
+| `unsubscribeUrl` | 营销类必填 | 个人 HTTPS 端点，最长 868 个可打印 ASCII 字符。提供它即隐含 `marketing` |
+| `listId` | 否 | 确切发送域名下的稳定列表标识符，例如 `news@notify.example.com` 对应 `weekly.notify.example.com` |
+| `metadata` | 否 | 一到八对私有字符串键值，用于把回执与你的记录对上号 |
+| `attachments` | 否 | 最多 10 个文件，含内联图片 |
+| `inReplyTo` | 否 | 父邮件的 Message-ID，含尖括号 |
+| `references` | 否 | 按顺序最多 32 个 Message-ID，以空格连接后最长 986 个字符 |
+| `subject` | 是 | 1–998 个字符，不含控制字符 |
+| `text`、`html` | 至少其一 | 各自最多 250,000 个字符 |
+| `idempotencyKey` | 是 | 1–128 个字符：字母、数字、`_` 与 `-` |
+
+`to`、`cc` 与 `bcc` 合计，事务邮件为 1 到 50 个收件人，营销邮件恰好一个。API 不接受任意请求头、定时发送、模板或一次请求里携带多封邮件。
+
+回执可能包含消息类别与你的 metadata。工作区计费管理员也可以通过 `GET /api/mail/sending/messages/:id` 查看这些字段。请使用不透明的 ID。不要把个人数据、机密与退订令牌放进 metadata。键名以字母开头，最多 48 个 ASCII 字母、数字、下划线或连字符。`constructor` 与 `prototype` 是保留名。值接受 1–128 个上述字符，外加句点与冒号。
+
+### 一键退订
+
+当一份生效中的发送套餐拥有一个已验证、可随时通过 OpenShip API 发信的域名时，OpenShip Cloud 会自动启用邮件通讯功能。这包括与算力捆绑的邮件、共享与专用邮箱，以及 Sending API 套餐。在 **Emails → Sending → Workspace queue** 查看邮件通讯限额。既有工作区每 15 分钟检查一次。
+
+对已选择加入的订阅者，
+[Webmail 中的邮件通讯](/docs/guides/email-webmail/newsletters)会替你管理分组、排期与
+个人退订链接。如果列表由你的应用管理，请按下文所示使用 Sending API。
+普通 Webmail 邮件、SMTP 与默认的 API 发送仍是事务类。不要把列表字段
+放进密码重置、收据与其他事务类消息。
+
+为一个订阅者与一个列表创建一个签名的不透明令牌。本例中 `token` 是 URL 安全的，你的应用同时提供一键端点与可见的退订页面。
+
+```ts
+await client.mail.send({
+  from: "news@example.com",
+  to: ["alex@example.net"],
+  subject: "December release notes",
+  text: `Read the release notes at https://example.com/releases\nUnsubscribe at https://example.com/preferences/${token}`,
+  category: "marketing",
+  listId: "releases.example.com",
+  unsubscribeUrl: `https://example.com/unsubscribe/${token}`,
+  metadata: { campaign: "release-7", subscriber: "r_123" },
+  idempotencyKey: "release-7-r123",
+});
+```
+
+为每个订阅者与每个列表使用不同的链接。不要携带凭据、自定义端口与片段。重试时复用完全相同的 URL 与载荷。邮件服务会添加 `List-Unsubscribe` 与 `List-Unsubscribe-Post`，若提供则再加 `List-ID`。收件方的邮件提供方决定是否展示退订按钮。请在消息中始终附上一个可见的退订链接。
+
+订阅关系由你的应用管理。它的[一键端点](https://www.rfc-editor.org/rfc/rfc8058.html)必须接受带 `List-Unsubscribe=One-Click` 的表单 POST，且不要求登录、cookie、重定向或确认。要接受 URL 编码与 multipart 表单。校验令牌，把该订阅者从该列表移除，即使重复请求也返回成功响应。再次发送之前请检查这一订阅状态。GET 请求保持只读，因为扫描器可能会访问链接。
+
+### 附件与回复
+
+文件与回复使用同一个端点。开启新会话时省略 `inReplyTo` 与 `references`。回复时，把父邮件的 Message-ID 追加到其 References 链。每个 ID 都必须是带尖括号的 ASCII Message-ID，最长 254 个字符。
+
+```ts
+import { readFile } from "node:fs/promises";
+import { OpenshipClient } from "openship/client";
+
+const client = new OpenshipClient({
+  baseUrl: "https://api.openship.io",
+  token: process.env.OPENSHIP_MAIL_API_KEY,
+});
+const invoiceBuffer = await readFile("invoice.pdf");
+
+await client.mail.send({
+  from: "billing@example.com",
+  to: ["alex@example.net"],
+  subject: "Re: Your invoice",
+  text: "Your invoice is attached.",
+  inReplyTo: "<original@example.net>",
+  references: ["<original@example.net>"],
+  attachments: [{
+    filename: "invoice.pdf",
+    contentType: "application/pdf",
+    content: invoiceBuffer.toString("base64"),
+    disposition: "attachment",
+  }],
+  idempotencyKey: "invoice-1042-reply",
+});
+```
+
+- 每个文件都需要非空的 `filename`（最长 255 个 UTF-8 字节）、不带参数的 `contentType`（最长 78 个字符）以及标准的补齐 Base64 `content`。不要携带路径、URL、data URI 前缀与空白字符。
+- 内联图片使用 `disposition: "inline"` 与一个唯一的 `contentId`，例如 `logo@example.com`（最长 78 个字符）。在 `html` 中用 `<img src="cid:logo@example.com" alt="Logo">` 引用它。
+- OpenShip 最多接受 10 个非空文件，编码前每个 2 MB、合计 5 MB。包括编码与消息文本在内，整个请求保持在 8 MB 以内。下游提供方可能施加更小的限制。
+- 发送前先校验不受信任的上传内容。OpenShip 会拒绝危险的文件名与某些活跃格式，包括可执行文件、HTML 与 SVG。没有恶意软件扫描。
+
+### 发送错误
+
+| HTTP | 代码 | 含义 |
+| --- | --- | --- |
+| 400 | `MAIL_BODY_REQUIRED` | `text` 与 `html` 都未提供 |
+| 400 | `MAIL_RECIPIENT_LIMIT` | 收件人少于 1 个或超过 50 个 |
+| 400 | `mail_invalid_list`、`mail_invalid_unsubscribe_url` | 检查类别、唯一收件人、列表域名与个人 HTTPS 链接 |
+| 400 | `mail_invalid_attachment`、`mail_invalid_thread` | 检查文件元数据、Base64 内容与 Message-ID |
+| 401 | `MAIL_KEY_REQUIRED` | 该令牌不是发送密钥 |
+| 403 | `MAIL_KEY_SCOPE` | 该密钥不能发送，或 `from` 不在密钥的域名下 |
+| 403 | `mail_marketing_disabled`、`mail_marketing_paused` | 检查发送套餐、域名就绪状态与工作区队列。若已暂停或设置完成后仍不可用，请联系支持。绝不要把一场营销活动当作事务邮件重试 |
+| 403 | `mail_domain_unverified`、`mail_sender_unauthorized`、`mail_tenant_paused`、`mail_not_found` | 该域名的发送不可用 |
+| 409 | `mail_idempotency_conflict` | 该幂等键已被用于另一封邮件 |
+| 409 | `mail_direct_keys_active` | 请改用 OpenShip API 中继，并在使用附件之前吊销直连提供方密钥与 SMTP 密码 |
+| 413 | 消息过大 | 缩小文件或请求体积 |
+| 429 | `mail_marketing_queue_full` | 暂停该工作区的邮件通讯提交。等待 `Retry-After` 秒，然后用同一个幂等键与载荷重试。 |
+| 429 | `mail_throttled` | 有 `Retry-After` 时等待相应秒数，否则退避。用同一个幂等键与载荷重试。 |
+| 429 | `mail_quota_exhausted` | 暂停到额度可用为止。参见[发送限制](#发送限制)。 |
+| 503 | `MAIL_UNAVAILABLE` | 临时故障。用同一个幂等键与载荷重试 |
+
+### 控制台测试能进收件箱而 API 邮件进了垃圾箱时
+
+**Emails → Sending → Send test email** 与 `POST /api/mail/send` 对同一域名使用同一个托管发送服务。控制台发送的是来自 `openship@your-domain` 的一条固定纯文本消息，而你的应用提供自己的发件人、主题与正文。`delivered` 回执表示收件方的邮件服务器已接收该消息。进入哪个文件夹由收件方的提供方决定。
+
+1. 向你掌控的一个邮箱发送一次控制台测试。然后通过你的应用把下面的 JSON 发往同一邮箱。把两处 `example.com` 都换成已验证的域名，并替换收件人。每次新测试都使用新的幂等键。
+
+   ```json
+   {
+     "from": "openship@example.com",
+     "to": ["reader@example.org"],
+     "subject": "OpenShip Mail test",
+     "text": "This test email was sent from openship@example.com through the OpenShip Mail dashboard.",
+     "idempotencyKey": "placement-test-001"
+   }
+   ```
+
+2. 如果两者都进了收件箱，再依次尝试你常用的 From 地址、你的邮件模板与链接，每次发送只改一处。这有助于定位究竟是哪个差异影响了到达位置。
+3. 如果两条匹配的消息落进了不同文件夹，在 Gmail 中分别打开并选择 **More → Show original**。把两枚回执 ID、发送时间（含时区）、SPF/DKIM/DMARC 结果以及 Gmail 记录的发送 IP 私密地提供给 OpenShip 支持。这些信息能让支持团队对比签名与投递路径。API 密钥、邮件正文与登录链接请保密。[如何在 Gmail 中查看原文](https://support.google.com/mail/answer/29436)
+
+### 发送限制
+
+每份邮件套餐有一个月度发送额度。该套餐上的所有发件地址、邮箱、域名与 API 密钥都从它扣减。Webmail、经托管中继的认证 SMTP 提交、SDK 与控制台测试消息共用同一个发送预算。接收邮件与通过 IMAP 读取邮件不消耗发送量。
+
+**每个收件人一次发送，外加每 MB 附件追加 10 次发送**。我们把解码后的文件大小（含内联图片）相加，按每 MB（1,048,576 字节）乘以 10，再对每个收件人向上取整一次。消息文本、请求头与 Base64 开销不计入。这条规则适用于 OpenShip API、托管 Webmail 与 OpenShip SMTP 中继。
+
+| 附件 | 收件人 | 消耗的月度发送量 |
+| --- | ---: | ---: |
+| 无 | 1 | 1 |
+| 两个 0.25 MB 文件 | 1 | 6 |
+| 1 MB | 1 | 11 |
+| 1 MB | 3 | 33 |
+| 5 MB | 1 | 51 |
+
+一份 10,000 次发送的套餐，在发出 100 封各带 1 MB 附件的单收件人邮件后还剩 8,900 次。每日限制与单个发件人、域名上限按实际收件人计数。用同一个幂等键重试同一封邮件不会额外消耗发送量。
+
+新的 Compute 订阅不包含邮件。托管邮箱或 Sending API 请选择[邮件套餐](/email#mail-pricing)。
+
+**带邮件的既有 Compute 订阅**保留其共享邮箱与一个域名的发送额度。即便有多个 Cloud 空间，组织也只一次性获得最大的符合条件额度。这些限制同样适用于年付订阅。单独的共享邮箱订阅提供各自的限制。独立的 Sending API 订阅只替换发送额度。
+
+| 旧版 Compute 套餐 | 包含邮箱 | 共享存储 | 收件人/分钟 | 滚动 24 小时收件人 | 每 UTC 自然月发送量 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Hobby | 3 | 3 GB | 60 | 500 | 3,000 |
+| Starter | 10 | 10 GB | 120 | 1,500 | 10,000 |
+| Pro | 25 | 25 GB | 240 | 5,000 | 50,000 |
+| Scale | 50 | 50 GB | 360 | 10,000 | 100,000 |
+
+| 邮件档位 | 收件人/分钟 | 滚动 24 小时收件人 | 每月共享邮箱（发送量） | 每月 Sending API（发送量） |
+| --- | ---: | ---: | ---: | ---: |
+| Solo | 120 | 1,000 | 5,000 | 5,000 |
+| Team | 240 | 2,500 | 40,000 | 25,000 |
+| Business | 360 | 7,500 | 100,000 | 75,000 |
+| Scale | 600 | 20,000 | 300,000 | 200,000 |
+
+OpenShip API 在一个 60 秒滚动窗口内统计所有 To、Cc 与 Bcc 收件人。使用同一套餐的所有密钥、邮箱与域名共享这一限制。工作区另有独立的每秒限制。临时限速返回 HTTP 429 与 `mail_throttled`。等待 `Retry-After` 并复用同一载荷与幂等键。窗口内的精确重试占用同一个槽位。收件人加购包只增加月度额度。
+
+在 Webmail 中，一个邮箱的所有营销活动合计每分钟最多 24 个收件人。邮件通讯还计入套餐速率与工作区邮件通讯速率，后者起步为每秒一个收件人。当 API 要求重试时，Webmail 会自动放慢。发送额度耗尽时，营销活动会暂停以待审阅。
+
+表中列出的是标准额度。对已购买或定制的套餐，请在 **Emails → Sending** 或用该服务的 `GET /api/mail/sending/usage` 查看其当前策略。待处理的发送会预留容量，已受理的发送计入用量，释放的预留归还容量。每日窗口随提交老化而向前滚动。月度窗口在每月 1 日 00:00 UTC 重置。
+
+**Emails → Sending → Workspace queue** 展示工作区各套餐的流量。可在全部流量、事务邮件与邮件通讯之间切换。队列会显示等待中的收件人、最长的等待时长，以及上一分钟提供方受理的收件人数。投递失败、退信与投诉覆盖最近 24 小时。邮件通讯被扣留时，事务邮件仍可能可用。持有 `billing:read` 的管理员也可以请求 `GET /api/mail/sending/queue`。域名发送密钥不能读取队列。
+
+邮箱与域名卡片各自报告用量。管理员可以为套餐池内的某个发件地址或域名设置可选的月度上限。上限为零会封锁该身份。清除上限则把该身份交还给共享套餐额度。添加邮箱、轮换密钥或设置上限都不会增加发送点数。
+
+如果一次发送返回 HTTP 429，请检查所选套餐的用量以及任何发件人或域名上限。对临时限速，用退避并以同一个幂等键与载荷重试。当套餐达到其月度额度时，发送会暂停。在 **Emails → Sending → Extra sends**，计费管理员可以为该套餐购买一次性加购包。价格为每 1,000 次发送 $0.50，按 2,000 次（$1）、10,000 次（$5）或 50,000 次（$25）打包出售。支付核验通过后，会增加所选套餐跨所有地址的月度额度。未用完的加购发送在付款确认所在 UTC 自然月结束时过期。每日限制、发件人上限与域名上限仍然适用。每次购买都要求一份生效中的套餐并显式走一次结账。
+
+### SDK 示例
+
+要在多封消息间复用一个默认值，可以把发件人保存在应用的配置里，并在每次发送时传入。对特定消息可以覆盖 `fromName`，例如发票用 `Acme Billing`。
+
+```ts
+import { OpenshipClient } from "openship/client";
+
+const client = new OpenshipClient({
+  baseUrl: "https://api.openship.io",
+  token: process.env.OPENSHIP_MAIL_API_KEY,
+});
+
+const defaultSender = {
+  from: "noreply@example.com",
+  fromName: "Acme",
+};
+
+await client.mail.send({
+  ...defaultSender,
+  replyTo: ["support@example.com"],
+  to: ["reader@example.org"],
+  subject: "Welcome",
+  text: "Your account is ready.",
+  idempotencyKey: "welcome-user-123",
+});
+```
+
+## 邮件服务器管理
+
+**Emails** 控制台还管理域名、邮箱、DNS 健康与 Webmail。自托管安装通过 SSH 在你的服务器上安装 iRedMail。这些操作使用控制台会话或一枚具备相应权限的管理凭据。
 
 <Callout title="每条路由都限定于某一台服务器" type="info">
 大多数路径携带一个 `:serverId`（或在请求体 / `?serverId=` 中传入）。Openship 在每次调用时都会
@@ -235,6 +464,10 @@ POST /api/mail/webmail/deploy-project
     mailServerId: { type: 'string', description: '此 Webmail 所前置的邮件服务器。', required: true },
     hostname: { type: 'string', description: '对外提供 Webmail 的完整主机名。', required: true },
     target: { type: 'object', description: '部署到哪里——见下。', required: true },
+    reconnectProjectId: {
+      type: 'string',
+      description: '当邮件注册丢失其关联时，显式重新连接一个既有的目录 Webmail。从 status.webmailRecoveryCandidates 中选择一个 ID。',
+    },
     replaceLegacy: {
       type: 'boolean',
       description: '同意替换目录出现之前的 Webmail。仅在接受到 409 LEGACY_WEBMAIL 后才需要。',
@@ -245,7 +478,13 @@ POST /api/mail/webmail/deploy-project
 `target` 为以下之一：
 
 - `{ "kind": "self", "serverId": "srv_123" }` —— 自托管在你的某台 Openship 服务器上。
-- `{ "kind": "cloud" }` —— 由 Openship Cloud 托管。
+- `{ "kind": "cloud", "serverId": "srv_managed" }` —— 部署到一台选定的托管 OpenShip Cloud 服务器上。
+
+两种目标都需要一个真实的服务器 ID。用 `GET /api/system/servers/destinations` 列出可访问的服务器。
+对尚未连接到本安装的 Cloud 服务器，使用
+`POST /api/system/servers/managed/connect`，并把它返回的**本地** `serverId` 传到这里。控制台
+使用同一套连接流程。缺少 Cloud 目的地时，会在创建 Webmail 项目之前被拒绝。
+重新部署既有的托管 Webmail 会保留其服务器绑定；要把它移到另一台服务器，需要走常规的项目迁移流程。
 
 ```bash
 curl -X POST "$OPENSHIP_URL/api/mail/webmail/deploy-project" \
@@ -253,6 +492,23 @@ curl -X POST "$OPENSHIP_URL/api/mail/webmail/deploy-project" \
   -H "Content-Type: application/json" \
   -d '{"mailServerId":"srv_123","hostname":"mail.example.com","target":{"kind":"self","serverId":"srv_123"}}'
 ```
+
+### 重新连接既有 Webmail
+
+忘记并重新收编一台邮件服务器，可能让它的目录 Webmail 在控制面关联缺失的状态下继续运行。`mail.getStatus({ serverId })` 会为该邮件服务器上可访问、尚未关联、且已经在路由其 `mail.<domain>` 主机名的目录应用返回
+`webmailRecoveryCandidates`。读取状态不会授予任何路由权限。
+
+在 **Emails → Deploy webmail** 中选择既有应用，然后按下 **Reconnect
+and deploy**。使用 SDK 时，把它的 `projectId` 作为 `reconnectProjectId` 传给
+`mail.deployWebmail(input)`；CLI 通过
+`mail webmail deploy reconnect.json` 接受同样的输入。此次恢复请保留该应用既有的服务器与邮件主机名。
+它会复用项目、服务、生成的凭据与
+持久卷，并在排队部署之前恢复关联。邮件
+证书记录仍归邮件服务所有。
+
+当存在可恢复的应用而未做出选择时，返回 `WEBMAIL_RECONNECT_REQUIRED`。`WEBMAIL_LINK_CHANGED` 表示另一个操作改变了关联；
+请刷新状态并在重试前审阅当前应用。来自其他组织的项目、另一台邮件服务器的已关联应用，或不同的
+目的地都无法通过这条路径收编。
 
 ### 替换目录出现之前的 Webmail
 
@@ -268,8 +524,13 @@ Openship 0.6.1 及更早版本以预构建包（而非镜像）的形式提供 W
 
 ## 错误
 
+<Callout title="503 — MAIL_STATUS_UNAVAILABLE" type="warn">
+`GET /api/mail/status` 无法读取该服务器已保存的安装状态。请保留任何最后已知细节并重试读取；这个响应并不意味着邮件已停止或被卸载。
+如果已保存状态读取成功但实时引擎检查失败，响应会保留该状态、省略 `engine` 并附上 `observationError`。此时应把引擎健康视为未知。
+</Callout>
+
 <Callout title="404 — 不可用" type="error">
-你在调用一个云实例。Mail API 仅限自托管；请在关闭 `CLOUD_MODE` 的实例上运行。
+自托管安装路由要求实例关闭 `CLOUD_MODE`。OpenShip Cloud 客户通过 **Emails** 开通邮件。
 </Callout>
 
 <Callout title="404 — 找不到服务器" type="error">
@@ -294,67 +555,195 @@ Openship 无法通过 SSH 连到该服务器，或探测抛出异常。检查服
 
 ## 操作
 
+## SDK 与 CLI
+
+远端 SDK 暴露 `client.mail`；下述方法通过与服务台相同的服务器权限覆盖安装、健康与管理。证书续期沿用既有的边缘流水线。
+
+```ts
+const certificate = await client.mail.getCertificate("srv_mail");
+await client.mail.updateCertificate("srv_mail", { autoRenew: true });
+const domains = await client.mail.listDomains("srv_mail");
+const mailboxes = await client.mail.listMailboxes("srv_mail", { domain: "example.com" });
+```
+
+`client.mail.setup(input)` 返回既有的事件流。在继续之前，请观察其完成或 DNS/PTR 检查点。CLI 提供 `mail setup`、`mail domain`、`mail mailbox`、`mail alias`、
+`mail relay`、`mail certificate`、`mail backup`、`mail inbound`、`mail component` 与 `mail webmail`。
+JSON 配置类命令使用 `--schema`。邮件是远端、自托管的功能。
+
 {/* api-operations:start */}
 
-| 操作 | REST API |
-| --- | --- |
-| 列出一台服务器上的邮件别名。 | `GET /api/mail/admin/:serverId/aliases`<br />`mail_server:list` · 自托管 |
-| 创建一个邮件别名。 | `POST /api/mail/admin/:serverId/aliases`<br />`mail_server:write` · 自托管 |
-| 移除一个邮件别名。 | `DELETE /api/mail/admin/:serverId/aliases/:id`<br />`mail_server:admin` · 自托管 |
-| 更新一个邮件别名。 | `PATCH /api/mail/admin/:serverId/aliases/:id`<br />`mail_server:write` · 自托管 |
-| 读取邮件服务器的备份保留策略（或 `null`）。 | `GET /api/mail/admin/:serverId/backup-policy`<br />`mail_server:read` · 自托管 |
-| 创建或更新备份保留策略。 | `POST /api/mail/admin/:serverId/backup-policy`<br />`mail_server:admin` · 自托管 |
-| 读取邮件服务器近期的备份运行。 | `GET /api/mail/admin/:serverId/backup-runs`<br />`mail_server:read` · 自托管 |
-| 读取邮件证书、SMTP/IMAP TLS 检查与自动续期设置。 | `GET /api/mail/admin/:serverId/certificate`<br />`mail_server:read` · 自托管 |
-| 设置 `autoRenew` 以启用或禁用邮件证书自动续期。禁用续期后监控继续。 | `PATCH /api/mail/admin/:serverId/certificate`<br />`mail_server:admin` · 自托管 |
-| 重新检查磁盘上及 SMTP/IMAP 所提供证书，不签发证书也不发送邮件。 | `POST /api/mail/admin/:serverId/certificate/check`<br />`mail_server:write` · 自托管 |
-| 通过 Openship Edge 续期到期的邮件证书并重载 Postfix/Dovecot，继续使用仍有效的证书并修复其服务配置。 | `POST /api/mail/admin/:serverId/certificate/renew`<br />`mail_server:admin` · 自托管 |
-| 对单个组件执行操作（`start`/`stop`/`restart`/…）。 | `POST /api/mail/admin/:serverId/components/:key/:action`<br />`mail_server:admin` · 自托管 |
-| 跟踪输出一个组件的日志。 | `GET /api/mail/admin/:serverId/components/:key/logs`<br />`mail_server:read` · 自托管 |
-| 重启所有邮件组件。 | `POST /api/mail/admin/:serverId/components/restart-all`<br />`mail_server:admin` · 自托管 |
-| 实时 DNS 健康扫描（MX/SPF/DKIM/DMARC/PTR）。 | `GET /api/mail/admin/:serverId/dns-scan`<br />`mail_server:read` · 自托管 |
-| 列出服务器上的邮件域名。 | `GET /api/mail/admin/:serverId/domains`<br />`mail_server:list` · 自托管 |
-| 添加一个邮件域名。 | `POST /api/mail/admin/:serverId/domains`<br />`mail_server:write` · 自托管 |
-| 列出 DNS 尚未就绪的附加域名。 | `GET /api/mail/admin/:serverId/domains-dns/pending`<br />`mail_server:read` · 自托管 |
-| 删除一个域名（加 `?cascade=true` 同时移除其邮箱）。 | `DELETE /api/mail/admin/:serverId/domains/:domain`<br />`mail_server:admin` · 自托管 |
-| 读取单个域名的配置。 | `GET /api/mail/admin/:serverId/domains/:domain`<br />`mail_server:read` · 自托管 |
-| 更新一个域名（配额、限制、active 标志）。 | `PATCH /api/mail/admin/:serverId/domains/:domain`<br />`mail_server:write` · 自托管 |
-| 统计依赖某个域名的邮箱/别名数量。 | `GET /api/mail/admin/:serverId/domains/:domain/dependents`<br />`mail_server:read` · 自托管 |
-| 读取一个附加域名的 DNS 记录与发布状态。 | `GET /api/mail/admin/:serverId/domains/:domain/dns`<br />`mail_server:read` · 自托管 |
-| 确认某个域名的 DNS 记录已发布。 | `POST /api/mail/admin/:serverId/domains/:domain/dns/acknowledge`<br />`mail_server:write` · 自托管 |
-| 通过已配置的提供方应用邮件域名的 DNS 计划。 | `POST /api/mail/admin/:serverId/domains/:domain/dns/apply`<br />`mail_server:write` · 自托管 |
-| 预览邮件域名的 DNS 记录。 | `GET /api/mail/admin/:serverId/domains/:domain/dns/plan`<br />`mail_server:read` · 自托管 |
-| 列出入站邮件规则。 | `GET /api/mail/admin/:serverId/inbound-rules`<br />`mail_server:read` · 自托管 |
-| 创建一条入站邮件规则。 | `POST /api/mail/admin/:serverId/inbound-rules`<br />`mail_server:write` · 自托管 |
-| 移除一条入站邮件规则。 | `DELETE /api/mail/admin/:serverId/inbound-rules/:ruleId`<br />`mail_server:write` · 自托管 |
-| 更新一条入站邮件规则。 | `PATCH /api/mail/admin/:serverId/inbound-rules/:ruleId`<br />`mail_server:write` · 自托管 |
-| 按入站邮件规则评估一条消息。 | `POST /api/mail/admin/:serverId/inbound-rules/test`<br />`mail_server:write` · 自托管 |
-| 列出一个域名下的邮箱。 | `GET /api/mail/admin/:serverId/mailboxes`<br />`mail_server:list` · 自托管 |
-| 创建一个邮箱。 | `POST /api/mail/admin/:serverId/mailboxes`<br />`mail_server:write` · 自托管 |
-| 删除一个邮箱（加 `?hard=true` 清除其邮件目录；默认为软删除）。 | `DELETE /api/mail/admin/:serverId/mailboxes/:email`<br />`mail_server:admin` · 自托管 |
-| 读取一个邮箱。 | `GET /api/mail/admin/:serverId/mailboxes/:email`<br />`mail_server:read` · 自托管 |
-| 更新一个邮箱（名称、密码、配额、active）。 | `PATCH /api/mail/admin/:serverId/mailboxes/:email`<br />`mail_server:write` · 自托管 |
-| 轮换平台邮箱凭据。 | `POST /api/mail/admin/:serverId/platform-mailbox/rotate`<br />`mail_server:admin` · 自托管 |
-| 移除出站中继配置。 | `DELETE /api/mail/admin/:serverId/relay`<br />`mail_server:admin` · 自托管 |
-| 读取出站中继配置。 | `GET /api/mail/admin/:serverId/relay`<br />`mail_server:read` · 自托管 |
-| 配置一个出站中继。 | `POST /api/mail/admin/:serverId/relay`<br />`mail_server:admin` · 自托管 |
-| 聚合统计（域名、邮箱、存储）。 | `GET /api/mail/admin/:serverId/stats`<br />`mail_server:read` · 自托管 |
-| 从服务器发送一封测试邮件。 | `POST /api/mail/admin/:serverId/test-email`<br />`mail_server:write` · 自托管 |
-| 重新收编一台编排器状态丢失但已扫描过的服务器。 | `POST /api/mail/adopt`<br />`mail_server:write` · 自托管 |
-| 轮换 postmaster 账号密码。 | `POST /api/mail/credentials/postmaster`<br />`mail_server:write` · 自托管 |
-| 邮件守护进程、出站投递以及缓存的公网端口可达性（TCP 25/465/587/993）。 | `GET /api/mail/health/:serverId`<br />`mail_server:read` · 自托管 |
-| 探测一台服务器上是否已有 iRedMail 安装及其机内状态（只读）。 | `POST /api/mail/scan`<br />`mail_server:write` · 自托管 |
-| 列出 Openship 已（或正在）提供邮件服务的所有服务器。 | `GET /api/mail/servers`<br />`mail_server:list` · 自托管 |
-| 停止管理一台服务器（仅删除数据库行；保持套件与状态文件完好）。 | `DELETE /api/mail/servers/:serverId`<br />`mail_server:admin` · 自托管 |
-| 开始或恢复安装向导——返回一个 SSE 流。 | `POST /api/mail/setup`<br />`mail_server:write` · 自托管 |
-| 取消正在运行的安装。 | `POST /api/mail/setup/cancel`<br />`mail_server:write` · 自托管 |
-| 将 DNS（DKIM）记录标记为已配置，解除 DNS 闸门。 | `POST /api/mail/setup/dns-ack`<br />`mail_server:write` · 自托管 |
-| 将反向 DNS（PTR）标记为已配置，解除 PTR 闸门。 | `POST /api/mail/setup/ptr-ack`<br />`mail_server:write` · 自托管 |
-| 清除机内状态文件（不触碰 iRedMail）。 | `POST /api/mail/setup/reset`<br />`mail_server:admin` · 自托管 |
-| 读取一台服务器当前的安装进度（由其机内状态文件渲染）。 | `GET /api/mail/status`<br />`mail_server:read` · 自托管 |
-| 列出全部安装步骤与总步数。 | `GET /api/mail/steps`<br />`mail_server:read` · 自托管 |
-| 为一台外部邮件服务器部署 Webmail。 | `POST /api/mail/webmail/deploy-external`<br />`mail_server:write` · 自托管 |
-| 创建一个 Webmail 项目加部署并启动构建。 | `POST /api/mail/webmail/deploy-project`<br />`mail_server:write` · 自托管 |
-| 列出部署目标选项（自托管服务器/云端）。 | `GET /api/mail/webmail/targets`<br />`mail_server:read` · 自托管 |
+### HTTP 端点
+
+| 操作 | SDK | REST API |
+| --- | --- | --- |
+| 列出全部安装步骤与总步数。 | `mail.getSteps()`<br />远端客户端 | `GET /api/mail/steps`<br />`mail_server:read` · 自托管 |
+| 读取一台服务器当前的安装进度（由其机内状态文件渲染）。 | `mail.getStatus(input?)`<br />远端客户端 | `GET /api/mail/status`<br />`mail_server:read` · 自托管 |
+| 列出 Openship 已（或正在）提供邮件服务的所有服务器。 | `mail.listServers()`<br />远端客户端 | `GET /api/mail/servers`<br />`mail_server:list` · 自托管 |
+| 探测一台服务器上是否已有 iRedMail 安装及其机内状态（只读）。 | `mail.scan(input)`<br />远端客户端 | `POST /api/mail/scan`<br />`mail_server:write` · 自托管 |
+| 重新收编一台编排器状态丢失但已扫描过的服务器。 | `mail.adopt(input)`<br />远端客户端 | `POST /api/mail/adopt`<br />`mail_server:write` · 自托管 |
+| 取消正在运行的安装。 | `mail.cancelSetup()`<br />远端客户端 | `POST /api/mail/setup/cancel`<br />`mail_server:write` · 自托管 |
+| 将 DNS（DKIM）记录标记为已配置，解除 DNS 闸门。 | `mail.acknowledgeDns(input)`<br />远端客户端 | `POST /api/mail/setup/dns-ack`<br />`mail_server:write` · 自托管 |
+| 将反向 DNS（PTR）标记为已配置，解除 PTR 闸门。 | `mail.acknowledgePtr(input)`<br />远端客户端 | `POST /api/mail/setup/ptr-ack`<br />`mail_server:write` · 自托管 |
+| 清除机内状态文件（不触碰 iRedMail）。 | `mail.resetSetup(input)`<br />远端客户端 | `POST /api/mail/setup/reset`<br />`mail_server:admin` · 自托管 |
+| 轮换 postmaster 账号密码。 | `mail.setPostmasterPassword(input)`<br />远端客户端 | `POST /api/mail/credentials/postmaster`<br />`mail_server:admin` · 自托管 |
+| 列出部署目标选项（自托管服务器/云端）。 | `mail.getWebmailTargets(input)`<br />远端客户端 | `GET /api/mail/webmail/targets`<br />`mail_server:read` · 自托管 |
+| 安装或重新部署 Webmail；当邮件服务器关联丢失后，reconnectProjectId 可显式恢复既有应用。 | `mail.deployWebmail(input)`<br />远端客户端 | `POST /api/mail/webmail/deploy-project`<br />`mail_server:write` · 自托管 |
+| 为一台外部邮件服务器部署 Webmail。 | `mail.deployExternalWebmail(input)`<br />远端客户端 | `POST /api/mail/webmail/deploy-external`<br />`mail_server:write` · 自托管 |
+| 停止管理一台服务器（仅删除数据库行；保持套件与状态文件完好）。 | `mail.forget(id)`<br />远端客户端 | `DELETE /api/mail/servers/:serverId`<br />`mail_server:admin` · 自托管 |
+| 邮件守护进程、出站投递以及缓存的公网端口可达性（TCP 25/465/587/993）。 | `mail.getHealth(id, input?)`<br />远端客户端 | `GET /api/mail/health/:serverId`<br />`mail_server:read` · 自托管 |
+| 读取邮件证书、SMTP/IMAP TLS 检查与自动续期设置。 | `mail.getCertificate(id)`<br />远端客户端 | `GET /api/mail/admin/:serverId/certificate`<br />`mail_server:read` · 自托管 |
+| 重新检查磁盘上及 SMTP/IMAP 所提供证书，不签发证书也不发送邮件。 | `mail.checkCertificate(id)`<br />远端客户端 | `POST /api/mail/admin/:serverId/certificate/check`<br />`mail_server:write` · 自托管 |
+| 通过 Openship Edge 续期到期的邮件证书并重载 Postfix/Dovecot，继续使用仍有效的证书并修复其服务配置。 | `mail.renewCertificate(id)`<br />远端客户端 | `POST /api/mail/admin/:serverId/certificate/renew`<br />`mail_server:admin` · 自托管 |
+| 设置 `autoRenew` 以启用或禁用邮件证书自动续期。禁用续期后监控继续。 | `mail.updateCertificate(id, input)`<br />远端客户端 | `PATCH /api/mail/admin/:serverId/certificate`<br />`mail_server:admin` · 自托管 |
+| 列出服务器上的邮件域名。 | `mail.listDomains(id)`<br />远端客户端 | `GET /api/mail/admin/:serverId/domains`<br />`mail_server:read` |
+| 添加一个邮件域名。 | `mail.createDomain(id, input)`<br />远端客户端 | `POST /api/mail/admin/:serverId/domains`<br />`mail_server:write` |
+| 列出 DNS 尚未就绪的附加域名。 | `mail.pendingDomainDns(id)`<br />远端客户端 | `GET /api/mail/admin/:serverId/domains-dns/pending`<br />`mail_server:read` |
+| 列出一个域名下的邮箱。 | `mail.listMailboxes(id, input)`<br />远端客户端 | `GET /api/mail/admin/:serverId/mailboxes`<br />`mail_server:read` |
+| 创建一个邮箱。 | `mail.createMailbox(id, input)`<br />远端客户端 | `POST /api/mail/admin/:serverId/mailboxes`<br />`mail_server:write` |
+| 轮换平台邮箱凭据。 | `mail.rotatePlatformMailbox(id)`<br />远端客户端 | `POST /api/mail/admin/:serverId/platform-mailbox/rotate`<br />`mail_server:admin` · 自托管 |
+| 列出一台服务器上的邮件别名。 | `mail.listAliases(id, input)`<br />远端客户端 | `GET /api/mail/admin/:serverId/aliases`<br />`mail_server:read` |
+| 创建一个邮件别名。 | `mail.createAlias(id, input)`<br />远端客户端 | `POST /api/mail/admin/:serverId/aliases`<br />`mail_server:write` |
+| 聚合统计（域名、邮箱、存储）。 | `mail.getStats(id)`<br />远端客户端 | `GET /api/mail/admin/:serverId/stats`<br />`mail_server:read` |
+| 读取邮件服务器的备份保留策略（或 `null`）。 | `mail.getBackupPolicy(id)`<br />远端客户端 | `GET /api/mail/admin/:serverId/backup-policy`<br />`mail_server:read` · 自托管 |
+| 创建或更新备份保留策略。 | `mail.saveBackupPolicy(id, input)`<br />远端客户端 | `POST /api/mail/admin/:serverId/backup-policy`<br />`mail_server:admin` · 自托管 |
+| 读取邮件服务器近期的备份运行。 | `mail.listBackupRuns(id)`<br />远端客户端 | `GET /api/mail/admin/:serverId/backup-runs`<br />`mail_server:read` · 自托管 |
+| 实时 DNS 健康扫描（MX/SPF/DKIM/DMARC/PTR）。 | `mail.scanDns(id, input?)`<br />远端客户端 | `GET /api/mail/admin/:serverId/dns-scan`<br />`mail_server:read` |
+| 读取出站中继配置。 | `mail.getRelay(id)`<br />远端客户端 | `GET /api/mail/admin/:serverId/relay`<br />`mail_server:read` · 自托管 |
+| 配置一个出站中继。 | `mail.configureRelay(id, input)`<br />远端客户端 | `POST /api/mail/admin/:serverId/relay`<br />`mail_server:admin` · 自托管 |
+| 移除出站中继配置。 | `mail.removeRelay(id)`<br />远端客户端 | `DELETE /api/mail/admin/:serverId/relay`<br />`mail_server:admin` · 自托管 |
+| 从服务器发送一封测试邮件。 | `mail.sendTestEmail(id, input)`<br />远端客户端 | `POST /api/mail/admin/:serverId/test-email`<br />`mail_server:write` · 自托管 |
+| 重启所有邮件组件。 | `mail.restartComponents(id)`<br />远端客户端 | `POST /api/mail/admin/:serverId/components/restart-all`<br />`mail_server:admin` · 自托管 |
+| 列出入站邮件规则。 | `mail.listInboundRules(id)`<br />远端客户端 | `GET /api/mail/admin/:serverId/inbound-rules`<br />`mail_server:read` · 自托管 |
+| 创建一条入站邮件规则。 | `mail.createInboundRule(id, input)`<br />远端客户端 | `POST /api/mail/admin/:serverId/inbound-rules`<br />`mail_server:write` · 自托管 |
+| 按入站邮件规则评估一条消息。 | `mail.testInboundRules(id)`<br />远端客户端 | `POST /api/mail/admin/:serverId/inbound-rules/test`<br />`mail_server:write` · 自托管 |
+| 读取单个域名的配置。 | `mail.getDomain(parentId, id)`<br />远端客户端 | `GET /api/mail/admin/:serverId/domains/:domain`<br />`mail_server:read` |
+| 更新一个域名（配额、限制、active 标志）。 | `mail.updateDomain(parentId, id, input)`<br />远端客户端 | `PATCH /api/mail/admin/:serverId/domains/:domain`<br />`mail_server:write` |
+| 删除一个域名（加 `?cascade=true` 同时移除其邮箱）。 | `mail.removeDomain(parentId, id, input?)`<br />远端客户端 | `DELETE /api/mail/admin/:serverId/domains/:domain`<br />`mail_server:admin` |
+| 统计依赖某个域名的邮箱/别名数量。 | `mail.domainDependents(parentId, id)`<br />远端客户端 | `GET /api/mail/admin/:serverId/domains/:domain/dependents`<br />`mail_server:read` |
+| 读取一个附加域名的 DNS 记录与发布状态。 | `mail.getDomainDns(parentId, id)`<br />远端客户端 | `GET /api/mail/admin/:serverId/domains/:domain/dns`<br />`mail_server:read` |
+| 确认某个域名的 DNS 记录已发布。 | `mail.acknowledgeDomainDns(parentId, id)`<br />远端客户端 | `POST /api/mail/admin/:serverId/domains/:domain/dns/acknowledge`<br />`mail_server:write` |
+| 预览邮件域名的 DNS 记录。 | `mail.planDomainDns(parentId, id, input?)`<br />远端客户端 | `GET /api/mail/admin/:serverId/domains/:domain/dns/plan`<br />`mail_server:read` |
+| 通过已配置的提供方应用邮件域名的 DNS 计划。 | `mail.applyDomainDns(parentId, id, input)`<br />远端客户端 | `POST /api/mail/admin/:serverId/domains/:domain/dns/apply`<br />`mail_server:write` |
+| 读取一个邮箱。 | `mail.getMailbox(parentId, id)`<br />远端客户端 | `GET /api/mail/admin/:serverId/mailboxes/:email`<br />`mail_server:read` |
+| 更新一个邮箱（名称、密码、配额、active）。 | `mail.updateMailbox(parentId, id, input)`<br />远端客户端 | `PATCH /api/mail/admin/:serverId/mailboxes/:email`<br />`mail_server:write` |
+| 删除一个邮箱（加 `?hard=true` 清除其邮件目录；默认为软删除）。 | `mail.removeMailbox(parentId, id, input?)`<br />远端客户端 | `DELETE /api/mail/admin/:serverId/mailboxes/:email`<br />`mail_server:admin` |
+| 更新一个邮件别名。 | `mail.updateAlias(parentId, id, input)`<br />远端客户端 | `PATCH /api/mail/admin/:serverId/aliases/:id`<br />`mail_server:write` |
+| 移除一个邮件别名。 | `mail.removeAlias(parentId, id)`<br />远端客户端 | `DELETE /api/mail/admin/:serverId/aliases/:id`<br />`mail_server:admin` |
+| 更新一条入站邮件规则。 | `mail.updateInboundRule(parentId, id, input)`<br />远端客户端 | `PATCH /api/mail/admin/:serverId/inbound-rules/:ruleId`<br />`mail_server:write` · 自托管 |
+| 移除一条入站邮件规则。 | `mail.removeInboundRule(parentId, id)`<br />远端客户端 | `DELETE /api/mail/admin/:serverId/inbound-rules/:ruleId`<br />`mail_server:write` · 自托管 |
+| 读取 Fail2ban 监狱、计数器、已封禁 IP、检查时间与管理能力。可选 `jail` 过滤读取；读取失败或不完整时返回 unavailable，绝不会是空的封禁列表。仅限自托管邮件。 | `mail.fail2banStatus(id, input?)`<br />远端客户端 | `GET /api/mail/admin/:serverId/fail2ban/status`<br />`mail_server:read` · 自托管 |
+| 在显式指定的监狱中封禁一个 IPv4 或 IPv6 地址。需要邮件服务器管理员权限。应用前先读取可用的监狱。 | `mail.fail2banBan(id, input)`<br />远端客户端 | `POST /api/mail/admin/:serverId/fail2ban/ban`<br />`mail_server:admin` · 自托管 |
+| 从指定监狱解封一个 IPv4 或 IPv6 地址；省略 jail 时从所有监狱解封。需要邮件服务器管理员权限；命令选项与地址范围会被拒绝。 | `mail.fail2banUnban(id, input)`<br />远端客户端 | `POST /api/mail/admin/:serverId/fail2ban/unban`<br />`mail_server:admin` · 自托管 |
+| 跟踪输出一个组件的日志。 | `mail.componentLogs(parentId, id, input?)`<br />远端客户端 | `GET /api/mail/admin/:serverId/components/:key/logs`<br />`mail_server:read` · 自托管 |
+| 对单个组件执行操作（`start`/`stop`/`restart`/…）。 | `mail.componentAction(parentId, id, input)`<br />远端客户端 | `POST /api/mail/admin/:serverId/components/:key/:action`<br />`mail_server:admin` · 自托管 |
+| 开始或恢复安装向导——返回一个 SSE 流。 | `mail.setup(value, options?)`<br />远端客户端 | `POST /api/mail/setup`<br />`mail_server:write` · 自托管 |
+
+### 托管发送
+
+| 操作 | SDK | REST API |
+| --- | --- | --- |
+| 用一枚域名范围内的 OpenShip API 密钥发送事务邮件或经批准的列表邮件。响应确认已受理待投递。 | `mail.send(input, options?)`<br />远端客户端 | `POST /api/mail/send`<br />`mail_sender:write` |
+| 接收某个工作区签名过的邮件通讯暂停事件。 | 仅 HTTP | `POST /api/mail/marketing-webhook/:namespace`<br />`Handler authentication` |
+| 检查托管邮箱域名的托管发送状态。 | 仅 HTTP | `GET /api/mail/managed/:serverId/sending/:id`<br />`billing:admin` |
+| 把已验证的发件域名接入邮件服务。 | 仅 HTTP | `POST /api/mail/managed/:serverId/sending/:id`<br />`billing:admin` |
+| 对一台已关联服务器上的原生提交禁用 API 投递。 | 仅 HTTP | `DELETE /api/mail/managed/:serverId/sending/:id/api-relay`<br />`billing:admin` |
+| 读取一台已关联服务器的 API 中继状态。 | 仅 HTTP | `GET /api/mail/managed/:serverId/sending/:id/api-relay`<br />`billing:admin` |
+| 为一台已关联服务器上的原生提交启用 API 中继。 | 仅 HTTP | `POST /api/mail/managed/:serverId/sending/:id/api-relay`<br />`billing:admin` |
+| 在一台已关联服务器上把认证 SMTP 提交路由经 OpenShip API 中继。 | 仅 HTTP | `POST /api/mail/managed/:serverId/sending/:id/smtp`<br />`billing:admin` |
+| 设置或清除一个域名的月度收件人上限。 | 仅 HTTP | `PUT /api/mail/sending/caps/domains`<br />`billing:admin` |
+| 设置或清除一个地址的月度收件人上限。 | 仅 HTTP | `PUT /api/mail/sending/caps/senders`<br />`billing:admin` |
+| 列出工作区的发送域名。 | 仅 HTTP | `GET /api/mail/sending/domains`<br />`mail_sender:admin` |
+| 注册一个发件域名并取回其验证要求。 | 仅 HTTP | `POST /api/mail/sending/domains`<br />`mail_sender:admin` |
+| 把一个发件域名从工作区释放。 | 仅 HTTP | `DELETE /api/mail/sending/domains/:id`<br />`billing:admin` |
+| 读取一个发送域名及其 DNS 验证状态。 | 仅 HTTP | `GET /api/mail/sending/domains/:id`<br />`mail_sender:admin` |
+| 为一个已验证域名签发只发的 OpenShip API 密钥。 | 仅 HTTP | `POST /api/mail/sending/domains/:id/key`<br />`mail_sender:admin` |
+| 对照工作区已连接的提供方，预览发件域名的 DNS 记录。 | 仅 HTTP | `POST /api/mail/sending/domains/:id/dns/plan`<br />`mail_sender:admin` |
+| 使用工作区已连接的提供方应用发件域名的 DNS 记录。 | 仅 HTTP | `POST /api/mail/sending/domains/:id/dns/apply`<br />`mail_sender:admin` |
+| 读取托管邮箱的 SMTP 登录设置，并列出既有设备凭据。需要已登录的邮件服务与计费管理员。 | 仅 HTTP | `GET /api/mail/managed/services/:serverId/mailboxes/:email/smtp-passwords`<br />`billing:admin` |
+| 已退役。返回 HTTP 409。请使用托管 SMTP 服务器上的邮箱登录。 | 仅 HTTP | `POST /api/mail/managed/services/:serverId/mailboxes/:email/smtp-passwords`<br />`billing:admin` |
+| 在核验其发件人与域名归属于该邮箱之后，吊销指定的设备凭据。 | 仅 HTTP | `DELETE /api/mail/managed/services/:serverId/mailboxes/:email/smtp-passwords/:id`<br />`billing:admin` |
+| 已退役。返回 HTTP 409。请在已关联安装上启用 API 中继。 | 仅 HTTP | `POST /api/mail/sending/domains/:id/smtp-key`<br />`billing:admin` |
+| 从一个已验证的发件域名提交测试消息。 | 仅 HTTP | `POST /api/mail/sending/domains/:id/test-email`<br />`billing:admin` |
+| 重新检查该域名的 DNS 验证记录。 | 仅 HTTP | `POST /api/mail/sending/domains/:id/verify`<br />`mail_sender:admin` |
+| 列出所选套餐的邮件 API 密钥。 | 仅 HTTP | `GET /api/mail/sending/keys`<br />`mail_sender:admin` |
+| 吊销一枚邮件 API 密钥。 | 仅 HTTP | `DELETE /api/mail/sending/keys/:id`<br />`mail_sender:admin` |
+| 读取一条已提交消息的投递回执。 | 仅 HTTP | `GET /api/mail/sending/messages/:id`<br />`billing:admin` |
+| 为所选套餐的额外发送打开一次性结账。以千为单位传入加购包大小与一个 UUID v4 purchaseId。重试同一结账时复用该 purchaseId。 | 仅 HTTP | `POST /api/mail/sending/recipient-packs`<br />`billing:admin` |
+| 读取该套餐加购包的购买状态、已入账发送量与 UTC 额度月份。使用结账返回 URL 中的 mailPack ID。 | 仅 HTTP | `GET /api/mail/sending/recipient-packs/:id`<br />`billing:admin` |
+| 读取工作区发送队列、邮件通讯容量与投递结果。 | 仅 HTTP | `GET /api/mail/sending/queue`<br />`mail_sender:read` |
+| 读取所选套餐的发送用量。 | 仅 HTTP | `GET /api/mail/sending/usage`<br />`mail_sender:read` |
+| 按域名读取已受理与待处理的收件人及上限。 | 仅 HTTP | `GET /api/mail/sending/usage/domains`<br />`mail_sender:read` |
+| 按发件人读取已受理与待处理的收件人及上限。 | 仅 HTTP | `GET /api/mail/sending/usage/senders`<br />`mail_sender:read` |
+
+### Worker 管理
+
+| 操作 | SDK | REST API |
+| --- | --- | --- |
+| 为一个共享邮箱服务签发限定范围的 worker 访问权。 | 仅 HTTP | `POST /api/mail/admin/:serverId/tenant-access`<br />`mail_server:admin` · 自托管 |
+| 用发起注册的运营者凭据，为一个已注册租户创建一个经提供方验证的收件箱域名。 | 仅 HTTP | `POST /api/mail/admin/:serverId/tenant-access/:mailTenant/:serviceId/domains`<br />`mail_server:admin` · 自托管 |
+| 读取与此专用邮件服务器关联的 Webmail 应用的已验证登录路由。 | 仅 HTTP | `GET /api/mail/admin/:serverId/webmail/login-route`<br />`mail_server:read` · 自托管 |
+| 设置已关联 Webmail 安装的托管放置位置。 | 仅 HTTP | `PUT /api/mail/admin/:serverId/webmail/hosting`<br />`mail_server:admin` · 自托管 |
+| 读取专用邮件引擎针对其安装域名的 SMTP 中继配置。 | 仅 HTTP | `GET /api/mail/admin/:serverId/smtp/sending/:domain`<br />`mail_server:admin` · 自托管 |
+| 配置专用引擎使用一枚域名范围内的发送密钥提交邮件。 | 仅 HTTP | `PUT /api/mail/admin/:serverId/smtp/sending/:domain`<br />`mail_server:admin` · 自托管 |
+| 读取 Webmail 针对该域名的托管发送配置。 | 仅 HTTP | `GET /api/mail/admin/:serverId/webmail/sending/:domain`<br />`mail_server:admin` · 自托管 |
+| 在 Webmail 中安装该域名的托管发送配置。 | 仅 HTTP | `PUT /api/mail/admin/:serverId/webmail/sending/:domain`<br />`mail_server:admin` · 自托管 |
+
+### 托管邮件
+
+| 操作 | SDK | REST API |
+| --- | --- | --- |
+| 解析一个托管邮箱域名的 Webmail 登录 URL。 | 仅 HTTP | `GET /api/mail/discovery`<br />`Handler authentication` |
+| 读取工作区的邮件权益与可用服务。 | 仅 HTTP | `GET /api/mail/managed`<br />`mail_server:list` |
+| 在所选放置位置开通邮箱托管。 | 仅 HTTP | `POST /api/mail/managed`<br />`billing:admin` |
+| 取消一份未使用的 VM 邮件预留。 | 仅 HTTP | `DELETE /api/mail/managed/:serverId/reservation`<br />`billing:admin` |
+| 列出工作区的邮件套餐以及调用方可打开的邮箱服务。 | 仅 HTTP | `GET /api/mail/managed/plans`<br />`mail_server:list` |
+| 读取所选邮件服务及其开通状态。 | 仅 HTTP | `GET /api/mail/managed/services/:serverId`<br />`mail_server:list` |
+| 为专用授权打开邮箱域名设置。重复请求使用同一个邮件服务。 | 仅 HTTP | `POST /api/mail/managed/reservation/inbox-setup`<br />`billing:admin` |
+| 专用邮件引擎就绪后，打开其 Webmail App 安装器或管理其已安装的 Webmail 地址。 | 仅 HTTP | `POST /api/mail/managed/services/:serverId/webmail-app`<br />`mail_server:admin` |
+| 为组织的专用邮件授权保存 Webmail App 地址。 | 仅 HTTP | `PUT /api/mail/managed/reservation/webmail-address`<br />`billing:admin` |
+| 在旧版专用订单上保存或恢复 Webmail 地址。新安装改为在 Apps 安装器中选择地址。 | 仅 HTTP | `PUT /api/mail/managed/services/:serverId/webmail-address`<br />`mail_server:admin` |
+| 以 `draft: true` 保存一个专用邮箱域名。要启用发送，请在保存与验证请求中都带上其工作区 `senderId`（要求 `billing:admin`）。验证会在安装之前检查域名所有权、主机 AAAA 以及任何请求的发送记录。 | 仅 HTTP | `PUT /api/mail/managed/services/:serverId/inbox-domain`<br />`mail_server:admin` |
+| 使用工作区已连接的 DNS 提供方，预览所有权、专用安装或接收记录。 | 仅 HTTP | `POST /api/mail/managed/services/:serverId/inbox-domain/dns/plan`<br />`mail_server:admin` |
+| 在已关联实例上读取一个托管域名的 DNS 记录供提供方设置。需要生效中的邮箱权益。 | 仅 HTTP | `GET /api/mail/admin/:serverId/domains/:domain/dns/records`<br />`mail_server:write` |
+| 读取指定收件箱域名及其安装阶段的记录。 | 仅 HTTP | `POST /api/mail/managed/services/:serverId/inbox-domain/dns/records`<br />`mail_server:admin` |
+| 为所选阶段发布所有权证明、专用 VM 安装记录或接收记录。 | 仅 HTTP | `POST /api/mail/managed/services/:serverId/inbox-domain/dns/apply`<br />`mail_server:admin` |
+| 为共享邮箱套餐、发送额度或专用邮件服务器发起结账。 | 仅 HTTP | `POST /api/mail/managed/checkout`<br />`billing:admin` |
+| 取消一笔待处理的邮件结账。 | 仅 HTTP | `POST /api/mail/managed/checkout/cancel`<br />`billing:admin` |
+| 读取当前的套餐变更。 | 仅 HTTP | `GET /api/mail/managed/plans/:id/change`<br />`billing:read` |
+| 确认一份已报价的套餐变更。 | 仅 HTTP | `POST /api/mail/managed/plans/:id/change`<br />`billing:admin` |
+| 查询一次具体的套餐变更。 | 仅 HTTP | `GET /api/mail/managed/plans/:id/change/:changeId`<br />`billing:read` |
+| 取消一条待处理的套餐变更。 | 仅 HTTP | `POST /api/mail/managed/plans/:id/change/cancel`<br />`billing:admin` |
+| 预览变更邮件套餐的条款。 | 仅 HTTP | `POST /api/mail/managed/plans/:id/change/preview`<br />`billing:admin` |
+| 打开工作区邮件计费门户。 | 仅 HTTP | `POST /api/mail/managed/portal`<br />`billing:admin` |
+| 取消一笔待处理的专用服务器结账。 | 仅 HTTP | `POST /api/mail/managed/services/:serverId/cancel`<br />`billing:admin` |
+| 打开所选专用服务器的计费门户。 | 仅 HTTP | `POST /api/mail/managed/services/:serverId/portal`<br />`billing:admin` |
+| 恢复一笔待处理的专用服务器结账。 | 仅 HTTP | `POST /api/mail/managed/services/:serverId/resume`<br />`billing:admin` |
+
+### 租户范围的工作端点
+
+| 操作 | SDK | REST API |
+| --- | --- | --- |
+| 列出一台服务器上的邮件别名。 | 仅 HTTP | `GET /api/mail/tenants/:mailTenant/admin/:serverId/aliases`<br />`mail_server:read` · 自托管 |
+| 创建一个邮件别名。 | 仅 HTTP | `POST /api/mail/tenants/:mailTenant/admin/:serverId/aliases`<br />`mail_server:write` · 自托管 |
+| 移除一个邮件别名。 | 仅 HTTP | `DELETE /api/mail/tenants/:mailTenant/admin/:serverId/aliases/:id`<br />`mail_server:admin` · 自托管 |
+| 更新一个邮件别名。 | 仅 HTTP | `PATCH /api/mail/tenants/:mailTenant/admin/:serverId/aliases/:id`<br />`mail_server:write` · 自托管 |
+| 实时 DNS 健康扫描（MX/SPF/DKIM/DMARC/PTR）。 | 仅 HTTP | `GET /api/mail/tenants/:mailTenant/admin/:serverId/dns-scan`<br />`mail_server:read` · 自托管 |
+| 列出服务器上的邮件域名。 | 仅 HTTP | `GET /api/mail/tenants/:mailTenant/admin/:serverId/domains`<br />`mail_server:read` · 自托管 |
+| 添加一个邮件域名。 | 仅 HTTP | `POST /api/mail/tenants/:mailTenant/admin/:serverId/domains`<br />`mail_server:write` · 自托管 |
+| 列出 DNS 尚未就绪的附加域名。 | 仅 HTTP | `GET /api/mail/tenants/:mailTenant/admin/:serverId/domains-dns/pending`<br />`mail_server:read` · 自托管 |
+| 删除一个域名（加 `?cascade=true` 同时移除其邮箱）。 | 仅 HTTP | `DELETE /api/mail/tenants/:mailTenant/admin/:serverId/domains/:domain`<br />`mail_server:admin` · 自托管 |
+| 读取单个域名的配置。 | 仅 HTTP | `GET /api/mail/tenants/:mailTenant/admin/:serverId/domains/:domain`<br />`mail_server:read` · 自托管 |
+| 更新一个域名（配额、限制、active 标志）。 | 仅 HTTP | `PATCH /api/mail/tenants/:mailTenant/admin/:serverId/domains/:domain`<br />`mail_server:write` · 自托管 |
+| 统计依赖某个域名的邮箱/别名数量。 | 仅 HTTP | `GET /api/mail/tenants/:mailTenant/admin/:serverId/domains/:domain/dependents`<br />`mail_server:read` · 自托管 |
+| 读取一个附加域名的 DNS 记录与发布状态。 | 仅 HTTP | `GET /api/mail/tenants/:mailTenant/admin/:serverId/domains/:domain/dns`<br />`mail_server:read` · 自托管 |
+| 确认某个域名的 DNS 记录已发布。 | 仅 HTTP | `POST /api/mail/tenants/:mailTenant/admin/:serverId/domains/:domain/dns/acknowledge`<br />`mail_server:write` · 自托管 |
+| 列出一个域名下的邮箱。 | 仅 HTTP | `GET /api/mail/tenants/:mailTenant/admin/:serverId/mailboxes`<br />`mail_server:read` · 自托管 |
+| 创建一个邮箱。 | 仅 HTTP | `POST /api/mail/tenants/:mailTenant/admin/:serverId/mailboxes`<br />`mail_server:write` · 自托管 |
+| 删除一个邮箱（加 `?hard=true` 清除其邮件目录；默认为软删除）。 | 仅 HTTP | `DELETE /api/mail/tenants/:mailTenant/admin/:serverId/mailboxes/:email`<br />`mail_server:admin` · 自托管 |
+| 读取一个邮箱。 | 仅 HTTP | `GET /api/mail/tenants/:mailTenant/admin/:serverId/mailboxes/:email`<br />`mail_server:read` · 自托管 |
+| 更新一个邮箱（名称、密码、配额、active）。 | 仅 HTTP | `PATCH /api/mail/tenants/:mailTenant/admin/:serverId/mailboxes/:email`<br />`mail_server:write` · 自托管 |
+| 聚合统计（域名、邮箱、存储）。 | 仅 HTTP | `GET /api/mail/tenants/:mailTenant/admin/:serverId/stats`<br />`mail_server:read` · 自托管 |
+| 读取 Webmail 针对该域名的托管发送配置。 | 仅 HTTP | `GET /api/mail/tenants/:mailTenant/admin/:serverId/webmail/sending/:domain`<br />`mail_server:admin` · 自托管 |
+| 在 Webmail 中安装该域名的托管发送配置。 | 仅 HTTP | `PUT /api/mail/tenants/:mailTenant/admin/:serverId/webmail/sending/:domain`<br />`mail_server:admin` · 自托管 |
 
 {/* api-operations:end */}

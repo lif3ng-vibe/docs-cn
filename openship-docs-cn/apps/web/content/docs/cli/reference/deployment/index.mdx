@@ -29,8 +29,25 @@ openship deployment|deployments [options] [command]
 | [`keep <id>`](/docs/cli/reference/deployment#openship-deployment-keep) | 保留一次等待保留/拒绝决定的已完成部署 |
 | [`pending <id>`](/docs/cli/reference/deployment#openship-deployment-pending) | 查看某次部署当前的提示与待决定事项 |
 | [`respond [options] <id>`](/docs/cli/reference/deployment#openship-deployment-respond) | 回应部署的待处理提示 |
+| [`wait [options] <id>`](/docs/cli/reference/deployment#openship-deployment-wait) | 等待已持久化的部署结果，或需要你回应的决策 |
 | [`rm [options] <id>`](/docs/cli/reference/deployment#openship-deployment-rm) | 删除一次部署 |
 | [`ssl`](/docs/cli/reference/deployment#openship-deployment-ssl) | SSL 证书操作 |
+| [`restore-plan <id>`](/docs/cli/reference/deployment#openship-deployment-restore-plan) | 查看保留的回滚产物，以及回滚时会重建哪些服务 |
+| [`actions <id>`](/docs/cli/reference/deployment#openship-deployment-actions) | 查看待处理的部署、路由与证书操作 |
+| [`status <id>`](/docs/cli/reference/deployment#openship-deployment-status) | 读取已持久化的完整部署状态与尚未解决的提示 |
+| [`skip-port-check [options] <id> <target>`](/docs/cli/reference/deployment#openship-deployment-skip-port-check) | 跳过一次显式选定的部署端口检查 |
+
+## openship deployment actions
+
+查看待处理的部署、路由与证书操作
+
+```text
+openship deployment actions [options] <id>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | 部署 ID |
 
 ## openship deployment cancel
 
@@ -92,7 +109,11 @@ openship deployment list [options]
 | --- | --- |
 | `--project <id>` | 限定到某项目（默认取关联项目） |
 | `--env <environment>` | 按环境筛选：production \| preview |
-| `--limit <n>` | 最大获取行数（默认："50"） |
+| `--limit <n>` | 每页数量（1–100）（默认："50"） |
+| `--page <number>` | 页码（默认："1"） |
+| `--status <status>` | 部署历史状态筛选 |
+| `--search <text>` | 搜索部署历史 |
+| `--page-info` | 以 JSON 返回完整记录与分页信息 |
 
 ## openship deployment pending
 
@@ -137,6 +158,7 @@ openship deployment redeploy [options] <id>
 | 选项 | 含义 |
 | --- | --- |
 | `--use-existing-commit` | 重建同一 commit 而非该分支上的最新提交 |
+| `--reuse-build` | 复用一次失败尝试已构建完成的 Docker 镜像进行重试，而无需重新构建 |
 
 ## openship deployment reject
 
@@ -178,6 +200,18 @@ openship deployment restart [options] <id>
 | --- | --- |
 | `id` | 部署 ID |
 
+## openship deployment restore-plan
+
+查看保留的回滚产物，以及回滚时会重建哪些服务
+
+```text
+openship deployment restore-plan [options] <id>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | 部署 ID |
+
 ## openship deployment rm
 
 删除一次部署
@@ -205,6 +239,23 @@ openship deployment rollback [options] <id>
 | 参数 | 含义 |
 | --- | --- |
 | `id` | 要回滚到的部署 ID |
+
+## openship deployment skip-port-check
+
+跳过一次显式选定的部署端口检查
+
+```text
+openship deployment skip-port-check [options] <id> <target>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | 部署 ID |
+| `target` | 该部署给出的端口号或目标 |
+
+| 选项 | 含义 |
+| --- | --- |
+| `-y, --yes` | 确认跳过这项就绪检查 |
 
 ## openship deployment ssl
 
@@ -247,6 +298,18 @@ openship deployment ssl status [options] <domain>
 | --- | --- |
 | `domain` | 要探测的域名 |
 
+## openship deployment status
+
+读取已持久化的完整部署状态与尚未解决的提示
+
+```text
+openship deployment status [options] <id>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | 部署 ID |
+
 ## openship deployment usage
 
 查看某次部署的容器资源用量
@@ -258,3 +321,20 @@ openship deployment usage [options] <id>
 | 参数 | 含义 |
 | --- | --- |
 | `id` | 部署 ID |
+
+## openship deployment wait
+
+等待已持久化的部署结果，或需要你回应的决策
+
+```text
+openship deployment wait [options] <id>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | 部署 ID |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--timeout <ms>` | 最长等待时长；超时后部署继续运行（默认："600000"） |
+| `--interval <ms>` | 状态轮询间隔（最小 10 ms）（默认："1000"） |

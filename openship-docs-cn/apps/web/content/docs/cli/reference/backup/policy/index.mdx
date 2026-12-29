@@ -43,6 +43,7 @@ openship backup policy create [options]
 | `--payload-config <json>` | 以 JSON 对象形式给出的载荷配置 |
 | `--pre-hook <cmd>` | 备份前执行的 shell 命令 |
 | `--post-hook <cmd>` | 备份后执行的 shell 命令 |
+| `--encrypt` | 上传前加密备份。请把运行元数据（包括原始 organizationId 与对象键）保存在服务器之外。Cloud 备份的密钥由 OpenShip Cloud 管理；自托管运维者必须另行保管原始的 BETTER_AUTH_SECRET，且绝不将其共享 |
 | `--disabled` | 以禁用状态创建策略 |
 
 ## openship backup policy list

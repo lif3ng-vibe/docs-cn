@@ -1,0 +1,70 @@
+---
+title: 把 PostgreSQL 备份恢复到一个全新数据库来检验它
+description: 用一套用完即弃的数据演练 PostgreSQL 恢复，验证行、约束和写入，然后记下一次真正的恢复到底需要什么。
+---
+
+对备份最有用的检验，是把它恢复到一个隔离的地方并真正用起来。一个能读的归档文件仍可能缺某个必需的角色、扩展或表。在把备份当作可恢复之前，至少走通一条真实的应用工作流。
+
+本练习使用 PostgreSQL 的**自定义格式逻辑转储**（custom-format logical dump）。OpenShip 卷归档和 Railway 目录副本的格式不同，请使用 [OpenShip 恢复流程](/docs/guides/backups-restore)处理它们，然后在一份隔离副本上做同样的应用检查。
+
+## 准备一个用完即弃的源
+
+使用一个全新的本地 PostgreSQL 实例和配套的命令行工具。在同一个 Bash 会话里依次运行每段命令。这些命令需要一个能创建数据库的账号。继续之前先核实服务器地址。只用这里的示例数据。
+
+```bash
+set -eu
+umask 077
+psql -X -d postgres -c '\conninfo'
+```
+
+如果连接指向的是共享实例或生产实例，请停下。下一段会创建两个新数据库和一个存放归档的私有目录。如果名字已存在，停下来换一个。不要覆盖恢复。
+
+```bash
+workdir="$(mktemp -d)"
+createdb drill_source
+createdb drill_restore
+psql -X -v ON_ERROR_STOP=1 -d drill_source <<'SQL'
+CREATE TABLE orders (
+  id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  total_cents integer NOT NULL CHECK (total_cents > 0)
+);
+INSERT INTO orders(total_cents) VALUES (1500), (2700);
+SQL
+pg_dump --format=custom --file="$workdir/orders.dump" drill_source
+pg_restore --list "$workdir/orders.dump" > "$workdir/contents.txt"
+```
+
+## 恢复并检查数据
+
+只恢复可信的归档。一份 [PostgreSQL 转储](https://www.postgresql.org/docs/current/app-pgdump.html)可能包含可执行的 SQL。本练习使用当前账号，并有意省略了原有的属主与授权。真正的生产恢复需要自己的角色与权限检查。
+
+```bash
+time pg_restore --single-transaction --no-owner --no-privileges \
+  --dbname=drill_restore "$workdir/orders.dump"
+psql -X -v ON_ERROR_STOP=1 -d drill_restore <<'SQL'
+SELECT count(*) AS orders, sum(total_cents) AS cents FROM orders;
+BEGIN;
+INSERT INTO orders(total_cents) VALUES (300) RETURNING id;
+ROLLBACK;
+SELECT count(*) AS orders_after_test FROM orders;
+SQL
+```
+
+预期结果是 **2 条订单**、**4,200 分**，首次运行时新 ID 为 **3**，回滚后仍是 **2 条订单**。即使事务回滚，序列也可能继续前进。约束要单独验证。最后那条命令应当因 check 约束冲突而失败。
+
+```bash
+if psql -X -v ON_ERROR_STOP=1 -d drill_restore -c 'INSERT INTO orders(total_cents) VALUES (-1)'; then
+  echo 'Unexpected success. Check the restored constraint.'
+fi
+```
+
+读一读报错内容。连接失败也会让命令失败。[单事务恢复](https://www.postgresql.org/docs/current/app-pgrestore.html)对小型演练很方便；大型数据库可能需要不同的恢复策略。
+
+## 把演练变成一份恢复预案
+
+- **恢复点**。记录备份捕获的时间以及它包含的最后一个已知事务。与你的团队能承受的最大损失做对比。
+- **恢复时长**。从有人开始取回备份那一刻计时。开通、下载、恢复、权限、应用启动、验证和流量切换都要算进去。命令计时只覆盖其中一部分。
+- **应用检查**。在隔离环境里，用应用的受限角色登录，读一条已知记录并测试一次写入。先停用对外邮件、支付和后台任务。数据库引用到的文件要单独验证。
+- **清理**。检查结束后，销毁隔离实例及其私有归档。用真实数据演练时，要遵守你的保留与访问规则。
+
+把最近一次成功演练的耗时记在你的[生产就绪清单](/docs/guides/production-readiness)旁边。如果恢复达不到目标，先解决最慢的那一步，再安排[数据库切换](/docs/cloud/dns-cutover)。

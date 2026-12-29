@@ -2,6 +2,9 @@
    注册表 ID（{{…}} 占位）由 gen-index 装配时注入。 */
 (function () {
 	'use strict';
+	// 排序纯逻辑（SORTS/resolveSort/sortDates/sortCards）——gen-index 构建时把
+	// scripts/index-sort-lib.cjs 原样内联到此处（SORT_LIB 占位），与构建期共用实现。
+	{{SORT_LIB}}
 	var STORAGE_KEY = 'docs-cn-prefs';
 	var SKIN_IDS = {{SKIN_IDS}};
 	var CARD_STYLE_IDS = {{CARD_STYLE_IDS}};
@@ -13,6 +16,7 @@
 		cardStyle: 'standard',
 		tagLang: 'zh',
 		searchMode: 'filter',
+		sort: 'default',
 		showDesc: true,
 		showTags: true,
 		showMeta: true,
@@ -34,6 +38,7 @@
 		if (CARD_STYLE_IDS.indexOf(out.cardStyle) === -1) out.cardStyle = DEFAULTS.cardStyle;
 		if (TAG_LANG_IDS.indexOf(out.tagLang) === -1) out.tagLang = DEFAULTS.tagLang;
 		if (SEARCH_MODE_IDS.indexOf(out.searchMode) === -1) out.searchMode = DEFAULTS.searchMode;
+		out.sort = resolveSort(out.sort); // 脏 sort（含旧版无此键前的遗留值）回落 default
 		SHOW_KEYS.forEach(function (k) {
 			var key = 'show' + k.charAt(0).toUpperCase() + k.slice(1);
 			out[key] = k in p ? p[key] === true : DEFAULTS[key];
@@ -54,6 +59,9 @@
 		root.dataset.cardStyle = prefs.cardStyle;
 		if (prefs.tagLang === 'zh') delete root.dataset.tagLang;
 		else root.dataset.tagLang = prefs.tagLang;
+		// 排序落到 <html data-sort>：CSS 据此徽标化当前排序键的收录/更新日期段
+		if (prefs.sort === 'default') delete root.dataset.sort;
+		else root.dataset.sort = prefs.sort;
 		SHOW_KEYS.forEach(function (k) {
 			var key = 'show' + k.charAt(0).toUpperCase() + k.slice(1);
 			root.dataset[key] = prefs[key] ? '1' : '0';
@@ -74,6 +82,8 @@
 		r = root.querySelector('input[name="tag-lang"][value="' + prefs.tagLang + '"]');
 		if (r) r.checked = true;
 		r = root.querySelector('input[name="search-mode"][value="' + prefs.searchMode + '"]');
+		if (r) r.checked = true;
+		r = root.querySelector('input[name="sort"][value="' + prefs.sort + '"]');
 		if (r) r.checked = true;
 		root.querySelectorAll('input[data-show]').forEach(function (cb) {
 			var key = 'show' + cb.dataset.show.charAt(0).toUpperCase() + cb.dataset.show.slice(1);
@@ -115,6 +125,10 @@
 		prefs.searchMode = v;
 		apply(); // 模式切换立即生效（过滤↔高亮）
 	});
+	bindRadios('sort', function (v) {
+		prefs.sort = v;
+		apply(); // 排序切换立即生效（auto-animate 负责重排过渡）
+	});
 	root.querySelectorAll('input[data-show]').forEach(function (cb) {
 		cb.addEventListener('change', function () {
 			var key = 'show' + cb.dataset.show.charAt(0).toUpperCase() + cb.dataset.show.slice(1);
@@ -131,11 +145,12 @@
 	var emptyMsg = document.getElementById('empty-msg');
 	var summaryEl = document.getElementById('summary');
 	var sumParts = document.getElementById('sum-parts');
+	var sumClear = document.getElementById('clear-all');
 	var countEl = document.getElementById('count');
 	var toTop = document.getElementById('to-top');
 	autoAnimate(list);
 
-	var items = Array.prototype.map.call(list.querySelectorAll('.item'), function (el) {
+	var items = Array.prototype.map.call(list.querySelectorAll('.item'), function (el, idx) {
 		var nameEl = el.querySelector('.name');
 		var descEl = el.querySelector('.desc');
 		var nameText = nameEl.textContent;
@@ -151,6 +166,10 @@
 			descEl: descEl,
 			nameText: nameText,
 			descText: descText,
+			// idx = 初始 DOM 序（= sites.json 序），排序同日期 tiebreaker 与 default 保序用
+			idx: idx,
+			// 排序键日期（gen-index 注入 data-added/data-updated，updated 缺失已回落）
+			dates: { added: el.dataset.added || '', updated: el.dataset.updated || '' },
 			tags: el.dataset.tags ? el.dataset.tags.split(',').filter(Boolean) : [],
 			hay: (nameText + ' ' + descText + ' ' + tagText).toLowerCase()
 		};
@@ -158,9 +177,9 @@
 	var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
 	var active = new Set();
 
-	// —— URL 状态：?tags=a,b&q=词（刷新/分享不丢；replaceState 不推历史栈）——
+	// —— URL 状态：?tags=a,b&q=词&sort=added-desc（刷新/分享不丢；replaceState 不推历史栈）——
 	(function initFromUrl() {
-		var sp, q, tags;
+		var sp, q, tags, sort;
 		try {
 			sp = new URLSearchParams(location.search);
 		} catch (e) {
@@ -172,6 +191,10 @@
 			.filter(function (t) {
 				return t && t !== 'all' && !!document.querySelector('.chip[data-filter="' + t + '"]');
 			});
+		// URL sort 覆盖 localStorage 偏好（分享链接语义）；非法值回落 default。
+		// 这里只改运行态不写回 localStorage——用户存过的偏好不被一条链接静默改掉。
+		sort = sp.get('sort');
+		if (sort) prefs.sort = resolveSort(sort);
 		if (q) searchInput.value = q;
 		tags.forEach(function (t) {
 			active.add(t);
@@ -221,6 +244,7 @@
 			var p = new URLSearchParams();
 			if (active.size) p.set('tags', Array.from(active).join(','));
 			if (kw) p.set('q', kw);
+			if (prefs.sort !== 'default') p.set('sort', prefs.sort);
 			var qs = p.toString();
 			history.replaceState(null, '', qs ? '?' + qs : location.pathname);
 		} catch (e) {}
@@ -242,13 +266,27 @@
 			if (tagOk && kwOk) matched++;
 			return tagOk && (highlightOnly || kwOk);
 		});
-		// 先移出不再命中的卡片，再按原顺序补回（auto-animate 负责过渡）
-		items.forEach(function (it) {
-			if (desired.indexOf(it) === -1 && it.el.parentNode) it.el.remove();
-		});
-		desired.forEach(function (it, i) {
-			if (list.children[i] !== it.el) list.appendChild(it.el);
-		});
+		// 排序：default 严格保持原序（sortCards 直接返回副本不重排）；排序模式按
+		// 所选键重排命中卡片，同日期按初始索引稳定不跳序
+		desired = sortCards(desired, prefs.sort);
+		// 卡片归位。原「仅错位才补挂」循环只在 desired 是当前 DOM 序的子序列时
+		// （纯过滤）收敛；排序使 desired 可以是任意排列，个别元素恰好就位会让
+		// 循环短路、残留前置元素错位（issue #37 无头实测抓到）。改为：序完全
+		// 一致（含纯过滤零变动的高频路径）零移动；否则移出未命中的再全量按
+		// desired 序重挂——appendChild 全量重挂保证任意排列精确还原。
+		var inOrder =
+			desired.length === list.children.length &&
+			desired.every(function (it, i) {
+				return list.children[i] === it.el;
+			});
+		if (!inOrder) {
+			items.forEach(function (it) {
+				if (desired.indexOf(it) === -1 && it.el.parentNode) it.el.remove();
+			});
+			desired.forEach(function (it) {
+				list.appendChild(it.el);
+			});
+		}
 		// 关键词高亮：命中片段标 mark；无关键词还原纯文本
 		items.forEach(function (it) {
 			if (searching) {
@@ -278,11 +316,19 @@
 					return it.tags.indexOf(f) !== -1;
 				});
 		});
-		// 摘要条 + 命中计数（两种模式都按「站」计）
+		// 摘要条 + 命中计数（两种模式都按「站」计）；仅排序（无筛选/搜索）时也显示，
+		// 让当前排序态可感知——此时「清除全部」与计数无对象，隐藏只留排序 pill
 		var filtering = active.size > 0 || searching;
-		summaryEl.hidden = !filtering;
-		if (filtering) {
+		var sorting = prefs.sort !== 'default';
+		summaryEl.hidden = !(filtering || sorting);
+		if (filtering || sorting) {
 			sumParts.innerHTML = '';
+			if (sorting) {
+				var sortPill = document.createElement('span');
+				sortPill.className = 'sum-tag sum-sort';
+				sortPill.textContent = '排序：' + SORTS[prefs.sort].zh;
+				sumParts.appendChild(sortPill);
+			}
 			active.forEach(function (t) {
 				var pill = document.createElement('span');
 				pill.className = 'sum-tag';
@@ -295,14 +341,18 @@
 				sp2.textContent = '搜索：' + kw;
 				sumParts.appendChild(sp2);
 			}
+			// 排序是持久偏好不是筛选条件：清除全部只清筛选/搜索，排序走设置弹窗
+			sumClear.hidden = !filtering;
 			countEl.innerHTML = '';
-			var b = document.createElement('b');
-			countEl.appendChild(document.createTextNode('命中 '));
-			b.textContent = highlightOnly ? matched : desired.length;
-			countEl.appendChild(b);
-			countEl.appendChild(
-				document.createTextNode(highlightOnly ? ' 站' : ' / ' + items.length + ' 站')
-			);
+			if (filtering) {
+				var b = document.createElement('b');
+				countEl.appendChild(document.createTextNode('命中 '));
+				b.textContent = highlightOnly ? matched : desired.length;
+				countEl.appendChild(b);
+				countEl.appendChild(
+					document.createTextNode(highlightOnly ? ' 站' : ' / ' + items.length + ' 站')
+				);
+			}
 		}
 		syncUrl(kw);
 	}

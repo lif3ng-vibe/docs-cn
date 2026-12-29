@@ -73,9 +73,28 @@ academic 学术 / design 设计 / engineering 工程 / finance 金融 / game-dev
 | incident response | 事故响应 |
 | go-to-market | 上市（go-to-market，GTM） |
 
+## 增量同步新增术语（2026-12 fd23acf 批次）
+
+| 英文 | 中文 |
+|---|---|
+| Electrical Engineer | 电气工程师 |
+| FEA & Abaqus Engineer | FEA & Abaqus 工程师（FEA/Abaqus/V&V 不译） |
+| verify / validation（FEA 语境） | 验证 / 确认（首现附英文） |
+| BOQ（bill of quantities） | 工程量清单（BOQ） |
+| wet stacking | 湿堆积（wet stacking） |
+| LVD（low voltage disconnect） | 低压脱离（LVD） |
+| earthing | 接地 |
+| lightning protection | 防雷 |
+| Trae / MiniMax Code（mcode） | 不译（工具名） |
+| skill shadowing | 技能遮蔽 |
+| Company Sponsor | 公司赞助者 |
+| Sustainer | 长期支持者 |
+| Backer | 支持者 |
+| sponsor listing | 赞助展示 |
+
 ## 不译名单（产品/工具/技术名）
 
-Claude Code、Claude、Codex、Gemini CLI、Cursor、Windsurf、Aider、OpenCode、Kimi、Qwen、Antigravity、Hermes、Zed、zcode、dsh、vibe（工具名语境）、GitHub Copilot、OpenClaw、MCP、SQL、API、YAML、JSON、Markdown、SEO、ATS、GIS、AR/VR、XR、Vision Pro、NPM、git、CI/CD、REST、GraphQL、LLM、RAG、CQRS、Kubernetes、Docker、Figma、tree-sitter；frontmatter 键名（name/description/color/emoji/vibe）；文件路径、命令、代码块内容。
+Claude Code、Claude、Codex、Gemini CLI、Cursor、Windsurf、Aider、OpenCode、Kimi、Qwen、Antigravity、Hermes、Zed、zcode、dsh、vibe（工具名语境）、Trae、MiniMax Code、Abaqus、GitHub Copilot、OpenClaw、MCP、SQL、API、YAML、JSON、Markdown、SEO、ATS、GIS、AR/VR、XR、Vision Pro、NPM、git、CI/CD、REST、GraphQL、LLM、RAG、CQRS、Kubernetes、Docker、Figma、tree-sitter；frontmatter 键名（name/description/color/emoji/vibe）；文件路径、命令、代码块内容。
 
 ## 排版规范（与 skill 一致）
 

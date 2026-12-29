@@ -1,13 +1,11 @@
 ---
 title: 休眠模式与资源
-description: 调整应用的成本与表现——选定它获得的 CPU、内存和磁盘，并决定它空闲时休眠还是全天候保持在线。
+description: 设置可选的容器资源上限，并决定应用空闲时休眠还是保持在线。
 ---
 
 import { Step, Steps } from 'fumadocs-ui/components/steps';
 
-可以把已部署的应用想象成一间租来的房间。有两件事决定它的成本和访客的体验：**房间有多大**（它获得多少 CPU、内存和磁盘），以及**灯是常亮**还是没人在时熄灭（休眠模式）。本指南教你如何设置这两者。
-
-这两项设置都不会改动你的代码——它们只改变应用背后机器的运行方式。随时可以调整。
+默认情况下，项目共享其服务器可用的 CPU 与内存。你可以添加容器上限来控制单个应用能使用多少，并决定它空闲时休眠还是保持在线。这些设置不会改动你的代码，也不会改变服务器的大小。在 Openship Cloud 上，订阅另行决定服务器所购买的容量。
 
 <Callout title="前置要求">
 - 一个已部署过的项目（还没有的话，参见[你的第一次部署](/docs/getting-started/first-deployment)）。
@@ -17,7 +15,7 @@ import { Step, Steps } from 'fumadocs-ui/components/steps';
 
 ## 两项设置通俗版
 
-- **资源**——机器的大小：你的应用获得多少 **vCPU**（算力）、多少 **RAM**（工作内存）和多少**磁盘**（存储）。越大越快、一次能处理越多，但成本也越高。
+- **资源**——应用在其服务器内可使用的 **vCPU**（算力）与 **RAM**（工作内存）的可选上限。**Full capacity**（满容量）不加容器上限；其他项目共享可用容量。服务器存储与所购容量另行管理。
 - **休眠模式**——应用空闲时会发生什么：
   - **Auto Sleep**（自动休眠，默认）——没人使用时应用停止，下一个请求到来时唤醒。运行成本更低，且 Openship 会瞬间唤醒它，访客无需等待。
   - **Always On**（常开）——应用永不停止。可用性最高，但它全天候运行（并计费）。
@@ -28,14 +26,12 @@ import { Step, Steps } from 'fumadocs-ui/components/steps';
 
 ## 设置资源
 
-部署到 **Openship Cloud** 时，资源规格位于**部署页面**上一个叫 **Power**（算力）的版块中；对任何已有项目则位于 **Machine Power**（机器算力）卡片（Configuration 标签页；多服务项目在 Services 标签页）。也可以通过 API 设置。
+可选的容器上限位于部署设置页 **Machine Power**（机器算力）中服务器选择器的下方。已有项目也在其设置中提供 Machine Power。API 使用相同的取值。Cloud 订阅另行控制服务器的容量。
 
-<Callout title="自托管：默认不设限" type="info">
-自托管容器**不设上限**，除非你主动设定——机器本身就是天花板，因为那是你自己的硬件。只有当你刻意想给容器封顶时才选择一个档位（或 **No limits**，即默认）。非零值会对照**目标机器的真实容量**校验，因此一台 64 GB 的机器可以给容器 64 GB。
+<Callout title="默认满容量" type="info">
+已连接与托管的服务器默认 **Full capacity**（满容量）：容器使用服务器可用的 CPU 与 RAM，并与其上的其他项目共享。只有当你需要额外的单容器上限时，才选择预设或 **Custom**（自定义）。选择上限不会改变服务器的套餐或磁盘大小。
 
-构建同样不设限。给构建封顶需要通过下文的 `build` 字段显式选择，而且通常只在小机器上有用——否则一次无上限的生产构建可能拖垮整台主机。
-
-Openship Cloud 则相反：工作区按量计量、必须选定规格，因此那里没有“不设限”选项，未设置的项目会回退到 **Low** 档。
+构建同样没有额外的 CPU 或内存限制，除非你另行配置。Cloud 准入机制会防止一次无上限的构建与同一服务器上的另一次构建重叠；已配置的构建上限则可以共享容量。构建不会开通第二台虚拟机。
 </Callout>
 
 <Tabs items={['Deploy wizard (Cloud)', 'Project settings', 'API']}>
@@ -48,28 +44,25 @@ Openship Cloud 则相反：工作区按量计量、必须选定规格，因此�
 
 ### 发起部署并选择 Openship Cloud
 
-像平常一样开始部署。走到“想部署到哪里？”的选择时，挑选 **Openship Cloud**。旁边会出现 **Power**（算力）版块——选机器大小就是在这里。
+像平常一样开始部署。走到“想部署到哪里？”的选择时，挑选 **Openship Cloud**。选择你的服务器；运行时与 **Machine Power**（机器算力）设置会出现在其下方，右侧是预览与 **Continue**（继续）。
 
 </Step>
 
 <Step>
 
-### 选一个规格
+### 保持满容量或添加上限
 
-从现成规格中选择一个。每个都显示其 vCPU、RAM 和磁盘：
+**Full capacity**（满容量）默认被选中。选择它旁边的 **Customized**（自定义）即可展开预设与自定义上限。继续之前选择一个预设或保存自定义值；选项会保持可见。再次选择 **Full capacity** 会清除并隐藏这些上限：
 
-| 规格 | vCPU | RAM | 磁盘 |
-|---|---|---|---|
-| **Micro** | 0.25 | 256 MB | 4 GB |
-| **Low** | 0.5 | 512 MB | 8 GB |
-| **Medium** | 1 | 1 GB | 16 GB |
-| **High** | 2 | 2 GB | 32 GB |
+| 上限 | vCPU | RAM |
+|---|---|---|
+| **Micro** | 0.25 | 256 MB |
+| **Low** | 0.5 | 512 MB |
+| **Medium** | 1 | 1 GB |
+| **High** | 2 | 2 GB |
+| **Extra large** | 4 | 8 GB |
 
-如果都不合适，选 **Custom**（自定义）并输入自己的 vCPU、RAM（MB）和磁盘（GB）。
-
-<Callout title="拿不定主意？" type="info">
-较小的应用和业余项目用 **Micro** 或 **Low** 就很舒服。**Medium** 适合大多数生产应用。只有高流量或构建缓慢时才考虑 **High**。规格以后可以再改，所以从小档起步。
-</Callout>
+**Custom**（自定义）可就地编辑 CPU 与 RAM。某维度输入 `0` 表示不设上限；Save（保存）应用所选，Cancel（取消）保留之前的选择。非零上限必须适合所选服务器。
 
 </Step>
 
@@ -77,7 +70,7 @@ Openship Cloud 则相反：工作区按量计量、必须选定规格，因此�
 
 ### 部署
 
-完成部署。你的应用就按所选规格运行。
+继续完成应用配置，然后部署。所选的容器上限会在其启动时生效。
 
 </Step>
 
@@ -91,8 +84,8 @@ Openship Cloud 则相反：工作区按量计量、必须选定规格，因此�
 
 卡片头部显示目标机器检测到的容量，并提供以下选项：
 
-- **No limits**（不设限）——自托管默认。容器获得整台机器。
-- **Micro / Low / Medium / High**——与 Openship Cloud 相同的预设。超出机器容量的预设会置灰显示，而不是被悄悄忽略。
+- **Full capacity**（满容量）——已连接与托管服务器的默认值。容器共享主机可用的容量。
+- **Micro / Low / Medium / High / Extra large**——与 Openship Cloud 相同的预设。超出机器容量的预设会置灰显示，而不是被悄悄忽略。
 - **Custom**（自定义）——输入自己的 vCPU 和 MB。任一字段填 `0` 表示该维度不设限，因此可以只封顶内存而让 CPU 自由。
 
 限制在容器**重建**时生效，因此变更后要重新部署才会起效。卡片上会就地提示这一点。每次部署还会记录它应用的限制（`Resource limits: 2 vCPU · 4 GB`，或 `no limits (machine capacity)`），因此封顶绝不会隐形。
@@ -105,7 +98,7 @@ compose 项目中的单个服务可以覆盖项目级值——参见[逐服务�
 
 用 `PATCH` 请求项目的 resources 端点即可更新已有项目的资源。所有路径都位于你实例的 `/api` 之下（例如 `https://your-host/api/...`）。认证使用 `Authorization` 头中的个人访问令牌——可在 **Settings → Tokens** 创建，或用 `openship token create`。完整的令牌模型参见[认证](/docs/security/auth)。
 
-你可以设置 **production** 规格（在线应用运行所用的），以及单独的 **build** 规格（编译应用的临时机器）。规格以 `cpuCores`、`memoryMb` 和 `diskMb` 给出。
+你可以为在线应用设置 **production** 规格，为编译设置 **build** 规格。规格以 `cpuCores`、`memoryMb` 和 `diskMb` 给出。在 Openship Cloud 上，构建 CPU/RAM 是可选上限：只有已配置的值会成为 Docker 上限，省略或为零的维度不设上限。发送 `{"build": null}` 可移除额外的构建上限。已保存的构建上限不会改变 production 资源。
 
 ```bash
 curl -X PATCH https://your-host/api/projects/PROJECT_ID/resources \
@@ -117,11 +110,13 @@ curl -X PATCH https://your-host/api/projects/PROJECT_ID/resources \
   }'
 ```
 
-也可以发送 `{"tier": "medium"}` 代替具体数字，或（自托管时）发送 `{"tier": "unlimited"}` 来移除上限。
+也可以发送 `{"tier": "medium"}` 代替具体数字，或发送 `{"tier": "unlimited"}` 来移除上限——两种服务器类型都支持。
 
-`0` 表示**不设限**。非零 `cpuCores` 至少为 0.25，`memoryMb` 至少为 128；上限是目标机器自身的容量，而不是固定数字——因此大型自托管机器可以完全用满。`diskMb` 范围为 64–204800，且仅由云端工作区强制执行。每个字段都是可选的——只发送你想改的。
+`0` 表示**不设限**。非零 `cpuCores` 至少为 0.25，`memoryMb` 至少为 128；上限是目标机器自身的容量，而不是固定数字——因此大型自托管机器可以完全用满。托管服务器的存储由其订阅控制，而不是项目的 `diskMb` 字段。资源字段都是可选的；省略的维度没有额外的容器上限。
 
-`GET /api/projects/PROJECT_ID/resources` 读取当前值，同时报告检测到的机器 `capacity`（天花板）和 `requiresLimit`（云端为 true，那里不允许不设规格）。
+`GET /api/projects/PROJECT_ID/resources` 读取当前值；可用时还会报告检测到的机器 `capacity`，并且对已连接与托管主机返回 `requiresLimit: false`。
+
+Openship Cloud 还会返回 `buildMode`：`automatic` 或 `custom`。automatic 模式下返回的构建 CPU/RAM 为零，Docker 不会收到额外的构建上限。Cloud 的预留核算与这些容器设置相互独立。
 
 </Tab>
 

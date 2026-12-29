@@ -1,0 +1,162 @@
+---
+title: Actions
+description: 配置兼容 GitHub 的工作流、选择运行器并检视持久化执行。
+---
+
+`ship.actions` 提供与控制台及 REST API 相同的操作。所有用户操作都要求所选组织与 `job` 权限。工作流访问还会检查发起用户的仓库、运行器与存储访问权限。配置运行器则需要其所在服务器的管理权限。
+
+受支持的语法、目标（destination）要求、fork 限制与兼容性边界，参见 [Openship Actions](/docs/guides/actions)。
+
+## 配置与触发
+
+运行器 ID 从 `actions.runners()` 中选取。保存已有的仓库文件并不会执行它；触发（dispatch）会解析出一个提交并保存不可变快照。
+
+```ts
+const workflow = await ship.actions.create({
+  controller: "openship",
+  name: "CI",
+  owner: "your-organization",
+  repo: "your-app",
+  ref: "main",
+  path: ".openship/workflows/ci.yml",
+  runnerIds: ["runner_123"],
+});
+
+const run = await ship.actions.dispatch(workflow.id, {
+  idempotencyKey: crypto.randomUUID(),
+});
+```
+
+超时或响应丢失后，请复用原来的幂等键；新的键则代表请求一次新的运行。`rerun(runId, { idempotencyKey })` 会基于已保存的修订、定义与配置发起一次新的尝试。
+
+`create` 与 `update` 接受同一份完整的工作流配置。可选的 `source` 携带内联 YAML；否则由 Openship 读取仓库文件。`variables` 是普通的环境变量值。`secrets` 只新增或替换传入的加密条目；`removeSecrets` 则显式移除指名的条目。`storageDestinationId` 为产物与缓存选择一个已授权的备份目标。读取操作只返回机密名称，绝不返回其值。
+
+可选的 `accessPolicy` 配置 `audience`（`owner`、`selected` 或 `collaborators`）、`users`（selected-user 访问可用的 1–30 个 GitHub 用户名）、`approval`（`required` 或 `automatic`）与 `forks`（`deny` 或 `review`）。新工作流默认为仅所有者可见、要求审批并禁止 fork。服务器会自行解析 GitHub 身份，从不接受调用方提供的账号 ID。Fork 审查要求一个用后即弃的 Cloud 运行器，且始终需要审批。
+
+运行详情会给出 `admission`、`runnerIds` 与 `canApprove`。当 admission 为 `approval_required` 时，先审查提交、尝试、请求者与各目标，然后把 `{ key: run.admission.key }` 发送给 `approve`。审查内容发生变化会返回冲突；再次审批前请先刷新运行。审批要求 `job:admin` 以及对当前目标的管理权限。`canApprove` 只是用于展示的提示；变更操作本身会重新校验权限。旧式的无请求体审批仅为没有保存访问策略的独立 fork 运行保留。
+
+`importWorkflows({ workflows })` 接受来自同一仓库与分支的至多 50 份完整配置。它会先校验所有新文件，然后在单个事务中保存工作流与项目链接。重复导入会复用每个文件已有的记录、保留其设置，并新增已授权的项目链接。要修改已导入的工作流，请使用 `update`。导入既不提交仓库变更，也不启动运行。
+
+独立工作流则省略 `owner` 与 `repo`，改为提供 `source`。它可以手动运行、按计划运行、由已认证的 Webhook 触发，或经由任务（Job）在没有 GitHub 凭据的情况下运行。此模式下 `actions/checkout` 需要显式的 `with.repository`。
+
+可选的 `projectIds` 把工作流与调用方可编辑的项目关联起来。`actions.projectPolicy(projectId)` 读取已关联的工作流与待处理的部署请求；`actions.updateProjectPolicy(projectId, input)` 选择手动、push 或必需检查（required-check）部署。必需工作流必须覆盖项目分支上的每一次 push，且不得使用路径过滤器。仅关联工作流并不会启用自动部署。
+
+`dispatch` 既接受已声明为手动的 `inputs`，也接受 `eventType` 加可选的 `clientPayload`（用于 `repository_dispatch`）。两者都使用常规 API 认证以及调用方所选的组织。参见 [Webhook 示例](/docs/guides/actions)。
+
+## GitHub 接管的工作流
+
+使用 `controller: "github"`、`source: null` 以及一个已提交的 `.github/workflows/*.yml` 文件。配置 `accessPolicy` 以控制哪些匹配的 job 允许在其目标上执行。旧字段 `repositoryRunnerConsent` 为兼容仍会被接受，但不授予任何权限。机密、变量、产物与 Checks 均由 GitHub 管理；此模式下请省略 Openship 的机密、变量与存储设置。
+
+`preview`、`repositorySource` 与 `updateRepositorySource` 依据文件路径推断控制器：`.github/workflows/` 归 GitHub，而 `.openship/workflows/` 与独立 YAML 归独立控制器。API 调用方也可以显式传入 `controller`。
+
+GitHub 模式通过 GitHub 触发 `workflow_dispatch`，并原样镜像其返回的运行 ID 与尝试编号。重新运行与取消都委托给 GitHub。请复用请求键：结果不确定的 GitHub POST 绝不会被自动重放。已受理但其运行尚不可见的命令会通过对账（reconciliation）浮现。`repository_dispatch` 及其他 GitHub 事件请发送到 GitHub 自己的 API。
+
+运行与 job 视图带有 `externalUrl`。GitHub 实时日志在该 URL 打开；`jobEvents` 以相同的光标约定提供完成后的日志预览。`settledAt` 还会等待 Openship 的运行器清理完成。原生的 GitHub Check ID 与结论会原样保留，不会创建重复的 Check。
+
+## 观察与取消
+
+```ts
+const current = await ship.actions.getRun("run_123");
+for (const job of current.jobs) {
+  const output = await ship.actions.jobEvents(job.id, { after: 0 });
+  console.log(output.events);
+  // Save output.next and use it as after when polling or reconnecting.
+}
+await ship.actions.cancel(current.id);
+```
+
+取消是一个持久化请求。job 的 `cleanedAt` 确认目标已清理；运行的 `settledAt` 确认所有 job 与 GitHub Check 均已落定。断开连接的控制器会恢复对原 worker 的检视，而不是将其重放。
+
+产物下载链接 60 秒后过期。下文的运行时协议端点使用限定用途的 job 能力（capability）做认证，并复核其已保存的授权。它们不接受用户会话充当上传许可。`/twirp` 也在 API 源站上暴露，因为官方缓存客户端会解析那个绝对路径。配置外部反向代理时，请同时保留这两个路径。
+
+## 操作
+
+{/* api-operations:start */}
+
+### 工作流
+
+| 操作 | SDK | REST API |
+| --- | --- | --- |
+| 列出已授权的工作流。 | `actions.list(input?)` | `GET /api/actions/workflows`<br />`job:read` |
+| 配置工作流及其允许的运行器。加密机密且不返回其值。 | `actions.create(input)` | `POST /api/actions/workflows`<br />`job:write` |
+| 读取工作流定义、运行器选择与机密名称。 | `actions.get(id)` | `GET /api/actions/workflows/:id`<br />`job:read` |
+| 替换工作流配置，同时保留本次更新未提及的机密值。 | `actions.update(id, input)` | `PATCH /api/actions/workflows/:id`<br />`job:write` |
+| 停用工作流，但不删除其运行历史。 | `actions.remove(id)` | `DELETE /api/actions/workflows/:id`<br />`job:write` |
+| 校验 YAML 并检视逻辑上的 job 依赖，而不执行工作流。 | `actions.preview(input)` | `POST /api/actions/preview`<br />`job:read` |
+| 列出某个已授权仓库修订处的工作流文件。 | `actions.discover(input)` | `GET /api/actions/discover`<br />`job:read` |
+| 在单个事务中从同一仓库与分支导入至多 50 个文件。复用已有工作流而不替换其设置，并新增已授权的项目链接。 | `actions.importWorkflows(input)` | `POST /api/actions/workflows/import`<br />`job:write` |
+
+### 运行器
+
+| 操作 | SDK | REST API |
+| --- | --- | --- |
+| 列出已授权的运行器及其已验证的能力。 | `actions.runners()` | `GET /api/actions/runners`<br />`job:read` |
+| 在已连接的服务器上启用运行器。需要服务器管理权限。 | `actions.addRunner(input)` | `POST /api/actions/runners`<br />`job:admin` |
+| 检视已授权服务器上的操作系统、架构、Git、Node 与 Docker。 | `actions.inspectDestination(input)` | `POST /api/actions/runners/inspect`<br />`job:admin` |
+| 启用并验证 Docker CPU 仿真。需要所选服务器的管理权限。 | `actions.enableEmulation(input)` | `POST /api/actions/runners/emulation`<br />`job:admin` |
+| 更新空闲的运行器；执行中的设置不可更改。 | `actions.updateRunner(id, input)` | `PATCH /api/actions/runners/:id`<br />`job:admin` |
+| 对新的 job 停用该运行器，同时保留进行中的工作与历史记录。 | `actions.removeRunner(id)` | `DELETE /api/actions/runners/:id`<br />`job:admin` |
+| 刷新运行器已验证的能力。 | `actions.probeRunner(id)` | `POST /api/actions/runners/:id/probe`<br />`job:admin` |
+
+### 运行
+
+| 操作 | SDK | REST API |
+| --- | --- | --- |
+| 以幂等键与不可变源触发一次手动或已认证的 Webhook 事件。 | `actions.dispatch(id, input)` | `POST /api/actions/workflows/:id/dispatch`<br />`job:write` |
+| 列出最近的运行，可按工作流或已关联的项目过滤。 | `actions.listRuns(input?)` | `GET /api/actions/runs`<br />`job:read` |
+| 读取持久化的运行、job、matrix 与 step 状态。 | `actions.getRun(id)` | `GET /api/actions/runs/:id`<br />`job:read` |
+| 请求取消；在清理确认之前，运行器容量保持占用。 | `actions.cancel(id)` | `POST /api/actions/runs/:id/cancel`<br />`job:write` |
+| 用当前的准入键批准已审查的提交与尝试。需要对所选目标的管理权限。 | `actions.approve(id, input?)` | `POST /api/actions/runs/:id/approve`<br />`job:admin` |
+| 以幂等键为已保存的工作流与提交创建一次新的尝试。 | `actions.rerun(id, input)` | `POST /api/actions/runs/:id/rerun`<br />`job:write` |
+
+### 输出
+
+| 操作 | SDK | REST API |
+| --- | --- | --- |
+| 从持久化序列游标之后读取已脱敏的 job 事件。 | `actions.jobEvents(id, input?)` | `GET /api/actions/jobs/:id/events`<br />`job:read` |
+| 列出属于某个已授权运行的保留产物。 | `actions.artifacts(id)` | `GET /api/actions/runs/:id/artifacts`<br />`job:read` |
+| 为一个已授权的运行产物创建短期有效的链接。 | `actions.artifactDownload(id, input)` | `POST /api/actions/runs/:id/artifacts/download`<br />`job:read` |
+
+### 项目集成
+
+| 操作 | SDK | REST API |
+| --- | --- | --- |
+| 读取已授权的工作流文件及其 GitHub 内容 SHA，供审查使用。 | `actions.repositorySource(input)` | `GET /api/actions/repository-source`<br />`job:read` |
+| 把已审查的工作流变更提交到分支，并以原始内容 SHA 与仓库写权限作为保护。 | `actions.updateRepositorySource(input)` | `PUT /api/actions/repository-source`<br />`job:write` |
+| 列出可用于工作流关联的项目。 | `actions.projects()` | `GET /api/actions/projects`<br />`job:read` |
+| 读取某个项目已关联的工作流、必需检查与待处理的部署请求。 | `actions.projectPolicy(input)` | `GET /api/actions/project`<br />`job:read` |
+| 选择手动、push 或必需检查部署，并关联已有工作流。 | `actions.updateProjectPolicy(input)` | `PUT /api/actions/project`<br />`job:write` |
+| 重试或取消一条未被接受的必需检查部署请求，且不会造成重复部署。 | `actions.updateDeploymentRequest(input)` | `POST /api/actions/project/requests`<br />`job:write` |
+| 读取已连接的 GitHub 账号并验证仓库 Checks 访问权限，不启动工作流、也不发布 Check。 | `actions.repositoryChecks(input)` | `GET /api/actions/repository-checks`<br />`job:read` |
+
+### job 运行时协议
+
+| 操作 | SDK | REST API |
+| --- | --- | --- |
+| 解析旧式缓存条目。需要限定用途的 job 能力。 | HTTP only | `GET /api/actions/runtime/_apis/artifactcache/cache`<br />`Handler authentication` |
+| 预约旧式缓存上传。需要限定用途的 job 能力。 | HTTP only | `POST /api/actions/runtime/_apis/artifactcache/caches`<br />`Handler authentication` |
+| 上传旧式缓存的字节区间。需要限定用途的 job 能力。 | HTTP only | `PATCH /api/actions/runtime/_apis/artifactcache/caches/:id`<br />`Handler authentication` |
+| 完成旧式缓存上传。需要限定用途的 job 能力。 | HTTP only | `POST /api/actions/runtime/_apis/artifactcache/caches/:id`<br />`Handler authentication` |
+| 读取一个对象或字节区间。需要限定用途的 job 能力。 | HTTP only | `GET /api/actions/runtime/objects/:id`<br />`Handler authentication` |
+| 上传一个已授权的对象或数据块。需要限定用途的 job 能力。 | HTTP only | `PUT /api/actions/runtime/objects/:id`<br />`Handler authentication` |
+| 预约产物上传。需要限定用途的 job 能力。 | HTTP only | `POST /api/actions/runtime/twirp/github.actions.results.api.v1.ArtifactService/CreateArtifact`<br />`Handler authentication` |
+| 移除属于本 job 的产物。需要限定用途的 job 能力。 | HTTP only | `POST /api/actions/runtime/twirp/github.actions.results.api.v1.ArtifactService/DeleteArtifact`<br />`Handler authentication` |
+| 完成已结束的产物上传。需要限定用途的 job 能力。 | HTTP only | `POST /api/actions/runtime/twirp/github.actions.results.api.v1.ArtifactService/FinalizeArtifact`<br />`Handler authentication` |
+| 获取短时效的产物 URL。需要限定用途的 job 能力。 | HTTP only | `POST /api/actions/runtime/twirp/github.actions.results.api.v1.ArtifactService/GetSignedArtifactURL`<br />`Handler authentication` |
+| 列出本 job 可用的产物。需要限定用途的 job 能力。 | HTTP only | `POST /api/actions/runtime/twirp/github.actions.results.api.v1.ArtifactService/ListArtifacts`<br />`Handler authentication` |
+| 预约缓存上传。需要限定用途的 job 能力。 | HTTP only | `POST /api/actions/runtime/twirp/github.actions.results.api.v1.CacheService/CreateCacheEntry`<br />`Handler authentication` |
+| 完成缓存上传。需要限定用途的 job 能力。 | HTTP only | `POST /api/actions/runtime/twirp/github.actions.results.api.v1.CacheService/FinalizeCacheEntryUpload`<br />`Handler authentication` |
+| 解析兼容的缓存条目。需要限定用途的 job 能力。 | HTTP only | `POST /api/actions/runtime/twirp/github.actions.results.api.v1.CacheService/GetCacheEntryDownloadURL`<br />`Handler authentication` |
+| 预约产物上传。需要限定用途的 job 能力。 | HTTP only | `POST /twirp/github.actions.results.api.v1.ArtifactService/CreateArtifact`<br />`Handler authentication` |
+| 移除属于本 job 的产物。需要限定用途的 job 能力。 | HTTP only | `POST /twirp/github.actions.results.api.v1.ArtifactService/DeleteArtifact`<br />`Handler authentication` |
+| 完成已结束的产物上传。需要限定用途的 job 能力。 | HTTP only | `POST /twirp/github.actions.results.api.v1.ArtifactService/FinalizeArtifact`<br />`Handler authentication` |
+| 获取短时效的产物 URL。需要限定用途的 job 能力。 | HTTP only | `POST /twirp/github.actions.results.api.v1.ArtifactService/GetSignedArtifactURL`<br />`Handler authentication` |
+| 列出本 job 可用的产物。需要限定用途的 job 能力。 | HTTP only | `POST /twirp/github.actions.results.api.v1.ArtifactService/ListArtifacts`<br />`Handler authentication` |
+| 预约缓存上传。需要限定用途的 job 能力。 | HTTP only | `POST /twirp/github.actions.results.api.v1.CacheService/CreateCacheEntry`<br />`Handler authentication` |
+| 完成缓存上传。需要限定用途的 job 能力。 | HTTP only | `POST /twirp/github.actions.results.api.v1.CacheService/FinalizeCacheEntryUpload`<br />`Handler authentication` |
+| 解析兼容的缓存条目。需要限定用途的 job 能力。 | HTTP only | `POST /twirp/github.actions.results.api.v1.CacheService/GetCacheEntryDownloadURL`<br />`Handler authentication` |
+| 发现已配置的 Openship 身份签发方（issuer）。公开的 HTTPS 元数据不含任何凭据。 | HTTP only | `GET /api/actions/oidc/.well-known/openid-configuration`<br />`Handler authentication` |
+| 读取签发方的 RSA 验证密钥。仅返回公开参数。 | HTTP only | `GET /api/actions/oidc/jwks`<br />`Handler authentication` |
+| 为已批准、正在运行且带 id-token: write 的 job 请求一个 5 分钟时效的身份。需要绑定 job 的 OIDC 能力，并会重新校验授权、目标与取消状态。 | HTTP only | `GET /api/actions/oidc/token`<br />`Handler authentication` |
+
+{/* api-operations:end */}

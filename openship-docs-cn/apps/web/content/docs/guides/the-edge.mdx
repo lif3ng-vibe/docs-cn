@@ -28,6 +28,63 @@ import { Step, Steps } from 'fumadocs-ui/components/steps';
 - 凡要读取 CLI 安装实例上的数据，都需要登录：用控制台里的令牌运行一次 `openship login`。
 </Callout>
 
+## 自托管与 Cloud
+
+自托管部署使用你自己服务器上的边缘；Openship Cloud 使用托管边缘。在两者之间迁移项目时，请审视这些差异。
+
+| 功能 | 自托管边缘 | Openship Cloud |
+| --- | --- | --- |
+| 代理设置（`routingConfig.proxy`） | 受支持，但需通过校验并取决于代理自身能力。 | 新增或变更的非空代理设置会被拒绝并返回 `CLOUD_PROXY_SETTINGS_UNSUPPORTED`。未变更的既有设置可能被沿用，但这并不代表它们受支持。 |
+| 域名重定向 | 经由服务器的边缘配置应用。 | 经由托管的 Cloud 边缘应用。 |
+| 共享密码保护 | 自托管 Linux OpenResty 边缘上精确的自定义 HTTPS 主机名。 | 不支持；保护请求与受保护项目的转移都会被拒绝。 |
+| 路由规则：速率限制、IP/国家访问规则与防盗链保护 | 规则成功推送后由 OpenResty 路由规则守卫执行。 | 自托管的路由规则推送路径会跳过 Cloud 项目。保存一条规则并不代表 Cloud 上已启用同等的保护。 |
+| 边缘配置实时检查 | 可以把已保存的代理设置与可达服务器实际服务的配置进行比对。 | 自托管 OpenResty 检查不可用；报告返回 `reachable: false`。 |
+| 运营方定义的可信代理与客户端 IP 头 | 在自托管边缘上配置，受下述限制约束。 | 下文的自托管环境变量不会配置托管的 Cloud 边缘。 |
+
+### 自托管边缘上的 IPv6
+
+在启用了 IPv6 的 Linux 主机上，边缘会同时监听 IPv4 与 IPv6 的 HTTP 和 HTTPS。新边缘镜像启动时，会为既有的 OpenShip 生成路由添加 IPv6 监听；你可以让应用保持运行。如果你自行管理自定义 Nginx 配置，发布 IPv6 记录前请先检查其监听。在 **Domains → DNS records**（域名 → DNS 记录）中，当服务主机同时监听两个 IPv6 端口、且 OpenShip 能在其上行链路上识别出公网 IPv6 地址时，会显示一条 `AAAA` 记录。如果主机同时拥有 IPv4，请保留 `A` 记录与它并存。确保主机与提供方防火墙都放行 IPv6 之上的 TCP 80 和 443 端口。
+
+对带公网 IPv4 源站的较旧发布，保留域名的 `A` 记录，并经由一个接受 IPv6 的服务来代理它。以 Cloudflare 为例：在 `A` 记录上启用代理，并使用 **Full (strict)** 模式配一张有效的源站证书。Cloudflare 会为被代理的主机名公布它自己的 IPv6 地址。参见 [Cloudflare 的 IPv6 兼容性指南](https://developers.cloudflare.com/network/ipv6-compatibility/)。
+
+你也可以在同一台 Linux 主机上运行一个仅绑定 IPv6 的 TCP 代理。即使主机没有公网 IPv4 地址，它也能配合仅 IPv4 的 OpenShip 监听工作。对一个带 stream 模块的独立 Nginx 实例，把下面这段放到其配置的顶层：
+
+```nginx
+stream {
+    server {
+        listen [::]:80 ipv6only=on;
+        proxy_pass 127.0.0.1:80;
+    }
+    server {
+        listen [::]:443 ipv6only=on;
+        proxy_pass 127.0.0.1:443;
+    }
+}
+```
+
+把域名的 `AAAA` 记录指向主机的公网 IPv6 地址。TCP 代理会把 TLS 透传给 OpenShip，由它继续提供该域名的证书。OpenShip 看到的客户端地址是该代理的回环地址。在这些端口上启用内建 IPv6 监听之前，请先移除或重新配置这个独立代理。
+
+### 真实客户端 IP 与可信代理
+
+基于 IP 的规则需要访客的真实地址。如果自托管边缘前面还有另一层代理，请配置边缘信任哪些代理地址：
+
+- `OPENSHIP_EDGE_TRUSTED_PROXIES` 添加可信的代理地址或 CIDR 网段。只包含你掌控或信任其提供客户端地址的代理。
+- `OPENSHIP_EDGE_REAL_IP_HEADER` 选择你的代理提供的请求头。默认是 `CF-Connecting-IP` 并配合 Cloudflare 公布的网段。使用自定义头时，列出设置该头的代理，并确保它们会覆盖它，或在使用 `X-Forwarded-For` 时追加真实客户端地址。
+
+要使用自定义头，API 与容器化边缘都要更新。两种升级顺序都可以。较旧的边缘镜像保留其内建的请求头。修改 API 环境后重新应用路由，才能发布新设置。单独回滚 API 之前，先恢复默认请求头并重新应用路由。
+
+免费的 `*.opsh.io` 域名只接受来自该源站上所配置 Cloud 代理的访客地址。管理员可以把经过核实的代理 IP 或 CIDR 写入 `sites-enabled/_openship-cloud-proxies.txt` 并重新应用路由。没有这份配置时，同一代理背后的访客会共享它的 IP 速率限制。删除该文件并重新应用路由即可撤销访问。
+
+### 访客所在国家
+
+自托管边缘使用本地 GeoIP 数据库和解析出的客户端地址，向上游应用发送 `x-visitor-country`。它会覆盖外部提供的同名请求头，国家未知时则移除该头。应用可以把这个 ISO 国家代码作为默认值，再给访客提供手动选择地区的入口。分析与路由规则复用同一请求结果，包括未知国家。查询沿用既有的每 worker 最多 50,000 条的内存 LRU 缓存，不发出任何外部请求。该请求头不会改变响应缓存设置。数据库随边缘发布一起打包，准备发布时用 `bun run update:geoip` 刷新。
+
+### 在部署类型之间移动项目
+
+在目的地审视代理设置、路由规则与客户端 IP 处理。部署完成后核实预期的防护已经生效；仅凭已保存的配置并不能证明它正在执行。
+
+两种部署类型都支持域名重定向。重定向目标必须属于同一项目，重定向成环会被拒绝。参见[把一个域名重定向到另一个](/docs/guides/custom-domains#把一个域名重定向到另一个)。
+
 ## 接管一台已在服役的服务器
 
 这是招牌场景。你有一台服务器，*已经*在 `:80/:443` 上跑着 Nginx、Apache 或 Caddy，上面有真实站点，而你想让 Openship 来当前门——而且不要出现什么都不服务的“切换日”。
@@ -84,6 +141,8 @@ openship edge domains add www.example.com --project prj_123 --primary
 
 ## 保护一条路由
 
+对私有预览或内部站点，使用其主机名旁的锁图标。访客用共享密码登录一次；后续请求由边缘就地校验。设置方式、支持的目标、会话撤销与恢复参见[密码保护的路由](/docs/guides/route-password-protection)。
+
 规则由边缘自身执行，因此恶意请求在消耗你的应用任何资源之前就被拒之门外。规则可以作用于整个项目、单个域名或路径前缀，并可以把任意多的条件合进一条规则：
 
 ```bash
@@ -99,8 +158,19 @@ openship edge rules add -p prj_123 --allow-cidr 198.51.100.0/24
 openship edge rules list -p prj_123
 ```
 
+当路由规则返回 `429 Too Many Requests` 时，边缘会附上 `Retry-After` 和两个[速率限制字段](https://datatracker.ietf.org/doc/html/draft-ietf-httpapi-ratelimit-headers-12)。上面的登录规则允许每个 IP 在每一秒的窗口内 60 个请求（`q=60;w=1`）。配额用尽（`a=0`）后，客户端应等待一秒再重试。
+
+```text
+HTTP/1.1 429 Too Many Requests
+RateLimit-Policy: "rule";q=60;w=1
+RateLimit: "rule";a=0;w=1
+Retry-After: 1
+```
+
+放行的请求以及 429 之外的自定义限速状态码，边缘会省略这些配额字段。
+
 <Callout title="以 IP 为键的规则需要真实客户端 IP" type="warn">
-速率限制和国家规则只在边缘看得见访客真实地址时才有效。Openship 自家的边缘看得到。如果你在它前面又放了一层*别的*代理（或 Cloudflare），那一层必须透传真实 IP，而且你要以 `--trust-proxy` 运行——否则每个访客看起来都像那个代理。该标志见 [`openship up`](/docs/cli/run)。
+速率限制与国家规则需要访客的真实地址。如果自托管边缘前面还有另一层代理，它必须透传客户端 IP，且边缘必须信任该代理。边缘配置以及裸机与容器化安装的差异参见[真实客户端 IP 与可信代理](#真实客户端-ip-与可信代理)。
 </Callout>
 
 ## 观察你的流量
@@ -115,7 +185,7 @@ openship edge rules list -p prj_123
 # 请求数、带宽与按小时分段
 openship edge traffic -p prj_123
 
-# 单个域名的访客、国家与热门路径
+# 单个域名的访客、国家、热门路径与慢路由
 openship edge analytics -p prj_123 --domain app.example.com
 
 # 最近的原始请求日志——并可实时跟随

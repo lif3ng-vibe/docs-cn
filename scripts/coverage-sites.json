@@ -426,6 +426,12 @@
       "reason": "HTML 站（site/ 由源码构建生成），md 扫描不适用；模板层英文残留检查属方案 3 范围"
     },
     {
+      "slug": "orca-mirror",
+      "dir": "orca-mirror-cn",
+      "skip": true,
+      "reason": "collect 型 Next.js HTML 镜像站（site/），md 扫描不适用；正文质量由 residue-check + hydration 双验证器覆盖"
+    },
+    {
       "slug": "impeccable-mirror",
       "dir": "impeccable-mirror-cn",
       "skip": true,

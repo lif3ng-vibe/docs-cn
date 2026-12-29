@@ -1,0 +1,72 @@
+---
+title: 修好 PostgreSQL 与 Redis 的 Docker Compose 启动顺序
+description: 用真正的 Docker 健康检查让 service_healthy 生效，测试数据库的内网连通性，并在 OpenShip 里排查被跳过的 API 部署。
+---
+
+如果 API 因为某个依赖缺少 Docker 健康检查而被跳过，请检查消息里点名的那个**依赖**。API 这边的端口探测无法证明 PostgreSQL 或 Redis 已经就绪。给每个需要满足 `service_healthy` 的服务定义一个真正可用的健康检查。
+
+## 一次部署期间发生了什么？
+
+构建与镜像拉取可以按任意顺序完成。镜像就绪只说明 Docker 已经拿到文件；启动容器才会拉起进程，健康检查随后在该容器内运行。Compose 会[等待声明的条件](https://docs.docker.com/compose/how-tos/startup-order/)满足后，再去启动使用它的服务。
+
+用 Docker Compose 试试这套用完即弃的技术栈。`probe` 是一个小测试客户端，会在两个健康检查都通过后连接 PostgreSQL。没有任何端口发布到宿主机。这里的 Redis 是一个无鉴权的隔离临时缓存。对你的真实服务，请使用恰当的访问控制与持久化策略。
+
+```yaml
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: demo
+      POSTGRES_PASSWORD: ${DEMO_PASSWORD:?set DEMO_PASSWORD}
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "demo"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+  probe:
+    image: postgres:17-alpine
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      PGPASSWORD: ${DEMO_PASSWORD:?set DEMO_PASSWORD}
+    command: ["psql", "-h", "db", "-U", "postgres", "-d", "demo", "-c", "SELECT 1"]
+```
+
+把它保存为新空目录里的 `compose.yaml`。生成一个临时密码，并使用一个独立的 Compose 项目名，这样清理时只会影响这个实验环境。
+
+```sh
+export DEMO_PASSWORD="$(openssl rand -hex 24)"
+docker compose -p readiness-lab config --quiet
+docker compose -p readiness-lab up --abort-on-container-exit --exit-code-from probe
+docker compose -p readiness-lab down --volumes
+unset DEMO_PASSWORD
+```
+
+预期 probe 会输出一行包含 `1` 的结果。最后那条 Docker 命令会删掉实验环境用完即弃的卷，只应在这个隔离示例上运行。
+
+## 把这些检查套用到 OpenShip 项目
+
+保留现有的 API 镜像或构建、用户、凭据和卷挂载。把相关的 `healthcheck` 块复制到你的数据库服务上，并按它们的实际镜像与鉴权方式调整。把 probe 的 `depends_on` 块放到 API 上，probe 本身则不要带过去。绝不要用实验环境的设置替换生产数据库的配置。
+
+在 [Compose 服务配置](/docs/guides/compose-multi-service)里，核对所选的 Compose 文件、服务名与已部署的健康检查是否一致。YAML 文件里的命令对仍在运行的旧容器不起作用，除非部署更新后的服务。如果仓库里的改动看起来被无视了，检查是否存在配置覆盖。
+
+## 区分三种失败
+
+| 现象 | 下一步检查 |
+| --- | --- |
+| 缺少健康检查 | 检查实际生效的依赖配置，以及它的镜像是否自带检查。 |
+| 状态一直是 unhealthy | 进到服务里运行那条检查。确认可执行文件存在、鉴权可用、启动时间充足。 |
+| 已 healthy 但 API 连不上 | 检查应用的凭据、数据库名和[服务主机名](https://docs.docker.com/compose/how-tos/networking/)。就本例而言，API 内部应使用 `db:5432` 和 `redis:6379`。 |
+
+本地就绪测试可能在迁移完成之前就通过。应用里要保留重试逻辑，以应对稍后的重启。在发布需要新表的版本之前，先过一遍[数据库迁移顺序](/docs/guides/database-migrations)。

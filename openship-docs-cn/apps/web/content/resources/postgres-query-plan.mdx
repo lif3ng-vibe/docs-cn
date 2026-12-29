@@ -1,0 +1,54 @@
+---
+title: "这条 PostgreSQL 查询需要索引吗？"
+description: "在一次性会话里对比加索引前后的行数与缓冲区读数。"
+date: "2026-12-16"
+category: "数据库"
+imageAlt: "PostgreSQL 在改用仅索引扫描前丢弃了 99900 行"
+author: "Openship 团队"
+---
+
+控制台要查某位顾客最近的十笔订单。一张 100000 行的订单表里只有 100 行匹配。索引既能帮上挑选顾客这一步，也能帮上按最新在前返回结果这一步。
+
+## 同一条查询跑两遍做对比
+
+在同一个开发会话里跑完整段代码。断开连接后临时表就会消失。建索引之前，先记下过滤丢弃的行数、有没有排序步骤以及缓冲区计数。
+
+```sql
+CREATE TEMP TABLE order_lab AS
+SELECT n AS id, n % 1000 AS customer
+FROM generate_series(1, 100000) AS g(n);
+ANALYZE order_lab;
+
+EXPLAIN (ANALYZE, BUFFERS)
+SELECT id FROM order_lab
+WHERE customer = 17 ORDER BY id DESC LIMIT 10;
+
+CREATE INDEX order_lookup ON order_lab (customer, id DESC);
+
+EXPLAIN (ANALYZE, BUFFERS)
+SELECT id FROM order_lab
+WHERE customer = 17 ORDER BY id DESC LIMIT 10;
+```
+
+## 读懂 LIMIT 背后的工作量
+
+在我们的 PostgreSQL 17 环境里，第一个执行计划全表扫描并在排序前丢弃了 99900 行，尽管结果只有十行。到第二个计划里找使用新索引的扫描：它的首列负责定位顾客，第二列给出要求的排序，因此执行器拿到十个匹配就可以停。
+
+```text
+PostgreSQL 17 · 100,000
+A    Seq Scan → Sort → Limit
+     Rows Removed by Filter: 99900
+     Buffers: local hit=448
+B    Index Only Scan using order_lookup → Limit
+     Buffers: local hit=10 read=2
+```
+
+## 为什么毫秒数会骗人
+
+第一遍执行可能已经替第二遍把缓存焐热了。把时间差异当成常态之前，先比较完成的工作量，并把查询多跑几次。执行计划随 PostgreSQL 版本、统计信息与数据分布而变。订单量只有一半的顾客可能拿到不同的计划。
+
+索引还会占磁盘，并改变每一次插入的代价。改动繁忙的表之前，用有代表性的流量做测试。`EXPLAIN ANALYZE` 会真正执行语句——把这个实验留在临时表上，别在昂贵的生产写入上跑。
+
+[看看同一工作负载的连接预算](/docs/cloud/postgres-connection-pools)
+
+参考 · [PostgreSQL · EXPLAIN](https://www.postgresql.org/docs/current/using-explain.html)

@@ -62,6 +62,7 @@ vibe: 让 API 在用户之前先挂掉。
 // Advanced API test automation with security and performance
 import { test, expect } from '@playwright/test';
 import { performance } from 'perf_hooks';
+import { randomUUID } from 'node:crypto';
 
 test.describe('User API Comprehensive Testing', () => {
   let authToken: string;
@@ -91,7 +92,7 @@ test.describe('User API Comprehensive Testing', () => {
     test('should create user with valid data', async () => {
       const userData = {
         name: 'Test User',
-        email: 'new@example.com',
+        email: `api-test-${randomUUID()}@example.com`,
         role: 'user'
       };
 
@@ -104,10 +105,25 @@ test.describe('User API Comprehensive Testing', () => {
         body: JSON.stringify(userData)
       });
 
-      expect(response.status).toBe(201);
       const user = await response.json();
-      expect(user.email).toBe(userData.email);
-      expect(user.password).toBeUndefined(); // Password should not be returned
+      // Capture the created resource before assertions so a failed check still cleans up.
+      const createdUserId = response.status === 201
+        && typeof user.id === 'string' && user.id.length > 0 ? user.id : undefined;
+      try {
+        expect(response.status).toBe(201);
+        expect(createdUserId).toBeDefined();
+        expect(user.email).toBe(userData.email);
+        expect(user.password).toBeUndefined(); // Password should not be returned
+      } finally {
+        if (createdUserId) {
+          const cleanup = await fetch(`${baseURL}/users/${encodeURIComponent(createdUserId)}`, {
+            method: 'DELETE',
+            headers: { 'Authorization': `Bearer ${authToken}` }
+          });
+          // Already absent is safe; authorization/server errors must fail the test.
+          expect([204, 404]).toContain(cleanup.status);
+        }
+      }
     });
 
     test('should handle invalid input gracefully', async () => {
@@ -203,7 +219,7 @@ test.describe('User API Comprehensive Testing', () => {
 });
 ```
 
-这个示例假定：应用文档里写明的响应结构、一个专用测试账号、一个单独的 `RATE_LIMIT_TEST_TOKEN` 账号，以及一个在 100 次请求内就会触发限流的隔离环境。执行前请按实际契约调整。这些耗时断言只是冒烟检查；要坐实 p95 SLA，请用反复采样的负载测试。注入请求没有返回 500，本身也不足以证明 SQL 注入防护无虞。
+这个示例假定：应用文档里写明的响应结构、一个专用测试账号、一个单独的 `RATE_LIMIT_TEST_TOKEN` 账号，以及一个在 100 次请求内就会触发限流的隔离环境。创建端点必须返回非空字符串 `id`；测试账号必须能通过 `DELETE /users/{id}` 删除该资源（204 表示已删除，404 表示本就不存在）。每次尝试都会使用唯一 email，并在 `finally` 里清理返回的 ID，即使断言失败也不例外。若创建响应格式异常且不含 ID、响应丢失或 worker 进程被终止，则需要在环境层面清理测试数据。执行前请按实际契约调整。这些耗时断言只是冒烟检查；要坐实 p95 SLA，请用反复采样的负载测试。注入请求没有返回 500，本身也不足以证明 SQL 注入防护无虞。
 
 ## 🔄 你的工作流程
 

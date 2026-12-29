@@ -1,0 +1,142 @@
+---
+title: dns ingress
+description: openship dns ingress 的命令、参数与选项。
+cliGroup: openship dns ingress
+---
+
+示例请参见[工作流指南](/docs/cli/projects)。`--json` 等全局 flag 放在命令之前；参见[全局选项](/docs/cli/reference#全局选项)。
+
+## openship dns ingress
+
+在已连接的自托管服务器上管理 Cloudflare 公网入口
+
+```text
+openship dns ingress [options] [command]
+```
+
+| 子命令 | 用途 |
+| --- | --- |
+| [`list [options]`](/docs/cli/reference/dns/ingress#openship-dns-ingress-list) | 列出已保存的隧道绑定与安装状态 |
+| [`discover <file>`](/docs/cli/reference/dns/ingress#openship-dns-ingress-discover) | 发现 Cloudflare 账号、远程管理的隧道与可复用的策略 |
+| [`connect <file>`](/docs/cli/reference/dns/ingress#openship-dns-ingress-connect) | 创建或挂接一个命名隧道，并可选安装其服务器连接器 |
+| [`defaults <file>`](/docs/cli/reference/dns/ingress#openship-dns-ingress-defaults) | 更改新自定义域名的默认值，不影响既有策略 |
+| [`retry <id>`](/docs/cli/reference/dns/ingress#openship-dns-ingress-retry) | 重试持久化的隧道安装或清理 |
+| [`disconnect [options] <id>`](/docs/cli/reference/dns/ingress#openship-dns-ingress-disconnect) | 下线自有主机名，并移除此绑定的托管连接器 |
+| [`domain`](/docs/cli/reference/dns/ingress#openship-dns-ingress-domain) | 管理某个自定义主机名的隧道与 Access 策略 |
+
+## openship dns ingress connect
+
+创建或挂接一个命名隧道，并可选安装其服务器连接器
+
+```text
+openship dns ingress connect [options] <file>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `file` | 包含 server、credential、account 与 tunnel 设置的 JSON |
+
+## openship dns ingress defaults
+
+更改新自定义域名的默认值，不影响既有策略
+
+```text
+openship dns ingress defaults [options] <file>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `file` | 包含 id、defaultForDomains 与 defaultAccessPolicyId 的 JSON |
+
+## openship dns ingress disconnect
+
+下线自有主机名，并移除此绑定的托管连接器
+
+```text
+openship dns ingress disconnect [options] <id>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | 连接 ID |
+
+| 选项 | 含义 |
+| --- | --- |
+| `-y, --yes` | 跳过确认 |
+
+## openship dns ingress discover
+
+发现 Cloudflare 账号、远程管理的隧道与可复用的策略
+
+```text
+openship dns ingress discover [options] <file>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `file` | 包含 credentialId 与可选 accountId/includePolicies 的 JSON |
+
+## openship dns ingress domain
+
+管理某个自定义主机名的隧道与 Access 策略
+
+```text
+openship dns ingress domain [options] [command]
+```
+
+| 子命令 | 用途 |
+| --- | --- |
+| [`get <id>`](/docs/cli/reference/dns/ingress#openship-dns-ingress-domain-get) | 显示已保存的隧道、DNS 与 Access 状态 |
+| [`set [options] <file>`](/docs/cli/reference/dns/ingress#openship-dns-ingress-domain-set) | 连接一个主机名、更改其策略，或以 connectionId=null 断开 |
+
+## openship dns ingress domain get
+
+显示已保存的隧道、DNS 与 Access 状态
+
+```text
+openship dns ingress domain get [options] <id>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | 域名 ID |
+
+## openship dns ingress domain set
+
+连接一个主机名、更改其策略，或以 connectionId=null 断开
+
+```text
+openship dns ingress domain set [options] <file>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `file` | 包含 domainId、connectionId 与可选 accessPolicyId 的 JSON |
+
+| 选项 | 含义 |
+| --- | --- |
+| `-y, --yes` | 跳过断开连接的确认 |
+
+## openship dns ingress list
+
+列出已保存的隧道绑定与安装状态
+
+```text
+openship dns ingress list [options]
+```
+
+| 选项 | 含义 |
+| --- | --- |
+| `--server <id>` | 按部署服务器过滤 |
+
+## openship dns ingress retry
+
+重试持久化的隧道安装或清理
+
+```text
+openship dns ingress retry [options] <id>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | 连接 ID |

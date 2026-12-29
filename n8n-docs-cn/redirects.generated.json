@@ -1,0 +1,7 @@
+{
+  "/deploy/": "/deploy/readme/",
+  "/build/": "/build/readme/",
+  "/connect/": "/connect/readme/",
+  "/administer/": "/administer/readme/",
+  "/changelog/": "/changelog/readme/"
+}

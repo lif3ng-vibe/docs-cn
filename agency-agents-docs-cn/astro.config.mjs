@@ -51,6 +51,7 @@ export default defineConfig({
             { slug: 'catalog' },
             { slug: 'contributing' },
             { slug: 'security' },
+            { slug: 'sponsors' },
           ],
         },
         ...DIVISIONS.map(([label, directory]) => ({

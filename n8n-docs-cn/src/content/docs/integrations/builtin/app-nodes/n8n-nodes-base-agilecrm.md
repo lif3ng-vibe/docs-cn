@@ -1,0 +1,47 @@
+---
+title: "Agile CRM"
+---
+
+
+了解如何在 n8n 中使用 Agile CRM 节点。参考技术文档，把 Agile CRM 节点集成到你的工作流中。
+
+用 Agile CRM 节点自动化 Agile CRM 中的工作，并把 Agile CRM 与其他应用集成。n8n 内置支持丰富的 Agile CRM 功能，包括创建、获取、更新和删除公司（company）、联系人（contact）与交易（deal）。
+
+本页列出 Agile CRM 节点支持的操作，并提供更多资源的链接。
+
+:::note
+**凭据**
+
+身份验证的设置指引参见 [Agile CRM 凭据](/integrations/builtin/credentials/agilecrm/)。
+:::
+
+:::note
+**此节点可用作 AI 工具**
+
+此节点可用于增强 AI 智能体的能力。以这种方式使用时，许多参数可以自动设置，或根据 AI 提供的信息设置——更多信息参见 [AI 工具参数文档](/build/integrate-ai/ai-examples/use-ai-for-parameters/)。
+:::
+
+## 操作 <a id="operations"></a>
+
+* Company
+  * Create a new company
+  * Delete a company
+  * Get a company
+  * Get all companies
+  * Update company properties
+* Contact
+  * Create a new contact
+  * Delete a contact
+  * Get a contact
+  * Get all contacts
+  * Update contact properties
+* Deal
+  * Create a new deal
+  * Delete a deal
+  * Get a deal
+  * Get all deals
+  * Update deal properties
+
+## 模板与示例 <a id="templates-and-examples"></a>
+
+[浏览 Agile CRM 节点的集成模板](https://n8n.io/integrations/agile-crm)或[搜索全部模板](https://n8n.io/workflows/)

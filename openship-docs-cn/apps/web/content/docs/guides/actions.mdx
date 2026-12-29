@@ -1,0 +1,287 @@
+---
+title: Openship Actions
+description: 在已连接的服务器与临时 Cloud runner 上运行与 GitHub 兼容的工作流。
+---
+
+Actions 在 Openship 已授权的目标（destination）上运行仓库 CI 与独立的自动化。工作流（workflow）既可以关联到项目，也可以独立运行。任务（job）可以按计划执行应用命令，或调用一个已保存的工作流——用的是同一套 Actions 执行流程、拓扑视图与日志。
+
+## 工作流来源
+
+选择一个仓库，Openship 便会发现其中的工作流。文件所在的位置会自动决定它的接入方式；编辑器、目标、容量限制与运行历史都归拢在同一处。
+
+- **`.github/workflows/`**：由 GitHub 协调工作流及其 Checks、secrets、environments、artifacts 与缓存。你所选 Openship 目标上的官方 runner 会执行路由到它们的任务。这种方式支持可复用工作流、release、tag 与受保护环境（protected environment）。
+- **`.openship/workflows/` 或 Standalone**：由 Openship 调度 YAML，并用 act 运行任务，使用其受限作用域的凭据与已配置的存储。下文的兼容性限制适用于这些独立工作流。
+
+## 仅在 Openship 中运行
+
+把工作流放在 `.openship/workflows/ci.yml`。GitHub 会忽略这个目录：使用 GitHub 的 YAML 语法并不会启动 GitHub Actions。Openship 会发现该文件，按其声明的触发器进行调度，并在你允许的 runner 上执行任务。即使仓库已禁用 GitHub Actions，这条路也照样可用。
+
+1. 把文件加入仓库。如果是从 GitHub 迁移 CI，就把文件从 `.github/workflows/` 移出来；在那里留一份副本会让它的 GitHub 触发器继续生效。
+2. 打开项目的 **Actions** 标签页，选择该仓库并导入文件。
+3. 选择 runner、访问策略与通知，然后保存。
+4. 手动运行它，或推送一条符合其 `on: push` 规则的提交。自动的 GitHub 事件需要一个已连接并订阅了这些事件的 App，以及一个可访问的 Webhook。
+
+举个例子，下面这个工作流会检出（checkout）一个私有仓库，并在一台装好 Git 与 Node 的、被允许的 Linux runner 上运行它的 Node 测试：
+
+```yaml title=".openship/workflows/ci.yml"
+name: CI
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: [self-hosted, openship, linux]
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --test
+```
+
+私有仓库的 checkout 使用作用域限定于该仓库的 App 令牌。发布结果需要该 App 的 **Checks: write** 权限。Openship 在一个提交上的 Check 只是一份状态报告；它不会创建一次 GitHub Actions 运行。执行过程与实时日志请在 Openship 内查看。下文独立工作流的兼容性限制依然适用。
+
+## 使用由 GitHub 协调的工作流
+
+`.github/workflows/` 中的文件需要 runner 管理权限：一个带 **Actions: write** 与 **Administration: write** 的 GitHub App，或合适的仓库令牌。已有的 App 安装可能需要批准这些权限。编辑工作流文件还需要 **Contents: write** 与 **Workflows: write**；新的 Openship App manifest 会为编辑器申请它们。secrets 与 variables 请在 GitHub 的仓库或组织设置中配置。
+
+要把任务路由到 Openship，请使用显式标签：
+
+```yaml
+runs-on: [self-hosted, openship, linux, x64]
+```
+
+对于已连接的 Mac，使用 `macos` 及其实际的 CPU 架构。普通的 `ubuntu-latest` 任务会继续留在 GitHub 托管的 runner 上。要选择某个特定的、被允许的规格，请加上 Cloud 规格标签，如 `openship-linux-2`。
+
+一个 GitHub runner 注册属于仓库本身，可能收到任何匹配的任务，包括可复用工作流的任务。Openship 在启动工作流代码之前，会核查实际被指派的工作流、发起者与审批情况。这项策略请在 **Access** 步骤中配置；仅标签匹配并不代表获得许可。
+
+## 添加 runner
+
+打开 **Actions → Runners → Add runner**，然后选择一种目标：
+
+- **Existing server**（已有服务器）：选择一台已连接或托管的应用服务器。设置每任务的 CPU、内存与并行限制，给它的应用留出容量。该服务器沿用其现有计费。
+- **Dedicated server**（专用服务器）：通过共享的服务器与套餐对话框创建一台托管服务器，再把它配置为 runner。适用它正常的服务器订阅。
+- **Temporary Cloud runners**（临时 Cloud runner）：使用你的 Actions 预付余额选择一个一次性的 VM 规格。每个执行的任务都会获得一台 VM，清理完成后即被移除。
+
+在启用运行时之前，Openship 会探测所选服务器的操作系统、架构以及 Git、Node 与 Docker 能力。
+
+- **Linux 容器**：使用带有你工作流所需工具的 runner 镜像。Docker 动作与 service 容器要求目标上装有 Docker。
+- **原生 Linux**：使用服务器上已安装的工具链，要求 Git 与 Node 可用。
+- **原生 macOS**：使用一台已连接且装好 Git 与 Node 的 Mac。即使这台 Mac 也装了 Docker，默认仍选原生模式。任务以所连服务器的用户身份执行，并共享该用户的文件系统与已安装工具。
+- **Temporary Cloud runners**：每个任务都会获得一台一次性的 Linux VM。其费用与托管应用服务器的订阅相互独立。
+
+runner 选择器会显示其执行操作系统、Docker/原生模式以及已验证的 CPU 架构。展开 **Environment & labels** 可以查看主机版本、默认镜像、每任务限制与路由标签。例如，一台 Ubuntu 24.04 的主机可以使用 Ubuntu 22.04 的默认容器镜像；这是两个相互独立的环境。
+
+新连接的 runner 使用其已验证的操作系统与架构标签。Ubuntu 镜像预设不会添加 `ubuntu-latest` 或版本别名。已有的已保存标签保持不变。只有当工作流确实需要时才添加自定义路由标签；标签本身不会选择不同的镜像，也不会安装工具。
+
+请只在持久化目标上运行可信代码。启用原生 runner 等于让它的工作流获得与所连用户相同的主机访问权。runner 标签选择的是兼容的能力；给一台 Linux runner 加上 `macos` 标签并不会让它变成 Mac。
+
+runner 镜像只是一个默认值。每个任务都可以通过 `jobs.<job>.container` 使用自己的兼容 Linux 镜像，包括 Debian、Alpine 与各语言镜像。镜像必须提供其步骤用到的 shell 与工具；极简镜像并不包含 GitHub 托管环境的完整工具链。容器镜像选项与镜像仓库凭据在 YAML 中依然可用。
+
+对于容器 runner，**Enable CPU emulation** 会在所选 Docker 主机上补装缺失的 QEMU/binfmt 支持，并通过执行一个异构架构二进制来验证它。这需要服务器管理权限。已经在工作的模拟器会被复用。常规能力检查不会安装软件包，也不会注册模拟器。用标准的 `x64` 或 `arm64` runner 标签选择 CPU；两种架构都要就用 matrix：
+
+```yaml
+jobs:
+  test:
+    strategy:
+      matrix:
+        arch: [x64, arm64]
+    runs-on: [self-hosted, openship, linux, "${{ matrix.arch }}"]
+    container: alpine:3.22
+    steps:
+      - shell: sh
+        run: uname -m
+```
+
+所选镜像需要有对应架构的构建版本。QEMU 可能比原生执行慢。`runner.arch` 与 `RUNNER_ARCH` 描述的是所选的执行架构；原生 macOS 任务仍然需要一台真正的 Mac。
+
+**Allow Docker access** 会在已连接的容器 runner 上启用 Docker 构建动作；只对可信的工作流开启它，因为它授予的是那台服务器 Docker 守护进程的访问权。Cloud 任务容器使用自己私有一次性 VM 的 Docker 守护进程，拿不到任何提供商凭据，也访问不了其他客户的机器。
+
+## 关联一个工作流
+
+打开 **Actions → Add workflow**、**Project → Actions**，或部署向导里的 Actions 版块。这些入口共用同一套设置流程：
+
+1. 选择仓库与分支。Openship 会发现 `.github/workflows/` 与 `.openship/workflows/` 中的文件，并以拓扑图的形式预览它们之间的任务依赖。勾选多个文件，或选择 **Select all** 一起添加。选中某个文件名即可预览它；每个文件都有各自的草稿与撤销历史。
+2. 编辑时画布始终可见。选中某个任务即可在右侧面板打开它的设置。展开它在画布上的节点，会看到一张由执行顺序箭头连接的步骤卡片网格；选中某个步骤即打开其编辑器。**List** 则在左侧就地编辑同样的步骤，不会把它们在右侧面板重复一份。任务与步骤各自独立展开，切换视图时已展开的步骤保持展开。连接两个任务即可建立依赖，选中某条连线即可删除它。**List** 与 **YAML** 展示的是同一份草稿；撤销与重做跨视图生效。**Job YAML** 暴露 matrix、services、conditions、permissions 与步骤输入。依赖成环与删除被引用的任务输出都会被拒绝。
+3. 用右侧的 **Run settings** 选择所需的 runner 并配置触发器。如果还没有任何 runner，选择器会在一个模态框里打开 runner 设置；保存后即选中新 runner，且不会离开你的草稿。当前项目会自动关联。通用编辑器会把额外的项目关联收纳在一个折叠区里。独立工作流还会在这里配置 variables、secrets 与 artifact 存储；GitHub 工作流则使用其仓库设置。runner 目标、启用状态与项目关联作用于所选的文件。触发器编辑作用于当前正在预览的文件。
+4. 在 **Access** 中，选择谁可以运行，以及每次运行是否需要审批。默认值只允许你已连接的账号，要求每次运行都审批，并阻止 fork。选择特定的 GitHub 用户或具备写权限的仓库协作者可以扩展访问范围。这些设置作用于所选文件。
+5. 在 **Checks** 中，核查已连接的 GitHub 账号与所选仓库的访问情况。**Connect GitHub** 或 **Review access** 会在不离开草稿的情况下打开设置；暂时不可用的检查可以重试。GitHub 工作流保留其原有的 Checks。独立的仓库工作流需要一个带 **Checks: write** 的 GitHub App。通知方面，选择 **Add channel**，填入其目标地址，然后选择 **Send test & use**。验证失败仍可在同一个对话框里重试。可选失败、成功或取消；通知始终是可选项。在项目的 **Deployment automation** 标签页中选择必需的工作流。
+6. 保存工作流。画布与触发器的编辑会保留无关的 YAML 与表达式。在写回 GitHub 之前，先审阅变更并选择 **Commit and save**。`.openship/workflows` 还提供 **Save Openship copy**。`.github/workflows` 始终运行已提交的 YAML。GitHub 上的文件若已发生变化，提交会被拒绝，而不是覆盖别人的改动。
+
+GitHub 工作流管理使用实例现有的凭据解析器：已授权的本地 CLI 登录、个人令牌，或作用域限定于仓库的 GitHub App（包括通过 Openship Cloud 连接的 App）。检测到的 CLI 登录在你授权其管理之前，就可以读取仓库信息。选择 **Review access → Change method → Use gh CLI** 可以显式选用它。仓库的 Actions 与 runner 管理权限照常生效；仅仅登录 GitHub 并不等于获得这些权限。Cloud 使用已连接用户的凭据或 App 安装，绝不会用 Cloud 主机的 CLI 登录。独立的 Checks 使用一个带 Checks 写权限的 GitHub App。Actions 目前支持 github.com，不支持 GitHub Enterprise 目标。
+
+所有选中的文件都会先经过校验，然后其工作流记录与项目关联才会保存进同一个事务。重试导入会复用已有记录、保留其设置并添加新的项目关联；它不会重复创建工作流，也不会启动一次运行。要修改已关联工作流的已保存配置，请从它的 Actions 页面进入编辑。经过审阅的仓库提交可能触发仓库自身的常规自动化，这一点与数据库事务彼此独立。
+
+## 访问与审批
+
+访问策略同时作用于已连接的服务器与 Cloud 目标。**Only my account** 在仓库工作流上使用你已连接的 GitHub 身份，在 Standalone 工作流上使用你的 Openship 身份。被选中的 GitHub 用户按账号 ID 验证；最初的发起者与任何重试运行的人都必须符合条件。
+
+启用 **Approve each run** 后，一位对其目标有访问权的 Actions 管理员会在分配任何 runner 之前，审阅提交、尝试与 runner。更改策略、目标或执行设置都需要重新审阅。重试不会继承上一次尝试的审批。打开该运行的 **Approvals** 标签页进行审阅；黄色图标表示访问处于待审或被阻止状态。该标签页会解释访问被阻止的原因，并链接回工作流设置，且不会遮住任务列表或日志。
+
+**Automatically allow eligible users** 会对可信的运行跳过 Openship 的审阅。GitHub 的 fork 与受保护环境审批依然生效；编辑器会链接到仓库设置。默认情况下，GitHub 并不要求对每位协作者的每次推送都审批。需要这种控制时，请选择每次运行都审批。符合条件的 fork 运行始终需要 Openship 审批，并且必须使用一次性的 Cloud runner。
+
+已有的独立工作流在其访问设置保存之前，保持原先的行为。没有策略的既有 GitHub 工作流，需要先经审阅，Openship 才会启动新的 runner。官方 runner 适配器会通过 GitHub 的本地 IPC 协议核实实际指派，一旦该协议不再兼容就直接失败；它不会回退到未经核查的执行。
+
+工作流通知使用现有的通知队列，与账号级的 Actions 订阅并列。被两条规则同时选中的频道，每次运行只会收到一条排队通知。调用工作流的任务共享同一身份。入队失败会在完成状态落定之前重试，投递时会复查频道验证与资源访问。通知选项在运行创建时即被记录；导入旧的 GitHub 历史不会补发一堆积压告警。这些通知不包含工作流命令、secrets 或原始日志。
+
+没有仓库的 YAML 请选择 **Standalone**。它支持手动运行、定时计划与经过身份验证的 Webhook，且不需要 GitHub 凭据。Standalone 工作流里的 `actions/checkout` 需要显式指定 `with.repository`。
+
+`.openship/workflows` 的 **Repository updates** 控制未来的运行使用哪一份定义。`.github/workflows` 中的文件在该次运行中始终使用来自 GitHub 的定义：
+
+- **Automatic**（自动）：使用该运行对应仓库提交里的工作流。Git 中的变更会自动生效。
+- **Review first**（先审阅）：保留已保存在 Openship 中的 YAML。**Check repository** 会加载最新文件，但不会替换你已保存的定义或正在编辑的草稿。审阅差异，选择 **Use repository version**，然后保存以确认采用。在此之前，运行会继续使用之前保存的 YAML。
+
+保存一份 Openship 副本会选用 **Review first**。更改定义影响的是未来的运行；已有的运行保留其不可变的快照。
+
+```yaml
+name: CI
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: [self-hosted, openship, linux]
+    strategy:
+      matrix:
+        node: [20, 22]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm ci
+      - run: npm test
+  complete:
+    needs: build
+    runs-on: [self-hosted, openship, linux]
+    steps:
+      - run: echo "All matrix jobs passed"
+```
+
+每次运行都会记录解析后的提交与工作流定义。重新运行会为该已记录的修订创建一次新的尝试。控制器重启后会继续检查同一个 worker；它不会重放一个启动已被接受的任务。
+
+运行页面打开时，左侧是可折叠的任务与步骤列表，右侧是日志。选中某个任务查看其全部输出，或选中某个步骤查看其记录下来的输出。任务各自独立展开。切换到 **Topology** 会保持原有选择与日志；用 **Expand all**、**Collapse all**、缩放、适配或 **Arrange workflow** 来查看相连的步骤。独立的任务会在图中折行排布，而不是连成一条长长的竖列。只有一个任务时会立即显示其步骤节点。刷新或分享页面时，所选的任务、步骤与视图都保存在 URL 中。排队与等待中的任务保留各自的状态标签，并使用黄色的加载指示。打开 **Approvals** 会保留当前的任务、步骤与日志游标。
+
+独立工作流的日志会从其持久化的游标处继续。对 GitHub 工作流，步骤状态从 GitHub 同步，实时日志在 GitHub 中打开，而完成的日志与 artifacts 可在 Openship 中查看。GitHub 提供的是完整的任务日志，因此选中某个步骤时，会带一个范围标签继续显示完整输出。Check ID 与结论归 GitHub 所有；Openship 不会发布重复的 Checks。
+
+## 触发器与任务
+
+**When to run** 编辑的是工作流自己的 `on` 规则。它支持手动输入、push 与 pull request 的分支/路径过滤器、UTC cron 计划以及经过身份验证的 Webhook。展开某个触发器即可配置它。分支与路径使用可移除的模式：输入一个模式后按 **Enter** 或 **+** 添加。可选 **Only matching** 或 **Except matching**；Openship 会保留 glob 模式内部的逗号。**Paths & more filters** 包含 tag 与 pull request 事件类型。每条 cron 计划都有各自的 UTC 输入框。其他事件（包括 `workflow_call`）仍然可见，会打开 YAML 编辑器而不改动其定义。
+
+**Manual & Jobs** 启用 `workflow_dispatch`。可以添加字符串、数字、布尔或下拉选择类型的输入，并设置默认值与必填值。手动运行表单与 **Jobs → Run workflow** 用的就是这些已声明的输入。任务可以按 cron 计划运行一个工作流、只运行一次、在另一个任务成功后运行，或在受支持的平台事件上运行。允许的 runner 与 secrets 仍然配置在工作流上。任务历史打开的是原始的 Actions 执行，而不是又一份日志或状态的副本。
+
+对于独立工作流的经过身份验证的 Webhook，启用 `repository_dispatch` 并可按需限制事件类型。工作流详情会显示它的 dispatch 端点。用一个被授权运行该工作流的 Openship API 令牌来调用它：
+
+```http
+POST /api/actions/workflows/WORKFLOW_ID/dispatch
+Authorization: Bearer YOUR_OPENSHIP_TOKEN
+Content-Type: application/json
+
+{
+  "eventType": "release",
+  "clientPayload": { "version": "1.2.3" },
+  "idempotencyKey": "release-1.2.3"
+}
+```
+
+工作流会在 `github.event.action` 与 `github.event.client_payload` 中收到这些值。令牌请保存在调用方的 secret 存储里；重试同一次投递时复用同一个幂等键。这是 Openship 的身份验证 dispatch API；它不订阅 GitHub App 的 `repository_dispatch` 投递。调用方必须能访问到该实例。对于 `.github/workflows`，请改为把 `repository_dispatch` 事件发到 GitHub 的仓库 dispatch API。Openship 的 Run 按钮与任务计划使用的是 GitHub 的 `workflow_dispatch` 端点。
+
+## 项目部署规则
+
+在 **Project → Actions** 中创建一个工作流，或打开 **Deployment automation** 来关联已有工作流并选择：
+
+- **Manual deployments**（手动部署）：工作流独立运行；需要时才启动部署。
+- **Deploy on push**（推送时部署）：使用项目现有的自动部署流水线。
+- **Deploy after Actions pass**（Actions 通过后部署）：要求所有选中的工作流针对这次推送的确切提交全部通过，然后才进入同一条部署流水线。
+
+必需工作流必须处于启用状态、属于项目的仓库，并且在该部署分支的每次推送上都会运行。带路径过滤的工作流可以作为可选检查关联进来。必需检查需要一个可达的控制面与一个经过身份验证的仓库 push Webhook。独立的 Checks 还需要一个已连接的 GitHub App 来发布结果。GitHub 模式的部署门禁等待的是 GitHub 原本的 push 运行；它们不会另行派发一次运行。手动部署依然可用。
+
+待处理的请求与失败的检查会出现在项目的 Actions 标签页中。重试使用已保存的提交与一张部署回执；重复投递或控制器重启不会产生又一次被接受的部署。更新的提交、修改过的规则与一次新的手动部署会使待审批项失效。pull request 运行与手动工作流运行不会审批自动 push 部署。
+
+部署向导会在启动首次部署之前保存其选定的工作流关联与规则。如果规则设置失败，它会保留草稿以待重试。首次部署仍然是一次显式的手动部署；所选的自动策略适用于其后的推送。
+
+## GitHub 事件与检查
+
+对独立工作流而言，一个已连接的 GitHub App 会接收带签名的 push 与 pull request 事件，并在提交上发布 Checks。每个任务使用的令牌，其作用域限定于所在仓库与已声明的权限。当 App 令牌不可用时，不会用已存储的个人凭据顶替。GitHub 安装令牌通常一小时后过期；目前不支持在运行中的任务里刷新令牌。
+
+对独立的 `pull_request` 工作流，Openship 从事件的可信基线修订读取工作流，并通过 GitHub 解析当前的测试合并。PR 编号、仓库、分支以及 base/head 提交仍须与带签名的投递一致，合并的父提交必须恰好是这个 base 与 head。等待中的合并元数据会通过持久化的 Webhook 队列重试；PR 发生变化或合并冲突会作为工作流错误上报，而不是改跑另一个修订版本。任务的 Checks 挂在捕获的 PR head 上，并在摘要中写明执行所用的合并。在创建 head Check 之前，Openship 会再次核实该合并。已有 Check ID 只有在其尝试、名称与 head 都匹配时才会复用。
+
+显式订阅的 `closed` 事件可以在不做测试合并的情况下运行清理：未合并的 PR 使用其捕获的 head，已合并的 PR 使用捕获的合并提交。清理类 Checks 报告的对象就是那个执行提交。
+
+独立工作流的定时计划在控制器在线时运行，间隔至少五分钟。停机期间错过的计划不会在恢复后补跑。对桌面应用，请让它保持运行，或[把控制面迁到服务器上](/docs/guides/migrate-control-plane)。
+
+`.github/workflows` 中的计划由 GitHub 管理。Openship 必须在线才能开通并注册它的 runner。带签名的 `workflow_run`/`workflow_job` 事件会请求一次全新的 API 读取；周期性的对账也会找回错过的事件。仅凭事件负载本身无法把一次运行标记为成功。
+
+想让调度不依赖 GitHub，就使用 `.openship/workflows/`。如果工作流脚本自己负责部署应用，请使用手动项目部署模式，以免在其检查通过之后又触发一次自动部署。
+
+独立的 fork 运行需要显式审批与一次性 runner。它们的工作流来自可信的基线修订，而 checkout 可以使用 pull request 的合并提交。它们拿不到任何已存储的 secrets、写凭据或共享缓存访问权。执行期间会重新核查授权；撤销发起用户的访问权即可阻止后续被授权的工作。
+
+`.github/workflows` 的 fork 审批与受保护环境审批仍遵循 GitHub 的仓库策略。对符合条件的 fork 运行，Openship 还要求自己的审批以及一台一次性的 Cloud runner。fork 绝不会在已连接的持久化服务器上运行，Mac 也包括在内。`pull_request_target` 同样按不可信处理。
+
+## Artifacts 与缓存
+
+`.github/workflows` 中的文件使用 GitHub 的 artifact/缓存服务、保留策略与存储计费。下载链接通过仓库授权获取，并以短时效的签名链接返回；凭据绝不会转发给下载主机。
+
+对独立工作流，请为 artifacts 与缓存选择一个已有的备份目标。Cloud 要求使用 S3 兼容的目标；自托管实例还可以使用本地目标。工作流代码永远不会拿到该目标的存储凭据。
+
+该 API 实现了 `actions/upload-artifact@v4`、`actions/download-artifact@v4` 与 `actions/cache@v4` 所用的协议。单个对象上限 1 GiB，每个组织共有 20 GiB 的保留与留存对象。artifact 保留期默认七天，最长可设 30 天。过期对象由控制器的清理循环移除。
+
+runner 必须能访问实例的公网 API。当它与 `OPENSHIP_PUBLIC_URL` 不同时，请设置 `OPENSHIP_ACTIONS_RUNTIME_URL`；并保留 artifact API 与 `/twirp` 代理路由。运行时 URL 使用短时效令牌，作用域限定于单个组织、单次运行与单个任务。
+
+## 独立的可复用工作流
+
+用 `jobs.<job>.uses` 调用 `.openship/workflows/` 或 `.github/workflows/` 中的 YAML 文件。本地调用使用调用方不可变的提交。远程调用使用 `owner/repository/path@ref`；Openship 会解析该 ref，并在审批之前保存每一个被调用的源文件。之后再改 tag 也无法改变一次已获批准的尝试。
+
+```yaml
+jobs:
+  gate:
+    uses: ./.openship/workflows/test.yml
+    with:
+      enabled: false
+      version: 22
+    secrets:
+      registry_token: ${{ secrets.REGISTRY_TOKEN }}
+```
+
+被调用的文件声明 `on: workflow_call`、带类型的输入、可接受的 secrets 与输出。它的任务各自选择允许的 runner，并出现在同一次运行中，拥有日志、Checks 与取消能力。布尔与数字输入保留其类型。权限在每次调用时可以保持不变或收窄。secrets 必须显式转发；`secrets: inherit` 仅允许在同一 owner 内使用。嵌套上限为 10 层工作流、50 个被调用文件、合计 2 MiB 的源码以及总计 256 个具体任务。受保护环境设置在独立模式下仍然不受支持。
+
+## Openship OIDC
+
+独立任务可以通过 `permissions: {id-token: write}` 请求一个身份。把控制器发布在一个 runner 与外部服务都能访问的稳定 HTTPS origin 上。配置外部服务信任 `https://your-controller/api/actions/oidc` 作为其 issuer（签发方）。发现端点在 `/api/actions/oidc/.well-known/openid-configuration`；RSA 验证密钥在 `/api/actions/oidc/jwks`。
+
+任务会收到标准的 `ACTIONS_ID_TOKEN_REQUEST_URL` 与 `ACTIONS_ID_TOKEN_REQUEST_TOKEN` 环境变量。使用标准 OIDC 工具包的 Actions 可以按其所需的 audience 请求令牌。AWS 或 Azure 等信任策略类的凭据必须允许这个 Openship issuer；针对 GitHub issuer 的策略不会自动授予访问权。
+
+把提供方的信任范围限制到组织、仓库、ref 与工作流身份。普通仓库的 subject 为 `openship:organization:<org-id>:repo:<owner>/<repo>:ref:refs/heads/main`。在 Openship 中编辑过的工作流会在 subject 中带上 `:source:override` 并设置 `openship_workflow_modified`，因此它无法冒充仓库中已提交的工作流。claims 还会标识运行、任务、目标以及不可变的被调用工作流源（`job_workflow_ref`、`job_workflow_sha`）。
+
+令牌五分钟内过期。签发时会复查审批、操作者访问、runner 访问与取消状态；fork 任务不具备 OIDC 能力。实例的签名密钥在其数据库中加密保存，只在完整实例迁移中才会包含，从而在凭据被安全迁移时保留密钥。迁移控制面时请保持 issuer 地址稳定。省略凭据的归档会保留公开的验证元数据，但无法签发新令牌；要继续使用该 issuer，请恢复一份包含签名凭据的归档。
+
+## 取消与限制
+
+取消会先停止远程执行，然后清理其资源。在清理成功之前，runner 会一直保持忙碌。Cloud worker 还有提供商侧的 TTL 作为兜底；控制器失联不会让一台 VM 无限期运行下去。
+
+提供商的临时故障、网络错误与 GitHub 速率限制发生时，Openship 会在重试观察期间保持现有 runner 与容量预留不变。它们不会取消或重启任务。确认 worker 已丢失后，仍需要一次显式的重新运行，因此工作流的副作用绝不会被自动重放。即便 GitHub 没有日志归档，runner 的终止性错误也仍然挂在它被指派的任务上；延迟的 runner 注销不会替换最初的失败原因。
+
+独立工作流在 matrix 展开之后最多支持 256 个具体任务。单个任务默认超时 60 分钟，最长可申请 360 分钟。日志按任务封顶 8 MiB。已落定的运行历史保留 30 天；被留存 artifacts 或重试尝试引用的运行会受到保护，不会被提前清除。
+
+独立工作流支持可复用工作流与 Openship 签发的 OIDC。受保护环境与证明（attestation）需要由 GitHub 协调的工作流；独立模式会在派发之前拒绝这些特性。Openship 托管的目标目前支持 Linux 与 macOS；Windows 与 GitHub Enterprise Server 尚不可用。官方 runner 注册只执行一个任务，六小时后过期；空闲注册十分钟即被移除。请选择带有官方 runner 依赖的 runner 镜像，或使用 Ubuntu 预设。官方 runner 的容器以所连服务器用户的 UID 与 GID 运行；需要 root 的步骤要求以 root 连接的服务器。
+
+GitHub 的 dispatch 与 rerun POST 有持久化的命令回执。如果 GitHub 接受了请求但响应丢失，Openship 不会把同一个 POST 发两次。想要再发起一次运行之前，请先刷新 Runs 或打开 GitHub 确认。
+
+## Cloud Actions 充值
+
+**Actions → Budget** 提供一个独立的预付余额，用于临时 VM 与流量传输。选择 $5、$20、$50 或 $100 充值，完成托管支付后回来即可看到已核验的状态。提供商不可用时 runner 设置会自动重试；它不会重复购买一笔充值。就绪之后，在工作流允许的目标中选择这些 Cloud runner。
+
+| Runner | 内存 | 临时磁盘 |
+| ------ | ------ | -------------- |
+| 2 vCPU | 4 GiB  | 40 GiB         |
+| 4 vCPU | 8 GiB  | 80 GiB         |
+| 8 vCPU | 16 GiB | 160 GiB        |
+
+所有规格共享每个组织两个并发的 Cloud 任务。你可以用 `runs-on: [self-hosted, openship, linux, openship-linux-2]`、`openship-linux-4` 或 `openship-linux-8` 选择规格，前提是该规格对这条工作流是被允许的。
+
+页面会显示提供商的实时价格，以及你的充值额度大约可换多少 VM 分钟。估算假设 CPU 与内存满载，且不含传输与磁盘 I/O。实际费用按实测的 CPU 时间、内存以及上传下载合计计算。VM 准备、失败的步骤与清理都可能消耗点数；排队中的任务不占用 VM。这是预付费用量，不是固定数量的执行分钟数，也不是订阅。
+
+页面显示的余额来自 Oblien。最近的用量可能延迟显示。当提供商把余额标记为耗尽时，worker 就会停止。充值并重新运行工作流即可再试；被中断的尝试不会被悄悄重启。独立工作流的 artifacts 与缓存使用你配置的存储目标；GitHub 模式使用 GitHub 存储。已连接的服务器运行工作流不会消耗这笔 Cloud Actions 余额。

@@ -51,6 +51,7 @@ const SITES = [
 	{ slug: 'pi', dir: 'pi-docs-cn', type: 'mintlify', out: 'dist', post: ['pagefind', 'theme'] },
 	{ slug: 'tester-army-e2e', dir: 'tester-army-e2e-docs-cn', type: 'ci-only', why: 'Mintlify 登录式导出需要 repo secret MINT_CONFIG，仅 CI 可构建' },
 	{ slug: 'impeccable-mirror', dir: 'impeccable-mirror-cn', type: 'collect', out: 'site' },
+	{ slug: 'orca-mirror', dir: 'orca-mirror-cn', type: 'collect', out: 'site' },
 ];
 
 function run(cmd, args, opts) {

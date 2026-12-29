@@ -1,0 +1,199 @@
+---
+title: server managed
+description: openship server managed 的命令、参数与选项。
+cliGroup: openship server managed
+---
+
+示例请参见[工作流指南](/docs/cli/self-host)。`--json` 等全局 flag 放在命令之前；参见[全局选项](/docs/cli/reference#全局选项)。
+
+## openship server managed
+
+管理订阅名下的 Cloud 服务器与已关联的 Cloud 目标
+
+```text
+openship server managed [options] [command]
+```
+
+| 子命令 | 用途 |
+| --- | --- |
+| [`outbound`](/docs/cli/reference/server/managed#openship-server-managed-outbound) | 检查并配置托管服务器的出站连接 |
+| [`list\|ls`](/docs/cli/reference/server/managed#openship-server-managed-list) | 列出此连接可见的托管服务器 |
+| [`available`](/docs/cli/reference/server/managed#openship-server-managed-available) | 列出可关联到本安装的 Cloud 服务器 |
+| [`connect <id>`](/docs/cli/reference/server/managed#openship-server-managed-connect) | 使用已验证的安装绑定接入一台已有的 Cloud 服务器 |
+| [`create [options] <name>`](/docs/cli/reference/server/managed#openship-server-managed-create) | 创建一个托管服务器条目；用 `billing subscription create` 购买其套餐 |
+| [`ensure <id>`](/docs/cli/reference/server/managed#openship-server-managed-ensure) | 通过其生命周期工作进程确保这台订阅服务器已开通 |
+| [`resize-preview <id>`](/docs/cli/reference/server/managed#openship-server-managed-resize-preview) | 查看待生效的容量变更、其修订版本与受影响的项目 |
+| [`resize [options] <id>`](/docs/cli/reference/server/managed#openship-server-managed-resize) | 通过现有的服务器工作进程套用所审阅的确切容量修订版本 |
+| [`retry <id>`](/docs/cli/reference/server/managed#openship-server-managed-retry) | 重试已有的生命周期操作，而不更换其保留的磁盘 |
+| [`remove\|rm [options] <id>`](/docs/cli/reference/server/managed#openship-server-managed-remove) | 通过其受保护的生命周期工作流请求删除托管服务器 |
+
+## openship server managed available
+
+列出可关联到本安装的 Cloud 服务器
+
+```text
+openship server managed available [options]
+```
+
+## openship server managed connect
+
+使用已验证的安装绑定接入一台已有的 Cloud 服务器
+
+```text
+openship server managed connect [options] <id>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | 已授权的 Cloud 服务器 ID |
+
+## openship server managed create
+
+创建一个托管服务器条目；用 `billing subscription create` 购买其套餐
+
+```text
+openship server managed create [options] <name>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `name` | 新托管服务器的名称 |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--idempotency-key <key>` | 创建响应不确定时复用该服务器条目 |
+
+## openship server managed ensure
+
+通过其生命周期工作进程确保这台订阅服务器已开通
+
+```text
+openship server managed ensure [options] <id>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | 托管服务器 ID |
+
+## openship server managed list
+
+列出此连接可见的托管服务器
+
+```text
+openship server managed list|ls [options]
+```
+
+## openship server managed outbound
+
+检查并配置托管服务器的出站连接
+
+```text
+openship server managed outbound [options] [command]
+```
+
+| 子命令 | 用途 |
+| --- | --- |
+| [`get <id>`](/docs/cli/reference/server/managed#openship-server-managed-outbound-get) | 无需凭据即可读取当前出站 IP、代理元数据与修订版本 |
+| [`options <id>`](/docs/cli/reference/server/managed#openship-server-managed-outbound-options) | 列出可用的托管出站 IP 与国家/地区 |
+| [`set [options] <id> <file>`](/docs/cli/reference/server/managed#openship-server-managed-outbound-set) | 为这台服务器上的所有项目套用出站连接变更 |
+
+## openship server managed outbound get
+
+无需凭据即可读取当前出站 IP、代理元数据与修订版本
+
+```text
+openship server managed outbound get [options] <id>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | 服务器 ID |
+
+## openship server managed outbound options
+
+列出可用的托管出站 IP 与国家/地区
+
+```text
+openship server managed outbound options [options] <id>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | 服务器 ID |
+
+## openship server managed outbound set
+
+为这台服务器上的所有项目套用出站连接变更
+
+```text
+openship server managed outbound set [options] <id> <file>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | 服务器 ID |
+| `file` | 含 mode、expectedRevision、confirm 与 ip 或 proxy 的已审阅 JSON；用 `-` 从 stdin 读取 |
+
+| 选项 | 含义 |
+| --- | --- |
+| `-y, --yes` | 确认此次已审阅的出站变更 |
+
+## openship server managed remove
+
+通过其受保护的生命周期工作流请求删除托管服务器
+
+```text
+openship server managed remove|rm [options] <id>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | 托管服务器 ID |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--idempotency-key <key>` | 此次删除的稳定键 |
+| `-y, --yes` | 确认删除服务器 |
+
+## openship server managed resize
+
+通过现有的服务器工作进程套用所审阅的确切容量修订版本
+
+```text
+openship server managed resize [options] <id>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | 托管服务器 ID |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--revision <hash>` | `resize-preview` 返回的修订版本 |
+| `--idempotency-key <key>` | 此次扩缩容的稳定键 |
+| `--confirm-restart` | 知悉受影响的项目将被重启 |
+| `-y, --yes` | 确认此次扩缩容 |
+
+## openship server managed resize-preview
+
+查看待生效的容量变更、其修订版本与受影响的项目
+
+```text
+openship server managed resize-preview [options] <id>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | 托管服务器 ID |
+
+## openship server managed retry
+
+重试已有的生命周期操作，而不更换其保留的磁盘
+
+```text
+openship server managed retry [options] <id>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | 托管服务器 ID |

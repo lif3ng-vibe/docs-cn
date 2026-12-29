@@ -82,8 +82,8 @@ Use the Code Reviewer agent to analyze this pull request.
 只安装特定部门或特定智能体：
 
 ```bash
-# 只安装 Division 1 的智能体
-./scripts/install.sh --tool vibe --division 1
+# 只安装工程部门（engineering）的智能体
+./scripts/install.sh --tool vibe --division engineering
 
 # 只安装 code-reviewer 这一个智能体
 ./scripts/install.sh --tool vibe --agent code-reviewer

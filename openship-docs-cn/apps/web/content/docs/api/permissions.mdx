@@ -288,6 +288,7 @@ curl -X POST "$OPENSHIP_URL/api/permissions/invitations/inv_123/materialize" \
 | 操作 | SDK | REST API |
 | --- | --- | --- |
 | 列出可用工作区 ID、名称、角色与凭据范围。 | `permissions.listWorkspaces()` | `GET /api/permissions/workspaces`<br />`permissions:read` |
+| 发起一条用于审查当前连接权限的说明性请求，不授予任何访问权限。 | `permissions.requestAccess(input)` | `GET /api/permissions/access-request`<br />`permissions:read` |
 | 读取所选组织的权限元数据。 | `permissions.orgMeta()` | `GET /api/permissions/org-meta`<br />`permissions:read` |
 | 列出可用于权限授权的资源。 | `permissions.listResources(input)` | `GET /api/permissions/resources`<br />`permissions:read` |
 | 创建团队组织，调用者为其所有者。 | `permissions.createTeamOrg(input)` | `POST /api/permissions/create-team-org`<br />`permissions:write` |

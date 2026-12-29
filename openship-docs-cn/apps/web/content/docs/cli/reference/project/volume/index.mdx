@@ -1,0 +1,171 @@
+---
+title: project volume
+description: openship project volume 的命令、参数与选项。
+cliGroup: openship project volume
+---
+
+示例请参见[项目指南](/docs/cli/projects)。`--json` 等全局 flag 放在命令之前；参见[全局选项](/docs/cli/reference#全局选项)。
+
+## openship project volume
+
+管理有副本的项目卷与可恢复的备份
+
+```text
+openship project volume [options] [command]
+```
+
+| 子命令 | 用途 |
+| --- | --- |
+| [`list <project>`](/docs/cli/reference/project/volume#openship-project-volume-list) | 列出卷、资源版本与副本健康状况 |
+| [`backups <project>`](/docs/cli/reference/project/volume#openship-project-volume-backups) | 列出可用于恢复的卷备份 |
+| [`create [options] <id> [file]`](/docs/cli/reference/project/volume#openship-project-volume-create) | 创建一个卷，可选择从某个具名备份恢复 |
+| [`resize [options] <id> [file]`](/docs/cli/reference/project/volume#openship-project-volume-resize) | 用该卷确切的资源版本扩容 |
+| [`backup [options] <project> <volume>`](/docs/cli/reference/project/volume#openship-project-volume-backup) | 用幂等的请求 ID 创建一次卷备份 |
+| [`schedule [options] <id> [file]`](/docs/cli/reference/project/volume#openship-project-volume-schedule) | 在卷当前的资源版本上设置备份频率与保留策略 |
+| [`remove-backup [options] <id> [file]`](/docs/cli/reference/project/volume#openship-project-volume-remove-backup) | 删除一个卷备份，须显式确认名称 |
+| [`remove [options] <id> [file]`](/docs/cli/reference/project/volume#openship-project-volume-remove) | 删除一个未使用的卷及其数据，须核对其名称与资源版本 |
+| [`events [options] <project>`](/docs/cli/reference/project/volume#openship-project-volume-events) | 流式输出健康状况与操作进度 |
+
+## openship project volume backup
+
+用幂等的请求 ID 创建一次卷备份
+
+```text
+openship project volume backup [options] <project> <volume>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `project` | 项目 ID |
+| `volume` | 卷名称 |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--request-id <id>` | 本次备份的稳定请求 ID（16–64 个字符） |
+
+## openship project volume backups
+
+列出可用于恢复的卷备份
+
+```text
+openship project volume backups [options] <project>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `project` | 项目 ID |
+
+## openship project volume create
+
+创建一个卷，可选择从某个具名备份恢复
+
+```text
+openship project volume create [options] <id> [file]
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | 资源 ID |
+| `file` | JSON 输入文件，或用 - 表示 stdin |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--schema` | 只打印可接受的 JSON schema，不发起请求 |
+
+## openship project volume events
+
+流式输出健康状况与操作进度
+
+```text
+openship project volume events [options] <project>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `project` | 项目 ID |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--timeout <ms>` | 到达该时限后停止 |
+
+## openship project volume list
+
+列出卷、资源版本与副本健康状况
+
+```text
+openship project volume list [options] <project>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `project` | 项目 ID |
+
+## openship project volume remove
+
+删除一个未使用的卷及其数据，须核对其名称与资源版本
+
+```text
+openship project volume remove [options] <id> [file]
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | 资源 ID |
+| `file` | JSON 输入文件，或用 - 表示 stdin |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--schema` | 只打印可接受的 JSON schema，不发起请求 |
+| `-y, --yes` | 确认这次操作 |
+
+## openship project volume remove-backup
+
+删除一个卷备份，须显式确认名称
+
+```text
+openship project volume remove-backup [options] <id> [file]
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | 资源 ID |
+| `file` | JSON 输入文件，或用 - 表示 stdin |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--schema` | 只打印可接受的 JSON schema，不发起请求 |
+| `-y, --yes` | 确认这次操作 |
+
+## openship project volume resize
+
+用该卷确切的资源版本扩容
+
+```text
+openship project volume resize [options] <id> [file]
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | 资源 ID |
+| `file` | JSON 输入文件，或用 - 表示 stdin |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--schema` | 只打印可接受的 JSON schema，不发起请求 |
+
+## openship project volume schedule
+
+在卷当前的资源版本上设置备份频率与保留策略
+
+```text
+openship project volume schedule [options] <id> [file]
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | 资源 ID |
+| `file` | JSON 输入文件，或用 - 表示 stdin |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--schema` | 只打印可接受的 JSON schema，不发起请求 |

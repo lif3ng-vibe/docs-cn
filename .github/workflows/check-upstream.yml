@@ -19,6 +19,7 @@ on:
           - all
           - codegraph
           - orca
+          - orca-mirror
           - mattpocock-skills
           - agency-agents
           - ai-coding-dictionary
@@ -61,6 +62,7 @@ on:
           - context-mode
           - claude-code-best-practice
           - agentic-awesome-skills
+          - n8n
           # CHECK_SITE_OPTIONS:END
 
 concurrency:

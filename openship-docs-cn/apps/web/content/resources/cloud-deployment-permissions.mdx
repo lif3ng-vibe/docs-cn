@@ -1,0 +1,29 @@
+---
+title: "一次部署到底需要多少云访问权限？"
+description: "在直连 SSH 与提供方连接之间做出选择，然后限制 OpenShip 在 AWS、Google Cloud、Azure 或 Cloudflare 里能管理什么。"
+date: "2026-12-17"
+category: "安全"
+imageAlt: "一把连接着 AWS、Google Cloud、Azure 与 Cloudflare 的部署密钥"
+author: "Openship 团队"
+---
+
+同一个应用既可以跑在你已有的虚拟机（VM）上，也可以跑在 OpenShip 为你创建的基础设施上。这两种部署需要的权限并不相同。先把你希望 OpenShip 能改动什么写下来。
+
+## 如果服务器已经存在
+
+对一台装了 Docker 的 Linux 虚拟机来说，[直连 SSH](/docs/guides/custom-servers) 可能就足够了。OpenShip 可以直接部署到这台机器，而不需要一个能在你的云账户里创建更多虚拟机的凭据。要把这个 SSH 身份当作敏感信息对待。能控制服务器上 Docker 的人，对宿主机往往也有相当大的控制权。
+
+## 如果 OpenShip 需要创建资源
+
+在运行生成的命令之前，先检查[云连接设置](/docs/guides/cloud-account-destinations)里的那些开关。宽泛的管理员或 owner 权限可能已被预选。仔细查看给出的角色，以及它覆盖的账户、订阅或项目。
+
+- 在 **AWS** 上，关掉管理员权限，只选部署所需的服务。改动这个角色之前，先确认是否有其他 OpenShip 连接在共用它。
+- 在 **Google Cloud** 上，为工作负载单开一个项目。要管理虚拟机时，先看看 Compute Admin 选项，再考虑要不要给项目 Owner。
+- 在 **Azure** 上，把部署放进它自己的资源组。先看看该资源组上的 Contributor，再考虑要不要给订阅 Owner。
+- 在 **Cloudflare** 上，先只给只读权限做一次资产盘点。只有在你确实要执行相应操作时，才授予 Worker 发布或 DNS 修改的权限。
+
+## 下一次部署也要测
+
+试试发布一个 staging 版本、做第二次部署，以及回滚。如果某一步权限不够，先把确切的操作和资源找出来，再考虑放宽权限。检查提供方实际授予了什么，尤其是在编辑过已有连接之后。
+
+[阅读 AWS 关于最小权限的建议](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html) · [了解 Cloudflare 如何限定 API 令牌的作用域](https://developers.cloudflare.com/fundamentals/api/get-started/create-token/)

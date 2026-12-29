@@ -7,10 +7,46 @@ description: 生成的工具描述、API 映射、可用性以及有意仅限 HT
 以及你的凭据可用的工具。参见 [MCP 安装](/docs/mcp)、[协议与参数](/docs/api/mcp)以及
 [集群/扩缩容工作流](/docs/guides/mcp-clusters-and-scaling)。
 
-当前 API 共有 **424 个不重复的工具**。下文的权限标签描述路由的初始权限；共享操作还会强制执行
+当前 API 共有 **624 个不重复的工具**。下文的权限标签描述路由的初始权限；共享操作还会强制执行
 工作区、资源、源访问与实例管理要求。自托管工具在托管的云控制器上不可用。
 
 ## 工具
+
+### actions
+
+| 工具与 HTTP 路由 | 描述 | 权限 |
+| --- | --- | --- |
+| `delete_actions_runners_by_id`<br />`DELETE /api/actions/runners/:id` | 为新任务禁用一个 runner，保留进行中的任务与历史。 | `job:admin` |
+| `delete_actions_workflows_by_id`<br />`DELETE /api/actions/workflows/:id` | 停用一个工作流，但保留其执行历史。 | `job:write` |
+| `get_actions_discover`<br />`GET /api/actions/discover` | 发现仓库中的工作流文件。 | `job:read` |
+| `get_actions_jobs_by_id_events`<br />`GET /api/actions/jobs/:id/events` | 从持久游标之后读取打码的任务日志。重连后用 next 续读。 | `job:read` |
+| `get_actions_project`<br />`GET /api/actions/project` | 读取项目的工作流与部署自动化。 | `job:read` |
+| `get_actions_projects`<br />`GET /api/actions/projects` | 列出可关联到工作流的项目。 | `job:read` |
+| `get_actions_repository_checks`<br />`GET /api/actions/repository-checks` | 读取已连接账号，并校验对所选仓库的 Checks 访问权，不启动工作流也不发布 Check。 | `job:read` |
+| `get_actions_repository_source`<br />`GET /api/actions/repository-source` | 读取一个仓库工作流并预览其拓扑。 | `job:read` |
+| `get_actions_runners`<br />`GET /api/actions/runners` | 列出 Actions runner 及其经验证的操作系统、架构与 Docker 能力。 | `job:read` |
+| `get_actions_runs`<br />`GET /api/actions/runs` | 列出持久化的工作流运行及其任务状态。 | `job:read` |
+| `get_actions_runs_by_id`<br />`GET /api/actions/runs/:id` | 读取工作流的拓扑、任务、输出与完成状态。 | `job:read` |
+| `get_actions_runs_by_id_artifacts`<br />`GET /api/actions/runs/:id/artifacts` | 列出为一次已授权工作流运行保留的产物。 | `job:read` |
+| `get_actions_workflows`<br />`GET /api/actions/workflows` | 列出已授权的、与 GitHub 兼容的 Openship Actions 工作流。 | `job:read` |
+| `get_actions_workflows_by_id`<br />`GET /api/actions/workflows/:id` | 读取一个已配置的工作流，不含密钥值。 | `job:read` |
+| `patch_actions_runners_by_id`<br />`PATCH /api/actions/runners/:id` | 更新一个空闲 runner 的配置。 | `job:admin` |
+| `patch_actions_workflows_by_id`<br />`PATCH /api/actions/workflows/:id` | 更新一个 Actions 工作流的配置。 | `job:write` |
+| `post_actions_preview`<br />`POST /api/actions/preview` | 校验工作流 YAML 并预览其依赖图，不执行它。 | `job:read` |
+| `post_actions_project_requests`<br />`POST /api/actions/project/requests` | 重试或取消一个项目待处理的 Actions 部署审批。 | `job:write` |
+| `post_actions_runners`<br />`POST /api/actions/runners` | 在一台已授权服务器上启用 Actions。原生 runner 以该服务器连接用户的身份执行受信任的工作流代码。 | `job:admin` |
+| `post_actions_runners_by_id_probe`<br />`POST /api/actions/runners/:id/probe` | 重新检查一个已授权 runner 的能力。 | `job:admin` |
+| `post_actions_runners_emulation`<br />`POST /api/actions/runners/emulation` | 在一台已授权的 Actions 服务器上启用并验证 Docker CPU 仿真。只安装缺失的 binfmt 仿真器；不重启 Docker 或应用。 | `job:admin` |
+| `post_actions_runners_inspect`<br />`POST /api/actions/runners/inspect` | 在一台已授权的 Actions 目的地检查操作系统、架构、Git 与 Docker，不改动服务器。 | `job:admin` |
+| `post_actions_runs_by_id_approve`<br />`POST /api/actions/runs/:id/approve` | 为其允许的 Actions 目的地批准已评审的 commit 与尝试。审批键必须与当前的运行策略匹配。 | `job:admin` |
+| `post_actions_runs_by_id_artifacts_download`<br />`POST /api/actions/runs/:id/artifacts/download` | 获取一个已授权产物的短时效下载链接。 | `job:read` |
+| `post_actions_runs_by_id_cancel`<br />`POST /api/actions/runs/:id/cancel` | 请求取消。runner 容量只在执行停止后才释放。 | `job:write` |
+| `post_actions_runs_by_id_rerun`<br />`POST /api/actions/runs/:id/rerun` | 以新的尝试重试同一个不可变的工作流与 commit。 | `job:write` |
+| `post_actions_workflows`<br />`POST /api/actions/workflows` | 配置一个 Actions 工作流及其授权的 runner 目的地。密钥会加密保存，绝不返回。 | `job:write` |
+| `post_actions_workflows_by_id_dispatch`<br />`POST /api/actions/workflows/:id/dispatch` | 用幂等键与一个不可变的已解析 commit 触发一个工作流。 | `job:write` |
+| `post_actions_workflows_import`<br />`POST /api/actions/workflows/import` | 一起导入仓库工作流，复用既有工作流并关联已授权的项目。 | `job:write` |
+| `put_actions_project`<br />`PUT /api/actions/project` | 在项目自动部署之前配置所需的工作流检查。 | `job:write` |
+| `put_actions_repository_source`<br />`PUT /api/actions/repository-source` | 使用预期的文件 SHA，把评审过的工作流 YAML 提交到其分支。 | `job:write` |
 
 ### analytics
 
@@ -20,8 +56,8 @@ description: 生成的工具描述、API 映射、可用性以及有意仅限 HT
 | `get_analytics_container`<br />`GET /api/analytics/container` | 一个项目运行时的容器级指标。 | `analytics:read` |
 | `get_analytics_dashboard`<br />`GET /api/analytics/dashboard` | 控制台分析汇总（核心指标）。 | `analytics:read` |
 | `get_analytics_deployments`<br />`GET /api/analytics/deployments` | 部署统计（频率、成功率、耗时）。 | `analytics:read` |
-| `get_analytics_geo`<br />`GET /api/analytics/geo` | 一个项目的访客地理分布：按国家统计的请求数、独立访客、热门路径。 | `analytics:read` |
-| `get_analytics_overview`<br />`GET /api/analytics/overview` | 分析总览（流量、状态码、热门路径）。 | `analytics:read` |
+| `get_analytics_geo`<br />`GET /api/analytics/geo` | 一个项目的访客地理分布：按国家统计的请求数、独立访客、热门路径，以及今日最慢路由及其最长等待。 | `analytics:read` |
+| `get_analytics_overview`<br />`GET /api/analytics/overview` | 按小时读取项目的请求数、传输字节数与平均响应时间。 | `analytics:read` |
 | `get_analytics_periods`<br />`GET /api/analytics/periods` | 可用的分析时间段。 | `analytics:read` |
 | `get_analytics_resources`<br />`GET /api/analytics/resources` | 项目资源使用量：整体总量外加带实时状态的逐服务明细。 | `analytics:read` |
 | `get_analytics_server_by_serverId`<br />`GET /api/analytics/server/:serverId` | 读取该服务器上 query.domain 已保存的边缘请求/流量分桶，可限定 ISO 日期区间。这些是 HTTP 流量测量值，不是 k3s 工作负载的 CPU 指标。 | `server:read` |
@@ -46,6 +82,36 @@ description: 生成的工具描述、API 映射、可用性以及有意仅限 HT
 | `post_apps`<br />`POST /api/apps` | 从目录安装一个应用为项目（或为向导类应用返回一个流程路由）。公开主机名只能来自 `routes` —— 省略则应用只带端口安装（不会凭空生成域名）。 | `project:write` |
 | `post_apps_custom`<br />`POST /api/apps/custom` | 从上传的 JSON 定义添加一个自定义应用（按组织保存、未校验）。 | `project:write` |
 
+### assistant-agents
+
+| 工具与 HTTP 路由 | 描述 | 权限 |
+| --- | --- | --- |
+| `get_assistant_agents`<br />`GET /api/assistant/agents` | 列出你在该工作区已保存的专用代理及其任务会话。代理执行特定的、限定范围的任务，可被自动化选用。通用 OpenShip 助手保持独立。绝不返回原生提供方凭据。 | `settings:read` |
+| `get_assistant_agents_by_id`<br />`GET /api/assistant/agents/:id` | 在使用或编辑一个专用代理之前，读取其保存的指令、资源范围与任务历史。 | `settings:read` |
+| `get_assistant_agents_by_id_tasks_by_chatId`<br />`GET /api/assistant/agents/:id/tasks/:chatId` | 查看一个专用代理任务的会话、工具活动与当前状态。用它获取结果；不要反复轮询运行中的任务。 | `settings:read` |
+| `get_assistant_agents_models`<br />`GET /api/assistant/agents/models` | 在创建或编辑专用代理之前，发现该用户所选助手主机上可用的 AI 连接与确切的模型 ID。选择一个就绪的提供方，使用其 defaultModel 或列出的模型 ID； 表示已连接的原生默认值。绝不要猜测模型 ID，也不要因为一次选择失败就推断所有提供方都已断开。不返回凭据或私有连接设置。 | `settings:read` |
+| `post_assistant_agents`<br />`POST /api/assistant/agents` | 用常规代理 API 创建一个已保存、限定范围的专用代理。先读取 get_assistant_agents_models；选择一个就绪的提供方及其 defaultModel 或确切的已列出模型 ID。model= 使用已连接的原生默认值。在你当前访问权限之内设置 purpose、instructions、readOnly 与具体的资源授权。重试时复用 requestId。这不会创建任务或计划；请另行委派任务或附加自动化。代理不能管理凭据、创建其他代理或扩大自身权限。 | `settings:write` |
+| `post_assistant_agents_by_id_archive`<br />`POST /api/assistant/agents/:id/archive` | 归档一个专用代理，暂停其自动化并停止进行中的任务。保留其会话以供检查。 | `settings:write` |
+| `post_assistant_agents_by_id_tasks`<br />`POST /api/assistant/agents/:id/tasks` | 给这个专用代理一个限定范围的任务。完全相同的重试请复用 requestId。它会创建一个任务会话并通过普通助手流水线启动。返回真实状态与查看会话的链接；被接受不等于任务完成。它不能超出发起调用方的访问权限。 | `settings:write` |
+| `post_assistant_agents_by_id_tasks_by_chatId_messages`<br />`POST /api/assistant/agents/:id/tasks/:chatId/messages` | 在该专用代理既有的会话中继续其任务。运行中时，后续消息并入同一轮次；完成后在相同资源范围内开始下一轮。重试请复用 requestId。 | `settings:write` |
+| `post_assistant_agents_by_id_tasks_by_chatId_stop`<br />`POST /api/assistant/agents/:id/tasks/:chatId/stop` | 通过常规的会话取消流程停止该专用代理任务。保留其记录。 | `settings:write` |
+| `put_assistant_agents_by_id`<br />`PUT /api/assistant/agents/:id` | 使用其当前修订版本更新专用代理的身份、头像、指令、模型或限定范围的权限。更改工作设置会吊销旧任务的访问权，并暂停其关联的自动化以待审查。仅更改头像则保留会话与自动化。访问权不能超出你自己的或已连接助手获批的范围。 | `settings:write` |
+
+### assistant-automations
+
+| 工具与 HTTP 路由 | 描述 | 权限 |
+| --- | --- | --- |
+| `delete_assistant_automations_by_id`<br />`DELETE /api/assistant/automations/:id` | 暂停这个自动化并取消未被领取的工作。保留其运行历史与任务会话。 | `settings:write` |
+| `get_assistant_automation_permissions_by_projectId`<br />`GET /api/assistant/automation-permissions/:projectId` | 在配置流程之前，检查当前助手对某个应用被允许的排查、部署与仓库操作。这不授予任何权限。 | `settings:read` |
+| `get_assistant_automation_runs_by_id`<br />`GET /api/assistant/automation-runs/:id` | 查看一次自动化运行的真实状态、结果与任务会话 ID。绝不要把动作被接受当作已验证的恢复。 | `settings:read` |
+| `get_assistant_automation_runs_by_id_proposal`<br />`GET /api/assistant/automation-runs/:id/proposal` | 读取一次自动化运行确切的已保存修复提案，包括拟议的仓库补丁。审批必须由用户在 OpenShip 中给出。 | `settings:read` |
+| `get_assistant_automations`<br />`GET /api/assistant/automations` | 列出你工作区的助手自动化与近期运行。流程响应 deployment.failed 或 service.unhealthy，并可使用一个已保存、限定范围的代理。每次运行都链接到一个可检查的任务会话。包含暂停状态、通知渠道与审批状态。 | `settings:read` |
+| `patch_assistant_automation_settings`<br />`PATCH /api/assistant/automation-settings` | 用 paused=true 暂停该工作区中你的所有助手自动化。恢复需要用户在 OpenShip 中操作。 | `settings:write` |
+| `post_assistant_automation_activation_review`<br />`POST /api/assistant/automation-activation-review` | 提供已保存自动化的内联启用。当用户要求启用或运行流程时，在准备好暂停的配置后，携带其 automationIds 调用此工具。返回确切的 apps、触发器、动作与限制，用于会话内的 Enable & continue 审查。这个只读操作不启用任何东西，也不授予任何访问权。用它来交接，而不是拒绝或让用户手动切换设置。批准之后，检查当前状态并继续原任务。reviewPath 是外部 MCP 客户端的回退途径。 | `settings:read` |
+| `post_assistant_automation_runs_by_id_decision`<br />`POST /api/assistant/automation-runs/:id/decision` | 用 decision=cancel 取消待处理的自动化工作。decision=approve 保留给用户的 OpenShip 会话；代理绝不能批准自己提出的修复。 | `settings:write` |
+| `post_assistant_automations`<br />`POST /api/assistant/automations` | 通过常规流程 API 创建一个助手自动化。选择一个项目、一个已确认的事故触发器、可选的限定范围 agentId、响应模式与既有 channelId。代理调用方保存 enabled=false 与 automaticConsent=false。如果启用是用户请求的一部分，下一步携带已保存的 automationIds 调用 post_assistant_automation_activation_review，在会话内提供 Enable & continue。准备一个流程不等于启用它。不会创建额外的调度器或机器人连接。 | `settings:write` |
+| `put_assistant_automations_by_id`<br />`PUT /api/assistant/automations/:id` | 使用与其编辑器相同的校验来更新一个已暂停的自动化。编辑已启用的流程前先暂停它。保存 enabled=false 与 automaticConsent=false，然后在用户希望启用时使用 post_assistant_automation_activation_review。更改会使待处理运行失效；内联审查批准的正是这份已保存的修订。 | `settings:write` |
+
 ### audit
 
 | 工具与 HTTP 路由 | 描述 | 权限 |
@@ -66,7 +132,7 @@ description: 生成的工具描述、API 映射、可用性以及有意仅限 HT
 | `get_backup_destinations_by_id_usage`<br />`GET /api/backup-destinations/:id/usage` | 列出正在使用此备份目标的项目、服务与保留策略，便于在变更或删除前审阅。 | `backup_destination:read` |
 | `get_backup_destinations_history`<br />`GET /api/backup-destinations/history` | 读取跨可访问目标的备份历史，按最新在前。用 query.limit 与返回的 next cursor（作为 query.before）翻到后续页。 | `backup_destination:list` |
 | `patch_backup_destinations_by_id`<br />`PATCH /api/backup-destinations/:id` | 更新备份目标的设置。省略的凭据会保留。当有依赖的备份或集群数据库仍需原位置时，目标地址的变更会被拒绝。 | `backup_destination:write` |
-| `post_backup_destinations`<br />`POST /api/backup-destinations` | 使用现有的目标契约创建 S3、SFTP 或本地备份目标。绑定保留策略前先做预检；创建目标不会创建备份。 | `backup_destination:write` |
+| `post_backup_destinations`<br />`POST /api/backup-destinations` | 创建备份目标。托管 S3 或 R2 请使用 kind s3_compatible 与 managed，并提供 provider 与 credentialId。这会在已连接账号中开通并验证一个私有存储桶。手动存储请另行预检。保存目标不会改变备份计划。 | `backup_destination:write` |
 | `post_backup_destinations_by_id_preflight`<br />`POST /api/backup-destinations/:id/preflight` | 测试这个已保存备份目标的连通性与所需访问权限，返回实际的检查项与错误。 | `backup_destination:write` |
 | `post_backup_destinations_preflight`<br />`POST /api/backup-destinations/preflight` | 在保存目标之前测试草稿备份目标的连通性与权限。返回配置保留策略前需要解决的检查项与错误。 | `backup_destination:write` |
 
@@ -87,23 +153,42 @@ description: 生成的工具描述、API 映射、可用性以及有意仅限 HT
 | `post_backup_runs_by_runId_restore_prepare`<br />`POST /api/backup-runs/:runId/restore/prepare` | 从这次备份准备恢复而暂不应用。返回 restoreId 与 confirmationToken。轮询直到准备好，审阅目标与模式，再显式应用返回的令牌。 | `backup_destination:backup_run:admin` |
 | `post_projects_by_projectId_backup_policies`<br />`POST /api/projects/:projectId/backup-policies` | 创建带目标、计划与保留设置的项目或服务备份保留策略。一键卷/数据备份请使用现有策略负载的默认值；源代码仍留在其仓库中。单独运行该策略来测试。 | `project:write` |
 
+### billing
+
+| 工具与 HTTP 路由 | 描述 | 权限 |
+| --- | --- | --- |
+| `get_billing_actions`<br />`GET /api/billing/actions` | 读取该组织独立的预付费 Cloud Actions 余额、实时 VM 用量费率、估算分钟数与最近充值。金额使用返回的 unitsPerDollar。不会创建结账，也不暴露支付 URL。购买可能不可用。 | `billing:read` |
+| `get_billing_checkouts`<br />`GET /api/billing/checkouts` | 列出该组织托管服务器的未完成付款，可限定到一台服务器。只包含已保存的报价与经过核验的付款状态；不创建也不恢复结账，不暴露支付 URL。请在计费中恢复付款。 | `billing:read` |
+| `get_billing_manage`<br />`GET /api/billing/manage` | 读取该组织的托管管理（Manage）定价、经验证的订阅与已连接服务器额度。 | `billing:read` |
+| `get_billing_provider_reports`<br />`GET /api/billing/provider-reports` | 读取该工作区某个月已导入的提供方费用与账单摘要。 | `billing:read` |
+| `get_billing_subscription_change`<br />`GET /api/billing/subscription/change` | 读取所选托管服务器一次经提供方确认的订阅变更。queued、payment_pending 与 scheduled 不会激活新容量；applied 才确认新条款。服务器规格调整使用其既有操作状态。 | `billing:read` |
+| `post_billing_subscription_change_preview`<br />`POST /api/billing/subscription/change/preview` | 使用提供方按比例折算的价格与下次续订日期，预览一台既有托管服务器的套餐变更。保存一份会过期的报价，不收费。使用可信预设或 Custom 资源，保留计费周期，并列出将要重启的项目。请在计费中完成确认。 | `billing:write` |
+
 ### billing-local
 
 | 工具与 HTTP 路由 | 描述 | 权限 |
 | --- | --- | --- |
 | `get_billing_allowances`<br />`GET /api/billing/allowances` | 列出正在消耗工作区配额的资源，包括持有托管域名的项目。 | `billing:read` |
+| `get_billing_credit_alerts`<br />`GET /api/billing/credit-alerts` | 读取该组织所有托管服务器的月度算力覆盖与计量点数告警。每个结果都标明其服务器；不可用的计费状态仍为未知。 | `billing:read` |
 | `get_billing_resources`<br />`GET /api/billing/resources` | 列出计入本工作区账单与用量的云资源。 | `billing:read` |
-| `get_billing_state`<br />`GET /api/billing/state` | 读取工作区的云计费状态、当前套餐、余额与限制。自托管实例需要绑定云账号才能获得这些数据。 | `billing:read` |
-| `get_billing_subscription`<br />`GET /api/billing/subscription` | 读取工作区当前的订阅档位、状态与计费周期。 | `billing:read` |
-| `get_billing_topup_packs`<br />`GET /api/billing/topup-packs` | 列出可用的云点数包与价格。读取它不会购买点数。 | `billing:read` |
+| `get_billing_state`<br />`GET /api/billing/state` | 读取所选 Cloud 服务器的已保存套餐、已付费算力覆盖、用量与资源限制。旧的计量式套餐还包含其点数余额。自托管实例需要已连接的 Cloud 账号。 | `billing:read` |
+| `get_billing_subscription`<br />`GET /api/billing/subscription` | 读取所选 Cloud 服务器的已保存订阅、计费模式、付费周期与待生效的套餐变更。 | `billing:read` |
+| `get_billing_subscription_quote`<br />`GET /api/billing/subscription/quote` | 为 Custom Cloud 服务器的 CPU、内存（MiB）与磁盘（GiB），按所选月付或年付周期估算其零售价。付费周期内算力与存储均已覆盖，不带算力点数额度。这个读取不会创建服务器或发起购买。请在计费中完成结账。 | `billing:read` |
+| `get_billing_topup_packs`<br />`GET /api/billing/topup-packs` | 列出计量式 Cloud 点数包与价格。月付服务器无需算力点数加购。读取它不会购买点数。 | `billing:read` |
 | `get_billing_usage`<br />`GET /api/billing/usage` | 读取请求日期区间内的计量云用量，按小时或天分组。这是计费数据，不是实时工作负载指标。 | `billing:read` |
+
+### chat-apps
+
+| 工具与 HTTP 路由 | 描述 | 权限 |
+| --- | --- | --- |
+| `get_chat_apps`<br />`GET /api/chat-apps` | 列出该工作区的聊天应用连接：Slack、Discord、Telegram 与 Teams。返回机器人角色（助手、部署命令或两者）、连接状态与该用户的账号关联状态，不含凭据。用于聊天控制面的搭建与排查；它们与出站通知渠道相互独立。需要设置读权限。要连接新机器人，请使用 get_chat_apps_setup。 | `settings:read` |
+| `get_chat_apps_setup`<br />`GET /api/chat-apps/setup` | 为 Slack、Discord、Telegram 或 Teams 准备既有的聊天应用连接表单。提供 query.provider，purpose='commands' 表示部署控制面、'assistant' 表示 AI 聊天、'both' 表示两者。返回设置指引与一个内联 Connect 按钮；不创建任何东西，也不授予任何访问权。机器人令牌在该表单中私密填写，绝不出现在聊天里。Slack/Discord/Telegram 默认为出站（无公开 URL）；Teams 要求 webhook HTTPS。部署命令不需要 Mindwire 或 AI。每个发送者都必须各自完成正常的账号同意。 | `settings:read` |
 
 ### cloud-local
 
 | 工具与 HTTP 路由 | 描述 | 权限 |
 | --- | --- | --- |
 | `get_cloud_status`<br />`GET /api/cloud/status` | 本实例的 Openship Cloud 连接状态。 | `cloud:read`<br />自托管 |
-| `get_cloud_workspaces`<br />`GET /api/cloud/workspaces` | 列出该组织的 Openship Cloud（Oblien）工作区。 | `cloud:read`<br />自托管 |
 
 ### credentials
 
@@ -115,6 +200,7 @@ description: 生成的工具描述、API 映射、可用性以及有意仅限 HT
 | `get_credentials_providers`<br />`GET /api/credentials/providers` | 列出本实例支持的凭据提供方，以及各自所需的字段。 | `settings:read` |
 | `patch_credentials_by_id`<br />`PATCH /api/credentials/:id` | 重命名、重新限定作用域或轮换一条已存储的凭据。 | `settings:admin` |
 | `post_credentials`<br />`POST /api/credentials` | 为第三方提供方存储一条凭据（镜像仓库登录、DNS 令牌）。 | `settings:admin` |
+| `post_credentials_authorization`<br />`POST /api/credentials/authorization` | 发起一个组织平台连接。打开返回的授权 URL；不返回任何提供方凭据。 | `settings:admin` |
 | `post_credentials_by_id_verify`<br />`POST /api/credentials/:id/verify` | 用其提供方重新校验一条已存储的凭据并记录结果。 | `settings:admin` |
 
 ### deployments
@@ -131,15 +217,15 @@ description: 生成的工具描述、API 映射、可用性以及有意仅限 HT
 | `get_deployments_by_id_restore_plan`<br />`GET /api/deployments/:id/restore-plan` | 回滚到这次部署将如何执行：从其保留的镜像即时回滚，或从其 commit 重新构建。 | `deployment:read` |
 | `get_deployments_by_id_usage`<br />`GET /api/deployments/:id/usage` | 获取这次部署的容器 CPU/内存用量。 | `deployment:read` |
 | `post_deployments`<br />`POST /api/deployments` | 基于 Git 的部署——从其 Git 源重新部署已关联的项目。要改为部署本地文件夹，请使用文件夹上传流程：projects folder/session → （上传）→ folder/scan → projects/ensure → deployments/build/access。 | `deployment:write` |
-| `post_deployments_build_access`<br />`POST /api/deployments/build/access` | 部署——向导中的"部署"动作。启动构建与部署。文件夹上传部署时传入 projectId（来自 projects/ensure）与 uploadSessionId（来自 folder/session）。向导设置（envVars、publicEndpoints、buildStrategy、runtimeMode、cloudResourceTier）可选。返回 &#123; success, deployment_id, project_id &#125;。在自托管实例上**不要**设置 deployTarget:'cloud' —— 它会触发 promote-to-cloud；留空即可，由上传会话模式决定。 | `deployment:write` |
-| `post_deployments_by_id_build_respond`<br />`POST /api/deployments/:id/build/respond` | 应答部署正在等待（HELD）的决策，解除流水线阻塞。`action` 必须是提示本身给出的 id 之一（例如端口冲突时的 free_port / abort）——从 pending-actions 或 build-status 工具读取，不要凭空编造 id。在提示的 `expiresAt` 截止前无人应答时，部署会自行中止。 | `deployment:write` |
-| `post_deployments_by_id_cancel`<br />`POST /api/deployments/:id/cancel` | 取消进行中的部署。 | `deployment:write` |
+| `post_deployments_build_access`<br />`POST /api/deployments/build/access` | 为 projectId 启动构建与部署。对上传的源码还要传入 uploadSessionId。项目所选的 serverId 决定它在哪里运行；仅凭 deployTarget 不会选择托管服务器，也不会转移项目记录。托管服务器要求 buildStrategy:'server'。从 localPath 导入的桌面项目可以在其已连接的 Cloud 服务器上构建，无需文件夹上传或 transfer_to_cloud。返回 &#123; success, deployment_id, project_id &#125;。 | `deployment:write` |
+| `post_deployments_by_id_build_respond`<br />`POST /api/deployments/:id/build/respond` | 回应一个部署被扣留等待的决策，解除流水线阻塞。所选动作可以停止一个冲突的工作负载、接管 edge 端口或中止部署。`action` 必须是 prompt 本身给出的 id 之一（例如端口冲突的 free_port / abort）——请从 pending-actions 或 build-status 工具读取，而不是猜测；不要编造 id。若在 prompt 的 `expiresAt` 之前无人回应，部署会自行中止。 | `deployment:write` |
+| `post_deployments_by_id_cancel`<br />`POST /api/deployments/:id/cancel` | 取消进行中的部署。 | `deployment:admin` |
 | `post_deployments_by_id_keep`<br />`POST /api/deployments/:id/keep` | 让等待决策的部分失败部署保持保留（接受已成功的服务）。 | `deployment:write` |
 | `post_deployments_by_id_pin`<br />`POST /api/deployments/:id/pin` | 用 body.pinned 固定或取消固定一个保留的部署镜像以便回滚。读取 restore-plan 确认该镜像是否仍可用。 | `deployment:write` |
-| `post_deployments_by_id_redeploy`<br />`POST /api/deployments/:id/redeploy` | 为该项目重新运行最近一次部署。 | `deployment:write` |
-| `post_deployments_by_id_reject`<br />`POST /api/deployments/:id/reject` | 拒绝等待决策的部分失败部署（回滚已变更的服务）。 | `deployment:write` |
+| `post_deployments_by_id_redeploy`<br />`POST /api/deployments/:id/redeploy` | 重新部署项目。useExistingCommit 重建所选 commit；reuseBuild 用一次失败尝试保留的已完成 Docker 镜像重试，不重新构建也不替代拉取。 | `deployment:write` |
+| `post_deployments_by_id_reject`<br />`POST /api/deployments/:id/reject` | 拒绝一次已完成或部分失败的部署。尽可能恢复先前部署，并拆除被拒部署的运行时资源，包括容器与路由；这可能中断服务。保留其部署记录与日志。 | `deployment:write` |
 | `post_deployments_by_id_restart`<br />`POST /api/deployments/:id/restart` | 重启这次部署正在运行的容器。 | `deployment:write` |
-| `post_deployments_by_id_rollback`<br />`POST /api/deployments/:id/rollback` | 回滚到这次部署的产物/commit。 | `deployment:write` |
+| `post_deployments_by_id_rollback`<br />`POST /api/deployments/:id/rollback` | 回滚到这次部署的产物/commit。 | `deployment:admin` |
 | `post_deployments_by_id_skip_port_check`<br />`POST /api/deployments/:id/skip-port-check` | 为某个目标（服务 id，或字符串形式的端口）消除"该端口上没有东西在监听"的建议性警告。仅具建议性——绝不会改变部署状态。应用确实在其他端口监听时使用。 | `deployment:write` |
 | `post_deployments_prepare`<br />`POST /api/deployments/prepare` | 在部署前检测 Git 仓库或本地路径的栈/构建配置。 | `deployment:write` |
 
@@ -148,11 +234,22 @@ description: 生成的工具描述、API 映射、可用性以及有意仅限 HT
 | 工具与 HTTP 路由 | 描述 | 权限 |
 | --- | --- | --- |
 | `delete_dns_credentials_by_id`<br />`DELETE /api/dns/credentials/:id` | 断开一个 DNS 提供方凭据。 | `settings:admin` |
+| `delete_dns_ingress_by_id`<br />`DELETE /api/dns/ingress/:id` | 断开一个公网入口绑定，只移除其拥有的主机名与连接器。 | `settings:admin` |
 | `get_dns_credentials`<br />`GET /api/dns/credentials` | 列出该组织已连接的 DNS 提供方凭据。 | `settings:read` |
 | `get_dns_credentials_by_id`<br />`GET /api/dns/credentials/:id` | 获取一条已连接的 DNS 提供方凭据。 | `settings:read` |
+| `get_dns_credentials_by_id_zones`<br />`GET /api/dns/credentials/:id/zones` | 列出一条已连接 Cloudflare 或 DigitalOcean 账号可见的 DNS 区域。 | `settings:read` |
+| `get_dns_ingress`<br />`GET /api/dns/ingress` | 列出已连接自托管服务器上的公网入口连接。 | `settings:read` |
+| `get_dns_ingress_domains_by_id`<br />`GET /api/dns/ingress/domains/:id` | 获取一个域名持久化的隧道、DNS 与 Access 设置状态。 | `settings:read` |
 | `get_dns_providers`<br />`GET /api/dns/providers` | 列出受支持的 DNS 提供方及其所需的令牌权限范围。 | `settings:read` |
 | `post_dns_credentials`<br />`POST /api/dns/credentials` | 连接一个 DNS 提供方凭据（Cloudflare API 令牌）。 | `settings:admin` |
+| `post_dns_ingress`<br />`POST /api/dns/ingress` | 为一台部署服务器连接或创建一条命名 Cloudflare Tunnel。可选安装其连接器并接入新的自定义域名。 | `settings:admin` |
+| `post_dns_ingress_by_id_retry`<br />`POST /api/dns/ingress/:id/retry` | 重试已持久化的公网入口设置或清理。 | `settings:admin` |
+| `post_dns_ingress_discover`<br />`POST /api/dns/ingress/discover` | 用一条已保存凭据列出 Cloudflare 账号、命名隧道与可复用的 Access 策略。 | `settings:admin` |
+| `post_dns_inspect_route`<br />`POST /api/dns/inspect-route` | 在为一个主机名路由之前，预览所选 DNS 连接上的既有流量记录。 | `settings:admin` |
 | `post_dns_verify_zone`<br />`POST /api/dns/verify-zone` | 检查某个已连接的 DNS 提供方是否管理该主机名的区域。 | `settings:read` |
+| `put_dns_ingress_by_id`<br />`PUT /api/dns/ingress/:id` | 为未来的自定义域名更改隧道默认值，不改动既有主机名的策略。 | `settings:admin` |
+| `put_dns_ingress_domains_by_id`<br />`PUT /api/dns/ingress/domains/:id` | 把一个自定义域名连接到其服务器隧道、修改其 Access 策略或断开它。 | `settings:admin` |
+
 ### domains
 
 | 工具与 HTTP 路由 | 描述 | 权限 |
@@ -164,7 +261,7 @@ description: 生成的工具描述、API 映射、可用性以及有意仅限 HT
 | `get_domains_by_id_dns_plan`<br />`GET /api/domains/:id/dns/plan` | 预览通过已连接提供方自动配置该域名 DNS 会改变什么。 | `domain:read` |
 | `get_domains_by_id_records`<br />`GET /api/domains/:id/records` | 获取一个域名的 DNS 记录。 | `domain:read` |
 | `post_domains`<br />`POST /api/domains` | 添加一个域名（免费子域名或自定义）。 | `domain:write` |
-| `post_domains_by_id_certificate`<br />`POST /api/domains/:id/certificate` | 安装运营者提供的 TLS 证书（自带/Cloudflare Origin CA）。 | `domain:write`<br />自托管 |
+| `post_domains_by_id_certificate`<br />`POST /api/domains/:id/certificate` | 在域名的客户自有 edge 上安装运营者提供的 PEM TLS 证书与私钥，替换既有 TLS 材料。支持自带证书与 Cloudflare Origin CA。这会把域名切换为手动证书管理；之后的续期需要再次上传。不合适的证书可能破坏 HTTPS 访问。 | `domain:write` |
 | `post_domains_by_id_dns_apply`<br />`POST /api/domains/:id/dns/apply` | 通过已连接的提供方自动配置该域名的 DNS。 | `domain:write` |
 | `post_domains_by_id_dns_challenge`<br />`POST /api/domains/:id/dns/challenge` | 在自托管部署上启动泛域名或 DNS-01 HTTPS。自动方式使用已连接的 DNS 提供方；手动方式准备一条真实的 ACME TXT 记录待发布。立即返回当前尝试；重复发起会复用活跃尝试。读取 DNS challenge 状态，然后在添加 TXT 值后检查手动尝试。手动续期需要再次走这个流程。 | `domain:write` |
 | `post_domains_by_id_dns_challenge_cancel`<br />`POST /api/domains/:id/dns/challenge/cancel` | 取消指定的手动 DNS 证书尝试。保留现有证书与路由。已在进行中的安装必须先完成。事后只从 DNS 中移除该尝试的 TXT 值。 | `domain:write` |
@@ -176,6 +273,18 @@ description: 生成的工具描述、API 映射、可用性以及有意仅限 HT
 | `post_domains_preview`<br />`POST /api/domains/preview` | 在添加之前预览一个域名将需要的 DNS 记录。 | `domain:read` |
 | `post_domains_renew_all`<br />`POST /api/domains/renew-all` | 为该工作区内符合条件的域名尝试证书续期。事后逐个检查各域名的 SSL 状态；单个域名的失败不代表所有续期都失败了。 | `domain:write` |
 | `post_domains_verify_pending`<br />`POST /api/domains/verify-pending` | 复查该工作区中待验证的域名并记录当前的 DNS/验证结果。剩余阻塞项请读取各域名的单独状态。 | `domain:write` |
+
+### git
+
+| 工具与 HTTP 路由 | 描述 | 权限 |
+| --- | --- | --- |
+| `get_git_by_provider_repos`<br />`GET /api/git/:provider/repos` | 列出一条已连接 Git 提供方的仓库，限定在调用方的授权范围内。 | `git:read` |
+| `get_git_by_provider_repos_by_owner_by_repo`<br />`GET /api/git/:provider/repos/:owner/:repo` | 从所选 Git 提供方获取仓库元数据。 | `git:read` |
+| `get_git_by_provider_repos_by_owner_by_repo_branches`<br />`GET /api/git/:provider/repos/:owner/:repo/branches` | 从所选 Git 提供方列出仓库分支。 | `git:read` |
+| `get_git_by_provider_repos_by_owner_by_repo_detect`<br />`GET /api/git/:provider/repos/:owner/:repo/detect` | 检测部署设置，不暴露仓库文件内容或环境密钥。 | `git:read` |
+| `get_git_by_provider_repos_by_owner_by_repo_file`<br />`GET /api/git/:provider/repos/:owner/:repo/file` | 读取调用方被授权源路径内的一个仓库文件。派生的部署设置请优先使用 detect。 | `git:read` |
+| `get_git_by_provider_repos_by_owner_by_repo_files`<br />`GET /api/git/:provider/repos/:owner/:repo/files` | 列出调用方被授权源路径内的仓库文件。 | `git:read` |
+| `post_git_by_provider_repos_by_owner_by_repo_changes`<br />`POST /api/git/:provider/repos/:owner/:repo/changes` | 使用所选提供方发布评审过的仓库文件变更。要求对每个变更路径都有源写权限。 | `git:write` |
 
 ### github
 
@@ -196,6 +305,7 @@ description: 生成的工具描述、API 映射、可用性以及有意仅限 HT
 | `get_github_sources`<br />`GET /api/github/sources` | 列出已配置的自托管 GitHub App 源及其连接状态，不含私钥。需要工作区属主权限。 | `github:admin`<br />自托管 |
 | `get_github_status`<br />`GET /api/github/status` | 该组织的 GitHub 连接状态。 | `github:read` |
 | `post_github_connect`<br />`POST /api/github/connect` | 发起 GitHub 连接并返回重定向、安装选择、设备码或令牌指引。让用户在 Openship 或 GitHub 中完成批准。对于带 completion=attempt 的重定向，用返回的 state 轮询；已有的连接状态并不能确认一次新安装。 | `github:write` |
+| `post_github_repos_by_owner_by_repo_changes`<br />`POST /api/github/repos/:owner/:repo/changes` | 把一份评审过的补丁作为一个 commit 发布到一个**新的** openship 分支，可选打开一个草稿 PR。要求确切的基线分支/SHA，以及对每个文件的源写权限。绝不合并、强推、删除文件或更新既有分支。使用唯一的 requestId；出现歧义失败必须先审查再重试。分支推送可能触发该仓库的 CI。 | `github:write` |
 | `post_github_repos_by_owner_by_repo_webhooks`<br />`POST /api/github/repos/:owner/:repo/webhooks` | 为该仓库注册 Openship 的部署 Webhook。配置已有项目时优先使用项目自动部署工具；它会选择正确的投递策略。 | `github:write` |
 | `post_github_sources_by_id_verify`<br />`POST /api/github/sources/:id/verify` | 校验一个已配置的自托管 GitHub App 源并刷新其健康状态。不会创建安装，也不返回其凭据。 | `github:admin`<br />自托管 |
 
@@ -203,100 +313,127 @@ description: 生成的工具描述、API 映射、可用性以及有意仅限 HT
 
 | 工具与 HTTP 路由 | 描述 | 权限 |
 | --- | --- | --- |
+| `delete_issues_history`<br />`DELETE /api/issues/history` | 清除调用方组织中已解决的监控事故历史。要求无受限访问的组织所有者/管理员。保留进行中的事故、其他组织以及在服务端截止之后才解决的事故。不清除审计日志、通知或工作负载。 | `project:admin`<br />自托管 |
 | `get_issues`<br />`GET /api/issues` | 回答"整个安装现在有什么坏了"的最佳入口——先用它，再谈按项目的工具。一条组织级信息流，合并 OpenShip 已经在跑的每项检查：容器健康事故（unhealthy / crash_loop / down，整台机器离线时另有一条 `server_unreachable` 行）、托管的边缘/邮件容器状态、部署阻塞与挂起的提示、部分发布的决策、未同步的路由、端口建议、未验证域名、证书错误与可用的更新。每个条目携带 `severity`（`outage` = 此刻没有在提供服务、`action_required`、`advisory`）、带控制台链接的 `target`，以及 `resolveWith`——可直接原样调用的具体 &#123;method, path&#125; 修复调用。修复方式是托管容器的条目则携带 `infraFix`（一个 UI 流程，不是 API 调用）。`?status=resolved` 返回事故历史（唯一带生命周期的来源，最多 30 天），因此已解决标签页里没有东西，绝不等于"别的东西从来没坏过"。基础设施行需要服务器读权限，在云模式下不出现。 | `project:list` |
-| `get_issues_health`<br />`GET /api/issues/health` | 组织内每个预期工作负载的最新健康监控（health-watch）快照。纯缓存读取：不执行任何 Docker 轮询。包含 healthy、unhealthy、crash-looping、down、unknown 状态及 watcher 启用状态。 | `project:list`<br />自托管 |
+| `get_issues_health`<br />`GET /api/issues/health` | 组织内每个预期工作负载的最新健康监控（health-watch）快照。纯缓存读取：不执行任何 Docker 轮询。包含 healthy、unhealthy、crash-looping、down、unknown 状态及 watcher 启用状态。 | `project:list` |
 | `get_issues_rescan_status`<br />`GET /api/issues/rescan/status` | 读取当前或最近一次问题重扫会话，包括阶段状态、错误与完成情况。先用 rescan 工具启动一次，之后轮询本工具，而不是反复启动扫描。 | `job:read`<br />自托管 |
 | `get_issues_summary`<br />`GET /api/issues/summary` | 只包含与 GET /issues 同一条信息流的计数：&#123;outage, actionRequired, advisory, total&#125;。用于快速健康判断；行及其修复方式请读 GET /issues。 | `project:list` |
-| `post_issues_health_scan`<br />`POST /api/issues/health/scan` | 检查调用方组织中每个已部署工作负载的当前容器状态。复用健康监控扫描器并只刷新其内存快照：不启用任务、不更新事故历史、不发送告警、也不启动 Docker 事件订阅。在台式机与自托管运行时上，OpenShip 运行期间均可用。 | `project:list`<br />自托管 |
+| `post_issues_health_scan`<br />`POST /api/issues/health/scan` | 检查调用方组织中每个已部署工作负载的当前容器状态，包括托管 Cloud 服务器。复用健康监视扫描器，只刷新其内存快照：它不启用任务、不更新事故历史、不发送告警，也不启动 Docker 事件订阅。 | `project:list` |
 | `post_issues_rescan`<br />`POST /api/issues/rescan` | 立即运行 GET /issues 背后的检查器，而不是等它们的计划时间，然后再读一次 GET /issues。发送 &#123;healthOnly:true&#125; 可只复查容器/服务器健康，不运行组件更新或域名对账。返回一个带阶段的扫描会话；GET /issues/rescan/status 跟踪其完成。这些是现有的定时任务，会作为手动运行记入任务历史。仅限自托管，且需要实例管理员。 | `job:write`<br />自托管 |
+
 ### jobs
 
 | 工具与 HTTP 路由 | 描述 | 权限 |
 | --- | --- | --- |
-| `delete_jobs_by_key`<br />`DELETE /api/jobs/:key` | 删除一个自定义任务（系统任务不可删除）。 | `job:write`<br />自托管 |
-| `get_jobs`<br />`GET /api/jobs` | 列出系统与自定义任务及其 cron、下次运行与近期运行历史。 | `job:read`<br />自托管 |
-| `get_jobs_backup_schedules`<br />`GET /api/jobs/backup-schedules` | 列出已计划的备份保留策略（只读），与任务一同呈现。 | `job:read`<br />自托管 |
-| `get_jobs_by_key`<br />`GET /api/jobs/:key` | 获取一个任务的配置、计划与近期运行。 | `job:read`<br />自托管 |
-| `get_jobs_by_key_runs`<br />`GET /api/jobs/:key/runs` | 列出一个任务的运行历史。 | `job:read`<br />自托管 |
-| `get_jobs_runs_by_runId`<br />`GET /api/jobs/runs/:runId` | 获取一次任务运行及捕获的输出。 | `job:read`<br />自托管 |
-| `get_jobs_trigger_events`<br />`GET /api/jobs/trigger-events` | 列出任务可被触发的事件。 | `job:read`<br />自托管 |
-| `patch_jobs_by_key`<br />`PATCH /api/jobs/:key` | 更新一个任务的计划/启用状态（任意任务）或完整配置（自定义任务）。 | `job:write`<br />自托管 |
-| `post_jobs`<br />`POST /api/jobs` | 创建一个在一台或多台服务器上运行命令的自定义任务（cron/一次性/手动），带重试、env、密钥、依赖、触发器与通知。 | `job:write`<br />自托管 |
-| `post_jobs_by_key_run`<br />`POST /api/jobs/:key/run` | 立即运行一个任务（自定义任务实时流式输出；返回 runId）。 | `job:write`<br />自托管 |
+| `delete_jobs_by_key`<br />`DELETE /api/jobs/:key` | 删除一个自定义任务（系统任务不可删除）。 | `job:write` |
+| `get_jobs`<br />`GET /api/jobs` | 列出你已授权的命令任务及其计划、下次运行与近期历史。自托管安装还会显示其内置维护任务；Cloud 则将平台维护保持私密。 | `job:read` |
+| `get_jobs_backup_schedules`<br />`GET /api/jobs/backup-schedules` | 列出已计划的备份保留策略（只读），与任务一同呈现。 | `job:read` |
+| `get_jobs_by_key`<br />`GET /api/jobs/:key` | 获取一个任务的配置、计划与近期运行。 | `job:read` |
+| `get_jobs_by_key_runs`<br />`GET /api/jobs/:key/runs` | 列出一个任务的运行历史。 | `job:read` |
+| `get_jobs_runs_by_runId`<br />`GET /api/jobs/runs/:runId` | 获取一次任务运行及捕获的输出。 | `job:read` |
+| `get_jobs_trigger_events`<br />`GET /api/jobs/trigger-events` | 列出任务可被触发的事件。 | `job:read` |
+| `patch_jobs_by_key`<br />`PATCH /api/jobs/:key` | 更新一个任务的计划/启用状态（任意任务）或完整配置（自定义任务）。 | `job:write` |
+| `post_jobs`<br />`POST /api/jobs` | 在你管理的一台或多台服务器上创建命令任务，支持 cron、一次性或手动调度、重试、环境变量、密钥、依赖、触发器与通知。Cloud 任务复用由 serverId 选定的已订阅托管服务器；它们共享该服务器的资源与计量额度。 | `job:write` |
+| `post_jobs_by_key_run`<br />`POST /api/jobs/:key/run` | 立即运行一个任务（自定义任务实时流式输出；返回 runId）。 | `job:write` |
 
 ### mail
 
 | 工具与 HTTP 路由 | 描述 | 权限 |
 | --- | --- | --- |
-| `delete_mail_admin_by_serverId_aliases_by_id`<br />`DELETE /api/mail/admin/:serverId/aliases/:id` | 删除一个邮件别名或转发。经由它寻址的消息将不再使用该映射。 | `mail_server:admin`<br />自托管 |
-| `delete_mail_admin_by_serverId_domains_by_domain`<br />`DELETE /api/mail/admin/:serverId/domains/:domain` | 删除一个邮件域名。先检查依赖项；query.cascade=true 还会一并移除依赖它的邮箱与别名。 | `mail_server:admin`<br />自托管 |
+| `delete_mail_admin_by_serverId_aliases_by_id`<br />`DELETE /api/mail/admin/:serverId/aliases/:id` | 删除一个邮件别名或转发。经由它寻址的消息将不再使用该映射。 | `mail_server:admin` |
+| `delete_mail_admin_by_serverId_domains_by_domain`<br />`DELETE /api/mail/admin/:serverId/domains/:domain` | 删除一个邮件域名。先检查依赖项；query.cascade=true 还会一并移除依赖它的邮箱与别名。 | `mail_server:admin` |
 | `delete_mail_admin_by_serverId_inbound_rules_by_ruleId`<br />`DELETE /api/mail/admin/:serverId/inbound-rules/:ruleId` | 删除一条入站邮件通知规则，并释放已无规则需要的捕获。 | `mail_server:write`<br />自托管 |
-| `delete_mail_admin_by_serverId_mailboxes_by_email`<br />`DELETE /api/mail/admin/:serverId/mailboxes/:email` | 移除一个邮箱账号。query.hard=true 还会删除其已存的邮件；请求永久移除前先读取其详情。 | `mail_server:admin`<br />自托管 |
+| `delete_mail_admin_by_serverId_mailboxes_by_email`<br />`DELETE /api/mail/admin/:serverId/mailboxes/:email` | 移除一个邮箱账号。query.hard=true 还会删除其已存的邮件；请求永久移除前先读取其详情。 | `mail_server:admin` |
 | `delete_mail_servers_by_serverId`<br />`DELETE /api/mail/servers/:serverId` | 忘记 Openship 对该邮件服务器的登记，但不卸载守护进程、不删除邮件数据。扫描加收编可以恢复登记。 | `mail_server:admin`<br />自托管 |
-| `get_mail_admin_by_serverId_aliases`<br />`GET /api/mail/admin/:serverId/aliases` | 列出邮件别名与转发，可用 query.domain 筛选。 | `mail_server:list`<br />自托管 |
+| `get_mail_admin_by_serverId_aliases`<br />`GET /api/mail/admin/:serverId/aliases` | 列出邮件别名与转发，可用 query.domain 筛选。 | `mail_server:read` |
 | `get_mail_admin_by_serverId_backup_policy`<br />`GET /api/mail/admin/:serverId/backup-policy` | 读取该邮件服务器已保存的备份保留策略，不存在时为 null。 | `mail_server:read`<br />自托管 |
 | `get_mail_admin_by_serverId_backup_runs`<br />`GET /api/mail/admin/:serverId/backup-runs` | 读取该邮件服务器近期的备份运行。用通用的备份状态与恢复工具跟进其 run ID。 | `mail_server:read`<br />自托管 |
 | `get_mail_admin_by_serverId_certificate`<br />`GET /api/mail/admin/:serverId/certificate` | 读取邮件证书、SMTP/IMAP TLS 检查与自动续期设置。 | `mail_server:read`<br />自托管 |
 | `get_mail_admin_by_serverId_components_by_key_logs`<br />`GET /api/mail/admin/:serverId/components/:key/logs` | 读取一个托管邮件组件的近期日志，可选 query.lines。日志可能包含收件人地址；分享前请脱敏。 | `mail_server:read`<br />自托管 |
-| `get_mail_admin_by_serverId_dns_scan`<br />`GET /api/mail/admin/:serverId/dns-scan` | 检查当前邮件 DNS 记录，可针对 query.domain。不应用任何变更。 | `mail_server:read`<br />自托管 |
-| `get_mail_admin_by_serverId_domains`<br />`GET /api/mail/admin/:serverId/domains` | 列出配置在这台邮件服务器上的邮件域名。 | `mail_server:list`<br />自托管 |
-| `get_mail_admin_by_serverId_domains_by_domain`<br />`GET /api/mail/admin/:serverId/domains/:domain` | 读取一个邮件域名的配置与状态。 | `mail_server:read`<br />自托管 |
-| `get_mail_admin_by_serverId_domains_by_domain_dependents`<br />`GET /api/mail/admin/:serverId/domains/:domain/dependents` | 查看删除这个邮件域名会影响哪些邮箱与别名。 | `mail_server:read`<br />自托管 |
-| `get_mail_admin_by_serverId_domains_by_domain_dns`<br />`GET /api/mail/admin/:serverId/domains/:domain/dns` | 读取该邮件域名所需的 DNS 记录与当前 DNS 确认状态。 | `mail_server:read`<br />自托管 |
-| `get_mail_admin_by_serverId_domains_by_domain_dns_plan`<br />`GET /api/mail/admin/:serverId/domains/:domain/dns/plan` | 预览通过已连接 DNS 提供方为该邮件域名带来的 DNS 变化。不会应用记录。 | `mail_server:read`<br />自托管 |
-| `get_mail_admin_by_serverId_domains_dns_pending`<br />`GET /api/mail/admin/:serverId/domains-dns/pending` | 列出仍需 DNS 配置或确认的邮件域名。 | `mail_server:read`<br />自托管 |
+| `get_mail_admin_by_serverId_dns_scan`<br />`GET /api/mail/admin/:serverId/dns-scan` | 检查当前邮件 DNS 记录，可针对 query.domain。不应用任何变更。 | `mail_server:read` |
+| `get_mail_admin_by_serverId_domains`<br />`GET /api/mail/admin/:serverId/domains` | 列出配置在这台邮件服务器上的邮件域名。 | `mail_server:read` |
+| `get_mail_admin_by_serverId_domains_by_domain`<br />`GET /api/mail/admin/:serverId/domains/:domain` | 读取一个邮件域名的配置与状态。 | `mail_server:read` |
+| `get_mail_admin_by_serverId_domains_by_domain_dependents`<br />`GET /api/mail/admin/:serverId/domains/:domain/dependents` | 查看删除这个邮件域名会影响哪些邮箱与别名。 | `mail_server:read` |
+| `get_mail_admin_by_serverId_domains_by_domain_dns`<br />`GET /api/mail/admin/:serverId/domains/:domain/dns` | 读取该邮件域名所需的 DNS 记录与当前 DNS 确认状态。 | `mail_server:read` |
+| `get_mail_admin_by_serverId_domains_by_domain_dns_plan`<br />`GET /api/mail/admin/:serverId/domains/:domain/dns/plan` | 在所选连接上预览邮件 DNS 变更。在应用返回的 planId 之前先评审这些记录。 | `mail_server:read` |
+| `get_mail_admin_by_serverId_domains_dns_pending`<br />`GET /api/mail/admin/:serverId/domains-dns/pending` | 列出仍需 DNS 配置或确认的邮件域名。 | `mail_server:read` |
+| `get_mail_admin_by_serverId_fail2ban_status`<br />`GET /api/mail/admin/:serverId/fail2ban/status` | 读取这台邮件服务器上的 fail2ban 监狱状态与当前被封禁的 IP 地址。可选 query.jail 选择一个监狱。读取失败返回 unavailable，绝不会是空的封禁列表。 | `mail_server:read`<br />自托管 |
 | `get_mail_admin_by_serverId_inbound_rules`<br />`GET /api/mail/admin/:serverId/inbound-rules` | 列出入站邮件通知规则及其启用或暂停状态。 | `mail_server:read`<br />自托管 |
-| `get_mail_admin_by_serverId_mailboxes`<br />`GET /api/mail/admin/:serverId/mailboxes` | 列出邮箱，可用 query.domain 筛选。不返回密码。 | `mail_server:list`<br />自托管 |
-| `get_mail_admin_by_serverId_mailboxes_by_email`<br />`GET /api/mail/admin/:serverId/mailboxes/:email` | 读取一个邮箱的资料、配额与启用状态，不返回密码。 | `mail_server:read`<br />自托管 |
+| `get_mail_admin_by_serverId_mailboxes`<br />`GET /api/mail/admin/:serverId/mailboxes` | 列出邮箱，可用 query.domain 筛选。不返回密码。 | `mail_server:read` |
+| `get_mail_admin_by_serverId_mailboxes_by_email`<br />`GET /api/mail/admin/:serverId/mailboxes/:email` | 读取一个邮箱的资料、配额与启用状态，不返回密码。 | `mail_server:read` |
 | `get_mail_admin_by_serverId_relay`<br />`GET /api/mail/admin/:serverId/relay` | 读取出站中继配置，密码隐藏。中继凭据在该服务器的邮件设置中管理。 | `mail_server:read`<br />自托管 |
-| `get_mail_admin_by_serverId_stats`<br />`GET /api/mail/admin/:serverId/stats` | 读取邮件服务器的域名、邮箱、别名与存储总量。 | `mail_server:read`<br />自托管 |
+| `get_mail_admin_by_serverId_stats`<br />`GET /api/mail/admin/:serverId/stats` | 读取邮件服务器的域名、邮箱、别名与存储总量。 | `mail_server:read` |
 | `get_mail_health_by_serverId`<br />`GET /api/mail/health/:serverId` | 检查实时邮件组件、投递与网络可达性。设置 query.refreshReachability 可绕过可达性缓存。 | `mail_server:read`<br />自托管 |
 | `get_mail_servers`<br />`GET /api/mail/servers` | 列出本工作区管理的邮件服务器、其安装状态与关联的 Webmail 项目。 | `mail_server:list`<br />自托管 |
 | `get_mail_status`<br />`GET /api/mail/status` | 读取 query.serverId 已保存的安装进度。SSH 失败后状态缺失并不能证明邮件已被卸载；实时可达性请查邮件健康工具。 | `mail_server:read`<br />自托管 |
 | `get_mail_steps`<br />`GET /api/mail/steps` | 读取按序排列的邮件安装步骤。安装新邮件套件请使用控制台的流式安装向导。 | `mail_server:read`<br />自托管 |
 | `get_mail_webmail_targets`<br />`GET /api/mail/webmail/targets` | 列出 query.serverId 所指邮件服务器允许的部署目标。 | `mail_server:read`<br />自托管 |
-| `patch_mail_admin_by_serverId_aliases_by_id`<br />`PATCH /api/mail/admin/:serverId/aliases/:id` | 用 body.active 启用或禁用这个邮件别名。 | `mail_server:write`<br />自托管 |
+| `patch_mail_admin_by_serverId_aliases_by_id`<br />`PATCH /api/mail/admin/:serverId/aliases/:id` | 用 body.active 启用或禁用这个邮件别名。 | `mail_server:write` |
 | `patch_mail_admin_by_serverId_certificate`<br />`PATCH /api/mail/admin/:serverId/certificate` | 启用或禁用邮件证书自动续期。禁用续期后监控继续。 | `mail_server:admin`<br />自托管 |
-| `patch_mail_admin_by_serverId_domains_by_domain`<br />`PATCH /api/mail/admin/:serverId/domains/:domain` | 更新一个邮件域名的描述、容量上限、默认配额或启用状态。 | `mail_server:write`<br />自托管 |
+| `patch_mail_admin_by_serverId_domains_by_domain`<br />`PATCH /api/mail/admin/:serverId/domains/:domain` | 更新一个邮件域名的描述、容量上限、默认配额或启用状态。 | `mail_server:write` |
 | `patch_mail_admin_by_serverId_inbound_rules_by_ruleId`<br />`PATCH /api/mail/admin/:serverId/inbound-rules/:ruleId` | 更新一条入站邮件通知规则，并对受影响域名对账捕获。pausedReason=null 会清除已保存的暂停原因。 | `mail_server:write`<br />自托管 |
-| `patch_mail_admin_by_serverId_mailboxes_by_email`<br />`PATCH /api/mail/admin/:serverId/mailboxes/:email` | 更新一个邮箱的名称、配额、密码或启用状态。省略密码即保留原密码。 | `mail_server:write`<br />自托管 |
-| `post_mail_admin_by_serverId_aliases`<br />`POST /api/mail/admin/:serverId/aliases` | 创建一个邮件别名、转发或全收（catch-all）及其目标地址。全收适用于该域名内未匹配任何规则的收件人。 | `mail_server:write`<br />自托管 |
+| `patch_mail_admin_by_serverId_mailboxes_by_email`<br />`PATCH /api/mail/admin/:serverId/mailboxes/:email` | 更新一个邮箱的名称、配额、密码或启用状态。省略密码即保留原密码。 | `mail_server:write` |
+| `post_mail_admin_by_serverId_aliases`<br />`POST /api/mail/admin/:serverId/aliases` | 创建一个邮件别名、转发或全收（catch-all）及其目标地址。全收适用于该域名内未匹配任何规则的收件人。 | `mail_server:write` |
 | `post_mail_admin_by_serverId_backup_policy`<br />`POST /api/mail/admin/:serverId/backup-policy` | 创建或更新邮件服务器的备份保留策略。设 messageData=true 以包含已存的邮件；keys 默认包含。省略保留设置时保留现有策略或采用创建默认值；null 会移除该保留限制。要立即备份请使用通用的备份策略运行工具。 | `mail_server:admin`<br />自托管 |
 | `post_mail_admin_by_serverId_certificate_check`<br />`POST /api/mail/admin/:serverId/certificate/check` | 重新检查磁盘上及 SMTP/IMAP 所提供的邮件证书。不签发证书，也不发送邮件。 | `mail_server:write`<br />自托管 |
 | `post_mail_admin_by_serverId_certificate_renew`<br />`POST /api/mail/admin/:serverId/certificate/renew` | 通过 Openship Edge 续期到期的邮件证书并重载 Postfix/Dovecot。仍有效的证书会被复用并修复其服务配置。 | `mail_server:admin`<br />自托管 |
 | `post_mail_admin_by_serverId_components_by_key_by_action`<br />`POST /api/mail/admin/:serverId/components/:key/:action` | 对一个托管邮件组件执行受支持的操作。组件 key 与可用操作请读健康数据；确认恢复请再查一次健康。 | `mail_server:admin`<br />自托管 |
 | `post_mail_admin_by_serverId_components_restart_all`<br />`POST /api/mail/admin/:serverId/components/restart-all` | 重启这台服务器上托管的邮件组件。邮件投递可能短暂中断；事后请检查健康状态。 | `mail_server:admin`<br />自托管 |
-| `post_mail_admin_by_serverId_domains`<br />`POST /api/mail/admin/:serverId/domains` | 创建一个带邮箱、别名与配额上限的邮件域名。随后检查其 DNS 计划并应用或配置所需记录。 | `mail_server:write`<br />自托管 |
-| `post_mail_admin_by_serverId_domains_by_domain_dns_acknowledge`<br />`POST /api/mail/admin/:serverId/domains/:domain/dns/acknowledge` | 复查并确认一个邮件域名的 DNS 配置。仅在所需记录已配置之后使用。 | `mail_server:write`<br />自托管 |
-| `post_mail_admin_by_serverId_domains_by_domain_dns_apply`<br />`POST /api/mail/admin/:serverId/domains/:domain/dns/apply` | 通过已连接的提供方应用该邮件域名所需的 DNS 记录。先检查 DNS 计划。 | `mail_server:write`<br />自托管 |
+| `post_mail_admin_by_serverId_domains`<br />`POST /api/mail/admin/:serverId/domains` | 创建一个带邮箱、别名与配额上限的邮件域名。随后检查其 DNS 计划并应用或配置所需记录。 | `mail_server:write` |
+| `post_mail_admin_by_serverId_domains_by_domain_dns_acknowledge`<br />`POST /api/mail/admin/:serverId/domains/:domain/dns/acknowledge` | 复查并确认一个邮件域名的 DNS 配置。仅在所需记录已配置之后使用。 | `mail_server:write` |
+| `post_mail_admin_by_serverId_domains_by_domain_dns_apply`<br />`POST /api/mail/admin/:serverId/domains/:domain/dns/apply` | 对该域名应用来自已评审 planId 的邮件 DNS 变更。 | `mail_server:write` |
+| `post_mail_admin_by_serverId_fail2ban_ban`<br />`POST /api/mail/admin/:serverId/fail2ban/ban` | 在这台邮件服务器的一个显式 fail2ban 监狱中封禁一个 IPv4 或 IPv6 地址。先读取监狱状态；封禁运营者的地址可能导致无法访问邮件。 | `mail_server:admin`<br />自托管 |
+| `post_mail_admin_by_serverId_fail2ban_unban`<br />`POST /api/mail/admin/:serverId/fail2ban/unban` | 在这台邮件服务器上，为 fail2ban 中一个先前被封禁的 IP 地址解封——跨所有监狱或指定监狱。 | `mail_server:admin`<br />自托管 |
 | `post_mail_admin_by_serverId_inbound_rules`<br />`POST /api/mail/admin/:serverId/inbound-rules` | 为某个邮箱、某个域名或全部域名创建一条入站邮件通知规则，指向已有的通知渠道。如果引擎捕获无法布防，请检查其 resulting 启用/暂停状态。 | `mail_server:write`<br />自托管 |
 | `post_mail_admin_by_serverId_inbound_rules_test`<br />`POST /api/mail/admin/:serverId/inbound-rules/test` | 预演该服务器入站通知规则的匹配结果，不发送通知也不删除已捕获的消息。 | `mail_server:write`<br />自托管 |
-| `post_mail_admin_by_serverId_mailboxes`<br />`POST /api/mail/admin/:serverId/mailboxes` | 用提供的密码与可选配额创建一个邮箱。这会改动该邮件服务器的账号数据库。 | `mail_server:write`<br />自托管 |
+| `post_mail_admin_by_serverId_mailboxes`<br />`POST /api/mail/admin/:serverId/mailboxes` | 用提供的密码与可选配额创建一个邮箱。这会改动该邮件服务器的账号数据库。 | `mail_server:write` |
 | `post_mail_admin_by_serverId_test_email`<br />`POST /api/mail/admin/:serverId/test-email` | 向 body.to 发送一封投递测试邮件，可选指定 body.fromDomain。这会发送真实邮件；请使用用户指定的收件人。 | `mail_server:write`<br />自托管 |
 | `post_mail_adopt`<br />`POST /api/mail/adopt` | 登记扫描发现的一个已有 OpenShip 邮件安装。在不重装套件的情况下恢复控制面所有权。 | `mail_server:write`<br />自托管 |
 | `post_mail_scan`<br />`POST /api/mail/scan` | 检查 body.serverId 上的已有邮件安装，不做重装。返回可收编的状态；用 adopt 登记已有套件。 | `mail_server:write`<br />自托管 |
-| `post_mail_webmail_deploy_project`<br />`POST /api/mail/webmail/deploy-project` | 为一台已有的邮件服务器把 Webmail 部署到允许的目标。返回 projectId 与 deploymentId 供常规部署监控。replaceLegacy=true 会显式替换较旧的失控（unmanaged）Webmail 安装。 | `mail_server:write`<br />自托管 |
+| `post_mail_webmail_deploy_project`<br />`POST /api/mail/webmail/deploy-project` | 为一台既有邮件服务器把 Webmail 部署到一个允许的目标。self 与 cloud 目标都需要 target.serverId；Cloud 请使用已连接托管服务器的本地 ID。返回 projectId 与 deploymentId 供常规部署监控。reconnectProjectId 在既有邮件服务器与主机名上显式复用一个未关联的 Webmail。replaceLegacy=true 显式替换较旧的、不受管的 Webmail 安装。 | `mail_server:write`<br />自托管 |
+
+### mcp-guide
+
+| 工具与 HTTP 路由 | 描述 | 权限 |
+| --- | --- | --- |
+| `get_mcp_guide`<br />`GET /api/mcp/guide` | 了解 OpenShip 各功能如何工作以及每个工作流可用的工具。不带参数时列出可用指南；带 query.name 时读取该指南。Slack/Discord/Telegram/Teams 控制面搭建请从 openship-overview 或 chat-apps 开始。复用 MCP prompt 目录；指南不授予权限。先读一篇相关指南，然后只发现所需的工具，并执行用户的已授权任务。 | `permissions:read` |
 
 ### migration
 
 | 工具与 HTTP 路由 | 描述 | 权限 |
 | --- | --- | --- |
-| `delete_migration_migrations_by_id`<br />`DELETE /api/migration/migrations/:id` | 删除一次已终结迁移的历史记录。不删除已迁移的项目或其数据；活跃的运行必须先完成或取消。 | `server:write`<br />自托管 |
-| `get_migration_active`<br />`GET /api/migration/active` | 在开始工作或重新接入之前，查找涉及 query.serverId 的已有活跃迁移。返回其 ID 与切换（cutover）状态；源环境值保持打码。 | `server:read`<br />自托管 |
-| `get_migration_migrations_by_id`<br />`GET /api/migration/migrations/:id` | 读取迁移状态、已保存进度、日志与 pendingPrompt。处于 awaiting_cutover 时，确认前先审阅目标端的健康/路由。部分完成的运行可以恢复；轮询绝不会启动另一次迁移。 | `server:read`<br />自托管 |
-| `get_migration_runs`<br />`GET /api/migration/runs` | 列出 query.serverId 或 query.projectId 最多 50 条近期迁移摘要。读取具体某次运行可获取日志、提示与切换细节。 | `server:read`<br />自托管 |
+| `delete_migration_migrations_by_id`<br />`DELETE /api/migration/migrations/:id` | 删除一次已终结迁移的历史记录。不删除已迁移的项目或其数据；活跃的运行必须先完成或取消。 | `server:write` |
+| `delete_migration_sources_by_serverId`<br />`DELETE /api/migration/sources/:serverId` | 在其运行结束之后，移除一条仅限迁移的连接及其存储的凭据。不删除外部服务器、源容器、数据或已导入的项目。 | `server:write` |
+| `get_migration_active`<br />`GET /api/migration/active` | 在开始工作或重新接入之前，查找涉及 query.serverId 的已有活跃迁移。返回其 ID 与切换（cutover）状态；源环境值保持打码。 | `server:read` |
+| `get_migration_migrations_by_id`<br />`GET /api/migration/migrations/:id` | 读取迁移状态、已保存进度、日志与 pendingPrompt。处于 awaiting_cutover 时，确认前先审阅目标端的健康/路由。部分完成的运行可以恢复；轮询绝不会启动另一次迁移。 | `server:read` |
+| `get_migration_platforms_projects`<br />`GET /api/migration/platforms/projects` | 列出该工作区中一条已保存 Railway 或 Vercel 连接可访问的项目。 | `settings:admin` |
+| `get_migration_runs`<br />`GET /api/migration/runs` | 列出 query.serverId 或 query.projectId 最多 50 条近期迁移摘要。读取具体某次运行可获取日志、提示与切换细节。 | `server:read` |
+| `get_migration_sources`<br />`GET /api/migration/sources` | 列出活动组织中可复用的仅限迁移 SSH 源。这些连接不能承载 Openship 部署，也不能运行通用服务器命令。 | `server:read` |
 | `post_migration_adopt`<br />`POST /api/migration/adopt` | 将选中的已发现 Docker 服务登记为一个 Openship 项目，同时保持运行中的容器与卷不变。在服务器上重新发现取值；不要把打码的密钥作为替换值发回。部署与切换相互独立。 | `server:write`<br />自托管 |
-| `post_migration_migrate`<br />`POST /api/migration/migrate` | 为已审阅的 Docker 服务启动收编、数据传输、部署与路由验证。返回 migrationId 与 confirmationToken；轮询该运行并应答其给出的待处理提示。killOriginals 保持 false 以便审阅显式切换。设为 true 即授权校验完成后自动退役原始容器。 | `server:write`<br />自托管 |
-| `post_migration_migrations_by_id_cancel`<br />`POST /api/migration/migrations/:id/cancel` | 取消进行中的迁移并请求回滚目标端变更。轮询直到回滚完成。进入 awaiting_cutover 或终态后不可用；那时请使用显式切换。 | `server:write`<br />自托管 |
-| `post_migration_migrations_by_id_cleanup_target`<br />`POST /api/migration/migrations/:id/cleanup-target` | 清除一次失败迁移复制到目标端的卷，让以后的重试可以从干净状态开始。源端数据保留；已成功的迁移会被拒绝。清理前请审阅那次失败的运行。 | `server:write`<br />自托管 |
-| `post_migration_migrations_by_id_cutover`<br />`POST /api/migration/migrations/:id/cutover` | 使用返回的 confirmationToken 确认迁移切换。kill:true 销毁原始容器；false 则保留为停止状态。一次失败掉的破坏性切换只能按同一选择恢复。事后检查运行状态。 | `server:write`<br />自托管 |
-| `post_migration_migrations_by_id_respond`<br />`POST /api/migration/migrations/:id/respond` | 用其 promptId 与给出的 action ID 应答迁移当前的 pendingPrompt。使用该运行的实际选项与过期时间；不要臆断接管决策。 | `server:write`<br />自托管 |
-| `post_migration_migrations_by_id_resume`<br />`POST /api/migration/migrations/:id/resume` | 恢复一次部分迁移的剩余路径，可选经过审阅的源路径覆盖或跳过。被跳过的数据不会随迁移移动。轮询该运行直到验证与切换完成。 | `server:write`<br />自托管 |
-| `post_migration_preview`<br />`POST /api/migration/preview` | 预览一次 Docker 迁移的镜像、卷、目标端冲突与停机警告，但不移动工作负载。后续的 migrate 调用请使用同一台服务器与同一批服务选择。 | `server:write`<br />自托管 |
-| `post_migration_project`<br />`POST /api/migration/project` | 通过迁移流水线把一个已有的 Docker 项目搬移或复制到一台已登记服务器。需要该项目的访问权限以及两台服务器的权限。返回 migrationId；轮询并显式确认切换。不搬移 k3s 项目，也不转换数据库复制。 | `server:write`<br />自托管 |
+| `post_migration_migrate`<br />`POST /api/migration/migrate` | 为已审阅的 Docker 服务启动收编、数据传输、部署与路由验证。返回 migrationId 与 confirmationToken；轮询该运行并应答其给出的待处理提示。killOriginals 保持 false 以便审阅显式切换。设为 true 即授权校验完成后自动退役原始容器。 | `server:write` |
+| `post_migration_migrations_by_id_cancel`<br />`POST /api/migration/migrations/:id/cancel` | 取消进行中的迁移并请求回滚目标端变更。轮询直到回滚完成。进入 awaiting_cutover 或终态后不可用；那时请使用显式切换。 | `server:write` |
+| `post_migration_migrations_by_id_cleanup_target`<br />`POST /api/migration/migrations/:id/cleanup-target` | 清除一次失败迁移复制到目标端的卷，让以后的重试可以从干净状态开始。源端数据保留；已成功的迁移会被拒绝。清理前请审阅那次失败的运行。 | `server:write` |
+| `post_migration_migrations_by_id_cutover`<br />`POST /api/migration/migrations/:id/cutover` | 使用返回的 confirmationToken 确认迁移切换。kill:true 销毁原始容器。false 则保留：外部跨服务器导入会重启先前运行中的源；既有项目搬移与同服务器导入则让它们保持停止。对外部跨服务器导入，kill:false 配合 restartOriginals:false 表示在不联系任一主机、不改动容器/卷的情况下显式完成；待处理的传输/恢复工作必须先解决。源卷保留。一次破坏性切换失败后只能恢复同一个选择。 | `server:write` |
+| `post_migration_migrations_by_id_respond`<br />`POST /api/migration/migrations/:id/respond` | 用其 promptId 与给出的 action ID 应答迁移当前的 pendingPrompt。使用该运行的实际选项与过期时间；不要臆断接管决策。 | `server:write` |
+| `post_migration_migrations_by_id_resume`<br />`POST /api/migration/migrations/:id/resume` | 恢复一次部分迁移的剩余路径，可选经过审阅的源路径覆盖或跳过。被跳过的数据不会随迁移移动。轮询该运行直到验证与切换完成。 | `server:write` |
+| `post_migration_platforms_discover`<br />`POST /api/migration/platforms/discover` | 发现一个待迁移的平台环境。返回配置名称与数据要求，绝不返回密钥值；不改动源工作负载。 | `settings:admin` |
+| `post_migration_platforms_import`<br />`POST /api/migration/platforms/import` | 通过共享迁移流水线导入一份已评审的平台方案。在需要时明确确认源写入/worker 已暂停；源资源绝不会被删除。轮询返回的迁移 ID。 | `server:write` |
+| `post_migration_platforms_review`<br />`POST /api/migration/platforms/review` | 评审所选提供方服务、目的地与数据选项。缺失的环境值在这里提供。不创建项目，也不部署。 | `settings:admin` |
+| `post_migration_preview`<br />`POST /api/migration/preview` | 预览一次 Docker 迁移的镜像、卷、目标端冲突与停机警告，但不移动工作负载。后续的 migrate 调用请使用同一台服务器与同一批服务选择。 | `server:write` |
+| `post_migration_project`<br />`POST /api/migration/project` | 通过迁移流水线把一个已有的 Docker 项目搬移或复制到一台已登记服务器。需要该项目的访问权限以及两台服务器的权限。返回 migrationId；轮询并显式确认切换。不搬移 k3s 项目，也不转换数据库复制。 | `server:write` |
+| `post_migration_providers_change`<br />`POST /api/migration/providers/change` | 在用户明确确认其目标与影响之后，提交一次实际的提供方变更。使用 providerControls 给出的凭证与允许的动作。重试前先刷新以核验。 | `settings:admin` |
+| `post_migration_providers_controls`<br />`POST /api/migration/providers/controls` | 评审一个已关联部署可用的变更。对 ECS，按名称选择一个已导入服务。返回允许的目标、修订版本与一份短时效凭证。 | `settings:admin` |
+| `post_migration_providers_discover`<br />`POST /api/migration/providers/discover` | 发现一个工作区连接上的应用。请求计划后，以有限的并发逐页读取签名页。不改动任何资源。 | `settings:admin` |
+| `post_migration_providers_import`<br />`POST /api/migration/providers/import` | 在不改动提供方的情况下关联一个已评审的部署。对所选 ECS 服务，asDraft 会创建一个独立的私有 Compose 草稿而不部署。 | `settings:admin` |
+| `post_migration_providers_inventory`<br />`POST /api/migration/providers/inventory` | 列出通过一条活动工作区连接可用的外部部署。 | `settings:admin` |
+| `post_migration_providers_refresh`<br />`POST /api/migration/providers/refresh` | 从其原始提供方账号同步一个已关联部署的元数据。 | `settings:admin` |
+| `post_migration_providers_review`<br />`POST /api/migration/providers/review` | 检查一个部署。对 ECS，先发现服务，再评审所选的 ecs.services 与 ecs.resources 以获得凭证。只返回变量名。 | `settings:admin` |
+| `post_migration_providers_unlink`<br />`POST /api/migration/providers/unlink` | 确认后移除 OpenShip 关联。外部部署原地保留。 | `settings:admin` |
 | `post_migration_reimport`<br />`POST /api/migration/reimport` | 重新登记在这台服务器上发现的孤立 Openship 项目，保留其扫描得到的项目 ID 与配置。用 scan 识别项目；这是对已有工作负载的恢复。 | `server:write`<br />自托管 |
-| `post_migration_repo_compose`<br />`POST /api/migration/repo-compose` | 从一个可访问的 GitHub 仓库读取派生的 Compose 服务配置，用于迁移映射。环境值会被打码；没有 Compose 时返回空的 services 列表。 | `server:read`<br />自托管 |
-| `post_migration_scan`<br />`POST /api/migration/scan` | 检查 body.serverId 上的 Docker 工作负载，返回分组、容器 ID、卷与检测到的路由，密钥打码。不收编也不停止工作负载。选择跨 Compose 项目共享的服务时请使用容器 ID。 | `server:write`<br />自托管 |
+| `post_migration_repo_compose`<br />`POST /api/migration/repo-compose` | 从一个可访问的 GitHub 仓库读取派生的 Compose 服务配置，用于迁移映射。环境值会被打码；没有 Compose 时返回空的 services 列表。 | `server:read` |
+| `post_migration_scan`<br />`POST /api/migration/scan` | 检查 body.serverId 上的 Docker 工作负载，返回分组、容器 ID、卷与检测到的路由，密钥打码。不收编也不停止工作负载。选择跨 Compose 项目共享的服务时请使用容器 ID。 | `server:write` |
+| `post_migration_sources`<br />`POST /api/migration/sources` | 连接一台仅用于迁移的公网 SSH 服务器。校验连接、固定其主机密钥并加密凭据。先扫描它，预览到一台托管服务器的搬移，然后启动既有的迁移流程。 | `server:write` |
+| `post_migration_sources_test`<br />`POST /api/migration/sources/test` | 用密码或上传的私钥校验一台公网 SSH 迁移源。返回其主机指纹；不保存凭据，也不改动工作负载。 | `server:write` |
 
 ### notifications
 
@@ -313,6 +450,7 @@ description: 生成的工具描述、API 映射、可用性以及有意仅限 HT
 | `patch_notifications_channels_by_id`<br />`PATCH /api/notifications/channels/:id` | 更新一个通知渠道。 | `notifications:write` |
 | `post_notifications_channels`<br />`POST /api/notifications/channels` | 创建一个通知渠道。 | `notifications:write` |
 | `post_notifications_channels_by_id_test`<br />`POST /api/notifications/channels/:id/test` | 向一个渠道发送测试投递；成功后将其标记为已验证。 | `notifications:write` |
+| `post_notifications_channels_by_id_x_authorize`<br />`POST /api/notifications/channels/:id/x/authorize` | 开始把一个 X 账号连接到一个 X 通知渠道；返回 X 同意 URL 供用户打开。 | `notifications:write` |
 | `post_notifications_deliveries_by_id_seen`<br />`POST /api/notifications/deliveries/:id/seen` | 将一条通知投递标记为已读。 | `notifications:write` |
 | `put_notifications_defaults`<br />`PUT /api/notifications/defaults` | 为某个事件分类设置工作区默认通知目标与启用状态。已有的订阅与投递策略仍然生效。 | `notifications:admin` |
 | `put_notifications_subscriptions`<br />`PUT /api/notifications/subscriptions` | 创建或更新一个通知订阅。 | `notifications:write` |
@@ -321,32 +459,34 @@ description: 生成的工具描述、API 映射、可用性以及有意仅限 HT
 
 | 工具与 HTTP 路由 | 描述 | 权限 |
 | --- | --- | --- |
+| `get_permissions_access_request`<br />`GET /api/permissions/access-request` | 当任务需要当前不可用的权限时，请用户审查这条连接的访问权。提供描述所需最小动作与资源的 query.reason 与 query.access。只返回一条信息性请求，granted=false；它绝不修改权限，也不授权重试。内置助手会显示一个 Review permissions 按钮。外部客户端应引导用户前往 OpenShip 设置中的 reviewPath。等待用户；绝不要索要凭据，也不要绕开被拒绝的访问走其他路径。 | `permissions:read` |
 | `get_permissions_grants`<br />`GET /api/permissions/grants` | 读取 query.userId 的工作区资源授权。需要查看该成员的权限；不会扩大本凭据的访问范围。 | `permissions:read` |
 | `get_permissions_invitations`<br />`GET /api/permissions/invitations` | 列出待处理的工作区邀请及其拟议授权。接受或发送邀请仍属于账号属主的工作流。 | `permissions:read` |
 | `get_permissions_members`<br />`GET /api/permissions/members` | 列出工作区成员及其当前角色。 | `permissions:read` |
 | `get_permissions_org_meta`<br />`GET /api/permissions/org-meta` | 读取该工作区的身份、团队状态与成员数。 | `permissions:read` |
 | `get_permissions_resources`<br />`GET /api/permissions/resources` | 列出本凭据可见的、query.type 这一类的可授权资源。这是读取资源；不授予权限。 | `permissions:read` |
 | `get_permissions_workspaces`<br />`GET /api/permissions/workspaces` | 列出本凭据可用的 Openship 工作区（组织/工作组），包括空工作区。返回每个的名称、organizationId、slug 与角色，外加 currentOrganizationId、boundOrganizationId、canSwitchOrganization 与 readOnly。创建应用或 Compose 项目之前调用；每次调用都把选定的 organizationId 作为顶层工具参数传入。绑定型凭据只能列出并指向自己的工作区。 | `permissions:read` |
+
 ### projects
 
 | 工具与 HTTP 路由 | 描述 | 权限 |
 | --- | --- | --- |
-| `delete_projects_by_id`<br />`DELETE /api/projects/:id` | 删除该项目及其拥有的部署资源。先查看删除预览（deletion-preview）。除非 query.wipeVolumes 显式为 true，卷会被保留；force-orphan 与仅记录（record-only）选项可能遗留远端资源。 | `project:admin` |
-| `delete_projects_by_id_cluster_databases`<br />`DELETE /api/projects/:id/cluster/databases` | 停止一个托管数据库并在 deleteData:false 时保留其卷；deleteData:true 时永久删除属主的数据库数据。需要其确切名称与最新的 expectedSequence。被保留的数据会继续阻塞项目/运行时清理；轮询检查直到操作结束。 | `project:write`<br />自托管 |
-| `delete_projects_by_id_cluster_volumes`<br />`DELETE /api/projects/:id/cluster/volumes` | 用其 resourceVersion 永久删除一个已卸载的项目卷，要求匹配的 confirmName 与 deleteData:true。先断开连接并重新部署。外部备份会保留。 | `project:write`<br />自托管 |
-| `delete_projects_by_id_cluster_volumes_backups`<br />`DELETE /api/projects/:id/cluster/volumes/backups` | 永久删除一个项目文件备份归档。用 confirmName 确认确切的 backupName；源卷会保留。 | `project:write`<br />自托管 |
+| `delete_projects_by_id`<br />`DELETE /api/projects/:id` | 删除该项目及其拥有的部署资源。先查看 deletion-preview。除非 query.wipeVolumes 明确为 true，否则保留卷；force-orphan 与仅删记录选项可能把远端资源留在原处。把 deleteDnsRecords 设为 true 可移除 OpenShip 管理的自定义域名路由与验证记录。仅删记录则保留 DNS。 | `project:admin` |
+| `delete_projects_by_id_cluster_databases`<br />`DELETE /api/projects/:id/cluster/databases` | 停止一个托管数据库并在 deleteData:false 时保留其卷；deleteData:true 时永久删除属主的数据库数据。需要其确切名称与最新的 expectedSequence。被保留的数据会继续阻塞项目/运行时清理；轮询检查直到操作结束。 | `project:write` |
+| `delete_projects_by_id_cluster_volumes`<br />`DELETE /api/projects/:id/cluster/volumes` | 用其 resourceVersion 永久删除一个已卸载的项目卷，要求匹配的 confirmName 与 deleteData:true。先断开连接并重新部署。外部备份会保留。 | `project:write` |
+| `delete_projects_by_id_cluster_volumes_backups`<br />`DELETE /api/projects/:id/cluster/volumes/backups` | 永久删除一个项目文件备份归档。用 confirmName 确认确切的 backupName；源卷会保留。 | `project:write` |
 | `delete_projects_by_id_connections_by_linkId`<br />`DELETE /api/projects/:id/connections/:linkId` | 移除一个数据库/应用连接及其注入的环境变量。 | `project:admin` |
 | `delete_projects_by_id_incoming_webhooks_by_hookId`<br />`DELETE /api/projects/:id/incoming-webhooks/:hookId` | 删除一个入站 Webhook（网络回调）。 | `project:write` |
-| `delete_projects_by_id_route_rules_by_ruleId`<br />`DELETE /api/projects/:id/route-rules/:ruleId` | 删除该项目的边缘流量规则并同步路由。移除一条限制会改变被放行的流量。 | `project:write`<br />自托管 |
+| `delete_projects_by_id_route_rules_by_ruleId`<br />`DELETE /api/projects/:id/route-rules/:ruleId` | 删除该项目的边缘流量规则并同步路由。移除一条限制会改变被放行的流量。 | `project:write` |
 | `delete_projects_by_id_storage`<br />`DELETE /api/projects/:id/storage` | 移除对象存储绑定及其注入的环境变量。 | `project:admin` |
 | `get_projects`<br />`GET /api/projects` | 列出该组织内的项目。 | `project:list` |
 | `get_projects_by_id`<br />`GET /api/projects/:id` | 按 id 获取一个项目——配置、源、路由、状态。 | `project:read` |
 | `get_projects_by_id_branches`<br />`GET /api/projects/:id/branches` | 列出已关联仓库的分支。 | `project:read` |
-| `get_projects_by_id_cluster`<br />`GET /api/projects/:id/cluster` | 读取项目选定的集群、期望副本数、activeDeploymentId、updatedAt 与观测到的 pod 就绪情况。把那些确切的 ID/时间戳作为扩缩容前置条件。error 表示运行时观测失败；已保存的期望副本数不能证明副本在运行。 | `project:read`<br />自托管 |
-| `get_projects_by_id_cluster_databases`<br />`GET /api/projects/:id/cluster/databases` | 列出本项目的托管集群数据库，含已保存的生命周期进度与连接。数据库复制与无状态的应用副本有各自的生命周期。 | `project:read`<br />自托管 |
-| `get_projects_by_id_cluster_databases_imports`<br />`GET /api/projects/:id/cluster/databases/imports` | 列出可导入到服务器集群新数据库的、已完成的 PostgreSQL 与 Redis 备份。需要源项目管理员权限；返回已审阅的备份标识，绝不返回归档路径或凭据。 | `project:read`<br />自托管 |
-| `get_projects_by_id_cluster_volumes`<br />`GET /api/projects/:id/cluster/volumes` | 列出项目的共享卷、当前挂载健康与备份。变更之后观察该状态。 | `project:read`<br />自托管 |
-| `get_projects_by_id_cluster_volumes_backups`<br />`GET /api/projects/:id/cluster/volumes/backups` | 列出项目文件备份，包括源卷已被删除的归档。把已完成的归档恢复到新卷。 | `project:read`<br />自托管 |
+| `get_projects_by_id_cluster`<br />`GET /api/projects/:id/cluster` | 读取项目选定的集群、期望副本数、activeDeploymentId、updatedAt 与观测到的 pod 就绪情况。把那些确切的 ID/时间戳作为扩缩容前置条件。error 表示运行时观测失败；已保存的期望副本数不能证明副本在运行。 | `project:read` |
+| `get_projects_by_id_cluster_databases`<br />`GET /api/projects/:id/cluster/databases` | 列出本项目的托管集群数据库，含已保存的生命周期进度与连接。数据库复制与无状态的应用副本有各自的生命周期。 | `project:read` |
+| `get_projects_by_id_cluster_databases_imports`<br />`GET /api/projects/:id/cluster/databases/imports` | 列出可导入到服务器集群新数据库的、已完成的 PostgreSQL 与 Redis 备份。需要源项目管理员权限；返回已审阅的备份标识，绝不返回归档路径或凭据。 | `project:read` |
+| `get_projects_by_id_cluster_volumes`<br />`GET /api/projects/:id/cluster/volumes` | 列出项目的共享卷、当前挂载健康与备份。变更之后观察该状态。 | `project:read` |
+| `get_projects_by_id_cluster_volumes_backups`<br />`GET /api/projects/:id/cluster/volumes/backups` | 列出项目文件备份，包括源卷已被删除的归档。把已完成的归档恢复到新卷。 | `project:read` |
 | `get_projects_by_id_commit_status`<br />`GET /api/projects/:id/commit-status` | 把已部署的 commit 与远端 HEAD 比较。 | `project:read` |
 | `get_projects_by_id_connections`<br />`GET /api/projects/:id/connections` | 列出接入本项目的数据库/应用连接。 | `project:read` |
 | `get_projects_by_id_connections_candidates`<br />`GET /api/projects/:id/connections/candidates` | 列出可用于服务连接的项目与应用，按访问权限过滤。 | `project:write` |
@@ -354,71 +494,94 @@ description: 生成的工具描述、API 映射、可用性以及有意仅限 HT
 | `get_projects_by_id_deletion_preview`<br />`GET /api/projects/:id/deletion-preview` | 预览删除该项目会移除什么（只读）。 | `project:read` |
 | `get_projects_by_id_deployments`<br />`GET /api/projects/:id/deployments` | 列出项目的部署（历史、状态）。 | `project:deployment:list` |
 | `get_projects_by_id_edge_config`<br />`GET /api/projects/:id/edge-config` | 把已保存的项目路由与自托管边缘当前提供的配置做比较。重试前先用它排查路由漂移。 | `project:read`<br />自托管 |
+| `get_projects_by_id_edge_pages`<br />`GET /api/projects/:id/edge-pages` | 读取已保存的项目与主机名维护/错误页、其修订版本，以及自托管 edge 是否已应用它们。 | `project:read`<br />自托管 |
 | `get_projects_by_id_env`<br />`GET /api/projects/:id/env` | 列出一个项目的环境变量（密钥值打码）。 | `project:read` |
+| `get_projects_by_id_env_external_secrets`<br />`GET /api/projects/:id/env/external-secrets` | 列出授予该项目环境的密钥库。 | `project:read` |
 | `get_projects_by_id_environments`<br />`GET /api/projects/:id/environments` | 列出一个项目的环境（生产/预览）。 | `project:read` |
 | `get_projects_by_id_git`<br />`GET /api/projects/:id/git` | 获取项目关联的 Git 仓库信息。 | `project:read` |
-| `get_projects_by_id_incidents`<br />`GET /api/projects/:id/incidents` | 该项目容器运行时的健康：OPEN 状态的事故（health watch 发现某工作负载为 `unhealthy`、`crash_loop` 或 `down`，各带原因、退出码、重启计数、OOM 标志与日志摘录）以及最近已解决的。有两个字段决定"空列表"是否意味着什么，务必读它们：`watching` 为 false 时健康监控是关闭的——关着的时候，没有事故**不是**健康的证据；`serverUnreachable` 非空时说明机器本身不可达，此时该项目的行是冻结且过时的（什么都观测不到）。当项目看起来不健康，或一次报告成功的部署仍未提供服务时，读它——它报告的是运行时状态，并与 pending-actions 工具互补（后者覆盖部署/域名/路由条目，每条都带具体修复方式）。当工作负载恢复时，事故自动解决；对开启的事故，通常的动作是重新部署或检查其 `logExcerpt`。仅限自托管。 | `project:read`<br />自托管 |
+| `get_projects_by_id_hosting_domains`<br />`GET /api/projects/:id/hosting/domains` | 列出活动部署的主机名、验证进度与当前修订版本。 | `project:read` |
+| `get_projects_by_id_hosting_domains_dns`<br />`GET /api/projects/:id/hosting/domains/dns` | 检查一个已挂载主机名的 DNS 并列出可用动作。 | `project:read` |
+| `get_projects_by_id_incidents`<br />`GET /api/projects/:id/incidents` | 该项目的容器运行时健康：OPEN 状态的事故（健康监视发现 `unhealthy`、`crash_loop` 或 `down` 的工作负载，各带原因、退出码、重启次数、OOM 标志与一段日志摘录），外加最近已解决的。两个字段决定空列表是否有意义，务必读取它们：`watching` 为 false 表示健康监控已关闭——关闭时，没有事故并不是健康的证据；`serverUnreachable` 非 null 表示机器本身不可达，此时该项目的数据行被冻结且已过期（没有任何东西在被观测）。当项目看起来不健康，或一次报告成功的部署仍未提供服务时读取它——它报告运行时状态，并与 pending-actions 工具互补（后者覆盖每个带具体修复办法的部署/域名/路由项）。工作负载恢复后事故会自动解决；对打开的事故，常规做法是重新部署或查看其 `logExcerpt`。适用于客户自有服务器，包括托管的 Manage。 | `project:read` |
 | `get_projects_by_id_incoming_webhooks`<br />`GET /api/projects/:id/incoming-webhooks` | 列出一个项目的入站 Webhook（动态触发 URL）。 | `project:read` |
 | `get_projects_by_id_incoming_webhooks_by_hookId_deliveries`<br />`GET /api/projects/:id/incoming-webhooks/:hookId/deliveries` | 列出一个入站 Webhook 的近期投递（分页）。 | `project:read` |
 | `get_projects_by_id_info`<br />`GET /api/projects/:id/info` | 获取一个项目的详细信息（运行时、构建、源）。 | `project:read` |
 | `get_projects_by_id_logs`<br />`GET /api/projects/:id/logs` | 拉取项目的运行时日志（非流式）。 | `project:read` |
 | `get_projects_by_id_pending_actions`<br />`GET /api/projects/:id/pending-actions` | 该项目正在等待什么人，以及每项如何解决。覆盖：因明确原因被阻塞的部署（例如端口被占用）、此刻因决策而 HELD 的部署（用 build-respond 工具应答——确切的 action id 与请求体在条目的 resolveWith 里，`expiresAt` 是部署放弃的时间点）、等待 keep/reject 的部分失败发布、未同步的路由、未验证域名以及失败/过期证书。每个条目携带 `resolveWith`，一组具体的 &#123;method, path, body&#125; 调用——用它们，别猜。在启动一个看起来卡住的部署之后调用，以及每当项目状态显示"需要处理（Action Required）"时调用。它只覆盖部署/域名/路由条目——容器运行时健康（crash loop、unhealthy 或 down 的容器）请读项目的事故。限定于**单个项目**：要问"整个安装有什么坏了"（每个项目的这类条目，外加运行时事故、不可达服务器与边缘/邮件状态，按严重程度排序），请改读 issues 信息流。 | `project:read` |
+| `get_projects_by_id_previews`<br />`GET /api/projects/:id/previews` | 列出受管的 PR 预览、URL、生命周期状态与配置。 | `project:read` |
 | `get_projects_by_id_resources`<br />`GET /api/projects/:id/resources` | 获取项目的 CPU/内存/磁盘资源配置。 | `project:read` |
+| `get_projects_by_id_roles`<br />`GET /api/projects/:id/roles` | 读取活动部署的运行时角色、副本、实时状态与重启次数。 | `project:read` |
+| `get_projects_by_id_roles_configuration`<br />`GET /api/projects/:id/roles/configuration` | 从活动 Docker 发布中读取可编辑的运行时角色设置。 | `project:read` |
 | `get_projects_by_id_rollback_capacity`<br />`GET /api/projects/:id/rollback-capacity` | 获取当前生效的回滚保留窗口（显式设置或受磁盘大小约束）、实测的单次发布大小，以及部署主机的空闲磁盘。 | `project:read` |
-| `get_projects_by_id_route_rules`<br />`GET /api/projects/:id/route-rules` | 列出该项目的边缘规则，用于速率限制、访问限制与流量过滤。 | `project:read`<br />自托管 |
+| `get_projects_by_id_route_protection`<br />`GET /api/projects/:id/route-protection` | 列出已保存的主机名密码保护，以及自托管 edge 是否已确认。绝不返回密码或签名密钥。 | `project:read`<br />自托管 |
+| `get_projects_by_id_route_rules`<br />`GET /api/projects/:id/route-rules` | 列出该项目的边缘规则，用于速率限制、访问限制与流量过滤。 | `project:read` |
 | `get_projects_by_id_routing_edge_status`<br />`GET /api/projects/:id/routing/edge-status` | 检查该项目的服务器边缘（80/443 上的 OpenResty）是否已就绪。 | `project:read` |
 | `get_projects_by_id_server_logs_recent`<br />`GET /api/projects/:id/server-logs/recent` | 拉取该项目的近期 HTTP 请求日志。 | `project:read` |
 | `get_projects_by_id_storage`<br />`GET /api/projects/:id/storage` | 读取本项目的对象存储绑定（接入其文件系统配置的 S3 桶）以及可以绑定的对象。 | `project:read` |
+| `get_projects_by_id_topology_delivery`<br />`GET /api/projects/:id/topology/delivery` | 检查活动部署的交付服务与公网流量路由。 | `project:read` |
 | `get_projects_by_id_webhook_deliveries`<br />`GET /api/projects/:id/webhook-deliveries` | 列出项目的 Webhook 投递信息流——GitHub 推送 + 自定义 hook（分页）。 | `project:read` |
 | `get_projects_home`<br />`GET /api/projects/home` | 读取合并了本地与已连接云端的项目总览，包括项目分组与宿主位置。各个操作仍然执行每个项目各自的作用域。 | `project:list` |
 | `get_projects_local`<br />`GET /api/projects/local` | 列出从本控制器目录登记的项目。这些路径不在 MCP 客户端机器上。 | `project:list`<br />自托管 |
 | `patch_projects_by_id`<br />`PATCH /api/projects/:id` | 更新项目配置（构建配置、源、选项）。 | `project:write` |
-| `patch_projects_by_id_cluster`<br />`PATCH /api/projects/:id/cluster` | 为一个无状态应用或 worker 选择一个就绪的 k3s 计算集群，或用 clusterId:null 清除选择。需要最近一次集群读取的 expectedUpdatedAt 以及 stateless:true。源码构建需要可达的 imageRepository。只保存目标；部署单独执行。不支持 Compose 项目、持久应用挂载与在线 worker 变更。 | `project:write`<br />自托管 |
-| `patch_projects_by_id_cluster_databases`<br />`PATCH /api/projects/:id/cluster/databases` | 用其最新的 expectedSequence 更新数据库资源与副本数。Redis 分区变更要求先前已配置的备份目标与 confirmRedisRebalance:true；移动数据前会先验证备份。PostgreSQL 大版本升级走单独副本，而非就地修改。要确认完成请检查进度。 | `project:write`<br />自托管 |
-| `patch_projects_by_id_cluster_volumes`<br />`PATCH /api/projects/:id/cluster/volumes` | 用其当前 resourceVersion 扩容项目的共享卷。卷不能缩容；检查状态直到扩容完成。 | `project:write`<br />自托管 |
-| `patch_projects_by_id_cluster_volumes_backups`<br />`PATCH /api/projects/:id/cluster/volumes/backups` | 设置每小时或每天、带保留归档数的文件备份计划，或选 manual 停止计划。原生存储控制器会独立执行被接受的计划。 | `project:write`<br />自托管 |
-| `patch_projects_by_id_env`<br />`PATCH /api/projects/:id/env` | 合并环境变量变更（upsert + 删除）；未触及的变量保留。 | `project:write` |
+| `patch_projects_by_id_cluster`<br />`PATCH /api/projects/:id/cluster` | 使用最近一次读取的 expectedUpdatedAt 选择一个就绪集群，或用 clusterId:null 清除选择。K3s 要求 stateless:true。Swarm 要求 acknowledgePlacement:true 并支持新的 Compose 项目。源码构建需要 imageRepository。保存后请另行部署。既有 Docker 发布需要经过评审的 Scale 迁移。 | `project:write` |
+| `patch_projects_by_id_cluster_databases`<br />`PATCH /api/projects/:id/cluster/databases` | 用其最新的 expectedSequence 更新数据库资源与副本数。Redis 分区变更要求先前已配置的备份目标与 confirmRedisRebalance:true；移动数据前会先验证备份。PostgreSQL 大版本升级走单独副本，而非就地修改。要确认完成请检查进度。 | `project:write` |
+| `patch_projects_by_id_cluster_volumes`<br />`PATCH /api/projects/:id/cluster/volumes` | 用其当前 resourceVersion 扩容项目的共享卷。卷不能缩容；检查状态直到扩容完成。 | `project:write` |
+| `patch_projects_by_id_cluster_volumes_backups`<br />`PATCH /api/projects/:id/cluster/volumes/backups` | 设置每小时或每天、带保留归档数的文件备份计划，或选 manual 停止计划。原生存储控制器会独立执行被接受的计划。 | `project:write` |
+| `patch_projects_by_id_env`<br />`PATCH /api/projects/:id/env` | 合并项目环境变量变更：upsert 覆盖既有值，delete 移除具名变量，包括密钥。未触及的变量保持不变。 | `project:write` |
 | `patch_projects_by_id_incoming_webhooks_by_hookId`<br />`PATCH /api/projects/:id/incoming-webhooks/:hookId` | 更新一个入站 Webhook（名称/启用/动作/认证）。 | `project:write` |
 | `patch_projects_by_id_resources`<br />`PATCH /api/projects/:id/resources` | 更新项目的 CPU/内存/磁盘、休眠模式或端口。 | `project:write` |
-| `patch_projects_by_id_route_rules_by_ruleId`<br />`PATCH /api/projects/:id/route-rules/:ruleId` | 更新该项目的边缘流量规则。修改时请提供完整的替换规则规格；省略的顶层字段会保留。 | `project:write`<br />自托管 |
+| `patch_projects_by_id_route_rules_by_ruleId`<br />`PATCH /api/projects/:id/route-rules/:ruleId` | 更新该项目的 edge 流量规则。变更可能阻断实时流量或移除访问限制。修改时请提供完整的替换规则规格；省略的顶层字段保持不变。 | `project:write` |
 | `post_projects`<br />`POST /api/projects` | 从 Git 或本地源创建项目（构建配置烘焙进项目）。文件夹上传部署请改用 projects/ensure（它接受 folder/scan 配置与 gitProvider:'upload'）。 | `project:write` |
 | `post_projects_by_id_auto_deploy`<br />`POST /api/projects/:id/auto-deploy` | 开启/关闭推送时自动部署。 | `project:write` |
 | `post_projects_by_id_branch`<br />`POST /api/projects/:id/branch` | 设置项目的部署分支。 | `project:write` |
+| `post_projects_by_id_build_cache_migration`<br />`POST /api/projects/:id/build-cache/migration` | 检查手动构建缓存挂载，并在一次成功的受管缓存部署之后迁移所选挂载。缓存的卷数据会保留。 | `project:write` |
 | `post_projects_by_id_clear_build`<br />`POST /api/projects/:id/clear-build` | 清除该项目自托管 Docker 服务器上所有未使用的构建缓存。构建缓存是整台主机的，因此该服务器上的其他项目可能在其下次部署时重建依赖。返回回收的字节数。 | `project:admin`<br />自托管 |
-| `post_projects_by_id_cluster_databases`<br />`POST /api/projects/:id/cluster/databases` | 用一个稳定 requestId 在就绪集群上创建 PostgreSQL 或 Redis。可选 clusterId 会在搬移一个 Docker 应用之前先备数据。只能选择一种来源：restoreFrom 一个托管备份、importFrom 一个列出的项目备份，或 copyFrom 一个就绪的 PostgreSQL 数据库（用于已审阅的复制或大版本升级）。原件保留；切换应用连接与部署是独立的动作。Redis 集群模式要求 clusterAwareClient:true。检查已保存进度直到就绪。 | `project:write`<br />自托管 |
-| `post_projects_by_id_cluster_databases_backup`<br />`POST /api/projects/:id/cluster/databases/backup` | 用最新的 expectedSequence 与已配置目标保存一个 PostgreSQL 或 Redis 备份。检查直到备份完成。Redis 快照按分区一致，没有跨分区的事务保证。 | `project:write`<br />自托管 |
-| `post_projects_by_id_cluster_databases_connect`<br />`POST /api/projects/:id/cluster/databases/connect` | 把该数据库的应用连接保存在 envKey 下，或用 envKey:null 移除其托管连接。需要最新的 expectedSequence，并拒绝覆盖无关变量。环境变更需另行重新部署应用才能生效。 | `project:write`<br />自托管 |
-| `post_projects_by_id_cluster_databases_inspect`<br />`POST /api/projects/:id/cluster/databases/inspect` | 按 databaseId 读取一个托管数据库。设 observe:true 获取最新的原生操作器、实例、卷与备份观测；声称就绪前先检查时间戳与错误。 | `project:read`<br />自托管 |
-| `post_projects_by_id_cluster_databases_retry`<br />`POST /api/projects/:id/cluster/databases/retry` | 用其最新的 expectedSequence 恢复一次失败或中断的数据库操作。保留已保存的意图，包括删除；重试前检查其错误与进度。 | `project:write`<br />自托管 |
-| `post_projects_by_id_cluster_scale`<br />`POST /api/projects/:id/cluster/scale` | 用一次全新集群读取得到的 expectedDeploymentId 与 expectedUpdatedAt，把已部署的 k3s 应用扩缩容到 1–100 个副本。以当前不可变镜像启动一次配置部署，不重新构建。轮询返回的 deploymentId，然后核实观测到的 ready/available 副本。这是手动副本扩缩容，不是指标驱动的自动扩缩容策略。 | `project:write`<br />自托管 |
-| `post_projects_by_id_cluster_volumes`<br />`POST /api/projects/:id/cluster/volumes` | 创建一个多副本共享卷，可选从一个已完成的项目备份恢复进新卷。响应丢失后复用同一个稳定 requestId。用项目的集群配置挂载接入它并部署。 | `project:write`<br />自托管 |
-| `post_projects_by_id_cluster_volumes_backup`<br />`POST /api/projects/:id/cluster/volumes/backup` | 在集群配置的外部目标创建一个文件卷备份。使用稳定 requestId 并检查进度；应用一致的快照可能需要暂停写入。 | `project:write`<br />自托管 |
+| `post_projects_by_id_cluster_databases`<br />`POST /api/projects/:id/cluster/databases` | 用一个稳定 requestId 在就绪集群上创建 PostgreSQL 或 Redis。可选 clusterId 会在搬移一个 Docker 应用之前先备数据。只能选择一种来源：restoreFrom 一个托管备份、importFrom 一个列出的项目备份，或 copyFrom 一个就绪的 PostgreSQL 数据库（用于已审阅的复制或大版本升级）。原件保留；切换应用连接与部署是独立的动作。Redis 集群模式要求 clusterAwareClient:true。检查已保存进度直到就绪。 | `project:write` |
+| `post_projects_by_id_cluster_databases_backup`<br />`POST /api/projects/:id/cluster/databases/backup` | 用最新的 expectedSequence 与已配置目标保存一个 PostgreSQL 或 Redis 备份。检查直到备份完成。Redis 快照按分区一致，没有跨分区的事务保证。 | `project:write` |
+| `post_projects_by_id_cluster_databases_connect`<br />`POST /api/projects/:id/cluster/databases/connect` | 把该数据库的应用连接保存在 envKey 下，或用 envKey:null 移除其托管连接。需要最新的 expectedSequence，并拒绝覆盖无关变量。环境变更需另行重新部署应用才能生效。 | `project:write` |
+| `post_projects_by_id_cluster_databases_inspect`<br />`POST /api/projects/:id/cluster/databases/inspect` | 按 databaseId 读取一个托管数据库。设 observe:true 获取最新的原生操作器、实例、卷与备份观测；声称就绪前先检查时间戳与错误。 | `project:read` |
+| `post_projects_by_id_cluster_databases_retry`<br />`POST /api/projects/:id/cluster/databases/retry` | 用其最新的 expectedSequence 恢复一次失败或中断的数据库操作。保留已保存的意图，包括删除；重试前检查其错误与进度。 | `project:write` |
+| `post_projects_by_id_cluster_scale`<br />`POST /api/projects/:id/cluster/scale` | 使用一次新鲜集群读取得到的 expectedDeploymentId 与 expectedUpdatedAt，在 Swarm 或 K3s 上设置 1–100 个实例。复用运行中的镜像。对带 canMigrateToSwarm 的合格 Docker 应用，只有在用户确认目的地、镜像仓库、无状态与可能的中断之后才加入迁移。轮询 deploymentId，然后检查就绪实例数。 | `project:write` |
+| `post_projects_by_id_cluster_volumes`<br />`POST /api/projects/:id/cluster/volumes` | 创建一个多副本共享卷，可选从一个已完成的项目备份恢复进新卷。响应丢失后复用同一个稳定 requestId。用项目的集群配置挂载接入它并部署。 | `project:write` |
+| `post_projects_by_id_cluster_volumes_backup`<br />`POST /api/projects/:id/cluster/volumes/backup` | 在集群配置的外部目标创建一个文件卷备份。使用稳定 requestId 并检查进度；应用一致的快照可能需要暂停写入。 | `project:write` |
 | `post_projects_by_id_connect`<br />`POST /api/projects/:id/connect` | 为该项目绑定一个自定义域名，可选 www 别名或外部入口。检查返回的路由状态与待处理动作；绑定主机名不代表 DNS 或 HTTPS 就绪。 | `project:write` |
 | `post_projects_by_id_connections`<br />`POST /api/projects/:id/connections` | 把一个数据库应用接入本项目（把它的连接 URL 作为密钥环境变量注入）。 | `project:write` |
 | `post_projects_by_id_connections_bundle`<br />`POST /api/projects/:id/connections/bundle` | 原子性地（要么全成功要么全失败）把一个源应用的多个输出接入本项目。 | `project:write` |
 | `post_projects_by_id_disable`<br />`POST /api/projects/:id/disable` | 禁用一个项目（暂停部署/下线）。 | `project:write` |
 | `post_projects_by_id_enable`<br />`POST /api/projects/:id/enable` | 启用一个项目（允许部署/上线）。 | `project:write` |
+| `post_projects_by_id_env_migrate_commands`<br />`POST /api/projects/:id/env/migrate-commands` | 把字面命令变量原子化地移入加密的项目或服务环境变量。拒绝已变更的命令、shell 表达式与冲突值。 | `project:write` |
 | `post_projects_by_id_environments`<br />`POST /api/projects/:id/environments` | 创建一个项目环境（例如预览环境）。 | `project:write` |
 | `post_projects_by_id_git_link`<br />`POST /api/projects/:id/git/link` | 把一个 Git 仓库关联到项目。 | `project:write` |
+| `post_projects_by_id_hosting_domains`<br />`POST /api/projects/:id/hosting/domains` | 使用 getHostingDomains 返回的修订版本，通过活动托管提供方挂载一个主机名。 | `project:write` |
+| `post_projects_by_id_hosting_domains_detach`<br />`POST /api/projects/:id/hosting/domains/detach` | 在活动提供方支持时，分离一个自定义主机名或禁用默认地址。 | `project:write` |
+| `post_projects_by_id_hosting_domains_dns`<br />`POST /api/projects/:id/hosting/domains/dns` | 在已连接的区域中为已挂载主机名创建缺失的 DNS 记录。 | `project:write` |
+| `post_projects_by_id_hosting_domains_primary`<br />`POST /api/projects/:id/hosting/domains/primary` | 把一个活动主机名设为项目的主 URL。 | `project:write` |
+| `post_projects_by_id_hosting_domains_verify`<br />`POST /api/projects/:id/hosting/domains/verify` | 为一个先前请求过的主机名重试验证。 | `project:write` |
+| `post_projects_by_id_hosting_routes`<br />`POST /api/projects/:id/hosting/routes` | 不重新构建而更新活动部署上的 HTTPS 服务路由。更改公开访问需要确认；撤回访问时需提供当前修订版本。 | `project:write` |
 | `post_projects_by_id_incoming_webhooks`<br />`POST /api/projects/:id/incoming-webhooks` | 创建一个入站 Webhook，其 URL 被调用时触发一次部署或任务。 | `project:write` |
 | `post_projects_by_id_incoming_webhooks_by_hookId_invoke`<br />`POST /api/projects/:id/incoming-webhooks/:hookId/invoke` | 以当前与已保存操作者的权限调用一个已启用的入站 Webhook。 | `project:write` |
-| `post_projects_by_id_incoming_webhooks_by_hookId_rotate`<br />`POST /api/projects/:id/incoming-webhooks/:hookId/rotate` | 轮换一个入站 Webhook 的令牌/HMAC secret。 | `project:write` |
+| `post_projects_by_id_incoming_webhooks_by_hookId_rotate`<br />`POST /api/projects/:id/incoming-webhooks/:hookId/rotate` | 轮换一个入站 Webhook 的令牌 / HMAC 密钥，立即使其旧凭据失效。请更新 Webhook 发送方使用返回的凭据。 | `project:write` |
 | `post_projects_by_id_options`<br />`POST /api/projects/:id/options` | 为一个项目设置构建/部署选项。 | `project:write` |
 | `post_projects_by_id_output_check`<br />`POST /api/projects/:id/output-check` | 对项目活跃部署的实时静态产物检查（建议性；静态应用适用）。 | `project:read` |
 | `post_projects_by_id_port_check`<br />`POST /api/projects/:id/port-check` | 对项目活跃部署的实时端口可达性检查（建议性）。 | `project:read` |
-| `post_projects_by_id_route_rules`<br />`POST /api/projects/:id/route-rules` | 为该项目创建一条边缘流量规则，可限定到某个域名或路径。规则可以阻断实时流量；修改访问前先读现有规则。 | `project:write`<br />自托管 |
+| `post_projects_by_id_previews`<br />`POST /api/projects/:id/previews` | 启用或禁用同仓库隔离的 PR 预览。启用时使用预览环境变量；禁用会安排删除受管的预览项目、其运行时资源与持久卷。 | `project:write` |
+| `post_projects_by_id_roles_configuration`<br />`POST /api/projects/:id/roles/configuration` | 使用活动镜像应用运行时角色设置，不重建也不重启 web。预期的发布与项目修订版本可防止陈旧编辑。 | `project:write` |
+| `post_projects_by_id_route_rules`<br />`POST /api/projects/:id/route-rules` | 为该项目创建一条边缘流量规则，可限定到某个域名或路径。规则可以阻断实时流量；修改访问前先读现有规则。 | `project:write` |
 | `post_projects_by_id_routing_retry`<br />`POST /api/projects/:id/routing/retry` | 修复项目路由并验证待定域名与 HTTPS，无需重新构建；仅当所有检查通过时才清除路由警告。 | `project:write` |
 | `post_projects_by_id_sleep_mode`<br />`POST /api/projects/:id/sleep-mode` | 设置项目的休眠模式（auto_sleep / always_on）。 | `project:write` |
-| `post_projects_by_id_storage`<br />`POST /api/projects/:id/storage` | 为该项目绑定一个 S3 桶——可以是一个已安装的 MinIO 应用，也可以是外部提供方。校验桶以后注入框架的存储环境变量。 | `project:write` |
+| `post_projects_by_id_storage`<br />`POST /api/projects/:id/storage` | 把来自已安装 MinIO 应用或外部提供方的一个 S3 存储桶绑定到该项目。会校验存储桶访问，替换既有绑定及其注入的环境变量，并在项目有活动部署时尝试重新部署。先读取当前绑定；更换存储桶会改变应用读写对象的位置，且不会迁移既有对象。 | `project:write` |
 | `post_projects_by_id_transfer_to_cloud`<br />`POST /api/projects/:id/transfer/to-cloud` | 把该项目的控制面记录转移到已连接的 Openship Cloud。检查返回的部署指引：记录转移不是工作负载或卷的迁移。k3s 项目不能使用这条 Docker/云转移路径。 | `project:admin`<br />自托管 |
 | `post_projects_by_id_transfer_to_self_hosted`<br />`POST /api/projects/:id/transfer/to-self-hosted` | 把该云上项目的控制面记录转移到本自托管实例。检查返回的指引并单独部署；它不搬移数据库卷。k3s 工作负载沿用其集群生命周期。 | `project:admin`<br />自托管 |
 | `post_projects_by_id_webhook_domain`<br />`POST /api/projects/:id/webhook-domain` | 为该项目的 GitHub 自动部署端点选择或清除一个已验证的公开 Webhook 域名。它配置 Webhook 投递，不添加站点路由。 | `project:write` |
 | `post_projects_ensure`<br />`POST /api/projects/ensure` | 文件夹上传部署——STEP 3/4。创建或更新承载构建配置的项目——deployments/build/access 从**项目行**读取配置而不是上传会话，所以必须先运行这一步。映射 folder/scan 的字段（framework = 扫描出的 stack id）并设置 gitProvider:'upload'。对 docker-compose 文件夹，把扫描的 `services` 数组一并传下去——它固化项目的服务集合——并同时传 `uploadSessionId`，因为扫描会打码 env 值（`••••••••`），正是靠它恢复原值。传 projectId 可更新已有项目。返回用于 STEP 4 的项目 id。 | `project:write` |
-| `post_projects_folder_scan_by_sessionId`<br />`POST /api/projects/folder/scan/:sessionId` | 文件夹上传部署——STEP 2/4。在 tarball 上传之后运行。检测上传源的框架/构建配置（stack、packageManager、install/build/start 命令、outputDirectory、productionPaths、port），对 docker-compose 文件夹还会检测 `services` 数组。请求体可以为空（&#123;&#125;）。把结果喂给 projects/ensure（STEP 3）——如有 `services` 必须原样传入。 | `project:write` |
-| `post_projects_folder_session`<br />`POST /api/projects/folder/session` | 文件夹上传部署——STEP 1/4。为一个本地源文件夹打开上传会话并返回 `upload` = &#123; url, absoluteUrl, method, headers, requiresAuth &#125;。接下来，自行上传 gzip 压缩的 tarball：把它 POST 到 `upload.absoluteUrl`（或相对于你自己的 API 基地址解析 `upload.url`），带上返回的 headers 与 Content-Type: application/gzip——当 `upload.requiresAuth` 为 true 时，还要带上你打开会话所用的同一 `Authorization: Bearer` 令牌。那一次字节上传**不是** MCP 工具（原始二进制无法穿越 JSON-RPC）——请使用 HTTP 客户端。然后调用 folder/scan。顺序：session →（带外 tarball 上传）→ folder/scan → projects/ensure → deployments/build/access。 | `project:write` |
-| `post_projects_import`<br />`POST /api/projects/import` | 从控制器可访问的一个源目录登记一个项目。这只创建项目配置；审阅检测到的设置后再单独部署。 | `project:write`<br />自托管 |
+| `post_projects_folder_files`<br />`POST /api/projects/folder/files` | 不经 Git、不借助单独的上传器，直接通过 MCP 或 HTTP 暂存源码。以对象形式发送文件，把相对 POSIX 路径映射到 UTF-8 内容（JSON 请求体最大 4MB）。返回一个已上传的 sessionId；继续 folder/scan、projects/ensure（gitProvider:'upload'、uploadSessionId、显式 projectId），然后 deployments/build/access。限定自身项目的凭据必须先创建项目并传入 projectId。更大的目录树或二进制文件请使用 folder/session 与经过认证的归档上传。不接受控制器文件系统路径。 | `project:write` |
+| `post_projects_folder_scan_by_sessionId`<br />`POST /api/projects/folder/scan/:sessionId` | 文件夹上传部署——第 2/4 步。在用 folder/files 暂存源码或上传 tarball 之后运行。检测已上传源的框架/构建配置（stack、packageManager、install/build/start 命令、outputDirectory、productionPaths、port），对 docker-compose 文件夹还会检测 `services` 数组。请求体可为空（&#123;&#125;）。若返回 artifactEntries，请带 &#123;entry&#125;（从该列表中选取）再次扫描同一会话。把结果交给 projects/ensure（第 3 步）——若存在 `services` 则原样传入。 | `project:write` |
+| `post_projects_folder_session`<br />`POST /api/projects/folder/session` | 为 projectId 打开一个文件夹上传会话。限定自身项目的凭据必须先创建项目并传入其 id；省略 projectId 需要通配项目写权限。返回 upload = &#123; url, absoluteUrl, method, headers, requiresAuth &#125;。经过认证的 HTTP 上传器必须携带返回的请求头与同一枚 API 凭据，POST gzip 压缩的 tarball（自托管 Docker 上 artifact:true 时可为 ZIP）。二进制上传不是 MCP 工具，MCP 也不暴露其 OAuth bearer。要通过 MCP 直接发送 UTF-8 源文件，请改用 folder/files。对桌面控制器所在机器上的文件夹，改用带 localPath 的 projects/import。上传后：folder/scan → projects/ensure（显式 projectId）→ deployments/build/access。 | `project:write` |
+| `post_projects_import`<br />`POST /api/projects/import` | 从一个 Openship 控制器可访问的源目录注册项目。在桌面上，使用 localPath 与一台可访问的托管 serverId，即可把该文件夹部署到 Cloud 而无需带外上传。这只会创建项目配置；请用返回的 projectId 配合 buildStrategy:'server' 单独部署到托管服务器。源码位置不决定构建位置。 | `project:write`<br />自托管 |
 | `post_projects_scan`<br />`POST /api/projects/scan` | 检查控制器可访问的一个源目录并检测构建或 Compose 配置。对 MCP 客户端机器上的文件夹，请用文件夹上传工作流。 | `project:write`<br />自托管 |
+| `put_projects_by_id_edge_pages`<br />`PUT /api/projects/:id/edge-pages` | 更新自托管项目或其主机名的维护与自定义错误 HTML。先读取 edge-pages 并提供 expectedRevision，避免覆盖并发编辑。报告成功之前先检查返回的 apply 状态。 | `project:write`<br />自托管 |
+| `put_projects_by_id_env_external_secrets`<br />`PUT /api/projects/:id/env/external-secrets` | 关联或解除关联一个带版本的运行时密钥。值仍保存在外部密钥库中。 | `project:write` |
 | `put_projects_by_id_release_image_source`<br />`PUT /api/projects/:id/release-image-source` | 原子性地配置这个单应用项目，使其跟踪并部署来自 GitHub releases 或版本 URL 的预构建容器镜像。 | `project:write` |
+| `put_projects_by_id_route_protection`<br />`PUT /api/projects/:id/route-protection` | 用共享密码保护一个自托管 HTTPS 主机名、解除保护、吊销浏览器会话，或重试一次待处理的 edge 更新。Cloud 不支持。公开路由与直达源站端口相互独立。 | `project:write`<br />自托管 |
 
 ### services
 
@@ -433,23 +596,25 @@ description: 生成的工具描述、API 映射、可用性以及有意仅限 HT
 | `get_projects_by_id_services_by_serviceId_volume_sizes`<br />`GET /api/projects/:id/services/:serviceId/volume-sizes` | 测量一个服务各卷的磁盘占用（du）。 | `project:service:read` |
 | `get_projects_by_id_services_containers`<br />`GET /api/projects/:id/services/containers` | 列出一个项目各服务正在运行的容器。 | `project:read` |
 | `patch_projects_by_id_services_by_serviceId`<br />`PATCH /api/projects/:id/services/:serviceId` | 更新一个服务的配置。部分更新：省略的字段不动。`environment` 与 `advanced` 是**合并**到已存值上而不是整体替换——省略某键即保留，把某键设为 null 即移除，整个字段传 null 即清空。Env 值读回时打码为 `••••••••`；回显该占位符即可保留不变。其余每个字段（`ports`、`volumes`、`dependsOn`、`publicEndpoints`……）都是**整体替换**已存值，因此要发送完整列表。 | `project:service:write` |
-| `patch_projects_by_id_services_by_serviceId_env`<br />`PATCH /api/projects/:id/services/:serviceId/env` | 只保存所指服务的环境覆盖值。其他变量保留；源 ID 会拒绝过时的修改。 | `project:service:write` |
+| `patch_projects_by_id_services_by_serviceId_env`<br />`PATCH /api/projects/:id/services/:serviceId/env` | 保存具名的服务环境变量变更，覆盖或删除所选变量，包括密钥。默认情况下编辑是服务级覆盖。要更新继承的项目值，请先用 env/review 评审并提供其共享键与修订版本。需要项目写权限。保存不会重启容器，也不会编辑仓库文件。 | `project:service:write` |
 | `post_projects_by_id_services`<br />`POST /api/projects/:id/services` | 向项目添加一个服务。 | `project:service:write` |
 | `post_projects_by_id_services_by_serviceId_apply_env`<br />`POST /api/projects/:id/services/:serviceId/apply-env` | 用该服务当前的镜像与运行时配置，把已保存的运行时环境应用到这个服务。无需构建或部署会话即可优雅替换其容器。替换启动后返回；失败时保留先前配置。 | `project:service:write` |
 | `post_projects_by_id_services_by_serviceId_drift_accept`<br />`POST /api/projects/:id/services/:serviceId/drift/accept` | 接受上游 docker-compose 对该服务的变更。 | `project:service:write` |
 | `post_projects_by_id_services_by_serviceId_drift_keep`<br />`POST /api/projects/:id/services/:serviceId/drift/keep` | 对该服务保留本地修改而不采纳上游 docker-compose 的变更。 | `project:service:write` |
-| `post_projects_by_id_services_by_serviceId_exec`<br />`POST /api/projects/:id/services/:serviceId/exec` | 在这个服务的运行容器里运行 shell 命令并返回其退出码与合并输出。由 `sh -c` 解释；stderr 合并进来。会超时（默认 30s，最大 120s）并截断大输出。需要 Docker 运行时——裸进程或云托管服务没有容器可进入。 | `project:service:write` |
+| `post_projects_by_id_services_by_serviceId_env_review`<br />`POST /api/projects/:id/services/:serviceId/env/review` | 评审受服务环境变量编辑影响的项目共享值。返回变量名、受影响的服务与一个用于确认的修订版本；不暴露也不保存任何值。 | `project:service:write` |
+| `post_projects_by_id_services_by_serviceId_exec`<br />`POST /api/projects/:id/services/:serviceId/exec` | 在该服务运行中的容器内执行 shell 命令，返回其退出码与合并输出。命令可以修改或删除应用数据，包括挂载的卷，并可能中断服务。由 `sh -c` 解释；stderr 会合并进来。有超时（默认 30 秒，最大 120 秒）与大输出截断。要求 Docker 运行时——bare 或云端托管服务没有可进入的容器。 | `project:service:write` |
 | `post_projects_by_id_services_by_serviceId_restart`<br />`POST /api/projects/:id/services/:serviceId/restart` | 重启 (bounce) 这个服务的容器。已保存 env 尚未应用时返回 409 SERVICE_CONFIG_STALE。此时用 POST /api/projects/:id/services/:serviceId/apply-env 应用，或用 ?force=true 带旧 env 重启。 | `project:service:write` |
 | `post_projects_by_id_services_by_serviceId_start`<br />`POST /api/projects/:id/services/:serviceId/start` | 启动这个服务的容器。 | `project:service:write` |
 | `post_projects_by_id_services_by_serviceId_stop`<br />`POST /api/projects/:id/services/:serviceId/stop` | 停止这个服务的容器。 | `project:service:write` |
-| `post_projects_by_id_services_sync`<br />`POST /api/projects/:id/services/sync` | 从项目的 docker-compose 文件同步服务到服务表。 | `project:service:write` |
-| `put_projects_by_id_services_by_serviceId_env`<br />`PUT /api/projects/:id/services/:serviceId/env` | 整体替换一个服务的环境变量。 | `project:service:write` |
+| `post_projects_by_id_services_sync`<br />`POST /api/projects/:id/services/sync` | 从项目的 Compose 文件导入完整服务列表，或保存显式的服务配置变更。源导入会替换 Compose 基线并退役被省略的服务。设置变更保留源基线，只退役所提供的服务 ID。 | `project:service:write` |
+| `put_projects_by_id_services_by_serviceId_env`<br />`PUT /api/projects/:id/services/:serviceId/env` | 替换该服务在所选环境中保存的全部环境变量。vars 中省略的变量会被删除，包括密钥。先读取当前变量再发送完整的目标集合；具名变更请用 PATCH。 | `project:service:write` |
 
 ### settings
 
 | 工具与 HTTP 路由 | 描述 | 权限 |
 | --- | --- | --- |
 | `get_settings`<br />`GET /api/settings` | 获取该组织的工作区设置（构建模式、部署默认值、偏好）。 | `settings:read` |
+| `get_settings_appearance`<br />`GET /api/settings/appearance` | 获取已认证用户的个人主题库与活动外观。不读取其他用户的主题。 | `settings:read` |
 | `get_settings_webhook_deliveries`<br />`GET /api/settings/webhook-deliveries` | 列出该组织的 Webhook 投递信息流，包括转发到云端或来自未纳管仓库的推送（分页）。 | `settings:read` |
 | `patch_settings_build_mode`<br />`PATCH /api/settings/build-mode` | 设置默认构建模式（server / local）。 | `settings:write` |
 | `patch_settings_clone_strategy_preference`<br />`PATCH /api/settings/clone-strategy-preference` | 设置默认克隆策略偏好（prompt / local / remote-with-token）。 | `settings:write` |
@@ -457,94 +622,169 @@ description: 生成的工具描述、API 映射、可用性以及有意仅限 HT
 | `patch_settings_forward_git`<br />`PATCH /api/settings/forward-git` | 开启/关闭在服务器克隆期间把你的本地 Git 身份（gh CLI）转发给远端构建服务器。 | `settings:write` |
 | `patch_settings_route_strategy`<br />`PATCH /api/settings/route-strategy` | 设置默认的边缘→应用路由策略（auto / loopback-port / container-ip）。 | `settings:write` |
 | `patch_settings_transfer`<br />`PATCH /api/settings/transfer` | 为迁移设置默认的卷传输模式（auto/stream/direct/rsync）与压缩方式（auto/zstd/gzip/none）。 | `settings:write` |
+| `put_settings_appearance`<br />`PUT /api/settings/appearance` | 保存已认证用户带版本的外观 JSON，包括校验过的主题令牌与内嵌 WOFF2 字体。传 null 重置已保存的外观。 | `settings:write` |
+
 ### system
 
 | 工具与 HTTP 路由 | 描述 | 权限 |
 | --- | --- | --- |
-| `delete_system_compute_clusters_by_id`<br />`DELETE /api/system/compute-clusters/:id` | 用其当前修订号删除一条空的计算集群记录。先移除依赖的项目、数据库与其拥有的运行时。私有网络与已登记服务器会保留。 | `server:admin`<br />自托管 |
-| `delete_system_compute_clusters_by_id_runtime`<br />`DELETE /api/system/compute-clusters/:id/runtime` | 用最新的运行时序号开始移除其所拥有的 k3s 安装。拒绝仍挂载的项目、数据库数据或外来资源。轮询 runtime 直到移除完成；失败可恢复。保留 Docker 工作负载与私有网络。 | `server:admin`<br />自托管 |
-| `delete_system_compute_clusters_by_id_storage`<br />`DELETE /api/system/compute-clusters/:id/storage` | 用其最新序号移除一个空的共享存储安装。拒绝持久或受保护的卷，并保留外部备份归档。 | `server:admin`<br />自托管 |
-| `delete_system_networks_by_id`<br />`DELETE /api/system/networks/:id` | 用其当前修订号移除一条原生私有网络记录。依赖项会阻止移除。对 OpenShip 托管的 WireGuard 网络，先准备并应用一个移除计划；此调用不会强删主机网络配置。 | `server:admin`<br />自托管 |
-| `delete_system_networks_operations_by_operationId`<br />`DELETE /api/system/networks/operations/:operationId` | 用其当前 planHash 丢弃一个未应用的托管网络计划。拒绝活跃或部分已应用的计划；检查该操作，并在需要主机清理时使用其回滚动作。 | `server:admin`<br />自托管 |
-| `delete_system_networks_operations_by_operationId_members_by_serv`<br />`DELETE /api/system/networks/operations/:operationId/members/:serverId` | 用其 planHash 与序号把一台服务器从未完成的托管网络操作中移除。对齐其托管的部分变更并返回替代用的准备/计划；应用前请检查。 | `server:admin`<br />自托管 |
-| `delete_system_networks_preparations_by_preparationId`<br />`DELETE /api/system/networks/preparations/:preparationId` | 用其最新序号取消或丢弃一个未完成的托管网络准备。若返回了 cleanupOperationId，请一直跟进直到托管的主机变更被清理干净；仅一个取消请求并不证明清理已完成。 | `server:admin`<br />自托管 |
-| `delete_system_networks_preparations_by_preparationId_members_by_`<br />`DELETE /api/system/networks/preparations/:preparationId/members/:serverId` | 用最新序号与一个新的 requestId 把一台服务器从未完成的托管网络准备中移除。返回替代性的设置状态与所需的清理项；这不是实时的 k3s worker 摘除。 | `server:admin`<br />自托管 |
-| `delete_system_servers_by_id`<br />`DELETE /api/system/servers/:id` | 移除这台已登记服务器及其托管记录。先读取删除预览。query.destroyOnSource 显式选择销毁远端工作负载；不传则工作负载留在源机器上。 | `server:admin`<br />自托管 |
+| `delete_system_compute_clusters_by_id`<br />`DELETE /api/system/compute-clusters/:id` | 用其当前修订号删除一条空的计算集群记录。先移除依赖的项目、数据库与其拥有的运行时。私有网络与已登记服务器会保留。 | `server:admin` |
+| `delete_system_compute_clusters_by_id_runtime`<br />`DELETE /api/system/compute-clusters/:id/runtime` | 用最新的运行时序号开始移除其所拥有的 k3s 安装。拒绝仍挂载的项目、数据库数据或外来资源。轮询 runtime 直到移除完成；失败可恢复。保留 Docker 工作负载与私有网络。 | `server:admin` |
+| `delete_system_compute_clusters_by_id_storage`<br />`DELETE /api/system/compute-clusters/:id/storage` | 用其最新序号移除一个空的共享存储安装。拒绝持久或受保护的卷，并保留外部备份归档。 | `server:admin` |
+| `delete_system_networks_by_id`<br />`DELETE /api/system/networks/:id` | 用其当前修订号移除一条原生私有网络记录。依赖项会阻止移除。对 OpenShip 托管的 WireGuard 网络，先准备并应用一个移除计划；此调用不会强删主机网络配置。 | `server:admin` |
+| `delete_system_networks_operations_by_operationId`<br />`DELETE /api/system/networks/operations/:operationId` | 用其当前 planHash 丢弃一个未应用的托管网络计划。拒绝活跃或部分已应用的计划；检查该操作，并在需要主机清理时使用其回滚动作。 | `server:admin` |
+| `delete_system_networks_operations_by_operationId_members_by_serv`<br />`DELETE /api/system/networks/operations/:operationId/members/:serverId` | 用其 planHash 与序号把一台服务器从未完成的托管网络操作中移除。对齐其托管的部分变更并返回替代用的准备/计划；应用前请检查。 | `server:admin` |
+| `delete_system_networks_preparations_by_preparationId`<br />`DELETE /api/system/networks/preparations/:preparationId` | 用其最新序号取消或丢弃一个未完成的托管网络准备。若返回了 cleanupOperationId，请一直跟进直到托管的主机变更被清理干净；仅一个取消请求并不证明清理已完成。 | `server:admin` |
+| `delete_system_networks_preparations_by_preparationId_members_by_`<br />`DELETE /api/system/networks/preparations/:preparationId/members/:serverId` | 用最新序号与一个新的 requestId 把一台服务器从未完成的托管网络准备中移除。返回替代性的设置状态与所需的清理项；这不是实时的 k3s worker 摘除。 | `server:admin` |
+| `delete_system_servers_by_id`<br />`DELETE /api/system/servers/:id` | 移除这台已登记服务器及其托管记录。先读取删除预览。query.destroyOnSource 显式选择销毁远端工作负载；不传则工作负载留在源机器上。 | `server:admin` |
+| `delete_system_servers_by_id_managed`<br />`DELETE /api/system/servers/:id/managed` | 在订阅结束之后删除一台空的托管服务器。要求计费管理员、显式确认与一个幂等键。拒绝删除仍有项目的服务器；在移除所有权之前先确认提供方已移除。删除项目绝不会删除这台服务器。 | `server:admin` |
 | `delete_system_servers_by_id_tunnels_by_tunnelId`<br />`DELETE /api/system/servers/:id/tunnels/:tunnelId` | 停止并删除这条已保存的 SSH 隧道。使用其本地端口的连接将关闭。 | `server:write`<br />自托管 |
 | `get_system_browse`<br />`GET /api/system/browse` | 浏览本控制器（而非 MCP 客户端）上的源目录。需要实例管理员权限；客户端侧目录请用文件夹上传。 | `settings:read`<br />自托管 |
-| `get_system_compute_clusters`<br />`GET /api/system/compute-clusters` | 列出计算集群及其服务器成员、选定的私有网络与已保存的 k3s 就绪情况。运行时安装成功之前，计算集群不会进入可部署状态。 | `server:read`<br />自托管 |
-| `get_system_compute_clusters_by_id`<br />`GET /api/system/compute-clusters/:id` | 读取一个计算集群及其当前修订号、服务器 ID、私有网络与已保存的运行时就绪情况。安装 k3s 或变更集群时使用该修订号。 | `server:read`<br />自托管 |
-| `get_system_compute_clusters_by_id_runtime`<br />`GET /api/system/compute-clusters/:id/runtime` | 读取已保存的 k3s 安装或移除进度，包括状态、序号、逐主机步骤、日志与错误；安装前返回 null。启动工作后轮询该端点。读取绝不会启动或重试操作。 | `server:read`<br />自托管 |
-| `get_system_compute_clusters_by_id_storage`<br />`GET /api/system/compute-clusters/:id/storage` | 读取共享存储的安装、容量与已保存进度。用 observe=true 获取当前磁盘与卷健康。 | `server:read`<br />自托管 |
-| `get_system_containers`<br />`GET /api/system/containers` | 列出跨已登记服务器缓存的托管容器清单。要最新观测请扫描整个机群或单台服务器。 | `server:read`<br />自托管 |
-| `get_system_containers_applying`<br />`GET /api/system/containers/applying` | 读取排队中、运行中与最近完成的托管容器更新或修复操作。发起机群级 apply 后轮询它。 | `server:read`<br />自托管 |
-| `get_system_containers_behind`<br />`GET /api/system/containers/behind` | 读取整个机群中存在可用更新的托管容器数量。读取的是缓存清单；扫描以刷新。 | `server:read`<br />自托管 |
-| `get_system_containers_issues`<br />`GET /api/system/containers/issues` | 列出整个服务器机群中托管容器的问题，包括过时或不可达的观测。 | `server:read`<br />自托管 |
+| `get_system_compute_clusters`<br />`GET /api/system/compute-clusters` | 列出计算集群及其服务器成员、选定的私有网络与已保存的 k3s 就绪情况。运行时安装成功之前，计算集群不会进入可部署状态。 | `server:read` |
+| `get_system_compute_clusters_by_id`<br />`GET /api/system/compute-clusters/:id` | 读取一个计算集群及其当前修订号、服务器 ID、私有网络与已保存的运行时就绪情况。安装 k3s 或变更集群时使用该修订号。 | `server:read` |
+| `get_system_compute_clusters_by_id_runtime`<br />`GET /api/system/compute-clusters/:id/runtime` | 读取已保存的 k3s 安装或移除进度，包括状态、序号、逐主机步骤、日志与错误；安装前返回 null。启动工作后轮询该端点。读取绝不会启动或重试操作。 | `server:read` |
+| `get_system_compute_clusters_by_id_storage`<br />`GET /api/system/compute-clusters/:id/storage` | 读取共享存储的安装、容量与已保存进度。用 observe=true 获取当前磁盘与卷健康。 | `server:read` |
+| `get_system_compute_destinations`<br />`GET /api/system/compute-destinations` | 列出该组织的计算目的地、开通进度与已连接的部署服务器。 | `server:admin` |
+| `get_system_containers`<br />`GET /api/system/containers` | 列出跨已登记服务器缓存的托管容器清单。要最新观测请扫描整个机群或单台服务器。 | `server:read` |
+| `get_system_containers_applying`<br />`GET /api/system/containers/applying` | 读取排队中、运行中与最近完成的托管容器更新或修复操作。发起机群级 apply 后轮询它。 | `server:read` |
+| `get_system_containers_behind`<br />`GET /api/system/containers/behind` | 读取整个机群中存在可用更新的托管容器数量。读取的是缓存清单；扫描以刷新。 | `server:read` |
+| `get_system_containers_issues`<br />`GET /api/system/containers/issues` | 列出整个服务器机群中托管容器的问题，包括过时或不可达的观测。 | `server:read` |
 | `get_system_diagnostics`<br />`GET /api/system/diagnostics` | 读取实例健康、数据库/迁移状态与资源计数。需要实例管理员权限。它不检查每个远端工作负载。 | `settings:read`<br />自托管 |
 | `get_system_edge_untracked`<br />`GET /api/system/edge/untracked` | 检查本实例中不归属任何项目的边缘主机名。需要实例管理员权限；移除任何东西之前先比对归属。 | `settings:read`<br />自托管 |
-| `get_system_install_session`<br />`GET /api/system/install/session` | 读取当前或指定服务器的安装会话，包括进度与待处理决策。query.serverId 选择服务器；query.sessionId 重新接入特定会话。 | `server:read`<br />自托管 |
-| `get_system_networks`<br />`GET /api/system/networks` | 列出私有网络及其成员、已保存的验证状态与任何托管安装操作。私有网络负责连通性；计算集群及其 k3s 运行时是不同的资源。 | `server:read`<br />自托管 |
-| `get_system_networks_by_id`<br />`GET /api/system/networks/:id` | 读取一个私有网络、其当前修订号、成员地址、验证报告与托管操作。验证后轮询；已保存的报告只是某个时刻的证据，不是持续监控。 | `server:read`<br />自托管 |
-| `get_system_networks_capabilities`<br />`GET /api/system/networks/capabilities` | 检查私有网络是否可用、本凭据能否管理服务器机群、受支持的提供方与网络模式，以及成员上限。从这里开始网络或集群的安装。 | `server:read`<br />自托管 |
-| `get_system_networks_operations_by_operationId`<br />`GET /api/system/networks/operations/:operationId` | 读取一个托管网络操作、其 planHash、序号、逐主机步骤/日志、验证报告与错误。在应用、验证、提交或回滚期间轮询。已保存的计划不等于已应用的网络。 | `server:read`<br />自托管 |
-| `get_system_networks_preparations`<br />`GET /api/system/networks/preparations` | 列出已保存的托管网络准备，以便找回被打断的安装而不必另起操作。 | `server:read`<br />自托管 |
-| `get_system_networks_preparations_by_preparationId`<br />`GET /api/system/networks/preparations/:preparationId` | 读取一个托管网络准备的状态、序号、逐主机步骤/日志与错误。就绪后跟进 operationId 检查生成的计划。replacementPreparationId 与 cleanupOperationId 标识任何后续工作。 | `server:read`<br />自托管 |
-| `get_system_servers`<br />`GET /api/system/servers` | 列出本凭据可访问的已登记部署服务器，含服务器 ID 与连接摘要。基础设施操作使用这些 ID；私有网络与计算集群的 ID 是不同的。 | `server:list`<br />自托管 |
-| `get_system_servers_by_id`<br />`GET /api/system/servers/:id` | 读取这台已登记服务器的配置与当前连接摘要。不返回已存的 SSH 密钥。新鲜连接检查请用 reachability。 | `server:read`<br />自托管 |
-| `get_system_servers_by_id_containers`<br />`GET /api/system/servers/:id/containers` | 读取这台服务器上的托管容器及其缓存的健康/版本信息。 | `server:read`<br />自托管 |
-| `get_system_servers_by_id_containers_by_component_apply_session`<br />`GET /api/system/servers/:id/containers/:component/apply/session` | 读取该服务器组件当前活跃的托管容器更新或修复会话。它只观测已存在的操作。 | `server:read`<br />自托管 |
-| `get_system_servers_by_id_deletion_preview`<br />`GET /api/system/servers/:id/deletion-preview` | 预览删除这台服务器会影响哪些项目、应用与服务器级记录。移除前先审阅；不改变任何资源。 | `server:read`<br />自托管 |
+| `get_system_install_session`<br />`GET /api/system/install/session` | 读取当前或指定服务器的安装会话，包括进度与待处理决策。query.serverId 选择服务器；query.sessionId 重新接入特定会话。 | `server:read` |
+| `get_system_networks`<br />`GET /api/system/networks` | 列出私有网络及其成员、已保存的验证状态与任何托管安装操作。私有网络负责连通性；计算集群及其 k3s 运行时是不同的资源。 | `server:read` |
+| `get_system_networks_by_id`<br />`GET /api/system/networks/:id` | 读取一个私有网络、其当前修订号、成员地址、验证报告与托管操作。验证后轮询；已保存的报告只是某个时刻的证据，不是持续监控。 | `server:read` |
+| `get_system_networks_capabilities`<br />`GET /api/system/networks/capabilities` | 检查私有网络是否可用、本凭据能否管理服务器机群、受支持的提供方与网络模式，以及成员上限。从这里开始网络或集群的安装。 | `server:read` |
+| `get_system_networks_operations_by_operationId`<br />`GET /api/system/networks/operations/:operationId` | 读取一个托管网络操作、其 planHash、序号、逐主机步骤/日志、验证报告与错误。在应用、验证、提交或回滚期间轮询。已保存的计划不等于已应用的网络。 | `server:read` |
+| `get_system_networks_preparations`<br />`GET /api/system/networks/preparations` | 列出已保存的托管网络准备，以便找回被打断的安装而不必另起操作。 | `server:read` |
+| `get_system_networks_preparations_by_preparationId`<br />`GET /api/system/networks/preparations/:preparationId` | 读取一个托管网络准备的状态、序号、逐主机步骤/日志与错误。就绪后跟进 operationId 检查生成的计划。replacementPreparationId 与 cleanupOperationId 标识任何后续工作。 | `server:read` |
+| `get_system_provider_resources`<br />`GET /api/system/provider-resources` | 列出关联到某个提供方账号的 OpenShip 资源，包括托管项目、受管算力与已接入的服务器。 | `settings:read` |
+| `get_system_provider_resources_attached_servers`<br />`GET /api/system/provider-resources/attached-servers` | 列出接入该工作区提供方账号的可访问部署服务器及其连接 ID。 | `server:list` |
+| `get_system_provider_resources_release_pricing`<br />`GET /api/system/provider-resources/release-pricing` | 使用公开的提供方费率估算构建与托管成本。 | `project:list` |
+| `get_system_servers`<br />`GET /api/system/servers` | 列出本凭据可访问的已登记部署服务器，含服务器 ID 与连接摘要。基础设施操作使用这些 ID；私有网络与计算集群的 ID 是不同的。 | `server:list` |
+| `get_system_servers_by_id`<br />`GET /api/system/servers/:id` | 读取这台已注册服务器的配置、支持的能力、托管套餐与生命周期进度。不返回已存储的 SSH 密钥。新鲜连接检查请用 reachability。 | `server:read` |
+| `get_system_servers_by_id_containers`<br />`GET /api/system/servers/:id/containers` | 读取这台服务器上的托管容器及其缓存的健康/版本信息。 | `server:read` |
+| `get_system_servers_by_id_containers_by_component_apply_session`<br />`GET /api/system/servers/:id/containers/:component/apply/session` | 读取该服务器组件当前活跃的托管容器更新或修复会话。它只观测已存在的操作。 | `server:read` |
+| `get_system_servers_by_id_deletion_preview`<br />`GET /api/system/servers/:id/deletion-preview` | 预览删除这台服务器会影响哪些项目、应用与服务器级记录。移除前先审阅；不改变任何资源。 | `server:read` |
+| `get_system_servers_by_id_edge_pages`<br />`GET /api/system/servers/:id/edge-pages` | 读取这台服务器的自定义错误页，以及为未匹配主机名或直接 IP 请求提供的回退页。 | `server:read` |
+| `get_system_servers_by_id_firewall`<br />`GET /api/system/servers/:id/firewall` | 读取已连接 VM 的提供方入站端口规则。 | `server:read` |
 | `get_system_servers_by_id_github`<br />`GET /api/system/servers/:id/github` | 读取这台部署服务器上的 GitHub 认证状态。这是服务器的克隆身份，与控制器的 GitHub 连接相互独立。 | `server:read`<br />自托管 |
 | `get_system_servers_by_id_github_connect_poll`<br />`GET /api/system/servers/:id/github/connect/poll` | 轮询这台服务器上已启动的 GitHub 设备授权。用户必须完成返回的浏览器批准。 | `server:read`<br />自托管 |
-| `get_system_servers_by_id_infrastructure`<br />`GET /api/system/servers/:id/infrastructure` | 读取这台服务器挂接的私有网络与计算集群，受机群可见范围限制。用这些资源 ID 检查网络或 k3s 就绪情况。 | `server:read`<br />自托管 |
-| `get_system_servers_by_id_modules`<br />`GET /api/system/servers/:id/modules` | 列出这台服务器已安装的原生模块、可用更新以及需征得同意的迁移。 | `server:read`<br />自托管 |
-| `get_system_servers_by_id_rate_limit`<br />`GET /api/system/servers/:id/rate-limit` | 读取这台服务器的 OpenResty 请求速率限制、突发允许与白名单。 | `server:read`<br />自托管 |
-| `get_system_servers_by_id_reachability`<br />`GET /api/system/servers/:id/reachability` | 探测控制器此刻能否连通这台服务器。控制器连接失败并不代表已部署的应用宕机了。 | `server:read`<br />自托管 |
+| `get_system_servers_by_id_infrastructure`<br />`GET /api/system/servers/:id/infrastructure` | 读取这台服务器挂接的私有网络与计算集群，受机群可见范围限制。用这些资源 ID 检查网络或 k3s 就绪情况。 | `server:read` |
+| `get_system_servers_by_id_managed_info`<br />`GET /api/system/servers/:id/managed/info` | 读取所选托管服务器的镜像、操作系统、生命周期与实际分配。不启动 VM，也不返回其原始配置。 | `server:read` |
+| `get_system_servers_by_id_managed_outbound`<br />`GET /api/system/servers/:id/managed/outbound` | 读取这台托管服务器的出站连接与修订版本。只返回公网 IP/代理元数据，绝不返回凭据。不会启动服务器。 | `server:read` |
+| `get_system_servers_by_id_managed_outbound_options`<br />`GET /api/system/servers/:id/managed/outbound/options` | 列出这台自有 Cloud 服务器可用的受管出站 IP 与国家。不暴露代理凭据或内部池标识。 | `server:read` |
+| `get_system_servers_by_id_managed_runtime_api`<br />`GET /api/system/servers/:id/managed/runtime-api` | 读取托管服务器 Runtime API 状态，不启用它也不返回令牌。 | `server:read` |
+| `get_system_servers_by_id_managed_ssh`<br />`GET /api/system/servers/:id/managed/ssh` | 读取这台托管服务器的 SSH 启用状态与公开连接说明。绝不返回密码。 | `server:read` |
+| `get_system_servers_by_id_managed_workloads`<br />`GET /api/system/servers/:id/managed/workloads` | 列出原生受管进程及其实时状态，上限 100 条。区分手动、项目与系统工作负载；不返回环境变量或命令。 | `server:read` |
+| `get_system_servers_by_id_modules`<br />`GET /api/system/servers/:id/modules` | 列出这台服务器已安装的原生模块、可用更新以及需征得同意的迁移。 | `server:read` |
+| `get_system_servers_by_id_network_settings`<br />`GET /api/system/servers/:id/network-settings` | 读取一台受管 Docker 服务器的提供方网络设置。加 details=true 可获得出站规则、IP 诊断与编辑规则所需的修订版本。internetAccess 为 null 表示不可用。端口由项目路由管理；这个读取绝不会启动服务器。 | `server:read` |
+| `get_system_servers_by_id_rate_limit`<br />`GET /api/system/servers/:id/rate-limit` | 读取这台服务器的 OpenResty 请求速率限制、突发允许与白名单。 | `server:read` |
+| `get_system_servers_by_id_reachability`<br />`GET /api/system/servers/:id/reachability` | 探测控制器此刻能否连通这台服务器。控制器连接失败并不代表已部署的应用宕机了。 | `server:read` |
+| `get_system_servers_by_id_resize`<br />`GET /api/system/servers/:id/resize` | 预览应用一台托管服务器所购容量的效果。返回一个修订版本与可能重启的项目；不产生计费或运行时变更。调整规格前请先评审。磁盘缩容需要迁移。 | `server:read` |
+| `get_system_servers_by_id_security`<br />`GET /api/system/servers/:id/security` | 读取该客户的主机安全公告发现与检查新鲜度。提供方管理的主机不包含在内。 | `server:read` |
+| `get_system_servers_by_id_security_runs`<br />`GET /api/system/servers/:id/security/runs` | 读取这台服务器的安全补丁运行、有界输出与已核验或需重启的结果。 | `server:admin` |
+| `get_system_servers_by_id_swarm`<br />`GET /api/system/servers/:id/swarm` | 检查一台合格已连接服务器上的 Docker Swarm 成员关系。设 details=true 可从 manager 读取栈、服务副本数、端口、挂载与节点。要求服务器管理权限，因为清点跨越整个集群。只读：不加入节点、不收编栈、不更改服务。worker 需要一条 manager 连接才能清点。不返回环境变量、join 令牌或凭据。 | `server:admin` |
 | `get_system_servers_by_id_tunnels`<br />`GET /api/system/servers/:id/tunnels` | 列出这台服务器已保存的 SSH 端口转发隧道及其当前状态。隧道从本控制器发起，而非 MCP 客户端。 | `server:read`<br />自托管 |
+| `get_system_servers_by_id_usage`<br />`GET /api/system/servers/:id/usage` | 读取这台服务器实测的 CPU、内存与磁盘用量以及可访问的项目。所购磁盘是容量，不是已用字节。不可用的测量为 null。这绝不会开通或唤醒服务器。 | `server:read` |
+| `get_system_servers_by_id_usage_consumers`<br />`GET /api/system/servers/:id/usage/consumers` | 按需检查已连接服务器的消耗方。compute 查看 CPU、内存与宿主进程；disk 按项目查看 Docker 可写层与命名卷。 | `server:read` |
+| `get_system_servers_by_id_usage_history`<br />`GET /api/system/servers/:id/usage/history` | 读取一台已连接服务器存储的 CPU、内存、负载、磁盘、网络与磁盘 I/O 历史，包含每个可读项目的占比、无法解释的余量以及每个区间的头部进程。可选的 from 与 to 为 ISO 时间戳；默认最近 24 小时。没有样本的区间 hasData 为 false。样本保留 30 天。 | `server:read` |
+| `get_system_servers_destinations`<br />`GET /api/system/servers/destinations` | 读取可访问的部署服务器及其能力。用 serverId 把项目放到一台已连接或受管的 Cloud 服务器上。 | `server:list` |
+| `get_system_servers_managed_available`<br />`GET /api/system/servers/managed/available` | 列出通过本安装已连接 Cloud 账号可用的托管服务器。不创建服务器，也不复制项目。用 connectManaged 把选定的服务器加入本组织。 | `server:admin` |
+| `get_system_servers_purchase_providers`<br />`GET /api/system/servers/purchase-providers` | 列出本组织可购买的服务器提供方与区域。 | `server:read` |
 | `get_system_settings`<br />`GET /api/system/settings` | 读取公开的实例设置与安装状态，密钥打码。 | `settings:read`<br />自托管 |
 | `get_system_settings_email`<br />`GET /api/system/settings/email` | 读取实例的邮件投递配置，凭据打码。 | `settings:read`<br />自托管 |
-| `patch_system_compute_clusters_by_id`<br />`PATCH /api/system/compute-clusters/:id` | 用当前修订号更新计算集群的成员与网络。必须先移除运行时才能变更成员；这不是实时的 worker 加入或摘除。 | `server:admin`<br />自托管 |
-| `patch_system_compute_clusters_by_id_storage_backup`<br />`PATCH /api/system/compute-clusters/:id/storage/backup` | 为共享文件配置一个已有的外部备份目标。使用当前存储序号，并保留已配置的目标以使归档保持可恢复。 | `server:admin`<br />自托管 |
-| `patch_system_networks_by_id`<br />`PATCH /api/system/networks/:id` | 用当前修订号整体替换一个原生私有网络的配置。已有的运行时依赖会阻止成员变更。变更配置后重新验证。 | `server:admin`<br />自托管 |
-| `patch_system_networks_preparations_by_preparationId_connections`<br />`PATCH /api/system/networks/preparations/:preparationId/connections` | 用最新序号与新的 requestId 修订一个未完成托管网络准备中允许的服务器到服务器连接。返回替代的准备；检查并应用其新计划。k3s 要求所有选定成员之间双向可达。 | `server:admin`<br />自托管 |
-| `patch_system_servers_by_id`<br />`PATCH /api/system/servers/:id` | 更新这台已登记服务器的名称或 SSH 连接设置。省略的字段保留。修改连接设置后检查可达性。 | `server:write`<br />自托管 |
-| `patch_system_servers_by_id_rate_limit`<br />`PATCH /api/system/servers/:id/rate-limit` | 更新整机级别的 OpenResty 速率限制与白名单。这会影响该服务器上所有路由的流量。 | `server:admin`<br />自托管 |
-| `post_system_check`<br />`POST /api/system/check` | 检查 body.serverId 上的必备软件与组件就绪情况。返回缺失组件与健康消息；不安装它们。 | `server:admin`<br />自托管 |
-| `post_system_compute_clusters`<br />`POST /api/system/compute-clusters` | 由处于同一私有网络上的已登记服务器创建一个计算集群。响应丢失后为同一意图复用 requestId。它只保存成员关系；接着启动其运行时安装。 | `server:admin`<br />自托管 |
-| `post_system_compute_clusters_by_id_runtime`<br />`POST /api/system/compute-clusters/:id/runtime` | 用其当前修订号与稳定的 requestId 在该计算集群上启动持久化的 k3s 安装。安装前检查私有连通性与主机前置条件。返回的是已接受的进度而非完成；轮询 runtime 直到就绪、失败或被打断。需要机群管理权限。 | `server:admin`<br />自托管 |
-| `post_system_compute_clusters_by_id_runtime_retry`<br />`POST /api/system/compute-clusters/:id/runtime/retry` | 用最新的运行时序号恢复一次失败或被打断的 k3s 安装或移除。复用已保存的版本、所有权与操作意图。先检查错误并轮询 runtime 等待完成；不要只因为响应丢失就重试。 | `server:admin`<br />自托管 |
-| `post_system_compute_clusters_by_id_storage`<br />`POST /api/system/compute-clusters/:id/storage` | 在已审阅的集群服务器与专用的空目录上启用持久化与共享存储。安装前置条件但不格式化磁盘。响应丢失后复用 requestId，并跟进已保存的进度。 | `server:admin`<br />自托管 |
-| `post_system_compute_clusters_by_id_storage_retry`<br />`POST /api/system/compute-clusters/:id/storage/retry` | 用其最新序号恢复失败或被打断的存储安装/移除。重试前先检查错误。 | `server:admin`<br />自托管 |
-| `post_system_containers_apply_all`<br />`POST /api/system/containers/apply-all` | 对整个机群的托管容器启动选定的更新或修复意图。目标来自当前清单。轮询 containers/applying 获取进度与失败。 | `server:write`<br />自托管 |
-| `post_system_containers_scan`<br />`POST /api/system/containers/scan` | 侦测整个机群的托管容器版本与健康状态，但不应用更新。 | `server:write`<br />自托管 |
+| `patch_system_compute_clusters_by_id`<br />`PATCH /api/system/compute-clusters/:id` | 用当前修订号更新计算集群的成员与网络。必须先移除运行时才能变更成员；这不是实时的 worker 加入或摘除。 | `server:admin` |
+| `patch_system_compute_clusters_by_id_storage_backup`<br />`PATCH /api/system/compute-clusters/:id/storage/backup` | 为共享文件配置一个已有的外部备份目标。使用当前存储序号，并保留已配置的目标以使归档保持可恢复。 | `server:admin` |
+| `patch_system_networks_by_id`<br />`PATCH /api/system/networks/:id` | 用当前修订号整体替换一个原生私有网络的配置。已有的运行时依赖会阻止成员变更。变更配置后重新验证。 | `server:admin` |
+| `patch_system_networks_preparations_by_preparationId_connections`<br />`PATCH /api/system/networks/preparations/:preparationId/connections` | 用最新序号与新的 requestId 修订一个未完成托管网络准备中允许的服务器到服务器连接。返回替代的准备；检查并应用其新计划。k3s 要求所有选定成员之间双向可达。 | `server:admin` |
+| `patch_system_servers_by_id`<br />`PATCH /api/system/servers/:id` | 更新这台已注册服务器的名称、SSH 连接设置或构建缓存预算（buildCacheBudgetBytes，仅远端部署服务器，需要服务器管理员；null 恢复为磁盘的自动份额）。省略的字段保持不变。修改连接设置后请检查 reachability。 | `server:write` |
+| `patch_system_servers_by_id_managed_outbound`<br />`PATCH /api/system/servers/:id/managed/outbound` | 在明确评审后更改这台托管服务器的出站连接。发送来自 managed/outbound 的 expectedRevision 与 confirm:true。选择一个列出的受管 IP，或一个同时带两类凭据或都不带的自定义公网 IPv4 HTTP/HTTPS 代理。影响每个项目的出站连接；保留互联网策略、入站与路由。凭据绝不返回，也不审计。 | `server:admin` |
+| `patch_system_servers_by_id_managed_ssh`<br />`PATCH /api/system/servers/:id/managed/ssh` | 以显式确认与预期启用状态启用或禁用 SSH。会更改这台服务器上的所有 SSH 用户。 | `server:admin` |
+| `patch_system_servers_by_id_network_settings`<br />`PATCH /api/system/servers/:id/network-settings` | 在评审当前设置后，更改一台受管 Docker 服务器的出站互联网访问与可选的出站主机允许列表。出站变更还需要来自网络读取的 expectedRevision。禁用它会影响每个项目的下载、外部 API 与构建。发送 expectedInternetAccess 与 confirm:true。入站、私有链接与 edge 路由仍由 Openship 与 Oblien 管理。 | `server:admin` |
+| `patch_system_servers_by_id_rate_limit`<br />`PATCH /api/system/servers/:id/rate-limit` | 更新整机级别的 OpenResty 速率限制与白名单。这会影响该服务器上所有路由的流量。 | `server:admin` |
+| `post_system_check`<br />`POST /api/system/check` | 检查 body.serverId 上的必备软件与组件就绪情况。返回缺失组件与健康消息；不安装它们。 | `server:admin` |
+| `post_system_compute_clusters`<br />`POST /api/system/compute-clusters` | 由处于同一私有网络上的已登记服务器创建一个计算集群。响应丢失后为同一意图复用 requestId。它只保存成员关系；接着启动其运行时安装。 | `server:admin` |
+| `post_system_compute_clusters_by_id_runtime`<br />`POST /api/system/compute-clusters/:id/runtime` | 用其当前修订号与稳定的 requestId 在该计算集群上启动持久化的 k3s 安装。安装前检查私有连通性与主机前置条件。返回的是已接受的进度而非完成；轮询 runtime 直到就绪、失败或被打断。需要机群管理权限。 | `server:admin` |
+| `post_system_compute_clusters_by_id_runtime_retry`<br />`POST /api/system/compute-clusters/:id/runtime/retry` | 用最新的运行时序号恢复一次失败或被打断的 k3s 安装或移除。复用已保存的版本、所有权与操作意图。先检查错误并轮询 runtime 等待完成；不要只因为响应丢失就重试。 | `server:admin` |
+| `post_system_compute_clusters_by_id_storage`<br />`POST /api/system/compute-clusters/:id/storage` | 在已审阅的集群服务器与专用的空目录上启用持久化与共享存储。安装前置条件但不格式化磁盘。响应丢失后复用 requestId，并跟进已保存的进度。 | `server:admin` |
+| `post_system_compute_clusters_by_id_storage_retry`<br />`POST /api/system/compute-clusters/:id/storage/retry` | 用其最新序号恢复失败或被打断的存储安装/移除。重试前先检查错误。 | `server:admin` |
+| `post_system_compute_destinations`<br />`POST /api/system/compute-destinations` | 用组织自有的云连接开通一个目的地。提供方可能向已连接账号收费。 | `server:admin` |
+| `post_system_compute_destinations_estimate`<br />`POST /api/system/compute-destinations/estimate` | 为一个已连接云账号估算所在区域的 Linux VM、启动盘与公网 IPv4 价格。 | `server:admin` |
+| `post_system_compute_destinations_machine`<br />`POST /api/system/compute-destinations/machine` | 从拥有这个受管目的地的云账号读取当前 VM。 | `server:admin` |
+| `post_system_compute_destinations_machines`<br />`POST /api/system/compute-destinations/machines` | 浏览一个已连接云账号中的既有虚拟机，用于 SSH 设置。 | `server:admin` |
+| `post_system_compute_destinations_power`<br />`POST /api/system/compute-destinations/power` | 启动或停止一台 OpenShip 管理的 VM。停止会释放其算力分配并中断运行中的服务。 | `server:admin` |
+| `post_system_compute_destinations_remove`<br />`POST /api/system/compute-destinations/remove` | 销毁该目的地及其提供方资源，包括其 VM 磁盘或 Worker。请先搬移工作负载并分离域名。 | `server:admin` |
+| `post_system_compute_destinations_resize`<br />`POST /api/system/compute-destinations/resize` | 更改一个既有目的地的 VM 规格。提供方可能重启机器。 | `server:admin` |
+| `post_system_compute_destinations_retry`<br />`POST /api/system/compute-destinations/retry` | 针对其既有提供方资源，恢复一次失败的目的地操作。 | `server:admin` |
+| `post_system_compute_destinations_sizes`<br />`POST /api/system/compute-destinations/sizes` | 为一个已连接云账号列出所在区域的 VM 规格及其 CPU 与内存。 | `server:admin` |
+| `post_system_compute_destinations_worker_domain`<br />`POST /api/system/compute-destinations/worker/domain` | 在所选 Worker 与 Cloudflare 区域上挂载或分离一个自定义主机名。 | `server:admin` |
+| `post_system_compute_destinations_worker_publish`<br />`POST /api/system/compute-destinations/worker/publish` | 向该组织的 Cloudflare Worker 发布一个打包的 JavaScript 模块或静态资源。 | `server:admin` |
+| `post_system_containers_apply_all`<br />`POST /api/system/containers/apply-all` | 对整个机群的托管容器启动选定的更新或修复意图。目标来自当前清单。轮询 containers/applying 获取进度与失败。 | `server:write` |
+| `post_system_containers_scan`<br />`POST /api/system/containers/scan` | 侦测整个机群的托管容器版本与健康状态，但不应用更新。 | `server:write` |
 | `post_system_edge_untracked_remove`<br />`POST /api/system/edge/untracked/remove` | 在复查确认没有任何项目拥有之后，从边缘移除一个未纳管的主机名。需要实例管理员权限。绝不要用它来修复仍归属某项目的域名。 | `settings:admin`<br />自托管 |
-| `post_system_install`<br />`POST /api/system/install` | 用共享的服务器安装器在 body.serverId 上安装一个具名组件。先读 check。k3s 集群安装请用计算集群运行时工具，它会校验整个集群。 | `server:admin`<br />自托管 |
-| `post_system_install_respond`<br />`POST /api/system/install/respond` | 用其 sessionId 与给出的 action ID 应答一次服务器安装当前的待处理提示。先读 install/session；绝不臆断接管决策。 | `server:admin`<br />自托管 |
-| `post_system_networks`<br />`POST /api/system/networks` | 用发现的私有接口与互不相同的 IPv4 地址登记一个已有的原生私有网络。它不置备提供方网络。响应丢失后复用 requestId，然后验证已保存的网络。 | `server:admin`<br />自托管 |
-| `post_system_networks_by_id_verify`<br />`POST /api/system/networks/:id/verify` | 针对当前修订号启动双向私有网络验证。轮询网络详情直到验证完成并检查其对等报告。提供方防火墙必须已放行探测流量。 | `server:admin`<br />自托管 |
-| `post_system_networks_operations_by_operationId_apply`<br />`POST /api/system/networks/operations/:operationId/apply` | 应用、恢复或回滚由 planHash 标识的确切托管网络计划。先审阅主机变更与提供方防火墙要求。返回已接受的进度；轮询该操作直到落定，重试前先检查失败。 | `server:admin`<br />自托管 |
-| `post_system_networks_plans`<br />`POST /api/system/networks/plans` | 规划一次 OpenShip 托管的 WireGuard 网络变更而不应用它。返回一个会过期的 planHash、主机变更与防火墙要求。同一意图复用 requestId；调用 operations/apply 前先检查计划。 | `server:admin`<br />自托管 |
-| `post_system_networks_preparations`<br />`POST /api/system/networks/preparations` | 为托管 WireGuard 网络启动持久化准备：检查主机并安装缺失的前置条件，然后产出一份待审阅计划。响应丢失后复用 requestId。轮询准备；就绪后检查其 operationId 与计划，再应用网络。 | `server:admin`<br />自托管 |
-| `post_system_remove`<br />`POST /api/system/remove` | 从 body.serverId 上移除一个托管组件。这可能中断正在使用它的工作负载；先读组件就绪情况与移除限制。 | `server:admin`<br />自托管 |
-| `post_system_servers`<br />`POST /api/system/servers` | 用 SSH 连接设置登记一台部署服务器。凭据由既有的服务器操作加密。它不创建云主机；接下来测试连接并检查前置条件。 | `server:write`<br />自托管 |
-| `post_system_servers_by_id_containers_scan`<br />`POST /api/system/servers/:id/containers/scan` | 刷新这台服务器的托管容器版本与健康，但不应用变更。 | `server:write`<br />自托管 |
-| `post_system_servers_by_id_exec`<br />`POST /api/system/servers/:id/exec` | 在这台服务器的主机上运行 shell 命令并返回其退出码与合并输出。由 `sh -c` 解释，因此管道与重定向有效；stderr 合并进来。会超时（默认 30s，最大 120s）并截断大输出。用它检查或修复服务器；能由只读端点回答的问题请优先用只读端点。 | `server:admin`<br />自托管 |
+| `post_system_install`<br />`POST /api/system/install` | 用共享的服务器安装器在 body.serverId 上安装一个具名组件。先读 check。k3s 集群安装请用计算集群运行时工具，它会校验整个集群。 | `server:admin` |
+| `post_system_install_respond`<br />`POST /api/system/install/respond` | 用其 sessionId 与给出的 action ID 应答一次服务器安装当前的待处理提示。先读 install/session；绝不臆断接管决策。 | `server:admin` |
+| `post_system_networks`<br />`POST /api/system/networks` | 用发现的私有接口与互不相同的 IPv4 地址登记一个已有的原生私有网络。它不置备提供方网络。响应丢失后复用 requestId，然后验证已保存的网络。 | `server:admin` |
+| `post_system_networks_by_id_verify`<br />`POST /api/system/networks/:id/verify` | 针对当前修订号启动双向私有网络验证。轮询网络详情直到验证完成并检查其对等报告。提供方防火墙必须已放行探测流量。 | `server:admin` |
+| `post_system_networks_operations_by_operationId_apply`<br />`POST /api/system/networks/operations/:operationId/apply` | 应用、恢复或回滚由 planHash 标识的确切托管网络计划。先审阅主机变更与提供方防火墙要求。返回已接受的进度；轮询该操作直到落定，重试前先检查失败。 | `server:admin` |
+| `post_system_networks_plans`<br />`POST /api/system/networks/plans` | 规划一次 OpenShip 托管的 WireGuard 网络变更而不应用它。返回一个会过期的 planHash、主机变更与防火墙要求。同一意图复用 requestId；调用 operations/apply 前先检查计划。 | `server:admin` |
+| `post_system_networks_preparations`<br />`POST /api/system/networks/preparations` | 为托管 WireGuard 网络启动持久化准备：检查主机并安装缺失的前置条件，然后产出一份待审阅计划。响应丢失后复用 requestId。轮询准备；就绪后检查其 operationId 与计划，再应用网络。 | `server:admin` |
+| `post_system_provider_resources_vm_power`<br />`POST /api/system/provider-resources/vm/power` | 启动或停止提供方授权中所选的 VM。 | `server:admin` |
+| `post_system_provider_resources_vm_power_state`<br />`POST /api/system/provider-resources/vm/power-state` | 读取一台已连接 VM 的电源状态与已同意的控制项。 | `server:admin` |
+| `post_system_remove`<br />`POST /api/system/remove` | 从 body.serverId 上移除一个托管组件。这可能中断正在使用它的工作负载；先读组件就绪情况与移除限制。 | `server:admin` |
+| `post_system_servers`<br />`POST /api/system/servers` | 用 SSH 设置或一条属于本组织、先前已授权的 Oblien VM 连接接入一台部署服务器。 | `server:write` |
+| `post_system_servers_by_id_containers_scan`<br />`POST /api/system/servers/:id/containers/scan` | 刷新这台服务器的托管容器版本与健康，但不应用变更。 | `server:write` |
+| `post_system_servers_by_id_ensure`<br />`POST /api/system/servers/:id/ensure` | 为一台已订阅的托管 Cloud 服务器排队幂等的开通或恢复。检查提供方权益并保留既有数据。Docker 与 bare 项目复用这台服务器。轮询 server get 以获取操作进度。 | `server:write` |
+| `post_system_servers_by_id_exec`<br />`POST /api/system/servers/:id/exec` | 在这台服务器的主机上运行 shell 命令并返回其退出码与合并输出。由 `sh -c` 解释，因此管道与重定向有效；stderr 合并进来。会超时（默认 30s，最大 120s）并截断大输出。用它检查或修复服务器；能由只读端点回答的问题请优先用只读端点。 | `server:admin` |
 | `post_system_servers_by_id_github_connect`<br />`POST /api/system/servers/:id/github/connect` | 在这台部署服务器上启动 GitHub 设备授权。把返回的用户码与 URL 出示给用户，然后轮询该服务器的 GitHub 连接。 | `server:write`<br />自托管 |
-| `post_system_servers_by_id_modules_by_module_apply`<br />`POST /api/system/servers/:id/modules/:module/apply` | 通过其托管的迁移工作流对该原生服务器模块应用可用更新。先读 modules 并检查结果中的 pendingConsent；返回一个同意请求不代表更新已完成。 | `server:write`<br />自托管 |
-| `post_system_servers_by_id_modules_scan`<br />`POST /api/system/servers/:id/modules/scan` | 刷新这台服务器上的原生模块版本与可用迁移信息。不应用更新。 | `server:write`<br />自托管 |
-| `post_system_servers_by_id_network_inspect`<br />`POST /api/system/servers/:id/network/inspect` | 通过 SSH 检查这台服务器实际的网络接口、私有 IPv4 地址、MTU 与机器身份。不改变网络。登记原生私有网络时使用该观测。 | `server:admin`<br />自托管 |
-| `post_system_servers_by_id_ports_scan`<br />`POST /api/system/servers/:id/ports/scan` | 检查服务器上对外的监听端口。返回协议、地址、进程与已知服务信息，不改变监听器。 | `server:read`<br />自托管 |
+| `post_system_servers_by_id_managed_boot_logs`<br />`POST /api/system/servers/:id/managed/boot-logs` | 读取托管服务器启动日志的一段有界尾部。要求服务器管理员；日志可能包含应用输出。 | `server:admin` |
+| `post_system_servers_by_id_managed_runtime_api_credential`<br />`POST /api/system/servers/:id/managed/runtime-api/credential` | 显示当前的仅限工作区 Runtime API 凭据。要求服务器管理员与确认。不启用该服务，也不签发账号/命名空间令牌。 | `server:admin` |
+| `post_system_servers_by_id_managed_runtime_api_enable`<br />`POST /api/system/servers/:id/managed/runtime-api/enable` | 启用 Openship 用于部署与服务器管理的 Runtime API。要求服务器管理员与生效中的服务器权益。 | `server:admin` |
+| `post_system_servers_by_id_managed_runtime_api_rotate`<br />`POST /api/system/servers/:id/managed/runtime-api/rotate` | 在评审当前修订版本后轮换 Runtime API 凭据。会使既有令牌与会话失效。陈旧的修订版本无法重复一次成功的轮换。 | `server:admin` |
+| `post_system_servers_by_id_managed_ssh_connection`<br />`POST /api/system/servers/:id/managed/ssh/connection` | 为这台托管服务器签发一条短时效 SSH 连接。要求服务器管理员与确认。请把它的密码当作机密对待。 | `server:admin` |
+| `post_system_servers_by_id_managed_workloads`<br />`POST /api/system/servers/:id/managed/workloads` | 在这台服务器上创建一个停止状态的手动原生进程。响应不确定时复用同一个幂等键。命令与环境仅管理员可设，且不审计。创建后请显式启动它。 | `server:admin` |
+| `post_system_servers_by_id_managed_workloads_control`<br />`POST /api/system/servers/:id/managed/workloads/control` | 启动、停止或删除一个由服务器控件创建的手动进程。需要确认。项目与平台进程必须使用它们自己的生命周期控件。 | `server:admin` |
+| `post_system_servers_by_id_managed_workloads_logs`<br />`POST /api/system/servers/:id/managed/workloads/logs` | 读取这台托管服务器上一个进程的有界日志。要求服务器管理员。进程 ID 限定于该服务器。 | `server:admin` |
+| `post_system_servers_by_id_modules_by_module_apply`<br />`POST /api/system/servers/:id/modules/:module/apply` | 通过其托管的迁移工作流对该原生服务器模块应用可用更新。先读 modules 并检查结果中的 pendingConsent；返回一个同意请求不代表更新已完成。 | `server:write` |
+| `post_system_servers_by_id_modules_scan`<br />`POST /api/system/servers/:id/modules/scan` | 刷新这台服务器上的原生模块版本与可用迁移信息。不应用更新。 | `server:write` |
+| `post_system_servers_by_id_network_inspect`<br />`POST /api/system/servers/:id/network/inspect` | 通过 SSH 检查这台服务器实际的网络接口、私有 IPv4 地址、MTU 与机器身份。不改变网络。登记原生私有网络时使用该观测。 | `server:admin` |
+| `post_system_servers_by_id_ports_scan`<br />`POST /api/system/servers/:id/ports/scan` | 通过这台服务器的执行连接检查监听端口。返回协议、绑定地址与进程，不改动监听器。托管 Cloud 的监听器位于服务器内部；公网访问由提供方网络与项目路由控制。 | `server:read` |
+| `post_system_servers_by_id_resize`<br />`POST /api/system/servers/:id/resize` | 用其预览修订版本、幂等键与重启确认，应用一次已评审的托管服务器规格调整。保留容器恢复检查点并等待部署。轮询 server get 以确认完成。 | `server:admin` |
+| `post_system_servers_by_id_retry`<br />`POST /api/system/servers/:id/retry` | 重试这台托管服务器失败的生命周期操作。复用其提供方身份与已保存的恢复检查点。先检查错误，再轮询 server get 获取进度。 | `server:admin` |
+| `post_system_servers_by_id_security_apply`<br />`POST /api/system/servers/:id/security/apply` | 应用一个经明确评审的主机补丁令牌。会重新校验确切的方案并返回一个服务器运行 ID；内核安装可能仍需要重启。 | `server:admin` |
+| `post_system_servers_by_id_security_check`<br />`POST /api/system/servers/:id/security/check` | 用有界命令，对照签名的安全公告规则检查该客户的 Ubuntu 主机。不安装软件包。 | `server:admin` |
+| `post_system_servers_by_id_security_plan`<br />`POST /api/system/servers/:id/security/plan` | 刷新软件包索引并准备一份会过期的主机安全补丁方案。在应用其令牌之前，请评审所有软件包变更与服务中断。 | `server:admin` |
+| `post_system_servers_by_id_swarm_connect`<br />`POST /api/system/servers/:id/swarm/connect` | 把一个既有 Swarm manager 连接为项目部署目标。校验集群身份，不创建、加入、升级或收编节点或栈。要求 fleet 管理权限。 | `server:admin` |
 | `post_system_servers_by_id_tunnels`<br />`POST /api/system/servers/:id/tunnels` | 保存一个 SSH 端口转发隧道配置。另行启动它；其本地绑定地址属于该控制器。 | `server:write`<br />自托管 |
 | `post_system_servers_by_id_tunnels_by_tunnelId_start`<br />`POST /api/system/servers/:id/tunnels/:tunnelId/start` | 在 Openship 控制器上启动这条已保存的隧道并返回其本地地址。读隧道列表以检查状态。 | `server:write`<br />自托管 |
 | `post_system_servers_by_id_tunnels_by_tunnelId_stop`<br />`POST /api/system/servers/:id/tunnels/:tunnelId/stop` | 停止这条控制器侧的 SSH 隧道，同时保留其已保存的配置。 | `server:write`<br />自托管 |
-| `post_system_test_connection`<br />`POST /api/system/test-connection` | 在登记服务器之前测试草稿 SSH 连接设置。不保存服务器，也不安装组件。 | `server:write`<br />自托管 |
+| `post_system_servers_managed`<br />`POST /api/system/servers/managed` | 创建一个托管 Cloud 服务器身份。项目共享其所购容量，并使用 Docker 或 bare 运行时。这不会收费或开通。请在计费中订阅这台服务器，然后 ensure 它。管理部署请使用返回的 serverId。 | `server:admin` |
+| `post_system_servers_managed_connect`<br />`POST /api/system/servers/managed/connect` | 把一台既有托管 Cloud 服务器连接到这个自托管组织。校验 Cloud 服务器管理权并固定其账号身份。返回用于部署的本地 serverId；不复制任何项目或订阅。 | `server:admin` |
+| `post_system_test_connection`<br />`POST /api/system/test-connection` | 在登记服务器之前测试草稿 SSH 连接设置。不保存服务器，也不安装组件。 | `server:write` |
+| `put_system_servers_by_id_edge_pages`<br />`PUT /api/system/servers/:id/edge-pages` | 设置这台服务器的默认错误 HTML，以及为未匹配主机名或直接 IP 请求提供的回退页。项目与主机名级覆盖仍比这些默认值更具体。 | `server:admin` |
+| `put_system_servers_by_id_managed_ssh_key`<br />`PUT /api/system/servers/:id/managed/ssh/key` | 替换这台服务器上 root 的授权公钥。只接受一个 OpenSSH 公钥；绝不接受私钥。需要确认。 | `server:admin` |
+| `put_system_servers_by_id_managed_ssh_password`<br />`PUT /api/system/servers/:id/managed/ssh/password` | 设置这台托管服务器上 root 的 SSH 密码。需要确认。密码绝不返回，也不审计。 | `server:admin` |
+
 ### updates
 
 | 工具与 HTTP 路由 | 描述 | 权限 |
 | --- | --- | --- |
 | `get_updates`<br />`GET /api/updates` | 列出该组织的更新状态（应用、项目、self-app、webmail）。?behind=1 过滤出有更新可用的项。 | `updates:read` |
+| `get_updates_advisories`<br />`GET /api/updates/advisories` | 从当前缓存的观测中读取共享的发布/安全订阅源与已授权工作区的发现。不执行容器命令；遵循订阅源轮询与退避。 | `updates:read` |
+| `get_updates_by_projectId_security`<br />`GET /api/updates/:projectId/security` | 把经过核验的安全通告与已部署镜像回执，以及有界、隔离的运行时版本检查相匹配。不部署。 | `project:read` |
+| `get_updates_security_policy`<br />`GET /api/updates/security/policy` | 读取工作区的运行时安全通告检查设置，以及该账号能否修改它。 | `updates:read` |
 | `post_updates_by_projectId_apply`<br />`POST /api/updates/:projectId/apply` | 把可用更新应用到一个项目/应用（强拉镜像 tag、重新部署，部署前备份）。 | `project:write` |
+| `post_updates_by_projectId_runtime`<br />`POST /api/updates/:projectId/runtime` | 刷新已发布的运行时镜像，并在活动 commit 上重建所选服务，不升级应用代码。省略 serviceIds 则更新整个项目。 | `project:write` |
+| `post_updates_by_projectId_runtime_check`<br />`POST /api/updates/:projectId/runtime/check` | 对照其当前镜像仓库摘要，检查已配置的镜像标签与记录的构建基底。不部署。 | `project:read` |
+| `post_updates_by_projectId_runtime_source`<br />`POST /api/updates/:projectId/runtime/source` | 从部署分支读取字面的 Dockerfile 或 Compose 镜像引用。要求仓库源访问权。 | `project:read` |
+| `post_updates_by_projectId_runtime_source_preview`<br />`POST /api/updates/:projectId/runtime/source/preview` | 针对一个确切的 Git commit 预览一处源镜像变更。不写入，也不部署。 | `project:read` |
+| `post_updates_by_projectId_runtime_source_publish`<br />`POST /api/updates/:projectId/runtime/source/publish` | 为一处已评审的源镜像变更创建一个 GitHub 草稿 PR。要求项目写权限与仓库/文件写权限。绝不合并或部署。 | `project:write` |
+| `post_updates_by_projectId_security_apply`<br />`POST /api/updates/:projectId/security/apply` | 通过既有部署流水线刷新受影响的运行时。受理之前会重新检查该通告与活动部署。 | `project:write` |
+| `post_updates_by_projectId_security_check`<br />`POST /api/updates/:projectId/security/check` | 刷新该项目隔离的运行时观测，并与经过核验的安全通告比较。不部署，也不绕过 GitHub 订阅源退避。 | `project:read` |
 | `post_updates_scan`<br />`POST /api/updates/scan` | 对该组织的项目/应用触发一次全新的更新扫描。 | `updates:write` |
+| `put_updates_by_projectId_security_policy`<br />`PUT /api/updates/:projectId/security/policy` | 选择加入或退出该项目自动、签名、经核验的镜像安全刷新。默认关闭。 | `project:write` |
+| `put_updates_security_policy`<br />`PUT /api/updates/security/policy` | 为该工作区启用或禁用运行时安全通告检查。只有所有者与管理员可以更改此设置。 | `updates:write` |
 
 ## 仅 HTTP 路由
 
@@ -553,13 +793,67 @@ description: 生成的工具描述、API 映射、可用性以及有意仅限 HT
 
 | HTTP 路由 | 为什么它不是 MCP 工具 |
 | --- | --- |
+| `GET /` | 仅 API 实例的浏览器落地页。 |
 | `GET /.well-known/oauth-authorization-server` | 认证、凭据发放或 MCP 传输。这些模块无法成为工具。 |
 | `GET /.well-known/oauth-authorization-server/api/mcp` | 认证、凭据发放或 MCP 传输。这些模块无法成为工具。 |
 | `GET /.well-known/oauth-authorization-server/api/proxy/api/mcp` | 认证、凭据发放或 MCP 传输。这些模块无法成为工具。 |
 | `GET /.well-known/oauth-protected-resource` | 认证、凭据发放或 MCP 传输。这些模块无法成为工具。 |
 | `GET /.well-known/oauth-protected-resource/api/mcp` | 认证、凭据发放或 MCP 传输。这些模块无法成为工具。 |
 | `GET /.well-known/oauth-protected-resource/api/proxy/api/mcp` | 认证、凭据发放或 MCP 传输。这些模块无法成为工具。 |
-| `GET /api/analytics/usage/stream` | 实时进度的 SSE 传输。通过 MCP 使用该资源的 JSON 状态/日志工具，或用已认证的 HTTP 客户端进行流式读取。 |
+| `GET /accept-invite/:id` | 仅 API 实例的浏览器落地页。 |
+| `GET /api/actions/oidc/.well-known/openid-configuration` | 公开的 OIDC 发现与 RSA 验证密钥不包含任何凭据或租户数据。 |
+| `GET /api/actions/oidc/jwks` | 公开的 OIDC 发现与 RSA 验证密钥不包含任何凭据或租户数据。 |
+| `GET /api/actions/oidc/token` | 要求一个绑定用途的任务能力，并在签发五分钟时效的身份之前重新核对运行中的任务、执行者、审批、目的地与 id 令牌权限。 |
+| `GET /api/actions/runtime/_apis/artifactcache/cache` | 认证一个会过期、绑定用途的 Actions 任务能力，并重新核对已保存的执行者与组织；不接受用户会话或提供方密钥。 |
+| `POST /api/actions/runtime/_apis/artifactcache/caches` | 认证一个会过期、绑定用途的 Actions 任务能力，并重新核对已保存的执行者与组织；不接受用户会话或提供方密钥。 |
+| `PATCH /api/actions/runtime/_apis/artifactcache/caches/:id` | 认证一个会过期、绑定用途的 Actions 任务能力，并重新核对已保存的执行者与组织；不接受用户会话或提供方密钥。 |
+| `POST /api/actions/runtime/_apis/artifactcache/caches/:id` | 认证一个会过期、绑定用途的 Actions 任务能力，并重新核对已保存的执行者与组织；不接受用户会话或提供方密钥。 |
+| `GET /api/actions/runtime/objects/:id` | 认证一个会过期、绑定用途的 Actions 任务能力，并重新核对已保存的执行者与组织；不接受用户会话或提供方密钥。 |
+| `PUT /api/actions/runtime/objects/:id` | 认证一个会过期、绑定用途的 Actions 任务能力，并重新核对已保存的执行者与组织；不接受用户会话或提供方密钥。 |
+| `POST /api/actions/runtime/twirp/github.actions.results.api.v1.ArtifactService/CreateArtifact` | 认证一个会过期、绑定用途的 Actions 任务能力，并重新核对已保存的执行者与组织；不接受用户会话或提供方密钥。 |
+| `POST /api/actions/runtime/twirp/github.actions.results.api.v1.ArtifactService/DeleteArtifact` | 认证一个会过期、绑定用途的 Actions 任务能力，并重新核对已保存的执行者与组织；不接受用户会话或提供方密钥。 |
+| `POST /api/actions/runtime/twirp/github.actions.results.api.v1.ArtifactService/FinalizeArtifact` | 认证一个会过期、绑定用途的 Actions 任务能力，并重新核对已保存的执行者与组织；不接受用户会话或提供方密钥。 |
+| `POST /api/actions/runtime/twirp/github.actions.results.api.v1.ArtifactService/GetSignedArtifactURL` | 认证一个会过期、绑定用途的 Actions 任务能力，并重新核对已保存的执行者与组织；不接受用户会话或提供方密钥。 |
+| `POST /api/actions/runtime/twirp/github.actions.results.api.v1.ArtifactService/ListArtifacts` | 认证一个会过期、绑定用途的 Actions 任务能力，并重新核对已保存的执行者与组织；不接受用户会话或提供方密钥。 |
+| `POST /api/actions/runtime/twirp/github.actions.results.api.v1.CacheService/CreateCacheEntry` | 认证一个会过期、绑定用途的 Actions 任务能力，并重新核对已保存的执行者与组织；不接受用户会话或提供方密钥。 |
+| `POST /api/actions/runtime/twirp/github.actions.results.api.v1.CacheService/FinalizeCacheEntryUpload` | 认证一个会过期、绑定用途的 Actions 任务能力，并重新核对已保存的执行者与组织；不接受用户会话或提供方密钥。 |
+| `POST /api/actions/runtime/twirp/github.actions.results.api.v1.CacheService/GetCacheEntryDownloadURL` | 认证一个会过期、绑定用途的 Actions 任务能力，并重新核对已保存的执行者与组织；不接受用户会话或提供方密钥。 |
+| `GET /api/affiliates` | 个人推荐收益与现金提现申请在推荐（Referral）页面管理。 |
+| `POST /api/affiliates/enroll` | 个人推荐收益与现金提现申请在推荐（Referral）页面管理。 |
+| `GET /api/affiliates/offers` | 个人推荐收益与现金提现申请在推荐（Referral）页面管理。 |
+| `POST /api/affiliates/offers` | 个人推荐收益与现金提现申请在推荐（Referral）页面管理。 |
+| `POST /api/affiliates/offers/delete` | 个人推荐收益与现金提现申请在推荐（Referral）页面管理。 |
+| `POST /api/affiliates/offers/revoke` | 个人推荐收益与现金提现申请在推荐（Referral）页面管理。 |
+| `POST /api/affiliates/payout-destination` | 个人推荐收益与现金提现申请在推荐（Referral）页面管理。 |
+| `GET /api/affiliates/payouts` | 个人推荐收益与现金提现申请在推荐（Referral）页面管理。 |
+| `POST /api/affiliates/payouts` | 个人推荐收益与现金提现申请在推荐（Referral）页面管理。 |
+| `POST /api/affiliates/payouts/cancel` | 个人推荐收益与现金提现申请在推荐（Referral）页面管理。 |
+| `GET /api/affiliates/referrals` | 个人推荐收益与现金提现申请在推荐（Referral）页面管理。 |
+| `GET /api/affiliates/referrals/payments` | 个人推荐收益与现金提现申请在推荐（Referral）页面管理。 |
+| `GET /api/analytics/usage/stream` | 实时进度的 SSE 传输。请通过 MCP 使用该资源的 JSON 状态/日志工具，或用已认证的 HTTP 客户端进行流式读取。 |
+| `POST /api/assistant/automation-activation` | 由用户审批已保存的自动化修订。代理只提供只读的激活审查。 |
+| `GET /api/assistant/callback` | 用户会话的助手控制与原生代理认证。代理使用常规的 /api/mcp 端点，而不是递归的助手工具。 |
+| `GET /api/assistant/conversations` | 用户会话的助手控制与原生代理认证。代理使用常规的 /api/mcp 端点，而不是递归的助手工具。 |
+| `POST /api/assistant/conversations` | 用户会话的助手控制与原生代理认证。代理使用常规的 /api/mcp 端点，而不是递归的助手工具。 |
+| `DELETE /api/assistant/conversations/:id` | 用户会话的助手控制与原生代理认证。代理使用常规的 /api/mcp 端点，而不是递归的助手工具。 |
+| `GET /api/assistant/conversations/:id` | 用户会话的助手控制与原生代理认证。代理使用常规的 /api/mcp 端点，而不是递归的助手工具。 |
+| `POST /api/assistant/conversations/:id/activity` | 用户会话的助手控制与原生代理认证。代理使用常规的 /api/mcp 端点，而不是递归的助手工具。 |
+| `GET /api/assistant/conversations/:id/history` | 用户会话的助手控制与原生代理认证。代理使用常规的 /api/mcp 端点，而不是递归的助手工具。 |
+| `POST /api/assistant/conversations/:id/messages` | 用户会话的助手控制与原生代理认证。代理使用常规的 /api/mcp 端点，而不是递归的助手工具。 |
+| `POST /api/assistant/conversations/:id/respond` | 用户会话的助手控制与原生代理认证。代理使用常规的 /api/mcp 端点，而不是递归的助手工具。 |
+| `POST /api/assistant/conversations/:id/stop` | 用户会话的助手控制与原生代理认证。代理使用常规的 /api/mcp 端点，而不是递归的助手工具。 |
+| `POST /api/assistant/conversations/:id/turns` | 用户会话的助手控制与原生代理认证。代理使用常规的 /api/mcp 端点，而不是递归的助手工具。 |
+| `POST /api/assistant/custom-api` | 用户会话的助手控制与原生代理认证。代理使用常规的 /api/mcp 端点，而不是递归的助手工具。 |
+| `POST /api/assistant/disable` | 用户会话的助手控制与原生代理认证。代理使用常规的 /api/mcp 端点，而不是递归的助手工具。 |
+| `POST /api/assistant/enable` | 用户会话的助手控制与原生代理认证。代理使用常规的 /api/mcp 端点，而不是递归的助手工具。 |
+| `GET /api/assistant/providers` | 用户会话的助手控制与原生代理认证。代理使用常规的 /api/mcp 端点，而不是递归的助手工具。 |
+| `GET /api/assistant/providers/:provider` | 用户会话的助手控制与原生代理认证。代理使用常规的 /api/mcp 端点，而不是递归的助手工具。 |
+| `PATCH /api/assistant/providers/:provider` | 用户会话的助手控制与原生代理认证。代理使用常规的 /api/mcp 端点，而不是递归的助手工具。 |
+| `POST /api/assistant/providers/:provider/auth` | 用户会话的助手控制与原生代理认证。代理使用常规的 /api/mcp 端点，而不是递归的助手工具。 |
+| `POST /api/assistant/providers/:provider/auth/step` | 用户会话的助手控制与原生代理认证。代理使用常规的 /api/mcp 端点，而不是递归的助手工具。 |
+| `POST /api/assistant/providers/:provider/logout` | 用户会话的助手控制与原生代理认证。代理使用常规的 /api/mcp 端点，而不是递归的助手工具。 |
+| `POST /api/assistant/providers/:provider/setup` | 用户会话的助手控制与原生代理认证。代理使用常规的 /api/mcp 端点，而不是递归的助手工具。 |
+| `GET /api/assistant/status` | 用户会话的助手控制与原生代理认证。代理使用常规的 /api/mcp 端点，而不是递归的助手工具。 |
 | `GET /api/auth/*` | 认证、凭据发放或 MCP 传输。这些模块无法成为工具。 |
 | `POST /api/auth/*` | 认证、凭据发放或 MCP 传输。这些模块无法成为工具。 |
 | `GET /api/auth/callback/github` | 认证、凭据发放或 MCP 传输。这些模块无法成为工具。 |
@@ -580,17 +874,50 @@ description: 生成的工具描述、API 映射、可用性以及有意仅限 HT
 | `POST /api/auth/organization/remove-member` | 认证、凭据发放或 MCP 传输。这些模块无法成为工具。 |
 | `POST /api/auth/organization/update-member-role` | 认证、凭据发放或 MCP 传输。这些模块无法成为工具。 |
 | `POST /api/auth/sign-up/*` | 认证、凭据发放或 MCP 传输。这些模块无法成为工具。 |
-| `GET /api/backup-restores/:restoreId/stream` | 实时进度的 SSE 传输。通过 MCP 使用该资源的 JSON 状态/日志工具，或用已认证的 HTTP 客户端进行流式读取。 |
-| `GET /api/backup-runs/:runId/stream` | 实时进度的 SSE 传输。通过 MCP 使用该资源的 JSON 状态/日志工具，或用已认证的 HTTP 客户端进行流式读取。 |
+| `GET /api/backup-restores/:restoreId/stream` | 实时进度的 SSE 传输。请通过 MCP 使用该资源的 JSON 状态/日志工具，或用已认证的 HTTP 客户端进行流式读取。 |
+| `GET /api/backup-runs/:runId/stream` | 实时进度的 SSE 传输。请通过 MCP 使用该资源的 JSON 状态/日志工具，或用已认证的 HTTP 客户端进行流式读取。 |
+| `POST /api/billing/actions/checkout` | 发起一笔预付费的浏览器付款。购买可用时，请在 Actions → Budget 中完成付款。 |
+| `POST /api/billing/actions/checkout/resume` | 恢复最初的预付费浏览器结账。请在 Actions → Budget 中完成付款。 |
+| `GET /api/billing/actions/purchase` | 用经过核验的提供方回执核对一笔浏览器付款。付款恢复请使用 Actions → Budget。 |
 | `POST /api/billing/cancel` | 付费订阅续订由账号属主在 设置 → 计费 中管理；MCP 只暴露最终的订阅状态。 |
 | `GET /api/billing/checkout` | 浏览器结账配置；用计费读取工具查看套餐，并在 设置 → 计费 中完成购买。 |
+| `POST /api/billing/checkout/cancel` | 取消一笔未完成的托管付款并释放其容量预留。财务操作在计费中完成。 |
+| `POST /api/billing/checkout/resume` | 使用其原始报价与身份恢复一笔已付费的浏览器结账。请在计费中完成付款。 |
+| `POST /api/billing/manage/cancel` | 付费的管理订阅在 Billing → Your infrastructure 中授权。 |
+| `POST /api/billing/manage/change` | 付费的管理订阅在 Billing → Your infrastructure 中授权。 |
+| `POST /api/billing/manage/change/cancel` | 管理计费变更需要用户确认。 |
+| `POST /api/billing/manage/checkout` | 付费的管理订阅在 Billing → Your infrastructure 中授权。 |
+| `POST /api/billing/manage/checkout/cancel` | 付费的管理订阅在 Billing → Your infrastructure 中授权。 |
+| `POST /api/billing/manage/checkout/resume` | 管理计费变更需要用户确认。 |
+| `POST /api/billing/manage/portal` | 付费的管理订阅在 Billing → Your infrastructure 中授权。 |
+| `POST /api/billing/manage/resume` | 付费的管理订阅在 Billing → Your infrastructure 中授权。 |
+| `POST /api/billing/manage/trial` | 开始一次性的 Manage 试用要求工作区所有者本人。 |
+| `POST /api/billing/namespace-link` | 为已登录的工作区计费管理员提供的一次性浏览器交接。 |
+| `POST /api/billing/namespace-purchase` | 面向单个命名空间的服务器到服务器购买，由一份短时效的、合作方签发的订单票据授权。 |
 | `POST /api/billing/oblien-webhook` | Oblien Webhook——通过 X-Webhook-Signature 校验，而非用户会话 |
 | `GET /api/billing/plans` | 公开定价端点——在认证之前由营销站 + 注册流程读取 |
 | `POST /api/billing/portal` | 创建账号的计费门户（billing-portal）会话。打开 设置 → 计费 管理支付信息。 |
+| `POST /api/billing/provider-reports/import` | 提供方账单导入要求管理员选择一个已选择加入的账号与报告月份。 |
 | `POST /api/billing/resume` | 付费订阅续订由账号属主在 设置 → 计费 中管理；MCP 只暴露最终的订阅状态。 |
 | `POST /api/billing/subscription` | 发起付费的浏览器结账。购买与支付授权在 设置 → 计费 中完成。 |
+| `POST /api/billing/subscription/change` | 确认一次付费的订阅变更与服务器重启。付款授权与重启同意在计费中完成。 |
+| `POST /api/billing/subscription/change/cancel` | 在计费中取消一条待处理的财务变更；MCP 只暴露其结果状态。 |
 | `POST /api/billing/topup` | 发起付费的浏览器结账。在 设置 → 计费 中购买点数；MCP 可以列出点数包价格与当前余额。 |
 | `POST /api/billing/webhook/stripe` | 已退役的 Stripe 端点——永远返回 410，没有任何计费变更 |
+| `POST /api/chat-apps` | 机器人凭据、连接器变更与账号同意需要用户的会话。代理可以查看限定范围的连接状态并准备设置指引。 |
+| `DELETE /api/chat-apps/:id` | 机器人凭据、连接器变更与账号同意需要用户的会话。代理可以查看限定范围的连接状态并准备设置指引。 |
+| `PATCH /api/chat-apps/:id` | 机器人凭据、连接器变更与账号同意需要用户的会话。代理可以查看限定范围的连接状态并准备设置指引。 |
+| `PUT /api/chat-apps/:id/assistant` | 机器人凭据、连接器变更与账号同意需要用户的会话。代理可以查看限定范围的连接状态并准备设置指引。 |
+| `PATCH /api/chat-apps/:id/assistant-policy` | 机器人凭据、连接器变更与账号同意需要用户的会话。代理可以查看限定范围的连接状态并准备设置指引。 |
+| `POST /api/chat-apps/:id/commands/sync` | 机器人凭据、连接器变更与账号同意需要用户的会话。代理可以查看限定范围的连接状态并准备设置指引。 |
+| `GET /api/chat-apps/:id/configuration` | 机器人凭据、连接器变更与账号同意需要用户的会话。代理可以查看限定范围的连接状态并准备设置指引。 |
+| `PUT /api/chat-apps/:id/configuration` | 机器人凭据、连接器变更与账号同意需要用户的会话。代理可以查看限定范围的连接状态并准备设置指引。 |
+| `PATCH /api/chat-apps/:id/purpose` | 机器人凭据、连接器变更与账号同意需要用户的会话。代理可以查看限定范围的连接状态并准备设置指引。 |
+| `POST /api/chat-apps/:id/unlink` | 机器人凭据、连接器变更与账号同意需要用户的会话。代理可以查看限定范围的连接状态并准备设置指引。 |
+| `GET /api/chat-apps/callback` | 机器人凭据、连接器变更与账号同意需要用户的会话。代理可以查看限定范围的连接状态并准备设置指引。 |
+| `POST /api/chat-apps/pairing` | 机器人凭据、连接器变更与账号同意需要用户的会话。代理可以查看限定范围的连接状态并准备设置指引。 |
+| `POST /api/chat-apps/pairing/complete` | 机器人凭据、连接器变更与账号同意需要用户的会话。代理可以查看限定范围的连接状态并准备设置指引。 |
+| `POST /api/chat-apps/webhooks/:id` | 机器人凭据、连接器变更与账号同意需要用户的会话。代理可以查看限定范围的连接状态并准备设置指引。 |
 | `GET /api/cloud/account` | 内部云端中继或浏览器凭据交接。请改用已认证的项目、域名、GitHub、分析与云端状态工具。 |
 | `POST /api/cloud/analytics` | 内部云端中继或浏览器凭据交接。请改用已认证的项目、域名、GitHub、分析与云端状态工具。 |
 | `POST /api/cloud/connect-authorize` | 内部云端中继或浏览器凭据交接。请改用已认证的项目、域名、GitHub、分析与云端状态工具。 |
@@ -598,6 +925,7 @@ description: 生成的工具描述、API 映射、可用性以及有意仅限 HT
 | `GET /api/cloud/connect-handoff` | 内部云端中继或浏览器凭据交接。请改用已认证的项目、域名、GitHub、分析与云端状态工具。 |
 | `GET /api/cloud/connect-poll` | 内部云端中继或浏览器凭据交接。请改用已认证的项目、域名、GitHub、分析与云端状态工具。 |
 | `GET /api/cloud/desktop-handoff` | 内部云端中继或浏览器凭据交接。请改用已认证的项目、域名、GitHub、分析与云端状态工具。 |
+| `POST /api/cloud/device-authorize` | 内部云端中继或浏览器凭据交接。请改用已认证的项目、域名、GitHub、分析与云端状态工具。 |
 | `POST /api/cloud/disconnect` | 内部云端中继或浏览器凭据交接。请改用已认证的项目、域名、GitHub、分析与云端状态工具。 |
 | `POST /api/cloud/edge-proxy` | 内部云端中继或浏览器凭据交接。请改用已认证的项目、域名、GitHub、分析与云端状态工具。 |
 | `POST /api/cloud/edge-proxy/delete` | 内部云端中继或浏览器凭据交接。请改用已认证的项目、域名、GitHub、分析与云端状态工具。 |
@@ -619,108 +947,240 @@ description: 生成的工具描述、API 映射、可用性以及有意仅限 HT
 | `POST /api/cloud/pages/disable` | 内部云端中继或浏览器凭据交接。请改用已认证的项目、域名、GitHub、分析与云端状态工具。 |
 | `POST /api/cloud/pages/enable` | 内部云端中继或浏览器凭据交接。请改用已认证的项目、域名、GitHub、分析与云端状态工具。 |
 | `POST /api/cloud/preflight` | 内部云端中继或浏览器凭据交接。请改用已认证的项目、域名、GitHub、分析与云端状态工具。 |
+| `POST /api/cloud/promote-project` | 内部云端中继或浏览器凭据交接。请改用已认证的项目、域名、GitHub、分析与云端状态工具。 |
+| `POST /api/cloud/resource-access` | 内部云端中继或浏览器凭据交接。请改用已认证的项目、域名、GitHub、分析与云端状态工具。 |
 | `POST /api/cloud/resource-proxy` | 内部云端中继或浏览器凭据交接。请改用已认证的项目、域名、GitHub、分析与云端状态工具。 |
 | `GET /api/cloud/route-registry` | 内部云端中继或浏览器凭据交接。请改用已认证的项目、域名、GitHub、分析与云端状态工具。 |
 | `POST /api/cloud/send-invitation` | 内部云端中继或浏览器凭据交接。请改用已认证的项目、域名、GitHub、分析与云端状态工具。 |
-| `POST /api/cloud/support` | 公开的云端支持受理入口，包括无法登录的客户。只返回一张回执；匿名状态下不能读取任何工单数据。 |
-| `GET /api/cloud/support/tickets` | 云端支持运营 API。需要实例的内部令牌；客户组织的属主永远不可用。 |
-| `GET /api/cloud/support/tickets/:id` | 云端支持运营 API。需要实例的内部令牌；客户组织的属主永远不可用。 |
-| `PATCH /api/cloud/support/tickets/:id` | 云端支持运营 API。需要实例的内部令牌；客户组织的属主永远不可用。 |
-| `POST /api/cloud/support/tickets/:id/replies` | 云端支持运营 API。需要实例的内部令牌；客户组织的属主永远不可用。 |
-| `POST /api/cloud/support/tickets/:id/retry` | 云端支持运营 API。需要实例的内部令牌；客户组织的属主永远不可用。 |
+| `GET /api/cloud/server-deletions/:id` | 内部云端中继或浏览器凭据交接。请改用已认证的项目、域名、GitHub、分析与云端状态工具。 |
+| `POST /api/cloud/servers/:id/activity` | 内部云端中继或浏览器凭据交接。请改用已认证的项目、域名、GitHub、分析与云端状态工具。 |
+| `POST /api/cloud/servers/:id/activity/release` | 内部云端中继或浏览器凭据交接。请改用已认证的项目、域名、GitHub、分析与云端状态工具。 |
+| `POST /api/cloud/servers/:id/authorize` | 内部云端中继或浏览器凭据交接。请改用已认证的项目、域名、GitHub、分析与云端状态工具。 |
+| `POST /api/cloud/servers/:id/connection` | 内部云端中继或浏览器凭据交接。请改用已认证的项目、域名、GitHub、分析与云端状态工具。 |
+| `POST /api/cloud/support` | 公开的联系入口要求服务器核验的机器人质询。客户支持要求通过 /mine 使用已登录账号。只匿名返回回执。 |
+| `DELETE /api/cloud/support/blocks` | Cloud 支持运营者 API。要求实例的内部令牌；绝不向客户组织所有者开放。 |
+| `GET /api/cloud/support/blocks` | Cloud 支持运营者 API。要求实例的内部令牌；绝不向客户组织所有者开放。 |
+| `POST /api/cloud/support/blocks` | Cloud 支持运营者 API。要求实例的内部令牌；绝不向客户组织所有者开放。 |
+| `GET /api/cloud/support/mine` | 私有的 Cloud 账号支持。要求真实的用户会话；本地安装使用调用方自己的、经过验证的 Cloud 链接。Cloud 强制工单归属与消息配额。组织授权、其他成员的链接与 API 令牌都不授予访问权。 |
+| `POST /api/cloud/support/mine` | 私有的 Cloud 账号支持。要求真实的用户会话；本地安装使用调用方自己的、经过验证的 Cloud 链接。Cloud 强制工单归属与消息配额。组织授权、其他成员的链接与 API 令牌都不授予访问权。 |
+| `GET /api/cloud/support/mine/:id` | 私有的 Cloud 账号支持。要求真实的用户会话；本地安装使用调用方自己的、经过验证的 Cloud 链接。Cloud 强制工单归属与消息配额。组织授权、其他成员的链接与 API 令牌都不授予访问权。 |
+| `PATCH /api/cloud/support/mine/:id` | 私有的 Cloud 账号支持。要求真实的用户会话；本地安装使用调用方自己的、经过验证的 Cloud 链接。Cloud 强制工单归属与消息配额。组织授权、其他成员的链接与 API 令牌都不授予访问权。 |
+| `POST /api/cloud/support/mine/:id/replies` | 私有的 Cloud 账号支持。要求真实的用户会话；本地安装使用调用方自己的、经过验证的 Cloud 链接。Cloud 强制工单归属与消息配额。组织授权、其他成员的链接与 API 令牌都不授予访问权。 |
+| `GET /api/cloud/support/session` | 私有的 Cloud 账号支持。要求真实的用户会话；本地安装使用调用方自己的、经过验证的 Cloud 链接。Cloud 强制工单归属与消息配额。组织授权、其他成员的链接与 API 令牌都不授予访问权。 |
+| `GET /api/cloud/support/tickets` | Cloud 支持运营者 API。要求实例的内部令牌；绝不向客户组织所有者开放。 |
+| `GET /api/cloud/support/tickets/:id` | Cloud 支持运营者 API。要求实例的内部令牌；绝不向客户组织所有者开放。 |
+| `PATCH /api/cloud/support/tickets/:id` | Cloud 支持运营者 API。要求实例的内部令牌；绝不向客户组织所有者开放。 |
+| `POST /api/cloud/support/tickets/:id/replies` | Cloud 支持运营者 API。要求实例的内部令牌；绝不向客户组织所有者开放。 |
+| `POST /api/cloud/support/tickets/:id/retry` | Cloud 支持运营者 API。要求实例的内部令牌；绝不向客户组织所有者开放。 |
 | `POST /api/cloud/teardown-project` | 内部云端中继或浏览器凭据交接。请改用已认证的项目、域名、GitHub、分析与云端状态工具。 |
-| `POST /api/cloud/telemetry` | 可选的托管控制台产品遥测；校验确切的 Origin，只关联已验证的 cookie 会话。不是 SDK/MCP 操作。 |
 | `POST /api/cloud/token` | 内部云端中继或浏览器凭据交接。请改用已认证的项目、域名、GitHub、分析与云端状态工具。 |
-| `POST /api/deployments/:id/build` | 旧的按部署 ID 启动适配器。启动或重新部署请走 /api/deployments 或 /api/deployments/build/access。 |
-| `GET /api/deployments/:id/stream` | 实时进度的 SSE 传输。通过 MCP 使用该资源的 JSON 状态/日志工具，或用已认证的 HTTP 客户端进行流式读取。 |
-| `POST /api/deployments/ssl/renew` | 旧版主机名续期；受管域名的身份与所有权请用 POST /api/domains/:id/renew。 |
-| `POST /api/deployments/ssl/status` | 旧版主机名探测；带作用域的路由与证书证据请用托管域名详情/状态工具。 |
-| `POST /api/domains/:id/verify/stream` | 实时进度的 SSE 传输。通过 MCP 使用该资源的 JSON 状态/日志工具，或用已认证的 HTTP 客户端进行流式读取。 |
-| `GET /api/github/connect/redirect` | GitHub OAuth 回调——重定向期间尚无会话 |
-| `POST /api/github/disconnect` | GitHub 凭据所有权与 App 安装由工作区属主在 设置 → GitHub 中配置。已有的受支持连接流程请用 connect/status。 |
-| `POST /api/github/installations/claim` | 浏览器完成 GitHub 授权并选择一个安装。启动并检查连接请用 connect/status。 |
-| `POST /api/github/instance-token` | GitHub 凭据所有权与 App 安装由工作区属主在 设置 → GitHub 中配置。已有的受支持连接流程请用 connect/status。 |
-| `POST /api/github/repos` | GitHub 仓库创建不属于部署管理。先在 GitHub 上创建仓库，再用 Openship 部署。 |
+| `POST /api/credentials/:id/cloudflare-inventory` | 账号清点要求管理员访问权。 |
+| `POST /api/credentials/:id/worker-preview` | 按用户请求对项目配置运行一次隔离构建。 |
+| `POST /api/credentials/:id/worker-review` | 关联一个既有 Worker 要求管理员访问权。 |
+| `POST /api/credentials/:id/worker-storage` | 由管理员显式选择或创建 Worker 存储。 |
+| `POST /api/credentials/authorization/complete` | 浏览器 OAuth 回调，绑定到发起它的已认证会话。 |
+| `POST /api/credentials/cli` | 由实例管理员交互式同意关联控制器的 CLI。 |
+| `POST /api/deployments/:id/build` | 按部署 ID 启动的旧版适配器。请通过 /api/deployments 或 /api/deployments/build/access 启动或重新部署。 |
+| `GET /api/deployments/:id/stream` | 实时进度的 SSE 传输。请通过 MCP 使用该资源的 JSON 状态/日志工具，或用已认证的 HTTP 客户端进行流式读取。 |
+| `POST /api/deployments/ssl/renew` | 旧版主机名续期；受管域名的身份与所有权请使用 POST /api/domains/:id/renew。 |
+| `POST /api/deployments/ssl/status` | 旧版主机名探测；限定范围的路由与证书证据请使用受管域名的详情/状态工具。 |
+| `POST /api/diagnostics/client-errors` | 浏览器错误采集；没有用户操作或数据访问。 |
+| `POST /api/domains/:id/verify/stream` | 实时进度的 SSE 传输。请通过 MCP 使用该资源的 JSON 状态/日志工具，或用已认证的 HTTP 客户端进行流式读取。 |
+| `GET /api/git/:provider/repos/:owner/:repo/tree` | 递归的控制台文件选择器。请使用限定路径的 files 工具有界浏览。 |
+| `GET /api/github/connect/redirect` | GitHub OAuth 回调——浏览器跳转到此处，尚无会话 |
+| `POST /api/github/disconnect` | GitHub 凭据归属与 App 安装由工作区所有者在 设置 → GitHub 中配置。已有的受支持连接流程请用 connect/status。 |
+| `POST /api/github/installations/claim` | 浏览器完成 GitHub 授权并选择一个安装。请用 connect/status 发起并检查连接。 |
+| `POST /api/github/instance-token` | GitHub 凭据归属与 App 安装由工作区所有者在 设置 → GitHub 中配置。已有的受支持连接流程请用 connect/status。 |
+| `POST /api/github/repos` | 创建 GitHub 仓库不属于部署管理。请先通过 GitHub 创建仓库，再用 Openship 部署。 |
 | `DELETE /api/github/repos/:owner/:repo` | 删除上游 GitHub 仓库不属于部署管理。移除 Openship 项目不会删除源仓库。 |
-| `GET /api/github/repos/:owner/:repo/clone-token` | 返回一个 bearer 凭据。MCP 通过带权限范围的 GitHub 工具进行部署和浏览，而不导出安装令牌。 |
-| `GET /api/github/repos/:owner/:repo/tree` | 递归的控制台访问选择器；MCP 用带路径范围的 files 工具做有边界的仓库浏览。 |
-| `DELETE /api/github/sources/:id` | GitHub App 凭据与源所有权由工作区属主在 设置 → GitHub 中管理。 |
-| `PATCH /api/github/sources/:id` | GitHub App 凭据与源所有权由工作区属主在 设置 → GitHub 中管理。 |
-| `POST /api/github/sources/:id/default` | GitHub 凭据所有权与 App 安装由工作区属主在 设置 → GitHub 中配置。已有的受支持连接流程请用 connect/status。 |
-| `POST /api/github/sources/:id/install` | GitHub 凭据所有权与 App 安装由工作区属主在 设置 → GitHub 中配置。已有的受支持连接流程请用 connect/status。 |
-| `POST /api/github/sources/manifest` | GitHub 凭据所有权与 App 安装由工作区属主在 设置 → GitHub 中配置。已有的受支持连接流程请用 connect/status。 |
-| `POST /api/github/sources/manifest/convert` | GitHub 凭据所有权与 App 安装由工作区属主在 设置 → GitHub 中配置。已有的受支持连接流程请用 connect/status。 |
-| `POST /api/github/sources/manual` | GitHub 凭据所有权与 App 安装由工作区属主在 设置 → GitHub 中配置。已有的受支持连接流程请用 connect/status。 |
-| `GET /api/health` | 公开发现或回调，自带 HTTP 认证/传输。 |
-| `GET /api/health/env` | 公开发现或回调，自带 HTTP 认证/传输。 |
+| `GET /api/github/repos/:owner/:repo/clone-token` | 返回一枚 bearer 凭据。MCP 通过按权限限定范围的 GitHub 工具进行部署与浏览，不导出 installation 令牌。 |
+| `GET /api/github/repos/:owner/:repo/tree` | 递归的控制台访问选择器；MCP 使用限定路径的 files 工具有界浏览仓库。 |
+| `DELETE /api/github/sources/:id` | GitHub App 凭据与源归属由工作区所有者在 设置 → GitHub 中管理。 |
+| `PATCH /api/github/sources/:id` | GitHub App 凭据与源归属由工作区所有者在 设置 → GitHub 中管理。 |
+| `POST /api/github/sources/:id/default` | GitHub 凭据归属与 App 安装由工作区所有者在 设置 → GitHub 中配置。已有的受支持连接流程请用 connect/status。 |
+| `POST /api/github/sources/:id/install` | GitHub 凭据归属与 App 安装由工作区所有者在 设置 → GitHub 中配置。已有的受支持连接流程请用 connect/status。 |
+| `POST /api/github/sources/manifest` | GitHub 凭据归属与 App 安装由工作区所有者在 设置 → GitHub 中配置。已有的受支持连接流程请用 connect/status。 |
+| `POST /api/github/sources/manifest/convert` | GitHub 凭据归属与 App 安装由工作区所有者在 设置 → GitHub 中配置。已有的受支持连接流程请用 connect/status。 |
+| `POST /api/github/sources/manual` | GitHub 凭据归属与 App 安装由工作区所有者在 设置 → GitHub 中配置。已有的受支持连接流程请用 connect/status。 |
+| `GET /api/health` | 带自身 HTTP 认证/传输的公开发现或回调。 |
+| `GET /api/health/env` | 带自身 HTTP 认证/传输的公开发现或回调。 |
 | `GET /api/images` | 镜像上传/下载使用二进制 HTTP 传输。 |
-| `GET /api/jobs/runs/:runId/stream` | 实时 SSE 输出可保持长连。捕获的输出与完成情况可通过 MCP 轮询 GET /api/jobs/runs/:runId。 |
-| `POST /api/mail/admin/:serverId/platform-mailbox/rotate` | 轮换平台的私有邮件投递凭据。请在邮件服务器设置中操作；这不是用户邮箱。 |
-| `DELETE /api/mail/admin/:serverId/relay` | 将全服务器投递从中继改为直连 SMTP。中继身份与移除请在邮件服务器设置中一起管理。 |
-| `POST /api/mail/admin/:serverId/relay` | 在邮件服务器设置中配置出站投递凭据与提供方身份；MCP 可以检查最终的中继状态。 |
+| `GET /api/jobs/runs/:runId/stream` | 实时 SSE 输出可能一直保持打开。已捕获的输出与完成状态请通过 MCP 轮询 GET /api/jobs/runs/:runId。 |
+| `GET /api/mail/admin/:serverId/domains/:domain/dns/records` | 已关联 DNS 设置的记录来源。 |
+| `POST /api/mail/admin/:serverId/platform-mailbox/rotate` | 轮换平台的私有邮件投递凭据。请使用邮件服务器设置；这不是用户邮箱。 |
+| `DELETE /api/mail/admin/:serverId/relay` | 把整台服务器的投递从中继切换为直连 SMTP。中继身份与移除请在邮件服务器设置中一并管理。 |
+| `POST /api/mail/admin/:serverId/relay` | 在邮件服务器设置中配置出站投递凭据与提供方身份；MCP 可以检查产生的中继状态。 |
+| `GET /api/mail/admin/:serverId/smtp/sending/:domain` | 配置专用 worker 的私有 SMTP 中继。 |
+| `PUT /api/mail/admin/:serverId/smtp/sending/:domain` | 配置专用 worker 的私有 SMTP 中继。 |
+| `POST /api/mail/admin/:serverId/tenant-access` | 共享邮件的运营者注册。 |
+| `POST /api/mail/admin/:serverId/tenant-access/:mailTenant/:serviceId/domains` | 运营者对托管租户已验证发件域名的核证。 |
+| `PUT /api/mail/admin/:serverId/webmail/hosting` | 分配一个运营者管理的私有 Webmail 部署。 |
+| `GET /api/mail/admin/:serverId/webmail/login-route` | 内部的专用邮箱登录发现。 |
+| `GET /api/mail/admin/:serverId/webmail/sending/:domain` | 内部的 Webmail 发送配置。 |
+| `PUT /api/mail/admin/:serverId/webmail/sending/:domain` | 在已关联的 Webmail 中安装一枚私有的发送凭据。 |
 | `POST /api/mail/credentials/postmaster` | 特权的邮件管理员凭据在已认证的邮件设置中修改。 |
-| `POST /api/mail/setup` | 邮件安装是带 DNS/PTR 检查点的交互式 SSE 向导。打开 邮件 → 设置邮件；MCP 可以检查状态并运维或收编已有安装。 |
-| `POST /api/mail/setup/cancel` | 控制当前浏览器邮件安装 SSE 会话。请在邮件向导中完成或取消该安装。 |
-| `POST /api/mail/setup/dns-ack` | 确认当前邮件安装向导中的一个检查点。请使用邮件向导；已有域名的 DNS 有专用的 MCP 工具。 |
-| `POST /api/mail/setup/ptr-ack` | 确认当前邮件安装向导中提供方一侧的 PTR 设置。请使用邮件向导审阅所需的反向 DNS。 |
-| `POST /api/mail/setup/reset` | 重置邮件安装向导在主机上的状态。请使用邮件恢复流程；忘记登记功能单独提供。 |
-| `POST /api/mail/webmail/deploy-external` | 外部邮件提供方的安装属于目录/浏览器配置流程。使用目录中的 webmail 应用及其模板输入；托管邮件服务器的 Webmail 有专用部署工具。 |
+| `GET /api/mail/discovery` | 托管邮件及其凭据请在 Emails 控制台中管理。 |
+| `GET /api/mail/managed` | 托管邮件及其凭据请在 Emails 控制台中管理。 |
+| `POST /api/mail/managed` | 托管邮件及其凭据请在 Emails 控制台中管理。 |
+| `DELETE /api/mail/managed/:serverId/reservation` | 托管邮件及其凭据请在 Emails 控制台中管理。 |
+| `GET /api/mail/managed/:serverId/sending/:id` | 托管邮件及其凭据请在 Emails 控制台中管理。 |
+| `POST /api/mail/managed/:serverId/sending/:id` | 托管邮件及其凭据请在 Emails 控制台中管理。 |
+| `DELETE /api/mail/managed/:serverId/sending/:id/api-relay` | 管理私有的邮件服务器 API 中继。 |
+| `GET /api/mail/managed/:serverId/sending/:id/api-relay` | 管理私有的邮件服务器 API 中继。 |
+| `POST /api/mail/managed/:serverId/sending/:id/api-relay` | 管理私有的邮件服务器 API 中继。 |
+| `POST /api/mail/managed/:serverId/sending/:id/smtp` | 托管邮件及其凭据请在 Emails 控制台中管理。 |
+| `POST /api/mail/managed/checkout` | 托管邮件及其凭据请在 Emails 控制台中管理。 |
+| `POST /api/mail/managed/checkout/cancel` | 托管邮件及其凭据请在 Emails 控制台中管理。 |
+| `GET /api/mail/managed/plans` | 托管邮件及其凭据请在 Emails 控制台中管理。 |
+| `GET /api/mail/managed/plans/:id/change` | 托管邮件及其凭据请在 Emails 控制台中管理。 |
+| `POST /api/mail/managed/plans/:id/change` | 托管邮件及其凭据请在 Emails 控制台中管理。 |
+| `GET /api/mail/managed/plans/:id/change/:changeId` | 托管邮件及其凭据请在 Emails 控制台中管理。 |
+| `POST /api/mail/managed/plans/:id/change/cancel` | 托管邮件及其凭据请在 Emails 控制台中管理。 |
+| `POST /api/mail/managed/plans/:id/change/preview` | 托管邮件及其凭据请在 Emails 控制台中管理。 |
+| `POST /api/mail/managed/portal` | 托管邮件及其凭据请在 Emails 控制台中管理。 |
+| `POST /api/mail/managed/reservation/inbox-setup` | 托管邮件及其凭据请在 Emails 控制台中管理。 |
+| `PUT /api/mail/managed/reservation/webmail-address` | 托管邮件及其凭据请在 Emails 控制台中管理。 |
+| `GET /api/mail/managed/services/:serverId` | 托管邮件及其凭据请在 Emails 控制台中管理。 |
+| `POST /api/mail/managed/services/:serverId/cancel` | 托管邮件及其凭据请在 Emails 控制台中管理。 |
+| `PUT /api/mail/managed/services/:serverId/inbox-domain` | 托管邮件及其凭据请在 Emails 控制台中管理。 |
+| `POST /api/mail/managed/services/:serverId/inbox-domain/dns/apply` | 托管邮件及其凭据请在 Emails 控制台中管理。 |
+| `POST /api/mail/managed/services/:serverId/inbox-domain/dns/plan` | 托管邮件及其凭据请在 Emails 控制台中管理。 |
+| `POST /api/mail/managed/services/:serverId/inbox-domain/dns/records` | 托管邮件及其凭据请在 Emails 控制台中管理。 |
+| `GET /api/mail/managed/services/:serverId/mailboxes/:email/smtp-passwords` | 托管邮件及其凭据请在 Emails 控制台中管理。 |
+| `POST /api/mail/managed/services/:serverId/mailboxes/:email/smtp-passwords` | 托管邮件及其凭据请在 Emails 控制台中管理。 |
+| `DELETE /api/mail/managed/services/:serverId/mailboxes/:email/smtp-passwords/:id` | 托管邮件及其凭据请在 Emails 控制台中管理。 |
+| `POST /api/mail/managed/services/:serverId/portal` | 托管邮件及其凭据请在 Emails 控制台中管理。 |
+| `POST /api/mail/managed/services/:serverId/resume` | 托管邮件及其凭据请在 Emails 控制台中管理。 |
+| `PUT /api/mail/managed/services/:serverId/webmail-address` | 托管邮件及其凭据请在 Emails 控制台中管理。 |
+| `POST /api/mail/managed/services/:serverId/webmail-app` | 托管邮件及其凭据请在 Emails 控制台中管理。 |
+| `POST /api/mail/marketing-webhook/:namespace` | 托管邮件及其凭据请在 Emails 控制台中管理。 |
+| `POST /api/mail/send` | 托管邮件及其凭据请在 Emails 控制台中管理。 |
+| `PUT /api/mail/sending/caps/domains` | 托管邮件及其凭据请在 Emails 控制台中管理。 |
+| `PUT /api/mail/sending/caps/senders` | 托管邮件及其凭据请在 Emails 控制台中管理。 |
+| `GET /api/mail/sending/domains` | 托管邮件及其凭据请在 Emails 控制台中管理。 |
+| `POST /api/mail/sending/domains` | 托管邮件及其凭据请在 Emails 控制台中管理。 |
+| `DELETE /api/mail/sending/domains/:id` | 托管邮件及其凭据请在 Emails 控制台中管理。 |
+| `GET /api/mail/sending/domains/:id` | 托管邮件及其凭据请在 Emails 控制台中管理。 |
+| `POST /api/mail/sending/domains/:id/dns/apply` | 托管邮件及其凭据请在 Emails 控制台中管理。 |
+| `POST /api/mail/sending/domains/:id/dns/plan` | 托管邮件及其凭据请在 Emails 控制台中管理。 |
+| `POST /api/mail/sending/domains/:id/key` | 托管邮件及其凭据请在 Emails 控制台中管理。 |
+| `POST /api/mail/sending/domains/:id/smtp-key` | 托管邮件及其凭据请在 Emails 控制台中管理。 |
+| `POST /api/mail/sending/domains/:id/test-email` | 托管邮件及其凭据请在 Emails 控制台中管理。 |
+| `POST /api/mail/sending/domains/:id/verify` | 托管邮件及其凭据请在 Emails 控制台中管理。 |
+| `GET /api/mail/sending/keys` | 托管邮件及其凭据请在 Emails 控制台中管理。 |
+| `DELETE /api/mail/sending/keys/:id` | 托管邮件及其凭据请在 Emails 控制台中管理。 |
+| `GET /api/mail/sending/messages/:id` | 托管邮件及其凭据请在 Emails 控制台中管理。 |
+| `GET /api/mail/sending/queue` | 托管邮件及其凭据请在 Emails 控制台中管理。 |
+| `POST /api/mail/sending/recipient-packs` | 托管邮件及其凭据请在 Emails 控制台中管理。 |
+| `GET /api/mail/sending/recipient-packs/:id` | 托管邮件及其凭据请在 Emails 控制台中管理。 |
+| `GET /api/mail/sending/usage` | 托管邮件及其凭据请在 Emails 控制台中管理。 |
+| `GET /api/mail/sending/usage/domains` | 托管邮件及其凭据请在 Emails 控制台中管理。 |
+| `GET /api/mail/sending/usage/senders` | 托管邮件及其凭据请在 Emails 控制台中管理。 |
+| `POST /api/mail/setup` | 邮件安装是一个带 DNS/PTR 检查点的交互式 SSE 向导。打开 Emails → Set up mail；MCP 可以检查状态并管理或收编既有安装。 |
+| `POST /api/mail/setup/cancel` | 控制活动中的浏览器邮件安装 SSE 会话。请在 Emails 向导中完成或取消该安装。 |
+| `POST /api/mail/setup/dns-ack` | 确认活动邮件安装向导中的一个检查点。请使用 Emails 向导；既有域名的 DNS 有专用的 MCP 工具。 |
+| `POST /api/mail/setup/ptr-ack` | 确认活动邮件安装向导中提供方的 PTR 设置。请在 Emails 向导中评审所需的反向 DNS。 |
+| `POST /api/mail/setup/reset` | 重置邮件安装向导的机内状态。请使用 Emails 恢复流程；忘记注册是单独可用的操作。 |
+| `GET /api/mail/tenants/:mailTenant/admin/:serverId/aliases` | 内部租户范围的邮件 worker 操作。 |
+| `POST /api/mail/tenants/:mailTenant/admin/:serverId/aliases` | 内部租户范围的邮件 worker 操作。 |
+| `DELETE /api/mail/tenants/:mailTenant/admin/:serverId/aliases/:id` | 内部租户范围的邮件 worker 操作。 |
+| `PATCH /api/mail/tenants/:mailTenant/admin/:serverId/aliases/:id` | 内部租户范围的邮件 worker 操作。 |
+| `GET /api/mail/tenants/:mailTenant/admin/:serverId/dns-scan` | 内部租户范围的邮件 worker 操作。 |
+| `GET /api/mail/tenants/:mailTenant/admin/:serverId/domains` | 内部租户范围的邮件 worker 操作。 |
+| `POST /api/mail/tenants/:mailTenant/admin/:serverId/domains` | 内部租户范围的邮件 worker 操作。 |
+| `GET /api/mail/tenants/:mailTenant/admin/:serverId/domains-dns/pending` | 内部租户范围的邮件 worker 操作。 |
+| `DELETE /api/mail/tenants/:mailTenant/admin/:serverId/domains/:domain` | 内部租户范围的邮件 worker 操作。 |
+| `GET /api/mail/tenants/:mailTenant/admin/:serverId/domains/:domain` | 内部租户范围的邮件 worker 操作。 |
+| `PATCH /api/mail/tenants/:mailTenant/admin/:serverId/domains/:domain` | 内部租户范围的邮件 worker 操作。 |
+| `GET /api/mail/tenants/:mailTenant/admin/:serverId/domains/:domain/dependents` | 内部租户范围的邮件 worker 操作。 |
+| `GET /api/mail/tenants/:mailTenant/admin/:serverId/domains/:domain/dns` | 内部租户范围的邮件 worker 操作。 |
+| `POST /api/mail/tenants/:mailTenant/admin/:serverId/domains/:domain/dns/acknowledge` | 内部租户范围的邮件 worker 操作。 |
+| `GET /api/mail/tenants/:mailTenant/admin/:serverId/mailboxes` | 内部租户范围的邮件 worker 操作。 |
+| `POST /api/mail/tenants/:mailTenant/admin/:serverId/mailboxes` | 内部租户范围的邮件 worker 操作。 |
+| `DELETE /api/mail/tenants/:mailTenant/admin/:serverId/mailboxes/:email` | 内部租户范围的邮件 worker 操作。 |
+| `GET /api/mail/tenants/:mailTenant/admin/:serverId/mailboxes/:email` | 内部租户范围的邮件 worker 操作。 |
+| `PATCH /api/mail/tenants/:mailTenant/admin/:serverId/mailboxes/:email` | 内部租户范围的邮件 worker 操作。 |
+| `GET /api/mail/tenants/:mailTenant/admin/:serverId/stats` | 内部租户范围的邮件 worker 操作。 |
+| `GET /api/mail/tenants/:mailTenant/admin/:serverId/webmail/sending/:domain` | 内部的 Webmail 发送配置。 |
+| `PUT /api/mail/tenants/:mailTenant/admin/:serverId/webmail/sending/:domain` | 在已关联的 Webmail 中安装一枚私有的发送凭据。 |
+| `POST /api/mail/webmail/deploy-external` | 外部邮件提供方的安装是目录/浏览器配置流程。请使用目录中的 webmail 应用及其模板输入；受管邮件服务器的 Webmail 有专用的部署工具。 |
 | `GET /api/mcp` | 认证、凭据发放或 MCP 传输。这些模块无法成为工具。 |
 | `POST /api/mcp` | 认证、凭据发放或 MCP 传输。这些模块无法成为工具。 |
-| `GET /api/migration/migrations/:id/stream` | 实时进度的 SSE 传输。通过 MCP 使用该资源的 JSON 状态/日志工具，或用已认证的 HTTP 客户端进行流式读取。 |
-| `POST /api/migration/reveal-env` | 控制台显式的凭据展示。迁移在服务端重新发现真实的源环境值；MCP 只传递选定的容器 ID。 |
-| `GET /api/migration/scan/stream` | 实时进度的 SSE 传输。通过 MCP 使用该资源的 JSON 状态/日志工具，或用已认证的 HTTP 客户端进行流式读取。 |
-| `GET /api/notices` | 平台状态公告——显示在应用横幅中的非敏感运营者公告 |
+| `GET /api/migration/migrations/:id/stream` | 实时进度的 SSE 传输。请通过 MCP 使用该资源的 JSON 状态/日志工具，或用已认证的 HTTP 客户端进行流式读取。 |
+| `POST /api/migration/reveal-env` | 显式的控制台密钥揭示。迁移在服务器端重新发现真实的源环境变量；MCP 只传入所选的容器 ID。 |
+| `GET /api/migration/scan/stream` | 实时进度的 SSE 传输。请通过 MCP 使用该资源的 JSON 状态/日志工具，或用已认证的 HTTP 客户端进行流式读取。 |
+| `GET /api/notices` | 平台状态公告——显示在应用横幅中的非敏感运营者通告 |
 | `POST /api/notices` | 运营者状态公告推送——internalAuth 共享令牌 |
-| `DELETE /api/notices/:id` | 运营者状态公告下线——internalAuth 共享令牌 |
-| `GET /api/notices/all` | 运营者公告列表（含已下线的）——internalAuth 共享令牌 |
-| `POST /api/permissions/create-team-org` | 成员资格、邀请与授权会改变账号权限。请在 设置 → 团队 中管理；MCP 可以查看访问情况，但不能铸造或扩大自身权限。 |
-| `POST /api/permissions/grants` | 成员资格、邀请与授权会改变账号权限。请在 设置 → 团队 中管理；MCP 可以查看访问情况，但不能铸造或扩大自身权限。 |
-| `PUT /api/permissions/grants` | 成员资格、邀请与授权会改变账号权限。请在 设置 → 团队 中管理；MCP 可以查看访问情况，但不能铸造或扩大自身权限。 |
-| `DELETE /api/permissions/grants/:id` | 成员资格、邀请与授权会改变账号权限。请在 设置 → 团队 中管理；MCP 可以查看访问情况，但不能铸造或扩大自身权限。 |
-| `POST /api/permissions/invitations/:id/accept` | 成员资格、邀请与授权会改变账号权限。请在 设置 → 团队 中管理；MCP 可以查看访问情况，但不能铸造或扩大自身权限。 |
-| `POST /api/permissions/invitations/:id/cancel` | 成员资格、邀请与授权会改变账号权限。请在 设置 → 团队 中管理；MCP 可以查看访问情况，但不能铸造或扩大自身权限。 |
-| `POST /api/permissions/invitations/:id/materialize` | 成员资格、邀请与授权会改变账号权限。请在 设置 → 团队 中管理；MCP 可以查看访问情况，但不能铸造或扩大自身权限。 |
-| `POST /api/permissions/invitations/:id/reject` | 成员资格、邀请与授权会改变账号权限。请在 设置 → 团队 中管理；MCP 可以查看访问情况，但不能铸造或扩大自身权限。 |
-| `POST /api/permissions/invitations/:id/resend` | 成员资格、邀请与授权会改变账号权限。请在 设置 → 团队 中管理；MCP 可以查看访问情况，但不能铸造或扩大自身权限。 |
-| `POST /api/permissions/invite-with-grants` | 成员资格、邀请与授权会改变账号权限。请在 设置 → 团队 中管理；MCP 可以查看访问情况，但不能铸造或扩大自身权限。 |
-| `DELETE /api/permissions/members/:id` | 成员资格、邀请与授权会改变账号权限。请在 设置 → 团队 中管理；MCP 可以查看访问情况，但不能铸造或扩大自身权限。 |
-| `PATCH /api/permissions/members/:id` | 成员资格、邀请与授权会改变账号权限。请在 设置 → 团队 中管理；MCP 可以查看访问情况，但不能铸造或扩大自身权限。 |
-| `GET /api/projects/:id/clone-token` | Git 凭据管理保留在已认证的控制台中；MCP 通过已配置的凭据部署。 |
-| `PATCH /api/projects/:id/clone-token` | Git 凭据管理保留在已认证的控制台中；MCP 通过已配置的凭据部署。 |
-| `GET /api/projects/:id/cluster/databases/stream` | 实时进度的 SSE 传输。通过 MCP 使用该资源的 JSON 状态/日志工具，或用已认证的 HTTP 客户端进行流式读取。 |
-| `GET /api/projects/:id/cluster/volumes/stream` | 实时卷状态的 SSE 传输。通过 MCP 使用 JSON 列表工具。 |
+| `DELETE /api/notices/:id` | 运营者状态公告停用——internalAuth 共享令牌 |
+| `GET /api/notices/all` | 运营者公告列表（含未激活的）——internalAuth 共享令牌 |
+| `GET /api/notifications/x/callback` | 来自 X 的浏览器重定向，要求渠道所有者的 OpenShip 会话。 |
+| `POST /api/permissions/create-team-org` | 成员、邀请与授权会改变账号权限。请在 设置 → 团队 中管理；MCP 可以查看访问情况，但不能铸造或扩大自身权限。 |
+| `POST /api/permissions/grants` | 成员、邀请与授权会改变账号权限。请在 设置 → 团队 中管理；MCP 可以查看访问情况，但不能铸造或扩大自身权限。 |
+| `PUT /api/permissions/grants` | 成员、邀请与授权会改变账号权限。请在 设置 → 团队 中管理；MCP 可以查看访问情况，但不能铸造或扩大自身权限。 |
+| `DELETE /api/permissions/grants/:id` | 成员、邀请与授权会改变账号权限。请在 设置 → 团队 中管理；MCP 可以查看访问情况，但不能铸造或扩大自身权限。 |
+| `POST /api/permissions/invitations/:id/accept` | 成员、邀请与授权会改变账号权限。请在 设置 → 团队 中管理；MCP 可以查看访问情况，但不能铸造或扩大自身权限。 |
+| `POST /api/permissions/invitations/:id/cancel` | 成员、邀请与授权会改变账号权限。请在 设置 → 团队 中管理；MCP 可以查看访问情况，但不能铸造或扩大自身权限。 |
+| `POST /api/permissions/invitations/:id/materialize` | 成员、邀请与授权会改变账号权限。请在 设置 → 团队 中管理；MCP 可以查看访问情况，但不能铸造或扩大自身权限。 |
+| `POST /api/permissions/invitations/:id/reject` | 成员、邀请与授权会改变账号权限。请在 设置 → 团队 中管理；MCP 可以查看访问情况，但不能铸造或扩大自身权限。 |
+| `POST /api/permissions/invitations/:id/resend` | 成员、邀请与授权会改变账号权限。请在 设置 → 团队 中管理；MCP 可以查看访问情况，但不能铸造或扩大自身权限。 |
+| `POST /api/permissions/invite-with-grants` | 成员、邀请与授权会改变账号权限。请在 设置 → 团队 中管理；MCP 可以查看访问情况，但不能铸造或扩大自身权限。 |
+| `DELETE /api/permissions/members/:id` | 成员、邀请与授权会改变账号权限。请在 设置 → 团队 中管理；MCP 可以查看访问情况，但不能铸造或扩大自身权限。 |
+| `PATCH /api/permissions/members/:id` | 成员、邀请与授权会改变账号权限。请在 设置 → 团队 中管理；MCP 可以查看访问情况，但不能铸造或扩大自身权限。 |
+| `GET /api/projects/:id/clone-token` | Git 凭据管理保留在已认证的控制台中；MCP 通过已配置的凭据进行部署。 |
+| `PATCH /api/projects/:id/clone-token` | Git 凭据管理保留在已认证的控制台中；MCP 通过已配置的凭据进行部署。 |
+| `GET /api/projects/:id/cluster/databases/stream` | 实时进度的 SSE 传输。请通过 MCP 使用该资源的 JSON 状态/日志工具，或用已认证的 HTTP 客户端进行流式读取。 |
+| `GET /api/projects/:id/cluster/volumes/stream` | 卷实时状态的 SSE 传输。请通过 MCP 使用 JSON 列表工具。 |
 | `POST /api/projects/:id/deployment-session` | 浏览器部署会话交接。MCP 通过 /api/deployments/build/access 启动部署。 |
-| `GET /api/projects/:id/logs/stream` | 实时进度的 SSE 传输。通过 MCP 使用该资源的 JSON 状态/日志工具，或用已认证的 HTTP 客户端进行流式读取。 |
+| `POST /api/projects/:id/env-reveal` | 显式的控制台密钥揭示。MCP 读取打码的项目环境变量，并在不取回明文的情况下保存具名合并。 |
+| `GET /api/projects/:id/logs/stream` | 实时进度的 SSE 传输。请通过 MCP 使用该资源的 JSON 状态/日志工具，或用已认证的 HTTP 客户端进行流式读取。 |
 | `POST /api/projects/:id/resources` | 兼容别名；请使用 PATCH /api/projects/:id/resources。 |
-| `POST /api/projects/:id/routing/ensure-edge/respond` | 对浏览器 ensure-edge SSE 会话的应答。路由修复请使用 routing/retry 与项目 pending-actions 工具；交互式边缘安装与代理接管仍在控制台中。 |
-| `POST /api/projects/:id/routing/ensure-edge/stream` | 实时进度的 SSE 传输。通过 MCP 使用该资源的 JSON 状态/日志工具，或用已认证的 HTTP 客户端进行流式读取。 |
-| `POST /api/projects/:id/routing/retry/stream` | 实时进度的 SSE 传输。通过 MCP 使用该资源的 JSON 状态/日志工具，或用已认证的 HTTP 客户端进行流式读取。 |
-| `GET /api/projects/:id/server-logs/stream` | 实时进度的 SSE 传输。通过 MCP 使用该资源的 JSON 状态/日志工具，或用已认证的 HTTP 客户端进行流式读取。 |
-| `GET /api/projects/:id/server-logs/stream-token` | 浏览器流式读取凭据。MCP 用自己的 bearer 读取有边界的 server-logs 端点。 |
-| `POST /api/projects/:id/services/:serviceId/env-reveal` | 控制台显式的凭据展示。MCP 读取打码后的生效环境并保存具名覆盖值，不取回明文。 |
-| `GET /api/projects/:id/services/:serviceId/logs/stream` | 实时进度的 SSE 传输。通过 MCP 使用该资源的 JSON 状态/日志工具，或用已认证的 HTTP 客户端进行流式读取。 |
-| `POST /api/projects/folder/scan/:sessionId/env-reveal` | 控制台显式的凭据展示。MCP 把 uploadSessionId 传给 project ensure，使真实值留在服务端。 |
-| `POST /api/projects/folder/upload/:sessionId` | 二进制 tarball 上传；在 JSON-RPC 之外使用 folder/session 返回的已认证上传 URL。 |
-| `POST /api/services/terminal/ticket` | 一次性的浏览器 WebSocket 终端票据。在 MCP 上做有界命令请使用服务 exec 工具。 |
-| `GET /api/services/terminal/ws/:serviceId` | WebSocket 升级——认证在 upgradeWebSocket 内部完成，经票据子协议或会话 cookie 兜底（HTTP 中间件会阻断握手） |
-| `PUT /api/settings` | 兼容的设置更新；该偏好请使用专用的 build-mode 工具。 |
-| `PATCH /api/settings/clone-credentials` | 用户全局的 Git 克隆凭据在已认证的控制台中配置；MCP 使用这些已保存的凭据部署。 |
-| `POST /api/system/bootstrap-admin` | CLI 首个管理员创建——内部令牌把关，在任何管理员存在之前一次性执行（openship setup） |
-| `POST /api/system/cloud-connect` | CLI 安装——为免费域名完成 Openship Cloud 的 PKCE 握手；内部令牌把关 |
-| `GET /api/system/cloud-status` | CLI 安装——读取 Openship Cloud 连接状态；内部令牌把关 |
-| `GET /api/system/clusters` | 兼容的私有网络 API。请用 /api/system/networks；计算集群位于 /api/system/compute-clusters。 |
-| `POST /api/system/clusters` | 兼容的私有网络 API。请用 /api/system/networks；计算集群位于 /api/system/compute-clusters。 |
-| `DELETE /api/system/clusters/:id` | 兼容的私有网络 API。请用 /api/system/networks；计算集群位于 /api/system/compute-clusters。 |
-| `GET /api/system/clusters/:id` | 兼容的私有网络 API。请用 /api/system/networks；计算集群位于 /api/system/compute-clusters。 |
-| `PATCH /api/system/clusters/:id` | 兼容的私有网络 API。请用 /api/system/networks；计算集群位于 /api/system/compute-clusters。 |
-| `POST /api/system/clusters/:id/verify` | 兼容的私有网络 API。请用 /api/system/networks；计算集群位于 /api/system/compute-clusters。 |
-| `GET /api/system/clusters/capabilities` | 兼容的私有网络 API。请用 /api/system/networks；计算集群位于 /api/system/compute-clusters。 |
+| `POST /api/projects/:id/routing/ensure-edge/respond` | 对浏览器 ensure-edge SSE 会话的响应。路由修复请使用 routing/retry 与项目 pending-actions 工具；交互式边缘设置与代理接管仍留在控制台中。 |
+| `POST /api/projects/:id/routing/ensure-edge/stream` | 实时进度的 SSE 传输。请通过 MCP 使用该资源的 JSON 状态/日志工具，或用已认证的 HTTP 客户端进行流式读取。 |
+| `GET /api/projects/:id/routing/retry/stream` | 对一个既有路由修复会话的只读 SSE 重放。 |
+| `POST /api/projects/:id/routing/retry/stream` | 实时进度的 SSE 传输。请通过 MCP 使用该资源的 JSON 状态/日志工具，或用已认证的 HTTP 客户端进行流式读取。 |
+| `GET /api/projects/:id/server-logs/stream` | 实时进度的 SSE 传输。请通过 MCP 使用该资源的 JSON 状态/日志工具，或用已认证的 HTTP 客户端进行流式读取。 |
+| `GET /api/projects/:id/server-logs/stream-token` | 浏览器流式凭据。MCP 用自己的 bearer 读取有界的服务器日志端点。 |
+| `POST /api/projects/:id/services/:serviceId/env-reveal` | 显式的控制台密钥揭示。MCP 读取打码后的生效环境变量，并在不取回明文的情况下保存具名覆盖。 |
+| `GET /api/projects/:id/services/:serviceId/logs/stream` | 实时进度的 SSE 传输。请通过 MCP 使用该资源的 JSON 状态/日志工具，或用已认证的 HTTP 客户端进行流式读取。 |
+| `POST /api/projects/folder/scan/:sessionId/env-reveal` | 显式的控制台密钥揭示。MCP 把 uploadSessionId 传给项目 ensure，让真实值留在服务器侧。 |
+| `GET /api/projects/folder/static` | 通过控制台或 HTTP API，用一个具备项目与服务器访问权的、经验证的 Cloud 账号发布已构建的文件夹。 |
+| `POST /api/projects/folder/static/publish` | 通过控制台或 HTTP API，用一个具备项目与服务器访问权的、经验证的 Cloud 账号发布已构建的文件夹。 |
+| `POST /api/projects/folder/static/session` | 通过控制台或 HTTP API，用一个具备项目与服务器访问权的、经验证的 Cloud 账号发布已构建的文件夹。 |
+| `POST /api/projects/folder/upload/:sessionId` | 在 JSON-RPC 之外，把源码归档发送到来自 folder/session 的经过认证的上传 URL。 |
+| `GET /api/referral-program` | 个人推荐收益与现金提现申请在推荐（Referral）页面管理。 |
+| `POST /api/referral-program/enroll` | 个人推荐收益与现金提现申请在推荐（Referral）页面管理。 |
+| `GET /api/referral-program/offers` | 个人推荐收益与现金提现申请在推荐（Referral）页面管理。 |
+| `POST /api/referral-program/offers` | 个人推荐收益与现金提现申请在推荐（Referral）页面管理。 |
+| `POST /api/referral-program/offers/delete` | 个人推荐收益与现金提现申请在推荐（Referral）页面管理。 |
+| `POST /api/referral-program/offers/revoke` | 个人推荐收益与现金提现申请在推荐（Referral）页面管理。 |
+| `POST /api/referral-program/payout-destination` | 个人推荐收益与现金提现申请在推荐（Referral）页面管理。 |
+| `GET /api/referral-program/payouts` | 个人推荐收益与现金提现申请在推荐（Referral）页面管理。 |
+| `POST /api/referral-program/payouts` | 个人推荐收益与现金提现申请在推荐（Referral）页面管理。 |
+| `POST /api/referral-program/payouts/cancel` | 个人推荐收益与现金提现申请在推荐（Referral）页面管理。 |
+| `GET /api/referral-program/referrals` | 个人推荐收益与现金提现申请在推荐（Referral）页面管理。 |
+| `GET /api/referral-program/referrals/payments` | 个人推荐收益与现金提现申请在推荐（Referral）页面管理。 |
+| `GET /api/referrals/:code` | 面向注册与结账的公开商业推荐条款；不包含任何账号或收益数据。 |
+| `POST /api/services/terminal/ticket` | 一次性的浏览器 WebSocket 终端票据。通过 MCP 执行有界命令请使用 service exec 工具。 |
+| `GET /api/services/terminal/ws/:serviceId` | WebSocket 升级——认证发生在 upgradeWebSocket 内部，经由票据子协议或会话 cookie 回退（HTTP 中间件会阻断握手） |
+| `PUT /api/settings` | 兼容的设置更新；此偏好请使用专用的构建模式工具。 |
+| `PATCH /api/settings/clone-credentials` | 用户全局的 Git clone 凭据在已认证的控制台中配置；MCP 使用这些已保存的凭据进行部署。 |
+| `PATCH /api/settings/locale` | 个人语言遵循已认证用户的控制台偏好。 |
+| `POST /api/system/bootstrap-admin` | CLI 首个管理员创建——内部令牌把关，只在尚无任何管理员时可用一次（openship setup） |
+| `POST /api/system/cli-session` | 安装宿主机上的 CLI——要求私有内部令牌，拒绝 Cloud 与浏览器调用方，并为既有的实例管理员创建一个临时会话 |
+| `POST /api/system/cloud-connect` | CLI 设置——为免费域名完成 Openship Cloud PKCE 握手；内部令牌把关 |
+| `GET /api/system/cloud-status` | CLI 设置——读取 Openship Cloud 连接状态；内部令牌把关 |
+| `GET /api/system/clusters` | 兼容的私有网络 API。请使用 /api/system/networks；计算集群位于 /api/system/compute-clusters。 |
+| `POST /api/system/clusters` | 兼容的私有网络 API。请使用 /api/system/networks；计算集群位于 /api/system/compute-clusters。 |
+| `DELETE /api/system/clusters/:id` | 兼容的私有网络 API。请使用 /api/system/networks；计算集群位于 /api/system/compute-clusters。 |
+| `GET /api/system/clusters/:id` | 兼容的私有网络 API。请使用 /api/system/networks；计算集群位于 /api/system/compute-clusters。 |
+| `PATCH /api/system/clusters/:id` | 兼容的私有网络 API。请使用 /api/system/networks；计算集群位于 /api/system/compute-clusters。 |
+| `POST /api/system/clusters/:id/verify` | 兼容的私有网络 API。请使用 /api/system/networks；计算集群位于 /api/system/compute-clusters。 |
+| `GET /api/system/clusters/capabilities` | 兼容的私有网络 API。请使用 /api/system/networks；计算集群位于 /api/system/compute-clusters。 |
 | `DELETE /api/system/clusters/network-operations/:operationId` | /api/system/networks 的兼容别名；请使用规范的网络工具。 |
 | `GET /api/system/clusters/network-operations/:operationId` | /api/system/networks 的兼容别名；请使用规范的网络工具。 |
 | `POST /api/system/clusters/network-operations/:operationId/apply` | /api/system/networks 的兼容别名；请使用规范的网络工具。 |
 | `DELETE /api/system/clusters/network-operations/:operationId/members/:serverId` | /api/system/networks 的兼容别名；请使用规范的网络工具。 |
-| `GET /api/system/clusters/network-operations/:operationId/stream` | 实时进度的 SSE 传输。通过 MCP 使用该资源的 JSON 状态/日志工具，或用已认证的 HTTP 客户端进行流式读取。 |
+| `GET /api/system/clusters/network-operations/:operationId/stream` | 实时进度的 SSE 传输。请通过 MCP 使用该资源的 JSON 状态/日志工具，或用已认证的 HTTP 客户端进行流式读取。 |
 | `POST /api/system/clusters/network-plans` | /api/system/networks 的兼容别名；请使用规范的网络工具。 |
 | `GET /api/system/clusters/network-preparations` | /api/system/networks 的兼容别名；请使用规范的网络工具。 |
 | `POST /api/system/clusters/network-preparations` | /api/system/networks 的兼容别名；请使用规范的网络工具。 |
@@ -728,62 +1188,83 @@ description: 生成的工具描述、API 映射、可用性以及有意仅限 HT
 | `GET /api/system/clusters/network-preparations/:preparationId` | /api/system/networks 的兼容别名；请使用规范的网络工具。 |
 | `PATCH /api/system/clusters/network-preparations/:preparationId/connections` | /api/system/networks 的兼容别名；请使用规范的网络工具。 |
 | `DELETE /api/system/clusters/network-preparations/:preparationId/members/:serverId` | /api/system/networks 的兼容别名；请使用规范的网络工具。 |
-| `GET /api/system/clusters/network-preparations/:preparationId/stream` | 实时进度的 SSE 传输。通过 MCP 使用该资源的 JSON 状态/日志工具，或用已认证的 HTTP 客户端进行流式读取。 |
-| `GET /api/system/clusters/stream` | 实时进度的 SSE 传输。通过 MCP 使用该资源的 JSON 状态/日志工具，或用已认证的 HTTP 客户端进行流式读取。 |
-| `GET /api/system/compute-clusters/:id/runtime/stream` | 实时进度的 SSE 传输。通过 MCP 使用该资源的 JSON 状态/日志工具，或用已认证的 HTTP 客户端进行流式读取。 |
-| `GET /api/system/compute-clusters/:id/storage/stream` | SSE 进度传输；通过 MCP 读取 JSON 存储状态。 |
-| `PUT /api/system/data-transfer/direct/chunk/:sessionId/:index` | 接收一个有边界、已加密、已签名的直传（direct-transfer）分块。 |
-| `POST /api/system/data-transfer/direct/chunk/:sessionId/finalize/stream` | 通过代理超时维持已认证直传恢复的存活。 |
-| `POST /api/system/data-transfer/direct/chunk/:sessionId/heartbeat` | 延长一个已认证、进行中的直传租约。 |
-| `POST /api/system/data-transfer/direct/chunk/init` | 用一次性接收能力初始化一个加密上传。 |
-| `POST /api/system/data-transfer/direct/receive` | 实例的一次性接收能力——负载经 ECDH 加密，并由其中会过期的令牌授权。 |
-| `POST /api/system/data-transfer/direct/send` | 实例归档导入/导出以二进制数据和凭据作为运营者的恢复工作流传输。请在 设置 → 数据传输 中使用；应用迁移与卷备份有专用的 MCP 工具。 |
-| `POST /api/system/data-transfer/direct/send/stream` | 实时进度的 SSE 传输。通过 MCP 使用该资源的 JSON 状态/日志工具，或用已认证的 HTTP 客户端进行流式读取。 |
-| `POST /api/system/data-transfer/direct/session` | 实例归档导入/导出以二进制数据和凭据作为运营者的恢复工作流传输。请在 设置 → 数据传输 中使用；应用迁移与卷备份有专用的 MCP 工具。 |
-| `POST /api/system/data-transfer/export` | 实例归档导入/导出以二进制数据和凭据作为运营者的恢复工作流传输。请在 设置 → 数据传输 中使用；应用迁移与卷备份有专用的 MCP 工具。 |
-| `POST /api/system/data-transfer/import` | 实例归档导入/导出以二进制数据和凭据作为运营者的恢复工作流传输。请在 设置 → 数据传输 中使用；应用迁移与卷备份有专用的 MCP 工具。 |
-| `POST /api/system/data-transfer/import/session` | 实例归档导入/导出以二进制数据和凭据作为运营者的恢复工作流传输。请在 设置 → 数据传输 中使用；应用迁移与卷备份有专用的 MCP 工具。 |
-| `PUT /api/system/data-transfer/import/session/:sessionId/chunk/:index` | 实例归档导入/导出以二进制数据和凭据作为运营者的恢复工作流传输。请在 设置 → 数据传输 中使用；应用迁移与卷备份有专用的 MCP 工具。 |
-| `POST /api/system/data-transfer/import/session/:sessionId/finalize/stream` | 实时进度的 SSE 传输。通过 MCP 使用该资源的 JSON 状态/日志工具，或用已认证的 HTTP 客户端进行流式读取。 |
-| `POST /api/system/data-transfer/import/session/:sessionId/preview` | 实例归档导入/导出以二进制数据和凭据作为运营者的恢复工作流传输。请在 设置 → 数据传输 中使用；应用迁移与卷备份有专用的 MCP 工具。 |
-| `GET /api/system/data-transfer/preview` | 实例归档导入/导出以二进制数据和凭据作为运营者的恢复工作流传输。请在 设置 → 数据传输 中使用；应用迁移与卷备份有专用的 MCP 工具。 |
-| `POST /api/system/data-transfer/preview` | 实例归档导入/导出以二进制数据和凭据作为运营者的恢复工作流传输。请在 设置 → 数据传输 中使用；应用迁移与卷备份有专用的 MCP 工具。 |
-| `POST /api/system/edge/import-sites` | CLI `openship up`（compose）——把从外部代理迁移来的站点登记进容器边缘（up 前宿主会停止该代理；api 经由 DockerEdgeExecutor 重新提供服务）；内部令牌把关 |
-| `GET /api/system/health` | CLI `openship doctor`——内部令牌把关的深度健康汇总（数据库存活/迁移 + 项目/服务计数）；公开的 /api/health 只是一个存活桩 |
-| `GET /api/system/install/stream` | 实时进度的 SSE 传输。通过 MCP 使用该资源的 JSON 状态/日志工具，或用已认证的 HTTP 客户端进行流式读取。 |
-| `POST /api/system/install/stream` | 实时进度的 SSE 传输。通过 MCP 使用该资源的 JSON 状态/日志工具，或用已认证的 HTTP 客户端进行流式读取。 |
-| `POST /api/system/invite-signup` | 自托管邀请注册——由邮件链接中不可猜测的邀请 id（token）授权，而不是会话；为邀请对应的邮箱创建账号。 |
-| `POST /api/system/migration/preflight` | 实例控制面/团队模式迁移使用浏览器会话并改变实例身份。请在 设置 → 团队模式 中使用；应用迁移有专用的 /api/migration MCP 工具。 |
-| `POST /api/system/migration/start` | 实例控制面/团队模式迁移使用浏览器会话并改变实例身份。请在 设置 → 团队模式 中使用；应用迁移有专用的 /api/migration MCP 工具。 |
-| `POST /api/system/migration/start-cloud` | 实例控制面/团队模式迁移使用浏览器会话并改变实例身份。请在 设置 → 团队模式 中使用；应用迁移有专用的 /api/migration MCP 工具。 |
-| `POST /api/system/migration/start-tunnel` | 实例控制面/团队模式迁移使用浏览器会话并改变实例身份。请在 设置 → 团队模式 中使用；应用迁移有专用的 /api/migration MCP 工具。 |
-| `POST /api/system/migration/switch-back` | 实例控制面/团队模式迁移使用浏览器会话并改变实例身份。请在 设置 → 团队模式 中使用；应用迁移有专用的 /api/migration MCP 工具。 |
-| `GET /api/system/monitor/stream` | 实时进度的 SSE 传输。通过 MCP 使用该资源的 JSON 状态/日志工具，或用已认证的 HTTP 客户端进行流式读取。 |
-| `GET /api/system/networks/operations/:operationId/stream` | 实时进度的 SSE 传输。通过 MCP 使用该资源的 JSON 状态/日志工具，或用已认证的 HTTP 客户端进行流式读取。 |
-| `GET /api/system/networks/preparations/:preparationId/stream` | 实时进度的 SSE 传输。通过 MCP 使用该资源的 JSON 状态/日志工具，或用已认证的 HTTP 客户端进行流式读取。 |
-| `GET /api/system/networks/stream` | 实时进度的 SSE 传输。通过 MCP 使用该资源的 JSON 状态/日志工具，或用已认证的 HTTP 客户端进行流式读取。 |
-| `GET /api/system/onboarding` | 首次运行引导状态检查——尚无用户 |
-| `POST /api/system/onboarding` | 首次运行引导安装——创建初始管理员账号 |
-| `POST /api/system/onboarding/test-connection` | 首次运行的 SSH 可达性测试——尚无用户；限制为尚无服务器的实例 |
+| `GET /api/system/clusters/network-preparations/:preparationId/stream` | 实时进度的 SSE 传输。请通过 MCP 使用该资源的 JSON 状态/日志工具，或用已认证的 HTTP 客户端进行流式读取。 |
+| `GET /api/system/clusters/stream` | 实时进度的 SSE 传输。请通过 MCP 使用该资源的 JSON 状态/日志工具，或用已认证的 HTTP 客户端进行流式读取。 |
+| `GET /api/system/compute-clusters/:id/runtime/stream` | 实时进度的 SSE 传输。请通过 MCP 使用该资源的 JSON 状态/日志工具，或用已认证的 HTTP 客户端进行流式读取。 |
+| `GET /api/system/compute-clusters/:id/storage/stream` | SSE 进度传输；JSON 存储状态请通过 MCP 读取。 |
+| `PUT /api/system/data-transfer/direct/chunk/:sessionId/:index` | 接收一个有界、加密、签名的直传分块。 |
+| `POST /api/system/data-transfer/direct/chunk/:sessionId/finalize/stream` | 让一次经过认证的直传恢复越过代理超时保持存活。 |
+| `POST /api/system/data-transfer/direct/chunk/:sessionId/heartbeat` | 续租一次进行中、经过认证的直传。 |
+| `POST /api/system/data-transfer/direct/chunk/init` | 使用一次性接收能力初始化一次加密上传。 |
+| `POST /api/system/data-transfer/direct/receive` | 一次性的实例接收能力——载荷经 ECDH 加密，并由其内部会过期的令牌授权。 |
+| `POST /api/system/data-transfer/direct/send` | 实例归档导入/导出作为一种运营者恢复流程传输二进制数据与凭据。请使用 设置 → 数据传输；应用迁移与卷备份有专用的 MCP 工具。 |
+| `POST /api/system/data-transfer/direct/send/stream` | 实时进度的 SSE 传输。请通过 MCP 使用该资源的 JSON 状态/日志工具，或用已认证的 HTTP 客户端进行流式读取。 |
+| `POST /api/system/data-transfer/direct/session` | 实例归档导入/导出作为一种运营者恢复流程传输二进制数据与凭据。请使用 设置 → 数据传输；应用迁移与卷备份有专用的 MCP 工具。 |
+| `POST /api/system/data-transfer/export` | 实例归档导入/导出作为一种运营者恢复流程传输二进制数据与凭据。请使用 设置 → 数据传输；应用迁移与卷备份有专用的 MCP 工具。 |
+| `POST /api/system/data-transfer/import` | 实例归档导入/导出作为一种运营者恢复流程传输二进制数据与凭据。请使用 设置 → 数据传输；应用迁移与卷备份有专用的 MCP 工具。 |
+| `POST /api/system/data-transfer/import/session` | 实例归档导入/导出作为一种运营者恢复流程传输二进制数据与凭据。请使用 设置 → 数据传输；应用迁移与卷备份有专用的 MCP 工具。 |
+| `PUT /api/system/data-transfer/import/session/:sessionId/chunk/:index` | 实例归档导入/导出作为一种运营者恢复流程传输二进制数据与凭据。请使用 设置 → 数据传输；应用迁移与卷备份有专用的 MCP 工具。 |
+| `POST /api/system/data-transfer/import/session/:sessionId/finalize/stream` | 实时进度的 SSE 传输。请通过 MCP 使用该资源的 JSON 状态/日志工具，或用已认证的 HTTP 客户端进行流式读取。 |
+| `POST /api/system/data-transfer/import/session/:sessionId/preview` | 实例归档导入/导出作为一种运营者恢复流程传输二进制数据与凭据。请使用 设置 → 数据传输；应用迁移与卷备份有专用的 MCP 工具。 |
+| `GET /api/system/data-transfer/preview` | 实例归档导入/导出作为一种运营者恢复流程传输二进制数据与凭据。请使用 设置 → 数据传输；应用迁移与卷备份有专用的 MCP 工具。 |
+| `POST /api/system/data-transfer/preview` | 实例归档导入/导出作为一种运营者恢复流程传输二进制数据与凭据。请使用 设置 → 数据传输；应用迁移与卷备份有专用的 MCP 工具。 |
+| `POST /api/system/edge/import-sites` | CLI `openship up`（compose）——把从其他代理迁移来的站点注册进容器边缘（宿主在启动前停掉原代理；api 经由 DockerEdgeExecutor 重新提供服务）；内部令牌把关 |
+| `GET /api/system/health` | CLI `openship doctor`——内部令牌把关的深度健康汇总（数据库存活/迁移 + 项目/服务计数）；公开的 /api/health 只是一个存活探针桩 |
+| `GET /api/system/install/stream` | 实时进度的 SSE 传输。请通过 MCP 使用该资源的 JSON 状态/日志工具，或用已认证的 HTTP 客户端进行流式读取。 |
+| `POST /api/system/install/stream` | 实时进度的 SSE 传输。请通过 MCP 使用该资源的 JSON 状态/日志工具，或用已认证的 HTTP 客户端进行流式读取。 |
+| `GET /api/system/instance` | 实例搬迁需要管理员在 设置 → 实例 中经过评审的交接。 |
+| `POST /api/system/instance/bootstrap` | 实例搬迁需要管理员在 设置 → 实例 中经过评审的交接。 |
+| `POST /api/system/instance/cancel` | 实例搬迁需要管理员在 设置 → 实例 中经过评审的交接。 |
+| `POST /api/system/instance/connect` | 实例搬迁需要管理员在 设置 → 实例 中经过评审的交接。 |
+| `POST /api/system/instance/connect-address` | 实例搬迁需要管理员在 设置 → 实例 中经过评审的交接。 |
+| `POST /api/system/instance/disconnect` | 实例搬迁需要管理员在 设置 → 实例 中经过评审的交接。 |
+| `GET /api/system/instance/identity` | 实例搬迁需要管理员在 设置 → 实例 中经过评审的交接。 |
+| `POST /api/system/instance/move` | 实例搬迁需要管理员在 设置 → 实例 中经过评审的交接。 |
+| `POST /api/system/instance/move-previous` | 实例搬迁需要管理员在 设置 → 实例 中经过评审的交接。 |
+| `POST /api/system/instance/offer` | 实例搬迁需要管理员在 设置 → 实例 中经过评审的交接。 |
+| `POST /api/system/instance/pair` | 实例搬迁需要管理员在 设置 → 实例 中经过评审的交接。 |
+| `POST /api/system/instance/pair/claim` | 实例搬迁需要管理员在 设置 → 实例 中经过评审的交接。 |
+| `POST /api/system/instance/peer/:id/:action` | 实例搬迁需要管理员在 设置 → 实例 中经过评审的交接。 |
+| `GET /api/system/instance/peer/:id/chunks/:index` | 实例搬迁需要管理员在 设置 → 实例 中经过评审的交接。 |
+| `PUT /api/system/instance/peer/:id/chunks/:index` | 实例搬迁需要管理员在 设置 → 实例 中经过评审的交接。 |
+| `POST /api/system/instance/preflight` | 实例搬迁需要管理员在 设置 → 实例 中经过评审的交接。 |
+| `POST /api/system/instance/provision` | 实例搬迁需要管理员在 设置 → 实例 中经过评审的交接。 |
+| `POST /api/system/instance/resume` | 实例搬迁需要管理员在 设置 → 实例 中经过评审的交接。 |
+| `POST /api/system/instance/return` | 实例搬迁需要管理员在 设置 → 实例 中经过评审的交接。 |
+| `POST /api/system/invite-signup` | 自托管受邀注册——由邮件链接中不可猜测的邀请 id（令牌）授权，而非会话；为邀请自带的邮箱创建账号。 |
+| `POST /api/system/migration/preflight` | 实例控制面/团队模式迁移使用浏览器会话并改变实例身份。请使用 设置 → 实例 → 实例位置；应用迁移有专用的 /api/migration MCP 工具。 |
+| `POST /api/system/migration/start` | 实例控制面/团队模式迁移使用浏览器会话并改变实例身份。请使用 设置 → 实例 → 实例位置；应用迁移有专用的 /api/migration MCP 工具。 |
+| `POST /api/system/migration/start-cloud` | 实例控制面/团队模式迁移使用浏览器会话并改变实例身份。请使用 设置 → 实例 → 实例位置；应用迁移有专用的 /api/migration MCP 工具。 |
+| `POST /api/system/migration/start-tunnel` | 实例控制面/团队模式迁移使用浏览器会话并改变实例身份。请使用 设置 → 实例 → 实例位置；应用迁移有专用的 /api/migration MCP 工具。 |
+| `POST /api/system/migration/switch-back` | 实例控制面/团队模式迁移使用浏览器会话并改变实例身份。请使用 设置 → 实例 → 实例位置；应用迁移有专用的 /api/migration MCP 工具。 |
+| `GET /api/system/monitor/stream` | 实时进度的 SSE 传输。请通过 MCP 使用该资源的 JSON 状态/日志工具，或用已认证的 HTTP 客户端进行流式读取。 |
+| `GET /api/system/networks/operations/:operationId/stream` | 实时进度的 SSE 传输。请通过 MCP 使用该资源的 JSON 状态/日志工具，或用已认证的 HTTP 客户端进行流式读取。 |
+| `GET /api/system/networks/preparations/:preparationId/stream` | 实时进度的 SSE 传输。请通过 MCP 使用该资源的 JSON 状态/日志工具，或用已认证的 HTTP 客户端进行流式读取。 |
+| `GET /api/system/networks/stream` | 实时进度的 SSE 传输。请通过 MCP 使用该资源的 JSON 状态/日志工具，或用已认证的 HTTP 客户端进行流式读取。 |
+| `GET /api/system/onboarding` | 首次运行引导状态检查——尚无任何用户 |
+| `POST /api/system/onboarding` | 首次运行引导安装——创建初始管理员用户 |
+| `POST /api/system/onboarding/test-connection` | 首次运行 SSH 可达性测试——尚无任何用户；仅限尚无服务器的实例 |
 | `POST /api/system/reset-admin-password` | CLI 密码恢复——内部令牌把关；为被锁在门外的运营者重置本地管理员登录（openship reset-admin-password） |
-| `POST /api/system/self-edge/preflight` | CLI 安装——在安装 OpenResty 之前检测 80/443 端口被谁占用；内部令牌把关 |
-| `POST /api/system/self-register` | CLI 安装——把控制面登记为一个应用并绑定其域名；内部令牌把关 |
-| `GET /api/system/self-register/stream` | CLI 安装——自定义域名边缘置备的 SSE 进度；内部令牌把关 |
-| `GET /api/system/servers/:id/containers/:component/apply/stream` | 实时进度的 SSE 传输。通过 MCP 使用该资源的 JSON 状态/日志工具，或用已认证的 HTTP 客户端进行流式读取。 |
-| `POST /api/system/servers/:id/containers/:component/apply/stream` | 实时进度的 SSE 传输。通过 MCP 使用该资源的 JSON 状态/日志工具，或用已认证的 HTTP 客户端进行流式读取。 |
-| `DELETE /api/system/servers/:id/github` | 断开服务器级的克隆身份。凭据所有权请在服务器的 GitHub 设置中管理。 |
-| `PUT /api/system/servers/:id/github/deploy-key-mode` | 更改部署服务器的 GitHub 凭据模式。令牌与部署密钥请在服务器的 GitHub 设置中配置。 |
-| `POST /api/system/servers/:id/github/ssh-key` | 更改部署服务器的 GitHub 凭据模式。令牌与部署密钥请在服务器的 GitHub 设置中配置。 |
-| `PUT /api/system/servers/:id/github/token` | 更改部署服务器的 GitHub 凭据模式。令牌与部署密钥请在服务器的 GitHub 设置中配置。 |
+| `POST /api/system/self-edge/preflight` | CLI 设置——在安装 OpenResty 之前探测 80/443 端口的占用者；内部令牌把关 |
+| `POST /api/system/self-register` | CLI 设置——把控制面注册为一个应用并挂载其域名；内部令牌把关 |
+| `GET /api/system/self-register/stream` | CLI 设置——自定义域名边缘开通的 SSE 进度；内部令牌把关 |
+| `GET /api/system/servers/:id/containers/:component/apply/stream` | 实时进度的 SSE 传输。请通过 MCP 使用该资源的 JSON 状态/日志工具，或用已认证的 HTTP 客户端进行流式读取。 |
+| `POST /api/system/servers/:id/containers/:component/apply/stream` | 实时进度的 SSE 传输。请通过 MCP 使用该资源的 JSON 状态/日志工具，或用已认证的 HTTP 客户端进行流式读取。 |
+| `DELETE /api/system/servers/:id/github` | 断开整台服务器的 clone 身份。凭据归属请在服务器的 GitHub 设置中管理。 |
+| `PUT /api/system/servers/:id/github/deploy-key-mode` | 更改一台部署服务器的 GitHub 凭据模式。令牌与部署密钥请在服务器的 GitHub 设置中配置。 |
+| `POST /api/system/servers/:id/github/ssh-key` | 更改一台部署服务器的 GitHub 凭据模式。令牌与部署密钥请在服务器的 GitHub 设置中配置。 |
+| `PUT /api/system/servers/:id/github/token` | 更改一台部署服务器的 GitHub 凭据模式。令牌与部署密钥请在服务器的 GitHub 设置中配置。 |
+| `GET /api/system/servers/:id/security/runs/:runId/stream` | 实时进度的 SSE 传输。已保存的状态与日志请通过 MCP 读取 securityRuns。 |
+| `POST /api/system/servers/purchase-link` | 来自已登录组织控制台的一次性托管购买交接。 |
 | `DELETE /api/system/settings` | 实例重置/恢复是设置中的运营者工作流，不是租户自动化操作。 |
-| `PATCH /api/system/settings` | 实例身份与认证设置由运营者通过设置页控制；工作区部署偏好有专用的 MCP 工具。 |
+| `PATCH /api/system/settings` | 实例身份与认证设置由运营者在设置中控制；工作区部署偏好有专用的 MCP 工具。 |
 | `PUT /api/system/settings/email` | 实例级的邮件身份与凭据由实例管理员在设置中配置。 |
 | `POST /api/system/settings/email/test` | 实例邮件设置测试可以发送给任意收件人；请使用实例管理员的设置工作流。 |
 | `GET /api/system/setup` | Electron 桌面客户端安装读取——由 internalAuth 共享令牌保护 |
 | `POST /api/system/setup` | Electron 桌面客户端安装——由 internalAuth 共享令牌保护 |
-| `POST /api/system/upgrade-to-auth` | 零认证升级流程——合成的本地用户不存在会话 cookie。处理器在变更前强制 authMode === 'none'。 |
-| `POST /api/terminal/ticket` | 一次性的浏览器 WebSocket 终端票据。在 MCP 上做有界命令请使用 exec 工具。 |
-| `GET /api/terminal/ws/:serverId` | WebSocket 升级——认证在 upgradeWebSocket 工厂内完成，经一次性票据（由 terminal:write 下的 POST /ticket 签发）或会话 cookie 兜底；HTTP 中间件会阻断升级握手 |
+| `POST /api/system/upgrade-to-auth` | 零认证升级流程——合成本地用户不存在会话 cookie。Handler 在写入之前强制 authMode === 'none'。 |
+| `POST /api/terminal/ticket` | 一次性的浏览器 WebSocket 终端票据。通过 MCP 执行有界命令请使用 exec 工具。 |
+| `GET /api/terminal/ws/:serverId` | WebSocket 升级——认证发生在 upgradeWebSocket 工厂内部，经由一次性票据（由 terminal:write 权限下的 POST /ticket 签发）或会话 cookie 回退；HTTP 中间件会阻断升级握手 |
 | `GET /api/tokens` | 认证、凭据发放或 MCP 传输。这些模块无法成为工具。 |
 | `POST /api/tokens` | 认证、凭据发放或 MCP 传输。这些模块无法成为工具。 |
 | `DELETE /api/tokens/:id` | 认证、凭据发放或 MCP 传输。这些模块无法成为工具。 |
@@ -791,8 +1272,17 @@ description: 生成的工具描述、API 映射、可用性以及有意仅限 HT
 | `GET /api/tokens/mcp-clients` | 认证、凭据发放或 MCP 传输。这些模块无法成为工具。 |
 | `DELETE /api/tokens/mcp-clients/:clientId` | 认证、凭据发放或 MCP 传输。这些模块无法成为工具。 |
 | `GET /api/tokens/mcp-clients/:clientId` | 认证、凭据发放或 MCP 传输。这些模块无法成为工具。 |
-| `POST /api/webhooks/:provider` | 提供方 Webhook（GitHub）——在处理器中校验 HMAC/签名 |
+| `POST /api/webhooks/:provider` | Git 提供方 webhook 签名，在 handler 中校验 |
 | `POST /api/webhooks/backup` | 备份 Webhook——Authorization 头中的 bearer 令牌就是凭据 |
-| `POST /api/webhooks/incoming/:id` | 入站 Webhook——在处理器中校验每个 hook 的令牌/HMAC/无凭据 |
+| `POST /api/webhooks/incoming/:id` | 传入 Webhook——逐钩子的 token/HMAC/none 凭据，在 handler 中校验 |
 | `GET /auth/callback/close` | 认证、凭据发放或 MCP 传输。这些模块无法成为工具。 |
 | `GET /auth/callback/install` | 认证、凭据发放或 MCP 传输。这些模块无法成为工具。 |
+| `GET /login` | 仅 API 实例的浏览器落地页。 |
+| `POST /twirp/github.actions.results.api.v1.ArtifactService/CreateArtifact` | 认证一个会过期、绑定用途的 Actions 任务能力，并重新核对已保存的执行者与组织；不接受用户会话或提供方密钥。 |
+| `POST /twirp/github.actions.results.api.v1.ArtifactService/DeleteArtifact` | 认证一个会过期、绑定用途的 Actions 任务能力，并重新核对已保存的执行者与组织；不接受用户会话或提供方密钥。 |
+| `POST /twirp/github.actions.results.api.v1.ArtifactService/FinalizeArtifact` | 认证一个会过期、绑定用途的 Actions 任务能力，并重新核对已保存的执行者与组织；不接受用户会话或提供方密钥。 |
+| `POST /twirp/github.actions.results.api.v1.ArtifactService/GetSignedArtifactURL` | 认证一个会过期、绑定用途的 Actions 任务能力，并重新核对已保存的执行者与组织；不接受用户会话或提供方密钥。 |
+| `POST /twirp/github.actions.results.api.v1.ArtifactService/ListArtifacts` | 认证一个会过期、绑定用途的 Actions 任务能力，并重新核对已保存的执行者与组织；不接受用户会话或提供方密钥。 |
+| `POST /twirp/github.actions.results.api.v1.CacheService/CreateCacheEntry` | 认证一个会过期、绑定用途的 Actions 任务能力，并重新核对已保存的执行者与组织；不接受用户会话或提供方密钥。 |
+| `POST /twirp/github.actions.results.api.v1.CacheService/FinalizeCacheEntryUpload` | 认证一个会过期、绑定用途的 Actions 任务能力，并重新核对已保存的执行者与组织；不接受用户会话或提供方密钥。 |
+| `POST /twirp/github.actions.results.api.v1.CacheService/GetCacheEntryDownloadURL` | 认证一个会过期、绑定用途的 Actions 任务能力，并重新核对已保存的执行者与组织；不接受用户会话或提供方密钥。 |

@@ -1,0 +1,54 @@
+---
+title: 为 Web 应用与 worker 规划 PostgreSQL 连接池的大小
+description: 算清一次发布期间你的应用能用多少 PostgreSQL 连接，找出会话的归属，并在扩容前先试用更小的连接池。
+---
+
+连接池上限通常只约束单个应用进程。把它乘以**能同时运行的最多进程数**，worker 和发布期间的临时副本都要算进去。再为维护、迁移和其他客户端单独留出一份额度。
+
+## 实际可用的上限是多少？
+
+直连 PostgreSQL 时，可以直接向服务器查询它的配置。这些都是只读检查。请使用经批准的 SQL 客户端，不要让连接字符串进入日志。
+
+```sql
+SELECT name, setting
+FROM pg_settings
+WHERE name IN ('max_connections', 'superuser_reserved_connections', 'reserved_connections')
+ORDER BY name;
+```
+
+较老的 PostgreSQL 版本可能没有 `reserved_connections`。对普通应用角色，要把你服务器上实际存在的两组[保留槽位](https://www.postgresql.org/docs/current/runtime-config-connection.html)都减掉。如果托管服务商施加了更小的客户端或角色上限，也要一并遵守。
+
+当应用与 PostgreSQL 之间隔着 pooler（连接池中间层）时，要分别核对两个上限。客户端连接到 pooler 为止；pooler 与数据库之间的后端连接，以及任何绕过 pooler 的客户端，都计入 PostgreSQL。
+
+## 两个 Web 副本的例子
+
+假设数据库允许 100 个连接，其中 3 个为管理员保留。再留 17 个给监控、迁移、其他应用和意外工作。剩下的 **80** 个才归这个应用使用。
+
+| 使用方 | 峰值进程数 | 每进程连接池 | 最大连接数 |
+| --- | ---: | ---: | ---: |
+| 两个 Web 副本，各带两个进程 | 4 | 10 | 40 |
+| 两个 worker | 2 | 5 | 10 |
+| 发布期间多出的一个 Web 副本 | 2 | 10 | 20 |
+| **合计** | **8** | | **70** |
+
+应用预算里还剩 10 个槽位。如果再整套重叠一组 Web 副本，且 worker 仍在运行，就会用到 90 个连接。一种做法是把每个 Web 进程限制为 8 个连接：8 个 Web 进程最多用 64 个，加上 worker 的 10 个，还剩 6 个富余。
+
+请按你的部署实际会创建的峰值进程数来算。一个会创建两个连接池的进程，就要在计算里记两笔。
+
+## 找出占着连接的客户端
+
+```sql
+SELECT datname, application_name, state, count(*) AS sessions
+FROM pg_stat_activity
+WHERE backend_type = 'client backend'
+GROUP BY datname, application_name, state
+ORDER BY sessions DESC;
+```
+
+在客户端配置里给 Web 应用、worker 和迁移任务设置不同的 `application_name`。受限角色可能看不到某些细节。空闲会话可能是连接池里可复用的连接。长期存在的 `idle in transaction`（事务中空闲）会话则值得排查，因为未完成的事务可能一直持有锁。
+
+## 扩容前先验证改动
+
+在预发布环境里回放有代表性的请求组合。发布期间盯住连接池获取耗时、查询耗时、队列深度和失败请求。如果 PostgreSQL 正忙时请求还在等连接，再增加并发查询反而可能拉高延迟。先排查慢查询和事务时长。
+
+每次只改一个连接池，然后重跑同一个测试。保留上一版配置以便回滚。在[增加副本](/docs/guides/mcp-clusters-and-scaling)或调整[服务器容量](/docs/cloud/size-a-server)之前，先把[应用日志](/docs/guides/logs-monitoring)与数据库会话数对照着看。

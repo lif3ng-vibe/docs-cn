@@ -21,13 +21,13 @@ openship deploy --project proj_123 --branch main --env production --watch
 openship deploy --project proj_123 --server srv_123 --watch
 ```
 
-若要部署预览环境，请先在控制台（dashboard）中创建或选定一个**非生产的项目环境**，再部署其项目 ID。该行拥有自己的路由、运行时与当前的活跃发布：
+若要部署预览环境，请先用 `openship project environment create <project-id> Preview --type preview` 创建或选定一个**非生产的项目环境**，再部署其项目 ID。该行拥有自己的路由、运行时与当前的活跃发布：
 
 ```bash
 openship deploy --project proj_preview --env preview --watch
 ```
 
-`--env` 用于选择该项目内已保存的变量集。它不会创建预览运行时，也不会切换项目 ID。在生产目标上指定预览变量会在部署开始前被拒绝。省略 `--env` 时使用项目默认的 `production` 变量集，包括在预览项目的控制台中编辑过的值。
+`--env` 用于选择该项目内已保存的变量集。它不会创建预览运行时，也不会切换项目 ID。在生产目标上指定预览变量会在部署开始前被拒绝。显式的 `--env` 选项会覆盖 `init --environment` 保存的默认值。使用目录关联时，接着会采用其保存的默认值；否则回退到 `production`。显式的 `--project` 不会继承另一个项目的已关联分支或变量集。
 
 ## 部署文件夹
 
@@ -35,11 +35,15 @@ openship deploy --project proj_preview --env preview --watch
 
 ```bash
 openship deploy --folder --name my-site --watch
+# 或者无需切换进该目录，直接上传指定目录：
+openship deploy ./my-site --name my-site --watch
 ```
 
 CLI 通过共享的 SDK 源（source）工作流来暂存该目录。在 Git 之外，对已有脚本而言 `--name` 同样会启用文件夹上传。仅凭项目 ID 永远不会上传当前目录。使用 `--project <id>` 可以在检出之外重新部署；除非提供 `--branch`，否则沿用已保存的分支。
 
-`--branch`、`--commit`、`--smart-route` 与 `--refresh` 走 Git 路径，不能与 `--folder` 组合。`--service-ids` 对两条路径都适用。归档暂存必须位于源码树之外：系统临时目录及其祖先目录会被拒绝。请选定你的项目目录，或将 `TMPDIR` 设置在源码树之外。
+显式传入一个目录即选择源上传，即便在 Git 仓库内也是如此。除非提供 `--project`，否则它会从该目录读取项目关联。此路径不需要连接 Git 提供方。
+
+`--branch`、`--commit`、`--smart-route`、`--refresh` 与 `--accept-compose-changes` 走 Git 路径，不能与目录参数或 `--folder` 组合。`--service-ids` 对两条路径都适用。归档暂存必须位于源码树之外：系统临时目录及其祖先目录会被拒绝。请选定你的项目目录，或将 `TMPDIR` 设置在源码树之外。
 
 原生目录部署要求该目录位于 `policy.sourceRoots` 之内。打包行为参见[文件夹部署](/docs/guides/deploy-local-folder)指南。
 
@@ -60,9 +64,14 @@ CLI 通过共享的 SDK 源（source）工作流来暂存该目录。在 Git 之
 openship deployment list --project proj_123
 openship deployment get dep_123
 openship logs dep_123 --follow
+openship deployment wait dep_123 --timeout 600000
 ```
 
 不使用 `--watch` 时，部署提交会返回一个 ID，供你稍后检查。已提交的构建（build）还不等于一次成功的发布。请跟踪最终状态以及任何需要你做出的决策。
+
+观看或等待时，失败的发布与待决决策会返回失败的退出状态。先用 `deployment pending` 查看决策，再用 `deployment respond --action <offered-action>` 作答，然后继续等待。CLI 永远不会替你选择决策。`--watch`、`logs --follow` 与 `deployment wait` 的默认时限为十分钟，可用 `--timeout`（毫秒）调整。超时只会停止观察，不会取消部署。
+
+`project server-logs <id> --follow` 会经由 SDK 已授权的自托管或 Cloud 流来跟踪请求日志。流不可用时以非零状态码退出；省略 `--follow` 可请求一份最近的快照。
 
 ## 控制发布
 

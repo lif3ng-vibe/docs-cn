@@ -1,0 +1,420 @@
+---
+title: "为 AI 工作流设置人工回退"
+description: "构建一个工作流：当 AI 无法提供帮助时，转由人来作答。"
+---
+
+
+构建一个工作流：当 AI 无法提供帮助时，转由人来作答。
+
+本示例为 AI 智能体添加人工回退（human fallback）：当智能体无法作答时，它会调用第二个工作流，在 Slack 上向人求助。
+
+该工作流先用标准的 GPT-4 模型尝试回答用户的问题。如果答不上来，就向 Slack 发消息请人帮忙，并提示用户提供邮箱地址。
+
+该工作流使用 [Chat Trigger](/integrations/builtin/core-nodes/n8n-nodes-langchain-chattrigger/) 提供聊天界面，并使用 [Call n8n Workflow Tool](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-toolworkflow/) 调用第二个工作流，由后者负责检查邮箱地址并发送 Slack 消息。
+
+**可导入的工作流模板**：[在 n8n 模板库查看](https://raw.githubusercontent.com/n8n-io/n8n-docs/refs/heads/main/docs/_workflows/advanced-ai/examples/ask_a_human.json)，或复制下方 JSON 后在 n8n 画布粘贴导入：
+
+```json
+{
+  "name": "Ask a human",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "a60c8572-56c1-4bf3-8352-a6419a475887",
+      "name": "Simple Memory",
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.1,
+      "position": [
+        900,
+        760
+      ]
+    },
+    {
+      "parameters": {
+        "name": "dont\_know\_tool",
+        "description": "Use this tool if you don't know the answer to the user's question, or if you're not very confident about your answer.",
+        "workflowId": "={{ $workflow\.id}}",
+        "fields": {
+          "values": [
+            {
+              "name": "chatInput",
+              "stringValue": "={{ $('Chat Trigger').item.json.chatInput }}"
+            }
+          ]
+        }
+      },
+      "id": "b4f2e26c-903b-46b8-bd8b-110fd64de9e4",
+      "name": "Not sure?",
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 1,
+      "position": [
+        1120,
+        760
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "951cc691-b422-4ce6-901f-b7feb3afd1ad",
+      "name": "Execute Workflow Trigger",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1,
+      "position": [
+        540,
+        1360
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### Sub-workflow: Custom tool\nThe agent above can call this workflow. It checks if the user has supplied an email address. If they haven't it prompts them to provide one. If they have, it messages a customer support channel for help.",
+        "height": 775.3931210698682,
+        "width": 1118.3459011229047,
+        "color": 7
+      },
+      "id": "194ba9c0-e256-449a-8da7-ac5339123a99",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        500,
+        1020
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "### Main workflow: AI agent using custom tool",
+        "height": 486.5625,
+        "width": 927.5,
+        "color": 7
+      },
+      "id": "38c6b363-45a7-4e72-9e40-8c0df3cc480f",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        500,
+        460
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "**This tool calls the sub-workflow below**",
+        "height": 179.21380662202682,
+        "width": 197.45572294791873,
+        "color": 5
+      },
+      "id": "0389315b-e48d-4b00-b9a1-899302b1b094",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1060,
+        700
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "**Set your credentials**",
+        "height": 213.44323866265472,
+        "width": 150,
+        "color": 2
+      },
+      "id": "fb11064a-4cf5-4110-9e39-af24a3225164",
+      "name": "Sticky Note5",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        700,
+        680
+      ]
+    },
+    {
+      "parameters": {
+        "content": "**Set your credentials and Slack details**",
+        "height": 250.57252651663197,
+        "width": 178.0499248677781,
+        "color": 2
+      },
+      "id": "d689021d-0a46-4dff-a01a-0b01ecdd198b",
+      "name": "Sticky Note4",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1020,
+        1180
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Try it out\n\nSelect **Chat** at the bottom and enter:\n\n\_Hi! Please respond to this as if you don't know the answer to my query.*",
+        "height": 214.8397420554627,
+        "width": 185.9375,
+        "color": 4
+      },
+      "id": "0926cd61-c0b8-4bae-ae65-9afd130d17cd",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        340,
+        520
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "## Next steps\n\nLearn more about [Advanced AI in n8n](https://docs.n8n.io/advanced-ai/)",
+        "height": 144.50520156238127
+      },
+      "id": "cde69dfe-252e-4a05-8d56-fa79431df5d8",
+      "name": "Sticky Note6",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1580,
+        1600
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "927b775a-47f6-4067-a1a5-5f13dea28e45",
+      "name": "Chat Trigger",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1,
+      "position": [
+        600,
+        520
+      ],
+      "webhookId": "785e0c0c-12e5-4249-9abe-47bb131975cb"
+    },
+    {
+      "parameters": {
+        "jsCode": "response = {\"response\":\"I'm sorry I don't know the answer. Please repeat your question and include your email address so I can request help.\"};\nreturn response;"
+      },
+      "id": "971e7b90-c2d8-4292-9da8-732d7d399f04",
+      "name": "Prompt the user to provide an email",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1060,
+        1520
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "response = {\"response\": \"Thank you for getting in touch. I've messaged a human to help.\"}\nreturn response;"
+      },
+      "id": "6f5a21b3-c145-46c8-8e69-660100c4a6fc",
+      "name": "Confirm that we've messaged a human",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1300,
+        1260
+      ]
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "Try to answer the user's question. When you can't answer, or you're not confident of the answer, use the appropriate tool. When you use the dont\_know\_tool, respond with the message from the tool."
+        }
+      },
+      "id": "8b17da5e-e392-4028-91b0-bc02d34e46ed",
+      "name": "AI Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.2,
+      "position": [
+        820,
+        520
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "5e21e7c5-db60-4111-bb17-c289ae0fc159",
+              "leftValue": "={{ $('Execute Workflow Trigger').item.json.chatInput }}",
+              "rightValue": "/([a-zA-Z0-9.*-]+@[a-zA-Z0-9.*-]+\\.[a-zA-Z0-9*-]+)/gi",
+              "operator": {
+                "type": "string",
+                "operation": "regex"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "990ecd3b-6aa0-4b17-8d01-d606b9164fa8",
+      "name": "Check if user has provided email",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        760,
+        1360
+      ]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "\_\_rl": true,
+          "value": "",
+          "mode": "name"
+        },
+        "text": "={{ \"A user had a question the bot couldn't answer. Here's their message: \" + $('Execute Workflow Trigger').item.json.chatInput }}",
+        "otherOptions": {}
+      },
+      "id": "d14da0ae-06ca-422b-b5b6-e7759e74c787",
+      "name": "Message Slack for help",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.1,
+      "position": [
+        1060,
+        1260
+      ]
+    },
+    {
+      "parameters": {
+        "model": "gpt-4",
+        "options": {
+          "temperature": 0.2
+        }
+      },
+      "id": "278391c7-6945-495e-a4f1-74fb8fcc3549",
+      "name": "GPT4",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1,
+      "position": [
+        740,
+        740
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Simple Memory": {
+      "ai\_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai\_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Not sure?": {
+      "ai\_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai\_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Execute Workflow Trigger": {
+      "main": [
+        [
+          {
+            "node": "Check if user has provided email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Chat Trigger": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check if user has provided email": {
+      "main": [
+        [
+          {
+            "node": "Message Slack for help",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Prompt the user to provide an email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message Slack for help": {
+      "main": [
+        [
+          {
+            "node": "Confirm that we've messaged a human",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GPT4": {
+      "ai\_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai\_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}
+```
+
+
+## 关键特性 <a id="key-features"></a>
+
+该工作流使用了：
+
+* [Chat Trigger](/integrations/builtin/core-nodes/n8n-nodes-langchain-chattrigger/)：启动工作流并响应用户的聊天交互。该节点提供了一个可自定义的聊天界面。
+* [Agent](/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain-agent/)：AI 工作流的核心部件。智能体与工作流中的其他组件交互，并决定使用哪些工具。
+* [Call n8n Workflow Tool](/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain-toolworkflow/)：把 n8n 工作流接入为自定义工具。在 AI 中，工具是 AI 用来与外界交互的接口（在这里就是你的工作流提供的数据）。它让 AI 模型能够访问其内置数据集之外的信息。
+
+## 使用该示例 <a id="using-the-example"></a>
+
+把模板加载到你的 n8n 实例中：
+
+1. 下载工作流 JSON 文件。
+2. 在你的 n8n 实例中打开一个新工作流。
+3. 粘贴 JSON，或点击**工作流菜单**（Workflow menu） <img src="/img/50YWwucG5n-three-dots-horizontal.png" alt="工作流菜单图标" data-size="line"> > **导入 JSON**（Import JSON）。
+
+示例工作流用便签（sticky note）为你提供指引：
+
+* 黄色：备注与信息。
+* 绿色：运行工作流的操作说明。
+* 橙色：你需要改动某些内容才能让工作流跑起来。
+* 蓝色：提示该示例的一个关键特性。
+
+## 相关资源
+
+* [AI 示例](/build/integrate-ai/ai-examples/)
+* [用 Google Sheets 作为数据源](/build/integrate-ai/ai-examples/use-google-sheets-as-a-data-source/)
+* [调用 API](/build/integrate-ai/ai-examples/call-apis/)
+* [使用网站内容](/build/integrate-ai/ai-examples/use-website-content/)
+* [工具中的人在回路](/build/integrate-ai/ai-examples/human-in-the-loop-for-tools/)
+* [用 AI 填充参数](/build/integrate-ai/ai-examples/use-ai-for-parameters/)
+

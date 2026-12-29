@@ -1,0 +1,105 @@
+---
+title: dns
+description: openship dns 的命令、参数与选项。
+cliGroup: openship dns
+---
+
+示例请参见[工作流指南](/docs/cli/projects)。`--json` 等全局 flag 放在命令之前；参见[全局选项](/docs/cli/reference#全局选项)。
+
+## openship dns
+
+管理 DNS 提供方与 zone 访问权限
+
+```text
+openship dns [options] [command]
+```
+
+| 子命令 | 用途 |
+| --- | --- |
+| [`providers`](/docs/cli/reference/dns#openship-dns-providers) | 列出 DNS 提供方、权限范围与令牌配置链接 |
+| [`verify-zone <hostname>`](/docs/cli/reference/dns#openship-dns-verify-zone) | 检查 DNS zone 访问权限 |
+| [`credentials`](/docs/cli/reference/dns#openship-dns-credentials) | 管理 DNS 自动化凭据 |
+| [`ingress`](/docs/cli/reference/dns/ingress#openship-dns-ingress) | 在已连接的自托管服务器上管理 Cloudflare 公网入口 |
+
+## openship dns credentials
+
+管理 DNS 自动化凭据
+
+```text
+openship dns credentials [options] [command]
+```
+
+| 子命令 | 用途 |
+| --- | --- |
+| [`list`](/docs/cli/reference/dns#openship-dns-credentials-list) | 列出已打码的 DNS 凭据 |
+| [`get <id>`](/docs/cli/reference/dns#openship-dns-credentials-get) | 显示一条已打码的 DNS 凭据 |
+| [`add <file>`](/docs/cli/reference/dns#openship-dns-credentials-add) | 存储 DNS 凭据，用于自动记录与证书 |
+| [`remove\|rm [options] <id>`](/docs/cli/reference/dns#openship-dns-credentials-remove) | 移除 DNS 自动化凭据 |
+
+## openship dns credentials add
+
+存储 DNS 凭据，用于自动记录与证书
+
+```text
+openship dns credentials add [options] <file>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `file` | 包含 provider、name 与 apiToken 的 JSON 对象 |
+
+## openship dns credentials get
+
+显示一条已打码的 DNS 凭据
+
+```text
+openship dns credentials get [options] <id>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | 凭据 ID |
+
+## openship dns credentials list
+
+列出已打码的 DNS 凭据
+
+```text
+openship dns credentials list [options]
+```
+
+## openship dns credentials remove
+
+移除 DNS 自动化凭据
+
+```text
+openship dns credentials remove|rm [options] <id>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | 凭据 ID |
+
+| 选项 | 含义 |
+| --- | --- |
+| `-y, --yes` | 跳过确认 |
+
+## openship dns providers
+
+列出 DNS 提供方、权限范围与令牌配置链接
+
+```text
+openship dns providers [options]
+```
+
+## openship dns verify-zone
+
+检查 DNS zone 访问权限
+
+```text
+openship dns verify-zone [options] <hostname>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `hostname` | 要用你的 DNS 凭据去解析的主机名 |

@@ -1,0 +1,191 @@
+---
+title: access
+description: openship access 的命令、参数与选项。
+cliGroup: openship access
+---
+
+示例请参见[工作流指南](/docs/cli/access)。`--json` 等全局 flag 放在命令之前；参见[全局选项](/docs/cli/reference#全局选项)。
+
+## openship access
+
+管理工作区、成员、邀请与资源授权
+
+```text
+openship access [options] [command]
+```
+
+| 子命令 | 用途 |
+| --- | --- |
+| [`workspaces`](/docs/cli/reference/access#openship-access-workspaces) | 列出可访问的工作区，以及该凭据能否选择组织 |
+| [`organization`](/docs/cli/reference/access#openship-access-organization) | 显示当前组织与成员数量 |
+| [`create-team [options] <name>`](/docs/cli/reference/access#openship-access-create-team) | 创建一个团队工作区；用全局 --organization 选项选择其 ID |
+| [`resources [options] <type>`](/docs/cli/reference/access#openship-access-resources) | 列出可用于权限授予的资源 |
+| [`members`](/docs/cli/reference/access#openship-access-members) | 管理所选工作区的成员 |
+| [`grants`](/docs/cli/reference/access#openship-access-grants) | 管理逐资源的访问授权 |
+| [`invitations`](/docs/cli/reference/access/invitations#openship-access-invitations) | 管理工作区邀请 |
+
+## openship access create-team
+
+创建一个团队工作区；用全局 --organization 选项选择其 ID
+
+```text
+openship access create-team [options] <name>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `name` | 工作区名称 |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--slug <slug>` | 工作区 slug |
+
+## openship access grants
+
+管理逐资源的访问授权
+
+```text
+openship access grants [options] [command]
+```
+
+| 子命令 | 用途 |
+| --- | --- |
+| [`list <user>`](/docs/cli/reference/access#openship-access-grants-list) | 列出某用户的资源授权 |
+| [`set <file>`](/docs/cli/reference/access#openship-access-grants-set) | 创建或更新一条资源授权 |
+| [`replace [options] <file>`](/docs/cli/reference/access#openship-access-grants-replace) | 整体替换某用户的资源授权集 |
+| [`remove <id>`](/docs/cli/reference/access#openship-access-grants-remove) | 吊销一条资源授权 |
+
+## openship access grants list
+
+列出某用户的资源授权
+
+```text
+openship access grants list [options] <user>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `user` | 用户 ID |
+
+## openship access grants remove
+
+吊销一条资源授权
+
+```text
+openship access grants remove [options] <id>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | 授权 ID |
+
+## openship access grants replace
+
+整体替换某用户的资源授权集
+
+```text
+openship access grants replace [options] <file>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `file` | 包含 userId 与完整 grants 数组的 JSON 对象 |
+
+| 选项 | 含义 |
+| --- | --- |
+| `-y, --yes` | 跳过确认 |
+
+## openship access grants set
+
+创建或更新一条资源授权
+
+```text
+openship access grants set [options] <file>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `file` | 包含 userId、resourceType、resourceId 与 permissions 的 JSON 授权 |
+
+## openship access members
+
+管理所选工作区的成员
+
+```text
+openship access members [options] [command]
+```
+
+| 子命令 | 用途 |
+| --- | --- |
+| [`list`](/docs/cli/reference/access#openship-access-members-list) | 列出工作区成员 |
+| [`role <id> <role>`](/docs/cli/reference/access#openship-access-members-role) | 通过共享的权限规则更改成员角色 |
+| [`remove [options] <id>`](/docs/cli/reference/access#openship-access-members-remove) | 移除一个工作区成员 |
+
+## openship access members list
+
+列出工作区成员
+
+```text
+openship access members list [options]
+```
+
+## openship access members remove
+
+移除一个工作区成员
+
+```text
+openship access members remove [options] <id>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | 成员 ID |
+
+| 选项 | 含义 |
+| --- | --- |
+| `-y, --yes` | 跳过确认 |
+
+## openship access members role
+
+通过共享的权限规则更改成员角色
+
+```text
+openship access members role [options] <id> <role>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `id` | 成员 ID |
+| `role` | owner \| admin \| member \| restricted |
+
+## openship access organization
+
+显示当前组织与成员数量
+
+```text
+openship access organization [options]
+```
+
+## openship access resources
+
+列出可用于权限授予的资源
+
+```text
+openship access resources [options] <type>
+```
+
+| 参数 | 含义 |
+| --- | --- |
+| `type` | 资源类型 |
+
+| 选项 | 含义 |
+| --- | --- |
+| `--owner <id>` | 资源属主过滤条件 |
+
+## openship access workspaces
+
+列出可访问的工作区，以及该凭据能否选择组织
+
+```text
+openship access workspaces [options]
+```

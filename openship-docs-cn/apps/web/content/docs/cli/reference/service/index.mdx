@@ -16,17 +16,20 @@ openship service|services [options] [command]
 
 | 子命令 | 用途 |
 | --- | --- |
+| [`terminal [options] <service>`](/docs/cli/reference/service#openship-service-terminal) | 在 Cloud 或自托管服务器上运行中的服务里打开 shell |
+| [`volumes [options] <service>`](/docs/cli/reference/service#openship-service-volumes) | 读取实测的服务卷大小 |
 | [`list [options]`](/docs/cli/reference/service#openship-service-list) | 列出某个套件中的服务 |
 | [`get [options] <service>`](/docs/cli/reference/service#openship-service-get) | 查看某个服务的配置 |
+| [`update [options] <service> <file>`](/docs/cli/reference/service#openship-service-update) | 使用共享服务契约，从 JSON 文件为服务配置打补丁 |
 | [`create [options] <name>`](/docs/cli/reference/service#openship-service-create) | 向套件中添加一个服务 |
 | [`delete\|rm [options] <service>`](/docs/cli/reference/service#openship-service-delete) | 从套件中移除一个服务 |
 | [`sync [options] <compose-file>`](/docs/cli/reference/service#openship-service-sync) | 从 docker-compose 文件同步套件服务（文件中不存在的服务会被移除） |
 | [`start [options] <service>`](/docs/cli/reference/service#openship-service-start) | 启动某服务的容器 |
 | [`stop [options] <service>`](/docs/cli/reference/service#openship-service-stop) | 停止某服务的容器 |
-| [`restart [options] <service>`](/docs/cli/reference/service#openship-service-restart) | 重启某服务的容器（不会应用已变更的环境变量——请改用 `deploy --refresh`） |
+| [`restart [options] <service>`](/docs/cli/reference/service#openship-service-restart) | 重启某服务的容器（待应用的环境变量变更请使用 service env apply） |
 | [`containers [options]`](/docs/cli/reference/service#openship-service-containers) | 列出该套件当前生效部署的容器 |
 | [`drift`](/docs/cli/reference/service#openship-service-drift) | 处理某服务的 Compose 漂移（上游 compose 改动了你编辑过的值） |
-| [`env`](/docs/cli/reference/service#openship-service-env) | 读取和写入某服务的环境变量 |
+| [`env`](/docs/cli/reference/service/env#openship-service-env) | 查看、编辑并应用某服务的环境变量 |
 | [`logs [options] <service>`](/docs/cli/reference/service#openship-service-logs) | 查看或流式输出某服务的运行时日志 |
 | [`exec [options] <service> <command>`](/docs/cli/reference/service#openship-service-exec) | 在某服务的隔离容器内执行 shell 命令 |
 
@@ -131,56 +134,6 @@ openship service drift keep [options] <service>
 | --- | --- |
 | `-p, --project <id\|slug\|name>` | 套件（项目）的 ID、slug 或名称 |
 
-## openship service env
-
-读取和写入某服务的环境变量
-
-```text
-openship service env [options] [command]
-```
-
-| 子命令 | 用途 |
-| --- | --- |
-| [`get [options] <service>`](/docs/cli/reference/service#openship-service-env-get) | 列出某服务的环境变量（敏感值打码） |
-| [`set [options] <service> <pairs...>`](/docs/cli/reference/service#openship-service-env-set) | 为某个环境设置某服务的环境变量 |
-
-## openship service env get
-
-列出某服务的环境变量（敏感值打码）
-
-```text
-openship service env get [options] <service>
-```
-
-| 参数 | 说明 |
-| --- | --- |
-| `service` | 服务名或 ID |
-
-| 选项 | 说明 |
-| --- | --- |
-| `-p, --project <id\|slug\|name>` | 套件（项目）的 ID、slug 或名称 |
-| `-e, --env <environment>` | 环境：production \| preview \| development |
-
-## openship service env set
-
-为某个环境设置某服务的环境变量
-
-```text
-openship service env set [options] <service> <pairs...>
-```
-
-| 参数 | 说明 |
-| --- | --- |
-| `service` | 服务名或 ID |
-| `pairs` | KEY=VALUE 键值对 |
-
-| 选项 | 说明 |
-| --- | --- |
-| `-p, --project <id\|slug\|name>` | 套件（项目）的 ID、slug 或名称 |
-| `-e, --env <environment>` | 环境：production \| preview \| development（默认："production"） |
-| `--secret` | 将所提供的变量标记为敏感值 |
-| `--replace` | 用所给的键值对替换该环境的全部变量 |
-
 ## openship service exec
 
 在某服务的隔离容器内执行 shell 命令
@@ -248,7 +201,7 @@ openship service logs [options] <service>
 
 ## openship service restart
 
-重启某服务的容器（不会应用已变更的环境变量——请改用 `deploy --refresh`）
+重启某服务的容器（待应用的环境变量变更请使用 service env apply）
 
 ```text
 openship service restart [options] <service>
@@ -311,3 +264,53 @@ openship service sync [options] <compose-file>
 | --- | --- |
 | `-p, --project <id\|slug\|name>` | 套件（项目）的 ID、slug 或名称 |
 | `-y, --yes` | 跳过确认提示 |
+
+## openship service terminal
+
+在 Cloud 或自托管服务器上运行中的服务里打开 shell
+
+```text
+openship service terminal [options] <service>
+```
+
+| 参数 | 说明 |
+| --- | --- |
+| `service` | 服务名或 ID |
+
+| 选项 | 说明 |
+| --- | --- |
+| `-p, --project <id\|slug\|name>` | 套件（项目）的 ID、slug 或名称 |
+| `--origin <url>` | 受信任的控制台来源（默认取已保存上下文的控制台） |
+
+## openship service update
+
+使用共享服务契约，从 JSON 文件为服务配置打补丁
+
+```text
+openship service update [options] <service> <file>
+```
+
+| 参数 | 说明 |
+| --- | --- |
+| `service` | 服务名或 ID |
+| `file` | JSON 补丁（image、command、ports、routing、构建设置、enabled 等） |
+
+| 选项 | 说明 |
+| --- | --- |
+| `-p, --project <id\|slug\|name>` | 套件（项目）的 ID、slug 或名称 |
+
+## openship service volumes
+
+读取实测的服务卷大小
+
+```text
+openship service volumes [options] <service>
+```
+
+| 参数 | 说明 |
+| --- | --- |
+| `service` | 服务名或 ID |
+
+| 选项 | 说明 |
+| --- | --- |
+| `-p, --project <id\|slug\|name>` | 套件（项目）的 ID、slug 或名称 |

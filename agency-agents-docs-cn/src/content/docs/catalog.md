@@ -16,6 +16,12 @@ title: '🎭 代理公司（The Agency）：一支随时准备变革你工作流
 >
 > **→ [下载最新版本](https://github.com/msitarzewski/agency-agents-app/releases/latest) · [agencyagents.app](https://agencyagents.app)**
 
+### 让代理公司持续运转
+
+代理公司免费开放并采用 MIT 许可证，由 [Michael Sitarzewski](https://github.com/msitarzewski) 与贡献者社区共同维护。赞助者的支持用于支付评审、测试以及背后的工具开销，也用于支持 Michael 的其他开源项目。**目标是所有这些项目合计达到 30 位月度赞助者**。
+
+**[成为赞助者](https://github.com/sponsors/msitarzewski)** · **在公司里用上了？**[把贵司的 logo 放到这里](/sponsors/)。
+
 ---
 
 ## 🚀 这是什么？
@@ -68,7 +74,7 @@ cp engineering/*.md ~/.claude/agents/
 
 浏览下面的智能体，把需要的复制/改造过来吧！
 
-### 方式 4：配合其他工具使用（GitHub Copilot、Antigravity、Gemini CLI、OpenCode、OpenClaw、Cursor、Aider、Windsurf、Kimi Code、Codex、Osaurus、Hermes、Mistral Vibe、DeepSeek Harness）
+### 方式 4：配合其他工具使用（GitHub Copilot、Antigravity、Gemini CLI、OpenCode、OpenClaw、Cursor、Aider、Windsurf、Kimi Code、Codex、Osaurus、Hermes、Mistral Vibe、DeepSeek Harness、Trae、MiniMax Code）
 
 ```bash
 # 第 1 步——为所有受支持的工具生成集成文件
@@ -92,6 +98,8 @@ cp engineering/*.md ~/.claude/agents/
 ./scripts/install.sh --tool hermes
 ./scripts/install.sh --tool vibe
 ./scripts/install.sh --tool dsh
+./scripts/install.sh --tool trae
+./scripts/install.sh --tool mcode
 ```
 
 **只安装你需要的团队**（不是每个人都想要所有部门）：
@@ -192,6 +200,8 @@ for r in json.load(open("strategy/runbooks.json"))["runbooks"]:
 | 🎯 [ATS Validator Architect](/engineering/engineering-ats-validator-architect/) | 简历可解析性、ATS 摄取流水线 | BM25/TF-IDF 相关性评分、版式线性化审计、EU AI Act 与 NYC LL144 合规 |
 | 📑 [Universal Document Compiler](/engineering/engineering-universal-document-compiler/) | 与 schema 无关的文档 AST、数据形态版式推断、分页出版 | 把任意 YAML 树编译成提案、技术规格与高管卷宗 |
 | 🛠️ [ServiceNow Developer & Mentor](/engineering/engineering-servicenow-developer-mentor/) | Business Rules、Script Includes、GlideAjax、ACL、Flow Designer | ServiceNow 开发与手把手的实例排障 |
+| ⚡ [Electrical Engineer](/engineering/engineering-electrical-engineer/) | 通信直流电源、线缆、电池、发电机、接地与防雷 | 站点电力评估、BOQ 与图纸审查、面向工程平台的电气校验规则 |
+| 🧮 [FEA & Abaqus Engineer](/engineering/engineering-fea-abaqus-engineer/) | Abaqus Standard/Explicit、Python 模型脚本、网格收敛、V&V | 带收敛研究与验证结果的结构与热仿真 |
 
 ### 🎨 设计部门
 
@@ -623,7 +633,7 @@ for r in json.load(open("strategy/runbooks.json"))["runbooks"]:
 
 ### 场景 5：全公司级产品发现
 
-**你的团队**：所有 8 个部门并行投入同一次任务。
+**你的团队**：来自多个[部门](https://github.com/msitarzewski/agency-agents/blob/fd23acfd643df79c208da537d94a2ba7afc1fe6a/divisions.json)的专家并行投入同一次任务。
 
 参见 **[NEXUS 空间发现演练](/examples/nexus-spatial-discovery/)**——一个完整示例：8 个智能体（Product Trend Researcher、Backend Architect、Brand Guardian、Growth Hacker、Support Responder、UX Researcher、Project Shepherd 与 XR Interface Architect）同时部署，评估一个软件机会并产出统一的产品计划，覆盖市场验证、技术架构、品牌战略、上市（go-to-market）、支持体系、UX 调研、项目执行与空间 UI 设计。
 
@@ -728,7 +738,7 @@ for r in json.load(open("strategy/runbooks.json"))["runbooks"]:
 
 ## 📊 数据一览
 
-- 🎭 **230+ 个专业智能体**，覆盖所有部门
+- 🎭 **284 个专业智能体**，覆盖所有部门
 - 📝 **10,000+ 行**个性、流程与代码示例
 - ⏱️ 源自真实使用的**数月迭代**
 - 🌟 在生产环境中**久经考验**
@@ -744,7 +754,7 @@ for r in json.load(open("strategy/runbooks.json"))["runbooks"]:
 
 - **[Claude Code](https://claude.ai/code)**——原生 `.md` 智能体，无需转换 → `~/.claude/agents/`
 - **[GitHub Copilot](https://github.com/copilot)**——原生 `.md` 智能体，无需转换 → `~/.github/agents/` + `~/.copilot/agents/`
-- **[Antigravity](https://github.com/google-gemini/antigravity)**——每个智能体一个 `SKILL.md` → `~/.gemini/config/skills/`
+- **[Antigravity](https://antigravity.google/)**——每个智能体一个 `SKILL.md` → `~/.gemini/config/skills/`
 - **[Gemini CLI](https://github.com/google-gemini/gemini-cli)**——`.md` 智能体文件 → `~/.gemini/agents/`
 - **[OpenCode](https://opencode.ai)**——`.md` 智能体文件 → `.opencode/agents/`
 - **[Cursor](https://cursor.sh)**——`.mdc` 规则文件 → `.cursor/rules/`
@@ -757,6 +767,8 @@ for r in json.load(open("strategy/runbooks.json"))["runbooks"]:
 - **Osaurus**——`SKILL.md` 技能 → `~/.osaurus/skills/`
 - **[Hermes](/integrations/hermes/)**——lazy-router 插件 → `~/.hermes/plugins/`
 - **[DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)**——`SKILL.md` 技能 → `~/.dsh/skills/`（用户）或 `.dsh/skills/`（项目）
+- **[Trae](https://www.trae.ai)**——`SKILL.md` 技能 → `~/.trae/skills/`（用户）或 `.trae/skills/`（项目）
+- **[MiniMax Code](https://code.minimax.io)**——`SKILL.md` 技能 → `~/.minimax/skills/`（用户）或 `.minimax/skills/`（项目）
 
 ---
 
@@ -817,6 +829,8 @@ for r in json.load(open("strategy/runbooks.json"))["runbooks"]:
 ```bash
 ./scripts/install.sh --no-interactive --tool all
 ```
+
+**重新安装**——自安装器写入以来被你改动过的文件会被保留并如实报告，而不是直接覆盖。若某个文件与安装器写入的内容不同、且安装器没有它的记录（例如来自更早的一次安装），安装器会把你的文件备份一份到 `~/.local/state/agency-agents/backups/`，再更新该文件，并打印如何还原你的版本。一旦某个文件被保留，此后就会一直保留。想让某个被保留的文件换回当前的代理公司版本，把你的那份移走，再重新运行安装器即可。想切换某个工具的全部文件——例如用桌面应用更新过它们之后——删除 `~/.local/state/agency-agents/records/<tool>` 并再次运行安装器：这些文件会先被备份。Hermes 是例外：它的插件目录会被整体替换。安装进行期间请避免保存这些文件：恰好在文件被替换的那一瞬间保存的改动仍可能丢失。同一工具的两次安装若相互重叠，其中一次可能失败；再运行一次即可。
 
 **更快运行**（并行）——在多核机器上，使用 `--parallel` 让每个工具并行处理。跨工具的输出顺序不确定。交互式与非交互式安装都支持：例如 `./scripts/install.sh --interactive --parallel`（先选工具，再并行安装）或 `./scripts/install.sh --no-interactive --parallel`。并行数默认取 `nproc`（Linux）、`sysctl -n hw.ncpu`（macOS）或 4；可用 `--jobs N` 覆盖。
 
@@ -1002,6 +1016,8 @@ Use the Reality Checker agent to verify this is production ready.
 
 SubAgent 安装到项目根目录的 `.qwen/agents/`（项目级）。
 
+> 需要 Qwen Code 0.25.1 或更高版本。更早的版本无法启动代码示例中包含 `${…}` 占位符的智能体（[#1081](https://github.com/msitarzewski/agency-agents/issues/1081)）。
+
 ```bash
 # 转换并安装（在项目根目录运行）
 cd /your/project
@@ -1090,6 +1106,47 @@ DSH_SKILLS_DIR=.dsh/skills ./scripts/install.sh --tool dsh
 详见 [integrations/dsh/README.md](/integrations/dsh/)。
 </details>
 
+<details>
+<summary><strong>Trae</strong></summary>
+
+每个智能体变成 `~/.trae/skills/agency-<slug>/`（Trae CN 为 `~/.trae-cn/skills/`）里的一个 Trae 技能（带 Agent-Skills frontmatter 的 `SKILL.md`）。
+
+```bash
+./scripts/convert.sh --tool trae
+./scripts/install.sh --tool trae
+```
+
+项目级安装：在你的项目根目录运行，并使用指向本仓库副本的完整路径。Trae 只从你信任的文件夹加载项目技能。
+```bash
+TRAE_SKILLS_DIR=.trae/skills /path/to/agency-agents/scripts/install.sh --tool trae
+```
+
+详见 [integrations/trae/README.md](/integrations/trae/)。
+</details>
+
+<details>
+<summary><strong>MiniMax Code</strong></summary>
+
+每个智能体变成 `${MINIMAX_DATA_DIR:-$HOME/.minimax}/skills/agency-<slug>/` 里的一个 MiniMax Code 技能（带 Agent-Skills frontmatter 的 `SKILL.md`）。
+
+```bash
+./scripts/convert.sh --tool mcode
+./scripts/install.sh --tool mcode
+```
+
+项目级安装：在你的项目根目录运行，并使用指向本仓库副本的完整路径。
+```bash
+/path/to/agency-agents/scripts/install.sh --tool mcode --path .minimax/skills
+```
+
+输入 `/` 加智能体名称即可使用：
+```
+/agency-frontend-developer review this React component
+```
+
+详见 [integrations/mcode/README.md](/integrations/mcode/)——含按需少装智能体、自定义数据目录等说明。
+</details>
+
 ---
 
 ### 变更后重新生成
@@ -1131,7 +1188,7 @@ DSH_SKILLS_DIR=.dsh/skills ./scripts/install.sh --tool dsh
 | 🇸🇦 العربية (ar) | [@jnMetaCode](https://github.com/jnMetaCode) | [agency-agents-ar](https://github.com/jnMetaCode/agency-agents-ar) | 已翻译 184 个上游智能体；欢迎面向阿拉伯语市场的 PR |
 | 🇰🇷 한국어 (ko) | [@jnMetaCode](https://github.com/jnMetaCode) | [agency-agents-ko](https://github.com/jnMetaCode/agency-agents-ko) | 已完整翻译 184 个上游智能体；欢迎面向韩国的 PR |
 | 🇯🇵 日本語 (ja-JP) | [@sscodeai](https://github.com/sscodeai) | [agency-agents-ja](https://github.com/sscodeai/agency-agents-ja) | 281 个日本本地化智能体 + 97 个日本市场原创智能体 + 27 个工作流 |
-| 🇻🇳 Tiếng Việt (vi-VN) | [@rodonguyen](https://github.com/rodonguyen) | [agency-agents](https://github.com/rodonguyen/agency-agents) | 越南语本地化起步版，聚焦 README、快速开始与高频文档 |
+| 🇻🇳 Tiếng Việt (vi-VN) | [@rodonguyen](https://github.com/rodonguyen) | [agency-agents](https://github.com/rodonguyen/agency-agents) | 越南语 README、安装与贡献指南、工作流示例，以及 100 多个智能体的摘要。欢迎提 PR。 |
 
 想添加一种翻译？提一个 issue，我们会在这里挂上链接。
 
@@ -1145,7 +1202,7 @@ MIT 许可证——可自由用于商业或个人用途。欢迎署名致谢，�
 
 ## 🙏 致谢
 
-最初只是 Reddit 上一条关于 AI 智能体专业化的帖子，如今已成长为一件了不起的事——**覆盖所有部门的 230+ 个智能体**，背后是全球范围的贡献者社区。本仓库里的每个智能体之所以存在，都是因为有人愿意花心思写它、测它、分享它。
+最初只是 Reddit 上一条关于 AI 智能体专业化的帖子，如今已成长为一件了不起的事——**覆盖所有部门的 284 个智能体**，背后是全球范围的贡献者社区。本仓库里的每个智能体之所以存在，都是因为有人愿意花心思写它、测它、分享它。
 
 向每一个提过 PR、发过 issue、开过 Discussion，或仅仅试用某个智能体并告诉我们哪里好用的人——谢谢。代理公司能不断变好，全靠你们。
 

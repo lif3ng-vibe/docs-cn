@@ -20,6 +20,7 @@ body:
         # SYNC_SITE_OPTIONS:BEGIN（scripts/gen-check-options.cjs 重写此区间，勿手改）
         - codegraph
         - orca
+        - orca-mirror
         - mattpocock-skills
         - agency-agents
         - ai-coding-dictionary
@@ -61,6 +62,7 @@ body:
         - context-mode
         - claude-code-best-practice
         - agentic-awesome-skills
+        - n8n
         # SYNC_SITE_OPTIONS:END
     validations:
       required: true

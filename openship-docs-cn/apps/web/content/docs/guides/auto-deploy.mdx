@@ -5,13 +5,11 @@ description: 让 Openship 在你每次推送 GitHub 时自动重新构建并发�
 
 import { Step, Steps } from 'fumadocs-ui/components/steps';
 
-应用部署好之后，你肯定不想每改一点东西都手动点一次"部署"。**自动部署**（auto-deploy）就是为此而设：你像平常一样把代码推到 GitHub，Openship 会替你重新构建并发布。可以把它想象成一个门铃——你每推送一次，GitHub 就按一次铃，Openship 通过发布新版本来应答。
-
-这个门铃有个正式名字：**Webhook**（网络回调）。Webhook 就是你一推送，GitHub 立即发给 Openship 的一条小消息，内容是"有新代码来了"——于是 Openship 无需你动手就能开始构建。
+自动部署使用 GitHub 的推送事件来发布所配置的分支。GitHub Webhook 必须能够触达一个受支持的 OpenShip 端点，且所选项目必须具备有效的源访问权限。
 
 <Callout title="先准备好这些">
 - 一个已经**关联 GitHub 仓库**的项目（参见[从 GitHub 部署](/docs/guides/deploy-from-github)）。
-- 一条 GitHub 能触达 Openship 的通路。要么是 **Openship 拥有公网地址**，要么是项目上一个**已验证的域名**用于直接投递。详见下文——Openship 会告诉你适用哪一种。
+- 一个可达的 OpenShip Webhook 端点，或已连接的 GitHub App。如果项目与 OpenShip API 运行在同一台服务器上，也可以使用项目上已验证的域名。
 </Callout>
 
 ## 在控制台开启
@@ -32,7 +30,7 @@ import { Step, Steps } from 'fumadocs-ui/components/steps';
 
 找到 **Auto Deploy** 卡片并拨动开关。开启后，卡片显示 **Enabled** 和"推送将自动触发部署"。关闭时显示 **Disabled** 和"部署必须手动发起"。
 
-就这么简单——从此以后，每次向部署分支 `git push` 都会自动重新构建并发布。
+就这么简单——从此以后，推送到部署分支的提交都会被自动评估；相关的变更会自动重新构建并发布。
 
 </Step>
 
@@ -40,21 +38,21 @@ import { Step, Steps } from 'fumadocs-ui/components/steps';
 
 ### 如果 Openship 要求设置 Webhook Endpoint
 
-有时 Openship 无法从公网被直接访问（例如你运行在自己的笔记本或私有网络上）。这种情况下，你会看到一条 **Enable auto-deploy** 提示，要求你设置一个 Webhook Endpoint。
+GitHub 需要能够触达控制部署的 OpenShip API。如果桌面应用通过 SSH 向远程服务器部署，该服务器上的域名无法把请求转发回桌面端的回环地址。OpenShip 不会为 Webhook 建立反向隧道。
 
-解决办法是 **Webhook Endpoint** 卡片。在"Select domain..."菜单里选一个项目的**已验证域名**。此后 GitHub 会把推送事件直接投递到该域名。以后想停用，打开同一菜单并选择 **Clear selection**。
+把 `OPENSHIP_PUBLIC_URL` 设为一个能触达你 OpenShip 实例的公网 HTTPS 地址，或者使用带有可达 Webhook 端点的 GitHub App。
 
-<Callout title="看不到 Webhook Endpoint 卡片？" type="info">
-该卡片只有在项目至少有一个**已验证**域名后才会出现。如果还没有，你只会看到 **Enable auto-deploy** 提示——先绑定并验证一个域名（参见[自定义域名](/docs/guides/custom-domains)），再回来卡片就在了。菜单中只会列出属于本项目且已验证的域名。
-</Callout>
+如果你之前在远程服务器上选过域名，请用下方的 CLI 命令清除它。OpenShip 会更新该服务器上的路由，并把实际投递切换到所配置的端点。如果尚未配置替代方案，请先关闭 Auto Deploy 再清除域名。
+
+如果项目就运行在 API 主机上，也可以改用[项目已验证的域名](/docs/guides/custom-domains)。在开启 Auto Deploy 之前先用 CLI 设置该域名。
 
 </Step>
 
 <Step>
 
-### 检查状态
+### 检查投递
 
-**Webhook** 卡片显示 GitHub 是否真的抵达了 Openship：**Active**（或走你选定域名的 **Direct**）表示事件在正常送达；**Inactive** 表示 Webhook 尚未配置或尚未响应。下次推送后，就看这张卡片。
+对于仓库级 Webhook，在 GitHub 打开 **Settings → Webhooks**，查看 **Recent Deliveries**。一次带签名的 ping 成功送达，即证明端点能接受 GitHub 的签名。再向部署分支推送一个变更来验证部署。
 
 </Step>
 
@@ -71,7 +69,7 @@ openship project git auto-deploy <project-id> --enable
 # 关闭自动部署
 openship project git auto-deploy <project-id> --disable
 
-# 把 Webhook 投递到项目已验证的域名（适用于私有实例）
+# 把 Webhook 投递到项目已验证的域名（API 主机上）
 openship project git webhook-domain <project-id> deploy.yourapp.com
 
 # 停用该域名
@@ -83,15 +81,15 @@ openship project git webhook-domain <project-id> --clear
 你无需操心这一步，但了解一下底层实现上发生了什么，就不会觉得神妙莫测。Openship 会为你的部署环境选择最简单可用的投递路径：
 
 - **公网 Openship**——如果你的 Openship API 有公网地址，开启 Auto Deploy 会在你的仓库上注册一个指向 `…/api/webhooks/github` 的 Webhook。GitHub 每次推送都会调用它。
-- **已验证域名**——如果你设置了 Webhook Endpoint，GitHub 会改投到 `https://<your-domain>/_openship/hooks/github`，再由它路由到 Openship。这是私有部署或笔记本安装的选择。
+- **已验证域名**——如果你设置了 Webhook Endpoint，GitHub 会改投到 `https://<your-domain>/_openship/hooks/github`，再由它路由到 Openship。域名代理与 OpenShip API 必须位于同一台主机上。
 - **GitHub App**——在 Openship Cloud 或你自托管（self-hosted）的 App 上，推送事件自动通过 App 到达，无需再管理每个仓库的 Webhook。
 
-无论哪种情况，Openship 都会从你刚推送的提交开始一次全新构建——和你手动点 Deploy 得到的构建完全一样。
+对相关变更，Openship 会构建所推送的提交。手动 Deploy 始终可用。
 
 ## 故障排查
 
 <Callout title="Auto Deploy 开关打不开" type="warn">
-你会看到 **Enable auto-deploy** 提示，错误信息为 *"Set a webhook domain or expose this Openship API on a public URL to enable auto-deploy."* 意思是 GitHub 目前还无法触达 Openship。要么把 Openship 放到公网地址上，要么在 Source 标签页设置 **Webhook Endpoint** 域名（见步骤 3）。
+检查 GitHub 能否触达你的 OpenShip 实例。如果只有远程部署服务器拥有公网地址，请按照步骤 3 中的控制端设置操作。
 </Callout>
 
 <Callout title="“Domain must be verified before it can receive webhooks”" type="error">
@@ -103,15 +101,45 @@ openship project git webhook-domain <project-id> --clear
 </Callout>
 
 <Callout title="推送了，却没有部署" type="warn">
-检查 Source 标签页上的 **Webhook** 状态卡片。如果显示 **Inactive**，说明投递没有到达 Openship——回到上面的 Webhook Endpoint 一节。另外确认你推送的是项目的**部署分支**；推送到其他分支会被忽略。
+检查 GitHub 里的 **Recent Deliveries**，并确认你推送的是项目的**部署分支**。
 
-如果另一个部署正在运行，新推送会被记为一次 **failed** 投递，原因记录在项目的 Webhook 事件里。等正在进行的部署完成或将其取消，然后从 GitHub 的 Webhook 投递历史中对该失败事件点 **Redeliver**。GitHub 不会自动重投失败事件。Openship 接受对同一失败投递 ID 的重试，并记住该投递已处理过的项目，因此只重试剩余的项目；正在构建或已上线的提交也会被跳过。成功投递依旧保持去重。
+如果另一个部署正在运行，新推送会被记为 **queued**（排队中），并在正在运行的部署完成后进行部署。系统只保留最新的待处理推送；其提交在被接纳前会与仓库分支核对。手动部署与回滚会取代待处理的推送。这适用于自托管实例以及转发到 Openship Cloud 的推送，复用现有的持久化 Actions 准入控制器，而不是单独的定时任务。
+
+在 **Source** 下开启 **Cancel obsolete builds**，即可在最新推送就绪时一并取消较旧的自动构建。该选项默认关闭。只有旧部署处于排队或构建状态时才允许取消；发布命令与激活永远不会被自动打断。手动部署与回滚会得到保留。替代构建会等旧 worker 清理完毕后再启动。必需的 Actions 检查仍必须针对全新的那个提交通过。如果原生后台任务被禁用，被阻塞的推送会报告为失败，而不是确认一件无法运行的工作。
+
+因其他原因无法启动的推送会被记为一次 **failed** 投递，原因记录在项目的 Webhook 事件里。修复原因后，从 GitHub 的 Webhook 投递历史中对该失败事件点 **Redeliver**。GitHub 不会自动重投失败事件。Openship 接受对同一失败投递 ID 的重试，并记住该投递已处理过的项目，因此只重试剩余的项目；正在构建或已上线的提交也会被跳过。成功投递依旧保持去重。
 </Callout>
 
 ## 相关指南
 
 <Cards>
   <Card title="从 GitHub 部署" href="/docs/guides/deploy-from-github" description="关联仓库并发布——自动部署所依赖的准备工作。" />
-  <Card title="自定义域名" href="/docs/guides/custom-domains" description="绑定并验证自己的域名——私有实例的 Webhook 投递需要它。" />
+  <Card title="自定义域名" href="/docs/guides/custom-domains" description="绑定并验证自己的域名——同一主机上的 Webhook 可使用它。" />
   <Card title="环境变量" href="/docs/guides/environment-variables" description="为应用提供每次构建所需的机密与设置。" />
 </Cards>
+
+
+## Monorepo：只部署发生变化的应用
+
+保存了子文件夹（如 `apps/storefront`）的单应用项目会自动检查一次推送是否可能影响该应用。这适用于由自托管 Openship 和 Openship Cloud 处理的 GitHub 推送投递。现有的 Compose 与多应用服务选择行为保持不变。
+
+对于 npm、Yarn、Bun 和 pnpm workspace，Openship 会在传入提交上读取包清单，并沿本地依赖递归追踪。`apps/admin` 下的变更不会触发 `apps/storefront` 重新部署，除非 storefront 依赖它。对被依赖的共享包、根构建配置和锁文件的变更则会触发部署。Turbo 全局依赖、根 inputs 以及具名的跨包任务依赖会被保守地纳入。控制面从不执行仓库代码和 Turbo 命令。
+
+比较从上一次已部署的发布开始，而不是上一次推送。因此，一次失败部署中的应用变更在下一次推送时仍然被视为相关。首次部署、强制部署请求、不完整的比较以及不确定的依赖分析总是照常部署。分析有边界限制：最多 50 个 workspace、每个清单 256 KiB、10 秒的请求预算。不受支持的配置——包括 JSONC 格式的 Turbo 文件、以路径链接的包以及不受支持的 glob 语法——保留完整的部署行为。自定义 Dockerfile 构建同样保留完整部署，除非提供了显式的路径规则。
+
+项目的 Webhook 投递历史会解释一次部署为何被触发或跳过。更新横幅采用同样的影响判定策略。手动 Deploy 和自定义入站钩子不受这些推送规则抑制。作为手动部署请求转发的旧式推送同样保留完整的部署行为。
+
+### 覆盖纳入或排除的路径
+
+在应用的 `openship.json` 中添加 `autoDeployPaths`；如果应用没有这个文件，则添加到仓库根目录的文件中：
+
+```json
+{
+  "autoDeployPaths": {
+    "include": ["apps/storefront/**", "packages/ui/**", "shared/build/**"],
+    "exclude": ["**/*.md"]
+  }
+}
+```
+
+路径相对于仓库根目录，支持段内的 `*` 和跨目录的 `**`。提供 `include` 时，它会取代自动 workspace 选择；请把构建需要的每个依赖都包含进来。`exclude` 会移除匹配的变更文件。省略 `include` 则保留自动依赖分析。既有的显式 `monorepoSharedPaths` 与根构建配置仍然优先；强制部署以及对路径策略文件本身的变更总是会执行。可用 `openship config validate` 校验该文件。
