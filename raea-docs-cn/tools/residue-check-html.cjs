@@ -26,7 +26,7 @@ const WHITELIST = [
   // API 标识符出现在行文括注/类型签名里（from/to/after 等是参数名）
   /\[from, to\)/, /\(name, from, to\)/, /（step、machine、from、to/, /\.from\(/, /LinearRgba/,
   /（(?:after|before|on|done|always|from|to|step|machine|edge|decider|evidence|rdb|take|name)）/,
-  /before\(\)\.after\(\)/, /always、after、on、choose、done/, /Instruments from TokenSynth/,
+  /before\(\)\.after\(\)/, /before\/after/, /always、after、on、choose、done/, /Instruments from TokenSynth/,
   /\[radius, length of the straight part\]/,
   // 引号内的报错原文与引用标题（报错原文不译）
   /[“"][^”"“]*(?:not a function|too long|No such file)[^”"“]*[”"]/,

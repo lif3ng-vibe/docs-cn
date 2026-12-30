@@ -27,10 +27,13 @@ node tools/serve.cjs site 4175
 # 访问 http://127.0.0.1:4175/docs-cn/raea/（资源带前缀，需按 base 路径伺服）
 ```
 
-## 已知降级（红线：script/JSON 数据不动）
+## 已知降级与镜像机制说明
 
+- **SPA base shim**：上游是 SSR + React SPA 混合站，客户端路由按原始路径（如 `/docs/tutorials/tour/`）匹配，镜像子路径会导致全站客户端 404。发行拷贝对 `assets/*.js` 做了一处**机械改写**：`location.pathname` 读取统一剥掉 `/docs-cn/raea` 前缀（代码逻辑零改动，`upstream/` 底稿不动的状态可随时重放）。改写后路由匹配恢复，实测渲染、导航、主题切换正常（headless 浏览器验证：营销页/文档页 hydration 后中文完整保留）。
+- **bundle 内文案**：营销页（/why/ /pricing/ 等）的正文文案同时在 JS bundle 里以字符串形式存在（客户端重渲染的数据源），已按同一份术语表对发行拷贝做字符串原位替换——SSR 与客户端渲染均为中文。
 - 首页/营销页的演示视频（`/media/*.mp4`，43-57MB 级）不镜像：JS 懒加载播放时 404，HTML 内 poster 静图正常显示
-- 站点搜索的索引数据内嵌于页面 script（未翻译）：搜索结果标题为英文
+- 「以 Markdown 复制」按钮与 `.md` 源链接指官方站（原始英文 Markdown）
+- 站点搜索对话框为 JS 数据驱动：索引数据内嵌于页面 script（未翻译），搜索结果标题为英文
 - hero-stage 内嵌应用界面为 JS 渲染：保留英文（整体已镜像可交互）
 
 ## 部署

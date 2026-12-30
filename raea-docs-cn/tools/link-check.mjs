@@ -35,6 +35,8 @@ for (const rel of pages) {
   for (const m of htmlNoScripts.matchAll(/\b(href|src|poster|srcset)\s*=\s*"([^"]*)"/g)) {
     const val = m[2];
     if (!val.startsWith('/docs-cn/raea/')) continue;
+    // 无尾斜杠且非资产扩展的链接 = 官方站 301 营销落地页（不在 sitemap，如 /paid-social），指官方不镜像
+    if (!/\.(html|png|jpe?g|gif|svg|webp|avif|ico|woff2?|css|js|json|webmanifest|csv|zip|mp4|webm|xml|txt)$/i.test(val) && !val.endsWith('/') && !val.includes('#')) continue;
     if (!exists(val)) {
       const key = val;
       if (seen.has(key)) continue;

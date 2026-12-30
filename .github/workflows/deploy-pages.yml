@@ -209,6 +209,16 @@ jobs:
           mkdir -p _site
           cp -r orca-mirror-cn/site _site/orca-mirror
 
+      # raea 是 raea.io（AI 视频与游戏引擎产品站，SSR+React SPA 混合，站点工程未开源，
+      # 上游开源仓库为引擎 monorepo）。HTML 产物镜像汉化：产物入库（site/ 资源与内链已带
+      # /docs-cn/raea 前缀；发行 JS 拷贝含 SPA base shim——location.pathname 剥前缀——
+      # 与营销页文案 TM 原位替换，机制见 raea-docs-cn/README.md），
+      # CI 纯拷贝零构建（同 herdr/diagram-design/orca-mirror 先例）。
+      - name: Deploy raea-docs-cn from repo
+        run: |
+          mkdir -p _site
+          cp -r raea-docs-cn/site _site/raea
+
       # ag-ui 是 Mintlify 站（docs.ag-ui.com，源 ag-ui-protocol/ag-ui 仓库 docs/ 目录整拷）。
       # 匿名 npx mintlify export 出静态站（同 claude-mem/pi 先例，mintlify@4.2.992 同版），
       # prefix-dist.mjs 加 /docs-cn/ag-ui 前缀（含水合 assetPrefix 修补 + 删 air-gap 启动器）。

@@ -181,11 +181,14 @@ if (!pagesOnly) {
       if (e.isDirectory()) { scan(p); continue; }
       if (!/\.(html|css|js)$/.test(e.name)) continue;
       const src = fs.readFileSync(p, 'utf8');
-      for (const m of src.matchAll(/["'(,]((?:https?:\/\/raea\.io)?\/[a-zA-Z0-9/._-]+)[")',\s]/g)) {
+      for (const m of src.matchAll(/`\.\/([a-zA-Z0-9/._@-]+)`/g)) deep.add('/assets/' + m[1]);
+      for (const m of src.matchAll(/["'`(,]((?:https?:\/\/raea\.io)?\/[a-zA-Z0-9/._@-]+)["')`,\s]/g)) {
         let u = m[1];
         if (u.startsWith('https://raea.io')) u = u.slice('https://raea.io'.length);
         if (u.startsWith('//')) u = u.slice(1);
         if (u.startsWith('/') && !u.startsWith('//') && extOk.test(u) && !u.startsWith('/cdn-cgi/')) deep.add(u);
+        // 动态 import 的相对 chunk（`./docs-xxx.js`）→ 解析为 /assets/
+        if (u.startsWith('./') && extOk.test(u)) deep.add('/assets/' + u.slice(2));
       }
     }
   })(UP);
