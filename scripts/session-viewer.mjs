@@ -26,7 +26,7 @@ import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 export const DEFAULT_BRANCH = 'claude-sessions';
 export const DEFAULT_REPO_URL = 'https://github.com/lif3ng-vibe/docs-cn';
@@ -534,6 +534,7 @@ export function buildViewer({
 <div class="empty">
 <p><strong>还没有任何会话归档。</strong></p>
 <p>归档由 <a href="${escapeHtml(`${repoUrl}/blob/master/.github/workflows/request-on-issue.yml`)}" target="_blank" rel="noopener">request</a> 与 <a href="${escapeHtml(`${repoUrl}/blob/master/.github/workflows/translate-on-issue.yml`)}" target="_blank" rel="noopener">translate</a> workflow 的 claude 步之后的 always() 归档步自动写入 <a href="${escapeHtml(`${repoUrl}/tree/${branch}`)}" target="_blank" rel="noopener">${escapeHtml(branch)} 分支</a>；本页在每次 Pages 部署时重新渲染。首个含 claude 的 run 结束并部署后，这里会出现会话列表。</p>
+<p class="meta-line">⚡ 无需等部署：<a href="live.html">实时版</a>页面异步拉取分支 raw 文件现场渲染，run 归档后即可看最新内容。</p>
 </div>`,
         repoUrl,
         branch,
@@ -643,12 +644,28 @@ ${entry.firstPrompt ? `<p class="meta-line">首条提示：${escapeHtml(String(e
       body: `
 <h1>CI Claude 会话预览</h1>
 <p class="sub">request 提案/执行、translate 翻译/对照登记的全部 claude 会话归档（数据源 <a href="${escapeHtml(`${repoUrl}/tree/${branch}`)}" target="_blank" rel="noopener">${escapeHtml(branch)} 分支</a>）。仅最近 ${maxRuns} 个 run 渲染会话全文，更早的 run 走分支查看。时间按浏览器所在时区显示（悬停看 UTC 原值）。</p>
+<p class="meta-line">⚡ 另有 <a href="live.html">实时版</a>：页面异步拉取分支 raw 文件现场渲染，最新会话免等部署。</p>
 <div class="stats"><span>${wfs.length} 条 workflow 线</span><span>${totalRuns} 个 run</span><span>${totalSessions} 个会话文件</span></div>
 ${wfSections.join('\n')}`,
       repoUrl,
       branch,
     }),
   );
+
+  // 实时页（issue #35 修改：页面运行时异步 fetch 分支 raw 文件渲染成 HTML，数据免部署
+  // 即时——run 归档后即可看最新内容，不依赖任何 Pages 部署节奏）。模板
+  // scripts/session-live.html（{{CSS}}/{{REPO_URL}}/{{BRANCH}}/{{RAW_BASE}} 占位，与静态页
+  // 同款样式单一来源）；模板缺失跳过（不影响其余产物）
+  const liveTpl = path.join(path.dirname(fileURLToPath(import.meta.url)), 'session-live.html');
+  if (fs.existsSync(liveTpl)) {
+    const rawBase = `${repoUrl.replace('https://github.com/', 'https://raw.githubusercontent.com/')}/${branch}`;
+    const liveHtml = fs.readFileSync(liveTpl, 'utf8')
+      .replace(/\{\{CSS\}\}/g, () => PAGE_CSS)
+      .replace(/\{\{REPO_URL\}\}/g, () => repoUrl)
+      .replace(/\{\{BRANCH\}\}/g, () => branch)
+      .replace(/\{\{RAW_BASE\}\}/g, () => rawBase);
+    write('live.html', liveHtml);
+  }
   log(`session-viewer: ${wfs.length} workflow(s), ${totalRuns} run(s) listed, ${runPages} run page(s), ${sessionPages} session page(s)`);
   return { workflows: wfs.length, runs: totalRuns, renderedRuns: runPages, sessions: sessionPages, empty: false };
 }

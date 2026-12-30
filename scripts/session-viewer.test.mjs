@@ -154,13 +154,21 @@ test('buildViewer：列表页/run 页/会话页齐备；相对链接成立；HTM
     assert.match(list, /execute/);
     assert.ok(list.includes('href="request/issue-35/200/index.html"'), '相对链接指向 run 页');
 
-    // 时区化（issue #35 修改）：archivedAt 服务端渲染 UTC 兜底 + data-ts 供前端按浏览器时区改写
-    assert.match(list, /data-ts="1798\d{9}"/, 'run 归档时间带 data-ts');
-    assert.match(list, /2026-12-28 11:00:00 UTC/, 'UTC 文本兜底（无 JS 可读）');
-    assert.match(list, /title="UTC 2026-12-28 11:00:00 UTC"/, 'title 悬停看 UTC 原值');
     assert.match(list, /时间按浏览器所在时区显示/, '时区说明（不得出现「本地时区」字样）');
     assert.match(list, /querySelectorAll\('time\[data-ts\]'\)/, '时区改写脚本内联');
     assert.ok(!list.includes('本地时区'), '页面全文无「本地时区」字样');
+
+    // 实时版入口 + live.html 产出（issue #35 修改：异步拉取分支 raw 现场渲染，免部署）
+    assert.match(list, /href="live\.html"/, '列表页带实时版入口');
+    const live = readFileSync(path.join(out, 'live.html'), 'utf8');
+    assert.ok(!live.includes('{{'), '模板占位符全部替换');
+    assert.match(live, /https:\/\/raw\.githubusercontent\.com\/lif3ng-vibe\/docs-cn\/claude-sessions/, 'RAW_BASE 指向分支 raw');
+    assert.match(live, /https:\/\/github\.com\/lif3ng-vibe\/docs-cn/, 'REPO_URL 注入');
+    assert.match(live, /\.msg\.assistant/, '静态页同款 CSS 注入');
+    assert.match(live, /renderEntry/, '消息渲染器在位');
+    const scripts = [...live.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
+    assert.ok(scripts.length >= 1, 'live.html 含内联脚本');
+    for (const src of scripts) new Function(src), '内联脚本语法可解析';
 
     // run 页：主会话 + 子代理徽章与链接
     const run = readFileSync(path.join(out, 'request/issue-35/200/index.html'), 'utf8');
@@ -326,6 +334,65 @@ test('CLI build：大体量归档（>1MB）照常抽取渲染——git archive �
     rmSync(remote, { recursive: true, force: true });
     rmSync(repo, { recursive: true, force: true });
     rmSync(src, { recursive: true, force: true });
+  }
+});
+
+test('live.html 运行时冒烟：stub DOM/fetch 驱动页面 IIFE——列表/run 视图与消息渲染语义', async () => {
+  const src = mkdtempSync(path.join(tmpdir(), 'sessv-livesrc-'));
+  const out = mkdtempSync(path.join(tmpdir(), 'sessv-liveout-'));
+  try {
+    fixtureTree(src, { workflows: ['request'], runs: 1 });
+    buildViewer({ src, out, log: () => {} });
+    const live = readFileSync(path.join(out, 'live.html'), 'utf8');
+    const appSrc = [...live.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]).at(-1);
+
+    // stub DOM / location / fetch（索引：request 一条 + translate 404；会话 JSONL 用 fixture）
+    const els = {};
+    const makeEl = () => ({ innerHTML: '', listeners: {}, addEventListener(t, f) { this.listeners[t] = f; }, querySelectorAll() { return []; } });
+    let hashHandler = null;
+    const location = { hash: '' };
+    const entry = { workflow: 'request', issue: 35, runId: '200', phase: 'execute', archivedAt: '2026-12-28T11:00:00Z', sessionCount: 1, firstPrompt: '实时提示词', sessions: [{ projectKey: '-home-repo-docs', file: 'main-200.jsonl', bytes: 2048, kind: 'main', mtimeMs: 1798474600002, firstPrompt: '实时提示词' }], skipped: [] };
+    global.document = { getElementById: (id) => (els[id] ||= makeEl()), querySelectorAll: () => [] };
+    global.window = { addEventListener(t, f) { if (t === 'hashchange') hashHandler = f; } };
+    global.location = location;
+    global.fetch = (url) => {
+      const u = String(url);
+      if (u.endsWith('/request/index.json')) return Promise.resolve({ ok: true, json: () => Promise.resolve([entry]) });
+      if (u.endsWith('/index.json')) return Promise.resolve({ ok: false, status: 404 });
+      return Promise.resolve({ ok: true, text: () => Promise.resolve(fixtureLines({ prompt: '实时提示词', rich: true })) });
+    };
+    new Function(appSrc)(); // IIFE 立即 render()：hash 空 → 列表视图
+    await new Promise((r) => setTimeout(r, 20));
+    const listHtml = els.app.innerHTML;
+    assert.match(listHtml, /CI Claude 会话（实时）/, '列表标题（实时版）');
+    assert.match(listHtml, /（1 个 run）/, 'request 索引渲染');
+    assert.match(listHtml, /实时提示词/, 'firstPrompt 展示');
+    assert.match(listHtml, /href="#request\/issue-35\/200"/, 'run 深链');
+
+    // 深链进 run 视图
+    location.hash = '#request/issue-35/200';
+    await hashHandler();
+    await new Promise((r) => setTimeout(r, 20));
+    const runHtml = els.app.innerHTML;
+    assert.match(runHtml, /run 200/, 'run 标题');
+    assert.match(runHtml, /主会话/, '会话清单徽章');
+    assert.match(runHtml, /<th>更新<\/th>/, '更新列');
+    assert.match(runHtml, /实时提示词/, '会话 firstPrompt');
+
+    // 消息渲染语义（renderEntry 移植版）：气泡/折叠/转义/时区
+    const dbg = global.window.__sess;
+    const userHtml = dbg.renderEntry({ type: 'user', timestamp: '2026-12-28T11:00:00Z', message: { content: '<b>加粗？</b>' } });
+    assert.match(userHtml, /class="msg user"/);
+    assert.ok(userHtml.includes('&lt;b&gt;加粗？&lt;/b&gt;'), '内容转义');
+    assert.ok(userHtml.includes('2026-12-28') && !userHtml.includes('UTC</time>'), '时间按访问者时区直出（title 才有 UTC）');
+    const toolHtml = dbg.renderEntry({ type: 'assistant', message: { content: [{ type: 'thinking', thinking: '内心戏' }, { type: 'tool_use', name: 'Bash', input: { command: 'git push' } }, { type: 'text', text: '结论' }] } });
+    assert.match(toolHtml, /思考/);
+    assert.match(toolHtml, /工具调用 · Bash/);
+    assert.match(toolHtml, /结论/);
+    assert.equal(dbg.renderEntry({ type: 'assistant', sessionId: 'x' }), null);
+  } finally {
+    rmSync(src, { recursive: true, force: true });
+    rmSync(out, { recursive: true, force: true });
   }
 });
 

@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>docs-cn · CI Claude 会话（实时）</title>
+<style>
+{{CSS}}
+</style>
+</head>
+<body>
+<main>
+<nav class="crumbs" id="crumbs"></nav>
+<div id="app"><p class="meta-line">加载中…</p></div>
+<p class="foot">本页异步拉取 <a id="branch-link" href="{{REPO_URL}}/tree/{{BRANCH}}" target="_blank" rel="noopener">claude-sessions 分支</a> 的 raw 文件现场渲染（index.json / 会话 JSONL），无需等待 Pages 部署，run 归档后即可看最新内容 · 非官方内部工具页</p>
+</main>
+<script>
+// 实时会话页（issue #35 修改）：运行时异步 fetch session 分支 raw 文件渲染成 HTML。
+// 数据源与布局同静态预览站（scripts/session-viewer.mjs 渲染产物），但内容永远实时——
+// 深链形态 live.html#<workflow>/issue-<N>/<runId> 直达某次 run。raw.githubusercontent
+// 带 access-control-allow-origin: *，跨域 fetch 可用。零依赖单文件。
+(function () {
+  'use strict';
+  var REPO_URL = '{{REPO_URL}}';
+  var RAW_BASE = '{{RAW_BASE}}';
+  var WORKFLOWS = ['request', 'translate'];
+  var TEXT_BLOCK_CAP = 8000;
+  var TOOL_INPUT_CAP = 4000;
+  var TOOL_RESULT_CAP = 6000;
+  var RAW_JSON_CAP = 2000;
+  var PAGE_BUDGET = 1024 * 1024;
+
+  var app = document.getElementById('app');
+  var crumbs = document.getElementById('crumbs');
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function cap(s, max) {
+    s = String(s);
+    return s.length > max ? s.slice(0, max) + ' …（截断，完整内容见分支原始 JSONL）' : s;
+  }
+  function fmtBytes(n) {
+    n = Number(n) || 0;
+    if (n < 1024) return n + ' B';
+    if (n < 1024 * 1024) return (n / 1024).toFixed(1) + ' KB';
+    return (n / 1024 / 1024).toFixed(1) + ' MB';
+  }
+  function fmtUtc(ms) {
+    if (!ms) return '';
+    return new Date(ms).toISOString().replace('T', ' ').slice(0, 19) + ' UTC';
+  }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  // 实时页 JS 必开：直接渲染访问者所在时区，不带「本地时区」等任何字样后缀
+  function timeEl(ms) {
+    ms = Number(ms) || 0;
+    if (!ms) return '—';
+    var d = new Date(ms);
+    var local = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
+    return '<time data-ts="' + ms + '" title="UTC ' + esc(fmtUtc(ms)) + '">' + esc(local) + '</time>';
+  }
+
+  // ---------- 数据层（异步 fetch 分支 raw） ----------
+  var indexes = null; // { workflow: entries[] }
+  function fetchJson(url) {
+    return fetch(url).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    });
+  }
+  function fetchText(url) {
+    return fetch(url).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.text();
+    });
+  }
+  function loadIndexes() {
+    if (indexes) return Promise.resolve(indexes);
+    indexes = {};
+    return Promise.all(WORKFLOWS.map(function (wf) {
+      return fetchJson(RAW_BASE + '/' + wf + '/index.json').then(function (entries) {
+        if (Array.isArray(entries)) indexes[wf] = entries;
+      }, function () { /* 该 workflow 尚无归档：按空处理 */ });
+    })).then(function () { return indexes; });
+  }
+  function findEntry(wf, issue, runId) {
+    var entries = indexes[wf] || [];
+    for (var i = 0; i < entries.length; i++) {
+      if (String(entries[i].runId) === String(runId)) return entries[i];
+    }
+    return null;
+  }
+
+  // ---------- 渲染层（语义同 session-viewer.mjs 的 renderEntry） ----------
+  function textOf(content) {
+    if (typeof content === 'string') return content;
+    if (!Array.isArray(content)) return '';
+    return content.filter(function (b) { return b && b.type === 'text' && typeof b.text === 'string'; })
+      .map(function (b) { return b.text; }).join('\n');
+  }
+  function tsMs(e) {
+    var t = typeof e && e.timestamp === 'string' ? e.timestamp : (e && typeof e.timestamp === 'string' ? e.timestamp : '');
+    return /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}/.test(t) ? Date.parse(t) || 0 : 0;
+  }
+  function pre(title, cls, body, whenHtml) {
+    return '<details class="blk ' + cls + '"><summary>' + esc(title) + (whenHtml || '') + '</summary><pre>' + esc(body) + '</pre></details>';
+  }
+  function renderEntry(e) {
+    if (!e || typeof e !== 'object') return null;
+    var ms = tsMs(e);
+    var t = ms ? ' ' + timeEl(ms) : '';
+    if (e.type === 'user') {
+      var c = e.message && e.message.content;
+      if (Array.isArray(c) && c.some(function (b) { return b && b.type === 'tool_result'; })) {
+        var parts = [];
+        for (var i = 0; i < c.length; i++) {
+          var b = c[i];
+          if (!b || b.type !== 'tool_result') continue;
+          var body = '';
+          if (typeof b.content === 'string') body = b.content;
+          else if (Array.isArray(b.content)) {
+            body = b.content.map(function (x) { return x && x.type === 'text' ? x.text : '[' + (x && x.type ? x.type : '块') + ']'; }).join('\n');
+          } else body = JSON.stringify(b.content);
+          parts.push(cap(body, TOOL_RESULT_CAP));
+        }
+        return parts.length ? pre('工具结果', 'result', parts.join('\n\n──\n\n'), t) : null;
+      }
+      var text = textOf(c);
+      return text.trim() ? '<div class="msg user"><span class="who">用户</span>' + t + '<div class="body">' + esc(cap(text, TEXT_BLOCK_CAP)) + '</div></div>' : null;
+    }
+    if (e.type === 'assistant' && Array.isArray(e.message && e.message.content)) {
+      var out = [];
+      var blocks = e.message.content;
+      for (var j = 0; j < blocks.length; j++) {
+        var bl = blocks[j];
+        if (!bl) continue;
+        if (bl.type === 'text' && typeof bl.text === 'string' && bl.text.trim()) {
+          out.push('<div class="msg assistant"><span class="who">Claude</span>' + t + '<div class="body">' + esc(cap(bl.text, TEXT_BLOCK_CAP)) + '</div></div>');
+        } else if (bl.type === 'thinking' && bl.thinking) {
+          out.push(pre('思考', 'think', cap(bl.thinking, TEXT_BLOCK_CAP), t));
+        } else if (bl.type === 'tool_use') {
+          var input = '';
+          try { input = JSON.stringify(bl.input, null, 2); } catch (err) { input = String(bl.input); }
+          out.push(pre('工具调用 · ' + (bl.name || '未知工具'), 'tool', cap(input, TOOL_INPUT_CAP), t));
+        }
+      }
+      return out.length ? out.join('\n') : null;
+    }
+    if (e.type === 'assistant') return null;
+    var raw = '';
+    try { raw = JSON.stringify(e, null, 2); } catch (err2) { raw = String(e); }
+    return pre('系统 · ' + (e && e.type ? e.type : 'unknown'), 'sys', cap(raw, RAW_JSON_CAP), t);
+  }
+
+  // ---------- 视图 ----------
+  function setError(msg) {
+    app.innerHTML = '<div class="empty"><p>' + esc(msg) + '</p><p class="meta-line">数据源：' + esc(RAW_BASE) + '（fetch 失败多为分支尚无归档或网络抖动，可刷新重试）</p></div>';
+  }
+  function renderList() {
+    loadIndexes().then(function () {
+      crumbs.innerHTML = '';
+      var totalRuns = 0;
+      var totalSessions = 0;
+      var sections = [];
+      WORKFLOWS.forEach(function (wf) {
+        var entries = (indexes[wf] || []).slice().reverse();
+        if (!entries.length) return;
+        totalRuns += entries.length;
+        var rows = entries.map(function (e) {
+          totalSessions += e.sessionCount || (e.sessions || []).length;
+          var bytes = (e.sessions || []).reduce(function (a, s) { return a + (Number(s.bytes) || 0); }, 0);
+          var archivedMs = Date.parse(String(e.archivedAt || '')) || 0;
+          return '<tr><td><a href="#' + esc(wf) + '/issue-' + esc(String(e.issue)) + '/' + esc(String(e.runId)) + '">' + esc(String(e.runId)) + '</a></td>' +
+            '<td><a href="' + esc(REPO_URL + '/issues/' + encodeURIComponent(String(e.issue))) + '" target="_blank" rel="noopener">#' + esc(String(e.issue)) + '</a></td>' +
+            '<td><span class="phase' + (e.phase === 'compare' ? ' compare' : '') + '">' + esc(String(e.phase || '—')) + '</span></td>' +
+            '<td>' + timeEl(archivedMs) + '</td>' +
+            '<td>' + (e.sessionCount != null ? e.sessionCount : (e.sessions || []).length) + ' 个 · ' + fmtBytes(bytes) + '</td>' +
+            '<td>' + esc(String(e.firstPrompt || '').slice(0, 140)) + '</td></tr>';
+        }).join('');
+        sections.push('<div class="wf"><h2>' + esc(wf) + '（' + entries.length + ' 个 run）</h2><table><thead><tr><th>run</th><th>issue</th><th>phase</th><th>归档时间</th><th>会话</th><th>首条提示</th></tr></thead><tbody>' + rows + '</tbody></table></div>');
+      });
+      app.innerHTML = '<h1>CI Claude 会话（实时）</h1>' +
+        '<p class="sub">数据异步拉取 claude-sessions 分支 raw 文件现场渲染——run 归档后即可见，无需等待 Pages 部署。时间按浏览器所在时区显示（悬停看 UTC 原值）。</p>' +
+        '<div class="stats"><span>' + WORKFLOWS.length + ' 条 workflow 线</span><span>' + totalRuns + ' 个 run</span><span>' + totalSessions + ' 个会话文件</span></div>' +
+        (sections.length ? sections.join('\n') : '<div class="empty"><p><strong>还没有任何会话归档。</strong></p><p>首个含 claude 的 CI run 结束并归档后，这里会出现会话列表。</p></div>');
+    }, function () { setError('索引拉取失败'); });
+  }
+  function renderRun(wf, issue, runId) {
+    app.innerHTML = '<p class="meta-line">加载 run ' + esc(String(runId)) + ' …</p>';
+    crumbs.innerHTML = '<a href="#">会话列表</a> › ' + esc(wf) + ' › ' + esc(issue);
+    loadIndexes().then(function () {
+      var entry = findEntry(wf, issue, runId);
+      if (!entry) {
+        app.innerHTML = '<div class="empty"><p>索引里没有 run ' + esc(String(runId)) + '（' + esc(wf) + ' / ' + esc(issue) + '）。</p><p class="meta-line">可能尚未归档（run 还在进行中或归档失败），刷新或稍后再试。</p></div>';
+        return;
+      }
+      var sessions = Array.isArray(entry.sessions) && entry.sessions.length ? entry.sessions : [];
+      var listHtml = sessions.map(function (s) {
+        var name = s.file.replace(/\.jsonl$/, '');
+        return '<tr><td><span class="badge' + (s.kind === 'sidechain' ? ' side' : '') + '">' + (s.kind === 'sidechain' ? '子代理' : '主会话') + '</span><a href="#" data-sess="' + esc(s.projectKey + '/' + s.file) + '">' + esc(name) + '</a></td>' +
+          '<td>' + esc(s.projectKey) + '</td><td>' + fmtBytes(s.bytes) + '</td><td>' + timeEl(Number(s.mtimeMs) || 0) + '</td><td>' + esc(String(s.firstPrompt || '').slice(0, 120)) + '</td></tr>';
+      }).join('');
+      var archivedMs = Date.parse(String(entry.archivedAt || '')) || 0;
+      app.innerHTML = '<h1>run ' + esc(String(entry.runId)) + '</h1>' +
+        '<p class="sub"><span class="phase' + (entry.phase === 'compare' ? ' compare' : '') + '">' + esc(String(entry.phase || '未标 phase')) + '</span> issue <a href="' + esc(REPO_URL + '/issues/' + encodeURIComponent(String(entry.issue))) + '" target="_blank" rel="noopener">#' + esc(String(entry.issue)) + '</a> · 归档于 ' + timeEl(archivedMs) + ' · <a href="' + esc(REPO_URL + '/tree/{{BRANCH}}/' + wf + '/issue-' + encodeURIComponent(String(entry.issue)) + '/' + encodeURIComponent(String(entry.runId))) + '" target="_blank" rel="noopener">分支目录</a></p>' +
+        (entry.firstPrompt ? '<p class="meta-line">首条提示：' + esc(String(entry.firstPrompt).slice(0, 300)) + '</p>' : '') +
+        '<div class="sess-list"><table><thead><tr><th>会话</th><th>项目目录</th><th>体积</th><th>更新</th><th>首条提示</th></tr></thead><tbody>' + (listHtml || '<tr><td colspan="5">（索引里没有会话明细）</td></tr>') + '</tbody></table></div>' +
+        '<div id="sess-view"></div>';
+      var sessView = document.getElementById('sess-view');
+      Array.prototype.forEach.call(app.querySelectorAll('a[data-sess]'), function (a) {
+        a.addEventListener('click', function (ev) {
+          ev.preventDefault();
+          var rel = a.getAttribute('data-sess');
+          loadSession(sessView, wf, issue, runId, rel);
+        });
+      });
+    }, function () { setError('索引拉取失败'); });
+  }
+  function loadSession(container, wf, issue, runId, rel) {
+    container.innerHTML = '<h2>' + esc(rel.replace(/\.jsonl$/, '')) + '</h2><p class="meta-line">拉取会话 JSONL …</p>';
+    var rawRel = wf + '/issue-' + issue + '/' + runId + '/' + rel;
+    fetchText(RAW_BASE + '/' + rawRel).then(function (content) {
+      var lines = String(content || '').split('\n');
+      var parts = [];
+      var used = 0, rendered = 0, total = 0, malformed = 0;
+      for (var i = 0; i < lines.length; i++) {
+        var line = lines[i];
+        if (!line.trim()) continue;
+        var e;
+        try { e = JSON.parse(line); } catch (err) { malformed++; continue; }
+        var chunk = renderEntry(e);
+        if (chunk === null) continue;
+        total++;
+        if (used >= PAGE_BUDGET) continue;
+        if (used + chunk.length > PAGE_BUDGET) continue;
+        parts.push(chunk);
+        used += chunk.length;
+        rendered++;
+      }
+      var rawUrl = REPO_URL + '/blob/{{BRANCH}}/' + rawRel;
+      var malformedNote = malformed > 0 ? '（另跳过 ' + malformed + ' 行无法解析）' : '';
+      var note = rendered < total
+        ? '<p class="cut">⚠️ 会话较长：仅渲染 ' + rendered + '/' + total + ' 条消息' + malformedNote + '（页面预算 ' + fmtBytes(PAGE_BUDGET) + '）。完整内容见 <a href="' + esc(rawUrl) + '" target="_blank" rel="noopener">分支原始 JSONL</a>。</p>'
+        : '<p class="meta-line">共 ' + total + ' 条消息' + malformedNote + ' · <a href="' + esc(rawUrl) + '" target="_blank" rel="noopener">原始 JSONL</a></p>';
+      container.innerHTML = '<h2>' + esc(rel.replace(/\.jsonl$/, '')) + '</h2>' + note + parts.join('\n');
+    }, function () {
+      container.innerHTML = '<div class="empty"><p>会话 JSONL 拉取失败。</p><p class="meta-line"><a href="' + esc(REPO_URL + '/blob/{{BRANCH}}/' + rawRel) + '" target="_blank" rel="noopener">在 GitHub 上直接打开</a></p></div>';
+    });
+  }
+  function parseHash() {
+    var h = decodeURIComponent(location.hash || '').replace(/^#\/?/, '');
+    var m = /^([\w.-]+)\/(issue-[\w.-]+)\/([\w.-]+)$/.exec(h);
+    return m ? { wf: m[1], issue: m[2], runId: m[3] } : null;
+  }
+  function render() {
+    var r = parseHash();
+    if (r) renderRun(r.wf, r.issue, r.runId);
+    else { crumbs.innerHTML = ''; renderList(); }
+  }
+  window.addEventListener('hashchange', render);
+  render();
+  // 调试/测试句柄：单测在 stub DOM 下直接驱动渲染函数验证语义
+  window.__sess = { renderEntry: renderEntry, esc: esc, render: render };
+})();
+</script>
+</body>
+</html>
