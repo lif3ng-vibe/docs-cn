@@ -47,7 +47,7 @@ export function segmentsOf(masked) {
       if (gt === -1) { buf += masked[i]; i++; continue; }
       const name = (close ? masked.slice(i + 2, gt) : masked.slice(i + 1, gt)).trim().split(/[\s/]/)[0].toLowerCase();
       flush();
-      if (BOUNDARY.has(name)) segs.push({ kind: 'bound', tag: name, close });
+      if (BOUNDARY.has(name)) segs.push({ kind: 'bound', tag: name, close, raw: masked.slice(i, gt + 1) });
       else segs.push({ kind: 'inline', open: !close, token: inlineN++, raw: masked.slice(i, gt + 1) });
       i = gt + 1;
     } else {
