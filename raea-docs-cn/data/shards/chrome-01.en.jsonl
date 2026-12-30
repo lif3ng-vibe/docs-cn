@@ -1,0 +1,261 @@
+{"h":"b334c02ad3f7","t":"raea","ctx":"[attr 404.html]"}
+{"h":"355848ce9679","t":"Main","ctx":"[attr 404.html]"}
+{"h":"c30e3995ec60","t":"Dark","ctx":"[attr 404.html]"}
+{"h":"84add5b29527","t":"Email","ctx":"[404.html] | 前文: raea news | 后文: Sign up"}
+{"h":"6670b74b226a","t":"Pages","ctx":"[attr 404.html]"}
+{"h":"95c103cedcf4","t":"Theme","ctx":"[attr 404.html]"}
+{"h":"4c0f72ff1606","t":"Light","ctx":"[attr 404.html]"}
+{"h":"0b81497c8589","t":"Sign up","ctx":"[404.html] | 前文: Email | 后文: ⟦0⟧⟦1⟧Send me raea news: new releases and what&#x27;s new, about once a month. I can unsub"}
+{"h":"c7dc2adc2e94","t":"raea news","ctx":"[404.html] | 前文: ⟦0⟧Back to home⟦2⟧ | 后文: Email"}
+{"h":"5da440eeeaa6","t":"raea home","ctx":"[attr 404.html]"}
+{"h":"7e2937b39590","t":"Contact raea","ctx":"[attr 404.html]"}
+{"h":"b2908ae3ce1f","t":"Match system","ctx":"[attr 404.html]"}
+{"h":"28f7124583b2","t":"raea on GitHub","ctx":"[attr 404.html]"}
+{"h":"fd65600c5ac7","t":"you@example.com","ctx":"[attr 404.html]"}
+{"h":"c7bd77a9e05d","t":"The raea cat and the words: Render Anything Engine (for Anyone).","ctx":"[attr 404.html]"}
+{"h":"3849e03a1ded","t":"⟦0⟧Docs⟦2⟧⟦3⟧Contact⟦5⟧⟦6⟧Press⟦8⟧⟦9⟧Privacy⟦11⟧⟦12⟧Terms⟦14⟧⟦15⟧GitHub⟦17⟧⟦18⟧⟦19⟧[email&#160;protected]⟦21⟧⟦22⟧","ctx":"[404.html] | 前文: ⟦0⟧Video editing⟦2⟧⟦3⟧Game dev⟦5⟧⟦6⟧Desktop apps⟦8⟧⟦9⟧Headless⟦11⟧⟦12⟧Claude Code⟦14⟧⟦15⟧L"}
+{"h":"c30f92752775","t":"⟦0⟧Video editing⟦2⟧⟦3⟧Game dev⟦5⟧⟦6⟧Desktop apps⟦8⟧⟦9⟧Headless⟦11⟧⟦12⟧Claude Code⟦14⟧⟦15⟧Learn⟦17⟧⟦18⟧Why raea⟦20⟧","ctx":"[404.html] | 前文: © 2026 raea , the Render Anything Engine (for Anyone) | 后文: ⟦0⟧Docs⟦2⟧⟦3⟧Contact⟦5⟧⟦6⟧Press⟦8⟧⟦9⟧Privacy⟦11⟧⟦12⟧Terms⟦14⟧⟦15⟧GitHub⟦17⟧⟦18⟧⟦19⟧[email&"}
+{"h":"85d36d302f60","t":"Breadcrumb","ctx":"[attr claude-code/index.html]"}
+{"h":"af74f7c5362a","t":"Copy","ctx":"[docs/concepts/compositions/index.html] | 前文: ⟦0⟧TSX⟦2⟧ | 后文: names what the file contains. A file can register several compositions; picks one."}
+{"h":"1947fe67774b","t":"Docs","ctx":"[attr docs/concepts/compositions/index.html]"}
+{"h":"b66987bc1da5","t":"Contact","ctx":"[attr docs/concepts/compositions/index.html]"}
+{"h":"745c0f2a91fb","t":"⟦0⟧TSX⟦2⟧","ctx":"[docs/concepts/compositions/index.html] | 前文: ⟦0⟧#⟦2⟧The smallest composition | 后文: Copy"}
+{"h":"d9c883a90573","t":"Back to top","ctx":"[docs/concepts/compositions/index.html] | 前文: ⟦0⟧Where to go next⟦2⟧ | 后文: ⟦0⟧This page&#x27;s source ⟦2⟧"}
+{"h":"7e439c353ec8","t":"On this page","ctx":"[docs/concepts/compositions/index.html] | 前文: Source: ⟦1⟧docs/manual/concepts/compositions.md⟦3⟧ | 后文: ⟦0⟧The smallest composition⟦2⟧"}
+{"h":"7ef25dfd9fc6","t":"On this page","ctx":"[attr docs/concepts/compositions/index.html]"}
+{"h":"2acfcd90f6bc","t":"⟦0⟧3D scenes⟦2⟧","ctx":"[docs/concepts/compositions/index.html] | 前文: ⟦0⟧Captions and cues on words⟦2⟧ | 后文: ⟦0⟧Apps on the web target⟦2⟧"}
+{"h":"5020fba9129b","t":"Search the docs","ctx":"[attr docs/concepts/compositions/index.html]"}
+{"h":"d51677fd10d5","t":"⟦0⟧Install raea⟦2⟧","ctx":"[docs/concepts/compositions/index.html] | 前文: ⟦0⟧ ⟦2⟧⟦3⟧Start⟦5⟧⟦6⟧4⟦8⟧ | 后文: ⟦0⟧Your first video⟦2⟧"}
+{"h":"f27600377d94","t":"Open the docs menu","ctx":"[attr docs/concepts/compositions/index.html]"}
+{"h":"c79479c10220","t":"⟦0⟧Your first game⟦2⟧","ctx":"[docs/concepts/compositions/index.html] | 前文: ⟦0⟧Your first video⟦2⟧ | 后文: ⟦0⟧How an agent should use raea⟦2⟧"}
+{"h":"cd8cfad23ef3","t":"⟦0⟧Your first video⟦2⟧","ctx":"[docs/concepts/compositions/index.html] | 前文: ⟦0⟧Install raea⟦2⟧ | 后文: ⟦0⟧Your first game⟦2⟧"}
+{"h":"c515a2ee57ad","t":"⟦0⟧Rendering and checking⟦2⟧","ctx":"[docs/concepts/compositions/index.html] | 前文: ⟦0⟧⟦1⟧⟦2⟧Compositions and frames⟦4⟧ | 后文: ⟦0⟧Workspaces and projects⟦2⟧"}
+{"h":"a4921a2b1619","t":"⟦0⟧Apps on the web target⟦2⟧","ctx":"[docs/concepts/compositions/index.html] | 前文: ⟦0⟧3D scenes⟦2⟧ | 后文: ⟦0⟧Web components that measure⟦2⟧"}
+{"h":"0b5b24e6b77f","t":"⟦0⟧Workspaces and projects⟦2⟧","ctx":"[docs/concepts/compositions/index.html] | 前文: ⟦0⟧Rendering and checking⟦2⟧ | 后文: ⟦0⟧ ⟦2⟧⟦3⟧Guides⟦5⟧⟦6⟧6⟦8⟧"}
+{"h":"afb9a1763872","t":"⟦0⟧Build and share plugins⟦2⟧","ctx":"[docs/concepts/compositions/index.html] | 前文: ⟦0⟧Web components that measure⟦2⟧ | 后文: ⟦0⟧The storage, search and review API⟦2⟧"}
+{"h":"47027b5dd80f","t":"⟦0⟧Captions and cues on words⟦2⟧","ctx":"[docs/concepts/compositions/index.html] | 前文: ⟦0⟧ ⟦2⟧⟦3⟧Guides⟦5⟧⟦6⟧6⟦8⟧ | 后文: ⟦0⟧3D scenes⟦2⟧"}
+{"h":"50a893b54602","t":"⟦0⟧Web components that measure⟦2⟧","ctx":"[docs/concepts/compositions/index.html] | 前文: ⟦0⟧Apps on the web target⟦2⟧ | 后文: ⟦0⟧Build and share plugins⟦2⟧"}
+{"h":"b9458f003b12","t":"⟦0⟧How an agent should use raea⟦2⟧","ctx":"[docs/concepts/compositions/index.html] | 前文: ⟦0⟧Your first game⟦2⟧ | 后文: ⟦0⟧ ⟦2⟧⟦3⟧Tutorials⟦5⟧⟦6⟧13⟦8⟧"}
+{"h":"45b0839a1189","t":"⟦0⟧The storage, search and review API⟦2⟧","ctx":"[docs/concepts/compositions/index.html] | 前文: ⟦0⟧Build and share plugins⟦2⟧ | 后文: ⟦0⟧ ⟦2⟧⟦3⟧CLI⟦5⟧⟦6⟧59⟦8⟧"}
+{"h":"d9f4db55a0d4","t":"Write a composition in one TSX file, look at three of its frames, and render it to an MP4.","ctx":"[attr docs/concepts/compositions/index.html]"}
+{"h":"9c6ac27675e4","t":"Write an app as one React file, drawn by Blitz on Bevy, and check it headless with scripted steps.","ctx":"[attr docs/concepts/compositions/index.html]"}
+{"h":"97f0da7bdffa","t":"Install raea on macOS, Linux or Windows, update it, pin a version, and know which files it puts where.","ctx":"[attr docs/concepts/compositions/index.html]"}
+{"h":"5ab6ffbab5c9","t":"Write a small game as a pure step function, play it live with the keyboard, and render the same play-through every time.","ctx":"[attr docs/concepts/compositions/index.html]"}
+{"h":"a19f9093c425","t":"How to render stills, transparent frames and videos, set quality and bitrate, and check an export against the floor before anyone sees it.","ctx":"[attr docs/concepts/compositions/index.html]"}
+{"h":"e8f9fb1b7f0b","t":"Where work lives in raea: a workspace is a git repository of projects, and each project has a brief, its taste and folders for media and renders.","ctx":"[attr docs/concepts/compositions/index.html]"}
+{"h":"1185e142f8e0","t":"The order of work for a coding agent using raea: read the project, write, check, look, render, check again, hand over; and which steps run headless.","ctx":"[attr docs/concepts/compositions/index.html]"}
+{"h":"56ef31cb7225","t":"Write 3D in TSX with Bevy&#x27;s names: a camera, lights, meshes and materials, moved by the frame, with 2D titles over them in the same composition.","ctx":"[attr docs/concepts/compositions/index.html]"}
+{"h":"7e2639ae38fc","t":"Cut footage by what was said, cue any part on the moment a phrase is spoken with word(), and build captions from useWords() so they follow every re-cut.","ctx":"[attr docs/concepts/compositions/index.html]"}
+{"h":"662fbeffbe3c","t":"A composition is a function of the frame: what that means, the core APIs (Composition, Sequence, interpolate, spring), and the rules that keep every render the same.","ctx":"[attr docs/concepts/compositions/index.html]"}
+{"h":"c6eeb4e83613","t":"Who can call raea&#x27;s API (anyone on Pro or Team, on their own or in a team), how an agent key is made and scoped, and the calls for cloud libraries, search by meaning, files and review links.","ctx":"[attr docs/concepts/compositions/index.html]"}
+{"h":"12195dbc577a","t":"What a composition&#x27;s DOM answers, as Chrome does: refs&#x27; geometry, style and tree, document and window, canvas and svg text measures, Range, ResizeObserver, and the frame held until a measure lands. And what it lacks.","ctx":"[attr docs/concepts/compositions/index.html]"}
+{"h":"7898669189f4","t":"A plugin is an npm package with a raea key: components your compositions import, and tools, panels and item types in the raea app, each sandboxed with only the permissions and hosts the person approved. Build one in a folder, test it with hot reload, and share it on npm or Git.","ctx":"[attr docs/concepts/compositions/index.html]"}
+{"h":"a774409a00c2","t":"Flag","ctx":"[docs/concepts/rendering/index.html] | 前文: By default the bitrate follows the size and frame rate: about 20 Mbit/s at 1080p30 and 80  | 后文: Use it for"}
+{"h":"93a972c8155d","t":"⟦0⟧Terminal⟦2⟧","ctx":"[docs/concepts/rendering/index.html] | 前文: Render the frames you want to look at as PNGs: | 后文: Copy"}
+{"h":"c8732be07411","t":"⟦0⟧Compositions and frames⟦2⟧","ctx":"[docs/concepts/rendering/index.html] | 前文: ⟦0⟧ ⟦2⟧⟦3⟧Concepts⟦5⟧⟦6⟧3⟦8⟧ | 后文: ⟦0⟧⟦1⟧⟦2⟧Rendering and checking⟦4⟧"}
+{"h":"6d7b92bddaa3","t":"⟦0⟧TS⟦2⟧","ctx":"[docs/concepts/workspaces/index.html] | 前文: A brief, written with the helper from . Only is required; (the one thing the audience shou | 后文: Copy"}
+{"h":"c326a4660b67","t":"Field","ctx":"[docs/guides/api/index.html] | 前文: Copy | 后文: required: the workspace the libraries are in, as the list names it"}
+{"h":"4cea3ddcc668","t":"Takes","ctx":"[docs/reference/cli/add/index.html] | 前文: Flag | 后文: What it does"}
+{"h":"c161d4c65a45","t":"⟦0⟧app⟦2⟧","ctx":"[docs/reference/cli/add/index.html] | 前文: ⟦0⟧bundle⟦2⟧ | 后文: ⟦0⟧run⟦2⟧"}
+{"h":"f8585587433c","t":"⟦0⟧run⟦2⟧","ctx":"[docs/reference/cli/add/index.html] | 前文: ⟦0⟧app⟦2⟧ | 后文: Projects"}
+{"h":"0e61d402da82","t":"⟦0⟧cut⟦2⟧","ctx":"[docs/reference/cli/add/index.html] | 前文: ⟦0⟧words⟦2⟧ | 后文: ⟦0⟧frame⟦2⟧"}
+{"h":"bdc1b71fa0ba","t":"⟦0⟧gen⟦2⟧","ctx":"[docs/reference/cli/add/index.html] | 前文: ⟦0⟧make sounds⟦2⟧ | 后文: ⟦0⟧blender⟦2⟧"}
+{"h":"9c574cbe03e2","t":"⟦0⟧fix⟦2⟧","ctx":"[docs/reference/cli/add/index.html] | 前文: ⟦0⟧guide⟦2⟧ | 后文: ⟦0⟧context⟦2⟧"}
+{"h":"aca30074414a","t":"⟦0⟧bug⟦2⟧","ctx":"[docs/reference/cli/add/index.html] | 前文: ⟦0⟧setup⟦2⟧ | 后文: ⟦0⟧ ⟦2⟧⟦3⟧SDK⟦5⟧⟦6⟧31⟦8⟧"}
+{"h":"ef4c6d8b83c9","t":"⟦0⟧play⟦2⟧","ctx":"[docs/reference/cli/add/index.html] | 前文: ⟦0⟧render⟦2⟧ | 后文: ⟦0⟧export-game⟦2⟧"}
+{"h":"0b73447776b4","t":"⟦0⟧init⟦2⟧","ctx":"[docs/reference/cli/add/index.html] | 前文: Projects | 后文: ⟦0⟧workspace⟦2⟧"}
+{"h":"8f21e1687b20","t":"⟦0⟧spec⟦2⟧","ctx":"[docs/reference/cli/add/index.html] | 前文: ⟦0⟧project⟦2⟧ | 后文: ⟦0⟧⟦1⟧⟦2⟧add⟦4⟧"}
+{"h":"4a6942041835","t":"⟦0⟧goal⟦2⟧","ctx":"[docs/reference/cli/add/index.html] | 前文: Goal and checks | 后文: ⟦0⟧check⟦2⟧"}
+{"h":"3894eaa61d6b","t":"⟦0⟧hook⟦2⟧","ctx":"[docs/reference/cli/add/index.html] | 前文: ⟦0⟧doctor⟦2⟧ | 后文: ⟦0⟧traces⟦2⟧"}
+{"h":"04cb32eada6e","t":"⟦0⟧mezz⟦2⟧","ctx":"[docs/reference/cli/add/index.html] | 前文: ⟦0⟧track⟦2⟧ | 后文: ⟦0⟧neural⟦2⟧"}
+{"h":"23eb045b2fa6","t":"⟦0⟧song⟦2⟧","ctx":"[docs/reference/cli/add/index.html] | 前文: Sound | 后文: ⟦0⟧setup-audio⟦2⟧"}
+{"h":"fdb5d7e5fe72","t":"⟦0⟧make⟦2⟧","ctx":"[docs/reference/cli/add/index.html] | 前文: raea make: the asset tools | 后文: ⟦0⟧make component⟦2⟧"}
+{"h":"d8efc04ad795","t":"⟦0⟧show⟦2⟧","ctx":"[docs/reference/cli/add/index.html] | 前文: ⟦0⟧notes⟦2⟧ | 后文: ⟦0⟧skill⟦2⟧"}
+{"h":"05bab4bee6a6","t":"⟦0⟧brand⟦2⟧","ctx":"[docs/reference/cli/add/index.html] | 前文: ⟦0⟧⟦1⟧⟦2⟧add⟦4⟧ | 后文: ⟦0⟧library⟦2⟧"}
+{"h":"01f2b738c86a","t":"⟦0⟧index⟦2⟧","ctx":"[docs/reference/cli/add/index.html] | 前文: ⟦0⟧library⟦2⟧ | 后文: Goal and checks"}
+{"h":"8c97d629a14e","t":"⟦0⟧check⟦2⟧","ctx":"[docs/reference/cli/add/index.html] | 前文: ⟦0⟧goal⟦2⟧ | 后文: ⟦0⟧light⟦2⟧"}
+{"h":"98fb3261ac18","t":"⟦0⟧light⟦2⟧","ctx":"[docs/reference/cli/add/index.html] | 前文: ⟦0⟧check⟦2⟧ | 后文: ⟦0⟧doctor⟦2⟧"}
+{"h":"2d1ad7d17c00","t":"⟦0⟧media⟦2⟧","ctx":"[docs/reference/cli/add/index.html] | 前文: Footage | 后文: ⟦0⟧words⟦2⟧"}
+{"h":"78681946c0c1","t":"⟦0⟧words⟦2⟧","ctx":"[docs/reference/cli/add/index.html] | 前文: ⟦0⟧media⟦2⟧ | 后文: ⟦0⟧cut⟦2⟧"}
+{"h":"b43e53199964","t":"⟦0⟧frame⟦2⟧","ctx":"[docs/reference/cli/add/index.html] | 前文: ⟦0⟧cut⟦2⟧ | 后文: ⟦0⟧track⟦2⟧"}
+{"h":"653249bb49fd","t":"⟦0⟧track⟦2⟧","ctx":"[docs/reference/cli/add/index.html] | 前文: ⟦0⟧frame⟦2⟧ | 后文: ⟦0⟧mezz⟦2⟧"}
+{"h":"acf42222ed86","t":"⟦0⟧voice⟦2⟧","ctx":"[docs/reference/cli/add/index.html] | 前文: ⟦0⟧setup-audio⟦2⟧ | 后文: raea make: the asset tools"}
+{"h":"7d44e67c60af","t":"⟦0⟧godot⟦2⟧","ctx":"[docs/reference/cli/add/index.html] | 前文: ⟦0⟧blender⟦2⟧ | 后文: ⟦0⟧scene⟦2⟧"}
+{"h":"f34d4ef04797","t":"⟦0⟧scene⟦2⟧","ctx":"[docs/reference/cli/add/index.html] | 前文: ⟦0⟧godot⟦2⟧ | 后文: ⟦0⟧forma⟦2⟧"}
+{"h":"05ace83a58ac","t":"⟦0⟧forma⟦2⟧","ctx":"[docs/reference/cli/add/index.html] | 前文: ⟦0⟧scene⟦2⟧ | 后文: Agents and setup"}
+{"h":"a31f28a9f566","t":"⟦0⟧guide⟦2⟧","ctx":"[docs/reference/cli/add/index.html] | 前文: Agents and setup | 后文: ⟦0⟧fix⟦2⟧"}
+{"h":"cb89f8c34238","t":"⟦0⟧notes⟦2⟧","ctx":"[docs/reference/cli/add/index.html] | 前文: ⟦0⟧context⟦2⟧ | 后文: ⟦0⟧show⟦2⟧"}
+{"h":"16e1f83ebaae","t":"⟦0⟧skill⟦2⟧","ctx":"[docs/reference/cli/add/index.html] | 前文: ⟦0⟧show⟦2⟧ | 后文: ⟦0⟧skills⟦2⟧"}
+{"h":"b9bed5dd07a4","t":"⟦0⟧setup⟦2⟧","ctx":"[docs/reference/cli/add/index.html] | 前文: ⟦0⟧skills⟦2⟧ | 后文: ⟦0⟧bug⟦2⟧"}
+{"h":"27f65bfa9558","t":"⟦0⟧Usage⟦2⟧","ctx":"[docs/reference/cli/add/index.html] | 前文: On this page | 后文: ⟦0⟧Flags⟦2⟧"}
+{"h":"6c8d1554bbd0","t":"⟦0⟧Flags⟦2⟧","ctx":"[docs/reference/cli/add/index.html] | 前文: ⟦0⟧Usage⟦2⟧ | 后文: Back to top"}
+{"h":"252fda0b264e","t":"⟦0⟧render⟦2⟧","ctx":"[docs/reference/cli/add/index.html] | 前文: Render | 后文: ⟦0⟧play⟦2⟧"}
+{"h":"c0c91134dbdf","t":"⟦0⟧export⟦2⟧","ctx":"[docs/reference/cli/add/index.html] | 前文: ⟦0⟧playable⟦2⟧ | 后文: ⟦0⟧bundle⟦2⟧"}
+{"h":"46b51197a26e","t":"⟦0⟧bundle⟦2⟧","ctx":"[docs/reference/cli/add/index.html] | 前文: ⟦0⟧export⟦2⟧ | 后文: ⟦0⟧app⟦2⟧"}
+{"h":"efbae35b7d56","t":"⟦0⟧doctor⟦2⟧","ctx":"[docs/reference/cli/add/index.html] | 前文: ⟦0⟧light⟦2⟧ | 后文: ⟦0⟧hook⟦2⟧"}
+{"h":"f4d987fae7c4","t":"⟦0⟧traces⟦2⟧","ctx":"[docs/reference/cli/add/index.html] | 前文: ⟦0⟧hook⟦2⟧ | 后文: Footage"}
+{"h":"6a264dd6acf1","t":"⟦0⟧neural⟦2⟧","ctx":"[docs/reference/cli/add/index.html] | 前文: ⟦0⟧mezz⟦2⟧ | 后文: Sound"}
+{"h":"be9295f7b0d6","t":"⟦0⟧skills⟦2⟧","ctx":"[docs/reference/cli/add/index.html] | 前文: ⟦0⟧skill⟦2⟧ | 后文: ⟦0⟧setup⟦2⟧"}
+{"h":"52fa01516064","t":"⟦0⟧#⟦2⟧Usage","ctx":"[docs/reference/cli/add/index.html] | 前文: Install scripts never run, since there is no Node to run them; a package that needs one is | 后文: ⟦0⟧Terminal⟦2⟧"}
+{"h":"cf637ae3e3f3","t":"⟦0⟧#⟦2⟧Flags","ctx":"[docs/reference/cli/add/index.html] | 前文: Headless: it needs nothing running and opens no window. Takes any number of arguments besi | 后文: Flag"}
+{"h":"ca032b5844df","t":"What it does","ctx":"[docs/reference/cli/add/index.html] | 前文: Takes | 后文: Add the packages as dev dependencies."}
+{"h":"af36ebac2b7e","t":"⟦0⟧project⟦2⟧","ctx":"[docs/reference/cli/add/index.html] | 前文: ⟦0⟧workspace⟦2⟧ | 后文: ⟦0⟧spec⟦2⟧"}
+{"h":"efdd9ab966a9","t":"⟦0⟧library⟦2⟧","ctx":"[docs/reference/cli/add/index.html] | 前文: ⟦0⟧brand⟦2⟧ | 后文: ⟦0⟧index⟦2⟧"}
+{"h":"98d491aa517b","t":"⟦0⟧blender⟦2⟧","ctx":"[docs/reference/cli/add/index.html] | 前文: ⟦0⟧gen⟦2⟧ | 后文: ⟦0⟧godot⟦2⟧"}
+{"h":"06d83a649622","t":"⟦0⟧context⟦2⟧","ctx":"[docs/reference/cli/add/index.html] | 前文: ⟦0⟧fix⟦2⟧ | 后文: ⟦0⟧notes⟦2⟧"}
+{"h":"961825ee8054","t":"⟦0⟧Overview⟦2⟧","ctx":"[docs/reference/cli/add/index.html] | 前文: ⟦0⟧ ⟦2⟧⟦3⟧CLI⟦5⟧⟦6⟧59⟦8⟧ | 后文: Render"}
+{"h":"1509f3011295","t":"⟦0⟧playable⟦2⟧","ctx":"[docs/reference/cli/add/index.html] | 前文: ⟦0⟧export-game⟦2⟧ | 后文: ⟦0⟧export⟦2⟧"}
+{"h":"d4166c09f08b","t":"⟦0⟧make sao⟦2⟧","ctx":"[docs/reference/cli/add/index.html] | 前文: ⟦0⟧make wear⟦2⟧ | 后文: ⟦0⟧make tokensynth⟦2⟧"}
+{"h":"13463f78a983","t":"⟦0⟧workspace⟦2⟧","ctx":"[docs/reference/cli/add/index.html] | 前文: ⟦0⟧init⟦2⟧ | 后文: ⟦0⟧project⟦2⟧"}
+{"h":"8b394ee90be5","t":"⟦0⟧make bake⟦2⟧","ctx":"[docs/reference/cli/add/index.html] | 前文: ⟦0⟧make physics⟦2⟧ | 后文: ⟦0⟧make wear⟦2⟧"}
+{"h":"d9ef4154281a","t":"⟦0⟧make wear⟦2⟧","ctx":"[docs/reference/cli/add/index.html] | 前文: ⟦0⟧make bake⟦2⟧ | 后文: ⟦0⟧make sao⟦2⟧"}
+{"h":"60a401971537","t":"⟦0⟧make solid⟦2⟧","ctx":"[docs/reference/cli/add/index.html] | 前文: ⟦0⟧make component⟦2⟧ | 后文: ⟦0⟧make clothes⟦2⟧"}
+{"h":"416e53306f95","t":"⟦0⟧make splat⟦2⟧","ctx":"[docs/reference/cli/add/index.html] | 前文: ⟦0⟧make motion⟦2⟧ | 后文: ⟦0⟧make physics⟦2⟧"}
+{"h":"6f1267e784e4","t":"⟦0⟧export-game⟦2⟧","ctx":"[docs/reference/cli/add/index.html] | 前文: ⟦0⟧play⟦2⟧ | 后文: ⟦0⟧playable⟦2⟧"}
+{"h":"78b48e11e24a","t":"⟦0⟧setup-audio⟦2⟧","ctx":"[docs/reference/cli/add/index.html] | 前文: ⟦0⟧song⟦2⟧ | 后文: ⟦0⟧voice⟦2⟧"}
+{"h":"013a84c9b09d","t":"⟦0⟧make motion⟦2⟧","ctx":"[docs/reference/cli/add/index.html] | 前文: ⟦0⟧make clothes⟦2⟧ | 后文: ⟦0⟧make splat⟦2⟧"}
+{"h":"84b72790fe96","t":"⟦0⟧make sounds⟦2⟧","ctx":"[docs/reference/cli/add/index.html] | 前文: ⟦0⟧make tokensynth⟦2⟧ | 后文: ⟦0⟧gen⟦2⟧"}
+{"h":"39d59f973431","t":"⟦0⟧make clothes⟦2⟧","ctx":"[docs/reference/cli/add/index.html] | 前文: ⟦0⟧make solid⟦2⟧ | 后文: ⟦0⟧make motion⟦2⟧"}
+{"h":"d28e71203d96","t":"⟦0⟧make physics⟦2⟧","ctx":"[docs/reference/cli/add/index.html] | 前文: ⟦0⟧make splat⟦2⟧ | 后文: ⟦0⟧make bake⟦2⟧"}
+{"h":"6bef91edff7d","t":"⟦0⟧make component⟦2⟧","ctx":"[docs/reference/cli/add/index.html] | 前文: ⟦0⟧make⟦2⟧ | 后文: ⟦0⟧make solid⟦2⟧"}
+{"h":"9276db153097","t":"⟦0⟧make tokensynth⟦2⟧","ctx":"[docs/reference/cli/add/index.html] | 前文: ⟦0⟧make sao⟦2⟧ | 后文: ⟦0⟧make sounds⟦2⟧"}
+{"h":"417ee0804773","t":"Check headless an app written as one TSX file on @raea/ui.","ctx":"[attr docs/reference/cli/add/index.html]"}
+{"h":"35f799c300ed","t":"Probe, cut, measure and encode media natively, with no ffmpeg.","ctx":"[attr docs/reference/cli/add/index.html]"}
+{"h":"4e47472ce18e","t":"Every raea verb: what it does, its forms, where it runs and each flag.","ctx":"[attr docs/reference/cli/add/index.html]"}
+{"h":"21a1cf5dfee5","t":"Bundle a composition into one JavaScript file that render_bundle draws.","ctx":"[attr docs/reference/cli/add/index.html]"}
+{"h":"8b6ff2a444aa","t":"Run a TypeScript program on the engine, headless, and print what it prints.","ctx":"[attr docs/reference/cli/add/index.html]"}
+{"h":"811e494565ce","t":"Package a game as a program of its own: a Mac app or a command-line program.","ctx":"[attr docs/reference/cli/add/index.html]"}
+{"h":"885f336ac497","t":"Make a sound effect from a description with Stable Audio Open, on this machine.","ctx":"[attr docs/reference/cli/add/index.html]"}
+{"h":"b0716054c9d3","t":"Search open sample libraries for instruments and drums, and fetch one for a Sampler.","ctx":"[attr docs/reference/cli/add/index.html]"}
+{"h":"d5d16b3ee573","t":"Render a composition to an MP4, a PNG or a folder of frames, on the GPU and headless.","ctx":"[attr docs/reference/cli/add/index.html]"}
+{"h":"9f101ca178e1","t":"Print the agent skill this raea ships, matched to its version, or one of its references.","ctx":"[attr docs/reference/cli/add/index.html]"}
+{"h":"79849d9f8bdb","t":"Cut a take to the lines it says, transcribing it first, and write cuts.ts and words.json.","ctx":"[attr docs/reference/cli/add/index.html]"}
+{"h":"ced98c00da43","t":"Play a game live in a window, or headless with scripted keys, snapshots and a timing report.","ctx":"[attr docs/reference/cli/add/index.html]"}
+{"h":"42618661acad","t":"Make an intra-only ProRes copy of each long-GOP source over 1080p, so scrubbing it is smooth.","ctx":"[attr docs/reference/cli/add/index.html]"}
+{"h":"b12f9d6a5103","t":"Solve a clip&#x27;s camera on this machine, so 3D can stand in its world with &lt;Matchmove&gt;.","ctx":"[attr docs/reference/cli/add/index.html]"}
+{"h":"843737347a6b","t":"Read a song&#x27;s energy map: beats, bars, sections, builds, drops, stops, hits and cuts per bar.","ctx":"[attr docs/reference/cli/add/index.html]"}
+{"h":"cdc8ed2e733d","t":"Measure, view and export a solid: parts built from code with exact volumes, joints and parameters.","ctx":"[attr docs/reference/cli/add/index.html]"}
+{"h":"bb1ca0641d12","t":"Make an instrument&#x27;s notes from a description of its timbre with TokenSynth, on this machine.","ctx":"[attr docs/reference/cli/add/index.html]"}
+{"h":"fdddc76150a4","t":"Make a project in the workspace, list them, or move one between inline and a repository of its own.","ctx":"[attr docs/reference/cli/add/index.html]"}
+{"h":"d4bc8ab7789d","t":"Read a brand kit from a website on this machine: colours, fonts and logos into brand/ and BRAND.md.","ctx":"[attr docs/reference/cli/add/index.html]"}
+{"h":"2de22a25607b","t":"Add, remove and install npm packages for a project, with no Node or npm: raea.lock and node_modules.","ctx":"[attr docs/reference/cli/add/index.html]"}
+{"h":"46cea8ff7c29","t":"Install or check the local audio models: Stable Audio Open for foley and TokenSynth for instruments.","ctx":"[attr docs/reference/cli/add/index.html]"}
+{"h":"71f8f1bc79ae","t":"Print raea&#x27;s craft guides: the floor read before any edit, the modes, the notes and the 3D guides.","ctx":"[attr docs/reference/cli/add/index.html]"}
+{"h":"2a16324a6c8d","t":"Make, adopt or show a workspace: the git repository that holds a studio&#x27;s projects and house taste.","ctx":"[attr docs/reference/cli/add/index.html]"}
+{"h":"67ea60d8b866","t":"Make the bakes &lt;Physics&gt; and &lt;Goo&gt; play: rigid bodies, soft goo, and parts cut out of a .glb.","ctx":"[attr docs/reference/cli/add/index.html]"}
+{"h":"59251335abaf","t":"List the sessions raea apps left, newest first, with how each ended and its glitches, or tell one in full.","ctx":"[attr docs/reference/cli/add/index.html]"}
+{"h":"b610f6bbb42d","t":"Train footage of a real place or thing into a 3D Gaussian splat for &lt;Splat&gt;, on this Mac&#x27;s GPU.","ctx":"[attr docs/reference/cli/add/index.html]"}
+{"h":"36db002d7e89","t":"Add a project&#x27;s starting files where they&#x27;re missing: edit.tsx, cuts.ts, components/ and AGENTS.md.","ctx":"[attr docs/reference/cli/add/index.html]"}
+{"h":"2eb14e9dbc09","t":"A problem looked up before you guess: what you see or the error text, &quot;quoted&quot; for an exact phrase.","ctx":"[attr docs/reference/cli/add/index.html]"}
+{"h":"a4eeca995cd1","t":"Run DLSS 5 neural rendering over a render&#x27;s frames on the Mac, through your own MLX-DLSS build and weights.","ctx":"[attr docs/reference/cli/add/index.html]"}
+{"h":"7d64539e5e28","t":"Print what to read before working on a project: its taste, brief and look, the floor and its modes&#x27; guides.","ctx":"[attr docs/reference/cli/add/index.html]"}
+{"h":"cc6b955a5aba","t":"Install raea&#x27;s agent skill where Claude Code, Codex, Kimi or Gemini read skills, with its MCP servers and hook.","ctx":"[attr docs/reference/cli/add/index.html]"}
+{"h":"2c6ce062c2dd","t":"Bake a composition&#x27;s bounce light into lightmaps on raea&#x27;s own ray tracer, and measure the bake against Cycles.","ctx":"[attr docs/reference/cli/add/index.html]"}
+{"h":"66b0a8d081c9","t":"A person&#x27;s notes as files the work is held to: each taken word for word, then restated as asks before anything changes.","ctx":"[attr docs/reference/cli/add/index.html]"}
+{"h":"28421fa78fb5","t":"Bake what weathers a model: where rain reaches and runs, what the sun sees, edges, hollows and touch, as maps raea/wear reads.","ctx":"[attr docs/reference/cli/add/index.html]"}
+{"h":"438636a414db","t":"Print a spec file&#x27;s default export as JSON, checked against its schema: briefs, scripts, taste and an object&#x27;s parts.","ctx":"[attr docs/reference/cli/add/index.html]"}
+{"h":"fe9eca77f7fd","t":"What FILE says, word by word, into its words.json beside it: parakeet-mlx on a Mac, the farm&#x27;s Whisper on a raea cloud box.","ctx":"[attr docs/reference/cli/add/index.html]"}
+{"h":"ac8998469a17","t":"Write a composition&#x27;s 3D out as data other tools build: each part placed with its shape, material or light, and the camera.","ctx":"[attr docs/reference/cli/add/index.html]"}
+{"h":"2960178b81bc","t":"Make every picture on a folder or a drive searchable by words, embedded on this machine, and keep the index open for the raea app.","ctx":"[attr docs/reference/cli/add/index.html]"}
+{"h":"6c755df3a1a5","t":"Run a Blender Python script headless, with raea&#x27;s library of mesh scripts: convert, decimate, repair, split, bake, rig, cloth.","ctx":"[attr docs/reference/cli/add/index.html]"}
+{"h":"de7026f5c36d","t":"Generate images, video, music, sound, speech, 3D models and text through made.app, fal, Replicate, OpenRouter, Modal, Fish or Tripo.","ctx":"[attr docs/reference/cli/add/index.html]"}
+{"h":"9047236a67fc","t":"Search and manage the person&#x27;s media libraries in the raea app: folders and drives indexed on this machine, searched by meaning.","ctx":"[attr docs/reference/cli/add/index.html]"}
+{"h":"b5a1d07b8a5b","t":"Say how a take fits the edit: a talking take for &lt;FaceFrame&gt;, a screen recording for &lt;ScreenFit&gt;, from where its face is.","ctx":"[attr docs/reference/cli/add/index.html]"}
+{"h":"8804f58f29c9","t":"Make hard-surface parts from a few lines of forma&#x27;s language: watertight meshes with exact sizes, written as a .glb raea renders.","ctx":"[attr docs/reference/cli/add/index.html]"}
+{"h":"f65066fcc31f","t":"Measure a scene&#x27;s light on each light path against its path-traced reference: distance in stops, the worst tile, flicker and cost.","ctx":"[attr docs/reference/cli/add/index.html]"}
+{"h":"d903ca80f473","t":"Export a game as a playable ad: one page or ZIP for each ad network, under its size cap, from the same TSX that renders as the video ad.","ctx":"[attr docs/reference/cli/add/index.html]"}
+{"h":"aa4e2fe9c646","t":"Find Blender, or download its current LTS, and install raea&#x27;s add-on and the MCP add-on; or download forma, Godot and the motion models.","ctx":"[attr docs/reference/cli/add/index.html]"}
+{"h":"192c30fa82b0","t":"Find what doesn&#x27;t match this version of raea: a brief&#x27;s retired make: field, an older workspace format, an agent&#x27;s stale skill.","ctx":"[attr docs/reference/cli/add/index.html]"}
+{"h":"003713ff8889","t":"Copy a ready-made component or set into the project&#x27;s components/, or the workspace&#x27;s shared/components/, to use and change as your own.","ctx":"[attr docs/reference/cli/add/index.html]"}
+{"h":"6ea3a84c1fcf","t":"Show the person something in the raea app, as an item they can use and answer: stills, a video, a sound, a script, an interactive .tsx or a question.","ctx":"[attr docs/reference/cli/add/index.html]"}
+{"h":"310545766298","t":"The one check: a project against every rule it holds, or an export against the floor: text, contrast, safe areas, freezes, flashing, cues and loudness.","ctx":"[attr docs/reference/cli/add/index.html]"}
+{"h":"18fa90df35b9","t":"Run a TypeScript script against Godot&#x27;s whole API in a headless Godot with GodotJS, record what it draws as frames, or open the editor on the project.","ctx":"[attr docs/reference/cli/add/index.html]"}
+{"h":"33435d78e5d6","t":"Every agent&#x27;s tool hooks: media opened in the Mac&#x27;s viewer goes to raea show, and the one check runs as a turn ends; nothing is checked after a save.","ctx":"[attr docs/reference/cli/add/index.html]"}
+{"h":"78c3d165e83b","t":"Report a bug in raea itself to raea&#x27;s server: a line saying what&#x27;s wrong and what happened, with raea&#x27;s version and the OS added, no account needed.","ctx":"[attr docs/reference/cli/add/index.html]"}
+{"h":"befd8423cb45","t":"The composition as a CapCut draft ready in its timeline: its footage and sounds as clips of their own files at their trims and gains, everything raea draws as transparent overlay clips above them.","ctx":"[attr docs/reference/cli/add/index.html]"}
+{"h":"311146217588","t":"The asset tools: everything a project is made from, each a raea make TOOL (components, solids, clothes, motion, splats, physics, bakes, foley, instruments); and a scene, kit or shot goal&#x27;s steps.","ctx":"[attr docs/reference/cli/add/index.html]"}
+{"h":"e1eb01724f2b","t":"The loop: the brief&#x27;s goals, every rule each is held to, run at four moments (while editing, a render&#x27;s end, a hand-over, a stop) by raea check; the brief&#x27;s plan by raea goal tasks; the next steps.","ctx":"[attr docs/reference/cli/add/index.html]"}
+{"h":"e8291631387a","t":"Clothes for SOMA&#x27;s body from words: make sews a garment from a sewing pattern (GarmentCode, MIT), cut to SOMA&#x27;s measurements and draped by raea&#x27;s own cloth, as assets/clothes/NAME.json and its .glb; cover lays one on the skin by procedure; wear puts garments on a body.","ctx":"[attr docs/reference/cli/add/index.html]"}
+{"h":"b04d9c6ac3de","t":"Body motion made on this machine by Kimodo (NVIDIA), on MLX on a Mac and on PyTorch on Linux and Windows: a SOMA clip from a line of words and, with --keys, Kimodo constraints (full-body keyframes, hand or foot targets, a root path, in Kimodo&#x27;s own constraints format), as the clip sdk/raea/tools/library.ts kimodo reads.","ctx":"[attr docs/reference/cli/add/index.html]"}
+{"h":"70269ec0a612","t":"Speech in and out on this computer, as lines of JSON on stdin and stdout: what raea.app&#x27;s Ideate hears and speaks with. While it speaks it doesn&#x27;t listen, unless --duplex (headphones: it listens all the time) or --over (speakers: its own voice is taken out of the microphone&#x27;s sound, new and not yet tried across real rooms).","ctx":"[attr docs/reference/cli/add/index.html]"}
+{"h":"a7ee44be1bea","t":"⟦0⟧add⟦2⟧","ctx":"[docs/reference/cli/app/index.html] | 前文: ⟦0⟧spec⟦2⟧ | 后文: ⟦0⟧brand⟦2⟧"}
+{"h":"34043c647c4c","t":"Headless: it needs nothing running and opens no window. Takes up to 1 argument besides its flags.","ctx":"[docs/reference/cli/brand/index.html] | 前文: Copy | 后文: ⟦0⟧⟦1⟧ Previous · CLI⟦3⟧⟦4⟧raea add⟦6⟧⟦7⟧⟦8⟧⟦9⟧CLI · Next ⟦11⟧⟦12⟧raea library⟦14⟧⟦15⟧"}
+{"h":"78b5b6e94dbb","t":"Prop","ctx":"[docs/reference/sdk/3d/index.html] | 前文: A Bevy component on the part it&#39;s inside (a Mesh, a Model, an ImagePlane, a light or t | 后文: Type"}
+{"h":"3deb74565196","t":"Type","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Prop | 后文: What it does"}
+{"h":"5bebcea5f8fe","t":"⟦0⟧raea⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Start here | 后文: ⟦0⟧raea/app⟦2⟧"}
+{"h":"f8c94a3b4b1e","t":"What it is","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Type | 后文: how many samples a pixel takes: &quot;low&quot; (4), &quot;medium&quot; (8, the default), "}
+{"h":"95d23a21edda","t":"⟦0⟧Types⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧sdf⟦2⟧ | 后文: ⟦0⟧AlphaMode2d⟦2⟧"}
+{"h":"678515220547","t":"⟦0⟧#⟦2⟧Types","ctx":"[docs/reference/sdk/3d/index.html] | 前文: 2D outlines for extrude and revolve. | 后文: bevy_sprite_render&#39;s AlphaMode2d"}
+{"h":"e408b779f568","t":"⟦0⟧raea/app⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧raea⟦2⟧ | 后文: ⟦0⟧raea/brief⟦2⟧"}
+{"h":"b726ee042fb7","t":"⟦0⟧raea/pbr⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧raea/light⟦2⟧ | 后文: ⟦0⟧raea/mesh⟦2⟧"}
+{"h":"d4401492926a","t":"⟦0⟧raea/note⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧raea/brief⟦2⟧ | 后文: Time and motion"}
+{"h":"4f7dd9879784","t":"⟦0⟧raea/time⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Time and motion | 后文: ⟦0⟧raea/animation⟦2⟧"}
+{"h":"93061ff34309","t":"⟦0⟧raea/math⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧raea/animation⟦2⟧ | 后文: ⟦0⟧raea/state⟦2⟧"}
+{"h":"e43cf66e5af6","t":"⟦0⟧raea/hold⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧raea/input⟦2⟧ | 后文: Video, sound and text"}
+{"h":"2c5bee2e4756","t":"⟦0⟧raea/text⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧raea/audio⟦2⟧ | 后文: ⟦0⟧raea/hug-text⟦2⟧"}
+{"h":"5f5ffa517a06","t":"⟦0⟧raea/mesh⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧raea/pbr⟦2⟧ | 后文: ⟦0⟧raea/transform⟦2⟧"}
+{"h":"82e032258715","t":"⟦0⟧Functions⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧usePhysics⟦2⟧ | 后文: ⟦0⟧about⟦2⟧"}
+{"h":"6fb3a6d1eb70","t":"⟦0⟧raea/brief⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧raea/app⟦2⟧ | 后文: ⟦0⟧raea/note⟦2⟧"}
+{"h":"7f773ce6b7ff","t":"⟦0⟧raea/state⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧raea/math⟦2⟧ | 后文: ⟦0⟧raea/input⟦2⟧"}
+{"h":"22fce7ab5580","t":"⟦0⟧raea/input⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧raea/state⟦2⟧ | 后文: ⟦0⟧raea/hold⟦2⟧"}
+{"h":"cf74d4831574","t":"⟦0⟧raea/video⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Video, sound and text | 后文: ⟦0⟧raea/audio⟦2⟧"}
+{"h":"03c6c5ce8705","t":"⟦0⟧raea/audio⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧raea/video⟦2⟧ | 后文: ⟦0⟧raea/text⟦2⟧"}
+{"h":"7e3b5412588a","t":"⟦0⟧raea/image⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧raea/hug-text⟦2⟧ | 后文: ⟦0⟧raea/asset⟦2⟧"}
+{"h":"e67e2b752a7a","t":"⟦0⟧raea/asset⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧raea/image⟦2⟧ | 后文: ⟦0⟧raea/color⟦2⟧"}
+{"h":"0127550b1aec","t":"⟦0⟧raea/color⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧raea/asset⟦2⟧ | 后文: ⟦0⟧raea/editor⟦2⟧"}
+{"h":"5a356123b712","t":"⟦0⟧raea/light⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧raea/camera⟦2⟧ | 后文: ⟦0⟧raea/pbr⟦2⟧"}
+{"h":"540a99f66144","t":"⟦0⟧raea/check⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Tools | 后文: ⟦0⟧raea/remote⟦2⟧"}
+{"h":"f7eb42bd8123","t":"⟦0⟧#⟦2⟧Functions","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Copy | 后文: A rigid motion of a part about a point ( , its rest centre): turn by q there, then move by"}
+{"h":"59c66148d285","t":"⟦0⟧raea/editor⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧raea/color⟦2⟧ | 后文: ⟦0⟧⟦1⟧⟦2⟧raea/3d⟦4⟧"}
+{"h":"a362f8232230","t":"⟦0⟧raea/camera⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧⟦1⟧⟦2⟧raea/3d⟦4⟧ | 后文: ⟦0⟧raea/light⟦2⟧"}
+{"h":"fe0ebfc63c3c","t":"⟦0⟧raea/gizmos⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧raea/picking⟦2⟧ | 后文: ⟦0⟧raea/sprite⟦2⟧"}
+{"h":"e2a553461bca","t":"⟦0⟧raea/sprite⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧raea/gizmos⟦2⟧ | 后文: Tools"}
+{"h":"c2e5206471ed","t":"⟦0⟧raea/remote⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧raea/check⟦2⟧ | 后文: ⟦0⟧ ⟦2⟧⟦3⟧Reference⟦5⟧⟦6⟧1⟦8⟧"}
+{"h":"d91889b4b983","t":"⟦0⟧raea/picking⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧raea/post_process⟦2⟧ | 后文: ⟦0⟧raea/gizmos⟦2⟧"}
+{"h":"77abd8d38d69","t":"⟦0⟧raea/hug-text⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧raea/text⟦2⟧ | 后文: ⟦0⟧raea/image⟦2⟧"}
+{"h":"ebb6883078f7","t":"⟦0⟧raea/animation⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧raea/time⟦2⟧ | 后文: ⟦0⟧raea/math⟦2⟧"}
+{"h":"5241a0581603","t":"⟦0⟧raea/transform⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧raea/mesh⟦2⟧ | 后文: ⟦0⟧raea/post_process⟦2⟧"}
+{"h":"99b1dc564bc8","t":"⟦0⟧raea/post_process⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧raea/transform⟦2⟧ | 后文: ⟦0⟧raea/picking⟦2⟧"}
+{"h":"21539f9caed6","t":"the entity&#39;s name, for picking, the inspector and world.*","ctx":"[docs/reference/sdk/3d/index.html] | 前文: What it does | 后文: (required)"}
+{"h":"68f4e47ae9f7","t":"Where things are: Bevy&#x27;s Transform and Quat, and nesting.","ctx":"[attr docs/reference/sdk/3d/index.html]"}
+{"h":"e7b51ad31333","t":"Lines drawn for looking: Bevy&#x27;s gizmos and debug overlays.","ctx":"[attr docs/reference/sdk/3d/index.html]"}
+{"h":"57f2463f0b53","t":"Text in the 3D world, fonts, and time anchored to the words said.","ctx":"[attr docs/reference/sdk/3d/index.html]"}
+{"h":"43a591a8b8bd","t":"Bevy&#x27;s lights in Bevy&#x27;s units, environments, skies and daylight.","ctx":"[attr docs/reference/sdk/3d/index.html]"}
+{"h":"8e74d161858c","t":"What the pointer is over: the nearest part under it, and the ray it casts.","ctx":"[attr docs/reference/sdk/3d/index.html]"}
+{"h":"7e2c19889f4f","t":"Pictures on the page and in the world, and texture atlases packed from them.","ctx":"[attr docs/reference/sdk/3d/index.html]"}
+{"h":"8b318aec287c","t":"Footage and time-shifted sequences: Video, Sequence, Series, Loop and Freeze.","ctx":"[attr docs/reference/sdk/3d/index.html]"}
+{"h":"a1b35e4ad10c","t":"2D pictures and flat shapes, drawn by Bevy&#x27;s 2D renderer inside a Canvas3D.","ctx":"[attr docs/reference/sdk/3d/index.html]"}
+{"h":"bc499cf067e4","t":"Holding a frame until it&#x27;s ready: delayRender, continueRender and cancelRender.","ctx":"[attr docs/reference/sdk/3d/index.html]"}
+{"h":"b5b01968ff5b","t":"Sound: Audio, the master Mix, speech, sound in 3D space, and a song&#x27;s energy map.","ctx":"[attr docs/reference/sdk/3d/index.html]"}
+{"h":"0f76e3cc2d96","t":"Numbers through time: interpolation, easing, springs, curves and the vector types Bevy uses.","ctx":"[attr docs/reference/sdk/3d/index.html]"}
+{"h":"e2b8a29c1ff6","t":"The App, its plugins and schedules, and the registry a video&#x27;s compositions are kept in.","ctx":"[attr docs/reference/sdk/3d/index.html]"}
+{"h":"113ae59d853c","t":"The main entry: compositions, sequences, time, interpolation, springs, footage, sound and words.","ctx":"[attr docs/reference/sdk/3d/index.html]"}
+{"h":"9b7faef83017","t":"Declared animation: named moves, staggers, sequences and timelines, and a model&#x27;s own clips.","ctx":"[attr docs/reference/sdk/3d/index.html]"}
+{"h":"16f701ed315c","t":"The frame&#x27;s input: keys, pointer, wheel and gamepads, the same live and in a scripted render.","ctx":"[attr docs/reference/sdk/3d/index.html]"}
+{"h":"a4a8d768f10e","t":"A headless Bevy App you open, step and query from TypeScript, through Bevy&#x27;s remote protocol.","ctx":"[attr docs/reference/sdk/3d/index.html]"}
+{"h":"4f2860a100f6","t":"The frame being drawn and the composition&#x27;s time: useCurrentFrame, useVideoConfig and the Clock.","ctx":"[attr docs/reference/sdk/3d/index.html]"}
+{"h":"1c049ef17043","t":"Bevy&#x27;s colour types: Srgba, LinearRgba, Hsla, Oklab, Oklch and the rest, with their conversions.","ctx":"[attr docs/reference/sdk/3d/index.html]"}
+{"h":"58e46aae0bc3","t":"Every raea import path: what it is for, and each component, hook, function, class and type it exports.","ctx":"[attr docs/reference/sdk/3d/index.html]"}
+{"h":"50340df5c540","t":"Text in a box that hugs each line, as TikTok draws its text, and emoji drawn in colour on any machine.","ctx":"[attr docs/reference/sdk/3d/index.html]"}
+{"h":"3c0046bfa466","t":"Files the project holds and assets made for it: staticFile, generated sound and music, and glTF bytes.","ctx":"[attr docs/reference/sdk/3d/index.html]"}
+{"h":"fdab251d9b9e","t":"Cameras and the views they make: Camera3d, the Canvas3D a 2D scene draws in, HDR and matchmoved cameras.","ctx":"[attr docs/reference/sdk/3d/index.html]"}
+{"h":"8b518bc2707b","t":"Shapes and solids: Mesh3d and Mesh2d, Bevy&#x27;s primitives, buffer meshes, instancing and exact solids.","ctx":"[attr docs/reference/sdk/3d/index.html]"}
+{"h":"575bb321770b","t":"raea&#x27;s scene layer: models, physics, splats, matchmoves, instancing, custom shader passes and 3D text.","ctx":"[attr docs/reference/sdk/3d/index.html]"}
+{"h":"ff22c73dd2b7","t":"Materials and volumes: StandardMaterial, extended and toon materials, custom shaders, decals, fog and fire.","ctx":"[attr docs/reference/sdk/3d/index.html]"}
+{"h":"9a116d31c1e1","t":"A check written as a system over a composition&#x27;s world: what raea check runs for a taste line&#x27;s rule.","ctx":"[attr docs/reference/sdk/3d/index.html]"}
+{"h":"10a898ce5de7","t":"State machines stepped by frame, for game logic and workflows, typed so a wrong transition doesn&#x27;t compile.","ctx":"[attr docs/reference/sdk/3d/index.html]"}
+{"h":"e3e46c10fad4","t":"A person&#x27;s note as a file in the project: their words kept as written, and the asks the agent restates it as.","ctx":"[attr docs/reference/sdk/3d/index.html]"}
+{"h":"2816b573a0a3","t":"The specs an agent writes as data: brief, script, taste and an object&#x27;s parts, checked against raea&#x27;s schemas.","ctx":"[attr docs/reference/sdk/3d/index.html]"}
+{"h":"f5a63e92e00f","t":"What&#x27;s done to the frame after it&#x27;s drawn: tone mapping, bloom, depth of field, motion blur, grading and outlines.","ctx":"[attr docs/reference/sdk/3d/index.html]"}
+{"h":"fba11c10d0ca","t":"The timeline the feed edits a film, a scene or a sound on, as data: tracks, clips, keys and markers, every edit an operation with its inverse, a film&#x27;s scenes read in (fromRender) and its cut read back out as segments (segmentsOf). No React and no DOM: an agent&#x27;s script, the app&#x27;s host and a test use the same model the app&#x27;s timeline does.","ctx":"[attr docs/reference/sdk/3d/index.html]"}
+{"h":"e5d3ab9f0685","t":"⟦0⟧raea/3d⟦2⟧","ctx":"[docs/reference/sdk/animation/index.html] | 前文: ⟦0⟧raea/editor⟦2⟧ | 后文: ⟦0⟧raea/camera⟦2⟧"}
+{"h":"d2a9540c7df9","t":"in px","ctx":"[docs/reference/sdk/app/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"168e8b4b5410","t":"Every raea release, newest first: what changed, how to update, and what is known to be missing.","ctx":"[attr docs/whats-new/0.1.0-canary.1/index.html]"}
+{"h":"f6f79df37ef7","t":"Updates that land, a box on the part of a sound you mean, and a fingerprint kept with the project it judges.","ctx":"[attr docs/whats-new/0.1.0-canary.1/index.html]"}
+{"h":"41940fa42907","t":"The speed release: faster views, cards and playback, a timeline you edit by hand, agents with faces, and a plan for every project.","ctx":"[attr docs/whats-new/0.1.0-canary.1/index.html]"}
+{"h":"02db169fffb8","t":"The engine and, for the first time, the desktop app on the Mac, Windows and Linux: notes the work is held to, findings on every render, and Windows builds.","ctx":"[attr docs/whats-new/0.1.0-canary.1/index.html]"}
+{"h":"fa029ca93099","t":"The Windows release: workspaces that Git for Windows can open (and the ones 0.1.5 and 0.1.6 broke repaired), sign-ins and keys kept, and the app calling your PC a PC.","ctx":"[attr docs/whats-new/0.1.0-canary.1/index.html]"}
+{"h":"e3629fd7e2c8","t":"The app you work in every day, lighter and quicker: its memory held through a long day, a window that rests, Claude and voice set up on a new Mac, notes that reach a working agent, and smooth timeline playback.","ctx":"[attr docs/whats-new/0.1.0-canary.1/index.html]"}
+{"h":"cf1a5a9a7b9a","t":"raea on Windows works: agents install and connect, phone and camera video plays, the local models set themselves up, and the installer asks where to go. Also your edit as layers for CapCut, Premiere and Resolve, labels on what agents show you, and a lighter app.","ctx":"[attr docs/whats-new/0.1.0-canary.1/index.html]"}
+{"h":"d2233847dd88","t":"⟦0⟧⟦1⟧Game⟦3⟧","ctx":"[index.html] | 前文: ⟦0⟧⟦1⟧3D scene⟦3⟧ | 后文: ⟦0⟧⟦1⟧Documentary⟦3⟧"}
+{"h":"97ab046b0a0c","t":"⟦0⟧⟦1⟧Explainer⟦3⟧","ctx":"[index.html] | 前文: ⟦0⟧⟦1⟧Documentary⟦3⟧ | 后文: ⟦0⟧⟦1⟧3D scene⟦3⟧"}

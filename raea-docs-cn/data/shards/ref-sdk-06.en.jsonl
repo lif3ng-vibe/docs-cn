@@ -1,0 +1,631 @@
+{"h":"12465d1f3aa0","t":"«62» (required)","ctx":"[docs/reference/sdk/asset/index.html] | 前文: the joint&#39;s name (a bone&#39;s, as a retarget maps it) | 后文: index of the parent joint, -1 for a root"}
+{"h":"899f7b99c6a2","t":"«64» (required)","ctx":"[docs/reference/sdk/asset/index.html] | 前文: index of the parent joint, -1 for a root | 后文: the joint&#39;s head in world space at rest (its node&#39;s rest translation is head - par"}
+{"h":"03488447b90d","t":"«82» (required)","ctx":"[docs/reference/sdk/asset/index.html] | 前文: What it is | 后文: x y z per vertex"}
+{"h":"73f2de04b5d4","t":"«99» (required)","ctx":"[docs/reference/sdk/asset/index.html] | 前文: What it is | 后文: the meshes it holds"}
+{"h":"853618e0d7c3","t":"⟦0⟧AssetKind⟦2⟧","ctx":"[docs/reference/sdk/asset/index.html] | 前文: ⟦0⟧Types⟦2⟧ | 后文: ⟦0⟧GeneratedAsset⟦2⟧"}
+{"h":"ef7bea0191fb","t":"x y z per vertex","ctx":"[docs/reference/sdk/asset/index.html] | 前文: (required) | 后文: x y z per vertex, unit length"}
+{"h":"d84c64c9222a","t":"⟦0⟧linearRgba⟦2⟧","ctx":"[docs/reference/sdk/asset/index.html] | 前文: ⟦0⟧isGeneratedAsset⟦2⟧ | 后文: ⟦0⟧sao⟦2⟧"}
+{"h":"d375af6ee634","t":"⟦0⟧staticFile⟦2⟧","ctx":"[docs/reference/sdk/asset/index.html] | 前文: ⟦0⟧sao⟦2⟧ | 后文: ⟦0⟧tokensynthNote⟦2⟧"}
+{"h":"c01817e41f24","t":"⟦0⟧MEDIA_ROOT⟦2⟧","ctx":"[docs/reference/sdk/asset/index.html] | 前文: ⟦0⟧Values⟦2⟧ | 后文: ⟦0⟧Types⟦2⟧"}
+{"h":"d3bf102c6ba8","t":"⟦0⟧GlbMaterial⟦2⟧","ctx":"[docs/reference/sdk/asset/index.html] | 前文: ⟦0⟧GlbJoint⟦2⟧ | 后文: ⟦0⟧GlbPrimitive⟦2⟧"}
+{"h":"e3dca6a31f4c","t":"⟦0⟧GlbPrimitive⟦2⟧","ctx":"[docs/reference/sdk/asset/index.html] | 前文: ⟦0⟧GlbMaterial⟦2⟧ | 后文: ⟦0⟧GlbScene⟦2⟧"}
+{"h":"1da684841270","t":"the meshes it holds","ctx":"[docs/reference/sdk/asset/index.html] | 前文: (required) | 后文: a skin: all primitives are skinned by these joints when it&#39;s given"}
+{"h":"c0ac15390edf","t":"«139»Time and motion","ctx":"[docs/reference/sdk/asset/index.html] | 前文: ⟦0⟧raea/note⟦2⟧ | 后文: ⟦0⟧raea/time⟦2⟧"}
+{"h":"c28bddad045d","t":"⟦0⟧tokensynthNote⟦2⟧","ctx":"[docs/reference/sdk/asset/index.html] | 前文: ⟦0⟧staticFile⟦2⟧ | 后文: ⟦0⟧writeGlb⟦2⟧"}
+{"h":"47f06492a457","t":"⟦0⟧GeneratedAsset⟦2⟧","ctx":"[docs/reference/sdk/asset/index.html] | 前文: ⟦0⟧AssetKind⟦2⟧ | 后文: ⟦0⟧GlbClip⟦2⟧"}
+{"h":"619a6105a96e","t":"«155»Copy as Markdown","ctx":"[docs/reference/sdk/asset/index.html] | 前文: Files the project holds and assets made for it: staticFile, generated sound and music, and | 后文: ⟦0⟧ View as Markdown⟦2⟧"}
+{"h":"0645b1caaee9","t":"⟦0⟧describedAssets⟦2⟧","ctx":"[docs/reference/sdk/asset/index.html] | 前文: ⟦0⟧Functions⟦2⟧ | 后文: ⟦0⟧glbBytes⟦2⟧"}
+{"h":"b01b758ea0e2","t":"raea/asset · raea docs","ctx":"[docs/reference/sdk/asset/index.html] | 后文: ⟦0⟧ ⟦2⟧raea⟦4⟧⟦5⟧⟦6⟧Why⟦8⟧⟦9⟧Docs⟦11⟧⟦12⟧ ⟦14⟧⟦15⟧ ⟦17⟧⟦18⟧Sign in⟦20⟧"}
+{"h":"172cc897ce65","t":"⟦0⟧⟦1⟧⟦2⟧raea/asset⟦4⟧","ctx":"[docs/reference/sdk/asset/index.html] | 前文: ⟦0⟧raea/image⟦2⟧ | 后文: ⟦0⟧raea/color⟦2⟧"}
+{"h":"3113e327403a","t":"what to make, in words","ctx":"[docs/reference/sdk/asset/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"e53767423b50","t":"⟦0⟧isGeneratedAsset⟦2⟧","ctx":"[docs/reference/sdk/asset/index.html] | 前文: ⟦0⟧glbBytes⟦2⟧ | 后文: ⟦0⟧linearRgba⟦2⟧"}
+{"h":"8724cff61347","t":"raea/asset · raea docs","ctx":"[attr docs/reference/sdk/asset/index.html]"}
+{"h":"c0d6461dc009","t":"sRGB hex to linear rgba","ctx":"[docs/reference/sdk/asset/index.html] | 前文: Copy | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"204d4a47940b","t":"&quot;asset:⟦1⟧/⟦3⟧&quot;","ctx":"[docs/reference/sdk/asset/index.html] | 前文: (required) | 后文: the generator&#39;s own settings (a TokenSynth note&#39;s midi, velocity, seed and device)"}
+{"h":"878d2104d3e9","t":"«140»Video, sound and text","ctx":"[docs/reference/sdk/asset/index.html] | 前文: ⟦0⟧raea/hold⟦2⟧ | 后文: ⟦0⟧raea/video⟦2⟧"}
+{"h":"6f86db31eb9b","t":"⟦0⟧«156»View as Markdown⟦2⟧","ctx":"[docs/reference/sdk/asset/index.html] | 前文: Copy as Markdown | 后文: names a file in the project, so the renderer finds it wherever the composition runs. The g"}
+{"h":"515d49875191","t":"⟦0⟧⟦1⟧«125»⟦3⟧Introduction⟦5⟧","ctx":"[docs/reference/sdk/asset/index.html] | 前文: ⟦1⟧Search the docs⟦3⟧ | 后文: ⟦0⟧ ⟦2⟧⟦3⟧Start⟦5⟧⟦6⟧4⟦8⟧"}
+{"h":"7ece7945d461","t":"x y z per vertex, unit length","ctx":"[docs/reference/sdk/asset/index.html] | 前文: x y z per vertex | 后文: r g b a per vertex, linear 0..1 (multiplies the material&#39;s colour)"}
+{"h":"68ee3b5f9a20","t":"«124»⟦1⟧Search the docs⟦3⟧«119»","ctx":"[docs/reference/sdk/asset/index.html] | 前文: ⟦0⟧ ⟦2⟧raea⟦4⟧⟦5⟧⟦6⟧Why⟦8⟧⟦9⟧Docs⟦11⟧⟦12⟧ ⟦14⟧⟦15⟧ ⟦17⟧⟦18⟧Sign in⟦20⟧ | 后文: ⟦0⟧⟦1⟧ ⟦3⟧Introduction⟦5⟧"}
+{"h":"685f35d9059e","t":"⟦0⟧llms.txt⟦2⟧⟦3⟧GitHub«148»⟦5⟧","ctx":"[docs/reference/sdk/asset/index.html] | 前文: ⟦0⟧ ⟦2⟧⟦3⟧What&#x27;s new⟦5⟧⟦6⟧17⟦8⟧ | 后文: ⟦1⟧SDK / ⟦3⟧raea/asset⟦5⟧⟦6⟧"}
+{"h":"21fb39d293d3","t":"The scene as glTF binary bytes.","ctx":"[docs/reference/sdk/asset/index.html] | 前文: Copy | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"92231dd32bf3","t":"animation clips over the joints","ctx":"[docs/reference/sdk/asset/index.html] | 前文: a skin: all primitives are skinned by these joints when it&#39;s given | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"dc587ae215f7","t":"⟦0⟧«134»⟦2⟧⟦3⟧CLI⟦5⟧⟦6⟧59⟦8⟧«135»","ctx":"[docs/reference/sdk/asset/index.html] | 前文: ⟦0⟧The storage, search and review API⟦2⟧ | 后文: ⟦0⟧ ⟦2⟧⟦3⟧SDK⟦5⟧⟦6⟧31⟦8⟧"}
+{"h":"1009872e725d","t":"⟦0⟧«136»⟦2⟧⟦3⟧SDK⟦5⟧⟦6⟧31⟦8⟧«137»","ctx":"[docs/reference/sdk/asset/index.html] | 前文: ⟦0⟧ ⟦2⟧⟦3⟧CLI⟦5⟧⟦6⟧59⟦8⟧ | 后文: ⟦0⟧Overview⟦2⟧"}
+{"h":"addabee6fff9","t":"hex (#rrggbb) or linear rgba 0..1","ctx":"[docs/reference/sdk/asset/index.html] | 前文: What it is | 后文: drawn without light (KHR_materials_unlit)"}
+{"h":"5798dc4a244f","t":"⟦0⟧«126»⟦2⟧⟦3⟧Start⟦5⟧⟦6⟧4⟦8⟧«127»","ctx":"[docs/reference/sdk/asset/index.html] | 前文: ⟦0⟧⟦1⟧ ⟦3⟧Introduction⟦5⟧ | 后文: ⟦0⟧Install raea⟦2⟧"}
+{"h":"211300134976","t":"⟦0⟧This page&#x27;s source«159»⟦2⟧","ctx":"[docs/reference/sdk/asset/index.html] | 前文: Back to top | 后文: raea news"}
+{"h":"e87699878b3d","t":"⟦0⟧«132»⟦2⟧⟦3⟧Guides⟦5⟧⟦6⟧6⟦8⟧«133»","ctx":"[docs/reference/sdk/asset/index.html] | 前文: ⟦0⟧Workspaces and projects⟦2⟧ | 后文: ⟦0⟧Captions and cues on words⟦2⟧"}
+{"h":"5e28a816eda2","t":"⟦0⟧«130»⟦2⟧⟦3⟧Concepts⟦5⟧⟦6⟧3⟦8⟧«131»","ctx":"[docs/reference/sdk/asset/index.html] | 前文: ⟦0⟧ ⟦2⟧⟦3⟧Tutorials⟦5⟧⟦6⟧13⟦8⟧ | 后文: ⟦0⟧Compositions and frames⟦2⟧"}
+{"h":"5b5dd8b19660","t":"four weights per vertex, summing to 1","ctx":"[docs/reference/sdk/asset/index.html] | 前文: four joint indices per vertex (a skinned mesh) | 后文: its surface: colour, roughness, metalness, glow"}
+{"h":"01226ef58b05","t":"⟦0⟧«144»⟦2⟧⟦3⟧Reference⟦5⟧⟦6⟧1⟦8⟧«145»","ctx":"[docs/reference/sdk/asset/index.html] | 前文: ⟦0⟧raea/remote⟦2⟧ | 后文: ⟦0⟧ ⟦2⟧⟦3⟧What&#x27;s new⟦5⟧⟦6⟧17⟦8⟧"}
+{"h":"eaabbb77a86c","t":"«149»«150»⟦1⟧SDK / ⟦3⟧raea/asset⟦5⟧⟦6⟧","ctx":"[docs/reference/sdk/asset/index.html] | 前文: ⟦0⟧llms.txt⟦2⟧⟦3⟧GitHub ⟦5⟧ | 后文: ⟦0⟧Docs⟦2⟧ ⟦4⟧ SDK⟦6⟧ ⟦8⟧Video, sound and text⟦10⟧"}
+{"h":"a0012be59b09","t":"⟦0⟧«128»⟦2⟧⟦3⟧Tutorials⟦5⟧⟦6⟧13⟦8⟧«129»","ctx":"[docs/reference/sdk/asset/index.html] | 前文: ⟦0⟧How an agent should use raea⟦2⟧ | 后文: ⟦0⟧ ⟦2⟧⟦3⟧Concepts⟦5⟧⟦6⟧3⟦8⟧"}
+{"h":"ec2d7b87ab17","t":"index of the parent joint, -1 for a root","ctx":"[docs/reference/sdk/asset/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"35615b8b90b1","t":"a stable hash of kind, prompt and seconds","ctx":"[docs/reference/sdk/asset/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"d45049cebc60","t":"drawn without light (KHR_materials_unlit)","ctx":"[docs/reference/sdk/asset/index.html] | 前文: hex (#rrggbb) or linear rgba 0..1 | 后文: alpha-blended (the colour&#39;s alpha, times the vertex colours&#39; alpha)"}
+{"h":"12d3139444c0","t":"⟦0⟧«146»⟦2⟧⟦3⟧What&#x27;s new⟦5⟧⟦6⟧17⟦8⟧«147»","ctx":"[docs/reference/sdk/asset/index.html] | 前文: ⟦0⟧ ⟦2⟧⟦3⟧Reference⟦5⟧⟦6⟧1⟦8⟧ | 后文: ⟦0⟧llms.txt⟦2⟧⟦3⟧GitHub ⟦5⟧"}
+{"h":"bf0fd43446bb","t":"four joint indices per vertex (a skinned mesh)","ctx":"[docs/reference/sdk/asset/index.html] | 前文: what the indices draw: triangles (the default) or lines | 后文: four weights per vertex, summing to 1"}
+{"h":"84c28998c5bb","t":"its surface: colour, roughness, metalness, glow","ctx":"[docs/reference/sdk/asset/index.html] | 前文: four weights per vertex, summing to 1 | 后文: Field"}
+{"h":"0b10c734e6a0","t":"sample times (any unit the Model&#39;s «54» uses)","ctx":"[docs/reference/sdk/asset/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"8821b5f058d9","t":"A sound effect to generate (2 seconds by default).","ctx":"[docs/reference/sdk/asset/index.html] | 前文: Copy | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"3dfcb1f780c7","t":"Where the space&#39;s media folder is served from.","ctx":"[docs/reference/sdk/asset/index.html] | 前文: ⟦0⟧#⟦2⟧Values | 后文: ⟦0⟧#⟦2⟧Types"}
+{"h":"5b13eae089f1","t":"Source:«168» ⟦1⟧docs/manual/reference/sdk/asset.md⟦3⟧","ctx":"[docs/reference/sdk/asset/index.html] | 前文: ⟦0⟧⟦1⟧ Previous · SDK⟦3⟧⟦4⟧raea/image⟦6⟧⟦7⟧⟦8⟧⟦9⟧SDK · Next ⟦11⟧⟦12⟧raea/color⟦14⟧⟦15⟧ | 后文: On this page"}
+{"h":"b254127b83b9","t":"what the indices draw: triangles (the default) or lines","ctx":"[docs/reference/sdk/asset/index.html] | 前文: by threes for triangles, by twos for lines; none: every vertex in order | 后文: four joint indices per vertex (a skinned mesh)"}
+{"h":"16c15fcc9490","t":"the clip&#39;s name, as a Model&#39;s `animation` picks it","ctx":"[docs/reference/sdk/asset/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"99628a12a8ef","t":"the joint&#39;s name (a bone&#39;s, as a retarget maps it)","ctx":"[docs/reference/sdk/asset/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"dab94da92480","t":"⟦0⟧Docs⟦2⟧«152»⟦4⟧«153»SDK⟦6⟧«154»⟦8⟧Video, sound and text⟦10⟧","ctx":"[docs/reference/sdk/asset/index.html] | 前文: ⟦1⟧SDK / ⟦3⟧raea/asset⟦5⟧⟦6⟧ | 后文: raea/asset"}
+{"h":"2b5d517b20b9","t":"r g b a per vertex, linear 0..1 (multiplies the material&#39;s colour)","ctx":"[docs/reference/sdk/asset/index.html] | 前文: x y z per vertex, unit length | 后文: by threes for triangles, by twos for lines; none: every vertex in order"}
+{"h":"66db659812aa","t":"a skin: all primitives are skinned by these joints when it&#39;s given","ctx":"[docs/reference/sdk/asset/index.html] | 前文: the meshes it holds | 后文: animation clips over the joints"}
+{"h":"e1ac4ec2248c","t":"by threes for triangles, by twos for lines; none: every vertex in order","ctx":"[docs/reference/sdk/asset/index.html] | 前文: r g b a per vertex, linear 0..1 (multiplies the material&#39;s colour) | 后文: what the indices draw: triangles (the default) or lines"}
+{"h":"8c235cfbcce8","t":"© «170»2026«171» «172»raea«173», the Render Anything Engine (for Anyone)","ctx":"[docs/reference/sdk/asset/index.html] | 前文: ⟦0⟧⟦1⟧Send me raea news: new releases and what&#x27;s new, about once a month. I can unsub | 后文: ⟦0⟧Video editing⟦2⟧⟦3⟧Game dev⟦5⟧⟦6⟧Desktop apps⟦8⟧⟦9⟧Headless⟦11⟧⟦12⟧Claude Code⟦14⟧⟦15⟧L"}
+{"h":"4ae502f3577d","t":"alpha-blended (the colour&#39;s alpha, times the vertex colours&#39; alpha)","ctx":"[docs/reference/sdk/asset/index.html] | 前文: drawn without light (KHR_materials_unlit) | 后文: draw the back faces too"}
+{"h":"f7788cfccd00","t":"The URL of a file in the space&#39;s media folder, each path segment URL-encoded.","ctx":"[docs/reference/sdk/asset/index.html] | 前文: Copy | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"e3713c341d80","t":"⟦0⟧«121»⟦2⟧raea⟦4⟧⟦5⟧⟦6⟧Why⟦8⟧⟦9⟧Docs⟦11⟧⟦12⟧«122»⟦14⟧⟦15⟧«123»⟦17⟧⟦18⟧Sign in⟦20⟧","ctx":"[docs/reference/sdk/asset/index.html] | 前文: raea/asset · raea docs | 后文: ⟦1⟧Search the docs⟦3⟧"}
+{"h":"02c06e676086","t":"which generator makes it: sao (sound effects) or tokensynth (an instrument&#39;s note)","ctx":"[docs/reference/sdk/asset/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"85cbb497c459","t":"the generator&#39;s own settings (a TokenSynth note&#39;s midi, velocity, seed and device)","ctx":"[docs/reference/sdk/asset/index.html] | 前文: &quot;asset:⟦1⟧/⟦3⟧&quot; | 后文: Field"}
+{"h":"3e4ce182e1d3","t":"Whether a value is a generated asset (what sao and tokensynthNote return), not a file path.","ctx":"[docs/reference/sdk/asset/index.html] | 前文: Copy | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"52c3ecdcf26a","t":"per joint, a quaternion x y z w per sample: the joint&#39;s rotation in its parent&#39;s frame","ctx":"[docs/reference/sdk/asset/index.html] | 前文: (required) | 后文: per root joint (by joint index), a translation offset x y z per sample, added to its rest "}
+{"h":"b8b785879469","t":"Every asset described so far, by src («16» makes each one at export and carries it in the page, PA6)","ctx":"[docs/reference/sdk/asset/index.html] | 前文: ⟦0⟧#⟦2⟧Functions | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"6921bab7f6a6","t":"per root joint (by joint index), a translation offset x y z per sample, added to its rest translation","ctx":"[docs/reference/sdk/asset/index.html] | 前文: per joint, a quaternion x y z w per sample: the joint&#39;s rotation in its parent&#39;s f | 后文: Field"}
+{"h":"5bf0d9cdbfb0","t":"Files the project holds and assets made for it: staticFile, generated sound and music, and glTF bytes.","ctx":"[docs/reference/sdk/asset/index.html] | 前文: raea/asset | 后文: Copy as Markdown"}
+{"h":"ca5cdaa18f53","t":"⟦0⟧⟦1⟧«157»Previous · «166»SDK⟦3⟧⟦4⟧raea/image⟦6⟧⟦7⟧⟦8⟧⟦9⟧SDK«167» · Next«158»⟦11⟧⟦12⟧raea/color⟦14⟧⟦15⟧","ctx":"[docs/reference/sdk/asset/index.html] | 前文: Copy | 后文: Source: ⟦1⟧docs/manual/reference/sdk/asset.md⟦3⟧"}
+{"h":"b32009b0c5e4","t":"the joint&#39;s head in world space at rest (its node&#39;s rest translation is head - parent&#39;s head)","ctx":"[docs/reference/sdk/asset/index.html] | 前文: (required) | 后文: Field"}
+{"h":"8a8c33d08bc0","t":"One note of an instrument described in words, rendered by TokenSynth (local, CPU): a Sampler&#39;s root note.","ctx":"[docs/reference/sdk/asset/index.html] | 前文: Copy | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"17c421795b7c","t":"«13» exports 8 functions, 1 value, 8 types. Bevy&#39;s counterpart: «14». Source: ⟦1⟧sdk/raea/src/asset.ts⟦3⟧.","ctx":"[docs/reference/sdk/asset/index.html] | 前文: Copy | 后文: ⟦0⟧#⟦2⟧Functions"}
+{"h":"acf68089d0e3","t":"⟦0⟧⟦1⟧Send me raea news: new releases and what&#x27;s new, about once a month. I can unsubscribe at any time.«169» ⟦3⟧Privacy⟦5⟧⟦6⟧","ctx":"[docs/reference/sdk/asset/index.html] | 前文: Sign up | 后文: © 2026 raea , the Render Anything Engine (for Anyone)"}
+{"h":"502af2a88492","t":"The scene written as a.glb named by its content (once per process), its path: a «31». Under plain bun\n(no engine) nothing is written and the would-be path is still returned, so a composition can be checked.","ctx":"[docs/reference/sdk/asset/index.html] | 前文: Copy | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"c015102d996c","t":"«6» names a file in the project, so the renderer finds it wherever the composition runs. The generated\nassets («7» for a sound effect, «8» for an instrument&#39;s note, «9» for music, «10» for speech)\nare made the first time a render needs them and kept in the project&#39;s asset store, so later renders reuse them.","ctx":"[docs/reference/sdk/asset/index.html] | 前文: ⟦0⟧ View as Markdown⟦2⟧ | 后文: ⟦0⟧TSX⟦2⟧"}
+{"h":"de87f59dcefe","t":"gain (1)","ctx":"[docs/reference/sdk/audio/index.html] | 前文: the frame it&#39;s interrupted at: it stops at the next word&#39;s start; null: said to it | 后文: Also takes the props of ⟦1⟧ ⟦3⟧ ( , , , )."}
+{"h":"68e9e8f50d68","t":"⟦0⟧Mix⟦2⟧","ctx":"[docs/reference/sdk/audio/index.html] | 前文: ⟦0⟧Audio⟦2⟧ | 后文: ⟦0⟧Seedling⟦2⟧"}
+{"h":"e2723eee9429","t":"«419»Tools","ctx":"[docs/reference/sdk/audio/index.html] | 前文: ⟦0⟧raea/sprite⟦2⟧ | 后文: ⟦0⟧raea/check⟦2⟧"}
+{"h":"1371eef8ab9f","t":"raea/audio","ctx":"[docs/reference/sdk/audio/index.html] | 前文: ⟦0⟧Docs⟦2⟧ ⟦4⟧ SDK⟦6⟧ ⟦8⟧Video, sound and text⟦10⟧ | 后文: Sound: Audio, the master Mix, speech, sound in 3D space, and a song&#x27;s energy map."}
+{"h":"621d543d6ad0","t":"⟦0⟧Line⟦2⟧","ctx":"[docs/reference/sdk/audio/index.html] | 前文: ⟦0⟧FrameRange⟦2⟧ | 后文: ⟦0⟧MixProps⟦2⟧"}
+{"h":"d750af92a2b8","t":"⟦0⟧Song⟦2⟧","ctx":"[docs/reference/sdk/audio/index.html] | 前文: ⟦0⟧SeedlingProps⟦2⟧ | 后文: ⟦0⟧SongBar⟦2⟧"}
+{"h":"9e23617d7624","t":"⟦0⟧Tone⟦2⟧","ctx":"[docs/reference/sdk/audio/index.html] | 前文: ⟦0⟧SpeechState⟦2⟧ | 后文: ⟦0⟧UseSongOptions⟦2⟧"}
+{"h":"ae893c09bdd1","t":"⟦0⟧Audio⟦2⟧","ctx":"[docs/reference/sdk/audio/index.html] | 前文: ⟦0⟧Components⟦2⟧ | 后文: ⟦0⟧Mix⟦2⟧"}
+{"h":"c7383e041e46","t":"⟦0⟧music⟦2⟧","ctx":"[docs/reference/sdk/audio/index.html] | 前文: ⟦0⟧MixProps⟦2⟧ | 后文: ⟦0⟧SeedlingFx⟦2⟧"}
+{"h":"a1e1e8f66816","t":"⟦0⟧Speech⟦2⟧","ctx":"[docs/reference/sdk/audio/index.html] | 前文: ⟦0⟧Sound3D⟦2⟧ | 后文: ⟦0⟧Hooks⟦2⟧"}
+{"h":"410d1941d600","t":"⟦0⟧songAt⟦2⟧","ctx":"[docs/reference/sdk/audio/index.html] | 前文: ⟦0⟧song⟦2⟧ | 后文: ⟦0⟧speechAt⟦2⟧"}
+{"h":"83f0608b8629","t":"⟦0⟧Sound3D⟦2⟧","ctx":"[docs/reference/sdk/audio/index.html] | 前文: ⟦0⟧SongPlot⟦2⟧ | 后文: ⟦0⟧Speech⟦2⟧"}
+{"h":"684d60d1ee5d","t":"⟦0⟧useSong⟦2⟧","ctx":"[docs/reference/sdk/audio/index.html] | 前文: ⟦0⟧Hooks⟦2⟧ | 后文: ⟦0⟧Functions⟦2⟧"}
+{"h":"edb8a376b75c","t":"⟦0⟧SongBar⟦2⟧","ctx":"[docs/reference/sdk/audio/index.html] | 前文: ⟦0⟧Song⟦2⟧ | 后文: ⟦0⟧SongEvent⟦2⟧"}
+{"h":"ab0e26833292","t":"⟦0⟧SongHit⟦2⟧","ctx":"[docs/reference/sdk/audio/index.html] | 前文: ⟦0⟧SongFeatures⟦2⟧ | 后文: ⟦0⟧SongLevel⟦2⟧"}
+{"h":"cc7cd7ce3cb9","t":"⟦0⟧SongMap⟦2⟧","ctx":"[docs/reference/sdk/audio/index.html] | 前文: ⟦0⟧SongLevel⟦2⟧ | 后文: ⟦0⟧SongMoment⟦2⟧"}
+{"h":"1581bbc4f714","t":"⟦0⟧Seedling⟦2⟧","ctx":"[docs/reference/sdk/audio/index.html] | 前文: ⟦0⟧Mix⟦2⟧ | 后文: ⟦0⟧SongPlot⟦2⟧"}
+{"h":"6b90bd62955e","t":"⟦0⟧SongPlot⟦2⟧","ctx":"[docs/reference/sdk/audio/index.html] | 前文: ⟦0⟧Seedling⟦2⟧ | 后文: ⟦0⟧Sound3D⟦2⟧"}
+{"h":"40d19365081b","t":"⟦0⟧speechAt⟦2⟧","ctx":"[docs/reference/sdk/audio/index.html] | 前文: ⟦0⟧songAt⟦2⟧ | 后文: ⟦0⟧speechDuration⟦2⟧"}
+{"h":"e0e22be5abaa","t":"⟦0⟧MixProps⟦2⟧","ctx":"[docs/reference/sdk/audio/index.html] | 前文: ⟦0⟧Line⟦2⟧ | 后文: ⟦0⟧music⟦2⟧"}
+{"h":"15ae28024a0b","t":"«414»Start here","ctx":"[docs/reference/sdk/audio/index.html] | 前文: ⟦0⟧Overview⟦2⟧ | 后文: ⟦0⟧raea⟦2⟧"}
+{"h":"8a13ac929bc6","t":"«18» (required)","ctx":"[docs/reference/sdk/audio/index.html] | 前文: What it does | 后文: a file URL (staticFile), or a generated sound from sao()"}
+{"h":"400209946546","t":"«34» (required)","ctx":"[docs/reference/sdk/audio/index.html] | 前文: What it does | 后文: the sample: a media file (staticFile), or a generated sound (sao(...), tokensynth(...)) fr"}
+{"h":"200be966ffba","t":"«68» (required)","ctx":"[docs/reference/sdk/audio/index.html] | 前文: What it does | 后文: the frame it&#39;s heard from; null: not yet (made ahead, not heard)"}
+{"h":"03d2e75088d2","t":"⟦0⟧SongEvent⟦2⟧","ctx":"[docs/reference/sdk/audio/index.html] | 前文: ⟦0⟧SongBar⟦2⟧ | 后文: ⟦0⟧SongEventKind⟦2⟧"}
+{"h":"7609b7cac21e","t":"⟦0⟧SongLevel⟦2⟧","ctx":"[docs/reference/sdk/audio/index.html] | 前文: ⟦0⟧SongHit⟦2⟧ | 后文: ⟦0⟧SongMap⟦2⟧"}
+{"h":"fe7a2309dc8a","t":"«129» (required)","ctx":"[docs/reference/sdk/audio/index.html] | 前文: What it is | 后文: the words to say"}
+{"h":"ac7eb34111bd","t":"the words to say","ctx":"[docs/reference/sdk/audio/index.html] | 前文: (required) | 后文: a Pocket voice (&quot;alba&quot;, &quot;marius&quot;,...), a clip in ~/.raea-feed/voices b"}
+{"h":"6d7d76951fcd","t":"«141» (required)","ctx":"[docs/reference/sdk/audio/index.html] | 前文: What it is | 后文: one of raea/tone&#39;s effect classes by name: Filter, Reverb, Freeverb, FeedbackDelay, Co"}
+{"h":"b792bee9e782","t":"«148» (required)","ctx":"[docs/reference/sdk/audio/index.html] | 前文: What it is | 后文: the song&#39;s map, from `raea song`"}
+{"h":"07c55919aacc","t":"«150» (required)","ctx":"[docs/reference/sdk/audio/index.html] | 前文: the song&#39;s map, from `raea song` | 后文: the composition&#39;s frame rate, that frames are counted in"}
+{"h":"a1b35041853f","t":"«152» (required)","ctx":"[docs/reference/sdk/audio/index.html] | 前文: the composition&#39;s frame rate, that frames are counted in | 后文: seconds into the song frame 0 falls on (0)"}
+{"h":"d7274e6de04b","t":"«154» (required)","ctx":"[docs/reference/sdk/audio/index.html] | 前文: seconds into the song frame 0 falls on (0) | 后文: the frame a song time falls on"}
+{"h":"7b62ec32ee28","t":"«156» (required)","ctx":"[docs/reference/sdk/audio/index.html] | 前文: the frame a song time falls on | 后文: the song&#39;s seconds at a frame"}
+{"h":"7537013522ef","t":"«158» (required)","ctx":"[docs/reference/sdk/audio/index.html] | 前文: the song&#39;s seconds at a frame | 后文: where the song is at a frame"}
+{"h":"e72d6d8a5b8d","t":"«160» (required)","ctx":"[docs/reference/sdk/audio/index.html] | 前文: where the song is at a frame | 后文: frames of every -th beat (1: each beat), counted from the song&#39;s first"}
+{"h":"b33172e4cd96","t":"«163» (required)","ctx":"[docs/reference/sdk/audio/index.html] | 前文: frames of every -th beat (1: each beat), counted from the song&#39;s first | 后文: frames of every -th downbeat"}
+{"h":"046e533d8cc4","t":"«166» (required)","ctx":"[docs/reference/sdk/audio/index.html] | 前文: frames of every -th downbeat | 后文: frames of every event of a kind (a build&#39;s or stop&#39;s start), with the event"}
+{"h":"e300012fc29c","t":"«168» (required)","ctx":"[docs/reference/sdk/audio/index.html] | 前文: frames of every event of a kind (a build&#39;s or stop&#39;s start), with the event | 后文: frames to cut on, paced to the energy: each section&#39;s (or bar&#39;s) rate, on its beat"}
+{"h":"257be8cca557","t":"«171» (required)","ctx":"[docs/reference/sdk/audio/index.html] | 前文: What it is | 后文: seconds from the song&#39;s start where the bar begins (its downbeat)"}
+{"h":"b577b7e77a15","t":"«173» (required)","ctx":"[docs/reference/sdk/audio/index.html] | 前文: seconds from the song&#39;s start where the bar begins (its downbeat) | 后文: the index of its first beat"}
+{"h":"b2368f3d201c","t":"«175» (required)","ctx":"[docs/reference/sdk/audio/index.html] | 前文: the index of its first beat | 后文: how many beats it holds"}
+{"h":"f13f4476109c","t":"«177» (required)","ctx":"[docs/reference/sdk/audio/index.html] | 前文: how many beats it holds | 后文: its mean energy, 0..1"}
+{"h":"6fd1bc856e20","t":"«179» (required)","ctx":"[docs/reference/sdk/audio/index.html] | 前文: its mean energy, 0..1 | 后文: suggested cuts in this bar: 0.25, 0.5, 1, 2 or 4"}
+{"h":"ccfbb5ddc5d8","t":"«188» (required)","ctx":"[docs/reference/sdk/audio/index.html] | 前文: spans (build, stop, dip, break) end here | 后文: the index of the beat it starts on, in"}
+{"h":"2eb67f7b1548","t":"«191» (required)","ctx":"[docs/reference/sdk/audio/index.html] | 前文: the index of the beat it starts on, in | 后文: the index of the bar it starts in"}
+{"h":"f9735d3bc87a","t":"«195» (required)","ctx":"[docs/reference/sdk/audio/index.html] | 前文: a span: how many beats it lasts | 后文: a build or stop: the drop it leads into, seconds"}
+{"h":"8cad744a4e87","t":"«220» (required)","ctx":"[docs/reference/sdk/audio/index.html] | 前文: loudness (RMS) a beat, 0..1 over the song | 后文: onset strength (spectral flux) a beat, 0..1: how much is struck"}
+{"h":"74390b0d3492","t":"«222» (required)","ctx":"[docs/reference/sdk/audio/index.html] | 前文: onset strength (spectral flux) a beat, 0..1: how much is struck | 后文: brightness (spectral centroid) a beat, 0..1"}
+{"h":"f6becbb673d6","t":"«224» (required)","ctx":"[docs/reference/sdk/audio/index.html] | 前文: brightness (spectral centroid) a beat, 0..1 | 后文: the low end (kick and bass, under 150 Hz) a beat, 0..1"}
+{"h":"d466821adb74","t":"«226» (required)","ctx":"[docs/reference/sdk/audio/index.html] | 前文: the low end (kick and bass, under 150 Hz) a beat, 0..1 | 后文: the high band (over 3 kHz) a beat, 0..1"}
+{"h":"487ad7d9c23d","t":"«228» (required)","ctx":"[docs/reference/sdk/audio/index.html] | 前文: the high band (over 3 kHz) a beat, 0..1 | 后文: the combined energy a beat, 0..1: loudness, low end, onsets and highs together"}
+{"h":"c159add68a40","t":"«233» (required)","ctx":"[docs/reference/sdk/audio/index.html] | 前文: What it is | 后文: seconds from the song&#39;s start, snapped to the beat grid (a beat or half beat)"}
+{"h":"1624428ac162","t":"«235» (required)","ctx":"[docs/reference/sdk/audio/index.html] | 前文: seconds from the song&#39;s start, snapped to the beat grid (a beat or half beat) | 后文: seconds from the song&#39;s start where the onset itself is"}
+{"h":"a761b94f4c97","t":"«237» (required)","ctx":"[docs/reference/sdk/audio/index.html] | 前文: seconds from the song&#39;s start where the onset itself is | 后文: how hard the hit is, 0..1"}
+{"h":"e2b38f61e74c","t":"«246» (required)","ctx":"[docs/reference/sdk/audio/index.html] | 前文: the song&#39;s length in seconds | 后文: beats per minute, or null when no beat was found"}
+{"h":"4bd988944427","t":"«248» (required)","ctx":"[docs/reference/sdk/audio/index.html] | 前文: beats per minute, or null when no beat was found | 后文: beats in a bar (4 for 4/4)"}
+{"h":"a359deb971d2","t":"«250» (required)","ctx":"[docs/reference/sdk/audio/index.html] | 前文: beats in a bar (4 for 4/4) | 后文: every beat&#39;s time in seconds, ascending"}
+{"h":"c3acfe6c8cd7","t":"«252» (required)","ctx":"[docs/reference/sdk/audio/index.html] | 前文: every beat&#39;s time in seconds, ascending | 后文: every bar&#39;s first beat, in seconds"}
+{"h":"1bff01a59280","t":"«254» (required)","ctx":"[docs/reference/sdk/audio/index.html] | 前文: every bar&#39;s first beat, in seconds | 后文: one value a beat, 0..1 over the song"}
+{"h":"3441c3a99564","t":"«258» (required)","ctx":"[docs/reference/sdk/audio/index.html] | 前文: the bars in order, each with its energy and suggested cut rate | 后文: the song&#39;s sections in order (intro, verse, chorus and so on)"}
+{"h":"b350a5be4172","t":"«260» (required)","ctx":"[docs/reference/sdk/audio/index.html] | 前文: the song&#39;s sections in order (intro, verse, chorus and so on) | 后文: builds, drops, stops, hits, dips and breaks, in time order"}
+{"h":"ee81d80c7f27","t":"«271» (required)","ctx":"[docs/reference/sdk/audio/index.html] | 前文: the moment, seconds from the song&#39;s start | 后文: the beat at or before (-1 before the first)"}
+{"h":"11291266af2a","t":"«274» (required)","ctx":"[docs/reference/sdk/audio/index.html] | 前文: the beat at or before (-1 before the first) | 后文: the bar at or before (-1 before the first beat)"}
+{"h":"d87e81de4486","t":"«277» (required)","ctx":"[docs/reference/sdk/audio/index.html] | 前文: the bar at or before (-1 before the first beat) | 后文: 0-based position in the bar"}
+{"h":"ab3d54321a41","t":"«279» (required)","ctx":"[docs/reference/sdk/audio/index.html] | 前文: 0-based position in the bar | 后文: 0..1 through the beat, and through the bar"}
+{"h":"564d3d5de009","t":"«281» (required)","ctx":"[docs/reference/sdk/audio/index.html] | 前文: 0..1 through the beat, and through the bar | 后文: 0..1 through the bar"}
+{"h":"916e56469e45","t":"«283» (required)","ctx":"[docs/reference/sdk/audio/index.html] | 前文: 0..1 through the bar | 后文: the features at , interpolated between beats"}
+{"h":"e5906ba40e50","t":"«286» (required)","ctx":"[docs/reference/sdk/audio/index.html] | 前文: the features at , interpolated between beats | 后文: loudness at , 0..1"}
+{"h":"0377c0e1f2d9","t":"«292» (required)","ctx":"[docs/reference/sdk/audio/index.html] | 前文: onset strength at , 0..1 | 后文: brightness at , 0..1"}
+{"h":"2898486570a2","t":"«295» (required)","ctx":"[docs/reference/sdk/audio/index.html] | 前文: brightness at , 0..1 | 后文: the low end at , 0..1"}
+{"h":"712bcb1d5da3","t":"«298» (required)","ctx":"[docs/reference/sdk/audio/index.html] | 前文: the low end at , 0..1 | 后文: the section is in (null before the first)"}
+{"h":"cfd5babf0b80","t":"«301» (required)","ctx":"[docs/reference/sdk/audio/index.html] | 前文: the section is in (null before the first) | 后文: that section&#39;s index in (-1 for none)"}
+{"h":"9b46de79dc7e","t":"«304» (required)","ctx":"[docs/reference/sdk/audio/index.html] | 前文: that section&#39;s index in (-1 for none) | 后文: 0..1 through the section"}
+{"h":"576cd79fdc7d","t":"«311» (required)","ctx":"[docs/reference/sdk/audio/index.html] | 前文: the last drop at or before , the next after it | 后文: the next drop after"}
+{"h":"b0d7160f97db","t":"«321» (required)","ctx":"[docs/reference/sdk/audio/index.html] | 前文: the build is in, and 0..1 through it | 后文: whether is inside a build"}
+{"h":"666832a30ea8","t":"«324» (required)","ctx":"[docs/reference/sdk/audio/index.html] | 前文: whether is inside a build | 后文: 0..1 through that build"}
+{"h":"c5bcf31f41eb","t":"«326» (required)","ctx":"[docs/reference/sdk/audio/index.html] | 前文: 0..1 through that build | 后文: the stop is in"}
+{"h":"0947504251b3","t":"«329» (required)","ctx":"[docs/reference/sdk/audio/index.html] | 前文: the stop is in | 后文: whether is inside a stop"}
+{"h":"09c34d6ddb88","t":"«332» (required)","ctx":"[docs/reference/sdk/audio/index.html] | 前文: whether is inside a stop | 后文: the dip or break is in"}
+{"h":"6bb9c5e4c70f","t":"«335» (required)","ctx":"[docs/reference/sdk/audio/index.html] | 前文: the dip or break is in | 后文: the next event of any kind after"}
+{"h":"a950b3d7c50e","t":"«339» (required)","ctx":"[docs/reference/sdk/audio/index.html] | 前文: What it is | 后文: the composition&#39;s frame rate"}
+{"h":"7e8772f77dc0","t":"«346» (required)","ctx":"[docs/reference/sdk/audio/index.html] | 前文: What it is | 后文: the section&#39;s marker name when the song file has markers, else its level"}
+{"h":"8d205efbf4b3","t":"«348» (required)","ctx":"[docs/reference/sdk/audio/index.html] | 前文: the section&#39;s marker name when the song file has markers, else its level | 后文: how high the section sits in the song: intro, low, mid, high or outro"}
+{"h":"d317d9da95bf","t":"«350» (required)","ctx":"[docs/reference/sdk/audio/index.html] | 前文: how high the section sits in the song: intro, low, mid, high or outro | 后文: seconds from the song&#39;s start where the section begins"}
+{"h":"b568f50816c6","t":"«352» (required)","ctx":"[docs/reference/sdk/audio/index.html] | 前文: seconds from the song&#39;s start where the section begins | 后文: seconds from the song&#39;s start where it ends"}
+{"h":"ca637cc004f8","t":"«354» (required)","ctx":"[docs/reference/sdk/audio/index.html] | 前文: seconds from the song&#39;s start where it ends | 后文: the index of its first beat"}
+{"h":"b9dca1f94b4e","t":"«356» (required)","ctx":"[docs/reference/sdk/audio/index.html] | 前文: the index of its first beat | 后文: the index of its first bar"}
+{"h":"5ba0d8b5f74d","t":"«358» (required)","ctx":"[docs/reference/sdk/audio/index.html] | 前文: the index of its first bar | 后文: its mean energy, 0..1"}
+{"h":"adb6253b85bc","t":"«360» (required)","ctx":"[docs/reference/sdk/audio/index.html] | 前文: its mean energy, 0..1 | 后文: suggested cuts per bar: 0.25, 0.5, 1, 2 or 4"}
+{"h":"25b6e96be4b9","t":"«365» (required)","ctx":"[docs/reference/sdk/audio/index.html] | 前文: What it is | 后文: the frame is at or past its start"}
+{"h":"540755f1e2ea","t":"«367» (required)","ctx":"[docs/reference/sdk/audio/index.html] | 前文: the frame is at or past its start | 后文: the word being spoken (an index into ), -1 before the first"}
+{"h":"e8e8f6ebec34","t":"«370» (required)","ctx":"[docs/reference/sdk/audio/index.html] | 前文: the word being spoken (an index into ), -1 before the first | 后文: it has finished (said to its end, or stopped at its cut)"}
+{"h":"90230cfa8395","t":"«372» (required)","ctx":"[docs/reference/sdk/audio/index.html] | 前文: it has finished (said to its end, or stopped at its cut) | 后文: the frame it ends on, once that&#39;s known (always known for a cut line, and for any line"}
+{"h":"a1cc2c7a78d1","t":"«374» (required)","ctx":"[docs/reference/sdk/audio/index.html] | 前文: the frame it ends on, once that&#39;s known (always known for a cut line, and for any line | 后文: the line&#39;s words as Pocket says them (so far: a long line&#39;s later sentences are ad"}
+{"h":"6da6843022b3","t":"⟦0⟧speechMade⟦2⟧","ctx":"[docs/reference/sdk/audio/index.html] | 前文: ⟦0⟧speechDuration⟦2⟧ | 后文: ⟦0⟧speechStart⟦2⟧"}
+{"h":"bc92f9e8426c","t":"⟦0⟧AudioProps⟦2⟧","ctx":"[docs/reference/sdk/audio/index.html] | 前文: ⟦0⟧Types⟦2⟧ | 后文: ⟦0⟧CutOptions⟦2⟧"}
+{"h":"a263db7fb1cc","t":"⟦0⟧CutOptions⟦2⟧","ctx":"[docs/reference/sdk/audio/index.html] | 前文: ⟦0⟧AudioProps⟦2⟧ | 后文: ⟦0⟧FrameRange⟦2⟧"}
+{"h":"a7976687e4e2","t":"⟦0⟧FrameRange⟦2⟧","ctx":"[docs/reference/sdk/audio/index.html] | 前文: ⟦0⟧CutOptions⟦2⟧ | 后文: ⟦0⟧Line⟦2⟧"}
+{"h":"47618dc07856","t":"⟦0⟧SeedlingFx⟦2⟧","ctx":"[docs/reference/sdk/audio/index.html] | 前文: ⟦0⟧music⟦2⟧ | 后文: ⟦0⟧SeedlingProps⟦2⟧"}
+{"h":"da311f00d1be","t":"⟦0⟧SongMoment⟦2⟧","ctx":"[docs/reference/sdk/audio/index.html] | 前文: ⟦0⟧SongMap⟦2⟧ | 后文: ⟦0⟧SongOptions⟦2⟧"}
+{"h":"b52d3932dfc4","t":"⟦0⟧VolumeProp⟦2⟧","ctx":"[docs/reference/sdk/audio/index.html] | 前文: ⟦0⟧UseSongOptions⟦2⟧ | 后文: Back to top"}
+{"h":"95ef1ea6c095","t":"⟦0⟧speechStart⟦2⟧","ctx":"[docs/reference/sdk/audio/index.html] | 前文: ⟦0⟧speechMade⟦2⟧ | 后文: ⟦0⟧Values⟦2⟧"}
+{"h":"39648284fbc5","t":"⟦0⟧SPEECH_LEAD⟦2⟧","ctx":"[docs/reference/sdk/audio/index.html] | 前文: ⟦0⟧Values⟦2⟧ | 后文: ⟦0⟧Types⟦2⟧"}
+{"h":"0da059ca6880","t":"⟦0⟧SongOptions⟦2⟧","ctx":"[docs/reference/sdk/audio/index.html] | 前文: ⟦0⟧SongMoment⟦2⟧ | 后文: ⟦0⟧SongPlotProps⟦2⟧"}
+{"h":"c1793b63469d","t":"⟦0⟧SongSection⟦2⟧","ctx":"[docs/reference/sdk/audio/index.html] | 前文: ⟦0⟧SongPlotProps⟦2⟧ | 后文: ⟦0⟧SpeechProps⟦2⟧"}
+{"h":"c16dc6c13c26","t":"⟦0⟧SpeechProps⟦2⟧","ctx":"[docs/reference/sdk/audio/index.html] | 前文: ⟦0⟧SongSection⟦2⟧ | 后文: ⟦0⟧SpeechState⟦2⟧"}
+{"h":"9a79fddb81ab","t":"⟦0⟧SpeechState⟦2⟧","ctx":"[docs/reference/sdk/audio/index.html] | 前文: ⟦0⟧SpeechProps⟦2⟧ | 后文: ⟦0⟧Tone⟦2⟧"}
+{"h":"3a8a39363e11","t":"⟦0⟧SongFeatures⟦2⟧","ctx":"[docs/reference/sdk/audio/index.html] | 前文: ⟦0⟧SongEventKind⟦2⟧ | 后文: ⟦0⟧SongHit⟦2⟧"}
+{"h":"7e7490e017fd","t":"⟦0⟧prepareSpeech⟦2⟧","ctx":"[docs/reference/sdk/audio/index.html] | 前文: ⟦0⟧Functions⟦2⟧ | 后文: ⟦0⟧song⟦2⟧"}
+{"h":"973ac80ad7cc","t":"⟦0⟧SeedlingProps⟦2⟧","ctx":"[docs/reference/sdk/audio/index.html] | 前文: ⟦0⟧SeedlingFx⟦2⟧ | 后文: ⟦0⟧Song⟦2⟧"}
+{"h":"c7b0b60f93ba","t":"⟦0⟧SongEventKind⟦2⟧","ctx":"[docs/reference/sdk/audio/index.html] | 前文: ⟦0⟧SongEvent⟦2⟧ | 后文: ⟦0⟧SongFeatures⟦2⟧"}
+{"h":"7f10329961fc","t":"⟦0⟧SongPlotProps⟦2⟧","ctx":"[docs/reference/sdk/audio/index.html] | 前文: ⟦0⟧SongOptions⟦2⟧ | 后文: ⟦0⟧SongSection⟦2⟧"}
+{"h":"e53a45a4d853","t":"«415»Time and motion","ctx":"[docs/reference/sdk/audio/index.html] | 前文: ⟦0⟧raea/note⟦2⟧ | 后文: ⟦0⟧raea/time⟦2⟧"}
+{"h":"5dddb4ae2a67","t":"0..1 through the bar","ctx":"[docs/reference/sdk/audio/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"5d6b4339a7ee","t":"the stop «328» is in","ctx":"[docs/reference/sdk/audio/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"3a2f4e71be42","t":"⟦0⟧speechDuration⟦2⟧","ctx":"[docs/reference/sdk/audio/index.html] | 前文: ⟦0⟧speechAt⟦2⟧ | 后文: ⟦0⟧speechMade⟦2⟧"}
+{"h":"c69f18557881","t":"⟦0⟧UseSongOptions⟦2⟧","ctx":"[docs/reference/sdk/audio/index.html] | 前文: ⟦0⟧Tone⟦2⟧ | 后文: ⟦0⟧VolumeProp⟦2⟧"}
+{"h":"4c176fa002ce","t":"«431»Copy as Markdown","ctx":"[docs/reference/sdk/audio/index.html] | 前文: Sound: Audio, the master Mix, speech, sound in 3D space, and a song&#x27;s energy map. | 后文: ⟦0⟧ View as Markdown⟦2⟧"}
+{"h":"104ed0825cc1","t":"its mean energy, 0..1","ctx":"[docs/reference/sdk/audio/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"657dd40b3783","t":"raea/audio · raea docs","ctx":"[docs/reference/sdk/audio/index.html] | 后文: ⟦0⟧ ⟦2⟧raea⟦4⟧⟦5⟧⟦6⟧Why⟦8⟧⟦9⟧Docs⟦11⟧⟦12⟧ ⟦14⟧⟦15⟧ ⟦17⟧⟦18⟧Sign in⟦20⟧"}
+{"h":"3ec40994556d","t":"⟦0⟧⟦1⟧⟦2⟧raea/audio⟦4⟧","ctx":"[docs/reference/sdk/audio/index.html] | 前文: ⟦0⟧raea/video⟦2⟧ | 后文: ⟦0⟧raea/text⟦2⟧"}
+{"h":"98407acebce8","t":"raea/audio · raea docs","ctx":"[attr docs/reference/sdk/audio/index.html]"}
+{"h":"548e359ec725","t":"how many beats it holds","ctx":"[docs/reference/sdk/audio/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"a7e1ef27b6c3","t":"a stop: its sparse hits","ctx":"[docs/reference/sdk/audio/index.html] | 前文: a build or stop: the drop it leads into, seconds | 后文: a drop: the energy of the bar after minus the bar before (negative when the band cuts afte"}
+{"h":"b92079492f91","t":"loudness at «288», 0..1","ctx":"[docs/reference/sdk/audio/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"5c93133521d9","t":"0..1 through that build","ctx":"[docs/reference/sdk/audio/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"12d7dd275531","t":"the song file&#39;s name","ctx":"[docs/reference/sdk/audio/index.html] | 前文: the candidate section boundaries novelty found, each with its strength 0..1 | 后文: Where a moment of the song is. Seconds are the song&#39;s; infinities when there&#39;s no "}
+{"h":"1b98316adb0f","t":"0..1 through the section","ctx":"[docs/reference/sdk/audio/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"0dbb142a925b","t":"how hard the hit is, 0..1","ctx":"[docs/reference/sdk/audio/index.html] | 前文: (required) | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"ad7dd32f0d9c","t":"brightness at «294», 0..1","ctx":"[docs/reference/sdk/audio/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"23db19c5a91c","t":"the next drop after «313»","ctx":"[docs/reference/sdk/audio/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"9f6659b6c08e","t":"«416»Video, sound and text","ctx":"[docs/reference/sdk/audio/index.html] | 前文: ⟦0⟧raea/hold⟦2⟧ | 后文: ⟦0⟧raea/video⟦2⟧"}
+{"h":"8627e6206bb7","t":"beats in a bar (4 for 4/4)","ctx":"[docs/reference/sdk/audio/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"a7cd09e5a56d","t":"the low end at «297», 0..1","ctx":"[docs/reference/sdk/audio/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"b281ce958672","t":"the index of its first bar","ctx":"[docs/reference/sdk/audio/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"76cad5800f73","t":"⟦0⟧«432»View as Markdown⟦2⟧","ctx":"[docs/reference/sdk/audio/index.html] | 前文: Copy as Markdown | 后文: plays sound in step with the frame. masters everything under it to a loudness and a true-p"}
+{"h":"68fedf5f68f4","t":"the index of its first beat","ctx":"[docs/reference/sdk/audio/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"6328392f9210","t":"0-based position in the bar","ctx":"[docs/reference/sdk/audio/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"b8a3f4f6d9b3","t":"Where a line is at a frame.","ctx":"[docs/reference/sdk/audio/index.html] | 前文: The props of ⟦1⟧ ⟦3⟧, tabled there. | 后文: Field"}
+{"h":"4eeaa79b806a","t":"where the song is at a frame","ctx":"[docs/reference/sdk/audio/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"ffa8c45da909","t":"the dip or break «334» is in","ctx":"[docs/reference/sdk/audio/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"111cfd88598c","t":"⟦0⟧⟦1⟧«401»⟦3⟧Introduction⟦5⟧","ctx":"[docs/reference/sdk/audio/index.html] | 前文: ⟦1⟧Search the docs⟦3⟧ | 后文: ⟦0⟧ ⟦2⟧⟦3⟧Start⟦5⟧⟦6⟧4⟦8⟧"}
+{"h":"2fda521cb999","t":"onset strength at «291», 0..1","ctx":"[docs/reference/sdk/audio/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"3864edd16786","t":"the frame a song time falls on","ctx":"[docs/reference/sdk/audio/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"d789b25f2d51","t":"whether «331» is inside a stop","ctx":"[docs/reference/sdk/audio/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"51823734b1a4","t":"«400»⟦1⟧Search the docs⟦3⟧«395»","ctx":"[docs/reference/sdk/audio/index.html] | 前文: ⟦0⟧ ⟦2⟧raea⟦4⟧⟦5⟧⟦6⟧Why⟦8⟧⟦9⟧Docs⟦11⟧⟦12⟧ ⟦14⟧⟦15⟧ ⟦17⟧⟦18⟧Sign in⟦20⟧ | 后文: ⟦0⟧⟦1⟧ ⟦3⟧Introduction⟦5⟧"}
+{"h":"e7386498159e","t":"⟦0⟧llms.txt⟦2⟧⟦3⟧GitHub«424»⟦5⟧","ctx":"[docs/reference/sdk/audio/index.html] | 前文: ⟦0⟧ ⟦2⟧⟦3⟧What&#x27;s new⟦5⟧⟦6⟧17⟦8⟧ | 后文: ⟦1⟧SDK / ⟦3⟧raea/audio⟦5⟧⟦6⟧"}
+{"h":"a2c748227817","t":"a span: how many beats it lasts","ctx":"[docs/reference/sdk/audio/index.html] | 前文: the index of the bar it starts in | 后文: (required)"}
+{"h":"a141d1f7db89","t":"whether «323» is inside a build","ctx":"[docs/reference/sdk/audio/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"fa3c08fcad1d","t":"cut on every drop (default true)","ctx":"[docs/reference/sdk/audio/index.html] | 前文: multiplies every rate (2: twice as many cuts), kept on the ladder 0.25..4 | 后文: cut on a stop&#39;s hits (default true)"}
+{"h":"2ecdfea0a21a","t":"its options, by Tone&#39;s names","ctx":"[docs/reference/sdk/audio/index.html] | 前文: one of raea/tone&#39;s effect classes by name: Filter, Reverb, Freeverb, FeedbackDelay, Co | 后文: The props of ⟦1⟧ ⟦3⟧, tabled there."}
+{"h":"6a04765d46e8","t":"the map format&#39;s version (1)","ctx":"[docs/reference/sdk/audio/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"066ff2009c2f","t":"the song&#39;s length in seconds","ctx":"[docs/reference/sdk/audio/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"1636b43a4a7c","t":"the composition&#39;s frame rate","ctx":"[docs/reference/sdk/audio/index.html] | 前文: (required) | 后文: seconds into the song at frame 0 (where an ⟦1⟧ of it starts: its startFrom over fps)"}
+{"h":"9c4acbcd778b","t":"⟦0⟧«410»⟦2⟧⟦3⟧CLI⟦5⟧⟦6⟧59⟦8⟧«411»","ctx":"[docs/reference/sdk/audio/index.html] | 前文: ⟦0⟧The storage, search and review API⟦2⟧ | 后文: ⟦0⟧ ⟦2⟧⟦3⟧SDK⟦5⟧⟦6⟧31⟦8⟧"}
+{"h":"1c7024614556","t":"⟦0⟧«412»⟦2⟧⟦3⟧SDK⟦5⟧⟦6⟧31⟦8⟧«413»","ctx":"[docs/reference/sdk/audio/index.html] | 前文: ⟦0⟧ ⟦2⟧⟦3⟧CLI⟦5⟧⟦6⟧59⟦8⟧ | 后文: ⟦0⟧Overview⟦2⟧"}
+{"h":"df7a5311ecff","t":"the song&#39;s seconds at a frame","ctx":"[docs/reference/sdk/audio/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"a99dd9c76b8c","t":"frames of every «165»-th downbeat","ctx":"[docs/reference/sdk/audio/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"91c20a658501","t":"the index of the bar it starts in","ctx":"[docs/reference/sdk/audio/index.html] | 前文: (required) | 后文: a span: how many beats it lasts"}
+{"h":"90f137b816c3","t":"the frame is at or past its start","ctx":"[docs/reference/sdk/audio/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"52d3329b6e7b","t":"⟦0⟧«402»⟦2⟧⟦3⟧Start⟦5⟧⟦6⟧4⟦8⟧«403»","ctx":"[docs/reference/sdk/audio/index.html] | 前文: ⟦0⟧⟦1⟧ ⟦3⟧Introduction⟦5⟧ | 后文: ⟦0⟧Install raea⟦2⟧"}
+{"h":"ef5589d1f7a1","t":"first frame (inclusive), default 0","ctx":"[docs/reference/sdk/audio/index.html] | 前文: cuts closer than this many frames are merged, the earlier kept (default a quarter second) | 后文: last frame (exclusive), default the song&#39;s end"}
+{"h":"51f4bfb90e55","t":"⟦0⟧This page&#x27;s source«435»⟦2⟧","ctx":"[docs/reference/sdk/audio/index.html] | 前文: Back to top | 后文: raea news"}
+{"h":"3e678d1453b4","t":"⟦0⟧«408»⟦2⟧⟦3⟧Guides⟦5⟧⟦6⟧6⟦8⟧«409»","ctx":"[docs/reference/sdk/audio/index.html] | 前文: ⟦0⟧Workspaces and projects⟦2⟧ | 后文: ⟦0⟧Captions and cues on words⟦2⟧"}
+{"h":"61413433ef36","t":"Also takes the props of ⟦1⟧«20»⟦3⟧.","ctx":"[docs/reference/sdk/audio/index.html] | 前文: a file URL (staticFile), or a generated sound from sao() | 后文: The master: every sound in the composition brought to integrated loudness (-14) under a tr"}
+{"h":"670a205c7c47","t":"Also takes the props of ⟦1⟧«62»⟦3⟧.","ctx":"[docs/reference/sdk/audio/index.html] | 前文: &lt;Sound3D src={staticFile(&quot;kettle.wav&quot;)} at={onRun(right, 2.7, 0.35, 1.1)} loo | 后文: A line said on the frames it&#39;s rendered: heard from (made ahead while is null), stoppe"}
+{"h":"568fd0074060","t":"the song&#39;s map, from `raea song`","ctx":"[docs/reference/sdk/audio/index.html] | 前文: (required) | 后文: in px"}
+{"h":"2b1414c49006","t":"one value a beat, 0..1 over the song","ctx":"[docs/reference/sdk/audio/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"d03fcaee7274","t":"⟦0⟧«406»⟦2⟧⟦3⟧Concepts⟦5⟧⟦6⟧3⟦8⟧«407»","ctx":"[docs/reference/sdk/audio/index.html] | 前文: ⟦0⟧ ⟦2⟧⟦3⟧Tutorials⟦5⟧⟦6⟧13⟦8⟧ | 后文: ⟦0⟧Compositions and frames⟦2⟧"}
+{"h":"9dcf0f124fc3","t":"⟦0⟧«420»⟦2⟧⟦3⟧Reference⟦5⟧⟦6⟧1⟦8⟧«421»","ctx":"[docs/reference/sdk/audio/index.html] | 前文: ⟦0⟧raea/remote⟦2⟧ | 后文: ⟦0⟧ ⟦2⟧⟦3⟧What&#x27;s new⟦5⟧⟦6⟧17⟦8⟧"}
+{"h":"3313607b520f","t":"«425»«426»⟦1⟧SDK / ⟦3⟧raea/audio⟦5⟧⟦6⟧","ctx":"[docs/reference/sdk/audio/index.html] | 前文: ⟦0⟧llms.txt⟦2⟧⟦3⟧GitHub ⟦5⟧ | 后文: ⟦0⟧Docs⟦2⟧ ⟦4⟧ SDK⟦6⟧ ⟦8⟧Video, sound and text⟦10⟧"}
+{"h":"9f892b335658","t":"every bar&#39;s first beat, in seconds","ctx":"[docs/reference/sdk/audio/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"34d999fc504c","t":"the next event of any kind after «337»","ctx":"[docs/reference/sdk/audio/index.html] | 前文: (required) | 后文: Field"}
+{"h":"0f5348517dfa","t":"⟦0⟧«404»⟦2⟧⟦3⟧Tutorials⟦5⟧⟦6⟧13⟦8⟧«405»","ctx":"[docs/reference/sdk/audio/index.html] | 前文: ⟦0⟧How an agent should use raea⟦2⟧ | 后文: ⟦0⟧ ⟦2⟧⟦3⟧Concepts⟦5⟧⟦6⟧3⟦8⟧"}
+{"h":"85ccdfa1bb9e","t":"The props of ⟦1⟧«105»⟦3⟧, tabled there.","ctx":"[docs/reference/sdk/audio/index.html] | 前文: ⟦0⟧#⟦2⟧Types | 后文: Field"}
+{"h":"34c8a1c8f9e1","t":"cut on a stop&#39;s hits (default true)","ctx":"[docs/reference/sdk/audio/index.html] | 前文: cut on every drop (default true) | 后文: double the rate through a build&#39;s second half (default true)"}
+{"h":"a7ccee5c852b","t":"The props of ⟦1⟧«138»⟦3⟧, tabled there.","ctx":"[docs/reference/sdk/audio/index.html] | 前文: Pocket&#39;s sampling temperature: lower is calmer and more even, higher livelier (0.7) | 后文: Field"}
+{"h":"220c2cc6a526","t":"The props of ⟦1⟧«146»⟦3⟧, tabled there.","ctx":"[docs/reference/sdk/audio/index.html] | 前文: its options, by Tone&#39;s names | 后文: Field"}
+{"h":"fadb897ae056","t":"a drop: it comes straight out of a stop","ctx":"[docs/reference/sdk/audio/index.html] | 前文: a drop: the bar after stays up (false: one hit, then the band cuts out) | 后文: a drop: it lands at the end of a build (within two bars of it)"}
+{"h":"e92cd3ca1afe","t":"the high band (over 3 kHz) a beat, 0..1","ctx":"[docs/reference/sdk/audio/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"b29819a77fa0","t":"The props of ⟦1⟧«344»⟦3⟧, tabled there.","ctx":"[docs/reference/sdk/audio/index.html] | 前文: seconds into the song at frame 0 (where an ⟦1⟧ of it starts: its startFrom over fps) | 后文: Field"}
+{"h":"f0fdd1f76042","t":"The props of ⟦1⟧«363»⟦3⟧, tabled there.","ctx":"[docs/reference/sdk/audio/index.html] | 前文: suggested cuts per bar: 0.25, 0.5, 1, 2 or 4 | 后文: Where a line is at a frame."}
+{"h":"02211404638f","t":"a serial chain of effects on this player","ctx":"[docs/reference/sdk/audio/index.html] | 前文: start again from the beginning when it ends | 后文: where it sounds from in the 3D scene (metres, the Canvas3D&#39;s frame): heard from the sc"}
+{"h":"2a791e98f5f5","t":"spans (build, stop, dip, break) end here","ctx":"[docs/reference/sdk/audio/index.html] | 前文: seconds from the song&#39;s start: a beat (drop, a downbeat) or the grid&#39;s nearest bea | 后文: (required)"}
+{"h":"4929f4134493","t":"a hit: how far over the groove it stands","ctx":"[docs/reference/sdk/audio/index.html] | 前文: a hit: the onset&#39;s own time; how far over the groove it stands | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"6da7597bb89c","t":"loudness (RMS) a beat, 0..1 over the song","ctx":"[docs/reference/sdk/audio/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"dd26714bb319","t":"the limiter&#39;s true-peak ceiling (dBTP)","ctx":"[docs/reference/sdk/audio/index.html] | 前文: integrated loudness the mix is brought to (EBU R128, LUFS) | 后文: what it masters, when it&#39;s written around the soundtrack (⟦1⟧⟦2⟧⟦3⟧⟦4⟧): rendered as t"}
+{"h":"f5ecf10d1b50","t":"seconds into the song frame 0 falls on (0)","ctx":"[docs/reference/sdk/audio/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"f69b3f66f7bc","t":"0..1 through the beat, and through the bar","ctx":"[docs/reference/sdk/audio/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"63725622ce5d","t":"the build «320» is in, and 0..1 through it","ctx":"[docs/reference/sdk/audio/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"96416364ab15","t":"start again from the beginning when it ends","ctx":"[docs/reference/sdk/audio/index.html] | 前文: playback speed (default 1); may change frame to frame | 后文: a serial chain of effects on this player"}
+{"h":"27b65d0db324","t":"brightness (spectral centroid) a beat, 0..1","ctx":"[docs/reference/sdk/audio/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"31e9ca1bd27d","t":"every beat&#39;s time in seconds, ascending","ctx":"[docs/reference/sdk/audio/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"ea0958a2cf30","t":"the index of the beat it starts on, in «190»","ctx":"[docs/reference/sdk/audio/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"8ddd1ea38879","t":"suggested cuts per bar: 0.25, 0.5, 1, 2 or 4","ctx":"[docs/reference/sdk/audio/index.html] | 前文: (required) | 后文: The props of ⟦1⟧ ⟦3⟧, tabled there."}
+{"h":"31c32709009f","t":"⟦0⟧«422»⟦2⟧⟦3⟧What&#x27;s new⟦5⟧⟦6⟧17⟦8⟧«423»","ctx":"[docs/reference/sdk/audio/index.html] | 前文: ⟦0⟧ ⟦2⟧⟦3⟧Reference⟦5⟧⟦6⟧1⟦8⟧ | 后文: ⟦0⟧llms.txt⟦2⟧⟦3⟧GitHub ⟦5⟧"}
+{"h":"c6bf0637d91a","t":"linear gain, from the first frame (default 1)","ctx":"[docs/reference/sdk/audio/index.html] | 前文: the player&#39;s identity while it plays: a new id starts a new player (default: the src) | 后文: playback speed (default 1); may change frame to frame"}
+{"h":"85137bdc1300","t":"the moment, seconds from the song&#39;s start","ctx":"[docs/reference/sdk/audio/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"d100cbd2673a","t":"a drop: a breath of near-silence just before it","ctx":"[docs/reference/sdk/audio/index.html] | 前文: a drop: it lands at the end of a build (within two bars of it) | 后文: a hit: the onset&#39;s own time; how far over the groove it stands"}
+{"h":"cc326cfa9081","t":"the section «300» is in (null before the first)","ctx":"[docs/reference/sdk/audio/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"a822643506e1","t":"that section&#39;s index in «303» (-1 for none)","ctx":"[docs/reference/sdk/audio/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"ca861cb16bac","t":"the bar&#39;s suggested cut rate (cuts per bar)","ctx":"[docs/reference/sdk/audio/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"503aa4093c18","t":"seconds from the song&#39;s start where it ends","ctx":"[docs/reference/sdk/audio/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"15246e8555ce","t":"which take: another seed says it another way (0)","ctx":"[docs/reference/sdk/audio/index.html] | 前文: a Pocket voice (&quot;alba&quot;, &quot;marius&quot;,...), a clip in ~/.raea-feed/voices b | 后文: Pocket&#39;s sampling temperature: lower is calmer and more even, higher livelier (0.7)"}
+{"h":"7a76ef0c2086","t":"suggested cuts in this bar: 0.25, 0.5, 1, 2 or 4","ctx":"[docs/reference/sdk/audio/index.html] | 前文: (required) | 后文: Field"}
+{"h":"afd2fbfdb74d","t":"a build or stop: the drop it leads into, seconds","ctx":"[docs/reference/sdk/audio/index.html] | 前文: (required) | 后文: a stop: its sparse hits"}
+{"h":"20d8ec6c1de7","t":"beats per minute, or null when no beat was found","ctx":"[docs/reference/sdk/audio/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"1d5fdd5aa341","t":"the beat at or before «273» (-1 before the first)","ctx":"[docs/reference/sdk/audio/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"3030cc937d72","t":"the features at «285», interpolated between beats","ctx":"[docs/reference/sdk/audio/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"23343bf913b6","t":"last frame (exclusive), default the song&#39;s end","ctx":"[docs/reference/sdk/audio/index.html] | 前文: first frame (inclusive), default 0 | 后文: Field"}
+{"h":"83591ba96dcc","t":"the last drop at or before «310», the next after it","ctx":"[docs/reference/sdk/audio/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"01beacfb4700","t":"playback speed (default 1); may change frame to frame","ctx":"[docs/reference/sdk/audio/index.html] | 前文: linear gain, from the first frame (default 1) | 后文: start again from the beginning when it ends"}
+{"h":"3737d767523e","t":"the bar at or before «276» (-1 before the first beat)","ctx":"[docs/reference/sdk/audio/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"34582af2b131","t":"Source:«444» ⟦1⟧docs/manual/reference/sdk/audio.md⟦3⟧","ctx":"[docs/reference/sdk/audio/index.html] | 前文: ⟦0⟧⟦1⟧ Previous · SDK⟦3⟧⟦4⟧raea/video⟦6⟧⟦7⟧⟦8⟧⟦9⟧SDK · Next ⟦11⟧⟦12⟧raea/text⟦14⟧⟦15⟧ | 后文: On this page"}
+{"h":"e74f746d9db8","t":"the low end (kick and bass, under 150 Hz) a beat, 0..1","ctx":"[docs/reference/sdk/audio/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"63b1b6e947cc","t":"what the event is: build, drop, stop, hit, dip or break","ctx":"[docs/reference/sdk/audio/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"69956d833cf9","t":"a file URL (staticFile), or a generated sound from sao()","ctx":"[docs/reference/sdk/audio/index.html] | 前文: (required) | 后文: Also takes the props of ⟦1⟧ ⟦3⟧."}
+{"h":"99de29cf3015","t":"it has finished (said to its end, or stopped at its cut)","ctx":"[docs/reference/sdk/audio/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"dc696498f7e2","t":"integrated loudness the mix is brought to (EBU R128, LUFS)","ctx":"[docs/reference/sdk/audio/index.html] | 前文: What it does | 后文: the limiter&#39;s true-peak ceiling (dBTP)"}
+{"h":"de5df9f6ad85","t":"builds, drops, stops, hits, dips and breaks, in time order","ctx":"[docs/reference/sdk/audio/index.html] | 前文: (required) | 后文: where the sections came from: the song file&#39;s markers, or novelty in the music itself"}
+{"h":"5baf55ba82d2","t":"seconds from the song&#39;s start where the section begins","ctx":"[docs/reference/sdk/audio/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"e32ca7a1747c","t":"seconds into the song at frame 0 of the enclosing Sequence","ctx":"[docs/reference/sdk/audio/index.html] | 前文: What it is | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"f9296b0c7ef0","t":"seconds from the song&#39;s start where the onset itself is","ctx":"[docs/reference/sdk/audio/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"28e955c5c870","t":"Also takes the props of ⟦1⟧«74»⟦3⟧ («75», «76», «77», «78»).","ctx":"[docs/reference/sdk/audio/index.html] | 前文: gain (1) | 后文: ⟦0⟧#⟦2⟧Hooks"}
+{"h":"36598ce9b49b","t":"the composition&#39;s frame rate, that frames are counted in","ctx":"[docs/reference/sdk/audio/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"b22f37e8bbe5","t":"seconds since the last drop (Infinity when there&#39;s none)","ctx":"[docs/reference/sdk/audio/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"d1202571249a","t":"seconds until the next drop (Infinity when there&#39;s none)","ctx":"[docs/reference/sdk/audio/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"8e2685a08708","t":"⟦0⟧Docs⟦2⟧«428»⟦4⟧«429»SDK⟦6⟧«430»⟦8⟧Video, sound and text⟦10⟧","ctx":"[docs/reference/sdk/audio/index.html] | 前文: ⟦1⟧SDK / ⟦3⟧raea/audio⟦5⟧⟦6⟧ | 后文: raea/audio"}
+{"h":"68497cfbb07d","t":"Where the song is at «88» seconds: a pure function of the map.","ctx":"[docs/reference/sdk/audio/index.html] | 前文: Copy | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"400720419b27","t":"a drop: it lands at the end of a build (within two bars of it)","ctx":"[docs/reference/sdk/audio/index.html] | 前文: a drop: it comes straight out of a stop | 后文: a drop: a breath of near-silence just before it"}
+{"h":"b5aee1cc3423","t":"the bars in order, each with its energy and suggested cut rate","ctx":"[docs/reference/sdk/audio/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"af15c88c5be7","t":"onset strength (spectral flux) a beat, 0..1: how much is struck","ctx":"[docs/reference/sdk/audio/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"c60a949dc544","t":"double the rate through a build&#39;s second half (default true)","ctx":"[docs/reference/sdk/audio/index.html] | 前文: cut on a stop&#39;s hits (default true) | 后文: cuts closer than this many frames are merged, the earlier kept (default a quarter second)"}
+{"h":"b1f0add316e8","t":"the word being spoken (an index into «369»), -1 before the first","ctx":"[docs/reference/sdk/audio/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"09a86baa3d08","t":"the song&#39;s sections in order (intro, verse, chorus and so on)","ctx":"[docs/reference/sdk/audio/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"3b162495d40e","t":"a hit: the onset&#39;s own time; how far over the groove it stands","ctx":"[docs/reference/sdk/audio/index.html] | 前文: a drop: a breath of near-silence just before it | 后文: a hit: how far over the groove it stands"}
+{"h":"1b1c23019625","t":"the frame it&#39;s heard from; null: not yet (made ahead, not heard)","ctx":"[docs/reference/sdk/audio/index.html] | 前文: (required) | 后文: the frame it&#39;s interrupted at: it stops at the next word&#39;s start; null: said to it"}
+{"h":"faf9c7be3650","t":"The frame a line asked for at «101» should start: SPEECH_LEAD later.","ctx":"[docs/reference/sdk/audio/index.html] | 前文: Copy | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"a84645a894aa","t":"the heading (the song&#39;s name, tempo, metre and length by default)","ctx":"[docs/reference/sdk/audio/index.html] | 前文: in px | 后文: A sound in the 3D scene: a ⟦1⟧ at a place ( ), heard from the scene&#39;s camera as it mov"}
+{"h":"c60e836d870c","t":"A line&#39;s length in seconds (waits until all of it is made; pure).","ctx":"[docs/reference/sdk/audio/index.html] | 前文: Copy | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"a4b92210f7fb","t":"seconds from the song&#39;s start where the bar begins (its downbeat)","ctx":"[docs/reference/sdk/audio/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"fd2f4308adae","t":"how high the section sits in the song: intro, low, mid, high or outro","ctx":"[docs/reference/sdk/audio/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"13528afb6f3a","t":"a drop: the bar after stays up (false: one hit, then the band cuts out)","ctx":"[docs/reference/sdk/audio/index.html] | 前文: a drop: the energy of the bar after minus the bar before (negative when the band cuts afte | 后文: a drop: it comes straight out of a stop"}
+{"h":"ff8cb1ca518c","t":"© «446»2026«447» «448»raea«449», the Render Anything Engine (for Anyone)","ctx":"[docs/reference/sdk/audio/index.html] | 前文: ⟦0⟧⟦1⟧Send me raea news: new releases and what&#x27;s new, about once a month. I can unsub | 后文: ⟦0⟧Video editing⟦2⟧⟦3⟧Game dev⟦5⟧⟦6⟧Desktop apps⟦8⟧⟦9⟧Headless⟦11⟧⟦12⟧Claude Code⟦14⟧⟦15⟧L"}
+{"h":"1ad755179c12","t":"multiplies every rate (2: twice as many cuts), kept on the ladder 0.25..4","ctx":"[docs/reference/sdk/audio/index.html] | 前文: &quot;section&quot; (default) takes each section&#39;s rate, steady across it; &quot;bar&q | 后文: cut on every drop (default true)"}
+{"h":"1f696c3451d5","t":"a lowpass (Hz) for what stands between it and the camera: a wall, a window","ctx":"[docs/reference/sdk/audio/index.html] | 前文: where it sounds from in the 3D scene (metres, the Canvas3D&#39;s frame): heard from the sc | 后文: The map drawn for a human to check: section bands named, the energy curve with builds, sto"}
+{"h":"5845056ddbdf","t":"Sound in step with the frame; no picture. A muted or ended Audio is silent.","ctx":"[docs/reference/sdk/audio/index.html] | 前文: ⟦0⟧#⟦2⟧Components | 后文: Prop"}
+{"h":"dcd00bf4d0f3","t":"the candidate section boundaries novelty found, each with its strength 0..1","ctx":"[docs/reference/sdk/audio/index.html] | 前文: where the sections came from: the song file&#39;s markers, or novelty in the music itself | 后文: the song file&#39;s name"}
+{"h":"c9bc1a681ead","t":"the section&#39;s marker name when the song file has markers, else its level","ctx":"[docs/reference/sdk/audio/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"b51bda3ea4cc","t":"the combined energy a beat, 0..1: loudness, low end, onsets and highs together","ctx":"[docs/reference/sdk/audio/index.html] | 前文: (required) | 后文: A hit inside a stop: on the beat grid (a beat or half beat), where the onset is."}
+{"h":"a2dcbe3cbd32","t":"frames of every «162»-th beat (1: each beat), counted from the song&#39;s first","ctx":"[docs/reference/sdk/audio/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"de95a0094358","t":"seconds from the song&#39;s start, snapped to the beat grid (a beat or half beat)","ctx":"[docs/reference/sdk/audio/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"987b036060f3","t":"Sound: Audio, the master Mix, speech, sound in 3D space, and a song's energy map.","ctx":"[attr docs/reference/sdk/audio/index.html]"}
+{"h":"d918277dd4ed","t":"⟦0⟧«397»⟦2⟧raea⟦4⟧⟦5⟧⟦6⟧Why⟦8⟧⟦9⟧Docs⟦11⟧⟦12⟧«398»⟦14⟧⟦15⟧«399»⟦17⟧⟦18⟧Sign in⟦20⟧","ctx":"[docs/reference/sdk/audio/index.html] | 前文: raea/audio · raea docs | 后文: ⟦1⟧Search the docs⟦3⟧"}
+{"h":"9adc6357ef78","t":"Starts making a line now (or finds it made): call it as soon as the text is known.","ctx":"[docs/reference/sdk/audio/index.html] | 前文: ⟦0⟧#⟦2⟧Functions | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"02a5f2899707","t":"frames of every event of a kind (a build&#39;s or stop&#39;s start), with the event","ctx":"[docs/reference/sdk/audio/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"551d2bd2cf04","t":"seconds into the song at frame 0 (where an ⟦1⟧ of it starts: its startFrom over fps)","ctx":"[docs/reference/sdk/audio/index.html] | 前文: the composition&#39;s frame rate | 后文: The props of ⟦1⟧ ⟦3⟧, tabled there."}
+{"h":"31fd48b6e94b","t":"Sound: Audio, the master Mix, speech, sound in 3D space, and a song&#x27;s energy map.","ctx":"[docs/reference/sdk/audio/index.html] | 前文: raea/audio | 后文: Copy as Markdown"}
+{"h":"bd5934751485","t":"Pocket&#39;s sampling temperature: lower is calmer and more even, higher livelier (0.7)","ctx":"[docs/reference/sdk/audio/index.html] | 前文: which take: another seed says it another way (0) | 后文: The props of ⟦1⟧ ⟦3⟧, tabled there."}
+{"h":"998592d21e49","t":"How long after a request a line should start, so live play never waits for it (seconds).","ctx":"[docs/reference/sdk/audio/index.html] | 前文: ⟦0⟧#⟦2⟧Values | 后文: ⟦0⟧#⟦2⟧Types"}
+{"h":"29a92c61c0af","t":"the player&#39;s identity while it plays: a new id starts a new player (default: the src)","ctx":"[docs/reference/sdk/audio/index.html] | 前文: the sample: a media file (staticFile), or a generated sound (sao(...), tokensynth(...)) fr | 后文: linear gain, from the first frame (default 1)"}
+{"h":"d730201908b3","t":"cuts closer than this many frames are merged, the earlier kept (default a quarter second)","ctx":"[docs/reference/sdk/audio/index.html] | 前文: double the rate through a build&#39;s second half (default true) | 后文: first frame (inclusive), default 0"}
+{"h":"fa87824b6c95","t":"where the sections came from: the song file&#39;s markers, or novelty in the music itself","ctx":"[docs/reference/sdk/audio/index.html] | 前文: builds, drops, stops, hits, dips and breaks, in time order | 后文: the candidate section boundaries novelty found, each with its strength 0..1"}
+{"h":"cd16faff1bdb","t":"A hit inside a stop: «231» on the beat grid (a beat or half beat), «232» where the onset is.","ctx":"[docs/reference/sdk/audio/index.html] | 前文: the combined energy a beat, 0..1: loudness, low end, onsets and highs together | 后文: Field"}
+{"h":"efe6837ab136","t":"the frame it&#39;s interrupted at: it stops at the next word&#39;s start; null: said to its end","ctx":"[docs/reference/sdk/audio/index.html] | 前文: the frame it&#39;s heard from; null: not yet (made ahead, not heard) | 后文: gain (1)"}
+{"h":"8ff556eaf4dd","t":"How much of a line has been made so far. Display-only: it depends on the machine and the moment.","ctx":"[docs/reference/sdk/audio/index.html] | 前文: Copy | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"cb8024750124","t":"what it masters, when it&#39;s written around the soundtrack (⟦1⟧⟦2⟧⟦3⟧⟦4⟧): rendered as they are","ctx":"[docs/reference/sdk/audio/index.html] | 前文: the limiter&#39;s true-peak ceiling (dBTP) | 后文: A game&#39;s sample, played by bevy_seedling on raea&#39;s mixer from the frame it first s"}
+{"h":"5e718cb4ac92","t":"Where a moment of the song is. Seconds are the song&#39;s; infinities when there&#39;s no such event.","ctx":"[docs/reference/sdk/audio/index.html] | 前文: the song file&#39;s name | 后文: Field"}
+{"h":"8273130276be","t":"⟦0⟧⟦1⟧«433»Previous · «442»SDK⟦3⟧⟦4⟧raea/video⟦6⟧⟦7⟧⟦8⟧⟦9⟧SDK«443» · Next«434»⟦11⟧⟦12⟧raea/text⟦14⟧⟦15⟧","ctx":"[docs/reference/sdk/audio/index.html] | 前文: Copy | 后文: Source: ⟦1⟧docs/manual/reference/sdk/audio.md⟦3⟧"}
+{"h":"bcb89a6d4cd1","t":"a drop: the energy of the bar after minus the bar before (negative when the band cuts after one big hit)","ctx":"[docs/reference/sdk/audio/index.html] | 前文: a stop: its sparse hits | 后文: a drop: the bar after stays up (false: one hit, then the band cuts out)"}
+{"h":"d18f8a05424b","t":"one of raea/tone&#39;s effect classes by name: Filter, Reverb, Freeverb, FeedbackDelay, Compressor, EQ3,...","ctx":"[docs/reference/sdk/audio/index.html] | 前文: (required) | 后文: its options, by Tone&#39;s names"}
+{"h":"be3fabe36908","t":"the sample: a media file (staticFile), or a generated sound (sao(...), tokensynth(...)) from the asset store","ctx":"[docs/reference/sdk/audio/index.html] | 前文: (required) | 后文: the player&#39;s identity while it plays: a new id starts a new player (default: the src)"}
+{"h":"baa135c85588","t":"seconds from the song&#39;s start: a beat (drop, a downbeat) or the grid&#39;s nearest beat or half beat (hit)","ctx":"[docs/reference/sdk/audio/index.html] | 前文: (required) | 后文: spans (build, stop, dip, break) end here"}
+{"h":"52452c6fa8fd","t":" &lt;Sound3D src={staticFile(&quot;kettle.wav&quot;)} at={onRun(right, 2.7, 0.35, 1.1)} loop volume={0.6} /&gt;","ctx":"[docs/reference/sdk/audio/index.html] | 前文: A sound in the 3D scene: a ⟦1⟧ at a place ( ), heard from the scene&#39;s camera as it mov | 后文: Also takes the props of ⟦1⟧ ⟦3⟧."}
+{"h":"1f85e2cfe699","t":"A song map bound to a frame rate (and where frame 0 sits in the song): frames from song times, and the reverse.","ctx":"[docs/reference/sdk/audio/index.html] | 前文: Copy | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"a57d696ce1e5","t":"&quot;section&quot; (default) takes each section&#39;s rate, steady across it; &quot;bar&quot; each bar&#39;s own","ctx":"[docs/reference/sdk/audio/index.html] | 前文: What it is | 后文: multiplies every rate (2: twice as many cuts), kept on the ladder 0.25..4"}
+{"h":"af1f16741224","t":"the frame it ends on, once that&#39;s known (always known for a cut line, and for any line once it&#39;s all made)","ctx":"[docs/reference/sdk/audio/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"a3b54d65994f","t":"the line&#39;s words as Pocket says them (so far: a long line&#39;s later sentences are added as they&#39;re reached)","ctx":"[docs/reference/sdk/audio/index.html] | 前文: (required) | 后文: Field"}
+{"h":"011ecc01dc0c","t":"⟦0⟧⟦1⟧Send me raea news: new releases and what&#x27;s new, about once a month. I can unsubscribe at any time.«445» ⟦3⟧Privacy⟦5⟧⟦6⟧","ctx":"[docs/reference/sdk/audio/index.html] | 前文: Sign up | 后文: © 2026 raea , the Render Anything Engine (for Anyone)"}
+{"h":"1d9c366925b6","t":"«15» exports 6 components, 1 hook, 7 functions, 1 value, 25 types. Bevy&#39;s counterpart: «16». Source: ⟦1⟧sdk/raea/src/audio.ts⟦3⟧.","ctx":"[docs/reference/sdk/audio/index.html] | 前文: Copy | 后文: ⟦0⟧#⟦2⟧Components"}
+{"h":"caddf6c9a25d","t":"Where the song is at the current frame (frame 0 of the enclosing Sequence is «80» seconds into the song), with\nthe map bound to the composition&#39;s fps as «81».","ctx":"[docs/reference/sdk/audio/index.html] | 前文: ⟦0⟧#⟦2⟧Hooks | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"49464f9a4e75","t":"frames to cut on, paced to the energy: each section&#39;s (or bar&#39;s) rate, on its beats, plus drops, a stop&#39;s hits, and a build&#39;s second half at double rate","ctx":"[docs/reference/sdk/audio/index.html] | 前文: (required) | 后文: Field"}
+{"h":"1dbb260e853e","t":"The map drawn for a human to check: section bands named, the energy curve with builds, stops, dips and drops on\nit, hits, the feature lanes, and the pacing (cuts per bar). «51» renders it.","ctx":"[docs/reference/sdk/audio/index.html] | 前文: a lowpass (Hz) for what stands between it and the camera: a wall, a window | 后文: Prop"}
+{"h":"b39c9128e41d","t":"A sound in the 3D scene: a ⟦1⟧ at a place («61»), heard from the scene&#39;s camera as it moves, in a render and\nin a game alike. A moving emitter (a car, a fly, a pan sliding) takes its place frame by frame.","ctx":"[docs/reference/sdk/audio/index.html] | 前文: the heading (the song&#39;s name, tempo, metre and length by default) | 后文: &lt;Sound3D src={staticFile(&quot;kettle.wav&quot;)} at={onRun(right, 2.7, 0.35, 1.1)} loo"}
+{"h":"39c62a9c7621","t":"The master: every sound in the composition brought to «22» integrated loudness (-14) under a true-peak limiter at\n«23» dBTP (-1.5), as the platforms play back. Put one in the composition, around the soundtrack or anywhere.","ctx":"[docs/reference/sdk/audio/index.html] | 前文: Also takes the props of ⟦1⟧ ⟦3⟧. | 后文: Prop"}
+{"h":"96305f098f27","t":"A line said on the frames it&#39;s rendered: heard from «64» (made ahead while «65» is null), stopped at the next\nword after «66». Keep it rendered until the line ends (speechAt&#39;s «67»): taken off the page it stops at once\n(faded over 10 ms).","ctx":"[docs/reference/sdk/audio/index.html] | 前文: Also takes the props of ⟦1⟧ ⟦3⟧. | 后文: Prop"}
+{"h":"9fa99c65f0e6","t":"where it sounds from in the 3D scene (metres, the Canvas3D&#39;s frame): heard from the scene&#39;s camera, panned, fading and dulling with distance, pitched by its speed toward or away (doppler); may move frame to frame. Unset: a sound with no place","ctx":"[docs/reference/sdk/audio/index.html] | 前文: a serial chain of effects on this player | 后文: a lowpass (Hz) for what stands between it and the camera: a wall, a window"}
+{"h":"1db22281f64c","t":"A game&#39;s sample, played by bevy_seedling on raea&#39;s mixer from the frame it first shows until it leaves the page,\nwith its effects in its chain. A render and a live play hear the same. Give a repeated one-shot a new «31» each\ntime: «32»hit-${hits}«33».","ctx":"[docs/reference/sdk/audio/index.html] | 前文: what it masters, when it&#39;s written around the soundtrack (⟦1⟧⟦2⟧⟦3⟧⟦4⟧): rendered as t | 后文: Prop"}
+{"h":"5bd21abdd928","t":"a Pocket voice (&quot;alba&quot;, &quot;marius&quot;,...), a clip in ~/.raea-feed/voices by name (&quot;watts&quot;), or a WAV (&quot;/media/narrator.wav&quot; or staticFile(&quot;narrator.wav&quot;)); the default is &quot;watts&quot; when that clip&#39;s there, else alba","ctx":"[docs/reference/sdk/audio/index.html] | 前文: the words to say | 后文: which take: another seed says it another way (0)"}
+{"h":"e410e84e244b","t":"«6» plays sound in step with the frame. «7» masters everything under it to a loudness and a true-peak\nceiling (-14 LUFS and -1 dBTP suit the major platforms). «8» and «9» read the energy map\n⟦1⟧«10»⟦3⟧ writes, so cuts can land on beats and drops. «11» speaks a line, and\n«12» places a sound in a 3D scene.","ctx":"[docs/reference/sdk/audio/index.html] | 前文: ⟦0⟧ View as Markdown⟦2⟧ | 后文: ⟦0⟧TSX⟦2⟧"}
+{"h":"c114334db663","t":"Where «91» (heard from «92», cut at «93») is at «94»: which word, whether it has ended, and where it ends.\nPure: a function of the line and the frame, so a game may fold it into its state. Waits for the engine if the line\nhasn&#39;t been made that far yet (a render always waits; live play rarely has to).","ctx":"[docs/reference/sdk/audio/index.html] | 前文: Copy | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"c4cd0b52044e","t":"⟦0⟧kit⟦2⟧","ctx":"[docs/reference/sdk/brief/index.html] | 前文: ⟦0⟧goalsOf⟦2⟧ | 后文: ⟦0⟧momentsOf⟦2⟧"}
+{"h":"b28420fe04c5","t":"⟦0⟧Cta⟦2⟧","ctx":"[docs/reference/sdk/brief/index.html] | 前文: ⟦0⟧Count⟦2⟧ | 后文: ⟦0⟧CutBeat⟦2⟧"}
+{"h":"789e096e382e","t":"«244»Tools","ctx":"[docs/reference/sdk/brief/index.html] | 前文: ⟦0⟧raea/sprite⟦2⟧ | 后文: ⟦0⟧raea/check⟦2⟧"}
+{"h":"0382535e7a57","t":"raea/brief","ctx":"[docs/reference/sdk/brief/index.html] | 前文: ⟦0⟧Docs⟦2⟧ ⟦4⟧ SDK⟦6⟧ ⟦8⟧Start here⟦10⟧ | 后文: The specs an agent writes as data: brief, script, taste and an object&#x27;s parts, checke"}
+{"h":"7a78a7bab478","t":"⟦0⟧plan⟦2⟧","ctx":"[docs/reference/sdk/brief/index.html] | 前文: ⟦0⟧parts⟦2⟧ | 后文: ⟦0⟧playable⟦2⟧"}
+{"h":"72978d47e418","t":"⟦0⟧shot⟦2⟧","ctx":"[docs/reference/sdk/brief/index.html] | 前文: ⟦0⟧script⟦2⟧ | 后文: ⟦0⟧taste⟦2⟧"}
+{"h":"ed2c8f50a10e","t":"⟦0⟧Beat⟦2⟧","ctx":"[docs/reference/sdk/brief/index.html] | 前文: ⟦0⟧Agent⟦2⟧ | 后文: ⟦0⟧Brief⟦2⟧"}
+{"h":"953e7567259c","t":"⟦0⟧Goal⟦2⟧","ctx":"[docs/reference/sdk/brief/index.html] | 前文: ⟦0⟧Deliverable⟦2⟧ | 后文: ⟦0⟧GoalDial⟦2⟧"}
+{"h":"34a505ed3c7d","t":"⟦0⟧Rule⟦2⟧","ctx":"[docs/reference/sdk/brief/index.html] | 前文: ⟦0⟧Reference⟦2⟧ | 后文: ⟦0⟧RuleCheck⟦2⟧"}
+{"h":"20bd927a451c","t":"⟦0⟧brief⟦2⟧","ctx":"[docs/reference/sdk/brief/index.html] | 前文: ⟦0⟧Functions⟦2⟧ | 后文: ⟦0⟧cut⟦2⟧"}
+{"h":"e181e33df9fe","t":"⟦0⟧parts⟦2⟧","ctx":"[docs/reference/sdk/brief/index.html] | 前文: ⟦0⟧packsOf⟦2⟧ | 后文: ⟦0⟧plan⟦2⟧"}
+{"h":"2efbb3e667ab","t":"⟦0⟧rules⟦2⟧","ctx":"[docs/reference/sdk/brief/index.html] | 前文: ⟦0⟧playable⟦2⟧ | 后文: ⟦0⟧scene⟦2⟧"}
+{"h":"dfdb59e033b4","t":"⟦0⟧taste⟦2⟧","ctx":"[docs/reference/sdk/brief/index.html] | 前文: ⟦0⟧shot⟦2⟧ | 后文: ⟦0⟧unknownPacks⟦2⟧"}
+{"h":"e414ba57ea44","t":"⟦0⟧PACKS⟦2⟧","ctx":"[docs/reference/sdk/brief/index.html] | 前文: ⟦0⟧DEFAULTS⟦2⟧ | 后文: ⟦0⟧Types⟦2⟧"}
+{"h":"ea2d7412b2c4","t":"⟦0⟧Agent⟦2⟧","ctx":"[docs/reference/sdk/brief/index.html] | 前文: ⟦0⟧Types⟦2⟧ | 后文: ⟦0⟧Beat⟦2⟧"}
+{"h":"6c593b912065","t":"⟦0⟧Brief⟦2⟧","ctx":"[docs/reference/sdk/brief/index.html] | 前文: ⟦0⟧Beat⟦2⟧ | 后文: ⟦0⟧Check⟦2⟧"}
+{"h":"a0f9a4d120c6","t":"⟦0⟧Check⟦2⟧","ctx":"[docs/reference/sdk/brief/index.html] | 前文: ⟦0⟧Brief⟦2⟧ | 后文: ⟦0⟧Concept⟦2⟧"}
+{"h":"7fcdc6100bb1","t":"⟦0⟧Count⟦2⟧","ctx":"[docs/reference/sdk/brief/index.html] | 前文: ⟦0⟧Contract⟦2⟧ | 后文: ⟦0⟧Cta⟦2⟧"}
+{"h":"3e5b3695d5da","t":"⟦0⟧Goals⟦2⟧","ctx":"[docs/reference/sdk/brief/index.html] | 前文: ⟦0⟧GoalRule⟦2⟧ | 后文: ⟦0⟧GoalShot⟦2⟧"}
+{"h":"84aeb385d210","t":"⟦0⟧Level⟦2⟧","ctx":"[docs/reference/sdk/brief/index.html] | 前文: ⟦0⟧GoalSource⟦2⟧ | 后文: ⟦0⟧Line⟦2⟧"}
+{"h":"c9e8e5ab4edc","t":"⟦0⟧Parts⟦2⟧","ctx":"[docs/reference/sdk/brief/index.html] | 前文: ⟦0⟧Part⟦2⟧ | 后文: ⟦0⟧Phrase⟦2⟧"}
+{"h":"60a1a1712fd5","t":"⟦0⟧Taste⟦2⟧","ctx":"[docs/reference/sdk/brief/index.html] | 前文: ⟦0⟧Section⟦2⟧ | 后文: ⟦0⟧TasteSection⟦2⟧"}
+{"h":"41a89c9518d1","t":"⟦0⟧nameOf⟦2⟧","ctx":"[docs/reference/sdk/brief/index.html] | 前文: ⟦0⟧momentsOf⟦2⟧ | 后文: ⟦0⟧packsOf⟦2⟧"}
+{"h":"e5c25afadd41","t":"⟦0⟧script⟦2⟧","ctx":"[docs/reference/sdk/brief/index.html] | 前文: ⟦0⟧scene⟦2⟧ | 后文: ⟦0⟧shot⟦2⟧"}
+{"h":"b12f1a1f3b85","t":"⟦0⟧Phrase⟦2⟧","ctx":"[docs/reference/sdk/brief/index.html] | 前文: ⟦0⟧Parts⟦2⟧ | 后文: ⟦0⟧PlayableGoal⟦2⟧"}
+{"h":"a9e66dd0406e","t":"⟦0⟧Quoted⟦2⟧","ctx":"[docs/reference/sdk/brief/index.html] | 前文: ⟦0⟧PlayableOrientation⟦2⟧ | 后文: ⟦0⟧Reference⟦2⟧"}
+{"h":"e57a3833e20d","t":"⟦0⟧Script⟦2⟧","ctx":"[docs/reference/sdk/brief/index.html] | 前文: ⟦0⟧Scene⟦2⟧ | 后文: ⟦0⟧Section⟦2⟧"}
+{"h":"37b2b54e3934","t":"⟦0⟧goalsOf⟦2⟧","ctx":"[docs/reference/sdk/brief/index.html] | 前文: ⟦0⟧goal⟦2⟧ | 后文: ⟦0⟧kit⟦2⟧"}
+{"h":"62ee5860ca27","t":"⟦0⟧packsOf⟦2⟧","ctx":"[docs/reference/sdk/brief/index.html] | 前文: ⟦0⟧nameOf⟦2⟧ | 后文: ⟦0⟧parts⟦2⟧"}
+{"h":"1bafadb0fdff","t":"⟦0⟧Concept⟦2⟧","ctx":"[docs/reference/sdk/brief/index.html] | 前文: ⟦0⟧Check⟦2⟧ | 后文: ⟦0⟧Contract⟦2⟧"}
+{"h":"8c505f867102","t":"⟦0⟧CutBeat⟦2⟧","ctx":"[docs/reference/sdk/brief/index.html] | 前文: ⟦0⟧Cta⟦2⟧ | 后文: ⟦0⟧CutGoal⟦2⟧"}
+{"h":"f40fafe774a9","t":"⟦0⟧CutGoal⟦2⟧","ctx":"[docs/reference/sdk/brief/index.html] | 前文: ⟦0⟧CutBeat⟦2⟧ | 后文: ⟦0⟧CutOpen⟦2⟧"}
+{"h":"9fa1fd41de04","t":"⟦0⟧CutOpen⟦2⟧","ctx":"[docs/reference/sdk/brief/index.html] | 前文: ⟦0⟧CutGoal⟦2⟧ | 后文: ⟦0⟧CutPlan⟦2⟧"}
+{"h":"8c88347e137f","t":"⟦0⟧CutPlan⟦2⟧","ctx":"[docs/reference/sdk/brief/index.html] | 前文: ⟦0⟧CutOpen⟦2⟧ | 后文: ⟦0⟧Deliverable⟦2⟧"}
+{"h":"d7315f14e8a0","t":"⟦0⟧workflow⟦2⟧","ctx":"[docs/reference/sdk/brief/index.html] | 前文: ⟦0⟧unknownPacks⟦2⟧ | 后文: ⟦0⟧Values⟦2⟧"}
+{"h":"0aaea8e55f4b","t":"⟦0⟧DEFAULTS⟦2⟧","ctx":"[docs/reference/sdk/brief/index.html] | 前文: ⟦0⟧Values⟦2⟧ | 后文: ⟦0⟧PACKS⟦2⟧"}
+{"h":"45365d1d24aa","t":"⟦0⟧Contract⟦2⟧","ctx":"[docs/reference/sdk/brief/index.html] | 前文: ⟦0⟧Concept⟦2⟧ | 后文: ⟦0⟧Count⟦2⟧"}
+{"h":"5bbdeb91b043","t":"⟦0⟧GoalDial⟦2⟧","ctx":"[docs/reference/sdk/brief/index.html] | 前文: ⟦0⟧Goal⟦2⟧ | 后文: ⟦0⟧GoalDialValue⟦2⟧"}
+{"h":"a7324e40fd63","t":"⟦0⟧GoalKind⟦2⟧","ctx":"[docs/reference/sdk/brief/index.html] | 前文: ⟦0⟧GoalDialValue⟦2⟧ | 后文: ⟦0⟧GoalObject⟦2⟧"}
+{"h":"e9c2f27c9b37","t":"⟦0⟧GoalPick⟦2⟧","ctx":"[docs/reference/sdk/brief/index.html] | 前文: ⟦0⟧GoalOrigin⟦2⟧ | 后文: ⟦0⟧GoalRoute⟦2⟧"}
+{"h":"2bda22dbb778","t":"⟦0⟧GoalRule⟦2⟧","ctx":"[docs/reference/sdk/brief/index.html] | 前文: ⟦0⟧GoalRoute⟦2⟧ | 后文: ⟦0⟧Goals⟦2⟧"}
+{"h":"c0fce2e418a7","t":"⟦0⟧GoalShot⟦2⟧","ctx":"[docs/reference/sdk/brief/index.html] | 前文: ⟦0⟧Goals⟦2⟧ | 后文: ⟦0⟧GoalSource⟦2⟧"}
+{"h":"7450041295b2","t":"⟦0⟧PackName⟦2⟧","ctx":"[docs/reference/sdk/brief/index.html] | 前文: ⟦0⟧Line⟦2⟧ | 后文: ⟦0⟧Part⟦2⟧"}
+{"h":"3a7a5c18fe0d","t":"⟦0⟧Workflow⟦2⟧","ctx":"[docs/reference/sdk/brief/index.html] | 前文: ⟦0⟧TasteSection⟦2⟧ | 后文: Back to top"}
+{"h":"0260f434b861","t":"«239»Start here","ctx":"[docs/reference/sdk/brief/index.html] | 前文: ⟦0⟧Overview⟦2⟧ | 后文: ⟦0⟧raea⟦2⟧"}
+{"h":"ede5bbfe773f","t":"⟦0⟧momentsOf⟦2⟧","ctx":"[docs/reference/sdk/brief/index.html] | 前文: ⟦0⟧kit⟦2⟧ | 后文: ⟦0⟧nameOf⟦2⟧"}
+{"h":"e9b4878ff6d2","t":"⟦0⟧GoalRoute⟦2⟧","ctx":"[docs/reference/sdk/brief/index.html] | 前文: ⟦0⟧GoalPick⟦2⟧ | 后文: ⟦0⟧GoalRule⟦2⟧"}
+{"h":"b680293a726c","t":"⟦0⟧RuleCheck⟦2⟧","ctx":"[docs/reference/sdk/brief/index.html] | 前文: ⟦0⟧Rule⟦2⟧ | 后文: ⟦0⟧RuleLevel⟦2⟧"}
+{"h":"7e2a3a6fcfa4","t":"⟦0⟧RuleLevel⟦2⟧","ctx":"[docs/reference/sdk/brief/index.html] | 前文: ⟦0⟧RuleCheck⟦2⟧ | 后文: ⟦0⟧Scene⟦2⟧"}
+{"h":"416b1f956616","t":"«155» (required)","ctx":"[docs/reference/sdk/brief/index.html] | 前文: what a brief&#39;s goals and the record call it | 后文: its goals, in order ( orders one past another)"}
+{"h":"1aeb7ad9de0c","t":"⟦0⟧GoalObject⟦2⟧","ctx":"[docs/reference/sdk/brief/index.html] | 前文: ⟦0⟧GoalKind⟦2⟧ | 后文: ⟦0⟧GoalOrigin⟦2⟧"}
+{"h":"96aa1314842a","t":"⟦0⟧GoalOrigin⟦2⟧","ctx":"[docs/reference/sdk/brief/index.html] | 前文: ⟦0⟧GoalObject⟦2⟧ | 后文: ⟦0⟧GoalPick⟦2⟧"}
+{"h":"33729cdc9918","t":"⟦0⟧GoalSource⟦2⟧","ctx":"[docs/reference/sdk/brief/index.html] | 前文: ⟦0⟧GoalShot⟦2⟧ | 后文: ⟦0⟧Level⟦2⟧"}
+{"h":"f20cdac9110a","t":"a goal as written","ctx":"[docs/reference/sdk/brief/index.html] | 前文: Copy | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"386b117656c4","t":"⟦0⟧Deliverable⟦2⟧","ctx":"[docs/reference/sdk/brief/index.html] | 前文: ⟦0⟧CutPlan⟦2⟧ | 后文: ⟦0⟧Goal⟦2⟧"}
+{"h":"d5bbbe5e8513","t":"⟦0⟧unknownPacks⟦2⟧","ctx":"[docs/reference/sdk/brief/index.html] | 前文: ⟦0⟧taste⟦2⟧ | 后文: ⟦0⟧workflow⟦2⟧"}
+{"h":"f46cf899b0d7","t":"⟦0⟧PlayableGoal⟦2⟧","ctx":"[docs/reference/sdk/brief/index.html] | 前文: ⟦0⟧Phrase⟦2⟧ | 后文: ⟦0⟧PlayableOrientation⟦2⟧"}
+{"h":"6993a59b186e","t":"⟦0⟧TasteSection⟦2⟧","ctx":"[docs/reference/sdk/brief/index.html] | 前文: ⟦0⟧Taste⟦2⟧ | 后文: ⟦0⟧Workflow⟦2⟧"}
+{"h":"0c57cb012e80","t":"⟦0⟧GoalDialValue⟦2⟧","ctx":"[docs/reference/sdk/brief/index.html] | 前文: ⟦0⟧GoalDial⟦2⟧ | 后文: ⟦0⟧GoalKind⟦2⟧"}
+{"h":"34b78bd1bed6","t":"«240»Time and motion","ctx":"[docs/reference/sdk/brief/index.html] | 前文: ⟦0⟧raea/note⟦2⟧ | 后文: ⟦0⟧raea/time⟦2⟧"}
+{"h":"90fa9368e6e4","t":"«256»Copy as Markdown","ctx":"[docs/reference/sdk/brief/index.html] | 前文: The specs an agent writes as data: brief, script, taste and an object&#x27;s parts, checke | 后文: ⟦0⟧ View as Markdown⟦2⟧"}
+{"h":"502084300f5d","t":"raea/brief · raea docs","ctx":"[docs/reference/sdk/brief/index.html] | 后文: ⟦0⟧ ⟦2⟧raea⟦4⟧⟦5⟧⟦6⟧Why⟦8⟧⟦9⟧Docs⟦11⟧⟦12⟧ ⟦14⟧⟦15⟧ ⟦17⟧⟦18⟧Sign in⟦20⟧"}
+{"h":"56e5de3d2e11","t":"⟦0⟧⟦1⟧⟦2⟧raea/brief⟦4⟧","ctx":"[docs/reference/sdk/brief/index.html] | 前文: ⟦0⟧raea/app⟦2⟧ | 后文: ⟦0⟧raea/note⟦2⟧"}
+{"h":"e0cb0a2634a2","t":"raea/brief · raea docs","ctx":"[attr docs/reference/sdk/brief/index.html]"}
+{"h":"aa29f0f5f759","t":"⟦0⟧PlayableOrientation⟦2⟧","ctx":"[docs/reference/sdk/brief/index.html] | 前文: ⟦0⟧PlayableGoal⟦2⟧ | 后文: ⟦0⟧Quoted⟦2⟧"}
+{"h":"4284725592cd","t":"«241»Video, sound and text","ctx":"[docs/reference/sdk/brief/index.html] | 前文: ⟦0⟧raea/hold⟦2⟧ | 后文: ⟦0⟧raea/video⟦2⟧"}
+{"h":"d8048b8a8193","t":"⟦0⟧«257»View as Markdown⟦2⟧","ctx":"[docs/reference/sdk/brief/index.html] | 前文: Copy as Markdown | 后文: The specs an agent writes as data: brief, script, taste and an object&#39;s parts. A spec "}
+{"h":"82ac3c3c3f40","t":"⟦0⟧⟦1⟧«226»⟦3⟧Introduction⟦5⟧","ctx":"[docs/reference/sdk/brief/index.html] | 前文: ⟦1⟧Search the docs⟦3⟧ | 后文: ⟦0⟧ ⟦2⟧⟦3⟧Start⟦5⟧⟦6⟧4⟦8⟧"}
+{"h":"49913b5b6caf","t":"«225»⟦1⟧Search the docs⟦3⟧«220»","ctx":"[docs/reference/sdk/brief/index.html] | 前文: ⟦0⟧ ⟦2⟧raea⟦4⟧⟦5⟧⟦6⟧Why⟦8⟧⟦9⟧Docs⟦11⟧⟦12⟧ ⟦14⟧⟦15⟧ ⟦17⟧⟦18⟧Sign in⟦20⟧ | 后文: ⟦0⟧⟦1⟧ ⟦3⟧Introduction⟦5⟧"}
+{"h":"9259f83597e3","t":"⟦0⟧llms.txt⟦2⟧⟦3⟧GitHub«249»⟦5⟧","ctx":"[docs/reference/sdk/brief/index.html] | 前文: ⟦0⟧ ⟦2⟧⟦3⟧What&#x27;s new⟦5⟧⟦6⟧17⟦8⟧ | 后文: ⟦1⟧SDK / ⟦3⟧raea/brief⟦5⟧⟦6⟧"}
+{"h":"189bc3130be0","t":"⟦0⟧«235»⟦2⟧⟦3⟧CLI⟦5⟧⟦6⟧59⟦8⟧«236»","ctx":"[docs/reference/sdk/brief/index.html] | 前文: ⟦0⟧The storage, search and review API⟦2⟧ | 后文: ⟦0⟧ ⟦2⟧⟦3⟧SDK⟦5⟧⟦6⟧31⟦8⟧"}
+{"h":"aec5f405525c","t":"⟦0⟧«237»⟦2⟧⟦3⟧SDK⟦5⟧⟦6⟧31⟦8⟧«238»","ctx":"[docs/reference/sdk/brief/index.html] | 前文: ⟦0⟧ ⟦2⟧⟦3⟧CLI⟦5⟧⟦6⟧59⟦8⟧ | 后文: ⟦0⟧Overview⟦2⟧"}
+{"h":"e3d7555b4eb1","t":"⟦0⟧«227»⟦2⟧⟦3⟧Start⟦5⟧⟦6⟧4⟦8⟧«228»","ctx":"[docs/reference/sdk/brief/index.html] | 前文: ⟦0⟧⟦1⟧ ⟦3⟧Introduction⟦5⟧ | 后文: ⟦0⟧Install raea⟦2⟧"}
+{"h":"2985326a00c1","t":"⟦0⟧This page&#x27;s source«260»⟦2⟧","ctx":"[docs/reference/sdk/brief/index.html] | 前文: Back to top | 后文: raea news"}
+{"h":"8b6607190827","t":"⟦0⟧«233»⟦2⟧⟦3⟧Guides⟦5⟧⟦6⟧6⟦8⟧«234»","ctx":"[docs/reference/sdk/brief/index.html] | 前文: ⟦0⟧Workspaces and projects⟦2⟧ | 后文: ⟦0⟧Captions and cues on words⟦2⟧"}
+{"h":"d878b7a6875d","t":"⟦0⟧«231»⟦2⟧⟦3⟧Concepts⟦5⟧⟦6⟧3⟦8⟧«232»","ctx":"[docs/reference/sdk/brief/index.html] | 前文: ⟦0⟧ ⟦2⟧⟦3⟧Tutorials⟦5⟧⟦6⟧13⟦8⟧ | 后文: ⟦0⟧Compositions and frames⟦2⟧"}
+{"h":"eb917932c855","t":"⟦0⟧«245»⟦2⟧⟦3⟧Reference⟦5⟧⟦6⟧1⟦8⟧«246»","ctx":"[docs/reference/sdk/brief/index.html] | 前文: ⟦0⟧raea/remote⟦2⟧ | 后文: ⟦0⟧ ⟦2⟧⟦3⟧What&#x27;s new⟦5⟧⟦6⟧17⟦8⟧"}
+{"h":"7a8c8944a045","t":"«250»«251»⟦1⟧SDK / ⟦3⟧raea/brief⟦5⟧⟦6⟧","ctx":"[docs/reference/sdk/brief/index.html] | 前文: ⟦0⟧llms.txt⟦2⟧⟦3⟧GitHub ⟦5⟧ | 后文: ⟦0⟧Docs⟦2⟧ ⟦4⟧ SDK⟦6⟧ ⟦8⟧Start here⟦10⟧"}
+{"h":"83f4c508fc45","t":"⟦0⟧«229»⟦2⟧⟦3⟧Tutorials⟦5⟧⟦6⟧13⟦8⟧«230»","ctx":"[docs/reference/sdk/brief/index.html] | 前文: ⟦0⟧How an agent should use raea⟦2⟧ | 后文: ⟦0⟧ ⟦2⟧⟦3⟧Concepts⟦5⟧⟦6⟧3⟦8⟧"}
+{"h":"405903c8ce22","t":"any other work, held only to its rules: «39»","ctx":"[docs/reference/sdk/brief/index.html] | 前文: Copy | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"846d4fd96759","t":"⟦0⟧«247»⟦2⟧⟦3⟧What&#x27;s new⟦5⟧⟦6⟧17⟦8⟧«248»","ctx":"[docs/reference/sdk/brief/index.html] | 前文: ⟦0⟧ ⟦2⟧⟦3⟧Reference⟦5⟧⟦6⟧1⟦8⟧ | 后文: ⟦0⟧llms.txt⟦2⟧⟦3⟧GitHub ⟦5⟧"}
+{"h":"6b4e20a50328","t":"shots: stills or camera moves of a built scene","ctx":"[docs/reference/sdk/brief/index.html] | 前文: Copy | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"f9b140db0762","t":"brief.ts&#39;s «109»: one, or several in order","ctx":"[docs/reference/sdk/brief/index.html] | 前文: Copy | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"c61ec52848ad","t":"a goal&#39;s name: its own, else its kind&#39;s","ctx":"[docs/reference/sdk/brief/index.html] | 前文: Copy | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"0cecd80f2bb5","t":"what a brief&#39;s goals and the record call it","ctx":"[docs/reference/sdk/brief/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"14b477c080b8","t":"⟦0⟧Docs⟦2⟧«253»⟦4⟧«254»SDK⟦6⟧«255»⟦8⟧Start here⟦10⟧","ctx":"[docs/reference/sdk/brief/index.html] | 前文: ⟦1⟧SDK / ⟦3⟧raea/brief⟦5⟧⟦6⟧ | 后文: raea/brief"}
+{"h":"ed3a3c71d9f8","t":"its goals, in order («157» orders one past another)","ctx":"[docs/reference/sdk/brief/index.html] | 前文: (required) | 后文: ⟦0⟧⟦1⟧ Previous · SDK⟦3⟧⟦4⟧raea/app⟦6⟧⟦7⟧⟦8⟧⟦9⟧SDK · Next ⟦11⟧⟦12⟧raea/note⟦14⟧⟦15⟧"}
+{"h":"6fe16df51af1","t":"the moments a check runs at: its own, else done alone","ctx":"[docs/reference/sdk/brief/index.html] | 前文: Copy | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"52e421edcfb7","t":"Source:«269» ⟦1⟧docs/manual/reference/sdk/brief.md⟦3⟧","ctx":"[docs/reference/sdk/brief/index.html] | 前文: ⟦0⟧⟦1⟧ Previous · SDK⟦3⟧⟦4⟧raea/app⟦6⟧⟦7⟧⟦8⟧⟦9⟧SDK · Next ⟦11⟧⟦12⟧raea/note⟦14⟧⟦15⟧ | 后文: On this page"}
+{"h":"f8f87aefc198","t":"a scene: a dressed, lit place from references or a brief","ctx":"[docs/reference/sdk/brief/index.html] | 前文: Copy | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"6876cde8ad86","t":"a kit: a set of props that belong together, from style references","ctx":"[docs/reference/sdk/brief/index.html] | 前文: Copy | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"ad1d1c737153","t":"brief.ts&#39;s «19» (or a workflow&#39;s steps) as a list, in order","ctx":"[docs/reference/sdk/brief/index.html] | 前文: Copy | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"106118da75f3","t":"raea&#39;s packs by name (packs/index.ts): what each holds a job to","ctx":"[docs/reference/sdk/brief/index.html] | 前文: each kind&#39;s packs, on unless the brief switches them off. Only rules that catch a real | 后文: ⟦0⟧#⟦2⟧Types"}
+{"h":"6b837cd05969","t":"cuts of footage from a client&#39;s brief: the brief as rules («14»)","ctx":"[docs/reference/sdk/brief/index.html] | 前文: Copy | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"21ffd6941cc5","t":"© «271»2026«272» «273»raea«274», the Render Anything Engine (for Anyone)","ctx":"[docs/reference/sdk/brief/index.html] | 前文: ⟦0⟧⟦1⟧Send me raea news: new releases and what&#x27;s new, about once a month. I can unsub | 后文: ⟦0⟧Video editing⟦2⟧⟦3⟧Game dev⟦5⟧⟦6⟧Desktop apps⟦8⟧⟦9⟧Headless⟦11⟧⟦12⟧Claude Code⟦14⟧⟦15⟧L"}
+{"h":"247721d6362f","t":"a shared workflow: its steps in order, each a goal («58» orders them past it)","ctx":"[docs/reference/sdk/brief/index.html] | 前文: Copy | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"aeb27fc3095e","t":"A storyboard or a screenplay (script.ts): scenes, beats, lines, camera and cut.","ctx":"[docs/reference/sdk/brief/index.html] | 前文: Copy | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"b459f7175aee","t":"⟦0⟧«222»⟦2⟧raea⟦4⟧⟦5⟧⟦6⟧Why⟦8⟧⟦9⟧Docs⟦11⟧⟦12⟧«223»⟦14⟧⟦15⟧«224»⟦17⟧⟦18⟧Sign in⟦20⟧","ctx":"[docs/reference/sdk/brief/index.html] | 前文: raea/brief · raea docs | 后文: ⟦1⟧Search the docs⟦3⟧"}
+{"h":"482f6e849258","t":"«8» exports 18 functions, 2 values, 44 types. Source: ⟦1⟧sdk/raea/src/brief.ts⟦3⟧.","ctx":"[docs/reference/sdk/brief/index.html] | 前文: Copy | 后文: ⟦0⟧#⟦2⟧Functions"}
+{"h":"b965bb74adaf","t":"A plan&#39;s value, typed: «32», the brief&#39;s «33» (inline, or a module it imports).","ctx":"[docs/reference/sdk/brief/index.html] | 前文: Copy | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"72dbc6f9ac03","t":"a game exported as a playable ad: «36», both orientations and\nevery network unless it names them","ctx":"[docs/reference/sdk/brief/index.html] | 前文: Copy | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"0f2f3efdcbee","t":"⟦0⟧⟦1⟧«258»Previous · «267»SDK⟦3⟧⟦4⟧raea/app⟦6⟧⟦7⟧⟦8⟧⟦9⟧SDK«268» · Next«259»⟦11⟧⟦12⟧raea/note⟦14⟧⟦15⟧","ctx":"[docs/reference/sdk/brief/index.html] | 前文: its goals, in order ( orders one past another) | 后文: Source: ⟦1⟧docs/manual/reference/sdk/brief.md⟦3⟧"}
+{"h":"43bdaeff48cf","t":"what the packs that need it can&#39;t run without, said by doctor: a name «55» gives that raea hasn&#39;t","ctx":"[docs/reference/sdk/brief/index.html] | 前文: Copy | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"775dcc086768","t":"a goal: one of brief.ts&#39;s «74», with its own checks as functions (Rust reads only their declarations)","ctx":"[docs/reference/sdk/brief/index.html] | 前文: Copy | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"c305096c938d","t":"The specs an agent writes as data: brief, script, taste and an object's parts, checked against raea's schemas.","ctx":"[attr docs/reference/sdk/brief/index.html]"}
+{"h":"81d8b9b84ada","t":"An object&#39;s parts (NAME.parts.ts), written before any geometry: each by name, its level, count and material.","ctx":"[docs/reference/sdk/brief/index.html] | 前文: Copy | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"203fe19bab1b","t":"a shared workflow: its steps, each a goal; a brief imports it as its «152», or as the goals one step of it holds","ctx":"[docs/reference/sdk/brief/index.html] | 前文: Copy | 后文: Field"}
+{"h":"3de7509ab6c6","t":"the packs that hold a goal: its kind&#39;s, its rules&#39; (any goal with rules is held to them), then its switches","ctx":"[docs/reference/sdk/brief/index.html] | 前文: Copy | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"208c1b94d68b","t":"The specs an agent writes as data: brief, script, taste and an object&#x27;s parts, checked against raea&#x27;s schemas.","ctx":"[docs/reference/sdk/brief/index.html] | 前文: raea/brief | 后文: Copy as Markdown"}
+{"h":"696a96b018af","t":"⟦0⟧⟦1⟧Send me raea news: new releases and what&#x27;s new, about once a month. I can unsubscribe at any time.«270» ⟦3⟧Privacy⟦5⟧⟦6⟧","ctx":"[docs/reference/sdk/brief/index.html] | 前文: Sign up | 后文: © 2026 raea , the Render Anything Engine (for Anyone)"}
+{"h":"bfeaed5a807e","t":"A project&#39;s brief (brief.ts): what to make, for whom, the one thing to believe and its deliverables; its «10»\n(one, or a workflow of several) and its «11» (tasks, inline or a module it imports). The one registered root:\nraea runs it, and every raea file in the project is reached from it.","ctx":"[docs/reference/sdk/brief/index.html] | 前文: ⟦0⟧#⟦2⟧Functions | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"3c938ab76919","t":"Taste (taste.ts): standing rules, the person&#39;s, a workspace&#39;s or a project&#39;s. A rule raea can hold the work to\ncarries a check: one of six measured forms («48»), one of raea&#39;s checks by name\n(«49»), or the project&#39;s own by its path from this file («50»), with its «51».\n«52» runs every one that applies.","ctx":"[docs/reference/sdk/brief/index.html] | 前文: Copy | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"90319822bf50","t":"The specs an agent writes as data: brief, script, taste and an object&#39;s parts. A spec is a module whose default export is one of these values; it renders nothing and imports nothing that renders. The types are generated from the Rust schemas (engine/core/facts/src/brief) into brief.gen.ts, so what tsc checks is what raea reads: «6» evaluates the module and Rust validates its default export again.","ctx":"[docs/reference/sdk/brief/index.html] | 前文: ⟦0⟧ View as Markdown⟦2⟧ | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"93f91c43cf83","t":"each kind&#39;s packs, on unless the brief switches them off. Only rules that catch a real fault in that kind of work,\neach run once on a deliverable after its render (12-04, Shane: &quot;fix how every agent checks its work&quot;; round 26&#39;s\nchecks gave 183 findings on 10 cuts, about 10 of them real faults, and the agents spent their 20 minutes on the\nrest). The others stay a brief&#39;s to switch on («61»),\nnever an agent&#39;s loop: voice, reading, quotes. Nothing asks a model&#39;s opinion of the work. The montage pack is gone\n(12-06): a cut&#39;s beats are the agent&#39;s own plan, and a plan graded against itself catches no fault. The hook and\nairgaps packs hold every cut since 12-14 (Shane: a round of street-interview cuts passed with seconds of dead air\nleft in, &quot;just a rough cut&quot;): take() makes a clip tight on its own, so what they find is a real pause left in.","ctx":"[docs/reference/sdk/brief/index.html] | 前文: ⟦0⟧#⟦2⟧Values | 后文: raea&#39;s packs by name (packs/index.ts): what each holds a job to"}
+{"h":"428e17fbdad1","t":"its words","ctx":"[docs/reference/sdk/camera/index.html] | 前文: (required) | 后文: capital height in px at 1080 lines, scaled to the frame (32; at least 22, so it reads)"}
+{"h":"468c8160d0e1","t":"⟦0⟧Hdr⟦2⟧","ctx":"[docs/reference/sdk/camera/index.html] | 前文: ⟦0⟧Canvas3D⟦2⟧ | 后文: ⟦0⟧Label⟦2⟧"}
+{"h":"35cd5d648178","t":"«590»Tools","ctx":"[docs/reference/sdk/camera/index.html] | 前文: ⟦0⟧raea/sprite⟦2⟧ | 后文: ⟦0⟧raea/check⟦2⟧"}
+{"h":"8913eba866ad","t":"⟦0⟧lens⟦2⟧","ctx":"[docs/reference/sdk/camera/index.html] | 前文: ⟦0⟧handheld⟦2⟧ | 后文: ⟦0⟧matchmoveIndex⟦2⟧"}
+{"h":"a7f5ba4505d6","t":"⟦0⟧WALK⟦2⟧","ctx":"[docs/reference/sdk/camera/index.html] | 前文: ⟦0⟧STEP_HZ⟦2⟧ | 后文: ⟦0⟧Types⟦2⟧"}
+{"h":"6b598f406a81","t":"raea/camera","ctx":"[docs/reference/sdk/camera/index.html] | 前文: ⟦0⟧Docs⟦2⟧ ⟦4⟧ SDK⟦6⟧ ⟦8⟧3D⟦10⟧ | 后文: Cameras and the views they make: Camera3d, the Canvas3D a 2D scene draws in, HDR and match"}
+{"h":"e40aa6260c0b","t":"Bevy: «56».","ctx":"[docs/reference/sdk/camera/index.html] | 前文: Bevy&#39;s Hdr: put it inside the ⟦1⟧ to render it to a float target, tone-mapped after, a | 后文: Used in: ⟦1⟧3d/rotate_environment_map⟦3⟧."}
+{"h":"81ee8a1722eb","t":"Bevy: «81».","ctx":"[docs/reference/sdk/camera/index.html] | 前文: the GPU texture&#39;s number | 后文: Prop"}
+{"h":"281e4703db73","t":"⟦0⟧Label⟦2⟧","ctx":"[docs/reference/sdk/camera/index.html] | 前文: ⟦0⟧Hdr⟦2⟧ | 后文: ⟦0⟧Matchmove⟦2⟧"}
+{"h":"2ee8a44d8db7","t":"⟦0⟧Focus⟦2⟧","ctx":"[docs/reference/sdk/camera/index.html] | 前文: ⟦0⟧ClearColorConfig⟦2⟧ | 后文: ⟦0⟧HandheldProfile⟦2⟧"}
+{"h":"0e9e905bde28","t":"Bevy: «434».","ctx":"[docs/reference/sdk/camera/index.html] | 前文: Bevy&#39;s ClearColorConfig. | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"79d5d6c55df8","t":"⟦0⟧LENSES⟦2⟧","ctx":"[docs/reference/sdk/camera/index.html] | 前文: ⟦0⟧LABEL_MIN⟦2⟧ | 后文: ⟦0⟧STEP_HZ⟦2⟧"}
+{"h":"203ad8b05d7d","t":"⟦0⟧focusAt⟦2⟧","ctx":"[docs/reference/sdk/camera/index.html] | 前文: ⟦0⟧checkMatchmove⟦2⟧ | 后文: ⟦0⟧handheld⟦2⟧"}
+{"h":"549293383507","t":"⟦0⟧STEP_HZ⟦2⟧","ctx":"[docs/reference/sdk/camera/index.html] | 前文: ⟦0⟧LENSES⟦2⟧ | 后文: ⟦0⟧WALK⟦2⟧"}
+{"h":"5eac58f32427","t":"⟦0⟧Camera3d⟦2⟧","ctx":"[docs/reference/sdk/camera/index.html] | 前文: ⟦0⟧Components⟦2⟧ | 后文: ⟦0⟧Canvas3D⟦2⟧"}
+{"h":"ba97a73c7b12","t":"⟦0⟧handheld⟦2⟧","ctx":"[docs/reference/sdk/camera/index.html] | 前文: ⟦0⟧focusAt⟦2⟧ | 后文: ⟦0⟧lens⟦2⟧"}
+{"h":"e28e632a8009","t":"⟦0⟧shotMove⟦2⟧","ctx":"[docs/reference/sdk/camera/index.html] | 前文: ⟦0⟧matchmoveView⟦2⟧ | 后文: ⟦0⟧walkPath⟦2⟧"}
+{"h":"f54a64ed1b13","t":"⟦0⟧walkPath⟦2⟧","ctx":"[docs/reference/sdk/camera/index.html] | 前文: ⟦0⟧shotMove⟦2⟧ | 后文: ⟦0⟧Values⟦2⟧"}
+{"h":"d560b97ac799","t":"⟦0⟧MoveKind⟦2⟧","ctx":"[docs/reference/sdk/camera/index.html] | 前文: ⟦0⟧MatchmoveState⟦2⟧ | 后文: ⟦0⟧Projection⟦2⟧"}
+{"h":"e7ebb4cd8884","t":"⟦0⟧ShotMove⟦2⟧","ctx":"[docs/reference/sdk/camera/index.html] | 前文: ⟦0⟧Projection⟦2⟧ | 后文: Back to top"}
+{"h":"9b55c0236f9e","t":"«585»Start here","ctx":"[docs/reference/sdk/camera/index.html] | 前文: ⟦0⟧Overview⟦2⟧ | 后文: ⟦0⟧raea⟦2⟧"}
+{"h":"cfb7d81f7f43","t":"«59» (required)","ctx":"[docs/reference/sdk/camera/index.html] | 前文: What it does | 后文: the point it names, in metres in the world: give the part&#39;s top, so the words stand cl"}
+{"h":"c5a18eabafd5","t":"«61» (required)","ctx":"[docs/reference/sdk/camera/index.html] | 前文: the point it names, in metres in the world: give the part&#39;s top, so the words stand cl | 后文: the shot&#39;s camera: the props its Camera3d is given ( ), so the label follows it exactl"}
+{"h":"c78dae05df8c","t":"⟦0⟧LABEL_MIN⟦2⟧","ctx":"[docs/reference/sdk/camera/index.html] | 前文: ⟦0⟧Values⟦2⟧ | 后文: ⟦0⟧LENSES⟦2⟧"}
+{"h":"7b40532ef167","t":"⟦0⟧CameraKey⟦2⟧","ctx":"[docs/reference/sdk/camera/index.html] | 前文: ⟦0⟧Camera3dProps⟦2⟧ | 后文: ⟦0⟧CameraPath⟦2⟧"}
+{"h":"507f42a78b26","t":"«421» (required)","ctx":"[docs/reference/sdk/camera/index.html] | 前文: What it is | 后文: the viewport&#39;s top-left corner, in px"}
+{"h":"362f39635e58","t":"«423» (required)","ctx":"[docs/reference/sdk/camera/index.html] | 前文: the viewport&#39;s top-left corner, in px | 后文: the viewport&#39;s width and height, in px"}
+{"h":"f27c48c2b54a","t":"«448» (required)","ctx":"[docs/reference/sdk/camera/index.html] | 前文: What it is | 后文: seconds into the clip"}
+{"h":"3176b052fa08","t":"«450» (required)","ctx":"[docs/reference/sdk/camera/index.html] | 前文: seconds into the clip | 后文: where the camera is, in the solved world (metres)"}
+{"h":"5783de6c3a14","t":"«452» (required)","ctx":"[docs/reference/sdk/camera/index.html] | 前文: where the camera is, in the solved world (metres) | 后文: camera to world, [x, y, z, w]; the camera looks down its -Z with +Y up"}
+{"h":"d1a7a42990cb","t":"«454» (required)","ctx":"[docs/reference/sdk/camera/index.html] | 前文: camera to world, [x, y, z, w]; the camera looks down its -Z with +Y up | 后文: false: COLMAP didn&#39;t register this frame and its pose was interpolated"}
+{"h":"664fe6694c86","t":"«457» (required)","ctx":"[docs/reference/sdk/camera/index.html] | 前文: What it is | 后文: the footage: staticFile(&quot;clip.mp4&quot;)"}
+{"h":"ca2420cba53a","t":"«488» (required)","ctx":"[docs/reference/sdk/camera/index.html] | 前文: &quot;sfm&quot;: a full solve with structure; &quot;rotation&quot;: the camera only turns  | 后文: the footage&#39;s size in pixels, and its frame rate"}
+{"h":"4350b7e40e44","t":"«490» (required)","ctx":"[docs/reference/sdk/camera/index.html] | 前文: the footage&#39;s size in pixels, and its frame rate | 后文: the footage&#39;s height in pixels"}
+{"h":"e80b3f1af8a0","t":"«492» (required)","ctx":"[docs/reference/sdk/camera/index.html] | 前文: the footage&#39;s height in pixels | 后文: the footage&#39;s frame rate"}
+{"h":"32209f82ca59","t":"«494» (required)","ctx":"[docs/reference/sdk/camera/index.html] | 前文: the footage&#39;s frame rate | 后文: where in the clip the solve starts, seconds"}
+{"h":"c6ade3e036c0","t":"«496» (required)","ctx":"[docs/reference/sdk/camera/index.html] | 前文: where in the clip the solve starts, seconds | 后文: how long it runs, seconds"}
+{"h":"695e32178025","t":"«498» (required)","ctx":"[docs/reference/sdk/camera/index.html] | 前文: how long it runs, seconds | 后文: how many frames it solved"}
+{"h":"84290c73cfa4","t":"«500» (required)","ctx":"[docs/reference/sdk/camera/index.html] | 前文: how many frames it solved | 后文: vertical field of view, degrees; focal length in pixels; the lens&#39;s radial distortion"}
+{"h":"f9bc4b447147","t":"«502» (required)","ctx":"[docs/reference/sdk/camera/index.html] | 前文: vertical field of view, degrees; focal length in pixels; the lens&#39;s radial distortion | 后文: the focal length in pixels, at the footage&#39;s full size"}
+{"h":"ea03afe9461b","t":"«504» (required)","ctx":"[docs/reference/sdk/camera/index.html] | 前文: the focal length in pixels, at the footage&#39;s full size | 后文: the lens&#39;s radial distortion"}
+{"h":"6a9cd9ae557a","t":"«506» (required)","ctx":"[docs/reference/sdk/camera/index.html] | 前文: the lens&#39;s radial distortion | 后文: how many frames COLMAP registered; the rest were interpolated"}
+{"h":"78278cfcfc93","t":"«508» (required)","ctx":"[docs/reference/sdk/camera/index.html] | 前文: how many frames COLMAP registered; the rest were interpolated | 后文: mean reprojection error in pixels (null without structure)"}
+{"h":"281405915458","t":"«510» (required)","ctx":"[docs/reference/sdk/camera/index.html] | 前文: mean reprojection error in pixels (null without structure) | 后文: the camera&#39;s height over the ground, metres, that set the world&#39;s scale"}
+{"h":"258f7cbd54e6","t":"«512» (required)","ctx":"[docs/reference/sdk/camera/index.html] | 前文: the camera&#39;s height over the ground, metres, that set the world&#39;s scale | 后文: the camera a frame"}
+{"h":"c451a25c88a5","t":"«514» (required)","ctx":"[docs/reference/sdk/camera/index.html] | 前文: the camera a frame | 后文: the sparse points, in the solved world"}
+{"h":"4a8929d4aa0f","t":"«516» (required)","ctx":"[docs/reference/sdk/camera/index.html] | 前文: the sparse points, in the solved world | 后文: the ground plane: its height (0) and normal (+Y)"}
+{"h":"232dadc739e0","t":"«518» (required)","ctx":"[docs/reference/sdk/camera/index.html] | 前文: the ground plane: its height (0) and normal (+Y) | 后文: the subject&#39;s cut-outs, a path with %04d for the frame (1-based), or null"}
+{"h":"d9fda1d40023","t":"«520» (required)","ctx":"[docs/reference/sdk/camera/index.html] | 前文: the subject&#39;s cut-outs, a path with %04d for the frame (1-based), or null | 后文: what the solver noticed: fallbacks, an assumed field of view, interpolated frames"}
+{"h":"0c8dc92fe556","t":"«523» (required)","ctx":"[docs/reference/sdk/camera/index.html] | 前文: What it is | 后文: the solve it draws from"}
+{"h":"6b93c41b3b24","t":"«525» (required)","ctx":"[docs/reference/sdk/camera/index.html] | 前文: the solve it draws from | 后文: the solve&#39;s frame shown now (0-based), and the clip&#39;s time"}
+{"h":"539aa25096db","t":"«527» (required)","ctx":"[docs/reference/sdk/camera/index.html] | 前文: the solve&#39;s frame shown now (0-based), and the clip&#39;s time | 后文: the clip&#39;s time at this frame, seconds"}
+{"h":"39ff6bb27d97","t":"«529» (required)","ctx":"[docs/reference/sdk/camera/index.html] | 前文: the clip&#39;s time at this frame, seconds | 后文: the solve&#39;s camera for this frame"}
+{"h":"4039f3c4f278","t":"«531» (required)","ctx":"[docs/reference/sdk/camera/index.html] | 前文: the solve&#39;s camera for this frame | 后文: where a point of the solved world lands in the composition, in pixels ([x, y], and its dis"}
+{"h":"0f2c9c5f73e6","t":"⟦0⟧cameraPath⟦2⟧","ctx":"[docs/reference/sdk/camera/index.html] | 前文: ⟦0⟧Functions⟦2⟧ | 后文: ⟦0⟧checkMatchmove⟦2⟧"}
+{"h":"bc82294cea93","t":"⟦0⟧CameraPath⟦2⟧","ctx":"[docs/reference/sdk/camera/index.html] | 前文: ⟦0⟧CameraKey⟦2⟧ | 后文: ⟦0⟧CameraPose⟦2⟧"}
+{"h":"46900c1ba15a","t":"⟦0⟧CameraPose⟦2⟧","ctx":"[docs/reference/sdk/camera/index.html] | 前文: ⟦0⟧CameraPath⟦2⟧ | 后文: ⟦0⟧CameraVec3⟦2⟧"}
+{"h":"8d077660d07b","t":"⟦0⟧CameraVec3⟦2⟧","ctx":"[docs/reference/sdk/camera/index.html] | 前文: ⟦0⟧CameraPose⟦2⟧ | 后文: ⟦0⟧CameraViewport⟦2⟧"}
+{"h":"77b398ca4646","t":"⟦0⟧LabelProps⟦2⟧","ctx":"[docs/reference/sdk/camera/index.html] | 前文: ⟦0⟧LabelCamera⟦2⟧ | 后文: ⟦0⟧MatchmoveCamera⟦2⟧"}
+{"h":"7bed94ae4bf8","t":"⟦0⟧Projection⟦2⟧","ctx":"[docs/reference/sdk/camera/index.html] | 前文: ⟦0⟧MoveKind⟦2⟧ | 后文: ⟦0⟧ShotMove⟦2⟧"}
+{"h":"4cae6d910de7","t":"⟦0⟧TextureView⟦2⟧","ctx":"[docs/reference/sdk/camera/index.html] | 前文: ⟦0⟧Matchmove⟦2⟧ | 后文: ⟦0⟧Hooks⟦2⟧"}
+{"h":"f363c654c043","t":"⟦0⟧LabelCamera⟦2⟧","ctx":"[docs/reference/sdk/camera/index.html] | 前文: ⟦0⟧HandheldProfile⟦2⟧ | 后文: ⟦0⟧LabelProps⟦2⟧"}
+{"h":"e3ba12ceecda","t":"⟦0⟧Camera3dProps⟦2⟧","ctx":"[docs/reference/sdk/camera/index.html] | 前文: ⟦0⟧Types⟦2⟧ | 后文: ⟦0⟧CameraKey⟦2⟧"}
+{"h":"9887209eb435","t":"«586»Time and motion","ctx":"[docs/reference/sdk/camera/index.html] | 前文: ⟦0⟧raea/note⟦2⟧ | 后文: ⟦0⟧raea/time⟦2⟧"}
+{"h":"9aadac516644","t":"⟦0⟧CameraViewport⟦2⟧","ctx":"[docs/reference/sdk/camera/index.html] | 前文: ⟦0⟧CameraVec3⟦2⟧ | 后文: ⟦0⟧Canvas3DProps⟦2⟧"}
+{"h":"d784fffeebfc","t":"«602»Copy as Markdown","ctx":"[docs/reference/sdk/camera/index.html] | 前文: Cameras and the views they make: Camera3d, the Canvas3D a 2D scene draws in, HDR and match | 后文: ⟦0⟧ View as Markdown⟦2⟧"}
+{"h":"d73be73478d6","t":"⟦0⟧HandheldProfile⟦2⟧","ctx":"[docs/reference/sdk/camera/index.html] | 前文: ⟦0⟧Focus⟦2⟧ | 后文: ⟦0⟧LabelCamera⟦2⟧"}
+{"h":"9fd7c4d493a5","t":"⟦0⟧ClearColorConfig⟦2⟧","ctx":"[docs/reference/sdk/camera/index.html] | 前文: ⟦0⟧Canvas3DProps⟦2⟧ | 后文: ⟦0⟧Focus⟦2⟧"}
+{"h":"6b94441684f5","t":"raea/camera · raea docs","ctx":"[docs/reference/sdk/camera/index.html] | 后文: ⟦0⟧ ⟦2⟧raea⟦4⟧⟦5⟧⟦6⟧Why⟦8⟧⟦9⟧Docs⟦11⟧⟦12⟧ ⟦14⟧⟦15⟧ ⟦17⟧⟦18⟧Sign in⟦20⟧"}
+{"h":"ef73a410a2b8","t":"⟦0⟧⟦1⟧⟦2⟧raea/camera⟦4⟧","ctx":"[docs/reference/sdk/camera/index.html] | 前文: ⟦0⟧raea/3d⟦2⟧ | 后文: ⟦0⟧raea/light⟦2⟧"}
+{"h":"0f6d2acb9291","t":"Bevy: «15», «16», «17».","ctx":"[docs/reference/sdk/camera/index.html] | 前文: Bevy&#39;s Camera3d with its Transform and Projection: it looks along its -Z, +Y up, as Be | 后文: Prop"}
+{"h":"9bec40e6357a","t":"raea/camera · raea docs","ctx":"[attr docs/reference/sdk/camera/index.html]"}
+{"h":"25e2d6ae56e0","t":"«587»Video, sound and text","ctx":"[docs/reference/sdk/camera/index.html] | 前文: ⟦0⟧raea/hold⟦2⟧ | 后文: ⟦0⟧raea/video⟦2⟧"}
+{"h":"1c37a03cc809","t":"Where the lens is focused.","ctx":"[docs/reference/sdk/camera/index.html] | 前文: Copy | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"7cdef2b3da33","t":"⟦0⟧«603»View as Markdown⟦2⟧","ctx":"[docs/reference/sdk/camera/index.html] | 前文: Copy as Markdown | 后文: is Bevy&#39;s 3D camera: a transform, a projection and what it renders to. is the stage a "}
+{"h":"0de7a70ab82b","t":"the GPU texture&#39;s number","ctx":"[docs/reference/sdk/camera/index.html] | 前文: Takes ⟦1⟧ ⟦3⟧&#39;s props. | 后文: Bevy: ."}
+{"h":"f474c986c1ac","t":"Bevy&#39;s ClearColorConfig.","ctx":"[docs/reference/sdk/camera/index.html] | 前文: the 3D scene: cameras, lights and parts | 后文: Bevy: ."}
+{"h":"3103c04ecd04","t":"⟦0⟧⟦1⟧«572»⟦3⟧Introduction⟦5⟧","ctx":"[docs/reference/sdk/camera/index.html] | 前文: ⟦1⟧Search the docs⟦3⟧ | 后文: ⟦0⟧ ⟦2⟧⟦3⟧Start⟦5⟧⟦6⟧4⟦8⟧"}
+{"h":"26e7cf0dff2e","t":"Takes ⟦1⟧«54»⟦3⟧&#39;s props.","ctx":"[docs/reference/sdk/camera/index.html] | 前文: Without `layered` it is its children, as written straight in the page. | 后文: Bevy&#39;s Hdr: put it inside the ⟦1⟧ to render it to a float target, tone-mapped after, a"}
+{"h":"cca205754e08","t":"Takes ⟦1⟧«79»⟦3⟧&#39;s props.","ctx":"[docs/reference/sdk/camera/index.html] | 前文: Footage with real 3D standing in it: the clip behind, its camera solved and followed, the  | 后文: the GPU texture&#39;s number"}
+{"h":"8ef3e792a065","t":"«571»⟦1⟧Search the docs⟦3⟧«566»","ctx":"[docs/reference/sdk/camera/index.html] | 前文: ⟦0⟧ ⟦2⟧raea⟦4⟧⟦5⟧⟦6⟧Why⟦8⟧⟦9⟧Docs⟦11⟧⟦12⟧ ⟦14⟧⟦15⟧ ⟦17⟧⟦18⟧Sign in⟦20⟧ | 后文: ⟦0⟧⟦1⟧ ⟦3⟧Introduction⟦5⟧"}
+{"h":"464cfbff0aa7","t":"⟦0⟧llms.txt⟦2⟧⟦3⟧GitHub«595»⟦5⟧","ctx":"[docs/reference/sdk/camera/index.html] | 前文: ⟦0⟧ ⟦2⟧⟦3⟧What&#x27;s new⟦5⟧⟦6⟧17⟦8⟧ | 后文: ⟦1⟧SDK / ⟦3⟧raea/camera⟦5⟧⟦6⟧"}
+{"h":"6e6e2e952209","t":"⟦0⟧«581»⟦2⟧⟦3⟧CLI⟦5⟧⟦6⟧59⟦8⟧«582»","ctx":"[docs/reference/sdk/camera/index.html] | 前文: ⟦0⟧The storage, search and review API⟦2⟧ | 后文: ⟦0⟧ ⟦2⟧⟦3⟧SDK⟦5⟧⟦6⟧31⟦8⟧"}
+{"h":"512d05d11ab0","t":"⟦0⟧«583»⟦2⟧⟦3⟧SDK⟦5⟧⟦6⟧31⟦8⟧«584»","ctx":"[docs/reference/sdk/camera/index.html] | 前文: ⟦0⟧ ⟦2⟧⟦3⟧CLI⟦5⟧⟦6⟧59⟦8⟧ | 后文: ⟦0⟧Overview⟦2⟧"}
+{"h":"653779bae97a","t":"⟦0⟧«573»⟦2⟧⟦3⟧Start⟦5⟧⟦6⟧4⟦8⟧«574»","ctx":"[docs/reference/sdk/camera/index.html] | 前文: ⟦0⟧⟦1⟧ ⟦3⟧Introduction⟦5⟧ | 后文: ⟦0⟧Install raea⟦2⟧"}
+{"h":"bb066f19762c","t":"A camera path built by cameraPath.","ctx":"[docs/reference/sdk/camera/index.html] | 前文: Copy | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"309d01365c6c","t":"⟦0⟧This page&#x27;s source«606»⟦2⟧","ctx":"[docs/reference/sdk/camera/index.html] | 前文: Back to top | 后文: raea news"}
+{"h":"9059f063cac1","t":"⟦0⟧«579»⟦2⟧⟦3⟧Guides⟦5⟧⟦6⟧6⟦8⟧«580»","ctx":"[docs/reference/sdk/camera/index.html] | 前文: ⟦0⟧Workspaces and projects⟦2⟧ | 后文: ⟦0⟧Captions and cues on words⟦2⟧"}
+{"h":"5bb576626bed","t":"⟦0⟧«577»⟦2⟧⟦3⟧Concepts⟦5⟧⟦6⟧3⟦8⟧«578»","ctx":"[docs/reference/sdk/camera/index.html] | 前文: ⟦0⟧ ⟦2⟧⟦3⟧Tutorials⟦5⟧⟦6⟧13⟦8⟧ | 后文: ⟦0⟧Compositions and frames⟦2⟧"}
+{"h":"6b96a3668a1d","t":"The focal lengths a lens chart shows.","ctx":"[docs/reference/sdk/camera/index.html] | 前文: The least capital height a Label takes, in px at 1080 lines (SG10&#39;s floor for words th | 后文: A walker&#39;s steps, and the sway at half of it (one foot then the other). Every motion h"}
+{"h":"2f8b067db383","t":"What «485» writes and ⟦1⟧ draws from.","ctx":"[docs/reference/sdk/camera/index.html] | 前文: the 3D that stands in the shot, in the solved world | 后文: Field"}
+{"h":"decc2538dece","t":"⟦0⟧«591»⟦2⟧⟦3⟧Reference⟦5⟧⟦6⟧1⟦8⟧«592»","ctx":"[docs/reference/sdk/camera/index.html] | 前文: ⟦0⟧raea/remote⟦2⟧ | 后文: ⟦0⟧ ⟦2⟧⟦3⟧What&#x27;s new⟦5⟧⟦6⟧17⟦8⟧"}
+{"h":"d94ff5be3cf7","t":"⟦0⟧«575»⟦2⟧⟦3⟧Tutorials⟦5⟧⟦6⟧13⟦8⟧«576»","ctx":"[docs/reference/sdk/camera/index.html] | 前文: ⟦0⟧How an agent should use raea⟦2⟧ | 后文: ⟦0⟧ ⟦2⟧⟦3⟧Concepts⟦5⟧⟦6⟧3⟦8⟧"}
+{"h":"e8e874a860e6","t":"«596»«597»⟦1⟧SDK / ⟦3⟧raea/camera⟦5⟧⟦6⟧","ctx":"[docs/reference/sdk/camera/index.html] | 前文: ⟦0⟧llms.txt⟦2⟧⟦3⟧GitHub ⟦5⟧ | 后文: ⟦0⟧Docs⟦2⟧ ⟦4⟧ SDK⟦6⟧ ⟦8⟧3D⟦10⟧"}
+{"h":"07dfdea65224","t":"The props of ⟦1⟧«411»⟦3⟧, tabled there.","ctx":"[docs/reference/sdk/camera/index.html] | 前文: ⟦0⟧#⟦2⟧Types | 后文: A key of a camera path: where the camera is at a frame, and what it looks at."}
+{"h":"b0253eac8e31","t":"The props of ⟦1⟧«446»⟦3⟧, tabled there.","ctx":"[docs/reference/sdk/camera/index.html] | 前文: Label&#39;s props: page type that points at a 3D part. | 后文: Field"}
+{"h":"f293d5afe0ee","t":"where the camera stands and faces («20»)","ctx":"[docs/reference/sdk/camera/index.html] | 前文: What it does | 后文: perspective (the default) or orthographic, as Bevy&#39;s Projection"}
+{"h":"dcff63ccbbd2","t":"Used in: ⟦1⟧3d/rotate_environment_map⟦3⟧.","ctx":"[docs/reference/sdk/camera/index.html] | 前文: Bevy: . | 后文: Page type that names a 3D part: drawn over the frame where the part&#39;s point lands thro"}
+{"h":"9a9329964696","t":"the viewport&#39;s top-left corner, in px","ctx":"[docs/reference/sdk/camera/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"8826855f59b1","t":"the viewport&#39;s width and height, in px","ctx":"[docs/reference/sdk/camera/index.html] | 前文: (required) | 后文: Field"}
+{"h":"94decd4039af","t":"⟦0⟧Docs⟦2⟧«599»⟦4⟧«600»SDK⟦6⟧«601»⟦8⟧3D⟦10⟧","ctx":"[docs/reference/sdk/camera/index.html] | 前文: ⟦1⟧SDK / ⟦3⟧raea/camera⟦5⟧⟦6⟧ | 后文: raea/camera"}
+{"h":"fffbdb2dbf19","t":"⟦0⟧«593»⟦2⟧⟦3⟧What&#x27;s new⟦5⟧⟦6⟧17⟦8⟧«594»","ctx":"[docs/reference/sdk/camera/index.html] | 前文: ⟦0⟧ ⟦2⟧⟦3⟧Reference⟦5⟧⟦6⟧1⟦8⟧ | 后文: ⟦0⟧llms.txt⟦2⟧⟦3⟧GitHub ⟦5⟧"}
+{"h":"401486feb324","t":"the words&#39; and the line&#39;s colour (white)","ctx":"[docs/reference/sdk/camera/index.html] | 前文: a line from the words to a dot on the point (true) | 后文: more style for the words: font, weight, a background, padding"}
+{"h":"eca15845f7ad","t":"a line from the words to a dot on the point (true)","ctx":"[docs/reference/sdk/camera/index.html] | 前文: the words&#39; distance from the point, in px at 1080 lines (40) | 后文: the words&#39; and the line&#39;s colour (white)"}
+{"h":"faaaec87ff68","t":"Label&#39;s props: page type that points at a 3D part.","ctx":"[docs/reference/sdk/camera/index.html] | 前文: its perspective (fov in radians, Bevy&#39;s default π/4) or orthographic view, as its Came | 后文: The props of ⟦1⟧ ⟦3⟧, tabled there."}
+{"h":"7efd4c664440","t":"Source:«615» ⟦1⟧docs/manual/reference/sdk/camera.md⟦3⟧","ctx":"[docs/reference/sdk/camera/index.html] | 前文: ⟦0⟧⟦1⟧ Previous · SDK⟦3⟧⟦4⟧raea/3d⟦6⟧⟦7⟧⟦8⟧⟦9⟧SDK · Next ⟦11⟧⟦12⟧raea/light⟦14⟧⟦15⟧ | 后文: On this page"}
+{"h":"2e5a5dea37fe","t":"where the camera stands and faces, as its Camera3d has it","ctx":"[docs/reference/sdk/camera/index.html] | 前文: What it is | 后文: its perspective (fov in radians, Bevy&#39;s default π/4) or orthographic view, as its Came"}
+{"h":"071ec69cc137","t":"a solve to draw from instead of solving («473», imported)","ctx":"[docs/reference/sdk/camera/index.html] | 前文: frames of smoothing on the solved path (1 by default; 0 for none) | 后文: when the frame&#39;s shape isn&#39;t the footage&#39;s (9:16 from 16:9), where the frame s"}
+{"h":"dcd5b71ce412","t":"which way the words stand from the point (&quot;above&quot;)","ctx":"[docs/reference/sdk/camera/index.html] | 前文: capital height in px at 1080 lines, scaled to the frame (32; at least 22, so it reads) | 后文: the words&#39; distance from the point, in px at 1080 lines (40)"}
+{"h":"db7920bb749a","t":"more style for the words: font, weight, a background, padding","ctx":"[docs/reference/sdk/camera/index.html] | 前文: the words&#39; and the line&#39;s colour (white) | 后文: Footage with real 3D standing in it: the clip behind, its camera solved and followed, the "}
+{"h":"f1d97d0d5d9d","t":"components on the camera: post effects, tone mapping, a skybox","ctx":"[docs/reference/sdk/camera/index.html] | 前文: the built-in passes this camera keeps, by name: one left out is off whatever the preset or | 后文: Used in: ⟦1⟧3d/3d_scene⟦3⟧, ⟦5⟧3d/3d_shapes⟦7⟧, ⟦9⟧3d/3d_viewport_to_world⟦11⟧, ⟦13⟧3d/ani"}
+{"h":"d74eaaf3cd4d","t":"the words&#39; distance from the point, in px at 1080 lines (40)","ctx":"[docs/reference/sdk/camera/index.html] | 前文: which way the words stand from the point (&quot;above&quot;) | 后文: a line from the words to a dot on the point (true)"}
+{"h":"b5f51bc5341d","t":"perspective (the default) or orthographic, as Bevy&#39;s Projection","ctx":"[docs/reference/sdk/camera/index.html] | 前文: where the camera stands and faces ( ) | 后文: Bevy&#39;s RenderLayers on the camera: it draws only the parts on these layers (a Mesh3d&#"}
+{"h":"805b887f095e","t":"the id a system lists the Image under in the App&#39;s PageTextures","ctx":"[docs/reference/sdk/camera/index.html] | 前文: (required) | 后文: Also takes the props of ( , , , , , , , , , , ); ( , , , , , , , , , , , , , , , , , , , ,"}
+{"h":"1fc586d7aecb","t":"The camera a Label projects through: the props its Camera3d is given.","ctx":"[docs/reference/sdk/camera/index.html] | 前文: Copy | 后文: Field"}
+{"h":"59295cdef5bf","t":"© «617»2026«618» «619»raea«620», the Render Anything Engine (for Anyone)","ctx":"[docs/reference/sdk/camera/index.html] | 前文: ⟦0⟧⟦1⟧Send me raea news: new releases and what&#x27;s new, about once a month. I can unsub | 后文: ⟦0⟧Video editing⟦2⟧⟦3⟧Game dev⟦5⟧⟦6⟧Desktop apps⟦8⟧⟦9⟧Headless⟦11⟧⟦12⟧Claude Code⟦14⟧⟦15⟧L"}
+{"h":"fb51b8d4f3c7","t":"Bevy&#39;s Viewport on a Camera, its depth range Bevy&#39;s default 0..1.","ctx":"[docs/reference/sdk/camera/index.html] | 前文: Copy | 后文: Field"}
+{"h":"e3691c3f4d71","t":"A key of a camera path: where the camera is at a frame, and what it looks at.","ctx":"[docs/reference/sdk/camera/index.html] | 前文: The props of ⟦1⟧ ⟦3⟧, tabled there. | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"fbbe766c2c33","t":"⟦0⟧«568»⟦2⟧raea⟦4⟧⟦5⟧⟦6⟧Why⟦8⟧⟦9⟧Docs⟦11⟧⟦12⟧«569»⟦14⟧⟦15⟧«570»⟦17⟧⟦18⟧Sign in⟦20⟧","ctx":"[docs/reference/sdk/camera/index.html] | 前文: raea/camera · raea docs | 后文: ⟦1⟧Search the docs⟦3⟧"}
+{"h":"fc218598487c","t":"Bevy&#39;s Projection enum, as it reflects: fov in radians (Bevy&#39;s default PI/4).","ctx":"[docs/reference/sdk/camera/index.html] | 前文: Copy | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"f9339de48b3e","t":"capital height in px at 1080 lines, scaled to the frame (32; at least 22, so it reads)","ctx":"[docs/reference/sdk/camera/index.html] | 前文: its words | 后文: which way the words stand from the point (&quot;above&quot;)"}
+{"h":"dbc6842f5732","t":"The vertical field of view (degrees) of a focal length on a full-frame (36 x 24 mm) sensor.","ctx":"[docs/reference/sdk/camera/index.html] | 前文: Copy | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"839398a8262c","t":"Where the camera is at a frame, what it looks at and its vertical field of view in degrees.","ctx":"[docs/reference/sdk/camera/index.html] | 前文: Copy | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"c7d8a431bb0f","t":"The focal distance (metres from the camera) at a frame: a DepthOfField&#39;s focal_distance.","ctx":"[docs/reference/sdk/camera/index.html] | 前文: Copy | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"071c292a2594","t":"the shot&#39;s camera: the props its Camera3d is given («63»), so the label follows it exactly","ctx":"[docs/reference/sdk/camera/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"7c63741028f9","t":"A move: where the camera starts, what it looks at, and how it moves over «538» from frame «539».","ctx":"[docs/reference/sdk/camera/index.html] | 前文: Copy | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"b54d133c8e90","t":"The least capital height a Label takes, in px at 1080 lines (SG10&#39;s floor for words that read).","ctx":"[docs/reference/sdk/camera/index.html] | 前文: ⟦0⟧#⟦2⟧Values | 后文: The focal lengths a lens chart shows."}
+{"h":"418db7a0cd7f","t":"A crew&#39;s move as a camera path. Each eases out of its start and into its end, and never lurches.","ctx":"[docs/reference/sdk/camera/index.html] | 前文: Copy | 后文: ⟦0⟧TSX⟦2⟧"}
+{"h":"a79b1a0db706","t":"Bevy&#39;s Camera order: a camera with a higher one draws after (over) those with lower; 0 by default","ctx":"[docs/reference/sdk/camera/index.html] | 前文: Bevy&#39;s RenderLayers on the camera: it draws only the parts on these layers (a Mesh3d&# | 后文: Bevy&#39;s ClearColorConfig: &quot;Default&quot; (the clear colour), &quot;None&quot; (dra"}
+{"h":"2b646821f7ad","t":"its perspective (fov in radians, Bevy&#39;s default π/4) or orthographic view, as its Camera3d has it","ctx":"[docs/reference/sdk/camera/index.html] | 前文: where the camera stands and faces, as its Camera3d has it | 后文: Label&#39;s props: page type that points at a 3D part."}
+{"h":"3e31873e41d0","t":"⟦0⟧⟦1⟧«604»Previous · «613»SDK⟦3⟧⟦4⟧raea/3d⟦6⟧⟦7⟧⟦8⟧⟦9⟧SDK«614» · Next«605»⟦11⟧⟦12⟧raea/light⟦14⟧⟦15⟧","ctx":"[docs/reference/sdk/camera/index.html] | 前文: Copy | 后文: Source: ⟦1⟧docs/manual/reference/sdk/camera.md⟦3⟧"}
+{"h":"3d6951d15234","t":"the point it names, in metres in the world: give the part&#39;s top, so the words stand clear above it","ctx":"[docs/reference/sdk/camera/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"7249f61acec1","t":"Cameras and the views they make: Camera3d, the Canvas3D a 2D scene draws in, HDR and matchmoved cameras.","ctx":"[docs/reference/sdk/camera/index.html] | 前文: raea/camera | 后文: Copy as Markdown"}
+{"h":"3180cf612ee4","t":"Bevy&#39;s Camera3d with its Transform and Projection: it looks along its -Z, +Y up, as Bevy&#39;s cameras do.","ctx":"[docs/reference/sdk/camera/index.html] | 前文: ⟦0⟧#⟦2⟧Components | 后文: Bevy: , , ."}
+{"h":"c27e042a8a9d","t":"A walker&#39;s steps, and the sway at half of it (one foot then the other). Every motion here is at or under STEP.","ctx":"[docs/reference/sdk/camera/index.html] | 前文: The focal lengths a lens chart shows. | 后文: A walkthrough&#39;s pace and eye height, as AnyShot&#39;s shot language keeps them: a pers"}
+{"h":"c7ffafc2397b","t":"A walkthrough&#39;s pace and eye height, as AnyShot&#39;s shot language keeps them: a person walking a set slowly.","ctx":"[docs/reference/sdk/camera/index.html] | 前文: A walker&#39;s steps, and the sway at half of it (one foot then the other). Every motion h | 后文: ⟦0⟧#⟦2⟧Types"}
+{"h":"ceae7b8492e0","t":"Bevy&#39;s RenderLayers on the camera: it draws only the parts on these layers (a Mesh3d&#39;s «25»; [0] by default)","ctx":"[docs/reference/sdk/camera/index.html] | 前文: perspective (the default) or orthographic, as Bevy&#39;s Projection | 后文: Bevy&#39;s Camera order: a camera with a higher one draws after (over) those with lower; 0"}
+{"h":"ff860765979a","t":"⟦0⟧⟦1⟧Send me raea news: new releases and what&#x27;s new, about once a month. I can unsubscribe at any time.«616» ⟦3⟧Privacy⟦5⟧⟦6⟧","ctx":"[docs/reference/sdk/camera/index.html] | 前文: Sign up | 后文: © 2026 raea , the Render Anything Engine (for Anyone)"}
+{"h":"d40f12432bc3","t":"«12» exports 6 components, 1 hook, 9 functions, 4 values, 19 types. Bevy&#39;s counterpart: «13». Source: ⟦1⟧sdk/raea/src/camera.ts⟦3⟧.","ctx":"[docs/reference/sdk/camera/index.html] | 前文: Copy | 后文: ⟦0⟧#⟦2⟧Components"}
+{"h":"5b0d0a001919","t":"Bevy&#39;s Viewport: the camera draws into this region of the window only, «32» from its top left and «33» big (whole px, at a scale factor of 1)","ctx":"[docs/reference/sdk/camera/index.html] | 前文: Bevy&#39;s ClearColorConfig: &quot;Default&quot; (the clear colour), &quot;None&quot; (dra | 后文: Bevy&#39;s Camera is_active: false and it draws nothing this frame, its lens and ambient w"}
+{"h":"917f946eb037","t":"Bevy&#39;s ClearColorConfig: &quot;Default&quot; (the clear colour), &quot;None&quot; (drawn over what the cameras before it drew, as a second pass), or { Custom: colour }","ctx":"[docs/reference/sdk/camera/index.html] | 前文: Bevy&#39;s Camera order: a camera with a higher one draws after (over) those with lower; 0 | 后文: Bevy&#39;s Viewport: the camera draws into this region of the window only, from its top le"}
+{"h":"3c79422d4062","t":"Only for «53»: the 3D is drawn in the page&#39;s order, at the box of the nearest positioned element around it\n(the whole frame when there&#39;s none; B3 H7), at that box&#39;s size and aspect:","ctx":"[docs/reference/sdk/camera/index.html] | 前文: Used in: ⟦1⟧3d/3d_scene⟦3⟧, ⟦5⟧3d/3d_shapes⟦7⟧, ⟦9⟧3d/3d_viewport_to_world⟦11⟧, ⟦13⟧3d/ani | 后文: Without `layered` it is its children, as written straight in the page."}
+{"h":"3d945c992782","t":"Used in: ⟦1⟧3d/3d_scene⟦3⟧, ⟦5⟧3d/3d_shapes⟦7⟧, ⟦9⟧3d/3d_viewport_to_world⟦11⟧, ⟦13⟧3d/animated_material⟦15⟧, ⟦17⟧3d/atmospheric_fog⟦19⟧, ⟦21⟧3d/bloom_3d⟦23⟧, ⟦25⟧3d/fog⟦27⟧, ⟦29⟧3d/fog_volumes⟦31⟧, and 58 more.","ctx":"[docs/reference/sdk/camera/index.html] | 前文: components on the camera: post effects, tone mapping, a skybox | 后文: Only for : the 3D is drawn in the page&#39;s order, at the box of the nearest positioned e"}
+{"h":"e9bfc930595d","t":"Bevy&#39;s Hdr: put it inside the ⟦1⟧ to render it to a float target, tone-mapped after, as Bevy&#39;s Hdr camera\nis (a Skybox&#39;s or an emissive&#39;s light above 1 then rolls off in the tone mapping instead of clipping).","ctx":"[docs/reference/sdk/camera/index.html] | 前文: Takes ⟦1⟧ ⟦3⟧&#39;s props. | 后文: Bevy: ."}
+{"h":"01d4526ed8e7","t":"A camera path through keys timed in frames, paced by time so the camera&#39;s speed carries smoothly across every key.\nIt eases at the first key and the last, stops at a key with «380», and never overshoots a key and comes back.","ctx":"[docs/reference/sdk/camera/index.html] | 前文: ⟦0⟧#⟦2⟧Functions | 后文: ⟦0⟧TSX⟦2⟧"}
+{"h":"00af79b6b6c1","t":"«6» is Bevy&#39;s 3D camera: a transform, a projection and what it renders to. «7» is the stage a\nBevy-style 2D scene draws in, with Bevy&#39;s coordinates (the origin at the centre, +Y up, a unit a pixel).\n«8» drives a camera from the solve ⟦1⟧«9»⟦3⟧ makes, so 3D stands in filmed footage.","ctx":"[docs/reference/sdk/camera/index.html] | 前文: ⟦0⟧ View as Markdown⟦2⟧ | 后文: ⟦0⟧TSX⟦2⟧"}
+{"h":"d4f0bba56947","t":"Page type that names a 3D part: drawn over the frame where the part&#39;s point lands through the shot&#39;s camera, at a\nsize in pixels of the frame, inside title-safe, with a line to the point. Hidden while the point is behind the camera\nor out of frame. Put it beside the 3D, in the page, and give it the props the shot&#39;s Camera3d gets:","ctx":"[docs/reference/sdk/camera/index.html] | 前文: Used in: ⟦1⟧3d/rotate_environment_map⟦3⟧. | 后文: Prop"}

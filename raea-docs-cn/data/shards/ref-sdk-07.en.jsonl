@@ -1,0 +1,593 @@
+{"h":"a03a8b82bf63","t":"only with «430»: the 3D clears to this CSS colour instead of transparent, so its translucent parts blend over it in linear light, as Bevy&#39;s do over its ClearColor (a Bevy 2D scene&#39;s rgb(43, 44, 47)), not over the page in sRGB. The 3D then lies under the whole page, as Bevy&#39;s camera output lies under all its UI (a GlobalZIndex(-1) too).","ctx":"[docs/reference/sdk/camera/index.html] | 前文: the 3D takes its place in the page&#39;s tree order instead of lying under the whole page: | 后文: the 3D scene: cameras, lights and parts"}
+{"h":"070addd09c98","t":"A walking operator&#39;s motion on a path: the camera bobs with each step (1.8 Hz) and sways with each stride (0.9 Hz),\nrolls a little with the sway, reframes slowly, and its aim follows the path&#39;s on a spring, so it lags a turn and\nsettles after it. Deterministic: the same path, fps and seed give the same frames. Nothing moves faster than 1.9 Hz.","ctx":"[docs/reference/sdk/camera/index.html] | 前文: Copy | 后文: ⟦0⟧TSX⟦2⟧"}
+{"h":"ed37fa488913","t":"Bevy&#39;s Camera is_active: false and it draws nothing this frame, its lens and ambient with it. Several cameras in the scene, one active a frame, cut between them inside one render: the frame another camera becomes active (the first active one, in tree order, is the piece&#39;s) is a cut, drawn as a shot rendered alone draws its first frame (no motion blur from the frame before). True by default","ctx":"[docs/reference/sdk/camera/index.html] | 前文: Bevy&#39;s Viewport: the camera draws into this region of the window only, from its top le | 后文: the realistic raster preset on this camera: ambient occlusion at high quality, natural blo"}
+{"h":"ff5d2d20f7ee","t":"A path drawn on the floor plan («400»&#39;s floor-plan.png: x right, z away from the entrance, metres) as a\ncamera walking it: at eye height, at an even walking pace (0.4-0.6 m/s reads as a person; 0.5 by default), easing\nonly where it starts and stops, its corners rounded («401» metres either side) so it turns as a walker does rather\nthan stopping; looking «402» metres along the way, or at «403» throughout. Give it to «404» for the step.","ctx":"[docs/reference/sdk/camera/index.html] | 前文: Copy | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"297817bebc96","t":"the built-in passes this camera keeps, by name: one left out is off whatever the preset or the camera&#39;s own components put on (raea-sys-post passes.rs). Your own passes (⟦1⟧, ⟦3⟧) always run, so a built-in is replaced by leaving it out and adding yours at its slot: «48» with your own AO pass «49» drops raea&#39;s SSAO for it. The main pass and the prepasses a pass reads always run; the camera&#39;s pass list (printed once a render) shows the result","ctx":"[docs/reference/sdk/camera/index.html] | 前文: the traced preset on this camera: raea&#39;s own real-time GI, light bounced off every sur | 后文: components on the camera: post effects, tone mapping, a skybox"}
+{"h":"3e069840fd1f","t":"the traced preset on this camera: raea&#39;s own real-time GI, light bounced off every surface from the sun, the sky, emissive surfaces and point and spot lights, kept in a world-space radiance cache on hardware rays (raea&#39;s own software rays where the GPU has none). «43» measures it. Costs more than raster a frame (the cache&#39;s update and the screen&#39;s probes; «44» reports its GPU ms); combine with «45» for its ambient occlusion and bloom on top","ctx":"[docs/reference/sdk/camera/index.html] | 前文: the realistic raster preset on this camera: ambient occlusion at high quality, natural blo | 后文: the built-in passes this camera keeps, by name: one left out is off whatever the preset or"}
+{"h":"79472e471f89","t":"the realistic raster preset on this camera: ambient occlusion at high quality, natural bloom and SMAA, and every light casting shadows (raea-sys-post realistic.rs). Measured against the path tracer it took the trailer room&#39;s error from 7.68 to 6.67 at no cost to the other scenes («38», RAEA_LIGHT=raster-real). An effect the camera already has (its own ⟦1⟧, ⟦3⟧ or ⟦5⟧) is kept in place of the preset&#39;s. Raster, so no bounced light: for that, «39» or ⟦7⟧. A list of parts puts on only those (&quot;ssao&quot;, &quot;contact&quot;, &quot;ssr&quot;, &quot;bloom&quot;, &quot;taa&quot;, &quot;smaa&quot;), so a pass of the preset can be dropped or one added: «40» is the preset without its ambient occlusion","ctx":"[docs/reference/sdk/camera/index.html] | 前文: Bevy&#39;s Camera is_active: false and it draws nothing this frame, its lens and ambient w | 后文: the traced preset on this camera: raea&#39;s own real-time GI, light bounced off every sur"}
+{"h":"cc8a2154f1cd","t":"Also takes the props of «84» («85», «86», «87», «88», «89», «90», «91», «92», «93», «94», «95»); «96» («97», «98», «99», «100», «101», «102», «103», «104», «105», «106», «107», «108», «109», «110», «111», «112», «113», «114», «115», «116», «117», «118», «119», «120», «121», «122», «123», «124», «125», «126», «127», «128», «129», «130», «131», «132», «133», «134», «135», «136», «137», «138», «139», «140», «141», «142», «143», «144», «145», «146», «147», «148», «149», «150», «151»); «152» («153», «154», «155», «156», «157», «158», «159», «160», «161», «162», «163», «164», «165», «166», «167», «168», «169», «170», «171», «172», «173», «174», «175», «176», «177», «178», «179», «180», «181», «182», «183», «184», «185», «186», «187», «188», «189», «190», «191», «192», «193», «194», «195», «196», «197», «198», «199», «200», «201», «202», «203», «204», «205», «206», «207», «208», «209», «210», «211», «212», «213», «214», «215», «216», «217», «218», «219», «220», «221», «222», «223», «224», «225», «226», «227», «228», «229», «230», «231», «232», «233», «234», «235», «236», «237», «238», «239», «240», «241», «242», «243», «244», «245», «246», «247», «248», «249», «250», «251», «252», «253», «254», «255», «256», «257», «258», «259», «260», «261», «262», «263», «264», «265», «266», «267», «268», «269», «270», «271», «272», «273», «274», «275», «276», «277», «278», «279», «280», «281», «282», «283», «284», «285», «286», «287», «288», «289», «290», «291», «292», «293», «294», «295», «296», «297», «298», «299», «300», «301», «302», «303», «304», «305», «306», «307», «308», «309», «310», «311», «312», «313», «314», «315», «316», «317», «318», «319», «320», «321», «322»); «323» («324», «325», «326», «327», «328», «329», «330», «331», «332», «333», «334», «335», «336», «337», «338», «339», «340», «341», «342», «343», «344», «345», «346», «347», «348», «349», «350», «351», «352», «353», «354», «355», «356», «357», «358», «359», «360», «361», «362», «363», «364», «365», «366», «367», «368», «369», «370», «371», «372», «373», «374», «375», «376»).","ctx":"[docs/reference/sdk/camera/index.html] | 前文: the id a system lists the Image under in the App&#39;s PageTextures | 后文: ⟦0⟧#⟦2⟧Hooks"}
+{"h":"1ea5e44436bc","t":"⟦0⟧Ask⟦2⟧","ctx":"[docs/reference/sdk/check/index.html] | 前文: ⟦0⟧AfterFn⟦2⟧ | 后文: ⟦0⟧Camera⟦2⟧"}
+{"h":"8237d272dafd","t":"⟦0⟧Cue⟦2⟧","ctx":"[docs/reference/sdk/check/index.html] | 前文: ⟦0⟧Covers⟦2⟧ | 后文: ⟦0⟧Evidence⟦2⟧"}
+{"h":"741ec97723dc","t":"⟦0⟧Ocr⟦2⟧","ctx":"[docs/reference/sdk/check/index.html] | 前文: ⟦0⟧Note⟦2⟧ | 后文: ⟦0⟧Once⟦2⟧"}
+{"h":"cb23f675e66e","t":"⟦0⟧Pin⟦2⟧","ctx":"[docs/reference/sdk/check/index.html] | 前文: ⟦0⟧Picture⟦2⟧ | 后文: ⟦0⟧Planned⟦2⟧"}
+{"h":"ac6134650da6","t":"«395»Tools","ctx":"[docs/reference/sdk/check/index.html] | 前文: ⟦0⟧raea/sprite⟦2⟧ | 后文: ⟦0⟧⟦1⟧⟦2⟧raea/check⟦4⟧"}
+{"h":"eadc24160c38","t":"raea/check","ctx":"[docs/reference/sdk/check/index.html] | 前文: ⟦0⟧Docs⟦2⟧ ⟦4⟧ SDK⟦6⟧ ⟦8⟧Tools⟦10⟧ | 后文: A check written as a system over a composition&#x27;s world: what runs for a taste line&#x"}
+{"h":"a2c03d7c92e5","t":"⟦0⟧Clip⟦2⟧","ctx":"[docs/reference/sdk/check/index.html] | 前文: ⟦0⟧CheckMeta⟦2⟧ | 后文: ⟦0⟧Contrast⟦2⟧"}
+{"h":"bd0890228ce2","t":"⟦0⟧Memo⟦2⟧","ctx":"[docs/reference/sdk/check/index.html] | 前文: ⟦0⟧Medium⟦2⟧ | 后文: ⟦0⟧Mix⟦2⟧"}
+{"h":"b44ae34f6d81","t":"⟦0⟧Need⟦2⟧","ctx":"[docs/reference/sdk/check/index.html] | 前文: ⟦0⟧Moment⟦2⟧ | 后文: ⟦0⟧Note⟦2⟧"}
+{"h":"6e3deb7508d2","t":"⟦0⟧Note⟦2⟧","ctx":"[docs/reference/sdk/check/index.html] | 前文: ⟦0⟧Need⟦2⟧ | 后文: ⟦0⟧Ocr⟦2⟧"}
+{"h":"5f87d2dc96a6","t":"⟦0⟧Once⟦2⟧","ctx":"[docs/reference/sdk/check/index.html] | 前文: ⟦0⟧Ocr⟦2⟧ | 后文: ⟦0⟧OnceFn⟦2⟧"}
+{"h":"de5e1098c300","t":"⟦0⟧Shot⟦2⟧","ctx":"[docs/reference/sdk/check/index.html] | 前文: ⟦0⟧Rendered⟦2⟧ | 后文: ⟦0⟧Source⟦2⟧"}
+{"h":"678df7191657","t":"⟦0⟧Text⟦2⟧","ctx":"[docs/reference/sdk/check/index.html] | 前文: ⟦0⟧Source⟦2⟧ | 后文: ⟦0⟧Threw⟦2⟧"}
+{"h":"21d6071b7951","t":"⟦0⟧Word⟦2⟧","ctx":"[docs/reference/sdk/check/index.html] | 前文: ⟦0⟧Where⟦2⟧ | 后文: Back to top"}
+{"h":"42e67e6044bf","t":"⟦0⟧found⟦2⟧","ctx":"[docs/reference/sdk/check/index.html] | 前文: ⟦0⟧findingId⟦2⟧ | 后文: ⟦0⟧inside⟦2⟧"}
+{"h":"efa8c1db9a58","t":"⟦0⟧named⟦2⟧","ctx":"[docs/reference/sdk/check/index.html] | 前文: ⟦0⟧inside⟦2⟧ | 后文: ⟦0⟧readFinding⟦2⟧"}
+{"h":"c879775e7687","t":"⟦0⟧World⟦2⟧","ctx":"[docs/reference/sdk/check/index.html] | 前文: ⟦0⟧Classes⟦2⟧ | 后文: ⟦0⟧Values⟦2⟧"}
+{"h":"72bd28bad63e","t":"⟦0⟧About⟦2⟧","ctx":"[docs/reference/sdk/check/index.html] | 前文: ⟦0⟧Types⟦2⟧ | 后文: ⟦0⟧AfterFn⟦2⟧"}
+{"h":"3331c9ffd318","t":"⟦0⟧Facts⟦2⟧","ctx":"[docs/reference/sdk/check/index.html] | 前文: ⟦0⟧Evidence⟦2⟧ | 后文: ⟦0⟧Finding⟦2⟧"}
+{"h":"cbe8884a0b4d","t":"⟦0⟧Found⟦2⟧","ctx":"[docs/reference/sdk/check/index.html] | 前文: ⟦0⟧Finding⟦2⟧ | 后文: ⟦0⟧Frames⟦2⟧"}
+{"h":"028311d84a49","t":"⟦0⟧Layer⟦2⟧","ctx":"[docs/reference/sdk/check/index.html] | 前文: ⟦0⟧Frames⟦2⟧ | 后文: ⟦0⟧Level⟦2⟧"}
+{"h":"90f0839f833b","t":"⟦0⟧Onset⟦2⟧","ctx":"[docs/reference/sdk/check/index.html] | 前文: ⟦0⟧OnceFn⟦2⟧ | 后文: ⟦0⟧Part⟦2⟧"}
+{"h":"6ef3719b1910","t":"⟦0⟧Proof⟦2⟧","ctx":"[docs/reference/sdk/check/index.html] | 前文: ⟦0⟧Planned⟦2⟧ | 后文: ⟦0⟧Rendered⟦2⟧"}
+{"h":"d40a3bd83d27","t":"⟦0⟧Threw⟦2⟧","ctx":"[docs/reference/sdk/check/index.html] | 前文: ⟦0⟧Text⟦2⟧ | 后文: ⟦0⟧Values⟦2⟧"}
+{"h":"74488cc4b39f","t":"⟦0⟧Waits⟦2⟧","ctx":"[docs/reference/sdk/check/index.html] | 前文: ⟦0⟧Values⟦2⟧ | 后文: ⟦0⟧Where⟦2⟧"}
+{"h":"13a155a5f177","t":"⟦0⟧Where⟦2⟧","ctx":"[docs/reference/sdk/check/index.html] | 前文: ⟦0⟧Waits⟦2⟧ | 后文: ⟦0⟧Word⟦2⟧"}
+{"h":"f729424b6d02","t":"⟦0⟧inside⟦2⟧","ctx":"[docs/reference/sdk/check/index.html] | 前文: ⟦0⟧found⟦2⟧ | 后文: ⟦0⟧named⟦2⟧"}
+{"h":"be401377f96f","t":"⟦0⟧turned⟦2⟧","ctx":"[docs/reference/sdk/check/index.html] | 前文: ⟦0⟧runOnce⟦2⟧ | 后文: ⟦0⟧worldOf⟦2⟧"}
+{"h":"d39242f4854c","t":"⟦0⟧Camera⟦2⟧","ctx":"[docs/reference/sdk/check/index.html] | 前文: ⟦0⟧Ask⟦2⟧ | 后文: ⟦0⟧Check⟦2⟧"}
+{"h":"41ee88d6c10e","t":"⟦0⟧Covers⟦2⟧","ctx":"[docs/reference/sdk/check/index.html] | 前文: ⟦0⟧Covered⟦2⟧ | 后文: ⟦0⟧Cue⟦2⟧"}
+{"h":"3eaffcd6fa18","t":"⟦0⟧Frames⟦2⟧","ctx":"[docs/reference/sdk/check/index.html] | 前文: ⟦0⟧Found⟦2⟧ | 后文: ⟦0⟧Layer⟦2⟧"}
+{"h":"c7d450a1218f","t":"⟦0⟧Medium⟦2⟧","ctx":"[docs/reference/sdk/check/index.html] | 前文: ⟦0⟧Measure⟦2⟧ | 后文: ⟦0⟧Memo⟦2⟧"}
+{"h":"abfb96ca5854","t":"⟦0⟧Moment⟦2⟧","ctx":"[docs/reference/sdk/check/index.html] | 前文: ⟦0⟧Mix⟦2⟧ | 后文: ⟦0⟧Need⟦2⟧"}
+{"h":"1f092e4b8afc","t":"⟦0⟧OnceFn⟦2⟧","ctx":"[docs/reference/sdk/check/index.html] | 前文: ⟦0⟧Once⟦2⟧ | 后文: ⟦0⟧Onset⟦2⟧"}
+{"h":"bdcbdf619dce","t":"⟦0⟧Source⟦2⟧","ctx":"[docs/reference/sdk/check/index.html] | 前文: ⟦0⟧Shot⟦2⟧ | 后文: ⟦0⟧Text⟦2⟧"}
+{"h":"ff343fc184a6","t":"⟦0⟧finding⟦2⟧","ctx":"[docs/reference/sdk/check/index.html] | 前文: ⟦0⟧declared⟦2⟧ | 后文: ⟦0⟧findingId⟦2⟧"}
+{"h":"303d90a9dfaa","t":"⟦0⟧runOnce⟦2⟧","ctx":"[docs/reference/sdk/check/index.html] | 前文: ⟦0⟧runChecks⟦2⟧ | 后文: ⟦0⟧turned⟦2⟧"}
+{"h":"2a468541d2e5","t":"⟦0⟧worldOf⟦2⟧","ctx":"[docs/reference/sdk/check/index.html] | 前文: ⟦0⟧turned⟦2⟧ | 后文: ⟦0⟧Classes⟦2⟧"}
+{"h":"c31db9cf642b","t":"⟦0⟧MOMENTS⟦2⟧","ctx":"[docs/reference/sdk/check/index.html] | 前文: ⟦0⟧Values⟦2⟧ | 后文: ⟦0⟧Types⟦2⟧"}
+{"h":"9905638d8367","t":"⟦0⟧AfterFn⟦2⟧","ctx":"[docs/reference/sdk/check/index.html] | 前文: ⟦0⟧About⟦2⟧ | 后文: ⟦0⟧Ask⟦2⟧"}
+{"h":"25f66d3e21b9","t":"⟦0⟧CheckFn⟦2⟧","ctx":"[docs/reference/sdk/check/index.html] | 前文: ⟦0⟧Check⟦2⟧ | 后文: ⟦0⟧CheckMeta⟦2⟧"}
+{"h":"a137884a5a7c","t":"⟦0⟧Covered⟦2⟧","ctx":"[docs/reference/sdk/check/index.html] | 前文: ⟦0⟧Contrast⟦2⟧ | 后文: ⟦0⟧Covers⟦2⟧"}
+{"h":"089529018707","t":"⟦0⟧Finding⟦2⟧","ctx":"[docs/reference/sdk/check/index.html] | 前文: ⟦0⟧Facts⟦2⟧ | 后文: ⟦0⟧Found⟦2⟧"}
+{"h":"794fa7105ad2","t":"⟦0⟧Measure⟦2⟧","ctx":"[docs/reference/sdk/check/index.html] | 前文: ⟦0⟧Line⟦2⟧ | 后文: ⟦0⟧Medium⟦2⟧"}
+{"h":"fcef093ac576","t":"⟦0⟧Picture⟦2⟧","ctx":"[docs/reference/sdk/check/index.html] | 前文: ⟦0⟧Part⟦2⟧ | 后文: ⟦0⟧Pin⟦2⟧"}
+{"h":"b0e6c9e42430","t":"⟦0⟧Planned⟦2⟧","ctx":"[docs/reference/sdk/check/index.html] | 前文: ⟦0⟧Pin⟦2⟧ | 后文: ⟦0⟧Proof⟦2⟧"}
+{"h":"eb0e0fea447a","t":"⟦0⟧declared⟦2⟧","ctx":"[docs/reference/sdk/check/index.html] | 前文: ⟦0⟧check⟦2⟧ | 后文: ⟦0⟧finding⟦2⟧"}
+{"h":"b2e16c0a9428","t":"⟦0⟧Contrast⟦2⟧","ctx":"[docs/reference/sdk/check/index.html] | 前文: ⟦0⟧Clip⟦2⟧ | 后文: ⟦0⟧Covered⟦2⟧"}
+{"h":"b5c0ae7d16ff","t":"⟦0⟧Evidence⟦2⟧","ctx":"[docs/reference/sdk/check/index.html] | 前文: ⟦0⟧Cue⟦2⟧ | 后文: ⟦0⟧Facts⟦2⟧"}
+{"h":"034694a33529","t":"⟦0⟧Rendered⟦2⟧","ctx":"[docs/reference/sdk/check/index.html] | 前文: ⟦0⟧Proof⟦2⟧ | 后文: ⟦0⟧Shot⟦2⟧"}
+{"h":"19b485c4bb6e","t":"«390»Start here","ctx":"[docs/reference/sdk/check/index.html] | 前文: ⟦0⟧Overview⟦2⟧ | 后文: ⟦0⟧raea⟦2⟧"}
+{"h":"a57b27436ae3","t":"⟦0⟧findingId⟦2⟧","ctx":"[docs/reference/sdk/check/index.html] | 前文: ⟦0⟧finding⟦2⟧ | 后文: ⟦0⟧found⟦2⟧"}
+{"h":"01170de520e9","t":"⟦0⟧runChecks⟦2⟧","ctx":"[docs/reference/sdk/check/index.html] | 前文: ⟦0⟧readFinding⟦2⟧ | 后文: ⟦0⟧runOnce⟦2⟧"}
+{"h":"eb662cc6a012","t":"⟦0⟧CheckMeta⟦2⟧","ctx":"[docs/reference/sdk/check/index.html] | 前文: ⟦0⟧CheckFn⟦2⟧ | 后文: ⟦0⟧Clip⟦2⟧"}
+{"h":"e7abd48f324d","t":"«134» (required)","ctx":"[docs/reference/sdk/check/index.html] | 前文: What it is | 后文: its system, run on each frame it ranges over (a frames or story check)"}
+{"h":"03d197a50456","t":"«140» (required)","ctx":"[docs/reference/sdk/check/index.html] | 前文: a file or job check&#39;s system, run once | 后文: what names, and its findings&#39; check"}
+{"h":"b0210effb302","t":"«143» (required)","ctx":"[docs/reference/sdk/check/index.html] | 前文: what names, and its findings&#39; check | 后文: the line it holds the work to"}
+{"h":"6cea76f9d99e","t":"«162» (required)","ctx":"[docs/reference/sdk/check/index.html] | 前文: What it is | 后文: what names, and its findings&#39; check"}
+{"h":"c1a148b589f7","t":"«165» (required)","ctx":"[docs/reference/sdk/check/index.html] | 前文: what names, and its findings&#39; check | 后文: the line it holds the work to"}
+{"h":"d5565c9e467b","t":"«197» (required)","ctx":"[docs/reference/sdk/check/index.html] | 前文: the frame, from the composition&#39;s first | 后文: the composition&#39;s width in pixels"}
+{"h":"2241eccd3851","t":"«199» (required)","ctx":"[docs/reference/sdk/check/index.html] | 前文: the composition&#39;s width in pixels | 后文: the composition&#39;s height in pixels"}
+{"h":"dd6a4d1455c0","t":"«201» (required)","ctx":"[docs/reference/sdk/check/index.html] | 前文: the composition&#39;s height in pixels | 后文: the composition&#39;s frames a second"}
+{"h":"4d4d9f74afa9","t":"«213» (required)","ctx":"[docs/reference/sdk/check/index.html] | 前文: the entities it is about, by their ids in this frame&#39;s world, or by name (a check&#39; | 后文: what is wrong, in a line a person reads"}
+{"h":"d807aa98ddb5","t":"the check to run","ctx":"[docs/reference/sdk/check/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"a2b506ccf9ba","t":"«259» (required)","ctx":"[docs/reference/sdk/check/index.html] | 前文: the check to run | 后文: what it&#39;s run on: a file&#39;s facts, or the job"}
+{"h":"b51f2ba4edf0","t":"«282» (required)","ctx":"[docs/reference/sdk/check/index.html] | 前文: What it is | 后文: the check, by its place in the list run"}
+{"h":"223cc8364c21","t":"«284» (required)","ctx":"[docs/reference/sdk/check/index.html] | 前文: the check, by its place in the list run | 后文: the frames it runs on"}
+{"h":"1a13a3637f95","t":"«305» (required)","ctx":"[docs/reference/sdk/check/index.html] | 前文: the check&#39;s id | 后文: what it threw, as its message says it"}
+{"h":"786314906eb7","t":"«307» (required)","ctx":"[docs/reference/sdk/check/index.html] | 前文: what it threw, as its message says it | 后文: true when it only waits for something this machine hasn&#39;t"}
+{"h":"932a91ae80ba","t":"⟦0⟧readFinding⟦2⟧","ctx":"[docs/reference/sdk/check/index.html] | 前文: ⟦0⟧named⟦2⟧ | 后文: ⟦0⟧runChecks⟦2⟧"}
+{"h":"b3a26ffc116a","t":"the check&#39;s id","ctx":"[docs/reference/sdk/check/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"3a16a39e877a","t":"«391»Time and motion","ctx":"[docs/reference/sdk/check/index.html] | 前文: ⟦0⟧raea/note⟦2⟧ | 后文: ⟦0⟧raea/time⟦2⟧"}
+{"h":"01c918b6d444","t":"An entity&#39;s row.","ctx":"[docs/reference/sdk/check/index.html] | 前文: Columns set on an entity. | 后文: An entity taken out of the world, with its children."}
+{"h":"bd9fcd2c667a","t":"«407»Copy as Markdown","ctx":"[docs/reference/sdk/check/index.html] | 前文: A check written as a system over a composition&#x27;s world: what runs for a taste line&#x | 后文: ⟦0⟧ View as Markdown⟦2⟧"}
+{"h":"7c30c905071e","t":"its rule&#39;s values","ctx":"[docs/reference/sdk/check/index.html] | 前文: what it&#39;s run on: a file&#39;s facts, or the job | 后文: its rule&#39;s level (null: the check&#39;s own)"}
+{"h":"216d6da94780","t":"the frames it runs on","ctx":"[docs/reference/sdk/check/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"a6a4f36d9ad3","t":"raea/check · raea docs","ctx":"[docs/reference/sdk/check/index.html] | 后文: ⟦0⟧ ⟦2⟧raea⟦4⟧⟦5⟧⟦6⟧Why⟦8⟧⟦9⟧Docs⟦11⟧⟦12⟧ ⟦14⟧⟦15⟧ ⟦17⟧⟦18⟧Sign in⟦20⟧"}
+{"h":"e80941c1dcb3","t":"⟦0⟧⟦1⟧⟦2⟧raea/check⟦4⟧","ctx":"[docs/reference/sdk/check/index.html] | 前文: Tools | 后文: ⟦0⟧raea/remote⟦2⟧"}
+{"h":"e50f7782044e","t":"raea/check · raea docs","ctx":"[attr docs/reference/sdk/check/index.html]"}
+{"h":"8e0c45b10d56","t":"Columns set on an entity.","ctx":"[docs/reference/sdk/check/index.html] | 前文: A new entity of with its columns; its id. | 后文: An entity&#39;s row."}
+{"h":"674efa26a24b","t":"«392»Video, sound and text","ctx":"[docs/reference/sdk/check/index.html] | 前文: ⟦0⟧raea/hold⟦2⟧ | 后文: ⟦0⟧raea/video⟦2⟧"}
+{"h":"9cf3cd900df6","t":"⟦0⟧«408»View as Markdown⟦2⟧","ctx":"[docs/reference/sdk/check/index.html] | 前文: Copy as Markdown | 后文: A check holds the work to one line. It is a system over each frame&#39;s world, the same w"}
+{"h":"2b8c69f478a2","t":"Every row, by kind then id.","ctx":"[docs/reference/sdk/check/index.html] | 前文: How many entities of there are. | 后文: A new entity with components ({Position: {x, y}, Ball: {}}), optionally a child of ."}
+{"h":"d0e0008e4036","t":"run once past its last frame","ctx":"[docs/reference/sdk/check/index.html] | 前文: its system, run on each frame it ranges over (a frames or story check) | 后文: a file or job check&#39;s system, run once"}
+{"h":"6c6566af85ed","t":"⟦0⟧⟦1⟧«377»⟦3⟧Introduction⟦5⟧","ctx":"[docs/reference/sdk/check/index.html] | 前文: ⟦1⟧Search the docs⟦3⟧ | 后文: ⟦0⟧ ⟦2⟧⟦3⟧Start⟦5⟧⟦6⟧4⟦8⟧"}
+{"h":"04f1e8ebfdb1","t":"the line it holds the work to","ctx":"[docs/reference/sdk/check/index.html] | 前文: (required) | 后文: what it reads that costs (Need): &quot;render&quot; for a frames check that reads what onl"}
+{"h":"0d290f7629c3","t":"«376»⟦1⟧Search the docs⟦3⟧«371»","ctx":"[docs/reference/sdk/check/index.html] | 前文: ⟦0⟧ ⟦2⟧raea⟦4⟧⟦5⟧⟦6⟧Why⟦8⟧⟦9⟧Docs⟦11⟧⟦12⟧ ⟦14⟧⟦15⟧ ⟦17⟧⟦18⟧Sign in⟦20⟧ | 后文: ⟦0⟧⟦1⟧ ⟦3⟧Introduction⟦5⟧"}
+{"h":"5144b079a287","t":"⟦0⟧llms.txt⟦2⟧⟦3⟧GitHub«400»⟦5⟧","ctx":"[docs/reference/sdk/check/index.html] | 前文: ⟦0⟧ ⟦2⟧⟦3⟧What&#x27;s new⟦5⟧⟦6⟧17⟦8⟧ | 后文: ⟦1⟧SDK / ⟦3⟧raea/check⟦5⟧⟦6⟧"}
+{"h":"04c79c25e2c0","t":"Components taken off an entity.","ctx":"[docs/reference/sdk/check/index.html] | 前文: Components added to (or replacing those on) an entity. | 后文: An entity&#39;s components by name."}
+{"h":"ff01197287a9","t":"Run the systems once, for «120».","ctx":"[docs/reference/sdk/check/index.html] | 前文: A system run on every frame, after the ones before it. | 后文: A copy of the world as it is now, with its systems: a game&#39;s next state ( ), stepped o"}
+{"h":"fd7c07062224","t":"⟦0⟧«386»⟦2⟧⟦3⟧CLI⟦5⟧⟦6⟧59⟦8⟧«387»","ctx":"[docs/reference/sdk/check/index.html] | 前文: ⟦0⟧The storage, search and review API⟦2⟧ | 后文: ⟦0⟧ ⟦2⟧⟦3⟧SDK⟦5⟧⟦6⟧31⟦8⟧"}
+{"h":"7ebd3c404a5a","t":"⟦0⟧«388»⟦2⟧⟦3⟧SDK⟦5⟧⟦6⟧31⟦8⟧«389»","ctx":"[docs/reference/sdk/check/index.html] | 前文: ⟦0⟧ ⟦2⟧⟦3⟧CLI⟦5⟧⟦6⟧59⟦8⟧ | 后文: ⟦0⟧Overview⟦2⟧"}
+{"h":"c0fb665574bd","t":"⟦0⟧«378»⟦2⟧⟦3⟧Start⟦5⟧⟦6⟧4⟦8⟧«379»","ctx":"[docs/reference/sdk/check/index.html] | 前文: ⟦0⟧⟦1⟧ ⟦3⟧Introduction⟦5⟧ | 后文: ⟦0⟧Install raea⟦2⟧"}
+{"h":"f1fc24ff666c","t":"⟦0⟧This page&#x27;s source«411»⟦2⟧","ctx":"[docs/reference/sdk/check/index.html] | 前文: Back to top | 后文: raea news"}
+{"h":"1128b3f7d914","t":"⟦0⟧«384»⟦2⟧⟦3⟧Guides⟦5⟧⟦6⟧6⟦8⟧«385»","ctx":"[docs/reference/sdk/check/index.html] | 前文: ⟦0⟧Workspaces and projects⟦2⟧ | 后文: ⟦0⟧Captions and cues on words⟦2⟧"}
+{"h":"09944c0f8ab6","t":"An entity&#39;s components by name.","ctx":"[docs/reference/sdk/check/index.html] | 前文: Components taken off an entity. | 后文: One component of an entity (undefined when it hasn&#39;t it)."}
+{"h":"46afa6acd38c","t":"An entity&#39;s children&#39;s ids.","ctx":"[docs/reference/sdk/check/index.html] | 前文: An entity&#39;s parent (null when it has none). | 后文: A resource: one value for the world (set it with a value; null when unset)."}
+{"h":"83f2e5b2859f","t":"How many entities of «97» there are.","ctx":"[docs/reference/sdk/check/index.html] | 前文: One numeric column of , in id order (null where unset). | 后文: Every row, by kind then id."}
+{"h":"628469c2a380","t":"⟦0⟧«382»⟦2⟧⟦3⟧Concepts⟦5⟧⟦6⟧3⟦8⟧«383»","ctx":"[docs/reference/sdk/check/index.html] | 前文: ⟦0⟧ ⟦2⟧⟦3⟧Tutorials⟦5⟧⟦6⟧13⟦8⟧ | 后文: ⟦0⟧Compositions and frames⟦2⟧"}
+{"h":"e3062122c59a","t":"the composition&#39;s width in pixels","ctx":"[docs/reference/sdk/check/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"0027e64c8607","t":"the composition&#39;s frames a second","ctx":"[docs/reference/sdk/check/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"b0f336701d0b","t":"what it threw, as its message says it","ctx":"[docs/reference/sdk/check/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"d02a4c7bd1bb","t":"⟦0⟧«396»⟦2⟧⟦3⟧Reference⟦5⟧⟦6⟧1⟦8⟧«397»","ctx":"[docs/reference/sdk/check/index.html] | 前文: ⟦0⟧raea/remote⟦2⟧ | 后文: ⟦0⟧ ⟦2⟧⟦3⟧What&#x27;s new⟦5⟧⟦6⟧17⟦8⟧"}
+{"h":"f72e2310a9ba","t":"«401»«402»⟦1⟧SDK / ⟦3⟧raea/check⟦5⟧⟦6⟧","ctx":"[docs/reference/sdk/check/index.html] | 前文: ⟦0⟧llms.txt⟦2⟧⟦3⟧GitHub ⟦5⟧ | 后文: ⟦0⟧Docs⟦2⟧ ⟦4⟧ SDK⟦6⟧ ⟦8⟧Tools⟦10⟧"}
+{"h":"d6c880f4f36f","t":"the composition&#39;s height in pixels","ctx":"[docs/reference/sdk/check/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"117c3a8903d1","t":"⟦0⟧«380»⟦2⟧⟦3⟧Tutorials⟦5⟧⟦6⟧13⟦8⟧«381»","ctx":"[docs/reference/sdk/check/index.html] | 前文: ⟦0⟧How an agent should use raea⟦2⟧ | 后文: ⟦0⟧ ⟦2⟧⟦3⟧Concepts⟦5⟧⟦6⟧3⟦8⟧"}
+{"h":"b57bfe1924b7","t":"what is wrong, in a line a person reads","ctx":"[docs/reference/sdk/check/index.html] | 前文: (required) | 后文: its level, where it isn&#39;t its rule&#39;s or its check&#39;s"}
+{"h":"09a402dd0a2d","t":"whose rule it is, named in its findings","ctx":"[docs/reference/sdk/check/index.html] | 前文: its rule&#39;s level (null: the check&#39;s own) | 后文: the rate a finding&#39;s seconds become frames at"}
+{"h":"1850fe668bcd","t":"the check, by its place in the list run","ctx":"[docs/reference/sdk/check/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"d4b2bf9a661a","t":"A frame&#39;s facts as «194» prints them.","ctx":"[docs/reference/sdk/check/index.html] | 前文: Copy | 后文: Field"}
+{"h":"291bc7d6c47b","t":"a file or job check&#39;s system, run once","ctx":"[docs/reference/sdk/check/index.html] | 前文: run once past its last frame | 后文: (required)"}
+{"h":"7d0fb4ece6d8","t":"where it runs (&quot;all&quot; when unset)","ctx":"[docs/reference/sdk/check/index.html] | 前文: how bad what it finds is, where a finding doesn&#39;t say (error when unset) | 后文: what it reads: a composition&#39;s frames (the default), a story with no frames ( runs onl"}
+{"h":"bf142bb04c37","t":"the frame, from the composition&#39;s first","ctx":"[docs/reference/sdk/check/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"6cc205615bf9","t":"A world of entities: rows in tables by kind.","ctx":"[docs/reference/sdk/check/index.html] | 前文: ⟦0⟧#⟦2⟧Classes | 后文: Member"}
+{"h":"a79178475a61","t":"⟦0⟧«398»⟦2⟧⟦3⟧What&#x27;s new⟦5⟧⟦6⟧17⟦8⟧«399»","ctx":"[docs/reference/sdk/check/index.html] | 前文: ⟦0⟧ ⟦2⟧⟦3⟧Reference⟦5⟧⟦6⟧1⟦8⟧ | 后文: ⟦0⟧llms.txt⟦2⟧⟦3⟧GitHub ⟦5⟧"}
+{"h":"fa8e6e5b6feb","t":"what «142» names, and its findings&#39; check","ctx":"[docs/reference/sdk/check/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"bb5f6c986130","t":"what «164» names, and its findings&#39; check","ctx":"[docs/reference/sdk/check/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"497fadaeac4c","t":"⟦0⟧Docs⟦2⟧«404»⟦4⟧«405»SDK⟦6⟧«406»⟦8⟧Tools⟦10⟧","ctx":"[docs/reference/sdk/check/index.html] | 前文: ⟦1⟧SDK / ⟦3⟧raea/check⟦5⟧⟦6⟧ | 后文: raea/check"}
+{"h":"3ef05ac281e7","t":"A new entity of «88» with its columns; its id.","ctx":"[docs/reference/sdk/check/index.html] | 前文: whether the tables are the engine&#39;s (native) or TypeScript&#39;s | 后文: Columns set on an entity."}
+{"h":"efcedfc980c8","t":"An entity&#39;s parent (null when it has none).","ctx":"[docs/reference/sdk/check/index.html] | 前文: An entity&#39;s parent (despawning a parent despawns its children). | 后文: An entity&#39;s children&#39;s ids."}
+{"h":"cedc1554889b","t":"its rule&#39;s level (null: the check&#39;s own)","ctx":"[docs/reference/sdk/check/index.html] | 前文: its rule&#39;s values | 后文: whose rule it is, named in its findings"}
+{"h":"83636402d660","t":"what to change, when there is one thing to change","ctx":"[docs/reference/sdk/check/index.html] | 前文: the number it turns on: its name, value and unit, and the limit it broke | 后文: the rule within the check that found it, when the check holds several (the floor&#39;s ): "}
+{"h":"90570d41e230","t":"the rate a finding&#39;s seconds become frames at","ctx":"[docs/reference/sdk/check/index.html] | 前文: whose rule it is, named in its findings | 后文: A file or job check&#39;s system ( ): what it&#39;s run on and the runner&#39;s services, "}
+{"h":"acc00789216e","t":"An entity taken out of the world, with its children.","ctx":"[docs/reference/sdk/check/index.html] | 前文: An entity&#39;s row. | 后文: The ids of &#39;s entities whose columns pass every condition, filtered by the engine."}
+{"h":"c47363177ecd","t":"what it&#39;s run on: a file&#39;s facts, or the job","ctx":"[docs/reference/sdk/check/index.html] | 前文: (required) | 后文: its rule&#39;s values"}
+{"h":"cde169f1f18c","t":"where the rule was written, which its findings carry","ctx":"[docs/reference/sdk/check/index.html] | 前文: the rule&#39;s level, which its findings take where they don&#39;t say their own | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"9d18ac574d8d","t":"This frame&#39;s events of a name, in the order sent.","ctx":"[docs/reference/sdk/check/index.html] | 前文: An event for the systems after this one, this frame (each frame starts with none). | 后文: What draws: Mesh + Transform entities (world space, parents composed) and lights ( hands t"}
+{"h":"10f53dd9cc5a","t":"Source:«420» ⟦1⟧docs/manual/reference/sdk/check.md⟦3⟧","ctx":"[docs/reference/sdk/check/index.html] | 前文: ⟦0⟧⟦1⟧ Previous · SDK⟦3⟧⟦4⟧raea/sprite⟦6⟧⟦7⟧⟦8⟧⟦9⟧SDK · Next ⟦11⟧⟦12⟧raea/remote⟦14⟧⟦15⟧ | 后文: On this page"}
+{"h":"ae0603f4cdaf","t":"Components added to (or replacing those on) an entity.","ctx":"[docs/reference/sdk/check/index.html] | 前文: A new entity with components ({Position: {x, y}, Ball: {}}), optionally a child of . | 后文: Components taken off an entity."}
+{"h":"06eed1ee3fe0","t":"A system run on every frame, after the ones before it.","ctx":"[docs/reference/sdk/check/index.html] | 前文: The engine&#39;s id of this world&#39;s tables (for the renderer), or null under plain bun | 后文: Run the systems once, for ."}
+{"h":"2b634bb38bac","t":"the moments it runs at (&quot;done&quot; alone when unset)","ctx":"[docs/reference/sdk/check/index.html] | 前文: what it reads: a composition&#39;s frames (the default), a story with no frames ( runs onl | 后文: The system: a frame&#39;s world, the frame, the rule&#39;s values, and what this run has k"}
+{"h":"10cb5d2e73bf","t":"One numeric column of «95», in id order (null where unset).","ctx":"[docs/reference/sdk/check/index.html] | 前文: The ids of &#39;s entities whose columns pass every condition, filtered by the engine. | 后文: How many entities of there are."}
+{"h":"0fdbdcc22686","t":"the rule&#39;s values, which the check&#39;s system is given","ctx":"[docs/reference/sdk/check/index.html] | 前文: (required) | 后文: the rule&#39;s level, which its findings take where they don&#39;t say their own"}
+{"h":"64d32f9a153d","t":"One component of an entity (undefined when it hasn&#39;t it).","ctx":"[docs/reference/sdk/check/index.html] | 前文: An entity&#39;s components by name. | 后文: Entities with every component and no one, passing every condition (&quot;Comp.field&quot;,"}
+{"h":"eafe04ac18e3","t":"true when it only waits for something this machine hasn&#39;t","ctx":"[docs/reference/sdk/check/index.html] | 前文: (required) | 后文: A rule&#39;s values for its check (a taste line&#39;s , an ask&#39;s)."}
+{"h":"1308495e60d8","t":"its level, where it isn&#39;t its rule&#39;s or its check&#39;s","ctx":"[docs/reference/sdk/check/index.html] | 前文: what is wrong, in a line a person reads | 后文: its first frame and the frame after its last (this frame alone when unset)"}
+{"h":"396ab232ec29","t":"each entity: its id, its parent&#39;s, and its components by name","ctx":"[docs/reference/sdk/check/index.html] | 前文: (required) | 后文: what is the frame&#39;s or the piece&#39;s, not an entity&#39;s (Rendered, Picture, Mix, W"}
+{"h":"feb1f4b13f73","t":"An entity&#39;s parent (despawning a parent despawns its children).","ctx":"[docs/reference/sdk/check/index.html] | 前文: Entities with every component and no one, passing every condition (&quot;Comp.field&quot;, | 后文: An entity&#39;s parent (null when it has none)."}
+{"h":"a5f3744a1020","t":"whether the tables are the engine&#39;s (native) or TypeScript&#39;s","ctx":"[docs/reference/sdk/check/index.html] | 前文: A world on : the engine&#39;s tables when it has them, else TypeScript&#39;s (createWorld  | 后文: A new entity of with its columns; its id."}
+{"h":"00ff7581a4c8","t":"its system, run on each frame it ranges over (a frames or story check)","ctx":"[docs/reference/sdk/check/index.html] | 前文: (required) | 后文: run once past its last frame"}
+{"h":"a9f80d42c0b7","t":"the number it turns on: its name, value and unit, and the limit it broke","ctx":"[docs/reference/sdk/check/index.html] | 前文: a file check&#39;s: its first second and the second it ends, in the file&#39;s own time (i | 后文: what to change, when there is one thing to change"}
+{"h":"30c4408e0e23","t":"© «422»2026«423» «424»raea«425», the Render Anything Engine (for Anyone)","ctx":"[docs/reference/sdk/check/index.html] | 前文: ⟦0⟧⟦1⟧Send me raea news: new releases and what&#x27;s new, about once a month. I can unsub | 后文: ⟦0⟧Video editing⟦2⟧⟦3⟧Game dev⟦5⟧⟦6⟧Desktop apps⟦8⟧⟦9⟧Headless⟦11⟧⟦12⟧Claude Code⟦14⟧⟦15⟧L"}
+{"h":"f47380412678","t":"its first frame and the frame after its last (this frame alone when unset)","ctx":"[docs/reference/sdk/check/index.html] | 前文: its level, where it isn&#39;t its rule&#39;s or its check&#39;s | 后文: a file check&#39;s: its first second and the second it ends, in the file&#39;s own time (i"}
+{"h":"1a11b3025481","t":"A resource: one value for the world (set it with a value; null when unset).","ctx":"[docs/reference/sdk/check/index.html] | 前文: An entity&#39;s children&#39;s ids. | 后文: An event for the systems after this one, this frame (each frame starts with none)."}
+{"h":"df776fa6fe4a","t":"A rule&#39;s values for its check (a taste line&#39;s «310», an ask&#39;s).","ctx":"[docs/reference/sdk/check/index.html] | 前文: true when it only waits for something this machine hasn&#39;t | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"209c331882ba","t":"how bad what it finds is, where a finding doesn&#39;t say (error when unset)","ctx":"[docs/reference/sdk/check/index.html] | 前文: what it reads that costs (Need): &quot;render&quot; for a frames check that reads what onl | 后文: where it runs (&quot;all&quot; when unset)"}
+{"h":"0a591f926cac","t":"Each check&#39;s declaration, as raea check reads it before it reads any frame.","ctx":"[docs/reference/sdk/check/index.html] | 前文: Copy | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"f4ae05cf2fcf","t":"the rule&#39;s level, which its findings take where they don&#39;t say their own","ctx":"[docs/reference/sdk/check/index.html] | 前文: the rule&#39;s values, which the check&#39;s system is given | 后文: where the rule was written, which its findings carry"}
+{"h":"e42874ffbcbc","t":"⟦0⟧«373»⟦2⟧raea⟦4⟧⟦5⟧⟦6⟧Why⟦8⟧⟦9⟧Docs⟦11⟧⟦12⟧«374»⟦14⟧⟦15⟧«375»⟦17⟧⟦18⟧Sign in⟦20⟧","ctx":"[docs/reference/sdk/check/index.html] | 前文: raea/check · raea docs | 后文: ⟦1⟧Search the docs⟦3⟧"}
+{"h":"25cd896c35d6","t":"An event for the systems after this one, this frame (each frame starts with none).","ctx":"[docs/reference/sdk/check/index.html] | 前文: A resource: one value for the world (set it with a value; null when unset). | 后文: This frame&#39;s events of a name, in the order sent."}
+{"h":"cb4d5a7019b8","t":"A new entity with components ({Position: {x, y}, Ball: {}}), optionally a child of «100».","ctx":"[docs/reference/sdk/check/index.html] | 前文: Every row, by kind then id. | 后文: Components added to (or replacing those on) an entity."}
+{"h":"41a04971a404","t":"A finding, as raea-core-facts&#39; «43» and its builder make one: its id from where it is.","ctx":"[docs/reference/sdk/check/index.html] | 前文: Copy | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"c95338306636","t":"The ids of «93»&#39;s entities whose columns pass every condition, filtered by the engine.","ctx":"[docs/reference/sdk/check/index.html] | 前文: An entity taken out of the world, with its children. | 后文: One numeric column of , in id order (null where unset)."}
+{"h":"211e62b0613a","t":"«35» exports 12 functions, 1 class, 1 value, 45 types. Source: ⟦1⟧sdk/raea/src/check.ts⟦3⟧.","ctx":"[docs/reference/sdk/check/index.html] | 前文: Copy | 后文: ⟦0⟧#⟦2⟧Functions"}
+{"h":"581f4efb78ea","t":"Says what the running check found. Only inside a check&#39;s system, as raea check runs it.","ctx":"[docs/reference/sdk/check/index.html] | 前文: Copy | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"8b6ff0ccddb1","t":"The engine&#39;s id of this world&#39;s tables (for the renderer), or null under plain bun.","ctx":"[docs/reference/sdk/check/index.html] | 前文: What draws: Mesh + Transform entities (world space, parents composed) and lights ( hands t | 后文: A system run on every frame, after the ones before it."}
+{"h":"91805b003879","t":"The system: a frame&#39;s world, the frame, the rule&#39;s values, and what this run has kept.","ctx":"[docs/reference/sdk/check/index.html] | 前文: the moments it runs at (&quot;done&quot; alone when unset) | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"83ff7ef39a13","t":"what is the frame&#39;s or the piece&#39;s, not an entity&#39;s (Rendered, Picture, Mix, Waits)","ctx":"[docs/reference/sdk/check/index.html] | 前文: each entity: its id, its parent&#39;s, and its components by name | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"f004c2655e80","t":"The world after frames 0..frame-1 have run (a copy; this world as built is the state before frame 0).","ctx":"[docs/reference/sdk/check/index.html] | 前文: A copy of the world as it is now, with its systems: a game&#39;s next state ( ), stepped o | 后文: ⟦0⟧#⟦2⟧Values"}
+{"h":"1ad6a1e9d5f6","t":"A check written as a system over a composition's world: what `raea check` runs for a taste line's rule.","ctx":"[attr docs/reference/sdk/check/index.html]"}
+{"h":"17a644db66e9","t":"A check written as a system over a composition&#x27;s world: what «6» runs for a taste line&#x27;s rule.","ctx":"[docs/reference/sdk/check/index.html] | 前文: raea/check | 后文: Copy as Markdown"}
+{"h":"ef27c7a08ceb","t":"A copy of the world as it is now, with its systems: a game&#39;s next state («122»), stepped on its own.","ctx":"[docs/reference/sdk/check/index.html] | 前文: Run the systems once, for . | 后文: The world after frames 0..frame-1 have run (a copy; this world as built is the state befor"}
+{"h":"3afad6d4275e","t":"⟦0⟧⟦1⟧«409»Previous · «418»SDK⟦3⟧⟦4⟧raea/sprite⟦6⟧⟦7⟧⟦8⟧⟦9⟧SDK«419» · Next«410»⟦11⟧⟦12⟧raea/remote⟦14⟧⟦15⟧","ctx":"[docs/reference/sdk/check/index.html] | 前文: Copy | 后文: Source: ⟦1⟧docs/manual/reference/sdk/check.md⟦3⟧"}
+{"h":"36ea8a0832e5","t":"«74» turned by a rotation «75» (x, y, z, w), as a part&#39;s «76» turns its own space into the world&#39;s.","ctx":"[docs/reference/sdk/check/index.html] | 前文: Copy | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"969046c887ba","t":"A world on «85»: the engine&#39;s tables when it has them, else TypeScript&#39;s (createWorld picks for you).","ctx":"[docs/reference/sdk/check/index.html] | 前文: What it does | 后文: whether the tables are the engine&#39;s (native) or TypeScript&#39;s"}
+{"h":"1e8a9ab1cbb9","t":"the entities it is about, by their ids in this frame&#39;s world, or by name (a check&#39;s «212» has no world)","ctx":"[docs/reference/sdk/check/index.html] | 前文: What it is | 后文: (required)"}
+{"h":"6c7b8aee295d","t":"a file check&#39;s: its first second and the second it ends, in the file&#39;s own time (its frames from its rate)","ctx":"[docs/reference/sdk/check/index.html] | 前文: its first frame and the frame after its last (this frame alone when unset) | 后文: the number it turns on: its name, value and unit, and the limit it broke"}
+{"h":"f835429bdb30","t":"A file or job check&#39;s system («270»): what it&#39;s run on and the runner&#39;s services, which it may\nawait («271»,","ctx":"[docs/reference/sdk/check/index.html] | 前文: the rate a finding&#39;s seconds become frames at | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"772096096198","t":"a check that threw: why, and whether it only waits for something this machine hasn&#39;t (a transcriber, a scene reader)","ctx":"[docs/reference/sdk/check/index.html] | 前文: Copy | 后文: Field"}
+{"h":"fddcadbcee82","t":"⟦0⟧⟦1⟧Send me raea news: new releases and what&#x27;s new, about once a month. I can unsubscribe at any time.«421» ⟦3⟧Privacy⟦5⟧⟦6⟧","ctx":"[docs/reference/sdk/check/index.html] | 前文: Sign up | 后文: © 2026 raea , the Render Anything Engine (for Anyone)"}
+{"h":"bcb698124da3","t":"What one rule&#39;s run of a check keeps from frame to frame: empty on its first frame, its own (two asks that run\none check each have theirs).","ctx":"[docs/reference/sdk/check/index.html] | 前文: Copy | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"4481dc751302","t":"the rule within the check that found it, when the check holds several (the floor&#39;s «227»): its source is then «228» («229»), one source a rule","ctx":"[docs/reference/sdk/check/index.html] | 前文: what to change, when there is one thing to change | 后文: The frames a check runs on: every frame; the first frame of each shot after the first, and"}
+{"h":"1b9d93c7a44a","t":"Which check runs on which frames with which values, as raea check plans it from a rule: the rule&#39;s level (none:\nthe check&#39;s own) and where the rule was written.","ctx":"[docs/reference/sdk/check/index.html] | 前文: Copy | 后文: Field"}
+{"h":"652aebaf6338","t":"When a rule runs: while the work is being made («247», run by hand: nothing\nruns after a save), as a render ends, as a file is handed over, and as the work is called done.","ctx":"[docs/reference/sdk/check/index.html] | 前文: Copy | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"359b590dfcef","t":"One run of a file or job check: what it&#39;s run on (a file&#39;s facts, the job), its rule&#39;s values and level, and the\nrate a finding&#39;s seconds become frames at.","ctx":"[docs/reference/sdk/check/index.html] | 前文: Copy | 后文: Field"}
+{"h":"8b84fe2756a7","t":"How far two parts are in each other, in metres: the least overlap of their own boxes, turned as they are, along\nthe axes that could part them (0: apart, or a part with no box).","ctx":"[docs/reference/sdk/check/index.html] | 前文: Copy | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"4c648d641dbe","t":"Entities with every «106» component and no «107» one, passing every condition (&quot;Comp.field&quot;, or a field of the first «108»), in id order: Bevy&#39;s query in the engine.","ctx":"[docs/reference/sdk/check/index.html] | 前文: One component of an entity (undefined when it hasn&#39;t it). | 后文: An entity&#39;s parent (despawning a parent despawns its children)."}
+{"h":"e06b27f24e26","t":"Every planned check run on its frames&#39; worlds: what they found, a run of frames finding the same thing as one\nfinding over those frames, and each check that threw, with what it threw.","ctx":"[docs/reference/sdk/check/index.html] | 前文: Copy | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"8e12f3d3841d","t":"Run once after the last frame, with what the frames kept: for what only the whole run can say (how long a shot\nheld, that no frame had the part an ask is about). A finding here has no frames unless it gives them.","ctx":"[docs/reference/sdk/check/index.html] | 前文: Copy | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"194c2080c783","t":"Every file and job check run once each, one after another (each may await what it reads, and «71» knows whose\nfinding it is because nothing else runs meanwhile): what they found, and each check that threw, with what.","ctx":"[docs/reference/sdk/check/index.html] | 前文: Copy | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"1bb944003533","t":"The frames a check runs on: every frame; the first frame of each shot after the first, and the frame before it;\nevery frame a line is said or sung on; once, on the first frame (for what is the piece&#39;s, as its mix); or these.","ctx":"[docs/reference/sdk/check/index.html] | 前文: the rule within the check that found it, when the check holds several (the floor&#39;s ):  | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"ede14a9a3791","t":"A check: what it holds the work to, the system that finds where the work doesn&#39;t hold, and what it says once the\nframes are run. With «37» or «38», its system runs once, on a delivered file or on the job, and may\nawait what it reads.","ctx":"[docs/reference/sdk/check/index.html] | 前文: ⟦0⟧#⟦2⟧Functions | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"e8f9acea69cf","t":"What a check found: the entities it is about, what it says, and, where they aren&#39;t the check&#39;s or the frame&#39;s,\nits level and frames (its first, and the frame after its last); the number it turns on and the fix, when there\nare.","ctx":"[docs/reference/sdk/check/index.html] | 前文: Copy | 后文: Field"}
+{"h":"237680db9376","t":"what it reads that costs (Need): &quot;render&quot; for a frames check that reads what only a render has (Contrast, Picture, Mix, Onset, Covers); a file check&#39;s own (&quot;words&quot;, &quot;scene&quot;, &quot;levels&quot;, &quot;sheet&quot;)","ctx":"[docs/reference/sdk/check/index.html] | 前文: the line it holds the work to | 后文: how bad what it finds is, where a finding doesn&#39;t say (error when unset)"}
+{"h":"6ac84e589376","t":"A frame&#39;s facts as a raea/ecs world: the same components, the frame&#39;s size and rate as the «79» resource, and\nwhat the render added as resources. An entity&#39;s references to others (a Covered&#39;s «80», a relation&#39;s «81»)\nare its id in this world.","ctx":"[docs/reference/sdk/check/index.html] | 前文: Copy | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"07ef74e106cd","t":"What draws: Mesh + Transform entities (world space, parents composed) and lights («116» hands this to the renderer). From the engine&#39;s tables natively; from the world&#39;s own store in a browser (raea-web), the same list as engine/runtime/calls ecs.scene makes.","ctx":"[docs/reference/sdk/check/index.html] | 前文: This frame&#39;s events of a name, in the order sent. | 后文: The engine&#39;s id of this world&#39;s tables (for the renderer), or null under plain bun"}
+{"h":"53f3ba6dd86a","t":"A finding&#39;s id: its source and a short hash of its file and what it is about (each entity&#39;s key, else its name), or\nof its words when it names nothing; never its frames, so a fault that moved is the same finding. The same id as\nraea-core-facts&#39; «46» (64-bit FNV-1a over the same bytes, its low 24 bits).","ctx":"[docs/reference/sdk/check/index.html] | 前文: Copy | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"2fce96f2566e","t":"what it reads: a composition&#39;s frames (the default), a story with no frames («153» runs only these and &quot;both&quot;, with its «154» alone), or both; a delivered file, once («155»: a video, still or sound with its manifest, words and frames, MK30); or the job, once («156»: the contract and everything it delivers, as count and quotes read it)","ctx":"[docs/reference/sdk/check/index.html] | 前文: where it runs (&quot;all&quot; when unset) | 后文: the moments it runs at (&quot;done&quot; alone when unset)"}
+{"h":"f5c189c3c468","t":"what it reads: a composition&#39;s frames (the default), a story with no frames («175» runs only these and &quot;both&quot;, with its «176» alone), or both; a delivered file, once («177»: a video, still or sound with its manifest, words and frames, MK30); or the job, once («178»: the contract and everything it delivers, as count and quotes read it)","ctx":"[docs/reference/sdk/check/index.html] | 前文: where it runs (&quot;all&quot; when unset) | 后文: the moments it runs at (&quot;done&quot; alone when unset)"}
+{"h":"28ed44608ffe","t":"A finding kept as JSON, read back, as raea-core-facts&#39; «59» reads it: this shape, or the flat one raea\nwrote before it («60»; what it&#39;s about may be «61», «62» or «63»,\nand its «64» and «65» are where&#39;s), which a farm on an older raea still writes. «66» is what found it when the JSON doesn&#39;t say. Null for\nwhat isn&#39;t a finding, and for an older command&#39;s &quot;ok&quot;.","ctx":"[docs/reference/sdk/check/index.html] | 前文: Copy | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"f113c599a708","t":"Whether entity «53» is one of «54» (a list, or one string of them split at commas): a bare kind is a part&#39;s,\nshot&#39;s or layer&#39;s name or a model file&#39;s, as written or as its start (&quot;desk&quot; is desk-3 and Desk.glb), any case;\n«55» is what the Orb component drew, and «56» what that model file is. Until a\ncomponent&#39;s taxonomy says what a thing is, an ask&#39;s check names it this way.","ctx":"[docs/reference/sdk/check/index.html] | 前文: Copy | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"a4456460764a","t":"What a check reads that costs, got once a file by «250»: &quot;render&quot;, a composition&#39;s newest\nrender; &quot;words&quot;, a file&#39;s transcript; &quot;scene&quot;, what&#39;s in its frames (people, faces, things, words in the shot);\n&quot;levels&quot;, its sound&#39;s short-term loudness; &quot;sheet&quot;, its contact sheet. A need that can&#39;t be met makes the check wait,\nand the runner says what for.","ctx":"[docs/reference/sdk/check/index.html] | 前文: Copy | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"6fbe715ab332","t":"A check holds the work to one line. It is a system over each frame&#39;s world, the same world\n⟦1⟧«7»⟦3⟧ prints: a caption, a footage cut, a sound cue and a 3D part are entities with\ncomponents, so one check reads the same for any of them. It finds entities, measures, and calls «8» for each\nthing that breaks its line; it never prints. A line in a project&#39;s taste.ts names it by its path, with its values,\nand ⟦5⟧«9»⟦7⟧ runs it on every composition, on the frames it says it ranges over. A check that\nreads what only a render has («10») waits for one, and says so. raea&#39;s own checks are the same thing\nwritten in Rust, under the names «11», «12», «13», «14», «15», «16»,\n«17» and «18».","ctx":"[docs/reference/sdk/check/index.html] | 前文: ⟦0⟧ View as Markdown⟦2⟧ | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"457b95c17933","t":"A check keeps what it needs from frame to frame in its «20» (empty on the first frame, and each rule&#39;s own, so two\nasks that run one check don&#39;t share it), and its «21» runs once past the last frame with that memo: for what only\nthe whole run can say, such as how long a shot held, or that no frame had the part the check was about (a check that\nfinds nothing to measure must say so, or it passes for the wrong reason). A finding from «22» names what it is\nabout by name, since there is no world then. «23» is how a check finds what its values name: a\npart&#39;s, shot&#39;s or layer&#39;s name or a model file&#39;s, as written or as its start, in any case («24» is «25» and\n«26»), «27» for what the Orb component drew, «28» for that model. «29»\nturns a vector by a part&#39;s rotation, and «30» says how far two parts are in each other, in metres, from\ntheir own boxes turned as they are. A note&#39;s ask names its check the same way a rule does\n(⟦1⟧«31»⟦3⟧); «32» prints a worked check.","ctx":"[docs/reference/sdk/check/index.html] | 前文: Copy | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"acfcb5efb183","t":"raea/color","ctx":"[docs/reference/sdk/color/index.html] | 前文: ⟦0⟧Docs⟦2⟧ ⟦4⟧ SDK⟦6⟧ ⟦8⟧Video, sound and text⟦10⟧ | 后文: Bevy&#x27;s colour types: Srgba, LinearRgba, Hsla, Oklab, Oklch and the rest, with their c"}
+{"h":"f4479e3cf780","t":"⟦0⟧Hsla⟦2⟧","ctx":"[docs/reference/sdk/color/index.html] | 前文: ⟦0⟧Classes⟦2⟧ | 后文: ⟦0⟧LinearRgba⟦2⟧"}
+{"h":"069b48fd5be4","t":"⟦0⟧Xyza⟦2⟧","ctx":"[docs/reference/sdk/color/index.html] | 前文: ⟦0⟧Srgba⟦2⟧ | 后文: Back to top"}
+{"h":"6a5ce7a07489","t":"Bevy: «15».","ctx":"[docs/reference/sdk/color/index.html] | 前文: Bevy&#39;s Hsla: hue (degrees), saturation and lightness, each 0..1; converted through Hsv | 后文: Member"}
+{"h":"378da304e2a9","t":"Bevy: «28».","ctx":"[docs/reference/sdk/color/index.html] | 前文: Bevy&#39;s LinearRgba: linear light, which a StandardMaterial&#39;s emissive is; a channel | 后文: Member"}
+{"h":"eb576b7a677b","t":"Bevy: «46».","ctx":"[docs/reference/sdk/color/index.html] | 前文: Bevy&#39;s Okhsla: Oklab&#39;s hue (degrees), a saturation relative to the sRGB gamut, and | 后文: Member"}
+{"h":"32707c2c5c86","t":"Bevy: «59».","ctx":"[docs/reference/sdk/color/index.html] | 前文: Bevy&#39;s Oklaba: perceptual lightness and two opponent axes. | 后文: Member"}
+{"h":"138deae0bf04","t":"Bevy: «72».","ctx":"[docs/reference/sdk/color/index.html] | 前文: Bevy&#39;s Oklcha: Oklab&#39;s lightness, chroma and hue (degrees). | 后文: Member"}
+{"h":"bf19c0069e06","t":"Bevy: «90».","ctx":"[docs/reference/sdk/color/index.html] | 前文: Bevy&#39;s Srgba: gamma-encoded colour, each channel 0..1. | 后文: Member"}
+{"h":"1857713bb78f","t":"⟦0⟧Srgba⟦2⟧","ctx":"[docs/reference/sdk/color/index.html] | 前文: ⟦0⟧Oklcha⟦2⟧ | 后文: ⟦0⟧Xyza⟦2⟧"}
+{"h":"69565e9ece76","t":"Bevy: «103».","ctx":"[docs/reference/sdk/color/index.html] | 前文: Bevy&#39;s Xyza: CIE 1931 XYZ (D65, as linear sRGB&#39;s). | 后文: Member"}
+{"h":"485441e0e3b3","t":"⟦0⟧kelvin⟦2⟧","ctx":"[docs/reference/sdk/color/index.html] | 前文: ⟦0⟧Functions⟦2⟧ | 后文: ⟦0⟧toHex⟦2⟧"}
+{"h":"c4101eca85d0","t":"⟦0⟧Okhsla⟦2⟧","ctx":"[docs/reference/sdk/color/index.html] | 前文: ⟦0⟧LinearRgba⟦2⟧ | 后文: ⟦0⟧Oklaba⟦2⟧"}
+{"h":"b54a20e139d7","t":"⟦0⟧Oklaba⟦2⟧","ctx":"[docs/reference/sdk/color/index.html] | 前文: ⟦0⟧Okhsla⟦2⟧ | 后文: ⟦0⟧Oklcha⟦2⟧"}
+{"h":"84c975687a12","t":"⟦0⟧Oklcha⟦2⟧","ctx":"[docs/reference/sdk/color/index.html] | 前文: ⟦0⟧Oklaba⟦2⟧ | 后文: ⟦0⟧Srgba⟦2⟧"}
+{"h":"988594d87fce","t":"⟦0⟧LinearRgba⟦2⟧","ctx":"[docs/reference/sdk/color/index.html] | 前文: ⟦0⟧Hsla⟦2⟧ | 后文: ⟦0⟧Okhsla⟦2⟧"}
+{"h":"e98a156bace6","t":"CIE XYZ and alpha.","ctx":"[docs/reference/sdk/color/index.html] | 前文: What it does | 后文: The same colour from an Srgba or LinearRgba."}
+{"h":"93fa26f32e28","t":"raea/color · raea docs","ctx":"[docs/reference/sdk/color/index.html] | 后文: ⟦0⟧ ⟦2⟧raea⟦4⟧⟦5⟧⟦6⟧Why⟦8⟧⟦9⟧Docs⟦11⟧⟦12⟧ ⟦14⟧⟦15⟧ ⟦17⟧⟦18⟧Sign in⟦20⟧"}
+{"h":"6f7bf3025048","t":"⟦0⟧⟦1⟧⟦2⟧raea/color⟦4⟧","ctx":"[docs/reference/sdk/color/index.html] | 前文: ⟦0⟧raea/asset⟦2⟧ | 后文: ⟦0⟧raea/editor⟦2⟧"}
+{"h":"207588166d3d","t":"raea/color · raea docs","ctx":"[attr docs/reference/sdk/color/index.html]"}
+{"h":"12480cd417fc","t":"An opaque linear colour.","ctx":"[docs/reference/sdk/color/index.html] | 前文: Linear red, green, blue (above 1 for brighter than white) and alpha. | 后文: Bevy&#39;s LinearRgba::from(Srgba)"}
+{"h":"bef3a96974fe","t":"The same colour as an Srgba.","ctx":"[docs/reference/sdk/color/index.html] | 前文: Bevy: The alpha channel. [0.0, 1.0] | 后文: The same colour as a LinearRgba."}
+{"h":"a0a697cff449","t":"Bevy&#39;s Alpha::with_alpha","ctx":"[docs/reference/sdk/color/index.html] | 前文: Bevy&#39;s Luminance::darker: the lightness lowered by , at least 0 | 后文: Used in: ⟦1⟧animation/color_animation⟦3⟧."}
+{"h":"91e964f3d6b4","t":"The same colour as a LinearRgba.","ctx":"[docs/reference/sdk/color/index.html] | 前文: The same colour as an Srgba. | 后文: The colour (0 to 1) of the way to , mixed in this space."}
+{"h":"136f6fd43103","t":"The same colour with this alpha.","ctx":"[docs/reference/sdk/color/index.html] | 前文: The same colour as an Srgba. | 后文: Bevy&#39;s Oklaba: perceptual lightness and two opponent axes."}
+{"h":"13c0d0129be3","t":"Bevy&#39;s LinearRgba::from(Srgba)","ctx":"[docs/reference/sdk/color/index.html] | 前文: An opaque linear colour. | 后文: Bevy: The red channel. [0.0, 1.0] for SDR colors."}
+{"h":"21804dcce074","t":"Bevy: The hue channel. [0.0, 360.0]","ctx":"[docs/reference/sdk/color/index.html] | 前文: The same colour from an Srgba or LinearRgba. | 后文: Bevy: The saturation channel. [0.0, 1.0]"}
+{"h":"152b60990d2a","t":"Bevy: The alpha channel. [0.0, 1.0]","ctx":"[docs/reference/sdk/color/index.html] | 前文: Bevy: The lightness channel. [0.0, 1.0] | 后文: The same colour as an Srgba."}
+{"h":"8c826e8ebd7d","t":"From any sRGB colour, through Oklab.","ctx":"[docs/reference/sdk/color/index.html] | 前文: From Oklab (bevy_color oklab_to_okhsl). | 后文: Bevy: The hue channel. [0.0, 360.0]"}
+{"h":"e736030af303","t":"To Oklab (bevy_color okhsl_to_oklab).","ctx":"[docs/reference/sdk/color/index.html] | 前文: Bevy: The alpha channel. [0.0, 1.0] | 后文: The same colour as a LinearRgba."}
+{"h":"32ee9b162bf4","t":"«149»«150»⟦1⟧SDK / ⟦3⟧raea/color⟦5⟧⟦6⟧","ctx":"[docs/reference/sdk/color/index.html] | 前文: ⟦0⟧llms.txt⟦2⟧⟦3⟧GitHub ⟦5⟧ | 后文: ⟦0⟧Docs⟦2⟧ ⟦4⟧ SDK⟦6⟧ ⟦8⟧Video, sound and text⟦10⟧"}
+{"h":"adf2a67bd6c6","t":"Bevy: The lightness channel. [0.0, 1.0]","ctx":"[docs/reference/sdk/color/index.html] | 前文: Bevy: The saturation channel. [0.0, 1.0] | 后文: Bevy: The alpha channel. [0.0, 1.0]"}
+{"h":"1d4754577972","t":"From Oklab (bevy_color oklab_to_okhsl).","ctx":"[docs/reference/sdk/color/index.html] | 前文: Hue in degrees, saturation, lightness and alpha 0 to 1, in Okhsl. | 后文: From any sRGB colour, through Oklab."}
+{"h":"aaa8ba5e93ce","t":"Bevy: The saturation channel. [0.0, 1.0]","ctx":"[docs/reference/sdk/color/index.html] | 前文: Bevy: The hue channel. [0.0, 360.0] | 后文: Bevy: The lightness channel. [0.0, 1.0]"}
+{"h":"82eeefcf5c88","t":"Used in: ⟦1⟧animation/color_animation⟦3⟧.","ctx":"[docs/reference/sdk/color/index.html] | 前文: The colour (0 to 1) of the way to , mixed in this space. | 后文: Bevy&#39;s Oklcha: Oklab&#39;s lightness, chroma and hue (degrees)."}
+{"h":"0adaef1f8bfa","t":"Bevy: The &#39;a&#39; channel. [-1.0, 1.0]","ctx":"[docs/reference/sdk/color/index.html] | 前文: Bevy: The &#39;lightness&#39; channel. [0.0, 1.0] | 后文: Bevy: The &#39;b&#39; channel. [-1.0, 1.0]"}
+{"h":"7e99716a26bf","t":"Bevy: The &#39;b&#39; channel. [-1.0, 1.0]","ctx":"[docs/reference/sdk/color/index.html] | 前文: Bevy: The &#39;a&#39; channel. [-1.0, 1.0] | 后文: Bevy: The alpha channel. [0.0, 1.0]"}
+{"h":"49f1ad7e7911","t":"Bevy&#39;s Mix: each channel lerped, in f32","ctx":"[docs/reference/sdk/color/index.html] | 前文: Bevy&#39;s Luminance::lighter: mixed toward white until its luminance is higher (at most 1 | 后文: Bevy&#39;s : each colour channel scaled (alpha kept)"}
+{"h":"b18228b3ba93","t":"The same colour from an Srgba or LinearRgba.","ctx":"[docs/reference/sdk/color/index.html] | 前文: Hue in degrees (0 to 360), saturation, lightness and alpha 0 to 1. | 后文: Bevy: The hue channel. [0.0, 360.0]"}
+{"h":"24fd62a3e892","t":"Bevy: The &#39;hue&#39; channel. [0.0, 360.0]","ctx":"[docs/reference/sdk/color/index.html] | 前文: Bevy: The &#39;chroma&#39; channel. [0.0, 1.0] | 后文: Bevy: The alpha channel. [0.0, 1.0]"}
+{"h":"74f744840d69","t":"sRGB red, green, blue and alpha, each 0 to 1.","ctx":"[docs/reference/sdk/color/index.html] | 前文: What it does | 后文: Bevy&#39;s Srgba::hex: rgb, rgba, rrggbb or rrggbbaa (the # optional), and also rgb() or a"}
+{"h":"e61d78bd4474","t":"Bevy: The &#39;chroma&#39; channel. [0.0, 1.0]","ctx":"[docs/reference/sdk/color/index.html] | 前文: Bevy: The &#39;lightness&#39; channel. [0.0, 1.0] | 后文: Bevy: The &#39;hue&#39; channel. [0.0, 360.0]"}
+{"h":"5d0b9a825366","t":"Bevy: The x-axis. [0.0, 0.9505] for SDR colors.","ctx":"[docs/reference/sdk/color/index.html] | 前文: The same colour from an Srgba or LinearRgba. | 后文: Bevy: The y-axis, intended to represent luminance. [0.0, 1.0] for SDR colors."}
+{"h":"1f2fa1719bff","t":"Bevy: The z-axis. [0.0, 1.0889] for SDR colors.","ctx":"[docs/reference/sdk/color/index.html] | 前文: Bevy: The y-axis, intended to represent luminance. [0.0, 1.0] for SDR colors. | 后文: Bevy: The alpha channel. [0.0, 1.0]"}
+{"h":"8930a86db72f","t":"Bevy: The red channel. [0.0, 1.0] for SDR colors.","ctx":"[docs/reference/sdk/color/index.html] | 前文: Bevy&#39;s LinearRgba::from(Srgba) | 后文: Bevy: The green channel. [0.0, 1.0] for SDR colors."}
+{"h":"5b0504b4c7db","t":"Bevy: The &#39;lightness&#39; channel. [0.0, 1.0]","ctx":"[docs/reference/sdk/color/index.html] | 前文: The same colour from an Srgba, LinearRgba or Oklcha. | 后文: Bevy: The &#39;a&#39; channel. [-1.0, 1.0]"}
+{"h":"8104d2ed4a7d","t":"Bevy: The blue channel. [0.0, 1.0] for SDR colors.","ctx":"[docs/reference/sdk/color/index.html] | 前文: Bevy: The green channel. [0.0, 1.0] for SDR colors. | 后文: Bevy: The alpha channel. [0.0, 1.0]"}
+{"h":"df25e5761bb2","t":"Bevy: The green channel. [0.0, 1.0] for SDR colors.","ctx":"[docs/reference/sdk/color/index.html] | 前文: Bevy: The red channel. [0.0, 1.0] for SDR colors. | 后文: Bevy: The blue channel. [0.0, 1.0] for SDR colors."}
+{"h":"2d866de5536e","t":"The same colour from an Srgba, LinearRgba or Oklcha.","ctx":"[docs/reference/sdk/color/index.html] | 前文: Perceptual lightness, a (green to red), b (blue to yellow) and alpha. | 后文: Bevy: The &#39;lightness&#39; channel. [0.0, 1.0]"}
+{"h":"5e40da3dc186","t":"The same colour from an Srgba, LinearRgba or Oklaba.","ctx":"[docs/reference/sdk/color/index.html] | 前文: Perceptual lightness, chroma, hue in degrees and alpha. | 后文: Bevy: The &#39;lightness&#39; channel. [0.0, 1.0]"}
+{"h":"c9c89e86ffc4","t":"Source:«168» ⟦1⟧docs/manual/reference/sdk/color.md⟦3⟧","ctx":"[docs/reference/sdk/color/index.html] | 前文: ⟦0⟧⟦1⟧ Previous · SDK⟦3⟧⟦4⟧raea/asset⟦6⟧⟦7⟧⟦8⟧⟦9⟧SDK · Next ⟦11⟧⟦12⟧raea/editor⟦14⟧⟦15⟧ | 后文: On this page"}
+{"h":"a642bcdb3f85","t":"Perceptual lightness, chroma, hue in degrees and alpha.","ctx":"[docs/reference/sdk/color/index.html] | 前文: What it does | 后文: The same colour from an Srgba, LinearRgba or Oklaba."}
+{"h":"1fdf45889ac1","t":"Bevy&#39;s «44»: each colour channel scaled (alpha kept)","ctx":"[docs/reference/sdk/color/index.html] | 前文: Bevy&#39;s Mix: each channel lerped, in f32 | 后文: Used in: ⟦1⟧2d/mesh2d_vertex_color_texture⟦3⟧, ⟦5⟧3d/bloom_3d⟦7⟧, ⟦9⟧3d/mesh_ray_cast⟦11⟧,"}
+{"h":"440048f43103","t":"Bevy&#39;s Srgba: gamma-encoded colour, each channel 0..1.","ctx":"[docs/reference/sdk/color/index.html] | 前文: Used in: ⟦1⟧animation/color_animation⟦3⟧. | 后文: Bevy: ."}
+{"h":"f82c553cd9ba","t":"Bevy&#39;s Xyza: CIE 1931 XYZ (D65, as linear sRGB&#39;s).","ctx":"[docs/reference/sdk/color/index.html] | 前文: Used in: ⟦1⟧2d/mesh2d_alpha_mode⟦3⟧, ⟦5⟧2d/text2d⟦7⟧, ⟦9⟧3d/atmospheric_fog⟦11⟧, ⟦13⟧3d/fo | 后文: Bevy: ."}
+{"h":"4b85091f6847","t":"Bevy&#39;s Oklaba: perceptual lightness and two opponent axes.","ctx":"[docs/reference/sdk/color/index.html] | 前文: The same colour with this alpha. | 后文: Bevy: ."}
+{"h":"34a59d73d0be","t":"The colour «25» (0 to 1) of the way to «26», mixed in this space.","ctx":"[docs/reference/sdk/color/index.html] | 前文: The same colour as a LinearRgba. | 后文: Used in: ⟦1⟧2d/2d_shapes⟦3⟧, ⟦5⟧animation/color_animation⟦7⟧, ⟦9⟧shader_advanced/custom_sh"}
+{"h":"b1e432793ae8","t":"Hue in degrees, saturation, lightness and alpha 0 to 1, in Okhsl.","ctx":"[docs/reference/sdk/color/index.html] | 前文: What it does | 后文: From Oklab (bevy_color oklab_to_okhsl)."}
+{"h":"68ec1763ee9c","t":"The colour «69» (0 to 1) of the way to «70», mixed in this space.","ctx":"[docs/reference/sdk/color/index.html] | 前文: The same colour as an Srgba. | 后文: Used in: ⟦1⟧animation/color_animation⟦3⟧."}
+{"h":"da4ed2d38a89","t":"The colour «82» (0 to 1) of the way to «83», mixed in this space.","ctx":"[docs/reference/sdk/color/index.html] | 前文: The same colour as an Srgba. | 后文: Bevy&#39;s Luminance::lighter: the lightness raised by , at most 1"}
+{"h":"f8b75c774793","t":"Hue in degrees (0 to 360), saturation, lightness and alpha 0 to 1.","ctx":"[docs/reference/sdk/color/index.html] | 前文: What it does | 后文: The same colour from an Srgba or LinearRgba."}
+{"h":"d091dbd2d608","t":"Bevy&#39;s Oklcha: Oklab&#39;s lightness, chroma and hue (degrees).","ctx":"[docs/reference/sdk/color/index.html] | 前文: Used in: ⟦1⟧animation/color_animation⟦3⟧. | 后文: Bevy: ."}
+{"h":"76df6cb42a3e","t":"The colour «113» (0 to 1) of the way to «114», mixed in this space.","ctx":"[docs/reference/sdk/color/index.html] | 前文: The same colour as an Srgba. | 后文: Used in: ⟦1⟧animation/color_animation⟦3⟧."}
+{"h":"bee1883ae66c","t":"Linear red, green, blue (above 1 for brighter than white) and alpha.","ctx":"[docs/reference/sdk/color/index.html] | 前文: What it does | 后文: An opaque linear colour."}
+{"h":"01edc7d677a7","t":"Perceptual lightness, a (green to red), b (blue to yellow) and alpha.","ctx":"[docs/reference/sdk/color/index.html] | 前文: What it does | 后文: The same colour from an Srgba, LinearRgba or Oklcha."}
+{"h":"5853662a5e86","t":"Bevy&#39;s Luminance::lighter: the lightness raised by «85», at most 1","ctx":"[docs/reference/sdk/color/index.html] | 前文: The colour (0 to 1) of the way to , mixed in this space. | 后文: Bevy&#39;s Luminance::darker: the lightness lowered by , at least 0"}
+{"h":"e8b69ee74112","t":"Bevy&#39;s Luminance::darker: the lightness lowered by «87», at least 0","ctx":"[docs/reference/sdk/color/index.html] | 前文: Bevy&#39;s Luminance::lighter: the lightness raised by , at most 1 | 后文: Bevy&#39;s Alpha::with_alpha"}
+{"h":"5b5dcea57fae","t":"Bevy: The y-axis, intended to represent luminance. [0.0, 1.0] for SDR colors.","ctx":"[docs/reference/sdk/color/index.html] | 前文: Bevy: The x-axis. [0.0, 0.9505] for SDR colors. | 后文: Bevy: The z-axis. [0.0, 1.0889] for SDR colors."}
+{"h":"1149b19e5747","t":"Bevy&#39;s Luminance::luminance: Rec. 709&#39;s weights over the linear channels","ctx":"[docs/reference/sdk/color/index.html] | 前文: Bevy&#39;s Srgba::from(LinearRgba): gamma-encoded (a channel at or below 0 kept as it is) | 后文: Bevy&#39;s Luminance::darker: mixed toward black until its luminance is lower (at least 0)"}
+{"h":"e7c4c1df3a15","t":"Bevy&#39;s Luminance::darker on an Srgba: its linear colour&#39;s, encoded again","ctx":"[docs/reference/sdk/color/index.html] | 前文: Bevy: The alpha channel. [0.0, 1.0] | 后文: Bevy&#39;s Luminance::lighter on an Srgba: its linear colour&#39;s, encoded again"}
+{"h":"3e20e310f033","t":"Bevy&#39;s Luminance::lighter on an Srgba: its linear colour&#39;s, encoded again","ctx":"[docs/reference/sdk/color/index.html] | 前文: Bevy&#39;s Luminance::darker on an Srgba: its linear colour&#39;s, encoded again | 后文: The same colour with this alpha."}
+{"h":"b494d77386e3","t":"Bevy&#39;s Srgba::from(LinearRgba): gamma-encoded (a channel at or below 0 kept as it is)","ctx":"[docs/reference/sdk/color/index.html] | 前文: Bevy: The alpha channel. [0.0, 1.0] | 后文: Bevy&#39;s Luminance::luminance: Rec. 709&#39;s weights over the linear channels"}
+{"h":"e657b473adbb","t":"Bevy&#39;s Srgba::to_hex: #RRGGBB (and AA when not opaque), each channel clamped and rounded","ctx":"[docs/reference/sdk/color/index.html] | 前文: The same colour with this alpha. | 后文: Bevy&#39;s Mix: each channel lerped, in f32"}
+{"h":"85afc82c731a","t":"Bevy&#39;s Luminance::darker: mixed toward black until its luminance is «39» lower (at least 0)","ctx":"[docs/reference/sdk/color/index.html] | 前文: Bevy&#39;s Luminance::luminance: Rec. 709&#39;s weights over the linear channels | 后文: Bevy&#39;s Luminance::lighter: mixed toward white until its luminance is higher (at most 1"}
+{"h":"9f2bbd0722d0","t":"Bevy&#39;s Luminance::lighter: mixed toward white until its luminance is «41» higher (at most 1)","ctx":"[docs/reference/sdk/color/index.html] | 前文: Bevy&#39;s Luminance::darker: mixed toward black until its luminance is lower (at least 0) | 后文: Bevy&#39;s Mix: each channel lerped, in f32"}
+{"h":"9eff0507b852","t":"Bevy's colour types: Srgba, LinearRgba, Hsla, Oklab, Oklch and the rest, with their conversions.","ctx":"[attr docs/reference/sdk/color/index.html]"}
+{"h":"9572d10e52ae","t":"Bevy&#x27;s colour types: Srgba, LinearRgba, Hsla, Oklab, Oklch and the rest, with their conversions.","ctx":"[docs/reference/sdk/color/index.html] | 前文: raea/color | 后文: Copy as Markdown"}
+{"h":"c4f2b2db2086","t":"«8» exports 2 functions, 7 classes. Bevy&#39;s counterpart: «9». Source: ⟦1⟧sdk/raea/src/color.ts⟦3⟧.","ctx":"[docs/reference/sdk/color/index.html] | 前文: Copy | 后文: ⟦0⟧#⟦2⟧Functions"}
+{"h":"c66c0e63b41f","t":"Bevy&#39;s Srgba::hex: rgb, rgba, rrggbb or rrggbbaa (the # optional), and also rgb() or a common name","ctx":"[docs/reference/sdk/color/index.html] | 前文: sRGB red, green, blue and alpha, each 0 to 1. | 后文: Bevy: The red channel. [0.0, 1.0] for SDR colors."}
+{"h":"e97e2432c683","t":"A colour temperature as a light&#39;s colour (Tanner Helland&#39;s fit to the Planckian locus), sRGB hex.","ctx":"[docs/reference/sdk/color/index.html] | 前文: ⟦0⟧#⟦2⟧Functions | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"0ca2bdfbbdbd","t":"⟦0⟧⟦1⟧«157»Previous · «166»SDK⟦3⟧⟦4⟧raea/asset⟦6⟧⟦7⟧⟦8⟧⟦9⟧SDK«167» · Next«158»⟦11⟧⟦12⟧raea/editor⟦14⟧⟦15⟧","ctx":"[docs/reference/sdk/color/index.html] | 前文: Used in: ⟦1⟧animation/color_animation⟦3⟧. | 后文: Source: ⟦1⟧docs/manual/reference/sdk/color.md⟦3⟧"}
+{"h":"b9514e3bc7ac","t":"Used in: ⟦1⟧2d/2d_shapes⟦3⟧, ⟦5⟧animation/color_animation⟦7⟧, ⟦9⟧shader_advanced/custom_shader_instancing⟦11⟧.","ctx":"[docs/reference/sdk/color/index.html] | 前文: The colour (0 to 1) of the way to , mixed in this space. | 后文: Bevy&#39;s LinearRgba: linear light, which a StandardMaterial&#39;s emissive is; a channel"}
+{"h":"985ae8d2de11","t":"Bevy&#39;s Hsla: hue (degrees), saturation and lightness, each 0..1; converted through Hsva and Hwba, as Bevy&#39;s is.","ctx":"[docs/reference/sdk/color/index.html] | 前文: ⟦0⟧#⟦2⟧Classes | 后文: Bevy: ."}
+{"h":"7b8663baef84","t":"Bevy&#39;s LinearRgba: linear light, which a StandardMaterial&#39;s emissive is; a channel past 1 is brighter than white.","ctx":"[docs/reference/sdk/color/index.html] | 前文: Used in: ⟦1⟧2d/2d_shapes⟦3⟧, ⟦5⟧animation/color_animation⟦7⟧, ⟦9⟧shader_advanced/custom_sh | 后文: Bevy: ."}
+{"h":"e66515234c5e","t":"Bevy&#39;s Okhsla: Oklab&#39;s hue (degrees), a saturation relative to the sRGB gamut, and a lightness with a toe, each\n0..1.","ctx":"[docs/reference/sdk/color/index.html] | 前文: Used in: ⟦1⟧2d/mesh2d_vertex_color_texture⟦3⟧, ⟦5⟧3d/bloom_3d⟦7⟧, ⟦9⟧3d/mesh_ray_cast⟦11⟧, | 后文: Bevy: ."}
+{"h":"3420a322fff9","t":"Used in: ⟦1⟧2d/mesh2d_vertex_color_texture⟦3⟧, ⟦5⟧3d/bloom_3d⟦7⟧, ⟦9⟧3d/mesh_ray_cast⟦11⟧, ⟦13⟧3d/spotlight⟦15⟧, ⟦17⟧animation/color_animation⟦19⟧, ⟦21⟧shader_advanced/custom_shader_instancing⟦23⟧.","ctx":"[docs/reference/sdk/color/index.html] | 前文: Bevy&#39;s : each colour channel scaled (alpha kept) | 后文: Bevy&#39;s Okhsla: Oklab&#39;s hue (degrees), a saturation relative to the sRGB gamut, and"}
+{"h":"46d3e4a88721","t":"These are Bevy&#39;s colour types with Bevy&#39;s maths, so a colour mixed, lightened or converted here comes out as it\nwould in Bevy. Anywhere a prop takes a colour, it also takes a CSS colour string.","ctx":"[docs/reference/sdk/color/index.html] | 前文: ⟦0⟧ View as Markdown⟦2⟧ | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"27b64ffc0b36","t":"Used in: ⟦1⟧2d/mesh2d_alpha_mode⟦3⟧, ⟦5⟧2d/text2d⟦7⟧, ⟦9⟧3d/atmospheric_fog⟦11⟧, ⟦13⟧3d/fog⟦15⟧, ⟦17⟧3d/mesh_ray_cast⟦19⟧, ⟦21⟧3d/texture⟦23⟧, ⟦25⟧3d/transparency_3d⟦27⟧, ⟦29⟧animation/color_animation⟦31⟧, and 4 more.","ctx":"[docs/reference/sdk/color/index.html] | 前文: Bevy&#39;s Mix: each channel lerped, in f32 | 后文: Bevy&#39;s Xyza: CIE 1931 XYZ (D65, as linear sRGB&#39;s)."}
+{"h":"a8a9fb98b977","t":"⟦0⟧Op⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧MaskKind⟦2⟧ | 后文: ⟦0⟧Preset⟦2⟧"}
+{"h":"be3af85e945d","t":"⟦0⟧end⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧empty⟦2⟧ | 后文: ⟦0⟧evict⟦2⟧"}
+{"h":"ab640c3d5e91","t":"⟦0⟧Key⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧Kept⟦2⟧ | 后文: ⟦0⟧LineRules⟦2⟧"}
+{"h":"8d814f9c3eec","t":"«740»Tools","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧raea/sprite⟦2⟧ | 后文: ⟦0⟧raea/check⟦2⟧"}
+{"h":"1c6456478763","t":"⟦0⟧find⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧evict⟦2⟧ | 后文: ⟦0⟧fits⟦2⟧"}
+{"h":"f21655cf6233","t":"⟦0⟧fits⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧find⟦2⟧ | 后文: ⟦0⟧frameOf⟦2⟧"}
+{"h":"f75222c84afb","t":"⟦0⟧next⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧maskPlain⟦2⟧ | 后文: ⟦0⟧palette⟦2⟧"}
+{"h":"86d38b49ee0e","t":"⟦0⟧slot⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧showing⟦2⟧ | 后文: ⟦0⟧snap⟦2⟧"}
+{"h":"5febcd9b3b88","t":"⟦0⟧snap⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧slot⟦2⟧ | 后文: ⟦0⟧snapMove⟦2⟧"}
+{"h":"9c4fac69ae70","t":"⟦0⟧Adds⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧Types⟦2⟧ | 后文: ⟦0⟧Adjust⟦2⟧"}
+{"h":"81f749150d33","t":"⟦0⟧Anim⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧AdjustKind⟦2⟧ | 后文: ⟦0⟧Applied⟦2⟧"}
+{"h":"1381c2e24e9f","t":"⟦0⟧Ease⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧Cutout⟦2⟧ | 后文: ⟦0⟧EdgeStyle⟦2⟧"}
+{"h":"8372f88d4319","t":"⟦0⟧Kept⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧Frames⟦2⟧ | 后文: ⟦0⟧Key⟦2⟧"}
+{"h":"b089baf6f36d","t":"⟦0⟧Mask⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧Marker⟦2⟧ | 后文: ⟦0⟧MaskKind⟦2⟧"}
+{"h":"9f12f810504f","t":"⟦0⟧Said⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧Range⟦2⟧ | 后文: ⟦0⟧SeqEdit⟦2⟧"}
+{"h":"2b024f01f4e1","t":"raea/editor","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧Docs⟦2⟧ ⟦4⟧ SDK⟦6⟧ ⟦8⟧Video, sound and text⟦10⟧ | 后文: The timeline the feed edits a film, a scene or a sound on, as data: tracks, clips, keys an"}
+{"h":"19012b130247","t":"⟦0⟧ahead⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧adjustProps⟦2⟧ | 后文: ⟦0⟧animStyle⟦2⟧"}
+{"h":"fca289328cac","t":"⟦0⟧apply⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧animStyle⟦2⟧ | 后文: ⟦0⟧applyAll⟦2⟧"}
+{"h":"62d41c54857a","t":"⟦0⟧clips⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧clipEdits⟦2⟧ | 后文: ⟦0⟧cut⟦2⟧"}
+{"h":"c77aa9e1c2e8","t":"⟦0⟧eased⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧cutoutProps⟦2⟧ | 后文: ⟦0⟧effectFilter⟦2⟧"}
+{"h":"48f1f2f9eaf2","t":"⟦0⟧empty⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧effectParts⟦2⟧ | 后文: ⟦0⟧end⟦2⟧"}
+{"h":"63070c0dbd2f","t":"⟦0⟧evict⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧end⟦2⟧ | 后文: ⟦0⟧find⟦2⟧"}
+{"h":"130826b2089c","t":"⟦0⟧heard⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧gridFrames⟦2⟧ | 后文: ⟦0⟧joined⟦2⟧"}
+{"h":"8d2794e037fd","t":"⟦0⟧keyOf⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧joined⟦2⟧ | 后文: ⟦0⟧length⟦2⟧"}
+{"h":"66446ad31a29","t":"⟦0⟧ready⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧readTimeline⟦2⟧ | 后文: ⟦0⟧segmentsOf⟦2⟧"}
+{"h":"8f051b057c3b","t":"⟦0⟧EASES⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧CUTOUT_PROPS⟦2⟧ | 后文: ⟦0⟧EFFECTS⟦2⟧"}
+{"h":"0666a27119c3","t":"⟦0⟧KEYED⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧KEYABLE⟦2⟧ | 后文: ⟦0⟧MASK_KINDS⟦2⟧"}
+{"h":"8efb79ade319","t":"⟦0⟧ORDER⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧MASK_PROPS⟦2⟧ | 后文: ⟦0⟧PRESET_PROPS⟦2⟧"}
+{"h":"96adc4bd378a","t":"⟦0⟧TEXTS⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧TEXT_PROPS⟦2⟧ | 后文: ⟦0⟧TRACKS⟦2⟧"}
+{"h":"fcbc942c617a","t":"⟦0⟧under⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧TRANSITIONS⟦2⟧ | 后文: ⟦0⟧Types⟦2⟧"}
+{"h":"2cb00b1ab76e","t":"⟦0⟧Blend⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧Applied⟦2⟧ | 后文: ⟦0⟧ChromaKey⟦2⟧"}
+{"h":"b195cc57a189","t":"⟦0⟧Range⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧Preset⟦2⟧ | 后文: ⟦0⟧Said⟦2⟧"}
+{"h":"c0c12d4477ef","t":"⟦0⟧Track⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧Timeline⟦2⟧ | 后文: ⟦0⟧TrackKind⟦2⟧"}
+{"h":"4a7f62d5ad7c","t":"⟦0⟧Value⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧TransitionKind⟦2⟧ | 后文: Back to top"}
+{"h":"943889cb41b4","t":"⟦0⟧bezier⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧applyAll⟦2⟧ | 后文: ⟦0⟧captionLines⟦2⟧"}
+{"h":"b77dedb7daa3","t":"⟦0⟧joined⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧heard⟦2⟧ | 后文: ⟦0⟧keyOf⟦2⟧"}
+{"h":"a9d8275eeca4","t":"⟦0⟧length⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧keyOf⟦2⟧ | 后文: ⟦0⟧maskPlain⟦2⟧"}
+{"h":"1b01c8e9ddcb","t":"⟦0⟧played⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧partsFilter⟦2⟧ | 后文: ⟦0⟧playLength⟦2⟧"}
+{"h":"c37abbcabed9","t":"⟦0⟧points⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧playLength⟦2⟧ | 后文: ⟦0⟧presetError⟦2⟧"}
+{"h":"817dfdda659c","t":"⟦0⟧sorted⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧snapMove⟦2⟧ | 后文: ⟦0⟧sourceAt⟦2⟧"}
+{"h":"0a888556982b","t":"⟦0⟧BLENDS⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧BLEND_KINDS⟦2⟧ | 后文: ⟦0⟧CODE_KINDS⟦2⟧"}
+{"h":"84609f11ef95","t":"⟦0⟧COMBOS⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧COMBO_KINDS⟦2⟧ | 后文: ⟦0⟧CURVES⟦2⟧"}
+{"h":"cda7467ae357","t":"⟦0⟧CURVES⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧COMBOS⟦2⟧ | 后文: ⟦0⟧CUTOUT_PROPS⟦2⟧"}
+{"h":"a87a73633801","t":"⟦0⟧TRACKS⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧TEXTS⟦2⟧ | 后文: ⟦0⟧TRANSITIONS⟦2⟧"}
+{"h":"9803286908cc","t":"⟦0⟧Adjust⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧Adds⟦2⟧ | 后文: ⟦0⟧AdjustKind⟦2⟧"}
+{"h":"f5d680afe590","t":"⟦0⟧Cutout⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧ComboWave⟦2⟧ | 后文: ⟦0⟧Ease⟦2⟧"}
+{"h":"d0b6fa63eb71","t":"⟦0⟧Marker⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧LineRules⟦2⟧ | 后文: ⟦0⟧Mask⟦2⟧"}
+{"h":"c9debe82115a","t":"⟦0⟧Preset⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧Op⟦2⟧ | 后文: ⟦0⟧Range⟦2⟧"}
+{"h":"7bc39f8f4807","t":"⟦0⟧SeqRow⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧SeqLook⟦2⟧ | 后文: ⟦0⟧Showing⟦2⟧"}
+{"h":"e5aed4bc85d6","t":"⟦0⟧Target⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧SpeedPoint⟦2⟧ | 后文: ⟦0⟧TextStyle⟦2⟧"}
+{"h":"9cd345066590","t":"⟦0⟧changed⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧captionLines⟦2⟧ | 后文: ⟦0⟧clipEdits⟦2⟧"}
+{"h":"e6ea5a9e809a","t":"⟦0⟧frameOf⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧fits⟦2⟧ | 后文: ⟦0⟧fromRender⟦2⟧"}
+{"h":"286b1115af16","t":"⟦0⟧palette⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧next⟦2⟧ | 后文: ⟦0⟧partsFilter⟦2⟧"}
+{"h":"c65d4f0ce036","t":"⟦0⟧profile⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧presetError⟦2⟧ | 后文: ⟦0⟧propsAt⟦2⟧"}
+{"h":"be53c9997d8d","t":"⟦0⟧propsAt⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧profile⟦2⟧ | 后文: ⟦0⟧readAdds⟦2⟧"}
+{"h":"dbaf13bac5ac","t":"⟦0⟧showing⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧seqEdits⟦2⟧ | 后文: ⟦0⟧slot⟦2⟧"}
+{"h":"770dab996433","t":"⟦0⟧speedOf⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧sourceAt⟦2⟧ | 后文: ⟦0⟧targets⟦2⟧"}
+{"h":"655364189f9a","t":"⟦0⟧targets⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧speedOf⟦2⟧ | 后文: ⟦0⟧textStyleError⟦2⟧"}
+{"h":"9c81a95eb4ca","t":"⟦0⟧valueAt⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧timecode⟦2⟧ | 后文: ⟦0⟧without⟦2⟧"}
+{"h":"6c36f2ad699c","t":"⟦0⟧without⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧valueAt⟦2⟧ | 后文: ⟦0⟧Values⟦2⟧"}
+{"h":"5d0c1f3e1ba1","t":"⟦0⟧ADJUSTS⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧ADJUST_PROPS⟦2⟧ | 后文: ⟦0⟧BLEND_KINDS⟦2⟧"}
+{"h":"3dae0db731d6","t":"⟦0⟧EFFECTS⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧EASES⟦2⟧ | 后文: ⟦0⟧FASTEST⟦2⟧"}
+{"h":"014f1b3a76a8","t":"⟦0⟧FASTEST⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧EFFECTS⟦2⟧ | 后文: ⟦0⟧KEY_NAMES⟦2⟧"}
+{"h":"b00304b9846a","t":"⟦0⟧KEYABLE⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧KEY_PROPS⟦2⟧ | 后文: ⟦0⟧KEYED⟦2⟧"}
+{"h":"669951f1184d","t":"⟦0⟧SLOWEST⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧PRESET_PROPS⟦2⟧ | 后文: ⟦0⟧TEXT_PROPS⟦2⟧"}
+{"h":"c350c40dce8f","t":"⟦0⟧Applied⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧Anim⟦2⟧ | 后文: ⟦0⟧Blend⟦2⟧"}
+{"h":"51576aa3931e","t":"⟦0⟧SeqEdit⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧Said⟦2⟧ | 后文: ⟦0⟧SeqLook⟦2⟧"}
+{"h":"af28b45c4025","t":"⟦0⟧SeqLook⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧SeqEdit⟦2⟧ | 后文: ⟦0⟧SeqRow⟦2⟧"}
+{"h":"c3c931e5c00e","t":"⟦0⟧Showing⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧SeqRow⟦2⟧ | 后文: ⟦0⟧SnapGrid⟦2⟧"}
+{"h":"dc720cfe198c","t":"⟦0⟧adjustOf⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧adjustLook⟦2⟧ | 后文: ⟦0⟧adjustProps⟦2⟧"}
+{"h":"1754041cd493","t":"⟦0⟧applyAll⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧apply⟦2⟧ | 后文: ⟦0⟧bezier⟦2⟧"}
+{"h":"788d5a47d7ee","t":"⟦0⟧cutoutOf⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧cutoutLook⟦2⟧ | 后文: ⟦0⟧cutoutProps⟦2⟧"}
+{"h":"a0a33ee95cd4","t":"⟦0⟧readAdds⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧propsAt⟦2⟧ | 后文: ⟦0⟧readTimeline⟦2⟧"}
+{"h":"5f6fe2f5720b","t":"⟦0⟧seqEdits⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧segmentsOf⟦2⟧ | 后文: ⟦0⟧showing⟦2⟧"}
+{"h":"09393890ce97","t":"⟦0⟧snapMove⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧snap⟦2⟧ | 后文: ⟦0⟧sorted⟦2⟧"}
+{"h":"0a6f4bd1d8c2","t":"⟦0⟧sourceAt⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧sorted⟦2⟧ | 后文: ⟦0⟧speedOf⟦2⟧"}
+{"h":"dc2182e27287","t":"⟦0⟧timecode⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧textStyleOf⟦2⟧ | 后文: ⟦0⟧valueAt⟦2⟧"}
+{"h":"1c7b3386024e","t":"⟦0⟧ClipSpan⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧Clip⟦2⟧ | 后文: ⟦0⟧ComboKind⟦2⟧"}
+{"h":"8f1de29c4aca","t":"⟦0⟧MaskKind⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧Mask⟦2⟧ | 后文: ⟦0⟧Op⟦2⟧"}
+{"h":"97b28c9a2871","t":"⟦0⟧SnapGrid⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧Showing⟦2⟧ | 后文: ⟦0⟧SoundTrack⟦2⟧"}
+{"h":"5b5b48ab42a1","t":"⟦0⟧Timeline⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧TextStyle⟦2⟧ | 后文: ⟦0⟧Track⟦2⟧"}
+{"h":"007e1eb22002","t":"«735»Start here","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧Overview⟦2⟧ | 后文: ⟦0⟧raea⟦2⟧"}
+{"h":"cc31d53cda0b","t":"its first frame","ctx":"[docs/reference/sdk/editor/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"2edd2bd5ce1d","t":"⟦0⟧animStyle⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧ahead⟦2⟧ | 后文: ⟦0⟧apply⟦2⟧"}
+{"h":"ee7854b5f9de","t":"⟦0⟧clipEdits⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧changed⟦2⟧ | 后文: ⟦0⟧clips⟦2⟧"}
+{"h":"cf00fa047a4b","t":"⟦0⟧maskPlain⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧length⟦2⟧ | 后文: ⟦0⟧next⟦2⟧"}
+{"h":"f45398e77386","t":"⟦0⟧KEY_NAMES⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧FASTEST⟦2⟧ | 后文: ⟦0⟧KEY_PROPS⟦2⟧"}
+{"h":"a2fa16c7f537","t":"⟦0⟧KEY_PROPS⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧KEY_NAMES⟦2⟧ | 后文: ⟦0⟧KEYABLE⟦2⟧"}
+{"h":"95a46d806abc","t":"⟦0⟧ChromaKey⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧Blend⟦2⟧ | 后文: ⟦0⟧Clip⟦2⟧"}
+{"h":"b169ec6e5167","t":"⟦0⟧ComboKind⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧ClipSpan⟦2⟧ | 后文: ⟦0⟧ComboWave⟦2⟧"}
+{"h":"c3062791bd12","t":"⟦0⟧ComboWave⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧ComboKind⟦2⟧ | 后文: ⟦0⟧Cutout⟦2⟧"}
+{"h":"264c41f833a3","t":"⟦0⟧EdgeStyle⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧Ease⟦2⟧ | 后文: ⟦0⟧EffectInfo⟦2⟧"}
+{"h":"a57f512c3e51","t":"⟦0⟧LineRules⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧Key⟦2⟧ | 后文: ⟦0⟧Marker⟦2⟧"}
+{"h":"ecf83cf41f02","t":"⟦0⟧TextStyle⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧Target⟦2⟧ | 后文: ⟦0⟧Timeline⟦2⟧"}
+{"h":"6a62ff881911","t":"⟦0⟧TrackKind⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧Track⟦2⟧ | 后文: ⟦0⟧TrackKindInfo⟦2⟧"}
+{"h":"067992d1a233","t":"«230» (required)","ctx":"[docs/reference/sdk/editor/index.html] | 前文: What it is | 后文: fade, slide, wipe, zoom or a plugin&#39;s (TRANSITIONS)"}
+{"h":"da9e3eb21c2a","t":"«239» (required)","ctx":"[docs/reference/sdk/editor/index.html] | 前文: What it is | 后文: the key colour, #rrggbb or #rgb"}
+{"h":"663e554aab3c","t":"«313» (required)","ctx":"[docs/reference/sdk/editor/index.html] | 前文: What it is | 后文: its name, as code writes it"}
+{"h":"f19a99c29a63","t":"«315» (required)","ctx":"[docs/reference/sdk/editor/index.html] | 前文: its name, as code writes it | 后文: what the person sees"}
+{"h":"1ed193e6783b","t":"«317» (required)","ctx":"[docs/reference/sdk/editor/index.html] | 前文: what the person sees | 后文: how it moves over one cycle"}
+{"h":"f6c3c415a5eb","t":"«349» (required)","ctx":"[docs/reference/sdk/editor/index.html] | 前文: What it is | 后文: its kind, as ⟦1⟧ takes it"}
+{"h":"a0b46344bed6","t":"«368» (required)","ctx":"[docs/reference/sdk/editor/index.html] | 前文: What it is | 后文: the SVG filter primitive (or a component transfer&#39;s function) it is"}
+{"h":"263e52abc16c","t":"«377» (required)","ctx":"[docs/reference/sdk/editor/index.html] | 前文: What it is | 后文: the range&#39;s key (rangeKey): what it is drawn from"}
+{"h":"948cf5758f08","t":"«379» (required)","ctx":"[docs/reference/sdk/editor/index.html] | 前文: the range&#39;s key (rangeKey): what it is drawn from | 后文: what it takes on disk"}
+{"h":"487a97630805","t":"«381» (required)","ctx":"[docs/reference/sdk/editor/index.html] | 前文: what it takes on disk | 后文: when it was last played (ms)"}
+{"h":"c935a69fe36e","t":"«386» (required)","ctx":"[docs/reference/sdk/editor/index.html] | 前文: What it is | 后文: the frame it is at, counted from its clip&#39;s start"}
+{"h":"0b0f7febf205","t":"«388» (required)","ctx":"[docs/reference/sdk/editor/index.html] | 前文: the frame it is at, counted from its clip&#39;s start | 后文: the property&#39;s value there: a number, a list of them (a colour, a point) or a string"}
+{"h":"8d763870c3dc","t":"«400» (required)","ctx":"[docs/reference/sdk/editor/index.html] | 前文: What it is | 后文: its own id, unique on the timeline"}
+{"h":"1fa3f57a4bda","t":"«402» (required)","ctx":"[docs/reference/sdk/editor/index.html] | 前文: its own id, unique on the timeline | 后文: its frame on the timeline (on a clip: from the clip&#39;s start)"}
+{"h":"a887f9e9c74b","t":"«409» (required)","ctx":"[docs/reference/sdk/editor/index.html] | 前文: What it is | 后文: its shape: line, mirror, circle, rect, heart or star"}
+{"h":"a1cb137d6f2f","t":"«432» (required)","ctx":"[docs/reference/sdk/editor/index.html] | 前文: What it is | 后文: its id: lowercase letters, digits and dashes"}
+{"h":"c46cb45c3a64","t":"«434» (required)","ctx":"[docs/reference/sdk/editor/index.html] | 前文: its id: lowercase letters, digits and dashes | 后文: what the bar says"}
+{"h":"6dfac615662f","t":"«436» (required)","ctx":"[docs/reference/sdk/editor/index.html] | 前文: what the bar says | 后文: what it sets on each picked clip: placement props (PRESET_PROPS), a speed, a level"}
+{"h":"f8094406e7fb","t":"«441» (required)","ctx":"[docs/reference/sdk/editor/index.html] | 前文: What it is | 后文: what is said: a word, or a line&#39;s words with a space between"}
+{"h":"f0570dc6ccbe","t":"«443» (required)","ctx":"[docs/reference/sdk/editor/index.html] | 前文: what is said: a word, or a line&#39;s words with a space between | 后文: its first frame"}
+{"h":"23cf6a506a2c","t":"«445» (required)","ctx":"[docs/reference/sdk/editor/index.html] | 前文: its first frame | 后文: the frame after it ends"}
+{"h":"0d9264ba48cc","t":"«474» (required)","ctx":"[docs/reference/sdk/editor/index.html] | 前文: What it is | 后文: its place among the file&#39;s ⟦1⟧ elements, in source order: what an edit names it by"}
+{"h":"32d55b7e8113","t":"«476» (required)","ctx":"[docs/reference/sdk/editor/index.html] | 前文: its place among the file&#39;s ⟦1⟧ elements, in source order: what an edit names it by | 后文: its name prop, or what the host calls it when it has none"}
+{"h":"b3febe1eeefe","t":"«484» (required)","ctx":"[docs/reference/sdk/editor/index.html] | 前文: the frame after its last | 后文: the lane it sits on: 0 the top, nested ones below their parent, overlapping ones apart"}
+{"h":"b83425b6a45d","t":"«537» (required)","ctx":"[docs/reference/sdk/editor/index.html] | 前文: What it is | 后文: the main track&#39;s clip there"}
+{"h":"ece9125a71ec","t":"«539» (required)","ctx":"[docs/reference/sdk/editor/index.html] | 前文: the main track&#39;s clip there | 后文: the source frame to show"}
+{"h":"d914b30e40fe","t":"«541» (required)","ctx":"[docs/reference/sdk/editor/index.html] | 前文: the source frame to show | 后文: how fast the source runs there (the player&#39;s rate)"}
+{"h":"7dafc8fe5940","t":"«545» (required)","ctx":"[docs/reference/sdk/editor/index.html] | 前文: What it is | 后文: its id: lowercase letters, digits and dashes"}
+{"h":"c07afcd7fd4e","t":"«547» (required)","ctx":"[docs/reference/sdk/editor/index.html] | 前文: its id: lowercase letters, digits and dashes | 后文: what the snap menu says"}
+{"h":"9cac2b47eb5b","t":"«549» (required)","ctx":"[docs/reference/sdk/editor/index.html] | 前文: what the snap menu says | 后文: seconds between its marks, from 0.01 to 600"}
+{"h":"a445ab94ed66","t":"«552» (required)","ctx":"[docs/reference/sdk/editor/index.html] | 前文: What it is | 后文: its id in the sound&#39;s file"}
+{"h":"8c866b55fe44","t":"«563» (required)","ctx":"[docs/reference/sdk/editor/index.html] | 前文: What it is | 后文: where in the source, from 0 (its first frame shown) to 1 (its last)"}
+{"h":"a0687eade1a0","t":"«565» (required)","ctx":"[docs/reference/sdk/editor/index.html] | 前文: where in the source, from 0 (its first frame shown) to 1 (its last) | 后文: how fast it plays there: 1 as recorded, 2 twice as fast, 0.5 half"}
+{"h":"03b402d96462","t":"«568» (required)","ctx":"[docs/reference/sdk/editor/index.html] | 前文: What it is | 后文: its frame on the timeline"}
+{"h":"98c7743cc7fa","t":"«570» (required)","ctx":"[docs/reference/sdk/editor/index.html] | 前文: its frame on the timeline | 后文: what is there, for the line drawn where it snapped"}
+{"h":"67f53c10348e","t":"«573» (required)","ctx":"[docs/reference/sdk/editor/index.html] | 前文: What it is | 后文: its kind, kept in a text clip&#39;s props"}
+{"h":"8a91709d09a9","t":"«575» (required)","ctx":"[docs/reference/sdk/editor/index.html] | 前文: its kind, kept in a text clip&#39;s props | 后文: what the bar says"}
+{"h":"b8ff4d5545e9","t":"«577» (required)","ctx":"[docs/reference/sdk/editor/index.html] | 前文: what the bar says | 后文: where the words stand on the picture"}
+{"h":"61a36fb8c9d4","t":"«579» (required)","ctx":"[docs/reference/sdk/editor/index.html] | 前文: where the words stand on the picture | 后文: how they are drawn: type and colour, as React writes CSS (TEXT_PROPS lists what it may set"}
+{"h":"aec1fe772b26","t":"«582» (required)","ctx":"[docs/reference/sdk/editor/index.html] | 前文: What it is | 后文: frames a second, which every Frames value counts in"}
+{"h":"35a1c09caeb5","t":"«584» (required)","ctx":"[docs/reference/sdk/editor/index.html] | 前文: frames a second, which every Frames value counts in | 后文: its tracks, top to bottom"}
+{"h":"ea5fb9af06c4","t":"«586» (required)","ctx":"[docs/reference/sdk/editor/index.html] | 前文: its tracks, top to bottom | 后文: marks on the ruler"}
+{"h":"52bdbc6e9d0d","t":"«588» (required)","ctx":"[docs/reference/sdk/editor/index.html] | 前文: marks on the ruler | 后文: transitions on cuts"}
+{"h":"a04e9922b33f","t":"«590» (required)","ctx":"[docs/reference/sdk/editor/index.html] | 前文: transitions on cuts | 后文: the main track holds no gap (P, TL4a)"}
+{"h":"d5dd831bc749","t":"«592» (required)","ctx":"[docs/reference/sdk/editor/index.html] | 前文: the main track holds no gap (P, TL4a) | 后文: edges snap to cuts, the playhead, marks and beats (N, TL4b)"}
+{"h":"cef590ac687e","t":"«594» (required)","ctx":"[docs/reference/sdk/editor/index.html] | 前文: edges snap to cuts, the playhead, marks and beats (N, TL4b) | 后文: what sits over a main clip moves with it (~, TL4c)"}
+{"h":"e4230eb77710","t":"«597» (required)","ctx":"[docs/reference/sdk/editor/index.html] | 前文: What it is | 后文: its own id, unique on the timeline"}
+{"h":"feefae72434f","t":"«599» (required)","ctx":"[docs/reference/sdk/editor/index.html] | 前文: its own id, unique on the timeline | 后文: what it holds, which places it in the stack"}
+{"h":"1a2444f560d1","t":"«611» (required)","ctx":"[docs/reference/sdk/editor/index.html] | 前文: drawn this tall, in px | 后文: its clips, in start order"}
+{"h":"7e68a9bfb3c0","t":"«616» (required)","ctx":"[docs/reference/sdk/editor/index.html] | 前文: What it is | 后文: its kind, as a Track&#39;s kind names it"}
+{"h":"9a020fde8f74","t":"«618» (required)","ctx":"[docs/reference/sdk/editor/index.html] | 前文: its kind, as a Track&#39;s kind names it | 后文: what its head says"}
+{"h":"e890df295538","t":"«624» (required)","ctx":"[docs/reference/sdk/editor/index.html] | 前文: What it is | 后文: its own id, unique on the timeline"}
+{"h":"eacd139ec14f","t":"«626» (required)","ctx":"[docs/reference/sdk/editor/index.html] | 前文: its own id, unique on the timeline | 后文: its kind: fade, slide, wipe, zoom or a plugin&#39;s (TRANSITIONS)"}
+{"h":"31d77073adab","t":"«628» (required)","ctx":"[docs/reference/sdk/editor/index.html] | 前文: its kind: fade, slide, wipe, zoom or a plugin&#39;s (TRANSITIONS) | 后文: the clip whose end is the cut it sits on"}
+{"h":"e0dbe9c4e1aa","t":"«630» (required)","ctx":"[docs/reference/sdk/editor/index.html] | 前文: the clip whose end is the cut it sits on | 后文: how long it takes, centred on the cut"}
+{"h":"157902961da3","t":"«633» (required)","ctx":"[docs/reference/sdk/editor/index.html] | 前文: What it is | 后文: the component&#39;s name in the composition&#39;s code"}
+{"h":"fa1754000604","t":"«635» (required)","ctx":"[docs/reference/sdk/editor/index.html] | 前文: the component&#39;s name in the composition&#39;s code | 后文: what the cut&#39;s menu says"}
+{"h":"6a1a6b7cf738","t":"⟦0⟧adjustLook⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧adjustError⟦2⟧ | 后文: ⟦0⟧adjustOf⟦2⟧"}
+{"h":"0cf3f760aa3f","t":"⟦0⟧cutoutLook⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧cutoutError⟦2⟧ | 后文: ⟦0⟧cutoutOf⟦2⟧"}
+{"h":"10ddc17de306","t":"⟦0⟧fromRender⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧frameOf⟦2⟧ | 后文: ⟦0⟧fromSequences⟦2⟧"}
+{"h":"d845d990747c","t":"⟦0⟧fromTracks⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧fromSequences⟦2⟧ | 后文: ⟦0⟧gridFrames⟦2⟧"}
+{"h":"a0841bd4538a","t":"⟦0⟧gridFrames⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧fromTracks⟦2⟧ | 后文: ⟦0⟧heard⟦2⟧"}
+{"h":"cf9ef597b102","t":"⟦0⟧playLength⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧played⟦2⟧ | 后文: ⟦0⟧points⟦2⟧"}
+{"h":"3d34c1418a8c","t":"⟦0⟧segmentsOf⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧ready⟦2⟧ | 后文: ⟦0⟧seqEdits⟦2⟧"}
+{"h":"55c38ab5714b","t":"⟦0⟧CODE_KINDS⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧BLENDS⟦2⟧ | 后文: ⟦0⟧COMBO_KINDS⟦2⟧"}
+{"h":"032ea69851d1","t":"⟦0⟧MASK_KINDS⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧KEYED⟦2⟧ | 后文: ⟦0⟧MASK_PROPS⟦2⟧"}
+{"h":"8fd44fd84447","t":"⟦0⟧MASK_PROPS⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧MASK_KINDS⟦2⟧ | 后文: ⟦0⟧ORDER⟦2⟧"}
+{"h":"5a70af4f7024","t":"⟦0⟧TEXT_PROPS⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧SLOWEST⟦2⟧ | 后文: ⟦0⟧TEXTS⟦2⟧"}
+{"h":"7d4c018fb886","t":"⟦0⟧AdjustKind⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧Adjust⟦2⟧ | 后文: ⟦0⟧Anim⟦2⟧"}
+{"h":"8b433caaa700","t":"⟦0⟧EffectInfo⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧EdgeStyle⟦2⟧ | 后文: ⟦0⟧EffectKind⟦2⟧"}
+{"h":"d4afb5b95c6b","t":"⟦0⟧EffectKind⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧EffectInfo⟦2⟧ | 后文: ⟦0⟧EffectPart⟦2⟧"}
+{"h":"222dda791f33","t":"⟦0⟧EffectPart⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧EffectKind⟦2⟧ | 后文: ⟦0⟧FilterStep⟦2⟧"}
+{"h":"2c82dc6bb3b6","t":"⟦0⟧FilterStep⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧EffectPart⟦2⟧ | 后文: ⟦0⟧Frames⟦2⟧"}
+{"h":"c655b27ed541","t":"⟦0⟧SoundTrack⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧SnapGrid⟦2⟧ | 后文: ⟦0⟧SpeedPoint⟦2⟧"}
+{"h":"7f9a74ab8bb4","t":"⟦0⟧SpeedPoint⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧SoundTrack⟦2⟧ | 后文: ⟦0⟧Target⟦2⟧"}
+{"h":"faa1ad8c69ef","t":"⟦0⟧Transition⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧TrackKindInfo⟦2⟧ | 后文: ⟦0⟧TransitionKind⟦2⟧"}
+{"h":"465d02aa4462","t":"a move or a scale","ctx":"[docs/reference/sdk/editor/index.html] | 前文: What it is | 后文: how much of it shows, 0 to 1"}
+{"h":"7e6c37ef2182","t":"what the bar says","ctx":"[docs/reference/sdk/editor/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"54d6461b4500","t":"⟦0⟧adjustError⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧Functions⟦2⟧ | 后文: ⟦0⟧adjustLook⟦2⟧"}
+{"h":"e9950622c284","t":"⟦0⟧adjustProps⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧adjustOf⟦2⟧ | 后文: ⟦0⟧ahead⟦2⟧"}
+{"h":"4e1e86c3946c","t":"⟦0⟧cutoutError⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧cut⟦2⟧ | 后文: ⟦0⟧cutoutLook⟦2⟧"}
+{"h":"3e1498a95c38","t":"⟦0⟧cutoutProps⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧cutoutOf⟦2⟧ | 后文: ⟦0⟧eased⟦2⟧"}
+{"h":"e6f3f134bfe8","t":"⟦0⟧effectParts⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧effectFilter⟦2⟧ | 后文: ⟦0⟧empty⟦2⟧"}
+{"h":"4f7c41d5fd74","t":"⟦0⟧partsFilter⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧palette⟦2⟧ | 后文: ⟦0⟧played⟦2⟧"}
+{"h":"b3d20fbc7795","t":"⟦0⟧presetError⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧points⟦2⟧ | 后文: ⟦0⟧profile⟦2⟧"}
+{"h":"6072138289a9","t":"⟦0⟧textStyleOf⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧textStyleError⟦2⟧ | 后文: ⟦0⟧timecode⟦2⟧"}
+{"h":"55e88b27013f","t":"⟦0⟧BLEND_KINDS⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧ADJUSTS⟦2⟧ | 后文: ⟦0⟧BLENDS⟦2⟧"}
+{"h":"e0cbcacb48e9","t":"⟦0⟧COMBO_KINDS⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧CODE_KINDS⟦2⟧ | 后文: ⟦0⟧COMBOS⟦2⟧"}
+{"h":"b42773fbd88d","t":"⟦0⟧TRANSITIONS⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧TRACKS⟦2⟧ | 后文: ⟦0⟧under⟦2⟧"}
+{"h":"c0a983ac1934","t":"turned, in degrees","ctx":"[docs/reference/sdk/editor/index.html] | 前文: its size, 1 as it is | 后文: how much of it shows, 0 to 1"}
+{"h":"1a2787a0e51c","t":"a turn, in degrees","ctx":"[docs/reference/sdk/editor/index.html] | 前文: its height, a share of the frame&#39;s (a mirror&#39;s band is this thick) | 后文: how soft its edge is, 0 sharp to 1 (a blur a twentieth of the frame&#39;s shorter side)"}
+{"h":"6a9fc3eaaf74","t":"what its head says","ctx":"[docs/reference/sdk/editor/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"0e92fc4d50be","t":"marks on the ruler","ctx":"[docs/reference/sdk/editor/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"f2d189f78046","t":"⟦0⟧captionLines⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧bezier⟦2⟧ | 后文: ⟦0⟧changed⟦2⟧"}
+{"h":"f5d294498a79","t":"⟦0⟧effectFilter⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧eased⟦2⟧ | 后文: ⟦0⟧effectParts⟦2⟧"}
+{"h":"1aabc68f8514","t":"⟦0⟧readTimeline⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧readAdds⟦2⟧ | 后文: ⟦0⟧ready⟦2⟧"}
+{"h":"ebf878d62af5","t":"⟦0⟧ADJUST_KINDS⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧Values⟦2⟧ | 后文: ⟦0⟧ADJUST_PROP_LIST⟦2⟧"}
+{"h":"263bb1d070d6","t":"⟦0⟧ADJUST_PROPS⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧ADJUST_PROP_LIST⟦2⟧ | 后文: ⟦0⟧ADJUSTS⟦2⟧"}
+{"h":"53d4a5105442","t":"⟦0⟧CUTOUT_PROPS⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧CURVES⟦2⟧ | 后文: ⟦0⟧EASES⟦2⟧"}
+{"h":"4e0f8f221ec1","t":"⟦0⟧PRESET_PROPS⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧ORDER⟦2⟧ | 后文: ⟦0⟧SLOWEST⟦2⟧"}
+{"h":"1c871da4213a","t":"transitions on cuts","ctx":"[docs/reference/sdk/editor/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"58e035616703","t":"⟦0⟧fromSequences⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧fromRender⟦2⟧ | 后文: ⟦0⟧fromTracks⟦2⟧"}
+{"h":"d5cd1a32368d","t":"⟦0⟧TrackKindInfo⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧TrackKind⟦2⟧ | 后文: ⟦0⟧Transition⟦2⟧"}
+{"h":"03930a487f55","t":"«736»Time and motion","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧raea/note⟦2⟧ | 后文: ⟦0⟧raea/time⟦2⟧"}
+{"h":"e97f7339df05","t":"what the person sees","ctx":"[docs/reference/sdk/editor/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"c7610d6fee74","t":"its size, 1 as it is","ctx":"[docs/reference/sdk/editor/index.html] | 前文: down, in percent of its height | 后文: turned, in degrees"}
+{"h":"5f9ec2611d2f","t":"⟦0⟧textStyleError⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧targets⟦2⟧ | 后文: ⟦0⟧textStyleOf⟦2⟧"}
+{"h":"0b387bb7d632","t":"⟦0⟧TransitionKind⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧Transition⟦2⟧ | 后文: ⟦0⟧Value⟦2⟧"}
+{"h":"b7422508d164","t":"«752»Copy as Markdown","ctx":"[docs/reference/sdk/editor/index.html] | 前文: The timeline the feed edits a film, a scene or a sound on, as data: tracks, clips, keys an | 后文: ⟦0⟧ View as Markdown⟦2⟧"}
+{"h":"a88171f87d33","t":"What one plugin adds.","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧#⟦2⟧Types | 后文: Field"}
+{"h":"9996762ab811","t":"what it takes on disk","ctx":"[docs/reference/sdk/editor/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"7e9d43380201","t":"flipped left to right","ctx":"[docs/reference/sdk/editor/index.html] | 前文: from 0 (gone) to 1 (as it is) | 后文: cut in from each edge, in % of its size: left, top, right, bottom"}
+{"h":"492dfd014e4f","t":"left out of the sound","ctx":"[docs/reference/sdk/editor/index.html] | 前文: left out of the picture | 后文: drawn this tall, in px"}
+{"h":"2fbb63e504e9","t":"transitions of its own","ctx":"[docs/reference/sdk/editor/index.html] | 前文: speed curves of its own, by name | 后文: Combos of its own: how a clip moves over one cycle, as data the timeline&#39;s preview dra"}
+{"h":"532c6ce57dba","t":"drawn this tall, in px","ctx":"[docs/reference/sdk/editor/index.html] | 前文: left out of the sound | 后文: (required)"}
+{"h":"f0fa52510402","t":"⟦0⟧ADJUST_PROP_LIST⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧ADJUST_KINDS⟦2⟧ | 后文: ⟦0⟧ADJUST_PROPS⟦2⟧"}
+{"h":"7847fb17c040","t":"raea/editor · raea docs","ctx":"[docs/reference/sdk/editor/index.html] | 后文: ⟦0⟧ ⟦2⟧raea⟦4⟧⟦5⟧⟦6⟧Why⟦8⟧⟦9⟧Docs⟦11⟧⟦12⟧ ⟦14⟧⟦15⟧ ⟦17⟧⟦18⟧Sign in⟦20⟧"}
+{"h":"2e6c57d2a04b","t":"⟦0⟧⟦1⟧⟦2⟧raea/editor⟦4⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧raea/color⟦2⟧ | 后文: ⟦0⟧raea/3d⟦2⟧"}
+{"h":"94ee950765bc","t":"its element in the code","ctx":"[docs/reference/sdk/editor/index.html] | 前文: the picture or words: how it moves over its whole length (TL7e, CapCut&#39;s Combo and its | 后文: markers on the clip itself, in frames from its start"}
+{"h":"96ded9d26f9d","t":"the CSS filter at «362»","ctx":"[docs/reference/sdk/editor/index.html] | 前文: (required) | 后文: An effect as data: each part one CSS filter function, its value going from (amount 0, wher"}
+{"h":"8c8e15fd17f8","t":"the frame after it ends","ctx":"[docs/reference/sdk/editor/index.html] | 前文: (required) | 后文: The host&#39;s edit to a sequence: its new span, a split, a delete."}
+{"h":"7776115a5100","t":"what the snap menu says","ctx":"[docs/reference/sdk/editor/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"e81e8d60cbd7","t":"left out of the picture","ctx":"[docs/reference/sdk/editor/index.html] | 前文: its clips can&#39;t be picked or changed | 后文: left out of the sound"}
+{"h":"f90d8461232e","t":"raea/editor · raea docs","ctx":"[attr docs/reference/sdk/editor/index.html]"}
+{"h":"5bb9ba79ccb5","t":"a colour taken out of it","ctx":"[docs/reference/sdk/editor/index.html] | 前文: how it is drawn over what is under it | 后文: How a value travels from one key to the next: a straight line, no travel (it holds, then j"}
+{"h":"61499cfb8a00","t":"the frame after its last","ctx":"[docs/reference/sdk/editor/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"5f4ae313d4f6","t":"the source frame to show","ctx":"[docs/reference/sdk/editor/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"ce39af32b091","t":"the bus it plays through","ctx":"[docs/reference/sdk/editor/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"43a842835394","t":"how much of it is covered","ctx":"[docs/reference/sdk/editor/index.html] | 前文: how much of it shows, 0 to 1 | 后文: An effect the palette offers: raea&#39;s own by its kind, a plugin&#39;s with the parts th"}
+{"h":"0ec1b7f6420b","t":"its kind, as ⟦1⟧ takes it","ctx":"[docs/reference/sdk/editor/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"9f31d75835db","t":"A frame an edge snaps to.","ctx":"[docs/reference/sdk/editor/index.html] | 前文: how fast it plays there: 1 as recorded, 2 twice as fast, 0.5 half | 后文: Field"}
+{"h":"e8af90560adc","t":"its frame on the timeline","ctx":"[docs/reference/sdk/editor/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"9260fd2bb31e","t":"its tracks, top to bottom","ctx":"[docs/reference/sdk/editor/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"1edc7fd03acf","t":"its clips, in start order","ctx":"[docs/reference/sdk/editor/index.html] | 前文: (required) | 后文: A track&#39;s kind, in the order they stack from the top: effect, text, overlay, main, sou"}
+{"h":"ccb37acff545","t":"«737»Video, sound and text","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧raea/hold⟦2⟧ | 后文: ⟦0⟧raea/video⟦2⟧"}
+{"h":"4137daa72fb1","t":"its colour, any CSS colour","ctx":"[docs/reference/sdk/editor/index.html] | 前文: what it says, shown on hover | 后文: A mask, in shares of the part&#39;s frame."}
+{"h":"093c42189ac3","t":"⟦0⟧«753»View as Markdown⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: Copy as Markdown | 后文: The timeline the feed edits a film, a scene or a sound on, as data. A holds tracks of clip"}
+{"h":"89c5408f29f4","t":"easings of its own, by name","ctx":"[docs/reference/sdk/editor/index.html] | 前文: What it is | 后文: speed curves of its own, by name"}
+{"h":"e2c9b491bd65","t":"its name, as code writes it","ctx":"[docs/reference/sdk/editor/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"952340faef26","t":"how it moves over one cycle","ctx":"[docs/reference/sdk/editor/index.html] | 前文: (required) | 后文: straight from value to value, not eased: a spin that keeps turning"}
+{"h":"60a8126b8571","t":"times its size (1 as it is)","ctx":"[docs/reference/sdk/editor/index.html] | 前文: moved down, in px of the composition | 后文: turned clockwise, in degrees"}
+{"h":"0141bd24d952","t":"mm:ss:ff, drawn from frames.","ctx":"[docs/reference/sdk/editor/index.html] | 前文: Copy | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"8d3f2a055c9f","t":"how much of it shows, 0 to 1","ctx":"[docs/reference/sdk/editor/index.html] | 前文: turned, in degrees | 后文: A clip&#39;s mask, blend and key, each there only when it has one."}
+{"h":"b99b16259e54","t":"when it was last played (ms)","ctx":"[docs/reference/sdk/editor/index.html] | 前文: (required) | 后文: it belongs to a version that was closed or discarded: it goes at once"}
+{"h":"fc99bc2f8193","t":"the most words on a line (7)","ctx":"[docs/reference/sdk/editor/index.html] | 前文: What it is | 后文: the most characters on a line, spaces counted (42)"}
+{"h":"a260fa9c0de8","t":"what it says, shown on hover","ctx":"[docs/reference/sdk/editor/index.html] | 前文: its frame on the timeline (on a clip: from the clip&#39;s start) | 后文: its colour, any CSS colour"}
+{"h":"f1c56c8aca42","t":"turned clockwise, in degrees","ctx":"[docs/reference/sdk/editor/index.html] | 前文: times its size (1 as it is) | 后文: from 0 (gone) to 1 (as it is)"}
+{"h":"40b3c7314029","t":"what the cut&#39;s menu says","ctx":"[docs/reference/sdk/editor/index.html] | 前文: (required) | 后文: A property&#39;s value: a number, a list of numbers (a colour, a point) or a string."}
+{"h":"0b94509c5e5d","t":"⟦0⟧⟦1⟧«722»⟦3⟧Introduction⟦5⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦1⟧Search the docs⟦3⟧ | 后文: ⟦0⟧ ⟦2⟧⟦3⟧Start⟦5⟧⟦6⟧4⟦8⟧"}
+{"h":"aca70a040c64","t":"Used in: ⟦1⟧manual: edits⟦3⟧.","ctx":"[docs/reference/sdk/editor/index.html] | 前文: Copy | 后文: y at x on the cubic bezier (0,0) (x1,y1) (x2,y2) (1,1): x is solved by Newton&#39;s steps,"}
+{"h":"fa4c62dc4e7f","t":"from 0 (gone) to 1 (as it is)","ctx":"[docs/reference/sdk/editor/index.html] | 前文: turned clockwise, in degrees | 后文: flipped left to right"}
+{"h":"4d33fec44636","t":"down, in percent of its height","ctx":"[docs/reference/sdk/editor/index.html] | 前文: across, in percent of its width | 后文: its size, 1 as it is"}
+{"h":"86bd7344e8a1","t":"its id in the sound&#39;s file","ctx":"[docs/reference/sdk/editor/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"251fb4adf7b0","t":"«721»⟦1⟧Search the docs⟦3⟧«716»","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧ ⟦2⟧raea⟦4⟧⟦5⟧⟦6⟧Why⟦8⟧⟦9⟧Docs⟦11⟧⟦12⟧ ⟦14⟧⟦15⟧ ⟦17⟧⟦18⟧Sign in⟦20⟧ | 后文: ⟦0⟧⟦1⟧ ⟦3⟧Introduction⟦5⟧"}
+{"h":"d6d0164f7b72","t":"⟦0⟧llms.txt⟦2⟧⟦3⟧GitHub«745»⟦5⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧ ⟦2⟧⟦3⟧What&#x27;s new⟦5⟧⟦6⟧17⟦8⟧ | 后文: ⟦1⟧SDK / ⟦3⟧raea/editor⟦5⟧⟦6⟧"}
+{"h":"5b85f219a006","t":"The clip props a sequence keys.","ctx":"[docs/reference/sdk/editor/index.html] | 前文: A chroma key&#39;s values as a clip&#39;s props. | 后文: A sequence&#39;s ⟦1⟧ placement, as still values and as keys (sdk/video nudge.tsx)."}
+{"h":"8d3137f38800","t":"the key colour, #rrggbb or #rgb","ctx":"[docs/reference/sdk/editor/index.html] | 前文: (required) | 后文: how far from the key colour is still taken out, 0 (only it) to 1 (most of its hue); 0.5 wh"}
+{"h":"4afcc8f63253","t":"where it starts on the timeline","ctx":"[docs/reference/sdk/editor/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"981d7c4e92ad","t":"sound: its level, 1 as recorded","ctx":"[docs/reference/sdk/editor/index.html] | 前文: its keys by property, in frame order | 后文: sound: how long it fades in from its start"}
+{"h":"b1e66648b8d7","t":"across, in percent of its width","ctx":"[docs/reference/sdk/editor/index.html] | 前文: What it is | 后文: down, in percent of its height"}
+{"h":"3c7d1e25968f","t":"its own Adjust, each kind not 0","ctx":"[docs/reference/sdk/editor/index.html] | 前文: a colour taken out of it | 后文: A ⟦1⟧ as the host lists it: its place among the file&#39;s elements, its span in the compo"}
+{"h":"47c7d06f611e","t":"the main track&#39;s clip there","ctx":"[docs/reference/sdk/editor/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"53d32dd05d14","t":"speed curves of its own, by name","ctx":"[docs/reference/sdk/editor/index.html] | 前文: easings of its own, by name | 后文: transitions of its own"}
+{"h":"2d2e2027a1d4","t":"A count of frames, always whole.","ctx":"[docs/reference/sdk/editor/index.html] | 前文: a component transfer&#39;s functions | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"4e18c35e50ec","t":"keeps what is outside it instead","ctx":"[docs/reference/sdk/editor/index.html] | 前文: a rectangle&#39;s corners, 0 square to 1 as round as its shorter side allows | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"cf4eff935518","t":"⟦0⟧«731»⟦2⟧⟦3⟧CLI⟦5⟧⟦6⟧59⟦8⟧«732»","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧The storage, search and review API⟦2⟧ | 后文: ⟦0⟧ ⟦2⟧⟦3⟧SDK⟦5⟧⟦6⟧31⟦8⟧"}
+{"h":"5fb4f6fc3b19","t":"⟦0⟧«733»⟦2⟧⟦3⟧SDK⟦5⟧⟦6⟧31⟦8⟧«734»","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧ ⟦2⟧⟦3⟧CLI⟦5⟧⟦6⟧59⟦8⟧ | 后文: ⟦0⟧Overview⟦2⟧"}
+{"h":"f8c8b98824e1","t":"how long it lasts on the timeline","ctx":"[docs/reference/sdk/editor/index.html] | 前文: (required) | 后文: media: the first source frame it shows"}
+{"h":"dd42b3987d76","t":"⟦0⟧«723»⟦2⟧⟦3⟧Start⟦5⟧⟦6⟧4⟦8⟧«724»","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧⟦1⟧ ⟦3⟧Introduction⟦5⟧ | 后文: ⟦0⟧Install raea⟦2⟧"}
+{"h":"2f6fdcc2fd9a","t":"its own id, unique on the timeline","ctx":"[docs/reference/sdk/editor/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"7ca8a646a838","t":"How words are gathered into lines.","ctx":"[docs/reference/sdk/editor/index.html] | 前文: how the value travels to the next key (linear when unset) | 后文: Field"}
+{"h":"4a7ae08c5a9e","t":"its first frame in the composition","ctx":"[docs/reference/sdk/editor/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"81e560087862","t":"how it goes out: its ⟦1⟧&#39;s out","ctx":"[docs/reference/sdk/editor/index.html] | 前文: how it comes in and goes out: its ⟦1⟧&#39;s in and out | 后文: how it moves throughout: its ⟦1⟧&#39;s combo, a cycle every"}
+{"h":"dade33a75950","t":"⟦0⟧This page&#x27;s source«756»⟦2⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: Back to top | 后文: raea news"}
+{"h":"3b2a3e3b4817","t":"⟦0⟧«729»⟦2⟧⟦3⟧Guides⟦5⟧⟦6⟧6⟦8⟧«730»","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧Workspaces and projects⟦2⟧ | 后文: ⟦0⟧Captions and cues on words⟦2⟧"}
+{"h":"ce7b053b3912","t":"«175» with «176» taken out of them.","ctx":"[docs/reference/sdk/editor/index.html] | 前文: Used in: ⟦1⟧manual: edits⟦3⟧. | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"bd40c8696ef5","t":"text styles of its own (TL7c, TL11a)","ctx":"[docs/reference/sdk/editor/index.html] | 前文: effects of its own (TL7b, TL11a), each drawn by its parts: CSS filter functions from amoun | 后文: tools of its own: presets put on the picked clips"}
+{"h":"d1d9722fe811","t":"a speed curve, which wins over «264»","ctx":"[docs/reference/sdk/editor/index.html] | 前文: a constant speed (1 when unset, TL6a) | 后文: under a curve: how many source frames the clip shows (its length is the time the curve tak"}
+{"h":"eced04ebbe9c","t":"its keys by property, in frame order","ctx":"[docs/reference/sdk/editor/index.html] | 前文: its still values by property (x, y, scale, rotate, opacity, text, a plugin&#39;s): a keyed | 后文: sound: its level, 1 as recorded"}
+{"h":"66eec115bdd2","t":"a component transfer&#39;s functions","ctx":"[docs/reference/sdk/editor/index.html] | 前文: its attributes as SVG writes them (in, in2, result, values,...) | 后文: A count of frames, always whole."}
+{"h":"e6f56b2414c6","t":"moved down, in px of the composition","ctx":"[docs/reference/sdk/editor/index.html] | 前文: moved right, in px of the composition | 后文: times its size (1 as it is)"}
+{"h":"be8f682d1713","t":"its media&#39;s level, 1 as recorded","ctx":"[docs/reference/sdk/editor/index.html] | 前文: its media&#39;s first frame used, in frames of its file | 后文: a ⟦1⟧ whose own sound was taken out (muted): its sound is an ⟦3⟧ of its own"}
+{"h":"9cbe29483aa7","t":"where the words stand on the picture","ctx":"[docs/reference/sdk/editor/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"c4adacbd616c","t":"⟦0⟧«727»⟦2⟧⟦3⟧Concepts⟦5⟧⟦6⟧3⟦8⟧«728»","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧ ⟦2⟧⟦3⟧Tutorials⟦5⟧⟦6⟧13⟦8⟧ | 后文: ⟦0⟧Compositions and frames⟦2⟧"}
+{"h":"f947b2d0ea45","t":"marks edges snap to: grids in seconds","ctx":"[docs/reference/sdk/editor/index.html] | 前文: tools of its own: presets put on the picked clips | 后文: A part&#39;s adjustments, each 0 (or left out) as shot: brightness, contrast, saturation, "}
+{"h":"1b52b6f4a697","t":"a constant speed (1 when unset, TL6a)","ctx":"[docs/reference/sdk/editor/index.html] | 前文: media: how many frames the source has (unset: no end to trim against) | 后文: a speed curve, which wins over"}
+{"h":"45522ea96ee1","t":"how it is drawn over what is under it","ctx":"[docs/reference/sdk/editor/index.html] | 前文: what of it is seen: a shape in shares of the frame | 后文: a colour taken out of it"}
+{"h":"cc1011f4c896","t":"moved right, in px of the composition","ctx":"[docs/reference/sdk/editor/index.html] | 前文: What it is | 后文: moved down, in px of the composition"}
+{"h":"ebed4b39959e","t":"the main track holds no gap (P, TL4a)","ctx":"[docs/reference/sdk/editor/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"1cc7d8b07352","t":"how long it takes, centred on the cut","ctx":"[docs/reference/sdk/editor/index.html] | 前文: (required) | 后文: Field"}
+{"h":"875b8afa61f5","t":"⟦0⟧«741»⟦2⟧⟦3⟧Reference⟦5⟧⟦6⟧1⟦8⟧«742»","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧raea/remote⟦2⟧ | 后文: ⟦0⟧ ⟦2⟧⟦3⟧What&#x27;s new⟦5⟧⟦6⟧17⟦8⟧"}
+{"h":"2a618f9d0ca8","t":"media: the first source frame it shows","ctx":"[docs/reference/sdk/editor/index.html] | 前文: how long it lasts on the timeline | 后文: media: how many frames the source has (unset: no end to trim against)"}
+{"h":"4883725a28a7","t":"⟦0⟧«725»⟦2⟧⟦3⟧Tutorials⟦5⟧⟦6⟧13⟦8⟧«726»","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧How an agent should use raea⟦2⟧ | 后文: ⟦0⟧ ⟦2⟧⟦3⟧Concepts⟦5⟧⟦6⟧3⟦8⟧"}
+{"h":"becc4435f6d8","t":"«746»«747»⟦1⟧SDK / ⟦3⟧raea/editor⟦5⟧⟦6⟧","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧llms.txt⟦2⟧⟦3⟧GitHub ⟦5⟧ | 后文: ⟦0⟧Docs⟦2⟧ ⟦4⟧ SDK⟦6⟧ ⟦8⟧Video, sound and text⟦10⟧"}
+{"h":"9f3d68293ccd","t":"sound: how long it fades out to its end","ctx":"[docs/reference/sdk/editor/index.html] | 前文: sound: how long it fades in from its start | 后文: the picture or words: how it comes in over its first frames (TL7d, CapCut&#39;s In animati"}
+{"h":"a3a16147a069","t":"where it ends, in seconds of the render","ctx":"[docs/reference/sdk/editor/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"ccd55465f343","t":"its level change, in dB (0 as recorded)","ctx":"[docs/reference/sdk/editor/index.html] | 前文: (required) | 后文: A kind of Combo: its name, what the person sees, and its wave."}
+{"h":"d84870c3d3d0","t":"A clip&#39;s speed where it is constant.","ctx":"[docs/reference/sdk/editor/index.html] | 前文: Copy | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"9c61b6e5bf56","t":"The clip props an adjustment is held in.","ctx":"[docs/reference/sdk/editor/index.html] | 前文: ⟦0⟧#⟦2⟧Values | 后文: Each adjustment as a clip&#39;s prop: brightness is adjustBrightness."}
+{"h":"63cfe042febf","t":"what the bar and the clip&#39;s head say","ctx":"[docs/reference/sdk/editor/index.html] | 前文: (required) | 后文: a plugin&#39;s: the CSS filter functions that draw it, each from amount 0 to amount 1"}
+{"h":"d70c03ae13a3","t":"its clips can&#39;t be picked or changed","ctx":"[docs/reference/sdk/editor/index.html] | 前文: what its head says (its kind&#39;s title when unset) | 后文: left out of the picture"}
+{"h":"c349bc02e74d","t":"its kind, as a Track&#39;s kind names it","ctx":"[docs/reference/sdk/editor/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"0c0293f5d686","t":"the clip whose end is the cut it sits on","ctx":"[docs/reference/sdk/editor/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"96b1042dc7ea","t":"clips with one group pick and move as one","ctx":"[docs/reference/sdk/editor/index.html] | 前文: it can&#39;t be changed here, and why (&quot;set in code&quot;, TL0c) | 后文: its still values by property (x, y, scale, rotate, opacity, text, a plugin&#39;s): a keyed"}
+{"h":"f3dd1b133dd0","t":"where it starts, in seconds of the render","ctx":"[docs/reference/sdk/editor/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"14e08f24fe9c","t":"its kind, kept in a text clip&#39;s props","ctx":"[docs/reference/sdk/editor/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"927626ed5270","t":"Every prop a clip&#39;s cutout is held in.","ctx":"[docs/reference/sdk/editor/index.html] | 前文: CapCut&#39;s curve presets, as points over the source; a plugin adds its own. | 后文: The easing presets raea registers; a plugin adds its own beside them."}
+{"h":"e896e0e41981","t":"A mask&#39;s values as a clip&#39;s props.","ctx":"[docs/reference/sdk/editor/index.html] | 前文: A mask&#39;s shapes, in CapCut&#39;s order: a line (what is above it is kept), a mirror (a | 后文: The props a preset may set: a clip&#39;s placement (what the editor&#39;s own tools set)."}
