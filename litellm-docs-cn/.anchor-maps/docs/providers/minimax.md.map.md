@@ -37,3 +37,4 @@ Voice Mappings | 音色映射 | 音色映射
 Streaming (WebSocket) | 流式输出（WebSocket） | 流式输出websocket
 Error Handling | 错误处理 | 错误处理
 Extra Body Parameters | 附加参数（extra_body） | 附加参数extra_body
+Latest model aliases | 最新模型别名 | 最新模型别名

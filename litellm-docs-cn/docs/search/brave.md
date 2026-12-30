@@ -1,4 +1,12 @@
-# Brave Search
+---
+title: "配合 LiteLLM 使用 Brave 搜索 API：Python 与网关"
+sidebar_label: "Brave 搜索"
+description: "在 LiteLLM 中加入 Brave 网页搜索：设置 BRAVE_API_KEY，在 Python SDK 中调用 search() 或在 AI 网关上调用 /v1/search，并在 config.yaml 中注册。"
+---
+
+# Brave 搜索
+
+[Brave 搜索 API](https://brave.com/search/api/) 从 Brave 自有的独立搜索索引返回网页结果；LiteLLM 通过 Python SDK 中的一个 `search()` 调用和 AI 网关上的 `/v1/search` 端点把它暴露出来。
 
 先前往 https://brave.com/search/api/ 创建一个免费的 API 密钥即可开始。
 

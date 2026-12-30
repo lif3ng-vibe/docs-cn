@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 搭配 Valkey 向量存储"
+sidebar_label: "Valkey - 向量存储"
+description: "通过 LiteLLM 统一的向量存储 API 检索 Valkey 中已索引的文档：开启向量搜索、存储文档、注册索引并测试存储库。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

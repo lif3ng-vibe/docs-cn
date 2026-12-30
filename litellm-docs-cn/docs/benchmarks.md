@@ -97,3 +97,27 @@ LiteLLM Gateway 的性能测试结果。
 | 配置 | 对比三种配置：基础代理、[GCS Bucket 日志](./observability/gcs_bucket_integration.md)、[LangSmith 日志](./observability/langsmith_integration.md) |
 | 时长 | 未记录 |
 | 数据采集 | 每秒请求数与请求延迟中位数 |
+
+## 单 Pod 性能测试结果 {#per-pod-streaming-benchmarks}
+
+针对这种短响应负载做容量规划时，按 **AWS c7a.2xlarge 上每个四 worker Pod 约 100 合并 RPS** 预留延迟余量。同一 Pod 与节点上的三次运行共完成 **134,992 次实测请求、零失败**，其中常规流量占 80%、流式流量占 20%。
+
+| 每 Pod 合并 RPS | 常规开销 p99 | 流式开销 p99 |
+|---|---:|---:|
+| 100 | 47 ms | 45 ms |
+| 150 | 91 ms | 93 ms |
+| 200 | 651 ms | 645 ms |
+
+150 RPS 时 p99 开销已接近 100 ms 目标，200 RPS 时则超出目标。100 RPS 下，首 Token 时间的 p99 为 264 ms，其中包含 mock 提供商 200 ms 的延迟。
+
+### 测试方法
+
+| 项目 | 配置 |
+|---|---|
+| 版本与机器 | LiteLLM v1.110.0；2026 年 11 月 20 日（UTC）；专用 c7a.2xlarge 节点，8 个 vCPU、16 GiB 内存，AWS EKS `us-west-1a` |
+| Pod | 三次运行使用同一 Pod 与节点；四个 worker；网关申请 4 vCPU 与 8 GiB 内存，上限为 8 vCPU 与 8 GiB；附带 collector 与 metrics sidecar |
+| 认证 | 所有负载请求使用同一个已存储的 LiteLLM 虚拟密钥；主密钥仅在测试前用于创建它 |
+| 负载 | 80% 常规 / 20% 流式；短小且唯一的提示词，`max_tokens: 64`；单独的网络 mock 等待 200 ms 后返回 37 个内容块，流式下每块间隔 15 ms |
+| 负载与时长 | 集群内 Locust FastHttpUser；100、150、200 RPS 三档；每次运行为 60 秒预热加 5 分钟测量。限速开始后启动偏移仍然生效；按 100 ms 区间核对实际到达率；并逐一验证流式响应完整返回 |
+| 数据采集 | 网关开销取自 `x-litellm-overhead-duration-ms` 响应头，不含完整流式时长 |
+| 服务与范围 | PostgreSQL、Redis 与 mock 提供商部署在同一可用区的另一节点上；启用 PgBouncer、collector、提示词存储、花费追踪与 Prometheus。直连 Kubernetes Service 流量 |

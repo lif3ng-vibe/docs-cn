@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 上的 Meta Model API (Muse)：配置"
+sidebar_label: "Meta Model API"
+description: "调用 Meta 的 Muse Spark 1.1，推理力度最高支持 xhigh，支持工具与 Messages API，并通过 /v1/realtime 用 Muse Voice 转写实时语音。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
@@ -105,7 +111,7 @@ LiteLLM 连上 Meta 之后、Muse 握手之前，会发出带 `object: realtime.
 | 轮次边界 | 每个会话一轮，何时结束由你决定 | Muse 检测语句，每条语句有自己的 `item_id` |
 | 结束轮次 | `input_audio_buffer.commit` 清空缓冲音频并结束 Muse 流 | `input_audio_buffer.commit` 只负责清空；说完后发送 `input_audio_buffer.end` |
 
-无效的 `session.update`（采样率、声道数、轮次检测类型或语言有误）会以 `1006` 关闭连接，且不发送 `error` 事件；原因会以 `Error in client ack messages: ...` 的形式记录在 debug 级日志中。设置完成后的协议违规（例如 append 超过四秒、base64 无效或 PCM 字节数为奇数）也会以同样方式关闭连接。
+无效的 `session.update`（采样率、声道数、轮次检测类型或语言有误）会生成一个类型为 `invalid_request_error` 的 `error` 事件，其中指明具体问题，随后连接以 `1011` 关闭。设置完成后的协议违规（例如 append 超过 4 秒、base64 无效、PCM 字节数为奇数等）也是同样的结果。在 1.116.0 之前，连接会以 `1006` 而不是 `1011` 关闭。
 
 ### 4. 流式传输音频
 

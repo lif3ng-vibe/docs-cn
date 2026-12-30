@@ -17,3 +17,4 @@ How Margins Work | 加价的工作原理 | 加价的工作原理
 Margin Calculation Examples | 加价计算示例 | 加价计算示例
 Margins with Discounts | 加价与折扣叠加 | 加价与折扣叠加
 Supported Providers | 支持的提供商 | 支持的提供商
+Surcharge on Customer Requests | 对客户请求收取附加费 | 对客户请求收取附加费

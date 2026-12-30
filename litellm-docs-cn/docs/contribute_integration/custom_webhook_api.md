@@ -100,7 +100,7 @@ curl -L -X POST 'http://0.0.0.0:4000/chat/completions' \
 如果你要新增一个集成，请在 `observability` 文件夹下为它补充文档：
 
 - 在 `docs/my-website/docs/observability/<your_integration>_integration.md` 创建新文件
-- 参照现有集成文档的格式编写，例如 [Langsmith 集成文档](https://github.com/BerriAI/litellm/blob/main/docs/my-website/docs/observability/langsmith_integration.md)
+- 参照现有集成文档的格式编写，例如 [Langsmith 集成文档](https://docs.litellm.ai/docs/observability/langsmith_integration)
 - 内容需涵盖：快速上手、SDK 用法、代理（Proxy）用法，以及各类高级配置选项
 
 5. 提交 PR！

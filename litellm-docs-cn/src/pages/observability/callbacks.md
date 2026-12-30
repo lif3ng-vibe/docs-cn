@@ -1,10 +1,10 @@
-# Callbacks
+# 回调
 
-## Use Callbacks to send Output Data to Posthog, Sentry etc
+## 使用回调把输出数据发送到 Posthog、Sentry 等
 
-liteLLM provides `success_callbacks` and `failure_callbacks`, making it easy for you to send data to a particular provider depending on the status of your responses.
+liteLLM 提供 `success_callbacks` 与 `failure_callbacks`，让你可以根据响应状态轻松地把数据发送到特定服务商。
 
-liteLLM supports:
+liteLLM 支持：
 
 - [Lunary](https://lunary.ai/docs)
 - [Helicone](https://docs.helicone.ai/introduction)
@@ -12,7 +12,7 @@ liteLLM supports:
 - [PostHog](https://posthog.com/docs/libraries/python)
 - [Slack](https://slack.dev/bolt-python/concepts)
 
-### Quick Start
+### 快速开始
 
 ```python
 from litellm import completion
@@ -26,5 +26,5 @@ os.environ['SENTRY_DSN'], os.environ['SENTRY_API_TRACE_RATE']= ""
 os.environ['POSTHOG_API_KEY'], os.environ['POSTHOG_API_URL'] = "api-key", "api-url"
 os.environ["HELICONE_API_KEY"] = ""
 
-response = completion(model="gpt-3.5-turbo", messages=messages)
+response = completion(model="{{openai_small}}", messages=messages)
 ```

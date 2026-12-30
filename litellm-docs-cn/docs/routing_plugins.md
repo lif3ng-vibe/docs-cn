@@ -1,8 +1,10 @@
 # 路由插件
 
+<SinceVersion v="1.94.0" />
+
 :::info
 
-路由插件自 **v1.92.x** 起可用（随周四发布上线）。这一设计仍在演进中，欢迎在 GitHub 的 autorouter 讨论区告诉我们你会怎么用它、接下来还想看到什么：[#32168](https://github.com/BerriAI/litellm/discussions/32168)。
+这一设计仍在演进中，欢迎在 GitHub 的 autorouter 讨论区告诉我们你会怎么用路由插件、接下来还想看到什么：[#32168](https://github.com/BerriAI/litellm/discussions/32168)。
 
 :::
 
@@ -320,4 +322,4 @@ tier_by_team = TierByTeam()
 
 ## 参与讨论
 
-自 **v1.92.x** 起可用（随周四发布上线）。路由插件和自动路由器下一步走向哪里仍在积极讨论中，我们想听听你会写什么样的插件、需要哪些信号、又会选用哪些路由策略。欢迎在 GitHub 的 autorouter 讨论区分享你的使用场景并持续关注：[#32168](https://github.com/BerriAI/litellm/discussions/32168)。
+路由插件和自动路由器下一步走向哪里仍在积极讨论中，我们想听听你会写什么样的插件、需要哪些信号、又会选用哪些路由策略。欢迎在 GitHub 的 autorouter 讨论区分享你的使用场景并持续关注：[#32168](https://github.com/BerriAI/litellm/discussions/32168)。

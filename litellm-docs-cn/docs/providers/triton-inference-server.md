@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 搭配 NVIDIA Triton Inference Server"
+sidebar_label: "Triton Inference Server"
+description: "通过 `triton/` 前缀经 LiteLLM 调用 NVIDIA Triton Inference Server：对话用 /generate 与 /infer，嵌入用 /embeddings，在 config.yaml 中完成配置。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

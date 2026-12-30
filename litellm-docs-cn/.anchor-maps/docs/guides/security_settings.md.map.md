@@ -10,3 +10,5 @@ Bedrock (SDK) | Bedrock（SDK） | bedrocksdk
 AIM Guardrail (Proxy) | AIM 防护栏（代理） | aim-防护栏代理
 Cato Networks Guardrail (Proxy) | Cato Networks 防护栏（代理） | cato-networks-防护栏代理
 Priority Logic | 优先级规则 | 优先级规则
+Trusting both public and internal CAs | 同时信任公共与内部 CA | 同时信任公共与内部-ca
+Mounting the bundle in Docker or Kubernetes | 在 Docker 或 Kubernetes 中挂载证书包 | 在-docker-或-kubernetes-中挂载证书包

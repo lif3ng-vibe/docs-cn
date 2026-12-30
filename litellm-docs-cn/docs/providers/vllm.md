@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 搭配 vLLM：自托管模型配置"
+sidebar_label: "vLLM"
+description: "通过 `hosted_vllm/` 前缀和你的 api_base，在 Python SDK 或 AI 网关中经 LiteLLM 调用托管的 vLLM 服务器，可用于对话、嵌入与重排序。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
@@ -625,6 +631,10 @@ curl -X POST http://0.0.0.0:4000/chat/completions \
 </Tabs>
 
 
+## Decisions
+
+vLLM v0.32.0 及之后版本伺服 [`/v1/systemone`](https://github.com/vllm-project/vllm/pull/59299)，并按 vLLM [Structured Decisions](https://github.com/vllm-project/vllm/blob/v0.32.0/docs/serving/online_serving/structured_decisions.md) 文档的描述回答 `choice`、`noul` 和 `score` 问题。它们伺服 vLLM [`READ_STRATEGIES`](https://github.com/vllm-project/vllm/blob/v0.32.0/vllm/entrypoints/generate/structured_decisions/strategies.py#L812) 列出的模型架构，其中包括 Qwen3 与 Qwen3.5。把 `hosted_vllm/` 模型用在 LiteLLM 的 [`/v1/decisions` 与 `/v1/systemone` 路由](../decisions.md)上，或用作 [Auto Router 分类器](../auto_router/decision_classifiers.md#vllm)。
+
 ## （已废弃）适用于打包安装的 `vllm`
 ### 用法 - `litellm.completion`
 
@@ -678,7 +688,7 @@ def default_pt(messages):
     return " ".join(message["content"] for message in messages)
 ```
 
-[LiteLLM 提示词模板的实现代码](https://github.com/BerriAI/litellm/blob/main/litellm/llms/prompt_templates/factory.py)
+[LiteLLM 提示词模板的实现代码](https://github.com/BerriAI/litellm/blob/main/litellm/litellm_core_utils/prompt_templates/factory.py)
 
 
 #### 已内置提示词模板的模型

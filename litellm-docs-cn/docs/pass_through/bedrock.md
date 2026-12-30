@@ -184,6 +184,15 @@ curl -X POST 'http://0.0.0.0:4000/bedrock/model/my-claude-model/converse-stream'
 }'
 ```
 
+#### `/converse-stream` 上的 post_call 防护栏
+
+调用方密钥上的 `post_call` 防护栏会在 `/converse-stream` 流式输出的同时进行扫描，方式与扫描 `/v1/chat/completions` 流相同：
+
+- `streaming_buffer_until_moderated: false` 时（大多数防护栏的默认值），代理会按 Bedrock 发送的节奏转发帧，每 `streaming_sampling_rate` 帧（默认 5）扫描一次文本，并在结尾再扫一次。文本会在防护栏给出判定之前到达客户端，且不应用脱敏。每次扫描都会暂停流，直到防护栏返回结果，因此慢防护栏会拉长长回答的耗时（Bedrock 防护栏下，一段 700 词的回答约花 50 秒而不是 12 秒）；改用 `streaming_end_of_stream_only: true` 可改为只在结尾扫描一次。
+- `streaming_buffer_until_moderated: true` 时（[Bedrock 防护栏](../proxy/guardrails/bedrock#上下文接地contextual-grounding)的默认值），代理会先扣住整个流，完成扫描后再按内容块应用脱敏发送。
+- 首帧之后被拦截会以 AWS `validationException` 事件结束流，AWS SDK 会将其抛成携带防护栏消息的 `EventStreamError`。首帧之前被拦截则返回 HTTP 错误。
+- 用自己的钩子而非 `apply_guardrail` 扫描响应的防护栏（例如未开启 `use_v2: true` 的 Noma 防护栏）、设置了 `mask_response_content: true` 的防护栏、开启 `streaming_buffer_release_on_scan: true` 的扣流防护栏、开启 `run_in_parallel: true` 的 post_call 防护栏，以及 post_call 策略管道，仍会扣住整个流并一次性扫描。对 Noma，请设置 `use_v2: true` 以便在流到达时扫描。
+
 ### config.yaml 下支持的 Bedrock 端点
 
 使用 config.yaml 中的模型时，可以调用任意 Bedrock 端点：
@@ -293,6 +302,53 @@ print(response_body['content'][0]['text'])
 
 代理会自动把你的 boto3 请求负载均衡到所有已配置的部署上。
 
+### config.yaml 模型上的 Bedrock 防护栏
+
+<SinceVersion v="1.108.0" />
+
+`config.yaml` 中模型上的 `guardrailConfig`（或界面上添加的模型）同样会作用于这些透传路由，方式与其在 `/v1/chat/completions` 上一致
+
+```yaml showLineNumbers
+model_list:
+  - model_name: my-claude-model
+    litellm_params:
+      model: bedrock/us.anthropic.{{anthropic}}
+      aws_region_name: us-west-2
+      guardrailConfig:
+        guardrailIdentifier: ff6ujrregl1q
+        guardrailVersion: DRAFT
+        trace: enabled
+```
+
+| 路由 | 代理如何发送防护栏 |
+|-------|-----------------------------------|
+| `/converse` | 请求体中的 `guardrailConfig` |
+| `/converse-stream` | 请求体中的 `guardrailConfig`，若你设置了 `streamProcessingMode` 也一并携带 |
+| `/invoke`、`/invoke-with-response-stream` | `X-Amzn-Bedrock-GuardrailIdentifier`、`X-Amzn-Bedrock-GuardrailVersion` 与 `X-Amzn-Bedrock-Trace` 请求头 |
+
+模型的防护栏会替换调用方在请求体或请求头中携带的任何防护栏，因此调用方无法将其关闭或另选一个。负载均衡下，每个请求都会套用服务它的部署所配置的防护栏。
+
+当 Bedrock 拦截请求时，`/converse` 返回 `stopReason: guardrail_intervened`，`/invoke` 返回 `amazon-bedrock-guardrailAction: INTERVENED`，均附带你的拦截消息；`trace` 启用时还会附带防护栏追踪。
+
+`/invoke` 路由只接受 `guardrailIdentifier`、`guardrailVersion` 与 `trace`。模型的 `guardrailConfig` 缺少 `guardrailVersion`、或引用了不存在的防护栏时，这些路由会返回 400，与 `/v1/chat/completions` 一致。
+
+透传会把请求体原样发给 Bedrock，因此 Bedrock 会检查其中的每条消息。要让 Bedrock 只检查 Converse 请求的一部分，可把该部分包进 `guardContent` 块，参见 [Selectively evaluate content](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-use-converse-api.html)。
+
+### 来自 Bedrock 请求元数据的会话 ID
+
+<SinceVersion v="1.109.0" />
+
+Bedrock 客户端可以用[请求元数据](https://docs.aws.amazon.com/bedrock/latest/userguide/cost-mgmt-request-metadata.html)标记每次调用：在 `/converse` 与 `/converse-stream` 上作为请求体里的 `requestMetadata` 字段发送，或在 `/invoke` 与 `/invoke-with-response-stream` 上作为 `X-Amzn-Bedrock-Request-Metadata` JSON 请求头发送。当元数据里带有 `sessionId`、`threadId` 或 `conversationId` 键时，代理会把它的值用作该次调用的 LiteLLM 会话 ID，因此发送相同值的调用会在花费日志里归入同一个会话。按键的这个顺序依次检查，取第一个非空字符串并原样使用。同一请求上若带 `x-litellm-session-id` 或 `x-litellm-trace-id` 请求头，则以请求头为准。
+
+使用上文创建的 `bedrock_runtime` 客户端：
+
+```python showLineNumbers
+response = bedrock_runtime.converse(
+    modelId='my-claude-model',  # Your model_name from config.yaml
+    messages=[{"role": "user", "content": [{"text": "Hello, how are you?"}]}],
+    requestMetadata={"threadId": "thread-abc-123"},
+)
+```
 
 ## 示例
 

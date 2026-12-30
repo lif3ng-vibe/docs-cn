@@ -68,7 +68,8 @@ mcp_servers:
 | `token_exchange_endpoint` | 必填 | 身份提供商上接受 RFC 8693 令牌交换请求的端点。 |
 | `client_id` | 必填 | LiteLLM 调用令牌交换端点时使用的 OAuth 客户端 ID。 |
 | `client_secret` | 必填 | LiteLLM 调用令牌交换端点时使用的 OAuth 客户端密钥。 |
-| `audience` | 建议配置 | MCP 服务器的资源标识符。LiteLLM 会把它作为令牌交换的 `audience` 参数发送。 |
+| `audience` | 因提供商而异 | 如果你的提供商要求 `audience` 参数，请填写 MCP 服务器的标识符。 |
+| `upstream_resource` | 因提供商而异 | 设置 RFC 8693 的 `resource` 参数。[WorkOS Connect](#workos-connect) 要求填写已注册的 MCP 服务器 URI。设为 `auto` 会从服务器 URL 中去掉查询串、片段与末尾斜杠。省略该字段或留空时，LiteLLM 不会发送 `resource`。 |
 | `scopes` | 可选 | LiteLLM 为交换所得令牌申请的权限范围。LiteLLM 会把列表拼接成 OAuth 的 `scope` 参数。 |
 | `subject_token_type` | 可选 | RFC 8693 的主体令牌类型。默认为 `urn:ietf:params:oauth:token-type:access_token`。 |
 | `upstream_token_header` | 可选 | 指定由哪个上游请求头携带交换所得令牌，默认为 `Authorization`。参见[在其他请求头中发送交换令牌](#在其他请求头中发送交换令牌)。 |
@@ -137,6 +138,46 @@ grant_type=urn:ietf:params:oauth:grant-type:token-exchange
 ```http
 Authorization: Bearer scoped-token-for-mcp-server
 ```
+
+## WorkOS Connect
+
+<SinceVersion v="1.117.0" />
+
+客户端为 LiteLLM 网关申请一枚 WorkOS 访问令牌，LiteLLM 再把它交换成可以代表同一用户调用 MCP 服务器的令牌。
+
+| 令牌 | 本例中的受众（`aud`） | URI 在哪里设置 |
+| --- | --- | --- |
+| 客户端到 LiteLLM | `https://litellm.example.com/internal_tools/mcp` | 在客户端发给 WorkOS 的授权请求中设置 `resource`。 |
+| LiteLLM 到 MCP 服务器 | `https://tools.example.com/mcp` | 在 `config.yaml` 中设置 `upstream_resource`。 |
+
+### 配置令牌交换
+
+1. 在同一个 WorkOS 环境中，把两个 URI 都登记为[资源指示符（resource indicator）](https://workos.com/docs/reference/authkit/oauth-resource)，并启用令牌交换。
+2. 为 LiteLLM 创建一个第一方的机密型 [WorkOS Connect OAuth 应用](https://workos.com/docs/authkit/connect/oauth)。
+3. 在 LiteLLM 环境中，把 `WORKOS_CONNECT_CLIENT_ID` 与 `WORKOS_CONNECT_CLIENT_SECRET` 设为该应用的 client ID 与 secret。WorkOS 环境级 client ID 与管理 API 密钥无法完成这次交换。
+4. 把 MCP 服务器加入 `config.yaml`，并把 `<your-authkit-domain>` 替换成你的 AuthKit 域名。
+
+```yaml title="config.yaml" showLineNumbers
+mcp_servers:
+  internal_tools:
+    url: "https://tools.example.com/mcp"
+    transport: "http"
+    auth_type: oauth2_token_exchange
+    token_exchange_endpoint: "https://<your-authkit-domain>/oauth2/token"
+    client_id: os.environ/WORKOS_CONNECT_CLIENT_ID
+    client_secret: os.environ/WORKOS_CONNECT_CLIENT_SECRET
+    upstream_resource: "https://tools.example.com/mcp"
+```
+
+如果你使用管理 API，请在 `POST /v1/mcp/server` 或 `PUT /v1/mcp/server` 的请求体中设置 `credentials.upstream_resource`。
+
+LiteLLM 会在 [WorkOS 令牌交换请求](https://workos.com/docs/reference/workos-connect/token/token-exchange-grant)中把该 URI 作为 `resource` 发送。即使你设置了 `audience`，WorkOS 也要求这个参数。更改 URI 后，LiteLLM 会为新的目标使用单独的缓存条目。
+
+### 验证交换结果
+
+1. 通过客户端登录，并为网关 URI 申请一枚用户访问令牌。WorkOS 无法代表用户交换 client credentials 令牌。
+2. [通过 LiteLLM 调用 MCP 服务器](#调用-obo-mcp-服务器)。在 `Authorization` 中发送用户令牌，在 `x-litellm-api-key` 中发送 LiteLLM 密钥。
+3. 在 MCP 服务器一侧，[校验令牌的签名](https://workos.com/blog/mcp-server-call-api-on-behalf-of-user)、签发者、有效期与 scopes。确认 `aud` 与 MCP 服务器 URI 一致、`sub` 标识原始用户、`act.sub` 与 LiteLLM Connect 应用的 client ID 一致。
 
 ## Microsoft Entra ID（Azure AD）
 
@@ -250,6 +291,7 @@ LiteLLM 按以下两个维度缓存交换所得的令牌：
 | 症状 | 排查方法 |
 |---------|-------|
 | MCP 服务器收到的是 LiteLLM 密钥 | 把 LiteLLM 密钥移到 `x-litellm-api-key`，把 `Authorization` 留给用户令牌。 |
+| WorkOS 返回 `invalid_request` 或 `invalid_target` | `invalid_request` 时，检查 LiteLLM 是否发送了 `resource`。`invalid_target` 时，检查 `upstream_resource` 是否与已注册的 MCP 服务器 URI 一致，包括路径与末尾斜杠。 |
 | 令牌交换端点返回 400 | 确认 `audience`、`scopes`、`client_id` 和 `subject_token_type` 与身份提供商的配置一致。 |
 | MCP 服务器没有收到 `Authorization` 请求头 | 确认 MCP 服务器已配置 `auth_type: oauth2_token_exchange`，且入站请求带有用户 Bearer 令牌。 |
 | 每个请求都在调用身份提供商 | 确认身份提供商返回了 `expires_in`，且复用的是同一用户令牌和同一 MCP 服务器。 |

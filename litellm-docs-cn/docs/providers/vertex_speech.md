@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 搭配 Vertex AI 文本转语音"
+sidebar_label: "Vertex AI Text to Speech"
+description: "在 Python SDK 或 AI 网关中通过 LiteLLM，用 Gemini Enterprise Agent Platform（原 Vertex AI）上的 Chirp3 HD 音色与 Gemini TTS 进行文本转语音。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
@@ -86,6 +92,48 @@ response.stream_to_file("speech.mp3")
 
 </TabItem>
 </Tabs>
+
+### 区域端点
+
+部署上的 `vertex_location` 决定 Chirp 使用的 Cloud Text-to-Speech 主机，自 <SinceVersion v="1.110.0" /> 起生效。在更早的版本上，所有 Chirp 请求都会发往全局主机。
+
+| `vertex_location` | LiteLLM 调用的主机 |
+|-------------------|--------------------|
+| `us`, `us-central1`, `us-east1`, `us-east4`, `us-east5`, `us-south1`, `us-west1`, `us-west2`, `us-west3`, `us-west4`, `us-west5` | `us-texttospeech.googleapis.com` |
+| `eu`, `europe-central2`, `europe-north1`, `europe-north2`, `europe-southwest1`, `europe-west1`, `europe-west3`, `europe-west4`, `europe-west8`, `europe-west9`, `europe-west10`, `europe-west12` | `eu-texttospeech.googleapis.com` |
+| 未设置、`global` 或其他任何位置 | `texttospeech.googleapis.com` |
+
+只有部署上设置的 `vertex_location` 或调用时传入的 `vertex_location` 会决定 Chirp 主机；`VERTEXAI_LOCATION` 与 `litellm.vertex_location` 都不会。
+
+```yaml showLineNumbers title="config.yaml"
+model_list:
+  - model_name: chirp-eu
+    litellm_params:
+      model: vertex_ai/chirp
+      vertex_project: "your-project-id"
+      vertex_location: "eu"
+      vertex_credentials: "/path/to/service_account.json"
+```
+
+```bash showLineNumbers title="Chirp on the EU host"
+curl http://0.0.0.0:4000/v1/audio/speech \
+  -H "Authorization: Bearer $LITELLM_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "chirp-eu",
+    "voice": "fr-FR-Chirp3-HD-Aoede",
+    "input": "Bonjour, votre rendez-vous est confirmé."
+  }' \
+  --output speech.wav
+```
+
+LiteLLM 会把该请求发送到 `https://eu-texttospeech.googleapis.com/v1/text:synthesize`，且请求的花费日志会把该 URL 显示为 `api_base`。
+
+要使用表格未列出的主机（例如单区域主机），请把 `api_base` 设为完整 URL，例如 `https://europe-west2-texttospeech.googleapis.com/v1/text:synthesize`。`api_base` 始终优先于 `vertex_location`。
+
+:::note
+如果你的网络只允许出站流量访问 `texttospeech.googleapis.com`，在升级带有美国或欧盟 `vertex_location` 的 Chirp 部署之前，请同时放行 `us-texttospeech.googleapis.com` 或 `eu-texttospeech.googleapis.com`。
+:::
 
 ### 音色映射
 
@@ -307,7 +355,7 @@ asyncio.run(main())
 
 通过对话补全（chat completions）API 使用具备音频输出能力的 Gemini 模型。
 
-上文的音色映射表仅适用于 Chirp。对于 Gemini TTS，可传入 `Kore` 这类 Gemini 预置音色名称；从 v1.107.0 起，也支持传入 OpenAI 音色名称，系统会按 [Gemini 提供商文档](./gemini#音色名称)中的列表将其映射为对应的 Gemini 音色。
+上文的音色映射表仅适用于 Chirp。对于 Gemini TTS，可传入 `Kore` 这类 Gemini 预置音色名称；从 v1.107.0 起，也支持传入 OpenAI 音色名称，系统会按 [Gemini 提供商文档](https://docs.litellm.ai/docs/providers/gemini#音色名称)中的列表将其映射为对应的 Gemini 音色。
 
 :::warning
 **限制**：

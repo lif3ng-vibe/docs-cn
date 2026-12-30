@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 上的 Prism API：Python SDK 与网关"
+sidebar_label: "Prism"
+description: "在 Prism Inference 上以零数据保留方式运行 DeepSeek V4.1 Flash，支持工具调用、JSON schema、图像输入以及原生 Responses 与 Messages 端点。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

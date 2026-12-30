@@ -1,3 +1,9 @@
+---
+title: "New Relic 监控 LiteLLM AI 网关"
+sidebar_label: "New Relic"
+description: "通过 newrelic 回调与 Python Agent 把 LiteLLM AI 网关的 LLM 事件发送到 New Relic，在 OTel v2 上支持消息脱敏与按团队路由。"
+---
+
 import Image from '@theme/IdealImage';
 
 # New Relic

@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 搭配 Xinference：嵌入与图像生成"
+sidebar_label: "Xinference [Xorbits Inference]"
+description: "在 SDK 或 AI 网关中，于 Xinference（Xorbits Inference）服务器上用 bge、e5、gte 模型生成嵌入，并用 Stable Diffusion 生成图像。"
+---
+
 # Xinference [Xorbits Inference]
 https://inference.readthedocs.io/en/latest/index.html
 

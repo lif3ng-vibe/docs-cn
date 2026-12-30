@@ -1,3 +1,8 @@
+---
+title: "LiteLLM 网关上的 Compresr 上下文压缩"
+sidebar_label: "上下文压缩（Compresr）"
+description: "在 LiteLLM AI 网关上使用 Compresr，在工具输出、检索到的文档和 RAG 负载到达模型之前先做压缩，支持按密钥或按调用控制。"
+---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

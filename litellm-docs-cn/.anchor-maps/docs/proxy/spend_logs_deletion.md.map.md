@@ -3,6 +3,7 @@ Requirements | 前提条件 | 前提条件
 Usage | 用法 | 用法
 Setup | 配置 | 配置
 When the job runs | 清理任务的运行时机 | 清理任务的运行时机
+The size rule | 体积规则 | 体积规则
 What gets deleted | 会删除哪些数据 | 会删除哪些数据
 Configuration Options | 配置选项 | 配置选项
 `maximum_spend_logs_retention_period` (required) | `maximum_spend_logs_retention_period`（必填） | maximum_spend_logs_retention_period必填
@@ -13,7 +14,7 @@ Configuration Options | 配置选项 | 配置选项
 `maximum_spend_logs_cleanup_run_budget` (optional) | `maximum_spend_logs_cleanup_run_budget`（可选） | maximum_spend_logs_cleanup_run_budget可选
 `maximum_spend_logs_cleanup_batch_timeout` (optional) | `maximum_spend_logs_cleanup_batch_timeout`（可选） | maximum_spend_logs_cleanup_batch_timeout可选
 How it works | 工作原理 | 工作原理
-Step 1. Lock Acquisition (Optional with Redis) | 第 1 步：锁获取（使用 Redis 时可选） | 第-1-步锁获取使用-redis-时可选
+Step 1. Claim and lease | 第 1 步：认领与租约 | 第-1-步认领与租约
 Step 2. Batch Deletion | 第 2 步：批量删除 | 第-2-步批量删除
 Step 3. Bounds | 第 3 步：边界控制 | 第-3-步边界控制
 Metrics | 指标 | 指标

@@ -20,7 +20,7 @@ LiteLLM 代理（proxy）提供这组 CRUD 端点，用于存储和读取用户/
 | 分页 | ✅ | 按页码返回，页大小可配置 |
 | key 前缀过滤 | ✅ | 类 Redis 的命名空间扫描 |
 | 审计记录 | ✅ | `created_by`、`updated_by` 附带时间戳 |
-| 支持的 LiteLLM 版本 | `v1.83.10+` | |
+| 支持的 LiteLLM 版本 | <SinceVersion v="1.83.10" /> | |
 
 ## 前提条件
 

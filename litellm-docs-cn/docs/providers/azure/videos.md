@@ -1,3 +1,9 @@
+---
+title: "通过 LiteLLM 使用 Azure OpenAI 视频生成（Sora）"
+sidebar_label: "Azure 视频生成"
+description: "在 Python SDK 或 AI 网关上，通过 LiteLLM 在 Azure OpenAI 上用 Sora 生成视频：获取视频内容、混剪视频并追踪按秒计费的成本。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

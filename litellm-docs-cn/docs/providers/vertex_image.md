@@ -1,13 +1,16 @@
+---
+title: "LiteLLM 搭配 Vertex AI 图像生成"
+sidebar_label: "Vertex AI Image Generation"
+description: "在 Python SDK 或 AI 网关中通过 LiteLLM，用 Gemini Enterprise Agent Platform（原 Vertex AI）上的 Gemini 图像模型生成图像。"
+---
+
 # Vertex AI 图像生成
 
-Vertex AI 支持两类图像生成：
-
-1. **Gemini 图像生成模型**（Nano Banana 🍌）：通过 `generateContent` API 实现对话式图像生成
-2. **Imagen 模型**：通过 `predict` API 实现传统图像生成
+Vertex AI 通过 Gemini 图像生成模型（Nano Banana 🍌）并调用 `generateContent` API 来产出图像。Imagen 模型已于 2026 年 6 月 30 日从 Vertex AI 退役，LiteLLM 不再支持经该路由使用它们。
 
 | 属性 | 详情 |
 |----------|---------|
-| 描述 | Vertex AI 图像生成同时支持 Gemini 图像生成模型 |
+| 描述 | Vertex AI 图像生成支持 Gemini 图像生成模型 |
 | LiteLLM 提供商路由 | `vertex_ai/` |
 | 提供商文档 | [Google Cloud Vertex AI 图像生成 ↗](https://cloud.google.com/vertex-ai/docs/generative-ai/image/generate-images) |
 | Gemini 图像生成文档 | [Gemini 图像生成 ↗](https://ai.google.dev/gemini-api/docs/image-generation) |
@@ -59,7 +62,7 @@ print(response.data[0].b64_json)
 
 ### Google 搜索接地（Grounding）
 
-Gemini 图像模型（例如 `gemini-3.1-flash-image-preview`、`gemini-3-pro-image-preview`）在 `/v1/images/generations` 上支持 Google 搜索。LiteLLM 会把 `web_search_options` 或 OpenAI 风格的 `web_search` 工具，映射到底层 `generateContent` 请求中 Gemini 的 `googleSearch` 工具。
+Gemini 图像模型（例如 `gemini-3.1-flash-image-preview`、`gemini-3-pro-image-preview`）在 `/v1/images/generations` 上支持 Google 搜索。LiteLLM 会把 `web_search_options` 或 OpenAI 风格的 `web_search` 工具，映射到底层 `generateContent` 请求中的 Gemini `googleSearch` 工具。
 
 ```python showLineNumbers title="Image generation with Google Search"
 import litellm
@@ -110,6 +113,8 @@ Gemini 图像生成模型支持完整的 [`ImageConfig`](https://cloud.google.co
 | `imageSize` | string | `"1K"`、`"2K"`、`"4K"`（Gemini 3 Pro 及更高版本支持） |
 | `personGeneration` | string | `"DONT_ALLOW"`、`"ALLOW_ADULT"`、`"ALLOW_ALL"` |
 | `imageOutputOptions` | object | `{"mimeType": "image/jpeg"\|"image/png"\|"image/webp", "compressionQuality": 0–100}` |
+
+如果传入的是 OpenAI 的 `size` 参数，LiteLLM 会把它换算成最接近的 `aspectRatio` 与 `imageSize` 档位。超出模型最大档位的 `size` 会按原样发送，因此在最高只到 `4K` 的模型上传入 `8192x8192` 会以 `8K` 发出，Vertex AI 会返回 400 并列出该模型支持的尺寸。若想把尺寸限制到模型的最大档位，请设置 `drop_params: true`。
 
 ```python showLineNumbers title="Passing imageConfig via Python SDK"
 import litellm
@@ -165,35 +170,17 @@ response = await litellm.aimage_generation(
 
 扁平参数（`aspect_ratio`、`image_size`、`aspectRatio`、`imageSize`）与 `imageConfig` 同时存在时，会覆盖其中同名的键。
 
-### Imagen 模型
-
-```python showLineNumbers title="Imagen Image Generation"
-import litellm
-
-# Generate a single image
-response = await litellm.aimage_generation(
-    prompt="An olympic size swimming pool with crystal clear water and modern architecture",
-    model="vertex_ai/imagen-4.0-generate-001",
-    vertex_ai_project="your-project-id",
-    vertex_ai_location="us-central1",
-    n=1,
-    size="1024x1024",
-)
-
-print(response.data[0].b64_json)  # Imagen also returns base64 images
-```
-
 ### LiteLLM 代理
 
 #### 1. 配置 config.yaml
 
 ```yaml showLineNumbers title="Vertex AI Image Generation Configuration"
 model_list:
-  - model_name: vertex-imagen
+  - model_name: vertex-gemini-image
     litellm_params:
-      model: vertex_ai/imagen-4.0-generate-001
+      model: vertex_ai/gemini-3.1-flash-image
       vertex_ai_project: "your-project-id"
-      vertex_ai_location: "us-central1"
+      vertex_ai_location: "global"
       vertex_ai_credentials: "path/to/service-account.json"  # Optional if using environment auth
 ```
 
@@ -218,11 +205,11 @@ client = OpenAI(
 
 # Generate image
 response = client.images.generate(
-    model="vertex-imagen",
+    model="vertex-gemini-image",
     prompt="An olympic size swimming pool with crystal clear water and modern architecture",
 )
 
-print(response.data[0].url)
+print(response.data[0].b64_json)
 ```
 
 ## 支持的模型
@@ -234,12 +221,6 @@ print(response.data[0].url)
 - `vertex_ai/gemini-3-pro-image-preview`：高级模型，支持 4K 输出、Google 搜索接地与思考模式（thinking mode）
 - `vertex_ai/gemini-2.0-flash-preview-image`：预览版模型
 - `vertex_ai/gemini-2.5-flash-image-preview`：预览版模型
-
-### Imagen 模型
-
-- `vertex_ai/imagegeneration@006`：旧版 Imagen 模型
-- `vertex_ai/imagen-4.0-generate-001`：最新 Imagen 模型
-- `vertex_ai/imagen-3.0-generate-001`：Imagen 3.0 模型
 
 :::tip
 

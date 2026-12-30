@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 上的 Aleph Alpha API：配置与模型"
+sidebar_label: "Aleph Alpha"
+description: "通过 LiteLLM Python SDK 向 Aleph Alpha 的 Luminous Base、Extended、Supreme 及其 control 变体模型发送对话补全请求。"
+---
+
 # Aleph Alpha
 
 LiteLLM 支持 [Aleph Alpha](https://www.aleph-alpha.com/) 的全部模型。

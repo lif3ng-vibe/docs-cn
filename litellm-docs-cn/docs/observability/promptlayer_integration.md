@@ -1,3 +1,9 @@
+---
+title: "LiteLLM Python SDK 的 PromptLayer 日志"
+sidebar_label: "PromptLayer"
+description: "用 promptlayer 回调与元数据，把 LiteLLM Python SDK 跨 OpenAI、Azure、Anthropic 及其他提供商的请求记录到 PromptLayer。"
+---
+
 import Image from '@theme/IdealImage';
 
 # PromptLayer

@@ -1,0 +1,675 @@
+{"h":"80055137db2a","t":"a node material&#39;s WGSL, as three&#39;s TSL builder writes it for raea (sdk/r3f&#39;s input/tsl.ts): the contract&#39;s «641» and «642», its uniforms&#39; types, the mesh attributes it reads beyond the standard four, whether it is a lit surface (three_surface), and the storage buffers it reads («643», «644»: each a buffer a ⟦1⟧&#39;s kernels share by key, its size in bytes and first contents)","ctx":"[docs/reference/sdk/pbr/index.html] | 前文: a ShaderMaterial&#39;s GLSL, its s expanded and its as #define lines in front; for a RawSh | 后文: each uniform&#39;s value this frame"}
+{"h":"133b01af2e82","t":"on a traced camera («900»), the fog&#39;s light from the traced scene: false lights it as raster; or its settings: light candidates a cell (8), frames its history averages (16), sky rays a cell (1), what lights it («901», the emissive meshes, and «902», both on), the history&#39;s filter (on), and what the sky&#39;s guide is made of («903» 3: 1 the cell&#39;s own last, 2 half a neighbour&#39;s, 3 both, 0 none)","ctx":"[docs/reference/sdk/pbr/index.html] | 前文: the hero passes read the grid&#39;s transmittance tricubic, as the apply pass reads its li | 后文: raea&#39;s extension of StandardMaterial that wears it (a surface shader of raea&#39;s own"}
+{"h":"794367b9cac7","t":"raea&#39;s extension of StandardMaterial (a Bevy MaterialExtension of raea&#39;s): graph paper over the surface for\ngreybox levels, lines every «291» world units (fixed in the world, so they run on across shapes), a heavier one\nevery «292» cells (4), in «293», and each face of a Box outlined in «294» (&quot;&quot; for no outlines). Its colours are\nthe first frame&#39;s. It goes in an ExtendedMaterial&#39;s «295».","ctx":"[docs/reference/sdk/pbr/index.html] | 前文: Bevy&#39;s density_texture: a 3D.ktx2 image in the media folder whose values scale the den | 后文: The props of ⟦1⟧ ⟦3⟧, tabled there."}
+{"h":"a101c008d90f","t":"raea&#39;s extension of StandardMaterial that wears it (a surface shader of raea&#39;s own, worn.ts): its paint\nmottled, chipped back to «905» on edges and a few spots, «906» gathered low and underneath and «907» run\ndown in streaks, fixed in the part&#39;s own space as it moves. «908» 0-1; «909», «910» and «911» each 0-1 of it\n(0.6, 0.5, 0.25); «912» a blotch&#39;s size in metres (0.08); «913» moves the pattern. It goes in an\nExtendedMaterial&#39;s «914».","ctx":"[docs/reference/sdk/pbr/index.html] | 前文: on a traced camera ( ), the fog&#39;s light from the traced scene: false lights it as rast | 后文: The props of ⟦1⟧ ⟦3⟧, tabled there."}
+{"h":"f5fe3704066e","t":"&quot;opaque&quot; (the default), &quot;blend&quot; (what «606» gives), &quot;mask&quot; (cut out where the alpha is under «607»: leaves, chain-link, a sprite&#39;s edge; no sorting), &quot;add&quot; (glows add up: sparks, light beams), &quot;multiply&quot; (darkens what&#39;s behind: stained glass, a shadow decal), &quot;premultiplied&quot;, &quot;coverage&quot; (soft cut-out edges from the alpha over MSAA&#39;s samples: hair cards, foliage; needs ⟦1⟧, without it draws solid)","ctx":"[docs/reference/sdk/pbr/index.html] | 前文: What it is | 后文: with alphaMode=&quot;mask&quot;: the alpha under which it&#39;s cut away, 0..1 (0.5)"}
+{"h":"7ce845705823","t":"up to 4: an asset path, a picture made in code ({ width, height, pixels }) or &quot;render:NAME&quot;; with a sampler, { src, sampler } (or a picture with its «623»). One more may be an array, read as texture_2d_array⟦1⟧ by layer: { layers: [picture,...] } (one size and format) or { src, layers: N } (N layers stacked top to bottom). A ⟦3⟧&#39;s may also bind one binding_array&lt;texture_2d⟦5⟧&gt;, a list of 1 to 16 pictures (Bevy&#39;s texture_binding_array; a GPU without texture binding arrays refuses it)","ctx":"[docs/reference/sdk/pbr/index.html] | 前文: up to 16: a number (f32), [x, y], [x, y, z], [x, y, z, w] or &quot;#rrggbb&quot; (a linear | 后文: shader defs: each NAME a WESL condition for (a number is true), and a whole number also ; "}
+{"h":"9c1fa3ec278a","t":"Sets constants in one of the engine&#39;s own shaders (raea&#39;s, Bevy&#39;s, Solari&#39;s) for this scene. Each «116»\nnamed is rewritten when the scene loads, before anything compiles, so a value is tried in a composition instead of a\nbuild; the shader&#39;s own value is the default. Compiled in once: a value that changes later in the composition isn&#39;t\ndrawn, and raea says so. A name the shader doesn&#39;t declare is reported and left. One per shader. The common ones have\ntyped props; this reaches the rest.","ctx":"[docs/reference/sdk/pbr/index.html] | 前文: the models refinished | 后文: Prop"}
+{"h":"baf155dcfb05","t":"raea&#39;s extension of StandardMaterial that cel-shades it (the engine&#39;s ToonExt; three.js&#39;s MeshToonMaterial): the\nscene&#39;s lights in «688» hard bands (2; «689» for an explicit ramp, darkest first), the bottom one\n«690» (the base colour darker, nudged towards violet), with an optional rim, highlight and ink outline\n(true for their defaults). Its base gives base_color, base_color_texture, emissive, alpha_mode and material; a\ntoon surface has no roughness or metal. It goes in an ExtendedMaterial&#39;s «691», alone.","ctx":"[docs/reference/sdk/pbr/index.html] | 前文: a track of , sampled each frame | 后文: Field"}
+{"h":"a094ee07a635","t":"how the fog is drawn: &quot;froxel&quot; (the default: every volume written into one grid of cells along the view, lit once a cell and integrated front to back once, with the «868» lights&#39; shafts integrated exactly along epipolar lines: no steps, no dither, its cost the grid&#39;s whatever the resolution or the number of volumes, overlapping volumes mixed as one medium, see-through surfaces fogged at their own depth) or &quot;march&quot; (Bevy&#39;s ray march through each volume, as before). «869», «870» and «871» are the march&#39;s; «872», «873», «874» and «875» the grid&#39;s","ctx":"[docs/reference/sdk/pbr/index.html] | 前文: that light&#39;s colour (white by default) | 后文: the grid&#39;s cells along the view, spaced evenly in log depth from the camera to the far"}
+{"h":"0e516c8d28a5","t":"its shadow, cast in the scene&#39;s light as a mesh&#39;s is (on by default): soft moving shadows on the ground, meshes and models under it, and, with a «772» sun and a ⟦1⟧ under ⟦3⟧, the sun&#39;s shafts breaking through the gaps between clouds. The shadow is where the volume has stopped half the sun; a number scales the density it sees: 1 as drawn, more reaches into its thinner parts (a fatter shadow; up to 4, a thin contrail&#39;s made to show), less keeps to the dense cores. false or 0 casts none. Under a paint look the shadow is the painted shape. Soften its edge with the sun&#39;s «773» (2-4 for clouds)","ctx":"[docs/reference/sdk/pbr/index.html] | 前文: samples along each ray (96) | 后文: Field"}
+{"h":"aa50374bda5f","t":"its shadow, cast in the scene&#39;s light as a mesh&#39;s is (on by default): soft moving shadows on the ground, meshes and models under it, and, with a «831» sun and a ⟦1⟧ under ⟦3⟧, the sun&#39;s shafts breaking through the gaps between clouds. The shadow is where the volume has stopped half the sun; a number scales the density it sees: 1 as drawn, more reaches into its thinner parts (a fatter shadow; up to 4, a thin contrail&#39;s made to show), less keeps to the dense cores. false or 0 casts none. Under a paint look the shadow is the painted shape. Soften its edge with the sun&#39;s «832» (2-4 for clouds)","ctx":"[docs/reference/sdk/pbr/index.html] | 前文: samples along each ray (96) | 后文: where density and heat come in: a burner, or an engine moving -&gt; (a contrail)"}
+{"h":"be308c3bdddb","t":"raea&#39;s extension of StandardMaterial that draws a pattern on the GPU in place of its flat colour (the engine&#39;s\nProcedural MaterialExtension, engine/systems/procmat): «312» (noise, wood, marble, stone, brick, tiles, fabric,\nbrushed, plaster) in «313» with roughness «314»/«315», features «316» metres across, a «317»; brick\nand tiles in «318» [w, h] metre cells with «319» metre joints in «320». Over it, each 0-1: «321» on what\nfaces up, «322» in joints, hollows, undersides and the floor line, «323» worn lighter. The pattern overrides the\nbase&#39;s colour and roughness; its lighting stays. It goes in an ExtendedMaterial&#39;s «324», alone.","ctx":"[docs/reference/sdk/pbr/index.html] | 前文: The props of ⟦1⟧ ⟦3⟧, tabled there. | 后文: The props of ⟦1⟧ ⟦3⟧, tabled there."}
+{"h":"0372e85094a0","t":"«65»Tools","ctx":"[docs/reference/sdk/picking/index.html] | 前文: ⟦0⟧raea/sprite⟦2⟧ | 后文: ⟦0⟧raea/check⟦2⟧"}
+{"h":"bc7b73439973","t":"raea/picking","ctx":"[docs/reference/sdk/picking/index.html] | 前文: ⟦0⟧Docs⟦2⟧ ⟦4⟧ SDK⟦6⟧ ⟦8⟧3D⟦10⟧ | 后文: What the pointer is over: the nearest part under it, and the ray it casts."}
+{"h":"7b0c6c4b9d4e","t":"«60»Start here","ctx":"[docs/reference/sdk/picking/index.html] | 前文: ⟦0⟧Overview⟦2⟧ | 后文: ⟦0⟧raea⟦2⟧"}
+{"h":"aafa54357f3a","t":"«21» (required)","ctx":"[docs/reference/sdk/picking/index.html] | 前文: metres from the camera (from its near plane&#39;s point, for an orthographic one) along th | 后文: where the ray first meets it, in world space"}
+{"h":"7b4b9eef94fd","t":"«61»Time and motion","ctx":"[docs/reference/sdk/picking/index.html] | 前文: ⟦0⟧raea/note⟦2⟧ | 后文: ⟦0⟧raea/time⟦2⟧"}
+{"h":"981ad5438687","t":"«77»Copy as Markdown","ctx":"[docs/reference/sdk/picking/index.html] | 前文: What the pointer is over: the nearest part under it, and the ray it casts. | 后文: ⟦0⟧ View as Markdown⟦2⟧"}
+{"h":"d23cd2d5960a","t":"raea/picking · raea docs","ctx":"[docs/reference/sdk/picking/index.html] | 后文: ⟦0⟧ ⟦2⟧raea⟦4⟧⟦5⟧⟦6⟧Why⟦8⟧⟦9⟧Docs⟦11⟧⟦12⟧ ⟦14⟧⟦15⟧ ⟦17⟧⟦18⟧Sign in⟦20⟧"}
+{"h":"a6912a41e2a9","t":"⟦0⟧⟦1⟧⟦2⟧raea/picking⟦4⟧","ctx":"[docs/reference/sdk/picking/index.html] | 前文: ⟦0⟧raea/post_process⟦2⟧ | 后文: ⟦0⟧raea/gizmos⟦2⟧"}
+{"h":"f43df4d04d07","t":"raea/picking · raea docs","ctx":"[attr docs/reference/sdk/picking/index.html]"}
+{"h":"a0097a87f0e7","t":"«62»Video, sound and text","ctx":"[docs/reference/sdk/picking/index.html] | 前文: ⟦0⟧raea/hold⟦2⟧ | 后文: ⟦0⟧raea/video⟦2⟧"}
+{"h":"886aadb9be2a","t":"⟦0⟧«78»View as Markdown⟦2⟧","ctx":"[docs/reference/sdk/picking/index.html] | 前文: Copy as Markdown | 后文: finds the nearest part under the pointer, given the camera and the parts, and gives the ra"}
+{"h":"e0f954e8c76b","t":"⟦0⟧⟦1⟧«47»⟦3⟧Introduction⟦5⟧","ctx":"[docs/reference/sdk/picking/index.html] | 前文: ⟦1⟧Search the docs⟦3⟧ | 后文: ⟦0⟧ ⟦2⟧⟦3⟧Start⟦5⟧⟦6⟧4⟦8⟧"}
+{"h":"2dbc7e3c791f","t":"«46»⟦1⟧Search the docs⟦3⟧«41»","ctx":"[docs/reference/sdk/picking/index.html] | 前文: ⟦0⟧ ⟦2⟧raea⟦4⟧⟦5⟧⟦6⟧Why⟦8⟧⟦9⟧Docs⟦11⟧⟦12⟧ ⟦14⟧⟦15⟧ ⟦17⟧⟦18⟧Sign in⟦20⟧ | 后文: ⟦0⟧⟦1⟧ ⟦3⟧Introduction⟦5⟧"}
+{"h":"7eb3c4731749","t":"⟦0⟧llms.txt⟦2⟧⟦3⟧GitHub«70»⟦5⟧","ctx":"[docs/reference/sdk/picking/index.html] | 前文: ⟦0⟧ ⟦2⟧⟦3⟧What&#x27;s new⟦5⟧⟦6⟧17⟦8⟧ | 后文: ⟦1⟧SDK / ⟦3⟧raea/picking⟦5⟧⟦6⟧"}
+{"h":"e754c7558aad","t":"⟦0⟧«56»⟦2⟧⟦3⟧CLI⟦5⟧⟦6⟧59⟦8⟧«57»","ctx":"[docs/reference/sdk/picking/index.html] | 前文: ⟦0⟧The storage, search and review API⟦2⟧ | 后文: ⟦0⟧ ⟦2⟧⟦3⟧SDK⟦5⟧⟦6⟧31⟦8⟧"}
+{"h":"a2e71872947d","t":"⟦0⟧«48»⟦2⟧⟦3⟧Start⟦5⟧⟦6⟧4⟦8⟧«49»","ctx":"[docs/reference/sdk/picking/index.html] | 前文: ⟦0⟧⟦1⟧ ⟦3⟧Introduction⟦5⟧ | 后文: ⟦0⟧Install raea⟦2⟧"}
+{"h":"74ae40a3dc3d","t":"⟦0⟧«54»⟦2⟧⟦3⟧Guides⟦5⟧⟦6⟧6⟦8⟧«55»","ctx":"[docs/reference/sdk/picking/index.html] | 前文: ⟦0⟧Workspaces and projects⟦2⟧ | 后文: ⟦0⟧Captions and cues on words⟦2⟧"}
+{"h":"69c64b7e2aa3","t":"⟦0⟧This page&#x27;s source«81»⟦2⟧","ctx":"[docs/reference/sdk/picking/index.html] | 前文: Back to top | 后文: raea news"}
+{"h":"95526cb0612c","t":"⟦0⟧«52»⟦2⟧⟦3⟧Concepts⟦5⟧⟦6⟧3⟦8⟧«53»","ctx":"[docs/reference/sdk/picking/index.html] | 前文: ⟦0⟧ ⟦2⟧⟦3⟧Tutorials⟦5⟧⟦6⟧13⟦8⟧ | 后文: ⟦0⟧Compositions and frames⟦2⟧"}
+{"h":"265e823ba4fc","t":"⟦0⟧«66»⟦2⟧⟦3⟧Reference⟦5⟧⟦6⟧1⟦8⟧«67»","ctx":"[docs/reference/sdk/picking/index.html] | 前文: ⟦0⟧raea/remote⟦2⟧ | 后文: ⟦0⟧ ⟦2⟧⟦3⟧What&#x27;s new⟦5⟧⟦6⟧17⟦8⟧"}
+{"h":"496da507aeb2","t":"⟦0⟧«50»⟦2⟧⟦3⟧Tutorials⟦5⟧⟦6⟧13⟦8⟧«51»","ctx":"[docs/reference/sdk/picking/index.html] | 前文: ⟦0⟧How an agent should use raea⟦2⟧ | 后文: ⟦0⟧ ⟦2⟧⟦3⟧Concepts⟦5⟧⟦6⟧3⟦8⟧"}
+{"h":"07473d52020a","t":"«71»«72»⟦1⟧SDK / ⟦3⟧raea/picking⟦5⟧⟦6⟧","ctx":"[docs/reference/sdk/picking/index.html] | 前文: ⟦0⟧llms.txt⟦2⟧⟦3⟧GitHub ⟦5⟧ | 后文: ⟦0⟧Docs⟦2⟧ ⟦4⟧ SDK⟦6⟧ ⟦8⟧3D⟦10⟧"}
+{"h":"9ed97238a992","t":"⟦0⟧Docs⟦2⟧«74»⟦4⟧«75»SDK⟦6⟧«76»⟦8⟧3D⟦10⟧","ctx":"[docs/reference/sdk/picking/index.html] | 前文: ⟦1⟧SDK / ⟦3⟧raea/picking⟦5⟧⟦6⟧ | 后文: raea/picking"}
+{"h":"a7748c999530","t":"⟦0⟧«68»⟦2⟧⟦3⟧What&#x27;s new⟦5⟧⟦6⟧17⟦8⟧«69»","ctx":"[docs/reference/sdk/picking/index.html] | 前文: ⟦0⟧ ⟦2⟧⟦3⟧Reference⟦5⟧⟦6⟧1⟦8⟧ | 后文: ⟦0⟧llms.txt⟦2⟧⟦3⟧GitHub ⟦5⟧"}
+{"h":"4ded82b794bc","t":"Source:«90» ⟦1⟧docs/manual/reference/sdk/picking.md⟦3⟧","ctx":"[docs/reference/sdk/picking/index.html] | 前文: ⟦0⟧⟦1⟧ Previous · SDK⟦3⟧⟦4⟧raea/post_process⟦6⟧⟦7⟧⟦8⟧⟦9⟧SDK · Next ⟦11⟧⟦12⟧raea/gizmos⟦14⟧ | 后文: On this page"}
+{"h":"6bcfcfc89714","t":"© «92»2026«93» «94»raea«95», the Render Anything Engine (for Anyone)","ctx":"[docs/reference/sdk/picking/index.html] | 前文: ⟦0⟧⟦1⟧Send me raea news: new releases and what&#x27;s new, about once a month. I can unsub | 后文: ⟦0⟧Video editing⟦2⟧⟦3⟧Game dev⟦5⟧⟦6⟧Desktop apps⟦8⟧⟦9⟧Headless⟦11⟧⟦12⟧Claude Code⟦14⟧⟦15⟧L"}
+{"h":"6c558528b2e0","t":"vertical field of view in degrees (50 by default); ignored when «32» is set","ctx":"[docs/reference/sdk/picking/index.html] | 前文: the point it faces | 后文: an orthographic camera&#39;s view height in metres"}
+{"h":"e5d9f944fa5a","t":"⟦0⟧«43»⟦2⟧raea⟦4⟧⟦5⟧⟦6⟧Why⟦8⟧⟦9⟧Docs⟦11⟧⟦12⟧«44»⟦14⟧⟦15⟧«45»⟦17⟧⟦18⟧Sign in⟦20⟧","ctx":"[docs/reference/sdk/picking/index.html] | 前文: raea/picking · raea docs | 后文: ⟦1⟧Search the docs⟦3⟧"}
+{"h":"07d208bf27d6","t":"«9» exports 2 functions, 3 types. Bevy&#39;s counterpart: «10». Source: ⟦1⟧sdk/raea/src/picking.ts⟦3⟧.","ctx":"[docs/reference/sdk/picking/index.html] | 前文: Copy | 后文: ⟦0⟧#⟦2⟧Functions"}
+{"h":"0a526a652f5e","t":"⟦0⟧⟦1⟧«79»Previous · «88»SDK⟦3⟧⟦4⟧raea/post_process⟦6⟧⟦7⟧⟦8⟧⟦9⟧SDK«89» · Next«80»⟦11⟧⟦12⟧raea/gizmos⟦14⟧⟦15⟧","ctx":"[docs/reference/sdk/picking/index.html] | 前文: which way is up for it (+Y) | 后文: Source: ⟦1⟧docs/manual/reference/sdk/picking.md⟦3⟧"}
+{"h":"71b7639c26a3","t":"⟦0⟧⟦1⟧Send me raea news: new releases and what&#x27;s new, about once a month. I can unsubscribe at any time.«91» ⟦3⟧Privacy⟦5⟧⟦6⟧","ctx":"[docs/reference/sdk/picking/index.html] | 前文: Sign up | 后文: © 2026 raea , the Render Anything Engine (for Anyone)"}
+{"h":"f71069bef3f5","t":"The nearest part under the pointer, or null. «12» is the frame&#39;s (useVideoConfig&#39;s width and height), whose\npixels the pointer is in.","ctx":"[docs/reference/sdk/picking/index.html] | 前文: ⟦0⟧#⟦2⟧Functions | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"35da5eec068c","t":"«6» finds the nearest part under the pointer, given the camera and the parts, and «7» gives the ray the\npointer casts into the scene. Both are pure functions, so a game&#39;s step function can use them and still replay\nexactly.","ctx":"[docs/reference/sdk/picking/index.html] | 前文: ⟦0⟧ View as Markdown⟦2⟧ | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"ca2e0b24e19e","t":"«281»Tools","ctx":"[docs/reference/sdk/post_process/index.html] | 前文: ⟦0⟧raea/sprite⟦2⟧ | 后文: ⟦0⟧raea/check⟦2⟧"}
+{"h":"cd40a41e54da","t":"Rust: «28».","ctx":"[docs/reference/sdk/post_process/index.html] | 前文: A compute over the frame, in the 3D beside the camera; several run in the order written, b | 后文: A lens&#39;s depth of field: what&#39;s nearer or farther than the camera&#39;s blurs. Put"}
+{"h":"45271a0276b3","t":"Rust: «37».","ctx":"[docs/reference/sdk/post_process/index.html] | 前文: A full-screen pass over the scene camera&#39;s frame, beside the camera; several run in th | 后文: Takes ⟦1⟧ ⟦3⟧&#39;s props."}
+{"h":"4324ad0034b5","t":"Bevy: «45».","ctx":"[docs/reference/sdk/post_process/index.html] | 前文: Barrel or pincushion distortion (Brown-Conrady k1, k2) on the camera, a pass after tone ma | 后文: Takes ⟦1⟧ ⟦3⟧&#39;s props."}
+{"h":"ca31f85d7e8f","t":"Bevy: «48».","ctx":"[docs/reference/sdk/post_process/index.html] | 前文: The whole frame drawn as a model&#39;s look draws its model: every part of the scene in th | 后文: Takes ⟦1⟧ ⟦3⟧&#39;s props."}
+{"h":"add820e94a07","t":"Bevy: «51».","ctx":"[docs/reference/sdk/post_process/index.html] | 前文: Motion blur from each part&#39;s and the camera&#39;s motion over the frame before (Bevy&# | 后文: Takes ⟦1⟧ ⟦3⟧&#39;s props."}
+{"h":"c9896aa57022","t":"«276»Start here","ctx":"[docs/reference/sdk/post_process/index.html] | 前文: ⟦0⟧Overview⟦2⟧ | 后文: ⟦0⟧raea⟦2⟧"}
+{"h":"2ff90c8a1ae2","t":"«93» (required)","ctx":"[docs/reference/sdk/post_process/index.html] | 前文: the same in plain WGSL | 后文: how many workgroups a frame dispatches: [x], [x, y] or [x, y, z]"}
+{"h":"b2d4e25c7a3c","t":"raea/post_process","ctx":"[docs/reference/sdk/post_process/index.html] | 前文: ⟦0⟧Docs⟦2⟧ ⟦4⟧ SDK⟦6⟧ ⟦8⟧3D⟦10⟧ | 后文: What&#x27;s done to the frame after it&#x27;s drawn: tone mapping, bloom, depth of field, "}
+{"h":"3f5f2123c835","t":"Bevy: «21», «22».","ctx":"[docs/reference/sdk/post_process/index.html] | 前文: How the 3D&#39;s edges are smoothed. Put it inside the Canvas3D, once; each frame&#39;s is | 后文: Takes ⟦1⟧ ⟦3⟧&#39;s props."}
+{"h":"d01e905837aa","t":"Bevy: «56», «57».","ctx":"[docs/reference/sdk/post_process/index.html] | 前文: The camera&#39;s tone mapping and exposure. Put it inside the Canvas3D. | 后文: Takes ⟦1⟧ ⟦3⟧&#39;s props."}
+{"h":"5631d5e68896","t":"«277»Time and motion","ctx":"[docs/reference/sdk/post_process/index.html] | 前文: ⟦0⟧raea/note⟦2⟧ | 后文: ⟦0⟧raea/time⟦2⟧"}
+{"h":"adbd6216e556","t":"«293»Copy as Markdown","ctx":"[docs/reference/sdk/post_process/index.html] | 前文: What&#x27;s done to the frame after it&#x27;s drawn: tone mapping, bloom, depth of field,  | 后文: ⟦0⟧ View as Markdown⟦2⟧"}
+{"h":"4de70154d27b","t":"Bevy: «40», «41», «42».","ctx":"[docs/reference/sdk/post_process/index.html] | 前文: The camera&#39;s colour grade (lift, gamma, gain and saturation per range of light, before | 后文: Takes ⟦1⟧ ⟦3⟧&#39;s props."}
+{"h":"30cfcc38625d","t":"«278»Video, sound and text","ctx":"[docs/reference/sdk/post_process/index.html] | 前文: ⟦0⟧raea/hold⟦2⟧ | 后文: ⟦0⟧raea/video⟦2⟧"}
+{"h":"fdd7416f4aad","t":"⟦0⟧«294»View as Markdown⟦2⟧","ctx":"[docs/reference/sdk/post_process/index.html] | 前文: Copy as Markdown | 后文: These are Bevy&#39;s post-processing passes, placed beside the camera: , , , , , lens dist"}
+{"h":"13c9e6a7b21b","t":"raea/post_process · raea docs","ctx":"[docs/reference/sdk/post_process/index.html] | 后文: ⟦0⟧ ⟦2⟧raea⟦4⟧⟦5⟧⟦6⟧Why⟦8⟧⟦9⟧Docs⟦11⟧⟦12⟧ ⟦14⟧⟦15⟧ ⟦17⟧⟦18⟧Sign in⟦20⟧"}
+{"h":"5bd0ef86b0fa","t":"⟦0⟧⟦1⟧«263»⟦3⟧Introduction⟦5⟧","ctx":"[docs/reference/sdk/post_process/index.html] | 前文: ⟦1⟧Search the docs⟦3⟧ | 后文: ⟦0⟧ ⟦2⟧⟦3⟧Start⟦5⟧⟦6⟧4⟦8⟧"}
+{"h":"eb62af994234","t":"⟦0⟧⟦1⟧⟦2⟧raea/post_process⟦4⟧","ctx":"[docs/reference/sdk/post_process/index.html] | 前文: ⟦0⟧raea/transform⟦2⟧ | 后文: ⟦0⟧raea/picking⟦2⟧"}
+{"h":"39ff1f228d4b","t":"Takes ⟦1⟧«35»⟦3⟧&#39;s props.","ctx":"[docs/reference/sdk/post_process/index.html] | 前文: A fisheye lens on the camera: a pass over the 3D after tone mapping (the page over it stay | 后文: A full-screen pass over the scene camera&#39;s frame, beside the camera; several run in th"}
+{"h":"bc5a43974710","t":"Takes ⟦1⟧«38»⟦3⟧&#39;s props.","ctx":"[docs/reference/sdk/post_process/index.html] | 前文: Rust: . | 后文: The camera&#39;s colour grade (lift, gamma, gain and saturation per range of light, before"}
+{"h":"f051c30a789a","t":"Takes ⟦1⟧«43»⟦3⟧&#39;s props.","ctx":"[docs/reference/sdk/post_process/index.html] | 前文: Bevy: , , . | 后文: Barrel or pincushion distortion (Brown-Conrady k1, k2) on the camera, a pass after tone ma"}
+{"h":"e187ffff28b2","t":"Takes ⟦1⟧«46»⟦3⟧&#39;s props.","ctx":"[docs/reference/sdk/post_process/index.html] | 前文: Bevy: . | 后文: The whole frame drawn as a model&#39;s look draws its model: every part of the scene in th"}
+{"h":"d8a0370531ea","t":"Takes ⟦1⟧«49»⟦3⟧&#39;s props.","ctx":"[docs/reference/sdk/post_process/index.html] | 前文: Bevy: . | 后文: Motion blur from each part&#39;s and the camera&#39;s motion over the frame before (Bevy&#"}
+{"h":"9c885a4cc7c4","t":"Takes ⟦1⟧«52»⟦3⟧&#39;s props.","ctx":"[docs/reference/sdk/post_process/index.html] | 前文: Bevy: . | 后文: Ink lines where the scene&#39;s depth steps or its surfaces turn, drawn before bloom and t"}
+{"h":"9e7a73f1364a","t":"Takes ⟦1⟧«58»⟦3⟧&#39;s props.","ctx":"[docs/reference/sdk/post_process/index.html] | 前文: Bevy: , . | 后文: ⟦0⟧#⟦2⟧Types"}
+{"h":"abe7a9d45b1e","t":"raea/post_process · raea docs","ctx":"[attr docs/reference/sdk/post_process/index.html]"}
+{"h":"775ce38d5528","t":"«262»⟦1⟧Search the docs⟦3⟧«257»","ctx":"[docs/reference/sdk/post_process/index.html] | 前文: ⟦0⟧ ⟦2⟧raea⟦4⟧⟦5⟧⟦6⟧Why⟦8⟧⟦9⟧Docs⟦11⟧⟦12⟧ ⟦14⟧⟦15⟧ ⟦17⟧⟦18⟧Sign in⟦20⟧ | 后文: ⟦0⟧⟦1⟧ ⟦3⟧Introduction⟦5⟧"}
+{"h":"964b0cd9d96c","t":"⟦0⟧llms.txt⟦2⟧⟦3⟧GitHub«286»⟦5⟧","ctx":"[docs/reference/sdk/post_process/index.html] | 前文: ⟦0⟧ ⟦2⟧⟦3⟧What&#x27;s new⟦5⟧⟦6⟧17⟦8⟧ | 后文: ⟦1⟧SDK / ⟦3⟧raea/post_process⟦5⟧⟦6⟧"}
+{"h":"10e49c5acc31","t":"⟦0⟧«272»⟦2⟧⟦3⟧CLI⟦5⟧⟦6⟧59⟦8⟧«273»","ctx":"[docs/reference/sdk/post_process/index.html] | 前文: ⟦0⟧The storage, search and review API⟦2⟧ | 后文: ⟦0⟧ ⟦2⟧⟦3⟧SDK⟦5⟧⟦6⟧31⟦8⟧"}
+{"h":"d84ba91592a6","t":"⟦0⟧«274»⟦2⟧⟦3⟧SDK⟦5⟧⟦6⟧31⟦8⟧«275»","ctx":"[docs/reference/sdk/post_process/index.html] | 前文: ⟦0⟧ ⟦2⟧⟦3⟧CLI⟦5⟧⟦6⟧59⟦8⟧ | 后文: ⟦0⟧Overview⟦2⟧"}
+{"h":"594617b00b00","t":"⟦0⟧«264»⟦2⟧⟦3⟧Start⟦5⟧⟦6⟧4⟦8⟧«265»","ctx":"[docs/reference/sdk/post_process/index.html] | 前文: ⟦0⟧⟦1⟧ ⟦3⟧Introduction⟦5⟧ | 后文: ⟦0⟧Install raea⟦2⟧"}
+{"h":"dcc303a75f8e","t":"⟦0⟧This page&#x27;s source«297»⟦2⟧","ctx":"[docs/reference/sdk/post_process/index.html] | 前文: Back to top | 后文: raea news"}
+{"h":"bc1c869c8c82","t":"⟦0⟧«270»⟦2⟧⟦3⟧Guides⟦5⟧⟦6⟧6⟦8⟧«271»","ctx":"[docs/reference/sdk/post_process/index.html] | 前文: ⟦0⟧Workspaces and projects⟦2⟧ | 后文: ⟦0⟧Captions and cues on words⟦2⟧"}
+{"h":"b0d2f46eab8e","t":"⟦0⟧«268»⟦2⟧⟦3⟧Concepts⟦5⟧⟦6⟧3⟦8⟧«269»","ctx":"[docs/reference/sdk/post_process/index.html] | 前文: ⟦0⟧ ⟦2⟧⟦3⟧Tutorials⟦5⟧⟦6⟧13⟦8⟧ | 后文: ⟦0⟧Compositions and frames⟦2⟧"}
+{"h":"91c7bf9d0fa5","t":"⟦0⟧«282»⟦2⟧⟦3⟧Reference⟦5⟧⟦6⟧1⟦8⟧«283»","ctx":"[docs/reference/sdk/post_process/index.html] | 前文: ⟦0⟧raea/remote⟦2⟧ | 后文: ⟦0⟧ ⟦2⟧⟦3⟧What&#x27;s new⟦5⟧⟦6⟧17⟦8⟧"}
+{"h":"e4f628d01d55","t":"⟦0⟧«266»⟦2⟧⟦3⟧Tutorials⟦5⟧⟦6⟧13⟦8⟧«267»","ctx":"[docs/reference/sdk/post_process/index.html] | 前文: ⟦0⟧How an agent should use raea⟦2⟧ | 后文: ⟦0⟧ ⟦2⟧⟦3⟧Concepts⟦5⟧⟦6⟧3⟦8⟧"}
+{"h":"8d9c654bd292","t":"⟦0⟧Docs⟦2⟧«290»⟦4⟧«291»SDK⟦6⟧«292»⟦8⟧3D⟦10⟧","ctx":"[docs/reference/sdk/post_process/index.html] | 前文: ⟦1⟧SDK / ⟦3⟧raea/post_process⟦5⟧⟦6⟧ | 后文: raea/post_process"}
+{"h":"b3abc5d46071","t":"⟦0⟧«284»⟦2⟧⟦3⟧What&#x27;s new⟦5⟧⟦6⟧17⟦8⟧«285»","ctx":"[docs/reference/sdk/post_process/index.html] | 前文: ⟦0⟧ ⟦2⟧⟦3⟧Reference⟦5⟧⟦6⟧1⟦8⟧ | 后文: ⟦0⟧llms.txt⟦2⟧⟦3⟧GitHub ⟦5⟧"}
+{"h":"59d59e4bcd26","t":"«287»«288»⟦1⟧SDK / ⟦3⟧raea/post_process⟦5⟧⟦6⟧","ctx":"[docs/reference/sdk/post_process/index.html] | 前文: ⟦0⟧llms.txt⟦2⟧⟦3⟧GitHub ⟦5⟧ | 后文: ⟦0⟧Docs⟦2⟧ ⟦4⟧ SDK⟦6⟧ ⟦8⟧3D⟦10⟧"}
+{"h":"1ffb0a8cd156","t":"Source:«306» ⟦1⟧docs/manual/reference/sdk/post_process.md⟦3⟧","ctx":"[docs/reference/sdk/post_process/index.html] | 前文: ⟦0⟧⟦1⟧ Previous · SDK⟦3⟧⟦4⟧raea/transform⟦6⟧⟦7⟧⟦8⟧⟦9⟧SDK · Next ⟦11⟧⟦12⟧raea/picking⟦14⟧⟦1 | 后文: On this page"}
+{"h":"b61520e6de3c","t":"above 1 crops in, below 1 shows past the picture&#39;s edge (see «128»)","ctx":"[docs/reference/sdk/post_process/index.html] | 前文: the vertical field of view, in degrees, the camera widens to at strength 1 (its own by def | 后文: what shows where the lens looks past the picture: its edge pixels (&quot;clamp&quot;, the "}
+{"h":"abe876f58c4a","t":"© «308»2026«309» «310»raea«311», the Render Anything Engine (for Anyone)","ctx":"[docs/reference/sdk/post_process/index.html] | 前文: ⟦0⟧⟦1⟧Send me raea news: new releases and what&#x27;s new, about once a month. I can unsub | 后文: ⟦0⟧Video editing⟦2⟧⟦3⟧Game dev⟦5⟧⟦6⟧Desktop apps⟦8⟧⟦9⟧Headless⟦11⟧⟦12⟧Claude Code⟦14⟧⟦15⟧L"}
+{"h":"3031ea5ec5f7","t":"⟦0⟧«259»⟦2⟧raea⟦4⟧⟦5⟧⟦6⟧Why⟦8⟧⟦9⟧Docs⟦11⟧⟦12⟧«260»⟦14⟧⟦15⟧«261»⟦17⟧⟦18⟧Sign in⟦20⟧","ctx":"[docs/reference/sdk/post_process/index.html] | 前文: raea/post_process · raea docs | 后文: ⟦1⟧Search the docs⟦3⟧"}
+{"h":"73dfd7bbff22","t":"composition passes (a part&#39;s «71») left out of it: they neither glow nor take the glow","ctx":"[docs/reference/sdk/post_process/index.html] | 前文: only what&#39;s brighter than this glows (0 = everything a little; 1 = only emissive parts | 后文: each named pass&#39;s share of it, 0 (as skip) to 1 (all of it, as &quot;scene&quot; has)"}
+{"h":"ddac32e320a0","t":"⟦0⟧⟦1⟧«295»Previous · «304»SDK⟦3⟧⟦4⟧raea/transform⟦6⟧⟦7⟧⟦8⟧⟦9⟧SDK«305» · Next«296»⟦11⟧⟦12⟧raea/picking⟦14⟧⟦15⟧","ctx":"[docs/reference/sdk/post_process/index.html] | 前文: stops brighter (+) or darker (-) than the default exposure | 后文: Source: ⟦1⟧docs/manual/reference/sdk/post_process.md⟦3⟧"}
+{"h":"bf709976d879","t":"«18» exports 12 components, 14 types. Bevy&#39;s counterpart: «19». Source: ⟦1⟧sdk/raea/src/post_process.ts⟦3⟧.","ctx":"[docs/reference/sdk/post_process/index.html] | 前文: Copy | 后文: ⟦0⟧#⟦2⟧Components"}
+{"h":"f392a477e919","t":"What's done to the frame after it's drawn: tone mapping, bloom, depth of field, motion blur, grading and outlines.","ctx":"[attr docs/reference/sdk/post_process/index.html]"}
+{"h":"4ff4865f6f34","t":"What&#x27;s done to the frame after it&#x27;s drawn: tone mapping, bloom, depth of field, motion blur, grading and outlines.","ctx":"[docs/reference/sdk/post_process/index.html] | 前文: raea/post_process | 后文: Copy as Markdown"}
+{"h":"289508094285","t":"⟦0⟧⟦1⟧Send me raea news: new releases and what&#x27;s new, about once a month. I can unsubscribe at any time.«307» ⟦3⟧Privacy⟦5⟧⟦6⟧","ctx":"[docs/reference/sdk/post_process/index.html] | 前文: Sign up | 后文: © 2026 raea , the Render Anything Engine (for Anyone)"}
+{"h":"4f067aa34ad1","t":"composition passes (a part&#39;s «196») the grade leaves as drawn: no fringes or vignette on them, and on an untonemapped camera (a paint Look&#39;s) no colour grading either","ctx":"[docs/reference/sdk/post_process/index.html] | 前文: a lens&#39;s colour fringes at edges, as a fraction of the frame (0.005 subtle, 0.02 stron | 后文: each named pass&#39;s share of the grade, 0 (as skip) to 1"}
+{"h":"dfdc1d4459c2","t":"A compute shader (raea-sys-compute). Its source has one «77» entry point and reads «78» (seconds),\n«79» for each uniform, each buffer as «80» (read and written) and each image as\n«81».","ctx":"[docs/reference/sdk/post_process/index.html] | 前文: the glow added on top of the frame, brightening it, as three.js&#39;s and postprocessing&# | 后文: Field"}
+{"h":"b8a8b48f5642","t":"composition passes (a part&#39;s «249») drawn with no line: none on their pixels and no crease against them (a scene object&#39;s silhouette in front of one still draws, on the object)","ctx":"[docs/reference/sdk/post_process/index.html] | 前文: how far from the camera lines reach, in metres: they fade out over its last third, so a fa | 后文: Field"}
+{"h":"a69ef23c3550","t":"a shader file compiled as written, staticFile(&quot;shaders/x.wesl&quot;), in place of wesl: its «84» storage textures and uniforms its own, as a Bevy example&#39;s render-graph node binds them","ctx":"[docs/reference/sdk/post_process/index.html] | 前文: What it is | 后文: a file&#39;s entry point this frame (null or left out: nothing dispatched), as a node pick"}
+{"h":"1f9b7046886c","t":"its name in the run&#39;s pass timings, «168» beside raea&#39;s built-in passes (RAEA_STATS=bevy_passes, the light check&#39;s passes_ms); by default its slot and place there, &quot;after_main_1&quot;","ctx":"[docs/reference/sdk/post_process/index.html] | 前文: it traces raea&#39;s scene and reads its radiance cache, as the traced preset does: its so | 后文: an inline pass&#39;s own texture, written in place of the frame (which it leaves as it sta"}
+{"h":"dfea0cb328ac","t":"up to 16, as a surface shader&#39;s; a file&#39;s struct field may be { start: NAME } or { end: NAME }: the range of the mesh buffer NAME binds in its slab, in its array&#39;s elements (compute_mesh&#39;s «97»)","ctx":"[docs/reference/sdk/post_process/index.html] | 前文: how many workgroups a frame dispatches: [x], [x, y] or [x, y, z] | 后文: up to 4, the compute&#39;s own, kept from frame to frame: { size } (that many f32s, zeroed"}
+{"h":"4cf80337caf0","t":"up to 4, the compute&#39;s own, kept from frame to frame: { size } (that many f32s, zeroed) or its first contents. A file&#39;s: each «100» it declares, its first contents in its type&#39;s layout or a mesh&#39;s slab","ctx":"[docs/reference/sdk/post_process/index.html] | 前文: up to 16, as a surface shader&#39;s; a file&#39;s struct field may be { start: NAME } or { | 后文: up to 4 &quot;render:NAME&quot; (or &quot;render:NAME:WxH&quot;) images it writes, which a"}
+{"h":"d19e491dfcd6","t":"Bevy&#39;s fields, as Bevy&#39;s DepthOfField component on a Camera3d (inside it), Bevy&#39;s defaults: the distance in focus (10; the camera&#39;s «114»), the f-number (1), the largest blur in pixels (64), &quot;Bokeh&quot; or &quot;Gaussian&quot;","ctx":"[docs/reference/sdk/post_process/index.html] | 前文: the largest blur, in pixels of the frame (64 by default) | 后文: the f-number (1): lower is a shallower focus"}
+{"h":"5b7462f569e6","t":"These are Bevy&#39;s post-processing passes, placed beside the camera: «6», «7», «8»,\n«9», «10», lens distortion and fisheye, plus raea&#39;s «11» for colour grading, «12»\nand «13», which sets a whole finish at once. «14» and «15» run your own shaders on the frame.","ctx":"[docs/reference/sdk/post_process/index.html] | 前文: ⟦0⟧ View as Markdown⟦2⟧ | 后文: ⟦0⟧TSX⟦2⟧"}
+{"h":"df63bdabd261","t":"A lens&#39;s depth of field: what&#39;s nearer or farther than the camera&#39;s «30» blurs. Put it inside the Canvas3D;\npull focus by animating the camera&#39;s «31». Inside a Camera3d it is Bevy&#39;s component on the camera, its\nfocal_distance the camera&#39;s focus.","ctx":"[docs/reference/sdk/post_process/index.html] | 前文: Rust: . | 后文: Bevy: ."}
+{"h":"39eadf1bf6b7","t":"a shader file compiled as written, staticFile(&quot;shaders/x.wesl&quot;), in place of wesl: its «136» bindings its own, as custom_post_processing&#39;s pipeline binds them: each texture_2d⟦1⟧ the frame (the one «137» names) or an image of «138», each sampler Bevy&#39;s default (nearest) or «139»&#39; one, each var⟦3⟧ its value in «140» (which may change frame by frame)","ctx":"[docs/reference/sdk/post_process/index.html] | 前文: What it is | 后文: a file&#39;s texture that reads the frame as drawn so far"}
+{"h":"882f203300f3","t":"it traces raea&#39;s scene and reads its radiance cache, as the traced preset does: its source imports raea_sys_rt::gi&#39;s first_hit, hit_light, normal_of, irradiance_at, sky_radiance and cosine, and records (what a hit&#39;s surface is), and raea_sys_rt::cache&#39;s find and radiance; hardware rays where the GPU has them, else raea&#39;s own. The scene is traced while a camera is traced («165»); without one the pass is left out, said once.","ctx":"[docs/reference/sdk/post_process/index.html] | 前文: the camera&#39;s depth and normal prepasses, for depth(uv) and normal(uv) (turns its multi | 后文: its name in the run&#39;s pass timings, beside raea&#39;s built-in passes (RAEA_STATS=bevy"}
+{"h":"9162b32669da","t":"an inline pass&#39;s own texture, written in place of the frame (which it leaves as it stands): drawn at the camera&#39;s size times «171» (1 by default), or «172» pixels tall at its aspect, in «173» (&quot;rgba16float&quot; by default; &quot;rg16float&quot;, &quot;r16float&quot;, &quot;rgba8unorm&quot;, &quot;rg11b10ufloat&quot;). A later pass reads it among its textures as «174» (tex_NAME, samp_NAME): an AO term at half size, a blur&#39;s two halves, a bloom chain","ctx":"[docs/reference/sdk/post_process/index.html] | 前文: its name in the run&#39;s pass timings, beside raea&#39;s built-in passes (RAEA_STATS=bevy | 后文: Field"}
+{"h":"1972bf59c538","t":"where the pass runs among raea&#39;s built-in passes: &quot;before-main&quot; (after the depth and normal prepasses, before the main pass: no frame yet, so the pass writes a target, «159»; the target &quot;ambient_occlusion&quot; is the main pass&#39;s ambient occlusion, which darkens only ambient and indirect light, in place of SSAO; the target &quot;indirect_light&quot; (rgba16float, the camera&#39;s size) is its indirect diffuse light: rgb the light arriving, alpha 0 for none there or 1 plus how open the surface is to the sky, in place of the traced preset&#39;s, which any later pass reads as «160»), &quot;after-tonemap&quot; (display colours; the default), &quot;before-tonemap&quot; (the HDR frame, after bloom), or &quot;after-main&quot; (the lit HDR frame straight after the main pass, before TAA, motion blur and bloom: a project&#39;s own lighting, fog or GI composite, which they then filter)","ctx":"[docs/reference/sdk/post_process/index.html] | 前文: shader defs, as a surface shader&#39;s | 后文: the camera&#39;s depth and normal prepasses, for depth(uv) and normal(uv) (turns its multi"}
+{"h":"bf2b651bcce4","t":"width, px","ctx":"[docs/reference/sdk/raea/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"7408bd09f72f","t":"what loops","ctx":"[docs/reference/sdk/raea/index.html] | 前文: the wrapping box&#39;s classes | 后文: The master: every sound in the composition brought to integrated loudness (-14) under a tr"}
+{"h":"46867e3b5857","t":"height, px","ctx":"[docs/reference/sdk/raea/index.html] | 前文: (required) | 后文: Field"}
+{"h":"c7314769be4d","t":"⟦0⟧Loop⟦2⟧","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧InputRegion⟦2⟧ | 后文: ⟦0⟧Mix⟦2⟧"}
+{"h":"09282f4bc088","t":"⟦0⟧word⟦2⟧","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧wipe⟦2⟧ | 后文: ⟦0⟧Values⟦2⟧"}
+{"h":"15648a5d4def","t":"⟦0⟧Edge⟦2⟧","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧EasingFn⟦2⟧ | 后文: ⟦0⟧Edit⟦2⟧"}
+{"h":"100b28dc028e","t":"⟦0⟧Rect⟦2⟧","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧RaeaCSSProperties⟦2⟧ | 后文: ⟦0⟧RegionBox⟦2⟧"}
+{"h":"bea7eea29cfe","t":"⟦0⟧Take⟦2⟧","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧SwitchControl⟦2⟧ | 后文: ⟦0⟧TakeOptions⟦2⟧"}
+{"h":"042635d0588a","t":"«2085»Tools","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧raea/sprite⟦2⟧ | 后文: ⟦0⟧raea/check⟦2⟧"}
+{"h":"cdce088ef2e5","t":"the machine","ctx":"[docs/reference/sdk/raea/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"1c6b742667e7","t":"⟦0⟧Clock⟦2⟧","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧Clip⟦2⟧ | 后文: ⟦0⟧Composition⟦2⟧"}
+{"h":"aaec05de3b70","t":"⟦0⟧Nudge⟦2⟧","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧Mix⟦2⟧ | 后文: ⟦0⟧OffthreadVideo⟦2⟧"}
+{"h":"2b20ccbb1f44","t":"⟦0⟧takes⟦2⟧","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧strike⟦2⟧ | 后文: ⟦0⟧tick⟦2⟧"}
+{"h":"2e5c831228e6","t":"⟦0⟧Guard⟦2⟧","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧Group⟦2⟧ | 后文: ⟦0⟧HugTextProps⟦2⟧"}
+{"h":"2845085deb04","t":"Bevy: «618».","ctx":"[docs/reference/sdk/raea/index.html] | 前文: This frame&#39;s input ({keys: []} when there was none). Its are Bevy&#39;s (bevy_gilrs&#3 | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"ca7295f7ebb2","t":"Rust: «927».","ctx":"[docs/reference/sdk/raea/index.html] | 前文: One element&#39;s declared animation. | 后文: Field"}
+{"h":"b50432563c05","t":"Rust: «941».","ctx":"[docs/reference/sdk/raea/index.html] | 前文: One key: a value at a local frame, and the curve from it to the next key. | 后文: Field"}
+{"h":"af9d3b547d30","t":"Rust: «951».","ctx":"[docs/reference/sdk/raea/index.html] | 前文: Keyframes on one property. | 后文: Field"}
+{"h":"8a7dd66212c2","t":"⟦0⟧Effect⟦2⟧","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧Composition⟦2⟧ | 后文: ⟦0⟧EmojiText⟦2⟧"}
+{"h":"a7388201588b","t":"⟦0⟧Freeze⟦2⟧","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧EmojiText⟦2⟧ | 后文: ⟦0⟧HugText⟦2⟧"}
+{"h":"f90628102c6e","t":"⟦0⟧Region⟦2⟧","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧Overlay⟦2⟧ | 后文: ⟦0⟧Sequence⟦2⟧"}
+{"h":"63b42fa65c35","t":"⟦0⟧Series⟦2⟧","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧Sequence⟦2⟧ | 后文: ⟦0⟧SongPlot⟦2⟧"}
+{"h":"ecc66310e938","t":"⟦0⟧random⟦2⟧","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧pushIn⟦2⟧ | 后文: ⟦0⟧registerRoot⟦2⟧"}
+{"h":"e6a9c5374439","t":"⟦0⟧Action⟦2⟧","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧AbsoluteFillProps⟦2⟧ | 后文: ⟦0⟧Actions⟦2⟧"}
+{"h":"8daf5a752802","t":"⟦0⟧Places⟦2⟧","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧Perception⟦2⟧ | 后文: ⟦0⟧Plan⟦2⟧"}
+{"h":"4a21f048c803","t":"what fills it","ctx":"[docs/reference/sdk/raea/index.html] | 前文: Tailwind or CSS classes | 后文: Used in: ⟦1⟧2d/2d_shapes⟦3⟧, ⟦5⟧2d/mesh2d⟦7⟧, ⟦9⟧2d/mesh2d_alpha_mode⟦11⟧, ⟦13⟧2d/mesh2d_r"}
+{"h":"02ddc163f889","t":"its width, px","ctx":"[docs/reference/sdk/raea/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"cf9b7a9d8c1d","t":"play no sound","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ours: its speed as a curve over its source, [place, speed] points: the place from 0 (start | 后文: start again from when it reaches"}
+{"h":"f6c3a3152184","t":"⟦0⟧inState⟦2⟧","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧groupWords⟦2⟧ | 后文: ⟦0⟧interpolate⟦2⟧"}
+{"h":"226b40b01761","t":"⟦0⟧machine⟦2⟧","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧keyEdges⟦2⟧ | 后文: ⟦0⟧measureSpring⟦2⟧"}
+{"h":"2538301064f8","t":"⟦0⟧stateOf⟦2⟧","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧stagger⟦2⟧ | 后文: ⟦0⟧staticFile⟦2⟧"}
+{"h":"e2d00b6f89db","t":"⟦0⟧stepAll⟦2⟧","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧staticFile⟦2⟧ | 后文: ⟦0⟧strike⟦2⟧"}
+{"h":"532e9fcb0ba5","t":"⟦0⟧Actions⟦2⟧","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧Action⟦2⟧ | 后文: ⟦0⟧Analysis⟦2⟧"}
+{"h":"903946386a0b","t":"⟦0⟧Decider⟦2⟧","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧CutOptions⟦2⟧ | 后文: ⟦0⟧Decision⟦2⟧"}
+{"h":"169e7a201469","t":"⟦0⟧Machine⟦2⟧","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧LoopProps⟦2⟧ | 后文: ⟦0⟧MachineConfig⟦2⟧"}
+{"h":"36dfeb53d340","t":"⟦0⟧Watched⟦2⟧","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧VolumeProp⟦2⟧ | 后文: ⟦0⟧WordOptions⟦2⟧"}
+{"h":"651330190fce","t":"its height, px","ctx":"[docs/reference/sdk/raea/index.html] | 前文: (required) | 后文: page px over the box&#39;s own points (1): the pointer is divided by it"}
+{"h":"c937fdbbe7b7","t":"⟦0⟧Captions⟦2⟧","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧Audio⟦2⟧ | 后文: ⟦0⟧Clip⟦2⟧"}
+{"h":"e5f5776eeb1b","t":"⟦0⟧Sequence⟦2⟧","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧Region⟦2⟧ | 后文: ⟦0⟧Series⟦2⟧"}
+{"h":"bc69f040a8a5","t":"⟦0⟧useWords⟦2⟧","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧useVideoConfig⟦2⟧ | 后文: ⟦0⟧Functions⟦2⟧"}
+{"h":"c6aec4007eed","t":"⟦0⟧effectAt⟦2⟧","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧delayRender⟦2⟧ | 后文: ⟦0⟧effectFilter⟦2⟧"}
+{"h":"c629afe0f2c4","t":"⟦0⟧Analysis⟦2⟧","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧Actions⟦2⟧ | 后文: ⟦0⟧AnimateOwnProps⟦2⟧"}
+{"h":"0be3b57bd623","t":"⟦0⟧Decision⟦2⟧","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧Decider⟦2⟧ | 后文: ⟦0⟧EasingFn⟦2⟧"}
+{"h":"5b9774f26d73","t":"⟦0⟧Playtest⟦2⟧","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧Plan⟦2⟧ | 后文: ⟦0⟧ProofInput⟦2⟧"}
+{"h":"0628dc5b55ad","t":"⟦0⟧Snapshot⟦2⟧","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧SeriesSequenceProps⟦2⟧ | 后文: ⟦0⟧Song⟦2⟧"}
+{"h":"8826986fceb2","t":"«54» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: What it does | 后文: the clip, from take()"}
+{"h":"7a1474071b83","t":"«70» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: frames a second | 后文: in px"}
+{"h":"9d0c1bfef0d0","t":"«72» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: in px | 后文: in px"}
+{"h":"04bc72e40077","t":"«74» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: in px | 后文: the composition&#39;s length in frames"}
+{"h":"e8d9e02aaa12","t":"the composition","ctx":"[docs/reference/sdk/raea/index.html] | 前文: a game&#39;s recorded input by frame | 后文: Declares a composition inside the root. It draws nothing itself; a renderer finds it throu"}
+{"h":"e6de5a4bf503","t":"«89» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: What it does | 后文: the composition&#39;s id: letters, digits and dashes ( picks it)"}
+{"h":"3adc211a5865","t":"«92» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: the composition&#39;s id: letters, digits and dashes ( picks it) | 后文: the React component it renders"}
+{"h":"b53595a781a9","t":"«94» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: the React component it renders | 后文: in px"}
+{"h":"af13bead347c","t":"«96» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: in px | 后文: in px"}
+{"h":"ef8d40dff1a3","t":"«98» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: in px | 后文: frames a second"}
+{"h":"23acc8578e89","t":"what&#39;s held","ctx":"[docs/reference/sdk/raea/index.html] | 前文: the frame its children see, whatever the parent&#39;s frame | 后文: Prop"}
+{"h":"160be014a81b","t":"⟦0⟧useRegion⟦2⟧","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧useInput⟦2⟧ | 后文: ⟦0⟧useSong⟦2⟧"}
+{"h":"177dcbe3f7d4","t":"⟦0⟧actionsIn⟦2⟧","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧Functions⟦2⟧ | 后文: ⟦0⟧cancelRender⟦2⟧"}
+{"h":"d221bc3680fa","t":"⟦0⟧captionAt⟦2⟧","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧cancelRender⟦2⟧ | 后文: ⟦0⟧continueRender⟦2⟧"}
+{"h":"1941527d6567","t":"⟦0⟧ClipProps⟦2⟧","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧ChoicePoint⟦2⟧ | 后文: ⟦0⟧ClockProps⟦2⟧"}
+{"h":"56c817a9f503","t":"⟦0⟧LoopProps⟦2⟧","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧Keys⟦2⟧ | 后文: ⟦0⟧Machine⟦2⟧"}
+{"h":"536c9f57d1a3","t":"⟦0⟧ProofPart⟦2⟧","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧ProofInput⟦2⟧ | 后文: ⟦0⟧RaeaCSSProperties⟦2⟧"}
+{"h":"8285dc8a3aab","t":"⟦0⟧RegionBox⟦2⟧","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧Rect⟦2⟧ | 后文: ⟦0⟧RegionName⟦2⟧"}
+{"h":"586475165141","t":"⟦0⟧StateName⟦2⟧","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧StateConfig⟦2⟧ | 后文: ⟦0⟧Step⟦2⟧"}
+{"h":"2d132258c10d","t":"raea · raea docs","ctx":"[docs/reference/sdk/raea/index.html] | 后文: ⟦0⟧ ⟦2⟧raea⟦4⟧⟦5⟧⟦6⟧Why⟦8⟧⟦9⟧Docs⟦11⟧⟦12⟧ ⟦14⟧⟦15⟧ ⟦17⟧⟦18⟧Sign in⟦20⟧"}
+{"h":"9ddda7370cdc","t":"«2080»Start here","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧Overview⟦2⟧ | 后文: ⟦0⟧⟦1⟧⟦2⟧raea⟦4⟧"}
+{"h":"20e0cb9662c8","t":"⟦0⟧⟦1⟧⟦2⟧raea⟦4⟧","ctx":"[docs/reference/sdk/raea/index.html] | 前文: Start here | 后文: ⟦0⟧raea/app⟦2⟧"}
+{"h":"4a7a984b9f0e","t":"«100» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: frames a second | 后文: its length in frames"}
+{"h":"4b388e1682d6","t":"«113» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: What it does | 后文: which effect: blur, mono, sepia, vivid, faded, contrast, bright, dark, invert or hue; with"}
+{"h":"7b5a438cc559","t":"«125» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: What it does | 后文: the text, emoji and all"}
+{"h":"a462ae50e17c","t":"«453» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: its top edge, composition px | 后文: its width, px"}
+{"h":"acf4213d4204","t":"«455» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: its width, px | 后文: its height, px"}
+{"h":"f6f2cd9b0def","t":"«464» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: What it does | 后文: the length of one loop, in frames"}
+{"h":"a8d700b293e3","t":"«887» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: every state with its parent, depth, kind and whether it&#39;s an initial state | 后文: every transition"}
+{"h":"57a3324f7d69","t":"every transition","ctx":"[docs/reference/sdk/raea/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"a961a24da705","t":"«889» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: every transition | 后文: states some sequence of transitions reaches from the initial state (guards assumed satisfi"}
+{"h":"fbf3594531e1","t":"«891» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: states some sequence of transitions reaches from the initial state (guards assumed satisfi | 后文: states no sequence of transitions reaches"}
+{"h":"f4055249a0ce","t":"«893» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: states no sequence of transitions reaches | 后文: non-final leaves with no transition out (their own or an enclosing state&#39;s): once ente"}
+{"h":"65635af7f4bf","t":"«928» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: What it is | 后文: the composition frame the element&#39;s local frame 0 falls on (where its Sequence starts)"}
+{"h":"9e01671c5e14","t":"«930» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: the composition frame the element&#39;s local frame 0 falls on (where its Sequence starts) | 后文: a local frame to hold at whatever the composition&#39;s frame (inside a Freeze)"}
+{"h":"258239b71afb","t":"«932» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: a local frame to hold at whatever the composition&#39;s frame (inside a Freeze) | 后文: the frames per second its frames count; springs measure their settle time with it (0: the "}
+{"h":"cf4be33d92e4","t":"«934» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: the frames per second its frames count; springs measure their settle time with it (0: the  | 后文: the element&#39;s keyframed properties, one track each"}
+{"h":"9862c8f46074","t":"«936» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: the element&#39;s keyframed properties, one track each | 后文: the local frame it&#39;s shown from, when it shows only for a window (mount=&quot;during&q"}
+{"h":"b08bc4121700","t":"«938» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: the local frame it&#39;s shown from, when it shows only for a window (mount=&quot;during&q | 后文: the local frame it&#39;s hidden from again"}
+{"h":"105bb967f603","t":"«942» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: What it is | 后文: the local frame it&#39;s at"}
+{"h":"5d09e749c4d5","t":"«944» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: the local frame it&#39;s at | 后文: a number property&#39;s value there"}
+{"h":"31a467a36ea5","t":"«946» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: a number property&#39;s value there | 后文: a colour property&#39;s value (CSS text); empty for numbers"}
+{"h":"408bcb7f7460","t":"«948» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: a colour property&#39;s value (CSS text); empty for numbers | 后文: the curve to the next key (easing::Easing::parse); empty is linear"}
+{"h":"69ab5ae63c1e","t":"«952» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: What it is | 后文: the property it keys: opacity, x, y, z, scale, rotate, width, height, blur, clip, a colour"}
+{"h":"1059fbf743f2","t":"«955» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: the property it keys: opacity, x, y, z, scale, rotate, width, height, blur, clip, a colour | 后文: its keyframes in frame order"}
+{"h":"c60d5e3c3383","t":"«957» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: its keyframes in frame order | 后文: a length&#39;s unit: &quot;px&quot; (when empty) or &quot;%&quot;"}
+{"h":"9e6e552064ab","t":"«959» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: a length&#39;s unit: &quot;px&quot; (when empty) or &quot;%&quot; | 后文: past the last key: &quot;&quot; or &quot;hold&quot;, &quot;loop&quot;, &quot;pingpong&quot"}
+{"h":"44bf86f077cf","t":"«961» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: past the last key: &quot;&quot; or &quot;hold&quot;, &quot;loop&quot;, &quot;pingpong&quot | 后文: decimals a number is written with"}
+{"h":"82f5876e8c74","t":"«964» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: decimals a number is written with | 后文: written before and after a number (a counter&#39;s &quot;$&quot; and &quot; pts&quot;)"}
+{"h":"7d535daa1a8b","t":"«967» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: written before and after a number (a counter&#39;s &quot;$&quot; and &quot; pts&quot;) | 后文: written after a number"}
+{"h":"d6eeb08948ec","t":"«970» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: written after a number | 后文: between a number&#39;s thousands (&quot;,&quot; writes 12,345); empty: none"}
+{"h":"4d8980dd1c13","t":"«986» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: What it is | 后文: what it is: one of a list"}
+{"h":"7211d7f8231c","t":"«988» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: what it is: one of a list | 后文: what it may be, in the order the panel lists them (at least one, none twice)"}
+{"h":"1a35a4e79d0f","t":"«999» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: What it is | 后文: the machine&#39;s id"}
+{"h":"273e36858828","t":"the top edge, px","ctx":"[docs/reference/sdk/raea/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"849ba8ba687b","t":"⟦0⟧findPhrase⟦2⟧","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧fill⟦2⟧ | 后文: ⟦0⟧getCompositions⟦2⟧"}
+{"h":"9f2c1db16ca0","t":"⟦0⟧groupWords⟦2⟧","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧gridDelay⟦2⟧ | 后文: ⟦0⟧inState⟦2⟧"}
+{"h":"bb572b7d2f7c","t":"⟦0⟧proofBoxes⟦2⟧","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧pop⟦2⟧ | 后文: ⟦0⟧propsFingerprint⟦2⟧"}
+{"h":"95696099a334","t":"⟦0⟧tickClocks⟦2⟧","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧tick⟦2⟧ | 后文: ⟦0⟧timeline⟦2⟧"}
+{"h":"9d28b31240ed","t":"⟦0⟧ACTION_KEY⟦2⟧","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧Values⟦2⟧ | 后文: ⟦0⟧curve⟦2⟧"}
+{"h":"2ff4657e4b9f","t":"⟦0⟧AnyMachine⟦2⟧","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧AnimTrack⟦2⟧ | 后文: ⟦0⟧AssetKind⟦2⟧"}
+{"h":"2d411bed7bd1","t":"⟦0⟧ClockProps⟦2⟧","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧ClipProps⟦2⟧ | 后文: ⟦0⟧ColourControl⟦2⟧"}
+{"h":"0c3fa3ed4d15","t":"⟦0⟧MediaProps⟦2⟧","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧MachineConfig⟦2⟧ | 后文: ⟦0⟧MixProps⟦2⟧"}
+{"h":"b84b03047d78","t":"⟦0⟧NudgeProps⟦2⟧","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧MoveName⟦2⟧ | 后文: ⟦0⟧NumberControl⟦2⟧"}
+{"h":"dece0b62c9dc","t":"⟦0⟧Perception⟦2⟧","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧PanelActions⟦2⟧ | 后文: ⟦0⟧Places⟦2⟧"}
+{"h":"9418e5f52720","t":"⟦0⟧ProofInput⟦2⟧","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧Playtest⟦2⟧ | 后文: ⟦0⟧ProofPart⟦2⟧"}
+{"h":"31a0c87bfdf0","t":"⟦0⟧RegionName⟦2⟧","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧RegionBox⟦2⟧ | 后文: ⟦0⟧RegionProps⟦2⟧"}
+{"h":"99a4ca526beb","t":"⟦0⟧TakeSource⟦2⟧","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧TakeOptions⟦2⟧ | 后文: ⟦0⟧TextControl⟦2⟧"}
+{"h":"3e024d29fb5f","t":"⟦0⟧VideoProps⟦2⟧","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧VideoConfig⟦2⟧ | 后文: ⟦0⟧VolumeProp⟦2⟧"}
+{"h":"a60db6f4a567","t":"raea · raea docs","ctx":"[attr docs/reference/sdk/raea/index.html]"}
+{"h":"1813f860201d","t":"«1001» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: the machine&#39;s id | 后文: the state whose list this is, and the active leaf"}
+{"h":"ebccb688ec95","t":"«1004» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: the state whose list this is, and the active leaf | 后文: the active leaf state"}
+{"h":"e8716fe3d2db","t":"«1008» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: the machine&#39;s step | 后文: the candidates whose guards hold, in their order (each an edge of machine.edges)"}
+{"h":"67d0da9f66f8","t":"«1010» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: the candidates whose guards hold, in their order (each an edge of machine.edges) | 后文: the context the machine drives"}
+{"h":"8eb9efe3c9c4","t":"«1012» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: the context the machine drives | 后文: whatever the step was given as env"}
+{"h":"74aafd7a0aed","t":"«1019» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: What it is | 后文: what it is: a colour"}
+{"h":"5f817b05a363","t":"«1067» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: What it is | 后文: its name in the trace&#39;s column"}
+{"h":"cde4e20fe86c","t":"«1070» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: its name in the trace&#39;s column | 后文: picks a candidate at a choice point, synchronously"}
+{"h":"5552e31925b7","t":"«1075» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: What it is | 后文: the edge picked, one of the candidates&#39; ; null waits this step"}
+{"h":"f61a558a2e38","t":"«1083» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: What it is | 后文: its place in"}
+{"h":"6f506fb55370","t":"«1086» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: its place in | 后文: the state it leaves"}
+{"h":"94d377b0b603","t":"«1088» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: the state it leaves | 后文: the state it enters"}
+{"h":"9b939d661daf","t":"«1090» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: the state it enters | 后文: what fires it: a guard polled each step (always), a delay (after), an event (on), the subs"}
+{"h":"c6f5a18c113a","t":"«1095» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: the event an edge waits for | 后文: steps in before it may fire"}
+{"h":"3c70cc92ff9d","t":"«1098» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: steps in before it may fire | 后文: whether it has a guard ( )"}
+{"h":"f3c1eb21de33","t":"«1110» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: What it is | 后文: its name in the composition&#39;s code: ⟦1⟧"}
+{"h":"2742f44d3f99","t":"«1112» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: its name in the composition&#39;s code: ⟦1⟧ | 后文: what the person sees"}
+{"h":"3196a799f3f4","t":"«1114» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: what the person sees | 后文: the CSS filter at"}
+{"h":"2f3d09f21c20","t":"«1126» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: What it is | 后文: the keys held (KeyboardEvent.key names: &quot;ArrowLeft&quot;, &quot;a&quot;, &quot; &quot"}
+{"h":"6a20d30aac45","t":"«1146» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: What it is | 后文: which generator makes it: sao (sound effects) or tokensynth (an instrument&#39;s note)"}
+{"h":"30a0724ec7c3","t":"«1148» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: which generator makes it: sao (sound effects) or tokensynth (an instrument&#39;s note) | 后文: what to make, in words"}
+{"h":"c3fd9159f3a0","t":"«1150» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: what to make, in words | 后文: how long it is"}
+{"h":"b1ff9726b8ad","t":"«1152» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: how long it is | 后文: a stable hash of kind, prompt and seconds"}
+{"h":"522237635cd6","t":"«1154» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: a stable hash of kind, prompt and seconds | 后文: &quot;asset:⟦1⟧/⟦3⟧&quot;"}
+{"h":"d1090e712559","t":"«1161» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: What it is | 后文: sequence: one after another; parallel: together"}
+{"h":"2409e20e2d7d","t":"«1163» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: sequence: one after another; parallel: together | 后文: its steps, in order"}
+{"h":"7abeba76245a","t":"«1165» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: its steps, in order | 后文: frames between steps of a sequence (negative overlaps)"}
+{"h":"a057ea5825c8","t":"«1188» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: What it is | 后文: the machine&#39;s name in traces and reports"}
+{"h":"0bec9c423fc3","t":"«1190» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: the machine&#39;s name in traces and reports | 后文: the context&#39;s field holding its snapshot (&quot;sm&quot;)"}
+{"h":"77646d566c96","t":"«1192» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: the context&#39;s field holding its snapshot (&quot;sm&quot;) | 后文: every state, in definition order (outer before inner)"}
+{"h":"a96ac072c831","t":"«1194» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: every state, in definition order (outer before inner) | 后文: every transition, in the order they&#39;re checked within a state"}
+{"h":"779134dfcf6d","t":"«1196» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: every transition, in the order they&#39;re checked within a state | 后文: a snapshot before the first step: the first step enters the initial states (running their "}
+{"h":"2ae8f35f6782","t":"«1198» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: a snapshot before the first step: the first step enters the initial states (running their  | 后文: One step: poll the active states&#39; transitions (innermost first, then outward; within a"}
+{"h":"c1b8d5fa2eb2","t":"«1205» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: One step: poll the active states&#39; transitions (innermost first, then outward; within a | 后文: the active leaf (the initial leaf before the first step)"}
+{"h":"e27a40512ada","t":"«1207» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: the active leaf (the initial leaf before the first step) | 后文: the active states, outermost first"}
+{"h":"4c48abb5c494","t":"«1209» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: the active states, outermost first | 后文: whether is active (the leaf or a state around it)"}
+{"h":"666a0c71738b","t":"«1212» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: whether is active (the leaf or a state around it) | 后文: steps since (the leaf by default) was entered; -1 when it isn&#39;t active"}
+{"h":"948247b4a2e5","t":"«1215» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: steps since (the leaf by default) was entered; -1 when it isn&#39;t active | 后文: whether the step from to entered (any state when omitted)"}
+{"h":"91a4b1feb0c5","t":"«1220» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: whether the step from to entered (any state when omitted) | 后文: this machine&#39;s state in , for a trace"}
+{"h":"f066eee1b6ff","t":"«1223» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: this machine&#39;s state in , for a trace | 后文: the static analysis machine checks read"}
+{"h":"79456923f91a","t":"«1226» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: What it is | 后文: the machine&#39;s name in traces and reports"}
+{"h":"28217e634019","t":"«1228» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: the machine&#39;s name in traces and reports | 后文: the state it starts in"}
+{"h":"a6d986310919","t":"«1230» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: the state it starts in | 后文: its states by name, each a StateConfig (substates nest inside)"}
+{"h":"c892f2289bcd","t":"«1237» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: What it is | 后文: the file: staticFile(&quot;clip.mp4&quot;), or a generated asset"}
+{"h":"2155ce58c643","t":"«1278» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: What it is | 后文: keyframes by property, in frames from the move&#39;s start"}
+{"h":"f0c764ab1787","t":"«1289» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: What it is | 后文: what it is: a number"}
+{"h":"fc11f2df8d15","t":"«1312» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: What it is | 后文: what the action does, for the agent"}
+{"h":"5e606a6d23df","t":"«1316» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: its arguments by name, a few words each | 后文: the panel&#39;s state after it"}
+{"h":"16aa0db47bcd","t":"«1328» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: What it is | 后文: where a clip may start: [first, last] pairs, in the take&#39;s seconds"}
+{"h":"6b2210c81cde","t":"«1330» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: where a clip may start: [first, last] pairs, in the take&#39;s seconds | 后文: where a clip may end: [first, last] pairs, in the take&#39;s seconds"}
+{"h":"a1ca96b2a5e8","t":"«1333» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: What it is | 后文: each part&#39;s start frame and move, by its name"}
+{"h":"628d28244820","t":"«1335» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: each part&#39;s start frame and move, by its name | 后文: the whole timeline&#39;s length in frames"}
+{"h":"30757a8b5fc3","t":"«1340» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: What it is | 后文: the state at frame 0, as useGameState is given it"}
+{"h":"d594f3bfde03","t":"«1342» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: the state at frame 0, as useGameState is given it | 后文: the fold useGameState is given: the same function, so a bot plays the game the render show"}
+{"h":"865710f3cce9","t":"«1344» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: the fold useGameState is given: the same function, so a bot plays the game the render show | 后文: the key chords worth trying ([] is &quot;nothing held&quot;); a bot&#39;s moves are these,"}
+{"h":"2b79a2cddc6a","t":"«1358» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: What it is | 后文: the composition&#39;s width, px"}
+{"h":"f6e731e1d206","t":"«1360» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: the composition&#39;s width, px | 后文: the composition&#39;s height, px"}
+{"h":"5a71c3bb8f03","t":"«1364» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: the face&#39;s box, when perception found one | 后文: the measured boxes of the parts to check"}
+{"h":"d91b72c2fb33","t":"«1367» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: What it is | 后文: the part&#39;s name, in the faults"}
+{"h":"02620c647344","t":"«1371» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: the band the part must fit in, [top, bottom] in px | 后文: the left edge, px"}
+{"h":"49360c28a9ec","t":"the left edge, px","ctx":"[docs/reference/sdk/raea/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"4bb8db92e408","t":"«1373» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: the left edge, px | 后文: the top edge, px"}
+{"h":"f4d6bd8152f5","t":"«1375» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: the top edge, px | 后文: width, px"}
+{"h":"415c4da3b36d","t":"«1377» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: width, px | 后文: height, px"}
+{"h":"691308979141","t":"«1391» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: What it is | 后文: the left edge, px"}
+{"h":"cb9ae0e36853","t":"«1393» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: the left edge, px | 后文: the top edge, px"}
+{"h":"1f736b09403e","t":"«1395» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: the top edge, px | 后文: width, px"}
+{"h":"1831a04f216b","t":"«1397» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: width, px | 后文: height, px"}
+{"h":"ba4ffd975dc4","t":"«1400» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: What it is | 后文: the band it took: top, bottom, center or full (&quot;auto&quot; resolves to top or bottom)"}
+{"h":"2fd1e07c64a0","t":"«1402» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: the band it took: top, bottom, center or full (&quot;auto&quot; resolves to top or bottom) | 后文: the left edge, px"}
+{"h":"c6e9029bdc56","t":"«1404» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: the left edge, px | 后文: the top edge, px"}
+{"h":"b1b070a02e17","t":"«1406» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: the top edge, px | 后文: width, px"}
+{"h":"460f87550396","t":"«1415» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: What it is | 后文: the composition&#39;s id: letters, digits and dashes ( picks it)"}
+{"h":"df6bf80155d7","t":"«1418» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: the composition&#39;s id: letters, digits and dashes ( picks it) | 后文: the React component it renders"}
+{"h":"d90b6399e4dd","t":"«1420» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: the React component it renders | 后文: in px"}
+{"h":"aa4dd7606add","t":"«1422» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: in px | 后文: in px"}
+{"h":"51adc98843b9","t":"«1424» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: in px | 后文: frames a second"}
+{"h":"27ba8d8b8ec0","t":"«1426» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: frames a second | 后文: its length in frames"}
+{"h":"cdbd4a07ccea","t":"«1428» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: its length in frames | 后文: the props it&#39;s rendered with (JSON-like values only)"}
+{"h":"9fac83609783","t":"«1430» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: the props it&#39;s rendered with (JSON-like values only) | 后文: its controls, by defaultProps key, in the order they&#39;re declared ({} when it has none)"}
+{"h":"cb4f7343a093","t":"«1463» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: What it is | 后文: the active states, outermost first ([] before the first step)"}
+{"h":"94b3da16d2d7","t":"«1465» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: the active states, outermost first ([] before the first step) | 后文: the step each state in was entered on"}
+{"h":"45f7d3e3c083","t":"«1468» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: the step each state in was entered on | 后文: the machine&#39;s steps so far, from 0"}
+{"h":"bf29bb610bfd","t":"«1470» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: the machine&#39;s steps so far, from 0 | 后文: the edge the last transition took, an index into"}
+{"h":"6e4a8b123b60","t":"«1478» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: What it is | 后文: the song&#39;s map, from `raea song`"}
+{"h":"da831056dbcc","t":"«1480» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: the song&#39;s map, from `raea song` | 后文: the composition&#39;s frame rate, that frames are counted in"}
+{"h":"cb0fa3da7142","t":"«1482» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: the composition&#39;s frame rate, that frames are counted in | 后文: seconds into the song frame 0 falls on (0)"}
+{"h":"9ea124c18320","t":"«1484» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: seconds into the song frame 0 falls on (0) | 后文: the frame a song time falls on"}
+{"h":"de38bd2fca69","t":"«1486» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: the frame a song time falls on | 后文: the song&#39;s seconds at a frame"}
+{"h":"8c788538e17f","t":"«1488» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: the song&#39;s seconds at a frame | 后文: where the song is at a frame"}
+{"h":"5dd46635c5a0","t":"«1490» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: where the song is at a frame | 后文: frames of every -th beat (1: each beat), counted from the song&#39;s first"}
+{"h":"0132ab0f115f","t":"«1493» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: frames of every -th beat (1: each beat), counted from the song&#39;s first | 后文: frames of every -th downbeat"}
+{"h":"ed1f347e0467","t":"«1496» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: frames of every -th downbeat | 后文: frames of every event of a kind (a build&#39;s or stop&#39;s start), with the event"}
+{"h":"a5d047271719","t":"«1498» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: frames of every event of a kind (a build&#39;s or stop&#39;s start), with the event | 后文: frames to cut on, paced to the energy: each section&#39;s (or bar&#39;s) rate, on its beat"}
+{"h":"54c38a9a89db","t":"«1501» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: What it is | 后文: seconds from the song&#39;s start where the bar begins (its downbeat)"}
+{"h":"64a99cf4dcf4","t":"«1503» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: seconds from the song&#39;s start where the bar begins (its downbeat) | 后文: the index of its first beat"}
+{"h":"5aa6b1413cdb","t":"«1505» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: the index of its first beat | 后文: how many beats it holds"}
+{"h":"b3616d399c4f","t":"«1507» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: how many beats it holds | 后文: its mean energy, 0..1"}
+{"h":"5489a57793a9","t":"«1509» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: its mean energy, 0..1 | 后文: suggested cuts in this bar: 0.25, 0.5, 1, 2 or 4"}
+{"h":"664e8699651b","t":"«1512» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: What it is | 后文: what the event is: build, drop, stop, hit, dip or break"}
+{"h":"3328ca9faf46","t":"«1514» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: what the event is: build, drop, stop, hit, dip or break | 后文: seconds from the song&#39;s start: a beat (drop, a downbeat) or the grid&#39;s nearest bea"}
+{"h":"7bc70e3ac61e","t":"«1521» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: the index of the beat it starts on, in | 后文: the index of the bar it starts in"}
+{"h":"b184d41e5988","t":"«1525» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: a span: how many beats it lasts | 后文: a build or stop: the drop it leads into, seconds"}
+{"h":"83466484e237","t":"«1548» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: What it is | 后文: loudness (RMS) a beat, 0..1 over the song"}
+{"h":"d2c6bf132c67","t":"«1550» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: loudness (RMS) a beat, 0..1 over the song | 后文: onset strength (spectral flux) a beat, 0..1: how much is struck"}
+{"h":"0a81187f5ae8","t":"«1552» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: onset strength (spectral flux) a beat, 0..1: how much is struck | 后文: brightness (spectral centroid) a beat, 0..1"}
+{"h":"a7e8a337daa5","t":"«1554» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: brightness (spectral centroid) a beat, 0..1 | 后文: the low end (kick and bass, under 150 Hz) a beat, 0..1"}
+{"h":"6e4dadd32961","t":"«1563» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: What it is | 后文: seconds from the song&#39;s start, snapped to the beat grid (a beat or half beat)"}
+{"h":"23c14c86aaac","t":"«1565» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: seconds from the song&#39;s start, snapped to the beat grid (a beat or half beat) | 后文: seconds from the song&#39;s start where the onset itself is"}
+{"h":"6fb4e8ecb735","t":"«1567» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: seconds from the song&#39;s start where the onset itself is | 后文: how hard the hit is, 0..1"}
+{"h":"957607b193af","t":"«1604» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: the beat at or before (-1 before the first) | 后文: the bar at or before (-1 before the first beat)"}
+{"h":"e88f4c4cd920","t":"«1607» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: the bar at or before (-1 before the first beat) | 后文: 0-based position in the bar"}
+{"h":"7c4f9115ff31","t":"«1609» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: 0-based position in the bar | 后文: 0..1 through the beat, and through the bar"}
+{"h":"396dd121d27d","t":"«1611» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: 0..1 through the beat, and through the bar | 后文: 0..1 through the bar"}
+{"h":"abdfb81e4887","t":"«1613» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: 0..1 through the bar | 后文: the features at , interpolated between beats"}
+{"h":"c4724d2689c0","t":"«1616» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: the features at , interpolated between beats | 后文: loudness at , 0..1"}
+{"h":"e547685cca29","t":"«1619» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: loudness at , 0..1 | 后文: onset strength at , 0..1"}
+{"h":"b8a4a3c367b2","t":"«1622» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: onset strength at , 0..1 | 后文: brightness at , 0..1"}
+{"h":"24b7a5abb1be","t":"«1625» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: brightness at , 0..1 | 后文: the low end at , 0..1"}
+{"h":"11c59d436ebd","t":"«1628» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: the low end at , 0..1 | 后文: the section is in (null before the first)"}
+{"h":"a52544a38bad","t":"«1631» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: the section is in (null before the first) | 后文: that section&#39;s index in (-1 for none)"}
+{"h":"4955d2a3f1cf","t":"«1634» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: that section&#39;s index in (-1 for none) | 后文: 0..1 through the section"}
+{"h":"0a0a31f9e7c0","t":"«1636» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: 0..1 through the section | 后文: the bar&#39;s suggested cut rate (cuts per bar)"}
+{"h":"eafad173cf4e","t":"«1638» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: the bar&#39;s suggested cut rate (cuts per bar) | 后文: the last drop at or before , the next after it"}
+{"h":"22fff127aeb4","t":"«1641» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: the last drop at or before , the next after it | 后文: the next drop after"}
+{"h":"43dc168eebc1","t":"«1644» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: the next drop after | 后文: seconds since the last drop (Infinity when there&#39;s none)"}
+{"h":"300d6b1a923d","t":"«1646» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: seconds since the last drop (Infinity when there&#39;s none) | 后文: seconds until the next drop (Infinity when there&#39;s none)"}
+{"h":"1183847bc219","t":"«1648» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: seconds until the next drop (Infinity when there&#39;s none) | 后文: the build is in, and 0..1 through it"}
+{"h":"3712e83a5f0b","t":"«1651» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: the build is in, and 0..1 through it | 后文: whether is inside a build"}
+{"h":"7e41c231b022","t":"«1654» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: whether is inside a build | 后文: 0..1 through that build"}
+{"h":"be33782767c4","t":"«1656» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: 0..1 through that build | 后文: the stop is in"}
+{"h":"71822fb4f485","t":"«1659» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: the stop is in | 后文: whether is inside a stop"}
+{"h":"c0f58176c92d","t":"«1662» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: whether is inside a stop | 后文: the dip or break is in"}
+{"h":"64d37b004324","t":"«1665» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: the dip or break is in | 后文: the next event of any kind after"}
+{"h":"bc56147096e1","t":"«1669» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: What it is | 后文: the composition&#39;s frame rate"}
+{"h":"053a0e0eb934","t":"«1676» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: What it is | 后文: the section&#39;s marker name when the song file has markers, else its level"}
+{"h":"c36bd06a3e35","t":"«1678» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: the section&#39;s marker name when the song file has markers, else its level | 后文: how high the section sits in the song: intro, low, mid, high or outro"}
+{"h":"020a5a924288","t":"«1680» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: how high the section sits in the song: intro, low, mid, high or outro | 后文: seconds from the song&#39;s start where the section begins"}
+{"h":"c0abfb629503","t":"«1682» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: seconds from the song&#39;s start where the section begins | 后文: seconds from the song&#39;s start where it ends"}
+{"h":"8eebce7eb7f8","t":"«1684» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: seconds from the song&#39;s start where it ends | 后文: the index of its first beat"}
+{"h":"4cdff150218d","t":"«1686» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: the index of its first beat | 后文: the index of its first bar"}
+{"h":"315469ba6df6","t":"«1688» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: the index of its first bar | 后文: its mean energy, 0..1"}
+{"h":"1f5008538bdc","t":"«1690» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: its mean energy, 0..1 | 后文: suggested cuts per bar: 0.25, 0.5, 1, 2 or 4"}
+{"h":"cb70399463bf","t":"«1705» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: What it is | 后文: the frame to sample, usually useCurrentFrame()"}
+{"h":"9c984631ec82","t":"«1707» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: the frame to sample, usually useCurrentFrame() | 后文: frames a second, from useVideoConfig()"}
+{"h":"35169cb8563c","t":"«1727» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: What it is | 后文: frames between one child&#39;s entrance and the next"}
+{"h":"27f12cf2b2c0","t":"«1802» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: What it is | 后文: what it is: on or off"}
+{"h":"ca5d7344e71e","t":"«1815» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: the clip&#39;s name | 后文: the take&#39;s file"}
+{"h":"19fc2836654d","t":"«1817» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: the take&#39;s file | 后文: the take&#39;s frame the clip starts on"}
+{"h":"4e95bcb86bd9","t":"«1819» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: the take&#39;s frame the clip starts on | 后文: the take&#39;s frame it stops before"}
+{"h":"8d8121cbd086","t":"«1821» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: the take&#39;s frame it stops before | 后文: how long it plays: its parts&#39; frames, end to end. A Sequence holding it is this long"}
+{"h":"8803ade433f0","t":"«1823» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: how long it plays: its parts&#39; frames, end to end. A Sequence holding it is this long | 后文: what plays, in order: the take&#39;s spans left once its pauses, fillers and repeats are c"}
+{"h":"0b0d49af2d93","t":"«1829» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: its edges in the take&#39;s seconds, as the check reads them | 后文: true when the take had no places and its edges were set off its words alone (raea check th"}
+{"h":"5d5fb7279135","t":"«1839» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: What it is | 后文: the take&#39;s file, as ⟦1⟧ takes it"}
+{"h":"4b3a3ef1cbc6","t":"«1841» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: the take&#39;s file, as ⟦1⟧ takes it | 后文: TAKE.words.json: [{text, start_ms, end_ms}] (or seconds, start and end), or {words: [...]}"}
+{"h":"cc95033df8d3","t":"«1846» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: What it is | 后文: what it is: a string"}
+{"h":"0dd2a7bdd36d","t":"«1861» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: What it is | 后文: the word as spoken"}
+{"h":"217b4f773fd7","t":"«1863» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: the word as spoken | 后文: first frame of the word"}
+{"h":"70f62812955b","t":"«1865» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: first frame of the word | 后文: frame after the word ends (exclusive)"}
+{"h":"d582eb8b97ca","t":"«1868» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: What it is | 后文: [frame, value] pairs in frame order, frames from the move&#39;s start"}
+{"h":"ef7858a33a79","t":"«1870» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: [frame, value] pairs in frame order, frames from the move&#39;s start | 后文: the curve between keys: one for all, or one a segment"}
+{"h":"122bdc84817b","t":"«1897» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: What it is | 后文: which transition: fade, slide, wipe or zoom"}
+{"h":"bdc5076f65a1","t":"«1899» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: which transition: fade, slide, wipe or zoom | 后文: how many of the part&#39;s frames it takes"}
+{"h":"fbe693ff3a87","t":"«1907» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: What it is | 后文: the machine&#39;s id"}
+{"h":"6cb9ab83c173","t":"«1909» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: the machine&#39;s id | 后文: the machine&#39;s step it happened on"}
+{"h":"b8479ed35a63","t":"«1911» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: the machine&#39;s step it happened on | 后文: the leaf it left (null for the first entry)"}
+{"h":"5a1b642c5191","t":"«1913» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: the leaf it left (null for the first entry) | 后文: the leaf it entered"}
+{"h":"8f9556704303","t":"«1915» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: the leaf it entered | 后文: the edge it took, an index into"}
+{"h":"2504118bdf9c","t":"«1918» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: the edge it took, an index into | 后文: what kind of edge: always, after, on, choose, done (an onDone), or start for the first ent"}
+{"h":"88198df0775f","t":"«1920» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: what kind of edge: always, after, on, choose, done (an onDone), or start for the first ent | 后文: &quot;guard&quot; for a trigger, &quot;start&quot; for the first entry, else the decider&#"}
+{"h":"633041e11fab","t":"«1932» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: the composition&#39;s id (&quot;main&quot; by default) | 后文: in px"}
+{"h":"80c7857436ef","t":"«1934» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: in px | 后文: in px"}
+{"h":"9898fc343f92","t":"«1936» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: in px | 后文: frames a second"}
+{"h":"3e038ab9f9e3","t":"«1938» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: frames a second | 后文: its length in frames"}
+{"h":"776393323a0d","t":"«1940» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: its length in frames | 后文: the props the composition is rendered with"}
+{"h":"8cc69a69d92a","t":"«1948» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: What it is | 后文: the machine"}
+{"h":"478d73a2769d","t":"«1950» (required)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: the machine | 后文: its runtime state in that context"}
+{"h":"aff3459b0518","t":"⟦0⟧InputRegion⟦2⟧","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧Img⟦2⟧ | 后文: ⟦0⟧Loop⟦2⟧"}
+{"h":"d6fd896f0a6e","t":"⟦0⟧speedLength⟦2⟧","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧songAt⟦2⟧ | 后文: ⟦0⟧speedPoints⟦2⟧"}
+{"h":"871d61dc44f5","t":"⟦0⟧speedPoints⟦2⟧","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧speedLength⟦2⟧ | 后文: ⟦0⟧spring⟦2⟧"}
+{"h":"9ca385e65eb3","t":"⟦0⟧ChoicePoint⟦2⟧","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧ChoiceControl⟦2⟧ | 后文: ⟦0⟧ClipProps⟦2⟧"}
+{"h":"01a5cf7557eb","t":"⟦0⟧EffectProps⟦2⟧","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧EffectPart⟦2⟧ | 后文: ⟦0⟧ExtrapolateMode⟦2⟧"}
+{"h":"7e3a23c57692","t":"⟦0⟧FreezeProps⟦2⟧","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧FrameRange⟦2⟧ | 后文: ⟦0⟧GeneratedAsset⟦2⟧"}
+{"h":"d133f71e3203","t":"⟦0⟧PanelAction⟦2⟧","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧OffthreadVideoProps⟦2⟧ | 后文: ⟦0⟧PanelActions⟦2⟧"}
+{"h":"bd4fc00eb7fb","t":"⟦0⟧RegionProps⟦2⟧","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧RegionName⟦2⟧ | 后文: ⟦0⟧RegisteredComposition⟦2⟧"}
+{"h":"a622da5c419c","t":"⟦0⟧StateConfig⟦2⟧","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧StaggerProps⟦2⟧ | 后文: ⟦0⟧StateName⟦2⟧"}
+{"h":"af03f41a657f","t":"⟦0⟧StepOptions⟦2⟧","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧Step⟦2⟧ | 后文: ⟦0⟧SwitchControl⟦2⟧"}
+{"h":"73f9f4172ead","t":"⟦0⟧TakeOptions⟦2⟧","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧Take⟦2⟧ | 后文: ⟦0⟧TakeSource⟦2⟧"}
+{"h":"f89a7d2afb56","t":"⟦0⟧Transitions⟦2⟧","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧TransitionRecord⟦2⟧ | 后文: ⟦0⟧UseSongOptions⟦2⟧"}
+{"h":"1dc4d2d5579c","t":"⟦0⟧VideoConfig⟦2⟧","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧UseSongOptions⟦2⟧ | 后文: ⟦0⟧VideoProps⟦2⟧"}
+{"h":"3badf8c56482","t":"⟦0⟧WordOptions⟦2⟧","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧Watched⟦2⟧ | 后文: Back to top"}
+{"h":"7ea1dd567018","t":"the word as spoken","ctx":"[docs/reference/sdk/raea/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"cd65ed36084f","t":"⟦0⟧AbsoluteFill⟦2⟧","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧Components⟦2⟧ | 后文: ⟦0⟧Animate⟦2⟧"}
+{"h":"4522f499ac0d","t":"⟦0⟧useGameState⟦2⟧","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧useGameEvents⟦2⟧ | 后文: ⟦0⟧useInput⟦2⟧"}
+{"h":"701c42d27fe5","t":"⟦0⟧transitionOf⟦2⟧","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧track⟦2⟧ | 后文: ⟦0⟧wipe⟦2⟧"}
+{"h":"9b961fa17136","t":"⟦0⟧firstDecider⟦2⟧","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧EFFECTS⟦2⟧ | 后文: ⟦0⟧HOLD_TIMEOUT_MS⟦2⟧"}
+{"h":"a8aa02dfa687","t":"⟦0⟧PanelActions⟦2⟧","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧PanelAction⟦2⟧ | 后文: ⟦0⟧Perception⟦2⟧"}
+{"h":"abd697b965a7","t":"⟦0⟧TimelineWord⟦2⟧","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧TextControl⟦2⟧ | 后文: ⟦0⟧TrackSpec⟦2⟧"}
+{"h":"ccfe0e41ead8","t":"its place in «1085»","ctx":"[docs/reference/sdk/raea/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"34484de39f2e","t":"the state it leaves","ctx":"[docs/reference/sdk/raea/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"354c52ea79d8","t":"the state it enters","ctx":"[docs/reference/sdk/raea/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"1e2a30144f53","t":"the clip&#39;s name","ctx":"[docs/reference/sdk/raea/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"d3e808e8571e","t":"the take&#39;s file","ctx":"[docs/reference/sdk/raea/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"5fbed17f9783","t":"the leaf it entered","ctx":"[docs/reference/sdk/raea/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"3496fa2a2dd8","t":"⟦0⟧useGameEvents⟦2⟧","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧useCurrentFrame⟦2⟧ | 后文: ⟦0⟧useGameState⟦2⟧"}
+{"h":"3dd991b40689","t":"⟦0⟧replayDecider⟦2⟧","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧registerRoot⟦2⟧ | 后文: ⟦0⟧reverse⟦2⟧"}
+{"h":"8fe33206f61a","t":"⟦0⟧CaptionsProps⟦2⟧","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧CalculateMetadata⟦2⟧ | 后文: ⟦0⟧ChoiceControl⟦2⟧"}
+{"h":"68c176c8aaf1","t":"⟦0⟧MachineConfig⟦2⟧","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧Machine⟦2⟧ | 后文: ⟦0⟧MediaProps⟦2⟧"}
+{"h":"bc023367c8d1","t":"⟦0⟧SequenceProps⟦2⟧","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧SequenceLayout⟦2⟧ | 后文: ⟦0⟧SeriesSequenceProps⟦2⟧"}
+{"h":"aedfb4906466","t":"the machine&#39;s id","ctx":"[docs/reference/sdk/raea/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"2212c9fe8279","t":"⟦0⟧OffthreadVideo⟦2⟧","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧Nudge⟦2⟧ | 后文: ⟦0⟧Overlay⟦2⟧"}
+{"h":"fd1d536e93cb","t":"⟦0⟧useVideoConfig⟦2⟧","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧useSong⟦2⟧ | 后文: ⟦0⟧useWords⟦2⟧"}
+{"h":"0eb39b8568a9","t":"⟦0⟧SequenceLayout⟦2⟧","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧RegisteredControl⟦2⟧ | 后文: ⟦0⟧SequenceProps⟦2⟧"}
+{"h":"e923f6c669e5","t":"⟦0⟧TransitionEdge⟦2⟧","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧TransitionConfig⟦2⟧ | 后文: ⟦0⟧TransitionKind⟦2⟧"}
+{"h":"ea5219a48637","t":"«2081»Time and motion","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧raea/note⟦2⟧ | 后文: ⟦0⟧raea/time⟦2⟧"}
+{"h":"e3f5f156051f","t":"the clip, from take()","ctx":"[docs/reference/sdk/raea/index.html] | 前文: (required) | 后文: how far each part after a jump is punched in (1.08): the take&#39;s skip reads as a cut, n"}
+{"h":"df38fc663975","t":"the active leaf state","ctx":"[docs/reference/sdk/raea/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"0d0b9af53463","t":"the stop «1658» is in","ctx":"[docs/reference/sdk/raea/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"17f8a3542066","t":"⟦0⟧useCurrentFrame⟦2⟧","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧useControl⟦2⟧ | 后文: ⟦0⟧useGameEvents⟦2⟧"}
+{"h":"8a3ed089c108","t":"⟦0⟧TransitionProps⟦2⟧","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧TransitionKind⟦2⟧ | 后文: ⟦0⟧TransitionRecord⟦2⟧"}
+{"h":"7fec2d602e59","t":"«2097»Copy as Markdown","ctx":"[docs/reference/sdk/raea/index.html] | 前文: The main entry: compositions, sequences, time, interpolation, springs, footage, sound and  | 后文: ⟦0⟧ View as Markdown⟦2⟧"}
+{"h":"b4f54b12e7b6","t":"the machine&#39;s step","ctx":"[docs/reference/sdk/raea/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"800752efd0a4","t":"the state it starts in","ctx":"[docs/reference/sdk/raea/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"6ab359f68278","t":"⟦0⟧effectPartsError⟦2⟧","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧effectFilter⟦2⟧ | 后文: ⟦0⟧fade⟦2⟧"}
+{"h":"3e16c9e3fda8","t":"⟦0⟧TransitionConfig⟦2⟧","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧TrackSpec⟦2⟧ | 后文: ⟦0⟧TransitionEdge⟦2⟧"}
+{"h":"8b073a1adf9a","t":"⟦0⟧TransitionRecord⟦2⟧","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧TransitionProps⟦2⟧ | 后文: ⟦0⟧Transitions⟦2⟧"}
+{"h":"65969ccd8eed","t":"first frame of the word","ctx":"[docs/reference/sdk/raea/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"fb38bc4a750f","t":"⟦0⟧interpolateColors⟦2⟧","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧interpolate⟦2⟧ | 后文: ⟦0⟧isGeneratedAsset⟦2⟧"}
+{"h":"403cc05bdb8d","t":"⟦0⟧AbsoluteFillProps⟦2⟧","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧Types⟦2⟧ | 后文: ⟦0⟧Action⟦2⟧"}
+{"h":"5b7f7bac8744","t":"⟦0⟧RaeaCSSProperties⟦2⟧","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧ProofPart⟦2⟧ | 后文: ⟦0⟧Rect⟦2⟧"}
+{"h":"956d2d7e7dcd","t":"the CSS filter at «1116»","ctx":"[docs/reference/sdk/raea/index.html] | 前文: (required) | 后文: An effect as data: each part one CSS filter function, its value going from (amount 0, wher"}
+{"h":"321020a61a55","t":"A box in composition px.","ctx":"[docs/reference/sdk/raea/index.html] | 前文: how far an underline or line-through reaches past (or short of) the text at each end: auto | 后文: Field"}
+{"h":"bcff8f527932","t":"loudness at «1618», 0..1","ctx":"[docs/reference/sdk/raea/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"e10369817903","t":"⟦0⟧OffthreadVideoProps⟦2⟧","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧NumberControl⟦2⟧ | 后文: ⟦0⟧PanelAction⟦2⟧"}
+{"h":"1ebfe3796448","t":"⟦0⟧SeriesSequenceProps⟦2⟧","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧SequenceProps⟦2⟧ | 后文: ⟦0⟧Snapshot⟦2⟧"}
+{"h":"c84229e068a5","t":"brightness at «1624», 0..1","ctx":"[docs/reference/sdk/raea/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"e9b642bfb498","t":"the next drop after «1643»","ctx":"[docs/reference/sdk/raea/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"677868b970b6","t":"«2082»Video, sound and text","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧raea/hold⟦2⟧ | 后文: ⟦0⟧raea/video⟦2⟧"}
+{"h":"e8d2f0a27442","t":"the low end at «1627», 0..1","ctx":"[docs/reference/sdk/raea/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"e265a288c7a9","t":"⟦0⟧«2098»View as Markdown⟦2⟧","ctx":"[docs/reference/sdk/raea/index.html] | 前文: Copy as Markdown | 后文: is the path nearly every composition starts from. A file registers its compositions with ;"}
+{"h":"1dc22e97eae9","t":"its top edge, composition px","ctx":"[docs/reference/sdk/raea/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"ace0cfec82d6","t":"the wrapping box&#39;s style","ctx":"[docs/reference/sdk/raea/index.html] | 前文: &quot;absolute-fill&quot; (default) or &quot;none&quot;, as a Sequence&#39;s | 后文: the wrapping box&#39;s classes"}
+{"h":"e01f92347f02","t":"Curve helpers: «853», «854».","ctx":"[docs/reference/sdk/raea/index.html] | 前文: The prefix the app puts on an action handed in as input: a key , held for one frame. | 后文: The easing curves, each a function of progress 0..1: , , , , , , , , , and , eased in as t"}
+{"h":"a92df24e5ac5","t":"written after a «969» number","ctx":"[docs/reference/sdk/raea/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"cff4cc8c4040","t":"the composition frame to draw","ctx":"[docs/reference/sdk/raea/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"7b699d44a227","t":"Used in: ⟦1⟧manual: hello⟦3⟧.","ctx":"[docs/reference/sdk/raea/index.html] | 前文: what plays in it, at its own local time | 后文: Plays its Series.Sequence children back to back, each shifted by its own offset."}
+{"h":"75496488ab04","t":"Used in: ⟦1⟧manual: title⟦3⟧.","ctx":"[docs/reference/sdk/raea/index.html] | 前文: Copy | 后文: The parts frames apart, each with . With , delays spread by grid distance from an origin."}
+{"h":"542f28a3f3d8","t":"the dip or break «1664» is in","ctx":"[docs/reference/sdk/raea/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"5ddfbfbf8bfb","t":"The state names of a machine.","ctx":"[docs/reference/sdk/raea/index.html] | 前文: what the state means, for reports and a decider | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"7bfbf3056e62","t":"⟦0⟧⟦1⟧«2067»⟦3⟧Introduction⟦5⟧","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦1⟧Search the docs⟦3⟧ | 后文: ⟦0⟧ ⟦2⟧⟦3⟧Start⟦5⟧⟦6⟧4⟦8⟧"}
+{"h":"8e1ffe79b1df","t":"the wrapping box&#39;s classes","ctx":"[docs/reference/sdk/raea/index.html] | 前文: the wrapping box&#39;s style | 后文: what loops"}
+{"h":"882a31629b2c","t":"opacity 0 to 1 over «660» (6).","ctx":"[docs/reference/sdk/raea/index.html] | 前文: Copy | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"9cc3409f8956","t":"the context the machine drives","ctx":"[docs/reference/sdk/raea/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"cfc814159ff7","t":"the panel&#39;s state after it","ctx":"[docs/reference/sdk/raea/index.html] | 前文: (required) | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"76cae446eca5","t":"onset strength at «1621», 0..1","ctx":"[docs/reference/sdk/raea/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"280f8cff1976","t":"over the part&#39;s last frames","ctx":"[docs/reference/sdk/raea/index.html] | 前文: over the part&#39;s first frames | 后文: a Combo over the whole part: a cycle every , from its first frame"}
+{"h":"e90874fef939","t":"whether it has a guard («1100»)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: (required) | 后文: what the transition means, from its config"}
+{"h":"7dedff2dc16f","t":"the composition&#39;s width, px","ctx":"[docs/reference/sdk/raea/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"a073f65cba2a","t":"whether «1661» is inside a stop","ctx":"[docs/reference/sdk/raea/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"87c44db411da","t":"⟦0⟧llms.txt⟦2⟧⟦3⟧GitHub«2090»⟦5⟧","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧ ⟦2⟧⟦3⟧What&#x27;s new⟦5⟧⟦6⟧17⟦8⟧ | 后文: ⟦1⟧SDK / ⟦3⟧raea⟦5⟧⟦6⟧"}
+{"h":"d5d5b0646311","t":"over the part&#39;s first frames","ctx":"[docs/reference/sdk/raea/index.html] | 前文: What it does | 后文: over the part&#39;s last frames"}
+{"h":"443a56b4b28a","t":"the composition&#39;s height, px","ctx":"[docs/reference/sdk/raea/index.html] | 前文: (required) | 后文: the face&#39;s box, when perception found one"}
+{"h":"88a7099289a7","t":"whether «1653» is inside a build","ctx":"[docs/reference/sdk/raea/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"43fc8e5782d9","t":"decimals a «1878» counter writes","ctx":"[docs/reference/sdk/raea/index.html] | 前文: past the last key: hold (the default), loop or pingpong, for ever or N times (&quot;loop:3 | 后文: a counter&#39;s text before and after the number, and between its thousands (&quot;,&quot;"}
+{"h":"5e01f47def67","t":"«2066»⟦1⟧Search the docs⟦3⟧«2061»","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧ ⟦2⟧raea⟦4⟧⟦5⟧⟦6⟧Why⟦8⟧⟦9⟧Docs⟦11⟧⟦12⟧ ⟦14⟧⟦15⟧ ⟦17⟧⟦18⟧Sign in⟦20⟧ | 后文: ⟦0⟧⟦1⟧ ⟦3⟧Introduction⟦5⟧"}
+{"h":"b8f47fc35709","t":"the length of one loop, in frames","ctx":"[docs/reference/sdk/raea/index.html] | 前文: (required) | 后文: how many times it plays (forever by default)"}
+{"h":"714b9f515f89","t":"«1308»&#39;s props: «1309»&#39;s.","ctx":"[docs/reference/sdk/raea/index.html] | 前文: one line on what it changes, for the panel&#39;s tooltip and an agent reading the code | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"5041762ec4fb","t":"its runtime state in that context","ctx":"[docs/reference/sdk/raea/index.html] | 前文: (required) | 后文: Field"}
+{"h":"fb3eaf18d790","t":"«2091»«2092»⟦1⟧SDK / ⟦3⟧raea⟦5⟧⟦6⟧","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧llms.txt⟦2⟧⟦3⟧GitHub ⟦5⟧ | 后文: ⟦0⟧Docs⟦2⟧ ⟦4⟧ SDK⟦6⟧ ⟦8⟧Start here⟦10⟧"}
+{"h":"304d6e5e4df6","t":"the most words a caption holds (3)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: the cut&#39;s words, in frames on its clock, when the edit&#39;s own (useWords, from the w | 后文: a pause longer than this many frames starts a new caption (8)"}
+{"h":"e2a32fcc8ecf","t":"whatever the step was given as env","ctx":"[docs/reference/sdk/raea/index.html] | 前文: (required) | 后文: The props of ⟦1⟧ ⟦3⟧, tabled there."}
+{"h":"d31a82d7a6cd","t":"the event an «1094» edge waits for","ctx":"[docs/reference/sdk/raea/index.html] | 前文: what fires it: a guard polled each step (always), a delay (after), an event (on), the subs | 后文: (required)"}
+{"h":"e79c03c3b13a","t":"steps in «1097» before it may fire","ctx":"[docs/reference/sdk/raea/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"47fe60e42d82","t":"the active states, outermost first","ctx":"[docs/reference/sdk/raea/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"b0756329793b","t":"the part&#39;s name, in the faults","ctx":"[docs/reference/sdk/raea/index.html] | 前文: (required) | 后文: the band the part must fit in, [top, bottom] in px"}
+{"h":"3a2c9c68041d","t":"frames of every «1495»-th downbeat","ctx":"[docs/reference/sdk/raea/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"5a98b33553d7","t":"⟦0⟧«2076»⟦2⟧⟦3⟧CLI⟦5⟧⟦6⟧59⟦8⟧«2077»","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧The storage, search and review API⟦2⟧ | 后文: ⟦0⟧ ⟦2⟧⟦3⟧SDK⟦5⟧⟦6⟧31⟦8⟧"}
+{"h":"7bc958108bc8","t":"⟦0⟧«2078»⟦2⟧⟦3⟧SDK⟦5⟧⟦6⟧31⟦8⟧«2079»","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧ ⟦2⟧⟦3⟧CLI⟦5⟧⟦6⟧59⟦8⟧ | 后文: ⟦0⟧Overview⟦2⟧"}
+{"h":"5e24a88b9734","t":"Also takes the props of ⟦1⟧«26»⟦3⟧.","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧, memoised by its props&#39; content (React skips a render whose props fingerprint matc | 后文: Sound in step with the frame; no picture. A muted or ended Audio is silent."}
+{"h":"acdb6cecf254","t":"Also takes the props of ⟦1⟧«30»⟦3⟧.","ctx":"[docs/reference/sdk/raea/index.html] | 前文: a file URL (staticFile), or a generated sound from sao() | 后文: Captions of everything said in the edit, in the brand&#39;s caption style, in a safe band."}
+{"h":"8848269c1f16","t":"What «980» is given and may return.","ctx":"[docs/reference/sdk/raea/index.html] | 前文: The props of ⟦1⟧ ⟦3⟧, tabled there. | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"e2dc45f31f4f","t":"what the action does, for the agent","ctx":"[docs/reference/sdk/raea/index.html] | 前文: (required) | 后文: its arguments by name, a few words each"}
+{"h":"3bc6438ca722","t":"⟦0⟧This page&#x27;s source«2101»⟦2⟧","ctx":"[docs/reference/sdk/raea/index.html] | 前文: Back to top | 后文: raea news"}
+{"h":"bb1c2da4cdd3","t":"⟦0⟧«2068»⟦2⟧⟦3⟧Start⟦5⟧⟦6⟧4⟦8⟧«2069»","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧⟦1⟧ ⟦3⟧Introduction⟦5⟧ | 后文: ⟦0⟧Install raea⟦2⟧"}
+{"h":"daa4fc751cb7","t":"a game&#39;s recorded input by frame","ctx":"[docs/reference/sdk/raea/index.html] | 前文: what perception saw at this frame (faces, the safe area) | 后文: the composition"}
+{"h":"a7189401eb6b","t":"a turn, in degrees, about its centre","ctx":"[docs/reference/sdk/raea/index.html] | 前文: how much bigger (2) or smaller (0.5), about its centre | 后文: 0 (gone) to 1 (as it was), times its own opacity"}
+{"h":"5ae983f172be","t":"Also takes the props of ⟦1⟧«522»⟦3⟧.","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ours: its cutout: the mattes made of its file, which it wears as its mask, so what is cut  | 后文: Its children only in a render asked for the overlay ."}
+{"h":"3640b53fad22","t":"Also takes the props of ⟦1⟧«601»⟦3⟧.","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ours: its cutout: the mattes made of its file, which it wears as its mask, so what is cut  | 后文: ⟦0⟧#⟦2⟧Hooks"}
+{"h":"24f433122c08","t":"the take&#39;s frame it stops before","ctx":"[docs/reference/sdk/raea/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"0ee1c23535a0","t":"the take&#39;s file, as ⟦1⟧ takes it","ctx":"[docs/reference/sdk/raea/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"b2e618b2380b","t":"⟦0⟧«2074»⟦2⟧⟦3⟧Guides⟦5⟧⟦6⟧6⟦8⟧«2075»","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧Workspaces and projects⟦2⟧ | 后文: ⟦0⟧Captions and cues on words⟦2⟧"}
+{"h":"0599a52be6f3","t":"a compound state&#39;s first substate","ctx":"[docs/reference/sdk/raea/index.html] | 前文: a choice point: of these candidates, those whose guards hold go to the step&#39;s Decider, | 后文: substates: names are unique across the whole machine, so names one state wherever it is"}
+{"h":"6dfeb48c908c","t":"the composition&#39;s frame rate (30)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: What it is | 后文: how far an edge may move to reach a clean place (s): past it, the line is no longer the on"}
+{"h":"814ecab23b3a","t":"frame after the word ends (exclusive)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: (required) | 后文: One property&#39;s keyframes: values by frame, the curve between each pair (one for all, o"}
+{"h":"d408a15cc1e0","t":"the machine&#39;s step it happened on","ctx":"[docs/reference/sdk/raea/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"c97ced768ee1","t":"which time the phrase is said, from 1","ctx":"[docs/reference/sdk/raea/index.html] | 前文: What it is | 后文: &quot;start&quot;: the phrase&#39;s first frame; &quot;end&quot;: the frame after its last"}
+{"h":"5e361cce7cc6","t":"Tailwind or CSS classes on the caption","ctx":"[docs/reference/sdk/raea/index.html] | 前文: merged over the caption&#39;s own style | 后文: draws one caption yourself: its words, and which one is being said (-1 between words)"}
+{"h":"c7a2c318c48f","t":"the composition&#39;s length in frames","ctx":"[docs/reference/sdk/raea/index.html] | 前文: (required) | 后文: the composition&#39;s id (&quot;main&quot; by default)"}
+{"h":"d48642cc4755","t":"the machine&#39;s steps so far, from 0","ctx":"[docs/reference/sdk/raea/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"599d4e253595","t":"each history state&#39;s last substate","ctx":"[docs/reference/sdk/raea/index.html] | 前文: the decider that chose the last transition (absent: a guard did) | 后文: Field"}
+{"h":"e57dd2194134","t":"the edge it took, an index into «1917»","ctx":"[docs/reference/sdk/raea/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"56960352935a","t":"⟦0⟧«2072»⟦2⟧⟦3⟧Concepts⟦5⟧⟦6⟧3⟦8⟧«2073»","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧ ⟦2⟧⟦3⟧Tutorials⟦5⟧⟦6⟧13⟦8⟧ | 后文: ⟦0⟧Compositions and frames⟦2⟧"}
+{"h":"78be66d251d9","t":"merged over the caption&#39;s own style","ctx":"[docs/reference/sdk/raea/index.html] | 前文: light the word being said in the brand&#39;s accent (true) | 后文: Tailwind or CSS classes on the caption"}
+{"h":"758ff6657620","t":"the box&#39;s left edge, composition px","ctx":"[docs/reference/sdk/raea/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"bd8a72d592be","t":"what plays in it, at its own local time","ctx":"[docs/reference/sdk/raea/index.html] | 前文: the wrapping box&#39;s classes | 后文: Used in: ⟦1⟧manual: hello⟦3⟧."}
+{"h":"068649b923f7","t":"The props of ⟦1⟧«877»⟦3⟧, tabled there.","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧#⟦2⟧Types | 后文: An action: a pure function returning the new context (never a changed old one)."}
+{"h":"6d6eb5960d2b","t":"decimals a «963» number is written with","ctx":"[docs/reference/sdk/raea/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"3cff417b6f50","t":"The props of ⟦1⟧«978»⟦3⟧, tabled there.","ctx":"[docs/reference/sdk/raea/index.html] | 前文: Copy | 后文: What is given and may return."}
+{"h":"eba130ea9749","t":"The props of ⟦1⟧«983»⟦3⟧, tabled there.","ctx":"[docs/reference/sdk/raea/index.html] | 前文: Copy | 后文: One of a list: a string or a number from ."}
+{"h":"1b23f5f8130e","t":"the static analysis machine checks read","ctx":"[docs/reference/sdk/raea/index.html] | 前文: (required) | 后文: Field"}
+{"h":"2f07ebdd8816","t":"its arguments by name, a few words each","ctx":"[docs/reference/sdk/raea/index.html] | 前文: what the action does, for the agent | 后文: (required)"}
+{"h":"deeb8397e038","t":"the next event of any kind after «1667»","ctx":"[docs/reference/sdk/raea/index.html] | 前文: (required) | 后文: Field"}
+{"h":"500ec8c0d741","t":"the take&#39;s frame the clip starts on","ctx":"[docs/reference/sdk/raea/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"eb0fe6384404","t":"⟦0⟧«2086»⟦2⟧⟦3⟧Reference⟦5⟧⟦6⟧1⟦8⟧«2087»","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧raea/remote⟦2⟧ | 后文: ⟦0⟧ ⟦2⟧⟦3⟧What&#x27;s new⟦5⟧⟦6⟧17⟦8⟧"}
+{"h":"7be0beabcee9","t":"ours: frame the take on the largest face","ctx":"[docs/reference/sdk/raea/index.html] | 前文: What it does | 后文: ours: multiplies the framing&#39;s scale (1.15 is the usual)"}
+{"h":"7a557ecfcdde","t":"merged under the box&#39;s own placement","ctx":"[docs/reference/sdk/raea/index.html] | 前文: the gap kept from the face and the sides, as a share of the width (0.06) | 后文: Tailwind or CSS classes"}
+{"h":"607fd58882d4","t":"The props of ⟦1⟧«1015»⟦3⟧, tabled there.","ctx":"[docs/reference/sdk/raea/index.html] | 前文: whatever the step was given as env | 后文: The props of ⟦1⟧ ⟦3⟧, tabled there."}
+{"h":"92e8a74c99d5","t":"The props of ⟦1⟧«1017»⟦3⟧, tabled there.","ctx":"[docs/reference/sdk/raea/index.html] | 前文: The props of ⟦1⟧ ⟦3⟧, tabled there. | 后文: A colour: a hex string, &quot;#rgb&quot;, &quot;#rgba&quot;, &quot;#rrggbb&quot; or &quot;"}
+{"h":"dbaf703a0275","t":"The props of ⟦1⟧«1030»⟦3⟧, tabled there.","ctx":"[docs/reference/sdk/raea/index.html] | 前文: one line on what it changes, for the panel&#39;s tooltip and an agent reading the code | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"28351b7af459","t":"The props of ⟦1⟧«1122»⟦3⟧, tabled there.","ctx":"[docs/reference/sdk/raea/index.html] | 前文: Copy | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"c6374381b526","t":"The props of ⟦1⟧«1144»⟦3⟧, tabled there.","ctx":"[docs/reference/sdk/raea/index.html] | 前文: last frame (exclusive), default the song&#39;s end | 后文: Field"}
+{"h":"d8443edf364f","t":"The props of ⟦1⟧«1170»⟦3⟧, tabled there.","ctx":"[docs/reference/sdk/raea/index.html] | 前文: Copy | 后文: The props of ⟦1⟧ ⟦3⟧, tabled there."}
+{"h":"444b9b36f783","t":"The props of ⟦1⟧«1172»⟦3⟧, tabled there.","ctx":"[docs/reference/sdk/raea/index.html] | 前文: The props of ⟦1⟧ ⟦3⟧, tabled there. | 后文: Recorded input by composition frame; frames without an entry had no input."}
+{"h":"17505885e80e","t":"The props of ⟦1⟧«1186»⟦3⟧, tabled there.","ctx":"[docs/reference/sdk/raea/index.html] | 前文: Copy | 后文: Field"}
+{"h":"bc4bffc520a5","t":"how fast it plays (1): 2 is double speed","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ours: seconds to ramp the sound out to silence by its end: the end of its Sequence or Loop | 后文: ours: its speed as a curve over its source, [place, speed] points: the place from 0 (start"}
+{"h":"87706a95fd40","t":"The props of ⟦1⟧«1276»⟦3⟧, tabled there.","ctx":"[docs/reference/sdk/raea/index.html] | 前文: inline style | 后文: Tracks by property, in frames from the move&#39;s own start."}
+{"h":"29adfc15c66f","t":"The props of ⟦1⟧«1287»⟦3⟧, tabled there.","ctx":"[docs/reference/sdk/raea/index.html] | 前文: Copy | 后文: A number, dragged on a slider when it has both ends."}
+{"h":"c060e7fbd767","t":"the measured boxes of the parts to check","ctx":"[docs/reference/sdk/raea/index.html] | 前文: (required) | 后文: Field"}
+{"h":"88c902d37f3f","t":"The props of ⟦1⟧«1413»⟦3⟧, tabled there.","ctx":"[docs/reference/sdk/raea/index.html] | 前文: Copy | 后文: Field"}
+{"h":"e15680df5fde","t":"The props of ⟦1⟧«1437»⟦3⟧, tabled there.","ctx":"[docs/reference/sdk/raea/index.html] | 前文: Copy | 后文: Field"}
+{"h":"c7933a72fa06","t":"The props of ⟦1⟧«1674»⟦3⟧, tabled there.","ctx":"[docs/reference/sdk/raea/index.html] | 前文: seconds into the song at frame 0 (where an ⟦1⟧ of it starts: its startFrom over fps) | 后文: Field"}
+{"h":"c7acee848d56","t":"The props of ⟦1⟧«1904»⟦3⟧, tabled there.","ctx":"[docs/reference/sdk/raea/index.html] | 前文: Copy | 后文: One transition as a row: what a trace keeps and rdb loads (step, machine, from, to, edge, "}
+{"h":"dc014f78fb0c","t":"The props of ⟦1⟧«1943»⟦3⟧, tabled there.","ctx":"[docs/reference/sdk/raea/index.html] | 前文: the props the composition is rendered with | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"6cde86a49976","t":"⟦0⟧«2070»⟦2⟧⟦3⟧Tutorials⟦5⟧⟦6⟧13⟦8⟧«2071»","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧How an agent should use raea⟦2⟧ | 后文: ⟦0⟧ ⟦2⟧⟦3⟧Concepts⟦5⟧⟦6⟧3⟦8⟧"}
+{"h":"ad946d3a7c25","t":"the parent frame its frame 0 falls on (0)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: What it does | 后文: how many frames it shows its children (forever by default)"}
+{"h":"668242e104b5","t":"The default decider: the first candidate.","ctx":"[docs/reference/sdk/raea/index.html] | 前文: Used in: ⟦1⟧manual: turntable⟦3⟧. | 后文: How long a hold may stay open before the render fails naming it, unless delayRender is tol"}
+{"h":"63966cfe1056","t":"states no sequence of transitions reaches","ctx":"[docs/reference/sdk/raea/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"018fd0bcaff2","t":"its name in the trace&#39;s «1069» column","ctx":"[docs/reference/sdk/raea/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"a6c540fa31c9","t":"the decider&#39;s evidence for the choice","ctx":"[docs/reference/sdk/raea/index.html] | 前文: &quot;guard&quot; for a trigger, &quot;start&quot; for the first entry, else the decider&# | 后文: A target&#39;s name alone, one transition, or several checked in order."}
+{"h":"5d874aa76de0","t":"the props the composition is rendered with","ctx":"[docs/reference/sdk/raea/index.html] | 前文: the composition&#39;s id (&quot;main&quot; by default) | 后文: the transcript, in composition frames, that captions and word cuts read"}
+{"h":"345f7f12bd40","t":"what goes in the band; «540» reads its box","ctx":"[docs/reference/sdk/raea/index.html] | 前文: Tailwind or CSS classes | 后文: Shifts time by and shows its children only for frames."}
+{"h":"c3c0977aba8b","t":"what the transition means, from its config","ctx":"[docs/reference/sdk/raea/index.html] | 前文: whether it has a guard ( ) | 后文: A hand edit: are the composition&#39;s own frame ranges, [from, to), played one after anot"}
+{"h":"ab9eb27f86b2","t":"how many of the part&#39;s frames it takes","ctx":"[docs/reference/sdk/raea/index.html] | 前文: (required) | 后文: fade: through black. slide: in from the right, out to the left. wipe: uncovered from the l"}
+{"h":"53619c6a434d","t":"The actions handed in this frame, in order.","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧#⟦2⟧Functions | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"f1b6443483e1","t":"the build «1650» is in, and 0..1 through it","ctx":"[docs/reference/sdk/raea/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"4cd42d33e6f7","t":"which transition: fade, slide, wipe or zoom","ctx":"[docs/reference/sdk/raea/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"36095296a77d","t":"the leaf it left (null for the first entry)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"45ed0e645bcc","t":"how many times it plays (forever by default)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: the length of one loop, in frames | 后文: its label in the timeline and the render manifest"}
+{"h":"bcb924fb332c","t":"the machine&#39;s name in traces and reports","ctx":"[docs/reference/sdk/raea/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"37e3a4cca9a4","t":"the step each state in «1467» was entered on","ctx":"[docs/reference/sdk/raea/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"3dd0cac68d43","t":"The named moves by name, as «875» finds them.","ctx":"[docs/reference/sdk/raea/index.html] | 前文: How long a hold may stay open before the render fails naming it, unless delayRender is tol | 后文: ⟦0⟧#⟦2⟧Types"}
+{"h":"5b8be90113b8","t":"the face&#39;s box, when perception found one","ctx":"[docs/reference/sdk/raea/index.html] | 前文: the composition&#39;s height, px | 后文: (required)"}
+{"h":"8f404703fc41","t":"the index of the beat it starts on, in «1520»","ctx":"[docs/reference/sdk/raea/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"551bd1d0cdb2","t":"play it backwards: from «1724» back to «1725»","ctx":"[docs/reference/sdk/raea/index.html] | 前文: frames before it starts (0) | 后文: Field"}
+{"h":"0674402e4b0f","t":"picks at choice points (default firstDecider)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: named events this step (an edge waits for one) | 后文: receives every transition this step takes, as a row"}
+{"h":"00aa9db51d91","t":"the Series.Sequence slots, played back to back","ctx":"[docs/reference/sdk/raea/index.html] | 前文: What it does | 后文: The map drawn for a human to check: section bands named, the energy curve with builds, sto"}
+{"h":"bd71caef4657","t":"start again from «1264» when it reaches «1265»","ctx":"[docs/reference/sdk/raea/index.html] | 前文: play no sound | 后文: the bus it plays into: a named channel of the edit&#39;s Tone graph (music, sfx, voice, am"}
+{"h":"039c95e79f36","t":"The band a Region occupies, in composition px.","ctx":"[docs/reference/sdk/raea/index.html] | 前文: height, px | 后文: Field"}
+{"h":"a109c5ec2b8e","t":"⟦0⟧«2088»⟦2⟧⟦3⟧What&#x27;s new⟦5⟧⟦6⟧17⟦8⟧«2089»","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧ ⟦2⟧⟦3⟧Reference⟦5⟧⟦6⟧1⟦8⟧ | 后文: ⟦0⟧llms.txt⟦2⟧⟦3⟧GitHub ⟦5⟧"}
+{"h":"ed4355565e6c","t":"free tracks by property, in local frames: «904»","ctx":"[docs/reference/sdk/raea/index.html] | 前文: the exit, played at (an entrance reversed: sinks back out) | 后文: local frame the entrance starts (0)"}
+{"h":"74182a95bb12","t":"One of a list: a string or a number from «985».","ctx":"[docs/reference/sdk/raea/index.html] | 前文: The props of ⟦1⟧ ⟦3⟧, tabled there. | 后文: Field"}
+{"h":"f56a07687d0d","t":"this machine&#39;s state in «1222», for a trace","ctx":"[docs/reference/sdk/raea/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"776a888b5514","t":"what the state means, for reports and a decider","ctx":"[docs/reference/sdk/raea/index.html] | 前文: a final state: no transitions out (a dead enemy, the game won, the work shipped) | 后文: The state names of a machine."}
+{"h":"30e6988198e7","t":"0 (gone) to 1 (as it was), times its own opacity","ctx":"[docs/reference/sdk/raea/index.html] | 前文: a turn, in degrees, about its centre | 后文: flipped left to right"}
+{"h":"d960e7a3b2e7","t":"the largest face&#39;s box, when there&#39;s one","ctx":"[docs/reference/sdk/raea/index.html] | 前文: What it is | 后文: px the platform&#39;s UI covers at the top and bottom"}
+{"h":"7a740561092c","t":"the section «1630» is in (null before the first)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"38ce51c33fba","t":"that section&#39;s index in «1633» (-1 for none)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"8cec8ac25237","t":"free tracks by property, in local frames: «1738»","ctx":"[docs/reference/sdk/raea/index.html] | 前文: inline style | 后文: the element: &quot;div&quot; by default"}
+{"h":"42047fb95e1c","t":"its label in the timeline and the render manifest","ctx":"[docs/reference/sdk/raea/index.html] | 前文: how many times it plays (forever by default) | 后文: &quot;absolute-fill&quot; (default) or &quot;none&quot;, as a Sequence&#39;s"}
+{"h":"a82a55da5e5e","t":"The points checked and in order, one at each end.","ctx":"[docs/reference/sdk/raea/index.html] | 前文: Copy | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"130565ab4fb1","t":"the state at frame 0, as useGameState is given it","ctx":"[docs/reference/sdk/raea/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"8a117e0cdbf1","t":"the game or panel that sees the pointer as its own","ctx":"[docs/reference/sdk/raea/index.html] | 前文: page px over the box&#39;s own points (1): the pointer is divided by it | 后文: Repeats its children every frames, times (forever by default)."}
+{"h":"596ae943f608","t":"picks a candidate at a choice point, synchronously","ctx":"[docs/reference/sdk/raea/index.html] | 前文: (required) | 后文: What a decider answers: the edge it picks (one of the candidates&#39; ), or null to wait t"}
+{"h":"0cbb05cf4ba2","t":"the band the part must fit in, [top, bottom] in px","ctx":"[docs/reference/sdk/raea/index.html] | 前文: the part&#39;s name, in the faults | 后文: (required)"}
+{"h":"de7a4fd86c6f","t":"the beat at or before «1603» (-1 before the first)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"70fb26d9fbe7","t":"the features at «1615», interpolated between beats","ctx":"[docs/reference/sdk/raea/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"846be5fb677b","t":"how far to move it, in the composition&#39;s pixels","ctx":"[docs/reference/sdk/raea/index.html] | 前文: What it does | 后文: how far to move it down, in the composition&#39;s pixels"}
+{"h":"97ce8da97ab9","t":"receives every transition this step takes, as a row","ctx":"[docs/reference/sdk/raea/index.html] | 前文: picks at choice points (default firstDecider) | 后文: On or off: a boolean."}
+{"h":"1a35a7117de6","t":"the last drop at or before «1640», the next after it","ctx":"[docs/reference/sdk/raea/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"8e7c4a460184","t":"how much of it, from 0 (none) to 1 (all, the default)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: an effect of its own, as CSS filter functions (a plugin&#39;s): each [function, value at a | 后文: frames it takes to come on at its part&#39;s start (0: on at once)"}
+{"h":"08d880b99233","t":"every state, in definition order (outer before inner)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"9eda87bfb14a","t":"px the platform&#39;s UI covers at the top and bottom","ctx":"[docs/reference/sdk/raea/index.html] | 前文: the largest face&#39;s box, when there&#39;s one | 后文: where a clip of a take may start ( ) and end ( ), [first, last] in the take&#39;s seconds "}
+{"h":"3f21c36c9b34","t":"What a step may be given besides the context and env.","ctx":"[docs/reference/sdk/raea/index.html] | 前文: Copy | 后文: Field"}
+{"h":"fe8bb4e2243c","t":"named events this step (an «1796» edge waits for one)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: What it is | 后文: picks at choice points (default firstDecider)"}
+{"h":"8153a106196c","t":"Source:«2110» ⟦1⟧docs/manual/reference/sdk/raea.md⟦3⟧","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦0⟧⟦1⟧ Previous · SDK⟦3⟧⟦4⟧SDK⟦6⟧⟦7⟧⟦8⟧⟦9⟧SDK · Next ⟦11⟧⟦12⟧raea/app⟦14⟧⟦15⟧ | 后文: On this page"}
+{"h":"fc3d48bf9175","t":"⟦0⟧Docs⟦2⟧«2094»⟦4⟧«2095»SDK⟦6⟧«2096»⟦8⟧Start here⟦10⟧","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ⟦1⟧SDK / ⟦3⟧raea⟦5⟧⟦6⟧ | 后文: raea"}
+{"h":"8a7afc48b961","t":"the composition&#39;s id (&quot;main&quot; by default)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: the composition&#39;s length in frames | 后文: the props the composition is rendered with"}
+{"h":"a102a6aa1814","t":"how much bigger (2) or smaller (0.5), about its centre","ctx":"[docs/reference/sdk/raea/index.html] | 前文: how far to move it down, in the composition&#39;s pixels | 后文: a turn, in degrees, about its centre"}
+{"h":"7e8e4f632b40","t":"Used in: ⟦1⟧manual: title⟦3⟧, ⟦5⟧manual: turntable⟦7⟧.","ctx":"[docs/reference/sdk/raea/index.html] | 前文: Copy | 后文: Every word heard on the timeline, in the frames of the nearest enclosing Sequence: inside "}
+{"h":"6e13972b51fb","t":"Used in: ⟦1⟧manual: hello⟦3⟧, ⟦5⟧manual: turntable⟦7⟧.","ctx":"[docs/reference/sdk/raea/index.html] | 前文: Copy | 后文: for CSS colours: mapped through to a colour between the two of it falls between, mixed in "}
+{"h":"4c305e3d7279","t":"the bar at or before «1606» (-1 before the first beat)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"8d521964bf71","t":"where its clips may start and end, when they were made","ctx":"[docs/reference/sdk/raea/index.html] | 前文: TAKE.words.json: [{text, start_ms, end_ms}] (or seconds, start and end), or {words: [...]} | 后文: A string: a title, a caption, a name."}
+{"h":"68dbaa22cd48","t":"the part it brings in and takes out: what the ⟦1⟧ holds","ctx":"[docs/reference/sdk/raea/index.html] | 前文: a Combo over the whole part: a cycle every , from its first frame | 后文: A video clip in step with the frame; is the source time (seconds) to show."}
+{"h":"2bea7f54f0f3","t":"the edge the last transition took, an index into «1472»","ctx":"[docs/reference/sdk/raea/index.html] | 前文: (required) | 后文: the decider that chose the last transition (absent: a guard did)"}
+{"h":"44656eb692c7","t":"what perception saw at this frame (faces, the safe area)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: the transcript, in composition frames, that captions and word cuts read | 后文: a game&#39;s recorded input by frame"}
+{"h":"a2067ae8c545","t":"how far to move it down, in the composition&#39;s pixels","ctx":"[docs/reference/sdk/raea/index.html] | 前文: how far to move it, in the composition&#39;s pixels | 后文: how much bigger (2) or smaller (0.5), about its centre"}
+{"h":"4b126a203202","t":"the state whose «1003» list this is, and the active leaf","ctx":"[docs/reference/sdk/raea/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"4a1876b0a7cf","t":"the active leaf (the initial leaf before the first step)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"80a04d5fada5","t":"whether «1211» is active (the leaf or a state around it)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"b7dccfd98613","t":"its label in the timeline and the render manifest («550»)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: how many frames it shows its children (forever by default) | 后文: &quot;absolute-fill&quot; (default) wraps the children in a full-size box; &quot;none&quot"}
+{"h":"2dc6113a91d8","t":"light the word being said in the brand&#39;s accent (true)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: the size in px at 1080 wide, scaled with the frame&#39;s width (84; never under 60) | 后文: merged over the caption&#39;s own style"}
+{"h":"2dde662f1826","t":"Its children only in a render asked for the overlay «524».","ctx":"[docs/reference/sdk/raea/index.html] | 前文: Also takes the props of ⟦1⟧ ⟦3⟧. | 后文: Prop"}
+{"h":"52d0374b2daa","t":"how many frames it shows its children (forever by default)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: the parent frame its frame 0 falls on (0) | 后文: its label in the timeline and the render manifest ( )"}
+{"h":"c9d183c2855b","t":"its label in the timeline and the render manifest («1451»)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: the wrapping box&#39;s classes | 后文: the width its children see, px (the parent&#39;s by default)"}
+{"h":"7b5eba6447da","t":"the frame its children see, whatever the parent&#39;s frame","ctx":"[docs/reference/sdk/raea/index.html] | 前文: (required) | 后文: what&#39;s held"}
+{"h":"b77f88aba498","t":"run when the state is left (inner states before outer ones)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: run when the state is entered (outer states before inner ones) | 后文: run every step the state is active, after this step&#39;s transition (outer before inner, "}
+{"h":"3e884f4ba4b7","t":"ours: multiplies the framing&#39;s scale (1.15 is the usual)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: ours: frame the take on the largest face | 后文: ours: its cutout: the mattes made of its file, which it wears as its mask, so what is cut "}
+{"h":"c8f013f9d0eb","t":"the width its children see, px (the parent&#39;s by default)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: &quot;absolute-fill&quot; (default) wraps the children in a full-size box; &quot;none&quot | 后文: the height its children see, px (the parent&#39;s by default)"}
+{"h":"ea6ef5e52226","t":"a strike-through line drawn: width 0 to 100% over «815» (8).","ctx":"[docs/reference/sdk/raea/index.html] | 前文: Copy | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"1708ed9e1483","t":"its edges in the take&#39;s seconds, as the check reads them","ctx":"[docs/reference/sdk/raea/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"5b18eba1d05b","t":"«1875»${&quot;loop&quot; | &quot;pingpong&quot;}:${number}``","ctx":"[docs/reference/sdk/raea/index.html] | 前文: a length&#39;s unit: px (the default) or % | 后文: past the last key: hold (the default), loop or pingpong, for ever or N times (&quot;loop:3"}
+{"h":"77a1070bb9c1","t":"A machine&#39;s state in some context, for a trace («1947»).","ctx":"[docs/reference/sdk/raea/index.html] | 前文: Copy | 后文: Field"}
+{"h":"2013bb127107","t":"a pause longer than this many frames starts a new caption (8)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: the most words a caption holds (3) | 后文: how a misheard word is written on screen, keyed by how the transcript has it, case ignored"}
+{"h":"bce38d1b03d0","t":"the height its children see, px (the parent&#39;s by default)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: the width its children see, px (the parent&#39;s by default) | 后文: the wrapping box&#39;s style"}
+{"h":"662f7f294b7d","t":"Curve names. Any of these, or «1043», «1044», «1045»,\n«1046».","ctx":"[docs/reference/sdk/raea/index.html] | 前文: Copy | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"8055bca27446","t":"the context&#39;s field holding its snapshot (&quot;sm&quot;)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"2151862f1157","t":"the context&#39;s field holding the snapshot (&quot;sm&quot;)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: its states by name, each a StateConfig (substates nest inside) | 后文: refuse unreachable states and non-final dead ends when the machine is built (true)"}
+{"h":"69e18765728c","t":"the active states, outermost first ([] before the first step)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"aaf34c269ff0","t":"the exit staggered too, «1733» frames apart (0: all together)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: spread by grid distance instead of order | 后文: inline style"}
+{"h":"6f89355016d6","t":"its states by name, each a StateConfig (substates nest inside)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: (required) | 后文: the context&#39;s field holding the snapshot (&quot;sm&quot;)"}
+{"h":"c46c162dee92","t":"run when the state is entered (outer states before inner ones)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: What it is | 后文: run when the state is left (inner states before outer ones)"}
+{"h":"ce844697f938","t":"written after a «1884» counter&#39;s number (&quot; pts&quot;)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: a counter&#39;s text before and after the number, and between its thousands (&quot;,&quot; | 后文: between a counter&#39;s thousands (&quot;,&quot; writes 12,345)"}
+{"h":"618eeac8ed81","t":"Where the song is at «786» seconds: a pure function of the map.","ctx":"[docs/reference/sdk/raea/index.html] | 前文: Copy | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"5574ae0b9e6a","t":"the words heard in it, in its own frames (0 is its first frame)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"5c8a4a24bca4","t":"frames it takes to go off by its part&#39;s end (0: off at once)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: frames it takes to come on at its part&#39;s start (0: on at once) | 后文: text with each run of emoji in the colour emoji faces (EMOJI_FONTS), the rest in the text&"}
+{"h":"5fdfd02c1184","t":"Finds the composition frame where «667» is said in a transcript.","ctx":"[docs/reference/sdk/raea/index.html] | 前文: Copy | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"36e3ed1ec285","t":"The active leaf of a snapshot (undefined before the first step).","ctx":"[docs/reference/sdk/raea/index.html] | 前文: Copy | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"0eea5dac50ed","t":"the file: staticFile(&quot;clip.mp4&quot;), or a generated asset","ctx":"[docs/reference/sdk/raea/index.html] | 前文: (required) | 后文: where in the media it starts playing (0), counted in the composition&#39;s frames, not the"}
+{"h":"b5745c6ec528","t":"the decider that chose the last transition (absent: a guard did)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: the edge the last transition took, an index into | 后文: each history state&#39;s last substate"}
+{"h":"34c10ee41dfa","t":"every transition, in the order they&#39;re checked within a state","ctx":"[docs/reference/sdk/raea/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"f82e8bbbf6b8","t":"Also takes the props of ⟦1⟧«60»⟦3⟧; ⟦5⟧«61»⟦7⟧ («62», «63», «64»).","ctx":"[docs/reference/sdk/raea/index.html] | 前文: what goes over it (its ⟦1⟧, titles): their useWords and ⟦3⟧ read the clip&#39;s words | 后文: What time a composition is at: the frame, frame rate, size and length its hooks read, and "}
+{"h":"072a2ebeba2e","t":"frames it takes to come on at its part&#39;s start (0: on at once)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: how much of it, from 0 (none) to 1 (all, the default) | 后文: frames it takes to go off by its part&#39;s end (0: off at once)"}
+{"h":"f865a28eb9ec","t":"Shifts time by «542» and shows its children only for «543» frames.","ctx":"[docs/reference/sdk/raea/index.html] | 前文: what goes in the band; reads its box | 后文: Prop"}
+{"h":"54cd11bce8c0","t":"a bar filling: width 0 to «663» (100%) over «664» (24), out-cubic.","ctx":"[docs/reference/sdk/raea/index.html] | 前文: Copy | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"0a6c058a8d38","t":"Used in: ⟦1⟧shader/shader_prepass⟦3⟧, ⟦5⟧shader/sprite_material⟦7⟧.","ctx":"[docs/reference/sdk/raea/index.html] | 前文: Copy | 后文: The Region this is rendered inside: its name and box in composition px."}
+{"h":"c22baa10d28f","t":"Why «657» isn&#39;t an effect&#39;s parts, or undefined when it is.","ctx":"[docs/reference/sdk/raea/index.html] | 前文: Copy | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"5a8d30f90718","t":"A track: «839» is a 30 px rise over 6 frames, out-cubic by default.","ctx":"[docs/reference/sdk/raea/index.html] | 前文: Copy | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"2a3059acf8e2","t":"the composition&#39;s id: letters, digits and dashes («91» picks it)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"9e32fb74cb49","t":"where a clip may end: [first, last] pairs, in the take&#39;s seconds","ctx":"[docs/reference/sdk/raea/index.html] | 前文: (required) | 后文: A timeline&#39;s plan: each part&#39;s start frame and move, and the whole length."}
+{"h":"bb8fa6d2997b","t":"The picture under it, through the effect, for as long as its ⟦1⟧ runs.","ctx":"[docs/reference/sdk/raea/index.html] | 前文: Used in: ⟦1⟧2d/2d_shapes⟦3⟧, ⟦5⟧2d/mesh2d⟦7⟧, ⟦9⟧2d/mesh2d_alpha_mode⟦11⟧, ⟦13⟧2d/mesh2d_r | 后文: Prop"}
+{"h":"50d59dda3209","t":"a Combo over the whole part: a cycle every «590», from its first frame","ctx":"[docs/reference/sdk/raea/index.html] | 前文: over the part&#39;s last frames | 后文: the part it brings in and takes out: what the ⟦1⟧ holds"}
+{"h":"679a5ee06811","t":"the exit, played at «900» (an entrance reversed: «901» sinks back out)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: the entrance: a move&#39;s name, a move, or several together | 后文: free tracks by property, in local frames:"}
+{"h":"e9cf5283862f","t":"where a clip may start: [first, last] pairs, in the take&#39;s seconds","ctx":"[docs/reference/sdk/raea/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"ef7d9d7b4816","t":"the composition&#39;s id: letters, digits and dashes («1417» picks it)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"9acbf569a853","t":"stop at «1703» the first time it gets there, with no overshoot (false)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: how hard the spring pulls (100): stiffer is quicker | 后文: Field"}
+{"h":"3773377b265d","t":"between a «1887» counter&#39;s thousands (&quot;,&quot; writes 12,345)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: written after a counter&#39;s number (&quot; pts&quot;) | 后文: A transition: where to go ( , or XState&#39;s ), when ( , or XState&#39;s ; none: always),"}
+{"h":"fde21690861e","t":"merged over the fill&#39;s own style (absolute, inset 0, a flex column)","ctx":"[docs/reference/sdk/raea/index.html] | 前文: What it does | 后文: Tailwind or CSS classes"}
+{"h":"21f283ab07e8","t":"the transcript, in composition frames, that captions and word cuts read","ctx":"[docs/reference/sdk/raea/index.html] | 前文: the props the composition is rendered with | 后文: what perception saw at this frame (faces, the safe area)"}
+{"h":"fc02b572e6bd","t":"page px over the box&#39;s own points (1): the pointer is divided by it","ctx":"[docs/reference/sdk/raea/index.html] | 前文: its height, px | 后文: the game or panel that sees the pointer as its own"}
+{"h":"f7daea304962","t":"Also takes the props of ⟦1⟧«578»⟦3⟧ («579», «580», «581»); ⟦5⟧«582»⟦7⟧.","ctx":"[docs/reference/sdk/raea/index.html] | 前文: Each child in its own ⟦1⟧, entrances frames apart (or by grid distance). The same content  | 后文: Its children, coming in over the part&#39;s first frames, going out over its last, and mov"}
+{"h":"936913b598c5","t":"The Region this is rendered inside: its name and box in composition px.","ctx":"[docs/reference/sdk/raea/index.html] | 前文: Used in: ⟦1⟧shader/shader_prepass⟦3⟧, ⟦5⟧shader/sprite_material⟦7⟧. | 后文: ⟦0⟧TS⟦2⟧"}

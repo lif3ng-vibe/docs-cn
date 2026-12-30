@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 上的 TypeSafe Jev 上下文压缩"
+sidebar_label: "基于相关性的压缩（TypeSafe / Jev）"
+description: "在 LiteLLM AI 网关上把 TypeSafe Jev 评分低于相关性阈值的工具结果置空，让失效的上下文不再消耗输入 Token。"
+---
+
 # 基于相关性的压缩（TypeSafe / Jev）
 
 [TypeSafe](https://typesafe.ai) 的 Jev 模型会判断每一轮已完成的工具交互是否仍与当前任务相关。作为 LiteLLM 防护栏（guardrail），它会在请求到达模型之前，把 Jev 评分低于相关性阈值的工具结果置空，让失效的上下文不再消耗输入 Token。与摘要式压缩器不同，它对每轮交互的处理是全有或全无的：结果要么原样保留，要么被替换成一条移除提示。

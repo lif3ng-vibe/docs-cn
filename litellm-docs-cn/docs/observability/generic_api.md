@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 的 Generic API 日志记录：任意 HTTP 端点"
+sidebar_label: "Generic API"
+description: "通过 generic_api 回调把 LiteLLM 日志发送到任意 HTTP 端点，支持自定义请求头、事件过滤、批量发送以及 JSON 数组或 NDJSON 格式。"
+---
+
 # Generic API
 
 把 LiteLLM 日志发送到任意 HTTP 端点。
@@ -31,7 +37,7 @@ callback_settings:
   <callback_name>:
     callback_type: generic_api
     endpoint: https://your-endpoint.com  # required
-    headers:                              # optional
+    headers:                              # required, use {} if the endpoint needs none
       Authorization: Bearer <token>
       Custom-Header: value
     event_types:                          # optional, defaults to all events
@@ -45,9 +51,11 @@ callback_settings:
 |-----------|------|----------|-------------|
 | `callback_type` | string | 是 | 必须为 `generic_api` |
 | `endpoint` | string | 是 | 接收日志的 HTTP 端点 |
-| `headers` | dict | 否 | 请求的自定义请求头 |
+| `headers` | dict | 是 | 请求所用的请求头。若端点不需要，请设为 `headers: {}`。 |
 | `event_types` | list | 否 | 事件过滤：`llm_api_success`、`llm_api_failure`。默认发送全部事件。 |
 | `log_format` | string | 否 | 输出格式：`json_array`（默认）、`ndjson` 或 `single`。控制日志如何分批与发送。 |
+
+`endpoint` 与 `headers` 都必须在该配置块中设置。`GENERIC_LOGGER_ENDPOINT` 与 `GENERIC_LOGGER_HEADERS` 环境变量不会自动补齐它们。缺少 `headers` 的配置块会被跳过并给出 `missing endpoint or headers` 警告。如果该回调列在 `callbacks` 下，代理随后会因 `ValueError: Empty module name` 而启动失败；如果列在 `success_callback` 或 `failure_callback` 下，代理可以启动但不会发送任何日志。
 
 ## 预置回调
 
@@ -117,6 +125,7 @@ callback_settings:
   my_api:
     callback_type: generic_api
     endpoint: https://your-endpoint.com
+    headers: {}
     log_format: json_array  # default if not specified
 ```
 
@@ -131,6 +140,7 @@ callback_settings:
   my_api:
     callback_type: generic_api
     endpoint: https://your-endpoint.com
+    headers: {}
     log_format: ndjson
 ```
 
@@ -155,6 +165,7 @@ callback_settings:
   my_api:
     callback_type: generic_api
     endpoint: https://your-endpoint.com
+    headers: {}
     log_format: single
 ```
 

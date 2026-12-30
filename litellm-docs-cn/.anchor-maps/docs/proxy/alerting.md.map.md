@@ -22,3 +22,4 @@ Limitations | 局限性 | 局限性
 Region-outage alerting (✨ Enterprise feature) | 区域故障告警（✨ 企业版功能） | 区域故障告警-企业版功能
 **All Possible Alert Types** | **所有可用告警类型** | 所有可用告警类型
 `alerting_args` Specification | `alerting_args` 规范 | alerting_args-规范
+Route actionable alerts | 为可操作的告警分流 | route-actionable-alerts

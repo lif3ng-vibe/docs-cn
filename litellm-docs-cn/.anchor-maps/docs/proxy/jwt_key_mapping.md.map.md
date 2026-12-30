@@ -1,14 +1,18 @@
-JWT → Virtual Key Mapping | JWT → 虚拟密钥映射 | jwt--虚拟密钥映射
-How It Works | 工作原理 | 工作原理
-Setup | 配置 | 配置
-Prerequisites | 前置条件 | 前置条件
-Step 1. Configure the JWT claim to map on | 第 1 步：配置映射所依据的 JWT 声明 | 第-1-步配置映射所依据的-jwt-声明
-Step 2. Register a JWT client → virtual key mapping | 第 2 步：注册 JWT 客户端到虚拟密钥的映射 | 第-2-步注册-jwt-客户端到虚拟密钥的映射
-Step 3. Test it | 第 3 步：测试 | 第-3-步测试
-Walkthrough: Admin grants granular access, team uses Claude Code | 实战演练：管理员授予细粒度权限，团队使用 Claude Code | 实战演练管理员授予细粒度权限团队使用-claude-code
-Admin setup | 管理员配置 | 管理员配置
-Managing mappings | 管理映射 | 管理映射
-Security | 安全性 | 安全性
-Multiple identity providers | 多个身份提供商 | 多个身份提供商
-What JWT clients can and can't do vs virtual keys | JWT 客户端与虚拟密钥的能力对比 | jwt-客户端与虚拟密钥的能力对比
-Related | 相关文档 | 相关文档
+Map identities to Virtual Keys | 把身份映射到虚拟密钥 | 把身份映射到虚拟密钥
+How it works | 工作原理 | 工作原理
+Prerequisites | 前提条件 | 前提条件
+Setup | 配置步骤 | 配置步骤
+1. Configure the mapping claim | 1. 配置映射 claim | step-1-configure-the-claim-and-unmapped-client-policy
+2. Register a mapping | 2. 注册映射 | step-2-register-a-mapping
+Map with the key's hash instead of the plaintext key | 用密钥哈希代替明文密钥进行映射 | map-with-the-keys-hash-instead-of-the-plaintext-key
+Test authentication | 测试认证 | 测试认证
+Guarantee project-level cost attribution for workload JWTs | 为工作负载 JWT 保证项目级成本归属 | 为工作负载-jwt-保证项目级成本归属
+Configuration reference | 配置参考 | 配置参考
+Mapping claim and cache | 映射 claim 与缓存 | 映射-claim-与缓存
+Create mappings automatically | 自动创建映射 | create-mappings-automatically
+Link to existing keys | 关联到已有密钥 | link-to-existing-keys
+Which existing key is selected | 会选中哪把已有密钥 | which-existing-key-is-selected
+Multiple identity providers | 多个身份提供商 | multiple-identity-providers
+Manage mappings | 管理映射 | managing-mappings
+Troubleshooting | 故障排查 | 故障排查
+Related guides | 相关指南 | 相关指南

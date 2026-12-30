@@ -1,3 +1,9 @@
+---
+title: "通过 LiteLLM 使用 Azure OpenAI Responses API"
+sidebar_label: "Azure Responses API"
+description: "在 Python SDK 或 AI 网关上，通过 LiteLLM 使用 Azure OpenAI Responses API：把模型加入 config.yaml、调用 Azure Codex 模型或 /chat/completions。"
+---
+
 import Image from '@theme/IdealImage';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';

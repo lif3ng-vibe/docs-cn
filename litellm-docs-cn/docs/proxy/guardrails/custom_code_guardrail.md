@@ -1,3 +1,8 @@
+---
+title: "LiteLLM AI 网关上的自定义代码防护栏"
+sidebar_label: "自定义代码防护栏"
+description: "在 LiteLLM AI 网关上以沙箱化的类 Python 代码编写防护栏逻辑，内置正则与 JSON 辅助函数，用于拦截或标记请求。"
+---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
@@ -57,6 +62,7 @@ curl -X POST http://localhost:4000/chat/completions \
 | `custom_code` | string | ✅ | 包含 `apply_guardrail` 函数的类 Python 代码 |
 | `default_on` | bool | ❌ | 对所有请求运行（默认值：`false`） |
 | `timeout` | float | ❌ | 单次运行 `apply_guardrail`（含模块级代码）的墙钟时间上限，单位为秒（默认值：`30`）。超时的运行会让请求失败，而不是让代理一直卡住。参见[执行超时](#执行超时) |
+| `full_request_metadata` | bool | ❌ | <SinceVersion v="1.112.9" /> 设为 `true` 时，`apply_guardrail` 会收到代理构建出的合并请求元数据，而不是纯数据副本（默认值：`false`）。仍然不包含 `user_api_key_auth`。 |
 
 ## 编写自定义代码
 
@@ -101,6 +107,8 @@ async def apply_guardrail(inputs, request_data, input_type):
 | `team_id` | `str` | API 密钥对应的团队 ID |
 | `end_user_id` | `str` | 终端用户 ID |
 | `metadata` | `dict` | 请求元数据 |
+
+<SinceVersion v="1.112.9" /> `request_data["metadata"]` 不再包含 `user_api_key_auth` 密钥记录对象；如果防护栏代码引用了 `user_api_key_auth`，代理会在编译该防护栏时记录一条警告。请改读 `request_data["user_id"]`、`request_data["team_id"]`、`request_data["end_user_id"]`，或扁平的 `request_data["metadata"]["user_api_key_*"]` 键。默认情况下（`full_request_metadata: false`），`inputs` 与 `request_data["metadata"]` 以纯数据副本传入（字符串、数字、布尔值、`None`、`datetime`、枚举值、字典和列表），非纯数据的对象会被移除。在 `litellm_params` 下设置 `full_request_metadata: true`，即可传入未经剥离非纯对象的合并请求元数据（`user_api_key_auth` 仍然不会包含在内）。
 
 ### 返回值
 
@@ -228,14 +236,14 @@ guardrails:
     "body": None,
     "headers": {},
     "success": False,
-    "error": "Blocked URL: URL targets a blocked address (169.254.169.254). If this is a legitimate internal service, add the host to `user_url_allowed_hosts` in litellm_settings."
+    "error": "Blocked URL: URL targets a blocked address (10.0.0.12). For a trusted internal service, add the URL hostname to `general_settings.user_url_allowed_hosts`."
 }
 ```
 
-要让防护栏调用内部服务，请在 `litellm_settings` 下列出其主机名（按 URL 中的写法填写，URL 带端口时须连同端口一并写上）：
+要让防护栏调用受信任的内部服务，请把该服务的 URL 主机名加入 `general_settings.user_url_allowed_hosts`。可以带上端口，从而只放行该端口。
 
 ```yaml
-litellm_settings:
+general_settings:
   user_url_allowed_hosts:
     - moderation.corp.internal
     - 10.0.0.12:8080

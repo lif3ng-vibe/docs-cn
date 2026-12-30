@@ -1,7 +1,16 @@
+---
+title: "LiteLLM 上的 SambaNova API：Python SDK 与 AI 网关"
+sidebar_label: "SambaNova"
+description: "在 SambaNova Cloud 上调用 Llama 4 Maverick 与 Llama 3.3 70B，支持工具调用、图片输入与 JSON schema 输出，并用 E5-Mistral-7B 生成文本嵌入。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
 # SambaNova
+
+SambaNova Cloud 提供对话、视觉与嵌入模型；LiteLLM 通过 `sambanova/` 前缀，在 Python SDK 或 AI 网关中调用每一个 SambaNova 模型。
+
 [https://cloud.sambanova.ai/](http://cloud.sambanova.ai?utm_source=litellm&utm_medium=external&utm_campaign=cloud_signup)
 
 :::tip

@@ -13,6 +13,7 @@ Usage - Thinking / `reasoning_content` | 用法 - 思考 / `reasoning_content` |
 Citations | 引用 | 引用
 Pass `thinking` to Anthropic models | 向 Anthropic 模型传递 `thinking` | 向-anthropic-模型传递-thinking
 Supported Databricks Chat Completion Models | 支持的 Databricks 对话补全模型 | 支持的-databricks-对话补全模型
+Latest model aliases | 最新模型别名 | 最新模型别名
 Embedding Models | 嵌入模型 | 嵌入模型
 Passing Databricks specific params - 'instruction' | 传递 Databricks 特有参数 - "instruction" | 传递-databricks-特有参数---instruction
 Supported Databricks Embedding Models | 支持的 Databricks 嵌入模型 | 支持的-databricks-嵌入模型

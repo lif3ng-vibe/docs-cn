@@ -1,11 +1,16 @@
+---
+title: "配合 LiteLLM 使用 Nimble 搜索 API：Python 与网关"
+sidebar_label: "Nimble 搜索"
+description: "在 LiteLLM 中加入 Nimble 网页搜索：在 Python SDK 中调用 search() 或在 AI 网关上调用 /v1/search，支持聚焦模式、搜索深度与时间范围。"
+---
+
 # Nimble 搜索
+
+[Nimble](https://www.nimbleway.com) 的搜索 API 返回实时网页结果，并支持新闻、购物、学术等聚焦模式；LiteLLM 通过 Python SDK 中的一个 `search()` 调用和 AI 网关上的 `/v1/search` 端点把它暴露出来。
 
 **获取 API 密钥：** [https://online.nimbleway.com/settings/api-keys](https://online.nimbleway.com/settings/api-keys)
 
-:::info
-
-自 LiteLLM v1.98.0 及以上版本支持
-:::
+<SinceVersion v="1.98.0" />
 
 ## LiteLLM Python SDK
 

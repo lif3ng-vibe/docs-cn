@@ -5,7 +5,7 @@
 | 成本追踪 | ✅ |
 | 日志 | ✅（不支持基础日志） |
 | 负载均衡 | ✅ |
-| 支持的提供商 | `mistral`, `azure_ai`, `vertex_ai`, `cohere` |
+| 支持的提供商 | `mistral`, `azure_ai`, `vertex_ai`, `cohere`, `nace` |
 
 :::tip
 
@@ -353,3 +353,4 @@ Mistral OCR 也可以通过 [Batches API](./batches) 运行：上传一个 JSONL
 | Azure AI（Mistral、Cohere Parse） |   [用法](../docs/providers/azure_ocr)                 |
 | Vertex AI   |   [用法](../docs/providers/vertex_ocr)                 |
 | Cohere Parse |   [用法](../docs/providers/cohere#parseocr)                 |
+| Nace NDI    |   [用法](../docs/providers/nace_ocr)                 |

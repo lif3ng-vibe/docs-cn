@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 搭配 xAI Grok Voice Agent Realtime API"
+sidebar_label: "xAI Voice Agent (Realtime API)"
+description: "通过 LiteLLM AI 网关以 WebSocket 连接 xAI 的 Grok Voice Agent 实时 API：把模型加入 config.yaml、启动代理并进行测试。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
@@ -41,10 +47,10 @@ model_list:
     model_info:
       mode: realtime
 
-  # Optional: Add fallback to OpenAI
+  # Optional: load-balance sessions with OpenAI
   - model_name: grok-voice-agent
     litellm_params:
-      model: openai/gpt-4o-realtime-preview-2024-10-01
+      model: openai/gpt-realtime-2.1
       api_key: os.environ/OPENAI_API_KEY
     model_info:
       mode: realtime
@@ -72,9 +78,8 @@ async def test_proxy():
     
     async with websockets.connect(
         url,
-        extra_headers={
+        additional_headers={
             "Authorization": "Bearer sk-<your-litellm-api-key>",  # Your LiteLLM proxy key
-            "OpenAI-Beta": "realtime=v1"
         }
     ) as ws:
         # First event from the server is session.created
@@ -121,7 +126,6 @@ const url = "ws://0.0.0.0:4000/v1/realtime?model=grok-voice-agent";
 const ws = new WebSocket(url, {
     headers: {
         "Authorization": "Bearer sk-<your-litellm-api-key>",
-        "OpenAI-Beta": "realtime=v1",
     },
 });
 
@@ -145,7 +149,7 @@ ws.on("open", function open() {
     ws.send(JSON.stringify({
         type: "response.create",
         response: {
-            modalities: ["text"],
+            output_modalities: ["text"],
             instructions: "Please assist the user."
         }
     }));
@@ -172,7 +176,7 @@ xAI 的 Grok Voice Agent 与 OpenAI 的 Realtime API 存在一些差异：
 | 功能 | xAI | OpenAI | LiteLLM 处理方式 |
 |---------|-----|--------|------------------|
 | WebSocket URL | `wss://api.x.ai/v1/realtime` | `wss://api.openai.com/v1/realtime` | ✅ 自动配置 |
-| 模型 | `grok-voice-latest` | `gpt-4o-realtime-preview` | ✅ 通过模型前缀 |
+| 模型 | `grok-voice-latest` | `gpt-realtime-2.1` | ✅ 通过模型前缀 |
 | 音频格式 | PCM (8-48kHz), μ-law, A-law | PCM16 24kHz mono | ✅ 兼容 |
 
 LiteLLM 会自动配置 xAI 端点、设置认证头（不会向 xAI 发送 `OpenAI-Beta` 头），并管理 WebSocket 连接。除此之外没有任何 xAI 特有的处理：Voice Agent API 与 OpenAI 兼容，连接建立时同样会发出 `session.created` 事件，与 OpenAI 一致。音频响应以 `response.output_audio.delta` 流式返回，对应的转写文本则通过 `response.output_audio_transcript.delta` 传输。

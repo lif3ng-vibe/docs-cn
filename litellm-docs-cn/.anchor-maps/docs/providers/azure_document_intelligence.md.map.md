@@ -15,6 +15,7 @@
 ### Image Documents | 图片文档 | 图片文档
 ### Base64 Encoded Documents | Base64 编码文档 | base64-编码文档
 ## Response Format | 响应格式 | 响应格式
+## Markdown Output | Markdown 输出 | markdown-输出
 ## Async Support | 异步支持 | 异步支持
 ## Cost Tracking | 成本追踪 | 成本追踪
 ## Additional Resources | 更多资源 | 更多资源

@@ -27,7 +27,8 @@ name: Repo request（任意需求：提案→continue→执行）
 #   job 级 timeout
 # - Push 权限预检（仅执行阶段）：workflow 文件推送需 fine-grained PAT 的 Workflows
 #   写权限，先验证再烧 token；临时预检文件会被 GitHub 注册成 workflow，故必须是合法
-#   且仅 workflow_dispatch 的空壳，加减两 commit 后 PR diff 净值为零
+#   且仅 workflow_dispatch 的空壳。预检通过后临时提交 reset 丢弃 + force-with-lease 重写
+#   远端（issue #41）——不再沉淀「加/移除」一对垃圾提交，PR diff 净值为零
 # - 硬超时 timeout-minutes: 350（GitHub job 上限 360，留余量）。到点强杀整 job：失败回帖走
 #   scripts/ci-fail-reply.mjs 归因（RUN_STARTED 已运行时长 ≥340 分钟且退出码未及写入 → 判
 #   「硬超时」，issue #31——旧版内联脚本 set -u 下读未写入的 CLAUDE_CODE 先崩，零回帖），
@@ -243,8 +244,8 @@ jobs:
           git push origin "$BRANCH"
           # 第二关：workflow 文件推送（需求可能合法涉及 .github/workflows，fine-grained PAT
           # 需 Workflows: Read and write）。注意临时文件会被 GitHub 注册成 workflow（点前缀名
-          # 不豁免），内容必须是合法且只在 workflow_dispatch 触发的空壳。加减两个 commit 后
-          # PR diff 净值为零
+          # 不豁免），内容必须是合法且只在 workflow_dispatch 触发的空壳。预检通过后临时提交
+          # reset 丢弃不入历史，PR diff 净值为零
           cat > .github/workflows/.push-preflight.yml <<'EOF'
           name: push-preflight (temp, 随后移除)
           on:
@@ -258,10 +259,14 @@ jobs:
           git add .github/workflows/.push-preflight.yml
           git commit -q -m "ci: push 权限预检临时文件（随后移除）"
           if git push origin "$BRANCH" 2>/tmp/preflight-err.log; then
-            git rm -q .github/workflows/.push-preflight.yml
-            git commit -q -m "ci: 移除 push 预检临时文件"
-            git push -q origin "$BRANCH"
-            echo "✅ push 预检通过：普通内容与 workflow 文件均可推送"
+            # 预检通过后直接丢弃临时提交（issue #41 方案1）：reset 回预检前 tip，远端
+            # force-with-lease 重写——此刻远端 tip 就是本 run 刚推的临时提交（第一关已把
+            # HEAD~1 推上远端），并发组全局串行无并行竞写，lease 再兜防竞态一层。临时提交
+            # 从未沉淀进分支历史，不再产生「加/移除」垃圾提交对。已知边界：lease 不匹配等
+            # 极端 force 失败会让本步失败、走预检失败回帖（文案仍指向凭据，误导排查概率极低）
+            git reset -q --hard HEAD~1
+            git push -q --force-with-lease origin "$BRANCH"
+            echo "✅ push 预检通过：普通内容与 workflow 文件均可推送（临时提交已丢弃，历史零污染）"
           else
             echo "::error::Push 预检失败——凭据推不了 workflow 文件。原始报错："
             cat /tmp/preflight-err.log

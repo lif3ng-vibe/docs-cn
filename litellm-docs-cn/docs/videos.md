@@ -289,6 +289,10 @@ curl --location 'http://localhost:4000/v1/videos' \
 --header 'custom-llm-provider: azure'
 ```
 
+### 自定义视频提供商
+
+LiteLLM 未内置的视频后端（自研模型、区域性提供商），可以通过在 `custom_provider_map` 中以自己的提供商名称注册一个 `BaseVideoConfig` 子类来接入——`custom_provider_map` 正是存放对话与图像 `CustomLLM` 处理器的同一份列表。创建、状态、内容与列表各路由都会解析到它。类的写法、配置与 curl 示例参见 [自定义 API 服务器：视频生成](./providers/custom_llm_server.md#anthropic-v1messages)。
+
 ### 角色、编辑与扩展端点
 
 LiteLLM 代理还支持以下与 OpenAI 兼容的视频路由：

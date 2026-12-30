@@ -86,6 +86,18 @@ LiteLLM 会把 `0.000415` 和 `1874` 记到发起调用的密钥、团队与用�
 
 流式目标也能正常工作，因为响应头先于响应体到达。如果目标服务要等流式传输结束后才知道最终成本，就无法通过这套约定上报，因为那时响应头早已发出。
 
+## 命名操作
+
+目标服务还可以声明自己运行的是哪个 GenAI 操作，这样它的追踪记录就不会都显示为 `chat`：
+
+```
+x-litellm-operation-name: retrieval
+```
+
+当 OpenTelemetry 追踪遵循 GenAI 语义约定时（`OTEL_SEMCONV_STABILITY_OPT_IN=gen_ai_latest_experimental` 或 `LITELLM_OTEL_V2=1`），LiteLLM 会把它用于 `gen_ai.operation.name` 和 span 名称。操作名请从 [OpenTelemetry GenAI 约定](https://opentelemetry.io/docs/specs/semconv/gen-ai/gen-ai-spans/)中选取，例如 `retrieval`、`embeddings`、`execute_tool` 或 `invoke_agent`。无法识别的名称会被忽略，并在代理日志中记录一条警告。
+
+没有这个响应头时，定义在 `pass_through_endpoints` 下的路由会标注为 `litellm.passthrough`。LiteLLM 内置的提供商路由，例如 `/anthropic` 和 `/openai`，保持它们如今的标注不变。
+
 ## 读回这些值
 
 上游响应头会原样透传给调用方客户端，因此调用方看到的 `x-litellm-response-cost` 与通用 API 返回的格式一致。LiteLLM 在返回时还会附加 `x-litellm-call-id`，对账单个请求时，用它与花费日志进行匹配。

@@ -1,3 +1,9 @@
+---
+title: "LiteLLM AI 网关上的 Amazon Nova API"
+sidebar_label: "Amazon Nova"
+description: "通过 Python SDK 或 AI 网关调用 Amazon Nova Micro、Lite、Pro 与 Premier，支持流式、工具调用以及按请求设置 temperature 或 top_p。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

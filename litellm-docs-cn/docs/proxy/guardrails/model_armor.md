@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 网关上的 Google Model Armor 防护栏"
+sidebar_label: "Google Cloud Model Armor"
+description: "在 LiteLLM AI 网关上套用 Google Cloud Model Armor 模板来净化或拦截提示词与响应，包括文档与文件扫描。"
+---
+
 import Image from '@theme/IdealImage';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -46,7 +52,29 @@ guardrails:
 - `post_call` 在 LLM 调用**之后**对**输出**运行
 - `pre_mcp_call` 在 MCP 工具调用**之前**对**输入**运行
 - `during_mcp_call` 与 MCP 工具调用**并行**对**输入**运行
+- `post_mcp_call` 在 MCP 工具调用**之后**、客户端或模型看到结果之前，对工具**结果**运行
 - `logging_only` 扫描已记录的请求与完整响应，既不拦截也不修改返回给客户端的响应
+
+#### 扫描 MCP 工具结果
+
+添加 `post_mcp_call` 即可扫描 MCP 工具的返回内容。在工具结果回到 MCP 客户端或进入模型上下文之前，LiteLLM 会把结果文本（包括 `structuredContent` 中的字符串值）发送给模板的 `sanitizeModelResponse` 端点。
+
+```yaml
+guardrails:
+  - guardrail_name: model-armor-mcp-output
+    litellm_params:
+      guardrail: model_armor
+      mode: [post_call, post_mcp_call]
+      template_id: "your-template-id"
+      project_id: "your-project-id"
+      location: "us-central1"
+      mask_response_content: true
+      fail_on_error: true
+```
+
+当 Model Armor 标记该结果时，原始结果不会被返回。`/mcp` 上的 MCP 客户端会收到一个 `isError: true`、文本为 "Response blocked by Model Armor" 的工具结果；`/mcp-rest/tools/call` 返回 HTTP 400；在 `/v1/responses` 或 `/v1/chat/completions` 上配合 `litellm_proxy` MCP 工具时，模型收到的是工具失败，而不是该结果。设置 `mask_response_content: true` 后，如果结果只命中去标识化（de-identify）模板，返回的会是 Model Armor 净化后的文本，敏感值已被替换。命中发生在 `structuredContent` 的键上或值为非字符串时无法改写，因此会改为拦截该结果。如果 Model Armor API 出错，`fail_on_error: true`（默认值）会扣留结果，在 `/mcp` 上表现为 `isError: true` 的工具结果，在 `/mcp-rest/tools/call` 上表现为 HTTP 500；`fail_on_error: false` 则不扫描直接返回结果。设为 `default_on: false` 时，只有请求体中指名该防护栏、或密钥/团队携带该防护栏的请求才会执行扫描。只扫描文本，因此工具结果中的图片、音频和内嵌资源原样通过。
+
+工具结果过大、Model Armor 无法完整扫描时，在 `post_mcp_call` 上按 Model Armor 错误处理，是否扣留由 `fail_on_error` 决定。
 
 #### 只观测不拦截
 
@@ -67,7 +95,9 @@ guardrails:
 
 对于通过代理发起且成功的 Chat Completions、Responses 与 Messages 调用，该模式会扫描已记录的请求与响应文本，并在 `guardrail_information` 中记录 `success`、`guardrail_flagged` 或 `guardrail_failed_to_respond`。判定结果可在 Request Logs 或 Guardrails Monitor Logs 标签页中查看。命中结果与 Model Armor 错误都不会拦截请求，也不会改变返回给客户端的响应。对流式请求，LiteLLM 会照常转发分块，不会等待完整响应扫描完成。
 
-该模式不提供只扫描输入或只扫描输出的选项，也不会扫描工具调用参数与内联文档。需要[文档与文件扫描](#文档与文件扫描)时，请改用 `pre_call` 或 `during_call`。
+`logging_only` 发送给 Model Armor 的内容与 `pre_call` 和 `post_call` 在同一请求上发送的内容相同，因此其判定结果与强制执行时给出的结果一致。提示词扫描只覆盖最新的一条用户消息，因此对话中较早的一轮被命中不会让之后每个请求都被命中，而最新消息是工具结果的提示词不会得到提示词判定。响应扫描覆盖回复文本及其工具调用，因此只包含工具调用的回复同样会被扫描。设置了 `scan_only_tool_results` 的防护栏仍然只扫描已记录的文本。
+
+该模式不提供只扫描输入或只扫描输出的选项，内联文档不会被扫描。需要[文档与文件扫描](#文档与文件扫描)时，请改用 `pre_call` 或 `during_call`。
 
 ### 2. 启动 LiteLLM 网关
 
@@ -145,7 +175,7 @@ LiteLLM 能识别携带内联 `file_data`（base64 data URI 或原始 base64）�
 - `api_key` - str - Google Cloud 服务账号凭据（使用 ADC 时可不填）
 - `api_base` - str - 自定义 Model Armor API 端点（可选）
 - `default_on` - bool - 是否默认运行该防护栏。默认为 `false`。
-- `mode` - Union[str, list[str]] - 运行防护栏所需的模式。支持 `pre_call`、`during_call`、`post_call`、`pre_mcp_call`、`during_mcp_call` 和 `logging_only`。
+- `mode` - Union[str, list[str]] - 运行防护栏所需的模式。支持 `pre_call`、`during_call`、`post_call`、`pre_mcp_call`、`during_mcp_call`、`post_mcp_call` 和 `logging_only`。
 
 ### Model Armor 专属参数
 

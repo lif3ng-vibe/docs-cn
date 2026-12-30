@@ -1,3 +1,7 @@
+---
+displayed_sidebar: tutorialSidebar
+---
+
 # 文件管理
 
 ## 在 config.yaml 中用 `include` 引入外部 YAML 文件

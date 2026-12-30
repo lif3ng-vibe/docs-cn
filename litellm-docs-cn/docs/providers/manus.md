@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 上的 Manus Agents API：Responses API"
+sidebar_label: "Manus"
+description: "通过 Responses API 用 manus-1.6、manus-1.6-lite 或 manus-1.6-max 创建 Manus 智能体任务，轮询直至完成，并上传文件进行分析。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

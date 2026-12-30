@@ -1,13 +1,13 @@
 # 流式响应与异步补全
 
-- [流式响应](#流式响应)
-- [异步补全](#异步补全)
+- [流式响应](https://docs.litellm.ai/docs/../src/pages/stream#流式响应)
+- [异步补全](https://docs.litellm.ai/docs/../src/pages/stream#异步补全)
 
 ## 流式响应
 LiteLLM 支持向 completion 函数传入 `stream=True` 参数，以流式返回模型响应。
 ### 用法
 ```python
-response = completion(model="gpt-3.5-turbo", messages=messages, stream=True)
+response = completion(model="{{openai_small}}", messages=messages, stream=True)
 for chunk in response:
     print(chunk['choices'][0]['delta'])
 
@@ -24,7 +24,7 @@ import asyncio
 async def test_get_response():
     user_message = "Hello, how are you?"
     messages = [{"content": user_message, "role": "user"}]
-    response = await acompletion(model="gpt-3.5-turbo", messages=messages)
+    response = await acompletion(model="{{openai_small}}", messages=messages)
     return response
 
 response = asyncio.run(test_get_response())
@@ -47,7 +47,7 @@ import os
 
 os.environ["OPENAI_API_KEY"] = ""
 
-response = completion(model="gpt-3.5-turbo", messages=messages, stream=True, stream_options={"include_usage": True})
+response = completion(model="{{openai_small}}", messages=messages, stream=True, stream_options={"include_usage": True})
 for chunk in response:
     print(chunk['choices'][0]['delta'])
 ```
@@ -59,7 +59,7 @@ curl https://0.0.0.0:4000/v1/chat/completions \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer $OPENAI_API_KEY" \
   -d '{
-    "model": "gpt-4o",
+    "model": "{{openai_large}}",
     "messages": [
       {
         "role": "system",

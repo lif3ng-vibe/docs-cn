@@ -11,3 +11,4 @@ LLM response Blocked | LLM 响应被拦截 | llm-响应被拦截
 6. Sending User Information to Zscaler AI Guard (Optional) | 6. 向 Zscaler AI Guard 发送用户信息（可选） | 6-向-zscaler-ai-guard-发送用户信息可选
 7. Using a Custom Zscaler AI Guard Policy (Optional) | 7. 使用自定义 Zscaler AI Guard 策略（可选） | 7-使用自定义-zscaler-ai-guard-策略可选
 8. Set Custom Zscaler AI Guard Policy on Litellm Team OR Key Metadata (Optional) | 8. 在 LiteLLM 团队或密钥元数据上设置自定义 Zscaler AI Guard 策略（可选） | 8-在-litellm-团队或密钥元数据上设置自定义-zscaler-ai-guard-策略可选
+9. Streaming Responses (Optional) | 9. 流式响应（可选） | 9-流式响应可选

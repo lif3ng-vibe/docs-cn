@@ -31,3 +31,4 @@ Output parsing | 输出解析 | 输出解析
 Ad Hoc Recognizers | Ad Hoc 识别器 | ad-hoc-识别器
 Define ad-hoc recognizer on your LiteLLM config.yaml | 在 LiteLLM config.yaml 中定义 Ad Hoc 识别器 | 在-litellm-configyaml-中定义-ad-hoc-识别器
 Logging Only | 仅在日志中掩码（Logging Only） | 仅在日志中掩码logging-only
+Tool call arguments | 工具调用参数 | 工具调用参数

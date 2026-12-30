@@ -7,6 +7,8 @@ import TabItem from '@theme/TabItem';
 
 如果你想**代理某个提供商的全部模型，又不想在 config.yaml 里逐个定义**，就可以用这个方式。
 
+对于 `claude-newfamily-5` 这类全新的裸模型 ID，[回退泛化（fallback generalizations）](./fallback_generalizations.md)可以推断出其提供商，用于虚拟密钥的 `provider/*` 访问检查。路由规则不会补上定价，也不会绕过密钥权限。
+
 ## 第 1 步：定义特定提供商的路由
 
 <Tabs>
@@ -140,5 +142,32 @@ curl http://localhost:4000/v1/chat/completions \
 </TabItem>
 </Tabs>
 
+
+## [仅 PROXY] 团队级通配优先
+
+团队可以[添加自己的通配部署](/docs/proxy/team_model_add)，使用团队自己的凭据，让该团队的密钥走团队的提供商账号。当同时存在同模式的代理级通配时，团队的部署服务该团队的密钥，代理级的部署服务其余所有密钥。两者永远不会一起参与负载均衡；没有自己匹配通配的团队则回退到代理级的那个。
+
+```yaml
+model_list:
+  # Proxy-wide: serves keys that have no team-scoped openrouter/* deployment
+  - model_name: openrouter/*
+    litellm_params:
+      model: openrouter/*
+      api_key: os.environ/SHARED_OPENROUTER_API_KEY
+```
+
+```bash
+# Team-scoped: serves keys that belong to this team, with the team's own credentials
+curl -X POST 'http://0.0.0.0:4000/model/new' \
+  -H 'Authorization: Bearer $LITELLM_MASTER_KEY' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model_name": "openrouter/*",
+    "litellm_params": {"model": "openrouter/*", "api_key": "<team-openrouter-key>"},
+    "model_info": {"team_id": "<team-id>"}
+  }'
+```
+
+`x-litellm-model-id` 响应头会标出服务该请求的部署：用团队密钥发起的调用返回团队部署的 id，用其他任何密钥发起的调用返回代理级部署的 id。
 
 ## [[仅 PROXY] 控制通配模型的访问权限](/docs/proxy/model_access#进阶模型访问组)

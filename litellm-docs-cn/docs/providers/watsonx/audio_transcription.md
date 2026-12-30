@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 搭配 IBM watsonx.ai 语音转写"
+sidebar_label: "WatsonX 语音转写"
+description: "通过 LiteLLM 的 /v1/audio/transcriptions，在 IBM watsonx 上用 Whisper 模型转写音频，可在 Python SDK 或配置 config.yaml 的 AI 网关中使用。"
+---
+
 # WatsonX 语音转写
 
 ## 概览

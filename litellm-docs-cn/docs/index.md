@@ -1,4 +1,5 @@
 ---
+keywords: [litellm overview, litellm documentation, getting started with litellm]
 id: index
 title: 入门
 sidebar_label: 快速上手
@@ -9,6 +10,8 @@ import TabItem from '@theme/TabItem';
 import NavigationCards from '@site/src/components/NavigationCards';
 import LiteLLMFlow from '@site/src/components/LiteLLMFlow';
 import QuickStartBox from '@site/src/components/QuickStartBox';
+import ThemedVideo from '@site/src/components/ThemedVideo';
+import GitHubSourceCard from '@site/src/components/GitHubSourceCard';
 
 <LiteLLMFlow copyCommand={false} agentPrompt={false} />
 
@@ -23,6 +26,23 @@ import QuickStartBox from '@site/src/components/QuickStartBox';
 
 [![PyPI](https://img.shields.io/pypi/v/litellm.svg)](https://pypi.org/project/litellm/)
 [![GitHub Stars](https://img.shields.io/github/stars/BerriAI/litellm?style=social)](https://github.com/BerriAI/litellm)
+
+<GitHubSourceCard
+  items={[
+    {
+      title: 'GitHub 上的 LiteLLM',
+      path: 'BerriAI/litellm',
+      description: '浏览 Python SDK 与 AI 网关的源代码、发布版本与 issue 追踪。',
+      href: 'https://github.com/BerriAI/litellm',
+    },
+    {
+      title: '网关 Docker Compose',
+      path: 'docker-compose.quickstart.yml',
+      description: '查看带 Postgres 与管理界面的自托管快速上手 Compose 部署栈。',
+      href: 'https://github.com/BerriAI/litellm/blob/main/litellm/deploy/docker/docker-compose.quickstart.yml',
+    },
+  ]}
+/>
 
 ---
 
@@ -40,7 +60,15 @@ uv add litellm
 
 安装方式、包选择与可选依赖详见 [LiteLLM Core](https://docs.litellm.ai/docs/litellm_core)。已安装的 `litellm` 保持现有依赖默认值不变
 
-要部署带管理界面的完整 AI 网关（Proxy），请参考[快速上手](./proxy/docker_quick_start.md)：它以容器方式运行，无需任何 Python 环境。若想改从 CLI 运行，参见[网关快速上手](./learn/gateway_quickstart.md)。
+要部署带管理界面的完整 AI 网关（Proxy），请参考[快速上手](./proxy/docker_quick_start.md)：它以容器方式运行，无需任何 Python 环境。若想改从 CLI 运行，参见 [CLI 快速上手](./proxy/quick_start.md)。
+
+要让 Claude Code 帮你把网关配置好，先安装 LiteLLM setup skill，然后在 Claude Code 中输入 `/litellm-setup`：
+
+```shell
+npx skills add BerriAI/litellm -g
+```
+
+该 skill 会询问你想要哪些提供商与模型，用 uv 或 Docker 安装网关，写好配置与密钥，启动服务，并以一次测试对话补全收尾。
 
 ---
 
@@ -205,7 +233,7 @@ print(response.choices[0].message.content)
 📖 [完整输出格式参考 →](/docs/completion/output)
 
 :::tip[在 Colab 中打开]
-<a target="_blank" href="https://colab.research.google.com/github/BerriAI/litellm/blob/main/cookbook/liteLLM_Getting_Started.ipynb">
+<a target="_blank" href="https://colab.research.google.com/github/BerriAI/litellm/blob/89a6b5fbb26b632ef0faf633b0d3cf317d73deaa/cookbook/liteLLM_Getting_Started.ipynb">
 <img src="https://colab.research.google.com/assets/colab-badge.svg" alt="在 Colab 中打开"/>
 </a>
 :::
@@ -338,7 +366,13 @@ litellm.completion(
 
 代理服务器是自托管的 OpenAI 兼容网关：任何原本对接 OpenAI 的客户端都能直接使用代理，代码无需改动。
 
-![LiteLLM 代理仪表板](https://github.com/BerriAI/litellm/assets/29436595/47c97d5e-b9be-4839-b28c-43d7f4f10033)
+<ThemedVideo
+  src={require('../img/gateway_dashboard_loop.mp4')}
+  dark={require('../img/gateway_dashboard_loop_dark.mp4')}
+  poster={require('../img/gateway_dashboard_loop_poster.png')}
+  darkPoster={require('../img/gateway_dashboard_loop_poster_dark.png')}
+  title="LiteLLM 管理界面：带预算的虚拟密钥、按模型统计的每日花费，以及含成本的请求日志"
+/>
 
 #### 第 1 步：启动代理
 
@@ -396,7 +430,7 @@ print(response.choices[0].message.content)
 使用 **`/utils/transform_request`** 可以查看 LiteLLM 实际发送给各提供商的请求内容。排查提示词格式、请求头问题或特定提供商参数时非常有用。
 :::
 
-🔗 [交互式 API 浏览器（Swagger）→](https://docs.litellm.ai/api-reference/)
+🔗 [API 参考 →](https://docs.litellm.ai/api-reference/)
 
 ---
 

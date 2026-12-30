@@ -30,7 +30,7 @@ const PROMPTS = {
     title: '在本地运行 LiteLLM 网关',
     text: `帮我在本地运行 LiteLLM 网关。先阅读 ${DOCS}/docs/proxy/docker_quick_start.md，然后：
 1. 确认 Docker Compose v2 已安装并正在运行，且端口 4000 空闲。
-2. 新建 litellm-gateway 目录，下载 https://github.com/BerriAI/litellm/raw/main/docker/docker-compose.quickstart.yml，并创建 .env：LITELLM_MASTER_KEY 与 LITELLM_SALT_KEY 均为 "sk-" 加上 openssl rand -hex 32 的输出，POSTGRES_PASSWORD 设为 openssl rand -hex 24 的输出。把 .env 加入 .gitignore，绝不打印这些值。
+2. 新建 litellm-gateway 目录，下载 https://github.com/BerriAI/litellm/raw/main/litellm/deploy/docker/docker-compose.quickstart.yml，并创建 .env：LITELLM_MASTER_KEY 与 LITELLM_SALT_KEY 均为 "sk-" 加上 openssl rand -hex 32 的输出，POSTGRES_PASSWORD 设为 openssl rand -hex 24 的输出。把 .env 加入 .gitignore，绝不打印这些值。
 3. 运行 docker compose -f docker-compose.quickstart.yml up -d，并轮询 http://localhost:4000/health/readiness，直到数据库显示已连接。
 4. 问我要接入哪个提供商与模型，用 master key 通过 POST /model/new 添加，从我 shell 的环境变量读取提供商 API 密钥且不回显。
 5. 验证：GET /v1/models 列出该模型，POST /v1/chat/completions 能返回回复。
@@ -47,20 +47,22 @@ const PROMPTS = {
   },
   'lens-claude-code': {
     title: '在 Lens 中配置 Claude Code 追踪',
-    text: `把这台机器配置为把我的 Claude Code 会话发送到 LiteLLM Lens。先阅读 ${DOCS}/docs/proxy/lens/coding-agents.md 与 ${DOCS}/docs/proxy/lens/deployment.md。
-1. 向我要 Lens > Traces > Set up tracing 中的完整 Traces 端点和一个 Agent 名称（默认 claude-code）。保留已有的 /lens-ingest 前缀，且只包含一次 /v1/traces。把结尾的 /v1/traces 替换为 /v1/logs 即得日志端点。从已有环境变量或终端隐藏输入中读取我的专用追踪密钥。绝不让我把密钥粘贴到对话里、打印它或提交到仓库。
-2. 确认追踪已启用，且 Lens 服务能在 /v1/logs 接收 Claude 对话日志。如果需要升级，先向我说明再改我的本地设置。
-3. 说明哪些会话内容会被发送到我的 Lens 服务。按指南配置 Claude 内置的 OTLP 追踪与日志导出器及内容开关，把它们合并进我用户级 ~/.claude/settings.json 的 env 对象，保留其他设置与资源属性。凭据只放在私有用户配置里。使用 lens.session.capture=true 和我选定的 gen_ai.agent.name。不要安装插件或辅助工具，不要改动我的 Claude 订阅/API 登录或模型端点，也不要启用可选的原始 API 请求体导出。
-4. 提示我重启 Claude Code，然后完成一个用到工具的小提示词。在 Lens > Traces > Conversation 中以我选定的 Agent 名称核对新追踪，确认其中包含提示词、工具活动与助手回复。这些事件属于 Lens，而不是普通的请求 Logs 页面。如有内容缺失或导出报错，如实报告，不要声称配置成功。
-5. 在隐藏凭据的前提下给我看配置改动，解释如何暂停遥测，并指出指南中描述的采集限制。`,
+    text: `用 LiteLLM Lens 的 Claude Code 插件，把这台机器配置为在 LiteLLM Lens 中记录我的 Claude Code 会话。先阅读 ${DOCS}/docs/proxy/lens/coding-agents.md。
+1. 确认 python3 在 PATH 中，且这台机器运行 macOS 或 Linux。若二者缺一，停下并如实告知，不要改配别的东西。
+2. 查明我的 Claude Code 模型调用是否经由 LiteLLM 网关：检查 shell 与 ~/.claude/settings.json 的 env 对象中的 ANTHROPIC_BASE_URL 与 ANTHROPIC_AUTH_TOKEN。如果是，就用那个网关地址和同一把密钥；否则向我要我的 Lens 地址（如 http://localhost:4318），保留已有的 /lens-ingest 前缀，并从 LITELLM_TRACING_KEY 读取我的专用 Lens 追踪密钥。绝不让我把密钥粘贴到对话里、打印它或提交到仓库。如果我没有追踪密钥，让我在 Lens Developer 视图的 Agents > Connect agent 里选择 Standalone Lens 并创建一个。
+3. 说明该插件会把我的输入提示词、Claude Code 的回复、工具参数与工具输出发送到我的 Lens 服务。
+4. 运行 claude plugin marketplace add BerriAI/litellm-lens-plugins，然后运行 claude plugin install litellm-lens@berriai-lens --config lens_url=<地址> --config lens_key="$<存放密钥的变量>"。如果 litellm-lens@berriai-lens 已安装，先运行 claude plugin uninstall litellm-lens@berriai-lens，因为重复安装不会更新已保存的地址与密钥。不要改动我的 Claude 订阅/API 登录或模型端点。
+5. 该插件在 CLAUDE_CODE_ENABLE_TELEMETRY 与 CLAUDE_CODE_ENHANCED_TELEMETRY_BETA 同时设置时不会发送任何数据。如果 shell 或 ~/.claude/settings.json 里两者都已设置，告诉我并询问是否移除；在我答复之前不要动它们。
+6. 运行 claude -p "Reply with exactly: Lens plugin check."，然后让我重启已打开的 Claude Code 会话，并在 Lens 的 Traces 里确认出现了名为 claude-code 的 Agent 追踪，其中包含提示词、回复与模型调用。如果没有出现，读取 ~/.claude/plugins/data/litellm-lens-berriai-lens 下的 last_error.txt 并如实报告，不要声称配置成功。
+7. 在隐藏凭据的前提下给我看改动，并说明 claude plugin uninstall litellm-lens@berriai-lens 会停止记录。`,
   },
   'lens-codex': {
     title: '在 Lens 中配置 Codex 追踪',
-    text: `为我的本地 Codex 桌面版或 CLI 会话配置 LiteLLM Lens 追踪。先阅读 ${DOCS}/docs/proxy/lens/coding-agents.md 与 https://github.com/BerriAI/litellm-lens-codex-integration/blob/main/README.md。
+    text: `为我的本地 Codex 桌面版或 CLI 会话配置 LiteLLM Lens 追踪。先阅读 ${DOCS}/docs/proxy/lens/coding-agents.md 与 https://github.com/BerriAI/litellm-lens-plugins/blob/main/codex/README.md。
 1. 核对这台机器的操作系统与 Python 版本是否满足该集成当前的先决条件。如果不支持自动安装，请说明限制，不要编造安装步骤。
-2. 向我要 Lens > Traces > Set up tracing 中的完整 Traces 端点和一个 Agent 名称。安装程序会在其 Lens ingestion URL 提示处接受该端点，并在存在时保留 /lens-ingest。按文档中的 Terminal 安装方式操作，让我能在隐藏输入中输入专用追踪密钥并确认开启记录。绝不让我把密钥粘贴到对话里、打印它或提交到仓库。
+2. 在 Lens Developer 视图的 Agents > Connect agent > Standalone Lens > Set up manually 中向我要完整 Traces 端点和一个 Agent 名称。安装程序会在其 Lens ingestion URL 提示处接受该端点，并在存在时保留 /lens-ingest。按文档中的 Terminal 安装方式操作，让我能在隐藏输入中输入专用追踪密钥并确认开启记录。绝不让我把密钥粘贴到对话里、打印它或提交到仓库。
 3. 按 README 的 From Terminal 说明安装或更新官方 BerriAI 集成。尽量复用已有安装，并保留我的 Codex 认证、模型配置与无关钩子。说明会记录哪些内容；只有新捕获的活动才会被导出。
-4. 提示我开一个新的 Codex 对话，完成一个用到工具的小提示词。在 Lens > Traces > Conversation 中以我选定的 Agent 名称核对它的追踪，确认包含提示词、工具结果与助手回复。如果没出现，检查该集成的状态与待上传队列；仅完成安装并不能证明采集生效。
+4. 提示我开一个新的 Codex 对话，完成一个用到工具的小提示词。在 Lens > Traces 的 Thread 视图中以我选定的 Agent 名称核对它的追踪，确认包含提示词、工具结果与助手回复。如果没出现，检查该集成的状态与待上传队列；仅完成安装并不能证明采集生效。
 5. 在隐藏凭据的前提下给我看改动，解释如何用 lens-setup 暂停记录，并总结该集成的采集限制。`,
   },
   enterprise: {
@@ -109,26 +111,26 @@ const PROMPTS = {
 2. 按指南对该客户端（Claude Code、Claude Desktop 或 Codex）的说明添加 LiteAdmin MCP 服务器。写入前先给我看改动。
 3. 验证：通过 MCP 工具列出网关的模型与我的团队，然后停下问我需要改什么。`,
   },
-  liteagents: {
-    title: '在我的某个 Agent 上试用 LiteAgents',
-    text: `帮我试用 LiteAgents，一个无需重写 Agent 即可切换 Agent 框架（harness）的预览版 SDK。先阅读 https://github.com/BerriAI/liteagents/blob/main/docs/getting-started.md 与 https://github.com/BerriAI/liteagents/blob/main/cookbook/recipes/10_harness_switch.py 中的 harness 切换示例，然后：
-1. 在独立的虚拟环境中安装入门指南所指名的预览版本。
-2. 问我要移植哪个 Agent、用哪个模型。如果我运行着 LiteLLM 网关，用从环境变量读取的虚拟密钥把模型指向它。
-3. 把该 Agent 移植为 LiteAgents profile，保留它的工具与 MCP 连接，并运行一个任务。
-4. 只把 harness 字段改为第二个框架，运行同一任务，并把两个结果并排给我看。`,
+  sdk_agents: {
+    title: '用 LiteLLM SDK 运行一个 Agent',
+    text: `帮我用 litellm.agent() 运行一个 Agent，它是 LiteLLM Python SDK 的一部分。先阅读 ${DOCS}/docs/harness.md、${DOCS}/docs/harness/quickstart.md 与 ${DOCS}/docs/harness/supported.md，然后：
+1. 检查本项目的 Python 环境与已安装的 harness 运行时。用项目的包管理器安装 litellm 以及我所选 harness 的依赖。
+2. 问我要用哪个任务、工作区与模型。环境里有时复用 LITELLM_PROXY_API_BASE 与 LITELLM_PROXY_API_KEY；绝不打印凭据或把它们写进代码。
+3. 用 litellm.agent()、Harness 枚举和显式 sandbox 写一个小脚本。运行任务前先解释所选的沙箱与权限。添加自定义工具或其他可选功能前，先检查 agent_capabilities()。
+4. 运行任务并展示它的结果、停止原因、用量与成本。后续追问轮次给出 agent_session() 链接，实时事件给出 stream=True。`,
   },
 };
 
-const GATEWAY_COMPOSE = `curl -sSLO https://github.com/BerriAI/litellm/raw/main/docker/docker-compose.quickstart.yml
+const GATEWAY_COMPOSE = `curl -sSLO https://github.com/BerriAI/litellm/raw/main/litellm/deploy/docker/docker-compose.quickstart.yml
 printf 'LITELLM_MASTER_KEY=sk-%s\\nLITELLM_SALT_KEY=sk-%s\\nPOSTGRES_PASSWORD=%s\\n' "$(openssl rand -hex 32)" "$(openssl rand -hex 32)" "$(openssl rand -hex 24)" > .env
 docker compose -f docker-compose.quickstart.yml up -d`;
 
 // The one command per system shown in the Quick Start box. The gateway scripts
-// live in the litellm repo: scripts/quickstart.sh and scripts/quickstart.ps1.
+// live in the litellm repo: litellm/scripts/quickstart.sh and litellm/scripts/quickstart.ps1.
 const QUICKSTART = {
   gateway: {
-    mac: 'curl -fsSL https://raw.githubusercontent.com/BerriAI/litellm/main/scripts/quickstart.sh | sh',
-    windows: 'irm https://raw.githubusercontent.com/BerriAI/litellm/main/scripts/quickstart.ps1 | iex',
+    mac: 'curl -fsSL https://raw.githubusercontent.com/BerriAI/litellm/main/litellm/scripts/quickstart.sh | sh',
+    windows: 'irm https://raw.githubusercontent.com/BerriAI/litellm/main/litellm/scripts/quickstart.ps1 | iex',
   },
   sdk: 'uv add litellm',
 };
@@ -146,9 +148,10 @@ const ONE_CLICK = [
   ['Render', 'https://render.com/deploy?repo=https://github.com/BerriAI/litellm', 'https://render.com/images/deploy-to-render-button.svg'],
 ];
 
-const INSTALLER = `curl -fsSL https://raw.githubusercontent.com/BerriAI/litellm/main/scripts/install.sh | sh`;
+const INSTALLER = `curl -fsSL https://raw.githubusercontent.com/BerriAI/litellm/main/litellm/scripts/install.sh | sh`;
 
-const HELM = `helm install litellm oci://ghcr.io/berriai/litellm-helm -f values.yaml`;
+const HELM = `helm upgrade --install litellm oci://ghcr.io/YOUR_ORG/charts/litellm \\
+  --version 1.0.0 --namespace litellm -f values.yaml --wait --timeout 30m`;
 
 // Install options per path. The first entry is the recommended command and is
 // the only one shown up front; the rest sit under "Other ways to install",
@@ -175,16 +178,16 @@ const INSTALLS = {
       {
         id: 'helm',
         label: 'Helm',
-        when: '你部署到 Kubernetes。请搭配部署指南中的 values.yaml 使用。',
+        when: '你部署到 Kubernetes。把 chart 发布到你自己的 OCI registry，并按 Helm 指南准备好 values.yaml。把 YOUR_ORG 替换为你的 registry 命名空间。',
         code: HELM,
-        more: '/docs/proxy/deploy#deploy-with-helm',
+        more: '/docs/proxy/deploy/helm',
       },
       {
         id: 'installer',
         label: '一行命令安装器',
         when: '你想在没有 Docker 的环境下把网关作为本地 CLI 运行（macOS 与 Linux）。它从配置文件启动、不依赖数据库，因此没有虚拟密钥与管理界面。',
         code: INSTALLER,
-        more: 'https://github.com/BerriAI/litellm/blob/main/scripts/install.sh',
+        more: 'https://github.com/BerriAI/litellm/blob/main/litellm/scripts/install.sh',
         moreLabel: '阅读脚本',
       },
     ],
@@ -229,7 +232,7 @@ const TIERS = [
     plus: '包含 SDK 的全部能力，另加',
     items: [
       ['虚拟密钥', '/docs/proxy/virtual_keys'],
-      ['预算与速率限制', '/docs/proxy/users'],
+      ['预算与速率限制', '/docs/proxy/budgets'],
       ['花费追踪', '/docs/proxy/cost_tracking'],
       ['Admin UI', '/docs/proxy/ui'],
       ['负载均衡', '/docs/proxy/load_balancing'],
@@ -332,7 +335,7 @@ completion(model="anthropic/${M.anthropic}", messages=messages)`,
 // it with one small text visual.
 const CARD_GROUPS = [
   {title: '工具与 Agent', ids: ['mcp', 'agents']},
-  {title: '模型与 Agent 框架', ids: ['autorouter', 'liteagents']},
+  {title: '模型与 Agent', ids: ['autorouter', 'sdk_agents']},
   {title: '你的终端与你的 Agent', ids: ['tools', 'liteadmin']},
 ];
 
@@ -385,20 +388,24 @@ const PRODUCT_CARDS = [
     prompt: 'autorouter',
   },
   {
-    id: 'liteagents',
-    product: 'LiteAgents（预览版）',
-    problem: '换用不同的 Agent 框架（harness），保留你的 Agent 代码。',
-    text: '只需替换一个参数，即可在 Deep Agents、Pydantic AI、Claude Agent SDK、Codex 与 OpenCode 之间切换，你的工具与 MCP 连接保持不变。',
+    id: 'sdk_agents',
+    product: 'LiteLLM SDK 中的 Agent',
+    problem: '用一个 API 从 Python 运行 Agent。',
+    text: '使用 litellm.agent() 搭配 Claude Code、Codex、OpenCode、Pi、Deep Agents 或 Tool Loop。选择 harness 与模型、流式输出并追踪成本。已包含在 litellm 包中。',
     visual: {
       type: 'code',
       lang: 'python',
-      code: `ProfileOptions(
-    harness="deepagents",  # or "claude-sdk", "codex", "pydantic-ai"
-    model="my-model",
+      code: `from litellm import agent, Harness, sandbox
+
+result = agent(
+    Harness.CODEX, "Explain this repository.",
+    sandbox=sandbox.local("."),
+    model="litellm_proxy/coder",
+    permissions="read-only",
 )`,
     },
-    to: 'https://docs.litellm.ai/blog/liteagents-sdk',
-    prompt: 'liteagents',
+    to: '/docs/harness',
+    prompt: 'sdk_agents',
   },
   {
     id: 'tools',

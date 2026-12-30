@@ -34,6 +34,7 @@ Set Globally | 全局设置 | 全局设置
 Set Vertex Project & Vertex Location | 设置 Vertex Project 与 Vertex Location | 设置-vertex-project-与-vertex-location
 Gemini Pro | Gemini Pro | gemini-pro
 PayGo / Priority Cost Tracking | PayGo / 优先级成本追踪 | paygo--优先级成本追踪
+Interactions API and Deep Research | Interactions API 与深度研究（Deep Research） | interactions-api-与深度研究deep-research
 Private Service Connect (PSC) Endpoints | Private Service Connect（PSC）端点 | private-service-connectpsc端点
 Usage | 用法 | 用法
 Configuration | 配置 | 配置
@@ -63,6 +64,8 @@ Usage | 用法 | 用法
 2. Create a Fine Tuning Job | 2. 创建微调任务 | 2-创建微调任务
 Labels | 标签 | 标签
 Usage | 用法 | 用法
+Label requests with key, team, org, and project identity | 按密钥、团队、组织与项目身份标记请求 | 按密钥团队组织与项目身份标记请求
+Label Claude requests from request metadata | 从请求元数据标记 Claude 请求 | 从请求元数据标记-claude-请求
 Extra | 补充 | 补充
 Using `GOOGLE_APPLICATION_CREDENTIALS` | 使用 `GOOGLE_APPLICATION_CREDENTIALS` | 使用-google_application_credentials
 Using GCP Service Account | 使用 GCP 服务账号 | 使用-gcp-服务账号

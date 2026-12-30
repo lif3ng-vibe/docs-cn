@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 上的 Crusoe API：Python SDK 与网关"
+sidebar_label: "Crusoe"
+description: "通过 Python SDK 或 AI 网关使用 Crusoe Cloud 上的 DeepSeek V4、Gemma 4 与 NVIDIA Nemotron 模型，支持流式、工具调用以及按 token 设置成本。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

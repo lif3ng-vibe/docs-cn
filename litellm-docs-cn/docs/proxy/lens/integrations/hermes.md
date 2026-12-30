@@ -23,4 +23,4 @@ backends:
     logs: false
 ```
 
-启动一个新的 Hermes 会话并提问。所配置的名称 **research_agent** 会出现在 Lens 中。仅凭 Hermes 内置的诊断遥测，并不包含排查问题所需的对话内容。
+启动一个新的 Hermes 会话并提问。所配置的名称 **research_agent** 会出现在 Lens 中。仅凭 Hermes 内置的诊断遥测，并不包含对话内容。

@@ -257,6 +257,10 @@ curl -i http://localhost:4000/v1/chat/completions \
 </TabItem>
 </Tabs>
 
+### 团队管理员与访问组
+
+团队管理员只有在该访问组中不存在本团队之外的模型时，才能通过 `model_info.access_groups` 把团队模型加入该访问组。本团队自己的组和全新的组名都可以正常使用。如果要加入的组里已有代理级模型或其他团队的模型，会返回 HTTP 403 并附带 `param: "access_groups"`，此时需要改由代理管理员把模型加入该组。对团队管理员来说，`access_groups` 必须是组名列表。保留或移除模型已有的组则始终被允许。
+
 ## 通过 API 管理访问组
 
 :::warning[仅限数据库中的模型]
@@ -425,7 +429,7 @@ curl -X PUT 'http://localhost:4000/access_group/production-models/update' \
 
 ### API 参考：访问组管理
 
-包含全部端点、参数和响应结构的完整 API 文档，参见[访问组管理 API 参考](https://docs.litellm.ai/api-reference/#/model%20management/create_model_group_access_group_new_post)。
+包含全部端点、参数和响应结构的完整 API 文档，参见[访问组管理 API 参考](https://docs.litellm.ai/api-reference/#tag/model~20management/create_model_group_access_group_new_post)。
 
 ## 通过 UI 管理访问组
 

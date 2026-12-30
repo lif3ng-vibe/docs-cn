@@ -1,8 +1,8 @@
 # 托管缓存：api.litellm.ai（已移除）
 
-由 api.litellm.ai 提供的托管缓存（hosted cache）已从 LiteLLM 中移除。`"hosted"` 不是 `Cache(type=...)` 的合法取值，传入它会让缓存没有后端，从而在下一次调用 `completion()` 时抛出 `AttributeError: 'Cache' object has no attribute 'cache'`
+由 api.litellm.ai 提供的托管缓存（hosted cache）已从 LiteLLM 中移除。`"hosted"` 不是 `Cache(type=...)` 的合法取值。
 
-请改用其他受支持的后端：`local`（默认值，内存缓存）、`redis`、`redis-semantic`、`valkey-semantic`、`qdrant-semantic`、`s3`、`gcs`、`azure-blob` 或 `disk`。各后端的配置方法见[缓存：内存、Redis、s3、gcs、Redis 语义缓存、磁盘](./all_caches.md)。下文示例均使用默认的内存缓存。
+请改用其他受支持的后端：`local`（默认值，内存缓存）、`redis`、`redis-semantic`、`valkey-semantic`、`qdrant-semantic`、`s3`、`gcs` 或 `azure-blob`。各后端的配置方法见[缓存：内存、Redis、s3、gcs、Redis 语义缓存](./all_caches.md)。下文示例均使用默认的内存缓存。
 
 ## 快速上手：补全（completion）
 ```python

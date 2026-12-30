@@ -6,6 +6,7 @@ description: LiteLLM 企业版在开源 AI 网关之上加入 SSO、审计日志
 
 import {EnterpriseHero, TierStack} from '@site/src/components/Conversion/Enterprise';
 import {Tiles, SalesBand} from '@site/src/components/Conversion';
+import GitHubSourceCard from '@site/src/components/GitHubSourceCard';
 
 <EnterpriseHero />
 
@@ -15,6 +16,23 @@ import {Tiles, SalesBand} from '@site/src/components/Conversion';
 
 <TierStack />
 
+<GitHubSourceCard
+  items={[
+    {
+      title: '企业版网关模块',
+      path: 'litellm/enterprise',
+      description: '查看在开源网关之上构建的企业版钩子、UI 模块与许可逻辑。',
+      href: 'https://github.com/BerriAI/litellm/tree/main/litellm/enterprise',
+    },
+    {
+      title: '统一网关发布',
+      path: 'BerriAI/litellm/releases',
+      description: '追踪开源版与企业版共用的版本标签、签名容器镜像与变更日志。',
+      href: 'https://github.com/BerriAI/litellm/releases',
+    },
+  ]}
+/>
+
 ## 给组织带来哪些改变
 
 <Tiles size="lg" columns={3} items={[
@@ -23,7 +41,7 @@ import {Tiles, SalesBand} from '@site/src/components/Conversion';
   {icon: 'audit', title: '每一步管理操作都有据可查', text: '密钥、团队与模型变更均有审计日志，保留策略由你的合规团队自行设定。', to: '/docs/proxy/multiple_admins'},
   {icon: 'budget', title: '团队自主管理密钥与预算', text: '团队管理员无需主密钥（master key），即可按项目、标签和模型管理密钥、模型与预算，触及上限前还会收到告警。', to: '/docs/proxy/access_control'},
   {icon: 'secrets', title: '提供商密钥留在你自己的保管库', text: '支持 AWS、Azure、Google、HashiCorp Vault 与 CyberArk 密钥管理器，虚拟密钥（virtual key）自动轮换。', to: '/docs/secret_managers/overview'},
-  {icon: 'support', title: '工程师随时待命', text: '与构建 LiteLLM 的工程师直连专属 Slack 或 Teams 频道，24/7 SLA 响应最快 1 小时。', to: '/docs/enterprise/support'},
+  {icon: 'support', title: '工程师随时待命', text: '与构建 LiteLLM 的工程师共享一个 Slack Connect 频道，可选 24/7 生产支持并附响应时间 SLA。', to: '/docs/enterprise/support'},
 ]} />
 
 <SalesBand source="enterprise-page-mid" title="在你的自有基础设施上跑起来" text="与团队聊聊你的上线计划和安全评审，并以完整许可开启 30 天试用。" />
@@ -53,9 +71,9 @@ import {Tiles, SalesBand} from '@site/src/components/Conversion';
 - **[多租户架构](./proxy/multi_tenant_architecture.md)**。组织、团队、项目与密钥
 - **[项目管理](./proxy/project_management.md)**。按应用或用例给密钥分组，配齐预算、负责人、速率限制、模型白名单与独立的花费视图。参见[界面导览](./proxy/ui_project_management.md)
 - **[基于标签的预算](./proxy/provider_budget_routing.md)**。按自定义标签做预算与花费追踪
-- **[虚拟密钥的按模型预算](./proxy/users.md)**。每个模型、每把密钥都能设不同限额
+- **[虚拟密钥的按模型预算](./proxy/per_model_budgets.md)**。每个模型、每把密钥都能设不同限额
 - **[临时提高预算](./proxy/temporary_budget_increase.md)**。限时上调花费额度，不做永久变更
-- **[软预算邮件告警](./proxy/ui_team_soft_budget_alerts.md)**。在团队触及硬性上限前发出预警
+- **[软预算邮件告警](./proxy/budget_alerts.md#team-soft-budget-alerts)**。在团队触及硬性上限前发出预警
 - **[生成花费报告](./proxy/cost_tracking.md#企业版生成花费报告)**。以编程方式按密钥、团队、标签或模型查询花费
 
 ### 可观测性与合规
@@ -69,7 +87,6 @@ import {Tiles, SalesBand} from '@site/src/components/Conversion';
 
 ### 运维与品牌定制 {#operations--branding}
 
-- **自定义 Swagger 品牌**。在 API 文档页设置你自己的标题、描述与要展示的路由
 - **[自定义邮件品牌](./proxy/email.md#邮件自定义)**。系统邮件带上你的 Logo 与配色
 - **请求/响应大小上限**。防止失控的超大负载拖垮代理
 - **[团队自管模型](./proxy/team_model_add.md)**。让团队自带密钥与微调模型
@@ -92,7 +109,7 @@ LITELLM_LICENSE="eyJ..."
 
 ## 支持 {#professional-support}
 
-每份许可证都附带与工程团队直连的专属 Slack 或 Teams 频道。选购可选的 24/7 SLA 后，Sev 0 级事件响应时间为 1 小时，安全补丁为 72 小时。服务时间、完整严重级别表与定制 SLA 见[支持与 SLA](/docs/enterprise/support)。
+每份许可证都附带与工程团队共享的 Slack Connect 频道，也可通过邮件 [support@berri.ai](mailto:support@berri.ai) 获取支持。24/7 生产支持（附响应时间 SLA）可作为附加项选购。服务时间与开通方式见[支持与 SLA](/docs/enterprise/support)。
 
 ## 版本支持
 
@@ -168,7 +185,7 @@ LITELLM_LICENSE="eyJ..."
 
 </summary>
 
-使用[自动同步新模型](./proxy/sync_models_github.md)，按需或定时从 GitHub 拉取最新的价格与上下文窗口数据，全程无需重启。用 `POST /reload/model_cost_map` 手动触发一次同步，或用 `POST /schedule/model_cost_map_reload?hours=6` 定时同步。
+使用[定时刷新价格](./proxy/keep_prices_up_to_date.md)，按需或定时从 GitHub 拉取最新的价格与上下文窗口数据，全程无需重启。用 `POST /reload/model_cost_map` 手动触发一次同步，或用 `POST /schedule/model_cost_map_reload?hours=6` 定时同步。
 
 </details>
 

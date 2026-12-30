@@ -5,5 +5,6 @@ LLM setup | LLM 配置 | llm-配置
 2. Pick a model | 2. 选择模型 | 2-选择模型
 3. Verify | 3. 验证 | 3-验证
 Sign in without a static key | 无需静态密钥的登录方式 | 无需静态密钥的登录方式
+Use an identity provider token | 使用身份提供商令牌 | 使用身份提供商令牌
 MCP setup | MCP 配置 | mcp-配置
 Next steps | 后续步骤 | 后续步骤

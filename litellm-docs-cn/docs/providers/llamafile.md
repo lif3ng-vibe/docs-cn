@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 上的 Llamafile：本地模型配置"
+sidebar_label: "Llamafile"
+description: "通过 LiteLLM 以 llamafile/ 前缀和你的 api_base 调用 Llamafile 服务器，从 Python SDK 或 AI 网关发起对话补全与嵌入请求。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

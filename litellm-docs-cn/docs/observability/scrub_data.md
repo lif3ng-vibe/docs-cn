@@ -1,3 +1,9 @@
+---
+title: "在 LiteLLM 日志中清洗 PII 并脱敏消息"
+sidebar_label: "清洗日志数据"
+description: "在 LiteLLM 把数据发送给 Langfuse 等日志集成之前遮盖 PII 并脱敏消息，可通过同步或异步钩子编写自定义回调实现。"
+---
+
 # 清洗日志数据
 
 在把数据发送给日志集成（langfuse 等）之前，对消息进行脱敏 / 遮盖 PII（个人身份信息）。

@@ -8,3 +8,7 @@ Attribute calls to individual agents | 将调用归因到各个智能体 | 将�
 Supported parameters | 支持的参数 | 支持的参数
 Supported modes | 支持的模式 | 支持的模式
 Further reading | 延伸阅读 | 延伸阅读
+Sessions and coding tools | 会话与编码工具 | 会话与编码工具
+Streaming | 流式处理 | 流式处理
+Tool calls | 工具调用 | 工具调用
+Blocked prompts in logs | 日志中被拦截的提示词 | 日志中被拦截的提示词

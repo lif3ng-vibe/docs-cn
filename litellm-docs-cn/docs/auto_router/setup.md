@@ -1,7 +1,8 @@
 ---
-title: 管理员设置
+title: Auto Router 管理员设置
 sidebar_label: 管理员设置
 description: 通过仪表板、Agent 技能、config.yaml、模型管理 API 或 lite autoroute 创建并配置 Auto Router。
+keywords: [auto router setup, configure auto router]
 ---
 
 import NavigationCards from '@site/src/components/NavigationCards';
@@ -100,7 +101,7 @@ litellm --config config.yaml
 
 在 **Models + Endpoints** 中打开 **Auto Router**，添加一个路由器或编辑现有路由器。配置好各分层的模型，然后在详细配置的 **分类方法**（Classification Method）下选择 **JEV 分类器**（JEV Classifier）。
 
-设置 **JEV 模型**（JEV Model，默认 `jev-latest`）与 **JEV 超时（毫秒）**（JEV Timeout (ms)，默认 `3000`）。检查熔断器、**分类器回退**、**上下文窗口大小**（Context Window Size）、**上下文字符预算**（Context Character Budget）以及助手轮次设置。企业版用户可以用 **JEV 指令**（JEV Instructions）替换内置评分标准，也可以恢复内置指令。
+设置 **JEV 模型**（JEV Model，默认 `jev-latest`）与 **JEV 超时**（毫秒）（JEV Timeout (ms)，默认 `3000`）。检查熔断器、分类器回退（classifier fallback）、**上下文窗口大小**（Context Window Size）、**上下文字符预算**（Context Character Budget）以及助手轮次设置。企业版用户可以用 **JEV 指令**（JEV Instructions）替换内置评分标准，也可以恢复内置指令。
 
 JEV 与 LLM 分类器使用相同的历史记录默认值：最多回看三条用户历史轮次，且先前行总字符不超过 8,000 字的预算，助手轮次不计入。这段历史会发送到所配置的 TypeSafe 端点，该端点可以与你的补全提供商不同。把 **上下文窗口大小** 设为 `0` 即可省略历史；当前请求与选定的系统提示词仍会发送。
 
@@ -141,7 +142,7 @@ JEV 与 LLM 分类器使用相同的历史记录默认值：最多回看三条�
 
 内置 JEV 分类与内置 LLM 分类器采用相同的许可策略。自定义 `instructions` 与 `tier_definitions` 使用现有的企业版自定义分类器能力。JEV 也支持 `enable_non_reasoning_tier`。
 
-默认值、上下文、恢复、鉴权与计费见 [JEV 参考](/docs/proxy/auto_routing#jev-分类器)；质量与成本范围的实测对比见[实测对比](https://docs.litellm.ai/blog//blog/jev-auto-router-benchmark)；直接调用 System One 见 [TypeSafe 透传](/docs/pass_through/typesafe)。
+默认值、上下文、恢复、鉴权与计费见 [JEV 参考](/docs/proxy/auto_routing#jev-分类器)；质量与成本范围的实测对比见[实测对比](https://docs.litellm.ai/blog//blog/jev-auto-router-benchmark)；通过 `/v1/systemone` 或 `/v1/decisions` 调用 Jev（包括图片请求）见[统一决策端点](https://docs.litellm.ai/docs/decisions#migrate-from-typesafe-pass-through)。
 
 ## 模型管理 API
 

@@ -51,3 +51,6 @@ Deprecated Metrics | 已废弃的指标 | 已废弃的指标
 Authentication on `/metrics` endpoint | `/metrics` 端点的身份验证 | metrics-端点的身份验证
 FAQ | 常见问题（FAQ） | 常见问题faq
 What are `_created` vs. `_total` metrics? | `_created` 与 `_total` 指标有什么区别？ | _created-与-_total-指标有什么区别
+Push metrics over OTLP instead of scraping | 通过 OTLP 推送指标以替代抓取 | 通过-otlp-推送指标以替代抓取
+Dynamic Rate Limiter | 动态速率限制器 | 动态速率限制器
+SpendLogs accounting delivery metrics | SpendLogs 记账投递指标 | spendlogs-记账投递指标

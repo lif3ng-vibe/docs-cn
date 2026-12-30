@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 上的 SCX.ai API：Python SDK 与 AI 网关"
+sidebar_label: "SCX.ai"
+description: "在澳大利亚主权 AI 平台 SCX.ai 上调用 GLM-5.2 与 Qwen3.8-Max，支持流式输出、函数调用、JSON schema 输出与图片输入。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

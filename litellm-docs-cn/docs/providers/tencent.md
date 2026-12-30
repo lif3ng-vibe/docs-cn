@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 搭配 Tencent TokenHub API：配置指南"
+sidebar_label: "Tencent TokenHub"
+description: "在 Tencent TokenHub 上调用 DeepSeek V4、GLM-5、Kimi、MiniMax 与混元模型，支持 thinking 或 reasoning_effort，并可使用其兼容 Anthropic 的 Messages API。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

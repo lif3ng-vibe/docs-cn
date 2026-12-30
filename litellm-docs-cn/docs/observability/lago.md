@@ -1,3 +1,9 @@
+---
+title: "LiteLLM AI 网关的 Lago 用量计费"
+sidebar_label: "Lago"
+description: "通过 config.yaml 回调，把 LiteLLM 的用量与成本从 Python SDK 或 AI 网关发送到 Lago 做基于用量的计费，以及 Lago 日志对象。"
+---
+
 import Image from '@theme/IdealImage';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -113,13 +119,8 @@ print(response)
 <TabItem value="langchain" label="Langchain">
 
 ```python
-from langchain.chat_models import ChatOpenAI
-from langchain.prompts.chat import (
-    ChatPromptTemplate,
-    HumanMessagePromptTemplate,
-    SystemMessagePromptTemplate,
-)
-from langchain.schema import HumanMessage, SystemMessage
+from langchain_openai import ChatOpenAI
+from langchain_core.messages import HumanMessage, SystemMessage
 import os 
 
 os.environ["OPENAI_API_KEY"] = "anything"
@@ -127,7 +128,6 @@ os.environ["OPENAI_API_KEY"] = "anything"
 chat = ChatOpenAI(
     openai_api_base="http://0.0.0.0:4000",
     model = "{{openai_small}}",
-    temperature=0.1,
     extra_body={
         "user": "my_customer_id"  # 👈 whatever your customer id is
     }
@@ -141,7 +141,7 @@ messages = [
         content="test from litellm. tell me why it's amazing in 1 sentence"
     ),
 ]
-response = chat(messages)
+response = chat.invoke(messages)
 
 print(response)
 ```

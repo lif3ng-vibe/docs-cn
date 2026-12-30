@@ -1,4 +1,5 @@
 ---
+keywords: [litellm integrations list, integration directory]
 title: 集成
 sidebar_label: 概览
 ---
@@ -13,13 +14,111 @@ export const Logo = ({ src }) => (
 
 ---
 
+## AI 编程工具 {#ai-tools}
+
+把编程工具与 AI 应用接入 LiteLLM 网关。
+
+<NavigationCards
+columns={3}
+items={[
+  {
+    icon: <Logo src="/img/integrations/anthropic.png" />,
+    title: "Claude Code",
+    description: "在 Claude Code 中使用 LiteLLM。",
+    to: "/docs/integrations/coding_tools/claude_code",
+  },
+  {
+    icon: <Logo src="/img/cloud-agent-workshop/codex.svg" />,
+    title: "Codex",
+    description: "把 Codex CLI 接入 LiteLLM。",
+    to: "/docs/integrations/coding_tools/codex",
+  },
+  {
+    icon: <Logo src="/img/integrations/opencode.png" />,
+    title: "OpenCode",
+    description: "开源编程助手。",
+    to: "/docs/integrations/coding_tools/opencode",
+  },
+  {
+    icon: <Logo src="/img/integrations/github-copilot.png" />,
+    title: "GitHub Copilot",
+    description: "GitHub Copilot 集成。",
+    to: "/docs/integrations/coding_tools/github_copilot",
+  },
+  {
+    icon: <Logo src="/img/integrations/cursor.png" />,
+    title: "Cursor",
+    description: "AI 代码编辑器集成。",
+    to: "/docs/integrations/coding_tools/cursor",
+  },
+  {
+    icon: <Logo src="/img/integrations/openwebui.png" />,
+    title: "OpenWebUI",
+    description: "把你自托管的聊天界面接入 LiteLLM。",
+    to: "/docs/integrations/coding_tools/openwebui",
+  },
+  {
+    icon: <Logo src="/img/integrations/anthropic.png" />,
+    title: "Claude Desktop & Cowork",
+    description: "把 Claude Desktop 与 Cowork 接入你的网关。",
+    to: "/docs/integrations/coding_tools/claude_desktop_cowork",
+  },
+  {
+    icon: <Logo src="/img/integrations/openclaw.png" />,
+    title: "OpenClaw",
+    description: "把你的 OpenClaw 助手接入 LiteLLM。",
+    to: "/docs/integrations/coding_tools/openclaw",
+  },
+  {
+    icon: <Logo src="/img/integrations/google.png" />,
+    title: "Gemini CLI",
+    description: "把 Gemini CLI 接入 LiteLLM。",
+    to: "/docs/integrations/coding_tools/gemini_cli",
+  },
+  {
+    icon: <Logo src="/img/integrations/qwen.png" />,
+    title: "Qwen Code CLI",
+    description: "把 Qwen Code CLI 接入 LiteLLM。",
+    to: "/docs/integrations/coding_tools/qwen_code_cli",
+  },
+  {
+    icon: <Logo src="/img/integrations/retool.png" />,
+    title: "Retool Assist",
+    description: "把 Retool Assist 接入 LiteLLM。",
+    to: "/docs/integrations/coding_tools/retool_assist",
+  },
+]}
+/>
+
+---
+
 ## 可观测性（observability）
 
 借助可观测性平台对 LLM 调用进行追踪、调试与分析。
 
 <NavigationCards
+columns={1}
+items={[
+  {
+    icon: <Logo src="/img/brand/litellm-monogram-blue.svg" />,
+    title: "LiteLLM Lens（原生）",
+    description: "推荐用于追踪 AI 会话、排查失败，以及按用户与团队跟踪花费。",
+    to: "/docs/proxy/lens",
+  },
+]}
+/>
+
+### 其他可观测性选项
+
+<NavigationCards
 columns={3}
 items={[
+  {
+    icon: <Logo src="/img/hex/hex-logo-blue.svg" />,
+    title: "Hex",
+    description: "在 Hex 中分析团队每日成本，再到 LiteLLM 设置预算与路由。",
+    to: "https://docs.litellm.ai/blog/hex-litellm-roi",
+  },
   {
     icon: <Logo src="/img/integrations/langfuse.png" />,
     title: "Langfuse",
@@ -155,7 +254,7 @@ items={[
     to: "/docs/proxy/guardrails/openai_moderation",
   },
   {
-    icon: <Logo src="/img/integrations/litellm.png" />,
+    icon: <Logo src="/img/brand/litellm-monogram-blue.svg" />,
     title: "密钥泄露检测",
     description: "防止凭据泄露。",
     to: "/docs/proxy/guardrails/secret_detection",
@@ -181,70 +280,22 @@ items={[
 columns={3}
 items={[
   {
-    icon: <Logo src="/img/integrations/litellm.png" />,
+    icon: <Logo src="/img/brand/litellm-monogram-blue.svg" />,
     title: "防护栏策略",
     description: "基于策略的防护栏规则。",
     to: "/docs/proxy/guardrails/guardrail_policies",
   },
   {
-    icon: <Logo src="/img/integrations/litellm.png" />,
+    icon: <Logo src="/img/brand/litellm-monogram-blue.svg" />,
     title: "策略流程构建器",
     description: "可视化策略配置。",
     to: "/docs/proxy/guardrails/policy_flow_builder",
   },
   {
-    icon: <Logo src="/img/integrations/litellm.png" />,
+    icon: <Logo src="/img/brand/litellm-monogram-blue.svg" />,
     title: "策略模板",
     description: "开箱即用的策略模板。",
     to: "/docs/proxy/guardrails/policy_templates",
-  },
-]}
-/>
-
----
-
-## AI 工具
-
-将 LiteLLM 接入各类 AI 编程与效率工具。
-
-<NavigationCards
-columns={3}
-items={[
-  {
-    icon: <Logo src="/img/integrations/openwebui.png" />,
-    title: "OpenWebUI",
-    description: "自托管的 ChatGPT 风格界面。",
-    to: "/docs/tutorials/openweb_ui",
-  },
-  {
-    icon: <Logo src="/img/integrations/anthropic.png" />,
-    title: "Claude Code",
-    description: "在 Claude Code 中使用 LiteLLM。",
-    to: "/docs/tutorials/claude_responses_api",
-  },
-  {
-    icon: <Logo src="/img/integrations/cursor.png" />,
-    title: "Cursor",
-    description: "AI 代码编辑器集成。",
-    to: "/docs/tutorials/cursor_integration",
-  },
-  {
-    icon: <Logo src="/img/integrations/github-copilot.png" />,
-    title: "GitHub Copilot",
-    description: "GitHub Copilot 集成。",
-    to: "/docs/tutorials/github_copilot_integration",
-  },
-  {
-    icon: <Logo src="/img/integrations/opencode.png" />,
-    title: "OpenCode",
-    description: "开源编程助手。",
-    to: "/docs/tutorials/opencode_integration",
-  },
-  {
-    icon: <Logo src="/img/integrations/retool.png" />,
-    title: "Retool Assist",
-    description: "Retool AI 助手。",
-    to: "/docs/tutorials/retool_assist",
   },
 ]}
 />
@@ -307,13 +358,13 @@ items={[
 columns={3}
 items={[
   {
-    icon: <Logo src="/img/integrations/litellm.png" />,
+    icon: <Logo src="/img/brand/litellm-monogram-blue.svg" />,
     title: "LiteLLM 提示词管理",
     description: "内置的提示词管理。",
     to: "/docs/proxy/litellm_prompt_management",
   },
   {
-    icon: <Logo src="/img/integrations/litellm.png" />,
+    icon: <Logo src="/img/brand/litellm-monogram-blue.svg" />,
     title: "自定义提示词管理",
     description: "接入你自己的提示词存储。",
     to: "/docs/proxy/custom_prompt_management",
@@ -337,7 +388,7 @@ items={[
 columns={1}
 items={[
   {
-    icon: <Logo src="/img/integrations/litellm.png" />,
+    icon: <Logo src="/img/brand/litellm-monogram-blue.svg" />,
     title: "LiteLLM 技能",
     description: "通过 Claude Code 管理 LiteLLM：用自然语言命令创建密钥、团队、模型等。",
     to: "/docs/tutorials/claude_code_skills",

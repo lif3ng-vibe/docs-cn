@@ -1,3 +1,9 @@
+---
+title: "通过 LiteLLM 使用 Azure AI Foundry Agents"
+sidebar_label: "Azure AI Foundry Agents"
+description: "在 Python SDK 或 AI 网关上，通过 LiteLLM 以 OpenAI 格式调用 Azure AI Foundry Agents：配置 Entra ID 认证、保持 thread、使用 A2A 网关。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
@@ -8,12 +14,12 @@ import TabItem from '@theme/TabItem';
 | 属性 | 说明 |
 |----------|---------|
 | 描述 | Azure AI Foundry Agents 提供托管的 Agent 运行时，可结合基础模型、工具和代码解释器执行智能体（agentic）工作流。 |
-| LiteLLM 中的提供商路由 | `azure_ai/agents/{AGENT_ID}` |
+| LiteLLM 中的提供商路由 | `azure_ai/agents/{AGENT_NAME}` 或 `azure_ai/agents/{ASSISTANT_ID}` |
 | 提供商文档 | [Azure AI Foundry Agents ↗](https://learn.microsoft.com/en-us/azure/ai-foundry/agents/quickstart) |
 
 ## 认证
 
-Azure AI Foundry Agents 要求使用 **Azure AD 认证**（不支持 API 密钥）。可以选择以下认证方式：
+经典 Agent（`asst_` 开头的 ID）要求使用 **Azure AD 认证**，不支持 API 密钥。通过名称、经由项目 Responses API 访问的 Agent 也可以使用项目 API 密钥，参见[通过 Responses API 使用 Foundry Agent](#通过-responses-api-使用-foundry-agent)。Azure AD 认证可以选择以下方式：
 
 ### 方式 1：服务主体（生产环境推荐）
 
@@ -64,9 +70,11 @@ azure_ai/agents/{AGENT_ID}
 ```
 
 **示例**：
-- `azure_ai/agents/asst_abc123`
+- `azure_ai/agents/math-agent`，来自当前 Foundry 门户的 Agent，按名称调用。参见[通过 Responses API 使用 Foundry Agent](#通过-responses-api-使用-foundry-agent)。
+- `azure_ai/agents/math-agent:2`，同一个 Agent 固定到版本 2。
+- `azure_ai/agents/asst_abc123`，经典 Assistants Agent。
 
-Agent ID 可以在 Azure AI Foundry 门户的 Agents 页面下找到。
+Agent 名称（或经典 Agent 的 ID）可以在 Azure AI Foundry 门户的 Agents 页面下找到。
 
 ### LiteLLM Python SDK
 
@@ -237,6 +245,59 @@ for chunk in stream:
 </TabItem>
 </Tabs>
 
+## 通过 Responses API 使用 Foundry Agent
+
+<SinceVersion v="1.109.0" />
+
+在当前 Microsoft Foundry 门户中创建的 Agent 拥有的是名称而不是 `asst_` ID。LiteLLM 会把 `azure_ai/agents/<agent 名称>` 发往项目的 `/openai/v1/responses` 路由，并附带 `agent_reference`，因此 Agent 可以在 `/v1/responses`、`/v1/chat/completions` 与 `/v1/messages` 上应答，`"stream": true` 时逐 token 流式输出。加上 `:<版本>` 可以固定某个版本；不加时 Foundry 运行该 Agent 的最新版本。`asst_` 开头的 ID 仍走经典 Assistants 路由。
+
+`api_base` 是项目端点 `https://<account>.services.ai.azure.com/api/projects/<project>`。LiteLLM 向它发送 `Authorization: Bearer`，因此 `api_key` 里放项目 API 密钥与使用 Entra ID 凭证等效。除非条目上的 `azure_scope` 或环境变量 `AZURE_SCOPE` 指定了别的范围，服务主体的令牌是为 `https://ai.azure.com/.default` 范围获取的。`AZURE_AI_API_KEY` 环境变量优先于服务主体字段，与其他所有 `azure_ai` 路由一致。
+
+```yaml title="config.yaml"
+model_list:
+  - model_name: math-agent
+    litellm_params:
+      model: azure_ai/agents/math-agent
+      api_base: https://<account>.services.ai.azure.com/api/projects/<project>
+      tenant_id: os.environ/AZURE_TENANT_ID
+      client_id: os.environ/AZURE_CLIENT_ID
+      client_secret: os.environ/AZURE_CLIENT_SECRET
+
+  - model_name: math-agent-v2
+    litellm_params:
+      model: azure_ai/agents/math-agent:2
+      api_base: https://<account>.services.ai.azure.com/api/projects/<project>
+      api_key: os.environ/FOUNDRY_PROJECT_API_KEY
+```
+
+通过 Responses API 调用 Agent：
+
+```bash
+curl http://localhost:4000/v1/responses \
+  -H "Authorization: Bearer $LITELLM_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model": "math-agent", "input": "What is 2 + 2?"}'
+```
+
+或通过对话补全：
+
+```bash
+curl http://localhost:4000/v1/chat/completions \
+  -H "Authorization: Bearer $LITELLM_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model": "math-agent", "messages": [{"role": "user", "content": "What is 2 + 2?"}]}'
+```
+
+模型设置由 Agent 自己持有，因此 Foundry 会拒绝在 Agent 调用中出现 `temperature`、`top_p`、`tools`、`text` 与 `reasoning`。在 `drop_params: true` 下（`litellm_settings`、条目或请求层面均可）LiteLLM 会把它们丢弃，否则会返回 400。Foundry 在 Agent 调用中接受的参数（如 `max_output_tokens`、`tool_choice`、`store`、`metadata`、`truncation`）会原样透传。
+
+系统提示词（`instructions`、对话中的 system 消息或 Messages 的 `system`）会作为一条前导系统消息，连同 Agent 自身的 instructions 一起送达 Agent。Foundry 会把它随本轮一起存储，因此后续设置 `previous_response_id` 的轮次已经遵循它；那一轮再设置 `instructions` 时，不开 `drop_params` 会返回 400，开了则被丢弃。
+
+条目始终调用它自己的 Agent。请求中的 `agent_reference`（或已弃用的 `agent`）若指向另一个 Agent，不开 `drop_params` 会返回 400，开了则以条目的 Agent 为准，因此能调用某个条目的密钥无法触达项目里的其他 Agent。除非条目固定了版本，请求可以自行选择条目 Agent 的版本。响应中的 `instructions` 恒为 null，调用方无法读到该 Agent 在 Foundry 中配置的系统提示词。
+
+对 Agent 调用 `/v1/responses/compact` 会在发起任何 Foundry 调用之前返回 400，因为项目的 compact 端点接受的是模型部署而不是 Agent。请改为在该部署的模型条目上调用 compact。
+
+花费按 Foundry 在响应中报告的模型计价。要按 Agent 收取固定价格，请在条目上设置 `input_cost_per_token` 与 `output_cost_per_token`。
+
 ## 环境变量
 
 | 变量 | 说明 |
@@ -253,7 +314,7 @@ export AZURE_CLIENT_SECRET="your-client-secret"
 
 ## 对话连续性（Thread 管理）
 
-Azure AI Foundry Agents 通过 thread 维护对话上下文。LiteLLM 会自动帮你管理 thread，你也可以传入已有的 thread ID 来延续一段对话。
+经典 Azure AI Foundry Agents 通过 thread 维护对话上下文。LiteLLM 会自动帮你管理 thread，你也可以传入已有的 thread ID 来延续一段对话。按名称访问的 Agent 则改为在 `/v1/responses` 上用 `previous_response_id` 延续对话。
 
 ```python showLineNumbers title="延续对话"
 import litellm
@@ -364,7 +425,7 @@ model_list:
 
 ![Azure Agents](https://ajeuwbhvhr.cloudimg.io/https://colony-recorder.s3.amazonaws.com/files/2025-12-14/5e29fc48-c0f7-4b6d-8313-2063d1240d15/ascreenshot.jpeg?tl_px=0,0&br_px=2618,1463&force_format=jpeg&q=100&width=1120.0&wat=1&wat_opacity=0.7&wat_gravity=northwest&wat_url=https://colony-recorder.s3.us-west-1.amazonaws.com/images/watermarks/FB923C_standard.png&wat_pad=39,187)
 
-2. 复制要添加的 Agent 的 “ID”（例如 `asst_hbnoK9BOCcHhC3lC4MDroVGG`）
+2. 复制要添加的 Agent 的名称（例如 `math-agent`，要固定版本则用 `math-agent:2`）。经典 Agent 显示的则是 `asst_hbnoK9BOCcHhC3lC4MDroVGG` 这样的 ID，同样可用
 
 ![复制 Agent ID](https://ajeuwbhvhr.cloudimg.io/https://colony-recorder.s3.amazonaws.com/files/2025-12-14/bf17dfec-a627-41c6-9121-3935e86d3700/ascreenshot.jpeg?tl_px=0,0&br_px=2618,1463&force_format=jpeg&q=100&width=1120.0&wat=1&wat_opacity=0.7&wat_gravity=northwest&wat_url=https://colony-recorder.s3.us-west-1.amazonaws.com/images/watermarks/FB923C_standard.png&wat_pad=504,241)
 
@@ -428,7 +489,7 @@ Agent 会返回它的能力信息。现在你就可以通过 A2A 协议与这个
 
 ## 通过 A2A 使用 Foundry Agent
 
-在当前 Microsoft Foundry 门户中创建的 Agent 并不支持 Assistants API，因此对它们调用 `azure_ai/agents/<name>` 会返回 `Invalid 'assistant_id'`。它们对外暴露的是 A2A 端点，LiteLLM 会把这类 Agent 注册为普通的 A2A Agent，并使用 Microsoft Entra ID 完成认证。
+在当前 Microsoft Foundry 门户中创建的 Agent 并不支持 Assistants API。LiteLLM 可以按名称把它们当作模型访问，参见[通过 Responses API 使用 Foundry Agent](#通过-responses-api-使用-foundry-agent)。它们也对外暴露 A2A 端点，LiteLLM 也可以把它注册为普通的 A2A Agent，并使用 Microsoft Entra ID 完成认证。
 
 端点地址为 `https://<account>.services.ai.azure.com/api/projects/<project>/agents/<agent>/endpoint/protocols/a2a`。Foundry 把 agent card 放在该路径下的 `agentCard/v1.0`，而不是那些 well-known 常规路径，并且只接受作用域为 `https://ai.azure.com/.default` 的 Entra bearer 令牌，所以这条配置要设置 `agent_card_path` 和服务主体相关字段：
 

@@ -1,4 +1,5 @@
 ---
+keywords: [claude desktop, claude desktop virtual keys]
 title: Claude Desktop（GUI）接入 LiteLLM
 sidebar_label: Claude Desktop（GUI）
 ---
@@ -8,6 +9,16 @@ import Image from '@theme/IdealImage';
 # 将 Claude Desktop 接入 LiteLLM
 
 [Claude Desktop](https://claude.ai/download) 的第三方推理功能会把 Cowork、Chat 和 Code 会话里的每一次模型调用都发往你指定的网关，并经同一网关访问 MCP（Model Context Protocol）服务器。本页是最快的上手路径：一台设备、一把静态虚拟密钥（virtual key），全部在应用内完成配置。如需通过身份提供商做单点登录（SSO）、了解模型选择器的规则，或把配置推广到整支团队，请参阅 [Claude Desktop (Cowork)](../../tutorials/claude_desktop_cowork.md)。
+
+## 虚拟密钥配置演示
+
+<iframe
+  title="Claude Desktop 与 Cowork 的虚拟密钥配置"
+  src="https://www.loom.com/embed/adb864c1f7c74de3bfc9584ca6d32080"
+  frameBorder="0"
+  allowFullScreen
+  style={{ width: '100%', aspectRatio: '16/9', maxWidth: '900px', marginBottom: '20px' }}
+></iframe>
 
 ## 快速参考
 
@@ -50,6 +61,12 @@ import Image from '@theme/IdealImage';
 重启 Claude Desktop。模型选择器的选项来自网关上的 `GET /v1/models`，只会保留含有 `claude` 或 `anthropic` 的 `model_name` 值，所以请按这个规则为你的部署（deployment）命名。发起一个任务，然后在管理界面的 **Logs** 或 **Usage** 下确认这次请求，它应归属到你的虚拟密钥名下。
 
 <Image img={require('../../../img/client_setup/claude_desktop_06_verify_usage.jpeg')} />
+
+## 托管配置
+
+在配置窗口中使用 **Export**，可以为整支团队的设备生成一份配置描述文件（profile）。其中的网关设置为 `inferenceProvider: gateway`、`inferenceCredentialKind: static`、`inferenceGatewayBaseUrl` 与 `inferenceGatewayApiKey`，外加 `inferenceGatewayAuthScheme: bearer`（如果你选的是 `x-api-key` 方案，则为对应值）。各平台专属的托管设置详见 [Claude 配置参考](https://claude.com/docs/third-party/claude-desktop/configuration)。
+
+使用同一把密钥的设备共享该密钥的模型权限与预算。要轮换密钥，更新托管描述文件即可。请求会在 **Logs**与**Usage** 中归到该密钥名下。
 
 ## MCP 设置
 

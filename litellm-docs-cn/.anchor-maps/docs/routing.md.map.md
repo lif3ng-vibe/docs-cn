@@ -15,6 +15,7 @@ Multiple groups | 多组 | 多组
 Updating at runtime | 运行时更新 | 运行时更新
 Session Affinity (Sticky Sessions) | 会话亲和（粘性会话） | 会话亲和粘性会话
 How it works | 工作原理 | 工作原理
+Keep the replacement after failover | 故障转移后保留替换部署 | 故障转移后保留替换部署
 Settings | 配置项 | 配置项
 Traffic Mirroring / Silent Experiments | 流量镜像 / 静默实验 | 流量镜像--静默实验
 Basic Reliability | 基础可靠性 | 基础可靠性

@@ -1,3 +1,9 @@
+---
+title: "通过 LiteLLM 使用 Bedrock 实时音频（Nova Sonic）"
+sidebar_label: "Bedrock 实时 API"
+description: "通过 LiteLLM AI 网关实时 API 与 Amazon Nova Sonic 进行双向语音对话：config.yaml 配置、音色、音频格式与工具调用。"
+---
+
 # Bedrock 实时 API
 
 ## 概述
@@ -14,17 +20,28 @@ Amazon Bedrock 的 Nova Sonic 模型支持语音对话中的实时（real-time�
 model_list:
   - model_name: "bedrock-sonic"
     litellm_params:
-      model: bedrock/amazon.nova-sonic-v1:0
+      model: bedrock/amazon.nova-2-sonic-v1:0
       aws_region_name: us-east-1  # or your preferred region
     model_info:
       mode: realtime
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY
 ```
+
+`amazon.nova-sonic-v1:0` 已在 Bedrock 上到达生命周期终点，请求它会失败并报 `The provided model identifier is invalid`。请改用 `amazon.nova-2-sonic-v1:0`。
 
 ### 2. 启动 LiteLLM 代理
 
+Nova Sonic 需要 AWS 的双向流式 SDK，它包含在 `bedrock-realtime` extra 里。LiteLLM 的 Docker 镜像已经自带。
+
 ```bash
+pip install 'litellm[proxy,bedrock-realtime]'
+export LITELLM_MASTER_KEY=sk-<your-litellm-api-key>
 litellm --config config.yaml
 ```
+
+没有主密钥时代理无法启动。下文脚本中的 `LITELLM_API_KEY` 请使用同一个密钥。
 
 ## 基础文本交互
 
@@ -80,7 +97,7 @@ async def test_text_conversation():
             if event['type'] == 'response.text.delta':
                 print(event['delta'], end='', flush=True)
             elif event['type'] == 'response.done':
-                print("\n✓ Complete")
+                print("\nComplete")
                 break
 
 if __name__ == "__main__":
@@ -89,12 +106,17 @@ if __name__ == "__main__":
 
 ## 语音对话的音频流式传输
 
+Nova Sonic 生成回答音频的速度远快于播放速度，常常会领先几十秒。播放音频期间请持续读取 websocket：把收到的音频放进队列，用一个单独的线程来播放。如果在接收循环里直接播放每个分块，客户端就会停止读取 socket、错过代理的 keepalive ping，从而在长回答时被断开——要么报 `1011 (internal error) keepalive ping timeout`，要么（当代理断开连接时客户端恰好阻塞在写音频上）报 `ConnectionClosedError: no close frame received or sent`。
+
 ```python
 import asyncio
-import websockets
-import json
 import base64
+import json
+import queue
+import threading
+
 import pyaudio
+import websockets
 
 LITELLM_API_KEY = "sk-<your-litellm-api-key>"
 LITELLM_URL = 'ws://localhost:4000/v1/realtime?model=bedrock-sonic'
@@ -103,6 +125,14 @@ LITELLM_URL = 'ws://localhost:4000/v1/realtime?model=bedrock-sonic'
 INPUT_RATE = 16000   # Nova Sonic expects 16kHz input
 OUTPUT_RATE = 24000  # Nova Sonic outputs 24kHz
 CHUNK = 1024
+
+def play_audio(output_stream, playback_queue):
+    """Play received audio on its own thread so the websocket keeps being read"""
+    while True:
+        audio_bytes = playback_queue.get()
+        if audio_bytes is None:
+            return
+        output_stream.write(audio_bytes)
 
 async def audio_conversation():
     # Initialize PyAudio
@@ -126,13 +156,16 @@ async def audio_conversation():
         frames_per_buffer=CHUNK
     )
 
+    playback_queue = queue.Queue()
+    threading.Thread(target=play_audio, args=(output_stream, playback_queue), daemon=True).start()
+
     async with websockets.connect(
         LITELLM_URL,
         additional_headers={"Authorization": f"Bearer {LITELLM_API_KEY}"}
     ) as ws:
         # Wait for session.created
         await ws.recv()
-        print("✓ Connected")
+        print("Connected")
 
         # Configure session with audio
         session_update = {
@@ -151,34 +184,39 @@ async def audio_conversation():
         async def send_audio():
             """Capture and send audio from microphone"""
             while True:
-                audio_data = input_stream.read(CHUNK, exception_on_overflow=False)
+                audio_data = await asyncio.to_thread(input_stream.read, CHUNK, exception_on_overflow=False)
                 audio_b64 = base64.b64encode(audio_data).decode('utf-8')
                 await ws.send(json.dumps({
                     "type": "input_audio_buffer.append",
                     "audio": audio_b64
                 }))
-                await asyncio.sleep(0.01)
 
-        async def receive_audio():
-            """Receive and play audio responses"""
-            while True:
-                response = await ws.recv()
-                event = json.loads(response)
+        async def receive_events():
+            """Queue audio for playback and print text as it arrives"""
+            async for message in ws:
+                event = json.loads(message)
 
                 if event['type'] == 'response.audio.delta':
                     audio_b64 = event.get('delta', '')
                     if audio_b64:
-                        audio_bytes = base64.b64decode(audio_b64)
-                        output_stream.write(audio_bytes)
+                        playback_queue.put(base64.b64decode(audio_b64))
 
                 elif event['type'] == 'response.text.delta':
                     print(event['delta'], end='', flush=True)
 
                 elif event['type'] == 'response.done':
-                    print("\n✓ Response complete")
+                    print("\nResponse complete")
 
-        # Run both tasks concurrently
-        await asyncio.gather(send_audio(), receive_audio())
+                elif event['type'] == 'error':
+                    print(f"\nError: {event['error'].get('message')}")
+
+        try:
+            # Run both tasks concurrently
+            await asyncio.gather(send_audio(), receive_events())
+        except websockets.ConnectionClosedError as e:
+            print(f"\nSession closed (code {e.rcvd.code if e.rcvd else 'none'})")
+        finally:
+            playback_queue.put(None)
 
 if __name__ == "__main__":
     try:
@@ -189,11 +227,16 @@ if __name__ == "__main__":
 
 ## 使用工具与函数调用
 
+<SinceVersion v="1.108.0" />
+
+更早的版本从不发送 `response.function_call_arguments.done` 事件，因此模型不会调用工具就直接作答。
+
+客户端发送工具结果之后，Nova Sonic 会在一个新的响应中作答，所以请保持监听，不要在结束工具调用那一轮的 `response.done` 处停止。
+
 ```python
 import asyncio
 import websockets
 import json
-from datetime import datetime
 
 LITELLM_API_KEY = "sk-<your-litellm-api-key>"
 LITELLM_URL = 'ws://localhost:4000/v1/realtime?model=bedrock-sonic'
@@ -259,6 +302,7 @@ async def conversation_with_tools():
         await ws.send(json.dumps({"type": "response.create"}))
 
         # Handle responses and tool calls
+        awaiting_tool_answer = False
         while True:
             response = await ws.recv()
             event = json.loads(response)
@@ -271,7 +315,7 @@ async def conversation_with_tools():
                 function_name = event['name']
                 arguments = json.loads(event['arguments'])
 
-                print(f"\n🔧 Calling {function_name}({arguments})")
+                print(f"\nCalling {function_name}({arguments})")
                 result = get_weather(**arguments)
 
                 # Send tool result back
@@ -285,9 +329,13 @@ async def conversation_with_tools():
                 }
                 await ws.send(json.dumps(tool_result))
                 await ws.send(json.dumps({"type": "response.create"}))
+                awaiting_tool_answer = True
 
             elif event['type'] == 'response.done':
-                print("\n✓ Complete")
+                if awaiting_tool_answer:
+                    awaiting_tool_answer = False
+                    continue
+                print("\nComplete")
                 break
 
 if __name__ == "__main__":
@@ -304,22 +352,18 @@ if __name__ == "__main__":
 - **输出**：24kHz PCM16（单声道）
 
 ### 模态
-- `["text"]` - 仅文本
-- `["audio"]` - 仅音频
-- `["text", "audio"]` - 文本和音频
+Nova Sonic 总是同时产生文本与音频，因此无论 `modalities` 设置成什么，LiteLLM 都会同时发送 `response.text.delta` 与 `response.audio.delta` 事件。客户端不需要的事件直接忽略即可。
 
-## 测试脚本示例
+## 会话限制
 
-LiteLLM 仓库中提供了完整可运行的示例：
+Bedrock 会在三种情况下自行结束 Nova Sonic 会话：55 秒内没有任何音频或其他输入；上一条响应结束后约 5 分钟（295 秒）内没有新的语音到来（发送静音并不能维持会话）；或会话达到 8 分钟上限。客户端会收到一个 `error` 事件，随后 websocket 以 1011 关闭。前两种输入超时的情况下，错误携带 Bedrock 的 `ValidationException: ... Timed out waiting for audio bytes or interactive content`；8 分钟上限则携带 Bedrock 的 `ModelTimeoutException`。需要更长对话的客户端应在此时打开新会话。
 
-- **基础音频流式传输**：`test_bedrock_realtime_client.py`
-- **简单文本测试**：`test_bedrock_realtime_simple.py`
-- **工具调用**：`test_bedrock_realtime_tools.py`
+v1.103.0 之前的 LiteLLM 在这些情况下会以 1000 关闭 websocket 且不发送 error 事件，客户端只会看到没有任何解释的 `ConnectionClosedOK: received 1000 (OK)`。升级后即可看到 Bedrock 给出的原因。
 
 ## 依赖要求
 
 ```bash
-uv add litellm websockets pyaudio
+pip install websockets pyaudio
 ```
 
 ## AWS 配置
@@ -344,6 +388,8 @@ aws configure
 - 确保 LiteLLM 代理运行在正确的端口上
 - 检查 AWS 凭证是否已正确配置
 - 确认你所在区域可使用该 Bedrock 模型
+- `ConnectionClosedError: received 1011 (internal error) keepalive ping timeout`，或在 `BrokenPipeError` 之后出现 `ConnectionClosedError: no close frame received or sent`，说明客户端已连续约 20 秒或更久没有读取 websocket，通常是因为它在接收循环里播放音频。请像上文那样用独立线程从队列播放音频。在客户端上设置 `ping_interval=None` 无济于事，因为 ping 是代理发出的
+- 关闭时伴随一条关于超时或模型超时的 `error` 事件，属于 Bedrock 的[会话限制](#会话限制)之一
 
 ### 音频问题
 - 检查 PyAudio 是否已正确安装

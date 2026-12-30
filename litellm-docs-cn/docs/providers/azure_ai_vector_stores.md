@@ -1,3 +1,9 @@
+---
+title: "通过 LiteLLM 使用 Azure AI Search 向量存储"
+sidebar_label: "Azure AI Search - 向量存储（统一 API）"
+description: "在 Python SDK 或 AI 网关上，通过 LiteLLM 统一 API 搜索 Azure AI Search 向量存储：配置 config.yaml、嵌入模型与索引。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
@@ -95,21 +101,59 @@ print(response)
 
 ### 配置文件设置
 
-把以下内容加进你的 config.yaml：
+#### 通过模型组嵌入查询
+
+<SinceVersion v="1.101.0" />
+
+把 `litellm_embedding_model` 设为 `model_list` 里的某个 `model_name`。这样每次搜索都会经 LiteLLM 路由器嵌入查询，你为该模型组配置的负载均衡、重试、冷却与回退，会像作用于其 `/v1/embeddings` 调用一样作用于搜索查询。此时不需要设置 `litellm_embedding_config`，凭证留在各部署上。
+
+```yaml
+model_list:
+  - model_name: query-embeddings
+    litellm_params:
+      model: azure/text-embedding-3-large
+      api_base: https://my-eastus2-resource.openai.azure.com/
+      api_key: os.environ/AZURE_EASTUS2_API_KEY
+      api_version: "2024-10-21"
+  - model_name: query-embeddings
+    litellm_params:
+      model: azure/text-embedding-3-large
+      api_base: https://my-westus3-resource.openai.azure.com/
+      api_key: os.environ/AZURE_WESTUS3_API_KEY
+      api_version: "2024-10-21"
+
+router_settings:
+  num_retries: 2
+
+vector_store_registry:
+  - vector_store_name: "azure-ai-search-litellm-website-knowledgebase"
+    litellm_params:
+        vector_store_id: "my-vector-index"
+        custom_llm_provider: "azure_ai"
+        azure_search_service_name: "your-search-service"  # or api_base: https://your-search-service.search.windows.net
+        api_key: os.environ/AZURE_SEARCH_API_KEY
+        litellm_embedding_model: "query-embeddings"  # model group from model_list
+```
+
+组内某个部署失败时，路由器会在组里的另一个部署上重试查询嵌入。要故障转移到另一个模型组，请把它加到 `router_settings.fallbacks` 下，例如 `fallbacks: [{"query-embeddings": ["query-embeddings-backup"]}]`。组内以及任何回退组中的每个部署，都必须使用与索引中向量相同的嵌入模型和维度。
+
+#### 单个嵌入部署
+
+也可以让向量存储直接指向一个嵌入部署，并在 `litellm_embedding_config` 中传入其凭证。这种形式没有负载均衡与故障转移。
 
 ```yaml
 vector_store_registry:
   - vector_store_name: "azure-ai-search-litellm-website-knowledgebase"
     litellm_params:
-        vector_store_id: "my-vector-index"  # Your Azure AI Search index name
+        vector_store_id: "my-vector-index"
         custom_llm_provider: "azure_ai"
-        azure_search_service_name: "your-search-service"  # or api_base: https://your-search-service.search.windows.net
+        azure_search_service_name: "your-search-service"
         api_key: os.environ/AZURE_SEARCH_API_KEY
         litellm_embedding_model: "azure/text-embedding-3-large"
         litellm_embedding_config:
-            api_base: https://krris-mh44uf7y-eastus2.cognitiveservices.azure.com/
+            api_base: https://my-eastus2-resource.openai.azure.com/
             api_key: os.environ/AZURE_API_KEY
-            api_version: "2025-09-01"
+            api_version: "2024-10-21"
 ```
 
 ### 启动代理
@@ -139,8 +183,8 @@ curl -X POST 'http://0.0.0.0:4000/v1/vector_stores/my-vector-index/search' \
 | `vector_store_id` | string | 你的 Azure AI Search 索引名称 |
 | `custom_llm_provider` | string | 设为 `"azure_ai"` |
 | `azure_search_service_name` | string | 你的 Azure AI Search 服务名称 |
-| `litellm_embedding_model` | string | 用于生成查询向量的模型（如 `"azure/text-embedding-3-large"`） |
-| `litellm_embedding_config` | dict | 嵌入模型的配置（api_base、api_key、api_version） |
+| `litellm_embedding_model` | string | 用于嵌入查询的模型。在代理上可使用 `model_list` 中的模型组名（如 `"query-embeddings"`），或提供商模型名（如 `"azure/text-embedding-3-large"`） |
+| `litellm_embedding_config` | dict | 嵌入模型的凭证（api_base、api_key、api_version）。`litellm_embedding_model` 为代理模型组时无需设置 |
 | `api_key` | string | 你的 Azure AI Search API 密钥 |
 
 ## 支持的功能
@@ -225,13 +269,17 @@ curl -X POST 'http://0.0.0.0:4000/v1/vector_stores/my-vector-index/search' \
 - `text-embedding-ada-002`：1536 维
 
 
+## 搜索服务回退
+
+为了在多个 Azure AI Search 服务之间获得弹性，可在 YAML 中[定义向量存储回退](https://docs.litellm.ai/docs/completion/knowledgebase#define-vector-store-fallbacks)。搜索服务的故障转移与嵌入模型组路由相互独立。它支持统一搜索与原生 Azure 搜索路由，写入操作则维持既有路由、不做回退。
+
 ## 常见问题
 
 **"Failed to generate embedding for query"**
 
 你的嵌入模型配置有问题。请检查：
-- `litellm_embedding_config` 中的 api_base 和 api_key 是否正确
-- 嵌入模型名称是否正确
+- 如果 `litellm_embedding_model` 是模型组，确认该名称与 `model_list` 中的某个 `model_name` 匹配。代理无法识别的名称会被当作模型名发给提供商并失败
+- 否则，检查 `litellm_embedding_config` 中的 api_base 和 api_key 是否正确
 - 凭证是否可用
 
 **"Index not found"**

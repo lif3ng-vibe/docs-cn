@@ -11,7 +11,6 @@ LiteLLM 代理（Proxy）与 **OpenAI 兼容**，支持：
 * /moderations 
 * /audio/transcriptions
 * /audio/speech
-* [Assistants API 端点](https://docs.litellm.ai/docs/assistants)
 * [Batches API 端点](https://docs.litellm.ai/docs/batches)
 * [微调 API 端点](https://docs.litellm.ai/docs/fine_tuning)
 
@@ -56,18 +55,25 @@ LiteLLM 代理与 **Vertex AI 兼容**：
 
 <TabItem value="openai" label="OpenAI Python v1.0.0+">
 
-将 `extra_body={"metadata": { }}` 设置为你想要传递的 `metadata`
+在客户端环境中设置网关 URL 和[虚拟密钥](https://docs.litellm.ai/docs/proxy/api_key_auth)：
+
+```bash
+export LITELLM_PROXY_URL="https://litellm.example.com"
+export LITELLM_API_KEY="<your-virtual-key>"
+```
+
+把 SDK 指向网关的 `/v1` base URL，并提供该虚拟密钥。将 `my-model` 替换为你的密钥可用的、已配置的模型。下面可选的 `extra_body.metadata` 字段用于为请求附加日志元数据。
 
 ```python
+import os
 import openai
 client = openai.OpenAI(
-    api_key="anything",
-    base_url="http://0.0.0.0:4000"
+    api_key=os.environ["LITELLM_API_KEY"],
+    base_url=f"{os.environ['LITELLM_PROXY_URL'].rstrip('/')}/v1",
 )
 
-# request sent to model set on litellm proxy, `litellm --model`
 response = client.chat.completions.create(
-    model="{{openai_small}}",
+    model="my-model",
     messages = [
         {
             "role": "user",
@@ -75,7 +81,7 @@ response = client.chat.completions.create(
         }
     ],
     extra_body={ # pass in any provider-specific param, if not supported by openai, https://docs.litellm.ai/docs/completion/input#provider-specific-params
-        "metadata": { # 👈 use for logging additional params (e.g. to langfuse)
+        "metadata": { # use for logging additional params (e.g. to langfuse)
             "generation_name": "ishaan-generation-openai-client",
             "generation_id": "openai-client-gen-id22",
             "trace_id": "openai-client-trace-id22",
@@ -188,13 +194,8 @@ curl --location 'http://0.0.0.0:4000/chat/completions' \
 <TabItem value="langchain" label="Langchain">
 
 ```python
-from langchain.chat_models import ChatOpenAI
-from langchain.prompts.chat import (
-    ChatPromptTemplate,
-    HumanMessagePromptTemplate,
-    SystemMessagePromptTemplate,
-)
-from langchain.schema import HumanMessage, SystemMessage
+from langchain_openai import ChatOpenAI
+from langchain_core.messages import HumanMessage, SystemMessage
 import os 
 
 os.environ["OPENAI_API_KEY"] = "anything"
@@ -202,7 +203,6 @@ os.environ["OPENAI_API_KEY"] = "anything"
 chat = ChatOpenAI(
     openai_api_base="http://0.0.0.0:4000",
     model = "{{openai_small}}",
-    temperature=0.1,
     extra_body={
         "metadata": {
             "generation_name": "ishaan-generation-langchain-client",
@@ -221,7 +221,7 @@ messages = [
         content="test from litellm. tell me why it's amazing in 1 sentence"
     ),
 ]
-response = chat(messages)
+response = chat.invoke(messages)
 
 print(response)
 ```
@@ -950,7 +950,7 @@ Don't answer the question yet.
 {{~/user}}
 
 {{#assistant~}}
-{{gen 'expert_names' temperature=0 max_tokens=300}}
+{{gen 'expert_names' max_tokens=300}}
 {{~/assistant}}
 ''', llm=gpt4)
 

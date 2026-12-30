@@ -4,7 +4,7 @@ import Tabs from '@theme/Tabs';
 
 # 提供商 Files 端点
 
-Files 用于上传文档，供 Assistants（助手）、微调（fine-tuning）、Batch API 等功能使用。
+Files 用于上传文档，供微调（fine-tuning）、Batch API 等功能使用。
 
 可用它以 OpenAI 格式直接调用提供商的 `/files` 端点。
 
@@ -33,13 +33,13 @@ Files 用于上传文档，供 Assistants（助手）、微调（fine-tuning）�
 ```yaml
 model_list:
   # litellm OpenAI Account
-  - model_name: "gpt-4o-litellm"
+  - model_name: "openai-litellm"
     litellm_params:
       model: openai/{{openai_large}}
       api_key: os.environ/OPENAI_LITELLM_API_KEY
   
   # Free OpenAI Account
-  - model_name: "gpt-4o-free"
+  - model_name: "openai-free"
     litellm_params:
       model: openai/{{openai_large}}
       api_key: os.environ/OPENAI_FREE_API_KEY
@@ -59,10 +59,10 @@ client = OpenAI(
 file_response = client.files.create(
     file=open("batch_data.jsonl", "rb"),
     purpose="batch",
-    extra_body={"model": "gpt-4o-litellm"}  # Routes to litellm key
+    extra_body={"model": "openai-litellm"}  # Routes to litellm key
 )
 print(f"File ID: {file_response.id}")
-# Returns encoded ID like: file-bGl0ZWxsbTpmaWxlLWFiYzEyMzttb2RlbCxncHQtNG8taWZvb2Q
+# Returns encoded ID like: file-bGl0ZWxsbTpmaWxlLWFiYzEyMzttb2RlbCxvcGVuYWktbGl0ZWxsbQ
 
 # Create batch using the encoded file ID
 # No need to specify model again - it's embedded in the file ID
@@ -80,26 +80,26 @@ print(f"Status: {batch_status.status}")
 
 # List files for a specific account
 files = client.files.list(
-    extra_body={"model": "gpt-4o-free"}  # List free files
+    extra_body={"model": "openai-free"}  # List free files
 )
 
 # List batches for a specific account
 batches = client.batches.list(
-    extra_query={"model": "gpt-4o-litellm"}  # List litellm batches
+    extra_query={"model": "openai-litellm"}  # List litellm batches
 )
 ```
 
 ### 参数选项
 
 你可以通过以下方式传入 `model` 参数：
-- **请求体**：`extra_body={"model": "gpt-4o-litellm"}`
-- **查询参数**：`?model=gpt-4o-litellm`
-- **请求头**：`x-litellm-model: gpt-4o-litellm`
+- **请求体**：`extra_body={"model": "openai-litellm"}`
+- **查询参数**：`?model=openai-litellm`
+- **请求头**：`x-litellm-model: openai-litellm`
 
 ### 编码 ID 的工作方式
 
 - 带着 `model` 参数创建文件/批处理时，LiteLLM 会把模型名编码进返回的 ID
-- 编码 ID 采用 base64 编码，形如 `file-bGl0ZWxsbTpmaWxlLWFiYzEyMzttb2RlbCxncHQtNG8taWZvb2Q`
+- 编码 ID 采用 base64 编码，形如 `file-bGl0ZWxsbTpmaWxlLWFiYzEyMzttb2RlbCxvcGVuYWktbGl0ZWxsbQ`
 - 在后续操作（查询、删除、创建批处理）中使用该 ID 时，LiteLLM 会自动：
   1. 解码该 ID
   2. 提取模型名
@@ -133,7 +133,7 @@ client.files.retrieve(file_id, extra_headers={"custom-llm-provider": "openai"})
 **新方式**（推荐）：
 ```yaml
 model_list:
-  - model_name: "gpt-4o-account1"
+  - model_name: "openai-account1"
     litellm_params:
       model: openai/{{openai_large}}
       api_key: os.environ/OPENAI_KEY
@@ -141,7 +141,7 @@ model_list:
 
 ```python
 # Specify model once on create
-file = client.files.create(..., extra_body={"model": "gpt-4o-account1"})
+file = client.files.create(..., extra_body={"model": "openai-account1"})
 
 # Then just use the ID - routing is automatic
 client.files.retrieve(file.id)  # No need to specify account
@@ -332,4 +332,4 @@ print("file content=", content.text)
 Anthropic Files API 的用途与 OpenAI 不同。它并非用于批处理或微调，而是让你上传一次文件后，在多条消息中通过 `file_id` 引用，避免重复上传。Files API 操作本身免费；在 Messages 请求中使用的文件内容则按输入 Token 计价。
 :::
 
-## [Swagger API 参考](https://docs.litellm.ai/api-reference/#/files)
+## [API 参考](https://docs.litellm.ai/api-reference/#tag/files)

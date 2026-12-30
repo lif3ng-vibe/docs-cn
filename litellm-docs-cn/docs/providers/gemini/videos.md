@@ -1,3 +1,9 @@
+---
+title: "通过 LiteLLM 生成 Gemini Veo 视频"
+sidebar_label: "Gemini 视频生成（Veo）"
+description: "通过 Python SDK 或 AI 网关，使用 gemini/ 前缀经 LiteLLM 调用 Google Veo 生成视频。支持尺寸到宽高比的映射、状态轮询与成本追踪。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
@@ -92,7 +98,7 @@ LiteLLM 会自动把 OpenAI 风格的参数映射为 Veo 的格式：
 | OpenAI 参数 | Veo 参数 | 说明 | 示例 |
 |------------------|---------------|-------------|---------|
 | `prompt` | `prompt` | 视频的文字描述 | "A cat playing" |
-| `size` | `aspectRatio`，适用时还包括 **`resolution`** | 标准宽高值会映射为横屏/竖屏，**并且**映射为 API 的 `720p` 或 `1080p` | 见下文 |
+| `size` | `aspectRatio`，适用时还包括 **`resolution`** | 标准宽高值会映射为横屏/竖屏，并且映射为 API 的 `720p` 或 `1080p` | 见下文 |
 | `seconds` | `durationSeconds` | 时长（秒） | "8" → 8 |
 | `input_reference` | `image` | 用于生成动态效果的参考图片 | 文件对象或路径 |
 | `model` | `model` | 要使用的模型 | "gemini/veo-3.0-generate-preview" |

@@ -10,7 +10,7 @@ Configuration Options | 配置选项 | 配置选项
 Voice Options | 音色选项 | 音色选项
 Audio Formats | 音频格式 | 音频格式
 Modalities | 模态 | 模态
-Example Test Scripts | 测试脚本示例 | 测试脚本示例
+Session Limits | 会话限制 | 会话限制
 Requirements | 依赖要求 | 依赖要求
 AWS Configuration | AWS 配置 | aws-配置
 Troubleshooting | 故障排查 | 故障排查

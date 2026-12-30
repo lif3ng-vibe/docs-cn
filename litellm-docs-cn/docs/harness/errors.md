@@ -1,8 +1,10 @@
 ---
-title: 错误
+title: litellm.agent() 的错误
+sidebar_label: 错误
+description: 识别 litellm.agent() 抛出的各类异常，区分配置错误与时间、回合限制——后者会保留已完成的部分结果。
 ---
 
-# 错误
+# `litellm.agent()` 的错误
 
 配置问题会抛异常。你设置的限制（如 `timeout`、`max_turns`）会结束本回合并返回带 `stop_reason` 的 `Result`，已完成的部分工作得以保留。
 

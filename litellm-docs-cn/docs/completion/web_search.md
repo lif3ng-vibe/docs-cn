@@ -10,7 +10,7 @@ import TabItem from '@theme/TabItem';
 | 支持的端点 | - `/chat/completions` <br/> - `/responses` <br/> - `/images/generations`（仅限 Gemini 图像模型） |
 | 支持的提供商 | `openai`, `xai`, `vertex_ai`, `anthropic`, `gemini`, `perplexity` |
 | LiteLLM 成本追踪 | ✅ 支持 |
-| LiteLLM 版本 | `v1.71.0+` |
+| LiteLLM 版本 | <SinceVersion v="1.71.0" /> |
 
 ## 各家使用哪种搜索引擎？
 
@@ -18,23 +18,20 @@ import TabItem from '@theme/TabItem';
 
 | 提供商 | 搜索引擎 | 说明 |
 |----------|---------------|-------|
-| **OpenAI**（`gpt-5-search-api`、`gpt-4o-search-preview`、`gpt-4o-mini-search-preview`） | OpenAI 内部搜索 | 实时网络数据 |
+| **OpenAI**（`gpt-5-search-api`） | OpenAI 内部搜索 | 实时网络数据 |
 | **xAI**（`grok-3`） | xAI 自家搜索 + X/Twitter | 实时社交媒体数据 |
 | **Google AI/Vertex**（`gemini-2.0-flash`） | **Google 搜索** | 使用真实的 Google 搜索结果 |
 | **Anthropic**（`claude-3-5-sonnet`） | Anthropic 网络搜索 | 实时网络数据 |
 | **Perplexity** | Perplexity 搜索引擎 | AI 驱动的搜索与推理 |
 
 :::warning[重要：只有搜索模型支持 `web_search_options`]
-对 OpenAI 而言，只有专门的搜索模型才支持 `web_search_options` 参数：
-- `gpt-4o-search-preview`
-- `gpt-4o-mini-search-preview`
-- `gpt-5-search-api`
+对 OpenAI 而言，只有专门的搜索模型 `gpt-5-search-api` 支持 `web_search_options` 参数。
 
 **`{{openai_large}}`、`{{openai_small}}` 这类常规模型不支持 `web_search_options`**
 :::
 
 :::tip[`web_search_options` 参数是可选的]
-搜索模型（如 `gpt-4o-search-preview`）即使不传 `web_search_options` 参数，也会**自动搜索网络**。
+搜索模型（如 `gpt-5-search-api`）即使不传 `web_search_options` 参数，也会**自动搜索网络**。
 
 需要以下调整时使用 `web_search_options`：
 - 调整 `search_context_size`（`"low"`、`"medium"`、`"high"`）
@@ -51,11 +48,11 @@ import TabItem from '@theme/TabItem';
 
 | 方式 | 端点 | 模型 | 启用方法 |
 |----------|----------|--------|---------------|
-| **搜索模型** | `/chat/completions` | `gpt-5-search-api`、`gpt-4o-search-preview`、`gpt-4o-mini-search-preview` | 传入 `web_search_options` 参数 |
-| **网络搜索工具** | `/responses` | `gpt-5`、`gpt-4.1`、`gpt-4o` 及其他常规模型 | 传入 `web_search_preview` 工具 |
+| **搜索模型** | `/chat/completions` | `gpt-5-search-api` | 传入 `web_search_options` 参数 |
+| **网络搜索工具** | `/responses` | `{{openai_large}}`、`{{openai_small}}` 及其他常规模型 | 传入 `web_search_preview` 工具 |
 
 :::tip[搜索模型会自动搜索]
-`gpt-5-search-api` 这类搜索模型即使不传 `web_search_options` 参数，也会**自动搜索网络**。需要设置 `search_context_size`（`"low"`、`"medium"`、`"high"`）或指定 `user_location` 以获得本地化结果时，再使用 `web_search_options`。
+`gpt-5-search-api` 这类搜索模型会**自动搜索网络**（无需传 `web_search_options` 参数）。需要设置 `search_context_size`（`"low"`、`"medium"`、`"high"`），或使用 `user_location` 获得本地结果时，再使用 `web_search_options`。
 :::
 
 ## /chat/completions (litellm.completion)
@@ -93,11 +90,6 @@ model_list:
   - model_name: gpt-5-search-api
     litellm_params:
       model: openai/gpt-5-search-api
-      api_key: os.environ/OPENAI_API_KEY
-
-  - model_name: gpt-4o-search-preview
-    litellm_params:
-      model: openai/gpt-4o-search-preview
       api_key: os.environ/OPENAI_API_KEY
 
   # xAI
@@ -297,7 +289,7 @@ response = client.chat.completions.create(
 在 `{{openai_large}}`、`{{openai_small}}` 等模型上使用 `web_search_preview` 工具。
 
 :::info
-`gpt-5-search-api`、`gpt-4o-search-preview` 这类专用搜索模型**不**支持 `/responses` 端点。请改用 `/chat/completions` + `web_search_options`（见上文）。
+`gpt-5-search-api` 这类专用搜索模型**不**支持 `/responses` 端点。请改用 `/chat/completions` + `web_search_options`（见上文）。
 :::
 
 ### 快速上手
@@ -487,9 +479,10 @@ model_list:
 使用 `litellm.supports_web_search(model="model_name")`，如果模型能执行网络搜索则返回 `True`
 
 ```python showLineNumbers
+import litellm
+
 # Check OpenAI models
 assert litellm.supports_web_search(model="openai/gpt-5-search-api") == True
-assert litellm.supports_web_search(model="openai/gpt-4o-search-preview") == True
 
 # Check xAI models
 assert litellm.supports_web_search(model="xai/grok-3") == True
@@ -515,13 +508,6 @@ model_list:
   - model_name: gpt-5-search-api
     litellm_params:
       model: openai/gpt-5-search-api
-      api_key: os.environ/OPENAI_API_KEY
-    model_info:
-      supports_web_search: True
-
-  - model_name: gpt-4o-search-preview
-    litellm_params:
-      model: openai/gpt-4o-search-preview
       api_key: os.environ/OPENAI_API_KEY
     model_info:
       supports_web_search: True
@@ -583,25 +569,22 @@ curl -X 'GET' \
     {
       "model_group": "gpt-5-search-api",
       "providers": ["openai"],
-      "max_tokens": 128000,
-      "supports_web_search": true
-    },
-    {
-      "model_group": "gpt-4o-search-preview",
-      "providers": ["openai"],
-      "max_tokens": 128000,
+      "max_input_tokens": 272000,
+      "max_tokens": null,
       "supports_web_search": true
     },
     {
       "model_group": "grok-3",
       "providers": ["xai"],
-      "max_tokens": 131072,
+      "max_input_tokens": null,
+      "max_tokens": null,
       "supports_web_search": true
     },
     {
       "model_group": "gemini-2-flash",
       "providers": ["vertex_ai"],
-      "max_tokens": 8192,
+      "max_input_tokens": 1048576,
+      "max_tokens": null,
       "supports_web_search": true
     }
   ]
@@ -621,7 +604,7 @@ LiteLLM 会按各提供商的计费模式自动追踪网络搜索成本。这部
 |----------|-------------|--------------|
 | **Gemini 3.x**（3-flash、3-pro、3.1-*） | 按搜索查询计费 | 每次内部搜索查询单独计费。一个提示词（prompt）可能触发多次查询。 |
 | **Gemini 2.x**（2.0-flash、2.5-flash、2.5-pro） | 按启用 grounding 的提示计费 | 每次启用 grounding 的 API 调用收取固定费用，与内部实际执行了多少次查询无关。 |
-| **OpenAI**（gpt-4o-search、gpt-5-search） | 按搜索上下文大小计费 | 费用随 `search_context_size`（`low`、`medium`、`high`）而变。 |
+| **OpenAI**（gpt-5-search-api） | 按搜索调用计费 | 每次执行网络搜索的 API 调用收取固定费用，与 `search_context_size` 无关。 |
 | **Anthropic**（带网络搜索的 Claude） | 按搜索请求计费 | 每次调用网络搜索工具收取固定费用。 |
 | **Perplexity**（sonar、sonar-pro） | 按搜索上下文大小计费 | 费用随 `search_context_size` 而变。 |
 
@@ -670,6 +653,35 @@ model_list:
         search_context_size_medium: 0.014
         search_context_size_high: 0.014
 ```
+
+### Google 的免费 grounding 额度
+
+Google 会为每个结算账户提供一定量的 Google Search grounding 免费额度，用完之后按查询计价才生效：Gemini 3 系模型共享每月 5,000 次查询，Gemini 2.0 Flash、2.5 Flash 和 2.5 Flash-Lite 共享每天 1,500 次启用 grounding 的提示，Gemini 2.5 Pro 则为每天 10,000 次。默认情况下 LiteLLM 从第一次查询起就对 grounding 计费，因此记录到的 grounding 花费是 Google 账单的上限。
+
+成本映射表在 Gemini 行上用 `search_free_requests` 描述每项额度。`count` 是每个周期内的免费额度数量，`period` 为 `"day"` 或 `"month"`；`shared_group` 相同的模型从同一个池中扣减（该池按所在行的 `web_search_billing_unit` 计数）。
+
+```json keep-model-ids
+{
+    "gemini/{{gemini_flash}}": {
+        "web_search_billing_unit": "per_query",
+        "search_free_requests": {"count": 5000, "period": "month", "shared_group": "gemini-3"}
+    }
+}
+```
+
+这个字段本身不生效。要让代理在共享额度用完之前按 $0 记录 grounding，需要显式开启 `apply_search_free_tier`。代理会在自己的 Redis 中按 `shared_group` 和 UTC 周期各维护一个计数器（与预算用的是同一个 Redis），因此所有代理实例都从同一个池扣减，重启代理也不会清零。超出额度的请求会被拆分：仍在额度内的查询免费，其余按 `search_context_cost_per_query` 计费。花费记录会把完整价格保存在 `metadata.cost_breakdown.original_cost`，把免除的金额保存在 `discount_amount`。
+
+```yaml
+litellm_settings:
+  apply_search_free_tier: true   # default false
+  cache: true
+  cache_params:
+    type: redis
+    host: os.environ/REDIS_HOST
+    port: os.environ/REDIS_PORT
+```
+
+开启之前有两点需要了解。额度以 Google 结算账户为单位，而 LiteLLM 只能看到自己的流量。如果该账户下还有其他业务在用 grounding，LiteLLM 会把 Google 已计费的查询也一并免除，这样在额度窗口内记录的花费就会变成下限。如果账户上还有其他工作负载，请保持该设置关闭。Google 没有公布其额度在哪个时区重置，所以 LiteLLM 按 UTC 日历日和日历月重置。没有 Redis 或计数器不可达时，请求会按全价计费并记录一条警告。`x-litellm-response-cost` 响应头和日志回调仍会报告额度生效前的成本；只有花费记录、预算和花费计数器看到的是扣减后的花费。
 
 ### LiteLLM 如何统计搜索用量
 

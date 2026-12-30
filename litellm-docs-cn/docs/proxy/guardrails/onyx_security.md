@@ -1,3 +1,9 @@
+---
+title: "LiteLLM AI 网关上的 Onyx Security 防护栏"
+sidebar_label: "Onyx Security"
+description: "在 LiteLLM AI 网关上接入 Onyx Security 的 AI Guard 策略：创建策略、复制其 API 密钥，并在调用前、调用中或调用后运行。"
+---
+
 import Image from '@theme/IdealImage';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';

@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 接入 SearchAPI.io Google 搜索 API"
+sidebar_label: "SearchAPI.io（Google 搜索）"
+description: "在 LiteLLM 中加入 SearchAPI.io 的 Google 搜索结果：在 Python SDK 调用 search()，或在 AI 网关调用 /v1/search，支持地区与时间过滤。"
+---
+
 # SearchAPI.io（Google 搜索）
 
 先前往 https://www.searchapi.io/ 创建一个免费的 API 密钥即可开始。

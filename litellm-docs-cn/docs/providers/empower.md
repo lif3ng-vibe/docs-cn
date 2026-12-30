@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 上的 Empower API：配置与模型"
+sidebar_label: "Empower"
+description: "通过 LiteLLM Python SDK 调用 Empower 的 empower-functions 与 empower-functions-small 模型，支持普通与流式对话以及自动工具调用。"
+---
+
 # Empower
 LiteLLM 支持 Empower 上的所有模型。
 

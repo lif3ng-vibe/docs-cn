@@ -379,7 +379,7 @@
       "stack": "Astro 7",
       "snap": "2026-12-12",
       "translatedAt": "2026-12-12",
-      "updatedAt": "2026-10-25"
+      "updatedAt": "2026-12-12"
     }
   },
   {
@@ -416,10 +416,10 @@
     "meta": {
       "pages": "715+ 文件",
       "stack": "Docusaurus 3.8",
-      "snap": "2026-10-26",
-      "translatedAt": "2026-10-26",
-      "updatedAt": "2026-10-26",
-      "upstreamSha": "a1378414cd700b49ae5efbc92de5d47b6555aaef"
+      "snap": "2026-12-29",
+      "translatedAt": "2026-12-29",
+      "updatedAt": "2026-12-29",
+      "upstreamSha": "d450a240243650cf62ccbc4e873a95133483f1e0"
     },
     "group": "docs-cn-2"
   },
@@ -836,7 +836,7 @@
     "meta": {
       "pages": "docs 47 页（SDK 26 + Desktop 21）+ 营销 2 页全译",
       "stack": "上游原班 Astro 5 静态站（OW_DOCS_BASE 双产品构建免 sed，pagefind 搜索）；营销页为闭源静态 HTML 就地翻译镜像",
-      "snap": "2026-12-08（main@83dc779）",
+      "snap": "2026-12-04（main@83dc779）",
       "translatedAt": "2026-12-08",
       "updatedAt": "2026-12-04",
       "upstreamSha": "83dc779b6e6f36316b4886a7ba460b687d5ae183"
@@ -942,5 +942,25 @@
       "updatedAt": "2026-12-24",
       "upstreamSha": "10be55e99d76e03522f83ffc954157ffccc6e935"
     }
+  },
+  {
+    "name": "raea",
+    "slug": "raea",
+    "desc": "raea 官网中文镜像（非官方翻译）——为编码智能体而生的免费 AI 视频与游戏引擎：视频、动态图形、3D 与游戏都用 React 和 TypeScript 写成，用自己的 GPU 渲染，兼容 Claude Code、Cursor、Codex 等编码智能体。157 页全量汉化（营销页 + 教程/指南/概念 + CLI/SDK 参考 + 更新日志），含内嵌演示应用镜像。",
+    "tags": [
+      "ai-agent",
+      "learning",
+      "rust"
+    ],
+    "orig": "https://raea.io/",
+    "repo": "https://github.com/shinyobjectz/raea",
+    "meta": {
+      "pages": "157 页 + hero-stage 内嵌应用镜像",
+      "stack": "闭源 SSG+SPA 静态站 → HTML 产物镜像汉化（SPA base shim + bundle 文案替换）",
+      "snap": "2026-12-30",
+      "translatedAt": "2026-12-30",
+      "updatedAt": "2026-12-30"
+    },
+    "check": "html"
   }
 ]

@@ -47,11 +47,12 @@ data: {"jsonrpc":"2.0","id":1,"result":{"_meta":{"litellm.ai/server_outcomes":{"
 | `405` `Method Not Allowed` | Client -> LiteLLM | `curl -sS -D - -X PUT ...` 可复现 | `allow: GET, POST, DELETE` 响应头加 JSON-RPC 错误体 | JSON-RPC 调用请用 POST；端点协议是 streamable HTTP，既不是纯 SSE 也不是 WebSocket | 请求方法与客户端传输配置 |
 | `406` `Not Acceptable` | Client -> LiteLLM | 不带 `Accept` 头跑诊断 curl | `Client must accept both application/json and text/event-stream` | 发送 `Accept: application/json, text/event-stream` | 客户端 HTTP 配置 |
 | UI 中 OAuth Connect 返回 `400`：`{"detail":"invalid_request"}` | LiteLLM 认证/路由 | 见 [OAuth redirect_uri 被拒](#mcp-oauth-invalid-request) | 日志行 `MCP OAuth: rejecting redirect_uri ...` | 设置 `PROXY_BASE_URL` 或信任 `X-Forwarded-*` | `.well-known` 的 issuer 输出 |
+| `/authorize` 返回 `400`（提示 "larger than the 4096-byte cookie"）或 `/callback` 返回 `414` | LiteLLM 认证/路由 | 在代理日志中搜索 `mcp oauth state:` 或 `mcp oauth callback:` | 日志行 `narrowed requested scopes`、`refusing to authorize server` 或 `redirect URL is ... exceeding 8192 bytes` | 为 `redis_usage_cache` 配置 Redis，或调高反向代理的请求头上限；见 [大型 OAuth 授权与 Redis 状态](./mcp_oauth#large-oauth-grants-and-redis) | 代理日志行与 Redis 配置 |
 | OAuth 流程把 LiteLLM 密钥发给了上游 | LiteLLM 认证/路由 | 诊断 curl，读取 `x-mcp-debug-oauth2-token` | 响应头中出现 `SAME_AS_LITELLM_KEY` | 把 LiteLLM 密钥移到 `x-litellm-api-key`，把 `Authorization` 留给上游令牌，见 [OAuth 调试](./mcp_oauth#oauth-调试) | 调试响应头 |
 | 客户端无法注册（DCR）或发现失败 | LiteLLM 认证/路由 | `curl -sS http://localhost:4000/.well-known/oauth-authorization-server` | 含 `authorization_endpoint` 与 `token_endpoint` 的 JSON | 确认客户端能访问到该元数据；支持的授权类型见 [OAuth 文档](./mcp_oauth) | 元数据 JSON、客户端报错原文 |
 | 返回 `200` 但 `"status": "unreachable"`、工具列表为空 | LiteLLM -> MCP Server | 诊断 curl + 在代理日志中按别名 grep | 日志：`httpx.ConnectError: All connection attempts failed`（网络）或 `CERTIFICATE_VERIFY_FAILED`（TLS） | 修复上游 URL、网络路径、防火墙或服务器证书 | 代理日志行与 MCP 服务器日志 |
 | 聚合端点 `/mcp` 返回 `200` 但工具列表为空 | LiteLLM -> MCP Server | 读取响应体中的 `litellm.ai/server_outcomes` | 每台服务器的 `status` 会标出哪个上游失败、哪些正常返回了工具 | 修复故障的那台服务器；聚合端点会吸收单台服务器的失败，而不是让整个列表失败 | `server_outcomes` 对象 |
-| 工具调用失败：`Tool '<name>' not found` | Client -> LiteLLM | 用 `tools/list` 返回的确切名称发起 `tools/call` | `{"content":[{"type":"text","text":"Error: Tool 'nonexistent_tool' not found"}],"isError":true}` | 聚合端点和命名端点都用带前缀的名称（`deepwiki-ask_question`） | `tools/list` 输出 |
+| 工具调用失败：`Tool '<name>' not found` | Client -> LiteLLM | 用 `tools/list` 返回的确切名称发起 `tools/call` | `{"content":[{"type":"text","text":"Error: Tool 'nonexistent_tool' not found"}],"isError":true}` | 聚合端点和命名端点都用带前缀的名称（`deepwiki-ask_question`）；开启 [`mcp_remove_single_server_prefix`](./mcp_config_reference#更新保存了旧名称的客户端) 后，命名端点上使用 `ask_question` | `tools/list` 输出 |
 | `/v1/responses` 或 `/v1/chat/completions` 忽略 MCP 工具 | LiteLLM 认证/路由 | 将 `server_label` 与配置中的别名对照 | 成功时会出现 `mcp_tools_fetched` 和 `tool_execution_results` 输出项；label 不对只会得到没有工具项的普通回答 | 把 `server_label` 设为确切的别名，`server_url` 设为 `litellm_proxy` | 完整请求体（脱敏后）与响应 |
 | 请求中途超时 | LiteLLM -> MCP Server | 给诊断 curl 计时；检查 MCP 服务器日志 | curl 卡住后报错；代理日志出现超时 | 调高客户端超时，排查上游延迟与网络路径 | 双方时间戳、拓扑 |
 
@@ -217,7 +218,7 @@ TLS 故障（证书过期或不受信任）：
 data: {"jsonrpc":"2.0","id":1,"result":{"_meta":{"litellm.ai/server_outcomes":{"deepwiki":{"status":"ok","tool_count":3},"brokenserver":{"status":"unreachable"}}},"tools":[{"name":"deepwiki-ask_question",...}]}}
 ```
 
-如果整个列表为空，去 `server_outcomes` 里逐台查看失败状态，不要靠猜。工具名带服务器别名前缀，所以要调 `deepwiki-ask_question`，而不是 `ask_question`。调用不带前缀或错误的名称时，失败发生在工具结果内部，而不是 HTTP 层：
+如果整个列表为空，去 `server_outcomes` 里逐台查看失败状态，不要靠猜。工具名带服务器别名前缀，所以要调 `deepwiki-ask_question`，而不是 `ask_question`。例外是命名端点且开启了 [`mcp_remove_single_server_prefix`](./mcp_config_reference#更新保存了旧名称的客户端) 的情况。调用不带前缀或错误的名称时，失败发生在工具结果内部，而不是 HTTP 层：
 
 ```text
 HTTP/1.1 200 OK
@@ -233,7 +234,7 @@ curl -sS http://localhost:4000/v1/responses \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer $LITELLM_API_KEY" \
   -d '{
-    "model": "gpt-4o-mini",
+    "model": "{{openai_small}}",
     "input": "List the top-level wiki pages for BerriAI/litellm",
     "tools": [{"type": "mcp", "server_label": "deepwiki", "server_url": "litellm_proxy", "require_approval": "never"}]
   }'
@@ -249,11 +250,11 @@ curl -sS http://localhost:4000/v1/responses \
 x-mcp-debug-inbound-auth: x-litellm-api-key=Bearer****1234
 x-mcp-debug-oauth2-token: (none)
 x-mcp-debug-auth-resolution: no-auth
-x-mcp-debug-outbound-url: https://mcp.deepwiki.com/mcp
+x-mcp-debug-outbound-url: https://mcp.deepwiki.com
 x-mcp-debug-server-auth-type: (none)
 ```
 
-`x-mcp-debug-auth-resolution` 会告诉你 LiteLLM 如何解析出站认证：`oauth2-passthrough`、`m2m-client-credentials`、`per-request-header`、`static-token` 或 `no-auth`。`x-mcp-debug-outbound-url` 能确认代理实际调用了哪个上游。所有值都已脱敏，可以放心放进支持信息包。
+`x-mcp-debug-auth-resolution` 会告诉你 LiteLLM 如何解析出站认证：`oauth2-passthrough`、`m2m-client-credentials`、`per-request-header`、`static-token` 或 `no-auth`。`x-mcp-debug-outbound-url` 能确认代理调用了哪个上游主机，它只显示源（协议、主机、端口），不含路径或查询。所有值都已脱敏，可以放心放进支持信息包。
 
 如果是 Claude Code，把调试头加进 MCP 配置即可：
 

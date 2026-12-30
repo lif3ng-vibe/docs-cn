@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 上的 Nebius AI Studio API：配置"
+sidebar_label: "Nebius AI Studio"
+description: "调用 Qwen3 235B 等 Nebius AI Studio 模型，支持 JSON 模式、工具与固定 seed，可流式输出，并用 BAAI bge-en-icl 生成文本嵌入。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
@@ -177,6 +183,34 @@ Nebius 提供商（provider）支持以下参数：
 | tool_choice | string/object | 控制调用哪个函数（如有） |
 | tools | array | 模型可以使用的工具列表 |
 | user | string | 用户标识符 |
+
+### 推理力度
+
+对于模型成本表中 `supports_reasoning: true` 的 Nebius 模型，以及不在成本表中的模型，LiteLLM 都接受 `reasoning_effort`。对成本表中的模型，请求的档位会按其条目声明的档位就近归整，详见[推理力度档位](https://docs.litellm.ai/docs/reasoning_content#reasoning-effort-levels)。
+
+不在模型成本表中的 Nebius 模型会原样收到你请求的档位。若开启 `drop_params: true`，则只会发送 `low`、`medium` 或 `high`——这是每个 Nebius 对话模型都接受的档位，因此请求不会因为模型不认识的档位而失败。
+
+| 请求的档位 | 开启 `drop_params: true` 时发给表外模型的档位 |
+|---|---|
+| `none` | 不发送推理力度 |
+| `minimal` | `low` |
+| `low` | `low` |
+| `medium` | `medium` |
+| `high` | `high` |
+| `xhigh` | `high` |
+| `max` | `high` |
+
+要向这类模型发送其他档位，可以在部署的 `model_info.reasoning_effort_levels` 中列出它接受的档位，或者把 `reasoning_effort` 加入 `allowed_openai_params`，让所有档位都按请求原样发送。
+
+```yaml
+model_list:
+  - model_name: "nebius/*"
+    litellm_params:
+      model: "nebius/*"
+      api_key: os.environ/NEBIUS_API_KEY
+      drop_params: true
+      allowed_openai_params: ["reasoning_effort"]
+```
 
 ### 嵌入参数
 

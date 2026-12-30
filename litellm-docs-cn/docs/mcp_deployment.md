@@ -162,6 +162,15 @@ general_settings:
 
 ---
 
+### 禁用 prompts 或 resources
+
+默认情况下，网关会向每个 MCP 客户端宣告 `prompts`、`resources` 和 `tools` 三种能力，一次 `prompts/list` 或 `resources/list` 调用会去询问调用方可达的每一个 MCP 服务器。如果你的 MCP 服务器只提供工具，可以用 `mcp_disabled_capabilities` 把用不到的能力关掉。被禁用的能力不会出现在 `initialize` 与 `server/discover` 响应中，其列表调用（`prompts/list`、`resources/list`、`resources/templates/list`）不接触任何 MCP 服务器就返回空列表，其获取/读取调用（`prompts/get`、`resources/read`）则返回 JSON-RPC 的 `METHOD_NOT_FOUND` 错误。工具不受影响。该设置为网关全局生效，也可以在管理界面的 **MCP Servers > Network Settings > Served Capabilities** 下修改。
+
+```yaml title="config.yaml"
+general_settings:
+  mcp_disabled_capabilities: ["prompts", "resources"]  # either value alone is fine
+```
+
 ## 相关文档
 
 - [MCP 概览](./mcp.md)

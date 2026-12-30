@@ -1,3 +1,5 @@
+import SinceVersion from '@site/src/components/SinceVersion';
+
 # 网络搜索集成
 
 为任意 LLM 提供商（provider）启用透明的服务端网络搜索。LiteLLM 会自动拦截网络搜索的工具调用（tool calling），并用你配置的搜索提供商（search provider）来执行，支持 Parallel、Perplexity、Tavily 等。
@@ -197,7 +199,7 @@ sequenceDiagram
 
 | 参数 | 类型 | 必填 | 说明 | 示例 |
 |------|------|------|------|------|
-| `enabled_providers` | List[String] | 是 | 要为其启用网络搜索的提供商列表 | `[openai, minimax, anthropic]` |
+| `enabled_providers` | List[String] | 否 | 要拦截网络搜索的提供商列表。省略时只拦截 Bedrock。自 v1.114.0 起，`[]` 同样表示只拦截 Bedrock，`["*"]` 则拦截所有提供商。v1.114.0 之前，在 `config.yaml` 里写其中任何一种都不会拦截任何提供商 | `[openai, minimax, anthropic]` |
 | `search_tool_name` | String | 否 | 使用 `search_tools` 配置中的某个特定搜索工具；未设置时使用第一个可用的搜索工具 | `perplexity-search` |
 
 ### 提供商取值
@@ -220,6 +222,30 @@ sequenceDiagram
 | Compactif | `compactif` | Cometapi | `cometapi` |
 | A2A | `a2a` | Bytez | `bytez` |
 
+### 拦截所有提供商
+
+<SinceVersion v="1.114.0" />
+
+把 `enabled_providers` 设为 `["*"]`，即可在所有提供商上拦截网络搜索（包括上表未列出的提供商）。
+
+```yaml
+litellm_settings:
+  callbacks: ["websearch_interception"]
+  websearch_interception_params:
+    enabled_providers: ["*"]
+    search_tool_name: tavily-search
+
+search_tools:
+  - search_tool_name: tavily-search
+    litellm_params:
+      search_provider: tavily
+      api_key: os.environ/TAVILY_API_KEY
+```
+
+只要某个提供商被拦截（无论是你显式列出，还是被 `"*"` 匹配到），携带 Anthropic `web_search_*`、OpenAI `web_search`、OpenAI `web_search_preview` 或 `litellm_web_search` 工具的请求都会使用你配置的搜索工具，替代提供商自带的搜索。对发往 OpenAI 或 Azure 模型、且 LiteLLM 正经 Responses API 转发的 `/v1/chat/completions` 请求（例如 `openai/responses/` 部署），`web_search_options` 也是如此。在其他被拦截的提供商上，带 `web_search_options` 的非流式 `/v1/chat/completions` 请求会在模型不支持 `web_search_options` 时使用你配置的搜索工具；对 Bedrock 上的 Claude 则始终使用。当请求为流式、开启 `drop_params` 或 `additional_drop_params` 列出 `web_search_options`、`tool_choice` 既不是 `auto` 也不是网络搜索工具，或 `tool_permission` 护栏拒绝 `web_search` 时，LiteLLM 不会动 `web_search_options`。强制使用托管搜索工具的 `tool_choice`（例如 `{"type": "web_search"}`）会改为强制使用你配置的搜索工具。其他开启搜索的方式（例如 Gemini 的 `googleSearch` 工具、总是搜索的模型）将继续使用提供商自带的搜索。
+
+如果网络搜索是 `/v1/messages` 请求中唯一的工具，LiteLLM 会直接执行搜索并用结果作答（不调用模型）。这正是 Claude Code 的搜索请求所期待的。该行为发生在 LiteLLM 经对话补全翻译到达的提供商上（例如 OpenAI、Azure、Gemini、Bedrock 的 Nova、Llama 以及 `bedrock/converse/` 路由），也发生在 DashScope、Databricks 和 GitHub Copilot 上。其余按 Anthropic 原生格式接收请求的提供商（例如 Anthropic、DeepSeek、MiniMax、腾讯，以及 Vertex AI、Azure AI 上的 Claude 和除 `bedrock/converse/` 之外的所有 Bedrock 路由）仍会先执行搜索，再由模型作答。这一区分适用于所有被拦截的提供商，而不只是 `"*"` 新增的那些。
+
 ## 搜索提供商
 
 配置要使用哪个搜索提供商。LiteLLM 支持多种搜索提供商：
@@ -238,6 +264,8 @@ sequenceDiagram
 | **Linkup** | `linkup` | `LINKUP_API_KEY` |
 | **Serper** | `serper` | `SERPER_API_KEY` |
 | **SearchAPI.io** | `searchapi` | `SEARCHAPI_API_KEY` |
+| **Microsoft Web IQ** | `webiq` | `WEBIQ_API_KEY` |
+| **Seltz** | `seltz` | `SELTZ_API_KEY` |
 
 详细配置步骤参见[搜索提供商文档](../search/index.md)。
 
@@ -472,4 +500,4 @@ search_tools:
 
 ## 参与贡献
 
-发现了 bug，或想为新的提供商添加支持？参见[贡献指南](https://github.com/BerriAI/litellm/blob/main/CONTRIBUTING.md)。
+发现了 bug，或想为新的提供商添加支持？参见[贡献指南](https://github.com/BerriAI/litellm/blob/main/.github/CONTRIBUTING.md)。

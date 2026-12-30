@@ -1,7 +1,7 @@
 Production Best Practices | 生产环境最佳实践 | 生产环境最佳实践
+Security | 安全 | 安全
 Configuration | 配置 | 配置
 Set a master key | 设置主密钥 | 设置主密钥
-Set trusted proxy ranges | 设置可信代理网段 | 设置可信代理网段
 Turn on alerting | 开启告警 | 开启告警
 Batch spend writes | 批量写入花费数据 | 批量写入花费数据
 Tune config reload across pods | 调优跨 Pod 的配置重载 | 调优跨-Pod-的配置重载
@@ -21,9 +21,10 @@ Redis | Redis | redis
 Redis transaction buffer | Redis 事务缓冲区 | redis-事务缓冲区
 Database and migrations | 数据库与迁移 | 数据库与迁移
 Gracefully handle DB unavailability | 优雅应对数据库不可用 | 优雅应对数据库不可用
+Startup database check | 启动时数据库检查 | 启动时数据库检查
 Verify the database server certificate (custom CA, e.g. AWS RDS) | 校验数据库服务器证书（自定义 CA，如 AWS RDS） | 校验数据库服务器证书自定义-ca如-aws-rds
 Stagger scheduled background jobs | 错峰调度后台任务 | 错峰调度后台任务
-Run migrations from the Helm PreSync hook | 通过 Helm PreSync 钩子执行迁移 | 通过-helm-presync-钩子执行迁移
+Run migrations from the deployment hook | 通过部署钩子执行迁移 | run-migrations-from-the-helm-presync-hook
 Use prisma migrate deploy | 使用 prisma migrate deploy | 使用-prisma-migrate-deploy
 Read-only file system | 只读文件系统 | 只读文件系统
 Verify production readiness | 验证生产就绪状态 | 验证生产就绪状态

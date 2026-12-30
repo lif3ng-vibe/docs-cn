@@ -1,3 +1,9 @@
+---
+title: "LiteLLM AI 网关上的 Meta Llama API"
+sidebar_label: "Meta Llama"
+description: "在 Meta 的 Llama API 上以流式与函数调用方式调用 Llama 4 Maverick、Llama 4 Scout 与 Llama 3.3，并通过代理提供给 OpenAI 客户端。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

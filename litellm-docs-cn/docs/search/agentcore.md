@@ -1,3 +1,9 @@
+---
+title: "配合 LiteLLM 使用 Bedrock AgentCore Web 搜索 API"
+sidebar_label: "Amazon Bedrock AgentCore Web 搜索"
+description: "在 LiteLLM 中使用 Bedrock AgentCore 网页搜索：Python SDK 里调用 search()，AI 网关上调用 /v1/search，使用 SigV4 认证且无需第三方密钥。"
+---
+
 # Amazon Bedrock AgentCore Web 搜索
 
 [Amazon Bedrock AgentCore 上的 Web 搜索](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/built-in-tools-web-search.html) 是一项由 AWS 托管的网页索引，以 MCP 工具的形式暴露在 AgentCore Gateway 上，因此搜索流量始终留在 AWS 内部，并由 AWS 计费，而不是走第三方搜索 API

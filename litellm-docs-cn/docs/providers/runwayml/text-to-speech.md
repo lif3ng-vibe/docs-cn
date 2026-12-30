@@ -1,3 +1,9 @@
+---
+title: "通过 LiteLLM 使用 RunwayML 文本转语音"
+sidebar_label: "RunwayML - 文本转语音"
+description: "用 RunwayML 的 eleven_multilingual_v2 把文本转成语音，可使用 OpenAI 音色名或 Maya、Bernard 等预设音色，支持异步调用与成本追踪。"
+---
+
 # RunwayML 文本转语音
 
 ## 概览

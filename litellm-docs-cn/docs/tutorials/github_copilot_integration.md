@@ -36,13 +36,13 @@ import TabItem from '@theme/TabItem';
 
 ## 方式 1：适用于 VS Code 的 LiteLLM 扩展 {#option-1-litellm-extension-for-vs-code}
 
-该扩展位于 LiteLLM 仓库的 [`vscode-extension/`](https://github.com/BerriAI/litellm/tree/main/vscode-extension) 目录。它会针对你配置的密钥读取网关的 `GET /model_group/info`，因此选择器显示的正是该密钥可用的对话模型，并附带每个模型每 100 万 Token 的输入与输出价格。网关条目中列有 `supported_reasoning_efforts` 的模型会在模型选择器中获得一个 Reasoning Effort 选项，你选择的力度会作为 `reasoning_effort` 随每个发往该模型的请求发送。请求以流式对话补全的形式发往 `POST /v1/chat/completions`，工具与图像都会透传，因此路由、回退、防护栏和花费追踪照常生效。
+该扩展位于 LiteLLM 仓库的 [`vscode-extension/`](https://github.com/BerriAI/litellm/tree/main/litellm/vscode-extension) 目录。它会针对你配置的密钥读取网关的 `GET /model_group/info`，因此选择器显示的正是该密钥可用的对话模型，并附带每个模型每 100 万 Token 的输入与输出价格。网关条目中列有 `supported_reasoning_efforts` 的模型会在模型选择器中获得一个 Reasoning Effort 选项，你选择的力度会作为 `reasoning_effort` 随每个发往该模型的请求发送。请求以流式对话补全的形式发往 `POST /v1/chat/completions`，工具与图像都会透传，因此路由、回退、防护栏和花费追踪照常生效。
 
 ### 第 1 步：构建并安装扩展
 
 ```bash
 git clone https://github.com/BerriAI/litellm.git
-cd litellm/vscode-extension
+cd litellm/litellm/vscode-extension
 npm ci
 npm run package
 code --install-extension litellm-vscode-0.1.0.vsix
@@ -52,14 +52,14 @@ code --install-extension litellm-vscode-0.1.0.vsix
 
 ### 第 2 步：连接你的网关
 
-1. 在命令面板中运行 `Chat: Manage Language Models` 并选择 `LiteLLM`
+1. 在命令面板中运行 `Chat: Manage Language Models`。在 Language Models 编辑器中点击 **Add Models** 并选择 **LiteLLM**。第 1 步安装的扩展会添加这个提供商。如果列表里没有 **LiteLLM**，打开 Extensions 视图，确认 LiteLLM 扩展已在当前配置文件中安装并启用，然后运行 `Developer: Reload Window`，再重新打开 **Add Models**
 2. 输入连接名称、网关 URL（例如 `https://litellm.example.com`）和一把 LiteLLM API 密钥：虚拟密钥，或在 SSO 网关上 `lite auth print-token` 的输出（见[下一节](#sign-in-with-sso-instead-of-a-virtual-key)）。密钥保存在 VS Code 的密钥存储中
 
 Language Models 编辑器现在会在你选的名称下列出该密钥可达的对话模型。再次添加 `LiteLLM` 并用另一个名字，即可访问第二个网关或第二把密钥。
 
 ### 用 SSO 登录代替虚拟密钥 {#sign-in-with-sso-instead-of-a-virtual-key}
 
-如果你的用户通过你的身份提供商登录 LiteLLM，而且没有人给他们发放虚拟密钥，那么每位开发者可以改为从 LiteLLM CLI 获取扩展用的密钥。这需要一个配置了 SSO 且设置了 `EXPERIMENTAL_UI_LOGIN=True` 的代理，见 [CLI Authentication](../proxy/cli_sso.md)。下文的方案 2 不在客户端设置任何 LiteLLM 凭据，因此在仅支持 SSO 的网关上请使用这种方式
+如果你的用户通过你的身份提供商登录 LiteLLM，而且没有人给他们发放虚拟密钥，那么每位开发者可以改为从 LiteLLM CLI 获取扩展用的密钥。这需要一个配置了 SSO 且设置了 `EXPERIMENTAL_UI_LOGIN=True` 的代理，见 [CLI 登录](../proxy/cli_sso.md)。下文的方案 2 不在客户端设置任何 LiteLLM 凭据，因此在仅支持 SSO 的网关上请使用这种方式
 
 ```shell
 export LITELLM_PROXY_URL=https://litellm.example.com
@@ -69,7 +69,7 @@ lite auth print-token
 
 `lite login --pkce` 会先打开你的身份提供商的登录页，再打开一个 LiteLLM 授权页面，你在那里选择用于归集请求的团队并点击 Approve。`lite auth print-token` 会打印得到的密钥，它以 `litellm_login_` 开头；把它作为第 2 步中的 API 密钥粘贴进去。此后选择器会列出该用户与团队可达的对话模型，花费也会记在登录用户名下
 
-密钥会在 `LITELLM_CLI_JWT_EXPIRATION_HOURS`（默认 24 小时）后过期，而扩展会一直保留你粘贴的密钥，不会续期。当请求开始以认证错误失败时，再次运行 `lite auth print-token`（它无需浏览器登录即可续期密钥），然后通过连接行上的齿轮图标选择 `Update API Key` 粘贴新值。如果它打印 `Key expired. Run 'lite login --pkce' again.`，请先重新登录。想减少这种操作的频率，可以在代理上调高 `LITELLM_CLI_JWT_EXPIRATION_HOURS`
+密钥会在 `LITELLM_CLI_JWT_EXPIRATION_HOURS`（默认 24 小时）后过期，而扩展会一直保留你粘贴的密钥，不会续期。当请求开始以认证错误失败时，再次运行 `lite auth print-token`（它无需浏览器登录即可续期密钥），然后通过连接行上的齿轮图标选择 `Update API Key` 粘贴新值。如果它打印 `Key expired. Run 'lite login --pkce' again.`，请先重新登录。想减少这种操作的频率，可以在代理上调高 `LITELLM_CLI_JWT_EXPIRATION_HOURS`。管理员要吊销某位开发者的密钥，参见[以管理员身份结束用户会话](../proxy/cli_sso#多个-worker-或副本)
 
 ### 第 3 步：选择模型及其推理力度
 

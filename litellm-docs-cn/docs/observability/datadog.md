@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 的 Datadog LLM Observability 与日志"
+sidebar_label: "Datadog"
+description: "从 AI 网关把 LiteLLM 日志、LLM Observability 追踪、自定义指标与云成本发送到 Datadog，支持消息脱敏与 ddtrace。"
+---
+
 import Image from '@theme/IdealImage';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -122,6 +128,24 @@ curl --location 'http://0.0.0.0:4000/chat/completions' \
 Datadog 上的预期输出
 
 <Image img={require('../../img/dd_small1.png')} />
+
+### 会话
+
+<SinceVersion v="1.117.0" /> 当请求携带会话 ID（例如通过 `x-litellm-session-id` 请求头）时，LiteLLM 会把它作为 `session_id` 放到 LLM Observability span 上，Datadog 据此把同一次对话的调用归为一组。没有会话 ID 的请求发送时不带该字段。`x-litellm-trace-id` 的值不会被用作会话。
+
+```shell
+curl --location 'http://0.0.0.0:4000/chat/completions' \
+    --header 'Content-Type: application/json' \
+    --header 'x-litellm-session-id: my-session-1' \
+    --data '{
+    "model": "{{openai_small}}",
+    "messages": [{"role": "user", "content": "what llm are you"}]
+}'
+```
+
+### 决策调用
+
+<SinceVersion v="1.117.0" /> 对于[决策](../decisions)调用，span 的 output 保存调用方得到的答案，span 的 metadata 则携带 `decision_confidence`，每个返回了 `confidence` 的问题对应一个数值。键就是问题名称；若问题没有名称，或两个问题共用一个名称，则改用问题的位置作键（`"0"`、`"1"`）。开启[脱敏](#datadog-custom-metrics)后，span 不携带任何答案，也没有 `decision_confidence`。
 
 ### 脱敏消息与响应
 
@@ -307,15 +331,15 @@ LiteLLM 支持自定义以下 Datadog 环境变量
 | `LITELLM_DD_AGENT_HOST` | DataDog Agent 的主机名或 IP（如 "localhost"）。设置后日志发往 Agent 而非直连 API | 无 | ❌ 否 |
 | `LITELLM_DD_AGENT_PORT` | DataDog Agent 接收日志的端口 | "10518" | ❌ 否 |
 | `DD_ENV` | 日志的环境标签（如 "production"、"staging"） | "unknown" | ❌ 否 |
-| `DD_SERVICE` | 日志的服务名称 | "litellm-server" | ❌ 否 |
-| `DD_LLMOBS_ML_APP` | LLM Observability 的默认 ml_app 名称（Application 列）。可通过 `metadata.ml_app` 按请求覆盖。 | 回退到 `DD_SERVICE` | ❌ 否 |
+| `DD_SERVICE` | 日志的服务名称，也是 Datadog LLM Observability 中的 `ml_app`（Application 列） | "litellm-server" | ❌ 否 |
 | `DD_SOURCE` | 日志的来源名称 | "litellm" | ❌ 否 |
 | `DD_VERSION` | 日志的版本标签 | "unknown" | ❌ 否 |
+| `DD_TAGS` | 附加到每条 Datadog 日志与 LLM Observability span 的额外 `key:value` 标签，用逗号或空格分隔（例如 `team:platform,cost_center:engineering`）。LiteLLM 按原样发送，不会加上按请求标签才有的 `request_tag:` 前缀。若某个键 LiteLLM 已在设置（`env`、`service`、`version`、`HOSTNAME`、`POD_NAME`，以及请求带有团队时的 `team`），该标签会被跳过，因此 LiteLLM 的值是唯一生效的。在 LLM Observability span 上，请求自身的 `user`、`key_alias` 与 `model_group` 也会取代 `DD_TAGS` 中同名的键 | 无 | ❌ 否 |
 | `HOSTNAME` | 日志的主机名标签 | "" | ❌ 否 |
 | `POD_NAME` | Pod 名称标签（Kubernetes 部署时有用） | "unknown" | ❌ 否 |
 
 \* **直连 API（默认）时必需**：必须设置 `DD_API_KEY` 与 `DD_SITE`  
-\* **DataDog Agent 模式下可选**：设置 `LITELLM_DD_AGENT_HOST` 即启用 Agent 模式；**Datadog Logs** 不再需要 `DD_API_KEY` 与 `DD_SITE`。（**注意：Datadog LLM Observability 仍然必须设置 `DD_API_KEY`**）
+\* **DataDog Agent 模式下可选**：设置 `LITELLM_DD_AGENT_HOST` 即启用 Agent 模式；**Datadog Logs** 不再需要 `DD_API_KEY` 与 `DD_SITE`。（注意：Datadog LLM Observability 仍然必须设置 `DD_API_KEY`）
 
 ## 自动标签
 

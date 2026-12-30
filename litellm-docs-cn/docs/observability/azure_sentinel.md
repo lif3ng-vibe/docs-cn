@@ -1,3 +1,9 @@
+---
+title: "LiteLLM AI 网关的 Azure Sentinel 日志记录"
+sidebar_label: "Azure Sentinel"
+description: "通过 Azure Monitor Logs Ingestion API 把 LiteLLM AI 网关日志发送到 Azure Sentinel，包含自定义表、DCR 与应用注册的分步配置。"
+---
+
 import Image from '@theme/IdealImage';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -55,7 +61,7 @@ litellm_settings:
 # Required: Data Collection Rule (DCR) configuration
 AZURE_SENTINEL_DCR_IMMUTABLE_ID="dcr-xxxxxxxxxxxxxxxxxxxxxxxxxxxxx"  # DCR Immutable ID from Azure portal
 AZURE_SENTINEL_STREAM_NAME="Custom-LiteLLM_CL_CL"                    # Stream name from your DCR
-AZURE_SENTINEL_ENDPOINT="https://your-dcr-endpoint.eastus-1.ingest.monitor.azure.com"  # DCR logs ingestion endpoint (NOT the DCE endpoint)
+AZURE_SENTINEL_ENDPOINT="https://your-dcr-endpoint.eastus-1.ingest.monitor.azure.com"  # DCR logs ingestion endpoint or DCE logs ingestion URI
 
 # Required: OAuth2 Authentication (App Registration)
 AZURE_SENTINEL_TENANT_ID="your-tenant-id"                            # Azure Tenant ID
@@ -64,7 +70,9 @@ AZURE_SENTINEL_CLIENT_SECRET="your-client-secret"                    # Client se
 
 ```
 
-**注意**：`AZURE_SENTINEL_ENDPOINT` 应填写 DCR 的日志摄取端点（可在 DCR 概览页找到），而不是数据收集端点（DCE）。DCR 端点与你的具体 DCR 关联，形如：`https://your-dcr-endpoint.{region}-1.ingest.monitor.azure.com`
+**注意**：`AZURE_SENTINEL_ENDPOINT` 既可以是 DCR 的日志摄取端点（见 DCR 概览页），也可以是与你的 DCR 关联的数据收集端点（DCE）的日志摄取 URI（见 DCE 概览页）。两者形如 `https://<name>.{region}-1.ingest.monitor.azure.com`。[Logs Ingestion API](https://learn.microsoft.com/en-us/azure/azure-monitor/logs/logs-ingestion-api-overview#endpoint) 对两者都接受，如果 Microsoft Sentinel 连接器给的是 DCE URI，就用它。
+
+为直接摄取创建的 DCR（`"kind": "Direct"`）自带日志摄取端点，可在 DCR 概览页以及 DCR JSON 视图的 `properties.endpoints.logsIngestion` 下找到。若要改用 DCE，打开 **Monitor** → **Data Collection Endpoints**，选中你的 DCR 所关联的 DCE（即 DCR 的 `dataCollectionEndpointId`），并从其概览页复制 **Logs Ingestion**。当工作区使用专用链接（private link），或 DCR 自身没有日志摄取端点时——例如 2024 年 3 月 31 日之前创建的 DCR，或不带 `"kind": "Direct"` 的 DCR——就需要 DCE。DCE、DCR 与 Log Analytics 工作区必须位于同一区域。
 
 **第 4 步**：启动代理并发起测试请求
 
@@ -115,7 +123,7 @@ LiteLLM_CL
 | 环境变量 | 说明 | 默认值 | 是否必填 |
 |---------------------|-------------|---------------|----------|
 | `AZURE_SENTINEL_DCR_IMMUTABLE_ID` | 数据收集规则（DCR）不可变 ID | 无 | ✅ 是 |
-| `AZURE_SENTINEL_ENDPOINT` | DCR 日志摄取端点 URL（见 DCR 概览页） | 无 | ✅ 是 |
+| `AZURE_SENTINEL_ENDPOINT` | DCR 日志摄取端点或 DCE 日志摄取 URI | 无 | ✅ 是 |
 | `AZURE_SENTINEL_STREAM_NAME` | DCR 中的流名称（如 "Custom-LiteLLM_CL_CL"） | "Custom-LiteLLM" | ❌ 否 |
 | `AZURE_SENTINEL_TENANT_ID` | 用于 OAuth2 认证的 Azure 租户 ID | 无（回退到 `AZURE_TENANT_ID`） | ✅ 是 |
 | `AZURE_SENTINEL_CLIENT_ID` | 用于 OAuth2 认证的应用（客户端）ID | 无（回退到 `AZURE_CLIENT_ID`） | ✅ 是 |
@@ -138,7 +146,7 @@ Azure Government 使用自己的 Entra 权威主机与 Azure Monitor 受众，�
 Azure Sentinel 集成使用 [Azure Monitor Logs Ingestion API](https://learn.microsoft.com/en-us/azure/azure-monitor/logs/logs-ingestion-api-overview) 把日志发送到你的 Log Analytics 工作区。该集成会：
 
 - 使用你的应用注册走 OAuth2 客户端凭据流程完成认证
-- 把日志发送到数据收集规则（DCR）端点
+- 通过日志摄取端点或关联的数据收集端点（DCE），把日志发送到你的数据收集规则（DCR）
 - 批量打包日志以高效传输
 - 以 [StandardLoggingPayload](../proxy/logging_spec) 格式发送日志
 - 自动处理成功与失败两类事件
@@ -214,7 +222,7 @@ Azure Sentinel 集成使用 [Azure Monitor Logs Ingestion API](https://learn.mic
 
 ![](https://ajeuwbhvhr.cloudimg.io/https://colony-recorder.s3.amazonaws.com/files/2025-12-17/cd0ad69a-4d95-4b6a-9533-7720908ba809/ascreenshot.jpeg?tl_px=1160,92&br_px=2618,907&force_format=jpeg&q=100&width=1120.0&wat=1&wat_opacity=0.7&wat_gravity=northwest&wat_url=https://colony-recorder.s3.us-west-1.amazonaws.com/images/watermarks/FB923C_standard.png&wat_pad=530,277)
 
-3. 复制 **Logs Ingestion Endpoint** URL
+3. 复制 **Logs Ingestion Endpoint** URL。如果你更希望走第 3 步中选定的数据收集端点，请到 **Monitor** → **Data Collection Endpoints**，从该 DCE 的概览页复制 **Logs Ingestion**。两种 URL 都可以作为 `AZURE_SENTINEL_ENDPOINT` 使用。
 
 ![](https://ajeuwbhvhr.cloudimg.io/https://colony-recorder.s3.amazonaws.com/files/2025-12-17/3d3752ed-08ea-4490-8c98-a97d33947ea7/ascreenshot.jpeg?tl_px=1160,464&br_px=2618,1279&force_format=jpeg&q=100&width=1120.0&wat=1&wat_opacity=0.7&wat_gravity=northwest&wat_url=https://colony-recorder.s3.us-west-1.amazonaws.com/images/watermarks/FB923C_standard.png&wat_pad=532,277)
 
@@ -241,7 +249,7 @@ Azure Sentinel 集成使用 [Azure Monitor Logs Ingestion API](https://learn.mic
 | 环境变量 | 查找位置 |
 |---------------------|------------------|
 | `AZURE_SENTINEL_DCR_IMMUTABLE_ID` | DCR 概览页 → Immutable ID（以 `dcr-` 开头） |
-| `AZURE_SENTINEL_ENDPOINT` | DCR 概览页 → Logs Ingestion Endpoint |
+| `AZURE_SENTINEL_ENDPOINT` | DCR 概览页 → Logs Ingestion Endpoint，或 DCE 概览页 → Logs Ingestion |
 | `AZURE_SENTINEL_STREAM_NAME` | DCR JSON View → `streamDeclarations` 部分 |
 | `AZURE_SENTINEL_TENANT_ID` | 应用注册 → Overview → Directory (tenant) ID |
 | `AZURE_SENTINEL_CLIENT_ID` | 应用注册 → Overview → Application (client) ID |

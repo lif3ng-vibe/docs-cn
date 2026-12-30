@@ -39,11 +39,11 @@ Codex 说的是 OpenAI Responses API，所以最适合挂在 OpenAI 推理模型
 model_list:
   - model_name: gpt
     litellm_params:
-      model: openai/gpt-5
+      model: openai/{{openai_large}}
       api_key: os.environ/OPENAI_API_KEY
   - model_name: gpt
     litellm_params:
-      model: azure/gpt-5
+      model: azure/{{openai_large}}
       api_base: os.environ/AZURE_API_BASE
       api_key: os.environ/AZURE_API_KEY
       api_version: "2025-04-01-preview"

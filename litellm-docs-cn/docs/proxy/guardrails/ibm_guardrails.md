@@ -1,3 +1,8 @@
+---
+title: "LiteLLM AI 网关上的 IBM FMS 防护栏"
+sidebar_label: "IBM Guardrails"
+description: "在 LiteLLM AI 网关上用 IBM FMS 防护栏检测越狱、PII 与仇恨言论，通过 config.yaml 调用检测器服务器或编排器。"
+---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

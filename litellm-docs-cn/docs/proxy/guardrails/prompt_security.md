@@ -1,3 +1,8 @@
+---
+title: "LiteLLM AI 网关上的 Prompt Security 防护栏"
+sidebar_label: "Prompt Security"
+description: "在 LiteLLM AI 网关上通过 Prompt Security 阻断提示注入、越狱、PII 泄露与恶意文件，支持文件净化与流式处理。"
+---
 import Image from '@theme/IdealImage';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';

@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 上的 DataRobot API：配置与模型"
+sidebar_label: "DataRobot"
+description: "通过 LiteLLM Python SDK，使用 datarobot/ 前缀与其 OpenAI 兼容 API，把补全请求路由到 DataRobot LLM 网关目录中的任意模型。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

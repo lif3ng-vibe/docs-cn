@@ -1,7 +1,7 @@
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# 缓存：内存、Redis、S3、GCS、Redis 语义缓存、磁盘
+# 缓存：内存、Redis、S3、GCS、Redis 语义缓存
 
 [**查看源码**](https://github.com/BerriAI/litellm/blob/main/litellm/caching/caching.py)
 
@@ -14,7 +14,7 @@ import TabItem from '@theme/TabItem';
 
 :::
 
-## 初始化缓存：内存、Redis、S3 存储桶、GCS 存储桶、Redis 语义、磁盘缓存、Qdrant 语义
+## 初始化缓存：内存、Redis、S3 存储桶、GCS 存储桶、Redis 语义、Qdrant 语义
 
 
 <Tabs>
@@ -219,7 +219,7 @@ response2 = completion(
 
 安装 redisvl 客户端
 ```shell
-uv add redisvl==0.4.1
+uv add 'redisvl>=0.26.0,<1.0'
 ```
 
 托管版本可在下方链接创建自己的 Redis 数据库：https://redis.io/try-free/
@@ -428,44 +428,6 @@ response2 = completion(
 
 </TabItem>
 
-<TabItem value="disk" label="磁盘缓存">
-
-### 快速上手
-
-先安装磁盘缓存扩展依赖：
-
-```shell
-uv add "litellm[caching]"
-```
-
-之后就可以像下面这样使用磁盘缓存。
-
-```python
-import litellm
-from litellm import completion
-from litellm.caching.caching import Cache
-litellm.cache = Cache(type="disk")
-
-# Make completion calls
-response1 = completion(
-    model="{{openai_small}}", 
-    messages=[{"role": "user", "content": "Tell me a joke."}],
-    caching=True
-)
-response2 = completion(
-    model="{{openai_small}}", 
-    messages=[{"role": "user", "content": "Tell me a joke."}],
-    caching=True
-)
-
-# response1 == response2, response 1 is cached
-
-```
-
-把这段代码运行两次，第二次的 response1 会直接使用第一次运行时存入缓存文件的结果。
-
-</TabItem>
-
 </Tabs>
 
 ## 在每次 LiteLLM 调用时开启或关闭缓存
@@ -570,13 +532,14 @@ litellm.enable_cache()
 
 ```python
 def enable_cache(
-    type: Optional[Literal["local", "redis", "s3", "gcs", "disk"]] = "local",
+    type: Optional[Literal["local", "redis", "s3", "gcs"]] = "local",
     host: Optional[str] = None,
     port: Optional[str] = None,
     password: Optional[str] = None,
     supported_call_types: Optional[
         List[Literal["completion", "acompletion", "embedding", "aembedding", "atranscription", "transcription"]]
     ] = ["completion", "acompletion", "embedding", "aembedding", "atranscription", "transcription"],
+    excluded_call_types: Optional[Sequence[CachingSupportedCallTypes]] = None,
     **kwargs,
 ) -> None: ...
 ```
@@ -594,16 +557,39 @@ litellm.disable_cache()
 
 ```python
 def update_cache(
-    type: Optional[Literal["local", "redis", "s3", "gcs", "disk"]] = "local",
+    type: Optional[Literal["local", "redis", "s3", "gcs"]] = "local",
     host: Optional[str] = None,
     port: Optional[str] = None,
     password: Optional[str] = None,
     supported_call_types: Optional[
         List[Literal["completion", "acompletion", "embedding", "aembedding", "atranscription", "transcription"]]
     ] = ["completion", "acompletion", "embedding", "aembedding", "atranscription", "transcription"],
+    excluded_call_types: Optional[Sequence[CachingSupportedCallTypes]] = None,
     **kwargs,
 ) -> None: ...
 ```
+
+### 从缓存中排除调用类型
+
+`excluded_call_types` 已通过 [PR #52902](https://github.com/BerriAI/litellm/pull/52902) 合入 LiteLLM `main` 分支，尚未随任何正式发布版本推出。
+
+`excluded_call_types` 会从 `supported_call_types` 中移除指定调用类型；未设置 `supported_call_types` 时则从默认列表中移除。`enable_cache`、`update_cache` 和 `Cache` 都接受该参数。签名中的 `CachingSupportedCallTypes` 类型来自 `litellm.types.caching`。同时列出 `embedding` 和 `aembedding`，即可停止缓存同步与异步嵌入，而对话补全仍照常缓存：
+
+```python
+import os
+
+import litellm
+
+litellm.enable_cache(
+    type="redis",
+    host=os.environ["REDIS_HOST"],
+    port=os.environ["REDIS_PORT"],
+    password=os.environ["REDIS_PASSWORD"],
+    excluded_call_types=["embedding", "aembedding"],
+)
+```
+
+被排除的调用类型会跳过缓存的读取与写入，包括在排除之前已缓存的条目。不设置或置空 `excluded_call_types` 不产生任何变化；`supported_call_types=None` 或 `[]` 时仍然什么都不缓存。批量嵌入任务为何可能填满共享 Redis，参见[避免嵌入挤掉限流与消费记录](../proxy/caching_redis.md#ssl)。
 
 ## 自定义缓存键
 定义一个返回缓存键的函数
@@ -655,7 +641,7 @@ cache.get_cache = get_cache
 ```python
 def __init__(
     self,
-    type: Optional[Literal["local", "redis", "redis-semantic", "valkey-semantic", "s3", "gcs", "disk"]] = "local",
+    type: Optional[Literal["local", "redis", "redis-semantic", "valkey-semantic", "s3", "gcs"]] = "local",
     supported_call_types: Optional[
         List[Literal["completion", "acompletion", "embedding", "aembedding", "atranscription", "transcription"]]
     ] = ["completion", "acompletion", "embedding", "aembedding", "atranscription", "transcription"],
@@ -702,9 +688,6 @@ def __init__(
     s3_aws_session_token: Optional[str] = None,
     s3_config: Optional[Any] = None,
 
-    # disk cache params
-    disk_cache_dir=None,
-
     # qdrant cache params
     qdrant_api_base: Optional[str] = None,
     qdrant_api_key: Optional[str] = None,
@@ -713,6 +696,7 @@ def __init__(
     qdrant_semantic_cache_embedding_model="text-embedding-ada-002",
 
     qdrant_semantic_cache_vector_size: Optional[int] = None,
+    excluded_call_types: Optional[Sequence[CachingSupportedCallTypes]] = None,
     **kwargs
 ): ...
 ```

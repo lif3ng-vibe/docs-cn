@@ -135,21 +135,35 @@ sequenceDiagram
 
 ## 搜索提供商
 
-配置使用哪个搜索提供商。LiteLLM 支持多个搜索提供商：
+LiteLLM 支持的任何搜索提供商都能执行 Claude Code 的网页搜索。在 `search_tools` 中设置它的 `search_provider` 取值：
 
 | 提供商 | `search_provider` 取值 | 环境变量 |
 |----------|------------------------|----------------------|
-| **Perplexity AI** | `perplexity` | `PERPLEXITYAI_API_KEY` |
-| **Tavily** | `tavily` | `TAVILY_API_KEY` |
-| **Exa AI** | `exa_ai` | `EXA_API_KEY` |
-| **Parallel AI** | `parallel_ai` | `PARALLEL_AI_API_KEY` |
-| **Google PSE** | `google_pse` | `GOOGLE_PSE_API_KEY`、`GOOGLE_PSE_ENGINE_ID` |
-| **DataForSEO** | `dataforseo` | `DATAFORSEO_LOGIN`、`DATAFORSEO_PASSWORD` |
-| **Firecrawl** | `firecrawl` | `FIRECRAWL_API_KEY` |
-| **SearXNG** | `searxng` | `SEARXNG_API_BASE`（必填） |
-| **Linkup** | `linkup` | `LINKUP_API_KEY` |
+| [**Perplexity AI**](../search/perplexity.md) | `perplexity` | `PERPLEXITYAI_API_KEY` |
+| [**Tavily**](../search/tavily.md) | `tavily` | `TAVILY_API_KEY` |
+| [**Exa AI**](../search/exa_ai.md) | `exa_ai` | `EXA_API_KEY` |
+| [**Parallel AI**](../search/parallel_ai.md) | `parallel_ai` | `PARALLEL_AI_API_KEY` |
+| [**Google PSE**](../search/google_pse.md) | `google_pse` | `GOOGLE_PSE_API_KEY`、`GOOGLE_PSE_ENGINE_ID` |
+| [**DataForSEO**](../search/dataforseo.md) | `dataforseo` | `DATAFORSEO_LOGIN`、`DATAFORSEO_PASSWORD` |
+| [**Firecrawl**](../search/firecrawl.md) | `firecrawl` | `FIRECRAWL_API_KEY` |
+| [**SearXNG**](../search/searxng.md) | `searxng` | `SEARXNG_API_BASE`（必填） |
+| [**Linkup**](../search/linkup.md) | `linkup` | `LINKUP_API_KEY` |
+| [**Brave 搜索**](../search/brave.md) | `brave` | `BRAVE_API_KEY` |
+| [**fastCRW**](https://fastcrw.com/docs/rest-api) | `fastcrw` | `CRW_API_KEY` |
+| [**DuckDuckGo**](https://duckduckgo.com/api) | `duckduckgo` | 无 |
+| [**SearchAPI.io**](../search/searchapi.md) | `searchapi` | `SEARCHAPI_API_KEY` |
+| [**Serper**](../search/serper.md) | `serper` | `SERPER_API_KEY` |
+| [**You.com**](../search/you_com.md) | `you_com` | `YOUCOM_API_KEY`（可选） |
+| [**APISerpent**](../search/apiserpent.md) | `apiserpent` | `APISERPENT_API_KEY` |
+| [**TinyFish**](https://docs.tinyfish.ai/search-api) | `tinyfish` | `TINYFISH_API_KEY` |
+| [**Bedrock AgentCore**](../search/agentcore.md) | `agentcore` | `AGENTCORE_GATEWAY_URL`，AWS 凭据或 `AGENTCORE_GATEWAY_TOKEN` |
+| [**Nimble**](../search/nimble.md) | `nimble` | `NIMBLE_API_KEY` |
+| [**Grounding with Bing**](../search/bing_grounding.md) | `bing_grounding` | `BING_GROUNDING_PROJECT_ENDPOINT`、`BING_GROUNDING_MODEL`，Azure 凭据或 `BING_GROUNDING_TOKEN` |
+| [**DeepSeek**](../search/deepseek.md) | `deepseek` | `DEEPSEEK_API_KEY` |
+| [**xAI X Search**](https://docs.x.ai/developers/tools/x-search)（自 v1.109.0 起） | `xai` | `XAI_API_KEY` |
+| [**Seltz**](../search/seltz.md) | `seltz` | `SELTZ_API_KEY` |
 
-详细的配置说明与各提供商特有参数见[所有支持的搜索提供商](../search/index.md)。
+完整的配置说明与各提供商特有参数见[所有支持的搜索提供商](../search/index.md)。
 
 ## 配置选项
 
@@ -157,8 +171,8 @@ sequenceDiagram
 
 | 参数 | 类型 | 必填 | 说明 | 示例 |
 |-----------|------|----------|-------------|---------|
-| `enabled_providers` | List[String] | 是 | 要启用网页搜索拦截的提供商列表 | `[bedrock, azure, vertex_ai]` |
-| `search_tool_name` | String | 否 | `search_tools` 配置中的特定搜索工具。未设置时使用第一个可用的搜索工具 | `perplexity-search` |
+| `enabled_providers` | List[String] | 否 | 要拦截网页搜索的提供商。省略时只拦截 Bedrock。自 v1.114.0 起，`[]` 同样表示只拦截 Bedrock，`["*"]` 则拦截所有提供商（包括 Anthropic）（[详情](../integrations/websearch_interception.md#搜索提供商)）。v1.114.0 之前，在 `config.yaml` 里设置其中任何一个都不会拦截任何内容 | `[bedrock, azure, vertex_ai]` |
+| `search_tool_name` | String | 否 | `search_tools` 配置中的特定搜索工具。未设置时会使用第一个可用的搜索工具 | `perplexity-search` |
 
 ### 支持的提供商取值
 

@@ -34,7 +34,7 @@ import TabItem from '@theme/TabItem';
 - **Redis**：如果运行多个实例或多个 worker，请使用 Redis 7.0 或更新版本。没有 Redis 时，每个实例都会各自独立地执行速率限制和预算限制。参见[哪些功能需要 Redis](/docs/proxy/redis_requirements)。
 - **盐值密钥**（salt key）：在添加第一个模型之前设置 `LITELLM_SALT_KEY`。盐值密钥用于加密存储的凭据，一旦添加了模型就不能再改。参见[设置盐值密钥](/docs/proxy/prod#设置-salt-key)。
 - **主密钥**（master key）：把主密钥保存在密钥管理器中。应用必须使用虚拟密钥，而不是主密钥。
-- **版本**：固定到确切的版本号或镜像摘要，并[验证镜像签名](/docs/proxy/docker_image_security)。始终使用[受支持的版本](/docs/enterprise/version_support)。
+- **版本**：固定到确切的版本号或镜像摘要，并[验证镜像签名](/docs/proxy/docker_image_security)。始终使用[受支持的版本](/docs/enterprise/version_support)。企业版镜像可以从[私有容器镜像仓库](/docs/enterprise/private_registry)拉取。
 - **拓扑**：如果要部署多个区域，请在部署前阅读[多区域部署](/docs/proxy/multi_region)。
 
 完整清单见[生产环境最佳实践](/docs/proxy/prod)与[安全最佳实践](/docs/proxy/security_best_practices)。
@@ -54,7 +54,7 @@ import TabItem from '@theme/TabItem';
 按照[快速上手](/docs/proxy/docker_quick_start)操作即可；这里给出精简步骤：
 
 ```bash
-curl -O https://raw.githubusercontent.com/BerriAI/litellm/main/docker-compose.yml
+curl -O https://raw.githubusercontent.com/BerriAI/litellm/main/litellm/deploy/compose/docker-compose.yml
 ```
 
 创建 `.env`：
@@ -84,8 +84,20 @@ general_settings:
   store_model_in_db: true
 ```
 
+创建 `docker-compose.override.yml` 来挂载配置文件：
+
+```yaml title="docker-compose.override.yml"
+services:
+  litellm:
+    command: ["--config", "/app/config.yaml"]
+    volumes:
+      - ./config.yaml:/app/config.yaml:ro
+```
+
+让下载的 Compose 文件指向本目录下的 `.env`，然后启动：
+
 ```bash
-docker compose up
+LITELLM_ENV_FILE=.env docker compose up -d
 ```
 
 </TabItem>
@@ -221,77 +233,81 @@ kubectl port-forward service/litellm-service 4000:4000
 
 <TabItem value="helm" label="Helm">
 
-Chart 发布在 OCI registry 中，Helm 可以直接安装，无需克隆仓库。它既可以帮你部署 Postgres（`db.deployStandalone: true`），也可以指向已有数据库（`db.useExisting`）。参见 [chart README](https://github.com/BerriAI/litellm/blob/main/helm/litellm-helm/README.md) 与完整的 [values.yaml](https://github.com/BerriAI/litellm/blob/main/helm/litellm-helm/values.yaml)。
+按照 [Helm 指南](../proxy/deploy/helm.md)发布 chart 并构建其镜像。安装前先创建 PostgreSQL；chart 不会替你创建数据库。本例使用单服务的 monolith 模式。
 
-#### 1. 为许可证与提供商密钥创建 Secret
+#### 1. 创建 Secret
 
-```bash
-kubectl create secret generic litellm-env-secret \
-  --from-literal=LITELLM_LICENSE="eyJ..." \
-  --from-literal=OPENAI_API_KEY="your-api-key"
-```
+使用你的密钥管理器，在部署命名空间中创建以下 Kubernetes Secret：
+
+| Secret | 键 |
+| --- | --- |
+| `litellm-masterkey` | `masterkey`：以 `sk-` 开头的随机密钥 |
+| `litellm-db` | `username`、`password`：PostgreSQL 凭据 |
+| `litellm-env` | `LITELLM_LICENSE`、`LITELLM_SALT_KEY`、`OPENAI_API_KEY` |
+
+升级时保持同一盐值，LiteLLM 才能读取已存储的提供商凭据。
 
 #### 2. 创建 `values-enterprise.yaml`
 
-在 chart 之上叠加企业版配置。`environmentSecrets` 会把上面的 Secret 以环境变量的形式注入，`proxy_config` 再通过 `os.environ/<NAME>` 引用这些变量。
+把镜像引用与 PostgreSQL 主机名替换为你自己的值。凭据保留在上面创建的 Secret 中。
 
 ```yaml title="values-enterprise.yaml" showLineNumbers
-masterkey: sk-<your-litellm-api-key>
+image:
+  repository: registry.example.com/platform/litellm
+  tag: source-f52f26d
 
-environmentSecrets:
-  - litellm-env-secret
+monolith:
+  enabled: true
 
-db:
-  deployStandalone: true
+masterKey:
+  secretName: litellm-masterkey
+  secretKey: masterkey
 
-proxyConfigMap:
-  create: true
+database:
+  writer:
+    host: my-postgres.default.svc.cluster.local
+    dbname: litellm
+    passwordSecret:
+      name: litellm-db
+      usernameKey: username
+      passwordKey: password
 
-proxy_config:
-  model_list:
-    - model_name: {{openai_large}}
-      litellm_params:
-        model: openai/{{openai_large}}
-        api_key: os.environ/OPENAI_API_KEY
-  litellm_settings:
-    callbacks: ["prometheus"]
-  general_settings:
-    store_model_in_db: true
+gateway:
+  envSecrets: [litellm-env]
+  config:
+    proxy_config:
+      model_list:
+        - model_name: {{openai_large}}
+          litellm_params:
+            model: openai/{{openai_large}}
+            api_key: os.environ/OPENAI_API_KEY
+      litellm_settings:
+        callbacks: ["prometheus"]
+      general_settings:
+        store_model_in_db: true
 ```
 
-`db.deployStandalone: true` 会通过 Bitnami chart 部署一个单节点 Postgres，并使用默认密码。试用没问题；要长期运行，请用 `--set postgresql.auth.password=<pw>,postgresql.auth.postgres-password=<pw>` 覆盖密码，或改用下文的自带数据库方式。
-
-**自带数据库**：要让 chart 指向已有的 Postgres 而不是自己部署一个，请替换 `db` 配置块。先创建一个包含 `username` 和 `password` 键的 Secret（默认名称为 `postgres`）；chart 会用 `endpoint`、`database` 以及这组凭据拼出连接 URL。
-
-```yaml title="values-enterprise.yaml" showLineNumbers
-db:
-  useExisting: true
-  endpoint: my-postgres.default.svc.cluster.local
-  database: litellm
-  secret:
-    name: litellm-db-secret
-    usernameKey: username
-    passwordKey: password
-```
+加入你数据库提供商的 TLS 设置，以[校验数据库证书](../proxy/prod.md#错峰调度后台任务)。生产环境中用 Redis 协调各副本。Redis 设置见 [Helm 指南](../proxy/deploy/helm.md)。
 
 #### 3. 使用 Helm 部署
 
-直接从 OCI registry 安装 chart，并传入你的企业版配置：
+使用发布到你 registry 的 [OCI chart](../proxy/deploy/helm.md#valuesyaml-参考)。把 `YOUR_ORG` 替换为你的 registry 命名空间：
 
 ```bash
-helm install \
-  -f values-enterprise.yaml \
-  mydeploy \
-  oci://docker.litellm.ai/berriai/litellm-helm
+helm upgrade --install mydeploy oci://ghcr.io/YOUR_ORG/charts/litellm \
+  --version 1.0.0 \
+  -f values-enterprise.yaml --wait --timeout 30m
 ```
+
+chart 会在应用发布之前执行数据库迁移。使用 Argo CD 时，请改用 [Argo CD 安装方式](../proxy/deploy/helm.md#valuesyaml-参考)。
 
 #### 4. 将服务暴露到本地
 
 ```bash
-kubectl port-forward service/mydeploy-litellm-helm 4000:4000
+kubectl port-forward service/mydeploy-litellm 4000:4000
 ```
 
-你的 LiteLLM 网关现在已经运行在 `http://127.0.0.1:4000`。
+打开 `http://127.0.0.1:4000`。
 
 </TabItem>
 </Tabs>
@@ -540,7 +556,7 @@ PROXY_BASE_URL="https://<your-proxy-base-url>"
 
 改用身份提供商登录管理界面，然后禁用基于主密钥和 `UI_PASSWORD` 的登录。参见[禁用环境凭据登录](/docs/proxy/security_best_practices#禁用环境变量凭据登录管理界面admin-ui)。
 
-要从身份提供商同步创建用户和团队，可使用 [SCIM 配置](/docs/tutorials/scim_litellm)。更多选项参见[管理界面 SSO](/docs/proxy/admin_ui_sso)、[SSO 事件钩子](/docs/proxy/custom_sso)与 [CLI SSO](/docs/proxy/cli_sso)。
+要从身份提供商同步创建用户和团队，可使用 [SCIM 配置](/docs/tutorials/scim_litellm)。更多选项参见[管理界面 SSO](/docs/proxy/admin_ui_sso)、[SSO 事件钩子](/docs/proxy/custom_sso)与 [CLI 登录](/docs/proxy/cli_sso)。
 
 ### API 流量的 JWT 认证
 
@@ -594,7 +610,7 @@ flowchart TD
 2. 确认花费统计中包含 LLM、MCP 和智能体调用。
 3. 可选：把团队的 `max_budget` 设成一个极小的值，例如 `$0.0001`。发送一个 LLM 请求，确认网关返回预算错误。
 
-要在团队达到预算上限之前发邮件提醒，可使用[软预算警报](/docs/proxy/ui_team_soft_budget_alerts)。
+要在团队达到预算上限之前发邮件提醒，可使用[软预算告警](/docs/proxy/budget_alerts#team-soft-budget-alerts)。
 
 ### 5b. 项目
 
@@ -676,4 +692,4 @@ curl -X GET 'http://localhost:4000/spend/tags' \
 
 ## 获取帮助
 
-每个企业版许可证都包含一个与 LiteLLM 工程师直连的专属 Slack 或 Teams 频道。也可以发送邮件至 `support@berri.ai`。参见[支持与 SLA](/docs/enterprise/support)。
+每个企业版许可证都包含一个与 LiteLLM 工程师共享的 Slack Connect 频道。也可以发送邮件至 `support@berri.ai`。获取频道的方式参见[支持与 SLA](/docs/enterprise/support)中的步骤。

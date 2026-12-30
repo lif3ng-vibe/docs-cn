@@ -1,3 +1,9 @@
+---
+title: "通过 LiteLLM 使用 Azure OpenAI 文本转语音"
+sidebar_label: "Azure 文本转语音（tts）"
+description: "在 Python SDK 或 AI 网关上通过 LiteLLM 使用 Azure OpenAI 文本转语音：使用你的 azure/ 部署名，选择 alloy 等音色并设置输出格式。"
+---
+
 # Azure 文本转语音（TTS）
 
 ## 概览
@@ -37,9 +43,9 @@ response.stream_to_file(speech_file_path)
 
 ```yaml showLineNumbers title="proxy_config.yaml"
 model_list:
-  - model_name: azure/tts-1
+  - model_name: azure/gpt-4o-mini-tts
     litellm_params:
-      model: azure/tts-1
+      model: azure/gpt-4o-mini-tts
       api_base: "os.environ/AZURE_API_BASE_TTS"
       api_key: "os.environ/AZURE_API_KEY_TTS"
       api_version: "os.environ/AZURE_API_VERSION" 
@@ -69,7 +75,6 @@ response = speech(
 
 ## 支持的模型
 
-- `tts-1` - 标准音质，为速度优化
-- `tts-1-hd` - 高清音质，为音质优化
+- `gpt-4o-mini-tts` - 通用文本转语音
 
 使用你的 Azure 部署名称：`azure/<your-deployment-name>`

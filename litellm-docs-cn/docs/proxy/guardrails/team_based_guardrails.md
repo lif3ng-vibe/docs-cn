@@ -1,3 +1,8 @@
+---
+title: "LiteLLM 上的团队自带防护栏"
+sidebar_label: "团队自带防护栏"
+description: "让开发者在 LiteLLM AI 网关上为自己的团队注册 Generic Guardrail API 防护栏，再在管理界面中批准或拒绝。"
+---
 import Image from '@theme/IdealImage';
 
 # 团队自带防护栏（Team Bring-Your-Own Guardrails）
@@ -111,6 +116,12 @@ curl -X POST "http://localhost:4000/guardrails/register" \
 - 使用 **Reject** 拒绝该提交（状态变为 `rejected`）。
 
 批准会触发与通过配置或管理员防护栏 API 添加防护栏相同的初始化流程；拒绝则只更新状态，不会加载该防护栏。
+
+### 安全与作用范围默认值
+
+<SinceVersion v="1.114.0" />
+
+团队提交的防护栏默认与代理的其余部分隔离。已批准的防护栏只对密钥属于提交团队的请求生效；要在所有团队的请求上运行团队提交的防护栏，请在 `config.yaml` 中设置 `general_settings.team_guardrails_apply_to_all_teams: true`（变更会在下一次数据库同步时作用于已加载的防护栏）。`api_key` 或 `api_base` 中的 `os.environ/` 引用会按提交时的字面值保留，除非设置了 `general_settings.team_guardrails_resolve_os_environ: true`。`api_base` URL 还会在注册时和每次回调请求时按 `user_url_validation` 校验，且不跟随重定向；如果防护栏运行在私有网络中，请把可信的内部主机加入 `user_url_allowed_hosts`。
 
 {/* Optional: screenshot of Approve/Reject actions or confirmation dialog */}
 

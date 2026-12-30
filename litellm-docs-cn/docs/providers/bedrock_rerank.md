@@ -1,3 +1,9 @@
+---
+title: "通过 LiteLLM 使用 Bedrock 重排序 API"
+sidebar_label: "AWS Bedrock - 重排序 API"
+description: "通过 LiteLLM 在 AWS Bedrock 上以 Cohere /rerank 格式重排序文档：在 AI 网关上配置 config.yaml 或调用 Python SDK，并追踪成本。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

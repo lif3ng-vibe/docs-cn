@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 上的 Mistral Codestral API：FIM 与对话"
+sidebar_label: "Codestral API [Mistral AI]"
+description: "通过 LiteLLM Python SDK 使用 Mistral Codestral（codestral-latest、codestral-2405）运行中间补全（FIM）代码补全与对话，支持异步流式。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

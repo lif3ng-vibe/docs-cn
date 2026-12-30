@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 搭配 Vertex AI Gemini Live 实时 API"
+sidebar_label: "Vertex AI Gemini Live - Realtime API"
+description: "通过 LiteLLM 的 /realtime 端点，在 Gemini Enterprise Agent Platform（原 Vertex AI）上使用 Gemini Live，支持语音输入、语音输出与工具调用。"
+---
+
 # Vertex AI Gemini Live - 实时 API
 
 通过 LiteLLM 统一的 `/realtime` 端点使用 Vertex AI 的 Gemini Live API（BidiGenerateContent），该端点采用 OpenAI Realtime 协议。
@@ -40,7 +46,7 @@ general_settings:
   master_key: sk-your-key
 ```
 
-`vertex_location` 决定 LiteLLM 建立 Live API websocket 连接时使用的主机：区域位置（如 `us-east4`）连接 `us-east4-aiplatform.googleapis.com`，多区域（`us` 或 `eu`）连接 `aiplatform.us.rep.googleapis.com` 或 `aiplatform.eu.rep.googleapis.com`，`global` 则连接 `aiplatform.googleapis.com`。每个位置提供哪些模型由 Google 决定。截至 2026 年 10 月，`gemini-3.8-live` 尚未在 `global` 上提供。在 `/realtime` 上使用多区域位置需要 LiteLLM v1.106.0-rc.1 或更高版本（[PR #45166](https://github.com/BerriAI/litellm/pull/45166)）。
+`vertex_location` 决定 LiteLLM 建立 Live API websocket 连接时使用的主机：区域位置（如 `us-east4`）连接 `us-east4-aiplatform.googleapis.com`，多区域（`us` 或 `eu`）连接 `aiplatform.us.rep.googleapis.com` 或 `aiplatform.eu.rep.googleapis.com`，`global` 则连接 `aiplatform.googleapis.com`。每个位置提供哪些模型由 Google 决定。截至 2026 年 10 月，`gemini-3.8-live` 尚未在 `global` 上提供。在 `/realtime` 上使用多区域位置自 <SinceVersion v="1.106.0" /> 起可用，首个出现在 `v1.106.0-rc.1`（[PR #45166](https://github.com/BerriAI/litellm/pull/45166)）。
 
 ### 3. 启动代理
 
@@ -156,8 +162,6 @@ asyncio.run(main())
 ```
 
 ## 语音输入 / 语音输出
-
-完整的语音示例见 [`voice_realtime_test.py`](https://github.com/BerriAI/litellm/blob/main/voice_realtime_test.py)。
 
 音频相关的关键设置：
 - 麦克风输入：**16 kHz** PCM16（`audio/pcm;rate=16000`）

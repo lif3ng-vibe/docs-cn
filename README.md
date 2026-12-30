@@ -56,6 +56,7 @@
 | Context Mode | `context-mode-docs-cn/` | https://contextmode.ai | https://github.com/mksglu/context-mode（网站为闭源服务端渲染静态站，公开仓库为免费 Engine 插件而非网站源码；HTML 产物镜像汉化，136 页全量：sitemap 122 + evidence/benchmarks 附属 14，模板层 nav/footer/dialog 全站一次翻译批量回填，机器面向的每页 .md 副本/llms.txt/JSON 数据保留英文；资源与内链带 /docs-cn/context-mode 前缀（herdr 口径），跨页锚点经 tools/check-links.cjs 全站校验零死链；非官方中文镜像） | 2026-12-16 |
 | Claude Code 最佳实践 | `claude-code-best-practice-docs-cn/` | https://github.com/shanraisshan/claude-code-best-practice（上游无 web 文档站） | https://github.com/shanraisshan/claude-code-best-practice（快照 `cee187ab`，v2.1.348；纯 Markdown 仓库 124 篇 md 自建 Astro 7 + Starlight 0.41 站（issue #20 设计方向 M「手绘速写本」，默认标准可读字体 + 头部「字体：标准/手写」切换）：文档核心 48 篇 + CLAUDE.md + README 全译，changelog 12 篇（2.48MB）与播客/演示逐字稿 9 篇英文收录加未译说明条，附录 `.claude/`/`.codex/` 等工具配置 53 篇围栏原样收录；内链/徽章按 `](/`、`src="/`、`href="/` 三形态根绝对化，CI 三模式 sed 补前缀；非官方中文翻译） | 2026-12-17 |
 | n8n | `n8n-docs-cn/` | https://docs.n8n.io | https://github.com/n8n-io/n8n-docs（GitBook SaaS 托管、仓库仅 markdown 无站点工程，以官方 `.md` 页面导出为源——llms.txt 503 页核心 + integrations sitemap 967 页；Astro 7 + Starlight 0.42 重建中文镜像，全站 1471 页，除 4 个 release-notes 历史长卷按口径保留英文 + 页首中文导读外全部翻译；GitBook 显式锚点 4098 处保留使英文旧锚点不失效，跨页锚点全站回修至 15 处且均为上游固有坏链；Pagefind 离线搜索替代托管搜索；正文内链由 base-links rehype 插件构建期加前缀免 sed；License 为 Commons Clause + Apache 2.0（禁售卖、不禁衍生分发）；非官方中文镜像） | 2026-12-24 |
+| raea | `raea-docs-cn/` | https://raea.io | https://github.com/shinyobjectz/raea（站点工程未开源，线上 HTML 产物 2026-12-30 快照；157 页全量：营销 ~22 + 文档 135 含 CLI/SDK 参考 + 更新日志 17；SPA base shim + bundle 文案替换见该站 README；非官方中文镜像） | 2026-12-30 |
 
 > OpenUI 子站亦为 pnpm monorepo（docs 子包 = Next.js 16 + Fumadocs 16，上游即 www.openui.com 源码）：`pnpm install → build:packages → docs build`，Next 按 `NEXT_BASE_PATH` 自动加前缀**无需 sed**，canonical/sitemap/llms.txt 由 `NEXT_PUBLIC_SITE_URL` 注入；静态导出后 `export-stubs.mjs` 补 redirects 桩页与 /demo/* 桩页（`NEXT_PUBLIC_DEMOS_DISABLED=1`）；产物在 `docs/out/`（见 CI 的 openui 构建段与其 README）。
 > Nimbus 子站与其他不同：上游是 pnpm monorepo（Astro 7 + 自研框架包），构建走 `pnpm install → 框架包 build → apps/www build`（见 `nimbus-docs-cn/README.md` 与 CI 的 nimbus 构建段）。
@@ -176,6 +177,7 @@ docs-cn/
 ├── context-mode-docs-cn/               # Context Mode 官网中文镜像（闭源服务端渲染静态站 HTML 产物镜像汉化，136 页；资源与内链带 /docs-cn/context-mode 前缀；抓站/改写/校验/伺服工具在 tools/）
 ├── claude-code-best-practice-docs-cn/  # Claude Code 最佳实践中文版（纯 md 上游自建 Astro 7 + Starlight 0.41，124 篇 md：50 篇中文页 + 21 篇英文收录 + 附录 53 篇原样收录；锚点映射在 .translation-state/anchor-maps/）
 ├── n8n-docs-cn/                        # n8n 官方文档全站中文镜像（Starlight 0.42 重建，1471 页，官方 .md 导出源；集成页统一译法在 .translation-state/integration-conventions.md，锚点映射在 .anchor-maps/）
+├── raea-docs-cn/                       # raea 官网中文镜像（SSR+React SPA 混合站 HTML 产物镜像汉化，157 页 + hero-stage 应用；SPA base shim + bundle 文案 TM 替换，工具在 tools/）
 └── docs/                  # 翻译流程的设计文档与实施计划
 ```
 
@@ -242,6 +244,7 @@ npm run build        # dist/ 可直接用 npm run preview 预览
 - Tailscale：https://lif3ng-vibe.github.io/docs-cn/tailscale/
 - LiteLLM：https://lif3ng-vibe.github.io/docs-cn/litellm/
 - Coolify：https://lif3ng-vibe.github.io/docs-cn/coolify/
+- raea：https://lif3ng-vibe.github.io/docs-cn/raea/
 - Hallmark：https://lif3ng-vibe.github.io/docs-cn/hallmark/
 - AI Hero：https://lif3ng-vibe.github.io/docs-cn/aihero/
 - Agent Skills：https://lif3ng-vibe.github.io/docs-cn/agent-skills/

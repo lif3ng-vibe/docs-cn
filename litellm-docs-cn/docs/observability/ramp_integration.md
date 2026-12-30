@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 的 Ramp 花费追踪：配置"
+sidebar_label: "Ramp"
+description: "把 LiteLLM 的 AI 用量与成本从 Python SDK 或 AI 网关发送到 Ramp 做花费追踪，记录 Token 数、模型成本与元数据。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

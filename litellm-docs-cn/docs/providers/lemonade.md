@@ -1,3 +1,9 @@
+---
+title: "通过 LiteLLM 使用 Lemonade Server：本地模型"
+sidebar_label: "Lemonade"
+description: "在面向 AMD GPU 与 NPU 优化的 Lemonade Server 上运行本地模型，通过 LiteLLM Python SDK 获得流式、函数调用与 JSON schema 输出。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 上的 Lambda AI API：Python SDK 与网关"
+sidebar_label: "Lambda AI"
+description: "通过 LiteLLM 在 Lambda AI 上运行 Llama 3.1 与 4、DeepSeek R1、Hermes 3 及 Qwen Coder，支持流式、Llama 3.2 视觉输入与函数调用。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

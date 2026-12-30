@@ -9,11 +9,11 @@
 | `true_passthrough` | 无；在 LiteLLM 层匿名 | 客户端的 `Authorization`，原样转发 | 不记录 | 希望 LiteLLM 完全不参与认证，由上游作为唯一的关口 |
 | `oauth_delegate` | 必须（LiteLLM 密钥 / SSO / JWT） | 调用方在准入凭据之外另发的一个上游 bearer 令牌 | 记录，按准入身份归属 | 希望上游掌握工具级授权，同时 LiteLLM 继续把关并观测这条链路 |
 
-两种模式在发现阶段都会原样返回上游的受保护资源元数据（protected-resource metadata），因此客户端始终是对真实的上游 issuer 做授权。
+默认情况下，两种模式都会原样返回上游的受保护资源元数据（protected resource metadata）。在 `oauth_delegate` 上，你可以[提供按客户端区分的元数据](#client-specific-metadata)，并把公开的 LiteLLM URL 用作资源。
 
-两者都会把令牌按调用方发来的样子原样转发。LiteLLM 不解码，也不检查它的受众（audience）或作用域（scopes），更不会拿它去做交换；上游 MCP 服务器是唯一校验方。如果调用方的令牌是为别的资源签发的，这两种模式都无能为力，此时你应该改用 [`oauth2_token_exchange`](#audience-locked-tokens-passthrough-or-token-exchange)。
+默认情况下，两种模式都会把令牌按调用方发来的样子转发，不解码也不交换，校验交给上游 MCP 服务器。要在转发前由网关强制校验 JWT 签名、签发方、有效期、受众与作用域，可以配置可选的[按服务器令牌声明检查](#validating-forwarded-token-audiences-and-scopes)。如果调用方的令牌是为别的资源签发的，这两种模式都无能为力，此时你应该改用 [`oauth2_token_exchange`](#audience-locked-tokens-passthrough-or-token-exchange)。
 
-两者还接受一个正交的 `dcr_bridge` 开关，用于改变仅支持 OAuth 的客户端到哪里发现其授权服务器。对那些无法自行向上游 IdP 注册、或无法发送两份独立凭据的客户端，比如 OpenCode、Claude Code、Cursor 和 Claude Desktop，请打开它。参见 [网关托管的登录（DCR 桥接）](#gateway-hosted-sign-in-dcr-bridge)。
+如果客户端无法向上游身份提供方（IdP）注册、或无法发送两份独立凭据，请使用 [网关托管的登录（DCR 桥接）](#gateway-hosted-sign-in-dcr-bridge)。
 
 ## 受众锁定的令牌：透传还是令牌交换 {#audience-locked-tokens-passthrough-or-token-exchange}
 
@@ -78,6 +78,7 @@ sequenceDiagram
 - 服务器的 `auth_type` 是其他取值。
 - 请求指向多台服务器（`x-mcp-servers: a,b`），而其中任何一台不是 `true_passthrough`。
 - 无法从 URL 路径或 `x-mcp-servers` 请求头解析出目标服务器。
+- 服务器使用 `stdio` 传输，除非 `general_settings.mcp_stdio_true_passthrough_key_sign_in` 设为 `false` <SinceVersion v="1.114.0" />。本地 stdio 进程没有上游 HTTP 认证边界，因此默认仍走常规的 LiteLLM 密钥登录。
 
 ### 安全权衡
 
@@ -118,14 +119,14 @@ mcp_servers:
     auth_type: oauth_delegate
 ```
 
-和 `true_passthrough` 出于同样的原因，这里也没有客户端凭据。变化在请求上：调用方要发送两份凭据。
+这种配置下，调用方要发送两份凭据。你可以把上游 OAuth 客户端凭据留在 LiteLLM 配置之外。
 
 ### 工作原理
 
 - 调用方用放在 `x-litellm-api-key` 里的 LiteLLM 凭据完成准入。
 - 上游令牌放在 `Authorization` 里（聚合请求则用 `x-mcp-<alias>-authorization`）。
 - LiteLLM 校验准入，然后只转发上游 bearer，绝不转发准入凭据。
-- 上游令牌还没有时，LiteLLM 返回一个 `401`，指向网关的 `oauth-protected-resource` well-known 端点，该端点原样代理上游元数据。
+- 调用方还没有上游令牌时，LiteLLM 返回一个 `401`。`WWW-Authenticate` 请求头会告诉客户端到哪里获取受保护资源元数据。
 
 ```mermaid
 sequenceDiagram
@@ -155,6 +156,53 @@ sequenceDiagram
 
 :::
 
+### 提供按客户端区分的元数据 {#client-specific-metadata}
+
+<SinceVersion v="1.116.0" />
+
+有些上游 MCP 服务器会为每个客户端 ID 提供不同的受保护资源元数据（PRM）文档。如果客户端连到 `/mcp/docs` 却收到服务器的默认资源 URL，它可能会在登录前直接拒绝该文档。
+
+为每个客户端 ID 建一个 `oauth_delegate` 条目，并保持 `dcr_bridge` 关闭。把 `upstream_resource_metadata_url` 设为该客户端对应的公开 JSON 文档。URL 必须与上游 MCP 服务器使用相同的 scheme、主机和端口。不要带凭据和 URL 片段。直接提供该文档，不做重定向、不做压缩，并保持在 1 MiB 以内。
+
+如果客户端期望的是公开的 LiteLLM URL，请在身份提供方处注册该 URL，并确认上游 MCP 服务器接受为它签发的令牌。然后启用 `use_litellm_resource_url`。提供商要求上游资源 URL 时就不要启用。
+
+```yaml title="config.yaml" showLineNumbers
+mcp_servers:
+  docs:
+    transport: http
+    auth_type: oauth_delegate
+    url: https://tools.example.com/mcp?client_id=docs
+    upstream_resource_metadata_url: https://tools.example.com/.well-known/oauth-protected-resource/tools?client_id=docs
+    use_litellm_resource_url: true
+    resource_metadata_cache_ttl_seconds: 300
+```
+
+把 `tools.example.com` 换成你的上游主机，并把两个查询字符串里的 `docs` 换成你的上游客户端 ID。公开的 MCP 路由要保持不带查询参数。
+
+#### 校验公开文档
+
+把 `gateway.example.com` 换成你的 LiteLLM 主机。从 `/mcp/docs` 的 `401` 响应里取出 URL 并请求它。
+
+```bash
+curl -fsS https://gateway.example.com/.well-known/oauth-protected-resource/mcp/docs
+```
+
+预期返回 HTTP `200` 和一个 `"resource": "https://gateway.example.com/mcp/docs"` 的 JSON 文档。对 `/docs/mcp` 则改为请求 `/.well-known/oauth-protected-resource/docs/mcp`。LiteLLM 只会修改 `resource` 来匹配被请求的路由，上游的 `authorization_servers`、作用域和扩展字段保持公开。
+
+文档无效或不可用时，LiteLLM 返回 `502`。请检查配置的 URL 和上游响应。每个 worker 会把失败缓存最多 30 秒，过期后的第一个请求会重新拉取文档。
+
+#### 选择仪表板（dashboard）使用的 issuer
+
+MCP 客户端会跟随文档的 `authorization_servers` 列表。仪表板登录时，LiteLLM 会按顺序尝试每个 issuer 的发现 URL，直到找到可用的授权端点和令牌端点。有多个 issuer 时，LiteLLM 会把剩余时间分摊给各个 issuer 及其 URL，因此单个慢请求可能在整体截止时间之前就超时。
+
+在共享主机上，缺少 `issuer` 的响应可能指向默认租户。把 `issuer` 设为目标租户的 URL，以要求所有 worker 之间必须匹配。如果你的提供商不返回 `issuer`，就保持不设置，直接配置 `authorization_url` 和 `token_url`。配置了 issuer 时它优先于手工端点。
+
+如果该 issuer 没有注册端点，把 `client_id` 设为已在它那里注册过的既有客户端。需要动态注册时，选择支持它的 issuer，或在手工端点之外再配置 `registration_url`。
+
+其他来源（origin）上的端点要使用 HTTPS。LiteLLM 会按自己的出站 URL 策略检查这些 URL，并要求校验结果原样返回每个 URL。
+
+重新加载服务器配置即可刷新已解析的仪表板端点。元数据缓存 TTL 作用于公开文档。发现失败后，仪表板会在 30 秒后重试，并在连续失败时把延迟逐步加长到 15 分钟。
+
 ### 安全权衡
 
 - 准入始终执行，因此不存在匿名入口。
@@ -167,10 +215,55 @@ sequenceDiagram
 |-------|----------|-------------|
 | `auth_type` | 是 | 必须为 `oauth_delegate`。 |
 | `url` | 是 | 上游 MCP 服务器的 URL。 |
+| `upstream_resource_metadata_url` | 否 | <SinceVersion v="1.116.0" /> 从这个 URL 获取按客户端区分的公开 JSON 文档。 |
+| `use_litellm_resource_url` | 否 | <SinceVersion v="1.116.0" /> 设为 `true` 会把公开的 LiteLLM 路由作为 `resource` 返回。默认为 `false`。 |
+| `resource_metadata_cache_ttl_seconds` | 否 | <SinceVersion v="1.116.0" /> 按 worker 缓存该文档，取值 1 到 86,400 秒。默认 300 秒。 |
 
 请求时：准入凭据放 `x-litellm-api-key`，上游令牌放 `Authorization: Bearer <upstream-token>`（聚合请求中指定某台服务器则用 `x-mcp-<alias>-authorization`）。
 
 由于准入始终执行，LiteLLM 完整的权限模型会叠加在上游自身的限制之上：[按密钥和按团队的工具权限](./mcp_control.md#per-entity-tool-level-permissions)、服务器级 `allowed_tools` 列表、按密钥的速率限制，以及在准入身份下对每次工具调用的花费记录。
+
+## 校验转发令牌的受众与作用域 {#validating-forwarded-token-audiences-and-scopes}
+
+默认情况下，`true_passthrough` 和 `oauth_delegate` 会在不检查令牌的情况下转发不透明令牌和 JWT bearer 令牌。要在调用上游 MCP 服务器之前由 LiteLLM 代理校验被转发的 JWT，请在 `config.yaml` 的服务器上设置 `accepted_audiences`（以及可选的作用域检查），并在代理环境中设置 `JWT_PUBLIC_KEY_URL` 和 `JWT_ISSUER`。
+
+```yaml title="config.yaml" showLineNumbers
+mcp_servers:
+  billing:
+    url: "https://mcp.example.com/billing"
+    auth_type: true_passthrough
+    accepted_audiences:
+      - "api://billing-mcp"
+    accepted_scopes:
+      - "Billing.Read"
+      - "Billing.Write"
+    required_scopes:
+      - "Billing.Read"
+    # Optional: override the default scope/scp claim lookup (for example, Entra app roles)
+    scopes_jwt_field: "roles"
+```
+
+| 字段 | 是否必填 | 说明 |
+|-------|----------|-------------|
+| `accepted_audiences` | 启用检查所必需 | 允许的 `aud` 取值列表。LiteLLM 会通过 `JWT_PUBLIC_KEY_URL` 和 `JWT_ISSUER` 校验 JWT 签名、`iss`、`exp` 和 `aud`。 |
+| `accepted_scopes` | 否 | 任一满足的作用域检查；令牌必须带有列表中的至少一个作用域。要求先配置 `accepted_audiences`。 |
+| `required_scopes` | 否 | 全部满足的作用域检查；令牌必须带有列表中的每一个作用域。要求先配置 `accepted_audiences`。 |
+| `scopes_jwt_field` | 否 | 用于作用域查找的自定义声明名或点分路径（如 `roles` 或 `https://example.com/roles`）。默认查找 `scope` 和 `scp`。 |
+
+在服务器上配置了检查之后，LiteLLM 会以 HTTP `401` 拒绝缺失、畸形、过期或受众错误的令牌，以 HTTP `403` 拒绝缺少必需或可接受作用域的令牌（包括 `WWW-Authenticate: Bearer error="insufficient_scope"`），且不会调用上游服务器。未设置 `accepted_audiences` 的服务器保持既有的不透明令牌透传行为。
+
+## 透传服务器上的团队归属 {#team-attribution-on-passthrough-servers}
+
+<SinceVersion v="1.115.0" />
+
+设置 `general_settings.mcp_passthrough_trust_team_header: true`，可以在 `true_passthrough` 和 `oauth_delegate` MCP 请求的花费日志中记录调用方提供的 `x-litellm-team-id` 请求头。
+
+```yaml title="config.yaml" showLineNumbers
+general_settings:
+  mcp_passthrough_trust_team_header: true
+```
+
+启用后，LiteLLM 会接受匹配 `^[A-Za-z0-9][A-Za-z0-9._-]{0,254}$` 的 `x-litellm-team-id` 取值（1 到 255 个 ASCII 字符；不符合该格式的取值会被忽略），并把该值写入花费归属元数据（`user_api_key_team_id`）。它不会覆盖已认证的 LiteLLM `team_id`，不会做数据库层面的团队成员校验，也不授予团队权限，同时仍按原样转发调用方的上游 bearer 令牌。只在调用方或上游网关可信、能够如实申报自己团队 ID 的环境中启用这个开关。
 
 ## 多服务器聚合请求 {#multi-server-aggregate-requests}
 
@@ -214,7 +307,7 @@ LiteLLM 不为这类服务器保存上游令牌，所以新建和编辑表单自
 
 ## 网关托管的登录（DCR 桥接） {#gateway-hosted-sign-in-dcr-bridge}
 
-仅支持 OAuth 的 MCP 客户端（OpenCode、Claude Code、Cursor、Claude Desktop）的接入方式，是对发现元数据所通告的任何授权服务器，跑一遍动态客户端注册（RFC 7591）加 PKCE 的流程。它们：
+有些 MCP 客户端只支持对发现元数据中的授权服务器跑一遍动态客户端注册（RFC 7591）加 PKCE 的流程。这些客户端：
 
 - 没有在上游 IdP 预先配置好的客户端凭据。
 - 无法在上游令牌之外再附带一份单独的 LiteLLM 凭据。
@@ -222,7 +315,7 @@ LiteLLM 不为这类服务器保存上游令牌，所以新建和编辑表单自
 所以，普通的 `true_passthrough` 请求和双请求头的 `oauth_delegate` 请求都不适合它们。`dcr_bridge` 开关正是用来补上这个缺口的：
 
 - **开启**：LiteLLM 在发现阶段把自己通告为授权服务器，并托管 `/{server_name}/register`、`/{server_name}/authorize` 和 `/{server_name}/token`。客户端通过网关注册并登录，而 LiteLLM 在这些端点背后替它运行上游 OAuth。
-- **关闭**：LiteLLM 原样转达上游服务器自己的 OAuth 元数据。适合已在上游 IdP 注册过、或能直接对上游跑 DCR 的客户端。
+- **关闭**：客户端向上游提供商做授权。它们可以使用已有的注册，也可以直接向该提供商注册。对 `oauth_delegate`，你可以[配置按客户端区分的元数据](#client-specific-metadata)。
 
 在哪里设置：
 

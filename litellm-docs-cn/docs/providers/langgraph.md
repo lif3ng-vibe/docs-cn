@@ -1,3 +1,9 @@
+---
+title: "通过 LiteLLM 调用 LangGraph Agent"
+sidebar_label: "LangGraph"
+description: "通过 Python SDK 或 AI 网关经 LiteLLM 以 OpenAI 对话格式调用 LangGraph Agent，运行本地 LangGraph 服务器并将其接入 A2A 网关。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

@@ -4,7 +4,7 @@
 
 ## 每日时段
 
-`off_peak_pricing` 是一个模型定价键，与[模型成本映射表（model cost map）](./custom_model_cost_map)中的 `input_cost_per_token` 属于同类条目。把它挂在某个部署（deployment）的 `model_info` 之下即可：
+`off_peak_pricing` 是一个模型定价键，与[模型成本映射表（model cost map）](https://docs.litellm.ai/docs/proxy/model_cost_map)中的 `input_cost_per_token` 属于同类条目。把它挂在某个部署（deployment）的 `model_info` 之下即可：
 
 ```yaml
 model_list:
@@ -47,10 +47,10 @@ model_info:
 
 ## 费率的生效方式
 
-低谷费率会直接取代原本适用的费率，而不是在原有费率上打折。分层的 `above_{N}k` 定价也不例外：时段生效期间，整个请求都按统一的低谷费率计费。该块支持 `input_cost_per_token`、`output_cost_per_token`、`output_cost_per_reasoning_token`、`cache_read_input_token_cost` 与 `cache_creation_input_token_cost`，任何一项未设置时回退到标准费率。`output_cost_per_reasoning_token` 未设置时，推理 token 的计费方式与时段之外一致：模型有专门的推理费率就按该费率计，否则按输出费率计，低谷时段同样适用。1 小时以上的缓存创建费率（`cache_creation_input_token_cost_above_1hr`）始终不受影响。
+低谷费率会直接取代原本适用的费率，而不是在原有费率上打折。分层的 `above_{N}k` 定价也不例外：时段生效期间，整个请求都按统一的低谷费率计费。该块支持 `input_cost_per_token`、`output_cost_per_token`、`output_cost_per_reasoning_token`、`cache_read_input_token_cost` 与 `cache_creation_input_token_cost`，任何一项未设置时回退到标准费率。`output_cost_per_reasoning_token` 未设置时，推理 token 的计费方式与时段之外一致：模型有专门的推理费率就按该费率计，否则按输出费率计，低谷时段同样适用。模型自己的 1 小时以上缓存创建费率（`cache_creation_input_token_cost_above_1hr`）始终不受影响。没有该费率的模型，其 1 小时以上的写入按输入费率的两倍与其缓存创建费率的 1.6 倍中较高者计费，当该费率为 0 时按 0 计，因此在时段内，这类写入会遵循低谷费率。
 
 请求按其完成时刻计价：以标准费率开始、在时段内完成的请求整笔按低谷费率计费，而跨越时段结束边界的请求整笔按标准费率计费。
 
 格式错误的时段与星期取值永远不会命中，因此时间表里出现笔误的结果只是按标准费率计费，而不会在错误的时间应用折扣。配置新的时间表后，可通过 `/spend/logs` 或用量仪表板（usage dashboard）比较同一请求在时段内外的追踪花费，以此加以验证。
 
-`off_peak_pricing` 在任何存放模型定价条目的地方都能生效：如上例那样放在部署的 `model_info` 里、放入[自托管成本映射表](./custom_model_cost_map#方式二托管你自己的成本表)的条目中，或在 SDK 里通过 `litellm.register_model` 注册。它并不是[自定义定价覆盖（custom pricing override）](./custom_pricing)那种机制，因此写进 `litellm_params` 不会生效。
+`off_peak_pricing` 在任何存放模型定价条目的地方都能生效：如上例那样放在部署的 `model_info` 里、放入[自托管成本映射表](https://docs.litellm.ai/docs/proxy/keep_prices_up_to_date#serve-your-own-cost-map)的条目中，或在 SDK 里通过 `litellm.register_model` 注册。它并不是[自定义定价覆盖（custom pricing override）](./custom_pricing)那种机制，因此写进 `litellm_params` 不会生效。

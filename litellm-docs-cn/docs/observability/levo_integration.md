@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 的 Levo 追踪：Python SDK 与网关"
+sidebar_label: "Levo"
+description: "通过 OpenTelemetry 把 LiteLLM 追踪记录从 Python SDK 或 AI 网关发送到 Levo，用于 API 与 LLM 安全测试，需配置 collector URL 与密钥。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

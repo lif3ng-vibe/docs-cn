@@ -1,3 +1,9 @@
+---
+title: "通过 LiteLLM 使用 Azure AI 图像生成（FLUX）"
+sidebar_label: "Azure AI 图像生成（Black Forest Labs - Flux）"
+description: "在 Python SDK 或 AI 网关上，用 Azure AI 上的 FLUX 1.1 Pro、FLUX.1 Kontext Pro 与 FLUX 2 Pro 或 Flex 生成图像，并用 FLUX 2 Pro 编辑图像。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

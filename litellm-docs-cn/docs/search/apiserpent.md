@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 接入 APISerpent SERP API：配置"
+sidebar_label: "APISerpent 搜索"
+description: "在 LiteLLM 中加入 APISerpent 的 SERP 结果：在 Python SDK 调用 search()，或在 AI 网关调用 /v1/search，支持 Google、Bing、Yahoo、DuckDuckGo。"
+---
+
 # APISerpent 搜索
 
 **获取 API 密钥：** [https://apiserpent.com](https://apiserpent.com)

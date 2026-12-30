@@ -1,3 +1,9 @@
+---
+title: "LiteLLM AI 网关上的 Microsoft 365 Copilot"
+sidebar_label: "Microsoft 365 Copilot"
+description: "用 Entra ID SSO 把 Microsoft 365 Copilot 接入 LiteLLM AI 网关：注册应用、添加 Graph 权限、添加模型。需要企业版 JWT 认证。"
+---
+
 import Image from '@theme/IdealImage';
 import ThemedVideo from '@site/src/components/ThemedVideo';
 

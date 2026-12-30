@@ -1,3 +1,10 @@
+---
+keywords: [opentelemetry, otel observability, gateway otel tracing]
+title: "LiteLLM AI 网关的 OpenTelemetry v2 追踪"
+sidebar_label: "OpenTelemetry v2"
+description: "用 OpenTelemetry v2 从 LiteLLM AI 网关获得每次请求一条的追踪：HTTP、认证、防护栏与 LLM span，可发送到任意 OTLP collector。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
@@ -5,7 +12,7 @@ import TabItem from '@theme/TabItem';
 
 OpenTelemetry v2（OTel v2）是 LiteLLM 代理的下一代追踪。它为每次请求生成**一条干净的追踪记录**，覆盖进入的 HTTP 调用、认证、防护栏、LLM 调用本身，以及内部的数据库/缓存操作，全部嵌在同一棵树里。
 
-它遵循标准的 [OpenTelemetry GenAI 语义约定](https://opentelemetry.io/docs/specs/semconv/gen-ai/)，因此产生的追踪记录在任何 OTel 后端（Grafana Tempo、Jaeger、Honeycomb、Datadog 等）中都可读，并为流行的 LLM 可观测性工具（Arize、Phoenix、Langfuse、Weave、Langtrace、Levo、AgentOps、SigNoz）提供了现成的预设。
+它遵循标准的 [OpenTelemetry GenAI 语义约定](https://opentelemetry.io/docs/specs/semconv/gen-ai/)，因此产生的追踪记录在任何 OTel 后端（Grafana Tempo、Jaeger、Honeycomb、Datadog 等）中都可读，并为流行的 LLM 可观测性工具（Arize、Phoenix、Langfuse、Weave、Langtrace、Levo、AgentOps、SigNoz、Mixpanel）提供了现成的预设。
 
 :::info[Opt-in feature]
 
@@ -32,9 +39,26 @@ POST /v1/chat/completions                  ← HTTP request (server span)
 - **端到端的一条追踪**——HTTP 请求、认证、防护栏、LLM 调用与数据库写入都住在同一条追踪记录里，且嵌套关系正确。
 - **丰富的 GenAI 属性**——每个 LLM 调用 span 都带有 `gen_ai.*` 属性：模型、提供商、Token 用量、成本、结束原因、请求参数等。
 - **基于标准**——构建于官方 OpenTelemetry GenAI 语义约定之上，可与任何兼容 OTel 的后端配合。
-- **供应商预设**——一行配置即可把追踪发送到 Arize、Phoenix、Langfuse、Weave、Langtrace、Levo、AgentOps 或 SigNoz，且格式符合各工具的预期。
+- **供应商预设**——一行配置即可把追踪发送到 Arize、Phoenix、Langfuse、Weave、Langtrace、Levo、AgentOps、SigNoz 或 Mixpanel，且格式符合各工具的预期。
 - **默认安全**——除非你显式选择加入，否则提示词与响应**不会**被捕获。高频路由（健康检查、指标抓取、UI 资源）会被自动排除。
 - **分布式追踪**——如果你的客户端发送了 `traceparent` 请求头，LiteLLM 的 span 会嵌进你已有的追踪里。
+
+### 重试与回退
+
+当路由器重试请求或回退到另一个部署时，每一次提供商尝试都会在同一条追踪里拥有自己的 LLM 调用 span。失败的尝试，其 span 以 ERROR 状态结束，并携带该尝试的错误类型、错误信息，以及 `server.address` 与 `server.port` 中的目的地。每个 LLM 调用 span 在它自己的上游调用开始时才开始，因此各 span 在时间线上与各次尝试对齐。一个首次部署失败四次之后由回退应答的请求，看起来像这样：
+
+```
+POST /v1/chat/completions
+├── auth /v1/chat/completions
+├── chat {{openai_large}}       ERROR      ← attempt 1, first deployment
+├── chat {{openai_large}}       ERROR      ← attempt 2
+├── chat {{openai_large}}       ERROR      ← attempt 3
+├── chat {{openai_large}}       ERROR      ← attempt 4
+├── chat {{openai_large}}                  ← fallback deployment answers
+└── batch_write_to_db
+```
+
+这对通用 OTLP 导出器与每一个预设都成立，因为它们都运行在同一个 v2 日志器上。花费日志、指标及其他回调仍只记录一次请求；只有追踪记录会为每次失败的尝试各增加一个 span。因此 span 数量会随重试次数增长；使用 Langfuse 预设时，每次失败的尝试都会作为同一条追踪里的又一个 generation 到达。
 
 ## 入门
 
@@ -159,10 +183,20 @@ litellm_settings:
 
 ```shell
 LITELLM_OTEL_V2=true
+LITELLM_OTEL_LANGFUSE_SPAN_SCOPE=llm_only    # model calls only
+OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT=span_only
 LANGFUSE_PUBLIC_KEY="pk-..."
 LANGFUSE_SECRET_KEY="sk-..."
 LANGFUSE_HOST="https://cloud.langfuse.com"   # or your self-hosted URL
 ```
+
+OTel v2 默认不捕获任何消息内容，因此在不设置 `OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT=span_only` 的情况下，Langfuse 只会显示每个 generation 的模型、Token 与耗时，输入与输出为空。见[捕获提示词与响应](#capturing-prompts--responses)。
+
+:::warning[不设置 `LITELLM_OTEL_LANGFUSE_SPAN_SCOPE` 会把每个代理 span 都发给 Langfuse]
+
+不设置 `LITELLM_OTEL_LANGFUSE_SPAN_SCOPE=llm_only` 时，scope 为 `full`，每个请求还会把它的 HTTP、认证、Postgres、Redis、防护栏与花费写入 span 都发到 Langfuse，且诸如 `/model/info` 的管理 API 调用也会以自己的追踪形式到达。这可能把摄取进 Langfuse 的数据量提高一个数量级或更多，并直接体现在 Langfuse Cloud 的用量与费用上。见[只把模型调用发送给 Langfuse](#send-only-the-model-calls-to-langfuse)。
+
+:::
 
 </TabItem>
 
@@ -266,6 +300,21 @@ SIGNOZ_INGESTION_KEY="your-ingestion-key"                              # omit fo
 
 </TabItem>
 
+<TabItem value="mixpanel" label="Mixpanel">
+
+```yaml title="config.yaml"
+litellm_settings:
+  callbacks: ["mixpanel"]
+```
+
+```shell
+LITELLM_OTEL_V2=true
+MIXPANEL_PROJECT_TOKEN="your-mixpanel-project-token"
+MIXPANEL_REGION="us"   # optional: "us" (default), "eu", or "in"
+```
+
+</TabItem>
+
 </Tabs>
 
 :::tip[同时发送到多个后端]
@@ -295,6 +344,7 @@ litellm_settings:
 | Levo | `levo` | `LEVOAI_API_KEY`、`LEVOAI_ORG_ID`、`LEVOAI_WORKSPACE_ID`、`LEVOAI_COLLECTOR_URL` | — | Levo collector | 仅规范的 `gen_ai.*` | 否 |
 | AgentOps | `agentops` | `AGENTOPS_API_KEY` | `AGENTOPS_SERVICE_NAME`（默认 `agentops`）、`AGENTOPS_ENVIRONMENT`（无默认值） | AgentOps（`https://otlp.agentops.ai/v1/traces`） | 仅规范的 `gen_ai.*` | 否 |
 | SigNoz | `signoz` | `SIGNOZ_INGESTION_ENDPOINT`（OTLP 基础 URL；会追加 `/v1/traces`） | `SIGNOZ_INGESTION_KEY`（以 `signoz-ingestion-key` 发送；自托管可省略） | SigNoz Cloud 或自托管 SigNoz，OTLP HTTP | 仅规范的 `gen_ai.*` | 是 |
+| Mixpanel | `mixpanel` | `MIXPANEL_PROJECT_TOKEN` | `MIXPANEL_REGION`（`us` 默认，`eu` 或 `in`）、`MIXPANEL_ENDPOINT` | Mixpanel OTLP traces（`https://ingestion-<region>.mixpanel.com/v1/ai/otel/traces`） | 仅规范的 `gen_ai.*` + `user.id` | 是 |
 
 注意：
 
@@ -312,7 +362,7 @@ litellm_settings:
 
 #### Arize 会展示什么
 
-打开你的 Arize 项目；追踪会出现在 `ARIZE_PROJECT_NAME` 命名的项目下。`openinference` 映射器会把 OpenInference 词汇与规范的 `gen_ai.*` 键一并打在 LLM 调用 span 上，因此 Arize 能读取它的原生架构，同时不会丢掉规范键。
+打开你的 Arize 项目；追踪会出现在 `ARIZE_PROJECT_NAME` 命名的项目下，或者在拥有自己 Arize 凭据的团队或密钥上，出现在 `arize_project_name` 命名的项目下（见[把团队或密钥的追踪发送到它自己的项目](./arize_integration#send-a-teams-or-keys-traces-to-its-own-project)）。`openinference` 映射器会把 OpenInference 词汇与规范的 `gen_ai.*` 键一并打在 LLM 调用 span 上，因此 Arize 能读取它的原生架构，同时不会丢掉规范键。
 
 #### `openinference` 映射器添加的属性
 
@@ -370,7 +420,7 @@ Phoenix 的 collector 端点不止一种形态，选错形态是最常见的 Pho
 
 #### Langfuse 会展示什么
 
-打开 Langfuse 的追踪视图；LLM 调用 span 会显示为一个 Langfuse **generation**，可按团队筛选。端点解析顺序是 `LANGFUSE_OTEL_HOST`，然后 `LANGFUSE_HOST`，然后是美国云的默认值，自托管主机上会追加 `/api/public/otel`。
+打开 Langfuse 的追踪视图；LLM 调用 span 会显示为一个 Langfuse **generation**，可按团队、密钥、用户与终端用户筛选。端点解析顺序是 `LANGFUSE_OTEL_HOST`，然后 `LANGFUSE_HOST`，然后是美国云的默认值，自托管主机上会追加 `/api/public/otel`。
 
 #### `langfuse` 映射器添加的属性
 
@@ -383,15 +433,21 @@ Phoenix 的 collector 端点不止一种形态，选错形态是最常见的 Pho
 | `langfuse.observation.input` / `output` | 提示词与响应正文（内容捕获开启时） |
 | `langfuse.observation.usage_details` | 输入/输出/总 Token 计数 |
 | `langfuse.observation.cost_details` | 总成本 |
+| `langfuse.release` / `langfuse.version` | 来自请求的 `metadata.trace_release` 与 `metadata.trace_version` |
 | `langfuse.trace.metadata.team_id`、`team_alias` | 可筛选的团队身份 |
+| `langfuse.observation.metadata` | 调用方身份的 JSON，显示为 generation 自己的 Metadata 字段：`user_api_key_alias`、`user_api_key_user_id`、`user_api_key_end_user_id`、`user_api_key_team_id`、`user_api_key_team_alias` 与 `user_api_key_org_id` |
+| `langfuse.trace.metadata.user_api_key_*` | 与追踪元数据相同的身份字段，因此可以按密钥、用户、终端用户、团队或组织筛选追踪 |
 
 这些属性由预设从请求与响应中设置，而非来自客户端提供的 metadata 字典，因此无需额外配置即可获得。
+
+密钥别名、用户、团队与组织来自代理认证所用的虚拟密钥，终端用户则是代理解为该请求解析出的那个用户，与花费追踪使用的值相同；调用方无法通过请求 `metadata` 设置其中任何一项。没有值的字段会被省略，例如不属于某个组织的密钥就没有 `user_api_key_org_id`。团队 ID 与别名始终发送。密钥别名、用户、终端用户与组织遵循[每个 span 上的请求身份](#request-identity-on-every-span)中的元数据白名单，因此从 `LITELLM_OTEL_BAGGAGE_METADATA_KEYS` 中移除一项，这里也会随之移除。在 `litellm_settings` 下设置 `redact_user_api_key_info: true` 会丢弃所有这些字段，与 `langfuse` 回调的行为一致。与 Langfuse 并列的其他导出器，例如纯 `otel` collector 或 Arize，不会在 LiteLLM 的 span 上收到这些键。
 
 #### 配置说明
 
 - 认证是 HTTP Basic，`Authorization: Basic <base64(public_key:secret_key)>`；预设会用 `LANGFUSE_PUBLIC_KEY` 与 `LANGFUSE_SECRET_KEY` 构造它，你无需直接设置该头。
 - 如果你的客户端已经发送 W3C `traceparent`，而 Langfuse 认错了父级，请在代理环境中设置 `OTEL_IGNORE_CONTEXT_PROPAGATION=true` 丢弃入站上下文。
-- 默认情况下，你的 Langfuse 项目会收到整棵请求树。设置 `LITELLM_OTEL_LANGFUSE_SPAN_SCOPE=llm_only` 可以只保留 generation；见[只把模型调用发送给 Langfuse](#send-only-the-model-calls-to-langfuse)。
+- `LANGFUSE_TRACING_ENVIRONMENT` 设置 Langfuse 环境。密钥或团队可以在其 `langfuse_otel` 回调中用 `langfuse_environment` 设置自己的环境。
+- 设置 `LITELLM_OTEL_LANGFUSE_SPAN_SCOPE=llm_only` 可以只保留 generation。不设置时，你的 Langfuse 项目会收到整棵请求树，这可能成倍放大摄取进 Langfuse 的数据量；见[只把模型调用发送给 Langfuse](#send-only-the-model-calls-to-langfuse)。
 - 这是一条 Langfuse 风格的路径；面向通用 OTel 后端时，请改用[通用 OTLP 配置](#1-send-traces-to-any-otlp-collector)。
 
 ![LiteLLM trace in Langfuse](/img/observability/otel_v2_langfuse.png)
@@ -410,7 +466,7 @@ Phoenix 的 collector 端点不止一种形态，选错形态是最常见的 Pho
 
 | 属性 | 用途 |
 |---|---|
-| `weave.display_name` | `"{operation} {model}"`（例如 `chat gpt-4o`） |
+| `weave.display_name` | `"{operation} {model}"`（例如 `chat {{openai_large}}`） |
 | `weave.call_id` | 与 `litellm.call_id` 相同 |
 | `weave.output` | choices 的 JSON 数组（内容捕获开启时） |
 
@@ -507,6 +563,27 @@ Langtrace 在自定义路径上只摄取 JSON 的 OTLP，因此 litellm 会经�
 
 </TabItem>
 
+<TabItem value="mixpanel-shot" label="Mixpanel">
+
+#### Mixpanel 会展示什么
+
+打开 Mixpanel；span 会到达 Mixpanel 的区域化 OTLP traces 端点（`/v1/ai/otel/traces`），带标准 `gen_ai.*` 属性，且 `user.id` 被映射为 Mixpanel 的 `distinct_id`。
+
+#### `mixpanel` 映射器添加的属性
+
+| 属性 | 用途 |
+|---|---|
+| `user.id` | 每个 span 上的终端用户标识，映射为 Mixpanel 的 `distinct_id` |
+
+#### 配置说明
+
+- 认证是 HTTP Basic（`Authorization: Basic <base64(project_token:)>`），由 `MIXPANEL_PROJECT_TOKEN` 自动构造。
+- Mixpanel 要求每个 span 都带非空的 `user.id` 属性，没有该属性的 span 会被丢弃。LiteLLM 只在发给 Mixpanel 的 span 上添加 `user.id`，其他后端不加；取值来源见 [Setting `user.id`](./mixpanel#按团队与按密钥路由)。
+- 把 `MIXPANEL_REGION` 设为 `us`（默认）、`eu` 或 `in`，即可选择 `https://ingestion-<region>.mixpanel.com/v1/ai/otel/traces`。
+- 支持按团队与按密钥的路由，通过 `mixpanel_project_token` 与 `mixpanel_region` 实现。见 [Mixpanel](./mixpanel)。
+
+</TabItem>
+
 <TabItem value="generic-shot" label="Generic OTLP">
 
 #### 通用 OTLP 后端会展示什么
@@ -525,7 +602,7 @@ Jaeger、Grafana Tempo、Honeycomb、Datadog、Splunk Observability Cloud 以及
 
 </Tabs>
 
-## 捕获提示词与响应
+## 捕获提示词与响应 {#capturing-prompts--responses}
 
 默认情况下，OTel v2 只记录**元数据**（模型、Token、成本、耗时），**绝不**把提示词或响应文本写进你的追踪。这是有意为之，可以让敏感内容不进入你的可观测性后端。
 
@@ -559,7 +636,7 @@ OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT="span_and_event"
 
 | 属性 | 何时设置 |
 |---|---|
-| `gen_ai.operation.name` | 总是（`chat`、`text_completion`、`embeddings`） |
+| `gen_ai.operation.name` | 总是（`chat`、`text_completion`、`embeddings`）；`pass_through_endpoints` 下的路由读作 `litellm.passthrough`，任何透传目标都可以用 [`x-litellm-operation-name`](../proxy/pass_through_cost_tracking#读回这些值) 指定自己的名称 |
 | `gen_ai.provider.name` | 总是 |
 | `gen_ai.request.model` | 总是（面向用户的模型组名称） |
 | `gen_ai.request.temperature`、`top_p`、`top_k`、`max_tokens` | 请求中设置了时 |
@@ -599,6 +676,7 @@ OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT="span_and_event"
 | `litellm.cost.total` | 成功时 |
 | `litellm.cost.input`、`output`、`cache_read`、`cache_creation`、`tool_usage` | 来源报告了拆分时 |
 | `litellm.cost.original`、`discount_amount`、`discount_percent`、`margin_fixed_amount`、`margin_percent`、`margin_total_amount` | 有报告时 |
+| `litellm.used_client_oauth_token` | 在代理上（当调用使用调用方自己的 OAuth 令牌发给 Anthropic 时——例如 Claude Code 订阅——为 `true`；使用部署自身凭据时为 `false`） |
 
 状态与错误：
 
@@ -615,7 +693,11 @@ OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT="span_and_event"
 
 **MCP 工具调用 span**：`gen_ai.operation.name=execute_tool`、`mcp.method.name`、`mcp.session.id`、`gen_ai.tool.name`、`litellm.mcp.server.name`、`litellm.call_id`、`litellm.cost.total`。`gen_ai.tool.call.arguments` 与 `gen_ai.tool.call.result` 受与提示词内容相同的内容捕获设置约束。
 
-**根 HTTP 服务端 span**：HTTP semconv 键 `http.request.method`、`http.route`、`http.response.status_code`、`url.path`，由 FastAPI 插桩打上（不是 LiteLLM 的任何映射器）。
+**根 HTTP 服务端 span**：HTTP semconv 键 `http.request.method`、`http.route`、`http.response.status_code`、`url.path`，由 FastAPI 插桩打上（不是 LiteLLM 的任何映射器）。它还携带[请求身份](#request-identity-on-every-span)属性，以及你在 [`server_span_metadata_keys`](#spend-logs-metadata-on-the-server-span) 中列出的 `spend_logs_metadata` 键。
+
+#### 运行了哪些防护栏 {#which-guardrails-ran}
+
+v2 没有 `metadata.applied_guardrails` 属性。LiteLLM 记录的每一次防护栏运行，都是服务端 span 之下的一个 `execute_guardrail <name>` span，带有 `litellm.guardrail.name`、`litellm.guardrail.mode` 与 `litellm.guardrail.status`。许多内置防护栏还会把自己列进 `x-litellm-applied-guardrails` 响应头。两者都不记录的自定义防护栏，则不会留下任何它运行过的痕迹。
 
 每个供应商预设还会在这些规范键之上组合一个专属映射器，因此目的地能用原生架构读取追踪。各供应商的表格位于 [查看你的追踪](#seeing-your-traces)对应的标签页下。
 
@@ -712,26 +794,149 @@ MAPPER_NAMES=genai,openinference   # env alternative to the YAML list above
 
 ## 每个 span 上的请求身份 {#request-identity-on-every-span}
 
-LiteLLM 在认证边界把一小份请求身份值白名单写进标准的 OpenTelemetry [Baggage](https://opentelemetry.io/docs/specs/otel/baggage/)。随后一个自定义 span 处理器把这些值复制到追踪中的每个 span 上，因此防护栏、数据存储或服务 span 都能按团队或密钥筛选，无需 LiteLLM 逐一手动打标。
+LiteLLM 会在调用方的密钥通过认证的那一刻，把一小份请求身份值白名单写进标准的 OpenTelemetry [Baggage](https://opentelemetry.io/docs/specs/otel/baggage/)。随后一个自定义 span 处理器把这些值复制到请求中此后启动的每个 span 上，因此防护栏、数据存储或服务 span 都能按团队或密钥筛选，无需 LiteLLM 逐一手动打标。
 
-默认情况下，以下键会写到每个 span 上：
+### 各属性及其控制设置
 
-| 键 | 值 |
+| 属性 | 值 | 控制设置 | 默认开启 |
+|---|---|---|---|
+| `litellm.team.id` | 团队 UUID | `baggage_promoted_keys` | 是 |
+| `litellm.team.alias` | 团队显示名 | `baggage_promoted_keys` | 是 |
+| `litellm.team.metadata` | 一个 JSON 对象，保存团队已存元数据中白名单内的子键 | `baggage_promoted_keys` 与 `baggage_team_metadata_keys` | 已列出，但子键白名单为空，因此什么也不发送 |
+| `litellm.api_key.hash` | 调用方虚拟密钥的哈希 | `baggage_promoted_keys` | 是 |
+| `litellm.end_user.id` | 代理解为该请求解析出的终端用户 | `baggage_promoted_keys` | 否 |
+| `gen_ai.request.model` | 面向用户的模型组名称 | `baggage_promoted_keys` | 是 |
+| `litellm.provider.model` | 分派给提供商的模型 | `baggage_promoted_keys` | 是 |
+| `litellm.metadata.<key>` | 每个白名单内的请求元数据键各对应一个属性 | `baggage_metadata_keys` | `user_api_key_org_id`、`user_api_key_user_id`、`user_api_key_alias`、`user_api_key_end_user_id`、`requester_ip_address` |
+
+`litellm.provider.model` 要到路由选定某个部署之后才知道，因此在这之前启动的 span 上没有它。LLM 调用 span 始终会从自己的属性中带上它。某个键或子键在这次请求上没有值时会被省略，而不是发一个空值。
+
+有两个默认值出于隐私考虑保持保守。终端用户 ID 可以被提升，但在顶层默认关闭，因为它识别到具体个人；它仍会通过元数据白名单出现在 `litellm.metadata.user_api_key_end_user_id` 下。团队的自由格式元数据永远不会整体发出；只有你白名单里的子键会离开进程，且该白名单默认为空。
+
+### 设置 {#settings}
+
+| 环境变量 | `callback_settings.otel` 下的 YAML 键 | 默认值 | 控制内容 |
+|---|---|---|---|
+| `LITELLM_OTEL_BAGGAGE_PROMOTED_KEYS` | `baggage_promoted_keys` | `litellm.team.id`、`litellm.team.alias`、`litellm.team.metadata`、`litellm.api_key.hash`、`gen_ai.request.model`、`litellm.provider.model` | 上表中哪些身份属性会被打上。表外名称会被忽略。 |
+| `LITELLM_OTEL_BAGGAGE_METADATA_KEYS` | `baggage_metadata_keys` | `user_api_key_org_id`、`user_api_key_user_id`、`user_api_key_alias`、`user_api_key_end_user_id`、`requester_ip_address` | 哪些请求元数据键变成 `litellm.metadata.<key>`。见[请求元数据](#request-metadata)。 |
+| `LITELLM_OTEL_BAGGAGE_TEAM_METADATA_KEYS` | `baggage_team_metadata_keys` | 无 | 团队已存元数据的哪些子键进入 `litellm.team.metadata`。见[团队元数据](#team-metadata)。 |
+
+环境变量取逗号分隔列表，YAML 键取 YAML 列表。每项设置都会整体替换自己的默认列表，而不是在它之上追加。因此设置 `LITELLM_OTEL_BAGGAGE_METADATA_KEYS=requester_metadata.correlation_id` 会停发 `litellm.metadata.user_api_key_org_id` 与其他默认项，请把想保留的键全部列出：
+
+```bash
+LITELLM_OTEL_BAGGAGE_METADATA_KEYS=user_api_key_org_id,user_api_key_user_id,user_api_key_alias,user_api_key_end_user_id,requester_ip_address,requester_metadata.correlation_id
+```
+
+当 `otel` 是 `callbacks` 中唯一的 OTel v2 回调，且某项设置同时出现在 `callback_settings.otel` 与环境变量中时，YAML 值胜出。`arize`、`langfuse_otel` 这类预设只从环境变量读取这三项设置；与预设并列列出的 `otel` 回调也一样，因此只要 `callbacks` 里有预设，就把它们设为环境变量。
+
+这些是运维者控制的代理级设置，通过 `/team/{team_id}/callback` 添加的目的地以及密钥的日志设置都使用代理的列表。密钥或团队无法更改这些列表，但它自己的目的地可以导出额外的请求元数据键。见[为单个团队或密钥添加请求元数据键](#值得了解)。
+
+### 请求元数据 {#request-metadata}
+
+请求元数据按调用设置：它是调用方在请求体中发送的 `metadata` 对象。代理把调用方自己的对象保存在 `requester_metadata` 下，与 `user_api_key_user_id`、`requester_ip_address` 这类代理设置的字段并列。要提升调用方发送的某个键，请以 `requester_metadata.<key>` 的形式加白。LiteLLM 在命名属性时会去掉 `requester_metadata.` 前缀，因此 `requester_metadata.correlation_id` 会以 `litellm.metadata.correlation_id` 发出。嵌套值使用点分路径，例如 `requester_metadata.agent.id` 对应 `{"agent": {"id": "..."}}`，以 `litellm.metadata.agent.id` 发出。由于调用方的键始终位于 `requester_metadata` 之下，调用方无法通过发送同名键覆盖 `litellm.metadata.user_api_key_user_id` 这类代理设置的字段。
+
+<SinceVersion v="1.102.1" />
+
+使用这项设置：
+
+```bash
+LITELLM_OTEL_BAGGAGE_METADATA_KEYS=user_api_key_org_id,user_api_key_user_id,user_api_key_alias,user_api_key_end_user_id,requester_ip_address,requester_metadata.correlation_id
+```
+
+以及这个请求：
+
+```bash
+curl http://localhost:4000/v1/chat/completions \
+  -H "Authorization: Bearer $LITELLM_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "gpt-4o",
+    "messages": [{"role": "user", "content": "hi"}],
+    "metadata": {"correlation_id": "corr-123", "tenant_id": "t-9"}
+  }'
+```
+
+请求的 span 会携带 `litellm.metadata.correlation_id = "corr-123"`，以及默认的 `litellm.metadata.*` 键。`tenant_id` 不在白名单内，因此不会发送。
+
+### 团队元数据 {#team-metadata}
+
+团队元数据按团队设置：它是通过 `/team/new` 或 `/team/update` 存在团队上的 `metadata` 对象，该团队密钥发起的每个请求都携带相同的值。它不来自请求体。加白的子键会合并成一个属性 `litellm.team.metadata` 发出，其值是按键名排序后的 JSON 对象。团队没有的子键会被跳过；白名单中的子键一个都不存在时，该属性会被省略。`litellm.team.metadata` 还必须留在 `baggage_promoted_keys` 中——默认情况下它在。
+
+对于这样创建的团队：
+
+```bash
+curl http://localhost:4000/team/new \
+  -H "Authorization: Bearer $LITELLM_MASTER_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"team_alias": "ml-platform", "metadata": {"cost_center": "cc-42", "owner": "ml-platform", "region": "eu"}}'
+```
+
+设置 `LITELLM_OTEL_BAGGAGE_TEAM_METADATA_KEYS=cost_center,region` 会把 `litellm.team.metadata = {"cost_center": "cc-42", "region": "eu"}` 打到该团队的 span 上。`owner` 不在白名单内，因此不会发送。
+
+### 哪些 span 携带这些属性
+
+身份属性在密钥通过认证后立刻附加，而更早启动的根 HTTP 服务端 span 会在那一刻直接被打上。代理的调用前钩子随后加入请求的 `litellm.metadata.*` 键，并再次打标服务端 span。同一请求中在此之后启动的每个 span 都继承这些属性，包括路由器 span、LLM 调用 span、防护栏 span、数据存储（Redis 与 Postgres）span，以及内部服务 span。`auth` span 与认证期间进行的数据存储查询在密钥未知之前就已启动，因此它们不带这些属性；在任何请求之外运行的后台数据库写入（例如花费日志的刷盘）同样不带。当请求在密钥已被查询之后被拒绝时——例如超出预算——服务端 span 仍会携带团队与密钥属性。
+
+数据存储 span 还会自己设置 `litellm.metadata.table_name` 与 `litellm.metadata.db_operation`。这两个键来自 span 映射器，而非 `baggage_metadata_keys`，因此无论白名单是什么都会出现。
+
+## 服务端 span 上的花费日志元数据 {#spend-logs-metadata-on-the-server-span}
+
+<SinceVersion v="1.117.0" /> 在 `server_span_metadata_keys` 中列出 `spend_logs_metadata` 的键，即可把它们复制到请求的根 HTTP 服务端 span 上。默认不复制任何内容。
+
+```yaml title="config.yaml"
+litellm_settings:
+  callbacks: ["otel"]
+
+callback_settings:
+  otel:
+    server_span_metadata_keys:
+      - spend_logs_metadata.cost_center
+      - spend_logs_metadata.guardrail_decision
+```
+
+每个列出的键都会落在服务端 span 上——且只落在服务端 span 上——形如 `litellm.spend_logs_metadata.<key>`。值来自请求的 `spend_logs_metadata`，无论由谁设置：调用方（请求体或 `x-litellm-spend-logs-metadata` 请求头）、密钥或团队已存的元数据，或是某个防护栏。
+
+与在认证阶段一次性读取元数据的 [`baggage_metadata_keys`](#request-metadata) 不同，这项设置在防护栏运行之后读取：
+
+| 请求 | 值的读取时机 |
 |---|---|
-| `litellm.team.id` | 团队 UUID |
-| `litellm.team.alias` | 团队显示名 |
-| `litellm.team.metadata` | 团队的自由格式元数据，过滤到你白名单的子键 |
-| `litellm.api_key.hash` | 调用方虚拟密钥的哈希 |
-| `gen_ai.request.model` | 面向用户的模型组名称 |
-| `litellm.provider.model` | 在提供商处实际调度的模型 |
+| 非流式 | 调用后防护栏运行之后、响应发出之前 |
+| 流式 | 流开始时，以及最后一个分块之后。在流发出之后才运行的调用后防护栏就太晚了 |
+| 被拦截或失败 | 失败时，因此拦截防护栏的决策会被包含在内 |
 
-另一组请求元数据字段会写在 `litellm.metadata.*` 命名空间下。默认值：
+例如，使用上面的配置以及一个把 `guardrail_decision` 设为 `allow` 的调用前防护栏，这个请求：
 
-`litellm.metadata.user_api_key_org_id`、`litellm.metadata.user_api_key_user_id`、`litellm.metadata.user_api_key_alias`、`litellm.metadata.user_api_key_end_user_id`、`litellm.metadata.requester_ip_address`。
+```bash
+curl http://localhost:4000/v1/chat/completions \
+  -H "Authorization: Bearer $LITELLM_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "gpt-4o",
+    "messages": [{"role": "user", "content": "hi"}],
+    "metadata": {"spend_logs_metadata": {"cost_center": "cc-42", "note": "not listed"}}
+  }'
+```
 
-出于隐私考虑，有两个默认值保持保守。终端用户 ID 可以被提升，但在顶层默认关闭（它会识别到具体个人）；它出现在 `litellm.metadata.user_api_key_end_user_id` 下，按用户筛选的调用方可以启用它。团队的自由格式元数据永远不会整体发出；只有你白名单里的子键会离开进程，且白名单默认为空。
+会得到一个带 `litellm.spend_logs_metadata.cost_center = "cc-42"` 与 `litellm.spend_logs_metadata.guardrail_decision = "allow"` 的服务端 span。`note` 未被列出，因此不会发送。
 
-可以用 `LITELLM_OTEL_BAGGAGE_PROMOTED_KEYS`、`LITELLM_OTEL_BAGGAGE_METADATA_KEYS` 与 `LITELLM_OTEL_BAGGAGE_TEAM_METADATA_KEYS` 环境变量（逗号分隔）覆盖其中任何一项，或在 `callback_settings.otel` 下使用对应的 YAML 列表。
+:::caution
+
+调用方也可以发送被列出的键，且当没有防护栏覆盖它时——例如防护栏跳过了该请求——span 会保留调用方的值。只有当追踪中存在那个防护栏的 `execute_guardrail <name>` span、且它在服务端 span 之前结束时，才把某个键当作防护栏的决策；或者改用先于任何可能拦截请求的防护栏运行的调用前防护栏来设置该键。
+
+:::
+
+细节：
+
+- 防护栏必须写到该路由记录日志所用的元数据字段：请求带有 `litellm_metadata` 时（例如 `/v1/messages` 上）写 `litellm_metadata`，否则写 `metadata`。
+- `spend_logs_metadata.guardrail.rule` 读取嵌套值 `{"guardrail": {"rule": "..."}}`。要读取包含点号的键，请转义：`spend_logs_metadata.guardrail\.rule`。属性名会保留反斜杠。
+- 数字与布尔值以文本发送，例如 `"3"` 与 `"True"`。列表、对象与空字符串会被跳过。
+- 值会整体发送。如果你的 collector 拒绝长值，请设置 `OTEL_ATTRIBUTE_VALUE_LENGTH_LIMIT`。
+- 未以 `spend_logs_metadata.<key>` 形式写入的条目会被记录并忽略。
+- `LITELLM_OTEL_SERVER_SPAN_METADATA_KEYS` 设置同一列表，逗号分隔。两者都设置时 YAML 优先。`arize`、`langfuse_otel` 这类预设目的地只读环境变量，除非 `otel` 也在 `callbacks` 中。
+
+会执行代理调用后步骤的路由都能取到这些值：对话补全、`/v1/messages`、`/v1/responses`、嵌入、图像生成、文件与批处理。透传路由只能取到它们的调用后防护栏写入的值；MCP 与实时路由只在请求失败时取到。在认证阶段就被拒绝的请求，或带 `no-log` 发送的请求，则什么也取不到。
+
+要查看运行了哪些防护栏，请读防护栏 span。见[运行了哪些防护栏](#which-guardrails-ran)。
 
 ## 指标 {#metrics}
 
@@ -745,6 +950,18 @@ LITELLM_OTEL_INTEGRATION_ENABLE_METRICS=true
 ```
 
 指标通过你已为追踪配置好的那个导出器发送。`OTEL_EXPORTER`（`console`、`otlp_http`、`otlp_grpc`）、`OTEL_ENDPOINT` 与 `OTEL_HEADERS` 对指标流去向的决定方式与 span 完全相同，因此接收你追踪的 collector 也会接收指标。`callback_settings.otel.exporters` 列表不改变这一点：它只路由追踪，指标继续跟随 `OTEL_*` 变量。
+
+### 指标导出频率 {#how-often-metrics-are-exported}
+
+<SinceVersion v="1.114.0" /> LiteLLM 默认每 5 秒导出一次指标。在使用默认的累积（cumulative）时间性时，每个代理 worker 的每次导出都会重发该 worker 到目前为止记录的每条序列，因此在按数据点计费的后端上，成本会随导出频率、序列数量与 worker 数量增长。设置标准的 `OTEL_METRIC_EXPORT_INTERVAL` 变量（毫秒）来降低导出频率，并参见[控制指标属性基数](#control-metric-attribute-cardinality)把序列数量压下来：
+
+```shell
+OTEL_METRIC_EXPORT_INTERVAL=60000
+```
+
+未设置或为空时保持 5 秒默认。任何其他不是"至少 `1000` 的有限数字"的值也同样保持默认并记录一条警告。因此本意为一分钟的 `OTEL_METRIC_EXPORT_INTERVAL=60` 仍会每 5 秒导出，并警告该值以毫秒为单位。`1000` 及以上的值始终按毫秒解读，因此本意为一小时的 `3600` 实际每 3.6 秒导出一次。同一变量也设置 [v1 OpenTelemetry 集成](./opentelemetry_integration)的间隔；已为其他服务设置过的值同样会作用于 LiteLLM。
+
+当应用已经自行建立了 OpenTelemetry `MeterProvider` 时——例如在 `opentelemetry-instrument` 下——LiteLLM 会复用它。此时该 provider 自己的 reader 决定间隔，因此 5 秒默认与上述回退规则都不适用。`opentelemetry-instrument` 建立的 reader 自己读取 `OTEL_METRIC_EXPORT_INTERVAL`，使用 OpenTelemetry SDK 的 60 秒默认值，且没有 1 秒下限。
 
 ### 记录了什么
 
@@ -808,9 +1025,33 @@ callback_settings:
 
 `gen_ai.token.type` 永远不会被过滤掉。它是在过滤器运行之后才打到 `gen_ai.client.token.usage` 上的，因此无论你设置哪份列表，输入/输出拆分都能保留；而且在 `include_list` 或 `exclude_list` 中点名它都会被拒绝。
 
+v2 不支持在元数据字段内取路径，例如 `metadata.requester_metadata.component`——v1 在 `include_list` 中接受它（见 [emit one value from a metadata field](./opentelemetry_integration#有效的属性名)）。v2 会记录一条警告、忽略该路径，并在没有它的情况下发出指标。请改用 [`metric_metadata_keys`](#add-caller-metadata-keys-to-metrics)。
+
+### 把调用方元数据键加进指标 {#add-caller-metadata-keys-to-metrics}
+
+<SinceVersion v="1.115.0" /> 要按调用方在请求 `metadata` 中发送的值拆分指标，例如 `{"metadata": {"component": "gateway"}}`，请把该键列进 `metric_metadata_keys`。默认不添加任何内容。
+
+```yaml title="config.yaml"
+litellm_settings:
+  callbacks: ["otel"]
+
+callback_settings:
+  otel:
+    metric_metadata_keys:
+      - requester_metadata.component
+```
+
+每个列出的键都会打到每条指标上（包括失败调用），形如 `litellm.metadata.<key>`，Prometheus 显示为 `litellm_metadata_<key>`。没有发送该键的请求不会带上它的标签。嵌套值使用点分路径：`requester_metadata.service.name` 读取 `{"metadata": {"service": {"name": "..."}}}`。数字与布尔值以文本发送，列表、对象与空字符串会被跳过。也可以用 `LITELLM_OTEL_METRIC_METADATA_KEYS` 设置该列表（逗号分隔）。两者都设置时 YAML 优先，`arize`、`langfuse_otel` 这类预设目的地只读环境变量。
+
+这些值由你的调用方决定，而每个新值都会开启一条新的时间序列，因此只列取值来自小型固定集合的键。为把序列数量约束在有限范围内，每个 worker 只对它看到的前 100 个不同标签集打上这些标签——标签集指列出的值加上指标的其他标签（如模型、密钥、团队）。此后，带新标签集的请求会在不打这些键的情况下记录，且 worker 只记录一次警告。因此这项设置给每条指标最多增加 100 条序列；Token 用量指标输入与输出分开记录，最多 200 条。这 100 个名额由所有调用方共享，直到 worker 重启，所以一个发送大量取值的调用方，或拥有超过 100 组密钥与模型组合的代理，都可能把它们占满。超过 128 个字符的值会被丢弃。LiteLLM 最多接受 20 个键，并忽略不是 `requester_metadata.<key>` 的条目、看似代理身份字段的条目（如 `requester_metadata.user_api_key_alias`），以及指向请求头的条目。
+
+`include_list` 与 `exclude_list` 不作用于这些键。不要在任一列表中点名 `litellm.metadata.<key>`，因为其中出现未知名称会关掉指标。
+
+如果你用的是 v1 的 `include_list: [metadata.requester_metadata.component]`，Prometheus 标签会从 `metadata_requester_metadata_component` 变为 `litellm_metadata_component`，请更新按它分组的仪表板。
+
 ## 哪些路由会被追踪
 
-高频的非 LLM 路由**默认排除**，避免淹没你的追踪：健康检查（`/health*`）、Prometheus 抓取（`/metrics`），以及静态 UI/文档资源（`/ui`、`/docs`、`/redoc`、`/_next`、`/openapi.json`、favicon 等）。
+高频的非 LLM 路由**默认排除**，避免淹没你的追踪：健康检查（`/health*`）、Prometheus 抓取（`/metrics`），以及静态 UI/文档资源（`/ui`、`/docs`、`/scalar`、`/_next`、`/openapi.json`、favicon 等）。
 
 要修改这份集合，请使用标准的 OpenTelemetry 环境变量（逗号分隔路径，子串匹配）：
 
@@ -822,9 +1063,11 @@ OTEL_PYTHON_FASTAPI_EXCLUDED_URLS=""
 OTEL_PYTHON_FASTAPI_EXCLUDED_URLS="/health,/internal"
 ```
 
+排除一条路由只会丢掉它的服务端 span。`/health/liveliness` 与 `/health/readiness` 不发起模型调用也不发送任何东西，但 `/health` 会用真实调用逐一检查每个模型，因此每次检查仍会作为一个模型调用 span，记录在 `auth /health` 根之下。`llm_only` 的 Langfuse 项目会丢弃 auth span，但仍收到模型调用。
+
 ## 按密钥 / 按团队凭据（多租户） {#per-key--per-team-credentials-multi-tenant}
 
-一个代理可以服务多个租户：某个团队或某个虚拟密钥可以携带自己的后端凭据，这样它的追踪就落到该租户自己的 Langfuse 项目、Arize 空间、Weave 项目、New Relic 账户或 SigNoz 账户，而不是代理级的目的地。凭据来自认证阶段代理解析出的密钥与团队，绝不来自请求体，因此调用方无法挑选别的租户的后端。
+一个代理可以服务多个租户：某个团队或某个虚拟密钥可以携带自己的后端凭据，这样它的追踪就落到该租户自己的 Langfuse 项目、Arize 空间、Weave 项目、New Relic 账户、SigNoz 账户或 Mixpanel 项目，而不是代理级的目的地。凭据来自认证阶段代理解析出的密钥与团队，绝不来自请求体，因此调用方无法挑选别的租户的后端。
 
 这与 [Team/Key based logging](../proxy/team_logging) 描述的是同一套密钥/团队回调机制；v2 把它应用到了 OTel 预设上。没有单独的管理员所有的 "destination" 对象，`/credentials` 里放的是 LLM 提供商凭据，不是日志凭据。
 
@@ -833,10 +1076,11 @@ OTEL_PYTHON_FASTAPI_EXCLUDED_URLS="/health,/internal"
 | 预设 | 回调 | 密钥或团队上的字段 | 每租户变化的是什么 |
 |---|---|---|---|
 | Langfuse | `langfuse_otel` | `langfuse_public_key`、`langfuse_secret_key`、`langfuse_host` | 追踪落地的 Langfuse 项目，以及它们发送到的服务器 |
-| Arize AX | `arize` | `arize_space_id`（或已废弃的 `arize_space_key`）、`arize_api_key` | Arize 空间 |
+| Arize AX | `arize` | `arize_space_id`（或已废弃的 `arize_space_key`）、`arize_api_key`，可选 `arize_project_name` | Arize 空间，以及其中的项目（[按密钥或团队](./arize_integration#send-a-teams-or-keys-traces-to-its-own-project)） |
 | Weave (W&B) | `weave_otel` | `wandb_api_key`、`weave_project_id` | W&B 账户与 Weave 项目 |
 | New Relic | `newrelic` | `newrelic_api_key`、`newrelic_region`（`us` 或 `eu`，默认 `us`） | New Relic 账户及其数据中心 |
 | SigNoz | `signoz` | `signoz_ingestion_key`、`signoz_ingestion_endpoint` | SigNoz 账户，以及可选的 SigNoz Cloud 区域或自托管 collector |
+| Mixpanel | `mixpanel` | `mixpanel_project_token`、`mixpanel_region`（`us`、`eu` 或 `in`，默认 `us`） | Mixpanel 项目与区域化摄取端点 |
 
 其余所有预设（`arize_phoenix`、`langtrace`、`levo`、`agentops`）以及纯 `otel` OTLP 导出器都没有按请求凭据，因此它们始终以代理级配置导出。对 Phoenix 来说，请按项目而不是按后端拆分租户，即在团队或密钥上设置 [`phoenix_project_name`](./phoenix_integration#route-traces-to-a-phoenix-project-per-team-or-key)。想保留同一个后端、但用租户自己的 `service.name` 标记它的 span，则改为在密钥或团队的 `metadata` 中设置 `otel_service_name`。
 
@@ -936,34 +1180,81 @@ curl -X POST 'http://localhost:4000/team/<team-id>/callback' \
 你自己的 Langfuse 导出器在代理环境中有一个独立开关：
 
 ```shell
-LITELLM_OTEL_LANGFUSE_SPAN_SCOPE=llm_only   # default: full
+LITELLM_OTEL_LANGFUSE_SPAN_SCOPE=llm_only   # recommended; unset means full
 ```
+
+:::warning[`full` 会把显著更多的数据发给 Langfuse]
+
+在 scope 未设置时生效的 `full` 模式下，每个代理请求都会把它的 HTTP、认证、Postgres、Redis、防护栏与花费写入 span 加到模型调用上，且诸如 `/model/info` 的管理 API 调用会变成各自的追踪。在繁忙的代理上，这可能把摄取进 Langfuse 的数据量提高一个数量级或更多，并直接体现在 Langfuse Cloud 的用量与费用上。除非你需要在 Langfuse 里看到那些 span，否则请用 `llm_only`。
+
+:::
 
 两者相互独立。租户的 `llm_only` 只收窄该租户的项目，运维设置只收窄由 `LANGFUSE_PUBLIC_KEY` 与 `LANGFUSE_SECRET_KEY` 构建的导出器，无论 `otel_tenant_destination_mode` 处于哪种模式。两者都不触及纯 `otel` collector 或其他任何预设，因此对同一请求的 Datadog 或 Grafana 视图依然完整。可接受的值是 `full` 与 `llm_only`，密钥或团队回调携带其他值会在保存时被拒绝。该设置只作用于 `langfuse_otel` 预设：在旧的 `langfuse` 回调或其他后端的回调上保存 `langfuse_span_scope` 同样会被拒绝，因为那里没有任何东西会读它
 
-防护栏与 MCP span 在 `llm_only` 下会被丢弃，因此在任何模型被调用之前就拦截了请求的防护栏，在那个 Langfuse 项目里不会留下任何痕迹。如果你依赖 Langfuse 来查看这些，请保持 `full`
-
-### 不让 Redis 与 Postgres span 进入租户追踪 {#keep-redis-and-postgres-spans-out-of-tenant-traces}
-
-一次请求还会为代理自身的数据存储操作产生 span：用于认证与响应缓存的 Redis 查询，以及 Postgres 的花费写入。把追踪发到自己账户的密钥或团队也会收到这些。设置 `excluded_services` 可以停止把它们转发到密钥与团队目的地，而请求根、认证、防护栏与模型调用 span 照常通过：
-
-```yaml
-callback_settings:
-  otel:
-    excluded_services: ["redis", "postgres"]
-```
-
-或在代理环境中：
+要让所有密钥与团队的 Langfuse 项目共用同一个默认值，请在代理上设置 `LITELLM_OTEL_LANGFUSE_DESTINATION_SPAN_SCOPE`，或在配置文件中设置 `callback_settings.otel.langfuse_destination_span_scope`。没有自己的 `langfuse_span_scope` 的 `langfuse_otel` 回调会采用该值；显式设置了 `full` 或 `llm_only` 的则保持自己的值。未设置意味着 `full`，因此在你选择加入之前，租户项目会继续收到整棵树。无效值会记录一条警告并回退到 `full`。这项设置与 `LITELLM_OTEL_LANGFUSE_SPAN_SCOPE` 相互独立，后者仍只作用于你自己的导出器。该值在启动时读取一次，修改后请重启代理
 
 ```shell
-LITELLM_OTEL_EXCLUDED_SERVICES=redis,postgres
+LITELLM_OTEL_LANGFUSE_DESTINATION_SPAN_SCOPE=llm_only   # default for key and team langfuse_otel callbacks
 ```
 
-两者都设置时配置值优先。可接受的名称是 `redis` 与 `postgres`（`postgresql` 也可以），大小写不限。当某个 span 的 `db.system.name`（或更旧的 `db.system`）属于所列系统之一时，该 span 会被丢弃。像 `auth` 这样的未知名称会作为错误记录并被忽略；同一列表中有效的名称仍然生效，代理照常启动。两者都未设置时，什么也不会被丢弃
+防护栏与 MCP span 在 `llm_only` 下会被丢弃，因此在任何模型被调用之前就拦截了请求的防护栏，在那个 Langfuse 项目里不会留下任何痕迹。如果你依赖 Langfuse 来查看这些，请保持 `full`
 
-该设置只收窄密钥与团队目的地，即按[在团队上设置](#set-it-on-a-team)的方式、从 API 或从管理界面中团队的日志设置配置在团队或密钥上的 `langfuse_otel`、`arize`、`weave_otel` 或 `newrelic` 回调。租户这边不需要任何新东西。你自己的导出器、`otel` collector 以及 `litellm_settings.callbacks` 中列出的任何预设（包括代理级的 `langfuse_otel`）都会继续收到每个 span。`excluded_services` 没有管理界面字段，因为它是一个代理级设置
+### 按租户选择提示词捕获 {#choose-prompt-capture-per-tenant}
 
-`langfuse_span_scope: llm_only` 本来就会为 Langfuse 项目丢弃这些 span，连同请求根、认证与防护栏 span 一起。当你希望租户保留请求树的其他部分时，才用 `excluded_services`
+团队或密钥可以选择自己的目的地是否接收提示词与响应，不受代理全局捕获设置的影响。在其凭据旁边的 `langfuse_otel`、`arize`、`weave_otel`、`newrelic` 或 `mixpanel` 回调中设置 `capture_message_content`：
+
+```shell
+curl -X POST 'http://localhost:4000/team/<team-id>/callback' \
+  -H "Authorization: Bearer $LITELLM_API_KEY" -H 'Content-Type: application/json' \
+  -d '{
+    "callback_name": "langfuse_otel",
+    "callback_type": "success",
+    "callback_vars": {
+      "langfuse_public_key": "pk-lf-...",
+      "langfuse_secret_key": "sk-lf-...",
+      "capture_message_content": "span_only"
+    }
+  }'
+```
+
+| 团队取值 | 该租户目的地会收到什么 |
+|------------|------------------------------------------|
+| `span_only` | 提示词与响应，即使全局捕获为 `no_content` |
+| `no_content` | 不含提示词与响应内容，即使全局捕获开启 |
+| 未设置 | 代理加载了你自己的同后端回调时，取该回调的模式，否则取全局模式 |
+
+全局模式由 `callback_settings.otel.capture_message_content` 决定，未设置时为 `OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT`（见[捕获提示词与响应](#capturing-prompts--responses)）。对「未设置」而言，「你自己的同后端回调」指：团队 `langfuse_otel` 条目跟随代理自身的 `langfuse_otel` 导出器，团队 `arize` 条目跟随代理自身的 `arize`，依此类推；只导出到 Langfuse 的代理上的团队 `arize` 条目则跟随全局模式。`litellm_settings.callbacks` 的顺序不影响结果。代理自身的 `langfuse_otel` 与 `arize` 导出器只读取 `OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT`，因此跟随它们的团队条目在该环境变量未开启捕获时得到 `no_content`
+
+该取值只改变该租户的副本。全局捕获为 `no_content` 时，`span_only` 租户会拿到提示词与响应，而你自己的导出器、普通 `otel` 收集器和其他租户仍只拿到元数据。全局捕获开启时，`no_content` 租户只拿到元数据，其余人保留内容
+
+`no_content` 会移除代理写入的每一种词汇表的内容属性：`gen_ai.input.messages`、`gen_ai.output.messages`、`gen_ai.system_instructions`、MCP 的 `gen_ai.tool.call.arguments` 与 `gen_ai.tool.call.result`、`langfuse.observation.input` 与 `output`、OpenInference 的 `input.value`、`output.value` 与 `llm.input_messages.*` / `llm.output_messages.*` 键、Langtrace 的 `llm.prompts` 与 `llm.completions`，以及 `weave.output`。span 本身仍会到达，带着追踪与 span id、树中的位置、模型、token 用量、成本与声明的工具定义。当 `no_content` 租户的目的地与你某个自有导出器是同一账户时，该账户只收到一份副本，且不含内容
+
+可接受的取值是 `no_content` 与 `span_only`。`event_only` 与 `span_and_event` 仍只是代理级取值，因为 OTel v2 只把内容写入 span 属性。团队回调路由、`/key/generate` 与 `/key/update` 会拒绝以下情形：任何其他取值；该字段出现在不属于上述四种的回调上；该字段出现在仅 failure 的条目上；代理未以 `LITELLM_OTEL_V2=true` 运行时在任何回调上设置该字段；以及同一后端的两条条目取值不一致。不同后端的条目可以使用不同取值。调用方无法按请求设置它
+
+升级时要注意：过去没有取值的已存团队或密钥条目，会收到 `litellm_settings.callbacks` 中第一个 OTel 回调捕获的内容。在代理自己也加载同一回调的情况下（例如 `callbacks: ["otel", "langfuse_otel"]`），这类条目现在会跟随代理自身针对该后端的导出器。请在每个需要保留提示词与响应的条目上设置 `capture_message_content: span_only`
+
+### 为单个团队或密钥添加请求元数据键
+
+<SinceVersion v="1.111.0" />
+
+在目的地的 `callback_vars` 中设置 `baggage_metadata_keys`，即可把调用方的更多请求元数据发给该目的地。值是一个逗号分隔的 `requester_metadata.<key>` 路径列表，写法与[请求元数据](#request-metadata)中相同。这些键叠加在全局 `baggage_metadata_keys` 列表之上，且只有该目的地的 span 会以 `litellm.metadata.<key>` 携带它们。你自己的导出器与其他租户的目的地不会收到它们。
+
+```shell
+curl -X POST 'http://localhost:4000/team/<team-id>/callback' \
+  -H "Authorization: Bearer $LITELLM_API_KEY" -H 'Content-Type: application/json' \
+  -d '{
+    "callback_name": "newrelic",
+    "callback_type": "success",
+    "callback_vars": {
+      "newrelic_api_key": "<team ingest license key>",
+      "baggage_metadata_keys": "requester_metadata.correlation_id,requester_metadata.tenant_id"
+    }
+  }'
+```
+
+该团队某个密钥发来的、带 `"metadata": {"correlation_id": "corr-123", "tenant_id": "t-9"}` 的请求，随后会把 `litellm.metadata.correlation_id` 与 `litellm.metadata.tenant_id` 打到到达该团队 New Relic 账户的 span 上。
+
+保存时会在以下情况拒绝该回调：某个条目不以 `requester_metadata.` 开头；它会覆盖 `requester_metadata.user_api_key_user_id` 或 `requester_metadata.requester_ip_address` 这类代理身份字段；它指向 `requester_metadata.headers` 下的请求头；或者它列出了超过 20 个不同的键。只有代理级的 `LITELLM_OTEL_BAGGAGE_METADATA_KEYS` 能导出请求头。与 `excluded_services` 一样，这项设置要求 `LITELLM_OTEL_V2=true`、`langfuse_otel`、`arize`、`weave_otel` 或 `newrelic` 回调，以及 `success` 或 `success_and_failure` 条目。它在密钥的日志回调中的工作方式相同；同一后端的两份条目必须列出相同的键（顺序不限）。
 
 ### 值得了解
 
@@ -982,6 +1273,34 @@ LITELLM_OTEL_EXCLUDED_SERVICES=redis,postgres
 
 如果进来的请求带有 W3C `traceparent` 请求头，LiteLLM 会延续这条追踪而不是新开一条。你的 LiteLLM span 会内联出现在你的应用已有的分布式追踪里，因此你可以在同一个视图里跟踪一个请求，从你的应用、经过代理、直到 LLM 提供商。
 
+<span id="keep-redis-and-postgres-spans-out-of-tenant-traces"></span>
+<span id="override-exclusions-for-one-team-or-key"></span>
+
+## 把 Redis/Postgres span 从追踪中排除 {#keeping-redis-postgres-spans-out-of-traces}
+
+在保留 OpenTelemetry v2 请求追踪其余部分——包括认证、路由、缓存阶段与模型调用——的同时，过滤掉 LiteLLM 的 Redis 与 Postgres span
+
+| 环境变量 | `callback_settings.otel` 下的 YAML 键 | 控制内容 |
+| --- | --- | --- |
+| `LITELLM_OTEL_EXCLUDED_SERVICES` | `excluded_services` | 要排除的数据存储，包括请求内部。环境变量用 `redis,postgres`，YAML 用列表。默认为空。 |
+| `LITELLM_OTEL_EXCLUDED_SERVICES_SCOPE` | `excluded_services_scope` | <SinceVersion v="1.115.0" /> `tenant`（默认）：仅密钥/团队目的地。`operator`：仅代理级导出器。`all`：两者。 |
+| `LITELLM_OTEL_EMIT_BACKGROUND_SERVICE_SPANS` | `emit_background_service_spans` | 独立设为 `false` 可抑制独立的服务与作业 span（包括响应后的根 span），同时作用于运维者与租户。默认 `true`。 |
+
+例如，从两侧目的地都排除 Redis 与 Postgres：
+
+```yaml
+callback_settings:
+  otel:
+    excluded_services: ["redis", "postgres"]
+    excluded_services_scope: all
+```
+
+YAML 优先于环境变量。省略 YAML 列表则继承环境变量；`[]` 会清空它，`null` 在 `operator` 或 `all` 下同样如此。空白或 null 的 scope 继承环境变量；无效的非空 scope 会被记录并按 `tenant` 使用。列表接受 `redis`、`postgres`、`postgresql`、`batch_write_to_db` 与 `redis_*` 名称，大小写不限；未知名称会被记录并忽略。修改这些设置后请重启代理
+
+密钥或团队可以在受支持的[追踪目的地](#per-key--per-team-credentials-multi-tenant)上，用 `callback_vars.excluded_services`（逗号分隔列表，或 `"none"` 表示不排除任何内容）替换自己的列表，而不改变全局范围
+
+运维者侧的过滤覆盖 LiteLLM 管理的 OTel v2 导出器，包括通用 OTLP、Langfuse 与 Arize。它不覆盖 OTel v1、第三方插桩或调用方提供的 tracer provider。如果该目的地允许，共享后端仍可能经由租户路径收到 span；或者当 SDK 限制移除了租户过滤所用的属性时也会如此。在后一种情况下，幸存的 Postgres span 可能保留端点元数据。如果你内嵌 LiteLLM，请在各运维者日志器间使用同一策略，以避免在共享后端上漏掉一份副本
+
 ## 配置参考
 
 所有值都是环境变量。布尔开关接受 `true`/`false`。
@@ -990,8 +1309,8 @@ LITELLM_OTEL_EXCLUDED_SERVICES=redis,postgres
 |---|---|---|
 | `LITELLM_OTEL_V2` | `false` | **总开关**。OTel v2 在其为 `true` 之前什么也不做。 |
 | `LITELLM_OTEL_TENANT_DESTINATION_MODE` | `override` | `additive` 会在被路由到自己账户的密钥或团队之外，让你的导出器也保留该请求的副本。 |
-| `LITELLM_OTEL_LANGFUSE_SPAN_SCOPE` | `full` | `llm_only` 只把模型调用 span 发送到你自己的 Langfuse 导出器。租户用密钥或团队上的 `langfuse_span_scope` 设置自己的值。见[只把模型调用发送给 Langfuse](#send-only-the-model-calls-to-langfuse)。 |
-| `LITELLM_OTEL_EXCLUDED_SERVICES` | 无 | 逗号分隔的数据存储（`redis` 与 `postgres`），其 span 不转发到密钥与团队目的地。`callback_settings.otel.excluded_services` 可覆盖它。见[不让 Redis 与 Postgres span 进入租户追踪](#keep-redis-and-postgres-spans-out-of-tenant-traces)。 |
+| `LITELLM_OTEL_LANGFUSE_SPAN_SCOPE` | `full` | `llm_only` 只把模型调用 span 发送到你自己的 Langfuse 导出器，也是推荐设置；`full` 可能成倍放大摄取进 Langfuse 的数据量。租户用密钥或团队上的 `langfuse_span_scope` 设置自己的值。见[只把模型调用发送给 Langfuse](#send-only-the-model-calls-to-langfuse)。 |
+| `LITELLM_OTEL_LANGFUSE_DESTINATION_SPAN_SCOPE` | `full` | 未自行设置的密钥与团队 `langfuse_otel` 回调所用的默认 `langfuse_span_scope`。`callback_settings.otel.langfuse_destination_span_scope` 可覆盖它。见[只把模型调用发送给 Langfuse](#send-only-the-model-calls-to-langfuse)。 |
 | `OTEL_EXPORTER`（别名 `OTEL_EXPORTER_OTLP_PROTOCOL`） | `console` | 导出器类型：`console`、`otlp_http`、`otlp_grpc`。 |
 | `OTEL_ENDPOINT`（别名 `OTEL_EXPORTER_OTLP_ENDPOINT`） | 无 | OTLP collector URL。设置端点即隐含 `otlp_http`，除非你覆盖 `OTEL_EXPORTER`。对追踪而言，`callback_settings.otel.exporters` 列表会取代它；见[发送到多个收集器](#send-to-more-than-one-collector)。 |
 | `OTEL_HEADERS`（别名 `OTEL_EXPORTER_OTLP_HEADERS`） | 无 | 面向你后端的、逗号分隔的 `key=value` 认证头。 |
@@ -1000,7 +1319,12 @@ LITELLM_OTEL_EXCLUDED_SERVICES=redis,postgres
 | `OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT` | `no_content` | 提示词/响应捕获：`no_content`、`span_only`、`event_only`、`span_and_event`。 |
 | `OTEL_PYTHON_FASTAPI_EXCLUDED_URLS` | 健康检查/指标/UI 路由 | 逗号分隔、不参与追踪的路径（子串匹配）。设为 `""` 可追踪一切。 |
 | `LITELLM_OTEL_INTEGRATION_ENABLE_METRICS` | `false` | 同时发出 GenAI 客户端指标（时长、Token 用量、成本、流式耗时）。见[指标](#metrics)。 |
+| `OTEL_METRIC_EXPORT_INTERVAL` | `5000` | 指标导出频率，毫秒。见[指标导出频率](#how-often-metrics-are-exported)。 |
 | `LITELLM_OTEL_LEGACY_COMPAT` | `true` | 同时以旧的 Traceloop 键名发出属性。见[属性约定](#attribute-conventions)。 |
+| `LITELLM_OTEL_BAGGAGE_PROMOTED_KEYS` | 见[设置](#settings) | 打在每个 span 上的身份属性，逗号分隔。也可用 `callback_settings.otel.baggage_promoted_keys`。 |
+| `LITELLM_OTEL_BAGGAGE_METADATA_KEYS` | 见[设置](#settings) | 以 `litellm.metadata.<key>` 打上的请求元数据键，逗号分隔。也可用 `callback_settings.otel.baggage_metadata_keys`。 |
+| `LITELLM_OTEL_BAGGAGE_TEAM_METADATA_KEYS` | 无 | 打进 `litellm.team.metadata` 的团队元数据子键，逗号分隔。也可用 `callback_settings.otel.baggage_team_metadata_keys`。 |
+| `LITELLM_OTEL_SERVER_SPAN_METADATA_KEYS` | 无 | 以 `litellm.spend_logs_metadata.<key>` 打在服务端 span 上的 `spend_logs_metadata.<key>` 条目，逗号分隔。也可用 `callback_settings.otel.server_span_metadata_keys`。见[服务端 span 上的花费日志元数据](#spend-logs-metadata-on-the-server-span)。 |
 | `MAPPER_NAMES` | `genai` | 打在每个 span 上的属性词汇，逗号分隔，例如 `genai,openinference`。也可用 config.yaml 中的 `callback_settings.otel.mapper_names`。见[属性约定](#attribute-conventions)与 [OpenInference 工具调用与元数据](#openinference-tool-calls-and-metadata)。 |
 
 每种 span 类型的全部键见 [Span 属性](#span-attributes)。

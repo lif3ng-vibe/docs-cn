@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 上的 Predibase API：Python SDK 与网关"
+sidebar_label: "Predibase"
+description: "在 Predibase 上调用 Llama 3 与 Mistral 模型，注册自定义提示词模板，并在每次请求中传入 Predibase 的 adapter_id 与 adapter_source。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

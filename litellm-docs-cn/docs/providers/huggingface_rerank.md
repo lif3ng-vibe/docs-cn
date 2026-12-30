@@ -1,3 +1,9 @@
+---
+title: "通过 LiteLLM 使用 Hugging Face 重排序"
+sidebar_label: "HuggingFace Rerank"
+description: "通过 Python SDK 或 AI 网关 /rerank 路由，使用 Hugging Face 上的 BAAI bge-reranker 模型或你自己的端点重排序文档，支持同步与异步。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import Image from '@theme/IdealImage';

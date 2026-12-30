@@ -1,13 +1,26 @@
 ---
 title: 教程
 sidebar_label: 概览
+keywords: [litellm learning paths, litellm tutorials, litellm cookbook]
 ---
 
 import NavigationCards from '@site/src/components/NavigationCards';
 
-**教程**是分步骤的实操指引，帮助你把 LiteLLM 与外部工具、框架和服务集成，或构建完整的端到端工作流。
+**教程**是分步骤的实操指引，帮助你把 LiteLLM 与外部工具、框架和服务集成，或构建完整的端到端工作流。要先行配置 LiteLLM，请使用[网关快速上手](/docs/proxy/docker_quick_start)或 [SDK 快速上手](/docs/learn/sdk_quickstart)。
 
-> 开始前不知如何选路径？参阅[学习 →](/docs/learn)
+> 开始前不知如何选路径？参阅[学习 →](/docs/tutorials)
+
+<NavigationCards
+columns={1}
+items={[
+  {
+    title: "LiteLLM Academy",
+    description: "学习网关课程，跟着一个请求走完 LiteLLM 的全流程；或学习数据库课程，弄清每一张表与每一列的含义，以及新增它们时的变更。",
+    ctaLabel: "选择一门课程",
+    to: "https://www.litellm.ai/course",
+  },
+]}
+/>
 
 ---
 

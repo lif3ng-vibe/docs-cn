@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 日志与可观测性回调"
+sidebar_label: "回调"
+description: "使用 LiteLLM 的 input、success 与 failure 回调，把 Python SDK 调用数据发送到 Langfuse、LangSmith、Helicone、PostHog、Sentry 等工具。"
+---
+
 # 回调（Callbacks）
 
 ## 使用回调将输出数据发送到 PostHog、Sentry 等平台
@@ -31,11 +37,11 @@ LiteLLM 提供 `input_callbacks`、`success_callbacks` 与 `failure_callbacks`�
 ### 相关 Cookbook
 欢迎试用我们的 cookbook，获取代码片段与交互式演示：
 
-- [Langfuse 回调示例（Colab）](https://colab.research.google.com/github/BerriAI/litellm/blob/main/cookbook/logging_observability/LiteLLM_Langfuse.ipynb)
-- [Lunary 回调示例（Colab）](https://colab.research.google.com/github/BerriAI/litellm/blob/main/cookbook/logging_observability/LiteLLM_Lunary.ipynb)
-- [Arize 回调示例（Colab）](https://colab.research.google.com/github/BerriAI/litellm/blob/main/cookbook/logging_observability/LiteLLM_Arize.ipynb)
-- [代理 + Langfuse 回调示例（Colab）](https://colab.research.google.com/github/BerriAI/litellm/blob/main/cookbook/logging_observability/LiteLLM_Proxy_Langfuse.ipynb)
-- [PromptLayer 回调示例（Colab）](https://colab.research.google.com/github/BerriAI/litellm/blob/main/cookbook/LiteLLM_PromptLayer.ipynb)
+- [Langfuse 回调示例（Colab）](https://colab.research.google.com/github/BerriAI/litellm/blob/89a6b5fbb26b632ef0faf633b0d3cf317d73deaa/cookbook/logging_observability/LiteLLM_Langfuse.ipynb)
+- [Lunary 回调示例（Colab）](https://colab.research.google.com/github/BerriAI/litellm/blob/89a6b5fbb26b632ef0faf633b0d3cf317d73deaa/cookbook/logging_observability/LiteLLM_Lunary.ipynb)
+- [Arize 回调示例（Colab）](https://colab.research.google.com/github/BerriAI/litellm/blob/89a6b5fbb26b632ef0faf633b0d3cf317d73deaa/cookbook/logging_observability/LiteLLM_Arize.ipynb)
+- [代理 + Langfuse 回调示例（Colab）](https://colab.research.google.com/github/BerriAI/litellm/blob/89a6b5fbb26b632ef0faf633b0d3cf317d73deaa/cookbook/logging_observability/LiteLLM_Proxy_Langfuse.ipynb)
+- [PromptLayer 回调示例（Colab）](https://colab.research.google.com/github/BerriAI/litellm/blob/89a6b5fbb26b632ef0faf633b0d3cf317d73deaa/cookbook/LiteLLM_PromptLayer.ipynb)
 
 ### 快速开始
 

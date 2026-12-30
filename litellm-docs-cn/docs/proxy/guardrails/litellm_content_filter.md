@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 内置内容过滤防护栏"
+sidebar_label: "LiteLLM Content Filter（内置防护栏）"
+description: "在 LiteLLM AI 网关上用内置内容过滤器，通过正则模式与关键词遮蔽或拦截敏感数据，可在管理界面或 YAML 中配置。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import Image from '@theme/IdealImage';
@@ -50,7 +56,7 @@ import Image from '@theme/IdealImage';
 
 测试示例：
 - **屏蔽关键词测试**：输入 "hi blue" 会触发屏蔽，因为我们已把 "blue" 设为屏蔽关键词
-- **模式检测测试**：输入 "Hi ishaan@berri.ai" 会触发电子邮件模式检测器
+- **模式检测测试**：输入 "Hi bob@example.com" 会触发电子邮件模式检测器
 
 <Image img={require('../../../img/add_guard5.gif')} alt="在 Playground 中测试防护栏" />
 
@@ -632,24 +638,39 @@ exceptions:
 
 #### 文件存放位置
 
-把 YAML 文件放在以下两处之一：
+把 YAML 文件放在以下两处之一。
 
-**方式 A：放在内置 `categories/` 目录内**（推荐）
+**方式 A：放在加载器会扫描的 `categories/` 目录内**（推荐）
 
-把文件挂载到 `<site-packages>/litellm/proxy/guardrails/guardrail_hooks/litellm_content_filter/categories/<your-category-name>.yaml`，并省略 `category_file:` 字段，加载器会按类别名称自动发现它
+把文件挂载到所导入包的 `categories/` 目录中，并省略 `category_file:` 字段。共享的 LiteLLM 镜像在两种部署模式下都使用 `/app/.venv/lib/python{{python_version}}/site-packages/litellm/proxy/guardrails/content_filter_data/categories/` 这一路径；镜像更换 Python 次版本时，请同步更新路径中的版本号。
+
+每个文件都要用 `subPath` 挂载。若把挂载覆盖到整个目录，会遮蔽内置类别。LiteLLM Helm chart 的用法见 [LiteLLM chart](https://docs.litellm.ai/docs/proxy/deploy/helm)：
 
 ```yaml title="values.yaml (Helm)"
-extraVolumeMounts:
-  - name: content-filter-categories
-    mountPath: /usr/local/lib/python{{python_version}}/site-packages/litellm/proxy/guardrails/guardrail_hooks/litellm_content_filter/categories/<your-category-name>.yaml
-    subPath: <your-category-name>.yaml
-    readOnly: true
+gateway:
+  volumeMounts:
+    - name: content-filter-categories
+      mountPath: /app/.venv/lib/python{{python_version}}/site-packages/litellm/proxy/guardrails/content_filter_data/categories/<your-category-name>.yaml
+      subPath: <your-category-name>.yaml
+      readOnly: true
+  volumes:
+    - name: content-filter-categories
+      configMap:
+        name: <your-configmap-name>
 
-extraVolumes:
-  - name: content-filter-categories
-    configMap:
-      name: <your-configmap-name>
+backend:
+  volumeMounts:
+    - name: content-filter-categories
+      mountPath: /app/.venv/lib/python{{python_version}}/site-packages/litellm/proxy/guardrails/content_filter_data/categories/<your-category-name>.yaml
+      subPath: <your-category-name>.yaml
+      readOnly: true
+  volumes:
+    - name: content-filter-categories
+      configMap:
+        name: <your-configmap-name>
 ```
+
+服务分开部署时，网关与后端都要挂载该文件：网关运行防护栏，后端为管理界面（Admin UI）提供类别列表与编辑器。单体（monolith）模式下使用 `gateway` 的挂载配置，此模式会忽略 `backend` 段。
 
 ```yaml title="config.yaml"
 guardrails:
@@ -665,8 +686,6 @@ guardrails:
           severity_threshold: "high"
 ```
 
-若升级到基于不同 Python 次版本构建的 litellm 镜像，请更新 `mountPath`
-
 **方式 B：任意其他路径，需通过环境变量开启**
 
 设置
@@ -675,7 +694,7 @@ guardrails:
 LITELLM_CONTENT_FILTER_ALLOW_EXTERNAL_PATHS=true
 ```
 
-在代理 pod 上设置该变量，然后用绝对路径引用该文件
+在代理 pod 上设置该变量（对 `litellm` Helm chart，网关与后端两个 pod 都要设置），然后用绝对路径引用该文件
 
 ```yaml title="config.yaml"
 categories:
@@ -685,6 +704,8 @@ categories:
     severity_threshold: "high"
     category_file: "/absolute/path/to/<your-category-name>.yaml"
 ```
+
+以这种方式加载的类别会在请求上生效，但不会出现在管理界面的类别列表中——该列表只读取包内的 `categories/` 目录。
 
 仅当所有能写入 `category_file` 的一方（代理配置、数据库、Admin UI、团队级配置）都可信时才使用此方式；开关开启后，`category_file` 可以指向 pod 上任何能被 YAML 解析的文件
 
@@ -703,6 +724,8 @@ content_filter.py: Category <name>: invalid category_file path, skipping. ...
 ```
 
 第二行说明文件被拒绝，该类别正以零条规则运行；请改用上面两种方式之一来修复
+
+方式 A 下如果日志出现 `Category file not found: <path>, skipping`，说明文件不在该镜像会读取的目录里，请对照上表检查挂载路径
 
 ## 使用场景
 

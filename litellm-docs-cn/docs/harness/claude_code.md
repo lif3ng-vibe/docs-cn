@@ -119,4 +119,4 @@ Claude Code 说 Anthropic Messages。它拿到指向会话本地端点的 `ANTHR
 
 ## 限制
 
-自定义 Python `tools=` 与 `history()` 会抛 `CapabilityUnsupported`。不使用订阅登录（Claude Max），因为每次模型调用都经 LiteLLM 走。
+自定义 Python `tools=` 与 `history()` 会抛 `CapabilityUnsupported`。订阅登录（包括 Claude Ultra）目前不可用，因为每次模型调用都经 LiteLLM 走。

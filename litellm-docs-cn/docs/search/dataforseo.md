@@ -1,4 +1,12 @@
+---
+title: "配合 LiteLLM 使用 DataForSEO SERP API：配置指南"
+sidebar_label: "DataForSEO 搜索"
+description: "把 DataForSEO 结果接入 LiteLLM：在 Python SDK 中调用 search() 或在 AI 网关上调用 /v1/search，支持国家、语言、设备与深度选项。"
+---
+
 # DataForSEO 搜索
+
+[DataForSEO](https://dataforseo.com/) 提供 SERP API，把搜索引擎结果页以结构化数据的形式返回；LiteLLM 通过 Python SDK 中的一个 `search()` 调用和 AI 网关上的 `/v1/search` 端点把它暴露出来。
 
 **获取 API 访问权限：** [DataForSEO](https://dataforseo.com/)
 

@@ -1,7 +1,16 @@
+---
+title: "LiteLLM AI 网关上的 Mistral AI API"
+sidebar_label: "Mistral AI"
+description: "调用 Mistral Large、Codestral 与 Magistral，支持工具调用与推理力度；用 Voxtral 转写音频、克隆音色合成语音，并生成文本嵌入。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
 # Mistral AI API
+
+Mistral AI 通过 Mistral API 提供其对话、推理、嵌入与音频模型；LiteLLM 通过 `mistral/` 前缀从 Python SDK 或 AI 网关调用它们。
+
 https://docs.mistral.ai/api/
 
 ## API 密钥
@@ -382,6 +391,125 @@ curl --location 'http://0.0.0.0:4000/v1/audio/transcriptions' \
 --header "Authorization: Bearer $LITELLM_API_KEY" \
 --form 'file=@"audio.wav"' \
 --form 'model="voxtral"'
+```
+
+## 文本转语音
+
+Mistral 的 Voxtral 文本转语音（TTS）模型通过 `litellm.speech()` 和代理的 `/v1/audio/speech` 路由把文本变成音频。`mistral/voxtral-mini-tts-2603` 与 `mistral/voxtral-mini-tts-latest` 均受支持 <SinceVersion v="1.102.0" />。
+
+### SDK 用法
+
+```python
+from litellm import speech
+import os
+
+os.environ["MISTRAL_API_KEY"] = ""
+
+response = speech(
+    model="mistral/voxtral-mini-tts-2603",
+    input="The quick brown fox jumped over the lazy dog.",
+    voice="alloy",
+)
+
+response.write_to_file("speech.mp3")
+```
+
+### 音色
+
+`voice` 既可以是 OpenAI 音色名，也可以是 Mistral 原生音色 ID。LiteLLM 把下面六个 OpenAI 名称映射到 Mistral 音色，使用这些名称的集成无需任何改动即可继续工作：
+
+| OpenAI 音色 | Mistral 音色        |
+|-------------|---------------------|
+| `alloy`     | `en_paul_neutral`   |
+| `echo`      | `gb_oliver_neutral` |
+| `fable`     | `en_paul_cheerful`  |
+| `onyx`      | `en_paul_confident` |
+| `nova`      | `gb_jane_sarcasm`   |
+| `shimmer`   | `gb_jane_sarcasm`   |
+
+其他取值会原样透传给 Mistral，因此 `en_paul_excited` 这样的原生 ID 可以直接使用。`coral`、`ash` 等较新的 OpenAI 音色不在映射范围内，Mistral 对它们和对任何不认识的音色一样，返回 404 `invalid_voice` 错误。`nova` 和 `shimmer` 都映射到同一个带讽刺语气的音色，想要中性的女声请直接传 `gb_jane_neutral`。`GET https://api.mistral.ai/v1/audio/voices?limit=100` 会列出你的账号可用的音色；该端点分页返回，省略 `limit` 时返回 10 个音色。
+
+### 响应格式
+
+`response_format` 接受 `mp3`、`wav`、`pcm`、`flac` 和 `opus`，省略时默认为 `mp3`。LiteLLM 会把响应的 `content-type` 设成与你要求的格式一致：`opus` 以 `audio/ogg` 返回，其余四种分别以 `audio/mpeg`、`audio/wav`、`audio/pcm` 和 `audio/flac` 返回。OpenAI 的 `aac` 格式不受支持，Mistral 会以 422 拒绝它。Mistral 的 `pcm` 是 24 kHz 单声道的原始 32 位浮点小端采样，而不是 OpenAI 的 `pcm` 返回的 16 位有符号采样，请按 float32 读取，或者改用 `wav`。
+
+### 音色克隆
+
+把一个 base64 编码的音频样本作为 `ref_audio` 传入，Voxtral 就会用样本中的声音朗读输入内容：
+
+```python
+import base64
+from litellm import speech
+
+with open("sample.wav", "rb") as sample:
+    ref_audio = base64.b64encode(sample.read()).decode()
+
+response = speech(
+    model="mistral/voxtral-mini-tts-2603",
+    input="This sentence comes back in the sampled voice.",
+    ref_audio=ref_audio,
+)
+
+response.write_to_file("cloned.mp3")
+```
+
+在代理上，把同样的 `ref_audio` 字段放进 `/v1/audio/speech` 的 JSON 请求体即可。当请求还带有 `voice` 时——包括部署上设置的默认 `voice`——Mistral 会使用 `ref_audio`，因此像 OpenAI SDK 这样强制要求 `voice` 的客户端可以随便传一个音色，再通过 `extra_body` 把 `ref_audio` 带上。
+
+### 不支持的参数
+
+Mistral 的语音 API 会以 422 拒绝 `speed` 和 `instructions`，所以 LiteLLM 会在发送请求前丢弃这两个参数，而不是让调用失败。即使传了其中一个，调用仍会返回音频，只是按 Mistral 接受的参数生成。
+
+### 通过 LiteLLM 代理使用
+
+```yaml
+model_list:
+  - model_name: voxtral-tts
+    litellm_params:
+      model: mistral/voxtral-mini-tts-2603
+      api_key: os.environ/MISTRAL_API_KEY
+```
+
+```bash
+litellm --config /path/to/config.yaml
+```
+
+```bash
+curl --location 'http://0.0.0.0:4000/v1/audio/speech' \
+--header "Authorization: Bearer $LITELLM_API_KEY" \
+--header 'Content-Type: application/json' \
+--data '{
+    "model": "voxtral-tts",
+    "input": "The quick brown fox jumped over the lazy dog.",
+    "voice": "alloy"
+}' \
+--output speech.mp3
+```
+
+### 成本追踪
+
+Voxtral TTS 按输入字符计费，费率取自[模型成本表](https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json)中的 `input_cost_per_character`。LiteLLM 统计 `input` 中的非空白字符，因此一个含 2 个空格的 19 字符句子会按 17 个字符记账。Mistral 自己的字符计量通过 `x-ratelimit-input-characters-query-cost` 响应头上报，它会把空格也算进去，所以只要 `input` 含有空白字符，LiteLLM 追踪到的花费就低于 Mistral 计量的数字。
+
+## Token 计数
+
+<SinceVersion v="1.111.0" />
+
+LiteLLM 通过 Mistral 的 `/v1/responses/input_tokens` 端点，为 Mistral 模型提供上游原生的 token 计数。用法与细节见 [Token 计数](../count_tokens.md)。
+
+部署在 Azure 上的 Mistral（配置了 Azure 的 `api_base`、设置了 `MISTRAL_AZURE_API_BASE`，或仅设置了 `MISTRAL_AZURE_API_KEY`）则改用 LiteLLM 的本地分词器计数，提示词和 Azure 密钥都不会发往 `api.mistral.ai`。
+
+```python
+import asyncio
+import litellm
+
+async def main():
+    result = await litellm.acount_tokens(
+        model="mistral/mistral-large-4",
+        messages=[{"role": "user", "content": "Hello, how are you?"}],
+    )
+    print(f"Token count: {result.total_tokens}")
+    print(f"Tokenizer: {result.tokenizer_type}")  # "mistral_api"
+
+asyncio.run(main())
 ```
 
 ## 文件与批处理 API

@@ -5,9 +5,10 @@ Create a toolset | 创建工具集 | 创建工具集
 2. Open the Toolsets tab | 2. 打开 Toolsets 标签页 | 2-打开-toolsets-标签页
 3. Click "New Toolset" | 3. 点击 “New Toolset” | 3-点击-new-toolset
 4. Enter a name | 4. 输入名称 | 4-输入名称
-5. Add the first tool | 5. 添加第一个工具 | 5-添加第一个工具
-6. Add tools from a second server | 6. 从第二个服务器添加工具 | 6-从第二个服务器添加工具
+5. Find and select tools | 5. 查找并选择工具 | 5-查找并选择工具
+6. Review the selection | 6. 检查所选工具 | 6-检查所选工具
 7. Create the toolset | 7. 创建工具集 | 7-创建工具集
+Edit a toolset | 编辑工具集 | 编辑工具集
 Use a toolset in the Playground | 在 Playground 中使用工具集 | 在-playground-中使用工具集
 1. Go to the Playground | 1. 进入 Playground | 1-进入-playground
 2. Select your toolset from MCP Servers | 2. 从 MCP Servers 中选择你的工具集 | 2-从-mcp-servers-中选择你的工具集

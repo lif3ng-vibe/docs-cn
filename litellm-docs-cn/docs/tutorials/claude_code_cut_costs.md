@@ -43,7 +43,7 @@ curl -X POST http://localhost:4000/key/generate \
 
 一旦开发者一天之内烧完 $20 的 Opus 额度，后续 Opus 请求会静默改道到 Sonnet；如果 Sonnet 也用尽了，就由 Haiku 接手。没有 `model_max_budget` 条目的回退模型会被视为不设上限。
 
-了解更多：[预算窗口](../proxy/users#在密钥上设置多个预算窗口)与[预算回退](../proxy/budget_fallbacks)。
+了解更多：[预算窗口](../proxy/budget_windows)与[预算回退](../proxy/budget_fallbacks)。
 
 ## 2. 自动提示词缓存
 
@@ -128,7 +128,7 @@ curl -X POST http://localhost:4000/key/generate \
 
 ## 5. 自动路由
 
-把每个请求都交给能处理它的最小模型，便宜的请求就永远不会碰到昂贵的模型。LiteLLM 提供三种形态：Semantic（嵌入匹配）、Complexity（基于规则，零外部调用）和 Adaptive（从真实流量中学习，beta）。
+把每个请求都交给能处理它的最小模型，便宜的请求就永远不会碰到昂贵的模型。LiteLLM 提供三种形态：Semantic（嵌入匹配）、Complexity（基于规则，零外部调用）和 Adaptive（从真实流量中学习）。
 
 Complexity router 上手最快。把 Claude Code 指向 `smart-router`，它会为每个请求划分层级：
 

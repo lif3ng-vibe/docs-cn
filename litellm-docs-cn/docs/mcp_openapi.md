@@ -55,18 +55,19 @@ mcp_servers:
 - spec URL 写的是 `https://api.example.com/...`，但内网 DNS 把它解析成了私有 IP。把 `api.example.com` 加入白名单即可（若固定了端口，则加 `api.example.com:443`）。
 - spec URL 是 `http://127.0.0.1:8080/openapi.json`。把 `127.0.0.1` 或 `127.0.0.1:8080` 加入白名单。
 
-在代理 `config.yaml` 的 **`litellm_settings`** 下配置（**不会**从 `general_settings` 读取）：
+在代理 `config.yaml` 的 `general_settings.user_url_allowed_hosts` 中添加受信任的主机。这份列表会整体替换 `litellm_settings` 中的列表；如果你要迁移已有配置，请把仍需要的每个主机都复制过来。
 
 ```yaml title="config.yaml" showLineNumbers
-litellm_settings:
-  user_url_validation: true # default; set false only if you fully trust URL sources
+general_settings:
   user_url_allowed_hosts:
     - "api.example.com"
     - "127.0.0.1"
     - "127.0.0.1:8080"
 ```
 
-这些字段的完整说明见 [配置项：`litellm_settings`](./proxy/config_settings.md#litellm_settings-参考)。
+主机匹配与优先级的细节见 [配置项](./proxy/config_settings.md#litellm_settings-参考)。
+
+<SinceVersion v="1.112.9" /> 启用 `user_url_validation` 后，OpenAPI 工具的 HTTP 请求也会按同样的 SSRF 规则校验目标 URL，并且只跟随仍停留在起始源上的重定向。
 
 工具加载完成后，你会在 Tool Configuration 区域看到它们：
 
@@ -114,7 +115,7 @@ curl -X POST http://localhost:4000/v1/mcp/server \
   -H "Authorization: Bearer $LITELLM_MASTER_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "name": "petstore_mcp",
+    "server_name": "petstore_mcp",
     "url": "https://petstore.swagger.io/v2",
     "spec_path": "/path/to/openapi.json",
     "tool_name_to_display_name": {

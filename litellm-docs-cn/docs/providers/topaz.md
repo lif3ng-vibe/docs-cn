@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 上的 Topaz 图像变体 API"
+sidebar_label: "Topaz"
+description: "在 LiteLLM Python SDK 中通过 image_variation() 搭配 Standard V2 模型把图片发送到 Topaz Labs enhance API，并可设置 size 与 response_format。"
+---
+
 # Topaz
 
 | Property | Details |

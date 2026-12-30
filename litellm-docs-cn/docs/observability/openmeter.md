@@ -1,3 +1,9 @@
+---
+title: "OpenMeter 用量计费接入 LiteLLM"
+sidebar_label: "OpenMeter"
+description: "通过 openmeter 回调与两个环境变量，把 LiteLLM 的成本与用量从 Python SDK 或 AI 网关发送到 OpenMeter 做基于用量的计费。"
+---
+
 import Image from '@theme/IdealImage';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';

@@ -1,3 +1,9 @@
+---
+title: "从 Python SDK 调用 LiteLLM 代理（LLM 网关）"
+sidebar_label: "LiteLLM Proxy (LLM Gateway)"
+description: "用 litellm_proxy/ 前缀把 Python SDK 请求发往 LiteLLM AI 网关：对话、流式、嵌入、图像、音频与重排序，可一次性设置或按调用设置。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
@@ -104,7 +110,7 @@ response = litellm.embedding(
 import litellm
 
 response = litellm.image_generation(
-    model="litellm_proxy/dall-e-3",
+    model="litellm_proxy/gpt-image-2.6-flare",
     prompt="A beautiful sunset over mountains",
     api_base="your-litellm-proxy-url",
     api_key="your-litellm-proxy-api-key"
@@ -118,7 +124,7 @@ import litellm
 
 with open("your-image.png", "rb") as f:
     response = litellm.image_edit(
-        model="litellm_proxy/gpt-image-1",
+        model="litellm_proxy/gpt-image-2.6-flare",
         prompt="Make this image a watercolor painting",
         image=[f],
         api_base="your-litellm-proxy-url",
@@ -132,7 +138,7 @@ with open("your-image.png", "rb") as f:
 import litellm
 
 response = litellm.transcription(
-    model="litellm_proxy/whisper-1",
+    model="litellm_proxy/gpt-transcribe",
     file="your-audio-file",
     api_base="your-litellm-proxy-url",
     api_key="your-litellm-proxy-api-key"
@@ -145,7 +151,8 @@ response = litellm.transcription(
 import litellm
 
 response = litellm.speech(
-    model="litellm_proxy/tts-1",
+    model="litellm_proxy/tts-1-1106",
+    voice="alloy",
     input="Hello world",
     api_base="your-litellm-proxy-url",
     api_key="your-litellm-proxy-api-key"
@@ -180,11 +187,7 @@ LiteLLM 代理可与 Langchain、LlamaIndex、OpenAI JS、Anthropic SDK、Instru
 
 ## 将所有 SDK 请求发送至 LiteLLM 代理
 
-:::info
-
-需要 v1.72.1 或更高版本。
-
-:::
+<SinceVersion v="1.72.1" />
 
 如果某个已在使用 LiteLLM SDK 的库或代码库需要调用 LiteLLM 代理，就用这种方式。
 

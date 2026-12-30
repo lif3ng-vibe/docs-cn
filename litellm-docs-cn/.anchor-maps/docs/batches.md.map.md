@@ -23,7 +23,10 @@ What counts against the limits | 哪些情况计入限制 | 哪些情况计入�
 How Rate Limiting for Batches API Works | Batches API 限流的工作方式 | batches-api-限流的工作方式
 What LiteLLM counts | LiteLLM 统计哪些用量 | litellm-统计哪些用量
 Enqueued-token limits | 排队 Token 限制 | 排队-token-限制
+Per-model limits on a project | 项目内按模型的限额 | 项目内按模型的限额
+Shared pool per model | 每个模型的共享池 | 每个模型的共享池
+Per-model allocations on a team | 团队内按模型的配额 | 团队内按模型的配额
 Operational behavior | 运行行为 | 运行行为
 Skipping the input-file pre-read | 跳过输入文件预读 | 跳过输入文件预读
 How Cost Tracking for Batches API Works | Batches API 成本追踪的工作方式 | batches-api-成本追踪的工作方式
-Swagger API Reference | Swagger API 参考 | swagger-api-参考
+API reference | API 参考 | api-参考

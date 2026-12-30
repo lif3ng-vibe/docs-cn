@@ -2,12 +2,7 @@
 
 本教程演示如何将 Qwen Code CLI 接入 LiteLLM 代理，让请求经由 LiteLLM 的统一界面路由。
 
-
-:::info
-
-此集成自 LiteLLM v1.73.3-nightly 及以上版本开始支持。
-
-:::
+<SinceVersion v="1.73.6" />
 
 <br />
 

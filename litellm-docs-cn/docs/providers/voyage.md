@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 上的 Voyage AI API：嵌入与重排序"
+sidebar_label: "VoyageAI by MongoDB"
+description: "在 Python SDK 或 AI 网关中通过 `voyage/` 前缀，用 LiteLLM 调用 VoyageAI by MongoDB 生成嵌入与重排序，支持上下文嵌入。"
+---
+
 # VoyageAI by MongoDB
 https://docs.voyageai.com/embeddings/
 

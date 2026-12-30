@@ -1,12 +1,6 @@
-✨ [Beta] Project Management UI | ✨ [Beta] 项目管理 UI | -beta-项目管理-ui
+Project Management UI | 项目管理 UI | 项目管理-ui
 Overview | 概览 | 概览
 Prerequisites | 前提条件 | 前提条件
-Enable Projects in UI Settings | 在 UI 设置中启用项目 | 在-ui-设置中启用项目
-Step 1: Access Admin Settings | 步骤 1：进入管理设置 | 步骤-1进入管理设置
-Step 2: Open Settings Menu | 步骤 2：打开设置菜单 | 步骤-2打开设置菜单
-Step 3: Navigate to Admin Settings | 步骤 3：前往管理设置 | 步骤-3前往管理设置
-Step 4: Open UI Settings | 步骤 4：打开 UI 设置 | 步骤-4打开-ui-设置
-Step 5: Enable Projects Feature | 步骤 5：启用项目功能 | 步骤-5启用项目功能
 Create and Manage Projects | 创建并管理项目 | 创建并管理项目
 Step 1: Navigate to Projects | 步骤 1：进入项目页面 | 步骤-1进入项目页面
 Step 2: Create a New Project | 步骤 2：创建新项目 | 步骤-2创建新项目

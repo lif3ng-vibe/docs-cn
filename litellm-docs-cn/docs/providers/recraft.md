@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 上的 Recraft 图像生成"
+sidebar_label: "Recraft"
+description: "通过 SDK 或 AI 网关，用 Recraft V3 与 V2 生成图像，或以强度控制编辑参考图像，可传入风格或 Recraft 自带的 style_id。"
+---
+
 # Recraft
 https://www.recraft.ai/
 

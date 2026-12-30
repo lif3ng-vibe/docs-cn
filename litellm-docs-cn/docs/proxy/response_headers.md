@@ -41,6 +41,7 @@
 | `x-litellm-attempted-retries` | int | 已尝试的重试次数 |
 | `x-litellm-max-retries` | int | 配置的 `num_retries`，仅在至少尝试过一次重试时才会返回 |
 | `x-litellm-attempted-fallbacks` | int | 已尝试的回退次数 |
+| `x-litellm-fallback-reason` | string | 代理为何离开所请求的模型，仅当由本地速率限制引发回退时才会返回。取值为 `rate_limit:<scope>`，其中 scope 是拒绝所请求模型的那个限制，例如 `rate_limit:model_per_key` 或 `rate_limit:model_per_end_user`；当开启 `router_settings.fallback_on_saturation` 的密钥或团队因模型达到动态限流器的饱和阈值而离开该模型时，取值为 `rate_limit:model_saturation_fallback` |
 
 `max_fallbacks` 不会作为响应头返回
 
@@ -84,6 +85,8 @@ model_list:
 | `x-litellm-model-id` | `7c9f2a1b3d8e4f0a2c6b5d9e1f3a7b8c` | 对应哪一行部署；配合 `/v1/model/info?litellm_model_id=...` 查询。 |
 | 响应体中的 `model` | 通常为 `my-chat-model` | 通常会改写以匹配客户端请求；上游 ID 仍保留在配置中。 |
 
+要让所有部署都返回上游模型名而不是请求所用别名，请设置 `general_settings.return_raw_model_name: true` <SinceVersion v="1.114.0" />。LiteLLM 只会剥掉自己添加的提供商前缀，因此本身已含斜杠的上游模型名会保持不变。
+
 ### 自动路由请求
 
 对于发往[自动路由器](./auto_routing.md)的请求，请求体中的 `model` 是客户端调用的路由别名，而上述响应头标明的仍是实际应答的那份部署。无法读取响应头的客户端（包括流式消费方）可以在路由器上设置 `return_raw_model_name`，让被选中的层级改由请求体的 `model` 字段返回；参见[从响应中读取被选中的模型](./auto_routing.md#从响应中读取路由选中的模型)。
@@ -112,7 +115,7 @@ model_list:
 | `x-litellm-attempted-retries` | `0` | 重试次数。 |
 | `x-litellm-attempted-fallbacks` | `1` | 回退到其他部署的次数。 |
 | `x-litellm-call-id` | `019b2c4d-e5f6-7890-abcd-ef1234567890` | 用于日志 / 追踪。 |
-| `x-litellm-version` | `1.55.3` | 版本号。 |
+| `x-litellm-version` | `1.55.3` {/* keep-version-note */} | 版本号。 |
 | `x-litellm-model-api-base` | `https://api.openai.com/v1` | 提供商基础地址（不含查询字符串）。 |
 
 ## 来自 LLM 提供商的响应头

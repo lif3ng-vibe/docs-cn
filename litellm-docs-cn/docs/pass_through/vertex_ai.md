@@ -257,7 +257,6 @@ curl http://localhost:4000/vertex-ai/v1/projects/${PROJECT_ID}/locations/us-cent
 
 - Gemini API
 - Embeddings API
-- Imagen API
 - Code Completion API
 - Batch prediction API
 - Tuning API
@@ -295,16 +294,6 @@ curl http://localhost:4000/vertex_ai/v1/projects/${PROJECT_ID}/locations/us-cent
   -H "Content-Type: application/json" \
   -H "x-litellm-api-key: Bearer $LITELLM_API_KEY" \
   -d '{"instances":[{"content": "gm"}]}'
-```
-
-
-### Imagen API
-
-```shell
-curl http://localhost:4000/vertex_ai/v1/projects/${PROJECT_ID}/locations/us-central1/publishers/google/models/imagen-3.0-generate-001:predict \
-  -H "Content-Type: application/json" \
-  -H "x-litellm-api-key: Bearer $LITELLM_API_KEY" \
-  -d '{"instances":[{"prompt": "make an otter"}], "parameters": {"sampleCount": 1}}'
 ```
 
 
@@ -506,3 +495,18 @@ curl http://localhost:4000/vertex_ai/v1/projects/${PROJECT_ID}/locations/us-east
 :::info
 `x-pass-` 前缀对所有 LLM 透传端点都有效，不限于 Vertex AI。
 :::
+
+### 移除 Vertex AI 拒绝的 Anthropic Beta 值 {#removing-anthropic-beta-values-vertex-ai-rejects}
+
+<SinceVersion v="1.108.0" />
+
+某些 Anthropic API 能接受的 `anthropic-beta` 取值，在 Vertex AI 上调用 Claude 时会收到 400。例如 ``Unexpected value(s) `files-api-2025-04-14` for the `anthropic-beta` header``。当你无法控制的客户端发送了这类取值时，把它列入 `general_settings.vertex_ai_pass_through_drop_anthropic_betas`，`/vertex_ai/*` 与 `/vertex-ai/*` 路由就会在调用 Vertex AI 之前把它剥掉。
+
+```yaml
+general_settings:
+  vertex_ai_pass_through_drop_anthropic_betas: ["files-api-2025-04-14"]
+```
+
+采用该配置后，携带 `anthropic-beta: interleaved-thinking-2025-05-14,files-api-2025-04-14` 的请求到达 Vertex AI 时会变为 `anthropic-beta: interleaved-thinking-2025-05-14`。客户端的其他取值保持原有顺序，若剥完为空则整个请求头被移除。以 `x-pass-anthropic-beta` 发送的取值同样会被剥除。匹配在去除空格后精确且区分大小写，条目中包含多个逗号分隔取值时会按请求头的方式拆分。
+
+该清单作用于所有 Vertex AI Claude 模型。如果你列出了另一个模型需要的 beta，它在该模型上同样被剥除，使用该功能对应请求体字段的请求将收到 Vertex AI 的 400。取值不是字符串列表时，代理会在启动时校验失败并报出键名。配置重载可以在不重启的情况下生效；`store_model_in_db: true` 的代理上 `/config/field/update` 亦可。

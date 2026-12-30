@@ -1,3 +1,9 @@
+---
+title: "LiteLLM AI 网关的 Braintrust 日志记录"
+sidebar_label: "Braintrust"
+description: "从 Python SDK 或 AI 网关把 LiteLLM 调用日志记录到 Braintrust，按请求设置项目 ID 或名称，并添加自定义 span 名称与属性。"
+---
+
 import Image from '@theme/IdealImage';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';

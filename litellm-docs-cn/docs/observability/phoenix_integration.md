@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 的 Arize Phoenix 追踪：配置"
+sidebar_label: "Arize Phoenix"
+description: "把 LiteLLM 追踪记录从 Python SDK 或 AI 网关发送到 Arize Phoenix，把每个团队或密钥路由到各自的项目，也可导出到 Arize AX。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
@@ -7,7 +13,7 @@ import TabItem from '@theme/TabItem';
 
 Phoenix 与 [Arize AX](https://arize.com/products/ax/) 是两个独立的产品；AX 是面向生产团队、AI 原生公司与企业的全功能平台，提供托管云或企业自托管部署。LiteLLM 同时支持这两个后端，但它们使用的回调、凭据与端点各不相同。Phoenix 用 `arize_phoenix`，AX 用 `arize`；如果你需要把同一批追踪发送到两边，也可以同时启用。
 
-对于围绕 LiteLLM 追踪构建评估闭环的团队，Arize 的 [agent 评估指南](https://arize.com/guides/ai-agent-handbook/agent-evaluation/)与 [LLM 评估指南](https://arize.com/resources/llm-evaluation/)介绍了追踪失败、评估模型行为、提升智能体可靠性的生产工作流。
+对于围绕 LiteLLM 追踪构建评估闭环的团队，Arize 的 [agent 评估指南](https://arize.com/ai-agents/agent-evaluation/)与 [LLM 评估指南](https://arize.com/resources/llm-evaluation/)介绍了追踪失败、评估模型行为、提升智能体可靠性的生产工作流。
 
 :::info
 我们希望知道如何把回调做得更好！欢迎与 LiteLLM [创始人](https://calendly.com/d/4mp-gd3-k5k/berriai-1-1-onboarding-litellm-hosted-version)约聊，或加入我们的 [discord](https://discord.gg/wuPM9dRgDw)

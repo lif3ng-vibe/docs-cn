@@ -1,3 +1,9 @@
+---
+title: "通过 LiteLLM 使用 Azure OpenAI 嵌入"
+sidebar_label: "Azure OpenAI 嵌入"
+description: "用 litellm.embedding() 或 LiteLLM AI 网关上的 /embeddings 路由，在你的 Azure OpenAI 部署上创建 text-embedding-ada-002 嵌入。"
+---
+
 import Image from '@theme/IdealImage';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';

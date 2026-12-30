@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 上的 Nadir Router API：配置"
+sidebar_label: "Nadir"
+description: "把请求发往 Nadir 的自动路由器，它会为每次调用挑选最便宜的可用模型，并在 LiteLLM 中记录路由到的模型与 Nadir 计算的成本。"
+---
+
 # Nadir
 
 ## 概览

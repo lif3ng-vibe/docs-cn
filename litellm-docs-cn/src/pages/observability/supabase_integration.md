@@ -1,17 +1,17 @@
-# Supabase Tutorial 
-[Supabase](https://supabase.com/) is an open source Firebase alternative.
-Start your project with a Postgres database, Authentication, instant APIs, Edge Functions, Realtime subscriptions, Storage, and Vector embeddings.
+# Supabase 教程
+[Supabase](https://supabase.com/) 是一个开源的 Firebase 替代品。
+用 Postgres 数据库、身份认证、即时 API、Edge Functions、Realtime 订阅、存储与向量嵌入启动你的项目。
 
-## Use Supabase to log requests and see total spend across all LLM Providers (OpenAI, Azure, Anthropic, Cohere, Replicate, PaLM)
-liteLLM provides `success_callbacks` and `failure_callbacks`, making it easy for you to send data to a particular provider depending on the status of your responses. 
+## 使用 Supabase 记录请求并查看所有 LLM 提供商（OpenAI、Azure、Anthropic、Cohere、Replicate、PaLM）的总花费
+liteLLM 提供 `success_callbacks` 与 `failure_callbacks`，让你可以根据响应状态轻松地把数据发送到特定服务商。
 
-In this case, we want to log requests to Supabase in both scenarios - when it succeeds and fails. 
+在本例中，我们希望在成功与失败两种场景下都把请求记录到 Supabase。
 
-### Create a supabase table 
+### 创建 Supabase 表
 
-Go to your Supabase project > go to the [Supabase SQL Editor](https://supabase.com/dashboard/projects) and create a new table with this configuration.
+进入你的 Supabase 项目 > 打开 [Supabase SQL Editor](https://supabase.com/dashboard/projects)，用以下配置新建一张表。
 
-Note: You can change the table name. Just don't change the column names. 
+注意：表名可以改，但列名不要改。
 
 ```sql
 create table
@@ -30,22 +30,22 @@ create table
   ) tablespace pg_default;
 ```
 
-### Use Callbacks 
-Use just 2 lines of code, to instantly see costs and log your responses **across all providers** with Supabase: 
+### 使用回调
+只需 2 行代码，即可用 Supabase **跨所有提供商**即时查看成本并记录你的响应：
 
 ```
 litellm.success_callback=["supabase"]
 litellm.failure_callback=["supabase"]
 ```
 
-Complete code
+完整代码
 ```python
 from litellm import completion
 
 ## set env variables
 ### SUPABASE
-os.environ["SUPABASE_URL"] = "your-supabase-url" 
-os.environ["SUPABASE_KEY"] = "your-supabase-key" 
+os.environ["SUPABASE_URL"] = "your-supabase-url"
+os.environ["SUPABASE_KEY"] = "your-supabase-key"
 
 ## LLM API KEY
 os.environ["OPENAI_API_KEY"] = ""
@@ -55,26 +55,26 @@ litellm.success_callback=["supabase"]
 litellm.failure_callback=["supabase"]
 
 #openai call
-response = completion(model="gpt-3.5-turbo", messages=[{"role": "user", "content": "Hi 👋 - i'm openai"}]) 
+response = completion(model="{{openai_small}}", messages=[{"role": "user", "content": "Hi 👋 - i'm openai"}])
 
 #bad call
-response = completion(model="chatgpt-test", messages=[{"role": "user", "content": "Hi 👋 - i'm a bad call to test error logging"}]) 
+response = completion(model="chatgpt-test", messages=[{"role": "user", "content": "Hi 👋 - i'm a bad call to test error logging"}])
 ```
 
-### Additional Controls 
+### 其他控制
 
-**Different Table name**
+**不同的表名**
 
-If you modified your table name, here's how to pass the new name.
+如果你改过表名，可以这样传入新名称。
 
-```python 
+```python
 litellm.modify_integration("supabase",{"table_name": "litellm_logs"})
 ```
 
-**Identify end-user**
+**识别终端用户**
 
-Here's how to map your llm call to an end-user 
+把你的 LLM 调用映射到某个终端用户的方法如下：
 
 ```python
-litellm.identify({"end_user": "krrish@berri.ai"})
+litellm.identify({"end_user": "alice@example.com"})
 ```

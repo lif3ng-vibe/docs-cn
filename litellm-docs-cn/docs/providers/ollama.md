@@ -1,10 +1,16 @@
+---
+title: "LiteLLM 上的 Ollama：OpenAI 兼容 API"
+sidebar_label: "Ollama"
+description: "通过 LiteLLM 以 ollama_chat/ 前缀从 Python SDK 或 AI 网关调用本地 Ollama 模型。支持流式、JSON 模式、工具调用与图像输入。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
 # Ollama 
 LiteLLM 支持 [Ollama](https://github.com/ollama/ollama) 的所有模型
 
-<a target="_blank" href="https://colab.research.google.com/github/BerriAI/litellm/blob/main/cookbook/liteLLM_Ollama.ipynb">
+<a target="_blank" href="https://colab.research.google.com/github/BerriAI/litellm/blob/89a6b5fbb26b632ef0faf633b0d3cf317d73deaa/cookbook/liteLLM_Ollama.ipynb">
   <img src="https://colab.research.google.com/assets/colab-badge.svg" alt="在 Colab 中打开"/>
 </a>
 
@@ -275,6 +281,12 @@ response = completion(
 )
 print(response)
 ```
+## Ollama API key
+
+对于会校验密钥的 Ollama 服务器（例如 Ollama Cloud），可以在部署或调用上设置 `api_key`，或者设置 `OLLAMA_API_KEY` 环境变量。在管理界面（Admin UI）里，**模型与端点** > **LLM 凭据**下的 Ollama 凭据在 API base 旁边有一个可选的 **API Key** 字段。
+
+LiteLLM 会向 Ollama 服务器查询模型的上下文窗口与能力。该查询在未提供 `api_base` 时，会带着按以下顺序找到的第一个密钥发往 `OLLAMA_API_BASE`（或 `http://localhost:11434`）：调用传入的 `api_key`、`OLLAMA_API_KEY`、`ollama_chat/` 模型在未设置 `litellm.api_base` 时的 `litellm.ollama_key`，最后是 `litellm.api_key`。查询自带 `api_base` 时，则只会随请求发送与之一起传入的 `api_key`。
+
 ## Ollama 模型
 Ollama 支持的模型：https://github.com/ollama/ollama
 
@@ -376,7 +388,7 @@ math_reasoning = completion.choices[0].message.parsed
 
 #### 使用 Ollama 视觉模型
 
-以与 OpenAI [`gpt-4-vision`](https://docs.litellm.ai/docs/providers/openai#openai-vision-models) 相同的输入/输出格式调用 `ollama/llava`
+以与 [OpenAI 视觉模型](https://docs.litellm.ai/docs/providers/openai#openai-vision-models)相同的输入/输出格式调用 `ollama/llava`
 
 LiteLLM 支持通过 `url` 传入以下图片类型
 - Base64 编码的 SVG

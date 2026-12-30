@@ -10,6 +10,11 @@ Bedrock Knowledge Bases | Bedrock Knowledge Bases | bedrock-knowledge-bases
 Vertex AI RAG Engine | Vertex AI RAG Engine | vertex-ai-rag-engine
 PG Vector | PG Vector | pg-vector
 OpenAI Vector Stores | OpenAI Vector Stores | openai-vector-stores
+Define Vector Store Fallbacks | 配置向量存储回退 | 配置向量存储回退
+Configure the primary and backups | 配置主存储与备用存储 | 配置主存储与备用存储
+Search through the unified API | 通过统一 API 搜索 | 通过统一-api-搜索
+Search through native passthrough APIs | 通过原生透传 API 搜索 | 通过原生透传-api-搜索
+Failover, cooldown, and response headers | 故障转移、冷却与响应头 | 故障转移冷却与响应头
 Advanced | 进阶用法 | 进阶用法
 Logging Vector Store Usage | 记录向量存储用量 | 记录向量存储用量
 Listing available vector stores | 列出可用的向量存储 | 列出可用的向量存储

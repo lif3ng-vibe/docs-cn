@@ -9,10 +9,13 @@ Quick Start | 快速上手 | 快速上手
 Enabling compression per key | 按密钥启用压缩 | 按密钥启用压缩
 Enabling compression per request | 按请求启用压缩 | 按请求启用压缩
 `x-headroom-bypass` only ever switches compression off | `x-headroom-bypass` 只能用来关闭压缩 | x-headroom-bypass-只能用来关闭压缩
+Keep the prompt cache warm (gateway turn) | 保持提示词缓存热态（gateway turn） | 保持提示词缓存热态gateway-turn
+Pair it with prompt caching | 与提示词缓存配合 | 与提示词缓存配合
 Compression behind an auto router | 自动路由器背后的压缩 | 自动路由器背后的压缩
-Claude Code usage | Claude Code 用法 | claude-code-用法
+Claude Code usage | Claude Code 使用场景 | claude-code-使用场景
 Validate Headroom ran | 验证 Headroom 是否运行 | 验证-headroom-是否运行
 Deploy Headroom | 部署 Headroom | 部署-headroom
 Why `requests_compressed` can be 0 | 为什么 `requests_compressed` 可能是 0 | 为什么-requests_compressed-可能是-0
 Configuration reference | 配置参考 | 配置参考
 Environment variables | 环境变量 | 环境变量
+How compression savings are calculated | 压缩节省如何计算 | 压缩节省如何计算

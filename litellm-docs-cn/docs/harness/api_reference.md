@@ -1,8 +1,10 @@
 ---
-title: API 参考
+title: litellm.agent() API 参考
+sidebar_label: API 参考
+description: 查阅 litellm.agent() 及其异步与会话变体的 Python 函数、选项与返回类型。
 ---
 
-# API 参考
+# `litellm.agent()` API 参考
 
 各入口函数都挂在顶层 `litellm` 模块上，与 `litellm.completion` 并列。每个入口都有一个加 `a` 前缀的异步版本。
 
@@ -13,6 +15,7 @@ from litellm import (
     ClaudeCodeOptions,
     CodexOptions,
     OpenCodeOptions,
+    PiOptions,
     DeepAgentsOptions,
     ToolLoopOptions,
     sandbox,
@@ -29,6 +32,40 @@ from litellm.harness import Text, ToolCall, FileChange, Done, Result, State
 | `litellm.agent_session(harness, *, sandbox, **options)` | `aagent_session` | `Session` |
 | `litellm.agent_resume(state, *, sandbox)` | `aagent_resume` | `Session` |
 | `litellm.agent_capabilities(harness)` | | `Capabilities` |
+| `litellm.agent_eval(tasks, targets, *, sandbox, **options)` | `aagent_eval` | `EvalScorecard` |
+
+## 评估
+
+评估所需的输入与输出类型都可以从顶层包导入。配置方法与完整演练见[评估 Agent](./evaluation.md)。该 API 依赖尚未发布的 SDK 实现，追踪于 [#52143](https://github.com/BerriAI/litellm/issues/52143)。
+
+```python
+from litellm import (
+    CommandCheck,
+    EvalScorecard,
+    EvalStatus,
+    EvalTarget,
+    EvalTask,
+    JudgeCheck,
+    PredicateCheck,
+)
+```
+
+| 类型 | 字段 |
+|---|---|
+| `EvalTask` | `id`、`prompt`，必填 `check`，可选 `workspace`、`files`、`setup` |
+| `EvalTarget` | `harness`、`model`，可选 `label`、harness 专属的 `options`、自定义 `tools` |
+| `CommandCheck` | 参数序列 `command`，可选 `timeout=30` |
+| `PredicateCheck` | 同步或异步布尔 `predicate`，接收 Agent 的 `Result` |
+| `JudgeCheck` | `rubric`、显式指定的裁判 `model`，可选 `timeout=30` |
+| `EvalScorecard` | `suite_id`、`runs`，派生的 `summaries`、`to_markdown()`、`to_json()` |
+| `EvalRun` | `run_id`、`task_id`、`target`、从 1 起计的 `trial`、`status`，可选的 Agent `result`、可选 `check`、`duration`、`detail` |
+| `EvalStatus` | `PASS`、`FAIL`、`ERROR` |
+
+`agent_eval()` 与 `aagent_eval()` 都要求仅限关键字形式的 `sandbox` 参数。传入类型为 `Callable[[Path], Sandbox]` 的工厂；运行器会为每次尝试用一个全新的临时工作区调用它。对可信任务，可用 `sandbox=sandbox.local` 以你当前用户的权限运行。
+
+可选参数包括 `trials=1`、`max_concurrency=1`、`max_turns=None`、`timeout=300`、`setup_timeout=120`、`metadata`、`api_base` 和 `api_key`。
+
+只有当 Agent 结果的 `stop_reason="done"` 且其检查通过时，该次运行才算通过。汇总通过率的分母包含出错行。Agent 与裁判的用量和成本分开统计，指标不完整时带 `metrics_complete=False`。
 
 ## 选项
 
@@ -58,6 +95,7 @@ def agent(
         ClaudeCodeOptions
         | CodexOptions
         | OpenCodeOptions
+        | PiOptions
         | DeepAgentsOptions
         | ToolLoopOptions
         | None

@@ -11,12 +11,17 @@ Weights, thresholds, and boundaries | 权重、阈值与边界 | 权重阈值与
 Keyword lists | 关键词列表 | 关键词列表
 Custom dimensions | 自定义维度 | 自定义维度
 Tune heuristic v2 | 调优启发式 v2 | 调优启发式-v2
+How v2 calculates success probabilities | v2 如何计算成功概率 | v2-如何计算成功概率
 Custom trained artifact (YAML only) | 自定义训练产物（仅限 YAML） | 自定义训练产物仅限-yaml
 Tune the LLM judge | 调优 LLM 裁判 | 调优-llm-裁判
 Prompt and rubric | 提示词与评分标准 | 提示词与评分标准
 Failure policy and conversation context | 失败策略与对话上下文 | 失败策略与对话上下文
 Connect a self-hosted classifier | 接入自托管分类器 | 接入自托管分类器
 A self-hosted OpenAI-compatible judge | 自托管 OpenAI 兼容裁判 | 自托管-openai-兼容裁判
+Use NVIDIA NeMo Switchyard | 使用 NVIDIA NeMo Switchyard | 使用-nvidia-nemo-switchyard
+Minimal configuration | 最小配置 | 最小配置
+Full configuration with an LLM judge | 带 LLM 裁判的完整配置 | 带-llm-裁判的完整配置
+Configuration options | 配置选项 | 配置选项
 Forecast solver success | 预测求解器成功率 | 预测求解器成功率
 Capability | Capability 模式 | capability-模式
 Fuse v2 | Fuse v2 | fuse-v2

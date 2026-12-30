@@ -1,3 +1,9 @@
+---
+title: "LiteLLM AI 网关的 CloudZero 成本导出"
+sidebar_label: "CloudZero"
+description: "把 LiteLLM AI 网关的消费导出到 CloudZero AnyCost API 做成本追踪，含每小时自动导出、手动导出、dry run 与 UI 配置。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

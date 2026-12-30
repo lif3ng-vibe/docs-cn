@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 上的 Heroku Inference API：配置"
+sidebar_label: "Heroku"
+description: "通过 LiteLLM Python SDK 调用 Heroku Inference 对话模型。先把模型挂到你的 Heroku 应用，再设置 HEROKU_API_KEY 与 HEROKU_API_BASE，或直接传入 api_key。"
+---
+
 # Heroku
 
 ## 开通模型

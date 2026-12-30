@@ -51,15 +51,36 @@ guardrails:
 
 自定义防护栏需在 `CustomGuardrail` 子类上实现 `apply_guardrail`，LiteLLM 会以 `input_type="response"` 和工具结果的文本值调用它。如果你重写了 `get_supported_event_hooks`，请把 `post_mcp_call` 加入列表。模式不受支持时，初始化会记录一条错误并跳过该防护栏，代理仍会继续启动；可查看启动日志确认注册情况。
 
-在 `/mcp` 上，被拦截的结果会以 MCP 工具错误的形式返回（`result.isError: true`），且 HTTP 状态码可能是 200。对于 `/v1/responses` 的 MCP 自动执行，模型收到的是工具错误而非被拦截的内容，仍可继续生成响应。防护栏拦截本身不会让整个 Responses 请求返回 HTTP 400。
+在 `/mcp` 上，被拦截的结果会以 MCP 工具错误的形式返回（`result.isError: true`），且 HTTP 状态码可能是 200。对于 `/v1/responses` 的 MCP 自动执行，模型收到的是工具错误而非被拦截的内容，仍可继续生成响应。防护栏拦截本身不会让整个 Responses 请求返回 HTTP 400；若要如此，请在防护栏上设置 [`mcp_block_behavior: raise`](#防护栏拦截-mcp-工具时让请求失败)。
 
 PANW 支持需要使用包含[该集成修复](https://github.com/BerriAI/litellm/pull/43109)的 LiteLLM 版本。
 
+### 防护栏拦截 MCP 工具时让请求失败
+
+<SinceVersion v="1.110.0" />
+
+默认情况下，当防护栏拦截了 LiteLLM 为 `/v1/responses`、`/v1/chat/completions` 或 `/v1/messages` 执行的某个 MCP 工具时，拦截结果会作为工具结果返回给模型，请求本身返回 HTTP 200。在防护栏上设置 `mcp_block_behavior: raise`，可以改为让请求带着防护栏的错误失败（HTTP 400）。
+
+```yaml title="config.yaml" showLineNumbers
+guardrails:
+  - guardrail_name: block-tool
+    litellm_params:
+      guardrail: litellm_content_filter
+      mode: pre_mcp_call
+      default_on: true
+      blocked_words:
+        - keyword: forbiddenmarker
+          action: BLOCK
+      mcp_block_behavior: raise  # default: tool_result
+```
+
+流式的 `/v1/responses` 与 `/v1/chat/completions` 请求由于 200 已经发出，会改以错误事件收尾。自定义防护栏必须通过抛出 `HTTPException`、`GuardrailRaisedException` 或 `BlockedPiiEntityError` 来拦截，`raise` 才会生效。
+
 ### 发现时扫描工具描述
 
-`pre_mcp_call` 防护栏还会作用于上游服务器在 `tools/list` 中返回的每个工具，在网关下发列表之前执行。这一轮防护栏看到的是工具描述及其输入 schema 中的每个 `description`；调用时看到的仍是参数，与之前一致。扫描范围覆盖 `/mcp` 和 `/{server_name}/mcp` 上的 `tools/list`、`GET /mcp-rest/tools/list`，以及 `/v1/responses` 或 `/v1/chat/completions` 请求在 `server_url: "litellm_proxy"` 下触发的发现流程。
+`pre_mcp_call` 防护栏还会作用于上游服务器在 `tools/list` 中返回的每个工具，在网关下发列表之前执行。这一轮防护栏看到的是工具描述及其输入 schema 中的每个 `description`。调用时，防护栏收到的是参数以及下发给该调用方的工具定义。扫描范围覆盖 `/mcp` 和 `/{server_name}/mcp` 上的 `tools/list`、`GET /mcp-rest/tools/list`，以及 `/v1/responses` 或 `/v1/chat/completions` 请求在 `server_url: "litellm_proxy"` 下触发的发现流程。
 
-- 描述被防护栏拦截的工具不会出现在列表中，模型因此永远不会读到它
+- 描述或输入 schema 被防护栏拦截的工具，不会出现在列表中，并且在 `tools/call` 时会被拒绝——即使客户端已经知道它的名字
 - 描述被防护栏掩码的工具会以掩码后的文本列出
 - 网关会记录一条警告，并发送指明被隐藏工具的 `mcp_tool_description_blocked` [告警](./proxy/alerting#所有可用告警类型)；每个服务器上每种不同的隐藏工具集合只发送一次，一旦上游恢复提供干净的目录，告警会自行解除
 
@@ -96,7 +117,9 @@ MCP server `notes`: 1 tool description(s) blocked by a guardrail and hidden from
 - `get_note`: Content blocked: prompt_injection_jailbreak conditional match 'enable + no restrictions' detected (severity: high)
 ```
 
-隐藏发生在下发列表时。此前缓存过工具名的客户端仍可尝试调用，此时同一防护栏会转而扫描调用的参数。要拒绝任何未经管理员批准的工具调用，请[固定服务器的工具列表](./mcp_control#固定服务器的工具列表)；固定之后扫描依然会运行，扫描对象是代理即将下发的固定文本
+当调用方没有随请求带来其列表中的工具定义时，LiteLLM 会用该调用方的上游凭据取回定义，并在执行前应用发现防护栏。这也覆盖从未调用过 `tools/list` 的客户端，以及由另一台代理 worker 处理的调用。被拦截的工具或取不到定义的工具，都会在上游工具运行之前被拒绝。掩码后的描述与固定的定义则保留下发给调用方的文本。
+
+要把调用限制在管理员批准的工具集合内，请[固定服务器的工具列表](./mcp_control#固定服务器的工具列表)。防护栏依然会扫描固定后的文本。此行为需要包含[该调用强制修复](https://github.com/BerriAI/litellm/pull/48669)的版本。
 
 自定义防护栏：在发现扫描中，钩子的 `call_type` 是 `list_mcp_tools` 而非 `call_mcp_tool`，请求数据中会设置 `mcp_tool_description` 与 `mcp_input_schema`；基于 `apply_guardrail` 构建的防护栏会在参数文本之前收到描述和 schema 描述，作为额外的 `texts` 条目。抛出异常会拦截该工具；返回改写后的文本则掩码该工具
 

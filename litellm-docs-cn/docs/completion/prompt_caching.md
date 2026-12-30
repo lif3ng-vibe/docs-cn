@@ -105,8 +105,6 @@ for _ in range(2):
                 ],
             },
         ],
-        temperature=0.2,
-        max_tokens=10,
     )
 
 print("response=", response)
@@ -184,14 +182,12 @@ for _ in range(2):
                 ],
             },
         ],
-        temperature=0.2,
-        max_tokens=10,
     )
 
 print("response=", response)
 print("response.usage=", response.usage)
 
-assert "prompt_tokens_details" in response.usage
+assert response.usage.prompt_tokens_details is not None
 assert response.usage.prompt_tokens_details.cached_tokens > 0
 ```
 
@@ -272,7 +268,7 @@ print(response.usage)
 
 ### OpenAI 显式缓存断点（GPT-5.6 及更新版本）
 
-GPT-5.6 及更新版本还支持[显式缓存断点（explicit cache breakpoints）](https://developers.openai.com/api/docs/guides/prompt-caching#prompt-cache-breakpoints)：在内容块上放置 `prompt_cache_breakpoint` 标记，再配合请求级的 `prompt_cache_options` 选择模式（`implicit` 表示在最新消息上保留 OpenAI 自动断点，并与你指定的断点并存；`explicit` 表示只使用你指定的断点）以及缓存 `ttl`（`30m`）。LiteLLM 会在 `/chat/completions`、`/responses`，以及面向 Anthropic 风格客户端的 `/v1/messages` 上原样透传这两者。接受该标记的模型在成本映射表（cost map）中带有 `supports_prompt_cache_breakpoint: true`，映射表中尚未显式标记的 GPT-5.6 及更新 OpenAI 模型名也按同样方式处理。如果想让 LiteLLM 根据部署配置自动放置该标记，参见[自动注入（auto-inject）教程](../tutorials/prompt_caching.md#openai-gpt-56-and-newer)
+GPT-5.6 及更新版本还支持[显式缓存断点（explicit cache breakpoints）](https://developers.openai.com/api/docs/guides/prompt-caching#prompt-cache-breakpoints)：在内容块上放置 `prompt_cache_breakpoint` 标记，再配合请求级的 `prompt_cache_options` 选择模式（`implicit` 表示在最新消息上保留 OpenAI 自动断点，并与你指定的断点并存；`explicit` 表示只使用你指定的断点）以及缓存 `ttl`（`30m`，在 `/responses` 上还可以是 `12h`）。LiteLLM 会在 `/chat/completions`、`/responses`，以及面向 Anthropic 风格客户端的 `/v1/messages` 上原样透传这两者。`12h` 的缓存写入按输入价格的 2.5 倍计费（`30m` 为 1.25 倍），OpenAI 会在 `usage.input_tokens_details.cache_write_tokens_details` 中以 `ttl_30m_tokens` 和 `ttl_12h_tokens` 报告两部分拆分。LiteLLM 对 `12h` 部分按模型的 `cache_creation_input_token_cost_above_12hr` 计价，其余部分按 `cache_creation_input_token_cost` 计价；没有 12 小时费率的模型，所有写入都按 30 分钟费率计费。接受该标记的模型在成本映射表（cost map）中带有 `supports_prompt_cache_breakpoint: true`，映射表中尚未显式标记的 GPT-5.6 及更新 OpenAI 模型名也按同样方式处理。在部署上，`supports_openai_prompt_cache_breakpoint` 设置的是同一件事，两者同时设置时以它为准。`supports_prompt_cache_breakpoint` 作为已弃用名称仍被接受，且只控制这个 OpenAI 标记，不影响 Bedrock 的 `cachePoint` 块（参见 [Bedrock 缓存点](#google-ai-studio--vertex-aigemini示例)）。`supports_openai_prompt_cache_breakpoint` 这个名称需要包含 [PR #52180](https://github.com/BerriAI/litellm/pull/52180) 的 LiteLLM 版本。如果想让 LiteLLM 根据部署配置自动放置该标记，参见[自动注入（auto-inject）教程](../tutorials/prompt_caching.md#openai-gpt-56-and-newer)
 
 <Tabs>
 <TabItem value="sdk" label="SDK">
@@ -663,6 +659,21 @@ curl -X POST http://localhost:4000/chat/completions \
 | Claude Opus 4.5, 4.6, 4.7 | `us.anthropic.claude-opus-4-5-*`, `us.anthropic.claude-opus-4-6-*`, `us.anthropic.claude-opus-4-7-*` | 4,096 | 5 min, 1 hour |
 
 上述模型同样支持跨区域推理配置（cross-region inference profile）。
+
+#### 控制 Bedrock Converse 缓存点
+
+LiteLLM 按以下顺序决定 Converse 请求是否携带 `cachePoint` 块。Bedrock 上的 OpenAI 系模型永远不会携带。接着由 `supports_bedrock_converse_cache_point` 决定——当部署的 `model_info` 或成本映射表把它设为 `true` 或 `false` 时生效，部署上的取值优先。否则由模型的 `supports_prompt_caching` 决定，成本映射表未列出的模型（例如应用推理配置文件 ARN）仍会携带。对于自身支持缓存但拒绝 `cachePoint` 字段的模型，把该开关设为 `false`（成本映射表已对 Kimi K3 这样做了）；对于推理配置文件 ARN 或比成本映射表更新的模型，则设为 `true`。在不支持提示词缓存的模型上设为 `true` 会让 Bedrock 返回 400。
+
+```yaml
+model_list:
+  - model_name: claude-profile
+    litellm_params:
+      model: bedrock/arn:aws:bedrock:us-east-1:<account-id>:application-inference-profile/<profile-id>
+    model_info:
+      supports_bedrock_converse_cache_point: true
+```
+
+`supports_bedrock_converse_cache_point` 需要包含 [PR #52180](https://github.com/BerriAI/litellm/pull/52180) 的 LiteLLM 版本。从 v1.106.0 到该版本之前，Bedrock 读取的是 `supports_prompt_cache_breakpoint` 来做这个决定，因此在那里设 `false` 会关闭该模型的缓存。修复之后 Bedrock 会忽略 `supports_prompt_cache_breakpoint`，仍设置它而未设置 `supports_bedrock_converse_cache_point` 的 Bedrock 部署会对每个模型记录一次警告。请把 Bedrock 的开关迁移到 `supports_bedrock_converse_cache_point` 以保持原有行为。
 
 支持的模型与区域的完整列表见 [AWS Bedrock 提示词缓存文档](https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html)。
 

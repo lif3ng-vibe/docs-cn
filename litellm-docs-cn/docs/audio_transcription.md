@@ -13,7 +13,7 @@ import TabItem from '@theme/TabItem';
 | 回退机制（fallbacks） | ✅ | 可在支持的模型之间生效 |
 | 负载均衡（load balancing） | ✅ | 可在支持的模型之间生效 |
 | 防护栏（guardrails） | ✅ | 作用于转写输出的文本（仅限非流式） |
-| 支持的提供商（provider） | `openai`, `azure`, `vertex_ai`, `gemini`, `deepgram`, `groq`, `fireworks_ai`, `ovhcloud`, `mistral` | |
+| 支持的提供商（provider） | `openai`, `azure`, `vertex_ai`, `gemini`, `deepgram`, `groq`, `fireworks_ai`, `ovhcloud`, `mistral`, `gnani` | |
 
 ## 快速上手
 
@@ -27,7 +27,7 @@ import os
 os.environ["OPENAI_API_KEY"] = ""
 audio_file = open("/path/to/audio.mp3", "rb")
 
-response = transcription(model="whisper", file=audio_file)
+response = transcription(model="gpt-transcribe", file=audio_file)
 
 print(f"response: {response}")
 ```
@@ -42,9 +42,9 @@ print(f"response: {response}")
 
 ```yaml showLineNumbers title="OpenAI Configuration"
 model_list:
-- model_name: whisper
+- model_name: gpt-transcribe
   litellm_params:
-    model: whisper-1
+    model: gpt-transcribe
     api_key: os.environ/OPENAI_API_KEY
   model_info:
     mode: audio_transcription
@@ -57,15 +57,15 @@ general_settings:
 
 ```yaml showLineNumbers title="OpenAI + Azure Configuration"
 model_list:
-- model_name: whisper
+- model_name: gpt-transcribe
   litellm_params:
-    model: whisper-1
+    model: gpt-transcribe
     api_key: os.environ/OPENAI_API_KEY
   model_info:
     mode: audio_transcription
-- model_name: whisper
+- model_name: gpt-transcribe
   litellm_params:
-    model: azure/azure-whisper
+    model: azure/gpt-transcribe
     api_version: 2024-02-15-preview
     api_base: os.environ/AZURE_EUROPE_API_BASE
     api_key: os.environ/AZURE_EUROPE_API_KEY
@@ -96,7 +96,7 @@ litellm --config /path/to/config.yaml
 curl --location 'http://0.0.0.0:4000/v1/audio/transcriptions' \
 --header "Authorization: Bearer $LITELLM_API_KEY" \
 --form 'file=@"/Users/krrishdholakia/Downloads/gettysburg.wav"' \
---form 'model="whisper"'
+--form 'model="gpt-transcribe"'
 ```
 
 </TabItem>
@@ -104,7 +104,7 @@ curl --location 'http://0.0.0.0:4000/v1/audio/transcriptions' \
 
 ```python showLineNumbers title="Test with OpenAI Python SDK"
 from openai import OpenAI
-client = openai.OpenAI(
+client = OpenAI(
     api_key="sk-<your-litellm-api-key>",
     base_url="http://0.0.0.0:4000"
 )
@@ -112,7 +112,7 @@ client = openai.OpenAI(
 
 audio_file = open("speech.mp3", "rb")
 transcript = client.audio.transcriptions.create(
-  model="whisper",
+  model="gpt-transcribe",
   file=audio_file
 )
 ```
@@ -126,7 +126,8 @@ transcript = client.audio.transcriptions.create(
 - [Fireworks AI](./providers/fireworks_ai.md#语音转写)
 - [Groq](./providers/groq.md#whisper-语音转文字)
 - [Deepgram](./providers/deepgram.md)
-- [Google AI Studio (Gemini)](./providers/gemini.md#audio-transcription-speech-to-text)
+- [Gnani](./providers/gnani.md)
+- [Google AI Studio (Gemini)](./providers/gemini.md#语音转写speech-to-text)
 - [Mistral (Voxtral)](./providers/mistral.md#语音转写)
 - [OVHcloud AI Endpoints](./providers/ovhcloud.md)
 
@@ -144,7 +145,7 @@ curl --location 'http://0.0.0.0:4000/v1/audio/transcriptions' \
 --header "Authorization: Bearer $LITELLM_API_KEY" \
 --form 'file=@"gettysburg.wav"' \
 --form 'model="groq/whisper-large-v3"' \
---form 'fallbacks[]="openai/whisper-1"'
+--form 'fallbacks[]="openai/gpt-transcribe"'
 ```
 
 </TabItem>
@@ -162,7 +163,7 @@ transcript = client.audio.transcriptions.create(
     model="groq/whisper-large-v3",
     file=audio_file,
     extra_body={
-        "fallbacks": ["openai/whisper-1"]
+        "fallbacks": ["openai/gpt-transcribe"]
     }
 )
 ```
@@ -176,3 +177,32 @@ transcript = client.audio.transcriptions.create(
 :::
 
 要通过代理验证语音转写的回退机制，可在非生产环境中触发一次真实的提供商错误，再携带回退配置发送正常请求。
+
+## 企业版 LiteLLM 代理 - 设置最大请求文件大小
+
+在部署的 `litellm_params` 上使用 `max_file_size_mb`，可以限制发往 `/v1/audio/transcriptions` 的请求上传的文件大小。需要 LiteLLM 企业版许可。
+
+```yaml
+- model_name: gpt-transcribe
+  litellm_params:
+    model: gpt-transcribe
+    api_key: os.environ/OPENAI_API_KEY
+    max_file_size_mb: 0.00001 # max file size in MB (set very small for testing)
+  model_info:
+    mode: audio_transcription
+```
+
+用一个超过限制的文件发送测试请求：
+
+```shell
+curl --location 'http://localhost:4000/v1/audio/transcriptions' \
+--header "Authorization: Bearer $LITELLM_API_KEY" \
+--form 'file=@"gettysburg.wav"' \
+--form 'model="gpt-transcribe"'
+```
+
+预期响应（HTTP 400）：
+
+```json
+{"error":{"message":"File size is too large. Please check your file size. Passed file size: 0.7392807006835938 MB. Max file size: 0.0001 MB","type":"bad_request","param":"file","code":400}}
+```

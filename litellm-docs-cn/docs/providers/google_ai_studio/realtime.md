@@ -1,3 +1,9 @@
+---
+title: "通过 LiteLLM 使用 Gemini Live 实时 API"
+sidebar_label: "Gemini Realtime API - Google AI Studio"
+description: "通过 LiteLLM AI 网关连接 Google AI Studio 的 Gemini Realtime API：把模型加入 config、启动代理并使用工具调用。"
+---
+
 # Gemini Realtime API —— Google AI Studio
 
 | 功能 | 说明 | 备注 |

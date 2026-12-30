@@ -5,6 +5,10 @@ Quick Start | 快速上手 | 快速上手
 2. Add your AgentCore MCP server to config.yaml | 2. 将 AgentCore MCP 服务器添加到 config.yaml | 2-将-agentcore-mcp-服务器添加到-configyaml
 3. Start the proxy | 3. 启动代理 | 3-启动代理
 Use the MCP tools | 使用 MCP 工具 | 使用-mcp-工具
+Add GPU-backed tools to the LiteLLM MCP Gateway | 为 LiteLLM MCP 网关添加 GPU 支撑的工具 | gpu-backed-tools
+Register the MCP endpoint | 注册 MCP 端点 | 注册-mcp-端点
+Grant access and call a tool | 授权并调用工具 | 授权并调用工具
+Expose a GPU Lambda function through AgentCore Gateway | 通过 AgentCore Gateway 暴露 GPU Lambda 函数 | gpu-lambda-endpoint
 Config Reference | 配置参考 | 配置参考
 How It Works | 工作原理 | 工作原理
 Using Temporary Credentials (STS) | 使用临时凭证（STS） | 使用临时凭证sts

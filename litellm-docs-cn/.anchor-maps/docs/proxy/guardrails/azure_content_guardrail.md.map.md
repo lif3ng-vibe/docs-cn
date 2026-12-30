@@ -1,5 +1,8 @@
 Azure Content Safety Guardrail | Azure Content Safety 防护栏 | azure-content-safety-防护栏
 Supported Guardrails | 支持的防护栏 | 支持的防护栏
+Authentication | 身份验证 | 身份验证
+Setup | 设置步骤 | 设置步骤
+When something is misconfigured | 配置有误时的表现 | 配置有误时的表现
 Quick Start | 快速上手 | 快速上手
 1. Define Guardrails on your LiteLLM config.yaml | 1. 在 LiteLLM config.yaml 中定义防护栏 | 1-在-litellm-configyaml-中定义防护栏
 Supported values for `mode` | `mode` 的支持取值 | mode-的支持取值

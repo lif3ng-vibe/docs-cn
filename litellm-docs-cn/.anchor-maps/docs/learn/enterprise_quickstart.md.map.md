@@ -7,7 +7,7 @@ Deploy the gateway | 部署网关 | 部署网关
 3. Create `deployment.yaml` | 3. 创建 `deployment.yaml` | 3-创建-deploymentyaml
 4. Create `service.yaml` | 4. 创建 `service.yaml` | 4-创建-serviceyaml
 5. Start the server | 5. 启动服务器 | 5-启动服务器
-1. Create a Secret for your license + provider keys | 1. 为许可证与提供商密钥创建 Secret | 1-为许可证与提供商密钥创建-secret
+1. Create the Secrets | 1. 创建 Secret | 1-创建-secret
 2. Create `values-enterprise.yaml` | 2. 创建 `values-enterprise.yaml` | 2-创建-values-enterpriseyaml
 3. Deploy with Helm | 3. 使用 Helm 部署 | 3-使用-helm-部署
 4. Expose the service to localhost | 4. 将服务暴露到本地 | 4-将服务暴露到本地

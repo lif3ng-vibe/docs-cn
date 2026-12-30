@@ -1,15 +1,44 @@
 ---
 title: 生产环境最佳实践
-description: 在生产环境运行 LiteLLM 的检查清单：配置、容量规划与 worker、Redis，以及数据库与迁移。
+description: 在生产环境运行 LiteLLM 的检查清单：安全基线、配置、容量规划与 worker、Redis，以及数据库与迁移。
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import Image from '@theme/IdealImage';
+import GitHubSourceCard from '@site/src/components/GitHubSourceCard';
 
 # 生产环境最佳实践
 
-上线之前请通读本页。内容涵盖生产环境配置、机器规格与 worker 策略、Redis，以及数据库与迁移；各小节相互独立，你也可以把它当作现有部署的检查清单。关于 Postgres 和 Redis 实例本身该开多大（含 AWS、Azure、GCP 的实例推荐），参见[数据库容量规划](./db_sizing.md)与 [Redis 容量规划](./redis_sizing.md)。关于更深入的容器调优，例如替代服务器、在代理侧终结 TLS、keepalive、从对象存储加载配置，参见[服务器调优](./server_tuning.md)。
+上线之前请通读本页。内容涵盖安全基线、生产环境配置、机器规格与 worker 策略、Redis，以及数据库与迁移；各小节相互独立，你也可以把它当作现有部署的检查清单。完整的安全加固清单（RBAC、SSO/JWT、禁用环境凭据登录、Secure cookies 与上传限制），请结合[安全最佳实践](./security_best_practices.md)一起通读。关于 Postgres 和 Redis 实例本身该开多大（含 AWS、Azure、GCP 的实例推荐），参见[数据库容量规划](./db_sizing.md)与 [Redis 容量规划](./redis_sizing.md)。关于更深入的容器调优，例如替代服务器、在代理侧终结 TLS、keepalive、从对象存储加载配置，参见[服务器调优](./server_tuning.md)。
+
+<GitHubSourceCard
+  items={[
+    {
+      title: 'Production Docker Compose',
+      path: 'docker-compose.yml',
+      description: 'Inspect the full compose stack with PostgreSQL, Redis, and Prometheus.',
+      href: 'https://github.com/BerriAI/litellm/blob/main/litellm/deploy/compose/docker-compose.yml',
+    },
+    {
+      title: 'Helm & Deployment Files',
+      path: 'litellm/deploy',
+      description: 'Browse Kubernetes Helm charts, values.yaml, and cloud deployment manifests.',
+      href: 'https://github.com/BerriAI/litellm/tree/main/litellm/deploy',
+    },
+  ]}
+/>
+
+## 安全
+
+在承接生产流量之前，先落实这些基线控制项。完整的加固指南见[安全最佳实践](./security_best_practices.md)。
+
+- **不要把网关暴露在公网上。** 将 LiteLLM 部署在内部负载均衡器、私有 Ingress 或 VPN 之后的私有网络（VPC 或 VNet）中，并把 PostgreSQL 和 Redis 放在没有公网端点的私有子网。如果外部客户端必须访问它，请在前置一个带 IP 白名单或 mTLS 的反向代理或 API 网关，收敛暴露的路由，并让管理界面不落在公网边缘。见[限制网络访问](./security_best_practices.md#5-限制网络访问)与[云上部署](./deploy/cloud/overview.md)。
+- **为登录限流设置 `trusted_proxy_ranges`。** 把 `general_settings.trusted_proxy_ranges` 配置为你的负载均衡器或 Ingress 的 CIDR 网段（客户端直连时设为 `[]`），这样按 IP 统计的管理界面登录限流才会生效。见[限制管理界面登录失败次数](./security_best_practices.md#限制管理界面登录失败次数)。
+- **禁用环境凭据登录与公开 API 文档。** 创建独立的 `proxy_admin` 账户（或接入 SSO），设置 `disable_env_credential_login: true`，并设置 `NO_DOCS="True"` 和 `NO_OPENAPI="True"`，让 `/` 与 `/openapi.json` 不会在未认证的情况下暴露。见[禁用管理界面的环境凭据登录](./security_best_practices.md#禁用环境变量凭据登录管理界面admin-ui)与[禁用 API 文档](./security_best_practices.md#9-在生产环境禁用-api-文档)。
+- **把主密钥与 salt key 存进密钥管理器。** 通过你的密钥存储设置 `LITELLM_MASTER_KEY` 和 `LITELLM_SALT_KEY`，而不是写进 `config.yaml`；添加模型之后不要更改 salt key。见[设置主密钥](#设置主密钥)、[设置 salt key](#设置-salt-key)与[保护密钥并审查审计日志](./security_best_practices.md#6-保护密钥并审查审计日志)。
+- **固定并校验发布版本。** 部署不可变的版本标签或镜像 digest，并在上线前校验镜像签名。见[运行受支持的稳定版本](./security_best_practices.md#2-运行受支持的稳定版本)、[镜像校验](./docker_image_security.md)与[升级指南](./upgrade_guide.md)。
+- **限制存储与导出的内容。** 对敏感工作负载，保持提示词存储与消息日志关闭、对回调脱敏，并为花费日志与备份设置保留期。见[回调脱敏](./logging.md#脱敏消息与响应内容)、[花费日志存储](./ui_logs.md)与[添加防护栏](./security_best_practices.md#8-为敏感工作负载添加防护栏可选)。
 
 ## 配置
 
@@ -21,15 +50,6 @@ import Image from '@theme/IdealImage';
 export LITELLM_MASTER_KEY="sk-<long-random-value>"
 ```
 
-### 设置可信代理网段
-
-管理界面登录失败次数会按来源地址限流（见[安全最佳实践](./security_best_practices.md#限制管理界面登录失败次数)）。该限制只有在代理能识别客户端真实地址时才会生效，因此请把 `general_settings.trusted_proxy_ranges` 设为 LiteLLM 前置负载均衡器或 Ingress 的 CIDR 网段；客户端直连时则设为 `[]`。若不设置，代理会在启动时告警，且只有较弱的按用户名限制生效。
-
-```yaml
-general_settings:
-  trusted_proxy_ranges: ["10.0.0.0/8"]   # or [] when clients connect directly
-```
-
 ### 开启告警
 
 LLM 异常、缓慢或挂起的请求、预算超支、数据库异常、服务中断以及每周花费报告，都可以及时通知到你。在管理界面依次进入 **Settings** 和 **Logging & Alerts**，打开 **Alerting Types** 标签页，打开需要的告警类型，粘贴你的 Slack webhook URL，然后点击 **Test Alerts** 确认送达。阈值与报告频率在旁边的 **Alerting Settings** 标签页中设置。
@@ -37,6 +57,8 @@ LLM 异常、缓慢或挂起的请求、预算超支、数据库异常、服务�
 <Image img={require('../../img/ui_alerting_types.png')} dark={require('../../img/ui_alerting_types_dark.png')} alt="管理界面中的 Alerting Types 标签页，含各告警类型开关与 Slack webhook 输入框" />
 
 如果更愿意写进配置文件，在 `general_settings` 下设置 `alerting: ["slack"]`，并在环境中 export `SLACK_WEBHOOK_URL`。
+
+把数据库故障与持续性的提供商故障路由给网关运维人员，预算类告警路由给成本负责人，个别缓慢调用路由给诊断渠道。重复出现的低优先级事件用摘要（digest）处理。网关不可用、指标缺失这类情况要靠外部监控，因为已经停掉的网关无法对自身告警。配置方式与送达限制见[可行动告警的路由](./alerting.md#route-actionable-alerts)。
 
 ### 批量写入花费数据
 
@@ -51,7 +73,7 @@ general_settings:
 
 ### 调优跨 Pod 的配置重载
 
-设置 `store_model_in_db: true` 后，每个 Pod 会通过后台任务轮询数据库，与运行期添加的配置（模型、凭据、防护栏（guardrails）、通用设置等）保持同步。Pod 之间没有推送机制；配置变更后，Pod 最多在一个轮询周期内收敛。该周期默认 30 秒且可调整：需要更快收敛就调小；大量 Pod 打到繁忙数据库上时，可以调大以减轻负载。
+设置 `store_model_in_db: true` 后，每个 Pod 会通过后台任务轮询数据库，与运行期添加的配置（模型、凭据、防护栏（guardrails）、通用设置等）保持同步。Pod 之间没有推送机制；配置变更后，Pod 最多在一个轮询周期内收敛。该周期默认 30 秒且可调整：需要更快收敛就调小；大量 Pod 打到繁忙数据库上时，可以调大以减轻负载。同一周期也决定了 Pod 重新读取[存放在存储桶中的配置](./configs#存储桶配置变更无需重启即可生效)的频率。
 
 ```yaml
 general_settings:
@@ -78,7 +100,7 @@ general_settings:
 
 :::
 
-一旦副本数交给自动扩缩器管理，公式里的实例数就是 `maxReplicas`，而不是你今天实际运行的 Pod 数。`litellm-helm` chart 默认把 `autoscaling.maxReplicas` 和 `keda.maxReplicas` 设为 100，因此在默认连接池上限 10 的情况下，一个完全扩展开的部署会向数据库申请约 1000 个连接，远超原生 Postgres 的承受范围。请根据数据库能承载的量来设置 `maxReplicas`，完整的除法计算见[如何算出合适的值](./configs.md#配置数据库连接池上限与连接超时)。
+连接预算要按自动扩缩器的最大副本数来规划。[LiteLLM chart](https://docs.litellm.ai/docs/proxy/deploy/helm) 默认把 `gateway.hpa.maxReplicas` 和 `gateway.keda.maxReplicaCount` 设为 10。10 个 Pod、每 Pod 1 个 worker、连接池上限 10，就会用掉 100 个连接，而这还没算 backend Pod、迁移任务以及滚动发布重叠期间的用量。如何算出合适的值，见[如何算出合适的值](./configs.md#配置数据库连接池上限与连接超时)。
 
 ### 不要把错误日志写进数据库
 
@@ -130,7 +152,7 @@ export LITELLM_SALT_KEY="sk-<paste-a-long-random-key>"
 
 ### 机器规格
 
-每个 Pod 给 1 vCPU 与 4Gi 内存，requests 和 limits 都这样设；如果每个容器跑不止一个 worker，两者都要随 worker 数等比放大。
+以每个 worker 1 vCPU 与 4Gi 内存作为压测起点。如果每个容器跑不止一个 worker，两者都随 worker 数等比放大，然后再根据实测调整。使用 Helm 时，这些容器配置放在 `gateway.resources` 下。
 
 ```yaml
 resources:
@@ -142,31 +164,27 @@ resources:
     memory: "4Gi"
 ```
 
-两个数字都是按单个 worker 计的，所以乘法是实打实的：跑 8 个 worker 的容器需要 8 vCPU 和 32Gi，而不是 1 vCPU 和 4Gi。用单 worker 的数字去给多 worker 容器做规划，是资源配不足的常见原因；这也是在 Kubernetes 上坚持每 Pod 一个 worker、用副本数而非 worker 数承载并发的最主要理由。
+例如，8 个 worker 的起点是 8 vCPU 与 32Gi，之后再针对具体工作负载调优。在 Kubernetes 上建议每 Pod 一个 worker，让副本可以独立扩缩。
 
-4Gi 是下限，不是目标值。代理的稳态内存占用与并发请求数无关：Prisma 把查询引擎作为独立进程运行，其常驻内存表现为高水位线，会涨到该引擎执行过的最大单条语句所需的量，而 glibc 事后不会把这块内存还给操作系统。于是 Pod 的下限会一路抬升到其历史最大写入的水平，并在 worker 存续期间停在那里。如果只给不到 4Gi，一次大写入就足以把 Pod 顶破上限，被内核 OOM kill，表现为在其他指标上毫无异常的流量下出现崩溃循环。
-
-最大的语句来自开启 `store_prompts_in_spend_logs` 后的花费日志：此时每行记录的是完整的提示词（prompt）与响应，而不只是计数。如果你要存储提示词，请把 4Gi 当作最低值，并在此之上留出余量。
+内存需求取决于已接纳与排队中的请求数、负载大小、流式持续时间、日志与数据库操作。请在突发流量期间以及大数据写入之后测量峰值常驻内存，并在容器上限之下留出余量。开启 `store_prompts_in_spend_logs` 会把提示词与响应正文附加到数据库写入中，因此该设置变更后要重新测试。可使用 [LiteLLM 的 L7 代理](https://docs.litellm.ai/docs/proxy/deploy/ha/haproxy)设置准入限制并验证容量。
 
 ### 自动扩缩容
 
-按 CPU 扩缩，不要设内存目标。对代理来说内存不是可用的扩缩信号：查询引擎的常驻内存反映的是 Pod 历史最大的一次写入，而非当前正在做的事，因此内存目标会让副本在一次大写入后被顶上去，且永远不会缩回来。内存按上文说的下限规划，副本数交给 CPU 驱动。
+面对突发流量与长时间流式请求，要限制排队请求数、拒绝过量负载，并按未完成的工作量以及请求速率来扩缩。新 Pod 启动期间保留温热容量。上游缓冲、worker 准入控制与 KEDA 配置参见 [LiteLLM 的 L7 代理](https://docs.litellm.ai/docs/proxy/deploy/ha/haproxy)。
 
-```yaml
-targetCPUUtilizationPercentage: 60
-```
+在 HPA 中，把每秒请求数（RPS）与每秒 Token 数（TPS）目标与 CPU、内存目标并列使用。请求在等待模型提供商响应时，CPU 占用可能一直很低。按 [HPA 指标指南](https://docs.litellm.ai/docs/proxy/deploy/autoscaling)暴露每 Pod 指标，并根据压测结果设定目标。
 
-取 60 而不是更高的阈值，因为副本刚创建时并不能立刻干活。`litellm-helm` 的启动探针给 Pod 最多 300 秒通过首次就绪检查，因此在 CPU 达到 80% 时才扩出的副本，会等到触发扩容的饱和过去几分钟之后才就位。两个 chart 的默认值都更高（`litellm-helm` 为 80，组件化 chart 的 gateway 为 70），那是为了让 chart 在任何地方都能顺利安装；生产环境请调低。
+请求与 Token 计数器在请求完成时才更新，因此面对长流式与流量尖峰要保留备用副本。测量 Pod 启动耗时，必要时设置 `gateway.startupProbe`。
 
 ### Worker 与扩缩策略
 
-在 Kubernetes 上，或其他任何由 Pod 级自动扩缩器读取 CPU 的环境里，每个 Pod 只跑一个 Uvicorn worker，横向扩容（更多 Pod）而非纵向扩容（每 Pod 更多 worker）。这是默认行为，所以只需 `--num_workers 1`；每 Pod 单进程让延迟可预期，让 Horizontal Pod Autoscaler 能针对单一进程读取[上文的 CPU 阈值](#自动扩缩容)，也让滚动重启零中断，因为 Kubernetes 一次只排空一个 Pod。
+在 Kubernetes 上，使用默认的每 Pod 一个 Uvicorn worker（`--num_workers 1`），并通过增加 Pod 来扩容。
 
 ```shell
 CMD ["--port", "4000", "--config", "./proxy_server_config.yaml", "--num_workers", "1"]
 ```
 
-在单台虚拟机或裸容器上、没有自动扩缩器帮忙时，做法相反：把 `NUM_WORKERS` 设为机器的 vCPU 数，因为不会有别的东西替你用满这些核。规格与连接上限都按 worker 计，所以跑 8 个 worker 的机器需要 8 倍于上文下限的内存，以及八分之一的连接池。
+在单台虚拟机或裸容器上、没有自动扩缩器帮忙时，做法相反：把 `NUM_WORKERS` 设为机器的 vCPU 数，因为不会有别的东西替你用满这些核。规格与连接上限都按 worker 计，所以跑 8 个 worker 的机器，内存预算从上文的 8 倍起步，连接池则按每个 worker 八分之一来算。
 
 如果持续负载下内存缓慢增长，可用 `--max_requests_before_restart` 让每个 worker 处理固定数量请求后重启，从而约束内存用量。
 
@@ -288,15 +306,19 @@ spec:
 
 ## Redis
 
-只要代理实例不止一个，就要部署 Redis（7.0 或更新版本）。它在多个实例间共享限流计数器、路由器状态和响应缓存；没有它，每个实例各自为政地执行限流，缓存命中也只留在处理该请求的实例本地。没有 Redis 时哪些功能会降级或失效的完整清单，见[哪些功能依赖 Redis](./redis_requirements.md)。
+只要代理实例不止一个，就要部署 Redis（7.0 或更新版本）。镜像使用 `REDIS_HOST`、`REDIS_PORT` 和 `REDIS_PASSWORD` 来协调各 Pod。chart 中 `redis` 的 values 配置会设置这些变量，而 [`general_settings.coordination_redis`](./coordination_redis.md) 的设置会覆盖这些变量。响应缓存需按下文单独开启。哪些功能依赖 Redis，见[哪些功能依赖 Redis](./redis_requirements.md)。
 
 ```yaml
+general_settings:
+  coordination_redis:
+    host: os.environ/REDIS_HOST
+    port: os.environ/REDIS_PORT
+    password: os.environ/REDIS_PASSWORD
+
 router_settings:
   routing_strategy: simple-shuffle # (default) - recommended for best performance
-  redis_host: os.environ/REDIS_HOST
-  redis_port: os.environ/REDIS_PORT
-  redis_password: os.environ/REDIS_PASSWORD
 
+# Optional: LLM response cache
 litellm_settings:
   cache: True
   cache_params:
@@ -305,6 +327,8 @@ litellm_settings:
     port: os.environ/REDIS_PORT
     password: os.environ/REDIS_PASSWORD
 ```
+
+`general_settings.coordination_redis` 是每个 Pod 共享的 Redis，用于密钥、用户和团队速率限制、并行请求限制、花费事务缓冲区、Pod 锁以及共享健康检查。路由器会自动把它用于自身的负载均衡状态（冷却、基于用量的路由），因此只有当你想把路由状态放到另一个实例上时，才需要设置 `router_settings.redis_host`、`redis_port` 和 `redis_password`。LLM 响应缓存则保持在 `litellm_settings.cache` 与 `cache_params` 下单独配置，是否开启是可选的。
 
 高流量部署请保持默认的 `simple-shuffle` 路由策略；基于用量的路由会在请求路径上增加 Redis 查询。Redis 该开多大、各家云上选哪种托管服务，见 [Redis 容量规划](./redis_sizing.md)。
 
@@ -317,7 +341,7 @@ general_settings:
   use_redis_transaction_buffer: true
 ```
 
-用 Prometheus 指标 `litellm_pod_lock_manager_size`（哪个 Pod 持有落库锁）以及 `litellm_in_memory_spend_update_queue_size` / `litellm_redis_spend_update_queue_size` 仪表（分别在内存和 Redis 中排队等待的花费更新；`_daily_` 变体追踪按用户每日聚合）来监控。如果负载下看到 `Got exception from REDIS No connection available`，请调大 Redis `cache_params` 中的 `max_connections`。
+用 Prometheus 指标 `litellm_pod_lock_manager_size`（哪个 Pod 持有落库锁）以及 `litellm_in_memory_spend_update_queue_size` / `litellm_redis_spend_update_queue_size` 仪表（分别在内存和 Redis 中排队等待的花费更新；`_daily_` 变体追踪按用户每日聚合）来监控。如果负载下看到 `Got exception from REDIS No connection available`，请调大[协调 Redis](./coordination_redis.md) 的 `max_connections`——事务缓冲区使用的就是它，与响应缓存相互独立。
 
 ## 数据库与迁移
 
@@ -341,11 +365,17 @@ general_settings:
 | Prisma 连接错误 | 放行请求 | 无法连上数据库引擎（连接被拒绝或重置，`EngineConnectionError`）。请求会以受限的 `INTERNAL_USER` 回退身份继续，绝不以管理员身份执行。 |
 | Prisma 查询错误（P2xxx，如 P2010） | 拦截请求 | 数据库有响应但查询失败，密钥无法验证，请求收到 401。由于数据库可达，按失败即拒绝（fail-closed）处理。 |
 | Httpx 错误 | 放行请求 | 数据库不可达时发生，数据库故障期间请求仍可继续。 |
-| Pod 启动行为 | 照常启动 | 即使数据库宕机或不可达，LiteLLM Pod 也会启动，为部署提供更高的可用性保障。 |
+| Pod 启动行为 | 连接中断期间照常启动 | 即使数据库宕机或不可达，LiteLLM Pod 也会启动，为部署提供更高的可用性保障。<SinceVersion v="1.112.7" /> 原生（Rust）数据库连接池上的 TLS 握手失败仍会阻止启动，因为它不会自行恢复。 |
 | 健康/就绪检查 | 始终返回 200 OK | /health/readiness 端点返回 200 OK 状态，确保数据库不可用时 Pod 仍被视为在正常运行。 |
 | LiteLLM 预算错误或模型错误 | 拦截请求 | 数据库可达但认证令牌无效、无权限或超出预算限制时触发。 |
 
 数据库故障期间，已进入内存认证缓存的虚拟密钥（virtual key）会继续通过认证，直到 `user_api_key_cache_ttl` 过期；该值默认 60 秒，配置 `enable_redis_auth_cache` 后可以更长，参见 [caching_redis](./caching_redis.md#虚拟密钥认证缓存redis)。主密钥和配置文件中定义的模型不受影响。未缓存的虚拟密钥查询、密钥/团队/用户管理端点以及花费日志写入会失败，或推迟到数据库恢复后执行
+
+#### 启动时数据库检查
+
+<SinceVersion v="1.112.7" />
+
+启动时代理会通过它的两条数据库连接各 ping 一次数据库——Prisma 与负责虚拟密钥读取的原生（Rust）连接池——任何一条连不上都拒绝启动。日志会指明失败的连接池及其原因。在此检查引入之前，原生连接池连不上的代理会带着一条警告照常启动，然后在密钥查询时失败。`allow_requests_on_db_unavailable: true` 可让代理在连接中断期间继续启动。TLS 握手失败仍会阻止启动，因为它不会自行恢复。当服务器证书中的主机名带结尾点（如 `db.example.com.`）时，报错会提示你按数据库 URL 实际拨号的主机名（不带结尾点）重签证书。设置 `DISABLE_PRISMA_HEALTH_CHECK_ON_STARTUP=true` 可跳过该检查。一直不返回的 ping 会在 120 秒后判定检查失败。
 
 [数据库用途的更多信息见此](db_info)
 
@@ -370,26 +400,36 @@ docker run \
   ghcr.io/berriai/litellm:main-stable --config /app/config.yaml
 ```
 
-Helm 方式：把证书包放进 ConfigMap 或 Secret，用 `volumes` / `volumeMounts` 挂载。Deployment 和迁移 Job 都会拿到这些挂载，因此迁移同样会校验证书。
+Helm 方式：把证书包放进 ConfigMap 或 Secret，分别挂载到 gateway、backend 与迁移 Job 上。单体（monolith）模式下，代理使用 gateway 的挂载。
 
 ```bash
 kubectl create configmap rds-ca --from-file=global-bundle.pem
 ```
 
 ```yaml title="values.yaml"
-db:
-  useExisting: true
-  endpoint: mydb.abc123.us-east-1.rds.amazonaws.com
-  database: litellm
-  url: postgresql://$(DATABASE_USERNAME):$(DATABASE_PASSWORD)@$(DATABASE_HOST)/$(DATABASE_NAME)?sslmode=verify-full&sslrootcert=/certs/global-bundle.pem
-volumes:
-  - name: rds-ca
-    configMap:
-      name: rds-ca
-volumeMounts:
-  - name: rds-ca
-    mountPath: /certs
-    readOnly: true
+database:
+  writer:
+    host: mydb.abc123.us-east-1.rds.amazonaws.com
+    dbname: litellm
+    passwordSecret:
+      name: litellm-writer-secret # contains username and password
+    sslMode: verify-full
+    sslRootCert: /certs/global-bundle.pem
+gateway:
+  volumes: &caVolumes
+    - name: rds-ca
+      configMap:
+        name: rds-ca
+  volumeMounts: &caMounts
+    - name: rds-ca
+      mountPath: /certs
+      readOnly: true
+backend:
+  volumes: *caVolumes
+  volumeMounts: *caMounts
+migrationJob:
+  volumes: *caVolumes
+  volumeMounts: *caMounts
 ```
 
 RDS 证书包可从 [AWS](https://truststore.pki.rds.amazonaws.com/global/global-bundle.pem) 下载；其他提供商的发布方式类似。它与 `SSL_CERT_FILE` 是两回事：后者只影响 LiteLLM 对 LLM 提供商和回调的出站 HTTPS 调用，数据库驱动不读它。如果两者都需要，挂载同一个证书包，让两个配置都指向它。
@@ -422,39 +462,27 @@ general_settings:
 
 副本在窗口中的位置由 `POD_NAME` 决定，依次回退到 `HOSTNAME` 和系统主机名，再加 worker 进程 ID。如果你的副本共享主机名，请为每个副本指定不同的 `identity`，避免落到同一偏移上。设置 `enabled: false` 可以整体关闭该机制，恢复原有行为。
 
-### 通过 Helm PreSync 钩子执行迁移
+### 通过部署钩子执行迁移 {#run-migrations-from-the-helm-presync-hook}
 
-:::info
-Helm PreSync 钩子流程目前处于 beta 阶段。
-:::
+[LiteLLM chart](https://docs.litellm.ai/docs/proxy/deploy/helm) 在两种部署模式下都默认通过 Helm `pre-install` 与 `pre-upgrade` 钩子运行一个独立的迁移 Job。在 `database.writer` 下配置写库数据库，并让 Job 在流量切到新版本之前执行完毕。
 
-为确保只有一个服务负责数据库迁移，请使用我们的 [Helm PreSync 数据库迁移钩子](https://github.com/BerriAI/litellm/blob/main/helm/litellm-helm/templates/migrations-job.yaml)。这样迁移会在 `helm upgrade` 或 `helm install` 期间处理，而 LiteLLM Pod 则明确禁用迁移。
+若使用 Argo CD，则改选它的 PreSync 钩子：
 
-1. **Helm PreSync 钩子**：
-   - chart 中已配置 Helm PreSync 钩子，在部署期间运行数据库迁移。
-   - 钩子始终设置 `DISABLE_SCHEMA_UPDATE=false`，确保迁移可靠执行。
+```yaml title="values.yaml"
+migrationJob:
+  enabled: true
+  hooks:
+    helm:
+      enabled: false
+    argocd:
+      enabled: true
+```
 
-  在 ArgoCD 上为 `values.yaml` 设置的参考配置
-
-  ```yaml
-  db:
-    useExisting: true # use existing Postgres DB
-    url: postgresql://ishaanjaffer0324:... # url of existing Postgres DB
-  ```
-
-2. **LiteLLM Pod**：
-   - 在 LiteLLM Pod 配置中设置 `DISABLE_SCHEMA_UPDATE=true`，阻止它们运行迁移。
-
-   LiteLLM Pod 配置示例：
-   ```yaml
-   env:
-     - name: DISABLE_SCHEMA_UPDATE
-       value: "true"
-   ```
+即使 `migrationJob.enabled` 为 false，chart 也会在 serving Pod 上设置 `DISABLE_SCHEMA_UPDATE=true`。如果禁用了该 Job，请通过自己的发布流程执行迁移。参见[升级网关](./upgrade_guide.md)。
 
 ### 使用 prisma migrate deploy
 
-LiteLLM 默认在启动时运行 `prisma migrate deploy`，因此生产环境的数据库迁移无需任何配置即可跨版本处理。要完全禁止 Pod 运行迁移，按[通过 Helm PreSync 钩子执行迁移](#通过-helm-presync-钩子执行迁移)所述设置 `DISABLE_SCHEMA_UPDATE=true`。
+代理默认在启动时运行 `prisma migrate deploy`，除非设置了 `DISABLE_SCHEMA_UPDATE=true`。Helm chart 会在 serving Pod 上设置该标志，并用它的[部署钩子](#run-migrations-from-the-helm-presync-hook)执行迁移。
 
 :::info
 
@@ -471,11 +499,13 @@ migrate deploy 命令的行为：
 
 LiteLLM 发布迁移的方式：
 
-1. 新的迁移文件会写入我们的 `litellm-proxy-extras` 包。[查看全部](https://github.com/BerriAI/litellm/tree/main/litellm-proxy-extras/litellm_proxy_extras/migrations)
+1. 新的迁移文件会写入我们的 `litellm-proxy-extras` 包。[查看全部](https://github.com/BerriAI/litellm/tree/main/litellm/proxy-extras/litellm_proxy_extras/migrations)
 
 2. 核心 litellm pip 包升版并指向新的 `litellm-proxy-extras` 包。这确保旧版本的 LiteLLM 继续使用旧迁移。[查看代码](https://github.com/BerriAI/litellm/blob/52b35cd8093b9ad833987b24f494586a1e923209/pyproject.toml#L58)
 
 3. 升级到新版 LiteLLM 时，迁移文件会被应用到数据库。[查看代码](https://github.com/BerriAI/litellm/blob/52b35cd8093b9ad833987b24f494586a1e923209/litellm-proxy-extras/litellm_proxy_extras/utils.py#L42)
+
+迁移耗时与 Job 超时设置见[数据库迁移](https://docs.litellm.ai/docs/proxy/database_migrations)。部署顺序见[升级指南](./upgrade_guide.md)。
 
 ### 只读文件系统
 

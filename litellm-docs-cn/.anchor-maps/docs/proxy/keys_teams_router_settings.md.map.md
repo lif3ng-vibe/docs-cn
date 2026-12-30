@@ -6,6 +6,7 @@ Resolution Order: Key > Team > Global | 解析顺序：密钥 > 团队 > 全局 
 How to Configure Router Settings | 如何配置路由器设置 | 如何配置路由器设置
 Configuring Router Settings for Keys | 为密钥配置路由器设置 | 为密钥配置路由器设置
 Configuring Router Settings for Teams | 为团队配置路由器设置 | 为团队配置路由器设置
+Deployment Weights | 部署权重 | 部署权重
 Use Cases | 使用场景 | 使用场景
 Different Routing Strategies per Key | 不同密钥使用不同路由策略 | 不同密钥使用不同路由策略
 Team-Level Consistency | 团队级一致性 | 团队级一致性

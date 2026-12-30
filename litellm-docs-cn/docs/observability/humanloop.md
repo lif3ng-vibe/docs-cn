@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 的 Humanloop 提示词管理"
+sidebar_label: "Humanloop"
+description: "在 LiteLLM 中使用 Humanloop 提示词：从 Python SDK 或 AI 网关按 prompt_id 调用托管提示词并传入变量，并选择在哪里指定模型。"
+---
+
 import Image from '@theme/IdealImage';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';

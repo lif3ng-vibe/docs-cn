@@ -1,15 +1,21 @@
+---
+title: "LiteLLM 中的 Anthropic 工具输入示例"
+sidebar_label: "Anthropic 工具输入示例"
+description: "在工具定义中加入 input_examples，让 Claude 学会合法输入。LiteLLM 会替你添加 beta 请求头，并提供嵌套与格式化输入的示例。"
+---
+
 # Anthropic 工具输入示例
 
 为有效的工具输入提供具体示例，帮助 Claude 更好地理解如何使用你的工具。对于包含嵌套对象、可选参数或格式敏感输入的复杂工具，这一功能尤其有用。
 
 :::info
-工具输入示例是一项 beta 功能。LiteLLM 会自动检测带有 `input_examples` 字段的工具，并根据你使用的提供商添加相应的 beta 请求头：
+工具输入示例是一项 beta 功能。在 Anthropic API 与 Microsoft Foundry 上，LiteLLM 会检测带有 `input_examples` 字段的工具，并替你添加 beta 请求头：
 
 - **Anthropic API 与 Microsoft Foundry**：`advanced-tool-use-2025-11-20`
-- **Amazon Bedrock**：`advanced-tool-use-2025-11-20`（仅限 Claude Opus 4.5）
+- **Amazon Bedrock**：LiteLLM 不会添加这个请求头，请在 `/chat/completions` 上自行传入 `anthropic-beta: tool-examples-2025-10-29`（仅限 Claude Opus 4.5）
 - **Google Cloud Vertex AI**：不支持
 
-你无需手动指定 beta 请求头，LiteLLM 会自动处理。
+在 Bedrock 之外，你无需手动指定 beta 请求头，LiteLLM 会自动处理。
 :::
 
 ## 何时使用输入示例
@@ -255,7 +261,7 @@ print(response)
 - Claude Opus 4.1 (`claude-opus-4-1-20250805`)
 
 :::note
-在 Google Cloud Vertex AI 和 Amazon Bedrock 上，只有 Claude Opus 4.5 支持工具输入示例。
+在 Amazon Bedrock 上，只有 Claude Opus 4.5 支持工具输入示例。
 :::
 
 ## 最佳实践
@@ -390,10 +396,10 @@ LiteLLM 在以下兼容 Anthropic 的提供商上支持输入示例：
 
 - **Anthropic 标准 API**（`anthropic/{{anthropic}}`）✅
 - **Azure Anthropic / Microsoft Foundry**（`azure_ai/{{anthropic}}`）✅
-- **Amazon Bedrock**（`bedrock/invoke/anthropic.claude-opus-4-5-20251101-v1:0`）✅（仅限 Opus 4.5）
+- **Amazon Bedrock**（`bedrock/invoke/global.anthropic.claude-opus-4-5-20251101-v1:0`）✅（仅限 Opus 4.5，需使用下方的 beta 请求头）
 - **Google Cloud Vertex AI**（`vertex_ai/{{anthropic}}`）❌ 不支持
 
-当 LiteLLM 检测到带有 `input_examples` 字段的工具时，会自动添加 beta 请求头（`advanced-tool-use-2025-11-20`）。
+在 Anthropic API 与 Microsoft Foundry 上，当 LiteLLM 检测到带有 `input_examples` 字段的工具时，会自动添加 beta 请求头（`advanced-tool-use-2025-11-20`）。在 Bedrock 上，请向 `litellm.completion` 传入 `extra_headers={"anthropic-beta": "tool-examples-2025-10-29"}`；使用代理时，把同一个请求头设置在部署的 `litellm_params.extra_headers` 下并调用 `/chat/completions`。代理的 `/v1/messages` 路由目前在 Bedrock 上会丢弃这个请求头，因此 Anthropic SDK 与 Claude Code 客户端在该路由上会收到 400。没有这个请求头时，Bedrock 会返回 400（`Extra inputs are not permitted`）。裸 Opus 4.5 需要诸如 `global.` 之类的 inference profile 才能按需调用。
 
 ## 故障排查
 

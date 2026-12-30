@@ -64,37 +64,37 @@ import TabItem from '@theme/TabItem';
 
 ### 4. 输入名称
 
-为工具集起一个名称。建议挑一个描述性强的名字，因为智能体引用的就是这个名字。
+输入一个描述性强的 **Toolset Name**，并可选填 **Description**。编辑器左侧显示 **Available Tools**，右侧显示 **Your Toolset**。
 
-![输入工具集名称](https://colony-recorder.s3.amazonaws.com/files/2026-03-22/62b412e0-d38f-44c3-99e4-3693f1512f6a/ascreenshot_b678c7c988a04f8b887b0f54c4dd95a7_text_export.jpeg)
+![包含名称、描述与服务器分组的新建工具集编辑器](/img/mcp/toolset_editor_name.png)
 
-![工具集名称输入框](https://colony-recorder.s3.amazonaws.com/files/2026-03-22/ba5ebc95-cab7-470b-a7c9-21f12b9b01a3/ascreenshot_a602e982a2a44890a83dca64d61c38eb_text_export.jpeg)
+### 5. 查找并选择工具
 
-### 5. 添加第一个工具
+点击某个服务器分组展开其工具。可以勾选单个工具，也可以用服务器复选框选中该服务器已加载的全部工具。
 
-在下拉列表中选择一个 MCP 服务器，然后从该服务器中挑选想要纳入的工具。
+使用 **Search tools or servers...** 可按工具名称、工具描述或服务器名称匹配。搜索不区分大小写，并会自动展开匹配的分组。服务器名称匹配时显示该服务器的全部工具；否则每个分组只显示与搜索匹配的工具。
 
-![选择 MCP 服务器](https://colony-recorder.s3.amazonaws.com/files/2026-03-22/2aa5bcba-6414-42e3-9813-efb0a9078e32/ascreenshot_58fbff35ba654210a1b4dc5452aa6bd9_text_export.jpeg)
+搜索时，**Select all matching** 会把各服务器中匹配的工具全部加入，**Deselect all matching** 则只移除这些匹配的工具。服务器复选框同样只作用于该分组中匹配的工具。这些操作只对已加载的工具生效，因此请等加载指示结束后再操作，才能覆盖所有服务器。
 
-![从下拉列表中选择服务器](https://colony-recorder.s3.amazonaws.com/files/2026-03-22/4fd9cffb-d3ba-461a-8679-89f278bf67ad/ascreenshot_b61e9e85a51b494a8d09fe61198d63e1_text_export.jpeg)
+![搜索 build 工具并跨服务器选中匹配工具](/img/mcp/toolset_editor_search.png)
 
-![从服务器中选择工具](https://colony-recorder.s3.amazonaws.com/files/2026-03-22/60718e72-2062-494b-9a23-456992c88cbd/ascreenshot_7a1f8eeab30a4a05ba39c450e5458b78_text_export.jpeg)
+### 6. 检查所选工具
 
-### 6. 从第二个服务器添加工具
+**Your Toolset** 会列出所有已选工具，包括被当前搜索隐藏的工具。修改或清空搜索不会丢失这些选择。点击某个已选工具可将其移除，或点击 **Clear all** 清空全部选择（包括被隐藏的工具）。
 
-点击 **Add Tool**，换一个 MCP 服务器，再选择另一个工具。按需重复即可，工具可以来自任意多个服务器。
-
-![从第二个服务器添加工具](https://colony-recorder.s3.amazonaws.com/files/2026-03-22/f34e0600-cc74-4b18-8794-88d45f326144/ascreenshot_98834b14ab9343e39fb503e458d72b7c_text_export.jpeg)
-
-![选择第二个服务器](https://colony-recorder.s3.amazonaws.com/files/2026-03-22/75150368-2202-4da1-99f1-6f0620e9b133/ascreenshot_f94d0bc08ea147348a9cf021cce7d854_text_export.jpeg)
-
-![从第二个服务器中选择工具](https://colony-recorder.s3.amazonaws.com/files/2026-03-22/ed2cdf6e-025d-4d50-8b12-ed68745d5c51/ascreenshot_0c1c7f76524b46c5a056fda5e6956e2b_text_export.jpeg)
+一个工具集可以组合来自任意多个服务器的工具。
 
 ### 7. 创建工具集
 
 点击 **Create Toolset** 保存。
 
-![创建 Toolset](https://colony-recorder.s3.amazonaws.com/files/2026-03-22/021ca7b3-2d9a-49a0-8758-dae3dc3bcb4d/ascreenshot_14c6434e71114a6091e359a996f20e12_text_export.jpeg)
+## 编辑工具集
+
+在 **Toolsets** 标签页中，打开对应行的 **Open toolset actions** 菜单并选择 **Edit**。使用与新建时相同的搜索和选择控件，然后点击 **Save Changes**。
+
+已保存的工具即使当前不可用也保持选中状态。当选中的工具面板无法找到它们时，会标注 **server not found**（服务器已不存在）、**server unreachable**（工具无法加载）或 **tool not found**（服务器响应中没有该工具）。这些标注不会把工具从已保存的选择中移除；如果某个工具已不属于该工具集，请手动移除。
+
+![编辑工具集时选中面板中的不可用工具](/img/mcp/toolset_editor_unavailable.png)
 
 ---
 

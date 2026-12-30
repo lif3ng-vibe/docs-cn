@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 上的 Poe API：Python SDK 与网关"
+sidebar_label: "Poe"
+description: "通过 LiteLLM Python SDK 或 AI 网关访问 Quora Poe 上的 100 多个模型（含 GPT 与 Claude 系列），支持流式、工具与 response_format。"
+---
+
 # Poe
 
 ## 概览

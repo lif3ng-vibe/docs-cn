@@ -1,1 +1,1 @@
-Google Secret Manager | Google Secret Manager | google-secret-manager
+Store virtual keys | 存储虚拟密钥 | 存储虚拟密钥

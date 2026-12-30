@@ -1,10 +1,10 @@
 # 安全最佳实践
 
-安全是 LiteLLM 的头等大事。生产环境与企业部署请采用以下实践。如需对照 2026 年 OWASP LLM Applications Top 10 逐项查看各防护措施（包括每项措施的局限），参见 [OWASP LLM Top 10 映射](./security_owasp_llm_top10)。
+请用这份清单加固生产环境与企业级的 LiteLLM 部署。本页只覆盖上线中的安全部分；容量规划（sizing）、worker、Redis、数据库调优与迁移等内容，请配合[生产环境最佳实践](./prod)逐步完成。如需对照 2026 年 OWASP LLM Applications Top 10 逐项查看各防护措施（包括每项措施的局限），参见 [OWASP LLM Top 10 映射](./security_owasp_llm_top10)。
 
 ## 1. 监控安全邮件并及时升级
 
-留意 LiteLLM 企业版（Enterprise）账户关联的邮箱，及时获取 CVE 警报与安全更新。对于较大或重要的安全更新，LiteLLM 会在公开披露前 7 天邮件通知企业版客户。请利用这段窗口期测试并部署更新版本，遇到升级问题可直接回复邮件反馈。
+留意 LiteLLM 企业版（Enterprise）账户关联的邮箱，及时获取 CVE 警报与安全更新。对于最严重的漏洞，LiteLLM 有时会在公开披露之前，先在其[私有容器镜像仓库](https://docs.litellm.ai/docs/enterprise/private_registry)中发布保密修复版本。如果你有访问权限，请利用这段时间测试并部署更新版本，遇到升级问题可直接回复邮件反馈。
 
 请确保这些邮件能同时送达安全团队与平台团队。
 
@@ -65,7 +65,7 @@ general_settings:
 
 ## 5. 限制网络访问
 
-尽可能把 LiteLLM 网关部署在私有网络中，只暴露客户端需要的路由。部署前先检查[公开路由设置](./public_routes)。
+不要把 LiteLLM 网关暴露在公共互联网上。把它部署在私有网络（VPC 或 VNet）中，置于内部负载均衡器、私有入口或 VPN 之后，只有你的应用、CI 运行器和授权运维人员能够访问；同时把 PostgreSQL 和 Redis 放在没有公共端点的私有子网里。如果外部客户端必须访问网关，请在前面加一层强制 IP 白名单或 mTLS 的反向代理或 API 网关，在入口处或用[公开路由设置](./public_routes)限制暴露的路由，并把管理界面（Admin UI）与管理端点从公共边缘移开。私有网络参考架构参见[云上部署](./deploy/cloud/overview)。
 
 客户端到网关、网关到提供商的流量都应使用 TLS。保持证书校验开启；如果你的组织使用私有 CA，请配置[自定义 CA bundle](../guides/security_settings)。
 
@@ -103,15 +103,14 @@ general_settings:
 
 ## 9. 在生产环境禁用 API 文档
 
-默认情况下，代理在 `/` 提供 Swagger UI，在 `/redoc` 提供 ReDoc，在 `/openapi.json` 提供原始 OpenAPI schema，且均无需认证。安全扫描器会将其视为侦察面，因为它列出了全部路由和请求 schema。生产环境中应把三者全部禁用：
+默认情况下，代理在 `/` 提供 Scalar API 参考文档，在 `/openapi.json` 提供原始 OpenAPI schema，且均无需认证。如果不想暴露路由列表与请求 schema，生产环境中应将两者都禁用：
 
 ```env
 NO_DOCS="True"
-NO_REDOC="True"
 NO_OPENAPI="True"
 ```
 
-每个变量各控制一个入口，只设 `NO_DOCS` 时 `/redoc` 和 `/openapi.json` 仍然可读；三个都要设置，然后重启代理。之后 `/redoc` 和 `/openapi.json` 返回 404，`/` 只返回简单的 `"LiteLLM: RUNNING"` 状态字符串，推理和管理路由则不受影响。各入口对应的变量，以及不禁用而是把文档挪到其他路径的做法，参见[限制所有 API 文档](./configs#生产隔离网络部署下禁用全部-api-文档)。
+只设 `NO_DOCS` 时 `/openapi.json` 仍然可读。两个变量都要设置，然后重启代理。之后 `/openapi.json` 返回 404，`/` 返回 `"LiteLLM: RUNNING"` 状态字符串。推理和管理路由则不受影响。参见[限制所有 API 文档](./configs#生产隔离网络部署下禁用全部-api-文档)。
 
 ## 10. 限制文件上传
 

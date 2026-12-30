@@ -199,6 +199,32 @@ curl -X POST "https://litellm.example.com/internal_tools/mcp" \
 
 断言的读取结果按进程缓存，时长为 `MCP_SSO_ASSERTION_CACHE_TTL_SECONDS`（默认 60 秒），因此某个 pod 上新完成的 SSO 登录，最迟一个 TTL 内就会对其他 pod 可见。
 
+### 哪些 SSO 登录会捕获断言
+
+断言就是 UI 或 CLI 登录时 IdP 令牌响应里的 `id_token`，因此凡是走 OIDC 令牌端点的登录都会捕获一个：Microsoft Entra（`MICROSOFT_CLIENT_ID`）、Google（`GOOGLE_CLIENT_ID`）以及通用 OIDC（`GENERIC_CLIENT_ID`）。只有注册了至少一个 `auth_type: oauth2_id_jag` 的 MCP 服务器时，网关才会保留它。SAML 没有 `id_token`，因此纯 SAML 部署无法使用取自存储的主体，所有取自存储的调用都会返回 `412`；代理会在启动时和每次登录时各记录一次这一缺口。
+
+存储的 `id_token` 按 IdP 自己的周期过期，在 Entra 和 Google 上大约一小时。LiteLLM 会用随之捕获的刷新令牌（refresh token）续期，并兑换到登录时所用的同一个客户端（Microsoft、Google 或通用客户端及其令牌端点）。只有登录时申请了刷新令牌，IdP 才会签发。只要注册了至少一个 `oauth2_id_jag` 服务器，Microsoft 登录会附加 `offline_access` scope，Google 登录会发送 `access_type=offline` 与 `prompt=consent`，于是 IdP 会返回刷新令牌，用户也只会看到一次离线访问授权页。在服务器注册之前就登录过的用户，其断言没有附带刷新令牌，过期后必须重新登录。通用 OIDC 只有在 `GENERIC_SCOPE` 包含 `offline_access` 时才会申请。
+
+### 以 SAML SSO 作为请求方应用
+
+当 LiteLLM SSO 走 SAML 时，登录没有 `id_token`。LiteLLM 会保留已验证响应中签名的 `<saml:Assertion>`（base64url 编码），并在第一段以 `subject_token_type=urn:ietf:params:oauth:token-type:saml2`（RFC 8693）提交它。MCP 服务器配置无需为此改动。`subject_token_type` 保持默认值即可，因为存储的断言自带类型；第一段使用的 `client_id` 与 `client_private_key` 也与 OIDC 情况相同：
+
+```text title="以 SAML 主体执行第一段" showLineNumbers
+POST /oauth2/v1/token
+grant_type=urn:ietf:params:oauth:grant-type:token-exchange
+requested_token_type=urn:ietf:params:oauth:token-type:id-jag
+subject_token=<base64url saml:Assertion>
+subject_token_type=urn:ietf:params:oauth:token-type:saml2
+audience=<resource authorization server identifier>
+scope=<scopes>
+client_assertion_type=urn:ietf:params:oauth:client-assertion-type:jwt-bearer
+client_assertion=<private_key_jwt>
+```
+
+SAML 断言只在它的 `NotOnOrAfter` 之前可用，多数 IdP 把它设为几分钟，而且 SAML 没有自己的刷新令牌。使用默认的 `id_jag_subject_source: login_assertion` 时，超过这一时点之后的调用会像 OIDC 断言过期一样返回 `412`，用户需要重新通过 LiteLLM SSO 登录。
+
+不接受在 ID-JAG 交换中直接使用 `saml2` 主体的 IdP（Okta 就是其中之一）需要走两步路线。设置 `id_jag_subject_source: refresh_token` 后，LiteLLM 会在 SSO 登录、断言仍有效时把它兑换成刷新令牌（`requested_token_type=urn:ietf:params:oauth:token-type:refresh_token`、`scope=openid offline_access`），把该令牌加密后与断言一起存储，有效期沿用 IdP 返回的值，并在第一段以 `subject_token_type=urn:ietf:params:oauth:token-type:refresh_token` 提交。登录时的兑换以服务器的 IdP 客户端身份认证，因此该模式下所有服务器共用同一个 `client_id` 与 `token_exchange_endpoint`。[LiteLLM 作为请求方应用](./proxy/id_jag/requesting_app.md#okta-configure-sso)中的 Okta 演练给出了完整配置，其[故障排查表](./proxy/id_jag/requesting_app.md#故障排查)涵盖了 SAML 主体的 `invalid_grant` 与多客户端警告。
+
 ## 连接时的凭证错误
 
 在 `/internal_tools/mcp` 或 `/mcp/internal_tools` 这类单服务器路由上，LiteLLM 会在打开 MCP 会话之前先解析 ID-JAG 凭证，因此失败会以客户端能够处理的 HTTP 状态码返回，而不是表现为一个看起来没有任何工具的会话。这个预检针对的是存储来源的流程（不带 `Authorization` 头），下表中的失败正是在调用任何授权服务器之前就判定的。

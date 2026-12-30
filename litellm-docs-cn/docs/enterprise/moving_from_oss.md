@@ -46,7 +46,7 @@ description: 将开源版 LiteLLM 网关升级为 LiteLLM 企业版。镜像、c
 
 ### 6. 邀请团队之前先设置预算
 
-为每个团队设置预算，并开启软预算告警（soft budget alerts），让团队在触及上限之前先收到邮件提醒。参见[预算与速率限制](../proxy/users.md)、[团队预算](../proxy/team_budgets.md)和[软预算告警](../proxy/ui_team_soft_budget_alerts.md)。
+为每个团队设置预算，并开启软预算告警（soft budget alerts），让团队在触及上限之前先收到邮件提醒。参见[预算](../proxy/budgets.md)、[团队预算](../proxy/team_budgets.md)和[软预算告警](../proxy/budget_alerts.md#team-soft-budget-alerts)。
 
 ## 后续步骤
 

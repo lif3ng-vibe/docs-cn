@@ -6,7 +6,7 @@
 
 对于对话、补全、嵌入与 responses 接口，`input_cost_per_second` 和 `output_cost_per_second` 仍作为旧版别名被接受。`cost_per_second` 优先级最高，其次是 `input_cost_per_second`，再次是 `output_cost_per_second`；最终采用的费率只收取一次，不会叠加。语音转写、语音与视频场景则继续使用 `input_cost_per_second` 和 `output_cost_per_second`。
 
-`cost_per_second` 需要 v1.105.0 及以上版本；更早的版本请使用 `input_cost_per_second`。
+`cost_per_second` 在 <SinceVersion v="1.105.0" /> 及以上版本可用；更早的版本请使用 `input_cost_per_second`。
 
 ```python
 # !uv add boto3 

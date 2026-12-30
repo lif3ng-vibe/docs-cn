@@ -7,3 +7,4 @@ Stop storing Spend Logs in DB | 停止在数据库中存储花费日志 | 停止
 Choose which metadata fields are stored | 选择存储哪些元数据字段 | 选择存储哪些元数据字段
 Automatically Deleting Old Spend Logs | 自动删除旧的花费日志 | 自动删除旧的花费日志
 What gets logged? | 记录了哪些内容？ | 记录了哪些内容
+Turn off prompt storage for a key or team | 为单个密钥或团队关闭提示词存储 | 为单个密钥或团队关闭提示词存储

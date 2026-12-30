@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 的 FOCUS 成本导出：S3 与 GCS"
+sidebar_label: "Focus 导出（实验性）"
+description: "把 LiteLLM AI 网关的用量以 FinOps FOCUS 格式导出到 S3 或 GCS 存储桶，通过环境变量与 config.yaml 配置（实验性）。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
@@ -9,9 +15,21 @@ Focus 格式导出仍在积极开发中，目前视为实验性能力。
 请将本集成视为预览版，遇到问题或有建议请反馈，帮助我们打磨并稳定这套流程。
 :::
 
-LiteLLM 可以按 [FinOps FOCUS 格式](https://focus.finops.org/focus-specification/v1-2/)输出用量数据，并把产物（如 Parquet 文件）推送到 Amazon S3 或 Google Cloud Storage 等目的地。这样下游的成本分析工具就能直接从 LiteLLM 摄取一份标准化数据集。
+LiteLLM 可以按 [FinOps FOCUS 格式](https://focus.finops.org/)输出用量数据，并把产物（如 Parquet 文件）推送到 Amazon S3 或 Google Cloud Storage 等目的地。这样下游的成本分析工具就能直接从 LiteLLM 摄取一份标准化数据集。
 
-输出该数据集时，LiteLLM 当前遵循 FinOps FOCUS v1.2 规范。
+这份实验性导出遵循 [FOCUS 1.5 候选版本的 Cost and Usage 数据集](https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/tree/v1.5-cr/specification/datasets/cost_and_usage)。
+
+## 导出列与请求计量
+
+`ServiceProviderName` 与 `HostProviderName` 取代了 `ProviderName` 与 `PublisherName`，二者都填 LiteLLM 的提供商名称。`InvoiceIssuerName` 仍然可用。
+
+`PrincipalId` 标识用户。`CredentialId` 存放的是已存储的哈希 API 密钥，不是发起请求的那把密钥。`RequesterDetails` 是一个 JSON 数组：存在用户 ID 时带一个 Principal 条目，存在凭据 ID 时带一个 Credential 条目。已知用户邮箱与密钥别名会提供描述性属性，未知属性则省略。两个 ID 都不存在时该列为 null。
+
+每一行对应一个按天、按密钥 / 模型的请求计量。行不会按 token 方向或缓存动作拆分，因为按天汇总的花费已把它们各自的成本合并在一起。`PricingQuantity` 与 `ConsumedQuantity` 都填请求次数；`PricingUnit` 与 `ConsumedUnit` 为 `Requests`。
+
+`SkuId` 是 LiteLLM 定义的稳定标识，形如 `provider/model`。`SkuPriceId` 在其后追加 `/requests`，标识的是合并后的请求计量，而不是单个 token 价格。这些 ID 不含账号标识或价格金额，提供商或模型未知时为 null。`SkuPriceDetails` 是一个 JSON 对象，带 FOCUS 定义的 `ModelId` 属性，取值为模型名。`SkuPriceId` 为 null 时它也为 null，且不含 `TokenDirection` 或 `TokenCacheAction`。
+
+Vantage 目的地会在上传前移除其支持白名单之外的列，包括 SKU 与请求方详情相关的列。
 
 ## 概览
 

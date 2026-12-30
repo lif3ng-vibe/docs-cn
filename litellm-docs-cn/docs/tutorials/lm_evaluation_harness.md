@@ -114,9 +114,9 @@ try:
 
 由于 LiteLLM 提供 OpenAI 兼容的代理，`-t` 和 `-m` 无需改动
 `-t` 保持为 openai
-`-m` 保持为 gpt-3.5
+`-m` 保持为 `gpt-3.5-turbo`，因为 FastEval 的 `openai` 类型只接受以 `gpt-3.5-turbo` 或 `gpt-4` 开头的模型名。代理会用它启动时所配的模型应答，所以这个名字不会真正发给 OpenAI。
 
-```shell
+```shell keep-model-ids
 ./fasteval -b human-eval-plus -t openai -m gpt-3.5-turbo
 ```
 

@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 的 MLflow 追踪：Python SDK 与网关"
+sidebar_label: "MLflow"
+description: "从 Python SDK 或 AI 网关把 LiteLLM 调用追踪到 MLflow，包括工具调用与评估，并把追踪记录导出到 OpenTelemetry 收集器。"
+---
+
 import Image from '@theme/IdealImage';
 
 # MLflow

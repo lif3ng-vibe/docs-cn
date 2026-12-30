@@ -1,3 +1,9 @@
+---
+title: "LiteLLM AI 网关上的 Pangea 防护栏"
+sidebar_label: "Pangea"
+description: "在 LiteLLM AI 网关上用 Pangea AI Guard 的 recipe 拦截提示注入、PII 与有害内容，输入与输出分别使用不同的 recipe。"
+---
+
 import Image from '@theme/IdealImage';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';

@@ -1,3 +1,9 @@
+---
+title: "Langfuse 追踪接入 LiteLLM：配置指南"
+sidebar_label: "Langfuse"
+description: "把 LiteLLM 的追踪数据从 Python SDK 或 AI 网关发送到 Langfuse，按请求设置 trace ID、用户 ID、标签与元数据，并对消息脱敏。"
+---
+
 import Image from '@theme/IdealImage';
 
 # Langfuse
@@ -14,6 +20,8 @@ Langfuse（[GitHub](https://github.com/langfuse/langfuse)）是一个开源的 L
 :::tip[推荐：使用 OpenTelemetry v2]
 
 对于 Langfuse v3 与 v4，我们推荐使用 [OpenTelemetry v2 指南](./opentelemetry_v2#2-send-traces-to-a-specific-tool-presets)中的 `langfuse_otel` 预设。它能带来更好的 span 质量、更低的延迟，以及原生的 OpenTelemetry 语义。
+
+还在用基于 SDK 的 `langfuse` 回调？请先读 [Langfuse SDK 迁移到 OpenTelemetry v2 指南](./langfuse_to_otel_v2_migration)，了解摄取成本、服务器兼容性以及内容捕获与元数据的变化。除非你需要在 Langfuse 里看到完整请求树，否则请用 `llm_only`。
 
 下方的 SDK 回调（`langfuse`）需要 Langfuse Python SDK v4（`langfuse>=4.7,<5`）。它通过 LiteLLM 自身的 OpenTelemetry 管道把追踪记录导出到 Langfuse 的 OTLP 端点，因此追踪记录近乎实时地出现；SDK 的 REST 客户端只用于提示词管理与凭据校验。批量大小与提示词缓存 TTL 可通过 `LANGFUSE_FLUSH_AT` 与 `LANGFUSE_PROMPT_CACHE_DEFAULT_TTL_SECONDS` 调整（见[配置项说明](../proxy/config_settings)）。
 
@@ -46,7 +54,7 @@ uv add "langfuse>=4.7,<5" litellm
 ### 快速开始
 只需 2 行代码，即可通过 Langfuse 立即记录**横跨所有提供商**的响应：
 
-<a target="_blank" href="https://colab.research.google.com/github/BerriAI/litellm/blob/main/cookbook/logging_observability/LiteLLM_Langfuse.ipynb">
+<a target="_blank" href="https://colab.research.google.com/github/BerriAI/litellm/blob/89a6b5fbb26b632ef0faf633b0d3cf317d73deaa/cookbook/logging_observability/LiteLLM_Langfuse.ipynb">
   <img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/>
 </a>
 
@@ -201,6 +209,50 @@ curl --location --request POST 'http://0.0.0.0:4000/chat/completions' \
 ```
 
 
+#### `langfuse_otel` 的 Trace ID
+
+<SinceVersion v="1.113.0" />
+
+通过 `langfuse_otel` 发送的调用，只要以同一条追踪命名，就会归入同一条 Langfuse 追踪记录。属于该追踪的每次调用，都要在 `metadata` 或 `litellm_metadata` 里传相同的 `trace_id`，或在请求头里传相同的 `langfuse_trace_id`：
+
+```shell
+curl --location 'http://0.0.0.0:4000/chat/completions' \
+    --header 'Content-Type: application/json' \
+    --header "Authorization: Bearer $LITELLM_API_KEY" \
+    --data '{
+    "model": "gpt-4o",
+    "messages": [{"role": "user", "content": "what llm are you"}],
+    "metadata": {"trace_id": "0af76519-16cd-43dd-8448-eb211c80319c"}
+}'
+```
+
+当请求以多种方式命名追踪时，以列表中靠前的为准。
+
+未设置 `LITELLM_OTEL_V2` 时：
+
+1. 有效的 W3C `traceparent` 请求头。
+2. `metadata` 中的 `existing_trace_id`，或 `langfuse_existing_trace_id` 请求头。调用会直接并入该追踪，不重命名。
+3. `langfuse_trace_id` 请求头。
+4. `x-litellm-trace-id` 请求头。
+5. `metadata` 或 `litellm_metadata` 中的 `trace_id`。
+
+设置 `LITELLM_OTEL_V2=true` 时：
+
+1. 正确的 W3C `traceparent` 请求头。
+2. `langfuse_trace_id` 请求头。
+3. `metadata` 或 `litellm_metadata` 中的 `trace_id`。如果 `/v1/responses` 或 `/v1/messages` 请求两者都传了，`litellm_metadata` 优先，因为 `metadata` 是提供商自身的字段。
+
+在 V2 上 `x-litellm-trace-id` 不能用来命名追踪：它是整个客户端会话共用的一个 ID，会把该会话的所有调用合并成一条追踪。`existing_trace_id` 在 V2 上同样不生效，因为请求会变成追踪的第二个根，Langfuse 会重命名该追踪。传了它的请求会各自获得自己的追踪。代理在首次遇到时记录一条警告。
+
+- ID 的规范化方式与 `langfuse` 回调一致（转小写、去连字符）；如果不是 UUID 或 32 位十六进制字符，会被哈希成 32 位十六进制字符。Langfuse 中显示的 trace ID 是规范化后的形式。
+- 希望各自成为独立追踪的每个工作单元，都要传不同的 `trace_id`。复用同一个值（例如常量）的调用会被合并成一条追踪。
+- 设置 `LITELLM_OTEL_V2=true` 后，这在所有代理端点（`/v1/chat/completions`、`/v1/responses`、`/v1/messages` 及其余全部）上都生效，适用于在代理 `max_request_size_mb` 与 16MB 限制以内的 JSON、表单或文本请求体，也适用于通过 Python SDK 发起的调用。二进制请求体（如音频）不会被读取，因此请务必用 `langfuse_trace_id` 请求头来命名追踪。
+- 设置 `LITELLM_OTEL_V2=true` 后，整个请求（包括它的鉴权与路由 span）都属于 Langfuse 中被命名的那条追踪。其他 OpenTelemetry 导出器与 `traceresponse` 响应头仍使用请求最初的 trace ID，这些导出器也不会拿到新的 span 属性。发往 Langfuse 的所有 span 都会链接到该追踪里的同一个 span。
+- 设置 `LITELLM_OTEL_V2=true` 后，代理会提前读取请求体以提取 trace ID。提前读取在每个 worker 上同时最多持有 64MB 请求体，并且最多等待 10 秒。超出任一上限的请求会获得自己的追踪，Langfuse 中的根 span 会带上 `litellm.otel.trace_id_skipped` 属性，说明代理为何没有使用该 trace ID。每个上限首次被超出时代理会记录一条警告。
+- 未设置 `LITELLM_OTEL_V2` 且配置了 `otel` 回调时，`otel` 导出器会保留请求自身的追踪，Langfuse 中的每次调用都会链接到导出器中它的请求 span。
+- 会话请求头（如 `x-litellm-session-id`）不能命名追踪。这些调用属于同一会话，但各自有各自的追踪。未设置 `LITELLM_OTEL_V2` 时，会话头还会顶替请求体里传的 `trace_id`（与 `langfuse` 回调的行为相同）。因此如果你在传会话头，就必须再传一个 `langfuse_trace_id` 请求头。
+- 更早的版本只是把 `trace_id` 写成 span 属性，或者在 `LITELLM_OTEL_V2=true` 时完全省略它，因此每次调用都进入各自的追踪。
+
 #### Trace 与 Generation 参数
 
 ##### Trace 专属参数
@@ -346,9 +398,21 @@ chat(messages)
 
 把 `mask_input` 设为 `True` 会屏蔽本次调用的输入，使其不被记录。
 
-把 `mask_output` 设为 `True` 会屏蔽本次调用的输出，使其不被记录。
+把 `mask_output` 设为 `True` 会把该调用记录的输出替换为 `redacted-by-litellm`。
 
 请注意：如果你正在续接一条已有追踪，并把 `update_trace_keys` 设为包含 `input` 或 `output`，同时设置了对应的 `mask_input` 或 `mask_output`，那么该追踪已有的 input 与/或 output 会被替换为脱敏后的消息。此行为仅在 `langfuse_enable_update_trace_keys` 开启时生效。
+
+### 图片与其他 Base64 媒体
+
+<SinceVersion v="1.113.0" />
+
+`langfuse` 回调会像 Langfuse SDK 那样，把追踪中的 base64 媒体上传到 Langfuse 媒体存储，并在原位置存一个短引用。它覆盖追踪的输入、输出与元数据中的 data URI，包括 OpenAI 的 `image_url`、Anthropic 与 Vertex 的 base64 块，以及 Gemini 的 `inline_data` 部分。之后你在 Langfuse UI 里打开追踪时，文件会从媒体存储加载。无需任何设置。
+
+自托管的 Langfuse 需要为此准备媒体存储桶，参见 [Langfuse 自托管指南](https://langfuse.com/self-hosting/deployment/infrastructure/blobstorage)。当 Langfuse 没有媒体存储桶或上传失败时，追踪仍会保留引用但文件缺失，LiteLLM 会记录一条警告，指出是哪个媒体与哪条追踪。
+
+上传在后台进行，不会拖延请求。等待上传的媒体保存在内存中，每个 worker 上的每套 Langfuse 凭据最多占用 `LANGFUSE_MEDIA_QUEUE_MAX_BYTES`（默认 100 MB）。队列满时，新的媒体会被跳过并记录同样的警告，直到更早的上传完成。
+
+`langfuse_otel` 回调与 OpenTelemetry v2 的 Langfuse 路径会内联发送媒体，不做上传。
 
 ## 故障排查与常见错误
 ### 数据没有记录到 Langfuse？

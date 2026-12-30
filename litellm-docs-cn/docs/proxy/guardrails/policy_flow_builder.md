@@ -1,3 +1,8 @@
+---
+title: "LiteLLM 的防护栏策略流程构建器"
+sidebar_label: "Policy Flow Builder"
+description: "用 LiteLLM 的策略流程构建器把防护栏串联成有序步骤，自行决定通过、失败或出错时各自执行什么，并支持回退与重试。"
+---
 # Policy Flow Builder
 
 Policy Flow Builder（策略流程构建器）让你能够设计带有**条件执行**能力的防护栏（guardrails）流水线（pipeline）。各防护栏不再彼此独立运行，而是串联成有序的步骤，由你控制每个防护栏在**通过**、**未通过策略检查**（内容干预）或遭遇**技术错误**（如超时、提供商不可达、防护栏缺失）时分别作何处理。
@@ -44,7 +49,7 @@ Policy Flow Builder（策略流程构建器）让你能够设计带有**条件�
 
 ### 步骤动作
 
-对每一步，你要为 **pass**、**fail** 以及（可选的）**error** 各指定一个动作。可用取值为 `next`、`allow`、`block`、`modify_response`。
+对每一步，你要为 **pass**、**fail** 以及 **（可选的）error** 各指定一个动作。可用取值为 `next`、`allow`、`block`、`modify_response`。
 
 | 动作 | 说明 |
 |--------|-------------|
@@ -264,7 +269,7 @@ policies:
 当你希望 **API/基础设施问题**与**内容策略**违规采取不同处理时，使用 **`on_error`**。
 
 - **`on_fail`**：防护栏对内容**干预**时触发（如有毒内容、检测到 PII）。
-- **`on_error`**：步骤以 **error** 告终时触发（超时、连接失败、防护栏未加载等）。若省略 `on_error`，**error** 结果沿用 **`on_fail`**。
+- **`on_error`**：步骤以 **error** 告终时触发（超时、连接失败、防护栏未加载等）。若省略 `on_error`**，error** 结果沿用 **`on_fail`**。
 
 示例：内容不佳时拦截；但如果主扫描器宕机，则回退到第二个防护栏，而不是拦截所有请求：
 

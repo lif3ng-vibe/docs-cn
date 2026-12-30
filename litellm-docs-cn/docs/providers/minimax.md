@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 上的 MiniMax API：对话、语音与视频"
+sidebar_label: "MiniMax"
+description: "以 Anthropic 或 OpenAI 格式与 MiniMax-M2.1 对话，支持思考模式与工具；用 speech-2.6-hd 文本转语音，用 MiniMax-H3 生成视频。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
@@ -382,6 +388,16 @@ response = litellm.completion(
 print(f"Cost: ${response._hidden_params.get('response_cost', 0)}")
 ```
 
+## 最新模型别名
+
+<SinceVersion v="1.109.0" />
+
+`minimax/<家族名>-latest` 形式的名称会跟随模型家族演进——当 LiteLLM 把家族指向更新的模型时，你的应用始终保留同一个模型字符串。可以像其他任何 MiniMax 模型名一样使用它们。LiteLLM 会把当前目标模型发给 MiniMax，并按该模型的价格计费。别名的工作原理与全部提供商的完整清单见 [Latest model aliases](https://docs.litellm.ai/docs/model_latest_aliases)。
+
+| 别名 | 模型家族 |
+| --- | --- |
+| `minimax/minimax-latest` | MiniMax |
+
 ## MiniMax - 文本转语音（TTS）
 
 ### 快速上手
@@ -637,3 +653,86 @@ except Exception as e:
 | bitrate | int | MP3 比特率：64000、128000、192000、256000 | 128000 |
 | channel | int | 声道数：1（单声道）或 2（立体声） | 1 |
 | output_format | string | 输出格式："hex" 或 "url"（url 返回的链接 24 小时内有效） | hex |
+
+## MiniMax - 视频生成
+
+<SinceVersion v="1.107.0" />
+
+MiniMax-H3 与 MiniMax-H3-Max 以异步任务方式运行在 MiniMax 的 V2 视频任务 API 上。`video_generation` 会立即返回任务 id；轮询 `video_status` 直到它报告 `completed`，再用 `video_content` 下载 mp4。在此之前调用 `video_content` 会返回 400，说明视频仍在处理中。
+
+更早的版本会返回 500，声称 minimax 不支持视频生成。
+
+```python showLineNumbers title="MiniMax Video Generation"
+import os
+import time
+from litellm import video_content, video_generation, video_status
+
+os.environ["MINIMAX_API_KEY"] = "your-api-key"
+
+video = video_generation(
+    model="minimax/MiniMax-H3",
+    prompt="A paper boat drifting down a rain-soaked city gutter",
+    seconds="5",
+    size="1280x720",
+)
+
+while video.status not in ("completed", "failed", "cancelled"):
+    time.sleep(20)
+    video = video_status(video_id=video.id)
+
+if video.status == "completed":
+    with open("video.mp4", "wb") as f:
+        f.write(video_content(video_id=video.id))
+```
+
+`seconds` 设置时长，`size` 设置宽高比，因此 `1280x720` 会以 `16:9` 发送。你也可以直接传 `ratio`。`resolution` 选择输出档位：MiniMax-H3 上是 `768P`（默认）或 `2K`，MiniMax-H3-Max 上是 `480P` 或 `768P`。不传 `seconds` 时任务运行 5 秒；纯文本、不带 `size` 或 `ratio` 的请求按 16:9 运行。MiniMax 接受 16:9、4:3、1:1、3:4、9:16、21:9 和 `adaptive`，因此 `1792x1024`（7:4）这样的 `size` 会得到 MiniMax 的 400。MiniMax-H3 支持 4 到 15 秒，MiniMax-H3-Max 支持 5 到 15 秒。
+
+图生视频时，把首帧作为 `input_reference` 传入，可以是 URL，也可以是文件（打开的文件、字节，或 `(filename, file, content_type)` 元组）。参考素材生成视频时，改为在 `content` 中传 MiniMax 的 `image_url` 与 `audio_url` 项，每项的 `role` 为 `reference_image` 或 `reference_audio`。MiniMax 不接受参考素材与首帧同时出现。
+
+请求的文本永远来自 `prompt`，因此 `content` 中的文本项会被拒绝。实现了 `apply_guardrail` 的防护栏（如 `litellm_content_filter`）会扫描该 `prompt`，其他防护栏钩子则可能不扫描 `/v1/videos` 请求，而且没有任何防护栏会扫描图像与音频参考素材。
+
+视频调用同样会读取 `MINIMAX_API_BASE`。如果你按 `/v1/messages` 一节导出的是 `/anthropic/v1/messages` URL，视频调用会返回 404，请把它设为对两者都适用的 `https://api.minimax.io/anthropic`，或只在视频调用上传 `api_base="https://api.minimax.io/v1"`。
+
+以下请求会返回 400，而不会到达 MiniMax：
+
+- 参考视频输入（`content` 中的 `video_url` 项），因为 MiniMax 要在任务创建之后才按其时长计费
+- remix，因为 MiniMax 的重新生成只是把已完成的 768P 任务放大到 2K，并忽略提示词
+- Python SDK 中带 `after` 或 `order="asc"` 的 `video_list`，因为 MiniMax 按页码分页且最新优先。要取后续页面请传 `extra_query={"page_num": 2}`
+- Python SDK 中 `variant` 不是 `video` 的 `video_content`，因为 MiniMax 只提供 mp4
+- 模型没有对应价格的 `resolution`，例如 MiniMax-H3 上的 `480P`，除非开启了 `drop_params`（此时会改发 768P 默认值）
+- MiniMax 无法满足的任何其他参数，例如 `seed`、`n`、`quality` 或 `negative_prompt`，除非开启了 `drop_params`
+
+花费在创建时按该模型在发送给 MiniMax 的分辨率上的每秒费率记入日志，外加超出 MiniMax 免费额度的每张输入图像（MiniMax-H3 免费额度为 5 张，MiniMax-H3-Max 为 2 张）。
+
+要在代理上提供这些模型，添加一个部署并调用 `/v1/videos`：
+
+```yaml showLineNumbers title="config.yaml"
+model_list:
+  - model_name: minimax-h3
+    litellm_params:
+      model: minimax/MiniMax-H3
+      api_key: os.environ/MINIMAX_API_KEY
+```
+
+```bash showLineNumbers title="Video generation via Proxy - cURL"
+curl http://localhost:4000/v1/videos \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer $LITELLM_API_KEY" \
+  -d '{
+    "model": "minimax-h3",
+    "prompt": "A paper boat drifting down a rain-soaked city gutter",
+    "seconds": "5",
+    "size": "1280x720"
+  }'
+
+curl http://localhost:4000/v1/videos/$VIDEO_ID \
+  -H "Authorization: Bearer $LITELLM_API_KEY"
+
+curl http://localhost:4000/v1/videos/$VIDEO_ID/content \
+  -H "Authorization: Bearer $LITELLM_API_KEY" \
+  -o video.mp4
+```
+
+代理的 `/content` 路由总是返回 mp4，因为它不读取 `variant`。成本映射把这两个模型都标记为 `video_generation`，因此对这两个部署的代理健康检查会真实生成一段 5 秒的视频，MiniMax 会对它计费。开启 `background_health_checks` 时，请在该部署的 `model_info` 中设置 `disable_background_health_check: true`。
+
+要列出你的 MiniMax 任务，从 Python SDK 调用 `litellm.video_list(custom_llm_provider="minimax")`。MiniMax 不返回游标，因此 `has_more` 恒为 `false`，后续页面要通过 `extra_query={"page_num": N}` 获取。在代理上，`GET /v1/videos?custom_llm_provider=minimax` 只返回第一页（最新优先），并忽略 `after`、`order`、`limit` 和 `page_num`。

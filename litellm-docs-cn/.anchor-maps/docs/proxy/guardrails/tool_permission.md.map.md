@@ -9,6 +9,7 @@ LiteLLM Config.yaml Setup | LiteLLM Config.yaml 配置 | litellm-configyaml-配�
 Rule Structure | 规则结构 | 规则结构
 Supported values for `mode` | `mode` 的可选值 | mode-的可选值
 `on_disallowed_action` behavior | `on_disallowed_action` 的行为 | on_disallowed_action-的行为
+Code execution rules | 代码执行规则 | 代码执行规则
 Custom denial message | 自定义拒绝消息 | 自定义拒绝消息
 2. Start the Proxy | 2. 启动代理服务器 | 2-启动代理服务器
 Examples | 示例 | 示例

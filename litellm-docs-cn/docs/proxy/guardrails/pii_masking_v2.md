@@ -1,3 +1,9 @@
+---
+keywords: [mask personally identifiable information, pii masking]
+title: "在 LiteLLM 上使用 Presidio 掩码 PII 与 PHI"
+sidebar_label: "PII、PHI 掩码（Presidio）"
+description: "在 LiteLLM AI 网关上通过 Microsoft Presidio 掩码 LLM 请求与响应中的 PII 与 PHI，支持实体类型与置信度阈值配置。"
+---
 import Image from '@theme/IdealImage';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -282,6 +288,10 @@ guardrails:
 - `presidio_score_thresholds.ALL`：对所有检测结果应用该置信度阈值
 - `presidio_score_thresholds.<ENTITY>`：只对该实体类型应用阈值
 - 同时存在 `ALL` 和某个实体类型的覆盖配置时，`ALL` 全局生效，该实体类型以覆盖配置为准
+
+### 工具调用参数
+
+在请求侧，只有设置了 `pii_entities_config` 时，Presidio 才会掩码或阻断早前工具调用的参数，例如客户端在 `/v1/responses` 上回传的 `function_call` 或 `mcp_call`。未设置时，Presidio 仍会扫描消息文本与工具结果，而工具调用参数会按客户端原样送达模型。
 
 ### 大内容分块
 

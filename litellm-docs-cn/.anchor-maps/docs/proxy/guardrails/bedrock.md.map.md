@@ -15,3 +15,5 @@ Experimental: Only Send Latest User Message | 实验性功能：仅发送最新�
 Disabling Exceptions on Bedrock BLOCK | 禁用 Bedrock 拦截时的异常 | 禁用-bedrock-拦截时的异常
 Configuration | 配置 | 配置
 Behavior Comparison | 行为对比 | 行为对比
+Only scan new input text in a session | 仅扫描会话中的新增输入文本 | 仅扫描会话中的新增输入文本
+Scan tool calls and tool descriptions as text | 把工具调用和工具描述作为文本扫描 | 把工具调用和工具描述作为文本扫描

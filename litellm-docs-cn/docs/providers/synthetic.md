@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 上的 Synthetic API：Python SDK 与 AI 网关"
+sidebar_label: "Synthetic"
+description: "通过 SDK 或 AI 网关调用 Synthetic 托管在美国与欧盟安全数据中心的开源模型，支持流式输出与 OpenAI 采样参数。"
+---
+
 # Synthetic
 
 ## 概览

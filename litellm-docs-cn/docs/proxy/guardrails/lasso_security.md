@@ -1,3 +1,9 @@
+---
+title: "LiteLLM AI 网关上的 Lasso Security 防护栏"
+sidebar_label: "Lasso Security"
+description: "在 LiteLLM AI 网关上用 Lasso Security 拦截提示注入并遮蔽 PII，扫描输入与输出，并支持用户与对话追踪。"
+---
+
 import Image from '@theme/IdealImage';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -8,7 +14,7 @@ import TabItem from '@theme/TabItem';
 
 ## 前提条件
 
-Lasso 防护栏（guardrail）需要 `ulid-py` 包（1.1.0 或更高版本）来生成唯一的对话标识符：
+Lasso 防护栏（guardrail）需要 `ulid-py` 包（1.1.0 或更高版本）来生成唯一的对话标识符：{/* keep-version-note */}
 
 ```shell
 uv add ulid-py>=1.1.0

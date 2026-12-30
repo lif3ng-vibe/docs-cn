@@ -31,10 +31,10 @@ import TabItem from '@theme/TabItem';
 
 - `Organization`——组织是若干团队组成的集合。（例如美国工程团队、欧盟开发者工具团队）
 - `Team`——团队是一组用户的集合。（Open WebUI 团队、数据科学团队等）
-- `User`——用户是单个使用者（员工、开发者，例如 `krrish@litellm.ai`）
+- `User`——用户是单个使用者（员工、开发者，例如 `alice@example.com`）
 - `Virtual Key`——虚拟密钥是用于向 LiteLLM 代理认证的 API 密钥。一把虚拟密钥会关联到某个用户或团队。
 
-团队创建后，你可以把用户邀请进该团队。更多关于 LiteLLM 用户管理的内容见[这里](https://docs.litellm.ai/docs/proxy/user_management_heirarchy)。
+团队创建后，你可以把用户邀请进该团队。更多关于 LiteLLM 用户管理的内容见[这里](https://docs.litellm.ai/docs/proxy/multi_tenant_architecture)。
 
 ### 2.2 在 LiteLLM 上创建团队
 

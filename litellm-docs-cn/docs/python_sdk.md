@@ -1,17 +1,36 @@
 ---
+keywords: [litellm python library, python sdk]
 id: python_sdk
 title: LiteLLM Python SDK
 sidebar_label: 概览
-description: LiteLLM Python SDK 让你在 Python 中用同一套接口调用 100 多家 LLM 提供商，各家提供商的输入与输出格式保持一致。
+description: 用 LiteLLM SDK 在 Python 中调用 100 多家 LLM 提供商并运行智能体：模型调用用 completion()，智能体任务用 agent()。
 ---
 
 import NavigationCards from '@site/src/components/NavigationCards';
+import GitHubSourceCard from '@site/src/components/GitHubSourceCard';
 
 # LiteLLM Python SDK
 
-LiteLLM Python SDK 是一个 Python 库，让你用同一套接口、以 OpenAI 格式调用 100 多家 LLM 提供商，例如 OpenAI、Anthropic、Vertex AI 和 Bedrock。
+LiteLLM Python SDK 让你用同一套接口、以 OpenAI 格式调用 100 多家 LLM 提供商，例如 OpenAI、Anthropic、Vertex AI 和 Bedrock。同一个包还能[通过 `litellm.agent()` 运行智能体](/docs/harness)，涵盖 Claude Code、Codex、OpenCode、Pi、Deep Agents 与 Tool Loop。
 
 你把 SDK 导入自己的应用代码中使用，不需要运维任何服务器。
+
+<GitHubSourceCard
+  items={[
+    {
+      title: 'GitHub 上的 LiteLLM',
+      path: 'BerriAI/litellm',
+      description: '浏览开源 Python SDK、发布版本与 issue 追踪。',
+      href: 'https://github.com/BerriAI/litellm',
+    },
+    {
+      title: 'Python SDK 入口文件',
+      path: 'litellm/main.py',
+      description: '查看 completion()、acompletion()、embedding() 与 SDK 核心参数的实现。',
+      href: 'https://github.com/BerriAI/litellm/blob/main/litellm/main.py',
+    },
+  ]}
+/>
 
 ## 安装 SDK
 
@@ -46,7 +65,9 @@ print(response.choices[0].message.content)
 
 - **接口统一**：每家提供商都使用同一个 `completion()` 函数和相同的参数。
 - **输出格式统一**：所有提供商的响应都采用 OpenAI 格式。
+- **智能体**：用 `agent()` 运行智能体任务、流式接收事件，并用 `agent_session()` 维持多轮会话。可以为每个任务选择不同的运行框架（harness）与模型。
 - **异常映射**（exception mapping）：SDK 会把提供商的错误转换为 OpenAI 异常类型，你现有捕获 OpenAI 异常的代码同样能捕获各家提供商的错误。
+- **自动路由**：用 Python 搭建 [Autorouter](/docs/autorouter_sdk)，按每个请求的复杂度为其挑选模型。
 - **路由**：[Router](/docs/routing) 提供跨部署的重试、回退机制和负载均衡能力。
 - **回调**（callback）：一行代码即可把日志和成本数据发送到 Langfuse、MLflow、Helicone 等工具。
 
@@ -57,6 +78,7 @@ print(response.choices[0].message.content)
 | 函数 | 用途 | 参考文档 |
 |---|---|---|
 | `completion()` | 向模型发送对话消息 | [completion()](/docs/completion/input) |
+| `agent()` | 用你选择的运行框架与模型执行一个智能体任务 | [LiteLLM SDK 中的智能体](/docs/harness) |
 | `responses()` | 使用 OpenAI Responses API 格式 | [responses()](/docs/response_api) |
 | `embedding()` | 获取文本的向量嵌入（embedding） | [embedding()](/docs/embedding/supported_embedding) |
 | `image_generation()` | 根据文本提示词生成图像 | [image_generation()](/docs/image_generation) |
@@ -64,7 +86,7 @@ print(response.choices[0].message.content)
 | `speech()` | 把文字转成语音音频 | [speech()](/docs/text_to_speech) |
 | `rerank()` | 按与查询的相关度对文档排序 | [rerank()](/docs/rerank) |
 
-LiteLLM 支持的全部端点，请参考[支持的端点](/docs/supported_endpoints)。
+LiteLLM 支持的全部端点，请参考[支持的端点](https://docs.litellm.ai/docs/supported_endpoints)。
 
 ## 常见任务
 
@@ -77,7 +99,15 @@ LiteLLM 支持的全部端点，请参考[支持的端点](/docs/supported_endpo
 | 计算 Token 用量与成本 | [Token 用量](/docs/completion/token_usage) |
 | 添加重试、回退机制和负载均衡 | [Router](/docs/routing) |
 | 缓存响应 | [缓存](/docs/caching/all_caches) |
-| 从 Python 运行编码代理（coding agent） | [Agent 运行框架](/docs/harness) |
+| 从 Python 运行智能体 | [LiteLLM SDK 中的智能体](/docs/harness) |
+
+## 线程与并发
+
+SDK 不是线程安全的。`litellm.api_key`、`litellm.callbacks`、`litellm.cache` 等设置以及日志配置都是进程级全局的，SDK 不会对它们加锁。
+
+不支持自由线程（no-GIL）Python 构建。
+
+要并发发送大量请求，请在单个事件循环上使用异步函数（例如 `acompletion()`）。也可以把请求发送到 [AI 网关](/docs/simple_proxy)。
 
 ## SDK 还是 AI 网关
 

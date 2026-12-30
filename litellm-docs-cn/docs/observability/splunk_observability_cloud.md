@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 的 Splunk Observability Cloud 追踪"
+sidebar_label: "Splunk Observability Cloud"
+description: "通过 otel 回调与标准 OTLP 环境变量，把 LiteLLM AI 网关的追踪记录发送到 Splunk Observability Cloud，并加以验证。"
+---
+
 # Splunk Observability Cloud
 
 使用内置的 **`otel`** 回调与标准 OpenTelemetry OTLP 环境变量，把 LiteLLM 追踪记录发送到 [Splunk Observability Cloud](https://www.splunk.com/en_us/products/observability-cloud.html)。
@@ -56,7 +62,7 @@ litellm --config /path/to/config.yaml
 
 1. 在 Splunk Observability Cloud 中，打开 **APM** / **Traces**（产品名称可能因版本而异）。
 2. 按服务名过滤（`OTEL_SERVICE_NAME`，未设置时默认为 `litellm`）。
-3. 可选：在 LiteLLM 的环境中设置 `OTEL_DEBUG=True`，让导出器问题在日志中显形（参见 [OpenTelemetry 故障排查](/docs/observability/opentelemetry_integration#not-seeing-traces-land-on-integration)）。
+3. 可选：在 LiteLLM 的环境中设置 `DEBUG_OTEL=True`，让导出器问题在日志中显形（参见 [OpenTelemetry 故障排查](/docs/observability/opentelemetry_integration#not-seeing-traces-land-on-integration)）。
 
 ## 另见
 

@@ -6,6 +6,8 @@ import TabItem from '@theme/TabItem';
 
 本教程演示如何把 OpenCode 接入你已有的 LiteLLM 实例，并在模型之间切换。
 
+要把你的 OpenCode Go 订阅用作上游服务，见 [OpenCode Go](../providers/opencode_go.md)。想要一个零配置、无需 Docker 或数据库的本地代理，运行 `litellm --local` 与 `lite opencode --local` 即可；见[本地快速上手](../proxy/local_quick_start.md)。
+
 :::info
 
 通过这套集成，你可以在 OpenCode 中使用 LiteLLM 支持的任何模型，同时获得集中认证、用量统计与成本控制。

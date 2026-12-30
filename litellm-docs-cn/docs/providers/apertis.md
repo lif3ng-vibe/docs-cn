@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 上的 Apertis AI API：Stima API 配置"
+sidebar_label: "Apertis AI (Stima API)"
+description: "通过 LiteLLM Python SDK 或 AI 网关调用 Apertis AI（原 Stima API）背后的 430 多个模型，支持流式与 tools 等 OpenAI 参数。"
+---
+
 # Apertis AI (Stima API)
 
 ## 概览

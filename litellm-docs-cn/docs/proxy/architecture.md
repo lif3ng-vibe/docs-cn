@@ -25,7 +25,7 @@ import { RequestFlowDiagram, RouterFlowDiagram, ImageFlowDiagram } from '@site/s
 
 5. [**LiteLLM Router**](../routing)：LiteLLM Router 负责 LLM API 部署（deployment）的负载均衡（load balancing）、回退（fallback）与重试（retry）。
 
-6. [**litellm.completion() / litellm.embedding()**：](../index.md#litellm-python-sdk) 借助 litellm Python SDK，以 OpenAI API 格式调用 LLM（负责格式转换与参数映射）。
+6. [**litellm.completion() / litellm.embedding()**：](https://docs.litellm.ai/docs/proxy/architecture#litellm-python-sdk) 借助 litellm Python SDK，以 OpenAI API 格式调用 LLM（负责格式转换与参数映射）。
 
 7. **请求后处理**：响应返回客户端之后，还会执行以下**异步**任务：
    - [将日志写入 Lunary、MLflow、LangFuse 或其他日志目的地](./logging)
@@ -34,7 +34,7 @@ import { RequestFlowDiagram, RouterFlowDiagram, ImageFlowDiagram } from '@site/s
         - 虚拟密钥速率限制
         - 用户速率限制
         - 团队限额
-    - `_ProxyDBLogger` 会在 LiteLLM 数据库中更新花费与用量数据。[每次请求在数据库中记录了哪些内容，见这里](https://github.com/BerriAI/litellm/blob/main/schema.prisma)
+    - `_ProxyDBLogger` 会在 LiteLLM 数据库中更新花费与用量数据。[每次请求在数据库中记录了哪些内容，见这里](https://github.com/BerriAI/litellm/blob/main/litellm/proxy-extras/litellm_proxy_extras/schema.prisma)
 
 ## 路由器：回退与重试
 

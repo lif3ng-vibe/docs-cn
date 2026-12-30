@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 上的 Mistral AI Batch API"
+sidebar_label: "Mistral AI Batch API"
+description: "通过 LiteLLM 的 /v1/files 与 /v1/batches 端点运行 Mistral 批处理任务：把模型加入 config.yaml，上传输入文件，创建并轮询任务，追踪 OCR 成本。"
+---
+
 # Mistral AI Batch API
 
 LiteLLM 会把与 OpenAI 兼容的 `/v1/files` 和 `/v1/batches` 端点路由到 Mistral 的 [Files](https://docs.mistral.ai/api/#tag/files) 和 [Batch](https://docs.mistral.ai/api/#tag/batch) API。Mistral 的批处理（batch）任务会对输入文件的每一行运行同一个模型，因此模型只需在文件上传或创建批处理请求时选定一次，而无需逐行指定。任务可以面向 `/v1/chat/completions` 或 `/v1/ocr`，批处理内的 OCR 页面按 Mistral 的批处理费率计费。

@@ -1,3 +1,9 @@
+---
+title: "LiteLLM A2A 网关上的 Pydantic AI 智能体"
+sidebar_label: "Pydantic AI Agents"
+description: "通过 LiteLLM A2A 网关调用 Pydantic AI 智能体：用 to_a2a() 暴露智能体，在 Agents 下添加，在 Playground 中测试并发送消息。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
@@ -31,7 +37,7 @@ uv add pydantic-ai fasta2a uvicorn
 ```python title="agent.py"
 from pydantic_ai import Agent
 
-agent = Agent('openai:gpt-4o-mini', instructions='Be helpful!')
+agent = Agent('openai:{{openai_small}}', instructions='Be helpful!')
 
 @agent.tool_plain
 def get_weather(city: str) -> str:

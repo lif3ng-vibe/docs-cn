@@ -1,4 +1,5 @@
 ---
+keywords: [litellm proxy, ai gateway overview, llm gateway]
 id: gateway_overview
 title: LiteLLM AI 网关
 sidebar_label: 概览
@@ -11,6 +12,7 @@ import QuickStartBox from '@site/src/components/QuickStartBox';
 import Image from '@theme/IdealImage';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
+import GitHubSourceCard from '@site/src/components/GitHubSourceCard';
 
 # LiteLLM AI 网关
 
@@ -23,6 +25,23 @@ LiteLLM AI 网关是一个自托管服务器。它为你的应用提供面向 10
 命令跑完后，在浏览器打开 `http://localhost:4000/ui` 进入管理界面。每一步的做法见[快速上手](/docs/proxy/docker_quick_start)。
 
 </QuickStartBox>
+
+<GitHubSourceCard
+  items={[
+    {
+      title: '网关源码',
+      path: 'litellm/proxy',
+      description: '查看 FastAPI 网关服务器、认证中间件与管理端点的实现。',
+      href: 'https://github.com/BerriAI/litellm/tree/main/litellm/proxy',
+    },
+    {
+      title: '入门 config.yaml',
+      path: 'simple_config.yaml',
+      description: '从仓库复制一份最小可用的代理 YAML 配置。',
+      href: 'https://github.com/BerriAI/litellm/blob/main/litellm/proxy/example_config_yaml/simple_config.yaml',
+    },
+  ]}
+/>
 
 ## 网关做什么
 
@@ -44,7 +63,7 @@ LiteLLM AI 网关是一个自托管服务器。它为你的应用提供面向 10
 | 2. 添加模型与提供商 | 添加用户可调用的模型，需要时再添加 MCP 工具与智能体。 | [模型管理](/docs/proxy/model_management)、[提供商](/docs/providers) |
 | 3. 接入客户端 | 在你的应用与编程工具里设置网关 URL 和虚拟密钥。 | [客户端配置](/docs/proxy/client_setup/overview) |
 | 4. 配置认证 | 签发虚拟密钥，接入你的身份提供商实现单点登录。 | [虚拟密钥](/docs/proxy/virtual_keys)、[管理界面 SSO](/docs/proxy/admin_ui_sso) |
-| 5. 追踪花费与设预算 | 把成本归属到团队与项目，设置预算与速率限制。 | [花费追踪](/docs/proxy/cost_tracking)、[预算](/docs/proxy/users) |
+| 5. 追踪花费与设预算 | 把成本归属到团队与项目，设置预算与速率限制。 | [花费追踪](/docs/proxy/cost_tracking)、[预算](/docs/proxy/budgets) |
 
 ## 调用网关
 

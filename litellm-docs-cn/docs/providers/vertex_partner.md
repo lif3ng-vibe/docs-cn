@@ -1,3 +1,9 @@
+---
+title: "Vertex AI 合作伙伴模型：Claude、DeepSeek、Llama"
+sidebar_label: "Vertex AI - Anthropic、DeepSeek、Model Garden、xAI"
+description: "在 Python SDK 或 AI 网关中通过 LiteLLM 与 config.yaml 配置，调用 Gemini Enterprise Agent Platform（原 Vertex AI）上的 Claude、DeepSeek、Llama、Mistral、Qwen 与 Grok。"
+---
+
 import Image from '@theme/IdealImage';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -13,13 +19,30 @@ import TabItem from '@theme/TabItem';
 | DeepSeek | `vertex_ai/deepseek-ai/{MODEL}` | [Vertex AI - DeepSeek 模型](https://cloud.google.com/vertex-ai/generative-ai/docs/maas/deepseek) |
 | ZAI (GLM) | `vertex_ai/zai-org/{MODEL}` | [Vertex AI - GLM 模型](https://cloud.google.com/vertex-ai/generative-ai/docs/maas/zaiorg/glm-47) |
 | Meta/Llama | `vertex_ai/meta/{MODEL}` | [Vertex AI - Meta 模型](https://cloud.google.com/vertex-ai/generative-ai/docs/partner-models/llama) |
+| Meta Muse | `vertex_ai/meta/muse-*` | [Vertex AI - Meta Muse 模型](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/meta) |
 | Mistral | `vertex_ai/mistral-*` | [Vertex AI - Mistral 模型](https://cloud.google.com/vertex-ai/generative-ai/docs/partner-models/mistral) |
 | AI21 (Jamba) | `vertex_ai/jamba-*` | [Vertex AI - AI21 模型](https://cloud.google.com/vertex-ai/generative-ai/docs/partner-models/ai21) |
 | Qwen | `vertex_ai/qwen/*` | [Vertex AI - Qwen 模型](https://cloud.google.com/vertex-ai/generative-ai/docs/maas/qwen) |
 | OpenAI (GPT-OSS) | `vertex_ai/openai/gpt-oss-*` | [Vertex AI - GPT-OSS 模型](https://console.cloud.google.com/vertex-ai/publishers/openai/model-garden/) |
 | xAI (Grok) | `vertex_ai/xai/{MODEL}` | [xAI 模型（含 Vertex）](https://docs.x.ai/docs/models), [Vertex AI Model Garden](https://cloud.google.com/vertex-ai/generative-ai/docs/model-garden/explore-models) |
 
+## 最新模型别名
+
+<SinceVersion v="1.109.0" />
+
+`vertex_ai/<family>-latest` 名称会跟随模型系列演进，LiteLLM 会把它们指向更新的模型，因此你的应用始终使用同一个模型字符串。用法与任何其他 Vertex AI 模型名一致。LiteLLM 会向 Vertex AI 发送当前的目标模型，并按该模型的价格计费。别名的工作方式与跨提供商的完整列表见[最新模型别名](https://docs.litellm.ai/docs/model_latest_aliases)。
+
+| 别名 | 模型系列 |
+| --- | --- |
+| `vertex_ai/claude-opus-latest` | Claude Opus |
+| `vertex_ai/claude-sonnet-latest` | Claude Sonnet |
+| `vertex_ai/claude-haiku-latest` | Claude Haiku |
+| `vertex_ai/claude-fable-latest` | Claude Fable |
+| `vertex_ai/grok-latest` | Grok |
+
 ## Vertex AI - Anthropic（Claude）
+
+这里是 Google 在 Vertex AI 上运行的 Claude。至于由 Anthropic 运行、经 Google Cloud 按 `claude.googleapis.com` 计费的 Claude，见 [Google Cloud 上的 Claude（Anthropic 托管）](./anthropic_google_cloud.md)。
 
 | 模型名称       | 调用方式                        |
 |------------------|--------------------------------------|
@@ -386,6 +409,102 @@ curl --location 'http://0.0.0.0:4000/chat/completions' \
 
 </TabItem>
 </Tabs>
+
+## VertexAI Meta Muse API
+
+<SinceVersion v="1.112.0" />
+
+Vertex AI 上的 Meta Muse 模型使用 Meta 发布方的 Responses API。LiteLLM 会把每个 Muse 请求发送到全球端点，并使用不带前缀的模型 ID。对话补全（`/chat/completions`）与 Anthropic Messages（`/v1/messages`）请求会经 LiteLLM 的 Responses 桥接处理，因此三个端点都能用同一个部署。
+
+Google 将这些模型列为预览版。调用前请先在你的 Google Cloud 项目中启用该模型。参见 [Google 的 Meta 模型指南](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/meta)。
+
+| 模型名称 | 用法 |
+|------------|-------|
+| `vertex_ai/meta/muse-wonder-1.0` | `responses('vertex_ai/meta/muse-wonder-1.0', input)` |
+| `vertex_ai/meta/muse-ember-1.0` | `responses('vertex_ai/meta/muse-ember-1.0', input)` |
+| `vertex_ai/meta/muse-spark-1.3` | `responses('vertex_ai/meta/muse-spark-1.3', input)` |
+
+#### 用法
+
+<Tabs>
+<TabItem value="sdk" label="SDK">
+
+```python
+import litellm
+
+response = litellm.responses(
+    model="vertex_ai/meta/muse-spark-1.3",
+    input="Write a Python binary search function with type annotations.",
+    vertex_project="your-vertex-project",  # or os.environ["VERTEXAI_PROJECT"]
+    vertex_credentials="/path/to/service_account.json",  # optional, defaults to Application Default Credentials
+    max_output_tokens=4096,
+)
+print(response.output_text)
+```
+
+</TabItem>
+<TabItem value="proxy" label="Proxy">
+
+**1. 添加到配置**
+
+```yaml
+model_list:
+    - model_name: muse-spark
+      litellm_params:
+        model: vertex_ai/meta/muse-spark-1.3
+        vertex_project: "my-test-project"
+        vertex_location: "global"
+        vertex_credentials: /path/to/service_account.json
+```
+
+**2. 启动代理**
+
+```bash
+litellm --config /path/to/config.yaml
+
+# RUNNING at http://0.0.0.0:4000
+```
+
+**3. 测试一下！**
+
+```bash
+curl --location 'http://0.0.0.0:4000/v1/responses' \
+      --header "Authorization: Bearer $LITELLM_API_KEY" \
+      --header 'Content-Type: application/json' \
+      --data '{
+            "model": "muse-spark",
+            "input": "what llm are you",
+            "max_output_tokens": 1024
+        }'
+```
+
+同一个部署也能应答对话补全。
+
+```bash
+curl --location 'http://0.0.0.0:4000/chat/completions' \
+      --header "Authorization: Bearer $LITELLM_API_KEY" \
+      --header 'Content-Type: application/json' \
+      --data '{
+            "model": "muse-spark",
+            "messages": [{"role": "user", "content": "what llm are you"}],
+            "max_tokens": 1024
+        }'
+```
+
+</TabItem>
+</Tabs>
+
+#### 支持的参数
+
+Muse 模型会先推理再作答，推理 token 会计入 `max_output_tokens`（或 `max_tokens`）。限制太小可能返回空答案。
+
+Vertex AI 只从 `global` 位置提供 Muse。`vertex_location` 为其他任何值的部署都会收到 400 错误。设置 `drop_params: true` 后，LiteLLM 会忽略该位置并调用全球端点。
+
+Muse 请求是无状态的。`store: true`、`background`、`previous_response_id` 与 `conversation` 会得到 400 错误。设置 `drop_params: true` 后，LiteLLM 会丢弃它们并发送 `store: false`。请在每次请求的 `input` 中带上完整对话。
+
+Muse 只接受 `tool_choice: "auto"`。`required`、`none` 与具名工具选择会得到 400 错误。设置 `drop_params: true` 后，LiteLLM 会改为发送 `auto`；对 `none` 还会把工具从请求中移除，使模型无法调用工具。被降级的 `required` 或具名选择会让模型改用文字作答，因此请在应用中检查是否缺失工具调用。
+
+Muse 只接受 `function` 与 `namespace` 工具。对 `web_search`、`local_shell`、`mcp` 等内置工具与自定义工具，Vertex AI 会返回 400。设置 `drop_params: true` 后，LiteLLM 会移除这些工具并保留其余部分，因此默认发送 `web_search` 的 Codex 等客户端仍能正常工作。
 
 ## VertexAI Mistral API
 

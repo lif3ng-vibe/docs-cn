@@ -5,3 +5,4 @@ Turn on/off per project (API KEY/Team) | 按项目（API 密钥/团队）开关 
 Control secret detectors | 控制密钥检测器 | 控制密钥检测器
 Usage | 用法 | 用法
 Default Config Used | 默认使用的配置 | 默认使用的配置
+Skip tool results | 跳过工具结果 | 跳过工具结果

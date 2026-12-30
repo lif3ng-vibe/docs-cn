@@ -4,10 +4,18 @@ sidebar_label: Claude Code（CLI）
 ---
 
 import Image from '@theme/IdealImage';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
 
 # 将 Claude Code 接入 LiteLLM
 
 [Claude Code](https://docs.anthropic.com/en/docs/claude-code) 对接的是 Anthropic Messages API。LiteLLM 在 `/v1/messages` 端点提供这种格式，因此只需设置两个环境变量，就能把 Claude Code 指向网关，进而驱动你配置中的任意模型，而不限于 Anthropic 自家的。
+
+:::tip 在本地运行且不想用 Docker 或 Postgres？
+
+想要一个零配置的本地环境，自动发现 shell 里的提供商密钥和本地 Ollama 模型，可以运行 `litellm --local` 和 `lite claude --local`。参见[本地快速上手](../local_quick_start.md)。
+
+:::
 
 ## 快速参考
 
@@ -23,6 +31,25 @@ import Image from '@theme/IdealImage';
 
 ### 1. 将 Claude Code 指向网关
 
+<Tabs>
+<TabItem value="lite" label="lite CLI" default>
+
+安装 [`lite` CLI](../management_cli.md)，保存你的网关 URL，然后通过它启动 Claude Code：
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/BerriAI/litellm/main/litellm/scripts/install-cli.sh | sh
+lite config set base_url http://localhost:4000   # or your company's gateway URL
+export LITELLM_PROXY_API_KEY="sk-<your-virtual-key>"
+lite claude
+```
+
+`lite claude` 会为本次会话设置好网关 URL 和你的密钥，然后启动 Claude Code。如果你的网关使用 SSO，请改用 `lite login`，而不是导出密钥。
+
+要让每个终端里的裸 `claude` 都走网关，运行一次 `lite configure claude --api-key sk-<your-virtual-key> --model {{anthropic}}` 即可。`lite unconfigure claude` 可恢复原来的设置。
+
+</TabItem>
+<TabItem value="env" label="环境变量">
+
 先导出基础 URL、虚拟密钥和模型名，然后启动 Claude Code：
 
 ```bash
@@ -35,6 +62,9 @@ claude
 ```
 
 Claude Code 会把每个请求都发往 LiteLLM 的 `/v1/messages` 端点，并以你的虚拟密钥作为 Bearer 令牌。要让这些配置永久生效，可以把上述 export 写进 shell 配置文件（`~/.zshrc`、`~/.bashrc`），或写进 Claude Code `settings.json` 的 `env` 块。如果 shell 里还设置了 `ANTHROPIC_API_KEY`，请在当前会话中将其取消，以免 Claude Code 发送它而不是虚拟密钥。
+
+</TabItem>
+</Tabs>
 
 ### 2. 选择模型
 
@@ -55,6 +85,18 @@ Claude Code 会原样发送当前选中的模型 ID，因此这个 ID 必须以 
 `lite login --pkce --config-claude` 会把本次登录的密钥以 `env.ANTHROPIC_AUTH_TOKEN` 的形式写入 `~/.claude/settings.json`；密钥过期后重新运行该命令即可，或者设置 `apiKeyHelper`，让 Claude Code 自行获取新令牌。
 
 如果用户所在的团队或密钥限制了可用模型，Claude Code 的默认模型名必须在允许名单内，或者把 `ANTHROPIC_MODEL` 设为某个被允许的别名，否则请求会失败并报 `403 The requested model '...' is not available for this API key`。
+
+## 使用身份提供商令牌
+
+如果你的管理员已经配置了[身份到虚拟密钥的映射](../jwt_key_mapping.md)，Claude Code 可以直接发送你身份提供商（identity provider）的 JWT。设置好网关 URL 与 Bearer 令牌，并清掉可能冲突的 API 密钥：
+
+```bash
+export ANTHROPIC_BASE_URL="http://localhost:4000"
+export ANTHROPIC_AUTH_TOKEN="<identity-provider-jwt>"
+unset ANTHROPIC_API_KEY
+```
+
+该令牌需要由你的身份提供商集成自行获取并刷新。仅设置环境变量并不会启动登录流程。如果需要通过浏览器登录来获取客户端凭证，请使用 [CLI 登录](../cli_sso.md)。
 
 ## MCP 配置
 

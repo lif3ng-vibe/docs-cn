@@ -41,15 +41,15 @@ response = completion(
 
 ### 上下文窗口回退（SDK）
 
-下面代码里的模型 id 仅为示意，保留下来是为了体现上下文窗口大小：一个 4k 模型回退到对应的 16k 版本。
+下面代码里的模型 id 仅为示意，保留下来是为了体现上下文窗口大小：一个 272k token 的模型回退到更大的模型。
 
 ```python keep-model-ids
 from litellm import completion
 
-fallback_dict = {"gpt-3.5-turbo": "gpt-3.5-turbo-16k"}
-messages = [{"content": "how does a court case get to the Supreme Court?" * 500, "role": "user"}]
+fallback_dict = {"gpt-5.4-mini": "{{openai_small}}"}
+messages = [{"content": "how does a court case get to the Supreme Court?" * 30000, "role": "user"}]
 
-completion(model="gpt-3.5-turbo", messages=messages, context_window_fallback_dict=fallback_dict)
+completion(model="gpt-5.4-mini", messages=messages, context_window_fallback_dict=fallback_dict)
 ```
 
 ### 回退：切换模型、API 密钥与 API 基址（SDK）

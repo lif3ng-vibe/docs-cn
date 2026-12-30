@@ -11,7 +11,7 @@
 
 只需把 `https://api.cursor.com` 替换为 `LITELLM_PROXY_BASE_URL/cursor` 🚀
 
-本路由只前置 Cloud Agents REST API。Cursor CLI 智能体会话默认登录的是 `api2.cursor.sh`（`agent --endpoint` 只会改变这个登录地址），而不是 `api.cursor.com`，因此它们无法使用本路由，见 [Cursor CLI](../tutorials/cursor_integration.md#cursor-cli-cursor-agent)。
+本路由只前置 Cloud Agents REST API。对于已登录的终端会话，请使用 [Cursor CLI 订阅配置](../tutorials/cursor_cli_subscription.md)中描述的独立 `/cursor-cli` 中继。CLI 中继在 LiteLLM 1.112 中提供。Cursor 登录保持直连，并用 `--agent-endpoint`（而不是 `--endpoint`）来路由智能体流量。
 
 **支持的端点：**
 

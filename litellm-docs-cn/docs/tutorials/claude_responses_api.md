@@ -321,11 +321,11 @@ claude --model claude-opus-vertex
 
 ### Claude Code 的 Bedrock 专属设置
 
-当前要让 Claude Code 通过 LiteLLM 顺畅地使用 Bedrock，还需要两步额外设置。请在针对 Bedrock 后端模型启动 `claude` 之前，把两步都做完。
+在针对 Bedrock 后端模型启动 `claude` 之前，请先确认下面两件事。
 
 :::note[临时变通方案]
 
-下面这对 Invoke 偏好和 beta 请求头开关都是临时措施。LiteLLM 已经在网关内基于 Bedrock 重新实现了许多 Anthropic API 功能，并且正在稳步扩展 Converse 路径上的覆盖范围。用不了多久，这些变通方法就不再需要了。
+下面的 Invoke 偏好是临时措施。LiteLLM 已经在网关内基于 Bedrock 重新实现了许多 Anthropic API 功能，并且正在稳步扩展 Converse 路径上的覆盖范围。用不了多久，这个变通方法就不再需要了。
 
 :::
 
@@ -333,49 +333,24 @@ claude --model claude-opus-vertex
 
 在上面的配置中，Bedrock 模型使用了 `bedrock/invoke/<model-id>` 前缀，这是当前对 Claude Code 流量更顺畅的路径。如果你想尝试 Converse，把前缀从 `bedrock/invoke/` 换成 `bedrock/converse/`，并在兼容性矩阵中查看你需要的功能。
 
-#### 2. 关闭 Claude Code 针对 Bedrock 的实验性 beta 请求头
+#### 2. 不要设置 `CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS`
 
-Claude Code 会在每个请求上附加 Anthropic 的实验性 beta 请求头（例如 `anthropic-beta: prompt-caching-scope-2026-01-05,advanced-tool-use-2025-11-20`）。这些请求头对 Anthropic 第一方 API 效果很好，但 Bedrock 目前并不接受其中全部，可能返回 `400 invalid beta flag` 错误。把 **`CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS`** 环境变量设为 `1`，即可剥掉这些请求头。
+本指南早前的版本让 Bedrock 用户设置 `CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS=1`，以避免 `400 invalid beta flag` 错误。LiteLLM 现在会丢弃 Bedrock 不接受的 beta 请求头，v1.109.0 修复了 Bedrock Invoke 上最后一个 `invalid beta flag` 错误，因此无需该变量，Claude Code 也能在 Bedrock 上正常工作。
 
-推荐把它设置在你的 **Claude Code 全局用户设置文件**里，路径为：
+这个变量还会关闭 auto 模式的[服务端检查](https://code.claude.com/docs/en/permission-modes#server-side-classifier-review)。此后 Claude Code 会自己发送分类器请求，这些请求[会计入你的 Token 用量](https://code.claude.com/docs/en/auto-mode-classifier-billing)，且 `/status` 会显示 `Auto mode server: Disabled`。如果你之前设置过它，请从 `~/.claude/settings.json` 的 `env` 块、项目的 `.claude/settings.json` 或 `.claude/settings.local.json`，以及你的 shell 配置文件中移除它。然后彻底退出并重新打开 Claude Code；对 VS Code 与 JetBrains 插件，请重启你的 IDE。
 
+如果你仍需要这个变量——例如使用的代理版本低于 v1.109.0、会返回 `400 invalid beta flag`——请在它旁边把 `CLAUDE_CODE_AUTO_MODE_SERVER` 设为 `1`。在 Claude Code 2.1.319 及更高版本上，这可以保持服务端检查开启。
+
+```json title="~/.claude/settings.json"
+{
+  "env": {
+    "CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS": "1",
+    "CLAUDE_CODE_AUTO_MODE_SERVER": "1"
+  }
+}
 ```
-~/.claude/settings.json
-```
 
-（macOS / Linux 上是 `/Users/<you>/.claude/settings.json`，Windows 上是 `C:\Users\<you>\.claude\settings.json`。所有 Claude Code 客户端——包括 CLI、VS Code 扩展、JetBrains 插件等——都会读取这个文件。）
-
-**编辑方法：**
-
-1. 用你顺手的编辑器打开 `~/.claude/settings.json`。如果它还不存在，就新建一个。
-
-   ```bash
-   # macOS / Linux - open with your default editor
-   ${EDITOR:-nano} ~/.claude/settings.json
-
-   # Or with VS Code
-   code ~/.claude/settings.json
-   ```
-
-2. 添加（或合并进已有的）`env` 块：
-
-   ```json title="~/.claude/settings.json"
-   {
-     "env": {
-       "CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS": "1"
-     }
-   }
-   ```
-
-3. **彻底退出并重新打开 Claude Code**，让新设置生效。对 IDE 插件（VS Code、JetBrains），请重启你的 IDE。
-
-:::tip[替代方案：项目级或 shell 级]
-
-如果你只想在单个项目中禁用 beta 请求头，把同样的 `env` 块放进项目根目录的 `.claude/settings.json`（纳入版本控制）或 `.claude/settings.local.json`（被 gitignore，属个人配置）。
-
-shell 层面的 export 对 CLI 也有效（启动 `claude` 前执行 `export CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS=1`），但对 **IDE 插件无效**。
-
-:::
+要确认检查已开启，让 Claude Code 跑一次工具调用，然后运行 `/status` 并查看 `Auto mode server: Enabled`。
 
 <Image img={require('../../img/release_notes/claude_code_demo.png')} style={{ width: '500px', height: 'auto' }} />
 

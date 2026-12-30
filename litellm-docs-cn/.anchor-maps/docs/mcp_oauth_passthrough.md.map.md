@@ -26,3 +26,8 @@ How It Works | 工作原理 | 工作原理-2
 Fail-Closed Behavior | 失败关闭行为 | 失败关闭行为-1
 Security Trade-offs | 安全权衡 | 安全权衡-2
 Config Reference | 配置参考 | 配置参考-3
+Serve client-specific metadata | 提供按客户端区分的元数据 | client-specific-metadata
+Verify the public document | 校验公开文档 | 校验公开文档
+Choose the dashboard issuer | 选择仪表板（dashboard）使用的 issuer | 选择仪表板dashboard使用的-issuer
+Validating forwarded token audiences and scopes | 校验转发令牌的受众与作用域 | validating-forwarded-token-audiences-and-scopes
+Team attribution on passthrough servers | 透传服务器上的团队归属 | team-attribution-on-passthrough-servers

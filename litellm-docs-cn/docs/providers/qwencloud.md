@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 上的 QwenCloud API（Qwen）：配置"
+sidebar_label: "QwenCloud and Qianwen AI Platform (Qwen models)"
+description: "通过 Python SDK 或 AI 网关，经由 LiteLLM 调用 QwenCloud 或千问 AI 平台上的 Qwen 模型：对话、流式、嵌入、重排序与图像输出。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

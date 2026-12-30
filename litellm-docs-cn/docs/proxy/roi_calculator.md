@@ -12,15 +12,15 @@ ROI 计算器把仓库活动与 LiteLLM 网关记录的花费结合在一起。�
 
 ## 连接仓库
 
-需要一个已连接数据库的网关。**Proxy Admin** 用户可以配置连接、关联账号并执行同步；**Proxy Admin Viewer** 用户只能查看报告。
+需要一个已连接数据库的网关。**Proxy Admin** 用户可以配置连接、关联账号并执行同步**；Proxy Admin Viewer** 用户只能查看报告。
 
-打开 **Connections**，然后通过应用或访问令牌连接 **GitHub** 或 **GitLab**，选择仓库并点击 **Save and sync**。你可以选择多个仓库，包括嵌套的 GitLab 项目。**Add connection** 可以让 GitHub 与 GitLab 同时保持连接，包括自托管实例。每个连接各自维护自己的凭据、仓库和账号匹配关系。
+打开 **Connections**，然后通过应用或访问令牌连接 **GitHub** 或 **GitLab**，选择仓库并点击 **Save and sync**。你可以选择多个仓库，包括嵌套的 GitLab 项目**。Add connection** 可以让 GitHub 与 GitLab 同时保持连接，包括自托管实例。每个连接各自维护自己的凭据、仓库和账号匹配关系。
 
 GitHub 令牌需要对仓库元数据、Pull Request 和 issue 的读取权限；GitLab 令牌需要 `read_api` 以及对相应项目的访问权限。公开仓库可以留空令牌，但受提供商匿名 API 限额的约束。没有 GitHub 令牌时，也可以按名称添加公开仓库。
 
 对于 GitHub Enterprise 或自管 GitLab，展开 **Self-hosted instance** 并填入其 HTTPS API URL，例如 `https://github.example.com/api/v3` 或 `https://gitlab.example.com/api/v4`。不同主机视为不同连接，因此令牌和用户名不会跨主机复用。
 
-首次同步会读取当前周期、上一个周期以及去年同一周期。可以选择 **Last 7 days**、**Last 28 days** 或 **Last 90 days**。每个时间窗口覆盖所选数量的完整 UTC 天，且不包含今天。**Previous period** 指紧邻的等长上一窗口；**Same period last year** 长度相同，截止于去年对应的日期（2 月 29 日按 2 月 28 日处理）。仪表板会同时显示这两个日期范围。更改时间范围会触发一次同步，后续刷新会沿用最近一次成功加载的范围。**Sync now** 会刷新所有已选仓库。自动同步默认每天执行一次，且只在网关运行期间进行。设置 API 接受 `update_interval_minutes: 0` 表示手动刷新，或设为不小于 `5` 的值表示自动刷新。
+首次同步会读取当前周期、上一个周期以及去年同一周期。可以选择 **Last 7 days**、**Last 28 days** 或 **Last 90 days**。每个时间窗口覆盖所选数量的完整 UTC 天，且不包含今天**。Previous period** 指紧邻的等长上一窗口**；Same period last year** 长度相同，截止于去年对应的日期（2 月 29 日按 2 月 28 日处理）。仪表板会同时显示这两个日期范围。更改时间范围会触发一次同步，后续刷新会沿用最近一次成功加载的范围**。Sync now** 会刷新所有已选仓库。自动同步默认每天执行一次，且只在网关运行期间进行。设置 API 接受 `update_interval_minutes: 0` 表示手动刷新，或设为不小于 `5` 的值表示自动刷新。
 
 刷新间隔作用于整个工作区，包括每个已连接的提供商和所有已选仓库。新增或编辑连接时，间隔保持不变，除非你显式修改。
 

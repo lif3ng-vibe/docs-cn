@@ -1,3 +1,7 @@
+---
+keywords: [oauth mcp servers, mcp oauth]
+---
+
 # MCP OAuth
 
 LiteLLM 为 MCP 服务器提供多种 OAuth 2.0 接入模式。`config.yaml` 中每个 `auth_type: oauth2` 的服务器都必须通过 `oauth2_flow` 声明所用流程；各透传模式则使用独立的 `auth_type` 取值，详见 [MCP OAuth 透传](./mcp_oauth_passthrough.md)：
@@ -137,7 +141,9 @@ mcp_servers:
 
 请把示例中的服务器 URL、OAuth 端点与 scopes 替换为你所用提供商的实际值。当上游 MCP 服务器发布了 LiteLLM 可发现的 OAuth 元数据时，`authorization_url` 与 `token_url` 可省略；显式配置的端点优先于发现到的冲突端点。
 
-当上游完全不发布 OAuth 元数据时（例如 [ms-365-mcp-server](./mcp_servers/microsoft_365.md) 背后的 Microsoft Graph），添加 `per_server_oauth_discovery: true`，让 LiteLLM 自己为 `/{mcp_server_name}/mcp` 发布发现文档，并用自带的 `/{mcp_server_name}/authorize` 与 `/{mcp_server_name}/token` 端点代理上述提供商 URL。该选项仅在 `auth_type: oauth2`、`oauth2_flow: authorization_code` 且未设置 `delegate_auth_to_upstream` 时可用。
+对发送 LiteLLM 虚拟密钥的客户端，当上游服务器不发布 OAuth 元数据时（例如 [ms-365-mcp-server](./mcp_servers/microsoft_365.md) 背后的 Microsoft Graph），启用 `per_server_oauth_discovery: true`。此时 LiteLLM 会为 `/{mcp_server_name}/mcp` 发布发现文档，并用自带的 `/{mcp_server_name}/authorize` 与 `/{mcp_server_name}/token` 端点代理上述提供商 URL。该选项仅在 `auth_type: oauth2`、`oauth2_flow: authorization_code` 且未设置 `delegate_auth_to_upstream` 时可用。
+
+这条中转链路要求在 `x-litellm-api-key` 中携带 LiteLLM 虚拟密钥，包括其令牌请求在内。无密钥客户端必须关闭 `per_server_oauth_discovery`，改用网关共享的 `/mcp` 授权服务器，并配置代理 SSO、`master_key`，以及针对该服务器的用户或团队授权。该流程先让用户登录 LiteLLM，再执行上游授权确认，并存储用户的上游令牌。在使用默认用户缓存设置时，新授权最长可能需要一分钟才会出现在连接页面上。参见[有无虚拟密钥的区别](./mcp_servers/microsoft_365.md#端点)。
 
 对静态客户端，LiteLLM 会在本地处理 `POST /{mcp_server_name}/register`：返回 MCP 服务器名作为 `client_id`、`dummy` 作为 `client_secret`，以及客户端提交的 `redirect_uris`。授权与令牌交换仍使用配置中的上游凭证。
 
@@ -317,6 +323,10 @@ MCP_TRUSTED_REDIRECT_ORIGINS=app.example.com,*.tools.example.com
 MCP 代理的 `/v1/mcp/server/oauth/<server_id>/authorize` 端点会校验调用方的 `redirect_uri` 与代理自身公网来源（或上文的某个回环 / 允许列表条目）共享 scheme + host + port。这项校验是为了防止攻击者把已登录的管理员钓鱼到一个链接上，让 GitHub、Slack 这类上游受 OAuth 保护的 MCP 服务器的授权码经由攻击者控制的主机中转。同源（加上显式的运维允许列表）是原生 MCP 客户端仅允许回环规则在威胁模型上安全的等价形式。
 
 对走入口层的部署来说，`PROXY_BASE_URL` 是正确的逃生通道：运维方以带外方式声明代理的真实公网来源，而不是让代理从攻击者可能伪造的请求头里推断。校验本身并未放宽。
+
+### 出站 OAuth 端点校验与重定向 {#outbound-oauth-endpoint-validation-and-redirects}
+
+<SinceVersion v="1.112.9" /> 发往已发现的 MCP OAuth 端点（令牌、注册、授权、JWKS 与令牌交换 URL）的出站请求会经过 SSRF 防护校验，并固定到解析出的 IP 地址上，遵循 `user_url_validation` 与 `user_url_allowed_hosts`（参见 [config settings](./proxy/config_settings#litellm_settings-参考)）。MCP OAuth POST 请求上的 HTTP 重定向默认禁用，仅当 `user_url_validation` 为 `false` 时才会跟随；认证探测只在重定向仍停留在服务器起始来源时跟随，JWKS 获取只在重定向仍停留在 issuer 来源时跟随。由管理员显式配置的 OAuth 端点 URL（`config.yaml` 或管理 MCP 服务器端点中的 `token_url`、`registration_url`、`token_exchange_endpoint` 与 `id_jag_resource_token_endpoint`）按配置原样信任。
 
 ## 机器对机器（M2M）认证
 
@@ -515,6 +525,69 @@ curl http://localhost:4000/mcp-rest/tools/call \
 | `token_validation` | 否 | 键值规则字典，在 `/token` 交换后对 OAuth 令牌响应进行核对。任一规则不匹配即判定交换失败，错误为 `token_validation_failed`。适合断言租户声明，如 `{"team.enterprise_id": "T12345"}`。 |
 | `token_storage_ttl_seconds` | 否 | 覆盖按用户令牌缓存（交互式流程）的 TTL。未设置时，LiteLLM 使用令牌响应中的 `expires_in - buffer`。 |
 
+## 大型 OAuth 授权与 Redis 状态 {#large-oauth-grants-and-redis}
+
+交互式 MCP OAuth 流程在重定向到身份提供商期间，会把临时登录状态（redirect URI、issuer、nonce 与请求的 scopes）存放在浏览器 cookie 中。浏览器会静默丢弃超过 4,096 字节的 cookie。当 MCP 服务器请求数百个作用域时（例如 300 个 Datadog 作用域），加密后的状态就会超出该限制。
+
+没有 Redis 时，LiteLLM 会在 `/authorize` 阶段阻止 cookie 被静默丢弃。对已过期的授权，LiteLLM 会把请求的 scopes 收窄到能放进 4,096 字节的最大集合；对仍在正常工作的授权却放不下时，LiteLLM 直接返回 HTTP 400，而不是重定向进 `Authentication incomplete` 回调错误。
+
+在代理的用量缓存上配置了 Redis 时，LiteLLM 会把较小的状态继续内联保存在浏览器 cookie 里，并自动把超大的状态转移进 Redis。
+
+| 限制或设置 | 取值 | 行为 |
+|------------------|-------|----------|
+| 浏览器 cookie 内联上限 | 4,096 字节 | 不超过 4,096 字节的状态保留在浏览器 cookie 中，零 Redis 读写。 |
+| Redis 密封状态上限 | 128 KiB（131,072 字节） | 最大 128 KiB 的超大状态会存入 Redis，使用带签名的单次使用 cookie 句柄（`redis:<nonce>.<signature>`）。超过 128 KiB 的状态回退到 cookie 路径。 |
+| Redis 状态 TTL | 600 秒 | 待完成的登录条目 10 分钟后过期，并在第一次成功的 `/callback` 时删除。 |
+| 回调重定向 URL 告警阈值 | 8 KiB（8,192 字节） | `/callback` 重定向 URL 超过 8 KiB 时，LiteLLM 会记录一条告警。 |
+
+### 为 OAuth 状态配置 Redis
+
+LiteLLM 把超大的 OAuth 状态存放在 `redis_usage_cache` 中。可通过以下任一方式启用 `redis_usage_cache`：
+
+1. 在 `config.yaml` 中设置 `general_settings.coordination_redis`。
+2. 在 `config.yaml` 中设置 Redis 的 `litellm_settings.cache`。
+3. 设置 `REDIS_HOST`、`REDIS_PORT` 与 `REDIS_PASSWORD` 环境变量。
+
+仅在 `router_settings` 下配置的 Redis 不会用于 OAuth 状态。
+
+```yaml title="config.yaml"
+litellm_settings:
+  cache: true
+  cache_params:
+    type: redis
+    host: os.environ/REDIS_HOST
+    port: os.environ/REDIS_PORT
+    password: os.environ/REDIS_PASSWORD
+```
+
+其中：
+
+- `REDIS_HOST` 是 Redis 实例的主机名，例如 `redis.internal`。
+- `REDIS_PORT` 是 Redis 的 TCP 端口，例如 `6379`。
+- `REDIS_PASSWORD` 是保存在你的密钥管理器中的 Redis 密码。
+
+### 为大型回调重定向调高反向代理限制
+
+身份提供商让用户完成登录后，`/callback` 会以 `?code=<sealed_envelope>` 把浏览器重定向回 MCP 客户端。该授权码携带了请求的 scopes，这样即使提供商在令牌响应中省略 `scope`，`/token` 也能把它们保存下来。
+
+使用 localhost 回调的客户端（如 Claude Code、Cursor）不经过反向代理，不受该 URL 大小影响。反向代理后面的浏览器回调在授权达到约 400 个及以上作用域时，可能撞上代理的请求行或请求头缓冲区上限（nginx 默认 8 KB）。如果回调重定向出现 HTTP 400 或 414，请调高反向代理缓冲区上限，例如在 nginx 中：
+
+```nginx
+large_client_header_buffers 4 32k;
+```
+
+### 通过代理日志验证
+
+在代理日志中搜索 `mcp oauth`，确认实际走了哪条存储路径，并排查过大的登录：
+
+| 日志前缀 | 级别 | 含义与处理 |
+|------------|-------|-----------------|
+| `mcp oauth state: stored <N>-byte sealed state in Redis (ttl=600s)` | `INFO` | 超大的登录状态按预期存入了 Redis。 |
+| `mcp oauth state: oversized state exceeded the 4096-byte browser cookie limit and could not be stored in Redis; narrowed requested scopes` | `WARNING` | 状态超过 4,096 字节且无法存入 Redis，因此 LiteLLM 收窄了请求的 scopes。请配置 `general_settings.coordination_redis`、Redis 的 `litellm_settings.cache` 或 `REDIS_*` 环境变量。 |
+| `mcp oauth: refusing to authorize server <id>, since its sealed state passes the browser's 4096-byte cookie limit` | `WARNING` | 登录以 HTTP 400 失败，因为最窄的 scopes 也超过 4,096 字节且 Redis 不可用。请配置 `general_settings.coordination_redis`、Redis 的 `litellm_settings.cache` 或 `REDIS_*` 环境变量。 |
+| `mcp oauth state: refusing to stash <N>-byte sealed state above the 131072-byte Redis limit` | `WARNING` | 密封状态超过 128 KiB，回退到 cookie 处理。请减少请求的 scopes 或客户端 `state` 的大小。 |
+| `mcp oauth callback: redirect URL is <N> bytes (<M> scopes), exceeding 8192 bytes` | `WARNING` | `/callback` 重定向 URL 超过 8 KiB。如果浏览器回调返回 HTTP 400 或 414，请调高反向代理的 URI 与请求头上限。 |
+
 ## OAuth 调试
 
 LiteLLM 代理部署在远端、拿不到服务器日志时，可启用**调试头**（debug headers），在 HTTP 响应中获取脱敏后的认证诊断信息。
@@ -550,7 +623,7 @@ curl -X POST http://localhost:4000/atlassian_mcp/mcp \
 | `x-mcp-debug-inbound-auth` | 出现了哪些入站认证请求头。 |
 | `x-mcp-debug-oauth2-token` | OAuth2 令牌（已脱敏）。若显示 `SAME_AS_LITELLM_KEY`，说明 LiteLLM 密钥正在泄漏。 |
 | `x-mcp-debug-auth-resolution` | 实际采用的认证方式：`oauth2-passthrough`、`m2m-client-credentials`、`per-request-header`、`static-token` 或 `no-auth`。 |
-| `x-mcp-debug-outbound-url` | 上游 MCP 服务器 URL。 |
+| `x-mcp-debug-outbound-url` | 上游 MCP 服务器 URL 的来源（scheme、主机、端口）。不显示路径与查询串。 |
 | `x-mcp-debug-server-auth-type` | 服务器上配置的 `auth_type`。 |
 
 **示例：正常的 OAuth2 透传**
@@ -559,7 +632,7 @@ curl -X POST http://localhost:4000/atlassian_mcp/mcp \
 x-mcp-debug-inbound-auth: x-litellm-api-key=Bearer****1234; authorization=Bearer****ef01
 x-mcp-debug-oauth2-token: Bearer****ef01
 x-mcp-debug-auth-resolution: oauth2-passthrough
-x-mcp-debug-outbound-url: https://mcp.atlassian.com/v1/mcp
+x-mcp-debug-outbound-url: https://mcp.atlassian.com
 x-mcp-debug-server-auth-type: oauth2
 ```
 
@@ -569,7 +642,7 @@ x-mcp-debug-server-auth-type: oauth2
 x-mcp-debug-inbound-auth: authorization=Bearer****1234
 x-mcp-debug-oauth2-token: Bearer****1234 (SAME_AS_LITELLM_KEY - likely misconfigured)
 x-mcp-debug-auth-resolution: oauth2-passthrough
-x-mcp-debug-outbound-url: https://mcp.atlassian.com/v1/mcp
+x-mcp-debug-outbound-url: https://mcp.atlassian.com
 x-mcp-debug-server-auth-type: oauth2
 ```
 

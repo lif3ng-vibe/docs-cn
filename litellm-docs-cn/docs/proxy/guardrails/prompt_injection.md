@@ -1,3 +1,8 @@
+---
+title: "LiteLLM 网关上的提示注入检测"
+sidebar_label: "内存中提示注入检测"
+description: "在 LiteLLM AI 网关上通过内存中的相似度检查或调用 LLM API 检查来检测提示注入，覆盖 chat、messages 与 responses 端点。"
+---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
@@ -7,8 +12,6 @@ LiteLLM 支持以下几种检测提示注入（prompt injection）攻击的方�
 
 - [相似度检查](#相似度检查)
 - [调用 LLM API 检查](#llm-api-检查)
-
-两种检查都会在所有统一端点上运行：`/v1/chat/completions`、`/v1/messages`、`/v1/responses`、`/v1/completions`、`/v1/embeddings` 和 `/v1/moderations`。它们会扫描请求文本，包括工具输出（`tool` 消息、`tool_result` 块或 `function_call_output` 条目），以及请求携带的文本附件（`file` 或 `input_file` 部分中 `text/*` 类型的 data URL，或 `/v1/messages` 上的文本 `document` 块）。音频、视频以及 PDF、`file_id` 引用等非文本文件无法扫描，因此携带这类内容的请求会被 400 拒绝，除非你设置了 `skip_unscannable_attachments`（见[配置项](#配置项)）。
 
 ## 相似度检查
 
@@ -49,8 +52,6 @@ curl --location 'http://0.0.0.0:4000/v1/chat/completions' \
 }
 ```
 
-同样的请求在 `/v1/messages`、`/v1/responses`、`/v1/completions`、`/v1/embeddings` 和 `/v1/moderations` 上也会被拒绝；注入内容藏在工具输出或文本附件而非消息正文中的请求，同样会被拒绝。
-
 ## 配置项
 
 ```yaml
@@ -58,18 +59,16 @@ litellm_settings:
   callbacks: ["detect_prompt_injection"]
   prompt_injection_params:
     heuristics_check: true
-    fail_on_error: true
-    skip_unscannable_attachments: false
+    fail_closed: true
 ```
 
 | 设置项 | 默认值 | 作用 |
 |---|---|---|
 | `heuristics_check` | `false`（省略 `prompt_injection_params` 时为 `true`） | 执行相似度检查 |
 | `llm_api_check` | `false` | 交由 `model_list` 中的模型判定 |
-| `fail_on_error` | `true` | 检查本身出错时拒绝该请求 |
-| `skip_unscannable_attachments` | `false` | 让音频、视频与非文本文件不经扫描直接通过 |
+| `fail_closed` | `false` | <SinceVersion v="1.115.0" /> 调用前检测器意外失败时返回 HTTP 500 |
 
-设为 `fail_on_error: true` 时，检查一旦出错（例如评判用的 LLM 无法访问），请求会以 500 失败，而不是被放行。设为 `false` 则放行这类请求，错误仍会照常记录。
+只设置 `fail_closed: true` 时，代理仍会运行默认的相似度检查。检测到注入时默认仍然返回 HTTP 400。
 
 被拒绝的提示词本身只会在 `DEBUG` 级别写入代理日志，因此想查看具体拦截了什么，请用 `--detailed_debug` 启动代理。
 

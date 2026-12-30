@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 上的 OpenAI 兼容端点"
+sidebar_label: "OpenAI-Compatible Endpoints"
+description: "通过 Python SDK 或 AI 网关，以 openai/ 前缀和你的 api_base 调用任意 OpenAI 兼容端点，进行补全与嵌入。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
@@ -134,6 +140,26 @@ print(response)
 
   </Tabs>
 
+
+### 调用 `/v1/messages`（Anthropic 格式）
+
+LiteLLM 会把 `openai/` 模型的 `/v1/messages` 请求经 OpenAI Responses API 路由，因此代理会调用你 `api_base` 上的 `/responses`。如果你的端点只提供 `/chat/completions`，请求会以该端点在此路由上返回的错误告终（通常是 404 或 400），而对同一模型的 `/chat/completions` 请求不受影响。
+
+要让 `/v1/messages` 请求改走 `/chat/completions`，请开启 `use_chat_completions_url_for_anthropic_messages`。
+
+```yaml
+model_list:
+  - model_name: my-model
+    litellm_params:
+      model: openai/<your-model-name>
+      api_base: <model-api-base>
+      api_key: api-key
+
+litellm_settings:
+  use_chat_completions_url_for_anthropic_messages: true
+```
+
+也可以设置环境变量 `LITELLM_USE_CHAT_COMPLETIONS_URL_FOR_ANTHROPIC_MESSAGES=true`。该设置作用于整个代理，一旦开启，OpenAI 自家托管模型的 `/v1/messages` 请求也会走 `/chat/completions`。默认路由如何转换请求，见 [`/v1/messages` 到 `/responses` 的参数映射](../anthropic_unified/messages_to_responses_mapping.md)。
 
 ### 进阶 - 禁用系统消息
 

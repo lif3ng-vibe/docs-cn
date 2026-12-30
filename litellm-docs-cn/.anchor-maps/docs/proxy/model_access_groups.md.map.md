@@ -2,6 +2,7 @@ Model Access Groups | 模型访问组 | 模型访问组
 Overview | 概述 | 概述
 How It Works | 工作原理 | 工作原理
 ✨ Control Access on Wildcard Models | ✨ 通配模型的访问控制 | -通配模型的访问控制
+Team admins and access groups | 团队管理员与访问组 | 团队管理员与访问组
 Managing Access Groups via API | 通过 API 管理访问组 | 通过-api-管理访问组
 Tutorial: Complete Access Group Workflow | 教程：访问组完整工作流 | 教程访问组完整工作流
 Step 1: Add Models to Database | 步骤 1：将模型添加到数据库 | 步骤-1将模型添加到数据库

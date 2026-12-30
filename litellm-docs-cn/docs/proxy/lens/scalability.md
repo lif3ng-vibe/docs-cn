@@ -145,7 +145,7 @@ PostgreSQL 表与 `LiteLLM_Lens` 一致，含其 `due_at` 索引。Lens 文档�
 
 ## 负载测试 {#load-tests}
 
-已落地的查询与调度改动带有如下负载测试。每个测试先测量一个操作的开销，再加入该操作本不该触及的数据，并断言开销没有增长。每个测试也都在还原优化后运行过，确认其会失败。
+已落地的查询与调度改动当时带有如下负载测试。每个测试先测量一个操作的开销，再加入该操作本不该触及的数据，并断言开销没有增长。每个测试也都在还原优化后运行过，确认其会失败。
 
 | 测试 | 加入的数据 | 应用设计后的实测 | 还原优化后 |
 |---|---|---|---|
@@ -153,4 +153,4 @@ PostgreSQL 表与 `LiteLLM_Lens` 一致，含其 `due_at` 索引。Lens 文档�
 | `lens_content_reads_scale_with_trace_not_retention` | 同一 trace id 下再早 24 天的数据 | 前后均读 2,000 行 | 失败，2,000 涨到 50,000 |
 | `test_lens_claim_reads_scale_with_due_lenses_not_total_lenses` | 200 个未到期的 lens | 前后均加载 52,156 字节 | 失败，1.1 MB 涨到 11.5 MB |
 
-两个 ClickHouse 测试位于 `litellm-rust/crates/traces-clickhouse/tests/load.rs`，断言来自 `system.query_log` 的 `read_rows` 增长不超过 5%。调度器测试位于 `tests/integration/database/test_lens_scheduler_load.py`，断言认领加载的 lens 数据完全相同，且仍能认领到期任务。心跳 WAL 测试将随窄租约改动一起发布。
+在该修订版本中，两个 ClickHouse 测试位于 `litellm-rust/crates/traces-clickhouse/tests/load.rs`，断言来自 `system.query_log` 的 `read_rows` 增长不超过 5%。如今它们已迁至 Lens 仓库的 `src/worker/crates/traces-clickhouse/tests/load.rs`。调度器测试曾位于 `tests/integration/database/test_lens_scheduler_load.py`，断言认领加载的 lens 数据完全相同，且仍能认领到期任务；该测试已随网关的 worker 认领端点一同移除。心跳 WAL 测试将随窄租约改动一起发布。

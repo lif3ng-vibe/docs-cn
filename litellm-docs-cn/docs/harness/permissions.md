@@ -1,8 +1,10 @@
 ---
-title: 权限
+title: litellm.agent() 的权限
+sidebar_label: 权限
+description: 为 litellm.agent() 选择权限模式，了解各 harness 如何强制执行读取、写入与命令访问。
 ---
 
-# 权限
+# `litellm.agent()` 的权限
 
 `permissions=` 接受一个模式，各 harness 会据此配置自己的权限行为。默认为 `"full"`。沙箱只限制在它内部运行的操作；Deep Agents 与 Tool Loop 的 Python 工具跑在你的进程里。请只传入可信的函数，并在函数内部强制执行其所需的额外访问规则
 

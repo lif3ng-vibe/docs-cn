@@ -1,7 +1,13 @@
+---
+title: "LiteLLM 上的 Petals：分布式推理"
+sidebar_label: "Petals"
+description: "从 LiteLLM Python SDK 调用 Petals 分布式网络上的模型。安装 petals 后，每个模型都使用 petals/ 前缀，并支持流式返回。"
+---
+
 # Petals
 Petals：https://github.com/bigscience-workshop/petals
 
-<a target="_blank" href="https://colab.research.google.com/github/BerriAI/litellm/blob/main/cookbook/LiteLLM_Petals.ipynb">
+<a target="_blank" href="https://colab.research.google.com/github/BerriAI/litellm/blob/89a6b5fbb26b632ef0faf633b0d3cf317d73deaa/cookbook/LiteLLM_Petals.ipynb">
   <img src="https://colab.research.google.com/assets/colab-badge.svg" alt="在 Colab 中打开"/>
 </a>
 

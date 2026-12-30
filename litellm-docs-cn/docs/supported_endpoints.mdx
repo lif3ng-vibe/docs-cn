@@ -1,0 +1,92 @@
+---
+title: "支持的 API 端点：对话、Responses、嵌入、音频"
+slug: /supported_endpoints
+sidebar_label: 支持的端点
+description: LiteLLM 通过 Python SDK 与 AI 网关提供 40 多个 OpenAI、Anthropic 与 Google 格式的 API 端点。找到端点并打开对应指南。
+keywords: [litellm endpoints, supported endpoints, openai compatible api, anthropic messages api, responses api, embeddings api, pass-through endpoints, ai gateway endpoints]
+hide_table_of_contents: true
+faq:
+  - question: LiteLLM 支持哪些端点？
+    answer: LiteLLM 支持 40 多个端点，包括 chat completions、responses、Anthropic messages、embeddings、images、video、audio、realtime、rerank、vector stores、files、batches、MCP 与 A2A。本页逐一列出，并附每个端点指南的链接。
+  - question: 能把 Anthropic 格式的请求发给非 Anthropic 的模型吗？
+    answer: 可以。把请求以 Anthropic 格式发到 /v1/messages，并把 model 设为配置中的任意 chat 模型。LiteLLM 会把请求转换为该提供商的 API，并以 Anthropic 格式返回结果。
+  - question: 能从 /chat/completions 调用只支持 Responses API 的模型吗？
+    answer: 可以。当提供商不支持某模型的 chat completions 时，LiteLLM 会把 /chat/completions 桥接到 Responses API。反向同样可行。/v1/responses 也能调用只有 chat completions 的提供商。
+  - question: 转译（translated）端点与透传（pass-through）端点有什么区别？
+    answer: 转译端点接收一种请求格式、调用多家提供商；透传端点把你的请求不做修改地发给某一家提供商的 API。两者都使用你的 LiteLLM 密钥并记录日志；透传端点的成本追踪取决于具体提供商。
+  - question: 这些端点在 Python SDK 和 AI 网关里都可用吗？
+    answer: 大多数端点既有 Python SDK 函数又有网关路由。本页每张卡片在存在对应函数时会标出 Python 函数。提供 MCP 服务器服务仅是网关功能。
+  - question: 想要本页没有列出的端点怎么办？
+    answer: 请在 GitHub 的 BerriAI/litellm 仓库提 issue，写明你需要的端点与提供商。
+---
+
+import EndpointPaths from '@site/src/components/EndpointPaths';
+import EndpointCatalog, {PassThroughList} from '@site/src/components/EndpointCatalog';
+
+# 支持的端点
+
+{/* keep-version-note */}
+
+LiteLLM 提供对话补全、responses、嵌入、图像、视频、音频、实时、重排序（rerank）、向量存储、文件、批处理、MCP 与 A2A 端点。用 OpenAI、Anthropic 或 Google 格式发送请求，LiteLLM 就会调用支持它的任何提供商。可以使用 Python SDK 或 AI 网关，大多数端点两者都适用。
+
+## LiteLLM 支持哪些端点？ {#all-endpoints}
+
+按名称、路径或 Python 函数搜索，或选择一个分类。每张卡片都会打开该端点的指南。
+
+<EndpointCatalog />
+
+## LiteLLM 如何处理请求？ {#how-it-works}
+
+LiteLLM 以三种方式之一处理请求。下图展示了从你的应用到提供商的每条路径。
+
+<EndpointPaths />
+
+### 三种路径对比 {#request-paths}
+
+| | 翻译 | 原生 | 透传 |
+| --- | --- | --- | --- |
+| **LiteLLM 做什么** | 接收三种格式之一的对话请求，并映射到任意对话提供商的 API | 每个端点采用一种固定的请求形态，并映射到每个支持它的提供商的 API | 把你的请求原样发送给提供商 API |
+| **请求格式** | OpenAI、Anthropic 或 Google | 通常为 OpenAI。重排序用 Cohere 格式、搜索用 Perplexity 格式、OCR 用 Mistral 格式 | 提供商的 API |
+| **示例** | `/v1/chat/completions`、`/v1/responses`、`/v1/messages`、`generateContent` | `/v1/embeddings`、`/v1/images/generations`、`/v1/audio/speech`、`/v1/rerank` | `/anthropic/v1/messages`、`/bedrock/...`、`/gemini/...` |
+| **LiteLLM 密钥与日志** | 是 | 是 | 是 |
+| **成本追踪** | 是 | 是 | 取决于提供商是否支持。各提供商页面会说明 |
+| **适用场景** | 你想用一个客户端调用多个模型 | 你在多个提供商上使用同一种能力 | 你已经在用该提供商的 SDK，或需要 LiteLLM 未映射的提供商功能 |
+
+## 哪些提供商有透传端点？ {#pass-through-endpoints}
+
+透传路由把请求发送到某一个提供商的 API。LiteLLM 会校验你的 LiteLLM 密钥、补上提供商凭据并记录该请求。成本追踪取决于提供商。请阅读[为什么使用透传端点](./pass_through/intro.md)，或选择一个提供商。
+
+<PassThroughList />
+
+## 常见问题 {#faq}
+
+### LiteLLM 支持哪些端点？
+
+LiteLLM 支持 40 多个端点，包括对话补全、responses、Anthropic messages、嵌入、图像、视频、音频、实时、重排序、向量存储、文件、批处理、MCP 与 A2A。本页列出了它们，并附各自的指南链接。
+
+### 能向非 Anthropic 模型发送 Anthropic 格式的请求吗？
+
+可以。把请求以 Anthropic 格式发到 `/v1/messages`，模型设为你配置中的任意对话模型。LiteLLM 会把请求转换成该提供商的 API，并把响应以 Anthropic 格式返回。参见 [/v1/messages](./anthropic_unified/index.md)。
+
+### 能从 /chat/completions 调用只支持 Responses API 的模型吗？
+
+可以。当提供商不支持该模型的对话补全时，LiteLLM 会把 `/chat/completions` 桥接到 Responses API。反过来也可以：`/v1/responses` 能调用只有对话补全的提供商。参见 [/responses](./response_api.md)。
+
+### 翻译端点与透传端点有什么区别？
+
+翻译端点接收一种请求格式并调用多家提供商；透传端点把你的请求不加改动地发送到某一家提供商的 API。两者都使用你的 LiteLLM 密钥并记录日志；透传端点的成本追踪取决于提供商。
+
+### 这些端点在 Python SDK 和 AI 网关里都能用吗？
+
+大多数端点既有 Python SDK 函数也有网关路由。本页每张卡片在有 Python 函数时会标注出来。托管 MCP 服务器仅是网关功能。
+
+### 想要本页没有的端点怎么办？
+
+[提一个 issue](https://github.com/BerriAI/litellm/issues/new)，在 GitHub 的 BerriAI/litellm 仓库中写明你需要的端点与提供商。
+
+## 后续步骤 {#next-steps}
+
+- **教程：**[启动 AI 网关](./proxy/docker_quick_start.md)或[完成你的第一次 SDK 调用](./learn/sdk_quickstart.md)。
+- **操作指南：**[从 OpenAI SDK、LangChain 或 curl 调用网关](./proxy/user_keys.md)。
+- **原理解释：**[为什么使用透传端点](./pass_through/intro.md)。
+- **参考：**[全部模型提供商](./providers/index.mdx)及各自支持的端点。

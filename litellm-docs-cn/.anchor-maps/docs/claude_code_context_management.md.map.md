@@ -23,3 +23,4 @@ Per-request - omit the field | 单次请求：省略该字段 | 单次请求省�
 Per-model - `additional_drop_params` | 按模型：`additional_drop_params` | 按模型additional_drop_params
 Provider Support Matrix | 提供商支持矩阵 | 提供商支持矩阵
 Notes | 注意事项 | 注意事项
+`clear_thinking_20251015` without thinking | `clear_thinking_20251015` 且不带思考 | clear_thinking_20251015-且不带思考

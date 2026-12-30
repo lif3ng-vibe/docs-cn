@@ -11,6 +11,7 @@ Configuring Web Search in config.yaml | 在 config.yaml 中配置网络搜索 | 
 Advanced | 高级配置 | 高级配置
 Checking if a model supports web search | 检查模型是否支持网络搜索 | 检查模型是否支持网络搜索
 Web Search Cost Tracking | 网络搜索成本追踪 | 网络搜索成本追踪
+Google's free grounding allowance | Google 的免费 grounding 额度 | google-的免费-grounding-额度
 How providers charge for web search | 各提供商如何对网络搜索收费 | 各提供商如何对网络搜索收费
 Pricing configuration | 定价配置 | 定价配置
 How LiteLLM tracks search usage | LiteLLM 如何统计搜索用量 | litellm-如何统计搜索用量

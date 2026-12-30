@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 上的 NanoGPT API：Python SDK 与网关"
+sidebar_label: "NanoGPT"
+description: "通过 LiteLLM Python SDK 或 AI 网关使用 NanoGPT 按次付费的 200 多个模型目录，支持流式、工具调用与标准 OpenAI 参数。"
+---
+
 # NanoGPT
 
 ## 概览

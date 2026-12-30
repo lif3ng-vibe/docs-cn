@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 上的 FriendliAI API：配置与模型"
+sidebar_label: "FriendliAI"
+description: "通过 LiteLLM Python SDK 调用 Llama 3.1 8B/70B Instruct 或其他任意 FriendliAI 模型，经 friendliai/ 路由支持普通与流式对话。"
+---
+
 # FriendliAI
 
 :::info

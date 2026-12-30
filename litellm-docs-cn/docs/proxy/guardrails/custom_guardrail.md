@@ -1,3 +1,8 @@
+---
+title: "为 LiteLLM AI 网关构建自定义防护栏"
+sidebar_label: "自定义防护栏"
+description: "为 LiteLLM AI 网关编写 CustomGuardrail 类：实现 apply_guardrail 来拦截或修改内容，并在 config.yaml 中注册。"
+---
 import Image from '@theme/IdealImage';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';

@@ -1,3 +1,9 @@
+---
+title: "Sumo Logic 记录 LiteLLM AI 网关日志"
+sidebar_label: "Sumo Logic"
+description: "通过 HTTP Logs and Metrics source，把 LiteLLM 日志从 Python SDK 或 AI 网关发送到 Sumo Logic，支持批量发送、压缩与查询。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

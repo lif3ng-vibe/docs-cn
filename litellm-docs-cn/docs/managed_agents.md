@@ -310,7 +310,7 @@ versions = litellm.interactions.agents.list_versions(
 
 - `base_agent` 只接受 `"antigravity-preview-05-2026"`（这是 Google 当前的限制）。
 - 智能体仅存储在 Google 侧，LiteLLM 不会在自己的数据库中持久化它们。如果你直接通过 Google 的 API 删除了某个智能体，代理无从得知。
-- 目前仅 Gemini 支持通过 `agent` 参数使用 Interactions API。调用其他提供商的模型请使用 `model` 参数。
+- 通过 `/v1beta/agents` 创建的自定义智能体只存在于 Google AI Studio（`gemini`）上。Interactions API 的 `agent` 参数在 `gemini` 和 `vertex_ai` 上都可用，例如 Vertex AI 上的 Google Deep Research 智能体，参见 [Vertex AI 上的 Deep Research](./interactions.md#vertex-ai-上的-deep-research)。调用其他提供商的模型请使用 `model` 参数。
 - 代理环境中必须配置 `GEMINI_API_KEY` 或 `GOOGLE_API_KEY`。通过 `api_key` 在单次请求中传入密钥的方式仅在 SDK 中受支持，代理端点目前不支持。
 
 ## 标签

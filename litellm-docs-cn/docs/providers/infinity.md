@@ -1,3 +1,9 @@
+---
+title: "通过 LiteLLM 使用 Infinity 嵌入与重排序"
+sidebar_label: "Infinity"
+description: "通过 Python SDK 或 AI 网关调用你 Infinity 服务器上的重排序与嵌入模型，兼容 Cohere 的 /rerank 与 OpenAI 兼容的 /embeddings。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

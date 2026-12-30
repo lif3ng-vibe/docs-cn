@@ -1,3 +1,8 @@
+---
+title: "LiteLLM AI 网关上的 Cato Networks 防护栏"
+sidebar_label: "Cato Networks"
+description: "在 LiteLLM AI 网关上接入 Cato Networks AI Security 防护栏：创建 Guard、选择检测项，并按密钥别名设置逐密钥策略。"
+---
 import Image from '@theme/IdealImage';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -75,18 +80,18 @@ curl -i http://localhost:4000/v1/chat/completions \
   -d '{
     "model": "{{openai_small}}",
     "messages": [
-      {"role": "user", "content": "hi my email is ishaan@berri.ai"}
+      {"role": "user", "content": "hi my email is bob@example.com"}
     ],
     "guardrails": ["cato-protected-app"]
   }'
 ```
 
-如果配置正确，由于 `ishaan@berri.ai` 会被 Cato Networks AI Security Guard 检测为 PII，你将收到一个状态码为 `400 Bad Request` 的类似响应：
+如果配置正确，由于 `bob@example.com` 会被 Cato Networks AI Security Guard 检测为 PII，你将收到一个状态码为 `400 Bad Request` 的类似响应：
 
 ```json
 {
   "error": {
-    "message": "\"ishaan@berri.ai\" detected as email",
+    "message": "\"bob@example.com\" detected as email",
     "type": "None",
     "param": "None",
     "code": "400"

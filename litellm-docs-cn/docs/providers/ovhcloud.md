@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 上的 OVHcloud AI Endpoints：配置"
+sidebar_label: "OVHCloud AI Endpoints"
+description: "通过 Python SDK 或 AI 网关，以 ovhcloud/ 前缀调用 OVHcloud AI Endpoints 模型。支持流式、工具调用、嵌入与音频转写。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
@@ -37,7 +43,7 @@ response = completion(
     temperature = 0.2,
     top_p = 0.9,
     user = "user",
-    api_key = "your-api-key" # Optional if set through the enviromnent variable.
+    api_key = "your-api-key" # Optional if set through the environment variable.
 )
 
 print(response)
@@ -64,7 +70,7 @@ response = completion(
     temperature = 0.2,
     top_p = 0.9,
     user = "user",
-    api_key = "your-api-key", # Optional if set through the enviromnent variable
+    api_key = "your-api-key", # Optional if set through the environment variable
     stream = True
 )
 
@@ -89,7 +95,7 @@ def print_message(role, content, is_tool_call=False, function_name=None):
         print(f"🧑 User: {content}")
     elif role == "assistant":
         if is_tool_call:
-            print(f"🤖 Assistant: I will call the function '{function_name}' to get some informations.")
+            print(f"🤖 Assistant: I will call the function '{function_name}' to get some information.")
         else:
             print(f"🤖 Assistant: {content}")
     elif role == "tool":

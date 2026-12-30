@@ -1,0 +1,52 @@
+{"h": "7fd715bfbd3c", "z": "继续 «71» 帧。返回当前所在的帧。若有 TypeScript 系统（«72»），每帧按调度逐个运行，系统在其所属调度中运行。"}
+{"h": "d97b16cdeeaf", "z": "«16» 导出 1 个组件、1 个 hook、5 个函数、3 个类、17 个值、18 个类型。Bevy 对应项：«17»。来源：⟦1⟧sdk/raea/src/app.ts⟦3⟧。"}
+{"h": "2acc2fbb4d27", "z": "继续 «130» 帧。返回当前所在的帧。若有 TypeScript 系统（«131»），每帧按调度逐个运行，系统在其所属调度中运行。"}
+{"h": "5439b3324301", "z": "命令行上传入的 props（«52» 或 «53»），可在程序任何位置读取；没有时为 «54»。合成作品的组件通过其 «55» 拿到它们。"}
+{"h": "12973fae17dd", "z": "插件成组添加，如同 Bevy 的 PluginGroup：«178» 替换名为 p 的成员，«179»\n跳过某个成员，App 按顺序添加其余成员。"}
+{"h": "4ddddc0ae601", "z": "一个无头 Bevy App，从 TypeScript 经 Bevy 远程协议驱动：带着插件打开它，然后生成、\n插入、查询、步进，并把 TypeScript 系统加进它的调度。"}
+{"h": "7822f9dcdec4", "z": "开始观察一个事件（BRP 的 world.observe+watch）。每调用一次返回的函数，便按顺序给出自上次调用以来触发的事件。«105» 把它限定到指向该实体的事件。"}
+{"h": "6489a3c1a138", "z": "开始观察一个事件（BRP 的 world.observe+watch）。每调用一次返回的函数，便按顺序给出自上次调用以来触发的事件。«164» 把它限定到指向该实体的事件。"}
+{"h": "ce94593d567d", "z": "一次手工修改：«251» 是合成作品自身的帧区间 [from, to)，依次播放；于是修剪、\n拆分、剪掉一个词或移动一段区间，都是对这份列表的修改；总长变为各区间之和。"}
+{"h": "2ef7e09b955e", "z": "把系统加入某个调度（Bevy 的 add_systems），每个系统由 «67» 各加一个；启动调度（PreStartup、Startup、PostStartup）之一会在 App 的下一帧之前把它们运行一次。返回 App，可链式调用。"}
+{"h": "f4493fee79f0", "z": "把系统加入某个调度（Bevy 的 add_systems），每个系统由 «126» 各加一个；启动调度（PreStartup、Startup、PostStartup）之一会在 App 的下一帧之前把它们运行一次。返回 App，可链式调用。"}
+{"h": "01442aed20ee", "z": "带着这些插件的无头 App；Startup 已运行，尚无帧步进。App 打开后，TypeScript 插件按顺序构建，随后 finish 与清理；其 Startup 系统在第一帧之前运行。"}
+{"h": "9f3e60e5607e", "z": "一组 TypeScript 系统（Bevy 用 configure_sets 的 SystemSet）：«84» 在每次调度运行时询问一次，先于其第一个成员，false 则全部跳过；«85»/«86» 把整个集合相对其他系统或集合排序。"}
+{"h": "cb9e9aec78d3", "z": "一组 TypeScript 系统（Bevy 用 configure_sets 的 SystemSet）：«143» 在每次调度运行时询问一次，先于其第一个成员，false 则全部跳过；«144»/«145» 把整个集合相对其他系统或集合排序。"}
+{"h": "8f90ef831a43", "z": "添加 TypeScript 插件与插件组（Bevy 的 add_plugins）：先按顺序构建每个插件，再逐个 finish，最后逐个清理。Rust 插件是编译进去的，必须在 App 打开时指名；在此指名一个新 Rust 插件会抛错。"}
+{"h": "42b9c23902eb", "z": "App 内针对反射事件的观察者：每次触发（或每次指向 «112» 的触发）时，«113» 的调用在同一批冲刷中运行，“$event” 代表事件的值，“$entity” 代表其目标。"}
+{"h": "32b8d382599f", "z": "App 内针对反射事件的观察者：每次触发（或每次指向 «171» 的触发）时，«172» 的调用在同一批冲刷中运行，“$event” 代表事件的值，“$entity” 代表其目标。"}
+{"h": "9de331758561", "z": "App 的插件，按顺序：Rust 插件按本次构建注册它们的名称（声明的名称，或其两段式：lightyear_server），编译进去并在 Startup 之前添加；TypeScript 插件（definePlugin）在其后构建"}
+{"h": "2522d28d3f62", "z": "Bevy 的常用运行条件（bevy_ecs::schedule::common_conditions、bevy_state 的 in_state、bevy_time 的 on_timer），\n作为 «190» 与 «191» 的 Condition。每次调用都会创建一个带各自状态的新条件\n（runOnce、resourceChanged、onTimer）。"}
+{"h": "d68bf76f0301", "z": "合成作品的控件：人们可以调节哪些 defaultProps，以及如何调节。每个控件指明一个 defaultProps 键，其值即控件的值；动态页的 Controls 面板把它们显示在时间线上，修改会作为该 prop 作用于实时画面"}
+{"h": "830e765e800d", "z": "从渲染它所用的 props 推算出的尺寸、帧率、长度或 props（命令行的 «37» 之下的 «36»）：它返回什么，上面那些值就被替换成什么，因此一个合成作品可按每份 props 文件渲染一条视频。它直接返回值，不返回 promise"}
+{"h": "b843b53a75f3", "z": "一次性系统（Bevy 的 register_system + run_system）：«88» 立即在当前的 World 上运行它；«89» 在当前 TypeScript 系统返回后运行它（如 Commands::run_system 在下一个同步点生效），若在步进之外调用则在帧末运行。«90» 注销它。"}
+{"h": "fbdaeda73e2d", "z": "任意作者的插件：raea 插件构建中的 Rust 插件，按其声明名称（package.json 的 raea.plugins：\n“avian”，或两段式：“lightyear_server”）或其生成的句柄（来自 avian.gen.tsx 的 «299»，其中携带\n«300»）指定；也可以是 TypeScript 的 Plugin，或它们组成的组。"}
+{"h": "645626e52326", "z": "一次性系统（Bevy 的 register_system + run_system）：«147» 立即在当前的 World 上运行它；«148» 在当前 TypeScript 系统返回后运行它（如 Commands::run_system 在下一个同步点生效），若在步进之外调用则在帧末运行。«149» 注销它。"}
+{"h": "88eb5d2cc136", "z": "绘制该帧时某个控件的值：合成作品中该名称的 prop、\n人们在实时舞台上设置的值；渲染时则是其 defaultProps。供树中深处的部分使用，这样该值\n无需作为 prop 层层下传；根组件可以像任何组件一样读取自己的 props。"}
+{"h": "4fe9d5562c3d", "z": "«6» 是 TypeScript 中的 Bevy App。视频在这里注册其合成作品（«7»、«8»）。\n以 App 形式编写的游戏或工具用 «9» 添加插件、在 Bevy 的调度（«10»、\n«11»、«12» 等，按名称导出）中添加系统；«13» 打开一个无头 App，可从脚本或测试中逐帧\n步进。"}
+{"h": "26d5706d9c6f", "z": "以 TypeScript 编写的插件，如同 bevy_app 的 Plugin trait：«283» 把它的系统、资源、观察者与\n状态加入 App；所有插件构建完成后，逐个运行其 «284»，再逐个运行其 «285»，与 App::run\n一致。按 «286» 保持唯一，除非 «287» 为 false（Bevy 对重复添加的唯一插件会 panic；这里则抛错）。"}
+{"h": "8479b00e5816", "z": "组件钩子作为 App 内的观察者：当 «107» 被添加、插入、弃用、移除或其实体被撤销时，«108» 的调用（BRP 方法，参数中的 “$entity” 代表该实体）就在同一批冲刷中、在任何其他东西看到 World 之前就地运行。«109» 给出自上次调用以来它为其触发的实体；«110» 移除它。"}
+{"h": "c31fe8b3f0c1", "z": "组件钩子作为 App 内的观察者：当 «166» 被添加、插入、弃用、移除或其实体被撤销时，«167» 的调用（BRP 方法，参数中的 “$entity” 代表该实体）就在同一批冲刷中、在任何其他东西看到 World 之前就地运行。«168» 给出自上次调用以来它为其触发的实体；«169» 移除它。"}
+{"h": "f49f6e37f901", "z": "以该尺寸比例绘制合成作品（大于 0，至多 1），保持各物所在位置：仍按其宽高布局（useVideoConfig 依旧如此报告），整体画得更小，因此 3D 视图追踪的像素更少。草稿用它，即更小的画面不影响成片的场合：应用的合成草稿与场景的保留帧以 0.5 绘制"}
+{"h": "05fbd6985065", "z": "对控件的修改如何作用于画面。«244»（默认）：运行中的舞台立即把它作为\nprop 绘制。«245»：舞台先重新打开文件，用于运行中的 3D 世界从第一帧起就保有的内容（一个\n形状、模型的文件、实例数、贴图、着色器）。«246»：从改动所在帧起的一切都重新计算，用于跨帧携带的状态（物理、粒子、游戏逐帧累积的状态）。"}
+{"h": "78eab9999443", "z": "以 TypeScript 编写的系统：«74» 每帧都会被调用，紧跟在 Bevy 自己的 «75» 系统之后（它是本帧调度之一：“First”、“PreUpdate”、“StateTransition”、“RunFixedMainLoop”、固定步长的 “FixedFirst”、“FixedPreUpdate”、“FixedUpdate”、“FixedPostUpdate”、“FixedLast”（每帧一个固定步长：时钟步长即时间步长）、“Update”、“SpawnScene”、“PostUpdate”、“Last”），运行在当帧的 World 上，先于下一个调度的系统；它通过 App 的方法查询、修改与观察（query、get、insert、call(“world.mutate_components”)、observe……）。返回一个移除它的函数。«76» 按 Bevy 的 add_systems(...).run_if().before().after().in_set() 的方式布置它：«77» 是其运行条件（每次运行前逐帧询问；见 «78»），«79»/«80» 指明同一调度中它先于或后于哪些其他系统或集合（成环会被拒绝），«81» 把它放进某个集合，«82» 为该集合给定条件与顺序。没有指明顺序时，系统按添加顺序运行。"}
+{"h": "bcbe347e3a3a", "z": "以 TypeScript 编写的系统：«133» 每帧都会被调用，紧跟在 Bevy 自己的 «134» 系统之后（它是本帧调度之一：“First”、“PreUpdate”、“StateTransition”、“RunFixedMainLoop”、固定步长的 “FixedFirst”、“FixedPreUpdate”、“FixedUpdate”、“FixedPostUpdate”、“FixedLast”（每帧一个固定步长：时钟步长即时间步长）、“Update”、“SpawnScene”、“PostUpdate”、“Last”），运行在当帧的 World 上，先于下一个调度的系统；它通过 App 的方法查询、修改与观察（query、get、insert、call(“world.mutate_components”)、observe……）。返回一个移除它的函数。«135» 按 Bevy 的 add_systems(...).run_if().before().after().in_set() 的方式布置它：«136» 是其运行条件（每次运行前逐帧询问；见 «137»），«138»/«139» 指明同一调度中它先于或后于哪些其他系统或集合（成环会被拒绝），«140» 把它放进某个集合，«141» 为该集合给定条件与顺序。没有指明顺序时，系统按添加顺序运行。"}
+{"h": "106332f2b0f8", "z": "⟦0⟧sao⟦2⟧"}
+{"h": "6e1442573bb3", "z": "«143»工具"}
+{"h": "078b216c219a", "z": "raea/asset"}
+{"h": "c431ac16e85d", "z": "⟦0⟧Rgba⟦2⟧"}
+{"h": "693e4b35c6e7", "z": "⟦0⟧GlbClip⟦2⟧"}
+{"h": "f44aa9f16b1e", "z": "其时长"}
+{"h": "5975208a62da", "z": "⟦0⟧glbBytes⟦2⟧"}
+{"h": "0be728c85ee8", "z": "⟦0⟧writeGlb⟦2⟧"}
+{"h": "68f2bada5df1", "z": "⟦0⟧GlbJoint⟦2⟧"}
+{"h": "71ca88986a16", "z": "⟦0⟧GlbScene⟦2⟧"}
+{"h": "56111ebf376b", "z": "«138»从这里开始"}
+{"h": "9936909ad10e", "z": "«37»（必需）"}
+{"h": "2472febe8384", "z": "«39»（必需）"}
+{"h": "7ab1f651ec20", "z": "«41»（必需）"}
+{"h": "8e6ebf52fbb1", "z": "«43»（必需）"}
+{"h": "62c3ac6aefd4", "z": "«45»（必需）"}
+{"h": "77704389598a", "z": "«52»（必需）"}
+{"h": "672b92de10dd", "z": "«55»（必需）"}
+{"h": "94914b3aaffd", "z": "«60»（必需）"}

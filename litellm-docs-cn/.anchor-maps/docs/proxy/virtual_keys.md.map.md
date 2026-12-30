@@ -34,6 +34,7 @@ Temporary Budget Increase | 临时提高预算 | 临时提高预算
 Restricting Key Generation | 限制密钥生成 | 限制密钥生成
 Spec | 规格说明 | 规格说明
 Types | 类型定义 | 类型定义
+Bulk generate keys for team members | 为团队成员批量生成密钥 | 为团队成员批量生成密钥
 **Next Steps - Set Budgets, Rate Limits per Virtual Key** | **后续步骤：为每个虚拟密钥设置预算与速率限制** | 后续步骤为每个虚拟密钥设置预算与速率限制
 Endpoint Reference (Spec) | 端点参考（规格） | 端点参考规格
 Keys | 密钥 | 密钥
@@ -42,3 +43,5 @@ Users | 用户 | 用户
 👉 API REFERENCE DOCS | 👉 API 参考文档 | 👉-api-参考文档
 Teams | 团队 | 团队
 👉 API REFERENCE DOCS | 👉 API 参考文档 | 👉-api-参考文档
+Restrict a key by client IP | 按客户端 IP 限制密钥 | 按客户端-ip-限制密钥
+Let key owners edit their own key budgets | 让密钥所有者编辑自己的密钥预算 | 让密钥所有者编辑自己的密钥预算

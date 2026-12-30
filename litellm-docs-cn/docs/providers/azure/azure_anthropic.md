@@ -1,3 +1,9 @@
+---
+title: "通过 LiteLLM 在 Azure Foundry 上使用 Claude"
+sidebar_label: "Azure Anthropic（经 Azure Foundry 的 Claude）"
+description: "在 Python SDK 或 AI 网关上，通过 LiteLLM 以 `azure_ai/` 前缀调用部署在 Azure Foundry 上的 Claude 模型，支持流式与工具调用。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
@@ -34,6 +40,8 @@ Azure Anthropic 支持两种身份验证方式：
 
 1. **API 密钥**：使用 `api-key` 请求头
 2. **Azure AD Token**：使用 `Authorization: Bearer <token>` 请求头（Microsoft Entra ID）
+
+在完全没有任何 API 密钥的情况下，LiteLLM 也可以自行从工作负载标识、托管标识或服务主体获取令牌（对 Claude 以及该资源上的其他对话与 Responses 模型均适用）。配置、LiteLLM 接受的凭证类型、环境变量中的密钥与凭证谁优先，以及每条路由所需的角色，参见[使用 Microsoft Entra ID 的无密钥认证](../azure_ai.md#使用-microsoft-entra-id-的无密钥认证)。
 
 ## API 密钥与配置
 

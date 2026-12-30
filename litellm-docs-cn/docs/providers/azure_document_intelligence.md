@@ -1,3 +1,9 @@
+---
+title: "通过 LiteLLM 使用 Azure Document Intelligence OCR"
+sidebar_label: "Azure Document Intelligence OCR"
+description: "通过 LiteLLM 用 Azure Document Intelligence 从 PDF 与图片中提取文本：在 SDK 中调用 litellm.ocr()，或在 AI 网关上调用 /ocr，并可追踪成本。"
+---
+
 # Azure Document Intelligence OCR
 
 ## 概览
@@ -181,7 +187,7 @@ curl -X POST http://localhost:4000/ocr \
 </Tabs>
 
 **功能特点**：
-- 以 Markdown 格式提取文本
+- 文本提取，需要时可输出 Markdown（参见 [Markdown 输出](#markdown-输出)）
 - 检测并提取表格
 - 分析文档结构
 - 识别段落与章节
@@ -358,6 +364,79 @@ for page in response.pages:
         print(f"Width: {page.dimensions.width}px")
         print(f"Height: {page.dimensions.height}px")
 ```
+
+## Markdown 输出
+
+<SinceVersion v="1.109.0" />
+
+设置 `outputContentFormat` 可以获得 Azure 的 Markdown 输出而非纯文本。取值为 `text` 或 `markdown`，不区分大小写。snake_case 写法 `output_content_format` 效果相同。不设置时，响应与之前一样是文本输出。
+
+Markdown 来自 Azure 的 `prebuilt-layout` 模型。在其他模型上 Azure 会忽略该设置并返回文本。
+
+在 LiteLLM 默认的响应格式中，`content` 是 Azure 的 Markdown，每个 `pages[].markdown` 是该页在 `content` 中的片段。按顺序拼接各页即可还原 `content`。
+
+在默认格式下请求 Markdown 时，响应还会带上 `"stringIndexType": "unicodeCodePoint"`。这意味着 `tables` 与 `keyValuePairs` 里的区间偏移按 Unicode 码点计数（也就是 Python 字符串索引使用的单位），而不是 Azure 默认的文本元素。
+
+使用 `"req_format": "native"` 时，代理返回 Azure 原始的 analyze 响应体，其 `analyzeResult.contentFormat` 为 `markdown`，偏移量保持 Azure 的默认单位。
+
+其他取值会返回 400 错误：`invalid OCR outputContentFormat, expected text or markdown`。如果在请求中、部署的 `litellm_params` 上，或通过 `litellm.drop_params = True` 设置了 `drop_params`，该值会被丢弃，得到文本输出。
+
+<Tabs>
+<TabItem value="sdk" label="SDK">
+
+```python showLineNumbers title="Markdown Output - SDK"
+import litellm
+import os
+
+os.environ["AZURE_DOCUMENT_INTELLIGENCE_API_KEY"] = "your-api-key"
+os.environ["AZURE_DOCUMENT_INTELLIGENCE_ENDPOINT"] = "https://your-resource.cognitiveservices.azure.com"
+
+response = litellm.ocr(
+    model="azure_ai/doc-intelligence/prebuilt-layout",
+    document={
+        "type": "document_url",
+        "document_url": "https://example.com/document.pdf"
+    },
+    outputContentFormat="markdown",
+)
+
+print(response.content)
+
+for page in response.pages:
+    print(f"Page {page.index}:")
+    print(page.markdown)
+```
+
+</TabItem>
+<TabItem value="proxy" label="Proxy">
+
+```yaml showLineNumbers title="proxy_config.yaml"
+model_list:
+  - model_name: azure-layout
+    litellm_params:
+      model: azure_ai/doc-intelligence/prebuilt-layout
+      api_key: os.environ/AZURE_DOCUMENT_INTELLIGENCE_API_KEY
+      api_base: os.environ/AZURE_DOCUMENT_INTELLIGENCE_ENDPOINT
+    model_info:
+      mode: ocr
+```
+
+```bash showLineNumbers title="cURL Request"
+curl -X POST http://localhost:4000/v1/ocr \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer your-api-key" \
+  -d '{
+    "model": "azure-layout",
+    "document": {
+      "type": "document_url",
+      "document_url": "https://example.com/document.pdf"
+    },
+    "outputContentFormat": "markdown"
+  }'
+```
+
+</TabItem>
+</Tabs>
 
 ## 异步支持
 

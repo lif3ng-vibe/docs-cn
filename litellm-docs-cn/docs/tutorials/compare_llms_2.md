@@ -5,7 +5,7 @@ import Image from '@theme/IdealImage';
 
 <div class="cell markdown" id="L-W4C3SgClxl">
 
-LiteLLM 允许你把任意 LLM 当作 `gpt-3.5-turbo` 的即插即用替代品
+LiteLLM 允许你把任意 LLM 当作 `{{openai_small}}` 的即插即用替代品
 
 本笔记带你走一遍如何使用 litellm 在给定的测试集上比较 GPT-4 与 Claude-2
 
@@ -63,7 +63,7 @@ os.environ['ANTHROPIC_API_KEY'] = ""
 
 <div class="cell markdown" id="Ktn25dfKEJF1">
 
-## 在同样的问题上调用 gpt-3.5-turbo 和 claude-2
+## 在同样的问题上调用一个 OpenAI 模型和一个 Anthropic 模型
 
 ## LiteLLM 的 `completion()` 让你用同一种格式调用所有 LLM
 

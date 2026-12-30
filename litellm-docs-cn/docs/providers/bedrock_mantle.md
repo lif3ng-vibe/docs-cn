@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 上的 Bedrock Mantle API：配置"
+sidebar_label: "Amazon Bedrock Mantle"
+description: "在 Python SDK 或 AI 网关上，按 Bedrock 价格通过 /messages、/responses 或对话端点调用 Amazon Bedrock Mantle 上的 Claude Mythos 预览版、GPT-5.5 与 gpt-oss。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
@@ -356,6 +362,23 @@ os.environ['BEDROCK_MANTLE_REGION'] = "us-east-1"  # or use AWS_REGION
 | `openai.gpt-oss-20b` | `/chat/completions` | 131K | $0.07 | $0.30 |
 | `openai.gpt-oss-safeguard-120b` | `/chat/completions` | 131K | $0.15 | $0.60 |
 | `openai.gpt-oss-safeguard-20b` | `/chat/completions` | 131K | $0.07 | $0.20 |
+
+## 最新模型别名
+
+<SinceVersion v="1.109.0" />
+
+`bedrock_mantle/<家族名>-latest` 形式的名称会跟随模型家族演进——当 LiteLLM 把家族指向更新的模型时，你的应用始终保留同一个模型字符串。可以像其他任何 Bedrock Mantle 模型名一样使用它们。LiteLLM 会把当前目标模型发给 Bedrock Mantle，并按该模型的价格计费。别名的工作原理与全部提供商的完整清单见 [Latest model aliases](https://docs.litellm.ai/docs/model_latest_aliases)。
+
+| 别名 | 模型家族 |
+| --- | --- |
+| `bedrock_mantle/gpt-luna-latest` | GPT Luna |
+| `bedrock_mantle/gpt-sol-latest` | GPT Sol |
+| `bedrock_mantle/gpt-terra-latest` | GPT Terra |
+| `bedrock_mantle/gpt-astra-latest` | GPT Astra |
+| `bedrock_mantle/claude-opus-latest` | Claude Opus |
+| `bedrock_mantle/claude-sonnet-latest` | Claude Sonnet |
+| `bedrock_mantle/claude-haiku-latest` | Claude Haiku |
+| `bedrock_mantle/grok-latest` | Grok |
 
 ## 使用示例
 

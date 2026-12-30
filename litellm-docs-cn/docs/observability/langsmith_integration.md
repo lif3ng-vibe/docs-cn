@@ -1,3 +1,9 @@
+---
+title: "LiteLLM AI 网关的 LangSmith 追踪"
+sidebar_label: "LangSmith"
+description: "从 Python SDK 或 AI 网关把 LiteLLM 追踪记录发送到 LangSmith，按请求设置项目、运行名称与标签，并调整批量大小与基础 URL。"
+---
+
 import Image from '@theme/IdealImage';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';

@@ -13,6 +13,8 @@ import TabItem from '@theme/TabItem';
 
 **而当设置了 `drop_params=True` 时**，LiteLLM 会改为丢弃这个不支持的参数，而不是抛出异常。这样你的代码无需为每家提供商单独调整参数，就能在不同提供商之间通用。
 
+在代理（Proxy）上，来自 Claude Code 和 Codex 的请求默认会丢弃不支持的参数。参见[代理上的 Claude Code 与 Codex](#代理上的-claude-code-与-codex)。
+
 ## 快速上手
 
 ```python
@@ -44,6 +46,17 @@ LiteLLM 按"提供商 + 模型"的粒度维护所有受支持的 OpenAI 参数�
 litellm_settings:
     drop_params: true
 ```
+
+### 代理上的 Claude Code 与 Codex
+
+来自 Claude Code 和 Codex 的请求（通过其 user agent 识别）即使未设置 `drop_params`，默认也会丢弃不支持的参数，避免它们的客户端专属参数在其他提供商上报错。若希望对这些请求同样抛出异常，请在 `litellm_settings` 中设置 `drop_params: false`。在 `model_list` 中对单个模型设置 `drop_params: false` 并不会关闭这一默认行为。
+
+```yaml
+litellm_settings:
+    drop_params: false
+```
+
+v1.103.0 到 v1.108.x 存在一个 bug，会使这些请求忽略 `litellm_settings` 中的 `drop_params: false`，v1.109.0 已修复。
 
 ## 在 `completion(..)` 中传入 drop_params
 

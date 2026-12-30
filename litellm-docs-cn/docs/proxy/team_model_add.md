@@ -6,7 +6,7 @@
 
 适合需要调用自己的微调（fine-tuning）模型的团队。
 
-## 在 `/model/add` 端点中指定团队 ID
+## 在 `/model/new` 端点中指定团队 ID
 
 
 ```bash

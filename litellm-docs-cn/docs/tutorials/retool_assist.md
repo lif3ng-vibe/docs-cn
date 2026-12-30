@@ -93,7 +93,7 @@ ngrok http 4000
 
 3. 填写表单：
    - **Name：** `LiteLLM`
-   - **Description：**（可选）例如 `LiteLLM Proxy - 100+ LLMs`
+   - **Description**：（可选）例如 `LiteLLM Proxy - 100+ LLMs`
    - **Provider Schema：** `OpenAI`
    - **Base URL：** 你的 ngrok 生成的 URL（例如 `https://abc123.ngrok-free.app`）或已部署代理的 URL。除非 Retool 要求，否则不要加 `/v1`
    - **API Key：** 第 3 步生成的 LiteLLM 虚拟密钥

@@ -24,7 +24,7 @@
 | 端点 | 协议 | 适用场景 | 所需请求头 | 服务器范围 | 预期响应 |
 |----------|----------|----------|------------------|--------------|-------------------|
 | `/mcp` | MCP JSON-RPC（streamable HTTP） | 直接的 MCP 客户端（Claude Desktop/Code、Cursor、MCP Inspector、FastMCP）要看到密钥可访问的全部服务器 | `x-litellm-api-key: Bearer sk-...`；可选 `x-mcp-servers: <name1>,<group1>` 收窄范围 | 密钥/团队有权使用的全部服务器，可用 `x-mcp-servers` 收窄 | MCP `initialize` / `tools/list` / `tools/call` JSON-RPC 响应；工具名带服务器别名前缀（如 `github_mcp-search_issues`） |
-| `/{server_name}/mcp` | MCP JSON-RPC（streamable HTTP） | 直接的 MCP 客户端只看一个服务器（或逗号分隔列表 `/{name1,name2}/mcp`） | `x-litellm-api-key: Bearer sk-...` | 仅指定服务器、工具集或访问组 | 相同的 JSON-RPC 响应，限定在该服务器 |
+| `/{server_name}/mcp` 或 `/mcp/{server_name}` | MCP JSON-RPC（streamable HTTP） | 直接的 MCP 客户端只看一个服务器（或逗号分隔列表 `/{name1,name2}/mcp`）。两种 URL 形式行为一致 | `x-litellm-api-key: Bearer sk-...` | 仅指定服务器、工具集或访问组 | 相同的 JSON-RPC 响应，限定在该服务器。对于单服务器场景，可以[从工具名中移除服务器名](#更新保存了旧名称的客户端) |
 | `/toolset/{toolset_name}/mcp` | MCP JSON-RPC（streamable HTTP） | 直接的 MCP 客户端只看某个[工具集](./mcp_toolsets)里的工具 | `x-litellm-api-key: Bearer sk-...` | 指定工具集 | 相同的 JSON-RPC 响应，限定在该工具集 |
 | `tools` 内的 `server_url: "litellm_proxy"` | LLM API（`/v1/responses` 或 `/v1/chat/completions`） | 让 LLM 在一次补全中发现并执行 MCP 工具。`litellm_proxy` 是字面哨兵值，不是 URL | LLM 请求带 `Authorization: Bearer sk-...`；按服务器上游凭据经 `x-mcp-...` 头或工具的 `headers` 对象提供 | 全部有权服务器，或用 `litellm_proxy/mcp/<server_alias>` 指定服务器或工具集 | Responses / Chat Completions 输出；`require_approval: "never"` 允许直接执行模型选中的工具 |
 | `GET /v1/mcp/server` | REST | 列出已配置的服务器，取真实 `server_id` / `server_name` | `Authorization: Bearer sk-...` 或 `x-litellm-api-key: sk-...` | 密钥可见的全部服务器 | 服务器对象 JSON 数组 |
@@ -46,6 +46,52 @@ curl -s -X POST http://localhost:4000/mcp \
 ```
 
 预期得到 JSON-RPC `result`，其 `tools` 数组包含密钥可访问服务器返回的带前缀工具名。某个上游没有返回工具时，可在 `result._meta` 里查看按服务器的结果。`401` 表示网关凭据错误；`/{server_name}/mcp` 返回 `404` 表示该服务器名、工具集或访问组不存在
+
+## 从工具名中移除服务器名
+
+<SinceVersion v="1.117.0" />
+
+LiteLLM 会把服务器名放在每个工具名前面，因此名为 `deepwiki_mcp` 的服务器上的 `ask_wiki_question` 会显示为 `deepwiki_mcp-ask_wiki_question`。这样在客户端同时使用多台服务器时可以区分工具。如果你的客户端只连一台服务器、且需要工具的原始名称，请在 `config.yaml` 中开启 `mcp_remove_single_server_prefix`，然后重启代理：
+
+```yaml title="config.yaml"
+general_settings:
+  mcp_remove_single_server_prefix: true
+```
+
+该设置默认关闭。它作用于网关上的所有 MCP 服务器，但仅在客户端连接到单服务器 URL 时生效。下表展示客户端看到的 `ask_wiki_question` 名称：
+
+| 客户端连接到 | 设置关闭时 | 设置开启时 |
+|--------------------|-------------|------------|
+| `/mcp/deepwiki_mcp` 或 `/deepwiki_mcp/mcp` | `deepwiki_mcp-ask_wiki_question` | `ask_wiki_question` |
+| `/mcp`（无论是否带 `x-mcp-servers`） | `deepwiki_mcp-ask_wiki_question` | `deepwiki_mcp-ask_wiki_question` |
+| `/deepwiki_mcp,github_mcp/mcp` | `deepwiki_mcp-ask_wiki_question` | `deepwiki_mcp-ask_wiki_question` |
+
+提示词（prompts）、资源（resources）与资源模板遵循同样的规则。工具集与访问组保留服务器名。
+
+要检查客户端拿到的名称，在该服务器的 URL 上列出工具：
+
+```bash
+curl -s -X POST http://localhost:4000/mcp/deepwiki_mcp \
+  -H "Content-Type: application/json" \
+  -H "Accept: application/json, text/event-stream" \
+  -H "x-litellm-api-key: Bearer $LITELLM_API_KEY" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}'
+```
+
+`tools` 数组中会包含 `"name":"ask_wiki_question"`。
+
+### 更新保存了旧名称的客户端
+
+设置开启后，`deepwiki_mcp-ask_wiki_question` 在该服务器的 URL 上会失效，调用它将返回 `Unknown tool`。如果客户端在提示词或允许列表中保存了旧名称，请改为 `ask_wiki_question`。密钥或团队上的工具权限无需更改，因为 LiteLLM 仍按相同的名称进行校验。
+
+### 工具保留服务器名的情形
+
+当简称可能引起歧义时，LiteLLM 会保留服务器名：
+
+- 简称与 LiteLLM 自带的工具重名（例如 `mcp_tool_search`），或与另一个工具的显示名相同。
+- URL 中的名称同时也是另一台服务器的名称，或属于一个包含其他服务器的访问组。
+
+[MCP 工具搜索](./mcp_tool_search)的结果同样保留服务器名。请用 `mcp_tool_call` 运行这些工具。
 
 ## 传输矩阵 {#transport-matrix}
 

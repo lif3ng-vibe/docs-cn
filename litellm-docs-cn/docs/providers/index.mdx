@@ -1,0 +1,35 @@
+---
+title: LiteLLM 支持的 AI 提供商
+slug: /providers
+sidebar_label: 全部提供商
+description: LiteLLM 支持的每一家模型提供商及其支持的端点。用一种 OpenAI 格式的 API，即可从 Python SDK 或 AI 网关调用它们。
+hide_table_of_contents: true
+---
+
+import ProviderCatalog from '@site/src/components/ProviderCatalog';
+import GitHubSourceCard from '@site/src/components/GitHubSourceCard';
+
+# AI 提供商
+
+LiteLLM 对下面每一家提供商都通过同一种 OpenAI 格式的 API 调用。把模型写成 `<prefix>/<model-name>`（例如 `anthropic/claude-sonnet-5`），同一个请求就能在 Python SDK 与网关之间通用。点开一家提供商查看它的密钥、配置与支持的参数。每个模型的价格与上下文窗口见 [Models & Pricing](https://models.litellm.ai)。
+
+社区插件请浏览[提供商插件目录](./plugins.mdx)。
+
+<GitHubSourceCard
+  items={[
+    {
+      title: '提供商集成',
+      path: 'litellm/llms',
+      description: '查看每一家受支持模型提供商的请求与响应转换实现。',
+      href: 'https://github.com/BerriAI/litellm/tree/main/litellm/llms',
+    },
+    {
+      title: '模型定价与上下文映射',
+      path: 'model_prices_and_context_window.json',
+      description: '查询各模型的 token 定价、上下文窗口与受支持能力。',
+      href: 'https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json',
+    },
+  ]}
+/>
+
+<ProviderCatalog />

@@ -1,8 +1,10 @@
 ---
-title: 沙箱
+title: litellm.agent() 的沙箱
+sidebar_label: 沙箱
+description: 选择 litellm.agent() 运行 harness 的位置，了解哪些工具运行在沙箱之内或之外。
 ---
 
-# 沙箱
+# `litellm.agent()` 的沙箱
 
 每次调用都必须传沙箱。CLI harness 在其中运行，Deep Agents 内置的文件与 shell 工具也作用于它。Tool Loop 与 Deep Agents 的 Python 工具跑在你的进程里，因此这些工具不会自动受沙箱限制
 

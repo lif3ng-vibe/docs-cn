@@ -1,3 +1,7 @@
+---
+keywords: [responses api, openai responses api]
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
@@ -7,6 +11,10 @@ import TabItem from '@theme/TabItem';
 LiteLLM 提供了一个符合 [OpenAI 的 `/responses` API](https://platform.openai.com/docs/api-reference/responses) 规范的端点。
 
 当提供商不支持 /chat/completions 端点时，发往该端点的请求可能会被自动桥接到这里。桥接的具体方式由模型的默认 `mode` 决定（参见 `model_prices_and_context_window`）。
+
+反之亦然：提供商自身没有 Responses API 配置的部署（`custom_openai/`、`baseten/`、`openai_like/` 及大多数其他 OpenAI 兼容提供商）会把 `/v1/responses` 桥接到 `/v1/chat/completions`。当服务器自己就能服务 `/responses` 时，在该部署的 `model_info` 下添加 `supported_endpoints: ["/v1/responses"]`，即可不加转换地转发请求。参见 [原生 /v1/responses 透传](https://docs.litellm.ai/docs/response_api_native_passthrough)
+
+<SinceVersion v="1.115.0" /> 在 xAI、Fireworks AI、Perplexity 与 GitHub Copilot 的原生 Responses 路由上，对于不支持的 `reasoning.mode` 或 `reasoning.context`，LiteLLM 会返回 HTTP 400，包括通过 `extra_body` 发送的情况。请省略不支持的字段，或启用 `drop_params` 让 LiteLLM 移除它。该校验不会针对 OpenAI 拒绝这些字段：默认情况下 LiteLLM 会把它们转发给上游，包括带有自定义非 OpenAI `api_base` 的 `openai/` 部署。
 
 | 功能 | 支持情况 | 说明 |
 |---------|-----------|--------|
@@ -20,7 +28,7 @@ LiteLLM 提供了一个符合 [OpenAI 的 `/responses` API](https://platform.ope
 | 负载均衡 | ✅ | 可在受支持的模型之间生效 |
 | 防护栏 | ✅ | 作用于输入与输出文本（仅限非流式） |
 | 支持的操作 | 创建响应、获取响应、删除响应 | |
-| 支持的 LiteLLM 版本 | 1.63.8+ | |
+| 支持的 LiteLLM 版本 | <SinceVersion v="1.63.8" /> | |
 | 支持的 LLM 提供商 | **所有 LiteLLM 支持的提供商** | `openai`、`anthropic`、`bedrock`、`vertex_ai`、`gemini`、`azure`、`azure_ai` 等 |
 
 ## 用法
@@ -188,7 +196,7 @@ for item in response.output:
 | Google AI Studio | `gemini/gemini-2.5-flash-image` | ❌ 否 |
 | Vertex AI | `vertex_ai/gemini-2.5-flash-image-preview` | ❌ 否 |
 | OpenAI | `gpt-4o`, `gpt-4o-mini`, `gpt-4.1`, `gpt-4.1-mini`, `gpt-4.1-nano`, `o3` | ✅ 是 |
-| AWS Bedrock | Stability AI、Amazon Nova Canvas 等模型 | 因模型而异 |
+| AWS Bedrock | Stability AI 系列模型 | 因模型而异 |
 | Fal AI | 多种图像生成模型 | 查看模型文档 |
 
 **注意**：`result` 字段中保存的是纯 base64 编码的图像数据，不含 `data:image/png;base64,` 前缀。保存之前必须先用 `base64.b64decode()` 解码。
@@ -1066,6 +1074,8 @@ general_settings:
 
 做法是把 Response ID 与用户 ID 一起加密，使用户只能访问自己的 Response ID。
 
+每个发出去的 `POST /v1/responses` 响应都会用一个全新的 nonce 加密，包括缓存命中。重复调用 `POST /v1/responses` 命中缓存时会返回不同的加密 `id`，但它们解析后指向同一个底层响应与归属者，因此客户端应把它们视作别名，避免跨请求比较顶层 `id` 来做缓存校验或去重。
+
 尝试访问他人的 Response ID 会返回 403：
 
 ```json
@@ -1154,6 +1164,10 @@ curl http://localhost:4000/v1/responses/{response_id} \
 
 在多份相同模型的部署之间使用 Responses API 时（例如多个 Azure OpenAI 端点），LiteLLM 提供会话连续性：携带 `previous_response_id` 的后续请求会被路由到生成原始响应的同一份部署。
 
+:::warning[这些检查的适用范围]
+`responses_api_deployment_check`、`encrypted_content_affinity`、`session_affinity` 与 `deployment_affinity` 作用于 `/v1/responses` 上的代理请求以及 `router.aresponses`。同步的 `router.responses` 会跳过它们，因此后续请求可能落到没有服务过第一轮的那份部署上。顶层 `routing_strategy` 为 `usage-based-routing`（旧版 v1 策略）时，每次调用（包括代理调用）都会跳过它们；没有通过 `router.select(..., kind="healthy")` 挑选部署的自定义策略同样如此。完整规则参见[会话亲和性](./routing.md#基础可靠性)。
+:::
+
 
 #### 使用示例
 
@@ -1221,12 +1235,12 @@ follow_up = await router.aresponses(
 要在 LiteLLM 代理中为 Responses API 启用会话连续性，请在代理的 config.yaml 中设置 `optional_pre_call_checks`。
 
 - `responses_api_deployment_check`：提供 `previous_response_id` 时的高优先级路由
-- `encrypted_content_affinity`：**[推荐]** 针对加密项（例如 `rs_...` 推理项）的内容感知路由（**要求 LiteLLM >= 1.82.3**）
+- `encrypted_content_affinity`：**[推荐]** 针对加密项（例如 `rs_...` 推理项）的内容感知路由 <SinceVersion v="1.82.3" />
 - `session_affinity`：基于 session id 的粘性会话（优先级高于 `deployment_affinity`）
 - `deployment_affinity`：基于用户密钥的粘性会话（没有 `previous_response_id` 也生效）
 
 :::tip[推荐：使用 `encrypted_content_affinity`]
-在跨**不同 API 密钥**的部署之间对 Responses API 负载均衡时，请用 `encrypted_content_affinity` 替代 `deployment_affinity`。它只固定包含加密内容的请求，既能避免配额缩水，又能防止 `invalid_encrypted_content` 错误。（要求 LiteLLM >= 1.82.3。）
+在跨**不同 API 密钥**的部署之间对 Responses API 负载均衡时，请用 `encrypted_content_affinity` 替代 `deployment_affinity`。它只固定包含加密内容的请求，既能避免配额缩水，又能防止 `invalid_encrypted_content` 错误。 <SinceVersion v="1.82.3" />
 :::
 
 注意事项：
@@ -1314,6 +1328,10 @@ follow_up = client.responses.create(
 
 `encrypted_content_affinity` 预检会把包含加密项的后续请求路由回源部署，而且**只在必要时**才这么做。
 
+:::warning[该检查的适用范围]
+`encrypted_content_affinity` 作用于 LLM API 路由（如 `/v1/responses`）上的代理请求，以及 `router.aresponses` 等异步 Router 方法。同步的 `router.responses` 会跳过它，因此携带加密项的后续请求可能落到没有创建这些项的部署上。顶层 `routing_strategy` 为 `usage-based-routing`（旧版 v1 策略）时，每次调用（包括代理调用）都会跳过它；没有通过 `router.select(..., kind="healthy")` 挑选部署的自定义策略同样如此。完整规则参见[会话亲和性](./routing.md#基础可靠性)。
+:::
+
 **主要优势**：
 - ✅ **配额不缩水**：与 `deployment_affinity` 不同，只固定包含加密项的请求
 - ✅ **绕过速率限制**：当加密内容要求特定部署时，RPM/TPM 限制会被绕过（无论如何该请求在其他部署上都会失败）
@@ -1334,7 +1352,7 @@ follow_up = client.responses.create(
 
 ### 源部署无法承接该轮请求时
 
-只有当源部署仍位于所路由模型组的健康池中时，固定才会生效。若源部署已不在池中（因出错进入冷却、被从配置移除，或该后续请求被路由到了别的模型组，例如 auto-router 切换档位，或客户端在各轮之间更换 `model`），LiteLLM 会先寻找同位部署，即解析出的 `api_base` 与 `api_key` 跟源部署完全一致的部署，并固定到它上面。不同区域或不同密钥的部署永远不会被视作同位，无论提供商本身是否接受，因此多区域模型组不存在同位。已被移出配置的源部署，或匹配不到任何部署的 ID，已经没有可匹配的凭据，会直接跳过同位搜索。
+只有当源部署仍位于所路由模型组的健康池中时，固定才会生效。若源部署已不在池中（因出错进入冷却、被从配置移除，或该后续请求被路由到了别的模型组，例如 auto-router 切换档位，或客户端在各轮之间更换 `model`），LiteLLM 会先寻找同位部署，即解析出的 `api_base` 与 `api_key` 跟源部署完全一致的部署，并固定到它上面。不同区域或不同密钥的部署本身不会被视作同位，无论提供商本身是否接受，因此多区域模型组不存在同位，除非你[声明共享加密边界](#配置-1)。已被移出配置的源部署，或匹配不到任何部署的 ID，已经没有可匹配的凭据，会直接跳过同位搜索。
 
 没有同位时，该轮请求会以降级形式被服务，而不是直接失败。在 Responses API 上，每个推理项保留其摘要文本，只丢失加密负载和 ID（没有任何可读文本的项会被整体丢弃）；在 `/v1/messages` 后续请求上，thinking 块会被整体丢弃。对话的其余部分不受影响，请求通过正常路由策略发往健康部署，模型在该轮重新推理。它返回的推理项会带上服务该轮的部署的 ID，因此后续各轮会固定到该部署。每次降级都会记录一条 router 警告，如果你在意跨轮推理连续性，请留意它：
 
@@ -1349,6 +1367,39 @@ EncryptedContentAffinityCheck: model_id=<id> cannot serve group <model> and no d
 对于一个由同一提供商的两份部署组成的带序模型组，请开启该检查。它的标记会写明每个项由哪份部署产出，因此跳步后的那一轮会直接保留应答部署的推理，前面不会先有一次失败调用；跳步本身也会记录上面那条警告；而当 `order: 1` 处于冷却、请求被直接派给 `order: 2` 时（没有跳步，也就没有跳步剥离），无法解密的内容会通过固定逻辑被丢弃而不是让请求失败。v1.105.x 及更早的版本会在跳步时重放失败部署的推理，于是目标返回 400（OpenAI 上是 `invalid_encrypted_content`，Bedrock 上是 `invalid encrypted reasoning`）；开启该检查后，基于顺序的跳步改为返回 429 `No deployments available`。
 
 该检查可以在代理运行期间通过 `POST /config/update` 开启或关闭，参见[在运行时更改亲和设置](./routing.md#配置项)。
+
+### 声明共享加密边界
+
+<SinceVersion v="1.110.0" /> 有些部署即使 `api_base` 不同也能相互解密推理内容。同一个 OpenAI 组织的区域端点是最常见的情形，因为 OpenAI 按组织加密推理内容。给它们配置相同的 `model_info.encrypted_content_boundary`，LiteLLM 就会把它们视作同位，这样当源部署无法承接某轮请求时，后续请求可以在同位上保留加密推理，而不是重新推理。这适用于上文的对等搜索、跨模型组的情形，以及基于顺序与 `fallbacks` 跳步上的剥离。只要源部署还在健康池中，它仍然优先。
+
+两份部署都设置该键时，只要取值相同它们就是同位，与 `api_base` 和 `api_key` 无关。任何一方未设置时，仍按 `api_base` 与 `api_key` 是否一致来判断。该值是你自己起的名字，LiteLLM 不会向提供商核验，所以只应把同一个值发给确实共享同一组织的部署。划错边界的部署会收到自己无法解密的推理内容，该轮会以 `invalid_encrypted_content` 失败，而不是用重新推理来兜底。
+
+```yaml showLineNumbers title="config.yaml"
+model_list:
+  - model_name: {{openai_large}}
+    litellm_params:
+      model: openai/{{openai_large}}
+      api_base: https://<region-1 endpoint>/v1
+      api_key: os.environ/OPENAI_API_KEY
+      order: 1
+    model_info:
+      id: region-1
+      encrypted_content_boundary: org-1
+
+  - model_name: {{openai_large}}
+    litellm_params:
+      model: openai/{{openai_large}}
+      api_base: https://<region-2 endpoint>/v1
+      api_key: os.environ/OPENAI_API_KEY
+      order: 2
+    model_info:
+      id: region-2
+      encrypted_content_boundary: org-1
+
+router_settings:
+  optional_pre_call_checks:
+    - encrypted_content_affinity
+```
 
 ### 配置
 
@@ -1818,6 +1869,8 @@ litellm_settings:
 general_settings:
   store_prompts_in_spend_logs: true
 ```
+
+`cold_storage_custom_logger: azure_storage` 的用法相同，配合 [Azure Blob Storage](./proxy/logging#azure-sentinel) 回调使用 <SinceVersion v="1.115.0" />
 
 2. 发起请求 1，不带 `previous_response_id`（新会话）
 

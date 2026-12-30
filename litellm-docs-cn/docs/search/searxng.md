@@ -1,4 +1,12 @@
+---
+title: "LiteLLM 的 SearXNG 搜索 API：自托管"
+sidebar_label: "SearXNG Search"
+description: "把 SearXNG 元搜索接入 LiteLLM：在 Python SDK 中调用 search() 或在 AI 网关上调用 /v1/search，可自托管或使用公共实例，并按类别搜索。"
+---
+
 # SearXNG 搜索
+
+[SearXNG](https://github.com/searxng/searxng) 是一个开源元搜索引擎，你可以自托管，也可以通过公共实例使用；LiteLLM 通过 Python SDK 中的一个 `search()` 调用与 AI 网关上的 `/v1/search` 端点将其暴露出来。
 
 **开源项目：** [https://github.com/searxng/searxng](https://github.com/searxng/searxng)
 

@@ -9,5 +9,6 @@ Size to Resolution Mapping | size 与分辨率对照 | size-与分辨率对照
 Async Usage | 异步用法 | 异步用法
 LiteLLM Proxy Usage | LiteLLM 代理用法 | litellm-代理用法
 Cost Tracking | 成本追踪 | 成本追踪
+Rate Limits | 速率限制 | 速率限制
 Troubleshooting | 故障排查 | 故障排查
 See Also | 另请参阅 | 另请参阅

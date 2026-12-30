@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 搭配 SAP Generative AI Hub：配置指南"
+sidebar_label: "SAP Generative AI Hub"
+description: "在 Python SDK 或 AI 网关中通过 LiteLLM 调用 SAP Generative AI Hub 编排服务上的模型，使用 AI Core 服务密钥认证，支持流式输出。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

@@ -1,3 +1,8 @@
+---
+title: "面向团队、密钥与模型的防护栏策略"
+sidebar_label: "[Beta] 防护栏策略"
+description: "在 LiteLLM AI 网关上把防护栏编成策略，并按全局、模型或团队/密钥（企业版）挂载，支持继承与默认挂载。"
+---
 import Image from '@theme/IdealImage';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -207,7 +212,7 @@ policies:
       add:
         - strict_content_filter
     condition:
-      model: "gpt-5.6.*"  # regex - matches {{openai_small}}, {{openai_large}}
+      model: "({{openai_small}}|{{openai_large}})"  # regex - matches {{openai_small}} or {{openai_large}}
 
   bedrock-compliance:
     guardrails:
@@ -307,16 +312,16 @@ curl -X POST "http://localhost:4000/policies/resolve" \
 
 ## 策略执行顺序
 
-当多条策略命中同一个请求时，LiteLLM 会按挂载范围从宽到窄的顺序执行它们：先 `scope: "*"`，再 `teams`，然后 `keys`、`tags`、`models`。同时组合了多种约束的挂载，按其中最窄的一项排序，并排在同层级单约束挂载之后（`models: [gpt-4o]` 排在 `teams: [finance], models: [gpt-4o]` 之前）。仍然并列的挂载保持其在 `config.yaml` 中的书写顺序；通过 API 或界面创建的挂载排在其后，新的在前。通过请求体传入的策略（`"policies": [...]`）在所有挂载命中之后按给定顺序执行。跨层级来看，执行顺序与挂载在 `config.yaml` 中的罗列方式以及由哪个 proxy worker 处理请求无关。
+当多条策略命中同一个请求时，LiteLLM 会按挂载范围从宽到窄的顺序执行它们：先 `scope: "*"`，再 `teams`，然后 `keys`、`tags`、`models`。同时组合了多种约束的挂载，按其中最窄的一项排序，并排在同层级单约束挂载之后（`models: [{{openai_large}}]` 排在 `teams: [finance], models: [{{openai_large}}]` 之前）。仍然并列的挂载保持其在 `config.yaml` 中的书写顺序；通过 API 或界面创建的挂载排在其后，新的在前。通过请求体传入的策略（`"policies": [...]`）在所有挂载命中之后按给定顺序执行。跨层级来看，执行顺序与挂载在 `config.yaml` 中的罗列方式以及由哪个 proxy worker 处理请求无关。
 
-这就是流水线实际的执行顺序，因此全局拦截策略一定会在模型级策略运行之前就拒绝请求。`x-litellm-applied-policies` 响应头，以及 `/policies/resolve` 和策略模拟器（Policy Simulator）返回的 `matched_policies`，也遵循同样的顺序。当同一策略在多个命中的范围上都有挂载时，它只会执行一次，按排序最靠前的那个挂载计，`matched_via` 报告的也是该挂载（两者都没有 `priority` 时报告 `scope:*` 而非 `model:gpt-4o`）。
+这就是流水线实际的执行顺序，因此全局拦截策略一定会在模型级策略运行之前就拒绝请求。`x-litellm-applied-policies` 响应头，以及 `/policies/resolve` 和策略模拟器（Policy Simulator）返回的 `matched_policies`，也遵循同样的顺序。当同一策略在多个命中的范围上都有挂载时，它只会执行一次，按排序最靠前的那个挂载计，`matched_via` 报告的也是该挂载（两者都没有 `priority` 时报告 `scope:*` 而非 `model:{{openai_large}}`）。
 
 要覆盖层级顺序，可以在挂载上设置一个可选的整数字段 `priority`。带 `priority` 的挂载排在所有不带 `priority` 的挂载之前，数值越小越先执行；两个值相同时，回退到上述层级顺序。不带 `priority` 的挂载行为与之前完全一致，现有配置不受影响。下面的例子里，尽管 `tags` 是更宽的层级，`model-policy` 仍会先于 `tag-policy` 执行：
 
 ```yaml showLineNumbers title="config.yaml"
 policy_attachments:
   - policy: model-policy
-    models: [gpt-4o]
+    models: [{{openai_large}}]
     priority: 1
   - policy: tag-policy
     tags: [production]
@@ -328,14 +333,14 @@ policy_attachments:
 ```yaml showLineNumbers title="config.yaml"
 policy_attachments:
   - policy: model-policy
-    models: [gpt-4o]
+    models: [{{openai_large}}]
   - policy: team-policy
     teams: [finance]
   - policy: global-policy
     scope: "*"
 ```
 
-来自 `finance` 密钥的 `gpt-4o` 请求会依次执行 `global-policy`、`team-policy`、`model-policy`，并返回 `x-litellm-applied-policies: global-policy,team-policy,model-policy`。
+来自 `finance` 密钥的 `{{openai_large}}` 请求会依次执行 `global-policy`、`team-policy`、`model-policy`，并返回 `x-litellm-applied-policies: global-policy,team-policy,model-policy`。
 
 ## 默认（回退）挂载
 
@@ -351,6 +356,8 @@ policy_attachments:
 ```
 
 携带 `strict-opt-in` 标签的请求只执行 `strict-guardrail`；不携带的请求只执行 `standard-guardrail`，且其在 `/policies/resolve` 和策略模拟器中的 `matched_via` 会带 `default:` 前缀（例如 `default:scope:*`）。默认挂载同样遵循 `teams`、`keys`、`models` 和 `tags`，因此 `teams: [finance], default: true` 只对没有命中其他任何挂载的 finance 请求生效。不带 `default` 的挂载行为与之前完全一致。
+
+默认挂载只会为运行在同一个钩子上的覆盖挂载让位。当两条策略都是[流水线策略](./policy_flow_builder)（其防护栏只在各自流水线的 `mode` 上运行）时，作用于 `pre_call` 的默认挂载在请求命中非默认的 `post_call` 流水线时仍然保持生效，因此团队自己加了输出检查之后，默认的输入检查依然保留。不带流水线的策略视为在所有钩子上运行，因此它会关闭其范围内的每一个默认挂载。如果想让覆盖挂载继续跳过所有默认挂载，请把一条不带流水线的策略也附加到该覆盖挂载的范围上。 <SinceVersion v="1.117.0" />
 
 `POST /policies/attachments` 接受同样的字段，`GET /policies/attachments/list` 会返回它；管理界面的新建挂载表单里是一个 Default 开关，Attachments 标签页里则多出一列 Default。
 

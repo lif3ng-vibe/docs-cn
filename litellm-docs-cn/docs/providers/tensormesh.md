@@ -1,3 +1,9 @@
+---
+title: "LiteLLM AI 网关上的 Tensormesh API"
+sidebar_label: "Tensormesh"
+description: "在 Python SDK 或 AI 网关中通过 `tensormesh/` 前缀经 LiteLLM 调用 Tensormesh 无服务器模型，支持流式输出、工具调用、推理与 Responses API。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

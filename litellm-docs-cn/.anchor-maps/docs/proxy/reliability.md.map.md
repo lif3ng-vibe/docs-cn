@@ -10,6 +10,7 @@
 ## Context Window Exceeded Fallback | 上下文窗口超限回退 | 上下文窗口超限回退
 ## Advanced | 进阶用法 | 进阶用法
 ### Fallbacks + Retries + Timeouts + Cooldowns | 回退、重试、超时与冷却 | 回退重试超时与冷却
+Creates that time out are sent once | 超时的创建请求只发送一次 | 超时的创建请求只发送一次
 Fallback to Specific Model ID | 回退到指定模型 ID | 回退到指定模型-id
 Test Fallbacks! | 测试回退 | 测试回退
 **Regular Fallbacks** | **常规回退** | 常规回退
@@ -26,3 +27,7 @@ Provider-prefixed fallback keys for bare model names | 裸模型名的提供商�
 Enforce Key Model Access on Fallbacks | 回退时强制执行密钥的模型访问权限 | 回退时强制执行密钥的模型访问权限
 Enforce Budget on Fallbacks | 回退时强制执行预算 | 回退时强制执行预算
 Disable Fallbacks (Per Request/Key) | 禁用回退（按请求/按密钥） | 禁用回退按请求按密钥
+Retry Flex before standard-tier fallback | 标准层级回退前先重试 Flex | flex-tier-fallbacks
+Validate the tier transition | 验证层级切换 | 验证层级切换
+Context error fallback precedence | 上下文错误的回退优先级 | 上下文错误的回退优先级
+Retry the group before falling back | 回退前先在同组内重试 | 回退前先在同组内重试

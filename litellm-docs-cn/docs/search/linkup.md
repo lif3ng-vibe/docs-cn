@@ -1,4 +1,12 @@
+---
+title: "配合 LiteLLM 使用 Linkup 搜索 API：Python 与网关"
+sidebar_label: "Linkup 搜索"
+description: "在 LiteLLM 中加入 Linkup 网页搜索：在 Python SDK 中调用 search() 或在 AI 网关上调用 /v1/search，支持深度搜索、带来源的答案与日期过滤。"
+---
+
 # Linkup 搜索
+
+[Linkup](https://linkup.so) 是一个面向 AI 应用的网页搜索 API，返回搜索结果或附带来源的答案；LiteLLM 通过 Python SDK 中的一个 `search()` 调用和 AI 网关上的 `/v1/search` 端点把它暴露出来。
 
 **获取 API 密钥：** [https://linkup.so](https://linkup.so)
 
@@ -127,6 +135,12 @@ response = search(
     structuredOutputSchema='{"type": "object", "properties": {"revenue": {"type": "string"}, "year": {"type": "string"}}}'
 )
 ```
+
+## 成本
+
+LiteLLM 依据[模型成本表](/docs/proxy/model_cost_map)为每次 Linkup 搜索计价。携带 `depth: "deep"` 的搜索按 `linkup/search-deep` 条目计费，`standard` 搜索或未带 `depth` 的搜索按 `linkup/search` 计费。这适用于 SDK、代理上的每个 `/search` 路由，以及代理为 [Web search 拦截](/docs/integrations/websearch_interception)执行的搜索。
+
+要为两种深度都设置你自己的费率，请在搜索工具上设置 `input_cost_per_query`，参见[按查询自定义定价](/docs/search#custom-per-query-pricing)。通过 `litellm.register_model` 为 `linkup/search` 注册的价格会持续作用于 deep 搜索，直到你同样注册 `linkup/search-deep`。
 
 ## 响应格式
 

@@ -53,6 +53,7 @@ The Problem | 问题所在 | 问题所在
 The Solution: `encrypted_content_affinity` | 解决方案：`encrypted_content_affinity` | 解决方案encrypted_content_affinity
 How It Works | 工作原理 | 工作原理
 When the originating deployment cannot serve the turn | 源部署无法承接该轮请求时 | 源部署无法承接该轮请求时
+Declaring a shared encryption boundary | 声明共享加密边界 | 声明共享加密边界
 Configuration | 配置 | 配置-1
 When to Use Each Affinity Type | 各亲和性类型的适用场景 | 各亲和性类型的适用场景
 Per-Model-Group Affinity Configuration | 按模型组的亲和性配置 | 按模型组的亲和性配置

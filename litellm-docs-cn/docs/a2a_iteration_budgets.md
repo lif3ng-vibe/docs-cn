@@ -35,7 +35,7 @@ LiteLLM 提供两个相互独立的 trace-id 开关，配置在智能体的 `lit
 4. 设置 **Max Iterations**，限制每个会话的 LLM 调用次数
 5. 设置 **Max Budget Per Session ($)**，限制每个会话的花费
 
-这些 trace-id 开关保存在智能体的 `litellm_params` 上；预算控制项（`max_iterations`、`max_budget_per_session`）则保存在虚拟密钥的元数据中。
+这些 trace-id 开关与预算控制项（`max_iterations`、`max_budget_per_session`）都保存在智能体的 `litellm_params` 上。
 
 ## 通过 API 配置
 
@@ -174,7 +174,7 @@ curl -X POST 'http://localhost:4000/chat/completions' \
 {
   "error": {
     "message": "Session budget exceeded for session session-abc-123. Current spend: $5.0032, max_budget_per_session: $5.00.",
-    "type": "budget_exceeded",
+    "type": "throttling_error",
     "code": 429
   }
 }

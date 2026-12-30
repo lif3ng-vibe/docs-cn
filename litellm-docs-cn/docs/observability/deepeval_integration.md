@@ -1,3 +1,9 @@
+---
+title: "DeepEval 追踪接入 LiteLLM：Confident AI"
+sidebar_label: "DeepEval"
+description: "使用 deepeval 回调把 LiteLLM Python SDK 的追踪数据发送到 Confident AI（DeepEval 平台），以调试、监控并评估 LLM 调用。"
+---
+
 import Image from '@theme/IdealImage';
 
 # DeepEval

@@ -1,3 +1,8 @@
+---
+title: "LiteLLM AI 网关上的 CrowdStrike AIDR 防护栏"
+sidebar_label: "CrowdStrike AIDR"
+description: "在 LiteLLM AI 网关上用 CrowdStrike AIDR 策略拦截提示注入、PII 与不雅内容，并完成采集器注册与安装配置。"
+---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

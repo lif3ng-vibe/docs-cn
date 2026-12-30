@@ -15,7 +15,7 @@ import TabItem from '@theme/TabItem';
 
 ## 配置导出器 {#send-your-first-trace}
 
-在你启动 Agent 的那个终端里执行以下 export 语句，并粘贴来自 Lens 追踪设置的端点与密钥：
+在你启动 Agent 的那个终端里执行以下 export 语句，并粘贴来自开发者视图（Developer view）中 **Agents > Connect agent > Standalone Lens > Set up manually** 的端点与密钥：
 
 ```bash
 export LENS_TRACING_KEY="<paste your Lens tracing key>"
@@ -39,7 +39,7 @@ export LITELLM_API_KEY="<your key with model access>"
 export LITELLM_MODEL="<your configured model alias>"
 ```
 
-模型密钥可以向管理员索取，或在仪表板（dashboard）的 **Virtual Keys** 页面获取；模型别名从 **Models** 页面复制。本地 Docker 网关的地址是 `http://localhost:4000`。注意模型密钥和追踪密钥用途不同。
+模型密钥可以向管理员索取，或在仪表板（dashboard）的 **Virtual Keys** 页面获取；模型别名从 **Model Management** 页面复制。本地 Docker 网关的地址是 `http://localhost:4000`。注意模型密钥和追踪密钥用途不同。
 
 ## 运行你的 Agent
 
@@ -620,7 +620,7 @@ backends:
     logs: false
 ```
 
-启动一个新的 Hermes 会话并提一个问题，配置的名称 **research_agent** 就会出现在 Lens 里。只靠 Hermes 内置的诊断遥测，拿不到调查所需的对话内容。
+启动一个新的 Hermes 会话并提一个问题，配置的名称 **research_agent** 就会出现在 Lens 里。只靠 Hermes 内置的诊断遥测，拿不到对话内容。
 
 [Hermes 完整指南与示例](/docs/proxy/lens/integrations/hermes)
 
@@ -672,7 +672,7 @@ python agent.py
 
 </Tabs>
 
-要找完整项目和多 Agent 示例，可以用侧边栏的 **Integrations** 指南，或查看[示例仓库](https://github.com/BerriAI/litellm-lens-example)。这些项目使用 `LENS_URL` 作为接入（ingestion）基础 URL，不带 `/v1/traces`，由各自的导出器补上这段路径。仪表板会在追踪设置区域直接展示各框架的代码片段。
+要找完整项目和多 Agent 示例，可以用侧边栏的 **Integrations** 指南，或查看[示例仓库](https://github.com/BerriAI/litellm-lens-example)。这些项目使用 `LENS_URL` 作为接入（ingestion）基础 URL，不带 `/v1/traces`，由各自的导出器补上这段路径。在开发者视图中，**Agents > Connect agent > Your own agent** 展示了多个框架的设置代码片段。
 
 想要一个能直接跑通的示例，可以用 [DeepLite](https://github.com/BerriAI/deeplite)：在其 `.env` 文件里设置 `LITELLM_DEV_BASE=https://<your-lens-ingestion-host>/v1/traces` 和 `LITELLM_DEV_KEY=<your-lens-tracing-key>`，然后运行 Agent。
 
@@ -680,18 +680,18 @@ python agent.py
 
 ## 4. 查看你的第一条追踪记录 {#view-your-first-trace}
 
-打开 **Lens > Traces**，选择一个覆盖你这次运行的时间范围，然后点进去。对上面的示例而言，找 **research_agent** 即可。创建调查（investigation）时，**Agent** 下也能选到同一个名称。选中某一步，即可查看它的输入、输出和属性。
+打开 **Lens > Traces**，选择一个覆盖你这次运行的时间范围，然后点进去。对上面的示例而言，找 **research_agent** 即可。同一个名称会出现在 Agent 下拉框里。选中某一步，即可查看它的输入、输出和属性。
 
 ![research_agent 的追踪记录，包含提问、模型调用和最终回答。](/img/lens/first-agent-trace.png)
 
-确认能看到任务、工具结果和最终回答。如果看不到，先更新 Agent 的插桩配置，再发起调查。
+确认能看到任务、工具结果和最终回答。如果看不到，请更新 Agent 的插桩配置。
 
 ## 故障排查
 
 | 现象 | 排查要点 |
 | --- | --- |
 | 有模型回答，但没有追踪记录 | 在运行 Agent 的同一个终端里设置导出器变量；插桩要在创建 Agent 之前初始化；检查终端里有没有导出器报错。 |
-| 追踪端点返回 `401` | 请使用专用的 Lens 追踪密钥，模型密钥无法上传追踪记录。 |
+| 追踪端点返回 `401` | 在 Lens 端点处请使用专用的 Lens 追踪密钥；LiteLLM 密钥只在网关地址处被接受。 |
 | 追踪端点返回 `404` 或 `410` | 从仪表板复制完整端点：有 `/lens-ingest` 就保留，`/v1/traces` 只出现一次。 |
 | 刚创建密钥就返回 `429` | 凭据同步最多需要 30 秒，稍候重试即可。 |
 | 设置页要求提供 `LITELLM_LENS_PUBLIC_URL`，或上传返回 `503` | 请管理员[检查服务连接](./deployment.md#check-the-installation)。 |

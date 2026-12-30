@@ -17,6 +17,7 @@ advisor 工具目前处于测试版（beta）阶段。请在请求中包含 `ant
 | 提供商 | Chat Completions API | Messages API | 说明 |
 |----------|---------------------|--------------|-------|
 | **Anthropic API** | ✅ | ✅ | 原生支持；在服务端运行 |
+| **Claude on Google Cloud（Anthropic 托管）** | ✅ | ✅ | 原生支持，在服务端运行 <SinceVersion v="1.116.0" /> |
 | **OpenAI / Azure OpenAI** | ✅ | ✅ | LiteLLM 编排循环 |
 | **Amazon Bedrock** | ✅ | ✅ | LiteLLM 编排循环 |
 | **Google Vertex AI** | ✅ | ✅ | LiteLLM 编排循环 |

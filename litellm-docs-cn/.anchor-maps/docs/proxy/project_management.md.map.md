@@ -1,4 +1,4 @@
-✨ [Beta] Project Management | ✨ [Beta] 项目管理 | -beta-项目管理
+Project Management | 项目管理 | 项目管理
 Quick Start | 快速上手 | 快速上手
 Step 1: Create a Project | 步骤 1：创建项目 | 步骤-1创建项目
 Step 2: Generate API Key for Project | 步骤 2：为项目生成 API 密钥 | 步骤-2为项目生成-api-密钥
@@ -10,4 +10,6 @@ POST /project/update | POST /project/update | post-projectupdate
 GET /project/info | GET /project/info | get-projectinfo
 GET /project/list | GET /project/list | get-projectlist
 DELETE /project/delete | DELETE /project/delete | delete-projectdelete
-Model-Specific Quotas | 模型专属配额 | 模型专属配额
+Model-Specific Quotas | 模型级配额 | 模型级配额
+Require quotas on project models | 强制要求项目模型设置配额 | 强制要求项目模型设置配额
+Per-provider and per-model requirements | 按提供商与按模型的要求 | 按提供商与按模型的要求

@@ -13,3 +13,4 @@ Advanced - Hide models from the model listing | 进阶：在模型列表中隐�
 1. Create Custom Handler | 1. 创建自定义处理器 | 1-创建自定义处理器-1
 2. Update config.yaml | 2. 更新 config.yaml | 2-更新-configyaml-1
 3. Test it! | 3. 测试一下 | 3-测试一下-1
+Advanced - Check the model on file uploads | 进阶：在文件上传时检查模型 | 进阶在文件上传时检查模型

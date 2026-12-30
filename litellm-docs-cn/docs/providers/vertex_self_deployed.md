@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 搭配 Vertex AI 自部署模型"
+sidebar_label: "Vertex AI - 自部署模型"
+description: "通过 LiteLLM 与 config.yaml，在 Gemini Enterprise Agent Platform（原 Vertex AI）上调用你自己的 Model Garden、Gemma 与 MedGemma 端点。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

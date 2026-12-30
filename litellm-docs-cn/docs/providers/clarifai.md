@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 上的 Clarifai API：Python SDK 与网关"
+sidebar_label: "Clarifai"
+description: "通过 LiteLLM Python SDK 或 AI 网关访问 Clarifai 托管的 gpt-oss、GPT-5、Claude、Grok、Gemini 与 Qwen 模型，支持流式与工具调用。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

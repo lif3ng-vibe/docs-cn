@@ -1,4 +1,12 @@
+---
+title: "配合 LiteLLM 使用 You.com 搜索 API：配置指南"
+sidebar_label: "You.com 搜索"
+description: "在 LiteLLM 中加入 You.com 网页搜索：在 Python SDK 中调用 search() 或在 AI 网关上调用 /v1/search，免费层免密钥，也可使用 API 密钥。"
+---
+
 # You.com 搜索
+
+[You.com](https://you.com/docs) 的搜索 API 为 LLM 应用返回网页与新闻结果；LiteLLM 通过 Python SDK 中的一个 `search()` 调用和 AI 网关上的 `/v1/search` 端点把它暴露出来。
 
 **获取 API 密钥（可选，用于更高的速率限制）：** [https://you.com/docs](https://you.com/docs)
 

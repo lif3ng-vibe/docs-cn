@@ -1,3 +1,8 @@
+---
+title: "在 LiteLLM 演练场中测试防护栏"
+sidebar_label: "防护栏测试演练场"
+description: "在 LiteLLM 管理界面的演练场里，用示例输入并排测试并对比多个防护栏，确认无误后再对线上流量开启。"
+---
 import Image from '@theme/IdealImage';
 
 # 防护栏测试演练场

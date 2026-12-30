@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 的 Literal AI 日志记录：多步骤追踪"
+sidebar_label: "Literal AI"
+description: "从 Python SDK 或 AI 网关把 LiteLLM 调用日志记录到 Literal AI，通过装饰器实现多步骤智能体追踪，并把 generation 绑定到提示词。"
+---
+
 import Image from '@theme/IdealImage';
 
 # Literal AI
@@ -101,7 +107,6 @@ literalai_client.instrument_openai()
 
 settings = {
     "model": "{{openai_small}}", # model you want to send litellm proxy
-    "temperature": 0,
     # ... more settings
 }
 

@@ -1,6 +1,6 @@
 # 使用微调后的 gpt-3.5-turbo
 LiteLLM 允许你用 `completion` 调用你微调过的 gpt-3.5-turbo 模型。
-如果你想创建自己的微调版 gpt-3.5-turbo 模型，可以跟随这篇教程操作：https://platform.openai.com/docs/guides/fine-tuning/preparing-your-dataset
+OpenAI 已在 2026 年 10 月 23 日前下线所有 `gpt-3.5-turbo` 模型（包括微调版），因此下面的示例已无法运行。由 OpenAI 仍在提供服务的基础模型微调而来的模型，会以 `ft:` 名称继续可用，直到那个基础模型本身下线。OpenAI 已于 2026 年 12 月 15 日起不再接受新的微调任务（[OpenAI 弃用公告](https://developers.openai.com/api/docs/deprecations)）。
 
 微调模型创建完成后，就可以用 `litellm.completion()` 调用它
 

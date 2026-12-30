@@ -1,7 +1,7 @@
 # 补全 Token 用量与成本
 默认情况下，LiteLLM 会在所有补全请求中返回 Token 用量（[详见这里](https://litellm.readthedocs.io/en/latest/output/)）
 
-LiteLLM 在所有调用中都会返回 `response_cost`。
+LiteLLM 现在会在所有调用中返回 `response_cost`。
 
 ```python
 from litellm import completion
@@ -13,6 +13,23 @@ response = litellm.completion(
         )
 
 print(response._hidden_params["response_cost"])
+```
+
+流式调用的 `response_cost` 在流结束后才是最终值。在接收 chunk 的过程中，它保持初始值（有定价的模型为 `0.0`，无定价的模型为 `None`），当最后一个 chunk 到达后，它就会持有整次调用的总成本。如果中途停止读取流，流永远不会真正结束，因此它会一直保持初始值。<SinceVersion v="1.114.0" />
+
+```python
+from litellm import completion
+
+stream = completion(
+    model="{{openai_small}}",
+    messages=[{"role": "user", "content": "Hey, how's it going?"}],
+    stream=True,
+    stream_options={"include_usage": True},
+)
+for chunk in stream:
+    pass
+
+print(stream._hidden_params["response_cost"])
 ```
 
 LiteLLM 还提供了一些辅助函数：

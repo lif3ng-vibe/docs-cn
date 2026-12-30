@@ -1,0 +1,999 @@
+{"h":"f1d9e0469ee8","t":"the ","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the frame (of the enclosing Sequence) the simulation starts on (0); before it everything i | 后文: elements to simulate, and anything else to draw"}
+{"h":"6853c98a6f43","t":"Member","ctx":"[docs/reference/sdk/3d/index.html] | 前文: A 2D shape (Manifold&#39;s CrossSection), held by value: its contours (counter-clockwise s | 后文: What it does"}
+{"h":"1435c9c80df8","t":"raea/3d","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧Docs⟦2⟧ ⟦4⟧ SDK⟦6⟧ ⟦8⟧3D⟦10⟧ | 后文: raea&#x27;s scene layer: models, physics, splats, matchmoves, instancing, custom shader pa"}
+{"h":"75a9c840c538","t":"radians","ctx":"[docs/reference/sdk/3d/index.html] | 前文: where it stands, metres (x, y, z) | 后文: one number, or x, y and z"}
+{"h":"a63788ba696d","t":"degrees","ctx":"[docs/reference/sdk/3d/index.html] | 前文: a start (or, with fixed, the place) for its bottom centre | 后文: it stays at : the rules move the others round it"}
+{"h":"1c977f12970c","t":"⟦0⟧Fog⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧Fisheye⟦2⟧ | 后文: ⟦0⟧FogVolume⟦2⟧"}
+{"h":"32fc974c904c","t":"⟦0⟧Goo⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧Gizmo⟦2⟧ | 后文: ⟦0⟧Grade⟦2⟧"}
+{"h":"4788239e0d82","t":"⟦0⟧sdf⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧outline⟦2⟧ | 后文: ⟦0⟧Types⟦2⟧"}
+{"h":"b46b91bcfb5c","t":"⟦0⟧Hit⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧GrassProps⟦2⟧ | 后文: ⟦0⟧ImagePlaneProps⟦2⟧"}
+{"h":"ba080a1645bf","t":"metres (1)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the base&#39;s radius, metres (0.5) | 后文: How the tube draws the picture. Every value is optional; on the Screen draws it flat and s"}
+{"h":"ae73e7f3631f","t":"N·s, world","ctx":"[docs/reference/sdk/3d/index.html] | 前文: seconds from the simulation&#39;s start | 后文: where it&#39;s applied (world, metres): off the centre it spins the body too"}
+{"h":"14b7ae088f98","t":"its shader","ctx":"[docs/reference/sdk/3d/index.html] | 前文: (required) | 后文: The props of ⟦1⟧ ⟦3⟧, tabled there."}
+{"h":"80fe0afce660","t":"metres (6)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: What it is | 后文: the clear trunk below the crown, a share of the height (0.35)"}
+{"h":"b2c7ab3d4e10","t":"⟦0⟧Body⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧Bloom⟦2⟧ | 后文: ⟦0⟧BufferMesh⟦2⟧"}
+{"h":"9b866c7d058d","t":"⟦0⟧Cone⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧Compute⟦2⟧ | 后文: ⟦0⟧Cuboid⟦2⟧"}
+{"h":"03576cbac82a","t":"⟦0⟧Fire⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧EnvironmentMapLight⟦2⟧ | 后文: ⟦0⟧Fisheye⟦2⟧"}
+{"h":"39227c98d290","t":"⟦0⟧Look⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧LensDistortion⟦2⟧ | 后文: ⟦0⟧Matchmove⟦2⟧"}
+{"h":"2b1e0498a665","t":"⟦0⟧Part⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧Outline⟦2⟧ | 后文: ⟦0⟧PhaseItem⟦2⟧"}
+{"h":"d3ceb6978280","t":"⟦0⟧Span⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧Skybox⟦2⟧ | 后文: ⟦0⟧Sphere⟦2⟧"}
+{"h":"a8eb0eb48f5b","t":"⟦0⟧part⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧matchmoveView⟦2⟧ | 后文: ⟦0⟧physicsRequest⟦2⟧"}
+{"h":"0db5373d9029","t":"⟦0⟧pick⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧physicsRequest⟦2⟧ | 后文: ⟦0⟧place⟦2⟧"}
+{"h":"5ea4e5241d70","t":"⟦0⟧grow⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧crossSection⟦2⟧ | 后文: ⟦0⟧manifold⟦2⟧"}
+{"h":"6fcf08de8b4d","t":"⟦0⟧Vec3⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧TreeOptions⟦2⟧ | 后文: ⟦0⟧VertexFormat⟦2⟧"}
+{"h":"daeaedfe72d9","t":"«2720»Tools","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧raea/sprite⟦2⟧ | 后文: ⟦0⟧raea/check⟦2⟧"}
+{"h":"dbfa222ae855","t":"Bevy: «24».","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Screen-space ambient occlusion: creases, corners and the ground under things darken where  | 后文: Takes ⟦1⟧ ⟦3⟧&#39;s props."}
+{"h":"057245f2fbf4","t":"Bevy: «31».","ctx":"[docs/reference/sdk/3d/index.html] | 前文: A procedural sky: Bevy&#39;s physically based atmosphere (Earth&#39;s air), drawn behind e | 后文: Takes ⟦1⟧ ⟦3⟧&#39;s props."}
+{"h":"e66b5580dfc1","t":"Bevy: «47».","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Glow around bright parts (emissive materials, strong highlights). Put it inside the Canvas | 后文: Takes ⟦1⟧ ⟦3⟧&#39;s props."}
+{"h":"5b52cfb6df67","t":"Bevy: «94».","ctx":"[docs/reference/sdk/3d/index.html] | 前文: A mesh from its own vertex buffers, as the geometry of a ⟦1⟧ (Bevy&#39;s Mesh built from a | 后文: Takes ⟦1⟧ ⟦3⟧&#39;s props."}
+{"h":"758393a02f49","t":"Its volume.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Scaled uniformly, or per axis. | 后文: Its bounding box."}
+{"h":"227525a85c62","t":"⟦0⟧Bloom⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧BevyResource⟦2⟧ | 后文: ⟦0⟧Body⟦2⟧"}
+{"h":"fb5e63fb6892","t":"⟦0⟧Decal⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧Cylinder⟦2⟧ | 后文: ⟦0⟧DepthCopy⟦2⟧"}
+{"h":"b390534ebc9b","t":"⟦0⟧Gizmo⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧GBufferPass⟦2⟧ | 后文: ⟦0⟧Goo⟦2⟧"}
+{"h":"6da9991cff8a","t":"⟦0⟧Grade⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧Goo⟦2⟧ | 后文: ⟦0⟧Grass⟦2⟧"}
+{"h":"ac056314bbf4","t":"⟦0⟧Grass⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧Grade⟦2⟧ | 后文: ⟦0⟧ImagePlane⟦2⟧"}
+{"h":"c4e8578765f9","t":"⟦0⟧Model⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧MeshShaderPass⟦2⟧ | 后文: ⟦0⟧MotionBlur⟦2⟧"}
+{"h":"061a803e05e7","t":"⟦0⟧Plate⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧Plane3d⟦2⟧ | 后文: ⟦0⟧Refinish⟦2⟧"}
+{"h":"9e7a2b8d439b","t":"⟦0⟧Scene⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧RichText⟦2⟧ | 后文: ⟦0⟧Screen⟦2⟧"}
+{"h":"93b376630201","t":"⟦0⟧Splat⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧Sphere⟦2⟧ | 后文: ⟦0⟧Sprite⟦2⟧"}
+{"h":"70c190521d58","t":"⟦0⟧Torus⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧ToneMapping⟦2⟧ | 后文: ⟦0⟧Volume⟦2⟧"}
+{"h":"69ce91790d9b","t":"⟦0⟧Hooks⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧ZFight⟦2⟧ | 后文: ⟦0⟧useBake⟦2⟧"}
+{"h":"d28a61d20a0b","t":"⟦0⟧about⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧Functions⟦2⟧ | 后文: ⟦0⟧bodyPose⟦2⟧"}
+{"h":"a168681d990b","t":"⟦0⟧dofOf⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧clipEvents⟦2⟧ | 后文: ⟦0⟧eulerOf⟦2⟧"}
+{"h":"b3e90dd4a7bc","t":"⟦0⟧place⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧pick⟦2⟧ | 后文: ⟦0⟧pointerRay⟦2⟧"}
+{"h":"0e0a300b9019","t":"⟦0⟧toHex⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧teleport⟦2⟧ | 后文: ⟦0⟧Classes⟦2⟧"}
+{"h":"f6a157201626","t":"⟦0⟧Field⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧CrossSection⟦2⟧ | 后文: ⟦0⟧Solid⟦2⟧"}
+{"h":"d20e6d1dab11","t":"⟦0⟧Solid⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧Field⟦2⟧ | 后文: ⟦0⟧Values⟦2⟧"}
+{"h":"04853ce9e54e","t":"⟦0⟧Baked⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧AtmosphereProps⟦2⟧ | 后文: ⟦0⟧BevyComponentProps⟦2⟧"}
+{"h":"3c698febef71","t":"⟦0⟧Shape⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧ShadowsProps⟦2⟧ | 后文: ⟦0⟧Shape2DProps⟦2⟧"}
+{"h":"0893ddf9a261","t":"kg/m³ (1000)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: kg (else volume x density) | 后文: 0 slides, 1 grips (0.5)"}
+{"h":"3f181441bb3b","t":"Rust: «109».","ctx":"[docs/reference/sdk/3d/index.html] | 前文: A compute over the frame, in the 3D beside the camera; several run in the order written, b | 后文: Used in: ⟦1⟧shader/compute_shader_game_of_life⟦3⟧, ⟦5⟧shader_advanced/compute_mesh⟦7⟧."}
+{"h":"29ea0f83c736","t":"Bevy: «111».","ctx":"[docs/reference/sdk/3d/index.html] | 前文: A cone: [radius, height], its point up (along y). | 后文: Also takes the props of ⟦1⟧ ⟦3⟧ ( , , )."}
+{"h":"2b8eea08d593","t":"Bevy: «123».","ctx":"[docs/reference/sdk/3d/index.html] | 前文: [radiusTop, radiusBottom, height], standing up (along y) as three.js has it. | 后文: Also takes the props of ⟦1⟧ ⟦3⟧ ( , , )."}
+{"h":"bcfc5b44a07c","t":"Bevy: «129».","ctx":"[docs/reference/sdk/3d/index.html] | 前文: A picture pressed onto whatever surface it lies across: a label on a jar, a stain on a cou | 后文: Takes ⟦1⟧ ⟦3⟧&#39;s props."}
+{"h":"8cea0b8cc78a","t":"Rust: «132».","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Inside a Camera3d: its depth buffer copied each frame, after its prepass and before its ma | 后文: Prop"}
+{"h":"7f1af9a03ce0","t":"Bevy: «138».","ctx":"[docs/reference/sdk/3d/index.html] | 前文: A lens&#39;s depth of field: what&#39;s nearer or farther than the camera&#39;s blurs. Put | 后文: Takes ⟦1⟧ ⟦3⟧&#39;s props."}
+{"h":"73b2eed9d798","t":"Bevy: «180».","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Light from all around, out of a panorama: soft light from the sky and reflections of it in | 后文: Takes ⟦1⟧ ⟦3⟧&#39;s props."}
+{"h":"ae80faba79a2","t":"Bevy: «183».","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Bevy&#39;s EnvironmentMapLight with its own prefiltered maps, as Bevy&#39;s examples put o | 后文: Takes ⟦1⟧ ⟦3⟧&#39;s props."}
+{"h":"c2404536283b","t":"Bevy: «186».","ctx":"[docs/reference/sdk/3d/index.html] | 前文: A fire: a flame drawn as a volume, its tongues rising, curling and tearing off as it burns | 后文: Takes ⟦1⟧ ⟦3⟧&#39;s props."}
+{"h":"1a0138e086e1","t":"Bevy: «192».","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Distance fog: far things fade into . Inside the ⟦1⟧ it is Bevy&#39;s DistanceFog on that c | 后文: Takes ⟦1⟧ ⟦3⟧&#39;s props."}
+{"h":"b13b8ab6b6bb","t":"Bevy: «196».","ctx":"[docs/reference/sdk/3d/index.html] | 前文: A box of air that light shows in: dust in a sunbeam, smoke, a haze of blood. Needs a ⟦1⟧ i | 后文: Takes ⟦1⟧ ⟦3⟧&#39;s props."}
+{"h":"5f9c06a0e59a","t":"Rust: «199».","ctx":"[docs/reference/sdk/3d/index.html] | 前文: A full-screen pass over the scene camera&#39;s frame, beside the camera; several run in th | 后文: Takes ⟦1⟧ ⟦3⟧&#39;s props."}
+{"h":"0900e6ca2d66","t":"Rust: «202».","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Inside a Camera3d with Bevy&#39;s DepthPrepass and DeferredPrepass: your shader over the w | 后文: Prop"}
+{"h":"031652be5362","t":"Bevy: «210».","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Debug lines drawn by Bevy&#39;s gizmo renderer (a retained bevy_gizmos Gizmo and its Gizmo | 后文: Takes ⟦1⟧ ⟦3⟧&#39;s props."}
+{"h":"d8b6ad16e2ac","t":"Bevy: «306».","ctx":"[docs/reference/sdk/3d/index.html] | 前文: A picture on a flat card in the scene, unlit (a poster, a screen, a sprite). | 后文: Takes ⟦1⟧ ⟦3⟧&#39;s props."}
+{"h":"b4df401d3511","t":"Bevy: «310».","ctx":"[docs/reference/sdk/3d/index.html] | 前文: One glTF (or one mesh) drawn at many placements, loaded once and drawn by the GPU as insta | 后文: Takes ⟦1⟧ ⟦3⟧&#39;s props."}
+{"h":"265a6de29ece","t":"Bevy: «313».","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Barrel or pincushion distortion (Brown-Conrady k1, k2) on the camera, a pass after tone ma | 后文: Takes ⟦1⟧ ⟦3⟧&#39;s props."}
+{"h":"d7fc54d61f98","t":"Bevy: «316».","ctx":"[docs/reference/sdk/3d/index.html] | 前文: The whole frame drawn as a model&#39;s look draws its model: every part of the scene in th | 后文: Takes ⟦1⟧ ⟦3⟧&#39;s props."}
+{"h":"a8cfec8c5b01","t":"Rust: «322».","ctx":"[docs/reference/sdk/3d/index.html] | 前文: The mesh it&#39;s inside drawn again by your shader, in a phase of its own after the camer | 后文: Prop"}
+{"h":"ea4fba3b30a8","t":"Rust: «335».","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Inside a Camera3d: your task and mesh shaders make primitives on the GPU and your fragment | 后文: Prop"}
+{"h":"6fd7bb343609","t":"Bevy: «350».","ctx":"[docs/reference/sdk/3d/index.html] | 前文: A glTF model. Its clips are the file&#39;s (@bevy bevy_animation::AnimationClip), played b | 后文: Prop"}
+{"h":"07d460c1e6b3","t":"Bevy: «442».","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Motion blur from each part&#39;s and the camera&#39;s motion over the frame before (Bevy&# | 后文: Takes ⟦1⟧ ⟦3⟧&#39;s props."}
+{"h":"a56d38c4c6e7","t":"Rust: «468».","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Your own pipeline drawing your own buffers in each camera&#39;s Opaque3d phase. | 后文: Prop"}
+{"h":"8a5f4f73450e","t":"Bevy: «535».","ctx":"[docs/reference/sdk/3d/index.html] | 前文: A live picture on a surface in the 3D scene: a nested composition or game (its children, o | 后文: Prop"}
+{"h":"17fc9da9eafa","t":"Rust: «553».","ctx":"[docs/reference/sdk/3d/index.html] | 前文: The mesh it&#39;s inside drawn once per instance in one draw, by your shader, in the camer | 后文: Prop"}
+{"h":"58535a1fa85b","t":"Bevy: «564».","ctx":"[docs/reference/sdk/3d/index.html] | 前文: A mesh drawn by a material written here in WESL or WGSL: one generic Bevy material (rdb&#3 | 后文: Takes ⟦1⟧ ⟦3⟧&#39;s props."}
+{"h":"9775a1fc0bcb","t":"Bevy: «579».","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Bevy&#39;s Skybox: a cubemap drawn behind everything, as Bevy&#39;s examples put one on th | 后文: Takes ⟦1⟧ ⟦3⟧&#39;s props."}
+{"h":"7b99f7d5f594","t":"Bevy: «601».","ctx":"[docs/reference/sdk/3d/index.html] | 前文: One shader over every lit standard surface in the scene that has none of its own (meshes,  | 后文: Takes ⟦1⟧ ⟦3⟧&#39;s props."}
+{"h":"406e2aeb8df6","t":"Bevy: «620».","ctx":"[docs/reference/sdk/3d/index.html] | 前文: A simulated volume: density and heat in a box, put in by its sources and puffs, lifted by  | 后文: Takes ⟦1⟧ ⟦3⟧&#39;s props."}
+{"h":"d5e458e8c664","t":"⟦0⟧#⟦2⟧Hooks","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Also takes the props of ⟦1⟧ ⟦3⟧. | 后文: The bake for these props (made once and kept)."}
+{"h":"614d108bee63","t":"its area, m²","ctx":"[docs/reference/sdk/3d/index.html] | 前文: its contours, each a list of [x, y] points: counter-clockwise solid, clockwise holes | 后文: how many contours it has"}
+{"h":"47d86303fb26","t":"Bevy: «828».","ctx":"[docs/reference/sdk/3d/index.html] | 前文: A vertex attribute: its name, its unique id (a high random one for your own, as Bevy asks, | 后文: 2D outlines for extrude and revolve."}
+{"h":"55cc1140db6c","t":"metres (0.5)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: What it is | 后文: half the straight part&#39;s length, metres (0.5)"}
+{"h":"6a4e8552b631","t":"radians, XYZ","ctx":"[docs/reference/sdk/3d/index.html] | 前文: metres, from its place in the block | 后文: multiplies its size: one number, or x, y and z"}
+{"h":"55b538a39f9a","t":"⟦0⟧Cuboid⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧Cone⟦2⟧ | 后文: ⟦0⟧Cylinder⟦2⟧"}
+{"h":"eda628d312aa","t":"⟦0⟧Echoes⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧DepthOfField⟦2⟧ | 后文: ⟦0⟧Entities⟦2⟧"}
+{"h":"a90ba54341c8","t":"⟦0⟧Entity⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧Entities⟦2⟧ | 后文: ⟦0⟧Environment⟦2⟧"}
+{"h":"cad9f233a16f","t":"⟦0⟧Screen⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧Scene⟦2⟧ | 后文: ⟦0⟧ShaderInstances⟦2⟧"}
+{"h":"d59fe161b796","t":"⟦0⟧Skybox⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧Shape2D⟦2⟧ | 后文: ⟦0⟧Span⟦2⟧"}
+{"h":"41af5e1d655b","t":"⟦0⟧Sphere⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧Span⟦2⟧ | 后文: ⟦0⟧Splat⟦2⟧"}
+{"h":"ac3ab9de3ee6","t":"⟦0⟧Sprite⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧Splat⟦2⟧ | 后文: ⟦0⟧SurfaceShader⟦2⟧"}
+{"h":"2a935a220261","t":"⟦0⟧Text3D⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧SurfaceShader⟦2⟧ | 后文: ⟦0⟧ThreeShaderMaterial⟦2⟧"}
+{"h":"8352d282c8db","t":"⟦0⟧Volume⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧Torus⟦2⟧ | 后文: ⟦0⟧VolumetricFog⟦2⟧"}
+{"h":"d8c5cb98da04","t":"⟦0⟧ZFight⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧VolumetricFog⟦2⟧ | 后文: ⟦0⟧Hooks⟦2⟧"}
+{"h":"e7d1cd683f6d","t":"⟦0⟧useGoo⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧useBake⟦2⟧ | 后文: ⟦0⟧useMatchmove⟦2⟧"}
+{"h":"ddc0a05abf25","t":"⟦0⟧hash01⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧gooSpec⟦2⟧ | 后文: ⟦0⟧lastBeat⟦2⟧"}
+{"h":"6471eb275958","t":"⟦0⟧Values⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧Solid⟦2⟧ | 后文: ⟦0⟧ATTRIBUTE_COLOR⟦2⟧"}
+{"h":"2af1f1990047","t":"⟦0⟧Bounds⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧BodyProps⟦2⟧ | 后文: ⟦0⟧BufferMeshProps⟦2⟧"}
+{"h":"b9ca6f8b7956","t":"⟦0⟧Glitch⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧GizmoProps⟦2⟧ | 后文: ⟦0⟧GlyphInfo⟦2⟧"}
+{"h":"3eba5ef223c3","t":"⟦0⟧Layout⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧InstancesProps⟦2⟧ | 后文: ⟦0⟧LensCommon⟦2⟧"}
+{"h":"a746660a3a4d","t":"⟦0⟧Placed⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧Place2dProps⟦2⟧ | 后文: ⟦0⟧PlaceFinding⟦2⟧"}
+{"h":"3366cb444e67","t":"⟦0⟧#⟦2⟧Values","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Let the engine drop it. | 后文: Bevy&#39;s Mesh::ATTRIBUTE_COLOR: a vertex&#39;s linear RGBA colour (id 5, Float32x4)"}
+{"h":"3479617f5403","t":"Bevy: «1657».","ctx":"[docs/reference/sdk/3d/index.html] | 前文: A mesh&#39;s vertex or index buffer in Bevy&#39;s MeshAllocator, bound as a file&#39;s sto | 后文: Field"}
+{"h":"997982ebb5c9","t":"⟦0⟧Capsule⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧Canvas3D⟦2⟧ | 后文: ⟦0⟧Capsule3d⟦2⟧"}
+{"h":"faac9f52d1ad","t":"⟦0⟧Compute⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧Capsule3d⟦2⟧ | 后文: ⟦0⟧Cone⟦2⟧"}
+{"h":"d544abb07696","t":"⟦0⟧Fisheye⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧Fire⟦2⟧ | 后文: ⟦0⟧Fog⟦2⟧"}
+{"h":"c9180d0a5bed","t":"⟦0⟧Outline⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧MotionBlur⟦2⟧ | 后文: ⟦0⟧Part⟦2⟧"}
+{"h":"ea09c6d5ef0f","t":"⟦0⟧Physics⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧PhaseItem⟦2⟧ | 后文: ⟦0⟧Plane3d⟦2⟧"}
+{"h":"36ad7419e40e","t":"⟦0⟧Plane3d⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧Physics⟦2⟧ | 后文: ⟦0⟧Plate⟦2⟧"}
+{"h":"389fca130ae3","t":"⟦0⟧Shadows⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧ShaderMesh⟦2⟧ | 后文: ⟦0⟧Shape2D⟦2⟧"}
+{"h":"75ff8d482809","t":"⟦0⟧Shape2D⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧Shadows⟦2⟧ | 后文: ⟦0⟧Skybox⟦2⟧"}
+{"h":"322dafccd55e","t":"⟦0⟧useBake⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧Hooks⟦2⟧ | 后文: ⟦0⟧useGoo⟦2⟧"}
+{"h":"1128d033e952","t":"⟦0⟧eulerOf⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧dofOf⟦2⟧ | 后文: ⟦0⟧gooSpec⟦2⟧"}
+{"h":"43f3f13c21d2","t":"⟦0⟧gooSpec⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧eulerOf⟦2⟧ | 后文: ⟦0⟧hash01⟦2⟧"}
+{"h":"bbdf077a5cc2","t":"⟦0⟧quatMul⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧quatAxis⟦2⟧ | 后文: ⟦0⟧samplerSpec⟦2⟧"}
+{"h":"450f2d13a90a","t":"⟦0⟧scatter⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧samplerSpec⟦2⟧ | 后文: ⟦0⟧snapPose⟦2⟧"}
+{"h":"ebe6898b59a5","t":"⟦0⟧Classes⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧toHex⟦2⟧ | 后文: ⟦0⟧CrossSection⟦2⟧"}
+{"h":"2ca73754221c","t":"⟦0⟧outline⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧MeshVertexAttribute⟦2⟧ | 后文: ⟦0⟧sdf⟦2⟧"}
+{"h":"1232557cac10","t":"⟦0⟧GooBake⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧GlyphStyle⟦2⟧ | 后文: ⟦0⟧GooObject⟦2⟧"}
+{"h":"e9ad435ca7c0","t":"⟦0⟧Impulse⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧ImagePlaneProps⟦2⟧ | 后文: ⟦0⟧Instance⟦2⟧"}
+{"h":"9eef915a3b29","t":"⟦0⟧PlanBox⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧PlaceRule⟦2⟧ | 后文: ⟦0⟧Plane3dProps⟦2⟧"}
+{"h":"7f992a119fea","t":"⟦0⟧Section⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧ScreenSource⟦2⟧ | 后文: ⟦0⟧ShaderInstancesProps⟦2⟧"}
+{"h":"520764170fda","t":"⟦0⟧ToonRim⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧ToonOutline⟦2⟧ | 后文: ⟦0⟧TorusProps⟦2⟧"}
+{"h":"e0af2efdd068","t":"⟦0⟧#⟦2⟧Classes","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Copy | 后文: A 2D shape (Manifold&#39;s CrossSection), held by value: its contours (counter-clockwise s"}
+{"h":"ea311c812293","t":"the low corner","ctx":"[docs/reference/sdk/3d/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"37656a7d5bd5","t":"⟦0⟧Canvas3D⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧BufferMesh⟦2⟧ | 后文: ⟦0⟧Capsule⟦2⟧"}
+{"h":"5e9b5789fadd","t":"⟦0⟧Cylinder⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧Cuboid⟦2⟧ | 后文: ⟦0⟧Decal⟦2⟧"}
+{"h":"91547c13858f","t":"⟦0⟧Entities⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧Echoes⟦2⟧ | 后文: ⟦0⟧Entity⟦2⟧"}
+{"h":"d04d104d2494","t":"⟦0⟧MeshPass⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧Matchmove⟦2⟧ | 后文: ⟦0⟧MeshSequence⟦2⟧"}
+{"h":"77e5106cb0ea","t":"⟦0⟧Refinish⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧Plate⟦2⟧ | 后文: ⟦0⟧RichText⟦2⟧"}
+{"h":"9d4fa5246c54","t":"⟦0⟧RichText⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧Refinish⟦2⟧ | 后文: ⟦0⟧Scene⟦2⟧"}
+{"h":"4bae04fed389","t":"⟦0⟧bodyPose⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧about⟦2⟧ | 后文: ⟦0⟧checkMatchmove⟦2⟧"}
+{"h":"4e98300664ad","t":"⟦0⟧lastBeat⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧hash01⟦2⟧ | 后文: ⟦0⟧matchmoveIndex⟦2⟧"}
+{"h":"6d830f3929e4","t":"⟦0⟧quatAxis⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧pointerRay⟦2⟧ | 后文: ⟦0⟧quatMul⟦2⟧"}
+{"h":"e334408cd193","t":"⟦0⟧snapPose⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧scatter⟦2⟧ | 后文: ⟦0⟧surfaceShader⟦2⟧"}
+{"h":"1b0e9d6ac49f","t":"⟦0⟧teleport⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧surfaceTurn⟦2⟧ | 后文: ⟦0⟧toHex⟦2⟧"}
+{"h":"60d9d180c758","t":"⟦0⟧manifold⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧grow⟦2⟧ | 后文: ⟦0⟧MeshVertexAttribute⟦2⟧"}
+{"h":"01116985bb80","t":"⟦0⟧FogColor⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧FisheyeProps⟦2⟧ | 后文: ⟦0⟧FogFalloff⟦2⟧"}
+{"h":"0e486e86f4e2","t":"⟦0⟧FogProps⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧FogFalloff⟦2⟧ | 后文: ⟦0⟧FogVolumeProps⟦2⟧"}
+{"h":"061f150a3c43","t":"⟦0⟧GooProps⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧GooObject⟦2⟧ | 后文: ⟦0⟧GradeProps⟦2⟧"}
+{"h":"b30b115077dd","t":"⟦0⟧GrassLod⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧GradeSection⟦2⟧ | 后文: ⟦0⟧GrassProps⟦2⟧"}
+{"h":"8dc33823e27f","t":"⟦0⟧Instance⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧Impulse⟦2⟧ | 后文: ⟦0⟧InstancesProps⟦2⟧"}
+{"h":"a97af414ebf4","t":"⟦0⟧LookPass⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧LoftOutline⟦2⟧ | 后文: ⟦0⟧LookProps⟦2⟧"}
+{"h":"38af7fa54bec","t":"⟦0⟧MeshSlab⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧MeshShaderPassProps⟦2⟧ | 后文: ⟦0⟧ModelProps⟦2⟧"}
+{"h":"e58592b5d89a","t":"⟦0⟧PartInfo⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧OutlineProps⟦2⟧ | 后文: ⟦0⟧PartMaterial⟦2⟧"}
+{"h":"c4fd8885a974","t":"⟦0⟧Pickable⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧PhysicsProps⟦2⟧ | 后文: ⟦0⟧PickCamera⟦2⟧"}
+{"h":"c0a697b559fb","t":"⟦0⟧Polygons⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧PlateProps⟦2⟧ | 后文: ⟦0⟧RichTextProps⟦2⟧"}
+{"h":"16e40ed0bb17","t":"⟦0⟧ToonBand⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧ToneMappingProps⟦2⟧ | 后文: ⟦0⟧ToonHighlight⟦2⟧"}
+{"h":"6d17cecb986f","t":"«35» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: What it does | 后文: the component&#39;s reflected type path, as Bevy&#39;s TypeRegistry names it (&quot;avian3"}
+{"h":"463c98a971f8","t":"«42» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: What it does | 后文: the resource&#39;s Rust type path, as the TypeRegistry names it"}
+{"h":"fcfaa84fce29","t":"«44» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the resource&#39;s Rust type path, as the TypeRegistry names it | 后文: its value as Bevy reflects it (JSON)"}
+{"h":"4da23e90e7a1","t":"«50» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: What it does | 后文: the body&#39;s name, unique in its ⟦1⟧: the bake keys its track by it"}
+{"h":"95180e8dc728","t":"the high corner","ctx":"[docs/reference/sdk/3d/index.html] | 前文: (required) | 后文: Field"}
+{"h":"2c5754022be6","t":"a uniform scale","ctx":"[docs/reference/sdk/3d/index.html] | 前文: its rotation, Euler angles in radians (x, y, z) | 后文: multiplies the vertex colours"}
+{"h":"73cd26516145","t":"⟦0⟧Capsule3d⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧Capsule⟦2⟧ | 后文: ⟦0⟧Compute⟦2⟧"}
+{"h":"60470e87267d","t":"⟦0⟧DepthCopy⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧Decal⟦2⟧ | 后文: ⟦0⟧DepthOfField⟦2⟧"}
+{"h":"40f9fe4a4fe4","t":"⟦0⟧FogVolume⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧Fog⟦2⟧ | 后文: ⟦0⟧FramePass⟦2⟧"}
+{"h":"a5293e5f18ba","t":"⟦0⟧FramePass⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧FogVolume⟦2⟧ | 后文: ⟦0⟧GBufferPass⟦2⟧"}
+{"h":"59642d01c08c","t":"⟦0⟧Instances⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧ImagePlane⟦2⟧ | 后文: ⟦0⟧LensDistortion⟦2⟧"}
+{"h":"113f19da2e11","t":"⟦0⟧Matchmove⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧Look⟦2⟧ | 后文: ⟦0⟧MeshPass⟦2⟧"}
+{"h":"2803a267b09c","t":"⟦0⟧PhaseItem⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧Part⟦2⟧ | 后文: ⟦0⟧Physics⟦2⟧"}
+{"h":"80acb9902d49","t":"⟦0⟧checkPass⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧checkMatchmove⟦2⟧ | 后文: ⟦0⟧clipEvents⟦2⟧"}
+{"h":"3b19d6dda2fd","t":"⟦0⟧Animate3d⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧AmbientOcclusionProps⟦2⟧ | 后文: ⟦0⟧AnimGraphNode⟦2⟧"}
+{"h":"7d4d39c7ab66","t":"⟦0⟧BevyParts⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧BevyComponentProps⟦2⟧ | 后文: ⟦0⟧BloomProps⟦2⟧"}
+{"h":"2a6574382364","t":"⟦0⟧BodyProps⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧BloomProps⟦2⟧ | 后文: ⟦0⟧Bounds⟦2⟧"}
+{"h":"663e12863e28","t":"⟦0⟧ConeProps⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧ComputeProps⟦2⟧ | 后文: ⟦0⟧CrtSettings⟦2⟧"}
+{"h":"dc6e992b2ea9","t":"⟦0⟧FireProps⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧EnvironmentProps⟦2⟧ | 后文: ⟦0⟧FisheyeProps⟦2⟧"}
+{"h":"bd117e0145ca","t":"⟦0⟧GlyphInfo⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧Glitch⟦2⟧ | 后文: ⟦0⟧GlyphStyle⟦2⟧"}
+{"h":"768a65590b96","t":"⟦0⟧GooObject⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧GooBake⟦2⟧ | 后文: ⟦0⟧GooProps⟦2⟧"}
+{"h":"e40b29e16750","t":"⟦0⟧LookProps⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧LookPass⟦2⟧ | 后文: ⟦0⟧MatchmoveCamera⟦2⟧"}
+{"h":"278d3d648c06","t":"⟦0⟧PartProps⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧PartMaterial⟦2⟧ | 后文: ⟦0⟧PhaseAttribute⟦2⟧"}
+{"h":"bc907719895f","t":"⟦0⟧PlaceRule⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧PlaceObject⟦2⟧ | 后文: ⟦0⟧PlanBox⟦2⟧"}
+{"h":"85e0376e072c","t":"⟦0⟧SpanProps⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧SkyboxProps⟦2⟧ | 后文: ⟦0⟧SphereProps⟦2⟧"}
+{"h":"f8ecc13f7b15","t":"⟦0⟧SplatWave⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧SplatProps⟦2⟧ | 后文: ⟦0⟧SpriteProps⟦2⟧"}
+{"h":"c393d042148d","t":"«2715»Start here","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧Overview⟦2⟧ | 后文: ⟦0⟧raea⟦2⟧"}
+{"h":"b421328fcc53","t":"it casts shadows","ctx":"[docs/reference/sdk/3d/index.html] | 前文: how its part breaks up, or a function of seconds giving that | 后文: what draws the body, in place of its nodes"}
+{"h":"c5333995e330","t":"«133» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: What it does | 后文: the depth image, &quot;render:NAME:WxH:depth&quot;: the camera&#39;s depth is copied into "}
+{"h":"4a4d2a377b6c","t":"«144» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: What it does | 后文: how many echoes trail the part"}
+{"h":"e99a7eaed409","t":"«146» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: how many echoes trail the part | 后文: metres between one echo and the next, or a function of the echo&#39;s number (1, 2,...) gi"}
+{"h":"bad9dbdba79b","t":"«153» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: What it does | 后文: the game&#39;s world at this frame: anything with `scene()` giving its entities"}
+{"h":"b416db0b31ac","t":"«203» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: What it does | 后文: the shader file, compiled as written: staticFile(&quot;shaders/x.wesl&quot;). Its entry po"}
+{"h":"db2c15b55c58","t":"«216» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the entity&#39;s name, for picking and the inspector | 后文: how long, seconds, from (a frame of the enclosing Sequence)"}
+{"h":"a92d537b46ee","t":"«221» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the frame of the enclosing Sequence the bake starts at (0) | 后文: what goes in: solids that melt and liquids that pour"}
+{"h":"692df19341e2","t":"«265» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the entity&#39;s name, for picking, the inspector and world.* | 后文: the ground the field covers: a box on the plan (x, z, metres)"}
+{"h":"cff19685bcca","t":"«267» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the ground the field covers: a box on the plan (x, z, metres) | 后文: the ground&#39;s height at (x, z): the clumps stand on it, tilted to its slope"}
+{"h":"8410515db0ca","t":"«269» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the ground&#39;s height at (x, z): the clumps stand on it, tilted to its slope | 后文: clumps per square metre at (x, z) (0: bare)"}
+{"h":"3754a1674624","t":"«323» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: What it does | 后文: the shader file, compiled as written: staticFile(&quot;shaders/x.wesl&quot;). Its vertex i"}
+{"h":"1eb55b0f56a9","t":"«338» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the task (amplification) shader file, compiled as written; none when left out, and the dra | 后文: the mesh shader file, compiled as written: it makes the primitives the fragment shader dra"}
+{"h":"d98ac386f709","t":"«340» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the mesh shader file, compiled as written: it makes the primitives the fragment shader dra | 后文: the fragment shader file, compiled as written. Each file has the one entry point of its st"}
+{"h":"bd85bce8466f","t":"«351» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: What it does | 后文: a glTF file in the media folder: staticFile(&quot;models/shoe.glb&quot;)"}
+{"h":"be7a0aca27cf","t":"«449» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the entity&#39;s name (the first node&#39;s by default) | 后文: the glTF (staticFile(&quot;x.glb&quot;)) and the nodes that make the part"}
+{"h":"230e9e7895a0","t":"«451» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the glTF (staticFile(&quot;x.glb&quot;)) and the nodes that make the part | 后文: the glTF nodes that make the part"}
+{"h":"dedea0a7221c","t":"«469» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: What it does | 后文: the shader file, compiled as written: staticFile(&quot;shaders/x.wesl&quot;)"}
+{"h":"165c83146144","t":"«475» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the fragment entry point&#39;s name | 后文: the vertex buffer: each vertex bytes, its 32-bit words in order (a u32 pad of 0 is a 0)"}
+{"h":"40972239d7b2","t":"«478» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the vertex buffer: each vertex bytes, its 32-bit words in order (a u32 pad of 0 is a 0) | 后文: the vertex buffer&#39;s attributes"}
+{"h":"8409ad322b4a","t":"«480» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the vertex buffer&#39;s attributes | 后文: the vertex buffer&#39;s 32-bit words, every vertex&#39;s in order"}
+{"h":"67f917e13925","t":"«482» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the vertex buffer&#39;s 32-bit words, every vertex&#39;s in order | 后文: the index buffer (u32), drawn whole"}
+{"h":"93ece2a32c6e","t":"«486» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: its depth state: whether it writes depth, and its compare (Bevy&#39;s CompareFunction by n | 后文: its bounds, so the camera sees it (Bevy&#39;s Aabb): a centre and half extents"}
+{"h":"708e91006484","t":"«493» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: What it does | 后文: how long to simulate, seconds"}
+{"h":"f94a8e9fc2fa","t":"«515» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: What it does | 后文: the finishes, each a ⟦1⟧&#39;s props, over every glTF material or the one its names"}
+{"h":"a2f6049808cd","t":"«530» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: What it does | 后文: the world whose rows are drawn; its systems run up to the current frame"}
+{"h":"5965f72d1244","t":"«554» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: What it does | 后文: the shader file, compiled as written: staticFile(&quot;shaders/x.wesl&quot;). Its vertex r"}
+{"h":"605d71409c16","t":"«556» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the shader file, compiled as written: staticFile(&quot;shaders/x.wesl&quot;). Its vertex r | 后文: each instance&#39;s bytes (a multiple of 4)"}
+{"h":"fef209c38c88","t":"«558» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: each instance&#39;s bytes (a multiple of 4) | 后文: what the shader reads of an instance: Bevy&#39;s VertexFormat, its byte offset and"}
+{"h":"f0db92a0d411","t":"«560» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: what the shader reads of an instance: Bevy&#39;s VertexFormat, its byte offset and | 后文: every instance&#39;s 32-bit words in order, of them each"}
+{"h":"3e5c25d9e952","t":"«629» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: What it does | 后文: radians the second copy is turned (~0.002): more is stronger stripes"}
+{"h":"c9cb29e3f28e","t":"Moved by (x, y).","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Fewer points: those within of a straight line dropped. | 后文: Turned by about the origin."}
+{"h":"f1a10f7d8c0a","t":"A node of a ⟦1⟧.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Copy | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"e4cfc8fbb71f","t":"«843» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: What it is | 后文: &quot;msaa&quot; (4x multisampling, the default), &quot;smaa&quot; (morphological, high pr"}
+{"h":"a24bfa0b0d6b","t":"«853» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: What it is | 后文: the frame rate it was baked at"}
+{"h":"47aaa30291e9","t":"«855» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the frame rate it was baked at | 后文: how many frames it holds"}
+{"h":"d5c17a442680","t":"«857» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: how many frames it holds | 后文: the bake&#39;s file in the asset store"}
+{"h":"5927627313f6","t":"«859» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the bake&#39;s file in the asset store | 后文: each body&#39;s track by name: positions and quaternions a frame, flat, and its rest centr"}
+{"h":"bc6703b66459","t":"«883» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: What it is | 后文: the low corner"}
+{"h":"98587248602b","t":"«885» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the low corner | 后文: the high corner"}
+{"h":"296e22f810f7","t":"«888» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: What it is | 后文: x, y, z of each vertex"}
+{"h":"9e35f4a9356b","t":"«941» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the same in plain WGSL | 后文: how many workgroups a frame dispatches: [x], [x, y] or [x, y, z]"}
+{"h":"4408540f462d","t":"[radius, height]","ctx":"[docs/reference/sdk/3d/index.html] | 前文: What it is | 后文: the base&#39;s radius, metres (0.5)"}
+{"h":"d13810bedf11","t":"⟦0⟧Atmosphere⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧AntiAliasing⟦2⟧ | 后文: ⟦0⟧BevyComponent⟦2⟧"}
+{"h":"5d4e169adab2","t":"⟦0⟧BufferMesh⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧Body⟦2⟧ | 后文: ⟦0⟧Canvas3D⟦2⟧"}
+{"h":"64ce62f477dd","t":"⟦0⟧ImagePlane⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧Grass⟦2⟧ | 后文: ⟦0⟧Instances⟦2⟧"}
+{"h":"b8888c10995d","t":"⟦0⟧MotionBlur⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧Model⟦2⟧ | 后文: ⟦0⟧Outline⟦2⟧"}
+{"h":"9421a1371087","t":"⟦0⟧ShaderMesh⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧ShaderInstances⟦2⟧ | 后文: ⟦0⟧Shadows⟦2⟧"}
+{"h":"5f1a98f8c890","t":"⟦0⟧usePhysics⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧useMatchmove⟦2⟧ | 后文: ⟦0⟧Functions⟦2⟧"}
+{"h":"44e2c9bb58e2","t":"⟦0⟧clipEvents⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧checkPass⟦2⟧ | 后文: ⟦0⟧dofOf⟦2⟧"}
+{"h":"d41d17fcd80c","t":"⟦0⟧pointerRay⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧place⟦2⟧ | 后文: ⟦0⟧quatAxis⟦2⟧"}
+{"h":"8f20cc7650a3","t":"⟦0⟧BloomProps⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧BevyParts⟦2⟧ | 后文: ⟦0⟧BodyProps⟦2⟧"}
+{"h":"378684779cb5","t":"⟦0⟧DecalProps⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧CylinderProps⟦2⟧ | 后文: ⟦0⟧DepthCopyProps⟦2⟧"}
+{"h":"2281273aa874","t":"⟦0⟧FogFalloff⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧FogColor⟦2⟧ | 后文: ⟦0⟧FogProps⟦2⟧"}
+{"h":"3b1bf46fec55","t":"⟦0⟧GizmoColor⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧GBufferPassProps⟦2⟧ | 后文: ⟦0⟧GizmoProps⟦2⟧"}
+{"h":"f05133cd17e4","t":"⟦0⟧GizmoProps⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧GizmoColor⟦2⟧ | 后文: ⟦0⟧Glitch⟦2⟧"}
+{"h":"50aa2921267c","t":"⟦0⟧GlyphStyle⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧GlyphInfo⟦2⟧ | 后文: ⟦0⟧GooBake⟦2⟧"}
+{"h":"d2a0dd218e3b","t":"⟦0⟧GradeProps⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧GooProps⟦2⟧ | 后文: ⟦0⟧GradeSection⟦2⟧"}
+{"h":"fe9c85bc6441","t":"⟦0⟧GrassProps⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧GrassLod⟦2⟧ | 后文: ⟦0⟧Hit⟦2⟧"}
+{"h":"452582f3a910","t":"⟦0⟧LensCommon⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧Layout⟦2⟧ | 后文: ⟦0⟧LensDistortionProps⟦2⟧"}
+{"h":"1560a7aed9e7","t":"⟦0⟧ModelProps⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧MeshSlab⟦2⟧ | 后文: ⟦0⟧ModelScreens⟦2⟧"}
+{"h":"994bbc913061","t":"⟦0⟧PickCamera⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧Pickable⟦2⟧ | 后文: ⟦0⟧Place2dProps⟦2⟧"}
+{"h":"e97cc5be3979","t":"⟦0⟧PlateProps⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧Plane3dProps⟦2⟧ | 后文: ⟦0⟧Polygons⟦2⟧"}
+{"h":"75d069486f36","t":"⟦0⟧SceneProps⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧ScatterOptions⟦2⟧ | 后文: ⟦0⟧ScreenProps⟦2⟧"}
+{"h":"c94f901748e7","t":"⟦0⟧SplatMorph⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧SphereProps⟦2⟧ | 后文: ⟦0⟧SplatProps⟦2⟧"}
+{"h":"08551839ea77","t":"⟦0⟧SplatProps⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧SplatMorph⟦2⟧ | 后文: ⟦0⟧SplatWave⟦2⟧"}
+{"h":"4346193438a7","t":"⟦0⟧TorusProps⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧ToonRim⟦2⟧ | 后文: ⟦0⟧TreeOptions⟦2⟧"}
+{"h":"4ef0cfc689a7","t":"Bevy: «27», «28».","ctx":"[docs/reference/sdk/3d/index.html] | 前文: How the 3D&#39;s edges are smoothed. Put it inside the Canvas3D, once; each frame&#39;s is | 后文: Takes ⟦1⟧ ⟦3⟧&#39;s props."}
+{"h":"4c4fa98099ae","t":"Its bounding box.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Its volume. | 后文: How many triangles its mesh has."}
+{"h":"1ea72606dd32","t":"Its surface area.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Where the segment from to crosses the surface, nearest first (distance 0..1 along it). | 后文: Its genus (how many holes go through it: a torus has 1)."}
+{"h":"79f45363ccd7","t":"«1006» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: What it is | 后文: the picture pressed onto the surface: staticFile(&quot;label.png&quot;); its clear parts s"}
+{"h":"6be81730df02","t":"«1053» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: What it is | 后文: the prefiltered diffuse (irradiance) cubemap, a.ktx2 file: staticFile(&quot;environment_ma"}
+{"h":"a5528d6e2230","t":"«1055» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the prefiltered diffuse (irradiance) cubemap, a.ktx2 file: staticFile(&quot;environment_ma | 后文: the prefiltered specular (radiance) cubemap with its mips, a.ktx2 file"}
+{"h":"548c9aa4d7e6","t":"«1248» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: What it is | 后文: its place among the drawn glyphs (spaces aren&#39;t glyphs), from 0"}
+{"h":"6f6477c8768f","t":"«1250» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: its place among the drawn glyphs (spaces aren&#39;t glyphs), from 0 | 后文: how many glyphs the block has"}
+{"h":"991cd1406055","t":"«1252» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: how many glyphs the block has | 后文: the character it draws"}
+{"h":"a0697e817599","t":"«1254» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the character it draws | 后文: its word&#39;s place among the words, from 0, and how many there are"}
+{"h":"139e5b542d3f","t":"«1256» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: its word&#39;s place among the words, from 0, and how many there are | 后文: how many words the block has"}
+{"h":"a82a76098b76","t":"«1258» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: how many words the block has | 后文: its place in its word, and the word&#39;s glyph count"}
+{"h":"0ff4374acc09","t":"«1260» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: its place in its word, and the word&#39;s glyph count | 后文: how many glyphs its word has"}
+{"h":"bea02cf079d3","t":"«1262» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: how many glyphs its word has | 后文: its line (by the newlines in the text), from 0"}
+{"h":"066dec5113c3","t":"«1264» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: its line (by the newlines in the text), from 0 | 后文: its run: the ⟦1⟧ it&#39;s in (0 for text outside any, counted in order)"}
+{"h":"8434f102d819","t":"«1280» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: What it is | 后文: the baked.rseq this goo plays"}
+{"h":"49c259e42e7a","t":"«1282» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the baked.rseq this goo plays | 后文: what the bake measured, with each object&#39;s name and the frame its original model shoul"}
+{"h":"92e25ebe9da6","t":"«1285» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: What it is | 后文: the object&#39;s name; the bake&#39;s stats list it, with the frame its original model sho"}
+{"h":"decc3eafb908","t":"«1320» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: sph: a round stream poured from along , m across, at m/s, from to seconds | 后文: seconds from the goo&#39;s start when it begins to soften, and how long until it runs (mpm"}
+{"h":"bad649ed8817","t":"«1388» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: What it is | 后文: tiles nearer than this many metres take this step"}
+{"h":"e75b3ec3d8cc","t":"«1390» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: tiles nearer than this many metres take this step | 后文: the share of their clumps they draw, 0 to 1"}
+{"h":"5c0fde1300e2","t":"«1392» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the share of their clumps they draw, 0 to 1 | 后文: how many of each clump&#39;s blades they draw"}
+{"h":"d312e786b106","t":"«1394» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: how many of each clump&#39;s blades they draw | 后文: segments each blade is drawn in"}
+{"h":"300df448867d","t":"«1396» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: segments each blade is drawn in | 后文: how many times as wide each blade is drawn, to fill in for the ones left out"}
+{"h":"33f7a7e754a4","t":"«1401» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: What it is | 后文: the pickable it hit"}
+{"h":"2c76b1f67db0","t":"«1403» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the pickable it hit | 后文: metres from the camera (from its near plane&#39;s point, for an orthographic one) along th"}
+{"h":"edb43a904dbb","t":"«1405» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: metres from the camera (from its near plane&#39;s point, for an orthographic one) along th | 后文: where the ray first meets it, in world space"}
+{"h":"672c5ea31869","t":"«1408» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: What it is | 后文: a picture in the media folder: staticFile(&quot;poster.png&quot;)"}
+{"h":"9436044d48bb","t":"«1436» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: What it is | 后文: seconds from the simulation&#39;s start"}
+{"h":"192b12bc9fd6","t":"«1445» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: What it is | 后文: where this copy stands, metres, in the Instances&#39; space"}
+{"h":"00e21a3ac4ef","t":"«1457» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: a glTF file drawn at every placement: staticFile(&quot;models/house.glb&quot;). Without it | 后文: where each copy stands, this frame: a list that changes moves the copies with it (each dis"}
+{"h":"d2b77619e688","t":"«1518» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: What it is | 后文: seconds into the clip"}
+{"h":"5aaa5e43b6b7","t":"«1520» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: seconds into the clip | 后文: where the camera is, in the solved world (metres)"}
+{"h":"8c633b5b1e19","t":"«1522» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: where the camera is, in the solved world (metres) | 后文: camera to world, [x, y, z, w]; the camera looks down its -Z with +Y up"}
+{"h":"b26526e77df5","t":"«1524» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: camera to world, [x, y, z, w]; the camera looks down its -Z with +Y up | 后文: false: COLMAP didn&#39;t register this frame and its pose was interpolated"}
+{"h":"8aad039bcf96","t":"«1527» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: What it is | 后文: the footage: staticFile(&quot;clip.mp4&quot;)"}
+{"h":"cd651ccf733c","t":"«1556» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: What it is | 后文: &quot;sfm&quot;: a full solve with structure; &quot;rotation&quot;: the camera only turns "}
+{"h":"938d671f9430","t":"«1558» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: &quot;sfm&quot;: a full solve with structure; &quot;rotation&quot;: the camera only turns  | 后文: the footage&#39;s size in pixels, and its frame rate"}
+{"h":"d473eb3c16b0","t":"«1560» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the footage&#39;s size in pixels, and its frame rate | 后文: the footage&#39;s height in pixels"}
+{"h":"e47d1e19dc5a","t":"«1562» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the footage&#39;s height in pixels | 后文: the footage&#39;s frame rate"}
+{"h":"31f4c40cb335","t":"«1564» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the footage&#39;s frame rate | 后文: where in the clip the solve starts, seconds"}
+{"h":"a3dacc59df9e","t":"«1566» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: where in the clip the solve starts, seconds | 后文: how long it runs, seconds"}
+{"h":"7ca218c51aa0","t":"«1568» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: how long it runs, seconds | 后文: how many frames it solved"}
+{"h":"80aa1fe7c3fd","t":"«1570» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: how many frames it solved | 后文: vertical field of view, degrees; focal length in pixels; the lens&#39;s radial distortion"}
+{"h":"e4927813f97c","t":"«1572» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: vertical field of view, degrees; focal length in pixels; the lens&#39;s radial distortion | 后文: the focal length in pixels, at the footage&#39;s full size"}
+{"h":"0de3e2bd9c97","t":"«1574» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the focal length in pixels, at the footage&#39;s full size | 后文: the lens&#39;s radial distortion"}
+{"h":"b43251b66b29","t":"«1576» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the lens&#39;s radial distortion | 后文: how many frames COLMAP registered; the rest were interpolated"}
+{"h":"619f268e90f1","t":"«1578» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: how many frames COLMAP registered; the rest were interpolated | 后文: mean reprojection error in pixels (null without structure)"}
+{"h":"f99dda264a9e","t":"«1580» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: mean reprojection error in pixels (null without structure) | 后文: the camera&#39;s height over the ground, metres, that set the world&#39;s scale"}
+{"h":"ad277a31ba40","t":"«1582» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the camera&#39;s height over the ground, metres, that set the world&#39;s scale | 后文: the camera a frame"}
+{"h":"39c25d163ccb","t":"«1584» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the camera a frame | 后文: the sparse points, in the solved world"}
+{"h":"af5de502b064","t":"«1586» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the sparse points, in the solved world | 后文: the ground plane: its height (0) and normal (+Y)"}
+{"h":"ea6580e7b01e","t":"«1588» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the ground plane: its height (0) and normal (+Y) | 后文: the subject&#39;s cut-outs, a path with %04d for the frame (1-based), or null"}
+{"h":"0ca1b9d22b1a","t":"«1590» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the subject&#39;s cut-outs, a path with %04d for the frame (1-based), or null | 后文: what the solver noticed: fallbacks, an assumed field of view, interpolated frames"}
+{"h":"6577bd0fa276","t":"«1593» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: What it is | 后文: the solve it draws from"}
+{"h":"862b4e69789c","t":"«1595» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the solve it draws from | 后文: the solve&#39;s frame shown now (0-based), and the clip&#39;s time"}
+{"h":"09ea486ecf84","t":"«1597» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the solve&#39;s frame shown now (0-based), and the clip&#39;s time | 后文: the clip&#39;s time at this frame, seconds"}
+{"h":"d765f47890ff","t":"«1599» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the clip&#39;s time at this frame, seconds | 后文: the solve&#39;s camera for this frame"}
+{"h":"dfb844967c06","t":"«1601» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the solve&#39;s camera for this frame | 后文: where a point of the solved world lands in the composition, in pixels ([x, y], and its dis"}
+{"h":"011cb0f6382f","t":"«1610» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the entity&#39;s name, for picking and the inspector | 后文: a.rseq (zoo/local/goo writes them; raea_render::meshseq)"}
+{"h":"9e807be1fd2a","t":"«1612» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: a.rseq (zoo/local/goo writes them; raea_render::meshseq) | 后文: which of its frames (clamped)"}
+{"h":"207bdcac2520","t":"«1658» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: What it is | 后文: the mesh&#39;s name"}
+{"h":"bee606c117e4","t":"«1660» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the mesh&#39;s name | 后文: which of its buffers: vertices or indices"}
+{"h":"c49ebe2221df","t":"«1691» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: What it is | 后文: the part&#39;s own.glb in the asset store"}
+{"h":"84457efa7df6","t":"«1693» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the part&#39;s own.glb in the asset store | 后文: the middle of its bounds, metres, where it stands in the source file"}
+{"h":"9f5796df84d2","t":"«1695» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the middle of its bounds, metres, where it stands in the source file | 后文: its bounds&#39; low corner"}
+{"h":"60253efb32a5","t":"«1697» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: its bounds&#39; low corner | 后文: its bounds&#39; high corner"}
+{"h":"9810335116ae","t":"«1699» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: its bounds&#39; high corner | 后文: how many triangles it has"}
+{"h":"7782b2b0dfa1","t":"«1717» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: What it is | 后文: the attribute&#39;s VertexFormat, by name"}
+{"h":"c4913df409fe","t":"«1719» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the attribute&#39;s VertexFormat, by name | 后文: its byte offset in a vertex"}
+{"h":"e9d027a218e8","t":"«1721» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: its byte offset in a vertex | 后文: its shader"}
+{"h":"4e5c3220bd27","t":"«1795» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: What it is | 后文: the centre of its bottom face"}
+{"h":"216bbb099fa1","t":"«1797» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the centre of its bottom face | 后文: its middle, where a centred Cuboid goes"}
+{"h":"759c4b837374","t":"«1799» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: its middle, where a centred Cuboid goes | 后文: its turn about y, radians (its front is +z before the turn)"}
+{"h":"fa5aa336450d","t":"«1801» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: its turn about y, radians (its front is +z before the turn) | 后文: its width, height and depth, metres"}
+{"h":"bd2408233d1a","t":"«1804» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: What it is | 后文: the object it&#39;s about"}
+{"h":"c7dccdfabbc1","t":"«1806» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the object it&#39;s about | 后文: the rule that couldn&#39;t hold"}
+{"h":"094fbe8a40b8","t":"«1808» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the rule that couldn&#39;t hold | 后文: &quot;ok&quot;, or how bad it is (&quot;error&quot; when the rule broke)"}
+{"h":"7f7417160733","t":"«1810» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: &quot;ok&quot;, or how bad it is (&quot;error&quot; when the rule broke) | 后文: what&#39;s wrong, in words"}
+{"h":"dfb8dd62193a","t":"«1813» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: What it is | 后文: its width, height and depth, metres"}
+{"h":"c663cd1f943c","t":"«1825» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: What it is | 后文: the low corner (x, z), metres"}
+{"h":"0f0d7d963fee","t":"«1827» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the low corner (x, z), metres | 后文: the high corner (x, z), metres"}
+{"h":"386d9d9d749c","t":"«1837» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: What it is | 后文: a video in the media folder: staticFile(&quot;clip.mp4&quot;)"}
+{"h":"0a01520d8fb8","t":"«1928» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: What it is | 后文: where the points fall: a box on the plan (x, z)"}
+{"h":"60ad7dfaa45f","t":"«1930» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: where the points fall: a box on the plan (x, z) | 后文: how many (fewer when the area fills up: spacing and avoid leave no room)"}
+{"h":"0213d91b475c","t":"«1981» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: What it is | 后文: the section&#39;s area, m²"}
+{"h":"106b89cdb723","t":"«1983» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the section&#39;s area, m² | 后文: how many outlines it has"}
+{"h":"d2b2a3369b2d","t":"«1985» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: how many outlines it has | 后文: the outlines, each a list of [x, y] points in the section&#39;s plane"}
+{"h":"116f957354e5","t":"«1990» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: What it is | 后文: its geometry: a Manifold shape (&quot;box(1, 1, 1)&quot;) or one of Bevy&#39;s primitives "}
+{"h":"9dc8563e3a68","t":"«2119» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: What it is | 后文: the sky&#39;s cubemap, a.ktx2 file (Bevy&#39;s examples use the specular map: environment_"}
+{"h":"196af1ce4ba4","t":"«2153» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: What it is | 后文: the splat file it becomes"}
+{"h":"0818c7479583","t":"«2155» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the splat file it becomes | 后文: 0 this splat, 1 the other (each splat flies to the one matched to it)"}
+{"h":"63585c5fac0f","t":"«2162» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: parts are matched by name across frames: name a splat that comes and goes | 后文: the splat file (staticFile(&quot;x.ply&quot;)): a 3DGS.ply (spherical harmonics up to degr"}
+{"h":"baa58fed1543","t":"«2233» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: What it is | 后文: how high the ripple lifts the splats, metres"}
+{"h":"a43e8fc59eeb","t":"«2240» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: What it is | 后文: a picture in the media folder: staticFile(&quot;hero.png&quot;), or a &quot;render:NAME&qu"}
+{"h":"ec06364e3129","t":"«2414» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: What it is | 后文: where the band starts, as r: the share of the light reaching a point that it faces (0 face"}
+{"h":"5df352550466","t":"«2519» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the box&#39;s foot (the centre of its floor), metres ([0, 0, 0]) | 后文: the box it lives in, [width, height, depth] in metres: what leaves it is cut"}
+{"h":"aefd632b67a0","t":"«2578» (required)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: What it is | 后文: where (metres from the box&#39;s foot), and where it has moved to by if it moves"}
+{"h":"7271e9c73411","t":"⟦0⟧Environment⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧Entity⟦2⟧ | 后文: ⟦0⟧EnvironmentMapLight⟦2⟧"}
+{"h":"46aa33874d42","t":"⟦0⟧GBufferPass⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧FramePass⟦2⟧ | 后文: ⟦0⟧Gizmo⟦2⟧"}
+{"h":"cacd6794df0b","t":"⟦0⟧ToneMapping⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧ThreeShaderMaterial⟦2⟧ | 后文: ⟦0⟧Torus⟦2⟧"}
+{"h":"1802b4df01df","t":"⟦0⟧samplerSpec⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧quatMul⟦2⟧ | 后文: ⟦0⟧scatter⟦2⟧"}
+{"h":"9fbea8653c19","t":"⟦0⟧surfaceTurn⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧surfaceShader⟦2⟧ | 后文: ⟦0⟧teleport⟦2⟧"}
+{"h":"f28c5c19117e","t":"⟦0⟧AlphaMode2d⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧Types⟦2⟧ | 后文: ⟦0⟧AmbientOcclusionProps⟦2⟧"}
+{"h":"cad58c32b40c","t":"⟦0⟧CrtSettings⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧ConeProps⟦2⟧ | 后文: ⟦0⟧CuboidProps⟦2⟧"}
+{"h":"ac36a767af1d","t":"⟦0⟧CuboidProps⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧CrtSettings⟦2⟧ | 后文: ⟦0⟧CylinderProps⟦2⟧"}
+{"h":"9399bd323940","t":"⟦0⟧EntityProps⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧DepthOfFieldProps⟦2⟧ | 后文: ⟦0⟧EnvironmentMapLightProps⟦2⟧"}
+{"h":"474094945993","t":"⟦0⟧LoftOutline⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧LensDistortionProps⟦2⟧ | 后文: ⟦0⟧LookPass⟦2⟧"}
+{"h":"860adfe28f33","t":"⟦0⟧PlaceObject⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧PlaceFinding⟦2⟧ | 后文: ⟦0⟧PlaceRule⟦2⟧"}
+{"h":"b7d40f670a0f","t":"⟦0⟧SamplerSpec⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧RichTextProps⟦2⟧ | 后文: ⟦0⟧SamplerWrap⟦2⟧"}
+{"h":"e535c6352258","t":"⟦0⟧SamplerWrap⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧SamplerSpec⟦2⟧ | 后文: ⟦0⟧ScatterOptions⟦2⟧"}
+{"h":"f533fe3a2073","t":"⟦0⟧ScreenProps⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧SceneProps⟦2⟧ | 后文: ⟦0⟧ScreenSource⟦2⟧"}
+{"h":"5227a94d378c","t":"⟦0⟧SkyboxProps⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧Shape2DProps⟦2⟧ | 后文: ⟦0⟧SpanProps⟦2⟧"}
+{"h":"87b73f5fbd39","t":"⟦0⟧SphereProps⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧SpanProps⟦2⟧ | 后文: ⟦0⟧SplatMorph⟦2⟧"}
+{"h":"028c39c2a4f3","t":"⟦0⟧SpriteProps⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧SplatWave⟦2⟧ | 后文: ⟦0⟧SurfaceDrawProps⟦2⟧"}
+{"h":"891a151b36ba","t":"⟦0⟧Text3DProps⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧SurfaceShaderSpec⟦2⟧ | 后文: ⟦0⟧ThreeShaderMaterialProps⟦2⟧"}
+{"h":"f34b55fdfdde","t":"⟦0⟧ToonOutline⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧ToonHighlight⟦2⟧ | 后文: ⟦0⟧ToonRim⟦2⟧"}
+{"h":"d63344734a61","t":"⟦0⟧TreeOptions⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧TorusProps⟦2⟧ | 后文: ⟦0⟧Vec3⟦2⟧"}
+{"h":"5fb4717e8644","t":"⟦0⟧VolumeProps⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧VolumeCommon⟦2⟧ | 后文: ⟦0⟧VolumeSource⟦2⟧"}
+{"h":"a640aa787d88","t":"the camera a frame","ctx":"[docs/reference/sdk/3d/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"3771eb89bdec","t":"the point it faces","ctx":"[docs/reference/sdk/3d/index.html] | 前文: where it stands, metres (x, y, z) | 后文: vertical field of view in degrees (50 by default); ignored when is set"}
+{"h":"1dbe7ea31b24","t":"the run&#39;s text","ctx":"[docs/reference/sdk/3d/index.html] | 前文: What it is | 后文: a family (raea&#39;s bundled faces: Inter, Montserrat, Oswald, Playfair Display...; or one"}
+{"h":"4ec8d7f19a7e","t":"radians, Euler XYZ","ctx":"[docs/reference/sdk/3d/index.html] | 前文: where it stands, metres (x, y, z) | 后文: its scale: one number, or x, y and z"}
+{"h":"2e05ff4dde34","t":"⟦0⟧AntiAliasing⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧AmbientOcclusion⟦2⟧ | 后文: ⟦0⟧Atmosphere⟦2⟧"}
+{"h":"5a7551f568ba","t":"⟦0⟧BevyResource⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧BevyComponent⟦2⟧ | 后文: ⟦0⟧Bloom⟦2⟧"}
+{"h":"d28f75855232","t":"⟦0⟧DepthOfField⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧DepthCopy⟦2⟧ | 后文: ⟦0⟧Echoes⟦2⟧"}
+{"h":"8892cec8e0d5","t":"⟦0⟧MeshSequence⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧MeshPass⟦2⟧ | 后文: ⟦0⟧MeshShaderPass⟦2⟧"}
+{"h":"9a30f54d6af0","t":"⟦0⟧useMatchmove⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧useGoo⟦2⟧ | 后文: ⟦0⟧usePhysics⟦2⟧"}
+{"h":"49ae9fd4ea83","t":"⟦0⟧CrossSection⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧Classes⟦2⟧ | 后文: ⟦0⟧Field⟦2⟧"}
+{"h":"ce816acb964a","t":"⟦0⟧crossSection⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧ATTRIBUTE_UV_1⟦2⟧ | 后文: ⟦0⟧grow⟦2⟧"}
+{"h":"8abc1a55583b","t":"⟦0⟧CapsuleProps⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧Capsule3dProps⟦2⟧ | 后文: ⟦0⟧ComputeProps⟦2⟧"}
+{"h":"c7f4f9cefb4c","t":"⟦0⟧ComputeProps⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧CapsuleProps⟦2⟧ | 后文: ⟦0⟧ConeProps⟦2⟧"}
+{"h":"587253170fc0","t":"⟦0⟧FisheyeProps⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧FireProps⟦2⟧ | 后文: ⟦0⟧FogColor⟦2⟧"}
+{"h":"1ecf05b8afda","t":"⟦0⟧GradeSection⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧GradeProps⟦2⟧ | 后文: ⟦0⟧GrassLod⟦2⟧"}
+{"h":"a9fbef5a5af1","t":"⟦0⟧ModelScreens⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧ModelProps⟦2⟧ | 后文: ⟦0⟧MotionBlurProps⟦2⟧"}
+{"h":"056b16557570","t":"⟦0⟧OutlineProps⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧MotionBlurProps⟦2⟧ | 后文: ⟦0⟧PartInfo⟦2⟧"}
+{"h":"edefc9c0c130","t":"⟦0⟧PartMaterial⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧PartInfo⟦2⟧ | 后文: ⟦0⟧PartProps⟦2⟧"}
+{"h":"ce402f2904f6","t":"⟦0⟧PhysicsProps⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧PhaseItemProps⟦2⟧ | 后文: ⟦0⟧Pickable⟦2⟧"}
+{"h":"54674031b5e6","t":"⟦0⟧Place2dProps⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧PickCamera⟦2⟧ | 后文: ⟦0⟧Placed⟦2⟧"}
+{"h":"20268d0ba44e","t":"⟦0⟧PlaceFinding⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧Placed⟦2⟧ | 后文: ⟦0⟧PlaceObject⟦2⟧"}
+{"h":"894ecaafcb37","t":"⟦0⟧Plane3dProps⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧PlanBox⟦2⟧ | 后文: ⟦0⟧PlateProps⟦2⟧"}
+{"h":"c1a83ad87361","t":"⟦0⟧ScreenSource⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧ScreenProps⟦2⟧ | 后文: ⟦0⟧Section⟦2⟧"}
+{"h":"51866ef0e522","t":"⟦0⟧ShadowsProps⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧ShaderMeshProps⟦2⟧ | 后文: ⟦0⟧Shape⟦2⟧"}
+{"h":"28e868776fbb","t":"⟦0⟧Shape2DProps⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧Shape⟦2⟧ | 后文: ⟦0⟧SkyboxProps⟦2⟧"}
+{"h":"cba002e54880","t":"⟦0⟧ThreeUniform⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧ThreeShaderMaterialProps⟦2⟧ | 后文: ⟦0⟧ToneMappingProps⟦2⟧"}
+{"h":"7cac6bd8c2d3","t":"⟦0⟧VertexFormat⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧Vec3⟦2⟧ | 后文: ⟦0⟧VolumeCommon⟦2⟧"}
+{"h":"a90a13107eb7","t":"⟦0⟧VolumeCommon⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧VertexFormat⟦2⟧ | 后文: ⟦0⟧VolumeProps⟦2⟧"}
+{"h":"9f804aa918b4","t":"⟦0⟧VolumeSource⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧VolumeProps⟦2⟧ | 后文: ⟦0⟧VolumetricFogProps⟦2⟧"}
+{"h":"0f7ace9854e3","t":"raea/3d · raea docs","ctx":"[docs/reference/sdk/3d/index.html] | 后文: ⟦0⟧ ⟦2⟧raea⟦4⟧⟦5⟧⟦6⟧Why⟦8⟧⟦9⟧Docs⟦11⟧⟦12⟧ ⟦14⟧⟦15⟧ ⟦17⟧⟦18⟧Sign in⟦20⟧"}
+{"h":"f26a85f76a78","t":"⟦0⟧⟦1⟧⟦2⟧raea/3d⟦4⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧raea/editor⟦2⟧ | 后文: ⟦0⟧raea/camera⟦2⟧"}
+{"h":"5c45761dbe6b","t":"a uniform scale (1)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: its turn as a quaternion [x, y, z, w] (see ) | 后文: a material over the part&#39;s own (colour, glow, opacity)"}
+{"h":"288eb94bbf04","t":"steps per frame (8)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: how long to simulate, seconds | 后文: static boxes (world, metres): the floor, the table top"}
+{"h":"728a73026789","t":"Bevy: «590», «591».","ctx":"[docs/reference/sdk/3d/index.html] | 前文: A gaussian splat: a reconstructed scene or object, drawn back to front for the frame&#39;s | 后文: Takes ⟦1⟧ ⟦3⟧&#39;s props."}
+{"h":"67797f4b621d","t":"Bevy: «610», «611».","ctx":"[docs/reference/sdk/3d/index.html] | 前文: The camera&#39;s tone mapping and exposure. Put it inside the Canvas3D. | 后文: Takes ⟦1⟧ ⟦3⟧&#39;s props."}
+{"h":"7b01b5592a32","t":"Bevy: «624», «625».","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Volumetric fog on the camera: light in the air, drawn inside every ⟦1⟧, with shafts from t | 后文: Takes ⟦1⟧ ⟦3⟧&#39;s props."}
+{"h":"e14dd2e9902d","t":"replaces its colour","ctx":"[docs/reference/sdk/3d/index.html] | 前文: multiplies its size: one number, or x, y and z | 后文: multiplies its opacity, 0..1"}
+{"h":"ff2fef40442b","t":"the pickable it hit","ctx":"[docs/reference/sdk/3d/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"23e3a230ddcc","t":"the mesh&#39;s name","ctx":"[docs/reference/sdk/3d/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"0bde9e1f3645","t":"the words, extruded","ctx":"[docs/reference/sdk/3d/index.html] | 前文: What it is | 后文: the words, when they aren&#39;t its child (no quotes or backslashes)"}
+{"h":"977b51840b4e","t":"0..1 (1 by default)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: What it is | 后文: &quot;#ffffff&quot; by default"}
+{"h":"a999bb6603f3","t":"⟦0⟧BevyComponent⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧Atmosphere⟦2⟧ | 后文: ⟦0⟧BevyResource⟦2⟧"}
+{"h":"4e6825974bba","t":"⟦0⟧SurfaceShader⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧Sprite⟦2⟧ | 后文: ⟦0⟧Text3D⟦2⟧"}
+{"h":"b32b56b443fb","t":"⟦0⟧VolumetricFog⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧Volume⟦2⟧ | 后文: ⟦0⟧ZFight⟦2⟧"}
+{"h":"8dcb180cf657","t":"⟦0⟧matchmoveView⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧matchmoveIndex⟦2⟧ | 后文: ⟦0⟧part⟦2⟧"}
+{"h":"72c4dfe36c77","t":"⟦0⟧surfaceShader⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧snapPose⟦2⟧ | 后文: ⟦0⟧surfaceTurn⟦2⟧"}
+{"h":"6d81b3a7192f","t":"⟦0⟧AnimGraphNode⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧Animate3d⟦2⟧ | 后文: ⟦0⟧AntiAliasingProps⟦2⟧"}
+{"h":"de99df27840e","t":"⟦0⟧Canvas3DProps⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧BufferMeshProps⟦2⟧ | 后文: ⟦0⟧Capsule3dProps⟦2⟧"}
+{"h":"f9bc4f80ed1e","t":"⟦0⟧CylinderProps⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧CuboidProps⟦2⟧ | 后文: ⟦0⟧DecalProps⟦2⟧"}
+{"h":"debf464ca426","t":"⟦0⟧MeshAttribute⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧MatchmoveState⟦2⟧ | 后文: ⟦0⟧MeshPassProps⟦2⟧"}
+{"h":"05fafd2f1174","t":"⟦0⟧MeshPassProps⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧MeshAttribute⟦2⟧ | 后文: ⟦0⟧MeshSequenceProps⟦2⟧"}
+{"h":"de265852beaa","t":"⟦0⟧RichTextProps⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧Polygons⟦2⟧ | 后文: ⟦0⟧SamplerSpec⟦2⟧"}
+{"h":"c88b8b3b40c5","t":"⟦0⟧ToonHighlight⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧ToonBand⟦2⟧ | 后文: ⟦0⟧ToonOutline⟦2⟧"}
+{"h":"effce4328830","t":"raea/3d · raea docs","ctx":"[attr docs/reference/sdk/3d/index.html]"}
+{"h":"2f1b00adcd4d","t":"Euler XYZ in radians","ctx":"[docs/reference/sdk/3d/index.html] | 前文: where it stands, metres (x, y, z) | 后文: one number, or x, y and z"}
+{"h":"e74db78d90a5","t":"cast shadows (false)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the steps of detail, nearest first (the engine&#39;s: every clump within 5 m, half of them | 后文: A picture on a flat card in the scene, unlit (a poster, a screen, a sprite)."}
+{"h":"7f3aa5308883","t":"the box&#39;s centre","ctx":"[docs/reference/sdk/3d/index.html] | 前文: parts are matched by name across frames: name a volume that comes and goes | 后文: radians"}
+{"h":"e9ae1394708c","t":"⟦0⟧LensDistortion⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧Instances⟦2⟧ | 后文: ⟦0⟧Look⟦2⟧"}
+{"h":"ef50cca1b468","t":"⟦0⟧MeshShaderPass⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧MeshSequence⟦2⟧ | 后文: ⟦0⟧Model⟦2⟧"}
+{"h":"12f8d8e23a93","t":"⟦0⟧checkMatchmove⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧bodyPose⟦2⟧ | 后文: ⟦0⟧checkPass⟦2⟧"}
+{"h":"95bd49898f65","t":"⟦0⟧matchmoveIndex⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧lastBeat⟦2⟧ | 后文: ⟦0⟧matchmoveView⟦2⟧"}
+{"h":"1105da13053a","t":"⟦0⟧physicsRequest⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧part⟦2⟧ | 后文: ⟦0⟧pick⟦2⟧"}
+{"h":"df3aa180b961","t":"⟦0⟧ATTRIBUTE_UV_0⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧ATTRIBUTE_TANGENT⟦2⟧ | 后文: ⟦0⟧ATTRIBUTE_UV_1⟦2⟧"}
+{"h":"c99881ef37b6","t":"⟦0⟧ATTRIBUTE_UV_1⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧ATTRIBUTE_UV_0⟦2⟧ | 后文: ⟦0⟧crossSection⟦2⟧"}
+{"h":"f4c19951a07b","t":"⟦0⟧Capsule3dProps⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧Canvas3DProps⟦2⟧ | 后文: ⟦0⟧CapsuleProps⟦2⟧"}
+{"h":"2b6d9e56add1","t":"⟦0⟧DepthCopyProps⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧DecalProps⟦2⟧ | 后文: ⟦0⟧DepthOfFieldProps⟦2⟧"}
+{"h":"45cf09c943f5","t":"⟦0⟧FogVolumeProps⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧FogProps⟦2⟧ | 后文: ⟦0⟧FramePassProps⟦2⟧"}
+{"h":"d0178b8adfae","t":"⟦0⟧FramePassProps⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧FogVolumeProps⟦2⟧ | 后文: ⟦0⟧GBufferPassProps⟦2⟧"}
+{"h":"32556f572592","t":"⟦0⟧InstancesProps⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧Instance⟦2⟧ | 后文: ⟦0⟧Layout⟦2⟧"}
+{"h":"896965b98964","t":"⟦0⟧MatchmoveProps⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧MatchmoveCamera⟦2⟧ | 后文: ⟦0⟧MatchmoveSolve⟦2⟧"}
+{"h":"f2a29459aa63","t":"⟦0⟧MatchmoveSolve⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧MatchmoveProps⟦2⟧ | 后文: ⟦0⟧MatchmoveState⟦2⟧"}
+{"h":"3d09e9298b7e","t":"⟦0⟧MatchmoveState⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧MatchmoveSolve⟦2⟧ | 后文: ⟦0⟧MeshAttribute⟦2⟧"}
+{"h":"1c3a04ce03a2","t":"⟦0⟧PhaseAttribute⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧PartProps⟦2⟧ | 后文: ⟦0⟧PhaseItemProps⟦2⟧"}
+{"h":"648ca72e7b38","t":"⟦0⟧PhaseItemProps⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧PhaseAttribute⟦2⟧ | 后文: ⟦0⟧PhysicsProps⟦2⟧"}
+{"h":"4615af7d0e03","t":"⟦0⟧ScatterOptions⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧SamplerWrap⟦2⟧ | 后文: ⟦0⟧SceneProps⟦2⟧"}
+{"h":"b3fb990b50a8","t":"«2716»Time and motion","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧raea/note⟦2⟧ | 后文: ⟦0⟧raea/time⟦2⟧"}
+{"h":"caf7f88d7697","t":"the models refinished","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the finishes, each a ⟦1⟧&#39;s props, over every glTF material or the one its names | 后文: Text in the 3D world: every glyph a real lit, shaded entity (bevy_rich_text3d&#39;s mesh o"}
+{"h":"26bc7676c23f","t":"0..1, smooth to matte","ctx":"[docs/reference/sdk/3d/index.html] | 前文: 0 to 1 (keyed: a label fading in) | 后文: 0..1, a dielectric to a metal"}
+{"h":"cfb23a5d2fed","t":"seconds into the clip","ctx":"[docs/reference/sdk/3d/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"60d894d5e5b1","t":"a colour over its own","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the magenta-and-black checker of a texture that didn&#39;t load | 后文: the colour it glows with"}
+{"h":"4e2b0b55d12d","t":"0 to 1 (1 by default)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: draw order among the 2D parts: higher draws over lower (0 by default) | 后文: a press and release over the part"}
+{"h":"bf66849eec7b","t":"⟦0⟧ShaderInstances⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧Screen⟦2⟧ | 后文: ⟦0⟧ShaderMesh⟦2⟧"}
+{"h":"56d2e1dbaef6","t":"⟦0⟧ATTRIBUTE_COLOR⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧Values⟦2⟧ | 后文: ⟦0⟧ATTRIBUTE_NORMAL⟦2⟧"}
+{"h":"61eb80a2233b","t":"⟦0⟧AtmosphereProps⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧AntiAliasingProps⟦2⟧ | 后文: ⟦0⟧Baked⟦2⟧"}
+{"h":"72c446d47a6f","t":"⟦0⟧BufferMeshProps⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧Bounds⟦2⟧ | 后文: ⟦0⟧Canvas3DProps⟦2⟧"}
+{"h":"45df03e23033","t":"⟦0⟧ImagePlaneProps⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧Hit⟦2⟧ | 后文: ⟦0⟧Impulse⟦2⟧"}
+{"h":"328ea9e0b279","t":"⟦0⟧MatchmoveCamera⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧LookProps⟦2⟧ | 后文: ⟦0⟧MatchmoveProps⟦2⟧"}
+{"h":"9a1da7fe719d","t":"⟦0⟧MotionBlurProps⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧ModelScreens⟦2⟧ | 后文: ⟦0⟧OutlineProps⟦2⟧"}
+{"h":"40be34bd9b00","t":"⟦0⟧ShaderMeshProps⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧ShaderInstancesProps⟦2⟧ | 后文: ⟦0⟧ShadowsProps⟦2⟧"}
+{"h":"827ec76eadde","t":"«2732»Copy as Markdown","ctx":"[docs/reference/sdk/3d/index.html] | 前文: raea&#x27;s scene layer: models, physics, splats, matchmoves, instancing, custom shader pa | 后文: ⟦0⟧ View as Markdown⟦2⟧"}
+{"h":"e886d822e283","t":"x, y, z of each vertex","ctx":"[docs/reference/sdk/3d/index.html] | 前文: (required) | 后文: three vertex indices a triangle (counter-clockwise seen from its front); without them each"}
+{"h":"1114aab1499e","t":"the same in plain WGSL","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the source in WESL (a superset of WGSL) | 后文: (required)"}
+{"h":"d57573bcc262","t":"the character it draws","ctx":"[docs/reference/sdk/3d/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"0070ce58c6dc","t":"mirrored left to right","ctx":"[docs/reference/sdk/3d/index.html] | 前文: with : which cell shows (0 is the top left); animate it to play the sheet: frame={Math.flo | 后文: mirrored top to bottom"}
+{"h":"e81971dec887","t":"mirrored top to bottom","ctx":"[docs/reference/sdk/3d/index.html] | 前文: mirrored left to right | 后文: a tint multiplied over the picture (white by default)"}
+{"h":"0b9a41846d8a","t":"⟦0⟧AmbientOcclusion⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧Components⟦2⟧ | 后文: ⟦0⟧AntiAliasing⟦2⟧"}
+{"h":"3ef0b94a97c0","t":"⟦0⟧ATTRIBUTE_NORMAL⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧ATTRIBUTE_COLOR⟦2⟧ | 后文: ⟦0⟧ATTRIBUTE_POSITION⟦2⟧"}
+{"h":"7f63bd54eebb","t":"⟦0⟧EnvironmentProps⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧EnvironmentMapLightProps⟦2⟧ | 后文: ⟦0⟧FireProps⟦2⟧"}
+{"h":"9531bcfedeeb","t":"⟦0⟧GBufferPassProps⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧FramePassProps⟦2⟧ | 后文: ⟦0⟧GizmoColor⟦2⟧"}
+{"h":"dadf619cbd29","t":"⟦0⟧SurfaceDrawProps⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧SpriteProps⟦2⟧ | 后文: ⟦0⟧SurfaceShaderSpec⟦2⟧"}
+{"h":"503ca2f071de","t":"⟦0⟧ToneMappingProps⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧ThreeUniform⟦2⟧ | 后文: ⟦0⟧ToonBand⟦2⟧"}
+{"h":"871f6d4dfd1f","t":"0 slides, 1 grips (0.5)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: kg/m³ (1000) | 后文: 0 lands dead, 1 bounces back fully (0.2)"}
+{"h":"65e210c83932","t":"m/s at the start, world","ctx":"[docs/reference/sdk/3d/index.html] | 前文: 0 lands dead, 1 bounces back fully (0.2) | 后文: radians a second at the start, world"}
+{"h":"ea5057362fa6","t":"Let the engine drop it.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Written as OBJ or glTF binary (by the extension, or ); the file&#39;s size. | 后文: ⟦0⟧#⟦2⟧Values"}
+{"h":"d5e49aa58fc0","t":"its paper grain, 0 to 1","ctx":"[docs/reference/sdk/3d/index.html] | 前文: how far its edges wander, px (the Look&#39;s by default) | 后文: false: its pixels aren&#39;t snapped to the palette"}
+{"h":"4e1a2bbd3fe5","t":"the solve it draws from","ctx":"[docs/reference/sdk/3d/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"d427507d3140","t":"draw the back faces too","ctx":"[docs/reference/sdk/3d/index.html] | 前文: how it blends: opaque, blend, add or premultiplied | 后文: the entity&#39;s name, for picking, the inspector and world.*"}
+{"h":"487f0ad496f9","t":"⟦0⟧ATTRIBUTE_TANGENT⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧ATTRIBUTE_POSITION⟦2⟧ | 后文: ⟦0⟧ATTRIBUTE_UV_0⟦2⟧"}
+{"h":"d2a316055004","t":"⟦0⟧AntiAliasingProps⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧AnimGraphNode⟦2⟧ | 后文: ⟦0⟧AtmosphereProps⟦2⟧"}
+{"h":"f57b50ad8ad6","t":"⟦0⟧DepthOfFieldProps⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧DepthCopyProps⟦2⟧ | 后文: ⟦0⟧EntityProps⟦2⟧"}
+{"h":"e0c92328f13e","t":"⟦0⟧MeshSequenceProps⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧MeshPassProps⟦2⟧ | 后文: ⟦0⟧MeshShaderPassProps⟦2⟧"}
+{"h":"66b720b69486","t":"⟦0⟧SurfaceShaderSpec⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧SurfaceDrawProps⟦2⟧ | 后文: ⟦0⟧Text3DProps⟦2⟧"}
+{"h":"f4a808899b26","t":"how many contours it has","ctx":"[docs/reference/sdk/3d/index.html] | 前文: its area, m² | 后文: its bounding box&#39;s low and high corners"}
+{"h":"2a7a0bc47d1f","t":"Whether nothing is left.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Its separate pieces (each outline with its holes). | 后文: Extruded along z into a Solid (see manifold.extrude)."}
+{"h":"14d59f738265","t":"how many frames it holds","ctx":"[docs/reference/sdk/3d/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"af7e8228d317","t":"magenta (+) or green (-)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: warmer (+) or cooler (-): a shift of the CIE x chromaticity, about -0.3 to 0.3 | 后文: the whole frame&#39;s saturation after tone mapping (1 keeps it)"}
+{"h":"b15c560c70eb","t":"a multiplier: 1 keeps it","ctx":"[docs/reference/sdk/3d/index.html] | 前文: 1 keeps it; above 1 darker mids | 后文: added: 0 keeps it, positive lifts the blacks"}
+{"h":"7487cc9b96ed","t":"the colour it glows with","ctx":"[docs/reference/sdk/3d/index.html] | 前文: a colour over its own | 后文: 0..1, see-through to solid"}
+{"h":"51cd15db6c0a","t":"how many outlines it has","ctx":"[docs/reference/sdk/3d/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"0c3026629f9f","t":"⟦0⟧ATTRIBUTE_POSITION⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧ATTRIBUTE_NORMAL⟦2⟧ | 后文: ⟦0⟧ATTRIBUTE_TANGENT⟦2⟧"}
+{"h":"877955063bd1","t":"⟦0⟧BevyComponentProps⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧Baked⟦2⟧ | 后文: ⟦0⟧BevyParts⟦2⟧"}
+{"h":"c37ebd6837db","t":"⟦0⟧VolumetricFogProps⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧VolumeSource⟦2⟧ | 后文: Back to top"}
+{"h":"a8cd54eab13e","t":"one number, or x, y and z","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Euler XYZ in radians | 后文: Bevy&#39;s Transform (Transform.fromXyz(..).withRotation(..)), in place of position, rotat"}
+{"h":"0781d228c0e6","t":"segments, each [from, to]","ctx":"[docs/reference/sdk/3d/index.html] | 前文: What it is | 后文: one line through these points (null breaks it)"}
+{"h":"b8676e9444c3","t":"false hides it this frame","ctx":"[docs/reference/sdk/3d/index.html] | 前文: multiplies its opacity, 0..1 | 后文: Field"}
+{"h":"34093fa394af","t":"its density, kg/m³ (1000)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: how thick the fluid it becomes is (4) | 后文: the share of its pressure it keeps under tension (0.6): goo holds together in strands, a l"}
+{"h":"d7524989ff3a","t":"the grade on the midtones","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the grade on the shadows: saturation, contrast, gamma, gain, lift | 后文: the grade on the highlights"}
+{"h":"79cb7ef0a6ae","t":"how long it runs, seconds","ctx":"[docs/reference/sdk/3d/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"1d79eb0858fe","t":"how many frames it solved","ctx":"[docs/reference/sdk/3d/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"ca1bcad7b1e0","t":"how many triangles it has","ctx":"[docs/reference/sdk/3d/index.html] | 前文: (required) | 后文: Field"}
+{"h":"aa0cf097b6ed","t":"the object it&#39;s about","ctx":"[docs/reference/sdk/3d/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"5c5c272bbfac","t":"100..900 (700 by default)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: a family (raea&#39;s bundled faces: Inter by default, Montserrat, Oswald, Playfair Display | 后文: slanted (false by default)"}
+{"h":"9a63859b23d8","t":"the splat file it becomes","ctx":"[docs/reference/sdk/3d/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"32cf71707fe0","t":"100..900 (800 by default)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: a family (Inter by default, or another of raea&#39;s bundled faces) | 后文: false: scenery (a sign seen in passing), not held to the type checks raea render runs on 3"}
+{"h":"37a75089e737","t":"⟦0⟧EnvironmentMapLight⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧Environment⟦2⟧ | 后文: ⟦0⟧Fire⟦2⟧"}
+{"h":"e52447cf7088","t":"⟦0⟧ThreeShaderMaterial⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧Text3D⟦2⟧ | 后文: ⟦0⟧ToneMapping⟦2⟧"}
+{"h":"f89f11059000","t":"⟦0⟧MeshVertexAttribute⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧manifold⟦2⟧ | 后文: ⟦0⟧outline⟦2⟧"}
+{"h":"27837ca3b8af","t":"⟦0⟧LensDistortionProps⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧LensCommon⟦2⟧ | 后文: ⟦0⟧LoftOutline⟦2⟧"}
+{"h":"fd73d76449ab","t":"⟦0⟧MeshShaderPassProps⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧MeshSequenceProps⟦2⟧ | 后文: ⟦0⟧MeshSlab⟦2⟧"}
+{"h":"325f01b29957","t":"kg (else volume x density)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: it never moves: a floor, a wall, a table | 后文: kg/m³ (1000)"}
+{"h":"a3421e8e3354","t":"Bevy: «256», «257», «258».","ctx":"[docs/reference/sdk/3d/index.html] | 前文: The camera&#39;s colour grade (lift, gamma, gain and saturation per range of light, before | 后文: Takes ⟦1⟧ ⟦3⟧&#39;s props."}
+{"h":"b870e5431786","t":"Bevy: «573», «574», «575».","ctx":"[docs/reference/sdk/3d/index.html] | 前文: A flat shape in 2D, over the 3D, in one colour: Bevy&#39;s Mesh2d with a ColorMaterial (ra | 后文: Takes ⟦1⟧ ⟦3⟧&#39;s props."}
+{"h":"6d0613c36066","t":"1 keeps it; above 1 harder","ctx":"[docs/reference/sdk/3d/index.html] | 前文: 1 keeps the colour; 0 grey; above 1 richer | 后文: 1 keeps it; above 1 darker mids"}
+{"h":"1c0646b0752a","t":"0..1, see-through to solid","ctx":"[docs/reference/sdk/3d/index.html] | 前文: metres through it until light has taken | 后文: a picture over its texture coordinates"}
+{"h":"20f0e9e60629","t":"its bounds&#39; low corner","ctx":"[docs/reference/sdk/3d/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"72dcce3672db","t":"what&#39;s wrong, in words","ctx":"[docs/reference/sdk/3d/index.html] | 前文: (required) | 后文: Field"}
+{"h":"81ba687af9c0","t":"slanted (false by default)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: 100..900 (700 by default) | 后文: each glyph&#39;s colour unless its ⟦1⟧ gives one"}
+{"h":"cb80a0f3d998","t":"the section&#39;s area, m²","ctx":"[docs/reference/sdk/3d/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"97ae840b392d","t":"times the block&#39;s size","ctx":"[docs/reference/sdk/3d/index.html] | 前文: slanted (the block&#39;s by default) | 后文: the run&#39;s colour (the block&#39;s by default)"}
+{"h":"36f6912783a0","t":"it writes the depth buffer","ctx":"[docs/reference/sdk/3d/index.html] | 前文: which faces draw: front, back or double | 后文: it&#39;s hidden behind what&#39;s nearer"}
+{"h":"b4290acdeb88","t":"a leaf&#39;s length (0.09)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: leaves per outer twig node (3; 0 is bare) | 后文: sides of each branch&#39;s tube (7; 3 to 24)"}
+{"h":"383fe2fd9126","t":"⟦0⟧ShaderInstancesProps⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧Section⟦2⟧ | 后文: ⟦0⟧ShaderMeshProps⟦2⟧"}
+{"h":"ef4f98dbcbf2","t":"«2717»Video, sound and text","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧raea/hold⟦2⟧ | 后文: ⟦0⟧raea/video⟦2⟧"}
+{"h":"fd19c9497ac0","t":"gravity, m/s² (0, -9.81, 0)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the random seed the particles are placed with: the same seed bakes the same goo (0) | 后文: the surface: glossy, a little light through it"}
+{"h":"271e7d2b833d","t":"Used in: ⟦1⟧3d/bloom_3d⟦3⟧.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Also takes the props of ⟦1⟧ ⟦3⟧ ( , , , ). | 后文: A gaussian splat: a reconstructed scene or object, drawn back to front for the frame&#39;s"}
+{"h":"f7281f976c8d","t":"the grade on the highlights","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the grade on the midtones | 后文: the corners darkened: 0 none, 1 black; or {intensity, radius (0.75), smoothness (5), color"}
+{"h":"bce33c9a5003","t":"its bounds&#39; high corner","ctx":"[docs/reference/sdk/3d/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"160226aec064","t":"its byte offset in a vertex","ctx":"[docs/reference/sdk/3d/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"1d5d4e423bce","t":"which way is up for it (+Y)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: an orthographic camera&#39;s view height in metres | 后文: Where a 2D part is: composition px from the frame&#39;s top left, y down (as the page&#39;"}
+{"h":"04becc5e0ffe","t":"how much the wind curls (1)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the wind&#39;s direction ([1, 0.15, 0]) | 后文: the dust cloud&#39;s radius in metres (the splat&#39;s own size, before scale; 1.6 times i"}
+{"h":"6805d6a96384","t":"samples along each ray (96)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the turbulence&#39;s size in metres (2) | 后文: its shadow, cast in the scene&#39;s light as a mesh&#39;s is (on by default): soft moving "}
+{"h":"966440261cbf","t":"⟦0⟧AmbientOcclusionProps⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧AlphaMode2d⟦2⟧ | 后文: ⟦0⟧Animate3d⟦2⟧"}
+{"h":"f953094c58d1","t":"⟦0⟧«2733»View as Markdown⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Copy as Markdown | 后文: holds what a scene uses beyond Bevy&#39;s own components: glTF models ( , ), physics and s"}
+{"h":"156910e6873b","t":"the largest blur, in px (64)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the f-number (1): lower is a shallower focus | 后文: The props of ⟦1⟧ ⟦3⟧, tabled there."}
+{"h":"d4b5f52cb932","t":"cd/m² (Bevy&#39;s default 1)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the prefiltered specular (radiance) cubemap with its mips, a.ktx2 file | 后文: its turn, glam&#39;s Quat [x, y, z, w] (Bevy&#39;s identity): Quat.from_rotation_y(0.2 * t"}
+{"h":"ea8b5464d500","t":"metres of per-triangle noise","ctx":"[docs/reference/sdk/3d/index.html] | 前文: 0..1: that share of the vertices pulled to other vertices of the part (spikes across it) | 后文: metres: the vertices snapped to a grid that size"}
+{"h":"3b6cf9f4f3c2","t":"how many words the block has","ctx":"[docs/reference/sdk/3d/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"73afbf0e1507","t":"how many glyphs its word has","ctx":"[docs/reference/sdk/3d/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"469357ae6c43","t":"multiplies its opacity, 0..1","ctx":"[docs/reference/sdk/3d/index.html] | 前文: replaces its colour | 后文: false hides it this frame"}
+{"h":"231fa91c13e3","t":"the footage&#39;s frame rate","ctx":"[docs/reference/sdk/3d/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"706a37002f41","t":"a dragged part left this one","ctx":"[docs/reference/sdk/3d/index.html] | 前文: a dragged part is over this one | 后文: a dragged part was dropped on this one"}
+{"h":"910ee0f847b4","t":"1 as trained; about mid grey","ctx":"[docs/reference/sdk/3d/index.html] | 前文: 1 as trained; 0 grey, above 1 richer | 后文: a colour every gaussian&#39;s is multiplied by"}
+{"h":"be036aae3aac","t":"[major radius, minor radius]","ctx":"[docs/reference/sdk/3d/index.html] | 前文: What it is | 后文: from the centre to the middle of the tube, metres (0.75)"}
+{"h":"0451edd369dd","t":"Takes ⟦1⟧«25»⟦3⟧&#39;s props.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Bevy: . | 后文: How the 3D&#39;s edges are smoothed. Put it inside the Canvas3D, once; each frame&#39;s is"}
+{"h":"7111420170ea","t":"Takes ⟦1⟧«29»⟦3⟧&#39;s props.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Bevy: , . | 后文: A procedural sky: Bevy&#39;s physically based atmosphere (Earth&#39;s air), drawn behind e"}
+{"h":"7134526b504d","t":"Takes ⟦1⟧«32»⟦3⟧&#39;s props.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Bevy: . | 后文: A Bevy component on the part it&#39;s inside (a Mesh, a Model, an ImagePlane, a light or t"}
+{"h":"4f1e7b55f229","t":"Takes ⟦1⟧«48»⟦3⟧&#39;s props.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Bevy: . | 后文: Used in: ⟦1⟧3d/bloom_3d⟦3⟧, ⟦5⟧3d/mesh_ray_cast⟦7⟧."}
+{"h":"432eb97e0306","t":"Takes ⟦1⟧«95»⟦3⟧&#39;s props.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Bevy: . | 后文: Used in: ⟦1⟧shader_advanced/specialized_mesh_pipeline⟦3⟧."}
+{"h":"2bd51579bb37","t":"Takes ⟦1⟧«98»⟦3⟧&#39;s props.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Without `layered` it is its children, as written straight in the page. | 后文: Used in: ⟦1⟧2d/2d_shapes⟦3⟧, ⟦5⟧2d/mesh2d⟦7⟧, ⟦9⟧2d/mesh2d_alpha_mode⟦11⟧, ⟦13⟧2d/mesh2d_r"}
+{"h":"640b4ac0d799","t":"how long to simulate, seconds","ctx":"[docs/reference/sdk/3d/index.html] | 前文: (required) | 后文: steps per frame (8)"}
+{"h":"4ae32162ca17","t":"This and the others together.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: its bounding box&#39;s low and high corners | 后文: This with the others cut away."}
+{"h":"caba9480b3cd","t":"the native solid&#39;s handle","ctx":"[docs/reference/sdk/3d/index.html] | 前文: A handle to native solid , which rebuilds; the shape functions make these, rarely you. | 后文: the expression that rebuilds this solid (what a mesh row draws)"}
+{"h":"2d9cee635745","t":"Each triangle cut into n x n.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Cut in two by another solid: [inside it, outside it]. | 后文: Edges sharper than degrees kept, the rest rounded (smoothness 0..1 for the sharp ones too)"}
+{"h":"9bcc79d666f4","t":"half its height, metres (0.5)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: metres (0.5) | 后文: Field"}
+{"h":"9fe146f29031","t":"0..1, a dielectric to a metal","ctx":"[docs/reference/sdk/3d/index.html] | 前文: 0..1, smooth to matte | 后文: drawn in its flat colour, without light or shade"}
+{"h":"c1f7c0251123","t":"a file&#39;s samplers by name","ctx":"[docs/reference/sdk/3d/index.html] | 前文: a file&#39;s fragment entry point (&quot;fragment&quot; by default) | 后文: the source in WESL (a superset of WGSL)"}
+{"h":"edc82e758e12","t":"how many glyphs the block has","ctx":"[docs/reference/sdk/3d/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"29b1e2cc2128","t":"the baked.rseq this goo plays","ctx":"[docs/reference/sdk/3d/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"a30e49684f9c","t":"which of its frames (clamped)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: (required) | 后文: where it stands, metres (x, y, z)"}
+{"h":"a6e1d3539591","t":"multiplies the vertex colours","ctx":"[docs/reference/sdk/3d/index.html] | 前文: a uniform scale | 后文: 0..1, smooth to matte"}
+{"h":"b1c1f41dd3ea","t":"the centre of its bottom face","ctx":"[docs/reference/sdk/3d/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"46f4dceaff43","t":"the low corner (x, z), metres","ctx":"[docs/reference/sdk/3d/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"bb9597e0f333","t":"times the em (1.2 by default)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: where the origin is: the left edge, the middle (default) or the right edge of the lines; t | 后文: wrapped at this width in metres (no wrapping by default)"}
+{"h":"bc64d1f903fa","t":"extrusion depth (default 0.2)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: letter height in scene units (default 0.5) | 后文: a family (Inter by default, or another of raea&#39;s bundled faces)"}
+{"h":"f5bd21a00067","t":"⟦0⟧⟦1⟧«2702»⟦3⟧Introduction⟦5⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦1⟧Search the docs⟦3⟧ | 后文: ⟦0⟧ ⟦2⟧⟦3⟧Start⟦5⟧⟦6⟧4⟦8⟧"}
+{"h":"3a7e00c9975d","t":"Takes ⟦1⟧«130»⟦3⟧&#39;s props.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Bevy: . | 后文: Inside a Camera3d: its depth buffer copied each frame, after its prepass and before its ma"}
+{"h":"e4f32a71b711","t":"Takes ⟦1⟧«139»⟦3⟧&#39;s props.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Bevy: . | 后文: Copies of a part trailing it: echoes at offsets apart (metres; or a function of the echo&#"}
+{"h":"d0093d37127c","t":"how many echoes trail the part","ctx":"[docs/reference/sdk/3d/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"2b1a20107995","t":"Takes ⟦1⟧«181»⟦3⟧&#39;s props.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Bevy: . | 后文: Bevy&#39;s EnvironmentMapLight with its own prefiltered maps, as Bevy&#39;s examples put o"}
+{"h":"9026b6dc7a6f","t":"Takes ⟦1⟧«184»⟦3⟧&#39;s props.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Bevy: . | 后文: A fire: a flame drawn as a volume, its tongues rising, curling and tearing off as it burns"}
+{"h":"7fcdd884083b","t":"Takes ⟦1⟧«187»⟦3⟧&#39;s props.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Bevy: . | 后文: A fisheye lens on the camera: a pass over the 3D after tone mapping (the page over it stay"}
+{"h":"3cb344e7de7c","t":"Takes ⟦1⟧«189»⟦3⟧&#39;s props.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: A fisheye lens on the camera: a pass over the 3D after tone mapping (the page over it stay | 后文: Distance fog: far things fade into . Inside the ⟦1⟧ it is Bevy&#39;s DistanceFog on that c"}
+{"h":"e99910d189f2","t":"Takes ⟦1⟧«193»⟦3⟧&#39;s props.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Bevy: . | 后文: Used in: ⟦1⟧3d/atmospheric_fog⟦3⟧, ⟦5⟧3d/fog⟦7⟧."}
+{"h":"1e862887c1e1","t":"Takes ⟦1⟧«197»⟦3⟧&#39;s props.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Bevy: . | 后文: A full-screen pass over the scene camera&#39;s frame, beside the camera; several run in th"}
+{"h":"122d893c928c","t":"Takes ⟦1⟧«200»⟦3⟧&#39;s props.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Rust: . | 后文: Used in: ⟦1⟧shader_advanced/custom_post_processing⟦3⟧, ⟦5⟧shader_advanced/fullscreen_mater"}
+{"h":"ed78ea03ddf2","t":"Takes ⟦1⟧«211»⟦3⟧&#39;s props.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Bevy: . | 后文: Used in: ⟦1⟧shader_advanced/render_depth_to_texture⟦3⟧."}
+{"h":"32ca07cd63df","t":"Takes ⟦1⟧«259»⟦3⟧&#39;s props.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Bevy: , , . | 后文: A field of grass over , made by the engine from the ground&#39;s functions (sampled once a"}
+{"h":"3a14e9f90800","t":"Takes ⟦1⟧«307»⟦3⟧&#39;s props.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Bevy: . | 后文: One glTF (or one mesh) drawn at many placements, loaded once and drawn by the GPU as insta"}
+{"h":"6b553f4c7e60","t":"Takes ⟦1⟧«311»⟦3⟧&#39;s props.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Bevy: . | 后文: Barrel or pincushion distortion (Brown-Conrady k1, k2) on the camera, a pass after tone ma"}
+{"h":"a29d3238aec5","t":"Takes ⟦1⟧«314»⟦3⟧&#39;s props.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Bevy: . | 后文: The whole frame drawn as a model&#39;s look draws its model: every part of the scene in th"}
+{"h":"f9df10199428","t":"Takes ⟦1⟧«317»⟦3⟧&#39;s props.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Bevy: . | 后文: Footage with real 3D standing in it: the clip behind, its camera solved and followed, the "}
+{"h":"82e5c10aac35","t":"Takes ⟦1⟧«319»⟦3⟧&#39;s props.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Footage with real 3D standing in it: the clip behind, its camera solved and followed, the  | 后文: The mesh it&#39;s inside drawn again by your shader, in a phase of its own after the camer"}
+{"h":"45570cabfa05","t":"Takes ⟦1⟧«333»⟦3⟧&#39;s props.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: A baked simulation, one mesh a frame. | 后文: Inside a Camera3d: your task and mesh shaders make primitives on the GPU and your fragment"}
+{"h":"9468192cd0d1","t":"Takes ⟦1⟧«443»⟦3⟧&#39;s props.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Bevy: . | 后文: Ink lines where the scene&#39;s depth steps or its surfaces turn, drawn before bloom and t"}
+{"h":"354b06e9f5a9","t":"Takes ⟦1⟧«445»⟦3⟧&#39;s props.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Ink lines where the scene&#39;s depth steps or its surfaces turn, drawn before bloom and t | 后文: A glTF&#39;s nodes drawn on their own, where they stood, moved by a rigid motion, glitched"}
+{"h":"52728e71e480","t":"Takes ⟦1⟧«507»⟦3⟧&#39;s props.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧From Bevy&#39;s :⟦2⟧ A bounded plane in 3D space. It forms a surface starting from the  | 后文: Footage behind the 3D: the clip&#39;s frame filling the camera&#39;s whole view (its when "}
+{"h":"72f4987406cc","t":"Takes ⟦1⟧«511»⟦3⟧&#39;s props.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Footage behind the 3D: the clip&#39;s frame filling the camera&#39;s whole view (its when  | 后文: Every ⟦1⟧ inside re-covered: each of its glTF materials (all, or the one each names by ) g"}
+{"h":"2006f3ad97e4","t":"Takes ⟦1⟧«524»⟦3⟧&#39;s props.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦1⟧Hello ⟦3⟧world⟦5⟧⟦6⟧ &lt;RichText glyph={(g) =&gt; ({ position: [0, Math.sin(frame / 6  | 后文: A world drawn at the current frame: its rows (shape, x y z, rot_x rot_y rot_z in radians, "}
+{"h":"cd0079b66010","t":"Takes ⟦1⟧«565»⟦3⟧&#39;s props.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Bevy: . | 后文: Shadow quality for every light in the Canvas3D: map size, the sun&#39;s cascades, biases, "}
+{"h":"b7d8c650caf6","t":"Takes ⟦1⟧«571»⟦3⟧&#39;s props.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Bevy: , , , . | 后文: Used in: ⟦1⟧3d/atmospheric_fog⟦3⟧, ⟦5⟧3d/shadow_caster_receiver⟦7⟧, ⟦9⟧gltf/load_gltf⟦11⟧,"}
+{"h":"e38ae7e2da3f","t":"Takes ⟦1⟧«576»⟦3⟧&#39;s props.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Bevy: , , . | 后文: Bevy&#39;s Skybox: a cubemap drawn behind everything, as Bevy&#39;s examples put one on th"}
+{"h":"35df8ba419e4","t":"Takes ⟦1⟧«580»⟦3⟧&#39;s props.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Bevy: . | 后文: A run of a ⟦1⟧&#39;s text in its own font, weight, size or colour. Only inside a ⟦3⟧."}
+{"h":"d502035f8015","t":"Takes ⟦1⟧«582»⟦3⟧&#39;s props.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: A run of a ⟦1⟧&#39;s text in its own font, weight, size or colour. Only inside a ⟦3⟧. | 后文: Also takes the props of ⟦1⟧ ⟦3⟧ ( , , , )."}
+{"h":"7e2c18aa44f7","t":"Takes ⟦1⟧«592»⟦3⟧&#39;s props.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Bevy: , . | 后文: A picture in 2D, over the 3D: Bevy&#39;s Sprite, drawn as a quad with its sprite material,"}
+{"h":"9c7ff280caed","t":"Takes ⟦1⟧«599»⟦3⟧&#39;s props.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Bevy: , , , , . | 后文: Used in: ⟦1⟧2d/move_sprite⟦3⟧, ⟦5⟧2d/rotate_to_cursor⟦7⟧, ⟦9⟧2d/rotation⟦11⟧, ⟦13⟧2d/sprit"}
+{"h":"922edd656766","t":"Takes ⟦1⟧«602»⟦3⟧&#39;s props.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Bevy: . | 后文: Solid 3D letters (Manifold&#39;s text3d), as a Mesh&#39;s geometry: ."}
+{"h":"89729c38b9a1","t":"Takes ⟦1⟧«605»⟦3⟧&#39;s props.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Solid 3D letters (Manifold&#39;s text3d), as a Mesh&#39;s geometry: . | 后文: A three.js shader on the mesh it&#39;s in, as it is: a ShaderMaterial&#39;s GLSL (or a nod"}
+{"h":"886802c33b3b","t":"Takes ⟦1⟧«608»⟦3⟧&#39;s props.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: A three.js shader on the mesh it&#39;s in, as it is: a ShaderMaterial&#39;s GLSL (or a nod | 后文: The camera&#39;s tone mapping and exposure. Put it inside the Canvas3D."}
+{"h":"ee9f18ac7b31","t":"Takes ⟦1⟧«612»⟦3⟧&#39;s props.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Bevy: , . | 后文: Used in: ⟦1⟧3d/bloom_3d⟦3⟧, ⟦5⟧3d/mesh_ray_cast⟦7⟧, ⟦9⟧3d/rotate_environment_map⟦11⟧."}
+{"h":"a69463521ac0","t":"Takes ⟦1⟧«621»⟦3⟧&#39;s props.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Bevy: . | 后文: Volumetric fog on the camera: light in the air, drawn inside every ⟦1⟧, with shafts from t"}
+{"h":"e08a3b34a34f","t":"Takes ⟦1⟧«626»⟦3⟧&#39;s props.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Bevy: , . | 后文: The part drawn twice in the same place, the second a hair turned, in another material: the"}
+{"h":"ea6312988dd9","t":"the second copy&#39;s material","ctx":"[docs/reference/sdk/3d/index.html] | 前文: radians the second copy is turned (~0.002): more is stronger stripes | 后文: Also takes the props of ⟦1⟧ ⟦3⟧."}
+{"h":"0944ed381f58","t":"This with the others cut away.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: This and the others together. | 后文: Only where this and every other overlap."}
+{"h":"5d19d35f902d","t":"Scaled uniformly, or per axis.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Turned by about the origin. | 后文: Mirrored across the line through the origin with this normal."}
+{"h":"b0f9f925c7b0","t":"the frame rate it was baked at","ctx":"[docs/reference/sdk/3d/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"bf50e729ab0f","t":"the r^4 term of the distortion","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Brown-Conrady: r&#39; = r (1 + k1 r^2 + k2 r^4), r a share of the half-diagonal. Above 0 b | 后文: by default just enough for a barrel&#39;s corners to stay inside the picture (1 for pincus"}
+{"h":"5dbe7c8d56e1","t":"a button pressed over the part","ctx":"[docs/reference/sdk/3d/index.html] | 前文: a press and release over the part | 后文: a button released over the part"}
+{"h":"40d9c0943ba1","t":"the high corner (x, z), metres","ctx":"[docs/reference/sdk/3d/index.html] | 前文: (required) | 后文: Bevy&#39;s Plane3d: a flat rectangle facing (Bevy&#39;s default +Y, a floor), its half ext"}
+{"h":"869af3ffb408","t":"the text: strings and ⟦1⟧ runs","ctx":"[docs/reference/sdk/3d/index.html] | 前文: each glyph&#39;s own motion this frame, from anything the frame gives (useCurrentFrame, sp | 后文: How a texture is read (Bevy&#39;s ImageSamplerDescriptor; raea_sys_material::sampler). Eac"}
+{"h":"30b09fd09ce3","t":"the nested composition or game","ctx":"[docs/reference/sdk/3d/index.html] | 前文: an app to show instead of children: a module&#39;s path from the composition&#39;s folder  | 后文: A cross-section of a solid at a height: its area, how many contours, and the contours them"}
+{"h":"2f9f34efcaeb","t":"&quot;#ffffff&quot; by default","ctx":"[docs/reference/sdk/3d/index.html] | 前文: 0..1 (1 by default) | 后文: 0..1: the highlight&#39;s angular radius, up to half a radian (0.2 by default)"}
+{"h":"24d3bf3d8ef3","t":"⟦0⟧EnvironmentMapLightProps⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧EntityProps⟦2⟧ | 后文: ⟦0⟧EnvironmentProps⟦2⟧"}
+{"h":"d0720a76d9ef","t":"⟦0⟧ThreeShaderMaterialProps⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧Text3DProps⟦2⟧ | 后文: ⟦0⟧ThreeUniform⟦2⟧"}
+{"h":"845c975df0ca","t":"a tile&#39;s side in metres (4)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: grid points a metre the functions are sampled at (2) | 后文: the steps of detail, nearest first (the engine&#39;s: every clump within 5 m, half of them"}
+{"h":"ae3dc4e0dabc","t":"1 keeps it; above 1 darker mids","ctx":"[docs/reference/sdk/3d/index.html] | 前文: 1 keeps it; above 1 harder | 后文: a multiplier: 1 keeps it"}
+{"h":"9c93330f8415","t":"segments each blade is drawn in","ctx":"[docs/reference/sdk/3d/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"15925fd94e19","t":"1 by default; [x, y] to stretch","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Bevy&#39;s rotation as it is, a quaternion [x, y, z, w] in Bevy&#39;s axes (y up, z toward | 后文: draw order among the 2D parts: higher draws over lower (0 by default)"}
+{"h":"b0ff37ca069b","t":"a button released over the part","ctx":"[docs/reference/sdk/3d/index.html] | 前文: a button pressed over the part | 后文: the pointer came over the part (bubbles, as the DOM&#39;s)"}
+{"h":"bdb380b5bda1","t":"the pointer moved over the part","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the pointer left the part (doesn&#39;t bubble) | 后文: the wheel turned over the part ( , )"}
+{"h":"a9f36bacad35","t":"a dragged part is over this one","ctx":"[docs/reference/sdk/3d/index.html] | 前文: a dragged part came over this one ( names it) | 后文: a dragged part left this one"}
+{"h":"5dc82e726f23","t":"the rule that couldn&#39;t hold","ctx":"[docs/reference/sdk/3d/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"0081ba56a6e9","t":"⟦0⟧llms.txt⟦2⟧⟦3⟧GitHub«2725»⟦5⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧ ⟦2⟧⟦3⟧What&#x27;s new⟦5⟧⟦6⟧17⟦8⟧ | 后文: ⟦1⟧SDK / ⟦3⟧raea/3d⟦5⟧⟦6⟧"}
+{"h":"aeb4e272f51e","t":"How many triangles its mesh has.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Its bounding box. | 后文: Whether nothing is left (a boolean that removed everything)."}
+{"h":"2c6417a17456","t":"an angular impulse, N·m·s, world","ctx":"[docs/reference/sdk/3d/index.html] | 前文: where it&#39;s applied (world, metres): off the centre it spins the body too | 后文: One copy&#39;s placement in an ⟦1⟧, in the Instances&#39; own space (its position, rotatio"}
+{"h":"a4980e03ff1d","t":"the lens&#39;s radial distortion","ctx":"[docs/reference/sdk/3d/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"aa17bbdb9728","t":"a drag began on the part pressed","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the wheel turned over the part ( , ) | 后文: the part pressed is being dragged, each frame it moves"}
+{"h":"14458e6034e9","t":"[radius], as three.js&#39;s args","ctx":"[docs/reference/sdk/3d/index.html] | 前文: What it is | 后文: metres (0.5)"}
+{"h":"24de19e4f1bc","t":"«2701»⟦1⟧Search the docs⟦3⟧«2696»","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧ ⟦2⟧raea⟦4⟧⟦5⟧⟦6⟧Why⟦8⟧⟦9⟧Docs⟦11⟧⟦12⟧ ⟦14⟧⟦15⟧ ⟦17⟧⟦18⟧Sign in⟦20⟧ | 后文: ⟦0⟧⟦1⟧ ⟦3⟧Introduction⟦5⟧"}
+{"h":"2c58d736e44a","t":"the glTF nodes that make the body","ctx":"[docs/reference/sdk/3d/index.html] | 前文: a glTF&#39;s nodes as the body (drawn as a ⟦1⟧, its collider their hull) | 后文: &quot;hull&quot; (default for nodes), &quot;box&quot; (their bounds), &quot;mesh&quot; (ex"}
+{"h":"8eaaf66d9c18","t":"Used in: ⟦1⟧manual: turntable⟦3⟧.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Also takes the props of ⟦1⟧ ⟦3⟧ ( , , ). | 后文: A picture pressed onto whatever surface it lies across: a label on a jar, a stain on a cou"}
+{"h":"aa9f65bab638","t":"where it stands, metres (x, y, z)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: what an Entity field elsewhere names it by (a ChildOf&#39;s parent, an observer&#39;s targ | 后文: Euler XYZ in radians"}
+{"h":"9e5cceee54f9","t":"the glTF nodes that make the part","ctx":"[docs/reference/sdk/3d/index.html] | 前文: (required) | 后文: a rigid motion from where it stands in the file (see ): position, and a quaternion [x, y, "}
+{"h":"be72903b209f","t":"Bevy: «567», «568», «569», «570».","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Shadow quality for every light in the Canvas3D: map size, the sun&#39;s cascades, biases,  | 后文: Takes ⟦1⟧ ⟦3⟧&#39;s props."}
+{"h":"b91cdc52fb5b","t":"Turned by «738» about the origin.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Moved by (x, y). | 后文: Scaled uniformly, or per axis."}
+{"h":"c4898c4dcdd2","t":"a turn about the normal (radians)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: which way the surface faces at the decal (out of it; [0, 1, 0], a floor or counter, by def | 后文: radians, the decal&#39;s +y out of the surface (rather than normal)"}
+{"h":"143464d85e9f","t":"0 to 1 (keyed: a label fading in)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: a tint times the picture (keyed: a stain darkening) | 后文: 0..1, smooth to matte"}
+{"h":"5783dc923bff","t":"declared animation of its numbers","ctx":"[docs/reference/sdk/3d/index.html] | 前文: &quot;shutter&quot; (the default: raea&#39;s, two taps a pixel for each sample each way) o | 后文: Field"}
+{"h":"71bf8b036821","t":"a press and release over the part","ctx":"[docs/reference/sdk/3d/index.html] | 前文: 0 to 1 (1 by default) | 后文: a button pressed over the part"}
+{"h":"acb900c1bc35","t":"the em in metres (0.5 by default)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the block&#39;s scale: one number, or x, y and z | 后文: a family (raea&#39;s bundled faces: Inter by default, Montserrat, Oswald, Playfair Display"}
+{"h":"162f0171d505","t":"how fast its motion bleeds off (0)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: radians a second at the start, world | 后文: how fast its spin bleeds off (0.05)"}
+{"h":"80e2ba30e666","t":"0..1 light let through the surface","ctx":"[docs/reference/sdk/3d/index.html] | 前文: 0..1 clear varnish over the surface | 后文: the goo&#39;s colour where an object gives none"}
+{"h":"bcb4a923e9d4","t":"which randomness places the clumps","ctx":"[docs/reference/sdk/3d/index.html] | 前文: each clump&#39;s scale, a random pick between these ([0.85, 1.35]), times | 后文: grid points a metre the functions are sampled at (2)"}
+{"h":"2baa4bc2e26c","t":"the vertex buffer&#39;s attributes","ctx":"[docs/reference/sdk/3d/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"cb18aa68e751","t":"the footage&#39;s height in pixels","ctx":"[docs/reference/sdk/3d/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"b5aebf4f467b","t":"0..1 roughness of that clear layer","ctx":"[docs/reference/sdk/3d/index.html] | 前文: 0..1 strength of a clear varnish layer over the surface | 后文: 0..1 specular strength at normal incidence (0.5: 4%, a dielectric&#39;s)"}
+{"h":"fe7f70338440","t":"radians, clockwise (as CSS rotate)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: px from the frame&#39;s top edge to the part&#39;s centre, down positive | 后文: Bevy&#39;s rotation as it is, a quaternion [x, y, z, w] in Bevy&#39;s axes (y up, z toward"}
+{"h":"7921d97beb2e","t":"the drag of the part pressed ended","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the part pressed is being dragged, each frame it moves | 后文: a dragged part came over this one ( names it)"}
+{"h":"169b51a61859","t":"frames between exits (0: together)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the local frame the first exit starts; an exit needs it | 后文: how many glyphs are shown, a typewriter&#39;s count: the next one fades in over its fracti"}
+{"h":"e195f2f6908d","t":"past the edge: one mode, or [u, v]","ctx":"[docs/reference/sdk/3d/index.html] | 前文: between mip levels; &quot;none&quot; reads the full-size texture only | 后文: 1 to 16 (a map&#39;s default is 16); needs every filter linear, so nearest turns it off"}
+{"h":"c56e9faecc91","t":"⟦0⟧«2711»⟦2⟧⟦3⟧CLI⟦5⟧⟦6⟧59⟦8⟧«2712»","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧The storage, search and review API⟦2⟧ | 后文: ⟦0⟧ ⟦2⟧⟦3⟧SDK⟦5⟧⟦6⟧31⟦8⟧"}
+{"h":"a0389f452862","t":"⟦0⟧«2713»⟦2⟧⟦3⟧SDK⟦5⟧⟦6⟧31⟦8⟧«2714»","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧ ⟦2⟧⟦3⟧CLI⟦5⟧⟦6⟧59⟦8⟧ | 后文: ⟦0⟧Overview⟦2⟧"}
+{"h":"c4f17f6afacc","t":"how fast its spin bleeds off (0.05)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: how fast its motion bleeds off (0) | 后文: seconds: held where it is until then (a cup sits until it&#39;s knocked)"}
+{"h":"90afdedbec71","t":"0..1 clear varnish over the surface","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the surface: glossy, a little light through it | 后文: 0..1 light let through the surface"}
+{"h":"4b5f621e667f","t":"the fragment entry point&#39;s name","ctx":"[docs/reference/sdk/3d/index.html] | 前文: its entry points (Bevy&#39;s default names) | 后文: whether it tests and writes the view&#39;s depth (GreaterEqual), as a mesh in Bevy&#39;s o"}
+{"h":"da96e29c6c88","t":"the index buffer (u32), drawn whole","ctx":"[docs/reference/sdk/3d/index.html] | 前文: (required) | 后文: its depth state: whether it writes depth, and its compare (Bevy&#39;s CompareFunction by n"}
+{"h":"5a33882bbdeb","t":"the base&#39;s radius, metres (0.5)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: [radius, height] | 后文: metres (1)"}
+{"h":"2f7158ffa8ea","t":"metres, from its place in the block","ctx":"[docs/reference/sdk/3d/index.html] | 前文: What it is | 后文: radians, XYZ"}
+{"h":"ca9fcaca603f","t":"the pointer left the part (bubbles)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the pointer came over the part (bubbles, as the DOM&#39;s) | 后文: the pointer came over the part (doesn&#39;t bubble)"}
+{"h":"e652dd6bb076","t":"its width, height and depth, metres","ctx":"[docs/reference/sdk/3d/index.html] | 前文: (required) | 后文: Field"}
+{"h":"2f99419f41bc","t":"a polygon&#39;s number of sides (5)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: [width, height] in px ([100, 100] by default); a circle&#39;s and a polygon&#39;s diameter | 后文: a CSS colour (white by default); with a texture, it tints it"}
+{"h":"e12e770d14db","t":"each uniform&#39;s value this frame","ctx":"[docs/reference/sdk/3d/index.html] | 前文: a node material&#39;s WGSL, as three&#39;s TSL builder writes it for raea (sdk/r3f&#39;s i | 后文: each sampler&#39;s picture: a file, a data URL, &quot;render:NAME&quot; (at most four); fo"}
+{"h":"6394d9fecb21","t":"the outer twigs&#39; radius (0.006)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the trunk&#39;s radius at the ground (a fortieth of the height) | 后文: branches turn up (+) or droop (-) as they grow (0.15)"}
+{"h":"46efdf1a45e3","t":"the tears&#39; size in metres (0.6)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: how much noise tears the painted surface&#39;s edge (0.08), and the tears&#39; size in met | 后文: how much light a unit of it stops (its shadow on itself; 1.2)"}
+{"h":"b6fa37b509f3","t":"⟦0⟧This page&#x27;s source«2736»⟦2⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Back to top | 后文: raea news"}
+{"h":"8b7765946248","t":"⟦0⟧«2703»⟦2⟧⟦3⟧Start⟦5⟧⟦6⟧4⟦8⟧«2704»","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧⟦1⟧ ⟦3⟧Introduction⟦5⟧ | 后文: ⟦0⟧Install raea⟦2⟧"}
+{"h":"1ac5ee3892e4","t":"its value as Bevy reflects it (JSON)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: (required) | 后文: Used in: ⟦1⟧shader_advanced/deferred_raymarch⟦3⟧."}
+{"h":"221c25d29349","t":"radians a second at the start, world","ctx":"[docs/reference/sdk/3d/index.html] | 前文: m/s at the start, world | 后文: how fast its motion bleeds off (0)"}
+{"h":"dfbbc7cb376c","t":"Also takes the props of ⟦1⟧«150»⟦3⟧.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the echoes&#39; material (the part&#39;s by default): a flat glowing one reads as copies | 后文: A world&#39;s entities drawn by the engine (no React element per entity): every entity wit"}
+{"h":"c28b0c85115e","t":"its scale: one number, or x, y and z","ctx":"[docs/reference/sdk/3d/index.html] | 前文: radians | 后文: [width] or [width, height] in metres ([1.6], its height from the resolution)"}
+{"h":"d05be9cf95ea","t":"Also takes the props of ⟦1⟧«551»⟦3⟧.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the composition pass it draws in (Mesh&#39;s ; &quot;scene&quot; by default): with &lt;Loo | 后文: The mesh it&#39;s inside drawn once per instance in one draw, by your shader, in the camer"}
+{"h":"570cda396b6c","t":"Also takes the props of ⟦1⟧«633»⟦3⟧.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the second copy&#39;s material | 后文: ⟦0⟧#⟦2⟧Hooks"}
+{"h":"5db15626205a","t":"The field moved by (x, y, z) metres.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the field as the text raea_core_shape::sdf reads | 后文: Degrees about x, then y, then z (as a Solid&#39;s rotate)."}
+{"h":"536a1b02844c","t":"2D outlines for extrude and revolve.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Bevy: . | 后文: ⟦0⟧#⟦2⟧Types"}
+{"h":"8e2ac4bc5218","t":"bevy_sprite_render&#39;s AlphaMode2d","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧#⟦2⟧Types | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"4842607266fb","t":"false: no shadow falls on the copies","ctx":"[docs/reference/sdk/3d/index.html] | 前文: false: the copies cast no shadow (true by default). Grass and flowers by the thousand usua | 后文: the composition pass it draws in (&quot;scene&quot; by default)"}
+{"h":"c8ea838c8900","t":"other things&#39; shadows fall on it","ctx":"[docs/reference/sdk/3d/index.html] | 前文: letter-shaped shadows (true by default) | 后文: the render layers it&#39;s on ([0] by default): a camera draws only the layers it&#39;s gi"}
+{"h":"e3f6e4da81d2","t":"slanted (the block&#39;s by default)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: 100..900 (the block&#39;s by default) | 后文: times the block&#39;s size"}
+{"h":"ce1a5630a8c6","t":"1 as trained; 0 grey, above 1 richer","ctx":"[docs/reference/sdk/3d/index.html] | 前文: grade: colour times brightness, saturation and contrast about mid grey, times tint | 后文: 1 as trained; about mid grey"}
+{"h":"6666d72f59c4","t":"the tube&#39;s radius, metres (0.25)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: from the centre to the middle of the tube, metres (0.75) | 后文: Field"}
+{"h":"2583e1c1455b","t":"a drifting turbulent force, m/s² (0)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: curl kept curling (6); a drifting turbulent force, m/s² (0), and its size in metres (2) | 后文: the turbulence&#39;s size in metres (2)"}
+{"h":"fc9862268b0d","t":"⟦0⟧«2709»⟦2⟧⟦3⟧Guides⟦5⟧⟦6⟧6⟦8⟧«2710»","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧Workspaces and projects⟦2⟧ | 后文: ⟦0⟧Captions and cues on words⟦2⟧"}
+{"h":"b2f7cae3dd47","t":"«2726»«2727»⟦1⟧SDK / ⟦3⟧raea/3d⟦5⟧⟦6⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧llms.txt⟦2⟧⟦3⟧GitHub ⟦5⟧ | 后文: ⟦0⟧Docs⟦2⟧ ⟦4⟧ SDK⟦6⟧ ⟦8⟧3D⟦10⟧"}
+{"h":"572e61b764f2","t":"A baked simulation, one mesh a frame.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Used in: ⟦1⟧shader_advanced/custom_render_phase⟦3⟧, ⟦5⟧shader_advanced/specialized_mesh_pi | 后文: Takes ⟦1⟧ ⟦3⟧&#39;s props."}
+{"h":"9b637a4dc25d","t":"1 is a natural glow, 2 strong; 0 none","ctx":"[docs/reference/sdk/3d/index.html] | 前文: What it is | 后文: only what&#39;s brighter than this glows (0 = everything a little; 1 = only emissive parts"}
+{"h":"1f837cf55382","t":"[radius, length of the straight part]","ctx":"[docs/reference/sdk/3d/index.html] | 前文: half the straight part&#39;s length, metres (0.5) | 后文: Field"}
+{"h":"6a4b71e3fb0d","t":"seconds from «1324» until it runs (2)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: seconds from the goo&#39;s start when it begins to soften, and how long until it runs (mpm | 后文: of the solid (3e4) and the fluid it becomes (4)"}
+{"h":"92ac326d017d","t":"how thick the fluid it becomes is (4)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: of the solid (3e4) and the fluid it becomes (4) | 后文: its density, kg/m³ (1000)"}
+{"h":"61ea9004f784","t":"brush strokes on its surfaces, 0 to 1","ctx":"[docs/reference/sdk/3d/index.html] | 前文: how far its cast shadows&#39; edges tear, 0 to 0.5 | 后文: its colour past (above 1) or toward grey (below 1) its own"}
+{"h":"ca9098c03a0d","t":"the solve&#39;s camera for this frame","ctx":"[docs/reference/sdk/3d/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"8dfcd550b637","t":"100..900 (the block&#39;s by default)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: a family (raea&#39;s bundled faces: Inter, Montserrat, Oswald, Playfair Display...; or one | 后文: slanted (the block&#39;s by default)"}
+{"h":"52d961ecd0e6","t":"how much bigger a full pulse makes it","ctx":"[docs/reference/sdk/3d/index.html] | 前文: a value the composition passes (a beat&#39;s envelope 0..1): bigger by pulseScale, brighte | 后文: how much brighter a full pulse makes it"}
+{"h":"0a6358faece9","t":"Its disconnected pieces, each a Solid.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Its silhouette seen from above (+z), on the x-y plane. | 后文: The smallest gap between this and another, looking no further than (which it answers when "}
+{"h":"60b614a76a43","t":"the bake&#39;s file in the asset store","ctx":"[docs/reference/sdk/3d/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"50692537123b","t":"shader defs, as a surface shader&#39;s","ctx":"[docs/reference/sdk/3d/index.html] | 前文: up to 4 &quot;render:NAME&quot; (or &quot;render:NAME:WxH&quot;) images it writes, which a | 后文: Field"}
+{"h":"212afbc86e6e","t":"What «1555» writes and ⟦1⟧ draws from.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the 3D that stands in the shot, in the solved world | 后文: Field"}
+{"h":"33709f587060","t":"the sparse points, in the solved world","ctx":"[docs/reference/sdk/3d/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"b9c70b129102","t":"a picture over its texture coordinates","ctx":"[docs/reference/sdk/3d/index.html] | 前文: 0..1, see-through to solid | 后文: draw the back faces too (an open shell, a petal)"}
+{"h":"ecd3f34e9b2a","t":"a dragged part was dropped on this one","ctx":"[docs/reference/sdk/3d/index.html] | 前文: a dragged part left this one | 后文: Field"}
+{"h":"5f1fae578ee5","t":"a scale, or [lo, hi] between (uniform)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: a lean off upright, radians: each point tipped by up to this much in a random direction (0 | 后文: the ground&#39;s height: a number (0), or the terrain&#39;s height at (x, z)"}
+{"h":"a267773f9a7e","t":"a UV sphere instead: [sectors, stacks]","ctx":"[docs/reference/sdk/3d/index.html] | 前文: an icosphere of this many subdivisions (5 by default; 0 to 80) | 后文: Field"}
+{"h":"c9c42a313ba7","t":"0..1, multiplying every gaussian&#39;s","ctx":"[docs/reference/sdk/3d/index.html] | 前文: every gaussian&#39;s size times this (1 by default): below 1 the scene breaks into points | 后文: grade: colour times brightness, saturation and contrast about mid grey, times tint"}
+{"h":"125ca085da7e","t":"⟦0⟧«2707»⟦2⟧⟦3⟧Concepts⟦5⟧⟦6⟧3⟦8⟧«2708»","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧ ⟦2⟧⟦3⟧Tutorials⟦5⟧⟦6⟧13⟦8⟧ | 后文: ⟦0⟧Compositions and frames⟦2⟧"}
+{"h":"f755154d16b8","t":"where it is (a bare Entity&#39;s place)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: its bounds, so the camera sees it (Bevy&#39;s Aabb): a centre and half extents | 后文: Used in: ⟦1⟧shader_advanced/custom_phase_item⟦3⟧."}
+{"h":"9533b2168ecb","t":"The convex hull of this and the others.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Only where this and every other overlap. | 后文: Grown outward by (shrunk when negative), corners joined round (default), square, miter or "}
+{"h":"7699e6dbaef4","t":"Hollow: a skin 2t thick on the surface.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Grown outward by r, every edge rounded by it. | 后文: Roughened by fractal noise: metres, cycles a metre (bark, rock, a lumpy creature)."}
+{"h":"0de5a045ca61","t":"The props of ⟦1⟧«862»⟦3⟧, tabled there.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: each body&#39;s track by name: positions and quaternions a frame, flat, and its rest centr | 后文: What a light or camera holds: Bevy&#39;s own reflected components on it (⟦1⟧, or a generat"}
+{"h":"9f56274070e5","t":"The props of ⟦1⟧«881»⟦3⟧, tabled there.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the glow added on top of the frame, brightening it, as three.js&#39;s and postprocessing&# | 后文: Field"}
+{"h":"d34676a7d704","t":"the 3D scene: cameras, lights and parts","ctx":"[docs/reference/sdk/3d/index.html] | 前文: only with : the 3D clears to this CSS colour instead of transparent, so its translucent pa | 后文: Bevy&#39;s Capsule3d: radius and half_length, the straight part&#39;s half (0.5 each by Be"}
+{"h":"1aa3b23bbb64","t":"the source in WESL (a superset of WGSL)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: a file&#39;s storage textures this frame, each an image&#39;s key ({ input: &quot;a&quot;, | 后文: the same in plain WGSL"}
+{"h":"808c9edec8cf","t":"seconds from the simulation&#39;s start","ctx":"[docs/reference/sdk/3d/index.html] | 前文: (required) | 后文: N·s, world"}
+{"h":"da278147c425","t":"its middle, where a centred Cuboid goes","ctx":"[docs/reference/sdk/3d/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"4723b42dc826","t":"letter-shaped shadows (true by default)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: drawn in its flat colour, without light or shade | 后文: other things&#39; shadows fall on it"}
+{"h":"3049b18ca481","t":"the wind&#39;s direction ([1, 0.15, 0])","ctx":"[docs/reference/sdk/3d/index.html] | 前文: assemble 0..1: from a cloud of dust round the scene into its shape (1 whole) | 后文: how much the wind curls (1)"}
+{"h":"ead1cfde7ff2","t":"how much brighter a full pulse makes it","ctx":"[docs/reference/sdk/3d/index.html] | 前文: how much bigger a full pulse makes it | 后文: nothing past this many metres from the centre (trims a trained scene&#39;s floaters)"}
+{"h":"729cb4154216","t":"which faces draw: front, back or double","ctx":"[docs/reference/sdk/3d/index.html] | 前文: how it blends: normal, additive (add), multiply or none | 后文: it writes the depth buffer"}
+{"h":"8a47270c553a","t":"parts are matched by name across frames","ctx":"[docs/reference/sdk/3d/index.html] | 前文: What it is | 后文: seconds on the simulation&#39;s clock (the Sequence&#39;s time, frame / fps, by default)"}
+{"h":"bb7d7cb7090c","t":"the turbulence&#39;s size in metres (2)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: a drifting turbulent force, m/s² (0) | 后文: samples along each ray (96)"}
+{"h":"bfa69bea34a4","t":"⟦0⟧«2721»⟦2⟧⟦3⟧Reference⟦5⟧⟦6⟧1⟦8⟧«2722»","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧raea/remote⟦2⟧ | 后文: ⟦0⟧ ⟦2⟧⟦3⟧What&#x27;s new⟦5⟧⟦6⟧17⟦8⟧"}
+{"h":"53cacc3e2b03","t":"it never moves: a floor, a wall, a table","ctx":"[docs/reference/sdk/3d/index.html] | 前文: where a given shape&#39;s centre stands at rest, world (a nodes&#39; body: the middle of t | 后文: kg (else volume x density)"}
+{"h":"a25aa3c67a45","t":"0 lands dead, 1 bounces back fully (0.2)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: 0 slides, 1 grips (0.5) | 后文: m/s at the start, world"}
+{"h":"8d944bd8a35c","t":"Bevy: «594», «595», «596», «597», «598».","ctx":"[docs/reference/sdk/3d/index.html] | 前文: A picture in 2D, over the 3D: Bevy&#39;s Sprite, drawn as a quad with its sprite material, | 后文: Takes ⟦1⟧ ⟦3⟧&#39;s props."}
+{"h":"e38366dacfda","t":"Only where this and every other overlap.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: This with the others cut away. | 后文: The convex hull of this and the others."}
+{"h":"eb3ea9f4d234","t":"Moved by (x, y, z), or by one [x, y, z].","ctx":"[docs/reference/sdk/3d/index.html] | 前文: The convex hull of this and the others. | 后文: Turned by x, y and z degrees, or by one [x, y, z]."}
+{"h":"defca0e1f98c","t":"The props of ⟦1⟧«1035»⟦3⟧, tabled there.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: how far off its plane (metres) it still lies on a surface, fading to nothing there (0.05 b | 后文: Field"}
+{"h":"ec03338ee03a","t":"The props of ⟦1⟧«1051»⟦3⟧, tabled there.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the largest blur, in px (64) | 后文: Field"}
+{"h":"5c2d1cc86a68","t":"The props of ⟦1⟧«1209»⟦3⟧, tabled there.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: an inline pass&#39;s own texture, written in place of the frame (which it leaves as it sta | 后文: a gizmo point&#39;s colour: &quot;#rrggbb&quot;, linear [r, g, b, a], or Bevy&#39;s Linear"}
+{"h":"6a724961a6d5","t":"The props of ⟦1⟧«1346»⟦3⟧, tabled there.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: its goo&#39;s colour (else its texture&#39;s) | 后文: Field"}
+{"h":"bc89a332a9fa","t":"The props of ⟦1⟧«1399»⟦3⟧, tabled there.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: how many times as wide each blade is drawn, to fill in for the ones left out | 后文: Field"}
+{"h":"c4a18ae3d544","t":"The props of ⟦1⟧«1606»⟦3⟧, tabled there.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Copy | 后文: Field"}
+{"h":"ce4a391658b0","t":"The props of ⟦1⟧«1654»⟦3⟧, tabled there.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: draw the back faces too (an open shell, a petal) | 后文: A mesh&#39;s vertex or index buffer in Bevy&#39;s MeshAllocator, bound as a file&#39;s sto"}
+{"h":"967f54e9875f","t":"The props of ⟦1⟧«1663»⟦3⟧, tabled there.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: which of its buffers: vertices or indices | 后文: A Model&#39;s prop: each material&#39;s screen, as a ⟦1⟧ element (its props and children) "}
+{"h":"420dc500c150","t":"The props of ⟦1⟧«1715»⟦3⟧, tabled there.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: drawn in its flat colour, without light or shade | 后文: A vertex attribute: Bevy&#39;s VertexFormat by name, its byte offset in a vertex and its s"}
+{"h":"e8fb4fa31d78","t":"The props of ⟦1⟧«1724»⟦3⟧, tabled there.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: its shader | 后文: The props of ⟦1⟧ ⟦3⟧, tabled there."}
+{"h":"17fcb2d69fdb","t":"The props of ⟦1⟧«1726»⟦3⟧, tabled there.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: The props of ⟦1⟧ ⟦3⟧, tabled there. | 后文: Something the pointer can hit: an axis-aligned box or a sphere, in world space."}
+{"h":"8c1d97b1e331","t":"The props of ⟦1⟧«1955»⟦3⟧, tabled there.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: how likely a point is kept at (x, z), 0 to 1: a density map (a path worn bare, a patch thi | 后文: The props of ⟦1⟧ ⟦3⟧, tabled there."}
+{"h":"ec4e6e9df6c9","t":"The props of ⟦1⟧«1957»⟦3⟧, tabled there.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: The props of ⟦1⟧ ⟦3⟧, tabled there. | 后文: Field"}
+{"h":"f801d0b63cf6","t":"The props of ⟦1⟧«1988»⟦3⟧, tabled there.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the outlines, each a list of [x, y] points in the section&#39;s plane | 后文: Field"}
+{"h":"e03f498950fb","t":"it&#39;s hidden behind what&#39;s nearer","ctx":"[docs/reference/sdk/3d/index.html] | 前文: it writes the depth buffer | 后文: pixels less opaque than this are dropped"}
+{"h":"3d76084aaff8","t":"pixels less opaque than this are dropped","ctx":"[docs/reference/sdk/3d/index.html] | 前文: it&#39;s hidden behind what&#39;s nearer | 后文: three&#39;s clock this frame: [seconds, delta, frame]"}
+{"h":"66e1f030701e","t":"the heat lost a second, a fraction (0.8)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the density&#39;s weight, m/s² a unit (0.4) | 后文: the density lost a second, a fraction (0.02)"}
+{"h":"f6109cb0947d","t":"⟦0⟧«2705»⟦2⟧⟦3⟧Tutorials⟦5⟧⟦6⟧13⟦8⟧«2706»","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧How an agent should use raea⟦2⟧ | 后文: ⟦0⟧ ⟦2⟧⟦3⟧Concepts⟦5⟧⟦6⟧3⟦8⟧"}
+{"h":"41ea4fb74eb8","t":"Inside ⟦1⟧: the bake and the frame in it.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Copy | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"28e51ab84c72","t":"0..1 from integers, the same on every run","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Copy | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"a861dfb44e71","t":"where its centre stands, metres (x, y, z)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: in scene units (follows the picture&#39;s shape by default) | 后文: radians"}
+{"h":"9d2fa2190697","t":"which of its buffers: vertices or indices","ctx":"[docs/reference/sdk/3d/index.html] | 前文: (required) | 后文: The props of ⟦1⟧ ⟦3⟧, tabled there."}
+{"h":"32371eaff47e","t":"samples each way per pixel (4 by default)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the fraction of a frame the shutter is open (0.5 by default, a 180-degree shutter); above  | 后文: &quot;shutter&quot; (the default: raea&#39;s, two taps a pixel for each sample each way) o"}
+{"h":"153fb358b233","t":"the part&#39;s own.glb in the asset store","ctx":"[docs/reference/sdk/3d/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"27a105d91f1c","t":"the attribute&#39;s VertexFormat, by name","ctx":"[docs/reference/sdk/3d/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"90cc127f9e59","t":"leaves per outer twig node (3; 0 is bare)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: branches turn up (+) or droop (-) as they grow (0.15) | 后文: a leaf&#39;s length (0.09)"}
+{"h":"d4107aff9c85","t":"when it puts out, seconds ([0, Infinity])","ctx":"[docs/reference/sdk/3d/index.html] | 前文: where a moving source has got to by | 后文: when it stops putting out, seconds (Infinity)"}
+{"h":"723ddab2a679","t":"what draws the body, in place of its nodes","ctx":"[docs/reference/sdk/3d/index.html] | 前文: it casts shadows | 后文: A mesh from its own vertex buffers, as the geometry of a ⟦1⟧ (Bevy&#39;s Mesh built from a"}
+{"h":"126c41bf7f55","t":"2D shapes as CrossSections, made natively.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Bevy&#39;s Mesh::ATTRIBUTE_UV_1: a vertex&#39;s second texture coordinates, as a lightmap& | 后文: Generated growth as Solids, built natively: , , , , and the rest. Draw one with ; cut, joi"}
+{"h":"d8522f1cd21d","t":"1 keeps the colour; 0 grey; above 1 richer","ctx":"[docs/reference/sdk/3d/index.html] | 前文: What it is | 后文: 1 keeps it; above 1 harder"}
+{"h":"e24b67123022","t":"the clip&#39;s time at this frame, seconds","ctx":"[docs/reference/sdk/3d/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"3eb651b624e4","t":"from crest to crest, metres (1 by default)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: how high the ripple lifts the splats, metres | 后文: where the ripple is in its cycle, radians: animate it (frame * 0.2) to run it outward"}
+{"h":"6a6f2dceaa11","t":"letter height in scene units (default 0.5)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the words, when they aren&#39;t its child (no quotes or backslashes) | 后文: extrusion depth (default 0.2)"}
+{"h":"4deda1f1581e","t":"where a moving source has got to by «2583»","ctx":"[docs/reference/sdk/3d/index.html] | 前文: where (metres from the box&#39;s foot), and where it has moved to by if it moves | 后文: when it puts out, seconds ([0, Infinity])"}
+{"h":"5190e6661197","t":"that light&#39;s colour (white by default)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: light the fog has everywhere, lit or not (0 by default). Bevy lights a volume&#39;s whole  | 后文: how the fog is drawn: &quot;froxel&quot; (the default: every volume written into one grid "}
+{"h":"9081e8283ba5","t":"the box it lives in: goo leaving it is gone","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the bake&#39;s own frame rate (the composition&#39;s by default): one bake shared by compo | 后文: grid cell, metres (0.005): finer is slower and smoother"}
+{"h":"9bec17ee4f13","t":"clumps per square metre at (x, z) (0: bare)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: (required) | 后文: which of the point (x, z) belongs to (0 everywhere without it)"}
+{"h":"67de98c2e073","t":"its entry points (Bevy&#39;s default names)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the shader file, compiled as written: staticFile(&quot;shaders/x.wesl&quot;). Its vertex i | 后文: the fragment entry point&#39;s name"}
+{"h":"22d30a8948d4","t":"each instance&#39;s bytes (a multiple of 4)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"6fd39adcb96a","t":"its bounding box&#39;s low and high corners","ctx":"[docs/reference/sdk/3d/index.html] | 前文: how many contours it has | 后文: This and the others together."}
+{"h":"eee5aadd94fc","t":"The field scaled by «753» about its origin.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Degrees about x, then y, then z (as a Solid&#39;s rotate). | 后文: Both sides: the field and its mirror across x = 0 (a body&#39;s left and right from one)."}
+{"h":"7775deb796f1","t":"Refined until no edge is longer than «796».","ctx":"[docs/reference/sdk/3d/index.html] | 前文: The mesh coarsened: vertices closer than merged where the shape allows. | 后文: Refined until its smoothed surface is within of the true curve."}
+{"h":"1bb2bb673906","t":"line width in pixels (Bevy&#39;s default 2)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: one colour for every point, or one per point of (two per segment) then : &quot;#rrggbb&quo | 后文: -1 always in front of geometry, 0 depth-tested as it is (Bevy&#39;s GizmoLineConfig and de"}
+{"h":"002813a060f7","t":"the share of their clumps they draw, 0 to 1","ctx":"[docs/reference/sdk/3d/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"4f60386c2b10","t":"where in the clip the solve starts, seconds","ctx":"[docs/reference/sdk/3d/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"98ede7a92349","t":"the block&#39;s rotation, radians (x, y, z)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: where the block&#39;s origin is, metres (x, y, z) | 后文: the block&#39;s scale: one number, or x, y and z"}
+{"h":"3c70626c7fa1","t":"the crown&#39;s width over its height (0.9)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the clear trunk below the crown, a share of the height (0.35) | 后文: the crown&#39;s shape: dome (an oak), sphere, cone (a pine), column (a cypress), umbrella "}
+{"h":"688c5e480d7d","t":"a growth step, a share of the height (0.03)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: attraction points: more is a denser, twiggier crown (1200) | 后文: the trunk&#39;s radius at the ground (a fortieth of the height)"}
+{"h":"11bd65b31059","t":"the same seed simulates the same volume (0)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: cells along the box&#39;s longest side (64 by default; 32 is a quarter the cost a step, 96 | 后文: its tones under a paint look: [lit, mid, dark]"}
+{"h":"b63f05e51ef2","t":"the density&#39;s weight, m/s² a unit (0.4)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: heat&#39;s lift (4) and the density&#39;s weight (0.4), m/s² a unit; the heat lost a secon | 后文: the heat lost a second, a fraction (0.8)"}
+{"h":"5d91a3b4abd5","t":"Also takes the props of ⟦1⟧«100»⟦3⟧ («101»).","ctx":"[docs/reference/sdk/3d/index.html] | 前文: A capsule (Bevy&#39;s Capsule3d, three.js&#39;s CapsuleGeometry): [radius, length of the s | 后文: ⟦0⟧From Bevy&#39;s :⟦2⟧ A 3D capsule primitive centered on the origin A three-dimensional "}
+{"h":"0c95f585d2d6","t":"the f-number (1): lower is a shallower focus","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Bevy&#39;s fields, as Bevy&#39;s DepthOfField component on a Camera3d (inside it), Bevy&#3 | 后文: the largest blur, in px (64)"}
+{"h":"6b3bb2fb90bf","t":"added: 0 keeps it, positive lifts the blacks","ctx":"[docs/reference/sdk/3d/index.html] | 前文: a multiplier: 1 keeps it | 后文: One step of detail: tiles nearer than metres draw of their clumps (0 to 1), each with its "}
+{"h":"80f827747a2c","t":"where the ray first meets it, in world space","ctx":"[docs/reference/sdk/3d/index.html] | 前文: (required) | 后文: Field"}
+{"h":"cc8e9d1b6afd","t":"how high the ripple lifts the splats, metres","ctx":"[docs/reference/sdk/3d/index.html] | 前文: (required) | 后文: from crest to crest, metres (1 by default)"}
+{"h":"f1631104a15c","t":"sides of each branch&#39;s tube (7; 3 to 24)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: a leaf&#39;s length (0.09) | 后文: which randomness it uses: the same seed gives the same result"}
+{"h":"c20b39a23434","t":"the density lost a second, a fraction (0.02)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the heat lost a second, a fraction (0.8) | 后文: fire where it&#39;s hot: three colours [red, orange, yellow] (paint&#39;s by default), or "}
+{"h":"96425c19887c","t":"which of the file&#39;s scenes (0 by default)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: false plays the clip once and holds its last pose | 后文: how the model itself is drawn (the rest of the scene is unchanged): &quot;solid&quot; (its"}
+{"h":"75b0fbef21cb","t":"Grown outward by r, every edge rounded by it.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Both sides: the field and its mirror across x = 0 (a body&#39;s left and right from one). | 后文: Hollow: a skin 2t thick on the surface."}
+{"h":"1b0838f87ee7","t":"with «1342»: the skin&#39;s thickness, metres","ctx":"[docs/reference/sdk/3d/index.html] | 前文: &quot;solid&quot; fills its volume; &quot;shell&quot; a skin thick (plates, petals) | 后文: its goo&#39;s colour (else its texture&#39;s)"}
+{"h":"3f7fdce6dd9f","t":"its goo&#39;s colour (else its texture&#39;s)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: with : the skin&#39;s thickness, metres | 后文: The props of ⟦1⟧ ⟦3⟧, tabled there."}
+{"h":"0875fb558c93","t":"how many of each clump&#39;s blades they draw","ctx":"[docs/reference/sdk/3d/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"61ec3d2aaaf7","t":"of a glTF: which of its scenes (0 by default)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: its scale: one number, or x, y and z | 后文: a Manifold solid or its expression for the mesh form; wins over the geometry child"}
+{"h":"a75edd089efe","t":"the footage: staticFile(&quot;clip.mp4&quot;)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: (required) | 后文: where in the clip the shot starts, and how long it runs (seconds; 0 = to the end)"}
+{"h":"6172f76d7c0f","t":"the local frame the first entrance starts (0)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the entrance and exit staggered by letter (default) or by word | 后文: each glyph&#39;s (or word&#39;s) exit: a move or its name, played backwards from"}
+{"h":"12cb7f337665","t":"which randomness: the scatter, the jitter (0)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: 0..1: the splats themselves painted (flat bands, grown into strokes with hard edges), for  | 后文: Field"}
+{"h":"370460a19b92","t":"when it stops putting out, seconds (Infinity)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: when it puts out, seconds ([0, Infinity]) | 后文: its radius (0.5 m); the density and heat it puts out a second at its centre (4 and 4); the"}
+{"h":"73491e8f617c","t":"⟦0⟧Docs⟦2⟧«2729»⟦4⟧«2730»SDK⟦6⟧«2731»⟦8⟧3D⟦10⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦1⟧SDK / ⟦3⟧raea/3d⟦5⟧⟦6⟧ | 后文: raea/3d"}
+{"h":"0b8272570f45","t":"the surface: glossy, a little light through it","ctx":"[docs/reference/sdk/3d/index.html] | 前文: gravity, m/s² (0, -9.81, 0) | 后文: 0..1 clear varnish over the surface"}
+{"h":"74f5434d82a3","t":"The bake for these props (made once and kept).","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧#⟦2⟧Hooks | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"f9545ae62071","t":"Swept by another shape (the 2D Minkowski sum).","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Grown outward by (shrunk when negative), corners joined round (default), square, miter or  | 后文: Fewer points: those within of a straight line dropped."}
+{"h":"e2793f947ab4","t":"width by height in metres (a number: a square)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: a normal map pressed with the picture: the label&#39;s relief | 后文: where it stands, metres (x, y, z)"}
+{"h":"21806870c10f","t":"one line through these points (null breaks it)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: segments, each [from, to] | 后文: one colour for every point, or one per point of (two per segment) then : &quot;#rrggbb&quo"}
+{"h":"fefbaded6fb2","t":"its line (by the newlines in the text), from 0","ctx":"[docs/reference/sdk/3d/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"4691b9431948","t":"multiplies its size: one number, or x, y and z","ctx":"[docs/reference/sdk/3d/index.html] | 前文: radians, XYZ | 后文: replaces its colour"}
+{"h":"089b0bda9cfd","t":"metres through it until light has taken «1646»","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the colour light takes after metres through it | 后文: 0..1, see-through to solid"}
+{"h":"f3e2f61990fa","t":"the pointer left the part (doesn&#39;t bubble)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the pointer came over the part (doesn&#39;t bubble) | 后文: the pointer moved over the part"}
+{"h":"39ecb68eaf8d","t":"a colour every gaussian&#39;s is multiplied by","ctx":"[docs/reference/sdk/3d/index.html] | 前文: 1 as trained; about mid grey | 后文: reveal 0..1: each splat scales in as a front passes it, from (a point; the centre by defau"}
+{"h":"7114550ca5e4","t":"its tones under a paint look: [lit, mid, dark]","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the same seed simulates the same volume (0) | 后文: the density its painted surface sits at (0.12): lower is fatter, higher thinner"}
+{"h":"ff7d3d3f9903","t":"⟦0⟧«2723»⟦2⟧⟦3⟧What&#x27;s new⟦5⟧⟦6⟧17⟦8⟧«2724»","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧ ⟦2⟧⟦3⟧Reference⟦5⟧⟦6⟧1⟦8⟧ | 后文: ⟦0⟧llms.txt⟦2⟧⟦3⟧GitHub ⟦5⟧"}
+{"h":"fa02302c70fd","t":"the goo&#39;s colour where an object gives none","ctx":"[docs/reference/sdk/3d/index.html] | 前文: 0..1 light let through the surface | 后文: The camera&#39;s colour grade (lift, gamma, gain and saturation per range of light, before"}
+{"h":"27aa8f060b30","t":"how much of the highlight each tip takes (0.22)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the tips&#39; highlight colour (&quot;#f2e7a0&quot;) and how much of it each tip takes (0. | 后文: blades in a clump (14), their height in metres (0.3; each 0.55 to 1.3 times it), width ran"}
+{"h":"96e55c6e50b8","t":"what far things fade into: match the background","ctx":"[docs/reference/sdk/3d/index.html] | 前文: What it is | 后文: linear fog from to (in the Canvas3D 5 and 20 by default; on the camera Bevy&#39;s 0 and 10"}
+{"h":"68682b9f5c80","t":"its rotation, Euler angles in radians (x, y, z)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: where it stands, metres (x, y, z) | 后文: its scale: one number, or x, y and z"}
+{"h":"ce61df5bbd0e","t":"sph: a box of liquid, world min and max corners","ctx":"[docs/reference/sdk/3d/index.html] | 前文: sph: what it is (&quot;water&quot; by default: coffee, tea, milk, juice, oil, syrup, honey | 后文: sph: a round stream poured from along , m across, at m/s, from to seconds"}
+{"h":"36cf025f5a17","t":"of the solid (3e4) and the fluid it becomes (4)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: seconds from until it runs (2) | 后文: how thick the fluid it becomes is (4)"}
+{"h":"c4c25013b2f0","t":"the wheel turned over the part («1777», «1778»)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the pointer moved over the part | 后文: a drag began on the part pressed"}
+{"h":"26260ef465a9","t":"where the points fall: a box on the plan (x, z)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"81d36a685f1a","t":"the wheel turned over the part («2101», «2102»)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the pointer moved over the part | 后文: a drag began on the part pressed"}
+{"h":"f531756a2da0","t":"the wheel turned over the part («2308», «2309»)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the pointer moved over the part | 后文: a drag began on the part pressed"}
+{"h":"89ce7d7c9766","t":"the heat it puts out a second at its centre (4)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the density it puts out a second at its centre (4) | 后文: the velocity it pushes out with, m/s ([0, 0, 0])"}
+{"h":"436a45572446","t":"Used in: ⟦1⟧3d/atmospheric_fog⟦3⟧, ⟦5⟧3d/fog⟦7⟧.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Takes ⟦1⟧ ⟦3⟧&#39;s props. | 后文: A box of air that light shows in: dust in a sunbeam, smoke, a haze of blood. Needs a ⟦1⟧ i"}
+{"h":"c82bb95a5273","t":" elements to simulate, and anything else to draw","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the | 后文: ⟦0⟧From Bevy&#39;s :⟦2⟧ A bounded plane in 3D space. It forms a surface starting from the "}
+{"h":"f6d72fdf28c1","t":"the field as the text raea_core_shape::sdf reads","ctx":"[docs/reference/sdk/3d/index.html] | 前文: A field from its text, as raea_core_shape::sdf reads it. | 后文: The field moved by (x, y, z) metres."}
+{"h":"3e3f7c18ada8","t":"[radius, length of the straight part] ([0.5, 1])","ctx":"[docs/reference/sdk/3d/index.html] | 前文: What it is | 后文: A compute shader (raea-sys-compute). Its source has one entry point and reads (seconds), f"}
+{"h":"bb6281bdfce9","t":"drawn in its flat colour, without light or shade","ctx":"[docs/reference/sdk/3d/index.html] | 前文: 0..1, a dielectric to a metal | 后文: how far off its plane (metres) it still lies on a surface, fading to nothing there (0.05 b"}
+{"h":"658a2c2f3886","t":"metres: the vertices snapped to a grid that size","ctx":"[docs/reference/sdk/3d/index.html] | 前文: metres of per-triangle noise | 后文: metres, world: the trailing side dragged back along it (motion smear)"}
+{"h":"377d544cc6fc","t":"the ground plane: its height (0) and normal (+Y)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"a4631193f3b1","t":"draw the back faces too (an open shell, a petal)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: a picture over its texture coordinates | 后文: The props of ⟦1⟧ ⟦3⟧, tabled there."}
+{"h":"f550a6f812bc","t":"the block&#39;s scale: one number, or x, y and z","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the block&#39;s rotation, radians (x, y, z) | 后文: the em in metres (0.5 by default)"}
+{"h":"5157b4aa581a","t":"each glyph&#39;s colour unless its ⟦1⟧ gives one","ctx":"[docs/reference/sdk/3d/index.html] | 前文: slanted (false by default) | 后文: where the origin is: the left edge, the middle (default) or the right edge of the lines; t"}
+{"h":"2a0913746285","t":"velocity the still air takes away a second (0.4)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the height the wind is full from, metres; weaker below (0: full everywhere) | 后文: curl kept curling (6); a drifting turbulent force, m/s² (0), and its size in metres (2)"}
+{"h":"032035941a83","t":"the velocity it pushes out with, m/s ([0, 0, 0])","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the heat it puts out a second at its centre (4) | 后文: Field"}
+{"h":"3d253dc7a604","t":"Used in: ⟦1⟧shader_advanced/deferred_raymarch⟦3⟧.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: its value as Bevy reflects it (JSON) | 后文: Glow around bright parts (emissive materials, strong highlights). Put it inside the Canvas"}
+{"h":"d589bae7ccd5","t":"A cone: [radius, height], its point up (along y).","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Used in: ⟦1⟧shader/compute_shader_game_of_life⟦3⟧, ⟦5⟧shader_advanced/compute_mesh⟦7⟧. | 后文: Bevy: ."}
+{"h":"c136df8fedb2","t":"static boxes the goo lies on and runs off (world)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: what goes in: solids that melt and liquids that pour | 后文: hollow cylinders on a pose track (a mug lifted and tipped) that carry the goo and pour it "}
+{"h":"c6c349c66d8e","t":"a blade&#39;s width range, metres ([0.034, 0.05])","ctx":"[docs/reference/sdk/3d/index.html] | 前文: their height in metres (0.3; each 0.55 to 1.3 times it) | 后文: how far from its clump&#39;s centre a blade stands (0.06 m), and how far it leans over its"}
+{"h":"fd539be73e2c","t":"Used in: ⟦1⟧shader_advanced/mesh_shader_intro⟦3⟧.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the draw&#39;s workgroup count, [x, y, z] (draw_mesh_tasks); [1, 1, 1] when left out | 后文: A glTF model. Its clips are the file&#39;s (@bevy bevy_animation::AnimationClip), played b"}
+{"h":"3fd51ff35d5c","t":"false plays the clip once and holds its last pose","ctx":"[docs/reference/sdk/3d/index.html] | 前文: seconds into the clip (by default the Sequence&#39;s time: frame / fps); the clip loops un | 后文: which of the file&#39;s scenes (0 by default)"}
+{"h":"145fc6427bf0","t":"its turn as a quaternion [x, y, z, w] (see «458»)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: a rigid motion from where it stands in the file (see ): position, and a quaternion [x, y,  | 后文: a uniform scale (1)"}
+{"h":"ef8fca0e8105","t":"Used in: ⟦1⟧shader_advanced/custom_phase_item⟦3⟧.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: where it is (a bare Entity&#39;s place) | 后文: Rigid bodies, simulated once and played back by the frame: the"}
+{"h":"5f2dbdaeab31","t":"half the straight part&#39;s length, metres (0.5)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: metres (0.5) | 后文: [radius, length of the straight part]"}
+{"h":"46d554862a07","t":"the flame&#39;s foot: where it stands on its fuel","ctx":"[docs/reference/sdk/3d/index.html] | 前文: parts are matched by name across frames: name a fire that comes and goes | 后文: its size in metres: one number for its height (it&#39;s half as wide), or [width, height, "}
+{"h":"632c4e7e9cea","t":"What a glyph is, for a ⟦1⟧&#39;s «1247» function.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: which randomness (change it on a beat for a new pattern) | 后文: Field"}
+{"h":"4ee967946dc2","t":"tiles nearer than this many metres take this step","ctx":"[docs/reference/sdk/3d/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"20dbe86f0213","t":"where the camera is, in the solved world (metres)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"9646f38f35a7","t":"where the block&#39;s origin is, metres (x, y, z)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the composition pass it draws in (&quot;scene&quot; by default): a frame-wide effect told  | 后文: the block&#39;s rotation, radians (x, y, z)"}
+{"h":"65810ef6a33c","t":"the run&#39;s colour (the block&#39;s by default)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: times the block&#39;s size | 后文: , or Bevy&#39;s Sphere field: radius (0.5 by Bevy&#39;s default). Its mesh is Bevy&#39;s S"}
+{"h":"ee9f95903e6a","t":"the colour of reveal and pulse glows (warm white)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the front&#39;s glow (0 none, 1 bright), in | 后文: disperse 0..1: blown off on a curl-noise wind, the upwind side first, shrinking to specks"}
+{"h":"ab4767624fe8","t":"how far a blade leans over its height ([0.2, 0.7])","ctx":"[docs/reference/sdk/3d/index.html] | 前文: how far from its clump&#39;s centre a blade stands (0.06 m), and how far it leans over its | 后文: each clump&#39;s scale, a random pick between these ([0.85, 1.35]), times"}
+{"h":"38bd190c434a","t":"a clip to play: its name in the file, or its index","ctx":"[docs/reference/sdk/3d/index.html] | 前文: it hangs in the air on purpose, touching nothing (a balloon, a sign on wires that aren&#39 | 后文: live pictures on its materials, by the glTF material&#39;s name: (or a bare for the defaul"}
+{"h":"b26fa4735a84","t":"false: its meshes cast no shadow (true by default)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: its surfaces without light: shape and colour alone, like a drawing (the site look keeps th | 后文: where it&#39;s drawn: its distances or sizes on screen, cross-faded, and its shadow (Detai"}
+{"h":"8a0ec6bcdcbd","t":"Its separate pieces (each outline with its holes).","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Every point moved by , then re-unioned (crossings resolved). | 后文: Whether nothing is left."}
+{"h":"05665f5b2e63","t":"Turned by x, y and z degrees, or by one [x, y, z].","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Moved by (x, y, z), or by one [x, y, z]. | 后文: Scaled uniformly, or per axis."}
+{"h":"e22510d383a7","t":"Bevy components on it: ⟦1⟧, or a generated wrapper","ctx":"[docs/reference/sdk/3d/index.html] | 前文: What it is | 后文: a camera: the render layers it draws ([0] by default); a light: the layers it lights (Bevy"}
+{"h":"9656cdc5fea9","t":"the dark tube&#39;s own colour, hex (a grey-green)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: how strongly the picture glows (2.5 for a CRT, 1.4 flat): above 1 it blooms under a ⟦1⟧ | 后文: the glass&#39;s sheen toward grazing angles, 0 to 1 (0.5)"}
+{"h":"4473efc7babf","t":"a column-major 4x4 that moves the glTF&#39;s nodes","ctx":"[docs/reference/sdk/3d/index.html] | 前文: with no src: metres above the cup&#39;s foot it&#39;s filled to | 后文: sph: what it is (&quot;water&quot; by default: coffee, tea, milk, juice, oil, syrup, honey"}
+{"h":"e664130d0985","t":"how far its cast shadows&#39; edges tear, 0 to 0.5","ctx":"[docs/reference/sdk/3d/index.html] | 前文: how many flat tones the light makes on its surfaces, 1-8 | 后文: brush strokes on its surfaces, 0 to 1"}
+{"h":"fcbeaac7bb80","t":"an orthographic camera&#39;s view height in metres","ctx":"[docs/reference/sdk/3d/index.html] | 前文: vertical field of view in degrees (50 by default); ignored when is set | 后文: which way is up for it (+Y)"}
+{"h":"ae6c0a56b7cc","t":"how it blends: opaque, blend, add or premultiplied","ctx":"[docs/reference/sdk/3d/index.html] | 前文: shader defs: each NAME a WESL condition for , and a whole number also | 后文: draw the back faces too"}
+{"h":"8224ef307f7d","t":"the front&#39;s glow (0 none, 1 bright), in «2195»","ctx":"[docs/reference/sdk/3d/index.html] | 前文: how wide the front is, as a share of the sweep (0.15) | 后文: the colour of reveal and pulse glows (warm white)"}
+{"h":"42465d4ad06e","t":"becomes another splat file: «2216» and «2217» 0..1","ctx":"[docs/reference/sdk/3d/index.html] | 前文: radians a metre about the vertical through the centre | 后文: a value the composition passes (a beat&#39;s envelope 0..1): bigger by pulseScale, brighte"}
+{"h":"4d85fe5925c6","t":"the density it puts out a second at its centre (4)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: its radius (0.5 m); the density and heat it puts out a second at its centre (4 and 4); the | 后文: the heat it puts out a second at its centre (4)"}
+{"h":"95934f76c284","t":"Used in: ⟦1⟧3d/bloom_3d⟦3⟧, ⟦5⟧3d/mesh_ray_cast⟦7⟧.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Takes ⟦1⟧ ⟦3⟧&#39;s props. | 后文: A rigid body inside ⟦1⟧: drawn where the simulation has it this frame."}
+{"h":"d593b622d8f0","t":"how strongly the phosphor mask shows, 0 to 1 (0.35)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: how dark the gaps between scanlines are, 0 to 1 (0.55); they fade where they&#39;d be fine | 后文: &quot;aperture&quot; (a Trinitron&#39;s vertical stripes, the default), &quot;shadow&quot;"}
+{"h":"1b0b6672b708","t":"a tint times the picture (keyed: a stain darkening)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: radians, the decal&#39;s +y out of the surface (rather than normal) | 后文: 0 to 1 (keyed: a label fading in)"}
+{"h":"fb9a3e1fdb2f","t":"false: its pixels aren&#39;t snapped to the palette","ctx":"[docs/reference/sdk/3d/index.html] | 前文: its paper grain, 0 to 1 | 后文: how many flat tones the light makes on its surfaces, 1-8"}
+{"h":"d471795b3424","t":"the 3D that stands in the shot, in the solved world","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the scene&#39;s tone mapping: &quot;none&quot; by default, which leaves the footage&#39;s  | 后文: What writes and ⟦1⟧ draws from."}
+{"h":"f65fcb1d381e","t":"the pointer came over the part (doesn&#39;t bubble)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the pointer left the part (bubbles) | 后文: the pointer left the part (doesn&#39;t bubble)"}
+{"h":"b2b9f61fb992","t":"a dragged part came over this one («1787» names it)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the drag of the part pressed ended | 后文: a dragged part is over this one"}
+{"h":"79160cac0fdd","t":"boxes on the plan to keep clear of, grown by «1936»","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the least distance between two points, metres (0: none) | 后文: how far to stay off each avoided box (spacing / 2 by default)"}
+{"h":"67ff2c6b4f1d","t":"a dragged part came over this one («2111» names it)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the drag of the part pressed ended | 后文: a dragged part is over this one"}
+{"h":"1d6d91a806d0","t":"a dragged part came over this one («2318» names it)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the drag of the part pressed ended | 后文: a dragged part is over this one"}
+{"h":"dcc9982b57b8","t":"Source:«2745» ⟦1⟧docs/manual/reference/sdk/3d.md⟦3⟧","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧⟦1⟧ Previous · SDK⟦3⟧⟦4⟧raea/editor⟦6⟧⟦7⟧⟦8⟧⟦9⟧SDK · Next ⟦11⟧⟦12⟧raea/camera⟦14⟧⟦15⟧ | 后文: On this page"}
+{"h":"9062eab34560","t":"Bevy&#39;s Cuboid: «117» is a Box of args [2, 1, 2].","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Also takes the props of ⟦1⟧ ⟦3⟧ ( , , ). | 后文: Also takes the props of ⟦1⟧ ⟦3⟧ ( ); ( )."}
+{"h":"bea289405311","t":"the entity&#39;s name, for picking and the inspector","ctx":"[docs/reference/sdk/3d/index.html] | 前文: What it does | 后文: (required)"}
+{"h":"dfa09ee804f7","t":"what goes in: solids that melt and liquids that pour","ctx":"[docs/reference/sdk/3d/index.html] | 前文: (required) | 后文: static boxes the goo lies on and runs off (world)"}
+{"h":"481bb8d24cd9","t":"grid points a metre the functions are sampled at (2)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: which randomness places the clumps | 后文: a tile&#39;s side in metres (4)"}
+{"h":"a643d77ea119","t":"The solve and this frame&#39;s camera, inside a ⟦1⟧.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Copy | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"934814832f4b","t":"with no src: the index of the cup in «1297» it fills","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the glTF nodes it&#39;s made of (all of them when left out) | 后文: with no src: metres above the cup&#39;s foot it&#39;s filled to"}
+{"h":"ef5be00d9853","t":"the footage&#39;s size in pixels, and its frame rate","ctx":"[docs/reference/sdk/3d/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"c6dd7d798b07","t":"Extruded along z into a Solid (see manifold.extrude).","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Whether nothing is left. | 后文: Revolved about the z axis into a Solid (see manifold.revolve)."}
+{"h":"06cd0fca3612","t":"Cut in two by another solid: [inside it, outside it].","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Cut in two by the plane n. p = offset: [the normal&#39;s side, the other side]. | 后文: Each triangle cut into n x n."}
+{"h":"0b26c5ffb61b","t":"its place in its word, and the word&#39;s glyph count","ctx":"[docs/reference/sdk/3d/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"593c574c27b1","t":"the colour light takes after «1643» metres through it","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the index of refraction of what light passes through (1.33 water) | 后文: metres through it until light has taken"}
+{"h":"5a3b0fd64847","t":"how strongly it glows (1 by default; 2-10 with bloom)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the colour it glows with | 后文: drawn in its flat colour, without light or shade"}
+{"h":"2eff167eec89","t":"how wide the front is, as a share of the sweep (0.15)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: a direction: the reveal sweeps a plane along it instead of growing from a point | 后文: the front&#39;s glow (0 none, 1 bright), in"}
+{"h":"dfbf5ea5443e","t":"radians a metre about the vertical through the centre","ctx":"[docs/reference/sdk/3d/index.html] | 前文: a ripple running out through the splats: amplitude, wavelength and phase | 后文: becomes another splat file: and 0..1"}
+{"h":"6df83797b6ee","t":"a tint multiplied over the picture (white by default)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: mirrored top to bottom | 后文: Bevy&#39;s SpriteImageMode::Tiled: the picture repeats across the sprite&#39;s width (tile"}
+{"h":"02a56a754c43","t":"three&#39;s clock this frame: [seconds, delta, frame]","ctx":"[docs/reference/sdk/3d/index.html] | 前文: pixels less opaque than this are dropped | 后文: the colour it&#39;s drawn in where its shader can&#39;t run (named in the render&#39;s war"}
+{"h":"4206ba665327","t":"branches turn up (+) or droop (-) as they grow (0.15)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the outer twigs&#39; radius (0.006) | 后文: leaves per outer twig node (3; 0 is bare)"}
+{"h":"0c505f2148cd","t":"static boxes (world, metres): the floor, the table top","ctx":"[docs/reference/sdk/3d/index.html] | 前文: steps per frame (8) | 后文: the frame (of the enclosing Sequence) the simulation starts on (0); before it everything i"}
+{"h":"c2de7e9bded7","t":"Its silhouette seen from above (+z), on the x-y plane.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Its cross-section at height z as a CrossSection (to offset, combine or extrude again). | 后文: Its disconnected pieces, each a Solid."}
+{"h":"b38dd31de0c0","t":"the line&#39;s colour, a hex colour (black by default)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: What it is | 后文: a silhouette: how far behind the nearer surface (a fraction of its distance) a neighbour m"}
+{"h":"dbfa2f5ddd5d","t":"the part pressed is being dragged, each frame it moves","ctx":"[docs/reference/sdk/3d/index.html] | 前文: a drag began on the part pressed | 后文: the drag of the part pressed ended"}
+{"h":"793fb4310f33","t":"it stays at «1821»: the rules move the others round it","ctx":"[docs/reference/sdk/3d/index.html] | 前文: degrees | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"11f91141dbaa","t":"a rect by default; a polygon has «2041» (5 by default)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: What it is | 后文: [width, height] in px ([100, 100] by default); a circle&#39;s and a polygon&#39;s diameter"}
+{"h":"303c4880042b","t":"Used in: ⟦1⟧shader_advanced/render_depth_to_texture⟦3⟧.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the depth image, &quot;render:NAME:WxH:depth&quot;: the camera&#39;s depth is copied into  | 后文: A lens&#39;s depth of field: what&#39;s nearer or farther than the camera&#39;s blurs. Put"}
+{"h":"c5833e4c78ce","t":"grid cell, metres (0.005): finer is slower and smoother","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the box it lives in: goo leaving it is gone | 后文: the random seed the particles are placed with: the same seed bakes the same goo (0)"}
+{"h":"98d5709504a1","t":"their height in metres (0.3; each 0.55 to 1.3 times it)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: blades in a clump (14), their height in metres (0.3; each 0.55 to 1.3 times it), width ran | 后文: a blade&#39;s width range, metres ([0.034, 0.05])"}
+{"h":"e7c3016621a9","t":"the entity&#39;s name (the first node&#39;s by default)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: What it does | 后文: (required)"}
+{"h":"a2f73ae6ac03","t":"Its triangles: positions (x y z) and indices by threes.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: This eroded by another solid (the Minkowski difference). | 后文: Every vertex moved by (the topology kept): a bend, a twist, a wave."}
+{"h":"fd5a7aca9e95","t":"0..1 strength of a clear varnish layer over the surface","ctx":"[docs/reference/sdk/3d/index.html] | 前文: 0..1, a dielectric to a metal | 后文: 0..1 roughness of that clear layer"}
+{"h":"e3f6c7679700","t":"half its extent along its two axes, metres ([0.5, 0.5])","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the way it faces, along an axis (+Y by default, a floor) | 后文: Field"}
+{"h":"38e430cba960","t":"the local frame the first exit starts; an exit needs it","ctx":"[docs/reference/sdk/3d/index.html] | 前文: each glyph&#39;s (or word&#39;s) exit: a move or its name, played backwards from | 后文: frames between exits (0: together)"}
+{"h":"1fbae56f03a6","t":"the least distance between two points, metres (0: none)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: how many (fewer when the area fills up: spacing and avoid leave no room) | 后文: boxes on the plan to keep clear of, grown by"}
+{"h":"1314389c1ef9","t":"a tile every this many times the picture&#39;s size (1)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: tile the picture down its height instead of stretching it | 后文: Bevy&#39;s SpriteImageMode, as its reflected value: &quot;Auto&quot; (stretched to the siz"}
+{"h":"f083eb9ffe57","t":"how it blends: normal, additive (add), multiply or none","ctx":"[docs/reference/sdk/3d/index.html] | 前文: blended over what&#39;s behind it, as three&#39;s `transparent` | 后文: which faces draw: front, back or double"}
+{"h":"d9f4ceef65b7","t":"Used in: ⟦1⟧shader_advanced/custom_shader_instancing⟦3⟧.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: every instance&#39;s 32-bit words in order, of them each | 后文: A mesh drawn by a material written here in WESL or WGSL: one generic Bevy material (rdb&#3"}
+{"h":"aa2ab968f822","t":"A field from its text, as raea_core_shape::sdf reads it.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: What it does | 后文: the field as the text raea_core_shape::sdf reads"}
+{"h":"0c9785dc9f39","t":"This eroded by another solid (the Minkowski difference).","ctx":"[docs/reference/sdk/3d/index.html] | 前文: This swept by another solid (the Minkowski sum): rounded by a sphere, thickened by a box. | 后文: Its triangles: positions (x y z) and indices by threes."}
+{"h":"dc04b126e5dc","t":"Its genus (how many holes go through it: a torus has 1).","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Its surface area. | 后文: Written as OBJ or glTF binary (by the extension, or ); the file&#39;s size."}
+{"h":"be8139c3e238","t":"the tube&#39;s edges and corners darkened, 0 to 1 (0.35)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: how far apart the beam&#39;s red and blue land, in source pixels, growing toward the edges | 后文: brightness flicker and a faint rolling hum bar, seeded by the frame, 0 to 1 (0.04)"}
+{"h":"fd391be09b89","t":"half its size along x, y and z, metres ([0.5, 0.5, 0.5])","ctx":"[docs/reference/sdk/3d/index.html] | 前文: What it is | 后文: , or Bevy&#39;s Cylinder fields: radius and half_height (0.5 each by Bevy&#39;s default)."}
+{"h":"64eb10b38668","t":"the largest blur, in pixels of the frame (64 by default)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: &quot;bokeh&quot; (round, as a real lens; the default) or &quot;gaussian&quot; (soft, chea | 后文: Bevy&#39;s fields, as Bevy&#39;s DepthOfField component on a Camera3d (inside it), Bevy&#3"}
+{"h":"3b8982b40dc1","t":"which randomness (change it on a beat for a new pattern)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: metres, world: the trailing side dragged back along it (motion smear) | 后文: What a glyph is, for a ⟦1⟧&#39;s function."}
+{"h":"c92e09c229e4","t":"how far its edges wander, px (the Look&#39;s by default)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: What it is | 后文: its paper grain, 0 to 1"}
+{"h":"9fd50308f5b5","t":"how many flat tones the light makes on its surfaces, 1-8","ctx":"[docs/reference/sdk/3d/index.html] | 前文: false: its pixels aren&#39;t snapped to the palette | 后文: how far its cast shadows&#39; edges tear, 0 to 0.5"}
+{"h":"50a650facab6","t":"a.rseq (zoo/local/goo writes them; raea_render::meshseq)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"8f609af8552c","t":"how thick the mesh is, metres, for the light let through","ctx":"[docs/reference/sdk/3d/index.html] | 前文: 0..1 light let through (diffuse transmission): a jelly&#39;s glow | 后文: 0..1 light let straight through and bent (a clear liquid: water, tea, juice), with its ind"}
+{"h":"ebd3e50dafc9","t":"the way it faces, along an axis (+Y by default, a floor)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: What it is | 后文: half its extent along its two axes, metres ([0.5, 0.5])"}
+{"h":"ecadd60ba107","t":"wrapped at this width in metres (no wrapping by default)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: times the em (1.2 by default) | 后文: 0..1, smooth to matte"}
+{"h":"5ee219e54907","t":"how many cascades split the distance (4 by default, 1-4)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: where the sun&#39;s first, sharpest cascade ends, in metres (8 by default): the distance o | 后文: how much neighbouring cascades overlap, 0-1 (0.3 by default) so the seam between them does"}
+{"h":"9e6f778153bd","t":"from the centre to the middle of the tube, metres (0.75)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: [major radius, minor radius] | 后文: the tube&#39;s radius, metres (0.25)"}
+{"h":"80953dfe6e9d","t":"See ⟦1⟧3D⟦3⟧ for building, lighting and checking a scene.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Copy | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"86ecc25b8c05","t":"Used in: ⟦1⟧shader_advanced/specialized_mesh_pipeline⟦3⟧.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Takes ⟦1⟧ ⟦3⟧&#39;s props. | 后文: Only for : the 3D is drawn in the page&#39;s order, at the box of the nearest positioned e"}
+{"h":"80167ce6dad3","t":"A body&#39;s rigid motion from rest at the current frame.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Copy | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"d47a08390df4","t":"the glass&#39;s sheen toward grazing angles, 0 to 1 (0.5)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the dark tube&#39;s own colour, hex (a grey-green) | 后文: fingerprints, a wiped arc and dust specks on the glass, 0 (clean, the default) to 1: seen "}
+{"h":"d12e7cf5852c","t":"the picture grown past the glass&#39;s edge, 0 to 0.3 (0)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: fingerprints, a wiped arc and dust specks on the glass, 0 (clean, the default) to 1: seen  | 后文: Bevy&#39;s Cuboid: half its size along each axis ([0.5, 0.5, 0.5], a 1 m cube, as Bevy&#39"}
+{"h":"72ec74da2725","t":"a file&#39;s texture that reads the frame as drawn so far","ctx":"[docs/reference/sdk/3d/index.html] | 前文: a shader file compiled as written, staticFile(&quot;shaders/x.wesl&quot;), in place of wes | 后文: a file&#39;s fragment entry point (&quot;fragment&quot; by default)"}
+{"h":"4c62591ddc83","t":"Each frame&#39;s state under a ⟦1⟧, for the 3D inside it.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: what the solver noticed: fallbacks, an assumed field of view, interpolated frames | 后文: Field"}
+{"h":"0b32dc0e3abd","t":"a start (or, with fixed, the place) for its bottom centre","ctx":"[docs/reference/sdk/3d/index.html] | 前文: its width, height and depth, metres | 后文: degrees"}
+{"h":"e4270c98c208","t":"tile the picture down its height instead of stretching it","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Bevy&#39;s SpriteImageMode::Tiled: the picture repeats across the sprite&#39;s width (tile | 后文: a tile every this many times the picture&#39;s size (1)"}
+{"h":"df19cc976e8b","t":"Also takes the props of ⟦1⟧«104»⟦3⟧ («105», «106», «107»).","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧From Bevy&#39;s :⟦2⟧ A 3D capsule primitive centered on the origin A three-dimensional  | 后文: A compute over the frame, in the 3D beside the camera; several run in the order written, b"}
+{"h":"ac691ca8c0fa","t":"Also takes the props of ⟦1⟧«112»⟦3⟧ («113», «114», «115»).","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Bevy: . | 后文: Bevy&#39;s Cuboid: is a Box of args [2, 1, 2]."}
+{"h":"dd49caa4d206","t":"Also takes the props of ⟦1⟧«124»⟦3⟧ («125», «126», «127»).","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Bevy: . | 后文: Used in: ⟦1⟧manual: turntable⟦3⟧."}
+{"h":"e1b6ee119820","t":"the frame of the enclosing Sequence the bake starts at (0)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: how long, seconds, from (a frame of the enclosing Sequence) | 后文: (required)"}
+{"h":"775bfcee07ef","t":"a material over the part&#39;s own (colour, glow, opacity)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: a uniform scale (1) | 后文: how the part breaks up this frame: explode, scramble, jitter, snap, smear"}
+{"h":"6ff61f8cb835","t":"Also takes the props of ⟦1⟧«615»⟦3⟧ («616», «617», «618»).","ctx":"[docs/reference/sdk/3d/index.html] | 前文: ⟦0⟧From Bevy&#39;s :⟦2⟧ A torus primitive, often representing a ring or donut shape The se | 后文: A simulated volume: density and heat in a box, put in by its sources and puffs, lifted by "}
+{"h":"d9ff62ef98bd","t":"Degrees about x, then y, then z (as a Solid&#39;s rotate).","ctx":"[docs/reference/sdk/3d/index.html] | 前文: The field moved by (x, y, z) metres. | 后文: The field scaled by about its origin."}
+{"h":"015b99d13afe","t":"the phosphor&#39;s halo around bright parts, 0 to 1 (0.35)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the tube&#39;s own scanlines, top to bottom (0, the default: one per row of the picture).  | 后文: how far apart the beam&#39;s red and blue land, in source pixels, growing toward the edges"}
+{"h":"85c4247b1743","t":"each named pass&#39;s share of the grade, 0 (as skip) to 1","ctx":"[docs/reference/sdk/3d/index.html] | 前文: composition passes (a part&#39;s ) the grade leaves as drawn: no fringes or vignette on th | 后文: Field"}
+{"h":"100aa4904ada","t":"its colour past (above 1) or toward grey (below 1) its own","ctx":"[docs/reference/sdk/3d/index.html] | 前文: brush strokes on its surfaces, 0 to 1 | 后文: its textures&#39; colour taken as their patch average, 0 to 1"}
+{"h":"8f64330bc87b","t":"how long the shot runs, seconds (0: to the clip&#39;s end)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: where in the clip the shot starts, and how long it runs (seconds; 0 = to the end) | 后文: the subject to keep in front of the 3D and out of the solve: a box around it on the first "}
+{"h":"d9c775cac0ae","t":"a solve to draw from instead of solving («1543», imported)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: frames of smoothing on the solved path (1 by default; 0 for none) | 后文: when the frame&#39;s shape isn&#39;t the footage&#39;s (9:16 from 16:9), where the frame s"}
+{"h":"5d8f60d87da8","t":"the focal length in pixels, at the footage&#39;s full size","ctx":"[docs/reference/sdk/3d/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"6c309f0ca64a","t":"mean reprojection error in pixels (null without structure)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"91dfbdb4f48a","t":"px from the frame&#39;s left edge to the part&#39;s centre","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the entity&#39;s name, for picking, the inspector and world.* | 后文: px from the frame&#39;s top edge to the part&#39;s centre, down positive"}
+{"h":"5c8841ac27d1","t":"the pointer came over the part (bubbles, as the DOM&#39;s)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: a button released over the part | 后文: the pointer left the part (bubbles)"}
+{"h":"9022fd3add16","t":"stops brighter (+) or darker (-) than the default exposure","ctx":"[docs/reference/sdk/3d/index.html] | 前文: how bright light maps to the screen: &quot;tony&quot; (Bevy&#39;s default), &quot;aces&quo | 后文: Field"}
+{"h":"34b9f582b6d8","t":"attraction points: more is a denser, twiggier crown (1200)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the crown&#39;s shape: dome (an oak), sphere, cone (a pine), column (a cypress), umbrella  | 后文: a growth step, a share of the height (0.03)"}
+{"h":"0441f8ec05ee","t":"Also takes the props of ⟦1⟧«118»⟦3⟧ («119»); «120» («121»).","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Bevy&#39;s Cuboid: is a Box of args [2, 1, 2]. | 后文: [radiusTop, radiusBottom, height], standing up (along y) as three.js has it."}
+{"h":"81bee45f71e1","t":"a multiple of the clumps&#39; size at (x, z) (1 without it)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: which of the point (x, z) belongs to (0 everywhere without it) | 后文: each patch&#39;s root and tip colours: [&quot;#2c4a1a&quot;, &quot;#5f8a2c&quot;]"}
+{"h":"d52d31b9c59a","t":"[radius top, radius bottom, height], as three.js&#39;s args","ctx":"[docs/reference/sdk/3d/index.html] | 前文: What it is | 后文: metres (0.5)"}
+{"h":"49242d1150df","t":"the glTF nodes it&#39;s made of (all of them when left out)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: a glTF&#39;s nodes (world space as they stand in it), moved by (column-major 4x4) if given | 后文: with no src: the index of the cup in it fills"}
+{"h":"67b00c104f98","t":"in scene units (follows the picture&#39;s shape by default)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: width in scene units (1 by default); height follows the picture unless given | 后文: where its centre stands, metres (x, y, z)"}
+{"h":"5ddc1f1c1814","t":"where this copy stands, metres, in the Instances&#39; space","ctx":"[docs/reference/sdk/3d/index.html] | 前文: (required) | 后文: its rotation, Euler angles in radians (x, y, z)"}
+{"h":"1cfaf8a091c7","t":"its turn about y, radians (its front is +z before the turn)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"ab1c0b9d3fb3","t":"how its part breaks up, or a function of seconds giving that","ctx":"[docs/reference/sdk/3d/index.html] | 前文: drawn as the body&#39;s nodes are, or by its children (inside its motion: draw them where  | 后文: it casts shadows"}
+{"h":"2f821e20fdd3","t":"From an engine answer (a slice, a projection, an operation).","ctx":"[docs/reference/sdk/3d/index.html] | 前文: What it does | 后文: Contours, overlaps merged and self-crossings resolved (Manifold&#39;s positive fill rule)."}
+{"h":"75e0ddfad96e","t":"Fewer points: those within «735» of a straight line dropped.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Swept by another shape (the 2D Minkowski sum). | 后文: Moved by (x, y)."}
+{"h":"de06d9de0504","t":"Whether nothing is left (a boolean that removed everything).","ctx":"[docs/reference/sdk/3d/index.html] | 前文: How many triangles its mesh has. | 后文: Its cross-section at height z (in a space-time mask, z is the frame)."}
+{"h":"9fdafd7f1a1c","t":"the strain a fluid must pass to flow (0.005; 0 for a liquid)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the share of its shear stiffness a fluid keeps (0.12) and the strain it must pass to flow  | 后文: &quot;solid&quot; fills its volume; &quot;shell&quot; a skin thick (plates, petals)"}
+{"h":"3d3d8de0278d","t":"a CSS colour (white by default); with a texture, it tints it","ctx":"[docs/reference/sdk/3d/index.html] | 前文: a polygon&#39;s number of sides (5) | 后文: the colour as a Bevy Srgba&#39;s [r, g, b], unrounded, over (a Mesh2d&#39;s ColorMaterial "}
+{"h":"ac865f2ccb67","t":"its turn, glam&#39;s Quat [x, y, z, w] (Bevy&#39;s identity)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: cd/m² (Bevy&#39;s default 0, a black sky: Bevy&#39;s examples give it 1000 to 5000) | 后文: Field"}
+{"h":"af6eb9813a28","t":"explode 0..1: thrown out from the centre, falling and fading","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the dust cloud&#39;s radius in metres (the splat&#39;s own size, before scale; 1.6 times i | 后文: a ripple running out through the splats: amplitude, wavelength and phase"}
+{"h":"be8a9696e5e5","t":"0..1, how much the rim colour covers the band (1 by default)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: What it is | 后文: &quot;#ffffff&quot; by default"}
+{"h":"33b54684871a","t":"the ground the field covers: a box on the plan (x, z, metres)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"4fd8c6ab371c","t":"Mirrored across the line through the origin with this normal.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Scaled uniformly, or per axis. | 后文: Every point moved by , then re-unioned (crossings resolved)."}
+{"h":"9c12b8298444","t":"a normal map pressed with the picture: the label&#39;s relief","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the entity&#39;s name, for picking, the inspector and world.* | 后文: width by height in metres (a number: a square)"}
+{"h":"239f99598b12","t":"its textures&#39; colour taken as their patch average, 0 to 1","ctx":"[docs/reference/sdk/3d/index.html] | 前文: its colour past (above 1) or toward grey (below 1) its own | 后文: Field"}
+{"h":"9a613542e0aa","t":"how many frames COLMAP registered; the rest were interpolated","ctx":"[docs/reference/sdk/3d/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"7fa925a8e780","t":"a video in the media folder: staticFile(&quot;clip.mp4&quot;)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: (required) | 后文: the entity&#39;s name, for picking, the inspector and world.*"}
+{"h":"5fb52cb51cff","t":"how far to stay off each avoided box (spacing / 2 by default)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: boxes on the plan to keep clear of, grown by | 后文: points kept off already-placed ones too: a second scatter (flowers) clear of the first (st"}
+{"h":"0c23b60f08b8","t":"in px; given alone, the width follows the picture&#39;s shape","ctx":"[docs/reference/sdk/3d/index.html] | 前文: size in px (the picture&#39;s, or one cell&#39;s, by default); one given, the other follow | 后文: a sprite sheet: the picture is cells of equal size, read left to right, top to bottom"}
+{"h":"dc547932550f","t":"the clear trunk below the crown, a share of the height (0.35)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: metres (6) | 后文: the crown&#39;s width over its height (0.9)"}
+{"h":"ff505183b704","t":"which randomness it uses: the same seed gives the same result","ctx":"[docs/reference/sdk/3d/index.html] | 前文: sides of each branch&#39;s tube (7; 3 to 24) | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"16f31307cdd0","t":"how much light a unit of it stops (its shadow on itself; 1.2)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the tears&#39; size in metres (0.6) | 后文: the wind, m/s ([0, 0, 0]); how fast the volume takes it up, a second (1.2 smoke, 0.6 other"}
+{"h":"a1f369fd851a","t":"every instance&#39;s 32-bit words in order, «562» of them each","ctx":"[docs/reference/sdk/3d/index.html] | 前文: (required) | 后文: Used in: ⟦1⟧shader_advanced/custom_shader_instancing⟦3⟧."}
+{"h":"e86f1ed8f061","t":"Revolved about the z axis into a Solid (see manifold.revolve).","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Extruded along z into a Solid (see manifold.extrude). | 后文: A signed distance field (negative inside), as the text raea_core_shape::sdf reads. Y is up"}
+{"h":"2f820e50cd61","t":"Mirrored across the plane through the origin with this normal.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Its cross-section at height z (in a space-time mask, z is the frame). | 后文: Transformed by a 3x4 matrix given column by column (x axis, y axis, z axis, translation)."}
+{"h":"75282472fcd1","t":"the entrance and exit staggered by letter (default) or by word","ctx":"[docs/reference/sdk/3d/index.html] | 前文: frames between one glyph&#39;s (or word&#39;s) entrance and the next (2 by default) | 后文: the local frame the first entrance starts (0)"}
+{"h":"c3deef0beadc","t":"an icosphere of this many subdivisions (5 by default; 0 to 80)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: metres (0.5) | 后文: a UV sphere instead: [sectors, stacks]"}
+{"h":"8807542f9df2","t":"ink colour; by default the surface colour&#39;s hue, very dark","ctx":"[docs/reference/sdk/3d/index.html] | 前文: pixels at the composition&#39;s size, the same near and far (2 by default) | 后文: Field"}
+{"h":"c978bb52ca13","t":"the resource&#39;s Rust type path, as the TypeRegistry names it","ctx":"[docs/reference/sdk/3d/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"1de7ffd37877","t":"Rigid bodies, simulated once and played back by the frame: the ","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Used in: ⟦1⟧shader_advanced/custom_phase_item⟦3⟧. | 后文: s among its children (directly, or in fragments). Before and after they hold their first a"}
+{"h":"e716e6767b94","t":"the expression that rebuilds this solid (what a mesh row draws)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the native solid&#39;s handle | 后文: This and the others together."}
+{"h":"2cfe0742e562","t":"What&#39;s on the normal&#39;s side of the plane n. p = offset.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Transformed by a 3x4 matrix given column by column (x axis, y axis, z axis, translation). | 后文: Cut in two by the plane n. p = offset: [the normal&#39;s side, the other side]."}
+{"h":"e32ea31246fe","t":"mask triads per source pixel (1), or per line when «972» is set","ctx":"[docs/reference/sdk/3d/index.html] | 前文: &quot;aperture&quot; (a Trinitron&#39;s vertical stripes, the default), &quot;shadow&quot; | 后文: the tube&#39;s own scanlines, top to bottom (0, the default: one per row of the picture). "}
+{"h":"96f740ac1e98","t":"declared animation of its numbers (strength, fov, k1, k2, zoom)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: what shows where the lens looks past the picture: its edge pixels (&quot;clamp&quot;, the  | 后文: a fog colour: &quot;#rrggbb&quot; (or #rrggbbaa), or Bevy&#39;s Srgba or LinearRgba (raea/"}
+{"h":"9a6f72094d0b","t":"with no src: metres above the cup&#39;s foot it&#39;s filled to","ctx":"[docs/reference/sdk/3d/index.html] | 前文: with no src: the index of the cup in it fills | 后文: a column-major 4x4 that moves the glTF&#39;s nodes"}
+{"h":"b90b0d324686","t":"the composition pass it draws in (&quot;scene&quot; by default)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: false: no shadow falls on the copies | 后文: the mesh form: a geometry and a material (MeshStandardMaterial, MeshPhysicalMaterial or Me"}
+{"h":"ec4b031981fe","t":"the magenta-and-black checker of a texture that didn&#39;t load","ctx":"[docs/reference/sdk/3d/index.html] | 前文: What it is | 后文: a colour over its own"}
+{"h":"b41390e5434f","t":"the point the reveal grows outward from (the centre by default)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: reveal 0..1: each splat scales in as a front passes it, from (a point; the centre by defau | 后文: a direction: the reveal sweeps a plane along it instead of growing from a point"}
+{"h":"ebdce4917ba8","t":"blended over what&#39;s behind it, as three&#39;s `transparent`","ctx":"[docs/reference/sdk/3d/index.html] | 前文: &quot;display&quot;: its colour is what three&#39;s canvas shows (a ShaderMaterial&#39;s); | 后文: how it blends: normal, additive (add), multiply or none"}
+{"h":"bfa485fa29e2","t":"the trunk&#39;s radius at the ground (a fortieth of the height)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: a growth step, a share of the height (0.03) | 后文: the outer twigs&#39; radius (0.006)"}
+{"h":"a5b5f4865adb","t":"how many workgroups a frame dispatches: [x], [x, y] or [x, y, z]","ctx":"[docs/reference/sdk/3d/index.html] | 前文: (required) | 后文: up to 16, as a surface shader&#39;s; a file&#39;s struct field may be { start: NAME } or {"}
+{"h":"e3e34fd407cb","t":"the whole frame&#39;s saturation after tone mapping (1 keeps it)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: magenta (+) or green (-) | 后文: stops of exposure on every pixel just before tone mapping, unlit colours and emission incl"}
+{"h":"8984b3dc0a69","t":"the box&#39;s foot (the centre of its floor), metres ([0, 0, 0])","ctx":"[docs/reference/sdk/3d/index.html] | 前文: What it is | 后文: (required)"}
+{"h":"539d46085346","t":"how long, seconds, from «218» (a frame of the enclosing Sequence)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: (required) | 后文: the frame of the enclosing Sequence the bake starts at (0)"}
+{"h":"c3b587f9d44c","t":"the vertex buffer&#39;s 32-bit words, every vertex&#39;s in order","ctx":"[docs/reference/sdk/3d/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"7ab16439a068","t":"Also takes the props of ⟦1⟧«584»⟦3⟧ («585», «586», «587», «588»).","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Takes ⟦1⟧ ⟦3⟧&#39;s props. | 后文: Used in: ⟦1⟧3d/bloom_3d⟦3⟧."}
+{"h":"076e822d8734","t":"Every point moved by «742», then re-unioned (crossings resolved).","ctx":"[docs/reference/sdk/3d/index.html] | 前文: Mirrored across the line through the origin with this normal. | 后文: Its separate pieces (each outline with its holes)."}
+{"h":"5e7bcfae9c3d","t":"the grade on the shadows: saturation, contrast, gamma, gain, lift","ctx":"[docs/reference/sdk/3d/index.html] | 前文: stops of exposure on every pixel just before tone mapping, unlit colours and emission incl | 后文: the grade on the midtones"}
+{"h":"667fd834aa0d","t":"a picture in the media folder: staticFile(&quot;poster.png&quot;)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: (required) | 后文: the entity&#39;s name, for picking and the inspector"}
+{"h":"0a5181c78d62","t":"frames of smoothing on the solved path (1 by default; 0 for none)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: the vertical field of view in degrees, for a shot without parallax (a tripod, a pan); a so | 后文: a solve to draw from instead of solving ( , imported)"}
+{"h":"0ca874bd477d","t":"0..1 light let through (diffuse transmission): a jelly&#39;s glow","ctx":"[docs/reference/sdk/3d/index.html] | 前文: 0..1 specular strength at normal incidence (0.5: 4%, a dielectric&#39;s) | 后文: how thick the mesh is, metres, for the light let through"}
+{"h":"3b252723c401","t":"the index of refraction of what light passes through (1.33 water)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: 0..1 light let straight through and bent (a clear liquid: water, tea, juice), with its ind | 后文: the colour light takes after metres through it"}
+{"h":"3a16e5927d3b","t":"density it starts with: [x, y, z, radius] in metres from the foot","ctx":"[docs/reference/sdk/3d/index.html] | 前文: where density and heat come in over time, and the puffs of density it starts with ([x, y,  | 后文: heat&#39;s lift (4) and the density&#39;s weight (0.4), m/s² a unit; the heat lost a secon"}
+{"h":"e2345b813c87","t":"A 3D node&#39;s declared animation: tracks by property, or a move.","ctx":"[docs/reference/sdk/3d/index.html] | 前文: how thick, in metres, a surface is taken to be behind what the camera sees (0.25 by defaul | 后文: ⟦0⟧TS⟦2⟧"}
+{"h":"523500a8aa9f","t":"the solve&#39;s frame shown now (0-based), and the clip&#39;s time","ctx":"[docs/reference/sdk/3d/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"7717aa1b0dfb","t":"radians, the decal&#39;s +y out of the surface (rather than normal)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: a turn about the normal (radians) | 后文: a tint times the picture (keyed: a stain darkening)"}
+{"h":"a89512d82638","t":"a file&#39;s fragment entry point (&quot;fragment&quot; by default)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: a file&#39;s texture that reads the frame as drawn so far | 后文: a file&#39;s samplers by name"}
+{"h":"7d838ac8ac11","t":"its place among the drawn glyphs (spaces aren&#39;t glyphs), from 0","ctx":"[docs/reference/sdk/3d/index.html] | 前文: (required) | 后文: (required)"}
+{"h":"d696cbdf6e6c","t":"the material&#39;s storage buffers by binding name; set by ⟦1⟧ only","ctx":"[docs/reference/sdk/3d/index.html] | 前文: a ⟦1⟧&#39;s own: what its Material methods give, and its storage buffers; set by ⟦3⟧ only | 后文: Field"}
+{"h":"e7ec117f6aa0","t":"a family (Inter by default, or another of raea&#39;s bundled faces)","ctx":"[docs/reference/sdk/3d/index.html] | 前文: extrusion depth (default 0.2) | 后文: 100..900 (800 by default)"}

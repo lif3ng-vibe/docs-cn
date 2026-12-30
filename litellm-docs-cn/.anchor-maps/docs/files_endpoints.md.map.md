@@ -15,3 +15,4 @@ Vertex AI | Vertex AI | vertex-ai
 Bedrock | Bedrock | bedrock
 Anthropic | Anthropic | anthropic
 Swagger API Reference | Swagger API 参考 | swagger-api-参考
+API reference | API 参考 | api-参考

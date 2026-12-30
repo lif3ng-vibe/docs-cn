@@ -1,7 +1,13 @@
+---
+title: "在 Python 中通过 LiteLLM 调用 OpenRouter API"
+sidebar_label: "OpenRouter"
+description: "调用任意 OpenRouter 模型，传递 transforms 与 route，生成文本嵌入，用 Gemini 图像模型创建或编辑图像，并通过代理访问 Jev 决策模型。"
+---
+
 # OpenRouter
 LiteLLM 支持 [OpenRouter](https://openrouter.ai/docs) 的所有文本 / 对话 / 视觉 / 嵌入模型
 
-<a target="_blank" href="https://colab.research.google.com/github/BerriAI/litellm/blob/main/cookbook/LiteLLM_OpenRouter.ipynb">
+<a target="_blank" href="https://colab.research.google.com/github/BerriAI/litellm/blob/89a6b5fbb26b632ef0faf633b0d3cf317d73deaa/cookbook/LiteLLM_OpenRouter.ipynb">
   <img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/>
 </a>
 
@@ -92,6 +98,24 @@ response = embedding(
     input=["good morning from litellm", "this is another item"],
 )
 print(response)
+```
+
+## 文本转语音
+
+<SinceVersion v="1.115.0" />
+
+通过 SDK 或代理的 [`POST /v1/audio/speech`](../text_to_speech.md) 路由，使用带 `openrouter/` 前缀的语音模型。在环境中设置 `OPENROUTER_API_KEY`。`input` 传一个字符串，`voice` 传该模型支持的音色 ID 字符串。在上游模型支持的情况下，还可以传入 `response_format`、`speed` 与 `instructions`。
+
+```python
+from litellm import speech
+
+audio = speech(
+    model="openrouter/google/gemini-3.1-flash-tts-preview",
+    input="Hello from LiteLLM.",
+    voice="Kore",
+    response_format="mp3",
+)
+audio.stream_to_file("speech.mp3")
 ```
 
 ## 图像生成
@@ -297,3 +321,65 @@ response = image_edit(
 
 print(response)
 ```
+
+## Decisions（Jev）{#decisions-jev}
+
+OpenRouter 在其 Decisions API（`POST https://openrouter.ai/api/alpha/decisions`）上提供 TypeSafe 的 Jev 决策模型，并在 `/chat/completions` 上拒绝这类调用。LiteLLM 代理有两条途径访问该 API。
+
+### 通过 `/v1/systemone` 与 `/v1/decisions`
+
+给 `model_list` 加上带 `openrouter/` 前缀的模型即可。此后它会像其他部署一样经过路由器，因此能获得负载均衡、回退和按部署配置的密钥，你可以用 System One 请求体在 [`/v1/systemone`](../decisions.md#v1systemone) 上调用它，或用 OpenAI Decisions 请求体在 [`/v1/decisions`](../decisions.md#v1decisions) 上调用。
+
+```yaml showLineNumbers
+model_list:
+  - model_name: jev
+    litellm_params:
+      model: openrouter/typesafe/jev-1.14
+      api_key: os.environ/OPENROUTER_API_KEY
+```
+
+```bash showLineNumbers
+curl -X POST 'http://0.0.0.0:4000/v1/systemone' \
+-H "Authorization: Bearer $LITELLM_API_KEY" \
+-H 'Content-Type: application/json' \
+-d '{
+  "model": "jev",
+  "state": "The sky is blue on a clear day.",
+  "questions": {"blue": {"type": "noul", "instructions": "Is the sky described as blue?"}}
+}'
+```
+
+从 v1.104.3 起，花费取 OpenRouter 返回的 `usage.cost`。LiteLLM 会通过 `x-litellm-response-cost` 响应头把它返回，并写入花费日志。更早的版本没有 `jev-1.14` 的价格，`v1.105.0-rc.3` 和 `v1.106.0` 的 dev 构建同样不读取 `usage.cost`。请求格式与支持的特性见 [Decisions](../decisions.md)。
+
+### 通过 `/openrouter` 透传
+
+`/openrouter/{path}` 会把请求体原样发给 OpenRouter。它使用的密钥来自 `model_list` 中第一个设置了 `use_in_pass_through: true` 且有密钥的 OpenRouter 部署（`openrouter/` 模型或 `custom_llm_provider: openrouter`），密钥取其 `api_key` 或其 `litellm_credential_name` 中的密钥；没有任何部署满足条件时，则取 `OPENROUTER_API_KEY`。请求总是发往 `OPENROUTER_API_BASE`，绝不会发往该部署的 `api_base`。当你手上已有 OpenRouter Decisions 请求体且不需要路由时，就用这种方式。该功能在 v1.104.0 及之后版本可用，在 v1.101.1、v1.102.1 及这两条线的后续补丁版本上也可用，但所有 v1.103 版本都没有。
+
+路径相对于 `https://openrouter.ai/api`，也就是 `OPENROUTER_API_BASE` 去掉末尾 `/v1` 之后的部分。因此 Decisions API 就是 `/openrouter/alpha/decisions`。不要在路径里加 `/api`：`/openrouter/api/alpha/decisions` 会指向 `https://openrouter.ai/api/api/alpha/decisions`，OpenRouter 会以 404 回应。
+
+带 `models` 列表的虚拟密钥（virtual key）必须把请求体中的模型名 `typesafe/jev-1.14` 列进该列表才能调用透传；`model_list` 里的 `jev` 这类别名不够，调用会得到 403。
+
+```bash showLineNumbers
+curl -X POST 'http://0.0.0.0:4000/openrouter/alpha/decisions' \
+-H "Authorization: Bearer $LITELLM_API_KEY" \
+-H 'Content-Type: application/json' \
+-d '{
+  "model": "typesafe/jev-1.14",
+  "state": "The sky is blue on a clear day.",
+  "questions": {"blue": {"type": "noul", "instructions": "Is the sky described as blue?"}}
+}'
+```
+
+响应
+
+```json
+{
+  "model": "typesafe/jev-1.14-20261014",
+  "answers": {"blue": {"type": "noul", "noul": 0.99}},
+  "usage": {"input_tokens": 282, "output_tokens": 20, "cost": 0.000011844},
+  "id": "gen-dec-1792543634-CgEHGExRXfbzgBwKxiWf",
+  "provider": "TypeSafe"
+}
+```
+
+LiteLLM 会按 OpenRouter 返回的带版本模型名记录每次 `/alpha/decisions` 调用，例如 `openrouter/typesafe/jev-1.14-20261014`。从 v1.104.3 起，花费取响应中的 `usage.cost`，更早的版本没有 `jev-1.14` 的价格。`v1.105.0` 的 dev 构建与候选版本以及 `v1.106.0` 的 dev 构建同样不读取 `usage.cost`。对其他 `/openrouter` 路径（如 `/openrouter/v1/chat/completions`）的调用会被转发，但记录 0 美元花费，因此预算不会把它们计入。

@@ -8,6 +8,8 @@ import Image from '@theme/IdealImage';
 
 让身份提供商（Okta、Azure AD、OneLogin 等）能够在 LiteLLM 上自动完成用户与团队（用户组）的预配（provisioning）、更新和取消预配。
 
+对于暴露 LDAP 的目录，[LDAP 团队同步](../proxy/ldap_sync.md)会周期性读取分组，并为现有 LiteLLM 用户维护团队成员关系。它不预配或删除用户，不删除团队，也不处理登录。每个团队只用一个成员关系来源，避免 LDAP 与 SCIM 互相覆盖花名册。
+
 
 本教程将带你完成把你的 IDP 连接到 LiteLLM SCIM 端点的步骤。
 
@@ -72,7 +74,7 @@ import Image from '@theme/IdealImage';
 
 <Image img={require('../../img/msft_auto_team.png')}  style={{ width: '900px', height: 'auto' }} />
 
-> **注意：**当用户通过 SCIM 被取消预配时，LiteLLM 会封锁该用户拥有的所有虚拟密钥，并把它们从认证缓存中移除，立即撤销访问。这些密钥会保留在数据库中以保留花费历史。参见[停用与取消预配](#deactivation-and-deprovisioning)。
+> **注意**：当用户通过 SCIM 被取消预配时，LiteLLM 会封锁该用户拥有的所有虚拟密钥，并把它们从认证缓存中移除，立即撤销访问。这些密钥会保留在数据库中以保留花费历史。参见[停用与取消预配](#deactivation-and-deprovisioning)。
 
 ## 用户属性映射 {#user-attribute-mapping}
 
@@ -92,7 +94,21 @@ import Image from '@theme/IdealImage';
 
 `POST` 和 `PUT` 不处理 `displayName`。针对 `displayName` 的 `PATCH` 操作会更新 `user_alias`，因此最终的别名取决于最近一次适用的请求。
 
-SCIM 的读取与写入表示并不相同。`GET /scim/v2/Users` 用 `user_email` 构造 `userName` 和 `displayName`，而写操作把 `userName` 存为 `user_id`。读取响应中不包含 `externalId` 的值。为了支持身份提供商的查找流程，`userName eq` 过滤器会同时匹配 `user_email` 和 `user_id`，让 Okta 这类提供商能在应用生命周期更新前定位到之前预配过的用户。
+SCIM 的读取与写入表示默认并不相同。`GET /scim/v2/Users` 用 `user_email` 构造 `userName` 和 `displayName`，而写操作把 `userName` 存为 `user_id`。读取响应中不包含 `externalId` 的值。为了支持身份提供商的查找流程，`userName eq` 过滤器会同时匹配 `user_email` 和 `user_id`，让 Okta 这类提供商能在应用生命周期更新前定位到之前预配过的用户。
+
+### 将 SCIM `userName` 映射到 `user_id`（Microsoft Entra ID） {#map-scim-username-to-user_id-microsoft-entra-id}
+
+<SinceVersion v="1.114.2" /> 当 `objectId` 映射到 `userName` 时，Microsoft Entra ID 可能因 `DuplicateTargetEntries` 跳过更新，因为过滤查找匹配的是 `user_id`，而直接读取返回的 `userName` 是 `user_email`。请在 `config.yaml` 中加入可选的 `scim_settings` 映射，以一致地返回 `user_id`：
+
+```yaml title="config.yaml"
+scim_settings:
+  attribute_mapping:
+    userName: user_id
+```
+
+启用该设置不会迁移已有账号。如果已有的 LiteLLM `user_id` 与 Entra 对象 ID 不一致，用相同邮箱预配会以 `409 Conflict` 失败，因此开启前请先核对不一致的用户 ID。
+
+启用 `userName: user_id` 后，`GET /scim/v2/Users` 与直接读取会把 `user_id` 作为 `userName` 返回（`displayName` 仍使用 `user_email`），`userName eq` 过滤器只匹配 `user_id`，SCIM User schema 会把 `userName` 标记为 `immutable` 而不是 `readWrite`。`POST /scim/v2/Users` 要求 `userName` 非空（省略或为空返回 `400`），当 `emails[0].value` 匹配另一个 `user_id` 时返回 `409 Conflict` 而不是重新指定键。`PUT` 与 `PATCH` 会以 `400`（`scimType: "mutability"`）拒绝更改或移除 `userName` 的尝试。
 
 ## 预配一个已存在的用户
 
@@ -105,7 +121,7 @@ LiteLLM 按以下顺序评估潜在冲突：
 
 ## 分配代理管理员角色
 
-默认情况下，新预配的 SCIM 用户会获得 `litellm_settings.default_internal_user_params.user_role` 中配置的角色。如果没有配置角色，LiteLLM 会分配 `internal_user_view_only`。已有用户保留其当前角色。
+默认情况下，新预配的 SCIM 用户会获得 `litellm_settings.default_internal_user_params.user_role` 中配置的角色。如果没有配置角色，LiteLLM 会分配 `internal_user_viewer`。已有用户保留其当前角色。
 
 配置 `scim_admin_group`，通过 SCIM 用户组成员关系管理全局角色：
 

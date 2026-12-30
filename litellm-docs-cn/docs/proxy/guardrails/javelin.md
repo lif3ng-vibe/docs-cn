@@ -1,3 +1,9 @@
+---
+title: "LiteLLM AI 网关上的 Javelin 防护栏"
+sidebar_label: "Javelin 防护栏"
+description: "在 YAML 中以 pre_call 防护栏的形式，为 LiteLLM AI 网关接入 Javelin 的提示注入检测、信任与安全检查以及语言检测。"
+---
+
 import Image from '@theme/IdealImage';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';

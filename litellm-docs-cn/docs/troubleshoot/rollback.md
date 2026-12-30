@@ -28,7 +28,7 @@ pg_dump -h <host> -U <user> -d <database> -F c -f litellm_backup_$(date +%Y%m%d_
 
 - **`LITELLM_SALT_KEY`**：回滚期间**不要**改动这个值。它用于加解密数据库中存储的 LLM API 密钥凭据，一旦改动，现有凭据将无法读取。参见[生产环境最佳实践](../proxy/prod#设置-salt-key)。
 - **`config.yaml`**：如果你为新版添加过专属配置项，旧版本可能无法识别。请检查配置，删除或注释掉由你正在回退的那个版本引入的配置项。
-- **`DISABLE_SCHEMA_UPDATE`**：如果你在 Pod 上使用了[Helm 迁移 PreSync 钩子](../proxy/prod#通过-helm-presync-钩子执行迁移)并设置了 `DISABLE_SCHEMA_UPDATE=true`，重启时迁移**不会**自动执行。你需要手动处理迁移清理（见第 5 步），或者基于旧版本的 chart 重新运行 PreSync 钩子。
+- **`DISABLE_SCHEMA_UPDATE`**：如果你在 Pod 上使用了[Helm 迁移 PreSync 钩子](https://docs.litellm.ai/docs/proxy/prod#通过-helm-presync-钩子执行迁移)并设置了 `DISABLE_SCHEMA_UPDATE=true`，重启时迁移**不会**自动执行。你需要手动处理迁移清理（见第 5 步），或者基于旧版本的 chart 重新运行 PreSync 钩子。
 
 ## 4. 回退应用版本
 

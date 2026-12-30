@@ -1,4 +1,12 @@
+---
+title: "LiteLLM 的 Firecrawl 搜索 API：搜索 + 抓取"
+sidebar_label: "Firecrawl Search"
+description: "把 Firecrawl 搜索接入 LiteLLM：在 Python SDK 中调用 search() 或在 AI 网关上调用 /v1/search，支持网页、新闻与图片来源，并抓取页面内容。"
+---
+
 # Firecrawl 搜索
+
+[Firecrawl](https://firecrawl.dev) 是一个网页搜索与抓取 API，可以返回每条结果的页面内容；LiteLLM 通过 Python SDK 中的一个 `search()` 调用与 AI 网关上的 `/v1/search` 端点将其暴露出来。
 
 **获取 API 密钥：** [https://firecrawl.dev](https://firecrawl.dev)
 

@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 搭配 IBM watsonx.ai 重排序"
+sidebar_label: "watsonx.ai 重排序"
+description: "在 SDK 或 AI 网关中，用 IBM watsonx.ai 的 ms-marco-minilm-l-12-v2 等交叉编码器模型重排序文档，可设置 top_n 与 return_documents。"
+---
+
 # watsonx.ai 重排序
 
 ## 概述

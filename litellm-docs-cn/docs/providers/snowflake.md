@@ -1,5 +1,7 @@
 ---
+title: "LiteLLM 搭配 Snowflake Cortex API：配置指南"
 sidebar_label: Snowflake Cortex
+description: "通过 `snowflake/` 前缀经 LiteLLM 调用 Snowflake Cortex 模型，使用 PAT 或 JWT 认证，支持流式输出、工具调用、thinking 与嵌入。"
 ---
 
 import Tabs from '@theme/Tabs';

@@ -1,8 +1,17 @@
+---
+keywords: [google grounding, vertex ai]
+title: "LiteLLM 搭配 Vertex AI Gemini API"
+sidebar_label: "Gemini Enterprise Agent Platform"
+description: "通过 `vertex_ai/` 前缀经 LiteLLM 调用 Gemini Enterprise Agent Platform（原 Vertex AI）上的 Gemini：GCP 认证、函数调用、thinking、缓存。"
+---
+
 import Image from '@theme/IdealImage';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
 # VertexAI [Gemini]
+
+Gemini Enterprise Agent Platform（原 Vertex AI）是 Google Cloud 旗下用于生成式 AI 的全托管平台；LiteLLM 通过 `vertex_ai/` 前缀与你的 GCP 凭据，在 Python SDK 或 AI 网关中调用其上的 Gemini。
 
 ## 概览
 
@@ -12,7 +21,8 @@ import TabItem from '@theme/TabItem';
 | LiteLLM 中的提供商路由 | `vertex_ai/` |
 | 提供商文档链接 | [Gemini Enterprise Agent Platform（原 Vertex AI）↗](https://cloud.google.com/products/gemini-enterprise-agent-platform) |
 | Base URL | 1. 区域端点<br/>`https://{vertex_location}-aiplatform.googleapis.com/`<br/>2. 全球端点（可用范围有限）<br/>`https://aiplatform.googleapis.com/`|
-| 支持的操作 | [`/chat/completions`](#使用示例), `/completions`, [`/embeddings`](#嵌入模型), [`/audio/speech`](/docs/providers/vertex_speech), [`/audio/transcriptions`](/docs/providers/vertex_transcription), [`/fine_tuning`](#微调-api), [`/batches`](/docs/providers/vertex_batch), [`/files`](/docs/providers/vertex_batch), `/images`, [`/rerank`](#rerank-api) |
+| 支持的操作 | [`/chat/completions`](#使用示例), `/completions`, [`/embeddings`](#嵌入模型), [`/audio/speech`](/docs/providers/vertex_speech), [`/audio/transcriptions`](/docs/providers/vertex_transcription), [`/fine_tuning`](#微调-api), [`/batches`](/docs/providers/vertex_batch), [`/files`](/docs/providers/vertex_batch), `/images`, [`/rerank`](#rerank-api), [`/decisions`, `/systemone`](https://docs.litellm.ai/docs/interactions#vertex-ai) |
+| 错误指南 | [429 RESOURCE_EXHAUSTED](https://docs.litellm.ai/docs/errors/vertex-ai/resource-exhausted), [403 PERMISSION_DENIED 与认证](https://docs.litellm.ai/docs/errors/vertex-ai/permission-denied), [400 INVALID_ARGUMENT](https://docs.litellm.ai/docs/errors/vertex-ai/invalid-argument), [404 NOT_FOUND](https://docs.litellm.ai/docs/errors/vertex-ai/not-found) |
 
 :::info[Vertex AI 现已更名为 Gemini Enterprise Agent Platform]
 Google 在 2026 年把 Vertex AI 更名为 Gemini Enterprise Agent Platform（简称 Agent Platform）。这次更名只涉及品牌：API 主机名（`{vertex_location}-aiplatform.googleapis.com`）、模型 ID、GCP 认证以及请求与响应结构都保持不变，因此 LiteLLM 继续以 `vertex_ai/` 作为提供商路由。你的 `model_list`、凭据、路由和成本追踪（cost tracking）都不需要任何改动。Google 的[更名对照表](https://docs.cloud.google.com/gemini-enterprise-agent-platform/vertex-ai-name-changes)把每个旧产品名映射到了对应的新名称。
@@ -33,7 +43,7 @@ Google 在 2026 年把 Vertex AI 更名为 Gemini Enterprise Agent Platform（�
 <br />
 <br />
 
-<a target="_blank" href="https://colab.research.google.com/github/BerriAI/litellm/blob/main/cookbook/liteLLM_VertextAI_Example.ipynb">
+<a target="_blank" href="https://colab.research.google.com/github/BerriAI/litellm/blob/89a6b5fbb26b632ef0faf633b0d3cf317d73deaa/cookbook/liteLLM_VertextAI_Example.ipynb">
   <img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/>
 </a>
 
@@ -155,7 +165,7 @@ print(completion(**data))
 
 ### **JSON Schema**
 
-从 v`1.40.1+` 起，LiteLLM 支持为 Vertex AI 上的 Gemini 模型（例如 `{{gemini_pro}}`）传入 `response_schema` 参数。对于原生不支持这一能力的模型，LiteLLM 会把 schema 以一段由用户控制的提示词附加到消息列表里。
+LiteLLM 支持为 Vertex AI 上的 Gemini 模型（例如 `{{gemini_pro}}`）传入 `response_schema` 参数 <SinceVersion v="1.40.1" />。对于原生不支持这一能力的模型，LiteLLM 会把 schema 以一段由用户控制的提示词附加到消息列表里。
 
 **响应 Schema**
 <Tabs>
@@ -992,6 +1002,30 @@ curl http://0.0.0.0:4000/v1/chat/completions \
 </TabItem>
 </Tabs>
 
+#### 思维签名与工具调用 id
+
+Vertex AI 上的 Gemini 会随工具调用一起返回思维签名，LiteLLM 的处理方式与 Gemini API 相同。默认情况下，携带签名的工具调用，其 id 会容纳整个签名，形如 `call_123__thought__<thought-signature>`，通常长达数百个字符。对限制 id 长度的客户端，可在部署上或按请求设置 `thought_signature_in_tool_call_id: false` <SinceVersion v="1.109.0" />。此时 id 会变短，例如 `call_467312`，签名只出现在该工具调用的 `provider_specific_fields.thought_signature` 中。
+
+```yaml
+model_list:
+  - model_name: {{gemini_flash}}
+    litellm_params:
+      model: vertex_ai/{{gemini_flash}}
+      vertex_project: "project-id"
+      vertex_location: "global"
+      thought_signature_in_tool_call_id: false
+```
+
+[缩短工具调用 id](/docs/providers/gemini#缩短工具调用-id)介绍了按请求设置的方式、取值错误时的行为，以及下一轮对话中签名如何回传给模型。
+
+### **长输出**
+
+在会以 `continuationToken` 结束请求的模型（如 Gemini 4 Argon）上，LiteLLM 会带着该 token 重发请求，直到答案完成或 `max_tokens` 用尽，因此 `max_tokens` 可以超过 Google 的单次请求上限。[长输出](https://docs.litellm.ai/blog/gemini-4-argon#long-outputs)介绍了它的工作方式、报告的用量以及所需的超时设置。
+
+不带输出上限的请求只发送一次，并停在 Google 自身的单次请求上限上。从 v1.108.0 起，可把环境变量 `LITELLM_GEMINI_DEFAULT_MAX_OUTPUT_TOKENS` 设为一个整数，为这类请求提供输出预算。它作用于经代理或 Python SDK 发起的对话补全、文本补全与 Responses API 请求，从不作用于 `/v1/messages`（后者要求显式 `max_tokens`）。LiteLLM 会把该预算钳制在成本映射中该模型的 `max_output_tokens` 之内，且请求本身携带的输出上限优先。以下情况不适用：成本映射未列为对话模型的模型（如图像模型）；成本映射 `supported_output_modalities` 不含 text 的模型；`modalities` 要求 text 以外内容的请求；用 `continuation_token` 续接的请求；以及 `vertex_ai/` 模型上的原生 `:generateContent` 路由。取值过大会让非流式请求运行与答案等长的时间，因此长答案请用流式，或调高客户端超时。[环境变量参考](/docs/proxy/config_settings#环境变量参考)列出了每一种情况。
+
+成本映射中的 `supports_continuation: true` 标记一个能以 `continuationToken` 结束请求的模型 <SinceVersion v="1.110.0" />。`gemini/gemini-4-argon`、`vertex_ai/gemini-4-argon` 和 `vertex_ai/gemini-4-argon-cyber-permissive` 已设置该标记。发送请求前可用 `litellm.supports_continuation("vertex_ai/gemini-4-argon")` 或 `litellm.get_model_info("vertex_ai/gemini-4-argon")["supports_continuation"]` 读取，也可通过代理在 `GET /model/info` 和 `GET /v1/model/info` 上读取（每个部署的 `model_info` 都带该字段）；在 `GET /model_group/info` 上，只要模型组内任一部署支持，组就会报告 `true`。对成本映射未标记的模型，`get_model_info` 和 `/model/info` 返回 `None`（`null`），因此请判断是否为 `true` 而不是 `false`。部署在 `config.yaml` 或管理界面（Admin UI）中自带的 `model_info` 只覆盖该部署的成本映射值，成本映射尚未标记的模型可在那里设置 `supports_continuation: true`。该标记只说明模型的能力，不会开启或关闭续接。无论标记如何，LiteLLM 只在有输出上限（来自 `max_tokens` 或 `LITELLM_GEMINI_DEFAULT_MAX_OUTPUT_TOKENS`）且只要一个选项（`n` 为 1）时才重发请求。某次答案是否被截断仍以响应为准：在 `/chat/completions` 上，该答案以 `finish_reason: "length"` 结束并携带 `provider_specific_fields.continuation_token`，[长输出](https://docs.litellm.ai/blog/gemini-4-argon#long-outputs)展示了如何把它传回以继续生成。
+
 
 ### **上下文缓存**
 
@@ -1771,12 +1805,20 @@ LiteLLM 会根据响应中的 `usageMetadata.trafficType`，自动按正确的�
 | Vertex AI `trafficType` | LiteLLM `service_tier` | 适用定价 |
 |-------------------------|-------------------------|-----------------|
 | `ON_DEMAND_PRIORITY` | `priority` | PayGo / 优先级定价（`input_cost_per_token_priority`、`output_cost_per_token_priority`） |
-| `ON_DEMAND` | standard | 默认按量定价 |
+| `ON_DEMAND` | `default` | 默认按量定价 |
+| `ON_DEMAND_FLEX` | `flex` | Flex 定价 |
 | `FLEX` / `BATCH` | `flex` | 批处理 / flex 定价 |
+| `PROVISIONED_THROUGHPUT` 或其他任何值 | `default` | 默认按量定价 |
 
 使用 [Vertex AI PayGo](https://cloud.google.com/vertex-ai/generative-ai/pricing)（按量优先）或批处理负载时，LiteLLM 会从响应中读取 `trafficType`，并按[模型成本表](https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json)中匹配的单 token 成本计费。无需任何配置，标准请求与 PayGo 请求的花费追踪都能正常工作。
 
+要请求 Priority 或 Flex PayGo，传入 `service_tier="priority"` 或 `service_tier="flex"`，LiteLLM 会把它作为 `X-Vertex-AI-LLM-Shared-Request-Type` 请求头发送 <SinceVersion v="1.112.0" />。全部取值见 [Gemini `service_tier` 文档](../providers/gemini.md#用法---service_tier)。
+
 通用的成本追踪配置见[花费追踪（Spend Tracking）](../proxy/cost_tracking.md)。
+
+## Interactions API 与深度研究（Deep Research）
+
+`vertex_ai` 部署在 `/v1beta/interactions` 上原生提供 Google 的 Interactions API，包括作为后台任务的 `deep-research-preview-04-2026` 智能体。请为该智能体单独建一个部署，其 `model` 就是该智能体，然后把该部署的模型组作为 `model`、把该智能体作为 `agent` 发送。要通过代理轮询、取消或删除任务，请把创建响应中 `x-litellm-model-id` 请求头里的部署 ID（或创建时所用的模型组）作为 `model` 查询参数或 `x-litellm-model` 请求头发送。配置、请求与成本追踪细节见 [Vertex AI 上的 Interactions](https://docs.litellm.ai/docs/interactions#vertex-ai)。
 
 ## Private Service Connect（PSC）端点
 
@@ -1926,7 +1968,7 @@ curl --location 'https://0.0.0.0:4000/v1/chat/completions' \
 
 #### 使用 Gemini Pro Vision
 
-以与 OpenAI [`gpt-4-vision`](https://docs.litellm.ai/docs/providers/openai#openai-vision-models) 相同的输入/输出格式调用 `{{gemini_pro}}`
+以与 [OpenAI 视觉模型](https://docs.litellm.ai/docs/providers/openai#openai-vision-models)相同的输入/输出格式调用 `{{gemini_pro}}`
 
 LiteLLM 支持通过 `url` 传入以下图片类型
 - 使用 Cloud Storage URI 的图片 - gs://cloud-samples-data/generative-ai/image/boats.jpeg
@@ -2299,7 +2341,7 @@ curl http://0.0.0.0:4000/v1/chat/completions \
 
 LiteLLM 支持通过 url 传入以下文件类型。
 
-对 VertexAI 使用 `file` 消息类型的功能自 v1.65.1+ 起正式可用。
+对 VertexAI 使用 `file` 消息类型 <SinceVersion v="1.65.1" />
 
 ```
 Files with Cloud Storage URIs - gs://cloud-samples-data/generative-ai/image/boats.jpeg
@@ -2554,7 +2596,7 @@ print(response)
 
 ### 支持的 OpenAI（统一）参数
 
-| [参数](../embedding/supported_embedding.md#litellmembedding-的输入参数) | 类型 | [Vertex 对应参数](https://cloud.google.com/vertex-ai/generative-ai/docs/model-reference/text-embeddings-api) |
+| [参数](https://docs.litellm.ai/docs/embedding/supported_embedding#litellmembedding-的输入参数) | 类型 | [Vertex 对应参数](https://cloud.google.com/vertex-ai/generative-ai/docs/model-reference/text-embeddings-api) |
 |-------|-------------|--------------------|
 | `input` | **string or List[string]** | `instances` |
 | `dimensions` | **int** | `output_dimensionality` |
@@ -2991,6 +3033,8 @@ print(response)
 
 ### 用法
 
+Vertex AI 只在 `us` 与 `eu` 多区域位置微调 Gemini 3 模型，因此请把 `vertex_location` 设为其中之一。
+
 #### 1. 在 config.yaml 中添加 `finetune_settings`
 ```yaml
 model_list:
@@ -3004,7 +3048,7 @@ model_list:
 finetune_settings:
   - custom_llm_provider: "vertex_ai"
     vertex_project: "adroit-crow-413218"
-    vertex_location: "us-central1"
+    vertex_location: "us"
     vertex_credentials: "/Users/ishaanjaffer/Downloads/adroit-crow-413218-a956eef1a2a8.json"
 ```
 
@@ -3016,8 +3060,8 @@ finetune_settings:
 ```python
 ft_job = await client.fine_tuning.jobs.create(
     model="{{gemini_flash}}",                  # Vertex model you want to fine-tune
-    training_file="gs://cloud-samples-data/ai-platform/generative_ai/sft_train_data.jsonl",                 # file_id from create file response
-    extra_headers={"custom-llm-provider": "vertex_ai"}, # tell litellm proxy which provider to use
+    training_file="gs://cloud-samples-data/ai-platform/generative_ai/gemini/text/sft_train_data.jsonl",                 # file_id from create file response
+    extra_body={"custom_llm_provider": "vertex_ai"}, # tell litellm proxy which provider to use
 )
 ```
 </TabItem>
@@ -3028,10 +3072,10 @@ ft_job = await client.fine_tuning.jobs.create(
 curl http://localhost:4000/v1/fine_tuning/jobs \
     -H "Content-Type: application/json" \
     -H "Authorization: Bearer $LITELLM_API_KEY" \
-    -H "custom-llm-provider: vertex_ai" \
     -d '{
     "model": "{{gemini_flash}}",
-    "training_file": "gs://cloud-samples-data/ai-platform/generative_ai/sft_train_data.jsonl"
+    "training_file": "gs://cloud-samples-data/ai-platform/generative_ai/gemini/text/sft_train_data.jsonl",
+    "custom_llm_provider": "vertex_ai"
     }'
 ```
 </TabItem>
@@ -3051,13 +3095,13 @@ curl http://localhost:4000/v1/fine_tuning/jobs \
 
 ft_job = client.fine_tuning.jobs.create(
     model="{{gemini_flash}}",                  # Vertex model you want to fine-tune
-    training_file="gs://cloud-samples-data/ai-platform/generative_ai/sft_train_data.jsonl",                 # file_id from create file response
+    training_file="gs://cloud-samples-data/ai-platform/generative_ai/gemini/text/sft_train_data.jsonl",                 # file_id from create file response
     hyperparameters={
         "n_epochs": 3,                      # epoch_count on Vertex
         "learning_rate_multiplier": 0.1,    # learning_rate_multiplier on Vertex
         "adapter_size": "ADAPTER_SIZE_ONE"  # type: ignore, vertex specific hyperparameter
     },
-    extra_headers={"custom-llm-provider": "vertex_ai"},
+    extra_body={"custom_llm_provider": "vertex_ai"},
 )
 ```
 </TabItem>
@@ -3068,10 +3112,10 @@ ft_job = client.fine_tuning.jobs.create(
 curl http://localhost:4000/v1/fine_tuning/jobs \
     -H "Content-Type: application/json" \
     -H "Authorization: Bearer $LITELLM_API_KEY" \
-    -H "custom-llm-provider: vertex_ai" \
     -d '{
     "model": "{{gemini_flash}}",
-    "training_file": "gs://cloud-samples-data/ai-platform/generative_ai/sft_train_data.jsonl",
+    "training_file": "gs://cloud-samples-data/ai-platform/generative_ai/gemini/text/sft_train_data.jsonl",
+    "custom_llm_provider": "vertex_ai",
     "hyperparameters": {
         "n_epochs": 3,
         "learning_rate_multiplier": 0.1,
@@ -3113,6 +3157,89 @@ Google 允许你在 `generateContent` 和 `streamGenerateContent` 调用中附�
     }
 }
 ```
+
+### 按密钥、团队、组织与项目身份标记请求
+
+代理可以代你从发起调用的虚拟密钥（virtual key）中提取标签，让 Cloud Billing 按密钥、团队、组织和项目拆分 Vertex AI 成本，覆盖本节末尾列出的路由，客户端无需任何改动 <SinceVersion v="1.111.0" />。该功能默认关闭。在 `litellm_settings` 下列出要发送的字段：
+
+```yaml
+litellm_settings:
+  vertex_request_label_fields:
+    - user_api_key_alias
+    - user_api_key_team_alias
+    - user_api_key_org_alias
+    - user_api_key_project_alias
+    - spend_logs_metadata
+```
+
+在这份配置下，用密钥 `chargeback` 发出的请求，若该密钥属于团队 `AI Platform`、组织 `ml-org`、项目 `support-bot`，且密钥元数据把 `spend_logs_metadata` 设为 `{"cost-center": "cc-1234"}`，到达 Vertex AI 时会带上这些标签：
+
+```json
+{
+    "user_api_key_alias": "chargeback",
+    "user_api_key_team_alias": "ai_platform",
+    "user_api_key_org_alias": "ml-org",
+    "user_api_key_project_alias": "support-bot",
+    "cost-center": "cc-1234"
+}
+```
+
+| 字段 | 标签值 |
+|-------|-------------|
+| `user_api_key_alias` | 虚拟密钥的别名 |
+| `user_api_key_team_id`、`user_api_key_team_alias` | 密钥所属的团队 |
+| `user_api_key_org_id`、`user_api_key_org_alias` | 密钥所属的组织 |
+| `user_api_key_project_id`、`user_api_key_project_alias` | 密钥所属的项目 |
+| `spend_logs_metadata` | 请求的 [`spend_logs_metadata`](../proxy/cost_tracking.md#自定义花费日志元数据) 中的每一对文本值 |
+
+某个字段在请求上没有值时（例如密钥不属于任何团队时的 `user_api_key_team_alias`）会被省略；被设为空字符串的字段则带着空值发送。[Bedrock 身份字段列表](./bedrock.md#从代理转发密钥团队与组织标识)中的其他文本类 `user_api_key_*` 字段同样可用，但作为标签效果不佳。`user_api_key_hash` 会被截断到 63 个字符，因此不再与花费日志对应；邮箱与路由中的 `@`、`.`、`/` 会替换成 `_`；而 `user_api_key_end_user_id` 这类按用户区分的 id 会撞到下文的 Google 取值上限。此外，`user_api_key_end_user_id` 本身由调用方通过 `user` 字段设置，并非由代理担保的身份。`spend_logs_metadata` 是添加自有维度（如成本中心）的方式：在密钥或团队的 `metadata` 中设置一次，LiteLLM 就会把它合并进用该密钥发出的每个请求；请求上直接传的值优先于密钥与团队的默认值。
+
+Vertex AI 会先按你列出的顺序拿到身份标签，再拿到上方[标签](#标签)一节中调用方的标签，然后是 `spend_logs_metadata` 键值对。若其中有相同键，排在前面的胜出。LiteLLM 最多发送 64 个标签（Vertex AI 对 Google 模型可接受的上限），在 Claude 与 Mistral 上最多 32 个（这些标签放进 `X-Vertex-AI-Labels` 请求头）。身份标签总能占到一个位置。在 Claude 与 Mistral 上，调用方的标签只来自 `/chat/completions` 上的 `labels` 字段，或调用方发送的 `X-Vertex-AI-Labels` 请求头；在 `/v1/messages` 上则只来自该请求头。Claude 还会发送你在[从请求元数据标记 Claude 请求](#从请求元数据标记-claude-请求)中列出的 `metadata` 键，而 Mistral 从不从 `metadata` 取标签。调用方可以在请求体的 `extra_headers` 中携带该请求头，或在代理转发客户端请求头时作为 HTTP 请求头发送（在 `general_settings` 下设置 `forward_client_headers_to_llm_api: true`，或在 `litellm_settings.model_group_settings.forward_client_headers_to_llm_api` 下列出该模型组）。请求头与 `labels` 字段同时到达时，请求头优先于 `labels` 字段。
+
+该设置开启期间，以任意大小写形式以 `user_api_key_` 开头的键都为代理保留，因此调用方带有这种键的标签或 `spend_logs_metadata` 键值对会被丢弃，调用方无法借标签伪造身份。只有身份标签受到这种保护。调用方仍可以通过发送自己的 `spend_logs_metadata` 或同键标签来替换 `cost-center` 这类 `spend_logs_metadata` 标签，因此做不容调用方更改的计费分摊（chargeback）时，请使用团队或项目身份标签。在 Claude 与 Mistral 上，LiteLLM 会把调用方的 `X-Vertex-AI-Labels` 请求头当作它的标签读取，并以自己的请求头取而代之。不是 base64 编码 JSON 的请求头会被丢弃，LiteLLM 改用调用方的 `labels` 字段。在 LiteLLM 添加标签的其他所有场景中，标签都放进请求体，并丢弃调用方的 `X-Vertex-AI-Labels` 请求头，因此该请求头无法把伪造的身份标签带进 Vertex AI。
+
+身份与 `spend_logs_metadata` 文本会转为小写，除字母、数字、`_`、`-` 之外的每个字符都会变成 `_`（包括写成独立字符的声调与元音附加符号，以及 `ʰ` 这类修饰字母），并截断到 63 个字符，因此 `AI Platform` 这样的团队别名会变成合法的标签值 `ai_platform`。转换后不以字母开头的 `spend_logs_metadata` 键会被丢弃。仅在大小写或这些字符上有差异的两个别名（如 `AI Platform` 与 `ai.platform`）会共享同一个标签值，因此当团队确切名称很重要时请同时列出 `user_api_key_team_id`。调用方自己的标签按原样发送，与该设置关闭时一样。
+
+Google 在结算账号的生命周期内为每个标签键最多保留 1,000 个不同取值，超过后可能不做通知就丢弃该键，因此请不要把按请求区分的 id 放进 `spend_logs_metadata` 和调用方标签。拥有超过 1,000 个虚拟密钥的代理在 `user_api_key_alias` 上也会触及该上限，请改为列出团队、组织或项目字段。标签只在按量付费请求上进入 Cloud Billing。Google 按标签计费的端点是：Gemini 的 `generateContent`、`streamGenerateContent` 与 `interactions.create`，Claude 与 Mistral 等合作模型的 `rawPredict` 与 `streamRawPredict`，仅 Imagen 用的 `predict`，以及 Veo 用的 `predictLongRunning`；因此 Vertex AI 会忽略 LiteLLM 随文本与多模态嵌入发送的标签，它们不会出现在 Cloud Billing 中。Google 没有说明送往 Discovery Engine 排序 API 的重排序标签或批处理任务标签是否会出现在那里。
+
+该设置覆盖 Gemini、Claude 与 Mistral（含 Codestral）上的 `/chat/completions`、`/v1/messages`、`/v1/responses` 与 `/v1/completions`，Google GenAI 的 `generateContent` 与 `streamGenerateContent` 路由，Interactions API，文本与多模态嵌入，图像生成与图像编辑，Veo 视频生成，Gemini 语音转写，重排序，批处理，以及 `/vertex_ai` 透传路由，不覆盖其他路由。在透传上，LiteLLM 只标记 POST 请求。它把标签加进 `generateContent`、`streamGenerateContent`、`predict`、`predictLongRunning` 与批处理任务创建的请求体，以及 Claude 与 Mistral 的 `rawPredict`、`streamRawPredict` 的 `X-Vertex-AI-Labels` 请求头——调用方在请求体中发送的 `labels` 也会移进该请求头。对其他已经带有标签的透传 POST 请求体，它也会重写其中的标签，因此调用方无法在那里伪造身份。其他合作模型与自定义端点上的 `rawPredict`、`streamRawPredict`，以及 `PATCH`、`PUT` 请求，都按调用方发送的原样发出。批处理任务的标签只来自代理，绝不来自随批处理请求发送的 `metadata`。其余所有 Vertex AI 路由上的请求都不带身份标签，包括 AI21、Llama 等其他合作模型，Gemma 与 Model Garden 对话模型，Agent Engine、RAG Engine 与向量存储，微调，Chirp 语音转写、语音与实时，以及 `gemini-embedding-2`。
+
+### 从请求元数据标记 Claude 请求
+
+Gemini 会按[用法](#用法)所述，把请求 `metadata` 中的每一对文本值都变成标签。Claude 不这么做，因为客户端的 `metadata` 里可能包含不该进入 Cloud Billing 的文本。作为替代，请在 `vertex_request_label_fields` 中与身份字段一起列出允许 Claude 发送的 `metadata` 键 <SinceVersion v="1.115.0" />：
+
+```yaml
+litellm_settings:
+  vertex_request_label_fields:
+    - user_api_key_team_alias
+    - team
+    - env
+```
+
+在这份配置下，用属于团队 `AI Platform` 的密钥发出如下请求：
+
+```bash
+curl http://localhost:4000/v1/chat/completions \
+  -H "Authorization: Bearer $LITELLM_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "vertex-claude",
+    "messages": [{"role": "user", "content": "hi"}],
+    "metadata": {"team": "Triage", "env": "prod", "customer_email": "jane@example.com"}
+  }'
+```
+
+到达 Vertex AI 时会带上这个 `X-Vertex-AI-Labels` 请求头（解码后所示）：
+
+```json
+{"user_api_key_team_alias": "ai_platform", "team": "triage", "env": "prod"}
+```
+
+`customer_email` 不在清单里，所以不会被发送。用 Python SDK 时，只需把这些键值对放进 `metadata={"requester_metadata": {...}}`。
+
+LiteLLM 会按客户端实际发送的 `metadata` 键精确匹配清单中的每个名称，因此 `Team` 与 `team` 是两个独立条目。这些标签随后经历与身份标签相同的改写，且每个键/值截断到 128 字节（若标签会违反 Google 的规则，Claude 会返回 400）。这些标签排在身份标签与 `spend_logs_metadata` 标签之后，按你列出的顺序占用 32 个位置中的剩余名额。LiteLLM 自己的 id（如 `session_id`、`trace_id`、`litellm_call_id`）、日志集成读取的按调用区分的 id（如 `run_id`、`span_id`）、`user_ip` 或 `requester_ip_address` 中的终端用户 IP，以及以 `user_api_key_` 开头的键，即使被列出也绝不会成为 Claude 标签。`labels` 字段或调用方设置的 `X-Vertex-AI-Labels` 请求头会取代 `metadata` 标签；在 `additional_drop_params` 中含有 `labels` 的部署则不会从 `metadata` 发送任何标签。`/v1/messages` 上的 Claude 请求不会发送 `metadata` 标签。
+
+列出任何一个 `metadata` 键都会开启该设置，因此也会影响上一节中的其他路由。Gemini 对话、嵌入与重排序都会发送 `metadata` 中的每一对文本值。Gemini 图像生成、多模态嵌入与 Google GenAI 路由同样会发送（只要该设置开启就会发送）。
 
 
 
@@ -3164,7 +3291,7 @@ def load_vertex_ai_credentials():
 
 :::info
 
-想在 Google Cloud Run 上部署 LiteLLM？教程见[这里](https://docs.litellm.ai/docs/proxy/deploy#deploy-with-terraform-aws-and-gcp)
+[使用 Terraform 在 Google Cloud Run 上部署 LiteLLM](../proxy/deploy/terraform.md#gcp)。
 
 :::
 

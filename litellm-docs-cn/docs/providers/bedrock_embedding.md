@@ -1,3 +1,9 @@
+---
+title: "通过 LiteLLM 创建 Bedrock 嵌入"
+sidebar_label: "Bedrock 嵌入"
+description: "通过 LiteLLM 使用 AWS Bedrock 模型创建嵌入，包括 TwelveLabs Marengo 与 Amazon Nova 多模态嵌入，视频可异步调用。"
+---
+
 # Bedrock 嵌入
 
 ## 支持的嵌入模型

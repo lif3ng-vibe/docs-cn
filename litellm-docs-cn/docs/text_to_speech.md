@@ -28,7 +28,7 @@ os.environ["OPENAI_API_KEY"] = "sk-.."
 
 speech_file_path = Path(__file__).parent / "speech.mp3"
 response = speech(
-        model="openai/tts-1",
+        model="openai/tts-1-1106",
         voice="alloy",
         input="the quick brown fox jumped over the lazy dogs",
     )
@@ -47,7 +47,7 @@ os.environ["OPENAI_API_KEY"] = "sk-.."
 async def test_async_speech(): 
     speech_file_path = Path(__file__).parent / "speech.mp3"
     response = await aspeech(
-            model="openai/tts-1",
+            model="openai/tts-1-1106",
             voice="alloy",
             input="the quick brown fox jumped over the lazy dogs",
             api_base=None,
@@ -73,7 +73,7 @@ curl http://0.0.0.0:4000/v1/audio/speech \
   -H "Authorization: Bearer $LITELLM_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "tts-1",
+    "model": "tts-1-1106",
     "input": "The quick brown fox jumped over the lazy dog.",
     "voice": "alloy"
   }' \
@@ -83,9 +83,9 @@ curl http://0.0.0.0:4000/v1/audio/speech \
 **配置**
 
 ```bash
-- model_name: tts
+- model_name: tts-1-1106
   litellm_params:
-    model: openai/tts-1
+    model: openai/tts-1-1106
     api_key: os.environ/OPENAI_API_KEY
 ```
 
@@ -99,6 +99,7 @@ litellm --config /path/to/config.yaml
 | 提供商    | 用法链接      |
 |-------------|--------------------|
 | OpenAI      |   [用法](#快速上手)                 |
+| OpenRouter  |   [用法](./providers/openrouter.md#图像生成) |
 | Azure OpenAI|   [用法](/docs/providers/azure/azure_speech)                 |
 | Azure AI Speech Service（AVA）|   [用法](../docs/providers/azure_ai_speech)                 |
 | AWS Polly   |   [用法](#aws-polly-文本转语音)                 |
@@ -195,7 +196,7 @@ curl http://0.0.0.0:4000/v1/audio/speech \
   --output gemini_speech.mp3
 ```
 
-从 v1.107.0 起，`alloy` 这类 OpenAI 音色名称会映射到 Gemini 的预置音色（`alloy` 对应 `Kore`）。如果想直接指定，可以传入 `Kore`、`Puck` 这类 Gemini 音色名称；完整映射见 [Gemini 提供商文档](./providers/gemini#音色名称)。
+从 v1.107.0 起，`alloy` 这类 OpenAI 音色名称会映射到 Gemini 的预置音色（`alloy` 对应 `Kore`）。如果想直接指定，可以传入 `Kore`、`Puck` 这类 Gemini 音色名称；完整映射见 [Gemini 提供商文档](https://docs.litellm.ai/docs/providers/gemini#音色名称)。
 
 ### Vertex AI 文本转语音
 
@@ -255,32 +256,3 @@ curl http://0.0.0.0:4000/v1/audio/speech \
 AWS Polly 提供神经和标准两种文本转语音引擎，支持多种音色与语言。
 
 详细用法示例参见 [AWS Polly 提供商文档](../docs/providers/aws_polly)。
-
-## ✨ 企业版 LiteLLM 代理：设置最大请求文件大小
-
-需要限制发送到 `audio/transcriptions` 的请求文件大小时，可以使用这一功能。
-
-```yaml
-- model_name: whisper
-  litellm_params:
-    model: whisper-1
-    api_key: sk-*******
-    max_file_size_mb: 0.00001 # 👈 max file size in MB  (Set this intentionally very small for testing)
-  model_info:
-    mode: audio_transcription
-```
-
-用一个有效文件发起测试请求
-```shell
-curl --location 'http://localhost:4000/v1/audio/transcriptions' \
---header "Authorization: Bearer $LITELLM_API_KEY" \
---form 'file=@"/Users/ishaanjaffer/Github/litellm/tests/gettysburg.wav"' \
---form 'model="whisper"'
-```
-
-
-预期会看到如下响应
-
-```shell
-{"error":{"message":"File size is too large. Please check your file size. Passed file size: 0.7392807006835938 MB. Max file size: 0.0001 MB","type":"bad_request","param":"file","code":500}}%  
-```

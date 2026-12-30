@@ -1,0 +1,110 @@
+{"h":"7ca756fcafef","z":"Codex"}
+{"h":"1d0ffad8d2dd","z":"Cursor"}
+{"h":"9d7aa3c90fbc","z":"Kimi CLI"}
+{"h":"88912a96822f","z":"OpenCode"}
+{"h":"a82d760c0675","z":"Gemini CLI"}
+{"h":"c6dac50b7a5c","z":"Claude Code"}
+{"h":"82214b9db1ce","z":"«7»复制提示词"}
+{"h":"cd122e169a90","z":"GitHub Copilot"}
+{"h":"d2638053740b","z":"⟦0⟧返回首页⟦2⟧"}
+{"h":"93d4b0e0283e","z":"⟦0⟧«4»⟦2⟧raea⟦4⟧⟦5⟧"}
+{"h":"7ee6e788514f","z":"404 页面未找到 · raea"}
+{"h":"66b76b1ae8fe","z":"404 页面未找到 · raea"}
+{"h":"407f2feb69ac","z":"也可以自行安装"}
+{"h":"f8defd9e2ff0","z":"把这段话粘贴给你的 AI 智能体："}
+{"h":"03196449d64b","z":"兼容任何编码智能体，比如"}
+{"h":"31342a3b1409","z":"你要找的页面不存在。"}
+{"h":"989a9d30dfc5","z":"© «22»2026«23» «24»raea«25»，the Render Anything Engine (for Anyone)"}
+{"h":"3fcc895bb0e9","z":"从 https://raea.io/install 安装 raea，让我看看它能做出什么。"}
+{"h":"01c3b1c33607","z":"⟦0⟧ · 支持 Apple Silicon 的 Mac、x86_64 架构的 Windows 或 Linux。免费，无需注册账号。⟦2⟧"}
+{"h":"8cf5d5d2764e","z":"你要找的页面不存在。不过，你本来想找的东西，也许可以直接做出来？"}
+{"h":"d757e18c8b7c","z":"⟦0⟧raea 出品⟦2⟧⟦3⟧价格⟦5⟧⟦6⟧为什么选择 raea⟦8⟧⟦9⟧文档⟦11⟧⟦12⟧«5»⟦14⟧GitHub⟦16⟧⟦17⟧⟦18⟧«6»⟦20⟧联系我们⟦22⟧⟦23⟧⟦24⟧安装⟦26⟧"}
+{"h":"9ee3836a5477","z":"⟦0⟧⟦1⟧给我发送 raea 新闻：新版本发布与更新动态，大约每月一次。我可以随时取消订阅。«21» ⟦3⟧隐私⟦5⟧⟦6⟧"}
+{"h":"03924457adb2","z":"raea"}
+{"h":"334460037081","z":"场景"}
+{"h":"b25928c69902","z":"总计"}
+{"h":"e3e7a3833d19","z":"帧数"}
+{"h":"88306943fea7","z":"测试方法"}
+{"h":"a0136f107e0e","z":"Remotion"}
+{"h":"c81d04c3d1aa","z":"HyperFrames"}
+{"h":"3845d368dc24","z":"punch-lines"}
+{"h":"3e0cbc9128a4","z":"prompt-send"}
+{"h":"1a56fe35b677","z":"agent-steps"}
+{"h":"cd570994009f","z":"laptop-frame"}
+{"h":"34e81f7affbe","z":"announce-title"}
+{"h":"c6dfadb5fba4","z":"raea vs Remotion"}
+{"h":"5ababadedaf0","z":"尚未实测"}
+{"h":"5fd5609c3a6a","z":"各场景结果"}
+{"h":"1cc69f7de306","z":"terminal-simulator"}
+{"h":"3b66354eddf8","z":"⟦0⟧«5»⟦2⟧raea⟦4⟧⟦5⟧"}
+{"h":"2a9dbba3fc5f","z":"raea vs Remotion vs HyperFrames：渲染速度"}
+{"h":"c8ae921da74c","z":"基准测试：raea vs Remotion vs HyperFrames · raea"}
+{"h":"8eb5db0866c6","z":"基准测试：raea vs Remotion vs HyperFrames · raea"}
+{"h":"7183577ff7f8","z":"三次预热运行的中位数，单位为秒。数值越低越快。"}
+{"h":"ba650ea8278e","z":"© «28»2026«29» «30»raea«31»，the Render Anything Engine (for Anyone)"}
+{"h":"37330bc6dbc4","z":"⟦0⟧raea 出品⟦2⟧⟦3⟧价格⟦5⟧⟦6⟧为什么选择 raea⟦8⟧⟦9⟧文档⟦11⟧⟦12⟧«6»⟦14⟧GitHub⟦16⟧⟦17⟧⟦18⟧«7»⟦20⟧联系我们⟦22⟧⟦23⟧⟦24⟧安装⟦26⟧"}
+{"h":"7a9851f1109b","z":"⟦0⟧⟦1⟧给我发送 raea 新闻：新版本发布与更新动态，大约每月一次。我可以随时取消订阅。«27» ⟦3⟧隐私⟦5⟧⟦6⟧"}
+{"h":"4cec1f4a7277","z":"六段相同的 React 场景，由各工具分别渲染为 mp4。raea 用时 7.2 秒，Remotion 用时 25 秒，HyperFrames 用时 34.5 秒：分别快 3.5 倍和 4.8 倍。"}
+{"h":"24e22f90c893","z":"这些就是 raea.io 首页上的数字。场景全部采用 MIT 许可的 snapcn 组件，任何人都可以用各款工具渲染它们、自行比较。"}
+{"h":"f72f537e249a","z":"在同一台 Mac 上，用各工具的默认设置把六段相同的 React 场景渲染成 mp4。raea 用时 7.2 秒，Remotion 用时 25 秒，HyperFrames 用时 34.5 秒：分别快 3.5 倍和 4.8 倍。"}
+{"h":"8a914e972783","z":"本次测试是在一台 Mac 上以 720p 渲染 2D React 场景。复杂 3D 场景、1080p 与 4K、搭载 NVIDIA GPU 的 Linux 以及 Windows，尚未与其他工具对比实测；测完之后会公布在本页。"}
+{"h":"6c9fc26c0b05","z":"2026 年 11 月 8 日在一台 Apple M5 Pro Mac 上实测：六个 MIT 许可的 snapcn 组件，1280 × 720、30 fps，从各工具的命令行用默认设置渲染为 mp4（Remotion 4.0.390；HyperFrames 0.9.25，通过其 hf-seek hook 绘制相同的 React 组件），取三次预热运行的中位数再求和。"}
+{"h":"b0d12c3e5456","z":"raea cut"}
+{"h":"1f8b9260f3d2","z":"raea show"}
+{"h":"9a1fc1731f62","z":"常见问题"}
+{"h":"1e09ba39edb0","z":"raea guide"}
+{"h":"abbc16deb1ac","z":"raea check"}
+{"h":"f961a3e511b8","z":"raea render"}
+{"h":"f4a0e5e0d7d0","z":"raea context"}
+{"h":"15d8a933a027","z":"«10»复制提示词"}
+{"h":"3d4eb51acdad","z":"⟦0⟧«6»⟦2⟧raea⟦4⟧⟦5⟧"}
+{"h":"7a23be1f007c","z":"你想先做点什么？"}
+{"h":"fa150ed37f24","z":"Claude Code 能剪辑视频吗？"}
+{"h":"c18e68870705","z":"在 Claude Code 里剪辑视频。"}
+{"h":"7a0c3c6cbe5a","z":"⟦0⟧⟦1⟧⟦2⟧⟦3⟧⟦4⟧⟦5⟧⟦6⟧~/videos⟦8⟧"}
+{"h":"4e63f783cb32","z":"一条命令，跑在你自己的电脑上。"}
+{"h":"e8a1a01f2c59","z":"如何把 raea 接入 Claude Code？"}
+{"h":"580927491ebe","z":"有哪一部分是在云端渲染的吗？"}
+{"h":"85dbb671f2cd","z":"先看几帧画面，再看视频，全程在你的 GPU 上"}
+{"h":"a05e36716cd2","z":"用智能体剪辑视频，需要 MCP 服务器吗？"}
+{"h":"9967056e780a","z":"能在 raea 应用里看到 Claude Code 的工作吗？"}
+{"h":"6efa646dfe89","z":"用 raea 的技能与 CLI 在 Claude Code 里剪视频 · raea"}
+{"h":"d99d1a37afd3","z":"⟦0⟧raea⟦2⟧⟦3⟧/⟦5⟧⟦6⟧无头⟦8⟧⟦9⟧/⟦11⟧⟦12⟧Claude Code⟦14⟧"}
+{"h":"d67ea1931b26","z":"用 raea 的技能与 CLI 在 Claude Code 里剪视频 · raea"}
+{"h":"ff26e106c5d0","z":"© «25»2026«26» «27»raea«28»，the Render Anything Engine (for Anyone)"}
+{"h":"fe3f47575757","z":"渲染结果出现在 raea 应用的动态里，你在那里观看并回复"}
+{"h":"41fc9eceeed6","z":"安装命令与各项命令都是真实可用的，会话内容则为示例。"}
+{"h":"5f13699b67e4","z":"创作功底版块，以及动态、音乐、声音、文案、游戏与 3D 各项指南"}
+{"h":"9a12fe681070","z":"在你点名的台词附近的停顿处下剪，先在你的电脑上完成转录"}
+{"h":"8f591dee5d67","z":"项目的梗概、视觉与品味，以及正在创作内容的指南，在动手之前先读一遍"}
+{"h":"3c4d5184fd84","z":"不会。raea 在你自己电脑的 GPU 上渲染，支持 Mac、Windows 和 Linux，素材转录同样在你的电脑上完成。"}
+{"h":"3a8b1a06878a","z":"⟦0⟧raea 出品⟦2⟧⟦3⟧价格⟦5⟧⟦6⟧为什么选择 raea⟦8⟧⟦9⟧文档⟦11⟧⟦12⟧«7»⟦14⟧GitHub⟦16⟧⟦17⟧⟦18⟧«8»⟦20⟧联系我们⟦22⟧⟦23⟧⟦24⟧安装⟦26⟧"}
+{"h":"ac217d15ed2d","z":"字幕短到读不清、压在平台按钮下的文字、对不上词的字幕卡点、音量问题——逐条排序，每条都附上修法"}
+{"h":"7bbc7a841ff1","z":"复制提示词，粘贴给你的智能体，看看 raea 能做出什么。完全免费，而且就跑在你现有的电脑上。"}
+{"h":"00790b2b0e9d","z":"⟦0⟧⟦1⟧给我发送 raea 新闻：新版本发布与更新动态，大约每月一次。我可以随时取消订阅。«24» ⟦3⟧隐私⟦5⟧⟦6⟧"}
+{"h":"2234dff0c2eb","z":"Claude 执行的每一步都是 raea 命令，运行在 Mac、Windows 或 Linux 上。转录与渲染都在你的电脑上完成，剪一条片不会上传任何内容。"}
+{"h":"118ecbb2e493","z":"安装器会把 raea 的技能放到 Claude Code 读取技能的位置，并附带一个 hook，在 Claude 停止时运行 raea check。Codex、Kimi 和 Gemini 可通过 raea skills install 获得同样的技能。"}
+{"h":"7003f8ae1107","z":"安装 raea，Claude Code 便获得相应技能：依据台词内容剪辑素材，把剪辑写成代码，在你的 GPU 上渲染，并在你观看之前先行检查成片。支持 Mac、Windows 和 Linux。"}
+{"h":"827d5619cbe5","z":"安装 raea，Claude Code 便获得相应技能。只要提出剪辑需求，Claude 就会按台词内容剪素材、把剪辑写成代码、在你的电脑上渲染、自行检查，然后把结果交给你。"}
+{"h":"2fe2f1cde828","z":"不需要。raea 通过自己的命令行与技能工作，因此 Claude Code、Codex、Kimi、Gemini 或任何能执行 shell 命令的智能体都能使用它。raea skills install 还会一并添加 Blender 的 MCP 服务器，用于 Blender 中的 3D 创作。"}
+{"h":"9eb86c81cd45","z":"可以。你在终端里启动的 Claude Code 会话，只要处于运行状态，就会显示在 raea 应用中对应项目的动态里；raea show 还会把渲染结果发到那里，供你观看并回复。应用支持 Mac、Windows 和 Linux，免费使用。"}
+{"h":"041bb271ff4f","z":"可以，借助 raea。raea 的技能教会 Claude Code 按台词内容剪辑素材、把剪辑写成 React 与 TypeScript 合成，并在你电脑的 GPU 上渲染。交付视频之前，Claude 会逐帧查看，并对导出结果运行 raea check。"}
+{"h":"45842d0ee799","z":"安装 raea：在 Mac 或 Linux 上运行 curl -fsSL https://raea.io/install | sh，在 Windows 上于 PowerShell 中运行 irm https://raea.io/install.ps1 | iex。安装器会把 raea 的技能加给 Claude Code。若使用 Codex、Kimi 或 Gemini，请运行 raea skills install --agent，并跟上对应智能体的名称。"}
+{"h":"90214883b63b","z":"联系我们"}
+{"h":"c70a890d1411","z":"发送消息"}
+{"h":"77442431b853","z":"⟦0⟧姓名⟦2⟧⟦3⟧"}
+{"h":"95fb29d5faa7","z":"联系我们 · raea"}
+{"h":"656cdedc6288","z":"⟦0⟧邮箱⟦2⟧⟦3⟧"}
+{"h":"ae9785b7f48a","z":"联系我们 · raea"}
+{"h":"385de25ccc1e","z":"⟦0⟧留言⟦2⟧«5»"}
+{"h":"2ffda6992f5f","z":"⟦0⟧raea⟦2⟧⟦3⟧/⟦5⟧⟦6⟧联系我们⟦8⟧"}
+{"h":"59661dc7e978","z":"⟦0⟧公司 ⟦2⟧（选填）⟦4⟧⟦5⟧⟦6⟧"}
+{"h":"353bab3191e9","z":"⟦0⟧或发邮件至«16» ⟦2⟧⟦3⟧[email&#160;protected]⟦5⟧⟦6⟧⟦7⟧"}
+{"h":"c238d5f89f13","z":"© «18»2026«19» «20»raea«21»，the Render Anything Engine (for Anyone)"}
+{"h":"cfa07d0f853f","z":"要写关于 raea 的报道吗？事实资料、标志、静帧与问答都在«15» ⟦1⟧媒体资料包⟦3⟧里。"}
+{"h":"9e8c1c134cbb","z":"有问题、想试用 raea 的团队、媒体，或发现了故障，都可以写过来。来信会到真人手中，我们通过邮件回复。"}
+{"h":"ae2d12163838","z":"有问题、想试用 raea 的团队、媒体，或发现了故障：写信给 raea，会有真人通过邮件回复。"}
+{"h":"3924561f9397","z":"⟦0⟧⟦1⟧给我发送 raea 新闻：新版本发布与更新动态，大约每月一次。我可以随时取消订阅。«17» ⟦3⟧隐私⟦5⟧⟦6⟧"}
+{"h":"c4eb0cda7208","z":"文件"}
+{"h":"62bdd9bcc33b","z":"空间"}
+{"h":"9445c325125a","z":"这款应用"}

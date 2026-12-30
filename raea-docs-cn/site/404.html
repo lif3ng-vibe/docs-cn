@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="zh-CN" class="index">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Render Anything——前线部署的 AI 创意引擎</title>
+  <meta name="description" content="用你的 AI 智能体，把一份简报变成视频、平面与游戏的测试矩阵。在你的电脑上免费使用，与团队在云端一起审阅并批准。">
+  <meta name="robots" content="max-image-preview:large">
+  <meta name="theme-color" content="#faf9f5">
+  <link rel="canonical" href="https://renderanything.ai/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Render Anything">
+  <meta property="og:url" content="https://renderanything.ai/">
+  <meta property="og:title" content="Render Anything——前线部署的 AI 创意引擎">
+  <meta property="og:description" content="用你的 AI 智能体，把一份简报变成视频、平面与游戏的测试矩阵。在你的电脑上免费使用，与团队在云端一起审阅并批准。">
+  <meta property="og:image" content="https://renderanything.ai/share/card.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Render Anything——创作更多，学得更快。一张由戴皇冠的国王、眼镜广告、橙子切片和动画鸭子组成的拼贴画。">
+  <meta property="og:image" content="https://renderanything.ai/share/square.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="1200">
+  <meta property="og:image:alt" content="Render Anything——创作更多，学得更快。一张由戴皇冠的国王、眼镜广告、橙子切片和动画鸭子组成的拼贴画。">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Render Anything——前线部署的 AI 创意引擎">
+  <meta name="twitter:description" content="用你的 AI 智能体，把一份简报变成视频、平面与游戏的测试矩阵。在你的电脑上免费使用，与团队在云端一起审阅并批准。">
+  <meta name="twitter:image" content="https://renderanything.ai/share/wide.jpg">
+  <meta name="twitter:image:alt" content="Render Anything——创作更多，学得更快。一张由戴皇冠的国王、眼镜广告、橙子切片和动画鸭子组成的拼贴画。">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Render Anything","url":"https://renderanything.ai/","description":"Turn one brief into a testing matrix of videos, graphics and games with your AI agent. Free on your computer. Review and approve with your team in the cloud.","inLanguage":"en","image":"https://renderanything.ai/share/card.jpg"}</script>
+  <link rel="icon" type="image/png" sizes="48x48" href="share/pip-48.png">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="marks/pip.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="share/pip-180.png">
+  <link rel="preload" href="geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="page.css">
+  <script type="module" src="main.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">跳到主内容</a>
+  <header>
+    <div class="bar">
+      <a href="#top" class="wordmark"><span class="pip"><img src="marks/pip.svg" width="38" height="36" alt=""><pip-avatar color="#141418" state="idle" aria-hidden="true" paused></pip-avatar></span>Render Anything</a>
+      <nav id="navigation" aria-label="主导航">
+        <details>
+          <summary>平台 <svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <div class="popover">
+            <a href="#formats"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83zM2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></svg>创意格式</a>
+            <a href="#review"><p class="parts-line"><span>3 种开头</span> × <span>2 种中段</span> × <span>2 种结尾</span></p><div class="ads" role="img" aria-label="12 支竖版广告，每支分别采用 3 种开头、2 种中段与 2 种结尾中的一种"><i><b class="a0"></b><b class="b0"></b><b class="c0"></b></i><i><b class="a0"></b><b class="b0"></b><b class="c1"></b></i><i><b class="a0"></b><b class="b1"></b><b class="c0"></b></i><i><b class="a0"></b><b class="b1"></b><b class="c1"></b></i><i><b class="a1"></b><b class="b0"></b><b class="c0"></b></i><i><b class="a1"></b><b class="b0"></b><b class="c1"></b></i><i><b class="a1"></b><b class="b1"></b><b class="c0"></b></i><i><b class="a1"></b><b class="b1"></b><b class="c1"></b></i><i><b class="a2"></b><b class="b0"></b><b class="c0"></b></i><i><b class="a2"></b><b class="b0"></b><b class="c1"></b></i><i><b class="a2"></b><b class="b1"></b><b class="c0"></b></i><i><b class="a2"></b><b class="b1"></b><b class="c1"></b></i></div>测试矩阵</a>
+            <a href="#learning"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0zM22 10v6M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg>学习</a>
+            <a href="#engine"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2M7 11v4a2 2 0 0 0 2 2h4M15 13h4a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2"/></svg>工作流与集成</a>
+            <a href="#speed"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0M12 6v6l4 2"/></svg>速度与检查</a>
+            <a href="https://app.renderanything.ai/sign-up" data-team aria-haspopup="dialog"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 5h6v6M19 5 5 19"/></svg>申请内测资格</a>
+          </div>
+        </details>
+        <details>
+          <summary>适合谁用 <svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <div class="popover">
+            <a href="/docs-cn/raea/forward-deployed-creative"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0zM22 10v6M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg>前线创意人员</a>
+            <a href="/docs-cn/raea/paid-social"><p class="parts-line"><span>3 种开头</span> × <span>2 种中段</span> × <span>2 种结尾</span></p><div class="ads" role="img" aria-label="12 支竖版广告，每支分别采用 3 种开头、2 种中段与 2 种结尾中的一种"><i><b class="a0"></b><b class="b0"></b><b class="c0"></b></i><i><b class="a0"></b><b class="b0"></b><b class="c1"></b></i><i><b class="a0"></b><b class="b1"></b><b class="c0"></b></i><i><b class="a0"></b><b class="b1"></b><b class="c1"></b></i><i><b class="a1"></b><b class="b0"></b><b class="c0"></b></i><i><b class="a1"></b><b class="b0"></b><b class="c1"></b></i><i><b class="a1"></b><b class="b1"></b><b class="c0"></b></i><i><b class="a1"></b><b class="b1"></b><b class="c1"></b></i><i><b class="a2"></b><b class="b0"></b><b class="c0"></b></i><i><b class="a2"></b><b class="b0"></b><b class="c1"></b></i><i><b class="a2"></b><b class="b1"></b><b class="c0"></b></i><i><b class="a2"></b><b class="b1"></b><b class="c1"></b></i></div>付费社媒</a>
+            <a href="/docs-cn/raea/organic-social"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83zM2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></svg>自然社媒</a>
+            <a href="https://app.renderanything.ai/sign-up" data-team aria-haspopup="dialog"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/></svg>团队</a>
+          </div>
+        </details>
+        <details>
+          <summary>开发者 <svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <div class="popover">
+            <a href="#local"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 6 6-6 6m8 0h8"/></svg>本地运行</a>
+            <a href="/docs-cn/raea/docs"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0zM22 10v6M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg>文档</a>
+            <a href="https://github.com/shinyobjectz/raea"><svg class="github" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 .7a11.6 11.6 0 0 0-3.67 22.61c.58.1.79-.25.79-.56v-2.17c-3.23.71-3.91-1.38-3.91-1.38-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.74-1.55-2.58-.29-5.29-1.29-5.29-5.74 0-1.27.46-2.31 1.2-3.12-.12-.3-.52-1.48.12-3.08 0 0 .98-.31 3.19 1.19a11.2 11.2 0 0 1 5.82 0c2.21-1.5 3.18-1.19 3.18-1.19.65 1.6.24 2.78.12 3.08.75.81 1.2 1.85 1.2 3.12 0 4.47-2.72 5.44-5.31 5.73.42.36.79 1.07.79 2.15v3.21c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg>
+GitHub</a>
+          </div>
+        </details>
+        <a class="mobile-start" href="#local">免费开始</a>
+      </nav>
+      <div class="actions">
+        <a class="stars" href="https://github.com/shinyobjectz/raea/stargazers" aria-label="GitHub 上的 6.6k 星标"><svg class="github" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 .7a11.6 11.6 0 0 0-3.67 22.61c.58.1.79-.25.79-.56v-2.17c-3.23.71-3.91-1.38-3.91-1.38-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.74-1.55-2.58-.29-5.29-1.29-5.29-5.74 0-1.27.46-2.31 1.2-3.12-.12-.3-.52-1.48.12-3.08 0 0 .98-.31 3.19 1.19a11.2 11.2 0 0 1 5.82 0c2.21-1.5 3.18-1.19 3.18-1.19.65 1.6.24 2.78.12 3.08.75.81 1.2 1.85 1.2 3.12 0 4.47-2.72 5.44-5.31 5.73.42.36.79 1.07.79 2.15v3.21c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg>
+ <span>6.6k</span> <svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3 6.6 7 .8-5.3 5 1.4 7.2-6.1-3.7-6.1 3.7 1.4-7.2L2 9.4l7-.8Z"/></svg></a>
+        <a class="button secondary login" href="https://app.renderanything.ai/">登录</a>
+        <a class="button primary start" href="#local">免费开始 <svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></a>
+        <button id="menu" aria-controls="navigation" aria-expanded="false" aria-label="切换导航"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18M3 16h18"/></svg><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="title">
+      <div class="workbench">
+        <div class="intro">
+          <div class="eyebrow"><i class="spectrum" aria-hidden="true"></i>面向前线创意的 AI 引擎</div>
+          <h1 id="title"><span class="verb-slot">创作</span>更多。<span class="verb-window" aria-hidden="true"><span class="verb-track"><span><span data-word="Make"></span><em data-word="Make"></em></span><span><span data-word="Learn"></span><em data-word="Learn"></em></span><span><span data-word="Create"></span><em data-word="Create"></em></span><span><span data-word="Render"></span><em data-word="Render"></em></span></span></span><br><em><span class="verb-slot">学习</span>更快。<svg aria-hidden="true" viewBox="0 0 392 23" fill="none"><path d="M4 19Q99 1 246 6T388 15Q190 3 26 20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/><path d="M109 16Q223 4 374 17" stroke="currentColor" stroke-width="2"/></svg></em></h1>
+          <p>别让好点子只因为你只试了一种做法就被埋没。把一份简报展开成视频、平面与游戏的完整矩阵，找到真正奏效的那一版。</p>
+          <div class="cta">
+            <div>
+              <h2>在你的电脑上 <span>免费</span></h2>
+              <p>用你已经在用的 AI 智能体制作并渲染每一个版本。</p>
+              <button class="button primary" data-copy="agent"><i class="agent-stack" aria-hidden="true"><img width="32" height="32" src="marks/agents/poster-felipe.webp" alt=""><img width="32" height="32" src="marks/agents/grokbot.svg" alt=""><img width="32" height="32" src="marks/agents/claudecode-color.svg" alt=""></i><span>复制给智能体</span><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 8h10a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-10a2 2 0 0 1 2 -2zM4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></button>
+            </div>
+            <div>
+              <h2>与团队协作 <span>云端内测</span></h2>
+              <p>一起对比各版片段、写下批注，并确认最终版本。</p>
+              <a href="https://app.renderanything.ai/sign-up" data-team aria-haspopup="dialog" class="button secondary">申请访问 <svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 5h6v6M19 5 5 19"/></svg></a>
+            </div>
+          </div>
+          <div class="local-line"><a class="downloads" href="https://github.com/shinyobjectz/raea/releases" title="CLI 与桌面应用的 GitHub release 下载量，含更新版本"><strong>39,000+</strong> 次下载</a><a href="https://github.com/shinyobjectz/raea">源码见 GitHub <svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 5h6v6M19 5 5 19"/></svg></a></div>
+        </div>
+        <div id="formats" role="region" aria-label="创意格式" aria-roledescription="carousel">
+          <div class="board">
+            <i class="ruler" aria-hidden="true"></i>
+            <span class="print curl" aria-hidden="true"></span>
+            <span class="print coil" aria-hidden="true"></span>
+            <div class="edition video" role="group" aria-label="视频，1 / 3" aria-hidden="false">
+  <figure class="sample crown">
+      <div class="art" role="img" aria-label="在 Castle Busters 中，箭矢从国王的皇冠上弹开。"><video muted loop playsinline disablepictureinpicture preload="none" src="images/crown.mp4" poster="images/crown.webp"></video></div>
+      <i class="handles" aria-hidden="true"></i>
+      <figcaption>生成式视频</figcaption></figure><figure class="sample creator">
+      <div class="art" role="img" aria-label="Kelly 用同一副镜框搭配了七套穿搭。"><video muted loop playsinline disablepictureinpicture preload="none" src="images/eyewear.mp4" poster="images/eyewear.webp" data-other="maddle" data-description="Kelly unpacks her paddleboard."></video></div>
+      
+      <figcaption>创作者视频</figcaption></figure><figure class="sample goose">
+      <div class="art" role="img" aria-label="Swamp-Side Mayor。急速推近的镜头切到一张粉色的 DUCK? 卡片，随后一头扎进沼泽。"><video muted loop playsinline disablepictureinpicture preload="none" src="images/goose.mp4" poster="images/goose.webp"></video></div>
+      
+      <figcaption>3D 动画</figcaption></figure><figure class="sample citrus">
+      <div class="art" role="img" aria-label="旋转的橙子切片揭示出 Sola 的字标。"><svg viewBox="0 0 200 200" aria-hidden="true">
+    <path fill="#ff5122" d="M0 0h200v200H0z"/>
+    <g class="rind">
+      <circle cx="100" cy="100" r="99" fill="#ffc922"/>
+      <circle cx="100" cy="100" r="89" fill="#fff6be"/>
+      <g fill="#ff820c"><path transform="rotate(0 100 100)" d="M105 87q-5 7-5-3V26q0-9 10-7 16 1 35 13 7 5 1 12Z"/><path transform="rotate(40 100 100)" d="M105 87q-5 7-5-3V26q0-9 10-7 16 1 35 13 7 5 1 12Z"/><path transform="rotate(80 100 100)" d="M105 87q-5 7-5-3V26q0-9 10-7 16 1 35 13 7 5 1 12Z"/><path transform="rotate(120 100 100)" d="M105 87q-5 7-5-3V26q0-9 10-7 16 1 35 13 7 5 1 12Z"/><path transform="rotate(160 100 100)" d="M105 87q-5 7-5-3V26q0-9 10-7 16 1 35 13 7 5 1 12Z"/><path transform="rotate(200 100 100)" d="M105 87q-5 7-5-3V26q0-9 10-7 16 1 35 13 7 5 1 12Z"/><path transform="rotate(240 100 100)" d="M105 87q-5 7-5-3V26q0-9 10-7 16 1 35 13 7 5 1 12Z"/><path transform="rotate(280 100 100)" d="M105 87q-5 7-5-3V26q0-9 10-7 16 1 35 13 7 5 1 12Z"/><path transform="rotate(320 100 100)" d="M105 87q-5 7-5-3V26q0-9 10-7 16 1 35 13 7 5 1 12Z"/></g>
+    </g>
+    <g class="sun">
+      <circle cx="100" cy="100" r="81" fill="#ff581f"/>
+      <path d="M132 33q9-29 38-19-7 24-38 19Z" fill="#286949"/>
+    </g>
+    <g class="word"><text x="95" y="129" text-anchor="middle" font-size="92" font-family="Geist,sans-serif" font-weight="910" letter-spacing="-7" fill="#fff9e5">Sola</text></g>
+  </svg></div>
+      
+      <figcaption>动态图形</figcaption></figure>
+  </div><div class="edition design" role="group" aria-label="平面设计，2 / 3" aria-hidden="true">
+  <figure class="sample offday">
+      <div class="art" role="img" aria-label="Offday 的三条露营帖：《你的第一次露营》《轻装出行》《早起出发》。"><div class="post"></div><div class="post"></div><div class="post"></div></div>
+      
+      <figcaption>社媒轮播图</figcaption></figure><figure class="sample crackli">
+      <div class="art" role="img" aria-label="Crackli 辣椒脆的概念广告。别再吃寡淡的鸡蛋了。两罐 18 美元。"><img src="images/crackli.webp" alt=""></div>
+      
+      <figcaption>效果广告</figcaption></figure><figure class="sample tiny">
+      <div class="art" role="img" aria-label="Tiny City！一位创作者把一座微缩城市托在掌心。"><img src="images/tiny.webp" alt=""></div>
+      
+      <figcaption>YouTube 封面图</figcaption></figure>
+  </div><div class="edition games" role="group" aria-label="游戏，3 / 3" aria-hidden="true">
+  <figure class="sample playable">
+      <div class="art" role="img" aria-label="一局 All in Hole 的屏幕录制。"><video muted loop playsinline disablepictureinpicture preload="none" src="images/playable.mp4" poster="images/playable.webp"></video></div>
+      <i class="handles" aria-hidden="true"></i>
+      <figcaption>试玩广告</figcaption></figure><figure class="sample stack">
+      <div class="art" role="img" aria-label="Sky Stack。每落下一块方块，塔就更高一点。"><video muted loop playsinline disablepictureinpicture preload="none" src="images/stack.mp4" poster="images/stack.webp"></video></div>
+      
+      <figcaption>手机游戏</figcaption></figure><figure class="sample concession">
+      <div class="art" role="img" aria-label="第一人称动画：一把锅铲把一份烤芝士三明治抛起又接住。"><video muted loop playsinline disablepictureinpicture preload="none" src="images/concession.mp4" poster="images/concession.webp"></video></div>
+      
+      <figcaption>沉浸式游戏</figcaption></figure>
+  </div>
+            <svg class="spark" aria-hidden="true" viewBox="0 0 120 120">
+              <path d="M60 0 69 33 90 8 83 40 115 29 91 54 120 60 90 69 113 94 82 81 90 113 69 87 60 120 51 87 29 113 37 81 6 93 28 69 0 60 28 52 6 27 38 39 30 8 51 33Z"/>
+            </svg>
+            <div class="ticks" aria-hidden="true"></div>
+          </div>
+          <div class="controls">
+            <button class="round" aria-label="上一类别" data-step="-1"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l-7-7 7-7M19 12H5"/></svg></button>
+            <div class="categories" role="group" aria-label="作品类型"><button data-category="0" aria-pressed="true">视频</button><button data-category="1" aria-pressed="false">平面设计</button><button data-category="2" aria-pressed="false">游戏</button></div>
+            <button class="round" aria-label="下一类别" data-step="1"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+            <button class="round" id="motion" aria-label="暂停示例"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v14M16 5v14"/></svg><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="spread" id="review">
+      <div class="wrap">
+      <div class="split">
+        <div>
+          <div class="eyebrow">测试矩阵</div>
+          <h2>清楚<em>每个片段在测试什么。</em></h2>
+        </div>
+        <p>当一支广告裂变成几十支，最容易丢掉的是你做它们的初衷。测试矩阵会把每个片段与它所测试的开头、时长和尺寸一一对应。挑一支从头到尾看完这个创意，然后批准整组测试，或只批准其中一支。</p>
+      </div>
+      <div class="drawing"><canvas aria-hidden="true"></canvas><div id="matrix"><noscript>启用 JavaScript 才能体验示例营销活动。</noscript></div></div>
+      </div>
+    </section>
+
+    <section class="spread" id="teams">
+      <span id="enterprise" aria-hidden="true"></span>
+      <div class="wrap pair">
+        <div>
+          <div class="eyebrow">Render Anything 云端版</div>
+          <h2>把话<em>直接说在画面上。</em></h2>
+          <p>暂停，圈出你指的位置，再输入批注。可以只批单帧，也可以批整个段落。写在共享开头上的批注会出现在每一个用到它的片段里，谁都不必再问“是哪一版？”</p>
+          <a href="https://app.renderanything.ai/sign-up" data-team aria-haspopup="dialog" class="button primary">一起审阅片段 <svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 5h6v6M19 5 5 19"/></svg></a>
+        </div>
+        <div id="discussion"></div>
+      </div>
+    </section>
+
+    <section id="learning" class="spread">
+      <div class="wrap">
+      <div class="split">
+        <div>
+          <div class="eyebrow">营销活动效果</div>
+          <h2>看看哪些<em>值得再做一次。</em></h2>
+          <p>哪个开头换来了更多点击？关联你的广告账户，Render Anything 就会把效果对应到每个片段。你的智能体可以对比相同时长的不同开头，并把有效的做法带进下一份简报。</p>
+        </div>
+        <figure class="ad-fan" aria-label="为智能体的下一份简报提供依据的广告平台">
+    <svg viewBox="0 0 500 300" aria-hidden="true" fill="none">
+      <g><path d="M52 165 C52 227,250 164,250 245" pathLength="100" style="--delay:0s"/><path d="M133 77 C133 139,250 164,250 245" pathLength="100" style="--delay:0.19s"/><path d="M250 44 C250 106,250 164,250 245" pathLength="100" style="--delay:0.38s"/><path d="M367 77 C367 139,250 164,250 245" pathLength="100" style="--delay:0.5700000000000001s"/><path d="M448 165 C448 227,250 164,250 245" pathLength="100" style="--delay:0.76s"/></g><g class="signals"><path d="M52 165 C52 227,250 164,250 245" pathLength="100" style="--delay:0s"/><path d="M133 77 C133 139,250 164,250 245" pathLength="100" style="--delay:0.19s"/><path d="M250 44 C250 106,250 164,250 245" pathLength="100" style="--delay:0.38s"/><path d="M367 77 C367 139,250 164,250 245" pathLength="100" style="--delay:0.5700000000000001s"/><path d="M448 165 C448 227,250 164,250 245" pathLength="100" style="--delay:0.76s"/></g>
+    </svg>
+    <ul><li title="LinkedIn 广告" style="left:10.4%;top:55%"><img src="marks/apps/linkedin_ads.svg" alt="LinkedIn 广告" width="28" height="28" loading="lazy"></li><li title="Google 广告" style="left:26.6%;top:25.666666666666668%"><img src="marks/apps/googleads.svg" alt="Google 广告" width="28" height="28" loading="lazy"></li><li title="Meta 广告" style="left:50%;top:14.666666666666666%"><img src="marks/apps/metaads.svg" alt="Meta 广告" width="28" height="28" loading="lazy"></li><li title="TikTok 广告" style="left:73.4%;top:25.666666666666668%"><img src="marks/apps/tiktok_ads.svg" alt="TikTok 广告" width="28" height="28" loading="lazy"></li><li title="Pinterest 广告" style="left:89.6%;top:55%"><img src="marks/apps/pinterest_ads.svg" alt="Pinterest 广告" width="28" height="28" loading="lazy"></li></ul>
+    <figcaption><pip-avatar state="reading" color="#18181b" paused aria-hidden="true"></pip-avatar>下一份简报</figcaption>
+  </figure>
+      </div>
+      <div id="insights"></div>
+      <a class="field-link" id="role" href="/docs-cn/raea/forward-deployed-creative">
+    <span class="field-frames" aria-hidden="true"><img src="images/fizz.webp" alt="" loading="lazy"><img src="images/sip.webp" alt="" loading="lazy"></span>
+    <span><small>实战笔记 01</small>一位前线创意人员这样解读<em>这些结果</em></span>
+    <span class="field-open"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 5h6v6M19 5 5 19"/></svg></span>
+  </a>
+      </div>
+    </section>
+
+    <section id="brief" class="spread">
+      <div class="wrap pair">
+        <div>
+          <div class="eyebrow">智能体如何学习</div>
+          <h2>别再重复<em>同一条批注。</em></h2>
+          <p>Render Anything 会把每条审阅批注与你的智能体随之做出的修改配对。当你开始一个类似的项目时，你的智能体会在新简报里看到这些示例。</p>
+          <details>
+            <summary>我需要改我的提示词吗？ <svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
+            <p>不需要。Render Anything 技能会让你的智能体去读简报。每份简报都会参考同一项目空间里的审阅记录。反复出现的需求和团队批准过的修改，权重更高。你的提示词和技能保持你写时的原样。</p>
+          </details>
+        </div>
+        <figure class="lesson" aria-label="一条审阅批注如何影响下一份简报">
+          <div class="note request">
+            <span class="writer" aria-hidden="true">J</span>
+            <div><strong>Jules</strong><small>泳池开头</small><p>标签那里能不能再多停一秒？</p></div>
+          </div>
+          <div class="edit" role="img" aria-label="最后一个镜头从一秒延长到两秒，团队批准了这一改动。">
+            <div class="timecode" aria-hidden="true"><span>0s</span><span>1s</span><span>2s</span><span>3s</span><span>4s</span><span>5s</span><span>6s</span></div>
+            <div class="strip" aria-hidden="true">
+              <div class="first-shot"></div>
+              <div class="middle-shot"></div>
+              <div class="last-shot"><i></i></div>
+            </div>
+            <div class="decision"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> 已批准</div>
+          </div>
+          <figcaption class="brief-margin takeaway">
+            <span><pip-avatar color="#19191c" state="reading" paused aria-hidden="true"></pip-avatar></span>
+            <div><strong>下一份简报 · 产品镜头</strong><p>团队批准了标签停留两秒的处理。下一个产品镜头沿用这个时长。</p></div>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    
+
+    <section id="engine" class="spread" aria-labelledby="engine-title">
+      <div class="wrap engine-layout">
+        <div class="engine-intro">
+          <div class="eyebrow">工作流与集成</div>
+          <h2 id="engine-title">打造你自己的<br>前线<em>创意引擎。</em></h2>
+          <p><span class="workflow-story" aria-live="polite" aria-atomic="true"><span data-job="video">简报从 Slack 进来。你的智能体剪出三个开头。客户批准后，视频存入 Google Drive。</span><span data-job="social" hidden>简报从 ClickUp 进来。你的智能体把一条片段重新构图，适配 Reels。客户批准后，片段存入 Frame.io。</span><span data-job="static" hidden>简报从 Slack 进来。你的智能体设计出三张一组的轮播卡片。客户批准后，作品存入 Dropbox。</span></span> 步骤可以自己定，也可以让我们为你的团队搭建一套定制工作流。</p>
+          <div class="engine-actions">
+            <a href="https://app.renderanything.ai/sign-up" data-team aria-haspopup="dialog" class="button primary">规划一套定制工作流 <svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 5h6v6M19 5 5 19"/></svg></a>
+            <a class="textlink" href="/docs-cn/raea/docs/workflows">阅读文档 <svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 5h6v6M19 5 5 19"/></svg></a>
+          </div>
+        </div>
+        <figure class="workflow" aria-label="示例工作流">
+    <div class="routing" style="--ratio:720/535.2">
+      <svg class="paths" preserveAspectRatio="none" viewBox="0 0 720 535.2" fill="none" aria-hidden="true">
+        <defs><marker id="return-arrow" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1 6 4 1 7" stroke="#635967" stroke-width="1.5"/></marker></defs>
+        <g data-route="video" class="chosen" stroke="#ed5527"><path d="M353 48C353 67.6 120 67.6 120 87.2L120 115.2M120 235.2C120 249.2 353 249.2 353 263.2M353 383.2L353 411.2M353 459.2L353 487.2"/><path class="travel" d="M353 48C353 67.6 120 67.6 120 87.2L120 115.2M120 235.2C120 249.2 353 249.2 353 263.2M353 383.2L353 411.2M353 459.2L353 487.2" pathLength="100"/></g><g data-route="social" class="" stroke="#7850de"><path d="M360 48L360 87.2L360 115.2M360 235.2L360 263.2M360 383.2L360 411.2M360 459.2L360 487.2"/><path class="travel" d="M360 48L360 87.2L360 115.2M360 235.2L360 263.2M360 383.2L360 411.2M360 459.2L360 487.2" pathLength="100"/></g><g data-route="static" class="" stroke="#048875"><path d="M367 48C367 67.6 600 67.6 600 87.2L600 115.2M600 235.2C600 249.2 367 249.2 367 263.2M367 383.2L367 411.2M367 459.2L367 487.2"/><path class="travel" d="M367 48C367 67.6 600 67.6 600 87.2L600 115.2M600 235.2C600 249.2 367 249.2 367 263.2M367 383.2L367 411.2M367 459.2L367 487.2" pathLength="100"/></g>
+        <path class="return" d="M464 435.2H478Q492 435.2 492 421.2V337.2Q492 323.2 478 323.2H468" marker-end="url(#return-arrow)"/>
+      </svg>
+      <div class="route-node intake" style="left:50%;top:0%;width:28.88888888888889%;height:8.968609865470851%"><span data-job="video"><img src="marks/apps/slack.svg" alt="" width="28" height="28" loading="lazy"> Slack 需求</span><span data-job="social" hidden><img src="marks/apps/clickup.svg" alt="" width="28" height="28" loading="lazy"> ClickUp 需求</span><span data-job="static" hidden><img src="marks/apps/slack.svg" alt="" width="28" height="28" loading="lazy"> Slack 需求</span></div><button class="route-card" type="button" data-pick="video" aria-pressed="true" style="left:16.666666666666668%;top:21.524663677130043%;width:28.88888888888889%;height:22.42152466367713%;--hue:#ed5527">
+        <img alt="" src="images/sip.webp" loading="lazy" width="208" height="81">
+        <span>视频广告</span>
+      </button><button class="route-card" type="button" data-pick="social" aria-pressed="false" style="left:50%;top:21.524663677130043%;width:28.88888888888889%;height:22.42152466367713%;--hue:#7850de">
+        <img alt="" src="images/goose.webp" loading="lazy" width="208" height="81">
+        <span>社媒短片</span>
+      </button><button class="route-card" type="button" data-pick="static" aria-pressed="false" style="left:83.33333333333333%;top:21.524663677130043%;width:28.88888888888889%;height:22.42152466367713%;--hue:#048875">
+        <img alt="" src="images/offday.webp" loading="lazy" width="208" height="81">
+        <span>轮播广告</span>
+      </button><div class="route-node make" style="left:50%;top:49.1778774289985%;width:28.88888888888889%;height:22.42152466367713%"><pip-avatar paused state="idle" aria-hidden="true" color="#16161a"></pip-avatar>
+            <span data-job="video"><b>剪出三个开头</b><small>沿用同一优惠方案。</small></span><span data-job="social" hidden><b>为 Reels 裁切画面</b><small>让鸭子保持在画面内。</small></span><span data-job="static" hidden><b>排出三张卡片</b><small>统一字号大小。</small></span></div><div class="route-node review" style="left:50%;top:76.83109118086696%;width:28.88888888888889%;height:8.968609865470851%"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0M9 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/></svg> 客户审阅</div><div class="route-node deliver" style="left:50%;top:91.03139013452915%;width:28.88888888888889%;height:8.968609865470851%"><span data-job="video"><img src="marks/apps/googledrive.svg" alt="" width="28" height="28" loading="lazy"> 发送到 Google Drive</span><span data-job="social" hidden><img src="marks/apps/frame_io_v4.svg" alt="" width="28" height="28" loading="lazy"> 发送到 Frame.io</span><span data-job="static" hidden><img src="marks/apps/dropbox.svg" alt="" width="28" height="28" loading="lazy"> 发送到 Dropbox</span></div>
+    </div>
+    <figcaption>选择一种格式，查看它对应的工作流。</figcaption>
+  </figure>
+        <div class="catalog">
+          <ul aria-label="示例工作流的集成"><li title="Slack"><img src="marks/apps/slack.svg" alt="Slack" width="28" height="28" loading="lazy"></li><li title="ClickUp"><img src="marks/apps/clickup.svg" alt="ClickUp" width="28" height="28" loading="lazy"></li><li title="Google Drive"><img src="marks/apps/googledrive.svg" alt="Google Drive" width="28" height="28" loading="lazy"></li><li title="Frame.io"><img src="marks/apps/frame_io_v4.svg" alt="Frame.io" width="28" height="28" loading="lazy"></li><li title="Dropbox"><img src="marks/apps/dropbox.svg" alt="Dropbox" width="28" height="28" loading="lazy"></li><li title="Notion"><img src="marks/apps/notion.svg" alt="Notion" width="28" height="28" loading="lazy"></li><li title="Airtable"><img src="marks/apps/airtable.svg" alt="Airtable" width="28" height="28" loading="lazy"></li><li title="Figma"><img src="marks/apps/figma.svg" alt="Figma" width="28" height="28" loading="lazy"></li><li title="Google Sheets"><img src="marks/apps/googlesheets.svg" alt="Google Sheets" width="28" height="28" loading="lazy"></li><li title="Gmail"><img src="marks/apps/gmail.svg" alt="Gmail" width="28" height="28" loading="lazy"></li></ul>
+          <p>把你的工作流接入 <strong>2,000+ 款应用。</strong></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="speed" class="spread" aria-labelledby="speed-title">
+      <div class="wrap">
+      <div class="speed-head">
+        <div class="eyebrow"><i class="spectrum" aria-hidden="true"></i>渲染与素材检查</div>
+        <div class="scene-code" role="group" aria-label="构建技术">
+          <span><img src="marks/typescript.svg" width="17" height="17" alt=""><b>TypeScript</b></span>
+          <span><img src="marks/solid.svg" width="19" height="18" alt=""><b>SolidJS</b></span>
+          <span><img src="marks/three.svg" width="18" height="18" alt=""><b>Three.js</b></span>
+        </div>
+      </div>
+      <div class="pair render">
+        <div>
+          <h2 id="speed-title">12 支 4K 广告 <em>只需 36.5 秒。</em></h2>
+          <p>Render Anything 对每个镜头只渲染一次，然后在所有需要它的广告里复用，全程无需任何配置。整套广告比用 Remotion 的渲染命令<strong>快 20 倍</strong>完成。</p>
+          <a class="textlink" href="/docs-cn/raea/4k-render-benchmark">我们如何进行基准测试 <svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 5h6v6M19 5 5 19"/></svg></a>
+        </div>
+        <div class="comparison">
+          <h3 id="all-label">制作全部 12 支</h3>
+          <ul class="bars" aria-labelledby="all-label"><li><div class="tool"><img width="28" height="28" src="marks/pip.svg" alt="">Render Anything</div>
+    <div class="track"><i style="width:4.230707183718282%"></i></div>
+    <b>36.5 s</b></li><li><div class="tool"><img width="28" height="28" src="marks/remotion.png" alt="">Remotion</div>
+    <div class="track"><i style="width:84.51595756410242%"></i></div>
+    <b>12 分 8 秒</b></li><li><div class="tool"><img width="28" height="28" src="marks/hyperframes.svg" alt="">HyperFrames</div>
+    <div class="track"><i style="width:100%"></i></div>
+    <b>14 分 22 秒</b></li></ul>
+          <h3 id="price-label">修改全部 12 支的价格</h3>
+          <ul class="bars" aria-labelledby="price-label"><li><div class="tool"><img width="28" height="28" src="marks/pip.svg" alt="">Render Anything</div>
+    <div class="track"><i style="width:0.9726817628319455%"></i></div>
+    <b>7.9 s</b></li><li><div class="tool"><img width="28" height="28" src="marks/remotion.png" alt="">Remotion</div>
+    <div class="track"><i style="width:89.69225470781417%"></i></div>
+    <b>12 分 9 秒</b></li><li><div class="tool"><img width="28" height="28" src="marks/hyperframes.svg" alt="">HyperFrames</div>
+    <div class="track"><i style="width:100%"></i></div>
+    <b>13 分 33 秒</b></li></ul>
+        </div>
+      </div>
+      <div class="pair footage" id="checks">
+        <div>
+          <div class="index-rate">
+            <strong>4.3×<small> 实时速度</small></strong>
+            <p>Render Anything 用 8.41 秒完成 36 秒 4K 素材的全部索引。</p>
+          </div>
+          <p>素材完成索引后，你的智能体就能在导出前检查剪辑。它在剪点处捕捉到一个 100 毫秒的闪帧。在单独的 3 秒剪辑测试里，它找到了开头镜头中的狗，并标出两处错位的字幕。</p>
+          <a class="textlink" href="/docs-cn/raea/video-quality-checks">素材检查如何工作 <svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 5h6v6M19 5 5 19"/></svg></a>
+        </div>
+        <div class="checks">
+          <div class="check-header">
+            <div class="eyebrow">3 秒剪辑</div>
+            <div role="group" aria-label="对比字幕位置">
+              <button type="button" aria-pressed="true">之前</button>
+              <button type="button" aria-pressed="false">之后</button>
+            </div>
+          </div>
+          <div class="check-frames" aria-live="polite" aria-atomic="true">
+            <figure>
+              <div class="checked-shot"><img src="images/retriever.webp" alt="开头镜头中，一只金毛寻回犬坐在草坪上。" loading="lazy"><i style="left:12%;top:19.55%;width:55.00000000000001%;height:68.5%"></i></div>
+              <figcaption>已找到狗</figcaption>
+            </figure>
+            <figure>
+              <div class="checked-shot"><img src="images/ice.webp" alt="汽水广告上的“立减 20%”优惠。" loading="lazy"><b aria-hidden="true" style="width:69.44444444444444%;font-size:13.88888888888889cqw;--x:52.77777777777778%;--y:71.29629629629629%;--end-x:15.277777777777779%;--end-y:71.29629629629629%">立减 20%</b></div>
+              <figcaption><span>文字被裁切</span><span>文字完整</span></figcaption>
+            </figure>
+            <figure>
+              <div class="checked-shot"><img src="images/eyewear.webp" alt="眼镜广告上的“新品上市”标题。" loading="lazy"><i style="left:16.849999999999998%;top:37.35%;width:53.900000000000006%;height:56.10000000000001%"></i><b aria-hidden="true" style="width:84.25925925925925%;font-size:17.59259259259259cqw;--x:7.87037037037037%;--y:46.2962962962963%;--end-x:7.87037037037037%;--end-y:4.444444444444445%">新品上市</b></div>
+              <figcaption><span>面部被遮挡</span><span>面部清晰</span></figcaption>
+            </figure>
+          </div>
+          <div class="check-times">
+            <dl aria-label="查看此索引示例的检查耗时">
+              <div><dt>检查</dt><dd>0.46 s</dd></div>
+              <div><dt>重新检查</dt><dd>0.48 s</dd></div>
+            </dl>
+            <span>4 次运行的中位数</span>
+          </div>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <section id="local" class="spread">
+      <div class="wrap pair">
+      <div>
+        <div class="eyebrow">本地配置<i class="agent-fan" aria-hidden="true"><img width="32" height="32" src="marks/agents/poster-felipe.webp" alt=""><img width="32" height="32" src="marks/agents/grokbot.svg" alt=""><img width="32" height="32" src="marks/agents/claudecode-color.svg" alt=""><img width="32" height="32" src="marks/agents/cursor.svg" alt=""><img width="32" height="32" src="marks/agents/codex-color.svg" alt=""></i></div>
+        <h2>让智能体<em>在你的机器上</em>运行。</h2>
+        <p>把这段配置提示词粘贴进任何能执行命令的 AI 智能体。等它就绪后，试着问它：“你能把这条片段做成一支带字幕的 15 秒广告吗？”</p>
+        <div class="local-action"><button class="button primary" data-copy="agent"><span>复制给智能体</span><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 8h10a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-10a2 2 0 0 1 2 -2zM4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></button><a class="downloads" href="https://github.com/shinyobjectz/raea/releases" title="CLI 与桌面应用的 GitHub release 下载量，含更新版本"><strong>39,000+</strong> 次下载</a></div>
+        <p class="milestone">该项目 2026 年 11 月在 GitHub 上有 5,000 个星标，到 12 月已超过 6,600 个。</p>
+        <div class="links"><a class="textlink" href="https://github.com/shinyobjectz/raea">在 GitHub 上查看 <svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 5h6v6M19 5 5 19"/></svg></a><a href="https://github.com/shinyobjectz/raea/blob/main/LICENSE" class="textlink">阅读许可证 <svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 5h6v6M19 5 5 19"/></svg></a></div>
+      </div>
+      <div class="install">
+        <h3>本地运行免费</h3>
+        <details class="agent">
+          <summary><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 6 6-6 6m8 0h8"/></svg> 智能体配置提示词 <svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <p id="agent">帮我在这台电脑上，用 Render Anything 的免费本地版本创建一个项目。检查 raea 命令是否可用。如果没有，先查看操作系统和处理器，再看官方安装器：Apple silicon Mac 或 x86-64 Linux 用 https://raea.io/install，Windows 用 https://raea.io/install.ps1。说明它会如何改动系统，并在运行前征得我的同意。安装完成后，用 raea help 验证，并阅读 ~/.claude/skills/raea/SKILL.md，即使你平时用的是别的 skills 目录。然后问我想做什么，帮我本地渲染出第一版。</p>
+          <button data-copy="agent" class="textlink">复制提示词 <svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 8h10a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-10a2 2 0 0 1 2 -2zM4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></button>
+        </details>
+        <p>配置可以交给你的智能体完成，也可以由你在终端里运行安装命令。</p>
+        <div class="os" role="group" aria-label="安装说明">
+          <button aria-pressed="true">macOS / Linux</button><button aria-pressed="false">Windows</button>
+        </div>
+        <div class="command">
+          <code id="install">curl -fsSL https://raea.io/install | sh</code>
+          <button class="round" data-copy="install" aria-label="复制安装命令"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 8h10a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-10a2 2 0 0 1 2 -2zM4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></button>
+        </div>
+        <p id="requirements">请使用 Apple silicon Mac 或 x86-64 Linux。安装器会把技能添加到 <code>~/.claude/skills</code>。如果你用的是其他智能体，让它指向该目录下的 <code>raea/SKILL.md</code>。</p>
+        <a class="textlink" href="/docs-cn/raea/docs">阅读文档 <svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 5h6v6M19 5 5 19"/></svg></a>
+      </div>
+      </div>
+    </section>
+
+    <section class="closing">
+      <span class="print coil" aria-hidden="true"></span><span class="print curl" aria-hidden="true"></span>
+      <div class="eyebrow"><i class="spectrum" aria-hidden="true"></i>Render Anything 云端版</div>
+      <h2>你的团队<em>接下来想做什么？</em></h2>
+      <p>带一份简报来。我们会向你演示，你的团队如何在云端渲染、对比片段，并在同一个地方完成整场营销活动的审批。</p>
+      <a href="https://app.renderanything.ai/sign-up" data-team aria-haspopup="dialog" class="button primary">申请团队内测 <svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 5h6v6M19 5 5 19"/></svg></a>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a href="#top" class="wordmark"><span class="pip"><img src="marks/pip.svg" width="38" height="36" alt=""><pip-avatar color="#141418" state="idle" aria-hidden="true" paused></pip-avatar></span>Render Anything</a>
+    <div class="links"><a href="/docs-cn/raea/paid-social">付费社媒</a><a href="/docs-cn/raea/organic-social">自然社媒</a><a href="https://app.renderanything.ai/sign-up" data-team aria-haspopup="dialog">加入团队内测</a><a href="#local">本地运行</a><a href="https://github.com/shinyobjectz/raea">GitHub</a><a href="mailto:hello@raea.io">hello@raea.io</a></div>
+  </footer>
+
+  <dialog id="inquiry" aria-labelledby="inquiry-title" aria-describedby="beta-note">
+    <div class="beta-layout">
+      <div class="beta-art">
+        <div class="beta-stamp"><i class="spectrum" aria-hidden="true"></i> Render Anything 云端版</div>
+        <div class="beta-portrait" aria-hidden="true">
+          <span class="print curl"></span><span class="print coil"></span>
+          <pip-avatar color="#1a191d" state="happy" paused></pip-avatar>
+        </div>
+        <div class="beta-caption">
+          <strong></strong>
+          <p id="beta-note"></p>
+        </div>
+      </div>
+      <div class="beta-content">
+        <div class="beta-top">
+          <button type="button" class="round previous" aria-label="上一个问题"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l-7-7 7-7M19 12H5"/></svg></button>
+          <div id="beta-count" class="beta-count"></div>
+          <div class="beta-progress" aria-hidden="true"></div>
+        </div>
+        <button type="button" class="round dismiss" aria-label="关闭内测表单"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+        <div class="beta-step">
+          <h2 id="inquiry-title" tabindex="-1" aria-describedby="beta-count beta-note"></h2>
+          <div class="beta-answers" role="group" aria-labelledby="inquiry-title"></div>
+          <form method="post" action="/api/beta" hidden>
+            <div class="beta-fields">
+              <label>你的姓名<input name="name" required autocomplete="name" maxlength="100" placeholder="Alex Rivera"></label>
+              <label>团队 <span>（选填）</span><input name="team" autocomplete="organization" maxlength="120" placeholder="团队名称"></label>
+            </div>
+            <label>工作邮箱<input name="email" type="email" required autocomplete="email" autocapitalize="none" maxlength="254" placeholder="alex@company.com"></label>
+            <label>有什么想让我们知道的吗？ <span>（选填）</span><textarea name="notes" rows="2" maxlength="450" placeholder="Tools, deadlines or a step you’d like help with."></textarea></label>
+            <label hidden>留空即可<input name="website" autocomplete="off" tabindex="-1"></label>
+            <div role="alert" class="beta-error"></div>
+            <button type="submit" class="button primary"><span>申请内测资格</span><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 5h6v6M19 5 5 19"/></svg></button>
+            <p class="beta-help">有问题？发邮件到 <a href="mailto:hello@raea.io">hello@raea.io</a></p>
+          </form>
+          <div class="beta-success" hidden>
+            <p>我们会评估你的工作流，如果能为你留出名额，会再发邮件通知你。</p>
+            <button class="button primary" type="button">完成 <svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <template id="answer"><button class="beta-option" type="button"><span></span><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></template>
+  </dialog>
+  <div id="message" role="status"></div>
+</body>
+</html>

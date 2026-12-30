@@ -35,6 +35,125 @@ items={[
 ]}
 />
 
+## 可选的评分规则打分
+
+偏好判断只告诉你哪个回答更好，即使两个回答都很差。而评分规则任务还会按固定的 1–5 分档，就你给定的标准给每个回答打分。例如，获胜方得 2 分、落败方得 1 分，仍说明两个回答都不好。打分为 `(5, 5)` 的平局则说明两个回答都满足了标准。分数是评审模型给出的估计，并不保证正确。
+
+:::note 可用性
+
+这些端点需要包含[评分规则打分支持](https://github.com/BerriAI/litellm/pull/52321)的代理版本。在使用示例之前，请先确认你部署的构建已包含该改动。该功能默认关闭。
+
+:::
+
+### 开启评分规则任务
+
+在设置 `LITELLM_SHADOW_EVAL_RUBRIC_ENABLED=true` 之前，先升级共享该数据库的所有 API 与抽样 worker。通过部署环境把这个设置下发到每个 worker，然后重启或重新部署这些 worker。
+
+```bash
+export LITELLM_SHADOW_EVAL_RUBRIC_ENABLED=true
+```
+
+常规的代理 schema 迁移会为任务的评分规则及其版本，以及每个被评估组合的真实与影子分数添加可空字段。它不会改写已有行，也不会给更早的尝试补上分数。现有的纯偏好任务及其结果负载保持不变。仅靠这次迁移并不会启用评分规则打分。
+
+:::warning 先升级所有 worker
+
+旧版 worker 会忽略该功能开关，并把评分规则任务当作纯偏好任务处理。它们可能在没有任何分数的情况下记录成功的判定。只要还有旧版 worker 共享数据库，就不要开启评分规则任务。
+
+:::
+
+### 启动评分规则任务
+
+使用代理管理员凭证创建任务。请求接受的目标、路由器、抽样比例、时长与预算设置与 `POST /auto_router/shadow_eval/start` 相同，另外还要求必填的 `rubric`。提供非空白的纯文本，最多 4,000 个字符。每个任务会存储自己的评分规则，且在该任务的生命周期内固定不变。
+
+示例指向一个已有团队和一个已配置好的 auto-router。把 `LITELLM_ADMIN_KEY` 设为你的管理员凭证，`TEAM_ID` 设为该团队的 ID，`ROUTER_NAME` 设为 auto-router 的模型名。示例使用 `curl` 和 `jq`。
+
+```bash
+export PROXY_BASE_URL=http://localhost:4000
+
+JOB_ID=$(
+  jq -n \
+    --arg team_id "$TEAM_ID" \
+    --arg router_name "$ROUTER_NAME" \
+    '{team_ids: [$team_id], router_name: $router_name,
+      shadow_percentage: 10, max_budget: 1, duration_days: 1,
+      rubric: "Answer the question correctly and directly in at most three sentences."}' |
+  curl --fail-with-body --silent --show-error \
+    "$PROXY_BASE_URL/auto_router/shadow_eval/rubric/start" \
+    -H "Authorization: Bearer $LITELLM_ADMIN_KEY" \
+    -H 'Content-Type: application/json' \
+    --data-binary @- |
+  jq -er '.job_id'
+)
+```
+
+成功的请求返回 HTTP 201，包含任务 ID、评分规则和打分契约版本。当功能开关关闭时，创建返回 HTTP 400；评分规则为空或超长时返回 HTTP 422。没有评分规则路由的旧版代理返回 HTTP 404。向原始 start 路由发送 `rubric` 字段并不会创建评分规则任务。
+
+继续用该团队现有的凭证发送正常请求。默认的正向方向会抽样未使用被评估路由器的请求，并让它经由该路由器再发一次。调用方仍然只会收到真实响应。除非你设置了 `judge_model`，评分规则任务会沿用现有的默认评审模型。
+
+### 读取并解读分数
+
+```bash
+curl --fail-with-body --silent --show-error \
+  "$PROXY_BASE_URL/auto_router/shadow_eval/$JOB_ID/rubric_results" \
+  -H "Authorization: Bearer $LITELLM_ADMIN_KEY"
+```
+
+分数端点允许代理管理员和管理员查看者访问。它返回总体以及每个路由器分支（arm）的联合分数分布。下面这个示例响应包含三组已打分的对比，其中一组的两个回答都没有满足评分规则。
+
+```json
+{
+  "job_id": "example-job-id",
+  "rubric": "Answer the question correctly and directly in at most three sentences.",
+  "rubric_version": 1,
+  "overall": {
+    "group": "all",
+    "graded_count": 3,
+    "ungraded_count": 0,
+    "grade_distribution": [
+      {"real_grade": 1, "shadow_grade": 1, "turn_count": 1},
+      {"real_grade": 5, "shadow_grade": 5, "turn_count": 2}
+    ]
+  },
+  "by_router": [
+    {
+      "group": "your-auto-router",
+      "graded_count": 3,
+      "ungraded_count": 0,
+      "grade_distribution": [
+        {"real_grade": 1, "shadow_grade": 1, "turn_count": 1},
+        {"real_grade": 5, "shadow_grade": 5, "turn_count": 2}
+      ]
+    }
+  ]
+}
+```
+
+| 分数 | 相对该任务评分规则的含义 |
+| --- | --- |
+| 1 | 不满足标准 |
+| 2 | 只满足少量标准 |
+| 3 | 大约满足一半标准 |
+| 4 | 满足大部分标准 |
+| 5 | 完全满足标准 |
+
+`real_grade` 始终描述调用方收到的响应。`shadow_grade` 描述被复制的那份响应，包括在反向任务中也是如此。评审模型看到的是随机化的 A/B 标签，在分数写入之前会被映射回去。分数相同仍可能存在偏好的一方。
+
+`graded_count` 统计两个分数都存在的对比。`ungraded_count` 统计缺少某个分数的成功偏好判定，例如由旧版 worker 写入的结果。这些行会被排除在 `grade_distribution` 之外，绝不会被当作零分或低分。对于包含多个路由器的任务，总体计数按每个请求与每个路由器分支各算一次对比。用 `by_router` 来比较各分支。
+
+偏好结论、置信度摘要与评估错误仍通过现有的 `GET /auto_router/shadow_eval/{job_id}` 端点读取。分数无效或缺失会使整个评分规则判定失效，并产生一条已记录的评估错误，而不是一个成功的纯偏好判定。分数必须是从 1 到 5 的 JSON 整数。字符串、布尔值、浮点数和超出范围的值都会被拒绝。出错的那次评估会从分数分布中排除。对纯偏好任务，分数端点返回 HTTP 404。
+
+### 回滚前先停止任务
+
+在启动任何不支持评分规则的 worker 之前，先在所有已升级的 worker 上关闭该功能，停止每个正在运行的评分规则任务，并等待或清空它们进行中的评估。应用该开关需要重启或重新部署。你可以用管理员凭证通过现有端点停止每个任务。
+
+```bash
+curl --fail-with-body --silent --show-error -X POST \
+  "$PROXY_BASE_URL/auto_router/shadow_eval/$JOB_ID/stop" \
+  -H "Authorization: Bearer $LITELLM_ADMIN_KEY"
+```
+
+在启动旧版 worker 之前，先清空或停止已升级的 worker。只等待大约 10 秒的任务缓存过期，并不能保证进行中的评估已经结束。仅靠功能开关无法保障回滚安全，因为旧版 worker 会忽略它。降级到不支持评分规则的版本时，评分规则任务无法不中断地继续。
+
 ## 在自己的提示词上评估 JEV
 
 先用[测试路由](/docs/auto_router/setup#jev-分类器typesafe-ai)检查分层选择，再用影子评估对比实际回答。分类器与你的分层标签对得上，并不能说明所选模型回答得好。在把 JEV 与其他分类器做比较之前，先冻结你的评分规则与标签，并把分歧情况与正确率分开上报

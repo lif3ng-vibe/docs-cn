@@ -1,3 +1,7 @@
+---
+displayed_sidebar: tutorialSidebar
+---
+
 # CLI 参数
 
 本页汇总了 LiteLLM 代理服务器（proxy server）支持的全部命令行界面（CLI）参数。
@@ -64,7 +68,8 @@
 ### --keepalive_timeout
    - **默认值**：`None`
    - **类型**：`int`
-   - 以秒为单位设置 uvicorn 的 keepalive 超时（对应 uvicorn 的 timeout_keep_alive 参数）。
+   - 以秒为单位设置 uvicorn 的 keepalive 超时（对应 uvicorn 的 timeout_keep_alive 参数）。uvicorn 的默认值是 5 秒。当上游有会复用连接的负载均衡器时，应把该值设置为高于负载均衡器的空闲超时，参见 [Keepalive 超时](https://docs.litellm.ai/docs/proxy/server_tuning#keepalive-timeout)。
+   - `--run_gunicorn` 会忽略该参数，其 worker 沿用 Gunicorn 的 2 秒 keep-alive。
    - **用法**：
      ```shell
      litellm --keepalive_timeout 30
@@ -74,6 +79,32 @@
     export KEEPALIVE_TIMEOUT=30
     litellm
     ```
+
+### --log_pipelined_requests
+
+该布尔开关默认关闭。设置 `--log_pipelined_requests` 或 `LOG_PIPELINED_REQUESTS=True` 后，当某个连接在上一个响应尚未结束时又到达新的 HTTP/1.1 请求，代理会记录一条警告。代理会保持该连接打开，并按顺序处理这些请求。如果同时开启记录与重置，[`--reset_pipelined_requests`](#--reset_pipelined_requests) 优先生效。
+
+### --reset_pipelined_requests
+
+该布尔开关默认关闭。设置 `--reset_pipelined_requests` 或 `RESET_PIPELINED_REQUESTS=True` 后，当新的请求在上一个响应尚未结束时到达，代理会重置该连接，并在每次重置时记录一条包含对端地址的警告。刻意进行流水线（pipelining）请求的客户端同样会被重置。当然，客户端在每个响应结束后仍可以继续复用连接。
+
+支持该行为的服务器参见[流水线请求](https://docs.litellm.ai/docs/proxy/server_tuning#pipelined-requests)。
+
+### --max_request_header_size
+
+默认为 `16384` 字节（16 KiB）。接受正整数，可通过 `--max_request_header_size` 或环境变量 `MAX_REQUEST_HEADER_SIZE` 设置；显式的 CLI 取值优先于环境变量。
+
+```shell
+litellm --config config.yaml --max_request_header_size 131072
+```
+
+```shell
+MAX_REQUEST_HEADER_SIZE=131072 litellm --config config.yaml --run_gunicorn
+```
+
+仅当默认的 Uvicorn 服务器或 `--run_gunicorn` 下的 Uvicorn worker 使用 h11 时生效。设置该 CLI 开关或环境变量不会影响 Uvicorn 的解析器自动选择：安装了 httptools 时，Uvicorn 通常会选用它并忽略该设置；选用 h11 时，其默认缓冲区为 16 KiB，该设置修改的就是这块缓冲区。在 `--run_hypercorn` 和 `--run_granian` 下被忽略。
+
+该参数对应 Uvicorn 的 `h11_max_incomplete_event_size`，即为不完整 HTTP 事件缓冲的字节数。[Uvicorn 文档记载其默认值为 16384 字节](https://uvicorn.dev/settings/#implementation)。它并不是对每个完整请求头块总大小的硬性限制：一个很大的请求头块若一次性读入就能通过，若分段到达或分多个 TLS 记录到达则会返回 `400 Invalid HTTP request received.`。如果上游网关会附加较大的身份标识请求头，请调大该值；它不会改变该网关自身强制的限制。
 
 ### --timeout_worker_healthcheck
    - **默认值**：`None`（沿用 uvicorn 自身的默认值 5 秒）
@@ -95,6 +126,7 @@
    - **默认值**：`None`
    - **类型**：`int`
    - worker 处理完该数量的请求后重启。有助于缓解内存随时间增长的问题。
+   - 每次回收都会断开位于 keep-alive 反向代理背后的请求，并且自 v1.108.0 起，还会取消在 `GRACEFUL_SHUTDOWN_TIMEOUT` 之后仍在运行的请求。只应把它作为内存增长问题的最后手段使用，参见[回收 worker](./server_tuning.md#回收-worker)。
    - uvicorn：映射到 `limit_max_requests`
    - gunicorn：映射到 `max_requests`
    - **用法**：
@@ -442,6 +474,15 @@ database:
      litellm --use_prisma_db_push
      ```
 
+### --check_migrations_against_existing_data
+   - **默认值**：`False`
+   - **类型**：`bool`（开关）
+   - 在 `DATABASE_URL` 上对本版本的待执行迁移做演练（dry run）：真实的 SQL 会在一个最终回滚的事务里运行，因此 PostgreSQL 会报告会导致升级失败的行或 schema，然后退出。退出码 0 会列出每个迁移及其耗时，2 则打印 PostgreSQL 的报错。该操作会持有与升级相同的锁，请在低峰期运行。需要 `DATABASE_URL`。参见[数据库迁移](https://docs.litellm.ai/docs/proxy/database_migrations)。
+   - **用法**：
+     ```shell
+     litellm --check_migrations_against_existing_data
+     ```
+
 ## 调试
 
 ### --debug
@@ -475,7 +516,7 @@ database:
 ### --local
    - **默认值**：`False`
    - **类型**：`bool`（开关）
-   - 用于本地调试。
+   - 以零配置、无数据库的本地编码代理（coding-agent）模式在 `127.0.0.1` 上启动代理（默认端口 `4000`）。从环境变量和本地拉取的 Ollama 模型（`127.0.0.1:11434/api/tags`）发现提供商 API 密钥，生成一个引用 `os.environ/<KEY>` 的临时 `0600` 配置；除非传入 `--config`，否则忽略继承而来的数据库／配置环境变量；在未设置 `LITELLM_MASTER_KEY` 时拒绝非环回（loopback）的 `--host` 值。与 `lite <agent> --local` 和 `lite up --local` 搭配使用。参见[本地快速上手](./local_quick_start.md)。
    - **用法**：
      ```shell
      litellm --local
@@ -485,16 +526,26 @@ database:
 
 ### --test
    - **类型**：`bool`（开关）
-   - 对代理的对话补全 URL 发起一次测试请求。
+   - 向一个已在 `http://<--host>:<--port>` 上运行的代理发送测试请求（默认为 `http://0.0.0.0:4000`，或在环境变量中设置了 `HOST` 与 `PORT` 时使用它们），因此请传入与代理实际监听一致的 `--port`。
+   - 该行为自 <SinceVersion v="1.113.0" /> 起，首次出现在 `v1.113.0-dev.1` 预发布版中。从 v1.61.17 起直到该版本之前（包括 1.108 LTS 系列），`litellm --test` 会以 `ValueError: Invalid test value` 停止。
+   - 仅当 `--host` 是本地地址（即 `localhost`、`127.0.0.1` 这类环回地址，或 `0.0.0.0`）时才发送 `Authorization: Bearer $LITELLM_MASTER_KEY`。其他任何 host 都会使用占位密钥，因此设置了主密钥（master key）的代理会返回 401，与未设置 `LITELLM_MASTER_KEY` 时的表现一致。
+   - 未传 `--model` 时，它会调用 `GET /v1/models?return_wildcard_routes=true`，并按名称（在任何通配路由之前）选取代理列出的第一个模型，跳过以 chat 或 responses 之外模式列出的模型（例如 embedding），并优先选择在 LiteLLM 模型成本表中尚未超过弃用日期的模型。如果代理完全没有按名称列出 chat 模型（例如 `model_name: openai/*` 这类仅有通配路由的配置），它会直接退出并提示 `lists no chat model by name, pass one with --model`。传入 `--model <name>` 时则跳过该调用，直接使用你指定的模型。名称中包含 `ollama` 且未传 `--api_base` 时，还会先在后台启动 `ollama serve`。
+   - 随后它会向该模型发送一次对话补全（`POST /chat/completions`）、一次流式对话补全（同一路由加 `stream: true`）和一次文本补全（`POST /completions`），并打印每个响应。
    - **用法**：
      ```shell
-     litellm --test
+     export LITELLM_MASTER_KEY=sk-your-key
+     litellm --test --port 4000
+     ```
+   - **在仅有通配路由的代理上使用**：
+     ```shell
+     export LITELLM_MASTER_KEY=sk-your-key
+     litellm --test --port 4000 --model openai/{{openai_small}}
      ```
 
 ### --test_async
    - **默认值**：`False`
    - **类型**：`bool`（开关）
-   - 调用异步端点 `/queue/requests` 和 `/queue/response`。
+   - 仅为向后兼容保留的空操作（no-op）开关。CLI 会直接忽略它，因此 `litellm --test_async` 与单纯的 `litellm` 一样启动代理。
    - **用法**：
      ```shell
      litellm --test_async
@@ -503,7 +554,7 @@ database:
 ### --num_requests
    - **默认值**：`10`
    - **类型**：`int`
-   - 向异步端点发送的请求数量（配合 `--test_async` 使用）。
+   - 仅为向后兼容保留的空操作（no-op）选项。CLI 会直接忽略它。
    - **用法**：
      ```shell
      litellm --test_async --num_requests 100
@@ -511,10 +562,13 @@ database:
 
 ### --health
    - **类型**：`bool`（开关）
-   - 对 config.yaml 中的所有模型执行健康检查。
+   - 向一个已在 `http://<--host>:<--port>` 上运行的代理调用 `GET /health`，默认值与密钥规则与 `--test` 相同，并打印包含 `healthy_endpoints`、`unhealthy_endpoints`、`healthy_count` 和 `unhealthy_count` 的 JSON 响应。它报告的是运行中代理所服务的模型，完全不读取 config.yaml。[来自 API 的模型健康状态](./health.md#通过-api-获取模型健康状态)说明了该检查何时会对每个模型发起真实请求。
+   - 发送密钥自 <SinceVersion v="1.113.0" /> 起（首次出现在 `v1.113.0-dev.1` 预发布版中）。更早的版本（包括 1.108 LTS 系列）不发送密钥，因此设置了主密钥的代理会返回 401。
+   - 在 v1.113.0 及更高版本且 `openai` 包为 3.x 时（即全新 `pip install` 或 `uv tool install` 会装到的版本），`litellm --health` 在发送任何请求之前就会以 `TypeError: 'Timeout' object cannot be interpreted as an integer` 崩溃。Docker 镜像不受影响。解决办法是在同一环境中运行 `pip install 'openai<3'`；对于 `uv tool install`，则用 `uv tool install --force 'litellm[proxy]==X.Y.Z' --with 'openai<3'` 重新安装同一版本，其中 `X.Y.Z` 是 `litellm --version` 输出的版本号。
    - **用法**：
      ```shell
-     litellm --health
+     export LITELLM_MASTER_KEY=sk-your-key
+     litellm --health --port 4000
      ```
 
 ## 其他选项

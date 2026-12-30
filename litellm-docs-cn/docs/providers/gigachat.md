@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 上的 GigaChat API：Python SDK 与网关"
+sidebar_label: "GigaChat"
+description: "通过 Python SDK 或 AI 网关，使用 gigachat/ 前缀经 LiteLLM 调用 Sber GigaChat 模型。支持流式、函数调用、结构化输出与嵌入。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

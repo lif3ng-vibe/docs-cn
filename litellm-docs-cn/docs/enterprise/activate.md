@@ -10,7 +10,7 @@ import TabItem from '@theme/TabItem';
 
 LiteLLM Enterprise 是一份适用于网关镜像的许可证密钥（license key），而你当前运行的正是这个镜像。密钥用来解锁企业版功能。你无需安装另一个镜像，也无需迁移数据。
 
-许可证密钥是一段 JWT。购买许可证或开启 [30 天试用](https://www.litellm.ai/enterprise#trial)时，LiteLLM 会把密钥发给你。
+网关会先用镜像内置的公钥对许可证密钥的签名做离线校验；未通过该校验的密钥（例如较旧的密钥）会再交给 LiteLLM 许可证服务器检查。购买许可证或开启 [30 天试用](https://www.litellm.ai/enterprise#trial)时，LiteLLM 会把密钥发给你。
 
 ## 设置许可证密钥
 

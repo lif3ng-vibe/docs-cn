@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 上的 Cognition API：SWE 模型配置"
+sidebar_label: "Cognition"
+description: "通过 Python SDK 或 AI 网关调用 Cognition 的 swe-1.7、swe-1.7-lightning 与 swe-1.6 编码模型，支持工具调用、/v1/messages 与成本追踪。"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

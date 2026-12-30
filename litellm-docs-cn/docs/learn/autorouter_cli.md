@@ -19,7 +19,7 @@ description: 用 lite CLI 在本地针对真实运行的代理试用 LiteLLM 的
 `lite autoroute start` 会在你的机器上运行一个临时代理，因此需要完整的代理运行时：[CLI 快速上手](../proxy/management_cli.md#快速上手)里那条轻量的 `install-cli.sh` 一行命令只安装 `litellm[cli]`，在这里不够用，下面的命令会替代这种安装方式。它用一条 curl 命令从 `main` 分支安装 `litellm[proxy]`；如果缺少 `uv`，会自动装好。
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/BerriAI/litellm/main/scripts/install.sh | \
+curl -fsSL https://raw.githubusercontent.com/BerriAI/litellm/main/litellm/scripts/install.sh | \
   LITELLM_CLI_REF=main sh
 ```
 

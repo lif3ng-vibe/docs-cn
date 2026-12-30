@@ -1,3 +1,9 @@
+---
+title: "LiteLLM 接入 Grounding with Bing Search API"
+sidebar_label: "Grounding with Bing Search（Microsoft Foundry）"
+description: "在 LiteLLM 中使用 Grounding with Bing Search：经由 Microsoft Foundry 项目，在 Python SDK 调用 search()，或在 AI 网关调用 /v1/search。"
+---
+
 # Grounding with Bing Search（Microsoft Foundry）
 
 [Grounding with Bing Search](https://learn.microsoft.com/en-us/azure/ai-foundry/agents/how-to/tools/bing-grounding) 在 [Microsoft Foundry](https://learn.microsoft.com/en-us/azure/ai-foundry/) 项目里通过一个模型部署来执行网页搜索，使用的是该项目的 Responses API。搜索由模型完成并返回带引用的结果，因此搜索流量始终留在你的 Foundry 项目内，并由 Azure 计费
