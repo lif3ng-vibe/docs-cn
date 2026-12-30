@@ -170,10 +170,10 @@ jobs:
           # issue #35 修改：本 run 会话归档的确定性 URL（归档步成功推送 claude-sessions 分支后
           # 即可访问）——翻译与对照登记两处归档共用同一 runId 目录，URL 一个就够。注入 claude
           # prompt 供回帖附会话链接；归档步失败/无会话时清空，终态回帖随之省略，绝不给死链。
-          # SESSION_PAGES_URL = Pages 渲染版直达本 run 会话页（目录结构与分支一致；下次
-          # Pages 部署后可访问）
+          # SESSION_LIVE_URL = 实时渲染版深链（live.html 页面异步拉取分支 raw 现场渲染，
+          # run 归档后即可看，免部署）
           echo "SESSION_RUN_URL=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/tree/claude-sessions/translate/issue-$ISSUE_NUMBER/${{ github.run_id }}" >> "$GITHUB_ENV"
-          echo "SESSION_PAGES_URL=https://lif3ng-vibe.github.io/docs-cn/sessions/translate/issue-$ISSUE_NUMBER/${{ github.run_id }}/" >> "$GITHUB_ENV"
+          echo "SESSION_LIVE_URL=https://lif3ng-vibe.github.io/docs-cn/sessions/live.html#translate/issue-$ISSUE_NUMBER/${{ github.run_id }}" >> "$GITHUB_ENV"
 
       - name: checkout hub（PAT 持久凭据，供 checkpoint push）
         if: env.DOCS_RUN != 'false'
@@ -545,7 +545,7 @@ jobs:
           - 只允许 push translate/${SLUG} 分支；git 身份已配置好，直接用
           - push 一律用 origin 预配凭据（禁止拼带 token 的 URL 推 git）
           - 回帖出口（硬性）：全部回帖一律 node /tmp/gh-comment/gh-comment.cjs post --issue ${ISSUE_NUMBER} --file <正文文件> 发出（包装器先 lint/autofix 链接粘连再发，勿直接 gh issue comment）；正文里裸 URL 一律写成 Markdown 链接 [文字](URL)，不得不用裸 URL 时其后必须留空格或换行，链接目标里不写全角标点
-          - 会话回执（issue #35 修改）：本 run 的 Claude 会话由归档步自动归档——收官/提问回帖末尾附一行「🗂 本 run 会话归档：[分支目录](${SESSION_RUN_URL})（立即可看）· [渲染版](${SESSION_PAGES_URL})（归档后自动部署，通常几分钟内可访问）」
+          - 会话回执（issue #35 修改）：本 run 的 Claude 会话由归档步自动归档——收官/提问回帖末尾附一行「🗂 本 run 会话归档：[分支目录](${SESSION_RUN_URL})（立即可看）· [实时渲染](${SESSION_LIVE_URL})（异步拉取分支 raw 现场渲染，run 归档后即可看）」
           - dist 与 node_modules 不进 git
           - RESUME=${RESUME}：=1 时先读 progress.md 与 issue 评论，已 commit 批次绝不重做（顶端「WIP: 异常中断残留」提交是残留兜底步的死后产物，先核对再决定采用或重做）；=0 全新开工
           EOF
@@ -574,7 +574,7 @@ jobs:
           - 只允许 push translate/${SLUG} 分支；git 身份已配置好，直接用
           - push 一律用 origin 预配凭据（DOCS_CN_PAT，含 workflows 写权限），禁止用 GH_TOKEN 拼带 token 的 URL 推 git——App token 有 contents 但 GitHub 硬性禁止它推 workflow 文件
           - 回帖出口（硬性）：全部回帖一律 node /tmp/gh-comment/gh-comment.cjs post --issue ${ISSUE_NUMBER} --file <正文文件> 发出（包装器先 lint/autofix 链接粘连再发，勿直接 gh issue comment）；正文里裸 URL 一律写成 Markdown 链接 [文字](URL)，不得不用裸 URL 时其后必须留空格或换行，链接目标里不写全角标点
-          - 会话回执（issue #35 修改）：本 run 的 Claude 会话由归档步自动归档——收官/提问回帖末尾附一行「🗂 本 run 会话归档：[分支目录](${SESSION_RUN_URL})（立即可看）· [渲染版](${SESSION_PAGES_URL})（归档后自动部署，通常几分钟内可访问）」
+          - 会话回执（issue #35 修改）：本 run 的 Claude 会话由归档步自动归档——收官/提问回帖末尾附一行「🗂 本 run 会话归档：[分支目录](${SESSION_RUN_URL})（立即可看）· [实时渲染](${SESSION_LIVE_URL})（异步拉取分支 raw 现场渲染，run 归档后即可看）」
           - 每批 commit 后立即 git push origin HEAD，并 node /tmp/gh-comment/gh-comment.cjs post --issue ${ISSUE_NUMBER} --file <正文文件> 回帖一行进度
           - progress.md 随批提交；dist 与 node_modules 不进 git
           - 持续 429 / 额度耗尽：按 429 协议回帖（已完成/剩余/如何 /continue）+ 打 quota-blocked label + STATUS 写 paused:quota 后正常退出；功能死局（要改需求才能继续）用 blocked label
@@ -610,7 +610,7 @@ jobs:
           - 只允许 push translate/${SLUG} 分支；git 身份已配置好，直接用
           - push 一律用 origin 预配凭据（DOCS_CN_PAT，含 workflows 写权限），禁止用 GH_TOKEN 拼带 token 的 URL 推 git——App token 有 contents 但 GitHub 硬性禁止它推 workflow 文件
           - 回帖出口（硬性）：全部回帖一律 node /tmp/gh-comment/gh-comment.cjs post --issue ${ISSUE_NUMBER} --file <正文文件> 发出（包装器先 lint/autofix 链接粘连再发，勿直接 gh issue comment）；正文里裸 URL 一律写成 Markdown 链接 [文字](URL)，不得不用裸 URL 时其后必须留空格或换行，链接目标里不写全角标点
-          - 会话回执（issue #35 修改）：本 run 的 Claude 会话由归档步自动归档——收官/提问回帖末尾附一行「🗂 本 run 会话归档：[分支目录](${SESSION_RUN_URL})（立即可看）· [渲染版](${SESSION_PAGES_URL})（归档后自动部署，通常几分钟内可访问）」
+          - 会话回执（issue #35 修改）：本 run 的 Claude 会话由归档步自动归档——收官/提问回帖末尾附一行「🗂 本 run 会话归档：[分支目录](${SESSION_RUN_URL})（立即可看）· [实时渲染](${SESSION_LIVE_URL})（异步拉取分支 raw 现场渲染，run 归档后即可看）」
           - 每批 commit 后立即 git push origin HEAD，并 node /tmp/gh-comment/gh-comment.cjs post --issue ${ISSUE_NUMBER} --file <正文文件> 回帖一行进度（批次名/页数/状态）
           - progress.md、.anchor-maps/、GLOSSARY.md 随批提交；dist 与 node_modules 不进 git
           - 持续 429 / 额度耗尽：按 429 协议回帖（已完成/剩余/如何 /continue）+ 打 quota-blocked label + STATUS 写 paused:quota 后正常退出；功能死局（要改需求才能继续）用 blocked label
@@ -660,7 +660,7 @@ jobs:
             # 入库，这里不清空——否则 compare prompt 注入的会是空 URL
             ARCHIVED="$(printf '%s' "$OUT" | sed -n 's/.*"archived":\([0-9]\+\).*/\1/p')"
             if [ -n "$ARCHIVED" ] && [ "$ARCHIVED" != "0" ] && [ -n "${SESSION_RUN_URL:-}" ]; then
-              echo "🗂 本 run Claude 会话归档：[${SESSION_RUN_URL}](${SESSION_RUN_URL})（立即可看）· [渲染版](${SESSION_PAGES_URL})（归档后自动部署，通常几分钟内可访问）" >> "$GITHUB_STEP_SUMMARY"
+              echo "🗂 本 run Claude 会话归档：[${SESSION_RUN_URL}](${SESSION_RUN_URL})（立即可看）· [实时渲染](${SESSION_LIVE_URL})（异步拉取分支 raw 现场渲染，run 归档后即可看）" >> "$GITHUB_STEP_SUMMARY"
               # issue #35 修改：归档成功即自动触发 Pages 部署——渲染版免等下一次合并
               gh workflow run deploy-pages.yml --ref master >/dev/null 2>&1 \
                 || echo "::warning::deploy-pages 自动触发失败（不挡主流程）——渲染版等下一次合并后更新"
@@ -803,7 +803,7 @@ jobs:
           # issue #35 修改：CI 收尾回帖附本 run 会话归档链接（归档步失败/无会话时为空 → 省略）
           SESSION_NOTE=""
           if [ -n "${SESSION_RUN_URL:-}" ]; then
-            SESSION_NOTE="$(printf '\n\n---\n🗂 本 run 的 Claude 会话归档：[分支目录](%s)（立即可看）· [渲染版](%s)（归档后自动部署，通常几分钟内可访问）' "$SESSION_RUN_URL" "${SESSION_PAGES_URL:-}")"
+            SESSION_NOTE="$(printf '\n\n---\n🗂 本 run 的 Claude 会话归档：[分支目录](%s)（立即可看）· [实时渲染](%s)（异步拉取分支 raw 现场渲染，run 归档后即可看）' "$SESSION_RUN_URL" "${SESSION_LIVE_URL:-}")"
           fi
           git fetch origin master
           if git merge --no-edit origin/master; then
@@ -874,7 +874,7 @@ jobs:
           printf '%s\n' "$DONE_BODY" > done-body.md
           # issue #35 修改：收官回帖附本 run 会话归档链接（归档步失败/无会话时为空 → 省略）
           if [ -n "${SESSION_RUN_URL:-}" ]; then
-            printf '\n🗂 本 run 的 Claude 会话归档：[分支目录](%s)（立即可看）· [渲染版](%s)（归档后自动部署，通常几分钟内可访问）\n' "$SESSION_RUN_URL" "${SESSION_PAGES_URL:-}" >> done-body.md
+            printf '\n🗂 本 run 的 Claude 会话归档：[分支目录](%s)（立即可看）· [实时渲染](%s)（异步拉取分支 raw 现场渲染，run 归档后即可看）\n' "$SESSION_RUN_URL" "${SESSION_LIVE_URL:-}" >> done-body.md
           fi
           node /tmp/gh-comment/gh-comment.cjs post --issue "$ISSUE_NUMBER" --file done-body.md
           gh issue edit "$ISSUE_NUMBER" --remove-label translate || true
@@ -1017,7 +1017,7 @@ jobs:
           凭据分工：git push 与 gh run watch/release 用 DOCS_CN_PAT（每条命令前缀 GH_TOKEN="$DOCS_CN_PAT"）；issue 评论用默认 GH_TOKEN。**不要把 PAT 写进任何文件或回帖。**
 
           回帖出口（硬性）：全部回帖一律 node /tmp/gh-comment/gh-comment.cjs post --issue ${ISSUE_NUMBER} --repo lif3ng-vibe/docs-cn --file <正文文件> 发出（包装器先 lint/autofix 链接粘连再发，勿直接 gh issue comment；/tmp/gh-comment 已由 hub 侧就位，当前目录在 docs-compare 工作副本也可用）；正文里裸 URL 一律写成 Markdown 链接 [文字](URL)，不得不用裸 URL 时其后必须留空格或换行。
-          会话回执（issue #35 修改）：本 run 的对照登记会话由归档步自动归档——收官/提问回帖末尾附一行「🗂 本 run 会话归档：[分支目录](${SESSION_RUN_URL})（立即可看）· [渲染版](${SESSION_PAGES_URL})（归档后自动部署，通常几分钟内可访问）」。
+          会话回执（issue #35 修改）：本 run 的对照登记会话由归档步自动归档——收官/提问回帖末尾附一行「🗂 本 run 会话归档：[分支目录](${SESSION_RUN_URL})（立即可看）· [实时渲染](${SESSION_LIVE_URL})（异步拉取分支 raw 现场渲染，run 归档后即可看）」。
 
           边界：只动当前 docs-compare 工作副本并推 main（已授权）；不碰上级 hub 工作区；临时 config 与产物不提交。临期收敛：job 硬超时 350 分钟，RUN_STARTED（env）= 本 run 开始时刻——剩 <25 分钟不做新登记动作，把已完成部分 commit+push 并回帖说明进度后正常退出（issue #31）。红灯处理：npm test/构建挂、锚点表 0 页、compare CI 红、Release 缺资产——先重试一次，仍挂则 node /tmp/gh-comment/gh-comment.cjs post --issue ${ISSUE_NUMBER} --repo lif3ng-vibe/docs-cn --file <正文文件> 说明卡点（用默认 GH_TOKEN）+ gh issue edit --add-label blocked -R lif3ng-vibe/docs-cn + 正常退出。
           EOF
@@ -1051,7 +1051,7 @@ jobs:
             # 本步是唯一入库点）；失败/无会话清空——后续回帖省略，绝不给死链
             ARCHIVED="$(printf '%s' "$OUT" | sed -n 's/.*"archived":\([0-9]\+\).*/\1/p')"
             if [ -n "$ARCHIVED" ] && [ "$ARCHIVED" != "0" ] && [ -n "${SESSION_RUN_URL:-}" ]; then
-              echo "🗂 本 run Claude 会话归档（翻译 + 对照登记）：[${SESSION_RUN_URL}](${SESSION_RUN_URL})（立即可看）· [渲染版](${SESSION_PAGES_URL})（归档后自动部署，通常几分钟内可访问）" >> "$GITHUB_STEP_SUMMARY"
+              echo "🗂 本 run Claude 会话归档（翻译 + 对照登记）：[${SESSION_RUN_URL}](${SESSION_RUN_URL})（立即可看）· [实时渲染](${SESSION_LIVE_URL})（异步拉取分支 raw 现场渲染，run 归档后即可看）" >> "$GITHUB_STEP_SUMMARY"
               # issue #35 修改：归档成功即自动触发 Pages 部署（对照登记归档是 run 内第二次
               # 触发——deploy-pages 的 pages 并发组会取消前一个，最终以最新数据重渲）
               gh workflow run deploy-pages.yml --ref master >/dev/null 2>&1 \
@@ -1082,7 +1082,7 @@ jobs:
           } > compare-fail.md
           # issue #35 修改：对照登记失败回帖同样附会话归档链接（排查登记中断现场）
           if [ -n "${SESSION_RUN_URL:-}" ]; then
-            printf '\n---\n🗂 本 run 的 Claude 会话归档：[分支目录](%s)（立即可看）· [渲染版](%s)（归档后自动部署，通常几分钟内可访问）\n' "$SESSION_RUN_URL" "${SESSION_PAGES_URL:-}" >> compare-fail.md
+            printf '\n---\n🗂 本 run 的 Claude 会话归档：[分支目录](%s)（立即可看）· [实时渲染](%s)（异步拉取分支 raw 现场渲染，run 归档后即可看）\n' "$SESSION_RUN_URL" "${SESSION_LIVE_URL:-}" >> compare-fail.md
           fi
           node /tmp/gh-comment/gh-comment.cjs post --issue "$ISSUE_NUMBER" --file compare-fail.md
           gh issue edit "$ISSUE_NUMBER" --add-label blocked || true
@@ -1145,7 +1145,7 @@ jobs:
           fi
           # issue #35 修改：失败回帖同样附本 run 会话归档链接——排查翻译中断现场最直接的入口
           if [ -f fail-body.md ] && [ -n "${SESSION_RUN_URL:-}" ]; then
-            printf '\n---\n🗂 本 run 的 Claude 会话归档：[分支目录](%s)（立即可看）· [渲染版](%s)（归档后自动部署，通常几分钟内可访问）\n' "$SESSION_RUN_URL" "${SESSION_PAGES_URL:-}" >> fail-body.md
+            printf '\n---\n🗂 本 run 的 Claude 会话归档：[分支目录](%s)（立即可看）· [实时渲染](%s)（异步拉取分支 raw 现场渲染，run 归档后即可看）\n' "$SESSION_RUN_URL" "${SESSION_LIVE_URL:-}" >> fail-body.md
           fi
           # post 失败降级 gh issue comment 再兜一道；仍失败 ::warning:: 告警不静默
           node /tmp/gh-comment/gh-comment.cjs post --issue "$ISSUE_NUMBER" --file fail-body.md \
