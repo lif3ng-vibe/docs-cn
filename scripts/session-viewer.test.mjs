@@ -348,7 +348,21 @@ test('live.html 运行时冒烟：stub DOM/fetch 驱动页面 IIFE——列表/r
 
     // stub DOM / location / fetch（索引：request 一条 + translate 404；会话 JSONL 用 fixture）
     const els = {};
-    const makeEl = () => ({ innerHTML: '', listeners: {}, addEventListener(t, f) { this.listeners[t] = f; }, querySelectorAll() { return []; } });
+    const fetchedUrls = [];
+    let sessClickHandler = null;
+    const makeEl = () => ({
+      innerHTML: '',
+      listeners: {},
+      addEventListener(t, f) { this.listeners[t] = f; },
+      // run 视图渲染后，app.querySelectorAll('a[data-sess]') 需要拿到会话锚点驱动 loadSession
+      querySelectorAll(sel) {
+        if (sel !== 'a[data-sess]') return [];
+        return [{
+          getAttribute(k) { return k === 'data-sess' ? '-home-repo-docs/main-200.jsonl' : ''; },
+          addEventListener(t, f) { if (t === 'click') sessClickHandler = f; },
+        }];
+      },
+    });
     let hashHandler = null;
     const location = { hash: '' };
     const entry = { workflow: 'request', issue: 35, runId: '200', phase: 'execute', archivedAt: '2026-12-28T11:00:00Z', sessionCount: 1, firstPrompt: '实时提示词', sessions: [{ projectKey: '-home-repo-docs', file: 'main-200.jsonl', bytes: 2048, kind: 'main', mtimeMs: 1798474600002, firstPrompt: '实时提示词' }], skipped: [] };
@@ -357,6 +371,7 @@ test('live.html 运行时冒烟：stub DOM/fetch 驱动页面 IIFE——列表/r
     global.location = location;
     global.fetch = (url) => {
       const u = String(url);
+      fetchedUrls.push(u);
       if (u.endsWith('/request/index.json')) return Promise.resolve({ ok: true, json: () => Promise.resolve([entry]) });
       if (u.endsWith('/index.json')) return Promise.resolve({ ok: false, status: 404 });
       return Promise.resolve({ ok: true, text: () => Promise.resolve(fixtureLines({ prompt: '实时提示词', rich: true })) });
@@ -378,6 +393,24 @@ test('live.html 运行时冒烟：stub DOM/fetch 驱动页面 IIFE——列表/r
     assert.match(runHtml, /主会话/, '会话清单徽章');
     assert.match(runHtml, /<th>更新<\/th>/, '更新列');
     assert.match(runHtml, /实时提示词/, '会话 firstPrompt');
+    assert.ok(!runHtml.includes('issue-issue-'), 'run 视图不出现重复 issue- 前缀（2026-12-30 JSONL 拉取失败根因）');
+
+    // 点击会话 → loadSession 全链路：拉取 URL 必须是正确形态（回归 2026-12-30 实录 bug）
+    const sessView = els['sess-view'];
+    assert.ok(sessView, 'run 视图带 sess-view 容器');
+    assert.ok(sessClickHandler, '会话锚点已挂 click');
+    sessClickHandler({ preventDefault() {} });
+    await new Promise((r) => setTimeout(r, 20));
+    const sessHtml = sessView.innerHTML;
+    assert.match(sessHtml, /class="msg user"/, '用户气泡渲染');
+    assert.match(sessHtml, /工具调用 · Bash/, '工具折叠渲染');
+    assert.match(sessHtml, /结论：一切正常/, '文本块渲染');
+    const jsonlUrl = fetchedUrls.find((u) => u.endsWith('.jsonl'));
+    assert.equal(
+      jsonlUrl,
+      'https://raw.githubusercontent.com/lif3ng-vibe/docs-cn/claude-sessions/request/issue-35/200/-home-repo-docs/main-200.jsonl',
+      'JSONL 拉取 URL 形态正确（不带 issue-issue- 重复前缀）',
+    );
 
     // 消息渲染语义（renderEntry 移植版）：气泡/折叠/转义/时区
     const dbg = global.window.__sess;

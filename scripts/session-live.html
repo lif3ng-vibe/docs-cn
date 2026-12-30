@@ -205,7 +205,7 @@
       }).join('');
       var archivedMs = Date.parse(String(entry.archivedAt || '')) || 0;
       app.innerHTML = '<h1>run ' + esc(String(entry.runId)) + '</h1>' +
-        '<p class="sub"><span class="phase' + (entry.phase === 'compare' ? ' compare' : '') + '">' + esc(String(entry.phase || '未标 phase')) + '</span> issue <a href="' + esc(REPO_URL + '/issues/' + encodeURIComponent(String(entry.issue))) + '" target="_blank" rel="noopener">#' + esc(String(entry.issue)) + '</a> · 归档于 ' + timeEl(archivedMs) + ' · <a href="' + esc(REPO_URL + '/tree/{{BRANCH}}/' + wf + '/issue-' + encodeURIComponent(String(entry.issue)) + '/' + encodeURIComponent(String(entry.runId))) + '" target="_blank" rel="noopener">分支目录</a></p>' +
+        '<p class="sub"><span class="phase' + (entry.phase === 'compare' ? ' compare' : '') + '">' + esc(String(entry.phase || '未标 phase')) + '</span> issue <a href="' + esc(REPO_URL + '/issues/' + encodeURIComponent(String(entry.issue))) + '" target="_blank" rel="noopener">#' + esc(String(entry.issue)) + '</a> · 归档于 ' + timeEl(archivedMs) + ' · <a href="' + esc(REPO_URL + '/tree/{{BRANCH}}/' + wf + '/' + issue + '/' + encodeURIComponent(String(entry.runId))) + '" target="_blank" rel="noopener">分支目录</a></p>' +
         (entry.firstPrompt ? '<p class="meta-line">首条提示：' + esc(String(entry.firstPrompt).slice(0, 300)) + '</p>' : '') +
         '<div class="sess-list"><table><thead><tr><th>会话</th><th>项目目录</th><th>体积</th><th>更新</th><th>首条提示</th></tr></thead><tbody>' + (listHtml || '<tr><td colspan="5">（索引里没有会话明细）</td></tr>') + '</tbody></table></div>' +
         '<div id="sess-view"></div>';
@@ -220,8 +220,10 @@
     }, function () { setError('索引拉取失败'); });
   }
   function loadSession(container, wf, issue, runId, rel) {
+    // issue 段已带「issue-」前缀（hash 形如 <wf>/issue-<N>/<runId>），原样拼接——
+    // 再补一次前缀会拼出 issue-issue-35 → 404（2026-12-30 实录，JSONL 拉取失败根因）
     container.innerHTML = '<h2>' + esc(rel.replace(/\.jsonl$/, '')) + '</h2><p class="meta-line">拉取会话 JSONL …</p>';
-    var rawRel = wf + '/issue-' + issue + '/' + runId + '/' + rel;
+    var rawRel = wf + '/' + issue + '/' + runId + '/' + rel;
     fetchText(RAW_BASE + '/' + rawRel).then(function (content) {
       var lines = String(content || '').split('\n');
       var parts = [];
@@ -251,7 +253,12 @@
     });
   }
   function parseHash() {
-    var h = decodeURIComponent(location.hash || '').replace(/^#\/?/, '');
+    var h = '';
+    try {
+      h = decodeURIComponent(location.hash || '').replace(/^#\/?/, '');
+    } catch (e) {
+      return null; // 畸形转义：按无 hash 处理
+    }
     var m = /^([\w.-]+)\/(issue-[\w.-]+)\/([\w.-]+)$/.exec(h);
     return m ? { wf: m[1], issue: m[2], runId: m[3] } : null;
   }
