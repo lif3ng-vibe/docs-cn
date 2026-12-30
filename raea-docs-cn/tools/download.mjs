@@ -123,6 +123,22 @@ if (!pagesOnly) {
   fs.writeFileSync(path.join(DATA, 'asset-manifest.json'), JSON.stringify(manifest, null, 1));
   const totalMB = manifest.reduce((s, m) => s + m.size, 0) / 1048576;
   console.log(`assets done: ${manifest.length} files, ${totalMB.toFixed(1)} MB`);
+
+  // CSS 里 url() 引用的资产（字体等）HTML 里看不到，补抓
+  const cssAssets = new Set();
+  for (const f of fs.readdirSync(path.join(UP, 'assets'))) {
+    if (!f.endsWith('.css')) continue;
+    const css = fs.readFileSync(path.join(UP, 'assets', f), 'utf8');
+    for (const m of css.matchAll(/url\(\s*['"]?\/([^'")]+)['"]?\s*\)/g)) cssAssets.add('/' + m[1]);
+  }
+  const cssList = [...cssAssets];
+  await pool(cssList, async (a) => {
+    const out = localPath(a);
+    fs.mkdirSync(path.dirname(out), { recursive: true });
+    if (fs.existsSync(out) && fs.statSync(out).size > 0) return;
+    await curlTo(ORIGIN + a, out);
+  });
+  if (cssList.length) console.log(`css assets done: ${cssList.length}`);
 }
 
 // ---------- 4. 额外抓取：hero-stage 应用 + 404 页 + 邮件保护脚本 ----------

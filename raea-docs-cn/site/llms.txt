@@ -1,0 +1,167 @@
+# raea
+
+> raea is the Render Anything Engine: video, motion graphics, 3D scenes, games and apps written in TypeScript and React, rendered on the GPU by its own engine on your own computer. These docs are written for coding agents first. Every page below is plain Markdown.
+
+Install: `curl -fsSL https://raea.io/install | sh` (macOS on Apple Silicon, Linux x86_64; Windows: `irm https://raea.io/install.ps1 | iex`). Offline, `raea skill` and `raea guide` print the skill and craft guides for the installed version.
+
+- [raea docs](https://raea.io/docs/index.md): What raea is, and a map of every page in these docs, so an agent reading only this page knows where everything is.
+
+## Start
+
+- [Install raea](https://raea.io/docs/start/install.md): Install raea on macOS, Linux or Windows, update it, pin a version, and know which files it puts where.
+- [Your first video](https://raea.io/docs/start/first-video.md): Write a composition in one TSX file, look at three of its frames, and render it to an MP4.
+- [Your first game](https://raea.io/docs/start/first-game.md): Write a small game as a pure step function, play it live with the keyboard, and render the same play-through every time.
+- [How an agent should use raea](https://raea.io/docs/start/agents.md): The order of work for a coding agent using raea: read the project, write, check, look, render, check again, hand over; and which steps run headless.
+
+## Tutorials
+
+- [Tutorials](https://raea.io/docs/tutorials.md): Short narrated tutorials that walk through raea from the first download to reviewing, sharing for review, publishing, the SDK, teams, libraries, storage and search.
+- [Get started with raea](https://raea.io/docs/tutorials/get-started.md): Download the raea app, sign in on raea.io, link your Mac, and land in your first project with your agent already at work.
+- [Connect your agent](https://raea.io/docs/tutorials/connect-your-agent.md): Bring the AI you already pay for over ACP, pick the primary that runs your workspace, and make agents of your own when you want them.
+- [A tour of the app](https://raea.io/docs/tutorials/tour.md): What each part of the raea app's sidebar is for: the workspace, New chat, the Inbox, Publish, Plugins, projects with their Feed and Compositions, Chats and Settings.
+- [Review work and leave notes](https://raea.io/docs/tutorials/review-and-notes.md): Open what your agents made, pin a note to a moment and a place in the frame, send it to the agent, and get the next version back.
+- [Share work for review](https://raea.io/docs/tutorials/share-for-review.md): Send a cut, a still or a sound on a review link: anyone with it watches and comments on the picture without an account, their notes come back to the agent, and the next version goes out on the same link.
+- [Inspect compositions and components](https://raea.io/docs/tutorials/inspect.md): See what each piece is made of on a project's Compositions page, find what a component reaches, and pick any part of a picture by name.
+- [Publish](https://raea.io/docs/tutorials/publish.md): Connect the accounts you post to, then post the approved cut to all of them at once from Publish, with each network's fields and checks.
+- [Extend raea with the SDK](https://raea.io/docs/tutorials/extend.md): Compositions and the rules they keep are TypeScript on raea's SDK: write one, render it, post it to the feed with the feed's tools, or ask your agent to make new feed items and rules for you.
+- [Work as a team](https://raea.io/docs/tutorials/teams.md): Start a team on raea.io, invite teammates by their GitHub login, review the same work together, and share one pool of storage.
+- [Libraries: keep, find and share your media](https://raea.io/docs/tutorials/libraries.md): Make a library on this Mac or in raea's cloud, find any shot or sound by what's in it, mark where each file stands, share from it, and keep a project's media beside its code.
+- [How storage and search work](https://raea.io/docs/tutorials/storage-and-search.md): Every project is a plain Git repository with its media stored the Git LFS way, by hash, in raea's storage; libraries make that media searchable by what's in it, with vector search.
+- [Build and install plugins](https://raea.io/docs/tutorials/plugins.md): Install a plugin anyone made from npm, a Git link or a folder, read what it asks for before it runs, then build your own: a tool on feed items, a panel beside the feed, or a new kind of item, reloading as you save.
+
+## Concepts
+
+- [Compositions and frames](https://raea.io/docs/concepts/compositions.md): A composition is a function of the frame: what that means, the core APIs (Composition, Sequence, interpolate, spring), and the rules that keep every render the same.
+- [Rendering and checking](https://raea.io/docs/concepts/rendering.md): How to render stills, transparent frames and videos, set quality and bitrate, and check an export against the floor before anyone sees it.
+- [Workspaces and projects](https://raea.io/docs/concepts/workspaces.md): Where work lives in raea: a workspace is a git repository of projects, and each project has a brief, its taste and folders for media and renders.
+
+## Guides
+
+- [Captions and cues on words](https://raea.io/docs/guides/words.md): Cut footage by what was said, cue any part on the moment a phrase is spoken with word(), and build captions from useWords() so they follow every re-cut.
+- [3D scenes](https://raea.io/docs/guides/3d.md): Write 3D in TSX with Bevy's names: a camera, lights, meshes and materials, moved by the frame, with 2D titles over them in the same composition.
+- [Apps on the web target](https://raea.io/docs/guides/apps.md): Write an app as one React file, drawn by Blitz on Bevy, and check it headless with scripted steps.
+- [Web components that measure](https://raea.io/docs/guides/web-components.md): What a composition's DOM answers, as Chrome does: refs' geometry, style and tree, document and window, canvas and svg text measures, Range, ResizeObserver, and the frame held until a measure lands. And what it lacks.
+- [Build and share plugins](https://raea.io/docs/guides/plugins.md): A plugin is an npm package with a raea key: components your compositions import, and tools, panels and item types in the raea app, each sandboxed with only the permissions and hosts the person approved. Build one in a folder, test it with hot reload, and share it on npm or Git.
+- [The storage, search and review API](https://raea.io/docs/guides/api.md): Who can call raea's API (anyone on Pro or Team, on their own or in a team), how an agent key is made and scoped, and the calls for cloud libraries, search by meaning, files and review links.
+
+## CLI
+
+- [CLI](https://raea.io/docs/reference/cli.md): Every raea verb: what it does, its forms, where it runs and each flag.
+- [raea render](https://raea.io/docs/reference/cli/render.md): Render a composition to an MP4, a PNG or a folder of frames, on the GPU and headless.
+- [raea play](https://raea.io/docs/reference/cli/play.md): Play a game live in a window, or headless with scripted keys, snapshots and a timing report.
+- [raea export-game](https://raea.io/docs/reference/cli/export-game.md): Package a game as a program of its own: a Mac app or a command-line program.
+- [raea playable](https://raea.io/docs/reference/cli/playable.md): Export a game as a playable ad: one page or ZIP for each ad network, under its size cap, from the same TSX that renders as the video ad.
+- [raea export](https://raea.io/docs/reference/cli/export.md): The composition as a CapCut draft ready in its timeline: its footage and sounds as clips of their own files at their trims and gains, everything raea draws as transparent overlay clips above them.
+- [raea bundle](https://raea.io/docs/reference/cli/bundle.md): Bundle a composition into one JavaScript file that render_bundle draws.
+- [raea app](https://raea.io/docs/reference/cli/app.md): Check headless an app written as one TSX file on @raea/ui.
+- [raea run](https://raea.io/docs/reference/cli/run.md): Run a TypeScript program on the engine, headless, and print what it prints.
+- [raea init](https://raea.io/docs/reference/cli/init.md): Add a project's starting files where they're missing: edit.tsx, cuts.ts, components/ and AGENTS.md.
+- [raea workspace](https://raea.io/docs/reference/cli/workspace.md): Make, adopt or show a workspace: the git repository that holds a studio's projects and house taste.
+- [raea project](https://raea.io/docs/reference/cli/project.md): Make a project in the workspace, list them, or move one between inline and a repository of its own.
+- [raea spec](https://raea.io/docs/reference/cli/spec.md): Print a spec file's default export as JSON, checked against its schema: briefs, scripts, taste and an object's parts.
+- [raea add](https://raea.io/docs/reference/cli/add.md): Add, remove and install npm packages for a project, with no Node or npm: raea.lock and node_modules.
+- [raea brand](https://raea.io/docs/reference/cli/brand.md): Read a brand kit from a website on this machine: colours, fonts and logos into brand/ and BRAND.md.
+- [raea library](https://raea.io/docs/reference/cli/library.md): Search and manage the person's media libraries in the raea app: folders and drives indexed on this machine, searched by meaning.
+- [raea index](https://raea.io/docs/reference/cli/indexer.md): Make every picture on a folder or a drive searchable by words, embedded on this machine, and keep the index open for the raea app.
+- [raea goal](https://raea.io/docs/reference/cli/goal.md): The loop: the brief's goals, every rule each is held to, run at four moments (while editing, a render's end, a hand-over, a stop) by `raea check`; the brief's plan by `raea goal tasks`; the next steps.
+- [raea check](https://raea.io/docs/reference/cli/check.md): The one check: a project against every rule it holds, or an export against the floor: text, contrast, safe areas, freezes, flashing, cues and loudness.
+- [raea light](https://raea.io/docs/reference/cli/light.md): Measure a scene's light on each light path against its path-traced reference: distance in stops, the worst tile, flicker and cost.
+- [raea doctor](https://raea.io/docs/reference/cli/doctor.md): Find what doesn't match this version of raea: a brief's retired make: field, an older workspace format, an agent's stale skill.
+- [raea hook](https://raea.io/docs/reference/cli/hook.md): Every agent's tool hooks: media opened in the Mac's viewer goes to raea show, and the one check runs as a turn ends; nothing is checked after a save.
+- [raea traces](https://raea.io/docs/reference/cli/traces.md): List the sessions raea apps left, newest first, with how each ended and its glitches, or tell one in full.
+- [raea media](https://raea.io/docs/reference/cli/media.md): Probe, cut, measure and encode media natively, with no ffmpeg.
+- [raea words](https://raea.io/docs/reference/cli/words.md): What FILE says, word by word, into its words.json beside it: parakeet-mlx on a Mac, the farm's Whisper on a raea cloud box.
+- [raea cut](https://raea.io/docs/reference/cli/cut.md): Cut a take to the lines it says, transcribing it first, and write cuts.ts and words.json.
+- [raea frame](https://raea.io/docs/reference/cli/frame.md): Say how a take fits the edit: a talking take for <FaceFrame>, a screen recording for <ScreenFit>, from where its face is.
+- [raea track](https://raea.io/docs/reference/cli/track.md): Solve a clip's camera on this machine, so 3D can stand in its world with <Matchmove>.
+- [raea mezz](https://raea.io/docs/reference/cli/mezz.md): Make an intra-only ProRes copy of each long-GOP source over 1080p, so scrubbing it is smooth.
+- [raea neural](https://raea.io/docs/reference/cli/neural.md): Run DLSS 5 neural rendering over a render's frames on the Mac, through your own MLX-DLSS build and weights.
+- [raea song](https://raea.io/docs/reference/cli/song.md): Read a song's energy map: beats, bars, sections, builds, drops, stops, hits and cuts per bar.
+- [raea setup-audio](https://raea.io/docs/reference/cli/setup-audio.md): Install or check the local audio models: Stable Audio Open for foley and TokenSynth for instruments.
+- [raea voice](https://raea.io/docs/reference/cli/voice.md): Speech in and out on this computer, as lines of JSON on stdin and stdout: what raea.app's Ideate hears and speaks with. While it speaks it doesn't listen, unless --duplex (headphones: it listens all the time) or --over (speakers: its own voice is taken out of the microphone's sound, new and not yet tried across real rooms).
+- [raea make](https://raea.io/docs/reference/cli/make.md): The asset tools: everything a project is made from, each a `raea make TOOL` (components, solids, clothes, motion, splats, physics, bakes, foley, instruments); and a scene, kit or shot goal's steps.
+- [raea make component](https://raea.io/docs/reference/cli/component.md): Copy a ready-made component or set into the project's components/, or the workspace's shared/components/, to use and change as your own.
+- [raea make solid](https://raea.io/docs/reference/cli/solid.md): Measure, view and export a solid: parts built from code with exact volumes, joints and parameters.
+- [raea make clothes](https://raea.io/docs/reference/cli/clothes.md): Clothes for SOMA's body from words: make sews a garment from a sewing pattern (GarmentCode, MIT), cut to SOMA's measurements and draped by raea's own cloth, as assets/clothes/NAME.json and its .glb; cover lays one on the skin by procedure; wear puts garments on a body.
+- [raea make motion](https://raea.io/docs/reference/cli/motion.md): Body motion made on this machine by Kimodo (NVIDIA), on MLX on a Mac and on PyTorch on Linux and Windows: a SOMA clip from a line of words and, with --keys, Kimodo constraints (full-body keyframes, hand or foot targets, a root path, in Kimodo's own constraints format), as the clip sdk/raea/tools/library.ts kimodo reads.
+- [raea make splat](https://raea.io/docs/reference/cli/splat.md): Train footage of a real place or thing into a 3D Gaussian splat for <Splat>, on this Mac's GPU.
+- [raea make physics](https://raea.io/docs/reference/cli/physics.md): Make the bakes <Physics> and <Goo> play: rigid bodies, soft goo, and parts cut out of a .glb.
+- [raea make bake](https://raea.io/docs/reference/cli/bake.md): Bake a composition's bounce light into lightmaps on raea's own ray tracer, and measure the bake against Cycles.
+- [raea make wear](https://raea.io/docs/reference/cli/wear.md): Bake what weathers a model: where rain reaches and runs, what the sun sees, edges, hollows and touch, as maps raea/wear reads.
+- [raea make sao](https://raea.io/docs/reference/cli/sao.md): Make a sound effect from a description with Stable Audio Open, on this machine.
+- [raea make tokensynth](https://raea.io/docs/reference/cli/tokensynth.md): Make an instrument's notes from a description of its timbre with TokenSynth, on this machine.
+- [raea make sounds](https://raea.io/docs/reference/cli/sounds.md): Search open sample libraries for instruments and drums, and fetch one for a Sampler.
+- [raea gen](https://raea.io/docs/reference/cli/gen.md): Generate images, video, music, sound, speech, 3D models and text through made.app, fal, Replicate, OpenRouter, Modal, Fish or Tripo.
+- [raea blender](https://raea.io/docs/reference/cli/blender.md): Run a Blender Python script headless, with raea's library of mesh scripts: convert, decimate, repair, split, bake, rig, cloth.
+- [raea godot](https://raea.io/docs/reference/cli/godot.md): Run a TypeScript script against Godot's whole API in a headless Godot with GodotJS, record what it draws as frames, or open the editor on the project.
+- [raea scene](https://raea.io/docs/reference/cli/scene.md): Write a composition's 3D out as data other tools build: each part placed with its shape, material or light, and the camera.
+- [raea forma](https://raea.io/docs/reference/cli/forma.md): Make hard-surface parts from a few lines of forma's language: watertight meshes with exact sizes, written as a .glb raea renders.
+- [raea guide](https://raea.io/docs/reference/cli/guide.md): Print raea's craft guides: the floor read before any edit, the modes, the notes and the 3D guides.
+- [raea fix](https://raea.io/docs/reference/cli/fix.md): A problem looked up before you guess: what you see or the error text, "quoted" for an exact phrase.
+- [raea context](https://raea.io/docs/reference/cli/context.md): Print what to read before working on a project: its taste, brief and look, the floor and its modes' guides.
+- [raea notes](https://raea.io/docs/reference/cli/notes.md): A person's notes as files the work is held to: each taken word for word, then restated as asks before anything changes.
+- [raea show](https://raea.io/docs/reference/cli/show.md): Show the person something in the raea app, as an item they can use and answer: stills, a video, a sound, a script, an interactive .tsx or a question.
+- [raea skill](https://raea.io/docs/reference/cli/skill.md): Print the agent skill this raea ships, matched to its version, or one of its references.
+- [raea skills](https://raea.io/docs/reference/cli/skills.md): Install raea's agent skill where Claude Code, Codex, Kimi or Gemini read skills, with its MCP servers and hook.
+- [raea setup](https://raea.io/docs/reference/cli/setup.md): Find Blender, or download its current LTS, and install raea's add-on and the MCP add-on; or download forma, Godot and the motion models.
+- [raea bug](https://raea.io/docs/reference/cli/bug.md): Report a bug in raea itself to raea's server: a line saying what's wrong and what happened, with raea's version and the OS added, no account needed.
+
+## SDK
+
+- [SDK](https://raea.io/docs/reference/sdk.md): Every raea import path: what it is for, and each component, hook, function, class and type it exports.
+- [raea](https://raea.io/docs/reference/sdk/raea.md): The main entry: compositions, sequences, time, interpolation, springs, footage, sound and words.
+- [raea/app](https://raea.io/docs/reference/sdk/app.md): The App, its plugins and schedules, and the registry a video's compositions are kept in.
+- [raea/brief](https://raea.io/docs/reference/sdk/brief.md): The specs an agent writes as data: brief, script, taste and an object's parts, checked against raea's schemas.
+- [raea/note](https://raea.io/docs/reference/sdk/note.md): A person's note as a file in the project: their words kept as written, and the asks the agent restates it as.
+- [raea/time](https://raea.io/docs/reference/sdk/time.md): The frame being drawn and the composition's time: useCurrentFrame, useVideoConfig and the Clock.
+- [raea/animation](https://raea.io/docs/reference/sdk/animation.md): Declared animation: named moves, staggers, sequences and timelines, and a model's own clips.
+- [raea/math](https://raea.io/docs/reference/sdk/math.md): Numbers through time: interpolation, easing, springs, curves and the vector types Bevy uses.
+- [raea/state](https://raea.io/docs/reference/sdk/state.md): State machines stepped by frame, for game logic and workflows, typed so a wrong transition doesn't compile.
+- [raea/input](https://raea.io/docs/reference/sdk/input.md): The frame's input: keys, pointer, wheel and gamepads, the same live and in a scripted render.
+- [raea/hold](https://raea.io/docs/reference/sdk/hold.md): Holding a frame until it's ready: delayRender, continueRender and cancelRender.
+- [raea/video](https://raea.io/docs/reference/sdk/video.md): Footage and time-shifted sequences: Video, Sequence, Series, Loop and Freeze.
+- [raea/audio](https://raea.io/docs/reference/sdk/audio.md): Sound: Audio, the master Mix, speech, sound in 3D space, and a song's energy map.
+- [raea/text](https://raea.io/docs/reference/sdk/text.md): Text in the 3D world, fonts, and time anchored to the words said.
+- [raea/hug-text](https://raea.io/docs/reference/sdk/hug-text.md): Text in a box that hugs each line, as TikTok draws its text, and emoji drawn in colour on any machine.
+- [raea/image](https://raea.io/docs/reference/sdk/image.md): Pictures on the page and in the world, and texture atlases packed from them.
+- [raea/asset](https://raea.io/docs/reference/sdk/asset.md): Files the project holds and assets made for it: staticFile, generated sound and music, and glTF bytes.
+- [raea/color](https://raea.io/docs/reference/sdk/color.md): Bevy's colour types: Srgba, LinearRgba, Hsla, Oklab, Oklch and the rest, with their conversions.
+- [raea/editor](https://raea.io/docs/reference/sdk/editor.md): The timeline the feed edits a film, a scene or a sound on, as data: tracks, clips, keys and markers, every edit an operation with its inverse, a film's scenes read in (fromRender) and its cut read back out as segments (segmentsOf). No React and no DOM: an agent's script, the app's host and a test use the same model the app's timeline does.
+- [raea/3d](https://raea.io/docs/reference/sdk/3d.md): raea's scene layer: models, physics, splats, matchmoves, instancing, custom shader passes and 3D text.
+- [raea/camera](https://raea.io/docs/reference/sdk/camera.md): Cameras and the views they make: Camera3d, the Canvas3D a 2D scene draws in, HDR and matchmoved cameras.
+- [raea/light](https://raea.io/docs/reference/sdk/light.md): Bevy's lights in Bevy's units, environments, skies and daylight.
+- [raea/pbr](https://raea.io/docs/reference/sdk/pbr.md): Materials and volumes: StandardMaterial, extended and toon materials, custom shaders, decals, fog and fire.
+- [raea/mesh](https://raea.io/docs/reference/sdk/mesh.md): Shapes and solids: Mesh3d and Mesh2d, Bevy's primitives, buffer meshes, instancing and exact solids.
+- [raea/transform](https://raea.io/docs/reference/sdk/transform.md): Where things are: Bevy's Transform and Quat, and nesting.
+- [raea/post_process](https://raea.io/docs/reference/sdk/post_process.md): What's done to the frame after it's drawn: tone mapping, bloom, depth of field, motion blur, grading and outlines.
+- [raea/picking](https://raea.io/docs/reference/sdk/picking.md): What the pointer is over: the nearest part under it, and the ray it casts.
+- [raea/gizmos](https://raea.io/docs/reference/sdk/gizmos.md): Lines drawn for looking: Bevy's gizmos and debug overlays.
+- [raea/sprite](https://raea.io/docs/reference/sdk/sprite.md): 2D pictures and flat shapes, drawn by Bevy's 2D renderer inside a Canvas3D.
+- [raea/check](https://raea.io/docs/reference/sdk/check.md): A check written as a system over a composition's world: what `raea check` runs for a taste line's rule.
+- [raea/remote](https://raea.io/docs/reference/sdk/remote.md): A headless Bevy App you open, step and query from TypeScript, through Bevy's remote protocol.
+
+## Reference
+
+- [Settings](https://raea.io/docs/reference/settings.md): Every setting raea reads from the environment or ~/.raea/env, grouped by what it's for.
+
+## What's new
+
+- [What's new](https://raea.io/docs/whats-new.md): Every raea release, newest first: what changed, how to update, and what is known to be missing.
+- [raea 0.1.11](https://raea.io/docs/whats-new/0.1.11.md): A goal is a make job, judged by its own commands and a fresh critic. Live sound follows your output device, a picture taller than the GPU's largest texture draws, and Windows on ARM gets raea's installer and its own build. In the app, typing to Ideate answers with your own agent, there is one Settings page, and voice comes with Studio.
+- [raea 0.1.10](https://raea.io/docs/whats-new/0.1.10.md): The app is raea cloud on your own computer, in the system's own window on the Mac, Windows and Linux. Publishing is a project's delivery, raea make holds a 3D scene to its plan, Solari's light boils less, and a long 3D film renders whole with each frame's own light.
+- [raea 0.1.9](https://raea.io/docs/whats-new/0.1.9.md): raea render checks its own 3D: a frame that looks right only in the order it was drawn, words over a part, a camera that backs out of its own move, an empty frame. 3D parts follow the frame, long films render whole, Solari's light comes nearer a path tracer's, every engine setting is a TypeScript prop, and raea ask puts questions about a piece's picture and sound to a model, paid from your plan.
+- [raea 0.1.8](https://raea.io/docs/whats-new/0.1.8.md): raea on Windows works: agents install and connect, phone and camera video plays, the local models set themselves up, and the installer asks where to go. Also your edit as layers for CapCut, Premiere and Resolve, labels on what agents show you, and a lighter app.
+- [raea 0.1.7](https://raea.io/docs/whats-new/0.1.7.md): The Windows release: workspaces that Git for Windows can open (and the ones 0.1.5 and 0.1.6 broke repaired), sign-ins and keys kept, and the app calling your PC a PC.
+- [raea 0.1.6](https://raea.io/docs/whats-new/0.1.6.md): The app you work in every day, lighter and quicker: its memory held through a long day, a window that rests, Claude and voice set up on a new Mac, notes that reach a working agent, and smooth timeline playback.
+- [raea 0.1.5](https://raea.io/docs/whats-new/0.1.5.md): The Index release: every picture and video you have, searchable by what's in it, a new app with the chat first, `/goal`, and three.js and React Three Fiber running on raea's GPU.
+- [raea 0.1.4](https://raea.io/docs/whats-new/0.1.4.md): The speed release: faster views, cards and playback, a timeline you edit by hand, agents with faces, and a plan for every project.
+- [raea 0.1.3](https://raea.io/docs/whats-new/0.1.3.md): Updates that land, a box on the part of a sound you mean, and a fingerprint kept with the project it judges.
+- [raea 0.1.2](https://raea.io/docs/whats-new/0.1.2.md): Components that measure as they do in Chrome, a fingerprint of what you judge good, and one timeline for picture and sound in the app's player.
+- [raea 0.1.1](https://raea.io/docs/whats-new/0.1.1.md): The engine and, for the first time, the desktop app on the Mac, Windows and Linux: notes the work is held to, findings on every render, and Windows builds.
+- [raea 0.1.0](https://raea.io/docs/whats-new/0.1.0.md): The first release of the raea engine: the `raea` CLI that renders, plays and checks compositions, games and apps written in React and TypeScript, with the SDK, the runtime and the agent skills beside it.
+- [raea 0.1.0-canary.3](https://raea.io/docs/whats-new/0.1.0-canary.3.md): The third canary of the raea engine: the `raea` CLI that renders, plays and checks compositions, games and apps written in React and TypeScript, with the SDK, the runtime and the agent skills beside it.
+- [raea 0.1.0-canary.2](https://raea.io/docs/whats-new/0.1.0-canary.2.md): The second canary of the raea engine: the `raea` CLI that renders, plays and checks compositions and games written in React and TypeScript, with the SDK, the runtime and the agent skills beside it.
+- [raea 0.1.0-canary.1](https://raea.io/docs/whats-new/0.1.0-canary.1.md): The first build of the raea engine you can install: `raea-motion`, the CLI that renders, plays and checks compositions written in React and TypeScript (`@raea/motion`), with the SDK, the lite runtime and the agent skills beside it.
+- [raea 0.2.0](https://raea.io/docs/whats-new/0.2.0.md): A repair and consolidation release: one JS engine (V8), raea's own ray tracer and GI cache, one check with one finding shape, cuts judged on their words before rendering, every integration in one folder, and far less code doing the same jobs.
+
+Everything in one file: https://raea.io/llms-full.txt

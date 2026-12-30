@@ -77,6 +77,7 @@ let missingTotal = 0;
 const missingByPage = [];
 
 for (const rel of pages) {
+  if (!rel.endsWith('.html')) continue; // 资产走拷贝通道
   const html = fs.readFileSync(path.join(UP, rel), 'utf8');
   const { out: masked, saved } = protect(html);
   const segs = segmentsOf(masked);
