@@ -77,7 +77,7 @@ permissions:
   contents: write
   issues: write
   pull-requests: write
-  actions: read # 失败回帖步取消归因探测：gh run list 查继任 run（被顶掉 vs 手动停止）
+  actions: write # 归档步归档成功后自动触发 deploy-pages（渲染版免等下一次合并）；失败回帖步取消归因探测用 gh run list
 
 jobs:
   request:
@@ -181,7 +181,7 @@ jobs:
           # issue #35 修改：本 run 会话归档的确定性 URL（归档步成功推送 claude-sessions 分支后
           # 即可访问）——注入 claude prompt 供回帖附会话链接；归档步失败/无会话时清空，
           # 终态回帖随之省略，绝不给死链。SESSION_PAGES_URL = Pages 渲染版直达本 run 会话页
-          # （目录结构与分支一致，viewer 按 run 目录建页；下次 Pages 部署后可访问）
+          # （目录结构与分支一致，viewer 按 run 目录建页；归档后自动部署，几分钟内可访问）
           echo "SESSION_RUN_URL=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/tree/claude-sessions/request/issue-$ISSUE_NUMBER/${{ github.run_id }}" >> "$GITHUB_ENV"
           echo "SESSION_PAGES_URL=https://lif3ng-vibe.github.io/docs-cn/sessions/request/issue-$ISSUE_NUMBER/${{ github.run_id }}/" >> "$GITHUB_ENV"
 
@@ -377,7 +377,7 @@ jobs:
           任务 issue：#${ISSUE_NUMBER}——gh issue view ${ISSUE_NUMBER} 读标题/正文/评论。表单字段：需求描述（必填）、验收标准（可选）、约束（可选）、执行方式（合并策略，与方案内容无关）。评论里若有用户补充说明，一并纳入。
 
           回帖出口（硬性）：全部回帖一律 node /tmp/gh-comment/gh-comment.cjs post --issue ${ISSUE_NUMBER} --file <正文文件> 发出（包装器先 lint/autofix 链接粘连再发，勿直接 gh issue comment）；正文里裸 URL 一律写成 Markdown 链接 [文字](URL)，不得不用裸 URL 时其后必须留空格或换行，链接目标里不写全角标点。
-          会话回执（issue #35 修改）：本 run 的 Claude 会话由归档步自动归档——提案回帖末尾附一行「🗂 本 run 会话归档：[分支目录](${SESSION_RUN_URL})（立即可看）· [渲染版](${SESSION_PAGES_URL})（下次 Pages 部署后直达本 run 会话页）」。
+          会话回执（issue #35 修改）：本 run 的 Claude 会话由归档步自动归档——提案回帖末尾附一行「🗂 本 run 会话归档：[分支目录](${SESSION_RUN_URL})（立即可看）· [渲染版](${SESSION_PAGES_URL})（归档后自动部署，通常几分钟内可访问）」。
           产出（issue #${ISSUE_NUMBER} 回帖，首行加 HTML 注释标记 <!-- request-proposal --> 供 workflow 机械检测，Markdown 下不渲染）：
 
           ## 修改方案提案（issue #${ISSUE_NUMBER}）
@@ -411,7 +411,7 @@ jobs:
 
           执行纪律：
           - 回帖出口（硬性）：全部回帖（进度/提问/收官/429 说明）一律 node /tmp/gh-comment/gh-comment.cjs post --issue ${ISSUE_NUMBER} --file <正文文件> 发出（包装器先 lint/autofix 链接粘连再发，勿直接 gh issue comment）；正文里裸 URL 一律写成 Markdown 链接 [文字](URL)，不得不用裸 URL 时其后必须留空格或换行，链接目标里不写全角标点
-          - 会话回执（issue #35 修改）：本 run 的 Claude 会话由归档步自动归档——收官/提问回帖末尾附一行「🗂 本 run 会话归档：[分支目录](${SESSION_RUN_URL})（立即可看）· [渲染版](${SESSION_PAGES_URL})（下次 Pages 部署后直达本 run 会话页）」
+          - 会话回执（issue #35 修改）：本 run 的 Claude 会话由归档步自动归档——收官/提问回帖末尾附一行「🗂 本 run 会话归档：[分支目录](${SESSION_RUN_URL})（立即可看）· [渲染版](${SESSION_PAGES_URL})（归档后自动部署，通常几分钟内可访问）」
           - 在 ${BRANCH} 上实现选定方案；每完成一个可独立验证的批次：git add <明确路径> → commit（中文 conventional 风格，subject 体现需求要点，如 feat(request): … / fix(request): … / docs(request): …）→ git push origin HEAD → node /tmp/gh-comment/gh-comment.cjs post --issue ${ISSUE_NUMBER} --file <正文文件> 回帖一行进度（批次名/做了什么/验证结果）
           - 可验证性优先：scripts/ 下能直接跑的跑通；改 .github/workflows 至少 YAML 语法自检 + 干跑推演；站点工程按其构建配方演练；文档类抽查渲染
           - 完成判据 = 表单「验收标准」逐条达成（表单没给验收标准时，按提案里承诺的验证方式逐条对照）
@@ -455,6 +455,8 @@ jobs:
         # 跑（GitHub 限制，整 job 终止全部后续步）——该形态会话随 run 丢失，已登记限制。
         # 脚本缺失（老分支/门禁早期失败）只警告；归档/推送失败同样只警告不挡主流程回帖
         if: always() && env.DOCS_RUN != 'false' && env.ISSUE_NUMBER != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           if [ ! -f scripts/session-archive.mjs ]; then
@@ -471,7 +473,11 @@ jobs:
             # 可访问的 session URL）；无会话入库则清空 URL——终态回帖省略，绝不给死链
             ARCHIVED="$(printf '%s' "$OUT" | sed -n 's/.*"archived":\([0-9]\+\).*/\1/p')"
             if [ -n "$ARCHIVED" ] && [ "$ARCHIVED" != "0" ] && [ -n "${SESSION_RUN_URL:-}" ]; then
-              echo "🗂 本 run Claude 会话归档：[${SESSION_RUN_URL}](${SESSION_RUN_URL})（立即可看）· [渲染版](${SESSION_PAGES_URL})（下次 Pages 部署后直达本 run 会话页）" >> "$GITHUB_STEP_SUMMARY"
+              echo "🗂 本 run Claude 会话归档：[${SESSION_RUN_URL}](${SESSION_RUN_URL})（立即可看）· [渲染版](${SESSION_PAGES_URL})（归档后自动部署，通常几分钟内可访问）" >> "$GITHUB_STEP_SUMMARY"
+              # issue #35 修改：归档成功即自动触发 Pages 部署——渲染版免等下一次合并
+              # （paused/失败 run 不合并也能让 /docs-cn/sessions/ 出现本 run 会话页）
+              gh workflow run deploy-pages.yml --ref master >/dev/null 2>&1 \
+                || echo "::warning::deploy-pages 自动触发失败（不挡主流程）——渲染版等下一次合并后更新"
             else
               echo "SESSION_RUN_URL=" >> "$GITHUB_ENV"
             fi
@@ -568,7 +574,7 @@ jobs:
           # issue #35 修改：CI 收尾回帖附本 run 会话归档链接（归档步失败/无会话时为空 → 省略）
           SESSION_NOTE=""
           if [ -n "${SESSION_RUN_URL:-}" ]; then
-            SESSION_NOTE="$(printf '\n\n---\n🗂 本 run 的 Claude 会话归档：[分支目录](%s)（立即可看）· [渲染版](%s)（下次 Pages 部署后直达本 run 会话页）' "$SESSION_RUN_URL" "${SESSION_PAGES_URL:-}")"
+            SESSION_NOTE="$(printf '\n\n---\n🗂 本 run 的 Claude 会话归档：[分支目录](%s)（立即可看）· [渲染版](%s)（归档后自动部署，通常几分钟内可访问）' "$SESSION_RUN_URL" "${SESSION_PAGES_URL:-}")"
           fi
           git fetch origin master
           if git merge --no-edit origin/master; then
@@ -604,7 +610,7 @@ jobs:
           # URL 写成 Markdown 链接——裸 URL 直接连全角逗号会被 GFM autolink 吞进链接（issue #28）
           SESSION_NOTE=""
           if [ -n "${SESSION_RUN_URL:-}" ]; then
-            SESSION_NOTE="$(printf '\n\n---\n🗂 本 run 的 Claude 会话归档：[分支目录](%s)（立即可看）· [渲染版](%s)（下次 Pages 部署后直达本 run 会话页）' "$SESSION_RUN_URL" "${SESSION_PAGES_URL:-}")"
+            SESSION_NOTE="$(printf '\n\n---\n🗂 本 run 的 Claude 会话归档：[分支目录](%s)（立即可看）· [渲染版](%s)（归档后自动部署，通常几分钟内可访问）' "$SESSION_RUN_URL" "${SESSION_PAGES_URL:-}")"
           fi
           node /tmp/gh-comment/gh-comment.cjs post --issue "$ISSUE_NUMBER" --body "执行完成 ✅ PR：[$PR_URL]($PR_URL)，review 后合并（合并即触发部署）。需要修改：评论 \`continue 修改：…\` 迭代本 PR。${SESSION_NOTE}"
           gh issue edit "$ISSUE_NUMBER" --remove-label needs-input || true
@@ -668,7 +674,7 @@ jobs:
           fi
           # issue #35 修改：失败回帖同样附本 run 会话归档链接——排查 claude 中断现场最直接的入口
           if [ -f fail-body.md ] && [ -n "${SESSION_RUN_URL:-}" ]; then
-            printf '\n---\n🗂 本 run 的 Claude 会话归档：[分支目录](%s)（立即可看）· [渲染版](%s)（下次 Pages 部署后直达本 run 会话页）\n' "$SESSION_RUN_URL" "${SESSION_PAGES_URL:-}" >> fail-body.md
+            printf '\n---\n🗂 本 run 的 Claude 会话归档：[分支目录](%s)（立即可看）· [渲染版](%s)（归档后自动部署，通常几分钟内可访问）\n' "$SESSION_RUN_URL" "${SESSION_PAGES_URL:-}" >> fail-body.md
           fi
           # post 失败降级 gh issue comment 再兜一道；仍失败 ::warning:: 告警不静默
           node /tmp/gh-comment/gh-comment.cjs post --issue "$ISSUE_NUMBER" --file fail-body.md \
