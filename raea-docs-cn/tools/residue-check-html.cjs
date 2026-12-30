@@ -20,6 +20,17 @@ const WHITELIST = [
   /\bprops\b/, /\bhook\b/, /\bentity\b/, /\bcamera\b/i, /\bCamera3d\b/, /\bhypervector\b/i, /\bLightbench\b/,
   /Render Anything Engine/, /Render Anything/, /\bApp\b/, /\bHero\b/, /\bcat\b/, /⟦/, /«/,
   /\bv?\d+\.\d+\.\d+/, // 版本号
+  // 正文引用的 JS 渲染 UI 名（镜像内应用界面保留英文，行文指名与所见一致）
+  /Share for review/, /Sounds only/, /Needs review/, /In progress\b/, /Approve and turn on/, /\bApproved\b/,
+  /Web components that measure/,
+  // API 标识符出现在行文括注/类型签名里（from/to/after 等是参数名）
+  /\[from, to\)/, /\(name, from, to\)/, /（step、machine、from、to/, /\.from\(/, /LinearRgba/,
+  /（(?:after|before|on|done|always|from|to|step|machine|edge|decider|evidence|rdb|take|name)）/,
+  /before\(\)\.after\(\)/, /always、after、on、choose、done/, /Instruments from TokenSynth/,
+  /\[radius, length of the straight part\]/,
+  // 引号内的报错原文与引用标题（报错原文不译）
+  /[“"][^”"“]*(?:not a function|too long|No such file)[^”"“]*[”"]/,
+  /Google Drive/, /Obra Dinn/, /Command-click/, /\bzsh\b/,
 ];
 let bad = 0;
 function walk(dir) {

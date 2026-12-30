@@ -163,9 +163,40 @@ if (!pagesOnly) {
   });
 }
 
-// ---------- 5. 404 页（若有） ----------
+// ---------- 5. 404 页（若有；已抓则不重抓——该页内容每次请求轮换，重抓会与 TM 漂移） ----------
 if (!pagesOnly) {
-  try { await curlTo(ORIGIN + '/404.html', path.join(UP, '404.html')); } catch { /* 无 404 页就算了 */ }
+  const f404 = path.join(UP, '404.html');
+  try {
+    if (!(fs.existsSync(f404) && fs.statSync(f404).size > 0)) await curlTo(ORIGIN + '/404.html', f404);
+  } catch { /* 无 404 页就算了 */ }
+}
+
+// ---------- 6. 深度资产补扫：已抓 HTML/CSS/JS 里引用的图片/字体/manifest 全部补齐 ----------
+if (!pagesOnly) {
+  const deep = new Set();
+  const extOk = /\.(png|jpe?g|gif|svg|webp|avif|ico|woff2?|ttf|webmanifest|json|csv|zip)/i;
+  (function scan(dir) {
+    for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+      const p = path.join(dir, e.name);
+      if (e.isDirectory()) { scan(p); continue; }
+      if (!/\.(html|css|js)$/.test(e.name)) continue;
+      const src = fs.readFileSync(p, 'utf8');
+      for (const m of src.matchAll(/["'(,]((?:https?:\/\/raea\.io)?\/[a-zA-Z0-9/._-]+)[")',\s]/g)) {
+        let u = m[1];
+        if (u.startsWith('https://raea.io')) u = u.slice('https://raea.io'.length);
+        if (u.startsWith('//')) u = u.slice(1);
+        if (u.startsWith('/') && !u.startsWith('//') && extOk.test(u) && !u.startsWith('/cdn-cgi/')) deep.add(u);
+      }
+    }
+  })(UP);
+  const deepList = [...deep];
+  await pool(deepList, async (a) => {
+    const out = localPath(a);
+    fs.mkdirSync(path.dirname(out), { recursive: true });
+    if (fs.existsSync(out) && fs.statSync(out).size > 0) return;
+    await curlTo(ORIGIN + a, out);
+  });
+  console.log(`deep asset scan: ${deepList.length} refs`);
 }
 
 // ---------- 汇总 ----------

@@ -21,6 +21,8 @@ const pages = [];
 
 const exists = (u) => {
   let rel = u.replace(/^\/docs-cn\/raea\//, '').split('#')[0].split('?')[0];
+  if (/\.(mp4|webm)$/.test(rel)) return true; // 视频不镜像（README 已知降级：poster 显示，播放指官方）
+  if (rel.startsWith('cdn-cgi/l/email-protection')) return true; // Cloudflare 邮件保护：运行时由镜像内的 decode 脚本解码，href 不会被点击
   if (rel === '' || rel.endsWith('/')) rel += 'index.html';
   return fs.existsSync(path.join(SITE, rel));
 };

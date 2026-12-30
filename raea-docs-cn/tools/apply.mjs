@@ -13,6 +13,12 @@ const SITE = path.join(ROOT, 'site');
 const ORIGIN = 'https://raea.io';
 const BASE = '/docs-cn/raea';
 const KEEP_OFFICIAL = ['/download/', '/account/', '/api/']; // 指官方（登录/下载跳转/接口）
+// 指官方的特殊规则：.md 源文件（原始 markdown 在官方站伺服）、官方重定向到外域的页
+const OFFICIAL_EXACT = ['/docs/reference/files/'];
+const keepOfficial = (u) =>
+  KEEP_OFFICIAL.some((k) => u.startsWith(k)) ||
+  OFFICIAL_EXACT.includes(u) ||
+  /\.md$/.test(u);
 const strict = process.argv.includes('--strict');
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -42,7 +48,7 @@ function rewriteUrls(html) {
   return html.replace(/\b(href|src|poster|srcset)\s*=\s*"([^"]*)"/g, (m, attr, val) => {
     if (!val.startsWith('/')) return m; // 绝对 URL、锚点、mailto 等不动
     const fix = (u) => {
-      if (KEEP_OFFICIAL.some((k) => u.startsWith(k))) return ORIGIN + u;
+      if (keepOfficial(u)) return ORIGIN + u;
       return BASE + u;
     };
     if (attr === 'srcset') {
