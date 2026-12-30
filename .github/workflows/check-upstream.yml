@@ -63,6 +63,7 @@ on:
           - claude-code-best-practice
           - agentic-awesome-skills
           - n8n
+          - raea
           # CHECK_SITE_OPTIONS:END
 
 concurrency:
