@@ -1,0 +1,546 @@
+[
+ {
+  "s": "<title>Free React and Next.js 安全扫描器 | Keygraph</title>",
+  "cn": "<title>免费 React 与 Next.js 安全扫描器（汉化版）| Keygraph</title>"
+ },
+ {
+  "s": "content=\"Free React and Next.js 安全扫描器 | Keygraph\"",
+  "cn": "content=\"免费 React 与 Next.js 安全扫描器 | Keygraph\""
+ },
+ {
+  "s": "content=\"Scan a live React or Next.js app for free: exposed scripts, routes, APIs and credentials, with every finding sorted by proof. No login required.\"",
+  "cn": "content=\"免费扫描线上 React 或 Next.js 应用：暴露的脚本、路由、API 与凭据，每项发现项都按证据排序。无需登录。\""
+ },
+ {
+  "s": "<span>Free React and Next.js</span> <span>安全扫描器</span>",
+  "cn": "<span>免费 React 与 Next.js</span> <span>安全扫描器</span>"
+ },
+ {
+  "s": "aria-label=\"Open the free scanner, currently in beta\"",
+  "cn": "aria-label=\"打开免费扫描器，目前为 beta\""
+ },
+ {
+  "s": "Free &middot; No login &middot; Beta",
+  "cn": "免费 &middot; 无需登录 &middot; Beta"
+ },
+ {
+  "s": "See which scripts, routes, APIs and credentials your app exposes to the public.",
+  "cn": "看看你的应用向公众暴露了哪些脚本、路由、API 与凭据。"
+ },
+ {
+  "s": "Run a free scan&nbsp;&rarr;",
+  "cn": "运行一次免费扫描&nbsp;&rarr;"
+ },
+ {
+  "s": "<a href=\"https://scanner.keygraph.io/domain\">Scan a domain&nbsp;&rarr;</a>",
+  "cn": "<a href=\"https://scanner.keygraph.io/domain\">扫描域名&nbsp;&rarr;</a>"
+ },
+ {
+  "s": "Scan a domain&nbsp;&rarr;",
+  "cn": "扫描域名&nbsp;&rarr;"
+ },
+ {
+  "s": "What can a visitor see? <span class=\"en-quiet\">Check the code your browser receives, from JavaScript bundles to source maps.</span>",
+  "cn": "访客能看到什么？ <span class=\"en-quiet\">检查你的浏览器收到的代码，从 JavaScript 包到 source map。</span>"
+ },
+ {
+  "s": "What’s in the report",
+  "cn": "报告里有什么"
+ },
+ {
+  "s": "The scanner reviews public files and runs active checks on your site and connected services.",
+  "cn": "扫描器会审阅公开文件，并对你的站点与所连接的服务运行主动检查。"
+ },
+ {
+  "s": "Scripts, routes and screens",
+  "cn": "脚本、路由与界面"
+ },
+ {
+  "s": "Rebuilt from your bundle",
+  "cn": "从你的 bundle 重建"
+ },
+ {
+  "s": "Public scripts and the routes and screens they reveal.",
+  "cn": "公开脚本，以及它们暴露出的路由与界面。"
+ },
+ {
+  "s": "APIs and tech stack",
+  "cn": "API 与技术栈"
+ },
+ {
+  "s": ">Fingerprinted<",
+  "cn": ">已指纹识别<"
+ },
+ {
+  "s": "参考d APIs, frameworks, CDNs and backend services.",
+  "cn": "指纹识别出的 API、框架、CDN 与后端服务。"
+ },
+ {
+  "s": "Exposed credentials",
+  "cn": "暴露的凭据"
+ },
+ {
+  "s": "Pinned to file and line",
+  "cn": "定位到文件与行号"
+ },
+ {
+  "s": "Find the file and line for each exposed key. Only the first four characters appear in the report.",
+  "cn": "找到每个暴露密钥所在的文件与行号。报告中只显示前四个字符。"
+ },
+ {
+  "s": "Exposed services",
+  "cn": "暴露的服务"
+ },
+ {
+  "s": "Checked live",
+  "cn": "实时检查"
+ },
+ {
+  "s": "The report flags GraphQL configuration issues and anonymous access to Supabase data.",
+  "cn": "报告会标记 GraphQL 配置问题以及对 Supabase 数据的匿名访问。"
+ },
+ {
+  "s": "How the scan works",
+  "cn": "扫描如何进行"
+ },
+ {
+  "s": "Track five stages and see which checks finished.",
+  "cn": "追踪五个阶段，看看哪些检查已完成。"
+ },
+ {
+  "s": "Fetch the page",
+  "cn": "抓取页面"
+ },
+ {
+  "s": "Confirm the site uses React or Next.js.",
+  "cn": "确认站点使用 React 或 Next.js。"
+ },
+ {
+  "s": "Collect scripts",
+  "cn": "收集脚本"
+ },
+ {
+  "s": "Read public JavaScript and source maps.",
+  "cn": "读取公开的 JavaScript 与 source map。"
+ },
+ {
+  "s": "Analyze the code",
+  "cn": "分析代码"
+ },
+ {
+  "s": "Identify routes, APIs and potential secrets.",
+  "cn": "识别路由、API 与潜在敏感信息。"
+ },
+ {
+  "s": "Check the live site",
+  "cn": "检查线上站点"
+ },
+ {
+  "s": "Review active checks. The report labels skipped checks as “not run.”",
+  "cn": "审阅主动检查的结果。报告会把跳过的检查标注为 “未运行”。"
+ },
+ {
+  "s": "Compile the report",
+  "cn": "汇总报告"
+ },
+ {
+  "s": "Group results by evidence and include guidance for each fix.",
+  "cn": "按证据对结果分组，并为每项修复附上指引。"
+ },
+ {
+  "s": "Eight-minute limit",
+  "cn": "8 分钟上限"
+ },
+ {
+  "s": "The scanner stops after eight minutes. Oversized sites may time out without a retry.",
+  "cn": "扫描器会在 8 分钟后停止。过大的站点可能超时，且不会重试。"
+ },
+ {
+  "s": "<h3>No account</h3>",
+  "cn": "<h3>无需账户</h3>"
+ },
+ {
+  "s": "No login, email or personal information required.",
+  "cn": "无需登录、邮箱或个人信息。"
+ },
+ {
+  "s": "Reports expire",
+  "cn": "报告会过期"
+ },
+ {
+  "s": "Anyone with the link can view the report for up to 24 hours. Share it carefully.",
+  "cn": "任何拿到链接的人都可在最长 24 小时内查看报告。请谨慎分享。"
+ },
+ {
+  "s": "How to read a finding",
+  "cn": "如何解读一项发现项"
+ },
+ {
+  "s": "Start with verified issues. The report separates them from leads and observations.",
+  "cn": "从已验证的问题入手。报告会把它们与线索和观察项区分开。"
+ },
+ {
+  "s": "<span class=\"sx-kind\">Verified</span>",
+  "cn": "<span class=\"sx-kind\">已验证</span>"
+ },
+ {
+  "s": "Verified vulnerabilities",
+  "cn": "已验证的漏洞"
+ },
+ {
+  "s": "Proven by a real request",
+  "cn": "由真实请求证实"
+ },
+ {
+  "s": "A live request confirmed the issue.",
+  "cn": "一次线上请求确认了该问题。"
+ },
+ {
+  "s": "<span class=\"sx-kind\">Lead</span>",
+  "cn": "<span class=\"sx-kind\">线索</span>"
+ },
+ {
+  "s": "Needs validation",
+  "cn": "待验证"
+ },
+ {
+  "s": "A potential severity, not yet proven",
+  "cn": "潜在的严重级别，尚未证实"
+ },
+ {
+  "s": "Code suggests a possible issue that still needs confirmation.",
+  "cn": "代码显示可能存在问题，但仍需确认。"
+ },
+ {
+  "s": "<span class=\"sx-kind\">Info</span>",
+  "cn": "<span class=\"sx-kind\">信息</span>"
+ },
+ {
+  "s": "<h3>Informational</h3>",
+  "cn": "<h3>信息性</h3>"
+ },
+ {
+  "s": "Expected or public by design",
+  "cn": "本就公开或属预期设计"
+ },
+ {
+  "s": "Observations that may require no change.",
+  "cn": "可能无需任何改动的观察项。"
+ },
+ {
+  "s": "Copy fix prompt",
+  "cn": "复制修复提示词"
+ },
+ {
+  "s": "Copy the title, severity, evidence and verification status into your coding assistant.",
+  "cn": "把标题、严重级别、证据与验证状态复制到你的编程助手里。"
+ },
+ {
+  "s": "Scan by stack",
+  "cn": "按技术栈扫描"
+ },
+ {
+  "s": "<a href=\"https://scanner.keygraph.io/scan/nextjs\">Next.js scanner</a>",
+  "cn": "<a href=\"https://scanner.keygraph.io/scan/nextjs\">Next.js 扫描器</a>"
+ },
+ {
+  "s": "<a href=\"https://scanner.keygraph.io/scan/nextjs\">Scan a Next.js app&nbsp;&rarr;</a>",
+  "cn": "<a href=\"https://scanner.keygraph.io/scan/nextjs\">扫描 Next.js 应用&nbsp;&rarr;</a>"
+ },
+ {
+  "s": "<a href=\"https://scanner.keygraph.io/scan/supabase\">Supabase scanner</a>",
+  "cn": "<a href=\"https://scanner.keygraph.io/scan/supabase\">Supabase 扫描器</a>"
+ },
+ {
+  "s": "<a href=\"https://scanner.keygraph.io/scan/supabase\">Check a Supabase app&nbsp;&rarr;</a>",
+  "cn": "<a href=\"https://scanner.keygraph.io/scan/supabase\">检查 Supabase 应用&nbsp;&rarr;</a>"
+ },
+ {
+  "s": "<a href=\"https://scanner.keygraph.io/domain\">Domain recon</a>",
+  "cn": "<a href=\"https://scanner.keygraph.io/domain\">域名侦察</a>"
+ },
+ {
+  "s": "Subdomains, DNS, email authentication (SPF, DKIM and DMARC) and TLS posture, mapped from public sources. Works on any site, React or not.",
+  "cn": "子域名、DNS、邮件认证（SPF、DKIM 与 DMARC）与 TLS 态势，均测绘自公开来源。适用于任何站点，无论是否使用 React。"
+ },
+ {
+  "s": "Scope and limits",
+  "cn": "范围与限制"
+ },
+ {
+  "s": "React and Next.js only",
+  "cn": "仅限 React 与 Next.js"
+ },
+ {
+  "s": "Includes React apps built with Vite, Gatsby or React Router. The website scan stops if neither React nor Next.js is detected. Domain checks work on any site.",
+  "cn": "包括用 Vite、Gatsby 或 React Router 构建的 React 应用。若未检测到 React 或 Next.js，网站扫描即停止。域名检查适用于任何站点。"
+ },
+ {
+  "s": "<h3>Active checks</h3>",
+  "cn": "<h3>主动检查</h3>"
+ },
+ {
+  "s": "Read-only scans still send requests to your site and connected services. You’re responsible for authorization.",
+  "cn": "只读扫描仍会向你的站点与所连接的服务发送请求。授权由你负责。"
+ },
+ {
+  "s": "<h3>Public content only</h3>",
+  "cn": "<h3>仅针对公开内容</h3>"
+ },
+ {
+  "s": "The scan excludes server code, business logic and logged-in pages. An empty report cannot guarantee security.",
+  "cn": "扫描不包含服务端代码、业务逻辑与登录后的页面。空报告不能保证安全。"
+ },
+ {
+  "s": "<h3>Safeguards</h3>",
+  "cn": "<h3>安全保障</h3>"
+ },
+ {
+  "s": "Rate limits, Cloudflare Turnstile and target validation protect the service. Reports mask exposed secrets.",
+  "cn": "速率限制、Cloudflare Turnstile 与目标验证保护着这项服务。报告会对暴露的敏感信息打码。"
+ },
+ {
+  "s": "Only scan sites you own or have permission to assess",
+  "cn": "只扫描你拥有或获准评估的站点"
+ },
+ {
+  "s": "Results are informational and are not professional security advice. Read the <a href=\"https://scanner.keygraph.io/acceptable-use\">acceptable use and privacy terms</a> before your first scan.",
+  "cn": "结果仅供参考，不构成专业安全建议。首次扫描前，请先阅读 <a href=\"https://scanner.keygraph.io/acceptable-use\">可接受使用与隐私条款</a>。"
+ },
+ {
+  "s": "Scanner or pentest?",
+  "cn": "扫描器还是渗透测试？"
+ },
+ {
+  "s": "The scanner checks public frontend exposure. A Shannon whitebox pentest also reviews source code and verifies findings in the running app.",
+  "cn": "扫描器检查公开的前端暴露面。Shannon 白盒渗透测试还会审阅源码，并在运行中的应用里验证发现项。"
+ },
+ {
+  "s": "对比 coverage, setup, timing and cost",
+  "cn": "对比覆盖面、配置、耗时与成本"
+ },
+ {
+  "s": "<th scope=\"col\">Capability</th>",
+  "cn": "<th scope=\"col\">能力</th>"
+ },
+ {
+  "s": "<th scope=\"col\">Scanner</th>",
+  "cn": "<th scope=\"col\">扫描器</th>"
+ },
+ {
+  "s": "data-l=\"Scanner\"",
+  "cn": "data-l=\"扫描器\""
+ },
+ {
+  "s": "<th scope=\"row\">What it reads</th>",
+  "cn": "<th scope=\"row\">它读取什么</th>"
+ },
+ {
+  "s": "Public HTML, JavaScript and source maps from your live app",
+  "cn": "来自线上应用的公开 HTML、JavaScript 与 source map"
+ },
+ {
+  "s": "Your source code and the running app",
+  "cn": "你的源码与运行中的应用"
+ },
+ {
+  "s": "Your source code and running apps, across every repository",
+  "cn": "你的源码与运行中的应用，覆盖每个仓库"
+ },
+ {
+  "s": "<th scope=\"row\">Proof</th>",
+  "cn": "<th scope=\"row\">证明</th>"
+ },
+ {
+  "s": "Verified when a live request proves it; leads are marked as needing validation",
+  "cn": "由线上请求证实后才标记为已验证；线索会标注为待验证"
+ },
+ {
+  "s": "No exploit, no report",
+  "cn": "没有漏洞利用，就不出报告"
+ },
+ {
+  "s": "<th scope=\"row\">Coverage</th>",
+  "cn": "<th scope=\"row\">覆盖面</th>"
+ },
+ {
+  "s": "React and Next.js front ends, plus domain recon",
+  "cn": "React 与 Next.js 前端，外加域名侦察"
+ },
+ {
+  "s": "Injection, XSS, SSRF, authentication and authorization",
+  "cn": "注入、XSS、SSRF、认证与授权"
+ },
+ {
+  "s": "The same, plus agentic SAST, SCA and secrets scanning",
+  "cn": "同上，外加智能体 SAST、SCA 与敏感信息扫描"
+ },
+ {
+  "s": "<th scope=\"row\">Setup</th>",
+  "cn": "<th scope=\"row\">配置</th>"
+ },
+ {
+  "s": "Paste a URL, no account",
+  "cn": "粘贴 URL，无需账户"
+ },
+ {
+  "s": "Docker, Node.js and your own model key",
+  "cn": "Docker、Node.js 与你自己的模型密钥"
+ },
+ {
+  "s": "Keygraph cloud, or self-hosted in your VPC",
+  "cn": "Keygraph 云端，或在你自己的 VPC 中自托管"
+ },
+ {
+  "s": "<th scope=\"row\">Run time</th>",
+  "cn": "<th scope=\"row\">运行时长</th>"
+ },
+ {
+  "s": "A few minutes, 8 at most",
+  "cn": "几分钟，最多 8 分钟"
+ },
+ {
+  "s": "About 2.5 to 5.5 hours in our public benchmark; varies by app and model",
+  "cn": "在我们的公开基准测试中约 2.5 至 5.5 小时；因应用与模型而异"
+ },
+ {
+  "s": "Continuous, on every build",
+  "cn": "持续进行，随每次构建运行"
+ },
+ {
+  "s": "<th scope=\"row\">Cost</th>",
+  "cn": "<th scope=\"row\">成本</th>"
+ },
+ {
+  "s": ">Free</td>",
+  "cn": ">免费</td>"
+ },
+ {
+  "s": "Free and open source (AGPL-3.0); you pay your model provider",
+  "cn": "免费且开源（AGPL-3.0）；模型费用付给你的模型提供方"
+ },
+ {
+  "s": "Pro and 企业版",
+  "cn": "Pro 与企业版"
+ },
+ {
+  "s": "Run Shannon yourself&nbsp;&rarr;",
+  "cn": "自己运行 Shannon&nbsp;&rarr;"
+ },
+ {
+  "s": "See Pro and 企业版 pricing&nbsp;&rarr;",
+  "cn": "查看 Pro 与企业版定价&nbsp;&rarr;"
+ },
+ {
+  "s": "Common questions",
+  "cn": "常见问题"
+ },
+ {
+  "s": "Is the Keygraph security scanner free?",
+  "cn": "Keygraph 安全扫描器免费吗？"
+ },
+ {
+  "s": "Yes. There is no account, no login and no payment. The scanner is a free preview of Keygraph&rsquo;s continuous agentic pentesting.",
+  "cn": "免费。无需账户、无需登录、无需付费。这款扫描器是 Keygraph 持续智能体渗透测试的免费预览。"
+ },
+ {
+  "s": "Which sites can I scan?",
+  "cn": "我可以扫描哪些站点？"
+ },
+ {
+  "s": "React and Next.js apps, including React built with Vite, Gatsby or React Router. The scan first checks the page and its scripts for React or Next.js. A site that is neither is not scanned, and the result says what was found instead. Domain recon covers any site.",
+  "cn": "React 与 Next.js 应用，包括用 Vite、Gatsby 或 React Router 构建的 React 应用。扫描会先检查页面及其脚本里有无 React 或 Next.js。两者都不是的站点不会被扫描，结果会说明实际发现了什么。域名侦察适用于任何站点。"
+ },
+ {
+  "s": "How does the scanner tell whether a site uses React or Next.js?",
+  "cn": "扫描器如何判断一个站点是否使用 React 或 Next.js？"
+ },
+ {
+  "s": "What does the scan contact?",
+  "cn": "扫描会接触哪些内容？"
+ },
+ {
+  "s": "The website scan reads public HTML, JavaScript chunks and source maps, then crawls the submitted site and checks exposed services such as GraphQL and Supabase. No ownership attestation is required.",
+  "cn": "网站扫描读取公开的 HTML、JavaScript 分块与 source map，然后爬取提交的站点，并检查 GraphQL、Supabase 等暴露的服务。无需所有权证明。"
+ },
+ {
+  "s": "Domain recon reads certificate logs, DNS and TLS. Its active checks look only at the submitted host&rsquo;s security headers and whether plain HTTP redirects to HTTPS. Discovered subdomains are not contacted.",
+  "cn": "域名侦察读取证书日志、DNS 与 TLS。它的主动检查只查看所提交主机的安全响应头，以及纯 HTTP 是否重定向到 HTTPS。发现的子域名不会被访问。"
+ },
+ {
+  "s": "How long does a scan take?",
+  "cn": "一次扫描要多久？"
+ },
+ {
+  "s": "Most website scans finish in a few minutes, and every scan stops at 8 minutes. A site with too much code to collect and analyze in that time is dropped rather than retried. Domain recon usually finishes in under a minute.",
+  "cn": "大多数网站扫描几分钟内完成，且每次扫描都在 8 分钟时停止。代码太多、来不及在该时限内收集与分析的站点会被放弃而不是重试。域名侦察通常一分钟内完成。"
+ },
+ {
+  "s": "What happens to my results and the secrets the scan finds?",
+  "cn": "我的结果以及扫描发现的敏感信息会怎样处理？"
+ },
+ {
+  "s": "Results are cached for up to 24 hours so the report link keeps working, then they expire. A report is reachable only through its unguessable link. Where the scan finds a credential, the report shows the first four characters and masks the rest; the full value is never stored or served.",
+  "cn": "结果会缓存最长 24 小时以保证报告链接有效，之后过期。报告只能通过其不可猜测的链接访问。扫描发现凭据时，报告只显示前四个字符并遮蔽其余部分；完整值从不存储、从不提供。"
+ },
+ {
+  "s": "To run the service and prevent abuse, Keygraph may log minimal request metadata such as the target, a timestamp and coarse network information. Keygraph does not sell personal data.",
+  "cn": "为运行服务并防止滥用，Keygraph 可能记录最少的请求元数据，例如目标、时间戳与粗粒度的网络信息。Keygraph 不出售个人数据。"
+ },
+ {
+  "s": "How is the scanner different from Shannon?",
+  "cn": "扫描器与 Shannon 有何不同？"
+ },
+ {
+  "s": "The scanner looks at the front end your app ships to every visitor, from the outside, with no setup. Shannon 开源版, Keygraph&rsquo;s open-source AI pentester, reads your source code, attacks the running application, and reports only the vulnerabilities it proves with a working exploit. Shannon Pro and 企业版 run that work continuously across every repository.",
+  "cn": "扫描器从外部审视你的应用交付给每位访客的前端，无需任何配置。Shannon 开源版——Keygraph 的开源 AI 渗透测试工具——会读取你的源码、攻击运行中的应用，并只报告它以可运行的漏洞利用证实了的漏洞。Shannon Pro 与企业版会在每个仓库中持续运行这项工作。"
+ },
+ {
+  "s": "How do I share feedback or report a problem?",
+  "cn": "如何反馈或报告问题？"
+ },
+ {
+  "s": "The scanner is in beta. Use Share feedback inside the scanner and it goes straight to the Keygraph team. To report abuse or ask for a result to be removed, email <a href=\"mailto:security@keygraph.io\">security@keygraph.io</a>.",
+  "cn": "扫描器目前处于 beta 阶段。在扫描器内使用 “Share feedback”，反馈会直达 Keygraph 团队。要举报滥用或要求移除某个结果，请发邮件至 <a href=\"mailto:security@keygraph.io\">security@keygraph.io</a>。"
+ },
+ {
+  "s": "Review your public frontend",
+  "cn": "检视你的公开前端"
+ },
+ {
+  "s": "Free for React and Next.js. No account required.",
+  "cn": "React 与 Next.js 免费使用。无需账户。"
+ },
+ {
+  "s": "Explore Shannon&nbsp;&rarr;",
+  "cn": "探索 Shannon&nbsp;&rarr;"
+ },
+ {
+  "s": "Continuous Agentic Pentesting",
+  "cn": "持续智能体渗透测试"
+ },
+ {
+  "s": "Next.js leaves its ",
+  "cn": "Next.js 会在页面里留下它的 "
+ },
+ {
+  "s": " assets and hydration data in the page. React leaves its runtime in the shipped scripts, including the error links every production build carries. The check reads only the public files a browser loads, before any other part of the scan runs.",
+  "cn": " 资源与水合数据。React 会把运行时留在随包发布的脚本里，包括每个生产构建都带有的错误链接。这项检查只读取浏览器加载的公开文件，且先于扫描的其余部分运行。"
+ },
+ {
+  "s": "Anon versus ",
+  "cn": "React 或 Next.js 应用客户端代码中 anon 与 "
+ },
+ {
+  "s": " keys in a React or Next.js app&rsquo;s client code, and whether an anonymous caller can read your data.",
+  "cn": " 密钥的对比，以及匿名调用者能否读取你的数据。"
+ },
+ {
+  "s": "Exposed ",
+  "cn": "暴露的 "
+ },
+ {
+  "s": " keys, shipped source maps, and the route map an attacker rebuilds from your bundle.",
+  "cn": " 密钥、随包发布的 source map，以及攻击者能从你的 bundle 重建出的路由图。"
+ }
+]

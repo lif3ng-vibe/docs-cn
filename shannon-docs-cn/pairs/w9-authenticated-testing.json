@@ -1,0 +1,194 @@
+[
+ {
+  "s": "Authenticated Testing | Shannon 文档",
+  "cn": "认证测试（汉化版）| Shannon 文档"
+ },
+ {
+  "s": "content=\"Authenticated Testing\"",
+  "cn": "content=\"认证测试\""
+ },
+ {
+  "s": "content=\"Describe login flows so Shannon can test behind authentication.\"",
+  "cn": "content=\"描述登录流程，让 Shannon 能测试认证之后的内容。\""
+ },
+ {
+  "s": " <a href=\"/docs/how-to/authenticated-testing/\" aria-current=\"page\" class=\"astro-3ii7xxms\"> <span class=\"astro-3ii7xxms\">Authenticated Testing</span>  </a> ",
+  "cn": " <a href=\"/docs/how-to/authenticated-testing/\" aria-current=\"page\" class=\"astro-3ii7xxms\"> <span class=\"astro-3ii7xxms\">认证测试</span>  </a> "
+ },
+ {
+  "s": " <a href=\"#the-authentication-block\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">The authentication block</span> </a>  ",
+  "cn": " <a href=\"#the-authentication-block\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">authentication 块</span> </a>  "
+ },
+ {
+  "s": " <a href=\"#writing-the-login-flow\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">Writing the login flow</span> </a>  ",
+  "cn": " <a href=\"#writing-the-login-flow\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">编写登录流程</span> </a>  "
+ },
+ {
+  "s": " <a href=\"#supported-placeholders\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">Supported placeholders</span> </a>  ",
+  "cn": " <a href=\"#supported-placeholders\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">支持的占位符</span> </a>  "
+ },
+ {
+  "s": " <a href=\"#two-factor-authentication\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">Two-factor authentication</span> </a>  ",
+  "cn": " <a href=\"#two-factor-authentication\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">双因素认证</span> </a>  "
+ },
+ {
+  "s": " <a href=\"#email-based-login-magic-links-and-email-otp\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">Email-based login (magic links and email OTP)</span> </a>  ",
+  "cn": " <a href=\"#email-based-login-magic-links-and-email-otp\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">邮箱登录（魔法链接与邮箱 OTP）</span> </a>  "
+ },
+ {
+  "s": " <a href=\"#success-condition\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">Success condition</span> </a>  ",
+  "cn": " <a href=\"#success-condition\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">成功条件</span> </a>  "
+ },
+ {
+  "s": " <a href=\"#validating-authentication-only\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">Validating authentication only</span> </a>  ",
+  "cn": " <a href=\"#validating-authentication-only\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">仅验证认证</span> </a>  "
+ },
+ {
+  "s": "Authenticated Testing",
+  "cn": "认证测试"
+ },
+ {
+  "s": "To test areas of an application that require a login, describe the authentication flow in your configuration file. Shannon runs the flow at scan start and reuses the authenticated session for the rest of the run.",
+  "cn": "要测试应用中需要登录的区域，请在配置文件中描述认证流程。Shannon 会在扫描开始时执行该流程，并在其余运行过程中复用已认证的会话。"
+ },
+ {
+  "s": "This page focuses on writing the ",
+  "cn": "本页聚焦如何编写 "
+ },
+ {
+  "s": " block. For the surrounding configuration file, see the <a href=\"/docs/how-to/configuration/\">Configuration guide</a>.",
+  "cn": " 块。周边的配置文件见<a href=\"/docs/how-to/configuration/\">配置指南</a>。"
+ },
+ {
+  "s": "The authentication block",
+  "cn": "authentication 块"
+ },
+ {
+  "s": "Section titled “The authentication block”",
+  "cn": "小节 “authentication 块”"
+ },
+ {
+  "s": "Writing the login flow",
+  "cn": "编写登录流程"
+ },
+ {
+  "s": "Section titled “Writing the login flow”",
+  "cn": "小节 “编写登录流程”"
+ },
+ {
+  "s": "Log in once in a fresh private browser window, then write the steps in the same order you perform them:",
+  "cn": "在一个全新的隐私浏览器窗口中登录一次，然后按你执行的顺序写下各步骤："
+ },
+ {
+  "s": "When typing into a field, reference the field by its <strong>exact label or placeholder</strong>.",
+  "cn": "在输入框中键入时，用<strong>确切的标签或占位文本</strong>来指代该输入框。"
+ },
+ {
+  "s": "When clicking a button, reference the <strong>exact button text</strong>.",
+  "cn": "点击按钮时，引用<strong>确切的按钮文字</strong>。"
+ },
+ {
+  "s": "Supported placeholders",
+  "cn": "支持的占位符"
+ },
+ {
+  "s": "Section titled “Supported placeholders”",
+  "cn": "小节 “支持的占位符”"
+ },
+ {
+  "s": "At runtime, Shannon replaces these placeholders with the credentials passed in the config:",
+  "cn": "运行时，Shannon 会用配置中传入的凭据替换这些占位符："
+ },
+ {
+  "s": "Placeholder",
+  "cn": "占位符"
+ },
+ {
+  "s": "Resolves to",
+  "cn": "解析为"
+ },
+ {
+  "s": "current TOTP code from ",
+  "cn": "当前 TOTP 码，来自 "
+ },
+ {
+  "s": "Two-factor authentication",
+  "cn": "双因素认证"
+ },
+ {
+  "s": "Section titled “Two-factor authentication”",
+  "cn": "小节 “双因素认证”"
+ },
+ {
+  "s": "Provide ",
+  "cn": "提供 "
+ },
+ {
+  "s": " under ",
+  "cn": " 于 "
+ },
+ {
+  "s": " and reference ",
+  "cn": " 之下，并在登录流程中引用 "
+ },
+ {
+  "s": " in your login flow. Shannon generates the current time-based code at runtime.",
+  "cn": "。Shannon 会在运行时生成当前基于时间的一次性码。"
+ },
+ {
+  "s": "Email-based login (magic links and email OTP)",
+  "cn": "邮箱登录（魔法链接与邮箱 OTP）"
+ },
+ {
+  "s": "Section titled “Email-based login (magic links and email OTP)”",
+  "cn": "小节 “邮箱登录（魔法链接与邮箱 OTP）”"
+ },
+ {
+  "s": "For magic-link or email-OTP flows, supply mailbox credentials so Shannon can read the login email:",
+  "cn": "魔法链接或邮箱 OTP 流程需要提供邮箱凭据，让 Shannon 能读取登录邮件："
+ },
+ {
+  "s": " in the login flow as needed.",
+  "cn": "，按需用于登录流程。"
+ },
+ {
+  "s": "Success condition",
+  "cn": "成功条件"
+ },
+ {
+  "s": "Section titled “Success condition”",
+  "cn": "小节 “成功条件”"
+ },
+ {
+  "s": "The config requires a ",
+  "cn": "配置要求一个 "
+ },
+ {
+  "s": " that describes what a signed-in page looks like. A common pattern is a known post-login URL:",
+  "cn": "，描述登录后的页面是什么样子。常见模式是一个已知的登录后 URL："
+ },
+ {
+  "s": "Shannon’s login agent decides whether a login worked: it checks that it has left the login screen, sees no sign-in errors, and sees signed-in content. The scan continues only when the agent reports success and saves a valid browser session.",
+  "cn": "登录是否成功由 Shannon 的登录 agent 判定：它会检查自己是否已离开登录页面、看不到登录错误、并看到已登录的内容。只有当该 agent 报告成功并保存了有效的浏览器会话时，扫描才会继续。"
+ },
+ {
+  "s": "Validating authentication only",
+  "cn": "仅验证认证"
+ },
+ {
+  "s": "Section titled “Validating authentication only”",
+  "cn": "小节 “仅验证认证”"
+ },
+ {
+  "s": "To confirm your login flow works before committing to a full scan, add ",
+  "cn": "想在正式全量扫描前先确认登录流程可用，可添加 "
+ },
+ {
+  "s": "The run performs preflight and the login check, then stops. The check can sign in more than once, so read <a href=\"/docs/how-to/check-login/\">Check your login</a> before you point it at an account that locks. No pentest, reconciliation, or report is produced. It requires an ",
+  "cn": "该运行只执行预检和登录检查，然后停止。登录检查可能会登录多次，所以在把它指向会锁定的账号之前，先读<a href=\"/docs/how-to/check-login/\">检查登录状态</a>。不会产出渗透测试、对账或报告。它要求配置中存在 "
+ },
+ {
+  "s": " block in the config.",
+  "cn": " 块。"
+ }
+]

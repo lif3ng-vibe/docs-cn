@@ -1,0 +1,238 @@
+[
+ {
+  "s": "Build from source & CLI | Shannon 文档",
+  "cn": "源码构建与 CLI（汉化版）| Shannon 文档"
+ },
+ {
+  "s": "content=\"Run Shannon from a local clone, plus common CLI commands and output paths.\"",
+  "cn": "content=\"从本地克隆运行 Shannon，附常用 CLI 命令与输出路径。\""
+ },
+ {
+  "s": " <a href=\"#prerequisites\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">Prerequisites</span> </a>  ",
+  "cn": " <a href=\"#prerequisites\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">前提条件</span> </a>  "
+ },
+ {
+  "s": " <a href=\"#clone-and-build\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">Clone and build</span> </a>  ",
+  "cn": " <a href=\"#clone-and-build\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">克隆与构建</span> </a>  "
+ },
+ {
+  "s": " <a href=\"#prepare-your-repository\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">Prepare your repository</span> </a>  ",
+  "cn": " <a href=\"#prepare-your-repository\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">准备你的仓库</span> </a>  "
+ },
+ {
+  "s": " <a href=\"#common-commands\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">Common commands</span> </a>  ",
+  "cn": " <a href=\"#common-commands\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">常用命令</span> </a>  "
+ },
+ {
+  "s": " <a href=\"#usage-examples\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">Usage examples</span> </a>  ",
+  "cn": " <a href=\"#usage-examples\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">用法示例</span> </a>  "
+ },
+ {
+  "s": " <a href=\"#output-and-results\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">Output and results</span> </a>  ",
+  "cn": " <a href=\"#output-and-results\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">输出与结果</span> </a>  "
+ },
+ {
+  "s": "This guide covers the source-build workflow, common CLI commands, repository paths, and output locations. For the fastest first run, use the ",
+  "cn": "本指南介绍源码构建工作流、常用 CLI 命令、仓库路径与输出位置。想最快跑通第一次扫描，请用 "
+ },
+ {
+  "s": " workflow in the <a href=\"/docs/tutorials/quick-start/\">Quick Start</a>.",
+  "cn": " 工作流，见<a href=\"/docs/tutorials/quick-start/\">快速开始</a>。"
+ },
+ {
+  "s": "Throughout this site, command examples are shown as tabs. Pick <strong>npx</strong> or <strong>Build from source</strong> once and your choice is remembered on every page.",
+  "cn": "全站的命令示例都以标签页展示。选定 <strong>npx</strong> 或 <strong>源码构建</strong> 一次，你的选择会在每个页面被记住。"
+ },
+ {
+  "s": "Prerequisites",
+  "cn": "前提条件"
+ },
+ {
+  "s": "Section titled “Prerequisites”",
+  "cn": "小节 “前提条件”"
+ },
+ {
+  "s": "AI provider credentials",
+  "cn": "AI 提供方凭据"
+ },
+ {
+  "s": "Clone and build",
+  "cn": "克隆与构建"
+ },
+ {
+  "s": "Section titled “Clone and build”",
+  "cn": "小节 “克隆与构建”"
+ },
+ {
+  "s": "Use the source-build workflow if you want to run Shannon from a local clone, modify the open-source CLI, or keep the worker image built locally.",
+  "cn": "如果你想从本地克隆运行 Shannon、修改开源 CLI，或让 worker 镜像在本地构建，请使用源码构建工作流。"
+ },
+ {
+  "s": "<strong>Clone Shannon:</strong>",
+  "cn": "<strong>克隆 Shannon：</strong>"
+ },
+ {
+  "s": "<strong>Configure credentials:</strong>",
+  "cn": "<strong>配置凭据：</strong>"
+ },
+ {
+  "s": "<strong>Install dependencies and build:</strong>",
+  "cn": "<strong>安装依赖并构建：</strong>"
+ },
+ {
+  "s": "<strong>Run a pentest:</strong>",
+  "cn": "<strong>运行渗透测试：</strong>"
+ },
+ {
+  "s": "At minimum, your ",
+  "cn": "你的 "
+ },
+ {
+  "s": " file should include one supported AI provider credential, such as:",
+  "cn": " 文件至少应包含一个受支持的 AI 提供方凭据，例如："
+ },
+ {
+  "s": "Environment variables can also be exported directly:",
+  "cn": "环境变量也可以直接导出："
+ },
+ {
+  "s": "See <a href=\"/docs/how-to/ai-providers/\">AI Providers</a> to choose a model and to set up OpenAI, xAI, AWS Bedrock, a custom LLM gateway, or a local model.",
+  "cn": "选择模型，以及设置 OpenAI、xAI、AWS Bedrock、自定义 LLM 网关或本地模型，见<a href=\"/docs/how-to/ai-providers/\">AI 提供方</a>。"
+ },
+ {
+  "s": "Prepare your repository",
+  "cn": "准备你的仓库"
+ },
+ {
+  "s": "Section titled “Prepare your repository”",
+  "cn": "小节 “准备你的仓库”"
+ },
+ {
+  "s": "Shannon can scan any repository on your machine. Pass an absolute or relative path with ",
+  "cn": "Shannon 可以扫描你机器上的任何仓库。用 "
+ },
+ {
+  "s": ". The target repository is mounted read-only inside the worker container.",
+  "cn": " 传入绝对或相对路径。目标仓库会在 worker 容器内以只读方式挂载。"
+ },
+ {
+  "s": " <a role=\"tab\" href=\"#tab-panel-98\" id=\"tab-98\" aria-selected=\"true\" tabindex=\"0\" class=\"astro-esqgolmp\">  npx (recommended) </a> ",
+  "cn": " <a role=\"tab\" href=\"#tab-panel-98\" id=\"tab-98\" aria-selected=\"true\" tabindex=\"0\" class=\"astro-esqgolmp\">  npx（推荐） </a> "
+ },
+ {
+  "s": " <a role=\"tab\" href=\"#tab-panel-99\" id=\"tab-99\" aria-selected=\"false\" tabindex=\"-1\" class=\"astro-esqgolmp\">  Build from source </a> ",
+  "cn": " <a role=\"tab\" href=\"#tab-panel-99\" id=\"tab-99\" aria-selected=\"false\" tabindex=\"-1\" class=\"astro-esqgolmp\">  源码构建 </a> "
+ },
+ {
+  "s": "Common commands",
+  "cn": "常用命令"
+ },
+ {
+  "s": "Section titled “Common commands”",
+  "cn": "小节 “常用命令”"
+ },
+ {
+  "s": "Monitor progress:",
+  "cn": "监控进度："
+ },
+ {
+  "s": " <a role=\"tab\" href=\"#tab-panel-100\" id=\"tab-100\" aria-selected=\"true\" tabindex=\"0\" class=\"astro-esqgolmp\">  npx (recommended) </a> ",
+  "cn": " <a role=\"tab\" href=\"#tab-panel-100\" id=\"tab-100\" aria-selected=\"true\" tabindex=\"0\" class=\"astro-esqgolmp\">  npx（推荐） </a> "
+ },
+ {
+  "s": " <a role=\"tab\" href=\"#tab-panel-101\" id=\"tab-101\" aria-selected=\"false\" tabindex=\"-1\" class=\"astro-esqgolmp\">  Build from source </a> ",
+  "cn": " <a role=\"tab\" href=\"#tab-panel-101\" id=\"tab-101\" aria-selected=\"false\" tabindex=\"-1\" class=\"astro-esqgolmp\">  源码构建 </a> "
+ },
+ {
+  "s": "With no workspace, ",
+  "cn": "没有指定工作区时，"
+ },
+ {
+  "s": " follow the single running scan; when several are running, name one. Every scan writes one combined ",
+  "cn": " 跟随当前唯一在跑的扫描；多个同时在跑时需指明其一。每次扫描都会写出一个合并的 "
+ },
+ {
+  "s": " plus a log per agent under ",
+  "cn": "，外加每个 agent 的日志，位于 "
+ },
+ {
+  "s": ", which ",
+  "cn": " 目录，由 "
+ },
+ {
+  "s": " reads.",
+  "cn": " 读取。"
+ },
+ {
+  "s": "Open the Temporal Web UI for detailed monitoring:",
+  "cn": "打开 Temporal Web UI 进行详细监控："
+ },
+ {
+  "s": "Stop Shannon:",
+  "cn": "停止 Shannon："
+ },
+ {
+  "s": " <a role=\"tab\" href=\"#tab-panel-102\" id=\"tab-102\" aria-selected=\"true\" tabindex=\"0\" class=\"astro-esqgolmp\">  npx (recommended) </a> ",
+  "cn": " <a role=\"tab\" href=\"#tab-panel-102\" id=\"tab-102\" aria-selected=\"true\" tabindex=\"0\" class=\"astro-esqgolmp\">  npx（推荐） </a> "
+ },
+ {
+  "s": " <a role=\"tab\" href=\"#tab-panel-103\" id=\"tab-103\" aria-selected=\"false\" tabindex=\"-1\" class=\"astro-esqgolmp\">  Build from source </a> ",
+  "cn": " <a role=\"tab\" href=\"#tab-panel-103\" id=\"tab-103\" aria-selected=\"false\" tabindex=\"-1\" class=\"astro-esqgolmp\">  源码构建 </a> "
+ },
+ {
+  "s": "Usage examples",
+  "cn": "用法示例"
+ },
+ {
+  "s": "Section titled “Usage examples”",
+  "cn": "小节 “用法示例”"
+ },
+ {
+  "s": " <a role=\"tab\" href=\"#tab-panel-104\" id=\"tab-104\" aria-selected=\"true\" tabindex=\"0\" class=\"astro-esqgolmp\">  npx (recommended) </a> ",
+  "cn": " <a role=\"tab\" href=\"#tab-panel-104\" id=\"tab-104\" aria-selected=\"true\" tabindex=\"0\" class=\"astro-esqgolmp\">  npx（推荐） </a> "
+ },
+ {
+  "s": " <a role=\"tab\" href=\"#tab-panel-105\" id=\"tab-105\" aria-selected=\"false\" tabindex=\"-1\" class=\"astro-esqgolmp\">  Build from source </a> ",
+  "cn": " <a role=\"tab\" href=\"#tab-panel-105\" id=\"tab-105\" aria-selected=\"false\" tabindex=\"-1\" class=\"astro-esqgolmp\">  源码构建 </a> "
+ },
+ {
+  "s": "See the <a href=\"/docs/reference/cli/\">CLI reference</a> for the full list of commands and flags.",
+  "cn": "全部命令与标志的完整列表见<a href=\"/docs/reference/cli/\">CLI 参考</a>。"
+ },
+ {
+  "s": "Output and results",
+  "cn": "输出与结果"
+ },
+ {
+  "s": "Section titled “Output and results”",
+  "cn": "小节 “输出与结果”"
+ },
+ {
+  "s": "Results are saved to the workspaces directory:",
+  "cn": "结果保存到工作区目录："
+ },
+ {
+  "s": " in source-build mode",
+  "cn": "（源码构建模式）"
+ },
+ {
+  "s": "Use ",
+  "cn": "用 "
+ },
+ {
+  "s": " to copy deliverables to a custom output directory after a run completes.",
+  "cn": " 在运行完成后把交付物复制到自定义输出目录。"
+ },
+ {
+  "s": "Output structure. The run directory’s top level holds the final report, in PDF and Markdown; everything else is nested under a hidden ",
+  "cn": "输出结构。运行目录顶层放着最终报告（PDF 与 Markdown）；其余全部嵌在隐藏的 "
+ },
+ {
+  "s": " directory:",
+  "cn": " 目录下："
+ },
+ {
+  "s": "For workspace naming and resuming interrupted runs, see <a href=\"/docs/how-to/workspaces/\">Workspaces &#x26; Resuming</a>.",
+  "cn": "工作区命名与恢复被中断的运行，见<a href=\"/docs/how-to/workspaces/\">工作区与恢复</a>。"
+ }
+]
