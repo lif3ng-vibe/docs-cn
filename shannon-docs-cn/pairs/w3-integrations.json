@@ -1,0 +1,90 @@
+[
+ {
+  "s": "content=\"集成: Source Control, CI, SSO, Ticketing | Keygraph\"",
+  "cn": "content=\"集成：源码托管、CI、SSO 与工单 | Keygraph\""
+ },
+ {
+  "s": "content=\"Keygraph connectors for source control (GitHub, GitLab, Bitbucket, Azure DevOps), SSO (Okta, Entra ID, Auth0, One登录), Jira, and BYOK AI inference.\"",
+  "cn": "content=\"Keygraph 连接器：源码托管（GitHub、GitLab、Bitbucket、Azure DevOps）、SSO（Okta、Entra ID、Auth0、OneLogin）、Jira 与 BYOK AI 推理。\""
+ },
+ {
+  "s": "Keygraph plugs into the source control, identity, ticketing, and AI providers you already run.",
+  "cn": "Keygraph 可接入你已在使用的源码托管、身份、工单与 AI 提供方。"
+ },
+ {
+  "s": "Source control &amp; CI",
+  "cn": "源码托管与 CI"
+ },
+ {
+  "s": "Run scans from any of these, or from any other CI, and gate builds on the results through the Keygraph CLI.",
+  "cn": "可从其中任意平台或其他任何 CI 运行扫描，并通过 Keygraph CLI 依据扫描结果决定构建是否放行。"
+ },
+ {
+  "s": "Identity and ticketing",
+  "cn": "身份与工单"
+ },
+ {
+  "s": "Identity &amp; SSO",
+  "cn": "身份与 SSO"
+ },
+ {
+  "s": "One登录",
+  "cn": "OneLogin"
+ },
+ {
+  "s": "Any other SAML 2.0 or OIDC provider works too.",
+  "cn": "其他任意 SAML 2.0 或 OIDC 提供方也同样适用。"
+ },
+ {
+  "s": "Ticketing",
+  "cn": "工单"
+ },
+ {
+  "s": "Issues sync in both directions.",
+  "cn": "工单双向同步。"
+ },
+ {
+  "s": "AI inference (BYOK)",
+  "cn": "AI 推理（BYOK）"
+ },
+ {
+  "s": "Always your own key and provider account.",
+  "cn": "始终使用你自己的密钥与提供方账户。"
+ },
+ {
+  "s": "Hosted providers",
+  "cn": "托管提供方"
+ },
+ {
+  "s": "LLM gateways",
+  "cn": "LLM 网关"
+ },
+ {
+  "s": "Gateways",
+  "cn": "网关"
+ },
+ {
+  "s": "OpenAI- or Anthropic-compatible gateways connect through a custom base URL.",
+  "cn": "兼容 OpenAI 或 Anthropic 的网关通过自定义 base URL 接入。"
+ },
+ {
+  "s": "Models you serve yourself",
+  "cn": "自行部署的模型"
+ },
+ {
+  "s": "Keep the tools you already run",
+  "cn": "保留你已在使用的工具"
+ },
+ {
+  "s": "Keygraph connects to the source control, identity, ticketing and AI providers you have today.",
+  "cn": "Keygraph 连接你现有的源码托管、身份、工单与 AI 提供方。"
+ },
+ {
+  "s": "Read the docs",
+  "cn": "阅读文档"
+ },
+ {
+  "s": "<title>集成: Source Control, CI, SSO, Ticketing | Keygraph</title>",
+  "cn": "<title>集成：源码托管、CI、SSO 与工单（汉化版）| Keygraph</title>"
+ }
+]

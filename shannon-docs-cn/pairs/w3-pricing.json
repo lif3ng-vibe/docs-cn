@@ -1,0 +1,590 @@
+[
+ {
+  "s": "content=\"定价: Shannon 开源版, Pro and 企业版 | Keygraph\"",
+  "cn": "content=\"定价：Shannon 开源版、Pro 与企业版 | Keygraph\""
+ },
+ {
+  "s": "content=\"Per-developer pricing for continuous pentesting with Shannon Pro: every module in one plan, unlimited scans under BYOK, and Shannon 开源版 at $0.\"",
+  "cn": "content=\"Shannon Pro 持续渗透测试按开发者定价：一个方案包含全部模块，BYOK 下不限量扫描，Shannon 开源版 $0。\""
+ },
+ {
+  "s": "方案 and prices",
+  "cn": "方案与价格"
+ },
+ {
+  "s": "Self-hosted whitebox pentesting with agentic SAST.",
+  "cn": "自托管白盒渗透测试，内置智能体 SAST。"
+ },
+ {
+  "s": "<span>$0</span><small>forever</small>",
+  "cn": "<span>$0</span><small>永久免费</small>"
+ },
+ {
+  "s": "Run locally or in CI",
+  "cn": "可在本地或 CI 中运行"
+ },
+ {
+  "s": "Public and private repositories",
+  "cn": "公开与私有仓库"
+ },
+ {
+  "s": "Unlimited seats and scans",
+  "cn": "席位与扫描不限量"
+ },
+ {
+  "s": "Pay only for model usage",
+  "cn": "仅为模型用量付费"
+ },
+ {
+  "s": "Get Shannon on GitHub",
+  "cn": "在 GitHub 获取 Shannon"
+ },
+ {
+  "s": "Shannon Pro for eligible teams.",
+  "cn": "为符合条件的团队提供 Shannon Pro。"
+ },
+ {
+  "s": "<span>$0</span><small>while you qualify</small>",
+  "cn": "<span>$0</span><small>符合条件期间</small>"
+ },
+ {
+  "s": "All Pro features",
+  "cn": "全部 Pro 功能"
+ },
+ {
+  "s": "U.S. 501(c)(3) nonprofits of any size",
+  "cn": "任意规模的美国 501(c)(3) 非营利组织"
+ },
+ {
+  "s": "Pre-Series-A startups with up to 20 active developers",
+  "cn": "活跃开发者不超过 20 人的 A 轮前初创公司"
+ },
+ {
+  "s": "Month-to-month eligibility",
+  "cn": "资格按月复核"
+ },
+ {
+  "s": "Check your eligibility",
+  "cn": "查看你是否符合条件"
+ },
+ {
+  "s": "All modules, hosted by Keygraph.",
+  "cn": "全部模块，由 Keygraph 托管。"
+ },
+ {
+  "s": "<span>$50</span><small>per active developer / month</small>",
+  "cn": "<span>$50</span><small>每位活跃开发者 / 月</small>"
+ },
+ {
+  "s": "No add-ons",
+  "cn": "无附加收费"
+ },
+ {
+  "s": "Unlimited repositories and scans",
+  "cn": "仓库与扫描不限量"
+ },
+ {
+  "s": "Review fixes in pull requests",
+  "cn": "在 PR 中审阅修复"
+ },
+ {
+  "s": "Retest previous findings",
+  "cn": "复测既有发现项"
+ },
+ {
+  "s": "The full platform in your network.",
+  "cn": "在你的网络中运行完整平台。"
+ },
+ {
+  "s": "<span>Custom</span>",
+  "cn": "<span>定制</span>"
+ },
+ {
+  "s": "Your cloud or data center",
+  "cn": "你的云或数据中心"
+ },
+ {
+  "s": "Onboarding with a dedicated engineer",
+  "cn": "专属工程师协助开通"
+ },
+ {
+  "s": "对比 all features",
+  "cn": "对比全部功能"
+ },
+ {
+  "s": "Feature comparison across Keygraph plans",
+  "cn": "Keygraph 各方案功能对比"
+ },
+ {
+  "s": "Community",
+  "cn": "社区计划"
+ },
+ {
+  "s": "Continuous AppSec coverage",
+  "cn": "持续 AppSec 覆盖面"
+ },
+ {
+  "s": "智能体 SAST<span class=\"sx-tag\">Included in OSS whitebox tests. Other plans also scan code on its own.</span>",
+  "cn": "智能体 SAST<span class=\"sx-tag\">包含在开源版白盒测试中。其他方案还会独立扫描代码。</span>"
+ },
+ {
+  "s": "<span class=\"sx-mark\"></span><span class=\"visually-hidden\">Included in whitebox pentests</span>",
+  "cn": "<span class=\"sx-mark\"></span><span class=\"visually-hidden\">包含在白盒渗透测试中</span>"
+ },
+ {
+  "s": "<span class=\"sx-mark\"></span><span class=\"visually-hidden\">Included</span>",
+  "cn": "<span class=\"sx-mark\"></span><span class=\"visually-hidden\">包含</span>"
+ },
+ {
+  "s": "<span class=\"sx-mark sx-mark-no\"></span><span class=\"visually-hidden\">Not included</span>",
+  "cn": "<span class=\"sx-mark sx-mark-no\"></span><span class=\"visually-hidden\">不包含</span>"
+ },
+ {
+  "s": "Whitebox pentesting<span class=\"sx-tag\">Source code and a running app. Each finding includes a working exploit.</span>",
+  "cn": "白盒渗透测试<span class=\"sx-tag\">需要源码与运行中的应用。每个发现项都附带可运行的漏洞利用。</span>"
+ },
+ {
+  "s": "Business logic testing<span class=\"sx-tag\">Check workflows and access rules.</span>",
+  "cn": "业务逻辑测试<span class=\"sx-tag\">检查工作流与访问规则。</span>"
+ },
+ {
+  "s": "Secrets scanning<span class=\"sx-tag\">Find committed credentials, tokens and keys during SAST.</span>",
+  "cn": "敏感信息扫描<span class=\"sx-tag\">在 SAST 过程中找出已提交的凭据、令牌与密钥。</span>"
+ },
+ {
+  "s": "Blackbox pentesting<span class=\"sx-tag\">Requires only a running app. Each finding includes a working exploit.</span>",
+  "cn": "黑盒渗透测试<span class=\"sx-tag\">只需运行中的应用。每个发现项都附带可运行的漏洞利用。</span>"
+ },
+ {
+  "s": "Dependency scanning (SCA)<span class=\"sx-tag\">Check dependencies from source code alone.</span>",
+  "cn": "依赖扫描（SCA）<span class=\"sx-tag\">仅凭源码即可检查依赖。</span>"
+ },
+ {
+  "s": "Fix pull requests<span class=\"sx-tag\">Review patches for confirmed findings.</span>",
+  "cn": "修复 PR<span class=\"sx-tag\">审阅针对已确认发现项的补丁。</span>"
+ },
+ {
+  "s": "Unified findings &amp; workflow",
+  "cn": "统一发现项与工作流"
+ },
+ {
+  "s": "Shared queue<span class=\"sx-tag\">Triage findings across scanners.</span>",
+  "cn": "共享队列<span class=\"sx-tag\">跨扫描器分诊发现项。</span>"
+ },
+ {
+  "s": "Severity calibration<span class=\"sx-tag\">Adjust priorities for risk, impact and asset criticality.</span>",
+  "cn": "严重性校准<span class=\"sx-tag\">按风险、影响与资产重要性调整优先级。</span>"
+ },
+ {
+  "s": "Ticketing &amp; source-control integration<span class=\"sx-tag\">Jira, GitHub, GitLab, Azure DevOps.</span>",
+  "cn": "工单与源码托管集成<span class=\"sx-tag\">Jira、GitHub、GitLab、Azure DevOps。</span>"
+ },
+ {
+  "s": "Role-based access<span class=\"sx-tag\">Set permissions by project, scanner and action. Inherit roles from identity groups.</span>",
+  "cn": "基于角色的访问控制<span class=\"sx-tag\">按项目、扫描器与操作设置权限。从身份用户组继承角色。</span>"
+ },
+ {
+  "s": "Audit log<span class=\"sx-tag\">搜索, filter and export scan, finding, access and integration events.</span>",
+  "cn": "审计日志<span class=\"sx-tag\">搜索、筛选并导出扫描、发现项、访问与集成事件。</span>"
+ },
+ {
+  "s": "SSO via SAML 2.0 or OIDC<span class=\"sx-tag\">Manage access and groups through your identity provider.</span>",
+  "cn": "通过 SAML 2.0 或 OIDC 实现 SSO<span class=\"sx-tag\">通过你的身份提供方管理访问与用户组。</span>"
+ },
+ {
+  "s": "Deployment &amp; compliance",
+  "cn": "部署与合规"
+ },
+ {
+  "s": "Model privacy<span class=\"sx-tag\">Your code and findings never train our models.</span>",
+  "cn": "模型隐私<span class=\"sx-tag\">你的代码与发现项绝不会被用于训练我们的模型。</span>"
+ },
+ {
+  "s": "Data export &amp; deletion<span class=\"sx-tag\">Export or delete your data on request.</span>",
+  "cn": "数据导出与删除<span class=\"sx-tag\">可应请求导出或删除你的数据。</span>"
+ },
+ {
+  "s": "Self-hosting and air gaps<span class=\"sx-tag\">Runs fully offline with a local model.</span>",
+  "cn": "自托管与物理隔离<span class=\"sx-tag\">配合本地模型可完全离线运行。</span>"
+ },
+ {
+  "s": "Self-run",
+  "cn": "自行运维"
+ },
+ {
+  "s": "SOC 2 Type II<span class=\"sx-tag\">Report available under NDA.</span>",
+  "cn": "SOC 2 Type II<span class=\"sx-tag\">报告可在签署保密协议（NDA）后提供。</span>"
+ },
+ {
+  "s": "Data Processing Addendum (数据处理协议（DPA）)<span class=\"sx-tag\">Standard 数据处理协议（DPA） available for signature.</span>",
+  "cn": "数据处理协议（DPA）<span class=\"sx-tag\">提供标准 DPA 模板可供签署。</span>"
+ },
+ {
+  "s": "EU data residency availability<span class=\"sx-tag\">EU-region data storage.</span>",
+  "cn": "欧盟数据驻留可用性<span class=\"sx-tag\">欧盟区域数据存储。</span>"
+ },
+ {
+  "s": "License &amp; service",
+  "cn": "许可与服务"
+ },
+ {
+  "s": "Unlimited scans<span class=\"sx-tag\">All included scanners, with no quotas.</span>",
+  "cn": "不限量扫描<span class=\"sx-tag\">包含全部扫描器，无配额限制。</span>"
+ },
+ {
+  "s": "Your own model key<span class=\"sx-tag\">Pay your provider directly.</span>",
+  "cn": "自备模型密钥<span class=\"sx-tag\">直接向你的提供方付费。</span>"
+ },
+ {
+  "s": "Community support<span class=\"sx-tag\">Discord community.</span>",
+  "cn": "社区支持<span class=\"sx-tag\">Discord 社区。</span>"
+ },
+ {
+  "s": "Email &amp; Slack support<span class=\"sx-tag\">Business-hours response.</span>",
+  "cn": "邮件与 Slack 支持<span class=\"sx-tag\">工作时间内响应。</span>"
+ },
+ {
+  "s": "Support engineer<span class=\"sx-tag\">Hands-on troubleshooting and escalations.</span>",
+  "cn": "支持工程师<span class=\"sx-tag\">动手排查与问题升级处理。</span>"
+ },
+ {
+  "s": "Quarterly reviews<span class=\"sx-tag\">Usage, findings and roadmap priorities.</span>",
+  "cn": "季度回顾<span class=\"sx-tag\">使用情况、发现项与路线图优先级。</span>"
+ },
+ {
+  "s": "24/7 Severity 1 support<span class=\"sx-tag\">Business hours for other issues. Custom SLAs available.</span>",
+  "cn": "24/7 Severity 1 支持<span class=\"sx-tag\">其他问题按工作时间响应。可提供自定义 SLA。</span>"
+ },
+ {
+  "s": "Guided onboarding<span class=\"sx-tag\">A dedicated engineer helps you deploy and configure Shannon.</span>",
+  "cn": "引导式开通<span class=\"sx-tag\">专属工程师协助你部署与配置 Shannon。</span>"
+ },
+ {
+  "s": "Deployment, coverage and evaluation.",
+  "cn": "部署、覆盖面与评估。"
+ },
+ {
+  "s": "Where does my code go?",
+  "cn": "我的代码会去哪里？"
+ },
+ {
+  "s": "Scans use isolated, single-use containers. They read your repository and delete the working copy afterward. Keygraph encrypts findings, analysis metadata and short code snippets at rest. Your code never trains our models. Fixes are opt-in pull requests.",
+  "cn": "扫描使用隔离的一次性容器。它会读取你的仓库，并在结束后删除工作副本。Keygraph 会对发现项、分析元数据与短代码片段做静态加密。你的代码绝不会被用于训练我们的模型。修复以选择性开启的 PR 形式提供。"
+ },
+ {
+  "s": "<strong>Pro</strong> runs on AWS in your US or EU region. The gateway logs prompts and responses, which can include code. Keygraph deletes these logs after 45 days.",
+  "cn": "<strong>Pro</strong> 运行于你所选美国或欧盟区域的 AWS。网关会记录提示与响应，其中可能包含代码。Keygraph 会在 45 天后删除这些日志。"
+ },
+ {
+  "s": "<strong>企业版</strong> runs in your network with your chosen model endpoint. With a local model, it runs fully offline. <a href=\"/code-security-posture\">Review data handling</a>.",
+  "cn": "<strong>企业版</strong>运行在你的网络中，使用你选择的模型端点。搭配本地模型时可完全离线运行。<a href=\"/code-security-posture\">查看数据处理方式</a>。"
+ },
+ {
+  "s": "Do I need a running app?",
+  "cn": "需要运行中的应用吗？"
+ },
+ {
+  "s": "For pentests, yes. Blackbox needs a URL. Whitebox also needs source code. OSS always requires a running app, even with exploitation disabled.",
+  "cn": "渗透测试需要。黑盒只需一个 URL；白盒还需要源码。开源版始终要求有运行中的应用，即使已禁用漏洞利用。"
+ },
+ {
+  "s": "Community, Pro and 企业版 can run SAST, secrets scanning and SCA on source alone.",
+  "cn": "社区计划、Pro 与企业版均可仅凭源码运行 SAST、敏感信息扫描与 SCA。"
+ },
+ {
+  "s": "Who counts as an active developer?",
+  "cn": "谁算作活跃开发者？"
+ },
+ {
+  "s": "Each person who contributed to a monitored private repository in the past 90 days and still has access counts once. Bots, read-only users and former contributors without access are excluded. <a href=\"#billing-docs\">Read the counting and billing rules</a>.",
+  "cn": "过去 90 天内为受监控私有仓库贡献过代码且仍有访问权限的每个人计一次。机器人、只读用户以及已失去访问权限的前贡献者不计入。<a href=\"#billing-docs\">阅读计数与计费规则</a>。"
+ },
+ {
+  "s": "How does Keygraph limit false positives?",
+  "cn": "Keygraph 如何限制误报？"
+ },
+ {
+  "s": "A review agent checks SAST findings against the code. Each confirmed pentest finding includes a reproducible exploit, endpoint, payload and response. Static and dependency findings require no live exploit. Dismiss a false positive once and Keygraph remembers it on later scans.",
+  "cn": "复核智能体会对照代码检查 SAST 发现项。每个已确认的渗透测试发现项都包含可复现的漏洞利用、端点、payload 与响应。静态与依赖类发现项无需实时漏洞利用。误报只需忽略一次，Keygraph 会在后续扫描中记住它。"
+ },
+ {
+  "s": "Which models and keys can I use?",
+  "cn": "可以使用哪些模型与密钥？"
+ },
+ {
+  "s": "All plans use your credentials. Pro routes Anthropic, OpenAI or AWS Bedrock requests through Keygraph’s gateway. OSS and self-hosted 企业版 can connect directly to your provider, a compatible gateway or a local model. <a href=\"/integrations#ai-inference\">See model options</a>.",
+  "cn": "所有方案都使用你自己的凭据。Pro 将 Anthropic、OpenAI 或 AWS Bedrock 请求经由 Keygraph 的网关转发；开源版与自托管企业版可直连你的提供方、兼容网关或本地模型。<a href=\"/integrations#ai-inference\">查看模型选项</a>。"
+ },
+ {
+  "s": "How does Keygraph compare with other tools?",
+  "cn": "Keygraph 与其他工具相比如何？"
+ },
+ {
+  "s": "Keygraph combines code and dependency checks with pentesting. SAST follows untrusted input through your code. It also reviews business rules and secrets in context. Pentests verify flaws in the running app. The <a href=\"/attestation\">attestation service</a> adds a signed report for auditors.",
+  "cn": "Keygraph 把代码与依赖检查同渗透测试结合在一起。SAST 追踪不可信输入在代码中的流向，并结合上下文审查业务规则与敏感信息；渗透测试则在运行的应用中验证缺陷。<a href=\"/attestation\">出证服务</a>还可为审计人员提供签名报告。"
+ },
+ {
+  "s": "对比 Keygraph with <a href=\"/keygraph-vs-semgrep\">Semgrep</a> or <a href=\"/keygraph-vs-github-advanced-security\">GitHub Advanced 安全</a>.",
+  "cn": "将 Keygraph 与 <a href=\"/keygraph-vs-semgrep\">Semgrep</a> 或 <a href=\"/keygraph-vs-github-advanced-security\">GitHub Advanced Security</a> 对比。"
+ },
+ {
+  "s": "Which integrations are available?",
+  "cn": "提供哪些集成？"
+ },
+ {
+  "s": "Source control",
+  "cn": "源码托管"
+ },
+ {
+  "s": "Deploy on",
+  "cn": "部署于"
+ },
+ {
+  "s": "SSO &amp; identity",
+  "cn": "SSO 与身份"
+ },
+ {
+  "s": "One登录",
+  "cn": "OneLogin"
+ },
+ {
+  "s": "Ticketing",
+  "cn": "工单"
+ },
+ {
+  "s": "Use SAML 2.0 or OIDC for single sign-on. Connect your pipeline through the CLI, REST API or webhooks. <a href=\"/integrations\">See integrations</a>.",
+  "cn": "使用 SAML 2.0 或 OIDC 实现单点登录。通过 CLI、REST API 或 webhook 接入你的流水线。<a href=\"/integrations\">查看集成</a>。"
+ },
+ {
+  "s": "What’s included in a free proof of concept?",
+  "cn": "免费概念验证（PoC）包含什么？"
+ },
+ {
+  "s": "A scan, a whitebox pentest and a blackbox pentest on one or two repositories, using your own model keys. Scope it with an engineer. There’s no time limit.",
+  "cn": "在你的一两个仓库上做一次扫描、一次白盒渗透测试与一次黑盒渗透测试，使用你自己的模型密钥。测试范围与工程师共同确定。没有时间限制。"
+ },
+ {
+  "s": "Prefer self-service? <a href=\"/open-source#quick-start\">Shannon 开源版</a> is free and requires no account.",
+  "cn": "偏好自助方式？<a href=\"/open-source#quick-start\">Shannon 开源版</a>免费且无需注册账户。"
+ },
+ {
+  "s": "Billing",
+  "cn": "计费"
+ },
+ {
+  "s": "Seats, invoices and audit rules.",
+  "cn": "席位、发票与审计规则。"
+ },
+ {
+  "s": "Why price per developer?",
+  "cn": "为什么按开发者定价？"
+ },
+ {
+  "s": "Seat pricing follows the number of people changing your code.",
+  "cn": "席位定价跟随修改你代码的人数。"
+ },
+ {
+  "s": "Adding repositories or running more tests doesn’t increase your Keygraph bill.",
+  "cn": "新增仓库或运行更多测试都不会增加你的 Keygraph 账单。"
+ },
+ {
+  "s": "Are there usage limits?",
+  "cn": "有用量限制吗？"
+ },
+ {
+  "s": "Keygraph places no cap on scans, pentests or findings.",
+  "cn": "Keygraph 对扫描、渗透测试或发现项均不设上限。"
+ },
+ {
+  "s": "<strong>Model usage.</strong> Your provider bills you directly and applies its own account limits.",
+  "cn": "<strong>模型用量。</strong>你的提供方直接向你计费，并按其自身账户限额执行。"
+ },
+ {
+  "s": "Why bring my own model key?",
+  "cn": "为什么要自带模型密钥？"
+ },
+ {
+  "s": "You control the provider account, model costs and endpoint. Pro routes requests through Keygraph’s gateway. 企业版 sends them directly to your chosen endpoint.",
+  "cn": "提供方账户、模型成本与端点都由你掌控。Pro 通过 Keygraph 的网关转发请求；企业版则直接发送到你选定的端点。"
+ },
+ {
+  "s": "<strong>Cost.</strong> You pay your provider’s rates with no Keygraph markup.",
+  "cn": "<strong>成本。</strong>你按提供方的价格付费，Keygraph 不加价。"
+ },
+ {
+  "s": "<strong>Models.</strong> Choose Anthropic, OpenAI or AWS Bedrock. 企业版 also supports compatible gateways and local inference.",
+  "cn": "<strong>模型。</strong>可选 Anthropic、OpenAI 或 AWS Bedrock。企业版还支持兼容网关与本地推理。"
+ },
+ {
+  "s": "<strong>平台.</strong> Keygraph handles orchestration, caching and duplicate detection.",
+  "cn": "<strong>平台。</strong>Keygraph 负责编排、缓存与重复项检测。"
+ },
+ {
+  "s": "<strong>Existing code.</strong> Scan the backlog for vulnerabilities, including issues in older repositories.",
+  "cn": "<strong>存量代码。</strong>扫描积压代码中的漏洞，包括较老仓库里的问题。"
+ },
+ {
+  "s": "<strong>New code.</strong> Check pull requests and active repositories as they change.",
+  "cn": "<strong>新代码。</strong>随变更检查 PR 与活跃仓库。"
+ },
+ {
+  "s": "<strong>Inactive code.</strong> Revisit older repositories when new vulnerability classes emerge.",
+  "cn": "<strong>不活跃代码。</strong>当新的漏洞类别出现时，重新检查较老的仓库。"
+ },
+ {
+  "s": "<strong>Operations.</strong> Manage provider limits, keys, budgets, retries and failed scans centrally.",
+  "cn": "<strong>运营。</strong>集中管理提供方限额、密钥、预算、重试与失败扫描。"
+ },
+ {
+  "s": "<strong>Triage.</strong> Prioritize, route and suppress findings in the developer workflow.",
+  "cn": "<strong>分诊。</strong>在开发者工作流中对发现项排定优先级、分派与忽略。"
+ },
+ {
+  "s": "Who’s billed and who’s excluded?",
+  "cn": "谁计费、谁不计入？"
+ },
+ {
+  "s": "Each eligible person counts once across accounts and repositories.",
+  "cn": "每位符合条件者跨账户与仓库只计一次。"
+ },
+ {
+  "s": "<strong>Billed.</strong> Developers who authored or reviewed code in monitored private repositories in the last 90 days, and contractors who contributed and still have access.",
+  "cn": "<strong>计费。</strong>过去 90 天内在受监控私有仓库中编写或审阅过代码的开发者，以及有贡献且仍有访问权限的外包人员。"
+ },
+ {
+  "s": "<strong>Never billed.</strong> Bots, CI/CD, service accounts, and GitHub Apps; read-only users, product managers, auditors, executives, and dashboard-only users; anyone who has lost source-control access, including former staff; and anyone working only in public or open-source repositories.",
+  "cn": "<strong>从不计费。</strong>机器人、CI/CD、服务账户与 GitHub Apps；只读用户、产品经理、审计人员、高管及仅查看仪表板的用户；已失去源码托管访问权限的任何人（包括离职员工）；以及只在公开或开源仓库中工作的人。"
+ },
+ {
+  "s": "How are billing terms defined?",
+  "cn": "计费术语如何定义？"
+ },
+ {
+  "s": "These terms determine the seat count in your contract.",
+  "cn": "以下术语决定你合同中的席位数量。"
+ },
+ {
+  "s": "<strong>Active Developer.</strong> A person who contributed code or software artifacts to a connected private repository in the last 90 days and still has authorized access on the measurement date. Count each person once.",
+  "cn": "<strong>活跃开发者（Active Developer）。</strong>过去 90 天内向已连接的私有仓库贡献过代码或软件制品、且在计量日仍拥有授权访问权限的人。每人只计一次。"
+ },
+ {
+  "s": "<strong>Lookback.</strong> A rolling 90 days, recomputed monthly.",
+  "cn": "<strong>回溯期（Lookback）。</strong>滚动 90 天，每月重算。"
+ },
+ {
+  "s": "<strong>Measurement date.</strong> The date on which seats are counted for invoicing, renewal, or a true-up.",
+  "cn": "<strong>计量日（Measurement date）。</strong>为开票、续约或费用校准而清点席位的日期。"
+ },
+ {
+  "s": "<strong>Monitored repository.</strong> A private repository connected for scanning. Public, archived, and forked repositories are never counted.",
+  "cn": "<strong>受监控仓库（Monitored repository）。</strong>为扫描而连接的私有仓库。公开、已归档与 fork 的仓库永不计入。"
+ },
+ {
+  "s": "<strong>Contribution.</strong> A commit, pull request, merge, or push of code, configuration, dependencies, manifests, lockfiles, or scripts.",
+  "cn": "<strong>贡献（Contribution）。</strong>对代码、配置、依赖、manifest、lockfile 或脚本的提交、PR、合并或推送。"
+ },
+ {
+  "s": "How are duplicate accounts handled?",
+  "cn": "重复账户如何处理？"
+ },
+ {
+  "s": "Keygraph checks source-control identities and leaves ambiguous contributions out of the count.",
+  "cn": "Keygraph 核对源码托管身份，并把无法明确归属的贡献排除在计数之外。"
+ },
+ {
+  "s": "<strong>One person, one seat.</strong> Deduplicated across email addresses, accounts, organizations, and entities, including separate contracts.",
+  "cn": "<strong>一人一席。</strong>跨邮箱地址、账户、组织与法律实体（含单独签约）去重。"
+ },
+ {
+  "s": "<strong>SCM identity, not commit email.</strong> Merges routed through a release bot do not drop the people who wrote or reviewed the code.",
+  "cn": "<strong>按 SCM 身份计，而非提交邮箱。</strong>经由发布机器人执行的合并不会遗漏编写或审阅代码的人。"
+ },
+ {
+  "s": "<strong>Current access required.</strong> Historical commits alone do not create a seat.",
+  "cn": "<strong>要求当前仍可访问。</strong>仅凭历史提交不会产生席位。"
+ },
+ {
+  "s": "<strong>90-day rolling window.</strong> Departed contributors age off automatically at the next monthly recompute.",
+  "cn": "<strong>90 天滚动窗口。</strong>已离开的贡献者在下一次月度重算时自动移出。"
+ },
+ {
+  "s": "<strong>Per person, not per repository.</strong> A monorepo with 500 committers is billed per person.",
+  "cn": "<strong>按人计，不按仓库计。</strong>一个有 500 名提交者的 monorepo 也按人数计费。"
+ },
+ {
+  "s": "<strong>Ambiguous cases excluded.</strong> Unresolved commits are held out of the count and counted at most once.",
+  "cn": "<strong>无法判定的情形不计入。</strong>归属未明的提交先不计入，最多也只计一次。"
+ },
+ {
+  "s": "When does my invoice change?",
+  "cn": "账单何时会变？"
+ },
+ {
+  "s": "Pro invoices reflect your active developer count. Changes can increase or decrease the bill.",
+  "cn": "Pro 发票反映你的活跃开发者数量。人数变化可能增加或减少账单。"
+ },
+ {
+  "s": "<strong>On your invoice.</strong> Pro: a single line, active-developer seats &times; your rate, no usage line items. 企业版 terms are set with our team.",
+  "cn": "<strong>发票内容。</strong>Pro 为单行条目：活跃开发者席位 &times; 你的费率，无用量分项。企业版条款由我们的团队与你商定。"
+ },
+ {
+  "s": "<strong>Reconciliation.</strong> Monthly on self-service plans; quarterly on annual plans.",
+  "cn": "<strong>对账。</strong>自助方案按月；年度方案按季度。"
+ },
+ {
+  "s": "<strong>&plusmn;15% drift band.</strong> Routine week-to-week movement is absorbed without repricing.",
+  "cn": "<strong>±15% 浮动区间。</strong>常规的周度人数波动会被吸收，不触发重新定价。"
+ },
+ {
+  "s": "<strong>Trues up and down.</strong> Sustained decreases, such as layoffs, are returned as account credit at the next quarterly true-up rather than held until renewal.",
+  "cn": "<strong>双向校准。</strong>持续性减少（如裁员）会在下一次季度校准时以账户余额返还，而不是留到续约时再处理。"
+ },
+ {
+  "s": "<strong>Overages.</strong> Reconciled at your seat rate in arrears; service is not blocked. A block-until-upgrade option is available on request.",
+  "cn": "<strong>超额部分。</strong>按你的席位费率事后结算，服务不会被阻断。可应要求提供“先升级再解锁”选项。"
+ },
+ {
+  "s": "<strong>Budget alerts.</strong> An advance alert identifies the seats driving any projected increase. There is no hard cap by default, and the bill does not increase without notice.",
+  "cn": "<strong>预算提醒。</strong>提前提醒会指出推动预计增长的具体席位。默认无硬性上限，账单也不会在未告知的情况下增加。"
+ },
+ {
+  "s": "How do I verify or dispute the count?",
+  "cn": "如何核对或申诉人数？"
+ },
+ {
+  "s": "Export your count or flag a mistake. Self-hosted 企业版 uses an annual attestation.",
+  "cn": "可导出你的人数或标记错误。自托管企业版采用年度声明制。"
+ },
+ {
+  "s": "<strong>Export anytime.</strong> Includes masked identity, the repositories that count each person, last-contribution date, and current-access status.",
+  "cn": "<strong>随时导出。</strong>包含脱敏身份、每人计入的仓库、最后一次贡献日期与当前访问状态。"
+ },
+ {
+  "s": "<strong>30-day dispute window.</strong> Flag a miscount within 30 days and duplicates, bots, and removed users are corrected.",
+  "cn": "<strong>30 天申诉窗口。</strong>30 天内标记计数错误，重复、机器人与已移除的用户都会得到更正。"
+ },
+ {
+  "s": "<strong>Self-hosted &amp; air-gapped.</strong> Counted by attestation rather than telemetry. You attest to a contracted developer group and self-certify annually.",
+  "cn": "<strong>自托管与物理隔离。</strong>凭声明而非遥测计数。你申报合同约定的开发者范围，并每年自行确认。"
+ },
+ {
+  "s": "<strong>No access needed.</strong> Billing needs no access to your environment, code, or systems. Self-hosted is available to 企业版, with pricing scoped with our team.",
+  "cn": "<strong>无需访问权限。</strong>计费不需要访问你的环境、代码或系统。自托管面向企业版提供，价格由我们的团队与你共同确定。"
+ },
+ {
+  "s": "One price.<br>Every module.",
+  "cn": "一个价格。<br>全部模块。"
+ },
+ {
+  "s": "Shannon Pro is $50 per active developer per month, with unlimited scans on your own model key.",
+  "cn": "Shannon Pro 每位活跃开发者每月 $50，在你自己的模型密钥下不限量扫描。"
+ },
+ {
+  "s": "See the 社区计划",
+  "cn": "查看社区计划"
+ },
+ {
+  "s": "<title>定价: Shannon 开源版, Pro and 企业版 | Keygraph</title>",
+  "cn": "<title>定价：Shannon 开源版、Pro 与企业版（汉化版）| Keygraph</title>"
+ }
+]

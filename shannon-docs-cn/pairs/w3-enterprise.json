@@ -1,0 +1,362 @@
+[
+ {
+  "s": "content=\"企业版 Agentic Pentesting, Self-Hosted | Keygraph\"",
+  "cn": "content=\"企业版：自托管的智能体渗透测试 | Keygraph\""
+ },
+ {
+  "s": "content=\"Run continuous penetration testing in your own AWS, GCP, or Azure account, or on premises, with SAML or OIDC single sign-on and a full audit log.\"",
+  "cn": "content=\"在你自己的 AWS、GCP 或 Azure 账户或本地环境中运行持续渗透测试，支持 SAML 或 OIDC 单点登录与完整审计日志。\""
+ },
+ {
+  "s": "Run Shannon in your own network. Control where code, findings and model requests go.",
+  "cn": "在你自己的网络中运行 Shannon。代码、发现项与模型请求的去向尽在掌控。"
+ },
+ {
+  "s": "Deploys on",
+  "cn": "可部署于"
+ },
+ {
+  "s": "alt=\"Amazon Web 服务\"",
+  "cn": "alt=\"Amazon Web Services\""
+ },
+ {
+  "s": "or on premises",
+  "cn": "或本地部署"
+ },
+ {
+  "s": "What runs in your network",
+  "cn": "你的网络中运行哪些组件"
+ },
+ {
+  "s": "Pentest Runner",
+  "cn": "渗透测试执行器"
+ },
+ {
+  "s": "Your cloud, your model keys",
+  "cn": "你的云，你的模型密钥"
+ },
+ {
+  "s": "The runner scans repositories and tests web apps and APIs using your model credentials.",
+  "cn": "执行器使用你的模型凭据扫描仓库，并测试 Web 应用与 API。"
+ },
+ {
+  "s": "Orchestration &amp; UI",
+  "cn": "编排与 UI"
+ },
+ {
+  "s": "Your compute",
+  "cn": "你的算力"
+ },
+ {
+  "s": "Schedule scans, manage workflows and review findings in a console you host.",
+  "cn": "在你自托管的控制台中安排扫描、管理工作流并审阅发现项。"
+ },
+ {
+  "s": "Findings Store",
+  "cn": "发现项存储"
+ },
+ {
+  "s": "Your database, your keys",
+  "cn": "你的数据库，你的密钥"
+ },
+ {
+  "s": "Set encryption and retention policies in your own Postgres database.",
+  "cn": "在你自己的 Postgres 数据库中设置加密与保留策略。"
+ },
+ {
+  "s": "Identity",
+  "cn": "身份"
+ },
+ {
+  "s": "Your identity provider",
+  "cn": "你的身份提供方"
+ },
+ {
+  "s": "Sign in through any SAML 2.0 or OIDC provider.",
+  "cn": "通过任意 SAML 2.0 或 OIDC 提供方登录。"
+ },
+ {
+  "s": "You host the control plane",
+  "cn": "控制平面由你托管"
+ },
+ {
+  "s": "Code and findings stay in your environment. Only the model endpoint you choose receives inference requests.",
+  "cn": "代码与发现项留在你的环境中。只有你选择的模型端点会收到推理请求。"
+ },
+ {
+  "s": "Air-gapped deployments",
+  "cn": "物理隔离（air-gapped）部署"
+ },
+ {
+  "s": "Once installed, Shannon 企业版 runs with no internet access. Use a model you host.",
+  "cn": "安装完成后，Shannon 企业版即可在无互联网访问的环境中运行。使用你自己托管的模型。"
+ },
+ {
+  "s": "Private registry connection",
+  "cn": "私有制品仓库连接"
+ },
+ {
+  "s": "Install and update Shannon from Keygraph’s registry over AWS PrivateLink, Azure Private Endpoint or Private Google Access.",
+  "cn": "通过 AWS PrivateLink、Azure Private Endpoint 或 Private Google Access，从 Keygraph 的制品仓库安装和更新 Shannon。"
+ },
+ {
+  "s": "Model options",
+  "cn": "模型选项"
+ },
+ {
+  "s": "For connected deployments, use Anthropic, OpenAI, AWS Bedrock or a <a href=\"/integrations#ai-inference\">compatible gateway or local model</a>.",
+  "cn": "联网部署可使用 Anthropic、OpenAI、AWS Bedrock，或<a href=\"/integrations#ai-inference\">兼容的网关或本地模型</a>。"
+ },
+ {
+  "s": "Annual seat count",
+  "cn": "年度席位数"
+ },
+ {
+  "s": "Self-certify your contracted developer count each year. Shannon requires no license server or check-ins.",
+  "cn": "每年自行确认合同约定的开发者人数。Shannon 无需许可证服务器，也无需定期联网校验。"
+ },
+ {
+  "s": "No telemetry",
+  "cn": "无遥测"
+ },
+ {
+  "s": "Logs and traces stay local. You decide whether to send redacted diagnostics to support.",
+  "cn": "日志与追踪数据保留在本地。是否向支持团队发送脱敏后的诊断信息由你决定。"
+ },
+ {
+  "s": "Connect Shannon to your development and security tools.",
+  "cn": "将 Shannon 接入你的开发与安全工具。"
+ },
+ {
+  "s": "Source Control",
+  "cn": "源码托管"
+ },
+ {
+  "s": "Review fixes in pull requests. Self-managed GitLab is supported. GitHub 企业版 Server supports scans. Fixes aren’t available there yet.",
+  "cn": "在 PR 中审阅修复。支持自行管理的 GitLab。GitHub Enterprise Server 支持扫描，修复功能暂不可用。"
+ },
+ {
+  "s": "SSO &amp; Identity",
+  "cn": "SSO 与身份"
+ },
+ {
+  "s": "One登录",
+  "cn": "OneLogin"
+ },
+ {
+  "s": "Use Ping or any SAML 2.0 or OIDC provider. Map groups to roles and create accounts at first sign-in.",
+  "cn": "支持 Ping 或任意 SAML 2.0 / OIDC 提供方。可将用户组映射为角色，并在首次登录时创建账户。"
+ },
+ {
+  "s": "AI Inference (BYOK)",
+  "cn": "AI 推理（BYOK）"
+ },
+ {
+  "s": "Use your credentials for hosted models, gateways or local inference.",
+  "cn": "使用你自己的凭据接入托管模型、网关或本地推理。"
+ },
+ {
+  "s": "Ticketing",
+  "cn": "工单"
+ },
+ {
+  "s": "Send updates to custom webhooks.",
+  "cn": "向自定义 webhook 发送更新。"
+ },
+ {
+  "s": "The Keygraph CLI can pass or fail builds in any CI system.",
+  "cn": "Keygraph CLI 可在任何 CI 系统中决定构建通过或失败。"
+ },
+ {
+  "s": "What your license includes",
+  "cn": "你的许可证包含哪些内容"
+ },
+ {
+  "s": "One license covers all scanners, integrations and support.",
+  "cn": "一份许可证覆盖所有扫描器、集成与支持服务。"
+ },
+ {
+  "s": "安全 testing",
+  "cn": "安全测试"
+ },
+ {
+  "s": "SAST and whitebox pentesting",
+  "cn": "SAST 与白盒渗透测试"
+ },
+ {
+  "s": "Analyze source code and verify suspected flaws in the running app.",
+  "cn": "分析源代码，并在运行的应用中验证可疑缺陷。"
+ },
+ {
+  "s": "Blackbox pentesting",
+  "cn": "黑盒渗透测试"
+ },
+ {
+  "s": "Verify vulnerabilities in the running app without source access.",
+  "cn": "无需访问源码即可验证运行中的应用漏洞。"
+ },
+ {
+  "s": "Business logic",
+  "cn": "业务逻辑"
+ },
+ {
+  "s": "Test workflows and authorization rules.",
+  "cn": "测试工作流与授权规则。"
+ },
+ {
+  "s": "Dependency scanning (SCA)",
+  "cn": "依赖扫描（SCA）"
+ },
+ {
+  "s": "See which vulnerable functions your code can reach.",
+  "cn": "查看你的代码能触达哪些含漏洞的函数。"
+ },
+ {
+  "s": "Secrets Scanning",
+  "cn": "敏感信息扫描"
+ },
+ {
+  "s": "Find committed credentials, tokens and keys.",
+  "cn": "找出已提交的凭据、令牌与密钥。"
+ },
+ {
+  "s": "Code fixes",
+  "cn": "代码修复"
+ },
+ {
+  "s": "Review proposed patches in pull requests. Your team controls every merge.",
+  "cn": "在 PR 中审阅建议的补丁。每次合并都由你的团队把关。"
+ },
+ {
+  "s": "Findings and access",
+  "cn": "发现项与访问控制"
+ },
+ {
+  "s": "Shared queue",
+  "cn": "共享队列"
+ },
+ {
+  "s": "Triage findings from all scanners in one place.",
+  "cn": "在同一处分诊所有扫描器的发现项。"
+ },
+ {
+  "s": "Severity calibration",
+  "cn": "严重性校准"
+ },
+ {
+  "s": "Adjust severity for risk and asset criticality.",
+  "cn": "按风险与资产重要性调整严重级别。"
+ },
+ {
+  "s": "Ticketing and source control",
+  "cn": "工单与源码托管"
+ },
+ {
+  "s": "Role-based access",
+  "cn": "基于角色的访问控制"
+ },
+ {
+  "s": "Set project, scanner and finding permissions through identity groups.",
+  "cn": "通过身份用户组设置项目、扫描器与发现项权限。"
+ },
+ {
+  "s": "搜索able audit log",
+  "cn": "可搜索的审计日志"
+ },
+ {
+  "s": "搜索 and filter scans, finding changes, suppressions, role grants and integration calls. Entries include the actor, timestamp, source IP and diff.",
+  "cn": "搜索并筛选扫描、发现项变更、忽略操作、角色授予与集成调用。每条记录包含操作者、时间戳、来源 IP 与 diff。"
+ },
+ {
+  "s": "SSO via SAML 2.0 or OIDC",
+  "cn": "通过 SAML 2.0 或 OIDC 实现 SSO"
+ },
+ {
+  "s": "Manage user access and groups through your identity provider.",
+  "cn": "通过你的身份提供方管理用户访问与用户组。"
+ },
+ {
+  "s": "Licensing and support",
+  "cn": "许可与支持"
+ },
+ {
+  "s": "Unlimited scans",
+  "cn": "不限量扫描"
+ },
+ {
+  "s": "No quotas on scans or findings.",
+  "cn": "扫描与发现项均无配额限制。"
+ },
+ {
+  "s": "Your model key",
+  "cn": "你的模型密钥"
+ },
+ {
+  "s": "Requests go directly to your provider.",
+  "cn": "请求直接发往你的提供方。"
+ },
+ {
+  "s": "Customer engineer",
+  "cn": "专属客户工程师"
+ },
+ {
+  "s": "Work with one dedicated engineer.",
+  "cn": "与一位专属工程师协作。"
+ },
+ {
+  "s": "Quarterly business reviews",
+  "cn": "季度业务回顾"
+ },
+ {
+  "s": "Review usage, findings and roadmap priorities.",
+  "cn": "回顾使用情况、发现项与路线图优先级。"
+ },
+ {
+  "s": "24/7 Severity 1 support",
+  "cn": "24/7 Severity 1 支持"
+ },
+ {
+  "s": "Other issues receive business-hours support. Your contract can include custom SLAs.",
+  "cn": "其他问题在工作时间内提供支持。合同可包含自定义 SLA。"
+ },
+ {
+  "s": "Guided onboarding",
+  "cn": "引导式开通"
+ },
+ {
+  "s": "Get help deploying and configuring Shannon.",
+  "cn": "获得部署与配置 Shannon 的协助。"
+ },
+ {
+  "s": "Full audit log retention",
+  "cn": "完整审计日志留存"
+ },
+ {
+  "s": "Export JSON or CSV for your SIEM or as evidence of pentesting and vulnerability scans.",
+  "cn": "导出 JSON 或 CSV 供你的 SIEM 使用，或作为渗透测试与漏洞扫描的出证材料。"
+ },
+ {
+  "s": "All modules included",
+  "cn": "包含全部模块"
+ },
+ {
+  "s": "The base price includes every scanner, integration and service.",
+  "cn": "基础价格包含每一个扫描器、集成与服务。"
+ },
+ {
+  "s": "Annual contracts with Net 30 terms. MSA, 数据处理协议（DPA） and security addendum templates are available for review.",
+  "cn": "年度合同，Net 30 付款条款。提供 MSA、数据处理协议（DPA）与安全附录模板供审阅。"
+ },
+ {
+  "s": "Plan your <span>企业版 deployment</span>",
+  "cn": "规划你的<span>企业版部署</span>"
+ },
+ {
+  "s": "Walk through your current coverage, gaps and deployment options with a solutions engineer.",
+  "cn": "与解决方案工程师一起梳理你当前的覆盖面、缺口与部署选项。"
+ },
+ {
+  "s": "<title>企业版 Agentic Pentesting, Self-Hosted | Keygraph</title>",
+  "cn": "<title>企业版：自托管的智能体渗透测试（汉化版）| Keygraph</title>"
+ }
+]
