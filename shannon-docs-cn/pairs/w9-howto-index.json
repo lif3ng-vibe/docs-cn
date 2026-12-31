@@ -1,0 +1,138 @@
+[
+ {
+  "s": "Shannon How-to Guides | Shannon 文档",
+  "cn": "Shannon 操作指南（汉化版）| Shannon 文档"
+ },
+ {
+  "s": "content=\"Shannon How-to Guides\"",
+  "cn": "content=\"Shannon 操作指南\""
+ },
+ {
+  "s": "content=\"Task-focused recipes for operating Keygraph and Shannon.\"",
+  "cn": "content=\"面向任务的实际操作配方，教你用好 Keygraph 与 Shannon。\""
+ },
+ {
+  "s": " <a href=\"#available-guides\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">Available guides</span> </a>  ",
+  "cn": " <a href=\"#available-guides\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">可用指南</span> </a>  "
+ },
+ {
+  "s": " <a href=\"#coming-soon\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">Coming soon</span> </a>  ",
+  "cn": " <a href=\"#coming-soon\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">即将推出</span> </a>  "
+ },
+ {
+  "s": "Shannon How-to Guides",
+  "cn": "Shannon 操作指南"
+ },
+ {
+  "s": "操作指南 are <strong>task-oriented</strong>: each one solves a single real problem for someone who already knows the basics. No teaching narrative, just the steps. New to Keygraph? Start with <a href=\"/docs/tutorials/\">教程</a>.",
+  "cn": "操作指南是<strong>面向任务</strong>的：每一篇都为已经掌握基础的读者解决一个真实问题。没有教学叙事，只有步骤。刚接触 Keygraph？从<a href=\"/docs/tutorials/\">教程</a>开始。"
+ },
+ {
+  "s": "Available guides",
+  "cn": "可用指南"
+ },
+ {
+  "s": "Section titled “Available guides”",
+  "cn": "小节 “可用指南”"
+ },
+ {
+  "s": "<strong><a href=\"/docs/how-to/source-build/\">Build from source and CLI</a></strong>: run Shannon from a local clone, with the common commands and output paths.",
+  "cn": "<strong><a href=\"/docs/how-to/source-build/\">源码构建与 CLI</a></strong>：从本地克隆运行 Shannon，附常用命令与输出路径。"
+ },
+ {
+  "s": "<strong><a href=\"/docs/how-to/configuration/\">Configuration</a></strong>: scope a scan, set rules of engagement, turn on security code analysis, and filter the report.",
+  "cn": "<strong><a href=\"/docs/how-to/configuration/\">配置</a></strong>：划定扫描范围、设置交战规则、开启安全代码分析，并筛选报告。"
+ },
+ {
+  "s": "<strong><a href=\"/docs/how-to/authenticated-testing/\">Authenticated testing</a></strong>: describe a login flow so Shannon can test behind authentication.",
+  "cn": "<strong><a href=\"/docs/how-to/authenticated-testing/\">认证测试</a></strong>：描述登录流程，让 Shannon 能够测试登录之后的内容。"
+ },
+ {
+  "s": "<strong><a href=\"/docs/how-to/check-login/\">Check your login</a></strong>: confirm Shannon can sign in with ",
+  "cn": "<strong><a href=\"/docs/how-to/check-login/\">检查登录状态</a></strong>：用 "
+ },
+ {
+  "s": ", find where a failed login broke, then scan the pages behind it.",
+  "cn": " 确认 Shannon 能正常登录，定位登录失败出问题的地方，再扫描登录之后的页面。"
+ },
+ {
+  "s": "<strong><a href=\"/docs/how-to/ai-providers/\">AI providers</a></strong>: bring your own model key for Anthropic, OpenAI, xAI, AWS Bedrock, any Pi-catalogue provider, a custom LLM gateway, or a local model.",
+  "cn": "<strong><a href=\"/docs/how-to/ai-providers/\">AI 提供方</a></strong>：自带模型密钥，接入 Anthropic、OpenAI、xAI、AWS Bedrock、Pi 目录中的任意提供方、自定义 LLM 网关或本地模型。"
+ },
+ {
+  "s": "<strong><a href=\"/docs/how-to/llm-gateway/\">Run Shannon through your company’s LLM gateway</a></strong>: route model requests through your gateway, pass the cyber-access check, and reach the gateway from the scan container.",
+  "cn": "<strong><a href=\"/docs/how-to/llm-gateway/\">通过公司的 LLM 网关运行 Shannon</a></strong>：让模型请求经由你的网关路由、通过网络安全访问检查，并让扫描容器能访问到网关。"
+ },
+ {
+  "s": "<strong><a href=\"/docs/how-to/internal-registry/\">Pull Shannon’s images from an internal registry</a></strong>: run Shannon on hosts that can’t reach Docker Hub by copying its images to your company’s registry.",
+  "cn": "<strong><a href=\"/docs/how-to/internal-registry/\">从内部制品仓库拉取 Shannon 镜像</a></strong>：把 Shannon 镜像复制到公司的仓库，即可在访问不了 Docker Hub 的主机上运行 Shannon。"
+ },
+ {
+  "s": "<strong><a href=\"/docs/how-to/platforms/\">平台s and networking</a></strong>: run on Windows, Linux, or macOS, and reach a local target from the worker.",
+  "cn": "<strong><a href=\"/docs/how-to/platforms/\">平台与网络</a></strong>：支持在 Windows、Linux 或 macOS 上运行，并让 worker 能访问本地目标。"
+ },
+ {
+  "s": "<strong><a href=\"/docs/how-to/workspaces/\">Workspaces and resuming</a></strong>: resume an interrupted run without repeating completed work.",
+  "cn": "<strong><a href=\"/docs/how-to/workspaces/\">工作区与恢复</a></strong>：恢复被中断的运行，不重复已完成的工作。"
+ },
+ {
+  "s": "<strong><a href=\"/docs/how-to/ci-cd/\">CI/CD integrations</a></strong>: run pull-request, release, and scheduled pentests with the GitHub Action or GitLab component, and gate on exploited findings.",
+  "cn": "<strong><a href=\"/docs/how-to/ci-cd/\">CI/CD 集成</a></strong>：用 GitHub Action 或 GitLab 组件运行拉取请求、发布与定时渗透测试，并以已利用的发现项作为门禁。"
+ },
+ {
+  "s": "<strong><a href=\"/docs/how-to/verify-php-upgrade/\">Verify that your PHP upgrade landed</a></strong>: run the experimental php2shell exposure check against an authorized staging PHP server and interpret its result.",
+  "cn": "<strong><a href=\"/docs/how-to/verify-php-upgrade/\">验证 PHP 升级已生效</a></strong>：针对已授权的 PHP 预发服务器运行实验性的 php2shell 暴露检查，并解读其结果。"
+ },
+ {
+  "s": "Coming soon",
+  "cn": "即将推出"
+ },
+ {
+  "s": "Section titled “Coming soon”",
+  "cn": "小节 “即将推出”"
+ },
+ {
+  "s": "<strong>Run an on-demand blackbox pentest</strong> against a deployed application.",
+  "cn": "针对已部署的应用<strong>运行按需黑盒渗透测试</strong>。"
+ },
+ {
+  "s": "<strong>Self-host Keygraph</strong> in your own AWS, GCP, or Azure, or fully air-gapped.",
+  "cn": "<strong>自托管 Keygraph</strong>：装在你自己的 AWS、GCP 或 Azure 里，或完全物理隔离（air-gapped）运行。"
+ },
+ {
+  "s": "<strong>Triage findings with the verdict layer</strong>: exploitable vs. confirmed non-exploitable.",
+  "cn": "<strong>用判定层分诊发现项</strong>：可利用，还是确认不可利用。"
+ },
+ {
+  "s": "<strong>Read SCA reachability</strong>: see which CVEs your code reaches.",
+  "cn": "<strong>读懂 SCA 可达性</strong>：看清你的代码会触达哪些 CVE。"
+ },
+ {
+  "s": "<strong>Review a remediation PR</strong>: apply a verified, reviewable patch.",
+  "cn": "<strong>审阅修复 PR</strong>：应用经过验证、可评审的补丁。"
+ },
+ {
+  "s": "<strong>Export compliance evidence</strong> and sync findings to Jira.",
+  "cn": "<strong>导出合规证据</strong>，并把发现项同步到 Jira。"
+ },
+ {
+  "s": "<strong>Set up SSO (SAML 2.0 / OIDC) and SCIM</strong> provisioning.",
+  "cn": "<strong>设置 SSO（SAML 2.0 / OIDC）与 SCIM</strong> 用户开通。"
+ },
+ {
+  "s": "aria-label=\"Note\"",
+  "cn": "aria-label=\"备注\""
+ },
+ {
+  "s": "Note",
+  "cn": "备注"
+ },
+ {
+  "s": "More guides are on the way. Authoring one? Follow ",
+  "cn": "更多指南正在路上。想自己写一篇？请遵循 "
+ },
+ {
+  "s": ".</p></div></aside>",
+  "cn": "。</p></div></aside>"
+ }
+]

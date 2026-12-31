@@ -20,8 +20,8 @@
 
 | 批次 | 内容 | 页数 | 状态 |
 |---|---|---|---|
-| B0 | 脚手架 + 抓站 + 工具链 + 规范文件 | 66 | ✅ 本批 |
-| B1 | chrome 全站框架（营销 nav/footer 63 串 + docs 侧边栏 30 标签 + 自家 JS 文案） | 66 | ⬜ |
+| B0 | 脚手架 + 抓站 + 工具链 + 规范文件 | 66 | ✅ d8c8129a8 |
+| B1 | chrome 全站框架（营销 nav/footer 63 串 + docs 侧边栏 30 标签 + 自家 JS 文案）+ 漏网补丁 | 66 | ✅ 907d99121 + 099d88248 |
 | B2 | 营销：index + agentic-whitebox/sast/blackbox + sca | 5 | ⬜ |
 | B3 | 营销：security-scanner/cve-mcp/open-source/attestation/shannon-benchmark | 5 | ⬜ |
 | B4 | 营销：enterprise/integrations/pricing/community-program | 4 | ⬜ |
