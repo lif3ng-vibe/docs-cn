@@ -1,0 +1,214 @@
+[
+ {
+  "s": "content=\"Keygraph's current list of subprocessors that process customer data in delivering the Keygraph Cloud Service, including infrastructure, AI, and business operations providers.\"",
+  "cn": "content=\"Keygraph 在交付 Keygraph 云服务过程中处理客户数据的当前子处理者清单，包括基础设施、AI 与业务运营提供方。\""
+ },
+ {
+  "s": "content=\"子处理者 | Keygraph\"",
+  "cn": "content=\"子处理者（汉化版）| Keygraph\""
+ },
+ {
+  "s": "Keygraph engages the third-party service providers listed below (\"子处理者\") in connection with the Keygraph Cloud Service. Each Subprocessor is contractually bound to data-protection obligations substantially equivalent to those applicable to Keygraph under the Keygraph Data Processing Addendum or other applicable data processing agreement or addendum.",
+  "cn": "Keygraph 就 Keygraph 云服务聘用下列第三方服务提供方（“子处理者”）。每位子处理者（subprocessor）均受合同约束，须履行与 Keygraph 数据处理附录或其他适用的数据处理协议或附录下适用于 Keygraph 的义务实质等同的数据保护义务。"
+ },
+ {
+  "s": "How to Read This Page",
+  "cn": "如何阅读本页"
+ },
+ {
+  "s": "The 子处理者 listed below Process Customer Personal Data in delivering the Cloud Service. Customer's general authorization at the time of executing the Agreement extends to all 子处理者 listed below. Additions to or replacements of entries on this list are subject to the notice and objection procedure in the applicable 数据处理协议（DPA）.",
+  "cn": "下列子处理者在交付云服务的过程中处理客户个人数据。客户在签署协议时给予的一般授权涵盖下列所有子处理者。向本清单新增条目或替换条目，须遵循适用的数据处理协议（DPA）中的通知与反对程序。"
+ },
+ {
+  "s": "Each Subprocessor is grouped by category:",
+  "cn": "每位子处理者按下列类别分组："
+ },
+ {
+  "s": "<strong>Category A: Infrastructure and Core Service</strong> lists 子处理者 that Process Customer Content and operational data in delivering the Cloud Service.",
+  "cn": "<strong>类别 A：基础设施与核心服务</strong>列出在交付云服务过程中处理客户内容与运营数据的子处理者。"
+ },
+ {
+  "s": "<strong>Category B: Support and Troubleshooting</strong> lists 子处理者 that Process Customer Content only when Customer initiates support or troubleshooting communications, not Customer Content stored in the Cloud Service tenant.",
+  "cn": "<strong>类别 B：支持与排查</strong>列出仅在客户发起支持或排查沟通时才处理客户内容的子处理者，不处理存储在云服务租户中的客户内容。"
+ },
+ {
+  "s": "The Cloud Service operates on a Bring-Your-Own-Key (BYOK) basis for AI features; as explained under \"AI Processing\" below, the customer-designated LLM service provider or gateway operator is the customer's vendor and not a Keygraph Subprocessor.",
+  "cn": "云服务的 AI 功能按自带密钥（BYOK）方式运行；如下文“AI 处理”所述，客户指定的 LLM 服务提供方或网关运营方是客户的供应商，而非 Keygraph 的子处理者。"
+ },
+ {
+  "s": "<em>(Note: Third-party service providers used for Keygraph's internal business operations, such as payment processing, CRM, and billing, act as our processors, with Keygraph acting as the Data Controller. Because they do not process Customer Content, they are not 子处理者 under the 数据处理协议（DPA） and are not listed here. For information on how we handle account and billing data, please see our 隐私政策.)</em>",
+  "cn": "<em>（注：用于 Keygraph 内部业务运营的第三方服务提供方（如支付处理、CRM 与账单）担任我们的处理者，Keygraph 担任数据控制者。由于它们不处理客户内容，因此不属于数据处理协议（DPA）下的子处理者，也不在此列出。有关我们如何处理账户与账单数据的信息，请参阅我们的隐私政策。）</em>"
+ },
+ {
+  "s": "Stay Informed",
+  "cn": "保持知情"
+ },
+ {
+  "s": "This page is the authoritative source for Keygraph's current Subprocessor list. How customers receive notice of changes depends on the agreement under which they use the Cloud Service:",
+  "cn": "本页面是 Keygraph 当前子处理者清单的权威来源。客户如何获得变更通知，取决于其据以使用云服务的协议："
+ },
+ {
+  "s": "<strong>Customers with a separately signed data processing agreement or addendum</strong> receive notice and may object to new 子处理者 in accordance with that signed agreement or addendum.",
+  "cn": "<strong>已另行签署数据处理协议或附录的客户</strong>将按该已签署的协议或附录收到通知，并可以对新子处理者提出反对。"
+ },
+ {
+  "s": "<strong>Customers using the Keygraph Data Processing Addendum</strong> (available at <a href=\"https://keygraph.io/dpa\">keygraph.io/dpa</a>) can monitor this page directly. In accordance with Section 3.2 of the Standard 数据处理协议（DPA） Terms, this page is updated at least ten (10) business days before a new Subprocessor entity begins Processing Customer Personal Data, and is the authoritative source for the current list. The right to object to a new Subprocessor is governed by Section 3.3 of the Standard 数据处理协议（DPA） Terms.",
+  "cn": "<strong>使用 Keygraph 数据处理附录的客户</strong>（见 <a href=\"https://keygraph.io/dpa\">keygraph.io/dpa</a>）可直接关注本页面。依据标准数据处理条款第 3.2 节，本页面会在新的子处理者实体开始处理客户个人数据之前至少十（10）个工作日更新，并且是当前清单的权威来源。对新子处理者的反对权受标准数据处理条款第 3.3 节管辖。"
+ },
+ {
+  "s": "In either case, Customer may email <strong>legal@keygraph.io</strong> to confirm the current list or ask questions about Keygraph's Subprocessor program.",
+  "cn": "无论哪种情形，客户均可发送电子邮件至 <strong>legal@keygraph.io</strong> 以确认当前清单或就 Keygraph 的子处理者计划提出问题。"
+ },
+ {
+  "s": "Category A: Infrastructure and Core Service 子处理者",
+  "cn": "类别 A：基础设施与核心服务子处理者"
+ },
+ {
+  "s": "These 子处理者 Process Customer Content and operational data as part of delivering the Cloud Service. Where Customer has elected the EU Data Residency option, Keygraph's residency commitment is limited to Customer Content stored at rest in the production tenant database and object storage of the Cloud Service, as described in the Agreement and 数据处理协议（DPA）. Other processing, including account metadata, billing data, support communications, security telemetry, Usage Data, Operational Telemetry, operational logs, personnel access, edge/CDN/security processing, transactional email, Customer-selected Third-Party 服务, and Customer AI Providers, is governed by the Agreement and 数据处理协议（DPA）.",
+  "cn": "这些子处理者作为交付云服务的一部分处理客户内容与运营数据。当客户已选择欧盟数据驻留（EU Data Residency）选项时，Keygraph 的驻留承诺仅限于云服务生产租户数据库与对象存储中静态保存的客户内容，如协议及数据处理协议（DPA）所述。其他处理活动——包括账户元数据、账单数据、支持沟通、安全遥测、用量数据、运营遥测、运营日志、人员访问、边缘/CDN/安全处理、交易类电子邮件、客户选择的第三方服务以及客户 AI 提供方——受协议及数据处理协议（DPA）管辖。"
+ },
+ {
+  "s": "<strong>Cloud Hosting:</strong> Keygraph provisions Customer tenants on Amazon Web 服务 (AWS).",
+  "cn": "<strong>云托管：</strong>Keygraph 在 Amazon Web Services（AWS）上为客户开通租户。"
+ },
+ {
+  "s": "子处理者 for the Keygraph Cloud Service",
+  "cn": "Keygraph 云服务的子处理者"
+ },
+ {
+  "s": "Subprocessor",
+  "cn": "子处理者"
+ },
+ {
+  "s": "Purpose",
+  "cn": "用途"
+ },
+ {
+  "s": "Entity Location",
+  "cn": "实体所在地"
+ },
+ {
+  "s": "EU Data Residency Option",
+  "cn": "欧盟数据驻留选项"
+ },
+ {
+  "s": "Amazon Web 服务, Inc.",
+  "cn": "Amazon Web Services, Inc."
+ },
+ {
+  "s": "Primary cloud hosting and infrastructure",
+  "cn": "主要云托管与基础设施"
+ },
+ {
+  "s": "USA (with EEA regions available)",
+  "cn": "美国（提供 EEA 区域）"
+ },
+ {
+  "s": "Yes: Customer Content stored at rest in the production tenant database and object storage is stored in Amazon Web 服务 regions located within the EEA",
+  "cn": "是：生产租户数据库与对象存储中静态保存的客户内容存储于位于 EEA 境内的 Amazon Web Services 区域"
+ },
+ {
+  "s": "Global CDN, DNS, DDoS protection, edge security, and edge compute (Cloudflare Workers)",
+  "cn": "全球 CDN、DNS、DDoS 防护、边缘安全与边缘计算（Cloudflare Workers）"
+ },
+ {
+  "s": "Global edge network",
+  "cn": "全球边缘网络"
+ },
+ {
+  "s": "Not covered by the EU Data Residency storage commitment; edge routing and DDoS mitigation may temporarily process traffic globally to ensure availability and security, relying on standard international transfer mechanisms.",
+  "cn": "不在欧盟数据驻留存储承诺覆盖范围内；为确保可用性与安全性，边缘路由与 DDoS 缓解可能在全球范围临时处理流量，依靠标准的国际传输机制。"
+ },
+ {
+  "s": "Transactional email delivery (product notifications, alerts, account emails)",
+  "cn": "交易类电子邮件投递（产品通知、警报、账户邮件）"
+ },
+ {
+  "s": "USA (with EEA region available)",
+  "cn": "美国（提供 EEA 区域）"
+ },
+ {
+  "s": "EEA region used for transactional email processing for EU Data Residency tenants where available; not part of the EU Data Residency storage commitment for Customer Content stored in the Cloud Service production tenant database and object storage",
+  "cn": "在可用时，EEA 区域用于欧盟数据驻留租户的交易类电子邮件处理；不属于云服务生产租户数据库与对象存储中所存客户内容的欧盟数据驻留存储承诺的一部分"
+ },
+ {
+  "s": "Category B: Support and Troubleshooting 子处理者",
+  "cn": "类别 B：支持与排查子处理者"
+ },
+ {
+  "s": "These 子处理者 do not Process Customer Content stored in the Cloud Service tenant in the ordinary course. They Process Customer Content only in connection with support or troubleshooting, whether because Customer initiates a support communication (e.g., by emailing support, opening a ticket, or sharing content in a support channel) or because Keygraph support personnel handle or escalate that communication internally. For these 子处理者, processing follows the global service of the Subprocessor and is not constrained by the EU Data Residency election.",
+  "cn": "这些子处理者在通常情况下不处理存储在云服务租户中的客户内容。它们仅在支持或排查相关的情形下处理客户内容——无论是客户发起支持沟通（例如发送支持邮件、开启工单或在支持渠道中分享内容），还是 Keygraph 支持人员在内部处理或升级该沟通。对这些子处理者而言，处理遵循子处理者的全球服务，不受欧盟数据驻留选择的约束。"
+ },
+ {
+  "s": "Support and corporate subprocessors",
+  "cn": "支持与企业类子处理者"
+ },
+ {
+  "s": "Customer support and ticketing system (processes Customer Content only if submitted by Customer for support or troubleshooting purposes)",
+  "cn": "客户支持与工单系统（仅当客户为支持或排查目的提交时才处理客户内容）"
+ },
+ {
+  "s": "UK / USA",
+  "cn": "英国 / 美国"
+ },
+ {
+  "s": "Google LLC (Google Workspace, including Gmail, Drive/Docs, Google Meet, and Gemini where enabled)",
+  "cn": "Google LLC（Google Workspace，包括 Gmail、Drive/Docs、Google Meet，以及启用后的 Gemini）"
+ },
+ {
+  "s": "Corporate email, document hosting, video meetings, and AI-assisted support workflows such as summarizing, drafting, triaging, or analyzing support communications (processes Customer Content only if submitted by Customer for support or troubleshooting purposes or included by Keygraph support personnel in internal support handling)",
+  "cn": "企业电子邮件、文档托管、视频会议，以及 AI 辅助的支持工作流（如总结、起草、分诊或分析支持沟通）（仅当客户为支持或排查目的提交、或 Keygraph 支持人员在内部支持处理中纳入时才处理客户内容）"
+ },
+ {
+  "s": "USA / global",
+  "cn": "美国 / 全球"
+ },
+ {
+  "s": "Customer support communications and alerting via shared channels (processes Customer Content only if submitted by Customer for support or troubleshooting purposes)",
+  "cn": "通过共享渠道进行的客户支持沟通与警报（仅当客户为支持或排查目的提交时才处理客户内容）"
+ },
+ {
+  "s": "USA",
+  "cn": "美国"
+ },
+ {
+  "s": "Internal issue tracking for support escalations (processes Customer Content only if included by Keygraph support personnel in an escalation ticket)",
+  "cn": "用于支持升级的内部议题跟踪（仅当 Keygraph 支持人员将其纳入升级工单时才处理客户内容）"
+ },
+ {
+  "s": "AI Processing: Bring-Your-Own-Key (BYOK)",
+  "cn": "AI 处理：自带密钥（BYOK）"
+ },
+ {
+  "s": "The Keygraph Cloud Service operates on a Bring-Your-Own-Key (BYOK) basis for AI features. Customer's BYOK configuration controls the LLM service provider, gateway operator, credentials, account, and provider-side settings, but not each individual prompt, request, context item, tool output, or data element transmitted by the Cloud Service during ordinary operation. Keygraph transmits prompts, responses, code snippets, findings, retrieved context, and related operational metadata to the customer-designated LLM service provider or gateway operator as reasonably necessary to deliver the configured AI feature. Those providers are Customer's vendors, not Keygraph 子处理者, and no Customer Content is routed to any Keygraph-engaged AI provider. Accordingly, there are no AI 子处理者 to list for Cloud Service AI features. This AI Processing section does not limit the Category B support and troubleshooting 子处理者 that Keygraph may use for customer-initiated support communications.",
+  "cn": "Keygraph 云服务的 AI 功能按自带密钥（BYOK）方式运行。客户的 BYOK 配置控制 LLM 服务提供方、网关运营方、凭据、账户及提供方侧设置，但不控制云服务在正常运行期间传输的每一个提示词、请求、上下文项、工具输出或数据元素。Keygraph 在交付所配置 AI 功能合理必需的范围内，向客户指定的 LLM 服务提供方或网关运营方传输提示词、响应、代码片段、发现项、检索上下文及相关运营元数据。这些提供方是客户的供应商，而非 Keygraph 的子处理者，且任何客户内容都不会被路由至 Keygraph 聘用的 AI 提供方。因此，云服务 AI 功能没有可列出的 AI 子处理者。本 AI 处理一节不限制 Keygraph 在客户发起的支持沟通中可能使用的类别 B 支持与排查子处理者。"
+ },
+ {
+  "s": "Customer Right to Object",
+  "cn": "客户反对权"
+ },
+ {
+  "s": "For customers with a separately signed data processing agreement or addendum, the right to object to new 子处理者 is governed by that signed agreement or addendum. For customers using the Keygraph Data Processing Addendum (available at <a href=\"https://keygraph.io/dpa\">keygraph.io/dpa</a>), the right to object is governed by Section 3.3 of the Standard 数据处理协议（DPA） Terms.",
+  "cn": "对于已另行签署数据处理协议或附录的客户，对新子处理者的反对权受该已签署的协议或附录管辖。对于使用 Keygraph 数据处理附录的客户（见 <a href=\"https://keygraph.io/dpa\">keygraph.io/dpa</a>），反对权受标准数据处理条款第 3.3 节管辖。"
+ },
+ {
+  "s": "Questions",
+  "cn": "咨询"
+ },
+ {
+  "s": "Email <strong>legal@keygraph.io</strong> with questions about Keygraph's Subprocessor program or to confirm the current list of 子处理者.",
+  "cn": "如有关于 Keygraph 子处理者计划的问题，或需要确认当前子处理者清单，请发送电子邮件至 <strong>legal@keygraph.io</strong>。"
+ },
+ {
+  "s": "<em>Keygraph, Inc. | © 2026 All rights reserved. This page is updated regularly. For the most current information, refer to this URL directly.</em>",
+  "cn": "<em>Keygraph, Inc. | © 2026 保留所有权利。本页面定期更新。欲知最新信息，请直接访问本 URL。</em>"
+ },
+ {
+  "s": "Last Updated: September 22, 2026",
+  "cn": "最后更新：2026 年 9 月 22 日"
+ },
+ {
+  "s": "<title>子处理者 | Keygraph</title>",
+  "cn": "<title>子处理者（汉化版）| Keygraph</title>"
+ }
+]
