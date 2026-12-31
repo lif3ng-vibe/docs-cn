@@ -1,0 +1,18 @@
+[
+  { "s": "Shannon 教程 | Shannon 文档", "cn": "Shannon 教程（汉化版）| Shannon 文档" },
+  { "s": "content=\"Guided, start-to-finish lessons for getting started with Keygraph and Shannon.\"", "cn": "content=\"带你从零到完整成果的入门课程，助你上手 Keygraph 与 Shannon。\"" },
+  { "s": "教程 are <strong>learning-oriented</strong>: they take you from zero to a working result by doing, with every step spelled out. For solving one specific task, see <a href=\"/docs/how-to/\">操作指南</a>; for exhaustive options, see <a href=\"/docs/reference/\">参考</a>.", "cn": "教程以<strong>学习为导向</strong>：带你动手实践、从零走到可用的成果，每一步都写得清清楚楚。要解决某个具体任务，见<a href=\"/docs/how-to/\">操作指南</a>；要查所有可选项，见<a href=\"/docs/reference/\">参考</a>。" },
+  { "s": "Section titled “Start here”", "cn": "小节 “从这里开始”" },
+  { "s": "Start here", "cn": "从这里开始" },
+  { "s": "<strong><a href=\"/docs/tutorials/quick-start/\">Quick Start</a></strong>: run your first Shannon pentest with npx or a build from source, then find your first proof-of-exploit report.", "cn": "<strong><a href=\"/docs/tutorials/quick-start/\">快速开始</a></strong>：用 npx 或源码构建运行你的第一次 Shannon 渗透测试，然后找到你的第一份漏洞利用证明报告。" },
+  { "s": "<strong><a href=\"/docs/tutorials/ci-weekly-scan/\">Run Shannon every week in CI</a></strong>: put the Quick Start scan on a weekly schedule against staging, then read your first report in code scanning or GitLab’s 安全 tab.", "cn": "<strong><a href=\"/docs/tutorials/ci-weekly-scan/\">在 CI 中每周运行 Shannon</a></strong>：把快速开始里的扫描按周定时跑在预发布环境上，然后在 code scanning 或 GitLab 安全页签里读到你的第一份报告。" },
+  { "s": "<strong><a href=\"/docs/how-to/ci-cd/\">CI/CD integrations</a></strong>: add the official <a href=\"https://github.com/KeygraphHQ/shannon-action\">GitHub Action</a> (", "cn": "<strong><a href=\"/docs/how-to/ci-cd/\">CI/CD 集成</a></strong>：添加官方 <a href=\"https://github.com/KeygraphHQ/shannon-action\">GitHub Action</a>（" },
+  { "s": ") or the <a href=\"https://gitlab.com/KeygraphHQ/shannon-ci\">GitLab CI/CD component</a> to run pull-request, release, and scheduled pentests, with severity gates that fail only on exploited findings.", "cn": "）或 <a href=\"https://gitlab.com/KeygraphHQ/shannon-ci\">GitLab CI/CD 组件</a>来运行拉取请求、发布与定时渗透测试，严重级别门禁只对已利用的发现项判失败。" },
+  { "s": "Section titled “Coming soon”", "cn": "小节 “即将推出”" },
+  { "s": "Coming soon", "cn": "即将推出" },
+  { "s": "<strong>Your first whitebox run</strong>: point Shannon at your own source and validate an exploit against the running app.", "cn": "<strong>你的第一次白盒运行</strong>：把 Shannon 指向你自己的源码，并在运行中的应用上验证一个漏洞利用。" },
+  { "s": "<strong>Read your first verdict</strong>: interpret a proof-of-exploit and an exploitable-vs-confirmed-non-exploitable verdict.", "cn": "<strong>读懂你的第一份结论</strong>：解读漏洞利用证明，以及“可利用 vs 已确认不可利用”的判定。" },
+  { "s": "aria-label=\"Note\"", "cn": "aria-label=\"注意\"" },
+  { "s": "Note", "cn": "注意" },
+  { "s": "More tutorials are on the way. Authoring one? Follow ", "cn": "更多教程正在路上。想自己写一篇？请参照 " }
+]
