@@ -13,15 +13,16 @@
 <main>
 <nav class="crumbs" id="crumbs"></nav>
 <div id="app"><div class="loading">加载索引…</div></div>
-<p class="foot">本页异步拉取 <a id="branch-link" href="{{REPO_URL}}/tree/{{BRANCH}}" target="_blank" rel="noopener">claude-sessions 分支</a> 的 raw 文件现场渲染（index.json / 会话 JSONL），无需等待 Pages 部署，run 归档后即可看最新内容 · 消息列表按可视窗口增量渲染（虚拟滚动） · 非官方内部工具页</p>
+<p class="foot">本页异步拉取 <a id="branch-link" href="{{REPO_URL}}/tree/{{BRANCH}}" target="_blank" rel="noopener">claude-sessions 分支</a> 的 raw 文件现场渲染（index.json / 会话 JSONL），无需等待 Pages 部署，run 归档后即可看最新内容 · 消息列表按可视窗口增量渲染（虚拟滚动），支持按消息类型筛选 · 非官方内部工具页</p>
 </main>
 <script>
 // 实时会话页（issue #35 修改）：运行时异步 fetch session 分支 raw 文件渲染成 HTML。
 // hash 路由：#<wf>/issue-<N>/<runId> = run 视图（自动加载最新主会话，地址栏 replaceState
 // 成该会话深链）；#<wf>/issue-<N>/<runId>/<projectKey>/<sessionId> = 直达具体会话。
-// 消息列表虚拟滚动：按可视窗口增量渲染（初始 CHUNK 条，滚动近底部追加），未滚到的消息
-// 不进 DOM。数据永远实时（免部署）；raw.githubusercontent 带 access-control-allow-origin:
-// *，跨域 fetch 可用。零依赖单文件。
+// 会话内容：消息按类型分块（用户/Claude/工具调用/工具结果/思考/系统），带类型筛选条
+//（单选，页内生效）；虚拟滚动按可视窗口增量渲染（初始 CHUNK 条，滚动近底部追加）；
+// 右下角回到顶部按钮。数据永远实时（免部署）；raw.githubusercontent 带
+// access-control-allow-origin: *，跨域 fetch 可用。零依赖单文件。
 (function () {
   'use strict';
   var REPO_URL = '{{REPO_URL}}';
@@ -37,6 +38,7 @@
 
   var app = document.getElementById('app');
   var crumbs = document.getElementById('crumbs');
+  var currentMount = null; // 当前会话视图的滚动/筛选控制器（测试句柄）
 
   function esc(s) {
     return String(s).replace(/[&<>"']/g, function (c) {
@@ -98,7 +100,7 @@
     return null;
   }
 
-  // ---------- 消息渲染（语义同 session-viewer.mjs 的 renderEntry） ----------
+  // ---------- 消息块化：单条 JSONL → 一组带类型的渲染块（筛选与虚拟滚动都以块为单位） ----------
   function textOf(content) {
     if (typeof content === 'string') return content;
     if (!Array.isArray(content)) return '';
@@ -112,14 +114,14 @@
   function pre(title, cls, body, whenHtml) {
     return '<details class="blk ' + cls + '"><summary>' + esc(title) + (whenHtml || '') + '</summary><pre>' + esc(body) + '</pre></details>';
   }
-  function renderEntry(e) {
-    if (!e || typeof e !== 'object') return null;
+  function entryBlocks(e) {
+    if (!e || typeof e !== 'object') return [];
     var ms = tsMs(e);
     var t = ms ? ' ' + timeEl(ms) : '';
+    var out = [];
     if (e.type === 'user') {
       var c = e.message && e.message.content;
       if (Array.isArray(c) && c.some(function (b) { return b && b.type === 'tool_result'; })) {
-        var parts = [];
         for (var i = 0; i < c.length; i++) {
           var b = c[i];
           if (!b || b.type !== 'tool_result') continue;
@@ -128,36 +130,52 @@
           else if (Array.isArray(b.content)) {
             body = b.content.map(function (x) { return x && x.type === 'text' ? x.text : '[' + (x && x.type ? x.type : '块') + ']'; }).join('\n');
           } else body = JSON.stringify(b.content);
-          parts.push(cap(body, TOOL_RESULT_CAP));
+          out.push({ type: 'tool-result', html: pre('工具结果', 'result', cap(body, TOOL_RESULT_CAP), t) });
         }
-        return parts.length ? pre('工具结果', 'result', parts.join('\n\n──\n\n'), t) : null;
+        return out;
       }
       var text = textOf(c);
-      return text.trim() ? '<div class="msg user"><span class="who">用户</span>' + t + '<div class="body">' + esc(cap(text, TEXT_BLOCK_CAP)) + '</div></div>' : null;
+      if (text.trim()) out.push({ type: 'user', html: '<div class="msg user"><span class="who">用户</span>' + t + '<div class="body">' + esc(cap(text, TEXT_BLOCK_CAP)) + '</div></div>' });
+      return out;
     }
     if (e.type === 'assistant' && Array.isArray(e.message && e.message.content)) {
-      var out = [];
       var blocks = e.message.content;
       for (var j = 0; j < blocks.length; j++) {
         var bl = blocks[j];
         if (!bl) continue;
         if (bl.type === 'text' && typeof bl.text === 'string' && bl.text.trim()) {
-          out.push('<div class="msg assistant"><span class="who">Claude</span>' + t + '<div class="body">' + esc(cap(bl.text, TEXT_BLOCK_CAP)) + '</div></div>');
+          out.push({ type: 'assistant', html: '<div class="msg assistant"><span class="who">Claude</span>' + t + '<div class="body">' + esc(cap(bl.text, TEXT_BLOCK_CAP)) + '</div></div>' });
         } else if (bl.type === 'thinking' && bl.thinking) {
-          out.push(pre('思考', 'think', cap(bl.thinking, TEXT_BLOCK_CAP), t));
+          out.push({ type: 'thinking', html: pre('思考', 'think', cap(bl.thinking, TEXT_BLOCK_CAP), t) });
         } else if (bl.type === 'tool_use') {
           var input = '';
           try { input = JSON.stringify(bl.input, null, 2); } catch (err) { input = String(bl.input); }
-          out.push(pre('工具调用 · ' + (bl.name || '未知工具'), 'tool', cap(input, TOOL_INPUT_CAP), t));
+          out.push({ type: 'tool-use', html: pre('工具调用 · ' + (bl.name || '未知工具'), 'tool', cap(input, TOOL_INPUT_CAP), t) });
         }
       }
-      return out.length ? out.join('\n') : null;
+      return out;
     }
-    if (e.type === 'assistant') return null;
+    if (e.type === 'assistant') return [];
     var raw = '';
     try { raw = JSON.stringify(e, null, 2); } catch (err2) { raw = String(e); }
-    return pre('系统 · ' + (e && e.type ? e.type : 'unknown'), 'sys', cap(raw, RAW_JSON_CAP), t);
+    out.push({ type: 'system', html: pre('系统 · ' + (e && e.type ? e.type : 'unknown'), 'sys', cap(raw, RAW_JSON_CAP), t) });
+    return out;
   }
+  function renderEntry(e) {
+    var bs = entryBlocks(e);
+    return bs.length ? bs.map(function (x) { return x.html; }).join('\n') : null;
+  }
+
+  // ---------- 筛选注册表 ----------
+  var FT = [
+    { key: 'all', label: '全部' },
+    { key: 'user', label: '用户' },
+    { key: 'assistant', label: 'Claude' },
+    { key: 'tool-use', label: '工具调用' },
+    { key: 'tool-result', label: '工具结果' },
+    { key: 'thinking', label: '思考' },
+    { key: 'system', label: '系统' },
+  ];
 
   // ---------- hash 路由 ----------
   // #<wf>/issue-<N>/<runId>                                   → run 视图（自动加载主会话）
@@ -283,7 +301,7 @@
     }, function () { setError('索引拉取失败'); });
   }
 
-  // 会话内容装载：fetch JSONL → 消息块数组 → 虚拟滚动挂载（按可视窗口增量渲染）
+  // 会话内容装载：fetch JSONL → 带类型消息块 → 筛选条 + 虚拟滚动挂载
   function loadSessionInto(container, o) {
     var rawRel = o.wf + '/' + o.issueSeg + '/' + o.runId + '/' + o.projectKey + '/' + o.sessionId + '.jsonl';
     var rawUrl = RAW_BASE + '/' + rawRel;
@@ -291,58 +309,116 @@
     fetchText(rawUrl).then(function (content) {
       var lines = String(content || '').split('\n');
       var blocks = [];
-      var total = 0, malformed = 0;
+      var malformed = 0;
       for (var i = 0; i < lines.length; i++) {
         if (!lines[i].trim()) continue;
         var e;
         try { e = JSON.parse(lines[i]); } catch (err) { malformed++; continue; }
-        var html = renderEntry(e);
-        if (html === null) continue;
-        total++;
-        blocks.push(html);
+        blocks = blocks.concat(entryBlocks(e));
       }
       var sessMeta = (o.sessions || []).filter(function (s) { return s.projectKey === o.projectKey && s.file.replace(/\.jsonl$/, '') === o.sessionId; })[0];
       var head = '<p class="meta-line"><span class="badge' + (sessMeta && sessMeta.kind === 'sidechain' ? ' side' : '') + '">' + (sessMeta && sessMeta.kind === 'sidechain' ? '子代理会话' : '主会话') + '</span>' + esc(o.projectKey) + (sessMeta ? ' · ' + fmtBytes(sessMeta.bytes) + ' · 更新 ' + timeEl(Number(sessMeta.mtimeMs) || 0) : '') + ' · <a href="' + esc(blobUrl) + '" target="_blank" rel="noopener">原始 JSONL</a></p>';
-      container.innerHTML = head + '<div id="vblocks"></div><div class="vprog" id="vprog"></div><div id="vsentinel"></div>';
-      var blocksEl = document.getElementById('vblocks');
-      var prog = document.getElementById('vprog');
-      var sentinel = document.getElementById('vsentinel');
-      var pos = 0, used = 0, rendered = 0, pending = false;
-      function appendChunk() {
-        var html = '', count = 0;
-        while (pos < blocks.length && count < CHUNK) {
-          var h = blocks[pos];
-          if (used + h.length <= PAGE_BUDGET) { html += h; used += h.length; rendered++; }
-          pos++; count++;
-        }
-        if (html) blocksEl.insertAdjacentHTML('beforeend', html);
-        updateProgress();
-        return pos < blocks.length && used < PAGE_BUDGET;
-      }
-      function updateProgress() {
-        if (pos < blocks.length && used < PAGE_BUDGET) prog.textContent = '已渲染 ' + rendered + '/' + total + ' 条消息（虚拟滚动：向下滚动加载更多）';
-        else if (used >= PAGE_BUDGET && rendered < total) prog.innerHTML = '⚠️ 会话较长：已渲染 ' + rendered + '/' + total + ' 条' + (malformed > 0 ? '（另跳过 ' + malformed + ' 行无法解析）' : '') + '（页面预算 ' + fmtBytes(PAGE_BUDGET) + '）。完整内容见 <a href="' + esc(blobUrl) + '" target="_blank" rel="noopener">分支原始 JSONL</a>';
-        else prog.textContent = '共 ' + rendered + ' 条消息' + (malformed > 0 ? '（另跳过 ' + malformed + ' 行无法解析）' : '');
-      }
-      function nearBottom() {
-        var top = sentinel.offsetTop || 0;
-        var y = window.pageYOffset || (document.documentElement && document.documentElement.scrollTop) || 0;
-        return top - y - (window.innerHeight || 800) < 900;
-      }
-      function fill() {
-        if (pending || pos >= blocks.length || used >= PAGE_BUDGET) return;
-        if (pos > 0 && !nearBottom()) return;
-        pending = true;
-        setTimeout(function () {
-          pending = false;
-          if (appendChunk()) fill();
-        }, 0);
-      }
-      if (typeof window.addEventListener === 'function') window.addEventListener('scroll', fill);
-      appendChunk();
-      fill();
+      mountVirtual(container, blocks, head, malformed, blobUrl);
     }, function () {
       container.innerHTML = '<div class="empty"><p>会话 JSONL 拉取失败。</p><p class="meta-line"><a href="' + esc(blobUrl) + '" target="_blank" rel="noopener">在 GitHub 上直接打开</a>（刚归档的会话偶有 raw CDN 秒级延迟，可刷新重试）</p></div>';
+    });
+  }
+
+  // 虚拟滚动 + 类型筛选挂载：初始 CHUNK 条，滚动近底部增量补全；筛选单选页内生效
+  function mountVirtual(container, blocksAll, head, malformed, blobUrl) {
+    var filter = 'all';
+    var pos = 0, used = 0, rendered = 0, pending = false;
+    container.innerHTML = head +
+      '<div class="ft-bar" id="ft-bar"></div>' +
+      '<div id="vblocks"></div><div class="vprog" id="vprog"></div><div id="vsentinel"></div>';
+    var blocksEl = document.getElementById('vblocks');
+    var prog = document.getElementById('vprog');
+    var sentinel = document.getElementById('vsentinel');
+    function activeBlocks() {
+      if (filter === 'all') return blocksAll;
+      return blocksAll.filter(function (b) { return b.type === filter; });
+    }
+    function drawChips() {
+      var bar = document.getElementById('ft-bar');
+      if (!bar) return;
+      bar.innerHTML = FT.map(function (f) {
+        var n = f.key === 'all' ? blocksAll.length : blocksAll.filter(function (b) { return b.type === f.key; }).length;
+        return '<button type="button" class="ft-chip' + (f.key === filter ? ' on' : '') + '" data-ft="' + f.key + '">' + f.label + ' ' + n + '</button>';
+      }).join('');
+    }
+    function appendChunk() {
+      var list = activeBlocks();
+      var html = '', count = 0;
+      while (pos < list.length && count < CHUNK) {
+        var h = list[pos].html;
+        if (used + h.length <= PAGE_BUDGET) { html += h; used += h.length; rendered++; }
+        pos++; count++;
+      }
+      if (html) blocksEl.insertAdjacentHTML('beforeend', html);
+      updateProgress(list);
+      return pos < list.length && used < PAGE_BUDGET;
+    }
+    function updateProgress(list) {
+      if (filter !== 'all') {
+        prog.innerHTML = '筛选「' + esc((FT.filter(function (f) { return f.key === filter; })[0] || {}).label || filter) + '」：已渲染 ' + rendered + '/' + list.length + ' 条' + (pos < list.length && used < PAGE_BUDGET ? '（向下滚动加载更多）' : '');
+        return;
+      }
+      if (pos < list.length && used < PAGE_BUDGET) prog.textContent = '已渲染 ' + rendered + '/' + list.length + ' 条消息（虚拟滚动：向下滚动加载更多）';
+      else if (used >= PAGE_BUDGET && rendered < list.length) prog.innerHTML = '⚠️ 会话较长：已渲染 ' + rendered + '/' + list.length + ' 条' + (malformed > 0 ? '（另跳过 ' + malformed + ' 行无法解析）' : '') + '（页面预算 ' + fmtBytes(PAGE_BUDGET) + '）。完整内容见 <a href="' + esc(blobUrl) + '" target="_blank" rel="noopener">分支原始 JSONL</a>';
+      else prog.textContent = '共 ' + rendered + ' 条消息' + (malformed > 0 ? '（另跳过 ' + malformed + ' 行无法解析）' : '');
+    }
+    function setFilter(f) {
+      filter = f;
+      pos = 0; used = 0; rendered = 0;
+      blocksEl.innerHTML = '';
+      drawChips();
+      appendChunk();
+      fill();
+    }
+    function nearBottom() {
+      var top = sentinel.offsetTop || 0;
+      var y = window.pageYOffset || (document.documentElement && document.documentElement.scrollTop) || 0;
+      return top - y - (window.innerHeight || 800) < 900;
+    }
+    function fill() {
+      if (pending || pos >= activeBlocks().length || used >= PAGE_BUDGET) return;
+      if (pos > 0 && !nearBottom()) return;
+      pending = true;
+      setTimeout(function () {
+        pending = false;
+        if (appendChunk()) fill();
+      }, 0);
+    }
+    drawChips();
+    if (typeof window.addEventListener === 'function') window.addEventListener('scroll', fill);
+    appendChunk();
+    fill();
+    currentMount = {
+      setFilter: setFilter,
+      filter: function () { return filter; },
+      counts: function () {
+        return FT.map(function (f) {
+          return { key: f.key, n: f.key === 'all' ? blocksAll.length : blocksAll.filter(function (b) { return b.type === f.key; }).length };
+        });
+      },
+    };
+  }
+
+  // ---------- 回到顶部按钮（body 级单例，滚动超一屏出现） ----------
+  function ensureTopBtn() {
+    if (document.getElementById('to-top')) return;
+    var b = document.createElement('button');
+    b.id = 'to-top';
+    b.type = 'button';
+    b.textContent = '↑ 顶部';
+    b.hidden = true;
+    b.addEventListener('click', function () {
+      if (window.scrollTo) window.scrollTo(0, 0);
+    });
+    document.body.appendChild(b);
+    window.addEventListener('scroll', function () {
+      var y = window.pageYOffset || (document.documentElement && document.documentElement.scrollTop) || 0;
+      b.hidden = y < 600;
     });
   }
 
@@ -353,9 +429,14 @@
     else renderRunPage(r);
   }
   if (typeof window.addEventListener === 'function') window.addEventListener('hashchange', render);
+  ensureTopBtn();
   render();
   // 调试/测试句柄：单测在 stub DOM 下直接驱动渲染函数验证语义
-  window.__sess = { renderEntry: renderEntry, esc: esc, render: render, parseHash: parseHash, primarySession: primarySession, sessionHash: sessionHash };
+  window.__sess = {
+    renderEntry: renderEntry, esc: esc, render: render, parseHash: parseHash,
+    primarySession: primarySession, sessionHash: sessionHash,
+    mount: function () { return currentMount; },
+  };
 })();
 </script>
 </body>

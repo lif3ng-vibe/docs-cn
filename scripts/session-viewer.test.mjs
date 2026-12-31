@@ -349,13 +349,27 @@ test('live.html 运行时冒烟：stub DOM/fetch 驱动页面 IIFE——列表/r
     // stub DOM / location / history / fetch（索引：request 一条 + translate 404；会话 JSONL 用 fixture）
     const els = {};
     const fetchedUrls = [];
-    const makeEl = () => ({ innerHTML: '', textContent: '', listeners: {}, addEventListener() {}, offsetTop: 100000, querySelectorAll() { return []; }, insertAdjacentHTML(_pos, html) { this.innerHTML += html; } });
+    const bodyKids = [];
+    const scrollHandlers = [];
+    const makeEl = () => ({ innerHTML: '', textContent: '', listeners: {}, addEventListener(t, f) { (this.listeners[t] ||= []).push(f); }, offsetTop: 100000, querySelectorAll() { return []; }, insertAdjacentHTML(_pos, html) { this.innerHTML += html; }, appendChild(el) { (this.kids ||= []).push(el); return el; } });
     let hashHandler = null;
     const location = { hash: '' };
     let replacedUrl = '';
     const entry = { workflow: 'request', issue: 35, runId: '200', phase: 'execute', archivedAt: '2026-12-28T11:00:00Z', sessionCount: 1, firstPrompt: '实时提示词', sessions: [{ projectKey: '-home-repo-docs', file: 'main-200.jsonl', bytes: 2048, kind: 'main', mtimeMs: 1798474600002, firstPrompt: '实时提示词' }], skipped: [] };
-    global.document = { getElementById: (id) => (els[id] ||= makeEl()), querySelectorAll: () => [], documentElement: { scrollTop: 0 } };
-    global.window = { addEventListener(t, f) { if (t === 'hashchange') hashHandler = f; }, pageYOffset: 0, innerHeight: 1000 };
+    const docBody = makeEl();
+    els['to-top'] = null; // ensureTopBtn 的存在性检查依赖 getElementById 返回 null
+    global.document = {
+      getElementById: (id) => (id in els ? els[id] : (els[id] = makeEl())),
+      createElement: () => makeEl(),
+      body: docBody,
+      appendChild(el) { bodyKids.push(el); },
+      querySelectorAll: () => [],
+      documentElement: { scrollTop: 0 },
+    };
+    global.window = {
+      addEventListener(t, f) { if (t === 'hashchange') hashHandler = f; else if (t === 'scroll') scrollHandlers.push(f); },
+      pageYOffset: 0, innerHeight: 1000, scrollTo(x, y) { this._scrolled = [x, y]; },
+    };
     global.history = { replaceState(a, b, u) { replacedUrl = u; } };
     global.location = location;
     global.fetch = (url) => {
@@ -404,6 +418,40 @@ test('live.html 运行时冒烟：stub DOM/fetch 驱动页面 IIFE——列表/r
       'JSONL 拉取 URL 形态正确（不带 issue-issue- 重复前缀）',
     );
 
+    // 消息类型筛选（issue #35 修改）：chips 带计数，单选页内生效，切回全部恢复
+    const ftBar = els['ft-bar'];
+    assert.ok(ftBar, '筛选条容器就位');
+    assert.match(ftBar.innerHTML, /全部 6/, '「全部」chip 带计数');
+    assert.match(ftBar.innerHTML, /工具调用 1/, '各类型 chip 带计数');
+    const mount = global.window.__sess.mount();
+    assert.ok(mount && mount.setFilter, '滚动/筛选控制器句柄');
+    mount.setFilter('user');
+    await new Promise((r) => setTimeout(r, 10));
+    assert.ok(!els['vblocks'].innerHTML.includes('工具调用 · Bash'), '筛选「用户」滤除工具块');
+    assert.match(els['vblocks'].innerHTML, /class="msg user"/, '筛选「用户」保留用户气泡');
+    assert.equal(mount.filter(), 'user');
+    mount.setFilter('tool-use');
+    await new Promise((r) => setTimeout(r, 10));
+    assert.match(els['vblocks'].innerHTML, /工具调用 · Bash/, '筛选「工具调用」只留工具块');
+    assert.ok(!els['vblocks'].innerHTML.includes('class="msg user"'), '筛选「工具调用」滤除用户气泡');
+    mount.setFilter('all');
+    await new Promise((r) => setTimeout(r, 10));
+    assert.match(els['vblocks'].innerHTML, /工具调用 · Bash/, '切回全部恢复');
+    assert.match(els['ft-bar'].innerHTML, /class="ft-chip on" data-ft="all"/, '激活态 chip 标记');
+
+    // 回到顶部按钮（issue #35 修改）：滚动超一屏出现、点击回顶
+    const toTop = (docBody.kids || bodyKids).filter((el) => el.id === 'to-top')[0];
+    assert.ok(toTop, '回顶按钮已挂到 body');
+    assert.equal(toTop.hidden, true, '初始隐藏');
+    global.window.pageYOffset = 5000;
+    for (const f of scrollHandlers) f();
+    assert.equal(toTop.hidden, false, '滚动超一屏显示');
+    toTop.listeners.click[0]();
+    assert.deepEqual(global.window._scrolled, [0, 0], '点击回顶 scrollTo(0,0)');
+    global.window.pageYOffset = 0;
+    for (const f of scrollHandlers) f();
+    assert.equal(toTop.hidden, true, '回到顶部后隐藏');
+
     // 消息渲染语义（renderEntry 移植版）：气泡/折叠/转义/时区
     const dbg = global.window.__sess;
     const userHtml = dbg.renderEntry({ type: 'user', timestamp: '2026-12-28T11:00:00Z', message: { content: '<b>加粗？</b>' } });
@@ -432,6 +480,7 @@ test('live.html 会话级深链 + 虚拟滚动：5 段 hash 直达指定 JSONL�
 
     const els = {};
     const fetchedUrls = [];
+    const bodyKids = [];
     const makeEl = () => ({ innerHTML: '', textContent: '', listeners: {}, addEventListener() {}, offsetTop: 100000, querySelectorAll() { return []; }, insertAdjacentHTML(_pos, html) { this.innerHTML += html; } });
     const location = { hash: '' };
     const scrollHandlers = [];
@@ -439,7 +488,14 @@ test('live.html 会话级深链 + 虚拟滚动：5 段 hash 直达指定 JSONL�
       { projectKey: '-home-repo-docs', file: 'main-200.jsonl', bytes: 2048, kind: 'main', mtimeMs: 1798474600002, firstPrompt: '实时提示词' },
       { projectKey: '-side-project', file: 'side.jsonl', bytes: 512, kind: 'sidechain', mtimeMs: 1798474700002, firstPrompt: '子代理任务' },
     ], skipped: [] };
-    global.document = { getElementById: (id) => (els[id] ||= makeEl()), querySelectorAll: () => [], documentElement: { scrollTop: 0 } };
+    global.document = {
+      getElementById: (id) => (id in els ? els[id] : (els[id] = makeEl())),
+      createElement: () => makeEl(),
+      body: { appendChild(el) { bodyKids.push(el); } },
+      appendChild(el) { bodyKids.push(el); },
+      querySelectorAll: () => [],
+      documentElement: { scrollTop: 0 },
+    };
     global.window = { addEventListener(t, f) { if (t === 'scroll') scrollHandlers.push(f); }, pageYOffset: 0, innerHeight: 1000 };
     global.history = { replaceState() {} };
     global.location = location;
