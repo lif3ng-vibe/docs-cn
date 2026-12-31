@@ -9,13 +9,13 @@
   "theme_color": "#121110",
   "icons": [
     {
-      "src": "/public/web-app-manifest-512x512.png?v=5",
+      "src": "/docs-cn/shannon/public/web-app-manifest-512x512.png?v=5",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/public/web-app-manifest-maskable-512x512.png?v=5",
+      "src": "/docs-cn/shannon/public/web-app-manifest-maskable-512x512.png?v=5",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"

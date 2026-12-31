@@ -172,7 +172,7 @@
               acceptAllBtn: '全部接受',
               acceptNecessaryBtn: '仅必需',
               showPreferencesBtn: '管理偏好',
-              footer: '<a href="/privacy.html">隐私政策</a>'
+              footer: '<a href="/docs-cn/shannon/privacy.html">隐私政策</a>'
             },
             preferencesModal: {
               title: 'Cookie 设置',
@@ -195,7 +195,7 @@
                   linkedCategory: 'marketing'
                 },
                 {
-                  description: '阅读我们的 <a href="/privacy.html">隐私政策</a>，了解我们使用的工具，包括统计访问量的无 Cookie 分析（这些设置不覆盖它）。'
+                  description: '阅读我们的 <a href="/docs-cn/shannon/privacy.html">隐私政策</a>，了解我们使用的工具，包括统计访问量的无 Cookie 分析（这些设置不覆盖它）。'
                 }
               ]
             }

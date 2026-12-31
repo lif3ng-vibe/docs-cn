@@ -34,6 +34,8 @@ const LOCAL_PREFIXES = [
 ];
 // 302 外链端点 → 官方绝对 URL（静态托管无对应跳转）
 const REDIRECT_EXTERNAL = { '/demo': 'https://cal.com/team/keygraph/keygraph-technical-demo' };
+// 静态托管无法提供的 well-known 端点 → 官方绝对 URL
+const WELLKNOWN_EXTERNAL = ['/.well-known/'];
 
 function isRootUrl(url) {
   return url === '/' || (url.startsWith('/#') && !url.slice(2).includes('/'));
@@ -54,11 +56,14 @@ function countOf(key, n) { counts[key] = (counts[key] || 0) + n; }
 
 function rewrite(text) {
   let out = text;
-  // 双引号根相对 URL（html 属性、js 字符串、json）
+  // 裸根 "/"（href="/" 等）
+  out = out.replace(/((?:href|src)=")\/(")/g, (_m, pre) => { countOf('root', 1); return `${pre}${BASE}/"`; });
+  // 双引号根相对 URL（html 属性、js 字符串、json；+ 量词：裸 "/" 由上面的精准规则处理，避免误伤 JS 的 "/" 字面量）
   out = out.replace(/"(\/[^"*\n]+)"/g, (m, url) => {
     if (url.startsWith('//')) return m;
     const pathOnly = url.split('#')[0].split('?')[0];
     if (REDIRECT_EXTERNAL[pathOnly]) { countOf('demo', 1); return `"${REDIRECT_EXTERNAL[pathOnly]}"`; }
+    if (WELLKNOWN_EXTERNAL.some((w) => pathOnly.startsWith(w))) { countOf('wellknown', 1); return `"${OFFICIAL}${url}"`; }
     const p = prefixLocal(url);
     if (p && p !== url) { countOf('base', 1); return `"${p}"`; }
     return m;
@@ -68,6 +73,7 @@ function rewrite(text) {
     if (url.startsWith('//')) return m;
     const pathOnly = url.split('#')[0].split('?')[0];
     if (REDIRECT_EXTERNAL[pathOnly]) { countOf('demo', 1); return `'${REDIRECT_EXTERNAL[pathOnly]}'`; }
+    if (WELLKNOWN_EXTERNAL.some((w) => pathOnly.startsWith(w))) { countOf('wellknown', 1); return `'${OFFICIAL}${url}'`; }
     const p = prefixLocal(url);
     if (p && p !== url) { countOf('base', 1); return `'${p}'`; }
     return m;

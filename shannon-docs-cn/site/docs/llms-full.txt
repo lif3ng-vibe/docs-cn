@@ -8,96 +8,96 @@ Shannon is Keygraph’s open-source AI pentester for web applications and APIs (
 
 Authorized use only
 
-Shannon actively executes exploits. Run it only against applications you own or have explicit written authorization to test, and never against production systems. See [Safety and limitations](/docs/explanations/safety/).
+Shannon actively executes exploits. Run it only against applications you own or have explicit written authorization to test, and never against production systems. See [Safety and limitations](/docs-cn/shannon/docs/explanations/safety/).
 
 ## Start here
 
 [Section titled “Start here”](#start-here)
 
-* **[Quick Start](/docs/tutorials/quick-start/)**: run your first pentest with `npx @keygraph/shannon` or a build from source, then open the report.
-* **[AI providers](/docs/how-to/ai-providers/)**: set `SHANNON_AI_MODEL` and bring your own key for Anthropic, OpenAI, xAI, AWS Bedrock, a gateway, or a local model.
-* **[CLI commands](/docs/reference/cli/)**: `start`, `scans`, `logs`, `status`, and every `start` flag.
+* **[Quick Start](/docs-cn/shannon/docs/tutorials/quick-start/)**: run your first pentest with `npx @keygraph/shannon` or a build from source, then open the report.
+* **[AI providers](/docs-cn/shannon/docs/how-to/ai-providers/)**: set `SHANNON_AI_MODEL` and bring your own key for Anthropic, OpenAI, xAI, AWS Bedrock, a gateway, or a local model.
+* **[CLI commands](/docs-cn/shannon/docs/reference/cli/)**: `start`, `scans`, `logs`, `status`, and every `start` flag.
 
 ## Tutorials
 
 [Section titled “Tutorials”](#tutorials)
 
-Learning-oriented lessons that take you from zero to a working result. [All tutorials](/docs/tutorials/).
+Learning-oriented lessons that take you from zero to a working result. [All tutorials](/docs-cn/shannon/docs/tutorials/).
 
-* **[Quick Start](/docs/tutorials/quick-start/)**: install, run, and read your first proof-of-exploit report.
-* **[Run Shannon in CI](/docs/how-to/ci-cd/)**: the official GitHub Action and GitLab CI/CD component run pull-request, release, and scheduled pentests.
+* **[Quick Start](/docs-cn/shannon/docs/tutorials/quick-start/)**: install, run, and read your first proof-of-exploit report.
+* **[Run Shannon in CI](/docs-cn/shannon/docs/how-to/ci-cd/)**: the official GitHub Action and GitLab CI/CD component run pull-request, release, and scheduled pentests.
 
 ## How-to guides
 
 [Section titled “How-to guides”](#how-to-guides)
 
-Task-oriented recipes for people who know the basics. [All how-to guides](/docs/how-to/).
+Task-oriented recipes for people who know the basics. [All how-to guides](/docs-cn/shannon/docs/how-to/).
 
-* **[Build from source and CLI](/docs/how-to/source-build/)**: run Shannon from a local clone.
-* **[Configuration](/docs/how-to/configuration/)**: scope a scan, set rules of engagement, and filter the report.
-* **[Authenticated testing](/docs/how-to/authenticated-testing/)**: describe a login flow so Shannon can test behind authentication.
-* **[AI providers](/docs/how-to/ai-providers/)**: providers, models, gateways, and local models.
-* **[Platforms and networking](/docs/how-to/platforms/)**: Windows, Linux, and macOS, and reaching a local target.
-* **[Workspaces and resuming](/docs/how-to/workspaces/)**: resume an interrupted run without repeating completed work.
-* **[CI/CD integrations](/docs/how-to/ci-cd/)**: the GitHub Action and GitLab component, requirements, and severity gates.
+* **[Build from source and CLI](/docs-cn/shannon/docs/how-to/source-build/)**: run Shannon from a local clone.
+* **[Configuration](/docs-cn/shannon/docs/how-to/configuration/)**: scope a scan, set rules of engagement, and filter the report.
+* **[Authenticated testing](/docs-cn/shannon/docs/how-to/authenticated-testing/)**: describe a login flow so Shannon can test behind authentication.
+* **[AI providers](/docs-cn/shannon/docs/how-to/ai-providers/)**: providers, models, gateways, and local models.
+* **[Platforms and networking](/docs-cn/shannon/docs/how-to/platforms/)**: Windows, Linux, and macOS, and reaching a local target.
+* **[Workspaces and resuming](/docs-cn/shannon/docs/how-to/workspaces/)**: resume an interrupted run without repeating completed work.
+* **[CI/CD integrations](/docs-cn/shannon/docs/how-to/ci-cd/)**: the GitHub Action and GitLab component, requirements, and severity gates.
 
 ## Reference
 
 [Section titled “Reference”](#reference)
 
-Exact facts for lookup. [All reference](/docs/reference/).
+Exact facts for lookup. [All reference](/docs-cn/shannon/docs/reference/).
 
-* **[CLI commands](/docs/reference/cli/)**: commands, `start` flags, and monitoring.
-* **[Environment variables](/docs/reference/environment-variables/)**: every variable Shannon reads.
-* **[Configuration schema](/docs/reference/configuration-schema/)**: the config file field by field.
+* **[CLI commands](/docs-cn/shannon/docs/reference/cli/)**: commands, `start` flags, and monitoring.
+* **[Environment variables](/docs-cn/shannon/docs/reference/environment-variables/)**: every variable Shannon reads.
+* **[Configuration schema](/docs-cn/shannon/docs/reference/configuration-schema/)**: the config file field by field.
 
 ## Explanations
 
 [Section titled “Explanations”](#explanations)
 
-Background on how Shannon works and why. [All explanations](/docs/explanations/).
+Background on how Shannon works and why. [All explanations](/docs-cn/shannon/docs/explanations/).
 
-* **[Introduction](/docs/explanations/introduction/)**: what Shannon is and how a scan runs.
-* **[Editions](/docs/explanations/editions/)**: Shannon OSS compared with Shannon Pro and Enterprise.
-* **[Shannon Pro and Enterprise](/docs/explanations/keygraph-platform/)**: the commercial editions, for continuous pentesting.
-* **[Coverage](/docs/explanations/coverage-roadmap/)**: what Shannon tests today.
-* **[Safety and limitations](/docs/explanations/safety/)**: authorized use, side effects, and cost.
-* **[Community and support](/docs/explanations/community/)**: license, Discord, and reporting issues.
-* **[FAQ](/docs/explanations/faq/)**: common questions about self-hosting, BYOK, SARIF, and local models.
+* **[Introduction](/docs-cn/shannon/docs/explanations/introduction/)**: what Shannon is and how a scan runs.
+* **[Editions](/docs-cn/shannon/docs/explanations/editions/)**: Shannon OSS compared with Shannon Pro and Enterprise.
+* **[Shannon Pro and Enterprise](/docs-cn/shannon/docs/explanations/keygraph-platform/)**: the commercial editions, for continuous pentesting.
+* **[Coverage](/docs-cn/shannon/docs/explanations/coverage-roadmap/)**: what Shannon tests today.
+* **[Safety and limitations](/docs-cn/shannon/docs/explanations/safety/)**: authorized use, side effects, and cost.
+* **[Community and support](/docs-cn/shannon/docs/explanations/community/)**: license, Discord, and reporting issues.
+* **[FAQ](/docs-cn/shannon/docs/explanations/faq/)**: common questions about self-hosting, BYOK, SARIF, and local models.
 
 ## Security
 
 [Section titled “Security”](#security)
 
-Advisories and CVE clarifications for Shannon and Keygraph. [All security entries](/docs/security/).
+Advisories and CVE clarifications for Shannon and Keygraph. [All security entries](/docs-cn/shannon/docs/security/).
 
-* **[CVE-2026-29023](/docs/security/cve-2026-29023-shannon/)**: a local Docker routing token in retired Shannon v1, not a real API key.
+* **[CVE-2026-29023](/docs-cn/shannon/docs/security/cve-2026-29023-shannon/)**: a local Docker routing token in retired Shannon v1, not a real API key.
 
 ## For AI agents
 
 [Section titled “For AI agents”](#for-ai-agents)
 
-These docs are also published as plain Markdown: [llms.txt](/docs/llms.txt) (index), [llms-full.txt](/docs/llms-full.txt) (every page), and [llms-small.txt](/docs/llms-small.txt) (condensed). The Keygraph site overview is at [keygraph.io/llms.txt](https://keygraph.io/llms.txt).
+These docs are also published as plain Markdown: [llms.txt](/docs-cn/shannon/docs/llms.txt) (index), [llms-full.txt](/docs-cn/shannon/docs/llms-full.txt) (every page), and [llms-small.txt](/docs-cn/shannon/docs/llms-small.txt) (condensed). The Keygraph site overview is at [keygraph.io/llms.txt](https://keygraph.io/llms.txt).
 
 # Shannon Explanations
 
 > Understanding-oriented background on how Keygraph works and why.
 
-Explanations are **understanding-oriented**: they illuminate concepts, architecture, and the reasoning behind design choices. They give context, not steps. To actually do something, see [How-to guides](/docs/how-to/) or [Tutorials](/docs/tutorials/).
+Explanations are **understanding-oriented**: they illuminate concepts, architecture, and the reasoning behind design choices. They give context, not steps. To actually do something, see [How-to guides](/docs-cn/shannon/docs/how-to/) or [Tutorials](/docs-cn/shannon/docs/tutorials/).
 
 ## Available explanations
 
 [Section titled “Available explanations”](#available-explanations)
 
-* **[Introduction](/docs/explanations/introduction/)**: what Shannon is, why it exists, and how a scan works, stage by stage.
-* **[Which edition do you need?](/docs/explanations/which-edition/)**: pick Shannon, the Community Program, Pro, or Enterprise by what you need to run, where it runs, and who it fits.
-* **[Editions](/docs/explanations/editions/)**: how Shannon OSS compares to Shannon Pro and Enterprise.
-* **[How Keygraph protects your model key](/docs/explanations/model-keys/)**: where you set your model key in each edition, where model requests go, and the controls around the key.
-* **[Safety and limitations](/docs/explanations/safety/)**: authorized-use requirements, mutative effects, cost, and model caveats.
-* **[Coverage](/docs/explanations/coverage-roadmap/)**: current vulnerability coverage, the proof-by-exploitation philosophy, and the OWASP WSTG matrix.
-* **[Shannon Pro and Enterprise](/docs/explanations/keygraph-platform/)**: continuous pentesting on an enhanced build of the Shannon engine.
-* **[Community and support](/docs/explanations/community/)**: license, office hours, Discord, acknowledgements, and where to report issues.
-* **[FAQ](/docs/explanations/faq/)**: self-hosting, BYOK, SARIF, providers, local models, scan duration, and resuming.
+* **[Introduction](/docs-cn/shannon/docs/explanations/introduction/)**: what Shannon is, why it exists, and how a scan works, stage by stage.
+* **[Which edition do you need?](/docs-cn/shannon/docs/explanations/which-edition/)**: pick Shannon, the Community Program, Pro, or Enterprise by what you need to run, where it runs, and who it fits.
+* **[Editions](/docs-cn/shannon/docs/explanations/editions/)**: how Shannon OSS compares to Shannon Pro and Enterprise.
+* **[How Keygraph protects your model key](/docs-cn/shannon/docs/explanations/model-keys/)**: where you set your model key in each edition, where model requests go, and the controls around the key.
+* **[Safety and limitations](/docs-cn/shannon/docs/explanations/safety/)**: authorized-use requirements, mutative effects, cost, and model caveats.
+* **[Coverage](/docs-cn/shannon/docs/explanations/coverage-roadmap/)**: current vulnerability coverage, the proof-by-exploitation philosophy, and the OWASP WSTG matrix.
+* **[Shannon Pro and Enterprise](/docs-cn/shannon/docs/explanations/keygraph-platform/)**: continuous pentesting on an enhanced build of the Shannon engine.
+* **[Community and support](/docs-cn/shannon/docs/explanations/community/)**: license, office hours, Discord, acknowledgements, and where to report issues.
+* **[FAQ](/docs-cn/shannon/docs/explanations/faq/)**: self-hosting, BYOK, SARIF, providers, local models, scan duration, and resuming.
 
 ## Coming soon
 
@@ -123,7 +123,7 @@ More explanations are on the way. Authoring one? Follow `explanations/_template.
 
 Shannon OSS is licensed under the [GNU Affero General Public License v3.0](https://github.com/KeygraphHQ/shannon/blob/main/LICENSE).
 
-Commercial and enterprise licensing is available for organizations that need different license terms, commercial support, private redistribution, managed-service use, or broader deployment options. This includes [Shannon Pro and Enterprise](/docs/explanations/keygraph-platform/). For commercial licensing, contact <shannon@keygraph.io>.
+Commercial and enterprise licensing is available for organizations that need different license terms, commercial support, private redistribution, managed-service use, or broader deployment options. This includes [Shannon Pro and Enterprise](/docs-cn/shannon/docs/explanations/keygraph-platform/). For commercial licensing, contact <shannon@keygraph.io>.
 
 ## Community office hours
 
@@ -196,7 +196,7 @@ Shannon 3.0 also runs a sixth exploit agent for findings that fall outside these
 
 Shannon follows a proof-by-exploitation model. Findings that cannot be demonstrated with a working proof of concept are not included in the final report.
 
-This reduces speculative noise, but it also means Shannon does not aim to report every possible security issue in a repository. It does not report on issues it cannot actively exploit, such as vulnerable third-party libraries, weak encryption algorithms, insecure configurations, and broad policy or static-analysis findings. Shannon 3.0 can also run optional security code analysis, but only findings it can exploit enter the pentest report. Broader static-analysis coverage is the focus of Agentic SAST on [Shannon Pro and Enterprise](/docs/explanations/keygraph-platform/).
+This reduces speculative noise, but it also means Shannon does not aim to report every possible security issue in a repository. It does not report on issues it cannot actively exploit, such as vulnerable third-party libraries, weak encryption algorithms, insecure configurations, and broad policy or static-analysis findings. Shannon 3.0 can also run optional security code analysis, but only findings it can exploit enter the pentest report. Broader static-analysis coverage is the focus of Agentic SAST on [Shannon Pro and Enterprise](/docs-cn/shannon/docs/explanations/keygraph-platform/).
 
 ## OWASP WSTG coverage
 
@@ -332,7 +332,7 @@ This is the full [OWASP Web Security Testing Guide](https://owasp.org/www-projec
 
 [Section titled “Beyond Shannon OSS”](#beyond-shannon-oss)
 
-For organizations that need broader static and organizational coverage, [Shannon Pro and Enterprise](/docs/explanations/keygraph-platform/) add Code Property Graph SAST, SCA with reachability, secrets scanning, black-box and grey-box testing, finding management, remediation, and verification.
+For organizations that need broader static and organizational coverage, [Shannon Pro and Enterprise](/docs-cn/shannon/docs/explanations/keygraph-platform/) add Code Property Graph SAST, SCA with reachability, secrets scanning, black-box and grey-box testing, finding management, remediation, and verification.
 
 # Editions
 
@@ -373,7 +373,7 @@ No source code? Use the [Blackbox Pentester](https://keygraph.io/agentic-blackbo
 | Findings management                   | Per-run PDF, Markdown, JSON, and SARIF 2.1.0, with SARIF upload to GitHub code scanning                                                                                                        | Same as Pro                                                                                                              | One record per vulnerability per repository across scans and scanners, with status history, auto-reopen, ownership, SLAs, dashboards, and audit evidence                          | Same as Pro                                                                                                                                                                                                                                                                                                                               |
 | Fix pull requests and retests         | Fix manually from the report, then re-run the scan to verify                                                                                                                                   | Same as Pro                                                                                                              | Fix pull requests for a developer to review and apply, verified by re-analysis and exploit replay without a full rescan                                                           | Same as Pro                                                                                                                                                                                                                                                                                                                               |
 | Ticketing                             | Not included                                                                                                                                                                                   | Same as Pro                                                                                                              | Two-way Jira sync                                                                                                                                                                 | Same as Pro                                                                                                                                                                                                                                                                                                                               |
-| CI/CD and source control              | [GitHub Action and GitLab CI/CD component](/docs/how-to/ci-cd/) for pull-request, release, and scheduled runs, with gates on `status: exploited`                                               | Same as Pro                                                                                                              | GitHub, GitLab, Azure DevOps, and Bitbucket with organization-wide policy and centrally managed integrations                                                                      | Same as Pro                                                                                                                                                                                                                                                                                                                               |
+| CI/CD and source control              | [GitHub Action and GitLab CI/CD component](/docs-cn/shannon/docs/how-to/ci-cd/) for pull-request, release, and scheduled runs, with gates on `status: exploited`                                               | Same as Pro                                                                                                              | GitHub, GitLab, Azure DevOps, and Bitbucket with organization-wide policy and centrally managed integrations                                                                      | Same as Pro                                                                                                                                                                                                                                                                                                                               |
 | Deployment and models                 | Runs locally or on a CI runner with BYOK to any Anthropic- or OpenAI-compatible endpoint or local model                                                                                        | Same as Pro                                                                                                              | Cloud-hosted and managed by Keygraph, in a US or EU region. BYOK: inference runs under your own model key and provider account                                                    | Deployed in your AWS, GCP, Azure, or on-premises environment, including fully air-gapped. Customer-hosted services and stored platform data remain inside your environment. Model requests go directly to the provider, private endpoint, gateway, or local model you configure. A model you host supports fully disconnected deployments |
 | Governance and compliance             | Not included                                                                                                                                                                                   | Same as Pro                                                                                                              | SSO via SAML 2.0 or OIDC with SCIM, RBAC, audit logs, SOC 2 Type II report under NDA, and a standard DPA                                                                          | Same as Pro, plus a custom SLA and a security patch SLA                                                                                                                                                                                                                                                                                   |
 | License and support                   | AGPL-3.0, community support on Discord                                                                                                                                                         | Community support on Discord, with no SLA or uptime commitment                                                           | Commercial license, with email and Slack support                                                                                                                                  | Commercial license, with a support engineer, 24x7 Severity 1 support, quarterly business reviews, and white-glove onboarding                                                                                                                                                                                                              |
@@ -382,9 +382,9 @@ No source code? Use the [Blackbox Pentester](https://keygraph.io/agentic-blackbo
 
 [Section titled “Learn more”](#learn-more)
 
-For a one-minute guide, see [Which edition do you need?](/docs/explanations/which-edition/). For where your model key lives and where model requests go in each edition, see [How Keygraph protects your model key](/docs/explanations/model-keys/).
+For a one-minute guide, see [Which edition do you need?](/docs-cn/shannon/docs/explanations/which-edition/). For where your model key lives and where model requests go in each edition, see [How Keygraph protects your model key](/docs-cn/shannon/docs/explanations/model-keys/).
 
-Read the [Shannon Pro and Enterprise overview](/docs/explanations/keygraph-platform/), see [pricing](https://keygraph.io/pricing), apply to the [Community Program](https://keygraph.io/community-program), book a [demo](https://cal.com/team/keygraph/keygraph-technical-demo), or contact <shannon@keygraph.io>.
+Read the [Shannon Pro and Enterprise overview](/docs-cn/shannon/docs/explanations/keygraph-platform/), see [pricing](https://keygraph.io/pricing), apply to the [Community Program](https://keygraph.io/community-program), book a [demo](https://cal.com/team/keygraph/keygraph-technical-demo), or contact <shannon@keygraph.io>.
 
 # FAQ
 
@@ -410,7 +410,7 @@ Yes, always. You provide the LLM credentials in every deployment, open source an
 
 Yes. Shannon emits SARIF 2.1.0, the OASIS standard format for static analysis results, alongside structured JSON. Any SARIF consumer reads it: code scanning services, vulnerability management platforms, security dashboards, and CI/CD pipelines. SARIF also lists findings Shannon couldn’t exploit, each marked with its status.
 
-It is written by default on exploit-mode scans. To opt out, set `report.sarif` to `"false"` in your configuration file. See [SARIF output](/docs/how-to/configuration/#sarif-output).
+It is written by default on exploit-mode scans. To opt out, set `report.sarif` to `"false"` in your configuration file. See [SARIF output](/docs-cn/shannon/docs/how-to/configuration/).
 
 ## Which AI providers does Shannon support?
 
@@ -418,7 +418,7 @@ It is written by default on exploit-mode scans. To opt out, set `report.sarif` t
 
 Anthropic, OpenAI, xAI, and AWS Bedrock are built in and configured directly by provider ID. xAI’s own API currently declines security workloads, so run Grok models through AWS Bedrock or Azure for now. Beyond those, Shannon runs on any provider in the Pi harness catalogue, named the same `<provider>:<model-id>` way.
 
-Any provider can be pointed at a proxy or LLM gateway through a [custom base URL](/docs/how-to/ai-providers/#custom-base-url), which overrides only the endpoint and keeps that provider’s API dialect. A model the catalogue does not carry, such as one a router or gateway serves under its own ID, or a self-hosted model, is described in a [custom model configuration](/docs/how-to/ai-providers/#custom-model-configuration) file and passed with `--models-config`. Shannon uses a single model setting throughout a pentest.
+Any provider can be pointed at a proxy or LLM gateway through a [custom base URL](/docs-cn/shannon/docs/how-to/ai-providers/), which overrides only the endpoint and keeps that provider’s API dialect. A model the catalogue does not carry, such as one a router or gateway serves under its own ID, or a self-hosted model, is described in a [custom model configuration](/docs-cn/shannon/docs/how-to/ai-providers/) file and passed with `--models-config`. Shannon uses a single model setting throughout a pentest.
 
 ## Can I run Shannon on a local or self-hosted model?
 
@@ -426,25 +426,25 @@ Any provider can be pointed at a proxy or LLM gateway through a [custom base URL
 
 Yes. Shannon works with local models served through Ollama, vLLM, or LM Studio, which expose an OpenAI-compatible endpoint, as well as routers such as OpenRouter and LLM gateways. Most self-hosted models are not in the harness catalogue, so describe them in a custom model configuration file passed with `--models-config`.
 
-Capability varies. The server and the model must both support tool calling, because Shannon runs every step as a tool call. A model that does not follow Shannon’s instructions or tool-use constraints reliably will produce weaker pentests than a frontier model, so take this path only if you know how your chosen model behaves. See [Local and self-hosted models](/docs/how-to/ai-providers/#local-and-self-hosted-models).
+Capability varies. The server and the model must both support tool calling, because Shannon runs every step as a tool call. A model that does not follow Shannon’s instructions or tool-use constraints reliably will produce weaker pentests than a frontier model, so take this path only if you know how your chosen model behaves. See [Local and self-hosted models](/docs-cn/shannon/docs/how-to/ai-providers/).
 
 ## Does Shannon actually exploit vulnerabilities, or just scan?
 
 [Section titled “Does Shannon actually exploit vulnerabilities, or just scan?”](#does-shannon-actually-exploit-vulnerabilities-or-just-scan)
 
-Shannon executes real exploits. It reports a finding only when it has produced a working proof-of-concept, and discards hypotheses it cannot prove. It is a pentester, not a passive scanner, so run it only against systems you are authorized to test, and never against production. See [Safety & Limitations](/docs/explanations/safety/).
+Shannon executes real exploits. It reports a finding only when it has produced a working proof-of-concept, and discards hypotheses it cannot prove. It is a pentester, not a passive scanner, so run it only against systems you are authorized to test, and never against production. See [Safety & Limitations](/docs-cn/shannon/docs/explanations/safety/).
 
 ## How long does a scan take?
 
 [Section titled “How long does a scan take?”](#how-long-does-a-scan-take)
 
-A full run typically takes a few hours, and longer on large repositories, slower models, or with [security code analysis](/docs/how-to/configuration/#security-code-analysis) enabled. Check progress with `status`, or tail the log with `logs`. See [Monitor progress](/docs/tutorials/quick-start/#monitor-progress).
+A full run typically takes a few hours, and longer on large repositories, slower models, or with [security code analysis](/docs-cn/shannon/docs/how-to/configuration/) enabled. Check progress with `status`, or tail the log with `logs`. See [Monitor progress](/docs-cn/shannon/docs/tutorials/quick-start/).
 
 ## Can I resume a scan that was interrupted?
 
 [Section titled “Can I resume a scan that was interrupted?”](#can-i-resume-a-scan-that-was-interrupted)
 
-Yes. Re-run `start` with the same URL and the same `-w` workspace name, and Shannon skips the agents that already completed. Use `scans` to find the name of an auto-named workspace. See [Workspaces & Resuming](/docs/how-to/workspaces/).
+Yes. Re-run `start` with the same URL and the same `-w` workspace name, and Shannon skips the agents that already completed. Use `scans` to find the name of an auto-named workspace. See [Workspaces & Resuming](/docs-cn/shannon/docs/how-to/workspaces/).
 
 # Introduction to Shannon
 
@@ -458,7 +458,7 @@ Shannon is an autonomous AI pentester developed by [Keygraph](https://keygraph.i
 
 Shannon analyzes your web application’s source code to identify potential attack vectors, then uses browser automation and command-line tools to execute real exploits against the running application and its APIs. Only vulnerabilities with a working proof-of-concept are included in the final report.
 
-**Shannon OSS**, documented here, is the open-source pentester you run yourself. Keygraph’s commercial editions, [Shannon Pro and Shannon Enterprise](https://keygraph.io/pricing), are powered by an enhanced, enterprise-grade version of the Shannon engine. See [Editions](/docs/explanations/editions/) for how they compare.
+**Shannon OSS**, documented here, is the open-source pentester you run yourself. Keygraph’s commercial editions, [Shannon Pro and Shannon Enterprise](https://keygraph.io/pricing), are powered by an enhanced, enterprise-grade version of the Shannon engine. See [Editions](/docs-cn/shannon/docs/explanations/editions/) for how they compare.
 
 ## Why Shannon exists
 
@@ -543,9 +543,9 @@ Each scan runs in an ephemeral Docker container with its own isolated workspace,
 * **OWASP-focused coverage**: targets exploitable Injection, XSS, SSRF, Broken Authentication, and Broken Authorization issues.
 * **Resumable workspaces**: resume interrupted runs without re-running completed agents.
 * **Live terminal experience**: simplifies scan setup and shows agent progress and results without exposing orchestration logs.
-* **Native CI/CD integrations**: the official [GitHub Action (`KeygraphHQ/shannon-action@v1`) and GitLab CI/CD component](/docs/how-to/ci-cd/) run pull-request, release, and scheduled pentests, and can fail a pipeline only on exploited findings at or above a severity you set.
+* **Native CI/CD integrations**: the official [GitHub Action (`KeygraphHQ/shannon-action@v1`) and GitLab CI/CD component](/docs-cn/shannon/docs/how-to/ci-cd/) run pull-request, release, and scheduled pentests, and can fail a pipeline only on exploited findings at or above a severity you set.
 * **Multi-format reports**: PDF and Markdown reports plus JSON and SARIF 2.1.0 (SARIF on by default for exploit runs). SARIF also lists findings Shannon couldn’t exploit, each marked with its status.
-* **Provider-agnostic and BYOK**: Anthropic, OpenAI, xAI (Grok through AWS Bedrock or Azure for now), AWS Bedrock, compatible gateways, and [local models](/docs/how-to/ai-providers/#local-and-self-hosted-models) served through Ollama, vLLM, or LM Studio.
+* **Provider-agnostic and BYOK**: Anthropic, OpenAI, xAI (Grok through AWS Bedrock or Azure for now), AWS Bedrock, compatible gateways, and [local models](/docs-cn/shannon/docs/how-to/ai-providers/) served through Ollama, vLLM, or LM Studio.
 * **Private by design**: runs in your infrastructure, stores results locally, and sends model requests directly to your chosen endpoint. A local endpoint keeps data inside your environment.
 * **Security code analysis**: optional multi-stage code analysis that feeds exploitation candidates into the pentest.
 
@@ -575,13 +575,13 @@ Older sample reports, added in the first commit of Shannon’s repository in Oct
 
 [Section titled “Before you begin”](#before-you-begin)
 
-Shannon actively executes exploits. Run it only against applications and environments you own or have explicit written authorization to test, and never against production systems. Read [Safety & Limitations](/docs/explanations/safety/) before your first run.
+Shannon actively executes exploits. Run it only against applications and environments you own or have explicit written authorization to test, and never against production systems. Read [Safety & Limitations](/docs-cn/shannon/docs/explanations/safety/) before your first run.
 
 ## Next steps
 
 [Section titled “Next steps”](#next-steps)
 
-Continue to the [Quick Start](/docs/tutorials/quick-start/) to run your first pentest.
+Continue to the [Quick Start](/docs-cn/shannon/docs/tutorials/quick-start/) to run your first pentest.
 
 # Shannon Pro and Enterprise
 
@@ -595,14 +595,14 @@ The Community Program is Pro at no cost for organizations that qualify. Every mo
 
 Every edition is BYOK: you bring your own model key and pay your provider directly. Shannon runs from your machine or CI runner, so with Shannon, Keygraph never receives your source or your model traffic. The Community Program and Pro are cloud-hosted and managed by Keygraph, in a US or EU region. Enterprise deploys inside your cloud or data center, including fully air-gapped.
 
-No source code? Use the [Blackbox Pentester](https://keygraph.io/agentic-blackbox-pentester). For a side-by-side table, see [Editions](/docs/explanations/editions/).
+No source code? Use the [Blackbox Pentester](https://keygraph.io/agentic-blackbox-pentester). For a side-by-side table, see [Editions](/docs-cn/shannon/docs/explanations/editions/).
 
 ## How it fits your pipeline
 
 [Section titled “How it fits your pipeline”](#how-it-fits-your-pipeline)
 
 1. Scans run on pull requests, releases, and a schedule against repositories in GitHub, GitLab, Azure DevOps, or Bitbucket.
-2. Pipelines can gate on the [Keygraph CLI](/docs/reference/keygraph-cli/)’s exit code in any CI. The console’s **Set up CI** generates the snippet for GitHub Actions, GitLab CI, Bitbucket Pipelines, CircleCI, Buildkite, Azure DevOps, AWS CodeBuild, Jenkins, Drone CI, Woodpecker, Travis CI, and TeamCity, plus a generic shell script for any other runner. Once you set the policy to enforce, critical and high findings from SAST, SCA, secrets scans, and pentests fail the build. The default is warn-only.
+2. Pipelines can gate on the [Keygraph CLI](/docs-cn/shannon/docs/reference/keygraph-cli/)’s exit code in any CI. The console’s **Set up CI** generates the snippet for GitHub Actions, GitLab CI, Bitbucket Pipelines, CircleCI, Buildkite, Azure DevOps, AWS CodeBuild, Jenkins, Drone CI, Woodpecker, Travis CI, and TeamCity, plus a generic shell script for any other runner. Once you set the policy to enforce, critical and high findings from SAST, SCA, secrets scans, and pentests fail the build. The default is warn-only.
 3. Findings from every scanner and every run land as one record per vulnerability per repository, with an owner and an SLA. The same finding across ten runs is one record, not ten alerts.
 4. From a finding, Keygraph opens a fix pull request into your normal review flow, for a developer to review and apply.
 5. Verification confirms the fix against the changed code and the original exploit. No full rescan is required.
@@ -671,7 +671,7 @@ Model access is BYOK and bring-your-own-model in every edition. Route workloads 
 
 LiteLLM 1.107.0 was compromised
 
-LiteLLM 1.107.0 and four of its Docker tags shipped credential-stealing malware on 21 October 2026. Shannon and Keygraph don’t include LiteLLM. If you run a LiteLLM gateway, see the [security note](/docs/how-to/ai-providers/#custom-base-url) for the affected tags, the time windows, and what to rotate.
+LiteLLM 1.107.0 and four of its Docker tags shipped credential-stealing malware on 21 October 2026. Shannon and Keygraph don’t include LiteLLM. If you run a LiteLLM gateway, see the [security note](/docs-cn/shannon/docs/how-to/ai-providers/) for the affected tags, the time windows, and what to rotate.
 
 Access control, in the Community Program, Pro, and Enterprise: SAML/OIDC SSO, SCIM, roles with repository-scoped visibility (RBAC, plus attribute and relationship rules where needed), a full audit log, and scoped API keys.
 
@@ -720,7 +720,7 @@ In CI, the key lives in your platform’s secret store:
 
 * **GitHub Actions:** store the key as a repository or environment secret and pass the Action a secret reference, never a literal. Run the workflow from a private repository, and keep the key off workflows triggered by pull requests from forks.
 * **GitLab CI:** store the key as a masked CI/CD variable.
-* **Any other CI:** keep the key in your CI’s secret store and expose it to the job as `SHANNON_AI_API_KEY`, then run Shannon headlessly from the CLI on a runner with Docker and Docker Compose v2 that can reach staging. See [Other CI systems](/docs/how-to/ci-cd/#other-ci-systems).
+* **Any other CI:** keep the key in your CI’s secret store and expose it to the job as `SHANNON_AI_API_KEY`, then run Shannon headlessly from the CLI on a runner with Docker and Docker Compose v2 that can reach staging. See [Other CI systems](/docs-cn/shannon/docs/how-to/ci-cd/).
 
 Model requests go only to the provider or endpoint you configured, and attack traffic goes only to the target you name. The runner also downloads Shannon itself (the npm package and its Docker images) and a model catalogue from pi.dev. Model requests carry source and application context, so point Shannon at a model you host to keep that context inside your network too.
 
@@ -802,8 +802,8 @@ Shannon OSS or Enterprise with a model you host. Enterprise can also reach your 
 
 [Section titled “Next”](#next)
 
-* [Configure your AI provider](/docs/how-to/ai-providers/)
-* [Which edition do you need?](/docs/explanations/which-edition/)
+* [Configure your AI provider](/docs-cn/shannon/docs/how-to/ai-providers/)
+* [Which edition do you need?](/docs-cn/shannon/docs/explanations/which-edition/)
 * [Code security posture](https://keygraph.io/code-security-posture)
 * [Book a technical demo](https://cal.com/team/keygraph/keygraph-technical-demo)
 
@@ -847,7 +847,7 @@ Potential mutative effects include:
 [Section titled “LLM and automation caveats”](#llm-and-automation-caveats)
 
 * **Verification is required.** Shannon uses a proof-by-exploitation methodology, but final reports can still contain weakly supported or incorrect details. Human review is essential.
-* **Model support.** Shannon is provider-agnostic. Anthropic, OpenAI, xAI, and AWS Bedrock are built in, and any other provider in the Pi harness catalogue, compatible LLM gateways, and local models served by Ollama, vLLM, or LM Studio also work (see [AI Providers](/docs/how-to/ai-providers/)). xAI’s own API currently declines security workloads, so run Grok models through AWS Bedrock or Azure for now. Results vary by model. A model that does not follow Shannon’s instructions or tool-use constraints reliably may produce incomplete, inaccurate, or unstable runs.
+* **Model support.** Shannon is provider-agnostic. Anthropic, OpenAI, xAI, and AWS Bedrock are built in, and any other provider in the Pi harness catalogue, compatible LLM gateways, and local models served by Ollama, vLLM, or LM Studio also work (see [AI Providers](/docs-cn/shannon/docs/how-to/ai-providers/)). xAI’s own API currently declines security workloads, so run Grok models through AWS Bedrock or Azure for now. Results vary by model. A model that does not follow Shannon’s instructions or tool-use constraints reliably may produce incomplete, inaccurate, or unstable runs.
 * **Prompt injection risk.** Do not point Shannon at untrusted or adversarial codebases. AI-powered tools that read source code can be influenced by malicious repository content.
 
 ## Scope of analysis
@@ -864,7 +864,7 @@ Shannon currently targets exploitable vulnerabilities in these classes:
 
 Shannon’s proof-by-exploitation model means it does not report issues it cannot actively exploit, such as many vulnerable-dependency, insecure-configuration, or broad-policy findings.
 
-For broader coverage, [Shannon Pro and Enterprise](/docs/explanations/keygraph-platform/) add black-box and white-box agentic pentesting, graph-based static analysis, SCA reachability, secrets detection, business logic testing, remediation workflows, SLA tracking, and reporting dashboards.
+For broader coverage, [Shannon Pro and Enterprise](/docs-cn/shannon/docs/explanations/keygraph-platform/) add black-box and white-box agentic pentesting, graph-based static analysis, SCA reachability, secrets detection, business logic testing, remediation workflows, SLA tracking, and reporting dashboards.
 
 ## Cost and performance
 
@@ -872,7 +872,7 @@ For broader coverage, [Shannon Pro and Enterprise](/docs/explanations/keygraph-p
 
 A full test run typically takes a few hours. LLM API costs vary by model pricing, target complexity, selected provider, and concurrency. Enabling security code analysis adds model time and cost.
 
-If you use subscription-based model access, see [Subscriptions](/docs/how-to/ai-providers/#subscriptions) in AI Providers for the supported plans.
+If you use subscription-based model access, see [Subscriptions](/docs-cn/shannon/docs/how-to/ai-providers/) in AI Providers for the supported plans.
 
 # Which Keygraph edition do you need?
 
@@ -884,7 +884,7 @@ Every Keygraph edition includes a pentester that attacks your running web app or
 
 [Section titled “Pick in one minute”](#pick-in-one-minute)
 
-* **You have a web app, its source, and a staging URL, and you want to start today:** [Shannon](/docs/). Docker, Node.js, your own model key, and no account.
+* **You have a web app, its source, and a staging URL, and you want to start today:** [Shannon](/docs-cn/shannon/docs/). Docker, Node.js, your own model key, and no account.
 * **You are a U.S. 501(c)(3) nonprofit, or a seed or pre-Series-A startup with 20 or fewer active developers:** the [Community Program](https://keygraph.io/community-program). Full Pro, every module, $0 in cloud service fees.
 * **You want every repository covered on every pull request, with one findings queue and fix pull requests:** [Pro](https://keygraph.io/pricing), $50 per active developer per month.
 * **Your code and findings must be stored inside your own environment, and model requests may go only to an endpoint you choose:** [Enterprise](https://keygraph.io/enterprise), self-hosted or fully air-gapped.
@@ -974,7 +974,7 @@ The program is cloud-hosted only, with EU data residency on request. [Apply here
 
 [Section titled “Your model, your key, in every edition”](#your-model-your-key-in-every-edition)
 
-Every edition is BYOK. You bring your own Anthropic, OpenAI, or AWS Bedrock account (Shannon also offers xAI, with Grok through AWS Bedrock or Azure for now), and you pay your provider directly. In Pro and the Community Program, model requests run through Keygraph’s LLM gateway under your key. Shannon OSS and Enterprise send them only to the endpoint you configure, which can also be an OpenAI- or Anthropic-compatible gateway you run, or a model you host on an OpenAI-compatible server with tool calling, such as Ollama, vLLM, or LM Studio. Keygraph never uses your code or findings to train a model. [How Keygraph protects your model key](/docs/explanations/model-keys/) covers each path in detail.
+Every edition is BYOK. You bring your own Anthropic, OpenAI, or AWS Bedrock account (Shannon also offers xAI, with Grok through AWS Bedrock or Azure for now), and you pay your provider directly. In Pro and the Community Program, model requests run through Keygraph’s LLM gateway under your key. Shannon OSS and Enterprise send them only to the endpoint you configure, which can also be an OpenAI- or Anthropic-compatible gateway you run, or a model you host on an OpenAI-compatible server with tool calling, such as Ollama, vLLM, or LM Studio. Keygraph never uses your code or findings to train a model. [How Keygraph protects your model key](/docs-cn/shannon/docs/explanations/model-keys/) covers each path in detail.
 
 ## FAQ
 
@@ -1020,8 +1020,8 @@ Yes, in every edition. Inference runs under your own key and provider account, s
 
 [Section titled “Next”](#next)
 
-* [Compare the editions in detail](/docs/explanations/editions/)
-* [Run Shannon on your own app](/docs/)
+* [Compare the editions in detail](/docs-cn/shannon/docs/explanations/editions/)
+* [Run Shannon on your own app](/docs-cn/shannon/docs/)
 * [See Shannon’s public benchmark, with costs and misses](https://keygraph.io/shannon-benchmark)
 * [See pricing](https://keygraph.io/pricing)
 * [Apply to the Community Program](https://keygraph.io/community-program)
@@ -1031,33 +1031,33 @@ Yes, in every edition. Inference runs under your own key and provider account, s
 
 > Task-focused recipes for operating Keygraph and Shannon.
 
-How-to guides are **task-oriented**: each one solves a single real problem for someone who already knows the basics. No teaching narrative, just the steps. New to Keygraph? Start with [Tutorials](/docs/tutorials/).
+How-to guides are **task-oriented**: each one solves a single real problem for someone who already knows the basics. No teaching narrative, just the steps. New to Keygraph? Start with [Tutorials](/docs-cn/shannon/docs/tutorials/).
 
 ## Available guides
 
 [Section titled “Available guides”](#available-guides)
 
-* **[Build from source and CLI](/docs/how-to/source-build/)**: run Shannon from a local clone, with the common commands and output paths.
+* **[Build from source and CLI](/docs-cn/shannon/docs/how-to/source-build/)**: run Shannon from a local clone, with the common commands and output paths.
 
-* **[Configuration](/docs/how-to/configuration/)**: scope a scan, set rules of engagement, turn on security code analysis, and filter the report.
+* **[Configuration](/docs-cn/shannon/docs/how-to/configuration/)**: scope a scan, set rules of engagement, turn on security code analysis, and filter the report.
 
-* **[Authenticated testing](/docs/how-to/authenticated-testing/)**: describe a login flow so Shannon can test behind authentication.
+* **[Authenticated testing](/docs-cn/shannon/docs/how-to/authenticated-testing/)**: describe a login flow so Shannon can test behind authentication.
 
-* **[Check your login](/docs/how-to/check-login/)**: confirm Shannon can sign in with `--validate-auth`, find where a failed login broke, then scan the pages behind it.
+* **[Check your login](/docs-cn/shannon/docs/how-to/check-login/)**: confirm Shannon can sign in with `--validate-auth`, find where a failed login broke, then scan the pages behind it.
 
-* **[AI providers](/docs/how-to/ai-providers/)**: bring your own model key for Anthropic, OpenAI, xAI, AWS Bedrock, any Pi-catalogue provider, a custom LLM gateway, or a local model.
+* **[AI providers](/docs-cn/shannon/docs/how-to/ai-providers/)**: bring your own model key for Anthropic, OpenAI, xAI, AWS Bedrock, any Pi-catalogue provider, a custom LLM gateway, or a local model.
 
-* **[Run Shannon through your company’s LLM gateway](/docs/how-to/llm-gateway/)**: route model requests through your gateway, pass the cyber-access check, and reach the gateway from the scan container.
+* **[Run Shannon through your company’s LLM gateway](/docs-cn/shannon/docs/how-to/llm-gateway/)**: route model requests through your gateway, pass the cyber-access check, and reach the gateway from the scan container.
 
-* **[Pull Shannon’s images from an internal registry](/docs/how-to/internal-registry/)**: run Shannon on hosts that can’t reach Docker Hub by copying its images to your company’s registry.
+* **[Pull Shannon’s images from an internal registry](/docs-cn/shannon/docs/how-to/internal-registry/)**: run Shannon on hosts that can’t reach Docker Hub by copying its images to your company’s registry.
 
-* **[Platforms and networking](/docs/how-to/platforms/)**: run on Windows, Linux, or macOS, and reach a local target from the worker.
+* **[Platforms and networking](/docs-cn/shannon/docs/how-to/platforms/)**: run on Windows, Linux, or macOS, and reach a local target from the worker.
 
-* **[Workspaces and resuming](/docs/how-to/workspaces/)**: resume an interrupted run without repeating completed work.
+* **[Workspaces and resuming](/docs-cn/shannon/docs/how-to/workspaces/)**: resume an interrupted run without repeating completed work.
 
-* **[CI/CD integrations](/docs/how-to/ci-cd/)**: run pull-request, release, and scheduled pentests with the GitHub Action or GitLab component, and gate on exploited findings.
+* **[CI/CD integrations](/docs-cn/shannon/docs/how-to/ci-cd/)**: run pull-request, release, and scheduled pentests with the GitHub Action or GitLab component, and gate on exploited findings.
 
-* **[Verify that your PHP upgrade landed](/docs/how-to/verify-php-upgrade/)**: run the experimental php2shell exposure check against an authorized staging PHP server and interpret its result.
+* **[Verify that your PHP upgrade landed](/docs-cn/shannon/docs/how-to/verify-php-upgrade/)**: run the experimental php2shell exposure check against an authorized staging PHP server and interpret its result.
 
 ## Coming soon
 
@@ -1248,7 +1248,7 @@ Run `npx @keygraph/shannon@latest setup` and select **Custom Base URL**, or set 
 
 The model ID must still resolve in the harness catalogue. A gateway that serves a model under its own name needs that name described in a custom model configuration file.
 
-For a company gateway, including the request field it must pass through and how the scan container reaches it, see [Run Shannon through your company’s LLM gateway](/docs/how-to/llm-gateway/).
+For a company gateway, including the request field it must pass through and how the scan container reaches it, see [Run Shannon through your company’s LLM gateway](/docs-cn/shannon/docs/how-to/llm-gateway/).
 
 ## Local and self-hosted models
 
@@ -1384,7 +1384,7 @@ In `~/.shannon/config.toml`, the `[models]` section and `bedrock.use` are gone, 
 
 To test areas of an application that require a login, describe the authentication flow in your configuration file. Shannon runs the flow at scan start and reuses the authenticated session for the rest of the run.
 
-This page focuses on writing the `authentication` block. For the surrounding configuration file, see the [Configuration guide](/docs/how-to/configuration/).
+This page focuses on writing the `authentication` block. For the surrounding configuration file, see the [Configuration guide](/docs-cn/shannon/docs/how-to/configuration/).
 
 ## The authentication block
 
@@ -1493,7 +1493,7 @@ To confirm your login flow works before committing to a full scan, add `--valida
 npx @keygraph/shannon@latest start -u https://your-app.com -r /path/to/repo -c config.yaml --validate-auth
 ```
 
-The run performs preflight and the login check, then stops. The check can sign in more than once, so read [Check your login](/docs/how-to/check-login/) before you point it at an account that locks. No pentest, reconciliation, or report is produced. It requires an `authentication` block in the config.
+The run performs preflight and the login check, then stops. The check can sign in more than once, so read [Check your login](/docs-cn/shannon/docs/how-to/check-login/) before you point it at an account that locks. No pentest, reconciliation, or report is produced. It requires an `authentication` block in the config.
 
 # Check your login before an authenticated scan
 
@@ -1501,11 +1501,11 @@ The run performs preflight and the login check, then stops. The check can sign i
 
 To check that Shannon can sign in to your app before you run an authenticated scan, add `--validate-auth` to `start`. Shannon runs its preflight checks, signs in with the account in your config using a real, headless Chromium browser, and stops. It runs no pentest and writes no report.
 
-This page covers running the check, reading the result, fixing a login that fails, and then scanning the pages behind it. To write the `authentication` block itself, start with [Authenticated Testing](/docs/how-to/authenticated-testing/).
+This page covers running the check, reading the result, fixing a login that fails, and then scanning the pages behind it. To write the `authentication` block itself, start with [Authenticated Testing](/docs-cn/shannon/docs/how-to/authenticated-testing/).
 
 Authorized use only
 
-Shannon actively executes exploits. Run it only against applications and environments you own or have explicit written authorization to test, and never against production systems. See [Safety & Limitations](/docs/explanations/safety/).
+Shannon actively executes exploits. Run it only against applications and environments you own or have explicit written authorization to test, and never against production systems. See [Safety & Limitations](/docs-cn/shannon/docs/explanations/safety/).
 
 ## Before you start
 
@@ -1513,9 +1513,9 @@ Shannon actively executes exploits. Run it only against applications and environ
 
 You need:
 
-* **Docker** running, with Docker Compose v2, and **Node.js 22 or later** for `npx`. See the [Quick Start](/docs/tutorials/quick-start/).
+* **Docker** running, with Docker Compose v2, and **Node.js 22 or later** for `npx`. See the [Quick Start](/docs-cn/shannon/docs/tutorials/quick-start/).
 * **Shannon set up with your model**: `npx @keygraph/shannon@latest setup`. The check sends a test request to your model before it signs in, so a bad key fails here too.
-* **The app’s source code** on disk, and a **running staging or development copy** of the app that Shannon can reach. For an app on your own machine, see [Testing local applications](/docs/how-to/platforms/#testing-local-applications).
+* **The app’s source code** on disk, and a **running staging or development copy** of the app that Shannon can reach. For an app on your own machine, see [Testing local applications](/docs-cn/shannon/docs/how-to/platforms/).
 * **One test account** with data you can afford to lose. A config holds one account, so check and scan each role in its own run.
 * **A config file** with an `authentication` block, saved outside your repository (see [Keep credentials private](#keep-credentials-private)).
 
@@ -1550,7 +1550,7 @@ Three rules for the config:
 * **Fill in `success_condition` with a page only a signed-in user can reach.** The config requires one. Use `url_contains`, `url_equals_exactly`, or `element_present`, the three types Shannon’s login steps describe. The schema also accepts `text_contains`, but the login steps don’t describe it, so avoid it.
 * **Keep `<`, `>`, `../`, `data:`, `file:`, and `javascript:` out of `login_url`, `username`, and every `login_flow` step** (and out of `rules_of_engagement`). Shannon rejects a config that contains them before the check starts.
 
-For two-factor codes, see [Time-based codes (TOTP)](#time-based-codes-totp). For magic links and email codes, add `credentials.email_login` as shown in [Authenticated Testing](/docs/how-to/authenticated-testing/#email-based-login-magic-links-and-email-otp).
+For two-factor codes, see [Time-based codes (TOTP)](#time-based-codes-totp). For magic links and email codes, add `credentials.email_login` as shown in [Authenticated Testing](/docs-cn/shannon/docs/how-to/authenticated-testing/).
 
 ## Run the check
 
@@ -1574,7 +1574,7 @@ What the check does:
 2. **Login.** A browser agent follows your `login_flow`, then checks that the page shows a signed-in user, not a login screen or an error. On success it saves the browser session, and Shannon confirms the session was saved.
 3. **Stop.** Shannon deletes the saved session when the run ends. No pentest, no report.
 
-The check uses your model, so it costs model usage. The summary at the end shows how much on its `Total Cost:` line. It does not run the cyber-access check that a full scan runs, so run [`--validate-model`](/docs/how-to/ai-providers/#cyber-safeguards-do-this-before-your-first-scan) as well before your first scan.
+The check uses your model, so it costs model usage. The summary at the end shows how much on its `Total Cost:` line. It does not run the cyber-access check that a full scan runs, so run [`--validate-model`](/docs-cn/shannon/docs/how-to/ai-providers/) as well before your first scan.
 
 **A check can sign in more than once.** The browser agent is told to stop at the first rejected field, but the login steps it follows also allow one retry of the whole flow when the success check fails. If the browser step crashes or ends without a verdict, Shannon runs it again, up to 3 attempts in all. A login the app rejected is not run again. The full scan then signs in again and tests your login and session handling. Exempt the test account from lockout and rate limits if you can, or use an account you can unlock.
 
@@ -1755,7 +1755,7 @@ rules:
 
 [Section titled “Next”](#next)
 
-For every field the `authentication` block accepts, see [Authenticated Testing](/docs/how-to/authenticated-testing/). For the rest of the config file, see [Configuration](/docs/how-to/configuration/). To resume or clean up a run, see [Workspaces & Resuming](/docs/how-to/workspaces/).
+For every field the `authentication` block accepts, see [Authenticated Testing](/docs-cn/shannon/docs/how-to/authenticated-testing/). For the rest of the config file, see [Configuration](/docs-cn/shannon/docs/how-to/configuration/). To resume or clean up a run, see [Workspaces & Resuming](/docs-cn/shannon/docs/how-to/workspaces/).
 
 # CI/CD Integrations
 
@@ -1772,7 +1772,7 @@ Shannon runs continuously against deployed staging and development environments 
 
 Staging only
 
-Point CI scans at a staging or development environment with disposable data, never production. Shannon executes real exploits. See [Safety & Limitations](/docs/explanations/safety/).
+Point CI scans at a staging or development environment with disposable data, never production. Shannon executes real exploits. See [Safety & Limitations](/docs-cn/shannon/docs/explanations/safety/).
 
 ## Add Shannon to a pipeline
 
@@ -1873,7 +1873,7 @@ Both integrations take the same core inputs:
 | ---------------------------------------- | ----------------------------- | ------------------------------------------------------------------------------------------------------------ |
 | `url`                                    | required                      | Target URL of the running staging or development environment.                                                |
 | `repo`                                   | checked-out workspace         | Source repository to analyze.                                                                                |
-| `config`                                 |                               | Path to a Shannon [configuration file](/docs/how-to/configuration/) (authentication, scope, report options). |
+| `config`                                 |                               | Path to a Shannon [configuration file](/docs-cn/shannon/docs/how-to/configuration/) (authentication, scope, report options). |
 | `workspace`                              | run or pipeline ID            | Named workspace. Set a stable value to resume a scan across runs.                                            |
 | `model`                                  | `anthropic:claude-sonnet-4-6` | `<provider>:<model-id>`, as in `SHANNON_AI_MODEL`.                                                           |
 | `api-key`                                |                               | Provider API key. Always pass a secret or variable reference, never a literal.                               |
@@ -1887,7 +1887,7 @@ Both integrations take the same core inputs:
 
 Shannon version
 
-Both integrations default to Shannon 3.0.0. Set `version` to run a later release, which adds features such as the network-refreshed model catalogue, custom model configuration files, and `--validate-model`. Shannon 3.0.0 also checks models against the catalogue bundled with it, which predates `gpt-6-sol` and `grok-4.7`. On 3.0.0, use a model it ships with, such as `anthropic:claude-sonnet-4-6` (the Action’s default) or `openai:gpt-5.6-sol`. Don’t use a direct xAI model there: xAI’s own API currently declines security workloads, and 3.0.0 has no cyber-access check before the scan, so a refusal fails the run partway through. The `openai-format` input applies only to Shannon 3.0.x; from 3.1, an `openai:` gateway always speaks the Responses API. See [Upgrading from earlier versions](/docs/how-to/ai-providers/#upgrading-from-earlier-versions).
+Both integrations default to Shannon 3.0.0. Set `version` to run a later release, which adds features such as the network-refreshed model catalogue, custom model configuration files, and `--validate-model`. Shannon 3.0.0 also checks models against the catalogue bundled with it, which predates `gpt-6-sol` and `grok-4.7`. On 3.0.0, use a model it ships with, such as `anthropic:claude-sonnet-4-6` (the Action’s default) or `openai:gpt-5.6-sol`. Don’t use a direct xAI model there: xAI’s own API currently declines security workloads, and 3.0.0 has no cyber-access check before the scan, so a refusal fails the run partway through. The `openai-format` input applies only to Shannon 3.0.x; from 3.1, an `openai:` gateway always speaks the Responses API. See [Upgrading from earlier versions](/docs-cn/shannon/docs/how-to/ai-providers/).
 
 The integrations expose the workspace directory and report paths for downstream steps: the `workspace-dir`, `report-pdf`, `report-md`, and `sarif` outputs on GitHub, and the `SHANNON_WORKSPACE_DIR`, `SHANNON_REPORT_PDF`, `SHANNON_REPORT_MD`, and `SHANNON_SARIF` dotenv variables on GitLab.
 
@@ -1909,11 +1909,11 @@ npx @keygraph/shannon@latest start -u "$STAGING_URL" -r . --follow
 
 [Section titled “Related”](#related)
 
-* Tutorial: [Run Shannon every week in CI](/docs/tutorials/ci-weekly-scan/)
-* How-to: [Protect your model key when running Shannon in GitHub Actions](/docs/how-to/github-actions-model-key/)
-* Reference: [CLI commands](/docs/reference/cli/)
-* How-to: [Configuration](/docs/how-to/configuration/)
-* Explanation: [Safety & Limitations](/docs/explanations/safety/)
+* Tutorial: [Run Shannon every week in CI](/docs-cn/shannon/docs/tutorials/ci-weekly-scan/)
+* How-to: [Protect your model key when running Shannon in GitHub Actions](/docs-cn/shannon/docs/how-to/github-actions-model-key/)
+* Reference: [CLI commands](/docs-cn/shannon/docs/reference/cli/)
+* How-to: [Configuration](/docs-cn/shannon/docs/how-to/configuration/)
+* Explanation: [Safety & Limitations](/docs-cn/shannon/docs/explanations/safety/)
 
 # Configuration
 
@@ -1921,7 +1921,7 @@ npx @keygraph/shannon@latest start -u "$STAGING_URL" -r . --follow
 
 Shannon can run without a configuration file, but configuration enables authenticated testing, scope guidance, rules of engagement, optional security code analysis, report filtering, and SARIF output.
 
-For the full field-by-field reference, see the [Configuration Schema](/docs/reference/configuration-schema/). For login flows specifically, see [Authenticated Testing](/docs/how-to/authenticated-testing/).
+For the full field-by-field reference, see the [Configuration Schema](/docs-cn/shannon/docs/reference/configuration-schema/). For login flows specifically, see [Authenticated Testing](/docs-cn/shannon/docs/how-to/authenticated-testing/).
 
 ## Credential precedence
 
@@ -2099,7 +2099,7 @@ The log is written only for exploitative runs, and `sarif` is ignored when `expl
 
 [Section titled “Subscription plans”](#subscription-plans)
 
-Shannon can run on a ChatGPT Plus or Pro (Codex) subscription with `SHANNON_USE_PI_AUTH=1`. An xAI (Grok) subscription stops at startup for now, because xAI declines security workloads. See [AI Providers](/docs/how-to/ai-providers/#subscriptions).
+Shannon can run on a ChatGPT Plus or Pro (Codex) subscription with `SHANNON_USE_PI_AUTH=1`. An xAI (Grok) subscription stops at startup for now, because xAI declines security workloads. See [AI Providers](/docs-cn/shannon/docs/how-to/ai-providers/).
 
 # Protect your model key when running Shannon in GitHub Actions
 
@@ -2111,7 +2111,7 @@ Shannon’s agents read the source and run tools inside the worker, and the work
 
 Authorized use only
 
-Shannon actively executes exploits. Run it only against applications and environments you own or have explicit written authorization to test, and never against production systems. See [Safety & Limitations](/docs/explanations/safety/).
+Shannon actively executes exploits. Run it only against applications and environments you own or have explicit written authorization to test, and never against production systems. See [Safety & Limitations](/docs-cn/shannon/docs/explanations/safety/).
 
 ## Why review matters
 
@@ -2183,7 +2183,7 @@ Keep a few things in mind:
 2. **Use a runner that is discarded after the job.** GitHub-hosted runners are. If a scan needs more than the 6 hours a GitHub-hosted runner allows, use an ephemeral self-hosted runner that takes one job and is then discarded. A persistent self-hosted runner keeps state between jobs, so whatever an approved scan leaves behind reaches the next job.
 3. **Keep the action’s default Shannon version and model.** The action runs Shannon 3.0.0 with `anthropic:claude-sonnet-4-6`. Because the action is pinned to a commit, that default can’t change under you. Shannon 3.0.0 checks models against the catalogue bundled with it, so if you set `model`, use one it ships with, such as `openai:gpt-5.6-sol`. Don’t use a direct xAI model: xAI’s own API currently declines security workloads.
 4. **An authenticated scan needs a login config.** Write it at runtime from protected test credentials, and pass its path in the action’s `config` input ([login configuration](https://github.com/KeygraphHQ/shannon/blob/v3.0.0/docs/configuration.md#writing-login-flow)). Keep passwords out of the repository. The run artifact (`shannon-run-<workspace>`) holds Shannon’s whole workspace, logs included, and leaves out only the saved login session. The logs can contain the test password, and anyone with read access to the repository can download the artifact, so check it before you share it.
-5. **Complete your provider’s cyber safeguards step before the first scan.** Anthropic and OpenAI apply real-time safeguards to security workloads ([Cyber safeguards](/docs/how-to/ai-providers/#cyber-safeguards-do-this-before-your-first-scan)). For an OpenAI key, your OpenAI organization must be approved for cyber use: apply at [chatgpt.com/cyber](https://chatgpt.com/cyber). Shannon 3.0.0 doesn’t check this before the scan starts, so a refusal fails the run partway through.
+5. **Complete your provider’s cyber safeguards step before the first scan.** Anthropic and OpenAI apply real-time safeguards to security workloads ([Cyber safeguards](/docs-cn/shannon/docs/how-to/ai-providers/)). For an OpenAI key, your OpenAI organization must be approved for cyber use: apply at [chatgpt.com/cyber](https://chatgpt.com/cyber). Shannon 3.0.0 doesn’t check this before the scan starts, so a refusal fails the run partway through.
 
 ## Keep fork settings restrictive
 
@@ -2251,9 +2251,9 @@ Create a model key for this workflow only. Put it in its own workspace or projec
 
 [Section titled “Next”](#next)
 
-* Gate merges on exploited findings with `fail-on-severity`: see [CI/CD integrations](/docs/how-to/ci-cd/). Read the findings Shannon couldn’t fully exploit too: `fail-on-severity` counts only exploited ones.
-* To set up a weekly scan from scratch, follow [Run Shannon every week in CI](/docs/tutorials/ci-weekly-scan/).
-* In Shannon Pro, scan and pentest workers never see your model key: Keygraph’s LLM gateway makes the model calls under your key. In Shannon Enterprise, the key stays in your own environment. See [Where your model keys live](/docs/explanations/model-keys/).
+* Gate merges on exploited findings with `fail-on-severity`: see [CI/CD integrations](/docs-cn/shannon/docs/how-to/ci-cd/). Read the findings Shannon couldn’t fully exploit too: `fail-on-severity` counts only exploited ones.
+* To set up a weekly scan from scratch, follow [Run Shannon every week in CI](/docs-cn/shannon/docs/tutorials/ci-weekly-scan/).
+* In Shannon Pro, scan and pentest workers never see your model key: Keygraph’s LLM gateway makes the model calls under your key. In Shannon Enterprise, the key stays in your own environment. See [Where your model keys live](/docs-cn/shannon/docs/explanations/model-keys/).
 
 # Pull Shannon's images from an internal registry
 
@@ -2339,15 +2339,15 @@ tar -xzOf keygraph-shannon-3.7.0.tgz package/infra/compose.yml | grep image:
 
 [Section titled “Related”](#related)
 
-* How-to: [Run Shannon through your company’s LLM gateway](/docs/how-to/llm-gateway/)
-* How-to: [Platforms & Networking](/docs/how-to/platforms/)
-* How-to: [CI/CD integrations](/docs/how-to/ci-cd/)
+* How-to: [Run Shannon through your company’s LLM gateway](/docs-cn/shannon/docs/how-to/llm-gateway/)
+* How-to: [Platforms & Networking](/docs-cn/shannon/docs/how-to/platforms/)
+* How-to: [CI/CD integrations](/docs-cn/shannon/docs/how-to/ci-cd/)
 
 # Run Shannon through your company's LLM gateway
 
 > Send Shannon's model requests through your company's LLM gateway with SHANNON_AI_BASE_URL, and check that the gateway speaks the right API and passes through what Shannon sends.
 
-Shannon is not tied to Anthropic: it runs on Anthropic, OpenAI, xAI, AWS Bedrock, and other providers in the Pi harness catalogue. Set `SHANNON_AI_BASE_URL` and Shannon sends its model requests to your company’s LLM gateway instead of the provider’s public endpoint. This page is the checklist for that setup: which API your gateway must speak, what it must pass through, how to check it before a full scan, and how the scan container reaches it. The basic settings are under [Custom base URL](/docs/how-to/ai-providers/#custom-base-url) on the AI providers page.
+Shannon is not tied to Anthropic: it runs on Anthropic, OpenAI, xAI, AWS Bedrock, and other providers in the Pi harness catalogue. Set `SHANNON_AI_BASE_URL` and Shannon sends its model requests to your company’s LLM gateway instead of the provider’s public endpoint. This page is the checklist for that setup: which API your gateway must speak, what it must pass through, how to check it before a full scan, and how the scan container reaches it. The basic settings are under [Custom base URL](/docs-cn/shannon/docs/how-to/ai-providers/) on the AI providers page.
 
 This guide covers gateways that speak Anthropic Messages, OpenAI Responses, or OpenAI Chat Completions.
 
@@ -2370,7 +2370,7 @@ You need:
 * A key the gateway accepts.
 * The model ID the gateway expects.
 
-Your gateway sees everything Shannon sends the model: your source code, responses from the target, and, on [authenticated scans](/docs/how-to/authenticated-testing/), the test account’s login details. Treat its request logs as sensitive. If your gateway applies its own content filters, expect exploit plans and attack payloads in the requests, since a pentest needs them. A filter that blocks them can stop the scan.
+Your gateway sees everything Shannon sends the model: your source code, responses from the target, and, on [authenticated scans](/docs-cn/shannon/docs/how-to/authenticated-testing/), the test account’s login details. Treat its request logs as sensitive. If your gateway applies its own content filters, expect exploit plans and attack payloads in the requests, since a pentest needs them. A filter that blocks them can stop the scan.
 
 ## Step 1. Match the provider prefix to your gateway’s API
 
@@ -2418,7 +2418,7 @@ In source-build mode, put the same lines, without `export`, in `.env`.
 
 [Section titled “Step 3. Describe models your gateway names differently”](#step-3-describe-models-your-gateway-names-differently)
 
-The model ID must resolve in the Pi harness catalogue, with or without a base URL. If your gateway serves a model under its own name, or speaks only Chat Completions, describe the model in a [custom model configuration](/docs/how-to/ai-providers/#custom-model-configuration) file and pass it with `--models-config`. Shannon merges the file over the catalogue, and the key still comes from your environment, never from the file.
+The model ID must resolve in the Pi harness catalogue, with or without a base URL. If your gateway serves a model under its own name, or speaks only Chat Completions, describe the model in a [custom model configuration](/docs-cn/shannon/docs/how-to/ai-providers/) file and pass it with `--models-config`. Shannon merges the file over the catalogue, and the key still comes from your environment, never from the file.
 
 Where the model is in the catalogue, copy its full entry rather than writing it by hand. Fields you leave out take Pi’s defaults, not the model’s own values: a 128,000-token context window, 16,384 output tokens, reasoning off, and a price of zero, so the run’s cost figures come out as zero. On [pi.dev/models](https://pi.dev/models), open the model’s page, expand **Show configuration**, copy the model entry, and change only its `id`. The first example below shows only the two token limits; add the rest from that entry.
 
@@ -2468,7 +2468,7 @@ npx @keygraph/shannon@latest start -u https://staging.example.com -r /path/to/re
 * The provider name is yours to choose, but do not use `openai`: Shannon’s built-in `openai` provider always speaks Responses.
 * Leave `YOUR_API_KEY` as it is. Shannon sends `SHANNON_AI_API_KEY`, which takes precedence over the file.
 * If `SHANNON_AI_BASE_URL` is also set, it overrides the `baseUrl` in the file.
-* Shannon runs its cyber-access check only for the `anthropic`, `openai`, `openai-codex`, and `xai` providers, so a run through a provider of your own skips it. The model vendor’s safeguards still apply behind your gateway: complete the [cyber safeguards](/docs/how-to/ai-providers/#cyber-safeguards-do-this-before-your-first-scan) steps for the account your gateway uses.
+* Shannon runs its cyber-access check only for the `anthropic`, `openai`, `openai-codex`, and `xai` providers, so a run through a provider of your own skips it. The model vendor’s safeguards still apply behind your gateway: complete the [cyber safeguards](/docs-cn/shannon/docs/how-to/ai-providers/) steps for the account your gateway uses.
 
 ## Step 4. Let the cyber-access check through
 
@@ -2582,7 +2582,7 @@ shannon-pentest:
   timeout: 12h
 ```
 
-To run a later release through either integration, set `version`. See [CI/CD integrations](/docs/how-to/ci-cd/) for the rest of the inputs.
+To run a later release through either integration, set `version`. See [CI/CD integrations](/docs-cn/shannon/docs/how-to/ci-cd/) for the rest of the inputs.
 
 ## Troubleshooting
 
@@ -2606,11 +2606,11 @@ When a run fails, Shannon prints a short reason and a reference name, such as `M
 
 [Section titled “Related”](#related)
 
-* How-to: [AI providers](/docs/how-to/ai-providers/), including [Custom base URL](/docs/how-to/ai-providers/#custom-base-url) and [Custom model configuration](/docs/how-to/ai-providers/#custom-model-configuration)
-* How-to: [Platforms & Networking](/docs/how-to/platforms/)
-* How-to: [CI/CD integrations](/docs/how-to/ci-cd/)
-* How-to: [Pull Shannon’s images from an internal registry](/docs/how-to/internal-registry/)
-* Reference: [Environment variables](/docs/reference/environment-variables/)
+* How-to: [AI providers](/docs-cn/shannon/docs/how-to/ai-providers/), including [Custom base URL](/docs-cn/shannon/docs/how-to/ai-providers/) and [Custom model configuration](/docs-cn/shannon/docs/how-to/ai-providers/)
+* How-to: [Platforms & Networking](/docs-cn/shannon/docs/how-to/platforms/)
+* How-to: [CI/CD integrations](/docs-cn/shannon/docs/how-to/ci-cd/)
+* How-to: [Pull Shannon’s images from an internal registry](/docs-cn/shannon/docs/how-to/internal-registry/)
+* Reference: [Environment variables](/docs-cn/shannon/docs/reference/environment-variables/)
 
 # Platforms & Networking
 
@@ -2690,7 +2690,7 @@ macOS works with Docker Desktop installed.
 
 [Section titled “Testing local applications”](#testing-local-applications)
 
-Docker containers cannot reach `localhost` on your host machine. Use `host.docker.internal` instead. The same applies to a [local model server](/docs/how-to/ai-providers/#local-and-self-hosted-models) such as Ollama, LM Studio, or vLLM:
+Docker containers cannot reach `localhost` on your host machine. Use `host.docker.internal` instead. The same applies to a [local model server](/docs-cn/shannon/docs/how-to/ai-providers/) such as Ollama, LM Studio, or vLLM:
 
 * npx (recommended)
 
@@ -2726,7 +2726,7 @@ SHANNON_FORWARD_HOSTS=false
 
 > Run Shannon from a local clone, plus common CLI commands and output paths.
 
-This guide covers the source-build workflow, common CLI commands, repository paths, and output locations. For the fastest first run, use the `npx` workflow in the [Quick Start](/docs/tutorials/quick-start/).
+This guide covers the source-build workflow, common CLI commands, repository paths, and output locations. For the fastest first run, use the `npx` workflow in the [Quick Start](/docs-cn/shannon/docs/tutorials/quick-start/).
 
 Throughout this site, command examples are shown as tabs. Pick **npx** or **Build from source** once and your choice is remembered on every page.
 
@@ -2783,7 +2783,7 @@ Environment variables can also be exported directly:
 export ANTHROPIC_API_KEY="your-api-key"
 ```
 
-See [AI Providers](/docs/how-to/ai-providers/) to choose a model and to set up OpenAI, xAI, AWS Bedrock, a custom LLM gateway, or a local model.
+See [AI Providers](/docs-cn/shannon/docs/how-to/ai-providers/) to choose a model and to set up OpenAI, xAI, AWS Bedrock, a custom LLM gateway, or a local model.
 
 ## Prepare your repository
 
@@ -2901,7 +2901,7 @@ Stop Shannon:
   ./shannon build --no-cache
   ```
 
-See the [CLI reference](/docs/reference/cli/) for the full list of commands and flags.
+See the [CLI reference](/docs-cn/shannon/docs/reference/cli/) for the full list of commands and flags.
 
 ## Output and results
 
@@ -2929,7 +2929,7 @@ workspaces/{hostname}_{sessionId}/
     `-- workflow.log
 ```
 
-For workspace naming and resuming interrupted runs, see [Workspaces & Resuming](/docs/how-to/workspaces/).
+For workspace naming and resuming interrupted runs, see [Workspaces & Resuming](/docs-cn/shannon/docs/how-to/workspaces/).
 
 # Verify that your PHP upgrade landed
 
@@ -3012,7 +3012,7 @@ The probe’s design draws on [Assetnote’s php2shell scanner](https://github.c
 
 [Section titled “Next”](#next)
 
-This probe checks one crash vector associated with CVE-2026-109618. A Not detected result does not prove that the upgrade landed or that the application is secure. For broader application testing, run a full Shannon scan from the [Quick Start](/docs/tutorials/quick-start/).
+This probe checks one crash vector associated with CVE-2026-109618. A Not detected result does not prove that the upgrade landed or that the application is secure. For broader application testing, run a full Shannon scan from the [Quick Start](/docs-cn/shannon/docs/tutorials/quick-start/).
 
 # Workspaces & Resuming
 
@@ -3116,16 +3116,16 @@ workspaces/{hostname}_{sessionId}/
 
 > Exact, lookup-oriented facts about Keygraph and the Shannon CLI.
 
-Reference is **information-oriented**: precise, exhaustive, and dependable. It describes the machinery, it does not teach or persuade. For learning, see [Tutorials](/docs/tutorials/); for the reasoning behind a design, see [Explanations](/docs/explanations/).
+Reference is **information-oriented**: precise, exhaustive, and dependable. It describes the machinery, it does not teach or persuade. For learning, see [Tutorials](/docs-cn/shannon/docs/tutorials/); for the reasoning behind a design, see [Explanations](/docs-cn/shannon/docs/explanations/).
 
 ## Available reference
 
 [Section titled “Available reference”](#available-reference)
 
-* **[CLI commands](/docs/reference/cli/)**: the Shannon commands, the `start` flags, and monitoring.
-* **[Environment variables](/docs/reference/environment-variables/)**: every variable Shannon reads, including the provider and model setting.
-* **[Configuration schema](/docs/reference/configuration-schema/)**: the config file field by field, with a full example.
-* **[Keygraph CLI and CI](/docs/reference/keygraph-cli/)**: the `keygraph` command for Shannon Pro and Enterprise. Install, authentication, scans, build gates, pentests, findings, and CI recipes.
+* **[CLI commands](/docs-cn/shannon/docs/reference/cli/)**: the Shannon commands, the `start` flags, and monitoring.
+* **[Environment variables](/docs-cn/shannon/docs/reference/environment-variables/)**: every variable Shannon reads, including the provider and model setting.
+* **[Configuration schema](/docs-cn/shannon/docs/reference/configuration-schema/)**: the config file field by field, with a full example.
+* **[Keygraph CLI and CI](/docs-cn/shannon/docs/reference/keygraph-cli/)**: the `keygraph` command for Shannon Pro and Enterprise. Install, authentication, scans, build gates, pentests, findings, and CI recipes.
 
 ## Coming soon
 
@@ -3205,7 +3205,7 @@ Most flags have a short and a long form.
 | `--pipeline-testing` | (none)   | Use minimal prompts for a fast test run.                                                                                                                                              |
 | `--keep-container`   | (none)   | Preserve the worker container after exit for log inspection.                                                                                                                          |
 | `--validate-model`   | (none)   | Run preflight and the cyber-access check, then stop. No pentest or report.                                                                                                            |
-| `--validate-auth`    | (none)   | Run preflight and the login check, then stop. The check can sign in more than once: see [Check your login](/docs/how-to/check-login/). Needs an `authentication` block in the config. |
+| `--validate-auth`    | (none)   | Run preflight and the login check, then stop. The check can sign in more than once: see [Check your login](/docs-cn/shannon/docs/how-to/check-login/). Needs an `authentication` block in the config. |
 
 ## Examples
 
@@ -3289,7 +3289,7 @@ open http://localhost:8233
 
 > Field-by-field reference for Shannon's YAML configuration file.
 
-This page documents the fields of Shannon’s YAML configuration file. For a guided walkthrough, see the [Configuration guide](/docs/how-to/configuration/).
+This page documents the fields of Shannon’s YAML configuration file. For a guided walkthrough, see the [Configuration guide](/docs-cn/shannon/docs/how-to/configuration/).
 
 The schema rejects unknown top-level keys. The authoritative definition is [`config-schema.json`](https://github.com/KeygraphHQ/shannon/blob/main/apps/worker/configs/config-schema.json) in the Shannon repository.
 
@@ -3342,7 +3342,7 @@ Removed in 3.0
 
 [Section titled “Login flow placeholders”](#login-flow-placeholders)
 
-`$username`, `$password`, `$totp`, `$email_address`, `$email_password`, `$email_totp`. See [Authenticated Testing](/docs/how-to/authenticated-testing/).
+`$username`, `$password`, `$totp`, `$email_address`, `$email_password`, `$email_totp`. See [Authenticated Testing](/docs-cn/shannon/docs/how-to/authenticated-testing/).
 
 ### `success_condition`
 
@@ -3387,7 +3387,7 @@ rules:
 | `guidance`       | Free-text guidance describing findings to drop. Max 500 characters.                                                         |
 | `sarif`          | SARIF 2.1.0 log beside the report. On by default for exploit runs; `"false"` opts out. Ignored when `exploit` is `"false"`. |
 
-See [SARIF output](/docs/how-to/configuration/#sarif-output) for what the log contains.
+See [SARIF output](/docs-cn/shannon/docs/how-to/configuration/) for what the log contains.
 
 ## Full example
 
@@ -3448,7 +3448,7 @@ Shannon reads configuration from environment variables (which always take preced
 | `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `XAI_API_KEY` | Native alternatives. When the selected provider’s variable is set, it is used instead of `SHANNON_AI_API_KEY`. |
 | `CLAUDE_CODE_OAUTH_TOKEN`                            | OAuth token accepted by the Anthropic provider.                                                                |
 
-A model the catalogue does not carry, including a local one, is described in a file passed with the `--models-config` flag rather than through an environment variable. See [Custom model configuration](/docs/how-to/ai-providers/#custom-model-configuration).
+A model the catalogue does not carry, including a local one, is described in a file passed with the `--models-config` flag rather than through an environment variable. See [Custom model configuration](/docs-cn/shannon/docs/how-to/ai-providers/).
 
 ## AWS Bedrock
 
@@ -3490,7 +3490,7 @@ Select Bedrock with `SHANNON_AI_MODEL=amazon-bedrock:<model-id>`. Bedrock uses b
 
 [Section titled “Removed variables”](#removed-variables)
 
-These no longer do anything. See [Upgrading from earlier versions](/docs/how-to/ai-providers/#upgrading-from-earlier-versions).
+These no longer do anything. See [Upgrading from earlier versions](/docs-cn/shannon/docs/how-to/ai-providers/).
 
 | Removed                                                                                                   | Replacement                                                                           |
 | --------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
@@ -3501,7 +3501,7 @@ These no longer do anything. See [Upgrading from earlier versions](/docs/how-to/
 | `CLAUDE_CODE_USE_VERTEX`, `CLOUD_ML_REGION`, `ANTHROPIC_VERTEX_PROJECT`, `GOOGLE_APPLICATION_CREDENTIALS` | None. Vertex AI is no longer supported; use Anthropic, Bedrock, or a custom base URL. |
 | `CLAUDE_CODE_MAX_OUTPUT_TOKENS`, `CLAUDE_ADAPTIVE_THINKING`                                               | None.                                                                                 |
 
-See [AI Providers](/docs/how-to/ai-providers/) for full setup sequences and [Platforms & Networking](/docs/how-to/platforms/) for networking details.
+See [AI Providers](/docs-cn/shannon/docs/how-to/ai-providers/) for full setup sequences and [Platforms & Networking](/docs-cn/shannon/docs/how-to/platforms/) for networking details.
 
 # Keygraph CLI and CI
 
@@ -3511,7 +3511,7 @@ The `keygraph` CLI is how a build pipeline drives Keygraph: trigger scans, run A
 
 Shannon Pro and Enterprise
 
-This page covers `keygraph`, the CLI for Shannon Pro (hosted by Keygraph) and Shannon Enterprise (self-hosted). Shannon OSS, the open-source pentester, has its own CLI: see [CLI commands](/docs/reference/cli/).
+This page covers `keygraph`, the CLI for Shannon Pro (hosted by Keygraph) and Shannon Enterprise (self-hosted). Shannon OSS, the open-source pentester, has its own CLI: see [CLI commands](/docs-cn/shannon/docs/reference/cli/).
 
 Two facts shape everything below:
 
@@ -4240,7 +4240,7 @@ Security advisories and clarifications for Shannon and Keygraph.
 
 [Section titled “Advisories and clarifications”](#advisories-and-clarifications)
 
-* **[CVE-2026-29023](/docs/security/cve-2026-29023-shannon/)**: a local Docker routing token in retired Shannon v1, not a real API key. Addressed and obsolete.
+* **[CVE-2026-29023](/docs-cn/shannon/docs/security/cve-2026-29023-shannon/)**: a local Docker routing token in retired Shannon v1, not a real API key. Addressed and obsolete.
 
 # Security Clarification: CVE-2026-29023 (Shannon / Keygraph)
 
@@ -4272,15 +4272,15 @@ The configuration in Shannon v1 was updated in commit [023cc95](https://github.c
 
 > Guided, start-to-finish lessons for getting started with Keygraph and Shannon.
 
-Tutorials are **learning-oriented**: they take you from zero to a working result by doing, with every step spelled out. For solving one specific task, see [How-to guides](/docs/how-to/); for exhaustive options, see [Reference](/docs/reference/).
+Tutorials are **learning-oriented**: they take you from zero to a working result by doing, with every step spelled out. For solving one specific task, see [How-to guides](/docs-cn/shannon/docs/how-to/); for exhaustive options, see [Reference](/docs-cn/shannon/docs/reference/).
 
 ## Start here
 
 [Section titled “Start here”](#start-here)
 
-* **[Quick Start](/docs/tutorials/quick-start/)**: run your first Shannon pentest with npx or a build from source, then find your first proof-of-exploit report.
-* **[Run Shannon every week in CI](/docs/tutorials/ci-weekly-scan/)**: put the Quick Start scan on a weekly schedule against staging, then read your first report in code scanning or GitLab’s Security tab.
-* **[CI/CD integrations](/docs/how-to/ci-cd/)**: add the official [GitHub Action](https://github.com/KeygraphHQ/shannon-action) (`KeygraphHQ/shannon-action@v1`) or the [GitLab CI/CD component](https://gitlab.com/KeygraphHQ/shannon-ci) to run pull-request, release, and scheduled pentests, with severity gates that fail only on exploited findings.
+* **[Quick Start](/docs-cn/shannon/docs/tutorials/quick-start/)**: run your first Shannon pentest with npx or a build from source, then find your first proof-of-exploit report.
+* **[Run Shannon every week in CI](/docs-cn/shannon/docs/tutorials/ci-weekly-scan/)**: put the Quick Start scan on a weekly schedule against staging, then read your first report in code scanning or GitLab’s Security tab.
+* **[CI/CD integrations](/docs-cn/shannon/docs/how-to/ci-cd/)**: add the official [GitHub Action](https://github.com/KeygraphHQ/shannon-action) (`KeygraphHQ/shannon-action@v1`) or the [GitLab CI/CD component](https://gitlab.com/KeygraphHQ/shannon-ci) to run pull-request, release, and scheduled pentests, with severity gates that fail only on exploited findings.
 
 ## Coming soon
 
@@ -4297,13 +4297,13 @@ More tutorials are on the way. Authoring one? Follow `tutorials/_template.md`.
 
 > Put the Quick Start scan on a weekly schedule against staging with the GitHub Action or the GitLab component, then read your first report.
 
-This tutorial picks up where the [Quick Start](/docs/tutorials/quick-start/) ends. You have run Shannon once on your laptop. Now you put the same scan on a weekly schedule against staging, so your team gets a fresh report every Monday, with each exploited finding filed in code scanning next to the code that caused it. The [CI/CD integrations](/docs/how-to/ci-cd/) page is the reference for every input, requirement, and trigger.
+This tutorial picks up where the [Quick Start](/docs-cn/shannon/docs/tutorials/quick-start/) ends. You have run Shannon once on your laptop. Now you put the same scan on a weekly schedule against staging, so your team gets a fresh report every Monday, with each exploited finding filed in code scanning next to the code that caused it. The [CI/CD integrations](/docs-cn/shannon/docs/how-to/ci-cd/) page is the reference for every input, requirement, and trigger.
 
 ## Before you start
 
 [Section titled “Before you start”](#before-you-start)
 
-* **Finish the Quick Start on your own machine first, with the model you plan to use in CI.** A local run of the latest Shannon confirms your model key works, your provider’s [cyber safeguards](/docs/how-to/ai-providers/#cyber-safeguards-do-this-before-your-first-scan) are cleared, and Shannon can reach your app. The Action and the GitLab component run Shannon 3.0.0, which has no cyber-access check of its own, so in CI a model that declines security work stops the scan partway through instead of at the start. A first scan that fails in CI is much slower to debug.
+* **Finish the Quick Start on your own machine first, with the model you plan to use in CI.** A local run of the latest Shannon confirms your model key works, your provider’s [cyber safeguards](/docs-cn/shannon/docs/how-to/ai-providers/) are cleared, and Shannon can reach your app. The Action and the GitLab component run Shannon 3.0.0, which has no cyber-access check of its own, so in CI a model that declines security work stops the scan partway through instead of at the start. A first scan that fails in CI is much slower to debug.
 * **A staging target the runner can reach.** Shannon exploits what it finds, so it can create users, change data, and delete data. Never point it at production.
 * **A private repository.** Both integrations refuse to run on public repositories, because reports and logs can hold sensitive findings about your application.
 
@@ -4316,7 +4316,7 @@ Store a model provider API key in the CI platform’s secret store, the same key
 * **GitHub:** add `SHANNON_AI_API_KEY` as a repository secret, and `STAGING_URL` as a repository variable. An environment secret works only if you also add `environment: <name>` to the job.
 * **GitLab:** add `SHANNON_AI_API_KEY` as a masked CI/CD variable, and `STAGING_URL` as a variable.
 
-This weekly job runs only on a schedule or by hand. If you later scan pull requests on GitHub, read [Protect your model key when running Shannon in GitHub Actions](/docs/how-to/github-actions-model-key/) first, so a pull request can’t reach the key.
+This weekly job runs only on a schedule or by hand. If you later scan pull requests on GitHub, read [Protect your model key when running Shannon in GitHub Actions](/docs-cn/shannon/docs/how-to/github-actions-model-key/) first, so a pull request can’t reach the key.
 
 ## Step 2: add the weekly workflow
 
@@ -4362,13 +4362,13 @@ jobs:
 
 `ubuntu-latest` has everything the Action needs. A full run typically takes a few hours, and GitHub-hosted runners stop any job at 6 hours, so use a self-hosted runner for large repositories or slow model endpoints, and raise the job’s `timeout-minutes` (for example to `720`), since the 6-hour default applies there too.
 
-Both the Action and the GitLab component run Shannon 3.0.0 by default, with `anthropic:claude-sonnet-4-6` as the model. Shannon 3.0.0 checks models against the catalogue bundled with it, so if you change `model`, pick one it ships with, such as `openai:gpt-5.6-sol` (complete OpenAI’s cyber access step first). Newer models such as `gpt-6-sol` need a later `version`. On GitLab, set the model with the `SHANNON_AI_MODEL` variable. See [Inputs](/docs/how-to/ci-cd/#inputs) for Bedrock and gateways.
+Both the Action and the GitLab component run Shannon 3.0.0 by default, with `anthropic:claude-sonnet-4-6` as the model. Shannon 3.0.0 checks models against the catalogue bundled with it, so if you change `model`, pick one it ships with, such as `openai:gpt-5.6-sol` (complete OpenAI’s cyber access step first). Newer models such as `gpt-6-sol` need a later `version`. On GitLab, set the model with the `SHANNON_AI_MODEL` variable. See [Inputs](/docs-cn/shannon/docs/how-to/ci-cd/) for Bedrock and gateways.
 
 ### GitLab CI
 
 [Section titled “GitLab CI”](#gitlab-ci)
 
-GitLab needs a self-hosted runner with the `shell` executor, Docker (with a non-root runner user in the `docker` group), Node.js LTS, and `zip`, and a maximum job timeout of at least 12 hours. Shared runners and `docker:dind` do not work. [Requirements](/docs/how-to/ci-cd/#requirements) has the full list.
+GitLab needs a self-hosted runner with the `shell` executor, Docker (with a non-root runner user in the `docker` group), Node.js LTS, and `zip`, and a maximum job timeout of at least 12 hours. Shared runners and `docker:dind` do not work. [Requirements](/docs-cn/shannon/docs/how-to/ci-cd/) has the full list.
 
 Give the runner a tag such as `shannon` and add `tags: [shannon]` to the job, as below. The component sets no tag itself, so without one GitLab can hand the job to any runner that accepts untagged jobs, including gitlab.com’s shared runners, where it fails.
 
@@ -4397,9 +4397,9 @@ Then create a weekly schedule under **Build > Pipeline schedules**.
 
 [Section titled “Optional: test the pages behind your login”](#optional-test-the-pages-behind-your-login)
 
-By default the weekly scan runs without a login. To test the pages behind it, give Shannon a config file with an `authentication` block (see [Authenticated testing](/docs/how-to/authenticated-testing/)), and keep that file out of your repository. Shannon reads the login only from the config file and doesn’t fill in environment variables inside it.
+By default the weekly scan runs without a login. To test the pages behind it, give Shannon a config file with an `authentication` block (see [Authenticated testing](/docs-cn/shannon/docs/how-to/authenticated-testing/)), and keep that file out of your repository. Shannon reads the login only from the config file and doesn’t fill in environment variables inside it.
 
-1. Write the config on your machine and check the login once with `npx @keygraph/shannon@latest start -u <staging URL> -r <repo> -c shannon-login.yaml --validate-auth`. [Check your login](/docs/how-to/check-login/) explains the result.
+1. Write the config on your machine and check the login once with `npx @keygraph/shannon@latest start -u <staging URL> -r <repo> -c shannon-login.yaml --validate-auth`. [Check your login](/docs-cn/shannon/docs/how-to/check-login/) explains the result.
 2. Save the whole file as a secret named `SHANNON_LOGIN_CONFIG`: a repository secret on GitHub, or a CI/CD variable of type **File** on GitLab.
 3. Have the job write it to a file outside the checkout and pass that path as `config`.
 
@@ -4459,7 +4459,7 @@ Each run keeps the Security Assessment Report as PDF and Markdown, plus `report.
 
 Every finding in the PDF and Markdown report comes with a working exploit, and the report leaves out anything Shannon could not prove, so each item in it is worth a ticket. SARIF also lists findings Shannon couldn’t exploit, each marked with its status. A human should still review each finding before it ships as a fix.
 
-The job passes only when all five vulnerability classes were assessed. On GitHub, with `fail-on-severity: high`, it also fails when Shannon exploited a high or critical finding, and the SARIF upload still runs. [Pass and fail](/docs/how-to/ci-cd/#pass-and-fail) explains each outcome.
+The job passes only when all five vulnerability classes were assessed. On GitHub, with `fail-on-severity: high`, it also fails when Shannon exploited a high or critical finding, and the SARIF upload still runs. [Pass and fail](/docs-cn/shannon/docs/how-to/ci-cd/) explains each outcome.
 
 ## What a weekly run covers, and what it leaves out
 
@@ -4479,10 +4479,10 @@ Keygraph can replace your annual web app and API pentest through its [attestatio
 
 [Section titled “Next”](#next)
 
-* [Run Shannon on pull requests and releases](/docs/how-to/ci-cd/)
-* [Protect your model key when running Shannon in GitHub Actions](/docs/how-to/github-actions-model-key/)
-* [Configure your AI provider](/docs/how-to/ai-providers/)
-* To test an app from its URL alone, use the Agentic Blackbox Pentester ([editions](/docs/explanations/editions/)). For static analysis, dependency reachability, secrets detection, and fix pull requests on every change, see [Shannon Pro and Enterprise](/pricing).
+* [Run Shannon on pull requests and releases](/docs-cn/shannon/docs/how-to/ci-cd/)
+* [Protect your model key when running Shannon in GitHub Actions](/docs-cn/shannon/docs/how-to/github-actions-model-key/)
+* [Configure your AI provider](/docs-cn/shannon/docs/how-to/ai-providers/)
+* To test an app from its URL alone, use the Agentic Blackbox Pentester ([editions](/docs-cn/shannon/docs/explanations/editions/)). For static analysis, dependency reachability, secrets detection, and fix pull requests on every change, see [Shannon Pro and Enterprise](/docs-cn/shannon/pricing).
 
 # Shannon Quick Start
 
@@ -4492,7 +4492,7 @@ There are two ways to run Shannon: the **`npx`** workflow (fastest, no clone) an
 
 Authorized use only
 
-Shannon actively executes exploits. Run it only against applications and environments you own or have explicit written authorization to test. **Do not run Shannon against production systems.** See [Safety & Limitations](/docs/explanations/safety/).
+Shannon actively executes exploits. Run it only against applications and environments you own or have explicit written authorization to test. **Do not run Shannon against production systems.** See [Safety & Limitations](/docs-cn/shannon/docs/explanations/safety/).
 
 ## Prerequisites
 
@@ -4501,12 +4501,12 @@ Shannon actively executes exploits. Run it only against applications and environ
 * **Docker**: required for the worker container.
 * **Node.js**: 22+, for both the `npx` workflow and a build from source. Signing in with a ChatGPT subscription through Pi needs 22.19 or later.
 * **pnpm**: required for a build from source.
-* **AI provider credentials**: Shannon runs on Anthropic, OpenAI, xAI (Grok through AWS Bedrock or Azure for now), AWS Bedrock, and any other provider in the Pi harness catalogue, and any of them can point at a proxy or LLM gateway through a custom base URL. You bring your own key, and Keygraph never proxies your model traffic. See [AI Providers](/docs/how-to/ai-providers/).
-* **Cyber safeguards cleared with your provider**: Anthropic and OpenAI apply real-time safeguards to security workloads, which can stop a scan partway through. Complete their guidance for legitimate security testers before your first run. xAI’s own API has started refusing security workloads, and xAI offers no verification program, so run Grok models through AWS Bedrock or Azure for now. See [AI Providers](/docs/how-to/ai-providers/#cyber-safeguards-do-this-before-your-first-scan).
+* **AI provider credentials**: Shannon runs on Anthropic, OpenAI, xAI (Grok through AWS Bedrock or Azure for now), AWS Bedrock, and any other provider in the Pi harness catalogue, and any of them can point at a proxy or LLM gateway through a custom base URL. You bring your own key, and Keygraph never proxies your model traffic. See [AI Providers](/docs-cn/shannon/docs/how-to/ai-providers/).
+* **Cyber safeguards cleared with your provider**: Anthropic and OpenAI apply real-time safeguards to security workloads, which can stop a scan partway through. Complete their guidance for legitimate security testers before your first run. xAI’s own API has started refusing security workloads, and xAI offers no verification program, so run Grok models through AWS Bedrock or Azure for now. See [AI Providers](/docs-cn/shannon/docs/how-to/ai-providers/).
 
 Windows
 
-Shannon runs inside WSL2. The CLI refuses to start on native Windows. See [Platforms & Networking](/docs/how-to/platforms/).
+Shannon runs inside WSL2. The CLI refuses to start on native Windows. See [Platforms & Networking](/docs-cn/shannon/docs/how-to/platforms/).
 
 ## Run Shannon
 
@@ -4554,19 +4554,19 @@ Shannon runs inside WSL2. The CLI refuses to start on native Windows. See [Platf
      ./shannon start -u https://your-app.com -r /path/to/your-repo
      ```
 
-  See [Build from source & CLI](/docs/how-to/source-build/) for the full local-development workflow.
+  See [Build from source & CLI](/docs-cn/shannon/docs/how-to/source-build/) for the full local-development workflow.
 
 The `-u` flag is the target URL. The `-r` flag is the path to the target’s source repository (mounted read-only inside the worker). Add `--follow` to stream the log in the same terminal until the scan finishes.
 
 Prefer a subscription over API credits?
 
-Shannon runs on ChatGPT Plus or Pro (Codex) subscriptions. xAI (Grok) subscriptions stop at startup for now, because xAI declines security workloads. See [Subscriptions](/docs/how-to/ai-providers/#subscriptions).
+Shannon runs on ChatGPT Plus or Pro (Codex) subscriptions. xAI (Grok) subscriptions stop at startup for now, because xAI declines security workloads. See [Subscriptions](/docs-cn/shannon/docs/how-to/ai-providers/).
 
 ## What happens during a run
 
 [Section titled “What happens during a run”](#what-happens-during-a-run)
 
-Shannon runs autonomously through authentication validation (skipped when no login is configured), pre-reconnaissance, reconnaissance, per-class vulnerability analysis, exploitation, and reporting. If you enable [security code analysis](/docs/how-to/configuration/#security-code-analysis), its candidates are reconciled with the pentest’s own before exploitation. A full run typically takes **a few hours** and may incur LLM API costs depending on model pricing and application complexity.
+Shannon runs autonomously through authentication validation (skipped when no login is configured), pre-reconnaissance, reconnaissance, per-class vulnerability analysis, exploitation, and reporting. If you enable [security code analysis](/docs-cn/shannon/docs/how-to/configuration/), its candidates are reconciled with the pentest’s own before exploitation. A full run typically takes **a few hours** and may incur LLM API costs depending on model pricing and application complexity.
 
 ## Monitor progress
 
@@ -4631,16 +4631,16 @@ Run internals (deliverables, logs, prompts, and session state) live under a hidd
   ./shannon reset                # Stop everything and permanently remove all Temporal data (you must type confirm).
   ```
 
-A stopped or interrupted scan resumes when you re-run `start` with the same `-w` workspace name. See [Workspaces & Resuming](/docs/how-to/workspaces/).
+A stopped or interrupted scan resumes when you re-run `start` with the same `-w` workspace name. See [Workspaces & Resuming](/docs-cn/shannon/docs/how-to/workspaces/).
 
 ## Next steps
 
 [Section titled “Next steps”](#next-steps)
 
-* Run Shannon on pull requests, releases, or a schedule with [CI/CD integrations](/docs/how-to/ci-cd/).
-* Test a login-gated application with the [Configuration](/docs/how-to/configuration/) and [Authenticated Testing](/docs/how-to/authenticated-testing/) guides.
-* Prefer running from a local clone? See [Build from source & CLI](/docs/how-to/source-build/).
-* Testing an app on your own machine? See [Platforms & Networking](/docs/how-to/platforms/) for the `host.docker.internal` workaround.
+* Run Shannon on pull requests, releases, or a schedule with [CI/CD integrations](/docs-cn/shannon/docs/how-to/ci-cd/).
+* Test a login-gated application with the [Configuration](/docs-cn/shannon/docs/how-to/configuration/) and [Authenticated Testing](/docs-cn/shannon/docs/how-to/authenticated-testing/) guides.
+* Prefer running from a local clone? See [Build from source & CLI](/docs-cn/shannon/docs/how-to/source-build/).
+* Testing an app on your own machine? See [Platforms & Networking](/docs-cn/shannon/docs/how-to/platforms/) for the `host.docker.internal` workaround.
 
 # Run Shannon with a ChatGPT subscription
 

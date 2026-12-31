@@ -22,19 +22,19 @@
 |---|---|---|---|
 | B0 | 脚手架 + 抓站 + 工具链 + 规范文件 | 66 | ✅ d8c8129a8 |
 | B1 | chrome 全站框架（营销 nav/footer 63 串 + docs 侧边栏 30 标签 + 自家 JS 文案）+ 漏网补丁 | 66 | ✅ 907d99121 + 099d88248 |
-| B2 | 营销：index + agentic-whitebox/sast/blackbox + sca | 5 | ⬜ |
-| B3 | 营销：security-scanner/cve-mcp/open-source/attestation/shannon-benchmark | 5 | ⬜ |
-| B4 | 营销：enterprise/integrations/pricing/community-program | 4 | ⬜ |
-| B5 | 营销：about/contact/trust/code-security-posture + 法务 terms/privacy/dpa/subprocessors | 8 | ⬜ |
-| B6 | 营销：4 个 keygraph-vs-* 对比页 | 4 | ⬜ |
-| B7 | blog：索引 + 4 篇博文 | 5 | ⬜ |
-| B8 | docs：docs/ 索引 + tutorials 4 页 | 5 | ⬜ |
+| B2 | 营销：index + agentic-whitebox/sast/blackbox + sca（W1） | 5 | ✅ 692a24973+09ef6f287 |
+| B3 | 营销：security-scanner/cve-mcp/open-source/attestation/shannon-benchmark（W2） | 5 | ✅ 01254d1a5+bd45227f4 |
+| B4 | 营销：enterprise/integrations/pricing/community-program（W3） | 4 | ✅ 764d4aa1e |
+| B5 | 营销+法务：trust/code-security-posture/terms（W4）+ privacy/dpa/subprocessors（W5）+ about/contact（W7） | 8 | ✅ 1253d172c+17d63e5eb+96865b568 |
+| B6 | 营销：4 个 keygraph-vs-* 对比页（W6+W7） | 4 | ✅ a8b751140+96865b568 |
+| B7 | blog：索引 + 4 篇博文（W9b） | 5 | ✅ 09bfab725 |
+| B8 | docs：docs/ 索引 + tutorials 4 页（W8） | 5 | ✅ 86c18ad55 |
 | B9 | docs：how-to 前 6 页（W9 波次：howto-index/configuration/source-build/authenticated-testing/check-login/platforms） | 6 | ✅ 692a24973+01254d1a5（第6页随下批提交） |
-| B10 | docs：how-to 后 7 页 | 7 | ⬜ |
-| B11 | docs：reference 5 + security 2 | 7 | ⬜ |
-| B12 | docs：explanations 前 5 页 | 5 | ⬜ |
-| B13 | docs：explanations 后 5 页 | 5 | ⬜ |
-| B14 | 收尾：residue/sync 全站校验 + rewrite-base + 本地冒烟 + README | 66 | ⬜ |
+| B10 | docs：how-to 后 6 页含补漏 llm-gateway（W10+W6） | 7 | ✅ 567550f40+a8b751140 |
+| B11 | docs：reference 5 + security 2（W11+W14） | 7 | ✅ 9164cf738+776d1f365 |
+| B12 | docs：explanations 前 5 页（W12） | 5 | ✅ 3d95dbea1 |
+| B13 | docs：explanations 后 5 页（W13） | 5 | ✅ e93d4f785 |
+| B14 | 收尾：终检清单全项 + aside 统一 + Copy/Section titled 清零 + rewrite-base（9273+132 处改写）+ sync-check 66 页全绿 + 冒烟 7 URL 全 200 | 66 | ✅ 本批 |
 | B15 | 阶段 C：五处同步（sites.json/deploy-pages.yml/README×3/gen-index）+ merge master | - | ⬜ |
 
 ## 翻译单元账本

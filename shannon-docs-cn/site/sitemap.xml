@@ -1,193 +1,193 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://keygraph.io/</loc>
+    <loc>https://lif3ng-vibe.github.io/docs-cn/shannon/</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://keygraph.io/agentic-whitebox-pentester</loc>
+    <loc>https://lif3ng-vibe.github.io/docs-cn/shannon/agentic-whitebox-pentester</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://keygraph.io/agentic-sast</loc>
+    <loc>https://lif3ng-vibe.github.io/docs-cn/shannon/agentic-sast</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://keygraph.io/agentic-blackbox-pentester</loc>
+    <loc>https://lif3ng-vibe.github.io/docs-cn/shannon/agentic-blackbox-pentester</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://keygraph.io/sca</loc>
+    <loc>https://lif3ng-vibe.github.io/docs-cn/shannon/sca</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://keygraph.io/enterprise</loc>
+    <loc>https://lif3ng-vibe.github.io/docs-cn/shannon/enterprise</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://keygraph.io/attestation</loc>
+    <loc>https://lif3ng-vibe.github.io/docs-cn/shannon/attestation</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://keygraph.io/integrations</loc>
+    <loc>https://lif3ng-vibe.github.io/docs-cn/shannon/integrations</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://keygraph.io/open-source</loc>
+    <loc>https://lif3ng-vibe.github.io/docs-cn/shannon/open-source</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://keygraph.io/security-scanner</loc>
+    <loc>https://lif3ng-vibe.github.io/docs-cn/shannon/security-scanner</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://keygraph.io/cve-mcp</loc>
+    <loc>https://lif3ng-vibe.github.io/docs-cn/shannon/cve-mcp</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://keygraph.io/shannon-benchmark</loc>
+    <loc>https://lif3ng-vibe.github.io/docs-cn/shannon/shannon-benchmark</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://keygraph.io/contact</loc>
+    <loc>https://lif3ng-vibe.github.io/docs-cn/shannon/contact</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://keygraph.io/about</loc>
+    <loc>https://lif3ng-vibe.github.io/docs-cn/shannon/about</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://keygraph.io/terms</loc>
+    <loc>https://lif3ng-vibe.github.io/docs-cn/shannon/terms</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.2</priority>
   </url>
   <url>
-    <loc>https://keygraph.io/privacy</loc>
+    <loc>https://lif3ng-vibe.github.io/docs-cn/shannon/privacy</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.2</priority>
   </url>
   <url>
-    <loc>https://keygraph.io/dpa</loc>
+    <loc>https://lif3ng-vibe.github.io/docs-cn/shannon/dpa</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.2</priority>
   </url>
   <url>
-    <loc>https://keygraph.io/trust</loc>
+    <loc>https://lif3ng-vibe.github.io/docs-cn/shannon/trust</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://keygraph.io/code-security-posture</loc>
+    <loc>https://lif3ng-vibe.github.io/docs-cn/shannon/code-security-posture</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://keygraph.io/subprocessors</loc>
+    <loc>https://lif3ng-vibe.github.io/docs-cn/shannon/subprocessors</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://keygraph.io/keygraph-vs-github-advanced-security</loc>
+    <loc>https://lif3ng-vibe.github.io/docs-cn/shannon/keygraph-vs-github-advanced-security</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://keygraph.io/keygraph-vs-semgrep</loc>
+    <loc>https://lif3ng-vibe.github.io/docs-cn/shannon/keygraph-vs-semgrep</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://keygraph.io/keygraph-vs-sonarqube</loc>
+    <loc>https://lif3ng-vibe.github.io/docs-cn/shannon/keygraph-vs-sonarqube</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://keygraph.io/keygraph-vs-xbow</loc>
+    <loc>https://lif3ng-vibe.github.io/docs-cn/shannon/keygraph-vs-xbow</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://keygraph.io/pricing</loc>
+    <loc>https://lif3ng-vibe.github.io/docs-cn/shannon/pricing</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://keygraph.io/community-program</loc>
+    <loc>https://lif3ng-vibe.github.io/docs-cn/shannon/community-program</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://keygraph.io/docs/</loc>
+    <loc>https://lif3ng-vibe.github.io/docs-cn/shannon/docs/</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://keygraph.io/blog</loc>
+    <loc>https://lif3ng-vibe.github.io/docs-cn/shannon/blog</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://keygraph.io/blog/did-your-php-upgrade-land</loc>
+    <loc>https://lif3ng-vibe.github.io/docs-cn/shannon/blog/did-your-php-upgrade-land</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://keygraph.io/blog/secure-your-app-for-free-with-shannon-and-your-ai-subscription</loc>
+    <loc>https://lif3ng-vibe.github.io/docs-cn/shannon/blog/secure-your-app-for-free-with-shannon-and-your-ai-subscription</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://keygraph.io/blog/what-opencodes-blocked-attacks-teach-us-about-ci-secrets</loc>
+    <loc>https://lif3ng-vibe.github.io/docs-cn/shannon/blog/what-opencodes-blocked-attacks-teach-us-about-ci-secrets</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://keygraph.io/blog/cross-region-bi-analytics-without-replicating-production</loc>
+    <loc>https://lif3ng-vibe.github.io/docs-cn/shannon/blog/cross-region-bi-analytics-without-replicating-production</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>

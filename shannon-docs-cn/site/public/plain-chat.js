@@ -39,7 +39,7 @@
         launcherBackgroundColor: '#F2ECE0',
         launcherIconColor: '#121110',
       },
-      logo: { url: new URL('/public/keygraph-k-cream.svg', window.location.origin).href, alt: 'Keygraph' },
+      logo: { url: new URL('/docs-cn/shannon/public/keygraph-k-cream.svg', window.location.origin).href, alt: 'Keygraph' },
       position: {
         right: 'calc(max(16px, env(safe-area-inset-right)) + var(--kg-chat-right, 0px))',
         bottom: 'calc(max(16px, env(safe-area-inset-bottom)) + var(--kg-chat-bottom, 0px))',

@@ -1,8 +1,8 @@
 /* Fonts, tokens and defaults */
   /* Self-hosted fonts (latin subsets, /public/fonts). Geist and Geist Mono are
      variable wght fonts; the display cut is Geist at the heavy end of the axis. */
-  @font-face { font-family: 'Geist'; font-style: normal; font-weight: 100 900; font-display: swap; src: url('/public/fonts/geist-latin-wght-normal.woff2') format('woff2-variations'); }
-  @font-face { font-family: 'Geist Mono'; font-style: normal; font-weight: 100 900; font-display: swap; src: url('/public/fonts/geist-mono-latin-wght-normal.woff2') format('woff2-variations'); }
+  @font-face { font-family: 'Geist'; font-style: normal; font-weight: 100 900; font-display: swap; src: url('/docs-cn/shannon/public/fonts/geist-latin-wght-normal.woff2') format('woff2-variations'); }
+  @font-face { font-family: 'Geist Mono'; font-style: normal; font-weight: 100 900; font-display: swap; src: url('/docs-cn/shannon/public/fonts/geist-mono-latin-wght-normal.woff2') format('woff2-variations'); }
   :root {
     --container: 1200px;
     --gutter: 24px;
