@@ -1,0 +1,87 @@
+/* Only what the SonarQube comparison needs on top of page.css. The page is
+   long, so its type-only sections sit closer together than the drawn ones. */
+html main#main-content.sx-page .sx :is(pre, code) { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+html main#main-content.sx-page .sx :is(p, li, td) code { font-size: 14px; line-height: inherit; letter-spacing: -0.01em; color: var(--kg-ink); background: none; border: 0; border-radius: 0; padding: 0; white-space: normal; overflow-wrap: anywhere; }
+.sx :is(strong, p b) { font-weight: 500; color: var(--kg-ink); }
+.sq-hold { white-space: nowrap; }
+.sx:is(.sx-runs, .sx-side, .sx-from, .sx-fits, .sx-questions, .sx-next) { padding-top: 128px; }
+:is(#main-content, main) .sx:is(.sx-side, .sx-from, .sx-fits) h2 { max-width: none; }
+
+/* Why: the wall runs as tall as the words, and they stand in the
+   still water behind it. */
+.sx-harbor .sx-in { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 32px; }
+.sx-harbor .sx-in > * { grid-column: 5 / -1; }
+.sx-harbor .sx-field { height: clamp(520px, 41vw, 760px); }
+.sq-why { display: grid; gap: 44px; }
+.sq-why li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 12px 32px; transition: opacity 0.3s ease; }
+:is(#main-content, main) .sx .sq-why h3 { font-family: 'neue-haas-grotesk-display', var(--sans); word-spacing: 0.07em; font-weight: 400; font-size: clamp(24px, 2vw, 30px); line-height: 1.08; letter-spacing: -0.03em; text-wrap: balance; }
+:is(#main-content, main) .sx .sq-why p { max-width: 58ch; }
+
+/* Two commands. The rows line up across both sides. */
+.sx-runs .sx-head { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+:is(#main-content, main) .sx-runs .sx-head p { max-width: 54ch; }
+.sq-pair { grid-template-rows: repeat(5, auto); row-gap: 0; }
+.sq-pair > div { display: grid; grid-row: span 5; grid-template-rows: subgrid; min-width: 0; }
+:is(#main-content, main) .sx .sx-pair .sq-take:not(.sx-tag) { margin: 22px 0 30px; max-width: 58ch; }
+.sq-pair .sx-code { font-size: clamp(14px, 1.06vw, 16px); border-color: var(--kg-guide); padding: 24px 0 34px; }
+:is(#main-content, main) .sx .sx-pair .sq-body p:not(.sx-tag) { margin: 0; max-width: 62ch; }
+:is(#main-content, main) .sx .sx-pair .sq-body p + p:not(.sx-tag) { margin-top: 14px; }
+:is(#main-content, main) .sx .sx-pair .sq-out:not(.sx-tag) { margin: 36px 0 0; padding-top: 20px; border-top: 1px solid var(--kg-rule); max-width: none; }
+
+/* A long table of words: the subject is what you skim. */
+.sq-table { margin-top: 56px; }
+.sq-table thead td { border-top: 0; }
+.sq-table tbody th { font-family: 'neue-haas-grotesk-display', var(--sans); word-spacing: 0.07em; font-weight: 400; font-size: clamp(24px, 2vw, 30px); line-height: 1.08; letter-spacing: -0.03em; padding-top: 24px; text-wrap: balance; }
+.sq-table tbody td { padding-top: 26px; padding-bottom: 32px; }
+:is(#main-content, main) .sx .sq-table .sx-tag { font-family: var(--sans); letter-spacing: 0; margin-top: 8px !important; }
+:is(#main-content, main) .sx .sq-table td p { max-width: 58ch; color: inherit; }
+:is(#main-content, main) .sx .sq-table td p + p { margin-top: 12px; }
+.sq-table td :is(b, a, code) { transition: color 0.3s ease; }
+
+/* Two lists: the edition on the left, what it does on the right. */
+.sq-from { margin-top: 72px; }
+.sq-from > div { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; padding: 30px 0 56px; border-top: 1px solid var(--kg-rule); }
+:is(#main-content, main) .sx .sq-from h3 { font-family: 'neue-haas-grotesk-display', var(--sans); word-spacing: 0.07em; font-weight: 400; font-size: clamp(24px, 2vw, 30px); line-height: 1.12; letter-spacing: -0.025em; margin-left: -0.02em; text-wrap: balance; }
+.sq-from ul { grid-column: 2 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 32px; }
+.sq-from h4 { margin: 0 0 6px; font-family: var(--sans); font-size: 15px; line-height: 1.4; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--kg-ink); }
+.sq-from li { transition: opacity 0.3s ease; }
+
+/* Three statements, each at reading size from across the room. */
+.sq-fits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 32px; margin-top: 64px !important; }
+:is(#main-content, main) .sx .sq-fits p { max-width: 38ch; }
+
+/* Both: the file on the left, the gears on the right and off the page. */
+.sq-both { max-width: 640px; }
+:is(#main-content, main) .sx-both .sx-lead { margin-top: 28px; }
+.sq-both .sx-code { margin-top: 44px; border: 0; padding: 0; font-size: 14px; line-height: 1.62; }
+.sq-job { transition: color 0.3s ease; }
+.sx-both .sx-art { display: none; }
+.sx-both .sx-cols { margin-top: 88px; }
+:is(#main-content, main) .sx-both .sx-cols p { margin: 0; max-width: 46ch; }
+
+:is(#main-content, main) .sx-next .sx-claim { margin-top: 0; }
+:is(#main-content, main) .sx-next .sx-fine { margin-top: 18px; max-width: 56ch; }
+
+@media (max-width: 1000px) {
+  .sx-both .sx-art { height: 640px; margin-top: 40px; }
+  .sx-both .sx-cols { margin-top: 48px; }
+}
+@media (max-width: 760px) {
+  .sx:is(.sx-runs, .sx-side, .sx-from, .sx-fits, .sx-questions, .sx-next) { padding-top: 96px; }
+  .sx-harbor .sx-field { height: 420px; }
+  .sq-why { gap: 34px; }
+  .sq-from { margin-top: 48px; }
+  .sq-from > div { padding: 24px 0 40px; }
+  .sq-from ul { gap: 26px; }
+  .sq-table tbody th { padding: 22px 0 0; }
+  .sq-table tbody td { padding: 14px 0 0; }
+  .sq-table tbody td:last-child { padding: 18px 0 28px; }
+  .sq-fits { gap: 30px; margin-top: 44px !important; }
+  .sx-both .sx-art { height: 420px; }
+}
+
+@media (max-width: 1000px) {
+  html #main-content .sx-harbor .sx-in { column-gap: 1.6vw; }
+  html #main-content .sx-harbor .sx-in h2 { font-size: clamp(19px, 5vw, 42px); }
+  html #main-content .sq-hold { white-space: normal; }
+}

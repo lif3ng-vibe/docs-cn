@@ -1,0 +1,40 @@
+/* Community Program: a seed head letting go, and two doors left open. */
+
+.sx-nb { white-space: nowrap; }
+
+/* The statement. The seed head stands beside it, its seeds cross below. */
+.sx-seeds { min-height: 1060px; box-sizing: border-box; }
+:is(#main-content, main) .sx-seeds .sx-big { max-width: 11em; }
+:is(#main-content, main) .sx-seeds .sx-big + p { max-width: 50ch; }
+
+/* The two tracks, each under its own door. */
+.sx-doors .sx-field { --h: 660px; }
+.sx-tracks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px 48px; margin-top: 40px; }
+:is(#main-content, main) .sx-tracks h3 { font-family: 'neue-haas-grotesk-display', var(--sans); word-spacing: 0.07em; font-weight: 400; font-size: clamp(24px, 2vw, 30px); line-height: 1.12; letter-spacing: -0.025em; margin-left: -0.02em; max-width: 15em; text-wrap: balance; }
+:is(#main-content, main) .sx-tracks h3 + p { margin-top: 18px; }
+:is(#main-content, main) .sx-tracks .sx-free { margin-top: 28px; font-weight: 500; color: var(--kg-ink); }
+:is(#main-content, main) .sx .sx-else { margin-top: 88px; padding-top: 24px; border-top: 1px solid var(--kg-rule); max-width: none; }
+
+/* What comes with it: the name is the picture. */
+.sx-get .sx-head { grid-template-columns: minmax(0, 1fr) min(480px, 44%); }
+:is(#main-content, main) .sx-get .sx-head p { max-width: none; }
+.sx-get ul { margin-top: 96px; }
+.sx-get li { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 16px 48px; align-items: baseline; padding: 30px 0 40px; border-top: 1px solid var(--kg-rule); transition: opacity 0.3s ease; }
+:is(#main-content, main) .sx-get li h3 { font-family: 'neue-haas-grotesk-display', var(--sans); word-spacing: 0.07em; font-weight: 400; font-size: clamp(24px, 2vw, 30px); line-height: 1.12; letter-spacing: -0.025em; margin-left: -0.02em; }
+:is(#main-content, main) .sx-get li p { max-width: 54ch; }
+:is(#main-content, main) .sx-get li p + p { margin-top: 12px; }
+.sx-get li strong { font-weight: 500; color: var(--kg-ink); }
+.sx-questions { padding-bottom: 120px; }
+
+@media (max-width: 1000px) {
+  .sx-seeds { min-height: 1180px; }
+}
+@media (max-width: 760px) {
+  .sx-seeds { min-height: 980px; }
+  .sx-doors .sx-field { --h: 400px; }
+  .sx-tracks { gap: 48px; }
+  :is(#main-content, main) .sx .sx-else { margin-top: 56px; }
+  .sx-get ul { margin-top: 56px; }
+  .sx-get li { padding: 24px 0 32px; }
+  .sx-questions { padding-bottom: 72px; }
+}

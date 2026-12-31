@@ -1,0 +1,33 @@
+/* XBOW hero: the sheet of lines owns the top and the right, the copy stands
+   in the open space under it. */
+.kh-edge { --run: 170px; --fade: 60px; display: flex; align-items: flex-end; }
+.kh-edge .kh-copy { position: relative; z-index: 1; box-sizing: border-box; width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px 48px; }
+.kh-edge h1 { width: max-content; max-width: 100%; font-size: clamp(56px, min(5.9vw, 10.4svh), 92px); line-height: 0.92; letter-spacing: -0.045em; margin-left: -0.05em; }
+.kh-edge .kh-foot { margin-top: 28px; }
+.kh-edge .kh-sub { max-width: 60ch; text-wrap: pretty; }
+.kh-edge .kh-sub b { font-weight: inherit; color: inherit; }
+.kh-edge .p2-cta-row { margin-top: 28px; }
+@media (max-width: 600px) {
+  .kh-edge { --run: 0px; min-height: calc(820px + var(--run)); }
+  .kh-edge .kh-copy { padding: 0 16px 32px; }
+  .kh-edge h1 { font-size: 44px; }
+}
+
+/* XBOW closing: the copy is at the top, beside the one giant ring; the lines
+   of smaller rings run the full width under it. The last tenth is left to the
+   fade into the footer. */
+.kc-gap { min-height: clamp(930px, 110svh, 1120px); }
+.kc-gap::after { height: 9.5%; }
+:is(#main-content, main) .kc-gap h2 { width: max-content; max-width: 100%; font-size: clamp(38px, 3.8vw, 58px); line-height: 1; margin-left: -0.04em; text-wrap: wrap; }
+.kc-gap .kc-copy { width: 100%; max-width: 1200px; margin: 0 auto; padding: 92px 24px 56px; }
+.kc-gap .kh-sub { margin-top: 24px; }
+.kc-gap .p2-cta-row { margin-top: 28px; }
+@media (max-width: 600px) {
+  .kc-gap { min-height: 1008px; }
+  .kc-gap::after { height: 7%; }
+  .kc-gap .kc-copy { padding: 56px 16px 40px; }
+}
+
+/* In-page drawings (art-keygraph-vs-xbow.js): the size of each frame. */
+.kgx-ag .sh-ag-art, .kgx-ag.is-panels .sh-ag-art { height: 350px; aspect-ratio: auto; background: var(--kg-page); }
+@media (max-width: 640px) { .kgx-ag .sh-ag-art, .kgx-ag.is-panels .sh-ag-art { height: 330px; } }

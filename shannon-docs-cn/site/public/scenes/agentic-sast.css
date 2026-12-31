@@ -1,0 +1,11 @@
+/* Closing: the files hang from the top, the copy stands under the short ones. */
+.kc-lens { display: flex; align-items: flex-end; }
+.kc-lens .kc-copy { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px 52px; pointer-events: none; }
+.kc-lens .kc-copy a { pointer-events: auto; }
+:is(#main-content, main) .kc-lens h2 { font-size: clamp(48px, 6.6vw, 100px); letter-spacing: -0.05em; line-height: 0.92; width: max-content; max-width: 5.2em; }
+.kc-lens .p2-cta-row { margin-top: 34px; }
+@media (max-width: 600px) {
+  .kc-lens { min-height: 760px; }
+  .kc-lens .kc-copy { padding: 0 16px 36px; }
+  :is(#main-content, main) .kc-lens h2 { font-size: 54px; }
+}

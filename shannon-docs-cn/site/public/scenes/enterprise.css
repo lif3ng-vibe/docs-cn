@@ -1,0 +1,54 @@
+/* Enterprise hero: the copy stands on the still ground the flow parts around. */
+.kh-still { display: flex; align-items: center; }
+:is(#main-content, main) .kh-still .kh-copy { position: relative; z-index: 1; box-sizing: border-box; width: 100%; max-width: 1200px; margin: 0 auto; padding: 108px 24px 60px; pointer-events: none; }
+.kh-still .kh-plot { box-sizing: border-box; width: clamp(540px, min(43vw, 74svh), 640px); aspect-ratio: 1; margin-left: -40px; padding: 36px 40px 34px; display: flex; flex-direction: column; pointer-events: auto; }
+:is(#main-content, main) .kh-still h1 { font-size: clamp(72px, min(8.2vw, 14.2svh), 122px); line-height: 0.88; letter-spacing: -0.055em; margin-left: -0.055em; width: min-content; }
+.kh-still .kh-sub { margin-top: 30px; max-width: 52ch; }
+.kh-still .kh-clouds { margin-top: auto; display: grid; grid-template-columns: 1fr; gap: 14px; }
+:is(#main-content, main) .kh-still .kh-clouds p { font-family: var(--sans); font-size: 13px; line-height: 1.3; font-weight: 400; letter-spacing: 0; color: var(--kg-muted); text-align: left; }
+.kh-still .kh-clouds-row { display: flex; align-items: center; gap: 30px; }
+.kh-still .kh-clouds-row img { display: block; width: auto; max-width: none; filter: brightness(0) invert(0.95); }
+.kh-still .is-google { height: 23px; } .kh-still .is-aws { height: 34px; } .kh-still .is-azure { height: 62px; margin: -14px -12px; }
+/* The flow runs on past the fold and sinks into the page. The bright line round the
+   still ground keeps its full strength. */
+.kh-still { --run: 170px; --fade: 70px; }
+@media (max-width: 1239px) { .kh-still .kh-plot { margin-left: -8px; } }
+@media (max-width: 600px) {
+  .kh-still { --run: 64px; min-height: calc(610px + var(--run)); }
+  :is(#main-content, main) .kh-still .kh-copy { padding: 60px 16px 0; }
+  .kh-still .kh-plot { width: 100%; aspect-ratio: auto; margin: 0; padding: 22px 18px 72px; }
+  :is(#main-content, main) .kh-still h1 { font-size: min(18vw, 76px); }
+  .kh-still .kh-sub { margin-top: 20px; }
+  .kh-still .kh-clouds { margin-top: 32px; }
+  .kh-still .kh-clouds-row { gap: 20px; }
+  .kh-still .is-google { height: 19px; } .kh-still .is-aws { height: 28px; } .kh-still .is-azure { height: 52px; margin: -12px -10px; }
+}
+/* The plans band starts right under the hero, as it did under the old one. */
+:is(#main-content, main) .kh-still ~ .sh-arch-lattice-section { padding-top: 0 !important; }
+:is(#main-content, main) .kh-still ~ .sh-arch-lattice-section > .p2-wrap:first-child > .p2-cells-title:first-child { border-top-color: transparent !important; }
+
+/* Enterprise closing: the copy stands on the one plot that was levelled, as
+   one block: the question on two lines, what happens next, the button. */
+.kc-contour { display: flex; align-items: center; }
+:is(#main-content, main) .kc-contour .kc-copy { width: 100%; max-width: 1200px; margin: 0 auto; padding: 88px 24px 64px; pointer-events: none; }
+.kc-contour .kc-plot { box-sizing: border-box; width: clamp(470px, 44vw, 640px); margin: 0 0 0 auto; padding: 44px 0 44px 44px; pointer-events: auto; }
+:is(#main-content, main) .kc-contour h2 { font-size: clamp(36px, 3.5vw, 52px); line-height: 1.02; letter-spacing: -0.045em; margin-left: -0.04em; max-width: none; text-wrap: initial; }
+.kc-contour h2 span { display: block; white-space: nowrap; }
+:is(#main-content, main) .kc-contour .kh-sub { margin-top: 26px; max-width: 52ch; }
+.kc-contour .p2-cta-row { margin-top: 34px; }
+@media (max-width: 700px) {
+  .kc-contour { min-height: 760px; align-items: flex-end; }
+  :is(#main-content, main) .kc-contour .kc-copy { padding: 0 16px 56px; }
+  .kc-contour .kc-plot { width: 100%; margin: 0; padding: 24px 0; }
+  .kc-contour h2 span { display: inline; white-space: normal; }
+  :is(#main-content, main) .kc-contour h2 { font-size: min(9.6vw, 42px); line-height: 0.98; }
+}
+
+/* In-page drawings (art-enterprise.js): the size of each frame. */
+.sh-ag-art { height: 280px; background: var(--kg-page); }
+@media (max-width: 640px) { .sh-ag-art { height: 250px; } }
+
+@media (max-width: 1000px) {
+  html #main-content .kh-still .kh-clouds-row { gap: 3vw; }
+  html #main-content .kh-still .kh-clouds-row img { max-width: 20%; object-fit: contain; }
+}

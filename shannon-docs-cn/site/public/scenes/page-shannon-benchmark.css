@@ -1,0 +1,141 @@
+/* Only what the benchmark page needs on top of page.css. Every count drawn
+   here is exact: one stroke for one finding, or one stroke for one run. */
+.sx :is(pre, code) { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.sx :is(p, li, th, td) code { font-size: 14px; line-height: inherit; letter-spacing: -0.01em; font-weight: 400; color: var(--kg-ink); background: none; border: 0; border-radius: 0; padding: 0; white-space: normal; overflow-wrap: anywhere; }
+.sx b { font-weight: 500; color: var(--kg-ink); }
+:is(#main-content, main) .sx .bk-rest { color: var(--kg-guide); }
+.bk-nb { white-space: nowrap; }
+:is(#main-content, main) .sx .bk-note { margin-top: 40px; max-width: 92ch; }
+/* Two or three paragraphs side by side, under a heading. */
+.bk-prose { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 48px; margin-top: 48px; }
+:is(#main-content, main) .sx .bk-prose p { max-width: 62ch; margin: 0; }
+:is(#main-content, main) .sx .bk-next { margin-top: 16px; }
+
+/* One stroke per finding. --c is how many. */
+.bk-strokes { display: block; height: 40px; width: calc(var(--c) * 8px - 6px); background: repeating-linear-gradient(90deg, var(--kg-ink) 0 2px, var(--kg-page) 2px 8px); }
+.bk-them .bk-strokes { background: repeating-linear-gradient(90deg, var(--kg-muted) 0 2px, var(--kg-page) 2px 8px); }
+
+/* The glance: the cheapest run at the size of a headline. */
+.bk-lead { display: grid; grid-template-columns: minmax(0, 1fr) min(264px, 32%); gap: 32px 48px; align-items: end; margin-top: 136px; }
+.bk-lead .sx-num { margin: 0 0 -0.02em -0.045em; }
+:is(#main-content, main) .sx .bk-lead .sx-num { font-family: 'neue-haas-grotesk-display', var(--sans); word-spacing: 0.07em; font-size: clamp(128px, 24vw, 364px); line-height: 0.76; letter-spacing: -0.055em; color: var(--kg-ink); max-width: none; }
+:is(#main-content, main) .sx :is(.bk-lead, .bk-times, .sx-nums) h3 + p { margin-top: 6px; }
+:is(#main-content, main) .sx :is(.sx-nums, .bk-times) .sx-num { font-family: 'neue-haas-grotesk-display', var(--sans); word-spacing: 0.07em; font-size: clamp(84px, 9.8vw, 150px); line-height: 0.86; letter-spacing: -0.06em; color: var(--kg-ink); max-width: none; margin: 0 0 26px -0.05em; }
+.bk-two { margin-top: 128px !important; align-items: start; }
+.bk-tally { display: grid; gap: 22px; margin-top: 40px; }
+.bk-tally > div { display: grid; gap: 10px; font-size: 15px; line-height: 1.4; color: var(--kg-copy); }
+.bk-seven { display: flex; gap: 10px; }
+.bk-two .bk-seven { margin-top: 40px; }
+.bk-two .bk-seven .sx-mark { width: 40px; height: 40px; }
+.bk-times { margin-top: 128px; }
+.bk-runs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 32px; margin-top: 48px; align-items: start; }
+.bk-runs > div { display: grid; gap: 14px; font-size: 15px; line-height: 1.4; color: var(--kg-copy); }
+/* Runs for the price of one $4,000 scan: rows of 70 strokes, then the rest. */
+.bk-rows { display: block; width: 350px; max-width: 100%; }
+.bk-rows::before, .bk-rows::after { content: ''; display: block; background: repeating-linear-gradient(to bottom, rgba(var(--kg-page-rgb), 0) 0 13px, var(--kg-page) 13px 18px), repeating-linear-gradient(90deg, var(--kg-ink) 0 1px, var(--kg-page) 1px 5px); }
+.bk-rows::before { height: calc(var(--r) * 18px); }
+.bk-rows::after { width: calc(var(--m) * 5px - 4px); height: 13px; }
+
+/* The scoreboard. */
+:is(#main-content, main) .sx :is(.sx-results, .sx-patched) .sx-head p, :is(#main-content, main) :is(.sx-results, .sx-patched) .sx-head p { max-width: 72ch; }
+.bk-board :is(th, td) { padding: 24px 24px 26px 0; vertical-align: top; }
+.bk-board thead th, .bk-fixes thead th { vertical-align: bottom; text-wrap: balance; }
+.bk-board tbody td { padding-top: 29px; font-size: 15px; font-variant-numeric: tabular-nums; }
+.bk-who { display: block; font-family: 'neue-haas-grotesk-display', var(--sans); word-spacing: 0.07em; font-weight: 400; font-size: clamp(24px, 2vw, 30px); line-height: 1.1; letter-spacing: -0.03em; }
+.bk-links { display: flex; gap: 20px; margin-top: 12px; font-size: 15px; line-height: 1.4; font-weight: 400; }
+.sx .bk-links a { color: var(--kg-copy); text-decoration: underline; text-decoration-color: var(--kg-guide); text-decoration-thickness: 1px; text-underline-offset: 4px; transition: color 0.3s ease, text-decoration-color 0.2s ease; }
+.sx .bk-links a:is(:hover, :focus-visible) { color: var(--kg-ink); text-decoration-color: var(--kg-ink); }
+.bk-tp { display: grid; grid-template-columns: 34px auto; align-items: center; justify-content: start; color: var(--kg-ink); }
+.bk-tp .bk-strokes { height: 17px; width: calc(var(--c) * 5px - 4px); background: repeating-linear-gradient(90deg, var(--kg-ink) 0 1px, var(--kg-page) 1px 5px); transition: opacity 0.3s ease; }
+
+/* The run: notes on the left, the files themselves on the right. */
+.bk-run { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 64px 72px; margin-top: 96px; align-items: start; }
+.bk-run .sx-rows { margin-top: 0 !important; gap: 36px; }
+:is(#main-content, main) .bk-run .sx-rows p { max-width: 54ch; }
+.bk-files .sx-code { margin-top: 14px; font-size: clamp(13px, 1.06vw, 16px); line-height: 1.62; }
+.bk-files .sx-code + .sx-tag { margin-top: 40px !important; }
+
+/* Seven fixes. */
+.sx-patched .sx-field { height: clamp(430px, 37vw, 900px); }
+.sx-patched .sx-compare { margin-top: 24px; }
+.bk-commit { display: inline-block; margin-right: 20px; color: var(--kg-muted); font-weight: 400; }
+.sx .bk-commit code { color: inherit; font-size: 13.5px; }
+.bk-total { display: block; font-family: 'neue-haas-grotesk-display', var(--sans); word-spacing: 0.07em; font-size: clamp(28px, 2.75vw, 42px); line-height: 1; letter-spacing: -0.038em; color: var(--kg-ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bk-fixes tfoot :is(th, td) { border-top-color: var(--kg-guide); vertical-align: baseline; padding-top: 26px; }
+.bk-fixes tfoot th { font-weight: 500; color: var(--kg-ink); }
+:is(#main-content, main) .sx .bk-take h3 { font-family: 'neue-haas-grotesk-display', var(--sans); word-spacing: 0.07em; font-weight: 400; font-size: clamp(24px, 2vw, 30px); line-height: 1.12; letter-spacing: -0.025em; margin-left: -0.02em; text-wrap: balance; }
+:is(#main-content, main) .sx .bk-take p { margin-top: 18px; }
+
+/* One outline, two readings. */
+.bk-pull { margin-top: 88px !important; }
+:is(#main-content, main) .sx .bk-pull { font-size: clamp(34px, 3.9vw, 58px); line-height: 1.02; max-width: 19em; text-wrap: pretty; }
+
+/* Severity. */
+:is(#main-content, main) .sx .bk-figlead { margin-top: 88px; color: var(--kg-ink); max-width: 64ch; }
+.bk-five { margin-top: 48px !important; align-items: start; }
+:is(#main-content, main) .sx .bk-five .sx-num, .bk-five .sx-num { font-size: clamp(64px, 6vw, 92px); margin-bottom: 22px; }
+.bk-part { display: block; height: 3px; background: linear-gradient(90deg, var(--kg-ink) var(--v), var(--kg-rule) var(--v)); }
+.bk-name { display: block; margin-top: 14px; font-size: 15px; line-height: 1.4; color: var(--kg-copy); text-wrap: balance; }
+.bk-them .sx-num, :is(#main-content, main) .sx .bk-them .sx-num { color: var(--kg-muted); }
+.bk-them .bk-part { background: linear-gradient(90deg, var(--kg-muted) var(--v), var(--kg-rule) var(--v)); }
+
+/* The price: words stand in the space the cheap runs leave empty. */
+.bk-above { width: min(100%, 760px); }
+.bk-above h2 { max-width: 8.4em; }
+.bk-table-top { height: clamp(150px, 13vw, 360px); }
+.bk-costs { display: grid; grid-template-columns: repeat(4, 21.74%) minmax(0, 1fr); width: min(calc(100vw - 24px), calc(50vw + 576px)); }
+.bk-costs li { padding-right: 24px; transition: opacity 0.3s ease; }
+.bk-costs li > * { display: block; }
+.bk-costs b { font-family: 'neue-haas-grotesk-display', var(--sans); word-spacing: 0.07em; font-weight: 400; font-size: clamp(28px, 2.75vw, 42px); line-height: 1; letter-spacing: -0.038em; font-variant-numeric: tabular-nums; }
+.bk-x { margin-bottom: 8px; font-size: 15px; line-height: 1.4; color: var(--kg-copy); }
+.bk-costs .bk-them b { margin-top: 29px; }
+.bk-costs .bk-name { max-width: 11em; margin-top: 10px; }
+
+/* The merge. */
+.bk-merge { margin-top: 72px; font-size: 15px; line-height: 1.5; color: var(--kg-copy); }
+.bk-merge > div { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 2fr) minmax(0, 4fr) 96px; gap: 16px 32px; align-items: center; padding: 20px 0 22px; border-top: 1px solid var(--kg-rule); transition: opacity 0.3s ease; }
+.bk-model { font-family: 'neue-haas-grotesk-display', var(--sans); word-spacing: 0.07em; font-size: clamp(24px, 2vw, 30px); line-height: 1.1; letter-spacing: -0.03em; color: var(--kg-ink); }
+.bk-merge .sx-mark { width: 22px; height: 22px; }
+@media (hover: hover) { .bk-merge:has(> div:hover) > div:not(:hover) { opacity: 0.45; } .bk-costs:has(li:hover) li:not(:hover) { opacity: 0.45; } }
+
+/* The pipeline, the command first. */
+:is(#main-content, main) .sx .bk-file { margin-top: 80px; }
+.sx-pipeline .sx-code { margin-top: 14px; font-size: clamp(14px, 1.72vw, 26px); line-height: 1.5; letter-spacing: -0.02em; }
+
+.sx-portfolio .bk-prose { gap: 32px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.bk-sums { margin-top: 112px !important; }
+:is(#main-content, main) .sx .bk-sums .sx-num { font-size: clamp(96px, 13.4vw, 194px); line-height: 0.8; }
+
+@media (min-width: 761px) { .bk-fixes tbody td { white-space: nowrap; } .bk-fixes :is(th, td):not(:last-child) { padding-right: 20px; } }
+@media (max-width: 1000px) {
+  .bk-above { width: auto; }
+  .bk-runs > div { grid-template-columns: minmax(0, 1fr); font-size: var(--small-copy); }
+  .bk-rows { width: 100%; }
+  .bk-rows::before, .bk-rows::after {
+    background-size: auto, calc(100% / 70) 100%;
+    background-image: repeating-linear-gradient(transparent 0 13px, var(--kg-page) 13px 18px),
+      linear-gradient(to right, var(--kg-ink) 30%, var(--kg-page) 30%);
+  }
+  .bk-rows::after { width: 100%; clip-path: inset(0 calc(100% - var(--m) * 100% / 70) 0 0); }
+  html #main-content .sx .bk-lead .sx-num { font-size: 17vw; }
+  html #main-content .sx .bk-five .sx-num { font-size: 5.6vw; }
+  html #main-content .sx :is(.bk-two, .bk-sums, .bk-times) .sx-num { font-size: 9vw; }
+  .bk-tally .bk-strokes { width: calc(var(--c) * 5px - 4px); background-size: 5px 100%; }
+  .bk-seven { gap: 1vw; }
+  .bk-costs { width: 100%; grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: 1vw; }
+  .bk-costs li { padding-right: 0; }
+  .bk-costs :is(.bk-x, .bk-name) { font-size: var(--small-copy); }
+  .bk-costs b { font-size: 4vw; }
+  .bk-two .bk-seven .sx-mark { width: 4vw; height: 4vw; }
+  .bk-nb { white-space: normal; }
+  .bk-table-top { height: 520px; }
+}
+@media (max-width: 760px) {
+  /* All 32 strokes of the longest row have to fit half a phone. */
+  .bk-tp .bk-strokes { width: calc(var(--c) * 4px - 3px); background: repeating-linear-gradient(90deg, var(--kg-ink) 0 1px, var(--kg-page) 1px 4px); }
+  .bk-lead { margin-top: 88px; }
+  .bk-two, .bk-times, .bk-sums { margin-top: 88px !important; }
+  .sx-patched .sx-field { height: 520px; }
+  /* The five stacks carry their own prices; the list below names them. */
+  .bk-table-top { height: 500px; }
+}

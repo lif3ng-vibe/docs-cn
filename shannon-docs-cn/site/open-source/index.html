@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+
+<script nonce="bMKCjpT4MTzUGuRAOqaQcOIr">
+(function(){
+  if (window.__kgEmbed) return;
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){window.dataLayer.push(arguments);}
+  gtag('consent', 'default', {
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    analytics_storage: 'denied',
+    functionality_storage: 'granted',
+    security_storage: 'granted',
+    wait_for_update: 500
+  });
+})();
+</script>
+
+<script nonce="bMKCjpT4MTzUGuRAOqaQcOIr">
+window.dataLayer = window.dataLayer || [];
+window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+(function() {
+  var loaded = false;
+  function loadGTM() {
+    if (loaded) return; loaded = true;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-5V39ZK9V';
+    document.head.appendChild(s);
+  }
+  var schedule = function() {
+    (window.requestIdleCallback || function(cb){ setTimeout(cb, 1500); })(loadGTM, {timeout: 3000});
+  };
+  if (document.readyState === 'complete') schedule();
+  else window.addEventListener('load', schedule);
+})();
+</script>
+
+
+<link rel="stylesheet" href="/public/vendor/cookieconsent/cookieconsent.css">
+<link rel="stylesheet" href="/public/cookie-consent.css?v=4">
+<script defer src="/public/vendor/cookieconsent/cookieconsent.umd.js" nonce="bMKCjpT4MTzUGuRAOqaQcOIr"></script>
+<script defer src="/public/cookie-consent.js?v=3" nonce="bMKCjpT4MTzUGuRAOqaQcOIr"></script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Shannon | Autonomous AI Pentester for Web Apps and APIs</title>
+<meta name="description" content="Shannon is an open-source autonomous AI pentester for web apps and APIs. It executes real exploits and reports only proven vulnerabilities." />
+<link rel="canonical" href="https://keygraph.io/open-source" />
+<meta name="robots" content="index, follow" />
+<meta property="og:title" content="Shannon | Autonomous AI Pentester for Web Apps and APIs" />
+<meta property="og:description" content="Shannon is an open-source autonomous AI pentester for web apps and APIs. It executes real exploits and reports only proven vulnerabilities." />
+<meta property="og:url" content="https://keygraph.io/open-source" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Keygraph" />
+<meta property="og:image" content="https://keygraph.io/public/og-image.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Shannon | Autonomous AI Pentester for Web Apps and APIs" />
+<meta name="twitter:description" content="Shannon is an open-source autonomous AI pentester for web apps and APIs. It executes real exploits and reports only proven vulnerabilities." />
+<meta name="twitter:image" content="https://keygraph.io/public/og-image.png" />
+<script type="application/ld+json" nonce="bMKCjpT4MTzUGuRAOqaQcOIr">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://keygraph.io/#organization",
+      "name": "Keygraph",
+      "legalName": "Keygraph, Inc.",
+      "url": "https://keygraph.io",
+      "description": "Keygraph builds the Continuous Agentic Pentesting Platform: automated application penetration testing for the enterprise, on every build.",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://keygraph.io/public/keygraph-wordmark.png",
+        "contentUrl": "https://keygraph.io/public/keygraph-wordmark.png",
+        "width": 1200,
+        "height": 300
+      },
+      "sameAs": ["https://github.com/KeygraphHQ"]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://keygraph.io/open-source#shannon",
+      "name": "Shannon",
+      "description": "Open-source AI pentester for web applications and APIs, built by Keygraph. Reads your source, runs real exploits against the running app, and reports only what it can prove.",
+      "applicationCategory": "SecurityApplication",
+      "applicationSubCategory": "Application Security Testing",
+      "operatingSystem": "Linux, macOS (Docker)",
+      "url": "https://keygraph.io/open-source",
+      "license": "https://www.gnu.org/licenses/agpl-3.0.html",
+      "downloadUrl": "https://github.com/KeygraphHQ/shannon",
+      "softwareHelp": "https://keygraph.io/docs/tutorials/quick-start/",
+      "creator": { "@id": "https://keygraph.io/#organization" }
+    }
+  ]
+}
+</script>
+<link rel="icon" href="public/favicon-k.ico?v=3" type="image/x-icon" sizes="16x16 32x32 48x48">
+<link rel="icon" href="public/favicon-k.svg?v=3" type="image/svg+xml" sizes="any">
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#121110" />
+<link rel="apple-touch-icon" href="public/web-app-manifest-512x512.png?v=5" />
+<link rel="manifest" href="public/site.webmanifest?v=5" />
+<link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+<link rel="preconnect" href="https://use.typekit.net" crossorigin>
+
+<link rel="stylesheet" href="https://use.typekit.net/myc4max.css">
+<link rel="stylesheet" href="/public/site.css?v=1">
+<style>
+  html { overflow-x: hidden; }
+  .os-stars-top { display: inline-flex; align-items: center; gap: 8px; }
+  .os-stars-icon { width: 14px; height: 14px; color: inherit; flex-shrink: 0; }
+  .os-stars-count { font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: 0.06em; color: inherit; }
+  .os-stars-label { font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: inherit; font-weight: 600; }
+  .os-stars-label::before { content: "\00B7"; margin-right: 8px; opacity: 0.6; }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+  .os-code-copy { background: var(--btn2-bg); border: 1px solid var(--btn2-bg); border-radius: 999px; color: var(--btn2-ink); padding: 5px 12px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; transition: background 0.2s, color 0.2s, border-color 0.2s; font-weight: 600; }
+  .os-code-copy:hover { background: var(--btn2-bg-hover); border-color: var(--btn2-bg-hover); color: var(--btn2-ink); }
+  .os-code-copy.copied { color: var(--accent-text); }
+  html { background: var(--bg); }
+  body { min-height: 100vh !important; display: flex !important; flex-direction: column !important; }
+  body > footer { margin-top: auto !important; }
+
+  @media (max-width: 640px) {
+    nav { padding: 0; }
+    footer { padding: 48px 0 20px; }
+  }
+  main.cf-dark {
+    position: relative; isolation: isolate; background: var(--ground);
+    --bg: var(--ground); --bg-alt: var(--panel); --paper: var(--panel); --white: var(--ramp-11);
+    --ink: var(--ramp-10); --text: var(--ramp-10); --text-sec: var(--ramp-7); --text-tri: var(--ramp-6);
+    --border: var(--hud-line); --border-lt: var(--hud-hair); --accent: var(--yellow);
+    color: var(--text);
+  }
+  main.cf-dark [style*="background:var(--white)"] { background: var(--bg-alt) !important; }
+  h1 { font-family: var(--sans); font-weight: 700; font-size: clamp(34px, 5vw, 62px);
+    line-height: 1.06; letter-spacing: -0.03em; }
+  h1 em { font-style: normal; font-weight: inherit; color: var(--text-tri); text-decoration: none; }
+  .p2-hero-plate { position: absolute; inset: 84px var(--gutter) 26px; z-index: 0;
+    border-radius: 26px; overflow: hidden; pointer-events: none; }
+  .p2-cta-row { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+  .os-chip { gap: 8px; transition: border-color 0.2s; }
+  a.os-chip:hover { border-color: var(--ink-deep); }
+  .os-chip svg, .os-chip .os-stars-icon { width: 13px; height: 13px; flex: none; color: inherit; }
+  .os-chip .os-stars-top { display: inline-flex; align-items: center; gap: 8px; }
+  .os-chip .os-stars-count, .os-chip .os-stars-label { font: inherit; letter-spacing: inherit;
+    color: inherit; }
+  .p2-final { padding: 0 0 26px; }
+  .p2-plate { position: relative; overflow: hidden; border-radius: 26px;
+    margin: 0 var(--gutter); padding: 92px var(--gutter) 96px; text-align: center; }
+  .p2-plate > * { position: relative; z-index: 1; }
+  .p2-plate h2 { font-family: var(--sans); font-size: clamp(30px, 4.2vw, 52px);
+    font-weight: 700; letter-spacing: -0.03em; line-height: 1.05; margin: 0 auto 18px;
+    max-width: 880px; }
+  #main-content .p2-plate h2 em { font-style: normal; color: inherit; }
+  .p2-plate p { font-size: 17px; line-height: 1.55; margin: 0 auto 32px; max-width: 560px; }
+
+  @media (max-width: 700px) {
+    .p2-hero-plate { inset: 76px var(--gutter) 18px; border-radius: 20px; }
+    .p2-final { padding-bottom: 18px; }
+    .p2-plate { padding: 64px var(--gutter) 68px; border-radius: 20px; }
+  }
+  .p2-tabs { display: flex; gap: 0; border-bottom: 1px solid var(--hud-hair);
+    background: var(--ground); overflow-x: auto; }
+  .p2-tab { appearance: none; background: none; border: 0; cursor: pointer;
+    padding: 12px 18px; font-family: var(--mono); font-size: 11.5px; font-weight: 600;
+    letter-spacing: 0.06em; color: var(--text-tri); white-space: nowrap;
+    border-bottom: 2px solid transparent; transition: color 0.18s, background 0.18s, border-color 0.18s; }
+  .p2-tab:hover { color: var(--light); }
+  .p2-tab[aria-selected="true"] { background: var(--ramp-4); color: var(--ramp-10); border-bottom-color: var(--yellow); }
+  .p2-pane { display: none; margin: 0; padding: 20px 18px 22px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .p2-pane[data-active="true"] { display: block; }
+  .p2-pane pre { margin: 0; font-family: var(--code); font-size: 12.5px; line-height: 1.85;
+    color: rgba(var(--ink-rgb), 0.9); white-space: pre; }
+  .p2-pane code { display: block; counter-reset: ln; }
+  .p2-pane .l { display: block; position: relative; padding-left: 38px; min-height: 1.85em; }
+  .p2-pane .l::before { counter-increment: ln; content: counter(ln, decimal-leading-zero);
+    position: absolute; left: 0; color: rgba(var(--ink-rgb), 0.33); }
+  .p2-pane .c { color: var(--text-tri); }
+  .p2-pane .k { color: var(--ink); font-weight: 600; }
+  .p2-pane .s { color: rgba(var(--ink-rgb), 0.73); }
+  .os-code-copy { appearance: none; background: none; border: 0; border-radius: 0;
+    padding: 12px 18px; font-family: var(--mono); font-size: 11.5px; font-weight: 600;
+    letter-spacing: 0.06em; text-transform: none; color: var(--text-tri); cursor: pointer;
+    transition: color 0.18s; }
+  .os-code-copy:hover { background: none; color: var(--light); }
+  .os-code-copy.copied { color: var(--accent-text); }
+  .os-bench:is(:hover, :focus-visible) .os-bench-link { color: var(--accent-text);
+    border-bottom-color: var(--accent-text); }
+  .os-cell-table .p2-table :is(th, td) { padding: 18px 22px; border-bottom: 1px solid var(--hud-hair); }
+  .os-cell-table .p2-table tbody tr:last-child :is(th, td) { border-bottom: 0; }
+  .os-cell-table .p2-table :is(thead, tbody) th:first-child { width: 26%; padding-left: 28px; }
+  .p2-section:has(+ .p2-final) { padding-bottom: 80px; }
+  @media (max-width: 700px) {
+    .p2-section:has(+ .p2-final) { padding-bottom: 64px; }
+    .os-cell-table .p2-table :is(th, td) { padding: 16px 14px; }
+    .os-cell-table .p2-table :is(thead, tbody) th:first-child { padding-left: 20px; }
+  }
+  @media (max-width: 760px) {
+    .os-cell-table .p2-table :is(tbody, tr, th, td) { display: block; width: auto; }
+    .os-cell-table .p2-table tbody :is(th, td) { padding: 0; border: 0; }
+    .os-cell-table .p2-table :is(thead, tbody) th:first-child { width: auto; padding-left: 0; }
+  }
+  @media (max-width: 480px) {
+    .p2-plate .p2-cta-row { display: grid; grid-template-columns: max-content;
+      justify-content: center; }
+    .p2-plate .p2-cta-row .p2-btn { width: 100%; }
+  }
+  @media (max-width: 560px) {
+    html #main-content :is(.os-lat-4, .os-vulns) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    html #main-content .os-lat-4 > .os-cell :is(.os-cell-icon, .os-cell-num) { margin-bottom: 12px; } }
+  .os-lat > :is(.os-cell-term, .os-launch, .os-warn) {
+    grid-column: 1 / -1; }
+  .os-launch-copy { padding: 30px 32px 32px; }
+  .os-step:is(:hover, :focus-visible) { background-color: rgba(242, 236, 224, 0.025); }
+  .os-step:is(:hover, :focus-visible) .os-step-num { color: var(--accent-text); }
+  .os-lat-arch:has(.os-step[data-n="1"]:is(:hover, :focus-visible)) .oa-n1 .ib-edge,
+  .os-lat-arch:has(.os-step[data-n="2"]:is(:hover, :focus-visible)) .oa-n2 .ib-edge,
+  .os-lat-arch:has(.os-step[data-n="3"]:is(:hover, :focus-visible)) .oa-n3 .ib-edge,
+  .os-lat-arch:has(.os-step[data-n="4"]:is(:hover, :focus-visible)) .oa-n4 .ib-edge,
+  .os-lat-arch:has(.os-step[data-n="5"]:is(:hover, :focus-visible)) .oa-n5 .ib-edge,
+  .os-lat-arch:has(.os-step[data-n="6"]:is(:hover, :focus-visible)) .oa-n6 .ib-edge { stroke: var(--yellow); }
+  .os-lat-arch:has(.os-step[data-n="1"]:is(:hover, :focus-visible)) .oa-n1 .ib-ic,
+  .os-lat-arch:has(.os-step[data-n="2"]:is(:hover, :focus-visible)) .oa-n2 .ib-ic,
+  .os-lat-arch:has(.os-step[data-n="3"]:is(:hover, :focus-visible)) .oa-n3 .ib-ic { stroke: var(--accent-text); color: var(--accent-text); }
+  .os-lat-arch:has(.os-step[data-n="1"]:is(:hover, :focus-visible)) text.oa-n1,
+  .os-lat-arch:has(.os-step[data-n="2"]:is(:hover, :focus-visible)) text.oa-n2,
+  .os-lat-arch:has(.os-step[data-n="3"]:is(:hover, :focus-visible)) text.oa-n3,
+  .os-lat-arch:has(.os-step[data-n="4"]:is(:hover, :focus-visible)) text.oa-n4,
+  .os-lat-arch:has(.os-step[data-n="5"]:is(:hover, :focus-visible)) text.oa-n5,
+  .os-lat-arch:has(.os-step[data-n="6"]:is(:hover, :focus-visible)) text.oa-n6 { fill: var(--accent-text); }
+  .os-lat-arch:has(.os-step[data-n="1"]:is(:hover, :focus-visible)) g.oa-n1,
+  .os-lat-arch:has(.os-step[data-n="2"]:is(:hover, :focus-visible)) g.oa-n2,
+  .os-lat-arch:has(.os-step[data-n="3"]:is(:hover, :focus-visible)) g.oa-n3,
+  .os-lat-arch:has(.os-step[data-n="4"]:is(:hover, :focus-visible)) g.oa-n4,
+  .os-lat-arch:has(.os-step[data-n="5"]:is(:hover, :focus-visible)) g.oa-n5,
+  .os-lat-arch:has(.os-step[data-n="6"]:is(:hover, :focus-visible)) g.oa-n6 { transform: translateY(-10px); }
+</style>
+
+<link rel="stylesheet" href="/public/hero-ideas.css?v=23">
+<link rel="stylesheet" href="/public/scenes/open-source.css?v=8">
+<link rel="stylesheet" href="/public/scenes/art.css?v=3">
+<link rel="stylesheet" href="/public/scenes/page.css?v=10">
+<link rel="stylesheet" href="/public/scenes/page-open-source.css?v=11">
+<link rel="stylesheet" href="/public/scenes/footer.css?v=21">
+<link rel="stylesheet" href="/public/scenes/menu.css?v=5">
+<link rel="stylesheet" href="/public/theme.css?v=4">
+<script src="/public/theme.js?v=5" nonce="bMKCjpT4MTzUGuRAOqaQcOIr"></script>
+</head>
+<body>
+<a class="kg-skip-link" href="#main-content">Skip to main content</a>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5V39ZK9V"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+
+<script nonce="bMKCjpT4MTzUGuRAOqaQcOIr">
+(function () {
+  var bar = document.getElementById('announce-bar');
+  if (!bar) return;
+  var root = document.documentElement;
+  var KEY = 'kg-announce-dismissed';
+
+  function close() {
+    bar.remove();
+    root.style.setProperty('--banner-h', '0px');
+    root.classList.add('kg-banner-gone');
+  }
+
+  /* Runs inline, before the rest of the document parses, so a bar the reader
+     already dismissed never gets a frame on screen. */
+  var seen = false;
+  try { seen = localStorage.getItem(KEY) === '1'; } catch (e) {}
+  if (seen) { close(); return; }
+
+  function setH() { root.style.setProperty('--banner-h', bar.offsetHeight + 'px'); }
+  setH();
+  window.addEventListener('resize', setH, { passive: true });
+  window.addEventListener('load', setH);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(setH);
+
+  bar.querySelector('.announce-close').addEventListener('click', function () {
+    try { localStorage.setItem(KEY, '1'); } catch (e) {}
+    close();
+    document.querySelector('#main-nav .nav-logo')?.focus({ preventScroll: true });
+  });
+
+  /* The bar scrolls away with the page; flag when it has so the fixed chrome
+     can close the gap it was holding open. */
+  function onScroll() {
+    root.classList.toggle('kg-banner-gone', window.scrollY > bar.offsetHeight);
+  }
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+})();
+
+/* The outro's only remaining job is measuring where the wordmark's ink starts,
+   so the gradient can begin exactly there. The reveal itself is pure layout --
+   a pinned panel behind an opaque page -- and needs no scroll handler. */
+(function () {
+  var outro = document.getElementById('p2-outro');
+  if (!outro) return;
+  var mark = outro.querySelector('.p2-outro-mark');
+  if (!mark) return;
+
+  /* Geist sets its ink top 0.145em below the line box top (baseline at 0.855em
+     less a 0.710em cap rise), and the line box is what getBoundingClientRect
+     reports -- so the gradient would begin high by that much without it. */
+  function measure() {
+    var pr = outro.getBoundingClientRect();
+    var mr = mark.getBoundingClientRect();
+    if (!pr.height) return;
+    var fs = parseFloat(getComputedStyle(mark).fontSize) || 0;
+    var inkTop = (mr.top - pr.top) + 0.145 * fs;
+    outro.style.setProperty('--mark-ink-top',
+      Math.max(0, Math.min(100, inkTop / pr.height * 100)).toFixed(2) + '%');
+  }
+
+  measure();
+  window.addEventListener('resize', measure, { passive: true });
+  window.addEventListener('load', measure);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+})();
+</script>
+
+<nav id="main-nav">
+  <div class="nav-inner">
+    <div class="nav-left">
+      <a href="/" class="nav-logo"><img src="/public/keygraph-logo.svg?v=1" alt="Keygraph" width="109" height="26"></a>
+    </div>
+    <div class="nav-links">
+      <div class="nav-dropdown-wrap nav-mega" id="platform-dropdown">
+        <button class="nav-dropdown-trigger active" aria-haspopup="true" aria-expanded="false">
+          Platform
+          <svg class="nav-chev" aria-hidden="true" viewBox="0 0 24 24"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><path d="M6 9L12 15L18 9"/></g></svg>
+        </button>
+        <div class="nav-dropdown nav-mega-panel nm">
+            <div class="nm-col">
+              <div class="nm-h">Platform</div>
+              <a class="nm-i" href="/agentic-whitebox-pentester"><b>Whitebox Pentester</b><span>Reads your code, then exploits the app</span></a>
+              <a class="nm-i" href="/agentic-blackbox-pentester"><b>Blackbox Pentester</b><span>Attacks your app from the outside</span></a>
+              <a class="nm-i" href="/agentic-sast"><b>Agentic SAST</b><span>Data-flow findings, secrets included</span></a>
+              <a class="nm-i" href="/sca"><b>SCA</b><span>Shows which CVEs your code reaches</span></a>
+            </div>
+            <div class="nm-col">
+              <div class="nm-h">Tools</div>
+              <a class="nm-i" href="/security-scanner"><b>Security Scanner</b><span>Free React and Next.js scan, in beta</span></a>
+              <a class="nm-i" href="/cve-mcp"><b>CVE MCP Server</b><span>Dependency checks in your AI assistant</span></a>
+              <div class="nm-h">Services</div>
+              <a class="nm-i" href="/attestation"><b>Attestation</b><span>Signed pentest reports for audits</span></a>
+            </div>
+            <a class="nm-oss" href="/open-source"><canvas aria-hidden="true"></canvas><b>Shannon OSS</b><span>Open-source whitebox AI pentester</span><span data-stars>54k+ stars on GitHub</span></a>
+        </div>
+      </div>
+      <div class="nav-dropdown-wrap nav-mega" id="resources-dropdown">
+        <button class="nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false">
+          Resources
+          <svg class="nav-chev" aria-hidden="true" viewBox="0 0 24 24"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><path d="M6 9L12 15L18 9"/></g></svg>
+        </button>
+        <div class="nav-dropdown nav-mega-panel nm">
+            <div class="nm-col">
+              <div class="nm-h">Resources</div>
+              <a class="nm-i" href="/blog"><b>Blog</b><span>Engineering and security writing</span></a>
+              <a class="nm-i" href="/docs/"><b>Shannon Docs</b><span>Install, configure, and run</span></a>
+              <a class="nm-i" href="/shannon-benchmark"><b>Shannon benchmark</b><span>Shannon 3.0 against Aikido and XBOW</span></a>
+              <a class="nm-i" href="/integrations"><b>Integrations</b><span>Source control, SSO, ticketing, and AI</span></a>
+            </div>
+            <div class="nm-col">
+              <div class="nm-h">Compare</div>
+              <a class="nm-i" href="/keygraph-vs-xbow"><b>vs XBOW</b><span>A pentest that also closes the loop</span></a>
+              <a class="nm-i" href="/keygraph-vs-semgrep"><b>vs Semgrep</b><span>Exploits instead of pattern rules</span></a>
+              <a class="nm-i" href="/keygraph-vs-github-advanced-security"><b>vs GitHub Advanced Security</b><span>Proven exploits instead of alerts</span></a>
+              <a class="nm-i" href="/keygraph-vs-sonarqube"><b>vs SonarQube</b><span>SAST rules vs proven exploits</span></a>
+            </div>
+        </div>
+      </div>
+      <div class="nav-dropdown-wrap nav-mega" id="company-dropdown">
+        <button class="nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false">
+          Company
+          <svg class="nav-chev" aria-hidden="true" viewBox="0 0 24 24"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><path d="M6 9L12 15L18 9"/></g></svg>
+        </button>
+        <div class="nav-dropdown nav-mega-panel nm">
+            <div class="nm-col">
+              <div class="nm-h">Company</div>
+              <a class="nm-i" href="/about"><b>About Keygraph</b><span>The team behind Shannon</span></a>
+              <a class="nm-i" href="/contact"><b>Contact</b><span>Sales, support, and technical demos</span></a>
+            </div>
+            <div class="nm-col nm-two">
+              <div class="nm-h">Legal</div>
+              <a class="nm-i" href="/trust"><b>Trust Center</b><span>Every security document in one place</span></a>
+              <a class="nm-i" href="/code-security-posture"><b>Code Security Posture</b><span>How the platform handles your code</span></a>
+              <a class="nm-i" href="/subprocessors"><b>Subprocessors</b><span>Who processes your data</span></a>
+              <a class="nm-i" href="/terms"><b>Terms of Service</b><span>The terms for using Keygraph</span></a>
+              <a class="nm-i" href="/privacy"><b>Privacy Policy</b><span>How we collect and use personal data</span></a>
+              <a class="nm-i" href="/dpa"><b>DPA</b><span>Our data processing terms</span></a>
+            </div>
+        </div>
+      </div>
+      <a href="/pricing" data-page="pricing">Pricing</a>
+      <a href="/enterprise" data-page="enterprise">Enterprise</a>
+    </div>
+    <div class="nav-right">
+      <a href="https://login.keygraph.app/login" class="nav-login">Login</a>
+      <a href="/demo?to=https%3A%2F%2Fcal.com%2Fteam%2Fkeygraph%2Fkeygraph-technical-demo" class="btn-primary" style="display:inline-block;text-decoration:none"><span class="nav-cta-top">Schedule a Technical Demo</span><span class="nav-cta-scrolled">Contact Sales</span></a>
+      <button class="nav-hamburger" id="nav-hamburger" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+<main id="main-content" tabindex="-1" class="cf-dark sx-page">
+<div class="nav-mobile-menu" id="nav-mobile-menu">
+  <details name="kg-menu">
+    <summary>Platform</summary>
+    <div class="nm-sub">
+      <div class="nm-g">
+        <div class="nm-h">Platform</div>
+        <a href="/agentic-whitebox-pentester">Whitebox Pentester</a>
+        <a href="/agentic-blackbox-pentester">Blackbox Pentester</a>
+        <a href="/agentic-sast">Agentic SAST</a>
+        <a href="/sca">SCA</a>
+      </div>
+      <div class="nm-g">
+        <div class="nm-h">Tools</div>
+        <a href="/security-scanner">Security Scanner</a>
+        <a href="/cve-mcp">CVE MCP Server</a>
+        <div class="nm-h">Services</div>
+        <a href="/attestation">Attestation</a>
+        <div class="nm-h">Open source</div>
+        <a href="/open-source">Shannon OSS</a>
+      </div>
+    </div>
+  </details>
+  <details name="kg-menu">
+    <summary>Resources</summary>
+    <div class="nm-sub">
+      <div class="nm-g">
+        <div class="nm-h">Resources</div>
+        <a href="/blog">Blog</a>
+        <a href="/docs/">Shannon Docs</a>
+        <a href="/shannon-benchmark">Shannon benchmark</a>
+        <a href="/integrations">Integrations</a>
+      </div>
+      <div class="nm-g">
+        <div class="nm-h">Compare</div>
+        <a href="/keygraph-vs-xbow">vs XBOW</a>
+        <a href="/keygraph-vs-semgrep">vs Semgrep</a>
+        <a href="/keygraph-vs-github-advanced-security">vs GitHub Advanced Security</a>
+        <a href="/keygraph-vs-sonarqube">vs SonarQube</a>
+      </div>
+    </div>
+  </details>
+  <details name="kg-menu">
+    <summary>Company</summary>
+    <div class="nm-sub">
+      <div class="nm-wide" style="--rows:1">
+        <div class="nm-h">Company</div>
+        <a href="/about">About Keygraph</a>
+        <a href="/contact">Contact</a>
+      </div>
+      <div class="nm-wide" style="--rows:3">
+        <div class="nm-h">Legal</div>
+        <a href="/trust">Trust Center</a>
+        <a href="/code-security-posture">Code Security Posture</a>
+        <a href="/subprocessors">Subprocessors</a>
+        <a href="/terms">Terms of Service</a>
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/dpa">DPA</a>
+      </div>
+    </div>
+  </details>
+  <a class="nm-row" href="/pricing">Pricing</a>
+  <a class="nm-row" href="/enterprise">Enterprise</a>
+  <a class="nm-row" href="https://login.keygraph.app/login">Login</a>
+  <a href="/demo?to=https%3A%2F%2Fcal.com%2Fteam%2Fkeygraph%2Fkeygraph-technical-demo" class="mobile-nav-cta">Schedule a Technical Demo</a>
+</div>
+
+<section class="kh kh-apart">
+  <canvas class="kh-canvas" aria-hidden="true"></canvas>
+  <div class="kh-copy">
+    <h1 class="visually-hidden">Shannon, an autonomous AI pentester for web applications and APIs</h1>
+    <div class="kh-lead">
+    <a href="https://github.com/KeygraphHQ/shannon" target="_blank" rel="noopener noreferrer" class="os-chip" aria-label="Shannon stars on GitHub">
+      <div class="os-stars-top">
+        <svg class="os-stars-icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path class="kgi" d="M12 2.3L14.4 9.6L22 9.6L15.8 14L18.2 21.3L12 16.8L5.8 21.3L8.2 14L2 9.6L9.6 9.6Z"/></svg>
+        <span class="os-stars-count" id="github-star-count-os">54,723</span>
+      </div>
+      <span class="os-stars-label">Stars on GitHub</span>
+    </a>
+    <p class="kh-sub">Open-source pentesting for web apps and APIs.</p>
+    </div>
+    <div class="p2-cta-row">
+      <a href="https://github.com/KeygraphHQ/shannon" target="_blank" rel="noopener noreferrer" class="p2-btn p2-btn-primary">View on GitHub&nbsp;&rarr;</a>
+      <a href="/docs/" class="p2-btn p2-btn-ghost">Shannon Docs&nbsp;&rarr;</a>
+      <a href="https://discord.gg/keygraph-community" target="_blank" rel="noopener noreferrer" class="p2-btn p2-btn-ghost">Join the Discord&nbsp;&rarr;</a>
+    </div>
+  </div>
+</section>
+<script src="/public/scenes/core.js?v=12" defer nonce="bMKCjpT4MTzUGuRAOqaQcOIr"></script>
+<script src="/public/scenes/art.js?v=3" defer nonce="bMKCjpT4MTzUGuRAOqaQcOIr"></script>
+<script src="/public/scenes/open-source.js?v=8" defer nonce="bMKCjpT4MTzUGuRAOqaQcOIr"></script>
+<script src="/public/scenes/page-open-source.js?v=6" defer nonce="bMKCjpT4MTzUGuRAOqaQcOIr"></script>
+<script src="/public/scenes/footer.js?v=7" defer nonce="bMKCjpT4MTzUGuRAOqaQcOIr"></script>
+<script src="/public/scenes/menu.js?v=5" defer nonce="bMKCjpT4MTzUGuRAOqaQcOIr"></script>
+<script src="/public/scenes/fold.js?v=2" defer nonce="bMKCjpT4MTzUGuRAOqaQcOIr"></script>
+
+
+<section class="sx sx-first sx-launch">
+  <div class="sx-in">
+    <h2>Launch Shannon</h2>
+    <pre id="os-launch-contents" class="os-cmd"><span class="os-dollar">$ </span>npx <wbr>@keygraph/<wbr>shannon@latest</pre>
+    <div class="os-under">
+      <p class="os-under-copy"><span class="sx-tag">Terminal</span> <button type="button" class="sx-copy" id="os-launch-copy" aria-label="Copy command">Copy</button></p>
+      <p>Run Shannon locally. See the <a href="#quick-start">requirements</a> or <a href="#editions">compare editions</a>.</p>
+      <p>Run the CLI locally or in CI/CD. Export findings as PDF or SARIF.</p>
+    </div>
+  </div>
+</section>
+
+
+<section class="sx sx-say">
+  <div class="sx-in">
+    <p class="sx-big">Every confirmed finding comes with proof.</p>
+    <p class="sx-big en-quiet">The report shows how to reproduce each issue in the running app.</p>
+  </div>
+</section>
+
+
+<section class="sx sx-what">
+  <canvas class="kh-canvas" aria-hidden="true"></canvas>
+  <div class="sx-in">
+    <div class="sx-head">
+      <h2>Where Shannon fits</h2>
+    </div>
+    <div class="sx-field" aria-hidden="true"></div>
+    <ul class="os-list">
+      <li><h3>Why the name?</h3><div>
+        <p>Claude Shannon founded information theory. Each test reduces uncertainty about how the app behaves.</p></div></li>
+      <li><h3>One agent, three editions</h3><div>
+        <p>Run Shannon OSS yourself. Pro and Enterprise use the same agent and add shared workflows.</p></div></li>
+      <li><h3>Code and runtime</h3><div>
+        <p>Shannon compares what it finds in the source with how the app and its APIs behave in practice.</p></div></li>
+      <li><h3>Release coverage</h3><div>
+        <p>Test staging builds as you ship, including internal apps and APIs that rarely get a dedicated pentest.</p></div></li>
+      <li><h3>Expert review</h3><div>
+        <p>Human pentesters bring business context and judgment to critical systems and unexpected attack paths.</p></div></li>
+    </ul>
+  </div>
+</section>
+
+
+<section class="sx sx-action">
+  <div class="sx-in">
+    <div class="sx-head">
+      <h2>Sample reports</h2>
+      <p>We tested Photoview 2.4.0 separately from Doyensec’s Aikido-sponsored study of Aikido and XBOW.</p>
+    </div>
+    <div class="os-bench">
+      <h3><span class="sx-num">$6.10</span> in tokens for the lowest-cost run</h3>
+      <div>
+        <p class="sx-tag">Shannon 3.0 benchmark</p>
+        <p>All three runs found the critical pre-auth SQL injection (CVSS 9.8). Token costs ranged from $6.10 to $115. The Claude Opus 5 run verified 23 issues, including six of the seven Photoview later patched.</p>
+        <p><a href="/shannon-benchmark">See the benchmark&nbsp;&rarr;</a></p>
+      </div>
+    </div>
+    <div class="table-scroll">
+      <table class="sx-compare os-names">
+      <colgroup><col style="width: 51.4%"><col style="width: 25.7%"><col></colgroup>
+      <thead>
+        <tr><th scope="col">Model</th><th scope="col">Report</th><th scope="col">SARIF</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">DeepSeek v4 Flash</th><td data-l="Report"><a href="https://github.com/KeygraphHQ/shannon/blob/main/benchmark/photoview-deepseek-v4-flash.pdf" target="_blank" rel="noopener noreferrer">View report&nbsp;&rarr;</a></td><td data-l="SARIF"><a href="https://github.com/KeygraphHQ/shannon/blob/main/benchmark/photoview-deepseek-v4-flash.sarif" target="_blank" rel="noopener noreferrer">SARIF&nbsp;&rarr;</a></td></tr>
+        <tr><th scope="row">Grok 4.6</th><td data-l="Report"><a href="https://github.com/KeygraphHQ/shannon/blob/main/benchmark/photoview-grok-4-6.pdf" target="_blank" rel="noopener noreferrer">View report&nbsp;&rarr;</a></td><td data-l="SARIF"><a href="https://github.com/KeygraphHQ/shannon/blob/main/benchmark/photoview-grok-4-6.sarif" target="_blank" rel="noopener noreferrer">SARIF&nbsp;&rarr;</a></td></tr>
+        <tr><th scope="row">Claude Opus 5</th><td data-l="Report"><a href="https://github.com/KeygraphHQ/shannon/blob/main/benchmark/photoview-opus-5.pdf" target="_blank" rel="noopener noreferrer">View report&nbsp;&rarr;</a></td><td data-l="SARIF"><a href="https://github.com/KeygraphHQ/shannon/blob/main/benchmark/photoview-opus-5.sarif" target="_blank" rel="noopener noreferrer">SARIF&nbsp;&rarr;</a></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="os-note">Read the <a href="https://doyensec.com/resources/ComparingAIApplicationSecurityTestingPlatforms_Doyensec.pdf" target="_blank" rel="noopener noreferrer">Doyensec study</a> and our <a href="https://github.com/KeygraphHQ/shannon/blob/main/docs/shannon-xbow-aikido-benchmark.md" target="_blank" rel="noopener noreferrer">follow-up comparison</a> for methodology and limitations.</p>
+  </div>
+</section>
+
+
+<section class="sx sx-start" id="quick-start">
+  <div class="sx-in">
+    <div class="sx-head">
+      <h2 id="jump-start">Quick start</h2>
+      <p>Shannon pulls a temporary worker from Docker Hub, mounts your repository read-only and saves results locally.</p>
+    </div>
+    <ul class="sx-cols sx-cols-open">
+      <li><h3>Docker</h3><p class="sx-tag">Required</p><p><a href="https://docs.docker.com/get-docker/" target="_blank" rel="noopener noreferrer">Get Docker&nbsp;&rarr;</a></p></li>
+      <li><h3>Node.js 22+</h3><p class="sx-tag">Required</p><p>For <code>npx</code>. <a href="https://nodejs.org/" target="_blank" rel="noopener noreferrer">Get Node.js&nbsp;&rarr;</a></p></li>
+      <li><h3>AI provider credentials</h3><p class="sx-tag">Your own key</p><p>Anthropic, OpenAI, xAI (Grok through AWS Bedrock or Azure for now), AWS Bedrock, and any other provider in the harness catalogue. Keygraph never proxies your model traffic. <a href="/docs/how-to/ai-providers/">AI providers&nbsp;&rarr;</a></p></li>
+      <li><h3>Cyber safeguards cleared</h3><p class="sx-tag">Before your first run</p><p>Anthropic and OpenAI safeguards can interrupt a scan. Review their guidance for authorized testers first.</p></li>
+    </ul>
+    <div class="os-file">
+      <div class="os-file-side"><h3>Quickstart</h3><button type="button" class="sx-copy" id="os-code-copy" aria-label="Copy commands">Copy</button></div>
+<pre id="os-code-contents" class="sx-code"><span class="c"># Configure credentials with the interactive wizard.</span>
+<span class="c">$ </span>npx @keygraph/shannon@latest setup
+
+<span class="c"># Run a pentest against a source-available target.</span>
+<span class="c">$ </span>npx @keygraph/shannon@latest start \
+  -u https://your-app.com \
+  -r /path/to/your/repo</pre>
+    </div>
+    <div class="sx-claim">
+      <h3>Shannon actively executes exploits</h3>
+      <p>Run it only against applications and environments you own or have explicit written authorization to test. Do not run Shannon against production systems.</p>
+    </div>
+    <p class="os-note">You can also use <a href="/docs/how-to/ai-providers/">OpenAI Codex (ChatGPT Plus and Pro) subscriptions</a>. Grok subscriptions are currently unsupported. For setup details, see the <a href="/docs/">documentation</a>.</p>
+  </div>
+</section>
+
+
+<section class="sx sx-can">
+  <div class="sx-in">
+    <div class="sx-head">
+      <h2>What’s included</h2>
+      <p>Authenticated testing, resumable scans, release checks and reports in PDF, Markdown, JSON and SARIF.</p>
+    </div>
+    <details class="kg-more">
+      <summary>All 12 capabilities</summary>
+      <ul class="sx-cols sx-cols-open">
+        <li><h3>Verified findings</h3><p>Each confirmed vulnerability includes a reproducible proof of concept.</p></li>
+        <li><h3>Advanced code analysis</h3><p>Maps architecture, trust boundaries, interfaces, data flows, and critical assets before sending credible attack paths to live pentesting agents.</p></li>
+        <li><h3>Automated testing</h3><p>Runs reconnaissance, analysis, exploitation, and reporting from a single command.</p></li>
+        <li><h3>Live progress</h3><p>Follow the scan and review results in your terminal.</p></li>
+        <li><h3>Authenticated testing</h3><p>Supports credentials, login flows, TOTP, email authentication, focus areas, and rules of engagement through configuration.</p></li>
+        <li><h3>OWASP-focused coverage</h3><p>Tests for exploitable injection, XSS, SSRF, broken authentication, and broken authorization.</p></li>
+        <li><h3>Resumable workspaces</h3><p>Resumes interrupted scans without repeating completed work.</p></li>
+        <li><h3>CI/CD</h3><p>Keep report artifacts and gate releases in GitHub Actions or GitLab CI/CD.</p></li>
+        <li><h3>Reports</h3><p>PDF, Markdown, JSON and SARIF 2.1.0. SARIF is on by default for exploit-mode scans and labels unconfirmed findings separately.</p></li>
+        <li><h3>Model choice</h3><p>Supports Anthropic, OpenAI, xAI (Grok through AWS Bedrock or Azure for now), AWS Bedrock, compatible APIs and LLM gateways, and local models served through Ollama, vLLM, or LM Studio.</p></li>
+        <li><h3>Local storage</h3><p>Results stay local. Model requests go directly to the endpoint you choose.</p></li>
+        <li><h3>Isolation</h3><p>Each scan gets a temporary Docker container and its own workspace.</p></li>
+      </ul>
+    </details>
+  </div>
+</section>
+
+
+<section class="sx sx-ci">
+  <canvas class="kh-canvas" aria-hidden="true"></canvas>
+  <div class="sx-in">
+    <div class="sx-head">
+      <h2 id="jump-ci">CI/CD integrations</h2>
+      <p>Test staging and development builds in GitHub Actions or GitLab CI/CD.</p>
+    </div>
+    <div class="sx-field" aria-hidden="true"></div>
+    <ul class="sx-cols">
+      <li><h3>Artifacts</h3><p>Keep PDF, Markdown and SARIF reports, plus scan and agent logs, even for incomplete runs.</p></li>
+      <li><h3>Triggers</h3><p>Run on pull requests, releases or a schedule. Incomplete scans are distinct from clean runs.</p></li>
+      <li><h3>Severity gates</h3><p>Only findings marked <code>exploited</code> count toward your optional severity threshold.</p></li>
+      <li><h3>Official integrations</h3><p><a href="https://github.com/KeygraphHQ/shannon-action" target="_blank" rel="noopener noreferrer">Shannon GitHub Action&nbsp;&rarr;</a><br><a href="https://github.com/marketplace/actions/shannon-ai-pentester" target="_blank" rel="noopener noreferrer">GitHub Marketplace listing&nbsp;&rarr;</a><br><a href="https://gitlab.com/KeygraphHQ/shannon-ci" target="_blank" rel="noopener noreferrer">GitLab CI/CD component&nbsp;&rarr;</a></p></li>
+    </ul>
+    <details class="kg-more">
+      <summary>GitHub Actions example and requirements</summary>
+      <div class="os-file os-yaml">
+        <div class="p2-tabs sx-tabs" role="tablist" aria-label="Shannon CI/CD">
+          <button class="p2-tab" role="tab" id="p2tab-gha" aria-controls="p2pane-gha" aria-selected="true">GitHub Actions</button>
+          <button class="p2-tab" role="tab" id="p2tab-req" aria-controls="p2pane-req" aria-selected="false">Requirements</button>
+        </div>
+        <div>
+          <div class="p2-pane" id="p2pane-gha" role="tabpanel" aria-labelledby="p2tab-gha" data-active="true">
+            <pre class="sx-code"><code><span class="l"><span class="k">name</span>: <span class="s">Shannon Pentest</span></span><span class="l"></span><span class="l"><span class="k">on</span>:</span><span class="l">  workflow_dispatch:</span><span class="l"></span><span class="l"><span class="k">permissions</span>:</span><span class="l">  security-events: <span class="s">write</span></span><span class="l"></span><span class="l"><span class="k">jobs</span>:</span><span class="l">  pentest:</span><span class="l">    runs-on: <span class="s">ubuntu-latest</span></span><span class="l"></span><span class="l">    steps:</span><span class="l">      - uses: <span class="s">actions/checkout@v4</span></span><span class="l"></span><span class="l">      - name: <span class="s">Run Shannon</span></span><span class="l">        uses: <span class="s">KeygraphHQ/shannon-action@v1</span></span><span class="l">        with:</span><span class="l">          url: <span class="s">https://staging.example.com</span></span><span class="l">          api-key: <span class="s">${{ secrets.SHANNON_AI_API_KEY }}</span></span><span class="l">          fail-on-severity: <span class="s">high</span></span><span class="l">          upload-sarif: <span class="s">true</span></span></code></pre>
+          </div>
+          <div class="p2-pane" id="p2pane-req" role="tabpanel" aria-labelledby="p2tab-req" data-active="false">
+            <pre class="sx-code"><code><span class="l"><span class="c"># Requirements for the GitHub Action</span></span><span class="l"></span><span class="l">a private repository</span><span class="l">a runner with Docker and Docker Compose v2</span><span class="l">access to the running staging or development target</span><span class="l">a model-provider credential stored as a GitHub Actions secret</span><span class="l"></span><span class="l"><span class="c"># The Action defaults `repo` to the checked-out workspace.</span></span><span class="l"><span class="c"># It uploads one artifact with the assessment reports and</span></span><span class="l"><span class="c"># SARIF, plus a separate run artifact with scan and agent</span></span><span class="l"><span class="c"># logs. Enabling `upload-sarif` publishes supported findings</span></span><span class="l"><span class="c"># to GitHub code scanning.</span></span></code></pre>
+          </div>
+        </div>
+      </div>
+    </details>
+  </div>
+</section>
+
+
+<section class="sx sx-river">
+  <canvas class="kh-canvas" aria-hidden="true"></canvas>
+  <div class="sx-in sx-split">
+    <div class="sx-text">
+      <h2>How findings are verified</h2>
+      <p class="sx-lead">Shannon compares code analysis with live testing. Only confirmed findings count toward release gates.</p>
+      <ol class="sx-rows">
+        <li><h3>Application behavior</h3><p>Shannon compares the running application with its source.</p></li>
+        <li><h3>Code analysis</h3><p>It maps architecture, trust boundaries, interfaces, dependencies, data flows and critical assets.</p></li>
+        <li><h3>Deduplication</h3><p>Shannon combines both sets of results and removes duplicates.</p></li>
+        <li><h3>Live testing</h3><p>The agents check suspected flaws in the running application.</p></li>
+        <li><h3>Validation</h3><p>Only issues with a working proof of concept count as confirmed.</p></li>
+        <li><h3>Reporting</h3><p>PDF and Markdown include evidence. JSON and SARIF feed downstream tools.</p></li>
+      </ol>
+    </div>
+    <div class="sx-art" role="img" aria-label="The Shannon run, top to bottom: source code splits into recon with vulnerability analysis and agentic code analysis; both merge at finding reconciliation; the exploitation agents attack the running app; validation passes proven findings down to reporting and the CI/CD gate and sends the rest to discard."></div>
+  </div>
+</section>
+
+
+<section class="sx sx-editions" id="editions">
+  <div class="sx-in">
+    <div class="sx-head">
+      <h2 id="jump-editions">Compare editions</h2>
+      <p>Choose a local workflow or a shared platform.</p>
+    </div>
+    <ul class="os-two">
+      <li><h3>Shannon OSS</h3><p class="sx-tag">Self-hosted · AGPL-3.0</p><p>Run pentests locally or in CI/CD.</p></li>
+      <li><h3>Shannon Pro and Enterprise</h3><p class="sx-tag">Commercial · For teams</p><p>Share findings, review fixes and manage reporting across teams and repositories.</p></li>
+    </ul>
+    <details class="kg-more">
+      <summary>Compare features by edition</summary>
+      <div class="table-scroll">
+      <table class="sx-compare">
+        <colgroup><col style="width: 25.7%"><col style="width: 25.7%"><col></colgroup>
+        <thead>
+          <tr><th scope="col">Capability</th><th scope="col">Shannon OSS</th><th scope="col">Pro and Enterprise</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Attack domains</th><td data-l="Shannon OSS">Injection, XSS, SSRF, Auth, Authz, plus a miscellaneous exploit agent</td><td data-l="Pro and Enterprise">The same five, plus SCA and secrets</td></tr>
+          <tr><th scope="row">Proof by exploitation</th><td data-l="Shannon OSS">Included</td><td data-l="Pro and Enterprise">Included</td></tr>
+          <tr><th scope="row">Deployment</th><td data-l="Shannon OSS">Ephemeral Docker container you run</td><td data-l="Pro and Enterprise">Self-hosted in your VPC, or Keygraph cloud</td></tr>
+          <tr><th scope="row">Model keys</th><td data-l="Shannon OSS">Bring your own</td><td data-l="Pro and Enterprise">Bring your own</td></tr>
+          <tr><th scope="row">Output</th><td data-l="Shannon OSS">PDF and Markdown reports, JSON, SARIF 2.1.0</td><td data-l="Pro and Enterprise">The same, plus dashboard, history, and trends</td></tr>
+          <tr><th scope="row">Deduplication</th><td data-l="Shannon OSS">Within each run: candidates are merged and deduplicated before exploitation</td><td data-l="Pro and Enterprise">Content hash and LLM semantic comparison</td></tr>
+          <tr><th scope="row">Code analysis</th><td data-l="Shannon OSS">Agentic SAST identifies paths to test during a whitebox pentest</td><td data-l="Pro and Enterprise">Standalone agentic SAST with secrets scanning and linked pentest results</td></tr>
+          <tr><th scope="row">Remediation</th><td data-l="Shannon OSS">Not included</td><td data-l="Pro and Enterprise">Reviewable pull requests from validated findings</td></tr>
+          <tr><th scope="row">Cadence</th><td data-l="Shannon OSS">On demand, or in CI through the official GitHub Action and GitLab CI/CD component</td><td data-l="Pro and Enterprise">Continuous, on every build</td></tr>
+          <tr><th scope="row">License</th><td data-l="Shannon OSS">AGPL-3.0</td><td data-l="Pro and Enterprise">Commercial</td></tr>
+        </tbody>
+      </table>
+    </div>
+    </details>
+    <p class="os-note"><a href="/docs/explanations/keygraph-platform/">Read the edition guide&nbsp;&rarr;</a></p>
+  </div>
+</section>
+
+
+<section class="sx sx-docs">
+  <div class="sx-in">
+    <div class="sx-head">
+      <h2>Documentation</h2>
+      <p>Choose a guide for your setup.</p>
+    </div>
+    <div class="table-scroll">
+      <table class="sx-compare os-names">
+      <colgroup><col style="width: 51.4%"><col></colgroup>
+      <thead>
+        <tr><th scope="col">Guide</th><th scope="col">Use it for</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row"><a href="/docs/how-to/source-build/">Source build and CLI commands</a></th><td>Cloning, building, common commands, output paths, and local development.</td></tr>
+        <tr><th scope="row"><a href="/docs/how-to/configuration/">Configuration</a></th><td>Authenticated testing, login flows, rules of engagement, and report filters.</td></tr>
+        <tr><th scope="row"><a href="/docs/how-to/ai-providers/">AI providers</a></th><td>Selecting the model, the supported providers, and custom LLM gateways.</td></tr>
+        <tr><th scope="row"><a href="/docs/how-to/platforms/">Platforms and networking</a></th><td>Windows and WSL2, Linux, macOS, Docker networking, local apps, and custom hostnames.</td></tr>
+        <tr><th scope="row"><a href="/docs/how-to/workspaces/">Workspaces and resuming</a></th><td>Naming workspaces, resuming interrupted scans, and workspace storage.</td></tr>
+        <tr><th scope="row"><a href="/docs/explanations/safety/">Safety and limitations</a></th><td>Authorized-use requirements, non-production guidance, mutative effects, cost, and model caveats.</td></tr>
+        <tr><th scope="row"><a href="/docs/explanations/coverage-roadmap/">Coverage and roadmap</a></th><td>Current vulnerability coverage and planned work.</td></tr>
+        <tr><th scope="row"><a href="/docs/explanations/keygraph-platform/">Pro and Enterprise</a></th><td>Exhaustive agentic SAST, continuous pentesting, full-lifecycle finding management, remediation, targeted verification, enterprise governance, and on-premises deployment.</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</section>
+
+
+<section class="sx sx-safety">
+  <canvas class="kh-canvas" aria-hidden="true"></canvas>
+  <div class="sx-in">
+    <div class="sx-head">
+      <h2 id="jump-safety">Safety, scope, and limitations</h2>
+      <p>Shannon can create users, submit forms, change data and trigger outbound requests. Use a local, sandboxed or staging environment with disposable data. Never test production.</p>
+    </div>
+    <div class="sx-field" aria-hidden="true"></div>
+    <ul class="sx-cols" style="--n: 3">
+      <li><h3>Scope of OSS</h3><p>OSS focuses on pentesting. Pro, Enterprise and the Community Program add deeper SAST, more scanners and shared findings management.</p></li>
+      <li><h3>Review the report</h3><p>Models can generate inaccurate or weakly supported details.</p></li>
+      <li><h3>Model capability varies</h3><p>Results depend on how reliably a model follows instructions and uses tools. See the <a href="/docs/how-to/ai-providers/">provider guide</a> for compatibility.</p></li>
+      <li><h3>Time and cost</h3><p>Run time and model fees vary with the provider and app complexity.</p></li>
+      <li><h3>Do not scan untrusted code</h3><p>Untrusted repositories can expose AI tools to prompt injection.</p></li>
+      <li><h3>Authorized targets only</h3><p>Test only systems and repositories you own or have explicit written permission to test.</p></li>
+    </ul>
+    <p class="os-note">Read the full <a href="/docs/explanations/safety/">Safety and limitations</a> guide before running Shannon in a new environment.</p>
+  </div>
+</section>
+
+
+<section class="sx sx-license">
+  <div class="sx-in">
+    <h2>License and acknowledgements</h2>
+    <ul class="sx-cols sx-cols-open" style="--n: 2">
+      <li><h3>AGPL-3.0</h3><p class="sx-tag">Shannon OSS</p><p>Shannon OSS uses the GNU Affero General Public License v3.0. Commercial licenses offer alternative terms, support, private redistribution, managed-service use and more deployment options.</p><p>For commercial licensing, contact <a href="mailto:shannon@keygraph.io">shannon@keygraph.io</a>.</p></li>
+      <li><h3>Acknowledgements</h3><p class="sx-tag">Open-source projects</p><p>Thanks to <a href="https://github.com/earendil-works/pi" target="_blank" rel="noopener noreferrer">Pi</a>, <a href="https://github.com/microsoft/playwright-cli" target="_blank" rel="noopener noreferrer">Playwright CLI</a>, and <a href="https://github.com/google/mantis" target="_blank" rel="noopener noreferrer">Mantis</a>.</p><p>See <a href="https://github.com/KeygraphHQ/shannon/blob/main/THIRD_PARTY_NOTICES.md" target="_blank" rel="noopener noreferrer">THIRD_PARTY_NOTICES.md</a> for licensing and attribution details.</p></li>
+    </ul>
+  </div>
+</section>
+
+
+<section class="sx sx-people">
+  <div class="sx-in">
+    <div class="sx-head">
+      <h2 id="jump-people">Community and support</h2>
+      <p>Get help with bugs, deployment and configuration.</p>
+    </div>
+    <ul class="sx-cols sx-cols-open" style="--n: 3">
+      <li><h3>Office hours</h3><p class="sx-tag">Every Thursday</p><p>US and EU: 10:00 AM PT<br>Asia: 2:00 PM IST</p><p><a href="https://cal.com/george-flores-keygraph/shannon-community-office-hours" target="_blank" rel="noopener noreferrer">Book a slot&nbsp;&rarr;</a></p></li>
+      <li><h3>Discord</h3><p class="sx-tag">Community chat</p><p>Ask questions and share feedback with other users.</p><p><a href="https://discord.gg/keygraph-community" target="_blank" rel="noopener noreferrer">Join the Discord&nbsp;&rarr;</a></p></li>
+      <li><h3>Issues and ideas</h3><p class="sx-tag">Keygraph builds Shannon</p><p>We welcome bug reports and feature requests. External code contributions are closed for now.</p><p><a href="https://github.com/KeygraphHQ/shannon/issues" target="_blank" rel="noopener noreferrer">Report a bug&nbsp;&rarr;</a><br><a href="https://github.com/KeygraphHQ/shannon/discussions" target="_blank" rel="noopener noreferrer">Suggest a feature&nbsp;&rarr;</a></p></li>
+    </ul>
+  </div>
+</section>
+
+
+<section class="sx sx-questions" id="questions">
+  <div class="sx-in sx-ask">
+    <h2 id="jump-questions">Common questions</h2>
+    <div class="sx-faq">
+      <details>
+        <summary>Can I self-host Shannon?</summary>
+        <div class="sx-a"><p>Yes. A temporary worker mounts your repository read-only and saves results locally.</p>
+        <p>Keygraph never receives your source code. Model requests include source and app context and go directly to your endpoint. Use a local endpoint to keep that traffic inside your network.</p></div>
+      </details>
+      <details>
+        <summary>Does Shannon support bring your own key (BYOK)?</summary>
+        <div class="sx-a"><p>Yes. All editions use your credentials. OSS and self-hosted Enterprise send model requests directly to your endpoint. Pro routes them through Keygraph’s gateway.</p></div>
+      </details>
+      <details>
+        <summary>Does Shannon output SARIF?</summary>
+        <div class="sx-a"><p>Yes. Shannon emits SARIF 2.1.0, the OASIS standard format for static analysis results, alongside structured JSON. Any SARIF consumer reads it: code scanning services, vulnerability management platforms, security dashboards, and CI/CD pipelines. SARIF also lists findings Shannon couldn&rsquo;t exploit, each marked with its status. It is written by default on exploit-mode scans; set <code>report.sarif</code> to <code>"false"</code> in your configuration file to opt out.</p></div>
+      </details>
+      <details>
+        <summary>Which AI providers does Shannon support?</summary>
+        <div class="sx-a"><p>Anthropic, OpenAI, xAI, and AWS Bedrock are built in and configured directly by provider ID. xAI&rsquo;s own API currently declines security workloads, so run Grok models through AWS Bedrock or Azure for now. Beyond those, Shannon runs on any provider in the Pi harness catalogue, named the same <code>&lt;provider&gt;:&lt;model-id&gt;</code> way. Any provider can be pointed at a proxy or LLM gateway through a custom base URL, which overrides only the endpoint and keeps that provider&rsquo;s API dialect. A model the catalogue does not carry, such as one a router or gateway serves under its own ID, or a self-hosted model, is described in a custom model configuration file and passed with <code>--models-config</code>. Shannon uses a single unified model setting throughout a pentest.</p></div>
+      </details>
+      <details>
+        <summary>Can I run Shannon on a local or self-hosted model?</summary>
+        <div class="sx-a"><p>Shannon works with local models served through Ollama, vLLM, or LM Studio, which expose an OpenAI-compatible endpoint, as well as routers such as OpenRouter and LLM gateways. A model the harness catalogue does not carry, which most self-hosted models are, is described in a custom model configuration file passed with <code>--models-config</code>; routers and gateways can also be reached with a custom base URL. A local model server must be OpenAI-compatible, and the server and model must support tool calling, since Shannon runs every step as a tool call. Capability varies, and a model that does not follow Shannon&rsquo;s instructions or tool-use constraints reliably will produce weaker pentests than a frontier model, so take this path only if you know how your chosen model behaves.</p></div>
+      </details>
+      <details>
+        <summary>Does Shannon actually exploit vulnerabilities, or just scan?</summary>
+        <div class="sx-a"><p>Shannon verifies findings against a running app. Each confirmed finding includes a working proof of concept.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+  <section class="kc kc-type">
+  <canvas class="kh-canvas" aria-hidden="true"></canvas>
+  <div class="kc-copy">
+    <h2>Try Shannon OSS</h2>
+    <p class="kh-sub">Free to self-host. You cover model costs.</p>
+    <div class="p2-cta-row">
+      <a href="https://github.com/KeygraphHQ/shannon" target="_blank" rel="noopener noreferrer" class="p2-btn p2-btn-primary">View on GitHub&nbsp;&rarr;</a>
+      <a href="https://discord.gg/keygraph-community" target="_blank" rel="noopener noreferrer" class="p2-btn p2-btn-ghost">Join the Discord&nbsp;&rarr;</a>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer>
+  <div class="kf kf-full">
+    <div class="kf-in">
+      <div class="kf-links">
+      <div class="kf-list">
+        <div class="footer-col-title">Platform</div>
+        <a href="/agentic-whitebox-pentester" class="footer-link">Whitebox Pentester</a>
+        <a href="/agentic-blackbox-pentester" class="footer-link">Blackbox Pentester</a>
+        <a href="/agentic-sast" class="footer-link">Agentic SAST</a>
+        <a href="/sca" class="footer-link">SCA</a>
+      </div>
+      <div class="kf-list">
+        <div class="footer-col-title">Plans</div>
+        <a href="/pricing" class="footer-link">Pricing</a>
+        <a href="/enterprise" class="footer-link">Enterprise</a>
+        <a href="/attestation" class="footer-link">Attestation</a>
+        <a href="/community-program" class="footer-link">Community Program</a>
+      </div>
+      <div class="kf-list">
+        <div class="footer-col-title">Tools</div>
+        <a href="/open-source" class="footer-link">Shannon OSS</a>
+        <a href="/security-scanner" class="footer-link">Security Scanner</a>
+        <a href="/cve-mcp" class="footer-link">CVE MCP Server</a>
+      </div>
+      <div class="kf-list">
+        <div class="footer-col-title">Resources</div>
+        <a href="/docs/" class="footer-link">Shannon Docs</a>
+        <a href="/integrations" class="footer-link">Integrations</a>
+        <a href="/shannon-benchmark" class="footer-link">Shannon benchmark</a>
+        <a href="/blog" class="footer-link">Blog</a>
+      </div>
+      <div class="kf-list">
+        <div class="footer-col-title">Compare</div>
+        <a href="/keygraph-vs-github-advanced-security" class="footer-link">vs GitHub Advanced Security</a>
+        <a href="/keygraph-vs-semgrep" class="footer-link">vs Semgrep</a>
+        <a href="/keygraph-vs-sonarqube" class="footer-link">vs SonarQube</a>
+        <a href="/keygraph-vs-xbow" class="footer-link">vs XBOW</a>
+      </div>
+      <div class="kf-list">
+        <div class="footer-col-title">Company</div>
+        <a href="/about" class="footer-link">About Keygraph</a>
+        <a href="/contact" class="footer-link">Contact</a>
+      </div>
+      </div>
+      <div class="kf-brand">
+        <a href="/"><img src="/public/keygraph-logo.svg?v=1" alt="Keygraph" width="150" height="35" loading="lazy"></a>
+        <p>Continuous Agentic Pentesting</p>
+        <p>&copy; 2026 Keygraph, Inc. All rights reserved.</p>
+      </div>
+      <div class="kf-side">
+        <div class="footer-socials">
+          <a href="https://www.linkedin.com/company/keygraph/" aria-label="LinkedIn">
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><mask id="kgi-linkedin-ft" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><path d="M-2 -2H26V26H-2Z" fill="#fff" stroke="none"/><path d="M5.5 9.75H8.5V18.5H5.5Z" fill="#000" stroke="none"/><circle cx="7" cy="6.8" r="1.8" fill="#000" stroke="none"/><path d="M11 9.75H13.75V11.25Q14.75 9.5 16.25 9.5Q19 9.5 19 13V18.5H16V13.75Q16 12 15 12Q14 12 14 13.75V18.5H11Z" fill="#000" stroke="none"/></mask><g mask="url(#kgi-linkedin-ft)"><path d="M2 2H22V22H2Z" fill="currentColor" stroke="none"/></g></g></svg>
+          </a>
+          <a href="mailto:support@keygraph.io" aria-label="Email">
+            <svg width="16" height="16" viewBox="0 0 24 24"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><path d="M2 5L12 13L22 5Z" fill="currentColor" stroke="none"/><path d="M2 5H22V19H2ZM2 5L12 13L22 5"/></g></svg>
+          </a>
+          <a href="https://github.com/KeygraphHQ/shannon" aria-label="GitHub">
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><mask id="kgi-github-ft" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><path d="M-2 -2H26V26H-2Z" fill="#fff" stroke="none"/><path d="M6.5 5Q8.75 5.1 10 6.5Q12 6.1 14 6.5Q15.25 5.1 17.5 5Q18.1 6.8 17.6 8.2Q18.9 9.6 18.8 11.4Q18.5 15.6 14.2 16Q15 16.9 15 18.5V24H9V18.5Q9 16.9 9.8 16Q5.5 15.6 5.2 11.4Q5.1 9.6 6.4 8.2Q5.9 6.8 6.5 5Z" fill="#000" stroke="none"/><path d="M9.5 19.4Q6.9 19.9 6.1 18.2Q5.5 16.9 4.4 16.6" stroke="#000"/></mask><g mask="url(#kgi-github-ft)"><circle cx="12" cy="12" r="9.3" fill="currentColor"/></g></g></svg>
+          </a>
+          <a href="https://www.youtube.com/@KeygraphHQ" aria-label="YouTube">
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><mask id="kgi-youtube-ft" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><path d="M-2 -2H26V26H-2Z" fill="#fff" stroke="none"/><path d="M9.75 8.25L16 12L9.75 15.75Z" fill="#000" stroke="none"/></mask><g mask="url(#kgi-youtube-ft)"><path d="M1.5 5H22.5V19H1.5Z" fill="currentColor" stroke="none"/></g></g></svg>
+          </a>
+          <a href="https://discord.gg/keygraph-community" aria-label="Discord">
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><mask id="kgi-discord-ft" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><path d="M-2 -2H26V26H-2Z" fill="#fff" stroke="none"/><circle cx="8.6" cy="12" r="1.9" fill="#000" stroke="none"/><circle cx="15.4" cy="12" r="1.9" fill="#000" stroke="none"/></mask><g mask="url(#kgi-discord-ft)"><path d="M9.25 4Q6.6 4.4 4.4 5.5Q1.2 11 2 17.4Q4.5 19.5 7.2 20L8.6 17.7Q12 18.6 15.4 17.7L16.8 20Q19.5 19.5 22 17.4Q22.8 11 19.6 5.5Q17.4 4.4 14.75 4L14 5.5Q12 5.2 10 5.5Z" fill="currentColor" stroke="none"/></g></g></svg>
+          </a>
+          <a href="https://x.com/KeygraphHQ" aria-label="X">
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><path d="M3.5 3.25H8L20.5 20.75H16ZM19.5 2.75L13.35 10.1M10.65 13.9L4.5 21.25"/></g></svg>
+          </a>
+        </div>
+        <div class="kf-line">
+          <a href="/trust" class="footer-link">Trust Center</a>
+          <a href="/code-security-posture" class="footer-link">Code Security Posture</a>
+          <a href="/subprocessors" class="footer-link">Subprocessors</a>
+          <a href="/terms" class="footer-link">Terms of Service</a>
+          <a href="/privacy" class="footer-link">Privacy Policy</a>
+          <a href="/dpa" class="footer-link">DPA</a>
+          <a href="/privacy" class="footer-link" data-cc="show-preferencesModal">Cookie Settings</a>
+        </div>
+      </div>
+    </div>
+    
+    <div class="kf-shannon" aria-hidden="true"><canvas class="kh-canvas"></canvas></div>
+  </div>
+</footer>
+
+<script nonce="bMKCjpT4MTzUGuRAOqaQcOIr">
+
+(function() {
+  if (!navigator.clipboard) return;
+  [["os-launch-copy", "os-launch-contents"], ["os-code-copy", "os-code-contents"]].forEach(function (pair) {
+    var btn = document.getElementById(pair[0]);
+    var src = document.getElementById(pair[1]);
+    if (!btn || !src) return;
+    btn.addEventListener("click", function() {
+      var text = src.innerText.replace(/^\$\s?/gm, "");
+      navigator.clipboard.writeText(text).then(function() {
+        btn.textContent = "Copied";
+        btn.classList.add("copied");
+        setTimeout(function() {
+          btn.textContent = "Copy";
+          btn.classList.remove("copied");
+        }, 1800);
+      });
+    });
+  });
+})();
+</script>
+
+<script nonce="bMKCjpT4MTzUGuRAOqaQcOIr">
+/* The header stays in full at the top of the page at every scroll position. */
+(function () {
+  var nav = document.getElementById('main-nav');
+  if (!nav) return;
+  var logo = nav.querySelector('.nav-logo');
+  var plate = document.querySelector('.p2-hero-plate');
+  function onScroll() {
+    /* Whether the wordmark is currently overlapping the hero plate. Measured
+       from the two boxes rather than a scroll threshold, so it stays correct
+       as the plate's height changes with the viewport. */
+    if (logo && plate) {
+      var l = logo.getBoundingClientRect(), p = plate.getBoundingClientRect();
+      nav.classList.toggle('is-over-hero', l.bottom > p.top && l.top < p.bottom);
+    }
+  }
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+})();
+
+/* Outro fade. Progress is measured from the panel's own position rather than a
+   page-scroll threshold, so it behaves the same however tall the page above it
+   ends up being. */
+(function () {
+  var outro = document.getElementById('p2-outro');
+  if (!outro) return;
+  var mark = outro.querySelector('.p2-outro-mark');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var queued = false;
+
+  /* Where the letterforms actually start, as a percentage of the panel. Geist
+     sets its ink top 0.145em below the line box top (baseline at 0.855em less
+     a 0.710em cap rise), and the line box is what getBoundingClientRect
+     reports -- so the gradient would begin high by that much without it. */
+  function measure() {
+    if (!mark) return;
+    var pr = outro.getBoundingClientRect();
+    var mr = mark.getBoundingClientRect();
+    if (!pr.height) return;
+    var fs = parseFloat(getComputedStyle(mark).fontSize) || 0;
+    var inkTop = (mr.top - pr.top) + 0.145 * fs;
+    outro.style.setProperty('--mark-ink-top',
+      Math.max(0, Math.min(100, inkTop / pr.height * 100)).toFixed(2) + '%');
+  }
+  function apply() {
+    queued = false;
+    if (reduce.matches) return;
+    var r = outro.getBoundingClientRect();
+    /* 0 while the panel's top is still a full viewport away, 1 by the time it
+       has risen through 70% of the viewport. */
+    var span = window.innerHeight * 0.7;
+    var p = 1 - (r.top - window.innerHeight * 0.3) / span;
+    outro.style.setProperty('--outro', Math.max(0, Math.min(1, p)).toFixed(3));
+  }
+  function onScroll() {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(apply);
+  }
+  measure();
+  apply();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', function () { measure(); onScroll(); }, { passive: true });
+  window.addEventListener('load', measure);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+})();
+
+// Mobile nav hamburger
+(function() {
+  var hamburger = document.getElementById('nav-hamburger');
+  var menu = document.getElementById('nav-mobile-menu');
+  if (hamburger && menu) {
+    hamburger.addEventListener('click', function(e) {
+      e.stopPropagation();
+      hamburger.classList.toggle('open');
+      menu.classList.toggle('open');
+    });
+    document.addEventListener('click', function(e) {
+      if (!hamburger.contains(e.target) && !menu.contains(e.target)) {
+        hamburger.classList.remove('open');
+        menu.classList.remove('open');
+      }
+    });
+  }
+})();
+</script>
+<script defer src="public/lattice-crosses.js?v=1" nonce="bMKCjpT4MTzUGuRAOqaQcOIr"></script>
+<script defer src="public/nav-morph.js?v=4" nonce="bMKCjpT4MTzUGuRAOqaQcOIr"></script>
+<script nonce="bMKCjpT4MTzUGuRAOqaQcOIr">
+/* Config / output tabs: click or arrow keys to switch panes. */
+(function () {
+  var tablist = document.querySelector('.p2-tabs');
+  if (!tablist) return;
+  var tabs = [].slice.call(tablist.querySelectorAll('.p2-tab'));
+  function select(i) {
+    tabs.forEach(function (t, n) {
+      var on = n === i;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      var panel = document.getElementById(t.getAttribute('aria-controls'));
+      if (panel) panel.setAttribute('data-active', on ? 'true' : 'false');
+    });
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { select(i); });
+    t.addEventListener('keydown', function (e) {
+      var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (!d) return;
+      e.preventDefault();
+      var n = (i + d + tabs.length) % tabs.length;
+      select(n); tabs[n].focus();
+    });
+  });
+})();
+</script>
+<script defer src="/public/plain-chat.js?v=12" nonce="bMKCjpT4MTzUGuRAOqaQcOIr"></script>
+<script defer src="/public/closing-screen.js?v=3" nonce="bMKCjpT4MTzUGuRAOqaQcOIr"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" nonce="bMKCjpT4MTzUGuRAOqaQcOIr" data-cf-beacon='{"version":"2024.11.0","token":"b19c53e784cc40d2bdee6b6b412b14cd","spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

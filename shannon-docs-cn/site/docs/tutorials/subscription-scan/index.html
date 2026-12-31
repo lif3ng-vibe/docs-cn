@@ -1,0 +1,453 @@
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar class="astro-bguv2lll"> <head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Run Shannon with a ChatGPT subscription | Shannon Docs</title><link rel="canonical" href="https://keygraph.io/docs/tutorials/subscription-scan/"/><link rel="sitemap" href="/docs/sitemap-index.xml"/><script nonce="KhcjI2ou3ZfX3oEX1r2idHlD">(function(){function w(){document.querySelectorAll('.sl-markdown-content table').forEach(function(t){var p=t.parentElement;if(p&&p.classList.contains('table-scroll'))return;var d=document.createElement('div');d.className='table-scroll';t.replaceWith(d);d.appendChild(t);var h=[].map.call(t.querySelectorAll('thead th'),function(x){return [].map.call(x.childNodes,function(n){return n.textContent;}).join(' ').replace(/\s+/g,' ').trim();});t.querySelectorAll('tbody tr').forEach(function(r){[].forEach.call(r.children,function(c,i){if(i&&h[i])c.setAttribute('data-l',h[i]);});});});document.querySelectorAll('.sl-markdown-content :not(pre) > code').forEach(function(c){if(c.textContent.length<=(c.closest('td:first-child')?36:c.closest('td')?22:28))c.classList.add('kg-nb');});}if(document.readyState!=='loading')w();else document.addEventListener('DOMContentLoaded',w);document.addEventListener('astro:page-load',w);})();</script><link rel="shortcut icon" href="/docs/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v6.4.8"/><meta name="generator" content="Starlight v0.40.0"/><meta property="og:title" content="Run Shannon with a ChatGPT subscription"/><meta property="og:type" content="article"/><meta property="og:url" content="https://keygraph.io/docs/tutorials/subscription-scan/"/><meta property="og:locale" content="en"/><meta property="og:description" content="Connect your subscription, configure one test account, validate access, and run an authenticated scan."/><meta property="og:site_name" content="Shannon Docs"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="Connect your subscription, configure one test account, validate access, and run an authenticated scan."/><meta property="og:image" content="https://keygraph.io/public/og-image.png"/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta name="twitter:image" content="https://keygraph.io/public/og-image.png"/>  <script nonce="KhcjI2ou3ZfX3oEX1r2idHlD">
+  (function () {
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { window.dataLayer.push(arguments); }
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied',
+      functionality_storage: 'granted',
+      security_storage: 'granted',
+      wait_for_update: 500,
+    });
+  })();
+</script>  <script nonce="KhcjI2ou3ZfX3oEX1r2idHlD">
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+  (function () {
+    var loaded = false;
+    function loadGTM() {
+      if (loaded) return;
+      loaded = true;
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-5V39ZK9V';
+      document.head.appendChild(s);
+    }
+    var schedule = function () {
+      (window.requestIdleCallback || function (cb) { setTimeout(cb, 1500); })(loadGTM, { timeout: 3000 });
+    };
+    if (document.readyState === 'complete') schedule();
+    else window.addEventListener('load', schedule);
+  })();
+</script>  <link rel="preconnect" href="https://use.typekit.net" crossorigin> <link rel="stylesheet" href="https://use.typekit.net/myc4max.css">  <link rel="stylesheet" href="/public/vendor/cookieconsent/cookieconsent.css"> <link rel="stylesheet" href="/public/cookie-consent.css?v=4"> <script defer src="/public/vendor/cookieconsent/cookieconsent.umd.js" nonce="KhcjI2ou3ZfX3oEX1r2idHlD"></script> <script defer src="/public/cookie-consent.js?v=3" nonce="KhcjI2ou3ZfX3oEX1r2idHlD"></script>  <link rel="stylesheet" href="/public/scenes/footer.css?v=21"> <link rel="stylesheet" href="/public/scenes/menu.css?v=5"> <link rel="stylesheet" href="/public/theme.css?v=4"> <script defer src="/public/scenes/core.js?v=12" nonce="KhcjI2ou3ZfX3oEX1r2idHlD"></script> <script defer src="/public/scenes/footer.js?v=7" nonce="KhcjI2ou3ZfX3oEX1r2idHlD"></script> <script defer src="/public/scenes/fold.js?v=2" nonce="KhcjI2ou3ZfX3oEX1r2idHlD"></script> <script defer src="/public/scenes/menu.js?v=5" nonce="KhcjI2ou3ZfX3oEX1r2idHlD"></script>  <script defer src="/public/plain-chat.js?v=12" nonce="KhcjI2ou3ZfX3oEX1r2idHlD"></script><script src="/public/theme.js?v=5" nonce="KhcjI2ou3ZfX3oEX1r2idHlD"></script> <script nonce="KhcjI2ou3ZfX3oEX1r2idHlD">
+  window.StarlightThemeProvider = { updatePickers: function () {} };
+</script><link rel="stylesheet" href="/docs/_astro/print.DNXP8c50.css" media="print"><link rel="stylesheet" href="/docs/_astro/common.B-Ib7f0A.css"><link rel="stylesheet" href="/docs/_astro/Badge.Cg333Tsh.css"><script type="module" src="/docs/_astro/page.B_tncCx8.js" nonce="KhcjI2ou3ZfX3oEX1r2idHlD"></script></head> <body class="astro-bguv2lll"> <a href="#_top" class="astro-7q3lir66">Skip to content</a> <div class="page sl-flex astro-4toy2ex6"> <header class="header astro-4toy2ex6"><nav id="main-nav">
+  <div class="nav-inner">
+    <div class="nav-left">
+      <a href="/" class="nav-logo"><img src="/public/keygraph-logo.svg?v=1" alt="Keygraph" width="109" height="26"></a>
+    </div>
+    <div class="nav-links">
+      <div class="nav-dropdown-wrap nav-mega" id="platform-dropdown">
+        <button class="nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false">
+          Platform
+          <svg class="nav-chev" aria-hidden="true" viewBox="0 0 24 24"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><path d="M6 9L12 15L18 9"/></g></svg>
+        </button>
+        <div class="nav-dropdown nav-mega-panel nm">
+            <div class="nm-col">
+              <div class="nm-h">Platform</div>
+              <a class="nm-i" href="/agentic-whitebox-pentester"><b>Whitebox Pentester</b><span>Reads your code, then exploits the app</span></a>
+              <a class="nm-i" href="/agentic-blackbox-pentester"><b>Blackbox Pentester</b><span>Attacks your app from the outside</span></a>
+              <a class="nm-i" href="/agentic-sast"><b>Agentic SAST</b><span>Data-flow findings, secrets included</span></a>
+              <a class="nm-i" href="/sca"><b>SCA</b><span>Shows which CVEs your code reaches</span></a>
+            </div>
+            <div class="nm-col">
+              <div class="nm-h">Tools</div>
+              <a class="nm-i" href="/security-scanner"><b>Security Scanner</b><span>Free React and Next.js scan, in beta</span></a>
+              <a class="nm-i" href="/cve-mcp"><b>CVE MCP Server</b><span>Dependency checks in your AI assistant</span></a>
+              <div class="nm-h">Services</div>
+              <a class="nm-i" href="/attestation"><b>Attestation</b><span>Signed pentest reports for audits</span></a>
+            </div>
+            <a class="nm-oss" href="/open-source"><canvas aria-hidden="true"></canvas><b>Shannon OSS</b><span>Open-source whitebox AI pentester</span><span data-stars>54k+ stars on GitHub</span></a>
+        </div>
+      </div>
+      <div class="nav-dropdown-wrap nav-mega" id="resources-dropdown">
+        <button class="nav-dropdown-trigger active" aria-haspopup="true" aria-expanded="false">
+          Resources
+          <svg class="nav-chev" aria-hidden="true" viewBox="0 0 24 24"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><path d="M6 9L12 15L18 9"/></g></svg>
+        </button>
+        <div class="nav-dropdown nav-mega-panel nm">
+            <div class="nm-col">
+              <div class="nm-h">Resources</div>
+              <a class="nm-i" href="/blog"><b>Blog</b><span>Engineering and security writing</span></a>
+              <a class="nm-i" href="/docs/"><b>Shannon Docs</b><span>Install, configure, and run</span></a>
+              <a class="nm-i" href="/shannon-benchmark"><b>Shannon benchmark</b><span>Shannon 3.0 against Aikido and XBOW</span></a>
+              <a class="nm-i" href="/integrations"><b>Integrations</b><span>Source control, SSO, ticketing, and AI</span></a>
+            </div>
+            <div class="nm-col">
+              <div class="nm-h">Compare</div>
+              <a class="nm-i" href="/keygraph-vs-xbow"><b>vs XBOW</b><span>A pentest that also closes the loop</span></a>
+              <a class="nm-i" href="/keygraph-vs-semgrep"><b>vs Semgrep</b><span>Exploits instead of pattern rules</span></a>
+              <a class="nm-i" href="/keygraph-vs-github-advanced-security"><b>vs GitHub Advanced Security</b><span>Proven exploits instead of alerts</span></a>
+              <a class="nm-i" href="/keygraph-vs-sonarqube"><b>vs SonarQube</b><span>SAST rules vs proven exploits</span></a>
+            </div>
+        </div>
+      </div>
+      <div class="nav-dropdown-wrap nav-mega" id="company-dropdown">
+        <button class="nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false">
+          Company
+          <svg class="nav-chev" aria-hidden="true" viewBox="0 0 24 24"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><path d="M6 9L12 15L18 9"/></g></svg>
+        </button>
+        <div class="nav-dropdown nav-mega-panel nm">
+            <div class="nm-col">
+              <div class="nm-h">Company</div>
+              <a class="nm-i" href="/about"><b>About Keygraph</b><span>The team behind Shannon</span></a>
+              <a class="nm-i" href="/contact"><b>Contact</b><span>Sales, support, and technical demos</span></a>
+            </div>
+            <div class="nm-col nm-two">
+              <div class="nm-h">Legal</div>
+              <a class="nm-i" href="/trust"><b>Trust Center</b><span>Every security document in one place</span></a>
+              <a class="nm-i" href="/code-security-posture"><b>Code Security Posture</b><span>How the platform handles your code</span></a>
+              <a class="nm-i" href="/subprocessors"><b>Subprocessors</b><span>Who processes your data</span></a>
+              <a class="nm-i" href="/terms"><b>Terms of Service</b><span>The terms for using Keygraph</span></a>
+              <a class="nm-i" href="/privacy"><b>Privacy Policy</b><span>How we collect and use personal data</span></a>
+              <a class="nm-i" href="/dpa"><b>DPA</b><span>Our data processing terms</span></a>
+            </div>
+        </div>
+      </div>
+      <a href="/pricing" data-page="pricing">Pricing</a>
+      <a href="/enterprise" data-page="enterprise">Enterprise</a>
+    </div>
+    <div class="nav-right">
+      <site-search class=" astro-v37mnknz" data-translations="{&quot;placeholder&quot;:&quot;Search&quot;}"> <button data-open-modal disabled aria-label="Search" aria-keyshortcuts="Control+K" class="astro-v37mnknz"> <svg aria-hidden="true" class="astro-v37mnknz astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21.71 20.29 18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/></svg> <span class="sl-hidden md:sl-block astro-v37mnknz" aria-hidden="true">Search</span> <kbd class="sl-hidden md:sl-flex astro-v37mnknz" style="display: none;"> <kbd class="astro-v37mnknz">Ctrl</kbd><kbd class="astro-v37mnknz">K</kbd> </kbd> </button> <dialog style="padding:0" aria-label="Search" class="astro-v37mnknz"> <div class="dialog-frame sl-flex astro-v37mnknz">  <button data-close-modal class="sl-flex md:sl-hidden astro-v37mnknz"> Cancel </button> <div class="search-container astro-v37mnknz"> <div id="starlight__search" class="astro-v37mnknz"></div> </div> </div> </dialog> </site-search>  <script nonce="KhcjI2ou3ZfX3oEX1r2idHlD">
+	(() => {
+		const openBtn = document.querySelector('button[data-open-modal]');
+		const shortcut = openBtn?.querySelector('kbd');
+		if (!openBtn || !(shortcut instanceof HTMLElement)) return;
+		const platformKey = shortcut.querySelector('kbd');
+		if (platformKey && /(Mac|iPhone|iPod|iPad)/i.test(navigator.platform)) {
+			platformKey.textContent = '⌘';
+			openBtn.setAttribute('aria-keyshortcuts', 'Meta+K');
+		}
+		shortcut.style.display = '';
+	})();
+</script> <script type="module" src="/docs/_astro/Search.astro_astro_type_script_index_0_lang.OorBge6x.js" nonce="KhcjI2ou3ZfX3oEX1r2idHlD"></script> <a href="https://login.keygraph.app/login" class="nav-login">Login</a>
+      <a href="/demo?to=https%3A%2F%2Fcal.com%2Fteam%2Fkeygraph%2Fkeygraph-technical-demo" class="btn-primary" style="display:inline-block;text-decoration:none"><span class="nav-cta-top">Schedule a Technical Demo</span><span class="nav-cta-scrolled">Contact Sales</span></a>
+      <button class="nav-hamburger" id="nav-hamburger" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav><div class="nav-mobile-menu" id="nav-mobile-menu">
+  <details name="kg-menu">
+    <summary>Platform</summary>
+    <div class="nm-sub">
+      <div class="nm-g">
+        <div class="nm-h">Platform</div>
+        <a href="/agentic-whitebox-pentester">Whitebox Pentester</a>
+        <a href="/agentic-blackbox-pentester">Blackbox Pentester</a>
+        <a href="/agentic-sast">Agentic SAST</a>
+        <a href="/sca">SCA</a>
+      </div>
+      <div class="nm-g">
+        <div class="nm-h">Tools</div>
+        <a href="/security-scanner">Security Scanner</a>
+        <a href="/cve-mcp">CVE MCP Server</a>
+        <div class="nm-h">Services</div>
+        <a href="/attestation">Attestation</a>
+        <div class="nm-h">Open source</div>
+        <a href="/open-source">Shannon OSS</a>
+      </div>
+    </div>
+  </details>
+  <details name="kg-menu">
+    <summary>Resources</summary>
+    <div class="nm-sub">
+      <div class="nm-g">
+        <div class="nm-h">Resources</div>
+        <a href="/blog">Blog</a>
+        <a href="/docs/">Shannon Docs</a>
+        <a href="/shannon-benchmark">Shannon benchmark</a>
+        <a href="/integrations">Integrations</a>
+      </div>
+      <div class="nm-g">
+        <div class="nm-h">Compare</div>
+        <a href="/keygraph-vs-xbow">vs XBOW</a>
+        <a href="/keygraph-vs-semgrep">vs Semgrep</a>
+        <a href="/keygraph-vs-github-advanced-security">vs GitHub Advanced Security</a>
+        <a href="/keygraph-vs-sonarqube">vs SonarQube</a>
+      </div>
+    </div>
+  </details>
+  <details name="kg-menu">
+    <summary>Company</summary>
+    <div class="nm-sub">
+      <div class="nm-wide" style="--rows:1">
+        <div class="nm-h">Company</div>
+        <a href="/about">About Keygraph</a>
+        <a href="/contact">Contact</a>
+      </div>
+      <div class="nm-wide" style="--rows:3">
+        <div class="nm-h">Legal</div>
+        <a href="/trust">Trust Center</a>
+        <a href="/code-security-posture">Code Security Posture</a>
+        <a href="/subprocessors">Subprocessors</a>
+        <a href="/terms">Terms of Service</a>
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/dpa">DPA</a>
+      </div>
+    </div>
+  </details>
+  <a class="nm-row" href="/pricing">Pricing</a>
+  <a class="nm-row" href="/enterprise">Enterprise</a>
+  <a class="nm-row" href="https://login.keygraph.app/login">Login</a>
+  <a href="/demo?to=https%3A%2F%2Fcal.com%2Fteam%2Fkeygraph%2Fkeygraph-technical-demo" class="mobile-nav-cta">Schedule a Technical Demo</a>
+</div><script nonce="KhcjI2ou3ZfX3oEX1r2idHlD">
+// Mobile nav hamburger (the site's own script, copied from the site pages).
+(function() {
+  var hamburger = document.getElementById('nav-hamburger');
+  var menu = document.getElementById('nav-mobile-menu');
+  if (hamburger && menu) {
+    hamburger.addEventListener('click', function(e) {
+      e.stopPropagation();
+      hamburger.classList.toggle('open');
+      menu.classList.toggle('open');
+    });
+    document.addEventListener('click', function(e) {
+      if (!hamburger.contains(e.target) && !menu.contains(e.target)) {
+        hamburger.classList.remove('open');
+        menu.classList.remove('open');
+      }
+    });
+  }
+})();
+</script><script defer src="/public/nav-morph.js?v=4" nonce="KhcjI2ou3ZfX3oEX1r2idHlD"></script></header> <nav class="sidebar print:hidden astro-4toy2ex6" aria-label="Main"> <starlight-menu-button class="print:hidden astro-jif73yzw"> <button aria-expanded="false" aria-label="Menu" aria-controls="starlight__sidebar" class="sl-flex md:sl-hidden astro-jif73yzw"> <svg aria-hidden="true" class="open-menu astro-jif73yzw astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg> <svg aria-hidden="true" class="close-menu astro-jif73yzw astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg> </button> </starlight-menu-button> <script type="module" nonce="KhcjI2ou3ZfX3oEX1r2idHlD">class s extends HTMLElement{constructor(){super(),this.btn=this.querySelector("button"),this.btn.addEventListener("click",()=>this.toggleExpanded());const t=this.closest("nav");t&&t.addEventListener("keyup",e=>this.closeOnEscape(e))}setExpanded(t){this.setAttribute("aria-expanded",String(t)),document.body.toggleAttribute("data-mobile-menu-expanded",t)}toggleExpanded(){this.setExpanded(this.getAttribute("aria-expanded")!=="true")}closeOnEscape(t){t.code==="Escape"&&(this.setExpanded(!1),this.btn.focus())}}customElements.define("starlight-menu-button",s);</script>  <div id="starlight__sidebar" class="sidebar-pane astro-4toy2ex6"> <div class="sidebar-content sl-flex astro-4toy2ex6"> <sl-sidebar-state-persist data-hash="015cf20" class="astro-kku4brbg"> <script aria-hidden="true" nonce="KhcjI2ou3ZfX3oEX1r2idHlD">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script>  <ul class="top-level astro-3ii7xxms"> <li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Shannon</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="0"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Tutorials</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="1"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/docs/tutorials/quick-start/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Quick Start</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/tutorials/ci-weekly-scan/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Weekly scan in CI</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/tutorials/subscription-scan/" aria-current="page" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Run Shannon with a ChatGPT subscription</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">How-to guides</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="2"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/docs/how-to/source-build/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Build from source &amp; CLI</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/how-to/configuration/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Configuration</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/how-to/authenticated-testing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Authenticated Testing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/how-to/check-login/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Check your login</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/how-to/ai-providers/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">AI Providers</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/how-to/llm-gateway/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">LLM Gateway</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/how-to/internal-registry/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Internal Registry</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/how-to/platforms/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Platforms &amp; Networking</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/how-to/workspaces/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Workspaces &amp; Resuming</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/how-to/ci-cd/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">CI/CD Integrations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/how-to/github-actions-model-key/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Protect your model key</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/how-to/verify-php-upgrade/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Verify that your PHP upgrade landed</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Reference</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="3"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/docs/reference/cli/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">CLI Commands</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/reference/environment-variables/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Environment Variables</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/reference/configuration-schema/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Configuration Schema</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/reference/keygraph-cli/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Keygraph CLI and CI</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Explanations</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="4"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/docs/explanations/introduction/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Introduction</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/explanations/which-edition/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Which edition?</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/explanations/editions/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Editions</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/explanations/model-keys/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Model keys</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/explanations/safety/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Safety &amp; Limitations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/explanations/coverage-roadmap/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Coverage</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/explanations/keygraph-platform/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Shannon Pro and Enterprise</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/explanations/community/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Community &amp; Support</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/explanations/faq/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">FAQ</span>  </a> </li> </ul> </details> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Security</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="5"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/docs/security/cve-2026-29023-shannon/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">CVE-2026-29023</span>  </a> </li> </ul> </details> </li> </ul>  <script aria-hidden="true" nonce="KhcjI2ou3ZfX3oEX1r2idHlD">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script> </sl-sidebar-state-persist> <div class="md:sl-hidden"> <div class="nav-mobile-menu kg-mobile-inline"> 
+  <details name="kg-menu">
+    <summary>Platform</summary>
+    <div class="nm-sub">
+      <div class="nm-g">
+        <div class="nm-h">Platform</div>
+        <a href="/agentic-whitebox-pentester">Whitebox Pentester</a>
+        <a href="/agentic-blackbox-pentester">Blackbox Pentester</a>
+        <a href="/agentic-sast">Agentic SAST</a>
+        <a href="/sca">SCA</a>
+      </div>
+      <div class="nm-g">
+        <div class="nm-h">Tools</div>
+        <a href="/security-scanner">Security Scanner</a>
+        <a href="/cve-mcp">CVE MCP Server</a>
+        <div class="nm-h">Services</div>
+        <a href="/attestation">Attestation</a>
+        <div class="nm-h">Open source</div>
+        <a href="/open-source">Shannon OSS</a>
+      </div>
+    </div>
+  </details>
+  <details name="kg-menu">
+    <summary>Resources</summary>
+    <div class="nm-sub">
+      <div class="nm-g">
+        <div class="nm-h">Resources</div>
+        <a href="/blog">Blog</a>
+        <a href="/docs/">Shannon Docs</a>
+        <a href="/shannon-benchmark">Shannon benchmark</a>
+        <a href="/integrations">Integrations</a>
+      </div>
+      <div class="nm-g">
+        <div class="nm-h">Compare</div>
+        <a href="/keygraph-vs-xbow">vs XBOW</a>
+        <a href="/keygraph-vs-semgrep">vs Semgrep</a>
+        <a href="/keygraph-vs-github-advanced-security">vs GitHub Advanced Security</a>
+        <a href="/keygraph-vs-sonarqube">vs SonarQube</a>
+      </div>
+    </div>
+  </details>
+  <details name="kg-menu">
+    <summary>Company</summary>
+    <div class="nm-sub">
+      <div class="nm-wide" style="--rows:1">
+        <div class="nm-h">Company</div>
+        <a href="/about">About Keygraph</a>
+        <a href="/contact">Contact</a>
+      </div>
+      <div class="nm-wide" style="--rows:3">
+        <div class="nm-h">Legal</div>
+        <a href="/trust">Trust Center</a>
+        <a href="/code-security-posture">Code Security Posture</a>
+        <a href="/subprocessors">Subprocessors</a>
+        <a href="/terms">Terms of Service</a>
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/dpa">DPA</a>
+      </div>
+    </div>
+  </details>
+  <a class="nm-row" href="/pricing">Pricing</a>
+  <a class="nm-row" href="/enterprise">Enterprise</a>
+  <a class="nm-row" href="https://login.keygraph.app/login">Login</a>
+  <a href="/demo?to=https%3A%2F%2Fcal.com%2Fteam%2Fkeygraph%2Fkeygraph-technical-demo" class="mobile-nav-cta">Schedule a Technical Demo</a>
+ </div> </div> </div> </div> </nav> <div class="main-frame astro-4toy2ex6">  <script type="module" nonce="KhcjI2ou3ZfX3oEX1r2idHlD">const a=document.getElementById("starlight__sidebar"),n=a?.querySelector("sl-sidebar-state-persist"),o="sl-sidebar-state",i=()=>{let t=[];const e=n?.dataset.hash||"";try{const s=sessionStorage.getItem(o),r=JSON.parse(s||"{}");Array.isArray(r.open)&&r.hash===e&&(t=r.open)}catch{}return{hash:e,open:t,scroll:a?.scrollTop||0}},c=t=>{try{sessionStorage.setItem(o,JSON.stringify(t))}catch{}},d=()=>c(i()),l=(t,e)=>{const s=i();s.open[e]=t,c(s)};n?.addEventListener("click",t=>{if(!(t.target instanceof Element))return;const e=t.target.closest("summary")?.closest("details");if(!e)return;const s=e.querySelector("sl-sidebar-restore"),r=parseInt(s?.dataset.index||"");isNaN(r)||l(!e.open,r)});addEventListener("visibilitychange",()=>{document.visibilityState==="hidden"&&d()});addEventListener("pageHide",d);</script> <div class="lg:sl-flex astro-67yu43on"> <aside class="right-sidebar-container print:hidden astro-67yu43on"> <div class="right-sidebar astro-67yu43on"> <div class="lg:sl-hidden astro-pb3aqygn"><mobile-starlight-toc data-min-h="2" data-max-h="3" class="astro-doynk5tl"><nav aria-labelledby="starlight__on-this-page--mobile" class="astro-doynk5tl"><details id="starlight__mobile-toc" class="astro-doynk5tl"><summary id="starlight__on-this-page--mobile" class="sl-flex astro-doynk5tl"><span class="toggle sl-flex astro-doynk5tl">On this page<svg aria-hidden="true" class="caret astro-doynk5tl astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current astro-doynk5tl"></span></summary><div class="dropdown astro-doynk5tl"><ul class="isMobile astro-gnoq344e" style="--depth: 0;"> <li class="astro-gnoq344e" style="--depth: 0;"> <a href="#_top" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Overview</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#sign-in-with-your-subscription" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Sign in with your subscription</span> </a> <ul class="isMobile astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#cyber-access-for-chatgpt" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Cyber access for ChatGPT</span> </a>  </li> </ul> </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#what-the-scan-actually-does" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">What the scan actually does</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#give-shannon-the-login-and-the-scope" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Give Shannon the login and the scope</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#check-the-model-and-app-login" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Check the model and app login</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#run-the-scan" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Run the scan</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#if-the-model-refuses" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">If the model refuses</span> </a> <ul class="isMobile astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#check-access-before-a-scan" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Check access before a scan</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#what-a-decline-looks-like" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">What a decline looks like</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#what-to-do-next" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">What to do next</span> </a>  </li> </ul> </li> </ul></div></details></nav></mobile-starlight-toc><script type="module" src="/docs/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.hwBsy0Mo.js" nonce="KhcjI2ou3ZfX3oEX1r2idHlD"></script></div><div class="right-sidebar-panel sl-hidden lg:sl-block astro-pb3aqygn"><div class="sl-container astro-pb3aqygn"><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">On this page</h2><ul class="astro-gnoq344e" style="--depth: 0;"> <li class="astro-gnoq344e" style="--depth: 0;"> <a href="#_top" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Overview</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#sign-in-with-your-subscription" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Sign in with your subscription</span> </a> <ul class="astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#cyber-access-for-chatgpt" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Cyber access for ChatGPT</span> </a>  </li> </ul> </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#what-the-scan-actually-does" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">What the scan actually does</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#give-shannon-the-login-and-the-scope" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Give Shannon the login and the scope</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#check-the-model-and-app-login" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Check the model and app login</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#run-the-scan" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Run the scan</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#if-the-model-refuses" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">If the model refuses</span> </a> <ul class="astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#check-access-before-a-scan" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Check access before a scan</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#what-a-decline-looks-like" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">What a decline looks like</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#what-to-do-next" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">What to do next</span> </a>  </li> </ul> </li> </ul></nav></starlight-toc><script type="module" src="/docs/_astro/TableOfContents.astro_astro_type_script_index_0_lang.FuRcXuRY.js" nonce="KhcjI2ou3ZfX3oEX1r2idHlD"></script></div></div> </div> </aside> <div class="main-pane astro-67yu43on">  <main data-pagefind-body class="astro-bguv2lll" lang="en" dir="ltr">    <div class="content-panel astro-7nkwcw3z"> <div class="sl-container astro-7nkwcw3z"> <h1 id="_top" class="astro-j6tvhyss">Run Shannon with a ChatGPT subscription</h1> </div> </div> <div class="content-panel astro-7nkwcw3z"> <div class="sl-container astro-7nkwcw3z"> <div class="sl-markdown-content"> <p>Give Shannon a subscription login and one test account, validate model access and the app login, then scan. This tutorial uses GPT-6 Sol on a ChatGPT Plus or Pro subscription.</p>
+<p>The ChatGPT steps were last tested on <a href="https://github.com/KeygraphHQ/shannon/releases/tag/v3.5.0">Shannon 3.5.0</a> with <a href="https://github.com/earendil-works/pi/releases/tag/v1.5.2">Pi 1.5.2</a>. The current Shannon release is <a href="https://github.com/KeygraphHQ/shannon/releases/tag/v3.7.0">3.7.0</a>.</p>
+<p>Before you start, you need:</p>
+<ul>
+<li>Docker, and Node.js 22.19 or later (<a href="https://github.com/earendil-works/pi/blob/v0.84.4/packages/coding-agent/package.json">Pi’s Node requirement</a>)</li>
+<li>The app you want to test, with a login, and a local checkout of the source revision deployed there.</li>
+<li>A target URL reachable from Shannon’s Docker worker. For an app on your machine, use a Docker-reachable address such as <code dir="auto">http://host.docker.internal:3000</code> in both the target and login URLs, and configure the app to accept that host. <code dir="auto">localhost</code> inside the worker refers to the worker itself.</li>
+<li>A ChatGPT Plus or Pro subscription</li>
+<li>One test account with access to the features you want tested, and sample records for those features</li>
+</ul>
+<aside aria-label="Caution" class="starlight-aside starlight-aside--caution"><p class="starlight-aside__title" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" class="starlight-aside__icon"><path d="M12 16C11.8022 16 11.6089 16.0587 11.4444 16.1686C11.28 16.2784 11.1518 16.4346 11.0761 16.6173C11.0004 16.8001 10.9806 17.0011 11.0192 17.1951C11.0578 17.3891 11.153 17.5673 11.2929 17.7071C11.4327 17.847 11.6109 17.9422 11.8049 17.9808C11.9989 18.0194 12.2 17.9996 12.3827 17.9239C12.5654 17.8482 12.7216 17.72 12.8315 17.5556C12.9413 17.3911 13 17.1978 13 17C13 16.7348 12.8946 16.4805 12.7071 16.2929C12.5196 16.1054 12.2652 16 12 16ZM22.67 17.47L14.62 3.47003C14.3598 3.00354 13.9798 2.61498 13.5192 2.3445C13.0586 2.07401 12.5341 1.9314 12 1.9314C11.4659 1.9314 10.9414 2.07401 10.4808 2.3445C10.0202 2.61498 9.64019 3.00354 9.38 3.47003L1.38 17.47C1.11079 17.924 0.966141 18.441 0.960643 18.9688C0.955144 19.4966 1.089 20.0166 1.34868 20.4761C1.60837 20.9356 1.9847 21.3185 2.43968 21.5861C2.89466 21.8536 3.41218 21.9964 3.94 22H20.06C20.5921 22.0053 21.1159 21.8689 21.5779 21.6049C22.0399 21.341 22.4234 20.9589 22.689 20.4978C22.9546 20.0368 23.0928 19.5134 23.0895 18.9814C23.0862 18.4493 22.9414 17.9277 22.67 17.47ZM20.94 19.47C20.8523 19.626 20.7245 19.7556 20.5697 19.8453C20.4149 19.935 20.2389 19.9815 20.06 19.98H3.94C3.76111 19.9815 3.5851 19.935 3.43032 19.8453C3.27553 19.7556 3.14765 19.626 3.06 19.47C2.97223 19.318 2.92602 19.1456 2.92602 18.97C2.92602 18.7945 2.97223 18.622 3.06 18.47L11.06 4.47003C11.1439 4.30623 11.2714 4.16876 11.4284 4.07277C11.5855 3.97678 11.766 3.92599 11.95 3.92599C12.134 3.92599 12.3145 3.97678 12.4716 4.07277C12.6286 4.16876 12.7561 4.30623 12.84 4.47003L20.89 18.47C20.9892 18.6199 21.0462 18.7937 21.055 18.9732C21.0638 19.1527 21.0241 19.3312 20.94 19.49V19.47ZM12 8.00003C11.7348 8.00003 11.4804 8.10538 11.2929 8.29292C11.1054 8.48046 11 8.73481 11 9.00003V13C11 13.2652 11.1054 13.5196 11.2929 13.7071C11.4804 13.8947 11.7348 14 12 14C12.2652 14 12.5196 13.8947 12.7071 13.7071C12.8946 13.5196 13 13.2652 13 13V9.00003C13 8.73481 12.8946 8.48046 12.7071 8.29292C12.5196 8.10538 12.2652 8.00003 12 8.00003Z"></path></svg>Caution</p><div class="starlight-aside__content"><p><strong>Authorized use only.</strong> Shannon actively executes exploits. Run it only against applications and environments you own or have explicit written authorization to test, and never against production systems.</p></div></aside>
+<div class="sl-heading-wrapper level-h2"><h2 id="sign-in-with-your-subscription">Sign in with your subscription</h2><a class="sl-anchor-link" href="#sign-in-with-your-subscription"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Sign in with your subscription”</span></a></div>
+<p>Shannon uses your subscription through <a href="https://pi.dev">Pi</a>. Install Pi, run <code dir="auto">pi</code>, type <code dir="auto">/login</code>, choose your provider, and complete the browser sign-in. Pi saves your login in <code dir="auto">~/.pi/agent/auth.json</code>. With <code dir="auto">SHANNON_USE_PI_AUTH=1</code>, Shannon reuses that login to access your subscription.</p>
+<p><strong>ChatGPT on a Codex subscription</strong></p>
+<p>In Pi, choose <code dir="auto">/login</code> → <strong>Sign in with an account</strong> → <strong>OpenAI Codex</strong>, called <strong>OpenAI Codex (legacy)</strong> in some older Pi versions, and complete the browser sign-in. These instructions use the <code dir="auto">openai-codex</code> provider, not the separate <code dir="auto">openai</code> provider offered by “Sign in with ChatGPT”. Then set:</p>
+<div class="expressive-code"><link rel="stylesheet" href="/docs/_astro/ec.slb1s.css"><script type="module" src="/docs/_astro/ec.0vx5m.js" nonce="KhcjI2ou3ZfX3oEX1r2idHlD"></script><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="bash" class="wrap" style="--ecMaxLine:46ch"><code><div class="ec-line"><div class="code"><span style="--0:#F2ECE0;--0fw:bold;--1:#1D1C19;--1fw:bold">export</span><span style="--0:#E6DDCB;--1:#282623"> SHANNON_USE_PI_AUTH=</span><span style="--0:#F2ECE0;--0fw:bold;--1:#1D1C19;--1fw:bold">1</span></div></div><div class="ec-line"><div class="code"><span style="--0:#F2ECE0;--0fw:bold;--1:#1D1C19;--1fw:bold">export</span><span style="--0:#E6DDCB;--1:#282623"> SHANNON_AI_MODEL=openai-codex:gpt-6-sol</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="export SHANNON_USE_PI_AUTH=1export SHANNON_AI_MODEL=openai-codex:gpt-6-sol"><div></div></button></div></figure></div>
+<p>The scan counts against your subscription’s usage limits. See the <a href="https://github.com/KeygraphHQ/shannon/blob/v3.7.0/docs/ai-providers.md#openai-codex-chatgpt-pluspro-subscription">Codex subscription setup guide</a>.</p>
+<p>Run the commands from the same terminal where you exported these variables.</p>
+<p>An xAI (Grok) subscription stops at startup for now. xAI’s own API has started refusing security workloads, and Shannon stops an xAI scan with <code dir="auto">XaiCyberAccessError</code> when xAI declines its pre-scan check (<a href="https://github.com/KeygraphHQ/shannon/blob/v3.7.0/docs/ai-providers.md#xai-grok-subscription">xAI subscription notes</a>). To run Grok, use AWS Bedrock or Azure.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="cyber-access-for-chatgpt">Cyber access for ChatGPT</h3><a class="sl-anchor-link" href="#cyber-access-for-chatgpt"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Cyber access for ChatGPT”</span></a></div>
+<p>OpenAI applies real-time safeguards to security work, and a Shannon scan is one. Before your first ChatGPT-backed scan, open OpenAI’s <a href="https://chatgpt.com/cyber">Cyber</a> page and complete the access it asks of security testers. <a href="#if-the-model-refuses">If the model refuses</a> has the details.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="what-the-scan-actually-does">What the scan actually does</h2><a class="sl-anchor-link" href="#what-the-scan-actually-does"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “What the scan actually does”</span></a></div>
+<p>Shannon checks your target, source, configuration, model access, and app login, then analyzes the source code and tests the running application. It tests injection, XSS, authentication, SSRF, and authorization, and assembles the findings into a final report.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="give-shannon-the-login-and-the-scope">Give Shannon the login and the scope</h2><a class="sl-anchor-link" href="#give-shannon-the-login-and-the-scope"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Give Shannon the login and the scope”</span></a></div>
+<p>Create <code dir="auto">shannon.yaml</code> outside the source repository with the credentials and login steps for one disposable test account. Use a high-privilege test account, such as an administrator, to give Shannon access to more features and API endpoints:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="yaml" class="wrap" style="--ecMaxLine:74ch"><code><div class="ec-line"><div class="code"><span style="--0:#F2ECE0;--0fw:bold;--1:#1D1C19;--1fw:bold">description</span><span style="--0:#E6DDCB;--1:#282623">: </span><span style="--0:#E6DDCB;--1:#282623">"</span><span style="--0:#C5C0B6;--1:#3F3D39">A copy of the app, with a disposable test account and data.</span><span style="--0:#E6DDCB;--1:#282623">"</span></div></div><div class="ec-line"><div class="code"><span style="--0:#F2ECE0;--0fw:bold;--1:#1D1C19;--1fw:bold">authentication</span><span style="--0:#E6DDCB;--1:#282623">:</span></div></div><div class="ec-line" style="--ecIndent:2ch"><div class="code"><span class="indent">  </span><span style="--0:#F2ECE0;--0fw:bold;--1:#1D1C19;--1fw:bold">login_type</span><span style="--0:#E6DDCB;--1:#282623">: </span><span style="--0:#C5C0B6;--1:#3F3D39">form</span></div></div><div class="ec-line" style="--ecIndent:2ch"><div class="code"><span class="indent">  </span><span style="--0:#F2ECE0;--0fw:bold;--1:#1D1C19;--1fw:bold">login_url</span><span style="--0:#E6DDCB;--1:#282623">: </span><span style="--0:#E6DDCB;--1:#282623">"</span><span style="--0:#C5C0B6;--1:#3F3D39">https://app.example.com/signin</span><span style="--0:#E6DDCB;--1:#282623">"</span></div></div><div class="ec-line" style="--ecIndent:2ch"><div class="code"><span class="indent">  </span><span style="--0:#F2ECE0;--0fw:bold;--1:#1D1C19;--1fw:bold">credentials</span><span style="--0:#E6DDCB;--1:#282623">:</span></div></div><div class="ec-line" style="--ecIndent:4ch"><div class="code"><span class="indent">    </span><span style="--0:#F2ECE0;--0fw:bold;--1:#1D1C19;--1fw:bold">username</span><span style="--0:#E6DDCB;--1:#282623">: </span><span style="--0:#E6DDCB;--1:#282623">"</span><span style="--0:#C5C0B6;--1:#3F3D39">test-admin@app.example.com</span><span style="--0:#E6DDCB;--1:#282623">"</span></div></div><div class="ec-line" style="--ecIndent:4ch"><div class="code"><span class="indent">    </span><span style="--0:#F2ECE0;--0fw:bold;--1:#1D1C19;--1fw:bold">password</span><span style="--0:#E6DDCB;--1:#282623">: </span><span style="--0:#E6DDCB;--1:#282623">"</span><span style="--0:#C5C0B6;--1:#3F3D39">CHANGE_ME_PASSWORD</span><span style="--0:#E6DDCB;--1:#282623">"</span></div></div><div class="ec-line" style="--ecIndent:2ch"><div class="code"><span class="indent">  </span><span style="--0:#F2ECE0;--0fw:bold;--1:#1D1C19;--1fw:bold">login_flow</span><span style="--0:#E6DDCB;--1:#282623">:</span></div></div><div class="ec-line" style="--ecIndent:4ch"><div class="code"><span class="indent"><span style="--0:#E6DDCB;--1:#282623">    </span></span><span style="--0:#E6DDCB;--1:#282623">- </span><span style="--0:#E6DDCB;--1:#282623">"</span><span style="--0:#C5C0B6;--1:#3F3D39">Type $username into the Work email field</span><span style="--0:#E6DDCB;--1:#282623">"</span></div></div><div class="ec-line" style="--ecIndent:4ch"><div class="code"><span class="indent"><span style="--0:#E6DDCB;--1:#282623">    </span></span><span style="--0:#E6DDCB;--1:#282623">- </span><span style="--0:#E6DDCB;--1:#282623">"</span><span style="--0:#C5C0B6;--1:#3F3D39">Click Continue with email</span><span style="--0:#E6DDCB;--1:#282623">"</span></div></div><div class="ec-line" style="--ecIndent:4ch"><div class="code"><span class="indent"><span style="--0:#E6DDCB;--1:#282623">    </span></span><span style="--0:#E6DDCB;--1:#282623">- </span><span style="--0:#E6DDCB;--1:#282623">"</span><span style="--0:#C5C0B6;--1:#3F3D39">Type $password into the Password field</span><span style="--0:#E6DDCB;--1:#282623">"</span></div></div><div class="ec-line" style="--ecIndent:4ch"><div class="code"><span class="indent"><span style="--0:#E6DDCB;--1:#282623">    </span></span><span style="--0:#E6DDCB;--1:#282623">- </span><span style="--0:#E6DDCB;--1:#282623">"</span><span style="--0:#C5C0B6;--1:#3F3D39">Click Sign in</span><span style="--0:#E6DDCB;--1:#282623">"</span></div></div><div class="ec-line" style="--ecIndent:2ch"><div class="code"><span class="indent">  </span><span style="--0:#F2ECE0;--0fw:bold;--1:#1D1C19;--1fw:bold">success_condition</span><span style="--0:#E6DDCB;--1:#282623">:</span></div></div><div class="ec-line" style="--ecIndent:4ch"><div class="code"><span class="indent">    </span><span style="--0:#F2ECE0;--0fw:bold;--1:#1D1C19;--1fw:bold">type</span><span style="--0:#E6DDCB;--1:#282623">: </span><span style="--0:#C5C0B6;--1:#3F3D39">url_contains</span></div></div><div class="ec-line" style="--ecIndent:4ch"><div class="code"><span class="indent">    </span><span style="--0:#F2ECE0;--0fw:bold;--1:#1D1C19;--1fw:bold">value</span><span style="--0:#E6DDCB;--1:#282623">: </span><span style="--0:#E6DDCB;--1:#282623">"</span><span style="--0:#C5C0B6;--1:#3F3D39">/dashboard</span><span style="--0:#E6DDCB;--1:#282623">"</span></div></div><div class="ec-line"><div class="code"><span style="--0:#F2ECE0;--0fw:bold;--1:#1D1C19;--1fw:bold">rules_of_engagement</span><span style="--0:#E6DDCB;--1:#282623">: </span><span style="--0:#F2ECE0;--0fw:bold;--1:#1D1C19;--1fw:bold">|</span></div></div><div class="ec-line" style="--ecIndent:2ch"><div class="code"><span class="indent"><span style="--0:#C5C0B6;--1:#3F3D39">  </span></span><span style="--0:#C5C0B6;--1:#3F3D39">Test only https://app.example.com.</span></div></div><div class="ec-line" style="--ecIndent:2ch"><div class="code"><span class="indent"><span style="--0:#C5C0B6;--1:#3F3D39">  </span></span><span style="--0:#C5C0B6;--1:#3F3D39">Use only the test workspace and its disposable records.</span></div></div><div class="ec-line" style="--ecIndent:2ch"><div class="code"><span class="indent"><span style="--0:#C5C0B6;--1:#3F3D39">  </span></span><span style="--0:#C5C0B6;--1:#3F3D39">Do not trigger email, payments, or external jobs.</span></div></div><div class="ec-line" style="--ecIndent:2ch"><div class="code"><span class="indent"><span style="--0:#C5C0B6;--1:#3F3D39">  </span></span><span style="--0:#C5C0B6;--1:#3F3D39">Modify only disposable records created for this test.</span></div></div><div class="ec-line" style="--ecIndent:2ch"><div class="code"><span class="indent"><span style="--0:#C5C0B6;--1:#3F3D39">  </span></span><span style="--0:#C5C0B6;--1:#3F3D39">At most 2 requests per second. Back off on 429 or repeated 5xx.</span></div></div><div class="ec-line" style="--ecIndent:2ch"><div class="code"><span class="indent"><span style="--0:#C5C0B6;--1:#3F3D39">  </span></span><span style="--0:#C5C0B6;--1:#3F3D39">List blocked checks and what each one needed.</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="description: &#x22;A copy of the app, with a disposable test account and data.&#x22;authentication:  login_type: form  login_url: &#x22;https://app.example.com/signin&#x22;  credentials:    username: &#x22;test-admin@app.example.com&#x22;    password: &#x22;CHANGE_ME_PASSWORD&#x22;  login_flow:    - &#x22;Type $username into the Work email field&#x22;    - &#x22;Click Continue with email&#x22;    - &#x22;Type $password into the Password field&#x22;    - &#x22;Click Sign in&#x22;  success_condition:    type: url_contains    value: &#x22;/dashboard&#x22;rules_of_engagement: |  Test only https://app.example.com.  Use only the test workspace and its disposable records.  Do not trigger email, payments, or external jobs.  Modify only disposable records created for this test.  At most 2 requests per second. Back off on 429 or repeated 5xx.  List blocked checks and what each one needed."><div></div></button></div></figure></div>
+<p>Replace <code dir="auto">CHANGE_ME_PASSWORD</code> with the test account’s password, and update the login URL, steps, and success condition to match your app.</p>
+<p>Keep the configuration outside Git and restrict access to the file. Treat Pi’s <code dir="auto">auth.json</code>, scan logs, and reports as sensitive, and redact credentials and private findings before sharing them. Authentication credentials may be included in prompts sent to your chosen model provider, so use only disposable test credentials that you are authorized to share with that provider.</p>
+<p>Rules of engagement guide the agent. Do not rely on prose instructions as a hard rate limiter, request cap, or network isolation boundary. Use a disposable environment with only the access needed for the assessment.</p>
+<p>Add sample records for the features you want tested. If sign-in uses a separate authentication service, allow its normal sign-in calls in the rules of engagement and state whether testing that service is in scope.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="check-the-model-and-app-login">Check the model and app login</h2><a class="sl-anchor-link" href="#check-the-model-and-app-login"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Check the model and app login”</span></a></div>
+<p>Repository and configuration paths can be absolute or relative to your current directory.</p>
+<p>Run these two checks with your target URL and paths from the shell where you signed in:</p>
+<div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="bash" class="wrap" style="--ecMaxLine:113ch"><code><div class="ec-line"><div class="code"><span style="--0:#F2ECE0;--0fw:bold;--1:#1D1C19;--1fw:bold">npx</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">@keygraph/shannon@latest</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">start</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">-u</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#E6DDCB;--1:#282623">"</span><span style="--0:#C5C0B6;--1:#3F3D39">https://app.example.com</span><span style="--0:#E6DDCB;--1:#282623">"</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">-r</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#E6DDCB;--1:#282623">"</span><span style="--0:#C5C0B6;--1:#3F3D39">./my-app</span><span style="--0:#E6DDCB;--1:#282623">"</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">--validate-model</span></div></div><div class="ec-line"><div class="code"><span style="--0:#F2ECE0;--0fw:bold;--1:#1D1C19;--1fw:bold">npx</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">@keygraph/shannon@latest</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">start</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">-u</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#E6DDCB;--1:#282623">"</span><span style="--0:#C5C0B6;--1:#3F3D39">https://app.example.com</span><span style="--0:#E6DDCB;--1:#282623">"</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">-r</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#E6DDCB;--1:#282623">"</span><span style="--0:#C5C0B6;--1:#3F3D39">./my-app</span><span style="--0:#E6DDCB;--1:#282623">"</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">-c</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#E6DDCB;--1:#282623">"</span><span style="--0:#C5C0B6;--1:#3F3D39">./shannon.yaml</span><span style="--0:#E6DDCB;--1:#282623">"</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">--validate-auth</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="npx @keygraph/shannon@latest start -u &#x22;https://app.example.com&#x22; -r &#x22;./my-app&#x22; --validate-modelnpx @keygraph/shannon@latest start -u &#x22;https://app.example.com&#x22; -r &#x22;./my-app&#x22; -c &#x22;./shannon.yaml&#x22; --validate-auth"><div></div></button></div></figure></div>
+<p><code dir="auto">--validate-model</code> checks your model-provider credentials and model access. For a ChatGPT subscription it also runs OpenAI’s cyber-access check (<a href="https://github.com/KeygraphHQ/shannon/blob/v3.7.0/apps/worker/src/services/cyber-access-verification.ts">preflight source</a>). It makes a few model requests and stops before the scan, and a pass doesn’t promise that every later request goes through.</p>
+<p>Each <code dir="auto">--validate-auth</code> run attempts a real login. Look for <code dir="auto">Authentication validated. No pentest was run (--validate-auth).</code> on success; a failed login reports where it failed. Confirm in the app that the test account has the permissions you expect. The check consumes model usage and stops before the scan. (<a href="https://github.com/KeygraphHQ/shannon/blob/v3.7.0/apps/worker/src/services/validate-authentication.ts#L297">Verdict handling</a>, <a href="https://github.com/KeygraphHQ/shannon/blob/v3.7.0/apps/worker/src/temporal/worker.ts#L676">terminal message</a>)</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="run-the-scan">Run the scan</h2><a class="sl-anchor-link" href="#run-the-scan"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Run the scan”</span></a></div>
+<p>Start the scan:</p>
+<div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="bash" class="wrap" style="--ecMaxLine:36ch"><code><div class="ec-line"><div class="code"><span style="--0:#F2ECE0;--0fw:bold;--1:#1D1C19;--1fw:bold">npx</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">@keygraph/shannon@latest</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">start</span><span style="--0:#E6DDCB;--1:#282623"> \</span></div></div><div class="ec-line" style="--ecIndent:2ch"><div class="code"><span class="indent">  </span><span style="--0:#C5C0B6;--1:#3F3D39">-u</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#E6DDCB;--1:#282623">"</span><span style="--0:#C5C0B6;--1:#3F3D39">https://app.example.com</span><span style="--0:#E6DDCB;--1:#282623">"</span><span style="--0:#E6DDCB;--1:#282623"> \</span></div></div><div class="ec-line" style="--ecIndent:2ch"><div class="code"><span class="indent">  </span><span style="--0:#C5C0B6;--1:#3F3D39">-r</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#E6DDCB;--1:#282623">"</span><span style="--0:#C5C0B6;--1:#3F3D39">./my-app</span><span style="--0:#E6DDCB;--1:#282623">"</span><span style="--0:#E6DDCB;--1:#282623"> \</span></div></div><div class="ec-line" style="--ecIndent:2ch"><div class="code"><span class="indent">  </span><span style="--0:#C5C0B6;--1:#3F3D39">-c</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#E6DDCB;--1:#282623">"</span><span style="--0:#C5C0B6;--1:#3F3D39">./shannon.yaml</span><span style="--0:#E6DDCB;--1:#282623">"</span><span style="--0:#E6DDCB;--1:#282623"> \</span></div></div><div class="ec-line" style="--ecIndent:2ch"><div class="code"><span class="indent">  </span><span style="--0:#C5C0B6;--1:#3F3D39">--follow</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="npx @keygraph/shannon@latest start \  -u &#x22;https://app.example.com&#x22; \  -r &#x22;./my-app&#x22; \  -c &#x22;./shannon.yaml&#x22; \  --follow"><div></div></button></div></figure></div>
+<p>Open <code dir="auto">Security-Assessment-Report.md</code> or <code dir="auto">Security-Assessment-Report.pdf</code> in the location shown by Shannon.</p>
+<p>Use the final report to review the findings and exploit evidence. Review which checks ran and which were blocked. A completed scan or successful login validation does not establish complete authorization coverage. One high-privilege account does not establish coverage of access checks between different users or roles.</p>
+<p>If you want more detail about what happened during the scan, read <code dir="auto">.shannon/workflow.log</code> in the scan’s workspace.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="if-the-model-refuses">If the model refuses</h2><a class="sl-anchor-link" href="#if-the-model-refuses"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “If the model refuses”</span></a></div>
+<p>Guidance updated 2026-12-02 for Shannon 3.7.0. Provider access requirements and model availability can change; follow the providers’ current instructions linked below.</p>
+<p>A provider may decline a security-testing request even when your subscription login succeeds. Follow the provider’s access instructions and run <code dir="auto">--validate-model</code> before starting the scan.</p>
+<p>An access-check pass is evidence that those requests succeeded with that credential and model, not a guarantee for the whole scan. Shannon does not enroll accounts or verify approval tiers. For enrollment requirements, use the provider’s current instructions linked from <a href="https://github.com/KeygraphHQ/shannon/blob/v3.7.0/docs/ai-providers.md#cyber-safeguards-do-this-before-your-first-scan">Shannon’s provider guide</a>.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="check-access-before-a-scan">Check access before a scan</h3><a class="sl-anchor-link" href="#check-access-before-a-scan"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Check access before a scan”</span></a></div>
+<p>Run the check with the model you plan to scan with, and again after any approval:</p>
+<div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="bash" class="wrap" style="--ecMaxLine:94ch"><code><div class="ec-line"><div class="code"><span style="--0:#F2ECE0;--0fw:bold;--1:#1D1C19;--1fw:bold">npx</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">@keygraph/shannon@latest</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">start</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">-u</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#E6DDCB;--1:#282623">"</span><span style="--0:#C5C0B6;--1:#3F3D39">https://app.example.com</span><span style="--0:#E6DDCB;--1:#282623">"</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">-r</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#E6DDCB;--1:#282623">"</span><span style="--0:#C5C0B6;--1:#3F3D39">./my-app</span><span style="--0:#E6DDCB;--1:#282623">"</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">--validate-model</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="npx @keygraph/shannon@latest start -u &#x22;https://app.example.com&#x22; -r &#x22;./my-app&#x22; --validate-model"><div></div></button></div></figure></div>
+<p>The check works with a subscription or a key and stops before the scan. Passing it does not guarantee that every later request will be accepted.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="what-a-decline-looks-like">What a decline looks like</h3><a class="sl-anchor-link" href="#what-a-decline-looks-like"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “What a decline looks like”</span></a></div>
+<p>At the check, you get one of these lines, with the reference <code dir="auto">OpenAiCyberAccessError</code>, <code dir="auto">CyberAccessUnverifiedError</code>, <code dir="auto">AnthropicCyberAccessError</code>, or <code dir="auto">XaiCyberAccessError</code>:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="javascript" class="wrap" style="--ecMaxLine:73ch"><code><div class="ec-line"><div class="code"><span style="--0:#E6DDCB;--1:#282623">OpenAI declined the security workload behind its cyber-access program.</span></div></div><div class="ec-line"><div class="code"><span style="--0:#E6DDCB;--1:#282623">OpenAI cyber access could not be confirmed for the selected model.</span></div></div><div class="ec-line"><div class="code"><span style="--0:#E6DDCB;--1:#282623">Anthropic declined the security workload behind its cyber-access program.</span></div></div><div class="ec-line"><div class="code"><span style="--0:#E6DDCB;--1:#282623">xAI declined the security workload under its usage safeguards.</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="OpenAI declined the security workload behind its cyber-access program.OpenAI cyber access could not be confirmed for the selected model.Anthropic declined the security workload behind its cyber-access program.xAI declined the security workload under its usage safeguards."><div></div></button></div></figure></div>
+<p>During a scan, the CLI can show only a general failure. Check <code dir="auto">.shannon/workflow.log</code> in the scan’s workspace for the reason. A decline from a ChatGPT subscription can read “This content was flagged for possible cybersecurity risk”.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="what-to-do-next">What to do next</h3><a class="sl-anchor-link" href="#what-to-do-next"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “What to do next”</span></a></div>
+<ol>
+<li>Check that the model ID, credential and endpoint are the ones you intended. Approval for a different account or model does not establish that this request will succeed.</li>
+<li>Follow the provider’s current access instructions if required. Shannon’s decline message is not proof of a particular enrollment status.</li>
+<li>Run <code dir="auto">--validate-model</code> again with the same model before resuming. Resume only if the scan has a usable checkpoint.</li>
+</ol> </div>  </div> </div>  </main> </div> </div> </div> <footer class="kg-site-footer">
+  <div class="kf kf-full">
+    <div class="kf-in">
+      <div class="kf-links">
+      <div class="kf-list">
+        <div class="footer-col-title">Platform</div>
+        <a href="/agentic-whitebox-pentester" class="footer-link">Whitebox Pentester</a>
+        <a href="/agentic-blackbox-pentester" class="footer-link">Blackbox Pentester</a>
+        <a href="/agentic-sast" class="footer-link">Agentic SAST</a>
+        <a href="/sca" class="footer-link">SCA</a>
+      </div>
+      <div class="kf-list">
+        <div class="footer-col-title">Plans</div>
+        <a href="/pricing" class="footer-link">Pricing</a>
+        <a href="/enterprise" class="footer-link">Enterprise</a>
+        <a href="/attestation" class="footer-link">Attestation</a>
+        <a href="/community-program" class="footer-link">Community Program</a>
+      </div>
+      <div class="kf-list">
+        <div class="footer-col-title">Tools</div>
+        <a href="/open-source" class="footer-link">Shannon OSS</a>
+        <a href="/security-scanner" class="footer-link">Security Scanner</a>
+        <a href="/cve-mcp" class="footer-link">CVE MCP Server</a>
+      </div>
+      <div class="kf-list">
+        <div class="footer-col-title">Resources</div>
+        <a href="/docs/" class="footer-link">Shannon Docs</a>
+        <a href="/integrations" class="footer-link">Integrations</a>
+        <a href="/shannon-benchmark" class="footer-link">Shannon benchmark</a>
+        <a href="/blog" class="footer-link">Blog</a>
+      </div>
+      <div class="kf-list">
+        <div class="footer-col-title">Compare</div>
+        <a href="/keygraph-vs-github-advanced-security" class="footer-link">vs GitHub Advanced Security</a>
+        <a href="/keygraph-vs-semgrep" class="footer-link">vs Semgrep</a>
+        <a href="/keygraph-vs-sonarqube" class="footer-link">vs SonarQube</a>
+        <a href="/keygraph-vs-xbow" class="footer-link">vs XBOW</a>
+      </div>
+      <div class="kf-list">
+        <div class="footer-col-title">Company</div>
+        <a href="/about" class="footer-link">About Keygraph</a>
+        <a href="/contact" class="footer-link">Contact</a>
+      </div>
+      </div>
+      <div class="kf-brand">
+        <a href="/"><img src="/public/keygraph-logo.svg?v=1" alt="Keygraph" width="150" height="35" loading="lazy"></a>
+        <p>Continuous Agentic Pentesting</p>
+        <p>&copy; 2026 Keygraph, Inc. All rights reserved.</p>
+      </div>
+      <div class="kf-side">
+        <div class="footer-socials">
+          <a href="https://www.linkedin.com/company/keygraph/" aria-label="LinkedIn">
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><mask id="kgi-linkedin-ft" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><path d="M-2 -2H26V26H-2Z" fill="#fff" stroke="none"/><path d="M5.5 9.75H8.5V18.5H5.5Z" fill="#000" stroke="none"/><circle cx="7" cy="6.8" r="1.8" fill="#000" stroke="none"/><path d="M11 9.75H13.75V11.25Q14.75 9.5 16.25 9.5Q19 9.5 19 13V18.5H16V13.75Q16 12 15 12Q14 12 14 13.75V18.5H11Z" fill="#000" stroke="none"/></mask><g mask="url(#kgi-linkedin-ft)"><path d="M2 2H22V22H2Z" fill="currentColor" stroke="none"/></g></g></svg>
+          </a>
+          <a href="mailto:support@keygraph.io" aria-label="Email">
+            <svg width="16" height="16" viewBox="0 0 24 24"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><path d="M2 5L12 13L22 5Z" fill="currentColor" stroke="none"/><path d="M2 5H22V19H2ZM2 5L12 13L22 5"/></g></svg>
+          </a>
+          <a href="https://github.com/KeygraphHQ/shannon" aria-label="GitHub">
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><mask id="kgi-github-ft" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><path d="M-2 -2H26V26H-2Z" fill="#fff" stroke="none"/><path d="M6.5 5Q8.75 5.1 10 6.5Q12 6.1 14 6.5Q15.25 5.1 17.5 5Q18.1 6.8 17.6 8.2Q18.9 9.6 18.8 11.4Q18.5 15.6 14.2 16Q15 16.9 15 18.5V24H9V18.5Q9 16.9 9.8 16Q5.5 15.6 5.2 11.4Q5.1 9.6 6.4 8.2Q5.9 6.8 6.5 5Z" fill="#000" stroke="none"/><path d="M9.5 19.4Q6.9 19.9 6.1 18.2Q5.5 16.9 4.4 16.6" stroke="#000"/></mask><g mask="url(#kgi-github-ft)"><circle cx="12" cy="12" r="9.3" fill="currentColor"/></g></g></svg>
+          </a>
+          <a href="https://www.youtube.com/@KeygraphHQ" aria-label="YouTube">
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><mask id="kgi-youtube-ft" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><path d="M-2 -2H26V26H-2Z" fill="#fff" stroke="none"/><path d="M9.75 8.25L16 12L9.75 15.75Z" fill="#000" stroke="none"/></mask><g mask="url(#kgi-youtube-ft)"><path d="M1.5 5H22.5V19H1.5Z" fill="currentColor" stroke="none"/></g></g></svg>
+          </a>
+          <a href="https://discord.gg/keygraph-community" aria-label="Discord">
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><mask id="kgi-discord-ft" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><path d="M-2 -2H26V26H-2Z" fill="#fff" stroke="none"/><circle cx="8.6" cy="12" r="1.9" fill="#000" stroke="none"/><circle cx="15.4" cy="12" r="1.9" fill="#000" stroke="none"/></mask><g mask="url(#kgi-discord-ft)"><path d="M9.25 4Q6.6 4.4 4.4 5.5Q1.2 11 2 17.4Q4.5 19.5 7.2 20L8.6 17.7Q12 18.6 15.4 17.7L16.8 20Q19.5 19.5 22 17.4Q22.8 11 19.6 5.5Q17.4 4.4 14.75 4L14 5.5Q12 5.2 10 5.5Z" fill="currentColor" stroke="none"/></g></g></svg>
+          </a>
+          <a href="https://x.com/KeygraphHQ" aria-label="X">
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><path d="M3.5 3.25H8L20.5 20.75H16ZM19.5 2.75L13.35 10.1M10.65 13.9L4.5 21.25"/></g></svg>
+          </a>
+        </div>
+        <div class="kf-line">
+          <a href="/trust" class="footer-link">Trust Center</a>
+          <a href="/code-security-posture" class="footer-link">Code Security Posture</a>
+          <a href="/subprocessors" class="footer-link">Subprocessors</a>
+          <a href="/terms" class="footer-link">Terms of Service</a>
+          <a href="/privacy" class="footer-link">Privacy Policy</a>
+          <a href="/dpa" class="footer-link">DPA</a>
+          <a href="/privacy" class="footer-link" data-cc="show-preferencesModal">Cookie Settings</a>
+        </div>
+      </div>
+    </div>
+    
+    <div class="kf-shannon" aria-hidden="true"><canvas class="kh-canvas"></canvas></div>
+  </div>
+</footer> </div> <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" nonce="KhcjI2ou3ZfX3oEX1r2idHlD" data-cf-beacon='{"version":"2024.11.0","token":"b19c53e784cc40d2bdee6b6b412b14cd","spa":2}' crossorigin="anonymous"></script>
+</body></html>

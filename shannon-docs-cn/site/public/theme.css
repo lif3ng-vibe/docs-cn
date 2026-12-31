@@ -1,0 +1,219 @@
+/* The type and drawing scales differ. Small type needs more contrast than
+   a construction line, particularly on Cream. */
+:root {
+  --kg-page: #121110;
+  --kg-page-rgb: 18, 17, 16;
+  --kg-panel: #1D1C19;
+  --kg-step: #282623;
+  --kg-rule: #3F3D39;
+  --kg-guide: #64615C;
+  --kg-muted: #9A968E;
+  --kg-copy: #C5C0B6;
+  --kg-code: #E6DDCB;
+  --kg-ink: #F2ECE0;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --kg-page: #F2ECE0;
+  --kg-page-rgb: 242, 236, 224;
+  --kg-panel: #E6DDCB;
+  --kg-step: #C5C0B6;
+  --kg-rule: #C5C0B6;
+  --kg-guide: #64615C;
+  --kg-muted: #64615C;
+  --kg-copy: #3F3D39;
+  --kg-code: #282623;
+  --kg-ink: #1D1C19;
+
+  /* Legacy names used by the static pages' shared inline header. */
+  --ramp-1: var(--kg-page);
+  --ramp-2: var(--kg-page);
+  --ramp-3: var(--kg-panel);
+  --ramp-4: var(--kg-panel);
+  --ramp-5: var(--kg-rule);
+  --ramp-6: var(--kg-muted);
+  --ramp-7: var(--kg-muted);
+  --ramp-8: var(--kg-copy);
+  --ramp-9: var(--kg-code);
+  --ramp-10: var(--kg-ink);
+  --ramp-11: var(--kg-ink);
+  --ground: var(--kg-page);
+  --panel: var(--kg-panel);
+  --panel-2: var(--kg-step);
+  --ink-rgb: 29, 28, 25;
+  --btn-bg: var(--kg-ink);
+  --btn-ink: var(--kg-page);
+  --btn-bg-hover: var(--kg-copy);
+  --btn2-bg: var(--kg-panel);
+  --btn2-ink: var(--kg-ink);
+  --btn2-bg-hover: var(--kg-step);
+}
+/* Keep text and buttons passing behind the fixed header out of the menu. */
+html[data-theme] #main-nav {
+  background: linear-gradient(to bottom, var(--kg-page) 80%, transparent);
+}
+html[data-theme="light"] #main-nav :is(.nav-dropdown-trigger, .nav-links > a, .nav-login),
+html[data-theme="light"] .announce-bar { color: var(--kg-ink); }
+html[data-theme="light"] .announce-bar { --ink-rgb: 29, 28, 25; border-color: var(--kg-rule); }
+html[data-theme="light"] #main-nav .nav-hamburger span { background: var(--kg-ink); }
+html[data-theme="light"] :is(.nav-logo, .kf-brand) img { content: url('/public/keygraph-logo-charcoal.svg'); }
+html[data-theme="light"] :is(.nav-mega-morph, #nav-mobile-menu) { box-shadow: 0 0 0 1px var(--kg-rule); }
+html[data-theme="light"] :is(.p2-btn, .btn-primary):is(:hover, :focus-visible) { color: #F2ECE0; background: #B8450D; border-color: #B8450D; }
+html[data-theme="light"] .kh-shannon:not(:hover, :focus-visible) .hero-shannon-logo,
+html[data-theme="light"] .kh-clouds-row img { filter: brightness(0); }
+html[data-theme="light"] .sx-seal img.about-investor-inverted { filter: grayscale(1); mix-blend-mode: multiply; }
+html[data-theme="light"] .sx-seal img.about-investor-on-black { filter: grayscale(1) invert(1); mix-blend-mode: multiply; }
+
+/* Use the legal links' typography, colors and pill. Only the switch track is unique. */
+.kg-display-preferences { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 22px; max-width: 100%; }
+html body footer .kf-full .kg-display-preferences .footer-link {
+  display: inline-flex; align-items: center; gap: 10px; max-width: 100%;
+  border: 0; background: none; text-decoration: none; text-align: start;
+  pointer-events: auto; cursor: pointer;
+}
+html body footer .kf-full .kg-display-preferences button:disabled {
+  color: var(--kg-muted); cursor: default; opacity: 1; -webkit-text-fill-color: currentColor;
+}
+.kg-display-preferences button::after {
+  content: ''; flex: 0 0 34px; height: 18px; box-sizing: border-box; border: 1px solid currentColor;
+  border-radius: 999px; background: radial-gradient(circle at 8px center, currentColor 5px, transparent 6px);
+}
+.kg-display-preferences button[aria-checked="true"]::after {
+  background: radial-gradient(circle at calc(100% - 10px) center, var(--kg-page) 5px, transparent 6px) currentColor;
+}
+@media (max-width: 1000px), (pointer: coarse) {
+  html body footer .kf-full .kg-display-preferences .footer-link { min-height: 44px; }
+}
+/* The light mode switch cross-fades the page between themes (see theme.js). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 500ms;
+  animation-timing-function: ease-in-out;
+}
+
+/* Keep keyboard focus in view under the fixed header. */
+html :is(a, button, input, summary, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--kg-ink) !important;
+  outline-offset: 3px;
+}
+html :is(#main-nav .nm a, #nav-mobile-menu a:not(.mobile-nav-cta), [role="tab"], pre, .table-scroll, .lg-table, .blog-table-wrap, .kf-links, .kf-line):focus-visible {
+  outline-offset: -3px;
+}
+html .kg-skip-link:focus-visible { position: fixed; left: 10px; top: 8px; }
+html :is(main, footer) :is(a, button, input, summary, select, textarea, [tabindex]) {
+  scroll-margin-block: 104px 16px;
+}
+html #nav-mobile-menu :is(a, summary) { scroll-margin-block: 8px; }
+html #nav-mobile-menu { max-height: calc(100dvh - var(--banner-left, 0px) - 74px - env(safe-area-inset-bottom)); }
+html.kg-banner-gone #nav-mobile-menu { max-height: calc(100dvh - 74px - env(safe-area-inset-bottom)); }
+html #nav-mobile-menu > * { flex-shrink: 0; }
+/* A short viewport at high zoom needs room to scroll the menu. */
+@media (max-height: 320px) {
+  html:has(#nav-mobile-menu.open) #announce-bar { visibility: hidden; }
+  html:has(#nav-mobile-menu.open) #main-nav { top: 0; }
+  html #nav-mobile-menu.open { top: 56px; max-height: calc(100dvh - 62px - env(safe-area-inset-bottom)); }
+  html .sx-matrix .sx-compare thead { position: static; }
+}
+html #main-nav .nav-logo { min-height: 44px; display: inline-flex; align-items: center; }
+html #main-nav .nav-hamburger { min-width: 44px; min-height: 44px; justify-content: center; align-items: center; }
+html #announce-bar .announce-close { width: 32px; height: 32px; right: 5px; }
+html #announce-bar .announce-msg { display: inline-block; padding: 5px 0; }
+html #announce-bar { padding-block: 4px; padding-inline: 40px; }
+html #nav-mobile-menu .nm-sub a { overflow-wrap: anywhere; min-height: 44px; box-sizing: border-box; }
+html #nav-mobile-menu a[aria-current="page"] { text-decoration: underline; text-underline-offset: .25em; }
+html body footer .kf-full .kf-side .footer-socials { align-items: center; gap: 8px 16px; flex-wrap: wrap; }
+html body footer .kf-full .kf-side .footer-socials a { min-width: 32px; min-height: 36px; display: inline-flex; align-items: center; justify-content: center; }
+html .kf-full .kf-brand { max-width: 100%; }
+html .kf-full .kf-brand p, html .lg-text, html .lg-table td { white-space: normal; overflow-wrap: anywhere; }
+html .sx-page :is(h1, h2, h3, .sx-big) { overflow-wrap: break-word; }
+html .sx-page :is(.kh, .kc) .p2-btn {
+  min-height: 44px; height: auto; max-width: 100%; box-sizing: border-box;
+  text-align: center; white-space: normal; overflow-wrap: anywhere;
+}
+html .sx-page :is(.kh, .kc) .p2-btn:not(.kh-shannon) { padding-block: 11px; }
+html .sx-page .kh .kh-copy > h1 { max-width: 100%; }
+html .kh-apart .hero-shannon-link { min-width: 0; white-space: normal; }
+html .kh-apart .hero-stars { flex: none; }
+html .sx-page :is(.kh, .kc) :is(h1, h2) span { max-width: 100%; }
+html .sx-page .kh-still .kh-plot h1 { max-width: 100%; }
+html .sx-page .kh .kh-copy, html .sx-page .kc .kc-copy { min-width: 0; }
+@media (max-width: 1000px), (pointer: coarse) {
+  html body footer .kf-full .footer-link { display: flex; align-items: center; min-height: 40px; box-sizing: border-box; }
+  html :is(#nav-mobile-menu, .kg-mobile-inline) :is(a, summary) { line-height: 1.4; }
+  html .sx-page :is(.sx, .kh, .kc) :is(input, textarea, select) { font-size: max(16px, 1em); }
+  html .sx-page .kc-contour h2 span { white-space: normal; }
+}
+@media (max-width: 600px) {
+  html #announce-bar .announce-close { width: 40px; height: 40px; right: 2px; }
+  html #announce-bar { padding-inline: 42px; }
+  html #announce-bar .announce-msg { font-size: 13px; line-height: 1.35; }
+  html #main-nav .nav-hamburger { margin-right: -9px; }
+  html #nav-mobile-menu { left: 12px; right: 12px; padding: 4px 16px 14px; }
+  html #nav-mobile-menu .nm-sub { gap: 12px; }
+  html #nav-mobile-menu .mobile-nav-cta { padding-inline: 10px; white-space: normal; }
+  html .sx-page .sx-price span { max-width: 100%; }
+  /* Keep the artwork above the copy without pushing actions a full screen down. */
+  html .sx-page :is(.kh-trace, .kh-probe, .kh-guilloche, .kh-mirror, .kh-rings, .kh-straight,
+      .kh-relief, .kh-linked, .kh-tree, .kh-weave, .kh-pendulum, .kh-moire, .kh-edge, .kh-yard) {
+    min-height: calc(clamp(540px, 330px + 72vw, 700px) + var(--run));
+  }
+}
+@media (max-width: 365px) {
+  html #nav-mobile-menu .nm-wide, html #nav-mobile-menu .nm-sub { column-gap: 10px; }
+}
+
+/* Respect user text spacing without making the default display sizes smaller. */
+html[data-wide-spacing] .sx-page :is(h1,h2,h3,.sx-num,.sx-price span,.sx-big) {
+  white-space: normal; max-width: 100%; overflow-wrap: break-word;
+}
+html[data-wide-spacing] .blog-nb { white-space: normal; overflow-wrap: anywhere; }
+html[data-wide-spacing] #main-content .sx-cost .at-price { flex-wrap: wrap; gap: 8px; }
+html[data-wide-spacing] #main-content .at-price span { font-size: min(22vw, 272px); }
+html[data-wide-spacing] #main-content .bk-lead .sx-num { font-size: min(22vw, 260px); }
+html[data-wide-spacing] #main-content .sx .bk-sums .sx-num { font-size: min(10vw, 135px); }
+html[data-wide-spacing] #main-content .sx .bk-times .sx-num { font-size: min(7.5vw, 115px); }
+html[data-wide-spacing] #main-content .sx-table .sx-price span { font-size: min(6vw, 64px); overflow-wrap: anywhere; }
+html[data-wide-spacing] #main-content .kc h2 span { white-space: normal; }
+html[data-wide-spacing] #main-content :is(.kh, .kc) :is(h1,h2) { max-width: 100%; white-space: normal; }
+html[data-wide-spacing] #main-content .kh :is(h1, h1 span) { white-space: normal; }
+html[data-wide-spacing] #main-content :is(.kh .p2-cta-row, .kc .p2-cta-row) { flex-wrap: wrap; max-width: 100%; }
+@media (max-width: 600px) {
+  html[data-wide-spacing] #main-content :is(.kh,.kc) :is(h1,h2) { font-size: min(11vw, 50px); }
+  html[data-wide-spacing] #main-content .sx .bk-sums .sx-num,
+  html[data-wide-spacing] #main-content .sx .bk-times .sx-num { font-size: 8vw; }
+}
+html[data-motion="reduce"] *, html[data-motion="reduce"] *::before, html[data-motion="reduce"] *::after {
+  animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+  transition-duration: .01ms !important; scroll-behavior: auto !important;
+}
+@media (forced-colors: active) {
+  html :is(a, button, input, summary, [tabindex]):focus-visible { outline-color: Highlight !important; }
+  .kg-display-preferences button[aria-checked="true"]::after { background: Highlight; forced-color-adjust: none; }
+  html .nav-hamburger span, html #nav-mobile-menu summary::before, html #nav-mobile-menu summary::after {
+    forced-color-adjust: none; background: ButtonText !important;
+  }
+  html[data-theme] #main-nav { background: Canvas; }
+  /* Preserve the full, half and empty comparison symbols in system colors. */
+  html .sx-mark { forced-color-adjust: none; border-color: CanvasText; background: CanvasText; }
+  html .sx-mark-no { background: Canvas; }
+  html .sx-mark-part { background: linear-gradient(90deg, CanvasText 50%, Canvas 50%); }
+}
+
+html .sx-page .sx-next .p2-btn { height: auto; min-height: 44px; max-width: 100%; box-sizing: border-box; white-space: normal; text-align: center; overflow-wrap: anywhere; }
+html[data-wide-spacing] #main-content .sx-ways h2 { font-size: min(11.5vw, 120px); }
+html[data-wide-spacing] .bk-costs .bk-them b { font-size: clamp(20px, 2.65vw, 36px); }
+@media (max-width: 1220px) {
+  html body footer .kf-full .kf-side .footer-socials { flex-wrap: nowrap; gap: 0.6vw; }
+  html body footer .kf-full .kg-display-preferences { flex-wrap: nowrap; column-gap: 2vw; }
+  html body footer .kf-full .kg-display-preferences .footer-link { gap: 1vw; font-size: clamp(11px, 1.6vw, 15px); }
+  html body footer .kf-full .kg-display-preferences .footer-link::after { width: 26px; flex-basis: 26px; }
+  html body footer .kf-full .kf-line .footer-link { font-size: clamp(11px, 1.6vw, 15px); flex: none; white-space: nowrap; }
+  html body footer .kf-full .kg-display-preferences .kg-theme-switch { flex-shrink: 0; max-width: 40%; }
+  html body footer .kf-full .kf-list .footer-link { min-height: 32px; }
+  html .kf-full .kf-side { margin-left: auto; min-width: 65%; pointer-events: auto; }
+  html .kf-side .kf-line {
+    max-width: 100%; overflow-x: auto; padding: 4px; margin-inline: -4px; pointer-events: auto;
+  }
+  html body footer .kf-full .footer-link::before { inset: 0 -.65vw; pointer-events: none; }
+  html body footer .kf-full .kf-side .footer-socials a { margin: 0; padding: 0; min-width: clamp(30px, 8.5vw, 44px); min-height: 44px; }
+}

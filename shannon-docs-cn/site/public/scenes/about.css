@@ -1,0 +1,27 @@
+/* About: the copy stands behind the mirror, where no light goes. */
+.kh-mirror { --run: 170px; --fade: 70px; display: flex; align-items: flex-end; }
+.kh-mirror .kh-copy { position: relative; z-index: 1; box-sizing: border-box; width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px 48px; }
+.kh-mirror h1 { font-size: clamp(96px, 15.6vw, 236px); line-height: 0.82; letter-spacing: -0.06em; margin-left: -0.02em; width: min-content; }
+.kh-mirror .kh-sub { margin-top: 40px; max-width: 46ch; text-wrap: pretty; }
+.kh-mirror .sh-blurb-dim { color: var(--kg-muted); }
+@media (max-width: 600px) {
+  .kh-mirror { --run: 0px; min-height: calc(760px + var(--run)); }
+  .kh-mirror .kh-copy { padding: 0 16px 32px; }
+  .kh-mirror h1 { font-size: min(23vw, 92px); width: auto; }
+  .kh-mirror .kh-sub { margin-top: 24px; }
+}
+
+/* About, closing: the copy sits in the air over the last, lowest bounces. */
+.kc-strobe { display: flex; min-height: clamp(680px, 84svh, 880px); }
+.kc-strobe::after { height: 10%; }
+.kc-strobe .kc-copy { width: 100%; max-width: 1200px; margin: 0 auto; padding: 88px 24px 0; display: grid; align-content: start; justify-content: end; }
+.kc-strobe .kc-copy > * { width: min(clamp(520px, 36.2vw, 548px), 44vw); }
+:is(#main-content, main) .kc-strobe h2 { font-size: clamp(44px, 6.6vw, 100px); letter-spacing: -0.05em; line-height: 0.92; }
+.kc-strobe .kh-sub { margin-top: 28px; }
+.kc-strobe .p2-cta-row { margin-top: 28px; }
+@media (max-width: 600px) {
+  .kc-strobe { min-height: 760px; }
+  .kc-strobe .kc-copy { padding: 72px 16px 0; grid-template-columns: minmax(0, 1fr); }
+  .kc-strobe .kc-copy > * { width: auto; }
+  :is(#main-content, main) .kc-strobe h2 { font-size: 56px; }
+}

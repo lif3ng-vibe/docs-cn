@@ -1,0 +1,57 @@
+# shannon-docs-cn 进度
+
+- 任务：keygraph.io（营销站 31 页 + Starlight docs 35 页，共 66 页 HTML）全站镜像汉化
+- 上游仓库：https://github.com/KeygraphHQ/shannon（CLI 源码，docs/ 11 篇 md 仅作术语参考；站点源码未开源 → 镜像管线）
+- 模式：mirror（orca-mirror-cn 先例口径：site/ 产物入库零构建，Pages 路径 /docs-cn/shannon/）
+- 快照：2026-12-31 抓取（67 页含 /docs 重定向页 + 151 资产 + pagefind 索引 81 文件，~9.2MB）
+- 状态文件：STATUS（done / paused:needs-input / paused:quota）
+
+## 管线（tools/）
+
+- `crawl.mjs`：抓取器（双 sitemap 种子 + HTML/CSS/JS 资源发现 + pagefind hash 解析补抓）✅
+- `extract-nodes.mjs`：parse5 可译单元提取（block/text/attr 三类，--global 跨页去重）✅
+- `apply-pairs.mjs`：对子回放器（script/style/pre/code vault 隔离，长串优先，ZERO-HIT 报告）✅
+- `rewrite-base.mjs`：部署前根相对 → /docs-cn/shannon/ 前缀（/demo → 官方 cal.com）⬜ 翻译完后跑
+- `serve.mjs`：本地带前缀预览（:4173）✅
+- `residue-check.mjs`：英文残留扫描（Shannon/keygraph 白名单）⬜
+- `sync-check.mjs`：逐页部署校验（链接可解析/CJK/title 汉化版标记/粗体残留）⬜
+
+## 批次表
+
+| 批次 | 内容 | 页数 | 状态 |
+|---|---|---|---|
+| B0 | 脚手架 + 抓站 + 工具链 + 规范文件 | 66 | ✅ 本批 |
+| B1 | chrome 全站框架（营销 nav/footer 63 串 + docs 侧边栏 30 标签 + 自家 JS 文案） | 66 | ⬜ |
+| B2 | 营销：index + agentic-whitebox/sast/blackbox + sca | 5 | ⬜ |
+| B3 | 营销：security-scanner/cve-mcp/open-source/attestation/shannon-benchmark | 5 | ⬜ |
+| B4 | 营销：enterprise/integrations/pricing/community-program | 4 | ⬜ |
+| B5 | 营销：about/contact/trust/code-security-posture + 法务 terms/privacy/dpa/subprocessors | 8 | ⬜ |
+| B6 | 营销：4 个 keygraph-vs-* 对比页 | 4 | ⬜ |
+| B7 | blog：索引 + 4 篇博文 | 5 | ⬜ |
+| B8 | docs：docs/ 索引 + tutorials 4 页 | 5 | ⬜ |
+| B9 | docs：how-to 前 6 页 | 6 | ⬜ |
+| B10 | docs：how-to 后 7 页 | 7 | ⬜ |
+| B11 | docs：reference 5 + security 2 | 7 | ⬜ |
+| B12 | docs：explanations 前 5 页 | 5 | ⬜ |
+| B13 | docs：explanations 后 5 页 | 5 | ⬜ |
+| B14 | 收尾：residue/sync 全站校验 + rewrite-base + 本地冒烟 + README | 66 | ⬜ |
+| B15 | 阶段 C：五处同步（sites.json/deploy-pages.yml/README×3/gen-index）+ merge master | - | ⬜ |
+
+## 翻译单元账本
+
+- 提取总量：13075（66 页）/ 全局去重 5869
+- chrome（≥33 页共享）：125 串 → B1
+- 页面正文：~5744 串 → B2-B13（子代理 ≤2 并发，每批注入 GLOSSARY + TRANSLATION-BRIEF）
+
+## 已知限制（终态口径，写进 README）
+
+- 站内搜索索引（pagefind，1.5MB）保持英文——搜索只匹配英文关键词（orca-mirror 先例）
+- docs 的 llms.txt / llms-full.txt / llms-small.txt（AI 索引）保持英文
+- Mermaid 图表的数据层（页面内嵌 JSON/script）保持英文，图内标签不译（数据层红线）
+- cookie 同意横幅文案在 cookie-consent.js 字面量里，随 B1 翻译
+- /demo（302 → cal.com 预约页）改写为官方绝对 URL
+- 外域资源（typekit 字体、cal.com、GitHub、Discord）不镜像，保持官方
+
+## 下一步
+
+B1 chrome 批次：产出 pairs/chrome.json（125 串）+ pairs/chrome-js.json（自家 JS 文案），应用到全站 66 页 + public JS。

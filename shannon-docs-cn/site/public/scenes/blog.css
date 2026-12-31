@@ -1,0 +1,26 @@
+/* Hero: the book opens over the right and the top; one word stands low left. */
+.kh-pages { --run: 90px; --fade: 0px; display: flex; align-items: flex-end; }
+.kh-pages .kh-copy { position: relative; z-index: 1; box-sizing: border-box; width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px 48px; pointer-events: none; }
+:is(#main-content, main) .kh-pages h1 { font-size: clamp(130px, min(19vw, 31svh), 300px); line-height: 0.8; letter-spacing: -0.06em; margin: 0 0 0 -0.05em; width: max-content; }
+.kh-pages .kh-sub { margin-top: 52px; max-width: 32ch; }
+@media (max-width: 600px) {
+  .kh-pages { --run: 0px; min-height: clamp(310px, 42svh, 380px); }
+  .kh-pages .kh-copy { padding: 0 16px 36px; }
+  :is(#main-content, main) .kh-pages h1 { font-size: 29vw; }
+  .kh-pages .kh-sub { margin-top: 20px; }
+}
+/* Closing: the copy stands in the margin of the page, a little above the
+   middle, because the last lines end over the fade into the footer. On a phone
+   it stands under the writing. */
+.kc-write { display: flex; align-items: center; }
+/* The writing ends by itself, so a fade as short as the one on top is enough. */
+.kc-write::after { height: clamp(72px, 13%, 110px); }
+.kc-write .kc-copy { width: max-content; max-width: calc(100% - 48px); margin-left: max(24px, calc((100% - 1152px) / 2)); padding: 12px 0 48px; }
+:is(#main-content, main) .kc-write h2 { font-size: clamp(48px, 6.6vw, 96px); letter-spacing: -0.05em; line-height: 0.92; max-width: 6em; }
+.kc-write .kh-sub { margin-top: 28px; }
+.kc-write .p2-cta-row { margin-top: 28px; }
+@media (max-width: 600px) {
+  .kc-write { min-height: 760px; align-items: flex-end; }
+  .kc-write .kc-copy { margin-left: 16px; max-width: calc(100% - 32px); padding: 0 0 44px; }
+  :is(#main-content, main) .kc-write h2 { font-size: 54px; }
+}

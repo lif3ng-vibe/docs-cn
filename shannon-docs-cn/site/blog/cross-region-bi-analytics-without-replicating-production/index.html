@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+
+<script nonce="7CB1El6EN47l7nQ712BkkD3V">
+(function(){
+  if (window.__kgEmbed) return;
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){window.dataLayer.push(arguments);}
+  gtag('consent', 'default', {
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    analytics_storage: 'denied',
+    functionality_storage: 'granted',
+    security_storage: 'granted',
+    wait_for_update: 500
+  });
+})();
+</script>
+
+<script nonce="7CB1El6EN47l7nQ712BkkD3V">
+window.dataLayer = window.dataLayer || [];
+window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+(function() {
+  var loaded = false;
+  function loadGTM() {
+    if (loaded) return; loaded = true;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-5V39ZK9V';
+    document.head.appendChild(s);
+  }
+  var schedule = function() {
+    (window.requestIdleCallback || function(cb){ setTimeout(cb, 1500); })(loadGTM, {timeout: 3000});
+  };
+  if (document.readyState === 'complete') schedule();
+  else window.addEventListener('load', schedule);
+})();
+</script>
+
+
+<link rel="stylesheet" href="/public/vendor/cookieconsent/cookieconsent.css">
+<link rel="stylesheet" href="/public/cookie-consent.css?v=4">
+<script defer src="/public/vendor/cookieconsent/cookieconsent.umd.js" nonce="7CB1El6EN47l7nQ712BkkD3V"></script>
+<script defer src="/public/cookie-consent.js?v=3" nonce="7CB1El6EN47l7nQ712BkkD3V"></script>
+
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Cross-Region Analytics Without Data Replication | Keygraph</title>
+<meta name="description" content="Transform and minimize before the boundary, not after: how we answer business questions across two isolated production cells without giving our BI stack access to either one." />
+<link rel="canonical" href="https://keygraph.io/blog/cross-region-bi-analytics-without-replicating-production" />
+<meta name="robots" content="index, follow" />
+<meta property="og:title" content="Cross-Region Analytics Without Data Replication | Keygraph" />
+<meta property="og:description" content="Transform and minimize before the boundary, not after: how we answer business questions across two isolated production cells without giving our BI stack access to either one." />
+<meta property="og:url" content="https://keygraph.io/blog/cross-region-bi-analytics-without-replicating-production" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Keygraph" />
+<meta property="og:image" content="https://keygraph.io/public/og-image.png" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://keygraph.io/public/og-image.png" />
+<meta name="twitter:title" content="Cross-Region Analytics Without Data Replication | Keygraph" />
+<meta name="twitter:description" content="Transform and minimize before the boundary, not after: how we answer business questions across two isolated production cells without giving our BI stack access to either one." />
+<script type="application/ld+json" nonce="7CB1El6EN47l7nQ712BkkD3V">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://keygraph.io/#organization",
+      "name": "Keygraph",
+      "legalName": "Keygraph, Inc.",
+      "url": "https://keygraph.io",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://keygraph.io/public/keygraph-wordmark.png",
+        "width": 1200,
+        "height": 300
+      },
+      "sameAs": [
+        "https://github.com/KeygraphHQ"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://keygraph.io"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://keygraph.io/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "How We Built Cross-Region BI Analytics Without Replicating Production",
+          "item": "https://keygraph.io/blog/cross-region-bi-analytics-without-replicating-production"
+        }
+      ]
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "How We Built Cross-Region BI Analytics Without Replicating Production",
+      "description": "Transform and minimize before the boundary, not after: how we answer business questions across two isolated production cells without giving our BI stack access to either one.",
+      "datePublished": "2026-07-29",
+      "dateModified": "2026-12-18",
+      "author": {
+        "@type": "Person",
+        "name": "Parathan Thiyagalingam"
+      },
+      "publisher": {
+        "@id": "https://keygraph.io/#organization"
+      },
+      "image": "https://keygraph.io/public/og-image.png",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://keygraph.io/blog/cross-region-bi-analytics-without-replicating-production"
+      },
+      "url": "https://keygraph.io/blog/cross-region-bi-analytics-without-replicating-production",
+      "articleSection": "Engineering"
+    }
+  ]
+}
+</script>
+<link rel="icon" href="/public/favicon-k.ico?v=3" type="image/x-icon" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/public/favicon-k.svg?v=3" type="image/svg+xml" sizes="any">
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#121110" />
+<link rel="apple-touch-icon" href="/public/web-app-manifest-512x512.png?v=5" />
+<link rel="manifest" href="/public/site.webmanifest?v=5" />
+<link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+<link rel="preconnect" href="https://use.typekit.net" crossorigin>
+
+<link rel="stylesheet" href="https://use.typekit.net/myc4max.css">
+<link rel="stylesheet" href="/public/site.css?v=1">
+<style>
+  
+  footer .nav-logo { color: var(--text); }
+  .footer-link:hover { color: var(--text); }
+  html { background: var(--bg); }
+  body { min-height: 100vh !important; display: flex !important; flex-direction: column !important; }
+  body > footer { margin-top: auto !important; }
+  .footer-socials a:hover { color: var(--text); }
+  @media (max-width: 640px) {
+    nav { padding: 0; }
+    footer { padding: 48px 0 20px; }
+    .footer-bottom { flex-direction: column; gap: 12px; }
+  }
+
+  
+  
+  html #main-content.sx-page { background: var(--kg-page); }
+  html #main-content.sx-page ::selection { background: var(--kg-ink); color: var(--kg-page); }
+
+  
+  html #main-content.sx-page .blog-search { display: block; width: 100%; margin-bottom: 6px; }
+  html #main-content.sx-page .blog-search input { appearance: none; -webkit-appearance: none;
+    display: block; box-sizing: border-box; width: 100%; height: 44px; margin: 0; padding: 0;
+    border: 0; border-bottom: 1px solid var(--kg-guide); border-radius: 0; outline: 0; background: none;
+    color-scheme: inherit; font: 400 15px/1.4 var(--sans); letter-spacing: 0; color: var(--kg-ink);
+    transition: border-color 0.2s ease; }
+  html #main-content.sx-page .blog-search input:is(:hover, :focus) { border-bottom-color: var(--kg-ink); }
+  html #main-content.sx-page .blog-search input::placeholder { color: var(--kg-muted); opacity: 1; }
+  .blog-search input::-webkit-search-cancel-button { filter: grayscale(1); }
+  .blog-list { margin-top: 88px; }
+  .blog-list [hidden] { display: none !important; }
+  html #main-content.sx-page .blog-row { display: grid; align-items: start;
+    grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto auto 1fr;
+    column-gap: 32px; padding: 26px 0 48px; border-top: 1px solid var(--kg-rule);
+    color: var(--kg-copy); text-decoration: none; }
+  html #main-content.sx-page .blog-row-title { grid-area: 1 / 1 / 4 / 2;
+    font-family: 'neue-haas-grotesk-display', var(--sans); word-spacing: 0.07em; font-weight: 400; color: var(--kg-ink);
+    font-size: clamp(24px, 2vw, 30px); line-height: 1.12; letter-spacing: -0.025em;
+    margin: 0 0 0 -0.02em; max-width: 17em; text-wrap: balance; }
+  .blog-nb { white-space: nowrap; }
+  .blog-row-meta { grid-column: 2; display: flex; flex-wrap: wrap; gap: 0 20px;
+    padding-top: 4px; font-size: 15px; line-height: 1.5; color: var(--kg-muted); }
+  html #main-content.sx-page .blog-row-excerpt { grid-column: 2; margin: 14px 0 0; max-width: 56ch; }
+  html #main-content.sx-page .blog-row-author { grid-column: 2; margin: 14px 0 0; color: var(--kg-muted); }
+  html #main-content.sx-page .blog-row:focus-visible { outline: 1px solid var(--kg-ink); outline-offset: 10px; }
+  html #main-content.sx-page .blog-row:is(:hover, :focus-visible) .blog-row-title { text-decoration: underline;
+    text-decoration-thickness: 1px; text-underline-offset: 5px; }
+  html #main-content.sx-page .blog-empty { padding: 34px 0 72px; border-top: 1px solid var(--kg-rule); }
+
+  
+  .blog-article { box-sizing: border-box; width: 100%; max-width: 1200px; margin: 0 auto;
+    padding: 168px 24px 152px; text-align: left;
+    
+    --read: 608px; --wide: 800px; }
+  html #main-content.sx-page .blog-post-title { font-family: 'neue-haas-grotesk-display', var(--sans); word-spacing: 0.07em;
+    font-weight: 400; font-size: clamp(42px, 5.7vw, 86px); line-height: 0.96; letter-spacing: -0.05em;
+    color: var(--kg-ink); margin: 0 0 0 -0.04em; max-width: 12.6em; text-wrap: balance; }
+  html #main-content.sx-page .blog-byline { margin: 36px 0 0; font-size: 15px; line-height: 1.5; color: var(--kg-muted); }
+  .blog-byline-sep { margin: 0 8px; }
+  .blog-cover { margin: 88px 0 0; }
+  .blog-cover img { display: block; width: 100%; height: auto; }
+  .blog-prose { margin-top: 96px; font-size: 17px; line-height: 1.6; color: var(--kg-copy); }
+  .blog-prose > * { max-width: var(--read); }
+  .blog-prose > :first-child { margin-top: 0; }
+  .blog-prose p { margin: 0 0 22px; text-wrap: pretty; }
+  html #main-content.sx-page .blog-prose :is(h2, h3, h4, h5, h6) { font-weight: 400; color: var(--kg-ink);
+    text-transform: none; text-align: left; text-wrap: balance; scroll-margin-top: 96px; }
+  html #main-content.sx-page .blog-prose :is(h2, h3) { font-family: 'neue-haas-grotesk-display', var(--sans); word-spacing: 0.07em; }
+  html #main-content.sx-page .blog-prose h2 { font-size: clamp(34px, 3.9vw, 58px); line-height: 0.98;
+    letter-spacing: -0.045em; margin: 112px 0 32px -0.04em; max-width: 15em; }
+  html #main-content.sx-page .blog-prose h3 { font-size: clamp(24px, 2vw, 30px); line-height: 1.12;
+    letter-spacing: -0.025em; margin: 72px 0 18px -0.02em; max-width: 24em; }
+  html #main-content.sx-page .blog-prose h2 + h3 { margin-top: 48px; }
+  html #main-content.sx-page .blog-prose :is(h4, h5, h6) { font-family: var(--sans); font-weight: 500;
+    font-size: 17px; line-height: 1.4; letter-spacing: 0; margin: 40px 0 8px; }
+  .blog-prose strong { font-weight: 500; color: var(--kg-ink); }
+  .blog-prose em { font-style: normal; color: var(--kg-ink); }
+  .blog-prose del { color: var(--kg-muted); }
+  .blog-prose a { color: var(--kg-ink); text-decoration: underline; text-decoration-color: var(--kg-guide);
+    text-decoration-thickness: 1px; text-underline-offset: 4px; transition: text-decoration-color 0.2s ease; }
+  .blog-prose a:is(:hover, :focus-visible) { text-decoration-color: var(--kg-ink); }
+  .blog-article a:focus-visible { outline: 1px solid var(--kg-ink); outline-offset: 3px; }
+  
+  .blog-prose :is(ul, ol) { list-style: none; margin: 32px 0 36px; padding: 0; }
+  .blog-prose li { margin: 0; padding: 15px 0 17px; border-top: 1px solid var(--kg-rule); }
+  .blog-prose > :is(ul, ol) > li:last-child { border-bottom: 1px solid var(--kg-rule); }
+  .blog-prose ol { counter-reset: blog-ol; }
+  .blog-prose ol > li { counter-increment: blog-ol; position: relative; padding-left: 44px; }
+  .blog-prose ol > li::before { content: counter(blog-ol); position: absolute; left: 0; color: var(--kg-muted);
+    font-variant-numeric: tabular-nums; }
+  .blog-prose li > :is(ul, ol) { margin: 14px 0 0; }
+  .blog-prose li > :is(ul, ol) > li:last-child { padding-bottom: 0; }
+  .blog-prose hr { height: 0; border: 0; border-top: 1px solid var(--kg-rule); margin: 72px 0 40px; }
+  html #main-content.sx-page .blog-prose blockquote { margin: 40px 0; padding: 22px 0 24px; border: 0;
+    border-top: 1px solid var(--kg-rule); border-bottom: 1px solid var(--kg-rule); border-radius: 0; background: none;
+    color: var(--kg-ink); }
+  .blog-prose blockquote > :last-child { margin-bottom: 0; }
+  
+  html #main-content.sx-page .blog-prose code { font-family: var(--code); font-size: 0.88em; color: var(--kg-ink);
+    background: none; border: 0; border-radius: 0; padding: 0; }
+  .blog-prose p code, .blog-prose li code { overflow-wrap: break-word; }
+  html #main-content.sx-page .blog-prose pre { max-width: var(--wide); margin: 36px 0 40px; padding: 24px 0 26px;
+    background: none; border: 0; border-top: 1px solid var(--kg-rule); border-bottom: 1px solid var(--kg-rule);
+    border-radius: 0; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  
+  html #main-content.sx-page .blog-prose pre code { display: block; font-size: 14px; line-height: 1.7;
+    color: var(--kg-code); white-space: pre; word-break: normal; }
+  
+  .blog-prose pre .tok-k, .blog-prose pre .tok-o { color: var(--kg-ink); font-weight: 600; }
+  .blog-prose pre .tok-f, .blog-prose pre .tok-n, .blog-prose pre .tok-v { color: var(--kg-ink); }
+  .blog-prose pre .tok-s { color: var(--kg-copy); }
+  .blog-prose pre .tok-c { color: var(--kg-muted); font-style: normal; }
+  .blog-prose .blog-figure { max-width: none; margin: 56px 0 60px; }
+  .blog-figure :is(img, svg) { display: block; max-width: 100%; height: auto; }
+  .blog-figure figcaption { margin-top: 32px; max-width: var(--read); text-wrap: pretty; font-size: 15px; line-height: 1.5;
+    color: var(--kg-muted); }
+  .blog-prose .blog-embed { position: relative; max-width: none; margin: 56px 0; aspect-ratio: 16 / 9;
+    overflow: hidden; background: var(--kg-panel); }
+  .blog-embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  
+  .blog-prose .blog-table-wrap { max-width: var(--wide); margin: 36px 0 40px; overflow-x: auto;
+    -webkit-overflow-scrolling: touch; }
+  .blog-table { width: 100%; border-collapse: collapse; background: none; }
+  html #main-content.sx-page .blog-table :is(th, td) { padding: 17px 32px 19px 0; border: 0;
+    border-top: 1px solid var(--kg-rule); background: none; text-align: left; vertical-align: top;
+    font-family: var(--sans); font-size: 15px; line-height: 1.5; font-weight: 400; letter-spacing: 0;
+    text-transform: none; color: var(--kg-copy); }
+  html #main-content.sx-page .blog-table thead th { border-top: 0; font-weight: 500; color: var(--kg-ink); }
+  .blog-table tbody tr:last-child td { border-bottom: 1px solid var(--kg-rule) !important; }
+  .blog-article-foot { margin-top: 112px; }
+  html #main-content.sx-page .blog-article-foot .p2-btn-ghost { background: var(--kg-page); color: var(--kg-ink);
+    border-color: var(--kg-guide); }
+  html #main-content.sx-page .blog-article-foot .p2-btn-ghost:is(:hover, :focus-visible) {
+    background: #B8450D; border-color: #B8450D; color: #F2ECE0; }
+
+  
+  @media (max-width: 1000px) {
+    
+    .blog-byline { text-wrap: balance; }
+    .blog-byline time { white-space: nowrap; }
+    .blog-byline-sep::after { content: "\200B"; }
+  }
+  @media (max-width: 760px) {
+    
+    html #main-content.sx-page .blog-search input { font-size: 16px; }
+    html #main-content.sx-page .blog-index { padding-top: 32px; }
+    html #main-content.sx-page .blog-index .sx-head { gap: 18px; }
+    .blog-list { margin-top: 26px; }
+    html #main-content.sx-page .blog-row { column-gap: 4vw; padding: 22px 0 32px; }
+    html #main-content.sx-page .blog-row-title { font-size: clamp(18px, 4.4vw, 32px); overflow-wrap: anywhere; }
+    .blog-row-meta { padding-top: 0; font-size: clamp(11px, 3vw, 13px); gap: 2vw; flex-wrap: nowrap; }
+    html #main-content.sx-page .blog-row p { font-size: 13px; }
+    html #main-content.sx-page .blog-empty { padding: 22px 0 44px; }
+    .blog-article { padding: 120px 16px 88px; }
+    html #main-content.sx-page .blog-byline { margin-top: 26px; }
+    .blog-prose { margin-top: 56px; }
+    html #main-content.sx-page .blog-prose h2 { margin-top: 80px; margin-bottom: 24px; }
+    html #main-content.sx-page .blog-prose h3 { margin-top: 52px; }
+    .blog-prose ol > li { padding-left: 32px; }
+    
+    html #main-content.sx-page .blog-table :is(th, td) { min-width: 8.5em; padding-right: 24px; }
+    .blog-article-foot { margin-top: 72px; }
+    
+    .blog-figure { overflow-x: auto; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+    .blog-figure :is(img, svg) { width: auto; max-width: none; }
+    .blog-figure figcaption { position: sticky; left: 0; padding-right: 24px; }
+  }
+  
+  @property --blog-x-cue-l { syntax: '<length>'; inherits: false; initial-value: 0px; }
+  @property --blog-x-cue-r { syntax: '<length>'; inherits: false; initial-value: 0px; }
+  @keyframes blog-x-cue {
+    0% { --blog-x-cue-l: 0px; --blog-x-cue-r: 44px; }
+    8% { --blog-x-cue-l: 28px; }
+    92% { --blog-x-cue-r: 44px; }
+    100% { --blog-x-cue-l: 28px; --blog-x-cue-r: 0px; }
+  }
+  @media (max-width: 1000px) {
+    @supports (animation-timeline: scroll(self inline)) {
+      .blog-prose pre, .blog-table-wrap, .blog-figure {
+        animation: blog-x-cue linear both; animation-timeline: scroll(self inline);
+        -webkit-mask-image: linear-gradient(to right, transparent 0, #000 var(--blog-x-cue-l),
+          #000 calc(100% - var(--blog-x-cue-r)), transparent 100%);
+        mask-image: linear-gradient(to right, transparent 0, #000 var(--blog-x-cue-l),
+          #000 calc(100% - var(--blog-x-cue-r)), transparent 100%); }
+    }
+  }
+  
+</style>
+<link rel="stylesheet" href="/public/scenes/page.css?v=10">
+<link rel="stylesheet" href="/public/scenes/footer.css?v=21">
+<link rel="stylesheet" href="/public/scenes/menu.css?v=5">
+<link rel="stylesheet" href="/public/theme.css?v=4">
+<script src="/public/theme.js?v=5" nonce="7CB1El6EN47l7nQ712BkkD3V"></script>
+</head>
+<body>
+<a class="kg-skip-link" href="#main-content">Skip to main content</a>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5V39ZK9V"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+
+<script nonce="7CB1El6EN47l7nQ712BkkD3V">
+(function () {
+  var bar = document.getElementById('announce-bar');
+  if (!bar) return;
+  var root = document.documentElement;
+  var KEY = 'kg-announce-dismissed';
+
+  function close() {
+    bar.remove();
+    root.style.setProperty('--banner-h', '0px');
+    root.classList.add('kg-banner-gone');
+  }
+
+  /* Runs inline, before the rest of the document parses, so a bar the reader
+     already dismissed never gets a frame on screen. */
+  var seen = false;
+  try { seen = localStorage.getItem(KEY) === '1'; } catch (e) {}
+  if (seen) { close(); return; }
+
+  function setH() { root.style.setProperty('--banner-h', bar.offsetHeight + 'px'); }
+  setH();
+  window.addEventListener('resize', setH, { passive: true });
+  window.addEventListener('load', setH);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(setH);
+
+  bar.querySelector('.announce-close').addEventListener('click', function () {
+    try { localStorage.setItem(KEY, '1'); } catch (e) {}
+    close();
+    document.querySelector('#main-nav .nav-logo')?.focus({ preventScroll: true });
+  });
+
+  /* The bar scrolls away with the page; flag when it has so the fixed chrome
+     can close the gap it was holding open. */
+  function onScroll() {
+    root.classList.toggle('kg-banner-gone', window.scrollY > bar.offsetHeight);
+  }
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+})();
+
+/* The outro's only remaining job is measuring where the wordmark's ink starts,
+   so the gradient can begin exactly there. The reveal itself is pure layout --
+   a pinned panel behind an opaque page -- and needs no scroll handler. */
+(function () {
+  var outro = document.getElementById('p2-outro');
+  if (!outro) return;
+  var mark = outro.querySelector('.p2-outro-mark');
+  if (!mark) return;
+
+  /* Geist sets its ink top 0.145em below the line box top (baseline at 0.855em
+     less a 0.710em cap rise), and the line box is what getBoundingClientRect
+     reports -- so the gradient would begin high by that much without it. */
+  function measure() {
+    var pr = outro.getBoundingClientRect();
+    var mr = mark.getBoundingClientRect();
+    if (!pr.height) return;
+    var fs = parseFloat(getComputedStyle(mark).fontSize) || 0;
+    var inkTop = (mr.top - pr.top) + 0.145 * fs;
+    outro.style.setProperty('--mark-ink-top',
+      Math.max(0, Math.min(100, inkTop / pr.height * 100)).toFixed(2) + '%');
+  }
+
+  measure();
+  window.addEventListener('resize', measure, { passive: true });
+  window.addEventListener('load', measure);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+})();
+</script>
+
+<nav id="main-nav">
+  <div class="nav-inner">
+    <div class="nav-left">
+      <a href="/" class="nav-logo"><img src="/public/keygraph-logo.svg?v=1" alt="Keygraph" width="109" height="26"></a>
+    </div>
+    <div class="nav-links">
+      <div class="nav-dropdown-wrap nav-mega" id="platform-dropdown">
+        <button class="nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false">
+          Platform
+          <svg class="nav-chev" aria-hidden="true" viewBox="0 0 24 24"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><path d="M6 9L12 15L18 9"/></g></svg>
+        </button>
+        <div class="nav-dropdown nav-mega-panel nm">
+            <div class="nm-col">
+              <div class="nm-h">Platform</div>
+              <a class="nm-i" href="/agentic-whitebox-pentester"><b>Whitebox Pentester</b><span>Reads your code, then exploits the app</span></a>
+              <a class="nm-i" href="/agentic-blackbox-pentester"><b>Blackbox Pentester</b><span>Attacks your app from the outside</span></a>
+              <a class="nm-i" href="/agentic-sast"><b>Agentic SAST</b><span>Data-flow findings, secrets included</span></a>
+              <a class="nm-i" href="/sca"><b>SCA</b><span>Shows which CVEs your code reaches</span></a>
+            </div>
+            <div class="nm-col">
+              <div class="nm-h">Tools</div>
+              <a class="nm-i" href="/security-scanner"><b>Security Scanner</b><span>Free React and Next.js scan, in beta</span></a>
+              <a class="nm-i" href="/cve-mcp"><b>CVE MCP Server</b><span>Dependency checks in your AI assistant</span></a>
+              <div class="nm-h">Services</div>
+              <a class="nm-i" href="/attestation"><b>Attestation</b><span>Signed pentest reports for audits</span></a>
+            </div>
+            <a class="nm-oss" href="/open-source"><canvas aria-hidden="true"></canvas><b>Shannon OSS</b><span>Open-source whitebox AI pentester</span><span data-stars>54k+ stars on GitHub</span></a>
+        </div>
+      </div>
+      <div class="nav-dropdown-wrap nav-mega" id="resources-dropdown">
+        <button class="nav-dropdown-trigger active" aria-haspopup="true" aria-expanded="false">
+          Resources
+          <svg class="nav-chev" aria-hidden="true" viewBox="0 0 24 24"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><path d="M6 9L12 15L18 9"/></g></svg>
+        </button>
+        <div class="nav-dropdown nav-mega-panel nm">
+            <div class="nm-col">
+              <div class="nm-h">Resources</div>
+              <a class="nm-i" href="/blog"><b>Blog</b><span>Engineering and security writing</span></a>
+              <a class="nm-i" href="/docs/"><b>Shannon Docs</b><span>Install, configure, and run</span></a>
+              <a class="nm-i" href="/shannon-benchmark"><b>Shannon benchmark</b><span>Shannon 3.0 against Aikido and XBOW</span></a>
+              <a class="nm-i" href="/integrations"><b>Integrations</b><span>Source control, SSO, ticketing, and AI</span></a>
+            </div>
+            <div class="nm-col">
+              <div class="nm-h">Compare</div>
+              <a class="nm-i" href="/keygraph-vs-xbow"><b>vs XBOW</b><span>A pentest that also closes the loop</span></a>
+              <a class="nm-i" href="/keygraph-vs-semgrep"><b>vs Semgrep</b><span>Exploits instead of pattern rules</span></a>
+              <a class="nm-i" href="/keygraph-vs-github-advanced-security"><b>vs GitHub Advanced Security</b><span>Proven exploits instead of alerts</span></a>
+              <a class="nm-i" href="/keygraph-vs-sonarqube"><b>vs SonarQube</b><span>SAST rules vs proven exploits</span></a>
+            </div>
+        </div>
+      </div>
+      <div class="nav-dropdown-wrap nav-mega" id="company-dropdown">
+        <button class="nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false">
+          Company
+          <svg class="nav-chev" aria-hidden="true" viewBox="0 0 24 24"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><path d="M6 9L12 15L18 9"/></g></svg>
+        </button>
+        <div class="nav-dropdown nav-mega-panel nm">
+            <div class="nm-col">
+              <div class="nm-h">Company</div>
+              <a class="nm-i" href="/about"><b>About Keygraph</b><span>The team behind Shannon</span></a>
+              <a class="nm-i" href="/contact"><b>Contact</b><span>Sales, support, and technical demos</span></a>
+            </div>
+            <div class="nm-col nm-two">
+              <div class="nm-h">Legal</div>
+              <a class="nm-i" href="/trust"><b>Trust Center</b><span>Every security document in one place</span></a>
+              <a class="nm-i" href="/code-security-posture"><b>Code Security Posture</b><span>How the platform handles your code</span></a>
+              <a class="nm-i" href="/subprocessors"><b>Subprocessors</b><span>Who processes your data</span></a>
+              <a class="nm-i" href="/terms"><b>Terms of Service</b><span>The terms for using Keygraph</span></a>
+              <a class="nm-i" href="/privacy"><b>Privacy Policy</b><span>How we collect and use personal data</span></a>
+              <a class="nm-i" href="/dpa"><b>DPA</b><span>Our data processing terms</span></a>
+            </div>
+        </div>
+      </div>
+      <a href="/pricing" data-page="pricing">Pricing</a>
+      <a href="/enterprise" data-page="enterprise">Enterprise</a>
+    </div>
+    <div class="nav-right">
+      <a href="https://login.keygraph.app/login" class="nav-login">Login</a>
+      <a href="/demo?to=https%3A%2F%2Fcal.com%2Fteam%2Fkeygraph%2Fkeygraph-technical-demo" class="btn-primary" style="display:inline-block;text-decoration:none"><span class="nav-cta-top">Schedule a Technical Demo</span><span class="nav-cta-scrolled">Contact Sales</span></a>
+      <button class="nav-hamburger" id="nav-hamburger" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+<main id="main-content" tabindex="-1" class="p2-main sx-page">
+<div class="nav-mobile-menu" id="nav-mobile-menu">
+  <details name="kg-menu">
+    <summary>Platform</summary>
+    <div class="nm-sub">
+      <div class="nm-g">
+        <div class="nm-h">Platform</div>
+        <a href="/agentic-whitebox-pentester">Whitebox Pentester</a>
+        <a href="/agentic-blackbox-pentester">Blackbox Pentester</a>
+        <a href="/agentic-sast">Agentic SAST</a>
+        <a href="/sca">SCA</a>
+      </div>
+      <div class="nm-g">
+        <div class="nm-h">Tools</div>
+        <a href="/security-scanner">Security Scanner</a>
+        <a href="/cve-mcp">CVE MCP Server</a>
+        <div class="nm-h">Services</div>
+        <a href="/attestation">Attestation</a>
+        <div class="nm-h">Open source</div>
+        <a href="/open-source">Shannon OSS</a>
+      </div>
+    </div>
+  </details>
+  <details name="kg-menu">
+    <summary>Resources</summary>
+    <div class="nm-sub">
+      <div class="nm-g">
+        <div class="nm-h">Resources</div>
+        <a href="/blog">Blog</a>
+        <a href="/docs/">Shannon Docs</a>
+        <a href="/shannon-benchmark">Shannon benchmark</a>
+        <a href="/integrations">Integrations</a>
+      </div>
+      <div class="nm-g">
+        <div class="nm-h">Compare</div>
+        <a href="/keygraph-vs-xbow">vs XBOW</a>
+        <a href="/keygraph-vs-semgrep">vs Semgrep</a>
+        <a href="/keygraph-vs-github-advanced-security">vs GitHub Advanced Security</a>
+        <a href="/keygraph-vs-sonarqube">vs SonarQube</a>
+      </div>
+    </div>
+  </details>
+  <details name="kg-menu">
+    <summary>Company</summary>
+    <div class="nm-sub">
+      <div class="nm-wide" style="--rows:1">
+        <div class="nm-h">Company</div>
+        <a href="/about">About Keygraph</a>
+        <a href="/contact">Contact</a>
+      </div>
+      <div class="nm-wide" style="--rows:3">
+        <div class="nm-h">Legal</div>
+        <a href="/trust">Trust Center</a>
+        <a href="/code-security-posture">Code Security Posture</a>
+        <a href="/subprocessors">Subprocessors</a>
+        <a href="/terms">Terms of Service</a>
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/dpa">DPA</a>
+      </div>
+    </div>
+  </details>
+  <a class="nm-row" href="/pricing">Pricing</a>
+  <a class="nm-row" href="/enterprise">Enterprise</a>
+  <a class="nm-row" href="https://login.keygraph.app/login">Login</a>
+  <a href="/demo?to=https%3A%2F%2Fcal.com%2Fteam%2Fkeygraph%2Fkeygraph-technical-demo" class="mobile-nav-cta">Schedule a Technical Demo</a>
+</div>
+
+<article class="blog-article">
+  <header>
+    <h1 class="blog-post-title">How We Built <span class="blog-nb">Cross-Region</span> BI Analytics Without Replicating Production</h1>
+    <p class="blog-byline">By Parathan Thiyagalingam<span class="blog-byline-sep" aria-hidden="true">&middot;</span><time datetime="2026-07-29">Jul 29, 2026</time><span class="blog-byline-sep" aria-hidden="true">&middot;</span>Engineering</p>
+  </header>
+  <div class="blog-prose">
+<p><strong>Transform and minimize before the boundary, not after.</strong></p>
+<p>Keygraph reached a point where we could no longer answer basic business questions from memory.</p>
+<p>Early on, we knew every customer and every deployment. We could do the mental arithmetic needed to answer questions ranging from &quot;How many customers do we have?&quot; to &quot;How many scans are currently running?&quot; We were speaking with nearly every customer every day.</p>
+<p>As we grew, that stopped scaling. We needed a proper &quot;business intelligence&quot; AKA BI system to understand product usage, customer engagement, and how deals were progressing.</p>
+<p>The complication was that our production architecture was deliberately designed without a single, company-wide view of customer activity.</p>
+<p>Keygraph uses a shared-nothing, cell-based architecture. Each customer chooses a region when they sign up. North American customers run in AWS <code class="blog-nb">us-west-2</code>, while European customers run in <code class="blog-nb">eu-central-1</code>.</p>
+<p>Each cell has its own AWS account, PostgreSQL databases, and supporting infrastructure, including SpiceDB, ClickHouse, Temporal, and Redis. The data is isolated by design. No single production database can tell us how the business is performing as a whole.</p>
+<p>The commercial context, including contracts, deal stages, and revenue, lives separately in Attio, our CRM.</p>
+<p>The challenge was bringing these worlds together without weakening the architectural and data-isolation boundaries we had deliberately put in place.</p>
+<h2 id="two-designs-we-rejected">Two designs we rejected</h2>
+<p>The quickest option was to point the BI tool at everything:</p>
+<figure class="blog-figure"><img src="/public/blog/cross-region-bi-analytics-without-replicating-production/01-rejected-direct.svg?v=0c47e52f" width="806" height="348" alt="Three sets of live production credentials, held by the one tool most of the company can log into." loading="lazy"><figcaption>Three sets of live production credentials, held by the one tool most of the company can log into.</figcaption></figure>
+<p>That would give one tool network access and live credentials to three sensitive systems. Production databases would sit in the interactive query path, and a dashboard author could expose far too much data with one broad query or export.</p>
+<p>The conventional warehouse option looked better:</p>
+<figure class="blog-figure"><img src="/public/blog/cross-region-bi-analytics-without-replicating-production/02-rejected-warehouse.svg?v=f46ffe6b" width="1005" height="327" alt="Production leaves the query path, and now exists twice." loading="lazy"><figcaption>Production leaves the query path, and now exists twice.</figcaption></figure>
+<p>It removed production from the query path, but only by copying production data into a centralized warehouse. That would move far more customer data than we needed across account and regional boundaries, then place it somewhere more people and tools could access.</p>
+<p>We only needed a narrow reporting dataset for our BI purposes. Replicating production was not just a large answer to a small question - it would have weakened the boundaries the architecture was designed to preserve.</p>
+<h2 id="the-rules-we-started-with">The rules we started with</h2>
+<p>Before we picked tools or started wiring systems together, we set out a few guiding principles. We wanted to make sure the shape of the solution followed our security and privacy requirements, rather than trying to bolt those on later.</p>
+<ol>
+<li><strong>Metabase, our BI tool, never connects to production.</strong> It gets a read-only role on one analytics database, scoped to the reporting schemas.</li>
+<li><strong>Product identifiers change before routine extraction.</strong> The standard product feed contains pseudonyms instead of emails or domains.</li>
+<li><strong>Views name every exported field.</strong> We do not copy whole tables.</li>
+<li><strong>Pseudonyms stay stable.</strong> Activity from the same customer must group correctly across scans and sync runs.</li>
+<li><strong>Identity resolution has its own path.</strong> Most analysis does not need a customer name. The few workflows that do use a narrower route.</li>
+</ol>
+<p>Those rules closed off plenty of convenient shortcuts.</p>
+<h2 id="the-architecture">The architecture</h2>
+<p>Those rules led us to split the system into two paths. Routine analytics follows a standard path that carries pseudonymous product records from each production cell into the reporting mart. Identity resolution follows a separate, more restricted path that is used only when a workflow needs to connect those records to customer information in Attio.</p>
+<figure class="blog-figure"><img src="/public/blog/cross-region-bi-analytics-without-replicating-production/03-architecture.svg?v=3594102d" width="1003" height="898" alt="Each cell tokenizes its own identifiers before anything leaves it. Everything below the line has already been minimized." loading="lazy"><figcaption>Each cell tokenizes its own identifiers before anything leaves it. Everything below the line has already been minimized.</figcaption></figure>
+<p>Most analysis stays entirely on the standard path. The identity workflow sees the domains needed to match production organizations with Attio and writes only the resulting token pairs into the bridge. Re-identification remains outside the routine analytics flow and behind a separate permission.</p>
+<h2 id="the-contract-at-the-production-boundary">The contract at the production boundary</h2>
+<p>Each production cell exposes the same small analytics contract. Metabase never reaches through it to production.</p>
+<h3 id="what-enters-the-analytics-database">What enters the analytics database</h3>
+<p>The exported product data looks roughly like this:</p>
+<pre tabindex="0"><code>pseudonymous organization token
+source region
+scan status
+scan timestamps
+aggregate findings count
+aggregate token usage</code></pre>
+<p>Shannon Pro deletes the working copy after each scan. It keeps encrypted findings, code snippets and analysis artifacts. Pro logs prompts and responses in your US or EU region. These logs may contain code and are deleted after 45 days. The analytics pipeline excludes customer code. See <a href="/code-security-posture">code security and retention</a>.</p>
+<p>The analytics system receives only a narrow set of usage and operational fields. It does not receive repository contents, vulnerability evidence, finding-level snippets, remediation diffs, AST fragments, prompts, model responses, or intermediate analysis artifacts.</p>
+<p>The production view is where that boundary becomes concrete.</p>
+<figure class="blog-figure"><img src="/public/blog/cross-region-bi-analytics-without-replicating-production/04-what-enters.svg?v=07601b50" width="783" height="426" alt="Source code, findings evidence, and model traffic never reach the analytics system. Counts and status do." loading="lazy"><figcaption>Source code, findings evidence, and model traffic never reach the analytics system. Counts and status do.</figcaption></figure>
+<h3 id="the-view-is-the-contract">The view is the contract</h3>
+<p><a href="https://github.com/meltano/meltano" target="_blank" rel="noopener noreferrer">Meltano</a>, our ETL tool of choice, has no general read access to the production schemas. Each cell publishes analytics views through the normal schema-migration process. The shape is deliberately boring:</p>
+<pre tabindex="0"><code>scan_run_token      scan_status_cat     scan_date
+organization_token  scan_type_cat       duration_ms
+repository_token    trigger_reason_cat  source_region
+                    error_category_cat  updated_at</code></pre>
+<p>Emails, domains, user names, billing details, and arbitrary application metadata are absent.</p>
+<p>Here is a shortened version of one view:</p>
+<pre tabindex="0"><code class="language-sql"><span class="tok-k">CREATE</span> <span class="tok-o">OR</span> <span class="tok-k">REPLACE</span> <span class="tok-k">VIEW</span> analytics_export.scan_runs <span class="tok-k">AS</span>
+<span class="tok-k">SELECT</span>
+    analytics_export.<span class="tok-f">tok</span>(<span class="tok-s">'scan_run'</span>, scan_run_id::<span class="tok-k">text</span>)     <span class="tok-k">AS</span> scan_run_anon_id,
+    analytics_export.<span class="tok-f">tok</span>(<span class="tok-s">'org'</span>,      organization_id::<span class="tok-k">text</span>) <span class="tok-k">AS</span> org_anon_id,
+    analytics_export.<span class="tok-f">tok</span>(<span class="tok-s">'repo'</span>,     repository_id::<span class="tok-k">text</span>)   <span class="tok-k">AS</span> repo_anon_id,
+    scan_type_cat, scan_tool_cat, trigger_reason_cat,
+    scan_status_cat, sast_language_cat, error_category_cat,
+    <span class="tok-f">date_trunc</span>(<span class="tok-s">'day'</span>, <span class="tok-f">coalesce</span>(started_timestamp, created_timestamp))::<span class="tok-k">date</span> <span class="tok-k">AS</span> scan_date,
+    <span class="tok-k">CASE</span> <span class="tok-k">WHEN</span> finished_timestamp <span class="tok-o">IS</span> <span class="tok-o">NOT</span> <span class="tok-v">NULL</span> <span class="tok-o">AND</span> started_timestamp <span class="tok-o">IS</span> <span class="tok-o">NOT</span> <span class="tok-v">NULL</span>
+         <span class="tok-k">THEN</span> (<span class="tok-f">extract</span>(epoch <span class="tok-k">FROM</span> (finished_timestamp - started_timestamp)) * <span class="tok-n">1000</span>)::<span class="tok-k">bigint</span>
+    <span class="tok-k">END</span>                                                     <span class="tok-k">AS</span> duration_ms,
+    <span class="tok-f">coalesce</span>(finished_timestamp, started_timestamp, created_timestamp) <span class="tok-k">AS</span> updated_at,
+    (<span class="tok-k">SELECT</span> value <span class="tok-k">FROM</span> analytics_export.config <span class="tok-k">WHERE</span> <span class="tok-k">key</span> = <span class="tok-s">'region'</span>)   <span class="tok-k">AS</span> source_region
+<span class="tok-k">FROM</span> core.scan_runs;</code></pre>
+<p>The select list tokenizes every identifier. Anything left out stays in production.</p>
+<p>The ETL role can read the export views and execute the tokenization function. It cannot read the application tables or <code class="blog-nb">config</code>. PostgreSQL views run with their owner's privileges unless they use <code class="blog-nb">security_invoker = true</code>, so the view controls which application data the role can reach.</p>
+<p>The migration role owns these views. None use <code class="blog-nb">security_invoker</code>. These are the grants:</p>
+<pre tabindex="0"><code class="language-sql"><span class="tok-k">GRANT</span> <span class="tok-k">USAGE</span>   <span class="tok-k">ON</span> <span class="tok-k">SCHEMA</span> analytics_export <span class="tok-k">TO</span> etl_reader;
+<span class="tok-k">GRANT</span> <span class="tok-k">SELECT</span>  <span class="tok-k">ON</span> <span class="tok-k">ALL</span> <span class="tok-k">TABLES</span> <span class="tok-o">IN</span> <span class="tok-k">SCHEMA</span> analytics_export <span class="tok-k">TO</span> etl_reader;
+<span class="tok-k">GRANT</span> <span class="tok-k">EXECUTE</span> <span class="tok-k">ON</span> <span class="tok-k">FUNCTION</span> analytics_export.<span class="tok-f">tok</span>(<span class="tok-k">text</span>, <span class="tok-k">text</span>) <span class="tok-k">TO</span> etl_reader;
+<span class="tok-k">REVOKE</span> <span class="tok-k">SELECT</span> <span class="tok-k">ON</span> analytics_export.config <span class="tok-k">FROM</span> etl_reader;</code></pre>
+<p><code class="blog-nb">config</code> holds the HMAC key. The SECURITY DEFINER function reads that key as its owner, so the ETL role can call the function without reading the table.</p>
+<p>The view definitions contain the field allowlist, while the object grant is broader. We tested the effective permissions in production. The role could read every export view and run tokenization. It could not read <code class="blog-nb">config</code> or the application tables.</p>
+<p>Putting the view in a migration gave us a useful review point. Every new analytics field arrives in a pull request, where someone has to answer a plain question: should this data cross the boundary, and in what form?</p>
+<p>Data minimization now has a diff.</p>
+<h3 id="what-hmac-buys-us">What HMAC buys us</h3>
+<p>We need the same input to produce the same pseudonym across syncs, so each production cell uses a keyed hash:</p>
+<pre tabindex="0"><code>HMAC(production_key, &quot;org:&quot; || organization_id)  -&gt;  8c73d1e09f...</code></pre>
+<p>The input is an internal UUID rather than a domain. Confirming a mapping requires the key plus a candidate organization ID, and those IDs can appear in application URLs and API responses. We do not add a per-record salt because that would break the stable grouping we need.</p>
+<p>This raises the cost of confirming an identity. It does not make the token irreversible. Key custody still does most of the work.</p>
+<p>Each production key stays inside its cell. The ETL role can produce a token without ever holding the key.</p>
+<h2 id="moving-and-joining-the-data">Moving and joining the data</h2>
+<p>The two production feeds still need to meet the CRM data. We wanted that join without putting raw identity into the reporting mart.</p>
+<h3 id="the-eu-data-crosses-regions">The EU data crosses regions</h3>
+<p>The analytics database runs in North America, so a narrow operational dataset from the EU cell crosses regions. Customer Content stays in the production region the customer selected. Only the absolute minimum usage and operational fields needed for reporting cross the boundary.</p>
+<p>Each cell transforms direct identifiers before a record leaves production. We encrypt the records in transit and at rest, and we continue to treat the result as personal data.</p>
+<h3 id="two-cells-one-dataset">Two cells, one dataset</h3>
+<p>Both cells expose the same view contract. Every row carries <code class="blog-nb">source_region = 'na'</code> or <code class="blog-nb">'eu'</code>, and Meltano lands both feeds in one dataset.</p>
+<p>The loader uses the pseudonymous ID plus <code class="blog-nb">source_region</code> as its composite key. That keeps the two cell namespaces explicit after the records land together.</p>
+<h3 id="why-meltano-runs-inside-windmill">Why Meltano runs inside Windmill</h3>
+<p>Windmill, which runs our internal workflows, already had a private Tailscale path to both cells. Running Meltano there let us reuse its access controls, secrets management, execution history, and operational ownership. We avoided another always-on service with production credentials and another network route to review.</p>
+<p>For security-sensitive plumbing, fewer privileged components usually wins.</p>
+<p>Extraction and loading are Meltano's whole job. Reviewed SQL in our operations repo handles the staging-to-mart transforms, with Windmill running the scripts.</p>
+<p>The jobs track the <code class="blog-nb">updated_at</code> bookmark in S3, load incrementally, reconcile fully on a schedule, and rebuild the reporting mart from the current landing state. S3 stores only the bookmark timestamps.</p>
+<h3 id="the-crm-side">The CRM side</h3>
+<p>Attio contains direct customer identifiers alongside commercial details such as deal stage, plan, and contract context. Copying it wholesale would undo the care we took on the production side and effectively create a customer directory inside the BI database.</p>
+<p>We wrote a custom Singer tap for Attio that requests only the fields this pipeline needs. The workflow then hashes the selected identifiers with a separate key held by Windmill. Using separate keys keeps the identity scopes distinct: a production token should not become a universal customer identifier across every internal system.</p>
+<p>There is an important asymmetry here. Product identifiers are transformed inside PostgreSQL, so Meltano receives only pseudonyms. The Attio workflow must briefly receive the selected raw identifiers before Windmill can hash them. We therefore give that workflow narrower access and treat it as a sensitive component.</p>
+<h3 id="the-identity-bridge">The identity bridge</h3>
+<p>The product and CRM tokens use different keys, so they do not match. The bridge is the component that connects them.</p>
+<p>Neither runtime holds both keys. The bridge asks each production cell to calculate <code>analytics_export.tok('org', organization_id::text)</code> and return the production token with the raw organization domain. Windmill sees the domain. The production key stays inside the cell.</p>
+<p>On the CRM side, Windmill has the Attio domain and the CRM token produced with the separate CRM key. It matches the domains and writes the product-token-to-CRM-token pair into the bridge table. The mart joins through that pair and never receives either raw domain.</p>
+<p>The bridge job is the pipeline's most privileged component because it performs the identity match.</p>
+<h2 id="who-gets-to-resolve-an-identity">Who gets to resolve an identity</h2>
+<p>Routine analytics and identity resolution use different database roles.</p>
+<p>The mart can report that <code class="blog-nb">customer_9f31a2</code> started three scans, generated 42 findings, and used 1.8M tokens. A standard analytics user cannot turn <code class="blog-nb">customer_9f31a2</code> into a customer name.</p>
+<p>We kept names out of the mart and split the access paths:</p>
+<figure class="blog-figure"><img src="/public/blog/cross-region-bi-analytics-without-replicating-production/05-identity-split.svg?v=0161c441" width="910" height="338" alt="One database, two roles. Only the second can turn a token back into a customer." loading="lazy"><figcaption>One database, two roles. Only the second can turn a token back into a customer.</figcaption></figure>
+<p>Metabase connects through two roles. The standard role can read the mart schema. A restricted role can also read the identity mapping, which is the permission that turns a token into a name.</p>
+<p>Standard analytics access cannot read that mapping. Only authorized internal workflows get the restricted role.</p>
+<h2 id="what-this-design-does-not-solve">What this design does not solve</h2>
+<p><strong>Pseudonyms reveal plenty in a small B2B dataset.</strong> Region, plan, usage, and finding count can identify a customer to an informed internal reader. Pseudonymization keeps identifiers out of routine logs, exports, and third-party tools. It will not stop a motivated employee who already knows the customer base.</p>
+<p>The real control is access to the mart. Ours is limited to the business team that needs customer-usage context for follow-up. The rest of the company has no route to it.</p>
+<p><strong>Deleting keys does not delete history.</strong> Removing an HMAC key and the restricted mapping closes the normal re-identification path in the live system. Backups, snapshots, exports, and disaster-recovery copies keep their own schedules and are not rewritten retroactively.</p>
+<p>The identity mapping is rebuilt from live production. Deletions in the incrementally extracted product data propagate during reconciliation, not immediately.</p>
+<p>That is still a cleaner deletion story than raw identifiers spread across landing, staging, mart, and dashboards. There is no magic delete button.</p>
+<h2 id="what-this-bought-us">What this bought us</h2>
+<p>We can now answer questions about product usage and customer engagement across both production cells without giving the BI system access to either one.</p>
+<p>Metabase sees a deliberately small reporting dataset. It does not hold production credentials, it cannot browse application tables, and it does not receive a wholesale copy of production. Most analysis works with stable pseudonyms. When a workflow genuinely needs to connect activity to a customer name, it goes through a separate and more restricted path.</p>
+<p>This does not make the data anonymous, and it does not remove every privacy risk. What it gives us is a narrower blast radius, fewer places where raw identifiers exist, and permissions that correspond to the actual questions people need to answer.</p>
+<p>The biggest shift was treating analytics as another boundary to design, rather than a place where existing boundaries stopped applying. We decided what could leave production, in what form, and who could reconnect it to an identity before we chose the tools that would move or display it.</p>
+<p>The dashboard was the final layer. The important work was deciding what data could reach it.</p>
+<hr>
+<p>We build Shannon for security teams that need continuous pentesting without treating data boundaries as an afterthought. Read more about our <a href="https://keygraph.io/code-security-posture">code security posture</a>, or <a href="https://keygraph.io/contact">talk to us</a> about your deployment requirements.</p>
+  </div>
+  <div class="blog-article-foot">
+    <a class="p2-btn p2-btn-ghost" href="/blog"><span aria-hidden="true">&larr;</span> All posts</a>
+  </div>
+</article>
+
+</main>
+<footer>
+  <div class="kf kf-full">
+    <div class="kf-in">
+      <div class="kf-links">
+      <div class="kf-list">
+        <div class="footer-col-title">Platform</div>
+        <a href="/agentic-whitebox-pentester" class="footer-link">Whitebox Pentester</a>
+        <a href="/agentic-blackbox-pentester" class="footer-link">Blackbox Pentester</a>
+        <a href="/agentic-sast" class="footer-link">Agentic SAST</a>
+        <a href="/sca" class="footer-link">SCA</a>
+      </div>
+      <div class="kf-list">
+        <div class="footer-col-title">Plans</div>
+        <a href="/pricing" class="footer-link">Pricing</a>
+        <a href="/enterprise" class="footer-link">Enterprise</a>
+        <a href="/attestation" class="footer-link">Attestation</a>
+        <a href="/community-program" class="footer-link">Community Program</a>
+      </div>
+      <div class="kf-list">
+        <div class="footer-col-title">Tools</div>
+        <a href="/open-source" class="footer-link">Shannon OSS</a>
+        <a href="/security-scanner" class="footer-link">Security Scanner</a>
+        <a href="/cve-mcp" class="footer-link">CVE MCP Server</a>
+      </div>
+      <div class="kf-list">
+        <div class="footer-col-title">Resources</div>
+        <a href="/docs/" class="footer-link">Shannon Docs</a>
+        <a href="/integrations" class="footer-link">Integrations</a>
+        <a href="/shannon-benchmark" class="footer-link">Shannon benchmark</a>
+        <a href="/blog" class="footer-link">Blog</a>
+      </div>
+      <div class="kf-list">
+        <div class="footer-col-title">Compare</div>
+        <a href="/keygraph-vs-github-advanced-security" class="footer-link">vs GitHub Advanced Security</a>
+        <a href="/keygraph-vs-semgrep" class="footer-link">vs Semgrep</a>
+        <a href="/keygraph-vs-sonarqube" class="footer-link">vs SonarQube</a>
+        <a href="/keygraph-vs-xbow" class="footer-link">vs XBOW</a>
+      </div>
+      <div class="kf-list">
+        <div class="footer-col-title">Company</div>
+        <a href="/about" class="footer-link">About Keygraph</a>
+        <a href="/contact" class="footer-link">Contact</a>
+      </div>
+      </div>
+      <div class="kf-brand">
+        <a href="/"><img src="/public/keygraph-logo.svg?v=1" alt="Keygraph" width="150" height="35" loading="lazy"></a>
+        <p>Continuous Agentic Pentesting</p>
+        <p>&copy; 2026 Keygraph, Inc. All rights reserved.</p>
+      </div>
+      <div class="kf-side">
+        <div class="footer-socials">
+          <a href="https://www.linkedin.com/company/keygraph/" aria-label="LinkedIn">
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><mask id="kgi-linkedin-ft" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><path d="M-2 -2H26V26H-2Z" fill="#fff" stroke="none"/><path d="M5.5 9.75H8.5V18.5H5.5Z" fill="#000" stroke="none"/><circle cx="7" cy="6.8" r="1.8" fill="#000" stroke="none"/><path d="M11 9.75H13.75V11.25Q14.75 9.5 16.25 9.5Q19 9.5 19 13V18.5H16V13.75Q16 12 15 12Q14 12 14 13.75V18.5H11Z" fill="#000" stroke="none"/></mask><g mask="url(#kgi-linkedin-ft)"><path d="M2 2H22V22H2Z" fill="currentColor" stroke="none"/></g></g></svg>
+          </a>
+          <a href="mailto:support@keygraph.io" aria-label="Email">
+            <svg width="16" height="16" viewBox="0 0 24 24"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><path d="M2 5L12 13L22 5Z" fill="currentColor" stroke="none"/><path d="M2 5H22V19H2ZM2 5L12 13L22 5"/></g></svg>
+          </a>
+          <a href="https://github.com/KeygraphHQ/shannon" aria-label="GitHub">
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><mask id="kgi-github-ft" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><path d="M-2 -2H26V26H-2Z" fill="#fff" stroke="none"/><path d="M6.5 5Q8.75 5.1 10 6.5Q12 6.1 14 6.5Q15.25 5.1 17.5 5Q18.1 6.8 17.6 8.2Q18.9 9.6 18.8 11.4Q18.5 15.6 14.2 16Q15 16.9 15 18.5V24H9V18.5Q9 16.9 9.8 16Q5.5 15.6 5.2 11.4Q5.1 9.6 6.4 8.2Q5.9 6.8 6.5 5Z" fill="#000" stroke="none"/><path d="M9.5 19.4Q6.9 19.9 6.1 18.2Q5.5 16.9 4.4 16.6" stroke="#000"/></mask><g mask="url(#kgi-github-ft)"><circle cx="12" cy="12" r="9.3" fill="currentColor"/></g></g></svg>
+          </a>
+          <a href="https://www.youtube.com/@KeygraphHQ" aria-label="YouTube">
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><mask id="kgi-youtube-ft" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><path d="M-2 -2H26V26H-2Z" fill="#fff" stroke="none"/><path d="M9.75 8.25L16 12L9.75 15.75Z" fill="#000" stroke="none"/></mask><g mask="url(#kgi-youtube-ft)"><path d="M1.5 5H22.5V19H1.5Z" fill="currentColor" stroke="none"/></g></g></svg>
+          </a>
+          <a href="https://discord.gg/keygraph-community" aria-label="Discord">
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><mask id="kgi-discord-ft" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><path d="M-2 -2H26V26H-2Z" fill="#fff" stroke="none"/><circle cx="8.6" cy="12" r="1.9" fill="#000" stroke="none"/><circle cx="15.4" cy="12" r="1.9" fill="#000" stroke="none"/></mask><g mask="url(#kgi-discord-ft)"><path d="M9.25 4Q6.6 4.4 4.4 5.5Q1.2 11 2 17.4Q4.5 19.5 7.2 20L8.6 17.7Q12 18.6 15.4 17.7L16.8 20Q19.5 19.5 22 17.4Q22.8 11 19.6 5.5Q17.4 4.4 14.75 4L14 5.5Q12 5.2 10 5.5Z" fill="currentColor" stroke="none"/></g></g></svg>
+          </a>
+          <a href="https://x.com/KeygraphHQ" aria-label="X">
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><path d="M3.5 3.25H8L20.5 20.75H16ZM19.5 2.75L13.35 10.1M10.65 13.9L4.5 21.25"/></g></svg>
+          </a>
+        </div>
+        <div class="kf-line">
+          <a href="/trust" class="footer-link">Trust Center</a>
+          <a href="/code-security-posture" class="footer-link">Code Security Posture</a>
+          <a href="/subprocessors" class="footer-link">Subprocessors</a>
+          <a href="/terms" class="footer-link">Terms of Service</a>
+          <a href="/privacy" class="footer-link">Privacy Policy</a>
+          <a href="/dpa" class="footer-link">DPA</a>
+          <a href="/privacy" class="footer-link" data-cc="show-preferencesModal">Cookie Settings</a>
+        </div>
+      </div>
+    </div>
+    
+    <div class="kf-shannon" aria-hidden="true"><canvas class="kh-canvas"></canvas></div>
+  </div>
+</footer>
+
+<script nonce="7CB1El6EN47l7nQ712BkkD3V">
+/* The header stays in full at the top of the page at every scroll position. */
+(function () {
+  var nav = document.getElementById('main-nav');
+  if (!nav) return;
+  var logo = nav.querySelector('.nav-logo');
+  var plate = document.querySelector('.p2-hero-plate');
+  function onScroll() {
+    /* Whether the wordmark is currently overlapping the hero plate. Measured
+       from the two boxes rather than a scroll threshold, so it stays correct
+       as the plate's height changes with the viewport. */
+    if (logo && plate) {
+      var l = logo.getBoundingClientRect(), p = plate.getBoundingClientRect();
+      nav.classList.toggle('is-over-hero', l.bottom > p.top && l.top < p.bottom);
+    }
+  }
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+})();
+
+/* Outro fade. Progress is measured from the panel's own position rather than a
+   page-scroll threshold, so it behaves the same however tall the page above it
+   ends up being. */
+(function () {
+  var outro = document.getElementById('p2-outro');
+  if (!outro) return;
+  var mark = outro.querySelector('.p2-outro-mark');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var queued = false;
+
+  /* Where the letterforms actually start, as a percentage of the panel. Geist
+     sets its ink top 0.145em below the line box top (baseline at 0.855em less
+     a 0.710em cap rise), and the line box is what getBoundingClientRect
+     reports -- so the gradient would begin high by that much without it. */
+  function measure() {
+    if (!mark) return;
+    var pr = outro.getBoundingClientRect();
+    var mr = mark.getBoundingClientRect();
+    if (!pr.height) return;
+    var fs = parseFloat(getComputedStyle(mark).fontSize) || 0;
+    var inkTop = (mr.top - pr.top) + 0.145 * fs;
+    outro.style.setProperty('--mark-ink-top',
+      Math.max(0, Math.min(100, inkTop / pr.height * 100)).toFixed(2) + '%');
+  }
+  function apply() {
+    queued = false;
+    if (reduce.matches) return;
+    var r = outro.getBoundingClientRect();
+    /* 0 while the panel's top is still a full viewport away, 1 by the time it
+       has risen through 70% of the viewport. */
+    var span = window.innerHeight * 0.7;
+    var p = 1 - (r.top - window.innerHeight * 0.3) / span;
+    outro.style.setProperty('--outro', Math.max(0, Math.min(1, p)).toFixed(3));
+  }
+  function onScroll() {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(apply);
+  }
+  measure();
+  apply();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', function () { measure(); onScroll(); }, { passive: true });
+  window.addEventListener('load', measure);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+})();
+
+// Mobile nav hamburger
+(function() {
+  var hamburger = document.getElementById('nav-hamburger');
+  var menu = document.getElementById('nav-mobile-menu');
+  if (hamburger && menu) {
+    hamburger.addEventListener('click', function(e) {
+      e.stopPropagation();
+      hamburger.classList.toggle('open');
+      menu.classList.toggle('open');
+    });
+    document.addEventListener('click', function(e) {
+      if (!hamburger.contains(e.target) && !menu.contains(e.target)) {
+        hamburger.classList.remove('open');
+        menu.classList.remove('open');
+      }
+    });
+  }
+})();
+</script>
+<script defer src="/public/nav-morph.js?v=4" nonce="7CB1El6EN47l7nQ712BkkD3V"></script>
+<script defer src="/public/plain-chat.js?v=12" nonce="7CB1El6EN47l7nQ712BkkD3V"></script>
+<script defer src="/public/scenes/core.js?v=12" nonce="7CB1El6EN47l7nQ712BkkD3V"></script>
+<script defer src="/public/scenes/footer.js?v=7" nonce="7CB1El6EN47l7nQ712BkkD3V"></script>
+<script defer src="/public/scenes/fold.js?v=2" nonce="7CB1El6EN47l7nQ712BkkD3V"></script>
+<script defer src="/public/scenes/menu.js?v=5" nonce="7CB1El6EN47l7nQ712BkkD3V"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" nonce="7CB1El6EN47l7nQ712BkkD3V" data-cf-beacon='{"version":"2024.11.0","token":"b19c53e784cc40d2bdee6b6b412b14cd","spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

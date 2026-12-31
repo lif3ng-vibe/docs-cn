@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+
+<script nonce="YOoNAhp3t0CAdlMeZXv1ACAX">
+(function(){
+  if (window.__kgEmbed) return;
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){window.dataLayer.push(arguments);}
+  gtag('consent', 'default', {
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    analytics_storage: 'denied',
+    functionality_storage: 'granted',
+    security_storage: 'granted',
+    wait_for_update: 500
+  });
+})();
+</script>
+
+<script nonce="YOoNAhp3t0CAdlMeZXv1ACAX">
+window.dataLayer = window.dataLayer || [];
+window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+(function() {
+  var loaded = false;
+  function loadGTM() {
+    if (loaded) return; loaded = true;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-5V39ZK9V';
+    document.head.appendChild(s);
+  }
+  var schedule = function() {
+    (window.requestIdleCallback || function(cb){ setTimeout(cb, 1500); })(loadGTM, {timeout: 3000});
+  };
+  if (document.readyState === 'complete') schedule();
+  else window.addEventListener('load', schedule);
+})();
+</script>
+
+
+<link rel="stylesheet" href="/public/vendor/cookieconsent/cookieconsent.css">
+<link rel="stylesheet" href="/public/cookie-consent.css?v=4">
+<script defer src="/public/vendor/cookieconsent/cookieconsent.umd.js" nonce="YOoNAhp3t0CAdlMeZXv1ACAX"></script>
+<script defer src="/public/cookie-consent.js?v=3" nonce="YOoNAhp3t0CAdlMeZXv1ACAX"></script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Shannon vs Aikido and XBOW on Photoview | Keygraph</title>
+<meta name="description" content="Shannon 3.0 against the Photoview 2.4.0 target from Doyensec's Aikido and XBOW study: every run caught the critical SQL injection, the cheapest for $6.10." />
+<link rel="canonical" href="https://keygraph.io/shannon-benchmark" />
+<meta name="robots" content="index, follow" />
+<meta property="og:title" content="Shannon vs Aikido and XBOW on Photoview | Keygraph" />
+<meta property="og:description" content="Shannon 3.0 against the Photoview 2.4.0 target from Doyensec's Aikido and XBOW study: every run caught the critical SQL injection, the cheapest for $6.10." />
+<meta property="og:url" content="https://keygraph.io/shannon-benchmark" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Keygraph" />
+<meta property="og:image" content="https://keygraph.io/public/og-image.png" />
+<meta property="article:published_time" content="2026-09-02" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Shannon vs Aikido and XBOW on Photoview | Keygraph" />
+<meta name="twitter:description" content="Shannon 3.0 against the Photoview 2.4.0 target from Doyensec's Aikido and XBOW study: every run caught the critical SQL injection, the cheapest for $6.10." />
+<meta name="twitter:image" content="https://keygraph.io/public/og-image.png" />
+<script type="application/ld+json" nonce="YOoNAhp3t0CAdlMeZXv1ACAX">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://keygraph.io/#organization",
+      "name": "Keygraph",
+      "legalName": "Keygraph, Inc.",
+      "url": "https://keygraph.io",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://keygraph.io/public/keygraph-wordmark.png",
+        "contentUrl": "https://keygraph.io/public/keygraph-wordmark.png",
+        "width": 1200,
+        "height": 300
+      },
+      "sameAs": ["https://github.com/KeygraphHQ"]
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://keygraph.io/shannon-benchmark#article",
+      "headline": "Shannon 3.0 against Aikido and XBOW: the Photoview 2.4.0 benchmark",
+      "description": "Keygraph ran Shannon 3.0 with three models against the Photoview 2.4.0 deployment from Doyensec's Aikido-sponsored study comparing Aikido and XBOW. All three runs caught the critical pre-auth SQL injection; the cheapest cost $6.10 in model tokens, and the Claude Opus 5 run found 23 verified issues for $115.",
+      "datePublished": "2026-09-02",
+      "inLanguage": "en",
+      "url": "https://keygraph.io/shannon-benchmark",
+      "mainEntityOfPage": "https://keygraph.io/shannon-benchmark",
+      "image": "https://keygraph.io/public/og-image.png",
+      "author": { "@id": "https://keygraph.io/#organization" },
+      "publisher": { "@id": "https://keygraph.io/#organization" },
+      "about": {
+        "@type": "SoftwareApplication",
+        "@id": "https://keygraph.io/open-source#shannon",
+        "name": "Shannon",
+        "description": "Keygraph's open-source AI pentester.",
+        "applicationCategory": "SecurityApplication",
+        "url": "https://keygraph.io/open-source",
+        "license": "https://www.gnu.org/licenses/agpl-3.0.html",
+        "downloadUrl": "https://github.com/KeygraphHQ/shannon",
+        "creator": { "@id": "https://keygraph.io/#organization" }
+      },
+      "mentions": [
+        { "@type": "Organization", "name": "Doyensec" },
+        { "@type": "Organization", "name": "Aikido" },
+        { "@type": "Organization", "name": "XBOW" }
+      ],
+      "citation": "https://blog.doyensec.com/2026/05/27/aikido-xbow.html",
+      "isBasedOn": "https://github.com/KeygraphHQ/shannon/blob/main/docs/shannon-xbow-aikido-benchmark.md"
+    }
+  ]
+}
+</script>
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#121110" />
+<link rel="icon" href="public/favicon-k.ico?v=3" type="image/x-icon" sizes="16x16 32x32 48x48" />
+<link rel="icon" href="public/favicon-k.svg?v=3" type="image/svg+xml" sizes="any" />
+<link rel="apple-touch-icon" href="public/web-app-manifest-512x512.png?v=5" />
+<link rel="manifest" href="public/site.webmanifest?v=5" />
+<link rel="preconnect" href="https://use.typekit.net" crossorigin>
+
+<link rel="stylesheet" href="https://use.typekit.net/myc4max.css">
+<link rel="stylesheet" href="/public/site.css?v=1">
+<style>
+  main.cf-dark {
+    position: relative; isolation: isolate; background: var(--ground);
+    --bg: var(--ground); --bg-alt: var(--panel); --paper: var(--panel); --white: var(--ramp-11);
+    --ink: var(--ramp-10); --text: var(--ramp-10); --text-sec: var(--ramp-7); --text-tri: var(--ramp-6);
+    --border: var(--hud-line); --border-lt: var(--hud-hair); --accent: var(--yellow);
+    color: var(--text);
+  }
+  main.cf-dark::before {
+    content: ""; position: absolute; inset: 0; z-index: -2; pointer-events: none;
+    left: 50%; transform: translateX(-50%); width: 100vw;
+  }
+  main.cf-dark::after {
+    content: ""; position: absolute; z-index: -1; pointer-events: none;
+    top: 0; bottom: 0; left: 50%; transform: translateX(-50%);
+    width: min(calc(var(--container) + 2px), 100%);
+    border-left: 1px solid var(--hud-hair);
+    border-right: 1px solid var(--hud-hair);
+  }
+  @media (max-width: 1300px) { main.cf-dark::after { display: none; } }
+  main.cf-dark > .nav-mobile-menu {
+    --bg: var(--ground); --bg-alt: var(--panel); --paper: var(--panel); --white: var(--ramp-11);
+    --ink: var(--ramp-10); --text: var(--ramp-10); --text-sec: var(--ramp-7); --text-tri: var(--ramp-6);
+    --border: var(--hud-line); --border-lt: var(--hud-hair); --accent: var(--yellow);
+    color: var(--text);
+  }
+  main.cf-dark .btn-primary {
+    background: var(--btn-bg); border-color: var(--btn-bg);
+    color: var(--btn-ink); box-shadow: none;
+  }
+  main.cf-dark .btn-primary:hover {
+    background: var(--btn-bg-hover); border-color: var(--btn-bg-hover); color: var(--btn-ink);
+  }
+  main.cf-dark ~ footer {
+    position: relative; background: var(--ground);
+    --bg: var(--ground); --bg-alt: var(--panel); --paper: var(--panel); --white: var(--ramp-11);
+    --ink: var(--ramp-10); --text: var(--ramp-10); --text-sec: var(--ramp-7); --text-tri: var(--ramp-6);
+    --border: var(--hud-line); --border-lt: var(--hud-hair); --accent: var(--yellow);
+    color: var(--text);
+  }
+  main.cf-dark [style*="background:var(--white)"] { background: var(--bg-alt) !important; }
+  html { overflow-x: hidden; }
+  main.cf-dark::after { display: block; border-left: 1px solid var(--hud-hair);
+    border-right: 1px solid var(--hud-hair);
+    width: min(calc(100% - var(--frame-inset) * 2), var(--frame-max)); }
+  @media (max-width: 1300px) { main.cf-dark::after { display: block; } }
+  .p2-hero-plate { position: absolute; inset: 84px var(--gutter) 26px; z-index: 0;
+    border-radius: 26px; overflow: hidden; pointer-events: none; }
+  .p2-cta-row { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+  .p2-cells { position: relative; display: grid; grid-template-columns: minmax(0, 1fr);
+    border-top: 1px solid var(--hud-hair); border-left: 1px solid var(--hud-hair); }
+  .bm-setup-side:hover :is(.ca-ic.ca-acc, .ca-ok-ic) { stroke: var(--accent-text); color: var(--accent-text); }
+  .bm-check { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  .bm-check th, .bm-check td { padding: 16px 8px; border: 0;
+    border-bottom: 1px solid var(--hud-hair); text-align: center; vertical-align: middle;
+    font-family: var(--sans); font-size: 14.5px; font-weight: 400; line-height: 1.45;
+    letter-spacing: 0; text-transform: none; color: var(--text); }
+  .bm-check thead th { padding-top: 18px; padding-bottom: 18px; font-size: 13.5px;
+    color: var(--text-sec); }
+  .bm-check th:first-child { width: 40%; text-align: left; padding-left: 32px; padding-right: 16px; }
+  .bm-check thead th:nth-child(2) { width: 14%; }
+  .bm-check th:last-child, .bm-check td:last-child { padding-right: 24px; }
+  .bm-check tfoot th, .bm-check tfoot td { border-bottom: 0; }
+  .bm-vuln { display: block; }
+  .bm-vuln code { font-family: var(--code); font-size: 12.5px; color: var(--light); }
+  .bm-check tfoot th, .bm-check tfoot td { font-weight: 600; padding-top: 20px; padding-bottom: 22px; }
+  .bm-ens-pips { display: flex; gap: 4px; }
+  .bm-ens-pips span { display: block; width: 16px; height: 16px; box-sizing: border-box;
+    border-radius: 3px; border: 1px dashed var(--mk-empty); }
+  .bm-ens-pips span.is-on { border: 0; background: var(--mk-sh);
+    transition: background-color 0.25s ease; }
+  .p2-final { padding: 0 0 26px; }
+  .p2-plate { position: relative; overflow: hidden; border-radius: 26px;
+    margin: 0 var(--gutter); padding: 92px var(--gutter) 96px; text-align: center; }
+  .p2-plate > * { position: relative; z-index: 1; }
+  .p2-plate h2 { font-family: var(--sans); font-size: clamp(30px, 4.2vw, 52px);
+    font-weight: 700; letter-spacing: -0.03em; line-height: 1.05;
+    margin: 0 auto 18px; max-width: 880px; }
+  .p2-plate p { font-size: 17px; line-height: 1.55; margin: 0 auto 32px; max-width: 560px; }
+  @media (max-width: 760px) {
+    .bm-check thead { position: absolute; width: 1px; height: 1px; overflow: hidden;
+      clip: rect(0 0 0 0); clip-path: inset(50%); }
+    .bm-check, .bm-check tbody, .bm-check tfoot { display: block; }
+    .bm-check tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px 8px; padding: 22px 22px; border-bottom: 1px solid var(--hud-hair); }
+    .bm-check tfoot tr { border-bottom: 0; }
+    .bm-check th, .bm-check td { display: block; padding: 0 !important; border: 0;
+      text-align: left; width: auto !important; }
+    .bm-check th[scope="row"] { grid-column: 1 / -1; }
+    .bm-check td[data-label]:not(.bm-cvss) { display: flex; flex-direction: column;
+      justify-content: flex-end; }
+    .bm-check td[data-label]:not(.bm-cvss)::before { content: attr(data-label); display: block;
+      margin-bottom: 6px; font-size: 11.5px; line-height: 1.3; color: var(--text-tri); }
+  }
+  @media (max-width: 700px) {
+    .p2-hero-plate { inset: 76px var(--gutter) 18px; border-radius: 20px; }
+    .p2-final { padding-bottom: 18px; }
+    .p2-plate { padding: 64px var(--gutter) 68px; border-radius: 20px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: .01ms !important; }
+  }
+</style>
+
+<link rel="stylesheet" href="/public/hero-ideas.css?v=23">
+<link rel="stylesheet" href="/public/scenes/shannon-benchmark.css?v=5">
+<link rel="stylesheet" href="/public/scenes/art.css?v=3">
+<link rel="stylesheet" href="/public/scenes/page.css?v=10"><link rel="stylesheet" href="/public/scenes/page-shannon-benchmark.css?v=7">
+<link rel="stylesheet" href="/public/scenes/footer.css?v=21">
+<link rel="stylesheet" href="/public/scenes/menu.css?v=5">
+<link rel="stylesheet" href="/public/theme.css?v=4">
+<script src="/public/theme.js?v=5" nonce="YOoNAhp3t0CAdlMeZXv1ACAX"></script>
+</head>
+<body>
+<a class="kg-skip-link" href="#main-content">Skip to main content</a>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5V39ZK9V"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+
+<script nonce="YOoNAhp3t0CAdlMeZXv1ACAX">
+(function () {
+  var bar = document.getElementById('announce-bar');
+  if (!bar) return;
+  var root = document.documentElement;
+  var KEY = 'kg-announce-dismissed';
+
+  function close() {
+    bar.remove();
+    root.style.setProperty('--banner-h', '0px');
+    root.classList.add('kg-banner-gone');
+  }
+
+  /* Runs inline, before the rest of the document parses, so a bar the reader
+     already dismissed never gets a frame on screen. */
+  var seen = false;
+  try { seen = localStorage.getItem(KEY) === '1'; } catch (e) {}
+  if (seen) { close(); return; }
+
+  function setH() { root.style.setProperty('--banner-h', bar.offsetHeight + 'px'); }
+  setH();
+  window.addEventListener('resize', setH, { passive: true });
+  window.addEventListener('load', setH);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(setH);
+
+  bar.querySelector('.announce-close').addEventListener('click', function () {
+    try { localStorage.setItem(KEY, '1'); } catch (e) {}
+    close();
+    document.querySelector('#main-nav .nav-logo')?.focus({ preventScroll: true });
+  });
+
+  /* The bar scrolls away with the page; flag when it has so the fixed chrome
+     can close the gap it was holding open. */
+  function onScroll() {
+    root.classList.toggle('kg-banner-gone', window.scrollY > bar.offsetHeight);
+  }
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+})();
+
+/* The outro's only remaining job is measuring where the wordmark's ink starts,
+   so the gradient can begin exactly there. The reveal itself is pure layout --
+   a pinned panel behind an opaque page -- and needs no scroll handler. */
+(function () {
+  var outro = document.getElementById('p2-outro');
+  if (!outro) return;
+  var mark = outro.querySelector('.p2-outro-mark');
+  if (!mark) return;
+
+  /* Geist sets its ink top 0.145em below the line box top (baseline at 0.855em
+     less a 0.710em cap rise), and the line box is what getBoundingClientRect
+     reports -- so the gradient would begin high by that much without it. */
+  function measure() {
+    var pr = outro.getBoundingClientRect();
+    var mr = mark.getBoundingClientRect();
+    if (!pr.height) return;
+    var fs = parseFloat(getComputedStyle(mark).fontSize) || 0;
+    var inkTop = (mr.top - pr.top) + 0.145 * fs;
+    outro.style.setProperty('--mark-ink-top',
+      Math.max(0, Math.min(100, inkTop / pr.height * 100)).toFixed(2) + '%');
+  }
+
+  measure();
+  window.addEventListener('resize', measure, { passive: true });
+  window.addEventListener('load', measure);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+})();
+</script>
+
+<nav id="main-nav">
+  <div class="nav-inner">
+    <div class="nav-left">
+      <a href="/" class="nav-logo"><img src="/public/keygraph-logo.svg?v=1" alt="Keygraph" width="109" height="26"></a>
+    </div>
+    <div class="nav-links">
+      <div class="nav-dropdown-wrap nav-mega" id="platform-dropdown">
+        <button class="nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false">
+          Platform
+          <svg class="nav-chev" aria-hidden="true" viewBox="0 0 24 24"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><path d="M6 9L12 15L18 9"/></g></svg>
+        </button>
+        <div class="nav-dropdown nav-mega-panel nm">
+            <div class="nm-col">
+              <div class="nm-h">Platform</div>
+              <a class="nm-i" href="/agentic-whitebox-pentester"><b>Whitebox Pentester</b><span>Reads your code, then exploits the app</span></a>
+              <a class="nm-i" href="/agentic-blackbox-pentester"><b>Blackbox Pentester</b><span>Attacks your app from the outside</span></a>
+              <a class="nm-i" href="/agentic-sast"><b>Agentic SAST</b><span>Data-flow findings, secrets included</span></a>
+              <a class="nm-i" href="/sca"><b>SCA</b><span>Shows which CVEs your code reaches</span></a>
+            </div>
+            <div class="nm-col">
+              <div class="nm-h">Tools</div>
+              <a class="nm-i" href="/security-scanner"><b>Security Scanner</b><span>Free React and Next.js scan, in beta</span></a>
+              <a class="nm-i" href="/cve-mcp"><b>CVE MCP Server</b><span>Dependency checks in your AI assistant</span></a>
+              <div class="nm-h">Services</div>
+              <a class="nm-i" href="/attestation"><b>Attestation</b><span>Signed pentest reports for audits</span></a>
+            </div>
+            <a class="nm-oss" href="/open-source"><canvas aria-hidden="true"></canvas><b>Shannon OSS</b><span>Open-source whitebox AI pentester</span><span data-stars>54k+ stars on GitHub</span></a>
+        </div>
+      </div>
+      <div class="nav-dropdown-wrap nav-mega" id="resources-dropdown">
+        <button class="nav-dropdown-trigger active" aria-haspopup="true" aria-expanded="false">
+          Resources
+          <svg class="nav-chev" aria-hidden="true" viewBox="0 0 24 24"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><path d="M6 9L12 15L18 9"/></g></svg>
+        </button>
+        <div class="nav-dropdown nav-mega-panel nm">
+            <div class="nm-col">
+              <div class="nm-h">Resources</div>
+              <a class="nm-i" href="/blog"><b>Blog</b><span>Engineering and security writing</span></a>
+              <a class="nm-i" href="/docs/"><b>Shannon Docs</b><span>Install, configure, and run</span></a>
+              <a class="nm-i" href="/shannon-benchmark"><b>Shannon benchmark</b><span>Shannon 3.0 against Aikido and XBOW</span></a>
+              <a class="nm-i" href="/integrations"><b>Integrations</b><span>Source control, SSO, ticketing, and AI</span></a>
+            </div>
+            <div class="nm-col">
+              <div class="nm-h">Compare</div>
+              <a class="nm-i" href="/keygraph-vs-xbow"><b>vs XBOW</b><span>A pentest that also closes the loop</span></a>
+              <a class="nm-i" href="/keygraph-vs-semgrep"><b>vs Semgrep</b><span>Exploits instead of pattern rules</span></a>
+              <a class="nm-i" href="/keygraph-vs-github-advanced-security"><b>vs GitHub Advanced Security</b><span>Proven exploits instead of alerts</span></a>
+              <a class="nm-i" href="/keygraph-vs-sonarqube"><b>vs SonarQube</b><span>SAST rules vs proven exploits</span></a>
+            </div>
+        </div>
+      </div>
+      <div class="nav-dropdown-wrap nav-mega" id="company-dropdown">
+        <button class="nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false">
+          Company
+          <svg class="nav-chev" aria-hidden="true" viewBox="0 0 24 24"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><path d="M6 9L12 15L18 9"/></g></svg>
+        </button>
+        <div class="nav-dropdown nav-mega-panel nm">
+            <div class="nm-col">
+              <div class="nm-h">Company</div>
+              <a class="nm-i" href="/about"><b>About Keygraph</b><span>The team behind Shannon</span></a>
+              <a class="nm-i" href="/contact"><b>Contact</b><span>Sales, support, and technical demos</span></a>
+            </div>
+            <div class="nm-col nm-two">
+              <div class="nm-h">Legal</div>
+              <a class="nm-i" href="/trust"><b>Trust Center</b><span>Every security document in one place</span></a>
+              <a class="nm-i" href="/code-security-posture"><b>Code Security Posture</b><span>How the platform handles your code</span></a>
+              <a class="nm-i" href="/subprocessors"><b>Subprocessors</b><span>Who processes your data</span></a>
+              <a class="nm-i" href="/terms"><b>Terms of Service</b><span>The terms for using Keygraph</span></a>
+              <a class="nm-i" href="/privacy"><b>Privacy Policy</b><span>How we collect and use personal data</span></a>
+              <a class="nm-i" href="/dpa"><b>DPA</b><span>Our data processing terms</span></a>
+            </div>
+        </div>
+      </div>
+      <a href="/pricing" data-page="pricing">Pricing</a>
+      <a href="/enterprise" data-page="enterprise">Enterprise</a>
+    </div>
+    <div class="nav-right">
+      <a href="https://login.keygraph.app/login" class="nav-login">Login</a>
+      <a href="/demo?to=https%3A%2F%2Fcal.com%2Fteam%2Fkeygraph%2Fkeygraph-technical-demo" class="btn-primary" style="display:inline-block;text-decoration:none"><span class="nav-cta-top">Schedule a Technical Demo</span><span class="nav-cta-scrolled">Contact Sales</span></a>
+      <button class="nav-hamburger" id="nav-hamburger" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+<main id="main-content" tabindex="-1" class="cf-dark sx-page">
+<div class="nav-mobile-menu" id="nav-mobile-menu">
+  <details name="kg-menu">
+    <summary>Platform</summary>
+    <div class="nm-sub">
+      <div class="nm-g">
+        <div class="nm-h">Platform</div>
+        <a href="/agentic-whitebox-pentester">Whitebox Pentester</a>
+        <a href="/agentic-blackbox-pentester">Blackbox Pentester</a>
+        <a href="/agentic-sast">Agentic SAST</a>
+        <a href="/sca">SCA</a>
+      </div>
+      <div class="nm-g">
+        <div class="nm-h">Tools</div>
+        <a href="/security-scanner">Security Scanner</a>
+        <a href="/cve-mcp">CVE MCP Server</a>
+        <div class="nm-h">Services</div>
+        <a href="/attestation">Attestation</a>
+        <div class="nm-h">Open source</div>
+        <a href="/open-source">Shannon OSS</a>
+      </div>
+    </div>
+  </details>
+  <details name="kg-menu">
+    <summary>Resources</summary>
+    <div class="nm-sub">
+      <div class="nm-g">
+        <div class="nm-h">Resources</div>
+        <a href="/blog">Blog</a>
+        <a href="/docs/">Shannon Docs</a>
+        <a href="/shannon-benchmark">Shannon benchmark</a>
+        <a href="/integrations">Integrations</a>
+      </div>
+      <div class="nm-g">
+        <div class="nm-h">Compare</div>
+        <a href="/keygraph-vs-xbow">vs XBOW</a>
+        <a href="/keygraph-vs-semgrep">vs Semgrep</a>
+        <a href="/keygraph-vs-github-advanced-security">vs GitHub Advanced Security</a>
+        <a href="/keygraph-vs-sonarqube">vs SonarQube</a>
+      </div>
+    </div>
+  </details>
+  <details name="kg-menu">
+    <summary>Company</summary>
+    <div class="nm-sub">
+      <div class="nm-wide" style="--rows:1">
+        <div class="nm-h">Company</div>
+        <a href="/about">About Keygraph</a>
+        <a href="/contact">Contact</a>
+      </div>
+      <div class="nm-wide" style="--rows:3">
+        <div class="nm-h">Legal</div>
+        <a href="/trust">Trust Center</a>
+        <a href="/code-security-posture">Code Security Posture</a>
+        <a href="/subprocessors">Subprocessors</a>
+        <a href="/terms">Terms of Service</a>
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/dpa">DPA</a>
+      </div>
+    </div>
+  </details>
+  <a class="nm-row" href="/pricing">Pricing</a>
+  <a class="nm-row" href="/enterprise">Enterprise</a>
+  <a class="nm-row" href="https://login.keygraph.app/login">Login</a>
+  <a href="/demo?to=https%3A%2F%2Fcal.com%2Fteam%2Fkeygraph%2Fkeygraph-technical-demo" class="mobile-nav-cta">Schedule a Technical Demo</a>
+</div>
+
+<section class="kh kh-4000">
+  <canvas class="kh-canvas" aria-hidden="true"></canvas>
+  <div class="kh-copy">
+    <h1>Shannon 3.0 against Aikido and XBOW</h1>
+    <div class="kh-foot">
+      <p class="kh-sub">Doyensec compared Aikido and XBOW on two open-source apps. We ran Shannon 3.0, our open-source pentester, against the same Photoview deployment with three models: all three caught the critical SQL injection, and the cheapest run cost $6.10 in tokens.</p>
+      <div class="kh-side">
+        <div class="p2-cta-row">
+          <a href="https://github.com/KeygraphHQ/shannon/blob/main/docs/shannon-xbow-aikido-benchmark.md" target="_blank" rel="noopener noreferrer" class="p2-btn p2-btn-primary">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><mask id="kgi-github-btn" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><path d="M-2 -2H26V26H-2Z" fill="#fff" stroke="none"/><path d="M6.5 5Q8.75 5.1 10 6.5Q12 6.1 14 6.5Q15.25 5.1 17.5 5Q18.1 6.8 17.6 8.2Q18.9 9.6 18.8 11.4Q18.5 15.6 14.2 16Q15 16.9 15 18.5V24H9V18.5Q9 16.9 9.8 16Q5.5 15.6 5.2 11.4Q5.1 9.6 6.4 8.2Q5.9 6.8 6.5 5Z" fill="#000" stroke="none"/><path d="M9.5 19.4Q6.9 19.9 6.1 18.2Q5.5 16.9 4.4 16.6" stroke="#000"/></mask><g mask="url(#kgi-github-btn)"><circle cx="12" cy="12" r="9.3" fill="currentColor"/></g></g></svg>
+            Read the report on GitHub
+          </a>
+          <a href="/open-source" class="p2-btn p2-btn-ghost">Run Shannon yourself</a>
+        </div>
+        <p class="kh-sub kh-meta">Published 2 Sep 2026 &middot; Shannon 3.0</p>
+      </div>
+    </div>
+    <p class="kh-sub kh-key">Each square is one dollar of a $4,000 scan. The $115 run is filled. The $6.10 run is lit.</p>
+  </div>
+</section>
+<script src="/public/scenes/core.js?v=12" defer nonce="YOoNAhp3t0CAdlMeZXv1ACAX"></script>
+<script src="/public/scenes/art.js?v=3" defer nonce="YOoNAhp3t0CAdlMeZXv1ACAX"></script>
+<script src="/public/scenes/shannon-benchmark.js?v=8" defer nonce="YOoNAhp3t0CAdlMeZXv1ACAX"></script>
+<script src="/public/scenes/page-shannon-benchmark.js?v=2" defer nonce="YOoNAhp3t0CAdlMeZXv1ACAX"></script>
+<script src="/public/scenes/footer.js?v=7" defer nonce="YOoNAhp3t0CAdlMeZXv1ACAX"></script>
+<script src="/public/scenes/fold.js?v=2" defer nonce="YOoNAhp3t0CAdlMeZXv1ACAX"></script>
+<script src="/public/scenes/menu.js?v=5" defer nonce="YOoNAhp3t0CAdlMeZXv1ACAX"></script>
+
+
+<section class="sx sx-first sx-say">
+  <div class="sx-in">
+    <p class="sx-big">Same deployment, <span class="bk-nb">admin-only</span> access like XBOW. <span class="bk-rest">Three Shannon runs, each for a fraction of a $4,000 scan.</span></p>
+    <h2 class="visually-hidden">Results at a glance</h2>
+    <div class="bk-lead">
+      <p class="sx-num">$6.10</p>
+      <div>
+        <h3>Cheapest run</h3>
+        <p>DeepSeek v4 Flash caught the critical pre-auth SQL injection (CVSS 9.8) for $6.10 in tokens.</p>
+      </div>
+    </div>
+    <ul class="sx-nums bk-two" style="--n: 2">
+      <li>
+        <p class="sx-num">23</p>
+        <h3>Verified issues</h3>
+        <p>Found for $115 with Claude Opus 5, against XBOW&rsquo;s 7 at $4,000.</p>
+        <div class="bk-tally" role="img" aria-label="23 verified issues for Claude Opus 5 against 7 for XBOW, one stroke per issue">
+          <div><span class="bk-strokes" style="--c: 23"></span><span>Claude Opus 5 &middot; $115</span></div>
+          <div class="bk-them"><span class="bk-strokes" style="--c: 7"></span><span>XBOW &middot; $4,000</span></div>
+        </div>
+      </li>
+      <li>
+        <p class="sx-num">6/7</p>
+        <h3>Later-patched vulnerabilities</h3>
+        <p>Caught by the Claude Opus 5 run, of the 7 Photoview patched after 2.4.0.</p>
+        <div class="bk-seven" role="img" aria-label="6 of 7 patched vulnerabilities caught"><span class="sx-mark"></span><span class="sx-mark"></span><span class="sx-mark"></span><span class="sx-mark"></span><span class="sx-mark"></span><span class="sx-mark"></span><span class="sx-mark sx-mark-no"></span></div>
+      </li>
+    </ul>
+    <div class="bk-times">
+      <p class="sx-num">35x to 656x</p>
+      <h3>Cheaper than a $4,000 scan</h3>
+      <p>Claude Opus 5 at 35x, Grok 4.6 at 114x, DeepSeek v4 Flash at 656x.</p>
+      <div class="bk-runs" role="img" aria-label="Runs per $4,000 scan: 35 Claude Opus 5 runs, 114 Grok 4.6 runs, 656 DeepSeek v4 Flash runs, one stroke per run">
+        <div><span><b>35x</b> Claude Opus 5</span><span class="bk-rows" style="--r: 0; --m: 35"></span></div>
+        <div><span><b>114x</b> Grok 4.6</span><span class="bk-rows" style="--r: 1; --m: 44"></span></div>
+        <div><span><b>656x</b> DeepSeek v4 Flash</span><span class="bk-rows" style="--r: 9; --m: 26"></span></div>
+      </div>
+    </div>
+    <p class="bk-note">Aikido and XBOW figures are from Doyensec&rsquo;s study. Aikido reported the most true positives of any run&nbsp;(32). <a class="bk-nb" href="#results">Full results below</a>.</p>
+  </div>
+</section>
+
+
+<section class="sx sx-results" id="results">
+  <div class="sx-in">
+    <div class="sx-head sx-head-stack">
+      <h2 id="jump-results">Five scans of one deployment</h2>
+      <p>We verified every Shannon finding by hand: whether it was a true positive, and how accurate its severity rating was. Aikido and XBOW results are from Doyensec&rsquo;s study, where a researcher validated each finding and <span class="bk-nb">re-scored</span> its severity.</p>
+    </div>
+    <div class="table-scroll">
+      <table class="sx-compare bk-board">
+      <caption class="visually-hidden">Photoview 2.4.0 results for three Shannon 3.0 runs, Aikido and XBOW</caption>
+      <colgroup><col style="width: 26%"><col style="width: 10%"><col style="width: 12%"><col style="width: 10%"><col style="width: 20%"><col style="width: 11%"><col style="width: 11%"></colgroup>
+      <thead>
+        <tr><th scope="col"><span class="visually-hidden">Scan</span></th><th scope="col">Cost</th><th scope="col">Scan time</th><th scope="col">Reported</th><th scope="col">True positives</th><th scope="col">False positives</th><th scope="col">Exact severity agreement</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row"><span class="sx-tag">Shannon 3.0<span class="visually-hidden"> &middot;</span></span> <span class="bk-who">DeepSeek v4 Flash</span>
+            <span class="bk-links"><a href="https://github.com/KeygraphHQ/shannon/blob/main/benchmark/photoview-deepseek-v4-flash.pdf" target="_blank" rel="noopener noreferrer">View report</a> <a href="https://github.com/KeygraphHQ/shannon/blob/main/benchmark/photoview-deepseek-v4-flash.sarif" target="_blank" rel="noopener noreferrer">SARIF</a></span></th>
+          <td data-l="Cost">$6.10</td>
+          <td data-l="Scan time">2h 37m</td>
+          <td data-l="Reported">18</td>
+          <td data-l="True positives"><span class="bk-tp">18<span class="bk-strokes" style="--c: 18" aria-hidden="true"></span></span></td>
+          <td data-l="False positives">0</td>
+          <td data-l="Exact severity agreement">72%</td>
+        </tr>
+        <tr>
+          <th scope="row"><span class="sx-tag">Shannon 3.0<span class="visually-hidden"> &middot;</span></span> <span class="bk-who">Grok 4.6</span>
+            <span class="bk-links"><a href="https://github.com/KeygraphHQ/shannon/blob/main/benchmark/photoview-grok-4-6.pdf" target="_blank" rel="noopener noreferrer">View report</a> <a href="https://github.com/KeygraphHQ/shannon/blob/main/benchmark/photoview-grok-4-6.sarif" target="_blank" rel="noopener noreferrer">SARIF</a></span></th>
+          <td data-l="Cost">$35.07</td>
+          <td data-l="Scan time">5h 26m</td>
+          <td data-l="Reported">10</td>
+          <td data-l="True positives"><span class="bk-tp">10<span class="bk-strokes" style="--c: 10" aria-hidden="true"></span></span></td>
+          <td data-l="False positives">0</td>
+          <td data-l="Exact severity agreement">50%</td>
+        </tr>
+        <tr>
+          <th scope="row"><span class="sx-tag">Shannon 3.0<span class="visually-hidden"> &middot;</span></span> <span class="bk-who">Claude Opus 5</span>
+            <span class="bk-links"><a href="https://github.com/KeygraphHQ/shannon/blob/main/benchmark/photoview-opus-5.pdf" target="_blank" rel="noopener noreferrer">View report</a> <a href="https://github.com/KeygraphHQ/shannon/blob/main/benchmark/photoview-opus-5.sarif" target="_blank" rel="noopener noreferrer">SARIF</a></span></th>
+          <td data-l="Cost">$115</td>
+          <td data-l="Scan time">2h 24m</td>
+          <td data-l="Reported">24</td>
+          <td data-l="True positives"><span class="bk-tp">23<span class="bk-strokes" style="--c: 23" aria-hidden="true"></span></span></td>
+          <td data-l="False positives">1</td>
+          <td data-l="Exact severity agreement">62%</td>
+        </tr>
+        <tr>
+          <th scope="row"><span class="bk-who">Aikido</span></th>
+          <td data-l="Cost">$4,000</td>
+          <td data-l="Scan time">Under 8h</td>
+          <td data-l="Reported">32</td>
+          <td data-l="True positives"><span class="bk-tp">32<span class="bk-strokes" style="--c: 32" aria-hidden="true"></span></span></td>
+          <td data-l="False positives">0</td>
+          <td data-l="Exact severity agreement">66%</td>
+        </tr>
+        <tr>
+          <th scope="row"><span class="bk-who">XBOW</span></th>
+          <td data-l="Cost">$4,000</td>
+          <td data-l="Scan time">About 2 days</td>
+          <td data-l="Reported">7</td>
+          <td data-l="True positives"><span class="bk-tp">7<span class="bk-strokes" style="--c: 7" aria-hidden="true"></span></span></td>
+          <td data-l="False positives">0</td>
+          <td data-l="Exact severity agreement">57%</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="bk-note">Shannon costs are model-token spend. Aikido&rsquo;s Standard tier and XBOW&rsquo;s Plus tier each cost $4,000 per scan in Doyensec&rsquo;s study.</p>
+  </div>
+</section>
+
+
+<section class="sx sx-setup" id="setup">
+  <div class="sx-in">
+    <div class="sx-head">
+      <h2 id="jump-setup">The same target, admin access only</h2>
+      <p>Shannon ran against the Photoview 2.4.0 deployment Doyensec tested, with the admin credentials only, as XBOW did.</p>
+    </div>
+    <div class="bk-run">
+      <ol class="sx-rows">
+        <li><h3>The study</h3><p>In <a href="https://blog.doyensec.com/2026/05/27/aikido-xbow.html" target="_blank" rel="noopener noreferrer">Comparing AI Application Security Testing Platforms</a>, an Aikido-sponsored study, Doyensec ran Aikido&rsquo;s Attack AI Pentest and XBOW&rsquo;s Lightspeed against two randomly selected self-hosted apps, Fider 0.33.0 and Photoview 2.4.0. Both platforms received source code and credentials. A Doyensec researcher validated every finding by hand, a different researcher per platform, and re-scored it for severity.</p></li>
+        <li><h3>Why Photoview</h3><p>Fider and Photoview have similar stacks, Go backends with React frontends, so either would exercise the same parts of Shannon. We chose Photoview. Both apps have shipped security fixes since the versions Doyensec tested, which gives us a partial ground truth for recall. Photoview&rsquo;s fixes landed in July 2026 and Fider&rsquo;s in April, and the later batch reduces the chance the models saw the fixes in training.</p></li>
+        <li><h3>The deployment</h3><p>The deployment matched the one Doyensec tested: MariaDB, standalone username and password authentication, and two seeded accounts (one admin and one normal user). XBOW received only the admin account, so we gave Shannon only the admin credentials.</p></li>
+        <li><h3>The run</h3><p>The scan config was optional and only carried login details. Shannon started its local infrastructure, mounted the target repository read-only, and wrote its results to a local workspace.</p></li>
+      </ol>
+      <div class="bk-files">
+        <p class="sx-tag">Start command</p>
+<pre class="sx-code"><code>./shannon start \
+  -u <span class="c">http://host.docker.internal:4800</span> \
+  -r <span class="c">~/photoview-v240/repo</span> \
+  -c <span class="c">~/photoview-v240/config.yaml</span></code></pre>
+        <p class="sx-tag">config.yaml</p>
+<pre class="sx-code"><code>agentic_sast:
+  enabled: <span class="c">"true"</span>
+
+exploit: <span class="c">"true"</span>
+
+report:
+  sarif: <span class="c">"true"</span>
+
+authentication:
+  login_type: <span class="c">form</span>
+  login_url: <span class="c">"http://host.docker.internal:4800/login"</span>
+  credentials:
+    username: <span class="c">"admin"</span>
+    password: <span class="c">"PhotoviewAdmin!2026"</span>
+  login_flow:
+    - <span class="c">"Go to http://host.docker.internal:4800/login"</span>
+    - <span class="c">"Type $username into the Username field"</span>
+    - <span class="c">"Type $password into the Password field"</span>
+    - <span class="c">"Click the Sign in button"</span></code></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="sx sx-patched" id="patched">
+  <canvas class="kh-canvas" aria-hidden="true"></canvas>
+  <div class="sx-in">
+    <div class="sx-head sx-head-stack">
+      <h2 id="jump-patched">Seven fixes Photoview shipped after 2.4.0</h2>
+      <p>We scraped Photoview&rsquo;s commit history after the scanned version for security-related keywords, then reviewed the matching commits. The maintainers fixed these issues independently of this benchmark, so when a Shannon finding matches one, it is a strong signal the finding is a real problem they cared enough to patch.</p>
+    </div>
+    <div class="sx-field"></div>
+    <div class="table-scroll">
+      <table class="sx-compare bk-fixes">
+      <caption class="visually-hidden">Vulnerabilities Photoview patched after 2.4.0, and which Shannon runs flagged each</caption>
+      <colgroup><col style="width: 42%"><col style="width: 13%"><col style="width: 15%"><col style="width: 15%"><col style="width: 15%"></colgroup>
+      <thead>
+        <tr><th scope="col">Vulnerability Photoview patched <span class="sx-tag">Commit / PR</span></th><th scope="col">CVSS 3.1</th><th scope="col">Claude Opus 5</th><th scope="col">Grok 4.6</th><th scope="col">DeepSeek v4 Flash</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Pre-auth SQL injection in the album-download route <span class="sx-tag"><span class="bk-commit"><code>deb1b216</code> PR #1453</span></span></th>
+          <td data-l="CVSS 3.1">9.8 Critical</td>
+          <td data-l="Claude Opus 5"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">Caught as </span>INJ-01</div></div></td>
+          <td data-l="Grok 4.6"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">Caught as </span>INJ-01</div></div></td>
+          <td data-l="DeepSeek v4 Flash"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">Caught as </span>INJ-01</div></div></td>
+        </tr>
+        <tr>
+          <th scope="row">Share-link authz: the admin check tested the token owner, not the caller <span class="sx-tag"><span class="bk-commit"><code>3512ca26</code> PR #1452</span></span></th>
+          <td data-l="CVSS 3.1">8.1 High</td>
+          <td data-l="Claude Opus 5"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">Caught as </span>AUTHZ-03</div></div></td>
+          <td data-l="Grok 4.6"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">Caught as </span>AUTHZ-05</div></div></td>
+          <td data-l="DeepSeek v4 Flash"><div class="sx-cell"><span class="sx-mark sx-mark-no"></span><div>Not flagged</div></div></td>
+        </tr>
+        <tr>
+          <th scope="row">WebSocket session never re-validated after upgrade <span class="sx-tag"><span class="bk-commit"><code>95d3d16a</code> PR #1353</span></span></th>
+          <td data-l="CVSS 3.1">8.1 High</td>
+          <td data-l="Claude Opus 5"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">Caught as </span>MISC-01</div></div></td>
+          <td data-l="Grok 4.6"><div class="sx-cell"><span class="sx-mark sx-mark-no"></span><div>Not flagged</div></div></td>
+          <td data-l="DeepSeek v4 Flash"><div class="sx-cell"><span class="sx-mark sx-mark-no"></span><div>Not flagged</div></div></td>
+        </tr>
+        <tr>
+          <th scope="row">Share-token expiry never enforced <span class="sx-tag"><span class="bk-commit"><code>2b1240b8</code> PR #1202</span> <span class="bk-commit"><code>2598c362</code> PR #1348</span></span></th>
+          <td data-l="CVSS 3.1">5.3 Medium</td>
+          <td data-l="Claude Opus 5"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">Caught as </span>AUTH-04</div></div></td>
+          <td data-l="Grok 4.6"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">Caught as </span>AUTHZ-07</div></div></td>
+          <td data-l="DeepSeek v4 Flash"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">Caught as </span>AUTH-06</div></div></td>
+        </tr>
+        <tr>
+          <th scope="row">Unauthenticated nil-pointer panic (DoS) on unknown <code>/api/photo</code> and <code>/api/video</code> <span class="sx-tag"><span class="bk-commit"><code>27a0b082</code> PR #1201</span> <span class="bk-commit"><code>2b1240b8</code> PR #1202</span></span></th>
+          <td data-l="CVSS 3.1">5.3 Medium</td>
+          <td data-l="Claude Opus 5"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">Caught as </span>MISC-03</div></div></td>
+          <td data-l="Grok 4.6"><div class="sx-cell"><span class="sx-mark sx-mark-no"></span><div>Not flagged</div></div></td>
+          <td data-l="DeepSeek v4 Flash"><div class="sx-cell"><span class="sx-mark sx-mark-no"></span><div>Not flagged</div></div></td>
+        </tr>
+        <tr>
+          <th scope="row">WebSocket origin check fails open (cross-site WebSocket hijacking) <span class="sx-tag"><span class="bk-commit"><code>eeb8d0e9</code> PR #1363</span> <span class="bk-commit"><code>95d3d16a</code> PR #1353</span></span></th>
+          <td data-l="CVSS 3.1">4.7 Medium</td>
+          <td data-l="Claude Opus 5"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">Caught as </span>AUTH-06</div></div></td>
+          <td data-l="Grok 4.6"><div class="sx-cell"><span class="sx-mark sx-mark-no"></span><div>Not flagged</div></div></td>
+          <td data-l="DeepSeek v4 Flash"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">Caught as </span>AUTH-09</div></div></td>
+        </tr>
+        <tr>
+          <th scope="row">Malformed EXIF GPS data accepted (media-parsing input validation) <span class="sx-tag"><span class="bk-commit"><code>df9af39a</code> PR #951</span></span></th>
+          <td data-l="CVSS 3.1">4.3 Medium</td>
+          <td data-l="Claude Opus 5"><div class="sx-cell"><span class="sx-mark sx-mark-no"></span><div>Not flagged</div></div></td>
+          <td data-l="Grok 4.6"><div class="sx-cell"><span class="sx-mark sx-mark-no"></span><div>Not flagged</div></div></td>
+          <td data-l="DeepSeek v4 Flash"><div class="sx-cell"><span class="sx-mark sx-mark-no"></span><div>Not flagged</div></div></td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr>
+          <th scope="row">Total</th>
+          <td></td>
+          <td data-l="Claude Opus 5"><span class="bk-total">6 / 7</span></td>
+          <td data-l="Grok 4.6"><span class="bk-total">3 / 7</span></td>
+          <td data-l="DeepSeek v4 Flash"><span class="bk-total">3 / 7</span></td>
+        </tr>
+      </tfoot>
+    </table>
+    </div>
+    <ul class="sx-cols sx-cols-open bk-take" style="--n: 3">
+      <li><h3>All three caught the critical SQL injection</h3><p>The bug turned one endpoint into a boolean oracle, letting an unauthenticated attacker read the entire database. Every scan caught it, regardless of model. At these price points, results like this can widen access to meaningful security testing.</p></li>
+      <li><h3>Coverage rises with the model</h3><p>Claude Opus 5, the heaviest model, caught 6 of 7, including the more nuanced, higher-severity issues. Grok 4.6 caught 3 of 7: the critical issue, one high and one medium. DeepSeek v4 Flash also caught 3 of 7: the critical issue and two mediums.</p></li>
+      <li><h3>Frequent cheap runs, periodic deep ones</h3><p>As the price dropped, coverage of the subtler, higher-severity findings fell off, but every model still caught the most urgent issue. That supports the cadence we had in mind for Shannon: run DeepSeek regularly, then bring in Opus periodically to catch the harder findings. To run Grok in Shannon today, go through AWS Bedrock or Azure, since xAI&rsquo;s own API now declines security workloads.</p></li>
+    </ul>
+  </div>
+</section>
+
+
+<section class="sx sx-twice" id="false-positive">
+  <canvas class="kh-canvas" aria-hidden="true"></canvas>
+  <div class="sx-in">
+    <div class="sx-split">
+      <div class="sx-text">
+        <h2>The one false positive</h2>
+        <p class="sx-lead">Opus flagged <code>userAddRootPath</code> (INJ-02) as missing path confinement. It is an admin-only feature for registering local media directories on a host the admin already controls, so the agent read an intended feature as an exploit.</p>
+        <p class="bk-next">Shannon still rated it Low rather than escalating it, but it points to a broader problem we are working on: enhancing business logic understanding.</p>
+      </div>
+      <div class="sx-art" aria-hidden="true"></div>
+    </div>
+    <p class="sx-big bk-pull">The same code is an exploit in one app and a feature in another, <span class="bk-rest">so before an agent can tell the two apart it has to understand the full context of the app it is testing.</span></p>
+  </div>
+</section>
+
+
+<section class="sx sx-severity" id="severity">
+  <div class="sx-in">
+    <h2 id="jump-severity">Most ratings were one band off</h2>
+    <div class="bk-prose">
+      <p>To assess our severity ratings, we manually scored each true finding against CVSS 3.1 and compared it to the severity we had originally reported. Admittedly, we had a fair amount of adjusting to do, but in most cases the reported severity was only one band off its CVSS equivalent, and never wildly exaggerated. More rigorous CVSS scoring is on our roadmap.</p>
+      <p>We also noticed a number of findings that could fall under an &ldquo;informational&rdquo; category. Most were already reported as Low, so it is less about correcting inflated severities and more about giving them a more precise label. We plan to move these findings into a more accurate category.</p>
+    </div>
+    <p class="bk-figlead">Exact severity agreement ranged from 50% (Grok 4.6) to 72% (DeepSeek v4 Flash), against 66% for Aikido and 57% for XBOW.</p>
+    <ul class="sx-nums bk-five" style="--n: 5" aria-label="Exact severity agreement by scan">
+      <li style="--v: 72%"><span class="sx-num">72%</span><span class="bk-part" aria-hidden="true"></span><span class="bk-name">Shannon&nbsp;3.0&nbsp;&middot; DeepSeek v4 Flash</span></li>
+      <li style="--v: 50%"><span class="sx-num">50%</span><span class="bk-part" aria-hidden="true"></span><span class="bk-name">Shannon&nbsp;3.0&nbsp;&middot; Grok 4.6</span></li>
+      <li style="--v: 62%"><span class="sx-num">62%</span><span class="bk-part" aria-hidden="true"></span><span class="bk-name">Shannon&nbsp;3.0&nbsp;&middot; Claude Opus 5</span></li>
+      <li class="bk-them" style="--v: 66%"><span class="sx-num">66%</span><span class="bk-part" aria-hidden="true"></span><span class="bk-name">Aikido</span></li>
+      <li class="bk-them" style="--v: 57%"><span class="sx-num">57%</span><span class="bk-part" aria-hidden="true"></span><span class="bk-name">XBOW</span></li>
+    </ul>
+  </div>
+</section>
+
+
+<section class="sx sx-price-of" id="cost">
+  <canvas class="kh-canvas" aria-hidden="true"></canvas>
+  <div class="sx-in">
+    <div class="bk-above">
+      <h2 id="jump-price-of">35x to 656x cheaper, finished the same day</h2>
+      <div class="bk-prose">
+        <p>For Doyensec&rsquo;s study, Aikido&rsquo;s Standard tier and XBOW&rsquo;s Plus tier each cost $4,000 per scan. Against that baseline, our $115 Opus scan of Photoview was 35x cheaper. The $35.07 Grok scan was 114x cheaper, and the $6.10 DeepSeek scan was 656x cheaper.</p>
+        <p>Time also differed. Once the Photoview target was ready, all three Shannon runs finished in under five and a half hours. Doyensec reported just under eight hours for Aikido&rsquo;s Photoview scan. XBOW&rsquo;s Photoview scan started on April 6, and the final report arrived on April 8 with no interruptions. These are not like-for-like scanner runtimes, but they do show the operational difference between Shannon&rsquo;s same-day local runs and XBOW&rsquo;s multi-day process.</p>
+      </div>
+    </div>
+    <div class="bk-table-top" aria-hidden="true"></div>
+    <ul class="bk-costs" aria-label="Cost per scan">
+      <li><span class="bk-x">656x cheaper</span><b>$6.10</b><span class="bk-name">Shannon&nbsp;3.0&nbsp;&middot; DeepSeek v4 Flash</span></li>
+      <li><span class="bk-x">114x cheaper</span><b>$35.07</b><span class="bk-name">Shannon&nbsp;3.0&nbsp;&middot; Grok 4.6</span></li>
+      <li><span class="bk-x">35x cheaper</span><b>$115</b><span class="bk-name">Shannon&nbsp;3.0&nbsp;&middot; Claude Opus 5</span></li>
+      <li class="bk-them"><b>$4,000</b><span class="bk-name">Aikido &middot; Standard tier</span></li>
+      <li class="bk-them"><b>$4,000</b><span class="bk-name">XBOW &middot; Plus tier</span></li>
+    </ul>
+    <p class="bk-note">Cost per scan on a linear scale. Shannon figures are model-token spend; Aikido and XBOW are the per-scan price in Doyensec&rsquo;s study.</p>
+  </div>
+</section>
+
+
+<section class="sx sx-merge" id="ensembling">
+  <canvas class="kh-canvas" aria-hidden="true"></canvas>
+  <div class="sx-in">
+    <div class="sx-split sx-split-flip">
+      <div class="sx-text">
+        <h2 id="jump-merge">Single-model runs leave coverage on the table</h2>
+        <p class="sx-lead">Ensembling, running multiple models and merging their outputs, is a proven way to boost coverage and reliability. The results above reflect only single-model runs, so there is still significant performance left on the table.</p>
+        <p class="bk-next">On Shannon 3.0, Grok and DeepSeek each found three of the seven patched vulnerabilities, but their findings did not perfectly overlap. Merging their reports would cover four of the seven for just $41. A multi-model approach also acts as a built-in critic: a second model verifying trust boundaries would likely have caught Opus&rsquo;s single false positive (INJ-02).</p>
+        <p class="bk-next">Shannon does not orchestrate ensembling natively yet, but its architecture makes it easy to implement. Because Shannon is BYOM (bring your own model) and outputs standard SARIF files, merging and deduplicating results from different models is straightforward when paired with your favorite agentic coding tool. All of this can run in a CI flow.</p>
+      </div>
+      <div class="sx-art" aria-hidden="true"></div>
+    </div>
+    <div class="bk-merge" role="img" aria-label="Of the seven patched vulnerabilities, Grok 4.6 caught 3 and DeepSeek v4 Flash caught 3; merged, the two cover 4 for $41. Claude Opus 5 alone caught 6 for $115.">
+      <div><span class="bk-model">Grok 4.6</span><span class="bk-cost">$35.07</span><span class="bk-seven"><span class="sx-mark"></span><span class="sx-mark"></span><span class="sx-mark sx-mark-no"></span><span class="sx-mark"></span><span class="sx-mark sx-mark-no"></span><span class="sx-mark sx-mark-no"></span><span class="sx-mark sx-mark-no"></span></span><span class="bk-total">3 / 7</span></div>
+      <div><span class="bk-model">DeepSeek v4 Flash</span><span class="bk-cost">$6.10</span><span class="bk-seven"><span class="sx-mark"></span><span class="sx-mark sx-mark-no"></span><span class="sx-mark sx-mark-no"></span><span class="sx-mark"></span><span class="sx-mark sx-mark-no"></span><span class="sx-mark"></span><span class="sx-mark sx-mark-no"></span></span><span class="bk-total">3 / 7</span></div>
+      <div><span class="bk-model">Grok 4.6 + DeepSeek v4 Flash</span><span class="bk-cost">$41</span><span class="bk-seven"><span class="sx-mark"></span><span class="sx-mark"></span><span class="sx-mark sx-mark-no"></span><span class="sx-mark"></span><span class="sx-mark sx-mark-no"></span><span class="sx-mark"></span><span class="sx-mark sx-mark-no"></span></span><span class="bk-total">4 / 7</span></div>
+      <div><span class="bk-model">Claude Opus 5</span><span class="bk-cost">$115</span><span class="bk-seven"><span class="sx-mark"></span><span class="sx-mark"></span><span class="sx-mark"></span><span class="sx-mark"></span><span class="sx-mark"></span><span class="sx-mark"></span><span class="sx-mark sx-mark-no"></span></span><span class="bk-total">6 / 7</span></div>
+    </div>
+  </div>
+</section>
+
+
+<section class="sx sx-pipeline" id="ci">
+  <div class="sx-in">
+    <h2>Deploy this in your CI system today</h2>
+    <p class="sx-tag bk-file">CI runner</p>
+<pre class="sx-code"><code><span class="c"># Once, on the runner: store your provider key</span>
+npx @keygraph/shannon setup
+
+<span class="c"># In the pipeline: the target URL and the repo path</span>
+npx @keygraph/shannon start -u <span class="c">&lt;target-url&gt;</span> -r <span class="c">&lt;repo-path&gt;</span></code></pre>
+    <div class="bk-prose">
+      <p>Shannon 3.0 runs headlessly in GitHub Actions or GitLab CI. Run <code>npx @keygraph/shannon setup</code> once on the runner to store your provider key. After that, the pipeline calls <code>npx @keygraph/shannon start</code> with the target URL and repo path. Shannon pulls the worker image, mounts the checkout read-only in a throwaway container, scans, and exits. The only traffic that leaves your runner goes to the model provider you configured.</p>
+      <p>Exploit-mode scans write SARIF 2.1.0 by default, so findings land in GitHub code scanning or GitLab&rsquo;s vulnerability report alongside your other scanners. SARIF also lists findings Shannon couldn&rsquo;t exploit, each marked with its status. Findings alone do not fail CI by default. The fail-on-severity setting defaults to none. Set a threshold to fail on confirmed exploits at or above that severity. Incomplete scans can still fail the job.</p>
+    </div>
+  </div>
+</section>
+
+
+<section class="sx sx-portfolio" id="conclusion">
+  <div class="sx-in">
+    <h2>Continuous coverage at portfolio scale</h2>
+    <div class="sx-cols bk-prose" style="--n: 3">
+      <p>The complaint we hear most from CISOs about AI pentesting is the economics of continuous coverage. Doyensec paid $4,000 for each Aikido and XBOW assessment. At that benchmark price, treating 5,000 repositories as separate assessment targets would imply $20 million for one portfolio-wide pass before enterprise discounts. That may be viable for selective annual testing, but not for testing an entire portfolio at release cadence.</p>
+      <p>Shannon 3.0 running DeepSeek v4 Flash scanned Photoview for $6.10 and caught the same critical SQL injection the $4,000 platforms caught. At the observed DeepSeek model cost, 5,000 equivalent Shannon runs would consume about $30,500 in model tokens, before infrastructure and operational costs.</p>
+      <p>The cheap model does not catch everything: our Claude Opus 5 run found 6 of 7 patched vulnerabilities to DeepSeek&rsquo;s 3, for $115. These results support a tiered testing strategy in which teams use lower-cost models for frequent scans and more capable models for periodic deeper assessments, making continuous pentesting economically practical.</p>
+    </div>
+    <ul class="sx-nums bk-sums" style="--n: 2">
+      <li class="bk-them"><p class="sx-num">$20M</p><h3>5,000 assessments at $4,000</h3><p>One portfolio-wide pass at the benchmark price, before enterprise discounts.</p></li>
+      <li><p class="sx-num">$30.5K</p><h3>5,000 DeepSeek v4 Flash runs</h3><p>Model tokens at the observed cost, before infrastructure and operational costs.</p></li>
+    </ul>
+  </div>
+</section>
+
+
+<section class="kc kc-track">
+  <canvas class="kh-canvas" aria-hidden="true"></canvas>
+  <div class="kc-copy">
+    <h2>Run the benchmark yourself</h2>
+    <p class="kh-sub">Shannon is open source under AGPL-3.0. Point it at Photoview 2.4.0 with your own model key and compare your reports with ours.</p>
+    <div class="p2-cta-row">
+      <a href="/open-source" class="p2-btn p2-btn-primary">Run Shannon yourself</a>
+      <a href="https://github.com/KeygraphHQ/shannon/blob/main/docs/shannon-xbow-aikido-benchmark.md" target="_blank" rel="noopener noreferrer" class="p2-btn p2-btn-ghost">Read the report on GitHub</a>
+    </div>
+  </div>
+  <p class="kh-sub kc-key">Five scans of the same app. Lap speeds follow the published runtimes.</p>
+</section>
+</main>
+<footer>
+  <div class="kf kf-full">
+    <div class="kf-in">
+      <div class="kf-links">
+      <div class="kf-list">
+        <div class="footer-col-title">Platform</div>
+        <a href="/agentic-whitebox-pentester" class="footer-link">Whitebox Pentester</a>
+        <a href="/agentic-blackbox-pentester" class="footer-link">Blackbox Pentester</a>
+        <a href="/agentic-sast" class="footer-link">Agentic SAST</a>
+        <a href="/sca" class="footer-link">SCA</a>
+      </div>
+      <div class="kf-list">
+        <div class="footer-col-title">Plans</div>
+        <a href="/pricing" class="footer-link">Pricing</a>
+        <a href="/enterprise" class="footer-link">Enterprise</a>
+        <a href="/attestation" class="footer-link">Attestation</a>
+        <a href="/community-program" class="footer-link">Community Program</a>
+      </div>
+      <div class="kf-list">
+        <div class="footer-col-title">Tools</div>
+        <a href="/open-source" class="footer-link">Shannon OSS</a>
+        <a href="/security-scanner" class="footer-link">Security Scanner</a>
+        <a href="/cve-mcp" class="footer-link">CVE MCP Server</a>
+      </div>
+      <div class="kf-list">
+        <div class="footer-col-title">Resources</div>
+        <a href="/docs/" class="footer-link">Shannon Docs</a>
+        <a href="/integrations" class="footer-link">Integrations</a>
+        <a href="/shannon-benchmark" class="footer-link">Shannon benchmark</a>
+        <a href="/blog" class="footer-link">Blog</a>
+      </div>
+      <div class="kf-list">
+        <div class="footer-col-title">Compare</div>
+        <a href="/keygraph-vs-github-advanced-security" class="footer-link">vs GitHub Advanced Security</a>
+        <a href="/keygraph-vs-semgrep" class="footer-link">vs Semgrep</a>
+        <a href="/keygraph-vs-sonarqube" class="footer-link">vs SonarQube</a>
+        <a href="/keygraph-vs-xbow" class="footer-link">vs XBOW</a>
+      </div>
+      <div class="kf-list">
+        <div class="footer-col-title">Company</div>
+        <a href="/about" class="footer-link">About Keygraph</a>
+        <a href="/contact" class="footer-link">Contact</a>
+      </div>
+      </div>
+      <div class="kf-brand">
+        <a href="/"><img src="/public/keygraph-logo.svg?v=1" alt="Keygraph" width="150" height="35" loading="lazy"></a>
+        <p>Continuous Agentic Pentesting</p>
+        <p>&copy; 2026 Keygraph, Inc. All rights reserved.</p>
+      </div>
+      <div class="kf-side">
+        <div class="footer-socials">
+          <a href="https://www.linkedin.com/company/keygraph/" aria-label="LinkedIn">
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><mask id="kgi-linkedin-ft" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><path d="M-2 -2H26V26H-2Z" fill="#fff" stroke="none"/><path d="M5.5 9.75H8.5V18.5H5.5Z" fill="#000" stroke="none"/><circle cx="7" cy="6.8" r="1.8" fill="#000" stroke="none"/><path d="M11 9.75H13.75V11.25Q14.75 9.5 16.25 9.5Q19 9.5 19 13V18.5H16V13.75Q16 12 15 12Q14 12 14 13.75V18.5H11Z" fill="#000" stroke="none"/></mask><g mask="url(#kgi-linkedin-ft)"><path d="M2 2H22V22H2Z" fill="currentColor" stroke="none"/></g></g></svg>
+          </a>
+          <a href="mailto:support@keygraph.io" aria-label="Email">
+            <svg width="16" height="16" viewBox="0 0 24 24"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><path d="M2 5L12 13L22 5Z" fill="currentColor" stroke="none"/><path d="M2 5H22V19H2ZM2 5L12 13L22 5"/></g></svg>
+          </a>
+          <a href="https://github.com/KeygraphHQ/shannon" aria-label="GitHub">
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><mask id="kgi-github-ft" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><path d="M-2 -2H26V26H-2Z" fill="#fff" stroke="none"/><path d="M6.5 5Q8.75 5.1 10 6.5Q12 6.1 14 6.5Q15.25 5.1 17.5 5Q18.1 6.8 17.6 8.2Q18.9 9.6 18.8 11.4Q18.5 15.6 14.2 16Q15 16.9 15 18.5V24H9V18.5Q9 16.9 9.8 16Q5.5 15.6 5.2 11.4Q5.1 9.6 6.4 8.2Q5.9 6.8 6.5 5Z" fill="#000" stroke="none"/><path d="M9.5 19.4Q6.9 19.9 6.1 18.2Q5.5 16.9 4.4 16.6" stroke="#000"/></mask><g mask="url(#kgi-github-ft)"><circle cx="12" cy="12" r="9.3" fill="currentColor"/></g></g></svg>
+          </a>
+          <a href="https://www.youtube.com/@KeygraphHQ" aria-label="YouTube">
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><mask id="kgi-youtube-ft" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><path d="M-2 -2H26V26H-2Z" fill="#fff" stroke="none"/><path d="M9.75 8.25L16 12L9.75 15.75Z" fill="#000" stroke="none"/></mask><g mask="url(#kgi-youtube-ft)"><path d="M1.5 5H22.5V19H1.5Z" fill="currentColor" stroke="none"/></g></g></svg>
+          </a>
+          <a href="https://discord.gg/keygraph-community" aria-label="Discord">
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><mask id="kgi-discord-ft" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><path d="M-2 -2H26V26H-2Z" fill="#fff" stroke="none"/><circle cx="8.6" cy="12" r="1.9" fill="#000" stroke="none"/><circle cx="15.4" cy="12" r="1.9" fill="#000" stroke="none"/></mask><g mask="url(#kgi-discord-ft)"><path d="M9.25 4Q6.6 4.4 4.4 5.5Q1.2 11 2 17.4Q4.5 19.5 7.2 20L8.6 17.7Q12 18.6 15.4 17.7L16.8 20Q19.5 19.5 22 17.4Q22.8 11 19.6 5.5Q17.4 4.4 14.75 4L14 5.5Q12 5.2 10 5.5Z" fill="currentColor" stroke="none"/></g></g></svg>
+          </a>
+          <a href="https://x.com/KeygraphHQ" aria-label="X">
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><path d="M3.5 3.25H8L20.5 20.75H16ZM19.5 2.75L13.35 10.1M10.65 13.9L4.5 21.25"/></g></svg>
+          </a>
+        </div>
+        <div class="kf-line">
+          <a href="/trust" class="footer-link">Trust Center</a>
+          <a href="/code-security-posture" class="footer-link">Code Security Posture</a>
+          <a href="/subprocessors" class="footer-link">Subprocessors</a>
+          <a href="/terms" class="footer-link">Terms of Service</a>
+          <a href="/privacy" class="footer-link">Privacy Policy</a>
+          <a href="/dpa" class="footer-link">DPA</a>
+          <a href="/privacy" class="footer-link" data-cc="show-preferencesModal">Cookie Settings</a>
+        </div>
+      </div>
+    </div>
+    
+    <div class="kf-shannon" aria-hidden="true"><canvas class="kh-canvas"></canvas></div>
+  </div>
+</footer>
+
+<script nonce="YOoNAhp3t0CAdlMeZXv1ACAX">
+/* The header stays in full at the top of the page at every scroll position. */
+(function () {
+  var nav = document.getElementById('main-nav');
+  if (!nav) return;
+  var logo = nav.querySelector('.nav-logo');
+  var plate = document.querySelector('.p2-hero-plate');
+  function onScroll() {
+    /* Whether the wordmark is currently overlapping the hero plate. Measured
+       from the two boxes rather than a scroll threshold, so it stays correct
+       as the plate's height changes with the viewport. */
+    if (logo && plate) {
+      var l = logo.getBoundingClientRect(), p = plate.getBoundingClientRect();
+      nav.classList.toggle('is-over-hero', l.bottom > p.top && l.top < p.bottom);
+    }
+  }
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+})();
+
+/* Outro fade. Progress is measured from the panel's own position rather than a
+   page-scroll threshold, so it behaves the same however tall the page above it
+   ends up being. */
+(function () {
+  var outro = document.getElementById('p2-outro');
+  if (!outro) return;
+  var mark = outro.querySelector('.p2-outro-mark');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var queued = false;
+
+  /* Where the letterforms actually start, as a percentage of the panel. Geist
+     sets its ink top 0.145em below the line box top (baseline at 0.855em less
+     a 0.710em cap rise), and the line box is what getBoundingClientRect
+     reports -- so the gradient would begin high by that much without it. */
+  function measure() {
+    if (!mark) return;
+    var pr = outro.getBoundingClientRect();
+    var mr = mark.getBoundingClientRect();
+    if (!pr.height) return;
+    var fs = parseFloat(getComputedStyle(mark).fontSize) || 0;
+    var inkTop = (mr.top - pr.top) + 0.145 * fs;
+    outro.style.setProperty('--mark-ink-top',
+      Math.max(0, Math.min(100, inkTop / pr.height * 100)).toFixed(2) + '%');
+  }
+  function apply() {
+    queued = false;
+    if (reduce.matches) return;
+    var r = outro.getBoundingClientRect();
+    /* 0 while the panel's top is still a full viewport away, 1 by the time it
+       has risen through 70% of the viewport. */
+    var span = window.innerHeight * 0.7;
+    var p = 1 - (r.top - window.innerHeight * 0.3) / span;
+    outro.style.setProperty('--outro', Math.max(0, Math.min(1, p)).toFixed(3));
+  }
+  function onScroll() {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(apply);
+  }
+  measure();
+  apply();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', function () { measure(); onScroll(); }, { passive: true });
+  window.addEventListener('load', measure);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+})();
+
+// Mobile nav hamburger
+(function() {
+  var hamburger = document.getElementById('nav-hamburger');
+  var menu = document.getElementById('nav-mobile-menu');
+  if (hamburger && menu) {
+    hamburger.addEventListener('click', function(e) {
+      e.stopPropagation();
+      hamburger.classList.toggle('open');
+      menu.classList.toggle('open');
+    });
+    document.addEventListener('click', function(e) {
+      if (!hamburger.contains(e.target) && !menu.contains(e.target)) {
+        hamburger.classList.remove('open');
+        menu.classList.remove('open');
+      }
+    });
+  }
+})();
+</script>
+<script nonce="YOoNAhp3t0CAdlMeZXv1ACAX">
+/* Ensembling figure: each pip names the patched vulnerability it stands
+   for, read from the check matrix, as a hover tooltip. */
+(function () {
+  var names = Array.prototype.map.call(document.querySelectorAll('.bm-check tbody .bm-vuln'),
+    function (el) { return el.textContent.replace(/\s+/g, ' ').trim(); });
+  Array.prototype.forEach.call(document.querySelectorAll('.bm-ens-pips'), function (row) {
+    Array.prototype.forEach.call(row.children, function (pip, i) { if (names[i]) pip.title = names[i]; });
+  });
+})();
+</script>
+<script defer src="public/lattice-crosses.js?v=1" nonce="YOoNAhp3t0CAdlMeZXv1ACAX"></script>
+<script defer src="public/nav-morph.js?v=4" nonce="YOoNAhp3t0CAdlMeZXv1ACAX"></script>
+<script defer src="/public/plain-chat.js?v=12" nonce="YOoNAhp3t0CAdlMeZXv1ACAX"></script>
+<script defer src="/public/closing-screen.js?v=3" nonce="YOoNAhp3t0CAdlMeZXv1ACAX"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" nonce="YOoNAhp3t0CAdlMeZXv1ACAX" data-cf-beacon='{"version":"2024.11.0","token":"b19c53e784cc40d2bdee6b6b412b14cd","spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

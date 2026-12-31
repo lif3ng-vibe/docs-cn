@@ -1,0 +1,40 @@
+/* Benchmark: the copy hangs from the top, the sheet flies beside it. Where
+   there is no room beside, the sheet hangs under the copy. */
+.kh-4000 { min-height: clamp(760px, calc(100svh - 54px), 980px); }
+.kh-4000 .kh-copy { position: relative; z-index: 1; box-sizing: border-box; width: 100%; max-width: 1200px; margin: 0 auto; padding: 108px 24px 48px; }
+.kh-4000 h1 { font-size: clamp(56px, 6.9vw, 104px); line-height: 0.9; letter-spacing: -0.052em; margin-left: -0.04em; width: min-content; min-width: 6.2em; }
+.kh-4000 .kh-foot { margin-top: 28px; width: max-content; max-width: 100%; }
+.kh-4000 .kh-sub { max-width: 58ch; text-wrap: pretty; }
+.kh-4000 .kh-side { margin-top: 24px; }
+.kh-4000 .kh-meta { margin-top: 20px; font-size: 13px; color: var(--kg-muted); }
+.kh-4000 .kh-key { margin-top: 20px; width: max-content; max-width: 46ch; color: var(--kg-ink); }
+@media (max-width: 1000px) { .kh-4000 { min-height: 1180px; } }
+@media (max-width: 700px) {
+  .kh-4000 .kh-copy { padding: 92px 16px 0; }
+  .kh-4000 h1 { font-size: 54px; min-width: 0; width: auto; }
+  .kh-4000 :is(.kh-foot, .kh-key) { width: auto; }
+}
+
+/* Closing: the copy stands on the infield; the lanes go round it. */
+.kc-track { min-height: clamp(840px, 100svh, 1060px); display: grid; align-content: center; justify-content: center; justify-items: start; padding: 0 24px clamp(112px, 14svh, 150px); }
+.kc-track .kc-copy { display: grid; gap: 22px; justify-items: start; }
+:is(#main-content, main) .kc-track h2 { font-size: clamp(44px, 4.7vw, 72px); line-height: 0.94; letter-spacing: -0.048em; width: min-content; min-width: 8.1em; margin-left: -0.04em; }
+.kc-track .kc-key { position: relative; z-index: 1; margin-top: 22px; max-width: none; color: var(--kg-muted); font-size: 13px; }
+@media (max-width: 700px) {
+  .kc-track { align-content: start; justify-content: stretch; padding: 72px 16px 0; min-height: 960px; }
+  :is(#main-content, main) .kc-track h2 { font-size: 46px; width: auto; min-width: 0; }
+  .kc-track .kc-key { justify-self: center; margin-top: 178px; max-width: 24ch; text-align: center; color: var(--kg-copy); }
+}
+
+/* In-page drawings (art-shannon-benchmark.js): the size of each frame. */
+.bm-art { height: 266px; background: var(--kg-page); }
+@media (max-width: 700px) { .bm-art { height: 266px; } }
+/* The data charts in the same hand: what we ran is solid, the rest is built from lines. */
+#main-content .bm-col-bar, main .bm-col-bar { border-radius: 0; background: repeating-linear-gradient(to top, var(--kg-muted) 0 1px, transparent 1px 4px); box-shadow: inset 0 0 0 1px var(--kg-guide); }
+#main-content .bm-col.is-sh .bm-col-bar, main .bm-col.is-sh .bm-col-bar { background: var(--kg-ink); box-shadow: none; }
+#main-content .bm-col-x, main .bm-col-x { color: var(--kg-copy); }
+#main-content .bm-ens-pips span.is-on, main .bm-ens-pips span.is-on { background: repeating-linear-gradient(135deg, var(--kg-copy) 0 1px, transparent 1px 4px); border: 1px solid var(--kg-muted); }
+#main-content .is-merge .bm-ens-pips span.is-on, main .is-merge .bm-ens-pips span.is-on { background: var(--kg-ink); border-color: var(--kg-ink); }
+#main-content .is-merge .bm-ens-cost, main .is-merge .bm-ens-cost { color: var(--kg-copy); }
+#main-content .bm-sev:hover .bm-lolli li.is-sh .bm-lolli-stem, main .bm-sev:hover .bm-lolli li.is-sh .bm-lolli-stem { background: var(--kg-ink); }
+#main-content .bm-pull-cell::before, main .bm-pull-cell::before { background: var(--kg-ink); }

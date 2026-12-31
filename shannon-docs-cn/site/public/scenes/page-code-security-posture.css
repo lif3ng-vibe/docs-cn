@@ -1,0 +1,87 @@
+/* Only what the Code Security Posture page needs on top of page.css. It is a
+   document people read and copy from: every column of text starts on the same
+   four lines, and every list is plain lines with a hairline between them. */
+.sx strong { font-weight: 500; color: var(--kg-ink); }
+.sx code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; line-height: inherit; letter-spacing: -0.01em; color: var(--kg-ink); background: none; border: 0; border-radius: 0; padding: 0; white-space: nowrap; }
+.sx:is(.sx-core, .sx-access, .sx-deploy, .sx-posture) { padding-top: 128px; }
+
+/* The answer at display size, what backs it up in two columns beside it. */
+.cp-lead { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 56px 32px; margin-top: 88px; align-items: start; }
+.cp-lead > .sx-big { grid-column: 1 / -1; }
+.cp-lead > .sx-big + * { grid-column: 3; }
+:is(#main-content, main) .sx .cp-lead .sx-big { font-size: clamp(38px, 5.2vw, 78px); line-height: 1; max-width: 15.5em; text-wrap: balance; }
+:is(#main-content, main) .sx .cp-lead > :not(.sx-big) { margin-top: 5px; }
+:is(#main-content, main) .sx .cp-lead div p + p { margin-top: 14px; }
+/* The last word runs the full width, and its terms hang under the right half. */
+
+/* A long heading on the left, the reading on the right. */
+.cp-side { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px 32px; align-items: start; }
+:is(#main-content, main) .cp-side h2 { font-size: clamp(40px, 4.7vw, 70px); max-width: 7.4em; }
+:is(#main-content, main) .sx-core h2 { grid-column: 1 / -1; max-width: 13em; }
+.sx-core .cp-body { grid-column: 2; }
+.cp-body { padding-top: 6px; }
+:is(#main-content, main) .sx .cp-body p { max-width: 66ch; }
+.sx .cp-lines { margin: 30px 0 32px; border-bottom: 1px solid var(--kg-rule); }
+.cp-lines li { padding: 13px 0 15px; border-top: 1px solid var(--kg-rule); font-family: var(--sans); font-size: 15px; line-height: 1.5; color: var(--kg-copy); text-wrap: pretty; }
+.cp-body .cp-lines li { padding-right: 24px; }
+
+:is(#main-content, main) .sx-access .sx-cols p { max-width: 36ch; margin: 0; }
+
+/* Two deployments, equally loud. */
+:is(#main-content, main) .sx .sx-pair > :first-child h3 { color: var(--kg-ink); }
+:is(#main-content, main) .sx .sx-pair h3 { margin-top: 0; }
+.sx-pair .cp-lines { margin: 40px 0 0; }
+.sx-deploy .sx-pair { gap: 64px 32px; }
+
+/* The bubble's life. */
+.sx-scan .sx-field { height: clamp(560px, 41vw, 820px); }
+:is(#main-content, main) .sx-scan .sx-cols h3 { text-wrap: balance; }
+.sx-scan .sx-cols { gap: 40px 32px; }
+
+/* The tree stays in the window while its five categories go by beside it. */
+.sx-kept { overflow: clip; padding-bottom: 152px; }
+.cp-kept { display: grid; grid-template-columns: minmax(0, min(498px, 44%)) minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 0 48px; }
+.cp-kept-head { grid-column: 1; grid-row: 1; }
+:is(#main-content, main) .cp-kept h2 { font-size: clamp(40px, 4.7vw, 70px); }
+:is(#main-content, main) .sx .cp-kept p { max-width: none; }
+.cp-kept-head p { margin-top: 28px !important; }
+.cp-groups { grid-column: 1; grid-row: 2; }
+.cp-tree { grid-column: 2; grid-row: 1 / 3; position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 640px; margin: -152px calc(-1 * max(24px, (100vw - 1152px) / 2)) -152px 0; overflow: hidden; }
+.cp-group { padding-top: 76px; transition: opacity 0.3s ease; }
+:is(#main-content, main) .cp-group h3 { font-family: 'neue-haas-grotesk-display', var(--sans); word-spacing: 0.07em; font-weight: 400; font-size: clamp(24px, 2vw, 30px); line-height: 1.12; letter-spacing: -0.025em; margin-left: -0.02em; text-wrap: balance; }
+:is(#main-content, main) .sx .cp-group h3 + p { margin-top: 18px; }
+.sx .cp-group .cp-lines { margin: 20px 0 0; }
+.cp-group .cp-lines li { padding: 9px 0 11px; }
+:is(#main-content, main) .sx .cp-group .cp-lines + p { margin-top: 22px; }
+@media (hover: hover) { .cp-groups:has(.cp-group:hover) .cp-group:not(:hover) { opacity: 0.45; } }
+
+/* The same facts again: the property is what people scan for. */
+.cp-names :is(th, td) { vertical-align: baseline; }
+.cp-names tbody th { font-family: 'neue-haas-grotesk-display', var(--sans); word-spacing: 0.07em; font-weight: 400; font-size: clamp(24px, 2vw, 30px); line-height: 1.1; letter-spacing: -0.03em; }
+
+/* Who to write to. */
+.cp-desk { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 32px; margin-top: 104px; padding-top: 28px; border-top: 1px solid var(--kg-rule); }
+.cp-desk > p { grid-column: 3 / 5; }
+:is(#main-content, main) .sx .cp-desk p { max-width: 66ch; }
+
+@media (max-width: 1000px) {
+  .cp-lead { margin-top: 64px; }
+  :is(#main-content, main) .cp-side h2 { max-width: 9.4em; }
+  :is(#main-content, main) .sx .cp-kept p { max-width: 66ch; }
+  .cp-group { padding-top: 72px; }
+}
+@media (max-width: 760px) {
+  .sx:is(.sx-core, .sx-access, .sx-deploy, .sx-posture) { padding-top: 96px; }
+  .cp-lead { gap: 14px; margin-top: 44px; }
+  .cp-lead > .sx-big { margin-bottom: 18px; }
+  .sx-kept { padding-bottom: 72px; }
+  .sx-scan .sx-cols { margin-top: 48px !important; }
+  .sx-scan .sx-field { height: 60vw; }
+  .cp-group { padding-top: 60px; }
+  .cp-desk { margin-top: 64px; }
+}
+
+@media (max-width: 1000px) {
+  html #main-content .sx-scan .sx-cols { overflow-x: auto; grid-template-columns: repeat(6, minmax(120px, 1fr)); }
+  html #main-content .sx-scan .sx-cols code { white-space: normal; overflow-wrap: anywhere; }
+}

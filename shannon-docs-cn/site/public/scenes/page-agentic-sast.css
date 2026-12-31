@@ -1,0 +1,14 @@
+/* Only what the Agentic SAST page needs on top of page.css. */
+.sx-flaws { padding-top: 168px; }
+.sx-fixes, .sx-queue { padding-top: 120px; }
+.sx-review .sx-field { height: 470px; }
+.sx-secrets .sx-field { height: clamp(380px, 30vw, 500px); }
+.sx-secrets .sx-cols { margin-top: 92px; }
+
+/* Narrow: the review drawing turns upright and runs down beside its steps. */
+@media (max-width: 760px) {
+  .sx-flaws, .sx-fixes, .sx-queue { padding-top: 96px; }
+  .sx-review .sx-field { height: 55vw; }
+  .sx-secrets .sx-field { height: 330px; }
+  .sx-secrets .sx-cols { margin-top: 84px; }
+}

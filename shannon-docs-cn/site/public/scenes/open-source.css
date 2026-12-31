@@ -1,0 +1,43 @@
+/* Open source hero: the drawn wordmark is the headline; a small row of copy
+   stands under it. */
+.kh-apart { --fade: 20px; display: flex; align-items: flex-end; }
+.kh-apart .kh-copy { position: relative; z-index: 1; box-sizing: border-box; width: 100%; max-width: 1200px; margin: 0 auto; padding: 24px 24px 48px;
+  display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; }
+.kh-apart .kh-lead { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+.kh-apart .os-chip { display: inline-flex; align-items: center; gap: 8px; padding: 0; border: 0; background: none; color: var(--kg-ink); text-decoration: none;
+  font-family: var(--sans); font-size: 13px; line-height: 1.3; font-weight: 500; letter-spacing: 0; text-transform: none; }
+.kh-apart .os-chip :is(.os-stars-count, .os-stars-label) { font: inherit; letter-spacing: inherit; text-transform: none; color: inherit; }
+.kh-apart .os-chip .os-stars-label::before { content: none; }
+.kh-apart .os-chip .os-stars-top { gap: 8px; }
+.kh-apart .os-chip:is(:hover, :focus-visible) { color: var(--kg-copy); }
+.kh-apart .p2-cta-row { flex: none; }
+@media (max-width: 900px) {
+  .kh-apart .kh-copy { gap: 3vw; }
+  .kh-apart .p2-cta-row { flex: 0 0 68%; }
+  html #main-content .kh-apart .p2-btn { font-size: clamp(11px, 1.75vw, 15px); padding: 6px 1vw; flex: 1; }
+  .kh-apart .os-chip { font-size: 11px; }
+  .kh-apart .os-chip .os-stars-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .kh-apart .kh-lead { min-width: 0; }
+  /* Reserve a proportional frame for the artwork. Larger text can grow below it. */
+  main .kh-apart { min-height: 0; padding-top: calc(64px + 52vw); }
+}
+@media (max-width: 600px) {
+  .kh-apart .kh-copy { padding: 16px 16px 32px; }
+}
+.p2-section:has(+ .kc) { padding-bottom: 80px; }
+
+/* Open source closing: the copy stands on clear ground above the command. */
+.kc-type { min-height: clamp(740px, 96svh, 980px); }
+.kc-type .kc-copy { width: 100%; max-width: 1200px; margin: 0 auto; padding: 72px 24px 0; }
+:is(#main-content, main) .kc-type h2 { max-width: 8.6em; }
+.kc-type .kh-sub { margin-top: 20px; }
+.kc-type .p2-cta-row { margin-top: 24px; }
+@media (max-width: 600px) {
+  .kc-type { min-height: 760px; }
+  .kc-type .kc-copy { padding: 64px 16px 0; }
+  :is(#main-content, main) .kc-type h2 { font-size: 48px; }
+}
+
+/* In-page drawings (art-open-source.js): the size of each frame. */
+.os-arch-art { padding: 0; align-items: stretch; background: var(--kg-page); min-height: 900px; }
+@media (max-width: 860px) { .os-arch-art { padding: 0; min-height: 0; height: 820px; } }

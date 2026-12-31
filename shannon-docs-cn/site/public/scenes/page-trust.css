@@ -1,0 +1,26 @@
+/* Only what the trust page needs on top of page.css. People come here to find
+   one document, so the list comes first and every link is in the same column. */
+.sx:is(.sx-docs, .sx-keep, .sx-where, .sx-controls, .sx-promise, .sx-subs) { padding-top: 128px; }
+.sx[id] { scroll-margin-top: 0; }
+.tr-docs td:last-child { white-space: nowrap; }
+.tr-docs .sx-band:first-child :is(th, td) { padding-top: 0; }
+.sx .tr-more { margin-top: 36px; padding-top: 0; border-top: 0; display: block; }
+.sx-room .sx-split { min-height: 860px; }
+:is(#main-content, main) .sx-where .sx-pair > :first-child h3 { color: var(--kg-ink) !important; }
+:is(#main-content, main) .sx-where .sx-pair h3 { margin-top: 0 !important; }
+:is(#main-content, main) .sx-where .sx-tag { margin-top: 10px; }
+.sx .tr-lines { margin: 40px 0 0; border-bottom: 1px solid var(--kg-rule); }
+.tr-lines li { padding: 13px 24px 15px 0; border-top: 1px solid var(--kg-rule); font-family: var(--sans); font-size: 15px; line-height: 1.5; color: var(--kg-copy); text-wrap: pretty; }
+:is(#main-content, main) .sx .sx-nums p { margin-top: 6px; max-width: 34ch; }
+.sx-promise .sx-nums { align-items: start; }
+.sx-report-it .sx-claim { margin-top: 0; }
+@media (max-width: 1000px) { .sx-room .sx-split { min-height: 0; } .sx-room .sx-art { height: 640px; } }
+@media (max-width: 760px) {
+  .sx:is(.sx-docs, .sx-keep, .sx-where, .sx-controls, .sx-promise, .sx-subs) { padding-top: 96px; }
+  .sx-room .sx-art { height: 420px; }
+  .tr-docs td:last-child { white-space: normal; }
+}
+
+.tr-soc-mark { display: block; width: clamp(88px, 8vw, 120px); height: auto; margin: 0 0 32px -8px; }
+/* One color: the file is cream for the dark ground, and black on the light one. */
+html[data-theme="light"] .tr-soc-mark { filter: brightness(0); }

@@ -1,0 +1,78 @@
+/* The header's three menus and the phone menu. Lists of names with one quiet
+   line under each, no boxes, rules or icons. Every list keeps the same rows, so
+   names line up across a menu, and each menu hangs under its own word. */
+.nm-h { margin: 0 0 7px; font: 500 13px/18px var(--sans); letter-spacing: 0; text-transform: none; color: var(--kg-muted); }
+
+/* Keep the logo and CTA on the same content margins across desktop widths. */
+@media (min-width: 761px) {
+  html #main-nav .nav-inner {
+    padding-inline: calc(max(var(--frame-inset, 28px), (100% - var(--frame-max, 1200px)) / 2) + 24px);
+  }
+}
+
+html #main-nav .nav-mega .nm.nav-dropdown {
+  position: fixed; left: auto; right: auto; width: 807px; min-width: 0; max-width: none; margin: 0 0 0 -15px;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 28px; align-items: start; box-sizing: border-box;
+  padding: 20px 24px 15px; overflow: visible; border: 0; border-radius: 12px; transform: translateY(-6px);
+}
+html #main-nav .nav-mega:is(:hover, :focus-within) .nm.nav-dropdown { transform: none; }
+html #main-nav #resources-dropdown .nm.nav-dropdown { width: 547px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+/* Where the header is tight, Company keeps clear of the right margin. */
+@media (max-width: 1330px) { html #main-nav #company-dropdown .nm.nav-dropdown { right: calc(max(var(--frame-inset, 24px), (100% - var(--frame-max, 1200px)) / 2) + 24px); } }
+
+html #main-nav .nm .nm-i { display: block; margin: 0 -12px; padding: 7px 12px 8px; border: 0; border-radius: 10px; background: none; text-decoration: none; transition: background 0.16s ease; }
+html #main-nav .nm .nm-i:is(:hover, :focus-visible) { background: var(--kg-step); }
+html #main-nav .nm .nm-i b { display: block; font: 400 18px/22px var(--sans); letter-spacing: -0.015em; color: var(--kg-ink); white-space: nowrap; }
+html #main-nav .nm .nm-i span { display: block; margin-top: 2px; font: 400 13px/18px var(--sans); letter-spacing: 0; color: var(--kg-muted); }
+/* A second list under the first starts so that its names land on the rows beside it. */
+html #main-nav .nm .nm-i + .nm-h { margin-top: 32px; }
+/* A long list in two columns, read down the first and then the second. */
+html #main-nav .nm .nm-two { grid-column: span 2; display: grid; grid-auto-flow: column; grid-template: auto repeat(3, auto) / repeat(2, minmax(0, 1fr)); gap: 0 28px; }
+html #main-nav .nm .nm-two .nm-h { grid-column: 1 / -1; }
+
+/* Shannon OSS: a darker panel set into the menu. menu.js draws in it. */
+html #main-nav .nm .nm-oss { position: relative; align-self: stretch; display: flex; flex-direction: column; justify-content: flex-end; margin: -12px -16px -7px 0; box-sizing: border-box; padding: 0 18px 16px; overflow: hidden; border-radius: 8px; background: var(--kg-page); text-decoration: none; }
+.nm-oss canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+html #main-nav .nm .nm-oss b { position: relative; font: 400 18px/22px var(--sans); letter-spacing: -0.015em; color: var(--kg-ink); }
+html #main-nav .nm .nm-oss span { position: relative; margin-top: 2px; font: 400 13px/18px var(--sans); letter-spacing: 0; color: var(--kg-copy); }
+html #main-nav .nm .nm-oss span + span { margin-top: 0; color: var(--kg-muted); }
+html #main-nav .nm .nm-oss:focus-visible { outline: 1px solid var(--kg-ink); outline-offset: -1px; }
+
+/* Phone and tablet: the same three menus fold open, one at a time. */
+html :is(#nav-mobile-menu, .kg-mobile-inline) { padding: 6px 20px 22px; border: 0; border-radius: 16px; background: var(--kg-panel); box-shadow: 0 40px 64px -16px rgba(0, 0, 0, 0.8), 0 14px 28px -4px rgba(0, 0, 0, 0.55); }
+html #nav-mobile-menu { max-height: calc(100dvh - 84px); overflow-y: auto; overscroll-behavior: contain; box-sizing: border-box; }
+html :is(#nav-mobile-menu, .kg-mobile-inline).kg-mobile-inline { margin-left: 0; margin-right: 0; padding: 0 14px; border-radius: 0; background: none; box-shadow: none; }
+html :is(#nav-mobile-menu, .kg-mobile-inline) details { border: 0; }
+html :is(#nav-mobile-menu, .kg-mobile-inline) :is(summary, .nm-row) { position: relative; display: block; list-style: none; cursor: pointer; margin: 0; padding: 12px 40px 13px 0; border: 0; border-bottom: 1px solid var(--kg-rule); border-radius: 0; background: none; font: 400 20px/24px var(--sans); letter-spacing: -0.015em; text-transform: none; text-decoration: none; color: var(--kg-ink); }
+html :is(#nav-mobile-menu, .kg-mobile-inline) summary::-webkit-details-marker { display: none; }
+html :is(#nav-mobile-menu, .kg-mobile-inline) summary::before, html :is(#nav-mobile-menu, .kg-mobile-inline) summary::after { content: ''; position: absolute; right: 2px; top: 24px; width: 13px; height: 1px; background: var(--kg-ink); transition: transform 0.3s ease; }
+html :is(#nav-mobile-menu, .kg-mobile-inline) summary::after { transform: rotate(90deg); }
+html :is(#nav-mobile-menu, .kg-mobile-inline) details[open]:not(.is-closing) summary::after { transform: none; }
+.nm-sub { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; padding: 18px 0 20px; border-bottom: 1px solid var(--kg-rule); }
+.nm-sub .nm-h { margin: 0 0 4px; } .nm-sub a + .nm-h, .nm-sub .nm-g + .nm-g .nm-h:first-child { margin-top: 0; } .nm-sub a + .nm-h { margin-top: 16px; }
+html :is(#nav-mobile-menu, .kg-mobile-inline) .nm-sub a { display: block; margin: 0; padding: 10px 0; border: 0; font: 400 15px/21px var(--sans); letter-spacing: 0; text-transform: none; text-decoration: none; color: var(--kg-ink); }
+html :is(#nav-mobile-menu, .kg-mobile-inline) .mobile-nav-cta { display: block; margin: 20px 0 0; padding: 13px 20px; border: 0; border-radius: 999px; background: var(--kg-ink); color: var(--kg-page); font: 500 15px/21px var(--sans); letter-spacing: 0; text-transform: none; text-align: center; text-decoration: none; }
+.nm-wide { grid-column: 1 / -1; display: grid; grid-auto-flow: column; align-content: start; grid-template: auto repeat(var(--rows), auto) / minmax(0, 1.1fr) minmax(0, 1fr); gap: 0 12px; } .nm-wide .nm-h { grid-column: 1 / -1; } .nm-wide + .nm-wide { margin-top: 16px; }
+@media (min-width: 601px) { .nm-wide { grid-column: span 2; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; } .nm-wide[style*="--rows:1"] { grid-column: auto; grid-auto-flow: row; grid-template: none / 1fr; } .nm-wide + .nm-wide { margin-top: 0; } .nm-sub { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* After nav-morph initializes, aria-expanded is the only open state.
+   Immediately hide outgoing links, even when their trigger retains focus. */
+html.kg-nav-morph #main-nav .nav-mega > [aria-expanded="false"] + .nm {
+  visibility: hidden; opacity: 0; pointer-events: none; transition: none;
+}
+html.kg-nav-morph #main-nav .nav-mega > [aria-expanded="true"] + .nm {
+  visibility: visible; opacity: 1; pointer-events: auto; transform: none;
+  transition: opacity 0.16s ease;
+}
+html.kg-nav-morph #main-nav .nav-mega > [aria-expanded="false"] { background: transparent; }
+html.kg-nav-morph #main-nav .nav-mega > [aria-expanded="false"] .nav-chev { transform: none; }
+html.kg-nav-morph #main-nav .nav-mega > [aria-expanded="true"] { background: var(--panel); }
+html #main-nav .nav-mega .nm.nav-dropdown {
+  max-height: calc(100dvh - var(--banner-left, var(--banner-h, 0px)) - 68px);
+  overflow-y: auto; overscroll-behavior: contain;
+}
+/* The global reduced-motion rule assigns a tiny transition to every element.
+   Inherited visibility must settle immediately for ArrowDown to focus a link. */
+@media (prefers-reduced-motion: reduce) {
+  html.kg-nav-morph #main-nav .nm * { transition: none !important; }
+}

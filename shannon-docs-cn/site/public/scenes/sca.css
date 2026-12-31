@@ -1,0 +1,48 @@
+/* SCA hero: the disk hangs from above the frame, its rim an arch from edge to
+   edge, and the copy stands on the ground under it. */
+.kh-tree { display: flex; align-items: flex-end; }
+.kh-tree .kh-copy { position: relative; z-index: 1; box-sizing: border-box; width: 100%; max-width: 1200px; margin: 0 auto; padding: 24px 24px 44px;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 48px; align-items: end; }
+.kh-tree h1 { grid-column: 1 / -1; font-size: clamp(56px, 5.95vw, 86px); line-height: 0.95; letter-spacing: -0.05em; margin-left: -0.05em; white-space: nowrap; }
+.kh-tree .kh-sub { margin-top: 28px; max-width: 66ch; text-wrap: pretty; }
+.kh-tree .p2-cta-row { flex-wrap: nowrap; }
+@media (max-width: 1000px) {
+  .kh-tree .kh-copy { grid-template-columns: 2fr 3fr; column-gap: 3vw; }
+  .kh-tree h1 { font-size: 5.9vw; }
+  .kh-tree .p2-cta-row { margin-top: 24px; }
+}
+@media (max-width: 600px) {
+  .kh-tree { min-height: 900px; }
+  .kh-tree .kh-copy { padding: 24px 16px 32px; }
+  .kh-tree .kh-sub { margin-top: 20px; }
+  .kh-tree .p2-cta-row { margin-top: 20px; }
+}
+#main-content > .p2-section:has(+ .kc) { padding-bottom: 80px; }
+
+/* SCA closing: the copy stands beside the maze, or over it where the frame is
+   narrow, and the way starts where the headline ends. */
+.kc-maze { display: flex; align-items: center; }
+.kc-maze .kc-copy { width: 100%; max-width: 1200px; margin: 0 auto; padding: 56px 24px; pointer-events: none; }
+.kc-maze .kc-copy a { pointer-events: auto; }
+:is(#main-content, main) .kc-maze h2 { max-width: 8.6em; font-size: clamp(38px, 4.6vw, 68px); line-height: 0.98; letter-spacing: -0.048em; margin-left: -0.04em; }
+.kc-maze .kh-sub { margin-top: 24px; max-width: 42ch; }
+.kc-maze .p2-cta-row { margin-top: 28px; }
+@media (max-width: 900px) { .kc-maze { align-items: flex-start; } }
+@media (max-width: 600px) {
+  .kc-maze { min-height: 900px; }
+  .kc-maze .kc-copy { padding: 64px 16px 0; }
+  :is(#main-content, main) .kc-maze h2 { font-size: min(11.4vw, 46px); }
+}
+
+/* In-page drawings (art-sca.js): the steps are the page's buttons, set on the drawing. */
+:is(#main-content, main) .p2-pipe-cells > .p2-cell:has(.kp) { padding: 0; background: var(--kg-page); }
+.kp { position: relative; overflow: hidden; align-self: stretch; box-sizing: border-box; background: var(--kg-page); }
+.kp .kh-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.kp button { position: relative; z-index: 1; appearance: none; margin: 0; padding: 0; border: 0; background: none; font: inherit; color: var(--kg-copy); cursor: pointer; }
+.kp button:focus-visible { outline: 2px solid var(--kg-ink); outline-offset: 2px; }
+.kp strong { font-size: 15px; font-weight: 600; line-height: 1.25; color: var(--kg-copy); transition: color 0.2s ease; }
+.kp button span > span, .kp button > span:not(.kp-mini) { font-size: 12.5px; line-height: 1.35; color: var(--kg-muted); transition: color 0.2s ease; }
+.kp :is(.is-active, button:hover) strong { color: var(--kg-ink); }
+.kp .is-active :is(span > span, button > span) { color: var(--kg-copy); }
+.kp.kp-loom { justify-content: space-between; align-items: stretch; min-height: 560px; padding: 30px 0 34px 32px; }
+.kp-loom .kp-node { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; width: 150px; height: 64px; text-align: left; }

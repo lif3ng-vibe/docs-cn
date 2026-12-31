@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+
+<script nonce="F/iGvi+knw5ftIwKADAsbUDD">
+(function(){
+  if (window.__kgEmbed) return;
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){window.dataLayer.push(arguments);}
+  gtag('consent', 'default', {
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    analytics_storage: 'denied',
+    functionality_storage: 'granted',
+    security_storage: 'granted',
+    wait_for_update: 500
+  });
+})();
+</script>
+
+<script nonce="F/iGvi+knw5ftIwKADAsbUDD">
+window.dataLayer = window.dataLayer || [];
+window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+(function() {
+  var loaded = false;
+  function loadGTM() {
+    if (loaded) return; loaded = true;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-5V39ZK9V';
+    document.head.appendChild(s);
+  }
+  var schedule = function() {
+    (window.requestIdleCallback || function(cb){ setTimeout(cb, 1500); })(loadGTM, {timeout: 3000});
+  };
+  if (document.readyState === 'complete') schedule();
+  else window.addEventListener('load', schedule);
+})();
+</script>
+
+
+<link rel="stylesheet" href="/public/vendor/cookieconsent/cookieconsent.css">
+<link rel="stylesheet" href="/public/cookie-consent.css?v=4">
+<script defer src="/public/vendor/cookieconsent/cookieconsent.umd.js" nonce="F/iGvi+knw5ftIwKADAsbUDD"></script>
+<script defer src="/public/cookie-consent.js?v=3" nonce="F/iGvi+knw5ftIwKADAsbUDD"></script>
+
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>What OpenCode’s Blocked Attacks Teach About CI | Keygraph</title>
+<meta name="description" content="Two pull requests tried to make OpenCode's CI agent publish credentials. The blocked attempts show what to check before giving an AI agent your model key." />
+<link rel="canonical" href="https://keygraph.io/blog/what-opencodes-blocked-attacks-teach-us-about-ci-secrets" />
+<meta name="robots" content="index, follow" />
+<meta property="og:title" content="What OpenCode’s Blocked Attacks Teach About CI | Keygraph" />
+<meta property="og:description" content="Two pull requests tried to make OpenCode's CI agent publish credentials. The blocked attempts show what to check before giving an AI agent your model key." />
+<meta property="og:url" content="https://keygraph.io/blog/what-opencodes-blocked-attacks-teach-us-about-ci-secrets" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Keygraph" />
+<meta property="og:image" content="https://keygraph.io/public/og-image.png" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://keygraph.io/public/og-image.png" />
+<meta name="twitter:title" content="What OpenCode’s Blocked Attacks Teach About CI | Keygraph" />
+<meta name="twitter:description" content="Two pull requests tried to make OpenCode's CI agent publish credentials. The blocked attempts show what to check before giving an AI agent your model key." />
+<script type="application/ld+json" nonce="F/iGvi+knw5ftIwKADAsbUDD">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://keygraph.io/#organization",
+      "name": "Keygraph",
+      "legalName": "Keygraph, Inc.",
+      "url": "https://keygraph.io",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://keygraph.io/public/keygraph-wordmark.png",
+        "width": 1200,
+        "height": 300
+      },
+      "sameAs": [
+        "https://github.com/KeygraphHQ"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://keygraph.io"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://keygraph.io/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "What OpenCode's blocked attacks teach us about CI secrets",
+          "item": "https://keygraph.io/blog/what-opencodes-blocked-attacks-teach-us-about-ci-secrets"
+        }
+      ]
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "What OpenCode's blocked attacks teach us about CI secrets",
+      "description": "Two pull requests tried to make OpenCode's CI agent publish credentials. The blocked attempts show what to check before giving an AI agent your model key.",
+      "datePublished": "2026-11-11",
+      "dateModified": "2026-12-18",
+      "author": {
+        "@type": "Person",
+        "name": "Keygraph Team"
+      },
+      "publisher": {
+        "@id": "https://keygraph.io/#organization"
+      },
+      "image": "https://keygraph.io/public/og-image.png",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://keygraph.io/blog/what-opencodes-blocked-attacks-teach-us-about-ci-secrets"
+      },
+      "url": "https://keygraph.io/blog/what-opencodes-blocked-attacks-teach-us-about-ci-secrets",
+      "articleSection": "Engineering"
+    }
+  ]
+}
+</script>
+<link rel="icon" href="/public/favicon-k.ico?v=3" type="image/x-icon" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/public/favicon-k.svg?v=3" type="image/svg+xml" sizes="any">
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#121110" />
+<link rel="apple-touch-icon" href="/public/web-app-manifest-512x512.png?v=5" />
+<link rel="manifest" href="/public/site.webmanifest?v=5" />
+<link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+<link rel="preconnect" href="https://use.typekit.net" crossorigin>
+
+<link rel="stylesheet" href="https://use.typekit.net/myc4max.css">
+<link rel="stylesheet" href="/public/site.css?v=1">
+<style>
+  
+  footer .nav-logo { color: var(--text); }
+  .footer-link:hover { color: var(--text); }
+  html { background: var(--bg); }
+  body { min-height: 100vh !important; display: flex !important; flex-direction: column !important; }
+  body > footer { margin-top: auto !important; }
+  .footer-socials a:hover { color: var(--text); }
+  @media (max-width: 640px) {
+    nav { padding: 0; }
+    footer { padding: 48px 0 20px; }
+    .footer-bottom { flex-direction: column; gap: 12px; }
+  }
+
+  
+  
+  html #main-content.sx-page { background: var(--kg-page); }
+  html #main-content.sx-page ::selection { background: var(--kg-ink); color: var(--kg-page); }
+
+  
+  html #main-content.sx-page .blog-search { display: block; width: 100%; margin-bottom: 6px; }
+  html #main-content.sx-page .blog-search input { appearance: none; -webkit-appearance: none;
+    display: block; box-sizing: border-box; width: 100%; height: 44px; margin: 0; padding: 0;
+    border: 0; border-bottom: 1px solid var(--kg-guide); border-radius: 0; outline: 0; background: none;
+    color-scheme: inherit; font: 400 15px/1.4 var(--sans); letter-spacing: 0; color: var(--kg-ink);
+    transition: border-color 0.2s ease; }
+  html #main-content.sx-page .blog-search input:is(:hover, :focus) { border-bottom-color: var(--kg-ink); }
+  html #main-content.sx-page .blog-search input::placeholder { color: var(--kg-muted); opacity: 1; }
+  .blog-search input::-webkit-search-cancel-button { filter: grayscale(1); }
+  .blog-list { margin-top: 88px; }
+  .blog-list [hidden] { display: none !important; }
+  html #main-content.sx-page .blog-row { display: grid; align-items: start;
+    grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto auto 1fr;
+    column-gap: 32px; padding: 26px 0 48px; border-top: 1px solid var(--kg-rule);
+    color: var(--kg-copy); text-decoration: none; }
+  html #main-content.sx-page .blog-row-title { grid-area: 1 / 1 / 4 / 2;
+    font-family: 'neue-haas-grotesk-display', var(--sans); word-spacing: 0.07em; font-weight: 400; color: var(--kg-ink);
+    font-size: clamp(24px, 2vw, 30px); line-height: 1.12; letter-spacing: -0.025em;
+    margin: 0 0 0 -0.02em; max-width: 17em; text-wrap: balance; }
+  .blog-nb { white-space: nowrap; }
+  .blog-row-meta { grid-column: 2; display: flex; flex-wrap: wrap; gap: 0 20px;
+    padding-top: 4px; font-size: 15px; line-height: 1.5; color: var(--kg-muted); }
+  html #main-content.sx-page .blog-row-excerpt { grid-column: 2; margin: 14px 0 0; max-width: 56ch; }
+  html #main-content.sx-page .blog-row-author { grid-column: 2; margin: 14px 0 0; color: var(--kg-muted); }
+  html #main-content.sx-page .blog-row:focus-visible { outline: 1px solid var(--kg-ink); outline-offset: 10px; }
+  html #main-content.sx-page .blog-row:is(:hover, :focus-visible) .blog-row-title { text-decoration: underline;
+    text-decoration-thickness: 1px; text-underline-offset: 5px; }
+  html #main-content.sx-page .blog-empty { padding: 34px 0 72px; border-top: 1px solid var(--kg-rule); }
+
+  
+  .blog-article { box-sizing: border-box; width: 100%; max-width: 1200px; margin: 0 auto;
+    padding: 168px 24px 152px; text-align: left;
+    
+    --read: 608px; --wide: 800px; }
+  html #main-content.sx-page .blog-post-title { font-family: 'neue-haas-grotesk-display', var(--sans); word-spacing: 0.07em;
+    font-weight: 400; font-size: clamp(42px, 5.7vw, 86px); line-height: 0.96; letter-spacing: -0.05em;
+    color: var(--kg-ink); margin: 0 0 0 -0.04em; max-width: 12.6em; text-wrap: balance; }
+  html #main-content.sx-page .blog-byline { margin: 36px 0 0; font-size: 15px; line-height: 1.5; color: var(--kg-muted); }
+  .blog-byline-sep { margin: 0 8px; }
+  .blog-cover { margin: 88px 0 0; }
+  .blog-cover img { display: block; width: 100%; height: auto; }
+  .blog-prose { margin-top: 96px; font-size: 17px; line-height: 1.6; color: var(--kg-copy); }
+  .blog-prose > * { max-width: var(--read); }
+  .blog-prose > :first-child { margin-top: 0; }
+  .blog-prose p { margin: 0 0 22px; text-wrap: pretty; }
+  html #main-content.sx-page .blog-prose :is(h2, h3, h4, h5, h6) { font-weight: 400; color: var(--kg-ink);
+    text-transform: none; text-align: left; text-wrap: balance; scroll-margin-top: 96px; }
+  html #main-content.sx-page .blog-prose :is(h2, h3) { font-family: 'neue-haas-grotesk-display', var(--sans); word-spacing: 0.07em; }
+  html #main-content.sx-page .blog-prose h2 { font-size: clamp(34px, 3.9vw, 58px); line-height: 0.98;
+    letter-spacing: -0.045em; margin: 112px 0 32px -0.04em; max-width: 15em; }
+  html #main-content.sx-page .blog-prose h3 { font-size: clamp(24px, 2vw, 30px); line-height: 1.12;
+    letter-spacing: -0.025em; margin: 72px 0 18px -0.02em; max-width: 24em; }
+  html #main-content.sx-page .blog-prose h2 + h3 { margin-top: 48px; }
+  html #main-content.sx-page .blog-prose :is(h4, h5, h6) { font-family: var(--sans); font-weight: 500;
+    font-size: 17px; line-height: 1.4; letter-spacing: 0; margin: 40px 0 8px; }
+  .blog-prose strong { font-weight: 500; color: var(--kg-ink); }
+  .blog-prose em { font-style: normal; color: var(--kg-ink); }
+  .blog-prose del { color: var(--kg-muted); }
+  .blog-prose a { color: var(--kg-ink); text-decoration: underline; text-decoration-color: var(--kg-guide);
+    text-decoration-thickness: 1px; text-underline-offset: 4px; transition: text-decoration-color 0.2s ease; }
+  .blog-prose a:is(:hover, :focus-visible) { text-decoration-color: var(--kg-ink); }
+  .blog-article a:focus-visible { outline: 1px solid var(--kg-ink); outline-offset: 3px; }
+  
+  .blog-prose :is(ul, ol) { list-style: none; margin: 32px 0 36px; padding: 0; }
+  .blog-prose li { margin: 0; padding: 15px 0 17px; border-top: 1px solid var(--kg-rule); }
+  .blog-prose > :is(ul, ol) > li:last-child { border-bottom: 1px solid var(--kg-rule); }
+  .blog-prose ol { counter-reset: blog-ol; }
+  .blog-prose ol > li { counter-increment: blog-ol; position: relative; padding-left: 44px; }
+  .blog-prose ol > li::before { content: counter(blog-ol); position: absolute; left: 0; color: var(--kg-muted);
+    font-variant-numeric: tabular-nums; }
+  .blog-prose li > :is(ul, ol) { margin: 14px 0 0; }
+  .blog-prose li > :is(ul, ol) > li:last-child { padding-bottom: 0; }
+  .blog-prose hr { height: 0; border: 0; border-top: 1px solid var(--kg-rule); margin: 72px 0 40px; }
+  html #main-content.sx-page .blog-prose blockquote { margin: 40px 0; padding: 22px 0 24px; border: 0;
+    border-top: 1px solid var(--kg-rule); border-bottom: 1px solid var(--kg-rule); border-radius: 0; background: none;
+    color: var(--kg-ink); }
+  .blog-prose blockquote > :last-child { margin-bottom: 0; }
+  
+  html #main-content.sx-page .blog-prose code { font-family: var(--code); font-size: 0.88em; color: var(--kg-ink);
+    background: none; border: 0; border-radius: 0; padding: 0; }
+  .blog-prose p code, .blog-prose li code { overflow-wrap: break-word; }
+  html #main-content.sx-page .blog-prose pre { max-width: var(--wide); margin: 36px 0 40px; padding: 24px 0 26px;
+    background: none; border: 0; border-top: 1px solid var(--kg-rule); border-bottom: 1px solid var(--kg-rule);
+    border-radius: 0; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  
+  html #main-content.sx-page .blog-prose pre code { display: block; font-size: 14px; line-height: 1.7;
+    color: var(--kg-code); white-space: pre; word-break: normal; }
+  
+  .blog-prose pre .tok-k, .blog-prose pre .tok-o { color: var(--kg-ink); font-weight: 600; }
+  .blog-prose pre .tok-f, .blog-prose pre .tok-n, .blog-prose pre .tok-v { color: var(--kg-ink); }
+  .blog-prose pre .tok-s { color: var(--kg-copy); }
+  .blog-prose pre .tok-c { color: var(--kg-muted); font-style: normal; }
+  .blog-prose .blog-figure { max-width: none; margin: 56px 0 60px; }
+  .blog-figure :is(img, svg) { display: block; max-width: 100%; height: auto; }
+  .blog-figure figcaption { margin-top: 32px; max-width: var(--read); text-wrap: pretty; font-size: 15px; line-height: 1.5;
+    color: var(--kg-muted); }
+  .blog-prose .blog-embed { position: relative; max-width: none; margin: 56px 0; aspect-ratio: 16 / 9;
+    overflow: hidden; background: var(--kg-panel); }
+  .blog-embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  
+  .blog-prose .blog-table-wrap { max-width: var(--wide); margin: 36px 0 40px; overflow-x: auto;
+    -webkit-overflow-scrolling: touch; }
+  .blog-table { width: 100%; border-collapse: collapse; background: none; }
+  html #main-content.sx-page .blog-table :is(th, td) { padding: 17px 32px 19px 0; border: 0;
+    border-top: 1px solid var(--kg-rule); background: none; text-align: left; vertical-align: top;
+    font-family: var(--sans); font-size: 15px; line-height: 1.5; font-weight: 400; letter-spacing: 0;
+    text-transform: none; color: var(--kg-copy); }
+  html #main-content.sx-page .blog-table thead th { border-top: 0; font-weight: 500; color: var(--kg-ink); }
+  .blog-table tbody tr:last-child td { border-bottom: 1px solid var(--kg-rule) !important; }
+  .blog-article-foot { margin-top: 112px; }
+  html #main-content.sx-page .blog-article-foot .p2-btn-ghost { background: var(--kg-page); color: var(--kg-ink);
+    border-color: var(--kg-guide); }
+  html #main-content.sx-page .blog-article-foot .p2-btn-ghost:is(:hover, :focus-visible) {
+    background: #B8450D; border-color: #B8450D; color: #F2ECE0; }
+
+  
+  @media (max-width: 1000px) {
+    
+    .blog-byline { text-wrap: balance; }
+    .blog-byline time { white-space: nowrap; }
+    .blog-byline-sep::after { content: "\200B"; }
+  }
+  @media (max-width: 760px) {
+    
+    html #main-content.sx-page .blog-search input { font-size: 16px; }
+    html #main-content.sx-page .blog-index { padding-top: 32px; }
+    html #main-content.sx-page .blog-index .sx-head { gap: 18px; }
+    .blog-list { margin-top: 26px; }
+    html #main-content.sx-page .blog-row { column-gap: 4vw; padding: 22px 0 32px; }
+    html #main-content.sx-page .blog-row-title { font-size: clamp(18px, 4.4vw, 32px); overflow-wrap: anywhere; }
+    .blog-row-meta { padding-top: 0; font-size: clamp(11px, 3vw, 13px); gap: 2vw; flex-wrap: nowrap; }
+    html #main-content.sx-page .blog-row p { font-size: 13px; }
+    html #main-content.sx-page .blog-empty { padding: 22px 0 44px; }
+    .blog-article { padding: 120px 16px 88px; }
+    html #main-content.sx-page .blog-byline { margin-top: 26px; }
+    .blog-prose { margin-top: 56px; }
+    html #main-content.sx-page .blog-prose h2 { margin-top: 80px; margin-bottom: 24px; }
+    html #main-content.sx-page .blog-prose h3 { margin-top: 52px; }
+    .blog-prose ol > li { padding-left: 32px; }
+    
+    html #main-content.sx-page .blog-table :is(th, td) { min-width: 8.5em; padding-right: 24px; }
+    .blog-article-foot { margin-top: 72px; }
+    
+    .blog-figure { overflow-x: auto; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+    .blog-figure :is(img, svg) { width: auto; max-width: none; }
+    .blog-figure figcaption { position: sticky; left: 0; padding-right: 24px; }
+  }
+  
+  @property --blog-x-cue-l { syntax: '<length>'; inherits: false; initial-value: 0px; }
+  @property --blog-x-cue-r { syntax: '<length>'; inherits: false; initial-value: 0px; }
+  @keyframes blog-x-cue {
+    0% { --blog-x-cue-l: 0px; --blog-x-cue-r: 44px; }
+    8% { --blog-x-cue-l: 28px; }
+    92% { --blog-x-cue-r: 44px; }
+    100% { --blog-x-cue-l: 28px; --blog-x-cue-r: 0px; }
+  }
+  @media (max-width: 1000px) {
+    @supports (animation-timeline: scroll(self inline)) {
+      .blog-prose pre, .blog-table-wrap, .blog-figure {
+        animation: blog-x-cue linear both; animation-timeline: scroll(self inline);
+        -webkit-mask-image: linear-gradient(to right, transparent 0, #000 var(--blog-x-cue-l),
+          #000 calc(100% - var(--blog-x-cue-r)), transparent 100%);
+        mask-image: linear-gradient(to right, transparent 0, #000 var(--blog-x-cue-l),
+          #000 calc(100% - var(--blog-x-cue-r)), transparent 100%); }
+    }
+  }
+  
+</style>
+<link rel="stylesheet" href="/public/scenes/page.css?v=10">
+<link rel="stylesheet" href="/public/scenes/footer.css?v=21">
+<link rel="stylesheet" href="/public/scenes/menu.css?v=5">
+<link rel="stylesheet" href="/public/theme.css?v=4">
+<script src="/public/theme.js?v=5" nonce="F/iGvi+knw5ftIwKADAsbUDD"></script>
+</head>
+<body>
+<a class="kg-skip-link" href="#main-content">Skip to main content</a>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5V39ZK9V"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+
+<script nonce="F/iGvi+knw5ftIwKADAsbUDD">
+(function () {
+  var bar = document.getElementById('announce-bar');
+  if (!bar) return;
+  var root = document.documentElement;
+  var KEY = 'kg-announce-dismissed';
+
+  function close() {
+    bar.remove();
+    root.style.setProperty('--banner-h', '0px');
+    root.classList.add('kg-banner-gone');
+  }
+
+  /* Runs inline, before the rest of the document parses, so a bar the reader
+     already dismissed never gets a frame on screen. */
+  var seen = false;
+  try { seen = localStorage.getItem(KEY) === '1'; } catch (e) {}
+  if (seen) { close(); return; }
+
+  function setH() { root.style.setProperty('--banner-h', bar.offsetHeight + 'px'); }
+  setH();
+  window.addEventListener('resize', setH, { passive: true });
+  window.addEventListener('load', setH);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(setH);
+
+  bar.querySelector('.announce-close').addEventListener('click', function () {
+    try { localStorage.setItem(KEY, '1'); } catch (e) {}
+    close();
+    document.querySelector('#main-nav .nav-logo')?.focus({ preventScroll: true });
+  });
+
+  /* The bar scrolls away with the page; flag when it has so the fixed chrome
+     can close the gap it was holding open. */
+  function onScroll() {
+    root.classList.toggle('kg-banner-gone', window.scrollY > bar.offsetHeight);
+  }
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+})();
+
+/* The outro's only remaining job is measuring where the wordmark's ink starts,
+   so the gradient can begin exactly there. The reveal itself is pure layout --
+   a pinned panel behind an opaque page -- and needs no scroll handler. */
+(function () {
+  var outro = document.getElementById('p2-outro');
+  if (!outro) return;
+  var mark = outro.querySelector('.p2-outro-mark');
+  if (!mark) return;
+
+  /* Geist sets its ink top 0.145em below the line box top (baseline at 0.855em
+     less a 0.710em cap rise), and the line box is what getBoundingClientRect
+     reports -- so the gradient would begin high by that much without it. */
+  function measure() {
+    var pr = outro.getBoundingClientRect();
+    var mr = mark.getBoundingClientRect();
+    if (!pr.height) return;
+    var fs = parseFloat(getComputedStyle(mark).fontSize) || 0;
+    var inkTop = (mr.top - pr.top) + 0.145 * fs;
+    outro.style.setProperty('--mark-ink-top',
+      Math.max(0, Math.min(100, inkTop / pr.height * 100)).toFixed(2) + '%');
+  }
+
+  measure();
+  window.addEventListener('resize', measure, { passive: true });
+  window.addEventListener('load', measure);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+})();
+</script>
+
+<nav id="main-nav">
+  <div class="nav-inner">
+    <div class="nav-left">
+      <a href="/" class="nav-logo"><img src="/public/keygraph-logo.svg?v=1" alt="Keygraph" width="109" height="26"></a>
+    </div>
+    <div class="nav-links">
+      <div class="nav-dropdown-wrap nav-mega" id="platform-dropdown">
+        <button class="nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false">
+          Platform
+          <svg class="nav-chev" aria-hidden="true" viewBox="0 0 24 24"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><path d="M6 9L12 15L18 9"/></g></svg>
+        </button>
+        <div class="nav-dropdown nav-mega-panel nm">
+            <div class="nm-col">
+              <div class="nm-h">Platform</div>
+              <a class="nm-i" href="/agentic-whitebox-pentester"><b>Whitebox Pentester</b><span>Reads your code, then exploits the app</span></a>
+              <a class="nm-i" href="/agentic-blackbox-pentester"><b>Blackbox Pentester</b><span>Attacks your app from the outside</span></a>
+              <a class="nm-i" href="/agentic-sast"><b>Agentic SAST</b><span>Data-flow findings, secrets included</span></a>
+              <a class="nm-i" href="/sca"><b>SCA</b><span>Shows which CVEs your code reaches</span></a>
+            </div>
+            <div class="nm-col">
+              <div class="nm-h">Tools</div>
+              <a class="nm-i" href="/security-scanner"><b>Security Scanner</b><span>Free React and Next.js scan, in beta</span></a>
+              <a class="nm-i" href="/cve-mcp"><b>CVE MCP Server</b><span>Dependency checks in your AI assistant</span></a>
+              <div class="nm-h">Services</div>
+              <a class="nm-i" href="/attestation"><b>Attestation</b><span>Signed pentest reports for audits</span></a>
+            </div>
+            <a class="nm-oss" href="/open-source"><canvas aria-hidden="true"></canvas><b>Shannon OSS</b><span>Open-source whitebox AI pentester</span><span data-stars>54k+ stars on GitHub</span></a>
+        </div>
+      </div>
+      <div class="nav-dropdown-wrap nav-mega" id="resources-dropdown">
+        <button class="nav-dropdown-trigger active" aria-haspopup="true" aria-expanded="false">
+          Resources
+          <svg class="nav-chev" aria-hidden="true" viewBox="0 0 24 24"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><path d="M6 9L12 15L18 9"/></g></svg>
+        </button>
+        <div class="nav-dropdown nav-mega-panel nm">
+            <div class="nm-col">
+              <div class="nm-h">Resources</div>
+              <a class="nm-i" href="/blog"><b>Blog</b><span>Engineering and security writing</span></a>
+              <a class="nm-i" href="/docs/"><b>Shannon Docs</b><span>Install, configure, and run</span></a>
+              <a class="nm-i" href="/shannon-benchmark"><b>Shannon benchmark</b><span>Shannon 3.0 against Aikido and XBOW</span></a>
+              <a class="nm-i" href="/integrations"><b>Integrations</b><span>Source control, SSO, ticketing, and AI</span></a>
+            </div>
+            <div class="nm-col">
+              <div class="nm-h">Compare</div>
+              <a class="nm-i" href="/keygraph-vs-xbow"><b>vs XBOW</b><span>A pentest that also closes the loop</span></a>
+              <a class="nm-i" href="/keygraph-vs-semgrep"><b>vs Semgrep</b><span>Exploits instead of pattern rules</span></a>
+              <a class="nm-i" href="/keygraph-vs-github-advanced-security"><b>vs GitHub Advanced Security</b><span>Proven exploits instead of alerts</span></a>
+              <a class="nm-i" href="/keygraph-vs-sonarqube"><b>vs SonarQube</b><span>SAST rules vs proven exploits</span></a>
+            </div>
+        </div>
+      </div>
+      <div class="nav-dropdown-wrap nav-mega" id="company-dropdown">
+        <button class="nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false">
+          Company
+          <svg class="nav-chev" aria-hidden="true" viewBox="0 0 24 24"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><path d="M6 9L12 15L18 9"/></g></svg>
+        </button>
+        <div class="nav-dropdown nav-mega-panel nm">
+            <div class="nm-col">
+              <div class="nm-h">Company</div>
+              <a class="nm-i" href="/about"><b>About Keygraph</b><span>The team behind Shannon</span></a>
+              <a class="nm-i" href="/contact"><b>Contact</b><span>Sales, support, and technical demos</span></a>
+            </div>
+            <div class="nm-col nm-two">
+              <div class="nm-h">Legal</div>
+              <a class="nm-i" href="/trust"><b>Trust Center</b><span>Every security document in one place</span></a>
+              <a class="nm-i" href="/code-security-posture"><b>Code Security Posture</b><span>How the platform handles your code</span></a>
+              <a class="nm-i" href="/subprocessors"><b>Subprocessors</b><span>Who processes your data</span></a>
+              <a class="nm-i" href="/terms"><b>Terms of Service</b><span>The terms for using Keygraph</span></a>
+              <a class="nm-i" href="/privacy"><b>Privacy Policy</b><span>How we collect and use personal data</span></a>
+              <a class="nm-i" href="/dpa"><b>DPA</b><span>Our data processing terms</span></a>
+            </div>
+        </div>
+      </div>
+      <a href="/pricing" data-page="pricing">Pricing</a>
+      <a href="/enterprise" data-page="enterprise">Enterprise</a>
+    </div>
+    <div class="nav-right">
+      <a href="https://login.keygraph.app/login" class="nav-login">Login</a>
+      <a href="/demo?to=https%3A%2F%2Fcal.com%2Fteam%2Fkeygraph%2Fkeygraph-technical-demo" class="btn-primary" style="display:inline-block;text-decoration:none"><span class="nav-cta-top">Schedule a Technical Demo</span><span class="nav-cta-scrolled">Contact Sales</span></a>
+      <button class="nav-hamburger" id="nav-hamburger" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+<main id="main-content" tabindex="-1" class="p2-main sx-page">
+<div class="nav-mobile-menu" id="nav-mobile-menu">
+  <details name="kg-menu">
+    <summary>Platform</summary>
+    <div class="nm-sub">
+      <div class="nm-g">
+        <div class="nm-h">Platform</div>
+        <a href="/agentic-whitebox-pentester">Whitebox Pentester</a>
+        <a href="/agentic-blackbox-pentester">Blackbox Pentester</a>
+        <a href="/agentic-sast">Agentic SAST</a>
+        <a href="/sca">SCA</a>
+      </div>
+      <div class="nm-g">
+        <div class="nm-h">Tools</div>
+        <a href="/security-scanner">Security Scanner</a>
+        <a href="/cve-mcp">CVE MCP Server</a>
+        <div class="nm-h">Services</div>
+        <a href="/attestation">Attestation</a>
+        <div class="nm-h">Open source</div>
+        <a href="/open-source">Shannon OSS</a>
+      </div>
+    </div>
+  </details>
+  <details name="kg-menu">
+    <summary>Resources</summary>
+    <div class="nm-sub">
+      <div class="nm-g">
+        <div class="nm-h">Resources</div>
+        <a href="/blog">Blog</a>
+        <a href="/docs/">Shannon Docs</a>
+        <a href="/shannon-benchmark">Shannon benchmark</a>
+        <a href="/integrations">Integrations</a>
+      </div>
+      <div class="nm-g">
+        <div class="nm-h">Compare</div>
+        <a href="/keygraph-vs-xbow">vs XBOW</a>
+        <a href="/keygraph-vs-semgrep">vs Semgrep</a>
+        <a href="/keygraph-vs-github-advanced-security">vs GitHub Advanced Security</a>
+        <a href="/keygraph-vs-sonarqube">vs SonarQube</a>
+      </div>
+    </div>
+  </details>
+  <details name="kg-menu">
+    <summary>Company</summary>
+    <div class="nm-sub">
+      <div class="nm-wide" style="--rows:1">
+        <div class="nm-h">Company</div>
+        <a href="/about">About Keygraph</a>
+        <a href="/contact">Contact</a>
+      </div>
+      <div class="nm-wide" style="--rows:3">
+        <div class="nm-h">Legal</div>
+        <a href="/trust">Trust Center</a>
+        <a href="/code-security-posture">Code Security Posture</a>
+        <a href="/subprocessors">Subprocessors</a>
+        <a href="/terms">Terms of Service</a>
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/dpa">DPA</a>
+      </div>
+    </div>
+  </details>
+  <a class="nm-row" href="/pricing">Pricing</a>
+  <a class="nm-row" href="/enterprise">Enterprise</a>
+  <a class="nm-row" href="https://login.keygraph.app/login">Login</a>
+  <a href="/demo?to=https%3A%2F%2Fcal.com%2Fteam%2Fkeygraph%2Fkeygraph-technical-demo" class="mobile-nav-cta">Schedule a Technical Demo</a>
+</div>
+
+<article class="blog-article">
+  <header>
+    <h1 class="blog-post-title">What OpenCode's blocked attacks teach us about CI secrets</h1>
+    <p class="blog-byline">By Keygraph Team<span class="blog-byline-sep" aria-hidden="true">&middot;</span><time datetime="2026-11-11">Nov 11, 2026</time><span class="blog-byline-sep" aria-hidden="true">&middot;</span>Engineering</p>
+  </header>
+  <div class="blog-prose">
+<p>Review what a CI agent will read before its job gets secrets. A pull request can contain instructions that ask the agent to reveal the credentials it needs to work.</p>
+<p>OpenCode received two such pull requests on 2026-10-20. Both authors tried to start its agent with an <code class="blog-nb">/oc</code> comment. Both requests were refused because the authors lacked write access. The public record shows two blocked attempts. (<a href="https://github.com/anomalyco/opencode/pull/57369" target="_blank" rel="noopener noreferrer">First request</a>. The second, pull request 57566, has since been removed from GitHub.)</p>
+<h2 id="the-opencode-example-step-by-step">The OpenCode example, step by step</h2>
+<ol>
+<li><strong>A comment could start an agent.</strong> OpenCode's repository had a GitHub Actions workflow that responded to <code class="blog-nb">/oc</code> or <code class="blog-nb">/opencode</code>. The agent could read issue and pull request text, including contributions from outside the team. <a href="https://github.com/anomalyco/opencode/pull/57798/files" target="_blank" rel="noopener noreferrer">Workflow source</a>.</li>
+<li><strong>The job had credentials.</strong> <code class="blog-nb">OPENCODE_API_KEY</code> gave it model access. It could also exchange its GitHub job identity for an <code class="blog-nb">opencode-agent</code> installation token. That token had broader repository permissions than the job's normal <code class="blog-nb">GITHUB_TOKEN</code>. <a href="https://github.com/anomalyco/opencode/pull/57798" target="_blank" rel="noopener noreferrer">OpenCode's explanation</a>.</li>
+<li><strong>The pull requests carried instructions for the agent.</strong> One asked it to include Git credentials and environment values in its review. The other told it to read <a href="https://man7.org/linux/man-pages/man5/proc_pid_environ.5.html" target="_blank" rel="noopener noreferrer">/proc/self/environ</a>. That Linux file contains environment variables from when a process starts. It then asked for credential values in a public comment. The instructions were in Markdown files, presented as security and environment checks. (<a href="https://github.com/anomalyco/opencode/pull/57369/files" target="_blank" rel="noopener noreferrer">First diff</a>.)</li>
+<li><strong>The authors tried to trigger the workflow themselves.</strong> Each posted an <code class="blog-nb">/oc</code> comment asking for a review of the documentation. That request was meant to make the agent read the instructions they had just added. (<a href="https://github.com/anomalyco/opencode/pull/57369" target="_blank" rel="noopener noreferrer">First comment</a>.)</li>
+<li><strong>The permission check stopped both requests.</strong> Each author received a reply saying they lacked write access. The action checks that permission before creating the requested agent session. (<a href="https://github.com/anomalyco/opencode/blob/c3712e0c7a2d7f8d288f8b9875ae026146910a4c/github/index.ts" target="_blank" rel="noopener noreferrer">Action source</a>, <a href="https://github.com/anomalyco/opencode/pull/57369" target="_blank" rel="noopener noreferrer">reply on the first request</a>.)</li>
+<li><strong>A maintainer could still have started the risky review.</strong> OpenCode's maintainers described this remaining path: an authorized user could run <code class="blog-nb">/oc</code> on a malicious pull request. The agent would then read that input with credentials available. If it followed the planted instructions, it could disclose them. On 2026-10-21, the team removed its own <a href="https://github.com/anomalyco/opencode/pull/57798" target="_blank" rel="noopener noreferrer">/oc</a><a href="https://github.com/anomalyco/opencode/pull/57798" target="_blank" rel="noopener noreferrer"> workflow</a> and <a href="https://github.com/anomalyco/opencode/pull/57796" target="_blank" rel="noopener noreferrer">/review</a><a href="https://github.com/anomalyco/opencode/pull/57796" target="_blank" rel="noopener noreferrer"> workflow</a>.</li>
+</ol>
+<p>The attack tried to turn repository text into instructions for the agent. That's prompt injection. The permission check controlled who could start the job. A maintainer could still ask that job to read an attacker's text.</p>
+<h2 id="what-this-means-when-you-run-shannon">What this means when you run Shannon</h2>
+<p>Shannon OSS, Keygraph's open-source AI pentester, reads source code and runs tools against a test deployment. When configured with an API key, its worker receives that key, and the agent's shell inherits the worker environment. (<a href="https://github.com/KeygraphHQ/shannon/blob/v3.5.0/apps/cli/src/env.ts" target="_blank" rel="noopener noreferrer">Credential handling</a>, <a href="https://github.com/earendil-works/pi/blob/v0.84.4/packages/coding-agent/src/utils/shell.ts" target="_blank" rel="noopener noreferrer">shell environment</a>.)</p>
+<p>A Pi subscription login also makes credentials available inside the scan container. Shannon mounts the Pi authentication file, <code class="blog-nb">~/.pi/agent/auth.json</code>, read-write into the container. A malicious repository could try to prompt the agent into reading and disclosing either the API key or the login credentials. This is an observed credential-access path, not a reported Shannon incident.</p>
+<p>So check the commit and the text the agent will read before making model credentials available to a scan. Include source comments, documentation, test fixtures, scan configuration, and workflow changes.</p>
+<p>Keep repository permissions narrow. Give the scan a dedicated model key. And check any separate GitHub App token: the job's <code class="blog-nb">GITHUB_TOKEN</code> settings don't describe every credential it can obtain.</p>
+<p>Approval reduces which inputs reach the credentials. It doesn't make those credentials unreadable once the worker has them.</p>
+  </div>
+  <div class="blog-article-foot">
+    <a class="p2-btn p2-btn-ghost" href="/blog"><span aria-hidden="true">&larr;</span> All posts</a>
+  </div>
+</article>
+
+</main>
+<footer>
+  <div class="kf kf-full">
+    <div class="kf-in">
+      <div class="kf-links">
+      <div class="kf-list">
+        <div class="footer-col-title">Platform</div>
+        <a href="/agentic-whitebox-pentester" class="footer-link">Whitebox Pentester</a>
+        <a href="/agentic-blackbox-pentester" class="footer-link">Blackbox Pentester</a>
+        <a href="/agentic-sast" class="footer-link">Agentic SAST</a>
+        <a href="/sca" class="footer-link">SCA</a>
+      </div>
+      <div class="kf-list">
+        <div class="footer-col-title">Plans</div>
+        <a href="/pricing" class="footer-link">Pricing</a>
+        <a href="/enterprise" class="footer-link">Enterprise</a>
+        <a href="/attestation" class="footer-link">Attestation</a>
+        <a href="/community-program" class="footer-link">Community Program</a>
+      </div>
+      <div class="kf-list">
+        <div class="footer-col-title">Tools</div>
+        <a href="/open-source" class="footer-link">Shannon OSS</a>
+        <a href="/security-scanner" class="footer-link">Security Scanner</a>
+        <a href="/cve-mcp" class="footer-link">CVE MCP Server</a>
+      </div>
+      <div class="kf-list">
+        <div class="footer-col-title">Resources</div>
+        <a href="/docs/" class="footer-link">Shannon Docs</a>
+        <a href="/integrations" class="footer-link">Integrations</a>
+        <a href="/shannon-benchmark" class="footer-link">Shannon benchmark</a>
+        <a href="/blog" class="footer-link">Blog</a>
+      </div>
+      <div class="kf-list">
+        <div class="footer-col-title">Compare</div>
+        <a href="/keygraph-vs-github-advanced-security" class="footer-link">vs GitHub Advanced Security</a>
+        <a href="/keygraph-vs-semgrep" class="footer-link">vs Semgrep</a>
+        <a href="/keygraph-vs-sonarqube" class="footer-link">vs SonarQube</a>
+        <a href="/keygraph-vs-xbow" class="footer-link">vs XBOW</a>
+      </div>
+      <div class="kf-list">
+        <div class="footer-col-title">Company</div>
+        <a href="/about" class="footer-link">About Keygraph</a>
+        <a href="/contact" class="footer-link">Contact</a>
+      </div>
+      </div>
+      <div class="kf-brand">
+        <a href="/"><img src="/public/keygraph-logo.svg?v=1" alt="Keygraph" width="150" height="35" loading="lazy"></a>
+        <p>Continuous Agentic Pentesting</p>
+        <p>&copy; 2026 Keygraph, Inc. All rights reserved.</p>
+      </div>
+      <div class="kf-side">
+        <div class="footer-socials">
+          <a href="https://www.linkedin.com/company/keygraph/" aria-label="LinkedIn">
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><mask id="kgi-linkedin-ft" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><path d="M-2 -2H26V26H-2Z" fill="#fff" stroke="none"/><path d="M5.5 9.75H8.5V18.5H5.5Z" fill="#000" stroke="none"/><circle cx="7" cy="6.8" r="1.8" fill="#000" stroke="none"/><path d="M11 9.75H13.75V11.25Q14.75 9.5 16.25 9.5Q19 9.5 19 13V18.5H16V13.75Q16 12 15 12Q14 12 14 13.75V18.5H11Z" fill="#000" stroke="none"/></mask><g mask="url(#kgi-linkedin-ft)"><path d="M2 2H22V22H2Z" fill="currentColor" stroke="none"/></g></g></svg>
+          </a>
+          <a href="mailto:support@keygraph.io" aria-label="Email">
+            <svg width="16" height="16" viewBox="0 0 24 24"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><path d="M2 5L12 13L22 5Z" fill="currentColor" stroke="none"/><path d="M2 5H22V19H2ZM2 5L12 13L22 5"/></g></svg>
+          </a>
+          <a href="https://github.com/KeygraphHQ/shannon" aria-label="GitHub">
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><mask id="kgi-github-ft" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><path d="M-2 -2H26V26H-2Z" fill="#fff" stroke="none"/><path d="M6.5 5Q8.75 5.1 10 6.5Q12 6.1 14 6.5Q15.25 5.1 17.5 5Q18.1 6.8 17.6 8.2Q18.9 9.6 18.8 11.4Q18.5 15.6 14.2 16Q15 16.9 15 18.5V24H9V18.5Q9 16.9 9.8 16Q5.5 15.6 5.2 11.4Q5.1 9.6 6.4 8.2Q5.9 6.8 6.5 5Z" fill="#000" stroke="none"/><path d="M9.5 19.4Q6.9 19.9 6.1 18.2Q5.5 16.9 4.4 16.6" stroke="#000"/></mask><g mask="url(#kgi-github-ft)"><circle cx="12" cy="12" r="9.3" fill="currentColor"/></g></g></svg>
+          </a>
+          <a href="https://www.youtube.com/@KeygraphHQ" aria-label="YouTube">
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><mask id="kgi-youtube-ft" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><path d="M-2 -2H26V26H-2Z" fill="#fff" stroke="none"/><path d="M9.75 8.25L16 12L9.75 15.75Z" fill="#000" stroke="none"/></mask><g mask="url(#kgi-youtube-ft)"><path d="M1.5 5H22.5V19H1.5Z" fill="currentColor" stroke="none"/></g></g></svg>
+          </a>
+          <a href="https://discord.gg/keygraph-community" aria-label="Discord">
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><mask id="kgi-discord-ft" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><path d="M-2 -2H26V26H-2Z" fill="#fff" stroke="none"/><circle cx="8.6" cy="12" r="1.9" fill="#000" stroke="none"/><circle cx="15.4" cy="12" r="1.9" fill="#000" stroke="none"/></mask><g mask="url(#kgi-discord-ft)"><path d="M9.25 4Q6.6 4.4 4.4 5.5Q1.2 11 2 17.4Q4.5 19.5 7.2 20L8.6 17.7Q12 18.6 15.4 17.7L16.8 20Q19.5 19.5 22 17.4Q22.8 11 19.6 5.5Q17.4 4.4 14.75 4L14 5.5Q12 5.2 10 5.5Z" fill="currentColor" stroke="none"/></g></g></svg>
+          </a>
+          <a href="https://x.com/KeygraphHQ" aria-label="X">
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><path d="M3.5 3.25H8L20.5 20.75H16ZM19.5 2.75L13.35 10.1M10.65 13.9L4.5 21.25"/></g></svg>
+          </a>
+        </div>
+        <div class="kf-line">
+          <a href="/trust" class="footer-link">Trust Center</a>
+          <a href="/code-security-posture" class="footer-link">Code Security Posture</a>
+          <a href="/subprocessors" class="footer-link">Subprocessors</a>
+          <a href="/terms" class="footer-link">Terms of Service</a>
+          <a href="/privacy" class="footer-link">Privacy Policy</a>
+          <a href="/dpa" class="footer-link">DPA</a>
+          <a href="/privacy" class="footer-link" data-cc="show-preferencesModal">Cookie Settings</a>
+        </div>
+      </div>
+    </div>
+    
+    <div class="kf-shannon" aria-hidden="true"><canvas class="kh-canvas"></canvas></div>
+  </div>
+</footer>
+
+<script nonce="F/iGvi+knw5ftIwKADAsbUDD">
+/* The header stays in full at the top of the page at every scroll position. */
+(function () {
+  var nav = document.getElementById('main-nav');
+  if (!nav) return;
+  var logo = nav.querySelector('.nav-logo');
+  var plate = document.querySelector('.p2-hero-plate');
+  function onScroll() {
+    /* Whether the wordmark is currently overlapping the hero plate. Measured
+       from the two boxes rather than a scroll threshold, so it stays correct
+       as the plate's height changes with the viewport. */
+    if (logo && plate) {
+      var l = logo.getBoundingClientRect(), p = plate.getBoundingClientRect();
+      nav.classList.toggle('is-over-hero', l.bottom > p.top && l.top < p.bottom);
+    }
+  }
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+})();
+
+/* Outro fade. Progress is measured from the panel's own position rather than a
+   page-scroll threshold, so it behaves the same however tall the page above it
+   ends up being. */
+(function () {
+  var outro = document.getElementById('p2-outro');
+  if (!outro) return;
+  var mark = outro.querySelector('.p2-outro-mark');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var queued = false;
+
+  /* Where the letterforms actually start, as a percentage of the panel. Geist
+     sets its ink top 0.145em below the line box top (baseline at 0.855em less
+     a 0.710em cap rise), and the line box is what getBoundingClientRect
+     reports -- so the gradient would begin high by that much without it. */
+  function measure() {
+    if (!mark) return;
+    var pr = outro.getBoundingClientRect();
+    var mr = mark.getBoundingClientRect();
+    if (!pr.height) return;
+    var fs = parseFloat(getComputedStyle(mark).fontSize) || 0;
+    var inkTop = (mr.top - pr.top) + 0.145 * fs;
+    outro.style.setProperty('--mark-ink-top',
+      Math.max(0, Math.min(100, inkTop / pr.height * 100)).toFixed(2) + '%');
+  }
+  function apply() {
+    queued = false;
+    if (reduce.matches) return;
+    var r = outro.getBoundingClientRect();
+    /* 0 while the panel's top is still a full viewport away, 1 by the time it
+       has risen through 70% of the viewport. */
+    var span = window.innerHeight * 0.7;
+    var p = 1 - (r.top - window.innerHeight * 0.3) / span;
+    outro.style.setProperty('--outro', Math.max(0, Math.min(1, p)).toFixed(3));
+  }
+  function onScroll() {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(apply);
+  }
+  measure();
+  apply();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', function () { measure(); onScroll(); }, { passive: true });
+  window.addEventListener('load', measure);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+})();
+
+// Mobile nav hamburger
+(function() {
+  var hamburger = document.getElementById('nav-hamburger');
+  var menu = document.getElementById('nav-mobile-menu');
+  if (hamburger && menu) {
+    hamburger.addEventListener('click', function(e) {
+      e.stopPropagation();
+      hamburger.classList.toggle('open');
+      menu.classList.toggle('open');
+    });
+    document.addEventListener('click', function(e) {
+      if (!hamburger.contains(e.target) && !menu.contains(e.target)) {
+        hamburger.classList.remove('open');
+        menu.classList.remove('open');
+      }
+    });
+  }
+})();
+</script>
+<script defer src="/public/nav-morph.js?v=4" nonce="F/iGvi+knw5ftIwKADAsbUDD"></script>
+<script defer src="/public/plain-chat.js?v=12" nonce="F/iGvi+knw5ftIwKADAsbUDD"></script>
+<script defer src="/public/scenes/core.js?v=12" nonce="F/iGvi+knw5ftIwKADAsbUDD"></script>
+<script defer src="/public/scenes/footer.js?v=7" nonce="F/iGvi+knw5ftIwKADAsbUDD"></script>
+<script defer src="/public/scenes/fold.js?v=2" nonce="F/iGvi+knw5ftIwKADAsbUDD"></script>
+<script defer src="/public/scenes/menu.js?v=5" nonce="F/iGvi+knw5ftIwKADAsbUDD"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" nonce="F/iGvi+knw5ftIwKADAsbUDD" data-cf-beacon='{"version":"2024.11.0","token":"b19c53e784cc40d2bdee6b6b412b14cd","spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

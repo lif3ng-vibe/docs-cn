@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+
+<script nonce="f9HmrGTnD5mGRzw4JNEylPcy">
+(function(){
+  if (window.__kgEmbed) return;
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){window.dataLayer.push(arguments);}
+  gtag('consent', 'default', {
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    analytics_storage: 'denied',
+    functionality_storage: 'granted',
+    security_storage: 'granted',
+    wait_for_update: 500
+  });
+})();
+</script>
+
+<script nonce="f9HmrGTnD5mGRzw4JNEylPcy">
+window.dataLayer = window.dataLayer || [];
+window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+(function() {
+  var loaded = false;
+  function loadGTM() {
+    if (loaded) return; loaded = true;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-5V39ZK9V';
+    document.head.appendChild(s);
+  }
+  var schedule = function() {
+    (window.requestIdleCallback || function(cb){ setTimeout(cb, 1500); })(loadGTM, {timeout: 3000});
+  };
+  if (document.readyState === 'complete') schedule();
+  else window.addEventListener('load', schedule);
+})();
+</script>
+
+
+<link rel="stylesheet" href="/public/vendor/cookieconsent/cookieconsent.css">
+<link rel="stylesheet" href="/public/cookie-consent.css?v=4">
+<script defer src="/public/vendor/cookieconsent/cookieconsent.umd.js" nonce="f9HmrGTnD5mGRzw4JNEylPcy"></script>
+<script defer src="/public/cookie-consent.js?v=3" nonce="f9HmrGTnD5mGRzw4JNEylPcy"></script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Keygraph vs Semgrep: Static Analysis vs Exploits | Keygraph</title>
+<meta name="description" content="Semgrep is a fast static scanner. Keygraph runs static analysis too, then validates findings by exploiting them against your running app. A sourced comparison." />
+<link rel="canonical" href="https://keygraph.io/keygraph-vs-semgrep" />
+<meta name="robots" content="index, follow" />
+<meta property="og:title" content="Keygraph vs Semgrep: Static Analysis vs Exploits | Keygraph" />
+<meta property="og:description" content="Semgrep is a fast static scanner. Keygraph runs static analysis too, then validates findings by exploiting them against your running app. A sourced comparison." />
+<meta property="og:url" content="https://keygraph.io/keygraph-vs-semgrep" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Keygraph" />
+<meta property="og:image" content="https://keygraph.io/public/og-image.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Keygraph vs Semgrep: Static Analysis vs Exploits | Keygraph" />
+<meta name="twitter:description" content="Semgrep is a fast static scanner. Keygraph runs static analysis too, then validates findings by exploiting them against your running app. A sourced comparison." />
+<meta name="twitter:image" content="https://keygraph.io/public/og-image.png" />
+<script type="application/ld+json" nonce="f9HmrGTnD5mGRzw4JNEylPcy">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://keygraph.io/#organization",
+      "name": "Keygraph",
+      "legalName": "Keygraph, Inc.",
+      "url": "https://keygraph.io",
+      "description": "Continuous agentic pentesting platform for the enterprise.",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://keygraph.io/public/keygraph-wordmark.png",
+        "width": 1200,
+        "height": 300
+      },
+      "sameAs": [
+        "https://github.com/KeygraphHQ"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://keygraph.io"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Keygraph vs Semgrep",
+          "item": "https://keygraph.io/keygraph-vs-semgrep"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does Keygraph replace Semgrep?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It depends on your workflow. Keygraph combines static analysis with pentesting against your running app. Keep Semgrep alongside Keygraph if you rely on custom rules, editor feedback or existing CI checks."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Semgrep have DAST, or test my running application?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. As of November 24, 2026, Semgrep's scanning products are Code (SAST), Supply Chain (SCA), and Secrets, with Semgrep Multimodal adding AI detection, triage, and remediation and Semgrep Guardian scanning code as AI coding agents write it. Semgrep scans source without executing it. Its answer for dynamic testing is a partner: the StackHawk integration, announced in October 2025, correlates Semgrep findings with StackHawk's DAST results. Keygraph does both: it reads the code, then exploits the running app."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Shannon find broken access control?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Its authorization agents test horizontal and vertical access control against the running app, such as a user reaching records that belong to someone else, or a regular user reaching admin functions. Shannon Pro adds business-logic invariants such as tenant isolation and approval limits."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can Shannon run offline or air-gapped?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, with a local model served through Ollama, vLLM, or LM Studio. Fetch the Shannon CLI and its Docker images, or build it from source, before you disconnect. Shannon Enterprise runs in your own AWS, GCP, or Azure account or on premises, air-gapped if needed. Offline use requires a local endpoint. Installs and upgrades need access to the Keygraph registry."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Shannon output SARIF, and does it run in GitLab CI?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Shannon writes SARIF 2.1.0, and it has a GitHub Action and a GitLab component. SARIF also lists findings Shannon couldn't exploit, each marked with its status. The GitLab component needs a self-hosted runner with the shell executor. On any other CI, run Shannon headlessly from the CLI on a runner with Docker and Docker Compose v2 that can reach staging, with your model key in SHANNON_AI_API_KEY. Shannon Pro connects to repositories in GitHub, GitLab, Azure DevOps, and Bitbucket."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Shannon need rules?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Shannon has no rule language. Its config file takes focus and avoid rules that steer where it spends effort, by URL path, header, parameter, or code path."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Shannon use credits?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. You pay your model provider, or nothing beyond the plan on a ChatGPT subscription. With Anthropic or OpenAI models, ChatGPT included, first complete the cyber verification each vendor asks of security testers (AI providers guide, subscription guide). Shannon Pro is $50 per active developer per month with every module included."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What's the difference between Semgrep Multimodal and Keygraph's exploitation?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Triage and validation are different assessment steps. Semgrep Multimodal (formerly Semgrep Assistant) uses AI to triage and prioritize candidate findings so you review less noise; it does not attack the app. Keygraph performs vulnerability validation: it exploits the finding against the running application and records a reproducible proof-of-concept."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Semgrep's free tier really enough?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For up to 10 contributors and 10 private repos, the free tier includes Semgrep Code with the Pro Engine and Pro rules, Supply Chain, and 60 AI credits a month. Secrets isn't in it (pricing as of November 24, 2026). Keygraph's Community Program gives Shannon Pro, every module included, at no cost to seed or pre-Series-A startups with 20 or fewer active developers and to U.S. 501(c)(3) nonprofits."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Semgrep open source, and what is Opengrep?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The engine is. Semgrep CE is LGPL 2.1. On December 13, 2024, Semgrep moved the rules it maintains, Community and Pro, to the Semgrep Rules License v1.0, which allows internal business use only, and Semgrep's licensing docs say vendors cannot use those rules in competing products or SaaS offerings. Opengrep is a fork of Semgrep CE at v1.100.0, also LGPL 2.1. It maintains no active ruleset of its own (its opengrep-rules repository is archived), so you bring your own rules. Shannon, Keygraph's open-source AI pentester, is AGPL-3.0 with 54k+ GitHub stars, and it needs no rules: it attacks the running app and, by default, reports only what it exploited."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does my source code or model traffic leave my environment?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It depends on how you deploy. With Shannon OSS, reports go to a local workspace and model requests go straight to the provider or endpoint you configure, so Keygraph never receives your source or your model traffic. Shannon Pro deletes the working copy after each scan and retains encrypted findings, snippets and analysis artifacts. Pro logs prompts and responses in your US or EU region. These logs may contain code and are deleted after 45 days. With Enterprise, you control retention and choose the model endpoint. With a local model, it runs fully offline. Semgrep Multimodal (formerly Semgrep Assistant) sends code to OpenAI, Amazon Bedrock, and Cloudflare Workers AI by default, under zero-data-retention agreements that bar training on it, and its AI-powered detection scans send full file contents."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is Keygraph priced compared to Semgrep's per-contributor model?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Keygraph is priced per active developer, a comparable unit to Semgrep's per-contributor metering (Teams: Code and Supply Chain $30 per contributor per month each, Secrets $15, as of November 24, 2026); current rates are on the pricing page. We frame the value on the whole program rather than seat-vs-seat because a static-only buyer still pays separately for running-app pentesting. Shannon, the open-source engine, is free under AGPL-3.0."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="icon" href="public/favicon-k.ico?v=3" type="image/x-icon" sizes="16x16 32x32 48x48">
+<link rel="icon" href="public/favicon-k.svg?v=3" type="image/svg+xml" sizes="any">
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#121110" />
+<link rel="apple-touch-icon" href="public/web-app-manifest-512x512.png?v=5" />
+<link rel="manifest" href="public/site.webmanifest?v=5" />
+<link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+<link rel="preconnect" href="https://use.typekit.net" crossorigin>
+
+<link rel="stylesheet" href="https://use.typekit.net/myc4max.css">
+<link rel="stylesheet" href="/public/site.css?v=1">
+<style>
+  html { overflow-x: hidden; }
+  h1 { font-family: var(--sans); font-size: clamp(34px, 4.5vw, 62px); letter-spacing: -0.025em; line-height: 1.04; font-weight: 700; margin: 0 0 26px; max-width: 1060px; }
+  h1 em { font-style: normal; font-weight: inherit; color: var(--text-tri); text-decoration: none; }
+  .flow-chart-animated, .flow-chart-animated * {
+    opacity: 1 !important;
+    animation: none !important;
+    transition: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+
+  .d0 { animation-delay: 0s !important; }
+  .d1 { animation-delay: 0.15s !important; }
+  .d2 { animation-delay: 0.3s !important; }
+  footer .nav-logo { color: var(--text); }
+  .footer-link:hover { color: var(--text); }
+  html { background: var(--bg); }
+  body { min-height: 100vh !important; display: flex !important; flex-direction: column !important; }
+  body > footer { margin-top: auto !important; }
+  .footer-socials a:hover { color: var(--text); }
+
+  @media (max-width: 640px) {
+    nav { padding: 0; }
+    footer { padding: 48px 0 20px; }
+  }
+  main.cf-dark {
+    position: relative; isolation: isolate; background: var(--ground);
+    --bg: var(--ground); --bg-alt: var(--panel); --paper: var(--panel); --white: var(--ramp-11);
+    --ink: var(--ramp-10); --text: var(--ramp-10); --text-sec: var(--ramp-7); --text-tri: var(--ramp-6);
+    --border: var(--hud-line); --border-lt: var(--hud-hair); --accent: var(--yellow);
+    color: var(--text);
+  }
+  main.cf-dark::before { content: none; }
+  main.cf-dark::after {
+    content: ""; position: absolute; z-index: -1; pointer-events: none;
+    top: 0; bottom: 0; left: 50%; transform: translateX(-50%);
+    width: min(calc(var(--container) + 2px), 100%);
+    border-left: 1px solid var(--hud-hair);
+    border-right: 1px solid var(--hud-hair);
+  }
+  @media (max-width: 1300px) { main.cf-dark::after { display: none; } }
+  main.cf-dark > .nav-mobile-menu {
+    --bg: var(--ground); --bg-alt: var(--panel); --paper: var(--panel); --white: var(--ramp-11);
+    --ink: var(--ramp-10); --text: var(--ramp-10); --text-sec: var(--ramp-7); --text-tri: var(--ramp-6);
+    --border: var(--hud-line); --border-lt: var(--hud-hair); --accent: var(--yellow);
+    color: var(--text);
+  }
+  main.cf-dark .btn-primary {
+    background: var(--btn-bg); border-color: var(--btn-bg); color: var(--btn-ink); box-shadow: none;
+  }
+  main.cf-dark .btn-primary:hover {
+    background: var(--btn-bg-hover); border-color: var(--btn-bg-hover); color: var(--btn-ink);
+  }
+  main.cf-dark ~ footer {
+    position: relative; background: var(--ground);
+    --bg: var(--ground); --bg-alt: var(--panel); --paper: var(--panel); --white: var(--ramp-11);
+    --ink: var(--ramp-10); --text: var(--ramp-10); --text-sec: var(--ramp-7); --text-tri: var(--ramp-6);
+    --border: var(--hud-line); --border-lt: var(--hud-hair); --accent: var(--yellow);
+    color: var(--text);
+  }
+  main.cf-dark [style*="background:var(--white)"] { background: var(--bg-alt) !important; }
+</style>
+
+<style>
+  :root { --cmp-pos: var(--accent-text); }
+  .kg-skip-link { background: var(--btn-bg); color: var(--btn-ink); }
+  #main-content code { font-family: var(--code); font-size: 0.9em; background: var(--paper); border: 1px solid var(--hud-line); border-radius: var(--radius-sm); padding: 1px 5px; color: var(--text); }
+  @media (max-width: 980px) { html, body { overflow-x: hidden; max-width: 100vw; } }
+  @media (min-width: 761px) { main#main-content.cf-dark::after { display: block; } }
+  .kgx-body :is(i, em) { font-style: normal; }
+  .p2-hero-plate { position: absolute; inset: 84px var(--gutter) 26px; z-index: 0;
+    border-radius: 26px; overflow: hidden; pointer-events: none; }
+  .p2-cta-row { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+  @media (max-width: 760px) { .p2-plate h2 br { display: none; } }
+  .p2-cells { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 1px solid var(--hud-hair); border-left: 1px solid var(--hud-hair); }
+  .p2-final { padding: 0 0 26px; }
+  .p2-plate { position: relative; overflow: hidden; border-radius: 26px; margin: 0 var(--gutter);
+    padding: 92px var(--gutter) 96px; text-align: center; }
+  .p2-plate > * { position: relative; z-index: 1; }
+  .p2-plate h2 { font-family: var(--sans); font-size: clamp(30px, 4.2vw, 52px); font-weight: 700;
+    letter-spacing: -0.03em; line-height: 1.05; margin: 0 auto 18px; max-width: 880px; }
+  .p2-plate p { font-size: 17px; line-height: 1.55; margin: 0 auto 32px; max-width: 560px; }
+  @media (max-width: 700px) {
+    .p2-hero-plate { inset: 76px var(--gutter) 18px; border-radius: 20px; }
+    .p2-final { padding-bottom: 18px; }
+    .p2-plate { padding: 64px var(--gutter) 68px; border-radius: 20px; }
+  }
+  .kgx-card:hover .cp-art :is(.ca-tile.ca-acc, .ca-pill.ca-acc, .ca-zone.ca-acc, .ca-win.ca-acc) {
+    stroke: var(--yellow); }
+  .kgx-card:hover .cp-art :is(.ca-m.ca-acc, .ca-t.ca-acc, .ca-h.ca-acc) { fill: var(--accent-text); }
+  .kgx-ag .cp-art :is(.ca-ok, .ca-ok-ic, .ca-no, .ca-no-x, .ca-head) { transform-box: fill-box;
+    transform-origin: center; }
+  .kgx-card:hover .cp-art :is(.ca-ok, .ca-ok-ic) { animation: ca-pop 0.6s cubic-bezier(0.3, 1.6, 0.4, 1) 0.1s both; }
+  .kgx-card:hover .cp-art :is(.ca-no, .ca-no-x) { animation: ca-shake 0.55s ease-in-out 0.1s both; }
+  @keyframes ca-pop { 0% { transform: scale(1); } 45% { transform: scale(1.32); } 100% { transform: scale(1); } }
+  @keyframes ca-shake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-3px); }
+    40% { transform: translateX(3px); } 60% { transform: translateX(-2px); } 80% { transform: translateX(2px); } }
+  @media (prefers-reduced-motion: reduce) {
+    .kgx-card:hover .cp-art :is(.ca-ok, .ca-ok-ic, .ca-no, .ca-no-x, .ca-head) { animation: none; } }
+  @media (max-width: 600px) {
+    .p2-plate h2 { font-size: clamp(26px, 6.9vw, 28px); }
+  }
+  @media (max-width: 700px) {
+    .kgx-body > .p2-section:has(> .kgx-spec-frame) { display: flex; flex-direction: column; }
+  }
+  @media (max-width: 700px) {
+    html #main-content :is(.kgx-link-cells, .p2-cells-3.kgx-prose-cells) {
+      grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    html #main-content :is(.kgx-link-cells, .p2-cells-3.kgx-prose-cells) > .p2-cell {
+      padding: 22px 16px 26px; }
+    html #main-content :is(.kgx-link-cells, .p2-cells-3.kgx-prose-cells) > .p2-cell h3 { font-size: 15px; }
+    html #main-content :is(.kgx-link-cells, .p2-cells-3.kgx-prose-cells) > .p2-cell p { font-size: 13px; }
+    html #main-content :is(.kgx-link-cells, .p2-cells-3.kgx-prose-cells) > .p2-cell .p2-cell-icon {
+      margin-bottom: 12px; }
+    html #main-content :is(.kgx-link-cells, .p2-cells-3.kgx-prose-cells) > .p2-cell::after { display: none; }
+    html #main-content :is(.kgx-link-cells, .p2-cells-3.kgx-prose-cells) > .p2-cell:nth-child(2n)::after { display: block; }
+    html #main-content :is(.kgx-link-cells, .p2-cells-3.kgx-prose-cells) > .p2-cell:last-of-type:nth-child(odd) {
+      grid-column: 1 / -1; }
+    html #main-content :is(.kgx-link-cells, .p2-cells-3.kgx-prose-cells) > .p2-cell:last-of-type:nth-child(odd)::after {
+      display: block; }
+    html #main-content :is(.kgx-link-cells, .p2-cells-3.kgx-prose-cells)::after {
+      background:
+      linear-gradient(var(--hud-mark), var(--hud-mark)) left 4px / 11px 2px no-repeat,
+      linear-gradient(var(--hud-mark), var(--hud-mark)) left 4px top 0 / 2px 11px no-repeat,
+      linear-gradient(var(--hud-mark), var(--hud-mark)) 50% 4px / 11px 2px no-repeat,
+      linear-gradient(var(--hud-mark), var(--hud-mark)) 50% 0 / 2px 11px no-repeat,
+      linear-gradient(var(--hud-mark), var(--hud-mark)) right 4px / 11px 2px no-repeat,
+      linear-gradient(var(--hud-mark), var(--hud-mark)) right 4px top 0 / 2px 11px no-repeat; } }
+</style>
+
+<link rel="stylesheet" href="/public/hero-ideas.css?v=23">
+<link rel="stylesheet" href="/public/scenes/keygraph-vs-semgrep.css?v=9">
+<link rel="stylesheet" href="/public/scenes/art.css?v=3">
+<link rel="stylesheet" href="/public/scenes/page.css?v=10">
+<link rel="stylesheet" href="/public/scenes/page-keygraph-vs-semgrep.css?v=8">
+<link rel="stylesheet" href="/public/scenes/footer.css?v=21">
+<link rel="stylesheet" href="/public/scenes/menu.css?v=5">
+<link rel="stylesheet" href="/public/theme.css?v=4">
+<script src="/public/theme.js?v=5" nonce="f9HmrGTnD5mGRzw4JNEylPcy"></script>
+</head>
+<body>
+<a class="kg-skip-link" href="#main-content">Skip to main content</a>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5V39ZK9V"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+
+<script nonce="f9HmrGTnD5mGRzw4JNEylPcy">
+(function () {
+  var bar = document.getElementById('announce-bar');
+  if (!bar) return;
+  var root = document.documentElement;
+  var KEY = 'kg-announce-dismissed';
+
+  function close() {
+    bar.remove();
+    root.style.setProperty('--banner-h', '0px');
+    root.classList.add('kg-banner-gone');
+  }
+
+  /* Runs inline, before the rest of the document parses, so a bar the reader
+     already dismissed never gets a frame on screen. */
+  var seen = false;
+  try { seen = localStorage.getItem(KEY) === '1'; } catch (e) {}
+  if (seen) { close(); return; }
+
+  function setH() { root.style.setProperty('--banner-h', bar.offsetHeight + 'px'); }
+  setH();
+  window.addEventListener('resize', setH, { passive: true });
+  window.addEventListener('load', setH);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(setH);
+
+  bar.querySelector('.announce-close').addEventListener('click', function () {
+    try { localStorage.setItem(KEY, '1'); } catch (e) {}
+    close();
+    document.querySelector('#main-nav .nav-logo')?.focus({ preventScroll: true });
+  });
+
+  /* The bar scrolls away with the page; flag when it has so the fixed chrome
+     can close the gap it was holding open. */
+  function onScroll() {
+    root.classList.toggle('kg-banner-gone', window.scrollY > bar.offsetHeight);
+  }
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+})();
+
+/* The outro's only remaining job is measuring where the wordmark's ink starts,
+   so the gradient can begin exactly there. The reveal itself is pure layout --
+   a pinned panel behind an opaque page -- and needs no scroll handler. */
+(function () {
+  var outro = document.getElementById('p2-outro');
+  if (!outro) return;
+  var mark = outro.querySelector('.p2-outro-mark');
+  if (!mark) return;
+
+  /* Geist sets its ink top 0.145em below the line box top (baseline at 0.855em
+     less a 0.710em cap rise), and the line box is what getBoundingClientRect
+     reports -- so the gradient would begin high by that much without it. */
+  function measure() {
+    var pr = outro.getBoundingClientRect();
+    var mr = mark.getBoundingClientRect();
+    if (!pr.height) return;
+    var fs = parseFloat(getComputedStyle(mark).fontSize) || 0;
+    var inkTop = (mr.top - pr.top) + 0.145 * fs;
+    outro.style.setProperty('--mark-ink-top',
+      Math.max(0, Math.min(100, inkTop / pr.height * 100)).toFixed(2) + '%');
+  }
+
+  measure();
+  window.addEventListener('resize', measure, { passive: true });
+  window.addEventListener('load', measure);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+})();
+</script>
+
+<nav id="main-nav">
+  <div class="nav-inner">
+    <div class="nav-left">
+      <a href="/" class="nav-logo"><img src="/public/keygraph-logo.svg?v=1" alt="Keygraph" width="109" height="26"></a>
+    </div>
+    <div class="nav-links">
+      <div class="nav-dropdown-wrap nav-mega" id="platform-dropdown">
+        <button class="nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false">
+          Platform
+          <svg class="nav-chev" aria-hidden="true" viewBox="0 0 24 24"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><path d="M6 9L12 15L18 9"/></g></svg>
+        </button>
+        <div class="nav-dropdown nav-mega-panel nm">
+            <div class="nm-col">
+              <div class="nm-h">Platform</div>
+              <a class="nm-i" href="/agentic-whitebox-pentester"><b>Whitebox Pentester</b><span>Reads your code, then exploits the app</span></a>
+              <a class="nm-i" href="/agentic-blackbox-pentester"><b>Blackbox Pentester</b><span>Attacks your app from the outside</span></a>
+              <a class="nm-i" href="/agentic-sast"><b>Agentic SAST</b><span>Data-flow findings, secrets included</span></a>
+              <a class="nm-i" href="/sca"><b>SCA</b><span>Shows which CVEs your code reaches</span></a>
+            </div>
+            <div class="nm-col">
+              <div class="nm-h">Tools</div>
+              <a class="nm-i" href="/security-scanner"><b>Security Scanner</b><span>Free React and Next.js scan, in beta</span></a>
+              <a class="nm-i" href="/cve-mcp"><b>CVE MCP Server</b><span>Dependency checks in your AI assistant</span></a>
+              <div class="nm-h">Services</div>
+              <a class="nm-i" href="/attestation"><b>Attestation</b><span>Signed pentest reports for audits</span></a>
+            </div>
+            <a class="nm-oss" href="/open-source"><canvas aria-hidden="true"></canvas><b>Shannon OSS</b><span>Open-source whitebox AI pentester</span><span data-stars>54k+ stars on GitHub</span></a>
+        </div>
+      </div>
+      <div class="nav-dropdown-wrap nav-mega" id="resources-dropdown">
+        <button class="nav-dropdown-trigger active" aria-haspopup="true" aria-expanded="false">
+          Resources
+          <svg class="nav-chev" aria-hidden="true" viewBox="0 0 24 24"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><path d="M6 9L12 15L18 9"/></g></svg>
+        </button>
+        <div class="nav-dropdown nav-mega-panel nm">
+            <div class="nm-col">
+              <div class="nm-h">Resources</div>
+              <a class="nm-i" href="/blog"><b>Blog</b><span>Engineering and security writing</span></a>
+              <a class="nm-i" href="/docs/"><b>Shannon Docs</b><span>Install, configure, and run</span></a>
+              <a class="nm-i" href="/shannon-benchmark"><b>Shannon benchmark</b><span>Shannon 3.0 against Aikido and XBOW</span></a>
+              <a class="nm-i" href="/integrations"><b>Integrations</b><span>Source control, SSO, ticketing, and AI</span></a>
+            </div>
+            <div class="nm-col">
+              <div class="nm-h">Compare</div>
+              <a class="nm-i" href="/keygraph-vs-xbow"><b>vs XBOW</b><span>A pentest that also closes the loop</span></a>
+              <a class="nm-i" href="/keygraph-vs-semgrep"><b>vs Semgrep</b><span>Exploits instead of pattern rules</span></a>
+              <a class="nm-i" href="/keygraph-vs-github-advanced-security"><b>vs GitHub Advanced Security</b><span>Proven exploits instead of alerts</span></a>
+              <a class="nm-i" href="/keygraph-vs-sonarqube"><b>vs SonarQube</b><span>SAST rules vs proven exploits</span></a>
+            </div>
+        </div>
+      </div>
+      <div class="nav-dropdown-wrap nav-mega" id="company-dropdown">
+        <button class="nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false">
+          Company
+          <svg class="nav-chev" aria-hidden="true" viewBox="0 0 24 24"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><path d="M6 9L12 15L18 9"/></g></svg>
+        </button>
+        <div class="nav-dropdown nav-mega-panel nm">
+            <div class="nm-col">
+              <div class="nm-h">Company</div>
+              <a class="nm-i" href="/about"><b>About Keygraph</b><span>The team behind Shannon</span></a>
+              <a class="nm-i" href="/contact"><b>Contact</b><span>Sales, support, and technical demos</span></a>
+            </div>
+            <div class="nm-col nm-two">
+              <div class="nm-h">Legal</div>
+              <a class="nm-i" href="/trust"><b>Trust Center</b><span>Every security document in one place</span></a>
+              <a class="nm-i" href="/code-security-posture"><b>Code Security Posture</b><span>How the platform handles your code</span></a>
+              <a class="nm-i" href="/subprocessors"><b>Subprocessors</b><span>Who processes your data</span></a>
+              <a class="nm-i" href="/terms"><b>Terms of Service</b><span>The terms for using Keygraph</span></a>
+              <a class="nm-i" href="/privacy"><b>Privacy Policy</b><span>How we collect and use personal data</span></a>
+              <a class="nm-i" href="/dpa"><b>DPA</b><span>Our data processing terms</span></a>
+            </div>
+        </div>
+      </div>
+      <a href="/pricing" data-page="pricing">Pricing</a>
+      <a href="/enterprise" data-page="enterprise">Enterprise</a>
+    </div>
+    <div class="nav-right">
+      <a href="https://login.keygraph.app/login" class="nav-login">Login</a>
+      <a href="/demo?to=https%3A%2F%2Fcal.com%2Fteam%2Fkeygraph%2Fkeygraph-technical-demo" class="btn-primary" style="display:inline-block;text-decoration:none"><span class="nav-cta-top">Schedule a Technical Demo</span><span class="nav-cta-scrolled">Contact Sales</span></a>
+      <button class="nav-hamburger" id="nav-hamburger" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+<main id="main-content" tabindex="-1" class="cf-dark sx-page">
+<div class="nav-mobile-menu" id="nav-mobile-menu">
+  <details name="kg-menu">
+    <summary>Platform</summary>
+    <div class="nm-sub">
+      <div class="nm-g">
+        <div class="nm-h">Platform</div>
+        <a href="/agentic-whitebox-pentester">Whitebox Pentester</a>
+        <a href="/agentic-blackbox-pentester">Blackbox Pentester</a>
+        <a href="/agentic-sast">Agentic SAST</a>
+        <a href="/sca">SCA</a>
+      </div>
+      <div class="nm-g">
+        <div class="nm-h">Tools</div>
+        <a href="/security-scanner">Security Scanner</a>
+        <a href="/cve-mcp">CVE MCP Server</a>
+        <div class="nm-h">Services</div>
+        <a href="/attestation">Attestation</a>
+        <div class="nm-h">Open source</div>
+        <a href="/open-source">Shannon OSS</a>
+      </div>
+    </div>
+  </details>
+  <details name="kg-menu">
+    <summary>Resources</summary>
+    <div class="nm-sub">
+      <div class="nm-g">
+        <div class="nm-h">Resources</div>
+        <a href="/blog">Blog</a>
+        <a href="/docs/">Shannon Docs</a>
+        <a href="/shannon-benchmark">Shannon benchmark</a>
+        <a href="/integrations">Integrations</a>
+      </div>
+      <div class="nm-g">
+        <div class="nm-h">Compare</div>
+        <a href="/keygraph-vs-xbow">vs XBOW</a>
+        <a href="/keygraph-vs-semgrep">vs Semgrep</a>
+        <a href="/keygraph-vs-github-advanced-security">vs GitHub Advanced Security</a>
+        <a href="/keygraph-vs-sonarqube">vs SonarQube</a>
+      </div>
+    </div>
+  </details>
+  <details name="kg-menu">
+    <summary>Company</summary>
+    <div class="nm-sub">
+      <div class="nm-wide" style="--rows:1">
+        <div class="nm-h">Company</div>
+        <a href="/about">About Keygraph</a>
+        <a href="/contact">Contact</a>
+      </div>
+      <div class="nm-wide" style="--rows:3">
+        <div class="nm-h">Legal</div>
+        <a href="/trust">Trust Center</a>
+        <a href="/code-security-posture">Code Security Posture</a>
+        <a href="/subprocessors">Subprocessors</a>
+        <a href="/terms">Terms of Service</a>
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/dpa">DPA</a>
+      </div>
+    </div>
+  </details>
+  <a class="nm-row" href="/pricing">Pricing</a>
+  <a class="nm-row" href="/enterprise">Enterprise</a>
+  <a class="nm-row" href="https://login.keygraph.app/login">Login</a>
+  <a href="/demo?to=https%3A%2F%2Fcal.com%2Fteam%2Fkeygraph%2Fkeygraph-technical-demo" class="mobile-nav-cta">Schedule a Technical Demo</a>
+</div>
+
+<section class="kh kh-moire">
+  <canvas class="kh-canvas" aria-hidden="true"></canvas>
+  <div class="kh-copy">
+    <h1>Keygraph vs Semgrep: <br>static analysis, then <br>the exploit that <br>proves it</h1>
+    <div class="kh-foot">
+      <p class="kh-sub">Compare rule-based code scanning with Keygraph’s source analysis and live pentesting.</p>
+      <div class="p2-cta-row">
+        <a href="/demo?to=https%3A%2F%2Fcal.com%2Fteam%2Fkeygraph%2Fkeygraph-technical-demo" class="p2-btn p2-btn-primary">Schedule a Technical Demo&nbsp;&rarr;</a>
+        <a href="https://github.com/KeygraphHQ/shannon" class="p2-btn p2-btn-ghost" target="_blank" rel="noopener noreferrer">Shannon on GitHub</a>
+      </div>
+    </div>
+  </div>
+</section>
+<script src="/public/scenes/core.js?v=12" defer nonce="f9HmrGTnD5mGRzw4JNEylPcy"></script>
+<script src="/public/scenes/art.js?v=3" defer nonce="f9HmrGTnD5mGRzw4JNEylPcy"></script>
+<script src="/public/scenes/keygraph-vs-semgrep.js?v=10" defer nonce="f9HmrGTnD5mGRzw4JNEylPcy"></script>
+<script src="/public/scenes/page-keygraph-vs-semgrep.js?v=3" defer nonce="f9HmrGTnD5mGRzw4JNEylPcy"></script>
+<script src="/public/scenes/footer.js?v=7" defer nonce="f9HmrGTnD5mGRzw4JNEylPcy"></script>
+<script src="/public/scenes/menu.js?v=5" defer nonce="f9HmrGTnD5mGRzw4JNEylPcy"></script>
+<script src="/public/scenes/fold.js?v=2" defer nonce="f9HmrGTnD5mGRzw4JNEylPcy"></script>
+
+
+<section class="sx sx-first sx-say sx-lead-say">
+  <div class="sx-in">
+    <p class="sx-big">Semgrep checks code against rules. <span class="en-quiet">Keygraph also tests the running app.</span></p>
+    <div class="sx-cols" style="--n: 3">
+      <p>Semgrep flags code that matches rules from its registry or your own team.</p>
+      <p>A match gives developers a specific pattern to review. The next question is whether the issue can be exploited.</p>
+      <p>A Keygraph whitebox pentest checks suspected flaws in staging. Each verified finding includes a working exploit.</p>
+    </div>
+  </div>
+</section>
+
+
+<section class="sx sx-sides">
+  <canvas class="kh-canvas" aria-hidden="true"></canvas>
+  <div class="sx-in">
+    <div class="sx-head">
+      <h2>Pattern-matching finds the known. Reasoning finds the rest.</h2>
+      <p>Semgrep parses source into ASTs and matches rules written to mirror the code they catch, with cross-file taint analysis in the Pro Engine. That design is exactly why it&rsquo;s fast, deterministic, and easy to extend. It&rsquo;s also the limit: detection is bounded by what the rule set describes, and a match carries no evidence of reachability or impact. Keygraph reasons over program behavior instead, then validates each candidate by exploiting it.</p>
+    </div>
+    <div class="sx-field" aria-hidden="true"></div>
+    <div class="sx-pair sg-row">
+      <div>
+        <p class="sx-tag">Semgrep</p>
+        <h3>Match a pattern</h3>
+        <p class="sx-tag">rule-based</p>
+        <ol class="sg-steps"><li>parse source into ASTs</li><li>match registry and custom rules + cross-file taint (Semgrep Code)</li><li>emit findings for triage</li></ol>
+        <p><strong>Output: a static match, unvalidated.</strong></p>
+        <p>Deterministic and CI-fast on known vulnerability classes, extensible with custom rules and policy-as-code. Bounded by the signature set: severity is assumed from the rule, not demonstrated against the target.</p>
+      </div>
+      <div>
+        <p class="sx-tag">Keygraph</p>
+        <h3>Prove it works</h3>
+        <p class="sx-tag">reasoning + exploitation</p>
+        <ol class="sg-steps"><li>build the code property graph</li><li>LLM reasoning over trust boundaries + dataflow</li><li>exploit the running app &middot; capture PoC</li></ol>
+        <p><strong>Output: an exploit-validated vulnerability.</strong></p>
+        <p>Surfaces the interprocedural, multi-step, and business-logic flaws no signature describes, then labels each result exploited, potential, or false positive, with a reproducible PoC and static-dynamic correlation into one finding per vulnerability.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="sx sx-truth">
+  <canvas class="kh-canvas" aria-hidden="true"></canvas>
+  <div class="sx-in sx-split">
+    <div class="sx-text">
+      <h2>An exploit is reproducible ground truth</h2>
+      <p class="sx-lead">Semgrep&rsquo;s strongest argument is that rules are deterministic and AI is probabilistic, and security teams want reproducible, audit-grade results. It&rsquo;s a fair point, and it&rsquo;s why Keygraph doesn&rsquo;t bet everything on reasoning: it runs <strong>deterministic engines for dependencies and secrets,</strong> and brings reasoning in where rules fall short.</p>
+      <p>But the deepest form of reproducibility isn&rsquo;t a pattern match; it&rsquo;s a working exploit. <strong>It either fires or it doesn&rsquo;t, every time.</strong> A reproduced exploit proves impact; a rule match only proves presence. And the industry already agrees rules alone aren&rsquo;t enough: Semgrep itself now ships AI-powered detection for flaws like IDOR and broken authorization.</p>
+    </div>
+    <div class="sx-art" aria-hidden="true"></div>
+  </div>
+  <div class="sx-in">
+    <p class="sx-big sg-claim"><span class="en-quiet">The real question was never rules versus AI.</span> It&rsquo;s who pairs reasoning with proof.</p>
+  </div>
+</section>
+
+
+<section class="sx sx-spans">
+  <canvas class="kh-canvas" aria-hidden="true"></canvas>
+  <div class="sx-in">
+    <div class="sx-head">
+      <h2>Semgrep and Keygraph both find candidate vulnerabilities in your code. <br>The difference is everything after detection.</h2>
+      <p>After Find, Semgrep hands the queue to your team to triage, fix, and re-scan. Keygraph carries each finding through Prove, Fix, and Verify: exploit validation, a fix delivered for your review, and re-exploitation to confirm closure.</p>
+    </div>
+    <div class="sx-field">
+      <div class="sg-tool"><p class="sx-tag">Semgrep</p><p class="sx-big">1 of 4</p><p class="visually-hidden">Find: yes. Prove: no. Fix: no. Verify: no.</p></div>
+      <div class="sg-tool"><p class="sx-tag">Keygraph</p><p class="sx-big">4 of 4</p><p class="visually-hidden">Find: yes. Prove: yes. Fix: yes. Verify: yes.</p></div>
+    </div>
+    <ol class="sx-cols">
+      <li><h3>Find</h3><p class="sx-tag">both</p><p>Detection across the code-side surface: SAST, SCA, and secrets. Semgrep pairs its rules with AI detection through Semgrep Multimodal; Keygraph runs CPG plus LLM reasoning at every node.</p></li>
+      <li><h3>Prove</h3><p class="sx-tag">Keygraph</p><p>Keygraph exploits each finding against the running app and ships a reproducible PoC, labeling every result exploited, potential, or false positive. Semgrep returns candidates to triage; it does not exploit the running app.</p></li>
+      <li><h3>Fix</h3><p class="sx-tag">Keygraph</p><p>Keygraph drives the remediation: source-level fixes delivered as reviewable pull requests, managed on one deduplicated, Jira-synced findings list with SLA tracking, rather than handing the team a list of candidates.</p></li>
+      <li><h3>Verify</h3><p class="sx-tag">Keygraph</p><p>Once you deploy the fix, Keygraph can replay the original test and record whether the issue is still reproducible.</p></li>
+    </ol>
+  </div>
+</section>
+
+
+<section class="sx sx-say sx-presence">
+  <div class="sx-in">
+    <h2 class="sx-big">Presence is not impact.</h2>
+    <p class="sx-big en-quiet">Identification is scanner work; validation is pentest work, and that split is where a platform that validates and re-verifies pulls away from a scanner that hands back candidates.</p>
+  </div>
+</section>
+
+
+<section class="sx sx-table-sec">
+  <div class="sx-in">
+    <h2 id="jump-table-sec">How Keygraph compares to Semgrep</h2>
+    <div class="table-scroll">
+      <table class="sx-compare">
+      <caption class="visually-hidden">Capability comparison: Keygraph versus Semgrep</caption>
+      <colgroup><col style="width: 25.7%"><col><col></colgroup>
+      <thead>
+        <tr><th scope="col">Capability</th><th scope="col">Keygraph</th><th scope="col">Semgrep</th></tr>
+      </thead>
+      <tbody>
+        <tr class="sx-band"><th colspan="3" scope="colgroup">Static analysis</th></tr>
+        <tr><th scope="row">SAST<span class="sx-tag">Reasoning, not just patterns</span></th><td data-l="Keygraph"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">Full</span> CPG plus LLM reasoning at every node</div></div></td><td data-l="Semgrep"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">Full</span> rule/pattern-based; Pro Engine adds cross-file dataflow and Pro rules (250+ for JavaScript, 230+ for TypeScript, 710+ for Python); AI detection, triage, and remediation in every tier through Semgrep Multimodal, metered by AI credits (60 a month on Free, 20 per contributor a month on Teams, 50 per contributor a month on Enterprise, as of November 24, 2026)</div></div></td></tr>
+        <tr><th scope="row">SCA + reachability<span class="sx-tag">Reachable CVEs first</span></th><td data-l="Keygraph"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">Full</span> advisory to function to real call chain, then confirms reachability by exploiting it</div></div></td><td data-l="Semgrep"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">Full</span> Supply Chain prioritizes reachable dependency vulns</div></div></td></tr>
+        <tr><th scope="row">Secret scanning<span class="sx-tag">Catch leaked credentials</span></th><td data-l="Keygraph"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">Full</span> 40+ types + LLM context pass; masking</div></div></td><td data-l="Semgrep"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">Full</span> semantic + entropy analysis with validation</div></div></td></tr>
+        <tr><th scope="row">AI false-positive triage<span class="sx-tag">Less noise to review</span></th><td data-l="Keygraph"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">Full</span></div></div></td><td data-l="Semgrep"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">Full</span></div></div></td></tr>
+        <tr class="sx-band"><th colspan="3" scope="colgroup">Dynamic testing &amp; exploitation</th></tr>
+        <tr><th scope="row">Dynamic pentest of the running app<span class="sx-tag">Attacks the live app</span></th><td data-l="Keygraph"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">Full</span> autonomous agents exploit the live app in a real browser</div></div></td><td data-l="Semgrep"><div class="sx-cell"><span class="sx-mark sx-mark-no"></span><div><span class="visually-hidden">Not offered</span> static only; DAST needs a third-party integration</div></div></td></tr>
+        <tr><th scope="row">Blackbox testing<span class="sx-tag">External attacker view, zero knowledge</span></th><td data-l="Keygraph"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">Full</span> zero-knowledge agents attack from outside, no code access</div></div></td><td data-l="Semgrep"><div class="sx-cell"><span class="sx-mark sx-mark-no"></span><div><span class="visually-hidden">Not offered</span> static analysis only</div></div></td></tr>
+        <tr><th scope="row">Gray-box testing<span class="sx-tag">Blackbox plus provided context and steerability</span></th><td data-l="Keygraph"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">Full</span> optional credentials, focus areas, business context, and OpenAPI specs steer the agents</div></div></td><td data-l="Semgrep"><div class="sx-cell"><span class="sx-mark sx-mark-no"></span><div><span class="visually-hidden">Not offered</span></div></div></td></tr>
+        <tr><th scope="row">Exploit validation / PoC<span class="sx-tag">Proof, not theory</span></th><td data-l="Keygraph"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">Full</span> every pentest finding exploited, with a reproducible PoC; static findings reported separately</div></div></td><td data-l="Semgrep"><div class="sx-cell"><span class="sx-mark sx-mark-no"></span><div><span class="visually-hidden">Not offered</span> findings are candidates to triage</div></div></td></tr>
+        <tr><th scope="row">Business-logic testing<span class="sx-tag">Invariant discovery + PoC</span></th><td data-l="Keygraph"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">Full</span> invariant discovery + violation + PoC</div></div></td><td data-l="Semgrep"><div class="sx-cell"><span class="sx-mark sx-mark-part"></span><div><b>Partial</b>custom rules, plus AI IDOR/broken-auth detection via Semgrep Multimodal (launched 2026); no dynamic exploit of the running app</div></div></td></tr>
+        <tr class="sx-band"><th colspan="3" scope="colgroup">Correlation &amp; remediation</th></tr>
+        <tr><th scope="row">Static-dynamic correlation<span class="sx-tag">The source map directs the pentest</span></th><td data-l="Keygraph"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">Full</span> static map directs the pentest; one correlated result set</div></div></td><td data-l="Semgrep"><div class="sx-cell"><span class="sx-mark sx-mark-no"></span><div><span class="visually-hidden">Not offered</span></div></div></td></tr>
+        <tr><th scope="row">Findings system of record<span class="sx-tag">One canonical record</span></th><td data-l="Keygraph"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">Full</span> one canonical, deduplicated finding per vuln across tools, with SLA tracking and bidirectional Jira sync</div></div></td><td data-l="Semgrep"><div class="sx-cell"><span class="sx-mark sx-mark-part"></span><div><b>Partial</b>consolidated within its own suite; no cross-vendor canonical record or remediation-SLA policy</div></div></td></tr>
+        <tr class="sx-band"><th colspan="3" scope="colgroup">Deployment &amp; trust</th></tr>
+        <tr><th scope="row">Runs air-gapped<span class="sx-tag">Engine runs in your perimeter</span></th><td data-l="Keygraph"><div class="sx-cell"><span class="sx-mark"></span><div>Shannon OSS and Enterprise can run offline after setup with a local model. Enterprise installs and upgrades need access to the Keygraph registry.</div></div></td><td data-l="Semgrep"><div class="sx-cell"><span class="sx-mark sx-mark-part"></span><div><b>Partial</b>Semgrep CE runs offline with local rules and <code>--metrics off</code>; <code>semgrep ci</code> sends findings, never source code, to the cloud AppSec Platform, and Semgrep Multimodal sends code to OpenAI, Amazon Bedrock, and Cloudflare Workers AI by default</div></div></td></tr>
+        <tr><th scope="row">BYOK: your own model key<span class="sx-tag">Your key, your provider</span></th><td data-l="Keygraph"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">Full</span> your own model key in every edition: Anthropic, OpenAI, or AWS Bedrock, plus xAI in Shannon OSS (Grok through AWS Bedrock or Azure for now). In Shannon Pro, model requests run through Keygraph&rsquo;s LLM gateway under your key. Shannon OSS and Shannon Enterprise can also use an OpenAI- or Anthropic-compatible gateway you run, or a local model through Ollama, vLLM, or LM Studio</div></div></td><td data-l="Semgrep"><div class="sx-cell"><span class="sx-mark sx-mark-part"></span><div><b>Partial</b>OpenAI, Amazon Bedrock, and Cloudflare Workers AI by default; your own key for OpenAI, Amazon Bedrock, Microsoft Foundry, Google Gemini, xAI, or Anthropic on Enterprise only. Your own OpenAI key drops Semgrep&rsquo;s fine-tuned models, AI-powered detection scans still use AI credits, and the provider list has no local model</div></div></td></tr>
+        <tr class="sx-band"><th colspan="3" scope="colgroup">Open source &amp; pricing</th></tr>
+        <tr><th scope="row">Open source<span class="sx-tag">Read it before you buy</span></th><td data-l="Keygraph"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">Full</span> Shannon, AGPL-3.0, 54k+ stars</div></div></td><td data-l="Semgrep"><div class="sx-cell"><span class="sx-mark sx-mark-part"></span><div><b>Partial</b>the CE engine is LGPL 2.1; Semgrep-maintained rules moved to the Semgrep Rules License v1.0 on December 13, 2024, for internal business use only, and Opengrep forked the engine at v1.100.0</div></div></td></tr>
+        <tr><th scope="row">Pricing (public, sourced)<span class="sx-tag">What you actually pay</span></th><td data-l="Keygraph"><div class="sx-cell"><span></span><div>Pro $50 per active developer per month plus model usage; Enterprise custom. Shannon OSS is free</div></div></td><td data-l="Semgrep"><div class="sx-cell"><span></span><div>Free: Code and Supply Chain for up to 10 contributors and 10 private repos. Teams: Code $30, Supply Chain $30, Secrets $15 per contributor / mo, up to 500 private repos. Enterprise: custom (as of November 24, 2026)</div></div></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <ul class="sx-key">
+      <li><span class="sx-mark" aria-hidden="true"></span>Full</li>
+      <li><span class="sx-mark sx-mark-part" aria-hidden="true"></span>Partial, limited or adjacent</li>
+      <li><span class="sx-mark sx-mark-no" aria-hidden="true"></span>Not offered</li>
+    </ul>
+  </div>
+</section>
+
+
+<section class="sx sx-runs">
+  <div class="sx-in">
+    <div class="sx-head">
+      <h2 id="jump-runs">How each one runs</h2>
+      <p><strong>Authorized use only.</strong> Shannon actively executes exploits. Run it only against applications and environments you own or have explicit written authorization to test, and never against production systems. Semgrep reads source code and never executes it.</p>
+    </div>
+    <div class="sx-pair sg-row">
+      <div>
+        <p class="sx-tag">Semgrep</p>
+        <h3>Rules matched against the source</h3>
+        <p class="sx-tag">no running app</p>
+        <pre class="sx-code" tabindex="0">semgrep scan --config p/default \
+  --metrics off --sarif-output=semgrep.sarif</pre>
+        <p><code>--config p/default</code> pulls a ruleset from the <a href="https://semgrep.dev/explore" rel="noopener noreferrer" target="_blank">Semgrep Registry</a>. Community Edition tracks taint <a href="https://docs.semgrep.dev/semgrep-pro-vs-oss" rel="noopener noreferrer" target="_blank">within a single function</a>. With an account, <code>semgrep ci</code> runs your organization&rsquo;s policies and can add <a href="https://docs.semgrep.dev/semgrep-code/semgrep-pro-engine-intro" rel="noopener noreferrer" target="_blank">cross-file analysis</a>.</p>
+        <p><strong>Output:</strong> text, JSON, SARIF, GitLab SAST, or JUnit XML (<a href="https://docs.semgrep.dev/getting-started/cli" rel="noopener noreferrer" target="_blank">formats</a>).</p>
+      </div>
+      <div>
+        <p class="sx-tag">Shannon OSS</p>
+        <h3>The source, the running app, and a model</h3>
+        <p class="sx-tag">open-source AI pentester</p>
+        <pre class="sx-code" tabindex="0">npx @keygraph/shannon@latest start \
+  -u https://staging.example.com \
+  -r /absolute/path/to/source</pre>
+        <p>Agents read the code and explore the running app for five classes: injection, XSS, authentication, authorization, and SSRF. A sixth exploit agent takes code-analysis findings outside those classes. Exploit agents then attempt a real proof of concept for each candidate, and in the default exploit mode only the ones that work reach the report.</p>
+        <p><strong>Output:</strong> reports in PDF, Markdown, JSON, and SARIF. SARIF also lists findings Shannon couldn&rsquo;t exploit, each marked with its status. The <a href="https://github.com/KeygraphHQ/shannon-action" rel="noopener noreferrer" target="_blank">GitHub Action</a> can fail the build at a severity you set, and it tells an incomplete assessment apart from a clean one. A full run <a href="/docs/explanations/faq/">typically takes a few hours</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="sx sx-from">
+  <div class="sx-in">
+    <h2 id="jump-from">Coming from Semgrep</h2>
+    <div class="sg-groups">
+      <div>
+        <h3>Shannon OSS does it too</h3>
+        <ul>
+          <li><h4>Offline scans</h4><p>Shannon OSS can run air-gapped with a <a href="/docs/how-to/ai-providers/">local model</a> served through Ollama, vLLM, or LM Studio, and Keygraph never receives your source. Fetch the Shannon CLI and its Docker images, or <a href="/docs/how-to/source-build/">build it from source</a>, before you disconnect.</p></li>
+          <li><h4>SARIF in CI</h4><p>The <a href="/docs/how-to/ci-cd/">GitHub Action and the GitLab component</a> write SARIF and can fail the build at a severity you set.</p></li>
+          <li><h4>Free to start</h4><p>Shannon is AGPL-3.0, with no account and no credits. You pay your model provider, or use a ChatGPT subscription you already have. With Anthropic or OpenAI models, ChatGPT included, first complete the cyber verification each vendor asks of security testers (<a href="/docs/how-to/ai-providers/#cyber-safeguards-do-this-before-your-first-scan">AI providers guide</a>, <a href="/docs/tutorials/subscription-scan/">subscription guide</a>).</p></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Shannon Pro adds it</h3>
+        <ul>
+          <li><h4>A scan on every pull request</h4><p>Pro&rsquo;s static analysis runs on pull requests, releases, and a schedule, with taint tracking on a <a href="/docs/explanations/keygraph-platform/">code property graph</a>.</p></li>
+          <li><h4>Dependencies and secrets</h4><p>SCA with reachability, and secrets scanning that includes repository history.</p></li>
+          <li><h4>Small teams at no cost</h4><p>The <a href="/community-program">Community Program</a> gives Pro, every module included, at no cost to seed or pre-Series-A startups with 20 or fewer active developers and to U.S. 501(c)(3) nonprofits.</p></li>
+          <li><h4>One place to triage</h4><p>Assignment, false-positive and risk-acceptance decisions, SLAs, and two-way Jira sync.</p></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="sx sx-fits">
+  <div class="sx-in sx-ask">
+    <h2>When Semgrep still fits</h2>
+    <ul class="sg-fits">
+      <li><p>You want your own coding standards enforced as rules that <a href="https://github.com/semgrep/semgrep" rel="noopener noreferrer" target="_blank">look like the code they match</a>.</p></li>
+      <li><p>The code isn&rsquo;t a web app you can run, such as a library or Terraform.</p></li>
+    </ul>
+  </div>
+</section>
+
+
+<section class="sx sx-both">
+  <div class="sx-in sg-file">
+    <div>
+      <h2>Run both</h2>
+      <p>Shannon fits a release or a schedule against staging, and Semgrep fits every pull request. The Shannon job stays off pull requests, so an untrusted pull request never runs next to your model key, and it runs from a private repository: the Action refuses public ones, because its reports describe your vulnerabilities.</p>
+      <p>The Action runs Shannon 3.0.0 by default, and its default model is <code>anthropic:claude-sonnet-4-6</code>, so the secret holds an Anthropic key. See the <a href="/docs/how-to/ci-cd/">CI/CD docs</a> before you set a later <code>version</code> or another <code>model</code>.</p>
+      <p>The Semgrep job adapts Semgrep&rsquo;s <a href="https://docs.semgrep.dev/semgrep-ci/sample-ci-configs" rel="noopener noreferrer" target="_blank">Community Edition sample</a>. Uploading SARIF to GitHub code scanning from a private repository <a href="https://docs.github.com/en/code-security/code-scanning/introduction-to-code-scanning/about-code-scanning" rel="noopener noreferrer" target="_blank">needs a GitHub Code Security license</a>. Without one, set <code>upload-sarif</code> to <code>false</code> (the Action still saves its report and SARIF as workflow artifacts) and replace the Semgrep upload step with <code>actions/upload-artifact</code>.</p>
+    </div>
+    <pre class="sx-code" tabindex="0">name: Security checks
+
+on:
+  pull_request:
+  release:
+    types: [published]
+  schedule:
+    - cron: '20 3 * * 1'
+
+permissions:
+  contents: read
+  actions: read
+  security-events: write
+
+jobs:
+  shannon:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: KeygraphHQ/shannon-action@v1
+        with:
+          url: https://staging.example.com
+          api-key: ${{ secrets.SHANNON_AI_API_KEY }}
+          fail-on-severity: high
+          upload-sarif: true
+
+  semgrep:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    container:
+      image: semgrep/semgrep
+    steps:
+      - uses: actions/checkout@v6
+      - run: semgrep scan --config p/default --metrics off --error --sarif-output=semgrep.sarif
+      - uses: github/codeql-action/upload-sarif@v4
+        if: always()
+        with:
+          sarif_file: semgrep.sarif</pre>
+  </div>
+</section>
+
+
+<section class="sx sx-cost">
+  <div class="sx-in">
+    <div class="sx-head">
+      <h2 id="jump-cost">Compare security budgets, not seat prices</h2>
+      <p>A scanner seat next to a platform seat is the wrong comparison. The real one is a single platform against a scanner plus the separate pentest it still needs, plus the gap between them. Semgrep is static-only, so a team that needs assurance about the running app still buys a third-party penetration test on top.</p>
+    </div>
+    <div class="sx-dial">
+      <label for="kg-calc-team">Contributors: <strong id="kg-calc-team-val">50</strong></label>
+      <input type="range" id="kg-calc-team" min="1" max="200" value="50" step="1" aria-label="Number of contributors">
+    </div>
+    <div class="sx-sum">
+      <div>
+        <p class="sx-tag">Semgrep + annual pentest</p>
+        <p class="sx-total"><span id="c-comp-total">$32,000 to $57,000</span></p>
+        <p class="sx-tag">Per year</p>
+        <div class="sx-lines">
+          <div><span>Teams: Code + Secrets, $45 per contributor / month</span><span id="c-lic">$27,000</span></div>
+          <div><span>One web-app pentest, one point in time</span><span>$5,000 to $30,000</span></div>
+        </div>
+        <p>Static scanning plus a single engagement against the running app.</p>
+      </div>
+      <div>
+        <p class="sx-tag">Keygraph &middot; all-in</p>
+        <p class="sx-total"><span id="c-kg-total">$30,000</span></p>
+        <p class="sx-tag">Per year</p>
+        <div class="sx-lines">
+          <div><span>Pro, $50 per active developer per month</span><span id="c-kg-devs">50 developers</span></div>
+          <div><span>Scans and pentests every build</span><span>included</span></div>
+        </div>
+        <p>Pro covers the whole cloud platform on your own model keys (BYOK): whitebox and blackbox pentesting, business-logic testing, agentic SAST, SCA, secrets scanning, and code remediation. No add-ons.</p>
+      </div>
+    </div>
+    <p class="sx-big sg-verdict" id="c-verdict" aria-live="polite">Shannon Pro costs $30,000 a year plus model usage. Pentesting is included. <span class="en-quiet">At 50 contributors, Semgrep plus one annual pentest runs $32,000 to $57,000 a year.</span></p>
+    <div class="p2-cta-row">
+      <a class="p2-btn p2-btn-ghost" href="/pricing">See full pricing</a>
+      <a class="p2-btn p2-btn-primary" href="/demo?to=https%3A%2F%2Fcal.com%2Fteam%2Fkeygraph%2Fkeygraph-technical-demo">Schedule a Technical Demo&nbsp;&rarr;</a>
+    </div>
+    <p class="sx-fine">A contributor is anyone who made at least one commit to a Semgrep-scanned private repo in the last 90 days. Pricing sources: Semgrep Teams: Code $30 and Supply Chain $30 per contributor per month, sold per product, and Secrets $15 (semgrep.dev/pricing, checked November 24, 2026). A third-party web-application penetration test usually runs $5,000 to $30,000 per engagement (TCM Security, July 2024; DeepStrike, checked November 24, 2026). Shannon Pro costs <a href="/pricing">$50 per active developer per month</a> plus model usage, computed here at the same headcount. Estimates for comparison only; actual costs vary by scope.</p>
+  </div>
+    <script nonce="f9HmrGTnD5mGRzw4JNEylPcy">
+    (function(){
+      var SEM=45, KG=50, PLO=5000, PHI=30000; // Semgrep = 30 (Teams: Code) + 15 (Secrets); pentest range sourced in the note above
+      var t=document.getElementById('kg-calc-team');
+      if(!t) return;
+      function f(n){return '$'+Math.round(n).toLocaleString('en-US');}
+      function upd(){
+        var n=+t.value, lic=SEM*n*12, kg=KG*n*12;
+        t.style.setProperty('--fill',((n-t.min)/(t.max-t.min)*100)+'%');
+        document.getElementById('kg-calc-team-val').textContent=n;
+        document.getElementById('c-lic').textContent=f(lic);
+        document.getElementById('c-comp-total').textContent=f(lic+PLO)+' to '+f(lic+PHI);
+        document.getElementById('c-kg-devs').textContent=n+(n===1?' developer':' developers');
+        document.getElementById('c-kg-total').textContent=f(kg);
+        document.getElementById('c-verdict').innerHTML='Shannon Pro costs '+f(kg)+' a year plus model usage. Pentesting is included. <span class="en-quiet">At '+n+' contributor'+(n===1?'':'s')+', Semgrep plus one annual pentest runs '+f(lic+PLO)+' to '+f(lic+PHI)+' a year.</span>';
+      }
+      t.addEventListener('input',upd); upd();
+    })();
+    </script>
+</section>
+
+
+<section class="sx sx-four">
+  <div class="sx-in">
+    <h2>Four things a scanner leaves on the table</h2>
+    <ul class="sx-cols sx-cols-open" style="--n: 2">
+      <li><h3>A candidate to triage, not a confirmed bug</h3><p class="sx-tag">A pattern, not proof</p><p>A Semgrep rule fires when code resembles a known vulnerability, so your team is still left sorting real findings from false ones. Keygraph <strong>exploits each finding against the running app</strong> and puts only exploit-validated findings, each with a reproducible PoC, in the pentest report. A rule match indicates presence; an exploit demonstrates impact.</p></li>
+      <li><h3>Finding it is the start, not the finish</h3><p class="sx-tag">Detection, then closure</p><p>Semgrep hands you candidates and triage; the fix and the proof it worked happen elsewhere. Keygraph <strong>drives remediation and re-exploits to confirm</strong>: find, prove, fix, verify in one place, so the finding that goes in is the closure that comes out. The fix-and-verify half runs as tracked work: each response chosen, prioritized, and followed to closure.</p></li>
+      <li><h3>Risk no rule ever fires on</h3><p class="sx-tag">The running app</p><p>A novel flaw, or one that emerges from how components interact, matches nothing, because nobody thought to write a rule for it, and a static scanner cannot exploit it against the deployed app. Keygraph runs <strong>data-flow and behavioral analysis, then validates against the live app</strong>, so reachable, exploitable risk is the result, not a list of candidates.</p></li>
+      <li><h3>Verified closure, in your perimeter</h3><p class="sx-tag">A cleared rule is not a closed bug</p><p>Re-scanning only confirms a pattern no longer matches, which a clever patch can satisfy without fixing the bug. Keygraph can <strong>retest the running app after you deploy the fix</strong>. Self-hosted testing stays in your environment and uses the model endpoint you configure.</p></li>
+    </ul>
+  </div>
+</section>
+
+
+<section class="sx sx-more">
+  <div class="sx-in">
+    <h2>Get more with Keygraph</h2>
+    <ul class="sx-cols sx-cols-open">
+      <li><h3>Exploits the running app, not just flags code</h3><p>Keygraph&rsquo;s agentic pentester attacks the live app in a real browser and labels every result EXPLOITED, POTENTIAL, or FALSE POSITIVE with a reproducible PoC. Semgrep is static only; dynamic testing needs a third-party DAST integration.</p><p><a href="/agentic-blackbox-pentester">Learn more</a></p></li>
+      <li><h3>Static-dynamic correlation</h3><p>The static map directs the pentest, and both stages merge into one correlated result per vulnerability. Semgrep has no dynamic side to correlate against.</p><p><a href="/agentic-sast">Learn more</a></p></li>
+      <li><h3>Business-logic testing, dynamically proven</h3><p>Keygraph discovers an application&rsquo;s invariants, then exploits IDOR, broken auth, and tenant-isolation flaws against the running app. Semgrep Multimodal now flags these statically with AI reasoning, but never exploits them against the running app to prove they are real.</p><p><a href="/agentic-whitebox-pentester#business-logic">Learn more</a></p></li>
+      <li><h3>A cleared rule isn&rsquo;t a closed vulnerability</h3><p>Re-scanning confirms the pattern no longer matches, which a clever patch can satisfy without actually fixing the bug. After deployment, Keygraph can replay the original test against the running app to check the fix.</p><p><a href="/agentic-whitebox-pentester#fixes">Learn more</a></p></li>
+    </ul>
+  </div>
+</section>
+
+
+<section class="sx sx-questions">
+  <div class="sx-in sx-ask">
+    <h2 id="jump-questions">FAQ</h2>
+    <div class="sx-faq">
+      <details>
+        <summary>Does Keygraph replace Semgrep?</summary>
+        <div class="sx-a"><p>It depends on your workflow. Keygraph combines static analysis with pentesting against your running app. Keep Semgrep alongside Keygraph if you rely on custom rules, editor feedback or existing CI checks.</p></div>
+      </details>
+      <details>
+        <summary>Does Semgrep have DAST, or test my running application?</summary>
+        <div class="sx-a"><p>No. As of November 24, 2026, Semgrep&rsquo;s <a href="https://semgrep.dev/llms.txt" rel="noopener noreferrer" target="_blank">scanning products</a> are Code (SAST), Supply Chain (SCA), and Secrets, with Semgrep Multimodal adding AI detection, triage, and remediation and Semgrep Guardian scanning code as AI coding agents write it. Semgrep <a href="https://docs.semgrep.dev/introduction" rel="noopener noreferrer" target="_blank">scans source without executing it</a>. Its answer for dynamic testing is a partner: the <a href="https://semgrep.dev/blog/2025/sast-dast-finally-in-sync-how-semgrep-stackhawk-help-appsec-teams-prioritize-real-risks/" rel="noopener noreferrer" target="_blank">StackHawk integration</a>, announced in October 2025, correlates Semgrep findings with StackHawk&rsquo;s DAST results. Keygraph does both: it reads the code, then exploits the running app.</p></div>
+      </details>
+      <details>
+        <summary>Does Shannon find broken access control?</summary>
+        <div class="sx-a"><p>Yes. Its authorization agents test horizontal and vertical access control against the running app, such as a user reaching records that belong to someone else, or a regular user reaching admin functions. Shannon Pro adds <a href="/docs/explanations/keygraph-platform/">business-logic invariants</a> such as tenant isolation and approval limits.</p></div>
+      </details>
+      <details>
+        <summary>Can Shannon run offline or air-gapped?</summary>
+        <div class="sx-a"><p>Yes, with a <a href="/docs/how-to/ai-providers/">local model</a> served through Ollama, vLLM, or LM Studio. Fetch the Shannon CLI and its Docker images, or <a href="/docs/how-to/source-build/">build it from source</a>, before you disconnect. Shannon Enterprise runs in your own AWS, GCP, or Azure account or on premises, air-gapped if needed. Offline use requires a local endpoint. Installs and upgrades need access to the Keygraph registry.</p></div>
+      </details>
+      <details>
+        <summary>Does Shannon output SARIF, and does it run in GitLab CI?</summary>
+        <div class="sx-a"><p>Yes. Shannon writes SARIF 2.1.0, and it has a <a href="/docs/how-to/ci-cd/">GitHub Action and a GitLab component</a>. SARIF also lists findings Shannon couldn&rsquo;t exploit, each marked with its status. The GitLab component needs a self-hosted runner with the shell executor. On <a href="/docs/how-to/ci-cd/#other-ci-systems">any other CI</a>, run Shannon headlessly from the CLI on a runner with Docker and Docker Compose v2 that can reach staging, with your model key in <code>SHANNON_AI_API_KEY</code>. Shannon Pro connects to repositories in GitHub, GitLab, Azure DevOps, and Bitbucket.</p></div>
+      </details>
+      <details>
+        <summary>Does Shannon need rules?</summary>
+        <div class="sx-a"><p>No. Shannon has no rule language. Its config file takes <a href="/docs/how-to/configuration/">focus and avoid rules</a> that steer where it spends effort, by URL path, header, parameter, or code path.</p></div>
+      </details>
+      <details>
+        <summary>Does Shannon use credits?</summary>
+        <div class="sx-a"><p>No. You pay your model provider, or nothing beyond the plan on a ChatGPT subscription. With Anthropic or OpenAI models, ChatGPT included, first complete the cyber verification each vendor asks of security testers (<a href="/docs/how-to/ai-providers/#cyber-safeguards-do-this-before-your-first-scan">AI providers guide</a>, <a href="/docs/tutorials/subscription-scan/">subscription guide</a>). Shannon Pro is $50 per active developer per month with every module included.</p></div>
+      </details>
+      <details>
+        <summary>What&rsquo;s the difference between Semgrep Multimodal and Keygraph&rsquo;s exploitation?</summary>
+        <div class="sx-a"><p>Triage and validation are different assessment steps. Semgrep Multimodal (formerly Semgrep Assistant) uses AI to triage and prioritize candidate findings so you review less noise; it does not attack the app. Keygraph performs vulnerability validation: it exploits the finding against the running application and records a reproducible proof-of-concept.</p></div>
+      </details>
+      <details>
+        <summary>Is Semgrep&rsquo;s free tier really enough?</summary>
+        <div class="sx-a"><p>For up to 10 contributors and 10 private repos, the free tier includes Semgrep Code with the Pro Engine and Pro rules, Supply Chain, and 60 AI credits a month. Secrets isn&rsquo;t in it (<a href="https://semgrep.dev/pricing/" rel="noopener noreferrer" target="_blank">pricing as of November 24, 2026</a>). Keygraph&rsquo;s <a href="/community-program">Community Program</a> gives Shannon Pro, every module included, at no cost to seed or pre-Series-A startups with 20 or fewer active developers and to U.S. 501(c)(3) nonprofits.</p></div>
+      </details>
+      <details>
+        <summary>Is Semgrep open source, and what is Opengrep?</summary>
+        <div class="sx-a"><p>The engine is. Semgrep CE is <a href="https://docs.semgrep.dev/licensing" rel="noopener noreferrer" target="_blank">LGPL 2.1</a>. On December 13, 2024, Semgrep <a href="https://semgrep.dev/blog/2024/important-updates-to-semgrep-oss/" rel="noopener noreferrer" target="_blank">moved the rules it maintains</a>, Community and Pro, to the <a href="https://semgrep.dev/legal/rules-license/" rel="noopener noreferrer" target="_blank">Semgrep Rules License v1.0</a>, which allows internal business use only, and Semgrep&rsquo;s licensing docs say vendors cannot use those rules in competing products or SaaS offerings. <a href="https://github.com/opengrep/opengrep" rel="noopener noreferrer" target="_blank">Opengrep</a> is a fork of Semgrep CE at v1.100.0, also LGPL 2.1. It maintains no active ruleset of its own (its <a href="https://github.com/opengrep/opengrep-rules" rel="noopener noreferrer" target="_blank">opengrep-rules repository</a> is archived), so you bring your own rules. Shannon, Keygraph&rsquo;s open-source AI pentester, is AGPL-3.0 with 54k+ GitHub stars, and it needs no rules: it attacks the running app and, by default, reports only what it exploited.</p></div>
+      </details>
+      <details>
+        <summary>Does my source code or model traffic leave my environment?</summary>
+        <div class="sx-a"><p>It depends on how you deploy. With Shannon OSS, reports go to a local workspace and model requests go straight to the provider or endpoint you configure, so Keygraph never receives your source or your model traffic. Shannon Pro deletes the working copy after each scan and retains encrypted findings, snippets and analysis artifacts. Pro logs prompts and responses in your US or EU region. These logs may contain code and are deleted after 45 days. With Enterprise, you control retention and choose the model endpoint. With a local model, it runs fully offline. Semgrep Multimodal (formerly Semgrep Assistant) <a href="https://docs.semgrep.dev/semgrep-multimodal/privacy" rel="noopener noreferrer" target="_blank">sends code</a> to OpenAI, Amazon Bedrock, and Cloudflare Workers AI by default, under zero-data-retention agreements that bar training on it, and its AI-powered detection scans send full file contents.</p></div>
+      </details>
+      <details>
+        <summary>How is Keygraph priced compared to Semgrep&rsquo;s per-contributor model?</summary>
+        <div class="sx-a"><p>Keygraph is priced per active developer, a comparable unit to Semgrep&rsquo;s per-contributor metering (Teams: Code and Supply Chain $30 per contributor per month each, Secrets $15, as of November 24, 2026); current rates are on the <a href="/pricing">pricing page</a>. We frame the value on the whole program rather than seat-vs-seat because a static-only buyer still pays separately for running-app pentesting. Shannon, the open-source engine, is free under AGPL-3.0.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+
+<section class="sx sx-refs" aria-labelledby="cmp-sources-h">
+  <div class="sx-in">
+    <h2 id="cmp-sources-h">Sources</h2>
+    <p>Claims about Semgrep on this page are drawn from the primary references below, verified November 24, 2026.</p>
+    <details class="kg-more">
+      <summary>View all 29 references</summary>
+      <ol class="sx-sources">
+        <li>Semgrep, Pricing (Free: Code and Supply Chain for up to 10 contributors and 10 private repos, with the Pro Engine, Pro rules, and 60 AI credits; Teams: Code $30, Supply Chain $30, Secrets $15 per contributor, 20 AI credits per contributor, up to 500 private repos; Enterprise: custom, 50 AI credits per contributor; custom AI model provider on Enterprise only). <span class="sg-url">https://semgrep.dev/pricing/</span></li>
+        <li>Semgrep Docs, Usage and billing (contributor definition; AI credits per plan; AI-powered detection scans target issues such as IDOR and broken authorization, and still use AI credits on your own keys). <span class="sg-url">https://docs.semgrep.dev/usage-and-billing/overview</span></li>
+        <li>Semgrep Docs, Semgrep Multimodal (formerly Assistant) overview. <span class="sg-url">https://docs.semgrep.dev/semgrep-multimodal/overview</span></li>
+        <li>Semgrep, Introducing Semgrep Multimodal (AI IDOR / broken-auth detection). <span class="sg-url">https://semgrep.dev/blog/2026/attackers-cant-have-all-the-advantage-introducing-semgrep-multimodal/</span></li>
+        <li>Semgrep, Semgrep Supply Chain (reachability-based SCA). <span class="sg-url">https://semgrep.dev/products/semgrep-supply-chain/</span></li>
+        <li>Semgrep, Semgrep Secrets (semantic and entropy analysis with validation). <span class="sg-url">https://semgrep.dev/products/semgrep-secrets/</span></li>
+        <li>Semgrep, Important updates to Semgrep OSS (December 2024 rules license change). <span class="sg-url">https://semgrep.dev/blog/2024/important-updates-to-semgrep-oss/</span></li>
+        <li>Opengrep, repository (fork of Semgrep CE v1.100.0, LGPL 2.1). <span class="sg-url">https://github.com/opengrep/opengrep</span></li>
+        <li>Opengrep, opengrep-rules repository (archived). <span class="sg-url">https://github.com/opengrep/opengrep-rules</span></li>
+        <li>Semgrep Docs, Compare Semgrep to Opengrep (Opengrep publishes no ruleset of its own). <span class="sg-url">https://docs.semgrep.dev/faq/comparisons/opengrep</span></li>
+        <li>Semgrep, Semgrep Rules License v1.0 (last updated December 13, 2024). <span class="sg-url">https://semgrep.dev/legal/rules-license/</span></li>
+        <li>Semgrep Docs, Licensing (LGPL 2.1 engine; vendors cannot use Semgrep-maintained rules in competing products or SaaS offerings; third-party registry rules keep their own licenses). <span class="sg-url">https://docs.semgrep.dev/licensing</span></li>
+        <li>Semgrep, Recognized in the 2025 Gartner Magic Quadrant for Application Security Testing. <span class="sg-url">https://semgrep.dev/blog/2025/semgrep-recognized-in-gartner-magic-quadrant/</span></li>
+        <li>Semgrep, SAST + DAST in sync with StackHawk (DAST is a third-party integration). <span class="sg-url">https://semgrep.dev/blog/2025/sast-dast-finally-in-sync-how-semgrep-stackhawk-help-appsec-teams-prioritize-real-risks/</span></li>
+        <li>Semgrep Docs, Customize Semgrep Multimodal (your own key requires a plan with BYOK; your own OpenAI key drops Semgrep&rsquo;s fine-tuned models; detection scans still consume AI credits). <span class="sg-url">https://docs.semgrep.dev/semgrep-multimodal/customize</span></li>
+        <li>Semgrep Docs, Triage and remediation (findings consolidated within the AppSec Platform; findings are candidates to triage). <span class="sg-url">https://docs.semgrep.dev/semgrep-code/triage-remediation</span></li>
+        <li>Semgrep Docs, Semgrep Multimodal privacy (OpenAI, Amazon Bedrock, and Cloudflare Workers AI by default; your own keys for Amazon Bedrock, OpenAI, Microsoft Foundry, Google Gemini, xAI, Anthropic; zero-data-retention agreements; AI-powered detection scans send full file contents). <span class="sg-url">https://docs.semgrep.dev/semgrep-multimodal/privacy</span></li>
+        <li>Semgrep, open-source repository (rules look like the code you already write; LGPL 2.1 CE engine). <span class="sg-url">https://github.com/semgrep/semgrep</span></li>
+        <li>Semgrep Docs, Rule ideas (deterministic, hand-written rules for specific, repeatable patterns). <span class="sg-url">https://docs.semgrep.dev/writing-rules/rule-ideas</span></li>
+        <li>Semgrep, llms.txt (product list; offline scan with a local rule file and --metrics off). <span class="sg-url">https://semgrep.dev/llms.txt</span></li>
+        <li>Semgrep Docs, Introduction (scans source code without executing it). <span class="sg-url">https://docs.semgrep.dev/introduction</span></li>
+        <li>Semgrep Docs, AppSec Platform versus Community Edition (CE has single-function taint analysis). <span class="sg-url">https://docs.semgrep.dev/semgrep-pro-vs-oss</span></li>
+        <li>Semgrep Docs, Supported languages (Pro rule counts: 250+ JavaScript, 230+ TypeScript, 710+ Python). <span class="sg-url">https://docs.semgrep.dev/semgrep-ce-languages</span></li>
+        <li>Semgrep Docs, Semgrep metrics (--metrics off, SEMGREP_SEND_METRICS; semgrep ci never sends source code). <span class="sg-url">https://docs.semgrep.dev/metrics</span></li>
+        <li>Semgrep Docs, Local CLI scans (text, JSON, SARIF, GitLab SAST, and JUnit XML output). <span class="sg-url">https://docs.semgrep.dev/getting-started/cli</span></li>
+        <li>Semgrep Docs, Sample CI configurations (Community Edition GitHub Actions sample). <span class="sg-url">https://docs.semgrep.dev/semgrep-ci/sample-ci-configs</span></li>
+        <li>GitHub Docs, About code scanning (code scanning on private repositories needs a GitHub Code Security license). <span class="sg-url">https://docs.github.com/en/code-security/code-scanning/introduction-to-code-scanning/about-code-scanning</span></li>
+        <li>DeepStrike, Penetration testing cost (a single web application usually $5,000 to $30,000, checked November 24, 2026). <span class="sg-url">https://deepstrike.io/blog/penetration-testing-cost</span></li>
+        <li>TCM Security, How much does a penetration test cost? (web application testing $5,000 to $30,000, published July 12, 2024). <span class="sg-url">https://tcm-sec.com/how-much-does-a-penetration-test-cost/</span></li>
+      </ol>
+    </details>
+  </div>
+</section>
+
+
+<section class="kc kc-rule">
+  <canvas class="kh-canvas" aria-hidden="true"></canvas>
+  <div class="kc-copy">
+    <h2>Don't take our word for it.<br> Test Keygraph against your own app.</h2>
+    <p class="kh-sub">Run Keygraph against your own environment and judge the evidence: working exploits against your running application, and fixes proven closed by re-exploitation.</p>
+    <div class="p2-cta-row">
+      <a href="/demo?to=https%3A%2F%2Fcal.com%2Fteam%2Fkeygraph%2Fkeygraph-technical-demo" class="p2-btn p2-btn-primary">Schedule a Technical Demo&nbsp;&rarr;</a>
+      <a href="https://github.com/KeygraphHQ/shannon" class="p2-btn p2-btn-ghost" target="_blank" rel="noopener noreferrer">Try Shannon on GitHub</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="kf kf-full">
+    <div class="kf-in">
+      <div class="kf-links">
+      <div class="kf-list">
+        <div class="footer-col-title">Platform</div>
+        <a href="/agentic-whitebox-pentester" class="footer-link">Whitebox Pentester</a>
+        <a href="/agentic-blackbox-pentester" class="footer-link">Blackbox Pentester</a>
+        <a href="/agentic-sast" class="footer-link">Agentic SAST</a>
+        <a href="/sca" class="footer-link">SCA</a>
+      </div>
+      <div class="kf-list">
+        <div class="footer-col-title">Plans</div>
+        <a href="/pricing" class="footer-link">Pricing</a>
+        <a href="/enterprise" class="footer-link">Enterprise</a>
+        <a href="/attestation" class="footer-link">Attestation</a>
+        <a href="/community-program" class="footer-link">Community Program</a>
+      </div>
+      <div class="kf-list">
+        <div class="footer-col-title">Tools</div>
+        <a href="/open-source" class="footer-link">Shannon OSS</a>
+        <a href="/security-scanner" class="footer-link">Security Scanner</a>
+        <a href="/cve-mcp" class="footer-link">CVE MCP Server</a>
+      </div>
+      <div class="kf-list">
+        <div class="footer-col-title">Resources</div>
+        <a href="/docs/" class="footer-link">Shannon Docs</a>
+        <a href="/integrations" class="footer-link">Integrations</a>
+        <a href="/shannon-benchmark" class="footer-link">Shannon benchmark</a>
+        <a href="/blog" class="footer-link">Blog</a>
+      </div>
+      <div class="kf-list">
+        <div class="footer-col-title">Compare</div>
+        <a href="/keygraph-vs-github-advanced-security" class="footer-link">vs GitHub Advanced Security</a>
+        <a href="/keygraph-vs-semgrep" class="footer-link">vs Semgrep</a>
+        <a href="/keygraph-vs-sonarqube" class="footer-link">vs SonarQube</a>
+        <a href="/keygraph-vs-xbow" class="footer-link">vs XBOW</a>
+      </div>
+      <div class="kf-list">
+        <div class="footer-col-title">Company</div>
+        <a href="/about" class="footer-link">About Keygraph</a>
+        <a href="/contact" class="footer-link">Contact</a>
+      </div>
+      </div>
+      <div class="kf-brand">
+        <a href="/"><img src="/public/keygraph-logo.svg?v=1" alt="Keygraph" width="150" height="35" loading="lazy"></a>
+        <p>Continuous Agentic Pentesting</p>
+        <p>&copy; 2026 Keygraph, Inc. All rights reserved.</p>
+      </div>
+      <div class="kf-side">
+        <div class="footer-socials">
+          <a href="https://www.linkedin.com/company/keygraph/" aria-label="LinkedIn">
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><mask id="kgi-linkedin-ft" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><path d="M-2 -2H26V26H-2Z" fill="#fff" stroke="none"/><path d="M5.5 9.75H8.5V18.5H5.5Z" fill="#000" stroke="none"/><circle cx="7" cy="6.8" r="1.8" fill="#000" stroke="none"/><path d="M11 9.75H13.75V11.25Q14.75 9.5 16.25 9.5Q19 9.5 19 13V18.5H16V13.75Q16 12 15 12Q14 12 14 13.75V18.5H11Z" fill="#000" stroke="none"/></mask><g mask="url(#kgi-linkedin-ft)"><path d="M2 2H22V22H2Z" fill="currentColor" stroke="none"/></g></g></svg>
+          </a>
+          <a href="mailto:support@keygraph.io" aria-label="Email">
+            <svg width="16" height="16" viewBox="0 0 24 24"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><path d="M2 5L12 13L22 5Z" fill="currentColor" stroke="none"/><path d="M2 5H22V19H2ZM2 5L12 13L22 5"/></g></svg>
+          </a>
+          <a href="https://github.com/KeygraphHQ/shannon" aria-label="GitHub">
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><mask id="kgi-github-ft" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><path d="M-2 -2H26V26H-2Z" fill="#fff" stroke="none"/><path d="M6.5 5Q8.75 5.1 10 6.5Q12 6.1 14 6.5Q15.25 5.1 17.5 5Q18.1 6.8 17.6 8.2Q18.9 9.6 18.8 11.4Q18.5 15.6 14.2 16Q15 16.9 15 18.5V24H9V18.5Q9 16.9 9.8 16Q5.5 15.6 5.2 11.4Q5.1 9.6 6.4 8.2Q5.9 6.8 6.5 5Z" fill="#000" stroke="none"/><path d="M9.5 19.4Q6.9 19.9 6.1 18.2Q5.5 16.9 4.4 16.6" stroke="#000"/></mask><g mask="url(#kgi-github-ft)"><circle cx="12" cy="12" r="9.3" fill="currentColor"/></g></g></svg>
+          </a>
+          <a href="https://www.youtube.com/@KeygraphHQ" aria-label="YouTube">
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><mask id="kgi-youtube-ft" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><path d="M-2 -2H26V26H-2Z" fill="#fff" stroke="none"/><path d="M9.75 8.25L16 12L9.75 15.75Z" fill="#000" stroke="none"/></mask><g mask="url(#kgi-youtube-ft)"><path d="M1.5 5H22.5V19H1.5Z" fill="currentColor" stroke="none"/></g></g></svg>
+          </a>
+          <a href="https://discord.gg/keygraph-community" aria-label="Discord">
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><mask id="kgi-discord-ft" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><path d="M-2 -2H26V26H-2Z" fill="#fff" stroke="none"/><circle cx="8.6" cy="12" r="1.9" fill="#000" stroke="none"/><circle cx="15.4" cy="12" r="1.9" fill="#000" stroke="none"/></mask><g mask="url(#kgi-discord-ft)"><path d="M9.25 4Q6.6 4.4 4.4 5.5Q1.2 11 2 17.4Q4.5 19.5 7.2 20L8.6 17.7Q12 18.6 15.4 17.7L16.8 20Q19.5 19.5 22 17.4Q22.8 11 19.6 5.5Q17.4 4.4 14.75 4L14 5.5Q12 5.2 10 5.5Z" fill="currentColor" stroke="none"/></g></g></svg>
+          </a>
+          <a href="https://x.com/KeygraphHQ" aria-label="X">
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><path d="M3.5 3.25H8L20.5 20.75H16ZM19.5 2.75L13.35 10.1M10.65 13.9L4.5 21.25"/></g></svg>
+          </a>
+        </div>
+        <div class="kf-line">
+          <a href="/trust" class="footer-link">Trust Center</a>
+          <a href="/code-security-posture" class="footer-link">Code Security Posture</a>
+          <a href="/subprocessors" class="footer-link">Subprocessors</a>
+          <a href="/terms" class="footer-link">Terms of Service</a>
+          <a href="/privacy" class="footer-link">Privacy Policy</a>
+          <a href="/dpa" class="footer-link">DPA</a>
+          <a href="/privacy" class="footer-link" data-cc="show-preferencesModal">Cookie Settings</a>
+        </div>
+      </div>
+    </div>
+    
+    <div class="kf-shannon" aria-hidden="true"><canvas class="kh-canvas"></canvas></div>
+  </div>
+</footer>
+
+<script nonce="f9HmrGTnD5mGRzw4JNEylPcy">
+(function() {
+  function activateCharts() {
+    document.querySelectorAll('.flow-chart-animated:not(.active)').forEach(el => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.88) {
+        el.classList.add('active');
+      }
+    });
+  }
+  window.addEventListener('scroll', activateCharts, { passive: true });
+  window.addEventListener('load', activateCharts);
+  activateCharts();
+})();
+</script>
+
+<script nonce="f9HmrGTnD5mGRzw4JNEylPcy">
+/* The header stays in full at the top of the page at every scroll position. */
+(function () {
+  var nav = document.getElementById('main-nav');
+  if (!nav) return;
+  var logo = nav.querySelector('.nav-logo');
+  var plate = document.querySelector('.p2-hero-plate');
+  function onScroll() {
+    /* Whether the wordmark is currently overlapping the hero plate. Measured
+       from the two boxes rather than a scroll threshold, so it stays correct
+       as the plate's height changes with the viewport. */
+    if (logo && plate) {
+      var l = logo.getBoundingClientRect(), p = plate.getBoundingClientRect();
+      nav.classList.toggle('is-over-hero', l.bottom > p.top && l.top < p.bottom);
+    }
+  }
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+})();
+
+/* Outro fade. Progress is measured from the panel's own position rather than a
+   page-scroll threshold, so it behaves the same however tall the page above it
+   ends up being. */
+(function () {
+  var outro = document.getElementById('p2-outro');
+  if (!outro) return;
+  var mark = outro.querySelector('.p2-outro-mark');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var queued = false;
+
+  /* Where the letterforms actually start, as a percentage of the panel. Geist
+     sets its ink top 0.145em below the line box top (baseline at 0.855em less
+     a 0.710em cap rise), and the line box is what getBoundingClientRect
+     reports -- so the gradient would begin high by that much without it. */
+  function measure() {
+    if (!mark) return;
+    var pr = outro.getBoundingClientRect();
+    var mr = mark.getBoundingClientRect();
+    if (!pr.height) return;
+    var fs = parseFloat(getComputedStyle(mark).fontSize) || 0;
+    var inkTop = (mr.top - pr.top) + 0.145 * fs;
+    outro.style.setProperty('--mark-ink-top',
+      Math.max(0, Math.min(100, inkTop / pr.height * 100)).toFixed(2) + '%');
+  }
+  function apply() {
+    queued = false;
+    if (reduce.matches) return;
+    var r = outro.getBoundingClientRect();
+    /* 0 while the panel's top is still a full viewport away, 1 by the time it
+       has risen through 70% of the viewport. */
+    var span = window.innerHeight * 0.7;
+    var p = 1 - (r.top - window.innerHeight * 0.3) / span;
+    outro.style.setProperty('--outro', Math.max(0, Math.min(1, p)).toFixed(3));
+  }
+  function onScroll() {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(apply);
+  }
+  measure();
+  apply();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', function () { measure(); onScroll(); }, { passive: true });
+  window.addEventListener('load', measure);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+})();
+
+// Mobile nav hamburger
+(function() {
+  var hamburger = document.getElementById('nav-hamburger');
+  var menu = document.getElementById('nav-mobile-menu');
+  if (hamburger && menu) {
+    hamburger.addEventListener('click', function(e) {
+      e.stopPropagation();
+      hamburger.classList.toggle('open');
+      menu.classList.toggle('open');
+    });
+    document.addEventListener('click', function(e) {
+      if (!hamburger.contains(e.target) && !menu.contains(e.target)) {
+        hamburger.classList.remove('open');
+        menu.classList.remove('open');
+      }
+    });
+  }
+})();
+</script>
+<script defer src="public/lattice-crosses.js?v=1" nonce="f9HmrGTnD5mGRzw4JNEylPcy"></script>
+<script defer src="public/nav-morph.js?v=4" nonce="f9HmrGTnD5mGRzw4JNEylPcy"></script>
+<script defer src="/public/plain-chat.js?v=12" nonce="f9HmrGTnD5mGRzw4JNEylPcy"></script>
+<script defer src="/public/closing-screen.js?v=3" nonce="f9HmrGTnD5mGRzw4JNEylPcy"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" nonce="f9HmrGTnD5mGRzw4JNEylPcy" data-cf-beacon='{"version":"2024.11.0","token":"b19c53e784cc40d2bdee6b6b412b14cd","spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

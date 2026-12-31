@@ -1,0 +1,29 @@
+/* Attestation hero: the word low on the left, the rosette turning above and to
+   the right of it, off three sides of the frame. */
+.kh-guilloche { --run: 90px; --fade: 170px; display: flex; align-items: flex-end; }
+:is(#main-content, main) .kh-guilloche .kh-copy { position: relative; z-index: 1; box-sizing: border-box; width: 100%; max-width: 1200px; margin: 0 auto; padding: 120px 24px 56px; pointer-events: none; }
+.kh-guilloche .kh-copy > * { pointer-events: auto; }
+:is(#main-content, main) .kh-guilloche h1 { font-size: clamp(64px, min(10.6vw, 19svh), 172px); line-height: 0.9; letter-spacing: -0.06em; margin-left: -0.02em; width: max-content; }
+.kh-guilloche .kh-sub { margin-top: 34px; max-width: 54ch; }
+.kh-guilloche .p2-cta-row { margin-top: 28px; }
+@media (max-width: 600px) {
+  .kh-guilloche { --run: 0px; min-height: calc(780px + var(--run)); }
+  :is(#main-content, main) .kh-guilloche .kh-copy { padding: 0 16px 40px; }
+  :is(#main-content, main) .kh-guilloche h1 { font-size: min(18.4vw, 80px); }
+  .kh-guilloche .kh-sub { margin-top: 22px; }
+}
+
+/* Attestation closing: copy at the top, the pen writes under it. */
+.kc-sign { display: flex; align-items: flex-start; min-height: clamp(712px, 80svh, 838px); }
+.kc-sign::after { height: 10%; }
+:is(#main-content, main) .kc-sign .kc-copy { width: 100%; max-width: 1200px; margin: 0 auto; padding: 100px 24px 0; pointer-events: none; }
+.kc-sign .kc-copy > * { pointer-events: auto; }
+:is(#main-content, main) .kc-sign h2 { font-size: clamp(44px, 5.9vw, 88px); line-height: 0.94; letter-spacing: -0.05em; margin-left: -0.045em; max-width: 11.5em; text-wrap: balance; }
+.kc-sign .kh-sub { margin-top: 26px; max-width: 44ch; text-wrap: balance; }
+.kc-sign .p2-cta-row { margin-top: 24px; }
+@media (max-width: 700px) {
+  .kc-sign { min-height: 784px; }
+  :is(#main-content, main) .kc-sign .kc-copy { padding: 92px 16px 0; }
+  :is(#main-content, main) .kc-sign h2 { font-size: min(12.4vw, 54px); }
+  .kc-sign .kh-sub { margin-top: 20px; }
+}

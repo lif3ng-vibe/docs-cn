@@ -1,0 +1,107 @@
+/* The footer in the page style: two type sizes, no lines, no caps. The four
+   products are set large, everything else is small, and the Shannon logo is
+   the drawing that ends the page. Draw it with footer.js. */
+html footer:has(> .kf) { position: relative; padding: 0; border: 0; background: var(--kg-page); overflow: hidden; }
+html footer:has(> .kf)::before, html footer:has(> .kf)::after { display: none; }
+.kf { font-family: var(--sans); color: var(--kg-ink); }
+.kf :is(ul, li) { list-style: none; margin: 0; padding: 0; }
+.kf-in { box-sizing: border-box; width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px;
+  padding-top: 88px;
+  display: grid; grid-template-columns: minmax(0, 1fr) repeat(3, max-content); gap: 64px clamp(32px, 5vw, 80px); align-items: start; }
+html body footer .kf .footer-col-title { margin: 0 0 10px; font-family: var(--sans); font-size: 15px; line-height: 1.4; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--kg-muted); }
+html body footer .kf .footer-group { display: block; }
+html body footer .kf .footer-group + .footer-group { margin-top: 36px; }
+html body footer .kf .footer-link { display: block; width: fit-content; margin: 0; padding: 4px 0; font-family: var(--sans); font-size: 15px; line-height: 1.4; font-weight: 500; letter-spacing: 0; color: var(--kg-ink); }
+
+/* The products: the names are the picture. */
+.kf-big a { display: block; width: fit-content; padding: 0.04em 0; margin-left: -0.04em; font-family: 'neue-haas-grotesk-display', var(--sans); word-spacing: 0.07em; font-weight: 400; font-size: clamp(34px, 3.5vw, 52px); line-height: 1.04; letter-spacing: -0.045em; color: var(--kg-ink); text-decoration: none; transition: color 0.3s ease; }
+html body footer .kf .kf-big .footer-col-title { margin-bottom: 14px; }
+@media (hover: hover) { .kf-big:has(a:hover) a:not(:hover) { color: var(--kg-guide); } }
+.kf a:focus-visible { outline: 1px solid var(--kg-ink); outline-offset: 3px; }
+
+/* The last line: who it is, the small print, where else to find us. */
+html body footer .kf :is(.kf-mark, .kf-legal, .footer-socials) { align-self: end; }
+html body footer .kf .kf-legal { margin-bottom: -4px; }
+.kf-mark img { display: block; width: 150px; height: auto; max-width: none; }
+.kf-mark p { margin: 14px 0 0; font-size: 15px; line-height: 1.4; letter-spacing: 0; color: var(--kg-copy); }
+.kf-mark p + p { margin-top: 0; color: var(--kg-muted); }
+html body footer .kf .footer-socials { display: flex; flex-wrap: wrap; gap: 14px 18px; align-items: center; }
+html body footer .kf .footer-socials a { color: var(--kg-ink); line-height: 0; }
+html body footer .kf .footer-socials svg { width: 18px; height: 18px; }
+
+/* The logo, as wide as the header, and its depth running off the page. */
+.kf-shannon { position: relative; height: calc((100vw - 56px) * 0.159 + clamp(150px, 22vw, 420px)); margin-top: 64px; }
+.kf-shannon .kh-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+@media (max-width: 1000px) {
+  .kf-in { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 56px 24px; }
+  .kf-big, .kf-mark { grid-column: 1 / -1; }
+}
+@media (max-width: 600px) {
+  .kf-in { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px 20px; padding: 64px 16px 0; }
+  /* The groups flow in pairs, so titles line up across the two columns. */
+  html body footer .kf .footer-col { display: contents; }
+  html body footer .kf .footer-group, html body footer .kf .footer-group + .footer-group { margin: 0; order: 2; }
+  .kf-big { order: 0; }
+  html body footer .kf .kf-2 .footer-group:first-child, html body footer .kf .kf-3 .footer-group:first-child { order: 1; }
+  html body footer .kf .kf-3 .footer-group:last-child { order: 3; grid-column: 1 / -1; }
+  .kf-in > :is(.kf-mark, .kf-legal, .footer-socials) { order: 4; }
+  .kf-in .kf-legal { margin-top: -20px; }
+  html body footer .kf .footer-socials { grid-column: 1 / -1; gap: 14px 24px; }
+  .kf-shannon { height: calc((100vw - 32px) * 0.159 + 190px); margin-top: 52px; }
+}
+
+/* One screen (Enterprise page): everything you read keeps the header's
+   margins, so the mark sits under the header's logo and the right edge under its
+   button; only the Shannon logo runs the width of the window. Six short lists,
+   then four corners: the mark and the copyright on the left, the
+   social icons and the legal line on the right, level with them. The whole
+   footer fills the window; height to spare goes to the gaps and the logo's depth. */
+.kf-full { --t: 15px; --edge: calc(max(var(--frame-inset), (100% - var(--frame-max)) / 2) + 24px); display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; }
+.kf-full .kf-in { flex: none; max-width: none; padding: clamp(88px, 13svh, 190px) var(--edge) 0; grid-template-columns: repeat(6, max-content); justify-content: space-between; align-items: start; gap: clamp(64px, 10svh, 136px) 32px; }
+html body footer .kf-full .kf-list .footer-col-title { margin: 0 0 12px; font-size: var(--t); font-weight: 500; line-height: 1.4; color: var(--kg-ink); }
+html body footer .kf-full .footer-link { padding: 0.36em 0; font-size: var(--t); font-weight: 400; color: var(--kg-muted); }
+html body footer .kf-full .footer-link:hover { color: var(--kg-ink); }
+.kf-brand { grid-column: 1 / 3; grid-row: 2; width: max-content; }
+.kf-brand img { display: block; width: clamp(150px, 12.4vw, 188px); height: auto; max-width: none; }
+.kf-brand p { margin: 14px 0 0; font-size: var(--t); line-height: 1.4; letter-spacing: 0; color: var(--kg-copy); }
+.kf-brand p + p { margin-top: 2px; color: var(--kg-muted); }
+/* It takes no width of its own, so the gaps between the lists stay even. */
+.kf-side { grid-column: 1 / -1; grid-row: 2; width: 0; min-width: 100%; pointer-events: none; align-self: stretch; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-end; gap: 8px; }
+html body footer .kf-full .footer-socials { align-self: auto; flex-wrap: nowrap; margin-right: -3px; }
+html body footer .kf-full .kf-side .footer-socials { align-self: flex-end; }
+.kf-side a { pointer-events: auto; }
+.kf-line { display: flex; flex-wrap: wrap; column-gap: 22px; margin-bottom: calc(var(--t) * -0.36); }
+.kf-full .kf-shannon { flex: 1 0 auto; height: auto; min-height: calc((100vw - 56px) * 0.159 + 60px); margin-top: clamp(44px, 7svh, 104px); }
+/* The header steps outside the page frame from here up, and so does this. */
+@media (min-width: 1490px) {
+  .kf-line { column-gap: 30px; }
+}
+.kf-links { display: contents; }
+@media (max-width: 1220px) {
+  .kf-full { --t: clamp(12px, 1.55vw, 15px); min-height: auto; }
+  .kf-full .kf-in { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 44px 1.8vw; padding: 52px 4vw 0; }
+  .kf-full .kf-links {
+    grid-column: 1 / -1; display: grid; grid-template-columns: repeat(6, minmax(100px, 1fr));
+    gap: 2vw; overflow-x: auto; padding: 6px; margin: -6px; scrollbar-width: thin;
+  }
+  .kf-full :is(.kf-list, .footer-col-title, .footer-link) { overflow-wrap: anywhere; white-space: normal; }
+  .kf-full .kf-list { min-width: 0; }
+  .kf-brand { width: 100%; }
+  .kf-brand img { width: min(100%, 150px); }
+  .kf-line { flex-wrap: nowrap; column-gap: 1.8vw; }
+  .kf-full .kf-shannon { margin-top: 28px; }
+}
+
+/* Selected text is orange, on every page. */
+html ::selection, html::selection { background: #D7642E; color: #121110; text-shadow: none; }
+
+/* A row that is closing turns its sign back as it starts, not once it is shut. */
+.sx-faq details[open].is-closing summary::after { transform: rotate(90deg); }
+details[open].is-closing > summary .caret { transform: none; }
+
+/* The phone menu slides in and out instead of switching. */
+#nav-mobile-menu { opacity: 0; transform: translateY(-10px); transition: opacity 0.28s ease, transform 0.36s cubic-bezier(0.32, 0, 0.12, 1), display 0.36s allow-discrete; }
+#nav-mobile-menu.open { opacity: 1; transform: none; }
+@starting-style { #nav-mobile-menu.open { opacity: 0; transform: translateY(-10px); } }
+@media (prefers-reduced-motion: reduce) { #nav-mobile-menu { transition: none; } }

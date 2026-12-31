@@ -1,0 +1,111 @@
+/* Hero ideas (Dec 2026): one drawn hero per page, whitebox, blackbox and SAST.
+   Rebrand rules behind them: hairlines only, depth by tone, one finding in
+   Signal, two type sizes, flush left, and a field that bleeds off the frame
+   and never runs behind the copy. */
+.kh { position: relative; overflow: hidden; background: var(--kg-page); color: var(--kg-ink);
+  --run: 0px; --fade: 90px; box-sizing: border-box; padding-bottom: var(--run);
+  min-height: calc(clamp(640px, calc(100svh - 54px), 920px) + var(--run)); }
+/* A hero has no bottom edge. Its drawing sinks into the page, and one that would
+   be cut off runs on past the fold first. --run: how far; --fade: how far above
+   that the dark begins. Scenes place things by s.L and draw down to s.H. */
+.kh::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: calc(var(--run) + var(--fade)); pointer-events: none;
+  background: linear-gradient(to top, var(--kg-page) 0%, rgba(var(--kg-page-rgb), 0.93) 16%, rgba(var(--kg-page-rgb), 0.78) 34%, rgba(var(--kg-page-rgb), 0.52) 56%, rgba(var(--kg-page-rgb), 0.22) 78%, rgba(var(--kg-page-rgb), 0) 100%); }
+.kh-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.kh :is(h1, p) { margin: 0; text-transform: none; }
+.kh h1 { font-family: 'neue-haas-grotesk-display', var(--sans); word-spacing: 0.07em; font-weight: 400; color: var(--kg-ink);
+  letter-spacing: -0.04em; line-height: 0.94; text-wrap: initial; max-width: none; text-align: left; }
+.kh .kh-sub { font-family: var(--sans); font-size: 15px; line-height: 1.45; font-weight: 400; letter-spacing: 0;
+  color: var(--kg-copy); text-align: left; max-width: 42ch; text-wrap: balance; }
+.kh .kh-label { font-family: var(--sans); font-size: 13px; line-height: 1.3; font-weight: 500; letter-spacing: 0; color: var(--kg-ink); }
+.kh .p2-cta-row { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 12px; margin: 0; }
+.kh .p2-btn-primary { background: var(--kg-ink); color: var(--kg-page); border-color: var(--kg-ink); }
+.kh .p2-btn-ghost { background: var(--kg-page); color: var(--kg-ink); border-color: var(--kg-guide); }
+.kh .p2-btn:is(:hover, :focus-visible) { background: #B8450D; color: #F2ECE0; border-color: #B8450D; }
+
+/* Whitebox: the copy sits on the back wall of a room made of source code. */
+.kh-room { --run: 170px; --fade: 60px; display: flex; align-items: center; }
+.kh-room .kh-wall { position: relative; z-index: 1; box-sizing: border-box; width: min(820px, 60vw);
+  margin-left: max(112px, calc((100vw - 1152px) / 2 - 32px)); padding: 32px; }
+.kh-room h1 { font-size: clamp(44px, 5.4vw, 78px); margin: 72px 0 28px; }
+.kh-room .p2-cta-row { margin-top: 28px; }
+@media (max-width: 900px) { .kh-room .kh-wall { width: auto; margin: 0 72px; } }
+@media (max-width: 600px) {
+  .kh { min-height: calc(720px + var(--run)); }
+  .kh-room .kh-wall { margin: 0 34px; padding: 20px 18px; }
+  .kh-room h1 { font-size: 38px; margin: 36px 0 18px; }
+}
+
+/* Blackbox: the figure owns the top, edge to edge; one line of type and a
+   small row of copy stand under it. */
+.kh-probe { display: flex; align-items: flex-end; }
+.kh-probe .kh-copy { position: relative; z-index: 1; box-sizing: border-box; width: 100%; max-width: 1200px; margin: 0 auto; padding: 28px 24px 48px; }
+.kh-probe h1 { font-size: clamp(60px, min(7.1vw, 102px), 102px); line-height: 0.95; letter-spacing: -0.05em; white-space: nowrap; margin-left: -0.05em; }
+.kh-probe .kh-foot { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; margin-top: 32px; }
+.kh-probe .kh-sub { max-width: 54ch; }
+.kh-probe .p2-cta-row { flex: none; }
+@media (max-width: 900px) {
+  .kh-probe h1 { font-size: 7vw; }
+  .kh-probe .kh-foot { gap: 24px; margin-top: 24px; }
+}
+@media (max-width: 600px) {
+  .kh-probe { min-height: 800px; }
+  .kh-probe .kh-copy { padding: 16px 16px 32px; }
+}
+
+/* SAST: the type is the image. The headline trails back as outlines to the
+   one place the data came from. */
+.kh-trace .kh-copy { position: relative; z-index: 1; box-sizing: border-box; width: 100%; max-width: 1200px; margin: 0 auto;
+  min-height: inherit; padding: 112px 24px 48px; display: flex; flex-direction: column; justify-content: flex-end; }
+.kh-trace h1 { font-size: clamp(60px, min(9.6vw, 14.5svh), 148px); line-height: 0.88; letter-spacing: -0.055em; margin-left: -0.05em; }
+.kh-trace h1 span { display: block; white-space: nowrap; width: max-content; }
+.kh-trace .kh-foot { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; margin-top: 40px; }
+.kh-trace .kh-sub { max-width: 54ch; }
+.kh-trace .p2-cta-row { flex: none; }
+@media (max-width: 900px) {
+  .kh-trace .kh-foot { gap: 24px; margin-top: 32px; }
+}
+@media (max-width: 600px) {
+  .kh-trace { min-height: 800px; }
+  .kh-trace .kh-copy { padding: 92px 16px 32px; }
+  .kh-trace h1 { font-size: min(15vw, 54px); }
+}
+
+/* Closing scenes: the last thing on a page before the footer, drawn like the
+   heroes. The copy is placed by each page's own file in public/scenes/. */
+.kc { position: relative; overflow: hidden; background: var(--kg-page); color: var(--kg-ink); min-height: clamp(600px, 84svh, 880px); box-sizing: border-box; }
+.kc :is(h2, p) { margin: 0; text-transform: none; }
+:is(#main-content, main) .kc h2 { font-family: 'neue-haas-grotesk-display', var(--sans); word-spacing: 0.07em; font-weight: 400; color: var(--kg-ink);
+  font-size: clamp(38px, 5.2vw, 76px); letter-spacing: -0.04em; line-height: 0.98; text-align: left; max-width: none; text-wrap: balance; }
+.kc .kh-sub { font-family: var(--sans); font-size: 15px; line-height: 1.45; font-weight: 400; letter-spacing: 0; color: var(--kg-copy); text-align: left; max-width: 46ch; text-wrap: pretty; }
+.kc .kc-copy { position: relative; z-index: 1; box-sizing: border-box; }
+.kc .p2-cta-row { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 12px; margin: 0; }
+.kc .p2-btn-primary { background: var(--kg-ink); color: var(--kg-page); border-color: var(--kg-ink); }
+.kc .p2-btn-ghost { background: var(--kg-page); color: var(--kg-ink); border-color: var(--kg-guide); }
+.kc .p2-btn:is(:hover, :focus-visible) { background: #B8450D; color: #F2ECE0; border-color: #B8450D; }
+
+/* The soft dark behind the words (drawn once by public/scenes/core.js). */
+.kh-shade { position: absolute; left: 0; top: 0; display: block; pointer-events: none; }
+/* The closing scene melts into the footer the way the page melts into the
+   header: the same fall of page color, turned over, and no line between them.
+   The top edge comes up out of the page the same way. */
+.kc::before, .kc::after { content: ""; position: absolute; left: 0; right: 0; z-index: 0; pointer-events: none; }
+.kc::after { bottom: 0; height: clamp(120px, 24%, 210px);
+  background: linear-gradient(to top, var(--kg-page) 0%, rgba(var(--kg-page-rgb), 0.93) 16%, rgba(var(--kg-page-rgb), 0.78) 34%, rgba(var(--kg-page-rgb), 0.52) 56%, rgba(var(--kg-page-rgb), 0.22) 78%, rgba(var(--kg-page-rgb), 0) 100%); }
+.kc::before { top: 0; z-index: 1; height: clamp(72px, 13%, 110px);
+  background: linear-gradient(to bottom, var(--kg-page) 0%, rgba(var(--kg-page-rgb), 0.78) 30%, rgba(var(--kg-page-rgb), 0.4) 62%, rgba(var(--kg-page-rgb), 0) 100%); }
+body > main ~ footer::before { display: none; }
+
+@media (max-width: 1000px) {
+  html #main-content :is(.kh, .kc) .kh-foot { gap: 3vw; }
+  html #main-content :is(.kh, .kc) .kh-sub { font-size: clamp(12px, 2vw, 15px); overflow-wrap: anywhere; }
+  html #main-content :is(.kh, .kc) .p2-cta-row { flex-wrap: nowrap; min-width: 0; gap: 1.5vw; }
+  html #main-content :is(.kh, .kc) .kh-foot .p2-cta-row { flex-shrink: 1; }
+  html #main-content :is(.kh-probe, .kh-trace) .kh-foot .p2-cta-row { flex: 0 0 60%; }
+  html #main-content :is(.kh-probe, .kh-trace, .kh-tree) .p2-btn {
+    font-size: clamp(11px, 1.8vw, 15px); padding-inline: 1vw; flex: auto;
+  }
+  html #main-content :is(.kh, .kc) .p2-btn {
+    padding: 7px 2.5vw; font-size: clamp(12px, 1.8vw, 15px); line-height: 1.3;
+    min-width: 0; text-align: center; text-wrap: balance;
+  }
+}

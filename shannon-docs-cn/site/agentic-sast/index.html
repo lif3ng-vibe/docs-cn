@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+
+<script nonce="GaQEEn7rR95hzuu3WHXiclOt">
+(function(){
+  if (window.__kgEmbed) return;
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){window.dataLayer.push(arguments);}
+  gtag('consent', 'default', {
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    analytics_storage: 'denied',
+    functionality_storage: 'granted',
+    security_storage: 'granted',
+    wait_for_update: 500
+  });
+})();
+</script>
+
+<script nonce="GaQEEn7rR95hzuu3WHXiclOt">
+window.dataLayer = window.dataLayer || [];
+window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+(function() {
+  var loaded = false;
+  function loadGTM() {
+    if (loaded) return; loaded = true;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-5V39ZK9V';
+    document.head.appendChild(s);
+  }
+  var schedule = function() {
+    (window.requestIdleCallback || function(cb){ setTimeout(cb, 1500); })(loadGTM, {timeout: 3000});
+  };
+  if (document.readyState === 'complete') schedule();
+  else window.addEventListener('load', schedule);
+})();
+</script>
+
+
+<link rel="stylesheet" href="/public/vendor/cookieconsent/cookieconsent.css">
+<link rel="stylesheet" href="/public/cookie-consent.css?v=4">
+<script defer src="/public/vendor/cookieconsent/cookieconsent.umd.js" nonce="GaQEEn7rR95hzuu3WHXiclOt"></script>
+<script defer src="/public/cookie-consent.js?v=3" nonce="GaQEEn7rR95hzuu3WHXiclOt"></script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Agentic SAST, secrets scanning included | Keygraph</title>
+<meta name="description" content="AI agents read your code and follow untrusted input across files to the line where it does damage. Leaked keys and tokens surface in the same scan." />
+<link rel="canonical" href="https://keygraph.io/agentic-sast" />
+<meta name="robots" content="index, follow" />
+<meta property="og:title" content="Agentic SAST, secrets scanning included | Keygraph" />
+<meta property="og:description" content="AI agents read your code and follow untrusted input across files to the line where it does damage. Leaked keys and tokens surface in the same scan." />
+<meta property="og:url" content="https://keygraph.io/agentic-sast" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Keygraph" />
+<meta property="og:image" content="https://keygraph.io/public/og-image.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Agentic SAST, secrets scanning included | Keygraph" />
+<meta name="twitter:description" content="AI agents read your code and follow untrusted input across files to the line where it does damage. Leaked keys and tokens surface in the same scan." />
+<meta name="twitter:image" content="https://keygraph.io/public/og-image.png" />
+<script type="application/ld+json" nonce="GaQEEn7rR95hzuu3WHXiclOt">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://keygraph.io/#organization",
+      "name": "Keygraph",
+      "legalName": "Keygraph, Inc.",
+      "url": "https://keygraph.io",
+      "description": "Continuous agentic pentesting platform for the enterprise.",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://keygraph.io/public/keygraph-wordmark.png",
+        "contentUrl": "https://keygraph.io/public/keygraph-wordmark.png",
+        "width": 1200,
+        "height": 300
+      },
+      "sameAs": ["https://github.com/KeygraphHQ"]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://keygraph.io/agentic-sast#software",
+      "name": "Keygraph Agentic SAST",
+      "description": "AI agents read your code and follow untrusted input across files to the line where it does damage. Leaked keys and tokens surface in the same scan.",
+      "applicationCategory": "SecurityApplication",
+      "applicationSubCategory": "Static Application Security Testing",
+      "operatingSystem": "Web, Linux, macOS, Windows",
+      "url": "https://keygraph.io/agentic-sast",
+      "image": "https://keygraph.io/public/og-image.png",
+      "creator": { "@id": "https://keygraph.io/#organization" },
+      "publisher": { "@id": "https://keygraph.io/#organization" },
+      "isPartOf": { "@id": "https://keygraph.io/#software" }
+    }
+  ]
+}
+</script>
+<link rel="icon" href="public/favicon-k.ico?v=3" type="image/x-icon" sizes="16x16 32x32 48x48">
+<link rel="icon" href="public/favicon-k.svg?v=3" type="image/svg+xml" sizes="any">
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#121110" />
+<link rel="apple-touch-icon" href="public/web-app-manifest-512x512.png?v=5" />
+<link rel="manifest" href="public/site.webmanifest?v=5" />
+<link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+<link rel="preconnect" href="https://use.typekit.net" crossorigin>
+
+<link rel="stylesheet" href="https://use.typekit.net/myc4max.css">
+<link rel="stylesheet" href="/public/site.css?v=1">
+<style>
+  .p2-hero-plate { position: absolute; inset: 84px var(--gutter) 26px; z-index: 0;
+    border-radius: 26px; overflow: hidden; pointer-events: none;
+    background: var(--yellow); }
+  @media (max-width: 700px) {
+    .p2-hero-plate { inset: 76px var(--gutter) 18px; border-radius: 20px; }
+  }
+  .p2-cta-row { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+  .p2-cells { position: relative; display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 1px solid var(--hud-hair); border-left: 1px solid var(--hud-hair); }
+  .p2-cells::after { content: ""; position: absolute; left: -6px; right: -6px;
+    bottom: -6px; height: 11px; pointer-events: none;
+    background:
+      linear-gradient(var(--hud-mark), var(--hud-mark)) left 4px / 11px 2px no-repeat,
+      linear-gradient(var(--hud-mark), var(--hud-mark)) left 4px top 0 / 2px 11px no-repeat,
+      linear-gradient(var(--hud-mark), var(--hud-mark)) 33.33% 4px / 11px 2px no-repeat,
+      linear-gradient(var(--hud-mark), var(--hud-mark)) 33.33% 0 / 2px 11px no-repeat,
+      linear-gradient(var(--hud-mark), var(--hud-mark)) 66.66% 4px / 11px 2px no-repeat,
+      linear-gradient(var(--hud-mark), var(--hud-mark)) 66.66% 0 / 2px 11px no-repeat,
+      linear-gradient(var(--hud-mark), var(--hud-mark)) right 4px / 11px 2px no-repeat,
+      linear-gradient(var(--hud-mark), var(--hud-mark)) right 4px top 0 / 2px 11px no-repeat; }
+  .p2-outro { position: fixed; left: 0; right: 0; bottom: 0; z-index: 0;
+    display: flex; align-items: flex-end; justify-content: center;
+    overflow: hidden; background: var(--panel); height: clamp(96px, 25vw, 340px);
+    --mark-ink-top: 14%; }
+  main.p2-main { z-index: 1; }
+  body > footer { position: relative; z-index: 1; }
+  .p2-outro-mark { position: relative; z-index: 1; color: var(--ramp-11);
+    font-family: var(--sans); font-weight: 700;
+    font-size: min(22.9vw, 311px);
+    letter-spacing: -0.05em; line-height: 1; white-space: nowrap;
+    margin-bottom: 0.017em; user-select: none; }
+  .p2-final { padding: 0 0 26px; }
+  .p2-plate { position: relative; overflow: hidden; border-radius: 26px;
+    margin: 0 var(--gutter);
+    background: var(--yellow);
+    color: var(--ramp-11); padding: 92px var(--gutter) 96px; text-align: center; }
+  .p2-plate > * { position: relative; z-index: 1; }
+  .p2-plate h2 { font-family: var(--sans); font-size: clamp(30px, 4.2vw, 52px);
+    font-weight: 700; letter-spacing: -0.03em; line-height: 1.05; margin: 0 0 18px;
+    color: var(--ramp-11); }
+  .p2-plate p { font-size: 17px; line-height: 1.55; margin: 0 auto 32px; max-width: 560px;
+    color: var(--ramp-11); }
+  .p2-plate .p2-btn-primary { background: var(--ramp-11); color: var(--ink-deep);
+    border-color: var(--ramp-11); }
+  .p2-plate .p2-btn-primary:hover { background: var(--yellow-lt); color: var(--ink-deep);
+    border-color: var(--yellow-lt); }
+  .p2-plate .p2-btn-ghost { color: var(--ramp-11); border-color: rgba(242, 236, 224, 0.62); }
+  .p2-plate .p2-btn-ghost:hover { background: var(--ramp-11); color: var(--ink-deep);
+    border-color: var(--ramp-11); }
+  @media (max-width: 700px) {
+    .p2-final { padding-bottom: 18px; }
+    .p2-plate { padding: 64px var(--gutter) 68px; border-radius: 20px; }
+  }
+  @media (max-width: 980px) {
+    .p2-cells { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 720px) {
+    .p2-cells { grid-template-columns: minmax(0, 1fr); }
+  }
+  html { overflow-x: hidden; }
+  .p2-cells:has(> .p2-row-intro) > .p2-cell::before,
+  .p2-cells:has(> .p2-row-intro) > .p2-cell::after,
+  .p2-cells:has(> .p2-row-intro)::after { content: none; }
+  @media (max-width: 1000px) {
+    #main-content .sh-blurb-section :is(.sh-blurb, .sast-blurb-sub) { padding-left: 30px; padding-right: 30px; } }
+  @media (max-width: 700px) {
+    #main-content .sh-blurb-section :is(.sh-blurb, .sast-blurb-sub) { padding-left: 22px; padding-right: 22px; } }
+  @media (max-width: 700px) {
+    #main-content :is(.p2-cells, .p2-uses, .p2-dir, .p2-stats):not(.p2-pipe-cells) {
+      grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #main-content .p2-cells:not(.p2-pipe-cells):has(> .p2-row-intro) > .p2-cell:last-of-type:nth-child(even) {
+      grid-column: 1 / -1; }
+    #main-content .p2-cells:not(.p2-pipe-cells):has(> .p2-row-intro) > .p2-cell:last-of-type:nth-child(even)::after {
+      display: block; }
+    #main-content .p2-cells:not(.p2-pipe-cells)::after {
+      background:
+      linear-gradient(var(--hud-mark), var(--hud-mark)) left 4px / 11px 2px no-repeat,
+      linear-gradient(var(--hud-mark), var(--hud-mark)) left 4px top 0 / 2px 11px no-repeat,
+      linear-gradient(var(--hud-mark), var(--hud-mark)) 50% 4px / 11px 2px no-repeat,
+      linear-gradient(var(--hud-mark), var(--hud-mark)) 50% 0 / 2px 11px no-repeat,
+      linear-gradient(var(--hud-mark), var(--hud-mark)) right 4px / 11px 2px no-repeat,
+      linear-gradient(var(--hud-mark), var(--hud-mark)) right 4px top 0 / 2px 11px no-repeat; }
+    #main-content :is(.p2-dir, .p2-uses):not(:has(> .p2-row-intro)) > :is(.p2-dir-col, .p2-use):last-of-type:nth-child(odd),
+    #main-content :is(.p2-dir, .p2-uses):has(> .p2-row-intro) > :is(.p2-dir-col, .p2-use):last-of-type:nth-child(even) {
+      grid-column: 1 / -1; } }
+  @media (max-width: 760px) {
+    #main-content .wb-plans .p2-table :is(tbody, tr, th, td) { display: block; width: auto; }
+    #main-content .wb-plans .p2-table tbody :is(th, td) { padding: 0; border: 0; }
+  }
+  #secrets, #fixes, #findings { scroll-margin-top: 96px; }
+  .p2-plate h2 { margin-bottom: 32px; }
+</style>
+
+<link rel="stylesheet" href="/public/hero-ideas.css?v=23">
+<link rel="stylesheet" href="/public/scenes/agentic-sast.css?v=2">
+<link rel="stylesheet" href="/public/scenes/page.css?v=10"><link rel="stylesheet" href="/public/scenes/page-agentic-sast.css?v=4">
+<link rel="stylesheet" href="/public/scenes/footer.css?v=21">
+<link rel="stylesheet" href="/public/scenes/menu.css?v=5">
+<link rel="stylesheet" href="/public/theme.css?v=4">
+<script src="/public/theme.js?v=5" nonce="GaQEEn7rR95hzuu3WHXiclOt"></script>
+</head>
+<body>
+<a class="kg-skip-link" href="#main-content">Skip to main content</a>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5V39ZK9V"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+
+<script nonce="GaQEEn7rR95hzuu3WHXiclOt">
+(function () {
+  var bar = document.getElementById('announce-bar');
+  if (!bar) return;
+  var root = document.documentElement;
+  var KEY = 'kg-announce-dismissed';
+
+  function close() {
+    bar.remove();
+    root.style.setProperty('--banner-h', '0px');
+    root.classList.add('kg-banner-gone');
+  }
+
+  /* Runs inline, before the rest of the document parses, so a bar the reader
+     already dismissed never gets a frame on screen. */
+  var seen = false;
+  try { seen = localStorage.getItem(KEY) === '1'; } catch (e) {}
+  if (seen) { close(); return; }
+
+  function setH() { root.style.setProperty('--banner-h', bar.offsetHeight + 'px'); }
+  setH();
+  window.addEventListener('resize', setH, { passive: true });
+  window.addEventListener('load', setH);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(setH);
+
+  bar.querySelector('.announce-close').addEventListener('click', function () {
+    try { localStorage.setItem(KEY, '1'); } catch (e) {}
+    close();
+    document.querySelector('#main-nav .nav-logo')?.focus({ preventScroll: true });
+  });
+
+  /* The bar scrolls away with the page; flag when it has so the fixed chrome
+     can close the gap it was holding open. */
+  function onScroll() {
+    root.classList.toggle('kg-banner-gone', window.scrollY > bar.offsetHeight);
+  }
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+})();
+
+/* The outro's only remaining job is measuring where the wordmark's ink starts,
+   so the gradient can begin exactly there. The reveal itself is pure layout --
+   a pinned panel behind an opaque page -- and needs no scroll handler. */
+(function () {
+  var outro = document.getElementById('p2-outro');
+  if (!outro) return;
+  var mark = outro.querySelector('.p2-outro-mark');
+  if (!mark) return;
+
+  /* Geist sets its ink top 0.145em below the line box top (baseline at 0.855em
+     less a 0.710em cap rise), and the line box is what getBoundingClientRect
+     reports -- so the gradient would begin high by that much without it. */
+  function measure() {
+    var pr = outro.getBoundingClientRect();
+    var mr = mark.getBoundingClientRect();
+    if (!pr.height) return;
+    var fs = parseFloat(getComputedStyle(mark).fontSize) || 0;
+    var inkTop = (mr.top - pr.top) + 0.145 * fs;
+    outro.style.setProperty('--mark-ink-top',
+      Math.max(0, Math.min(100, inkTop / pr.height * 100)).toFixed(2) + '%');
+  }
+
+  measure();
+  window.addEventListener('resize', measure, { passive: true });
+  window.addEventListener('load', measure);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+})();
+</script>
+
+<nav id="main-nav">
+  <div class="nav-inner">
+    <div class="nav-left">
+      <a href="/" class="nav-logo"><img src="/public/keygraph-logo.svg?v=1" alt="Keygraph" width="109" height="26"></a>
+    </div>
+    <div class="nav-links">
+      <div class="nav-dropdown-wrap nav-mega" id="platform-dropdown">
+        <button class="nav-dropdown-trigger active" aria-haspopup="true" aria-expanded="false">
+          Platform
+          <svg class="nav-chev" aria-hidden="true" viewBox="0 0 24 24"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><path d="M6 9L12 15L18 9"/></g></svg>
+        </button>
+        <div class="nav-dropdown nav-mega-panel nm">
+            <div class="nm-col">
+              <div class="nm-h">Platform</div>
+              <a class="nm-i" href="/agentic-whitebox-pentester"><b>Whitebox Pentester</b><span>Reads your code, then exploits the app</span></a>
+              <a class="nm-i" href="/agentic-blackbox-pentester"><b>Blackbox Pentester</b><span>Attacks your app from the outside</span></a>
+              <a class="nm-i" href="/agentic-sast"><b>Agentic SAST</b><span>Data-flow findings, secrets included</span></a>
+              <a class="nm-i" href="/sca"><b>SCA</b><span>Shows which CVEs your code reaches</span></a>
+            </div>
+            <div class="nm-col">
+              <div class="nm-h">Tools</div>
+              <a class="nm-i" href="/security-scanner"><b>Security Scanner</b><span>Free React and Next.js scan, in beta</span></a>
+              <a class="nm-i" href="/cve-mcp"><b>CVE MCP Server</b><span>Dependency checks in your AI assistant</span></a>
+              <div class="nm-h">Services</div>
+              <a class="nm-i" href="/attestation"><b>Attestation</b><span>Signed pentest reports for audits</span></a>
+            </div>
+            <a class="nm-oss" href="/open-source"><canvas aria-hidden="true"></canvas><b>Shannon OSS</b><span>Open-source whitebox AI pentester</span><span data-stars>54k+ stars on GitHub</span></a>
+        </div>
+      </div>
+      <div class="nav-dropdown-wrap nav-mega" id="resources-dropdown">
+        <button class="nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false">
+          Resources
+          <svg class="nav-chev" aria-hidden="true" viewBox="0 0 24 24"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><path d="M6 9L12 15L18 9"/></g></svg>
+        </button>
+        <div class="nav-dropdown nav-mega-panel nm">
+            <div class="nm-col">
+              <div class="nm-h">Resources</div>
+              <a class="nm-i" href="/blog"><b>Blog</b><span>Engineering and security writing</span></a>
+              <a class="nm-i" href="/docs/"><b>Shannon Docs</b><span>Install, configure, and run</span></a>
+              <a class="nm-i" href="/shannon-benchmark"><b>Shannon benchmark</b><span>Shannon 3.0 against Aikido and XBOW</span></a>
+              <a class="nm-i" href="/integrations"><b>Integrations</b><span>Source control, SSO, ticketing, and AI</span></a>
+            </div>
+            <div class="nm-col">
+              <div class="nm-h">Compare</div>
+              <a class="nm-i" href="/keygraph-vs-xbow"><b>vs XBOW</b><span>A pentest that also closes the loop</span></a>
+              <a class="nm-i" href="/keygraph-vs-semgrep"><b>vs Semgrep</b><span>Exploits instead of pattern rules</span></a>
+              <a class="nm-i" href="/keygraph-vs-github-advanced-security"><b>vs GitHub Advanced Security</b><span>Proven exploits instead of alerts</span></a>
+              <a class="nm-i" href="/keygraph-vs-sonarqube"><b>vs SonarQube</b><span>SAST rules vs proven exploits</span></a>
+            </div>
+        </div>
+      </div>
+      <div class="nav-dropdown-wrap nav-mega" id="company-dropdown">
+        <button class="nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false">
+          Company
+          <svg class="nav-chev" aria-hidden="true" viewBox="0 0 24 24"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><path d="M6 9L12 15L18 9"/></g></svg>
+        </button>
+        <div class="nav-dropdown nav-mega-panel nm">
+            <div class="nm-col">
+              <div class="nm-h">Company</div>
+              <a class="nm-i" href="/about"><b>About Keygraph</b><span>The team behind Shannon</span></a>
+              <a class="nm-i" href="/contact"><b>Contact</b><span>Sales, support, and technical demos</span></a>
+            </div>
+            <div class="nm-col nm-two">
+              <div class="nm-h">Legal</div>
+              <a class="nm-i" href="/trust"><b>Trust Center</b><span>Every security document in one place</span></a>
+              <a class="nm-i" href="/code-security-posture"><b>Code Security Posture</b><span>How the platform handles your code</span></a>
+              <a class="nm-i" href="/subprocessors"><b>Subprocessors</b><span>Who processes your data</span></a>
+              <a class="nm-i" href="/terms"><b>Terms of Service</b><span>The terms for using Keygraph</span></a>
+              <a class="nm-i" href="/privacy"><b>Privacy Policy</b><span>How we collect and use personal data</span></a>
+              <a class="nm-i" href="/dpa"><b>DPA</b><span>Our data processing terms</span></a>
+            </div>
+        </div>
+      </div>
+      <a href="/pricing" data-page="pricing">Pricing</a>
+      <a href="/enterprise" data-page="enterprise">Enterprise</a>
+    </div>
+    <div class="nav-right">
+      <a href="https://login.keygraph.app/login" class="nav-login">Login</a>
+      <a href="/demo?to=https%3A%2F%2Fcal.com%2Fteam%2Fkeygraph%2Fkeygraph-technical-demo" class="btn-primary" style="display:inline-block;text-decoration:none"><span class="nav-cta-top">Schedule a Technical Demo</span><span class="nav-cta-scrolled">Contact Sales</span></a>
+      <button class="nav-hamburger" id="nav-hamburger" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+<main id="main-content" tabindex="-1" class="p2-main sx-page">
+<div class="nav-mobile-menu" id="nav-mobile-menu">
+  <details name="kg-menu">
+    <summary>Platform</summary>
+    <div class="nm-sub">
+      <div class="nm-g">
+        <div class="nm-h">Platform</div>
+        <a href="/agentic-whitebox-pentester">Whitebox Pentester</a>
+        <a href="/agentic-blackbox-pentester">Blackbox Pentester</a>
+        <a href="/agentic-sast">Agentic SAST</a>
+        <a href="/sca">SCA</a>
+      </div>
+      <div class="nm-g">
+        <div class="nm-h">Tools</div>
+        <a href="/security-scanner">Security Scanner</a>
+        <a href="/cve-mcp">CVE MCP Server</a>
+        <div class="nm-h">Services</div>
+        <a href="/attestation">Attestation</a>
+        <div class="nm-h">Open source</div>
+        <a href="/open-source">Shannon OSS</a>
+      </div>
+    </div>
+  </details>
+  <details name="kg-menu">
+    <summary>Resources</summary>
+    <div class="nm-sub">
+      <div class="nm-g">
+        <div class="nm-h">Resources</div>
+        <a href="/blog">Blog</a>
+        <a href="/docs/">Shannon Docs</a>
+        <a href="/shannon-benchmark">Shannon benchmark</a>
+        <a href="/integrations">Integrations</a>
+      </div>
+      <div class="nm-g">
+        <div class="nm-h">Compare</div>
+        <a href="/keygraph-vs-xbow">vs XBOW</a>
+        <a href="/keygraph-vs-semgrep">vs Semgrep</a>
+        <a href="/keygraph-vs-github-advanced-security">vs GitHub Advanced Security</a>
+        <a href="/keygraph-vs-sonarqube">vs SonarQube</a>
+      </div>
+    </div>
+  </details>
+  <details name="kg-menu">
+    <summary>Company</summary>
+    <div class="nm-sub">
+      <div class="nm-wide" style="--rows:1">
+        <div class="nm-h">Company</div>
+        <a href="/about">About Keygraph</a>
+        <a href="/contact">Contact</a>
+      </div>
+      <div class="nm-wide" style="--rows:3">
+        <div class="nm-h">Legal</div>
+        <a href="/trust">Trust Center</a>
+        <a href="/code-security-posture">Code Security Posture</a>
+        <a href="/subprocessors">Subprocessors</a>
+        <a href="/terms">Terms of Service</a>
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/dpa">DPA</a>
+      </div>
+    </div>
+  </details>
+  <a class="nm-row" href="/pricing">Pricing</a>
+  <a class="nm-row" href="/enterprise">Enterprise</a>
+  <a class="nm-row" href="https://login.keygraph.app/login">Login</a>
+  <a href="/demo?to=https%3A%2F%2Fcal.com%2Fteam%2Fkeygraph%2Fkeygraph-technical-demo" class="mobile-nav-cta">Schedule a Technical Demo</a>
+</div>
+
+
+<section class="kh kh-trace">
+  
+  <canvas class="kh-canvas" aria-hidden="true"></canvas>
+  <div class="kh-copy">
+    <h1><span>Agentic static</span> <span>application</span> <span>security testing</span></h1>
+    <div class="kh-foot">
+      <p class="kh-sub">Trace untrusted input from its entry point to the vulnerable line of code.</p>
+      <div class="p2-cta-row">
+        <a href="/demo?to=https%3A%2F%2Fcal.com%2Fteam%2Fkeygraph%2Fkeygraph-technical-demo" class="p2-btn p2-btn-primary">Schedule a Technical Demo</a>
+        <a href="/agentic-whitebox-pentester" class="p2-btn p2-btn-ghost">Explore whitebox pentesting</a>
+      </div>
+    </div>
+  </div>
+</section>
+<script src="/public/scenes/core.js?v=12" defer nonce="GaQEEn7rR95hzuu3WHXiclOt"></script>
+<script src="/public/hero-sast.js?v=21" defer nonce="GaQEEn7rR95hzuu3WHXiclOt"></script>
+<script src="/public/scenes/agentic-sast.js?v=10" defer nonce="GaQEEn7rR95hzuu3WHXiclOt"></script>
+<script src="/public/scenes/art.js?v=3" defer nonce="GaQEEn7rR95hzuu3WHXiclOt"></script>
+<script src="/public/scenes/page-agentic-sast.js?v=4" defer nonce="GaQEEn7rR95hzuu3WHXiclOt"></script>
+<script src="/public/scenes/footer.js?v=7" defer nonce="GaQEEn7rR95hzuu3WHXiclOt"></script>
+<script src="/public/scenes/fold.js?v=2" defer nonce="GaQEEn7rR95hzuu3WHXiclOt"></script>
+<script src="/public/scenes/menu.js?v=5" defer nonce="GaQEEn7rR95hzuu3WHXiclOt"></script>
+
+
+<section class="sx sx-flaws">
+  <canvas class="kh-canvas" aria-hidden="true"></canvas>
+  <div class="sx-in">
+    <div class="sx-head">
+      <h2>Scan without a running app</h2>
+      <p>Shannon checks your repository for these common flaws.</p>
+    </div>
+    <ul class="sx-list">
+      <li><div><h3>SQL injection</h3><p>Unescaped input reaching a query.</p></div><span class="sx-strip" aria-hidden="true"></span></li>
+      <li><div><h3>XSS</h3><p>Unencoded input rendered in the DOM.</p></div><span class="sx-strip" aria-hidden="true"></span></li>
+      <li><div><h3>SSRF</h3><p>User-controlled URLs reaching outbound HTTP clients.</p></div><span class="sx-strip" aria-hidden="true"></span></li>
+      <li><div><h3>Path traversal, command injection</h3><p>Input reaching file I/O or shell execution without normalization or sanitization.</p></div><span class="sx-strip" aria-hidden="true"></span></li>
+      <li><div><h3>Weak crypto and timing</h3><p>MD5 passwords, ECB mode, weak RNG and non-constant-time comparisons in security-relevant paths.</p></div><span class="sx-strip" aria-hidden="true"></span></li>
+      <li><div><h3>Cookies and CORS</h3><p>Missing Secure, HttpOnly or SameSite cookie flags, and permissive CORS policies.</p></div><span class="sx-strip" aria-hidden="true"></span></li>
+    </ul>
+  </div>
+</section>
+
+
+<section class="sx sx-review">
+  <canvas class="kh-canvas" aria-hidden="true"></canvas>
+  <div class="sx-in">
+    <div class="sx-head">
+      <h2>How Shannon reviews findings</h2>
+      <p>A second agent checks the evidence for each issue.</p>
+    </div>
+    <div class="sx-field" aria-hidden="true"></div>
+    <ol class="sx-cols">
+      <li><h3>Find where input enters</h3><p>The finding cites the source of untrusted input.</p></li>
+      <li><h3>Follow it across files</h3><p>Follow the path to the affected line.</p></li>
+      <li><h3>Check the sanitizer</h3><p>Check whether sanitization or another control blocks the issue.</p></li>
+      <li><h3>Drop what fails review</h3><p>The review agent discards findings the code doesn’t support.</p></li>
+    </ol>
+    <div class="sx-claim">
+      <h3>What counts as proof?</h3>
+      <p>A static finding becomes a pentest finding only after a whitebox test confirms it in staging.</p>
+    </div>
+  </div>
+</section>
+
+
+<section class="sx sx-secrets" id="secrets">
+  <canvas class="kh-canvas" aria-hidden="true"></canvas>
+  <div class="sx-in">
+    <div class="sx-head sx-head-stack">
+      <h2>Find exposed credentials</h2>
+      <p>Secrets scanning runs with every Agentic SAST scan.</p>
+    </div>
+    <div class="sx-field" aria-hidden="true"></div>
+    <ul class="sx-cols">
+      <li><h3>Tokens and signing keys</h3><p>GitHub tokens, Slack webhooks, Stripe and vendor API keys, plus webhook and JWT signing secrets.</p></li>
+      <li><h3>Config and URLs</h3><p>Secrets in Dockerfile ENV lines, config files and URLs.</p></li>
+      <li><h3>Encoded or obfuscated</h3><p>Base64, hex and JWT payloads, credentials built by concatenation, and high-entropy strings.</p></li>
+      <li><h3>Placeholders dropped</h3><p>A model filters out placeholders, fixtures and examples in documentation.</p></li>
+    </ul>
+    <div class="sx-claim">
+      <h3>Severity</h3>
+      <p>Cloud credentials and private keys rank Critical. Database credentials and API keys rank High.</p>
+    </div>
+  </div>
+</section>
+
+
+<section class="sx sx-fixes" id="fixes">
+  <canvas class="kh-canvas" aria-hidden="true"></canvas>
+  <div class="sx-in sx-split">
+    <div class="sx-text">
+      <h2>Review and retest fixes</h2>
+      <p class="sx-lead">Shannon can open a pull request for a confirmed code flaw. Retest the change on your branch.</p>
+      <ul class="sx-rows">
+        <li><h3>What gets patched</h3><p>Code issues such as injection and weak cryptography.</p></li>
+        <li><h3>Secrets excluded</h3><p>Patch generation doesn’t cover exposed secrets yet.</p></li>
+        <li><h3>Supported platforms</h3><p>Review patches in GitHub Cloud, GitHub Enterprise Cloud, GitLab or Azure DevOps. GitHub Enterprise Server doesn’t support fixes yet.</p></li>
+      </ul>
+    </div>
+    <div class="sx-art" aria-hidden="true"></div>
+  </div>
+</section>
+
+
+<section class="sx sx-queue" id="findings">
+  <canvas class="kh-canvas" aria-hidden="true"></canvas>
+  <div class="sx-in sx-split sx-split-flip">
+    <div class="sx-text">
+      <h2>Triage each issue once</h2>
+      <p class="sx-lead">Review findings from all four scan types in one queue.</p>
+      <ul class="sx-rows">
+        <li><h3>Duplicate detection</h3><p>Keygraph groups matching findings across scanners and remembers dismissals.</p></li>
+        <li><h3>Immutable audit trail</h3><p>Each status change records who made it and when.</p></li>
+        <li><h3>Two-way Jira sync</h3><p>Create a ticket and see status and assignee updates in Keygraph.</p></li>
+      </ul>
+    </div>
+    <div class="sx-art" aria-hidden="true"></div>
+  </div>
+  <div class="sx-in">
+    <div class="sx-claim">
+      <h3>Related scans</h3>
+      <p>See how dependency scans and pentests complement static analysis.</p>
+    </div>
+  </div>
+</section>
+
+
+<section class="sx sx-plans">
+  <div class="sx-in">
+    <div class="sx-head">
+      <h2>Choose your edition</h2>
+      <p>Community, Pro and Enterprise include standalone SAST and unlimited use of all four scan types.</p>
+    </div>
+    <table class="sx-table">
+      <colgroup><col style="width: 24%"><col><col style="width: 24%"></colgroup>
+      <thead class="visually-hidden">
+        <tr><th scope="col">Plan</th><th scope="col">Price</th><th scope="col">What you get</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Community Program</th><td class="sx-price"><span>$0</span></td><td>Pro at no cost for U.S. 501(c)(3) nonprofits and pre-Series-A startups.</td></tr>
+        <tr><th scope="row">Shannon Pro</th><td class="sx-price"><span>$50</span> <small>per active developer per month</small></td><td>Hosted by Keygraph in a US or EU region.</td></tr>
+        <tr><th scope="row">Shannon Enterprise</th><td class="sx-price"><span>Custom</span></td><td>Self-hosted in your cloud or data center.</td></tr>
+      </tbody>
+    </table>
+    <div class="sx-foot">
+      <p>Shannon OSS runs SAST within a whitebox pentest and requires a running app.</p>
+      <p>You supply the model key. Keygraph never trains models on your code.</p>
+      <a href="/pricing" class="p2-btn p2-btn-ghost">See pricing&nbsp;&rarr;</a>
+    </div>
+  </div>
+</section>
+
+
+<section class="kc kc-lens">
+  <canvas class="kh-canvas" aria-hidden="true"></canvas>
+  <div class="kc-copy">
+    <h2>See a code finding</h2>
+    <div class="p2-cta-row">
+      <a href="/demo?to=https%3A%2F%2Fcal.com%2Fteam%2Fkeygraph%2Fkeygraph-technical-demo" class="p2-btn p2-btn-primary">Schedule a Technical Demo</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="kf kf-full">
+    <div class="kf-in">
+      <div class="kf-links">
+      <div class="kf-list">
+        <div class="footer-col-title">Platform</div>
+        <a href="/agentic-whitebox-pentester" class="footer-link">Whitebox Pentester</a>
+        <a href="/agentic-blackbox-pentester" class="footer-link">Blackbox Pentester</a>
+        <a href="/agentic-sast" class="footer-link">Agentic SAST</a>
+        <a href="/sca" class="footer-link">SCA</a>
+      </div>
+      <div class="kf-list">
+        <div class="footer-col-title">Plans</div>
+        <a href="/pricing" class="footer-link">Pricing</a>
+        <a href="/enterprise" class="footer-link">Enterprise</a>
+        <a href="/attestation" class="footer-link">Attestation</a>
+        <a href="/community-program" class="footer-link">Community Program</a>
+      </div>
+      <div class="kf-list">
+        <div class="footer-col-title">Tools</div>
+        <a href="/open-source" class="footer-link">Shannon OSS</a>
+        <a href="/security-scanner" class="footer-link">Security Scanner</a>
+        <a href="/cve-mcp" class="footer-link">CVE MCP Server</a>
+      </div>
+      <div class="kf-list">
+        <div class="footer-col-title">Resources</div>
+        <a href="/docs/" class="footer-link">Shannon Docs</a>
+        <a href="/integrations" class="footer-link">Integrations</a>
+        <a href="/shannon-benchmark" class="footer-link">Shannon benchmark</a>
+        <a href="/blog" class="footer-link">Blog</a>
+      </div>
+      <div class="kf-list">
+        <div class="footer-col-title">Compare</div>
+        <a href="/keygraph-vs-github-advanced-security" class="footer-link">vs GitHub Advanced Security</a>
+        <a href="/keygraph-vs-semgrep" class="footer-link">vs Semgrep</a>
+        <a href="/keygraph-vs-sonarqube" class="footer-link">vs SonarQube</a>
+        <a href="/keygraph-vs-xbow" class="footer-link">vs XBOW</a>
+      </div>
+      <div class="kf-list">
+        <div class="footer-col-title">Company</div>
+        <a href="/about" class="footer-link">About Keygraph</a>
+        <a href="/contact" class="footer-link">Contact</a>
+      </div>
+      </div>
+      <div class="kf-brand">
+        <a href="/"><img src="/public/keygraph-logo.svg?v=1" alt="Keygraph" width="150" height="35" loading="lazy"></a>
+        <p>Continuous Agentic Pentesting</p>
+        <p>&copy; 2026 Keygraph, Inc. All rights reserved.</p>
+      </div>
+      <div class="kf-side">
+        <div class="footer-socials">
+          <a href="https://www.linkedin.com/company/keygraph/" aria-label="LinkedIn">
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><mask id="kgi-linkedin-ft" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><path d="M-2 -2H26V26H-2Z" fill="#fff" stroke="none"/><path d="M5.5 9.75H8.5V18.5H5.5Z" fill="#000" stroke="none"/><circle cx="7" cy="6.8" r="1.8" fill="#000" stroke="none"/><path d="M11 9.75H13.75V11.25Q14.75 9.5 16.25 9.5Q19 9.5 19 13V18.5H16V13.75Q16 12 15 12Q14 12 14 13.75V18.5H11Z" fill="#000" stroke="none"/></mask><g mask="url(#kgi-linkedin-ft)"><path d="M2 2H22V22H2Z" fill="currentColor" stroke="none"/></g></g></svg>
+          </a>
+          <a href="mailto:support@keygraph.io" aria-label="Email">
+            <svg width="16" height="16" viewBox="0 0 24 24"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><path d="M2 5L12 13L22 5Z" fill="currentColor" stroke="none"/><path d="M2 5H22V19H2ZM2 5L12 13L22 5"/></g></svg>
+          </a>
+          <a href="https://github.com/KeygraphHQ/shannon" aria-label="GitHub">
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><mask id="kgi-github-ft" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><path d="M-2 -2H26V26H-2Z" fill="#fff" stroke="none"/><path d="M6.5 5Q8.75 5.1 10 6.5Q12 6.1 14 6.5Q15.25 5.1 17.5 5Q18.1 6.8 17.6 8.2Q18.9 9.6 18.8 11.4Q18.5 15.6 14.2 16Q15 16.9 15 18.5V24H9V18.5Q9 16.9 9.8 16Q5.5 15.6 5.2 11.4Q5.1 9.6 6.4 8.2Q5.9 6.8 6.5 5Z" fill="#000" stroke="none"/><path d="M9.5 19.4Q6.9 19.9 6.1 18.2Q5.5 16.9 4.4 16.6" stroke="#000"/></mask><g mask="url(#kgi-github-ft)"><circle cx="12" cy="12" r="9.3" fill="currentColor"/></g></g></svg>
+          </a>
+          <a href="https://www.youtube.com/@KeygraphHQ" aria-label="YouTube">
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><mask id="kgi-youtube-ft" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><path d="M-2 -2H26V26H-2Z" fill="#fff" stroke="none"/><path d="M9.75 8.25L16 12L9.75 15.75Z" fill="#000" stroke="none"/></mask><g mask="url(#kgi-youtube-ft)"><path d="M1.5 5H22.5V19H1.5Z" fill="currentColor" stroke="none"/></g></g></svg>
+          </a>
+          <a href="https://discord.gg/keygraph-community" aria-label="Discord">
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><mask id="kgi-discord-ft" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><path d="M-2 -2H26V26H-2Z" fill="#fff" stroke="none"/><circle cx="8.6" cy="12" r="1.9" fill="#000" stroke="none"/><circle cx="15.4" cy="12" r="1.9" fill="#000" stroke="none"/></mask><g mask="url(#kgi-discord-ft)"><path d="M9.25 4Q6.6 4.4 4.4 5.5Q1.2 11 2 17.4Q4.5 19.5 7.2 20L8.6 17.7Q12 18.6 15.4 17.7L16.8 20Q19.5 19.5 22 17.4Q22.8 11 19.6 5.5Q17.4 4.4 14.75 4L14 5.5Q12 5.2 10 5.5Z" fill="currentColor" stroke="none"/></g></g></svg>
+          </a>
+          <a href="https://x.com/KeygraphHQ" aria-label="X">
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><path d="M3.5 3.25H8L20.5 20.75H16ZM19.5 2.75L13.35 10.1M10.65 13.9L4.5 21.25"/></g></svg>
+          </a>
+        </div>
+        <div class="kf-line">
+          <a href="/trust" class="footer-link">Trust Center</a>
+          <a href="/code-security-posture" class="footer-link">Code Security Posture</a>
+          <a href="/subprocessors" class="footer-link">Subprocessors</a>
+          <a href="/terms" class="footer-link">Terms of Service</a>
+          <a href="/privacy" class="footer-link">Privacy Policy</a>
+          <a href="/dpa" class="footer-link">DPA</a>
+          <a href="/privacy" class="footer-link" data-cc="show-preferencesModal">Cookie Settings</a>
+        </div>
+      </div>
+    </div>
+    
+    <div class="kf-shannon" aria-hidden="true"><canvas class="kh-canvas"></canvas></div>
+  </div>
+</footer>
+
+<script nonce="GaQEEn7rR95hzuu3WHXiclOt">
+(function() {
+  function activateCharts() {
+    document.querySelectorAll('.flow-chart-animated:not(.active)').forEach(el => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.88) {
+        el.classList.add('active');
+      }
+    });
+  }
+  window.addEventListener('scroll', activateCharts, { passive: true });
+  window.addEventListener('load', activateCharts);
+  activateCharts();
+})();
+</script>
+
+<script nonce="GaQEEn7rR95hzuu3WHXiclOt">
+/* The header stays in full at the top of the page at every scroll position. */
+(function () {
+  var nav = document.getElementById('main-nav');
+  if (!nav) return;
+  var logo = nav.querySelector('.nav-logo');
+  var plate = document.querySelector('.p2-hero-plate');
+  function onScroll() {
+    /* Whether the wordmark is currently overlapping the hero plate. Measured
+       from the two boxes rather than a scroll threshold, so it stays correct
+       as the plate's height changes with the viewport. */
+    if (logo && plate) {
+      var l = logo.getBoundingClientRect(), p = plate.getBoundingClientRect();
+      nav.classList.toggle('is-over-hero', l.bottom > p.top && l.top < p.bottom);
+    }
+  }
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+})();
+
+/* Outro fade. Progress is measured from the panel's own position rather than a
+   page-scroll threshold, so it behaves the same however tall the page above it
+   ends up being. */
+(function () {
+  var outro = document.getElementById('p2-outro');
+  if (!outro) return;
+  var mark = outro.querySelector('.p2-outro-mark');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var queued = false;
+
+  /* Where the letterforms actually start, as a percentage of the panel. Geist
+     sets its ink top 0.145em below the line box top (baseline at 0.855em less
+     a 0.710em cap rise), and the line box is what getBoundingClientRect
+     reports -- so the gradient would begin high by that much without it. */
+  function measure() {
+    if (!mark) return;
+    var pr = outro.getBoundingClientRect();
+    var mr = mark.getBoundingClientRect();
+    if (!pr.height) return;
+    var fs = parseFloat(getComputedStyle(mark).fontSize) || 0;
+    var inkTop = (mr.top - pr.top) + 0.145 * fs;
+    outro.style.setProperty('--mark-ink-top',
+      Math.max(0, Math.min(100, inkTop / pr.height * 100)).toFixed(2) + '%');
+  }
+  function apply() {
+    queued = false;
+    if (reduce.matches) return;
+    var r = outro.getBoundingClientRect();
+    /* 0 while the panel's top is still a full viewport away, 1 by the time it
+       has risen through 70% of the viewport. */
+    var span = window.innerHeight * 0.7;
+    var p = 1 - (r.top - window.innerHeight * 0.3) / span;
+    outro.style.setProperty('--outro', Math.max(0, Math.min(1, p)).toFixed(3));
+  }
+  function onScroll() {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(apply);
+  }
+  measure();
+  apply();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', function () { measure(); onScroll(); }, { passive: true });
+  window.addEventListener('load', measure);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+})();
+
+// Mobile nav hamburger
+(function() {
+  var hamburger = document.getElementById('nav-hamburger');
+  var menu = document.getElementById('nav-mobile-menu');
+  if (hamburger && menu) {
+    hamburger.addEventListener('click', function(e) {
+      e.stopPropagation();
+      hamburger.classList.toggle('open');
+      menu.classList.toggle('open');
+    });
+    document.addEventListener('click', function(e) {
+      if (!hamburger.contains(e.target) && !menu.contains(e.target)) {
+        hamburger.classList.remove('open');
+        menu.classList.remove('open');
+      }
+    });
+  }
+})();
+</script>
+
+<script defer src="public/lattice-crosses.js?v=1" nonce="GaQEEn7rR95hzuu3WHXiclOt"></script>
+<script defer src="public/nav-morph.js?v=4" nonce="GaQEEn7rR95hzuu3WHXiclOt"></script>
+<script defer src="/public/plain-chat.js?v=12" nonce="GaQEEn7rR95hzuu3WHXiclOt"></script>
+<script defer src="/public/closing-screen.js?v=3" nonce="GaQEEn7rR95hzuu3WHXiclOt"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" nonce="GaQEEn7rR95hzuu3WHXiclOt" data-cf-beacon='{"version":"2024.11.0","token":"b19c53e784cc40d2bdee6b6b412b14cd","spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

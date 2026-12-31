@@ -1,0 +1,871 @@
+/* Cookie consent: the banner and the Cookie Settings panel, drawn as siblings
+   of the header's Platform mega menu. Overrides vanilla-cookieconsent v3
+   defaults; the library CSS must load first.
+
+   Where each piece comes from (every value is one the site already ships):
+     panel surface ....... the mega menu panel: #1D1C19, 1px line border
+                           rgba(242,236,224,0.24), 12px radius, no shadow
+     dividers ............ the mega menu's hairline rgba(242,236,224,0.13)
+     banner head ......... a mega column label: Geist Mono 10.5px/600, 0.2em
+                           tracking, uppercase, tertiary #9A968E, over a
+                           hairline that runs edge to edge
+     panel title ......... the whitebox band title (.p2-cells-title):
+                           20px/700, -0.015em, ivory
+     category rows ....... laid out like mega items (an 18px icon slot and a
+                           12px gap), with a 15px/600 ivory title and the
+                           whitebox cell body line under it (14px/1.6,
+                           secondary #9A968E)
+     chevrons ............ the pricing FAQ chevron: tertiary, ivory on hover
+     action rail ......... the mega highlights column: the canvas #121110
+                           set into the panel behind a hairline
+     buttons ............. the site pills: 999px radius, 15px/600, 43px tall,
+                           ivory primary #F2ECE0, charcoal secondary #282623
+     secondary edge ...... the whitebox hero ghost pill's outline,
+                           rgba(242,236,224,0.62), so Only Required has a
+                           visible edge on the canvas rail and reads as the
+                           same size as Accept All
+     pill hover/focus .... the site's one pill hover (orange fill, white
+                           label), at #B8450D because white on #D7642E is
+                           4.3:1 and every label here must clear 4.5:1
+     text links .......... the pricing tier link: ivory 600 with a line
+                           underline, orange type #D7642E on hover and focus
+     close ............... the library's close glyph, recoloured like the
+                           announcement strip's dismiss (secondary, ivory on
+                           hover), in the 8px box the header's nav links use
+     focus ring .......... the site's 2px ivory outline, 3px offset
+   The site and docs share the theme tokens from public/theme.css.
+
+   Measured (render harness, Chromium, 23 Nov 2026), WCAG ratios:
+     description and sub lines #9A968E on #1D1C19 ...... 5.56:1
+     banner head #9A968E on #1D1C19 ..................... 4.71:1
+     titles and links at rest #F2ECE0 on #1D1C19 ........ 15.2:1
+     pill labels at rest ................................ 13.98:1 (ink on
+                                                          charcoal), 16.12:1
+                                                          (canvas on ivory)
+     pill labels on hover and focus ..................... 4.69:1 (#F2ECE0 on
+                                                          #B8450D)
+     links on hover and focus ........................... 4.96:1 (#D7642E)
+     secondary pill edge vs the canvas rail ............. 7.67:1 (the fill
+                                                          alone is 1.24:1)
+     orange pill fill vs the canvas rail ................ 4.09:1
+     focus ring vs panel and vs rail .................... 15.2:1 and 17.28:1
+     switch vs panel: on track #D7642E 3.92:1, off track edge #9A968E
+       4.71:1, locked edge 3.92:1; off knob #F2ECE0 on #3F3D39 9.65:1
+     chevrons #9A968E 4.71:1; close glyph #9A968E 5.56:1
+
+   v3 DOM (consent modal, "box" layout):
+     .cm[aria-label="Cookie consent"]
+       div                                (empty close-icon slot, hidden)
+       .cm__body
+         .cm__texts > .cm__desc
+         .cm__footer > .cm__links > .cm__link-group > a      (Privacy Policy)
+         .cm__btns
+           .cm__btn-group.kg-cc-prefs > button.cm__btn--secondary  (Manage Preferences)
+           .cm__btn-group.kg-cc-actions > button.cm__btn x 2       (Only Required, Accept All)
+
+   That order is set by orderBanner() in cookie-consent.js (the library builds
+   it the other way round), so keyboard focus follows the reading order.
+   .cm is a grid, and `display: contents` on the in-between wrappers lands the
+   desc, the link and both button groups directly on that grid:
+     row 1  head: the dialog's own label ("Cookie consent", from the JS)
+            printed by a CSS ::before, with empty alt text so screen readers,
+            which already announce the label as the dialog name, skip it
+     row 2  description
+     row 3  Privacy Policy link              Manage Preferences (text button)
+     row 4  Only Required | Accept All       (equal-width pills in the action
+                                              rail; Accept All stays the
+                                              ivory primary, kept 23 Nov)
+   Every grid item names its row. The head is auto-placed otherwise, which
+   pushes the description down to a fifth row.
+
+   Colour changes on hover sit inside @media (hover: hover), so a tap on a
+   touch screen never leaves a link or title stuck in orange. Focus states
+   stay outside it. */
+
+#cc-main {
+  --kg-cc-panel: var(--kg-panel);
+  --kg-cc-ground: var(--kg-page);
+  --kg-cc-ink: var(--kg-ink);
+  --kg-cc-ivory: var(--kg-ink);
+  --kg-cc-charcoal: var(--kg-step);
+  --kg-cc-sec: var(--kg-muted);
+  --kg-cc-tri: var(--kg-muted);
+  --kg-cc-ramp-5: var(--kg-rule);
+  --kg-cc-orange: #D7642E;
+  --kg-cc-orange-type: #D7642E;
+  --kg-cc-lit: var(--kg-step);
+  --kg-cc-pill-hover: #B8450D;
+  --kg-cc-line: rgba(242, 236, 224, 0.24);
+  --kg-cc-hair: rgba(242, 236, 224, 0.13);
+  --kg-cc-ghost-edge: rgba(242, 236, 224, 0.62);
+  --kg-cc-mono: var(--mono, 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace);
+
+  --cc-font-family: var(--sans, 'Geist', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif);
+  --cc-bg: var(--kg-cc-panel);
+  --cc-primary-color: var(--kg-cc-ink);
+  --cc-secondary-color: var(--kg-cc-sec);
+  --cc-modal-border-radius: 12px;
+  --cc-btn-border-radius: 999px;
+  --cc-modal-margin: 16px;
+  --cc-link-color: var(--kg-cc-ink);
+  --cc-overlay-bg: transparent;
+  --cc-z-index: 2147483646;
+}
+
+/* The panel: the mega menu surface. */
+#cc-main .cm {
+  width: 100%;
+  max-width: 400px;
+  padding: 0;
+  border: 1px solid var(--kg-cc-line);
+  border-radius: 12px;
+  background: var(--kg-cc-panel);
+  box-shadow: none;
+
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: 16px;
+  row-gap: 0;
+  align-items: center;
+
+  /* Never taller than the viewport: at 300-400% zoom (a 320x256 or 360x225
+     CSS px viewport) the banner scrolls inside itself instead of running off
+     the top of the screen, where nothing could bring it back. */
+  max-height: calc(100% - 32px);
+  overflow-y: auto;
+  scrollbar-color: var(--kg-cc-ramp-5) transparent;
+}
+
+/* The library strips font smoothing from buttons (`all: initial`); put the
+   site's back so pill and text-button labels weigh what the site's do. */
+#cc-main button {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Empty close-icon slot and title: not used. */
+#cc-main .cm > div:first-child:empty,
+#cc-main .cm__title,
+#cc-main .cm__btn--close { display: none; }
+
+/* Row 1: the head, a mega column label with its hairline running edge to
+   edge. It prints the dialog's own aria-label, so no copy lives in this
+   file. The alt text after the slash is empty, so screen readers skip it
+   (they already read that label as the dialog's name). Browsers without
+   that syntax drop the second declaration and keep the first. */
+#cc-main .cm::before {
+  content: attr(aria-label);
+  content: attr(aria-label) / "";
+  display: block;
+  grid-column: 1 / -1;
+  grid-row: 1;
+  padding: 12px 20px 11px;
+  border-bottom: 1px solid var(--kg-cc-hair);
+  font-family: var(--kg-cc-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--kg-cc-tri);
+}
+
+/* Flatten wrappers so children participate in .cm's grid. */
+#cc-main .cm__body,
+#cc-main .cm__btns,
+#cc-main .cm__links,
+#cc-main .cm__link-group {
+  display: contents;
+}
+
+/* Row 2: the description, full width. */
+#cc-main .cm__texts {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  padding: 14px 20px 0;
+  margin: 0;
+}
+
+#cc-main .cm__desc {
+  margin: 0;
+  padding: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--kg-cc-sec);
+  text-wrap: pretty;
+  scrollbar-color: var(--kg-cc-ramp-5) transparent;
+}
+
+/* Row 3, column 1: Privacy Policy, the pricing tier link. */
+#cc-main .cm__footer {
+  grid-column: 1;
+  grid-row: 3;
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 12px 0 14px 20px;
+  border: none;
+  background: transparent;
+}
+
+/* Both twins are block-level boxes of the same height, so their text and
+   their underlines sit on one line. */
+#cc-main .cm__footer a,
+#cc-main .kg-cc-prefs .cm__btn {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--kg-cc-ink);
+  text-decoration: none;
+  background: transparent;
+  background-image: none;
+  padding: 0 0 3px;
+  border: none;
+  border-bottom: 1px solid var(--kg-cc-line);
+  border-radius: 0;
+  transition: color .16s ease, border-color .16s ease;
+}
+
+/* The library's own hover rules for these two (link colour, secondary
+   button fill) are matched here at rest, so nothing changes on a tap. */
+#cc-main .cm__footer a:hover,
+#cc-main .kg-cc-prefs .cm__btn:hover {
+  color: var(--kg-cc-ink);
+  background: transparent;
+  background-image: none;
+  border-color: var(--kg-cc-line);
+  text-decoration: none;
+}
+
+#cc-main .cm__footer a:focus-visible,
+#cc-main .kg-cc-prefs .cm__btn:focus-visible {
+  color: var(--kg-cc-orange-type);
+  border-color: var(--kg-cc-orange-type);
+}
+
+@media (hover: hover) {
+  #cc-main .cm__footer a:hover,
+  #cc-main .kg-cc-prefs .cm__btn:hover {
+    color: var(--kg-cc-orange-type);
+    border-color: var(--kg-cc-orange-type);
+  }
+}
+
+/* Row 4, full width: the action rail. Only Required | Accept All, equal
+   widths, the primary action on the right. orderBanner() puts Only Required
+   first in the DOM, so the row reads (and tabs) left to right. */
+#cc-main .cm__btn-group {
+  grid-column: 1 / -1;
+  grid-row: 4;
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+  padding: 0;
+  margin: 0;
+  border: none;
+  width: auto;
+}
+
+#cc-main .cm__btn-group.kg-cc-actions {
+  padding: 12px 20px 13px;
+  border-top: 1px solid var(--kg-cc-hair);
+  background: var(--kg-cc-ground);
+  border-radius: 0 0 11px 11px;
+}
+
+#cc-main .kg-cc-actions .cm__btn { flex: 1 1 0; }
+
+/* The library adds a 6px top margin to a second button group and (on phones)
+   to a second button. Here both sit in a grid row or a flex row, so zero them
+   or Accept All ends up 6px lower than Only Required. */
+#cc-main .cm .kg-cc-actions { margin: 0 !important; }
+#cc-main .kg-cc-actions .cm__btn + .cm__btn { margin: 0 !important; }
+
+/* Row 3, column 2: "Manage Preferences" as a text button, the twin of the
+   Privacy Policy link on the left. The library adds a 6px top margin to a
+   second button group; zero it so the two sit on one line. */
+#cc-main .cm__btn-group.kg-cc-prefs {
+  grid-column: 2;
+  grid-row: 3;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 12px 20px 14px 0;
+  margin: 0 !important;
+}
+
+#cc-main .kg-cc-prefs .cm__btn {
+  min-height: 0;
+  height: auto;
+  margin: 0 !important;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* The pills. Rest and hover colours are set on every button explicitly, so
+   none of the library's hover variables can leak through. Side padding is
+   small on purpose: the pills share the row equally, so it only matters at
+   320px, where "Only Required" needs every pixel. Labels may wrap: the
+   library clips button overflow, so a label that cannot fit (280px, or
+   WCAG 1.4.12 text spacing at 320px) takes a second line instead of
+   losing letters. */
+#cc-main .kg-cc-actions .cm__btn {
+  margin: 0 !important;
+  padding: 13px 8px;
+  min-height: 0;
+  height: auto;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color .2s ease, border-color .2s ease, color .2s ease;
+  white-space: normal;
+  box-sizing: border-box;
+}
+
+#cc-main .cm__btn > span { line-height: inherit; }
+
+#cc-main .kg-cc-actions .cm__btn[data-role="necessary"] {
+  background: var(--kg-cc-charcoal);
+  color: var(--kg-cc-ink);
+  border: 1px solid var(--kg-cc-ghost-edge);
+}
+
+#cc-main .kg-cc-actions .cm__btn[data-role="all"] {
+  background: var(--kg-cc-ivory);
+  color: var(--kg-cc-ground);
+  border: 1px solid var(--kg-cc-ivory);
+}
+
+#cc-main .kg-cc-actions .cm__btn[data-role="necessary"]:hover,
+#cc-main .kg-cc-actions .cm__btn[data-role="necessary"]:focus-visible,
+#cc-main .kg-cc-actions .cm__btn[data-role="all"]:hover,
+#cc-main .kg-cc-actions .cm__btn[data-role="all"]:focus-visible {
+  background: var(--kg-cc-pill-hover);
+  color: #F2ECE0;
+  border-color: var(--kg-cc-pill-hover);
+}
+
+/* One focus ring for every control: the site's 2px ivory outline. */
+#cc-main .cm__btn:focus-visible,
+#cc-main .cm__footer a:focus-visible {
+  outline: 2px solid var(--kg-cc-ink);
+  outline-offset: 3px;
+}
+
+/* Phones. At 640px and below the library switches to its own stacked
+   layout with !important rules (column button groups, indented description,
+   full-width box). Override them so the banner keeps the same four rows as
+   on desktop, one step narrower. */
+@media screen and (max-width: 640px) {
+  #cc-main .cm {
+    max-width: 400px !important;
+    width: calc(100vw - 32px) !important;
+  }
+  #cc-main .cm__desc,
+  #cc-main .cm__texts {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+  #cc-main .cm__texts {
+    padding: 14px 20px 0 !important;
+  }
+  #cc-main .cm__btn-group {
+    flex-direction: row !important;
+  }
+  #cc-main .kg-cc-actions .cm__btn {
+    flex: 1 1 0 !important;
+  }
+  #cc-main .cm__btn-group.kg-cc-prefs {
+    margin: 0 !important;
+  }
+}
+
+/* Below 560px the 400px banner reaches the support chat launcher (a 48px
+   disc 16px in from the right and bottom) and would cover it, so it lifts
+   clear of it: the launcher's 16px inset (or the safe area, if larger),
+   its 48px, and a 12px gap. Above 560px the two never meet. The lift needs
+   vertical room, so short viewports (phones in landscape, high zoom) keep
+   the banner on the bottom edge rather than push its top off screen. */
+@media screen and (max-width: 560px) and (min-height: 480px) {
+  #cc-main .cm.cm--bottom {
+    bottom: calc(max(16px, env(safe-area-inset-bottom)) + 48px + 12px);
+    max-height: calc(100% - max(16px, env(safe-area-inset-bottom)) - 76px);
+  }
+}
+/* Very short viewports: drop the head row. It only repeats the dialog's
+   name, and the space goes to the consent text. */
+@media screen and (max-height: 360px) {
+  #cc-main .cm::before { display: none; }
+}
+@media (max-width: 480px) {
+  #cc-main .cm {
+    max-width: none !important;
+  }
+}
+
+/* Preferences panel. Opened by "Manage Preferences" in the banner or the
+   footer "Cookie Settings" link. The same mega menu surface as the banner:
+   a real heading over a hairline, the categories as mega items split by
+   hairlines, and the buttons in a canvas rail at the foot. Every category
+   starts expanded (see onModalReady in cookie-consent.js) so each purpose is
+   readable before choosing.
+
+   Toggles: on = the site orange #D7642E with a white knob; off = the ramp-5
+   charcoal #3F3D39 track drawn by a tertiary #9A968E edge, with an ink
+   #F2ECE0 knob; Required, which cannot be switched off, is the warm lit fill
+   #282623 with an orange edge and an orange knob, so it reads as on but
+   fixed. Knob position and the tick or cross carry the state too, so it
+   never rests on colour alone.
+
+   v3 DOM: .pm-wrapper > .pm-overlay + .pm
+     .pm__header (h2.pm__title, button.pm__close-btn)
+     .pm__body > .pm__section (intro) + .pm__section-toggles > .pm__section--toggle x 2
+       (Required, Marketing) + .pm__section (Privacy Policy note)
+       .pm__section-title-wrapper (button.pm__section-title, span.pm__section-arrow,
+                                   label.section__toggle-wrapper)
+       .pm__section-desc-wrapper > p.pm__section-desc
+     .pm__footer > .pm__btn-group (All, Necessary) + .pm__btn-group (Save) */
+#cc-main {
+  --cc-separator-border-color: var(--kg-cc-hair);
+  --cc-btn-primary-bg: var(--kg-cc-ivory);
+  --cc-btn-primary-color: var(--kg-cc-ground);
+  --cc-btn-primary-border-color: var(--kg-cc-ivory);
+  --cc-btn-primary-hover-bg: var(--kg-cc-pill-hover);
+  --cc-btn-primary-hover-color: #F2ECE0;
+  --cc-btn-primary-hover-border-color: var(--kg-cc-pill-hover);
+  --cc-btn-secondary-bg: var(--kg-cc-charcoal);
+  --cc-btn-secondary-color: var(--kg-cc-ink);
+  --cc-btn-secondary-border-color: var(--kg-cc-ghost-edge);
+  --cc-btn-secondary-hover-bg: var(--kg-cc-pill-hover);
+  --cc-btn-secondary-hover-color: #F2ECE0;
+  --cc-btn-secondary-hover-border-color: var(--kg-cc-pill-hover);
+  --cc-toggle-on-bg: var(--kg-cc-orange);
+  --cc-toggle-off-bg: var(--kg-cc-ramp-5);
+  --cc-toggle-on-knob-bg: var(--kg-ink);
+  --cc-toggle-off-knob-bg: var(--kg-cc-ink);
+  --cc-toggle-enabled-icon-color: var(--kg-cc-orange);
+  --cc-toggle-disabled-icon-color: var(--kg-cc-ramp-5);
+  --cc-toggle-readonly-bg: var(--kg-cc-lit);
+  --cc-toggle-readonly-knob-bg: var(--kg-cc-orange);
+  --cc-toggle-readonly-knob-icon-color: var(--kg-cc-lit);
+  --cc-section-category-border: var(--kg-cc-hair);
+  --cc-cookie-category-block-bg: transparent;
+  --cc-cookie-category-block-border: transparent;
+  --cc-cookie-category-block-hover-bg: transparent;
+  --cc-cookie-category-block-hover-border: transparent;
+  --cc-cookie-category-expanded-block-bg: transparent;
+  --cc-cookie-category-expanded-block-hover-bg: transparent;
+  --cc-footer-bg: transparent;
+  --cc-footer-color: var(--kg-cc-sec);
+  --cc-footer-border-color: transparent;
+  --cc-webkit-scrollbar-bg: var(--kg-cc-ramp-5);
+  --cc-webkit-scrollbar-hover-bg: var(--kg-cc-tri);
+}
+
+#cc-main .pm-overlay { background: rgba(18, 17, 16, .72); }
+
+#cc-main .pm {
+  background: var(--kg-cc-panel);
+  border: 1px solid var(--kg-cc-line);
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+/* Desktop box: content height, centred by the library's translateY(-50%). */
+#cc-main .pm--box {
+  max-width: 640px;
+  height: auto;
+  max-height: min(600px, calc(100% - 32px));
+}
+
+/* Head row: the dialog title, with the close control at its end. */
+#cc-main .pm__header {
+  padding: 16px 16px 16px 24px;
+  border-bottom: 1px solid var(--kg-cc-hair);
+}
+
+/* The whitebox band title setting (.p2-cells-title): 20px/700, -0.015em. */
+#cc-main .pm__title {
+  margin-right: 16px;
+  font-family: var(--cc-font-family);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  color: var(--kg-cc-ink);
+}
+
+/* Close: the library's glyph, coloured like the announcement strip's
+   dismiss (secondary, ivory on hover), in the 8px box the header's nav links
+   use, filled with the secondary control colour on hover. */
+#cc-main .pm__close-btn {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: transparent;
+  border: 1px solid transparent;
+  transition: background-color .16s ease;
+}
+#cc-main .pm__close-btn svg { stroke: var(--kg-cc-sec); }
+#cc-main .pm__close-btn:hover {
+  background: transparent;
+  border-color: transparent;
+}
+#cc-main .pm__close-btn:hover svg { stroke: var(--kg-cc-sec); }
+#cc-main .pm__close-btn:focus-visible {
+  background: var(--kg-cc-charcoal);
+  border-color: var(--kg-cc-charcoal);
+}
+#cc-main .pm__close-btn:focus-visible svg { stroke: var(--kg-cc-ink); }
+@media (hover: hover) {
+  #cc-main .pm__close-btn:hover {
+    background: var(--kg-cc-charcoal);
+    border-color: var(--kg-cc-charcoal);
+  }
+  #cc-main .pm__close-btn:hover svg { stroke: var(--kg-cc-ink); }
+}
+
+#cc-main .pm__body {
+  padding: 20px 24px 22px;
+  scrollbar-color: var(--kg-cc-ramp-5) transparent;
+}
+
+/* Intro paragraph. */
+#cc-main .pm__section:first-child {
+  margin: 0 0 20px;
+  padding: 0;
+  border: none;
+}
+
+#cc-main .pm__section-desc {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--kg-cc-sec);
+  text-wrap: pretty;
+}
+
+/* Category list: mega items split by hairlines, no card fill. The wrapper
+   is inline after the library's `all: unset`, which drops its border. */
+#cc-main .pm__section-toggles {
+  display: block;
+  border-top: 1px solid var(--kg-cc-hair);
+}
+
+#cc-main .pm__section--toggle,
+#cc-main .pm__section--toggle.is-expanded {
+  margin: 0;
+  padding: 16px 0 17px;
+  border: none;
+  border-bottom: 1px solid var(--kg-cc-hair);
+  border-radius: 0;
+  background: transparent;
+}
+
+/* The title button stops 16px short of the switch, so its focus ring
+   frames the title alone and never looks like it belongs to the switch. */
+#cc-main .pm__section--toggle .pm__section-title,
+#cc-main .pm__section--toggle .pm__section-title:hover {
+  width: calc(100% - 66px);
+  min-height: 0;
+  padding: 0 0 0 30px;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 23px;
+  letter-spacing: -0.005em;
+  color: var(--kg-cc-ink);
+}
+
+/* The chevron takes the mega item's 18px icon slot, drawn like the pricing
+   FAQ chevron: tertiary at rest, ivory when its row is hovered or focused.
+   The title itself stays ivory, as the FAQ question does. */
+#cc-main .pm__section--expandable .pm__section-arrow {
+  left: 0;
+  width: 18px;
+  height: 18px;
+  border-radius: 0;
+  background: transparent;
+}
+#cc-main .pm__section--expandable .pm__section-arrow svg {
+  stroke: var(--kg-cc-tri);
+  transform: scale(.7);
+  transition: stroke .18s ease;
+}
+#cc-main .pm__section--toggle.is-expanded .pm__section-arrow svg {
+  transform: scale(.7) rotate(180deg);
+}
+#cc-main .pm__section-title:focus-visible + .pm__section-arrow svg { stroke: var(--kg-cc-ink); }
+
+@media (hover: hover) {
+  #cc-main .pm__section-title:hover + .pm__section-arrow svg { stroke: var(--kg-cc-ink); }
+}
+
+#cc-main .section__toggle-wrapper { right: 0; }
+
+/* The sub line, indented to the title like a mega item description. */
+#cc-main .pm__section--toggle .pm__section-desc-wrapper {
+  margin: 4px 0 0 !important;
+  border: none;
+  border-radius: 0;
+}
+#cc-main .pm__section--toggle .pm__section-desc {
+  padding: 0 66px 0 30px;
+}
+
+/* Privacy Policy note. */
+#cc-main .pm__section-toggles + .pm__section,
+#cc-main .pm__section-toggles + .pm__section:hover {
+  margin: 18px 0 0;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+}
+#cc-main .pm__section-toggles + .pm__section .pm__section-desc {
+  font-size: 13px;
+}
+
+/* Inline link: the pricing FAQ answer link, a line underline that turns the
+   orange type colour on hover. */
+#cc-main .pm__section-desc a,
+#cc-main .pm__section-desc a:hover {
+  color: var(--kg-cc-ink);
+  font-weight: 600;
+  background-image: none;
+  text-decoration: underline;
+  text-decoration-color: var(--kg-cc-line);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: color .16s ease, text-decoration-color .16s ease;
+}
+#cc-main .pm__section-desc a:focus-visible {
+  color: var(--kg-cc-orange-type);
+  text-decoration-color: var(--kg-cc-orange-type);
+}
+@media (hover: hover) {
+  #cc-main .pm__section-desc a:hover {
+    color: var(--kg-cc-orange-type);
+    text-decoration-color: var(--kg-cc-orange-type);
+  }
+}
+
+/* Toggles. */
+#cc-main .toggle__icon {
+  box-shadow: 0 0 0 1px var(--kg-cc-tri);
+}
+#cc-main .toggle__icon-circle { box-shadow: none; }
+#cc-main .section__toggle:checked ~ .toggle__icon {
+  box-shadow: 0 0 0 1px var(--kg-cc-orange);
+}
+#cc-main .section__toggle:checked:disabled ~ .toggle__icon {
+  box-shadow: 0 0 0 1px var(--kg-cc-orange);
+}
+
+/* Footer: the action rail, canvas behind a hairline, like the banner's.
+   Accept All and Only Required carry equal weight as secondary pills with
+   the ghost edge; Save Choices, the action this panel exists for, is the
+   primary. */
+#cc-main .pm__footer {
+  padding: 14px 24px 16px;
+  border-top: 1px solid var(--kg-cc-hair);
+  background: var(--kg-cc-ground);
+  gap: 8px;
+}
+#cc-main .pm__btn-group { gap: 8px; }
+#cc-main .pm__footer .pm__btn + .pm__btn,
+#cc-main .pm__footer .pm__btn-group + .pm__btn-group { margin: 0; }
+
+/* 148px fits the longest label, so all three pills match in width. Labels
+   may wrap rather than clip, as on the banner. */
+#cc-main .pm__btn {
+  min-height: 0;
+  min-width: 148px;
+  white-space: normal;
+  padding: 13px 20px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+  border-radius: 999px;
+  transition: background-color .2s ease, border-color .2s ease, color .2s ease;
+}
+
+#cc-main .pm__footer .pm__btn[data-role="all"],
+#cc-main .pm__footer .pm__btn[data-role="necessary"] {
+  background: var(--kg-cc-charcoal);
+  color: var(--kg-cc-ink);
+  border: 1px solid var(--kg-cc-ghost-edge);
+}
+#cc-main .pm__footer .pm__btn[data-role="save"] {
+  background: var(--kg-cc-ivory);
+  color: var(--kg-cc-ground);
+  border: 1px solid var(--kg-cc-ivory);
+}
+#cc-main .pm__footer .pm__btn[data-role="all"]:hover,
+#cc-main .pm__footer .pm__btn[data-role="all"]:focus-visible,
+#cc-main .pm__footer .pm__btn[data-role="necessary"]:hover,
+#cc-main .pm__footer .pm__btn[data-role="necessary"]:focus-visible,
+#cc-main .pm__footer .pm__btn[data-role="save"]:hover,
+#cc-main .pm__footer .pm__btn[data-role="save"]:focus-visible {
+  background: var(--kg-cc-pill-hover);
+  color: #F2ECE0;
+  border-color: var(--kg-cc-pill-hover);
+}
+
+#cc-main .pm__btn:focus-visible,
+#cc-main .pm__close-btn:focus-visible,
+#cc-main .pm__section-title:focus-visible,
+#cc-main .pm__section-desc a:focus-visible,
+#cc-main .section__toggle:focus-visible + .toggle__icon {
+  outline: 2px solid var(--kg-cc-ink);
+  outline-offset: 3px;
+}
+/* The switch's ring is drawn on the track above; the invisible checkbox
+   over it would otherwise add the browser's own ring inside that one. */
+#cc-main .section__toggle:focus-visible { outline: none; }
+
+/* Scrollbars (desktop WebKit; the standard property above covers the rest). */
+@media screen and (min-width: 640px) {
+  #cc-main ::-webkit-scrollbar-thumb { background: var(--kg-cc-ramp-5); border-color: var(--kg-cc-panel); }
+  #cc-main ::-webkit-scrollbar-thumb:hover { background: var(--kg-cc-tri); }
+}
+
+/* Phones: the library turns the panel into a full-screen sheet with square
+   corners and stacks all three footer buttons. Keep it the desktop panel one
+   step narrower instead: inset 16px like the banner, anchored to the bottom,
+   rounded, with Accept All | Only Required side by side over a full-width
+   Save Choices. The close control grows to a 40px target. */
+@media screen and (max-width: 640px) {
+  #cc-main .pm {
+    top: auto;
+    left: 16px;
+    right: 16px;
+    bottom: max(16px, env(safe-area-inset-bottom));
+    height: auto;
+    max-height: calc(100% - 32px);
+    border-radius: 12px;
+  }
+  #cc-main .pm__header {
+    padding: 10px 10px 10px 20px !important;
+  }
+  #cc-main .pm__title { font-size: 18px; }
+  #cc-main .pm__close-btn {
+    width: 40px;
+    height: 40px;
+  }
+  /* The glyph scales with its box; keep it the 16px it is on desktop. */
+  #cc-main .pm__close-btn svg { transform: scale(.4); }
+  #cc-main .pm__body {
+    padding: 18px 20px 20px !important;
+  }
+  #cc-main .pm__footer {
+    padding: 14px 20px 16px !important;
+  }
+  #cc-main .pm__section--toggle .pm__section-desc {
+    padding-right: 0;
+  }
+  #cc-main .pm__btn-group {
+    flex-direction: row !important;
+  }
+  #cc-main .pm__footer .pm__btn + .pm__btn,
+  #cc-main .pm__footer .pm__btn-group + .pm__btn-group {
+    margin: 0 !important;
+  }
+  #cc-main .pm__btn {
+    flex: 1 1 0 !important;
+    min-width: 0;
+    padding: 13px 8px;
+  }
+}
+
+/* Short viewports (phones in landscape, 300-400% zoom): the header, body
+   and footer no longer fit, and the library only scrolls the body, which
+   would clip Save Choices. Let the whole panel scroll instead. */
+@media screen and (max-height: 480px) {
+  #cc-main .pm {
+    overflow-y: auto;
+    scrollbar-color: var(--kg-cc-ramp-5) transparent;
+  }
+  #cc-main .pm__body {
+    flex: none;
+    overflow: visible;
+    max-height: none;
+  }
+}
+
+/* The narrowest phones: a pill label that needs two lines gets room for
+   them. */
+@media screen and (max-width: 360px) {
+  #cc-main .kg-cc-actions .cm__btn,
+  #cc-main .pm__btn { line-height: 1.2; }
+}
+
+/* The narrowest phones (320px): the same rows, with 16px sides instead of
+   20px, so both pill labels keep their own line. */
+@media screen and (max-width: 360px) {
+  #cc-main .cm::before { padding-left: 16px; padding-right: 16px; }
+  #cc-main .cm__texts { padding: 14px 16px 0 !important; }
+  #cc-main .cm__footer { padding-left: 16px; }
+  #cc-main .cm__btn-group.kg-cc-prefs { padding-right: 16px; }
+  #cc-main .cm__btn-group.kg-cc-actions { padding-left: 16px; padding-right: 16px; }
+  #cc-main .pm__header { padding-left: 16px !important; }
+  #cc-main .pm__body,
+  #cc-main .pm__footer { padding-left: 16px !important; padding-right: 16px !important; }
+}
+
+/* Windows High Contrast (forced colors). The library paints the switch with
+   background colors only, which forced colors removes, so the track and knob
+   would vanish. Draw them with system colors instead. The tick and cross
+   ride on the knob, so they take the colour the knob is not. */
+@media (forced-colors: active) {
+  #cc-main .toggle__icon {
+    forced-color-adjust: none;
+    background: Canvas;
+    border: 1px solid CanvasText;
+  }
+  #cc-main .toggle__icon-circle {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+  #cc-main .section__toggle:checked ~ .toggle__icon {
+    background: Highlight;
+    border-color: Highlight;
+  }
+  #cc-main .section__toggle:checked ~ .toggle__icon .toggle__icon-circle {
+    background: HighlightText;
+  }
+  #cc-main .section__toggle:checked:disabled ~ .toggle__icon {
+    background: GrayText;
+    border-color: GrayText;
+    box-shadow: none;
+  }
+  #cc-main .section__toggle:checked:disabled ~ .toggle__icon .toggle__icon-circle {
+    background: Canvas;
+  }
+  #cc-main .toggle__icon,
+  #cc-main .section__toggle:checked ~ .toggle__icon {
+    box-shadow: none;
+  }
+  #cc-main .toggle__icon svg { stroke: Canvas; }
+  #cc-main .section__toggle:checked ~ .toggle__icon svg { stroke: Highlight; }
+  #cc-main .section__toggle:checked:disabled ~ .toggle__icon svg { stroke: GrayText; }
+  /* The hover and focus strokes above name brand colours, which forced
+     colors does not remap on SVG strokes; repeat those selectors here so the
+     system colours win on order. */
+  #cc-main .pm__close-btn svg,
+  #cc-main .pm__close-btn:hover svg,
+  #cc-main .pm__close-btn:focus-visible svg { stroke: ButtonText; }
+  #cc-main .pm__section--expandable .pm__section-arrow svg,
+  #cc-main .pm__section-title:hover + .pm__section-arrow svg,
+  #cc-main .pm__section-title:focus-visible + .pm__section-arrow svg { stroke: CanvasText; }
+  /* The switch opts out of colour remapping (forced-color-adjust: none), so
+     its focus ring must name a system colour or it vanishes on Canvas. */
+  #cc-main .section__toggle:focus-visible + .toggle__icon {
+    outline: 2px solid Highlight;
+    outline-offset: 3px;
+  }
+}

@@ -1,0 +1,1345 @@
+/* Fonts, tokens and defaults */
+  /* Self-hosted fonts (latin subsets, /public/fonts). Geist and Geist Mono are
+     variable wght fonts; the display cut is Geist at the heavy end of the axis. */
+  @font-face { font-family: 'Geist'; font-style: normal; font-weight: 100 900; font-display: swap; src: url('/public/fonts/geist-latin-wght-normal.woff2') format('woff2-variations'); }
+  @font-face { font-family: 'Geist Mono'; font-style: normal; font-weight: 100 900; font-display: swap; src: url('/public/fonts/geist-mono-latin-wght-normal.woff2') format('woff2-variations'); }
+  :root {
+    --container: 1200px;
+    --gutter: 24px;
+    --banner-h: 0px;
+    --bg: #F2ECE0;
+    --bg-alt: #E6DDCB;
+    --bg-dark: #1D1C19;
+    --white: #F2ECE0;
+    --paper: #F2ECE0;
+    --ink: #1D1C19;
+    --text: #1D1C19;
+    --text-sec: #64615C;
+    --text-tri: var(--ramp-6);
+    --border: #1D1C19;
+    --border-lt: #E6DDCB;
+    --teal: #3F3D39; /* legacy token name; now the warm-dark hover surface */
+    --accent: #D7642E;
+    --st-yellow: #D7642E;
+    --st-orange: #D7642E;
+    --st-red: #B8450D;
+    --st-magenta: #B8450D;
+    --st-purple: #3F3D39;
+    /* Prism extras (diagrams, secondary accents) */
+    --st-green: #4D8EA5;
+    --st-blue: #4D8EA5;
+    /* Legacy bloom tokens: warm sun-wash values so unedited rules degrade gracefully */
+    --bloom: #E6DDCB;
+    --bloom-soft: #E6DDCB;
+    --glow: rgba(215, 100, 46, 0.10);
+    --radius: 12px;
+    --radius-sm: 8px;
+    --sans: 'neue-haas-grotesk-text', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    --serif: 'neue-haas-grotesk-display', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    --display: 'neue-haas-grotesk-display', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    --mono: 'neue-haas-grotesk-text', 'Helvetica Neue', Helvetica, Arial, sans-serif; --code: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+    /* Fluid typography scale */
+    --fs-xs:      clamp(10px, 0.75vw, 12px);
+    --fs-sm:      clamp(12px, 0.95vw, 14px);
+    --fs-base:    clamp(14px, 1.05vw, 16px);
+    --fs-md:      clamp(14px, 1.15vw, 17px);
+    --fs-lg:      clamp(16px, 1.4vw, 20px);
+    --fs-xl:      clamp(18px, 1.7vw, 24px);
+    --fs-2xl:     clamp(20px, 2.2vw, 32px);
+    --fs-3xl:     clamp(28px, 4vw, 56px);
+    --fs-display: clamp(38px, 5vw, 72px);
+    --stripes-v: linear-gradient(180deg,
+        var(--st-yellow) 0 20%, var(--st-orange) 20% 40%, var(--st-red) 40% 60%,
+        var(--st-magenta) 60% 80%, var(--st-purple) 80% 100%);
+    /* Prism ramp (poster diagonal): red / orange / yellow / green / blue */
+    --prism-v: linear-gradient(180deg,
+        var(--st-red) 0 20%, var(--st-orange) 20% 40%, var(--st-yellow) 40% 60%,
+        var(--st-green) 60% 80%, var(--st-blue) 80% 100%);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  /* overflow-x: decorative rotated prism/stripe bands intentionally bleed past
+     the viewport; clip them instead of growing the document. */
+  html { scroll-behavior: smooth; background: var(--bg); overflow-x: hidden; overflow-x: clip; }
+  body { font-family: var(--sans); background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  ::selection { background: var(--st-orange); color: var(--white); }
+  :focus-visible { outline: 3px solid var(--st-orange); outline-offset: 2px; }
+  h1, h2, h3 { font-family: var(--display); font-weight: 800; }
+
+  /* Paper grain: subtle print texture over the whole page. Non-interactive. */
+  body::after {
+    content: ""; position: fixed; inset: 0; z-index: 2147483000;
+    pointer-events: none; opacity: 0.42;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.13 0 0 0 0 0.11 0 0 0 0 0.09 0 0 0 0.10 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 240px 240px;
+  }
+
+  /* Heavy print rule: 3px bar + 1px hairline */
+
+  /* Vertical katakana microtext accent (decorative; always aria-hidden) */
+
+  /* Appliance/monitor frame for embeds and screenshots */
+
+/* Page layout */
+
+  /* ── Page styles: product page, Cloudflare-product-page structure ─────────
+     Layout is modelled on cloudflare.com/products/durable-objects: centred
+     hero, a 3x2 lattice of feature cells, a split explainer, a tabbed code
+     panel beside a feature stack, a proof panel, a spec table, a platform
+     directory, and a full-bleed closing plate.
+     Skin is this site's monochrome HUD: white instrumentation on black, flat
+     hairlines, registration crosses, Geist + Geist Mono. Every place the
+     reference uses its orange sits on --accent, so the whole page can be
+     re-hued from one line. */
+  /* Two things guard the overscroll gap under the pinned outro. The bounce is
+     the real cause -- what it exposes is the root element's own background,
+     which no fixed layer can cover because fixed layers are pinned to the
+     viewport, not the overscroll. So: stop the bounce, and set the canvas to
+     the accent anyway, which is what sits at both ends of the page -- the
+     banner at the top, the wordmark's ground at the bottom. */
+  html { overflow-x: hidden; background: var(--yellow); overscroll-behavior-y: none; }
+  /* ── Grey ramp, read from the supplied chart, inverted ────────────────────
+     Light mode: every step is the luminance mirror of the dark ramp, so the
+     chart's perceived spacing survives the flip -- step 2 is now the off-white
+     page canvas and step 10 the charcoal ink. Anything on the page that needs
+     a grey picks a step from this ramp rather than inventing one.
+     Declared on :root, not body, so <html>'s own background can use it. */
+  :root {
+    --ramp-1:  #F2ECE0;
+    --ramp-2:  #F2ECE0;   /* step 2  -- the page canvas  */
+    --ramp-3:  #E6DDCB;
+    --ramp-4:  #9A968E;
+    --ramp-5:  #9A968E;
+    --ramp-6:  #64615C;   /* step 6  -- middle grey      */
+    --ramp-7:  #3F3D39;
+    --ramp-8:  #3F3D39;
+    --ramp-9:  #282623;
+    --ramp-10: #1D1C19;   /* step 10 -- primary ink      */
+    --ramp-11: #121110;
+
+    /* Named aliases for the three anchor steps. */
+    --ground: var(--ramp-2);
+    --grey:   var(--ramp-6);
+    --light:  var(--ramp-10);
+
+    /* Surfaces. Inverting the dark ramp would push panels *below* the ground;
+       on paper the same "lifted card" reading comes from going the other way,
+       so the panels rise to white against the off-white canvas. */
+    --panel:   #F2ECE0;
+    --panel-2: #F2ECE0;
+
+    /* ── Palette ─────────────────────────────────────────────────────────
+       One accent and neutrals, nothing else. The yellow carries near-black
+       type at 8.8:1, so it works as a fill anywhere -- button, banner, chips,
+       bars, the hero plate. It never works as ink: 1.9:1 on the canvas and
+       1.9:1 under white. So the rule is the same one this page started with --
+       yellow is a ground, never a mark, and neutrals do the reading. */
+    --yellow:    #D7642E;   /* the accent: fills, plate, boxes, banner */
+    --yellow-lt: #E6DDCB;   /* lighter step for chips and hovers       */
+    --ink-deep:  #1D1C19;   /* plate ground and ink                    */
+    /* Aliases so any unswept rule still resolves to something sane. */
+    --orange: var(--yellow); --gold: var(--yellow); --amber: var(--yellow);
+    --cadmium: var(--yellow); --ossein: var(--yellow-lt);
+    --mint: var(--yellow-lt); --teal: var(--yellow); --teal-deep: var(--ink-deep);
+
+    /* Ink, straight off the ramp. */
+    --text:     var(--ramp-10);
+    --text-sec: var(--ramp-7);
+    --text-tri: var(--ramp-6);
+
+    /* Lines: ink at low alpha, so one value works on any surface. Alphas are
+       tuned to land on the mirror of the dark build's composited line values. */
+    /* Ink as raw channels, so every hairline, wash and low-alpha rule below
+       is written against one value and the whole page can be flipped from
+       it rather than from twenty separate literals. */
+    --ink-rgb: 29, 28, 25;
+    --hud-line: rgba(var(--ink-rgb), 0.24);
+    --hud-hair: rgba(var(--ink-rgb), 0.13);
+    --hud-mark: rgba(var(--ink-rgb), 0.13);
+
+    /* The single accent slot is a *fill* colour, and --accent-ink is whatever
+       has to stay readable on top of it. Re-hue the page from these two. */
+    --accent:     var(--yellow);
+    --accent-ink: var(--ink-deep);
+    --bg: var(--ground); --bg-alt: var(--panel); --bg-dark: var(--ground);
+    --paper: var(--panel); --white: var(--ramp-11);
+    --ink: var(--text);
+    --border: var(--hud-line); --border-lt: var(--hud-hair);
+    --stripes-v: repeating-linear-gradient(90deg, var(--hud-line) 0 5px, transparent 5px 11px);
+    --prism-v: var(--stripes-v);
+    /* Framed region: capped at the container and centred, so past that width
+       the dotted margin grows instead of the frame. */
+    --frame-inset: 28px;
+    --frame-pad: 52px;
+    --frame-max: var(--container);
+  }
+  body { background: var(--ground); color: var(--text); }
+  ::selection { background: var(--mint); color: var(--ink); }
+  :focus-visible { outline: 2px solid var(--light); outline-offset: 3px; }
+  h1, h2, h3, h4 { font-family: var(--sans); font-weight: 700; }
+  body::after { content: none; }
+
+  /* Content column, shared by every section and the header above them. */
+
+  /* ── Shared furniture ─────────────────────────────────────────────────── */
+  /* Pill badge: the reference's small outlined product chip, filled with the
+     highlight yellow so the chip -- not its type -- carries the colour. */
+
+  /* Pill buttons. Primary is a solid accent fill; ghost is outlined and stays
+     charcoal so it reads as the quiet option beside the yellow. The dark
+     build's fill-to-outline hover swap is dropped on primary -- an outlined
+     yellow button is barely visible on white -- and steps down to the
+     highlight yellow instead. */
+  .p2-btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+    padding: 13px 24px; border-radius: 999px; border: 1px solid transparent;
+    font-family: var(--sans); font-size: 15px; font-weight: 600; line-height: 1;
+    text-decoration: none; cursor: pointer; white-space: nowrap;
+    transition: background 0.2s, color 0.2s, border-color 0.2s; }
+  /* No outline: the fill is the button. The border stays declared as the fill
+     colour rather than removed, so the box model is identical to the ghost
+     button beside it and the two align on the same baseline. */
+  .p2-btn-primary { background: var(--accent); color: var(--accent-ink);
+    border-color: var(--accent); }
+  /* Deepens rather than lightens on hover: --accent-ink is white, so the old
+     pale-wash hover would have left white type on a mint fill. */
+  .p2-btn-primary:hover { background: var(--ink-deep); color: #F2ECE0;
+    border-color: var(--ink-deep); }
+  .p2-btn-ghost { background: transparent; color: var(--light); border-color: var(--hud-line); }
+  .p2-btn-ghost:hover { background: var(--light); color: var(--ground); border-color: var(--light); }
+  .p2-btn svg { width: 15px; height: 15px; flex: none; }
+
+  /* Section heading block. */
+
+/* Navigation and footer */
+  /* Floating header: a detached box clear of every edge, so the page -- and the
+     hero video -- runs behind and past it on all four sides. Centred with
+     left/right insets plus margin:auto rather than a transform: a transform on a
+     fixed element makes it the containing block for its own fixed descendants,
+     which would re-anchor the mobile menu to the nav instead of the viewport. */
+  nav {
+    position: fixed;
+    top: calc(var(--banner-h, 0px) + 14px);
+    left: var(--gutter); right: var(--gutter);
+    margin: 0 auto;
+    max-width: var(--container);
+    z-index: 100;
+    padding: 0;
+    background: rgba(242, 236, 224, 0.97);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--hud-line);
+    border-radius: var(--radius);
+    box-shadow: 5px 5px 0 var(--ink);
+  }
+  .nav-inner {
+    max-width: var(--container); margin: 0 auto;
+    padding: 0 var(--gutter);
+    display: flex; align-items: center; justify-content: space-between;
+    height: 50px;
+    position: relative;
+  }
+  .nav-left { display: flex; align-items: center; gap: 28px; }
+  .nav-logo { font-family: var(--sans); font-weight: 700; font-size: 20px; letter-spacing: -0.02em; text-transform: none; color: var(--ink); }
+  .nav-divider { width: 2px; height: 20px; background: var(--ink); }
+  .nav-links { display: flex; gap: 24px; font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-sec); align-items: center; }
+  .nav-links a { transition: color 0.15s; }
+  .nav-links a:hover, .nav-links a.active { color: var(--ink); text-decoration: underline; text-decoration-color: var(--st-orange); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+  .nav-right { display: flex; align-items: center; gap: 16px; }
+  .nav-login { font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink); }
+  .nav-login:hover { text-decoration: underline; text-decoration-color: var(--st-orange); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+  nav .btn-primary {
+    background: var(--ink);
+    color: var(--white);
+    border: 1px solid var(--hud-line);
+    border-radius: var(--radius-sm);
+    padding: 8px 14px;
+    font-family: var(--sans); font-size: 12px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.05em;
+    box-shadow: 3px 3px 0 var(--st-orange);
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  nav .btn-primary:hover { background: var(--ink); color: var(--white); transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--st-orange); }
+  .btn-primary {
+    background: var(--ink); color: var(--white); border: 1px solid var(--hud-line);
+    border-radius: var(--radius-sm); padding: 12px 22px; font-size: 14px; font-family: var(--sans);
+    font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
+    box-shadow: 4px 4px 0 var(--st-orange);
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .btn-primary:hover { background: var(--ink); transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--st-orange); }
+  .nav-dropdown-wrap { position: relative; }
+  .nav-dropdown-trigger {
+    background: none; border: none;
+    font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--text-sec);
+    cursor: pointer; display: flex; align-items: center; gap: 5px;
+    padding: 0; transition: color 0.15s;
+  }
+  .nav-dropdown-trigger:hover, .nav-dropdown-trigger.active { color: var(--ink); }
+  .nav-dropdown-trigger svg { transition: transform 0.2s; }
+  .nav-dropdown-wrap:hover .nav-dropdown-trigger svg { transform: rotate(180deg); }
+  .nav-dropdown {
+    position: absolute; top: calc(100% + 14px); left: -12px;
+    background: var(--paper); border: 1px solid var(--hud-line);
+    border-radius: var(--radius-sm); padding: 10px; min-width: 220px;
+    box-shadow: 8px 8px 0 rgba(29, 28, 25, 0.18);
+    opacity: 0; visibility: hidden;
+    transform: translateY(-4px);
+    transition: all 0.2s ease;
+    z-index: 200;
+  }
+  /* Hover bridge so the pointer can cross the gap to the panel */
+  .nav-dropdown::before { content: ""; position: absolute; top: -16px; left: 0; right: 0; height: 16px; }
+  .nav-dropdown-wrap:hover .nav-dropdown {
+    opacity: 1; visibility: visible; transform: translateY(0);
+  }
+  .nav-dropdown > a {
+    display: block; padding: 10px 14px; border-radius: var(--radius-sm);
+    font-size: 14px; color: var(--text-sec); transition: all 0.15s;
+    background: var(--bg); margin-bottom: 4px;
+  }
+  .nav-dropdown > a:last-child { margin-bottom: 0; }
+  .nav-dropdown > a:hover { background: var(--bg-alt); color: var(--ink); }
+  .nav-dropdown-docs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; width: 240px; left: -12px; right: auto; }
+  .nav-dropdown-docs > a { margin-bottom: 0; }
+  /* Products mega-dropdown (canonical; overrides any page-local leftovers) */
+  .nav-hamburger {
+    display: none; flex-direction: column; gap: 6px;
+    background: none; border: none; padding: 6px; cursor: pointer; margin-left: 8px;
+  }
+  .nav-hamburger span {
+    display: block; width: 22px; height: 2px;
+    background: var(--ink); border-radius: 0; transition: all 0.25s;
+  }
+  .nav-hamburger.open span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+  .nav-hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+  .nav-hamburger.open span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+  .nav-mobile-menu {
+    display: none;
+    position: fixed; top: calc(var(--banner-h, 0px) + 78px);
+    left: var(--gutter); right: var(--gutter); margin: 0 auto; max-width: var(--container);
+    background: var(--bg);
+    border: 1px solid var(--hud-line);
+    border-radius: var(--radius);
+    padding: 8px var(--gutter) 20px;
+    z-index: 99;
+    flex-direction: column;
+    box-shadow: 5px 5px 0 var(--ink);
+    max-height: calc(100vh - 102px);
+    overflow-y: auto;
+  }
+  .nav-mobile-menu.open { display: flex; }
+  .nav-mobile-menu a {
+    display: block; padding: 11px 0; font-size: 15px; font-weight: 600;
+    color: var(--text-sec);
+    border-bottom: 1px solid var(--border-lt);
+    transition: color 0.2s;
+  }
+  .nav-mobile-menu a:hover { color: var(--ink); }
+  .nav-mobile-menu a:last-of-type { border-bottom: none; }
+  .nav-mobile-section-label {
+    font-family: var(--mono);
+    font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase;
+    font-weight: 700; color: var(--accent-text);
+    padding: 18px 0 4px;
+  }
+  .nav-mobile-menu > .nav-mobile-section-label:first-child { padding-top: 6px; }
+  .mobile-nav-cta {
+    margin-top: 14px; text-align: center;
+    background: var(--ink); color: var(--bg) !important;
+    padding: 13px !important; border-radius: var(--radius-sm);
+    font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
+    border: 1px solid var(--hud-line);
+    box-shadow: 4px 4px 0 var(--st-orange);
+    border-bottom: 1px solid var(--hud-line) !important;
+  }
+  footer {
+    position: relative;
+    background: var(--bg-dark);
+    color: #F2ECE0;
+    padding: 62px 0 28px;
+  }
+  footer::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 15px; background: var(--stripes-v); }
+  /* Dark-anchor footer: re-scope tokens so nested var() rules resolve dark
+     values. Scoped to body > footer so in-article footers stay light. */
+  body > footer {
+    --bg: var(--ground); --bg-alt: var(--panel); --white: var(--ramp-11); --paper: var(--panel);
+    --ink: var(--ramp-10); --text: var(--ramp-10); --text-sec: var(--ramp-7); --text-tri: var(--ramp-6);
+    --border: var(--hud-line); --border-lt: var(--hud-hair); --accent: #D7642E;
+  }
+  footer .nav-logo { color: #F2ECE0; }
+  .footer-col-title {
+    font-family: var(--mono); font-size: 10px; font-weight: 700; color: var(--st-yellow);
+    margin-bottom: 12px; letter-spacing: 0.22em; text-transform: uppercase;
+  }
+  .footer-link { font-size: 14px; color: #C5C0B6; margin-bottom: 7px; display: block; transition: color 0.2s; }
+  .footer-link:hover { color: #F2ECE0; text-decoration: underline; text-decoration-color: var(--st-orange); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  .footer-socials { display: flex; align-items: center; gap: 16px; }
+  .footer-socials a { color: #9A968E; transition: color 0.2s; }
+  .footer-socials a:hover { color: #F2ECE0; }
+  @media (max-width: 760px) {
+    .nav-links, .nav-divider, .nav-login { display: none !important; }
+    .nav-right .btn-primary { display: none !important; }
+    .nav-hamburger { display: flex !important; }
+    /* Mobile overflow safety: prevent wide SVG/code/table content from breaking layout */
+    html, body { overflow-x: hidden; max-width: 100vw; }
+    img, svg, table, pre, video, iframe { max-width: 100%; height: auto; }
+    pre, code { white-space: pre-wrap; word-break: break-word; }
+  }
+
+/* Shared components */
+  main#main-content { position: relative; isolation: isolate; background: var(--ground);
+    color: var(--text); flex: 1 0 auto; }
+  /* Vertical rails flanking the content column. */
+  main#main-content::after {
+    content: ""; position: absolute; z-index: -1; pointer-events: none;
+    top: 0; bottom: 0; left: 50%; transform: translateX(-50%);
+    width: min(calc(100% - var(--frame-inset) * 2), var(--frame-max));
+    border-left: 1px solid var(--hud-hair);
+    border-right: 1px solid var(--hud-hair);
+  }
+  @media (max-width: 760px) {
+    body { --frame-inset: 0px; --frame-pad: var(--gutter); }
+    main#main-content::after { display: none; }
+  }
+  /* Full-bleed bar; .nav-inner keeps the contents on the container. It sits a
+     step above the page ground -- white against the paper -- so the bar reads
+     as its own plane, and the rule along its bottom edge defines it against
+     the hero below. */
+  nav {
+    top: var(--banner-h, 0px);
+    left: 0; right: 0; margin: 0; max-width: none;
+    background: var(--ramp-1); backdrop-filter: none;
+    border: 0; border-bottom: 0;
+    border-radius: 0; box-shadow: none;
+    transition: background 0.3s ease, border-color 0.3s ease, top 0.28s ease;
+  }
+
+  /* ── Announcement banner ─────────────────────────────────────────────────
+     Absolute, not fixed: it is pinned to the top of the document and scrolls
+     away with the page rather than riding the viewport. body's padding-top
+     reserves its height, since absolute takes it out of flow. Yellow band,
+     charcoal type -- the palette's fill rule again. */
+  :root { --banner-h: 44px; }
+  body { padding-top: var(--banner-h); }
+  .announce-bar {
+    position: absolute; top: 0; left: 0; right: 0; z-index: 101;
+    display: flex; align-items: center; justify-content: center;
+    flex-wrap: wrap; gap: 6px 12px;
+    /* Symmetric padding, sized past the close button, so the message stays
+       optically centred rather than shoved left by it. */
+    padding: 9px calc(var(--gutter) + 30px);
+    background: var(--yellow); color: var(--ink-deep);
+    font-family: var(--mono); font-size: 12px; line-height: 1.5;
+    letter-spacing: 0.02em; text-align: center;
+  }
+  .announce-bar .announce-msg { color: inherit; text-decoration: none; font-weight: 400; }
+  .announce-bar .announce-msg strong { font-weight: 700; }
+  .announce-close {
+    position: absolute; top: 50%; right: max(8px, calc(var(--gutter) - 10px));
+    transform: translateY(-50%);
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 26px; height: 26px; padding: 0;
+    background: transparent; border: 0; border-radius: 6px;
+    color: var(--accent-ink); cursor: pointer; transition: background 0.15s;
+  }
+  .announce-close:hover { background: rgba(var(--ink-rgb), 0.14); }
+  .announce-close svg { width: 14px; height: 14px; }
+  @media (max-width: 520px) {
+    .announce-bar { font-size: 10px; padding: 8px 40px; gap: 4px 8px; }
+  }
+  /* The bar scrolls away, but the chrome pinned below it is offset by its
+     height. Once it is out of view that offset would leave a growing empty
+     band, so everything anchored to --banner-h closes up. */
+  html.kg-banner-gone nav { top: 0; }
+  html.kg-banner-gone .nav-mega .nav-dropdown { top: 66px; }
+  html.kg-banner-gone .nav-mobile-menu { top: 74px; }
+  @media (prefers-reduced-motion: reduce) { nav { transition: none; } }
+  /* Nothing else on the page may set a font: everything is Geist, including
+     text inside inline SVG diagrams that carry their own font-family attrs. */
+  svg text { font-family: var(--mono); }
+  .nav-mobile-menu { top: calc(var(--banner-h, 0px) + 74px); }
+
+  /* Condensed header: once the bar itself has scrolled by, the chrome and the
+     middle links drop away and only the wordmark and the CTA ride the scroll. */
+  .nav-links, .nav-login { transition: opacity 0.25s ease, visibility 0.25s ease; }
+  nav.is-condensed { background: transparent; border-bottom-color: transparent; }
+  nav.is-condensed .nav-links,
+  nav.is-condensed .nav-login { opacity: 0; visibility: hidden; pointer-events: none; }
+  /* With its bar gone the wordmark passes over whatever section is behind it.
+     The dark build blended it with `difference` to invert against the backdrop;
+     that only stays neutral over neutrals and would turn the wordmark blue
+     over the yellow plate. Every surface it can cross is now light -- canvas,
+     white panels, yellow plate -- so plain charcoal clears all three. */
+  nav.is-condensed .nav-logo { color: var(--ink); }
+  /* Once the bar is transparent the wordmark and the CTA ride over the page,
+     so both turn white while crossing the hero plate and ease back past it.
+     For the CTA this is not only styling: its fill is the accent, which is
+     also the plate's colour, so over the hero it would otherwise have no edge
+     at all. Both classes are required -- un-condensed the bar is still opaque
+     white behind them, and white on white would vanish. */
+  .nav-logo { transition: color 0.25s ease; }
+  nav .btn-primary { transition: background 0.25s ease, color 0.25s ease,
+    border-color 0.25s ease; }
+  nav.is-condensed.is-over-hero .nav-logo { color: #F2ECE0; }
+  nav.is-condensed.is-over-hero .btn-primary { background: #F2ECE0;
+    color: var(--ink-deep); border-color: #F2ECE0; }
+  .nav-inner { justify-content: flex-start; gap: 32px; padding: 0; max-width: none;
+    height: 66px;
+    width: min(calc(100% - var(--gutter) * 2), calc(var(--frame-max) + 160px)); }
+  .nav-right { margin-left: auto; }
+  /* The link group is centred on the bar itself, not packed against the
+     wordmark. Centring via a three-track grid rather than left:50% + a
+     translate: a transform here would make .nav-links the containing block for
+     the position: fixed products panel and re-anchor it to the link group --
+     the same trap the nav's own comment flags. Equal 1fr flanks put the middle
+     track dead centre whatever the logo and CTA measure.
+     Four sections make the group ~490px wide, so centring only clears the
+     wordmark and the right-hand controls above ~1250px; below that it falls
+     back to the flex flow beside the logo until the 760px menu takes over. */
+  @media (min-width: 1321px) {
+    .nav-inner { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
+    .nav-left { justify-self: start; }
+    .nav-links { justify-self: center; }
+    .nav-right { justify-self: end; }
+  }
+  .nav-links, .nav-dropdown-trigger, .nav-login {
+    text-transform: none; letter-spacing: 0.01em;
+    font-size: 14.5px; font-weight: 600;
+  }
+  /* Near-zero gap so the triggers form one continuous hover region: the spacing
+     comes from their own padding instead. Crossing from one section to the next
+     then never leaves a wrapper, so the open panel swaps rather than closing
+     and reopening -- the behaviour the reference header has. */
+  .nav-links { gap: 4px; }
+  .nav-logo { color: var(--light); font-size: 23px; }
+  /* nowrap: between the menu breakpoint and about 1100px the label otherwise
+     breaks onto two lines and the button outgrows the 66px bar. */
+  nav .btn-primary { font-size: 13.5px; padding: 10px 17px; white-space: nowrap; }
+  .nav-links, .nav-login, .nav-dropdown-trigger { color: rgba(var(--ink-rgb), 0.72); }
+  .nav-links a:hover, .nav-links a.active,
+  .nav-login:hover,
+  .nav-dropdown-trigger:hover, .nav-dropdown-trigger.active { color: var(--light); }
+  .nav-links a:hover, .nav-links a.active, .nav-login:hover {
+    text-decoration-color: var(--yellow); text-decoration-thickness: 3px;
+  }
+  /* The header CTA is the page's primary conversion target, so it takes the
+     accent -- the same yellow the hero plate opens on. Near-black label at
+     9.9:1; white on this yellow would be 1.7:1. */
+  nav .btn-primary, .btn-primary { background: var(--yellow); color: var(--ink-deep);
+    border: 1px solid var(--yellow); font-family: var(--sans); box-shadow: none; }
+  nav .btn-primary:hover, .btn-primary:hover { background: var(--ink-deep);
+    color: #F2ECE0; border-color: var(--ink-deep); transform: none; box-shadow: none; }
+  /* The CTA carries no edge in any state, condensed included. Over the yellow
+     closing plate the pill's shape does disappear into the ground, but its
+     charcoal label still reads, so the button stays findable without one. */
+  .nav-dropdown { background: var(--panel); border: 1px solid rgba(var(--ink-rgb), 0.13);
+    box-shadow: none; }
+  .nav-dropdown > a { background: transparent; color: rgba(var(--ink-rgb), 0.72); }
+  .nav-dropdown > a:hover { background: rgba(var(--ink-rgb), 0.07); color: var(--light); }
+  /* ── Mega-menu ───────────────────────────────────────────────────────────
+     One wide panel per section, centred on the viewport rather than hung off
+     its trigger. position: fixed takes the panel out of the nav's flow, which
+     works only because nav carries neither transform nor backdrop-filter --
+     either would make nav the containing block and re-anchor it. */
+  .nav-mega .nav-dropdown {
+    position: fixed;
+    top: calc(var(--banner-h, 0px) + 66px);
+    left: 50%; right: auto;
+    width: min(calc(100vw - var(--gutter) * 2), calc(var(--frame-max) + 160px));
+    transform: translate(-50%, -6px);
+    display: block;
+    grid-template-areas: none;
+    gap: 0; padding: 0; margin: 0; min-width: 0;
+    background: var(--panel);
+    border: 1px solid var(--hud-line); border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 20px 44px rgba(var(--ink-rgb), 0.11);
+  }
+  /* The shared open rule sets transform: translateY(0), which would discard the
+     centring translate. It matches at the same specificity and is declared
+     later, so restating both axes needs the extra class to actually win --
+     .nav-mega alone silently loses the tie and the panel slides off-centre. */
+  .nav-mega.nav-dropdown-wrap:hover .nav-dropdown,
+  .nav-mega.nav-dropdown-wrap:focus-within .nav-dropdown { transform: translate(-50%, 0); }
+  /* The panel clears the bar, so the pointer crosses dead space reaching it.
+     The bridge sits on the wrapper because the panel clips its own overflow to
+     hold the rounded corners. */
+  .nav-mega .nav-dropdown::before { content: none; }
+  .nav-mega::after { content: ""; position: absolute;
+    left: -22px; right: -22px; top: 100%; height: 26px; }
+
+  /* Open trigger takes a pill, the way the reference marks the live section. */
+  .nav-links .nav-dropdown-trigger { padding: 7px 9px; border-radius: 8px;
+    border: 1px solid transparent; background: transparent;
+    transition: background 0.16s, border-color 0.16s, color 0.16s; }
+  .nav-mega:hover > .nav-dropdown-trigger,
+  .nav-mega:focus-within > .nav-dropdown-trigger {
+    background: var(--ground); border-color: var(--hud-hair); color: var(--ink); }
+  .nav-links > a { padding: 7px 9px; border-radius: 8px;
+    border: 1px solid transparent;
+    transition: background 0.16s, border-color 0.16s, color 0.16s; }
+  .nav-links > a:hover, .nav-links > a.active {
+    background: var(--ground); border-color: var(--hud-hair); color: var(--ink);
+    text-decoration: none; }
+  .nav-mega .nav-dropdown a:hover { text-decoration: none; }
+  /* The double chevron is symmetric, so the shared 180deg flip does nothing but
+     cost a repaint; it brightens instead. */
+  .nav-chev { width: 15px; height: 15px; margin-left: 2px; margin-right: -3px;
+    opacity: 0.42; transition: opacity 0.16s; }
+  .nav-dropdown-wrap:hover .nav-dropdown-trigger .nav-chev { transform: none; }
+  .nav-mega:hover .nav-chev, .nav-mega:focus-within .nav-chev { opacity: 0.9; }
+  /* Negative side margins pull the rule out to the column edges, so the four
+     labels read as one line running the width of the panel. */
+
+  /* Footer rail: the section's own landing page on the left, the strays that
+     did not earn a column on the right. */
+
+  /* Four columns need roughly 1040px; below that fold to two and let the
+     highlights run full width underneath. */
+  .nav-hamburger span { background: var(--light); }
+  .nav-mobile-menu { background: var(--panel); border: 1px solid rgba(var(--ink-rgb), 0.13);
+    box-shadow: none; }
+  .nav-mobile-menu a { color: rgba(var(--ink-rgb), 0.72); border-bottom-color: rgba(var(--ink-rgb), 0.09); }
+  .nav-mobile-menu a:hover { color: var(--light); }
+  .nav-mobile-section-label { color: rgba(var(--ink-rgb), 0.56); }
+  .mobile-nav-cta { background: var(--yellow); color: var(--ink-deep) !important;
+    border: 1px solid var(--yellow); box-shadow: none;
+    border-bottom: 1px solid var(--yellow) !important; }
+  nav .nav-logo, nav .nav-links, nav .nav-links a, nav .nav-dropdown-trigger, nav .nav-login, nav .btn-primary, .nav-mobile-menu a, .nav-mobile-section-label, .mobile-nav-cta {
+    font-family: var(--sans);
+  }
+  .nav-dropdown-wrap:focus-within .nav-dropdown { opacity: 1; visibility: visible; transform: translateY(0); }
+  .nav-dropdown-wrap:focus-within .nav-dropdown-trigger { color: var(--light); }
+
+  /* Footer: same black ground, entered over a single hairline with a tick
+     ruler -- the same chart-margin device the band uses. */
+  body > footer {
+    --bg: var(--panel); --bg-alt: var(--ground); --white: var(--ramp-1);
+    --paper: var(--panel); --ink: var(--ramp-10);
+    --text: var(--ramp-10); --text-sec: var(--ramp-7); --text-tri: var(--ramp-6);
+    --light: var(--ramp-10);
+    --border: var(--hud-line); --border-lt: var(--hud-hair);
+    --accent: var(--yellow);
+    background: var(--panel); color: var(--text);
+  }
+  footer::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+    background: var(--hud-hair); }
+  footer .nav-logo { color: var(--light); }
+  .footer-col-title { color: rgba(var(--ink-rgb), 0.56); }
+  /* The tagline is the only line of voice in the footer, so it carries a
+     little more weight than a caption -- sized off the wordmark above it
+     rather than off the link columns beside it. */
+  .footer-link { color: var(--text-sec); }
+  .footer-link:hover { color: var(--light); text-decoration-color: var(--yellow);
+    text-decoration-thickness: 3px; }
+  .footer-socials a { color: var(--text-tri); }
+  .footer-socials a:hover { color: var(--light); }
+  body > footer, body > footer .footer-col-title, body > footer .footer-link, body > footer .nav-logo {
+    font-family: var(--sans);
+  }
+
+  /* ── Outro ───────────────────────────────────────────────────────────────
+     A vertical gradient: white where it meets the footer, falling to solid
+     black at the bottom of the screen. The wordmark is white throughout and
+     sits across that transition, so its lower half stands out against the
+     black while its upper half disappears into the white -- half revealed,
+     half obscured, with nothing animating but the layer's opacity as you
+     scroll in. */
+  /* Pinned to the viewport floor and behind everything: main and the footer
+     both carry opaque grounds and a higher layer, so the panel only shows
+     where the page has scrolled clear of it. That is the reveal -- the mark
+     itself never moves. */
+  /* Height tracks the wordmark, not the viewport: the mark is sized in vw, so
+     a fixed panel height left a narrow screen almost entirely empty above an
+     86px mark. 25vw sits just above the mark's own ink height (0.872em), which
+     is what keeps the gap under the footer tight at every width. */
+  .p2-outro { position: fixed; left: 0; right: 0; bottom: 0; z-index: 0;
+    display: flex; align-items: flex-end; justify-content: center;
+    overflow: hidden; background: var(--panel); height: clamp(96px, 25vw, 340px);
+    --mark-ink-top: 14%; }
+  main#main-content { z-index: 1; }
+  body > footer { position: relative; z-index: 1; }
+  /* Nothing above the wordmark, building to solid accent by its baseline: the
+     --mark-ink-top stop is the wordmark's own ink top, measured at runtime, so
+     the fade spans exactly the letterforms at any width. */
+  /* Sized in vw so the wordmark spans the page at any width; nowrap keeps it
+     one line even when that makes it wider than a comfortable measure. */
+  /* Sat on the panel's floor so the descenders of y, g and p land exactly on
+     the bottom edge. The 0.017em is measured, not guessed: at line-height 1
+     Geist's ink bottom overhangs its line box by that much, so without the
+     nudge the descenders would be clipped by the panel's overflow. In em, so
+     it holds at every viewport width. */
+  .p2-outro-mark { position: relative; z-index: 1; color: #F2ECE0;
+    font-family: var(--sans); font-weight: 700;
+    /* The panel stops growing at 340px, which 25vw reaches at a 1360px
+       viewport -- so the mark stops there too, at the 22.9vw it has at
+       that width. Past it the mark would keep growing into a panel that
+       does not, and the footer would start covering its top. */
+    font-size: min(22.9vw, 311px);
+    letter-spacing: -0.05em; line-height: 1; white-space: nowrap;
+    margin-bottom: 0.017em; user-select: none; }
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+.kg-skip-link{position:absolute;left:-9999px;top:0;z-index:2147483647;display:inline-block;padding:10px 16px;background:#F2ECE0;color:#1D1C19;font:600 14px/1.2 var(--sans,-apple-system,system-ui,sans-serif);text-decoration:none;border-radius:0 0 8px 0}
+.kg-skip-link:focus{left:0}
+#main-content:focus{outline:none}
+
+/* Theme and responsive navigation */
+  /* Charcoal. Neutrals sampled frame-accurately from George's colours video
+     (2026-09-18); the orange is his highlight swatch:
+       canvas #121110 ........ page ground and header bar
+       card #1D1C19 .......... lifted panels, bands, inputs (the old #121110
+                               card step merged up into it, 2026-09-20)
+       control #282623 ....... secondary button fill
+       ivory #F2ECE0 ......... primary ink, and the primary button fill
+       #9A968E / #9A968E ..... secondary / tertiary copy (the reference's own
+                               darkest labels, #64615C, are 3.3:1; lifted)
+       orange #D7642E ........ the orange card from George's colours video: the
+                               one orange (fills, plates, rules, glows)
+       oat #E6DDCB ........... the light card (proof panel, chips)
+       sky #4D8EA5 ........... selection
+     Pairing rules, all measured (WCAG 2.x contrast):
+       ivory on canvas / card / raised ..... 17.2 / 16.3 / 14.5:1
+       #9A968E on canvas / card / raised ... 6.7 / 6.3 / 5.6:1
+       #9A968E on canvas / card / raised ... 5.8 / 5.5 / 4.9:1  (never on #282623)
+       #D7642E accent type on the same ..... 5.6 / 5.3 / 4.7:1
+       dark ink on the orange .............. 4.5:1; white 4.3:1 (plates, large type)
+       the orange as a graphic ............. 3.0:1 on canvas only; icons use
+                                             the accent-type tint instead
+       canvas ink on ivory button .......... 17.2:1
+       white on the plates ................. 4.0 to 4.7:1 across the gradient
+       canvas ink on oat ................... 13.3:1  */
+  :root {
+    --ramp-1:  #121110;
+    --ramp-2:  #121110;   /* step 2  -- the page canvas */
+    --ramp-3:  #1D1C19;
+    --ramp-4:  #1D1C19;
+    --ramp-5:  #3F3D39;
+    --ramp-6:  #9A968E;   /* tertiary copy  -- 5.4:1 on the canvas */
+    --ramp-7:  #9A968E;   /* secondary      -- 6.3:1 */
+    --ramp-8:  #C5C0B6;
+    --ramp-9:  #E6DDCB;
+    --ramp-10: #F2ECE0;   /* step 10 -- primary ink, 17.3:1 */
+    --ramp-11: #F2ECE0;
+    --panel:   #1D1C19;
+    --panel-2: #1D1C19;
+    --ink-rgb: 242, 236, 224;
+    /* The accent slots keep their names; the values are the reference's. */
+    --yellow:      #D7642E;   /* the orange (video card #D7642E): fills, plates, rules, caps */
+    --yellow-lt:   #E6DDCB;   /* oat: chip fills, light steps */
+    --mint:        #E6DDCB;
+    --teal:        #E6DDCB;   /* the light card surface (kept name) */
+    --accent-text: #D7642E;   /* the orange as type: same hue, lifted */
+    --ink-deep:    #121110;   /* the label on every light or warm fill */
+    --accent:      var(--yellow);
+    --accent-ink:  var(--ink-deep);  /* dark ink on the orange, 4.5:1 */
+    /* Buttons follow the reference: ivory primary, charcoal secondary. */
+    --btn-bg: #F2ECE0; --btn-ink: #121110; --btn-bg-hover: #E6DDCB;
+    --btn2-bg: #282623; --btn2-ink: #F2ECE0; --btn2-bg-hover: #3F3D39;
+  }
+
+  /* Announcement: a raised charcoal strip, not a coloured slab. */
+  .announce-bar { background: var(--ramp-4); color: var(--ramp-10);
+    --ink-rgb: 242, 236, 224; border-bottom: 1px solid rgba(242, 236, 224, 0.10); }
+  .announce-bar .announce-msg strong { color: var(--accent-text); }
+
+  /* Buttons. Primary is ivory with canvas ink; secondary is the charcoal
+     control fill with ivory; the header CTA is primary. */
+  nav .btn-primary, .btn-primary, .p2-btn-primary {
+    background: var(--btn-bg); color: var(--btn-ink); border-color: var(--btn-bg); }
+  nav .btn-primary:hover, nav .btn-primary:focus-visible, .btn-primary:hover, .btn-primary:focus-visible, .p2-btn-primary:hover, .p2-btn-primary:focus-visible, .p2-btn-ghost:hover, .p2-btn-ghost:focus-visible {
+    background: #B8450D; color: #F2ECE0; border-color: #B8450D; }
+  .p2-btn-ghost { background: var(--btn2-bg); color: var(--btn2-ink); border-color: var(--btn2-bg); }
+
+  /* Header: Login takes the same hover block as the nav links instead of an
+     underline. The block fill is the raised step (#1D1C19): the old fill was
+     the canvas, which is also the bar's colour, so the block never showed. */
+  nav .nav-login { padding: 7px 9px; border-radius: 8px; border: 1px solid transparent;
+    text-decoration: none; transition: background 0.16s, border-color 0.16s, color 0.16s; }
+  nav .nav-login:hover, nav .nav-login:focus-visible {
+    background: var(--ramp-4); border-color: transparent; color: var(--light);
+    text-decoration: none; }
+  /* The hover block is fill only: no hairline outline around it. */
+  nav .nav-links > a:hover, nav .nav-links > a.active,
+  nav .nav-mega:hover > .nav-dropdown-trigger,
+  nav .nav-mega:focus-within > .nav-dropdown-trigger,
+  nav .nav-links > a:focus-visible, nav .nav-dropdown-trigger:focus-visible {
+    background: var(--ramp-4); border-color: transparent; }
+
+  /* Hover underlines are thin and neutral, never the old thick orange rule. */
+  .footer-link:hover {
+    text-decoration-color: rgba(var(--ink-rgb), 0.5); text-decoration-thickness: 1px; }
+  .footer-link:hover { color: var(--ramp-10); }
+
+  /* Connector fades: the static SVG stops still carry the light build's
+     charcoal hairline, which vanishes on the dark ground. They return to the
+     line's own token, and the orange stops read the accent token. */
+  /* Light-build chrome values the dark tokens do not reach: the dismiss icon
+     was canvas ink on the charcoal strip, the accent mega card kept an orange
+     edge and a canvas-ink icon, card hover darkened to the canvas, and the
+     mega panel cast an ivory glow. */
+  .announce-close { color: var(--text-sec); }
+  .announce-close:hover { color: var(--ramp-10); }
+  .nav-mega .nav-dropdown { box-shadow: none; }
+  /* Mobile menu CTA: the whitebox ivory pill, not the old orange fill. */
+  .mobile-nav-cta { background: var(--btn-bg); color: var(--btn-ink) !important;
+    border: 1px solid var(--btn-bg); border-bottom: 1px solid var(--btn-bg) !important;
+    border-radius: 999px; box-shadow: none; }
+  .mobile-nav-cta:hover, .mobile-nav-cta:focus-visible { background: #B8450D;
+    color: #F2ECE0 !important; border-color: #B8450D;
+    border-bottom-color: var(--yellow) !important; }
+  a.kg-skip-link { background: var(--btn-bg); color: var(--btn-ink); }
+
+  /* No italics anywhere: emphasis is weight or the tertiary tone. */
+  :is(#main-content, main) :is(em, i, cite, dfn, address, .rt-badge-main,
+    .os-invariants-note, .os-juice-stat strong) { font-style: normal; }
+
+  /* Company dropdown: no highlights column, so its three columns share the panel. */
+  /* Resources dropdown: the highlights cards lead, on the left, above the
+     narrow layout (below 1040px the columns stack as before). */
+  /* Comparisons is the long list: give it a double-width column and lay its
+     four links out two by two, so it runs no longer than its neighbours. */
+  @media (min-width: 1101px) {
+    nav #resources-dropdown .nav-dropdown.nav-mega-panel { width: 900px; }
+  }
+  /* Company and Resources are three short columns, so their panels size to
+     their contents rather than running the full width of the Platform panel,
+     which left most of them empty. */
+  #company-dropdown .nav-dropdown, #resources-dropdown .nav-dropdown {
+    width: auto; max-width: min(calc(100vw - var(--gutter) * 2), 900px); }
+
+  /* Compact chrome: a shorter announcement strip (44px to about 32px) and a
+     shorter header bar (66px to 54px), with the type and the CTA scaled with
+     them. The strip's height is measured by its own script, so --banner-h
+     follows on its own; the panels that hang off the bar are re-anchored to
+     the 54px header. */
+  .announce-bar { padding: 6px calc(var(--gutter) + 26px); font-size: 11px; }
+  .announce-close { width: 22px; height: 22px; }
+  .announce-close svg { width: 12px; height: 12px; }
+  @media (max-width: 520px) {
+    .announce-bar { font-size: 10px; padding: 6px 34px; gap: 4px 8px; }
+  }
+  nav .nav-inner { height: 54px; }
+  nav .nav-links, nav .nav-dropdown-trigger, nav .nav-login { font-size: 13px; }
+  nav .nav-login { padding: 6px 8px; }
+  nav .nav-divider { height: 17px; }
+  nav .btn-primary { font-size: 12.5px; padding: 6px 12px; text-transform: none; letter-spacing: 0.01em; font-weight: 600; }
+  .nav-mega .nav-dropdown { top: calc(var(--banner-h, 0px) + 54px); }
+  html.kg-banner-gone .nav-mega .nav-dropdown { top: 54px; }
+  .nav-mobile-menu { top: calc(var(--banner-h, 0px) + 62px); }
+  html.kg-banner-gone .nav-mobile-menu { top: 62px; }
+
+  /* The announcement strip is the homepage's alone. Pages without the bar
+     reserve no height for it, so the header sits at the top of the page. */
+  html:not(:has(.announce-bar)) { --banner-h: 0px; }
+  @media (min-width: 761px) {
+    nav .nav-inner { width: 100%; max-width: none; box-sizing: border-box; margin-left: 0; margin-right: 0;
+      padding-left: calc(max(var(--frame-inset), (100% - var(--frame-max)) / 2) + 24px);
+      padding-right: calc(max(var(--frame-inset), (100% - var(--frame-max)) / 2) + 24px); }
+  }
+  /* 1490px and up: the wordmark sits outside the frame, its right edge 24px
+     short of the left rail (127px = the 24px gap + the 103px wordmark), and
+     the CTA mirrors it, reaching the same distance past the right rail.
+     Below 1490px there is no room left of the rail for the wordmark. */
+  @media (min-width: 1490px) {
+    nav .nav-inner { padding-left: calc((100% - var(--frame-max)) / 2 - 127px);
+      padding-right: calc((100% - var(--frame-max)) / 2 - 127px); }
+  }
+  /* The centred-links grid: the flanks never shrink below their contents, so
+     where the row is too tight to centre the links exactly (about 1321 to
+     1460px) they ease a few pixels left instead of pushing the CTA past its
+     margin. */
+  @media (min-width: 1321px) {
+    nav .nav-inner { grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr); }
+  }
+  /* Tablet: the full header row needs about 1000px, so from 761 to 1100px the
+     menus and Login fold into the hamburger (the CTA stays; it fits). */
+  @media (min-width: 761px) and (max-width: 1100px) {
+    .nav-hamburger { display: flex !important; }
+    .nav-links, .nav-divider, .nav-login { display: none !important; }
+  }
+
+  /* Where the accent has to be read at small sizes it is type, not fill. */
+  .p2-node.is-active { background: rgba(215, 100, 46, 0.16); }
+
+  /* The rim exists to hold a white ball against a near-white chart; on a dark
+     one it only fattens it. */
+
+  /* Footer and outro are one surface: the footer ground, the outro panel and
+     the wordmark are all the same colour, so the only thing that differs is
+     the orange glow rising behind the mark, which reveals it as a silhouette. */
+  body > footer, main ~ footer { background: var(--ground); }
+  .p2-outro { background: var(--ground); }
+  .p2-outro-mark { color: var(--ground); }
+
+  /* Chips and the selected tab sit on the raised charcoal with light type
+     (15.2:1); the chip edge is a hairline, and the selected tab keeps a
+     thin orange underline as its active marker. */
+  :root { --mint: var(--ramp-4); }
+  .p2-tab[aria-selected="true"] { background: var(--ramp-4); color: var(--ramp-10);
+    border-bottom-color: var(--yellow); }
+
+  /* The plates -- hero and closing -- are the highlight orange and carry white
+     type: 6.0:1 at the top (#D7642E), 6.5:1 in the middle where the copy sits
+     (#D7642E), 6.9:1 at the foot (#B8450D). Canvas ink would be 3.0:1 here, so
+     it never sits on a plate. The glyph's lit cells stay light; they are the
+     picture, not the copy. */
+  .p2-plate, .p2-plate h2, .p2-plate p { color: #F2ECE0; }
+  /* Heroes and CTA plates share the whitebox look: the plate is the page
+     ground, so each is one seamless dark surface with the orange box field
+     running edge to edge (full-bleed, no card, no outline), closed by a hairline. */
+  :is(#main-content, main) .p2-hero-plate {
+    background: var(--ground); inset: 0; border-radius: 0; outline: none; }
+  :is(#main-content, main) .p2-hero::after { content: ""; position: absolute; left: 0;
+    right: 0; bottom: 0; height: 1px; background: var(--hud-hair); z-index: 1; }
+  :is(#main-content, main) .p2-plate {
+    background: var(--ground); border-radius: 0; margin-left: 0; margin-right: 0;
+    border-top: 1px solid rgba(var(--ink-rgb), 0.13); border-bottom: 0; }
+  /* The closing band sits directly on the footer: no padding under it, and the
+     footer's own top hairline is the single rule between them. */
+  :is(#main-content, main) .p2-final { padding-bottom: 0; }
+  /* Plate buttons: white fill with canvas ink (19.5:1); the ghost is a white
+     outline that fills white on hover. */
+  .p2-plate .p2-btn-primary {
+    background: #F2ECE0; color: var(--ink-deep); border-color: #F2ECE0; }
+  .p2-plate .p2-btn-primary:hover, .p2-plate .p2-btn-primary:focus-visible, .p2-plate .p2-btn-ghost:hover, .p2-plate .p2-btn-ghost:focus-visible {
+    /* Both pills turn orange on hover. */
+    background: #B8450D; color: #F2ECE0; border-color: #B8450D; }
+  .p2-plate .p2-btn-ghost {
+    background: transparent; color: #F2ECE0; border-color: rgba(242, 236, 224, 0.62); }
+
+  /* The proof panel is the raised charcoal band (#1D1C19) with light type:
+     ivory 15.2:1, #9A968E 5.6:1, #9A968E 4.7:1, accent type #D7642E 5.0:1. */
+  .p2-proof { background: var(--ramp-4); }
+  .p2-proof {
+    --text: var(--ramp-10); --ink: var(--ramp-10); --light: var(--ramp-10);
+    --text-sec: var(--ramp-7); --text-tri: var(--ramp-6);
+    --ink-rgb: 242, 236, 224; --hud-hair: rgba(242, 236, 224, 0.12);
+    border-color: rgba(242, 236, 224, 0.12); color: var(--ramp-10); }
+
+  /* Low-alpha ink labels would fall under 4.5:1; they take the tertiary step. */
+  .footer-col-title, .p2-pane .c { color: var(--text-tri); }
+
+  /* Selection: the reference's sky, with canvas ink, 6.3:1. */
+  ::selection { background: #4D8EA5; color: var(--ink-deep); }
+  /* Header CTA: the full invitation while the bar sits over the top of the
+     page, and the shorter "Contact Sales" once the bar condenses and rides
+     the scroll with only the wordmark beside it. */
+  nav .btn-primary .nav-cta-scrolled { display: none; }
+  nav.is-condensed .btn-primary .nav-cta-top { display: none; }
+  nav.is-condensed .btn-primary .nav-cta-scrolled { display: inline; }
+  /* With the script running (public/nav-morph.js), the two labels share one
+     grid cell and cross-fade instead of cutting, and the pill eases between
+     their widths. Without it the display swap above still stands. */
+  /* !important: the header CTA carries an inline display:inline-block, which
+     would otherwise put the two labels side by side and push the visible one
+     out of the pill. */
+  html.kg-nav-cta-fade nav .btn-primary {
+    display: inline-grid !important; align-items: center; justify-items: center; text-align: center;
+    white-space: nowrap; overflow: hidden;
+    /* One column the width of the pill itself (the script sets that width), so
+       the showing label centres in the pill rather than in a column sized to
+       the longer label. */
+    grid-template-columns: minmax(0, 1fr);
+    transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease,
+      width 0.26s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  html.kg-nav-cta-fade nav .btn-primary > span,
+  html.kg-nav-cta-fade nav.is-condensed .btn-primary > span {
+    grid-area: 1 / 1; display: inline; transition: opacity 0.22s ease; }
+  html.kg-nav-cta-fade nav .btn-primary .nav-cta-scrolled { opacity: 0; }
+  /* Phones keep the CTA in the menu only: the cross-fade's !important display
+     would otherwise outrank the 760px hide and push the hamburger off-screen. */
+  @media (max-width: 760px) { html.kg-nav-cta-fade nav .btn-primary { display: none !important; } }
+  html.kg-nav-cta-fade nav.is-condensed .btn-primary .nav-cta-top { opacity: 0; }
+  html.kg-nav-cta-fade nav.is-condensed .btn-primary .nav-cta-scrolled { opacity: 1; }
+
+  /* The header CTA keeps one colour in both states: the ivory pill, never the
+     plain-white variant the light build used while the bar crossed the hero.
+     Its hover stays the shared orange. */
+  nav.is-condensed.is-over-hero .btn-primary {
+    background: var(--btn-bg); color: var(--btn-ink); border-color: var(--btn-bg); }
+  nav.is-condensed.is-over-hero .btn-primary:hover,
+  nav.is-condensed.is-over-hero .btn-primary:focus-visible {
+    background: #B8450D; color: #F2ECE0; border-color: #B8450D; }
+
+  /* Dropdown items: the icon turns orange with the rest of the hover. The
+     accent-type tint, not the fill orange, so the mark holds its contrast on
+     the dark panel. */
+
+  /* Morphing mega menu: a single surface behind the panels that resizes and
+     slides from one menu to the next while their contents cross over, instead
+     of each panel popping in and out. public/nav-morph.js places it and tags
+     the document; without the script the panels keep their own surface. */
+  .nav-mega-morph {
+    position: fixed; z-index: 199; pointer-events: none;
+    background: var(--panel); border: 1px solid var(--hud-line); border-radius: 12px;
+    opacity: 0; transform: translateY(-6px);
+    transition: width 0.3s cubic-bezier(0.2, 0.7, 0.2, 1),
+      height 0.3s cubic-bezier(0.2, 0.7, 0.2, 1),
+      left 0.3s cubic-bezier(0.2, 0.7, 0.2, 1),
+      top 0.3s cubic-bezier(0.2, 0.7, 0.2, 1),
+      opacity 0.18s ease, transform 0.18s ease;
+  }
+  .nav-mega-morph.is-open { opacity: 1; transform: translateY(0); }
+  html.kg-nav-morph .nav-mega .nav-dropdown {
+    background: transparent; border-color: transparent; }
+  @media (prefers-reduced-motion: reduce) {
+    .nav-mega-morph { transition: opacity 0.12s ease; }
+  }
+  @keyframes kg-hero-in {
+    0%   { opacity: 0; filter: blur(18px); transform: translateY(12px); }
+    65%  { opacity: 1; filter: blur(3px); }
+    100% { opacity: 1; filter: blur(0); transform: translateY(0); }
+  }
+  @keyframes kg-hero-fade { from { opacity: 0; } to { opacity: 1; } }
+  @media (prefers-reduced-motion: no-preference) {
+    html:not(.kg-embed) :is(.p2-hero .p2-hero-inner, #hero .hero-content) > * {
+      animation: kg-hero-in 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+    html:not(.kg-embed) :is(.p2-hero .p2-hero-inner, #hero .hero-content) > :nth-child(2) { animation-delay: 0.07s; }
+    html:not(.kg-embed) :is(.p2-hero .p2-hero-inner, #hero .hero-content) > :nth-child(3) { animation-delay: 0.14s; }
+    html:not(.kg-embed) :is(.p2-hero .p2-hero-inner, #hero .hero-content) > :nth-child(4) { animation-delay: 0.2s; }
+    html:not(.kg-embed) :is(.p2-hero .p2-hero-inner, #hero .hero-content) > :nth-child(5) { animation-delay: 0.27s; }
+    html:not(.kg-embed) :is(.p2-hero .p2-hero-inner, #hero .hero-content) > :nth-child(6) { animation-delay: 0.34s; }
+    html:not(.kg-embed) :is(.p2-hero .p2-hero-inner, #hero .hero-content) > :nth-child(n+7) { animation-delay: 0.4s; }
+    html:not(.kg-embed) :is(.p2-hero, #hero) .p2-hero-canvas {
+      animation: kg-hero-fade 0.4s ease-out backwards; }
+    /* The homepage hero's old whole-section fade would hide the sequence. */
+    html:not(.kg-embed) #hero.fade-in { opacity: 1; transform: none; transition: none; }
+  }
+  html :is(#main-content, main) :is(details, .faq-item, .p2-proof,
+    .p2-table-wrap, .rt-frame, .p2-code, .about-investor-logo, .p2-demo, .contact-card,
+    .kg-shot, .kgx-pipe, .kgx-pipe-cell, .kgx-spec-wrap, .kg-calc, .kg-calc-col, .p2-panel,
+    .cp-wq-note, .legal-table-wrap, .about-founder-grid, .p2-proof-callout, .doc-table-wrap,
+    .doc-contact, .sh-arch-diagram, .sh-noaddon-callout, .kgx-panel, .os-code-frame,
+    .os-juice-cta, .matrix-wrap),
+  html :is(#main-content, main) .legal-container table,
+  html :is(#main-content, main) blockquote {
+    border-color: transparent !important; }
+  /* The flow chart's tiles lose the resting stroke too, but softly, so their
+     orange outline still shows when a phase is hovered or active. */
+  .p2-pipe-mini { border-color: transparent; }
+  /* Below the isometric chart (under 1100px) the tiles are flat boxes on the
+     panel's own fill, so without a stroke they read as floating labels: they
+     keep the phase boxes' outline there (hover and active still go orange). */
+  @media (max-width: 1099px) { .p2-pipe-mini { border-color: var(--light); } }
+  /* Content runs rail to rail: the frame's inner padding is gone, so the
+     content column -- and the lattices in it -- reach the page rails rather
+     than sitting a second margin inside them. The rails' box sits 1px left of
+     the column's, so the column shifts 1px to lay its outer hairlines on the
+     rails instead of beside them. Phones keep their gutter (the rails are
+     hidden there, and the phone rule sets its own padding on body). */
+  :root { --frame-pad: 0px; }
+  /* Rails and content share one box: the rail is border-box, so its two
+     strokes land on the content column's outer edges. A rail-to-rail box's
+     side stroke then sits exactly on the rail (lattice-crosses.js hides it)
+     instead of running 1px beside it as a second line. */
+  main#main-content::after, main.p2-main::after, main.cf-dark::after { box-sizing: border-box; }
+  /* Animated diagram areas sit on the raised charcoal (#1D1C19), a step up
+     from the ground, so the moving pieces read as an illustration panel: the
+     pipeline chart cell (whitebox, SCA) and the comparison pages' coverage
+     chart. (The enterprise air-gapped cards set theirs on the page.) */
+  :is(#main-content, main) .p2-pipe-cells > .p2-cell:has(.p2-pipe-chart),
+  :is(#main-content, main) .kgx-pipe { background: var(--ramp-4); }
+  /* Legal pages and the Code Security Posture document: one thin centred
+     column. */
+  /* Legal pages: the Last Updated line closes the document instead of
+     sitting in the hero. */
+  /* Heroes (every page but the home page, whose hero is its own build): no
+     label pill above the headline (star-count links stay), and a smaller,
+     tighter headline over a quieter sub so the two read as distinct levels. */
+  :is(#main-content, main) .p2-hero .p2-badge:not(a) { display: none; }
+  :is(#main-content, main) .p2-hero h1 {
+    font-size: clamp(34px, 4vw, 50px); line-height: 1.06; letter-spacing: -0.03em;
+    /* Two rows at most: a wide measure, with the break balanced across both. */
+    max-width: min(100%, 1040px); text-wrap: balance; }
+  @media (max-width: 600px) { :is(#main-content, main) .p2-hero h1 { font-size: 28px; line-height: 1.1; } }
+  :is(#main-content, main) .p2-hero .p2-hero-sub { font-size: 17px; color: var(--ramp-7); }
+  /* FAQ and billing accordions, site-wide: one narrow centred column of
+     questions on hairlines, no boxes, a thin plus on the right that turns to a
+     cross when open. Two-column FAQ layouts stack into the one column. */
+  html :is(#main-content, main) :is(.faq-group, .bill-doc-list, .cp-faq, .kgx-faq) { display: block; max-width: 820px; margin-left: auto; margin-right: auto;
+    border: 0 !important; background: none; padding: 0; gap: 0; }
+  html :is(#main-content, main) :is(.cp-faq-col, .kgx-faq-item) { display: block; border: 0 !important; padding: 0;
+    margin: 0; background: none; min-height: 0; }
+  html :is(#main-content, main) :is(.faq-group, .bill-doc-list, .cp-faq, .kgx-faq) details { margin: 0; padding: 0; background: none !important; box-shadow: none;
+    border-radius: 0; border: 0 !important; border-bottom: 1px solid var(--hud-hair) !important; }
+  html :is(#main-content, main) :is(.faq-group, .bill-doc-list, .cp-faq, .kgx-faq) summary { list-style: none; display: flex; align-items: center;
+    justify-content: space-between; gap: 28px; padding: 26px 0; margin: 0; cursor: pointer;
+    background: none; border: 0; font-family: var(--sans); font-size: 18px; font-weight: 500;
+    line-height: 1.4; letter-spacing: -0.01em; text-transform: none; color: var(--text); }
+  html :is(#main-content, main) :is(.faq-group, .bill-doc-list, .cp-faq, .kgx-faq) summary::-webkit-details-marker { display: none; }
+  html :is(#main-content, main) :is(.faq-group, .bill-doc-list, .cp-faq, .kgx-faq) summary::before { content: none !important; }
+  html :is(#main-content, main) :is(.faq-group, .bill-doc-list, .cp-faq, .kgx-faq) summary::after { content: "" !important; position: static; flex: none;
+    width: 9px; height: 9px; margin: 0 5px 5px 0; border: 0; color: var(--text-tri);
+    border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
+    background: none !important; transform: rotate(45deg);
+    transition: transform 0.25s ease, color 0.2s ease, margin 0.25s ease; }
+  html :is(#main-content, main) :is(.faq-group, .bill-doc-list, .cp-faq, .kgx-faq) summary:hover::after { color: var(--text); }
+html :is(#main-content, main) :is(.faq-group, .bill-doc-list, .cp-faq, .kgx-faq) details[open] > summary::after { transform: rotate(-135deg); margin: 5px 5px 0 0; }
+  html :is(#main-content, main) :is(.faq-group, .bill-doc-list, .cp-faq, .kgx-faq) :is(.faq-a, .cp-faq-a, .cmp-faq-body) { margin: 0; padding: 0 48px 28px 0;
+    background: none; border: 0; font-size: 16px; line-height: 1.65; color: var(--text-sec);
+    max-width: none; }
+  html :is(#main-content, main) :is(.faq-group, .bill-doc-list, .cp-faq, .kgx-faq) :is(.faq-a, .cp-faq-a) p { font-size: 16px; line-height: 1.65; color: var(--text-sec); }
+  /* Their headings sit centred over the column; the comparison pages' band
+     title becomes a plain heading, and duplicate "FAQ" eyebrows go. */
+  html :is(#main-content, main) .p2-head:has(+ :is(.faq-group, .bill-doc-list, .cp-faq, .kgx-faq)), html :is(#main-content, main) .faq-bill-col > .p2-head { text-align: center; max-width: 820px;
+    margin-left: auto; margin-right: auto; }
+  html :is(#main-content, main) :is(.p2-head:has(+ :is(.faq-group, .bill-doc-list, .cp-faq, .kgx-faq)), .faq-bill-col > .p2-head) > * { margin-left: auto; margin-right: auto; }
+  html :is(#main-content, main) .p2-head:has(+ :is(.faq-group, .bill-doc-list, .cp-faq, .kgx-faq)) .p2-eyebrow { display: none; }
+  html :is(#main-content, main) .p2-cells-title:has(+ .kgx-faq) { border: 0 !important; padding: 0; margin: 0 auto 40px;
+    font-size: clamp(28px, 3.5vw, 46px); letter-spacing: -0.03em; line-height: 1.08; }
+  html :is(#main-content, main) .p2-cells-title:has(+ .kgx-faq)::before, html :is(#main-content, main) .p2-cells-title:has(+ .kgx-faq)::after { content: none; }
+  /* A first section that opens with a title band starts right under the
+     hero: the hero's bottom hairline is the band's top edge. */
+  :is(#main-content, main) .p2-hero + .p2-section:is(:has(> .p2-cells-title:first-child),
+    :has(> .p2-wrap:first-child > .p2-cells-title:first-child)) { padding-top: 0 !important; }
+  :is(#main-content, main) .p2-hero + .p2-section > .p2-cells-title:first-child,
+  :is(#main-content, main) .p2-hero + .p2-section > .p2-wrap:first-child > .p2-cells-title:first-child {
+    border-top-color: transparent !important; }
+  /* Platform dropdown: the one highlight carries Shannon's star count. */
+  /* Blurbs take the enterprise statement style everywhere: centred, 500
+     weight, 24 to 38px, the lead sentence bright and the rest dimmed. */
+  :is(#main-content, main) :is(.sh-blurb, .cp-blurb, .os-display-blurb, .p2-proof-lede) { font-family: var(--sans); font-size: clamp(24px, 3vw, 38px); font-weight: 500;
+    line-height: 1.22; letter-spacing: -0.02em; text-align: center; max-width: 1000px;
+    margin-left: auto; margin-right: auto; color: var(--text); }
+  :is(#main-content, main) :is(.sh-blurb, .cp-blurb, .os-display-blurb, .p2-proof-lede) :is(span, em, strong) { font-weight: 500; font-style: normal; }
+  :is(#main-content, main) :is(.sh-blurb-bright, .cp-blurb-bright, .os-display-blurb-bright) { color: var(--text); }
+  :is(#main-content, main) :is(.sh-blurb-dim, .cp-blurb-dim, .os-display-blurb-dim), :is(#main-content, main) .p2-proof-lede em { color: var(--text-tri); }
+  @media (max-width: 720px) { :is(#main-content, main) :is(.sh-blurb, .cp-blurb, .os-display-blurb, .p2-proof-lede) { font-size: clamp(21px, 5.4vw, 26px); } }
+  /* The header wordmark lights orange on hover, so it reads as the home link. */
+  nav .nav-logo { transition: color 0.2s ease; }
+  nav .nav-logo:hover, nav .nav-logo:focus-visible { color: var(--yellow) !important; }
+  /* New Keygraph wordmark: the K is 20px tall and centered on the bar, so the
+     descenders hang below the line the menu text sits on. */
+  nav .nav-logo { display: block; line-height: 0; }
+  nav .nav-logo img { display: block; width: 108.84px; height: 25.74px; max-width: none; position: relative; top: 2.87px; }
+  /* Header balance: one medium weight and one cream for the menu, Login and the
+     button, to match the thin-line logo, with the menu beside the logo. Only the
+     top-level items are named, so the dropdown text keeps its own styles. */
+  #main-nav .nav-dropdown-trigger, #main-nav .nav-links > a, #main-nav .nav-login {
+    font-size: 14px; font-weight: 500; letter-spacing: 0; color: #F2ECE0; }
+  #main-nav .btn-primary { font-size: 14px; font-weight: 500; letter-spacing: 0; }
+  #main-nav .nav-links { margin-left: 8px; }
+  /* No bar behind the header. A shadow in the page color falls from the top of
+     the window and is gone by the header's bottom edge, so the hero runs up
+     behind the menu and the text still reads over a busy part of the page. */
+  html #main-nav, html #main-nav.is-condensed { border: 0; -webkit-backdrop-filter: none; backdrop-filter: none;
+    background: linear-gradient(to bottom, rgba(18, 17, 16, 0.96) 0%, rgba(18, 17, 16, 0.93) 38%,
+      rgba(18, 17, 16, 0.84) 58%, rgba(18, 17, 16, 0.58) 75%, rgba(18, 17, 16, 0.24) 89%, rgba(18, 17, 16, 0) 100%); }
+  /* Every pill is a full pill, like the hero buttons. The wider side padding is
+     pulled back with margins, so the menu keeps its spacing. */
+  #main-nav .nav-links .nav-dropdown-trigger, #main-nav .nav-links > a, #main-nav .nav-login {
+    padding-left: 14px; padding-right: 14px; margin-left: -5px; margin-right: -5px; border-radius: 999px; }
+  #main-nav .btn-primary { padding: 7px 17px; border-radius: 999px; }
+  .announce-close, a.kg-skip-link { border-radius: 999px; }
+  /* Rebrand icons: the line always scales with the icon, inside illustrations too. */
+  .kgi, .kgi * { vector-effect: none !important; }
+  @media (min-width: 1321px) {
+    #main-nav .nav-inner { grid-template-columns: auto minmax(0, 1fr) auto; }
+    #main-nav .nav-links { justify-self: start; }
+  }
+  /* Footer balance: the header's three changes. One medium weight, one cream for
+     everything you can click, and even gaps that end on the right margin. Column
+     titles and the copyright line are labels, so they stay gray. */
+  /* Dropdowns: no outline and no line under the column titles. A drop shadow
+     lifts the panel off the page instead. */
+  .nav-mega .nav-dropdown, .nav-mega-morph { border: 0; }
+  .nav-mega-morph, html:not(.kg-nav-morph) .nav-mega .nav-dropdown {
+    box-shadow: 0 40px 64px -16px rgba(0, 0, 0, 0.8), 0 14px 28px -4px rgba(0, 0, 0, 0.55); }
+  /* Closing wordmark: Shannon, whole, at the width the old letters had. */
+  /* The closing logo is the footer's last row and scrolls with it: no pinned
+     panel, no reveal, so no spacer either. */
+  .p2-outro { position: relative; height: min(21vw, 286px); }
+  /* No glow: the orange logo sits straight on the page color. */
+  .p2-outro .p2-outro-mark { font-size: 0; margin-bottom: min(2.4vw, 33px); }
+  .p2-outro .p2-outro-mark img { display: block; width: min(94.3vw, 1281px); height: auto; }
+  /* Platform dropdown: the Shannon highlight leads with its isometric "S"
+     (the logo's pixel letter in its yellow-to-orange ramp, with the logo's
+     offset outline behind), in a dot-grid window across the top of the card. */
+  /* The word is drawn at its natural size and runs out of the window. */
+  /* Every dropdown uses a chevron: the header triggers carry one down chevron
+     that turns over while its menu is open. */
+  nav .nav-dropdown-trigger .nav-chev { transition: transform 0.2s ease, opacity 0.16s ease; }
+  nav .nav-mega:hover .nav-dropdown-trigger .nav-chev,
+  nav .nav-mega:focus-within .nav-dropdown-trigger .nav-chev,
+  nav .nav-dropdown-trigger[aria-expanded="true"] .nav-chev { transform: rotate(180deg); }
+  /* Dropdown hover: a lighter gray block behind the item (the control gray,
+     one step up from the panel), no outline; the icon still turns orange.
+     The header's own links keep their gray hover block. */
+  /* Shannon highlight: the isometric SHANNON in the logo's colours with four
+     line-art boxes (the enterprise diagrams' style) wired in from the empty
+     corners, all fitted to the card's window. On hover a yellow trail runs
+     block by block through the word, the boxes light orange and their wires
+     march. */
+  /* Still, the word is gray line art (the enterprise diagrams' look); on
+     hover it fills with the logo's yellow-to-orange ramp, letter by letter. */
+  /* The Shannon column is one big clickable card: no column label, the card
+     fills the column, and its art window takes the spare height. */
+  /* A second, compact card under Shannon (the security scanner): icon beside
+     the text, natural height, so the Shannon card keeps the spare height. */
+  /* Platform dropdown: four columns, two entries deep. Compliance sits over
+     Tools, and Open source holds the Shannon card. */
+  /* Footer: four columns in two rows of groups. Every top group holds four
+     links, so the second row of titles lines up; legal links sit on the
+     bottom line with the copyright. */
+  /* Phones: finger-sized hit areas for the footer's links and social icons.
+     The extra room is padding pulled back with negative margins, so the
+     columns keep their spacing. */
+  @media (max-width: 760px), (pointer: coarse) {
+    footer .footer-link { display: inline-block; padding: 5px 0; margin: -2px 0; }
+    footer a[aria-label] { display: inline-flex; align-items: center; justify-content: center;
+      padding: 8px; margin: -8px; } }
+  /* Phones and tablets: the condensed header keeps the page ground behind
+     the wordmark and the menu button. There is no side margin for them to
+     float in at these widths, so without it they sit on top of the copy. */
+  @media (max-width: 1000px) {
+    html nav.is-condensed { background: rgba(18, 17, 16, 0.94);
+      -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--hud-hair); } }
+  /* Tablets (the rails show down to 761px): statement blurbs and FAQ
+     columns keep 40px clear of each rail. Their fixed measures (1000px,
+     820px, the pricing FAQ/Billing pair) otherwise land on the rail lines
+     between about 760 and 1100px. Lists already inside a column are left
+     to their column. */
+  @media (min-width: 761px) and (max-width: 1100px) {
+    :is(#main-content, main) :is(.sh-blurb, .cp-blurb, .os-display-blurb, .p2-proof-lede, .kgx-blurb) {
+      max-width: min(1000px, calc(100% - 80px)); margin-left: auto; margin-right: auto; }
+    html :is(#main-content, main) :is(.faq-group, .bill-doc-list, .cp-faq, .kgx-faq):not(:is(.faq-bill-col, .cp-qf-col) *) {
+      max-width: min(820px, calc(100% - 80px)); }
+    html :is(#main-content, main) .faq-bill-grid { width: min(1040px, calc(100% - 80px));
+      margin-left: auto; margin-right: auto; } }
+  /* Phones: the footer's bottom row stacks (copyright over the social
+     icons) on every page, not just the pages that carried their own rule. */
+  /* ── Phones keep the desktop layout ──────────────────────────────────────
+     The phone is a narrow version of the page, not a different one: the
+     rails stay, the lattices keep more than one column, and the cells
+     tighten to suit. The rails move in to the gutter, which is where the
+     content column already sits at these widths, so rail and lattice edge
+     are the same line, as they are on a laptop. */
+  @media (max-width: 760px) {
+    body { --frame-inset: var(--gutter); --frame-pad: 0px; }
+    html main#main-content::after, html main.p2-main::after,
+    html main.cf-dark::after { display: block; } }
+  @media (max-width: 600px) {
+    :root { --gutter: 16px; } }
+  /* The menu under the hamburger is a fixed panel that lives inside <main>,
+     and <main> and the footer both sit on layer 1, so at the bottom of a
+     page the footer drew over the open menu. While the menu is open, main
+     takes a higher layer, still under the header bar that holds the close
+     button. */
+  html:has(.nav-mobile-menu.open) body > main,
+  html:has(.nav-mobile-menu.open) body > main#main-content {
+    position: relative; z-index: 60; }
+  /* Phones: the footer is two bands and nothing more (George, 2026-09-25):
+     the wordmark and tagline on one line, then all four link groups flowing
+     through three columns at a smaller size. Each link keeps a hit area of
+     about 24px (15.6px line plus 4px either side). */
+  @media (max-width: 600px) {
+    body > footer { padding-top: 26px; padding-bottom: 14px; }
+    body > footer .footer-col-title { margin-bottom: 5px; font-size: 9.5px; letter-spacing: 0.14em; }
+    body > footer .footer-link { display: block; font-size: 12px; line-height: 1.3;
+      padding: 4px 0; margin: 0; }
+    body > footer .footer-socials { gap: 14px; } }
+  /* Phones: the eight groups flow through the three columns one by one. */
+  /* Footer hover: the header's pill, not an underline. It is drawn behind the
+     text, so no row moves, and it is a little shorter than the header's because
+     the footer's rows sit closer together. The social icons get a circle. */
+  footer .footer-link, footer .footer-socials a { position: relative; isolation: isolate; }
+  footer .footer-link::before, footer .footer-socials a::before { content: ""; position: absolute; z-index: -1;
+    inset: -5px -12px; border-radius: 999px; background: var(--ramp-4); opacity: 0; transition: opacity 0.16s; }
+  footer .footer-socials a::before { inset: -8px -8px -6px; }
+  footer .footer-link:hover, footer .footer-link:focus-visible { text-decoration: none; }
+  footer .footer-link:focus-visible::before, footer .footer-socials a:focus-visible::before { opacity: 1; }
+  @media (hover: hover) {
+    footer .footer-link:hover::before, footer .footer-socials a:hover::before { opacity: 1; } }
+  @media (max-width: 760px), (pointer: coarse) {
+    footer .footer-link::before { inset: 0 -12px; }
+    footer .footer-socials a::before { inset: 0; } }
+  @media (max-width: 600px) {
+    footer .footer-link::before { inset: 0 -8px; } }
+
+/* Shared page styles */
+  main.cf-dark, main.cf-dark > .nav-mobile-menu, main.cf-dark ~ footer, body > footer {
+    --bg: var(--ground); --bg-alt: var(--panel); --paper: var(--panel);
+    --white: var(--ramp-11); --ink: var(--text);
+    --text: var(--ramp-10); --text-sec: var(--ramp-7); --text-tri: var(--ramp-6);
+    --border: var(--hud-line); --border-lt: var(--hud-hair); --accent: var(--yellow);
+  }
+  main.cf-dark, main.cf-dark ~ footer, body > footer { background: var(--ground); }
+  /* The whitebox ground is flat: no dot lattice, and the hero is part of the
+     page rather than a cream band across it. */
+  main.cf-dark::before { content: none; }
+  :root { --st-orange: var(--yellow); }
+
+  /* Heading emphasis: the whitebox's grey half, upright, same weight -- not
+     the italic with the underline. */
+  :is(#main-content, main) :is(h1, h2, h3, .os-section-title) em {
+    font-style: normal; font-weight: inherit; color: var(--text-tri);
+    text-decoration: none; }
+  :is(#main-content, main) :is(.rt-btn, .btn-primary, .btn-primary-lg, .os-cta-btn,
+    .pricing-cta-btn, .tier-cta, .cp-cta, .integ-cta-link, .community-cta, .product-cta-btn) {
+    border-radius: 999px; border-width: 1px; box-shadow: none; transform: none;
+    font-family: var(--sans); font-weight: 600; text-transform: none;
+    letter-spacing: 0; transition: background 0.2s, color 0.2s, border-color 0.2s; }
+  :is(#main-content, main) :is(.rt-btn, .os-cta-btn, .pricing-cta-btn) { font-size: 15px; }
+  :is(#main-content, main) :is(.rt-btn-primary, .btn-primary, .btn-primary-lg,
+    .os-cta-btn.primary, .pricing-cta-btn.primary, .cp-cta, .integ-cta-link,
+    .community-cta, .product-cta-btn) {
+    background: var(--btn-bg); color: var(--btn-ink); border-color: var(--btn-bg); }
+  :is(#main-content, main) :is(.rt-btn-primary, .btn-primary, .btn-primary-lg,
+    .os-cta-btn.primary, .pricing-cta-btn.primary, .cp-cta, .integ-cta-link,
+    .community-cta, .product-cta-btn):hover {
+    background: #B8450D; color: #F2ECE0; border-color: #B8450D;
+    box-shadow: none; transform: none; }
+  :is(#main-content, main) :is(.rt-btn:not(.rt-btn-primary), .os-cta-btn:not(.primary),
+    .pricing-cta-btn:not(.primary), .tier-cta) {
+    background: var(--btn2-bg); color: var(--btn2-ink); border-color: var(--btn2-bg); }
+  :is(#main-content, main) :is(.rt-btn:not(.rt-btn-primary), .os-cta-btn:not(.primary),
+    .pricing-cta-btn:not(.primary), .tier-cta):hover {
+    background: #B8450D; color: #F2ECE0; border-color: #B8450D;
+    box-shadow: none; transform: none; }
+
+  /* Frames: the whitebox code panel -- hairline, 10px radius, lifted panel. */
+  :is(#main-content, main) .rt-frame { border: 1px solid var(--hud-line); border-radius: 10px;
+    background: var(--panel); box-shadow: none; overflow: hidden; }
+  :is(#main-content, main) .rt-frame-bar { background: var(--ground);
+    border-bottom: 1px solid var(--hud-hair); }
+  :is(#main-content, main) .rt-frame-lights i { background: var(--ramp-5); border-color: transparent; }
+  :is(#main-content, main) .rt-frame-rec::before { background: var(--yellow); border-color: transparent; }
+
+  /* Eyebrows read as the whitebox's plain mono label. */
+  :is(#main-content, main) .rt-eyebrow { font-size: 11px; font-weight: 600;
+    letter-spacing: 0.24em; color: var(--text-tri); }
+  :is(#main-content, main) .rt-eyebrow::before { content: none; }
+  :is(#main-content, main) :is(.hero-kana, .rt-barcode, .rt-barcode-num) { display: none; }
+
+  /* Native controls (range sliders, scrollbars) draw for a dark page. */
+  :root { color-scheme: dark; }
+  :is(#main-content, main) input[type="range"] { accent-color: var(--yellow); }
+
+  /* Code blocks carried their own literal palette; they sit on the panel like
+     the whitebox code pane. */
+  :is(#main-content, main) .os-code-block {
+    --bg: var(--panel); --bg-alt: var(--panel-2); --white: var(--ramp-11); --ink: var(--text);
+    --text: var(--ramp-10); --text-sec: var(--ramp-7); --text-tri: var(--ramp-6);
+    --border: var(--hud-line); --border-lt: var(--hud-hair);
+    background: var(--panel); color: var(--text); }
+
+  /* "Keygraph" highlights were an ink-filled inverse, which on a dark page is a
+     white slab. The accent fill carries the emphasis instead. Their type is
+     written as var(--bg), so --bg is pointed at the fill's label here: dark
+     ink on the orange is 4.5:1, ivory would be 3.9:1. */
+  :is(#main-content, main) :is(.kgx-spec thead th:nth-child(2), .kg-calc-col-kg) {
+    background: var(--yellow); border-color: var(--yellow);
+    --bg: var(--ink-deep); color: var(--ink-deep); }
+
+  /* Investor marks were knocked out of white with multiply, which on a dark
+     tile knocks out everything. Screen drops the black instead, so dark-ink
+     marks are inverted first and light-on-black marks are left as they are. */
+  :is(#main-content, main) .about-investor-logo-naked img.about-investor-inverted {
+    filter: grayscale(1) invert(1); mix-blend-mode: screen; }
+  :is(#main-content, main) .about-investor-logo-naked img.about-investor-on-black {
+    filter: grayscale(1); mix-blend-mode: screen; }
