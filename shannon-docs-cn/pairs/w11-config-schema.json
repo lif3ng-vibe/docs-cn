@@ -1,0 +1,278 @@
+[
+ {
+  "s": "Configuration Schema | Shannon 文档",
+  "cn": "配置 Schema（汉化版）| Shannon 文档"
+ },
+ {
+  "s": "content=\"Configuration Schema\"",
+  "cn": "content=\"配置 Schema\""
+ },
+ {
+  "s": "content=\"Field-by-field reference for Shannon's YAML configuration file.\"",
+  "cn": "content=\"Shannon YAML 配置文件的逐字段参考。\""
+ },
+ {
+  "s": " <a href=\"/docs/reference/configuration-schema/\" aria-current=\"page\" class=\"astro-3ii7xxms\"> <span class=\"astro-3ii7xxms\">Configuration Schema</span>  </a> ",
+  "cn": " <a href=\"/docs/reference/configuration-schema/\" aria-current=\"page\" class=\"astro-3ii7xxms\"> <span class=\"astro-3ii7xxms\">配置 Schema</span>  </a> "
+ },
+ {
+  "s": " <a href=\"#top-level-fields\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">Top-level fields</span> </a>  ",
+  "cn": " <a href=\"#top-level-fields\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">顶层字段</span> </a>  "
+ },
+ {
+  "s": " <a href=\"#login-flow-placeholders\" class=\"astro-gnoq344e\" style=\"--depth: 1;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 1;\">登录 flow placeholders</span> </a>  ",
+  "cn": " <a href=\"#login-flow-placeholders\" class=\"astro-gnoq344e\" style=\"--depth: 1;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 1;\">登录流程占位符</span> </a>  "
+ },
+ {
+  "s": " <a href=\"#full-example\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">Full example</span> </a>  ",
+  "cn": " <a href=\"#full-example\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">完整示例</span> </a>  "
+ },
+ {
+  "s": "Configuration Schema",
+  "cn": "配置 Schema"
+ },
+ {
+  "s": "This page documents the fields of Shannon’s YAML configuration file. For a guided walkthrough, see the <a href=\"/docs/how-to/configuration/\">Configuration guide</a>.",
+  "cn": "本页记录 Shannon YAML 配置文件的各个字段。想看循序渐进的讲解，见<a href=\"/docs/how-to/configuration/\">配置指南</a>。"
+ },
+ {
+  "s": "The schema rejects unknown top-level keys. The authoritative definition is ",
+  "cn": "该 schema 会拒绝未知的顶层键。权威定义是 Shannon 仓库中的 "
+ },
+ {
+  "s": " in the Shannon repository.",
+  "cn": "。"
+ },
+ {
+  "s": "Top-level fields",
+  "cn": "顶层字段"
+ },
+ {
+  "s": "Section titled “Top-level fields”",
+  "cn": "小节 “顶层字段”"
+ },
+ {
+  "s": "Field",
+  "cn": "字段"
+ },
+ {
+  "s": "Type",
+  "cn": "类型"
+ },
+ {
+  "s": "Description",
+  "cn": "说明"
+ },
+ {
+  "s": "Free-text description of the target environment. Max 500 characters.",
+  "cn": "目标环境的自由文本描述。最多 500 个字符。"
+ },
+ {
+  "s": "Opt in to multi-stage security code analysis. ",
+  "cn": "开启多阶段安全代码分析。"
+ },
+ {
+  "s": " (default ",
+  "cn": "（默认 "
+ },
+ {
+  "s": "). It adds model time and cost. If it fails, the pentest continues and the scan finishes as partial.",
+  "cn": "）。会增加模型耗时与成本。如果该分析失败，渗透测试会继续，扫描以部分完成收尾。"
+ },
+ {
+  "s": " (default) or ",
+  "cn": "（默认）或 "
+ },
+ {
+  "s": ". Set ",
+  "cn": "。设为 "
+ },
+ {
+  "s": " to skip the exploitation phase and run analysis only.",
+  "cn": " 可跳过漏洞利用阶段，只运行分析。"
+ },
+ {
+  "s": "Free-form rules of engagement, rendered into every agent prompt. Max 1,000 characters.",
+  "cn": "自由格式的交战规则，会渲染进每个 agent 的提示词。最多 1,000 个字符。"
+ },
+ {
+  "s": "登录 configuration for authenticated testing.",
+  "cn": "认证测试的登录配置。"
+ },
+ {
+  "s": " scope rules.",
+  "cn": " 作用域规则。"
+ },
+ {
+  "s": "Report filters and SARIF output.",
+  "cn": "报告筛选器与 SARIF 输出。"
+ },
+ {
+  "s": "Every scan runs all five analysis classes (Injection, Cross-Site Scripting, Authentication, Authorization, Server-Side Request Forgery). The class set has no configuration selector.",
+  "cn": "每次扫描都会运行全部五个分析类别（注入、跨站脚本、认证、授权、服务端请求伪造）。类别集合没有配置选择器。"
+ },
+ {
+  "s": "aria-label=\"Removed in 3.0\"",
+  "cn": "aria-label=\"3.0 中已移除\""
+ },
+ {
+  "s": "Removed in 3.0",
+  "cn": "3.0 中已移除"
+ },
+ {
+  "s": " no longer exists. A config file that still sets it fails validation, so delete the key when upgrading from 2.x.",
+  "cn": " 已不存在。仍在设置它的配置文件会校验失败，所以从 2.x 升级时请删除该键。"
+ },
+ {
+  "s": "Section titled “authentication”",
+  "cn": "小节 “authentication”"
+ },
+ {
+  "s": "登录 mechanism: ",
+  "cn": "登录机制："
+ },
+ {
+  "s": "URL of the login page.",
+  "cn": "登录页面的 URL。"
+ },
+ {
+  "s": "Username, password, TOTP secret, and optional email login.",
+  "cn": "用户名、密码、TOTP 密钥，以及可选的邮箱登录。"
+ },
+ {
+  "s": "Ordered list of steps describing how to log in.",
+  "cn": "描述如何登录的有序步骤列表。"
+ },
+ {
+  "s": "What a signed-in page looks like. Required.",
+  "cn": "已登录页面应有的样子。必填。"
+ },
+ {
+  "s": "Section titled “credentials”",
+  "cn": "小节 “credentials”"
+ },
+ {
+  "s": "Test account username.",
+  "cn": "测试账号的用户名。"
+ },
+ {
+  "s": "Test account password.",
+  "cn": "测试账号的密码。"
+ },
+ {
+  "s": "TOTP secret used to generate ",
+  "cn": "生成 "
+ },
+ {
+  "s": " codes.",
+  "cn": " 验证码所用的 TOTP 密钥。"
+ },
+ {
+  "s": "Mailbox address for magic-link / email-OTP flows.",
+  "cn": "用于 magic-link / 邮箱 OTP 流程的邮箱地址。"
+ },
+ {
+  "s": "Mailbox password.",
+  "cn": "邮箱密码。"
+ },
+ {
+  "s": "Mailbox TOTP secret for ",
+  "cn": "邮箱 TOTP 密钥，用于 "
+ },
+ {
+  "s": "登录 flow placeholders",
+  "cn": "登录流程占位符"
+ },
+ {
+  "s": "Section titled “登录 flow placeholders”",
+  "cn": "小节 “登录流程占位符”"
+ },
+ {
+  "s": ". See <a href=\"/docs/how-to/authenticated-testing/\">Authenticated Testing</a>.",
+  "cn": "。见<a href=\"/docs/how-to/authenticated-testing/\">认证测试</a>。"
+ },
+ {
+  "s": "Section titled “success_condition”",
+  "cn": "小节 “success_condition”"
+ },
+ {
+  "s": " is one of ",
+  "cn": " 的取值是 "
+ },
+ {
+  "s": " is the URL part, exact URL, element, or page text that shows you’re signed in.",
+  "cn": " 则是能表明你已登录的 URL 片段、精确 URL、元素或页面文本。"
+ },
+ {
+  "s": "Section titled “rules”",
+  "cn": "小节 “rules”"
+ },
+ {
+  "s": "Contains ",
+  "cn": "包含 "
+ },
+ {
+  "s": " lists. Each entry has a ",
+  "cn": " 列表。每个条目包含 "
+ },
+ {
+  "s": ", a ",
+  "cn": "、一个 "
+ },
+ {
+  "s": " and a ",
+  "cn": " 和一个 "
+ },
+ {
+  "s": "Supported rule types: ",
+  "cn": "支持的规则类型："
+ },
+ {
+  "s": " values are repo-relative file paths or globs.",
+  "cn": " 的取值是相对于仓库的文件路径或 glob。"
+ },
+ {
+  "s": "Section titled “report”",
+  "cn": "小节 “report”"
+ },
+ {
+  "s": "Minimum severity to include: ",
+  "cn": "纳入的最低严重级别："
+ },
+ {
+  "s": ". Applies in both exploitative and analysis-only runs.",
+  "cn": "。在漏洞利用运行与仅分析运行中都生效。"
+ },
+ {
+  "s": "Minimum confidence to include: ",
+  "cn": "纳入的最低置信度："
+ },
+ {
+  "s": ". Applies only when ",
+  "cn": "。仅在 "
+ },
+ {
+  "s": "Free-text guidance describing findings to drop. Max 500 characters.",
+  "cn": "自由文本形式的指引，描述要丢弃的发现项。最多 500 个字符。"
+ },
+ {
+  "s": "SARIF 2.1.0 log beside the report. On by default for exploit runs; ",
+  "cn": "报告旁边会生成 SARIF 2.1.0 日志。漏洞利用运行默认开启；"
+ },
+ {
+  "s": " opts out. Ignored when ",
+  "cn": " 表示关闭。当 "
+ },
+ {
+  "s": "See <a href=\"/docs/how-to/configuration/#sarif-output\">SARIF output</a> for what the log contains.",
+  "cn": "日志里有什么内容，见<a href=\"/docs/how-to/configuration/#sarif-output\">SARIF 输出</a>。"
+ },
+ {
+  "s": "Full example",
+  "cn": "完整示例"
+ },
+ {
+  "s": "Section titled “Full example”",
+  "cn": "小节 “完整示例”"
+ }
+]

@@ -1,0 +1,90 @@
+[
+ {
+  "s": "Shannon 参考 | Shannon 文档",
+  "cn": "Shannon 参考（汉化版）| Shannon 文档"
+ },
+ {
+  "s": "content=\"Exact, lookup-oriented facts about Keygraph and the Shannon CLI.\"",
+  "cn": "content=\"关于 Keygraph 与 Shannon CLI 的精确事实，供查阅参考。\""
+ },
+ {
+  "s": " <a href=\"#available-reference\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">Available reference</span> </a>  ",
+  "cn": " <a href=\"#available-reference\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">可用参考</span> </a>  "
+ },
+ {
+  "s": " <a href=\"#coming-soon\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">Coming soon</span> </a>  ",
+  "cn": " <a href=\"#coming-soon\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">即将推出</span> </a>  "
+ },
+ {
+  "s": "参考 is <strong>information-oriented</strong>: precise, exhaustive, and dependable. It describes the machinery, it does not teach or persuade. For learning, see <a href=\"/docs/tutorials/\">教程</a>; for the reasoning behind a design, see <a href=\"/docs/explanations/\">原理说明</a>.",
+  "cn": "参考是<strong>面向信息</strong>的：精确、详尽、可靠。它描述机制本身，不做教学，也不做说服。想学习，请看<a href=\"/docs/tutorials/\">教程</a>；想了解某项设计背后的缘由，请看<a href=\"/docs/explanations/\">原理说明</a>。"
+ },
+ {
+  "s": "Available reference",
+  "cn": "可用参考"
+ },
+ {
+  "s": "Section titled “Available reference”",
+  "cn": "小节 “可用参考”"
+ },
+ {
+  "s": "<strong><a href=\"/docs/reference/cli/\">CLI commands</a></strong>: the Shannon commands, the ",
+  "cn": "<strong><a href=\"/docs/reference/cli/\">CLI 命令</a></strong>：Shannon 的各条命令、"
+ },
+ {
+  "s": " flags, and monitoring.",
+  "cn": " 的标志，以及监控。"
+ },
+ {
+  "s": "<strong><a href=\"/docs/reference/environment-variables/\">Environment variables</a></strong>: every variable Shannon reads, including the provider and model setting.",
+  "cn": "<strong><a href=\"/docs/reference/environment-variables/\">环境变量</a></strong>：Shannon 读取的每一个变量，包括提供方与模型设置。"
+ },
+ {
+  "s": "<strong><a href=\"/docs/reference/configuration-schema/\">Configuration schema</a></strong>: the config file field by field, with a full example.",
+  "cn": "<strong><a href=\"/docs/reference/configuration-schema/\">配置 Schema</a></strong>：逐字段讲解配置文件，并附完整示例。"
+ },
+ {
+  "s": "<strong><a href=\"/docs/reference/keygraph-cli/\">Keygraph CLI and CI</a></strong>: the ",
+  "cn": "<strong><a href=\"/docs/reference/keygraph-cli/\">Keygraph CLI 与 CI</a></strong>："
+ },
+ {
+  "s": " command for Shannon Pro and 企业版. Install, authentication, scans, build gates, pentests, findings, and CI recipes.",
+  "cn": " 命令，面向 Shannon Pro 与企业版。安装、认证、扫描、构建门禁、渗透测试、发现项与 CI 配方。"
+ },
+ {
+  "s": "Coming soon",
+  "cn": "即将推出"
+ },
+ {
+  "s": "Section titled “Coming soon”",
+  "cn": "小节 “即将推出”"
+ },
+ {
+  "s": "<strong>API</strong>: endpoints, authentication, and the finding record.",
+  "cn": "<strong>API</strong>：端点、认证与发现项记录。"
+ },
+ {
+  "s": "<strong>Finding &#x26; verdict schema</strong>: the artifact shape (proof-of-exploit, verdict, provenance).",
+  "cn": "<strong>发现项与判定 Schema</strong>：产物结构（漏洞利用证明、判定、溯源）。"
+ },
+ {
+  "s": "<strong>Supported languages &#x26; integrations</strong>: coverage matrix.",
+  "cn": "<strong>支持的语言与集成</strong>：覆盖面矩阵。"
+ },
+ {
+  "s": "<strong>Self-hosting requirements</strong>: deployment prerequisites.",
+  "cn": "<strong>自托管要求</strong>：部署前置条件。"
+ },
+ {
+  "s": "aria-label=\"Note\"",
+  "cn": "aria-label=\"注意\""
+ },
+ {
+  "s": "Note",
+  "cn": "注意"
+ },
+ {
+  "s": "More reference is on the way. Authoring one? Follow ",
+  "cn": "更多参考内容正在路上。想自己写一篇？请遵循 "
+ }
+]

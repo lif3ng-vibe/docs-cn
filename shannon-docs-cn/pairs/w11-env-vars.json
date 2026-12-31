@@ -1,0 +1,226 @@
+[
+ {
+  "s": "Environment Variables | Shannon 文档",
+  "cn": "环境变量（汉化版）| Shannon 文档"
+ },
+ {
+  "s": "content=\"Environment Variables\"",
+  "cn": "content=\"环境变量\""
+ },
+ {
+  "s": "content=\"参考 for the environment variables Shannon reads.\"",
+  "cn": "content=\"Shannon 读取的环境变量参考。\""
+ },
+ {
+  "s": " <a href=\"/docs/reference/environment-variables/\" aria-current=\"page\" class=\"astro-3ii7xxms\"> <span class=\"astro-3ii7xxms\">Environment Variables</span>  </a> ",
+  "cn": " <a href=\"/docs/reference/environment-variables/\" aria-current=\"page\" class=\"astro-3ii7xxms\"> <span class=\"astro-3ii7xxms\">环境变量</span>  </a> "
+ },
+ {
+  "s": " <a href=\"#model-and-provider\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">Model and provider</span> </a>  ",
+  "cn": " <a href=\"#model-and-provider\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">模型与提供方</span> </a>  "
+ },
+ {
+  "s": " <a href=\"#subscriptions\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">Subscriptions</span> </a>  ",
+  "cn": " <a href=\"#subscriptions\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">订阅</span> </a>  "
+ },
+ {
+  "s": " <a href=\"#networking\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">Networking</span> </a>  ",
+  "cn": " <a href=\"#networking\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">网络</span> </a>  "
+ },
+ {
+  "s": " <a href=\"#run-limits\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">Run limits</span> </a>  ",
+  "cn": " <a href=\"#run-limits\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">运行上限</span> </a>  "
+ },
+ {
+  "s": " <a href=\"#removed-variables\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">Removed variables</span> </a>  ",
+  "cn": " <a href=\"#removed-variables\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">已移除的变量</span> </a>  "
+ },
+ {
+  "s": "Environment Variables",
+  "cn": "环境变量"
+ },
+ {
+  "s": "Shannon reads configuration from environment variables (which always take precedence over saved config files). Set them in your shell with ",
+  "cn": "Shannon 从环境变量读取配置（环境变量始终优先于已保存的配置文件）。在 shell 中用 "
+ },
+ {
+  "s": ", or in a ",
+  "cn": " 设置，或在源码构建模式下用 "
+ },
+ {
+  "s": " file in source-build mode.",
+  "cn": " 文件。"
+ },
+ {
+  "s": "Model and provider",
+  "cn": "模型与提供方"
+ },
+ {
+  "s": "Section titled “Model and provider”",
+  "cn": "小节 “模型与提供方”"
+ },
+ {
+  "s": "Variable",
+  "cn": "变量"
+ },
+ {
+  "s": "Description",
+  "cn": "说明"
+ },
+ {
+  "s": "The provider and model for the whole scan, as ",
+  "cn": "整场扫描的提供方与模型，格式为 "
+ },
+ {
+  "s": ". Default: ",
+  "cn": "。默认值："
+ },
+ {
+  "s": "Key for the provider that ",
+  "cn": "提供方密钥，提供方由 "
+ },
+ {
+  "s": ", or the gateway’s key when a base URL is set.",
+  "cn": " 指定；设置了 base URL 时，则为网关的密钥。"
+ },
+ {
+  "s": "Optional proxy or LLM gateway endpoint. It changes only where requests go.",
+  "cn": "可选的代理或 LLM 网关端点。它只改变请求发往哪里。"
+ },
+ {
+  "s": "Native alternatives. When the selected provider’s variable is set, it is used instead of ",
+  "cn": "原生替代变量。如果所选提供方对应的变量已设置，就会用它取代 "
+ },
+ {
+  "s": "OAuth token accepted by the Anthropic provider.",
+  "cn": "Anthropic 提供方接受的 OAuth 令牌。"
+ },
+ {
+  "s": "A model the catalogue does not carry, including a local one, is described in a file passed with the ",
+  "cn": "测试架目录未收录的模型（包括本地模型）用一个文件来描述，该文件通过 "
+ },
+ {
+  "s": " flag rather than through an environment variable. See ",
+  "cn": " 标志传入，而不是通过环境变量。见 "
+ },
+ {
+  "s": "<a href=\"/docs/how-to/ai-providers/#custom-model-configuration\">Custom model configuration</a>",
+  "cn": "<a href=\"/docs/how-to/ai-providers/#custom-model-configuration\">自定义模型配置</a>"
+ },
+ {
+  "s": "Section titled “AWS Bedrock”",
+  "cn": "小节 “AWS Bedrock”"
+ },
+ {
+  "s": "Select Bedrock with ",
+  "cn": "选择 Bedrock 的方式是设置 "
+ },
+ {
+  "s": ". Bedrock uses bearer-token authentication only.",
+  "cn": "。Bedrock 只支持 bearer-token 认证。"
+ },
+ {
+  "s": "AWS region, e.g. ",
+  "cn": "AWS 区域，例如 "
+ },
+ {
+  "s": "Bedrock bearer token.",
+  "cn": "Bedrock bearer 令牌。"
+ },
+ {
+  "s": "Subscriptions",
+  "cn": "订阅"
+ },
+ {
+  "s": "Section titled “Subscriptions”",
+  "cn": "小节 “订阅”"
+ },
+ {
+  "s": "Set to ",
+  "cn": "设为 "
+ },
+ {
+  "s": " to reuse a Pi login for a ChatGPT Plus or Pro (Codex) subscription. An xAI (Grok) login stops at startup for now, because xAI declines security workloads.",
+  "cn": " 以复用 Pi 登录来使用 ChatGPT Plus 或 Pro（Codex）订阅。xAI（Grok）登录目前会在启动时停止，因为 xAI 拒绝安全类工作负载。"
+ },
+ {
+  "s": "Networking",
+  "cn": "网络"
+ },
+ {
+  "s": "Section titled “Networking”",
+  "cn": "小节 “网络”"
+ },
+ {
+  "s": " to disable forwarding ",
+  "cn": " 可禁止把 "
+ },
+ {
+  "s": " custom hostnames into the worker.",
+  "cn": " 的自定义主机名转发进 worker。"
+ },
+ {
+  "s": "Run limits",
+  "cn": "运行上限"
+ },
+ {
+  "s": "Section titled “Run limits”",
+  "cn": "小节 “运行上限”"
+ },
+ {
+  "s": "The most pentest agents running at once, a whole number from 1 to 6. Unset: up to 6 at once.",
+  "cn": "同时运行的渗透测试 agent 数量上限，为 1 到 6 的整数。未设置：最多同时 6 个。"
+ },
+ {
+  "s": "How long one agent attempt may run before it is retried, a whole number from 1 to 12. Unset: 2 hours.",
+  "cn": "一次 agent 尝试在重试之前可以运行多久，为 1 到 12 的整数。未设置：2 小时。"
+ },
+ {
+  "s": "Removed variables",
+  "cn": "已移除的变量"
+ },
+ {
+  "s": "Section titled “Removed variables”",
+  "cn": "小节 “已移除的变量”"
+ },
+ {
+  "s": "These no longer do anything. See <a href=\"/docs/how-to/ai-providers/#upgrading-from-earlier-versions\">Upgrading from earlier versions</a>.",
+  "cn": "这些变量已不再生效。见<a href=\"/docs/how-to/ai-providers/#upgrading-from-earlier-versions\">从早期版本升级</a>。"
+ },
+ {
+  "s": "Removed",
+  "cn": "已移除"
+ },
+ {
+  "s": "Replacement",
+  "cn": "替代"
+ },
+ {
+  "s": " (removed in 3.1)",
+  "cn": "（3.1 中移除）"
+ },
+ {
+  "s": "None. An ",
+  "cn": "无。"
+ },
+ {
+  "s": " model with a base URL always speaks OpenAI Responses.",
+  "cn": " 模型只要配置了 base URL，就总是使用 OpenAI Responses 协议。"
+ },
+ {
+  "s": "A single ",
+  "cn": "统一为一个 "
+ },
+ {
+  "s": "None. Vertex AI is no longer supported; use Anthropic, Bedrock, or a custom base URL.",
+  "cn": "无。Vertex AI 已不再支持；请使用 Anthropic、Bedrock 或自定义 base URL。"
+ },
+ {
+  "s": "None.",
+  "cn": "无。"
+ },
+ {
+  "s": "See <a href=\"/docs/how-to/ai-providers/\">AI Providers</a> for full setup sequences and <a href=\"/docs/how-to/platforms/\">平台s &#x26; Networking</a> for networking details.",
+  "cn": "完整的设置流程见<a href=\"/docs/how-to/ai-providers/\">AI 提供方</a>，网络细节见<a href=\"/docs/how-to/platforms/\">平台与网络</a>。"
+ }
+]
