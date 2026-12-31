@@ -272,7 +272,7 @@ test('renderFailure / renderIssueTitle / renderIssueBody：失败可见 + 月度
   assert.ok(fail.includes('HTTP 503'));
   assert.equal(lib.renderIssueTitle('2026-12'), 'Trending 扫描月报 2026-12');
   const body = lib.renderIssueBody('2026-12');
-  for (const kw of ['✅', '🟡', '⚪', '🔴', 'trending-scan:YYYY-MM-DD', 'trending-weekly:YYYY-Www', '不自动打']) {
+  for (const kw of ['✅', '🟡', '⚪', '🔴', 'trending-scan:YYYY-MM-DD', 'trending-weekly:YYYY-Www', '不自动打', '站点级探测', '确证']) {
     assert.ok(body.includes(kw), `月度 issue 正文应含 ${kw}`);
   }
   // 裸 URL 纪律：正文 URL 一律 Markdown 链接

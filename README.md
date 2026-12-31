@@ -289,7 +289,7 @@ Trending 扫描：每日 CI 自动抓 [GitHub Trending](https://github.com/trend
 `.github/workflows/trending-scan.yml` 每天（北京时间上午）抓 [GitHub Trending](https://github.com/trending)，对榜单逐仓给出四档结论并按日追加到带 `trending-report` label 的月度 issue（标题「Trending 扫描月报 YYYY-MM」，跨月自动开新单）：
 
 - ✅ **本库已收录**：仓库命中 `sites.json` 的 `repo` 字段——已有中文文档
-- 🟡 **上游自带中文**：仓库树有 zh 文档路径（`README.zh-CN.md`、`docs/zh*`、`i18n/zh*` 等）或简介/homepage 中文信号
+- 🟡 **上游自带中文**：仓库树有 zh 文档路径（`README.zh-CN.md`、`docs/zh*`、`i18n/zh*` 等）或简介/homepage 中文信号；或**站点级探测**命中——homepage/docs 子域的 `hreflang` 中文候选、语言切换 `/zh` 链接、raw README 中文站直链，抓页面本体确证（`lang=zh*` 或 CJK ≥200 字且占比 ≥2%）后认定（覆盖文档在独立站点、源码不在仓库的形态，如 docs.firecrawl.dev/zh）
 - ⚪ **未确定**：git 树截断或 API 失败，需人工复核
 - 🔴 **无中文文档且未收录**：收录候选；trending 解析失败自动回落 GitHub Search API（报告标注来源）；同月已报过的 🔴 转「持续上榜」紧凑重列并标注连续上榜天数
 

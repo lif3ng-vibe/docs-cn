@@ -502,7 +502,7 @@ export function renderIssueBody(month) {
     '',
     '**判定口径**：',
     '- ✅ **本库已收录**：仓库命中本库 `sites.json` 的 `repo` 字段（含 EN 镜像与 `-mirror` 站）——已有中文文档',
-    '- 🟡 **上游自带中文**：仓库树存在 zh 文档路径（`README.zh-CN.md`、`docs/zh*`、`i18n/zh*`、`locales/zh*` 等），或简介 / homepage 呈中文信号（附证据）',
+    '- 🟡 **上游自带中文**：仓库树存在 zh 文档路径（`README.zh-CN.md`、`docs/zh*`、`i18n/zh*`、`locales/zh*` 等）；或简介 / homepage 呈中文信号；或**站点级探测**命中——homepage / docs 子域的 `hreflang` 中文候选 / 语言切换 `/zh` 链接 / raw README 中文站直链，抓页面本体确证（`lang=zh*` 或 CJK ≥200 字且占比 ≥2%）后认定（文档在独立站点、源码不在仓库的形态，如 docs.firecrawl.dev/zh）',
     '- ⚪ **未确定**：git 树截断（>10 万条目）或 API 失败，无从判断——需人工复核',
     '- 🔴 **无中文文档且未收录**：以上全部不命中——本库收录候选（每周一 Claude 周度评估在评论区给出推荐榜）',
     '',
