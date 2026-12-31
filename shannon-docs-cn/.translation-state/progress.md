@@ -52,6 +52,16 @@
 - /demo（302 → cal.com 预约页）改写为官方绝对 URL
 - 外域资源（typekit 字体、cal.com、GitHub、Discord）不镜像，保持官方
 
+## 终检清单（B14 执行）
+
+- [ ] docs/explanations/keygraph-platform aside 标题「曾遭入侵」→「遭到入侵」（与 how-to/ai-providers 同原文统一；W13 完成后改）
+- [ ] aside Note 两译统一复核（备注 ×4 多数派 / 注意 ×3 → 注意 改备注；W13/W14 页面完成后全站扫一遍）
+- [ ] 残留英文终扫：residue-check 全站 + 抽查改写前 diff
+- [ ] rewrite-base（前缀改写 + /demo → 官方 cal.com + sitemap/robots → 镜像 URL）
+- [ ] sync-check 全站（链接可解析/CJK/title（汉化版）标记/粗体残留）
+- [ ] serve.mjs 本地冒烟（首页/docs/对比页/pagefind 资源）
+- [ ] README 终态数字刷新
+
 ## 下一步
 
-B1 chrome 批次：产出 pairs/chrome.json（125 串）+ pairs/chrome-js.json（自家 JS 文案），应用到全站 66 页 + public JS。
+W13（explanations 后 5）与 W14（keygraph-cli + security 2 + aside 修正 3 处）进行中；完成后 B14 终检 → B15 阶段 C 五处同步。

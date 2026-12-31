@@ -1,0 +1,230 @@
+[
+ {
+  "s": "Shannon Pro and 企业版 | Shannon 文档",
+  "cn": "Shannon Pro 与 Enterprise（汉化版）| Shannon 文档"
+ },
+ {
+  "s": "content=\"Shannon Pro and 企业版\"",
+  "cn": "content=\"Shannon Pro 与 Enterprise\""
+ },
+ {
+  "s": "content=\"Shannon Pro and 企业版, continuous pentesting and AppSec powered by an enhanced, enterprise-grade version of the Shannon engine.\"",
+  "cn": "content=\"Shannon Pro 与 Enterprise：由增强的企业级 Shannon 引擎驱动的持续渗透测试与 AppSec。\""
+ },
+ {
+  "s": "Shannon Pro and 企业版",
+  "cn": "Shannon Pro 与 Enterprise"
+ },
+ {
+  "s": "Section titled “How it fits your pipeline”",
+  "cn": "小节 “如何融入你的流水线”"
+ },
+ {
+  "s": "Section titled “What is different technically”",
+  "cn": "小节 “技术上有何不同”"
+ },
+ {
+  "s": "Section titled “Static analysis on a code property graph”",
+  "cn": "小节 “基于代码属性图的静态分析”"
+ },
+ {
+  "s": "Section titled “Business-logic invariants”",
+  "cn": "小节 “业务逻辑不变量”"
+ },
+ {
+  "s": "Section titled “Proof by exploitation”",
+  "cn": "小节 “以利用为证”"
+ },
+ {
+  "s": "Section titled “Findings”",
+  "cn": "小节 “发现项”"
+ },
+ {
+  "s": "Section titled “Fix and verify”",
+  "cn": "小节 “修复与验证”"
+ },
+ {
+  "s": "Section titled “Deployment and access control”",
+  "cn": "小节 “部署与访问控制”"
+ },
+ {
+  "s": "Section titled “Talk to Keygraph”",
+  "cn": "小节 “联系 Keygraph”"
+ },
+ {
+  "s": "How it fits your pipeline",
+  "cn": "如何融入你的流水线"
+ },
+ {
+  "s": "What is different technically",
+  "cn": "技术上有何不同"
+ },
+ {
+  "s": "Static analysis on a code property graph",
+  "cn": "基于代码属性图的静态分析"
+ },
+ {
+  "s": "Business-logic invariants",
+  "cn": "业务逻辑不变量"
+ },
+ {
+  "s": "Proof by exploitation",
+  "cn": "以利用为证"
+ },
+ {
+  "s": "Findings",
+  "cn": "发现项"
+ },
+ {
+  "s": "Fix and verify",
+  "cn": "修复与验证"
+ },
+ {
+  "s": "Deployment and access control",
+  "cn": "部署与访问控制"
+ },
+ {
+  "s": "Talk to Keygraph",
+  "cn": "联系 Keygraph"
+ },
+ {
+  "s": "Shannon is an open-source pentester. It reads your source, maps routes and data flows, runs real attacks against a live target, and writes PDF and SARIF reports. It runs locally, in CI, or air-gapped with your own model. Shannon is a complete pentester, not a trial edition.",
+  "cn": "Shannon 是一款开源渗透测试工具。它读取你的源码，梳理路由与数据流，对运行中的目标发起真实攻击，并输出 PDF 与 SARIF 报告。它可以在本地、CI 或用你自己的模型物理隔离（air-gapped）运行。Shannon 是完整的渗透测试工具，不是试用版。"
+ },
+ {
+  "s": "Pro and 企业版 are Keygraph’s commercial editions. They are built on an enhanced, enterprise-grade version of the Shannon engine, run continuously across hundreds of repositories, and add what a security team needs around it: black-box pentesting that needs no source code, audit-depth static analysis on a parsed code graph, business-logic testing, SCA and secrets scanning, one deduplicated record per vulnerability across scans and scanners, fix pull requests, fix verification, two-way Jira sync, and SSO, RBAC, and audit logs. They are for security teams that own vulnerability management across many engineering teams and need one place to triage, assign, fix, and verify.",
+  "cn": "Pro 与 Enterprise 是 Keygraph 的商业版本。它们构建在增强的企业级 Shannon 引擎之上，可持续运行于数百个仓库，并补齐安全团队所需的周边能力：无需源码的黑盒渗透测试、基于解析代码图的审计级静态分析、业务逻辑测试、SCA 与敏感信息扫描、跨扫描与跨扫描器的每漏洞一条去重记录、修复 PR、修复验证、Jira 双向同步，以及 SSO、RBAC 与审计日志。它们面向在多个工程团队之间负责漏洞管理、需要一个统一场所来分诊、指派、修复与验证的安全团队。"
+ },
+ {
+  "s": "The 社区计划 is Pro at no cost for organizations that qualify. Every module is included in Pro, 企业版, and the 社区计划. They differ in price, eligibility, hosting, and support. Current prices are at <a href=\"https://keygraph.io/pricing\">keygraph.io/pricing</a>.",
+  "cn": "社区计划为符合条件的组织免费提供 Pro 的能力。每个模块都包含在 Pro、Enterprise 与社区计划中。它们的差异在于价格、资格、托管方式与支持。当前价格见 <a href=\"https://keygraph.io/pricing\">keygraph.io/pricing</a>。"
+ },
+ {
+  "s": "Every edition is BYOK: you bring your own model key and pay your provider directly. Shannon runs from your machine or CI runner, so with Shannon, Keygraph never receives your source or your model traffic. The 社区计划 and Pro are cloud-hosted and managed by Keygraph, in a US or EU region. 企业版 deploys inside your cloud or data center, including fully air-gapped.",
+  "cn": "每个版本都是 BYOK：你自带模型密钥，直接向你的提供方付费。Shannon 从你的机器或 CI runner 运行，因此使用 Shannon 时，Keygraph 永远不会收到你的源码或模型流量。社区计划与 Pro 由 Keygraph 托管于美国或欧盟区域的云端。Enterprise 则部署在你的云或数据中心内，包括完全物理隔离（air-gapped）的部署。"
+ },
+ {
+  "s": "No source code? Use the <a href=\"https://keygraph.io/agentic-blackbox-pentester\">黑盒渗透测试</a>. For a side-by-side table, see <a href=\"/docs/explanations/editions/\">Editions</a>.",
+  "cn": "没有源码？请使用<a href=\"https://keygraph.io/agentic-blackbox-pentester\">黑盒渗透测试</a>。并排对比表见<a href=\"/docs/explanations/editions/\">版本</a>。"
+ },
+ {
+  "s": "Scans run on pull requests, releases, and a schedule against repositories in GitHub, GitLab, Azure DevOps, or Bitbucket.",
+  "cn": "扫描可在 pull request、发布与计划任务上运行，针对 GitHub、GitLab、Azure DevOps 或 Bitbucket 中的仓库。"
+ },
+ {
+  "s": "Pipelines can gate on the <a href=\"/docs/reference/keygraph-cli/\">Keygraph CLI</a>’s exit code in any CI. The console’s <strong>Set up CI</strong> generates the snippet for GitHub Actions, GitLab CI, Bitbucket Pipelines, CircleCI, Buildkite, Azure DevOps, AWS CodeBuild, Jenkins, Drone CI, Woodpecker, Travis CI, and TeamCity, plus a generic shell script for any other runner. Once you set the policy to enforce, critical and high findings from SAST, SCA, secrets scans, and pentests fail the build. The default is warn-only.",
+  "cn": "在任何 CI 中，流水线都可以按 <a href=\"/docs/reference/keygraph-cli/\">Keygraph CLI</a> 的退出码设卡。控制台的 <strong>Set up CI</strong> 会为 GitHub Actions、GitLab CI、Bitbucket Pipelines、CircleCI、Buildkite、Azure DevOps、AWS CodeBuild、Jenkins、Drone CI、Woodpecker、Travis CI 与 TeamCity 生成代码片段，并为其他任何 runner 提供通用 shell 脚本。一旦把策略设为强制（enforce），来自 SAST、SCA、敏感信息扫描与渗透测试的 critical 和 high 发现项就会让构建失败。默认仅告警。"
+ },
+ {
+  "s": "Findings from every scanner and every run land as one record per vulnerability per repository, with an owner and an SLA. The same finding across ten runs is one record, not ten alerts.",
+  "cn": "来自每个扫描器与每次运行的发现项，按每个仓库每个漏洞归并为一条记录，并带有负责人与 SLA。同一发现项在十次运行中只是一条记录，而不是十条告警。"
+ },
+ {
+  "s": "From a finding, Keygraph opens a fix pull request into your normal review flow, for a developer to review and apply.",
+  "cn": "Keygraph 会从发现项出发，向你的正常评审流程提交修复 PR，由开发者评审并应用。"
+ },
+ {
+  "s": "Verification confirms the fix against the changed code and the original exploit. No full rescan is required.",
+  "cn": "验证会对照改动后的代码与原始漏洞利用来确认修复效果，无需完整重扫。"
+ },
+ {
+  "s": "Shannon’s code analysis is sized to finish inside a CI run: agents read the repository, map the attack surface, and hand candidates to the pentester. Pro and 企业版 are built for depth instead. They first parse each repository into a persistent code property graph, then run an analysis harness adapted to query the graph rather than read files. The harness decomposes the application into risk, taint-flow, framework, and specialist tasks, and supports audit workflows that run longer than typical CI job windows.",
+  "cn": "Shannon 的代码分析以在单次 CI 运行内完成为目标：智能体读取仓库、梳理攻击面，并把候选问题交给渗透测试引擎。Pro 与 Enterprise 则为深度而构建。它们先把每个仓库解析为持久的代码属性图，再运行适配为查询该图而非逐个读文件的分析框架。该框架把应用分解为风险、污点流、框架与专项任务，并支持运行时长超过典型 CI 任务窗口的审计工作流。"
+ },
+ {
+  "s": "On the graph, they perform:",
+  "cn": "在这张图上，它们执行："
+ },
+ {
+  "s": "Interprocedural taint tracking across functions, files, fields, containers, and framework request lifecycles.",
+  "cn": "跨函数、文件、字段、容器与框架请求生命周期的过程间污点跟踪。"
+ },
+ {
+  "s": "Source, sink, and sanitizer modeling that records where validation, encoding, or authorization changes a path.",
+  "cn": "对 source、sink 与 sanitizer 建模，记录验证、编码或授权在何处改变路径。"
+ },
+ {
+  "s": "Cross-repository modeling of services, entry points, and trust boundaries.",
+  "cn": "跨仓库建模服务、入口点与信任边界。"
+ },
+ {
+  "s": "Semantic deduplication of variants of the same defect, and exploit-chain analysis for combinations with higher impact than any single issue.",
+  "cn": "对同一缺陷的各变体做语义去重，并进行漏洞利用链分析，识别影响高于任何单一问题的组合。"
+ },
+ {
+  "s": "Multiple review passes per candidate, checking each claim against the graph and the available deployment and configuration context. Candidates that cannot be substantiated are not reported.",
+  "cn": "每个候选问题经过多轮审查，将每项论断对照代码图与可得的部署和配置上下文加以核验。无法证实的候选问题不予报告。"
+ },
+ {
+  "s": "Shannon focuses on injection, XSS, SSRF, and broken authentication and authorization. Pro and 企业版 add testing for bugs that do not fit a vulnerability class: they derive invariants the application is supposed to hold (tenant isolation, workflow ordering, approval limits, balance conservation, state transitions) and test them against the running application.",
+  "cn": "Shannon 聚焦注入、XSS、SSRF 以及认证与授权失效。Pro 与 Enterprise 新增对不落入漏洞类别的缺陷的测试：它们推导应用理应满足的不变量（租户隔离、工作流顺序、审批限额、余额守恒、状态迁移），并对照运行中的应用加以测试。"
+ },
+ {
+  "s": "The pentesting engine is an enhanced, enterprise-grade version of the Shannon engine, built on the same methodology and the same rule: a pentest finding requires a working exploit. No exploit, no finding. Pro and 企业版 store the exploit and replay it later to verify the fix.",
+  "cn": "该渗透测试引擎是 Shannon 引擎的增强企业级版本，遵循相同的方法论与同一条规则：渗透测试发现项必须有可运行的漏洞利用。没有漏洞利用，就没有发现项。Pro 与 Enterprise 会保存漏洞利用，并在稍后回放以验证修复。"
+ },
+ {
+  "s": "The 黑盒渗透测试 applies the same rule without source access. It attacks the running application from the outside with a real browser and terminal, and it can take up to 4 login credentials (Google OAuth, GitHub, or custom auth) to test privilege escalation and IDOR across roles.",
+  "cn": "<a href=\"https://keygraph.io/agentic-blackbox-pentester\">黑盒渗透测试</a>在不接触源码的情况下适用同一条规则。它用真实浏览器与终端从外部攻击运行中的应用，最多可使用 4 组登录凭据（Google OAuth、GitHub 或自定义认证）来测试跨角色的权限提升与 IDOR。"
+ },
+ {
+  "s": "SCA prioritizes vulnerable dependencies that application code actually reaches. Secrets scanning covers current source and repository history.",
+  "cn": "SCA 会优先处理应用代码实际可达的存在漏洞的依赖。敏感信息扫描覆盖当前源码与仓库历史。"
+ },
+ {
+  "s": "Shannon hands you a report per scan. Pro and 企业版 deduplicate across runs and across scanners, deterministically and semantically, into one record per vulnerability per repository. Each record carries evidence, source location, severity, scan history, status, owner, resolution, and last-verified state. This is included in the 社区计划, Pro, and 企业版.",
+  "cn": "Shannon 为你提供每次扫描一份的报告。Pro 与 Enterprise 则跨运行、跨扫描器，以确定性方式与语义方式进行去重，归并为每个仓库每个漏洞一条记录。每条记录都带有证据、源码位置、严重级别、扫描历史、状态、负责人、处理结果与最后验证状态。社区计划、Pro 与 Enterprise 均包含此能力。"
+ },
+ {
+  "s": "Workflows cover assignment, triage, false-positive and risk-acceptance decisions, and SLA policies with escalation and aging. A resolved finding that reappears in a later scan reopens automatically. Dashboards report open risk, coverage, new versus resolved, SLA compliance, and MTTR, exportable as evidence for customers and auditors. Findings sync both ways with Jira.",
+  "cn": "工作流覆盖指派、分诊、误报与风险接受决策，以及带升级与时效的 SLA 策略。已解决的发现项若在后续扫描中再次出现，会自动重新打开。仪表板报告未决风险、覆盖面、新增与已解决对比、SLA 达成率与 MTTR，并可导出作为面向客户与审计方的证据。发现项与 Jira 双向同步。"
+ },
+ {
+  "s": "Findings still require human review. The extra review passes in Pro and 企业版 reduce weakly supported findings, but they do not eliminate them.",
+  "cn": "发现项仍需人工审查。Pro 与 Enterprise 中的额外审查环节能减少依据不足的发现项，但无法将其完全消除。"
+ },
+ {
+  "s": "From a finding, Keygraph opens a pull request with a proposed fix scoped to that finding. A developer reviews and applies it through your normal review flow. Keygraph never commits to a protected branch.",
+  "cn": "Keygraph 会从发现项出发，提交一个仅针对该发现项的修复建议 PR。开发者通过你们的正常评审流程评审并应用。Keygraph 绝不向受保护分支提交代码。"
+ },
+ {
+  "s": "Verification re-analyzes the changed code and, for pentest findings, replays the original exploit against the patched target. The verdict comes from deterministic checks plus a review pass, without rerunning the full scan.",
+  "cn": "验证会重新分析改动后的代码；对渗透测试发现项，还会对照打过补丁的目标回放原始漏洞利用。结论来自确定性检查加上一轮审查，无需重跑完整扫描。"
+ },
+ {
+  "s": "The 社区计划 and Pro are cloud-hosted and managed by Keygraph on AWS, with regional isolation in a US or EU region. Scans run in isolated, single-use containers that clone your repository and are destroyed when the scan ends. The full source tree is never persisted. Scan results keep only the code fragments needed to render findings, deduplicate results, and propose fixes, encrypted at rest. Keygraph’s LLM gateway also logs model prompts and responses, kept in your region and deleted after 45 days. See <a href=\"https://keygraph.io/code-security-posture\">Code security posture</a> for the full controls.",
+  "cn": "社区计划与 Pro 由 Keygraph 托管并管理在 AWS 上，按美国或欧盟区域做区域隔离。扫描在隔离的一次性容器中运行，这些容器克隆你的仓库并在扫描结束后销毁。完整源码树绝不持久保存。扫描结果只保留渲染发现项、去重结果与提出修复所需的代码片段，并静态加密存储。Keygraph 的 LLM 网关也会记录模型提示与响应，保存在你所在区域，并在 45 天后删除。完整控制措施见 <a href=\"https://keygraph.io/code-security-posture\">代码安全态势</a>。"
+ },
+ {
+  "s": "企业版 deploys entirely inside your AWS, GCP, Azure, or on-premises environment, including networks with no internet egress. There is no Keygraph-operated control plane. Customer-hosted services and stored platform data remain inside your environment for the life of the deployment.",
+  "cn": "Enterprise 完整部署在你的 AWS、GCP、Azure 或本地环境中，包括没有任何互联网出口的网络。不存在由 Keygraph 运营的控制平面。客户托管的服务与存储的平台数据在整个部署生命周期内都留在你的环境中。"
+ },
+ {
+  "s": "Model access is BYOK and bring-your-own-model in every edition. Route workloads to Anthropic, OpenAI, or Bedrock, a private cloud endpoint, your own gateway with your routing and policy applied, or local models on vLLM or Ollama. In 企业版 deployments, model requests never touch Keygraph’s infrastructure: they leave your environment only to reach the endpoint you configure, and a local model supports a fully disconnected deployment.",
+  "cn": "每个版本都支持 BYOK 与自带模型。可以把工作负载路由到 Anthropic、OpenAI 或 Bedrock、私有云端点、套用你自己的路由与策略的自建网关，或 vLLM / Ollama 上的本地模型。在 Enterprise 部署中，模型请求绝不经过 Keygraph 的基础设施：它们只在访问你所配置端点时离开你的环境，而本地模型可支持完全断网的部署。"
+ },
+ {
+  "s": "aria-label=\"LiteLLM 1.107.0 was compromised\"",
+  "cn": "aria-label=\"LiteLLM 1.107.0 曾遭入侵\""
+ },
+ {
+  "s": "LiteLLM 1.107.0 was compromised",
+  "cn": "LiteLLM 1.107.0 曾遭入侵"
+ },
+ {
+  "s": "LiteLLM 1.107.0 and four of its Docker tags shipped credential-stealing malware on 21 October 2026. Shannon and Keygraph don’t include LiteLLM. If you run a LiteLLM gateway, see the <a href=\"/docs/how-to/ai-providers/#custom-base-url\">security note</a> for the affected tags, the time windows, and what to rotate.",
+  "cn": "LiteLLM 1.107.0 及其四个 Docker 标签于 2026 年 10 月 21 日分发了窃取凭据的恶意软件。Shannon 与 Keygraph 不包含 LiteLLM。如果你运行 LiteLLM 网关，请参阅<a href=\"/docs/how-to/ai-providers/#custom-base-url\">安全说明</a>了解受影响的标签、时间窗口与需要轮换的内容。"
+ },
+ {
+  "s": "Access control, in the 社区计划, Pro, and 企业版: SAML/OIDC SSO, SCIM, roles with repository-scoped visibility (RBAC, plus attribute and relationship rules where needed), a full audit log, and scoped API keys.",
+  "cn": "社区计划、Pro 与 Enterprise 中的访问控制：SAML/OIDC SSO、SCIM、带仓库级可见范围的角色（RBAC，并在需要时附加属性与关系规则）、完整审计日志，以及限定范围的 API 密钥。"
+ },
+ {
+  "s": "Keygraph maintains a SOC 2 Type II audit. The report is available to customers under NDA.",
+  "cn": "Keygraph 持有 SOC 2 Type II 审计。报告可在签署 NDA 后向客户提供。"
+ },
+ {
+  "s": "Visit <a href=\"https://keygraph.io\">keygraph.io</a>, see <a href=\"https://keygraph.io/pricing\">pricing</a>, apply to the <a href=\"https://keygraph.io/community-program\">社区计划</a>, book a <a href=\"/demo?to=https%3A%2F%2Fcal.com%2Fteam%2Fkeygraph%2Fkeygraph-technical-demo\">demo</a>, or email <a href=\"mailto:shannon@keygraph.io\">shannon@keygraph.io</a>.",
+  "cn": "访问 <a href=\"https://keygraph.io\">keygraph.io</a>、查看<a href=\"https://keygraph.io/pricing\">价格</a>、申请<a href=\"https://keygraph.io/community-program\">社区计划</a>、预约<a href=\"/demo?to=https%3A%2F%2Fcal.com%2Fteam%2Fkeygraph%2Fkeygraph-technical-demo\">演示</a>，或发送邮件至 <a href=\"mailto:shannon@keygraph.io\">shannon@keygraph.io</a>。"
+ }
+]
