@@ -1,0 +1,102 @@
+[
+ {
+  "s": "content=\"安全 Clarification: CVE-2026-29023 (Shannon / Keygraph)\"",
+  "cn": "content=\"安全澄清说明：CVE-2026-29023（Shannon / Keygraph）\""
+ },
+ {
+  "s": "content=\"CVE-2026-29023 flagged a local Docker routing token in retired Shannon v1, not a real API key. Migrated to Pi; Shannon Pro and 企业版 unaffected.\"",
+  "cn": "content=\"CVE-2026-29023 标记的是已退役 Shannon v1 中的一个本地 Docker 路由令牌，不是真正的 API 密钥。现已迁移到 Pi；Shannon Pro 与 Enterprise 不受影响。\""
+ },
+ {
+  "s": "<title>CVE-2026-29023: 安全 Clarification for Shannon & Keygraph</title>",
+  "cn": "<title>CVE-2026-29023：Shannon 与 Keygraph 安全澄清说明（汉化版）</title>"
+ },
+ {
+  "s": " <a href=\"#summary\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">Summary</span> </a>  ",
+  "cn": " <a href=\"#summary\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">概述</span> </a>  "
+ },
+ {
+  "s": " <a href=\"#architectural-context\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">Architectural Context</span> </a>  ",
+  "cn": " <a href=\"#architectural-context\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">架构背景</span> </a>  "
+ },
+ {
+  "s": " <a href=\"#resolution--current-architecture\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">Resolution &amp; Current Architecture</span> </a>  ",
+  "cn": " <a href=\"#resolution--current-architecture\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">解决方案与现有架构</span> </a>  "
+ },
+ {
+  "s": "安全 Clarification: CVE-2026-29023 (Shannon / Keygraph)",
+  "cn": "安全澄清说明：CVE-2026-29023（Shannon / Keygraph）"
+ },
+ {
+  "s": "Summary",
+  "cn": "概述"
+ },
+ {
+  "s": "Section titled “Summary”",
+  "cn": "小节 “概述”"
+ },
+ {
+  "s": "Architectural Context",
+  "cn": "架构背景"
+ },
+ {
+  "s": "Section titled “Architectural Context”",
+  "cn": "小节 “架构背景”"
+ },
+ {
+  "s": "Resolution &#x26; Current Architecture",
+  "cn": "解决方案与现有架构"
+ },
+ {
+  "s": "Section titled “Resolution &#x26; Current Architecture”",
+  "cn": "小节 “解决方案与现有架构”"
+ },
+ {
+  "s": "aria-label=\"Status\"",
+  "cn": "aria-label=\"状态\""
+ },
+ {
+  "s": "</svg>Status</p>",
+  "cn": "</svg>状态</p>"
+ },
+ {
+  "s": "Addressed (<a href=\"https://github.com/KeygraphHQ/shannon/commit/023cc95\">023cc95</a>) &#x26; Obsolete (Migrated to Pi) · Shannon Pro and 企业版 Unaffected",
+  "cn": "已处理（<a href=\"https://github.com/KeygraphHQ/shannon/commit/023cc95\">023cc95</a>），且已废弃（已迁移到 Pi）· Shannon Pro 与 Enterprise 不受影响"
+ },
+ {
+  "s": "CVE-2026-29023 mistakenly flags a static placeholder string (",
+  "cn": "CVE-2026-29023 把一个静态占位符字符串（"
+ },
+ {
+  "s": ") in an earlier version of the open-source Shannon v1 repository as a hardcoded API credential.",
+  "cn": "）误报成了硬编码的 API 凭据，而它其实出现在开源 Shannon v1 仓库的更早版本中。"
+ },
+ {
+  "s": "Open-source Shannon is a locally executed CLI tool rather than a publicly exposed network service. Shannon v1 was built on the Claude Agent SDK, which natively supported only Claude Code and Anthropic models. To enable optional multi-model experimentation (",
+  "cn": "开源 Shannon 是一个在本地执行的 CLI 工具，而不是暴露在公网上的网络服务。Shannon v1 构建在 Claude Agent SDK 之上，而后者原生只支持 Claude Code 与 Anthropic 模型。为了支持可选的多模型实验（"
+ },
+ {
+  "s": "), Shannon v1 included ",
+  "cn": "），Shannon v1 引入了 "
+ },
+ {
+  "s": ", a local proxy that required a configured placeholder token to route requests between containers on the user’s isolated local Docker network. As clarified in our GitHub issue discussion, ",
+  "cn": "——一个本地代理，它需要一个配置好的占位符令牌，才能在用户隔离的本地 Docker 网络上的容器之间路由请求。正如我们在 GitHub issue 讨论中所澄清的，"
+ },
+ {
+  "s": " served strictly as that internal routing token and was never a security-bearing credential. All real LLM provider API keys (Anthropic, OpenAI, etc.) were loaded separately from user-managed ",
+  "cn": " 严格来说只是那个内部路由令牌，从来不是承担安全职能的凭据。所有真实的 LLM 提供方 API 密钥（Anthropic、OpenAI 等）都是单独从用户自管的 "
+ },
+ {
+  "s": " files.",
+  "cn": " 文件中加载的。"
+ },
+ {
+  "s": "The configuration in Shannon v1 was updated in commit <a href=\"https://github.com/KeygraphHQ/shannon/commit/023cc95\">023cc95</a> (<a href=\"https://github.com/KeygraphHQ/shannon/pull/224\">PR #224</a>). Since then, we have migrated to Pi, giving Shannon native support across all LLM providers and a truly model-agnostic architecture. Because ",
+  "cn": "Shannon v1 的这一配置已在提交 <a href=\"https://github.com/KeygraphHQ/shannon/commit/023cc95\">023cc95</a>（<a href=\"https://github.com/KeygraphHQ/shannon/pull/224\">PR #224</a>）中更新。此后我们迁移到了 Pi，让 Shannon 对所有 LLM 提供方获得原生支持，并成为真正与模型无关的架构。由于 "
+ },
+ {
+  "s": " is no longer needed or present in the codebase, this configuration is completely obsolete. No real credentials were ever exposed, and Shannon Pro and 企业版 have never been affected.",
+  "cn": " 已不再需要、也已从代码库中移除，这套配置已完全废弃。从未有任何真实凭据暴露，Shannon Pro 与 Enterprise 也从未受到影响。"
+ }
+]
