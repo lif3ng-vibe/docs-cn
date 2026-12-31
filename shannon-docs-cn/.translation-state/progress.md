@@ -35,7 +35,7 @@
 | B12 | docs：explanations 前 5 页（W12） | 5 | ✅ 3d95dbea1 |
 | B13 | docs：explanations 后 5 页（W13） | 5 | ✅ e93d4f785 |
 | B14 | 收尾：终检清单全项 + aside 统一 + Copy/Section titled 清零 + rewrite-base（9273+132 处改写）+ sync-check 66 页全绿 + 冒烟 7 URL 全 200 | 66 | ✅ 本批 |
-| B15 | 阶段 C：五处同步（sites.json/deploy-pages.yml/README×3/gen-index）+ merge master | - | ⬜ |
+| B15 | 阶段 C：五处同步（sites.json 50 站/deploy-pages.yml 纯拷贝段/README×3/gen-index 45+5）+ merge origin/master（无冲突） | - | ✅ 61e57a47f（merge 见收官提交） |
 
 ## 翻译单元账本
 
@@ -52,16 +52,16 @@
 - /demo（302 → cal.com 预约页）改写为官方绝对 URL
 - 外域资源（typekit 字体、cal.com、GitHub、Discord）不镜像，保持官方
 
-## 终检清单（B14 执行）
+## 终检清单（B14 已全项完成 ✅）
 
-- [ ] docs/explanations/keygraph-platform aside 标题「曾遭入侵」→「遭到入侵」（与 how-to/ai-providers 同原文统一；W13 完成后改）
-- [ ] aside Note 两译统一复核（备注 ×4 多数派 / 注意 ×3 → 注意 改备注；W13/W14 页面完成后全站扫一遍）
-- [ ] 残留英文终扫：residue-check 全站 + 抽查改写前 diff
-- [ ] rewrite-base（前缀改写 + /demo → 官方 cal.com + sitemap/robots → 镜像 URL）
-- [ ] sync-check 全站（链接可解析/CJK/title（汉化版）标记/粗体残留）
-- [ ] serve.mjs 本地冒烟（首页/docs/对比页/pagefind 资源）
-- [ ] README 终态数字刷新
+- [x] docs/explanations/keygraph-platform aside「曾遭入侵」→「遭到入侵」✅ e93d4f785
+- [x] aside Note 统一「备注」（B14 补 3 处）✅ 864350515
+- [x] 纯英文行终扫：仅剩代码块/引文标题/专名清单等刻意保留项 ✅
+- [x] rewrite-base：base 9273 + demo 202 + sitemap 3 + root 132 + wellknown 1 ✅
+- [x] sync-check 66 页 ALL PASS ✅
+- [x] serve 冒烟 7 URL 全 200、内链前缀正确、CJK、demo 指官方 ✅
+- [x] README 终态（hub 收录表/结构树/访问地址 + 项目 README 快照口径）✅ 61e57a47f
 
-## 下一步
+## 下一步（收官）
 
-W13（explanations 后 5）与 W14（keygraph-cli + security 2 + aside 修正 3 处）进行中；完成后 B14 终检 → B15 阶段 C 五处同步。
+全部批次完成：66/66 页翻译 + chrome/JS 文案 + 终检全绿 + 阶段 C 五处同步 + master 合并。STATUS=done，workflow 自动合并 master 并部署 Pages（auto 模式）。部署后访问：/docs-cn/shannon/
