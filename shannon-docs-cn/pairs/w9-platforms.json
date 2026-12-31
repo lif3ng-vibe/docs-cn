@@ -1,0 +1,154 @@
+[
+ {
+  "s": "平台s & Networking | Shannon 文档",
+  "cn": "平台与网络（汉化版）| Shannon 文档"
+ },
+ {
+  "s": "content=\"平台-specific notes for Windows, Linux, and macOS, plus Docker networking behavior.\"",
+  "cn": "content=\"Windows、Linux 与 macOS 的平台相关说明，以及 Docker 网络行为。\""
+ },
+ {
+  "s": " <a href=\"#ensure-wsl2\" class=\"astro-gnoq344e\" style=\"--depth: 1;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 1;\">Ensure WSL2</span> </a>  ",
+  "cn": " <a href=\"#ensure-wsl2\" class=\"astro-gnoq344e\" style=\"--depth: 1;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 1;\">确保 WSL2</span> </a>  "
+ },
+ {
+  "s": " <a href=\"#testing-local-applications\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">Testing local applications</span> </a>  ",
+  "cn": " <a href=\"#testing-local-applications\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">测试本地应用</span> </a>  "
+ },
+ {
+  "s": " <a href=\"#custom-hostnames\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">Custom hostnames</span> </a>  ",
+  "cn": " <a href=\"#custom-hostnames\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">自定义主机名</span> </a>  "
+ },
+ {
+  "s": "This guide covers platform-specific notes and Docker networking behavior.",
+  "cn": "本指南介绍平台相关说明与 Docker 网络行为。"
+ },
+ {
+  "s": "Section titled “Windows”",
+  "cn": "小节 “Windows”"
+ },
+ {
+  "s": "Shannon on Windows is supported through WSL2. Native Windows, including Git Bash, is not supported: the CLI refuses to start there and points you to this guide. WSL2 is unaffected.",
+  "cn": "Shannon 在 Windows 上通过 WSL2 提供支持。原生 Windows（包括 Git Bash）不受支持：CLI 会拒绝在该环境启动并指引你到本指南。WSL2 不受影响。"
+ },
+ {
+  "s": "Ensure WSL2",
+  "cn": "确保 WSL2"
+ },
+ {
+  "s": "Section titled “Ensure WSL2”",
+  "cn": "小节 “确保 WSL2”"
+ },
+ {
+  "s": "Install Docker Desktop on Windows and enable the WSL2 backend under <strong>Settings > General > Use the WSL 2 based engine</strong>.",
+  "cn": "在 Windows 上安装 Docker Desktop，并在<strong>Settings > General > Use the WSL 2 based engine</strong> 下启用 WSL2 后端。"
+ },
+ {
+  "s": "Run Shannon inside WSL:",
+  "cn": "在 WSL 内运行 Shannon："
+ },
+ {
+  "s": " <a role=\"tab\" href=\"#tab-panel-94\" id=\"tab-94\" aria-selected=\"true\" tabindex=\"0\" class=\"astro-esqgolmp\">  npx (recommended) </a> ",
+  "cn": " <a role=\"tab\" href=\"#tab-panel-94\" id=\"tab-94\" aria-selected=\"true\" tabindex=\"0\" class=\"astro-esqgolmp\">  npx（推荐） </a> "
+ },
+ {
+  "s": " <a role=\"tab\" href=\"#tab-panel-95\" id=\"tab-95\" aria-selected=\"false\" tabindex=\"-1\" class=\"astro-esqgolmp\">  Build from source </a> ",
+  "cn": " <a role=\"tab\" href=\"#tab-panel-95\" id=\"tab-95\" aria-selected=\"false\" tabindex=\"-1\" class=\"astro-esqgolmp\">  源码构建 </a> "
+ },
+ {
+  "s": "To open the Temporal Web UI, navigate to ",
+  "cn": "要在 Windows 浏览器中打开 Temporal Web UI，请访问 "
+ },
+ {
+  "s": " in your Windows browser. Shannon publishes the UI on the loopback address only, so use ",
+  "cn": "。Shannon 只在回环地址上发布该 UI，所以请使用 "
+ },
+ {
+  "s": " rather than your WSL IP address.",
+  "cn": " 而不是你的 WSL IP 地址。"
+ },
+ {
+  "s": "aria-label=\"Note\"",
+  "cn": "aria-label=\"备注\""
+ },
+ {
+  "s": "Note",
+  "cn": "备注"
+ },
+ {
+  "s": "Windows Defender may flag exploit code in reports as false positives. Add an exclusion for the Shannon directory or use Docker/WSL2 isolation.",
+  "cn": "Windows Defender 可能会把报告中的漏洞利用代码标记为误报。为 Shannon 目录添加排除项，或使用 Docker/WSL2 隔离。"
+ },
+ {
+  "s": "Section titled “Linux”",
+  "cn": "小节 “Linux”"
+ },
+ {
+  "s": "Linux works with native Docker. Depending on your Docker setup, you may need ",
+  "cn": "Linux 使用原生 Docker 即可。取决于你的 Docker 设置，可能需要 "
+ },
+ {
+  "s": ". If output files have permission issues, ensure your user has access to the Docker socket and workspace directory.",
+  "cn": "。如果输出文件有权限问题，请确保你的用户能访问 Docker socket 与工作区目录。"
+ },
+ {
+  "s": "Section titled “macOS”",
+  "cn": "小节 “macOS”"
+ },
+ {
+  "s": "macOS works with Docker Desktop installed.",
+  "cn": "macOS 装有 Docker Desktop 即可使用。"
+ },
+ {
+  "s": "Testing local applications",
+  "cn": "测试本地应用"
+ },
+ {
+  "s": "Section titled “Testing local applications”",
+  "cn": "小节 “测试本地应用”"
+ },
+ {
+  "s": "Docker containers cannot reach ",
+  "cn": "Docker 容器无法访问 "
+ },
+ {
+  "s": " on your host machine. Use ",
+  "cn": "（你主机上的）。请改用 "
+ },
+ {
+  "s": " instead. The same applies to a <a href=\"/docs/how-to/ai-providers/#local-and-self-hosted-models\">local model server</a> such as Ollama, LM Studio, or vLLM:",
+  "cn": "。像 Ollama、LM Studio 或 vLLM 这样的<a href=\"/docs/how-to/ai-providers/#local-and-self-hosted-models\">本地模型服务器</a>也一样："
+ },
+ {
+  "s": " <a role=\"tab\" href=\"#tab-panel-96\" id=\"tab-96\" aria-selected=\"true\" tabindex=\"0\" class=\"astro-esqgolmp\">  npx (recommended) </a> ",
+  "cn": " <a role=\"tab\" href=\"#tab-panel-96\" id=\"tab-96\" aria-selected=\"true\" tabindex=\"0\" class=\"astro-esqgolmp\">  npx（推荐） </a> "
+ },
+ {
+  "s": " <a role=\"tab\" href=\"#tab-panel-97\" id=\"tab-97\" aria-selected=\"false\" tabindex=\"-1\" class=\"astro-esqgolmp\">  Build from source </a> ",
+  "cn": " <a role=\"tab\" href=\"#tab-panel-97\" id=\"tab-97\" aria-selected=\"false\" tabindex=\"-1\" class=\"astro-esqgolmp\">  源码构建 </a> "
+ },
+ {
+  "s": "Custom hostnames",
+  "cn": "自定义主机名"
+ },
+ {
+  "s": "Section titled “Custom hostnames”",
+  "cn": "小节 “自定义主机名”"
+ },
+ {
+  "s": "If your local stack uses custom hostnames mapped in ",
+  "cn": "如果你的本地环境使用映射在 "
+ },
+ {
+  "s": ", Shannon forwards those entries into the worker container at scan start.",
+  "cn": " 中的自定义主机名，Shannon 会在扫描开始时把这些条目转发进 worker 容器。"
+ },
+ {
+  "s": "To disable forwarding:",
+  "cn": "要禁用转发："
+ },
+ {
+  "s": "In source-build mode, you can also add this to ",
+  "cn": "源码构建模式下，也可以把它加进 "
+ }
+]

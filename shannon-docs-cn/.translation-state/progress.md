@@ -29,7 +29,7 @@
 | B6 | 营销：4 个 keygraph-vs-* 对比页 | 4 | ⬜ |
 | B7 | blog：索引 + 4 篇博文 | 5 | ⬜ |
 | B8 | docs：docs/ 索引 + tutorials 4 页 | 5 | ⬜ |
-| B9 | docs：how-to 前 6 页 | 6 | ⬜ |
+| B9 | docs：how-to 前 6 页（W9 波次：howto-index/configuration/source-build/authenticated-testing/check-login/platforms） | 6 | ✅ 692a24973+01254d1a5（第6页随下批提交） |
 | B10 | docs：how-to 后 7 页 | 7 | ⬜ |
 | B11 | docs：reference 5 + security 2 | 7 | ⬜ |
 | B12 | docs：explanations 前 5 页 | 5 | ⬜ |
