@@ -1,4 +1,4 @@
-/* GitHub Advanced Security hero: no matter where the code lives. A rail yard
+/* GitHub Advanced 安全 hero: no matter where the code lives. A rail yard
    from straight above. Tracks come in from every side of the left of the
    frame, pass over and under one another, and join one by one on parabolas
    until a single main line is left, and that line ends on the proof. Trains
@@ -106,7 +106,7 @@ KG.scene('.kh-yard', function (s) {
   };
 });
 
-/* GitHub Advanced Security closing: prediction against proof. Balls drop
+/* GitHub Advanced 安全 closing: prediction against proof. Balls drop
    through a triangle of pegs and fill the curve everyone predicted, as they
    always do. One of them goes the same way at every peg and lands far outside
    the curve, and its whole path is kept, because that is the one worth

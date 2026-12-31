@@ -1,4 +1,4 @@
-/* The GitHub Advanced Security comparison's own drawings, between the hero and
+/* The GitHub Advanced 安全 comparison's own drawings, between the hero and
    the closing. Black and white, hairlines, every one built around where its
    words stand. */
 (function () {
@@ -32,7 +32,7 @@
         u = clamp(W / 1512, 0.62, 1.35); var tb = p.b + 44, tr = Math.max(h2.r, p.r) + 44, low = y0 - tb, high = sm || W - tr < 300 ? low : Math.max(low, y0 - 150), ub = Math.max(u, sm ? 0.7 : 0.82);
         var big = Math.max(1, u); function env(x) { return lerp(low, high, step(x, tr, tr + 160 * u)); }
         /* The five that have names, from GitHub to the running app. */
-        var at = [0.085, 0.3, 0.5, 0.7, 0.905].map(function (a) { return box.x + a * box.w; }), T5 = [['step', 128, 0.94], ['slant', 96, 0.7], ['dome', 104, 0.86], ['flat', 138, 0.66], ['tall', 168, 1]], NM = ['GitHub', 'GitLab', 'Bitbucket', 'Self-hosted SCMs', 'The running app'];
+        var at = [0.085, 0.3, 0.5, 0.7, 0.905].map(function (a) { return box.x + a * box.w; }), T5 = [['step', 128, 0.94], ['slant', 96, 0.7], ['dome', 104, 0.86], ['flat', 138, 0.66], ['tall', 168, 1]], NM = ['GitHub', 'GitLab', 'Bitbucket', '自托管源码托管', '运行中的应用'];
         TW = at.map(function (c, i) { var q = T5[i]; return { c: Math.round(c), w: q[1] * u * (sm ? 0.8 : 1), h: env(c) * q[2] * (i === 3 && high > low ? 0.8 : 1), roof: q[0], lay: 3, id: i, px: [10, 9, 8, 11, 8][i] * big, py: Math.round([6, 7, 5, 8, 6][i] * big), duty: [0.74, 0.5, 0.58, 0.62, 0.62][i] }; }); git = TW[0].c;
         names = TW.map(function (t, i) { return { t: NM[i], c: t.c, i: i }; });
         /* The rest of the city, in three rows behind them. */

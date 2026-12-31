@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar class="astro-bguv2lll"> <head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Coverage | Shannon Docs</title><link rel="canonical" href="https://keygraph.io/docs/explanations/coverage-roadmap/"/><link rel="sitemap" href="/docs/sitemap-index.xml"/><script nonce="zy5TpPn7YpJ1X83Zmy3snDJB">(function(){function w(){document.querySelectorAll('.sl-markdown-content table').forEach(function(t){var p=t.parentElement;if(p&&p.classList.contains('table-scroll'))return;var d=document.createElement('div');d.className='table-scroll';t.replaceWith(d);d.appendChild(t);var h=[].map.call(t.querySelectorAll('thead th'),function(x){return [].map.call(x.childNodes,function(n){return n.textContent;}).join(' ').replace(/\s+/g,' ').trim();});t.querySelectorAll('tbody tr').forEach(function(r){[].forEach.call(r.children,function(c,i){if(i&&h[i])c.setAttribute('data-l',h[i]);});});});document.querySelectorAll('.sl-markdown-content :not(pre) > code').forEach(function(c){if(c.textContent.length<=(c.closest('td:first-child')?36:c.closest('td')?22:28))c.classList.add('kg-nb');});}if(document.readyState!=='loading')w();else document.addEventListener('DOMContentLoaded',w);document.addEventListener('astro:page-load',w);})();</script><link rel="shortcut icon" href="/docs/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v6.4.8"/><meta name="generator" content="Starlight v0.40.0"/><meta property="og:title" content="Coverage"/><meta property="og:type" content="article"/><meta property="og:url" content="https://keygraph.io/docs/explanations/coverage-roadmap/"/><meta property="og:locale" content="en"/><meta property="og:description" content="Shannon's current vulnerability coverage and reporting philosophy."/><meta property="og:site_name" content="Shannon Docs"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="Shannon's current vulnerability coverage and reporting philosophy."/><meta property="og:image" content="https://keygraph.io/public/og-image.png"/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta name="twitter:image" content="https://keygraph.io/public/og-image.png"/>  <script nonce="zy5TpPn7YpJ1X83Zmy3snDJB">
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar class="astro-bguv2lll"> <head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Coverage | Shannon 文档</title><link rel="canonical" href="https://keygraph.io/docs/explanations/coverage-roadmap/"/><link rel="sitemap" href="/docs/sitemap-index.xml"/><script nonce="zy5TpPn7YpJ1X83Zmy3snDJB">(function(){function w(){document.querySelectorAll('.sl-markdown-content table').forEach(function(t){var p=t.parentElement;if(p&&p.classList.contains('table-scroll'))return;var d=document.createElement('div');d.className='table-scroll';t.replaceWith(d);d.appendChild(t);var h=[].map.call(t.querySelectorAll('thead th'),function(x){return [].map.call(x.childNodes,function(n){return n.textContent;}).join(' ').replace(/\s+/g,' ').trim();});t.querySelectorAll('tbody tr').forEach(function(r){[].forEach.call(r.children,function(c,i){if(i&&h[i])c.setAttribute('data-l',h[i]);});});});document.querySelectorAll('.sl-markdown-content :not(pre) > code').forEach(function(c){if(c.textContent.length<=(c.closest('td:first-child')?36:c.closest('td')?22:28))c.classList.add('kg-nb');});}if(document.readyState!=='loading')w();else document.addEventListener('DOMContentLoaded',w);document.addEventListener('astro:page-load',w);})();</script><link rel="shortcut icon" href="/docs/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v6.4.8"/><meta name="generator" content="Starlight v0.40.0"/><meta property="og:title" content="Coverage"/><meta property="og:type" content="article"/><meta property="og:url" content="https://keygraph.io/docs/explanations/coverage-roadmap/"/><meta property="og:locale" content="en"/><meta property="og:description" content="Shannon's current vulnerability coverage and reporting philosophy."/><meta property="og:site_name" content="Shannon 文档"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="Shannon's current vulnerability coverage and reporting philosophy."/><meta property="og:image" content="https://keygraph.io/public/og-image.png"/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta name="twitter:image" content="https://keygraph.io/public/og-image.png"/>  <script nonce="zy5TpPn7YpJ1X83Zmy3snDJB">
   (function () {
     window.dataLayer = window.dataLayer || [];
     function gtag() { window.dataLayer.push(arguments); }
@@ -33,84 +33,78 @@
   })();
 </script>  <link rel="preconnect" href="https://use.typekit.net" crossorigin> <link rel="stylesheet" href="https://use.typekit.net/myc4max.css">  <link rel="stylesheet" href="/public/vendor/cookieconsent/cookieconsent.css"> <link rel="stylesheet" href="/public/cookie-consent.css?v=4"> <script defer src="/public/vendor/cookieconsent/cookieconsent.umd.js" nonce="zy5TpPn7YpJ1X83Zmy3snDJB"></script> <script defer src="/public/cookie-consent.js?v=3" nonce="zy5TpPn7YpJ1X83Zmy3snDJB"></script>  <link rel="stylesheet" href="/public/scenes/footer.css?v=21"> <link rel="stylesheet" href="/public/scenes/menu.css?v=5"> <link rel="stylesheet" href="/public/theme.css?v=4"> <script defer src="/public/scenes/core.js?v=12" nonce="zy5TpPn7YpJ1X83Zmy3snDJB"></script> <script defer src="/public/scenes/footer.js?v=7" nonce="zy5TpPn7YpJ1X83Zmy3snDJB"></script> <script defer src="/public/scenes/fold.js?v=2" nonce="zy5TpPn7YpJ1X83Zmy3snDJB"></script> <script defer src="/public/scenes/menu.js?v=5" nonce="zy5TpPn7YpJ1X83Zmy3snDJB"></script>  <script defer src="/public/plain-chat.js?v=12" nonce="zy5TpPn7YpJ1X83Zmy3snDJB"></script><script src="/public/theme.js?v=5" nonce="zy5TpPn7YpJ1X83Zmy3snDJB"></script> <script nonce="zy5TpPn7YpJ1X83Zmy3snDJB">
   window.StarlightThemeProvider = { updatePickers: function () {} };
-</script><link rel="stylesheet" href="/docs/_astro/print.DNXP8c50.css" media="print"><link rel="stylesheet" href="/docs/_astro/common.B-Ib7f0A.css"><link rel="stylesheet" href="/docs/_astro/Badge.Cg333Tsh.css"><script type="module" src="/docs/_astro/page.B_tncCx8.js" nonce="zy5TpPn7YpJ1X83Zmy3snDJB"></script></head> <body class="astro-bguv2lll"> <a href="#_top" class="astro-7q3lir66">Skip to content</a> <div class="page sl-flex astro-4toy2ex6"> <header class="header astro-4toy2ex6"><nav id="main-nav">
+</script><link rel="stylesheet" href="/docs/_astro/print.DNXP8c50.css" media="print"><link rel="stylesheet" href="/docs/_astro/common.B-Ib7f0A.css"><link rel="stylesheet" href="/docs/_astro/Badge.Cg333Tsh.css"><script type="module" src="/docs/_astro/page.B_tncCx8.js" nonce="zy5TpPn7YpJ1X83Zmy3snDJB"></script></head> <body class="astro-bguv2lll"> <a href="#_top" class="astro-7q3lir66">跳到正文</a> <div class="page sl-flex astro-4toy2ex6"> <header class="header astro-4toy2ex6"><nav id="main-nav">
   <div class="nav-inner">
     <div class="nav-left">
       <a href="/" class="nav-logo"><img src="/public/keygraph-logo.svg?v=1" alt="Keygraph" width="109" height="26"></a>
     </div>
     <div class="nav-links">
       <div class="nav-dropdown-wrap nav-mega" id="platform-dropdown">
-        <button class="nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false">
-          Platform
-          <svg class="nav-chev" aria-hidden="true" viewBox="0 0 24 24"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><path d="M6 9L12 15L18 9"/></g></svg>
+        <button class="nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false">平台<svg class="nav-chev" aria-hidden="true" viewBox="0 0 24 24"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><path d="M6 9L12 15L18 9"/></g></svg>
         </button>
         <div class="nav-dropdown nav-mega-panel nm">
             <div class="nm-col">
-              <div class="nm-h">Platform</div>
-              <a class="nm-i" href="/agentic-whitebox-pentester"><b>Whitebox Pentester</b><span>Reads your code, then exploits the app</span></a>
-              <a class="nm-i" href="/agentic-blackbox-pentester"><b>Blackbox Pentester</b><span>Attacks your app from the outside</span></a>
-              <a class="nm-i" href="/agentic-sast"><b>Agentic SAST</b><span>Data-flow findings, secrets included</span></a>
-              <a class="nm-i" href="/sca"><b>SCA</b><span>Shows which CVEs your code reaches</span></a>
+              <div class="nm-h">平台</div>
+              <a class="nm-i" href="/agentic-whitebox-pentester"><b>白盒渗透测试</b><span>先读你的代码，再对应用实施利用</span></a>
+              <a class="nm-i" href="/agentic-blackbox-pentester"><b>黑盒渗透测试</b><span>从外部攻击你的应用</span></a>
+              <a class="nm-i" href="/agentic-sast"><b>智能体 SAST</b><span>数据流发现项，含敏感信息</span></a>
+              <a class="nm-i" href="/sca"><b>SCA</b><span>显示你的代码会触达哪些 CVE</span></a>
             </div>
             <div class="nm-col">
-              <div class="nm-h">Tools</div>
-              <a class="nm-i" href="/security-scanner"><b>Security Scanner</b><span>Free React and Next.js scan, in beta</span></a>
-              <a class="nm-i" href="/cve-mcp"><b>CVE MCP Server</b><span>Dependency checks in your AI assistant</span></a>
-              <div class="nm-h">Services</div>
-              <a class="nm-i" href="/attestation"><b>Attestation</b><span>Signed pentest reports for audits</span></a>
+              <div class="nm-h">工具</div>
+              <a class="nm-i" href="/security-scanner"><b>安全扫描器</b><span>免费 React 与 Next.js 扫描（beta 中）</span></a>
+              <a class="nm-i" href="/cve-mcp"><b>CVE MCP Server</b><span>在你的 AI 助手里检查依赖</span></a>
+              <div class="nm-h">服务</div>
+              <a class="nm-i" href="/attestation"><b>出证服务</b><span>审计用签名渗透测试报告</span></a>
             </div>
-            <a class="nm-oss" href="/open-source"><canvas aria-hidden="true"></canvas><b>Shannon OSS</b><span>Open-source whitebox AI pentester</span><span data-stars>54k+ stars on GitHub</span></a>
+            <a class="nm-oss" href="/open-source"><canvas aria-hidden="true"></canvas><b>Shannon 开源版</b><span>开源白盒 AI 渗透测试工具</span><span data-stars>GitHub 上 54k+ star</span></a>
         </div>
       </div>
       <div class="nav-dropdown-wrap nav-mega" id="resources-dropdown">
-        <button class="nav-dropdown-trigger active" aria-haspopup="true" aria-expanded="false">
-          Resources
-          <svg class="nav-chev" aria-hidden="true" viewBox="0 0 24 24"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><path d="M6 9L12 15L18 9"/></g></svg>
+        <button class="nav-dropdown-trigger active" aria-haspopup="true" aria-expanded="false">资源<svg class="nav-chev" aria-hidden="true" viewBox="0 0 24 24"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><path d="M6 9L12 15L18 9"/></g></svg>
         </button>
         <div class="nav-dropdown nav-mega-panel nm">
             <div class="nm-col">
-              <div class="nm-h">Resources</div>
-              <a class="nm-i" href="/blog"><b>Blog</b><span>Engineering and security writing</span></a>
-              <a class="nm-i" href="/docs/"><b>Shannon Docs</b><span>Install, configure, and run</span></a>
-              <a class="nm-i" href="/shannon-benchmark"><b>Shannon benchmark</b><span>Shannon 3.0 against Aikido and XBOW</span></a>
-              <a class="nm-i" href="/integrations"><b>Integrations</b><span>Source control, SSO, ticketing, and AI</span></a>
+              <div class="nm-h">资源</div>
+              <a class="nm-i" href="/blog"><b>博客</b><span>工程与安全写作</span></a>
+              <a class="nm-i" href="/docs/"><b>Shannon 文档</b><span>安装、配置与运行</span></a>
+              <a class="nm-i" href="/shannon-benchmark"><b>Shannon 基准测试</b><span>Shannon 3.0 对阵 Aikido 与 XBOW</span></a>
+              <a class="nm-i" href="/integrations"><b>集成</b><span>源码托管、SSO、工单与 AI</span></a>
             </div>
             <div class="nm-col">
-              <div class="nm-h">Compare</div>
-              <a class="nm-i" href="/keygraph-vs-xbow"><b>vs XBOW</b><span>A pentest that also closes the loop</span></a>
-              <a class="nm-i" href="/keygraph-vs-semgrep"><b>vs Semgrep</b><span>Exploits instead of pattern rules</span></a>
-              <a class="nm-i" href="/keygraph-vs-github-advanced-security"><b>vs GitHub Advanced Security</b><span>Proven exploits instead of alerts</span></a>
-              <a class="nm-i" href="/keygraph-vs-sonarqube"><b>vs SonarQube</b><span>SAST rules vs proven exploits</span></a>
+              <div class="nm-h">对比</div>
+              <a class="nm-i" href="/keygraph-vs-xbow"><b>对比 XBOW</b><span>一次还能闭环的渗透测试</span></a>
+              <a class="nm-i" href="/keygraph-vs-semgrep"><b>对比 Semgrep</b><span>用漏洞利用取代模式规则</span></a>
+              <a class="nm-i" href="/keygraph-vs-github-advanced-security"><b>对比 GitHub Advanced Security</b><span>用已验证的漏洞利用取代告警</span></a>
+              <a class="nm-i" href="/keygraph-vs-sonarqube"><b>对比 SonarQube</b><span>SAST 规则 vs 已验证漏洞利用</span></a>
             </div>
         </div>
       </div>
       <div class="nav-dropdown-wrap nav-mega" id="company-dropdown">
-        <button class="nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false">
-          Company
-          <svg class="nav-chev" aria-hidden="true" viewBox="0 0 24 24"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><path d="M6 9L12 15L18 9"/></g></svg>
+        <button class="nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false">公司<svg class="nav-chev" aria-hidden="true" viewBox="0 0 24 24"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><path d="M6 9L12 15L18 9"/></g></svg>
         </button>
         <div class="nav-dropdown nav-mega-panel nm">
             <div class="nm-col">
-              <div class="nm-h">Company</div>
-              <a class="nm-i" href="/about"><b>About Keygraph</b><span>The team behind Shannon</span></a>
-              <a class="nm-i" href="/contact"><b>Contact</b><span>Sales, support, and technical demos</span></a>
+              <div class="nm-h">公司</div>
+              <a class="nm-i" href="/about"><b>关于 Keygraph</b><span>Shannon 背后的团队</span></a>
+              <a class="nm-i" href="/contact"><b>联系我们</b><span>销售、支持与技术演示</span></a>
             </div>
             <div class="nm-col nm-two">
-              <div class="nm-h">Legal</div>
-              <a class="nm-i" href="/trust"><b>Trust Center</b><span>Every security document in one place</span></a>
-              <a class="nm-i" href="/code-security-posture"><b>Code Security Posture</b><span>How the platform handles your code</span></a>
-              <a class="nm-i" href="/subprocessors"><b>Subprocessors</b><span>Who processes your data</span></a>
-              <a class="nm-i" href="/terms"><b>Terms of Service</b><span>The terms for using Keygraph</span></a>
-              <a class="nm-i" href="/privacy"><b>Privacy Policy</b><span>How we collect and use personal data</span></a>
-              <a class="nm-i" href="/dpa"><b>DPA</b><span>Our data processing terms</span></a>
+              <div class="nm-h">法律条款</div>
+              <a class="nm-i" href="/trust"><b>信任中心</b><span>所有安全文档集中一处</span></a>
+              <a class="nm-i" href="/code-security-posture"><b>代码安全态势</b><span>平台如何处理你的代码</span></a>
+              <a class="nm-i" href="/subprocessors"><b>子处理者</b><span>谁在处理你的数据</span></a>
+              <a class="nm-i" href="/terms"><b>服务条款</b><span>使用 Keygraph 的条款</span></a>
+              <a class="nm-i" href="/privacy"><b>隐私政策</b><span>我们如何收集和使用个人数据</span></a>
+              <a class="nm-i" href="/dpa"><b>数据处理协议（DPA）</b><span>我们的数据处理条款</span></a>
             </div>
         </div>
       </div>
-      <a href="/pricing" data-page="pricing">Pricing</a>
-      <a href="/enterprise" data-page="enterprise">Enterprise</a>
+      <a href="/pricing" data-page="pricing">定价</a>
+      <a href="/enterprise" data-page="enterprise">企业版</a>
     </div>
     <div class="nav-right">
-      <site-search class=" astro-v37mnknz" data-translations="{&quot;placeholder&quot;:&quot;Search&quot;}"> <button data-open-modal disabled aria-label="Search" aria-keyshortcuts="Control+K" class="astro-v37mnknz"> <svg aria-hidden="true" class="astro-v37mnknz astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21.71 20.29 18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/></svg> <span class="sl-hidden md:sl-block astro-v37mnknz" aria-hidden="true">Search</span> <kbd class="sl-hidden md:sl-flex astro-v37mnknz" style="display: none;"> <kbd class="astro-v37mnknz">Ctrl</kbd><kbd class="astro-v37mnknz">K</kbd> </kbd> </button> <dialog style="padding:0" aria-label="Search" class="astro-v37mnknz"> <div class="dialog-frame sl-flex astro-v37mnknz">  <button data-close-modal class="sl-flex md:sl-hidden astro-v37mnknz"> Cancel </button> <div class="search-container astro-v37mnknz"> <div id="starlight__search" class="astro-v37mnknz"></div> </div> </div> </dialog> </site-search>  <script nonce="zy5TpPn7YpJ1X83Zmy3snDJB">
+      <site-search class=" astro-v37mnknz" data-translations="{&quot;placeholder&quot;:&quot;搜索&quot;}"> <button data-open-modal disabled aria-label="搜索" aria-keyshortcuts="Control+K" class="astro-v37mnknz"> <svg aria-hidden="true" class="astro-v37mnknz astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21.71 20.29 18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/></svg> <span class="sl-hidden md:sl-block astro-v37mnknz" aria-hidden="true">搜索</span> <kbd class="sl-hidden md:sl-flex astro-v37mnknz" style="display: none;"> <kbd class="astro-v37mnknz">Ctrl</kbd><kbd class="astro-v37mnknz">K</kbd> </kbd> </button> <dialog style="padding:0" aria-label="搜索" class="astro-v37mnknz"> <div class="dialog-frame sl-flex astro-v37mnknz">  <button data-close-modal class="sl-flex md:sl-hidden astro-v37mnknz">取消</button> <div class="search-container astro-v37mnknz"> <div id="starlight__search" class="astro-v37mnknz"></div> </div> </div> </dialog> </site-search>  <script nonce="zy5TpPn7YpJ1X83Zmy3snDJB">
 	(() => {
 		const openBtn = document.querySelector('button[data-open-modal]');
 		const shortcut = openBtn?.querySelector('kbd');
@@ -122,8 +116,8 @@
 		}
 		shortcut.style.display = '';
 	})();
-</script> <script type="module" src="/docs/_astro/Search.astro_astro_type_script_index_0_lang.OorBge6x.js" nonce="zy5TpPn7YpJ1X83Zmy3snDJB"></script> <a href="https://login.keygraph.app/login" class="nav-login">Login</a>
-      <a href="/demo?to=https%3A%2F%2Fcal.com%2Fteam%2Fkeygraph%2Fkeygraph-technical-demo" class="btn-primary" style="display:inline-block;text-decoration:none"><span class="nav-cta-top">Schedule a Technical Demo</span><span class="nav-cta-scrolled">Contact Sales</span></a>
+</script> <script type="module" src="/docs/_astro/Search.astro_astro_type_script_index_0_lang.OorBge6x.js" nonce="zy5TpPn7YpJ1X83Zmy3snDJB"></script> <a href="https://login.keygraph.app/login" class="nav-login">登录</a>
+      <a href="/demo?to=https%3A%2F%2Fcal.com%2Fteam%2Fkeygraph%2Fkeygraph-technical-demo" class="btn-primary" style="display:inline-block;text-decoration:none"><span class="nav-cta-top">预约技术演示</span><span class="nav-cta-scrolled">联系销售</span></a>
       <button class="nav-hamburger" id="nav-hamburger" aria-label="Open menu">
         <span></span><span></span><span></span>
       </button>
@@ -131,68 +125,68 @@
   </div>
 </nav><div class="nav-mobile-menu" id="nav-mobile-menu">
   <details name="kg-menu">
-    <summary>Platform</summary>
+    <summary>平台</summary>
     <div class="nm-sub">
       <div class="nm-g">
-        <div class="nm-h">Platform</div>
-        <a href="/agentic-whitebox-pentester">Whitebox Pentester</a>
-        <a href="/agentic-blackbox-pentester">Blackbox Pentester</a>
-        <a href="/agentic-sast">Agentic SAST</a>
+        <div class="nm-h">平台</div>
+        <a href="/agentic-whitebox-pentester">白盒渗透测试</a>
+        <a href="/agentic-blackbox-pentester">黑盒渗透测试</a>
+        <a href="/agentic-sast">智能体 SAST</a>
         <a href="/sca">SCA</a>
       </div>
       <div class="nm-g">
-        <div class="nm-h">Tools</div>
-        <a href="/security-scanner">Security Scanner</a>
+        <div class="nm-h">工具</div>
+        <a href="/security-scanner">安全扫描器</a>
         <a href="/cve-mcp">CVE MCP Server</a>
-        <div class="nm-h">Services</div>
-        <a href="/attestation">Attestation</a>
-        <div class="nm-h">Open source</div>
-        <a href="/open-source">Shannon OSS</a>
+        <div class="nm-h">服务</div>
+        <a href="/attestation">出证服务</a>
+        <div class="nm-h">开源</div>
+        <a href="/open-source">Shannon 开源版</a>
       </div>
     </div>
   </details>
   <details name="kg-menu">
-    <summary>Resources</summary>
+    <summary>资源</summary>
     <div class="nm-sub">
       <div class="nm-g">
-        <div class="nm-h">Resources</div>
-        <a href="/blog">Blog</a>
-        <a href="/docs/">Shannon Docs</a>
-        <a href="/shannon-benchmark">Shannon benchmark</a>
-        <a href="/integrations">Integrations</a>
+        <div class="nm-h">资源</div>
+        <a href="/blog">博客</a>
+        <a href="/docs/">Shannon 文档</a>
+        <a href="/shannon-benchmark">Shannon 基准测试</a>
+        <a href="/integrations">集成</a>
       </div>
       <div class="nm-g">
-        <div class="nm-h">Compare</div>
-        <a href="/keygraph-vs-xbow">vs XBOW</a>
-        <a href="/keygraph-vs-semgrep">vs Semgrep</a>
-        <a href="/keygraph-vs-github-advanced-security">vs GitHub Advanced Security</a>
-        <a href="/keygraph-vs-sonarqube">vs SonarQube</a>
+        <div class="nm-h">对比</div>
+        <a href="/keygraph-vs-xbow">对比 XBOW</a>
+        <a href="/keygraph-vs-semgrep">对比 Semgrep</a>
+        <a href="/keygraph-vs-github-advanced-security">对比 GitHub Advanced Security</a>
+        <a href="/keygraph-vs-sonarqube">对比 SonarQube</a>
       </div>
     </div>
   </details>
   <details name="kg-menu">
-    <summary>Company</summary>
+    <summary>公司</summary>
     <div class="nm-sub">
       <div class="nm-wide" style="--rows:1">
-        <div class="nm-h">Company</div>
-        <a href="/about">About Keygraph</a>
-        <a href="/contact">Contact</a>
+        <div class="nm-h">公司</div>
+        <a href="/about">关于 Keygraph</a>
+        <a href="/contact">联系我们</a>
       </div>
       <div class="nm-wide" style="--rows:3">
-        <div class="nm-h">Legal</div>
-        <a href="/trust">Trust Center</a>
-        <a href="/code-security-posture">Code Security Posture</a>
-        <a href="/subprocessors">Subprocessors</a>
-        <a href="/terms">Terms of Service</a>
-        <a href="/privacy">Privacy Policy</a>
-        <a href="/dpa">DPA</a>
+        <div class="nm-h">法律条款</div>
+        <a href="/trust">信任中心</a>
+        <a href="/code-security-posture">代码安全态势</a>
+        <a href="/subprocessors">子处理者</a>
+        <a href="/terms">服务条款</a>
+        <a href="/privacy">隐私政策</a>
+        <a href="/dpa">数据处理协议（DPA）</a>
       </div>
     </div>
   </details>
-  <a class="nm-row" href="/pricing">Pricing</a>
-  <a class="nm-row" href="/enterprise">Enterprise</a>
-  <a class="nm-row" href="https://login.keygraph.app/login">Login</a>
-  <a href="/demo?to=https%3A%2F%2Fcal.com%2Fteam%2Fkeygraph%2Fkeygraph-technical-demo" class="mobile-nav-cta">Schedule a Technical Demo</a>
+  <a class="nm-row" href="/pricing">定价</a>
+  <a class="nm-row" href="/enterprise">企业版</a>
+  <a class="nm-row" href="https://login.keygraph.app/login">登录</a>
+  <a href="/demo?to=https%3A%2F%2Fcal.com%2Fteam%2Fkeygraph%2Fkeygraph-technical-demo" class="mobile-nav-cta">预约技术演示</a>
 </div><script nonce="zy5TpPn7YpJ1X83Zmy3snDJB">
 // Mobile nav hamburger (the site's own script, copied from the site pages).
 (function() {
@@ -235,7 +229,7 @@
 				);
 			} catch {}
 		})();
-	</script>  <ul class="top-level astro-3ii7xxms"> <li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Shannon</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="0"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Tutorials</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="1"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/docs/tutorials/quick-start/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Quick Start</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/tutorials/ci-weekly-scan/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Weekly scan in CI</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/tutorials/subscription-scan/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Run Shannon with a ChatGPT subscription</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">How-to guides</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="2"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/docs/how-to/source-build/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Build from source &amp; CLI</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/how-to/configuration/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Configuration</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/how-to/authenticated-testing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Authenticated Testing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/how-to/check-login/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Check your login</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/how-to/ai-providers/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">AI Providers</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/how-to/llm-gateway/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">LLM Gateway</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/how-to/internal-registry/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Internal Registry</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/how-to/platforms/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Platforms &amp; Networking</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/how-to/workspaces/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Workspaces &amp; Resuming</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/how-to/ci-cd/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">CI/CD Integrations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/how-to/github-actions-model-key/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Protect your model key</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/how-to/verify-php-upgrade/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Verify that your PHP upgrade landed</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Reference</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="3"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/docs/reference/cli/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">CLI Commands</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/reference/environment-variables/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Environment Variables</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/reference/configuration-schema/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Configuration Schema</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/reference/keygraph-cli/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Keygraph CLI and CI</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Explanations</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="4"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/docs/explanations/introduction/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Introduction</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/explanations/which-edition/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Which edition?</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/explanations/editions/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Editions</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/explanations/model-keys/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Model keys</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/explanations/safety/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Safety &amp; Limitations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/explanations/coverage-roadmap/" aria-current="page" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Coverage</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/explanations/keygraph-platform/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Shannon Pro and Enterprise</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/explanations/community/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Community &amp; Support</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/explanations/faq/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">FAQ</span>  </a> </li> </ul> </details> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Security</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="5"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/docs/security/cve-2026-29023-shannon/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">CVE-2026-29023</span>  </a> </li> </ul> </details> </li> </ul>  <script aria-hidden="true" nonce="zy5TpPn7YpJ1X83Zmy3snDJB">
+	</script>  <ul class="top-level astro-3ii7xxms"> <li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Shannon</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="0"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">教程</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="1"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/docs/tutorials/quick-start/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">快速开始</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/tutorials/ci-weekly-scan/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">在 CI 中每周扫描</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/tutorials/subscription-scan/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">用 ChatGPT 订阅运行 Shannon</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">操作指南</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="2"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/docs/how-to/source-build/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">源码构建与 CLI</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/how-to/configuration/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">配置</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/how-to/authenticated-testing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">认证测试</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/how-to/check-login/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">检查登录状态</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/how-to/ai-providers/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">AI 提供方</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/how-to/llm-gateway/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">LLM 网关</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/how-to/internal-registry/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">内部制品仓库</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/how-to/platforms/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">平台与网络</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/how-to/workspaces/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">工作区与恢复</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/how-to/ci-cd/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">CI/CD 集成</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/how-to/github-actions-model-key/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">保护你的模型密钥</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/how-to/verify-php-upgrade/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">验证 PHP 升级已生效</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">参考</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="3"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/docs/reference/cli/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">CLI 命令</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/reference/environment-variables/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">环境变量</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/reference/configuration-schema/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">配置 Schema</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/reference/keygraph-cli/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Keygraph CLI 与 CI</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">原理说明</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="4"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/docs/explanations/introduction/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">简介</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/explanations/which-edition/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">选哪个版本？</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/explanations/editions/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">版本</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/explanations/model-keys/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">模型密钥</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/explanations/safety/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">安全与局限</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/explanations/coverage-roadmap/" aria-current="page" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Coverage</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/explanations/keygraph-platform/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Shannon Pro 与 Enterprise</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/explanations/community/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">社区与支持</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/explanations/faq/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">FAQ</span>  </a> </li> </ul> </details> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">安全</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="5"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/docs/security/cve-2026-29023-shannon/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">CVE-2026-29023</span>  </a> </li> </ul> </details> </li> </ul>  <script aria-hidden="true" nonce="zy5TpPn7YpJ1X83Zmy3snDJB">
 		(() => {
 			const scroller = document.getElementById('starlight__sidebar');
 			if (!window._starlightScrollRestore || !scroller) return;
@@ -244,69 +238,69 @@
 		})();
 	</script> </sl-sidebar-state-persist> <div class="md:sl-hidden"> <div class="nav-mobile-menu kg-mobile-inline"> 
   <details name="kg-menu">
-    <summary>Platform</summary>
+    <summary>平台</summary>
     <div class="nm-sub">
       <div class="nm-g">
-        <div class="nm-h">Platform</div>
-        <a href="/agentic-whitebox-pentester">Whitebox Pentester</a>
-        <a href="/agentic-blackbox-pentester">Blackbox Pentester</a>
-        <a href="/agentic-sast">Agentic SAST</a>
+        <div class="nm-h">平台</div>
+        <a href="/agentic-whitebox-pentester">白盒渗透测试</a>
+        <a href="/agentic-blackbox-pentester">黑盒渗透测试</a>
+        <a href="/agentic-sast">智能体 SAST</a>
         <a href="/sca">SCA</a>
       </div>
       <div class="nm-g">
-        <div class="nm-h">Tools</div>
-        <a href="/security-scanner">Security Scanner</a>
+        <div class="nm-h">工具</div>
+        <a href="/security-scanner">安全扫描器</a>
         <a href="/cve-mcp">CVE MCP Server</a>
-        <div class="nm-h">Services</div>
-        <a href="/attestation">Attestation</a>
-        <div class="nm-h">Open source</div>
-        <a href="/open-source">Shannon OSS</a>
+        <div class="nm-h">服务</div>
+        <a href="/attestation">出证服务</a>
+        <div class="nm-h">开源</div>
+        <a href="/open-source">Shannon 开源版</a>
       </div>
     </div>
   </details>
   <details name="kg-menu">
-    <summary>Resources</summary>
+    <summary>资源</summary>
     <div class="nm-sub">
       <div class="nm-g">
-        <div class="nm-h">Resources</div>
-        <a href="/blog">Blog</a>
-        <a href="/docs/">Shannon Docs</a>
-        <a href="/shannon-benchmark">Shannon benchmark</a>
-        <a href="/integrations">Integrations</a>
+        <div class="nm-h">资源</div>
+        <a href="/blog">博客</a>
+        <a href="/docs/">Shannon 文档</a>
+        <a href="/shannon-benchmark">Shannon 基准测试</a>
+        <a href="/integrations">集成</a>
       </div>
       <div class="nm-g">
-        <div class="nm-h">Compare</div>
-        <a href="/keygraph-vs-xbow">vs XBOW</a>
-        <a href="/keygraph-vs-semgrep">vs Semgrep</a>
-        <a href="/keygraph-vs-github-advanced-security">vs GitHub Advanced Security</a>
-        <a href="/keygraph-vs-sonarqube">vs SonarQube</a>
+        <div class="nm-h">对比</div>
+        <a href="/keygraph-vs-xbow">对比 XBOW</a>
+        <a href="/keygraph-vs-semgrep">对比 Semgrep</a>
+        <a href="/keygraph-vs-github-advanced-security">对比 GitHub Advanced Security</a>
+        <a href="/keygraph-vs-sonarqube">对比 SonarQube</a>
       </div>
     </div>
   </details>
   <details name="kg-menu">
-    <summary>Company</summary>
+    <summary>公司</summary>
     <div class="nm-sub">
       <div class="nm-wide" style="--rows:1">
-        <div class="nm-h">Company</div>
-        <a href="/about">About Keygraph</a>
-        <a href="/contact">Contact</a>
+        <div class="nm-h">公司</div>
+        <a href="/about">关于 Keygraph</a>
+        <a href="/contact">联系我们</a>
       </div>
       <div class="nm-wide" style="--rows:3">
-        <div class="nm-h">Legal</div>
-        <a href="/trust">Trust Center</a>
-        <a href="/code-security-posture">Code Security Posture</a>
-        <a href="/subprocessors">Subprocessors</a>
-        <a href="/terms">Terms of Service</a>
-        <a href="/privacy">Privacy Policy</a>
-        <a href="/dpa">DPA</a>
+        <div class="nm-h">法律条款</div>
+        <a href="/trust">信任中心</a>
+        <a href="/code-security-posture">代码安全态势</a>
+        <a href="/subprocessors">子处理者</a>
+        <a href="/terms">服务条款</a>
+        <a href="/privacy">隐私政策</a>
+        <a href="/dpa">数据处理协议（DPA）</a>
       </div>
     </div>
   </details>
-  <a class="nm-row" href="/pricing">Pricing</a>
-  <a class="nm-row" href="/enterprise">Enterprise</a>
-  <a class="nm-row" href="https://login.keygraph.app/login">Login</a>
-  <a href="/demo?to=https%3A%2F%2Fcal.com%2Fteam%2Fkeygraph%2Fkeygraph-technical-demo" class="mobile-nav-cta">Schedule a Technical Demo</a>
- </div> </div> </div> </div> </nav> <div class="main-frame astro-4toy2ex6">  <script type="module" nonce="zy5TpPn7YpJ1X83Zmy3snDJB">const a=document.getElementById("starlight__sidebar"),n=a?.querySelector("sl-sidebar-state-persist"),o="sl-sidebar-state",i=()=>{let t=[];const e=n?.dataset.hash||"";try{const s=sessionStorage.getItem(o),r=JSON.parse(s||"{}");Array.isArray(r.open)&&r.hash===e&&(t=r.open)}catch{}return{hash:e,open:t,scroll:a?.scrollTop||0}},c=t=>{try{sessionStorage.setItem(o,JSON.stringify(t))}catch{}},d=()=>c(i()),l=(t,e)=>{const s=i();s.open[e]=t,c(s)};n?.addEventListener("click",t=>{if(!(t.target instanceof Element))return;const e=t.target.closest("summary")?.closest("details");if(!e)return;const s=e.querySelector("sl-sidebar-restore"),r=parseInt(s?.dataset.index||"");isNaN(r)||l(!e.open,r)});addEventListener("visibilitychange",()=>{document.visibilityState==="hidden"&&d()});addEventListener("pageHide",d);</script> <div class="lg:sl-flex astro-67yu43on"> <aside class="right-sidebar-container print:hidden astro-67yu43on"> <div class="right-sidebar astro-67yu43on"> <div class="lg:sl-hidden astro-pb3aqygn"><mobile-starlight-toc data-min-h="2" data-max-h="3" class="astro-doynk5tl"><nav aria-labelledby="starlight__on-this-page--mobile" class="astro-doynk5tl"><details id="starlight__mobile-toc" class="astro-doynk5tl"><summary id="starlight__on-this-page--mobile" class="sl-flex astro-doynk5tl"><span class="toggle sl-flex astro-doynk5tl">On this page<svg aria-hidden="true" class="caret astro-doynk5tl astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current astro-doynk5tl"></span></summary><div class="dropdown astro-doynk5tl"><ul class="isMobile astro-gnoq344e" style="--depth: 0;"> <li class="astro-gnoq344e" style="--depth: 0;"> <a href="#_top" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Overview</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#current-coverage" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Current coverage</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#reporting-philosophy" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Reporting philosophy</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#owasp-wstg-coverage" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">OWASP WSTG coverage</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#beyond-shannon-oss" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Beyond Shannon OSS</span> </a>  </li> </ul></div></details></nav></mobile-starlight-toc><script type="module" src="/docs/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.hwBsy0Mo.js" nonce="zy5TpPn7YpJ1X83Zmy3snDJB"></script></div><div class="right-sidebar-panel sl-hidden lg:sl-block astro-pb3aqygn"><div class="sl-container astro-pb3aqygn"><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">On this page</h2><ul class="astro-gnoq344e" style="--depth: 0;"> <li class="astro-gnoq344e" style="--depth: 0;"> <a href="#_top" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Overview</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#current-coverage" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Current coverage</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#reporting-philosophy" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Reporting philosophy</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#owasp-wstg-coverage" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">OWASP WSTG coverage</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#beyond-shannon-oss" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Beyond Shannon OSS</span> </a>  </li> </ul></nav></starlight-toc><script type="module" src="/docs/_astro/TableOfContents.astro_astro_type_script_index_0_lang.FuRcXuRY.js" nonce="zy5TpPn7YpJ1X83Zmy3snDJB"></script></div></div> </div> </aside> <div class="main-pane astro-67yu43on">  <main data-pagefind-body class="astro-bguv2lll" lang="en" dir="ltr">    <div class="content-panel astro-7nkwcw3z"> <div class="sl-container astro-7nkwcw3z"> <h1 id="_top" class="astro-j6tvhyss">Coverage</h1> </div> </div> <div class="content-panel astro-7nkwcw3z"> <div class="sl-container astro-7nkwcw3z"> <div class="sl-markdown-content"> <p>Shannon focuses on exploitable findings that can be validated against a running application.</p>
+  <a class="nm-row" href="/pricing">定价</a>
+  <a class="nm-row" href="/enterprise">企业版</a>
+  <a class="nm-row" href="https://login.keygraph.app/login">登录</a>
+  <a href="/demo?to=https%3A%2F%2Fcal.com%2Fteam%2Fkeygraph%2Fkeygraph-technical-demo" class="mobile-nav-cta">预约技术演示</a>
+ </div> </div> </div> </div> </nav> <div class="main-frame astro-4toy2ex6">  <script type="module" nonce="zy5TpPn7YpJ1X83Zmy3snDJB">const a=document.getElementById("starlight__sidebar"),n=a?.querySelector("sl-sidebar-state-persist"),o="sl-sidebar-state",i=()=>{let t=[];const e=n?.dataset.hash||"";try{const s=sessionStorage.getItem(o),r=JSON.parse(s||"{}");Array.isArray(r.open)&&r.hash===e&&(t=r.open)}catch{}return{hash:e,open:t,scroll:a?.scrollTop||0}},c=t=>{try{sessionStorage.setItem(o,JSON.stringify(t))}catch{}},d=()=>c(i()),l=(t,e)=>{const s=i();s.open[e]=t,c(s)};n?.addEventListener("click",t=>{if(!(t.target instanceof Element))return;const e=t.target.closest("summary")?.closest("details");if(!e)return;const s=e.querySelector("sl-sidebar-restore"),r=parseInt(s?.dataset.index||"");isNaN(r)||l(!e.open,r)});addEventListener("visibilitychange",()=>{document.visibilityState==="hidden"&&d()});addEventListener("pageHide",d);</script> <div class="lg:sl-flex astro-67yu43on"> <aside class="right-sidebar-container print:hidden astro-67yu43on"> <div class="right-sidebar astro-67yu43on"> <div class="lg:sl-hidden astro-pb3aqygn"><mobile-starlight-toc data-min-h="2" data-max-h="3" class="astro-doynk5tl"><nav aria-labelledby="starlight__on-this-page--mobile" class="astro-doynk5tl"><details id="starlight__mobile-toc" class="astro-doynk5tl"><summary id="starlight__on-this-page--mobile" class="sl-flex astro-doynk5tl"><span class="toggle sl-flex astro-doynk5tl">本页目录<svg aria-hidden="true" class="caret astro-doynk5tl astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current astro-doynk5tl"></span></summary><div class="dropdown astro-doynk5tl"><ul class="isMobile astro-gnoq344e" style="--depth: 0;"> <li class="astro-gnoq344e" style="--depth: 0;"> <a href="#_top" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">概览</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#current-coverage" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Current coverage</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#reporting-philosophy" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Reporting philosophy</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#owasp-wstg-coverage" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">OWASP WSTG coverage</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#beyond-shannon-oss" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Beyond Shannon 开源版</span> </a>  </li> </ul></div></details></nav></mobile-starlight-toc><script type="module" src="/docs/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.hwBsy0Mo.js" nonce="zy5TpPn7YpJ1X83Zmy3snDJB"></script></div><div class="right-sidebar-panel sl-hidden lg:sl-block astro-pb3aqygn"><div class="sl-container astro-pb3aqygn"><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">本页目录</h2><ul class="astro-gnoq344e" style="--depth: 0;"> <li class="astro-gnoq344e" style="--depth: 0;"> <a href="#_top" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">概览</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#current-coverage" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Current coverage</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#reporting-philosophy" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Reporting philosophy</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#owasp-wstg-coverage" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">OWASP WSTG coverage</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#beyond-shannon-oss" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Beyond Shannon 开源版</span> </a>  </li> </ul></nav></starlight-toc><script type="module" src="/docs/_astro/TableOfContents.astro_astro_type_script_index_0_lang.FuRcXuRY.js" nonce="zy5TpPn7YpJ1X83Zmy3snDJB"></script></div></div> </div> </aside> <div class="main-pane astro-67yu43on">  <main data-pagefind-body class="astro-bguv2lll" lang="en" dir="ltr">    <div class="content-panel astro-7nkwcw3z"> <div class="sl-container astro-7nkwcw3z"> <h1 id="_top" class="astro-j6tvhyss">Coverage</h1> </div> </div> <div class="content-panel astro-7nkwcw3z"> <div class="sl-container astro-7nkwcw3z"> <div class="sl-markdown-content"> <p>Shannon focuses on exploitable findings that can be validated against a running application.</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="current-coverage">Current coverage</h2><a class="sl-anchor-link" href="#current-coverage"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Current coverage”</span></a></div>
 <ul>
 <li>Broken Authentication</li>
@@ -318,9 +312,9 @@
 <p>Shannon 3.0 also runs a sixth exploit agent for findings that fall outside these five classes (reported as Miscellaneous), and each SARIF result is tagged with its OWASP Top Ten 2025 category.</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="reporting-philosophy">Reporting philosophy</h2><a class="sl-anchor-link" href="#reporting-philosophy"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Reporting philosophy”</span></a></div>
 <p>Shannon follows a proof-by-exploitation model. Findings that cannot be demonstrated with a working proof of concept are not included in the final report.</p>
-<p>This reduces speculative noise, but it also means Shannon does not aim to report every possible security issue in a repository. It does not report on issues it cannot actively exploit, such as vulnerable third-party libraries, weak encryption algorithms, insecure configurations, and broad policy or static-analysis findings. Shannon 3.0 can also run optional security code analysis, but only findings it can exploit enter the pentest report. Broader static-analysis coverage is the focus of Agentic SAST on <a href="/docs/explanations/keygraph-platform/">Shannon Pro and Enterprise</a>.</p>
+<p>This reduces speculative noise, but it also means Shannon does not aim to report every possible security issue in a repository. It does not report on issues it cannot actively exploit, such as vulnerable third-party libraries, weak encryption algorithms, insecure configurations, and broad policy or static-analysis findings. Shannon 3.0 can also run optional security code analysis, but only findings it can exploit enter the pentest report. Broader static-analysis coverage is the focus of 智能体 SAST on <a href="/docs/explanations/keygraph-platform/">Shannon Pro and 企业版</a>.</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="owasp-wstg-coverage">OWASP WSTG coverage</h2><a class="sl-anchor-link" href="#owasp-wstg-coverage"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “OWASP WSTG coverage”</span></a></div>
-<p>This is the full <a href="https://owasp.org/www-project-web-security-testing-guide/">OWASP Web Security Testing Guide</a> checklist. A <strong>Yes</strong> marks controls Shannon reliably addresses. In practice detection often reaches beyond the marked rows, so the table understates coverage rather than overstating it. This table mirrors <a href="https://github.com/KeygraphHQ/shannon/blob/main/COVERAGE.md"><code dir="auto">COVERAGE.md</code></a> in the repository.</p>
+<p>This is the full <a href="https://owasp.org/www-project-web-security-testing-guide/">OWASP Web 安全 Testing Guide</a> checklist. A <strong>Yes</strong> marks controls Shannon reliably addresses. In practice detection often reaches beyond the marked rows, so the table understates coverage rather than overstating it. This table mirrors <a href="https://github.com/KeygraphHQ/shannon/blob/main/COVERAGE.md"><code dir="auto">COVERAGE.md</code></a> in the repository.</p>
 
 
 
@@ -936,56 +930,56 @@
 
 
 
-<table><thead><tr><th>Test ID</th><th>Test Name</th><th align="center">Covered</th></tr></thead><tbody><tr><td><strong>WSTG-INFO</strong></td><td><strong>Information Gathering</strong></td><td align="center"></td></tr><tr><td>WSTG-INFO-01</td><td>Search Engine Discovery for Information Leakage</td><td align="center"></td></tr><tr><td>WSTG-INFO-02</td><td>Fingerprint Web Server</td><td align="center">Yes</td></tr><tr><td>WSTG-INFO-03</td><td>Review Webserver Metafiles for Information Leakage</td><td align="center"></td></tr><tr><td>WSTG-INFO-04</td><td>Enumerate Applications on Webserver</td><td align="center"></td></tr><tr><td>WSTG-INFO-05</td><td>Review Webpage Content for Information Leakage</td><td align="center"></td></tr><tr><td>WSTG-INFO-06</td><td>Identify Application Entry Points</td><td align="center">Yes</td></tr><tr><td>WSTG-INFO-07</td><td>Map Execution Paths Through Application</td><td align="center">Yes</td></tr><tr><td>WSTG-INFO-08</td><td>Fingerprint Web Application Framework</td><td align="center">Yes</td></tr><tr><td>WSTG-INFO-09</td><td>Fingerprint Web Application</td><td align="center">Yes</td></tr><tr><td>WSTG-INFO-10</td><td>Map Application Architecture</td><td align="center">Yes</td></tr><tr><td><strong>WSTG-CONF</strong></td><td><strong>Configuration and Deploy Management</strong></td><td align="center"></td></tr><tr><td>WSTG-CONF-01</td><td>Test Network Infrastructure Configuration</td><td align="center">Yes</td></tr><tr><td>WSTG-CONF-02</td><td>Test Application Platform Configuration</td><td align="center"></td></tr><tr><td>WSTG-CONF-03</td><td>Test File Extensions Handling for Sensitive Information</td><td align="center"></td></tr><tr><td>WSTG-CONF-04</td><td>Review Old Backup and Unreferenced Files</td><td align="center"></td></tr><tr><td>WSTG-CONF-05</td><td>Enumerate Infrastructure and Application Admin Interfaces</td><td align="center"></td></tr><tr><td>WSTG-CONF-06</td><td>Test HTTP Methods</td><td align="center"></td></tr><tr><td>WSTG-CONF-07</td><td>Test HTTP Strict Transport Security</td><td align="center"></td></tr><tr><td>WSTG-CONF-08</td><td>Test RIA Cross Domain Policy</td><td align="center"></td></tr><tr><td>WSTG-CONF-09</td><td>Test File Permission</td><td align="center"></td></tr><tr><td>WSTG-CONF-10</td><td>Test for Subdomain Takeover</td><td align="center">Yes</td></tr><tr><td>WSTG-CONF-11</td><td>Test Cloud Storage</td><td align="center"></td></tr><tr><td>WSTG-CONF-12</td><td>Testing for Content Security Policy</td><td align="center"></td></tr><tr><td>WSTG-CONF-13</td><td>Test Path Confusion</td><td align="center"></td></tr><tr><td>WSTG-CONF-14</td><td>Test Other HTTP Security Header Misconfigurations</td><td align="center"></td></tr><tr><td><strong>WSTG-IDNT</strong></td><td><strong>Identity Management</strong></td><td align="center"></td></tr><tr><td>WSTG-IDNT-01</td><td>Test Role Definitions</td><td align="center">Yes</td></tr><tr><td>WSTG-IDNT-02</td><td>Test User Registration Process</td><td align="center">Yes</td></tr><tr><td>WSTG-IDNT-03</td><td>Test Account Provisioning Process</td><td align="center">Yes</td></tr><tr><td>WSTG-IDNT-04</td><td>Account Enumeration and Guessable User Account</td><td align="center">Yes</td></tr><tr><td>WSTG-IDNT-05</td><td>Weak or Unenforced Username Policy</td><td align="center">Yes</td></tr><tr><td><strong>WSTG-ATHN</strong></td><td><strong>Authentication</strong></td><td align="center"></td></tr><tr><td>WSTG-ATHN-01</td><td>Credentials Transported over an Encrypted Channel</td><td align="center">Yes</td></tr><tr><td>WSTG-ATHN-02</td><td>Default Credentials</td><td align="center">Yes</td></tr><tr><td>WSTG-ATHN-03</td><td>Weak Lock Out Mechanism</td><td align="center">Yes</td></tr><tr><td>WSTG-ATHN-04</td><td>Bypassing Authentication Schema</td><td align="center">Yes</td></tr><tr><td>WSTG-ATHN-05</td><td>Vulnerable Remember Password</td><td align="center"></td></tr><tr><td>WSTG-ATHN-06</td><td>Browser Cache Weakness</td><td align="center"></td></tr><tr><td>WSTG-ATHN-07</td><td>Weak Password Policy</td><td align="center">Yes</td></tr><tr><td>WSTG-ATHN-08</td><td>Weak Security Question Answer</td><td align="center">Yes</td></tr><tr><td>WSTG-ATHN-09</td><td>Weak Password Change or Reset Functionalities</td><td align="center">Yes</td></tr><tr><td>WSTG-ATHN-10</td><td>Weaker Authentication in Alternative Channel</td><td align="center">Yes</td></tr><tr><td>WSTG-ATHN-11</td><td>Multi-Factor Authentication (MFA)</td><td align="center">Yes</td></tr><tr><td><strong>WSTG-ATHZ</strong></td><td><strong>Authorization</strong></td><td align="center"></td></tr><tr><td>WSTG-ATHZ-01</td><td>Directory Traversal File Include</td><td align="center">Yes</td></tr><tr><td>WSTG-ATHZ-02</td><td>Bypassing Authorization Schema</td><td align="center">Yes</td></tr><tr><td>WSTG-ATHZ-03</td><td>Privilege Escalation</td><td align="center">Yes</td></tr><tr><td>WSTG-ATHZ-04</td><td>Insecure Direct Object References</td><td align="center">Yes</td></tr><tr><td>WSTG-ATHZ-05</td><td>OAuth Weaknesses</td><td align="center">Yes</td></tr><tr><td><strong>WSTG-SESS</strong></td><td><strong>Session Management</strong></td><td align="center"></td></tr><tr><td>WSTG-SESS-01</td><td>Session Management Schema</td><td align="center">Yes</td></tr><tr><td>WSTG-SESS-02</td><td>Cookies Attributes</td><td align="center">Yes</td></tr><tr><td>WSTG-SESS-03</td><td>Session Fixation</td><td align="center">Yes</td></tr><tr><td>WSTG-SESS-04</td><td>Exposed Session Variables</td><td align="center"></td></tr><tr><td>WSTG-SESS-05</td><td>Cross Site Request Forgery</td><td align="center">Yes</td></tr><tr><td>WSTG-SESS-06</td><td>Logout Functionality</td><td align="center">Yes</td></tr><tr><td>WSTG-SESS-07</td><td>Session Timeout</td><td align="center">Yes</td></tr><tr><td>WSTG-SESS-08</td><td>Session Puzzling</td><td align="center"></td></tr><tr><td>WSTG-SESS-09</td><td>Session Hijacking</td><td align="center"></td></tr><tr><td>WSTG-SESS-10</td><td>JSON Web Tokens</td><td align="center">Yes</td></tr><tr><td>WSTG-SESS-11</td><td>Concurrent Sessions</td><td align="center"></td></tr><tr><td><strong>WSTG-INPV</strong></td><td><strong>Input Validation</strong></td><td align="center"></td></tr><tr><td>WSTG-INPV-01</td><td>Reflected Cross Site Scripting</td><td align="center">Yes</td></tr><tr><td>WSTG-INPV-02</td><td>Stored Cross Site Scripting</td><td align="center">Yes</td></tr><tr><td>WSTG-INPV-03</td><td>HTTP Verb Tampering</td><td align="center"></td></tr><tr><td>WSTG-INPV-04</td><td>HTTP Parameter Pollution</td><td align="center"></td></tr><tr><td>WSTG-INPV-05</td><td>SQL Injection</td><td align="center">Yes</td></tr><tr><td>WSTG-INPV-06</td><td>LDAP Injection</td><td align="center"></td></tr><tr><td>WSTG-INPV-07</td><td>XML Injection</td><td align="center"></td></tr><tr><td>WSTG-INPV-08</td><td>SSI Injection</td><td align="center"></td></tr><tr><td>WSTG-INPV-09</td><td>XPath Injection</td><td align="center"></td></tr><tr><td>WSTG-INPV-10</td><td>IMAP SMTP Injection</td><td align="center"></td></tr><tr><td>WSTG-INPV-11</td><td>Code Injection</td><td align="center">Yes</td></tr><tr><td>WSTG-INPV-12</td><td>Command Injection</td><td align="center">Yes</td></tr><tr><td>WSTG-INPV-13</td><td>Format String Injection</td><td align="center"></td></tr><tr><td>WSTG-INPV-14</td><td>Incubated Vulnerabilities</td><td align="center"></td></tr><tr><td>WSTG-INPV-15</td><td>HTTP Splitting Smuggling</td><td align="center"></td></tr><tr><td>WSTG-INPV-16</td><td>HTTP Incoming Requests</td><td align="center"></td></tr><tr><td>WSTG-INPV-17</td><td>Host Header Injection</td><td align="center"></td></tr><tr><td>WSTG-INPV-18</td><td>Server-Side Template Injection</td><td align="center">Yes</td></tr><tr><td>WSTG-INPV-19</td><td>Server-Side Request Forgery</td><td align="center">Yes</td></tr><tr><td>WSTG-INPV-20</td><td>Mass Assignment</td><td align="center"></td></tr><tr><td><strong>WSTG-ERRH</strong></td><td><strong>Error Handling</strong></td><td align="center"></td></tr><tr><td>WSTG-ERRH-01</td><td>Improper Error Handling</td><td align="center"></td></tr><tr><td>WSTG-ERRH-02</td><td>Stack Traces</td><td align="center"></td></tr><tr><td><strong>WSTG-CRYP</strong></td><td><strong>Cryptography</strong></td><td align="center"></td></tr><tr><td>WSTG-CRYP-01</td><td>Weak Transport Layer Security</td><td align="center">Yes</td></tr><tr><td>WSTG-CRYP-02</td><td>Padding Oracle</td><td align="center"></td></tr><tr><td>WSTG-CRYP-03</td><td>Sensitive Information Sent Via Unencrypted Channels</td><td align="center">Yes</td></tr><tr><td>WSTG-CRYP-04</td><td>Weak Encryption</td><td align="center"></td></tr><tr><td><strong>WSTG-BUSL</strong></td><td><strong>Business Logic</strong></td><td align="center"></td></tr><tr><td>WSTG-BUSL-01</td><td>Test Business Logic Data Validation</td><td align="center"></td></tr><tr><td>WSTG-BUSL-02</td><td>Test Ability to Forge Requests</td><td align="center"></td></tr><tr><td>WSTG-BUSL-03</td><td>Test Integrity Checks</td><td align="center"></td></tr><tr><td>WSTG-BUSL-04</td><td>Test for Process Timing</td><td align="center"></td></tr><tr><td>WSTG-BUSL-05</td><td>Test Number of Times a Function Can Be Used Limits</td><td align="center"></td></tr><tr><td>WSTG-BUSL-06</td><td>Test Circumvention of Work Flows</td><td align="center"></td></tr><tr><td>WSTG-BUSL-07</td><td>Test Defenses Against Application Misuse</td><td align="center"></td></tr><tr><td>WSTG-BUSL-08</td><td>Test Upload of Unexpected File Types</td><td align="center"></td></tr><tr><td>WSTG-BUSL-09</td><td>Test Upload of Malicious Files</td><td align="center"></td></tr><tr><td>WSTG-BUSL-10</td><td>Test Payment Functionality</td><td align="center"></td></tr><tr><td><strong>WSTG-CLNT</strong></td><td><strong>Client-side</strong></td><td align="center"></td></tr><tr><td>WSTG-CLNT-01</td><td>DOM Based Cross Site Scripting</td><td align="center">Yes</td></tr><tr><td>WSTG-CLNT-02</td><td>JavaScript Execution</td><td align="center">Yes</td></tr><tr><td>WSTG-CLNT-03</td><td>HTML Injection</td><td align="center">Yes</td></tr><tr><td>WSTG-CLNT-04</td><td>Client-Side URL Redirect</td><td align="center">Yes</td></tr><tr><td>WSTG-CLNT-05</td><td>CSS Injection</td><td align="center"></td></tr><tr><td>WSTG-CLNT-06</td><td>Client-Side Resource Manipulation</td><td align="center"></td></tr><tr><td>WSTG-CLNT-07</td><td>Test Cross Origin Resource Sharing</td><td align="center"></td></tr><tr><td>WSTG-CLNT-08</td><td>Cross Site Flashing</td><td align="center"></td></tr><tr><td>WSTG-CLNT-09</td><td>Clickjacking</td><td align="center"></td></tr><tr><td>WSTG-CLNT-10</td><td>Testing WebSockets</td><td align="center"></td></tr><tr><td>WSTG-CLNT-11</td><td>Test Web Messaging</td><td align="center"></td></tr><tr><td>WSTG-CLNT-12</td><td>Test Browser Storage</td><td align="center">Yes</td></tr><tr><td>WSTG-CLNT-13</td><td>Cross Site Script Inclusion</td><td align="center">Yes</td></tr><tr><td>WSTG-CLNT-14</td><td>Reverse Tabnabbing</td><td align="center"></td></tr><tr><td><strong>WSTG-APIT</strong></td><td><strong>API</strong></td><td align="center"></td></tr><tr><td>WSTG-APIT-01</td><td>API Reconnaissance</td><td align="center">Yes</td></tr><tr><td>WSTG-APIT-02</td><td>API Broken Object Level Authorization</td><td align="center">Yes</td></tr><tr><td>WSTG-APIT-99</td><td>Testing GraphQL</td><td align="center">Yes</td></tr></tbody></table>
-<div class="sl-heading-wrapper level-h2"><h2 id="beyond-shannon-oss">Beyond Shannon OSS</h2><a class="sl-anchor-link" href="#beyond-shannon-oss"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Beyond Shannon OSS”</span></a></div>
-<p>For organizations that need broader static and organizational coverage, <a href="/docs/explanations/keygraph-platform/">Shannon Pro and Enterprise</a> add Code Property Graph SAST, SCA with reachability, secrets scanning, black-box and grey-box testing, finding management, remediation, and verification.</p> </div>  </div> </div>  </main> </div> </div> </div> <footer class="kg-site-footer">
+<table><thead><tr><th>Test ID</th><th>Test Name</th><th align="center">Covered</th></tr></thead><tbody><tr><td><strong>WSTG-INFO</strong></td><td><strong>Information Gathering</strong></td><td align="center"></td></tr><tr><td>WSTG-INFO-01</td><td>搜索 Engine Discovery for Information Leakage</td><td align="center"></td></tr><tr><td>WSTG-INFO-02</td><td>Fingerprint Web Server</td><td align="center">Yes</td></tr><tr><td>WSTG-INFO-03</td><td>Review Webserver Metafiles for Information Leakage</td><td align="center"></td></tr><tr><td>WSTG-INFO-04</td><td>Enumerate Applications on Webserver</td><td align="center"></td></tr><tr><td>WSTG-INFO-05</td><td>Review Webpage Content for Information Leakage</td><td align="center"></td></tr><tr><td>WSTG-INFO-06</td><td>Identify Application Entry Points</td><td align="center">Yes</td></tr><tr><td>WSTG-INFO-07</td><td>Map Execution Paths Through Application</td><td align="center">Yes</td></tr><tr><td>WSTG-INFO-08</td><td>Fingerprint Web Application Framework</td><td align="center">Yes</td></tr><tr><td>WSTG-INFO-09</td><td>Fingerprint Web Application</td><td align="center">Yes</td></tr><tr><td>WSTG-INFO-10</td><td>Map Application Architecture</td><td align="center">Yes</td></tr><tr><td><strong>WSTG-CONF</strong></td><td><strong>Configuration and Deploy Management</strong></td><td align="center"></td></tr><tr><td>WSTG-CONF-01</td><td>Test Network Infrastructure Configuration</td><td align="center">Yes</td></tr><tr><td>WSTG-CONF-02</td><td>Test Application 平台 Configuration</td><td align="center"></td></tr><tr><td>WSTG-CONF-03</td><td>Test File Extensions Handling for Sensitive Information</td><td align="center"></td></tr><tr><td>WSTG-CONF-04</td><td>Review Old Backup and Unreferenced Files</td><td align="center"></td></tr><tr><td>WSTG-CONF-05</td><td>Enumerate Infrastructure and Application Admin Interfaces</td><td align="center"></td></tr><tr><td>WSTG-CONF-06</td><td>Test HTTP Methods</td><td align="center"></td></tr><tr><td>WSTG-CONF-07</td><td>Test HTTP Strict Transport 安全</td><td align="center"></td></tr><tr><td>WSTG-CONF-08</td><td>Test RIA Cross Domain Policy</td><td align="center"></td></tr><tr><td>WSTG-CONF-09</td><td>Test File Permission</td><td align="center"></td></tr><tr><td>WSTG-CONF-10</td><td>Test for Subdomain Takeover</td><td align="center">Yes</td></tr><tr><td>WSTG-CONF-11</td><td>Test Cloud Storage</td><td align="center"></td></tr><tr><td>WSTG-CONF-12</td><td>Testing for Content 安全 Policy</td><td align="center"></td></tr><tr><td>WSTG-CONF-13</td><td>Test Path Confusion</td><td align="center"></td></tr><tr><td>WSTG-CONF-14</td><td>Test Other HTTP 安全 Header Misconfigurations</td><td align="center"></td></tr><tr><td><strong>WSTG-IDNT</strong></td><td><strong>Identity Management</strong></td><td align="center"></td></tr><tr><td>WSTG-IDNT-01</td><td>Test Role Definitions</td><td align="center">Yes</td></tr><tr><td>WSTG-IDNT-02</td><td>Test User Registration Process</td><td align="center">Yes</td></tr><tr><td>WSTG-IDNT-03</td><td>Test Account Provisioning Process</td><td align="center">Yes</td></tr><tr><td>WSTG-IDNT-04</td><td>Account Enumeration and Guessable User Account</td><td align="center">Yes</td></tr><tr><td>WSTG-IDNT-05</td><td>Weak or Unenforced Username Policy</td><td align="center">Yes</td></tr><tr><td><strong>WSTG-ATHN</strong></td><td><strong>Authentication</strong></td><td align="center"></td></tr><tr><td>WSTG-ATHN-01</td><td>Credentials Transported over an Encrypted Channel</td><td align="center">Yes</td></tr><tr><td>WSTG-ATHN-02</td><td>Default Credentials</td><td align="center">Yes</td></tr><tr><td>WSTG-ATHN-03</td><td>Weak Lock Out Mechanism</td><td align="center">Yes</td></tr><tr><td>WSTG-ATHN-04</td><td>Bypassing Authentication Schema</td><td align="center">Yes</td></tr><tr><td>WSTG-ATHN-05</td><td>Vulnerable Remember Password</td><td align="center"></td></tr><tr><td>WSTG-ATHN-06</td><td>Browser Cache Weakness</td><td align="center"></td></tr><tr><td>WSTG-ATHN-07</td><td>Weak Password Policy</td><td align="center">Yes</td></tr><tr><td>WSTG-ATHN-08</td><td>Weak 安全 Question Answer</td><td align="center">Yes</td></tr><tr><td>WSTG-ATHN-09</td><td>Weak Password Change or Reset Functionalities</td><td align="center">Yes</td></tr><tr><td>WSTG-ATHN-10</td><td>Weaker Authentication in Alternative Channel</td><td align="center">Yes</td></tr><tr><td>WSTG-ATHN-11</td><td>Multi-Factor Authentication (MFA)</td><td align="center">Yes</td></tr><tr><td><strong>WSTG-ATHZ</strong></td><td><strong>Authorization</strong></td><td align="center"></td></tr><tr><td>WSTG-ATHZ-01</td><td>Directory Traversal File Include</td><td align="center">Yes</td></tr><tr><td>WSTG-ATHZ-02</td><td>Bypassing Authorization Schema</td><td align="center">Yes</td></tr><tr><td>WSTG-ATHZ-03</td><td>Privilege Escalation</td><td align="center">Yes</td></tr><tr><td>WSTG-ATHZ-04</td><td>Insecure Direct Object 参考s</td><td align="center">Yes</td></tr><tr><td>WSTG-ATHZ-05</td><td>OAuth Weaknesses</td><td align="center">Yes</td></tr><tr><td><strong>WSTG-SESS</strong></td><td><strong>Session Management</strong></td><td align="center"></td></tr><tr><td>WSTG-SESS-01</td><td>Session Management Schema</td><td align="center">Yes</td></tr><tr><td>WSTG-SESS-02</td><td>Cookies Attributes</td><td align="center">Yes</td></tr><tr><td>WSTG-SESS-03</td><td>Session Fixation</td><td align="center">Yes</td></tr><tr><td>WSTG-SESS-04</td><td>Exposed Session Variables</td><td align="center"></td></tr><tr><td>WSTG-SESS-05</td><td>Cross Site Request Forgery</td><td align="center">Yes</td></tr><tr><td>WSTG-SESS-06</td><td>Logout Functionality</td><td align="center">Yes</td></tr><tr><td>WSTG-SESS-07</td><td>Session Timeout</td><td align="center">Yes</td></tr><tr><td>WSTG-SESS-08</td><td>Session Puzzling</td><td align="center"></td></tr><tr><td>WSTG-SESS-09</td><td>Session Hijacking</td><td align="center"></td></tr><tr><td>WSTG-SESS-10</td><td>JSON Web Tokens</td><td align="center">Yes</td></tr><tr><td>WSTG-SESS-11</td><td>Concurrent Sessions</td><td align="center"></td></tr><tr><td><strong>WSTG-INPV</strong></td><td><strong>Input Validation</strong></td><td align="center"></td></tr><tr><td>WSTG-INPV-01</td><td>Reflected Cross Site Scripting</td><td align="center">Yes</td></tr><tr><td>WSTG-INPV-02</td><td>Stored Cross Site Scripting</td><td align="center">Yes</td></tr><tr><td>WSTG-INPV-03</td><td>HTTP Verb Tampering</td><td align="center"></td></tr><tr><td>WSTG-INPV-04</td><td>HTTP Parameter Pollution</td><td align="center"></td></tr><tr><td>WSTG-INPV-05</td><td>SQL Injection</td><td align="center">Yes</td></tr><tr><td>WSTG-INPV-06</td><td>LDAP Injection</td><td align="center"></td></tr><tr><td>WSTG-INPV-07</td><td>XML Injection</td><td align="center"></td></tr><tr><td>WSTG-INPV-08</td><td>SSI Injection</td><td align="center"></td></tr><tr><td>WSTG-INPV-09</td><td>XPath Injection</td><td align="center"></td></tr><tr><td>WSTG-INPV-10</td><td>IMAP SMTP Injection</td><td align="center"></td></tr><tr><td>WSTG-INPV-11</td><td>Code Injection</td><td align="center">Yes</td></tr><tr><td>WSTG-INPV-12</td><td>Command Injection</td><td align="center">Yes</td></tr><tr><td>WSTG-INPV-13</td><td>Format String Injection</td><td align="center"></td></tr><tr><td>WSTG-INPV-14</td><td>Incubated Vulnerabilities</td><td align="center"></td></tr><tr><td>WSTG-INPV-15</td><td>HTTP Splitting Smuggling</td><td align="center"></td></tr><tr><td>WSTG-INPV-16</td><td>HTTP Incoming Requests</td><td align="center"></td></tr><tr><td>WSTG-INPV-17</td><td>Host Header Injection</td><td align="center"></td></tr><tr><td>WSTG-INPV-18</td><td>Server-Side Template Injection</td><td align="center">Yes</td></tr><tr><td>WSTG-INPV-19</td><td>Server-Side Request Forgery</td><td align="center">Yes</td></tr><tr><td>WSTG-INPV-20</td><td>Mass Assignment</td><td align="center"></td></tr><tr><td><strong>WSTG-ERRH</strong></td><td><strong>Error Handling</strong></td><td align="center"></td></tr><tr><td>WSTG-ERRH-01</td><td>Improper Error Handling</td><td align="center"></td></tr><tr><td>WSTG-ERRH-02</td><td>Stack Traces</td><td align="center"></td></tr><tr><td><strong>WSTG-CRYP</strong></td><td><strong>Cryptography</strong></td><td align="center"></td></tr><tr><td>WSTG-CRYP-01</td><td>Weak Transport Layer 安全</td><td align="center">Yes</td></tr><tr><td>WSTG-CRYP-02</td><td>Padding Oracle</td><td align="center"></td></tr><tr><td>WSTG-CRYP-03</td><td>Sensitive Information Sent Via Unencrypted Channels</td><td align="center">Yes</td></tr><tr><td>WSTG-CRYP-04</td><td>Weak Encryption</td><td align="center"></td></tr><tr><td><strong>WSTG-BUSL</strong></td><td><strong>Business Logic</strong></td><td align="center"></td></tr><tr><td>WSTG-BUSL-01</td><td>Test Business Logic Data Validation</td><td align="center"></td></tr><tr><td>WSTG-BUSL-02</td><td>Test Ability to Forge Requests</td><td align="center"></td></tr><tr><td>WSTG-BUSL-03</td><td>Test Integrity Checks</td><td align="center"></td></tr><tr><td>WSTG-BUSL-04</td><td>Test for Process Timing</td><td align="center"></td></tr><tr><td>WSTG-BUSL-05</td><td>Test Number of Times a Function Can Be Used Limits</td><td align="center"></td></tr><tr><td>WSTG-BUSL-06</td><td>Test Circumvention of Work Flows</td><td align="center"></td></tr><tr><td>WSTG-BUSL-07</td><td>Test Defenses Against Application Misuse</td><td align="center"></td></tr><tr><td>WSTG-BUSL-08</td><td>Test Upload of Unexpected File Types</td><td align="center"></td></tr><tr><td>WSTG-BUSL-09</td><td>Test Upload of Malicious Files</td><td align="center"></td></tr><tr><td>WSTG-BUSL-10</td><td>Test Payment Functionality</td><td align="center"></td></tr><tr><td><strong>WSTG-CLNT</strong></td><td><strong>Client-side</strong></td><td align="center"></td></tr><tr><td>WSTG-CLNT-01</td><td>DOM Based Cross Site Scripting</td><td align="center">Yes</td></tr><tr><td>WSTG-CLNT-02</td><td>JavaScript Execution</td><td align="center">Yes</td></tr><tr><td>WSTG-CLNT-03</td><td>HTML Injection</td><td align="center">Yes</td></tr><tr><td>WSTG-CLNT-04</td><td>Client-Side URL Redirect</td><td align="center">Yes</td></tr><tr><td>WSTG-CLNT-05</td><td>CSS Injection</td><td align="center"></td></tr><tr><td>WSTG-CLNT-06</td><td>Client-Side Resource Manipulation</td><td align="center"></td></tr><tr><td>WSTG-CLNT-07</td><td>Test Cross Origin Resource Sharing</td><td align="center"></td></tr><tr><td>WSTG-CLNT-08</td><td>Cross Site Flashing</td><td align="center"></td></tr><tr><td>WSTG-CLNT-09</td><td>Clickjacking</td><td align="center"></td></tr><tr><td>WSTG-CLNT-10</td><td>Testing WebSockets</td><td align="center"></td></tr><tr><td>WSTG-CLNT-11</td><td>Test Web Messaging</td><td align="center"></td></tr><tr><td>WSTG-CLNT-12</td><td>Test Browser Storage</td><td align="center">Yes</td></tr><tr><td>WSTG-CLNT-13</td><td>Cross Site Script Inclusion</td><td align="center">Yes</td></tr><tr><td>WSTG-CLNT-14</td><td>Reverse Tabnabbing</td><td align="center"></td></tr><tr><td><strong>WSTG-APIT</strong></td><td><strong>API</strong></td><td align="center"></td></tr><tr><td>WSTG-APIT-01</td><td>API Reconnaissance</td><td align="center">Yes</td></tr><tr><td>WSTG-APIT-02</td><td>API Broken Object Level Authorization</td><td align="center">Yes</td></tr><tr><td>WSTG-APIT-99</td><td>Testing GraphQL</td><td align="center">Yes</td></tr></tbody></table>
+<div class="sl-heading-wrapper level-h2"><h2 id="beyond-shannon-oss">Beyond Shannon 开源版</h2><a class="sl-anchor-link" href="#beyond-shannon-oss"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Beyond Shannon 开源版”</span></a></div>
+<p>For organizations that need broader static and organizational coverage, <a href="/docs/explanations/keygraph-platform/">Shannon Pro and 企业版</a> add Code Property Graph SAST, SCA with reachability, secrets scanning, black-box and grey-box testing, finding management, remediation, and verification.</p> </div>  </div> </div>  </main> </div> </div> </div> <footer class="kg-site-footer">
   <div class="kf kf-full">
     <div class="kf-in">
       <div class="kf-links">
       <div class="kf-list">
-        <div class="footer-col-title">Platform</div>
-        <a href="/agentic-whitebox-pentester" class="footer-link">Whitebox Pentester</a>
-        <a href="/agentic-blackbox-pentester" class="footer-link">Blackbox Pentester</a>
-        <a href="/agentic-sast" class="footer-link">Agentic SAST</a>
+        <div class="footer-col-title">平台</div>
+        <a href="/agentic-whitebox-pentester" class="footer-link">白盒渗透测试</a>
+        <a href="/agentic-blackbox-pentester" class="footer-link">黑盒渗透测试</a>
+        <a href="/agentic-sast" class="footer-link">智能体 SAST</a>
         <a href="/sca" class="footer-link">SCA</a>
       </div>
       <div class="kf-list">
-        <div class="footer-col-title">Plans</div>
-        <a href="/pricing" class="footer-link">Pricing</a>
-        <a href="/enterprise" class="footer-link">Enterprise</a>
-        <a href="/attestation" class="footer-link">Attestation</a>
-        <a href="/community-program" class="footer-link">Community Program</a>
+        <div class="footer-col-title">方案</div>
+        <a href="/pricing" class="footer-link">定价</a>
+        <a href="/enterprise" class="footer-link">企业版</a>
+        <a href="/attestation" class="footer-link">出证服务</a>
+        <a href="/community-program" class="footer-link">社区计划</a>
       </div>
       <div class="kf-list">
-        <div class="footer-col-title">Tools</div>
-        <a href="/open-source" class="footer-link">Shannon OSS</a>
-        <a href="/security-scanner" class="footer-link">Security Scanner</a>
+        <div class="footer-col-title">工具</div>
+        <a href="/open-source" class="footer-link">Shannon 开源版</a>
+        <a href="/security-scanner" class="footer-link">安全扫描器</a>
         <a href="/cve-mcp" class="footer-link">CVE MCP Server</a>
       </div>
       <div class="kf-list">
-        <div class="footer-col-title">Resources</div>
-        <a href="/docs/" class="footer-link">Shannon Docs</a>
-        <a href="/integrations" class="footer-link">Integrations</a>
-        <a href="/shannon-benchmark" class="footer-link">Shannon benchmark</a>
-        <a href="/blog" class="footer-link">Blog</a>
+        <div class="footer-col-title">资源</div>
+        <a href="/docs/" class="footer-link">Shannon 文档</a>
+        <a href="/integrations" class="footer-link">集成</a>
+        <a href="/shannon-benchmark" class="footer-link">Shannon 基准测试</a>
+        <a href="/blog" class="footer-link">博客</a>
       </div>
       <div class="kf-list">
-        <div class="footer-col-title">Compare</div>
-        <a href="/keygraph-vs-github-advanced-security" class="footer-link">vs GitHub Advanced Security</a>
-        <a href="/keygraph-vs-semgrep" class="footer-link">vs Semgrep</a>
-        <a href="/keygraph-vs-sonarqube" class="footer-link">vs SonarQube</a>
-        <a href="/keygraph-vs-xbow" class="footer-link">vs XBOW</a>
+        <div class="footer-col-title">对比</div>
+        <a href="/keygraph-vs-github-advanced-security" class="footer-link">对比 GitHub Advanced Security</a>
+        <a href="/keygraph-vs-semgrep" class="footer-link">对比 Semgrep</a>
+        <a href="/keygraph-vs-sonarqube" class="footer-link">对比 SonarQube</a>
+        <a href="/keygraph-vs-xbow" class="footer-link">对比 XBOW</a>
       </div>
       <div class="kf-list">
-        <div class="footer-col-title">Company</div>
-        <a href="/about" class="footer-link">About Keygraph</a>
-        <a href="/contact" class="footer-link">Contact</a>
+        <div class="footer-col-title">公司</div>
+        <a href="/about" class="footer-link">关于 Keygraph</a>
+        <a href="/contact" class="footer-link">联系我们</a>
       </div>
       </div>
       <div class="kf-brand">
         <a href="/"><img src="/public/keygraph-logo.svg?v=1" alt="Keygraph" width="150" height="35" loading="lazy"></a>
-        <p>Continuous Agentic Pentesting</p>
-        <p>&copy; 2026 Keygraph, Inc. All rights reserved.</p>
+        <p>持续智能体渗透测试</p>
+        <p>&copy; 2026 Keygraph, Inc. 保留所有权利。</p>
       </div>
       <div class="kf-side">
         <div class="footer-socials">
@@ -1009,13 +1003,13 @@
           </a>
         </div>
         <div class="kf-line">
-          <a href="/trust" class="footer-link">Trust Center</a>
-          <a href="/code-security-posture" class="footer-link">Code Security Posture</a>
-          <a href="/subprocessors" class="footer-link">Subprocessors</a>
-          <a href="/terms" class="footer-link">Terms of Service</a>
-          <a href="/privacy" class="footer-link">Privacy Policy</a>
-          <a href="/dpa" class="footer-link">DPA</a>
-          <a href="/privacy" class="footer-link" data-cc="show-preferencesModal">Cookie Settings</a>
+          <a href="/trust" class="footer-link">信任中心</a>
+          <a href="/code-security-posture" class="footer-link">代码安全态势</a>
+          <a href="/subprocessors" class="footer-link">子处理者</a>
+          <a href="/terms" class="footer-link">服务条款</a>
+          <a href="/privacy" class="footer-link">隐私政策</a>
+          <a href="/dpa" class="footer-link">数据处理协议（DPA）</a>
+          <a href="/privacy" class="footer-link" data-cc="show-preferencesModal">Cookie 设置</a>
         </div>
       </div>
     </div>

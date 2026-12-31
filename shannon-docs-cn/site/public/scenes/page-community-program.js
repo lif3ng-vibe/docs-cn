@@ -1,4 +1,4 @@
-/* Community Program, between the hero and the closing. Black and white,
+/* 社区计划, between the hero and the closing. Black and white,
    hairlines, every drawing built around where its words stand. */
 (function () {
   var KG = window.KG; if (!KG || !KG.art) return;

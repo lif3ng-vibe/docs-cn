@@ -1,4 +1,4 @@
-/* Only what the Shannon OSS page needs on top of page.css. The page is long,
+/* Only what the Shannon 开源版 page needs on top of page.css. The page is long,
    so its type-only sections sit closer together than the drawn ones. */
 .sx :is(pre, code) { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
 .sx :is(p, li, td) code { font-size: 14px; line-height: inherit; letter-spacing: -0.01em; color: var(--kg-ink); background: none; border: 0; border-radius: 0; padding: 0; white-space: normal; overflow-wrap: anywhere; }

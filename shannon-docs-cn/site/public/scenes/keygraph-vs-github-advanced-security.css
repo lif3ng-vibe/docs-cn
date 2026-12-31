@@ -1,4 +1,4 @@
-/* GitHub Advanced Security hero: the copy stands at the right like a station
+/* GitHub Advanced 安全 hero: the copy stands at the right like a station
    building, and every track in the yard comes round under it. */
 .kh-yard .kh-copy { position: relative; z-index: 1; box-sizing: border-box; width: 100%; max-width: 1200px; margin: 0 auto;
   padding: clamp(96px, 13.5svh, 132px) 24px 0; display: grid; grid-template-columns: max-content; justify-content: end; }
@@ -16,7 +16,7 @@
   .kh-yard .kh-foot { margin-top: 24px; }
 }
 
-/* GitHub Advanced Security closing: the copy is a band across the top, the
+/* GitHub Advanced 安全 closing: the copy is a band across the top, the
    headline at the left and the rest at the right, and the board runs on under
    it. The last tenth is left to the fade into the footer. */
 .kc-galton { min-height: clamp(960px, 116svh, 1140px); }

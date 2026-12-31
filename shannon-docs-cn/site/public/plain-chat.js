@@ -47,9 +47,9 @@
       },
       threadDetails: { priority: 3, externalId: `${threadPrefix}:${crypto.randomUUID()}` },
       chatButtons: [
-        { text: 'Talk to sales', icon: 'support' },
-        { text: 'Ask a question', icon: 'chat' },
-        { text: 'Share feedback', icon: 'bulb' },
+        { text: '联系销售', icon: 'support' },
+        { text: '提问', icon: 'chat' },
+        { text: '反馈意见', icon: 'bulb' },
       ],
     });
   };

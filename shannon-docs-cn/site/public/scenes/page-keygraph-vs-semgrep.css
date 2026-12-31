@@ -1,4 +1,4 @@
-/* Only what the Keygraph vs Semgrep page needs on top of page.css. The page is
+/* Only what the Keygraph 对比 Semgrep page needs on top of page.css. The page is
    long, so its type-only sections sit closer together than the drawn ones. */
 .sx :is(pre, code) { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
 html main#main-content.sx-page .sx :is(p, li, td) code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; line-height: inherit; letter-spacing: -0.01em; color: var(--kg-ink); background: none; border: 0; border-radius: 0; padding: 0; white-space: normal; overflow-wrap: anywhere; }

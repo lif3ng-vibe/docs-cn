@@ -1,4 +1,4 @@
-/* Open source hero: Shannon is open, so the wordmark can be taken apart. Its
+/* 开源 hero: Shannon is open, so the wordmark can be taken apart. Its
    solid cells (the same rectangles as the logo file) are blocks, every block
    is a run of plates, and the further back you look the further the plates
    have drifted from one another. They arrive scattered and slide together
@@ -119,7 +119,7 @@ KG.scene('.kh-apart', function (s) {
   };
 });
 
-/* Open source closing: the real command, in letters built the way a stacking
+/* 开源 closing: the real command, in letters built the way a stacking
    game builds them. Thousands of square cells slide down their own plumb lines
    on one long parabola, the bottom row first, and turn solid as they land.
    One whole letter is the finding: the first at sign, and on a phone, which

@@ -1,4 +1,4 @@
-/* Contact hero: two people talking. One ripple leaves a fixed point, ours, and
+/* 联系我们 hero: two people talking. One ripple leaves a fixed point, ours, and
    a second leaves yours. Each carries only so far: its rings thin as they
    travel, and the last one is the rim. Neither says anything alone; where the
    two cross, both speak up and a pattern appears between them. Their reach is
@@ -44,7 +44,7 @@ KG.scene('.kh-two', function (s) {
   };
 });
 
-/* Contact, closing: thirty minutes, one slab each. A touch at the far end runs
+/* 联系我们, closing: thirty minutes, one slab each. A touch at the far end runs
    through all of them: each slab falls until its edge meets the next one,
    hands its speed over and leans there, as real ones do. Then they stand up
    again in the same order. The last minute is the solid one. Push any slab

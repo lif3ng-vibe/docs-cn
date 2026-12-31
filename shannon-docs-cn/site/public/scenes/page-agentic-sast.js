@@ -1,4 +1,4 @@
-/* The Agentic SAST page's own drawings, between the hero and the closing.
+/* The 智能体 SAST page's own drawings, between the hero and the closing.
    Black and white, hairlines, every one built around where its words stand. */
 (function () {
   var KG = window.KG; if (!KG || !KG.art) return;
@@ -182,7 +182,7 @@
         FK.forEach(function (f) { var d = head - f.x; if (d < -W * 0.15) d += W * 1.15; var up = d < 0 ? ease((d + W * 0.15) / (W * 0.12)) : 1 - inout(d / (W * 0.035)); if (T < 2000) up *= step(T, 1200, 2000); if (up < 0.02) return; g.setLineDash([2, 3]); g.beginPath(); for (j = -3; j <= 3; j++) seg(g, f.x + j * 2.5 + 0.5, y0, f.x + j * 2.5 + 0.5, y0 - f.h * (0.8 + 0.2 * Math.abs(sin(j * 7))) * up); A.ink(g, C.mist); g.setLineDash([]); });
         /* Where the scan is reading. */
         if (T > 1600) { g.fillStyle = C.cream; g.fillRect(head - 1, y0 - 34, 2, 50); }
-        SRC.forEach(function (c) { if (c.x > W - 60 || sm && !c.crit) return; A.t(g, c.crit ? 'Critical' : 'High', c.x, y0 + 30, { s: 15, w: 500, a: 'center' }); });
+        SRC.forEach(function (c) { if (c.x > W - 60 || sm && !c.crit) return; A.t(g, c.crit ? '严重' : '高危', c.x, y0 + 30, { s: 15, w: 500, a: 'center' }); });
       }
     };
   });
@@ -228,7 +228,7 @@
   /* 5. One queue. Four lanes of cards, one per scan type, run together into a
      single line that comes toward you. Two cards on one weakness become one. */
   KG.scene('.sx-queue', function (s) {
-    var b, V, Fr, S0, sm, NAME = ['Whitebox', 'Blackbox', 'SAST', 'SCA'], LX, LY, far = 30, OX = 0, OY = 0, K = 0.15;
+    var b, V, Fr, S0, sm, NAME = ['白盒', '黑盒', 'SAST', 'SCA'], LX, LY, far = 30, OX = 0, OY = 0, K = 0.15;
     /* A card at place z in the line. o: 0 in the line, 1 out in its own lane. */
     function spot(z, l, o) { var D = 1 + z * K; q[0] = V[0] + (Fr[0] - V[0]) / D + LX[l] * o + OX; q[1] = V[1] + (Fr[1] - V[1]) / D + LY[l] * o + OY; return S0 / D; }
     function card(g, x, y, w, kinds, edge, ink, fillIt) {

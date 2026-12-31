@@ -1,7 +1,7 @@
-/* Legal hero, one for each document: loops that hold. A tube with no ends is
+/* 法律条款 hero, one for each document: loops that hold. A tube with no ends is
    ruled in hoops, and each page ties it its own way. Terms: a trefoil, one
    strand bound to itself. Privacy: a ring with a coil closed all the way round
-   it. The addendum: a second ring linked through the first. Subprocessors:
+   it. The addendum: a second ring linked through the first. 子处理者:
    three rings where no two are linked and all three hold. Every hoop is the
    front half of a true circle, and nearer stretches of the tube hide the ones
    behind. The pointer is a swelling that runs along the tube. */

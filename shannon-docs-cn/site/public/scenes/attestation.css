@@ -1,4 +1,4 @@
-/* Attestation hero: the word low on the left, the rosette turning above and to
+/* 出证服务 hero: the word low on the left, the rosette turning above and to
    the right of it, off three sides of the frame. */
 .kh-guilloche { --run: 90px; --fade: 170px; display: flex; align-items: flex-end; }
 :is(#main-content, main) .kh-guilloche .kh-copy { position: relative; z-index: 1; box-sizing: border-box; width: 100%; max-width: 1200px; margin: 0 auto; padding: 120px 24px 56px; pointer-events: none; }
@@ -13,7 +13,7 @@
   .kh-guilloche .kh-sub { margin-top: 22px; }
 }
 
-/* Attestation closing: copy at the top, the pen writes under it. */
+/* 出证服务 closing: copy at the top, the pen writes under it. */
 .kc-sign { display: flex; align-items: flex-start; min-height: clamp(712px, 80svh, 838px); }
 .kc-sign::after { height: 10%; }
 :is(#main-content, main) .kc-sign .kc-copy { width: 100%; max-width: 1200px; margin: 0 auto; padding: 100px 24px 0; pointer-events: none; }

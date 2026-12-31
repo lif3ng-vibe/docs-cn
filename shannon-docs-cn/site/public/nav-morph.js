@@ -120,7 +120,7 @@
   if (mobile && hamburger) {
     hamburger.setAttribute('aria-controls', mobile.id);
     mobile.setAttribute('role', 'navigation');
-    mobile.setAttribute('aria-label', 'Mobile navigation');
+    mobile.setAttribute('aria-label', '移动端导航');
     function route(url) { return url.pathname.replace(/(?:index)?\.html$/, '').replace(/\/$/, ''); }
     mobile.querySelectorAll('a[href]').forEach(function (link) {
       if (link.origin === location.origin && route(link) === route(location)) link.setAttribute('aria-current', 'page');
@@ -128,7 +128,7 @@
     function sync() {
       var expanded = mobile.classList.contains('open');
       hamburger.setAttribute('aria-expanded', String(expanded));
-      hamburger.setAttribute('aria-label', expanded ? 'Close menu' : 'Open menu');
+      hamburger.setAttribute('aria-label', expanded ? '关闭菜单' : '打开菜单');
     }
     sync();
     window.addEventListener('resize', function () {
@@ -153,8 +153,8 @@
 })();
 
 /* Header CTA: the two labels sit in the same grid cell and cross-fade as the
-   bar condenses, so "Schedule a Technical Demo" fades out with the rest of the
-   header and "Contact Sales" fades in rather than cutting. The button's width
+   bar condenses, so "预约技术演示" fades out with the rest of the
+   header and "联系销售" fades in rather than cutting. The button's width
    is set to whichever label is showing, so the pill eases between the two
    instead of snapping. */
 (function () {

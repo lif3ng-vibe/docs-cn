@@ -1,4 +1,4 @@
-/* Integrations hero: the tools you run, as threads. Eighteen bands hang down,
+/* 集成 hero: the tools you run, as threads. Eighteen bands hang down,
    one for each integration on this page, and the bands that cross them go over
    one and under the next until it is all one cloth: tight in the middle, loose
    where it leaves the frame. It is fanned out at the top and hangs level at the
@@ -90,7 +90,7 @@ KG.scene('.kh-weave', function (s) {
   function reach(i, T, l) { return (s.W + 20 + BP * 2) * KG.inout((T - 620 - i * 100) / 1640) - BP * 2 * l; }
 });
 
-/* Integrations, closing: your side and ours, zipped. Two tapes lie apart in a
+/* 集成, closing: your side and ours, zipped. Two tapes lie apart in a
    parabola with the copy in the open mouth; the closing point runs across and
    behind it every tooth sits between two of the other side's. Teeth keep their
    place on the tape, so they travel along the curve as it opens. The pointer

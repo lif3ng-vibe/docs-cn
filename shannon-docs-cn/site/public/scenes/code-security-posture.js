@@ -1,4 +1,4 @@
-/* Code Security Posture hero: a page of code runs down into one slit and comes
+/* 代码安全态势 hero: a page of code runs down into one slit and comes
    out below as narrow strips. They curl, sway, thin out and end, because the
    full copy is not kept. One whole strip is the finding: the only piece worth
    keeping. The pointer parts the strips. */

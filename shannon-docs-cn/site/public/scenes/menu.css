@@ -17,7 +17,7 @@ html #main-nav .nav-mega .nm.nav-dropdown {
 }
 html #main-nav .nav-mega:is(:hover, :focus-within) .nm.nav-dropdown { transform: none; }
 html #main-nav #resources-dropdown .nm.nav-dropdown { width: 547px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-/* Where the header is tight, Company keeps clear of the right margin. */
+/* Where the header is tight, 公司 keeps clear of the right margin. */
 @media (max-width: 1330px) { html #main-nav #company-dropdown .nm.nav-dropdown { right: calc(max(var(--frame-inset, 24px), (100% - var(--frame-max, 1200px)) / 2) + 24px); } }
 
 html #main-nav .nm .nm-i { display: block; margin: 0 -12px; padding: 7px 12px 8px; border: 0; border-radius: 10px; background: none; text-decoration: none; transition: background 0.16s ease; }
@@ -30,7 +30,7 @@ html #main-nav .nm .nm-i + .nm-h { margin-top: 32px; }
 html #main-nav .nm .nm-two { grid-column: span 2; display: grid; grid-auto-flow: column; grid-template: auto repeat(3, auto) / repeat(2, minmax(0, 1fr)); gap: 0 28px; }
 html #main-nav .nm .nm-two .nm-h { grid-column: 1 / -1; }
 
-/* Shannon OSS: a darker panel set into the menu. menu.js draws in it. */
+/* Shannon 开源版: a darker panel set into the menu. menu.js draws in it. */
 html #main-nav .nm .nm-oss { position: relative; align-self: stretch; display: flex; flex-direction: column; justify-content: flex-end; margin: -12px -16px -7px 0; box-sizing: border-box; padding: 0 18px 16px; overflow: hidden; border-radius: 8px; background: var(--kg-page); text-decoration: none; }
 .nm-oss canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 html #main-nav .nm .nm-oss b { position: relative; font: 400 18px/22px var(--sans); letter-spacing: -0.015em; color: var(--kg-ink); }

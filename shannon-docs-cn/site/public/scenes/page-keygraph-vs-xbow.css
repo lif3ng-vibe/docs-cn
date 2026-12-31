@@ -1,4 +1,4 @@
-/* Only what the Keygraph vs XBOW page needs on top of page.css. */
+/* Only what the Keygraph 对比 XBOW page needs on top of page.css. */
 :is(#main-content, main) .sx b { font-weight: 500; color: var(--kg-ink); }
 :is(#main-content, main) .sx-first .vx-rest { max-width: 72ch; }
 /* Labels that began in lower case inside their old boxes. */

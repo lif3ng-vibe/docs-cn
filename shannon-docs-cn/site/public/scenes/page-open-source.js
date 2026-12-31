@@ -1,4 +1,4 @@
-/* The Shannon OSS page's own drawings, between the hero and the closing.
+/* The Shannon 开源版 page's own drawings, between the hero and the closing.
    Black and white, hairlines, every one built around where its words stand. */
 (function () {
   var KG = window.KG; if (!KG || !KG.art) return;

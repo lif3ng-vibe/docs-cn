@@ -1,4 +1,4 @@
-/* The legal pages (terms, privacy, DPA, subprocessors). The opening: the knot
+/* The legal pages (terms, privacy, 数据处理协议（DPA）, subprocessors). The opening: the knot
    takes the right, the title stands low on the left. Then the document: every
    section's name on the left, which stays in view while its text is read on
    the right. Two sizes of type, hairlines between sections, nothing boxed. */
@@ -34,7 +34,7 @@ html #main-content.sx-page .lg-text > :is(h3, h4):first-child { margin-top: 0; }
 .lg-text li li:last-child { padding-bottom: 0; }
 html #main-content.sx-page .lg-text blockquote { margin: 40px 0; padding: 22px 0 24px; border: 0; border-top: 1px solid var(--kg-rule); border-bottom: 1px solid var(--kg-rule); border-radius: 0; background: none; color: var(--kg-copy); overflow-wrap: anywhere; }
 html #main-content.sx-page .lg-text .legal-updated { margin-top: 44px; font-size: 15px; color: var(--kg-muted); }
-/* Privacy and DPA show the date first: their own text says it is at the top. */
+/* Privacy and 数据处理协议（DPA） show the date first: their own text says it is at the top. */
 html #main-content.sx-page .lg-text .legal-updated:first-child { margin: 0 0 28px; }
 /* Tables: hairline rows, header words in normal case. */
 .lg-table { margin: 32px 0 36px; overflow-x: auto; -webkit-overflow-scrolling: touch; }

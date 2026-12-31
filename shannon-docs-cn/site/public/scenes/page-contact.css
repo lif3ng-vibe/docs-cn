@@ -1,4 +1,4 @@
-/* Contact: three ways in, each a word at full size. The whole row is the link. */
+/* 联系我们: three ways in, each a word at full size. The whole row is the link. */
 .sx-ways { padding: 72px 0 48px; }
 .sx-ways li { border-top: 1px solid var(--kg-rule); }
 .sx-ways li:last-child { border-bottom: 1px solid var(--kg-rule); }

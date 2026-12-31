@@ -1,4 +1,4 @@
-/* Integrations, between the hero and the closing. Black and white, hairlines,
+/* 集成, between the hero and the closing. Black and white, hairlines,
    every drawing built around where its words stand. */
 (function () {
   var KG = window.KG; if (!KG || !KG.art) return;

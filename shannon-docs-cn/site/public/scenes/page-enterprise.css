@@ -1,4 +1,4 @@
-/* Only what the Enterprise page needs on top of page.css. */
+/* Only what the 企业版 page needs on top of page.css. */
 :is(#main-content, main) .sx-inside h2 { width: min(600px, 100vw - 48px); max-width: none; }
 .sx-inside .sx-split { min-height: clamp(820px, 46vw, 1180px); }
 

@@ -1,4 +1,4 @@
-/* Pricing: the abacus. A seat is a person, counted one at a time. The bar
+/* 定价: the abacus. A seat is a person, counted one at a time. The bar
    stands between the two lists of questions under it. On both sides of it the
    counted beads sit close to the bar, lit; the rest wait far out and run off
    the page. Now and then one slides across, and one goes back: people join,

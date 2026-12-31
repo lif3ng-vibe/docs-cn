@@ -1,4 +1,4 @@
-/* Enterprise hero: everything moves except the ground in the middle. The lines
+/* 企业版 hero: everything moves except the ground in the middle. The lines
    are a true flow around a smooth round obstacle (the exact potential flow,
    from the conformal map of its outside). It arrives from the right, parts and
    streams on; no line ever crosses. Inside, nothing moves. Every line is the
@@ -112,7 +112,7 @@ KG.scene('.kh-still', function (s) {
   };
 });
 
-/* Enterprise closing: rough ground that comes down to level ground. These are
+/* 企业版 closing: rough ground that comes down to level ground. These are
    real contours of one terrain, a line for every step in height. The land
    falls to a winding shore beside the copy, so the lines gather there, thin out
    and end; the copy stands where nothing is left to climb. The pointer raises a

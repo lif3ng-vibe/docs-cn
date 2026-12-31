@@ -1,4 +1,4 @@
-/* The Shannon OSS panel in the Platform menu: a globe made of the logo's own
+/* The Shannon 开源版 panel in the 平台 menu: a globe made of the logo's own
    blocks. The name runs around it in rings, each ring turning the other way
    from the next. Light comes from the upper right, so the side by the words
    stays dark. It opens with the menu and turns with the pointer, and nothing

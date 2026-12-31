@@ -1,4 +1,4 @@
-/* The Code Security Posture page's own drawings, between the hero and the
+/* The 代码安全态势 page's own drawings, between the hero and the
    closing. Black and white, hairlines, every one built around where its words
    stand. */
 (function () {

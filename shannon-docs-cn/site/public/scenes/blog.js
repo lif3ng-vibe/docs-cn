@@ -1,4 +1,4 @@
-/* Blog hero: a book seen from the end of its spine. Every sheet stands on the
+/* 博客 hero: a book seen from the end of its spine. Every sheet stands on the
    same line, bends on a parabola and is ruled like a page, and they turn over
    one after another, the way an archive is read. The pointer riffles them: the
    place where the book falls open follows it, and quick sheets lag and bend. */

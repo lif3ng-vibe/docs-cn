@@ -1,4 +1,4 @@
-/* The Attestation page's own drawings, between the hero and the closing.
+/* The 出证服务 page's own drawings, between the hero and the closing.
    Black and white, hairlines, every one built around where its words stand. */
 (function () {
   var KG = window.KG; if (!KG || !KG.art) return;

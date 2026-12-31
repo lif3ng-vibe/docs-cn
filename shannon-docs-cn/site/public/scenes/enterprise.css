@@ -1,4 +1,4 @@
-/* Enterprise hero: the copy stands on the still ground the flow parts around. */
+/* 企业版 hero: the copy stands on the still ground the flow parts around. */
 .kh-still { display: flex; align-items: center; }
 :is(#main-content, main) .kh-still .kh-copy { position: relative; z-index: 1; box-sizing: border-box; width: 100%; max-width: 1200px; margin: 0 auto; padding: 108px 24px 60px; pointer-events: none; }
 .kh-still .kh-plot { box-sizing: border-box; width: clamp(540px, min(43vw, 74svh), 640px); aspect-ratio: 1; margin-left: -40px; padding: 36px 40px 34px; display: flex; flex-direction: column; pointer-events: auto; }
@@ -27,7 +27,7 @@
 :is(#main-content, main) .kh-still ~ .sh-arch-lattice-section { padding-top: 0 !important; }
 :is(#main-content, main) .kh-still ~ .sh-arch-lattice-section > .p2-wrap:first-child > .p2-cells-title:first-child { border-top-color: transparent !important; }
 
-/* Enterprise closing: the copy stands on the one plot that was levelled, as
+/* 企业版 closing: the copy stands on the one plot that was levelled, as
    one block: the question on two lines, what happens next, the button. */
 .kc-contour { display: flex; align-items: center; }
 :is(#main-content, main) .kc-contour .kc-copy { width: 100%; max-width: 1200px; margin: 0 auto; padding: 88px 24px 64px; pointer-events: none; }

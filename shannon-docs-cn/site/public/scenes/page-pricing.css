@@ -1,7 +1,7 @@
-/* Pricing: the four plans, what each one has, the questions, and how a seat
+/* 定价: the four plans, what each one has, the questions, and how a seat
    is counted. */
 
-/* Plans. One row each, the price at full size. */
+/* 方案. One row each, the price at full size. */
 .sx-plans { padding: 72px 0 24px; }
 .sx-plans .sx-table { margin-top: 0; }
 .sx-plans .sx-table tr:last-child :is(th, td) { border-bottom: 1px solid var(--kg-rule); }

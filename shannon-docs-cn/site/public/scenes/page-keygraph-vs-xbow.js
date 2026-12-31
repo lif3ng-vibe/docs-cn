@@ -1,4 +1,4 @@
-/* The Keygraph vs XBOW page's own drawings, between the hero and the closing.
+/* The Keygraph 对比 XBOW page's own drawings, between the hero and the closing.
    Black and white, hairlines, every one built around where its words stand. */
 (function () {
   var KG = window.KG; if (!KG || !KG.art) return;
@@ -63,7 +63,7 @@
      is not on the track for the third, and covers half of the last. Keygraph's
      goes all the way round and meets its own start. */
   KG.scene('.sx-lap', function (s) {
-    var W, sm, box, f, li, cam, cx, cy, K, PIT, DIST = 330, a, r0, r1, rx, rk, N, gap, sg, hot, M = 128, SP, RUN, LB, P = { on: 0 }, o = [0, 0], q = [0, 0, 0, 0], NAME = ['Find', 'Prove', 'Fix', 'Verify'];
+    var W, sm, box, f, li, cam, cx, cy, K, PIT, DIST = 330, a, r0, r1, rx, rk, N, gap, sg, hot, M = 128, SP, RUN, LB, P = { on: 0 }, o = [0, 0], q = [0, 0, 0, 0], NAME = ['发现', '证明', 'Fix', '验证'];
     /* Every lane crosses the same spokes. A spoke is a foot and a direction on
        the ground. u is the lap, 0 and 1 at the start, quarter by quarter. */
     function spoke(u) {

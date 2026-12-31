@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar class="astro-bguv2lll"> <head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>AI Providers | Shannon Docs</title><link rel="canonical" href="https://keygraph.io/docs/how-to/ai-providers/"/><link rel="sitemap" href="/docs/sitemap-index.xml"/><script nonce="8lwGdE6bLRxiAUDc6QZSxXee">(function(){function w(){document.querySelectorAll('.sl-markdown-content table').forEach(function(t){var p=t.parentElement;if(p&&p.classList.contains('table-scroll'))return;var d=document.createElement('div');d.className='table-scroll';t.replaceWith(d);d.appendChild(t);var h=[].map.call(t.querySelectorAll('thead th'),function(x){return [].map.call(x.childNodes,function(n){return n.textContent;}).join(' ').replace(/\s+/g,' ').trim();});t.querySelectorAll('tbody tr').forEach(function(r){[].forEach.call(r.children,function(c,i){if(i&&h[i])c.setAttribute('data-l',h[i]);});});});document.querySelectorAll('.sl-markdown-content :not(pre) > code').forEach(function(c){if(c.textContent.length<=(c.closest('td:first-child')?36:c.closest('td')?22:28))c.classList.add('kg-nb');});}if(document.readyState!=='loading')w();else document.addEventListener('DOMContentLoaded',w);document.addEventListener('astro:page-load',w);})();</script><link rel="shortcut icon" href="/docs/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v6.4.8"/><meta name="generator" content="Starlight v0.40.0"/><meta property="og:title" content="AI Providers"/><meta property="og:type" content="article"/><meta property="og:url" content="https://keygraph.io/docs/how-to/ai-providers/"/><meta property="og:locale" content="en"/><meta property="og:description" content="Configure Anthropic, OpenAI, xAI, AWS Bedrock, any Pi-catalogue provider, a custom LLM gateway, or a local model."/><meta property="og:site_name" content="Shannon Docs"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="Configure Anthropic, OpenAI, xAI, AWS Bedrock, any Pi-catalogue provider, a custom LLM gateway, or a local model."/><meta property="og:image" content="https://keygraph.io/public/og-image.png"/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta name="twitter:image" content="https://keygraph.io/public/og-image.png"/>  <script nonce="8lwGdE6bLRxiAUDc6QZSxXee">
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar class="astro-bguv2lll"> <head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>AI Providers | Shannon 文档</title><link rel="canonical" href="https://keygraph.io/docs/how-to/ai-providers/"/><link rel="sitemap" href="/docs/sitemap-index.xml"/><script nonce="8lwGdE6bLRxiAUDc6QZSxXee">(function(){function w(){document.querySelectorAll('.sl-markdown-content table').forEach(function(t){var p=t.parentElement;if(p&&p.classList.contains('table-scroll'))return;var d=document.createElement('div');d.className='table-scroll';t.replaceWith(d);d.appendChild(t);var h=[].map.call(t.querySelectorAll('thead th'),function(x){return [].map.call(x.childNodes,function(n){return n.textContent;}).join(' ').replace(/\s+/g,' ').trim();});t.querySelectorAll('tbody tr').forEach(function(r){[].forEach.call(r.children,function(c,i){if(i&&h[i])c.setAttribute('data-l',h[i]);});});});document.querySelectorAll('.sl-markdown-content :not(pre) > code').forEach(function(c){if(c.textContent.length<=(c.closest('td:first-child')?36:c.closest('td')?22:28))c.classList.add('kg-nb');});}if(document.readyState!=='loading')w();else document.addEventListener('DOMContentLoaded',w);document.addEventListener('astro:page-load',w);})();</script><link rel="shortcut icon" href="/docs/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v6.4.8"/><meta name="generator" content="Starlight v0.40.0"/><meta property="og:title" content="AI Providers"/><meta property="og:type" content="article"/><meta property="og:url" content="https://keygraph.io/docs/how-to/ai-providers/"/><meta property="og:locale" content="en"/><meta property="og:description" content="Configure Anthropic, OpenAI, xAI, AWS Bedrock, any Pi-catalogue provider, a custom LLM gateway, or a local model."/><meta property="og:site_name" content="Shannon 文档"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="Configure Anthropic, OpenAI, xAI, AWS Bedrock, any Pi-catalogue provider, a custom LLM gateway, or a local model."/><meta property="og:image" content="https://keygraph.io/public/og-image.png"/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta name="twitter:image" content="https://keygraph.io/public/og-image.png"/>  <script nonce="8lwGdE6bLRxiAUDc6QZSxXee">
   (function () {
     window.dataLayer = window.dataLayer || [];
     function gtag() { window.dataLayer.push(arguments); }
@@ -34,84 +34,78 @@
 </script>  <link rel="preconnect" href="https://use.typekit.net" crossorigin> <link rel="stylesheet" href="https://use.typekit.net/myc4max.css">  <link rel="stylesheet" href="/public/vendor/cookieconsent/cookieconsent.css"> <link rel="stylesheet" href="/public/cookie-consent.css?v=4"> <script defer src="/public/vendor/cookieconsent/cookieconsent.umd.js" nonce="8lwGdE6bLRxiAUDc6QZSxXee"></script> <script defer src="/public/cookie-consent.js?v=3" nonce="8lwGdE6bLRxiAUDc6QZSxXee"></script>  <link rel="stylesheet" href="/public/scenes/footer.css?v=21"> <link rel="stylesheet" href="/public/scenes/menu.css?v=5"> <link rel="stylesheet" href="/public/theme.css?v=4"> <script defer src="/public/scenes/core.js?v=12" nonce="8lwGdE6bLRxiAUDc6QZSxXee"></script> <script defer src="/public/scenes/footer.js?v=7" nonce="8lwGdE6bLRxiAUDc6QZSxXee"></script> <script defer src="/public/scenes/fold.js?v=2" nonce="8lwGdE6bLRxiAUDc6QZSxXee"></script> <script defer src="/public/scenes/menu.js?v=5" nonce="8lwGdE6bLRxiAUDc6QZSxXee"></script>  <script defer src="/public/plain-chat.js?v=12" nonce="8lwGdE6bLRxiAUDc6QZSxXee"></script><script src="/public/theme.js?v=5" nonce="8lwGdE6bLRxiAUDc6QZSxXee"></script> <script nonce="8lwGdE6bLRxiAUDc6QZSxXee">
   window.StarlightThemeProvider = { updatePickers: function () {} };
 </script><link rel="stylesheet" href="/docs/_astro/print.DNXP8c50.css" media="print"><link rel="stylesheet" href="/docs/_astro/common.B-Ib7f0A.css"><link rel="stylesheet" href="/docs/_astro/Badge.Cg333Tsh.css"><script type="module" src="/docs/_astro/page.B_tncCx8.js" nonce="8lwGdE6bLRxiAUDc6QZSxXee"></script><style>@layer starlight.components{starlight-tabs:where(.astro-esqgolmp){display:block}.tablist-wrapper:where(.astro-esqgolmp){overflow-x:auto}:where(.astro-esqgolmp)[role=tablist]{display:flex;list-style:none;border-bottom:2px solid var(--sl-color-gray-5);padding:0}.tab:where(.astro-esqgolmp){display:flex}.tab:where(.astro-esqgolmp)>:where(.astro-esqgolmp)[role=tab]{--sl-tab-color-border: var(--sl-color-gray-5);display:flex;align-items:center;gap:.5rem;line-height:var(--sl-line-height-headings);padding:.275rem 1.25rem;text-decoration:none;box-shadow:0 2px 0 var(--sl-tab-color-border);color:var(--sl-color-gray-3);outline-offset:var(--sl-outline-offset-inside);overflow-wrap:initial}.tab:where(.astro-esqgolmp) :where(.astro-esqgolmp)[role=tab][aria-selected=true]{--sl-tab-color-border: var(--sl-color-text-accent);color:var(--sl-color-white);font-weight:600}.tablist-wrapper:where(.astro-esqgolmp)~[role=tabpanel]{margin-top:1rem}}@layer starlight.components{.sl-steps{--bullet-size: calc(var(--sl-line-height) * 1rem);--bullet-margin: .375rem;list-style:none;counter-reset:steps-counter var(--sl-steps-start, 0);padding-inline-start:0}.sl-steps>li{counter-increment:steps-counter;position:relative;padding-inline-start:calc(var(--bullet-size) + 1rem);padding-bottom:1px;min-height:calc(var(--bullet-size) + var(--bullet-margin))}.sl-steps>li+li{margin-top:0}.sl-steps>li:before{content:counter(steps-counter);position:absolute;top:0;inset-inline-start:0;width:var(--bullet-size);height:var(--bullet-size);line-height:var(--bullet-size);font-size:var(--sl-text-xs);font-weight:600;text-align:center;color:var(--sl-color-white);background-color:var(--sl-color-gray-6);border-radius:99rem;box-shadow:inset 0 0 0 1px var(--sl-color-gray-5)}.sl-steps>li:after{--guide-width: 1px;content:"";position:absolute;top:calc(var(--bullet-size) + var(--bullet-margin));bottom:var(--bullet-margin);inset-inline-start:calc((var(--bullet-size) - var(--guide-width)) / 2);width:var(--guide-width);background-color:var(--sl-color-hairline-light)}}@layer starlight.content{.sl-steps>li>:first-child{--lh: calc(1em * var(--sl-line-height));--shift-y: calc(.5 * (var(--bullet-size) - var(--lh)));transform:translateY(var(--shift-y));margin-bottom:var(--shift-y)}.sl-steps>li>:first-child:where(h1,h2,h3,h4,h5,h6){--lh: calc(1em * var(--sl-line-height-headings))}@supports (--prop: 1lh){.sl-steps>li>:first-child{--lh: 1lh}}}
-</style></head> <body class="astro-bguv2lll"> <a href="#_top" class="astro-7q3lir66">Skip to content</a> <div class="page sl-flex astro-4toy2ex6"> <header class="header astro-4toy2ex6"><nav id="main-nav">
+</style></head> <body class="astro-bguv2lll"> <a href="#_top" class="astro-7q3lir66">跳到正文</a> <div class="page sl-flex astro-4toy2ex6"> <header class="header astro-4toy2ex6"><nav id="main-nav">
   <div class="nav-inner">
     <div class="nav-left">
       <a href="/" class="nav-logo"><img src="/public/keygraph-logo.svg?v=1" alt="Keygraph" width="109" height="26"></a>
     </div>
     <div class="nav-links">
       <div class="nav-dropdown-wrap nav-mega" id="platform-dropdown">
-        <button class="nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false">
-          Platform
-          <svg class="nav-chev" aria-hidden="true" viewBox="0 0 24 24"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><path d="M6 9L12 15L18 9"/></g></svg>
+        <button class="nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false">平台<svg class="nav-chev" aria-hidden="true" viewBox="0 0 24 24"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><path d="M6 9L12 15L18 9"/></g></svg>
         </button>
         <div class="nav-dropdown nav-mega-panel nm">
             <div class="nm-col">
-              <div class="nm-h">Platform</div>
-              <a class="nm-i" href="/agentic-whitebox-pentester"><b>Whitebox Pentester</b><span>Reads your code, then exploits the app</span></a>
-              <a class="nm-i" href="/agentic-blackbox-pentester"><b>Blackbox Pentester</b><span>Attacks your app from the outside</span></a>
-              <a class="nm-i" href="/agentic-sast"><b>Agentic SAST</b><span>Data-flow findings, secrets included</span></a>
-              <a class="nm-i" href="/sca"><b>SCA</b><span>Shows which CVEs your code reaches</span></a>
+              <div class="nm-h">平台</div>
+              <a class="nm-i" href="/agentic-whitebox-pentester"><b>白盒渗透测试</b><span>先读你的代码，再对应用实施利用</span></a>
+              <a class="nm-i" href="/agentic-blackbox-pentester"><b>黑盒渗透测试</b><span>从外部攻击你的应用</span></a>
+              <a class="nm-i" href="/agentic-sast"><b>智能体 SAST</b><span>数据流发现项，含敏感信息</span></a>
+              <a class="nm-i" href="/sca"><b>SCA</b><span>显示你的代码会触达哪些 CVE</span></a>
             </div>
             <div class="nm-col">
-              <div class="nm-h">Tools</div>
-              <a class="nm-i" href="/security-scanner"><b>Security Scanner</b><span>Free React and Next.js scan, in beta</span></a>
-              <a class="nm-i" href="/cve-mcp"><b>CVE MCP Server</b><span>Dependency checks in your AI assistant</span></a>
-              <div class="nm-h">Services</div>
-              <a class="nm-i" href="/attestation"><b>Attestation</b><span>Signed pentest reports for audits</span></a>
+              <div class="nm-h">工具</div>
+              <a class="nm-i" href="/security-scanner"><b>安全扫描器</b><span>免费 React 与 Next.js 扫描（beta 中）</span></a>
+              <a class="nm-i" href="/cve-mcp"><b>CVE MCP Server</b><span>在你的 AI 助手里检查依赖</span></a>
+              <div class="nm-h">服务</div>
+              <a class="nm-i" href="/attestation"><b>出证服务</b><span>审计用签名渗透测试报告</span></a>
             </div>
-            <a class="nm-oss" href="/open-source"><canvas aria-hidden="true"></canvas><b>Shannon OSS</b><span>Open-source whitebox AI pentester</span><span data-stars>54k+ stars on GitHub</span></a>
+            <a class="nm-oss" href="/open-source"><canvas aria-hidden="true"></canvas><b>Shannon 开源版</b><span>开源白盒 AI 渗透测试工具</span><span data-stars>GitHub 上 54k+ star</span></a>
         </div>
       </div>
       <div class="nav-dropdown-wrap nav-mega" id="resources-dropdown">
-        <button class="nav-dropdown-trigger active" aria-haspopup="true" aria-expanded="false">
-          Resources
-          <svg class="nav-chev" aria-hidden="true" viewBox="0 0 24 24"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><path d="M6 9L12 15L18 9"/></g></svg>
+        <button class="nav-dropdown-trigger active" aria-haspopup="true" aria-expanded="false">资源<svg class="nav-chev" aria-hidden="true" viewBox="0 0 24 24"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><path d="M6 9L12 15L18 9"/></g></svg>
         </button>
         <div class="nav-dropdown nav-mega-panel nm">
             <div class="nm-col">
-              <div class="nm-h">Resources</div>
-              <a class="nm-i" href="/blog"><b>Blog</b><span>Engineering and security writing</span></a>
-              <a class="nm-i" href="/docs/"><b>Shannon Docs</b><span>Install, configure, and run</span></a>
-              <a class="nm-i" href="/shannon-benchmark"><b>Shannon benchmark</b><span>Shannon 3.0 against Aikido and XBOW</span></a>
-              <a class="nm-i" href="/integrations"><b>Integrations</b><span>Source control, SSO, ticketing, and AI</span></a>
+              <div class="nm-h">资源</div>
+              <a class="nm-i" href="/blog"><b>博客</b><span>工程与安全写作</span></a>
+              <a class="nm-i" href="/docs/"><b>Shannon 文档</b><span>安装、配置与运行</span></a>
+              <a class="nm-i" href="/shannon-benchmark"><b>Shannon 基准测试</b><span>Shannon 3.0 对阵 Aikido 与 XBOW</span></a>
+              <a class="nm-i" href="/integrations"><b>集成</b><span>源码托管、SSO、工单与 AI</span></a>
             </div>
             <div class="nm-col">
-              <div class="nm-h">Compare</div>
-              <a class="nm-i" href="/keygraph-vs-xbow"><b>vs XBOW</b><span>A pentest that also closes the loop</span></a>
-              <a class="nm-i" href="/keygraph-vs-semgrep"><b>vs Semgrep</b><span>Exploits instead of pattern rules</span></a>
-              <a class="nm-i" href="/keygraph-vs-github-advanced-security"><b>vs GitHub Advanced Security</b><span>Proven exploits instead of alerts</span></a>
-              <a class="nm-i" href="/keygraph-vs-sonarqube"><b>vs SonarQube</b><span>SAST rules vs proven exploits</span></a>
+              <div class="nm-h">对比</div>
+              <a class="nm-i" href="/keygraph-vs-xbow"><b>对比 XBOW</b><span>一次还能闭环的渗透测试</span></a>
+              <a class="nm-i" href="/keygraph-vs-semgrep"><b>对比 Semgrep</b><span>用漏洞利用取代模式规则</span></a>
+              <a class="nm-i" href="/keygraph-vs-github-advanced-security"><b>对比 GitHub Advanced Security</b><span>用已验证的漏洞利用取代告警</span></a>
+              <a class="nm-i" href="/keygraph-vs-sonarqube"><b>对比 SonarQube</b><span>SAST 规则 vs 已验证漏洞利用</span></a>
             </div>
         </div>
       </div>
       <div class="nav-dropdown-wrap nav-mega" id="company-dropdown">
-        <button class="nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false">
-          Company
-          <svg class="nav-chev" aria-hidden="true" viewBox="0 0 24 24"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><path d="M6 9L12 15L18 9"/></g></svg>
+        <button class="nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false">公司<svg class="nav-chev" aria-hidden="true" viewBox="0 0 24 24"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><path d="M6 9L12 15L18 9"/></g></svg>
         </button>
         <div class="nav-dropdown nav-mega-panel nm">
             <div class="nm-col">
-              <div class="nm-h">Company</div>
-              <a class="nm-i" href="/about"><b>About Keygraph</b><span>The team behind Shannon</span></a>
-              <a class="nm-i" href="/contact"><b>Contact</b><span>Sales, support, and technical demos</span></a>
+              <div class="nm-h">公司</div>
+              <a class="nm-i" href="/about"><b>关于 Keygraph</b><span>Shannon 背后的团队</span></a>
+              <a class="nm-i" href="/contact"><b>联系我们</b><span>销售、支持与技术演示</span></a>
             </div>
             <div class="nm-col nm-two">
-              <div class="nm-h">Legal</div>
-              <a class="nm-i" href="/trust"><b>Trust Center</b><span>Every security document in one place</span></a>
-              <a class="nm-i" href="/code-security-posture"><b>Code Security Posture</b><span>How the platform handles your code</span></a>
-              <a class="nm-i" href="/subprocessors"><b>Subprocessors</b><span>Who processes your data</span></a>
-              <a class="nm-i" href="/terms"><b>Terms of Service</b><span>The terms for using Keygraph</span></a>
-              <a class="nm-i" href="/privacy"><b>Privacy Policy</b><span>How we collect and use personal data</span></a>
-              <a class="nm-i" href="/dpa"><b>DPA</b><span>Our data processing terms</span></a>
+              <div class="nm-h">法律条款</div>
+              <a class="nm-i" href="/trust"><b>信任中心</b><span>所有安全文档集中一处</span></a>
+              <a class="nm-i" href="/code-security-posture"><b>代码安全态势</b><span>平台如何处理你的代码</span></a>
+              <a class="nm-i" href="/subprocessors"><b>子处理者</b><span>谁在处理你的数据</span></a>
+              <a class="nm-i" href="/terms"><b>服务条款</b><span>使用 Keygraph 的条款</span></a>
+              <a class="nm-i" href="/privacy"><b>隐私政策</b><span>我们如何收集和使用个人数据</span></a>
+              <a class="nm-i" href="/dpa"><b>数据处理协议（DPA）</b><span>我们的数据处理条款</span></a>
             </div>
         </div>
       </div>
-      <a href="/pricing" data-page="pricing">Pricing</a>
-      <a href="/enterprise" data-page="enterprise">Enterprise</a>
+      <a href="/pricing" data-page="pricing">定价</a>
+      <a href="/enterprise" data-page="enterprise">企业版</a>
     </div>
     <div class="nav-right">
-      <site-search class=" astro-v37mnknz" data-translations="{&quot;placeholder&quot;:&quot;Search&quot;}"> <button data-open-modal disabled aria-label="Search" aria-keyshortcuts="Control+K" class="astro-v37mnknz"> <svg aria-hidden="true" class="astro-v37mnknz astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21.71 20.29 18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/></svg> <span class="sl-hidden md:sl-block astro-v37mnknz" aria-hidden="true">Search</span> <kbd class="sl-hidden md:sl-flex astro-v37mnknz" style="display: none;"> <kbd class="astro-v37mnknz">Ctrl</kbd><kbd class="astro-v37mnknz">K</kbd> </kbd> </button> <dialog style="padding:0" aria-label="Search" class="astro-v37mnknz"> <div class="dialog-frame sl-flex astro-v37mnknz">  <button data-close-modal class="sl-flex md:sl-hidden astro-v37mnknz"> Cancel </button> <div class="search-container astro-v37mnknz"> <div id="starlight__search" class="astro-v37mnknz"></div> </div> </div> </dialog> </site-search>  <script nonce="8lwGdE6bLRxiAUDc6QZSxXee">
+      <site-search class=" astro-v37mnknz" data-translations="{&quot;placeholder&quot;:&quot;搜索&quot;}"> <button data-open-modal disabled aria-label="搜索" aria-keyshortcuts="Control+K" class="astro-v37mnknz"> <svg aria-hidden="true" class="astro-v37mnknz astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21.71 20.29 18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/></svg> <span class="sl-hidden md:sl-block astro-v37mnknz" aria-hidden="true">搜索</span> <kbd class="sl-hidden md:sl-flex astro-v37mnknz" style="display: none;"> <kbd class="astro-v37mnknz">Ctrl</kbd><kbd class="astro-v37mnknz">K</kbd> </kbd> </button> <dialog style="padding:0" aria-label="搜索" class="astro-v37mnknz"> <div class="dialog-frame sl-flex astro-v37mnknz">  <button data-close-modal class="sl-flex md:sl-hidden astro-v37mnknz">取消</button> <div class="search-container astro-v37mnknz"> <div id="starlight__search" class="astro-v37mnknz"></div> </div> </div> </dialog> </site-search>  <script nonce="8lwGdE6bLRxiAUDc6QZSxXee">
 	(() => {
 		const openBtn = document.querySelector('button[data-open-modal]');
 		const shortcut = openBtn?.querySelector('kbd');
@@ -123,8 +117,8 @@
 		}
 		shortcut.style.display = '';
 	})();
-</script> <script type="module" src="/docs/_astro/Search.astro_astro_type_script_index_0_lang.OorBge6x.js" nonce="8lwGdE6bLRxiAUDc6QZSxXee"></script> <a href="https://login.keygraph.app/login" class="nav-login">Login</a>
-      <a href="/demo?to=https%3A%2F%2Fcal.com%2Fteam%2Fkeygraph%2Fkeygraph-technical-demo" class="btn-primary" style="display:inline-block;text-decoration:none"><span class="nav-cta-top">Schedule a Technical Demo</span><span class="nav-cta-scrolled">Contact Sales</span></a>
+</script> <script type="module" src="/docs/_astro/Search.astro_astro_type_script_index_0_lang.OorBge6x.js" nonce="8lwGdE6bLRxiAUDc6QZSxXee"></script> <a href="https://login.keygraph.app/login" class="nav-login">登录</a>
+      <a href="/demo?to=https%3A%2F%2Fcal.com%2Fteam%2Fkeygraph%2Fkeygraph-technical-demo" class="btn-primary" style="display:inline-block;text-decoration:none"><span class="nav-cta-top">预约技术演示</span><span class="nav-cta-scrolled">联系销售</span></a>
       <button class="nav-hamburger" id="nav-hamburger" aria-label="Open menu">
         <span></span><span></span><span></span>
       </button>
@@ -132,68 +126,68 @@
   </div>
 </nav><div class="nav-mobile-menu" id="nav-mobile-menu">
   <details name="kg-menu">
-    <summary>Platform</summary>
+    <summary>平台</summary>
     <div class="nm-sub">
       <div class="nm-g">
-        <div class="nm-h">Platform</div>
-        <a href="/agentic-whitebox-pentester">Whitebox Pentester</a>
-        <a href="/agentic-blackbox-pentester">Blackbox Pentester</a>
-        <a href="/agentic-sast">Agentic SAST</a>
+        <div class="nm-h">平台</div>
+        <a href="/agentic-whitebox-pentester">白盒渗透测试</a>
+        <a href="/agentic-blackbox-pentester">黑盒渗透测试</a>
+        <a href="/agentic-sast">智能体 SAST</a>
         <a href="/sca">SCA</a>
       </div>
       <div class="nm-g">
-        <div class="nm-h">Tools</div>
-        <a href="/security-scanner">Security Scanner</a>
+        <div class="nm-h">工具</div>
+        <a href="/security-scanner">安全扫描器</a>
         <a href="/cve-mcp">CVE MCP Server</a>
-        <div class="nm-h">Services</div>
-        <a href="/attestation">Attestation</a>
-        <div class="nm-h">Open source</div>
-        <a href="/open-source">Shannon OSS</a>
+        <div class="nm-h">服务</div>
+        <a href="/attestation">出证服务</a>
+        <div class="nm-h">开源</div>
+        <a href="/open-source">Shannon 开源版</a>
       </div>
     </div>
   </details>
   <details name="kg-menu">
-    <summary>Resources</summary>
+    <summary>资源</summary>
     <div class="nm-sub">
       <div class="nm-g">
-        <div class="nm-h">Resources</div>
-        <a href="/blog">Blog</a>
-        <a href="/docs/">Shannon Docs</a>
-        <a href="/shannon-benchmark">Shannon benchmark</a>
-        <a href="/integrations">Integrations</a>
+        <div class="nm-h">资源</div>
+        <a href="/blog">博客</a>
+        <a href="/docs/">Shannon 文档</a>
+        <a href="/shannon-benchmark">Shannon 基准测试</a>
+        <a href="/integrations">集成</a>
       </div>
       <div class="nm-g">
-        <div class="nm-h">Compare</div>
-        <a href="/keygraph-vs-xbow">vs XBOW</a>
-        <a href="/keygraph-vs-semgrep">vs Semgrep</a>
-        <a href="/keygraph-vs-github-advanced-security">vs GitHub Advanced Security</a>
-        <a href="/keygraph-vs-sonarqube">vs SonarQube</a>
+        <div class="nm-h">对比</div>
+        <a href="/keygraph-vs-xbow">对比 XBOW</a>
+        <a href="/keygraph-vs-semgrep">对比 Semgrep</a>
+        <a href="/keygraph-vs-github-advanced-security">对比 GitHub Advanced Security</a>
+        <a href="/keygraph-vs-sonarqube">对比 SonarQube</a>
       </div>
     </div>
   </details>
   <details name="kg-menu">
-    <summary>Company</summary>
+    <summary>公司</summary>
     <div class="nm-sub">
       <div class="nm-wide" style="--rows:1">
-        <div class="nm-h">Company</div>
-        <a href="/about">About Keygraph</a>
-        <a href="/contact">Contact</a>
+        <div class="nm-h">公司</div>
+        <a href="/about">关于 Keygraph</a>
+        <a href="/contact">联系我们</a>
       </div>
       <div class="nm-wide" style="--rows:3">
-        <div class="nm-h">Legal</div>
-        <a href="/trust">Trust Center</a>
-        <a href="/code-security-posture">Code Security Posture</a>
-        <a href="/subprocessors">Subprocessors</a>
-        <a href="/terms">Terms of Service</a>
-        <a href="/privacy">Privacy Policy</a>
-        <a href="/dpa">DPA</a>
+        <div class="nm-h">法律条款</div>
+        <a href="/trust">信任中心</a>
+        <a href="/code-security-posture">代码安全态势</a>
+        <a href="/subprocessors">子处理者</a>
+        <a href="/terms">服务条款</a>
+        <a href="/privacy">隐私政策</a>
+        <a href="/dpa">数据处理协议（DPA）</a>
       </div>
     </div>
   </details>
-  <a class="nm-row" href="/pricing">Pricing</a>
-  <a class="nm-row" href="/enterprise">Enterprise</a>
-  <a class="nm-row" href="https://login.keygraph.app/login">Login</a>
-  <a href="/demo?to=https%3A%2F%2Fcal.com%2Fteam%2Fkeygraph%2Fkeygraph-technical-demo" class="mobile-nav-cta">Schedule a Technical Demo</a>
+  <a class="nm-row" href="/pricing">定价</a>
+  <a class="nm-row" href="/enterprise">企业版</a>
+  <a class="nm-row" href="https://login.keygraph.app/login">登录</a>
+  <a href="/demo?to=https%3A%2F%2Fcal.com%2Fteam%2Fkeygraph%2Fkeygraph-technical-demo" class="mobile-nav-cta">预约技术演示</a>
 </div><script nonce="8lwGdE6bLRxiAUDc6QZSxXee">
 // Mobile nav hamburger (the site's own script, copied from the site pages).
 (function() {
@@ -236,7 +230,7 @@
 				);
 			} catch {}
 		})();
-	</script>  <ul class="top-level astro-3ii7xxms"> <li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Shannon</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="0"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Tutorials</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="1"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/docs/tutorials/quick-start/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Quick Start</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/tutorials/ci-weekly-scan/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Weekly scan in CI</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/tutorials/subscription-scan/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Run Shannon with a ChatGPT subscription</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">How-to guides</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="2"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/docs/how-to/source-build/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Build from source &amp; CLI</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/how-to/configuration/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Configuration</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/how-to/authenticated-testing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Authenticated Testing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/how-to/check-login/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Check your login</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/how-to/ai-providers/" aria-current="page" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">AI Providers</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/how-to/llm-gateway/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">LLM Gateway</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/how-to/internal-registry/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Internal Registry</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/how-to/platforms/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Platforms &amp; Networking</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/how-to/workspaces/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Workspaces &amp; Resuming</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/how-to/ci-cd/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">CI/CD Integrations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/how-to/github-actions-model-key/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Protect your model key</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/how-to/verify-php-upgrade/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Verify that your PHP upgrade landed</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Reference</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="3"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/docs/reference/cli/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">CLI Commands</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/reference/environment-variables/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Environment Variables</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/reference/configuration-schema/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Configuration Schema</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/reference/keygraph-cli/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Keygraph CLI and CI</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Explanations</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="4"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/docs/explanations/introduction/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Introduction</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/explanations/which-edition/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Which edition?</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/explanations/editions/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Editions</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/explanations/model-keys/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Model keys</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/explanations/safety/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Safety &amp; Limitations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/explanations/coverage-roadmap/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Coverage</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/explanations/keygraph-platform/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Shannon Pro and Enterprise</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/explanations/community/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Community &amp; Support</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/explanations/faq/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">FAQ</span>  </a> </li> </ul> </details> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Security</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="5"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/docs/security/cve-2026-29023-shannon/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">CVE-2026-29023</span>  </a> </li> </ul> </details> </li> </ul>  <script aria-hidden="true" nonce="8lwGdE6bLRxiAUDc6QZSxXee">
+	</script>  <ul class="top-level astro-3ii7xxms"> <li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Shannon</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="0"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">教程</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="1"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/docs/tutorials/quick-start/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">快速开始</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/tutorials/ci-weekly-scan/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">在 CI 中每周扫描</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/tutorials/subscription-scan/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">用 ChatGPT 订阅运行 Shannon</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">操作指南</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="2"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/docs/how-to/source-build/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">源码构建与 CLI</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/how-to/configuration/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">配置</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/how-to/authenticated-testing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">认证测试</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/how-to/check-login/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">检查登录状态</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/how-to/ai-providers/" aria-current="page" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">AI Providers</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/how-to/llm-gateway/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">LLM 网关</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/how-to/internal-registry/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">内部制品仓库</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/how-to/platforms/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">平台与网络</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/how-to/workspaces/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">工作区与恢复</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/how-to/ci-cd/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">CI/CD 集成</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/how-to/github-actions-model-key/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">保护你的模型密钥</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/how-to/verify-php-upgrade/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">验证 PHP 升级已生效</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">参考</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="3"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/docs/reference/cli/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">CLI 命令</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/reference/environment-variables/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">环境变量</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/reference/configuration-schema/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">配置 Schema</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/reference/keygraph-cli/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Keygraph CLI 与 CI</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">原理说明</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="4"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/docs/explanations/introduction/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">简介</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/explanations/which-edition/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">选哪个版本？</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/explanations/editions/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">版本</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/explanations/model-keys/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">模型密钥</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/explanations/safety/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">安全与局限</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/explanations/coverage-roadmap/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">覆盖面</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/explanations/keygraph-platform/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Shannon Pro 与 Enterprise</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/explanations/community/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">社区与支持</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/explanations/faq/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">FAQ</span>  </a> </li> </ul> </details> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">安全</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="5"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/docs/security/cve-2026-29023-shannon/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">CVE-2026-29023</span>  </a> </li> </ul> </details> </li> </ul>  <script aria-hidden="true" nonce="8lwGdE6bLRxiAUDc6QZSxXee">
 		(() => {
 			const scroller = document.getElementById('starlight__sidebar');
 			if (!window._starlightScrollRestore || !scroller) return;
@@ -245,69 +239,69 @@
 		})();
 	</script> </sl-sidebar-state-persist> <div class="md:sl-hidden"> <div class="nav-mobile-menu kg-mobile-inline"> 
   <details name="kg-menu">
-    <summary>Platform</summary>
+    <summary>平台</summary>
     <div class="nm-sub">
       <div class="nm-g">
-        <div class="nm-h">Platform</div>
-        <a href="/agentic-whitebox-pentester">Whitebox Pentester</a>
-        <a href="/agentic-blackbox-pentester">Blackbox Pentester</a>
-        <a href="/agentic-sast">Agentic SAST</a>
+        <div class="nm-h">平台</div>
+        <a href="/agentic-whitebox-pentester">白盒渗透测试</a>
+        <a href="/agentic-blackbox-pentester">黑盒渗透测试</a>
+        <a href="/agentic-sast">智能体 SAST</a>
         <a href="/sca">SCA</a>
       </div>
       <div class="nm-g">
-        <div class="nm-h">Tools</div>
-        <a href="/security-scanner">Security Scanner</a>
+        <div class="nm-h">工具</div>
+        <a href="/security-scanner">安全扫描器</a>
         <a href="/cve-mcp">CVE MCP Server</a>
-        <div class="nm-h">Services</div>
-        <a href="/attestation">Attestation</a>
-        <div class="nm-h">Open source</div>
-        <a href="/open-source">Shannon OSS</a>
+        <div class="nm-h">服务</div>
+        <a href="/attestation">出证服务</a>
+        <div class="nm-h">开源</div>
+        <a href="/open-source">Shannon 开源版</a>
       </div>
     </div>
   </details>
   <details name="kg-menu">
-    <summary>Resources</summary>
+    <summary>资源</summary>
     <div class="nm-sub">
       <div class="nm-g">
-        <div class="nm-h">Resources</div>
-        <a href="/blog">Blog</a>
-        <a href="/docs/">Shannon Docs</a>
-        <a href="/shannon-benchmark">Shannon benchmark</a>
-        <a href="/integrations">Integrations</a>
+        <div class="nm-h">资源</div>
+        <a href="/blog">博客</a>
+        <a href="/docs/">Shannon 文档</a>
+        <a href="/shannon-benchmark">Shannon 基准测试</a>
+        <a href="/integrations">集成</a>
       </div>
       <div class="nm-g">
-        <div class="nm-h">Compare</div>
-        <a href="/keygraph-vs-xbow">vs XBOW</a>
-        <a href="/keygraph-vs-semgrep">vs Semgrep</a>
-        <a href="/keygraph-vs-github-advanced-security">vs GitHub Advanced Security</a>
-        <a href="/keygraph-vs-sonarqube">vs SonarQube</a>
+        <div class="nm-h">对比</div>
+        <a href="/keygraph-vs-xbow">对比 XBOW</a>
+        <a href="/keygraph-vs-semgrep">对比 Semgrep</a>
+        <a href="/keygraph-vs-github-advanced-security">对比 GitHub Advanced Security</a>
+        <a href="/keygraph-vs-sonarqube">对比 SonarQube</a>
       </div>
     </div>
   </details>
   <details name="kg-menu">
-    <summary>Company</summary>
+    <summary>公司</summary>
     <div class="nm-sub">
       <div class="nm-wide" style="--rows:1">
-        <div class="nm-h">Company</div>
-        <a href="/about">About Keygraph</a>
-        <a href="/contact">Contact</a>
+        <div class="nm-h">公司</div>
+        <a href="/about">关于 Keygraph</a>
+        <a href="/contact">联系我们</a>
       </div>
       <div class="nm-wide" style="--rows:3">
-        <div class="nm-h">Legal</div>
-        <a href="/trust">Trust Center</a>
-        <a href="/code-security-posture">Code Security Posture</a>
-        <a href="/subprocessors">Subprocessors</a>
-        <a href="/terms">Terms of Service</a>
-        <a href="/privacy">Privacy Policy</a>
-        <a href="/dpa">DPA</a>
+        <div class="nm-h">法律条款</div>
+        <a href="/trust">信任中心</a>
+        <a href="/code-security-posture">代码安全态势</a>
+        <a href="/subprocessors">子处理者</a>
+        <a href="/terms">服务条款</a>
+        <a href="/privacy">隐私政策</a>
+        <a href="/dpa">数据处理协议（DPA）</a>
       </div>
     </div>
   </details>
-  <a class="nm-row" href="/pricing">Pricing</a>
-  <a class="nm-row" href="/enterprise">Enterprise</a>
-  <a class="nm-row" href="https://login.keygraph.app/login">Login</a>
-  <a href="/demo?to=https%3A%2F%2Fcal.com%2Fteam%2Fkeygraph%2Fkeygraph-technical-demo" class="mobile-nav-cta">Schedule a Technical Demo</a>
- </div> </div> </div> </div> </nav> <div class="main-frame astro-4toy2ex6">  <script type="module" nonce="8lwGdE6bLRxiAUDc6QZSxXee">const a=document.getElementById("starlight__sidebar"),n=a?.querySelector("sl-sidebar-state-persist"),o="sl-sidebar-state",i=()=>{let t=[];const e=n?.dataset.hash||"";try{const s=sessionStorage.getItem(o),r=JSON.parse(s||"{}");Array.isArray(r.open)&&r.hash===e&&(t=r.open)}catch{}return{hash:e,open:t,scroll:a?.scrollTop||0}},c=t=>{try{sessionStorage.setItem(o,JSON.stringify(t))}catch{}},d=()=>c(i()),l=(t,e)=>{const s=i();s.open[e]=t,c(s)};n?.addEventListener("click",t=>{if(!(t.target instanceof Element))return;const e=t.target.closest("summary")?.closest("details");if(!e)return;const s=e.querySelector("sl-sidebar-restore"),r=parseInt(s?.dataset.index||"");isNaN(r)||l(!e.open,r)});addEventListener("visibilitychange",()=>{document.visibilityState==="hidden"&&d()});addEventListener("pageHide",d);</script> <div class="lg:sl-flex astro-67yu43on"> <aside class="right-sidebar-container print:hidden astro-67yu43on"> <div class="right-sidebar astro-67yu43on"> <div class="lg:sl-hidden astro-pb3aqygn"><mobile-starlight-toc data-min-h="2" data-max-h="3" class="astro-doynk5tl"><nav aria-labelledby="starlight__on-this-page--mobile" class="astro-doynk5tl"><details id="starlight__mobile-toc" class="astro-doynk5tl"><summary id="starlight__on-this-page--mobile" class="sl-flex astro-doynk5tl"><span class="toggle sl-flex astro-doynk5tl">On this page<svg aria-hidden="true" class="caret astro-doynk5tl astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current astro-doynk5tl"></span></summary><div class="dropdown astro-doynk5tl"><ul class="isMobile astro-gnoq344e" style="--depth: 0;"> <li class="astro-gnoq344e" style="--depth: 0;"> <a href="#_top" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Overview</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#choosing-a-model" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Choosing a model</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#cyber-safeguards-do-this-before-your-first-scan" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Cyber safeguards (do this before your first scan)</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#anthropic" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Anthropic</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#switching-provider" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Switching provider</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#aws-bedrock" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">AWS Bedrock</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#any-other-provider" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Any other provider</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#custom-base-url" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Custom base URL</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#local-and-self-hosted-models" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Local and self-hosted models</span> </a> <ul class="isMobile astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#hardware" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Hardware</span> </a>  </li> </ul> </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#custom-model-configuration" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Custom model configuration</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#subscriptions" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Subscriptions</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#validation" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Validation</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#upgrading-from-earlier-versions" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Upgrading from earlier versions</span> </a>  </li> </ul></div></details></nav></mobile-starlight-toc><script type="module" src="/docs/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.hwBsy0Mo.js" nonce="8lwGdE6bLRxiAUDc6QZSxXee"></script></div><div class="right-sidebar-panel sl-hidden lg:sl-block astro-pb3aqygn"><div class="sl-container astro-pb3aqygn"><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">On this page</h2><ul class="astro-gnoq344e" style="--depth: 0;"> <li class="astro-gnoq344e" style="--depth: 0;"> <a href="#_top" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Overview</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#choosing-a-model" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Choosing a model</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#cyber-safeguards-do-this-before-your-first-scan" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Cyber safeguards (do this before your first scan)</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#anthropic" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Anthropic</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#switching-provider" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Switching provider</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#aws-bedrock" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">AWS Bedrock</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#any-other-provider" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Any other provider</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#custom-base-url" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Custom base URL</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#local-and-self-hosted-models" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Local and self-hosted models</span> </a> <ul class="astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#hardware" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Hardware</span> </a>  </li> </ul> </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#custom-model-configuration" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Custom model configuration</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#subscriptions" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Subscriptions</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#validation" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Validation</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#upgrading-from-earlier-versions" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Upgrading from earlier versions</span> </a>  </li> </ul></nav></starlight-toc><script type="module" src="/docs/_astro/TableOfContents.astro_astro_type_script_index_0_lang.FuRcXuRY.js" nonce="8lwGdE6bLRxiAUDc6QZSxXee"></script></div></div> </div> </aside> <div class="main-pane astro-67yu43on">  <main data-pagefind-body class="astro-bguv2lll" lang="en" dir="ltr">    <div class="content-panel astro-7nkwcw3z"> <div class="sl-container astro-7nkwcw3z"> <h1 id="_top" class="astro-j6tvhyss">AI Providers</h1> </div> </div> <div class="content-panel astro-7nkwcw3z"> <div class="sl-container astro-7nkwcw3z"> <div class="sl-markdown-content"> <p>Shannon is provider-agnostic, and you always bring your own key. One setting, <code dir="auto">SHANNON_AI_MODEL=&#x3C;provider>:&#x3C;model-id></code>, picks the provider and model for the whole scan. Anthropic, OpenAI, xAI, and AWS Bedrock are built in. xAI’s own API currently declines security workloads, so run Grok models through AWS Bedrock or Azure for now. Any other provider in the Pi harness catalogue works with a single API key, a custom base URL routes any provider through a proxy or LLM gateway, and local models served by Ollama, vLLM, or LM Studio run through a custom model configuration. The default model is <code dir="auto">anthropic:claude-sonnet-4-6</code>. With Shannon, Keygraph never proxies your model traffic.</p>
+  <a class="nm-row" href="/pricing">定价</a>
+  <a class="nm-row" href="/enterprise">企业版</a>
+  <a class="nm-row" href="https://login.keygraph.app/login">登录</a>
+  <a href="/demo?to=https%3A%2F%2Fcal.com%2Fteam%2Fkeygraph%2Fkeygraph-technical-demo" class="mobile-nav-cta">预约技术演示</a>
+ </div> </div> </div> </div> </nav> <div class="main-frame astro-4toy2ex6">  <script type="module" nonce="8lwGdE6bLRxiAUDc6QZSxXee">const a=document.getElementById("starlight__sidebar"),n=a?.querySelector("sl-sidebar-state-persist"),o="sl-sidebar-state",i=()=>{let t=[];const e=n?.dataset.hash||"";try{const s=sessionStorage.getItem(o),r=JSON.parse(s||"{}");Array.isArray(r.open)&&r.hash===e&&(t=r.open)}catch{}return{hash:e,open:t,scroll:a?.scrollTop||0}},c=t=>{try{sessionStorage.setItem(o,JSON.stringify(t))}catch{}},d=()=>c(i()),l=(t,e)=>{const s=i();s.open[e]=t,c(s)};n?.addEventListener("click",t=>{if(!(t.target instanceof Element))return;const e=t.target.closest("summary")?.closest("details");if(!e)return;const s=e.querySelector("sl-sidebar-restore"),r=parseInt(s?.dataset.index||"");isNaN(r)||l(!e.open,r)});addEventListener("visibilitychange",()=>{document.visibilityState==="hidden"&&d()});addEventListener("pageHide",d);</script> <div class="lg:sl-flex astro-67yu43on"> <aside class="right-sidebar-container print:hidden astro-67yu43on"> <div class="right-sidebar astro-67yu43on"> <div class="lg:sl-hidden astro-pb3aqygn"><mobile-starlight-toc data-min-h="2" data-max-h="3" class="astro-doynk5tl"><nav aria-labelledby="starlight__on-this-page--mobile" class="astro-doynk5tl"><details id="starlight__mobile-toc" class="astro-doynk5tl"><summary id="starlight__on-this-page--mobile" class="sl-flex astro-doynk5tl"><span class="toggle sl-flex astro-doynk5tl">本页目录<svg aria-hidden="true" class="caret astro-doynk5tl astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current astro-doynk5tl"></span></summary><div class="dropdown astro-doynk5tl"><ul class="isMobile astro-gnoq344e" style="--depth: 0;"> <li class="astro-gnoq344e" style="--depth: 0;"> <a href="#_top" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">概览</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#choosing-a-model" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Choosing a model</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#cyber-safeguards-do-this-before-your-first-scan" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Cyber safeguards (do this before your first scan)</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#anthropic" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Anthropic</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#switching-provider" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Switching provider</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#aws-bedrock" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">AWS Bedrock</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#any-other-provider" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Any other provider</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#custom-base-url" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Custom base URL</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#local-and-self-hosted-models" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Local and self-hosted models</span> </a> <ul class="isMobile astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#hardware" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Hardware</span> </a>  </li> </ul> </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#custom-model-configuration" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Custom model configuration</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#subscriptions" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Subscriptions</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#validation" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Validation</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#upgrading-from-earlier-versions" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Upgrading from earlier versions</span> </a>  </li> </ul></div></details></nav></mobile-starlight-toc><script type="module" src="/docs/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.hwBsy0Mo.js" nonce="8lwGdE6bLRxiAUDc6QZSxXee"></script></div><div class="right-sidebar-panel sl-hidden lg:sl-block astro-pb3aqygn"><div class="sl-container astro-pb3aqygn"><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">本页目录</h2><ul class="astro-gnoq344e" style="--depth: 0;"> <li class="astro-gnoq344e" style="--depth: 0;"> <a href="#_top" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">概览</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#choosing-a-model" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Choosing a model</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#cyber-safeguards-do-this-before-your-first-scan" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Cyber safeguards (do this before your first scan)</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#anthropic" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Anthropic</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#switching-provider" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Switching provider</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#aws-bedrock" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">AWS Bedrock</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#any-other-provider" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Any other provider</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#custom-base-url" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Custom base URL</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#local-and-self-hosted-models" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Local and self-hosted models</span> </a> <ul class="astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#hardware" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Hardware</span> </a>  </li> </ul> </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#custom-model-configuration" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Custom model configuration</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#subscriptions" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Subscriptions</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#validation" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Validation</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#upgrading-from-earlier-versions" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Upgrading from earlier versions</span> </a>  </li> </ul></nav></starlight-toc><script type="module" src="/docs/_astro/TableOfContents.astro_astro_type_script_index_0_lang.FuRcXuRY.js" nonce="8lwGdE6bLRxiAUDc6QZSxXee"></script></div></div> </div> </aside> <div class="main-pane astro-67yu43on">  <main data-pagefind-body class="astro-bguv2lll" lang="en" dir="ltr">    <div class="content-panel astro-7nkwcw3z"> <div class="sl-container astro-7nkwcw3z"> <h1 id="_top" class="astro-j6tvhyss">AI Providers</h1> </div> </div> <div class="content-panel astro-7nkwcw3z"> <div class="sl-container astro-7nkwcw3z"> <div class="sl-markdown-content"> <p>Shannon is provider-agnostic, and you always bring your own key. One setting, <code dir="auto">SHANNON_AI_MODEL=&#x3C;provider>:&#x3C;model-id></code>, picks the provider and model for the whole scan. Anthropic, OpenAI, xAI, and AWS Bedrock are built in. xAI’s own API currently declines security workloads, so run Grok models through AWS Bedrock or Azure for now. Any other provider in the Pi harness catalogue works with a single API key, a custom base URL routes any provider through a proxy or LLM gateway, and local models served by Ollama, vLLM, or LM Studio run through a custom model configuration. The default model is <code dir="auto">anthropic:claude-sonnet-4-6</code>. With Shannon, Keygraph never proxies your model traffic.</p>
 <p>Each provider can be configured through the interactive <code dir="auto">setup</code> wizard (<code dir="auto">npx</code> mode) or by supplying environment variables directly. In source-build mode, the same variables can live in a <code dir="auto">.env</code> file. Pick a tab. Your choice is remembered across the site.</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="choosing-a-model">Choosing a model</h2><a class="sl-anchor-link" href="#choosing-a-model"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Choosing a model”</span></a></div>
 <p>One model runs the entire scan. Set <code dir="auto">SHANNON_AI_MODEL=&#x3C;provider>:&#x3C;model-id></code>. If it is unset, Shannon uses <code dir="auto">anthropic:claude-sonnet-4-6</code>.</p>
@@ -399,7 +393,7 @@
 <p>Providers that need more than a single API key are not currently supported. The setup wizard offers this path as <strong>Other provider</strong>, with an optional base URL to route that provider through a proxy or LLM gateway.</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="custom-base-url">Custom base URL</h2><a class="sl-anchor-link" href="#custom-base-url"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Custom base URL”</span></a></div>
 <p><code dir="auto">SHANNON_AI_BASE_URL</code> routes model traffic through a proxy or LLM gateway, such as LiteLLM, instead of the provider’s default endpoint. It changes only where requests go: the provider named in <code dir="auto">SHANNON_AI_MODEL</code> still decides which credential is sent and which API dialect is spoken. An <code dir="auto">anthropic:</code> model needs an endpoint that speaks Anthropic Messages, and an <code dir="auto">openai:</code> model needs one that speaks OpenAI Responses. Servers that speak only Chat Completions (Ollama, vLLM, LM Studio) are reached through a custom model configuration passed with <code dir="auto">--models-config</code>. See <a href="#local-and-self-hosted-models">Local and self-hosted models</a>.</p>
-<aside aria-label="LiteLLM 1.107.0 was compromised" class="starlight-aside starlight-aside--caution"><p class="starlight-aside__title" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" class="starlight-aside__icon"><path d="M12 16C11.8022 16 11.6089 16.0587 11.4444 16.1686C11.28 16.2784 11.1518 16.4346 11.0761 16.6173C11.0004 16.8001 10.9806 17.0011 11.0192 17.1951C11.0578 17.3891 11.153 17.5673 11.2929 17.7071C11.4327 17.847 11.6109 17.9422 11.8049 17.9808C11.9989 18.0194 12.2 17.9996 12.3827 17.9239C12.5654 17.8482 12.7216 17.72 12.8315 17.5556C12.9413 17.3911 13 17.1978 13 17C13 16.7348 12.8946 16.4805 12.7071 16.2929C12.5196 16.1054 12.2652 16 12 16ZM22.67 17.47L14.62 3.47003C14.3598 3.00354 13.9798 2.61498 13.5192 2.3445C13.0586 2.07401 12.5341 1.9314 12 1.9314C11.4659 1.9314 10.9414 2.07401 10.4808 2.3445C10.0202 2.61498 9.64019 3.00354 9.38 3.47003L1.38 17.47C1.11079 17.924 0.966141 18.441 0.960643 18.9688C0.955144 19.4966 1.089 20.0166 1.34868 20.4761C1.60837 20.9356 1.9847 21.3185 2.43968 21.5861C2.89466 21.8536 3.41218 21.9964 3.94 22H20.06C20.5921 22.0053 21.1159 21.8689 21.5779 21.6049C22.0399 21.341 22.4234 20.9589 22.689 20.4978C22.9546 20.0368 23.0928 19.5134 23.0895 18.9814C23.0862 18.4493 22.9414 17.9277 22.67 17.47ZM20.94 19.47C20.8523 19.626 20.7245 19.7556 20.5697 19.8453C20.4149 19.935 20.2389 19.9815 20.06 19.98H3.94C3.76111 19.9815 3.5851 19.935 3.43032 19.8453C3.27553 19.7556 3.14765 19.626 3.06 19.47C2.97223 19.318 2.92602 19.1456 2.92602 18.97C2.92602 18.7945 2.97223 18.622 3.06 18.47L11.06 4.47003C11.1439 4.30623 11.2714 4.16876 11.4284 4.07277C11.5855 3.97678 11.766 3.92599 11.95 3.92599C12.134 3.92599 12.3145 3.97678 12.4716 4.07277C12.6286 4.16876 12.7561 4.30623 12.84 4.47003L20.89 18.47C20.9892 18.6199 21.0462 18.7937 21.055 18.9732C21.0638 19.1527 21.0241 19.3312 20.94 19.49V19.47ZM12 8.00003C11.7348 8.00003 11.4804 8.10538 11.2929 8.29292C11.1054 8.48046 11 8.73481 11 9.00003V13C11 13.2652 11.1054 13.5196 11.2929 13.7071C11.4804 13.8947 11.7348 14 12 14C12.2652 14 12.5196 13.8947 12.7071 13.7071C12.8946 13.5196 13 13.2652 13 13V9.00003C13 8.73481 12.8946 8.48046 12.7071 8.29292C12.5196 8.10538 12.2652 8.00003 12 8.00003Z"></path></svg>LiteLLM 1.107.0 was compromised</p><div class="starlight-aside__content"><p>LiteLLM 1.107.0, live on PyPI from 11:39 to 13:23 UTC on 21 October 2026, contained credential-stealing malware. So did the LiteLLM Docker tags <code dir="auto">v1.107.0</code>, <code dir="auto">latest</code>, <code dir="auto">main-latest</code>, and <code dir="auto">main-stable</code> from 11:46 to 14:20 UTC that day. Shannon and Keygraph don’t include LiteLLM. If your gateway installed that version or pulled one of those tags in that window, rebuild it on a clean release. Then rotate every key the gateway held and every credential its host could reach, including any key you also use with Shannon or Keygraph. LiteLLM’s <a href="https://docs.litellm.ai/blog/security-incident-oct-21-2026">incident report</a> has the full recovery steps, and <a href="https://www.stepsecurity.io/blog/litellm-1-107-0-compromised-pypi-backdoored-wheels-credential-stealer">StepSecurity</a> and <a href="https://www.microsoft.com/en-us/security/blog/2026/10/23/inside-the-litellm-1-107-0-supply-chain-compromise-credential-theft-through-python-startup-hooks/">Microsoft</a> analyze the malware.</p></div></aside>
+<aside aria-label="LiteLLM 1.107.0 was compromised" class="starlight-aside starlight-aside--caution"><p class="starlight-aside__title" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" class="starlight-aside__icon"><path d="M12 16C11.8022 16 11.6089 16.0587 11.4444 16.1686C11.28 16.2784 11.1518 16.4346 11.0761 16.6173C11.0004 16.8001 10.9806 17.0011 11.0192 17.1951C11.0578 17.3891 11.153 17.5673 11.2929 17.7071C11.4327 17.847 11.6109 17.9422 11.8049 17.9808C11.9989 18.0194 12.2 17.9996 12.3827 17.9239C12.5654 17.8482 12.7216 17.72 12.8315 17.5556C12.9413 17.3911 13 17.1978 13 17C13 16.7348 12.8946 16.4805 12.7071 16.2929C12.5196 16.1054 12.2652 16 12 16ZM22.67 17.47L14.62 3.47003C14.3598 3.00354 13.9798 2.61498 13.5192 2.3445C13.0586 2.07401 12.5341 1.9314 12 1.9314C11.4659 1.9314 10.9414 2.07401 10.4808 2.3445C10.0202 2.61498 9.64019 3.00354 9.38 3.47003L1.38 17.47C1.11079 17.924 0.966141 18.441 0.960643 18.9688C0.955144 19.4966 1.089 20.0166 1.34868 20.4761C1.60837 20.9356 1.9847 21.3185 2.43968 21.5861C2.89466 21.8536 3.41218 21.9964 3.94 22H20.06C20.5921 22.0053 21.1159 21.8689 21.5779 21.6049C22.0399 21.341 22.4234 20.9589 22.689 20.4978C22.9546 20.0368 23.0928 19.5134 23.0895 18.9814C23.0862 18.4493 22.9414 17.9277 22.67 17.47ZM20.94 19.47C20.8523 19.626 20.7245 19.7556 20.5697 19.8453C20.4149 19.935 20.2389 19.9815 20.06 19.98H3.94C3.76111 19.9815 3.5851 19.935 3.43032 19.8453C3.27553 19.7556 3.14765 19.626 3.06 19.47C2.97223 19.318 2.92602 19.1456 2.92602 18.97C2.92602 18.7945 2.97223 18.622 3.06 18.47L11.06 4.47003C11.1439 4.30623 11.2714 4.16876 11.4284 4.07277C11.5855 3.97678 11.766 3.92599 11.95 3.92599C12.134 3.92599 12.3145 3.97678 12.4716 4.07277C12.6286 4.16876 12.7561 4.30623 12.84 4.47003L20.89 18.47C20.9892 18.6199 21.0462 18.7937 21.055 18.9732C21.0638 19.1527 21.0241 19.3312 20.94 19.49V19.47ZM12 8.00003C11.7348 8.00003 11.4804 8.10538 11.2929 8.29292C11.1054 8.48046 11 8.73481 11 9.00003V13C11 13.2652 11.1054 13.5196 11.2929 13.7071C11.4804 13.8947 11.7348 14 12 14C12.2652 14 12.5196 13.8947 12.7071 13.7071C12.8946 13.5196 13 13.2652 13 13V9.00003C13 8.73481 12.8946 8.48046 12.7071 8.29292C12.5196 8.10538 12.2652 8.00003 12 8.00003Z"></path></svg>LiteLLM 1.107.0 was compromised</p><div class="starlight-aside__content"><p>LiteLLM 1.107.0, live on PyPI from 11:39 to 13:23 UTC on 21 October 2026, contained credential-stealing malware. So did the LiteLLM Docker tags <code dir="auto">v1.107.0</code>, <code dir="auto">latest</code>, <code dir="auto">main-latest</code>, and <code dir="auto">main-stable</code> from 11:46 to 14:20 UTC that day. Shannon and Keygraph don’t include LiteLLM. If your gateway installed that version or pulled one of those tags in that window, rebuild it on a clean release. Then rotate every key the gateway held and every credential its host could reach, including any key you also use with Shannon or Keygraph. LiteLLM’s <a href="https://docs.litellm.ai/blog/security-incident-oct-21-2026">incident report</a> has the full recovery steps, and <a href="https://www.stepsecurity.io/blog/litellm-1-107-0-compromised-pypi-backdoored-wheels-credential-stealer">Step安全</a> and <a href="https://www.microsoft.com/en-us/security/blog/2026/10/23/inside-the-litellm-1-107-0-supply-chain-compromise-credential-theft-through-python-startup-hooks/">Microsoft</a> analyze the malware.</p></div></aside>
 <p>For <code dir="auto">openai:</code> and <code dir="auto">openai-codex:</code> models, preflight confirms OpenAI cyber access by sending the <code dir="auto">access_programs</code> request field, so any base URL you set must forward that field to OpenAI. An endpoint that rejects it fails the scan with <code dir="auto">CyberAccessUnverifiedError</code>.</p>
 <aside aria-label="Model capability varies" class="starlight-aside starlight-aside--caution"><p class="starlight-aside__title" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" class="starlight-aside__icon"><path d="M12 16C11.8022 16 11.6089 16.0587 11.4444 16.1686C11.28 16.2784 11.1518 16.4346 11.0761 16.6173C11.0004 16.8001 10.9806 17.0011 11.0192 17.1951C11.0578 17.3891 11.153 17.5673 11.2929 17.7071C11.4327 17.847 11.6109 17.9422 11.8049 17.9808C11.9989 18.0194 12.2 17.9996 12.3827 17.9239C12.5654 17.8482 12.7216 17.72 12.8315 17.5556C12.9413 17.3911 13 17.1978 13 17C13 16.7348 12.8946 16.4805 12.7071 16.2929C12.5196 16.1054 12.2652 16 12 16ZM22.67 17.47L14.62 3.47003C14.3598 3.00354 13.9798 2.61498 13.5192 2.3445C13.0586 2.07401 12.5341 1.9314 12 1.9314C11.4659 1.9314 10.9414 2.07401 10.4808 2.3445C10.0202 2.61498 9.64019 3.00354 9.38 3.47003L1.38 17.47C1.11079 17.924 0.966141 18.441 0.960643 18.9688C0.955144 19.4966 1.089 20.0166 1.34868 20.4761C1.60837 20.9356 1.9847 21.3185 2.43968 21.5861C2.89466 21.8536 3.41218 21.9964 3.94 22H20.06C20.5921 22.0053 21.1159 21.8689 21.5779 21.6049C22.0399 21.341 22.4234 20.9589 22.689 20.4978C22.9546 20.0368 23.0928 19.5134 23.0895 18.9814C23.0862 18.4493 22.9414 17.9277 22.67 17.47ZM20.94 19.47C20.8523 19.626 20.7245 19.7556 20.5697 19.8453C20.4149 19.935 20.2389 19.9815 20.06 19.98H3.94C3.76111 19.9815 3.5851 19.935 3.43032 19.8453C3.27553 19.7556 3.14765 19.626 3.06 19.47C2.97223 19.318 2.92602 19.1456 2.92602 18.97C2.92602 18.7945 2.97223 18.622 3.06 18.47L11.06 4.47003C11.1439 4.30623 11.2714 4.16876 11.4284 4.07277C11.5855 3.97678 11.766 3.92599 11.95 3.92599C12.134 3.92599 12.3145 3.97678 12.4716 4.07277C12.6286 4.16876 12.7561 4.30623 12.84 4.47003L20.89 18.47C20.9892 18.6199 21.0462 18.7937 21.055 18.9732C21.0638 19.1527 21.0241 19.3312 20.94 19.49V19.47ZM12 8.00003C11.7348 8.00003 11.4804 8.10538 11.2929 8.29292C11.1054 8.48046 11 8.73481 11 9.00003V13C11 13.2652 11.1054 13.5196 11.2929 13.7071C11.4804 13.8947 11.7348 14 12 14C12.2652 14 12.5196 13.8947 12.7071 13.7071C12.8946 13.5196 13 13.2652 13 13V9.00003C13 8.73481 12.8946 8.48046 12.7071 8.29292C12.5196 8.10538 12.2652 8.00003 12 8.00003Z"></path></svg>Model capability varies</p><div class="starlight-aside__content"><p>Models are validated against the harness catalogue, but a model that does not follow Shannon’s instructions or tool-use constraints reliably will produce weaker pentests. Evaluate the model you choose against your own targets before depending on its results.</p></div></aside>
 <p>Run <code dir="auto">npx @keygraph/shannon@latest setup</code> and select <strong>Custom Base URL</strong>, or set the variables directly:</p>
@@ -480,49 +474,49 @@
     <div class="kf-in">
       <div class="kf-links">
       <div class="kf-list">
-        <div class="footer-col-title">Platform</div>
-        <a href="/agentic-whitebox-pentester" class="footer-link">Whitebox Pentester</a>
-        <a href="/agentic-blackbox-pentester" class="footer-link">Blackbox Pentester</a>
-        <a href="/agentic-sast" class="footer-link">Agentic SAST</a>
+        <div class="footer-col-title">平台</div>
+        <a href="/agentic-whitebox-pentester" class="footer-link">白盒渗透测试</a>
+        <a href="/agentic-blackbox-pentester" class="footer-link">黑盒渗透测试</a>
+        <a href="/agentic-sast" class="footer-link">智能体 SAST</a>
         <a href="/sca" class="footer-link">SCA</a>
       </div>
       <div class="kf-list">
-        <div class="footer-col-title">Plans</div>
-        <a href="/pricing" class="footer-link">Pricing</a>
-        <a href="/enterprise" class="footer-link">Enterprise</a>
-        <a href="/attestation" class="footer-link">Attestation</a>
-        <a href="/community-program" class="footer-link">Community Program</a>
+        <div class="footer-col-title">方案</div>
+        <a href="/pricing" class="footer-link">定价</a>
+        <a href="/enterprise" class="footer-link">企业版</a>
+        <a href="/attestation" class="footer-link">出证服务</a>
+        <a href="/community-program" class="footer-link">社区计划</a>
       </div>
       <div class="kf-list">
-        <div class="footer-col-title">Tools</div>
-        <a href="/open-source" class="footer-link">Shannon OSS</a>
-        <a href="/security-scanner" class="footer-link">Security Scanner</a>
+        <div class="footer-col-title">工具</div>
+        <a href="/open-source" class="footer-link">Shannon 开源版</a>
+        <a href="/security-scanner" class="footer-link">安全扫描器</a>
         <a href="/cve-mcp" class="footer-link">CVE MCP Server</a>
       </div>
       <div class="kf-list">
-        <div class="footer-col-title">Resources</div>
-        <a href="/docs/" class="footer-link">Shannon Docs</a>
-        <a href="/integrations" class="footer-link">Integrations</a>
-        <a href="/shannon-benchmark" class="footer-link">Shannon benchmark</a>
-        <a href="/blog" class="footer-link">Blog</a>
+        <div class="footer-col-title">资源</div>
+        <a href="/docs/" class="footer-link">Shannon 文档</a>
+        <a href="/integrations" class="footer-link">集成</a>
+        <a href="/shannon-benchmark" class="footer-link">Shannon 基准测试</a>
+        <a href="/blog" class="footer-link">博客</a>
       </div>
       <div class="kf-list">
-        <div class="footer-col-title">Compare</div>
-        <a href="/keygraph-vs-github-advanced-security" class="footer-link">vs GitHub Advanced Security</a>
-        <a href="/keygraph-vs-semgrep" class="footer-link">vs Semgrep</a>
-        <a href="/keygraph-vs-sonarqube" class="footer-link">vs SonarQube</a>
-        <a href="/keygraph-vs-xbow" class="footer-link">vs XBOW</a>
+        <div class="footer-col-title">对比</div>
+        <a href="/keygraph-vs-github-advanced-security" class="footer-link">对比 GitHub Advanced Security</a>
+        <a href="/keygraph-vs-semgrep" class="footer-link">对比 Semgrep</a>
+        <a href="/keygraph-vs-sonarqube" class="footer-link">对比 SonarQube</a>
+        <a href="/keygraph-vs-xbow" class="footer-link">对比 XBOW</a>
       </div>
       <div class="kf-list">
-        <div class="footer-col-title">Company</div>
-        <a href="/about" class="footer-link">About Keygraph</a>
-        <a href="/contact" class="footer-link">Contact</a>
+        <div class="footer-col-title">公司</div>
+        <a href="/about" class="footer-link">关于 Keygraph</a>
+        <a href="/contact" class="footer-link">联系我们</a>
       </div>
       </div>
       <div class="kf-brand">
         <a href="/"><img src="/public/keygraph-logo.svg?v=1" alt="Keygraph" width="150" height="35" loading="lazy"></a>
-        <p>Continuous Agentic Pentesting</p>
-        <p>&copy; 2026 Keygraph, Inc. All rights reserved.</p>
+        <p>持续智能体渗透测试</p>
+        <p>&copy; 2026 Keygraph, Inc. 保留所有权利。</p>
       </div>
       <div class="kf-side">
         <div class="footer-socials">
@@ -546,13 +540,13 @@
           </a>
         </div>
         <div class="kf-line">
-          <a href="/trust" class="footer-link">Trust Center</a>
-          <a href="/code-security-posture" class="footer-link">Code Security Posture</a>
-          <a href="/subprocessors" class="footer-link">Subprocessors</a>
-          <a href="/terms" class="footer-link">Terms of Service</a>
-          <a href="/privacy" class="footer-link">Privacy Policy</a>
-          <a href="/dpa" class="footer-link">DPA</a>
-          <a href="/privacy" class="footer-link" data-cc="show-preferencesModal">Cookie Settings</a>
+          <a href="/trust" class="footer-link">信任中心</a>
+          <a href="/code-security-posture" class="footer-link">代码安全态势</a>
+          <a href="/subprocessors" class="footer-link">子处理者</a>
+          <a href="/terms" class="footer-link">服务条款</a>
+          <a href="/privacy" class="footer-link">隐私政策</a>
+          <a href="/dpa" class="footer-link">数据处理协议（DPA）</a>
+          <a href="/privacy" class="footer-link" data-cc="show-preferencesModal">Cookie 设置</a>
         </div>
       </div>
     </div>

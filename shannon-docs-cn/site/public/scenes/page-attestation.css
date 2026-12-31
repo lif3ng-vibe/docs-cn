@@ -1,6 +1,6 @@
-/* Only what the Attestation page needs on top of page.css. */
+/* Only what the 出证服务 page needs on top of page.css. */
 
-/* Pricing: one number as wide as the layout. --w is that width. */
+/* 定价: one number as wide as the layout. --w is that width. */
 .sx-cost { --w: min(1152px, 100vw - 48px); }
 :is(#main-content, main) .sx-cost .at-price { display: flex; align-items: baseline; gap: 19px; margin: 76px 0 0; white-space: nowrap; line-height: 1; }
 .at-price span { font-family: 'neue-haas-grotesk-display', var(--sans); word-spacing: 0.07em; font-weight: 400; font-size: calc((var(--w) - 70px) * 0.3725); line-height: 0.8; letter-spacing: -0.058em; margin-left: -0.028em; }

@@ -1,5 +1,5 @@
-/* Cookie consent: the banner and the Cookie Settings panel, drawn as siblings
-   of the header's Platform mega menu. Overrides vanilla-cookieconsent v3
+/* Cookie consent: the banner and the Cookie 设置 panel, drawn as siblings
+   of the header's 平台 mega menu. Overrides vanilla-cookieconsent v3
    defaults; the library CSS must load first.
 
    Where each piece comes from (every value is one the site already ships):
@@ -58,7 +58,7 @@
        div                                (empty close-icon slot, hidden)
        .cm__body
          .cm__texts > .cm__desc
-         .cm__footer > .cm__links > .cm__link-group > a      (Privacy Policy)
+         .cm__footer > .cm__links > .cm__link-group > a      (隐私政策)
          .cm__btns
            .cm__btn-group.kg-cc-prefs > button.cm__btn--secondary  (Manage Preferences)
            .cm__btn-group.kg-cc-actions > button.cm__btn x 2       (Only Required, Accept All)
@@ -71,7 +71,7 @@
             printed by a CSS ::before, with empty alt text so screen readers,
             which already announce the label as the dialog name, skip it
      row 2  description
-     row 3  Privacy Policy link              Manage Preferences (text button)
+     row 3  隐私政策 link              Manage Preferences (text button)
      row 4  Only Required | Accept All       (equal-width pills in the action
                                               rail; Accept All stays the
                                               ivory primary, kept 23 Nov)
@@ -196,7 +196,7 @@
   scrollbar-color: var(--kg-cc-ramp-5) transparent;
 }
 
-/* Row 3, column 1: Privacy Policy, the pricing tier link. */
+/* Row 3, column 1: 隐私政策, the pricing tier link. */
 #cc-main .cm__footer {
   grid-column: 1;
   grid-row: 3;
@@ -283,7 +283,7 @@
 #cc-main .kg-cc-actions .cm__btn + .cm__btn { margin: 0 !important; }
 
 /* Row 3, column 2: "Manage Preferences" as a text button, the twin of the
-   Privacy Policy link on the left. The library adds a 6px top margin to a
+   隐私政策 link on the left. The library adds a 6px top margin to a
    second button group; zero it so the two sit on one line. */
 #cc-main .cm__btn-group.kg-cc-prefs {
   grid-column: 2;
@@ -406,7 +406,7 @@
 }
 
 /* Preferences panel. Opened by "Manage Preferences" in the banner or the
-   footer "Cookie Settings" link. The same mega menu surface as the banner:
+   footer "Cookie 设置" link. The same mega menu surface as the banner:
    a real heading over a hairline, the categories as mega items split by
    hairlines, and the buttons in a canvas rail at the foot. Every category
    starts expanded (see onModalReady in cookie-consent.js) so each purpose is
@@ -422,7 +422,7 @@
    v3 DOM: .pm-wrapper > .pm-overlay + .pm
      .pm__header (h2.pm__title, button.pm__close-btn)
      .pm__body > .pm__section (intro) + .pm__section-toggles > .pm__section--toggle x 2
-       (Required, Marketing) + .pm__section (Privacy Policy note)
+       (Required, Marketing) + .pm__section (隐私政策 note)
        .pm__section-title-wrapper (button.pm__section-title, span.pm__section-arrow,
                                    label.section__toggle-wrapper)
        .pm__section-desc-wrapper > p.pm__section-desc
@@ -617,7 +617,7 @@
   padding: 0 66px 0 30px;
 }
 
-/* Privacy Policy note. */
+/* 隐私政策 note. */
 #cc-main .pm__section-toggles + .pm__section,
 #cc-main .pm__section-toggles + .pm__section:hover {
   margin: 18px 0 0;

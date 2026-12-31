@@ -1,4 +1,4 @@
-/* Pricing hero: one flat line. Every hairline is a scan, and they keep rising
+/* 定价 hero: one flat line. Every hairline is a scan, and they keep rising
    in steps until they run off the top of the frame. The heavy line under them
    is the price. The pointer lifts the scans around it; the price stays flat. */
 KG.scene('.kh-flat', function (s) {
@@ -41,7 +41,7 @@ KG.scene('.kh-flat', function (s) {
   };
 });
 
-/* Pricing closing: one price, every module. Each square is the one around it,
+/* 定价 closing: one price, every module. Each square is the one around it,
    turned a little further and set inside it, down to one solid square: the one
    price. The first one leans beside the copy and holds all the rest, so nothing
    runs out under the words. The pointer winds and unwinds the turn. */

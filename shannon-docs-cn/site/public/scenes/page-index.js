@@ -62,7 +62,7 @@
   /* 2. The ground, its three layers drawn a little apart so each can be named.
      One drill goes through all of them and ends in one report. */
   KG.scene('.sx-layers', function (s) {
-    var B, sm, X, w, stones, L, rx, ry0, names = [['The running app', 'Pentest'], ['Its source code', 'SAST · Whitebox'], ['Its dependencies and secrets', 'SCA · Secrets']], lx, end, sheet;
+    var B, sm, X, w, stones, L, rx, ry0, names = [['运行中的应用', '渗透测试'], ['它的源代码', 'SAST · 白盒'], ['它的依赖与敏感信息', 'SCA · 敏感信息']], lx, end, sheet;
     function edge(k, x) { var u = x / 1000; return 13 * sin(u * 5.2 + k * 0.7) + 7 * sin(u * 11.7 + 1.3 + k * 1.9) + 9 * sin(u * 2.1 + 4); }
     return {
       settle: 4200, live: true,

@@ -1,4 +1,4 @@
-/* Only what the Code Security Posture page needs on top of page.css. It is a
+/* Only what the 代码安全态势 page needs on top of page.css. It is a
    document people read and copy from: every column of text starts on the same
    four lines, and every list is plain lines with a hairline between them. */
 .sx strong { font-weight: 500; color: var(--kg-ink); }

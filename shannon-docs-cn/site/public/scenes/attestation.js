@@ -1,4 +1,4 @@
-/* Attestation hero: the rosette from the back of a banknote, the old way to
+/* 出证服务 hero: the rosette from the back of a banknote, the old way to
    make a document that cannot be faked. Each ring is a family of true
    epicycloids cut by two geared rotors, tens of thousands of points in all,
    and the pointer turns the rotors against each other. The finding is the
@@ -47,7 +47,7 @@ KG.scene('.kh-guilloche', function (s) {
   };
 });
 
-/* Attestation closing: the stroke that closes a report, written with a pen of
+/* 出证服务 closing: the stroke that closes a report, written with a pen of
    28 nibs. The lines run parallel, loop, and pass over and under themselves
    with the hidden ones really hidden, then close into a full stop. One nib
    runs in the finding's color from the first loop to that stop. It is a stroke, not a name. The pointer tilts the pen. */

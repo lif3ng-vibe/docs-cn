@@ -1,4 +1,4 @@
-/* Only what the GitHub Advanced Security comparison needs on top of page.css. */
+/* Only what the GitHub Advanced 安全 comparison needs on top of page.css. */
 :is(#main-content, main) .sx b { font-weight: 500; color: var(--kg-ink); }
 :is(#main-content, main) .sx-lead-say .sx-big + p { max-width: 68ch; }
 

@@ -24,7 +24,7 @@
   for (r = 0; r <= 5; r++) runs(62, function (c) { return on(r, c) === on(r - 1, c) ? 0 : on(r, c) ? 1 : -1; }, function (a, b, q) { horiz.push([a * 12, b * 12, yy(r), q]); });
   for (c = 0; c <= 62; c++) runs(5, function (r) { return on(r, c) === on(r, c - 1) ? 0 : on(r, c) ? 1 : -1; }, function (a, b, q) { vert.push([c * 12, yy(a), yy(b), q]); });
 
-  /* The header's Shannon OSS panel uses the same letters (menu.js). */
+  /* The header's Shannon 开源版 panel uses the same letters (menu.js). */
   KG.shannon = { solid: solid, faces: faces, horiz: horiz, vert: vert };
 
   KG.scene('.kf-shannon', function (s) {

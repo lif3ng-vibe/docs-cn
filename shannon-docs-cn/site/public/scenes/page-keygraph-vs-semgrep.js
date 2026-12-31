@@ -1,4 +1,4 @@
-/* The Keygraph vs Semgrep page's own drawings, between the hero and the
+/* The Keygraph 对比 Semgrep page's own drawings, between the hero and the
    closing. Black and white, hairlines, every one built around its words. */
 (function () {
   var KG = window.KG; if (!KG || !KG.art) return;
@@ -169,7 +169,7 @@
      far one has its first span and ends there; the near one carries on to the
      other bank. Each span stands over its own words, and lights with them. */
   KG.scene('.sx-spans', function (s) {
-    var f, W, X, S, li, hot = [0, 0, 0, 0], pre = [0, 0, 0, 0], near, far, row, sm, NAMES = ['Find', 'Prove', 'Fix', 'Verify'];
+    var f, W, X, S, li, hot = [0, 0, 0, 0], pre = [0, 0, 0, 0], near, far, row, sm, NAMES = ['发现', '证明', 'Fix', '验证'];
     /* A crossing: road at y0, water at y1, n spans, piers pw wide. */
     function make(y0, y1, deep, n, pw, gap, ring, road, tones) {
       var h = y1 - y0, b = { y0: y0, y1: y1, deep: deep, n: n, pw: pw, gap: gap, ring: ring, road: road, tones: tones, rows: [], spring: y1 - h * 0.24 }, rise, d, k, u, y, e, v, i, m, w, open;

@@ -1,0 +1,37 @@
+[
+ {
+  "s": "对比 GitHub Advanced 安全",
+  "cn": "对比 GitHub Advanced Security",
+  "note": "fix-contam"
+ },
+ {
+  "s": "Shannon Pro 与 企业版",
+  "cn": "Shannon Pro 与 Enterprise",
+  "note": "fix-contam"
+ },
+ {
+  "s": "Build from source &amp; CLI",
+  "cn": "源码构建与 CLI",
+  "note": "entity-label"
+ },
+ {
+  "s": "Platforms &amp; Networking",
+  "cn": "平台与网络",
+  "note": "entity-label"
+ },
+ {
+  "s": "Workspaces &amp; Resuming",
+  "cn": "工作区与恢复",
+  "note": "entity-label"
+ },
+ {
+  "s": "Safety &amp; Limitations",
+  "cn": "安全与局限",
+  "note": "entity-label"
+ },
+ {
+  "s": "Community &amp; Support",
+  "cn": "社区与支持",
+  "note": "entity-label"
+ }
+]

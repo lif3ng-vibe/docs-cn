@@ -47,7 +47,7 @@
     if (motionButton) {
       motionButton.setAttribute('aria-checked', String(limited));
       motionButton.disabled = reduce.matches;
-      motionButton.textContent = reduce.matches ? 'Reduced motion (system)' : 'Reduce motion';
+      motionButton.textContent = reduce.matches ? '减弱动效（跟随系统）' : '减弱动效';
     }
     window.dispatchEvent(new Event('kg-motionchange'));
   }
@@ -105,7 +105,7 @@
     control.type = 'button';
     control.setAttribute('role', 'switch');
     control.setAttribute('aria-checked', String(root.dataset.theme === 'light'));
-    control.textContent = 'Light mode';
+    control.textContent = '浅色模式';
     control.addEventListener('click', () => {
       const next = root.dataset.theme === 'light' ? 'dark' : 'light';
       // Cross-fade the whole page between themes. Reduced motion and older

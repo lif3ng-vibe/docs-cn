@@ -1,4 +1,4 @@
-/* Integrations: the cloth hangs over the word, which runs the full measure. */
+/* 集成: the cloth hangs over the word, which runs the full measure. */
 .kh-weave { display: flex; align-items: flex-end; }
 .kh-weave .kh-copy { position: relative; z-index: 1; box-sizing: border-box; width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px 40px; }
 .kh-weave h1 { font-size: min(17.4vw, 251px); line-height: 0.86; letter-spacing: -0.055em; margin-left: -0.045em; white-space: nowrap; width: max-content; }
@@ -10,7 +10,7 @@
   .kh-weave .kh-sub { margin-top: 20px; }
 }
 
-/* Integrations, closing: the copy stands in the mouth of the open zip. */
+/* 集成, closing: the copy stands in the mouth of the open zip. */
 .kc-zip { display: flex; align-items: center; }
 /* Both tapes run off the top and the bottom, so the dark reaches further in. */
 @media (min-width: 700px) { .kc-zip::before { height: 30%; } .kc-zip::after { height: 32%; } }

@@ -76,7 +76,7 @@ html main#main-content.sx-page::after { display: none !important; }
 .sx-num, .sx-price span { font-family: 'neue-haas-grotesk-display', var(--sans); word-spacing: 0.07em; font-size: clamp(84px, 9.8vw, 150px); line-height: 0.86; letter-spacing: -0.06em; color: var(--kg-ink); font-variant-numeric: tabular-nums; }
 .sx-num { display: block; margin: 0 0 26px -0.05em; white-space: nowrap; }
 
-/* Plans: one row per plan, the price at full size. */
+/* 方案: one row per plan, the price at full size. */
 .sx-table { width: 100%; border-collapse: collapse; margin-top: 88px; font-family: var(--sans); table-layout: fixed; }
 .sx-table :is(th, td) { padding: 26px 0 30px; border: 0; border-top: 1px solid var(--kg-rule); background: none; text-align: left; vertical-align: baseline; font-size: 15px; line-height: 1.5; letter-spacing: 0; text-transform: none; color: var(--kg-copy); font-weight: 400; transition: color 0.3s ease; }
 .sx-table tbody th { width: 24%; font-weight: 500; color: var(--kg-ink); }

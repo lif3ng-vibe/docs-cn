@@ -754,7 +754,7 @@
     background: #B8450D; color: #F2ECE0; border-color: #B8450D; }
   .p2-btn-ghost { background: var(--btn2-bg); color: var(--btn2-ink); border-color: var(--btn2-bg); }
 
-  /* Header: Login takes the same hover block as the nav links instead of an
+  /* Header: 登录 takes the same hover block as the nav links instead of an
      underline. The block fill is the raised step (#1D1C19): the old fill was
      the canvas, which is also the bar's colour, so the block never showed. */
   nav .nav-login { padding: 7px 9px; border-radius: 8px; border: 1px solid transparent;
@@ -797,16 +797,16 @@
   :is(#main-content, main) :is(em, i, cite, dfn, address, .rt-badge-main,
     .os-invariants-note, .os-juice-stat strong) { font-style: normal; }
 
-  /* Company dropdown: no highlights column, so its three columns share the panel. */
-  /* Resources dropdown: the highlights cards lead, on the left, above the
+  /* 公司 dropdown: no highlights column, so its three columns share the panel. */
+  /* 资源 dropdown: the highlights cards lead, on the left, above the
      narrow layout (below 1040px the columns stack as before). */
   /* Comparisons is the long list: give it a double-width column and lay its
      four links out two by two, so it runs no longer than its neighbours. */
   @media (min-width: 1101px) {
     nav #resources-dropdown .nav-dropdown.nav-mega-panel { width: 900px; }
   }
-  /* Company and Resources are three short columns, so their panels size to
-     their contents rather than running the full width of the Platform panel,
+  /* 公司 and 资源 are three short columns, so their panels size to
+     their contents rather than running the full width of the 平台 panel,
      which left most of them empty. */
   #company-dropdown .nav-dropdown, #resources-dropdown .nav-dropdown {
     width: auto; max-width: min(calc(100vw - var(--gutter) * 2), 900px); }
@@ -856,7 +856,7 @@
     nav .nav-inner { grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr); }
   }
   /* Tablet: the full header row needs about 1000px, so from 761 to 1100px the
-     menus and Login fold into the hamburger (the CTA stays; it fits). */
+     menus and 登录 fold into the hamburger (the CTA stays; it fits). */
   @media (min-width: 761px) and (max-width: 1100px) {
     .nav-hamburger { display: flex !important; }
     .nav-links, .nav-divider, .nav-login { display: none !important; }
@@ -926,7 +926,7 @@
   /* Selection: the reference's sky, with canvas ink, 6.3:1. */
   ::selection { background: #4D8EA5; color: var(--ink-deep); }
   /* Header CTA: the full invitation while the bar sits over the top of the
-     page, and the shorter "Contact Sales" once the bar condenses and rides
+     page, and the shorter "联系销售" once the bar condenses and rides
      the scroll with only the wordmark beside it. */
   nav .btn-primary .nav-cta-scrolled { display: none; }
   nav.is-condensed .btn-primary .nav-cta-top { display: none; }
@@ -1043,9 +1043,9 @@
      chart. (The enterprise air-gapped cards set theirs on the page.) */
   :is(#main-content, main) .p2-pipe-cells > .p2-cell:has(.p2-pipe-chart),
   :is(#main-content, main) .kgx-pipe { background: var(--ramp-4); }
-  /* Legal pages and the Code Security Posture document: one thin centred
+  /* 法律条款 pages and the 代码安全态势 document: one thin centred
      column. */
-  /* Legal pages: the Last Updated line closes the document instead of
+  /* 法律条款 pages: the Last Updated line closes the document instead of
      sitting in the hero. */
   /* Heroes (every page but the home page, whose hero is its own build): no
      label pill above the headline (star-count links stay), and a smaller,
@@ -1099,7 +1099,7 @@ html :is(#main-content, main) :is(.faq-group, .bill-doc-list, .cp-faq, .kgx-faq)
   :is(#main-content, main) .p2-hero + .p2-section > .p2-cells-title:first-child,
   :is(#main-content, main) .p2-hero + .p2-section > .p2-wrap:first-child > .p2-cells-title:first-child {
     border-top-color: transparent !important; }
-  /* Platform dropdown: the one highlight carries Shannon's star count. */
+  /* 平台 dropdown: the one highlight carries Shannon's star count. */
   /* Blurbs take the enterprise statement style everywhere: centred, 500
      weight, 24 to 38px, the lead sentence bright and the rest dimmed. */
   :is(#main-content, main) :is(.sh-blurb, .cp-blurb, .os-display-blurb, .p2-proof-lede) { font-family: var(--sans); font-size: clamp(24px, 3vw, 38px); font-weight: 500;
@@ -1116,7 +1116,7 @@ html :is(#main-content, main) :is(.faq-group, .bill-doc-list, .cp-faq, .kgx-faq)
      descenders hang below the line the menu text sits on. */
   nav .nav-logo { display: block; line-height: 0; }
   nav .nav-logo img { display: block; width: 108.84px; height: 25.74px; max-width: none; position: relative; top: 2.87px; }
-  /* Header balance: one medium weight and one cream for the menu, Login and the
+  /* Header balance: one medium weight and one cream for the menu, 登录 and the
      button, to match the thin-line logo, with the menu beside the logo. Only the
      top-level items are named, so the dropdown text keeps its own styles. */
   #main-nav .nav-dropdown-trigger, #main-nav .nav-links > a, #main-nav .nav-login {
@@ -1156,7 +1156,7 @@ html :is(#main-content, main) :is(.faq-group, .bill-doc-list, .cp-faq, .kgx-faq)
   /* No glow: the orange logo sits straight on the page color. */
   .p2-outro .p2-outro-mark { font-size: 0; margin-bottom: min(2.4vw, 33px); }
   .p2-outro .p2-outro-mark img { display: block; width: min(94.3vw, 1281px); height: auto; }
-  /* Platform dropdown: the Shannon highlight leads with its isometric "S"
+  /* 平台 dropdown: the Shannon highlight leads with its isometric "S"
      (the logo's pixel letter in its yellow-to-orange ramp, with the logo's
      offset outline behind), in a dot-grid window across the top of the card. */
   /* The word is drawn at its natural size and runs out of the window. */
@@ -1180,8 +1180,8 @@ html :is(#main-content, main) :is(.faq-group, .bill-doc-list, .cp-faq, .kgx-faq)
      fills the column, and its art window takes the spare height. */
   /* A second, compact card under Shannon (the security scanner): icon beside
      the text, natural height, so the Shannon card keeps the spare height. */
-  /* Platform dropdown: four columns, two entries deep. Compliance sits over
-     Tools, and Open source holds the Shannon card. */
+  /* 平台 dropdown: four columns, two entries deep. Compliance sits over
+     工具, and 开源 holds the Shannon card. */
   /* Footer: four columns in two rows of groups. Every top group holds four
      links, so the second row of titles lines up; legal links sit on the
      bottom line with the copyright. */

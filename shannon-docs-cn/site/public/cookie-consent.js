@@ -7,7 +7,7 @@
    server-side Plausible (src/worker.js), which the banner does not control.
    GTM (GTM-5V39ZK9V) reads those: the LinkedIn Insight tag requires ad_storage
    and ad_user_data, and the Leadpipe tag fires only when cc_marketing is true.
-   The footer "Cookie Settings" link (data-cc="show-preferencesModal") reopens
+   The footer "Cookie 设置" link (data-cc="show-preferencesModal") reopens
    the preferences panel so consent can be changed or withdrawn at any time.
 
    Never add a category keyed "analytics". The previous version of this file
@@ -55,9 +55,9 @@
     }
   }
 
-  // The library builds the banner with its buttons before the Privacy Policy
+  // The library builds the banner with its buttons before the 隐私政策
   // link, and Accept All before Only Required. Put the DOM in the order the
-  // banner is read (Privacy Policy, Manage Preferences, Only Required,
+  // banner is read (隐私政策, Manage Preferences, Only Required,
   // Accept All) so keyboard focus follows the layout, and tag the two button
   // groups so cookie-consent.css can place them without relying on position.
   function orderBanner(modal) {
@@ -109,7 +109,7 @@
     // haven't made an explicit choice yet (required in CA/CO). The banner is
     // never shown to them; required-only is recorded once run() has loaded
     // any stored choice. They can still opt in later from the footer
-    // "Cookie Settings" link.
+    // "Cookie 设置" link.
     var gpc = navigator.globalPrivacyControl === true;
 
     var ready = window.CookieConsent.run({
@@ -166,36 +166,36 @@
         translations: {
           en: {
             consentModal: {
-              label: 'Cookie consent',
+              label: 'Cookie 同意',
               title: '',
-              description: 'We use required cookies to run this site. With your choice, we also use marketing cookies.',
-              acceptAllBtn: 'Accept All',
-              acceptNecessaryBtn: 'Only Required',
-              showPreferencesBtn: 'Manage Preferences',
-              footer: '<a href="/privacy.html">Privacy Policy</a>'
+              description: '本站运行需要必需 Cookie。在你选择之后，我们还会使用营销 Cookie。',
+              acceptAllBtn: '全部接受',
+              acceptNecessaryBtn: '仅必需',
+              showPreferencesBtn: '管理偏好',
+              footer: '<a href="/privacy.html">隐私政策</a>'
             },
             preferencesModal: {
-              title: 'Cookie Settings',
-              acceptAllBtn: 'Accept All',
-              acceptNecessaryBtn: 'Only Required',
-              savePreferencesBtn: 'Save Choices',
-              closeIconLabel: 'Close',
+              title: 'Cookie 设置',
+              acceptAllBtn: '全部接受',
+              acceptNecessaryBtn: '仅必需',
+              savePreferencesBtn: '保存选择',
+              closeIconLabel: '关闭',
               sections: [
                 {
-                  description: 'Choose whether we can use optional marketing cookies. Required cookies stay on because the site needs them. You can change your choice at any time from Cookie Settings in the footer.'
+                  description: '选择我们是否可以使用可选的营销 Cookie。必需 Cookie 因站点运行需要而保持开启。你随时可以在页脚的 Cookie 设置中更改选择。'
                 },
                 {
-                  title: 'Required',
-                  description: 'Keep the site secure and working, remember your cookie choice, and run the support chat. Always on.',
+                  title: '必需',
+                  description: '保持站点安全可用、记住你的 Cookie 选择，并运行支持聊天。始终开启。',
                   linkedCategory: 'necessary'
                 },
                 {
-                  title: 'Marketing',
-                  description: 'Measure our LinkedIn ads and identify the companies and people who visit, so our sales team can follow up.',
+                  title: '营销',
+                  description: '衡量我们的 LinkedIn 广告效果，识别访问我们的公司与人员，便于销售团队跟进。',
                   linkedCategory: 'marketing'
                 },
                 {
-                  description: 'Read our <a href="/privacy.html">Privacy Policy</a> for the tools we use, including the cookie-free analytics that counts visits, which these settings do not cover.'
+                  description: '阅读我们的 <a href="/privacy.html">隐私政策</a>，了解我们使用的工具，包括统计访问量的无 Cookie 分析（这些设置不覆盖它）。'
                 }
               ]
             }

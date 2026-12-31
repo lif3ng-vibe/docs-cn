@@ -1,4 +1,4 @@
-/* Open source hero: the drawn wordmark is the headline; a small row of copy
+/* 开源 hero: the drawn wordmark is the headline; a small row of copy
    stands under it. */
 .kh-apart { --fade: 20px; display: flex; align-items: flex-end; }
 .kh-apart .kh-copy { position: relative; z-index: 1; box-sizing: border-box; width: 100%; max-width: 1200px; margin: 0 auto; padding: 24px 24px 48px;
@@ -26,7 +26,7 @@
 }
 .p2-section:has(+ .kc) { padding-bottom: 80px; }
 
-/* Open source closing: the copy stands on clear ground above the command. */
+/* 开源 closing: the copy stands on clear ground above the command. */
 .kc-type { min-height: clamp(740px, 96svh, 980px); }
 .kc-type .kc-copy { width: 100%; max-width: 1200px; margin: 0 auto; padding: 72px 24px 0; }
 :is(#main-content, main) .kc-type h2 { max-width: 8.6em; }

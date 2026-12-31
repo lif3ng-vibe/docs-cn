@@ -51,7 +51,7 @@ html body footer .kf .footer-socials svg { width: 18px; height: 18px; }
   .kf-shannon { height: calc((100vw - 32px) * 0.159 + 190px); margin-top: 52px; }
 }
 
-/* One screen (Enterprise page): everything you read keeps the header's
+/* One screen (企业版 page): everything you read keeps the header's
    margins, so the mark sits under the header's logo and the right edge under its
    button; only the Shannon logo runs the width of the window. Six short lists,
    then four corners: the mark and the copyright on the left, the
