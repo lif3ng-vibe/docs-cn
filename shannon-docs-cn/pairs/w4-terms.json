@@ -1,0 +1,890 @@
+[
+ {
+  "s": "content=\"Keygraph's 服务条款. The terms governing your use of our agentic AppSec platform, self-hosted deployments, and related services.\"",
+  "cn": "content=\"Keygraph 的服务条款。约束你使用我们的智能体 AppSec 平台、自托管部署及相关服务的条款。\""
+ },
+ {
+  "s": "content=\"服务条款 | Keygraph\"",
+  "cn": "content=\"服务条款（汉化版）| Keygraph\""
+ },
+ {
+  "s": "服务条款 | Keygraph",
+  "cn": "服务条款（汉化版）| Keygraph"
+ },
+ {
+  "s": "These 服务条款 (the <strong>\"Terms\"</strong> or <strong>\"Agreement\"</strong>) form a binding contract between <strong>Keygraph, Inc.</strong>, a Delaware corporation with an office at 1885 Mission St., San Francisco, CA 94103 (<strong>\"Keygraph\"</strong>, <strong>\"we\"</strong>, <strong>\"us\"</strong>, or <strong>\"Provider\"</strong>), and the company, organization, or other legal entity on whose behalf the Cloud Service is accessed or used (<strong>\"Customer\"</strong>, <strong>\"you\"</strong>, or <strong>\"your\"</strong>). The Cloud Service is intended for business use only and may be accessed only by individuals acting on behalf of a company, organization, or other legal entity.",
+  "cn": "本服务条款（<strong>“条款”</strong>或<strong>“协议”</strong>）在 <strong>Keygraph, Inc.</strong>（一家特拉华州公司，办公地址为 1885 Mission St., San Francisco, CA 94103）（下称<strong>“Keygraph”</strong>、<strong>“我们”</strong>（we）、<strong>“我方”</strong>（us）或<strong>“提供方”</strong>）与代表其访问或使用云服务的公司、组织或其他法律实体（下称<strong>“客户”</strong>、<strong>“你”</strong>或<strong>“你的”</strong>）之间构成具有约束力的合同。云服务仅供商业用途，且仅限代表公司、组织或其他法律实体行事的人员访问。"
+ },
+ {
+  "s": "By clicking \"I agree,\" \"Sign up,\" \"Subscribe,\" or a similar button or checkbox referencing these Terms, creating an account, accessing or using the Cloud Service, or executing an Order Form or Statement of Work, you represent and warrant that you have authority to bind Customer to these Terms. If you do not have that authority, or if Customer does not agree to these Terms, you may not access or use the Cloud Service.",
+  "cn": "当你点击“我同意”“注册”“订阅”或引用本条款的类似按钮或复选框、创建账户、访问或使用云服务，或签署订单表单或工作说明书时，即表示你声明并保证你有权使客户受本条款约束。如果你没有该权限，或客户不同意本条款，你不得访问或使用云服务。"
+ },
+ {
+  "s": "The Cloud Service is not offered to consumers or for personal, family, or household purposes; Customer is, in all cases, a company, organization, or other legal entity. If an individual accepts these Terms or accesses the Cloud Service without authority to bind a valid Customer entity, Keygraph may reject, suspend, or terminate the account at any time and without prior notice, and that individual remains responsible for all unauthorized use and Fees incurred to the maximum extent permitted by Applicable Laws.",
+  "cn": "云服务不向消费者提供，也不用于个人、家庭或家用目的；客户在任何情况下均为公司、组织或其他法律实体。如果个人在无权约束有效客户实体的情况下接受本条款或访问云服务，Keygraph 可随时拒绝、暂停或终止该账户且无须事先通知；在适用法律允许的最大范围内，该个人仍须对所有未经授权的使用及由此产生的费用负责。"
+ },
+ {
+  "s": "<strong>These Terms contain important provisions, including:</strong>",
+  "cn": "<strong>本条款包含多项重要规定，包括：</strong>"
+ },
+ {
+  "s": "A description of the <strong>Cloud Service</strong> and its limitations (Section 1).",
+  "cn": "对<strong>云服务</strong>及其限制的描述（第 1 节）。"
+ },
+ {
+  "s": "An <strong>Acceptable Use Policy</strong> that prohibits, among other things, using the Cloud Service to scan, test, or probe systems you do not own or have express written authorization to test (Section 3).",
+  "cn": "一项<strong>可接受使用政策</strong>，其中禁止（除其他外）使用云服务扫描、测试或探测你不拥有、或未获得明确书面授权测试的系统（第 3 节）。"
+ },
+ {
+  "s": "<strong>Automatic renewal</strong> of paid subscriptions and, where applicable, <strong>automatic recurring charges</strong>, which you can cancel as described in Section 5 (Auto-Renewal &amp; Cancellation).",
+  "cn": "付费订阅的<strong>自动续费</strong>以及（如适用）<strong>自动循环扣费</strong>，你可按第 5 节（自动续费与取消）所述方式取消。"
+ },
+ {
+  "s": "A <strong>limitation of Keygraph's liability</strong> and a <strong>disclaimer of warranties</strong> (Sections 9 and 10).",
+  "cn": "一项<strong>Keygraph 责任限制</strong>与<strong>担保免责声明</strong>（第 9、10 节）。"
+ },
+ {
+  "s": "A <strong>mandatory venue in San Francisco, California</strong> for disputes and a <strong>class-action waiver</strong> (Section 14).",
+  "cn": "争议的<strong>加州旧金山强制管辖地</strong>及<strong>集体诉讼弃权</strong>（第 14 节）。"
+ },
+ {
+  "s": "A <strong>right for Keygraph to modify these Terms</strong> with notice (Section 15.2).",
+  "cn": "Keygraph 经通知后<strong>修改本条款的权利</strong>（第 15.2 节）。"
+ },
+ {
+  "s": "<span class=\"sec-num\">1.</span> The Cloud Service",
+  "cn": "<span class=\"sec-num\">1.</span> 云服务"
+ },
+ {
+  "s": "<strong>1.1 What the Cloud Service Is.</strong> The \"<strong>Cloud Service</strong>\" is Keygraph's hosted application-security platform that helps Customer identify, triage, fix, and verify remediation of vulnerabilities in Customer's applications, code, dependencies, and related systems. Subject to Customer's Plan (Section 4) and any Order Form or Statement of Work, the Cloud Service may include features such as agentic penetration testing, static application security testing (SAST), software composition analysis (SCA), secrets scanning, container scanning, infrastructure-as-code scanning, CI/CD integration, findings management, ticketing integration, and assistive code patching. The features and limits available to Customer depend on Customer's then-current Plan, as set forth in the applicable Order Form or, where Keygraph offers a self-service subscription plan, as described at the location identified at signup.",
+  "cn": "<strong>1.1 什么是云服务。</strong>“<strong>云服务</strong>”指 Keygraph 托管的应用安全平台，帮助客户识别、分诊、修复并验证其应用程序、代码、依赖项及相关系统中漏洞的修复情况。在客户的方案（第 4 节）及任何订单表单或工作说明书的规定范围内，云服务可包含智能体渗透测试、静态应用安全测试（SAST）、软件成分分析（SCA）、敏感信息扫描、容器扫描、基础设施即代码扫描、CI/CD 集成、发现项管理、工单集成以及辅助性代码修补等功能。客户可用的功能与限额取决于其当时的方案，以适用的订单表单为准；如 Keygraph 提供自助订阅方案，则以注册时所示位置的说明为准。"
+ },
+ {
+  "s": "<strong>1.2 Access; Internal Use.</strong> During the Subscription Period and subject to these Terms, Keygraph grants Customer a non-exclusive, non-transferable, non-sublicensable right to access and use the Cloud Service, and to download, install, and use any client-side <strong>Software</strong> (such as CLI tools, browser extensions, or runners) and <strong>Documentation</strong> made available by Keygraph, in each case solely for Customer's internal business purposes. Customer may permit its employees and contractors (each, a \"<strong>User</strong>\") to use the Cloud Service on Customer's behalf, provided Customer remains responsible for each User's compliance with this Agreement.",
+  "cn": "<strong>1.2 访问；内部使用。</strong>在订阅期内并遵守本条款的前提下，Keygraph 授予客户访问和使用云服务，以及下载、安装和使用 Keygraph 提供的任何客户端<strong>软件</strong>（如 CLI 工具、浏览器扩展或执行器）与<strong>文档</strong>的非独占、不可转让、不可再许可的权利，且仅限用于客户的内部业务目的。客户可允许其员工与承包商（各称一名“<strong>用户</strong>”）代表客户使用云服务，但客户须对每位用户遵守本协议的情况负责。"
+ },
+ {
+  "s": "<strong>1.3 User Accounts; 安全 of Credentials.</strong> Customer is responsible for all activity occurring under its User accounts. Customer and its Users must protect the confidentiality of their passwords, API keys, and login credentials and must promptly notify Keygraph at security@keygraph.io of any actual or suspected unauthorized use of, or unauthorized access to, the Cloud Service or Customer's account. Customer is responsible for the rotation and revocation of its own credentials, and Keygraph is not responsible for unauthorized use of the Cloud Service resulting from compromised credentials that are within Customer's control.",
+  "cn": "<strong>1.3 用户账户；凭据安全。</strong>客户对其用户账户下发生的所有活动负责。客户及其用户必须对密码、API 密钥与登录凭据保密，并在发现云服务或客户账户遭到实际或疑似未授权使用或访问时，立即通过 security@keygraph.io 通知 Keygraph。客户负责自身凭据的轮换与撤销；对因客户控制范围内的凭据泄露而导致的云服务未授权使用，Keygraph 不承担责任。"
+ },
+ {
+  "s": "<strong>1.4 Affiliates.</strong> Customer's corporate affiliates may use the Cloud Service under Customer's account only if Customer remains responsible for their compliance with this Agreement and for their acts and omissions. Affiliates using Customer's account do not have a direct contractual relationship with Keygraph and may not bring claims against Keygraph except through Customer. If a Customer affiliate wishes to enter into a separate subscription, it must do so under its own Order Form, creating a separate agreement between Keygraph and that affiliate.",
+  "cn": "<strong>1.4 关联方。</strong>客户的集团关联公司可在客户账户下使用云服务，但前提是客户须对其遵守本协议及其作为与不作为承担责任。使用客户账户的关联公司与 Keygraph 之间不存在直接合同关系，除非通过客户，否则不得向 Keygraph 主张权利。如客户的关联公司希望签订单独订阅，必须以其自己的订单表单办理，由此在 Keygraph 与该关联公司之间形成单独协议。"
+ },
+ {
+  "s": "<strong>1.5 No Managed 安全 Service Use.</strong> The Cloud Service is licensed to Customer solely for Customer's own internal application-security needs. Customer may not use, configure, or otherwise operate the Cloud Service to provide managed security services, security testing-as-a-service, security consulting deliverables, or any similar service offering (each, a \"<strong>Managed 安全 Service</strong>\") to any third party, whether for fee or not. By way of example and not limitation, Customer may not (a) use the Cloud Service to scan, test, or analyze the systems, code, applications, or environments of a third party as part of a service Customer offers or delivers to that third party; (b) incorporate Cloud Service outputs into deliverables Customer provides to any third party as part of a Managed 安全 Service; or (c) grant any third party access to the Cloud Service or to a Cloud Service tenant, except for Users permitted under Section 1.2, Affiliates permitted under Section 1.4, and other access expressly authorized in an Order Form. For clarity, the prohibitions in this Section 1.5 do not restrict Customer's permitted sharing of Cloud Service outputs with Customer's auditors, regulators, insurers, investors, professional advisors, customers, prospective customers, vendors, and other third parties with a legitimate business need to review Customer's security posture, provided Customer is not using the Cloud Service to provide a Managed 安全 Service. Managed 安全 Service use is offered by Keygraph only under a separate written agreement (an \"<strong>MSSP Agreement</strong>\") with different pricing, terms, and acceptable-use rules. Customers interested in Managed 安全 Service use should contact Keygraph at business@keygraph.io.",
+  "cn": "<strong>1.5 不得用于托管安全服务。</strong>云服务仅许可客户用于其自身的内部应用安全需求。客户不得使用、配置或以其他方式运营云服务，向任何第三方（无论是否收费）提供托管安全服务、安全测试即服务、安全咨询交付物或任何类似服务（各称一项“<strong>托管安全服务</strong>”）。举例而言（而非限制），客户不得 (a) 使用云服务扫描、测试或分析第三方的系统、代码、应用程序或环境，作为客户向该第三方提供或交付的服务的一部分；(b) 将云服务输出纳入客户作为托管安全服务向任何第三方提供的交付物；或 (c) 向任何第三方授予对云服务或云服务租户的访问权，但第 1.2 节允许的用户、第 1.4 节允许的关联方以及订单表单中明确授权的其他访问除外。为免疑义，本第 1.5 节的禁令不限制客户与客户的审计师、监管机构、保险人、投资者、专业顾问、客户、潜在客户、供应商及其他有正当业务需要审查客户安全态势的第三方共享云服务输出，前提是客户并未使用云服务提供托管安全服务。托管安全服务用途仅由 Keygraph 在单独的书面协议（“<strong>MSSP 协议</strong>”）下提供，其定价、条款与可接受使用规则均有所不同。有意使用托管安全服务的客户应通过 business@keygraph.io 联系 Keygraph。"
+ },
+ {
+  "s": "<strong>1.6 Beta Features.</strong> Keygraph may make beta, preview, or otherwise pre-release features available to Customer (each, a \"<strong>Beta Feature</strong>\"). Keygraph will identify Beta Features as beta, preview, experimental, or similar in the Cloud Service, Documentation, or Order Form. Beta Features are provided \"AS IS,\" may be modified, withdrawn, or discontinued at any time, are not subject to Section 9.3 (warranty) or any service-level commitment, and Customer's use is at Customer's own risk. Keygraph has no obligation to maintain, support, or ever release Beta Features into general availability.",
+  "cn": "<strong>1.6 Beta 功能。</strong>Keygraph 可能向客户提供 beta、预览或其他预发布功能（各称一项“<strong>Beta 功能</strong>”）。Keygraph 会在云服务、文档或订单表单中将 Beta 功能标识为 beta、预览、实验性或类似字样。Beta 功能按“现状”提供，可能随时被修改、撤回或停止，不适用第 9.3 节（担保）或任何服务级别承诺，客户使用风险自负。Keygraph 没有义务维护、支持 Beta 功能，也没有义务将其推向正式发布。"
+ },
+ {
+  "s": "<strong>1.7 Free Tier; Trials.</strong> Keygraph may offer free trials, evaluation periods, or no-cost tiers of the Cloud Service. Free and trial use is made available only for Customer's good-faith, non-public evaluation for its own internal purchasing, security, compliance, or operational purposes, and remains subject to the competitive-use restrictions in Section 3.3. Free and trial use is provided \"AS IS,\" is not subject to any service-level commitment, and may be modified, suspended, or terminated by Keygraph at any time with or without notice. These Terms apply to free and trial use, except that Sections 5 (Fees, Payment, Auto-Renewal &amp; Cancellation) and 9.3 (Keygraph Service Warranty) do not apply. For clarity, the Acceptable Use Policy in Section 3 (including the scan-authorization warranties in Section 3.2) applies in full to free and trial use. If Customer enrolls in a Paid Trial (as defined in Section 5.4(f)), Section 5 governs the Payment Method authorization, the conversion to paid subscription, and all post-conversion charges.",
+  "cn": "<strong>1.7 免费层；试用。</strong>Keygraph 可能提供云服务的免费试用、评估期或免费层。免费与试用用途仅供客户为自身内部采购、安全、合规或运营目的进行善意、非公开的评估，并仍受第 3.3 节竞争性使用限制的约束。免费与试用用途按“现状”提供，不适用任何服务级别承诺，Keygraph 可随时（无论是否通知）修改、暂停或终止。本条款适用于免费与试用用途，但第 5 节（费用、支付、自动续费与取消）与第 9.3 节（Keygraph 服务担保）不适用。为免疑义，第 3 节的可接受使用政策（含第 3.2 节的扫描授权保证）完整适用于免费与试用用途。如果客户注册付费试用（定义见第 5.4(f) 节），则第 5 节适用于支付方式授权、转为付费订阅以及转换后的所有扣费。"
+ },
+ {
+  "s": "<span class=\"sec-num\">2.</span> Customer Content; Feedback; Usage Data; AI",
+  "cn": "<span class=\"sec-num\">2.</span> 客户内容；反馈；使用数据；AI"
+ },
+ {
+  "s": "<strong>2.1 Customer Content.</strong> \"<strong>Customer Content</strong>\" means data, information, code, repository contents, configurations, findings, and other materials submitted by or on behalf of Customer or Users to the Cloud Service, excluding Feedback. As between the parties, Customer retains all right, title, and interest in and to Customer Content. Customer grants Keygraph a non-exclusive, worldwide, royalty-free license to host, copy, transmit, display, process, and use Customer Content solely as needed to provide, maintain, secure, and support the Cloud Service and to comply with Applicable Laws.",
+  "cn": "<strong>2.1 客户内容。</strong>“<strong>客户内容</strong>”指由客户或用户提交、或代表其向云服务提交的数据、信息、代码、仓库内容、配置、发现项及其他材料，不包括反馈。在双方之间，客户对客户内容拥有全部权利、所有权与权益。客户授予 Keygraph 非独占、全球性、免版税的许可，仅为提供、维护、保障和支持云服务以及遵守适用法律之所需，对客户内容进行托管、复制、传输、展示、处理和使用。"
+ },
+ {
+  "s": "<strong>2.2 Customer Responsibility for Customer Content.</strong> Customer represents and warrants that it, its Users, and anyone submitting Customer Content has all rights necessary to submit Customer Content to the Cloud Service and to permit Keygraph's use of Customer Content as described in this Agreement. Customer is solely responsible for the accuracy, legality, and content of Customer Content.",
+  "cn": "<strong>2.2 客户对客户内容的责任。</strong>客户声明并保证：其自身、其用户以及任何提交客户内容的人，均拥有将客户内容提交至云服务，并允许 Keygraph 按本协议所述使用客户内容的全部必要权利。客户对客户内容的准确性、合法性与内容承担全部责任。"
+ },
+ {
+  "s": "<strong>2.3 No Training on Customer Content or Support Materials.</strong> \"<strong>Protected AI Data</strong>\" means Customer Content, customer-specific embeddings, model inputs, model outputs, retrieved context, content-bearing agent traces, and Usage Data attributable to an identified or identifiable Customer. Keygraph will not use Protected AI Data or Support Materials to train or fine-tune any generalized or shared artificial-intelligence or machine-learning model, including any third-party model. Keygraph will not itself opt in to, configure, or authorize any third-party model provider to use Customer Content transmitted by Keygraph for such training or fine-tuning, except as Customer expressly instructs. Keygraph may process Protected AI Data solely to deliver the Cloud Service to Customer in accordance with Customer's configuration and instructions, and will not use customer-specific embeddings, runtime context, or content-bearing agent traces for other customers or third parties. Keygraph will not use raw Customer Content, Support Materials, prompts, model outputs, retrieved context, customer-specific embeddings, or content-bearing agent traces to create shared evaluation datasets or benchmarks except with Customer's express written opt-in. This Section does not limit Keygraph's ability to use Customer Content and Usage Data as otherwise authorized by this Agreement, use Usage Data and operational telemetry as permitted by Section 2.4, or use Feedback as permitted by Section 2.5.",
+  "cn": "<strong>2.3 不得使用客户内容或支持材料进行训练。</strong>“<strong>受保护 AI 数据</strong>”指客户内容、客户专属嵌入向量、模型输入、模型输出、检索到的上下文、承载内容的智能体轨迹，以及可归属于已识别或可识别客户的使用数据。Keygraph 不会使用受保护 AI 数据或支持材料训练或微调任何通用或共享的人工智能或机器学习模型，包括任何第三方模型。除非客户明确指示，Keygraph 不会自行选择加入、配置或授权任何第三方模型提供方将 Keygraph 传输的客户内容用于此类训练或微调。Keygraph 仅可根据客户的配置与指示，为向客户交付云服务而处理受保护 AI 数据，且不会将客户专属嵌入向量、运行时上下文或承载内容的智能体轨迹用于其他客户或第三方。除非获得客户明确书面同意，Keygraph 不会使用原始客户内容、支持材料、提示词、模型输出、检索到的上下文、客户专属嵌入向量或承载内容的智能体轨迹来创建共享评估数据集或基准。本节不限制 Keygraph 按本协议其他条款的授权使用客户内容与使用数据、按第 2.4 节允许使用使用数据与运行遥测数据，或按第 2.5 节允许使用反馈。"
+ },
+ {
+  "s": "<strong>2.4 Usage Data.</strong> \"<strong>Usage Data</strong>\" means data and information about the provision, use, security, and performance of the Cloud Service derived from Customer's or Users' use of the Cloud Service. Usage Data does not include Customer Content, the substantive findings of any scan, the contents of source code or configuration analyzed by the Cloud Service, content-bearing agent traces (including prompts, model outputs, retrieved context, screenshots, tickets, documents, or tool-call inputs or outputs that reveal Customer Content), or any information identifying specific vulnerabilities in Customer's systems. Usage Data may include non-content operational telemetry of the Cloud Service itself (\"<strong>Operational Telemetry</strong>\"), such as tool names, timestamps, latency, error codes, retry counts, completion status, token counts, generalized failure categories, feature usage, scan status, error rates, performance metrics, and security telemetry. Usage Data may include metadata derived from Customer's use only if it does not reveal Customer Content, the substance of Customer's code, configurations, vulnerabilities, prompts, model outputs, retrieved context, or other customer-specific security findings. Keygraph may use Usage Data and Operational Telemetry to operate, secure, maintain, improve, analyze, and support the Cloud Service and related products and services, including prompts, agent workflows, tool orchestration, routing, evaluations, guardrails, reliability, abuse detection, capacity planning, and product analytics, provided such use does not identify Customer or Users, reveal Customer Content, or train or fine-tune shared model weights on Customer Content. Keygraph may disclose Usage Data externally only in aggregated or de-identified form that does not identify Customer, Users, or Customer Content. Keygraph may publish aggregate, de-identified statistics, benchmarks, and trends derived from Usage Data, provided no such publication identifies Customer, any User, or any Customer Content.",
+  "cn": "<strong>2.4 使用数据。</strong>“<strong>使用数据</strong>”指由客户或用户使用云服务而产生的、关于云服务提供、使用、安全与性能的数据与信息。使用数据不包括客户内容、任何扫描的实质性发现项、云服务所分析的源代码或配置的内容、承载内容的智能体轨迹（包括提示词、模型输出、检索到的上下文、屏幕截图、工单、文档，或会泄露客户内容的工具调用输入或输出），以及识别客户系统中具体漏洞的任何信息。使用数据可包括云服务本身的非内容性运行遥测（“<strong>运行遥测数据</strong>”），例如工具名称、时间戳、延迟、错误码、重试次数、完成状态、token 数、概括性失败类别、功能使用情况、扫描状态、错误率、性能指标与安全遥测。使用数据仅在不会泄露客户内容、客户代码实质、配置、漏洞、提示词、模型输出、检索到的上下文或其他客户专属安全发现的前提下，才可包含由客户使用而衍生的元数据。Keygraph 可使用使用数据与运行遥测数据来运营、保护、维护、改进、分析云服务及相关产品与服务并为其提供支持，包括提示词、智能体工作流、工具编排、路由、评估、防护栏、可靠性、滥用检测、容量规划与产品分析，前提是此类使用不会识别客户或用户、不会泄露客户内容，也不会在客户内容上训练或微调共享模型权重。Keygraph 对外披露使用数据时，仅可采用不识别客户、用户或客户内容的聚合或去标识化形式。Keygraph 可发布由使用数据衍生的聚合、去标识化的统计、基准与趋势，前提是任何此类发布均不识别客户、任何用户或任何客户内容。"
+ },
+ {
+  "s": "<strong>2.5 Feedback.</strong> If Customer provides any suggestions, comments, or feedback about the Cloud Service (<strong>\"Feedback\"</strong>), Customer grants Keygraph a perpetual, irrevocable, worldwide, royalty-free, fully paid-up, sublicensable license to use, reproduce, modify, create derivative works of, distribute, and otherwise exploit Feedback for any purpose, and Customer waives any moral rights in Feedback. Feedback is provided \"AS IS.\"",
+  "cn": "<strong>2.5 反馈。</strong>如客户就云服务提供任何建议、意见或反馈（“<strong>反馈</strong>”），客户即授予 Keygraph 永久、不可撤销（irrevocable）、全球性、免版税、已全额支付、可再许可的许可，可为任何目的使用、复制、修改、创作衍生作品、分发及以其他方式利用反馈，且客户放弃其在反馈中的任何精神权利。反馈按“现状”提供。"
+ },
+ {
+  "s": "<strong>2.6 AI Features; BYOK; Customer AI Providers.</strong> The Cloud Service is designed to integrate with third-party large-language-model services (<strong>\"LLM 服务\"</strong>) and related access, routing, or gateway intermediary services (<strong>\"gateway operators\"</strong>) selected by Customer from Keygraph's supported providers. Each LLM Service provider or gateway operator that Customer selects, controls, and pays for through its own account, credentials, or API keys is a \"<strong>Customer AI Provider</strong>.\" Keygraph operates AI features on a <strong>bring-your-own-key (BYOK)</strong> basis. Accordingly:",
+  "cn": "<strong>2.6 AI 功能；BYOK；客户 AI 提供方。</strong>云服务设计为与第三方大语言模型服务（“<strong>LLM 服务</strong>”）及相关接入、路由或网关中介服务（“<strong>网关运营方</strong>”）集成，由客户从 Keygraph 支持的提供方中自行选择。凡客户通过自己的账户、凭据或 API 密钥选择、控制并付费的 LLM 服务提供方或网关运营方，均为一项“<strong>客户 AI 提供方</strong>”。Keygraph 的 AI 功能按<strong>自带密钥（BYOK）</strong>方式运行。据此："
+ },
+ {
+  "s": "(a) Customer is solely responsible for all Customer AI Provider fees, usage charges, token costs, rate limits, quotas, account settings, credentials, API keys, and provider terms, regardless of scan volume, traffic patterns, agent behavior, or other usage characteristics of the Cloud Service;",
+  "cn": "(a) 客户对客户 AI 提供方的全部费用、使用费、token 成本、速率限制、配额、账户设置、凭据、API 密钥与提供方条款承担全部责任，无论扫描量、流量模式、智能体行为或云服务的其他使用特征如何；"
+ },
+ {
+  "s": "(b) Customer AI Providers are Customer's vendors, not Keygraph's subcontractors or subprocessors, and are outside the Cloud Service for purposes of Keygraph's representations, warranties, indemnities, liability, security obligations, availability commitments, output quality, content filtering, and provider terms;",
+  "cn": "(b) 客户 AI 提供方是客户的供应商，而非 Keygraph 的分包商或子处理者；就 Keygraph 的声明与保证、赔偿、责任、安全义务、可用性承诺、输出质量、内容过滤及提供方条款而言，客户 AI 提供方均在云服务之外；"
+ },
+ {
+  "s": "(c) Customer's BYOK configuration controls the Customer AI Provider, credentials, account, and provider-side settings used for AI features, but not each individual prompt, request, context item, tool output, or data element transmitted by the Cloud Service during ordinary operation; and",
+  "cn": "(c) 客户的 BYOK 配置控制 AI 功能所使用的客户 AI 提供方、凭据、账户与提供方侧设置，但不控制云服务在正常运行期间传输的每一项具体提示词、请求、上下文、工具输出或数据元素；并且"
+ },
+ {
+  "s": "(d) when Customer enables or uses AI features, Customer instructs Keygraph to transmit Customer Content, prompts, model outputs, retrieved context, and related operational metadata to the Customer AI Provider as reasonably necessary to provide those features, subject to this Agreement, the 数据处理协议（DPA）, Documentation, and Customer's available configuration settings.",
+  "cn": "(d) 当客户启用或使用 AI 功能时，客户指示 Keygraph 在合理必要范围内将客户内容、提示词、模型输出、检索到的上下文及相关运维元数据传输给客户 AI 提供方以提供这些功能，并受本协议、数据处理协议（DPA）、文档及客户可用配置设置的约束。"
+ },
+ {
+  "s": "For clarity, Keygraph's operation of routing, logging, observability, security, support, and other Cloud Service infrastructure remains governed by this Agreement and the 数据处理协议（DPA）. Customer AI Providers process data under Customer's account, configuration, provider terms, and any data-processing terms Customer has with that provider. Keygraph's 数据处理协议（DPA） does not apply to the Customer AI Provider's own processing except to the extent Keygraph itself controls Cloud Service infrastructure used to transmit, process, or store Customer Content.",
+  "cn": "为免疑义，Keygraph 对路由、日志、可观测性、安全、支持及其他云服务基础设施的运营仍受本协议与数据处理协议（DPA）管辖。客户 AI 提供方按客户的账户、配置、提供方条款以及客户与该提供方之间的任何数据处理条款处理数据。除 Keygraph 自身控制用于传输、处理或存储客户内容的云服务基础设施外，Keygraph 的数据处理协议（DPA）不适用于客户 AI 提供方自身的处理活动。"
+ },
+ {
+  "s": "Customer is not entitled to any refund, Fee credit, service credit, or other compensation from Keygraph for Customer AI Provider costs, outages, latency, errors, hallucinations, output quality, content filtering, model changes, provider terms, or service limitations. This exclusion applies regardless of whether such Customer AI Provider costs, usage charges, token costs, or related charges result from scan volume, prompt volume, context size, retries, agent workflows, tool calls, Customer configuration, Customer instructions, credentials, rate-limit behavior, ordinary operation of the Cloud Service, or errors, defects, or unexpected behavior of the Cloud Service, except to the extent liability cannot be excluded under Applicable Laws or arises from Keygraph's fraud, gross negligence, or willful misconduct.",
+  "cn": "对于客户 AI 提供方的费用、停机、延迟、错误、幻觉、输出质量、内容过滤、模型变更、提供方条款或服务限制，客户无权从 Keygraph 获得任何退款、费用抵扣、服务抵扣或其他补偿。无论此类客户 AI 提供方费用、使用费、token 成本或相关费用源于扫描量、提示词量、上下文大小、重试、智能体工作流、工具调用、客户配置、客户指示、凭据、速率限制行为、云服务的正常运行，还是云服务的错误、缺陷或意外行为，本排除均适用；但在适用法律不允许排除责任的范围内，或因 Keygraph 欺诈、重大过失或故意不当行为而产生的责任除外。"
+ },
+ {
+  "s": "<strong>2.7 AI Outputs.</strong> Outputs of the Cloud Service that are generated in whole or part by AI or machine-learning features, including findings, severity ratings, remediation suggestions, code patches, summaries, and risk assessments (collectively, \"<strong>AI Outputs</strong>\"), are informational only, may be incorrect or incomplete, may incorporate or resemble third-party code or content, and are not a substitute for human review and judgment. Customer is solely responsible for reviewing AI Outputs (including for license compatibility, originality, and third-party rights) before relying on them or deploying them, and bears the risk of any infringement, harm, or other loss arising from AI Outputs Customer chooses to use.",
+  "cn": "<strong>2.7 AI 输出。</strong>云服务中全部或部分由 AI 或机器学习功能生成的输出，包括发现项、严重级别评级、修复建议、代码补丁、摘要与风险评估（合称“<strong>AI 输出</strong>”），仅供参考，可能不正确或不完整，可能包含或类似第三方代码或内容，且不能替代人工审查与判断。客户在依赖或部署 AI 输出之前，须自行负责对其审查（包括许可兼容性、原创性与第三方权利），并承担由客户选择使用的 AI 输出引起的任何侵权、损害或其他损失的风险。"
+ },
+ {
+  "s": "<strong>2.8 Prohibited Data.</strong> Customer will not submit to the Cloud Service any \"<strong>Prohibited Data</strong>,\" meaning: (a) patient, medical, or other protected health information regulated by HIPAA; (b) credit card numbers, debit card numbers, bank account numbers, or other financial account numbers; (c) Social 安全 numbers, driver's license numbers, or other unique government identifiers; (d) special categories of data as defined in the GDPR (including biometric data, genetic data, data revealing racial or ethnic origin, political opinions, religious or philosophical beliefs, trade-union membership, or sex life or sexual orientation); (e) information of children under the age of 16; or (f) other similar categories of sensitive information specified by Applicable Data Protection Laws; except, in each case, as expressly authorized by a separate written agreement (such as a Business Associate Agreement or PCI DSS addendum) with Keygraph. The prohibition in this Section 2.8 applies only to intentional submission by or on behalf of Customer of Prohibited Data not necessary for application security testing; the incidental presence of such data in Customer Content (for example, in source code, code comments, test fixtures, container images, or vulnerability findings) is not a breach of this Section and, to the extent it constitutes Personal Data, is governed by the 数据处理协议（DPA）.",
+  "cn": "<strong>2.8 禁止数据。</strong>客户不得向云服务提交任何“<strong>禁止数据</strong>”，即：(a) 受 HIPAA 监管的患者、医疗或其他受保护健康信息；(b) 信用卡号、借记卡号、银行账号或其他金融账号；(c) 社会安全号码（Social Security Number）、驾照号码或其他唯一政府标识符；(d) GDPR 定义的特种数据类别（包括生物识别数据、基因数据、揭示种族或民族出身、政治观点、宗教或哲学信仰、工会成员资格、性生活或性取向的数据）；(e) 16 岁以下儿童的信息；或 (f) 适用数据保护法律规定的其他类似敏感信息类别；但在每种情形下，客户与 Keygraph 另有单独书面协议（如业务伙伴协议（BAA）或 PCI DSS 附录）明确授权的除外。本第 2.8 节的禁令仅适用于客户或代表其故意提交与应用安全测试无关的禁止数据；此类数据在客户内容中偶然存在（例如在源代码、代码注释、测试夹具、容器镜像或漏洞发现项中）不构成对本节的违反，且在构成个人数据的范围内，由数据处理协议（DPA）管辖。"
+ },
+ {
+  "s": "<strong>2.9 Personal Data; 数据处理协议（DPA）.</strong> If Customer submits Personal Data subject to Applicable Data Protection Laws (including the GDPR, the UK GDPR, or the CCPA/CPRA) to the Cloud Service, Customer and Keygraph will be bound by Keygraph's Data Processing Addendum at https://keygraph.io/dpa (the \"<strong>数据处理协议（DPA）</strong>\"), which is incorporated into this Agreement by reference. In the event of any conflict between this Agreement and the 数据处理协议（DPA） regarding the processing of Personal Data, the 数据处理协议（DPA） controls.",
+  "cn": "<strong>2.9 个人数据；数据处理协议（DPA）。</strong>如果客户向云服务提交受适用数据保护法律（包括 GDPR、UK GDPR 或 CCPA/CPRA）约束的个人数据，客户与 Keygraph 将受 Keygraph 发布于 https://keygraph.io/dpa 的数据处理协议（Data Processing Addendum）（即“<strong>数据处理协议（DPA）</strong>”）约束，该协议以引用方式纳入本协议。如本协议与数据处理协议（DPA）就个人数据处理发生冲突，以数据处理协议（DPA）为准。"
+ },
+ {
+  "s": "<strong>2.10 隐私政策.</strong> Keygraph's processing of personal information about Customer's administrators, billing contacts, authorized users, and other visitors to the Sites and the Cloud Service in Keygraph's capacity as a controller is described in the Keygraph 隐私政策 available at https://keygraph.io/privacy. The 隐私政策 is incorporated by reference for purposes of describing Keygraph's controller-level privacy practices, but does not modify the parties' rights and obligations with respect to Customer Content or Customer Personal Data, which are governed by these Terms and the 数据处理协议（DPA）.",
+  "cn": "<strong>2.10 隐私政策。</strong>Keygraph 以控制者身份对客户的客户的管理员、账单联系人、授权用户以及站点与云服务的其他访客的个人信息进行的处理，见发布于 https://keygraph.io/privacy 的 Keygraph 隐私政策。隐私政策以引用方式纳入，用于说明 Keygraph 控制者层面的隐私实践，但不改变双方就客户内容或客户个人数据的权利与义务；这些权利义务由本条款与数据处理协议（DPA）管辖。"
+ },
+ {
+  "s": "<strong>2.11 EU Data Residency.</strong> At account setup, Customer may elect the EU Data Residency option. If elected, Customer Content stored at rest in the production tenant database and object storage of the Cloud Service is stored in Amazon Web 服务 regions located within the European Economic Area, as further described in the 数据处理协议（DPA）. This storage commitment does not apply to account metadata, billing data, support communications, security telemetry, Usage Data, Operational Telemetry, operational logs, personnel access, edge/CDN/security processing, transactional email, Customer-selected Third-Party 服务, or Customer AI Providers. Those activities are governed by the 数据处理协议（DPA） generally, including applicable transfer safeguards. The election is permanent for the life of the account unless the parties expressly agree otherwise in writing.",
+  "cn": "<strong>2.11 欧盟数据驻留。</strong>在账户设置时，客户可选择欧盟数据驻留选项。一经选择，云服务生产租户数据库与对象存储中静态保存的客户内容将存储于位于欧洲经济区内 Amazon Web 服务（AWS）的区域，数据处理协议（DPA）中有进一步说明。该存储承诺不适用于账户元数据、账单数据、支持通信、安全遥测、使用数据、运行遥测数据、运维日志、人员访问、边缘/CDN/安全处理、事务性邮件、客户选择的第三方服务或客户 AI 提供方。这些活动总体上由数据处理协议（DPA）管辖，包括适用的传输保障措施。该选择在账户存续期内为永久性，除非双方以书面形式明确另行约定。"
+ },
+ {
+  "s": "<strong>2.12 Third-Party 服务.</strong> The Cloud Service is designed to integrate with third-party software, services, APIs, and platforms selected by Customer (such as source-code hosting platforms, ticketing systems, communication tools, identity providers, package registries, cloud providers, and similar services) (collectively, \"<strong>Third-Party 服务</strong>\"). Customer is solely responsible for: (a) procuring, configuring, securing, maintaining, and paying for its accounts, credentials, permissions, and entitlements with each Third-Party Service; (b) complying with the terms of service, acceptable use policies, and rate limits of each Third-Party Service; and (c) any acts, omissions, changes, deprecations, outages, security incidents, or other behavior of any Third-Party Service. Keygraph is not responsible for, and has no liability for, the acts, omissions, security, availability, performance, accuracy, or terms of service of any Third-Party Service, except to the extent caused by Keygraph's breach of this Agreement. Third-Party Service unavailability is outside Keygraph's reasonable control for purposes of Section 8.1.",
+  "cn": "<strong>2.12 第三方服务。</strong>云服务设计为与客户选择的第三方软件、服务、API 与平台（如源代码托管平台、工单系统、通信工具、身份提供方、软件包仓库、云提供方及类似服务）集成（合称“<strong>第三方服务</strong>”）。客户须自行负责：(a) 就每项第三方服务采购、配置、保护、维护并支付其账户、凭据、权限与授权；(b) 遵守每项第三方服务的服务条款、可接受使用政策与速率限制；以及 (c) 任何第三方服务的作为、不作为、变更、弃用、停机、安全事件或其他行为。对任何第三方服务的作为、不作为、安全、可用性、性能、准确性或服务条款，Keygraph 不负责且不承担责任，但因 Keygraph 违反本协议造成的除外。就第 8.1 节而言，第三方服务不可用属于 Keygraph 合理控制之外的情形。"
+ },
+ {
+  "s": "<span class=\"sec-num\">3.</span> Acceptable Use Policy",
+  "cn": "<span class=\"sec-num\">3.</span> 可接受使用政策"
+ },
+ {
+  "s": "<strong>3.1 General.</strong> Customer will use the Cloud Service in compliance with all Applicable Laws and this Agreement. The following Acceptable Use Policy (\"<strong>AUP</strong>\") applies to all use of the Cloud Service.",
+  "cn": "<strong>3.1 总则。</strong>客户使用云服务应遵守所有适用法律及本协议。以下可接受使用政策（“<strong>AUP</strong>”）适用于对云服务的一切使用。"
+ },
+ {
+  "s": "<strong>3.2 Authorization to Scan and Test.</strong> <em>The Cloud Service performs offensive-security testing, vulnerability scanning, exploitation, and code analysis.</em> Customer represents and warrants that, for every application, repository, system, network, endpoint, container, cloud account, or other target that Customer or any User configures, points the Cloud Service at, or otherwise causes the Cloud Service to scan, test, probe, exploit, or interact with (each, a \"<strong>Target</strong>\"):",
+  "cn": "<strong>3.2 扫描与测试授权。</strong><em>云服务执行攻击性安全测试、漏洞扫描、漏洞利用与代码分析。</em>对于客户或任何用户配置、指向云服务，或以其他方式使云服务扫描、测试、探测、利用或与之交互的每个应用程序、仓库、系统、网络、端点、容器、云账户或其他目标（各称一个“<strong>目标（Target）</strong>”），客户声明并保证："
+ },
+ {
+  "s": "(a) Customer owns the Target, or Customer has obtained express written authorization from the owner and operator of the Target to perform such activities using the Cloud Service;",
+  "cn": "(a) 客户拥有该目标，或客户已获得目标的所有者与运营者的明确书面授权，可使用云服务执行此类活动；"
+ },
+ {
+  "s": "(b) Customer's use of the Cloud Service against the Target complies with all Applicable Laws, including the Computer Fraud and Abuse Act (18 U.S.C. § 1030), state computer-crime laws, the laws of any other jurisdiction implicated by the Target's location or the location of its data, the Digital Millennium Copyright Act, and any applicable terms of service, acceptable-use policies, or rules-of-engagement governing the Target; and",
+  "cn": "(b) 客户针对目标使用云服务符合所有适用法律，包括《计算机欺诈与滥用法》（18 U.S.C. § 1030）、各州计算机犯罪法律、目标所在地或其数据所在地所涉其他司法辖区的法律、《数字千年版权法》，以及适用于目标的任何服务条款、可接受使用政策或交战规则；并且"
+ },
+ {
+  "s": "(c) Customer's use will not exceed the scope of any such authorization.",
+  "cn": "(c) 客户的使用不会超出任何此类授权的范围。"
+ },
+ {
+  "s": "Customer is solely responsible for obtaining and maintaining all such authorizations and for any claims, damages, or losses arising from unauthorized scanning, testing, exploitation, or access. <strong>This representation is a material inducement to Keygraph's provision of the Cloud Service.</strong>",
+  "cn": "客户须自行负责取得并维持所有此类授权，并对未经授权的扫描、测试、利用或访问引起的任何索赔、损害或损失承担全部责任。<strong>此项声明与保证是 Keygraph 提供云服务的重要前提。</strong>"
+ },
+ {
+  "s": "Customer acknowledges that the Cloud Service is designed for use with Targets, Customer Content, repositories, applications, code, documentation, tickets, prompts, and other inputs that Customer owns, controls, is authorized to test, or reasonably believes are suitable for analysis by the Cloud Service. Customer is responsible for reviewing and controlling the Targets, Customer Content, credentials, integrations, and other inputs it submits or makes available to the Cloud Service. Customer further acknowledges that untrusted, adversarial, or intentionally manipulated inputs may affect Cloud Service behavior or outputs, and Customer assumes responsibility for its selection and use of such inputs except to the extent caused by Keygraph's breach of this Agreement, gross negligence, willful misconduct, fraud, or breach of Section 7 (安全).",
+  "cn": "客户确认，云服务设计用于客户拥有、控制、获授权测试或合理认为适合云服务分析的目标、客户内容、仓库、应用程序、代码、文档、工单、提示词及其他输入。客户须负责审查并控制其提交或提供给云服务的目标、客户内容、凭据、集成及其他输入。客户进一步确认，不受信任的、对抗性的或故意操纵的输入可能影响云服务的行为或输出；除因 Keygraph 违反本协议、重大过失、故意不当行为、欺诈或违反第 7 节（安全）所致外，客户须对其选择和使用此类输入承担责任。"
+ },
+ {
+  "s": "Customer will maintain written records of each authorization, including scope, permitted techniques, target identifiers, timing, rate limits, and rules of engagement, and will provide such records to Keygraph on reasonable request where needed to investigate abuse, legal risk, or third-party complaints. Customer is not required to disclose information protected by attorney-client privilege or work-product doctrine, or to retain records beyond the longer of (i) three years after the relevant scan or (ii) the period required by Applicable Laws.",
+  "cn": "客户应保存每项授权的书面记录，包括范围、允许的技术、目标标识符、时间安排、速率限制与交战规则，并在为调查滥用、法律风险或第三方投诉所需时，应 Keygraph 的合理要求提供该等记录。客户无须披露受律师-客户特权或工作成果原则保护的信息，也无须在（i）相关扫描后三年与（ii）适用法律要求的期限二者中较长者之外保留记录。"
+ },
+ {
+  "s": "Keygraph employs automated and manual abuse-detection mechanisms. Keygraph reserves the right, but has no obligation, to block scans against certain domains, IP ranges, or Targets at its sole discretion, and may require Customer to provide written proof of Target ownership or authorization before initiating or continuing scans or before lifting any block.",
+  "cn": "Keygraph 采用自动化与人工滥用检测机制。Keygraph 保留（但无义务）自行裁量阻止对特定域名、IP 段或目标进行扫描的权利，并可在开始或继续扫描之前、或解除任何封锁之前，要求客户提供目标所有权或授权的书面证明。"
+ },
+ {
+  "s": "If Keygraph reasonably believes Customer's use of the Cloud Service is unauthorized, unlawful, abusive, or the subject of a credible third-party complaint, Keygraph may preserve and disclose relevant account information, Target identifiers, scan metadata, audit logs, Customer contact information, and other information reasonably necessary to investigate, prevent, or respond to abuse, comply with Applicable Laws, or protect Keygraph, third parties, or the Cloud Service, including to affected third parties, service providers, law enforcement, regulators, or other authorities.",
+  "cn": "如果 Keygraph 有合理理由认为客户对云服务的使用未经授权、违法、具有滥用性质，或成为可信第三方投诉的对象，Keygraph 可保存并披露为调查、防止或应对滥用、遵守适用法律或保护 Keygraph、第三方或云服务而合理必要的账户信息、目标标识符、扫描元数据、审计日志、客户联系信息及其他信息，包括向受影响的第三方、服务提供方、执法机构、监管机构或其他机关披露。"
+ },
+ {
+  "s": "Customer further acknowledges that the Cloud Service performs active exploitation and dynamic testing techniques that may have mutative effects on Targets, including (without limitation) creating, modifying, or deleting users, data, accounts, configurations, or state; consuming Target resources; triggering side effects of injection or other attack techniques; and causing temporary or sustained unavailability of the Target. Customer is responsible for selecting appropriate Targets and environments for such testing (which Customer may, in its judgment, conduct against sandboxed, staging, development, or production environments) and for implementing any backups, snapshots, isolation, rate-limiting, scheduling, or other operational controls necessary to contain or recover from such effects. Customer assumes all risk of, and Keygraph has no liability for, any loss, damage, downtime, data alteration or destruction, side effects, or other consequences arising from the Cloud Service's operation against Targets, to the extent such consequences arise from Customer's configuration, instructions, Target selection, credentials, or authorized use of the Cloud Service in accordance with the Documentation. Nothing in this paragraph limits Keygraph's liability for breach of this Agreement, gross negligence, willful misconduct, fraud, or breach of Section 7 (安全).",
+  "cn": "客户进一步确认，云服务执行主动漏洞利用与动态测试技术，可能对目标产生改动性影响，包括（但不限于）创建、修改或删除用户、数据、账户、配置或状态；消耗目标资源；触发注入或其他攻击技术的副作用；以及导致目标临时或持续不可用。客户负责为此类测试选择合适的目标与环境（客户可自行判断针对沙箱、预发、开发或生产环境执行），并负责实施为控制或从上述影响中恢复所必需的任何备份、快照、隔离、速率限制、调度或其他运维控制。凡因客户的配置、指示、目标选择、凭据或按文档对云服务的授权使用而引起的与云服务针对目标运行相关的任何损失、损害、停机、数据变更或销毁、副作用或其他后果，风险由客户承担，Keygraph 概不负责。本段不限制 Keygraph 因违反本协议、重大过失、故意不当行为、欺诈或违反第 7 节（安全）而应承担的责任。"
+ },
+ {
+  "s": "<strong>3.3 Prohibited Activities.</strong> Customer will not, and will not permit any User or third party to:",
+  "cn": "<strong>3.3 禁止行为。</strong>客户不得实施、也不得允许任何用户或第三方实施以下行为："
+ },
+ {
+  "s": "(a) reverse engineer, decompile, disassemble, or attempt to derive the source code, models, algorithms, or underlying ideas of the Cloud Service or Software (except to the extent Applicable Laws prohibit this restriction);",
+  "cn": "(a) 对云服务或软件进行逆向工程、反编译、反汇编，或试图推导其源代码、模型、算法或底层思想（在适用法律禁止此限制的范围内除外）；"
+ },
+ {
+  "s": "(b) resell, sublicense, transfer, time-share, lease, rent, or otherwise make the Cloud Service available to third parties (other than to its Users for its own internal use), or provide it as part of a service bureau or as a managed-service offering to others, except under a separate written reseller or MSP agreement with Keygraph;",
+  "cn": "(b) 转售、再许可、转让、分时、出租、出借或以其他方式向第三方提供云服务（客户为自己的内部使用向其用户提供除外），或将其作为服务代理或托管服务提供给他人，除非与 Keygraph 另有书面转售或 MSP 协议；"
+ },
+ {
+  "s": "(c) remove, obscure, or alter any proprietary notices, marks, or labels in the Cloud Service or Software;",
+  "cn": "(c) 移除、遮盖或更改云服务或软件中的任何专有声明、标识或标签；"
+ },
+ {
+  "s": "(d) copy, modify, translate, adapt, or create derivative works of the Cloud Service or Software, except for client-side configurations explicitly enabled by the Documentation;",
+  "cn": "(d) 复制、修改、翻译、改编云服务或软件或为其创作衍生作品，但文档明确允许的客户端配置除外；"
+ },
+ {
+  "s": "(e) conduct security or penetration testing of, attempt to circumvent access controls of, intentionally interfere with the operation of, cause performance degradation of, or otherwise abuse the Cloud Service itself (as distinguished from Customer's authorized Targets); <em>except</em> that Customer may submit vulnerability reports to security@keygraph.io and may participate in any vulnerability disclosure or bug bounty program Keygraph may publish;",
+  "cn": "(e) 对云服务本身（区别于客户已获授权的目标）进行安全或渗透测试、试图绕过其访问控制、故意干扰其运行、导致其性能下降或以其他方式滥用；<em>但</em>客户可向 security@keygraph.io 提交漏洞报告，并可参与 Keygraph 发布的任何漏洞披露或漏洞赏金计划；"
+ },
+ {
+  "s": "(f) access portions of the Cloud Service, accounts, or data to which Customer does not have express authorization;",
+  "cn": "(f) 访问客户未获明确授权的云服务部分、账户或数据；"
+ },
+ {
+  "s": "(g) access or use the Cloud Service, or any output, finding, AI Output, performance data, benchmark result, or other information derived from Customer's access to or use of the Cloud Service, for competitive analysis, competitive benchmarking, or to develop, train, evaluate, improve, market, or validate a competing or alternative product or service, including by measuring, comparing, ranking, testing, or publishing the Cloud Service's detection accuracy, coverage, performance, output quality, scanning behavior, feature set, user experience, or other characteristics against any competing or alternative product or service; copy any feature, function, or user interface of the Cloud Service; or assist any third party in doing any of the foregoing. This subsection (g) does not prohibit Customer's good-faith, non-public evaluation of the Cloud Service for Customer's own internal purchasing, security, compliance, or operational purposes;",
+  "cn": "(g) 为竞争分析、竞争性基准测试，或为开发、训练、评估、改进、营销或验证竞争性或替代性产品或服务，而访问或使用云服务，或使用由客户访问或使用云服务衍生的任何输出、发现项、AI 输出、性能数据、基准结果或其他信息，包括将云服务的检测准确性、覆盖面、性能、输出质量、扫描行为、功能集、用户体验或其他特征与任何竞争性或替代性产品或服务进行测量、比较、排名、测试或发布；复制云服务的任何功能特性或用户界面；或协助任何第三方实施上述任一行为。本项 (g) 不禁止客户为自身内部采购、安全、合规或运营目的对云服务进行善意、非公开的评估；"
+ },
+ {
+  "s": "(h) use the Cloud Service in connection with any \"High-Risk Activity,\" meaning any situation where the use or failure of the Cloud Service could be reasonably expected to lead to death, bodily injury, or environmental damage (including operation of autonomous vehicles, life-support technology, emergency-response systems, nuclear facilities, weapons systems, or air-traffic control);",
+  "cn": "(h) 将云服务用于任何“高风险活动”，即云服务的使用或失效可合理预期导致死亡、人身伤害或环境损害的任何情形（包括自动驾驶车辆、生命支持技术、应急响应系统、核设施、武器系统或空中交通管制的运行）；"
+ },
+ {
+  "s": "(i) use the Cloud Service to obtain unauthorized access to, exfiltrate data from, or cause damage to networks, systems, accounts, applications, repositories, or environments belonging to anyone other than Customer or those that Customer is expressly authorized to test;",
+  "cn": "(i) 使用云服务未经授权访问、外传数据或损害属于客户以外的任何人、或客户未获明确授权测试的网络、系统、账户、应用程序、仓库或环境；"
+ },
+ {
+  "s": "(j) introduce or attempt to introduce viruses, worms, ransomware, or other malicious code into the Cloud Service or use the Cloud Service to do so against any third party;",
+  "cn": "(j) 向云服务引入或试图引入病毒、蠕虫、勒索软件或其他恶意代码，或使用云服务对任何第三方实施上述行为；"
+ },
+ {
+  "s": "(k) use the Cloud Service in violation of, or to violate, any export-control, sanctions, anti-bribery, or anti-money-laundering law, including the U.S. Export Administration Regulations, OFAC sanctions, and the Foreign Corrupt Practices Act;",
+  "cn": "(k) 违反或利用云服务违反任何出口管制、制裁、反贿赂或反洗钱法律，包括《美国出口管理条例》、OFAC 制裁及《反海外腐败法》；"
+ },
+ {
+  "s": "(l) upload, submit, or make available to the Cloud Service any Customer Content to which Customer and Users do not have all necessary rights, or intentionally submit Prohibited Data except as permitted under Section 2.8;",
+  "cn": "(l) 向云服务上传、提交或提供客户及其用户不拥有全部必要权利的任何客户内容，或故意提交禁止数据（第 2.8 节允许的除外）；"
+ },
+ {
+  "s": "(m) generate, store, or transmit any unlawful, harassing, defamatory, obscene, hateful, or sexually exploitative content through the Cloud Service;",
+  "cn": "(m) 通过云服务生成、存储或传输任何违法、骚扰、诽谤、淫秽、仇恨或性剥削内容；"
+ },
+ {
+  "s": "(n) intentionally submit, include, or make available to the Cloud Service, or cause the Cloud Service to retrieve or process, any prompt, instruction, code, repository content, file, issue, ticket, comment, configuration, webpage, API response, or other material designed or intended to manipulate, override, disable, exfiltrate from, or otherwise interfere with the Cloud Service, Software, its AI systems, agents, tools, system prompts, safety controls, authentication controls, operating instructions, or service environment, except as expressly authorized in writing by Keygraph; or",
+  "cn": "(n) 故意向云服务提交、包含或提供，或使云服务检索或处理任何提示词、指令、代码、仓库内容、文件、议题、工单、评论、配置、网页、API 响应或其他材料，且该材料被设计或意图用于操纵、覆盖、禁用、从云服务外传数据，或以其他方式干扰云服务、软件、其 AI 系统、智能体、工具、系统提示词、安全控制、身份验证控制、运行指令或服务环境，除非获得 Keygraph 明确书面授权；或"
+ },
+ {
+  "s": "(o) use the Cloud Service in any manner not authorized by the Documentation or any applicable usage limits or quotas associated with Customer's Plan.",
+  "cn": "(o) 以文档或客户方案适用的任何使用限制或配额未授权的任何方式使用云服务。"
+ },
+ {
+  "s": "<strong>3.4 Suspension.</strong> Keygraph may suspend Customer's or any User's access to the Cloud Service immediately and without prior notice if Keygraph reasonably determines that (a) Customer has materially breached this Agreement (including this AUP); (b) Customer's use of the Cloud Service poses a security, legal, or operational risk to the Cloud Service, Keygraph, or any third party; (c) Customer has an outstanding undisputed past-due balance for more than 30 days; or (d) suspension is required by Applicable Laws or by a request of a governmental, regulatory, or law-enforcement authority. Keygraph will use reasonable efforts to notify Customer of any suspension and the reason for it, and will reinstate access when the issue is resolved.",
+  "cn": "<strong>3.4 暂停。</strong>如果 Keygraph 合理认定 (a) 客户实质性违反本协议（包括本 AUP）；(b) 客户使用云服务对云服务、Keygraph 或任何第三方构成安全、法律或运营风险；(c) 客户存在逾期超过 30 天且无争议的欠款；或 (d) 适用法律或政府、监管或执法机构的要求要求暂停，则 Keygraph 可立即暂停客户或任何用户对云服务的访问，且无须事先通知。Keygraph 会尽合理努力将任何暂停及其原因通知客户，并在问题解决后恢复访问。"
+ },
+ {
+  "s": "<span class=\"sec-num\">4.</span> 方案, Orders, and Statements of Work",
+  "cn": "<span class=\"sec-num\">4.</span> 方案、订单与工作说明书"
+ },
+ {
+  "s": "<strong>4.1 方案.</strong> Customer subscribes to a \"<strong>Plan</strong>\": a defined tier of access to the Cloud Service at a defined price per seat or other unit, as set forth in the applicable Order Form or, where Keygraph offers a self-service subscription plan, as described at the location identified at signup. By executing an Order Form or, for self-service plans, by selecting a Plan and clicking \"Subscribe\" (or a similar button), Customer enters into a binding subscription to that Plan on the terms of this Agreement.",
+  "cn": "<strong>4.1 方案。</strong>客户订阅一项“<strong>方案</strong>”：即按每席位或其他单位的确定价格提供确定级别的云服务访问，以适用的订单表单为准；如 Keygraph 提供自助订阅方案，则以注册时所示位置的说明为准。签署订单表单，或（就自助方案而言）选择方案并点击“订阅”（或类似按钮），即表示客户按本协议的条款就该方案订立具有约束力的订阅。"
+ },
+ {
+  "s": "Unless an Order Form, self-service signup flow, or plan description expressly defines a different usage metric, any Plan described as priced, limited, or measured by \"Active Developers,\" \"active developers,\" \"Active Contributors,\" \"active contributors,\" \"contributors,\" or a similar contributor-based usage metric is measured by Active Developers. For such 方案, Keygraph may measure Active Developer usage on each Measurement Date using the Lookback Period ending on that Measurement Date. Unless the applicable Order Form, self-service signup flow, or plan description specifies a different cadence, the Measurement Date is the last day of each calendar month during the Subscription Period and at renewal. Keygraph may determine Active Developer counts from the connected source code management system, git metadata, pull request metadata, commit author information, committer information, account identity, Cloud Service usage records, or records Customer provides to Keygraph. If Customer exceeds the purchased Active Developer quantity, Customer will pay any applicable overage Fees, upgrade charges, or usage-based Fees described at signup, in the Cloud Service, in the applicable Order Form, or in the applicable plan description.",
+  "cn": "除非订单表单、自助注册流程或方案说明明确界定其他使用量指标，凡描述为按“活跃开发者”（Active Developers）、“活跃贡献者”（Active Contributors）、“贡献者”（contributors）或类似基于贡献者的使用量指标定价、限量或计量的方案，均按活跃开发者计量。对此类方案，Keygraph 可在每个计量日使用截至该计量日的回溯期计量活跃开发者使用量。除非适用的订单表单、自助注册流程或方案说明规定其他频次，计量日为订阅期内每个日历月的最后一日以及续约时。Keygraph 可根据已连接的源代码管理系统、git 元数据、PR 元数据、提交作者信息、提交者信息、账户身份、云服务使用记录或客户向 Keygraph 提供的记录来确定活跃开发者数量。如果客户超出所购活跃开发者数量，客户应支付注册时、云服务中、适用订单表单或适用方案说明所述的适用超量费用、升级费用或按用量计费的费用。"
+ },
+ {
+  "s": "A person is deemed to have contributed code or software artifacts if that person authored, committed, pushed, merged, or submitted code, configuration, infrastructure-as-code, dependency files, manifests, lockfiles, scripts, or other software artifacts to a Connected Private Repository during the Lookback Period.",
+  "cn": "如果某人在回溯期内曾编写、提交（commit）、推送、合并或递交代码、配置、基础设施即代码、依赖文件、清单、锁文件、脚本或其他软件产物至已连接私有仓库，即视为已贡献代码或软件产物。"
+ },
+ {
+  "s": "A person will not be treated as an Active Developer solely because their historical commits remain in a repository. To be billable, the person must also have current authorized access to the applicable source code management organization, workspace, project, group, or repository as of the applicable Measurement Date.",
+  "cn": "不得仅因历史提交仍保留在仓库中就将某人视为活跃开发者。要计入计费，该人在适用计量日还必须对相应的源代码管理组织、工作区、项目、群组或仓库拥有当前有效的授权访问。"
+ },
+ {
+  "s": "Active Developers exclude former employees, former contractors, former consultants, deactivated users, suspended users, removed users, users without current repository or organization access, read-only users, billing administrators, security reviewers, compliance users, auditors, executives, product managers, project managers, issue-only users, dashboard-only users, users who only triage findings, users who only receive reports or notifications, known bots, service accounts, machine users, CI/CD accounts, dependency update bots, GitHub Apps, GitLab bots, automation accounts, scanner accounts, and other non-human accounts, provided such accounts are not used by a natural person to avoid Fees.",
+  "cn": "活跃开发者不包括：前员工、前承包商、前顾问、已停用用户、被暂停用户、已移除用户、当前无仓库或组织访问权的用户、只读用户、账务管理员、安全审阅者、合规用户、审计师、高管、产品经理、项目经理、仅提交议题的用户、仅使用仪表盘的用户、仅分诊发现项的用户、仅接收报告或通知的用户、已知机器人、服务账户、机器账户、CI/CD 账户、依赖更新机器人、GitHub Apps、GitLab bots、自动化账户、扫描器账户以及其他非人类账户，前提是这些账户未被自然人用于规避费用。"
+ },
+ {
+  "s": "Contractors, consultants, agency developers, outsourced developers, and other third-party personnel acting for or on behalf of Customer are included as Active Developers only if they both contributed code or software artifacts to a Connected Private Repository during the Lookback Period and have current authorized access as of the Measurement Date.",
+  "cn": "为客户行事或代表客户行事的承包商、顾问、代理商开发者、外包开发者及其他第三方人员，仅在其既于回溯期内向已连接私有仓库贡献过代码或软件产物，又于计量日拥有当前有效授权访问时，才计入活跃开发者。"
+ },
+ {
+  "s": "Contributions to public repositories, open-source repositories, archived public repositories, or repositories not connected to the Cloud Service do not count toward Active Developer counts.",
+  "cn": "对公共仓库、开源仓库、已归档公共仓库或未连接至云服务的仓库的贡献，不计入活跃开发者数量。"
+ },
+ {
+  "s": "A natural person will be counted at most once per billing period, even if that person uses multiple email addresses, usernames, aliases, source code management accounts, repositories, organizations, or integrations, to the extent the Cloud Service or Keygraph can reasonably identify such accounts as belonging to the same person.",
+  "cn": "每个计费周期内，自然人均最多计一次，即使该人使用多个电子邮箱、用户名、别名、源代码管理账户、仓库、组织或集成；以云服务或 Keygraph 能合理识别这些账户属于同一人为限。"
+ },
+ {
+  "s": "Historical contributors identified during initial import, repository connection, first scan, or rescan may appear in usage analytics, audit logs, security findings, or contributor reports, but will not be billed unless they are current authorized users of the applicable source code management organization, workspace, project, group, or repository as of the Measurement Date.",
+  "cn": "在初始导入、仓库连接、首次扫描或重新扫描时识别出的历史贡献者可能出现在使用分析、审计日志、安全发现项或贡献者报告中，但只有在其于计量日仍是对相应源代码管理组织、工作区、项目、群组或仓库拥有当前有效授权的用户时才会被计费。"
+ },
+ {
+  "s": "Customer may not avoid Fees by sharing accounts, using non-human accounts for human activity, misclassifying active contributors, disabling or manipulating identity information, rewriting or obscuring commit metadata, splitting repositories or organizations for the purpose of avoiding Fees, or otherwise circumventing usage measurement.",
+  "cn": "客户不得通过共享账户、将非人类账户用于人类活动、错误归类活跃贡献者、禁用或操纵身份信息、改写或掩盖提交元数据、为规避费用而拆分仓库或组织，或以其他方式规避用量计量来规避费用。"
+ },
+ {
+  "s": "If Customer believes a person has been incorrectly counted as an Active Developer, Customer may request review by providing reasonable supporting information. Keygraph may correct Active Developer counts for duplicate identities, bots, service accounts, removed users, former personnel, or other misclassified users, as reasonably determined by Keygraph.",
+  "cn": "如果客户认为某人被错误计为活跃开发者，客户可提供合理佐证信息请求复核。Keygraph 可按其合理认定，更正重复身份、机器人、服务账户、已移除用户、前人员或其他被错误归类用户的活跃开发者数量。"
+ },
+ {
+  "s": "<strong>4.2 Order Forms.</strong> A document signed or electronically accepted by both parties that identifies a Plan, a Subscription Period, applicable Fees, and any deviations from these Terms is an \"<strong>Order Form</strong>.\" A self-service signup or upgrade transaction (including selection of a Plan in the Keygraph web interface) is also an Order Form for purposes of these Terms; the Plan selection, billing records, and other information confirmed at signup constitute the \"Order Form\" for that subscription. Capitalized terms used in an Order Form have the meanings given in these Terms unless the Order Form expressly defines them otherwise.",
+  "cn": "<strong>4.2 订单表单。</strong>由双方签署或电子接受、标明方案、订阅期、适用费用及对本条款任何偏离的文件，即为“<strong>订单表单</strong>”。自助注册或升级交易（包括在 Keygraph 网页界面中选择方案）同样构成本条款意义上的订单表单；注册时确认的方案选择、账单记录及其他信息构成该订阅的“订单表单”。订单表单中使用的大写术语具有本条款给出的含义，除非订单表单明确另行定义。"
+ },
+ {
+  "s": "<strong>4.3 Statements of Work.</strong> From time to time, Customer may engage Keygraph to provide implementation, onboarding, integration, training, or other professional services (collectively, \"<strong>Professional 服务</strong>\"). Each Professional 服务 engagement will be described in a \"<strong>Statement of Work</strong>\" or \"<strong>SOW</strong>\" that references this Agreement. An SOW becomes binding when signed or electronically accepted by both parties, including by clickthrough acceptance in the Keygraph web interface. Each SOW will be governed by this Agreement and will describe the scope, deliverables, schedule, fees, acceptance criteria (if any), and any deviations from these Terms applicable to that SOW.",
+  "cn": "<strong>4.3 工作说明书。</strong>客户可不时委托 Keygraph 提供实施、上手、集成、培训或其他专业服务（合称“<strong>专业服务</strong>”）。每次专业服务委托将以引用本协议的“<strong>工作说明书</strong>”（“<strong>SOW</strong>”）加以描述。SOW 经双方签署或电子接受（包括在 Keygraph 网页界面中点击接受）后生效。每份 SOW 均受本协议管辖，并将描述适用于该 SOW 的范围、交付物、时间表、费用、验收标准（如有）及对本条款的任何偏离。"
+ },
+ {
+  "s": "<strong>4.4 One-Time Scans and Add-Ons.</strong> Keygraph may offer one-time or à-la-carte transactions, such as one-time agentic black-box penetration tests or other add-ons, at the prices set forth in the applicable Order Form or, where Keygraph offers a self-service one-time transaction, as presented at the time of the transaction. Each one-time transaction is non-refundable once the scan or service is initiated, is subject to this Agreement, and (unless an Order Form provides otherwise) is not subject to any service-level commitment, except that if the scan or service fails to complete due solely to Keygraph's uncured breach or service failure, Keygraph will, at its option, re-run the scan or service at no additional charge or refund the applicable one-time Fee. For clarity, any re-run, refund, or other remedy under this Section applies only to Fees charged by Keygraph for the one-time transaction and does not reimburse Customer for Customer AI Provider fees, token costs, gateway charges, or other Third-Party Service charges.",
+  "cn": "<strong>4.4 一次性扫描与附加项。</strong>Keygraph 可按适用订单表单所列价格提供一次性或按次交易（如一次性智能体黑盒渗透测试或其他附加项）；如 Keygraph 提供自助一次性交易，则以交易时展示的价格为准。每笔一次性交易一经启动扫描或服务即不予退款，受本协议约束，且（除非订单表单另有规定）不适用任何服务级别承诺；但如果扫描或服务未能完成完全由于 Keygraph 未获纠正的违约或服务故障，Keygraph 可自行选择免费重跑该扫描或服务，或退还相应的一次性费用。为免疑义，本节项下的任何重跑、退款或其他救济仅适用于 Keygraph 就该一次性交易收取的费用，不补偿客户的客户 AI 提供方费用、token 成本、网关费用或其他第三方服务费用。"
+ },
+ {
+  "s": "<strong>4.5 Order of Precedence.</strong> In the event of any conflict among the components of this Agreement, the following order of precedence applies (highest to lowest):",
+  "cn": "<strong>4.5 效力顺序。</strong>如本协议各组成部分之间发生冲突，适用以下效力顺序（由高到低）："
+ },
+ {
+  "s": "(1) the 数据处理协议（DPA）, with respect to the processing of Personal Data only; (2) the applicable Order Form; (3) the applicable Statement of Work, with respect to Professional 服务 only; (4) the body of these Terms; (5) the Documentation.",
+  "cn": "(1) 数据处理协议（DPA），仅就个人数据处理而言；(2) 适用的订单表单；(3) 适用的工作说明书，仅就专业服务而言；(4) 本条款正文；(5) 文档。"
+ },
+ {
+  "s": "An Order Form or Statement of Work overrides these Terms only to the extent it expressly identifies the conflicting provision or clearly states a different commercial term. For clarity, Keygraph rejects any conflicting or additional terms contained in any purchase order, vendor portal, or similar Customer document, which may be used only for Customer's internal accounting and administrative purposes. No such terms apply to this Agreement unless expressly accepted in a writing signed by an authorized officer of Keygraph.",
+  "cn": "订单表单或工作说明书仅在其明确指出冲突条款、或清楚说明不同商业条款的范围内，优先于本条款。为免疑义，Keygraph 拒绝任何采购订单、供应商门户或类似客户文件中包含的冲突或附加条款；此类文件仅可用于客户的内部账务与行政目的。除非 Keygraph 授权高管签署的书面文件明确接受，任何此类条款均不适用于本协议。"
+ },
+ {
+  "s": "<strong>4.6 Ownership of Professional 服务 Deliverables.</strong> Unless an SOW expressly states otherwise, Keygraph owns all Professional 服务 deliverables, tools, templates, know-how, scripts, code, configurations, and other materials it creates or provides in the course of performing Professional 服务, excluding Customer Content. Subject to Customer's payment of applicable fees, Keygraph grants Customer a non-exclusive, non-transferable license to use such deliverables solely with the Cloud Service for Customer's internal business purposes. Keygraph may use general know-how, ideas, concepts, methodologies, and techniques learned in performing Professional 服务 for its other business purposes, provided it does not disclose Customer's Confidential Information.",
+  "cn": "<strong>4.6 专业服务交付物的所有权。</strong>除非 SOW 明确另有规定，Keygraph 拥有其在履行专业服务过程中创作或提供的全部专业服务交付物、工具、模板、专有知识、脚本、代码、配置及其他材料，客户内容除外。在客户支付适用费用的前提下，Keygraph 授予客户非独占、不可转让的许可，仅可将该等交付物与云服务一起用于客户的内部业务目的。Keygraph 可将在履行专业服务中习得的一般性专有知识、想法、概念、方法论与技术用于其其他业务目的，前提是不披露客户的保密信息。"
+ },
+ {
+  "s": "<span class=\"sec-num\">5.</span> Fees, Payment, Auto-Renewal &amp; Cancellation",
+  "cn": "<span class=\"sec-num\">5.</span> 费用、支付、自动续费与取消"
+ },
+ {
+  "s": "<strong>5.1 Fees.</strong> Customer will pay Keygraph the fees set forth in the applicable Order Form, Statement of Work, or, where Keygraph offers a self-service subscription plan, the pricing presented at signup and confirmed in Customer's order confirmation (collectively, \"<strong>Fees</strong>\"). Unless an Order Form specifies otherwise, all Fees are in U.S. Dollars and are exclusive of taxes.",
+  "cn": "<strong>5.1 费用。</strong>客户应向 Keygraph 支付适用订单表单或工作说明书中所列费用；如 Keygraph 提供自助订阅方案，则按注册时展示并经客户订单确认的定价支付（合称“<strong>费用</strong>”）。除非订单表单另有规定，所有费用均以美元计价且不含税费。"
+ },
+ {
+  "s": "<strong>5.2 Invoicing.</strong> Unless an Order Form provides for credit-card payment, Keygraph will invoice Customer in advance for each Subscription Period and in arrears for any usage-based Fees, and Customer will pay each invoice within thirty (30) days of the invoice date. Past-due amounts accrue interest at the lesser of 1.0% per month or the maximum rate allowed by Applicable Laws.",
+  "cn": "<strong>5.2 开票。</strong>除非订单表单规定信用卡支付，Keygraph 将按订阅期预开发票、对按用量计费的费用事后开票，客户应在发票日期后三十（30）天内支付每张发票。逾期款项按每月 1.0% 与适用法律允许的最高利率二者中较低者计息。"
+ },
+ {
+  "s": "<strong>5.3 Credit-Card Payment; Authorization to Charge.</strong> If an Order Form provides for, or Customer enrolls in a self-service plan that uses, credit card, debit card, or other payment method accepted by Keygraph (each, a \"<strong>Payment Method</strong>\"), <strong>Customer authorizes Keygraph and Keygraph's payment processor to charge Customer's Payment Method, on a recurring basis and without further authorization, for: (a) all Fees for the initial Subscription Period at the time of signup; (b) all Fees for each Renewal Term on the first day of that Renewal Term (see Section 5.4 for renewal notice and cancellation rights); (c) any usage-based charges (such as one-time scans, overage fees, or add-ons) in arrears; and (d) any applicable taxes.</strong> Customer is responsible for keeping its Payment Method valid and current. If a charge is declined or fails, Keygraph may retry the charge, suspend the Cloud Service, or terminate the subscription as set forth in Section 13.",
+  "cn": "<strong>5.3 信用卡支付；扣款授权。</strong>如果订单表单规定、或客户注册的自助方案使用信用卡、借记卡或 Keygraph 接受的其他支付方式（各称一种“<strong>支付方式</strong>”），<strong>客户授权 Keygraph 及其支付处理方按循环方式、无需再次授权即可从客户的支付方式扣款，用于：(a) 注册时初始订阅期的全部费用；(b) 每个续约期首日该续约期的全部费用（续约通知与取消权利见第 5.4 节）；(c) 任何按用量计费的款项（如一次性扫描、超量费或附加项）的事后扣款；以及 (d) 任何适用税费。</strong>客户须保持其支付方式有效且为最新。如果扣款被拒或失败，Keygraph 可重试扣款、暂停云服务或按第 13 节终止订阅。"
+ },
+ {
+  "s": "<strong>5.4 Auto-Renewal; Cancellation; California Automatic-Renewal Disclosure.</strong> This is an automatically renewing subscription.",
+  "cn": "<strong>5.4 自动续费；取消；加州自动续费披露。</strong>这是一项自动续费的订阅。"
+ },
+ {
+  "s": "<em>(a) Renewal.</em> The initial Subscription Period and each subsequent Subscription Period (each a \"<strong>Renewal Term</strong>\") will automatically renew for the same length as the prior Subscription Period (or, if the prior Subscription Period was longer than one year, for successive one-year Renewal Terms), unless Customer cancels before the end of the then-current Subscription Period as described in Section 5.4(c).",
+  "cn": "<em>(a) 续约。</em>初始订阅期与之后的每个订阅期（各称一个“<strong>续约期</strong>”）将自动续约与前一个订阅期相同的时长（如果前一个订阅期超过一年，则按连续一年期续约），除非客户按第 5.4(c) 节所述在当前订阅期结束前取消。"
+ },
+ {
+  "s": "<em>(b) Renewal 定价.</em> Renewal Fees will be at Keygraph's then-current Plan price, except that for subscriptions billed by credit card, Keygraph will not increase Customer's Fees by more than ten percent (10%) per renewal unless Keygraph has given Customer at least thirty (30) days' advance written notice (which may be by email to the email address associated with Customer's account) of a larger increase. For invoiced subscriptions, renewal-pricing terms are as set forth in the applicable Order Form.",
+  "cn": "<em>(b) 续约定价。</em>续约费用按 Keygraph 当时的方案价格执行；但对按信用卡计费的订阅，除非 Keygraph 已提前至少三十（30）天书面通知客户（可发送电子邮件至客户账户关联邮箱）将上调更高幅度，否则每次续约的费用上调不超过百分之十（10%）。对按发票结算的订阅，续约定价条款以适用订单表单为准。"
+ },
+ {
+  "s": "<em>(c) How to Cancel.</em> Customer may cancel its subscription at any time, effective at the end of the then-current Subscription Period, by (i) using the cancellation feature available in the Keygraph account settings or billing portal, (ii) sending an email request to billing@keygraph.io, or (iii) following any cancellation procedure specified in an Order Form. Cancellation requests must be received at least three (3) business days before the renewal date to avoid renewal charges, unless Applicable Laws require a shorter period or the applicable Order Form provides otherwise. Requests received less than three (3) business days before the renewal date may be processed for the following Subscription Period. Keygraph will confirm cancellation by email.",
+  "cn": "<em>(c) 如何取消。</em>客户可随时取消订阅，于当前订阅期结束时生效，方式为：(i) 使用 Keygraph 账户设置或账单门户中提供的取消功能；(ii) 向 billing@keygraph.io 发送电子邮件申请；或 (iii) 按订单表单规定的任何取消流程办理。除非适用法律要求更短期限或适用订单表单另有规定，取消申请须在续约日期前至少三（3）个工作日送达，以避免续约扣费。在续约日期前不足三（3）个工作日收到的申请，可能留待处理下一个订阅期的取消。Keygraph 将通过电子邮件确认取消。"
+ },
+ {
+  "s": "<em>(d) Pre-Renewal Reminder.</em> For any subscription with a Subscription Period of one (1) year or longer that is billed by credit card, Keygraph will send Customer a renewal reminder by email at least 15 days and not more than 45 days before the renewal date, identifying the renewal date and the Fees that will be charged.",
+  "cn": "<em>(d) 续约前提醒。</em>对订阅期为一（1）年或更长且按信用卡计费的订阅，Keygraph 将在续约日期前至少 15 天且不超过 45 天通过电子邮件向客户发送续约提醒，注明续约日期与将收取的费用。"
+ },
+ {
+  "s": "<em>(e) Effect of Cancellation.</em> Cancellation will stop future renewal charges. Cancellation does not entitle Customer to a refund of Fees already paid for the then-current Subscription Period, except as expressly provided in this Agreement.",
+  "cn": "<em>(e) 取消的效力。</em>取消将停止后续续约扣费。除本协议明确规定的情形外，取消不使客户有权就已为当前订阅期支付的费用获得退款。"
+ },
+ {
+  "s": "<em>(f) Trial-to-Paid Conversion.</em> If Keygraph offers a free trial that requires Customer to provide a Payment Method and converts automatically to a paid subscription at the end of the trial period (a \"<strong>Paid Trial</strong>\"), Keygraph will, before Customer provides the Payment Method, clearly and conspicuously disclose: (i) that the Paid Trial will convert to a paid subscription at the end of the trial period; (ii) the recurring Fees that will be charged on conversion; (iii) the billing frequency; (iv) the date or deadline by which Customer must cancel to avoid being charged; and (v) how to cancel. Immediately after Customer signs up for a Paid Trial, Keygraph will send Customer a confirmation by email restating these terms. For any Paid Trial of more than seven (7) days, Keygraph will also send Customer a reminder by email between three (3) and twenty-one (21) days before the conversion charge. Customer may cancel a Paid Trial at any time before the conversion charge through the cancellation methods set forth in Section 5.4(c), and cancellation before the conversion charge will not result in any Fees for the trial period. The trial-to-paid conversion rate disclosed at signup will not increase at the time of conversion without Customer's separate affirmative consent.",
+  "cn": "<em>(f) 试用转付费。</em>如果 Keygraph 提供需要客户提供支付方式、并在试用期结束时自动转为付费订阅的免费试用（“<strong>付费试用</strong>”），Keygraph 将在客户提供支付方式之前清楚醒目地披露：(i) 付费试用将在试用期结束时转为付费订阅；(ii) 转换时将收取的循环费用；(iii) 计费频率；(iv) 客户必须取消以避免扣费的日期或期限；以及 (v) 如何取消。客户注册付费试用后，Keygraph 将立即通过电子邮件向客户发送重申上述条款的确认。对超过七（7）天的付费试用，Keygraph 还将在转换扣费前三（3）至二十一（21）天之间通过电子邮件向客户发送提醒。客户可在转换扣费前随时按第 5.4(c) 节所列方式取消付费试用，且转换扣费前取消不会对试用期产生任何费用。注册时披露的试用转付费价格，未经客户单独肯定同意，不得在转换时上调。"
+ },
+ {
+  "s": "<strong>5.5 Refunds; No Other Refunds.</strong> Except as expressly set forth in this Agreement (including in Sections 9.4 (warranty remedy), 11.2 (IP-claim mitigation), or 13.3 (termination for breach by Keygraph)), all Fees are non-refundable, including for partial Subscription Periods, unused features, or downgrades.",
+  "cn": "<strong>5.5 退款；无其他退款。</strong>除本协议明确规定（包括第 9.4 节（担保救济）、第 11.2 节（IP 索赔缓解）或第 13.3 节（因 Keygraph 违约而终止））外，所有费用均不予退还，包括部分订阅期、未使用功能或降级的情形。"
+ },
+ {
+  "s": "<strong>5.6 Payment Disputes.</strong> If Customer disputes a charge in good faith, Customer must notify Keygraph at billing@keygraph.io within 30 days of the charge with reasonable detail of the basis for the dispute. The parties will work together to resolve the dispute in good faith within 15 days. Customer must continue to pay any undisputed amounts.",
+  "cn": "<strong>5.6 支付争议。</strong>如果客户善意对某笔扣款提出争议，客户须在扣款后 30 天内，以合理细节向 billing@keygraph.io 通知 Keygraph 争议依据。双方将在 15 天内善意协作解决争议。客户须继续支付无争议款项。"
+ },
+ {
+  "s": "<strong>5.7 Taxes.</strong> Customer is responsible for all duties, taxes, withholdings, and levies imposed on the sale or use of the Cloud Service (other than Keygraph's income taxes), including sales, use, VAT, and GST, that Keygraph or its payment processor itemizes on Customer's invoice or charge.",
+  "cn": "<strong>5.7 税费。</strong>客户负责承担对云服务销售或使用征收的全部关税、税费、预扣税与课征（Keygraph 的所得税除外），包括销售税、使用税、VAT 与 GST，以 Keygraph 或其支付处理方在客户发票或扣款中列明的为准。"
+ },
+ {
+  "s": "<span class=\"sec-num\">6.</span> Confidentiality",
+  "cn": "<span class=\"sec-num\">6.</span> 保密"
+ },
+ {
+  "s": "<strong>6.1 Confidential Information.</strong> \"<strong>Confidential Information</strong>\" means non-public information disclosed by one party (the \"Discloser\") to the other party (the \"Recipient\") in connection with this Agreement, including before the Effective Date, that the Discloser identifies as confidential or that should reasonably be understood as confidential given its nature and the circumstances of disclosure. Confidential Information includes the existence and terms of this Agreement (other than its publicly posted form), Customer's non-public Customer Content, Customer's non-public Support Materials, and Keygraph's non-public information about the Cloud Service (including pricing offered to Customer that differs from publicly listed pricing).",
+  "cn": "<strong>6.1 保密信息。</strong>“<strong>保密信息</strong>”指一方（“披露方”）就本协议向另一方（“接收方”）披露的非公开信息（包括生效日之前披露的），且披露方将其标识为保密，或根据其性质与披露情形应合理理解为保密。保密信息包括本协议的存在与条款（公开发布的版本除外）、客户的非公开客户内容、客户的非公开支持材料，以及 Keygraph 关于云服务的非公开信息（包括向客户提供的不同于公开标价的报价）。"
+ },
+ {
+  "s": "<strong>6.2 Use and Disclosure.</strong> Except as authorized by this Agreement or as needed to perform its obligations or exercise its rights, Recipient will not (a) use Discloser's Confidential Information; or (b) disclose Discloser's Confidential Information to anyone other than its employees, contractors, advisors, and representatives who have a need to know and are bound by confidentiality obligations at least as protective as those in this Section 6. Recipient will protect Discloser's Confidential Information using at least the same care it uses for its own confidential information of like importance, but in no event less than reasonable care, and Recipient is responsible for any breach by anyone to whom it discloses Confidential Information.",
+  "cn": "<strong>6.2 使用与披露。</strong>除经本协议授权、或为履行其义务或行使其权利所必需外，接收方不得 (a) 使用披露方的保密信息；或 (b) 向其确有知情需要、并负有保密义务（严格程度不低于本第 6 节）的员工、承包商、顾问与代表以外的任何人披露披露方的保密信息。接收方保护披露方保密信息的谨慎程度，应不低于其对自己同类重要保密信息的谨慎程度，且绝不低于合理谨慎；接收方对其披露保密信息的任何人的违约行为负责。"
+ },
+ {
+  "s": "<strong>6.3 Exclusions.</strong> Confidential Information does not include information that Recipient can demonstrate (a) it knew without obligation of confidentiality before disclosure by Discloser; (b) is or becomes publicly known through no fault of Recipient; (c) it received from a third party with the right to disclose it without obligation of confidentiality; or (d) it independently developed without use of or reference to Discloser's Confidential Information.",
+  "cn": "<strong>6.3 例外。</strong>保密信息不包括接收方能证明具有以下情形的信息：(a) 在披露方披露之前已无保密义务地知晓；(b) 非因接收方过错已为或将为公众所知；(c) 从有权无保密义务披露的第三方获得；或 (d) 未使用或未参照披露方的保密信息而独立开发。"
+ },
+ {
+  "s": "<strong>6.4 Required Disclosures.</strong> Recipient may disclose Confidential Information to the extent required by Applicable Laws or legal process if, unless prohibited, Recipient gives Discloser reasonable advance notice and reasonably cooperates, at Discloser's expense, with Discloser's efforts to obtain confidential treatment.",
+  "cn": "<strong>6.4 法定披露。</strong>接收方可按适用法律或法律程序要求的范围披露保密信息，但如果未被禁止，接收方应提前合理通知披露方，并（费用由披露方承担）合理配合披露方为获得保密处理所作的努力。"
+ },
+ {
+  "s": "<strong>6.5 Survival.</strong> This Section 6 survives termination of this Agreement for as long as the Confidential Information remains confidential.",
+  "cn": "<strong>6.5 存续。</strong>在保密信息保持保密状态期间，本第 6 节在本协议终止后继续有效。"
+ },
+ {
+  "s": "<span class=\"sec-num\">7.</span> 安全; Incident Response",
+  "cn": "<span class=\"sec-num\">7.</span> 安全；事件响应"
+ },
+ {
+  "s": "<strong>7.1 安全 Program.</strong> Keygraph will maintain a written information-security program designed to protect the Cloud Service and Customer Content against unauthorized access, alteration, disclosure, or destruction, including administrative, technical, physical, and organizational safeguards appropriate to the nature of the Cloud Service and the data it processes. Keygraph may modify its security practices from time to time, provided that the security of the Cloud Service is not materially reduced during a Subscription Period. Marketing, architecture, and security-overview materials Keygraph publishes are provided for informational purposes and are not contractually binding, except to the extent expressly incorporated into this Agreement, an Order Form, the 数据处理协议（DPA）, or a written security addendum.",
+  "cn": "<strong>7.1 安全计划。</strong>Keygraph 将维持书面的信息安全计划，以保护云服务与客户内容免遭未授权访问、更改、披露或销毁，包括与云服务性质及其处理的数据相适应的管理、技术、物理与组织防护措施。Keygraph 可不时修改其安全实践，前提是在订阅期内云服务的安全性不发生实质性降低。Keygraph 发布的营销、架构与安全概览材料仅供参考，不具合同约束力，除非其被明确纳入本协议、订单表单、数据处理协议（DPA）或书面安全附录。"
+ },
+ {
+  "s": "<strong>7.2 安全 Incidents.</strong> \"<strong>安全 Incident</strong>\" means a breach of security leading to the accidental or unlawful destruction, loss, alteration, or unauthorized disclosure of, or access to, Customer Content within Keygraph's control or within the control of Keygraph's 子处理者 for the Cloud Service, but excluding Customer AI Providers and other Customer-selected Third-Party 服务 governed by Section 2.6 or Section 2.12; provided that unsuccessful attempts that do not result in actual unauthorized access to or loss of Customer Content (including unsuccessful log-on attempts, pings, port scans, denial-of-service attacks, and other network attacks on firewalls or networked systems) are not 安全 Incidents. Upon becoming aware of a 安全 Incident, Keygraph will (a) notify Customer without undue delay and in any event within seventy-two (72) hours, by email to the security or administrator email address associated with Customer's account; (b) provide timely information about the 安全 Incident as it becomes known or as Customer reasonably requests, to the extent then known and to the extent doing so does not compromise the investigation or violate Applicable Laws; and (c) promptly take reasonable steps to contain, investigate, and mitigate the 安全 Incident. Keygraph may provide information in phases as it becomes available, and no initial notice or any response constitutes an acknowledgment of fault, liability, or final determination. To the extent a 安全 Incident involves Customer Personal Data, Keygraph's obligations under the 数据处理协议（DPA） also apply, and the 数据处理协议（DPA） controls in the event of any conflict regarding 安全 Incident obligations for Customer Personal Data.",
+  "cn": "<strong>7.2 安全事件。</strong>“<strong>安全事件</strong>”指导致 Keygraph 控制之下、或 Keygraph 为云服务所用的子处理者控制之下的客户内容，发生意外或违法的销毁、丢失、更改、未经授权披露或访问的安全漏洞；但不包括客户 AI 提供方及第 2.6 节或第 2.12 节所辖其他客户选择的第三方服务；未造成对客户内容的实际未授权访问或丢失的未遂尝试（包括未成功的登录尝试、ping、端口扫描、拒绝服务攻击及针对防火墙或联网系统的其他网络攻击）不属于安全事件。一旦知悉安全事件，Keygraph 将：(a) 无不当延迟、且最迟在七十二（72）小时内，通过电子邮件通知客户账户关联的安全或管理员邮箱；(b) 在知情或客户合理请求时，及时提供安全事件的相关信息，以其时已知、且不损害调查或不违反适用法律为限；并 (c) 迅速采取合理措施遏制、调查并减轻安全事件。Keygraph 可分阶段提供信息，任何初步通知或任何响应均不构成对过错、责任或最终认定的承认。在安全事件涉及客户个人数据的范围内，Keygraph 在数据处理协议（DPA）下的义务同样适用；就客户个人数据的安全事件义务发生冲突时，以数据处理协议（DPA）为准。"
+ },
+ {
+  "s": "<strong>7.3 Customer Responsibilities.</strong> Customer is responsible for: (a) configuring its account and the Cloud Service in accordance with the Documentation and any security best practices Keygraph publishes; (b) the security of its credentials, API keys, and BYOK credentials (Section 2.6); (c) the security of Customer's own systems, networks, and Targets; and (d) the design, implementation, and monitoring of Customer's overall information-security program. Keygraph's notification of a 安全 Incident is not an admission of fault or liability.",
+  "cn": "<strong>7.3 客户责任。</strong>客户负责：(a) 按文档及 Keygraph 发布的安全最佳实践配置其账户与云服务；(b) 其凭据、API 密钥与 BYOK 凭据（第 2.6 节）的安全；(c) 客户自身系统、网络与目标的安全；以及 (d) 客户整体信息安全计划的设计、实施与监控。Keygraph 就安全事件发出的通知不构成对过错或责任的承认。"
+ },
+ {
+  "s": "<strong>7.4 Audits.</strong> Keygraph maintains a security audit program and will make its then-current SOC 2 (or equivalent independent third-party security audit report) and other reasonably requested security documentation available to Customer under confidentiality obligations on reasonable request, subject to such report being available for the applicable service at the time of request. <strong>Keygraph does not provide on-site customer audits, customer-led penetration testing of the Cloud Service, or access to Keygraph's systems for audit purposes, except (a) as set forth in the 数据处理协议（DPA）, (b) as may be required by Applicable Laws, or (c) as otherwise expressly agreed in an Order Form.</strong>",
+  "cn": "<strong>7.4 审计。</strong>Keygraph 维持安全审计计划，并将按保密义务，在合理请求时向客户提供其当时的 SOC 2（或等效的独立第三方安全审计报告）及其他合理请求的安全文档，前提是请求时该报告适用于相应服务。<strong>Keygraph 不提供现场客户审计、客户主导的针对云服务的渗透测试，或为审计目的访问 Keygraph 系统，但 (a) 数据处理协议（DPA）另有规定、(b) 适用法律要求，或 (c) 订单表单中明确另行约定的除外。</strong>"
+ },
+ {
+  "s": "<strong>7.5 Support Materials; Sanitization.</strong> Customer may voluntarily submit logs, diagnostic bundles, screenshots, stack traces, configuration details, repository metadata, findings, vulnerability information, architecture details, support communications, or similar technical materials to Keygraph for support, diagnostics, security, troubleshooting, or Professional 服务 (\"<strong>Support Materials</strong>\"). Keygraph will use Support Materials only to provide support or Professional 服务, investigate issues or vulnerabilities, maintain and secure the Cloud Service, and improve Keygraph's support and development processes, subject to Section 2.3 (No Training on Customer Content or Support Materials) and Section 6 (Confidentiality). Before submitting Support Materials, Customer will use commercially reasonable efforts to remove secrets, credentials, private keys, API tokens, Prohibited Data, and other sensitive or regulated data not reasonably necessary for Keygraph to provide support. Customer should not submit secrets, credentials, regulated data, or Prohibited Data through support channels unless expressly authorized by a separate written agreement. If Customer inadvertently submits secrets or credentials, Customer remains responsible for rotation or revocation, and Keygraph will delete such materials upon reasonable written request where technically feasible.",
+  "cn": "<strong>7.5 支持材料；脱敏。</strong>客户可自愿向 Keygraph 提交日志、诊断包、屏幕截图、堆栈跟踪、配置详情、仓库元数据、发现项、漏洞信息、架构详情、支持通信或类似技术材料，用于支持、诊断、安全、排障或专业服务（“<strong>支持材料</strong>”）。Keygraph 将仅为提供支持或专业服务、调查问题或漏洞、维护和保护云服务，以及改进 Keygraph 的支持与开发流程而使用支持材料，并受第 2.3 节（不得使用客户内容或支持材料训练）与第 6 节（保密）的约束。提交支持材料之前，客户应尽商业上合理的努力，移除对 Keygraph 提供支持并非合理必需的敏感信息、凭据、私钥、API token、禁止数据及其他敏感或受监管数据。除非单独书面协议明确授权，客户不应通过支持渠道提交敏感信息、凭据、受监管数据或禁止数据。如果客户无意中提交了敏感信息或凭据，客户仍须负责轮换或撤销；在技术可行且经客户合理书面要求时，Keygraph 将删除该等材料。"
+ },
+ {
+  "s": "<span class=\"sec-num\">8.</span> Service Availability",
+  "cn": "<span class=\"sec-num\">8.</span> 服务可用性"
+ },
+ {
+  "s": "<strong>8.1 Service Availability.</strong> Keygraph will use commercially reasonable efforts to make the core functionality of the Cloud Service available 24 hours a day, 7 days a week, excluding planned downtime, emergency maintenance, Force Majeure Events, Beta Features, Customer-controlled systems, Customer AI Providers, Third-Party 服务, and other circumstances outside Keygraph's reasonable control. Any specific uptime commitment, service level agreement, or service credit applies only if expressly stated in a signed Order Form.",
+  "cn": "<strong>8.1 服务可用性。</strong>Keygraph 将尽商业上合理的努力，使云服务的核心功能每天 24 小时、每周 7 天可用，但不包括计划内停机、紧急维护、不可抗力事件、Beta 功能、客户控制的系统、客户 AI 提供方、第三方服务以及 Keygraph 合理控制之外的其他情形。任何具体的正常运行时间承诺、服务级别协议或服务抵扣，仅在已签署的订单表单中明确规定时才适用。"
+ },
+ {
+  "s": "<span class=\"sec-num\">9.</span> Representations, Warranties &amp; Disclaimers",
+  "cn": "<span class=\"sec-num\">9.</span> 声明、保证与免责"
+ },
+ {
+  "s": "<strong>9.1 Mutual.</strong> Each party represents and warrants to the other that: (a) it has the legal authority to enter into this Agreement; (b) it is duly organized, validly existing, and in good standing under the laws of the jurisdiction of its organization; and (c) it will comply with all Applicable Laws in performing its obligations and exercising its rights under this Agreement.",
+  "cn": "<strong>9.1 双方互保。</strong>每一方向另一方声明并保证：(a) 其具有签订本协议的法律权限；(b) 其依其组织地法律正当组建、有效存续且信誉良好；且 (c) 其在履行本协议项下义务与行使权利时，将遵守所有适用法律。"
+ },
+ {
+  "s": "<strong>9.2 Customer.</strong> Customer represents, warrants, and covenants that: (a) Customer has and will maintain all rights and authorizations required under Sections 2.2, 2.8, and 3.2; (b) Customer and its Users will comply with Section 3.3 and Section 14.10; and (c) Customer is responsible for reviewing and deciding whether to rely on AI Outputs as described in Section 2.7.",
+  "cn": "<strong>9.2 客户声明保证。</strong>客户声明、保证并承诺：(a) 客户拥有并将维持第 2.2、2.8 与 3.2 节要求的全部权利与授权；(b) 客户及其用户将遵守第 3.3 节与第 14.10 节；且 (c) 客户负责审查并决定是否依赖第 2.7 节所述的 AI 输出。"
+ },
+ {
+  "s": "<strong>9.3 Keygraph Service Warranty.</strong> Keygraph represents and warrants to Customer that, during the Subscription Period, Keygraph will not materially reduce the general functionality of the Cloud Service. This warranty does not extend to: (a) reductions in functionality of features that depend on a Customer AI Provider to the extent caused by that Customer AI Provider; (b) Beta Features; (c) free or trial use; or (d) any feature that Keygraph deprecates or modifies on at least 90 days' advance notice as part of the ordinary product roadmap (so long as the overall Cloud Service continues to provide materially equivalent core functionality in the aggregate).",
+  "cn": "<strong>9.3 Keygraph 服务担保。</strong>Keygraph 向客户声明并保证：在订阅期内，Keygraph 不会实质性降低云服务的通用功能。该担保不适用于：(a) 依赖客户 AI 提供方的功能、因该客户 AI 提供方所致的功能降低；(b) Beta 功能；(c) 免费或试用用途；或 (d) Keygraph 作为常规产品路线图一部分、经提前至少 90 天通知后弃用或修改的任何功能（只要云服务整体上继续提供实质等同的核心功能）。"
+ },
+ {
+  "s": "<strong>9.4 Warranty Remedy.</strong> If Keygraph breaches Section 9.3, Customer must give Keygraph notice (with enough detail to understand or replicate the issue) within 45 days of discovering the issue. Within 45 days of receiving sufficient detail, Keygraph will attempt to restore the general functionality. If Keygraph cannot resolve the issue, Customer may terminate the affected subscription and Keygraph will refund a prorated portion of prepaid Fees for the remainder of the then-current Subscription Period. This is Customer's sole and exclusive remedy for breach of Section 9.3.",
+  "cn": "<strong>9.4 担保救济。</strong>如果 Keygraph 违反第 9.3 节，客户必须在发现问题后 45 天内通知 Keygraph（附足以理解或复现该问题的细节）。Keygraph 将在收到足够细节后 45 天内尝试恢复通用功能。如果 Keygraph 无法解决问题，客户可终止受影响的订阅，Keygraph 将按比例退还当前订阅期剩余部分已预付的费用。这是客户就第 9.3 节违约的唯一且排他性救济。"
+ },
+ {
+  "s": "<strong>9.5 Disclaimer.</strong> <strong>EXCEPT FOR THE EXPRESS WARRANTIES IN SECTIONS 9.1 AND 9.3, AND TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAWS, THE CLOUD SERVICE, SOFTWARE, DOCUMENTATION, PROFESSIONAL SERVICES, AND BETA FEATURES ARE PROVIDED \"AS IS\" AND \"AS AVAILABLE,\" AND KEYGRAPH AND ITS LICENSORS DISCLAIM ALL OTHER WARRANTIES AND CONDITIONS, EXPRESS, IMPLIED, OR STATUTORY, INCLUDING THE IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE, AND NON-INFRINGEMENT, AND ANY WARRANTIES ARISING FROM COURSE OF DEALING, COURSE OF PERFORMANCE, OR USAGE OF TRADE.</strong>",
+  "cn": "<strong>9.5 免责声明。</strong> <strong>除第 9.1 与 9.3 节中的明示担保外，在适用法律允许的最大范围内，云服务、软件、文档、专业服务与 Beta 功能均按“现状”与“可用性”提供，Keygraph 及其许可方不承担任何其他明示、默示或法定的保证与条件，包括适销性、特定用途适用性、权利完整与不侵权的默示保证，以及因交易过程、履约过程或行业惯例产生的任何保证。</strong>"
+ },
+ {
+  "s": "<strong>9.6 Application-安全 and Compliance Disclaimers.</strong> <strong>Customer expressly acknowledges:</strong> (a) no application-security tool, including the Cloud Service, can identify, prevent, or remediate all vulnerabilities, threats, attacks, or unauthorized access, and the Cloud Service does not guarantee that Customer's applications, systems, or data will be free from vulnerabilities, breaches, or compromise; (b) AI Outputs and other outputs of the Cloud Service are informational only, do not constitute professional security, audit, or legal advice, and require Customer's independent review and judgment; (c) Customer is solely responsible for the design, implementation, operation, and monitoring of its overall information-security program, including final decisions about which vulnerabilities to remediate, which remediations to deploy, and how to configure and operate its systems; (d) while Customer may use the Cloud Service to support compliance or audit programs (including programs aligned to SOC 2, ISO 27001, PCI DSS, HIPAA, FedRAMP, or similar frameworks), the Cloud Service does not itself produce compliance certifications, audit opinions, or regulatory determinations, and Customer's achievement, maintenance, and passage of any such certification, audit, or examination depends on Customer's own controls, evidence, and the independent determinations of auditors and regulators; and (e) outputs of the Cloud Service may be incorrect or incomplete and should not be relied upon as the sole basis for any security, remediation, or business decision. The disclaimers in this Section 9.6 are in addition to, and do not limit, the disclaimers in Section 9.5.",
+  "cn": "<strong>9.6 应用安全与合规免责声明。</strong> <strong>客户明确确认：</strong>(a) 任何应用安全工具（包括云服务）都无法识别、预防或修复所有漏洞、威胁、攻击或未授权访问，云服务不保证客户的应用程序、系统或数据不存在漏洞、入侵或失陷；(b) AI 输出及云服务的其他输出仅供参考，不构成专业安全、审计或法律意见，需要客户独立审查与判断；(c) 客户对其整体信息安全计划的设计、实施、运行与监控承担全部责任，包括修复哪些漏洞、部署哪些修复措施以及如何配置与运行其系统的最终决定；(d) 虽然客户可使用云服务支持合规或审计计划（包括对标 SOC 2、ISO 27001、PCI DSS、HIPAA、FedRAMP 或类似框架的计划），但云服务本身不产生合规认证、审计意见或监管认定；任何此类认证、审计或审查的达成、维持与通过，取决于客户自身的控制措施、证据以及审计师与监管机构的独立认定；且 (e) 云服务的输出可能不正确或不完整，不应作为任何安全、修复或商业决策的唯一依据。本第 9.6 节的免责声明是对第 9.5 节免责声明的补充，不构成对其限制。"
+ },
+ {
+  "s": "<span class=\"sec-num\">10.</span> Limitation of Liability",
+  "cn": "<span class=\"sec-num\">10.</span> 责任限制"
+ },
+ {
+  "s": "<strong>10.1 Damages Waiver.</strong> <strong>EXCEPT AS PROVIDED IN SECTION 10.4, NEITHER PARTY WILL BE LIABLE TO THE OTHER FOR ANY LOST PROFITS OR REVENUES (WHETHER DIRECT OR INDIRECT), LOSS OF GOODWILL, LOSS OF DATA OR BUSINESS INTERRUPTION, OR ANY CONSEQUENTIAL, SPECIAL, INDIRECT, EXEMPLARY, PUNITIVE, OR INCIDENTAL DAMAGES ARISING OUT OF OR RELATING TO THIS AGREEMENT, EVEN IF THE PARTY WAS INFORMED OF THE POSSIBILITY OF SUCH DAMAGES IN ADVANCE.</strong>",
+  "cn": "<strong>10.1 损害赔偿弃权。</strong> <strong>除第 10.4 节另有规定外，任何一方对因本协议引起或与之相关的任何利润或收入损失（无论直接或间接）、商誉损失、数据丢失或业务中断，或任何后果性、特殊、间接、惩戒性、惩罚性或附带性损害，均不向另一方承担责任，即使该方已提前被告知发生此类损害的可能性。</strong>"
+ },
+ {
+  "s": "<strong>10.2 General Cap.</strong> <strong>EXCEPT AS PROVIDED IN SECTIONS 10.3 AND 10.4, EACH PARTY'S TOTAL CUMULATIVE LIABILITY FOR ALL CLAIMS ARISING OUT OF OR RELATING TO THIS AGREEMENT WILL NOT EXCEED THE TOTAL FEES PAID OR PAYABLE BY CUSTOMER TO KEYGRAPH UNDER THIS AGREEMENT IN THE TWELVE (12) MONTHS IMMEDIATELY PRECEDING THE EVENT GIVING RISE TO THE CLAIM (THE \"GENERAL CAP\").</strong>",
+  "cn": "<strong>10.2 一般责任上限。</strong> <strong>除第 10.3 与 10.4 节另有规定外，任何一方就因本协议引起或与之相关的全部索赔的累计总责任，不超过客户在引发索赔的事件发生前十二（12）个月内依据本协议向 Keygraph 支付或应付的费用总额（“一般责任上限”）。</strong>"
+ },
+ {
+  "s": "<strong>10.3 Increased Cap.</strong> <strong>EACH PARTY'S TOTAL CUMULATIVE LIABILITY FOR CLAIMS ARISING FROM (a) BREACH OF SECTION 6 (CONFIDENTIALITY); (b) BREACH OF SECTION 7 (SECURITY), INCLUDING SECURITY INCIDENTS CAUSED BY KEYGRAPH'S BREACH OF SECTION 7; AND (c) AN INDEMNIFYING PARTY'S OBLIGATIONS UNDER SECTION 11 (INDEMNIFICATION), TAKEN TOGETHER WITH ANY OTHER CLAIMS UNDER THIS AGREEMENT, WILL NOT EXCEED TWO (2) TIMES THE GENERAL CAP (THE \"INCREASED CAP\").</strong>",
+  "cn": "<strong>10.3 提高后的责任上限。</strong> <strong>就 (a) 违反第 6 节（保密）；(b) 违反第 7 节（安全），包括因 Keygraph 违反第 7 节导致的安全事件；以及 (c) 赔偿方在第 11 节（赔偿）下的义务所产生的索赔，任何一方的累计总责任连同本协议项下其他索赔，不超过一般责任上限的两（2）倍（“提高后的责任上限”）。</strong>"
+ },
+ {
+  "s": "<strong>10.4 Exceptions.</strong> The limitations in Sections 10.1, 10.2, and 10.3 do not apply to: (a) Customer's obligation to pay Fees; (b) Customer's breach of the Acceptable Use Policy (Section 3); (c) either party's gross negligence, willful misconduct, or fraud; or (d) liability that cannot be limited under Applicable Laws.",
+  "cn": "<strong>10.4 例外。</strong>第 10.1、10.2 与 10.3 节的限制不适用于：(a) 客户支付费用的义务；(b) 客户违反可接受使用政策（第 3 节）；(c) 任何一方的重大过失、故意不当行为或欺诈；或 (d) 适用法律不允许限制的责任。"
+ },
+ {
+  "s": "<strong>10.5 Allocation.</strong> The limitations of liability in this Section 10 reflect the parties' agreed allocation of risk and the Fees Customer pays. The limitations apply to all theories of liability, whether in contract, tort (including negligence), breach of statutory duty, or otherwise.",
+  "cn": "<strong>10.5 风险分配。</strong>本第 10 节的责任限制反映双方约定的风险分配以及客户支付的费用。该限制适用于所有责任理论，无论是合同、侵权（包括过失）、违反法定义务或其他。"
+ },
+ {
+  "s": "<strong>10.6 Insurance.</strong> Keygraph will, during the Subscription Period and for six (6) months after, maintain commercial insurance with coverage limits not less than: (a) commercial general liability of $1,000,000 per occurrence and $2,000,000 aggregate; (b) errors-and-omissions / technology professional liability of $1,000,000 per claim and $1,000,000 aggregate; and (c) cyber liability of $1,000,000 per occurrence and $1,000,000 aggregate. On reasonable request, Keygraph will provide a certificate of insurance. Keygraph's insurance is not evidence of liability and does not increase the limitations in this Section 10.",
+  "cn": "<strong>10.6 保险。</strong>Keygraph 将在订阅期内及期满后六（6）个月内，维持保额不低于下列标准的商业保险：(a) 商业综合责任险，每次事故 1,000,000 美元、累计 2,000,000 美元；(b) 错误与遗漏／科技专业责任险，每次索赔 1,000,000 美元、累计 1,000,000 美元；以及 (c) 网络责任险，每次事故 1,000,000 美元、累计 1,000,000 美元。应合理请求，Keygraph 将提供保险证明。Keygraph 的保险不构成责任的证据，也不提高本第 10 节的限制。"
+ },
+ {
+  "s": "<span class=\"sec-num\">11.</span> Indemnification",
+  "cn": "<span class=\"sec-num\">11.</span> 赔偿"
+ },
+ {
+  "s": "<strong>11.1 By Keygraph.</strong> For paid subscriptions only, Keygraph will defend Customer against any third-party claim alleging that the Cloud Service, as provided by Keygraph and used by Customer in accordance with this Agreement and the Documentation, directly infringes or misappropriates that third party's patent, copyright, trademark, trade secret, or other intellectual-property right (a \"<strong>Provider IP Claim</strong>\"). Keygraph will indemnify Customer for damages, settlements, and reasonable attorneys' fees finally awarded by a court of competent jurisdiction or agreed in a settlement approved by Keygraph in connection with a Provider IP Claim.",
+  "cn": "<strong>11.1 Keygraph 的赔偿。</strong>仅就付费订阅而言，如有第三方声称云服务（由 Keygraph 提供、客户按本协议与文档使用）直接侵犯或盗用该第三方的专利、版权、商标、商业秘密或其他知识产权（“<strong>提供方 IP 索赔</strong>”），Keygraph 将为客户辩护。对就有管辖权的法院最终判决、或经 Keygraph 认可的和解所确定的与提供方 IP 索赔相关的损害赔偿、和解金额与合理律师费，Keygraph 将向客户作出赔偿。"
+ },
+ {
+  "s": "Keygraph has no obligation under this Section 11.1 for claims arising from or relating to: (a) Customer Content; (b) AI Outputs or Customer's use, modification, deployment, distribution, or other exploitation of AI Outputs; (c) Customer AI Providers or Third-Party 服务; (d) open-source software, third-party code, third-party data, or other materials not provided by Keygraph as part of the Cloud Service; (e) modifications not made by Keygraph; (f) combination with products, services, data, or processes not provided by Keygraph; (g) use outside this Agreement or the Documentation, including use in breach of this Agreement; (h) free use, trial use, or Beta Features; (i) continued use after Keygraph provides notice to stop due to a claim or provides a non-infringing replacement; or (j) any claim for which Customer has an indemnity obligation under Section 11.3.",
+  "cn": "对于下列原因引起或与之相关的索赔，Keygraph 在本第 11.1 节下没有义务：(a) 客户内容；(b) AI 输出或客户对 AI 输出的使用、修改、部署、分发或其他利用；(c) 客户 AI 提供方或第三方服务；(d) 非由 Keygraph 作为云服务一部分提供的开源软件、第三方代码、第三方数据或其他材料；(e) 非由 Keygraph 作出的修改；(f) 与非 Keygraph 提供的产品、服务、数据或流程的组合；(g) 超出本协议或文档范围的使用，包括违反本协议的使用；(h) 免费使用、试用使用或 Beta 功能；(i) 在 Keygraph 因索赔通知停止使用、或提供不侵权替代品后仍继续使用；或 (j) 客户依第 11.3 节负有赔偿义务的任何索赔。"
+ },
+ {
+  "s": "<strong>11.2 IP Claim Mitigation.</strong> If a Provider IP Claim is made or, in Keygraph's reasonable opinion, is likely to be made, Keygraph may at its option and expense: (a) procure for Customer the right to continue using the affected portion of the Cloud Service; (b) modify the affected portion of the Cloud Service to be non-infringing without materially reducing functionality; or (c) terminate the affected subscription and refund a prorated portion of prepaid Fees for the remainder of the then-current Subscription Period.",
+  "cn": "<strong>11.2 IP 索赔缓解。</strong>如果提供方 IP 索赔已提出、或按 Keygraph 的合理判断很可能提出，Keygraph 可自费选择：(a) 为客户取得继续使用云服务受影响部分的权利；(b) 修改云服务受影响部分使其不侵权，且不实质性降低功能；或 (c) 终止受影响的订阅，并按比例退还当前订阅期剩余部分已预付的费用。"
+ },
+ {
+  "s": "<strong>11.3 By Customer.</strong> Customer will defend Keygraph and its officers, directors, employees, and affiliates against any third-party claim arising from: (a) Customer Content, including a claim that Customer Content infringes or misappropriates a third party's intellectual property or violates Applicable Laws; (b) Customer's breach of Section 3 (Acceptable Use Policy), including any claim that Customer used the Cloud Service to scan, test, exploit, or access a Target without authorization; (c) Customer's breach of Section 2.2 (rights in Customer Content), Section 2.7 (responsibility for AI Outputs), or Section 2.8 (Prohibited Data); or (d) Customer's violation of Applicable Laws (each, a \"<strong>Customer Claim</strong>\"). Customer will indemnify Keygraph for the resulting damages, settlements, and reasonable attorneys' fees finally awarded by a court of competent jurisdiction or agreed in a settlement approved by the indemnifying party.",
+  "cn": "<strong>11.3 客户的赔偿。</strong>对因下列原因产生的任何第三方索赔，客户将为 Keygraph 及其高管、董事、员工与关联方辩护：(a) 客户内容，包括声称客户内容侵犯或盗用第三方知识产权、或违反适用法律的索赔；(b) 客户违反第 3 节（可接受使用政策），包括声称客户未经授权使用云服务扫描、测试、利用或访问目标的任何索赔；(c) 客户违反第 2.2 节（客户内容的权利）、第 2.7 节（AI 输出的责任）或第 2.8 节（禁止数据）；或 (d) 客户违反适用法律（各称一项“<strong>客户索赔</strong>”）。对有管辖权的法院最终判决、或经赔偿方认可的和解所确定的相应损害赔偿、和解金额与合理律师费，客户将向 Keygraph 作出赔偿。"
+ },
+ {
+  "s": "<strong>11.4 Procedure.</strong> An indemnifying party's obligations under Section 11.1 or 11.3 are contingent on the indemnified party (a) promptly notifying the indemnifying party of the claim, provided that failure to provide prompt notice relieves the indemnifying party only to the extent materially prejudiced by the delay; (b) giving the indemnifying party sole control of the defense and settlement, provided that no settlement may impose liability, an admission of fault, payment obligation, or ongoing obligation on the indemnified party without the indemnified party's prior written consent, not to be unreasonably withheld; and (c) providing reasonable cooperation at the indemnifying party's expense.",
+  "cn": "<strong>11.4 程序。</strong>赔偿方在第 11.1 或 11.3 节下的义务，以下列条件为前提：(a) 受赔偿方及时将索赔通知赔偿方；未及时通知的，仅在赔偿方因此延迟受到实质损害的范围内免除其义务；(b) 由赔偿方单独控制抗辩与和解；未经受赔偿方事先书面同意（该同意不得被无理拒绝），任何和解不得对受赔偿方施加责任、过错承认、付款义务或持续性义务；且 (c) 受赔偿方在赔偿方承担费用的前提下提供合理配合。"
+ },
+ {
+  "s": "<strong>11.5 Exclusive Remedy.</strong> This Section 11, together with any termination rights, describes Customer's exclusive remedy and Keygraph's entire liability for any Provider IP Claim or other third-party intellectual-property claim concerning the Cloud Service, and describes Keygraph's exclusive remedy and Customer's entire liability for any Customer Claim, except to the extent a signed Order Form expressly provides different indemnity obligations.",
+  "cn": "<strong>11.5 排他性救济。</strong>本第 11 节连同任何终止权利，构成客户就与云服务有关的任何提供方 IP 索赔或其他第三方知识产权索赔的排他性救济及 Keygraph 的全部责任，也构成 Keygraph 就任何客户索赔的排他性救济及客户的全部责任，除非已签署的订单表单明确规定了不同的赔偿义务。"
+ },
+ {
+  "s": "<span class=\"sec-num\">12.</span> Ownership; Reservation of Rights",
+  "cn": "<span class=\"sec-num\">12.</span> 所有权；权利保留"
+ },
+ {
+  "s": "<strong>12.1 Keygraph IP; Ownership of AI Outputs.</strong> Keygraph and its licensors own and retain all right, title, and interest in and to the Cloud Service, Software, Documentation, Usage Data, Feedback, and the artificial-intelligence and machine-learning models, infrastructure, methods, Keygraph-authored prompts, system instructions, agent workflows, tool orchestration, evaluation methods, templates, and other technology used to generate AI Outputs, including all improvements, derivative works, and modifications, whether developed before, on, or after the Effective Date.",
+  "cn": "<strong>12.1 Keygraph 知识产权；AI 输出的所有权。</strong>Keygraph 及其许可方对云服务、软件、文档、使用数据、反馈，以及用于生成 AI 输出的人工智能与机器学习模型、基础设施、方法、Keygraph 编写的提示词、系统指令、智能体工作流、工具编排、评估方法、模板及其他技术，拥有并保留全部权利、所有权与权益，包括全部改进、衍生作品与修改，无论其形成于生效日之前、当日或之后。"
+ },
+ {
+  "s": "Subject to the foregoing, Keygraph's ownership of its pre-existing or independently developed materials, any third-party rights, and any applicable Customer AI Provider terms, as between the parties Customer owns the customer-specific AI Outputs generated for Customer through the Cloud Service. To the extent Keygraph has any right, title, or interest in such customer-specific AI Outputs, Keygraph assigns that interest to Customer. Customer grants Keygraph a non-exclusive, worldwide, royalty-free license to host, copy, transmit, display, process, and use AI Outputs solely as needed to provide, maintain, secure, and support the Cloud Service and to comply with Applicable Laws.",
+  "cn": "在前述规定的前提下，关于 Keygraph 对其既有或独立开发材料的所有权、任何第三方权利以及适用的客户 AI 提供方条款，就通过云服务为客户生成的客户专属 AI 输出，客户拥有所有权。如果 Keygraph 对此类客户专属 AI 输出拥有任何权利、所有权或权益，Keygraph 将该权益转让给客户。客户授予 Keygraph 非独占、全球性、免版税的许可，仅为提供、维护、保障和支持云服务以及遵守适用法律之所需，对 AI 输出进行托管、复制、传输、展示、处理和使用。"
+ },
+ {
+  "s": "For clarity, Customer's ownership of AI Outputs does not give Customer any ownership rights in the Cloud Service, Software, Documentation, Usage Data, Feedback, underlying models, infrastructure, methods, Keygraph-authored prompts, system instructions, agent workflows, tool orchestration, evaluation methods, templates, or other Keygraph technology. Keygraph disclaims responsibility for AI Outputs as set forth in Sections 2.7 and 9.6.",
+  "cn": "为免疑义，客户对 AI 输出的所有权不赋予客户对云服务、软件、文档、使用数据、反馈、底层模型、基础设施、方法、Keygraph 编写的提示词、系统指令、智能体工作流、工具编排、评估方法、模板或其他 Keygraph 技术的任何所有权权利。Keygraph 按第 2.7 与 9.6 节的规定免除对 AI 输出的责任。"
+ },
+ {
+  "s": "<strong>12.2 Customer Content.</strong> Subject to the licenses granted in Section 2.1, Customer retains all right, title, and interest in and to Customer Content.",
+  "cn": "<strong>12.2 客户内容。</strong>在第 2.1 节授予的许可范围内，客户对客户内容保留全部权利、所有权与权益。"
+ },
+ {
+  "s": "<strong>12.3 No Implied Licenses.</strong> Except for the limited license granted to Customer in Section 1.2, no rights are granted to Customer by implication, estoppel, or otherwise.",
+  "cn": "<strong>12.3 无默示许可。</strong>除第 1.2 节授予客户的有限许可外，本协议不以默示、禁反言或其他方式向客户授予任何权利。"
+ },
+ {
+  "s": "<span class=\"sec-num\">13.</span> Term, Termination &amp; Suspension",
+  "cn": "<span class=\"sec-num\">13.</span> 期限、终止与暂停"
+ },
+ {
+  "s": "<strong>13.1 Term.</strong> This Agreement starts when Customer first accepts it (the \"<strong>Effective Date</strong>\") and continues until all subscriptions and SOWs under it have ended or it is terminated as set forth below.",
+  "cn": "<strong>13.1 期限。</strong>本协议自客户首次接受时（“<strong>生效日</strong>”）起生效，持续至本协议项下全部订阅与 SOW 结束、或本协议按以下规定终止。"
+ },
+ {
+  "s": "<strong>13.2 Subscription Period.</strong> Each subscription begins on the Order Date and continues for the Subscription Period set forth in the applicable Order Form or in the signup confirmation, and renews automatically as set forth in Section 5.4.",
+  "cn": "<strong>13.2 订阅期。</strong>每项订阅自订单日开始，持续适用订单表单或注册确认所载的订阅期，并按第 5.4 节自动续约。"
+ },
+ {
+  "s": "<strong>13.3 Termination for Cause.</strong> Either party may terminate this Agreement or any Order Form or SOW immediately on written notice if the other party: (a) fails to cure a material breach within 30 days of written notice (or, for Customer's failure to pay Fees, within 10 days of written notice); (b) materially breaches in a manner that cannot be cured; (c) ceases doing business or makes an assignment for the benefit of creditors; or (d) becomes the subject of a bankruptcy, insolvency, or similar proceeding that continues for more than 60 days.",
+  "cn": "<strong>13.3 因由终止。</strong>如另一方出现下列情形，任何一方可经书面通知立即终止本协议或任何订单表单或 SOW：(a) 经书面通知后 30 天内未纠正重大违约（客户未支付费用的，为书面通知后 10 天内）；(b) 以无法纠正的方式实质性违约；(c) 停止营业或为债权人利益作出转让；或 (d) 成为持续超过 60 天的破产、资不抵债或类似程序的标的。"
+ },
+ {
+  "s": "<strong>13.4 Termination for Convenience by Keygraph.</strong> Keygraph may terminate any free or trial use, or any Beta Feature, at any time with or without notice.",
+  "cn": "<strong>13.4 Keygraph 的无因终止。</strong>Keygraph 可随时（无论是否通知）终止任何免费或试用用途，或任何 Beta 功能。"
+ },
+ {
+  "s": "<strong>13.5 Effect of Termination.</strong> On termination or expiration: (a) Customer's right to access and use the Cloud Service ends; (b) Customer will pay all Fees accrued before termination; (c) on Customer's written request made within thirty (30) days after termination or expiration, Keygraph will make Customer Content available for export in a commercially reasonable format using then-available export functionality or another commercially reasonable method. Exportable Customer Content may include, to the extent then available in Customer's tenant and supported by Keygraph's then-current export functionality, findings, reports, and other customer-facing records designated by Keygraph for export. It excludes Keygraph's intellectual property, Usage Data, security telemetry, internal service logs, tenant configurations, integration settings, system metadata, data stored only in routine backups, data held by Customer-selected Third-Party 服务 (including Customer AI Providers), and any data that Keygraph cannot lawfully or technically export without disproportionate effort. After the export period, or if no export is requested, Keygraph will delete or render inaccessible Customer Content from active production systems within sixty (60) days, subject to retention required by Applicable Laws, legal hold, dispute-resolution obligations, or routine backups under documented retention schedules and overwrite cycles; and (d) each party will return or destroy the other party's Confidential Information except for copies retained in routine backups or as required by Applicable Laws.",
+  "cn": "<strong>13.5 终止的效力。</strong>终止或到期时：(a) 客户访问和使用云服务的权利结束；(b) 客户应支付终止前已发生的全部费用；(c) 客户在终止或到期后三十（30）天内提出书面请求的，Keygraph 将使用届时可用的导出功能或其他商业上合理的方式，以商业上合理的格式提供客户内容供导出。可导出的客户内容可包括（以客户租户中当时尚存、且 Keygraph 当时导出功能支持者为限）发现项、报告以及 Keygraph 指定可导出的其他面向客户的记录。但不包括 Keygraph 的知识产权、使用数据、安全遥测、内部服务日志、租户配置、集成设置、系统元数据、仅存于常规备份中的数据、客户选择的第三方服务（含客户 AI 提供方）持有的数据，以及 Keygraph 不付出不相称努力即无法合法或技术性导出的任何数据。导出期结束后、或客户未请求导出时，Keygraph 将在六十（60）天内从活跃生产系统中删除客户内容或使其不可访问，但适用法律要求的保留、法律保全（legal hold）、争议解决义务、或按已记录保留计划与覆写周期进行的常规备份除外；且 (d) 双方将返还或销毁对方的保密信息，常规备份中保留的副本或适用法律要求保留的除外。"
+ },
+ {
+  "s": "<strong>13.6 Survival.</strong> Sections that by their nature should survive termination will survive, including: Sections 2.3, 2.5, 2.7, 2.8, 3 (with respect to events occurring during the term), 5 (with respect to Fees accrued before termination), 6, 7.5, 9.5, 9.6, 10, 11, 12, 13.5, 13.6, 14, and 15, and all definitions necessary to construe surviving provisions.",
+  "cn": "<strong>13.6 存续条款。</strong>依其性质应在终止后存续的条款将继续存续，包括：第 2.3、2.5、2.7、2.8、3（就该期限内发生的事件）、5（就终止前已发生的费用）、6、7.5、9.5、9.6、10、11、12、13.5、13.6、14 与 15 节，以及解释存续条款所必需的全部定义。"
+ },
+ {
+  "s": "<span class=\"sec-num\">14.</span> Governing Law; Disputes",
+  "cn": "<span class=\"sec-num\">14.</span> 管辖法律；争议"
+ },
+ {
+  "s": "<strong>14.1 Governing Law.</strong> This Agreement is governed by the laws of the State of California, without regard to its conflict-of-laws principles. The United Nations Convention on Contracts for the International Sale of Goods and the Uniform Computer Information Transactions Act do not apply.",
+  "cn": "<strong>14.1 管辖法律。</strong>本协议受加州法律管辖，不适用其冲突法原则。《联合国国际货物销售合同公约》与《统一计算机信息交易法》不适用。"
+ },
+ {
+  "s": "<strong>14.2 Venue.</strong> Subject to Section 14.3, the parties will bring any legal suit, action, or proceeding arising out of or relating to this Agreement exclusively in the state or federal courts located in the City and County of San Francisco, California, and each party irrevocably submits to the exclusive jurisdiction of those courts.",
+  "cn": "<strong>14.2 管辖法院。</strong>在遵守第 14.3 节的前提下，因本协议引起或与之相关的任何诉讼、案件或程序，双方将专向位于加州旧金山市县的州法院或联邦法院提起，且每一方不可撤销（irrevocable）地接受这些法院的专属管辖。"
+ },
+ {
+  "s": "<strong>14.3 Informal Dispute Resolution.</strong> Before initiating any legal action (other than an action for injunctive relief or to collect undisputed Fees), the parties will attempt in good faith to resolve any dispute by giving written notice to Keygraph's notice address listed in Section 15.5 (in the case of a dispute initiated by Customer) or to Customer's notice address (in the case of a dispute initiated by Keygraph) and meeting and conferring (including by videoconference) within 30 days of the notice.",
+  "cn": "<strong>14.3 非正式争议解决。</strong>在提起任何法律行动之前（寻求禁令救济或追讨无争议费用的行动除外），双方将善意尝试解决任何争议：由客户发起争议的，向第 15.5 节所列 Keygraph 通知地址发送书面通知；由 Keygraph 发起争议的，向客户的通知地址发送书面通知；并在通知后 30 天内会晤协商（包括通过视频会议）。"
+ },
+ {
+  "s": "<strong>14.4 Equitable Relief.</strong> Either party may seek injunctive or other equitable relief in any court of competent jurisdiction to protect its intellectual property rights or Confidential Information, without the requirement of posting a bond.",
+  "cn": "<strong>14.4 衡平救济。</strong>任何一方均可向有管辖权的任何法院寻求禁令或其他衡平救济，以保护其知识产权或保密信息，且无须提供担保。"
+ },
+ {
+  "s": "<strong>14.5 Class Action Waiver.</strong> <strong>EACH PARTY AGREES THAT ANY DISPUTE WILL BE BROUGHT ON AN INDIVIDUAL BASIS ONLY AND NOT AS PART OF A CLASS ACTION, COLLECTIVE ACTION, OR REPRESENTATIVE PROCEEDING. THE PARTIES EXPRESSLY WAIVE ANY RIGHT TO PARTICIPATE IN A CLASS ACTION OR REPRESENTATIVE PROCEEDING AGAINST THE OTHER.</strong>",
+  "cn": "<strong>14.5 集体诉讼弃权。</strong> <strong>每一方同意，任何争议仅以个人名义提起，不作为集体诉讼、共同诉讼或代表程序的一部分。双方明确放弃参与针对对方的任何集体诉讼或代表程序的任何权利。</strong>"
+ },
+ {
+  "s": "<strong>14.6 Jury Trial Waiver.</strong> <strong>TO THE EXTENT PERMITTED BY APPLICABLE LAWS, EACH PARTY WAIVES ANY RIGHT TO A JURY TRIAL IN ANY ACTION ARISING OUT OF OR RELATING TO THIS AGREEMENT.</strong>",
+  "cn": "<strong>14.6 陪审团审判弃权。</strong> <strong>在适用法律允许的范围内，每一方放弃就因本协议引起或与之相关的任何诉讼接受陪审团审判的任何权利。</strong>"
+ },
+ {
+  "s": "<strong>14.7 Limitations Period.</strong> Any claim arising out of or relating to this Agreement must be brought within one (1) year after the cause of action accrues, except for claims for non-payment of Fees or for infringement, misappropriation, or breach of confidentiality, which may be brought within the period permitted by Applicable Laws.",
+  "cn": "<strong>14.7 诉讼时效。</strong>因本协议引起或与之相关的任何索赔，须在诉因发生之日起一（1）年内提起；但费用未付的索赔，或侵权、盗用或违反保密义务的索赔，可在适用法律允许的期限内提起。"
+ },
+ {
+  "s": "<strong>14.8 Equitable Remedies.</strong> A breach of Section 3 (AUP), Section 6 (Confidentiality), or a violation of a party's intellectual-property rights may cause irreparable harm for which monetary damages are inadequate. The non-breaching party may seek equitable relief in addition to its other remedies.",
+  "cn": "<strong>14.8 衡平救济。</strong>违反第 3 节（AUP）、第 6 节（保密），或侵犯一方知识产权，可能造成金钱损害无法充分补救的不可弥补损害。守约方除其其他救济外，可寻求衡平救济。"
+ },
+ {
+  "s": "<strong>14.9 Export Controls; Sanctions.</strong> Customer may not export or re-export the Cloud Service, Software, or any related technology in violation of the export-control or sanctions laws of the United States (including those administered by the Department of Commerce, OFAC, and the Department of State) or any other applicable jurisdiction. Customer represents and warrants that Customer is not: (a) located in, organized under the laws of, or a national or resident of any country, region, government, person, or entity subject from time to time to comprehensive sanctions or embargoes administered by the United States (including OFAC, BIS, and the Department of State), the United Nations, the European Union, the United Kingdom, or any other applicable sanctions authority; (b) listed on, or 50% or more owned by parties listed on, any sanctions or restricted-party list maintained by any of the foregoing authorities (including OFAC's SDN List, the EU consolidated list, or the UN 安全 Council Consolidated List); or (c) otherwise prohibited from receiving the Cloud Service under Applicable Laws. Keygraph may suspend or terminate this Agreement immediately without notice or liability to comply, as determined in Keygraph's reasonable discretion, with applicable export-control and sanctions laws and regulations.",
+  "cn": "<strong>14.9 出口管制；制裁。</strong>客户不得违反美国（包括由商务部、OFAC 与国务院管理的法律）或任何其他适用司法辖区的出口管制或制裁法律，出口或再出口云服务、软件或任何相关技术。客户声明并保证，客户不存在以下情形：(a) 位于任何不时受美国（包括 OFAC、BIS 与国务院）、联合国、欧盟、英国或任何其他适用制裁机构管理的全面制裁或禁运的国家、地区、政府、个人或实体，或依其法律组建、或为其国民或居民；(b) 列于上述任何机构维护的制裁或受限方名单（包括 OFAC 的 SDN 名单、欧盟合并名单或联合国安理会合并名单），或被列名方持有 50% 或以上权益；或 (c) 按适用法律被以其他方式禁止接收云服务。为遵守适用的出口管制与制裁法律法规（按 Keygraph 的合理裁量认定），Keygraph 可立即暂停或终止本协议，无须通知，亦不承担责任。"
+ },
+ {
+  "s": "<strong>14.10 Anti-Bribery.</strong> Neither party will offer, give, promise, or receive anything of value to or from any person to obtain or retain business in violation of any Applicable Laws, including the U.S. Foreign Corrupt Practices Act and the UK Bribery Act 2010.",
+  "cn": "<strong>14.10 反贿赂。</strong>任何一方不得为违反任何适用法律而获取或保留业务，向任何人提供、给予、许诺或收受任何有价值之物，包括《美国反海外腐败法》与《英国反贿赂法 2010》。"
+ },
+ {
+  "s": "<strong>14.11 Government End Users.</strong> The Cloud Service and Software are \"commercial items,\" \"commercial computer software,\" and \"commercial computer software documentation\" as defined in 48 C.F.R. § 2.101, FAR § 12.212, and DFARS § 227.7202. Any use, modification, reproduction, release, performance, display, or disclosure by or for the U.S. Government is governed solely by this Agreement.",
+  "cn": "<strong>14.11 政府最终用户。</strong>云服务与软件属于 48 C.F.R. § 2.101、FAR § 12.212 与 DFARS § 227.7202 所定义的“商业物品”“商业计算机软件”与“商业计算机软件文档”。美国政府或代表其对云服务与软件的任何使用、修改、复制、发布、履行、展示或披露，仅受本协议管辖。"
+ },
+ {
+  "s": "<span class=\"sec-num\">15.</span> General",
+  "cn": "<span class=\"sec-num\">15.</span> 总则"
+ },
+ {
+  "s": "<strong>15.1 Entire Agreement.</strong> This Agreement (including the 数据处理协议（DPA）, any incorporated policies, any Order Forms, and any SOWs) is the entire agreement between the parties about its subject and supersedes all prior or contemporaneous statements about its subject. Keygraph expressly rejects any conflicting or additional terms in any Customer purchase order, vendor portal, or similar Customer document, which may be used only for Customer's internal accounting purposes.",
+  "cn": "<strong>15.1 完整协议。</strong>本协议（包括数据处理协议（DPA）、任何纳入的政策、任何订单表单与任何 SOW）是双方就其标的达成的完整协议，并取代双方此前或同期就其标的一切声明。Keygraph 明确拒绝任何客户采购订单、供应商门户或类似客户文件中的任何冲突或附加条款；此类文件仅可用于客户的内部账务目的。"
+ },
+ {
+  "s": "<strong>15.2 Modification of Terms.</strong> Keygraph may modify these Terms from time to time. Material modifications require at least 30 days' advance notice by email to the account-administrator email address on file or by prominent notice in the Cloud Service, and take effect on the date stated in the notice or, if no date is stated, 30 days after notice. <strong>Customer's continued use of the Cloud Service after the effective date constitutes acceptance of the modified Terms.</strong> If Customer rejects a material modification, Customer may terminate its subscription by notice to billing@keygraph.io before the modification takes effect and receive a prorated refund of prepaid Fees for the remainder of the then-current Subscription Period. Non-material modifications (such as clarifications, typographical fixes, or changes required by Applicable Laws) may take effect immediately on posting. The \"Last Updated\" date identifies the current version. Material adverse changes to incorporated policies, including the 隐私政策, that materially reduce Customer's rights or materially increase Customer's obligations will be treated as material modifications of these Terms. Changes to the 数据处理协议（DPA） are governed by the 数据处理协议（DPA）'s update provisions, and changes to 子处理者 are governed by the 数据处理协议（DPA）'s Subprocessor notice and objection process.",
+  "cn": "<strong>15.2 条款修改。</strong>Keygraph 可不时修改本条款。实质性修改须提前至少 30 天，通过电子邮件通知档案中的账户管理员邮箱、或在云服务中显著公告，并于通知所述日期生效；通知未载明日期的，自通知后 30 天生效。<strong>生效日后客户继续使用云服务，即构成接受修改后的条款。</strong>如果客户拒绝实质性修改，客户可在修改生效前通知 billing@keygraph.io 终止订阅，并按比例获得当前订阅期剩余部分已预付费用的退款。非实质性修改（如澄清、排版修正或适用法律要求的变更）可自发布时立即生效。“最后更新”日期标示当前版本。纳入的政策（包括隐私政策）发生实质性不利变更、实质降低客户权利或实质增加客户义务的，将按本条款的实质性修改处理。数据处理协议（DPA）的变更按其自身的更新条款处理；子处理者的变更按数据处理协议（DPA）的子处理者通知与异议流程处理。"
+ },
+ {
+  "s": "<strong>15.3 Severability; Waiver.</strong> If any provision of this Agreement is held to be unenforceable, the remaining provisions will remain in effect, and the unenforceable provision will be limited or modified only to the extent necessary to make it enforceable. A party's failure to enforce any provision is not a waiver.",
+  "cn": "<strong>15.3 可分割性；弃权。</strong>如本协议任何条款被认定不可执行，其余条款继续有效，且该不可执行条款仅在使其可执行所必需的范围内受到限制或修改。一方未能执行任何条款不构成弃权。"
+ },
+ {
+  "s": "<strong>15.4 Assignment.</strong> Customer may not assign this Agreement or any rights or obligations under it without Keygraph's prior written consent. Keygraph may assign this Agreement on notice to Customer in connection with a merger, acquisition, reorganization, sale of equity, or sale of all or substantially all of Keygraph's assets to which this Agreement relates. Subject to the foregoing, this Agreement binds and benefits the parties and their permitted successors and assigns. Any non-permitted assignment is void.",
+  "cn": "<strong>15.4 转让。</strong>未经 Keygraph 事先书面同意，客户不得转让本协议或其项下的任何权利或义务。Keygraph 可在与合并、收购、重组、出售股权、或出售与本协议相关的全部或绝大部分资产有关的情形下，经通知客户转让本协议。在前述规定的前提下，本协议约束双方，并使其允许的继受人与受让人受益。任何未经允许的转让无效。"
+ },
+ {
+  "s": "<strong>15.5 Notices.</strong> Notices to Keygraph must be sent to Keygraph's Notice Address: <strong>Keygraph, Inc., Attn: 法律条款, 2261 Market Street STE 22013, San Francisco, CA 94114, legal@keygraph.io</strong>. Privacy-related inquiries may also be directed to <strong>privacy@keygraph.io</strong>. Notices to Customer will be sent to the email address associated with Customer's account or to any postal address Customer has provided. Notices are deemed given on confirmed delivery (email or in-app) or two days after deposit with an overnight commercial delivery service.",
+  "cn": "<strong>15.5 通知。</strong>致 Keygraph 的通知须发送至 Keygraph 的通知地址：<strong>Keygraph, Inc., Attn: 法律条款, 2261 Market Street STE 22013, San Francisco, CA 94114, legal@keygraph.io</strong>。隐私相关问询亦可发送至 <strong>privacy@keygraph.io</strong>。致客户的通知将发送至客户账户关联的电子邮箱或客户提供的任何邮政地址。通知在确认送达（电子邮件或应用内）、或交存隔夜商业快递后两日视为送达。"
+ },
+ {
+  "s": "<strong>15.6 Independent Contractors.</strong> The parties are independent contractors. Nothing in this Agreement creates a partnership, agency, joint venture, or employment relationship.",
+  "cn": "<strong>15.6 独立承包方。</strong>双方为独立承包方。本协议中的任何内容均不创设合伙、代理、合资或雇佣关系。"
+ },
+ {
+  "s": "<strong>15.7 No Third-Party Beneficiaries.</strong> There are no third-party beneficiaries of this Agreement, except for the Keygraph indemnified parties described in Section 11.3, who may enforce that Section through Keygraph.",
+  "cn": "<strong>15.7 无第三方受益人。</strong>本协议无第三方受益人，但第 11.3 节所述受 Keygraph 赔偿保护的一方除外，其可通过 Keygraph 执行该节。"
+ },
+ {
+  "s": "<strong>15.8 Force Majeure.</strong> Neither party will be liable for any delay or failure to perform (other than payment obligations) caused by events beyond its reasonable control, including natural disasters, war, terrorism, civil unrest, labor disputes, pandemics, governmental orders, or failures of public utilities or third-party infrastructure (each, a \"<strong>Force Majeure Event</strong>\"). If a Force Majeure Event prevents the Cloud Service from materially operating for 30 or more consecutive days, either party may terminate the affected subscription and Keygraph will refund prepaid Fees for the remainder of the then-current Subscription Period.",
+  "cn": "<strong>15.8 不可抗力。</strong>对因超出其合理控制范围的事件（包括自然灾害、战争、恐怖主义、社会动乱、劳资纠纷、疫情、政府命令，或公用事业或第三方基础设施故障）造成的履行延迟或不能（付款义务除外），任何一方不承担责任（各称一项“<strong>不可抗力事件</strong>”）。如果不可抗力事件导致云服务连续 30 天或更长时间无法实质性运行，任何一方可终止受影响的订阅，Keygraph 将退还当前订阅期剩余部分已预付的费用。"
+ },
+ {
+  "s": "<strong>15.9 Resellers.</strong> Customer may have procured access to the Cloud Service through an authorized reseller or distributor of Keygraph. Any agreement between Customer and the reseller is separate from and does not modify this Agreement. Keygraph is the sole provider of the Cloud Service under this Agreement, and no reseller is authorized to make warranties, representations, commitments, or modifications on Keygraph's behalf, accept notices for Keygraph, or otherwise bind Keygraph. If Customer procures access to the Cloud Service through a Keygraph-authorized reseller, payment obligations are owed to the reseller as agreed between Customer and reseller, but nonpayment to the reseller may result in suspension or termination of the Cloud Service. Notwithstanding the foregoing, Keygraph remains responsible for providing the Cloud Service in accordance with this Agreement regardless of any payment dispute between Customer and the reseller.",
+  "cn": "<strong>15.9 转售商。</strong>客户可能是通过 Keygraph 的授权转售商或分销商获得云服务访问权。客户与转售商之间的任何协议均独立于本协议，且不修改本协议。Keygraph 是本协议下云服务的唯一提供方，任何转售商均无权代表 Keygraph 作出担保、声明、承诺或修改、代 Keygraph 接收通知，或以其他方式约束 Keygraph。如果客户通过 Keygraph 授权的转售商获得云服务访问权，付款义务按客户与转售商之间的约定向转售商履行；但未向转售商付款可能导致云服务被暂停或终止。尽管有前述规定，无论客户与转售商之间是否存在付款争议，Keygraph 仍负责按本协议提供云服务。"
+ },
+ {
+  "s": "<strong>15.10 Publicity.</strong> Keygraph may identify Customer as a customer and use Customer's name and logo in promotional materials and on Keygraph's website. Customer may revoke this permission at any time by providing written notice to legal@keygraph.io, after which Keygraph will cease prospective use within thirty (30) days (existing printed materials and archived web content excepted).",
+  "cn": "<strong>15.10 宣传。</strong>Keygraph 可将客户标识为其客户，并在宣传材料及 Keygraph 网站上使用客户的名称与标志。客户可随时向 legal@keygraph.io 发出书面通知撤销该许可；此后 Keygraph 将在三十（30）天内停止后续使用（已印制材料与已归档的网络内容除外）。"
+ },
+ {
+  "s": "<strong>15.11 Counterparts; Electronic Signatures.</strong> This Agreement may be accepted by clickthrough, electronic signature, or in counterparts, each of which is an original and all of which together constitute one agreement. The parties consent to the use of electronic signatures, and electronic acceptance is binding on both parties to the same extent as a handwritten signature.",
+  "cn": "<strong>15.11 副本；电子签名。</strong>本协议可通过点击接受、电子签名或以副本方式接受，每份均为原件，所有副本共同构成同一协议。双方同意使用电子签名，电子接受与手写签名对双方具有同等约束力。"
+ },
+ {
+  "s": "<strong>15.12 Headings; Interpretation.</strong> Section headings are for reference only. \"Including\" and similar phrases are non-exhaustive. \"Days\" means calendar days unless otherwise specified.",
+  "cn": "<strong>15.12 标题；解释。</strong>节标题仅供参考。“包括”及类似措辞为非穷尽列举。“日”指日历日，除非另有规定。"
+ },
+ {
+  "s": "<span class=\"sec-num\">16.</span> Definitions",
+  "cn": "<span class=\"sec-num\">16.</span> 定义"
+ },
+ {
+  "s": "In addition to terms defined elsewhere in this Agreement:",
+  "cn": "除本协议其他地方定义的术语外："
+ },
+ {
+  "s": "<strong>\"Affiliate\"</strong> means an entity that, directly or indirectly, controls, is controlled by, or is under common control with a party, where \"control\" means ownership of more than 50% of the voting equity.",
+  "cn": "<strong>“关联方”</strong>指直接或间接控制一方、受一方控制、或与一方处于共同控制之下的实体；“控制”指持有超过 50% 的有表决权股权。"
+ },
+ {
+  "s": "<strong>\"Active Developer\"</strong> means a unique natural person who, during the applicable Lookback Period, contributed code or software artifacts to a Connected Private Repository and who, as of the applicable Measurement Date, remains an active member, collaborator, external collaborator, contractor, consultant, or other authorized user of Customer's connected source code management organization, workspace, project, group, or repository.",
+  "cn": "<strong>“活跃开发者”</strong>指在相应回溯期内向已连接私有仓库贡献过代码或软件产物，且截至相应计量日仍是客户的已连接源代码管理组织、工作区、项目、群组或仓库的活跃成员、协作者、外部协作者、承包商、顾问或其他授权用户的唯一自然人。"
+ },
+ {
+  "s": "<strong>\"AI Output\"</strong> has the meaning in Section 2.7.",
+  "cn": "<strong>“AI 输出”</strong>的含义见第 2.7 节。"
+ },
+ {
+  "s": "<strong>\"Applicable Data Protection Laws\"</strong> means the laws governing the processing of Personal Data that apply to a party, including the GDPR, the UK GDPR, the CCPA/CPRA, and other U.S. state privacy laws.",
+  "cn": "<strong>“适用数据保护法律”</strong>指适用于一方、规范个人数据处理的法律，包括 GDPR、UK GDPR、CCPA/CPRA 及其他美国州隐私法律。"
+ },
+ {
+  "s": "<strong>\"Applicable Laws\"</strong> means the laws, regulations, court orders, and binding requirements of a relevant government authority that apply to a party.",
+  "cn": "<strong>“适用法律”</strong>指适用于一方的法律、法规、法院命令与相关政府主管机关的约束性要求。"
+ },
+ {
+  "s": "<strong>\"Beta Feature\"</strong> has the meaning in Section 1.6.",
+  "cn": "<strong>“Beta 功能”</strong>的含义见第 1.6 节。"
+ },
+ {
+  "s": "<strong>\"BYOK\"</strong> has the meaning in Section 2.6.",
+  "cn": "<strong>“BYOK”</strong>的含义见第 2.6 节。"
+ },
+ {
+  "s": "<strong>\"Cloud Service\"</strong> has the meaning in Section 1.1.",
+  "cn": "<strong>“云服务”</strong>的含义见第 1.1 节。"
+ },
+ {
+  "s": "<strong>\"Connected Private Repository\"</strong> means a private, internal, or non-public source code repository for which Customer has enabled, configured, connected, or authorized the Cloud Service to perform code security scanning, secret scanning, dependency scanning, software composition analysis, vulnerability detection, policy checks, or related application-security functionality.",
+  "cn": "<strong>“已连接私有仓库”</strong>指客户已为其启用、配置、连接或授权云服务执行代码安全扫描、敏感信息扫描、依赖扫描、软件成分分析、漏洞检测、策略检查或相关应用安全功能的私有、内部或非公开源代码仓库。"
+ },
+ {
+  "s": "<strong>\"Customer AI Provider\"</strong> has the meaning in Section 2.6.",
+  "cn": "<strong>“客户 AI 提供方”</strong>的含义见第 2.6 节。"
+ },
+ {
+  "s": "<strong>\"Customer Content\"</strong> has the meaning in Section 2.1.",
+  "cn": "<strong>“客户内容”</strong>的含义见第 2.1 节。"
+ },
+ {
+  "s": "<strong>\"Customer Personal Data\"</strong> has the meaning given in the 数据处理协议（DPA）.",
+  "cn": "<strong>“客户个人数据”</strong>的含义见数据处理协议（DPA）中的定义。"
+ },
+ {
+  "s": "<strong>\"Documentation\"</strong> means the usage and technical documentation Keygraph makes generally available for the Cloud Service.",
+  "cn": "<strong>“文档”</strong>指 Keygraph 为云服务普遍提供的用法与技术文档。"
+ },
+ {
+  "s": "<strong>\"数据处理协议（DPA）\"</strong> has the meaning in Section 2.9.",
+  "cn": "<strong>“数据处理协议（DPA）”</strong>的含义见第 2.9 节。"
+ },
+ {
+  "s": "<strong>\"Effective Date\"</strong> means the date Customer first accepts this Agreement.",
+  "cn": "<strong>“生效日”</strong>指客户首次接受本协议的日期。"
+ },
+ {
+  "s": "<strong>\"Feedback\"</strong> has the meaning in Section 2.5.",
+  "cn": "<strong>“反馈”</strong>的含义见第 2.5 节。"
+ },
+ {
+  "s": "<strong>\"Fees\"</strong> has the meaning in Section 5.1.",
+  "cn": "<strong>“费用”</strong>的含义见第 5.1 节。"
+ },
+ {
+  "s": "<strong>\"Force Majeure Event\"</strong> has the meaning in Section 15.8.",
+  "cn": "<strong>“不可抗力事件”</strong>的含义见第 15.8 节。"
+ },
+ {
+  "s": "<strong>\"GDPR\"</strong> means Regulation (EU) 2016/679.",
+  "cn": "<strong>“GDPR”</strong>指《欧盟 2016/679 号条例》。"
+ },
+ {
+  "s": "<strong>\"High-Risk Activity\"</strong> has the meaning in Section 3.3(h).",
+  "cn": "<strong>“高风险活动”</strong>的含义见第 3.3(h) 节。"
+ },
+ {
+  "s": "<strong>\"LLM 服务\"</strong> has the meaning in Section 2.6.",
+  "cn": "<strong>“LLM 服务”</strong>的含义见第 2.6 节。"
+ },
+ {
+  "s": "<strong>\"Lookback Period\"</strong> means the rolling ninety (90) day period immediately preceding the applicable Measurement Date.",
+  "cn": "<strong>“回溯期”</strong>指紧接相应计量日之前的滚动九十（90）天期间。"
+ },
+ {
+  "s": "<strong>\"Measurement Date\"</strong> means the date on which Active Developer usage is measured for invoicing, renewal, true-up, usage reporting, or other plan-administration purposes.",
+  "cn": "<strong>“计量日”</strong>指为开票、续约、补足（true-up）、用量报告或其他方案管理目的而计量活跃开发者使用量的日期。"
+ },
+ {
+  "s": "<strong>\"Order Date\"</strong> means the date Customer's subscription begins, as confirmed at signup or in an Order Form.",
+  "cn": "<strong>“订单日”</strong>指客户订阅开始之日，以注册时或订单表单中的确认为准。"
+ },
+ {
+  "s": "<strong>\"Order Form\"</strong> has the meaning in Section 4.2.",
+  "cn": "<strong>“订单表单”</strong>的含义见第 4.2 节。"
+ },
+ {
+  "s": "<strong>\"Personal Data\"</strong> has the meaning given in the Applicable Data Protection Laws.",
+  "cn": "<strong>“个人数据”</strong>的含义见适用数据保护法律中的定义。"
+ },
+ {
+  "s": "<strong>\"Plan\"</strong> has the meaning in Section 4.1.",
+  "cn": "<strong>“方案”</strong>的含义见第 4.1 节。"
+ },
+ {
+  "s": "<strong>\"Professional 服务\"</strong> has the meaning in Section 4.3.",
+  "cn": "<strong>“专业服务”</strong>的含义见第 4.3 节。"
+ },
+ {
+  "s": "<strong>\"Prohibited Data\"</strong> has the meaning in Section 2.8.",
+  "cn": "<strong>“禁止数据”</strong>的含义见第 2.8 节。"
+ },
+ {
+  "s": "<strong>\"Protected AI Data\"</strong> has the meaning in Section 2.3.",
+  "cn": "<strong>“受保护 AI 数据”</strong>的含义见第 2.3 节。"
+ },
+ {
+  "s": "<strong>\"Renewal Term\"</strong> has the meaning in Section 5.4(a).",
+  "cn": "<strong>“续约期”</strong>的含义见第 5.4(a) 节。"
+ },
+ {
+  "s": "<strong>\"安全 Incident\"</strong> has the meaning in Section 7.2.",
+  "cn": "<strong>“安全事件”</strong>的含义见第 7.2 节。"
+ },
+ {
+  "s": "<strong>\"Software\"</strong> means client-side software (such as CLI tools, browser extensions, runners, or other downloadable components) that Keygraph makes available for installation in connection with the Cloud Service.",
+  "cn": "<strong>“软件”</strong>指 Keygraph 为配合云服务安装而提供的客户端软件（如 CLI 工具、浏览器扩展、执行器或其他可下载组件）。"
+ },
+ {
+  "s": "<strong>\"Sites\"</strong> means Keygraph's websites, including keygraph.io, keygraph.app, and any other website Keygraph owns or operates that links to these Terms or the 隐私政策.",
+  "cn": "<strong>“站点”</strong>指 Keygraph 的网站，包括 keygraph.io、keygraph.app，以及 Keygraph 拥有或运营、并链接至本条款或隐私政策的任何其他网站。"
+ },
+ {
+  "s": "<strong>\"SOW\"</strong> or <strong>\"Statement of Work\"</strong> has the meaning in Section 4.3.",
+  "cn": "<strong>“SOW”</strong>或<strong>“工作说明书”</strong>的含义见第 4.3 节。"
+ },
+ {
+  "s": "<strong>\"Subprocessor\"</strong> has the meaning given in the 数据处理协议（DPA）.",
+  "cn": "<strong>“子处理者”</strong>的含义见数据处理协议（DPA）中的定义。"
+ },
+ {
+  "s": "<strong>\"Subscription Period\"</strong> means the initial subscription term and each Renewal Term.",
+  "cn": "<strong>“订阅期”</strong>指初始订阅期与每个续约期。"
+ },
+ {
+  "s": "<strong>\"Support Materials\"</strong> has the meaning in Section 7.5.",
+  "cn": "<strong>“支持材料”</strong>的含义见第 7.5 节。"
+ },
+ {
+  "s": "<strong>\"Target\"</strong> has the meaning in Section 3.2.",
+  "cn": "<strong>“目标”</strong>的含义见第 3.2 节。"
+ },
+ {
+  "s": "<strong>\"Third-Party 服务\"</strong> has the meaning in Section 2.12.",
+  "cn": "<strong>“第三方服务”</strong>的含义见第 2.12 节。"
+ },
+ {
+  "s": "<strong>\"Usage Data\"</strong> has the meaning in Section 2.4.",
+  "cn": "<strong>“使用数据”</strong>的含义见第 2.4 节。"
+ },
+ {
+  "s": "<strong>\"User\"</strong> has the meaning in Section 1.2.",
+  "cn": "<strong>“用户”</strong>的含义见第 1.2 节。"
+ },
+ {
+  "s": "<strong>Provenance &amp; Attribution.</strong> These 服务条款 are derived from the Common Paper Cloud Service Agreement Standard Terms v2.1 (https://commonpaper.com/standards/cloud-service-agreement/2.1/), with substantial modifications by Keygraph, Inc. The text of these Terms as published at https://keygraph.io/terms is controlling. The Common Paper source materials are made available under the Creative Commons Attribution 4.0 International License (CC BY 4.0).",
+  "cn": "<strong>来源与署名。</strong>本服务条款源自 Common Paper Cloud Service Agreement Standard Terms v2.1（https://commonpaper.com/standards/cloud-service-agreement/2.1/），并经 Keygraph, Inc. 大幅修改。发布于 https://keygraph.io/terms 的本条款文本为准。Common Paper 源材料依 Creative Commons Attribution 4.0 International License（CC BY 4.0）提供。"
+ },
+ {
+  "s": "<em>Keygraph, Inc.; Notice/Mailing address: 2261 Market Street STE 22013, San Francisco, CA 94114; legal@keygraph.io</em>",
+  "cn": "<em>Keygraph, Inc.；通知／邮寄地址：2261 Market Street STE 22013, San Francisco, CA 94114；legal@keygraph.io</em>"
+ },
+ {
+  "s": "Last Updated: June 3, 2026 · Effective Date: May 30, 2026",
+  "cn": "最后更新：2026 年 6 月 3 日 · 生效日：2026 年 5 月 30 日"
+ }
+]

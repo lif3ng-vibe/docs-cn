@@ -47,20 +47,20 @@ window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
 <script defer src="/public/cookie-consent.js?v=3" nonce="l65B9td5PUxmWeN5DPhQfnt3"></script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>代码安全态势 | Keygraph</title>
-<meta name="description" content="How Keygraph handles your source code: single-use scan containers, AES-256 at rest, TLS 1.2+ in transit, and full retention details for cloud and self-hosted.">
+<title>代码安全态势（汉化版）| Keygraph</title>
+<meta name="description" content="Keygraph 如何处理你的源代码：一次性扫描容器、静态 AES-256 加密、传输 TLS 1.2+，以及云端与自托管的完整保留细节。">
 <link rel="canonical" href="https://keygraph.io/code-security-posture">
 <meta name="robots" content="index, follow">
-<meta property="og:title" content="代码安全态势 | Keygraph" />
-<meta property="og:description" content="How Keygraph handles your source code: single-use scan containers, AES-256 at rest, TLS 1.2+ in transit, and full retention details for cloud and self-hosted." />
+<meta property="og:title" content="代码安全态势（汉化版）| Keygraph" />
+<meta property="og:description" content="Keygraph 如何处理你的源代码：一次性扫描容器、静态 AES-256 加密、传输 TLS 1.2+，以及云端与自托管的完整保留细节。" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://keygraph.io/code-security-posture" />
 <meta property="og:image" content="https://keygraph.io/public/og-image.png" />
 <meta property="og:site_name" content="Keygraph" />
 <meta property="og:locale" content="en_US" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="代码安全态势 | Keygraph" />
-<meta name="twitter:description" content="How Keygraph handles your source code: single-use scan containers, AES-256 at rest, TLS 1.2+ in transit, and full retention details for cloud and self-hosted." />
+<meta name="twitter:title" content="代码安全态势（汉化版）| Keygraph" />
+<meta name="twitter:description" content="Keygraph 如何处理你的源代码：一次性扫描容器、静态 AES-256 加密、传输 TLS 1.2+，以及云端与自托管的完整保留细节。" />
 <meta name="twitter:image" content="https://keygraph.io/public/og-image.png" />
 <script type="application/ld+json" nonce="l65B9td5PUxmWeN5DPhQfnt3">
 {
@@ -403,7 +403,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <section class="kh kh-shred">
   <canvas class="kh-canvas" aria-hidden="true"></canvas>
   <div class="kh-copy">
-    <h1><span>Code</span> <span>安全</span> <span>Posture</span></h1>
+    <h1><span>代码</span> <span>安全</span> <span>态势</span></h1>
   </div>
 </section>
 <script src="/public/scenes/core.js?v=12" defer nonce="l65B9td5PUxmWeN5DPhQfnt3"></script>
@@ -417,14 +417,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <section class="sx sx-first sx-exec">
   <div class="sx-in">
-    <h2>How Keygraph handles your code</h2>
+    <h2>Keygraph 如何处理你的代码</h2>
     <div class="cp-lead">
-      <p class="sx-big">Keygraph deletes the working copy of your repository after each scan.</p>
+      <p class="sx-big">每次扫描结束后，Keygraph 会删除你仓库的工作副本。</p>
       <div>
-        <p>Encrypted findings retain short code snippets for display, duplicate detection and proposed fixes.</p>
-        <p>In Pro, gateway logs include model prompts and responses, which may contain code. Keygraph deletes these logs after 45 days.</p>
+        <p>加密存储的发现项会保留短代码片段，用于展示、去重与建议修复。</p>
+        <p>在 Pro 版中，网关日志包含模型提示词与响应，其中可能含有代码。Keygraph 会在 45 天后删除这些日志。</p>
       </div>
-      <p>Use the sections below for a vendor security or third-party risk review.</p>
+      <p>进行供应商安全或第三方风险评估时，可使用以下章节。</p>
     </div>
   </div>
 </section>
@@ -432,17 +432,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <section class="sx sx-core">
   <div class="sx-in cp-side">
-    <h2>Temporary scans, encrypted results</h2>
+    <h2>临时扫描，加密结果</h2>
     <div class="cp-body">
-      <p>Several analysis jobs that widen the whitebox pentest&rsquo;s scope (SAST, secrets detection, SCA) require read access to source code. The platform executes these jobs in short-lived, isolated, single-use environments backed by encrypted storage:</p>
+      <p>多项拓展白盒渗透测试覆盖面的分析任务（SAST、敏感信息检测、SCA）需要源代码的读取权限。平台在由加密存储支撑的短生命周期、隔离、一次性环境中执行这些任务：</p>
       <ul class="cp-lines">
-        <li>Each repository is cloned into a fresh, ephemeral container dedicated to that scan job.</li>
-        <li>Containers share no state with other tenants and are not reused across scan runs.</li>
-        <li>The working copy of the cloned repository lives only in the container&rsquo;s ephemeral filesystem and is destroyed when the container is terminated.</li>
-        <li>During the scan, the container has scoped write access to a tenant-isolated, encrypted-at-rest S3 bucket where intermediate artifacts are persisted. The full source tree is <strong>not</strong> written to this bucket.</li>
-        <li>After analysis completes, the container is terminated and its ephemeral storage is wiped.</li>
+        <li>每个仓库都会克隆到一个全新的、一次性的容器中，专用于该扫描任务。</li>
+        <li>容器不与其他租户共享任何状态，也不会在多次扫描之间复用。</li>
+        <li>克隆仓库的工作副本仅存在于容器的临时文件系统中，容器终止时即被销毁。</li>
+        <li>扫描期间，容器对按租户隔离、静态加密的 S3 桶拥有受限写入权限，中间制品持久化于其中。完整源代码树<strong>不会</strong>写入该桶。</li>
+        <li>分析完成后，容器即被终止，其临时存储随之清空。</li>
       </ul>
-      <p>Persisted state after a scan consists of structured findings (issue metadata: location, severity, rule ID, fingerprint), a small number of intermediate analysis artifacts required to render and triage findings, and the code snippets explicitly described in the Code Retention section below. All such state is encrypted at rest. The LLM gateway&rsquo;s logs of model prompts and responses are described in the same section.</p>
+      <p>扫描后留存的状态数据包括：结构化发现项（问题元数据：位置、严重级别、规则 ID、指纹）、渲染与分诊发现项所需的少量中间分析制品，以及下文「代码留存」章节明确描述的代码片段。所有这类状态数据均静态加密。LLM 网关的模型提示词与响应日志也在同一章节说明。</p>
     </div>
   </div>
 </section>
@@ -451,13 +451,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <section class="sx sx-access">
   <div class="sx-in">
     <div class="sx-head">
-      <h2 id="jump-access">Integration Permissions</h2>
-      <p>Keygraph integrations follow the principle of least privilege. Keygraph requests the minimum scope required for each integration:</p>
+      <h2 id="jump-access">集成权限</h2>
+      <p>Keygraph 的集成遵循最小权限原则。对每项集成，Keygraph 只请求所需的最小权限范围：</p>
     </div>
     <ul class="sx-cols sx-cols-open" style="--n: 3">
-      <li><p>The default scope is <strong>read-only</strong> on the repositories selected for scanning.</p></li>
-      <li><p>Write access is requested only when the customer explicitly enables <strong>Code Remediation</strong> (remediation pull requests).</p></li>
-      <li><p>Permissions can be revoked at any time from the source control provider&rsquo;s UI without coordination with Keygraph.</p></li>
+      <li><p>默认权限是对所选扫描仓库<strong>只读</strong>。</p></li>
+      <li><p>只有当客户明确启用<strong>代码修复</strong>（Code Remediation，即修复 PR）时，才会请求写入权限。</p></li>
+      <li><p>权限可随时在代码托管平台的界面上撤销，无需与 Keygraph 协调。</p></li>
     </ul>
   </div>
 </section>
@@ -465,24 +465,24 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <section class="sx sx-deploy">
   <div class="sx-in">
-    <h2 id="jump-deploy">Deployment Models</h2>
+    <h2 id="jump-deploy">部署模式</h2>
     <div class="sx-pair">
       <div>
-        <h3>Cloud <br>(Shannon Pro)</h3>
+        <h3>云端 <br>(Shannon Pro)</h3>
         <ul class="cp-lines">
-          <li>Runs on AWS with regional isolation.</li>
-          <li>Data residency available in <strong>US</strong> and <strong>EU</strong> regions.</li>
-          <li>All processing and storage for a tenant remains within the selected region.</li>
-          <li>No cross-region replication of customer data.</li>
+          <li>运行于 AWS，按区域隔离。</li>
+          <li>提供 <strong>美国</strong>与<strong>欧盟</strong>区域的数据驻留。</li>
+          <li>租户的所有处理与存储都保留在所选区域内。</li>
+          <li>客户数据不做跨区域复制。</li>
         </ul>
       </div>
       <div>
-        <h3>Self-Hosted <br>(Shannon 企业版)</h3>
+        <h3>自托管 <br>(Shannon 企业版)</h3>
         <ul class="cp-lines">
-          <li>Full deployment runs inside the customer environment.</li>
-          <li>Runs fully offline with a local model.</li>
-          <li>Customer retains end-to-end control of code, scan infrastructure, and findings.</li>
-          <li>Suitable for regulated workloads, classified environments, and customers with strict data residency requirements.</li>
+          <li>完整部署运行在客户自己的环境中。</li>
+          <li>配合本地模型可完全离线运行。</li>
+          <li>客户对代码、扫描基础设施与发现项保有端到端控制。</li>
+          <li>适用于受监管业务、涉密环境以及有严格数据驻留要求的客户。</li>
         </ul>
       </div>
     </div>
@@ -494,21 +494,21 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <canvas class="kh-canvas" aria-hidden="true"></canvas>
   <div class="sx-in">
     <div class="sx-head">
-      <h2 id="jump-scan">Scan Workflow</h2>
-      <p>The end-to-end repository scanning workflow:</p>
+      <h2 id="jump-scan">扫描流程</h2>
+      <p>端到端的仓库扫描流程：</p>
     </div>
     <div class="sx-field" aria-hidden="true"></div>
     <ol class="sx-cols" style="--n: 6">
-      <li><h3>Select</h3><p>User or CI pipeline triggers a scan for a configured repository.</p></li>
-      <li><h3>Provision</h3><p>The platform provisions a fresh, isolated container with scoped credentials, including a tenant-scoped role for the encrypted S3 artifact bucket.</p></li>
-      <li><h3>Clone</h3><p>An isolated, short-lived environment performs a shallow <code>git clone</code> of the target ref into its ephemeral filesystem.</p></li>
-      <li><h3>Scan</h3><p>Analysis engines (SAST, secrets, SCA) run against the working copy. Intermediate artifacts required for finding generation are written to the encrypted S3 bucket; the source tree as a whole is not.</p></li>
-      <li><h3>Encrypt and emit findings</h3><p>Results are serialized, encrypted in transit, and written to the findings store. Any code snippets attached to findings are encrypted at rest, as are textual descriptions that reference code.</p></li>
-      <li><h3>Destroy</h3><p>Container is terminated; ephemeral storage holding the working copy is wiped.</p></li>
+      <li><h3>选择</h3><p>由用户或 CI 流水线对已配置的仓库触发扫描。</p></li>
+      <li><h3>预配</h3><p>平台预配一个全新的隔离容器并授予受限凭据，包括用于加密 S3 制品桶的租户级角色。</p></li>
+      <li><h3>克隆</h3><p>由隔离的短生命周期环境对目标 ref 执行 shallow <code>git clone</code>，落入其临时文件系统。</p></li>
+      <li><h3>扫描</h3><p>各分析引擎（SAST、敏感信息、SCA）针对工作副本运行。生成发现项所需的中间制品写入加密的 S3 桶；源代码树整体不会写入。</p></li>
+      <li><h3>加密并产出发现项</h3><p>结果经序列化、传输加密后写入发现项存储。附带在发现项上的代码片段会静态加密，引用代码的文字描述同样加密。</p></li>
+      <li><h3>销毁</h3><p>容器被终止；存放工作副本的临时存储被清空。</p></li>
     </ol>
     <div class="sx-claim">
-      <h3>The container is single-use</h3>
-      <p>No reuse across repositories, customers, or scan runs.</p>
+      <h3>容器一次性使用</h3>
+      <p>不在仓库、客户或多次扫描之间复用。</p>
     </div>
   </div>
 </section>
@@ -517,61 +517,61 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <section class="sx sx-kept">
   <div class="sx-in cp-kept">
     <div class="cp-kept-head">
-      <h2 id="jump-kept">What stays on file</h2>
-      <p>Keygraph does not persist the full source tree. A small set of features requires retaining specific code fragments or code-derived data, and the categories below are the exhaustive list: if a category of code or code-derived data is not listed here, it is not retained. All retained scan data, including any descriptive text that references code, is encrypted at rest.</p>
+      <h2 id="jump-kept">哪些数据会留存</h2>
+      <p>Keygraph 不会持久化完整源代码树。少数功能需要保留特定代码片段或代码衍生数据，以下类别即全部清单：凡未在此列出的代码或代码衍生数据类别，一律不予保留。所有留存的扫描数据（包括引用代码的文字描述）均静态加密。</p>
     </div>
     <div class="cp-tree" aria-hidden="true"><canvas class="kh-canvas" aria-hidden="true"></canvas></div>
     <div class="cp-groups">
       <div class="cp-group">
-        <h3>Code Snippets for Findings</h3>
-        <p>To display findings in the UI with surrounding context, Keygraph stores short code snippets associated with each issue:</p>
+        <h3>发现项的代码片段</h3>
+        <p>为在界面中带上下文展示发现项，Keygraph 会存储与每个问题关联的短代码片段：</p>
         <ul class="cp-lines">
-          <li>Snippets cover only the lines relevant to the finding plus a small surrounding window.</li>
-          <li>Snippets are stored encrypted at rest.</li>
-          <li>Snippets are scoped to the tenant and the specific finding; they are not used for any cross-tenant function.</li>
+          <li>片段仅覆盖与发现项相关的代码行及其少量上下文。</li>
+          <li>片段以加密形式静态存储。</li>
+          <li>片段仅限该租户与该发现项使用；不用于任何跨租户功能。</li>
         </ul>
       </div>
       <div class="cp-group">
-        <h3>Intermediate Analysis Artifacts</h3>
-        <p>Some scan engines emit intermediate artifacts (for example, dependency graphs, SBOM data, parsed configuration, and engine-specific working state) that are required to produce findings, deduplicate across runs, and support triage workflows.</p>
+        <h3>中间分析制品</h3>
+        <p>部分扫描引擎会产生中间制品（例如依赖图、SBOM 数据、解析后的配置，以及引擎专属的工作状态），用于产出发现项、跨运行去重并支持分诊流程。</p>
         <ul class="cp-lines">
-          <li>These artifacts are written to a tenant-isolated, encrypted-at-rest S3 bucket.</li>
-          <li>The full source tree is not part of these artifacts.</li>
-          <li>Retention is bounded by the tenant&rsquo;s data retention policy.</li>
+          <li>这些制品写入按租户隔离、静态加密的 S3 桶。</li>
+          <li>完整源代码树不在这些制品之列。</li>
+          <li>保留期限以租户的数据保留策略为上限。</li>
         </ul>
       </div>
       <div class="cp-group">
-        <h3>Code Remediation</h3>
-        <p>When Code Remediation is enabled, Keygraph stores diffs for files that are part of a proposed fix:</p>
+        <h3>代码修复</h3>
+        <p>启用代码修复后，Keygraph 会为建议修复涉及的文件存储 diff：</p>
         <ul class="cp-lines">
-          <li>Original code, limited to the files being modified.</li>
-          <li>Remediated code, the proposed replacement.</li>
-          <li>Files outside the fix scope are <strong>not</strong> retained.</li>
+          <li>原始代码，仅限被修改的文件。</li>
+          <li>修复后的代码，即建议的替换版本。</li>
+          <li>修复范围之外的文件<strong>不会</strong>保留。</li>
         </ul>
-        <p>This data is required to render diffs in the UI and to open pull requests against the source repository.</p>
+        <p>这些数据用于在界面中渲染 diff，以及向源仓库发起 PR。</p>
       </div>
       <div class="cp-group">
-        <h3>SAST Findings (AST)</h3>
-        <p>For each SAST finding, Keygraph stores an Abstract Syntax Tree (AST) representation of the relevant code region. The AST is used for:</p>
+        <h3>SAST 发现项（AST）</h3>
+        <p>对每个 SAST 发现项，Keygraph 会存储相关代码区域的抽象语法树（AST）。AST 用于：</p>
         <ul class="cp-lines">
-          <li>Finding deduplication across scans.</li>
-          <li>Taint flow visualization in the UI.</li>
+          <li>跨扫描的发现项去重。</li>
+          <li>在界面中可视化污点流。</li>
         </ul>
-        <p>ASTs are written to the same tenant-isolated, encrypted-at-rest S3 bucket used for intermediate analysis artifacts. Raw source files are not retained; only the AST fragment associated with the finding.</p>
+        <p>AST 写入与中间分析制品相同的按租户隔离、静态加密的 S3 桶。原始源文件不予保留；只保留与该发现项关联的 AST 片段。</p>
       </div>
       <div class="cp-group">
-        <h3>LLM Gateway Logs</h3>
-        <p>On Shannon Pro, model requests go through Keygraph&rsquo;s LLM gateway, which makes the calls under your own model key. The gateway keeps logs of those requests:</p>
+        <h3>LLM 网关日志</h3>
+        <p>在 Shannon Pro 上，模型请求经由 Keygraph 的 LLM 网关发出，由网关使用你自己的模型密钥发起调用。网关会记录这些请求的日志：</p>
         <ul class="cp-lines">
-          <li>Full prompts and responses. Prompts can include code from the repository being tested.</li>
-          <li>Request metadata: the model, token counts, cost, and latency.</li>
-          <li>Logs stay in your region and are deleted after 45 days.</li>
+          <li>完整提示词与响应。提示词可能包含被测仓库中的代码。</li>
+          <li>请求元数据：模型、token 数、成本与延迟。</li>
+          <li>日志保留在你所在区域，45 天后删除。</li>
         </ul>
-        <p>Self-hosted deployments do not send model requests through Keygraph&rsquo;s gateway.</p>
+        <p>自托管部署不经过 Keygraph 的网关发送模型请求。</p>
       </div>
       <div class="cp-group cp-all">
-        <h3>Encryption</h3>
-        <p>All retained code-derived data, including code snippets, intermediate artifacts, Code Remediation diffs, SAST ASTs, and any descriptive text that references code, is encrypted at rest. On Shannon Pro, stored files use AES-256 with regional key management service (KMS) keys in the US and EU, and sensitive finding data is also encrypted per organization. On self-hosted deployments, everything stays in your own AWS account, and setup creates the KMS key there. All integration and API traffic is encrypted in transit using TLS 1.2 or higher.</p>
+        <h3>加密</h3>
+        <p>所有留存的代码衍生数据——包括代码片段、中间制品、代码修复 diff、SAST AST，以及引用代码的文字描述——均静态加密。在 Shannon Pro 上，存储文件使用 AES-256，美国与欧盟区域各设区域密钥管理服务（KMS）密钥，敏感发现项数据另按组织加密。在自托管部署中，一切都在你自己的 AWS 账户内，配置时在该账户中创建 KMS 密钥。所有集成与 API 流量在传输中使用 TLS 1.2 或更高版本加密。</p>
       </div>
     </div>
   </div>
@@ -580,23 +580,23 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <section class="sx sx-summary">
   <div class="sx-in">
-    <h2 id="jump-summary">Summary</h2>
+    <h2 id="jump-summary">总结</h2>
     <div class="table-scroll">
       <table class="sx-compare cp-names">
-      <caption class="visually-hidden">Cloud compared with Self-Hosted deployment</caption>
+      <caption class="visually-hidden">云端与自托管部署对比</caption>
       <colgroup><col style="width: 51.4%"><col style="width: 25.7%"><col></colgroup>
       <thead>
-        <tr><th scope="col">Property</th><th scope="col">Cloud</th><th scope="col">Self-Hosted</th></tr>
+        <tr><th scope="col">属性</th><th scope="col">云端</th><th scope="col">自托管</th></tr>
       </thead>
       <tbody>
-        <tr><th scope="row">Full source tree stored</th><td data-l="Cloud">No</td><td data-l="Self-Hosted">No (customer controlled)</td></tr>
-        <tr><th scope="row">Code-derived data persisted</th><td data-l="Cloud">Snippets, intermediate artifacts, Code Remediation diffs, SAST ASTs (all encrypted), plus LLM gateway logs of prompts and responses, deleted after 45 days</td><td data-l="Self-Hosted">Customer controlled</td></tr>
-        <tr><th scope="row">Network egress</th><td data-l="Cloud">To Keygraph control plane only</td><td data-l="Self-Hosted">A local endpoint is required for offline use</td></tr>
-        <tr><th scope="row">Data residency</th><td data-l="Cloud">US or EU region</td><td data-l="Self-Hosted">Customer environment</td></tr>
-        <tr><th scope="row">Default integration scope</th><td data-l="Cloud">Read-only</td><td data-l="Self-Hosted">Read-only</td></tr>
-        <tr><th scope="row">Container lifecycle</th><td data-l="Cloud">Ephemeral, single-use per scan</td><td data-l="Self-Hosted">Ephemeral, single-use per scan</td></tr>
-        <tr><th scope="row">Encryption at rest</th><td data-l="Cloud">AES-256, regional KMS keys for stored files; sensitive finding data also encrypted per organization</td><td data-l="Self-Hosted">Stays in your AWS account; setup creates the KMS key there</td></tr>
-        <tr><th scope="row">Encryption in transit</th><td data-l="Cloud">TLS 1.2+</td><td data-l="Self-Hosted">TLS 1.2+</td></tr>
+        <tr><th scope="row">是否存储完整源代码树</th><td data-l="Cloud">否</td><td data-l="Self-Hosted">否（由客户控制）</td></tr>
+        <tr><th scope="row">持久化的代码衍生数据</th><td data-l="Cloud">代码片段、中间制品、代码修复 diff、SAST AST（均加密），外加提示词与响应的 LLM 网关日志（45 天后删除）</td><td data-l="Self-Hosted">由客户控制</td></tr>
+        <tr><th scope="row">网络出站</th><td data-l="Cloud">仅到 Keygraph 控制面</td><td data-l="Self-Hosted">离线使用需要本地端点</td></tr>
+        <tr><th scope="row">数据驻留</th><td data-l="Cloud">美国或欧盟区域</td><td data-l="Self-Hosted">客户环境</td></tr>
+        <tr><th scope="row">默认集成权限范围</th><td data-l="Cloud">只读</td><td data-l="Self-Hosted">只读</td></tr>
+        <tr><th scope="row">容器生命周期</th><td data-l="Cloud">临时、每次扫描一次性使用</td><td data-l="Self-Hosted">临时、每次扫描一次性使用</td></tr>
+        <tr><th scope="row">静态加密</th><td data-l="Cloud">AES-256，存储文件使用区域 KMS 密钥；敏感发现项数据另按组织加密</td><td data-l="Self-Hosted">保留在你的 AWS 账户内；配置时在该账户中创建 KMS 密钥</td></tr>
+        <tr><th scope="row">传输加密</th><td data-l="Cloud">TLS 1.2+</td><td data-l="Self-Hosted">TLS 1.2+</td></tr>
       </tbody>
     </table>
     </div>
@@ -606,15 +606,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <section class="sx sx-posture">
   <div class="sx-in">
-    <h2>Posture Statement</h2>
+    <h2>态势声明</h2>
     <div class="cp-lead">
-      <p class="sx-big">Source code should leave the customer&rsquo;s perimeter only when the whitebox pentest&rsquo;s source-informed analysis requires it, and for the shortest possible duration.</p>
-      <p>Where code-derived state must be retained to deliver a feature, the retained surface is narrow, encrypted at rest, scoped to the tenant and to the feature that requires it, and revocable.</p>
-      <p>On Shannon Pro, the LLM gateway&rsquo;s prompt and response logs are kept for 45 days and then deleted.</p>
+      <p class="sx-big">只有当白盒渗透测试基于源代码的分析确有需要时，源代码才应离开客户边界，且停留时间应尽可能短。</p>
+      <p>当某功能必须保留代码衍生状态时，留存面保持狭窄、静态加密、限定于所需租户与功能，并且可撤销。</p>
+      <p>在 Shannon Pro 上，LLM 网关的提示词与响应日志保留 45 天后删除。</p>
     </div>
     <div class="cp-desk">
-      <h3>Audit desk</h3>
-      <p>For audit-ready documentation supporting vendor security assessments and third-party risk reviews, including key management and incident response procedures, contact <a href="mailto:security@keygraph.io">security@keygraph.io</a>.</p>
+      <h3>审计支持</h3>
+      <p>如需可用于审计的文档（支持供应商安全评估与第三方风险审查，含密钥管理与事件响应流程），请联系 <a href="mailto:security@keygraph.io">security@keygraph.io</a>。</p>
     </div>
   </div>
 </section>
@@ -622,11 +622,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <section class="kc kc-lock">
   <canvas class="kh-canvas" aria-hidden="true"></canvas>
   <div class="kc-copy">
-    <h2>Ask how we<br> handle your code</h2>
-    <p class="kh-sub">Send security questions to <a href="mailto:security@keygraph.io">security@keygraph.io</a>, or talk to our team.</p>
+    <h2>了解我们如何<br> 处理你的代码</h2>
+    <p class="kh-sub">安全问题请发送至 <a href="mailto:security@keygraph.io">security@keygraph.io</a>，或与我们的团队交流。</p>
     <div class="p2-cta-row">
-      <a href="/contact" class="p2-btn p2-btn-primary">联系我们 us</a>
-      <a href="/subprocessors" class="p2-btn p2-btn-ghost">See subprocessors</a>
+      <a href="/contact" class="p2-btn p2-btn-primary">联系我们</a>
+      <a href="/subprocessors" class="p2-btn p2-btn-ghost">查看子处理者</a>
     </div>
   </div>
 </section>
