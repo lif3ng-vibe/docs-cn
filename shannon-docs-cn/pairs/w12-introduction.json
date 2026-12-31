@@ -1,0 +1,298 @@
+[
+ {
+  "s": "content=\"Introduction to Shannon\"",
+  "cn": "content=\"Shannon 简介\""
+ },
+ {
+  "s": "content=\"What Shannon is, why it exists, and how it approaches security testing.\"",
+  "cn": "content=\"Shannon 是什么、为何存在，以及它如何开展安全测试。\""
+ },
+ {
+  "s": " <a href=\"/docs/explanations/introduction/\" aria-current=\"page\" class=\"astro-3ii7xxms\"> <span class=\"astro-3ii7xxms\">Introduction</span>  </a> ",
+  "cn": " <a href=\"/docs/explanations/introduction/\" aria-current=\"page\" class=\"astro-3ii7xxms\"> <span class=\"astro-3ii7xxms\">简介</span>  </a> "
+ },
+ {
+  "s": "Why Shannon exists",
+  "cn": "Shannon 为何存在"
+ },
+ {
+  "s": "How Shannon works",
+  "cn": "Shannon 如何工作"
+ },
+ {
+  "s": "Introduction to Shannon",
+  "cn": "Shannon 简介"
+ },
+ {
+  "s": "aria-label=\"Note\"",
+  "cn": "aria-label=\"备注\""
+ },
+ {
+  "s": "Note",
+  "cn": "备注"
+ },
+ {
+  "s": "<a href=\"https://github.com/KeygraphHQ/shannon/discussions/439\">Shannon 3.0 is live</a>: deeper security code analysis, a rebuilt CLI, native CI/CD, PDF reports, and SARIF. These docs cover Shannon 3.x.",
+  "cn": "<a href=\"https://github.com/KeygraphHQ/shannon/discussions/439\">Shannon 3.0 已上线</a>：更深入的安全代码分析、重构的 CLI、原生 CI/CD、PDF 报告与 SARIF。本文档覆盖 Shannon 3.x。"
+ },
+ {
+  "s": "Shannon is an autonomous AI pentester developed by <a href=\"https://keygraph.io\">Keygraph</a>. It performs white-box security testing of web applications and their underlying APIs by combining source-code analysis with live exploitation.",
+  "cn": "Shannon 是由 <a href=\"https://keygraph.io\">Keygraph</a> 开发的自主 AI 渗透测试工具。它将源码分析与实际利用相结合，对 Web 应用程序及其底层 API 执行白盒安全测试。"
+ },
+ {
+  "s": "Shannon analyzes your web application’s source code to identify potential attack vectors, then uses browser automation and command-line tools to execute real exploits against the running application and its APIs. Only vulnerabilities with a working proof-of-concept are included in the final report.",
+  "cn": "Shannon 分析你的 Web 应用程序的源码以识别潜在攻击向量，然后使用浏览器自动化与命令行工具，对运行中的应用程序及其 API 执行真实的漏洞利用。只有具备可运行概念验证（PoC）的漏洞才会进入最终报告。"
+ },
+ {
+  "s": "<strong>Shannon 开源版</strong>, documented here, is the open-source pentester you run yourself. Keygraph’s commercial editions, <a href=\"https://keygraph.io/pricing\">Shannon Pro and Shannon 企业版</a>, are powered by an enhanced, enterprise-grade version of the Shannon engine. See <a href=\"/docs/explanations/editions/\">Editions</a> for how they compare.",
+  "cn": "<strong>Shannon 开源版</strong>（即本文档所记录的版本）是你自行运行的开源渗透测试工具。Keygraph 的商业版本——<a href=\"https://keygraph.io/pricing\">Shannon Pro 与 Shannon Enterprise</a>——由 Shannon 引擎的企业级增强版本驱动。两者对比参见<a href=\"/docs/explanations/editions/\">版本</a>。"
+ },
+ {
+  "s": "Section titled “Why Shannon exists”",
+  "cn": "小节 “Shannon 为何存在”"
+ },
+ {
+  "s": "Thanks to tools like Claude Code and Cursor, your team ships code non-stop. Most teams still pentest once a year. Between tests, vulnerabilities can ship to production and sit there unnoticed.",
+  "cn": "多亏了 Claude Code 与 Cursor 这类工具，你的团队在不间断地发布代码，而大多数团队仍然一年只做一次渗透测试。在两次测试之间，漏洞可能随代码进入生产环境，长期无人察觉。"
+ },
+ {
+  "s": "Shannon closes that gap by providing on-demand, automated penetration testing that can run against every build or release.",
+  "cn": "Shannon 提供可按需运行的自动化渗透测试，可以对每一次构建或发布运行，从而弥合这一空档。"
+ },
+ {
+  "s": "Not a replacement for human pentesters",
+  "cn": "并非取代人类渗透测试专家"
+ },
+ {
+  "s": "Section titled “Not a replacement for human pentesters”",
+  "cn": "小节 “并非取代人类渗透测试专家”"
+ },
+ {
+  "s": "Shannon is built to work alongside expert pentesters and red teamers, not replace them. Great pentesters understand the business, chain attacks in ways nobody anticipated, and bring judgment that current models can’t match.",
+  "cn": "Shannon 的设计是与专家渗透测试人员及红队成员协同工作，而非取代他们。优秀的渗透测试人员理解业务，能以无人预料到的方式串联攻击，并具备当前模型无法企及的判断力。"
+ },
+ {
+  "s": "Shannon solves a different problem: there is far more software to test than security teams have time to cover. It shifts pentesting left into the software development lifecycle, so you can run exploitation-backed tests against staging environments and releases at the cadence they ship, and save expert human time for the risks that need someone who knows the organization.",
+  "cn": "Shannon 解决的是另一个问题：需要测试的软件远多于安全团队有时间覆盖的数量。它把渗透测试左移进软件开发生命周期，让你能按预发布环境与发布的节奏对它们运行有漏洞利用支撑的测试，把专家人力留给那些需要真正了解组织的人来处置的风险。"
+ },
+ {
+  "s": "Why “Shannon”?",
+  "cn": "为什么叫 “Shannon”？"
+ },
+ {
+  "s": "Section titled “Why “Shannon”?”",
+  "cn": "小节 “为什么叫 “Shannon”？”"
+ },
+ {
+  "s": "It’s named after Claude Shannon, the father of information theory. Pentesting is an information problem: every probe reduces uncertainty about a system’s state, and the best tools maximize the signal gained from every request.",
+  "cn": "它以信息论之父 Claude Shannon 的名字命名。渗透测试是一个信息问题：每一次探测都会降低对系统状态的不确定性，而最好的工具能把从每个请求中获得的信号最大化。"
+ },
+ {
+  "s": "Section titled “How Shannon works”",
+  "cn": "小节 “Shannon 如何工作”"
+ },
+ {
+  "s": "Shannon combines multi-stage security code analysis with live reconnaissance and exploitation. Each scan flows through six stages:",
+  "cn": "Shannon 将多阶段安全代码分析与实时侦察和漏洞利用相结合。每次扫描会流经六个阶段："
+ },
+ {
+  "s": "<strong>Recon and vulnerability analysis</strong> explore the running application, tie runtime behavior back to the source, and run specialized agents for Injection, XSS, SSRF, Authentication, and Authorization.",
+  "cn": "<strong>侦察与漏洞分析</strong>探查运行中的应用程序，把运行时行为关联回源码，并运行针对注入、XSS、SSRF、认证与授权的专项智能体。"
+ },
+ {
+  "s": "<strong>Finding reconciliation</strong> merges both streams, removes duplicates, and builds one exploitation queue.",
+  "cn": "<strong>发现项调和</strong>合并两路结果、去除重复，并构建一个统一的漏洞利用队列。"
+ },
+ {
+  "s": "<strong>Exploitation agents</strong>, including a sixth agent for findings outside the five classes, attempt real proof-of-concept attacks.",
+  "cn": "<strong>漏洞利用智能体</strong>发起真实的概念验证攻击，其中包括一个处理这五类之外发现项的第六个智能体。"
+ },
+ {
+  "s": "<strong>Validation</strong> discards every candidate Shannon cannot demonstrate.",
+  "cn": "<strong>验证</strong>会丢弃 Shannon 无法证实的每一个候选发现项。"
+ },
+ {
+  "s": "<strong>Reporting</strong> produces PDF and Markdown reports with the evidence attached, plus JSON and SARIF.",
+  "cn": "<strong>报告</strong>生成附带证据的 PDF 与 Markdown 报告，另外还有 JSON 与 SARIF。"
+ },
+ {
+  "s": "Shannon&#39;s scan workflow",
+  "cn": "Shannon 的扫描工作流"
+ },
+ {
+  "s": "Only live-validated vulnerabilities become Shannon pentest findings or count toward CI/CD severity gates.",
+  "cn": "只有经实时验证的漏洞才会成为 Shannon 渗透测试的发现项，或计入 CI/CD 严重度门槛。"
+ },
+ {
+  "s": "Each scan runs in an ephemeral Docker container with its own isolated workspace, so runs never share state.",
+  "cn": "每次扫描都在一个带独立隔离工作区的一次性 Docker 容器中运行，因此各次运行之间从不共享状态。"
+ },
+ {
+  "s": "What you see while it runs",
+  "cn": "运行时你会看到什么"
+ },
+ {
+  "s": "Section titled “What you see while it runs”",
+  "cn": "小节 “运行时你会看到什么”"
+ },
+ {
+  "s": "Key capabilities",
+  "cn": "核心能力"
+ },
+ {
+  "s": "Section titled “Key capabilities”",
+  "cn": "小节 “核心能力”"
+ },
+ {
+  "s": "<strong>Proof-by-exploitation reports</strong>: validated findings with reproducible proof-of-concept steps instead of speculative warnings.",
+  "cn": "<strong>以利用为证的报告</strong>：已验证的发现项附带可复现的概念验证步骤，而不是猜测性警告。"
+ },
+ {
+  "s": "<strong>White-box attack planning</strong>: source-code analysis guides dynamic testing toward realistic attack paths.",
+  "cn": "<strong>白盒攻击规划</strong>：源码分析引导动态测试走向真实可行的攻击路径。"
+ },
+ {
+  "s": "<strong>Autonomous execution</strong>: reconnaissance, vulnerability analysis, exploitation, and report generation launch from a single command.",
+  "cn": "<strong>自主执行</strong>：侦察、漏洞分析、漏洞利用与报告生成由一条命令启动。"
+ },
+ {
+  "s": "<strong>Authenticated testing</strong>: configuration files can describe login flows (including TOTP and email-based login), test credentials, focus areas, and rules of engagement.",
+  "cn": "<strong>认证测试</strong>：配置文件可以描述登录流程（包括 TOTP 与基于电子邮件的登录）、测试凭据、重点关注区域与交战规则。"
+ },
+ {
+  "s": "<strong>OWASP-focused coverage</strong>: targets exploitable Injection, XSS, SSRF, Broken Authentication, and Broken Authorization issues.",
+  "cn": "<strong>聚焦 OWASP 的覆盖面</strong>：针对可利用的注入、XSS、SSRF、认证失效与授权失效问题。"
+ },
+ {
+  "s": "<strong>Resumable workspaces</strong>: resume interrupted runs without re-running completed agents.",
+  "cn": "<strong>可恢复的工作区</strong>：恢复中断的运行，无需重跑已完成的智能体。"
+ },
+ {
+  "s": "<strong>Live terminal experience</strong>: simplifies scan setup and shows agent progress and results without exposing orchestration logs.",
+  "cn": "<strong>实时终端体验</strong>：简化扫描设置，展示智能体进度与结果，而不暴露编排日志。"
+ },
+ {
+  "s": "<strong>Multi-format reports</strong>: PDF and Markdown reports plus JSON and SARIF 2.1.0 (SARIF on by default for exploit runs). SARIF also lists findings Shannon couldn’t exploit, each marked with its status.",
+  "cn": "<strong>多格式报告</strong>：PDF 与 Markdown 报告，外加 JSON 与 SARIF 2.1.0（漏洞利用运行默认输出 SARIF）。SARIF 也会列出 Shannon 未能利用的发现项，并逐一标注状态。"
+ },
+ {
+  "s": "<strong>Provider-agnostic and BYOK</strong>: Anthropic, OpenAI, xAI (Grok through AWS Bedrock or Azure for now), AWS Bedrock, compatible gateways, and <a href=\"/docs/how-to/ai-providers/#local-and-self-hosted-models\">local models</a> served through Ollama, vLLM, or LM Studio.",
+  "cn": "<strong>提供方无关且自带密钥（BYOK）</strong>：Anthropic、OpenAI、xAI（目前 Grok 经由 AWS Bedrock 或 Azure 提供）、AWS Bedrock、兼容网关，以及通过 Ollama、vLLM 或 LM Studio 服务的<a href=\"/docs/how-to/ai-providers/#local-and-self-hosted-models\">本地模型</a>。"
+ },
+ {
+  "s": "<strong>Private by design</strong>: runs in your infrastructure, stores results locally, and sends model requests directly to your chosen endpoint. A local endpoint keeps data inside your environment.",
+  "cn": "<strong>隐私即设计</strong>：在你的基础设施中运行、把结果存储在本地，并将模型请求直接发送到你选择的端点。使用本地端点可让数据留在你的环境之内。"
+ },
+ {
+  "s": "<strong>安全 code analysis</strong>: optional multi-stage code analysis that feeds exploitation candidates into the pentest.",
+  "cn": "<strong>安全代码分析</strong>：可选的多阶段代码分析，向渗透测试供给漏洞利用候选。"
+ },
+ {
+  "s": "Shannon in action",
+  "cn": "Shannon 实战"
+ },
+ {
+  "s": "Section titled “Shannon in action”",
+  "cn": "小节 “Shannon 实战”"
+ },
+ {
+  "s": "These reports are from Shannon 3.0 scans of Photoview 2.4.0, an open-source, self-hosted photo management application. Keygraph ran Shannon against it with three models and published the reports and SARIF logs.",
+  "cn": "以下报告来自 Shannon 3.0 对 Photoview 2.4.0 的扫描，Photoview 是一个开源的自托管照片管理应用。Keygraph 用三个模型对它运行了 Shannon，并发布了报告与 SARIF 日志。"
+ },
+ {
+  "s": "Model",
+  "cn": "Model"
+ },
+ {
+  "s": "Token cost",
+  "cn": "Token 成本"
+ },
+ {
+  "s": "Verified findings",
+  "cn": "已验证发现项"
+ },
+ {
+  "s": "Report",
+  "cn": "Report"
+ },
+ {
+  "s": "23 (plus 1 false positive)",
+  "cn": "23（另有 1 个误报）"
+ },
+ {
+  "s": "All three runs found the critical pre-auth SQL injection (CVSS 9.8) that Photoview later patched, and the Opus 5 run caught 6 of the 7 vulnerabilities Photoview patched after 2.4.0. Every model caught the most urgent issue, while stronger models caught more of the subtler, higher-severity ones, which supports running a lower-cost model for frequent scans and a frontier model for periodic deeper assessments. Token cost is what a run consumed on a model key, not a product price. The reports and SARIF logs are in the <a href=\"https://github.com/KeygraphHQ/shannon/tree/main/benchmark\">benchmark folder on GitHub</a>.",
+  "cn": "三次运行都发现了 Photoview 后来修复的那个严重的预认证 SQL 注入（CVSS 9.8）；Opus 5 那次运行还抓住了 Photoview 在 2.4.0 之后修复的 7 个漏洞中的 6 个。每个模型都抓住了最紧迫的问题，而更强的模型抓住了更多更隐蔽、严重度更高的问题——这也印证了一种做法：用较低成本的模型做高频扫描，用前沿模型做周期性的深度评估。Token 成本是一次运行在某个模型密钥上的消耗量，不是产品价格。报告与 SARIF 日志位于<a href=\"https://github.com/KeygraphHQ/shannon/tree/main/benchmark\">GitHub 上的 benchmark 文件夹</a>。"
+ },
+ {
+  "s": "Older sample reports, added in the first commit of Shannon’s repository in October 2025 and produced by the engine of that time, against intentionally vulnerable applications. Their counts are not comparable with runs of the current release:",
+  "cn": "更早的示例报告：2025 年 10 月随 Shannon 仓库的首次提交加入，由当时的引擎对故意留有漏洞的应用程序生成。其数量与当前版本的运行结果不具可比性："
+ },
+ {
+  "s": "Target",
+  "cn": "Target"
+ },
+ {
+  "s": "Summary",
+  "cn": "摘要"
+ },
+ {
+  "s": "September 2025 assessment: 20+ vulnerabilities, including authentication bypass, SQL injection, IDOR, and SSRF.",
+  "cn": "2025 年 9 月评估：20+ 个漏洞，包括认证绕过、SQL 注入、IDOR 与 SSRF。"
+ },
+ {
+  "s": "~15 critical and high-severity API findings, including command injection, auth bypass, and mass assignment.",
+  "cn": "约 15 个严重与高危 API 发现项，包括命令注入、认证绕过与批量赋值。"
+ },
+ {
+  "s": "15+ critical and high-severity findings across JWT, injection, SSRF, and API authorization paths.",
+  "cn": "15+ 个严重与高危发现项，覆盖 JWT、注入、SSRF 与 API 授权路径。"
+ },
+ {
+  "s": "Before you begin",
+  "cn": "开始之前"
+ },
+ {
+  "s": "Section titled “Before you begin”",
+  "cn": "小节 “开始之前”"
+ },
+ {
+  "s": "Shannon actively executes exploits. Run it only against applications and environments you own or have explicit written authorization to test, and never against production systems. Read <a href=\"/docs/explanations/safety/\">Safety &#x26; Limitations</a> before your first run.",
+  "cn": "Shannon 会实际执行漏洞利用。请只对你拥有、或已获得明确书面授权的应用程序与环境运行它，切勿对生产系统运行。首次运行前请阅读<a href=\"/docs/explanations/safety/\">安全与局限</a>。"
+ },
+ {
+  "s": "Next steps",
+  "cn": "下一步"
+ },
+ {
+  "s": "Section titled “Next steps”",
+  "cn": "小节 “下一步”"
+ },
+ {
+  "s": "Continue to the <a href=\"/docs/tutorials/quick-start/\">Quick Start</a> to run your first pentest.",
+  "cn": "继续前往<a href=\"/docs/tutorials/quick-start/\">快速开始</a>，运行你的第一次渗透测试。"
+ },
+ {
+  "s": "Introduction to Shannon | Shannon 文档",
+  "cn": "Shannon 简介（汉化版）| Shannon 文档"
+ },
+ {
+  "s": "<strong>安全 code analysis</strong> (optional, ",
+  "cn": "<strong>安全代码分析</strong>（可选，"
+ },
+ {
+  "s": ") runs alongside them, mapping architecture, trust boundaries, data flows, and high-risk assets.",
+  "cn": "）与它们并行运行，梳理架构、信任边界、数据流与高风险资产。"
+ },
+ {
+  "s": " shows each scan’s progress as a phase list: <strong>Authentication</strong> (login validation, shown as skipped when no login is configured), <strong>Pre-Recon</strong>, <strong>Recon</strong>, <strong>Vulnerability Analysis</strong>, <strong>Exploitation</strong>, and <strong>Reporting</strong>. 安全 code analysis and finding reconciliation appear as detail rows under the phase they feed.",
+  "cn": " 以阶段列表的形式显示每次扫描的进度：<strong>认证</strong>（登录验证，未配置登录时显示为已跳过）、<strong>预侦察</strong>、<strong>侦察</strong>、<strong>漏洞分析</strong>、<strong>漏洞利用</strong>与<strong>报告</strong>。安全代码分析与发现项调和会作为明细行显示在它们所支撑的阶段之下。"
+ },
+ {
+  "s": "<strong>Native CI/CD integrations</strong>: the official <a href=\"/docs/how-to/ci-cd/\">GitHub Action (",
+  "cn": "<strong>原生 CI/CD 集成</strong>：官方的 <a href=\"/docs/how-to/ci-cd/\">GitHub Action（"
+ },
+ {
+  "s": ") and GitLab CI/CD component</a> run pull-request, release, and scheduled pentests, and can fail a pipeline only on exploited findings at or above a severity you set.",
+  "cn": "）与 GitLab CI/CD 组件</a>运行拉取请求、发布与定时渗透测试，并且只在达到你所设严重度及以上的已利用发现项上让流水线失败。"
+ }
+]
