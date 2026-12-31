@@ -1,6 +1,6 @@
 // trending-scan 纯函数库：trending HTML 解析（零依赖）/ 实体解码 / sites.json 仓库对账 /
-// zh 证据判定（树路径 + 简介/homepage 中文信号）/ 文档形态探测（引擎特征文件）/ 评论锚点
-// 生成与解析（每日/每仓/周度）/ 连续上榜天数统计 / 每日报告与月度 issue 正文渲染 /
+// zh 证据判定（树路径 + 简介/homepage 中文信号 + 站点内容级探测）/ 文档形态探测（引擎特征文件）/
+// 评论锚点生成与解析（每日/每仓/周度）/ 连续上榜天数统计 / 每日报告与月度 issue 正文渲染 /
 // Search API 兜底结果映射 / 周度候选挑选。CLI 主脚本见 trending-scan.mjs，单测见同名 .test.mjs。
 //
 // 四档判定口径（与月度 issue 正文说明一致）：
@@ -237,6 +237,154 @@ export const DOC_FORM_LABEL = {
   none: '仓库内无文档形态',
 };
 
+// ---------- 站点级中文探测（issue #43 修订：文档在独立站点上、源码不在仓库的形态——
+// firecrawl 实录：仓库树无 zh 路径、homepage=firecrawl.dev 不带 zh 段，但 docs.firecrawl.dev 有 /zh） ----------
+const ZH_LANG_RE = /^(?:zh|cn)(?:[-_](?:cn|hans|hant|tw|hk|mo|sg))?$/i;
+// 页面链接里的 zh 语言段：/zh、/zh-CN、/zh-cn、/zh_Hans、/zh-tw…
+const ZH_HREF_RE = /(?:^|\/)(?:zh|zh[-_](?:cn|hans|hant|tw|hk|mo|sg))(?:\/|$)/i;
+
+function absoluteUrl(raw, baseUrl) {
+  try {
+    const u = new URL(raw, baseUrl);
+    return u.origin + u.pathname.replace(/\/+$/, '') + u.search;
+  } catch {
+    return null;
+  }
+}
+
+function tagAttrs(tag) {
+  const attrs = {};
+  for (const m of tag.matchAll(/([a-zA-Z-]+)\s*=\s*"([^"]*)"/g)) attrs[m[1].toLowerCase()] = m[2];
+  for (const m of tag.matchAll(/([a-zA-Z-]+)\s*=\s*'([^']*)'/g)) attrs[m[1].toLowerCase()] = attrs[m[1].toLowerCase()] ?? m[2];
+  return attrs;
+}
+
+// hreflang alternate（语言协商标准信号）：hreflang 为 zh*/cn* 的 <link rel="alternate">。
+// 属性顺序无关（按标签整体解析），相对 URL 归一。返回 [{hreflang, url}]（去重，≤5 条）
+export function extractHreflangZh(html, baseUrl) {
+  const out = [];
+  const seen = new Set();
+  for (const m of String(html ?? '').matchAll(/<link\b[^>]*>/gi)) {
+    const a = tagAttrs(m[0]);
+    if ((a.rel ?? '').toLowerCase() !== 'alternate' || !a.hreflang || !a.href) continue;
+    // RSS/atom 喂源也带 hreflang+alternate，但不是文档页，跳过省一次无谓抓取
+    if (/rss|atom/i.test(a.type ?? '')) continue;
+    if (!ZH_LANG_RE.test(a.hreflang)) continue;
+    const url = absoluteUrl(a.href, baseUrl);
+    if (url && !seen.has(url)) {
+      seen.add(url);
+      out.push({ hreflang: a.hreflang, url });
+    }
+    if (out.length >= 5) break;
+  }
+  return out;
+}
+
+// <html lang="zh-CN">（入口页直接是中文的形态）
+export function htmlLangOf(html) {
+  const m = /<html\b[^>]*\blang\s*=\s*["']([^"']+)["']/i.exec(String(html ?? ''));
+  return m ? m[1].trim() : null;
+}
+
+// 页面里 zh 语言段的链接（语言切换器/导航）：归一去重，≤5 条
+export function extractZhLinks(html, baseUrl) {
+  const out = [];
+  const seen = new Set();
+  for (const m of String(html ?? '').matchAll(/<a\b[^>]*\bhref\s*=\s*["']([^"']+)["'][^>]*>/gi)) {
+    const url = absoluteUrl(m[1], baseUrl);
+    if (!url) continue;
+    let path;
+    try {
+      path = new URL(url).pathname;
+    } catch {
+      continue;
+    }
+    if (!ZH_HREF_RE.test(path) || seen.has(url)) continue;
+    seen.add(url);
+    out.push(url);
+    if (out.length >= 5) break;
+  }
+  return out;
+}
+
+// Markdown 版 zh 链接提取（raw README 探测用）：[text](url) 与裸 URL 两种形态。
+// 松扫只产候选，后续都要抓页面内容确证，误报只多一次 GET，无害
+export function extractZhLinksFromMarkdown(md, baseUrl) {
+  const text = String(md ?? '');
+  const htmlish = text.replace(/\[[^\]]*\]\(([^)\s]+)[^)]*\)/g, '<a href="$1"></a>');
+  const out = extractZhLinks(htmlish, baseUrl);
+  const seen = new Set(out);
+  for (const m of text.matchAll(/https?:\/\/[^\s)"'<>]+/g)) {
+    const url = absoluteUrl(m[0], baseUrl);
+    if (!url || seen.has(url)) continue;
+    let path;
+    try {
+      path = new URL(url).pathname;
+    } catch {
+      continue;
+    }
+    if (!ZH_HREF_RE.test(path)) continue;
+    seen.add(url);
+    out.push(url);
+    if (out.length >= 5) break;
+  }
+  return out;
+}
+
+// docs 站发现：homepage HTML 里的 docs 子域或 /docs 路径（限同注册域，防外站误抓）。≤3 条
+export function extractDocsUrls(html, baseUrl) {
+  const out = [];
+  const seen = new Set();
+  let baseHost;
+  try {
+    baseHost = new URL(baseUrl).hostname;
+  } catch {
+    return out;
+  }
+  const registrable = baseHost.split('.').slice(-2).join('.');
+  for (const m of String(html ?? '').matchAll(/(?:href|content|src)\s*=\s*["'](https?:\/\/[^"'\s]+)["']/gi)) {
+    let u;
+    try {
+      u = new URL(m[1]);
+    } catch {
+      continue;
+    }
+    if (!u.hostname.endsWith(registrable)) continue;
+    const isDocsSub = u.hostname === `docs.${registrable}` || u.hostname.endsWith(`.docs.${registrable}`);
+    const isDocsPath = u.hostname === baseHost && /^\/docs(?:\/|$)/i.test(u.pathname);
+    if (!isDocsSub && !isDocsPath) continue;
+    const norm = u.origin + u.pathname.replace(/\/+$/, '');
+    if (seen.has(norm)) continue;
+    seen.add(norm);
+    out.push(norm);
+    if (out.length >= 3) break;
+  }
+  return out;
+}
+
+// CJK 密度：中文字符占比与绝对数（文档页有大量代码/导航拉低占比，firecrawl 实测 2.3%）
+export function cjkDensity(text) {
+  const clean = String(text ?? '').replace(/\s+/g, '');
+  const total = clean.length;
+  let cjk = 0;
+  for (const ch of clean) {
+    const c = ch.codePointAt(0);
+    if ((c >= 0x3400 && c <= 0x9fff) || (c >= 0xf900 && c <= 0xfaff)) cjk += 1;
+  }
+  return { count: cjk, ratio: total ? cjk / total : 0 };
+}
+
+// zh 页确证：html lang=zh*（强）或 CJK 绝对数 ≥200 且占比 ≥2%（内容信号，阈值按 firecrawl 实测校准）。
+// 仅存在 /zh 链接不算（可能是占位死链），必须抓到页面本体确认
+export function confirmZhPage(html) {
+  const lang = htmlLangOf(html);
+  if (lang && /^zh(?:[-_]|$)/i.test(lang)) return { confirmed: true, signal: `lang=${lang}` };
+  const text = String(html ?? '').replace(/<script\b[\s\S]*?<\/script>/gi, ' ').replace(/<style\b[\s\S]*?<\/style>/gi, ' ');
+  const { count, ratio } = cjkDensity(text.replace(/<[^>]*>/g, ' '));
+  if (count >= 200 && ratio >= 0.02) return { confirmed: true, signal: `CJK ${count} 字（占比 ${(ratio * 100).toFixed(1)}%）` };
+  return { confirmed: false, signal: lang ? `lang=${lang}` : `CJK ${count} 字（占比 ${(ratio * 100).toFixed(1)}%）` };
+}
+
 // ---------- 日期 / 锚点 ----------
 // UTC 日期（扫描按 UTC 口径，与 Actions run 日期一致）
 export function utcToday(d = new Date()) {
@@ -354,7 +502,7 @@ export function renderIssueBody(month) {
     '',
     '**判定口径**：',
     '- ✅ **本库已收录**：仓库命中本库 `sites.json` 的 `repo` 字段（含 EN 镜像与 `-mirror` 站）——已有中文文档',
-    '- 🟡 **上游自带中文**：仓库树存在 zh 文档路径（`README.zh-CN.md`、`docs/zh*`、`i18n/zh*`、`locales/zh*` 等），或简介 / homepage 呈中文信号（附证据）',
+    '- 🟡 **上游自带中文**：仓库树存在 zh 文档路径（`README.zh-CN.md`、`docs/zh*`、`i18n/zh*`、`locales/zh*` 等）；或简介 / homepage 呈中文信号；或**站点级探测**命中——homepage / docs 子域的 `hreflang` 中文候选 / 语言切换 `/zh` 链接 / raw README 中文站直链，抓页面本体确证（`lang=zh*` 或 CJK ≥200 字且占比 ≥2%）后认定（文档在独立站点、源码不在仓库的形态，如 docs.firecrawl.dev/zh）',
     '- ⚪ **未确定**：git 树截断（>10 万条目）或 API 失败，无从判断——需人工复核',
     '- 🔴 **无中文文档且未收录**：以上全部不命中——本库收录候选（每周一 Claude 周度评估在评论区给出推荐榜）',
     '',
