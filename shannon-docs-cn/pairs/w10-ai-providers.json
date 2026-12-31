@@ -1,0 +1,706 @@
+[
+ {
+  "s": "AI Providers | Shannon 文档",
+  "cn": "AI 提供方（汉化版）| Shannon 文档"
+ },
+ {
+  "s": "content=\"AI Providers\"",
+  "cn": "content=\"AI 提供方\""
+ },
+ {
+  "s": "content=\"Configure Anthropic, OpenAI, xAI, AWS Bedrock, any Pi-catalogue provider, a custom LLM gateway, or a local model.\"",
+  "cn": "content=\"配置 Anthropic、OpenAI、xAI、AWS Bedrock、Pi 目录中的任意提供方、自定义 LLM 网关或本地模型。\""
+ },
+ {
+  "s": "AI Providers",
+  "cn": "AI 提供方"
+ },
+ {
+  "s": "Shannon is provider-agnostic, and you always bring your own key. One setting, ",
+  "cn": "Shannon 不绑定任何提供方，而且你始终自带密钥。一个设置项 "
+ },
+ {
+  "s": ", picks the provider and model for the whole scan. Anthropic, OpenAI, xAI, and AWS Bedrock are built in. xAI’s own API currently declines security workloads, so run Grok models through AWS Bedrock or Azure for now. Any other provider in the Pi harness catalogue works with a single API key, a custom base URL routes any provider through a proxy or LLM gateway, and local models served by Ollama, vLLM, or LM Studio run through a custom model configuration. The default model is ",
+  "cn": " 就能为整场扫描选定提供方与模型。Anthropic、OpenAI、xAI 与 AWS Bedrock 内置支持。xAI 自己的 API 目前会拒绝安全类工作负载，所以现阶段请通过 AWS Bedrock 或 Azure 运行 Grok 模型。Pi 测试架目录中的任何其他提供方都只需要一个 API key 即可使用；自定义 base URL 可以把任意提供方路由到代理或 LLM 网关；由 Ollama、vLLM 或 LM Studio 提供的本地模型则通过自定义模型配置运行。默认模型是 "
+ },
+ {
+  "s": ". With Shannon, Keygraph never proxies your model traffic.",
+  "cn": "。使用 Shannon 时，Keygraph 绝不经手代理你的模型流量。"
+ },
+ {
+  "s": "Each provider can be configured through the interactive ",
+  "cn": "每种提供方都可以通过交互式的 "
+ },
+ {
+  "s": " wizard (",
+  "cn": " 向导（"
+ },
+ {
+  "s": " mode) or by supplying environment variables directly. In source-build mode, the same variables can live in a ",
+  "cn": " 模式）配置，或直接提供环境变量。在源码构建模式下，同样的变量也可以放在 "
+ },
+ {
+  "s": " file. Pick a tab. Your choice is remembered across the site.",
+  "cn": " 文件里。选一个标签页，你的选择会被全站记住。"
+ },
+ {
+  "s": "Section titled “Choosing a model”",
+  "cn": "小节 “选择模型”"
+ },
+ {
+  "s": "Choosing a model",
+  "cn": "选择模型"
+ },
+ {
+  "s": "One model runs the entire scan. Set ",
+  "cn": "整场扫描只用一个模型。设置 "
+ },
+ {
+  "s": ". If it is unset, Shannon uses ",
+  "cn": "。如果未设置，Shannon 使用 "
+ },
+ {
+  "s": "Suggested model IDs (the setup wizard offers these, best first):",
+  "cn": "建议的模型 ID（setup 向导会按从优到劣给出这些）："
+ },
+ {
+  "s": "Provider",
+  "cn": "提供方"
+ },
+ {
+  "s": "Suggested model IDs",
+  "cn": "建议的模型 ID"
+ },
+ {
+  "s": " (declined by xAI’s API for now, see ",
+  "cn": "（xAI 的 API 暂时会拒绝它，见 "
+ },
+ {
+  "s": ">Cyber safeguards</a>",
+  "cn": ">Cyber 防护措施</a>"
+ },
+ {
+  "s": "The wizard also takes a typed model ID, and ",
+  "cn": "向导也接受手输的模型 ID，而且 "
+ },
+ {
+  "s": " accepts any model in the provider’s catalogue. The older ",
+  "cn": " 接受该提供方目录中的任何模型。较早的 "
+ },
+ {
+  "s": " variables no longer do anything.",
+  "cn": " 变量已不再生效。"
+ },
+ {
+  "s": "Shannon refreshes the model catalogue over the network at scan start, so a newly released model on a catalogue provider resolves without upgrading Shannon. The refresh is bounded and falls back to the built-in catalogue if it times out.",
+  "cn": "Shannon 会在扫描开始时通过网络刷新模型目录，所以目录类提供方上新发布的模型无需升级 Shannon 即可解析。刷新有边界且带超时，超时会回退到内置目录。"
+ },
+ {
+  "s": "Section titled “Cyber safeguards (do this before your first scan)”",
+  "cn": "小节 “Cyber 防护措施（首次扫描前完成）”"
+ },
+ {
+  "s": "Cyber safeguards (do this before your first scan)",
+  "cn": "Cyber 防护措施（首次扫描前完成）"
+ },
+ {
+  "s": "Anthropic and OpenAI both apply real-time safeguards to security workloads, and a Shannon scan is one. If a safeguard engages mid-run, the model can refuse and the scan stops partway through rather than at the start. Review each vendor’s guidance and complete the verification or enrollment they ask of legitimate security testers before you run Shannon:",
+  "cn": "Anthropic 与 OpenAI 都会对安全类工作负载施加实时防护，Shannon 扫描正属此类。如果防护在运行中途介入，模型可能拒绝请求，扫描会在中途而不是开始时停下。运行 Shannon 之前，请查阅各厂商的指引，并完成它们对合法安全测试者要求的验证或注册："
+ },
+ {
+  "s": "Anthropic: <a href=\"https://support.claude.com/en/articles/14604842-real-time-cyber-safeguards-on-claude-opus-and-sonnet\">Real-time cyber safeguards on Claude Opus and Sonnet</a>",
+  "cn": "Anthropic：<a href=\"https://support.claude.com/en/articles/14604842-real-time-cyber-safeguards-on-claude-opus-and-sonnet\">Claude Opus 与 Sonnet 的实时 cyber 防护</a>"
+ },
+ {
+  "s": "OpenAI: <a href=\"https://chatgpt.com/cyber\">Cyber</a>",
+  "cn": "OpenAI：<a href=\"https://chatgpt.com/cyber\">Cyber</a>"
+ },
+ {
+  "s": "This applies to the Anthropic and OpenAI providers, including when either is reached through an LLM gateway. Bedrock serves Claude models and is subject to Anthropic’s safeguards as well.",
+  "cn": "这适用于 Anthropic 与 OpenAI 提供方，包括通过 LLM 网关访问它们的情形。Bedrock 承载 Claude 模型，同样受 Anthropic 防护约束。"
+ },
+ {
+  "s": "xAI’s own API has recently started refusing security workloads, and xAI has no verification program to apply for. Shannon checks for this before every scan and stops with ",
+  "cn": "xAI 自己的 API 最近开始拒绝安全类工作负载，而且 xAI 没有可申请的验证计划。Shannon 在每次扫描前都会检查这一点，当 xAI 拒绝时会停止并报错 "
+ },
+ {
+  "s": " when xAI declines. For now, run Grok models through AWS Bedrock or Azure, or use another provider.",
+  "cn": "。现阶段请通过 AWS Bedrock 或 Azure 运行 Grok 模型，或改用其他提供方。"
+ },
+ {
+  "s": "To confirm your model is ready before committing to a full scan, add ",
+  "cn": "要在投入完整扫描前确认你的模型已就绪，请给 "
+ },
+ {
+  "s": "The run performs Shannon’s preflight checks, including one real request to your model, then a cyber-access check, then stops. For Anthropic and xAI, the check sends one security-style request that fails if the provider declines it. For OpenAI and Codex models, it confirms your organization’s cyber access through OpenAI’s access programs (",
+  "cn": "这次运行会执行 Shannon 的预检，包括向你的模型发一次真实请求，然后做 cyber-access 检查，然后停止。对 Anthropic 与 xAI，检查会发送一个安全风格的请求，提供方拒绝即失败。对 OpenAI 与 Codex 模型，它会通过 OpenAI 的访问计划确认你组织的 cyber 访问权限（"
+ },
+ {
+  "s": " is skipped). No pentest or report is produced, and it needs no config. A decline fails the run with the vendor’s enrollment link. xAI has no enrollment, so an xAI decline tells you to pick another model with ",
+  "cn": " 会跳过）。不会产生渗透测试或报告，也不需要配置。被拒绝会让运行失败并附上厂商的注册链接。xAI 没有注册计划，所以 xAI 拒绝时会提示你改用 "
+ },
+ {
+  "s": "Section titled “Anthropic”",
+  "cn": "小节 “Anthropic”"
+ },
+ {
+  "s": "npx (recommended)",
+  "cn": "npx（推荐）"
+ },
+ {
+  "s": "Build from source",
+  "cn": "源码构建"
+ },
+ {
+  "s": "Run the setup wizard:",
+  "cn": "运行 setup 向导："
+ },
+ {
+  "s": "Or export a key and model directly:",
+  "cn": "或直接导出密钥与模型："
+ },
+ {
+  "s": "Add your credential and model to the ",
+  "cn": "把你的凭据与模型加进 "
+ },
+ {
+  "s": " file:",
+  "cn": " 文件："
+ },
+ {
+  "s": "Anthropic, OpenAI, and xAI also accept their native variables (",
+  "cn": "Anthropic、OpenAI 与 xAI 也接受各自的原生变量（"
+ },
+ {
+  "s": "). When the selected provider’s native variable is set, it takes precedence over ",
+  "cn": "）。当所选提供方的原生变量已设置时，它会优先于 "
+ },
+ {
+  "s": ". Shannon forwards only the selected provider’s credential into the scan container.",
+  "cn": "。Shannon 只会把所选提供方的凭据转发进扫描容器。"
+ },
+ {
+  "s": "Section titled “Switching provider”",
+  "cn": "小节 “切换提供方”"
+ },
+ {
+  "s": "Switching provider",
+  "cn": "切换提供方"
+ },
+ {
+  "s": "The pattern is the same for every provider: export the provider’s key and name the model. Two lines change, nothing else.",
+  "cn": "每个提供方的套路都一样：导出该提供方的密钥并指名模型。只改两行，别的都不动。"
+ },
+ {
+  "s": "OpenAI:",
+  "cn": "OpenAI："
+ },
+ {
+  "s": "xAI (its API declines security workloads for now, see ",
+  "cn": "xAI（其 API 暂时拒绝安全类工作负载，见 "
+ },
+ {
+  "s": "</a>):",
+  "cn": "</a>）："
+ },
+ {
+  "s": "Source-build mode reads the same variables from the ",
+  "cn": "源码构建模式会从 "
+ },
+ {
+  "s": " file.",
+  "cn": " 文件读取同样的变量。"
+ },
+ {
+  "s": "Section titled “AWS Bedrock”",
+  "cn": "小节 “AWS Bedrock”"
+ },
+ {
+  "s": "Run ",
+  "cn": "运行 "
+ },
+ {
+  "s": " and select ",
+  "cn": "，然后选择 "
+ },
+ {
+  "s": ", or set the variables directly:",
+  "cn": "，或直接设置变量："
+ },
+ {
+  "s": "Bedrock uses bearer-token authentication only. IAM access keys, session tokens, assumed roles, and instance profiles are not supported. The model must be enabled in your region.",
+  "cn": "Bedrock 只支持 bearer-token 认证。不支持 IAM 访问密钥、会话令牌、代入角色与实例配置文件。模型必须在你所在区域启用。"
+ },
+ {
+  "s": "Section titled “Any other provider”",
+  "cn": "小节 “任何其他提供方”"
+ },
+ {
+  "s": "Any other provider",
+  "cn": "任何其他提供方"
+ },
+ {
+  "s": "Shannon accepts any provider and model in the Pi harness catalogue (browse them at ",
+  "cn": "Shannon 接受 Pi 测试架目录中的任何提供方与模型（可在 "
+ },
+ {
+  "s": "), as long as the provider’s credential is a single API key. Name the provider in ",
+  "cn": "）浏览它们），只要该提供方的凭据是单一 API key。在 "
+ },
+ {
+  "s": " and supply its key in ",
+  "cn": " 中指名提供方，并在 "
+ },
+ {
+  "s": "Providers that need more than a single API key are not currently supported. The setup wizard offers this path as ",
+  "cn": "目前不支持需要多于单一 API key 的提供方。setup 向导把这条路径列为 "
+ },
+ {
+  "s": ", with an optional base URL to route that provider through a proxy or LLM gateway.",
+  "cn": "，并带一个可选的 base URL，用于把该提供方路由到代理或 LLM 网关。"
+ },
+ {
+  "s": "Section titled “Custom base URL”",
+  "cn": "小节 “自定义 base URL”"
+ },
+ {
+  "s": "Custom base URL",
+  "cn": "自定义 base URL"
+ },
+ {
+  "s": " routes model traffic through a proxy or LLM gateway, such as LiteLLM, instead of the provider’s default endpoint. It changes only where requests go: the provider named in ",
+  "cn": " 会把模型流量路由到代理或 LLM 网关（如 LiteLLM），而不是提供方的默认端点。它只改变请求的去向："
+ },
+ {
+  "s": " still decides which credential is sent and which API dialect is spoken. An ",
+  "cn": " 中指名的提供方仍决定发送哪份凭据、讲哪种 API 方言。"
+ },
+ {
+  "s": " model needs an endpoint that speaks Anthropic Messages, and an ",
+  "cn": " 模型需要一个讲 Anthropic Messages 的端点，而 "
+ },
+ {
+  "s": " model needs one that speaks OpenAI Responses. Servers that speak only Chat Completions (Ollama, vLLM, LM Studio) are reached through a custom model configuration passed with ",
+  "cn": " 模型则需要讲 OpenAI Responses 的端点。只讲 Chat Completions 的服务器（Ollama、vLLM、LM Studio）要通过随 "
+ },
+ {
+  "s": ". See ",
+  "cn": "。见 "
+ },
+ {
+  "s": ">Local and self-hosted models</a>.",
+  "cn": ">本地与自托管模型</a>。"
+ },
+ {
+  "s": "Local and self-hosted models",
+  "cn": "本地与自托管模型"
+ },
+ {
+  "s": "aria-label=\"LiteLLM 1.107.0 was compromised\"",
+  "cn": "aria-label=\"LiteLLM 1.107.0 遭到入侵\""
+ },
+ {
+  "s": "LiteLLM 1.107.0 was compromised",
+  "cn": "LiteLLM 1.107.0 遭到入侵"
+ },
+ {
+  "s": "LiteLLM 1.107.0, live on PyPI from 11:39 to 13:23 UTC on 21 October 2026, contained credential-stealing malware. So did the LiteLLM Docker tags ",
+  "cn": "LiteLLM 1.107.0 于 2026 年 10 月 21 日 11:39 至 13:23 UTC 期间在 PyPI 上线，其中包含窃取凭据的恶意软件。当天的 LiteLLM Docker 标签 "
+ },
+ {
+  "s": " from 11:46 to 14:20 UTC that day. Shannon and Keygraph don’t include LiteLLM. If your gateway installed that version or pulled one of those tags in that window, rebuild it on a clean release. Then rotate every key the gateway held and every credential its host could reach, including any key you also use with Shannon or Keygraph. LiteLLM’s ",
+  "cn": " 也在当天 11:46 至 14:20 UTC 期间中招。Shannon 与 Keygraph 不包含 LiteLLM。如果你的网关在那段时间安装了该版本或拉取了其中一个标签，请在干净的发布版本上重新构建。然后轮换网关持有的每一把密钥、其主机能接触到的每一份凭据，包括你同时用于 Shannon 或 Keygraph 的任何密钥。LiteLLM 的 "
+ },
+ {
+  "s": ">incident report</a>",
+  "cn": ">事件报告</a>"
+ },
+ {
+  "s": " has the full recovery steps, and ",
+  "cn": " 有完整的恢复步骤，"
+ },
+ {
+  "s": ">Step安全</a>",
+  "cn": ">StepSecurity</a>"
+ },
+ {
+  "s": " analyze the malware.",
+  "cn": " 分析了该恶意软件。"
+ },
+ {
+  "s": "For ",
+  "cn": "对 "
+ },
+ {
+  "s": " models, preflight confirms OpenAI cyber access by sending the ",
+  "cn": " 模型，预检会通过发送 "
+ },
+ {
+  "s": " request field, so any base URL you set must forward that field to OpenAI. An endpoint that rejects it fails the scan with ",
+  "cn": " 请求字段来确认 OpenAI cyber 访问权限，所以你设置的任何 base URL 都必须把该字段转发给 OpenAI。拒绝该字段的端点会让扫描失败并报错 "
+ },
+ {
+  "s": "aria-label=\"Model capability varies\"",
+  "cn": "aria-label=\"模型能力因模型而异\""
+ },
+ {
+  "s": "Model capability varies",
+  "cn": "模型能力因模型而异"
+ },
+ {
+  "s": "Models are validated against the harness catalogue, but a model that does not follow Shannon’s instructions or tool-use constraints reliably will produce weaker pentests. Evaluate the model you choose against your own targets before depending on its results.",
+  "cn": "模型会对照测试架目录做校验，但如果一个模型不能可靠地遵循 Shannon 的指令或工具使用约束，渗透测试效果就会打折扣。在依赖其结果之前，请先在你自己的目标上评估所选模型。"
+ },
+ {
+  "s": "The model ID must still resolve in the harness catalogue. A gateway that serves a model under its own name needs that name described in a custom model configuration file.",
+  "cn": "模型 ID 仍必须能在测试架目录中解析。如果网关以自己的名字提供某个模型，需要在自定义模型配置文件中描述这个名字。"
+ },
+ {
+  "s": "For a company gateway, including the request field it must pass through and how the scan container reaches it, see ",
+  "cn": "关于公司网关——包括它必须透传的请求字段，以及扫描容器如何访问它——见 "
+ },
+ {
+  "s": ">Run Shannon through your company’s LLM gateway</a>.",
+  "cn": ">通过你公司的 LLM 网关运行 Shannon</a>。"
+ },
+ {
+  "s": "Section titled “Local and self-hosted models”",
+  "cn": "小节 “本地与自托管模型”"
+ },
+ {
+  "s": "Ollama, vLLM, LM Studio, and other OpenAI-compatible servers are reached through a custom model configuration. Describe the server as a provider in a ",
+  "cn": "Ollama、vLLM、LM Studio 及其他 OpenAI 兼容服务器要通过自定义模型配置访问。在 "
+ },
+ {
+  "s": " file, pass the file with ",
+  "cn": " 文件中把该服务器描述为一个提供方，用 "
+ },
+ {
+  "s": ", and name its model in ",
+  "cn": " 传入该文件，并在 "
+ },
+ {
+  "s": "The server must expose an OpenAI-compatible API with tool calling, and the model must support tool calling. Shannon runs every step as a tool call, so a text-only model can’t drive a scan.",
+  "cn": "该服务器必须暴露支持工具调用的 OpenAI 兼容 API，且模型必须支持工具调用。Shannon 把每一步都作为工具调用执行，所以纯文本模型无法驱动扫描。"
+ },
+ {
+  "s": "aria-label=\"Use host.docker.internal, not localhost\"",
+  "cn": "aria-label=\"使用 host.docker.internal，而不是 localhost\""
+ },
+ {
+  "s": "Use host.docker.internal, not localhost",
+  "cn": "使用 host.docker.internal，而不是 localhost"
+ },
+ {
+  "s": "The scan runs inside a container, so ",
+  "cn": "扫描运行在容器里，所以 "
+ },
+ {
+  "s": " points at the container itself rather than at your machine.",
+  "cn": " 指向容器本身，而不是你的机器。"
+ },
+ {
+  "s": "A ",
+  "cn": "一份 "
+ },
+ {
+  "s": " for Ollama:",
+  "cn": "（Ollama 用）："
+ },
+ {
+  "s": "Then name the model and run:",
+  "cn": "然后指名模型并运行："
+ },
+ {
+  "s": "In source-build mode, pass the same flag to ",
+  "cn": "在源码构建模式下，把同样的标志传给 "
+ },
+ {
+  "s": ". LM Studio and vLLM take the same shape on their own ports, ",
+  "cn": "。LM Studio 与 vLLM 在各自的端口上用同样的形状，即 "
+ },
+ {
+  "s": ". The provider name is yours to choose; it only has to match the prefix in ",
+  "cn": "。提供方名字由你取；只需与 "
+ },
+ {
+  "s": " is still required even though a local server ignores it, so set it to any placeholder value.",
+  "cn": " 仍然是必需的，即使本地服务器会忽略它——把它设成任意占位值即可。"
+ },
+ {
+  "s": "Some servers need compatibility flags. If a reasoning-capable model is rejected, turn off the roles it does not understand, at either provider or model level:",
+  "cn": "有些服务器需要兼容性标志。如果一个具备推理能力的模型被拒绝，请在提供方或模型层级关掉它不理解的角色："
+ },
+ {
+  "s": "aria-label=\"Local model capability\"",
+  "cn": "aria-label=\"本地模型能力\""
+ },
+ {
+  "s": "Local model capability",
+  "cn": "本地模型能力"
+ },
+ {
+  "s": "Capability varies by model. Test your chosen model on a staging app before you rely on it.",
+  "cn": "能力因模型而异。在依赖它之前，先在预发布应用上测试你选的模型。"
+ },
+ {
+  "s": "Section titled “Hardware”",
+  "cn": "小节 “硬件”"
+ },
+ {
+  "s": "Hardware",
+  "cn": "硬件"
+ },
+ {
+  "s": "These figures are a guide from Keygraph’s local test runs, not a hard minimum. At 4-bit quantization, a 12B to 27B model used roughly 16 to 20 GB of memory for its weights, plus room for Shannon’s prompts of 17,000 to 19,000 tokens, so it should fit on a single 24 GB GPU. A 35B model, or running at 8-bit for better quality, can need about 48 GB: one larger GPU or two 24 GB GPUs. Plan on at least 24 GB of GPU memory, or 48 GB for larger models.",
+  "cn": "这些数字来自 Keygraph 本地测试运行的参考值，不是硬性下限。在 4-bit 量化下，一个 12B 到 27B 的模型其权重大约占用 16 到 20 GB 内存，外加 Shannon 提示词的 17,000 到 19,000 token 空间，所以应该能放进一张 24 GB GPU。35B 模型，或为了更高质量用 8-bit 运行，可能需要约 48 GB：一块更大的 GPU 或两块 24 GB GPU。请按至少 24 GB 显存规划，更大模型按 48 GB 规划。"
+ },
+ {
+  "s": "Section titled “Custom model configuration”",
+  "cn": "小节 “自定义模型配置”"
+ },
+ {
+  "s": "Custom model configuration",
+  "cn": "自定义模型配置"
+ },
+ {
+  "s": "The same ",
+  "cn": "同一份 "
+ },
+ {
+  "s": " file also reaches a hosted model the catalogue does not carry, such as one a router or gateway serves under its own ID. Shannon merges the file’s definitions over the catalogue, and they take precedence over it, so ",
+  "cn": " 文件也能触达目录没有收录的托管模型，比如路由器或网关以自己的 ID 提供的模型。Shannon 会把文件中的定义合并到目录之上并优先生效，因此 "
+ },
+ {
+  "s": " can then name the model like any other.",
+  "cn": " 之后就能像其他模型一样指名该模型。"
+ },
+ {
+  "s": " supplies the file contents. Find the model under the provider you want, since the same model has a different ID per provider, then open its page and expand ",
+  "cn": " 提供文件内容。在你想用的提供方下面找到该模型——同一个模型在每个提供方那里 ID 不同——然后打开它的页面，展开 "
+ },
+ {
+  "s": "<strong>Show configuration</strong>",
+  "cn": "<strong>Show configuration（显示配置）</strong>"
+ },
+ {
+  "s": " for a ready-to-paste snippet. A trimmed example for a router model:",
+  "cn": " 即可得到可直接粘贴的片段。下面是一个路由器模型的精简示例："
+ },
+ {
+  "s": "Then name the model the usual way:",
+  "cn": "然后照常指名模型："
+ },
+ {
+  "s": "Leave ",
+  "cn": "让 "
+ },
+ {
+  "s": " exactly as it is. Shannon sends the credential from your environment, which takes precedence over anything the file declares, so the file describes the model and never has to hold a secret. Pi’s ",
+  "cn": " 保持原样即可。Shannon 会从你的环境发送凭据，环境优先于文件中声明的任何值，所以这个文件只描述模型，永远不需要保存机密。Pi 的 "
+ },
+ {
+  "s": ">models documentation</a>",
+  "cn": ">models 文档</a>"
+ },
+ {
+  "s": " describes the full format, including routing preferences and compatibility flags.",
+  "cn": " 描述了完整格式，包括路由偏好与兼容性标志。"
+ },
+ {
+  "s": "Section titled “Subscriptions”",
+  "cn": "小节 “订阅”"
+ },
+ {
+  "s": "Subscriptions",
+  "cn": "订阅"
+ },
+ {
+  "s": "A ChatGPT Plus or Pro (Codex) subscription can run Shannon by reusing a login created by Pi. xAI (Grok) subscriptions stop at startup for now, because xAI declines security workloads. Complete the ",
+  "cn": "ChatGPT Plus 或 Pro (Codex) 订阅可以通过复用 Pi 创建的登录来运行 Shannon。xAI (Grok) 订阅目前会在启动时停下，因为 xAI 拒绝安全类工作负载。请先完成 "
+ },
+ {
+  "s": ">cyber safeguards</a>",
+  "cn": ">cyber 防护措施</a>"
+ },
+ {
+  "s": " steps first. Then install Pi by following the instructions at ",
+  "cn": " 步骤。然后按照 "
+ },
+ {
+  "s": " (it needs Node.js 22.19 or later). Start Pi by running ",
+  "cn": "（需要 Node.js 22.19 或更高版本）。启动 Pi：在终端运行 "
+ },
+ {
+  "s": " in your terminal, run ",
+  "cn": "，然后运行 "
+ },
+ {
+  "s": ", choose ",
+  "cn": "，选择 "
+ },
+ {
+  "s": "<strong>Sign in with an account</strong>",
+  "cn": "<strong>Sign in with an account（使用账号登录）</strong>"
+ },
+ {
+  "s": ", then choose ",
+  "cn": "，再选择 "
+ },
+ {
+  "s": " (called ",
+  "cn": "（在某些较老的 Pi 版本中叫 "
+ },
+ {
+  "s": " in some older Pi versions) and complete the browser sign-in. This creates ",
+  "cn": "）。然后完成浏览器登录。这会创建 "
+ },
+ {
+  "s": "Enable Pi authentication and select a model:",
+  "cn": "启用 Pi 认证并选择一个模型："
+ },
+ {
+  "s": " from the same shell. In source-build mode, add the two variables to ",
+  "cn": "（同一个 shell 中运行）。在源码构建模式下，把这两个变量加进 "
+ },
+ {
+  "s": " and run ",
+  "cn": "，并运行 "
+ },
+ {
+  "s": ". Supported Codex models are ",
+  "cn": "。支持的 Codex 模型有 "
+ },
+ {
+  "s": "Section titled “Validation”",
+  "cn": "小节 “校验”"
+ },
+ {
+  "s": "Validation",
+  "cn": "校验"
+ },
+ {
+  "s": "Checks run before a scan starts, so a mistake fails immediately rather than partway through a run:",
+  "cn": "这些检查在扫描开始前运行，所以错误会立即失败，而不是运行到一半才失败："
+ },
+ {
+  "s": "<strong>Provider and model ID</strong> are validated against the Pi harness catalogue. An unknown provider or model ID fails preflight with a pointer to ",
+  "cn": "<strong>提供方与模型 ID</strong> 会对照 Pi 测试架目录校验。未知的提供方或模型 ID 会让预检失败，并指向 "
+ },
+ {
+  "s": ". To run a model the catalogue does not carry, describe it with ",
+  "cn": "。要运行目录没有收录的模型，请用 "
+ },
+ {
+  "s": "<strong>Model configuration</strong>: when ",
+  "cn": "<strong>模型配置</strong>：当 "
+ },
+ {
+  "s": " is passed, the file is parsed and schema-checked before the scan starts, and a fault fails preflight with the offending field named.",
+  "cn": " 传入时，文件会在扫描开始前被解析并做 schema 检查，出错时预检失败并指明出错的字段。"
+ },
+ {
+  "s": "<strong>Credential presence</strong> is checked for the selected provider, or read from Pi when ",
+  "cn": "<strong>凭据存在性</strong>会针对所选提供方检查，或在设置了 "
+ },
+ {
+  "s": "<strong>Credential validity</strong> is checked with one minimal request against the model the scan will use, so a rejected key, an exhausted quota, or a model the account cannot reach fails before any agent runs. Bedrock goes through the same probe.",
+  "cn": "<strong>凭据有效性</strong>会用一个最小请求对照扫描将用的模型检查，这样被拒的密钥、耗尽的配额或账号无法访问的模型都会在任何 agent 运行前失败。Bedrock 也走同样的探测。"
+ },
+ {
+  "s": "Section titled “Upgrading from earlier versions”",
+  "cn": "小节 “从早期版本升级”"
+ },
+ {
+  "s": "Upgrading from earlier versions",
+  "cn": "从早期版本升级"
+ },
+ {
+  "s": "Before",
+  "cn": "之前"
+ },
+ {
+  "s": "Now",
+  "cn": "现在"
+ },
+ {
+  "s": " (3.0 and earlier)",
+  "cn": "（3.0 及更早）"
+ },
+ {
+  "s": "Removed in 3.1. An ",
+  "cn": "在 3.1 中移除。带 base URL 的 "
+ },
+ {
+  "s": " model with a base URL always speaks OpenAI Responses. A Chat Completions-only endpoint goes through a ",
+  "cn": " 模型总是讲 OpenAI Responses。仅支持 Chat Completions 的端点要走 "
+ },
+ {
+  "s": ">custom model configuration</a>",
+  "cn": ">自定义模型配置</a>"
+ },
+ {
+  "s": "</a> with ",
+  "cn": "</a>（配合 "
+ },
+ {
+  "s": "A custom base URL exempted the model ID from catalogue validation (3.1 and earlier)",
+  "cn": "自定义 base URL 曾让模型 ID 免于目录校验（3.1 及更早）"
+ },
+ {
+  "s": "The model ID must resolve in the catalogue, or be described with ",
+  "cn": "模型 ID 必须能在目录中解析，或用 "
+ },
+ {
+  "s": " (1.x)",
+  "cn": "（1.x）"
+ },
+ {
+  "s": "A single ",
+  "cn": "一个 "
+ },
+ {
+  "s": " plus three Bedrock model IDs",
+  "cn": " 加三个 Bedrock 模型 ID"
+ },
+ {
+  "s": " overrides the endpoint; ",
+  "cn": " 覆盖端点；"
+ },
+ {
+  "s": " selects the provider.",
+  "cn": " 选择提供方。"
+ },
+ {
+  "s": "Google Vertex AI (1.x)",
+  "cn": "Google Vertex AI（1.x）"
+ },
+ {
+  "s": "No longer supported. Switch to Anthropic, AWS Bedrock, or an Anthropic-compatible base URL.",
+  "cn": "不再支持。请改用 Anthropic、AWS Bedrock 或兼容 Anthropic 的 base URL。"
+ },
+ {
+  "s": "In ",
+  "cn": "在 "
+ },
+ {
+  "s": ", the ",
+  "cn": " 中，"
+ },
+ {
+  "s": " section and ",
+  "cn": " 章节与 "
+ },
+ {
+  "s": " are gone, each provider has its own section, and the model lives at ",
+  "cn": " 已移除；每个提供方有自己的章节，模型位于 "
+ },
+ {
+  "s": ". Re-run ",
+  "cn": "。重新运行 "
+ },
+ {
+  "s": " to regenerate the file.",
+  "cn": " 来重新生成该文件。"
+ }
+]

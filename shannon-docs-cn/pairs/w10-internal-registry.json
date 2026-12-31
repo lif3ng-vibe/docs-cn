@@ -1,0 +1,210 @@
+[
+ {
+  "s": "Pull Shannon's images from an internal registry | Shannon 文档",
+  "cn": "从内部制品仓库拉取 Shannon 镜像（汉化版）| Shannon 文档"
+ },
+ {
+  "s": "content=\"Pull Shannon's images from an internal registry\"",
+  "cn": "content=\"从内部制品仓库拉取 Shannon 镜像\""
+ },
+ {
+  "s": "content=\"Run Shannon on hosts that can't reach Docker Hub by copying its two container images to your company's registry and retagging them on each host.\"",
+  "cn": "content=\"在无法访问 Docker Hub 的主机上运行 Shannon：把它的两个容器镜像复制到你公司的制品仓库，并在每台主机上重新打标签。\""
+ },
+ {
+  "s": "Pull Shannon&#39;s images from an internal registry",
+  "cn": "从内部制品仓库拉取 Shannon 镜像"
+ },
+ {
+  "s": "Internal Registry",
+  "cn": "内部制品仓库"
+ },
+ {
+  "s": "Shannon runs in two containers: the Shannon worker, ",
+  "cn": "Shannon 运行在两个容器里：Shannon worker（"
+ },
+ {
+  "s": ", and a Temporal server that tracks each scan. By default both images come from Docker Hub. If your hosts or CI runners can’t reach Docker Hub, copy both images to your company’s registry, then pull and retag them on each host before you scan.",
+  "cn": "）与追踪每次扫描的 Temporal 服务器。默认情况下两个镜像都来自 Docker Hub。如果你的主机或 CI runner 无法访问 Docker Hub，请把两个镜像都复制到你公司的制品仓库，并在扫描前在每台主机上拉取并重新打标签。"
+ },
+ {
+  "s": "This page covers Shannon 开源版. Shannon 企业版 installs and upgrades pull from Keygraph’s registry, over AWS PrivateLink, Azure Private Endpoint, or Private Google Access if you prefer.",
+  "cn": "本页介绍 Shannon 开源版。Shannon 企业版的安装与升级会从 Keygraph 的制品仓库拉取，如果你愿意，还可以走 AWS PrivateLink、Azure Private Endpoint 或 Private Google Access。"
+ },
+ {
+  "s": "Section titled “How Shannon finds its images”",
+  "cn": "小节 “Shannon 如何找到它的镜像”"
+ },
+ {
+  "s": "How Shannon finds its images",
+  "cn": "Shannon 如何找到它的镜像"
+ },
+ {
+  "s": "Before a scan, Shannon looks on the host for ",
+  "cn": "扫描之前，Shannon 会在主机上查找 "
+ },
+ {
+  "s": ", where ",
+  "cn": "，其中 "
+ },
+ {
+  "s": " is the Shannon version you run. If the image is there, Shannon uses it. It pulls from Docker Hub only when the image is missing. Temporal starts through Docker Compose, which also pulls its image only when it’s missing.",
+  "cn": " 是你正在运行的 Shannon 版本。如果镜像在，Shannon 就用它。只有镜像缺失时才从 Docker Hub 拉取。Temporal 通过 Docker Compose 启动，它同样只在镜像缺失时才拉取。"
+ },
+ {
+  "s": "Shannon has no setting for another registry or image name, so both images must be on the host under their original names:",
+  "cn": "Shannon 没有配置其他制品仓库或镜像名的选项，所以两个镜像必须以原始名称放在主机上："
+ },
+ {
+  "s": "Shannon version",
+  "cn": "Shannon 版本"
+ },
+ {
+  "s": "Worker image",
+  "cn": "Worker 镜像"
+ },
+ {
+  "s": "Temporal image",
+  "cn": "Temporal 镜像"
+ },
+ {
+  "s": "3.0.0 to 3.6.1",
+  "cn": "3.0.0 到 3.6.1"
+ },
+ {
+  "s": "Section titled “Step 1. Copy both images to your registry”",
+  "cn": "小节 “第 1 步：把两个镜像复制到你的制品仓库”"
+ },
+ {
+  "s": "Step 1. Copy both images to your registry",
+  "cn": "第 1 步：把两个镜像复制到你的制品仓库"
+ },
+ {
+  "s": "On a machine that can reach both Docker Hub and your registry, sign in to your registry with ",
+  "cn": "在一台能同时访问 Docker Hub 和你的制品仓库的机器上，用 "
+ },
+ {
+  "s": ", then copy each image. ",
+  "cn": " 登录你的制品仓库，然后复制每个镜像。"
+ },
+ {
+  "s": " copies every platform an image is built for; Shannon’s worker image is built for ",
+  "cn": " 会复制镜像构建时覆盖的所有平台；Shannon 的 worker 镜像构建覆盖 "
+ },
+ {
+  "s": "Replace ",
+  "cn": "把 "
+ },
+ {
+  "s": " with your registry.",
+  "cn": " 换成你的制品仓库。"
+ },
+ {
+  "s": "Section titled “Step 2. Pull and retag on each host”",
+  "cn": "小节 “第 2 步：在每台主机上拉取并重新打标签”"
+ },
+ {
+  "s": "Step 2. Pull and retag on each host",
+  "cn": "第 2 步：在每台主机上拉取并重新打标签"
+ },
+ {
+  "s": "On each host or self-hosted runner that runs Shannon:",
+  "cn": "在每台运行 Shannon 的主机或自托管 runner 上："
+ },
+ {
+  "s": "Retag the image you pulled; don’t rebuild it. Shannon checks a label on the worker image, and an image without it stops the scan with ",
+  "cn": "给你拉取的镜像重新打标签；不要重新构建它。Shannon 会检查 worker 镜像上的一个标签，没有该标签的镜像会让扫描停止并报错 "
+ },
+ {
+  "s": "Section titled “Step 3. Run the version you copied”",
+  "cn": "小节 “第 3 步：运行你复制的那个版本”"
+ },
+ {
+  "s": "Step 3. Run the version you copied",
+  "cn": "第 3 步：运行你复制的那个版本"
+ },
+ {
+  "s": "Pin the same version in the command:",
+  "cn": "在命令中把版本固定为你复制的那个："
+ },
+ {
+  "s": "With ",
+  "cn": "使用 "
+ },
+ {
+  "s": ", Shannon looks for the image of whatever version is newest, and goes to Docker Hub if you haven’t copied that one yet. The ",
+  "cn": " 时，Shannon 会查找最新版本对应的镜像，如果你还没复制那个版本，就会转去 Docker Hub。"
+ },
+ {
+  "s": " command itself comes from the npm registry, so the host also needs npm access or your company’s npm mirror.",
+  "cn": " 命令本身来自 npm registry，所以主机还需要能访问 npm，或使用你公司的 npm 镜像源。"
+ },
+ {
+  "s": "Section titled “In CI”",
+  "cn": "小节 “在 CI 中”"
+ },
+ {
+  "s": "In CI",
+  "cn": "在 CI 中"
+ },
+ {
+  "s": "The GitHub Action and the GitLab component run the same command through ",
+  "cn": "GitHub Action 与 GitLab 组件通过 "
+ },
+ {
+  "s": ", so the same rules apply. Set the ",
+  "cn": " 运行同一条命令，所以同样的规则适用。把 "
+ },
+ {
+  "s": " input to the version you copied; both default to Shannon 3.0.0, which uses ",
+  "cn": " 输入设为你复制的那个版本；两者默认都是 Shannon 3.0.0，它使用 "
+ },
+ {
+  "s": "On a self-hosted runner, the images stay in the runner host’s Docker, so run step 2 once on the host, and again whenever you change ",
+  "cn": "在自托管 runner 上，镜像留在 runner 主机的 Docker 里，所以在主机上运行一次第 2 步，并在每次更改 "
+ },
+ {
+  "s": ". If your GitHub runners start clean for each job, add the step 2 commands to the workflow as a step before the Shannon step.",
+  "cn": " 后再运行一次。如果你的 GitHub runner 每个任务都从干净状态启动，就把第 2 步的命令作为 Shannon 步骤之前的一个步骤加进 workflow。"
+ },
+ {
+  "s": "Section titled “Upgrading”",
+  "cn": "小节 “升级”"
+ },
+ {
+  "s": "Upgrading",
+  "cn": "升级"
+ },
+ {
+  "s": "Copy the new version’s worker image before you switch, and check its Temporal image, which can change between releases (3.7.0 moved from 1.7.0 to 1.10.1). Each version names its Temporal image in ",
+  "cn": "切换之前先复制新版本的 worker 镜像，并核对其 Temporal 镜像，它可能在版本之间变化（3.7.0 从 1.7.0 换到了 1.10.1）。每个版本都会在 "
+ },
+ {
+  "s": " inside its npm package:",
+  "cn": "（位于其 npm 包内）中写明自己使用的 Temporal 镜像："
+ },
+ {
+  "s": "How-to: <a href=\"/docs/how-to/llm-gateway/\">Run Shannon through your company’s LLM gateway</a>",
+  "cn": "操作指南：<a href=\"/docs/how-to/llm-gateway/\">通过你公司的 LLM 网关运行 Shannon</a>"
+ },
+ {
+  "s": "How-to: <a href=\"/docs/how-to/platforms/\">平台s &#x26; Networking</a>",
+  "cn": "操作指南：<a href=\"/docs/how-to/platforms/\">平台与网络</a>"
+ },
+ {
+  "s": "How-to: <a href=\"/docs/how-to/ci-cd/\">CI/CD integrations</a>",
+  "cn": "操作指南：<a href=\"/docs/how-to/ci-cd/\">CI/CD 集成</a>"
+ },
+ {
+  "s": ".</p>",
+  "cn": "。</p>"
+ },
+ {
+  "s": "Section titled “Related”",
+  "cn": "小节 “相关内容”"
+ },
+ {
+  "s": "Related",
+  "cn": "相关内容"
+ }
+]

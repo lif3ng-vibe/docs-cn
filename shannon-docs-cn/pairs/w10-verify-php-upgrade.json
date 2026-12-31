@@ -1,0 +1,302 @@
+[
+ {
+  "s": "Verify that your PHP upgrade landed | Shannon 文档",
+  "cn": "验证 PHP 升级已生效（汉化版）| Shannon 文档"
+ },
+ {
+  "s": "content=\"Verify that your PHP upgrade landed\"",
+  "cn": "content=\"验证 PHP 升级已生效\""
+ },
+ {
+  "s": "content=\"Run Shannon's experimental php2shell probe against a staging PHP server to check for signs of exposure to CVE-2026-109618.\"",
+  "cn": "content=\"对预发布 PHP 服务器运行 Shannon 的实验性 php2shell 探针，检查是否存在暴露于 CVE-2026-109618 的迹象。\""
+ },
+ {
+  "s": "Verify that your PHP upgrade landed",
+  "cn": "验证 PHP 升级已生效"
+ },
+ {
+  "s": "After upgrading PHP, run this check against a staging copy of the server. It sends probe requests designed to crash a PHP worker on an affected release, then reports what it observed. It runs in the CLI alone, with no Docker, model key, or source code.",
+  "cn": "升级 PHP 之后，对服务器的预发布副本运行这项检查。它会发送旨在让受影响版本上的 PHP worker 崩溃的探测请求，然后报告观察到的结果。它只用 CLI 就能运行，不需要 Docker、模型密钥或源码。"
+ },
+ {
+  "s": "Upgrade first. The fixed upstream releases are ",
+  "cn": "先升级。已修复的上游版本是 "
+ },
+ {
+  "s": "; earlier upstream releases on those branches are affected. PHP 8.1 and earlier are out of upstream support, so upgrade to a supported branch. Some vendors provide backported fixes, and the PHP security team has provided minimal source backports. If you rely on either, check the relevant security advisory to confirm the fix rather than judging by the version number alone. See the ",
+  "cn": "；这些分支上更早的上游版本都受影响。PHP 8.1 及更早版本已停止上游支持，请升级到受支持的分支。一些厂商提供回移植的修复，PHP 安全团队也提供了最小化的源码回移植。如果你依赖其中任一者，请查看相应的安全公告来确认修复，而不是只看版本号判断。当前指引见 "
+ },
+ {
+  "s": ">PHP security advisory</a> for current guidance.",
+  "cn": ">PHP 安全公告</a>获取当前指引。"
+ },
+ {
+  "s": "The flaw is one of two in the PHP interpreter, known together as php2shell and disclosed on 21 October 2026. Together they allow unauthenticated remote code execution against any reachable PHP endpoint. This probe covers the first, ",
+  "cn": "该缺陷是 PHP 解释器中两个缺陷之一，合称 php2shell，于 2026 年 10 月 21 日披露。两者合起来可对任何可达的 PHP 端点发起未经认证的远程代码执行。本探针覆盖第一个，即 "
+ },
+ {
+  "s": ", and it stops there. It never attempts the second step.",
+  "cn": "，并且到此为止。它绝不会尝试第二步。"
+ },
+ {
+  "s": "aria-label=\"Caution\"",
+  "cn": "aria-label=\"谨慎\""
+ },
+ {
+  "s": "Caution",
+  "cn": "谨慎"
+ },
+ {
+  "s": "<strong>Staging only. Authorized use only.</strong> Run this experimental check only against staging servers you own or have explicit written authorization to test. It is designed to crash a PHP worker on an affected release, so it isn’t a read-only check. Do not run it against production. This experimental feature may change or be removed without notice and is not maintained long term.",
+  "cn": "<strong>仅限预发布环境。仅限授权使用。</strong>只对你拥有或已获明确书面授权测试的预发布服务器运行这项实验性检查。它的设计就是让受影响版本上的 PHP worker 崩溃，所以这不是只读检查。不要对生产环境运行。这项实验性功能可能变更或移除，恕不另行通知，也不会长期维护。"
+ },
+ {
+  "s": "Section titled “Run the check”",
+  "cn": "小节 “运行检查”"
+ },
+ {
+  "s": "Run the check",
+  "cn": "运行检查"
+ },
+ {
+  "s": "You need Node.js 22 or later. Point the probe at any page PHP serves:",
+  "cn": "你需要 Node.js 22 或更高版本。把探针指向 PHP 提供服务的任意页面："
+ },
+ {
+  "s": "Nothing is sent until you confirm the prompt. One reachable PHP endpoint is enough, because the flaw is in the interpreter. To test another path or server, run the command again with that URL.",
+  "cn": "在你确认提示之前不会发送任何东西。一个可达的 PHP 端点就够了，因为缺陷在解释器里。要测试另一个路径或服务器，用那个 URL 再次运行命令。"
+ },
+ {
+  "s": "Two flags are useful outside a terminal session:",
+  "cn": "在终端会话之外有两个实用的标志："
+ },
+ {
+  "s": " skips the confirmation. Without it, a job with no terminal stops with an error and exit code 1 before anything is sent.",
+  "cn": " 会跳过确认。没有它，没有终端的任务会在发送任何东西之前报错并退出（退出码 1）。"
+ },
+ {
+  "s": " writes the result to ",
+  "cn": " 会把结果写入 "
+ },
+ {
+  "s": " in that directory.",
+  "cn": "（位于该目录）。"
+ },
+ {
+  "s": "Section titled “Read the result”",
+  "cn": "小节 “读取结果”"
+ },
+ {
+  "s": "Read the result",
+  "cn": "读取结果"
+ },
+ {
+  "s": "A crash is the main signal, and the version in PHP’s response header is the fallback. Upgrade whatever the verdict says.",
+  "cn": "崩溃是主要信号，PHP 响应头中的版本是兜底。无论结论是什么，都按结论处理。"
+ },
+ {
+  "s": "Verdict",
+  "cn": "结论"
+ },
+ {
+  "s": "What it saw",
+  "cn": "它观察到了什么"
+ },
+ {
+  "s": "What to do",
+  "cn": "该怎么做"
+ },
+ {
+  "s": "<strong>Detected</strong>",
+  "cn": "<strong>检测到（Detected）</strong>"
+ },
+ {
+  "s": "<strong>Not detected</strong>",
+  "cn": "<strong>未检测到（Not detected）</strong>"
+ },
+ {
+  "s": "<strong>Inconclusive</strong>",
+  "cn": "<strong>无法判定（Inconclusive）</strong>"
+ },
+ {
+  "s": "A worker crashed, or the version header reports a release below the fix",
+  "cn": "有 worker 崩溃，或版本头报告的版本低于修复版"
+ },
+ {
+  "s": "Treat the server as affected. Check the upgrade reached this server. On Debian, Ubuntu, or RHEL, read the distribution’s advisory first, because a backported fix keeps the old version number",
+  "cn": "把该服务器视为受影响。确认升级确实到达了这台服务器。在 Debian、Ubuntu 或 RHEL 上，先读发行版的安全公告，因为回移植的修复会保留旧版本号"
+ },
+ {
+  "s": "No crash, and the header reports a fixed release",
+  "cn": "无崩溃，且版本头报告的是已修复的版本"
+ },
+ {
+  "s": "The strongest result this probe provides: the endpoint reports a fixed PHP version and no crash was observed. This is not proof that the application is secure.",
+  "cn": "本探针能给出的最强结果：端点报告的 PHP 版本已修复，且未观察到崩溃。这不能证明应用是安全的。"
+ },
+ {
+  "s": "No crash was observed, and no version could be read",
+  "cn": "未观察到崩溃，也读不到版本"
+ },
+ {
+  "s": "The weakest result. With ",
+  "cn": "最弱的结果。当 "
+ },
+ {
+  "s": " both off, a crash leaves nothing visible from outside. Run ",
+  "cn": " 都关闭时，崩溃从外部看不到任何痕迹。此时在服务器上执行 "
+ },
+ {
+  "s": " on the server",
+  "cn": " 即可查看"
+ },
+ {
+  "s": "The request was blocked before PHP, the first request got no answer or a server error, or the deadline passed",
+  "cn": "请求在到达 PHP 之前被拦截、第一个请求没有得到响应或返回服务器错误、或已超时"
+ },
+ {
+  "s": "Nothing is known yet. Behind nginx, the default ",
+  "cn": "目前一无所知。在 nginx 后面，默认 "
+ },
+ {
+  "s": " of 1 MiB returns a 413 and gives this verdict. Test closer to PHP or raise the limit on staging",
+  "cn": " 为 1 MiB，超限返回 413，就会得到这一结论。请尽量靠近 PHP 测试，或在预发布环境上调高该限制"
+ },
+ {
+  "s": "Section titled “Use it in a pipeline”",
+  "cn": "小节 “在流水线中使用”"
+ },
+ {
+  "s": "Use it in a pipeline",
+  "cn": "在流水线中使用"
+ },
+ {
+  "s": "The command exits 1 on ",
+  "cn": "命令在 "
+ },
+ {
+  "s": " and 0 on the other two verdicts, so exit code 0 can still mean ",
+  "cn": " 时退出 1，另外两种结论时退出 0，所以退出码 0 也可能意味着 "
+ },
+ {
+  "s": ". To pass a job only on the strongest result, read the report as well:",
+  "cn": "。要让任务只在最强结果时通过，请同时读取报告："
+ },
+ {
+  "s": "A server with ",
+  "cn": "关闭了 "
+ },
+ {
+  "s": " off can’t reach that result, so check ",
+  "cn": " 的服务器拿不到那个结果，所以请在任务里检查 "
+ },
+ {
+  "s": " in the job there. Keep ",
+  "cn": "。把 "
+ },
+ {
+  "s": " on a server you’re authorized to crash, since ",
+  "cn": " 放在你有权让其崩溃的服务器上，因为 "
+ },
+ {
+  "s": " removes the prompt.",
+  "cn": " 会去掉确认提示。"
+ },
+ {
+  "s": "Section titled “If you can’t upgrade today”",
+  "cn": "小节 “如果今天无法升级”"
+ },
+ {
+  "s": "If you can’t upgrade today",
+  "cn": "如果今天无法升级"
+ },
+ {
+  "s": "These limits stop the same request shape at the edge. They help while you schedule the upgrade, and they don’t replace it, because each one is a bet on catching every variant of the payload:",
+  "cn": "这些限制在边缘拦住同样的请求形态。在你安排升级的同时它们能帮上忙，但不能替代升级，因为每一个都是在赌它能拦住该载荷的每一个变体："
+ },
+ {
+  "s": "A request body limit in the reverse proxy: nginx ",
+  "cn": "反向代理中的请求体限制：nginx 的 "
+ },
+ {
+  "s": " or Apache ",
+  "cn": "，或 Apache 的 "
+ },
+ {
+  "s": "A WAF rule on the number or size of multipart parts",
+  "cn": "针对 multipart 部件数量或大小的 WAF 规则"
+ },
+ {
+  "s": "PHP’s own ",
+  "cn": "PHP 自身的 "
+ },
+ {
+  "s": ", kept at conservative values",
+  "cn": "，保持在保守值"
+ },
+ {
+  "s": "Section titled “What the probe was tested on”",
+  "cn": "小节 “探针测试了什么”"
+ },
+ {
+  "s": "What the probe was tested on",
+  "cn": "探针测试了什么"
+ },
+ {
+  "s": "The ",
+  "cn": ""
+ },
+ {
+  "s": ">validation matrix</a>",
+  "cn": ">验证矩阵</a>"
+ },
+ {
+  "s": " ran 10 local Docker targets on 26 October 2026: the CLI server, PHP-FPM behind nginx, Apache mod_php, patched and unpatched 8.3 and 8.4, end-of-life 8.1, a third-party vulnerable app, and two non-PHP controls. Testing used two passes: the shipped CLI using all available signals, and a crash-only module harness with version headers stripped before classification. All 20 checks gave the expected verdict, with no false positives on patched PHP or non-PHP targets in this matrix.",
+  "cn": " 在 2026 年 10 月 26 日于 10 个本地 Docker 目标上运行：CLI 服务器、nginx 后的 PHP-FPM、Apache mod_php、已修补与未修补的 8.3 和 8.4、已停止支持的 8.1、一个第三方易受攻击的应用，以及两个非 PHP 对照组。测试分两轮：使用全部可用信号的发行版 CLI，以及在分类前剥离版本头的仅崩溃模块测试架。全部 20 项检查都给出了预期结论，在此矩阵中没有对已修补 PHP 或非 PHP 目标产生误报。"
+ },
+ {
+  "s": "The matrix has no CDN or WAF in front of PHP, and no distribution-patched build. Expect Inconclusive or a backport mismatch there, as the table above describes.",
+  "cn": "该矩阵前面没有 CDN 或 WAF，也没有发行版修补的构建。在这些场景下请预期得到无法判定或回移植不匹配的结果，如上表所述。"
+ },
+ {
+  "s": "The probe’s design draws on ",
+  "cn": "探针的设计借鉴了 "
+ },
+ {
+  "s": ">Assetnote’s php2shell scanner</a>",
+  "cn": ">Assetnote 的 php2shell scanner</a>"
+ },
+ {
+  "s": ". Full details are in the ",
+  "cn": "。完整细节见 "
+ },
+ {
+  "s": ">probe’s repo docs</a>.",
+  "cn": ">探针的仓库文档</a>。"
+ },
+ {
+  "s": ">Next</h2>",
+  "cn": ">下一步</h2>"
+ },
+ {
+  "s": ">Next</span>",
+  "cn": ">下一步</span>"
+ },
+ {
+  "s": "Section titled “Next”",
+  "cn": "小节 “下一步”"
+ },
+ {
+  "s": "This probe checks one crash vector associated with CVE-2026-109618. A Not detected result does not prove that the upgrade landed or that the application is secure. For broader application testing, run a full Shannon scan from the ",
+  "cn": "本探针只检查与 CVE-2026-109618 相关的一个崩溃向量。「未检测到」的结果并不证明升级已生效或应用是安全的。要做更广泛的应用测试，请从 "
+ },
+ {
+  "s": ">Quick Start</a>.",
+  "cn": ">快速开始</a>。"
+ },
+ {
+  "s": ", signal ",
+  "cn": "，信号 "
+ }
+]
