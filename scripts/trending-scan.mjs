@@ -430,6 +430,10 @@ async function main() {
 
 if (isMain) {
   main().then((code) => process.exit(code)).catch((e) => {
+    if (e?.code === 2) {
+      console.error(`❌ ${e.message}`);
+      process.exit(2);
+    }
     console.error(`❌ 未预期异常：${e?.stack ?? e}`);
     process.exit(1);
   });

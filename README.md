@@ -281,7 +281,25 @@ npm run build        # dist/ 可直接用 npm run preview 预览
 
 检查源站更新：Actions「检查源站更新」手动 dispatch（site=all 或选单站）；发现更新后可开「更新已收录站点」issue 增量跟进（见下行）。
 增量同步更新：检出变更后开「更新已收录站点」issue（check summary 有一键命令），打 sync label 后 CI 只译变更页并重新上线（>200 页回帖分批；上游删页跟随删除）。
+Trending 扫描：每日 CI 自动抓 [GitHub Trending](https://github.com/trending) 逐仓判断「是否已有中文文档」，月度 issue 日报（label `trending-report`，跨月自动开新单）；每周一 Claude 周度收录推荐榜（见下节）。
 任意需求：开「任意需求（全库修改）」issue 描述任何仓库级需求（管线/工具链/文档/工作流皆可），打 `request` label 后 CI 全库分析并回帖 2-3 个修改方案；回复 `continue`（可带方案号与修订，如 `continue 2`）CI 在 `request/issue-<编号>` 分支自动执行，完成后按表单「执行方式」自动合并 master 或开 PR——全程 CI 运行不占本地算力（触发词与翻译管线的 `/continue` 区分：这里是裸 `continue`）。
+
+## Trending 扫描（中文文档缺口日报）
+
+`.github/workflows/trending-scan.yml` 每天（北京时间上午）抓 [GitHub Trending](https://github.com/trending)，对榜单逐仓给出四档结论并按日追加到带 `trending-report` label 的月度 issue（标题「Trending 扫描月报 YYYY-MM」，跨月自动开新单）：
+
+- ✅ **本库已收录**：仓库命中 `sites.json` 的 `repo` 字段——已有中文文档
+- 🟡 **上游自带中文**：仓库树有 zh 文档路径（`README.zh-CN.md`、`docs/zh*`、`i18n/zh*` 等）或简介/homepage 中文信号
+- ⚪ **未确定**：git 树截断或 API 失败，需人工复核
+- 🔴 **无中文文档且未收录**：收录候选；trending 解析失败自动回落 GitHub Search API（报告标注来源）；同月已报过的 🔴 转「持续上榜」紧凑重列并标注连续上榜天数
+
+每周一追加 Claude 周度收录推荐榜（近 7 天 🔴 候选按文档规模/工具链/翻译可行性/优先级评估，Top ≤10）；只作推荐，绝不自动打 `request`/`translate` label，收录由人工确认后另开需求单。手动触发时可调 `since`（daily/weekly/monthly）、`limit`、`min_stars`，或勾选 `dry_run` 演练（报告只进 run summary 不回帖）。本地跑：
+
+```bash
+node scripts/trending-scan.mjs --dry-run                          # 联机演练：真实扫描，报告打 stdout 不回帖
+node scripts/trending-scan.mjs --fixture f.html --no-api --dry-run # 完全离线：本地 HTML 直接解析
+npm test                                                           # scripts/trending-scan.test.mjs 全链路单测
+```
 
 ## 许可
 
