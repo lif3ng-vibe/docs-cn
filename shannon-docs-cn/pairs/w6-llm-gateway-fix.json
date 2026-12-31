@@ -1,0 +1,18 @@
+[
+ {
+  "s": "Shannon runs its cyber-access check only for the ",
+  "cn": "Shannon 只会对 "
+ },
+ {
+  "s": " providers, so a run through a provider of your own skips it. The model vendor’s safeguards still apply behind your gateway: complete the ",
+  "cn": " 这几个提供方运行 cyber-access 检查，因此经由你自己提供方的运行会跳过它。模型厂商自己的安全防护在你的网关之后仍然适用：请为你网关所用的账号完成 "
+ },
+ {
+  "s": "<a href=\"/docs/how-to/ai-providers/#cyber-safeguards-do-this-before-your-first-scan\">cyber safeguards</a>",
+  "cn": "<a href=\"/docs/how-to/ai-providers/#cyber-safeguards-do-this-before-your-first-scan\">Cyber 防护措施</a>"
+ },
+ {
+  "s": " steps for the account your gateway uses.",
+  "cn": " 步骤。"
+ }
+]

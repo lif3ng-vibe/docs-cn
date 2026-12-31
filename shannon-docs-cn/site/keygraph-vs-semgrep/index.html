@@ -47,19 +47,19 @@ window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
 <script defer src="/public/cookie-consent.js?v=3" nonce="f9HmrGTnD5mGRzw4JNEylPcy"></script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Keygraph 对比 Semgrep: Static Analysis vs Exploits | Keygraph</title>
-<meta name="description" content="Semgrep is a fast static scanner. Keygraph runs static analysis too, then validates findings by exploiting them against your running app. A sourced comparison." />
+<title>Keygraph 对比 Semgrep：静态分析 vs 漏洞利用（汉化版）| Keygraph</title>
+<meta name="description" content="Semgrep 是一款快速的静态扫描器。Keygraph 同样运行静态分析，然后通过对运行中的应用实际利用来验证发现项。一份有出处的对比。" />
 <link rel="canonical" href="https://keygraph.io/keygraph-vs-semgrep" />
 <meta name="robots" content="index, follow" />
-<meta property="og:title" content="Keygraph 对比 Semgrep: Static Analysis vs Exploits | Keygraph" />
-<meta property="og:description" content="Semgrep is a fast static scanner. Keygraph runs static analysis too, then validates findings by exploiting them against your running app. A sourced comparison." />
+<meta property="og:title" content="Keygraph 对比 Semgrep：静态分析 vs 漏洞利用（汉化版）| Keygraph" />
+<meta property="og:description" content="Semgrep 是一款快速的静态扫描器。Keygraph 同样运行静态分析，然后通过对运行中的应用实际利用来验证发现项。一份有出处的对比。" />
 <meta property="og:url" content="https://keygraph.io/keygraph-vs-semgrep" />
 <meta property="og:type" content="article" />
 <meta property="og:site_name" content="Keygraph" />
 <meta property="og:image" content="https://keygraph.io/public/og-image.png" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Keygraph 对比 Semgrep: Static Analysis vs Exploits | Keygraph" />
-<meta name="twitter:description" content="Semgrep is a fast static scanner. Keygraph runs static analysis too, then validates findings by exploiting them against your running app. A sourced comparison." />
+<meta name="twitter:title" content="Keygraph 对比 Semgrep：静态分析 vs 漏洞利用（汉化版）| Keygraph" />
+<meta name="twitter:description" content="Semgrep 是一款快速的静态扫描器。Keygraph 同样运行静态分析，然后通过对运行中的应用实际利用来验证发现项。一份有出处的对比。" />
 <meta name="twitter:image" content="https://keygraph.io/public/og-image.png" />
 <script type="application/ld+json" nonce="f9HmrGTnD5mGRzw4JNEylPcy">
 {
@@ -580,12 +580,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <section class="kh kh-moire">
   <canvas class="kh-canvas" aria-hidden="true"></canvas>
   <div class="kh-copy">
-    <h1>Keygraph 对比 Semgrep: <br>static analysis, then <br>the exploit that <br>proves it</h1>
+    <h1>Keygraph 对比 Semgrep：<br>先静态分析，<br>再用漏洞利用<br>证明它</h1>
     <div class="kh-foot">
-      <p class="kh-sub">对比 rule-based code scanning with Keygraph’s source analysis and live pentesting.</p>
+      <p class="kh-sub">把基于规则的代码扫描，与 Keygraph 的源码分析和实时渗透测试放在一起对比。</p>
       <div class="p2-cta-row">
         <a href="/demo?to=https%3A%2F%2Fcal.com%2Fteam%2Fkeygraph%2Fkeygraph-technical-demo" class="p2-btn p2-btn-primary">预约技术演示&nbsp;&rarr;</a>
-        <a href="https://github.com/KeygraphHQ/shannon" class="p2-btn p2-btn-ghost" target="_blank" rel="noopener noreferrer">Shannon on GitHub</a>
+        <a href="https://github.com/KeygraphHQ/shannon" class="p2-btn p2-btn-ghost" target="_blank" rel="noopener noreferrer">GitHub 上的 Shannon</a>
       </div>
     </div>
   </div>
@@ -601,11 +601,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <section class="sx sx-first sx-say sx-lead-say">
   <div class="sx-in">
-    <p class="sx-big">Semgrep checks code against rules. <span class="en-quiet">Keygraph also tests the running app.</span></p>
+    <p class="sx-big">Semgrep 用规则检查代码。<span class="en-quiet">Keygraph 还会测试运行中的应用。</span></p>
     <div class="sx-cols" style="--n: 3">
-      <p>Semgrep flags code that matches rules from its registry or your own team.</p>
-      <p>A match gives developers a specific pattern to review. The next question is whether the issue can be exploited.</p>
-      <p>A Keygraph whitebox pentest checks suspected flaws in staging. Each verified finding includes a working exploit.</p>
+      <p>Semgrep 标记出匹配其规则库规则、或你团队自定义规则的代码。</p>
+      <p>一次匹配给开发者一个具体的模式去复查。下一个问题是：这个问题能否被利用。</p>
+      <p>Keygraph 的白盒渗透测试会在预发环境中验证可疑缺陷。每个已验证的发现项都附带可运行的漏洞利用。</p>
     </div>
   </div>
 </section>
@@ -615,26 +615,26 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <canvas class="kh-canvas" aria-hidden="true"></canvas>
   <div class="sx-in">
     <div class="sx-head">
-      <h2>Pattern-matching finds the known. Reasoning finds the rest.</h2>
-      <p>Semgrep parses source into ASTs and matches rules written to mirror the code they catch, with cross-file taint analysis in the Pro Engine. That design is exactly why it&rsquo;s fast, deterministic, and easy to extend. It&rsquo;s also the limit: detection is bounded by what the rule set describes, and a match carries no evidence of reachability or impact. Keygraph reasons over program behavior instead, then validates each candidate by exploiting it.</p>
+      <h2>模式匹配找到的是已知问题。推理找到的是其余问题。</h2>
+      <p>Semgrep 把源码解析成 AST，并匹配那些照着所捕获代码的样子写出来的规则，Pro Engine 还支持跨文件污点分析。这种设计正是它快速、确定、易于扩展的原因，但也构成了上限：检测被规则集所描述的范围框住，而且一次匹配不带任何可达性或影响的证据。Keygraph 则对程序行为做推理，然后通过实际利用来验证每个候选。</p>
     </div>
     <div class="sx-field" aria-hidden="true"></div>
     <div class="sx-pair sg-row">
       <div>
         <p class="sx-tag">Semgrep</p>
-        <h3>Match a pattern</h3>
-        <p class="sx-tag">rule-based</p>
-        <ol class="sg-steps"><li>parse source into ASTs</li><li>match registry and custom rules + cross-file taint (Semgrep Code)</li><li>emit findings for triage</li></ol>
-        <p><strong>Output: a static match, unvalidated.</strong></p>
-        <p>Deterministic and CI-fast on known vulnerability classes, extensible with custom rules and policy-as-code. Bounded by the signature set: severity is assumed from the rule, not demonstrated against the target.</p>
+        <h3>匹配一个模式</h3>
+        <p class="sx-tag">基于规则</p>
+        <ol class="sg-steps"><li>把源码解析为 AST</li><li>匹配规则库与自定义规则 + 跨文件污点（Semgrep Code）</li><li>输出发现项供分诊</li></ol>
+        <p><strong>输出：静态匹配结果，未经验证。</strong></p>
+        <p>对已知漏洞类别确定性强、CI 中速度快，可用自定义规则与 policy-as-code 扩展。受签名集合所限：严重级别由规则假定，而不是对目标演示出来。</p>
       </div>
       <div>
         <p class="sx-tag">Keygraph</p>
-        <h3>Prove it works</h3>
-        <p class="sx-tag">reasoning + exploitation</p>
-        <ol class="sg-steps"><li>build the code property graph</li><li>LLM reasoning over trust boundaries + dataflow</li><li>exploit the running app &middot; capture PoC</li></ol>
-        <p><strong>Output: an exploit-validated vulnerability.</strong></p>
-        <p>Surfaces the interprocedural, multi-step, and business-logic flaws no signature describes, then labels each result exploited, potential, or false positive, with a reproducible PoC and static-dynamic correlation into one finding per vulnerability.</p>
+        <h3>证明它真的可行</h3>
+        <p class="sx-tag">推理 + 漏洞利用</p>
+        <ol class="sg-steps"><li>构建代码属性图</li><li>跨信任边界与数据流的 LLM 推理</li><li>利用运行中的应用 &middot; 留存 PoC</li></ol>
+        <p><strong>输出：经漏洞利用验证的漏洞。</strong></p>
+        <p>把签名无法描述的跨过程、多步骤与业务逻辑缺陷找出来，然后给每个结果标注 exploited、potential 或 false positive，附可复现 PoC，并做静态-动态关联，每个漏洞一条发现项。</p>
       </div>
     </div>
   </div>
@@ -645,14 +645,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <canvas class="kh-canvas" aria-hidden="true"></canvas>
   <div class="sx-in sx-split">
     <div class="sx-text">
-      <h2>An exploit is reproducible ground truth</h2>
-      <p class="sx-lead">Semgrep&rsquo;s strongest argument is that rules are deterministic and AI is probabilistic, and security teams want reproducible, audit-grade results. It&rsquo;s a fair point, and it&rsquo;s why Keygraph doesn&rsquo;t bet everything on reasoning: it runs <strong>deterministic engines for dependencies and secrets,</strong> and brings reasoning in where rules fall short.</p>
-      <p>But the deepest form of reproducibility isn&rsquo;t a pattern match; it&rsquo;s a working exploit. <strong>It either fires or it doesn&rsquo;t, every time.</strong> A reproduced exploit proves impact; a rule match only proves presence. And the industry already agrees rules alone aren&rsquo;t enough: Semgrep itself now ships AI-powered detection for flaws like IDOR and broken authorization.</p>
+      <h2>漏洞利用是可复现的客观事实</h2>
+      <p class="sx-lead">Semgrep 最有力的论点是：规则是确定性的，AI 是概率性的，而安全团队要的是可复现、可审计的结果。这话说得有理，也正是 Keygraph 不把一切押在推理上的原因：它对依赖与敏感信息运行<strong>确定性引擎</strong>，把推理用在规则不够用的地方。</p>
+      <p>但最深层意义上的可复现不是模式匹配，而是可运行的漏洞利用。<strong>它要么触发，要么不触发，每次都一样。</strong>复现出的漏洞利用证明影响；规则命中只证明存在。而且业界早已同意只靠规则不够：Semgrep 自己现在也推出了针对 IDOR、失效授权这类缺陷的 AI 检测。</p>
     </div>
     <div class="sx-art" aria-hidden="true"></div>
   </div>
   <div class="sx-in">
-    <p class="sx-big sg-claim"><span class="en-quiet">The real question was never rules versus AI.</span> It&rsquo;s who pairs reasoning with proof.</p>
+    <p class="sx-big sg-claim"><span class="en-quiet">真正的问题从来不是规则与 AI 之争。</span>而是谁把推理和证据放在一起。</p>
   </div>
 </section>
 
@@ -661,18 +661,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <canvas class="kh-canvas" aria-hidden="true"></canvas>
   <div class="sx-in">
     <div class="sx-head">
-      <h2>Semgrep and Keygraph both find candidate vulnerabilities in your code. <br>The difference is everything after detection.</h2>
-      <p>After Find, Semgrep hands the queue to your team to triage, fix, and re-scan. Keygraph carries each finding through Prove, Fix, and Verify: exploit validation, a fix delivered for your review, and re-exploitation to confirm closure.</p>
+      <h2>Semgrep 和 Keygraph 都能在你的代码里找到候选漏洞。<br>差别在检测之后的每一步。</h2>
+      <p>发现之后，Semgrep 把队列交给你的团队去分诊、修复、再扫描。Keygraph 把每个发现项一路带到证明、修复与验证：漏洞利用验证、交付供你复核的修复，以及再次利用以确认闭环。</p>
     </div>
     <div class="sx-field">
-      <div class="sg-tool"><p class="sx-tag">Semgrep</p><p class="sx-big">1 of 4</p><p class="visually-hidden">Find: yes. Prove: no. Fix: no. Verify: no.</p></div>
-      <div class="sg-tool"><p class="sx-tag">Keygraph</p><p class="sx-big">4 of 4</p><p class="visually-hidden">Find: yes. Prove: yes. Fix: yes. Verify: yes.</p></div>
+      <div class="sg-tool"><p class="sx-tag">Semgrep</p><p class="sx-big">1 of 4</p><p class="visually-hidden">发现：是。证明：否。修复：否。验证：否。</p></div>
+      <div class="sg-tool"><p class="sx-tag">Keygraph</p><p class="sx-big">4 of 4</p><p class="visually-hidden">发现：是。证明：是。修复：是。验证：是。</p></div>
     </div>
     <ol class="sx-cols">
-      <li><h3>Find</h3><p class="sx-tag">both</p><p>Detection across the code-side surface: SAST, SCA, and secrets. Semgrep pairs its rules with AI detection through Semgrep Multimodal; Keygraph runs CPG plus LLM reasoning at every node.</p></li>
-      <li><h3>Prove</h3><p class="sx-tag">Keygraph</p><p>Keygraph exploits each finding against the running app and ships a reproducible PoC, labeling every result exploited, potential, or false positive. Semgrep returns candidates to triage; it does not exploit the running app.</p></li>
-      <li><h3>Fix</h3><p class="sx-tag">Keygraph</p><p>Keygraph drives the remediation: source-level fixes delivered as reviewable pull requests, managed on one deduplicated, Jira-synced findings list with SLA tracking, rather than handing the team a list of candidates.</p></li>
-      <li><h3>Verify</h3><p class="sx-tag">Keygraph</p><p>Once you deploy the fix, Keygraph can replay the original test and record whether the issue is still reproducible.</p></li>
+      <li><h3>发现</h3><p class="sx-tag">两者都能</p><p>覆盖代码侧面的检测：SAST、SCA 与敏感信息。Semgrep 通过 Semgrep Multimodal 给规则配上 AI 检测；Keygraph 在每个节点上运行 CPG 加 LLM 推理。</p></li>
+      <li><h3>证明</h3><p class="sx-tag">Keygraph</p><p>Keygraph 对运行中的应用逐个利用每个发现项，并交付可复现的 PoC，给每个结果标注 exploited、potential 或 false positive。Semgrep 把候选交回分诊；它不会利用运行中的应用。</p></li>
+      <li><h3>修复</h3><p class="sx-tag">Keygraph</p><p>Keygraph 推动修复落地：源码级修复以可复核的 pull request 交付，统一管理在一份去重、同步 Jira 的发现项列表上，带 SLA 跟踪，而不是丢给团队一列候选。</p></li>
+      <li><h3>验证</h3><p class="sx-tag">Keygraph</p><p>修复部署之后，Keygraph 可以重放原始测试，记录问题是否仍可复现。</p></li>
     </ol>
   </div>
 </section>
@@ -680,50 +680,50 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <section class="sx sx-say sx-presence">
   <div class="sx-in">
-    <h2 class="sx-big">Presence is not impact.</h2>
-    <p class="sx-big en-quiet">Identification is scanner work; validation is pentest work, and that split is where a platform that validates and re-verifies pulls away from a scanner that hands back candidates.</p>
+    <h2 class="sx-big">存在不等于影响。</h2>
+    <p class="sx-big en-quiet">识别是扫描器的活；验证是渗透测试的活。正是这道分界线，让一个会验证并复验的平台，把只交回候选结果的扫描器甩在身后。</p>
   </div>
 </section>
 
 
 <section class="sx sx-table-sec">
   <div class="sx-in">
-    <h2 id="jump-table-sec">How Keygraph compares to Semgrep</h2>
+    <h2 id="jump-table-sec">Keygraph 与 Semgrep 的对比</h2>
     <div class="table-scroll">
       <table class="sx-compare">
-      <caption class="visually-hidden">Capability comparison: Keygraph versus Semgrep</caption>
+      <caption class="visually-hidden">能力对比：Keygraph 与 Semgrep</caption>
       <colgroup><col style="width: 25.7%"><col><col></colgroup>
       <thead>
-        <tr><th scope="col">Capability</th><th scope="col">Keygraph</th><th scope="col">Semgrep</th></tr>
+        <tr><th scope="col">能力</th><th scope="col">Keygraph</th><th scope="col">Semgrep</th></tr>
       </thead>
       <tbody>
-        <tr class="sx-band"><th colspan="3" scope="colgroup">Static analysis</th></tr>
-        <tr><th scope="row">SAST<span class="sx-tag">Reasoning, not just patterns</span></th><td data-l="Keygraph"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">Full</span> CPG plus LLM reasoning at every node</div></div></td><td data-l="Semgrep"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">Full</span> rule/pattern-based; Pro Engine adds cross-file dataflow and Pro rules (250+ for JavaScript, 230+ for TypeScript, 710+ for Python); AI detection, triage, and remediation in every tier through Semgrep Multimodal, metered by AI credits (60 a month on Free, 20 per contributor a month on Teams, 50 per contributor a month on 企业版, as of November 24, 2026)</div></div></td></tr>
-        <tr><th scope="row">SCA + reachability<span class="sx-tag">Reachable CVEs first</span></th><td data-l="Keygraph"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">Full</span> advisory to function to real call chain, then confirms reachability by exploiting it</div></div></td><td data-l="Semgrep"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">Full</span> Supply Chain prioritizes reachable dependency vulns</div></div></td></tr>
-        <tr><th scope="row">Secret scanning<span class="sx-tag">Catch leaked credentials</span></th><td data-l="Keygraph"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">Full</span> 40+ types + LLM context pass; masking</div></div></td><td data-l="Semgrep"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">Full</span> semantic + entropy analysis with validation</div></div></td></tr>
-        <tr><th scope="row">AI false-positive triage<span class="sx-tag">Less noise to review</span></th><td data-l="Keygraph"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">Full</span></div></div></td><td data-l="Semgrep"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">Full</span></div></div></td></tr>
-        <tr class="sx-band"><th colspan="3" scope="colgroup">Dynamic testing &amp; exploitation</th></tr>
-        <tr><th scope="row">Dynamic pentest of the running app<span class="sx-tag">Attacks the live app</span></th><td data-l="Keygraph"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">Full</span> autonomous agents exploit the live app in a real browser</div></div></td><td data-l="Semgrep"><div class="sx-cell"><span class="sx-mark sx-mark-no"></span><div><span class="visually-hidden">Not offered</span> static only; DAST needs a third-party integration</div></div></td></tr>
-        <tr><th scope="row">Blackbox testing<span class="sx-tag">External attacker view, zero knowledge</span></th><td data-l="Keygraph"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">Full</span> zero-knowledge agents attack from outside, no code access</div></div></td><td data-l="Semgrep"><div class="sx-cell"><span class="sx-mark sx-mark-no"></span><div><span class="visually-hidden">Not offered</span> static analysis only</div></div></td></tr>
-        <tr><th scope="row">Gray-box testing<span class="sx-tag">Blackbox plus provided context and steerability</span></th><td data-l="Keygraph"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">Full</span> optional credentials, focus areas, business context, and OpenAPI specs steer the agents</div></div></td><td data-l="Semgrep"><div class="sx-cell"><span class="sx-mark sx-mark-no"></span><div><span class="visually-hidden">Not offered</span></div></div></td></tr>
-        <tr><th scope="row">Exploit validation / PoC<span class="sx-tag">Proof, not theory</span></th><td data-l="Keygraph"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">Full</span> every pentest finding exploited, with a reproducible PoC; static findings reported separately</div></div></td><td data-l="Semgrep"><div class="sx-cell"><span class="sx-mark sx-mark-no"></span><div><span class="visually-hidden">Not offered</span> findings are candidates to triage</div></div></td></tr>
-        <tr><th scope="row">Business-logic testing<span class="sx-tag">Invariant discovery + PoC</span></th><td data-l="Keygraph"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">Full</span> invariant discovery + violation + PoC</div></div></td><td data-l="Semgrep"><div class="sx-cell"><span class="sx-mark sx-mark-part"></span><div><b>Partial</b>custom rules, plus AI IDOR/broken-auth detection via Semgrep Multimodal (launched 2026); no dynamic exploit of the running app</div></div></td></tr>
-        <tr class="sx-band"><th colspan="3" scope="colgroup">Correlation &amp; remediation</th></tr>
-        <tr><th scope="row">Static-dynamic correlation<span class="sx-tag">The source map directs the pentest</span></th><td data-l="Keygraph"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">Full</span> static map directs the pentest; one correlated result set</div></div></td><td data-l="Semgrep"><div class="sx-cell"><span class="sx-mark sx-mark-no"></span><div><span class="visually-hidden">Not offered</span></div></div></td></tr>
-        <tr><th scope="row">Findings system of record<span class="sx-tag">One canonical record</span></th><td data-l="Keygraph"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">Full</span> one canonical, deduplicated finding per vuln across tools, with SLA tracking and bidirectional Jira sync</div></div></td><td data-l="Semgrep"><div class="sx-cell"><span class="sx-mark sx-mark-part"></span><div><b>Partial</b>consolidated within its own suite; no cross-vendor canonical record or remediation-SLA policy</div></div></td></tr>
-        <tr class="sx-band"><th colspan="3" scope="colgroup">Deployment &amp; trust</th></tr>
-        <tr><th scope="row">Runs air-gapped<span class="sx-tag">Engine runs in your perimeter</span></th><td data-l="Keygraph"><div class="sx-cell"><span class="sx-mark"></span><div>Shannon 开源版 and 企业版 can run offline after setup with a local model. 企业版 installs and upgrades need access to the Keygraph registry.</div></div></td><td data-l="Semgrep"><div class="sx-cell"><span class="sx-mark sx-mark-part"></span><div><b>Partial</b>Semgrep CE runs offline with local rules and <code>--metrics off</code>; <code>semgrep ci</code> sends findings, never source code, to the cloud AppSec 平台, and Semgrep Multimodal sends code to OpenAI, Amazon Bedrock, and Cloudflare Workers AI by default</div></div></td></tr>
-        <tr><th scope="row">BYOK: your own model key<span class="sx-tag">Your key, your provider</span></th><td data-l="Keygraph"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">Full</span> your own model key in every edition: Anthropic, OpenAI, or AWS Bedrock, plus xAI in Shannon 开源版 (Grok through AWS Bedrock or Azure for now). In Shannon Pro, model requests run through Keygraph&rsquo;s LLM gateway under your key. Shannon 开源版 and Shannon 企业版 can also use an OpenAI- or Anthropic-compatible gateway you run, or a local model through Ollama, vLLM, or LM Studio</div></div></td><td data-l="Semgrep"><div class="sx-cell"><span class="sx-mark sx-mark-part"></span><div><b>Partial</b>OpenAI, Amazon Bedrock, and Cloudflare Workers AI by default; your own key for OpenAI, Amazon Bedrock, Microsoft Foundry, Google Gemini, xAI, or Anthropic on 企业版 only. Your own OpenAI key drops Semgrep&rsquo;s fine-tuned models, AI-powered detection scans still use AI credits, and the provider list has no local model</div></div></td></tr>
+        <tr class="sx-band"><th colspan="3" scope="colgroup">静态分析</th></tr>
+        <tr><th scope="row">SAST<span class="sx-tag">推理，不只是模式</span></th><td data-l="Keygraph"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">完整支持</span> CPG 加上每个节点上的 LLM 推理</div></div></td><td data-l="Semgrep"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">完整支持</span> 基于规则/模式；Pro Engine 增加跨文件数据流与 Pro 规则（JavaScript 250+、TypeScript 230+、Python 710+）；每个档位都通过 Semgrep Multimodal 提供 AI 检测、分诊与修复，按 AI 点数计费（Free 每月 60 点，Teams 每位贡献者每月 20 点，企业版每位贡献者每月 50 点，截至 2026 年 11 月 24 日）</div></div></td></tr>
+        <tr><th scope="row">SCA + 可达性<span class="sx-tag">优先可达的 CVE</span></th><td data-l="Keygraph"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">完整支持</span> 从公告到函数再到真实调用链，然后通过实际利用确认可达性</div></div></td><td data-l="Semgrep"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">完整支持</span> Supply Chain 优先排列可达的依赖漏洞</div></div></td></tr>
+        <tr><th scope="row">敏感信息扫描<span class="sx-tag">抓住泄露的凭据</span></th><td data-l="Keygraph"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">完整支持</span> 40+ 种类型 + LLM 上下文检查；支持打码</div></div></td><td data-l="Semgrep"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">完整支持</span> 语义 + 熵分析，并带验证</div></div></td></tr>
+        <tr><th scope="row">AI 误报分诊<span class="sx-tag">要复核的噪音更少</span></th><td data-l="Keygraph"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">完整支持</span></div></div></td><td data-l="Semgrep"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">完整支持</span></div></div></td></tr>
+        <tr class="sx-band"><th colspan="3" scope="colgroup">动态测试与漏洞利用</th></tr>
+        <tr><th scope="row">对运行中的应用做动态渗透测试<span class="sx-tag">攻击在线应用</span></th><td data-l="Keygraph"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">完整支持</span> 自主智能体在真实浏览器中攻击在线应用</div></div></td><td data-l="Semgrep"><div class="sx-cell"><span class="sx-mark sx-mark-no"></span><div><span class="visually-hidden">不提供</span> 仅静态；DAST 需要第三方集成</div></div></td></tr>
+        <tr><th scope="row">黑盒测试<span class="sx-tag">外部攻击者视角，零知识</span></th><td data-l="Keygraph"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">完整支持</span> 零知识智能体从外部发起攻击，不接触代码</div></div></td><td data-l="Semgrep"><div class="sx-cell"><span class="sx-mark sx-mark-no"></span><div><span class="visually-hidden">不提供</span> 仅静态分析</div></div></td></tr>
+        <tr><th scope="row">灰盒测试<span class="sx-tag">黑盒加上你提供的上下文与可控引导</span></th><td data-l="Keygraph"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">完整支持</span> 可选凭据、关注范围、业务上下文与 OpenAPI 规范为智能体引导方向</div></div></td><td data-l="Semgrep"><div class="sx-cell"><span class="sx-mark sx-mark-no"></span><div><span class="visually-hidden">不提供</span></div></div></td></tr>
+        <tr><th scope="row">漏洞利用验证 / PoC<span class="sx-tag">证据，而非推测</span></th><td data-l="Keygraph"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">完整支持</span> 每个渗透测试发现项都经过利用验证，附可复现 PoC；静态发现项单独报告</div></div></td><td data-l="Semgrep"><div class="sx-cell"><span class="sx-mark sx-mark-no"></span><div><span class="visually-hidden">不提供</span> 发现项只是待分诊的候选</div></div></td></tr>
+        <tr><th scope="row">业务逻辑测试<span class="sx-tag">不变量发现 + PoC</span></th><td data-l="Keygraph"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">完整支持</span> 不变量发现 + 违例 + PoC</div></div></td><td data-l="Semgrep"><div class="sx-cell"><span class="sx-mark sx-mark-part"></span><div><b>部分支持</b>自定义规则，外加通过 Semgrep Multimodal（2026 年推出）的 AI IDOR/失效认证检测；不会对运行中的应用做动态利用</div></div></td></tr>
+        <tr class="sx-band"><th colspan="3" scope="colgroup">关联与修复</th></tr>
+        <tr><th scope="row">静态-动态关联<span class="sx-tag">源码地图指挥渗透测试</span></th><td data-l="Keygraph"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">完整支持</span> 静态地图指挥渗透测试；一套关联后的结果</div></div></td><td data-l="Semgrep"><div class="sx-cell"><span class="sx-mark sx-mark-no"></span><div><span class="visually-hidden">不提供</span></div></div></td></tr>
+        <tr><th scope="row">发现项记录系统<span class="sx-tag">一份权威记录</span></th><td data-l="Keygraph"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">完整支持</span> 每个漏洞跨工具只有一份去重后的权威发现项，带 SLA 跟踪与双向 Jira 同步</div></div></td><td data-l="Semgrep"><div class="sx-cell"><span class="sx-mark sx-mark-part"></span><div><b>部分支持</b>只在自家套件内整合；没有跨厂商的权威记录或修复 SLA 策略</div></div></td></tr>
+        <tr class="sx-band"><th colspan="3" scope="colgroup">部署与信任</th></tr>
+        <tr><th scope="row">可物理隔离运行<span class="sx-tag">引擎运行在你的边界内</span></th><td data-l="Keygraph"><div class="sx-cell"><span class="sx-mark"></span><div>Shannon 开源版和企业版在完成安装后可以搭配本地模型离线运行。企业版的安装与升级需要访问 Keygraph 制品仓库。</div></div></td><td data-l="Semgrep"><div class="sx-cell"><span class="sx-mark sx-mark-part"></span><div><b>部分支持</b>Semgrep CE 可用本地规则离线运行，并且 <code>--metrics off</code>; <code>semgrep ci</code> 只把发现项（绝不是源代码）送到云端 AppSec 平台，而 Semgrep Multimodal 默认会把代码发送给 OpenAI、Amazon Bedrock 与 Cloudflare Workers AI</div></div></td></tr>
+        <tr><th scope="row">BYOK：自带模型密钥<span class="sx-tag">你的密钥，你的提供方</span></th><td data-l="Keygraph"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">完整支持</span> 每个版本都支持自带模型密钥：Anthropic、OpenAI 或 AWS Bedrock，Shannon 开源版还支持 xAI（现阶段经 AWS Bedrock 或 Azure 运行 Grok）。在 Shannon Pro 中，模型请求经由 Keygraph 的 LLM 网关、使用你自己的密钥运行。Shannon 开源版和 Shannon 企业版还可以使用你自建的 OpenAI 或 Anthropic 兼容网关，或通过 Ollama、vLLM、LM Studio 使用本地模型</div></div></td><td data-l="Semgrep"><div class="sx-cell"><span class="sx-mark sx-mark-part"></span><div><b>部分支持</b>默认使用 OpenAI、Amazon Bedrock 与 Cloudflare Workers AI；自带密钥仅限企业版，可选 OpenAI、Amazon Bedrock、Microsoft Foundry、Google Gemini、xAI 或 Anthropic。换成你自己的 OpenAI 密钥会失去 Semgrep 微调过的模型，AI 检测扫描仍消耗 AI 点数，而且提供方列表里没有本地模型</div></div></td></tr>
         <tr class="sx-band"><th colspan="3" scope="colgroup">开源 &amp; pricing</th></tr>
-        <tr><th scope="row">开源<span class="sx-tag">Read it before you buy</span></th><td data-l="Keygraph"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">Full</span> Shannon, AGPL-3.0, 54k+ stars</div></div></td><td data-l="Semgrep"><div class="sx-cell"><span class="sx-mark sx-mark-part"></span><div><b>Partial</b>the CE engine is LGPL 2.1; Semgrep-maintained rules moved to the Semgrep Rules License v1.0 on December 13, 2024, for internal business use only, and Opengrep forked the engine at v1.100.0</div></div></td></tr>
-        <tr><th scope="row">定价 (public, sourced)<span class="sx-tag">What you actually pay</span></th><td data-l="Keygraph"><div class="sx-cell"><span></span><div>Pro $50 per active developer per month plus model usage; 企业版 custom. Shannon 开源版 is free</div></div></td><td data-l="Semgrep"><div class="sx-cell"><span></span><div>Free: Code and Supply Chain for up to 10 contributors and 10 private repos. Teams: Code $30, Supply Chain $30, Secrets $15 per contributor / mo, up to 500 private repos. 企业版: custom (as of November 24, 2026)</div></div></td></tr>
+        <tr><th scope="row">开源<span class="sx-tag">买之前先读它</span></th><td data-l="Keygraph"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">完整支持</span> Shannon，AGPL-3.0，54k+ star</div></div></td><td data-l="Semgrep"><div class="sx-cell"><span class="sx-mark sx-mark-part"></span><div><b>部分支持</b>CE 引擎为 LGPL 2.1；Semgrep 维护的规则已于 2024 年 12 月 13 日迁到 Semgrep Rules License v1.0，仅限内部商业使用；Opengrep 在 v1.100.0 处分叉了引擎</div></div></td></tr>
+        <tr><th scope="row">定价（公开、有出处）<span class="sx-tag">你实际要付的钱</span></th><td data-l="Keygraph"><div class="sx-cell"><span></span><div>Pro 每位活跃开发者每月 $50 外加模型用量；企业版另行报价。Shannon 开源版免费</div></div></td><td data-l="Semgrep"><div class="sx-cell"><span></span><div>Free：最多 10 名贡献者与 10 个私有仓库可用 Code 与 Supply Chain。Teams：每位贡献者每月 Code $30、Supply Chain $30、Secrets $15，最多 500 个私有仓库。企业版：另行报价（截至 2026 年 11 月 24 日）</div></div></td></tr>
       </tbody>
     </table>
     </div>
     <ul class="sx-key">
-      <li><span class="sx-mark" aria-hidden="true"></span>Full</li>
-      <li><span class="sx-mark sx-mark-part" aria-hidden="true"></span>Partial, limited or adjacent</li>
-      <li><span class="sx-mark sx-mark-no" aria-hidden="true"></span>Not offered</li>
+      <li><span class="sx-mark" aria-hidden="true"></span>完整支持</li>
+      <li><span class="sx-mark sx-mark-part" aria-hidden="true"></span>部分支持、有限或仅间接覆盖</li>
+      <li><span class="sx-mark sx-mark-no" aria-hidden="true"></span>不提供</li>
     </ul>
   </div>
 </section>
@@ -732,28 +732,28 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <section class="sx sx-runs">
   <div class="sx-in">
     <div class="sx-head">
-      <h2 id="jump-runs">How each one runs</h2>
-      <p><strong>Authorized use only.</strong> Shannon actively executes exploits. Run it only against applications and environments you own or have explicit written authorization to test, and never against production systems. Semgrep reads source code and never executes it.</p>
+      <h2 id="jump-runs">两者的运行方式</h2>
+      <p><strong>仅限获授权使用。</strong>Shannon 会真实执行漏洞利用。只对你拥有、或已获得明确书面授权测试的应用与环境运行它，绝不针对生产系统。Semgrep 只读取源代码，从不执行它。</p>
     </div>
     <div class="sx-pair sg-row">
       <div>
         <p class="sx-tag">Semgrep</p>
-        <h3>Rules matched against the source</h3>
-        <p class="sx-tag">no running app</p>
+        <h3>用规则匹配源码</h3>
+        <p class="sx-tag">不接触运行中的应用</p>
         <pre class="sx-code" tabindex="0">semgrep scan --config p/default \
   --metrics off --sarif-output=semgrep.sarif</pre>
-        <p><code>--config p/default</code> pulls a ruleset from the <a href="https://semgrep.dev/explore" rel="noopener noreferrer" target="_blank">Semgrep Registry</a>. Community Edition tracks taint <a href="https://docs.semgrep.dev/semgrep-pro-vs-oss" rel="noopener noreferrer" target="_blank">within a single function</a>. With an account, <code>semgrep ci</code> runs your organization&rsquo;s policies and can add <a href="https://docs.semgrep.dev/semgrep-code/semgrep-pro-engine-intro" rel="noopener noreferrer" target="_blank">cross-file analysis</a>.</p>
-        <p><strong>Output:</strong> text, JSON, SARIF, GitLab SAST, or JUnit XML (<a href="https://docs.semgrep.dev/getting-started/cli" rel="noopener noreferrer" target="_blank">formats</a>).</p>
+        <p><code>--config p/default</code> 会从 <a href="https://semgrep.dev/explore" rel="noopener noreferrer" target="_blank">Semgrep Registry</a> 拉取规则集。社区版的污点跟踪<a href="https://docs.semgrep.dev/semgrep-pro-vs-oss" rel="noopener noreferrer" target="_blank">仅限单个函数内</a>。有账号时，<code>semgrep ci</code> 会执行你所在组织的策略，并可启用<a href="https://docs.semgrep.dev/semgrep-code/semgrep-pro-engine-intro" rel="noopener noreferrer" target="_blank">跨文件分析</a>。</p>
+        <p><strong>输出：</strong>text、JSON、SARIF、GitLab SAST 或 JUnit XML（<a href="https://docs.semgrep.dev/getting-started/cli" rel="noopener noreferrer" target="_blank">格式</a>）。</p>
       </div>
       <div>
         <p class="sx-tag">Shannon 开源版</p>
-        <h3>The source, the running app, and a model</h3>
-        <p class="sx-tag">open-source AI pentester</p>
+        <h3>源码、运行中的应用与一个模型</h3>
+        <p class="sx-tag">开源 AI 渗透测试工具</p>
         <pre class="sx-code" tabindex="0">npx @keygraph/shannon@latest start \
   -u https://staging.example.com \
   -r /absolute/path/to/source</pre>
-        <p>Agents read the code and explore the running app for five classes: injection, XSS, authentication, authorization, and SSRF. A sixth exploit agent takes code-analysis findings outside those classes. Exploit agents then attempt a real proof of concept for each candidate, and in the default exploit mode only the ones that work reach the report.</p>
-        <p><strong>Output:</strong> reports in PDF, Markdown, JSON, and SARIF. SARIF also lists findings Shannon couldn&rsquo;t exploit, each marked with its status. The <a href="https://github.com/KeygraphHQ/shannon-action" rel="noopener noreferrer" target="_blank">GitHub Action</a> can fail the build at a severity you set, and it tells an incomplete assessment apart from a clean one. A full run <a href="/docs/explanations/faq/">typically takes a few hours</a>.</p>
+        <p>智能体会阅读代码并探索运行中的应用，覆盖五类问题：注入、XSS、认证、授权与 SSRF。第六个利用智能体处理这五类之外的代码分析发现项。利用智能体随后会为每个候选尝试真实的概念验证；在默认的 exploit 模式下，只有成功的那些才会进入报告。</p>
+        <p><strong>输出：</strong>报告支持 PDF、Markdown、JSON 与 SARIF。SARIF 也会列出 Shannon 未能利用的发现项，并标注各自状态。<a href="https://github.com/KeygraphHQ/shannon-action" rel="noopener noreferrer" target="_blank">GitHub Action</a> 可以按你设定的严重级别使构建失败，还能区分“评估不完整”与“干净通过”。一次完整运行<a href="/docs/explanations/faq/">通常需要几个小时</a>。</p>
       </div>
     </div>
   </div>
@@ -762,23 +762,23 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <section class="sx sx-from">
   <div class="sx-in">
-    <h2 id="jump-from">Coming from Semgrep</h2>
+    <h2 id="jump-from">从 Semgrep 过来</h2>
     <div class="sg-groups">
       <div>
-        <h3>Shannon 开源版 does it too</h3>
+        <h3>Shannon 开源版也能做到</h3>
         <ul>
-          <li><h4>Offline scans</h4><p>Shannon 开源版 can run air-gapped with a <a href="/docs/how-to/ai-providers/">local model</a> served through Ollama, vLLM, or LM Studio, and Keygraph never receives your source. Fetch the Shannon CLI and its Docker images, or <a href="/docs/how-to/source-build/">build it from source</a>, before you disconnect.</p></li>
-          <li><h4>SARIF in CI</h4><p>The <a href="/docs/how-to/ci-cd/">GitHub Action and the GitLab component</a> write SARIF and can fail the build at a severity you set.</p></li>
-          <li><h4>Free to start</h4><p>Shannon is AGPL-3.0, with no account and no credits. You pay your model provider, or use a ChatGPT subscription you already have. With Anthropic or OpenAI models, ChatGPT included, first complete the cyber verification each vendor asks of security testers (<a href="/docs/how-to/ai-providers/#cyber-safeguards-do-this-before-your-first-scan">AI providers guide</a>, <a href="/docs/tutorials/subscription-scan/">subscription guide</a>).</p></li>
+          <li><h4>离线扫描</h4><p>Shannon 开源版可以通过由 Ollama、vLLM 或 LM Studio 提供的<a href="/docs/how-to/ai-providers/">本地模型</a>物理隔离运行，Keygraph 永远不会收到你的源代码。断网之前，先获取 Shannon CLI 与它的 Docker 镜像，或者<a href="/docs/how-to/source-build/">从源码构建</a>。</p></li>
+          <li><h4>CI 中的 SARIF</h4><p><a href="/docs/how-to/ci-cd/">GitHub Action 与 GitLab 组件</a>会写出 SARIF，并可按你设定的严重级别使构建失败。</p></li>
+          <li><h4>免费上手</h4><p>Shannon 采用 AGPL-3.0，无需账号，也没有点数。你为自己的模型提供方付费，或者使用你已有的 ChatGPT 订阅。使用 Anthropic 或 OpenAI 模型（包括 ChatGPT）时，先要完成各厂商对安全测试人员要求的 cyber 验证（<a href="/docs/how-to/ai-providers/#cyber-safeguards-do-this-before-your-first-scan">AI 提供方指南</a>、<a href="/docs/tutorials/subscription-scan/">订阅使用指南</a>）。</p></li>
         </ul>
       </div>
       <div>
-        <h3>Shannon Pro adds it</h3>
+        <h3>Shannon Pro 在此之上增加</h3>
         <ul>
-          <li><h4>A scan on every pull request</h4><p>Pro&rsquo;s static analysis runs on pull requests, releases, and a schedule, with taint tracking on a <a href="/docs/explanations/keygraph-platform/">code property graph</a>.</p></li>
-          <li><h4>Dependencies and secrets</h4><p>SCA with reachability, and secrets scanning that includes repository history.</p></li>
-          <li><h4>Small teams at no cost</h4><p>The <a href="/community-program">社区计划</a> gives Pro, every module included, at no cost to seed or pre-Series-A startups with 20 or fewer active developers and to U.S. 501(c)(3) nonprofits.</p></li>
-          <li><h4>One place to triage</h4><p>Assignment, false-positive and risk-acceptance decisions, SLAs, and two-way Jira sync.</p></li>
+          <li><h4>每个 pull request 都扫描</h4><p>Pro 的静态分析运行在 pull request、发布与定时计划上，并在<a href="/docs/explanations/keygraph-platform/">代码属性图</a>上做污点跟踪。</p></li>
+          <li><h4>依赖与敏感信息</h4><p>带可达性判断的 SCA，以及覆盖仓库历史的敏感信息扫描。</p></li>
+          <li><h4>小团队零成本</h4><p><a href="/community-program">社区计划</a>向活跃开发者不超过 20 人的 seed 轮或 pre-Series-A 初创公司，以及美国 501(c)(3) 非营利组织，免费提供包含全部模块的 Pro。</p></li>
+          <li><h4>分诊集中在一处</h4><p>任务指派、误报与风险接受决定、SLA，以及双向 Jira 同步。</p></li>
         </ul>
       </div>
     </div>
@@ -788,22 +788,22 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <section class="sx sx-fits">
   <div class="sx-in sx-ask">
-    <h2>When Semgrep still fits</h2>
+    <h2>Semgrep 仍然合适的场景</h2>
     <ul class="sg-fits">
-      <li><p>You want your own coding standards enforced as rules that <a href="https://github.com/semgrep/semgrep" rel="noopener noreferrer" target="_blank">look like the code they match</a>.</p></li>
-      <li><p>The code isn&rsquo;t a web app you can run, such as a library or Terraform.</p></li>
+      <li><p>你想把自己的编码规范做成规则来强制执行，而且规则要<a href="https://github.com/semgrep/semgrep" rel="noopener noreferrer" target="_blank">长得像它所匹配的代码</a>。</p></li>
+      <li><p>代码不是能跑起来的 Web 应用，比如一个库或 Terraform。</p></li>
     </ul>
   </div>
 </section>
 
 
-<section class="sx sx-both">
+<section class="sx sx-两者都能">
   <div class="sx-in sg-file">
     <div>
-      <h2>Run both</h2>
-      <p>Shannon fits a release or a schedule against staging, and Semgrep fits every pull request. The Shannon job stays off pull requests, so an untrusted pull request never runs next to your model key, and it runs from a private repository: the Action refuses public ones, because its reports describe your vulnerabilities.</p>
-      <p>The Action runs Shannon 3.0.0 by default, and its default model is <code>anthropic:claude-sonnet-4-6</code>, so the secret holds an Anthropic key. See the <a href="/docs/how-to/ci-cd/">CI/CD docs</a> before you set a later <code>version</code> or another <code>model</code>.</p>
-      <p>The Semgrep job adapts Semgrep&rsquo;s <a href="https://docs.semgrep.dev/semgrep-ci/sample-ci-configs" rel="noopener noreferrer" target="_blank">Community Edition sample</a>. Uploading SARIF to GitHub code scanning from a private repository <a href="https://docs.github.com/en/code-security/code-scanning/introduction-to-code-scanning/about-code-scanning" rel="noopener noreferrer" target="_blank">needs a GitHub Code 安全 license</a>. Without one, set <code>upload-sarif</code> to <code>false</code> (the Action still saves its report and SARIF as workflow artifacts) and replace the Semgrep upload step with <code>actions/upload-artifact</code>.</p>
+      <h2>两者一起跑</h2>
+      <p>Shannon 适合对着预发环境按发布或定时计划运行，Semgrep 适合每个 pull request。Shannon 任务不放在 pull request 上，这样不受信任的 pull request 永远不会与你的模型密钥一起运行；而且它必须从私有仓库运行：Action 会拒绝公开仓库，因为它的报告描述的是你的漏洞。</p>
+      <p>Action 默认运行 Shannon 3.0.0，默认模型是 <code>anthropic:claude-sonnet-4-6</code>，所以密钥里放的是 Anthropic 密钥。设置更新的 <a href="/docs/how-to/ci-cd/">CI/CD 文档</a> 之前，请先参阅。之后若要换更新的 <code>version</code> 或其他 <code>model</code>.</p>
+      <p>Semgrep 任务改编自 Semgrep 的 <a href="https://docs.semgrep.dev/semgrep-ci/sample-ci-configs" rel="noopener noreferrer" target="_blank">社区版示例</a>。从私有仓库向 GitHub code scanning 上传 SARIF <a href="https://docs.github.com/en/code-security/code-scanning/introduction-to-code-scanning/about-code-scanning" rel="noopener noreferrer" target="_blank">需要 GitHub Code Security 许可证</a>。没有许可证时，请把 <code>upload-sarif</code> 设为 <code>false</code>（Action 仍会把它的报告与 SARIF 保存为 workflow 工件），并把 Semgrep 的上传步骤换成 <code>actions/upload-artifact</code>.</p>
     </div>
     <pre class="sx-code" tabindex="0">name: Security checks
 
@@ -851,41 +851,41 @@ jobs:
 <section class="sx sx-cost">
   <div class="sx-in">
     <div class="sx-head">
-      <h2 id="jump-cost">对比 security budgets, not seat prices</h2>
-      <p>A scanner seat next to a platform seat is the wrong comparison. The real one is a single platform against a scanner plus the separate pentest it still needs, plus the gap between them. Semgrep is static-only, so a team that needs assurance about the running app still buys a third-party penetration test on top.</p>
+      <h2 id="jump-cost">比较安全预算，而不是座位单价</h2>
+      <p>拿一个扫描器座位去对一个平台座位，是比较错了对象。真正的比较是：一个平台，对一个扫描器加上它仍然需要的独立渗透测试，再加上两者之间的差距。Semgrep 只有静态能力，所以需要对运行中的应用获得把握的团队，仍然要在这之上另购第三方渗透测试。</p>
     </div>
     <div class="sx-dial">
-      <label for="kg-calc-team">Contributors: <strong id="kg-calc-team-val">50</strong></label>
-      <input type="range" id="kg-calc-team" min="1" max="200" value="50" step="1" aria-label="Number of contributors">
+      <label for="kg-calc-team">贡献者数：<strong id="kg-calc-team-val">50</strong></label>
+      <input type="range" id="kg-calc-team" min="1" max="200" value="50" step="1" aria-label="贡献者数量">
     </div>
     <div class="sx-sum">
       <div>
-        <p class="sx-tag">Semgrep + annual pentest</p>
-        <p class="sx-total"><span id="c-comp-total">$32,000 to $57,000</span></p>
-        <p class="sx-tag">Per year</p>
+        <p class="sx-tag">Semgrep + 年度渗透测试</p>
+        <p class="sx-total"><span id="c-comp-total">$32,000 到 $57,000</span></p>
+        <p class="sx-tag">每年</p>
         <div class="sx-lines">
-          <div><span>Teams: Code + Secrets, $45 per contributor / month</span><span id="c-lic">$27,000</span></div>
-          <div><span>One web-app pentest, one point in time</span><span>$5,000 to $30,000</span></div>
+          <div><span>Teams：Code + Secrets，每位贡献者每月 $45</span><span id="c-lic">$27,000</span></div>
+          <div><span>一次 Web 应用渗透测试，一个时间点</span><span>$5,000 到 $30,000</span></div>
         </div>
-        <p>Static scanning plus a single engagement against the running app.</p>
+        <p>静态扫描，外加一次针对运行中的应用的测试委托。</p>
       </div>
       <div>
-        <p class="sx-tag">Keygraph &middot; all-in</p>
+        <p class="sx-tag">Keygraph &middot; 全包</p>
         <p class="sx-total"><span id="c-kg-total">$30,000</span></p>
-        <p class="sx-tag">Per year</p>
+        <p class="sx-tag">每年</p>
         <div class="sx-lines">
-          <div><span>Pro, $50 per active developer per month</span><span id="c-kg-devs">50 developers</span></div>
-          <div><span>Scans and pentests every build</span><span>included</span></div>
+          <div><span>Pro，每位活跃开发者每月 $50</span><span id="c-kg-devs">50 名开发者</span></div>
+          <div><span>每次构建都扫描与渗透测试</span><span>已包含</span></div>
         </div>
-        <p>Pro covers the whole cloud platform on your own model keys (BYOK): whitebox and blackbox pentesting, business-logic testing, agentic SAST, SCA, secrets scanning, and code remediation. No add-ons.</p>
+        <p>Pro 用你自己的模型密钥（BYOK）覆盖整个云平台：白盒与黑盒渗透测试、业务逻辑测试、智能体 SAST、SCA、敏感信息扫描与代码修复。没有附加费用。</p>
       </div>
     </div>
-    <p class="sx-big sg-verdict" id="c-verdict" aria-live="polite">Shannon Pro costs $30,000 a year plus model usage. Pentesting is included. <span class="en-quiet">At 50 contributors, Semgrep plus one annual pentest runs $32,000 to $57,000 a year.</span></p>
+    <p class="sx-big sg-verdict" id="c-verdict" aria-live="polite">Shannon Pro 每年 $30,000 外加模型用量。渗透测试已包含。<span class="en-quiet">在 50 名贡献者的规模下，Semgrep 加一次年度渗透测试每年要花 $32,000 到 $57,000。</span></p>
     <div class="p2-cta-row">
-      <a class="p2-btn p2-btn-ghost" href="/pricing">See full pricing</a>
+      <a class="p2-btn p2-btn-ghost" href="/pricing">查看完整定价</a>
       <a class="p2-btn p2-btn-primary" href="/demo?to=https%3A%2F%2Fcal.com%2Fteam%2Fkeygraph%2Fkeygraph-technical-demo">预约技术演示&nbsp;&rarr;</a>
     </div>
-    <p class="sx-fine">A contributor is anyone who made at least one commit to a Semgrep-scanned private repo in the last 90 days. 定价 sources: Semgrep Teams: Code $30 and Supply Chain $30 per contributor per month, sold per product, and Secrets $15 (semgrep.dev/pricing, checked November 24, 2026). A third-party web-application penetration test usually runs $5,000 to $30,000 per engagement (TCM 安全, July 2024; DeepStrike, checked November 24, 2026). Shannon Pro costs <a href="/pricing">$50 per active developer per month</a> plus model usage, computed here at the same headcount. Estimates for comparison only; actual costs vary by scope.</p>
+    <p class="sx-fine">贡献者指过去 90 天内至少向一个被 Semgrep 扫描的私有仓库提交过一次 commit 的人。定价来源：Semgrep Teams：Code 每位贡献者每月 $30、Supply Chain 每位贡献者每月 $30（按产品分别销售），Secrets $15（semgrep.dev/pricing，2026 年 11 月 24 日核对）。第三方 Web 应用渗透测试通常每次 $5,000 到 $30,000（TCM Security，2024 年 7 月；DeepStrike，2026 年 11 月 24 日核对）。Shannon Pro 为<a href="/pricing">每位活跃开发者每月 $50</a> 外加模型用量，此处按相同人数计算。估算仅用于对比；实际成本因范围而异。</p>
   </div>
     <script nonce="f9HmrGTnD5mGRzw4JNEylPcy">
     (function(){
@@ -911,12 +911,12 @@ jobs:
 
 <section class="sx sx-four">
   <div class="sx-in">
-    <h2>Four things a scanner leaves on the table</h2>
+    <h2>扫描器错过的四件事</h2>
     <ul class="sx-cols sx-cols-open" style="--n: 2">
-      <li><h3>A candidate to triage, not a confirmed bug</h3><p class="sx-tag">A pattern, not proof</p><p>A Semgrep rule fires when code resembles a known vulnerability, so your team is still left sorting real findings from false ones. Keygraph <strong>exploits each finding against the running app</strong> and puts only exploit-validated findings, each with a reproducible PoC, in the pentest report. A rule match indicates presence; an exploit demonstrates impact.</p></li>
-      <li><h3>Finding it is the start, not the finish</h3><p class="sx-tag">Detection, then closure</p><p>Semgrep hands you candidates and triage; the fix and the proof it worked happen elsewhere. Keygraph <strong>drives remediation and re-exploits to confirm</strong>: find, prove, fix, verify in one place, so the finding that goes in is the closure that comes out. The fix-and-verify half runs as tracked work: each response chosen, prioritized, and followed to closure.</p></li>
-      <li><h3>Risk no rule ever fires on</h3><p class="sx-tag">The running app</p><p>A novel flaw, or one that emerges from how components interact, matches nothing, because nobody thought to write a rule for it, and a static scanner cannot exploit it against the deployed app. Keygraph runs <strong>data-flow and behavioral analysis, then validates against the live app</strong>, so reachable, exploitable risk is the result, not a list of candidates.</p></li>
-      <li><h3>Verified closure, in your perimeter</h3><p class="sx-tag">A cleared rule is not a closed bug</p><p>Re-scanning only confirms a pattern no longer matches, which a clever patch can satisfy without fixing the bug. Keygraph can <strong>retest the running app after you deploy the fix</strong>. Self-hosted testing stays in your environment and uses the model endpoint you configure.</p></li>
+      <li><h3>给你的是待分诊的候选，不是已确认的缺陷</h3><p class="sx-tag">是模式，不是证据</p><p>当代码长得像已知漏洞时，Semgrep 规则就会命中，所以你的团队仍然要在真发现与误报之间分拣。Keygraph 会<strong>对运行中的应用逐个利用每个发现项</strong>，只有经利用验证、每个都带可复现 PoC 的发现项才进入渗透测试报告。规则命中说明存在；漏洞利用证明影响。</p></li>
+      <li><h3>发现只是起点，不是终点</h3><p class="sx-tag">检测，然后闭环</p><p>Semgrep 把候选和分诊交给你；修复与修复有效的证明发生在别处。Keygraph 则<strong>推动修复并再次利用以确认</strong>：发现、证明、修复、验证在同一处完成，送进去的是发现项，交出来的是闭环。修复与验证这一半作为受跟踪的工作运行：每个响应都被选定、排定优先级并跟进到闭环。</p></li>
+      <li><h3>任何规则都不会命中的风险</h3><p class="sx-tag">运行中的应用</p><p>新颖的缺陷，或从组件交互中产生的缺陷，不会命中任何规则，因为没有人想到为它写规则；而静态扫描器也无法把它拿去对已部署的应用做利用。Keygraph 运行<strong>数据流与行为分析，然后对在线应用验证</strong>，得到的是可达、可利用的风险，而不是一列候选。</p></li>
+      <li><h3>在你的边界内完成验证闭环</h3><p class="sx-tag">规则通过不等于缺陷关闭</p><p>重新扫描只能确认模式不再命中，一个取巧的补丁不用真正修复缺陷也能满足这一点。Keygraph 可以<strong>在你部署修复之后复测运行中的应用</strong>。自托管测试留在你的环境里，使用你配置的模型端点。</p></li>
     </ul>
   </div>
 </section>
@@ -924,12 +924,12 @@ jobs:
 
 <section class="sx sx-more">
   <div class="sx-in">
-    <h2>Get more with Keygraph</h2>
+    <h2>用 Keygraph 得到更多</h2>
     <ul class="sx-cols sx-cols-open">
-      <li><h3>Exploits the running app, not just flags code</h3><p>Keygraph&rsquo;s agentic pentester attacks the live app in a real browser and labels every result EXPLOITED, POTENTIAL, or FALSE POSITIVE with a reproducible PoC. Semgrep is static only; dynamic testing needs a third-party DAST integration.</p><p><a href="/agentic-blackbox-pentester">Learn more</a></p></li>
-      <li><h3>Static-dynamic correlation</h3><p>The static map directs the pentest, and both stages merge into one correlated result per vulnerability. Semgrep has no dynamic side to correlate against.</p><p><a href="/agentic-sast">Learn more</a></p></li>
-      <li><h3>Business-logic testing, dynamically proven</h3><p>Keygraph discovers an application&rsquo;s invariants, then exploits IDOR, broken auth, and tenant-isolation flaws against the running app. Semgrep Multimodal now flags these statically with AI reasoning, but never exploits them against the running app to prove they are real.</p><p><a href="/agentic-whitebox-pentester#business-logic">Learn more</a></p></li>
-      <li><h3>A cleared rule isn&rsquo;t a closed vulnerability</h3><p>Re-scanning confirms the pattern no longer matches, which a clever patch can satisfy without actually fixing the bug. After deployment, Keygraph can replay the original test against the running app to check the fix.</p><p><a href="/agentic-whitebox-pentester#fixes">Learn more</a></p></li>
+      <li><h3>利用运行中的应用，而不只是标记代码</h3><p>Keygraph 的智能体渗透测试工具在真实浏览器中攻击在线应用，并为每个结果标注 EXPLOITED、POTENTIAL 或 FALSE POSITIVE，附可复现 PoC。Semgrep 只有静态能力；动态测试需要第三方 DAST 集成。</p><p><a href="/agentic-blackbox-pentester">了解更多</a></p></li>
+      <li><h3>静态-动态关联</h3><p>静态地图指挥渗透测试，两个阶段合并为每个漏洞一条关联结果。Semgrep 没有可与之关联的动态侧。</p><p><a href="/agentic-sast">了解更多</a></p></li>
+      <li><h3>业务逻辑测试，动态证明</h3><p>Keygraph 发现应用的不变量，然后对运行中的应用利用 IDOR、失效认证与租户隔离缺陷。Semgrep Multimodal 现在能用 AI 推理在静态层面标记这些问题，但绝不会通过在运行中的应用上实际利用来证明它们是真的。</p><p><a href="/agentic-whitebox-pentester#business-logic">了解更多</a></p></li>
+      <li><h3>规则通过不等于漏洞关闭</h3><p>重新扫描只能确认模式不再命中，一个取巧的补丁不用真正修复缺陷也能满足这一点。部署之后，Keygraph 可以对运行中的应用重放原始测试来检验修复。</p><p><a href="/agentic-whitebox-pentester#fixes">了解更多</a></p></li>
     </ul>
   </div>
 </section>
@@ -940,52 +940,52 @@ jobs:
     <h2 id="jump-questions">FAQ</h2>
     <div class="sx-faq">
       <details>
-        <summary>Does Keygraph replace Semgrep?</summary>
-        <div class="sx-a"><p>It depends on your workflow. Keygraph combines static analysis with pentesting against your running app. Keep Semgrep alongside Keygraph if you rely on custom rules, editor feedback or existing CI checks.</p></div>
+        <summary>Keygraph 能取代 Semgrep 吗？</summary>
+        <div class="sx-a"><p>取决于你的工作流。Keygraph 把静态分析与针对运行中的应用的渗透测试结合在一起。如果你依赖自定义规则、编辑器反馈或既有 CI 检查，可以让 Semgrep 与 Keygraph 并存。</p></div>
       </details>
       <details>
-        <summary>Does Semgrep have DAST, or test my running application?</summary>
-        <div class="sx-a"><p>No. As of November 24, 2026, Semgrep&rsquo;s <a href="https://semgrep.dev/llms.txt" rel="noopener noreferrer" target="_blank">scanning products</a> are Code (SAST), Supply Chain (SCA), and Secrets, with Semgrep Multimodal adding AI detection, triage, and remediation and Semgrep Guardian scanning code as AI coding agents write it. Semgrep <a href="https://docs.semgrep.dev/introduction" rel="noopener noreferrer" target="_blank">scans source without executing it</a>. Its answer for dynamic testing is a partner: the <a href="https://semgrep.dev/blog/2025/sast-dast-finally-in-sync-how-semgrep-stackhawk-help-appsec-teams-prioritize-real-risks/" rel="noopener noreferrer" target="_blank">StackHawk integration</a>, announced in October 2025, correlates Semgrep findings with StackHawk&rsquo;s DAST results. Keygraph does both: it reads the code, then exploits the running app.</p></div>
+        <summary>Semgrep 有 DAST 吗？会测试我运行中的应用吗？</summary>
+        <div class="sx-a"><p>不。截至 2026 年 11 月 24 日，Semgrep 的<a href="https://semgrep.dev/llms.txt" rel="noopener noreferrer" target="_blank">扫描产品</a>是 Code（SAST）、Supply Chain（SCA）与 Secrets；Semgrep Multimodal 增加 AI 检测、分诊与修复，Semgrep Guardian 则在 AI 编码智能体写代码的同时扫描代码。Semgrep <a href="https://docs.semgrep.dev/introduction" rel="noopener noreferrer" target="_blank">扫描源码而不执行它</a>。它对动态测试给出的答案是找伙伴：<a href="https://semgrep.dev/blog/2025/sast-dast-finally-in-sync-how-semgrep-stackhawk-help-appsec-teams-prioritize-real-risks/" rel="noopener noreferrer" target="_blank">StackHawk 集成</a>于 2025 年 10 月发布，把 Semgrep 发现项与 StackHawk 的 DAST 结果关联起来。Keygraph 两样都做：读代码，然后利用运行中的应用。</p></div>
       </details>
       <details>
-        <summary>Does Shannon find broken access control?</summary>
-        <div class="sx-a"><p>Yes. Its authorization agents test horizontal and vertical access control against the running app, such as a user reaching records that belong to someone else, or a regular user reaching admin functions. Shannon Pro adds <a href="/docs/explanations/keygraph-platform/">business-logic invariants</a> such as tenant isolation and approval limits.</p></div>
+        <summary>Shannon 能发现失效的访问控制吗？</summary>
+        <div class="sx-a"><p>能。它的授权智能体会对运行中的应用测试横向与纵向访问控制，比如用户访问属于他人的记录，或普通用户访问管理员功能。Shannon Pro 还增加<a href="/docs/explanations/keygraph-platform/">业务逻辑不变量</a>，例如租户隔离与审批限额。</p></div>
       </details>
       <details>
-        <summary>Can Shannon run offline or air-gapped?</summary>
-        <div class="sx-a"><p>Yes, with a <a href="/docs/how-to/ai-providers/">local model</a> served through Ollama, vLLM, or LM Studio. Fetch the Shannon CLI and its Docker images, or <a href="/docs/how-to/source-build/">build it from source</a>, before you disconnect. Shannon 企业版 runs in your own AWS, GCP, or Azure account or on premises, air-gapped if needed. Offline use requires a local endpoint. Installs and upgrades need access to the Keygraph registry.</p></div>
+        <summary>Shannon 能离线或物理隔离运行吗？</summary>
+        <div class="sx-a"><p>能，通过 Ollama、vLLM 或 LM Studio 提供的<a href="/docs/how-to/ai-providers/">本地模型</a>即可。断网之前，先获取 Shannon CLI 与它的 Docker 镜像，或者<a href="/docs/how-to/source-build/">从源码构建</a>。Shannon 企业版运行在你自己的 AWS、GCP 或 Azure 账号中，或本地部署，需要时可物理隔离。离线使用需要本地端点。安装与升级需要访问 Keygraph 制品仓库。</p></div>
       </details>
       <details>
-        <summary>Does Shannon output SARIF, and does it run in GitLab CI?</summary>
-        <div class="sx-a"><p>Yes. Shannon writes SARIF 2.1.0, and it has a <a href="/docs/how-to/ci-cd/">GitHub Action and a GitLab component</a>. SARIF also lists findings Shannon couldn&rsquo;t exploit, each marked with its status. The GitLab component needs a self-hosted runner with the shell executor. On <a href="/docs/how-to/ci-cd/#other-ci-systems">any other CI</a>, run Shannon headlessly from the CLI on a runner with Docker and Docker Compose v2 that can reach staging, with your model key in <code>SHANNON_AI_API_KEY</code>. Shannon Pro connects to repositories in GitHub, GitLab, Azure DevOps, and Bitbucket.</p></div>
+        <summary>Shannon 能输出 SARIF 吗？能在 GitLab CI 中运行吗？</summary>
+        <div class="sx-a"><p>能。Shannon 输出 SARIF 2.1.0，并且提供<a href="/docs/how-to/ci-cd/">GitHub Action 与 GitLab 组件</a>。SARIF 也会列出 Shannon 未能利用的发现项，并标注各自状态。GitLab 组件需要带 shell executor 的自托管 runner。在<a href="/docs/how-to/ci-cd/#other-ci-systems">其他任何 CI</a> 上，用 CLI 以 headless 方式在能访问预发环境、装有 Docker 与 Docker Compose v2 的 runner 上运行 Shannon，模型密钥放在 <code>SHANNON_AI_API_KEY</code>。Shannon Pro 可连接 GitHub、GitLab、Azure DevOps 与 Bitbucket 中的仓库。</p></div>
       </details>
       <details>
-        <summary>Does Shannon need rules?</summary>
-        <div class="sx-a"><p>No. Shannon has no rule language. Its config file takes <a href="/docs/how-to/configuration/">focus and avoid rules</a> that steer where it spends effort, by URL path, header, parameter, or code path.</p></div>
+        <summary>Shannon 需要规则吗？</summary>
+        <div class="sx-a"><p>不需要。Shannon 没有规则语言。它的配置文件接受<a href="/docs/how-to/configuration/">focus 与 avoid 规则</a>，按 URL 路径、header、参数或代码路径引导它把精力花在哪里。</p></div>
       </details>
       <details>
-        <summary>Does Shannon use credits?</summary>
-        <div class="sx-a"><p>No. You pay your model provider, or nothing beyond the plan on a ChatGPT subscription. With Anthropic or OpenAI models, ChatGPT included, first complete the cyber verification each vendor asks of security testers (<a href="/docs/how-to/ai-providers/#cyber-safeguards-do-this-before-your-first-scan">AI providers guide</a>, <a href="/docs/tutorials/subscription-scan/">subscription guide</a>). Shannon Pro is $50 per active developer per month with every module included.</p></div>
+        <summary>Shannon 用点数吗？</summary>
+        <div class="sx-a"><p>不用。你为自己的模型提供方付费，或者使用 ChatGPT 订阅的套餐额度、此外无需再付。使用 Anthropic 或 OpenAI 模型（包括 ChatGPT）时，先要完成各厂商对安全测试人员要求的 cyber 验证（<a href="/docs/how-to/ai-providers/#cyber-safeguards-do-this-before-your-first-scan">AI 提供方指南</a>、<a href="/docs/tutorials/subscription-scan/">订阅使用指南</a>）。Shannon Pro 每位活跃开发者每月 $50，包含全部模块。</p></div>
       </details>
       <details>
-        <summary>What&rsquo;s the difference between Semgrep Multimodal and Keygraph&rsquo;s exploitation?</summary>
-        <div class="sx-a"><p>Triage and validation are different assessment steps. Semgrep Multimodal (formerly Semgrep Assistant) uses AI to triage and prioritize candidate findings so you review less noise; it does not attack the app. Keygraph performs vulnerability validation: it exploits the finding against the running application and records a reproducible proof-of-concept.</p></div>
+        <summary>Semgrep Multimodal 与 Keygraph 的漏洞利用有什么区别？</summary>
+        <div class="sx-a"><p>分诊与验证是两个不同的评估步骤。Semgrep Multimodal（前身为 Semgrep Assistant）用 AI 分诊并排序候选发现项，让你复核的噪音更少；它不攻击应用。Keygraph 做的是漏洞验证：对运行中的应用实际利用该发现项，并记录可复现的概念验证。</p></div>
       </details>
       <details>
-        <summary>Is Semgrep&rsquo;s free tier really enough?</summary>
-        <div class="sx-a"><p>For up to 10 contributors and 10 private repos, the free tier includes Semgrep Code with the Pro Engine and Pro rules, Supply Chain, and 60 AI credits a month. Secrets isn&rsquo;t in it (<a href="https://semgrep.dev/pricing/" rel="noopener noreferrer" target="_blank">pricing as of November 24, 2026</a>). Keygraph&rsquo;s <a href="/community-program">社区计划</a> gives Shannon Pro, every module included, at no cost to seed or pre-Series-A startups with 20 or fewer active developers and to U.S. 501(c)(3) nonprofits.</p></div>
+        <summary>Semgrep 的免费档真的够用吗？</summary>
+        <div class="sx-a"><p>对最多 10 名贡献者与 10 个私有仓库，免费档包含带 Pro Engine 与 Pro 规则的 Semgrep Code、Supply Chain，以及每月 60 个 AI 点数。Secrets 不在其中（<a href="https://semgrep.dev/pricing/" rel="noopener noreferrer" target="_blank">2026 年 11 月 24 日的定价</a>）。Keygraph 的<a href="/community-program">社区计划</a>向活跃开发者不超过 20 人的 seed 轮或 pre-Series-A 初创公司，以及美国 501(c)(3) 非营利组织，免费提供包含全部模块的 Shannon Pro。</p></div>
       </details>
       <details>
-        <summary>Is Semgrep open source, and what is Opengrep?</summary>
-        <div class="sx-a"><p>The engine is. Semgrep CE is <a href="https://docs.semgrep.dev/licensing" rel="noopener noreferrer" target="_blank">LGPL 2.1</a>. On December 13, 2024, Semgrep <a href="https://semgrep.dev/blog/2024/important-updates-to-semgrep-oss/" rel="noopener noreferrer" target="_blank">moved the rules it maintains</a>, Community and Pro, to the <a href="https://semgrep.dev/legal/rules-license/" rel="noopener noreferrer" target="_blank">Semgrep Rules License v1.0</a>, which allows internal business use only, and Semgrep&rsquo;s licensing docs say vendors cannot use those rules in competing products or SaaS offerings. <a href="https://github.com/opengrep/opengrep" rel="noopener noreferrer" target="_blank">Opengrep</a> is a fork of Semgrep CE at v1.100.0, also LGPL 2.1. It maintains no active ruleset of its own (its <a href="https://github.com/opengrep/opengrep-rules" rel="noopener noreferrer" target="_blank">opengrep-rules repository</a> is archived), so you bring your own rules. Shannon, Keygraph&rsquo;s open-source AI pentester, is AGPL-3.0 with 54k+ GitHub stars, and it needs no rules: it attacks the running app and, by default, reports only what it exploited.</p></div>
+        <summary>Semgrep 开源吗？Opengrep 是什么？</summary>
+        <div class="sx-a"><p>引擎开源。Semgrep CE 是<a href="https://docs.semgrep.dev/licensing" rel="noopener noreferrer" target="_blank">LGPL 2.1</a>。2024 年 12 月 13 日，Semgrep 把它维护的规则（Community 与 Pro）<a href="https://semgrep.dev/blog/2024/important-updates-to-semgrep-oss/" rel="noopener noreferrer" target="_blank">迁移</a>到<a href="https://semgrep.dev/legal/rules-license/" rel="noopener noreferrer" target="_blank">Semgrep Rules License v1.0</a>，该许可只允许内部商业使用，而且 Semgrep 的许可文档写明厂商不得在竞争产品或 SaaS 服务中使用这些规则。<a href="https://github.com/opengrep/opengrep" rel="noopener noreferrer" target="_blank">Opengrep</a> 是 Semgrep CE 在 v1.100.0 处的分叉，同为 LGPL 2.1。它没有维护自己的活跃规则集（其<a href="https://github.com/opengrep/opengrep-rules" rel="noopener noreferrer" target="_blank">opengrep-rules 仓库</a>已归档），所以规则要你自己带。Shannon 是 Keygraph 的开源 AI 渗透测试工具，AGPL-3.0，GitHub 上 54k+ star，而且不需要规则：它攻击运行中的应用，默认只报告它真正利用成功的部分。</p></div>
       </details>
       <details>
-        <summary>Does my source code or model traffic leave my environment?</summary>
-        <div class="sx-a"><p>It depends on how you deploy. With Shannon 开源版, reports go to a local workspace and model requests go straight to the provider or endpoint you configure, so Keygraph never receives your source or your model traffic. Shannon Pro deletes the working copy after each scan and retains encrypted findings, snippets and analysis artifacts. Pro logs prompts and responses in your US or EU region. These logs may contain code and are deleted after 45 days. With 企业版, you control retention and choose the model endpoint. With a local model, it runs fully offline. Semgrep Multimodal (formerly Semgrep Assistant) <a href="https://docs.semgrep.dev/semgrep-multimodal/privacy" rel="noopener noreferrer" target="_blank">sends code</a> to OpenAI, Amazon Bedrock, and Cloudflare Workers AI by default, under zero-data-retention agreements that bar training on it, and its AI-powered detection scans send full file contents.</p></div>
+        <summary>我的源代码或模型流量会离开我的环境吗？</summary>
+        <div class="sx-a"><p>取决于你怎么部署。使用 Shannon 开源版时，报告写入本地工作区，模型请求直达你配置的提供方或端点，Keygraph 永远不会收到你的源代码或模型流量。Shannon Pro 在每次扫描后删除工作副本，加密保留发现项、代码片段与分析产物。Pro 在你的美国或欧洲区域记录提示词与响应；这些日志可能包含代码，45 天后删除。使用企业版时，保留策略由你控制，模型端点由你选择。用本地模型则可完全离线运行。Semgrep Multimodal（前身为 Semgrep Assistant）默认会把代码<a href="https://docs.semgrep.dev/semgrep-multimodal/privacy" rel="noopener noreferrer" target="_blank">发送</a>给 OpenAI、Amazon Bedrock 与 Cloudflare Workers AI，虽有零数据保留协议、禁止用于训练，但其 AI 检测扫描会发送完整文件内容。</p></div>
       </details>
       <details>
-        <summary>How is Keygraph priced compared to Semgrep&rsquo;s per-contributor model?</summary>
-        <div class="sx-a"><p>Keygraph is priced per active developer, a comparable unit to Semgrep&rsquo;s per-contributor metering (Teams: Code and Supply Chain $30 per contributor per month each, Secrets $15, as of November 24, 2026); current rates are on the <a href="/pricing">pricing page</a>. We frame the value on the whole program rather than seat-vs-seat because a static-only buyer still pays separately for running-app pentesting. Shannon, the open-source engine, is free under AGPL-3.0.</p></div>
+        <summary>与 Semgrep 的按贡献者计费相比，Keygraph 如何定价？</summary>
+        <div class="sx-a"><p>Keygraph 按活跃开发者定价，与 Semgrep 的按贡献者计量是可比的单位（Teams：Code 与 Supply Chain 每位贡献者每月各 $30，Secrets $15，截至 2026 年 11 月 24 日）；现行价格见<a href="/pricing">定价页</a>。我们从整体方案而不是座位对座位的角度讲价值，因为只买静态能力的客户仍要为运行应用的渗透测试单独付费。开源引擎 Shannon 在 AGPL-3.0 下免费。</p></div>
       </details>
     </div>
   </div>
@@ -994,40 +994,40 @@ jobs:
 
 <section class="sx sx-refs" aria-labelledby="cmp-sources-h">
   <div class="sx-in">
-    <h2 id="cmp-sources-h">Sources</h2>
-    <p>Claims about Semgrep on this page are drawn from the primary references below, verified November 24, 2026.</p>
+    <h2 id="cmp-sources-h">出处</h2>
+    <p>本页关于 Semgrep 的论断均取自下方一手参考资料，核对于 2026 年 11 月 24 日。</p>
     <details class="kg-more">
-      <summary>View all 29 references</summary>
+      <summary>查看全部 29 条参考</summary>
       <ol class="sx-sources">
-        <li>Semgrep, 定价 (Free: Code and Supply Chain for up to 10 contributors and 10 private repos, with the Pro Engine, Pro rules, and 60 AI credits; Teams: Code $30, Supply Chain $30, Secrets $15 per contributor, 20 AI credits per contributor, up to 500 private repos; 企业版: custom, 50 AI credits per contributor; custom AI model provider on 企业版 only). <span class="sg-url">https://semgrep.dev/pricing/</span></li>
-        <li>Semgrep Docs, Usage and billing (contributor definition; AI credits per plan; AI-powered detection scans target issues such as IDOR and broken authorization, and still use AI credits on your own keys). <span class="sg-url">https://docs.semgrep.dev/usage-and-billing/overview</span></li>
-        <li>Semgrep Docs, Semgrep Multimodal (formerly Assistant) overview. <span class="sg-url">https://docs.semgrep.dev/semgrep-multimodal/overview</span></li>
-        <li>Semgrep, Introducing Semgrep Multimodal (AI IDOR / broken-auth detection). <span class="sg-url">https://semgrep.dev/blog/2026/attackers-cant-have-all-the-advantage-introducing-semgrep-multimodal/</span></li>
-        <li>Semgrep, Semgrep Supply Chain (reachability-based SCA). <span class="sg-url">https://semgrep.dev/products/semgrep-supply-chain/</span></li>
-        <li>Semgrep, Semgrep Secrets (semantic and entropy analysis with validation). <span class="sg-url">https://semgrep.dev/products/semgrep-secrets/</span></li>
-        <li>Semgrep, Important updates to Semgrep OSS (December 2024 rules license change). <span class="sg-url">https://semgrep.dev/blog/2024/important-updates-to-semgrep-oss/</span></li>
-        <li>Opengrep, repository (fork of Semgrep CE v1.100.0, LGPL 2.1). <span class="sg-url">https://github.com/opengrep/opengrep</span></li>
-        <li>Opengrep, opengrep-rules repository (archived). <span class="sg-url">https://github.com/opengrep/opengrep-rules</span></li>
-        <li>Semgrep Docs, 对比 Semgrep to Opengrep (Opengrep publishes no ruleset of its own). <span class="sg-url">https://docs.semgrep.dev/faq/comparisons/opengrep</span></li>
-        <li>Semgrep, Semgrep Rules License v1.0 (last updated December 13, 2024). <span class="sg-url">https://semgrep.dev/legal/rules-license/</span></li>
-        <li>Semgrep Docs, Licensing (LGPL 2.1 engine; vendors cannot use Semgrep-maintained rules in competing products or SaaS offerings; third-party registry rules keep their own licenses). <span class="sg-url">https://docs.semgrep.dev/licensing</span></li>
-        <li>Semgrep, Recognized in the 2025 Gartner Magic Quadrant for Application 安全 Testing. <span class="sg-url">https://semgrep.dev/blog/2025/semgrep-recognized-in-gartner-magic-quadrant/</span></li>
-        <li>Semgrep, SAST + DAST in sync with StackHawk (DAST is a third-party integration). <span class="sg-url">https://semgrep.dev/blog/2025/sast-dast-finally-in-sync-how-semgrep-stackhawk-help-appsec-teams-prioritize-real-risks/</span></li>
-        <li>Semgrep Docs, Customize Semgrep Multimodal (your own key requires a plan with BYOK; your own OpenAI key drops Semgrep&rsquo;s fine-tuned models; detection scans still consume AI credits). <span class="sg-url">https://docs.semgrep.dev/semgrep-multimodal/customize</span></li>
-        <li>Semgrep Docs, Triage and remediation (findings consolidated within the AppSec 平台; findings are candidates to triage). <span class="sg-url">https://docs.semgrep.dev/semgrep-code/triage-remediation</span></li>
-        <li>Semgrep Docs, Semgrep Multimodal privacy (OpenAI, Amazon Bedrock, and Cloudflare Workers AI by default; your own keys for Amazon Bedrock, OpenAI, Microsoft Foundry, Google Gemini, xAI, Anthropic; zero-data-retention agreements; AI-powered detection scans send full file contents). <span class="sg-url">https://docs.semgrep.dev/semgrep-multimodal/privacy</span></li>
-        <li>Semgrep, open-source repository (rules look like the code you already write; LGPL 2.1 CE engine). <span class="sg-url">https://github.com/semgrep/semgrep</span></li>
-        <li>Semgrep Docs, Rule ideas (deterministic, hand-written rules for specific, repeatable patterns). <span class="sg-url">https://docs.semgrep.dev/writing-rules/rule-ideas</span></li>
-        <li>Semgrep, llms.txt (product list; offline scan with a local rule file and --metrics off). <span class="sg-url">https://semgrep.dev/llms.txt</span></li>
-        <li>Semgrep Docs, Introduction (scans source code without executing it). <span class="sg-url">https://docs.semgrep.dev/introduction</span></li>
-        <li>Semgrep Docs, AppSec 平台 versus Community Edition (CE has single-function taint analysis). <span class="sg-url">https://docs.semgrep.dev/semgrep-pro-vs-oss</span></li>
-        <li>Semgrep Docs, Supported languages (Pro rule counts: 250+ JavaScript, 230+ TypeScript, 710+ Python). <span class="sg-url">https://docs.semgrep.dev/semgrep-ce-languages</span></li>
-        <li>Semgrep Docs, Semgrep metrics (--metrics off, SEMGREP_SEND_METRICS; semgrep ci never sends source code). <span class="sg-url">https://docs.semgrep.dev/metrics</span></li>
-        <li>Semgrep Docs, Local CLI scans (text, JSON, SARIF, GitLab SAST, and JUnit XML output). <span class="sg-url">https://docs.semgrep.dev/getting-started/cli</span></li>
-        <li>Semgrep Docs, Sample CI configurations (Community Edition GitHub Actions sample). <span class="sg-url">https://docs.semgrep.dev/semgrep-ci/sample-ci-configs</span></li>
-        <li>GitHub Docs, About code scanning (code scanning on private repositories needs a GitHub Code 安全 license). <span class="sg-url">https://docs.github.com/en/code-security/code-scanning/introduction-to-code-scanning/about-code-scanning</span></li>
-        <li>DeepStrike, Penetration testing cost (a single web application usually $5,000 to $30,000, checked November 24, 2026). <span class="sg-url">https://deepstrike.io/blog/penetration-testing-cost</span></li>
-        <li>TCM 安全, How much does a penetration test cost? (web application testing $5,000 to $30,000, published July 12, 2024). <span class="sg-url">https://tcm-sec.com/how-much-does-a-penetration-test-cost/</span></li>
+        <li>Semgrep，定价（Free：最多 10 名贡献者与 10 个私有仓库可用 Code 与 Supply Chain，含 Pro Engine、Pro 规则与 60 个 AI 点数；Teams：每位贡献者 Code $30、Supply Chain $30、Secrets $15，每位贡献者 20 个 AI 点数，最多 500 个私有仓库；企业版：另行报价，每位贡献者 50 个 AI 点数；自定义 AI 模型提供方仅限企业版）。 <span class="sg-url">https://semgrep.dev/pricing/</span></li>
+        <li>Semgrep Docs，Usage and billing（贡献者定义；各套餐的 AI 点数；AI 检测扫描针对 IDOR、失效授权等问题，且使用你自己的密钥时同样消耗 AI 点数）。 <span class="sg-url">https://docs.semgrep.dev/usage-and-billing/overview</span></li>
+        <li>Semgrep Docs，Semgrep Multimodal（前身为 Assistant）概览。 <span class="sg-url">https://docs.semgrep.dev/semgrep-multimodal/overview</span></li>
+        <li>Semgrep，Introducing Semgrep Multimodal（AI IDOR/失效认证检测）。 <span class="sg-url">https://semgrep.dev/blog/2026/attackers-cant-have-all-the-advantage-introducing-semgrep-multimodal/</span></li>
+        <li>Semgrep，Semgrep Supply Chain（基于可达性的 SCA）。 <span class="sg-url">https://semgrep.dev/products/semgrep-supply-chain/</span></li>
+        <li>Semgrep，Semgrep Secrets（语义与熵分析并带验证）。 <span class="sg-url">https://semgrep.dev/products/semgrep-secrets/</span></li>
+        <li>Semgrep，Semgrep OSS 的重要更新（2024 年 12 月规则许可变更）。 <span class="sg-url">https://semgrep.dev/blog/2024/important-updates-to-semgrep-oss/</span></li>
+        <li>Opengrep，repository（Semgrep CE v1.100.0 的分叉，LGPL 2.1）。 <span class="sg-url">https://github.com/opengrep/opengrep</span></li>
+        <li>Opengrep，opengrep-rules 仓库（已归档）。 <span class="sg-url">https://github.com/opengrep/opengrep-rules</span></li>
+        <li>Semgrep Docs，Semgrep 与 Opengrep 的对比（Opengrep 没有发布自己的规则集）。 <span class="sg-url">https://docs.semgrep.dev/faq/comparisons/opengrep</span></li>
+        <li>Semgrep，Semgrep Rules License v1.0（最后更新于 2024 年 12 月 13 日）。 <span class="sg-url">https://semgrep.dev/legal/rules-license/</span></li>
+        <li>Semgrep Docs，Licensing（LGPL 2.1 引擎；厂商不得在竞争产品或 SaaS 服务中使用 Semgrep 维护的规则；第三方规则库规则保留各自许可）。 <span class="sg-url">https://docs.semgrep.dev/licensing</span></li>
+        <li>Semgrep，入选 2025 年 Gartner 应用安全测试魔力象限。 <span class="sg-url">https://semgrep.dev/blog/2025/semgrep-recognized-in-gartner-magic-quadrant/</span></li>
+        <li>Semgrep，SAST + DAST in sync with StackHawk（DAST 是第三方集成）。 <span class="sg-url">https://semgrep.dev/blog/2025/sast-dast-finally-in-sync-how-semgrep-stackhawk-help-appsec-teams-prioritize-real-risks/</span></li>
+        <li>Semgrep Docs，Customize Semgrep Multimodal（自带密钥需要含 BYOK 的套餐；换成自己的 OpenAI 密钥会失去 Semgrep 微调过的模型；检测扫描仍消耗 AI 点数）。 <span class="sg-url">https://docs.semgrep.dev/semgrep-multimodal/customize</span></li>
+        <li>Semgrep Docs，Triage and remediation（发现项整合在 AppSec 平台内；发现项是待分诊的候选）。 <span class="sg-url">https://docs.semgrep.dev/semgrep-code/triage-remediation</span></li>
+        <li>Semgrep Docs，Semgrep Multimodal privacy（默认 OpenAI、Amazon Bedrock 与 Cloudflare Workers AI；自带密钥可选 Amazon Bedrock、OpenAI、Microsoft Foundry、Google Gemini、xAI、Anthropic；零数据保留协议；AI 检测扫描会发送完整文件内容）。 <span class="sg-url">https://docs.semgrep.dev/semgrep-multimodal/privacy</span></li>
+        <li>Semgrep，开源仓库（规则长得像你已经在写的代码；LGPL 2.1 CE 引擎）。 <span class="sg-url">https://github.com/semgrep/semgrep</span></li>
+        <li>Semgrep Docs，Rule ideas（针对具体、可复现模式的确定性手写规则）。 <span class="sg-url">https://docs.semgrep.dev/writing-rules/rule-ideas</span></li>
+        <li>Semgrep，llms.txt（产品列表；用本地规则文件并加 --metrics off 可离线扫描）。 <span class="sg-url">https://semgrep.dev/llms.txt</span></li>
+        <li>Semgrep Docs，Introduction（扫描源代码而不执行它）。 <span class="sg-url">https://docs.semgrep.dev/introduction</span></li>
+        <li>Semgrep Docs，AppSec 平台与 Community Edition 的对比（CE 只有单函数污点分析）。 <span class="sg-url">https://docs.semgrep.dev/semgrep-pro-vs-oss</span></li>
+        <li>Semgrep Docs，Supported languages（Pro 规则数：JavaScript 250+、TypeScript 230+、Python 710+）。 <span class="sg-url">https://docs.semgrep.dev/semgrep-ce-languages</span></li>
+        <li>Semgrep Docs，Semgrep metrics（--metrics off、SEMGREP_SEND_METRICS；semgrep ci 绝不发送源代码）。 <span class="sg-url">https://docs.semgrep.dev/metrics</span></li>
+        <li>Semgrep Docs，Local CLI scans（text、JSON、SARIF、GitLab SAST 与 JUnit XML 输出）。 <span class="sg-url">https://docs.semgrep.dev/getting-started/cli</span></li>
+        <li>Semgrep Docs，Sample CI configurations（Community Edition 的 GitHub Actions 示例）。 <span class="sg-url">https://docs.semgrep.dev/semgrep-ci/sample-ci-configs</span></li>
+        <li>GitHub Docs，About code scanning（私有仓库的 code scanning 需要 GitHub Code Security 许可证）。 <span class="sg-url">https://docs.github.com/en/code-security/code-scanning/introduction-to-code-scanning/about-code-scanning</span></li>
+        <li>DeepStrike，Penetration testing cost（单个 Web 应用通常 $5,000 到 $30,000，2026 年 11 月 24 日核对）。 <span class="sg-url">https://deepstrike.io/blog/penetration-testing-cost</span></li>
+        <li>TCM Security，How much does a penetration test cost?（Web 应用测试 $5,000 到 $30,000，发布于 2024 年 7 月 12 日）。 <span class="sg-url">https://tcm-sec.com/how-much-does-a-penetration-test-cost/</span></li>
       </ol>
     </details>
   </div>
@@ -1037,11 +1037,11 @@ jobs:
 <section class="kc kc-rule">
   <canvas class="kh-canvas" aria-hidden="true"></canvas>
   <div class="kc-copy">
-    <h2>Don't take our word for it.<br> Test Keygraph against your own app.</h2>
-    <p class="kh-sub">Run Keygraph against your own environment and judge the evidence: working exploits against your running application, and fixes proven closed by re-exploitation.</p>
+    <h2>别只听我们说。<br> 在你自己的应用上检验 Keygraph。</h2>
+    <p class="kh-sub">在你的环境里运行 Keygraph，让证据说话：对你的运行应用拿出可运行的漏洞利用，并用再次利用证明修复已经闭环。</p>
     <div class="p2-cta-row">
       <a href="/demo?to=https%3A%2F%2Fcal.com%2Fteam%2Fkeygraph%2Fkeygraph-technical-demo" class="p2-btn p2-btn-primary">预约技术演示&nbsp;&rarr;</a>
-      <a href="https://github.com/KeygraphHQ/shannon" class="p2-btn p2-btn-ghost" target="_blank" rel="noopener noreferrer">Try Shannon on GitHub</a>
+      <a href="https://github.com/KeygraphHQ/shannon" class="p2-btn p2-btn-ghost" target="_blank" rel="noopener noreferrer">在 GitHub 上试试 Shannon</a>
     </div>
   </div>
 </section>

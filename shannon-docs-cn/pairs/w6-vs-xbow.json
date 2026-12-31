@@ -1,0 +1,630 @@
+[
+ {
+  "s": "Keygraph 对比 XBOW | Keygraph",
+  "cn": "Keygraph 对比 XBOW（汉化版）| Keygraph"
+ },
+ {
+  "s": "content=\"XBOW proved autonomous offense. Keygraph runs exploit-validated pentesting self-hosted on your keys, can retest deployed fixes, and adds SAST, SCA and secrets scanning.\"",
+  "cn": "content=\"XBOW 证明了自主进攻可行。Keygraph 在你自己的密钥上自托管运行经漏洞利用验证的渗透测试，能复测已部署的修复，并增加 SAST、SCA 与敏感信息扫描。\""
+ },
+ {
+  "s": "Keygraph: pentesting <br>that goes further <br>than XBOW",
+  "cn": "Keygraph：渗透测试，<br>走得更远，<br>超过 XBOW"
+ },
+ {
+  "s": "对比 pentest evidence, code coverage and what your team can do after a finding.",
+  "cn": "对比渗透测试证据、代码覆盖面，以及发现项之后你的团队能做什么。"
+ },
+ {
+  "s": "Shannon on GitHub",
+  "cn": "GitHub 上的 Shannon"
+ },
+ {
+  "s": "Both tools verify vulnerabilities in a running app. <span class=\"en-quiet\">What happens next?</span>",
+  "cn": "两款工具都能在运行中的应用里验证漏洞。<span class=\"en-quiet\">然后呢？</span>"
+ },
+ {
+  "s": "Keygraph combines pentesting with code and dependency checks. Your team can triage findings, review proposed fixes and request retests in one place.",
+  "cn": "Keygraph 把渗透测试与代码和依赖检查结合在一起。你的团队可以在一处完成发现项分诊、复核建议修复并发起复测。"
+ },
+ {
+  "s": "A great pentest isn&rsquo;t a whole AppSec program",
+  "cn": "一次出色的渗透测试不等于整个 AppSec 项目"
+ },
+ {
+  "s": "XBOW set out to automate blackbox penetration testing. A penetration test, however strong, is one assessment technique within a broader security assessment program: your team still has to cover the attack surface the test never reached, remediate what it finds, and re-test to verify the fixes. Keygraph pairs the same autonomous offensive testing with the platform that runs the rest: a force multiplier for security teams and pentesters, not a replacement.",
+  "cn": "XBOW 的目标是把黑盒渗透测试自动化。然而渗透测试无论多强，都只是更完整的安全评估项目中的一种评估手段：你的团队仍然要覆盖测试从未触达的攻击面、修复它发现的问题，并通过复测验证修复。Keygraph 把同样的自主攻击性测试与承担其余工作的平台配成一套：它是安全团队与渗透测试人员的力量放大器，不是替代品。"
+ },
+ {
+  "s": "A specialist attacker",
+  "cn": "专精的攻击者"
+ },
+ {
+  "s": "autonomous offense",
+  "cn": "自主进攻"
+ },
+ {
+  "s": "Autonomous testing of the running app, at machine scale",
+  "cn": "对运行中的应用做机器规模的自主测试"
+ },
+ {
+  "s": "Validated PoCs and compliance-ready pentest reports",
+  "cn": "经验证的 PoC 与合规可用的渗透测试报告"
+ },
+ {
+  "s": "Blackbox by default, with optional source upload as context",
+  "cn": "默认黑盒，可选上传源码作为上下文"
+ },
+ {
+  "s": "No continuous SAST, SCA, or secrets scanning",
+  "cn": "没有持续的 SAST、SCA 或敏感信息扫描"
+ },
+ {
+  "s": "Doesn&rsquo;t write the fix or track it to closure in your SDLC",
+  "cn": "不编写修复，也不会在你的 SDLC 中把修复跟到闭环"
+ },
+ {
+  "s": "Hosted platform; self-hosted deployment not publicly documented",
+  "cn": "托管平台；自托管部署未见公开说明"
+ },
+ {
+  "s": "A formidable autonomous <b>attacker</b>, built for exploitation.",
+  "cn": "一个强悍的自主<b>攻击者</b>，为利用而生。"
+ },
+ {
+  "s": "The whole program",
+  "cn": "整个项目"
+ },
+ {
+  "s": "the AppSec platform",
+  "cn": "AppSec 平台"
+ },
+ {
+  "s": "Exploits running apps, blackbox and whitebox",
+  "cn": "利用运行中的应用，黑盒与白盒兼备"
+ },
+ {
+  "s": "Continuous SAST, SCA, and secrets scanning",
+  "cn": "持续的 SAST、SCA 与敏感信息扫描"
+ },
+ {
+  "s": "Findings tied to code, with static-dynamic correlation",
+  "cn": "发现项关联到代码，并做静态-动态关联"
+ },
+ {
+  "s": "Drives the fix and ",
+  "cn": "推动修复并"
+ },
+ {
+  "s": "re-runs",
+  "cn": "重放"
+ },
+ {
+  "s": " the exploit to verify it",
+  "cn": " 该漏洞利用加以验证"
+ },
+ {
+  "s": "Self-hosted in your perimeter, on your own keys",
+  "cn": "在你的边界内自托管，用你自己的密钥"
+ },
+ {
+  "s": "One system of record, from finding to verified closure",
+  "cn": "从发现项到已验证闭环的一套记录系统"
+ },
+ {
+  "s": "Exploitation is one capability, <b>not the whole job.</b>",
+  "cn": "利用只是其中一项能力，<b>不是全部工作。</b>"
+ },
+ {
+  "s": "Both find and prove. Only one closes the loop.",
+  "cn": "两者都会发现并证明。只有一方能闭环。"
+ },
+ {
+  "s": "XBOW and Keygraph both do the offensive half: autonomous vulnerability identification, real exploitation, and validation with reproducible proof. The difference is everything around and after the exploit: who assesses the rest of the attack surface, who drives remediation, and who re-tests to prove the fix held.",
+  "cn": "XBOW 与 Keygraph 都做进攻这一半：自主识别漏洞、真实利用、以可复现证据完成验证。差别在利用之外与之后的一切：谁来评估其余攻击面，谁推动修复，谁来复测以证明修复有效。"
+ },
+ {
+  "s": "Find: full. Prove: full. Fix: not offered. Verify: partial.",
+  "cn": "发现：全。证明：全。修复：不提供。验证：部分。"
+ },
+ {
+  "s": "Find: full. Prove: full. Fix: full. Verify: full.",
+  "cn": "发现：全。证明：全。修复：全。验证：全。"
+ },
+ {
+  "s": "XBOW identifies and validates vulnerabilities against the running app and can re-test a fix on demand, but writing and tracking the fix is left to your team. Keygraph continues through Fix and Verify: remediation lands as a reviewable pull request, and the original exploit is re-run to confirm the fix.",
+  "cn": "XBOW 会针对运行中的应用识别并验证漏洞，也能按需复测修复，但编写与跟踪修复留给了你的团队。Keygraph 则继续走完修复与验证：修复以可复核的 pull request 落地，并重放原始漏洞利用来确认修复有效。"
+ },
+ {
+  "s": "Find",
+  "cn": "发现"
+ },
+ {
+  "s": "Both discover vulnerabilities autonomously. XBOW maps the running app; Keygraph also sweeps the code behind it: SAST, SCA, and secrets.",
+  "cn": "两者都自主发现漏洞。XBOW 摸清运行中的应用；Keygraph 还会扫它背后的代码：SAST、SCA 与敏感信息。"
+ },
+ {
+  "s": "Prove",
+  "cn": "证明"
+ },
+ {
+  "s": "Real, working exploits with reproducible PoCs. This is XBOW&rsquo;s home turf, and Keygraph matches it: No Exploit, No Report; a finding is filed only when a working proof-of-concept exists. Validation, not prediction, on both sides.",
+  "cn": "真实可运行的漏洞利用，附可复现 PoC。这是 XBOW 的主场，而 Keygraph 与之看齐：No Exploit, No Report——只有存在可运行的概念验证，才会提交发现项。双方都是验证，而非预测。"
+ },
+ {
+  "s": "Fix",
+  "cn": "修复"
+ },
+ {
+  "s": "Keygraph drives remediation: source-level fixes proposed as reviewable pull requests, tracked to closure on one deduplicated, Jira-synced findings list with SLA tracking, rather than handing your team a report.",
+  "cn": "Keygraph 推动修复落地：源码级修复以可复核的 pull request 提出，在一份去重、同步 Jira 的发现项列表上跟踪到闭环，带 SLA 跟踪，而不是丢给你的团队一份报告。"
+ },
+ {
+  "s": "Verify",
+  "cn": "验证"
+ },
+ {
+  "s": "Keygraph, XBOW partial",
+  "cn": "Keygraph，XBOW 部分"
+ },
+ {
+  "s": "XBOW can re-test a fix when you request it. After the fix ships, Keygraph can retest the running app and record the outcome.",
+  "cn": "XBOW 可在你提出请求时复测修复。修复发布之后，Keygraph 可以复测运行中的应用并记录结果。"
+ },
+ {
+  "s": "<span class=\"en-quiet\">Offense is commoditizing.</span> Closure isn&rsquo;t.",
+  "cn": "<span class=\"en-quiet\">进攻能力正在商品化。</span>闭环能力没有。"
+ },
+ {
+  "s": "XBOW proved that autonomous exploitation works at scale, and topping HackerOne&rsquo;s US leaderboard against production targets is genuinely hard to do. Keygraph fields the same capability: autonomous testing validated by working exploits. On pure offense, the evidence is public.",
+  "cn": "XBOW 证明了自主利用可以规模化运作，而且在生产目标上登顶 HackerOne 美国榜单确实是件很难的事。Keygraph 具备同样的能力：以可运行的漏洞利用来验证的自主测试。在纯进攻层面，证据是公开的。"
+ },
+ {
+  "s": "In Doyensec&rsquo;s Aikido-sponsored study of Photoview 2.4.0, a $4,000 XBOW assessment reported 7 verified findings in about two days (Aikido&rsquo;s $4,000 scan reported 32). Keygraph ran Shannon 3.0, the open-source pentester Shannon Pro and 企业版 are built on, against the same deployment: with Claude Opus 5 it found <b>23 verified issues in 2h 24m for $115</b> in model tokens, and a $6.10 run on DeepSeek v4 Flash still caught the critical pre-auth SQL injection (CVSS 9.8) that Photoview later patched. <a href=\"/shannon-benchmark\">Read the full benchmark</a>.",
+  "cn": "在 Doyensec 受 Aikido 赞助的 Photoview 2.4.0 研究中，一次 $4,000 的 XBOW 评估在约两天内报告了 7 个已验证发现项（Aikido 的 $4,000 扫描报告了 32 个）。Keygraph 让 Shannon 3.0——Shannon Pro 与企业版所基于的开源渗透测试工具——对同一部署运行：搭配 Claude Opus 5，它<b>在 2 小时 24 分钟内以 $115 的模型 token 找到 23 个已验证问题</b>；一次 $6.10 的 DeepSeek v4 Flash 运行也抓到了 Photoview 后来修补的那个 pre-auth SQL 注入严重漏洞（CVSS 9.8）。<a href=\"/shannon-benchmark\">阅读完整基准测试</a>。"
+ },
+ {
+  "s": "But as offensive AI matures, <b>landing an exploit stops being the differentiator.</b> What separates products now is everything around it: assessing the attack surface a single test never reaches, driving remediation to a reviewed, merged fix, and re-testing to confirm the issue stays closed. That&rsquo;s where a platform pulls away from a pentest-only product.",
+  "cn": "但随着进攻型 AI 成熟，<b>成功落地一次利用不再是最主要的差异点。</b>现在区分产品的是它周围的一切：评估单次测试永远触达不到的攻击面，推动修复走完评审与合并，再复测确认问题保持关闭。平台正是在这里把只做渗透测试的产品甩开。"
+ },
+ {
+  "s": "How Keygraph compares to XBOW",
+  "cn": "Keygraph 与 XBOW 的对比"
+ },
+ {
+  "s": "Capability comparison: Keygraph versus XBOW",
+  "cn": "能力对比：Keygraph 与 XBOW"
+ },
+ {
+  "s": "Capability",
+  "cn": "能力"
+ },
+ {
+  "s": "Autonomous offense",
+  "cn": "自主进攻"
+ },
+ {
+  "s": "Autonomous pentest of the running app<span class=\"sx-tag\">Real attacks at machine scale</span>",
+  "cn": "对运行中的应用做自主渗透测试<span class=\"sx-tag\">机器规模的真实攻击</span>"
+ },
+ {
+  "s": "Blackbox testing<span class=\"sx-tag\">External attacker view, zero knowledge</span>",
+  "cn": "黑盒测试<span class=\"sx-tag\">外部攻击者视角，零知识</span>"
+ },
+ {
+  "s": "zero-knowledge agents attack from outside, no code access",
+  "cn": " 零知识智能体从外部发起攻击，不接触代码"
+ },
+ {
+  "s": "its core discipline; external attacker view",
+  "cn": "它的看家本领；外部攻击者视角"
+ },
+ {
+  "s": "Gray-box testing<span class=\"sx-tag\">Blackbox plus provided context and steerability</span>",
+  "cn": "灰盒测试<span class=\"sx-tag\">黑盒加上你提供的上下文与可控引导</span>"
+ },
+ {
+  "s": "optional credentials, focus areas, business context, and OpenAPI specs steer the agents",
+  "cn": " 可选凭据、关注范围、业务上下文与 OpenAPI 规范为智能体引导方向"
+ },
+ {
+  "s": "optional source upload and context steer its attacks",
+  "cn": "可选上传源码与上下文为它的攻击引导方向"
+ },
+ {
+  "s": "Exploit validation / reproducible PoC<span class=\"sx-tag\">Reproducible, not theoretical. Penetration test evidence.</span>",
+  "cn": "漏洞利用验证 / 可复现 PoC<span class=\"sx-tag\">可复现，而非纸上谈兵。渗透测试级证据。</span>"
+ },
+ {
+  "s": "Coverage &amp; correlation",
+  "cn": "覆盖面与关联"
+ },
+ {
+  "s": "Whitebox (source-aware) testing<span class=\"sx-tag\">Agents read your source</span>",
+  "cn": "白盒（感知源码）测试<span class=\"sx-tag\">智能体会读你的源码</span>"
+ },
+ {
+  "s": "agents read your source and generate precise exploits",
+  "cn": "智能体阅读你的源码并生成精准的漏洞利用"
+ },
+ {
+  "s": " blackbox by default; optional source upload as context, not a source analyzer",
+  "cn": " 默认黑盒；可选上传源码作为上下文，而不是源码分析器"
+ },
+ {
+  "s": "Source-side SAST / SCA / secrets<span class=\"sx-tag\">The code-side surface</span>",
+  "cn": "源码侧 SAST / SCA / 敏感信息<span class=\"sx-tag\">代码这一侧的攻击面</span>"
+ },
+ {
+  "s": "the full source-side suite",
+  "cn": "完整的源码侧套件"
+ },
+ {
+  "s": "not marketed (offense only)",
+  "cn": "未作为产品提供（只做进攻）"
+ },
+ {
+  "s": "Static-dynamic correlation<span class=\"sx-tag\">The source map directs the pentest</span>",
+  "cn": "静态-动态关联<span class=\"sx-tag\">源码地图指挥渗透测试</span>"
+ },
+ {
+  "s": "the static map directs the pentest",
+  "cn": " 静态地图指挥渗透测试"
+ },
+ {
+  "s": " merges uploaded source with dynamic testing; no documented persistent correlated record",
+  "cn": " 把上传的源码与动态测试合并；没有公开说明的持久关联记录"
+ },
+ {
+  "s": "Business-logic testing<span class=\"sx-tag\">Invariant discovery + PoC</span>",
+  "cn": "业务逻辑测试<span class=\"sx-tag\">不变量发现 + PoC</span>"
+ },
+ {
+  "s": "source-informed invariant discovery + PoC",
+  "cn": "基于源码信息的不变量发现 + PoC"
+ },
+ {
+  "s": " blackbox exploration may surface some",
+  "cn": " 黑盒探索可能发现一部分"
+ },
+ {
+  "s": "Deployment &amp; trust",
+  "cn": "部署与信任"
+ },
+ {
+  "s": "Runs air-gapped<span class=\"sx-tag\">Engine runs in your perimeter</span>",
+  "cn": "可物理隔离运行<span class=\"sx-tag\">引擎运行在你的边界内</span>"
+ },
+ {
+  "s": "Shannon 开源版 and 企业版 can run offline after setup with a local model. 企业版 installs and upgrades need access to the Keygraph registry.",
+  "cn": "Shannon 开源版和企业版在完成安装后可以搭配本地模型离线运行。企业版的安装与升级需要访问 Keygraph 制品仓库。"
+ },
+ {
+  "s": " hosted; self-hosted or air-gapped deployment not publicly documented",
+  "cn": " 托管服务；自托管或物理隔离部署未见公开说明"
+ },
+ {
+  "s": "BYOK: your own model key<span class=\"sx-tag\">Your key, your provider</span>",
+  "cn": "BYOK：自带模型密钥<span class=\"sx-tag\">你的密钥，你的提供方</span>"
+ },
+ {
+  "s": "your own model key in every edition: Anthropic, OpenAI, or AWS Bedrock, plus xAI in Shannon 开源版 (Grok through AWS Bedrock or Azure for now). In Shannon Pro, model requests run through Keygraph&rsquo;s LLM gateway under your key. Shannon 开源版 and Shannon 企业版 can also use an OpenAI- or Anthropic-compatible gateway you run, or a local model through Ollama, vLLM, or LM Studio",
+  "cn": " 每个版本都支持自带模型密钥：Anthropic、OpenAI 或 AWS Bedrock，Shannon 开源版还支持 xAI（现阶段经 AWS Bedrock 或 Azure 运行 Grok）。在 Shannon Pro 中，模型请求经由 Keygraph 的 LLM 网关、使用你自己的密钥运行。Shannon 开源版和 Shannon 企业版还可以使用你自建的 OpenAI 或 Anthropic 兼容网关，或通过 Ollama、vLLM、LM Studio 使用本地模型"
+ },
+ {
+  "s": "not publicly documented",
+  "cn": "未见公开说明"
+ },
+ {
+  "s": "Open core, remediation &amp; pricing",
+  "cn": "开放核心、修复与定价"
+ },
+ {
+  "s": "开源<span class=\"sx-tag\">Read it before you buy</span>",
+  "cn": "开源<span class=\"sx-tag\">买之前先读它</span>"
+ },
+ {
+  "s": "Shannon, AGPL-3.0, 54k+ stars",
+  "cn": " Shannon，AGPL-3.0，54k+ star"
+ },
+ {
+  "s": "proprietary platform",
+  "cn": "专有平台"
+ },
+ {
+  "s": "Fix pull requests and retesting + system of record<span class=\"sx-tag\">Review, deploy, retest</span>",
+  "cn": "修复 PR 与复测 + 记录系统<span class=\"sx-tag\">评审、部署、复测</span>"
+ },
+ {
+  "s": "review a labeled PR, deploy and retest. Track findings and SLAs in one Jira-synced list.",
+  "cn": "复核一个带标签的 PR，部署并复测。在一份同步 Jira 的列表中跟踪发现项与 SLA。"
+ },
+ {
+  "s": " offense-centric: find&nbsp;&rarr; validate&nbsp;&rarr; document&nbsp;&rarr; suggest fixes&nbsp;&rarr; re-test on request",
+  "cn": " 以进攻为中心：发现&nbsp;&rarr; 验证&nbsp;&rarr; 记录&nbsp;&rarr; 建议修复&nbsp;&rarr; 按请求复测"
+ },
+ {
+  "s": "定价 (public, sourced)<span class=\"sx-tag\">What you actually pay</span>",
+  "cn": "定价（公开、有出处）<span class=\"sx-tag\">你实际要付的钱</span>"
+ },
+ {
+  "s": "Pro $50 per active developer per month plus model usage; Shannon 开源版 free; 企业版 custom, flat annual",
+  "cn": "Pro 每位活跃开发者每月 $50 外加模型用量；Shannon 开源版免费；企业版另行报价，按年一口价"
+ },
+ {
+  "s": "usage-based pricing by quote; no public list price (the per-test Lightspeed offer was retired in July 2026)",
+  "cn": "按用量计费、逐环境报价；没有公开牌价（按次收费的 Lightspeed 套餐已于 2026 年 7 月停售）"
+ },
+ {
+  "s": "What continuous offense really costs",
+  "cn": "持续进攻到底要花多少钱"
+ },
+ {
+  "s": "XBOW prices by usage and quotes each environment, so cost scales with how much you test; the one public figure is the $4,000 Doyensec paid for an XBOW Plus assessment. Keygraph is one per-developer price for continuous testing across every app, with source-side scanning XBOW doesn&rsquo;t include.",
+  "cn": "XBOW 按用量计费并为每个环境单独报价，成本随测试量增长；唯一的公开数字是 Doyensec 为一次 XBOW Plus 评估支付的 $4,000。Keygraph 是统一的按开发者定价，覆盖每个应用的持续测试，还包括 XBOW 不提供的源码侧扫描。"
+ },
+ {
+  "s": "Pentests per year, per app: <strong id=\"kg-calc-team-val\">12</strong>",
+  "cn": "每个应用每年的渗透测试次数：<strong id=\"kg-calc-team-val\">12</strong>"
+ },
+ {
+  "s": "aria-label=\"Pentests per year\"",
+  "cn": "aria-label=\"每年渗透测试次数\""
+ },
+ {
+  "s": "XBOW &middot; per assessment",
+  "cn": "XBOW &middot; 按次评估"
+ },
+ {
+  "s": "per year, one app",
+  "cn": "每年，一个应用"
+ },
+ {
+  "s": "at $4,000 per assessment, offense only",
+  "cn": "按每次评估 $4,000 计，只有进攻"
+ },
+ {
+  "s": "Keygraph &middot; continuous",
+  "cn": "Keygraph &middot; 持续"
+ },
+ {
+  "s": "per active developer / month",
+  "cn": "每位活跃开发者 / 月"
+ },
+ {
+  "s": "every build, every app",
+  "cn": "每次构建，每个应用"
+ },
+ {
+  "s": "+ BYOK LLM token costs",
+  "cn": "+ 自带密钥（BYOK）的 LLM token 费用"
+ },
+ {
+  "s": "includes whitebox and blackbox pentesting, business-logic testing, SAST, SCA, secrets, and remediation; no add-ons",
+  "cn": "包含白盒与黑盒渗透测试、业务逻辑测试、SAST、SCA、敏感信息与修复；没有附加费用"
+ },
+ {
+  "s": "Shannon Pro costs $50 per active developer per month plus model usage. <span class=\"en-quiet\">At 12 pentests a year and $4,000 per assessment, XBOW runs $48,000 for one app.</span>",
+  "cn": "Shannon Pro 每位活跃开发者每月 $50 外加模型用量。<span class=\"en-quiet\">按每年 12 次渗透测试、每次 $4,000 计算，XBOW 单个应用就要花 $48,000。</span>"
+ },
+ {
+  "s": "See full pricing",
+  "cn": "查看完整定价"
+ },
+ {
+  "s": "定价 sources: XBOW no longer publishes list prices; it prices by usage and quotes each environment (xbow.com/pricing, checked September 18, 2026), so your quote may differ. The XBOW figure uses the $4,000 per assessment Doyensec paid for XBOW Plus in its Aikido-sponsored study (see the <a href=\"/shannon-benchmark\">benchmark</a>). Shannon Pro costs <a href=\"/pricing\">$50 per active developer per month</a> plus model usage. Estimates for comparison only.",
+  "cn": "定价来源：XBOW 已不再公布牌价；它按用量计费并为每个环境单独报价（xbow.com/pricing，2026 年 9 月 18 日核对），因此你的报价可能不同。XBOW 的数字采用 Doyensec 在其受 Aikido 赞助的研究中为 XBOW Plus 支付的每次评估 $4,000（见<a href=\"/shannon-benchmark\">基准测试</a>）。Shannon Pro 为<a href=\"/pricing\">每位活跃开发者每月 $50</a> 外加模型用量。估算仅用于对比。"
+ },
+ {
+  "s": "Four things an attacker leaves on the table",
+  "cn": "攻击者错过的四件事"
+ },
+ {
+  "s": "A pentest engine, not the whole program",
+  "cn": "一台渗透测试引擎，不是整个项目"
+ },
+ {
+  "s": "XBOW is a specialist: autonomous exploitation of the running app, at machine scale. Keygraph runs that <b>and</b> the rest of the program: continuous detection across the whole surface, findings tied to your codebase, and a loop driven to closure. A pentest finds exploits; an AppSec platform runs the program.",
+  "cn": "XBOW 是一位专精选手：对运行中的应用做机器规模的自主利用。Keygraph 在此之上<b>还</b>运行项目的其余部分：覆盖整个攻击面的持续检测、关联到你代码库的发现项，以及被推动到闭环的流程。渗透测试找出漏洞利用；AppSec 平台运行整个项目。"
+ },
+ {
+  "s": "Exploitation, then closure",
+  "cn": "利用，然后闭环"
+ },
+ {
+  "s": "XBOW hands you validated exploits and a report, and re-tests on request; writing the fix and tracking it to closure are still your team&rsquo;s job. Keygraph <b>drives remediation and re-exploits to verify</b>: find&nbsp;&rarr; prove&nbsp;&rarr; fix&nbsp;&rarr; verify in one place, so the finding that goes in is the closure that comes out.",
+  "cn": "XBOW 交给你经验证的漏洞利用和一份报告，并按请求复测；编写修复、把修复跟到闭环仍是你团队的工作。Keygraph 则<b>推动修复并再次利用以验证</b>：发现&nbsp;&rarr; 证明&nbsp;&rarr; 修复&nbsp;&rarr; 验证在同一处完成，送进去的是发现项，交出来的是闭环。"
+ },
+ {
+  "s": "The whole surface",
+  "cn": "整个攻击面"
+ },
+ {
+  "s": "A vulnerable dependency, a leaked secret, a credential buried in an old commit: none of these surface as a running-app exploit, and an exploitation engine isn&rsquo;t built to scan for them. Keygraph covers the <b>code-side surface</b> as well as the layer an attacker reaches at runtime.",
+  "cn": "一个有漏洞的依赖、一处泄露的密钥、埋在旧 commit 里的凭据：这些都不会以运行应用漏洞利用的形式暴露，而利用引擎也不是为扫描它们而造的。Keygraph 同时覆盖<b>代码侧攻击面</b>与攻击者在运行时触达的那一层。"
+ },
+ {
+  "s": "Close the loop, in your perimeter",
+  "cn": "在你的边界内闭环"
+ },
+ {
+  "s": "XBOW is offense delivered as a hosted service. Shannon 企业版 runs in your environment and sends model requests only to your chosen endpoint. With a local model, it runs fully offline.",
+  "cn": "XBOW 是以托管服务交付的进攻能力。Shannon 企业版运行在你的环境里，只把模型请求发往你选择的端点。配合本地模型即可完全离线运行。"
+ },
+ {
+  "s": "Get more with Keygraph",
+  "cn": "用 Keygraph 得到更多"
+ },
+ {
+  "s": "Source-aware offense, not blackbox alone",
+  "cn": "感知源码的进攻，不止黑盒"
+ },
+ {
+  "s": "Keygraph&rsquo;s whitebox agents read your full source to generate precise exploits, alongside a blackbox pentester with zero code access. XBOW is blackbox by default and can ingest source to steer its attacks, but runs no standalone whitebox analysis of your codebase.",
+  "cn": "Keygraph 的白盒智能体会阅读你的全部源码来生成精准的漏洞利用，同时还有一支零代码权限的黑盒渗透测试队伍。XBOW 默认黑盒，可以吞入源码来引导攻击，但不会对你的代码库做独立的白盒分析。"
+ },
+ {
+  "s": "The full source-side AppSec suite",
+  "cn": "完整的源码侧 AppSec 套件"
+ },
+ {
+  "s": "Keygraph also runs CPG and LLM SAST, reachability-ranked SCA, and secrets analysis. XBOW is offense-first and doesn&rsquo;t offer a source-side scanning suite (SAST/SCA/secrets).",
+  "cn": "Keygraph 还运行 CPG 与 LLM SAST、按可达性排序的 SCA，以及敏感信息分析。XBOW 以进攻为先，不提供源码侧扫描套件（SAST/SCA/secrets）。"
+ },
+ {
+  "s": "Static-dynamic correlation",
+  "cn": "静态-动态关联"
+ },
+ {
+  "s": "Keygraph&rsquo;s static map directs the pentest, so a proven-executable CVE or a static IDOR becomes a targeted exploit, kept as one correlated record across scans. XBOW can use uploaded source to guide an individual attack, but doesn&rsquo;t maintain a persistent source-to-runtime record.",
+  "cn": "Keygraph 的静态地图指挥渗透测试，所以一个已证实可执行的 CVE 或静态 IDOR 会变成一次定向利用，并在多次扫描间保持为一条关联记录。XBOW 可以用上传的源码引导单次攻击，但不维护持久的源码到运行时记录。"
+ },
+ {
+  "s": "Built on an open-source pentester",
+  "cn": "构建在开源渗透测试工具之上"
+ },
+ {
+  "s": "Shannon Pro and 企业版 are built on Shannon 开源版, our open-source AI pentester (AGPL-3.0, 54k+ stars), so you can read its code and run it on your own app before you buy. XBOW is a proprietary platform.",
+  "cn": "Shannon Pro 与企业版构建在 Shannon 开源版——我们的开源 AI 渗透测试工具（AGPL-3.0，54k+ star）——之上，所以你可以在购买之前读它的代码、在你自己的应用上运行它。XBOW 是专有平台。"
+ },
+ {
+  "s": ">Learn more</a>",
+  "cn": ">了解更多</a>"
+ },
+ {
+  "s": "Is Keygraph just another XBOW?",
+  "cn": "Keygraph 只是又一个 XBOW 吗？"
+ },
+ {
+  "s": "They share a conviction (only proven, exploitable findings should ship) and both run autonomous penetration tests that identify vulnerabilities and validate them by exploitation. The difference is shape and control. XBOW is autonomous blackbox offense, delivered as a hosted service. Keygraph adds a whitebox pentester that reads your source, correlates static and dynamic findings, runs the rest of the AppSec suite, deploys inside your perimeter with BYOK, and is open-core.",
+  "cn": "它们有共同的信念（只交付已被证明可利用的发现项），也都运行自主渗透测试来识别漏洞并通过利用加以验证。差别在形态与掌控。XBOW 是自主黑盒进攻，以托管服务交付。Keygraph 在此之上增加了一支会读你源码的白盒渗透测试队伍，做静态与动态发现项的关联，运行 AppSec 套件的其余部分，在你的边界内以 BYOK 部署，而且是开放核心。"
+ },
+ {
+  "s": "Does XBOW analyze source code (whitebox)?",
+  "cn": "XBOW 会分析源代码吗（白盒）？"
+ },
+ {
+  "s": "As of September 18, 2026, XBOW is blackbox by default: it can take uploaded source code as context to refine its attacks, but it does not market source-side SAST/SCA/secrets scanning or standalone whitebox analysis. Keygraph runs both whitebox (source-aware) and blackbox (zero-code) modes.",
+  "cn": "截至 2026 年 9 月 18 日，XBOW 默认黑盒：它可以接收上传的源代码作为打磨攻击的上下文，但未把源码侧 SAST/SCA/secrets 扫描或独立白盒分析作为产品提供。Keygraph 同时运行白盒（感知源码）与黑盒（零代码权限）两种模式。"
+ },
+ {
+  "s": "Can I run it in my own environment, on my own keys?",
+  "cn": "我能在我自己的环境里、用我自己的密钥运行它吗？"
+ },
+ {
+  "s": "Shannon 企业版 runs in your cloud or data center. Model requests go to the endpoint you choose. Shannon 开源版 and 企业版 can run offline after setup with a local model. 企业版 installs and upgrades need access to the Keygraph registry.",
+  "cn": "Shannon 企业版运行在你的云或数据中心。模型请求发往你选择的端点。Shannon 开源版和企业版在完成安装后可以搭配本地模型离线运行。企业版的安装与升级需要访问 Keygraph 制品仓库。"
+ },
+ {
+  "s": "Is either one open source?",
+  "cn": "这两家有任何一方开源吗？"
+ },
+ {
+  "s": "Shannon Pro and 企业版 are built on Shannon 开源版, our open-source AI pentester, released under AGPL-3.0 with 54k+ GitHub stars. You can read and run it before buying. XBOW is proprietary.",
+  "cn": "Shannon Pro 与企业版构建在 Shannon 开源版——我们的开源 AI 渗透测试工具——之上，AGPL-3.0，GitHub 上 54k+ star。你可以在购买之前阅读并运行它。XBOW 是专有的。"
+ },
+ {
+  "s": "How is Keygraph priced compared to XBOW?",
+  "cn": "与 XBOW 相比，Keygraph 如何定价？"
+ },
+ {
+  "s": "XBOW no longer publishes list prices. Its pricing page describes usage-based pricing that is scoped to your environment and sold by quote, and XBOW retired its per-test Lightspeed offer ($4,000 Plus, $8,000 Premium) in July 2026 (xbow.com/pricing, checked September 18, 2026). Keygraph is priced per active developer, with current rates on the <a href=\"/pricing\">pricing page</a> and unlimited scans on your own model keys, and its open-source engine, Shannon, is free under AGPL-3.0.",
+  "cn": "XBOW 已不再公布牌价。它的定价页描述的是按用量计费、按你的环境划定范围并逐家报价的模式，而且 XBOW 已于 2026 年 7 月停售按次收费的 Lightspeed 套餐（$4,000 Plus、$8,000 Premium）（xbow.com/pricing，2026 年 9 月 18 日核对）。Keygraph 按活跃开发者定价，现行价格见<a href=\"/pricing\">定价页</a>，在你自己的模型密钥上扫描不限量，其开源引擎 Shannon 在 AGPL-3.0 下免费。"
+ },
+ {
+  "s": "Sources",
+  "cn": "出处"
+ },
+ {
+  "s": "Claims about XBOW on this page are drawn from the primary references below, verified September 18, 2026.",
+  "cn": "本页关于 XBOW 的论断均取自下方一手参考资料，核对于 2026 年 9 月 18 日。"
+ },
+ {
+  "s": "View all 9 references",
+  "cn": "查看全部 9 条参考"
+ },
+ {
+  "s": "XBOW, Pentest (autonomous offensive testing, exploit validation, compliance-ready reports, on-demand re-testing of fixes). <span class=\"vx-url\">https://xbow.com/pentest</span>",
+  "cn": "XBOW，Pentest（自主攻击性测试、漏洞利用验证、合规可用的报告、按需复测修复）。 <span class=\"vx-url\">https://xbow.com/pentest</span>"
+ },
+ {
+  "s": "XBOW, 定价 (usage-based pricing sold by quote; no public list price). <span class=\"vx-url\">https://xbow.com/pricing</span>",
+  "cn": "XBOW，定价（按用量计费、逐环境报价；没有公开牌价）。 <span class=\"vx-url\">https://xbow.com/pricing</span>"
+ },
+ {
+  "s": "Keygraph, Shannon 3.0 benchmark on Photoview 2.4.0 (published September 2, 2026), with the XBOW and Aikido results from Doyensec&rsquo;s Aikido-sponsored study, Comparing AI Application 安全 Testing 平台s. <span class=\"vx-url\"><a href=\"/shannon-benchmark\">https://keygraph.io/shannon-benchmark</a></span>",
+  "cn": "Keygraph，Shannon 3.0 在 Photoview 2.4.0 上的基准测试（发布于 2026 年 9 月 2 日），其中 XBOW 与 Aikido 结果来自 Doyensec 受 Aikido 赞助的研究《Comparing AI Application Security Testing Platforms》。 <span class=\"vx-url\"><a href=\"/shannon-benchmark\">https://keygraph.io/shannon-benchmark</a></span>"
+ },
+ {
+  "s": "XBOW, Top 1%: how XBOW reached #1 on the HackerOne US leaderboard (2025). <span class=\"vx-url\">https://xbow.com/blog/top-1-how-xbow-did-it</span>",
+  "cn": "XBOW，Top 1%：XBOW 如何登上 HackerOne 美国榜单第一（2025）。 <span class=\"vx-url\">https://xbow.com/blog/top-1-how-xbow-did-it</span>"
+ },
+ {
+  "s": "XBOW, AI-driven pentesting vs DAST (blackbox by default; optional source-code upload as context to refine exploits). <span class=\"vx-url\">https://xbow.com/blog/xbow-ai-pentesting-vs-dast</span>",
+  "cn": "XBOW，AI-driven pentesting vs DAST（默认黑盒；可选上传源码作为打磨漏洞利用的上下文）。 <span class=\"vx-url\">https://xbow.com/blog/xbow-ai-pentesting-vs-dast</span>"
+ },
+ {
+  "s": "XBOW, How agentic AI merges static and dynamic testing (uses uploaded source to guide dynamic attacks). <span class=\"vx-url\">https://xbow.com/blog/tales-from-the-trace-how-agentic-ai-merges-static-and-dynamic-testing</span>",
+  "cn": "XBOW，How agentic AI merges static and dynamic testing（用上传的源码引导动态攻击）。 <span class=\"vx-url\">https://xbow.com/blog/tales-from-the-trace-how-agentic-ai-merges-static-and-dynamic-testing</span>"
+ },
+ {
+  "s": "XBOW, What is AI pentesting (blackbox exploration of the running app). <span class=\"vx-url\">https://xbow.com/blog/what-is-ai-pentesting</span>",
+  "cn": "XBOW，What is AI pentesting（对运行中的应用做黑盒探索）。 <span class=\"vx-url\">https://xbow.com/blog/what-is-ai-pentesting</span>"
+ },
+ {
+  "s": "XBOW, 平台 (hosted; self-hosted/air-gapped deployment not publicly documented). <span class=\"vx-url\">https://xbow.com/platform</span>",
+  "cn": "XBOW，Platform 产品页（托管；自托管/物理隔离部署未见公开说明）。 <span class=\"vx-url\">https://xbow.com/platform</span>"
+ },
+ {
+  "s": "XBOW, Alloy agents (model-agnostic; customer BYOK not publicly documented). <span class=\"vx-url\">https://xbow.com/blog/alloy-agents</span>",
+  "cn": "XBOW，Alloy agents（模型无关；客户自带密钥未见公开说明）。 <span class=\"vx-url\">https://xbow.com/blog/alloy-agents</span>"
+ },
+ {
+  "s": "Don't take our word for it.<br> Try Keygraph on your own apps.",
+  "cn": "别只听我们说。<br> 在你自己的应用上试用 Keygraph。"
+ },
+ {
+  "s": "Run Keygraph against your own environment and judge the evidence: working exploits against your running app, reproducible proofs-of-concept, and fixes re-tested and proven closed.",
+  "cn": "在你的环境里运行 Keygraph，让证据说话：对你的运行应用拿出可运行的漏洞利用、可复现的概念验证，以及经复测证明已闭环的修复。"
+ },
+ {
+  "s": "Try Shannon on GitHub",
+  "cn": "在 GitHub 上试试 Shannon"
+ },
+ {
+  "s": "Covered: ",
+  "cn": "覆盖："
+ },
+ {
+  "s": "Not covered: ",
+  "cn": "不覆盖："
+ },
+ {
+  "s": ">Full: ",
+  "cn": ">完整支持："
+ },
+ {
+  "s": ">Full<",
+  "cn": ">完整支持<"
+ },
+ {
+  "s": ">Not offered: ",
+  "cn": ">不提供："
+ },
+ {
+  "s": ">Not offered<",
+  "cn": ">不提供<"
+ },
+ {
+  "s": ">both<",
+  "cn": ">两者都能<"
+ },
+ {
+  "s": "<b>Partial</b> limited or adjacent",
+  "cn": "<b>部分支持</b>（有限或仅间接覆盖）"
+ },
+ {
+  "s": ">Partial</b>",
+  "cn": ">部分支持</b>"
+ }
+]
