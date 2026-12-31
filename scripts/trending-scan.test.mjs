@@ -293,3 +293,230 @@ test('searchReposQuery + mapSearchResults：兜底查询编码与结果映射', 
   assert.equal(mapped.repos[0].periodStars, null);
   assert.equal(lib.mapSearchResults({}).repos.length, 0);
 });
+
+// ==================== 主脚本（ESM 导入，isMain 守卫不触发 CLI）====================
+const ts = await import('./trending-scan.mjs');
+
+// fake gh：issue 增删查 / 评论 / repos meta / git trees / search，全内存
+function fakeGh(state) {
+  const calls = [];
+  const impl = async (path, opts = {}) => {
+    calls.push({ path, method: opts.method ?? 'GET', body: opts.body });
+    const [clean, query] = path.split('?');
+    void query;
+    if (opts.method === 'POST' && clean === `repos/${state.repo}/issues`) {
+      const n = state.nextIssue++;
+      state.issues.push({ number: n, title: opts.body.title, state: 'open' });
+      state.comments[n] = [];
+      return { number: n, title: opts.body.title, state: 'open' };
+    }
+    if (opts.method === 'POST' && /\/comments$/.test(clean)) {
+      const num = parseInt(clean.match(/issues\/(\d+)\/comments/)[1], 10);
+      (state.comments[num] ??= []).push({ body: opts.body.body });
+      return { id: 1 };
+    }
+    if (opts.method === 'PATCH' && /\/issues\/\d+$/.test(clean)) {
+      const iss = state.issues.find((i) => i.number === parseInt(clean.split('/').pop(), 10));
+      if (iss) Object.assign(iss, opts.body);
+      return iss;
+    }
+    if (clean === `repos/${state.repo}/issues`) {
+      return state.issues.map((i) => ({ number: i.number, title: i.title, state: i.state }));
+    }
+    const cm = /repos\/[^/]+\/[^/]+\/issues\/(\d+)\/comments$/.exec(clean);
+    if (cm) return state.comments[parseInt(cm[1], 10)] ?? [];
+    const rm = /repos\/([^/]+)\/([^/]+)$/.exec(clean);
+    if (rm) {
+      const key = `${rm[1]}/${rm[2]}`;
+      if (state.repos[key]) return state.repos[key];
+      const e = new Error(`GET ${clean}: 404 Not Found`);
+      throw e;
+    }
+    const tm = /repos\/([^/]+)\/([^/]+)\/git\/trees\/(.+)$/.exec(clean);
+    if (tm) {
+      const t = state.trees[`${tm[1]}/${tm[2]}`];
+      if (!t) throw new Error('404 no tree');
+      return { tree: t.paths.map((p) => ({ path: p })), truncated: Boolean(t.truncated) };
+    }
+    if (clean === 'search/repositories') return { items: state.search ?? [] };
+    throw new Error(`unexpected gh api path: ${path}`);
+  };
+  return { calls, impl };
+}
+
+const mkState = () => ({
+  repo: 'testorg/hub',
+  nextIssue: 1,
+  issues: [],
+  comments: {},
+  repos: {
+    'fresh/one': { description: 'Fresh tool', homepage: 'https://fresh.dev', language: 'Rust', stargazers_count: 10, default_branch: 'main' },
+    'again/two': { description: 'Again tool', homepage: '', language: 'Go', stargancers: 0, stargazers_count: 20, default_branch: 'main' },
+    'brand/three': { description: 'Brand tool', homepage: 'https://brand.dev', language: 'TS', stargazers_count: 30, default_branch: 'main' },
+    'zh/already': { description: 'Has Chinese docs', homepage: '', language: 'C', stargazers_count: 40, default_branch: 'main' },
+  },
+  trees: {
+    'fresh/one': { paths: ['README.md', 'src/main.rs'] },
+    'again/two': { paths: ['docs/guide.md', 'docusaurus.config.ts'] },
+    'brand/three': { paths: ['README.md', 'app/main.ts'] },
+    'zh/already': { paths: ['README.zh-CN.md', 'docs/intro.md'] },
+  },
+  search: [],
+});
+
+async function writeTmp(name, content) {
+  const { mkdtempSync, writeFileSync: wf } = await import('node:fs');
+  const { tmpdir } = await import('node:os');
+  const dir = mkdtempSync(`${tmpdir()}/trend-`);
+  const p = `${dir}/${name}`;
+  wf(p, content);
+  return p;
+}
+
+const fetchImpl = async (url) => (url === 'https://fresh.dev' || url === 'https://brand.dev' ? 200 : null);
+
+const BASE = { repo: 'testorg/hub', since: 'daily', limit: 25, minStars: 0, dryRun: false, force: false, noApi: false, windowDays: 7, fetchImpl };
+
+test('probeRepo：zh 树证据 / 树截断 / API 失败 / 无 zh + 文档形态 + homepage 探测', async () => {
+  const zh = await ts.probeRepo('zh/already', { ghImpl: (await mkState(), fakeGh(mkState()).impl) });
+  assert.equal(zh.verdict, 'upstream-zh');
+  assert.ok(zh.zhEvidence.some((e) => e.includes('README.zh-CN.md')));
+  void zh;
+
+  const st = mkState();
+  st.trees['big/truncated'] = { paths: ['README.md'], truncated: true };
+  st.repos['big/truncated'] = { description: 'Big', homepage: '', language: '', stargazers_count: 1, default_branch: 'main' };
+  const { impl } = fakeGh(st);
+  const tr = await ts.probeRepo('big/truncated', { ghImpl: impl });
+  assert.equal(tr.verdict, 'unknown');
+  assert.match(tr.unknownReason, /树截断/);
+
+  const st2 = mkState();
+  st2.repos['ghost/none'] = null;
+  const bad = await ts.probeRepo('ghost/none', { ghImpl: fakeGh(st2).impl });
+  assert.equal(bad.verdict, 'unknown');
+  assert.match(bad.unknownReason, /API 失败/);
+
+  const nz = await ts.probeRepo('fresh/one', { ghImpl: impl, fetchImpl, checkHomepage: true });
+  assert.equal(nz.verdict, 'no-zh');
+  assert.equal(nz.docForm, 'readme-only');
+  assert.equal(nz.homepageStatus, 200);
+  assert.equal(nz.stars, 10);
+
+  const ds = await ts.probeRepo('again/two', { ghImpl: impl });
+  assert.equal(ds.docForm, 'docs-site');
+  assert.equal(ds.engine, 'Docusaurus');
+});
+
+test('scanTrending：fixture 直读 / 空页回落 Search API（来源标注）/ noFallback 拒绝兜底', async () => {
+  const fixture = await writeTmp('t.html', TRENDING_HTML);
+  const r1 = await ts.scanTrending({ since: 'daily', limit: 1, minStars: 5000, today: '2026-12-31', fixture });
+  assert.equal(r1.source, 'trending-html');
+  assert.deepEqual(r1.repos.map((r) => r.full_name), ['stablyai/orca']); // minStars 5000 过滤后取 1
+
+  const { impl } = fakeGh(mkState());
+  const st = mkState();
+  st.search = [{ full_name: 's/boost', html_url: 'https://github.com/s/boost', description: 'sb', language: 'Zig', stargazers_count: 9999 }];
+  const r2 = await ts.scanTrending({ since: 'daily', limit: 10, minStars: 0, today: '2026-12-31', fetchHtmlImpl: async () => '<html>改版了</html>', ghImpl: fakeGh(st).impl });
+  assert.equal(r2.source, 'search-fallback');
+  assert.equal(r2.repos[0].full_name, 's/boost');
+
+  await assert.rejects(
+    ts.scanTrending({ since: 'daily', limit: 10, minStars: 0, today: '2026-12-31', fetchHtmlImpl: async () => '', noFallback: true }),
+    /兜底被禁用/,
+  );
+});
+
+test('runDailyScan 三连日全链路：建月度 issue → 完整报告 → 持续上榜 → 无新增轻量帖 → 同日幂等；周度候选贯穿', async () => {
+  const state = mkState();
+  const { impl, calls } = fakeGh(state);
+  const sitesFile = await writeTmp('sites.json', JSON.stringify([{ slug: 'known', repo: 'https://github.com/known/repo' }]));
+  const articleOf = (owner, name, extra) => article(owner, name, extra);
+  const mkFixture = async (repos) => writeTmp('t.html', `<main>${repos.map(([o, n, e]) => articleOf(o, n, e)).join('')}</main>`);
+  const base = { ...BASE, ghImpl: impl, sitesFile, weeklyCandidates: undefined };
+
+  // ---- day1：三个仓（1 已收录 + 2 无中文），无月度 issue → 自动创建 ----
+  const f1 = await mkFixture([['known', 'repo', { desc: 'known repo' }], ['fresh', 'one', { desc: 'f1' }], ['again', 'two', { desc: 'a2' }]]);
+  const out1 = await writeTmp('out1.json', '');
+  const cand1 = await writeTmp('cand1.json', '');
+  const d1 = await ts.runDailyScan({ ...base, date: '2026-12-29', month: '2026-12', fixture: f1, out: out1, weeklyCandidates: cand1 });
+  assert.equal(d1.mode, 'full');
+  assert.equal(d1.posted, true);
+  assert.equal(d1.issueNumber, 1);
+  assert.equal(state.issues[0].title, 'Trending 扫描月报 2026-12');
+  const body1 = state.comments[1][0].body;
+  assert.ok(body1.startsWith('<!-- trending-scan:2026-12-29 -->'));
+  assert.ok(body1.includes('🔴 无中文文档且未收录'));
+  assert.ok(body1.includes('文档形态：README 即文档'));
+  assert.ok(body1.includes('（HTTP 200）')); // fresh/one homepage 可达
+  assert.ok(body1.includes('有独立文档站')); // again/two 引擎探测
+  assert.ok(body1.includes('Docusaurus'));
+  assert.ok(body1.includes('known/repo'));
+  const outJson1 = JSON.parse((await import('node:fs')).readFileSync(out1, 'utf8'));
+  assert.deepEqual(outJson1.stats, { collected: 1, 'upstream-zh': 0, unknown: 0, 'no-zh': 2 });
+  const candJson1 = JSON.parse((await import('node:fs')).readFileSync(cand1, 'utf8'));
+  assert.deepEqual(candJson1.candidates.map((c) => c.repo), ['again/two', 'fresh/one']); // star 降序
+  assert.equal(candJson1.candidates[0].engine, 'Docusaurus');
+
+  // ---- day2：fresh/one 仍在（repeat）+ brand/three 新上榜 → 完整报告带持续上榜区 ----
+  const f2 = await mkFixture([['fresh', 'one', { desc: 'f1' }], ['brand', 'three', { desc: 'b3' }]]);
+  const d2 = await ts.runDailyScan({ ...base, date: '2026-12-30', month: '2026-12', fixture: f2 });
+  assert.equal(d2.mode, 'full');
+  const body2 = state.comments[1][1].body;
+  assert.ok(body2.startsWith('<!-- trending-scan:2026-12-30 -->'));
+  assert.ok(body2.includes('🔁 持续上榜（本月已报过，紧凑重列）'));
+  assert.ok(body2.includes('brand/three'));
+  assert.ok(/<!-- trending-repo:fresh\/one verdict=no-zh -->/.test(body2));
+
+  // ---- day3：只有 fresh/one（第 3 天）→ 无新增轻量帖 + 连击 3 天 ----
+  const f3 = await mkFixture([['fresh', 'one', { desc: 'f1' }]]);
+  const d3 = await ts.runDailyScan({ ...base, date: '2026-12-31', month: '2026-12', fixture: f3 });
+  assert.equal(d3.mode, 'no-new');
+  const body3 = state.comments[1][2].body;
+  assert.ok(body3.startsWith('<!-- trending-scan:2026-12-31 -->'));
+  assert.ok(body3.includes('今日无新增（已对账 1 仓'));
+  assert.ok(body3.includes('已连续 3 天')); // 连击含今天
+  assert.equal(state.comments[1].length, 3);
+
+  // ---- 同日重跑 → 幂等跳过 ----
+  const d4 = await ts.runDailyScan({ ...base, date: '2026-12-31', month: '2026-12', fixture: f3 });
+  assert.equal(d4.mode, 'dup');
+  assert.equal(d4.posted, false);
+  assert.equal(state.comments[1].length, 3);
+  void calls;
+
+  // ---- --no-scan 周度候选只读历史 ----
+  const candOnly = await writeTmp('cand-only.json', '');
+  const cands = await ts.runWeeklyCandidatesOnly({ repo: 'testorg/hub', month: '2026-12', date: '2026-12-31', windowDays: 7, weeklyCandidates: candOnly, ghImpl: impl, fetchImpl });
+  // 7 天窗口（12-25..12-31）内三个 🔴 都入选，按 star 降序
+  assert.deepEqual(cands.map((c) => c.repo), ['brand/three', 'again/two', 'fresh/one']);
+  assert.equal(cands[2].streakDays, 3); // fresh/one 三天连续
+  assert.equal(cands[2].docForm, 'readme-only');
+});
+
+test('postWeeklyEval：锚点校验（缺失拒发 exit 2）→ 发布 → 同周幂等；dry-run 不发', async () => {
+  const state = mkState();
+  state.issues.push({ number: 1, title: 'Trending 扫描月报 2026-12', state: 'open' });
+  state.comments[1] = [];
+  const { impl } = fakeGh(state);
+  const good = await writeTmp('eval.md', `${lib.weeklyAnchor('2026-W01')}\n## 🤖 周度推荐\n- 1. [a/b](https://github.com/a/b) — P1`);
+  const bad = await writeTmp('bad.md', '# 没有锚点的产物');
+
+  await assert.rejects(ts.postWeeklyEval({ repo: 'testorg/hub', month: '2026-12', file: bad, ghImpl: impl }), (e) => e.code === 2);
+  const r1 = await ts.postWeeklyEval({ repo: 'testorg/hub', month: '2026-12', file: good, ghImpl: impl });
+  assert.equal(r1.posted, true);
+  assert.ok(state.comments[1][0].body.includes('trending-weekly:2026-W01'));
+  const r2 = await ts.postWeeklyEval({ repo: 'testorg/hub', month: '2026-12', file: good, ghImpl: impl });
+  assert.equal(r2.mode, 'dup');
+  assert.equal(state.comments[1].length, 1);
+  const r3 = await ts.postWeeklyEval({ repo: 'testorg/hub', month: '2026-12', file: good, ghImpl: impl, dryRun: true, readImpl: async () => `${lib.weeklyAnchor('2026-W02')}\n新一期` });
+  assert.equal(r3.mode, 'dry');
+  assert.equal(state.comments[1].length, 1);
+});
+
+test('CLI 参数校验（isMain 守卫分支不在此测）；report 渲染收口的 mode 与 stats 自洽', async () => {
+  // runDailyScan 的 out JSON 与返回 mode 一致性已在上组覆盖；此处只锁 renderDailyReport 输入不含 repeat 字段时不炸
+  const md = lib.renderDailyReport({ date: '2026-12-31', source: 'trending-html', since: 'daily', limit: 25, minStars: 0, items: [{ repo: 'x/y', verdict: 'no-zh', stars: 1 }], siteMap: new Map() });
+  assert.ok(md.includes('🔴 无中文文档且未收录'));
+  assert.ok(md.includes('今日无新增 🔴 候选') === false);
+});
