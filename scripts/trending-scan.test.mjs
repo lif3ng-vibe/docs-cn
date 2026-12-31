@@ -520,3 +520,129 @@ test('CLI 参数校验（isMain 守卫分支不在此测）；report 渲染收�
   assert.ok(md.includes('🔴 无中文文档且未收录'));
   assert.ok(md.includes('今日无新增 🔴 候选') === false);
 });
+
+// ==================== 站点级中文探测（issue #43 修订：firecrawl 形态）====================
+test('extractHreflangZh：两种属性顺序 + zh-CN/zh 归一；非 zh 不报', () => {
+  const html = [
+    '<link rel="alternate" hreflang="en" href="https://docs.x.dev/introduction">',
+    '<link data-mint-head rel="alternate" hreflang="zh-CN" href="https://docs.x.dev/zh/introduction">',
+    '<link href="https://docs.x.dev/ja/introduction" hreflang="ja" rel="alternate">',
+    '<link hreflang="zh" href="/zh/guide" rel="alternate">',
+    '<link rel="alternate" type="application/rss+xml" hreflang="zh-CN" href="/rss.xml">', // 非 alternate 语言协商？rel 不是 alternate → 跳过
+  ].join('\n');
+  const got = lib.extractHreflangZh(html, 'https://docs.x.dev/introduction');
+  assert.deepEqual(got, [
+    { hreflang: 'zh-CN', url: 'https://docs.x.dev/zh/introduction' },
+    { hreflang: 'zh', url: 'https://docs.x.dev/zh/guide' },
+  ]);
+});
+
+test('extractZhLinks：语言切换器 /zh 段链接；外站与非 zh 不报', () => {
+  const html = [
+    '<a href="/zh/introduction">中文</a>',
+    '<a href="https://docs.firecrawl.dev/zh/introduction">Chinese</a>',
+    '<a href="/zhonga/thing">非 zh 段</a>',
+    '<a href="/es/introduction">Español</a>',
+    '<a href="https://github.com/x/y">GitHub</a>',
+  ].join('\n');
+  const got = lib.extractZhLinks(html, 'https://docs.firecrawl.dev/introduction');
+  assert.deepEqual(got, [
+    'https://docs.firecrawl.dev/zh/introduction',
+    'https://docs.firecrawl.dev/zh/introduction',
+  ].slice(0, 1).concat(['https://docs.firecrawl.dev/zh/introduction']).filter((v, i, a) => a.indexOf(v) === i));
+});
+
+test('extractDocsUrls：docs 子域与 /docs 路径（限同注册域）；跨域营销链接不误抓', () => {
+  const html = [
+    '<a href="https://docs.firecrawl.dev/introduction">Docs</a>',
+    '<a href="https://firecrawl.dev/docs">Docs path</a>',
+    '<a href="https://github.com/firecrawl/firecrawl">GitHub</a>',
+    '<a href="https://docs.google.com/x">跨域 docs</a>',
+    '<a href="https://blog.firecrawl.dev/post">子域但非 docs</a>',
+  ].join('\n');
+  const got = lib.extractDocsUrls(html, 'https://firecrawl.dev');
+  // 归一保留路径——抓到的就是真实文档页，比裸域更好
+  assert.deepEqual(got, ['https://docs.firecrawl.dev/introduction', 'https://firecrawl.dev/docs']);
+});
+
+test('htmlLangOf / cjkDensity / confirmZhPage：lang=zh 强信号；CJK 密度阈值按 firecrawl 实测校准；英文页不误报', () => {
+  assert.equal(lib.htmlLangOf('<html class="dark" lang="zh">'), 'zh');
+  assert.equal(lib.htmlLangOf('<html lang="en-US">'), 'en-US');
+  assert.equal(lib.htmlLangOf('<html>'), null);
+  const zhPage = '<html lang="zh">' + '<p>'.padEnd(1) + '这是一段中文文档正文。'.repeat(60) + '</p>';
+  assert.deepEqual(lib.confirmZhPage(zhPage), { confirmed: true, signal: 'lang=zh' });
+  const cjkOnly = '<div>' + '中文内容测试段落。'.repeat(40) + '</div>';
+  const c = lib.confirmZhPage(cjkOnly);
+  assert.equal(c.confirmed, true);
+  assert.match(c.signal, /^CJK \d+ 字/);
+  const en = '<html lang="en">' + '<p>The quick brown fox jumps over the lazy dog. '.repeat(80) + '</p>';
+  const e = lib.confirmZhPage(en);
+  assert.equal(e.confirmed, false);
+  assert.equal(lib.confirmZhPage('<p>只有五个汉字</p>').confirmed, false); // 绝对数不足
+});
+
+test('probeRepo 站点探测集成：homepage 无信号 → docs 站 zh 链接 → zh 页确证 → 🔴 升 🟡；全失败保持 🔴', async () => {
+  const st = mkState();
+  st.repos['site/only'] = { description: 'Docs live on the site', homepage: 'https://site.dev', language: 'Go', stargazers_count: 99, default_branch: 'main' };
+  st.trees['site/only'] = { paths: ['README.md', 'cmd/main.go'] };
+  const { impl } = fakeGh(st);
+  const pages = {
+    'https://site.dev': '<html lang="en"><body><a href="https://docs.site.dev/introduction">Docs</a></body></html>',
+    'https://docs.site.dev/introduction': '<html lang="en"><body><nav><a href="/zh/introduction">中文</a><a href="/ja/introduction">日本語</a></nav></body></html>',
+    'https://docs.site.dev/zh/introduction': '<html lang="zh-CN"><body>站点级中文文档正文，含足够的中文字符以通过确证阈值。</body></html>',
+  };
+  const siteFetch = async (url) => {
+    if (pages[url]) return pages[url];
+    if (url.includes('raw.githubusercontent.com')) throw new Error('HTTP 404');
+    throw new Error(`HTTP 404 ${url}`);
+  };
+  const hit = await ts.probeRepo('site/only', { ghImpl: impl, fetchImpl: siteFetch, checkHomepage: true });
+  assert.equal(hit.verdict, 'upstream-zh');
+  assert.equal(hit.siteEvidence.length, 1);
+  assert.match(hit.siteEvidence[0], /站点中文版.*docs\.site\.dev\/zh\/introduction.*lang=zh-CN/);
+  assert.equal(hit.docForm, undefined); // 升 🟡 后不再做文档形态
+
+  // 全部页面抓取失败 → 保持 no-zh（探测失败 ≠ 无中文但不误升档）
+  const allFail = async () => {
+    throw new Error('HTTP 503');
+  };
+  const miss = await ts.probeRepo('site/only', { ghImpl: impl, fetchImpl: allFail, checkHomepage: true });
+  assert.equal(miss.verdict, 'no-zh');
+  assert.equal(miss.docForm, 'readme-only');
+});
+
+test('probeRepo：raw README 直链中文站也升 🟡（树/简介/homepage 三路全 miss 的另一形态）', async () => {
+  const st = mkState();
+  st.repos['readme/link'] = { description: 'pure tool', homepage: '', language: 'Rust', stargazers_count: 5, default_branch: 'main' };
+  st.trees['readme/link'] = { paths: ['README.md', 'src/lib.rs'] };
+  const { impl } = fakeGh(st);
+  const readmeFetch = async (url) => {
+    if (url === 'https://raw.githubusercontent.com/readme/link/HEAD/README.md') {
+      return '# MyTool\n\n- [中文文档](https://mytool.dev/zh/guide)\n- [Docs](https://mytool.dev/guide)\n';
+    }
+    if (url === 'https://mytool.dev/zh/guide') {
+      return '<html lang="zh-CN"><body>官方中文指南正文，包含足够的中文字符以通过内容确证阈值。</body></html>';
+    }
+    return '<html lang="en"></html>'; // 其余页面无信号
+  };
+  const hit = await ts.probeRepo('readme/link', { ghImpl: impl, fetchImpl: readmeFetch, checkHomepage: true });
+  assert.equal(hit.verdict, 'upstream-zh');
+  assert.match(hit.siteEvidence[0], /mytool\.dev\/zh\/guide/);
+});
+
+test('extractZhLinksFromMarkdown：[text](url) 与裸 URL 两种形态都提；HTML 版不误吃', () => {
+  const md = [
+    '# MyTool',
+    '- [中文文档](https://mytool.dev/zh/guide)',
+    '- 中文版：<https://mytool.dev/zh/tutorial>',
+    '- 裸 URL：https://mytool.dev/zh-CN/quickstart 空白结尾',
+    '- [English](https://mytool.dev/guide)',
+    '- [其他](https://other.dev/zh/x)',
+  ].join('\n');
+  const got = lib.extractZhLinksFromMarkdown(md, 'https://github.com/x/y');
+  assert.ok(got.includes('https://mytool.dev/zh/guide'));
+  assert.ok(got.includes('https://mytool.dev/zh/tutorial'));
+  assert.ok(got.includes('https://mytool.dev/zh-CN/quickstart'));
+  assert.equal(got.some((u) => u.startsWith('https://github.com')), false);
+  assert.equal(lib.extractZhLinksFromMarkdown('', 'https://x.dev').length, 0);
+});

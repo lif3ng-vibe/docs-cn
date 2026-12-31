@@ -127,8 +127,86 @@ async function ghApi(path, opts = {}, impl = null, attempt = 0) {
   }
 }
 
-// ---------- 单仓探测：repos API + git 树 → zh 证据 / 四档定性 / 文档形态 ----------
-export async function probeRepo(rawRepo, { ghImpl, fetchImpl, checkHomepage = false } = {}) {
+// ---------- 站点级中文探测（🔴 候选专用：文档在独立站点上、源码不在仓库的形态） ----------
+// 链路：homepage → hreflang zh / zh 切换链接 / docs 子域 → docs 站重扫 → zh 页确证（lang 或 CJK 密度）。
+// 另探 raw README 里的中文文档链接（README 直链官方中文站是常见形态）。
+// 探测失败/超时一律返回 null（探测失败 ≠ 无中文，不升档不打扰原判定）；每仓 ≤4 次页面 GET。
+const FETCH_PAGE_MAX_BYTES = 500_000;
+
+async function fetchPage(url, fetchImpl, timeoutMs = 10_000) {
+  const get = fetchImpl ?? fetchTextDefault;
+  let timer;
+  try {
+    const res = await Promise.race([
+      get(url, timeoutMs),
+      new Promise((_, rej) => {
+        timer = setTimeout(() => rej(new Error(`抓取超时 ${url}`)), timeoutMs + 2000);
+      }),
+    ]);
+    // fetchTextDefault 返回全文；这里截断控制内存与正则成本（head 与导航都在前部）
+    return typeof res === 'string' ? res.slice(0, FETCH_PAGE_MAX_BYTES) : res;
+  } finally {
+    clearTimeout(timer); // race 已定局也要清计时器，否则挂住事件循环拖慢进程退出
+  }
+}
+
+async function confirmZhCandidate(url, fetchImpl) {
+  try {
+    const html = await fetchPage(url, fetchImpl);
+    const { confirmed, signal } = lib.confirmZhPage(html);
+    return confirmed ? { url, signal } : null;
+  } catch (e) {
+    console.error(`    · zh 候选页确证失败（${url}）：${e.message.slice(0, 80)}`);
+    return null;
+  }
+}
+
+// 返回证据串（确证）或 null
+async function siteProbe(homepage, repo, fetchImpl) {
+  const evidence = [];
+  const tryList = [];
+  if (homepage) {
+    try {
+      const homeHtml = await fetchPage(homepage, fetchImpl);
+      const hreflang = lib.extractHreflangZh(homeHtml, homepage);
+      const zhLinks = lib.extractZhLinks(homeHtml, homepage);
+      for (const c of hreflang) tryList.push(c.url);
+      tryList.push(...zhLinks);
+      // docs 站一层重扫（homepage 常是营销站，文档在 docs.* 子域）
+      const docsUrls = lib.extractDocsUrls(homeHtml, homepage);
+      for (const docsUrl of docsUrls) {
+        try {
+          const docsHtml = await fetchPage(docsUrl, fetchImpl);
+          for (const c of lib.extractHreflangZh(docsHtml, docsUrl)) tryList.push(c.url);
+          tryList.push(...lib.extractZhLinks(docsHtml, docsUrl));
+          if (tryList.length) break; // 一个 docs 站扫到信号就够
+        } catch (e) {
+          console.error(`    · docs 站抓取失败（${docsUrl}）：${e.message.slice(0, 80)}`);
+        }
+      }
+    } catch (e) {
+      console.error(`    · homepage 抓取失败（${homepage}）：${e.message.slice(0, 80)}`);
+    }
+  }
+  // raw README：官方中文站直链是常见形态（「中文文档」链接，Markdown 语法）——
+  // 无 homepage 的仓也可能有（README 直链外部中文站），门控不依赖 homepage
+  try {
+    const readme = await fetchPage(`https://raw.githubusercontent.com/${repo}/HEAD/README.md`, fetchImpl);
+    const zhLinks = lib.extractZhLinksFromMarkdown(readme, `https://github.com/${repo}`);
+    tryList.push(...zhLinks);
+  } catch (e) {
+    console.error(`    · raw README 抓取失败：${e.message.slice(0, 80)}`);
+  }
+  for (const url of [...new Set(tryList)].slice(0, 2)) {
+    const hit = await confirmZhCandidate(url, fetchImpl);
+    if (hit) evidence.push(`站点中文版：[${hit.url}](${hit.url})（${hit.signal}）`);
+    if (evidence.length >= 2) break;
+  }
+  return evidence.length ? evidence : null;
+}
+
+// ---------- 单仓探测：repos API + git 树 → zh 证据 / 四档定性 / 文档形态 / 站点级中文探测 ----------
+export async function probeRepo(rawRepo, { ghImpl, fetchImpl, checkHomepage = false, siteProbe: siteProbeOpt = true } = {}) {
   const repo = repoKey(rawRepo);
   const base = { repo, url: repoUrl(repo) };
   let meta;
@@ -152,15 +230,36 @@ export async function probeRepo(rawRepo, { ghImpl, fetchImpl, checkHomepage = fa
     return { ...base, desc, language: meta.language ?? '', stars: meta.stargazers_count ?? null, homepage,
       verdict: 'unknown', apiError: e.message, unknownReason: `git 树获取失败（${e.message.slice(0, 120)}）` };
   }
-  const verdict = classifyRepo({ collected: false, zhEvidence, treeTruncated });
+  let verdict = classifyRepo({ collected: false, zhEvidence, treeTruncated });
   const out = { ...base, desc, language: meta.language ?? '', stars: meta.stargazers_count ?? null, homepage,
     zhEvidence, treeTruncated, verdict };
   if (verdict === 'unknown') out.unknownReason = treeTruncated ? 'git 树截断（>100k 条目，仅基于已取回部分判定）' : '无从判断';
-  if (verdict === 'no-zh') {
+  if (verdict === 'no-zh' && siteProbeOpt && checkHomepage) {
+    // 树/简介/homepage-URL 全 miss → 站点内容级探测（issue #43 修订：firecrawl 形态）。
+    // 不依赖 homepage 非空——无 homepage 的仓 README 直链外部中文站是另一常见形态
+    const siteEv = await siteProbe(homepage, repo, fetchImpl);
+    if (siteEv) {
+      out.siteEvidence = siteEv;
+      zhEvidence = zhEvidence.concat(siteEv);
+      out.zhEvidence = zhEvidence;
+      verdict = 'upstream-zh';
+      out.verdict = verdict;
+      delete out.docForm;
+      delete out.engine;
+    }
+  }
+  if (out.verdict === 'no-zh') {
     const form = detectDocsForm(treePaths);
     out.docForm = form.form;
     out.engine = form.engine;
-    if (checkHomepage && out.homepage) out.homepageStatus = await (fetchImpl ?? fetchStatusDefault)(out.homepage);
+    if (checkHomepage && out.homepage) {
+      // 可达性探测失败不致命（站点挂了 ≠ 判定失败），吞掉记 null
+      try {
+        out.homepageStatus = await (fetchImpl ?? fetchStatusDefault)(out.homepage);
+      } catch {
+        out.homepageStatus = null;
+      }
+    }
   }
   return out;
 }
