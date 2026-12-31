@@ -1,0 +1,546 @@
+[
+ {
+  "s": "content=\"SonarQube checks code against rules. Keygraph attacks your running app to prove what an attacker can reach. Access control, taint, SCA, pricing, CI.\"",
+  "cn": "content=\"SonarQube 用规则检查代码。Keygraph 攻击运行中的应用，证明攻击者能触及什么。访问控制、污点、SCA、定价、CI。\""
+ },
+ {
+  "s": "对比 SonarQube’s code analysis with Keygraph’s code checks and pentesting.",
+  "cn": "把 SonarQube 的代码分析与 Keygraph 的代码检查、渗透测试放在一起对比。"
+ },
+ {
+  "s": "Shannon on GitHub",
+  "cn": "在 GitHub 获取 Shannon"
+ },
+ {
+  "s": "Why teams pick Keygraph",
+  "cn": "团队为什么选 Keygraph"
+ },
+ {
+  "s": "Proof for each finding",
+  "cn": "每个发现项都有证明"
+ },
+ {
+  "s": "Each confirmed pentest finding includes a working exploit and steps to reproduce it.",
+  "cn": "每条确认的渗透测试发现项都附带可运行的漏洞利用与复现步骤。"
+ },
+ {
+  "s": "Access controls",
+  "cn": "访问控制"
+ },
+ {
+  "s": "Shannon checks access rules in the running app, including whether users can reach other accounts’ records.",
+  "cn": "Shannon 在运行的应用中检查访问规则，包括用户能否触达其他账户的记录。"
+ },
+ {
+  "s": "Open-source licensing",
+  "cn": "开源许可"
+ },
+ {
+  "s": "Shannon 开源版 runs locally under AGPL-3.0. You pay your model provider directly.",
+  "cn": "Shannon 开源版以 AGPL-3.0 在本地运行，模型费用直接付给你的模型提供方。"
+ },
+ {
+  "s": "One price for every module",
+  "cn": "所有模块一个价"
+ },
+ {
+  "s": "Pro includes code checks, dependency scanning, secrets scanning and fix pull requests for $50 per active developer per month.",
+  "cn": "Pro 每位活跃开发者每月 $50，包含代码检查、依赖扫描、敏感信息扫描与修复 PR。"
+ },
+ {
+  "s": "Review and retest fixes",
+  "cn": "评审并复测修复"
+ },
+ {
+  "s": "Review proposed patches in pull requests. Retest a whitebox finding once the change reaches staging.",
+  "cn": "在 pull request 中评审建议补丁。改动到达 staging 后，即可复测白盒发现项。"
+ },
+ {
+  "s": "How each one runs",
+  "cn": "两者各自怎么跑"
+ },
+ {
+  "s": "<strong>Authorized use only.</strong> Shannon actively executes exploits. Run it only against applications and environments you own or have explicit written authorization to test, and never against production systems.",
+  "cn": "<strong>仅限授权使用。</strong>Shannon 会主动执行漏洞利用。只对你拥有或已获明确书面授权测试的应用与环境运行，绝不针对生产系统。"
+ },
+ {
+  "s": "SonarQube&rsquo;s scanner <a href=\"https://docs.sonarsource.com/sonarqube-server/discovering/analysis-overview/basic-principles\" target=\"_blank\" rel=\"noopener noreferrer\">analyzes code in your build</a> and needs no running app. A scanner in your CI reads the code and sends the results to SonarQube Server or SonarQube Cloud:",
+  "cn": "SonarQube 的扫描器<a href=\"https://docs.sonarsource.com/sonarqube-server/discovering/analysis-overview/basic-principles\" target=\"_blank\" rel=\"noopener noreferrer\">在构建中分析代码</a>，不需要运行中的应用。CI 里的扫描器读取代码，把结果发送到 SonarQube Server 或 SonarQube Cloud："
+ },
+ {
+  "s": "<b>Output:</b> issues in SonarQube, and the quality gate status on the pull request.",
+  "cn": "<b>输出：</b>SonarQube 里的 issue，以及 pull request 上的质量门禁状态。"
+ },
+ {
+  "s": "Shannon takes the source, the running app, and a model, and needs Docker and Node.js 22+:",
+  "cn": "Shannon 需要源码、运行中的应用和一个模型，并依赖 Docker 与 Node.js 22+："
+ },
+ {
+  "s": "Agents read the code and explore the running app for five classes: injection, XSS, authentication, authorization, and SSRF. A sixth exploit agent takes code-analysis findings outside those classes. Exploit agents then attempt a real proof of concept for each candidate. The report marks which findings were exploited, and Shannon&rsquo;s CI gates count only those.",
+  "cn": "智能体读取代码并探索运行中的应用，覆盖五类：注入、XSS、认证、授权与 SSRF。第六个漏洞利用智能体负责这五类之外的代码分析发现项。漏洞利用智能体随后为每个候选尝试真实的概念验证。报告会标出哪些发现项已被利用，Shannon 的 CI 门禁也只统计这些。"
+ },
+ {
+  "s": "Shannon tests an app with its source code. To test an app from its URL alone, use the Agentic 黑盒渗透测试 (<a href=\"/docs/explanations/editions/\">editions</a>).",
+  "cn": "Shannon 结合应用的源码来测试它。若要仅凭 URL 测试应用，请使用智能体黑盒渗透测试（<a href=\"/docs/explanations/editions/\">版本</a>）。"
+ },
+ {
+  "s": "<a href=\"/docs/explanations/editions/\">Pro and 企业版</a> run continuously across many repositories and add static analysis on a code property graph, business-logic testing, SCA, secrets scanning, and fix pull requests.",
+  "cn": "<a href=\"/docs/explanations/editions/\">Pro 与企业版</a>跨多个仓库持续运行，并在代码属性图上增加静态分析、业务逻辑测试、SCA、敏感信息扫描与修复 PR。"
+ },
+ {
+  "s": "<b>Output:</b> reports in PDF, Markdown, JSON, and SARIF 2.1.0. SARIF also lists findings Shannon couldn&rsquo;t exploit, each marked with its status. The <a href=\"/docs/how-to/ci-cd/\">GitHub Action and the GitLab CI/CD component</a> can fail the pipeline at a severity you set. A full run <a href=\"/docs/explanations/faq/#how-long-does-a-scan-take\">typically takes a few hours</a>.",
+  "cn": "<b>输出：</b>PDF、Markdown、JSON 与 SARIF 2.1.0 报告。SARIF 也会列出 Shannon 未能利用的发现项，各自标注状态。<a href=\"/docs/how-to/ci-cd/\">GitHub Action 与 GitLab CI/CD 组件</a>可按你设定的严重度让流水线失败。一次完整运行<a href=\"/docs/explanations/faq/#how-long-does-a-scan-take\">通常需要几个小时</a>。"
+ },
+ {
+  "s": "Price<span class=\"visually-hidden\">,</span> <span class=\"sx-tag\">as of 24 November 2026</span>",
+  "cn": "价格<span class=\"visually-hidden\">,</span> <span class=\"sx-tag\">截至 2026 年 11 月 24 日</span>"
+ },
+ {
+  "s": "<b>Shannon 开源版:</b> free. You pay for compute and model usage, use a <a href=\"/docs/tutorials/subscription-scan/\">ChatGPT subscription</a> you already have (it needs OpenAI&rsquo;s <a href=\"/docs/tutorials/subscription-scan/#cyber-access-for-chatgpt\">cyber access</a> first), or run a local model.",
+  "cn": "<b>Shannon 开源版：</b>免费。算力与模型用量自付，可以使用你已有的<a href=\"/docs/tutorials/subscription-scan/\">ChatGPT 订阅</a>（需先完成 OpenAI 的 <a href=\"/docs/tutorials/subscription-scan/#cyber-access-for-chatgpt\">cyber access</a> 审核），或运行本地模型。"
+ },
+ {
+  "s": "<b>Pro:</b> $50 per active developer per month, every module included.",
+  "cn": "<b>Pro：</b>每位活跃开发者每月 $50，所有模块都包含。"
+ },
+ {
+  "s": "<b>企业版:</b> custom (<a href=\"/pricing\">pricing</a>)",
+  "cn": "<b>企业版：</b>定制（<a href=\"/pricing\">定价</a>）"
+ },
+ {
+  "s": "<b>Cloud:</b> free for up to 50k lines of private code. The Team plan, which Sonar pitches to teams under 50 developers, starts at $34 a month for up to 100k lines. The 企业版 plan is through sales (<a href=\"https://www.sonarsource.com/plans-and-pricing/\" target=\"_blank\" rel=\"noopener noreferrer\">pricing</a>).",
+  "cn": "<b>Cloud:</b> 私有代码 5 万行以内免费。Sonar 面向 50 名开发者以下团队主推的 Team 方案每月 $34 起，支持至多 10 万行。Enterprise 方案经销售购买（<a href=\"https://www.sonarsource.com/plans-and-pricing/\" target=\"_blank\" rel=\"noopener noreferrer\">定价</a>）。"
+ },
+ {
+  "s": "<b>Server:</b> Developer, 企业版, and Data Center editions are <a href=\"https://www.sonarsource.com/plans-and-pricing/sonarqube/\" target=\"_blank\" rel=\"noopener noreferrer\">priced per instance per year by lines of code</a>, quoted by sales.",
+  "cn": "<b>Server:</b> Developer、Enterprise 与 Data Center 版本<a href=\"https://www.sonarsource.com/plans-and-pricing/sonarqube/\" target=\"_blank\" rel=\"noopener noreferrer\">按实例、按年、按代码行数定价</a>，由销售报价。"
+ },
+ {
+  "s": "Advanced 安全, Hunter Agent, and Remediation Agent are separate subscriptions",
+  "cn": "Advanced Security、Hunter Agent 与 Remediation Agent 需单独订阅"
+ },
+ {
+  "s": "Decides by",
+  "cn": "判定依据"
+ },
+ {
+  "s": "Reading the code, then trying the exploit on the running app",
+  "cn": "读取代码，然后在运行中的应用上尝试漏洞利用"
+ },
+ {
+  "s": "Rules in a quality profile, applied to the code, then a quality gate on new code",
+  "cn": "质量档案中的规则应用于代码，再对新增代码执行质量门禁"
+ },
+ {
+  "s": "Exploited findings, each with a proof of concept and the steps to reproduce",
+  "cn": "已利用的发现项，每条附概念验证与复现步骤"
+ },
+ {
+  "s": "Reliability, maintainability, and security issues, test coverage, and duplication, with a pass or fail",
+  "cn": "可靠性、可维护性与安全问题、测试覆盖率与重复代码，结果为通过或不通过"
+ },
+ {
+  "s": "<b>Shannon 开源版:</b> its injection agent finds candidates in the code and on the app, then tries to exploit them.",
+  "cn": "<b>Shannon 开源版：</b>注入智能体在代码与应用上找出候选点，然后尝试利用。"
+ },
+ {
+  "s": "<b>Pro and 企业版:</b> interprocedural taint tracking on a code property graph, with sanitizer modeling and cross-repository analysis",
+  "cn": "<b>Pro 与企业版：</b>代码属性图上的过程间污点追踪，带净化器建模与跨仓库分析"
+ },
+ {
+  "s": "Taint analysis on every SonarQube Cloud plan, including Free, and on Server from Developer Edition up (<a href=\"https://docs.sonarsource.com/sonarqube-server/quality-standards-administration/managing-rules/security-related-rules\" target=\"_blank\" rel=\"noopener noreferrer\">security rules</a>). On Server it covers Java, C#, JavaScript, TypeScript, Python, PHP, Kotlin, Go, and VB.NET. <a href=\"https://docs.sonarsource.com/sonarqube-community-build/feature-comparison-table\" target=\"_blank\" rel=\"noopener noreferrer\">Community Build</a> doesn&rsquo;t include it",
+  "cn": "每个 SonarQube Cloud 方案（含 Free）以及 Server 从 Developer Edition 起均支持污点分析（<a href=\"https://docs.sonarsource.com/sonarqube-server/quality-standards-administration/managing-rules/security-related-rules\" target=\"_blank\" rel=\"noopener noreferrer\">安全规则</a>）。Server 上覆盖 Java、C#、JavaScript、TypeScript、Python、PHP、Kotlin、Go 与 VB.NET。<a href=\"https://docs.sonarsource.com/sonarqube-community-build/feature-comparison-table\" target=\"_blank\" rel=\"noopener noreferrer\">Community Build</a> 不包含该能力"
+ },
+ {
+  "s": "One user reaching another&rsquo;s data",
+  "cn": "一个用户触达另一个用户的数据"
+ },
+ {
+  "s": "Shannon&rsquo;s authorization agent tests it against the running app in every scan.",
+  "cn": "Shannon 的授权智能体在每次扫描中都会在运行的应用上测试这一点。"
+ },
+ {
+  "s": "Pro and 企业版 add business-logic invariants such as tenant isolation, approval limits, and workflow order",
+  "cn": "Pro 与企业版增加租户隔离、审批额度、流程顺序等业务逻辑不变式"
+ },
+ {
+  "s": "<a href=\"https://docs.sonarsource.com/agent-centric-development-cycle/in-your-long-living-branches-the-code-maintenance-loop/hunter-agent\" target=\"_blank\" rel=\"noopener noreferrer\">Hunter Agent</a> reads the source for broken access control, business-logic, and authentication flaws, and doesn&rsquo;t run the app. Separate subscription: on SonarQube Cloud with an annual Team plan or the 企业版 plan, and on Server 企业版 and Data Center from 2026.5",
+  "cn": "<a href=\"https://docs.sonarsource.com/agent-centric-development-cycle/in-your-long-living-branches-the-code-maintenance-loop/hunter-agent\" target=\"_blank\" rel=\"noopener noreferrer\">Hunter Agent</a> 读取源码寻找失效的访问控制、业务逻辑与认证缺陷，不运行应用。单独订阅：SonarQube Cloud 需年度 Team 方案或 Enterprise 方案；Server 需 Enterprise Edition，Data Center 需 2026.5 起。"
+ },
+ {
+  "s": "Dependencies and secrets",
+  "cn": "依赖与敏感信息"
+ },
+ {
+  "s": "<b>Pro and 企业版:</b> SCA with reachability, and secrets scanning that includes repository history",
+  "cn": "<b>Pro 与企业版：</b>带可达性的 SCA，以及包含仓库历史的敏感信息扫描"
+ },
+ {
+  "s": "Secrets detection in Community Build, SonarQube Cloud, and every Server edition (Sonar cites <a href=\"https://www.sonarsource.com/plans-and-pricing/sonarqube/\" target=\"_blank\" rel=\"noopener noreferrer\">400+ patterns</a> for Server).",
+  "cn": "Community Build、SonarQube Cloud 与每个 Server 版本都具备敏感信息检测（Sonar 为 Server 列出<a href=\"https://www.sonarsource.com/plans-and-pricing/sonarqube/\" target=\"_blank\" rel=\"noopener noreferrer\">400+ 种模式</a>）。"
+ },
+ {
+  "s": "SCA with reachability, malicious-package and license checks, and SBOM export in <a href=\"https://docs.sonarsource.com/sonarqube-cloud/advanced-security/introduction\" target=\"_blank\" rel=\"noopener noreferrer\">Advanced 安全</a>, a separate subscription that needs a Cloud Team or 企业版 plan, or Server 企业版 or Data Center",
+  "cn": "<a href=\"https://docs.sonarsource.com/sonarqube-cloud/advanced-security/introduction\" target=\"_blank\" rel=\"noopener noreferrer\">Advanced Security</a> 提供带可达性的 SCA、恶意包与许可证检查以及 SBOM 导出，属单独订阅，需要 Cloud Team 或 Enterprise 方案，或 Server Enterprise / Data Center"
+ },
+ {
+  "s": "AI fixes and the model",
+  "cn": "AI 修复与模型"
+ },
+ {
+  "s": "Pro and 企业版 propose fixes in pull requests for developer review. Once the fix is live, you can retest it against the running app.",
+  "cn": "Pro 与企业版在 pull request 中提出修复供开发者评审。修复上线后，你可以针对运行中的应用复测。"
+ },
+ {
+  "s": "You bring your own model key in every edition. In Shannon Pro, model requests run through Keygraph&rsquo;s LLM gateway under your own key. Shannon 开源版 and 企业版 send model requests to the endpoint you configure",
+  "cn": "每个版本都自带模型密钥。Shannon Pro 中，模型请求经由 Keygraph 的 LLM 网关、用你自己的密钥发出。Shannon 开源版与企业版把模型请求发送到你配置的端点"
+ },
+ {
+  "s": "<a href=\"https://docs.sonarsource.com/sonarqube-server/instance-administration/ai-features/enable-ai-codefix\" target=\"_blank\" rel=\"noopener noreferrer\">AI CodeFix</a> suggests fixes on the Cloud Team and 企业版 plans and on Server 企业版 and Data Center. Cloud uses Sonar-provided models. Server uses Sonar-hosted OpenAI models, or your own Azure OpenAI, AWS Bedrock, or self-hosted OpenAI-compatible gateway.",
+  "cn": "<a href=\"https://docs.sonarsource.com/sonarqube-server/instance-administration/ai-features/enable-ai-codefix\" target=\"_blank\" rel=\"noopener noreferrer\">AI CodeFix</a> 在 Cloud Team 与 Enterprise 方案以及 Server Enterprise / Data Center 上建议修复。Cloud 使用 Sonar 提供的模型。Server 使用 Sonar 托管的 OpenAI 模型，或你自己的 Azure OpenAI、AWS Bedrock 或自托管 OpenAI 兼容网关。"
+ },
+ {
+  "s": "<a href=\"https://docs.sonarsource.com/agent-centric-development-cycle/in-your-long-living-branches-the-code-maintenance-loop/remediation-agent\" target=\"_blank\" rel=\"noopener noreferrer\">Remediation Agent</a> opens fix pull requests after checking that each fix adds no new issues. It&rsquo;s a separate subscription, and on Cloud it can use your own OpenAI or Anthropic key",
+  "cn": "<a href=\"https://docs.sonarsource.com/agent-centric-development-cycle/in-your-long-living-branches-the-code-maintenance-loop/remediation-agent\" target=\"_blank\" rel=\"noopener noreferrer\">Remediation Agent</a> 在确认每个修复不引入新问题后开出修复 PR。它属单独订阅，Cloud 上可以使用你自己的 OpenAI 或 Anthropic 密钥"
+ },
+ {
+  "s": "Where it runs",
+  "cn": "运行位置"
+ },
+ {
+  "s": "<b>Shannon:</b> on your machines or a CI runner, or air-gapped with your own model. With a model you host, your source and model requests stay on your network, and attack traffic goes only to the target you name.",
+  "cn": "<b>Shannon:</b> 你的机器或 CI 运行器上，也可带自有模型物理隔离运行。用你托管的模型时，源码与模型请求都留在你的网络内，攻击流量只去你指定的目标。"
+ },
+ {
+  "s": "<b>Pro:</b> hosted by Keygraph in a US or EU region.",
+  "cn": "<b>Pro:</b> 由 Keygraph 托管在美国或欧盟区域。"
+ },
+ {
+  "s": "<b>企业版:</b> in your AWS, GCP, Azure, or on-premises environment, with a local endpoint for offline evaluation",
+  "cn": "<b>企业版:</b> 你的 AWS、GCP、Azure 或本地环境，可用本地端点离线评估"
+ },
+ {
+  "s": "Server on your own infrastructure. Cloud is <a href=\"https://docs.sonarsource.com/sonarqube-server/discovering/server-versus-cloud\" target=\"_blank\" rel=\"noopener noreferrer\">hosted by Sonar</a>",
+  "cn": "Server 跑在你自己的基础设施上。Cloud 由 Sonar 托管"
+ },
+ {
+  "s": "<b>Shannon 开源版:</b> the GitHub Action and the GitLab CI/CD component, with a severity gate and an incomplete-run check. On other CI systems, <a href=\"/docs/how-to/ci-cd/#other-ci-systems\">run the Shannon CLI headlessly</a>.",
+  "cn": "<b>Shannon 开源版：</b>GitHub Action 与 GitLab CI/CD 组件，带严重度门禁与未完成运行检查。在其他 CI 系统上，<a href=\"/docs/how-to/ci-cd/#other-ci-systems\">以无头方式运行 Shannon CLI</a>。"
+ },
+ {
+  "s": "<b>Pro and 企业版:</b> scans from GitHub, GitLab, Azure DevOps, and Bitbucket, and two-way Jira sync. In any CI, the <a href=\"/docs/reference/keygraph-cli/\">Keygraph CLI</a>&rsquo;s exit code is the gate: critical and high findings from static analysis, SCA, secrets scanning, and pentests fail the build once you set the policy to enforce. The default is warn-only. Set up CI in the Keygraph console writes the snippet for GitHub Actions, GitLab CI, Bitbucket Pipelines, Azure Pipelines, Jenkins, CircleCI, Buildkite, AWS CodeBuild, Drone CI, Woodpecker, Travis CI, and TeamCity, plus a shell script for any other runner.",
+  "cn": "<b>Pro 与企业版：</b>从 GitHub、GitLab、Azure DevOps 与 Bitbucket 发起扫描，双向 Jira 同步。任何 CI 中，<a href=\"/docs/reference/keygraph-cli/\">Keygraph CLI</a> 的退出码就是门禁：把策略设为 enforce 后，静态分析、SCA、敏感信息扫描与渗透测试的 critical 和 high 发现项会让构建失败。默认仅警告。Keygraph 控制台的 Set up CI 会为 GitHub Actions、GitLab CI、Bitbucket Pipelines、Azure Pipelines、Jenkins、CircleCI、Buildkite、AWS CodeBuild、Drone CI、Woodpecker、Travis CI 与 TeamCity 生成片段，另有适用于其他运行器的 shell 脚本。"
+ },
+ {
+  "s": "Coming from SonarQube",
+  "cn": "从 SonarQube 过来"
+ },
+ {
+  "s": "Shannon 开源版 does it too",
+  "cn": "Shannon 开源版也能做到"
+ },
+ {
+  "s": "SonarQube flags user input that reaches a query. Shannon finds the same flows in the code, then exploits them on the running app.",
+  "cn": "SonarQube 标记到达查询的用户输入。Shannon 在代码中发现同样的数据流，然后在运行中的应用上利用它们。"
+ },
+ {
+  "s": "A gate in CI",
+  "cn": "CI 中的门禁"
+ },
+ {
+  "s": "The GitHub Action and the GitLab CI/CD component fail the pipeline at a severity you set, counting exploited findings only.",
+  "cn": "GitHub Action 与 GitLab CI/CD 组件按你设定的严重度让流水线失败，且只统计已利用的发现项。"
+ },
+ {
+  "s": "Inside your network",
+  "cn": "你的网络内"
+ },
+ {
+  "s": "With Shannon 开源版, reports go to a local workspace and model requests go straight to the provider or endpoint you configure, so Keygraph never receives your source or your model traffic.",
+  "cn": "用 Shannon 开源版，报告写入本地工作区，模型请求直达你配置的提供方或端点，Keygraph 收不到你的源码或模型流量。"
+ },
+ {
+  "s": "Shannon Pro adds it",
+  "cn": "Shannon Pro 再加上这些"
+ },
+ {
+  "s": "Scans from your source control",
+  "cn": "从你的源码托管发起扫描"
+ },
+ {
+  "s": "Pro scans on pull requests, releases, and a schedule, in GitHub, GitLab, Azure DevOps, or Bitbucket.",
+  "cn": "Pro 在 GitHub、GitLab、Azure DevOps 或 Bitbucket 上按 pull request、发布与计划扫描。"
+ },
+ {
+  "s": "Static analysis",
+  "cn": "静态分析"
+ },
+ {
+  "s": "Interprocedural taint tracking on a code property graph, across repositories.",
+  "cn": "代码属性图上的过程间污点追踪，跨仓库进行。"
+ },
+ {
+  "s": "SCA with reachability, and secrets scanning that includes repository history.",
+  "cn": "带可达性的 SCA，以及包含仓库历史的敏感信息扫描。"
+ },
+ {
+  "s": "A gate in any CI",
+  "cn": "任何 CI 中的门禁"
+ },
+ {
+  "s": "Set up CI in the Keygraph console gives a <a href=\"/docs/reference/keygraph-cli/\">Keygraph CLI</a> snippet for GitHub Actions, GitLab CI, Bitbucket Pipelines, Azure Pipelines, Jenkins, and other CI systems, and the CLI&rsquo;s exit code is the gate. Once you set the policy to enforce, critical and high findings from static analysis, SCA, secrets scanning, and pentests fail the build. The default is warn-only.",
+  "cn": "Keygraph 控制台的 Set up CI 提供面向 GitHub Actions、GitLab CI、Bitbucket Pipelines、Azure Pipelines、Jenkins 及其他 CI 系统的 <a href=\"/docs/reference/keygraph-cli/\">Keygraph CLI</a> 片段，CLI 的退出码就是门禁。把策略设为 enforce 后，静态分析、SCA、敏感信息扫描与渗透测试的 critical 和 high 发现项会让构建失败。默认仅警告。"
+ },
+ {
+  "s": "AI fixes",
+  "cn": "AI 修复"
+ },
+ {
+  "s": "Review a fix pull request, deploy it and retest the running app.",
+  "cn": "评审修复 PR，部署后对运行中的应用复测。"
+ },
+ {
+  "s": "When SonarQube still fits",
+  "cn": "SonarQube 仍然合适的场景"
+ },
+ {
+  "s": "You want a quality gate for bugs, maintainability, coverage, and duplication. Keygraph doesn&rsquo;t track code quality.",
+  "cn": "你要的是针对 bug、可维护性、覆盖率与重复代码的质量门禁。Keygraph 不跟踪代码质量。"
+ },
+ {
+  "s": "Developers want feedback in the IDE before they commit.",
+  "cn": "开发者想要在提交前就在 IDE 里获得反馈。"
+ },
+ {
+  "s": "Your private code is under 50k lines and you want <span class=\"sq-hold\">rule-based</span> SAST, taint analysis included, at no cost on SonarQube Cloud Free.",
+  "cn": "你的私有代码不到 5 万行，而且你想在 SonarQube Cloud Free 上免费获得<span class=\"sq-hold\">基于规则</span>的 SAST 与污点分析。"
+ },
+ {
+  "s": "Run both",
+  "cn": "两个一起跑"
+ },
+ {
+  "s": "Shannon fits a release or a weekly schedule against staging, and SonarQube fits every pull request:",
+  "cn": "Shannon 适合按发布或每周计划对 staging 运行，SonarQube 适合每个 pull request："
+ },
+ {
+  "s": "The Shannon job stays off pull requests, so an untrusted pull request never runs next to your model key. The <a href=\"/docs/how-to/ci-cd/\">Shannon Action</a> also needs a private repository, because its reports describe vulnerabilities in your app.",
+  "cn": "Shannon 任务不挂在 pull request 上，不可信的 pull request 就永远不会挨着你的模型密钥运行。<a href=\"/docs/how-to/ci-cd/\">Shannon Action</a> 还要求私有仓库，因为它的报告会描述你应用中的漏洞。"
+ },
+ {
+  "s": "FAQ",
+  "cn": "常见问题"
+ },
+ {
+  "s": "Can Keygraph replace SonarQube?",
+  "cn": "Keygraph 能替代 SonarQube 吗？"
+ },
+ {
+  "s": "For security findings, Shannon Pro covers static analysis with taint tracking, SCA, secrets scanning, and AI fix pull requests, and scans on pull requests, releases, and a schedule. Shannon proves what an attacker can exploit on the running app. Keep SonarQube for code quality gates on maintainability, coverage, and duplication. Keygraph can replace your annual web app and API pentest through its <a href=\"/attestation\">attestation service</a>, and it tests every release instead of once a year.",
+  "cn": "就安全发现项而言，Shannon Pro 覆盖带污点追踪的静态分析、SCA、敏感信息扫描与 AI 修复 PR，并按 pull request、发布与计划扫描。Shannon 证明攻击者能在运行的应用上利用什么。代码质量门禁（可维护性、覆盖率、重复代码）继续交给 SonarQube。Keygraph 可以通过<a href=\"/attestation\">出证服务</a>替代你的年度 Web 应用与 API 渗透测试，而且它测试每一次发布，而不是一年一次。"
+ },
+ {
+  "s": "Does Keygraph find broken access control?",
+  "cn": "Keygraph 能发现失效的访问控制吗？"
+ },
+ {
+  "s": "Yes. Shannon&rsquo;s authorization agent runs in every scan and tests, on the running app, whether a logged-in user can reach records or actions they shouldn&rsquo;t. Pro and 企业版 add business-logic invariants such as tenant isolation and approval limits.",
+  "cn": "能。Shannon 的授权智能体在每次扫描中运行，在运行的应用上测试登录用户能否触达本不该触达的记录或操作。Pro 与企业版增加租户隔离、审批额度等业务逻辑不变式。"
+ },
+ {
+  "s": "Does SonarQube find broken access control?",
+  "cn": "SonarQube 能发现失效的访问控制吗？"
+ },
+ {
+  "s": "Through Hunter Agent, a separate subscription on SonarQube Cloud (annual Team plan or 企业版 plan) and on Server 企业版 and Data Center from 2026.5. It reads the source for broken access control, business-logic, and authentication flaws, and doesn&rsquo;t run or attack the app. SonarQube&rsquo;s rules and taint analysis cover classes such as injection and XSS.",
+  "cn": "通过 Hunter Agent——SonarQube Cloud（年度 Team 方案或 Enterprise 方案）与 Server Enterprise、2026.5 起的 Data Center 上的单独订阅。它读取源码寻找失效的访问控制、业务逻辑与认证缺陷，不运行也不攻击应用。SonarQube 的规则与污点分析覆盖注入、XSS 等类别。"
+ },
+ {
+  "s": "Is SonarQube SAST or DAST?",
+  "cn": "SonarQube 是 SAST 还是 DAST？"
+ },
+ {
+  "s": "SAST, plus code quality. SonarQube&rsquo;s scanner analyzes the source in your build and never runs the app. Shannon reads the source too, then attacks the running app, so it works like a pentest.",
+  "cn": "SAST，外加代码质量。SonarQube 的扫描器在构建中分析源码，从不运行应用。Shannon 也读源码，但随后攻击运行中的应用，所以它的工作方式是一次渗透测试。"
+ },
+ {
+  "s": "How much does Keygraph cost?",
+  "cn": "Keygraph 多少钱？"
+ },
+ {
+  "s": "Shannon 开源版 is free under AGPL-3.0, and you pay your model provider or use a ChatGPT subscription you already have (complete OpenAI&rsquo;s <a href=\"/docs/tutorials/subscription-scan/#cyber-access-for-chatgpt\">cyber access</a> first). Shannon Pro is $50 per active developer per month with every module included, and 企业版 is custom. The <a href=\"/community-program\">社区计划</a> gives Shannon Pro at $0 in cloud service fees to seed and pre-Series-A startups with 20 or fewer active developers and to U.S. 501(c)(3) nonprofits, with no developer cap for nonprofits. You pay only your own AI provider usage.",
+  "cn": "Shannon 开源版以 AGPL-3.0 免费，模型费用付给你的提供方，或使用你已有的 ChatGPT 订阅（先完成 OpenAI 的 cyber access 审核）。Shannon Pro 每位活跃开发者每月 $50，所有模块包含；企业版定制。<a href=\"/community-program\">社区计划</a>向活跃开发者 20 人及以下的种子期与 pre-Series-A 初创公司、以及美国 501(c)(3) 非营利组织以 $0 云服务费提供 Shannon Pro，非营利组织不设开发者人数上限。你只需支付自己的 AI 提供方用量。"
+ },
+ {
+  "s": "Where does Keygraph&rsquo;s model run?",
+  "cn": "Keygraph 的模型跑在哪里？"
+ },
+ {
+  "s": "You bring your own model key in every edition. With Shannon 开源版, reports go to a local workspace and model requests go straight to the provider or endpoint you configure, so Keygraph never receives your source or your model traffic. Shannon Pro deletes the working copy after each scan and retains encrypted findings, snippets and analysis artifacts. Pro logs prompts and responses in your US or EU region. These logs may contain code and are deleted after 45 days. With 企业版, you control retention and choose the model endpoint. With a local model, it runs fully offline.",
+  "cn": "每个版本都自带模型密钥。用 Shannon 开源版，报告写入本地工作区，模型请求直达你配置的提供方或端点，Keygraph 收不到你的源码或模型流量。Shannon Pro 在每次扫描后删除工作副本，保留加密的发现项、代码片段与分析产物。Pro 在你选择的美国或欧盟区域记录提示与响应；日志可能包含代码，45 天后删除。用企业版，保留策略由你控制，模型端点由你选择。用本地模型则完全离线运行。"
+ },
+ {
+  "s": "Can Keygraph run inside my network?",
+  "cn": "Keygraph 能跑在我的网络内吗？"
+ },
+ {
+  "s": "Yes. With Shannon 开源版 and a model you host, your source and model requests stay on your network, and attack traffic goes only to the target you name. Shannon 企业版 deploys in your AWS, GCP, Azure, or on-premises environment, with your chosen model endpoint. With a local model, it runs fully offline.",
+  "cn": "能。用 Shannon 开源版加你托管的模型，源码与模型请求都留在你的网络内，攻击流量只去你指定的目标。Shannon 企业版部署在你的 AWS、GCP、Azure 或本地环境，模型端点由你选择。用本地模型则完全离线运行。"
+ },
+ {
+  "s": "How do I run Shannon on a CI system other than GitHub or GitLab?",
+  "cn": "在 GitHub 或 GitLab 之外的 CI 系统上怎么运行 Shannon？"
+ },
+ {
+  "s": "Can Shannon&rsquo;s findings show up in SonarQube?",
+  "cn": "Shannon 的发现项能进 SonarQube 吗？"
+ },
+ {
+  "s": "SonarQube Server <a href=\"https://docs.sonarsource.com/sonarqube-server/analyzing-source-code/importing-external-issues/importing-issues-from-sarif-reports\" target=\"_blank\" rel=\"noopener noreferrer\">imports SARIF 2.1.0</a> as external issues, and Shannon writes <a href=\"/docs/how-to/configuration/#sarif-output\">SARIF 2.1.0</a>. Importing Shannon&rsquo;s report this way is untested, so check how the findings map before you gate on them.",
+  "cn": "SonarQube Server 可把 <a href=\"https://docs.sonarsource.com/sonarqube-server/analyzing-source-code/importing-external-issues/importing-issues-from-sarif-reports\" target=\"_blank\" rel=\"noopener noreferrer\">SARIF 2.1.0 作为外部 issue 导入</a>，而 Shannon 能写出<a href=\"/docs/how-to/configuration/#sarif-output\">SARIF 2.1.0</a>。以这种方式导入 Shannon 的报告未经测试，请在据此设门禁前先核对发现项的映射关系。"
+ },
+ {
+  "s": "To see what Shannon finds on your own app, follow the <a href=\"/docs/tutorials/quick-start/\">Quick Start</a> against a staging copy with disposable data.",
+  "cn": "想看 Shannon 在你自己的应用上能发现什么，请对着一份只有一次性数据的 staging 副本，按<a href=\"/docs/tutorials/quick-start/\">快速开始</a>走一遍。"
+ },
+ {
+  "s": "SonarQube facts checked against the SonarQube Server 2026.5 and SonarQube Cloud documentation and sonarsource.com on 24 November 2026. Keygraph did not run SonarQube for this page.",
+  "cn": "本页的 SonarQube 事实已对照 SonarQube Server 2026.5、SonarQube Cloud 文档与 sonarsource.com，查证于 2026 年 11 月 24 日。Keygraph 未为本页运行 SonarQube。"
+ },
+ {
+  "s": "Don't take our word for it.<br> Run it on your own app.",
+  "cn": "别只听我们说。<br> 在你自己的应用上跑。"
+ },
+ {
+  "s": "Judge the evidence: working exploits against your running app, with the steps to reproduce each one.",
+  "cn": "看证据说话：针对运行中应用的可运行漏洞利用，每条都附复现步骤。"
+ },
+ {
+  "s": "Try Shannon on GitHub",
+  "cn": "在 GitHub 试用 Shannon"
+ },
+ {
+  "s": "Keygraph 对比 SonarQube | Static Analysis and Pentesting</title>",
+  "cn": "Keygraph 对比 SonarQube：静态分析与渗透测试（汉化版）| Keygraph</title>"
+ },
+ {
+  "s": "content=\"Keygraph 对比 SonarQube | Static Analysis and Pentesting\"",
+  "cn": "content=\"Keygraph 对比 SonarQube | 静态分析与渗透测试\""
+ },
+ {
+  "s": "<h2 id=\"sq-side\">Side by side</h2>",
+  "cn": "<h2 id=\"sq-side\">逐项对照</h2>"
+ },
+ {
+  "s": "<th scope=\"row\">Reports</th>",
+  "cn": "<th scope=\"row\">报告</th>"
+ },
+ {
+  "s": "<th scope=\"row\">Injection</th>",
+  "cn": "<th scope=\"row\">注入</th>"
+ },
+ {
+  "s": "<th scope=\"row\">Decides by</th>",
+  "cn": "<th scope=\"row\">判定依据</th>"
+ },
+ {
+  "s": "<th scope=\"row\">Where it runs</th>",
+  "cn": "<th scope=\"row\">运行位置</th>"
+ },
+ {
+  "s": "<h2>Next</h2>",
+  "cn": "<h2>下一步</h2>"
+ },
+ {
+  "s": "The project key and other settings go in a ",
+  "cn": "项目键和其他设置放在仓库根目录的 "
+ },
+ {
+  "s": " file at the repository root. Analyzers check the code against the rules in your quality profile. For <a href=\"https://docs.sonarsource.com/sonarqube-server/quality-standards-administration/managing-rules/security-related-rules\" target=\"_blank\" rel=\"noopener noreferrer\">injection</a>, taint analysis follows user input to a sensitive function.",
+  "cn": " 文件中。分析器按质量档案中的规则检查代码。对于<a href=\"https://docs.sonarsource.com/sonarqube-server/quality-standards-administration/managing-rules/security-related-rules\" target=\"_blank\" rel=\"noopener noreferrer\">注入</a>类问题，污点分析会追踪用户输入直到敏感函数。"
+ },
+ {
+  "s": "GitHub Actions, GitLab CI/CD, Bitbucket Pipelines, Azure Pipelines, Jenkins, and Codemagic, with the quality gate shown on pull requests (<a href=\"https://www.sonarsource.com/plans-and-pricing/sonarqube/\" target=\"_blank\" rel=\"noopener noreferrer\">Server plans</a>). With ",
+  "cn": "GitHub Actions、GitLab CI/CD、Bitbucket Pipelines、Azure Pipelines、Jenkins 与 Codemagic，质量门禁结果显示在 pull request 上（<a href=\"https://www.sonarsource.com/plans-and-pricing/sonarqube/\" target=\"_blank\" rel=\"noopener noreferrer\">Server 方案</a>）。设置 "
+ },
+ {
+  "s": ", a red quality gate ",
+  "cn": " 后，红色的质量门禁会"
+ },
+ {
+  "s": "fails the analysis step",
+  "cn": "让分析步骤失败"
+ },
+ {
+  "s": "With no ",
+  "cn": "不填 "
+ },
+ {
+  "s": " input, the Action runs Shannon 3.0.0 with its default model, ",
+  "cn": " 时，Action 以默认模型运行 Shannon 3.0.0："
+ },
+ {
+  "s": ". The GitLab component has the same default, and the ",
+  "cn": "。GitLab 组件默认相同，"
+ },
+ {
+  "s": " input runs a later release. To send Shannon&rsquo;s findings to GitHub code scanning, add ",
+  "cn": " 输入可运行更高版本。要把 Shannon 的发现项送入 GitHub code scanning，添加 "
+ },
+ {
+  "s": " permission. On a private repository, code scanning needs GitHub Code 安全.",
+  "cn": " 权限。私有仓库上，code scanning 需要 GitHub Code Security。"
+ },
+ {
+  "s": "On the SonarQube side, ",
+  "cn": "在 SonarQube 一侧，"
+ },
+ {
+  "s": " points at your SonarQube Server. Pull request analysis needs Server Developer Edition or above, or SonarQube Cloud (on the Free plan, only for pull requests into the main branch). You can set the project key in ",
+  "cn": " 指向你的 SonarQube Server。pull request 分析需要 Server Developer Edition 及以上，或 SonarQube Cloud（Free 方案仅限发往 main 分支的 pull request）。你也可以把项目键设置在 "
+ },
+ {
+  "s": ". On SonarQube Cloud, leave out ",
+  "cn": "。在 SonarQube Cloud 上，省去 "
+ },
+ {
+  "s": "Run Shannon headlessly from the CLI on a runner with Docker and Docker Compose v2 that can reach staging, with your model key in ",
+  "cn": "在能连到 staging、装有 Docker 与 Docker Compose v2 的运行器上以无头方式运行 Shannon，模型密钥填在 "
+ },
+ {
+  "s": " (<a href=\"/docs/how-to/ci-cd/#other-ci-systems\">other CI systems</a>): ",
+  "cn": "（<a href=\"/docs/how-to/ci-cd/#other-ci-systems\">其他 CI 系统</a>）："
+ },
+ {
+  "s": ". Docker has to run on the runner itself, because a daemon in a separate container can&rsquo;t see the checked-out repository. ",
+  "cn": "。Docker 必须在运行器本机运行，因为独立容器中的守护进程看不到检出的仓库。 "
+ },
+ {
+  "s": " exits 0 if the assessment ran and 1 if the scan failed, so it is not a severity gate. The severity gate (",
+  "cn": " 在评估完成时返回 0、扫描失败时返回 1，因此它不是严重度门禁。严重度门禁（"
+ },
+ {
+  "s": ") ships in the GitHub Action and the GitLab CI/CD component. Shannon Pro and 企业版 connect to repositories in Azure DevOps and Bitbucket directly, and gate any CI on the exit code of the <a href=\"/docs/reference/keygraph-cli/\">Keygraph CLI</a>, a separate tool from the Shannon 开源版 CLI: critical and high findings fail the build once you set the policy to enforce. The default is warn-only. Set up CI in the Keygraph console writes the snippet for Bitbucket Pipelines, Azure Pipelines, Jenkins, CircleCI, and other CI systems.",
+  "cn": "）随 GitHub Action 与 GitLab CI/CD 组件提供。Shannon Pro 与企业版可直接连接 Azure DevOps 与 Bitbucket 仓库，并以 <a href=\"/docs/reference/keygraph-cli/\">Keygraph CLI</a> 的退出码为任何 CI 设门禁——该 CLI 是与 Shannon 开源版 CLI 相互独立的工具：把策略设为 enforce 后，critical 与 high 发现项会让构建失败。默认仅警告。Keygraph 控制台的 Set up CI 会为 Bitbucket Pipelines、Azure Pipelines、Jenkins、CircleCI 及其他 CI 系统生成片段。"
+ },
+ {
+  "s": " and the ",
+  "cn": " 和 "
+ },
+ {
+  "s": " and add ",
+  "cn": "，并在 "
+ },
+ {
+  "s": " instead of ",
+  "cn": "，而不是 "
+ },
+ {
+  "s": "（先完成 OpenAI 的 cyber access 审核）",
+  "cn": "（先完成 OpenAI 的 <a href=\"/docs/tutorials/subscription-scan/#cyber-access-for-chatgpt\">cyber access</a> 审核）"
+ },
+ {
+  "s": "Server 跑在你自己的基础设施上。Cloud 由 Sonar 托管",
+  "cn": "Server 跑在你自己的基础设施上。Cloud <a href=\"https://docs.sonarsource.com/sonarqube-server/discovering/server-versus-cloud\" target=\"_blank\" rel=\"noopener noreferrer\">由 Sonar 托管</a>"
+ }
+]
