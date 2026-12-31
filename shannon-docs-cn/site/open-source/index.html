@@ -947,10 +947,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     btn.addEventListener("click", function() {
       var text = src.innerText.replace(/^\$\s?/gm, "");
       navigator.clipboard.writeText(text).then(function() {
-        btn.textContent = "Copied";
+        btn.textContent = "已复制";
         btn.classList.add("copied");
         setTimeout(function() {
-          btn.textContent = "Copy";
+          btn.textContent = "复制";
           btn.classList.remove("copied");
         }, 1800);
       });

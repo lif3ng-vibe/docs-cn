@@ -822,9 +822,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   if (!btn || !src || !navigator.clipboard) return;
   btn.addEventListener("click", function () {
     navigator.clipboard.writeText(src.innerText.replace(/^\$\s?/gm, "")).then(function () {
-      btn.textContent = "Copied";
+      btn.textContent = "已复制";
       btn.classList.add("copied");
-      setTimeout(function () { btn.textContent = "Copy"; btn.classList.remove("copied"); }, 1800);
+      setTimeout(function () { btn.textContent = "复制"; btn.classList.remove("copied"); }, 1800);
     });
   });
 })();

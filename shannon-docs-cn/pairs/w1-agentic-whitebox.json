@@ -1,0 +1,358 @@
+[
+ {
+  "s": "content=\"AI whitebox pentesting. Agents read your source, attack your running app, test its business logic and report only what an exploit proves.\"",
+  "cn": "content=\"AI 白盒渗透测试。智能体阅读你的源码，攻击运行中的应用，测试其业务逻辑，只报告有漏洞利用实证的问题。\""
+ },
+ {
+  "s": "Agentic whitebox pentester",
+  "cn": "智能体白盒渗透测试"
+ },
+ {
+  "s": "Which flaws in your code are exploitable?",
+  "cn": "你的代码里哪些缺陷可被利用？"
+ },
+ {
+  "s": "Shannon reads your source and tests the running app. Every pentest finding includes a working exploit.",
+  "cn": "Shannon 阅读你的源码并测试运行中的应用。每个渗透测试发现项都附带可运行的漏洞利用。"
+ },
+ {
+  "s": "\n        Run Shannon free\n      ",
+  "cn": "\n        免费运行 Shannon\n      "
+ },
+ {
+  "s": "From source code to proof",
+  "cn": "从源码到实证"
+ },
+ {
+  "s": "Shannon checks suspected flaws against your staging app.",
+  "cn": "Shannon 会针对你的预发应用验证可疑缺陷。"
+ },
+ {
+  "s": "Read the code",
+  "cn": "阅读代码"
+ },
+ {
+  "s": "Maps entry points, auth flows, database access and security sinks.",
+  "cn": "梳理入口点、认证流程、数据库访问与安全汇聚点（sink）。"
+ },
+ {
+  "s": "Pre-Recon: Code Analyst",
+  "cn": "预侦察：Code Analyst"
+ },
+ {
+  "s": "Check the running app",
+  "cn": "检查运行中的应用"
+ },
+ {
+  "s": "Crawls the running app for endpoints, forms and auth boundaries.",
+  "cn": "爬取运行中的应用，摸清端点、表单与认证边界。"
+ },
+ {
+  "s": "Recon: Recon Specialist",
+  "cn": "侦察：Recon Specialist"
+ },
+ {
+  "s": "Analyze, then exploit",
+  "cn": "先分析，再利用"
+ },
+ {
+  "s": "Specialists and any 智能体 SAST candidates feed a paired exploiter per class below.",
+  "cn": "各专项智能体与智能体 SAST 给出的候选，交给下方按类别配对的利用器处理。"
+ },
+ {
+  "s": "Report the proof",
+  "cn": "报告实证"
+ },
+ {
+  "s": "Review the evidence, severity and reproduction steps for each finding.",
+  "cn": "查看每个发现项的证据、严重级别与复现步骤。"
+ },
+ {
+  "s": "Reporting: Reporting Agent",
+  "cn": "报告：Reporting Agent"
+ },
+ {
+  "s": "Injection",
+  "cn": "注入"
+ },
+ {
+  "s": "SQL, command and template, traced input to sink, then fired live.",
+  "cn": "SQL、命令与模板注入：从输入追踪到 sink，再实际触发。"
+ },
+ {
+  "s": "Cross-site scripting",
+  "cn": "跨站脚本"
+ },
+ {
+  "s": "Reflected, stored and DOM-based, validated with real browser payloads.",
+  "cn": "反射型、存储型与 DOM 型，用真实浏览器 payload 验证。"
+ },
+ {
+  "s": "Server-side fetchers probed against cloud metadata and internal services.",
+  "cn": "以云元数据与内部服务为目标，探测服务端请求组件。"
+ },
+ {
+  "s": "Authentication",
+  "cn": "认证"
+ },
+ {
+  "s": "Session, token and login logic tested for bypass and fixation.",
+  "cn": "测试会话、令牌与登录逻辑能否被绕过或固定。"
+ },
+ {
+  "s": "Authorization",
+  "cn": "授权"
+ },
+ {
+  "s": "IDOR and privilege escalation, attempted as real authenticated users.",
+  "cn": "IDOR 与权限提升，均以真实认证用户身份尝试。"
+ },
+ {
+  "s": "Other vulnerabilities",
+  "cn": "其他漏洞"
+ },
+ {
+  "s": "A sixth agent covers issues outside these five categories.",
+  "cn": "第六个智能体负责这五个类别之外的问题。"
+ },
+ {
+  "s": "Use staging only",
+  "cn": "仅使用预发环境"
+ },
+ {
+  "s": "Live testing can change application data. Keep production out of scope.",
+  "cn": "实机测试可能改动应用数据，请勿将生产环境纳入测试范围。"
+ },
+ {
+  "s": "Business logic flaws",
+  "cn": "业务逻辑缺陷"
+ },
+ {
+  "s": "SAST checks access rules in code. The pentest confirms violations in the running app.",
+  "cn": "SAST 检查代码中的访问规则，渗透测试则在运行中的应用确认真实违规。"
+ },
+ {
+  "s": "Other users&rsquo; records",
+  "cn": "其他用户的记录"
+ },
+ {
+  "s": "IDOR that lets one user read or change another user&rsquo;s data.",
+  "cn": "IDOR：让一个用户能读取或改动另一个用户的数据。"
+ },
+ {
+  "s": "Missing permission checks",
+  "cn": "缺失的权限校验"
+ },
+ {
+  "s": "Endpoints that skip an authorization or ownership check.",
+  "cn": "跳过了授权或属主校验的端点。"
+ },
+ {
+  "s": "Privilege escalation",
+  "cn": "权限提升"
+ },
+ {
+  "s": "Actions that exceed a user’s assigned permissions.",
+  "cn": "超出用户被授予权限的操作。"
+ },
+ {
+  "s": "Broken auth flows",
+  "cn": "存在缺陷的认证流程"
+ },
+ {
+  "s": "Invite links anyone can claim, or a 2FA step that can be bypassed.",
+  "cn": "任何人都能认领的邀请链接，或可被绕过的 2FA 步骤。"
+ },
+ {
+  "s": "Evidence in every report",
+  "cn": "每份报告都有实证"
+ },
+ {
+  "s": "Each confirmed issue includes a working exploit and steps to reproduce it.",
+  "cn": "每个已确认的问题都附带可运行的漏洞利用与复现步骤。"
+ },
+ {
+  "s": "Public benchmark",
+  "cn": "公开基准测试"
+ },
+ {
+  "s": "Shannon 3.0 on Photoview 2.4.0",
+  "cn": "Shannon 3.0 测试 Photoview 2.4.0"
+ },
+ {
+  "s": "How to read the results",
+  "cn": "如何解读结果"
+ },
+ {
+  "s": "in tokens for the lowest-cost run",
+  "cn": "按成本最低一次运行的 token 数计"
+ },
+ {
+  "s": "The platform uses an enhanced build of Shannon. Read the published reports for individual benchmark runs.",
+  "cn": "该平台使用 Shannon 的增强构建。各次基准运行的详情见已发布的报告。"
+ },
+ {
+  "s": "Read the benchmark&nbsp;&rarr;",
+  "cn": "阅读基准测试&nbsp;&rarr;"
+ },
+ {
+  "s": "Review a fix and retest it",
+  "cn": "审阅修复并复测"
+ },
+ {
+  "s": "Request a patch from a confirmed finding. Shannon opens a pull request for your team to review.",
+  "cn": "从已确认的发现项申请补丁。Shannon 会开出拉取请求，交由你的团队审阅。"
+ },
+ {
+  "s": "Evidence",
+  "cn": "证据"
+ },
+ {
+  "s": "The patch includes the original exploit record.",
+  "cn": "补丁中包含原始漏洞利用记录。"
+ },
+ {
+  "s": "Live retest",
+  "cn": "实机复测"
+ },
+ {
+  "s": "After deployment, retest the fix with the original pentest profile.",
+  "cn": "部署之后，按原来的渗透测试配置对修复做复测。"
+ },
+ {
+  "s": "Supported platforms",
+  "cn": "支持的平台"
+ },
+ {
+  "s": "Review patches in GitHub Cloud, GitHub 企业版 Cloud, GitLab or Azure DevOps. GitHub 企业版 Server doesn’t support fixes yet.",
+  "cn": "在 GitHub Cloud、GitHub Enterprise Cloud、GitLab 或 Azure DevOps 中审阅补丁。GitHub Enterprise Server 暂不支持修复。"
+ },
+ {
+  "s": "Triage each issue once",
+  "cn": "每个问题只需分诊一次"
+ },
+ {
+  "s": "Review findings from all four scan types in one queue.",
+  "cn": "在一个队列中审阅全部四种扫描类型的发现项。"
+ },
+ {
+  "s": "Duplicate detection",
+  "cn": "重复检测"
+ },
+ {
+  "s": "Keygraph groups matching findings across scanners and remembers dismissals.",
+  "cn": "Keygraph 跨扫描器归并相互匹配的发现项，并记住已忽略的项。"
+ },
+ {
+  "s": "Immutable audit trail",
+  "cn": "不可篡改的审计轨迹"
+ },
+ {
+  "s": "Each status change records who made it and when.",
+  "cn": "每次状态变更都记录操作者与时间。"
+ },
+ {
+  "s": "Two-way Jira sync",
+  "cn": "Jira 双向同步"
+ },
+ {
+  "s": "Create a ticket and see status and assignee updates in Keygraph.",
+  "cn": "创建工单后，在 Keygraph 中即可看到状态与负责人的更新。"
+ },
+ {
+  "s": "Standard formats",
+  "cn": "标准格式"
+ },
+ {
+  "s": "Export PDF, Markdown, JSON or SARIF 2.1.0.",
+  "cn": "导出 PDF、Markdown、JSON 或 SARIF 2.1.0。"
+ },
+ {
+  "s": "Related scans",
+  "cn": "相关扫描"
+ },
+ {
+  "s": "对比 whitebox pentesting with blackbox, SAST and dependency scanning.",
+  "cn": "对比白盒渗透测试与黑盒、SAST 及依赖扫描。"
+ },
+ {
+  "s": "Choose your edition",
+  "cn": "选择你的版本"
+ },
+ {
+  "s": "Community, Pro and 企业版 include all four scan types with unlimited scans and findings.",
+  "cn": "开源版、Pro 与企业版均包含全部四种扫描类型，扫描与发现项数量不限。"
+ },
+ {
+  "s": "Plan",
+  "cn": "方案"
+ },
+ {
+  "s": "Price",
+  "cn": "价格"
+ },
+ {
+  "s": "What you get",
+  "cn": "包含内容"
+ },
+ {
+  "s": "<span>$0</span> <small>forever</small>",
+  "cn": "<span>$0</span> <small>永久</small>"
+ },
+ {
+  "s": "The open-source whitebox engine, run by you. You pay only model costs.",
+  "cn": "开源白盒引擎，由你自己运行。只需支付模型成本。"
+ },
+ {
+  "s": "Pro at no cost for U.S. 501(c)(3) nonprofits and pre-Series-A startups.",
+  "cn": "美国 501(c)(3) 非营利组织与 Pre-Series-A 初创公司可免费使用 Pro。"
+ },
+ {
+  "s": "<span>$50</span> <small>per active developer per month</small>",
+  "cn": "<span>$50</span> <small>每位活跃开发者每月</small>"
+ },
+ {
+  "s": "Hosted by Keygraph in a US or EU region.",
+  "cn": "由 Keygraph 托管在美国或欧盟区域。"
+ },
+ {
+  "s": "<span>Custom</span>",
+  "cn": "<span>定制</span>"
+ },
+ {
+  "s": "Self-hosted in your cloud or data center.",
+  "cn": "自托管在你的云或数据中心。"
+ },
+ {
+  "s": "OSS excludes business logic testing, fix pull requests and the shared queue.",
+  "cn": "开源版不包含业务逻辑测试、修复 PR 与共享队列。"
+ },
+ {
+  "s": "You supply the model key. Keygraph never trains models on your code.",
+  "cn": "模型密钥由你提供。Keygraph 绝不用你的代码训练模型。"
+ },
+ {
+  "s": "See pricing&nbsp;&rarr;",
+  "cn": "查看定价&nbsp;&rarr;"
+ },
+ {
+  "s": "See a verified finding",
+  "cn": "查看一个已验证的发现项"
+ },
+ {
+  "s": "Run Shannon free",
+  "cn": "免费运行 Shannon"
+ },
+ {
+  "s": "Agentic 白盒渗透测试: AI Pentesting | Keygraph",
+  "cn": "智能体白盒渗透测试：AI 渗透测试（汉化版）| Keygraph"
+ },
+ {
+  "s": "<small>of</small> 3</span><p>runs caught the critical pre-auth SQL injection (CVSS 9.8)</p>",
+  "cn": "<small>/</small> 3</span><p>次运行均发现了认证前的严重 SQL 注入（CVSS 9.8）</p>"
+ },
+ {
+  "s": "<small>of</small> 7</span><p>later-patched vulnerabilities caught by the Claude Opus 5 run</p>",
+  "cn": "<small>/</small> 7</span><p>个后来已修补的漏洞被 Claude Opus 5 那次运行抓出</p>"
+ }
+]

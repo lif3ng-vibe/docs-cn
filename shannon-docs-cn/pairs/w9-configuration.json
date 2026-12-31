@@ -1,0 +1,318 @@
+[
+ {
+  "s": "Configuration | Shannon 文档",
+  "cn": "配置（汉化版）| Shannon 文档"
+ },
+ {
+  "s": "content=\"Configuration\"",
+  "cn": "content=\"配置\""
+ },
+ {
+  "s": "content=\"Enable authenticated testing, scope guidance, rules of engagement, optional security code analysis, report filtering, and SARIF output.\"",
+  "cn": "content=\"启用认证测试、范围指引、交战规则、可选的安全代码分析、报告筛选与 SARIF 输出。\""
+ },
+ {
+  "s": " <a href=\"/docs/how-to/configuration/\" aria-current=\"page\" class=\"astro-3ii7xxms\"> <span class=\"astro-3ii7xxms\">Configuration</span>  </a> ",
+  "cn": " <a href=\"/docs/how-to/configuration/\" aria-current=\"page\" class=\"astro-3ii7xxms\"> <span class=\"astro-3ii7xxms\">配置</span>  </a> "
+ },
+ {
+  "s": " <a href=\"#credential-precedence\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">Credential precedence</span> </a>  ",
+  "cn": " <a href=\"#credential-precedence\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">凭据优先级</span> </a>  "
+ },
+ {
+  "s": " <a href=\"#create-a-configuration-file\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">Create a configuration file</span> </a>  ",
+  "cn": " <a href=\"#create-a-configuration-file\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">创建配置文件</span> </a>  "
+ },
+ {
+  "s": " <a href=\"#basic-configuration-structure\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">Basic configuration structure</span> </a>  ",
+  "cn": " <a href=\"#basic-configuration-structure\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">基本配置结构</span> </a>  "
+ },
+ {
+  "s": " <a href=\"#security-code-analysis\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">安全 code analysis</span> </a>  ",
+  "cn": " <a href=\"#security-code-analysis\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">安全代码分析</span> </a>  "
+ },
+ {
+  "s": " <a href=\"#scope-rules\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">Scope rules</span> </a>  ",
+  "cn": " <a href=\"#scope-rules\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">范围规则</span> </a>  "
+ },
+ {
+  "s": "Report filters",
+  "cn": "报告筛选"
+ },
+ {
+  "s": " <a href=\"#sarif-output\" class=\"astro-gnoq344e\" style=\"--depth: 1;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 1;\">SARIF output</span> </a>  ",
+  "cn": " <a href=\"#sarif-output\" class=\"astro-gnoq344e\" style=\"--depth: 1;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 1;\">SARIF 输出</span> </a>  "
+ },
+ {
+  "s": " <a href=\"#subscription-plans\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">Subscription plans</span> </a>  ",
+  "cn": " <a href=\"#subscription-plans\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">订阅计划</span> </a>  "
+ },
+ {
+  "s": "Configuration",
+  "cn": "配置"
+ },
+ {
+  "s": "Shannon can run without a configuration file, but configuration enables authenticated testing, scope guidance, rules of engagement, optional security code analysis, report filtering, and SARIF output.",
+  "cn": "Shannon 没有配置文件也能运行，但配置能启用认证测试、范围指引、交战规则、可选的安全代码分析、报告筛选与 SARIF 输出。"
+ },
+ {
+  "s": "For the full field-by-field reference, see the <a href=\"/docs/reference/configuration-schema/\">Configuration Schema</a>. For login flows specifically, see <a href=\"/docs/how-to/authenticated-testing/\">Authenticated Testing</a>.",
+  "cn": "逐字段的完整参考见<a href=\"/docs/reference/configuration-schema/\">配置 Schema</a>。专门讲登录流程的见<a href=\"/docs/how-to/authenticated-testing/\">认证测试</a>。"
+ },
+ {
+  "s": "Credential precedence",
+  "cn": "凭据优先级"
+ },
+ {
+  "s": "Section titled “Credential precedence”",
+  "cn": "小节 “凭据优先级”"
+ },
+ {
+  "s": " <a role=\"tab\" href=\"#tab-panel-90\" id=\"tab-90\" aria-selected=\"true\" tabindex=\"0\" class=\"astro-esqgolmp\">  npx (recommended) </a> ",
+  "cn": " <a role=\"tab\" href=\"#tab-panel-90\" id=\"tab-90\" aria-selected=\"true\" tabindex=\"0\" class=\"astro-esqgolmp\">  npx（推荐） </a> "
+ },
+ {
+  "s": " <a role=\"tab\" href=\"#tab-panel-91\" id=\"tab-91\" aria-selected=\"false\" tabindex=\"-1\" class=\"astro-esqgolmp\">  Build from source </a> ",
+  "cn": " <a role=\"tab\" href=\"#tab-panel-91\" id=\"tab-91\" aria-selected=\"false\" tabindex=\"-1\" class=\"astro-esqgolmp\">  源码构建 </a> "
+ },
+ {
+  "s": " mode resolves credentials from:",
+  "cn": " 模式从以下位置解析凭据："
+ },
+ {
+  "s": "Environment variables",
+  "cn": "环境变量"
+ },
+ {
+  "s": ", created by ",
+  "cn": "，创建命令："
+ },
+ {
+  "s": "Source-build mode resolves credentials from:",
+  "cn": "源码构建模式从以下位置解析凭据："
+ },
+ {
+  "s": "Environment variables, such as ",
+  "cn": "环境变量，例如 "
+ },
+ {
+  "s": "Environment variables always win, so you can override saved config for a single session without editing files.",
+  "cn": "环境变量始终优先，因此可以只为单次会话覆盖已保存的配置，无需改动文件。"
+ },
+ {
+  "s": "Create a configuration file",
+  "cn": "创建配置文件"
+ },
+ {
+  "s": "Section titled “Create a configuration file”",
+  "cn": "小节 “创建配置文件”"
+ },
+ {
+  "s": "Copy and modify the example configuration:",
+  "cn": "复制并修改示例配置："
+ },
+ {
+  "s": "Run with the ",
+  "cn": "用 "
+ },
+ {
+  "s": " flag:",
+  "cn": " 参数运行："
+ },
+ {
+  "s": " <a role=\"tab\" href=\"#tab-panel-92\" id=\"tab-92\" aria-selected=\"true\" tabindex=\"0\" class=\"astro-esqgolmp\">  npx (recommended) </a> ",
+  "cn": " <a role=\"tab\" href=\"#tab-panel-92\" id=\"tab-92\" aria-selected=\"true\" tabindex=\"0\" class=\"astro-esqgolmp\">  npx（推荐） </a> "
+ },
+ {
+  "s": " <a role=\"tab\" href=\"#tab-panel-93\" id=\"tab-93\" aria-selected=\"false\" tabindex=\"-1\" class=\"astro-esqgolmp\">  Build from source </a> ",
+  "cn": " <a role=\"tab\" href=\"#tab-panel-93\" id=\"tab-93\" aria-selected=\"false\" tabindex=\"-1\" class=\"astro-esqgolmp\">  源码构建 </a> "
+ },
+ {
+  "s": "Basic configuration structure",
+  "cn": "基本配置结构"
+ },
+ {
+  "s": "Section titled “Basic configuration structure”",
+  "cn": "小节 “基本配置结构”"
+ },
+ {
+  "s": "aria-label=\"Upgrading from 2.x?\"",
+  "cn": "aria-label=\"从 2.x 升级？\""
+ },
+ {
+  "s": "Upgrading from 2.x?",
+  "cn": "从 2.x 升级？"
+ },
+ {
+  "s": " was removed in Shannon 3.0. Every scan now runs all five classes, and the configuration schema rejects unknown keys, so delete ",
+  "cn": " 已在 Shannon 3.0 中移除。现在每次扫描都会运行全部五个类别，而配置 schema 会拒绝未知键，所以请从现有配置文件里删掉 "
+ },
+ {
+  "s": " from existing config files or the scan fails validation.",
+  "cn": "，否则扫描将无法通过校验。"
+ },
+ {
+  "s": "安全 code analysis",
+  "cn": "安全代码分析"
+ },
+ {
+  "s": "Section titled “安全 code analysis”",
+  "cn": "小节 “安全代码分析”"
+ },
+ {
+  "s": "Every scan runs all five analysis classes: Injection, Cross-Site Scripting, Authentication, Authorization, and Server-Side Request Forgery. The class set is fixed and has no configuration selector.",
+  "cn": "每次扫描都会运行全部五个分析类别：注入、跨站脚本、认证、授权与服务器端请求伪造。类别集合是固定的，没有配置选择器。"
+ },
+ {
+  "s": "安全 code analysis is opt-in, through the ",
+  "cn": "安全代码分析为可选项，通过 "
+ },
+ {
+  "s": " block:",
+  "cn": " 块开启："
+ },
+ {
+  "s": " is the only setting. Omitting the block, or setting ",
+  "cn": " 是唯一的设置项。省略整个块，或设置 "
+ },
+ {
+  "s": ", turns it off. Either way, all five vulnerability classes still run.",
+  "cn": "，都会将其关闭。无论哪种方式，全部五个漏洞类别仍会运行。"
+ },
+ {
+  "s": "It reads the repository for vulnerabilities before the pentest and passes what it finds into the exploitation phase, where it is reconciled with the pentest’s own candidates. A code-analysis candidate is never reported on its own: like every other candidate, an exploitation agent must demonstrate it first. It adds model time and cost. If it fails, the pentest continues without its findings and the scan finishes as partial.",
+  "cn": "它会在渗透测试开始前读取仓库查找漏洞，并把发现传入漏洞利用阶段，与渗透测试自身的候选发现合并对账。代码分析得出的候选发现绝不会单独上报：与其他候选一样，必须先由漏洞利用智能体实证验证。它会增加模型耗时与成本。若该功能失败，渗透测试会在缺少其发现的情况下继续进行，扫描以部分完成状态收尾。"
+ },
+ {
+  "s": "Scope rules",
+  "cn": "范围规则"
+ },
+ {
+  "s": "Section titled “Scope rules”",
+  "cn": "小节 “范围规则”"
+ },
+ {
+  "s": " block guides where Shannon spends effort. ",
+  "cn": " 块指引 Shannon 把精力花在哪里。"
+ },
+ {
+  "s": " rules keep Shannon away from paths or code, and ",
+  "cn": " 规则让 Shannon 远离某些路径或代码，而 "
+ },
+ {
+  "s": " rules emphasize areas you care about.",
+  "cn": " 规则则突出你关心的区域。"
+ },
+ {
+  "s": "Supported rule types include ",
+  "cn": "支持的规则类型包括 "
+ },
+ {
+  "s": " values are repo-relative file paths or globs.",
+  "cn": " 的取值是相对于仓库根目录的文件路径或 glob 模式。"
+ },
+ {
+  "s": "Section titled “Report filters”",
+  "cn": "小节 “报告筛选”"
+ },
+ {
+  "s": "The optional ",
+  "cn": "可选的 "
+ },
+ {
+  "s": " block controls the final report. ",
+  "cn": " 块控制最终报告。"
+ },
+ {
+  "s": " drops findings below a severity in every run. ",
+  "cn": " 会在每次运行中丢弃低于某严重级别的发现项。"
+ },
+ {
+  "s": " applies only to analysis-only runs (",
+  "cn": " 仅适用于纯分析运行（"
+ },
+ {
+  "s": "), because exploited findings are already proven. ",
+  "cn": "），因为已利用的发现项已经得到实证。"
+ },
+ {
+  "s": " tells the report agent which topics to drop. ",
+  "cn": " 告诉报告智能体应丢弃哪些主题。"
+ },
+ {
+  "s": " writes a SARIF 2.1.0 log (",
+  "cn": " 会写出一份 SARIF 2.1.0 日志（"
+ },
+ {
+  "s": ") next to the PDF report. It is on by default for exploit runs; set ",
+  "cn": "），与 PDF 报告并排放置。漏洞利用运行默认开启；要退出可设置 "
+ },
+ {
+  "s": " to opt out.",
+  "cn": "。"
+ },
+ {
+  "s": "Every finding carries a severity, but it means something different in each mode. An exploitative run measures severity from what the exploit demonstrated. An analysis-only run assesses it from the class of flaw and the impact it would have, and adds a confidence rating, since nothing was proven. Setting ",
+  "cn": "每个发现项都带有严重级别，但它在两种模式下的含义不同。漏洞利用运行按漏洞利用实际演示出的效果来衡量严重级别；纯分析运行则依据缺陷类别及其潜在影响来评估严重级别，并附加置信度评级，因为没有任何东西被实证。在漏洞利用运行上设置 "
+ },
+ {
+  "s": " on an exploitative run is ignored, and Shannon logs a warning naming the threshold to use instead.",
+  "cn": " 会被忽略，Shannon 会在日志中给出警告，指明应改用哪个阈值。"
+ },
+ {
+  "s": "SARIF output",
+  "cn": "SARIF 输出"
+ },
+ {
+  "s": "Section titled “SARIF output”",
+  "cn": "小节 “SARIF 输出”"
+ },
+ {
+  "s": "Each finding becomes one SARIF result, filed under a rule per vulnerability class (",
+  "cn": "每个发现项对应一条 SARIF 结果，按漏洞类别归入相应规则（"
+ },
+ {
+  "s": " for findings outside those classes) and tagged with its OWASP Top Ten 2025 category. SARIF also lists findings Shannon couldn’t exploit, each marked with its status. Results are anchored to the code location the analysis phase recorded, falling back to the HTTP entry point when the finding names no file. Severity maps onto SARIF’s three levels: ",
+  "cn": " 用于这些类别之外的发现项），并打上其 OWASP Top Ten 2025 类别标签。SARIF 还会列出 Shannon 未能利用的发现项，每条都标明其状态。结果锚定到分析阶段记录的代码位置；发现项未指明文件时，回退到 HTTP 入口点。严重级别映射到 SARIF 的三个等级："
+ },
+ {
+  "s": " become ",
+  "cn": " 映射为 "
+ },
+ {
+  "s": " becomes ",
+  "cn": " 映射为 "
+ },
+ {
+  "s": ", and everything else becomes ",
+  "cn": "，其余全部映射为 "
+ },
+ {
+  "s": "The log is written only for exploitative runs, and ",
+  "cn": "该日志只为漏洞利用运行写出；"
+ },
+ {
+  "s": " is ignored when ",
+  "cn": " 会被忽略，当 "
+ },
+ {
+  "s": ". If the SARIF log cannot be written, the JSON and Markdown reports are still produced and the scan finishes as partial.",
+  "cn": " 时。若 SARIF 日志无法写入，JSON 与 Markdown 报告仍会生成，扫描以部分完成收尾。"
+ },
+ {
+  "s": "Subscription plans",
+  "cn": "订阅计划"
+ },
+ {
+  "s": "Section titled “Subscription plans”",
+  "cn": "小节 “订阅计划”"
+ },
+ {
+  "s": "Shannon can run on a ChatGPT Plus or Pro (Codex) subscription with ",
+  "cn": "Shannon 可在 ChatGPT Plus 或 Pro（Codex）订阅上运行，需设置 "
+ },
+ {
+  "s": ". An xAI (Grok) subscription stops at startup for now, because xAI declines security workloads. See <a href=\"/docs/how-to/ai-providers/#subscriptions\">AI Providers</a>.",
+  "cn": "。xAI（Grok）订阅目前会在启动时停止，因为 xAI 拒绝安全类工作负载。见<a href=\"/docs/how-to/ai-providers/#subscriptions\">AI 提供方</a>。"
+ }
+]
