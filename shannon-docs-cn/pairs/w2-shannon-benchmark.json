@@ -1,0 +1,466 @@
+[
+ {
+  "s": "<title>Shannon vs Aikido and XBOW on Photoview | Keygraph</title>",
+  "cn": "<title>Photoview 上的 Shannon 对阵 Aikido 与 XBOW（汉化版）| Keygraph</title>"
+ },
+ {
+  "s": "content=\"Shannon vs Aikido and XBOW on Photoview | Keygraph\"",
+  "cn": "content=\"Photoview 上的 Shannon 对阵 Aikido 与 XBOW | Keygraph\""
+ },
+ {
+  "s": "content=\"Shannon 3.0 against the Photoview 2.4.0 target from Doyensec's Aikido and XBOW study: every run caught the critical SQL injection, the cheapest for $6.10.\"",
+  "cn": "content=\"Shannon 3.0 对阵来自 Doyensec 的 Aikido 与 XBOW 研究的 Photoview 2.4.0 目标：每次运行都抓住了严重 SQL 注入，最便宜的一次只花 $6.10。\""
+ },
+ {
+  "s": "Doyensec compared Aikido and XBOW on two open-source apps. We ran Shannon 3.0, our open-source pentester, against the same Photoview deployment with three models: all three caught the critical SQL injection, and the cheapest run cost $6.10 in tokens.",
+  "cn": "Doyensec 在两个开源应用上对比了 Aikido 与 XBOW。我们用三个模型让 Shannon 3.0——我们的开源渗透测试工具——对抗同一个 Photoview 部署：三次运行都抓住了严重 SQL 注入，最便宜的一次只花 $6.10 token。"
+ },
+ {
+  "s": "\n            Read the report on GitHub\n          ",
+  "cn": "\n            在 GitHub 上阅读报告\n          "
+ },
+ {
+  "s": "Read the report on GitHub",
+  "cn": "在 GitHub 上阅读报告"
+ },
+ {
+  "s": "Run Shannon yourself",
+  "cn": "自己运行 Shannon"
+ },
+ {
+  "s": "Published 2 Sep 2026 &middot; Shannon 3.0",
+  "cn": "发布于 2026 年 9 月 2 日 &middot; Shannon 3.0"
+ },
+ {
+  "s": "Each square is one dollar of a $4,000 scan. The $115 run is filled. The $6.10 run is lit.",
+  "cn": "每个方块代表一次 $4,000 扫描中的一美元。$115 那次运行以实心显示，$6.10 那次运行以亮色显示。"
+ },
+ {
+  "s": "Same deployment, <span class=\"bk-nb\">admin-only</span> access like XBOW. <span class=\"bk-rest\">Three Shannon runs, each for a fraction of a $4,000 scan.</span>",
+  "cn": "与 XBOW 相同的部署，<span class=\"bk-nb\">仅管理员</span>权限。<span class=\"bk-rest\">三次 Shannon 运行，每次只花一次 $4,000 扫描的零头。</span>"
+ },
+ {
+  "s": "Results at a glance",
+  "cn": "结果一览"
+ },
+ {
+  "s": "Cheapest run",
+  "cn": "最便宜的一次运行"
+ },
+ {
+  "s": "DeepSeek v4 Flash caught the critical pre-auth SQL injection (CVSS 9.8) for $6.10 in tokens.",
+  "cn": "DeepSeek v4 Flash 只花 $6.10 token，就抓住了严重的预认证 SQL 注入（CVSS 9.8）。"
+ },
+ {
+  "s": "Verified issues",
+  "cn": "已验证问题"
+ },
+ {
+  "s": "Found for $115 with Claude Opus 5, against XBOW&rsquo;s 7 at $4,000.",
+  "cn": "Claude Opus 5 花 $115 找到这些问题，而 XBOW 花 $4,000 找到 7 个。"
+ },
+ {
+  "s": "aria-label=\"23 verified issues for Claude Opus 5 against 7 for XBOW, one stroke per issue\"",
+  "cn": "aria-label=\"Claude Opus 5 有 23 个已验证问题，XBOW 为 7 个，每道刻痕代表一个问题\""
+ },
+ {
+  "s": "Later-patched vulnerabilities",
+  "cn": "事后被修复的漏洞"
+ },
+ {
+  "s": "Caught by the Claude Opus 5 run, of the 7 Photoview patched after 2.4.0.",
+  "cn": "Photoview 在 2.4.0 之后修复的 7 个漏洞中，Claude Opus 5 那次运行抓住的数量。"
+ },
+ {
+  "s": "aria-label=\"6 of 7 patched vulnerabilities caught\"",
+  "cn": "aria-label=\"7 个已修复漏洞中抓住了 6 个\""
+ },
+ {
+  "s": "Cheaper than a $4,000 scan",
+  "cn": "比一次 $4,000 扫描更便宜"
+ },
+ {
+  "s": "Claude Opus 5 at 35x, Grok 4.6 at 114x, DeepSeek v4 Flash at 656x.",
+  "cn": "Claude Opus 5 为 35 倍，Grok 4.6 为 114 倍，DeepSeek v4 Flash 为 656 倍。"
+ },
+ {
+  "s": "aria-label=\"Runs per $4,000 scan: 35 Claude Opus 5 runs, 114 Grok 4.6 runs, 656 DeepSeek v4 Flash runs, one stroke per run\"",
+  "cn": "aria-label=\"一次 $4,000 扫描的钱能跑的次数：Claude Opus 5 可跑 35 次，Grok 4.6 可跑 114 次，DeepSeek v4 Flash 可跑 656 次，每道刻痕代表一次运行\""
+ },
+ {
+  "s": "Aikido and XBOW figures are from Doyensec&rsquo;s study. Aikido reported the most true positives of any run&nbsp;(32). <a class=\"bk-nb\" href=\"#results\">Full results below</a>.",
+  "cn": "Aikido 与 XBOW 的数据来自 Doyensec 的研究。Aikido 是所有运行中真阳性最多的&nbsp;(32)。<a class=\"bk-nb\" href=\"#results\">完整结果见下文</a>。"
+ },
+ {
+  "s": "Five scans of one deployment",
+  "cn": "同一部署的五次扫描"
+ },
+ {
+  "s": "We verified every Shannon finding by hand: whether it was a true positive, and how accurate its severity rating was. Aikido and XBOW results are from Doyensec&rsquo;s study, where a researcher validated each finding and <span class=\"bk-nb\">re-scored</span> its severity.",
+  "cn": "我们逐个人工验证了 Shannon 的每个发现项：它是否为真阳性，以及其严重级别评级有多准确。Aikido 与 XBOW 的结果来自 Doyensec 的研究，由研究者验证每个发现项并<span class=\"bk-nb\">重新评估</span>其严重级别。"
+ },
+ {
+  "s": "Photoview 2.4.0 results for three Shannon 3.0 runs, Aikido and XBOW",
+  "cn": "Photoview 2.4.0 上三次 Shannon 3.0 运行、Aikido 与 XBOW 的结果"
+ },
+ {
+  "s": "<span class=\"visually-hidden\">Scan</span>",
+  "cn": "<span class=\"visually-hidden\">扫描</span>"
+ },
+ {
+  "s": "Cost",
+  "cn": "成本"
+ },
+ {
+  "s": "Scan time",
+  "cn": "扫描耗时"
+ },
+ {
+  "s": "Reported",
+  "cn": "报告数量"
+ },
+ {
+  "s": "True positives",
+  "cn": "真阳性"
+ },
+ {
+  "s": "False positives",
+  "cn": "误报"
+ },
+ {
+  "s": "Exact severity agreement",
+  "cn": "严重级别完全一致率"
+ },
+ {
+  "s": ">View report</a>",
+  "cn": ">查看报告</a>"
+ },
+ {
+  "s": ">Under 8h<",
+  "cn": ">8 小时内<"
+ },
+ {
+  "s": ">About 2 days<",
+  "cn": ">约 2 天<"
+ },
+ {
+  "s": "Shannon costs are model-token spend. Aikido&rsquo;s Standard tier and XBOW&rsquo;s Plus tier each cost $4,000 per scan in Doyensec&rsquo;s study.",
+  "cn": "Shannon 的成本是模型 token 开销。在 Doyensec 的研究中，Aikido 的 Standard 档与 XBOW 的 Plus 档每次扫描各需 $4,000。"
+ },
+ {
+  "s": "The same target, admin access only",
+  "cn": "同一目标，仅管理员权限"
+ },
+ {
+  "s": "Shannon ran against the Photoview 2.4.0 deployment Doyensec tested, with the admin credentials only, as XBOW did.",
+  "cn": "Shannon 针对与 Doyensec 所测相同的 Photoview 2.4.0 部署运行，与 XBOW 一样只拿管理员凭据。"
+ },
+ {
+  "s": "The study",
+  "cn": "这项研究"
+ },
+ {
+  "s": "In <a href=\"https://blog.doyensec.com/2026/05/27/aikido-xbow.html\" target=\"_blank\" rel=\"noopener noreferrer\">Comparing AI Application 安全 Testing 平台s</a>, an Aikido-sponsored study, Doyensec ran Aikido&rsquo;s Attack AI Pentest and XBOW&rsquo;s Lightspeed against two randomly selected self-hosted apps, Fider 0.33.0 and Photoview 2.4.0. Both platforms received source code and credentials. A Doyensec researcher validated every finding by hand, a different researcher per platform, and re-scored it for severity.",
+  "cn": "在 <a href=\"https://blog.doyensec.com/2026/05/27/aikido-xbow.html\" target=\"_blank\" rel=\"noopener noreferrer\">Comparing AI Application Security Testing Platforms</a>（一项由 Aikido 赞助的研究）中，Doyensec 让 Aikido 的 Attack AI Pentest 与 XBOW 的 Lightspeed 对抗两个随机选择的自托管应用：Fider 0.33.0 与 Photoview 2.4.0。两个平台都拿到了源码与凭据。Doyensec 的研究者逐个人工验证每个发现项（每个平台一位不同的研究者），并重新评估其严重级别。"
+ },
+ {
+  "s": "Why Photoview",
+  "cn": "为什么选 Photoview"
+ },
+ {
+  "s": "Fider and Photoview have similar stacks, Go backends with React frontends, so either would exercise the same parts of Shannon. We chose Photoview. Both apps have shipped security fixes since the versions Doyensec tested, which gives us a partial ground truth for recall. Photoview&rsquo;s fixes landed in July 2026 and Fider&rsquo;s in April, and the later batch reduces the chance the models saw the fixes in training.",
+  "cn": "Fider 与 Photoview 技术栈相似，都是 Go 后端加 React 前端，无论选哪个锻炼到的都是 Shannon 的同样部分。我们选了 Photoview。两个应用在 Doyensec 所测版本之后都发布了安全修复，这为我们提供了部分查全率的真实基准。Photoview 的修复于 2026 年 7 月落地，Fider 的在 4 月；更晚的一批降低了模型在训练中见过这些修复的概率。"
+ },
+ {
+  "s": "The deployment",
+  "cn": "部署环境"
+ },
+ {
+  "s": "The deployment matched the one Doyensec tested: MariaDB, standalone username and password authentication, and two seeded accounts (one admin and one normal user). XBOW received only the admin account, so we gave Shannon only the admin credentials.",
+  "cn": "部署与 Doyensec 所测的一致：MariaDB、独立的用户名密码认证，以及两个预置账户（一个管理员、一个普通用户）。XBOW 只拿到管理员账户，所以我们也只给 Shannon 管理员凭据。"
+ },
+ {
+  "s": "The run",
+  "cn": "运行方式"
+ },
+ {
+  "s": "The scan config was optional and only carried login details. Shannon started its local infrastructure, mounted the target repository read-only, and wrote its results to a local workspace.",
+  "cn": "扫描配置是可选的，只携带登录信息。Shannon 启动自己的本地基础设施，以只读方式挂载目标仓库，并把结果写入本地工作区。"
+ },
+ {
+  "s": "Start command",
+  "cn": "启动命令"
+ },
+ {
+  "s": "Seven fixes Photoview shipped after 2.4.0",
+  "cn": "Photoview 在 2.4.0 之后发布的七个修复"
+ },
+ {
+  "s": "We scraped Photoview&rsquo;s commit history after the scanned version for security-related keywords, then reviewed the matching commits. The maintainers fixed these issues independently of this benchmark, so when a Shannon finding matches one, it is a strong signal the finding is a real problem they cared enough to patch.",
+  "cn": "我们在 Photoview 被测版本之后的提交历史中检索安全相关关键词，然后审阅匹配的提交。维护者是独立于本基准修复这些问题的，所以当 Shannon 的发现项与其中之一吻合时，就是很强的信号：这个发现是真实问题，而且维护者认为值得修复。"
+ },
+ {
+  "s": "Vulnerabilities Photoview patched after 2.4.0, and which Shannon runs flagged each",
+  "cn": "Photoview 在 2.4.0 后修复的漏洞，以及各次 Shannon 运行是否标记了它"
+ },
+ {
+  "s": "Vulnerability Photoview patched <span class=\"sx-tag\">Commit / PR</span>",
+  "cn": "Photoview 修复的漏洞 <span class=\"sx-tag\">Commit / PR</span>"
+ },
+ {
+  "s": ">9.8 Critical<",
+  "cn": ">9.8 严重<"
+ },
+ {
+  "s": ">8.1 High<",
+  "cn": ">8.1 高危<"
+ },
+ {
+  "s": ">5.3 Medium<",
+  "cn": ">5.3 中危<"
+ },
+ {
+  "s": ">4.7 Medium<",
+  "cn": ">4.7 中危<"
+ },
+ {
+  "s": ">4.3 Medium<",
+  "cn": ">4.3 中危<"
+ },
+ {
+  "s": "<span class=\"visually-hidden\">Caught as </span>",
+  "cn": "<span class=\"visually-hidden\">抓到，编号 </span>"
+ },
+ {
+  "s": ">Not flagged<",
+  "cn": ">未标记<"
+ },
+ {
+  "s": "Pre-auth SQL injection in the album-download route ",
+  "cn": "相册下载路由中的预认证 SQL 注入 "
+ },
+ {
+  "s": "Share-link authz: the admin check tested the token owner, not the caller ",
+  "cn": "分享链接授权：管理员检查的是 token 所有者，而不是调用者 "
+ },
+ {
+  "s": "WebSocket session never re-validated after upgrade ",
+  "cn": "升级后 WebSocket 会话从未重新验证 "
+ },
+ {
+  "s": "Share-token expiry never enforced ",
+  "cn": "分享 token 从未强制过期 "
+ },
+ {
+  "s": "Unauthenticated nil-pointer panic (DoS) on unknown ",
+  "cn": "未知 "
+ },
+ {
+  "s": "\u000022\u0000 and ",
+  "cn": "\u000022\u0000 和 "
+ },
+ {
+  "s": "WebSocket origin check fails open (cross-site WebSocket hijacking) ",
+  "cn": "WebSocket 来源检查失效开放（跨站 WebSocket 劫持） "
+ },
+ {
+  "s": "Malformed EXIF GPS data accepted (media-parsing input validation) ",
+  "cn": "畸形的 EXIF GPS 数据被接受（媒体解析输入验证） "
+ },
+ {
+  "s": "<th scope=\"row\">Total</th>",
+  "cn": "<th scope=\"row\">合计</th>"
+ },
+ {
+  "s": "All three caught the critical SQL injection",
+  "cn": "三者都抓住了严重 SQL 注入"
+ },
+ {
+  "s": "The bug turned one endpoint into a boolean oracle, letting an unauthenticated attacker read the entire database. Every scan caught it, regardless of model. At these price points, results like this can widen access to meaningful security testing.",
+  "cn": "这个缺陷把一个端点变成了布尔预言机，让未认证的攻击者能读取整个数据库。无论用哪个模型，每次扫描都抓住了它。在这样的价格点上，这样的结果能让更多人用得起有价值的安全测试。"
+ },
+ {
+  "s": "Coverage rises with the model",
+  "cn": "覆盖面随模型变强而上升"
+ },
+ {
+  "s": "Claude Opus 5, the heaviest model, caught 6 of 7, including the more nuanced, higher-severity issues. Grok 4.6 caught 3 of 7: the critical issue, one high and one medium. DeepSeek v4 Flash also caught 3 of 7: the critical issue and two mediums.",
+  "cn": "最重的模型 Claude Opus 5 抓住了 7 个中的 6 个，包括更隐蔽、严重级别更高的问题。Grok 4.6 抓住 3 个：严重问题、一个高危和一个中危。DeepSeek v4 Flash 同样抓住 3 个：严重问题和两个中危。"
+ },
+ {
+  "s": "Frequent cheap runs, periodic deep ones",
+  "cn": "低价常跑，深度定期"
+ },
+ {
+  "s": "As the price dropped, coverage of the subtler, higher-severity findings fell off, but every model still caught the most urgent issue. That supports the cadence we had in mind for Shannon: run DeepSeek regularly, then bring in Opus periodically to catch the harder findings. To run Grok in Shannon today, go through AWS Bedrock or Azure, since xAI&rsquo;s own API now declines security workloads.",
+  "cn": "价格越低，对更隐蔽、严重级别更高的发现项的覆盖就越差，但每个模型仍然抓住了最紧迫的问题。这支持我们为 Shannon 设想的节奏：平时用 DeepSeek 常规跑，再周期性请出 Opus 来抓更难缠的发现项。目前要在 Shannon 里用 Grok，需要走 AWS Bedrock 或 Azure，因为 xAI 自己的 API 现在会拒绝安全类负载。"
+ },
+ {
+  "s": "The one false positive",
+  "cn": "唯一一个误报"
+ },
+ {
+  "s": "Opus flagged ",
+  "cn": "Opus 将 "
+ },
+ {
+  "s": " (INJ-02) as missing path confinement. It is an admin-only feature for registering local media directories on a host the admin already controls, so the agent read an intended feature as an exploit.",
+  "cn": "（INJ-02）标记为缺少路径约束。这是一个仅管理员可用的功能，用于在管理员已经控制的主机上注册本地媒体目录，因此智能体把一个有意设计的功能读成了漏洞利用。"
+ },
+ {
+  "s": "Shannon still rated it Low rather than escalating it, but it points to a broader problem we are working on: enhancing business logic understanding.",
+  "cn": "Shannon 仍把它评为低危而没有升级，但它指向一个我们正在解决的更普遍问题：增强对业务逻辑的理解。"
+ },
+ {
+  "s": "The same code is an exploit in one app and a feature in another, <span class=\"bk-rest\">so before an agent can tell the two apart it has to understand the full context of the app it is testing.</span>",
+  "cn": "同一段代码在一个应用里是漏洞利用，在另一个应用里却是功能，<span class=\"bk-rest\">因此智能体在区分两者之前，必须理解它所测试应用的完整上下文。</span>"
+ },
+ {
+  "s": "Most ratings were one band off",
+  "cn": "大多数评级只差一档"
+ },
+ {
+  "s": "To assess our severity ratings, we manually scored each true finding against CVSS 3.1 and compared it to the severity we had originally reported. Admittedly, we had a fair amount of adjusting to do, but in most cases the reported severity was only one band off its CVSS equivalent, and never wildly exaggerated. More rigorous CVSS scoring is on our roadmap.",
+  "cn": "为评估我们的严重级别评级，我们按 CVSS 3.1 人工为每个真发现项打分，并与我们最初报告的严重级别对比。坦率地说，我们要调整的地方不少，但多数情况下，报告的严重级别与 CVSS 对应级别只差一档，从未严重夸大。更严格的 CVSS 评分已列入我们的路线图。"
+ },
+ {
+  "s": "We also noticed a number of findings that could fall under an &ldquo;informational&rdquo; category. Most were already reported as Low, so it is less about correcting inflated severities and more about giving them a more precise label. We plan to move these findings into a more accurate category.",
+  "cn": "我们还注意到一些发现项其实可以归入 “信息性” 类别。它们大多已按低危报告，所以问题不太在于纠正虚高的严重级别，而在于给出更精确的标签。我们计划把这些发现项移入更准确的类别。"
+ },
+ {
+  "s": "Exact severity agreement ranged from 50% (Grok 4.6) to 72% (DeepSeek v4 Flash), against 66% for Aikido and 57% for XBOW.",
+  "cn": "严重级别完全一致率从 50%（Grok 4.6）到 72%（DeepSeek v4 Flash），而 Aikido 为 66%，XBOW 为 57%。"
+ },
+ {
+  "s": "aria-label=\"Exact severity agreement by scan\"",
+  "cn": "aria-label=\"各次扫描的严重级别完全一致率\""
+ },
+ {
+  "s": "35x to 656x cheaper, finished the same day",
+  "cn": "便宜 35 到 656 倍，当天完成"
+ },
+ {
+  "s": "For Doyensec&rsquo;s study, Aikido&rsquo;s Standard tier and XBOW&rsquo;s Plus tier each cost $4,000 per scan. Against that baseline, our $115 Opus scan of Photoview was 35x cheaper. The $35.07 Grok scan was 114x cheaper, and the $6.10 DeepSeek scan was 656x cheaper.",
+  "cn": "在 Doyensec 的研究中，Aikido 的 Standard 档与 XBOW 的 Plus 档每次扫描各需 $4,000。以此为基准，我们 $115 的 Opus Photoview 扫描便宜 35 倍；$35.07 的 Grok 扫描便宜 114 倍；$6.10 的 DeepSeek 扫描便宜 656 倍。"
+ },
+ {
+  "s": "Time also differed. Once the Photoview target was ready, all three Shannon runs finished in under five and a half hours. Doyensec reported just under eight hours for Aikido&rsquo;s Photoview scan. XBOW&rsquo;s Photoview scan started on April 6, and the final report arrived on April 8 with no interruptions. These are not like-for-like scanner runtimes, but they do show the operational difference between Shannon&rsquo;s same-day local runs and XBOW&rsquo;s multi-day process.",
+  "cn": "耗时也不同。Photoview 目标准备就绪后，三次 Shannon 运行都在五个半小时内完成。Doyensec 报告 Aikido 的 Photoview 扫描用了不到 8 小时。XBOW 的 Photoview 扫描 4 月 6 日开始，最终报告 4 月 8 日才到，期间没有中断。这些并非完全对等的扫描器运行时长，但确实体现了 Shannon 当天出结果的本地运行与 XBOW 跨日流程在操作层面的差别。"
+ },
+ {
+  "s": "aria-label=\"Cost per scan\"",
+  "cn": "aria-label=\"每次扫描的成本\""
+ },
+ {
+  "s": ">656x cheaper<",
+  "cn": ">便宜 656 倍<"
+ },
+ {
+  "s": ">114x cheaper<",
+  "cn": ">便宜 114 倍<"
+ },
+ {
+  "s": ">35x cheaper<",
+  "cn": ">便宜 35 倍<"
+ },
+ {
+  "s": ">Aikido &middot; Standard tier<",
+  "cn": ">Aikido &middot; Standard 档<"
+ },
+ {
+  "s": ">XBOW &middot; Plus tier<",
+  "cn": ">XBOW &middot; Plus 档<"
+ },
+ {
+  "s": "Cost per scan on a linear scale. Shannon figures are model-token spend; Aikido and XBOW are the per-scan price in Doyensec&rsquo;s study.",
+  "cn": "每次扫描成本，线性坐标。Shannon 的数字是模型 token 开销；Aikido 与 XBOW 是 Doyensec 研究中的单次扫描价格。"
+ },
+ {
+  "s": "Single-model runs leave coverage on the table",
+  "cn": "单模型运行会错失部分覆盖面"
+ },
+ {
+  "s": "Ensembling, running multiple models and merging their outputs, is a proven way to boost coverage and reliability. The results above reflect only single-model runs, so there is still significant performance left on the table.",
+  "cn": "集成（ensembling）——运行多个模型并合并它们的输出——是提升覆盖面与可靠性的成熟做法。上面的结果只反映单模型运行，仍有很大提升空间。"
+ },
+ {
+  "s": "On Shannon 3.0, Grok and DeepSeek each found three of the seven patched vulnerabilities, but their findings did not perfectly overlap. Merging their reports would cover four of the seven for just $41. A multi-model approach also acts as a built-in critic: a second model verifying trust boundaries would likely have caught Opus&rsquo;s single false positive (INJ-02).",
+  "cn": "在 Shannon 3.0 上，Grok 与 DeepSeek 各自发现了七个已修复漏洞中的三个，但两者的发现并不完全重合。合并它们的报告只需 $41 就能覆盖七个中的四个。多模型方案还自带评审作用：由第二个模型验证信任边界，很可能就能抓住 Opus 唯一的误报（INJ-02）。"
+ },
+ {
+  "s": "Shannon does not orchestrate ensembling natively yet, but its architecture makes it easy to implement. Because Shannon is BYOM (bring your own model) and outputs standard SARIF files, merging and deduplicating results from different models is straightforward when paired with your favorite agentic coding tool. All of this can run in a CI flow.",
+  "cn": "Shannon 目前还没有原生编排集成，但它的架构让实现起来很容易。Shannon 支持 BYOM（自带模型）并输出标准 SARIF 文件，配合你顺手的智能体编程工具，合并与去重不同模型的结果非常直接。这一切都可以跑在 CI 流程里。"
+ },
+ {
+  "s": "aria-label=\"Of the seven patched vulnerabilities, Grok 4.6 caught 3 and DeepSeek v4 Flash caught 3; merged, the two cover 4 for $41. Claude Opus 5 alone caught 6 for $115.\"",
+  "cn": "aria-label=\"在七个已修复漏洞中，Grok 4.6 抓住 3 个，DeepSeek v4 Flash 抓住 3 个；两者合并花 $41 可覆盖 4 个。Claude Opus 5 单独花 $115 抓住 6 个。\""
+ },
+ {
+  "s": "Deploy this in your CI system today",
+  "cn": "今天就在你的 CI 系统里用起来"
+ },
+ {
+  "s": "CI runner",
+  "cn": "CI 运行器"
+ },
+ {
+  "s": "Shannon 3.0 runs headlessly in GitHub Actions or GitLab CI. Run ",
+  "cn": "Shannon 3.0 可以在 GitHub Actions 或 GitLab CI 中无头运行。在运行器上执行一次 "
+ },
+ {
+  "s": " once on the runner to store your provider key. After that, the pipeline calls ",
+  "cn": " 来保存你的提供方密钥。之后，流水线会带着目标 URL 与仓库路径调用 "
+ },
+ {
+  "s": " with the target URL and repo path. Shannon pulls the worker image, mounts the checkout read-only in a throwaway container, scans, and exits. The only traffic that leaves your runner goes to the model provider you configured.",
+  "cn": "。Shannon 会拉取 worker 镜像，把检出的代码以只读方式挂载进一次性容器，扫描后退出。离开你运行器的流量只会发往你配置的模型提供方。"
+ },
+ {
+  "s": "Exploit-mode scans write SARIF 2.1.0 by default, so findings land in GitHub code scanning or GitLab&rsquo;s vulnerability report alongside your other scanners. SARIF also lists findings Shannon couldn&rsquo;t exploit, each marked with its status. Findings alone do not fail CI by default. The fail-on-severity setting defaults to none. Set a threshold to fail on confirmed exploits at or above that severity. Incomplete scans can still fail the job.",
+  "cn": "漏洞利用模式扫描默认写出 SARIF 2.1.0，发现项会随你的其他扫描器一起进入 GitHub code scanning 或 GitLab 的漏洞报告。SARIF 还会列出 Shannon 未能利用的发现项，并各自标注状态。默认情况下，仅有发现项不会让 CI 失败。fail-on-severity 设置默认为 none。设一个阈值后，达到或超过该严重级别的已确认漏洞利用会让 CI 失败。未完成的扫描仍可能让任务失败。"
+ },
+ {
+  "s": "Continuous coverage at portfolio scale",
+  "cn": "资产组合规模的持续覆盖"
+ },
+ {
+  "s": "The complaint we hear most from CISOs about AI pentesting is the economics of continuous coverage. Doyensec paid $4,000 for each Aikido and XBOW assessment. At that benchmark price, treating 5,000 repositories as separate assessment targets would imply $20 million for one portfolio-wide pass before enterprise discounts. That may be viable for selective annual testing, but not for testing an entire portfolio at release cadence.",
+  "cn": "关于 AI 渗透测试，我们从 CISO 那里听得最多的抱怨是持续覆盖的经济性。Doyensec 为每次 Aikido 与 XBOW 评估支付了 $4,000。按这个基准价格，把 5,000 个仓库当作独立评估目标，整个资产组合跑一遍就要 2,000 万美元，还未计企业折扣。这对挑选性的年度测试或许可行，但要按发布节奏测试整个资产组合就行不通了。"
+ },
+ {
+  "s": "Shannon 3.0 running DeepSeek v4 Flash scanned Photoview for $6.10 and caught the same critical SQL injection the $4,000 platforms caught. At the observed DeepSeek model cost, 5,000 equivalent Shannon runs would consume about $30,500 in model tokens, before infrastructure and operational costs.",
+  "cn": "运行 DeepSeek v4 Flash 的 Shannon 3.0 只花 $6.10 就扫描了 Photoview，并抓住了那些 $4,000 平台抓住的同一严重 SQL 注入。按实测的 DeepSeek 模型成本，5,000 次等量 Shannon 运行约消耗 $30,500 的模型 token，未含基础设施与运维成本。"
+ },
+ {
+  "s": "The cheap model does not catch everything: our Claude Opus 5 run found 6 of 7 patched vulnerabilities to DeepSeek&rsquo;s 3, for $115. These results support a tiered testing strategy in which teams use lower-cost models for frequent scans and more capable models for periodic deeper assessments, making continuous pentesting economically practical.",
+  "cn": "便宜的模型抓不全：我们的 Claude Opus 5 运行发现了 7 个已修复漏洞中的 6 个，而 DeepSeek 是 3 个，花费 $115。这些结果支持分层测试策略：团队用低成本模型做高频扫描，用更强模型做周期性的深度评估，让持续渗透测试在经济上变得可行。"
+ },
+ {
+  "s": "5,000 assessments at $4,000",
+  "cn": "5,000 次评估，按每次 $4,000 计"
+ },
+ {
+  "s": "One portfolio-wide pass at the benchmark price, before enterprise discounts.",
+  "cn": "按基准价格对整个资产组合跑一遍，未计企业折扣。"
+ },
+ {
+  "s": "5,000 DeepSeek v4 Flash runs",
+  "cn": "5,000 次 DeepSeek v4 Flash 运行"
+ },
+ {
+  "s": "Model tokens at the observed cost, before infrastructure and operational costs.",
+  "cn": "模型 token 按实测成本计，未含基础设施与运维成本。"
+ },
+ {
+  "s": "Run the benchmark yourself",
+  "cn": "自己跑一遍基准测试"
+ },
+ {
+  "s": "Shannon is open source under AGPL-3.0. Point it at Photoview 2.4.0 with your own model key and compare your reports with ours.",
+  "cn": "Shannon 基于 AGPL-3.0 开源。把它指向 Photoview 2.4.0，配上你自己的模型密钥，把你的报告与我们的对比。"
+ },
+ {
+  "s": "Five scans of the same app. Lap speeds follow the published runtimes.",
+  "cn": "同一应用的五次扫描。圈速依据已公布的运行时长。"
+ }
+]
