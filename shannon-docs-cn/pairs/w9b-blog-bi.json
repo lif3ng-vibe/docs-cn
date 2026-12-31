@@ -1,0 +1,470 @@
+[
+ {
+  "s": "<title>Cross-Region Analytics Without Data Replication | Keygraph</title>",
+  "cn": "<title>无需复制数据的跨区域分析（汉化版）| Keygraph</title>"
+ },
+ {
+  "s": "content=\"Cross-Region Analytics Without Data Replication | Keygraph\"",
+  "cn": "content=\"无需复制数据的跨区域分析（汉化版）| Keygraph\""
+ },
+ {
+  "s": "content=\"Transform and minimize before the boundary, not after: how we answer business questions across two isolated production cells without giving our BI stack access to either one.\"",
+  "cn": "content=\"在边界之前完成转换与最小化，而不是之后：我们如何在两个相互隔离的生产单元之间回答业务问题，同时不让 BI 技术栈接触其中任何一方。\""
+ },
+ {
+  "s": "How We Built <span class=\"blog-nb\">Cross-Region</span> BI Analytics Without Replicating Production",
+  "cn": "我们如何在不复制生产环境的情况下构建<span class=\"blog-nb\">跨区域</span> BI 分析"
+ },
+ {
+  "s": "By Parathan Thiyagalingam<span class=\"blog-byline-sep\" aria-hidden=\"true\">&middot;</span><time datetime=\"2026-07-29\">Jul 29, 2026</time><span class=\"blog-byline-sep\" aria-hidden=\"true\">&middot;</span>Engineering",
+  "cn": "作者：Parathan Thiyagalingam<span class=\"blog-byline-sep\" aria-hidden=\"true\">&middot;</span><time datetime=\"2026-07-29\">2026 年 7 月 29 日</time><span class=\"blog-byline-sep\" aria-hidden=\"true\">&middot;</span>工程"
+ },
+ {
+  "s": "<strong>Transform and minimize before the boundary, not after.</strong>",
+  "cn": "<strong>在边界之前完成转换与最小化，而不是之后。</strong>"
+ },
+ {
+  "s": "Keygraph reached a point where we could no longer answer basic business questions from memory.",
+  "cn": "Keygraph 曾发展到这样一个节点：基本的业务问题已经无法靠记忆来回答。"
+ },
+ {
+  "s": "Early on, we knew every customer and every deployment. We could do the mental arithmetic needed to answer questions ranging from &quot;How many customers do we have?&quot; to &quot;How many scans are currently running?&quot; We were speaking with nearly every customer every day.",
+  "cn": "早期我们认识每一个客户、每一个部署，靠心算就能回答从“我们有多少客户？”到“现在有多少个扫描在跑？”的各种问题。那时我们几乎每天都和每位客户交谈。"
+ },
+ {
+  "s": "As we grew, that stopped scaling. We needed a proper &quot;business intelligence&quot; AKA BI system to understand product usage, customer engagement, and how deals were progressing.",
+  "cn": "随着规模增长，这套办法不再管用。我们需要一套正经的“商业智能”（business intelligence，即 BI）系统，来了解产品使用情况、客户参与度和成单进展。"
+ },
+ {
+  "s": "The complication was that our production architecture was deliberately designed without a single, company-wide view of customer activity.",
+  "cn": "复杂之处在于：我们的生产架构是刻意设计成“没有一个覆盖全公司的客户活动视图”的。"
+ },
+ {
+  "s": "Keygraph uses a shared-nothing, cell-based architecture. Each customer chooses a region when they sign up. North American customers run in AWS ",
+  "cn": "Keygraph 采用无共享（shared-nothing）、按单元（cell）划分的架构。每位客户注册时选择区域：北美客户运行在 AWS "
+ },
+ {
+  "s": ", while European customers run in ",
+  "cn": "，欧洲客户运行在 "
+ },
+ {
+  "s": "Each cell has its own AWS account, PostgreSQL databases, and supporting infrastructure, including SpiceDB, ClickHouse, Temporal, and Redis. The data is isolated by design. No single production database can tell us how the business is performing as a whole.",
+  "cn": "每个单元拥有独立的 AWS 账号、PostgreSQL 数据库和配套基础设施，包括 SpiceDB、ClickHouse、Temporal 和 Redis。数据在设计上就是隔离的：任何单一生产数据库都无法告诉我们业务整体表现如何。"
+ },
+ {
+  "s": "The commercial context, including contracts, deal stages, and revenue, lives separately in Attio, our CRM.",
+  "cn": "商业上下文——合同、成单阶段、收入——单独存放在我们的 CRM（Attio）里。"
+ },
+ {
+  "s": "The challenge was bringing these worlds together without weakening the architectural and data-isolation boundaries we had deliberately put in place.",
+  "cn": "挑战在于：如何把这些世界连起来，同时不削弱我们刻意建立的架构与数据隔离边界。"
+ },
+ {
+  "s": "Two designs we rejected",
+  "cn": "我们否掉的两种设计"
+ },
+ {
+  "s": "The quickest option was to point the BI tool at everything:",
+  "cn": "最快的做法是让 BI 工具直连一切："
+ },
+ {
+  "s": "alt=\"Three sets of live production credentials, held by the one tool most of the company can log into.\"",
+  "cn": "alt=\"三套活跃的生产凭据，握在全公司大多数人都能登录的那一个工具手里。\""
+ },
+ {
+  "s": "Three sets of live production credentials, held by the one tool most of the company can log into.",
+  "cn": "三套活跃的生产凭据，握在全公司大多数人都能登录的那一个工具手里。"
+ },
+ {
+  "s": "That would give one tool network access and live credentials to three sensitive systems. Production databases would sit in the interactive query path, and a dashboard author could expose far too much data with one broad query or export.",
+  "cn": "那样一来，一个工具就同时握有通往三个敏感系统的网络访问权和活跃凭据。生产数据库会进入交互式查询路径，而任何一个看板作者都可能用一条宽泛的查询或导出暴露过多数据。"
+ },
+ {
+  "s": "The conventional warehouse option looked better:",
+  "cn": "常规数仓方案看起来更好一些："
+ },
+ {
+  "s": "alt=\"Production leaves the query path, and now exists twice.\"",
+  "cn": "alt=\"生产环境退出查询路径，数据从此存在两份。\""
+ },
+ {
+  "s": "Production leaves the query path, and now exists twice.",
+  "cn": "生产环境退出查询路径，数据从此存在两份。"
+ },
+ {
+  "s": "It removed production from the query path, but only by copying production data into a centralized warehouse. That would move far more customer data than we needed across account and regional boundaries, then place it somewhere more people and tools could access.",
+  "cn": "它确实把生产环境移出了查询路径，但代价是把生产数据复制进一个集中式数仓。这会让远超所需的客户数据跨越账号与区域边界，然后落在更多人和更多工具都能访问的地方。"
+ },
+ {
+  "s": "We only needed a narrow reporting dataset for our BI purposes. Replicating production was not just a large answer to a small question - it would have weakened the boundaries the architecture was designed to preserve.",
+  "cn": "就 BI 的目的而言，我们只需要一个很窄的报表数据集。复制生产环境不只是“用大炮打蚊子”——它会削弱这套架构本来要守住的边界。"
+ },
+ {
+  "s": "The rules we started with",
+  "cn": "我们一开始定下的规则"
+ },
+ {
+  "s": "Before we picked tools or started wiring systems together, we set out a few guiding principles. We wanted to make sure the shape of the solution followed our security and privacy requirements, rather than trying to bolt those on later.",
+  "cn": "在选型或开始把系统接起来之前，我们先定下几条指导原则。我们要确保方案的形态由安全与隐私要求决定，而不是事后把这些要求补上去。"
+ },
+ {
+  "s": "<strong>Metabase, our BI tool, never connects to production.</strong> It gets a read-only role on one analytics database, scoped to the reporting schemas.",
+  "cn": "<strong>Metabase（我们的 BI 工具）从不连接生产环境。</strong>它只拿到一个分析数据库上的只读角色，且范围限定在报表 schema。"
+ },
+ {
+  "s": "<strong>Product identifiers change before routine extraction.</strong> The standard product feed contains pseudonyms instead of emails or domains.",
+  "cn": "<strong>产品标识符在例行抽取之前先完成变换。</strong>标准产品数据流里是假名，不含邮箱或域名。"
+ },
+ {
+  "s": "<strong>Views name every exported field.</strong> We do not copy whole tables.",
+  "cn": "<strong>视图逐一列出导出的每个字段。</strong>我们不整表复制。"
+ },
+ {
+  "s": "<strong>Pseudonyms stay stable.</strong> Activity from the same customer must group correctly across scans and sync runs.",
+  "cn": "<strong>假名保持稳定。</strong>同一客户的活动在多次扫描与同步之间必须能正确归组。"
+ },
+ {
+  "s": "<strong>Identity resolution has its own path.</strong> Most analysis does not need a customer name. The few workflows that do use a narrower route.",
+  "cn": "<strong>身份解析走独立通道。</strong>大多数分析并不需要客户名称；需要的那几个 workflow 走一条更窄的路径。"
+ },
+ {
+  "s": "Those rules closed off plenty of convenient shortcuts.",
+  "cn": "这些规则堵死了不少贪图方便的捷径。"
+ },
+ {
+  "s": "The architecture",
+  "cn": "架构"
+ },
+ {
+  "s": "Those rules led us to split the system into two paths. Routine analytics follows a standard path that carries pseudonymous product records from each production cell into the reporting mart. Identity resolution follows a separate, more restricted path that is used only when a workflow needs to connect those records to customer information in Attio.",
+  "cn": "这些规则让我们把系统拆成两条路径。例行分析走标准路径，把假名化的产品记录从每个生产单元送进报表集市；身份解析走另一条限制更严的路径，只在 workflow 需要把这些记录与 Attio 中的客户信息关联起来时才使用。"
+ },
+ {
+  "s": "alt=\"Each cell tokenizes its own identifiers before anything leaves it. Everything below the line has already been minimized.\"",
+  "cn": "alt=\"每个单元在自己的数据离开之前，先对标识符做令牌化。图中分界线以下的一切都已最小化。\""
+ },
+ {
+  "s": "Each cell tokenizes its own identifiers before anything leaves it. Everything below the line has already been minimized.",
+  "cn": "每个单元在自己的数据离开之前，先对标识符做令牌化。图中分界线以下的一切都已最小化。"
+ },
+ {
+  "s": "Most analysis stays entirely on the standard path. The identity workflow sees the domains needed to match production organizations with Attio and writes only the resulting token pairs into the bridge. Re-identification remains outside the routine analytics flow and behind a separate permission.",
+  "cn": "大多数分析完全留在标准路径上。身份 workflow 只看到把生产组织与 Attio 匹配所需的域名，并且只把得到的 token 对写入桥接表。重识别始终在例行分析流程之外，由单独的权限把守。"
+ },
+ {
+  "s": "The contract at the production boundary",
+  "cn": "生产边界上的契约"
+ },
+ {
+  "s": "Each production cell exposes the same small analytics contract. Metabase never reaches through it to production.",
+  "cn": "每个生产单元暴露同一份很小的分析契约，Metabase 永远不会穿过它触及生产环境。"
+ },
+ {
+  "s": "What enters the analytics database",
+  "cn": "什么会进入分析数据库"
+ },
+ {
+  "s": "The exported product data looks roughly like this:",
+  "cn": "导出的产品数据大致长这样："
+ },
+ {
+  "s": "Shannon Pro deletes the working copy after each scan. It keeps encrypted findings, code snippets and analysis artifacts. Pro logs prompts and responses in your US or EU region. These logs may contain code and are deleted after 45 days. The analytics pipeline excludes customer code. See <a href=\"/code-security-posture\">code security and retention</a>.",
+  "cn": "Shannon Pro 会在每次扫描后删除工作副本，只保留加密的发现项、代码片段和分析产物。Pro 会把提示词与响应记录在你所在的美国或欧盟区域，这些日志可能包含代码，45 天后删除。分析管道不包含客户代码。参见<a href=\"/code-security-posture\">代码安全与留存</a>。"
+ },
+ {
+  "s": "The analytics system receives only a narrow set of usage and operational fields. It does not receive repository contents, vulnerability evidence, finding-level snippets, remediation diffs, AST fragments, prompts, model responses, or intermediate analysis artifacts.",
+  "cn": "分析系统只收到一小部分使用与运营字段；仓库内容、漏洞证据、发现项级代码片段、修复 diff、AST 片段、提示词、模型响应和中间分析产物一概不会进入。"
+ },
+ {
+  "s": "The production view is where that boundary becomes concrete.",
+  "cn": "生产视图就是这个边界具体落地的地方。"
+ },
+ {
+  "s": "alt=\"Source code, findings evidence, and model traffic never reach the analytics system. Counts and status do.\"",
+  "cn": "alt=\"源码、发现项证据与模型流量都不会进入分析系统；进入的是计数与状态。\""
+ },
+ {
+  "s": "Source code, findings evidence, and model traffic never reach the analytics system. Counts and status do.",
+  "cn": "源码、发现项证据与模型流量都不会进入分析系统；进入的是计数与状态。"
+ },
+ {
+  "s": "The view is the contract",
+  "cn": "视图即契约"
+ },
+ {
+  "s": "<a href=\"https://github.com/meltano/meltano\" target=\"_blank\" rel=\"noopener noreferrer\">Meltano</a>, our ETL tool of choice, has no general read access to the production schemas. Each cell publishes analytics views through the normal schema-migration process. The shape is deliberately boring:",
+  "cn": "<a href=\"https://github.com/meltano/meltano\" target=\"_blank\" rel=\"noopener noreferrer\">Meltano</a> 是我们选用的 ETL 工具，对生产 schema 没有普遍读权限。每个单元通过正常的 schema 迁移流程发布分析视图，形态刻意做得平淡："
+ },
+ {
+  "s": "Emails, domains, user names, billing details, and arbitrary application metadata are absent.",
+  "cn": "邮箱、域名、用户名、账单细节和任意应用元数据都不在其中。"
+ },
+ {
+  "s": "Here is a shortened version of one view:",
+  "cn": "下面是其中一个视图的精简版："
+ },
+ {
+  "s": "The select list tokenizes every identifier. Anything left out stays in production.",
+  "cn": "select 列表对每个标识符都做令牌化；没列出来的东西都留在生产环境里。"
+ },
+ {
+  "s": "The ETL role can read the export views and execute the tokenization function. It cannot read the application tables or ",
+  "cn": "ETL 角色可以读导出视图并执行令牌化函数，但不能读应用表或 "
+ },
+ {
+  "s": ". PostgreSQL views run with their owner's privileges unless they use ",
+  "cn": "。PostgreSQL 视图默认以属主权限运行，除非使用 "
+ },
+ {
+  "s": ", so the view controls which application data the role can reach.",
+  "cn": "，因此由视图决定该角色能触达哪些应用数据。"
+ },
+ {
+  "s": "The migration role owns these views. None use ",
+  "cn": "这些视图由迁移角色（migration role）持有，均未使用 "
+ },
+ {
+  "s": ". These are the grants:",
+  "cn": "。以下是授权语句："
+ },
+ {
+  "s": " holds the HMAC key. The SECURITY DEFINER function reads that key as its owner, so the ETL role can call the function without reading the table.",
+  "cn": " 中保存着 HMAC 密钥。SECURITY DEFINER 函数以属主身份读取该密钥，因此 ETL 角色无需读取表本身即可调用该函数。"
+ },
+ {
+  "s": "The view definitions contain the field allowlist, while the object grant is broader. We tested the effective permissions in production. The role could read every export view and run tokenization. It could not read ",
+  "cn": "视图定义里包含字段白名单，而对象级授权的范围更宽。我们在生产环境实测过有效权限：该角色能读所有导出视图、能执行令牌化，但读不了 "
+ },
+ {
+  "s": " or the application tables.",
+  "cn": "，也读不了应用表。"
+ },
+ {
+  "s": "Putting the view in a migration gave us a useful review point. Every new analytics field arrives in a pull request, where someone has to answer a plain question: should this data cross the boundary, and in what form?",
+  "cn": "把视图放进迁移里，等于给了我们一个现成的审查点。每个新的分析字段都通过 pull request 进来，必须有人回答一个朴素的问题：这份数据该不该跨边界？以什么形式跨？"
+ },
+ {
+  "s": "Data minimization now has a diff.",
+  "cn": "从此，数据最小化有了一个 diff。"
+ },
+ {
+  "s": "What HMAC buys us",
+  "cn": "HMAC 给我们带来了什么"
+ },
+ {
+  "s": "We need the same input to produce the same pseudonym across syncs, so each production cell uses a keyed hash:",
+  "cn": "我们需要同一输入在多次同步之间产生同一个假名，所以每个生产单元都使用带密钥的哈希："
+ },
+ {
+  "s": "The input is an internal UUID rather than a domain. Confirming a mapping requires the key plus a candidate organization ID, and those IDs can appear in application URLs and API responses. We do not add a per-record salt because that would break the stable grouping we need.",
+  "cn": "哈希输入是内部 UUID 而非域名。确认一个映射关系需要密钥加上一个候选组织 ID，而这些 ID 可能出现在应用 URL 和 API 响应里。我们不加逐记录的 salt，因为那会破坏我们需要的稳定归组。"
+ },
+ {
+  "s": "This raises the cost of confirming an identity. It does not make the token irreversible. Key custody still does most of the work.",
+  "cn": "这提高了确认身份的代价，但并不能让 token 变得不可逆。真正起主要作用的仍然是密钥的保管。"
+ },
+ {
+  "s": "Each production key stays inside its cell. The ETL role can produce a token without ever holding the key.",
+  "cn": "每把生产密钥都留在自己的单元里。ETL 角色可以产出 token，却从不需要持有密钥。"
+ },
+ {
+  "s": "Moving and joining the data",
+  "cn": "移动与关联数据"
+ },
+ {
+  "s": "The two production feeds still need to meet the CRM data. We wanted that join without putting raw identity into the reporting mart.",
+  "cn": "两路生产数据流仍需与 CRM 数据会合。我们想要这个 join，但不想把原始身份放进报表集市。"
+ },
+ {
+  "s": "The EU data crosses regions",
+  "cn": "欧盟数据跨区域"
+ },
+ {
+  "s": "The analytics database runs in North America, so a narrow operational dataset from the EU cell crosses regions. Customer Content stays in the production region the customer selected. Only the absolute minimum usage and operational fields needed for reporting cross the boundary.",
+  "cn": "分析数据库运行在北美，因此来自欧盟单元的一小部分运营数据集会跨区域。客户内容（Customer Content）始终留在客户选择的生产区域；跨边界的只有报表所需的、绝对最小量的使用与运营字段。"
+ },
+ {
+  "s": "Each cell transforms direct identifiers before a record leaves production. We encrypt the records in transit and at rest, and we continue to treat the result as personal data.",
+  "cn": "每条记录离开生产环境之前，单元会先变换其中的直接标识符。记录在传输与静态存储中全程加密，而且我们仍把结果当作个人数据对待。"
+ },
+ {
+  "s": "Two cells, one dataset",
+  "cn": "两个单元，一个数据集"
+ },
+ {
+  "s": "Both cells expose the same view contract. Every row carries ",
+  "cn": "两个单元暴露相同的视图契约。每一行都带有 "
+ },
+ {
+  "s": ", and Meltano lands both feeds in one dataset.",
+  "cn": "，Meltano 把两路数据装进同一个数据集。"
+ },
+ {
+  "s": "The loader uses the pseudonymous ID plus ",
+  "cn": "加载器用假名 ID 加上 "
+ },
+ {
+  "s": " as its composite key. That keeps the two cell namespaces explicit after the records land together.",
+  "cn": " 作为复合键。这样两路记录合流之后，两个单元的命名空间依然清晰可辨。"
+ },
+ {
+  "s": "Why Meltano runs inside Windmill",
+  "cn": "为什么 Meltano 跑在 Windmill 里"
+ },
+ {
+  "s": "Windmill, which runs our internal workflows, already had a private Tailscale path to both cells. Running Meltano there let us reuse its access controls, secrets management, execution history, and operational ownership. We avoided another always-on service with production credentials and another network route to review.",
+  "cn": "负责运行我们内部 workflow 的 Windmill，早已有一条通往两个单元的 Tailscale 专用路径。把 Meltano 放在那里，我们可以复用它的访问控制、敏感信息管理、执行历史和运维归属，也避免了再多一个持有生产凭据的常驻服务、再多一条需要审查的网络路径。"
+ },
+ {
+  "s": "For security-sensitive plumbing, fewer privileged components usually wins.",
+  "cn": "对安全敏感的底层管线来说，特权组件越少通常越占优势。"
+ },
+ {
+  "s": "Extraction and loading are Meltano's whole job. Reviewed SQL in our operations repo handles the staging-to-mart transforms, with Windmill running the scripts.",
+  "cn": "抽取与加载就是 Meltano 的全部工作。从暂存区（staging）到集市的转换由我们运维仓库里经过评审的 SQL 完成，脚本由 Windmill 运行。"
+ },
+ {
+  "s": "The jobs track the ",
+  "cn": "这些作业会追踪 "
+ },
+ {
+  "s": " bookmark in S3, load incrementally, reconcile fully on a schedule, and rebuild the reporting mart from the current landing state. S3 stores only the bookmark timestamps.",
+  "cn": " 书签（存于 S3），增量加载，按计划做完整对账，并从当前落地状态重建报表集市。S3 里只保存书签时间戳。"
+ },
+ {
+  "s": "The CRM side",
+  "cn": "CRM 一侧"
+ },
+ {
+  "s": "Attio contains direct customer identifiers alongside commercial details such as deal stage, plan, and contract context. Copying it wholesale would undo the care we took on the production side and effectively create a customer directory inside the BI database.",
+  "cn": "Attio 里既有直接的客户标识符，也有成单阶段、套餐、合同上下文等商业细节。整库照搬会毁掉我们在生产一侧的全部用心，等于在 BI 数据库里建出一份客户名册。"
+ },
+ {
+  "s": "We wrote a custom Singer tap for Attio that requests only the fields this pipeline needs. The workflow then hashes the selected identifiers with a separate key held by Windmill. Using separate keys keeps the identity scopes distinct: a production token should not become a universal customer identifier across every internal system.",
+  "cn": "我们为 Attio 写了一个自定义 Singer tap，只请求这条管道需要的字段。随后 workflow 用 Windmill 持有的另一把密钥，对选定的标识符做哈希。密钥分开，身份作用域才分得开：生产 token 不应该变成横跨所有内部系统的通用客户标识符。"
+ },
+ {
+  "s": "There is an important asymmetry here. Product identifiers are transformed inside PostgreSQL, so Meltano receives only pseudonyms. The Attio workflow must briefly receive the selected raw identifiers before Windmill can hash them. We therefore give that workflow narrower access and treat it as a sensitive component.",
+  "cn": "这里有一个重要的不对称：产品标识符在 PostgreSQL 内部完成变换，所以 Meltano 收到的只有假名；而 Attio workflow 必须先短暂收到选定的原始标识符，Windmill 才能对其做哈希。因此我们给这个 workflow 更窄的访问权限，并把它当作敏感组件对待。"
+ },
+ {
+  "s": "The identity bridge",
+  "cn": "身份桥"
+ },
+ {
+  "s": "The product and CRM tokens use different keys, so they do not match. The bridge is the component that connects them.",
+  "cn": "产品 token 与 CRM token 使用不同的密钥，彼此对不上。身份桥就是把两者连起来的那个组件。"
+ },
+ {
+  "s": "Neither runtime holds both keys. The bridge asks each production cell to calculate ",
+  "cn": "两个运行时都不同时持有两把密钥。桥接作业让每个生产单元计算 "
+ },
+ {
+  "s": " and return the production token with the raw organization domain. Windmill sees the domain. The production key stays inside the cell.",
+  "cn": "，并返回生产 token 和原始组织域名。Windmill 能看到域名，而生产密钥始终留在单元内。"
+ },
+ {
+  "s": "On the CRM side, Windmill has the Attio domain and the CRM token produced with the separate CRM key. It matches the domains and writes the product-token-to-CRM-token pair into the bridge table. The mart joins through that pair and never receives either raw domain.",
+  "cn": "在 CRM 一侧，Windmill 持有 Attio 域名和用独立 CRM 密钥生成的 CRM token。它匹配域名，把“产品 token→CRM token”的对写入桥接表。集市通过这个对完成 join，两个原始域名都不会进入集市。"
+ },
+ {
+  "s": "The bridge job is the pipeline's most privileged component because it performs the identity match.",
+  "cn": "桥接作业是整条管道里特权最高的组件，因为身份匹配由它完成。"
+ },
+ {
+  "s": "Who gets to resolve an identity",
+  "cn": "谁有权还原身份"
+ },
+ {
+  "s": "Routine analytics and identity resolution use different database roles.",
+  "cn": "例行分析与身份解析使用不同的数据库角色。"
+ },
+ {
+  "s": "The mart can report that ",
+  "cn": "集市可以报告："
+ },
+ {
+  "s": " started three scans, generated 42 findings, and used 1.8M tokens. A standard analytics user cannot turn ",
+  "cn": " 启动了三次扫描、产生了 42 个发现项、消耗了 180 万个 token。普通的分析用户无法把 "
+ },
+ {
+  "s": " into a customer name.",
+  "cn": " 还原成客户名称。"
+ },
+ {
+  "s": "We kept names out of the mart and split the access paths:",
+  "cn": "我们把名称挡在集市之外，并把访问路径分开："
+ },
+ {
+  "s": "alt=\"One database, two roles. Only the second can turn a token back into a customer.\"",
+  "cn": "alt=\"一个数据库，两个角色。只有第二个角色能把 token 还原回客户。\""
+ },
+ {
+  "s": "One database, two roles. Only the second can turn a token back into a customer.",
+  "cn": "一个数据库，两个角色。只有第二个角色能把 token 还原回客户。"
+ },
+ {
+  "s": "Metabase connects through two roles. The standard role can read the mart schema. A restricted role can also read the identity mapping, which is the permission that turns a token into a name.",
+  "cn": "Metabase 通过两个角色连接。标准角色可以读集市 schema；受限角色还能读身份映射——这正是把 token 变成名称的那个权限。"
+ },
+ {
+  "s": "Standard analytics access cannot read that mapping. Only authorized internal workflows get the restricted role.",
+  "cn": "标准分析访问读不到那个映射；只有获得授权的内部 workflow 才能拿到受限角色。"
+ },
+ {
+  "s": "What this design does not solve",
+  "cn": "这套设计解决不了的问题"
+ },
+ {
+  "s": "<strong>Pseudonyms reveal plenty in a small B2B dataset.</strong> Region, plan, usage, and finding count can identify a customer to an informed internal reader. Pseudonymization keeps identifiers out of routine logs, exports, and third-party tools. It will not stop a motivated employee who already knows the customer base.",
+  "cn": "<strong>在小规模 B2B 数据集里，假名也能透露很多。</strong>区域、套餐、用量和发现项数量，足以让知情的内部读者认出某个客户。假名化能把标识符挡在例行日志、导出和第三方工具之外，但拦不住本来就熟悉客户群的内部人员。"
+ },
+ {
+  "s": "The real control is access to the mart. Ours is limited to the business team that needs customer-usage context for follow-up. The rest of the company has no route to it.",
+  "cn": "真正的控制是对集市的访问权。我们这里只有需要客户使用上下文来做跟进的业务团队可以访问，公司其他人都无路径可达。"
+ },
+ {
+  "s": "<strong>Deleting keys does not delete history.</strong> Removing an HMAC key and the restricted mapping closes the normal re-identification path in the live system. Backups, snapshots, exports, and disaster-recovery copies keep their own schedules and are not rewritten retroactively.",
+  "cn": "<strong>删除密钥不等于删除历史。</strong>移除 HMAC 密钥和受限映射，只能关闭在线系统里常规的重识别路径；备份、快照、导出和灾备副本有自己的保留周期，不会被追溯改写。"
+ },
+ {
+  "s": "The identity mapping is rebuilt from live production. Deletions in the incrementally extracted product data propagate during reconciliation, not immediately.",
+  "cn": "身份映射从在线生产数据重建。增量抽取的产品数据里的删除，会在对账时传播，而不是立即生效。"
+ },
+ {
+  "s": "That is still a cleaner deletion story than raw identifiers spread across landing, staging, mart, and dashboards. There is no magic delete button.",
+  "cn": "比起把原始标识符撒满落地区、暂存区（staging）、集市和看板，这已经是干净得多的删除故事。世上并没有魔法删除按钮。"
+ },
+ {
+  "s": "What this bought us",
+  "cn": "我们换到了什么"
+ },
+ {
+  "s": "We can now answer questions about product usage and customer engagement across both production cells without giving the BI system access to either one.",
+  "cn": "现在，我们能在不给 BI 系统接触任何一方的情况下，回答横跨两个生产单元的产品使用与客户参与问题。"
+ },
+ {
+  "s": "Metabase sees a deliberately small reporting dataset. It does not hold production credentials, it cannot browse application tables, and it does not receive a wholesale copy of production. Most analysis works with stable pseudonyms. When a workflow genuinely needs to connect activity to a customer name, it goes through a separate and more restricted path.",
+  "cn": "Metabase 看到的是一个刻意做小的报表数据集：它不持有生产凭据，无法浏览应用表，也不会收到生产环境的整库副本。大多数分析基于稳定的假名进行。当某个 workflow 确实需要把活动关联到客户名称时，它走的是另一条限制更严的路径。"
+ },
+ {
+  "s": "This does not make the data anonymous, and it does not remove every privacy risk. What it gives us is a narrower blast radius, fewer places where raw identifiers exist, and permissions that correspond to the actual questions people need to answer.",
+  "cn": "这并不会让数据变成匿名，也不会消除所有隐私风险。它带给我们的是更小的爆炸半径、更少的原始标识符存在点，以及与人们真正要回答的问题相对应的权限。"
+ },
+ {
+  "s": "The biggest shift was treating analytics as another boundary to design, rather than a place where existing boundaries stopped applying. We decided what could leave production, in what form, and who could reconnect it to an identity before we chose the tools that would move or display it.",
+  "cn": "最大的转变是把分析当作又一条需要设计的边界，而不是“现有边界到此失效”的地方。在选择搬运或展示数据的工具之前，我们就先决定了：什么可以离开生产环境、以什么形式离开、谁能把它重新关联到身份。"
+ },
+ {
+  "s": "The dashboard was the final layer. The important work was deciding what data could reach it.",
+  "cn": "看板只是最后一层；真正重要的工作，是决定哪些数据能到达它。"
+ },
+ {
+  "s": "We build Shannon for security teams that need continuous pentesting without treating data boundaries as an afterthought. Read more about our <a href=\"https://keygraph.io/code-security-posture\">code security posture</a>, or <a href=\"https://keygraph.io/contact\">talk to us</a> about your deployment requirements.",
+  "cn": "Shannon 是为这样的安全团队打造的：他们需要持续渗透测试，又不想把数据边界当作事后补丁。进一步了解我们的<a href=\"https://keygraph.io/code-security-posture\">代码安全态势</a>，或就你的部署要求<a href=\"https://keygraph.io/contact\">与我们谈谈</a>。"
+ },
+ {
+  "s": " All posts",
+  "cn": " 全部文章"
+ }
+]

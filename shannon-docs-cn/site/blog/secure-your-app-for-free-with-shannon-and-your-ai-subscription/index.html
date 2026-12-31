@@ -48,12 +48,12 @@ window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
 
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Test Your App With Shannon and ChatGPT | Keygraph</title>
-<meta name="description" content="Use ChatGPT Plus or Pro to run Shannon, test a staging app, and work through the findings without a separate model API bill." />
+<title>用 Shannon 与 ChatGPT 测试你的应用（汉化版）| Keygraph</title>
+<meta name="description" content="用 ChatGPT Plus 或 Pro 运行 Shannon、测试预发应用并逐条处理发现项，无需单独支付模型 API 账单。" />
 <link rel="canonical" href="https://keygraph.io/blog/secure-your-app-for-free-with-shannon-and-your-ai-subscription" />
 <meta name="robots" content="index, follow" />
-<meta property="og:title" content="Test Your App With Shannon and ChatGPT | Keygraph" />
-<meta property="og:description" content="Use ChatGPT Plus or Pro to run Shannon, test a staging app, and work through the findings without a separate model API bill." />
+<meta property="og:title" content="用 Shannon 与 ChatGPT 测试你的应用（汉化版）| Keygraph" />
+<meta property="og:description" content="用 ChatGPT Plus 或 Pro 运行 Shannon、测试预发应用并逐条处理发现项，无需单独支付模型 API 账单。" />
 <meta property="og:url" content="https://keygraph.io/blog/secure-your-app-for-free-with-shannon-and-your-ai-subscription" />
 <meta property="og:type" content="article" />
 <meta property="og:site_name" content="Keygraph" />
@@ -61,8 +61,8 @@ window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
 <meta property="og:locale" content="en_US" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:image" content="https://keygraph.io/public/og-image.png" />
-<meta name="twitter:title" content="Test Your App With Shannon and ChatGPT | Keygraph" />
-<meta name="twitter:description" content="Use ChatGPT Plus or Pro to run Shannon, test a staging app, and work through the findings without a separate model API bill." />
+<meta name="twitter:title" content="用 Shannon 与 ChatGPT 测试你的应用（汉化版）| Keygraph" />
+<meta name="twitter:description" content="用 ChatGPT Plus 或 Pro 运行 Shannon、测试预发应用并逐条处理发现项，无需单独支付模型 API 账单。" />
 <script type="application/ld+json" nonce="tCB8cWDL0uog/DbZLVmzOd7S">
 {
   "@context": "https://schema.org",
@@ -559,60 +559,60 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <article class="blog-article">
   <header>
-    <h1 class="blog-post-title">Secure your app for free with Shannon and your AI subscription</h1>
-    <p class="blog-byline">By Keygraph Team<span class="blog-byline-sep" aria-hidden="true">&middot;</span><time datetime="2026-11-11">Nov 11, 2026</time><span class="blog-byline-sep" aria-hidden="true">&middot;</span>Product</p>
+    <h1 class="blog-post-title">用 Shannon 和你的 AI 订阅免费加固应用</h1>
+    <p class="blog-byline">作者：Keygraph 团队<span class="blog-byline-sep" aria-hidden="true">&middot;</span><time datetime="2026-11-11">2026 年 11 月 11 日</time><span class="blog-byline-sep" aria-hidden="true">&middot;</span>产品</p>
   </header>
   <div class="blog-prose">
-<p>You can use your ChatGPT Plus or Pro subscription with Shannon to test your app. Shannon, Keygraph's open-source AI pentester, uses that model access to read your code, attack a test deployment, and report what it can exploit.</p>
-<p><strong>Shannon is free. With a supported subscription, model calls count against your plan's included usage.</strong> You can run a scan without buying a pentesting license or setting up a separately billed model API key. Your subscription limits and the cost of running your test environment still apply.</p>
-<p>Start with a feature you're about to ship: a login flow, a file upload, or a change to who can read a record.</p>
-<h2 id="give-the-model-a-way-to-test-your-app">Give the model a way to test your app</h2>
-<p>Shannon reads the source to find routes, inputs, and access checks. Then its agents test the running app. A suspected issue becomes a pentest finding when an exploit works.</p>
-<p>The open-source pentester covers injection, cross-site scripting, server-side request forgery, and broken authentication and authorization. You get a report with evidence to inspect and reproduce. <a href="https://keygraph.io/docs/explanations/editions/">See Shannon's coverage</a>.</p>
-<p>If your app has a login, give Shannon one disposable test account and the sample records it needs to test the features available to that account.</p>
-<h2 id="connect-the-subscription-you-already-have">Connect the subscription you already have</h2>
-<p>Shannon supports ChatGPT Plus and Pro through Pi, the agent software that handles its model connection. The commands here use Shannon 3.5.0. <a href="https://github.com/KeygraphHQ/shannon/blob/v3.5.0/docs/ai-providers.md#openai-codex-chatgpt-pluspro-subscription" target="_blank" rel="noopener noreferrer">Subscription setup</a>.</p>
+<p>你可以把 ChatGPT Plus 或 Pro 订阅与 Shannon 搭配起来测试你的应用。Shannon 是 Keygraph 的开源 AI 渗透测试工具，它利用这份模型访问能力读取你的代码、攻击一个测试部署，并报告它真正能利用（exploit）的问题。</p>
+<p><strong>Shannon 免费。使用受支持的订阅时，模型调用计入你套餐自带的用量。</strong>你无需购买渗透测试许可证，也无需单独设置一张单独计费的模型 API 密钥，就可以运行扫描。你的订阅限额以及运行测试环境的成本仍然照常生效。</p>
+<p>从你即将上线的功能入手：一个登录流程、一个文件上传，或一次关于“谁能读取某条记录”的改动。</p>
+<h2 id="give-the-model-a-way-to-test-your-app">给模型一条测试你应用的途径</h2>
+<p>Shannon 阅读源码，找出路由、输入和访问控制点，然后由它的智能体测试运行中的应用。当漏洞利用真正跑通时，疑似问题才成为渗透测试发现项。</p>
+<p>这款开源渗透测试工具覆盖注入、跨站脚本（XSS）、服务端请求伪造（SSRF），以及失效的认证与授权。你会得到一份附带证据的报告，供检查与复现。<a href="https://keygraph.io/docs/explanations/editions/">查看 Shannon 的覆盖面</a>。</p>
+<p>如果你的应用有登录，就给 Shannon 一个一次性的测试账号，以及它测试该账号可用功能所需的示例记录。</p>
+<h2 id="connect-the-subscription-you-already-have">接入你已有的订阅</h2>
+<p>Shannon 通过 Pi（负责处理其模型连接的智能体软件）支持 ChatGPT Plus 和 Pro。本文命令基于 Shannon 3.5.0。<a href="https://github.com/KeygraphHQ/shannon/blob/v3.5.0/docs/ai-providers.md#openai-codex-chatgpt-pluspro-subscription" target="_blank" rel="noopener noreferrer">订阅设置</a>。</p>
 <div class="blog-table-wrap"><table class="blog-table">
-<thead><tr><th>Account</th><th>Shannon model</th></tr></thead>
+<thead><tr><th>账户</th><th>Shannon 模型</th></tr></thead>
 <tbody>
-<tr><td>ChatGPT Plus or Pro</td><td><code class="blog-nb">openai-codex:gpt-6-sol</code></td></tr>
+<tr><td>ChatGPT Plus 或 Pro</td><td><code class="blog-nb">openai-codex:gpt-6-sol</code></td></tr>
 </tbody>
 </table></div>
-<p><strong>8 December 2026 update</strong> — xAI now declines security workloads through its API. Grok subscriptions no longer work for Shannon scans. See <a href="/docs/how-to/ai-providers/">supported providers</a>.</p>
-<p>Install <a href="https://pi.dev" target="_blank" rel="noopener noreferrer">Pi</a>, run <code class="blog-nb">pi</code>, type <code class="blog-nb">/login</code>, pick your provider, and sign in with your subscription. Pi saves your login in <code class="blog-nb">~/.pi/agent/auth.json</code>. With <code class="blog-nb">SHANNON_USE_PI_AUTH=1</code>, Shannon reuses that login to access your subscription. For ChatGPT, choose <strong>Sign in with an account → OpenAI Codex</strong>, called <strong>OpenAI Codex (legacy)</strong> in some older Pi versions. These Shannon 3.5.0 instructions use the <code class="blog-nb">openai-codex</code> provider, not the separate <code class="blog-nb">openai</code> provider offered by &quot;Sign in with ChatGPT&quot;.</p>
-<p>Select the ChatGPT model in your terminal.</p>
+<p><strong>2026 年 12 月 8 日更新</strong>——xAI 现已拒绝通过其 API 处理安全类工作负载。Grok 订阅不再能用于 Shannon 扫描。参见<a href="/docs/how-to/ai-providers/">受支持的提供方</a>。</p>
+<p>安装 <a href="https://pi.dev" target="_blank" rel="noopener noreferrer">Pi</a>，运行 <code class="blog-nb">pi</code>，输入 <code class="blog-nb">/login</code>，选择你的提供方并用订阅登录。Pi 会把你的登录信息保存在 <code class="blog-nb">~/.pi/agent/auth.json</code>。设置 <code class="blog-nb">SHANNON_USE_PI_AUTH=1</code> 后，Shannon 会复用该登录来访问你的订阅。对于 ChatGPT，请选择 <strong>Sign in with an account → OpenAI Codex</strong>（部分旧版本的 Pi 中称其为 <strong>OpenAI Codex (legacy)</strong>）。这里的 Shannon 3.5.0 说明使用的是 <code class="blog-nb">openai-codex</code> 提供方，而不是单独的 <code class="blog-nb">openai</code> 提供方（由 &quot;Sign in with ChatGPT&quot;，即“使用 ChatGPT 登录”提供）。</p>
+<p>在终端里选择 ChatGPT 模型。</p>
 <pre tabindex="0"><code class="language-bash"><span class="tok-k">export</span> SHANNON_USE_PI_AUTH=<span class="tok-n">1</span>
 <span class="tok-k">export</span> SHANNON_AI_MODEL=openai-codex:gpt-<span class="tok-n">6</span>-sol</code></pre>
-<p>Run the commands below from the same terminal where you exported these variables.</p>
-<p>ChatGPT users also need the cyber access required by the selected model. Start with the <a href="https://chatgpt.com/cyber" target="_blank" rel="noopener noreferrer">Daybreak application</a>. 企业版 users can follow <a href="https://learn.chatgpt.com/use-cases/getting-started-with-daybreak-blue" target="_blank" rel="noopener noreferrer">OpenAI's workspace setup</a>.</p>
-<h2 id="choose-an-app-to-test">Choose an app to test</h2>
-<p>Pick a web app or API that you own or are authorized to test, running in staging, a sandbox, or your local development environment. You can use an existing environment. Have the source repository for the deployed version available so Shannon can analyze the code while testing the running application.</p>
-<p>You’ll need Docker running and <a href="https://github.com/earendil-works/pi/blob/v0.84.4/packages/coding-agent/package.json" target="_blank" rel="noopener noreferrer">Node.js 22.19 or later</a> installed. Make sure the target URL is reachable from Shannon’s Docker container. For local apps, see the <a href="https://github.com/KeygraphHQ/shannon/blob/v3.5.0/docs/platforms.md" target="_blank" rel="noopener noreferrer">platforms and networking guide</a>.</p>
-<p>If your app requires authentication, follow the <a href="https://github.com/KeygraphHQ/shannon/blob/v3.5.0/docs/configuration.md" target="_blank" rel="noopener noreferrer">configuration guide</a> to provide the test account credentials, login steps, and a successful-login check. Use a high-privilege test account, such as an administrator, so Shannon can reach more features and API endpoints. An account with limited permissions restricts the parts of the application it can test.</p>
-<p>Use a disposable test account and data, and add sample records for the features or permissions you want tested. Shannon executes real exploits, so test only systems you own or have explicit authorization to assess. Do not run it against production.</p>
-<p>Keep the login configuration outside Git. Treat Pi’s <code class="blog-nb">auth.json</code>, scan logs, and reports as sensitive, and redact credentials and private findings before sharing them.</p>
-<h2 id="check-access-then-start-the-scan">Check access, then start the scan</h2>
-<p>Repository and configuration paths can be absolute or relative to your current directory.</p>
-<p>Run the model and login checks with your target URL and paths from the terminal where you selected the subscription:</p>
+<p>请在导出这些变量的同一个终端里运行以下命令。</p>
+<p>ChatGPT 用户还需要所选模型要求的 cyber 访问权限。可以从 <a href="https://chatgpt.com/cyber" target="_blank" rel="noopener noreferrer">Daybreak 申请</a>开始。企业版用户可参考 <a href="https://learn.chatgpt.com/use-cases/getting-started-with-daybreak-blue" target="_blank" rel="noopener noreferrer">OpenAI 的工作区设置指南</a>。</p>
+<h2 id="choose-an-app-to-test">选择要测试的应用</h2>
+<p>选择一个你拥有或获授权测试、运行在预发环境、沙箱或本地开发环境中的 Web 应用或 API。可以复用现有环境。同时准备好已部署版本对应的源码仓库，让 Shannon 在测试运行中的应用时也能分析代码。</p>
+<p>你需要让 Docker 保持运行，并安装 <a href="https://github.com/earendil-works/pi/blob/v0.84.4/packages/coding-agent/package.json" target="_blank" rel="noopener noreferrer">Node.js 22.19 或更高版本</a>。确保目标 URL 可以从 Shannon 的 Docker 容器访问。本地应用请参阅<a href="https://github.com/KeygraphHQ/shannon/blob/v3.5.0/docs/platforms.md" target="_blank" rel="noopener noreferrer">平台与网络指南</a>。</p>
+<p>如果你的应用需要认证，请按照<a href="https://github.com/KeygraphHQ/shannon/blob/v3.5.0/docs/configuration.md" target="_blank" rel="noopener noreferrer">配置指南</a>提供测试账号凭据、登录步骤和登录成功校验。使用高权限测试账号（例如管理员），让 Shannon 能触达更多功能和 API 端点。权限受限的账号会限制它能测试的应用范围。</p>
+<p>使用一次性的测试账号与数据，并为想被测试的功能或权限补充示例记录。Shannon 会执行真实的漏洞利用，所以只测试你拥有或已获得明确评估授权的系统。不要对生产环境运行。</p>
+<p>不要把登录配置提交进 Git。请把 Pi 的 <code class="blog-nb">auth.json</code>、扫描日志和报告都当作敏感信息对待，在分享之前先脱敏其中的凭据与未公开的发现项。</p>
+<h2 id="check-access-then-start-the-scan">先检查访问，再启动扫描</h2>
+<p>仓库与配置路径可以是绝对路径，也可以是相对当前目录的路径。</p>
+<p>在你选择了订阅的那个终端里，用你的目标 URL 和路径运行模型与登录检查：</p>
 <pre tabindex="0"><code class="language-bash">npx @keygraph/shannon@<span class="tok-n">3.5</span>.<span class="tok-n">0</span> start -u <span class="tok-s">&quot;https://staging.example.com&quot;</span> -r <span class="tok-s">&quot;./my-app&quot;</span> --validate-model --follow
 npx @keygraph/shannon@<span class="tok-n">3.5</span>.<span class="tok-n">0</span> start -u <span class="tok-s">&quot;https://staging.example.com&quot;</span> -r <span class="tok-s">&quot;./my-app&quot;</span> -c <span class="tok-s">&quot;./shannon.yaml&quot;</span> --validate-auth --follow</code></pre>
-<p>These checks make model requests. They let you catch an access or login problem before the full scan. The login check signs in to the real test app and stops before the pentest. Confirm authentication validation succeeded before continuing; it does not prove the account has the intended role or that authorization checks ran. <a href="https://github.com/KeygraphHQ/shannon/blob/v3.5.0/docs/ai-providers.md#validation" target="_blank" rel="noopener noreferrer">Validation details</a>.</p>
-<p>Then run the scan:</p>
+<p>这些检查会发出模型请求，让你在完整扫描之前就发现访问或登录问题。登录检查会登录真实的测试应用，并在渗透测试开始前停止。继续之前请确认认证校验已成功；它并不能证明账号具备预期角色，也不能证明授权检查已运行。<a href="https://github.com/KeygraphHQ/shannon/blob/v3.5.0/docs/ai-providers.md#validation" target="_blank" rel="noopener noreferrer">校验细节</a>。</p>
+<p>然后运行扫描：</p>
 <pre tabindex="0"><code class="language-bash">npx @keygraph/shannon@<span class="tok-n">3.5</span>.<span class="tok-n">0</span> start \
   -u <span class="tok-s">&quot;https://staging.example.com&quot;</span> \
   -r <span class="tok-s">&quot;./my-app&quot;</span> \
   -c <span class="tok-s">&quot;./shannon.yaml&quot;</span> \
   --follow</code></pre>
-<p>Open <code>Security-Assessment-Report.md</code> or <code>Security-Assessment-Report.pdf</code> in the report location shown by Shannon. <a href="https://keygraph.io/docs/how-to/workspaces/">Workspace behavior</a>.</p>
-<h2 id="turn-the-findings-into-fixes">Turn the findings into fixes</h2>
-<p>Read the exploit evidence before changing code. Reproduce the issue on the test deployment, make a focused fix, and test it again. A coding agent can help with the patch when you give it the failing request and expected behavior.</p>
-<p>Use the final report to review the findings and exploit evidence. If you want more detail about what happened during the scan, read <code class="blog-nb">.shannon/workflow.log</code> inside the scan’s workspace. <a href="https://github.com/KeygraphHQ/shannon/blob/v3.5.0/docs/development.md#output-and-results" target="_blank" rel="noopener noreferrer">Output locations</a>.</p>
-<h2 id="when-your-team-needs-continuous-checks">When your team needs continuous checks</h2>
-<p>Shannon gives developers a way to run a pentest and work from its report. As that work spreads across repositories, <a href="https://keygraph.io/docs/explanations/keygraph-platform/">Shannon Pro and 企业版</a> add shared finding history, owners, fix pull requests, and fix verification. They also add dependency and secrets scanning.</p>
-<p>For the full model, login, and scope configuration, see Shannon’s <a href="https://github.com/KeygraphHQ/shannon/blob/v3.5.0/docs/ai-providers.md" target="_blank" rel="noopener noreferrer">provider guide</a> and <a href="https://github.com/KeygraphHQ/shannon/blob/v3.5.0/docs/configuration.md" target="_blank" rel="noopener noreferrer">configuration guide</a>.</p>
+<p>打开 <code>Security-Assessment-Report.md</code> or <code>Security-Assessment-Report.pdf</code>（位于 Shannon 显示的报告位置中）。<a href="https://keygraph.io/docs/how-to/workspaces/">工作区行为</a>。</p>
+<h2 id="turn-the-findings-into-fixes">把发现项变成修复</h2>
+<p>改代码之前先读漏洞利用证据。在测试部署上复现问题，做一次聚焦的修复，然后再测一遍。把失败的请求和预期行为交给编码智能体，它可以帮你打补丁。</p>
+<p>用最终报告审阅发现项与漏洞利用证据。想了解扫描过程中更详细的经过，可以阅读 <code class="blog-nb">.shannon/workflow.log</code>（位于扫描的工作区内）。<a href="https://github.com/KeygraphHQ/shannon/blob/v3.5.0/docs/development.md#output-and-results" target="_blank" rel="noopener noreferrer">输出位置</a>。</p>
+<h2 id="when-your-team-needs-continuous-checks">当团队需要持续检查时</h2>
+<p>Shannon 让开发者能够运行渗透测试并依据报告开展工作。当这项工作铺开到多个仓库时，<a href="https://keygraph.io/docs/explanations/keygraph-platform/">Shannon Pro 与企业版</a>会提供共享的发现项历史、负责人、修复 PR 与修复验证，并增加依赖与敏感信息扫描。</p>
+<p>完整的模型、登录与范围配置请参阅 Shannon 的<a href="https://github.com/KeygraphHQ/shannon/blob/v3.5.0/docs/ai-providers.md" target="_blank" rel="noopener noreferrer">提供方指南</a>和<a href="https://github.com/KeygraphHQ/shannon/blob/v3.5.0/docs/configuration.md" target="_blank" rel="noopener noreferrer">配置指南</a>。</p>
   </div>
   <div class="blog-article-foot">
-    <a class="p2-btn p2-btn-ghost" href="/blog"><span aria-hidden="true">&larr;</span> All posts</a>
+    <a class="p2-btn p2-btn-ghost" href="/blog"><span aria-hidden="true">&larr;</span> 全部文章</a>
   </div>
 </article>
 
