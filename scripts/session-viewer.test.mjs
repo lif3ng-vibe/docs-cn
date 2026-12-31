@@ -346,28 +346,17 @@ test('live.html 运行时冒烟：stub DOM/fetch 驱动页面 IIFE——列表/r
     const live = readFileSync(path.join(out, 'live.html'), 'utf8');
     const appSrc = [...live.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]).at(-1);
 
-    // stub DOM / location / fetch（索引：request 一条 + translate 404；会话 JSONL 用 fixture）
+    // stub DOM / location / history / fetch（索引：request 一条 + translate 404；会话 JSONL 用 fixture）
     const els = {};
     const fetchedUrls = [];
-    let sessClickHandler = null;
-    const makeEl = () => ({
-      innerHTML: '',
-      listeners: {},
-      addEventListener(t, f) { this.listeners[t] = f; },
-      // run 视图渲染后，app.querySelectorAll('a[data-sess]') 需要拿到会话锚点驱动 loadSession
-      querySelectorAll(sel) {
-        if (sel !== 'a[data-sess]') return [];
-        return [{
-          getAttribute(k) { return k === 'data-sess' ? '-home-repo-docs/main-200.jsonl' : ''; },
-          addEventListener(t, f) { if (t === 'click') sessClickHandler = f; },
-        }];
-      },
-    });
+    const makeEl = () => ({ innerHTML: '', textContent: '', listeners: {}, addEventListener() {}, offsetTop: 100000, querySelectorAll() { return []; }, insertAdjacentHTML(_pos, html) { this.innerHTML += html; } });
     let hashHandler = null;
     const location = { hash: '' };
+    let replacedUrl = '';
     const entry = { workflow: 'request', issue: 35, runId: '200', phase: 'execute', archivedAt: '2026-12-28T11:00:00Z', sessionCount: 1, firstPrompt: '实时提示词', sessions: [{ projectKey: '-home-repo-docs', file: 'main-200.jsonl', bytes: 2048, kind: 'main', mtimeMs: 1798474600002, firstPrompt: '实时提示词' }], skipped: [] };
-    global.document = { getElementById: (id) => (els[id] ||= makeEl()), querySelectorAll: () => [] };
-    global.window = { addEventListener(t, f) { if (t === 'hashchange') hashHandler = f; } };
+    global.document = { getElementById: (id) => (els[id] ||= makeEl()), querySelectorAll: () => [], documentElement: { scrollTop: 0 } };
+    global.window = { addEventListener(t, f) { if (t === 'hashchange') hashHandler = f; }, pageYOffset: 0, innerHeight: 1000 };
+    global.history = { replaceState(a, b, u) { replacedUrl = u; } };
     global.location = location;
     global.fetch = (url) => {
       const u = String(url);
@@ -384,27 +373,30 @@ test('live.html 运行时冒烟：stub DOM/fetch 驱动页面 IIFE——列表/r
     assert.match(listHtml, /实时提示词/, 'firstPrompt 展示');
     assert.match(listHtml, /href="#request\/issue-35\/200"/, 'run 深链');
 
-    // 深链进 run 视图
+    // 深链进 run 视图：会话清单（href 深链）+ 自动加载主会话（地址栏 replaceState 成会话 URL）
     location.hash = '#request/issue-35/200';
     await hashHandler();
-    await new Promise((r) => setTimeout(r, 20));
+    await new Promise((r) => setTimeout(r, 30));
     const runHtml = els.app.innerHTML;
     assert.match(runHtml, /run 200/, 'run 标题');
     assert.match(runHtml, /主会话/, '会话清单徽章');
     assert.match(runHtml, /<th>更新<\/th>/, '更新列');
     assert.match(runHtml, /实时提示词/, '会话 firstPrompt');
+    assert.match(runHtml, /href="#request\/issue-35\/200\/-home-repo-docs\/main-200"/, '会话级 hash 深链');
     assert.ok(!runHtml.includes('issue-issue-'), 'run 视图不出现重复 issue- 前缀（2026-12-30 JSONL 拉取失败根因）');
 
-    // 点击会话 → loadSession 全链路：拉取 URL 必须是正确形态（回归 2026-12-30 实录 bug）
+    // run 级 URL 自动落到具体会话：replaceState 成主会话深链 + 主会话内容自动装载
     const sessView = els['sess-view'];
     assert.ok(sessView, 'run 视图带 sess-view 容器');
-    assert.ok(sessClickHandler, '会话锚点已挂 click');
-    sessClickHandler({ preventDefault() {} });
-    await new Promise((r) => setTimeout(r, 20));
+    assert.equal(replacedUrl, '#request/issue-35/200/-home-repo-docs/main-200', '地址栏已 replaceState 成具体会话 URL');
+    await new Promise((r) => setTimeout(r, 30));
     const sessHtml = sessView.innerHTML;
-    assert.match(sessHtml, /class="msg user"/, '用户气泡渲染');
-    assert.match(sessHtml, /工具调用 · Bash/, '工具折叠渲染');
-    assert.match(sessHtml, /结论：一切正常/, '文本块渲染');
+    assert.match(sessHtml, /主会话<\/span>/, '会话页头部');
+    assert.match(sessHtml, /-home-repo-docs/, '项目目录');
+    const sessBlocks = els['vblocks'].innerHTML;
+    assert.match(sessBlocks, /class="msg user"/, '主会话自动装载（用户气泡）');
+    assert.match(sessBlocks, /工具调用 · Bash/, '工具折叠渲染');
+    assert.match(sessBlocks, /结论：一切正常/, '文本块渲染');
     const jsonlUrl = fetchedUrls.find((u) => u.endsWith('.jsonl'));
     assert.equal(
       jsonlUrl,
@@ -423,6 +415,83 @@ test('live.html 运行时冒烟：stub DOM/fetch 驱动页面 IIFE——列表/r
     assert.match(toolHtml, /工具调用 · Bash/);
     assert.match(toolHtml, /结论/);
     assert.equal(dbg.renderEntry({ type: 'assistant', sessionId: 'x' }), null);
+  } finally {
+    rmSync(src, { recursive: true, force: true });
+    rmSync(out, { recursive: true, force: true });
+  }
+});
+
+test('live.html 会话级深链 + 虚拟滚动：5 段 hash 直达指定 JSONL、初始 CHUNK 增量、滚动加载补全', async () => {
+  const src = mkdtempSync(path.join(tmpdir(), 'sessv-vsrc-'));
+  const out = mkdtempSync(path.join(tmpdir(), 'sessv-vout-'));
+  try {
+    fixtureTree(src, { workflows: ['request'], runs: 1 });
+    buildViewer({ src, out, log: () => {} });
+    const live = readFileSync(path.join(out, 'live.html'), 'utf8');
+    const appSrc = [...live.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]).at(-1);
+
+    const els = {};
+    const fetchedUrls = [];
+    const makeEl = () => ({ innerHTML: '', textContent: '', listeners: {}, addEventListener() {}, offsetTop: 100000, querySelectorAll() { return []; }, insertAdjacentHTML(_pos, html) { this.innerHTML += html; } });
+    const location = { hash: '' };
+    const scrollHandlers = [];
+    const entry = { workflow: 'request', issue: 35, runId: '200', phase: 'execute', archivedAt: '2026-12-28T11:00:00Z', sessionCount: 2, firstPrompt: '实时提示词', sessions: [
+      { projectKey: '-home-repo-docs', file: 'main-200.jsonl', bytes: 2048, kind: 'main', mtimeMs: 1798474600002, firstPrompt: '实时提示词' },
+      { projectKey: '-side-project', file: 'side.jsonl', bytes: 512, kind: 'sidechain', mtimeMs: 1798474700002, firstPrompt: '子代理任务' },
+    ], skipped: [] };
+    global.document = { getElementById: (id) => (els[id] ||= makeEl()), querySelectorAll: () => [], documentElement: { scrollTop: 0 } };
+    global.window = { addEventListener(t, f) { if (t === 'scroll') scrollHandlers.push(f); }, pageYOffset: 0, innerHeight: 1000 };
+    global.history = { replaceState() {} };
+    global.location = location;
+    global.fetch = (url) => {
+      const u = String(url);
+      fetchedUrls.push(u);
+      if (u.endsWith('/request/index.json')) return Promise.resolve({ ok: true, json: () => Promise.resolve([entry]) });
+      if (u.endsWith('/index.json')) return Promise.resolve({ ok: false, status: 404 });
+      if (u.endsWith('/-home-repo-docs/main-200.jsonl')) {
+        const lines = Array.from({ length: 300 }, (_, i) => JSON.stringify({ type: 'user', timestamp: '2026-12-28T11:00:00Z', message: { content: '第 ' + i + ' 条消息' } }));
+        return Promise.resolve({ ok: true, text: () => Promise.resolve(lines.join('\n') + '\n') });
+      }
+      return Promise.resolve({ ok: true, text: () => Promise.resolve(fixtureLines({ prompt: '子代理任务', sidechain: true })) });
+    };
+
+    // 会话级 5 段 hash 直达：不落 run 视图，直接拉取指定 JSONL 渲染
+    location.hash = '#request/issue-35/200/-side-project/side';
+    new Function(appSrc)();
+    await new Promise((r) => setTimeout(r, 30));
+    const appHtml = els.app.innerHTML;
+    assert.match(appHtml, /<h1>side<\/h1>/, '会话页标题');
+    assert.match(appHtml, /chips-bar/, '会话切换条（同 run 全部会话）');
+    assert.match(appHtml, /子代理 side/, '切换条含子代理项');
+    const sideUrl = fetchedUrls.find((u) => u.endsWith('.jsonl'));
+    assert.equal(
+      sideUrl,
+      'https://raw.githubusercontent.com/lif3ng-vibe/docs-cn/claude-sessions/request/issue-35/200/-side-project/side.jsonl',
+      '会话级深链按 URL 拉取指定 JSONL',
+    );
+
+    // 虚拟滚动：300 条消息的会话 → 初始只渲染 CHUNK（80）条，滚动近底部增量补全
+    location.hash = '#request/issue-35/200/-home-repo-docs/main-200';
+    els['vblocks'] = undefined; els['vprog'] = undefined; els['vsentinel'] = undefined;
+    delete els['vblocks']; delete els['vprog']; delete els['vsentinel'];
+    window.__sess.render();
+    await new Promise((r) => setTimeout(r, 30));
+    const vblocks = els['vblocks'];
+    const vprog = els['vprog'];
+    const vsentinel = els['vsentinel'];
+    assert.ok(vblocks && vprog && vsentinel, '虚拟滚动容器就位');
+    const initialCount = (vblocks.innerHTML.match(/class="msg user"/g) || []).length;
+    assert.equal(initialCount, 80, `初始只渲染 ${80} 条（CHUNK），实际 ${initialCount}`);
+    assert.match(vprog.textContent, /已渲染 80\/300 条消息/, '进度注记');
+    assert.match(vprog.textContent, /向下滚动加载更多/, '虚拟滚动提示');
+
+    // 滚动近底部（stub offsetTop → 0）→ scroll 事件增量补全到全量
+    vsentinel.offsetTop = 0;
+    for (const f of scrollHandlers) f();
+    await new Promise((r) => setTimeout(r, 120));
+    const finalCount = (vblocks.innerHTML.match(/class="msg user"/g) || []).length;
+    assert.equal(finalCount, 300, `滚动加载后补全到全量 300 条，实际 ${finalCount}`);
+    assert.match(vprog.textContent, /共 300 条消息/, '终态进度');
   } finally {
     rmSync(src, { recursive: true, force: true });
     rmSync(out, { recursive: true, force: true });

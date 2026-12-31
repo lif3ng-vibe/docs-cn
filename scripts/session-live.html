@@ -12,24 +12,28 @@
 <body>
 <main>
 <nav class="crumbs" id="crumbs"></nav>
-<div id="app"><p class="meta-line">加载中…</p></div>
-<p class="foot">本页异步拉取 <a id="branch-link" href="{{REPO_URL}}/tree/{{BRANCH}}" target="_blank" rel="noopener">claude-sessions 分支</a> 的 raw 文件现场渲染（index.json / 会话 JSONL），无需等待 Pages 部署，run 归档后即可看最新内容 · 非官方内部工具页</p>
+<div id="app"><div class="loading">加载索引…</div></div>
+<p class="foot">本页异步拉取 <a id="branch-link" href="{{REPO_URL}}/tree/{{BRANCH}}" target="_blank" rel="noopener">claude-sessions 分支</a> 的 raw 文件现场渲染（index.json / 会话 JSONL），无需等待 Pages 部署，run 归档后即可看最新内容 · 消息列表按可视窗口增量渲染（虚拟滚动） · 非官方内部工具页</p>
 </main>
 <script>
 // 实时会话页（issue #35 修改）：运行时异步 fetch session 分支 raw 文件渲染成 HTML。
-// 数据源与布局同静态预览站（scripts/session-viewer.mjs 渲染产物），但内容永远实时——
-// 深链形态 live.html#<workflow>/issue-<N>/<runId> 直达某次 run。raw.githubusercontent
-// 带 access-control-allow-origin: *，跨域 fetch 可用。零依赖单文件。
+// hash 路由：#<wf>/issue-<N>/<runId> = run 视图（自动加载最新主会话，地址栏 replaceState
+// 成该会话深链）；#<wf>/issue-<N>/<runId>/<projectKey>/<sessionId> = 直达具体会话。
+// 消息列表虚拟滚动：按可视窗口增量渲染（初始 CHUNK 条，滚动近底部追加），未滚到的消息
+// 不进 DOM。数据永远实时（免部署）；raw.githubusercontent 带 access-control-allow-origin:
+// *，跨域 fetch 可用。零依赖单文件。
 (function () {
   'use strict';
   var REPO_URL = '{{REPO_URL}}';
   var RAW_BASE = '{{RAW_BASE}}';
+  var BRANCH = '{{BRANCH}}';
   var WORKFLOWS = ['request', 'translate'];
   var TEXT_BLOCK_CAP = 8000;
   var TOOL_INPUT_CAP = 4000;
   var TOOL_RESULT_CAP = 6000;
   var RAW_JSON_CAP = 2000;
   var PAGE_BUDGET = 1024 * 1024;
+  var CHUNK = 80; // 虚拟滚动：每批追加的消息块数
 
   var app = document.getElementById('app');
   var crumbs = document.getElementById('crumbs');
@@ -54,7 +58,7 @@
     return new Date(ms).toISOString().replace('T', ' ').slice(0, 19) + ' UTC';
   }
   function pad(n) { return (n < 10 ? '0' : '') + n; }
-  // 实时页 JS 必开：直接渲染访问者所在时区，不带「本地时区」等任何字样后缀
+  // 实时页 JS 必开：直接渲染访问者所在时区，不带任何字样后缀
   function timeEl(ms) {
     ms = Number(ms) || 0;
     if (!ms) return '—';
@@ -86,7 +90,7 @@
       }, function () { /* 该 workflow 尚无归档：按空处理 */ });
     })).then(function () { return indexes; });
   }
-  function findEntry(wf, issue, runId) {
+  function findEntry(wf, runId) {
     var entries = indexes[wf] || [];
     for (var i = 0; i < entries.length; i++) {
       if (String(entries[i].runId) === String(runId)) return entries[i];
@@ -94,7 +98,7 @@
     return null;
   }
 
-  // ---------- 渲染层（语义同 session-viewer.mjs 的 renderEntry） ----------
+  // ---------- 消息渲染（语义同 session-viewer.mjs 的 renderEntry） ----------
   function textOf(content) {
     if (typeof content === 'string') return content;
     if (!Array.isArray(content)) return '';
@@ -102,7 +106,7 @@
       .map(function (b) { return b.text; }).join('\n');
   }
   function tsMs(e) {
-    var t = typeof e && e.timestamp === 'string' ? e.timestamp : (e && typeof e.timestamp === 'string' ? e.timestamp : '');
+    var t = e && typeof e.timestamp === 'string' ? e.timestamp : '';
     return /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}/.test(t) ? Date.parse(t) || 0 : 0;
   }
   function pre(title, cls, body, whenHtml) {
@@ -155,13 +159,42 @@
     return pre('系统 · ' + (e && e.type ? e.type : 'unknown'), 'sys', cap(raw, RAW_JSON_CAP), t);
   }
 
+  // ---------- hash 路由 ----------
+  // #<wf>/issue-<N>/<runId>                                   → run 视图（自动加载主会话）
+  // #<wf>/issue-<N>/<runId>/<projectKey>/<sessionId>          → 直达具体会话
+  function parseHash() {
+    var h = '';
+    try {
+      h = decodeURIComponent(location.hash || '').replace(/^#\/?/, '');
+    } catch (e) {
+      return null; // 畸形转义：按无 hash 处理
+    }
+    var m5 = /^([\w.-]+)\/(issue-[\w.-]+)\/([\w.-]+)\/([\w.-]+)\/([\w.-]+)$/.exec(h);
+    if (m5) return { wf: m5[1], issueSeg: m5[2], runId: m5[3], projectKey: m5[4], sessionId: m5[5] };
+    var m3 = /^([\w.-]+)\/(issue-[\w.-]+)\/([\w.-]+)$/.exec(h);
+    if (m3) return { wf: m3[1], issueSeg: m3[2], runId: m3[3] };
+    return null;
+  }
+  function sessionHash(wf, issueSeg, runId, projectKey, sessionId) {
+    return wf + '/' + issueSeg + '/' + runId + '/' + projectKey + '/' + sessionId;
+  }
+  // 主会话选取：mtime 最新的 main（同 session-archive restore 的口径）；无 main 兜底第一个
+  function primarySession(entry) {
+    var list = (entry.sessions || []).slice();
+    var mains = list.filter(function (s) { return (s.kind || 'main') === 'main'; });
+    if (mains.length) list = mains;
+    list.sort(function (a, b) { return (Number(b.mtimeMs) || 0) - (Number(a.mtimeMs) || 0); });
+    return list[0] || null;
+  }
+
   // ---------- 视图 ----------
   function setError(msg) {
     app.innerHTML = '<div class="empty"><p>' + esc(msg) + '</p><p class="meta-line">数据源：' + esc(RAW_BASE) + '（fetch 失败多为分支尚无归档或网络抖动，可刷新重试）</p></div>';
   }
   function renderList() {
+    app.innerHTML = '<div class="loading">加载索引…</div>';
+    crumbs.innerHTML = '';
     loadIndexes().then(function () {
-      crumbs.innerHTML = '';
       var totalRuns = 0;
       var totalSessions = 0;
       var sections = [];
@@ -183,94 +216,146 @@
         sections.push('<div class="wf"><h2>' + esc(wf) + '（' + entries.length + ' 个 run）</h2><table><thead><tr><th>run</th><th>issue</th><th>phase</th><th>归档时间</th><th>会话</th><th>首条提示</th></tr></thead><tbody>' + rows + '</tbody></table></div>');
       });
       app.innerHTML = '<h1>CI Claude 会话（实时）</h1>' +
-        '<p class="sub">数据异步拉取 claude-sessions 分支 raw 文件现场渲染——run 归档后即可见，无需等待 Pages 部署。时间按浏览器所在时区显示（悬停看 UTC 原值）。</p>' +
+        '<p class="sub">数据异步拉取 claude-sessions 分支 raw 文件现场渲染——run 归档后即可见，无需等待 Pages 部署。时间按浏览器所在时区显示（悬停看 UTC 原值）。每个会话都有独立 hash 深链，可直达与分享。</p>' +
         '<div class="stats"><span>' + WORKFLOWS.length + ' 条 workflow 线</span><span>' + totalRuns + ' 个 run</span><span>' + totalSessions + ' 个会话文件</span></div>' +
         (sections.length ? sections.join('\n') : '<div class="empty"><p><strong>还没有任何会话归档。</strong></p><p>首个含 claude 的 CI run 结束并归档后，这里会出现会话列表。</p></div>');
     }, function () { setError('索引拉取失败'); });
   }
-  function renderRun(wf, issue, runId) {
-    app.innerHTML = '<p class="meta-line">加载 run ' + esc(String(runId)) + ' …</p>';
-    crumbs.innerHTML = '<a href="#">会话列表</a> › ' + esc(wf) + ' › ' + esc(issue);
+
+  // run 视图：会话清单 + 自动加载主会话（地址栏 replaceState 成该会话深链）
+  function renderRunPage(r) {
+    app.innerHTML = '<div class="loading">加载 run ' + esc(String(r.runId)) + ' …</div>';
+    crumbs.innerHTML = '<a href="#">会话列表</a> › ' + esc(r.wf) + ' › ' + esc(r.issueSeg);
     loadIndexes().then(function () {
-      var entry = findEntry(wf, issue, runId);
+      var entry = findEntry(r.wf, r.runId);
       if (!entry) {
-        app.innerHTML = '<div class="empty"><p>索引里没有 run ' + esc(String(runId)) + '（' + esc(wf) + ' / ' + esc(issue) + '）。</p><p class="meta-line">可能尚未归档（run 还在进行中或归档失败），刷新或稍后再试。</p></div>';
+        app.innerHTML = '<div class="empty"><p>索引里没有 run ' + esc(String(r.runId)) + '（' + esc(r.wf) + ' / ' + esc(r.issueSeg) + '）。</p><p class="meta-line">可能尚未归档（run 还在进行中或归档失败），刷新或稍后再试。</p></div>';
         return;
       }
       var sessions = Array.isArray(entry.sessions) && entry.sessions.length ? entry.sessions : [];
-      var listHtml = sessions.map(function (s) {
-        var name = s.file.replace(/\.jsonl$/, '');
-        return '<tr><td><span class="badge' + (s.kind === 'sidechain' ? ' side' : '') + '">' + (s.kind === 'sidechain' ? '子代理' : '主会话') + '</span><a href="#" data-sess="' + esc(s.projectKey + '/' + s.file) + '">' + esc(name) + '</a></td>' +
+      var rows = sessions.map(function (s) {
+        var sid = s.file.replace(/\.jsonl$/, '');
+        var href = '#' + sessionHash(r.wf, r.issueSeg, r.runId, s.projectKey, sid);
+        return '<tr><td><span class="badge' + (s.kind === 'sidechain' ? ' side' : '') + '">' + (s.kind === 'sidechain' ? '子代理' : '主会话') + '</span><a href="' + esc(href) + '">' + esc(sid) + '</a></td>' +
           '<td>' + esc(s.projectKey) + '</td><td>' + fmtBytes(s.bytes) + '</td><td>' + timeEl(Number(s.mtimeMs) || 0) + '</td><td>' + esc(String(s.firstPrompt || '').slice(0, 120)) + '</td></tr>';
       }).join('');
       var archivedMs = Date.parse(String(entry.archivedAt || '')) || 0;
       app.innerHTML = '<h1>run ' + esc(String(entry.runId)) + '</h1>' +
-        '<p class="sub"><span class="phase' + (entry.phase === 'compare' ? ' compare' : '') + '">' + esc(String(entry.phase || '未标 phase')) + '</span> issue <a href="' + esc(REPO_URL + '/issues/' + encodeURIComponent(String(entry.issue))) + '" target="_blank" rel="noopener">#' + esc(String(entry.issue)) + '</a> · 归档于 ' + timeEl(archivedMs) + ' · <a href="' + esc(REPO_URL + '/tree/{{BRANCH}}/' + wf + '/' + issue + '/' + encodeURIComponent(String(entry.runId))) + '" target="_blank" rel="noopener">分支目录</a></p>' +
+        '<p class="sub"><span class="phase' + (entry.phase === 'compare' ? ' compare' : '') + '">' + esc(String(entry.phase || '未标 phase')) + '</span> issue <a href="' + esc(REPO_URL + '/issues/' + encodeURIComponent(String(entry.issue))) + '" target="_blank" rel="noopener">#' + esc(String(entry.issue)) + '</a> · 归档于 ' + timeEl(archivedMs) + ' · <a href="' + esc(REPO_URL + '/tree/' + BRANCH + '/' + r.wf + '/' + r.issueSeg + '/' + encodeURIComponent(String(entry.runId))) + '" target="_blank" rel="noopener">分支目录</a></p>' +
         (entry.firstPrompt ? '<p class="meta-line">首条提示：' + esc(String(entry.firstPrompt).slice(0, 300)) + '</p>' : '') +
-        '<div class="sess-list"><table><thead><tr><th>会话</th><th>项目目录</th><th>体积</th><th>更新</th><th>首条提示</th></tr></thead><tbody>' + (listHtml || '<tr><td colspan="5">（索引里没有会话明细）</td></tr>') + '</tbody></table></div>' +
+        '<div class="sess-list"><table><thead><tr><th>会话</th><th>项目目录</th><th>体积</th><th>更新</th><th>首条提示</th></tr></thead><tbody>' + (rows || '<tr><td colspan="5">（索引里没有会话明细）</td></tr>') + '</tbody></table></div>' +
         '<div id="sess-view"></div>';
-      var sessView = document.getElementById('sess-view');
-      Array.prototype.forEach.call(app.querySelectorAll('a[data-sess]'), function (a) {
-        a.addEventListener('click', function (ev) {
-          ev.preventDefault();
-          var rel = a.getAttribute('data-sess');
-          loadSession(sessView, wf, issue, runId, rel);
+      // 自动加载主会话：URL（replaceState）与视图都落到具体会话——回执深链即会话 URL
+      var ps = primarySession(entry);
+      if (ps) {
+        var sid = ps.file.replace(/\.jsonl$/, '');
+        var sh = '#' + sessionHash(r.wf, r.issueSeg, r.runId, ps.projectKey, sid);
+        if (location.hash !== sh) {
+          try { history.replaceState(null, '', sh); } catch (e2) { /* file:// 等场景忽略 */ }
+        }
+        loadSessionInto(document.getElementById('sess-view'), {
+          wf: r.wf, issueSeg: r.issueSeg, runId: r.runId,
+          projectKey: ps.projectKey, sessionId: sid, entry: entry, sessions: sessions,
         });
+      }
+    }, function () { setError('索引拉取失败'); });
+  }
+
+  // 会话视图（直达具体会话）：会话切换条 + 内容
+  function renderSessionPage(r) {
+    app.innerHTML = '<div class="loading">拉取会话 ' + esc(String(r.sessionId)) + ' …</div>';
+    crumbs.innerHTML = '<a href="#">会话列表</a> › <a href="#' + esc(r.wf) + '/' + esc(r.issueSeg) + '/' + esc(r.runId) + '">run ' + esc(String(r.runId)) + '</a>';
+    loadIndexes().then(function () {
+      var entry = findEntry(r.wf, r.runId);
+      var sessions = (entry && Array.isArray(entry.sessions) && entry.sessions.length) ? entry.sessions : [];
+      var chips = sessions.map(function (s) {
+        var sid = s.file.replace(/\.jsonl$/, '');
+        var active = sid === r.sessionId && s.projectKey === r.projectKey;
+        return '<a href="#' + esc(sessionHash(r.wf, r.issueSeg, r.runId, s.projectKey, sid)) + '"' + (active ? ' style="font-weight:700"' : '') + '>' + (s.kind === 'sidechain' ? '子代理 ' : '主会话 ') + esc(sid.slice(0, 18)) + '</a>';
+      }).join('');
+      app.innerHTML = '<h1>' + esc(String(r.sessionId)) + '</h1>' +
+        (chips ? '<div class="chips-bar">' + chips + '</div>' : '') +
+        '<div id="sess-body"><div class="loading">拉取会话 JSONL …</div></div>';
+      loadSessionInto(document.getElementById('sess-body'), {
+        wf: r.wf, issueSeg: r.issueSeg, runId: r.runId,
+        projectKey: r.projectKey, sessionId: r.sessionId, entry: entry, sessions: sessions,
       });
     }, function () { setError('索引拉取失败'); });
   }
-  function loadSession(container, wf, issue, runId, rel) {
-    // issue 段已带「issue-」前缀（hash 形如 <wf>/issue-<N>/<runId>），原样拼接——
-    // 再补一次前缀会拼出 issue-issue-35 → 404（2026-12-30 实录，JSONL 拉取失败根因）
-    container.innerHTML = '<h2>' + esc(rel.replace(/\.jsonl$/, '')) + '</h2><p class="meta-line">拉取会话 JSONL …</p>';
-    var rawRel = wf + '/' + issue + '/' + runId + '/' + rel;
-    fetchText(RAW_BASE + '/' + rawRel).then(function (content) {
+
+  // 会话内容装载：fetch JSONL → 消息块数组 → 虚拟滚动挂载（按可视窗口增量渲染）
+  function loadSessionInto(container, o) {
+    var rawRel = o.wf + '/' + o.issueSeg + '/' + o.runId + '/' + o.projectKey + '/' + o.sessionId + '.jsonl';
+    var rawUrl = RAW_BASE + '/' + rawRel;
+    var blobUrl = REPO_URL + '/blob/' + BRANCH + '/' + rawRel;
+    fetchText(rawUrl).then(function (content) {
       var lines = String(content || '').split('\n');
-      var parts = [];
-      var used = 0, rendered = 0, total = 0, malformed = 0;
+      var blocks = [];
+      var total = 0, malformed = 0;
       for (var i = 0; i < lines.length; i++) {
-        var line = lines[i];
-        if (!line.trim()) continue;
+        if (!lines[i].trim()) continue;
         var e;
-        try { e = JSON.parse(line); } catch (err) { malformed++; continue; }
-        var chunk = renderEntry(e);
-        if (chunk === null) continue;
+        try { e = JSON.parse(lines[i]); } catch (err) { malformed++; continue; }
+        var html = renderEntry(e);
+        if (html === null) continue;
         total++;
-        if (used >= PAGE_BUDGET) continue;
-        if (used + chunk.length > PAGE_BUDGET) continue;
-        parts.push(chunk);
-        used += chunk.length;
-        rendered++;
+        blocks.push(html);
       }
-      var rawUrl = REPO_URL + '/blob/{{BRANCH}}/' + rawRel;
-      var malformedNote = malformed > 0 ? '（另跳过 ' + malformed + ' 行无法解析）' : '';
-      var note = rendered < total
-        ? '<p class="cut">⚠️ 会话较长：仅渲染 ' + rendered + '/' + total + ' 条消息' + malformedNote + '（页面预算 ' + fmtBytes(PAGE_BUDGET) + '）。完整内容见 <a href="' + esc(rawUrl) + '" target="_blank" rel="noopener">分支原始 JSONL</a>。</p>'
-        : '<p class="meta-line">共 ' + total + ' 条消息' + malformedNote + ' · <a href="' + esc(rawUrl) + '" target="_blank" rel="noopener">原始 JSONL</a></p>';
-      container.innerHTML = '<h2>' + esc(rel.replace(/\.jsonl$/, '')) + '</h2>' + note + parts.join('\n');
+      var sessMeta = (o.sessions || []).filter(function (s) { return s.projectKey === o.projectKey && s.file.replace(/\.jsonl$/, '') === o.sessionId; })[0];
+      var head = '<p class="meta-line"><span class="badge' + (sessMeta && sessMeta.kind === 'sidechain' ? ' side' : '') + '">' + (sessMeta && sessMeta.kind === 'sidechain' ? '子代理会话' : '主会话') + '</span>' + esc(o.projectKey) + (sessMeta ? ' · ' + fmtBytes(sessMeta.bytes) + ' · 更新 ' + timeEl(Number(sessMeta.mtimeMs) || 0) : '') + ' · <a href="' + esc(blobUrl) + '" target="_blank" rel="noopener">原始 JSONL</a></p>';
+      container.innerHTML = head + '<div id="vblocks"></div><div class="vprog" id="vprog"></div><div id="vsentinel"></div>';
+      var blocksEl = document.getElementById('vblocks');
+      var prog = document.getElementById('vprog');
+      var sentinel = document.getElementById('vsentinel');
+      var pos = 0, used = 0, rendered = 0, pending = false;
+      function appendChunk() {
+        var html = '', count = 0;
+        while (pos < blocks.length && count < CHUNK) {
+          var h = blocks[pos];
+          if (used + h.length <= PAGE_BUDGET) { html += h; used += h.length; rendered++; }
+          pos++; count++;
+        }
+        if (html) blocksEl.insertAdjacentHTML('beforeend', html);
+        updateProgress();
+        return pos < blocks.length && used < PAGE_BUDGET;
+      }
+      function updateProgress() {
+        if (pos < blocks.length && used < PAGE_BUDGET) prog.textContent = '已渲染 ' + rendered + '/' + total + ' 条消息（虚拟滚动：向下滚动加载更多）';
+        else if (used >= PAGE_BUDGET && rendered < total) prog.innerHTML = '⚠️ 会话较长：已渲染 ' + rendered + '/' + total + ' 条' + (malformed > 0 ? '（另跳过 ' + malformed + ' 行无法解析）' : '') + '（页面预算 ' + fmtBytes(PAGE_BUDGET) + '）。完整内容见 <a href="' + esc(blobUrl) + '" target="_blank" rel="noopener">分支原始 JSONL</a>';
+        else prog.textContent = '共 ' + rendered + ' 条消息' + (malformed > 0 ? '（另跳过 ' + malformed + ' 行无法解析）' : '');
+      }
+      function nearBottom() {
+        var top = sentinel.offsetTop || 0;
+        var y = window.pageYOffset || (document.documentElement && document.documentElement.scrollTop) || 0;
+        return top - y - (window.innerHeight || 800) < 900;
+      }
+      function fill() {
+        if (pending || pos >= blocks.length || used >= PAGE_BUDGET) return;
+        if (pos > 0 && !nearBottom()) return;
+        pending = true;
+        setTimeout(function () {
+          pending = false;
+          if (appendChunk()) fill();
+        }, 0);
+      }
+      if (typeof window.addEventListener === 'function') window.addEventListener('scroll', fill);
+      appendChunk();
+      fill();
     }, function () {
-      container.innerHTML = '<div class="empty"><p>会话 JSONL 拉取失败。</p><p class="meta-line"><a href="' + esc(REPO_URL + '/blob/{{BRANCH}}/' + rawRel) + '" target="_blank" rel="noopener">在 GitHub 上直接打开</a></p></div>';
+      container.innerHTML = '<div class="empty"><p>会话 JSONL 拉取失败。</p><p class="meta-line"><a href="' + esc(blobUrl) + '" target="_blank" rel="noopener">在 GitHub 上直接打开</a>（刚归档的会话偶有 raw CDN 秒级延迟，可刷新重试）</p></div>';
     });
   }
-  function parseHash() {
-    var h = '';
-    try {
-      h = decodeURIComponent(location.hash || '').replace(/^#\/?/, '');
-    } catch (e) {
-      return null; // 畸形转义：按无 hash 处理
-    }
-    var m = /^([\w.-]+)\/(issue-[\w.-]+)\/([\w.-]+)$/.exec(h);
-    return m ? { wf: m[1], issue: m[2], runId: m[3] } : null;
-  }
+
   function render() {
     var r = parseHash();
-    if (r) renderRun(r.wf, r.issue, r.runId);
-    else { crumbs.innerHTML = ''; renderList(); }
+    if (!r) { crumbs.innerHTML = ''; renderList(); return; }
+    if (r.projectKey) renderSessionPage(r);
+    else renderRunPage(r);
   }
-  window.addEventListener('hashchange', render);
+  if (typeof window.addEventListener === 'function') window.addEventListener('hashchange', render);
   render();
   // 调试/测试句柄：单测在 stub DOM 下直接驱动渲染函数验证语义
-  window.__sess = { renderEntry: renderEntry, esc: esc, render: render };
+  window.__sess = { renderEntry: renderEntry, esc: esc, render: render, parseHash: parseHash, primarySession: primarySession, sessionHash: sessionHash };
 })();
 </script>
 </body>
