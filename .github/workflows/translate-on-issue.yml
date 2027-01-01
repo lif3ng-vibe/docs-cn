@@ -10,12 +10,12 @@ name: Translate docs site (issue 触发)
 #
 # 防护与约定：
 # - 门禁：触发者必须对仓库有写权限（防外部 issue / 评论烧 token）
-# - 并发：全局串行（group: translate）+ 排队（cancel-in-progress: false，issue #46，trending-scan
-#   同款先例）：重触发排队而非互顶——新 run 进 queued，前序完成后自动接续；checkpoint 每批
-#   都推。仍是全局串行（一次只跑一个），防 429 的原意图完整保留（并行是 429 主因）。已知
-#   边界：并发组排队深度固定 1（同组最多 1 running + 1 pending），第 3 个触发会把已排队的
-#   pending 挤掉（最新优先）且零回帖——再评论一次 /continue 即可重触发；长 run 挂死最多阻塞
-#   队列 350 分钟（硬超时兜底），Actions 页面手动停止可立即放行排队 run
+# - 并发：自调度宽队列（issue #46 方案 B）：workflow 级并发组已移除，排队搬进 job 内——
+#   门禁/表单解析筛掉误触发与免跑单后，真实触发查「同 workflow 比自己 id 小的未完成 run」，
+#   有则回帖排队位并每分钟轮询，轮到才放行（FIFO 严格串行，防 429 原意图不变；checkpoint
+#   每批都推）。同类型可多个排队：准入上限 K=vars.QUEUE_MAX_AHEAD（默认 5）、等待上限
+#   W=vars.QUEUE_MAX_WAIT_MIN（默认 240 分钟），超限回帖让出；等待占真实 runner（公开仓
+#   免费但占并发额度，K 兜底）且计入 350 分钟 job 硬超时（W 兜底）
 # - 状态契约：claude 把本轮结局写进 <slug>-docs-cn/.translation-state/STATUS
 #   （done=建 PR；paused:needs-input/paused:quota=claude 已回帖，等用户 /reply
 #   或 /continue，本 run 正常结束不建 PR 不发兜底评论）。退出码 0 但 STATUS 不是
@@ -25,11 +25,10 @@ name: Translate docs site (issue 触发)
 #   归因（RUN_STARTED 已运行时长 ≥340 分钟且退出码未及写入 → 判「硬超时」，issue #31——
 #   旧版内联脚本在 set -u 下读未写入的 CLAUDE_CODE 先崩，零回帖），残留兜底步把未推
 #   checkpoint 与工作区半成品补推上分支，直接 /continue 从断点续跑即可
-# - 取消（issue #31 追问；issue #46 排队化后修订）：并发组已改排队，在跑 run 不再被新触发
-#   顶掉——job 变 cancelled 只可能来自 Actions 页面手动停止 / gh run cancel（硬超时另由
-#   RUN_STARTED 已运行时长判定）。失败回帖照发（gh run list 只数比自己新的 in_progress run
-#   区分被顶掉/手动：排队语义下不存在，命中即「有人改回 cancel 模式」的防御兜底；回帖 ⏸、
-#   不打 label 不转红）
+# - 取消（issue #31 追问；issue #46 方案 B 修订）：并发组已移除、排队自调度，不存在「被新触发
+#   顶掉」形态——job 变 cancelled 只可能来自 Actions 页面手动停止 / gh run cancel（硬超时另由
+#   RUN_STARTED 已运行时长判定），归因直接记 manual 不再探测（旧 gh run list 探测在自调度下
+#   会把队列等待中的 in_progress run 误当继任）。失败回帖照发 ⏸、不打 label 不转红
 # - 部署验证未过（hub deploy 红或镜像站非 200）回帖 awaiting-deploy：已合并 master、只差重新部署；
 #   门禁见此标签走 compare-only 快车道，/continue 只重验证上线并打终态标签（不重跑翻译、不重算上游）
 # - 后台子代理：claude -p 对主回合结束后仍在跑的子代理默认只等 10 分钟，到点强杀并以
@@ -72,11 +71,8 @@ on:
         required: false
         type: string
 
-# 排队而非互顶（issue #46）：新触发进 queued 等前序跑完自动接续；同组仍全局串行防 429。
-# trending-scan 同款先例。deploy-pages 保持取消模式的理由见其文件内注记（幂等重建无需排队）
-concurrency:
-  group: translate
-  cancel-in-progress: false
+# 并发组已移除（issue #46 方案 B）：排队改由「自调度排队」步在 job 内自管（见该步注释）——
+# GitHub 并发组深度固定 1、第 3 触发会静默挤掉排队者（#47-#50 实录），自调度可多排队 + 排队即回帖
 
 permissions:
   contents: write
@@ -304,6 +300,70 @@ jobs:
           node /tmp/gh-comment/gh-comment.cjs post --issue "$ISSUE_NUMBER" --repo "$REPO" --file parse-err-post.md
           gh issue edit "$ISSUE_NUMBER" -R "$REPO" --add-label blocked || true
 
+      - name: 自调度排队（issue #46 方案 B：同类型 FIFO 按 run id 在 job 内等待）
+        # workflow 级并发组已移除——GitHub 并发组深度固定 1，第 3 触发会静默挤掉排队者
+        # （#47-#50 实录：两个真实 sync 单被挤掉且零回帖）。改在 job 内自调度：门禁与表单解析
+        # 已筛掉误触发/免跑单（probe、SKIP、sync clean 关单等 DOCS_RUN=false 秒退，不进队列
+        # 不占位），此处只排真实触发——查同 workflow 比自己 id 小的未完成 run（24h 窗口，防旧
+        # run 重跑沿用旧 id 挡队列），有则回帖排队位并每分钟轮询，轮到才放行。准入上限 K /
+        # 等待上限 W 分钟超限都回帖让出并置 DOCS_RUN=false（后续管线步全跳过，run 绿色干净
+        # 退出）。已知边界：等待占真实 runner（公开仓免费但占并发额度，K 兜底）；等待计入
+        # 350 分钟 job 硬超时（W 兜底）
+        if: env.DOCS_RUN != 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          SELF_RUN_ID: ${{ github.run_id }}
+          VAR_MAX_AHEAD: ${{ vars.QUEUE_MAX_AHEAD }}
+          VAR_MAX_WAIT: ${{ vars.QUEUE_MAX_WAIT_MIN }}
+        run: |
+          set -euo pipefail
+          [ -n "${ISSUE_NUMBER:-}" ] || { echo "ISSUE_NUMBER 为空（不应发生），跳过排队直接放行"; exit 0; }
+          K="${VAR_MAX_AHEAD:-}"
+          printf '%s' "$K" | grep -Eq '^[1-9][0-9]*$' || K=5
+          W="${VAR_MAX_WAIT:-}"
+          printf '%s' "$W" | grep -Eq '^[1-9][0-9]*$' || W=240
+          WF="translate-on-issue.yml"
+          ahead() {
+            gh run list --workflow "$WF" --repo "$REPO" --limit 50 --json databaseId,status,createdAt \
+              --jq '[.[] | select(.databaseId < ('"$SELF_RUN_ID"')) | select(.status != "completed") | select((now - (.createdAt | fromdateiso8601)) < 86400)] | length' 2>/dev/null || echo "?"
+          }
+          N="$(ahead)"
+          if [ "$N" = "?" ]; then
+            echo "::warning::队列探测 API 失败——放行执行（罕见；最坏退化为同类型并行）"
+            exit 0
+          fi
+          if [ "$N" -ge "$K" ]; then
+            echo "队列已满（前方 $N ≥ 上限 $K）——本触发不排队，回帖后干净退出"
+            node /tmp/gh-comment/gh-comment.cjs post --issue "$ISSUE_NUMBER" --body "⏳ 触发已收到，但同类型队列已满（前方 $N 个 ≥ 上限 $K）——本触发未排队以免长时间占位。当前 run 结束后重新评论一次 \`/continue\` 即可进入队列。"
+            echo "DOCS_RUN=false" >> "$GITHUB_ENV"
+            echo "CLAUDE_CODE=skipped" >> "$GITHUB_ENV"
+            exit 0
+          fi
+          if [ "$N" -gt 0 ]; then
+            echo "排队：前方 $N 个，每分钟轮询（等待上限 ${W} 分钟）……"
+            node /tmp/gh-comment/gh-comment.cjs post --issue "$ISSUE_NUMBER" --body "⏳ 已收到，前面还有 $N 个同类型 run——本触发已自动排队，轮到时自动开始（无需再评论 \`/continue\`）。"
+          fi
+          WAITED=0
+          while [ "$N" -gt 0 ]; do
+            sleep 60
+            WAITED=$((WAITED + 1))
+            N="$(ahead)"
+            if [ "$N" = "?" ]; then echo "::warning::轮询探测瞬时失败，本轮按放行探测"; N=0; fi
+            if [ "$WAITED" -ge "$W" ]; then
+              node /tmp/gh-comment/gh-comment.cjs post --issue "$ISSUE_NUMBER" --body "⌛ 排队等待超过 ${W} 分钟仍未轮到（前方还有 $N 个）——本触发已让出，稍后重新评论一次 \`/continue\` 即可再次排队。"
+              echo "DOCS_RUN=false" >> "$GITHUB_ENV"
+              echo "CLAUDE_CODE=skipped" >> "$GITHUB_ENV"
+              exit 0
+            fi
+          done
+          if [ "$WAITED" -gt 0 ]; then
+            echo "轮到本 run（等了 $WAITED 分钟）——放行执行"
+            node /tmp/gh-comment/gh-comment.cjs post --issue "$ISSUE_NUMBER" --body "▶️ 轮到本触发了（排队 $WAITED 分钟）——开始执行。"
+          else
+            echo "队首直行（前方 0 个）"
+          fi
+
       - name: 配置 git 身份 + 续跑检测
         if: env.DOCS_RUN != 'false' && env.COMPARE_ONLY != 'true'
         env:
@@ -405,7 +465,7 @@ jobs:
           if git push origin "translate/$SLUG" 2>/tmp/preflight-err.log; then
             # 预检通过后直接丢弃临时提交（issue #41 方案1）：reset 回预检前 tip，远端
             # force-with-lease 重写——此刻远端 tip 就是本 run 刚推的临时提交（第一关已把
-            # HEAD~1 推上远端），并发组全局串行无并行竞写，lease 再兜防竞态一层。临时提交
+            # HEAD~1 推上远端），自调度队列同类型严格串行无并行竞写，lease 再兜防竞态一层。临时提交
             # 从未沉淀进分支历史，不再产生「加/移除」垃圾提交对。已知边界：lease 不匹配等
             # 极端 force 失败会让本步失败、走预检失败回帖（文案仍指向凭据，误导排查概率极低）
             git reset -q --hard HEAD~1
@@ -1112,21 +1172,14 @@ jobs:
             echo "::warning::ISSUE_NUMBER 未写入（门禁早期失败），失败无处回帖——看本 run 日志"
             exit 0
           fi
-          # 取消归因探测（issue #31 追问；issue #46 排队化后修订）：并发组已排队
-          # （cancel-in-progress: false），在跑 run 不会被新触发顶掉——job 变 cancelled 基本只剩
-          # 手动停止。探测改数比自己新的 in_progress run（pending 排队是常态，不算继任）：
-          # 有 → superseded（同组一次只跑一个，我在跑时另有更新 run 在跑 = 有人改回 cancel
-          # 模式，防御兜底），无 → manual（手动停止）；API 失败/返回异常 → unknown（回帖文案
-          # 两种可能并列陈述）。已知窄边界：手动停止瞬间队列里 pending 恰好晋升 in_progress
-          # 的竞态窗口会误报 superseded，概率极低
+          # 取消归因（issue #31 追问；issue #46 方案 B 修订）：并发组已移除、排队自调度——
+          # 不存在「被新触发顶掉」形态，且旧 gh run list 探测在自调度下会把排队等待中的
+          # in_progress run 误当继任（等待 run 常态在跑），故不再探测：非硬超时的取消 =
+          # 手动停止（Actions 页面 / gh run cancel）；硬超时由归因模块按 RUN_STARTED 时长另判
           CANCEL_KIND=none
           if [ '${{ job.status }}' = 'cancelled' ]; then
-            NEWER="$(gh run list --workflow translate-on-issue.yml --limit 20 --json databaseId,status \
-              --jq '[.[] | select(.databaseId > ${{ github.run_id }}) | select(.status == "in_progress")] | length' 2>/dev/null || true)"
-            if [ "${NEWER:-}" = "0" ]; then CANCEL_KIND=manual
-            elif [ "${NEWER:-}" != "" ] && [ "${NEWER}" -gt 0 ] 2>/dev/null; then CANCEL_KIND=superseded
-            else CANCEL_KIND=unknown; fi
-            echo "取消归因探测：NEWER=${NEWER:-<api失败>} → CANCEL_KIND=$CANCEL_KIND"
+            CANCEL_KIND=manual
+            echo "取消归因：并发组已移除（自调度排队），非硬超时的取消 = 手动停止"
           fi
           # 归因 → LABEL/正文全在 node 模块里（node 参数默认值天然免疫 unbound；模块以 /tmp
           # 副本优先，分支工作树坏树/旧分支缺文件都不影响）。取消形态 label 为空 = 不打 label
@@ -1162,8 +1215,7 @@ jobs:
           node /tmp/gh-comment/gh-comment.cjs post --issue "$ISSUE_NUMBER" --file fail-body.md \
             || gh issue comment "$ISSUE_NUMBER" --body-file fail-body.md \
             || echo "::warning::两种通道发帖都失败——失败回帖未发出，请人工到 issue 说明"
-          # LABEL 空（取消形态）= 不打 label——排队语义下取消基本是手动停止（用户自己知情）；
-          # superseded 属防御兜底形态，继任 run 也在处理
+          # LABEL 空（取消形态）= 不打 label——自调度排队下取消 = 手动停止（用户自己知情）
           if [ -n "$LABEL" ]; then
             gh issue edit "$ISSUE_NUMBER" --add-label "$LABEL" \
               || echo "::warning::label $LABEL 打不上——请在 issue 上手动补打"
