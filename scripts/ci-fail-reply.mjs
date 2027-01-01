@@ -9,11 +9,13 @@
 // 归因逻辑从此进 node --test 单测——失败路径本身不可测这个老坑不再复发。
 //
 // 用法（workflow 失败回帖步调用；stdout 只输出 label 一行，诊断信息走 stderr）：
-//   node ci-fail-reply.mjs --kind translate|request [--phase propose|execute]
+//   node ci-fail-reply.mjs --kind translate|request|ask [--phase propose|execute]
 //     [--claude-code <v>] [--claude-status <v>] [--run-started <iso>]
 //     [--log claude-run.log] [--progress <progress.md 路径>]
 //     [--branch <translate/xxx>] [--run-url <run 页面 url>] [--out fail-body.md]
 //     [--now <epoch 秒，测试注入时钟>] [--cancel-cause superseded|manual|unknown]
+//   kind=ask（issue #50 仓库问答管线）：只读无分支无 checkpoint——无断点续跑语义，
+//   恢复指引 = 再次评论问题重跑；job 超时口径 90 分钟（ASK_JOB_TIMEOUT_MINUTES）
 //
 // 取消归因（issue #31 追问）：并发组 cancel-in-progress（全局组，其他 issue 的新 run 顶掉
 // 在跑 run）与 Actions 页面手动停止都让 job 变 cancelled——claude 步被杀，CLAUDE_CODE/STATUS
@@ -30,6 +32,9 @@ export const JOB_TIMEOUT_MINUTES = 350;
 export const TIMEOUT_WINDOW_MINUTES = 340;
 // 临期收敛（SKILL 进度纪律）：剩余 < 25 分钟不开新批次——保上下文做在死前而非死后
 export const TIME_BUDGET_MINUTES = 25;
+// 问答管线（ask-on-issue.yml，issue #50）：job 超时 90 分钟，窗口 85（低于上限保守安全）
+export const ASK_JOB_TIMEOUT_MINUTES = 90;
+export const ASK_TIMEOUT_WINDOW_MINUTES = 85;
 
 // 只认 API 错误行形态——裸 grep '429' 会误命中 claude 收官汇报里的历史叙述
 // （impeccable-mirror 实录：小结里一句「上轮死于 429 限额」把正常收官误报成额度耗尽）
@@ -38,9 +43,10 @@ const BG_TRUNCATED = 'Background tasks still running';
 const LOG_TAIL_CHARS = 4000;
 const PENDING_EXCERPT_MAX = 5;
 
-/** 状态契约终态判定（与两 workflow 的 CONTRACT_END 口径一致） */
+/** 状态契约终态判定（与两 workflow 的 CONTRACT_END 口径一致；ask 认 ANSWERED/BLOCKED） */
 export function isTerminalStatus(kind, phase, status) {
   const s = String(status ?? '').trim();
+  if (kind === 'ask') return s === 'ANSWERED' || s === 'BLOCKED';
   if (kind === 'request' && phase === 'propose') return s === 'PROPOSED' || s === 'BLOCKED';
   return /^(done|paused:)/.test(s);
 }
@@ -73,9 +79,9 @@ export function fmtElapsed(min) {
  * }} i
  */
 export function attributeFailure(i) {
-  const kind = i.kind === 'request' ? 'request' : 'translate';
+  const kind = i.kind === 'request' || i.kind === 'ask' ? i.kind : 'translate';
   const cmd = kind === 'translate' ? '/continue' : 'continue';
-  const noun = kind === 'translate' ? '翻译' : '需求执行';
+  const noun = kind === 'translate' ? '翻译' : (kind === 'ask' ? '仓库问答' : '需求执行');
   const rawCode = String(i.claudeCode ?? '').trim();
   const code = rawCode || 'unknown';
   const numeric = /^[0-9]+$/.test(code);
@@ -83,10 +89,16 @@ export function attributeFailure(i) {
   const statusDisp = status || '空';
   const terminal = isTerminalStatus(kind, i.phase ?? '', status);
   const elapsedMin = elapsedMinutes(i.runStarted, i.now);
-  const overWindow = elapsedMin != null && elapsedMin >= TIMEOUT_WINDOW_MINUTES;
+  const windowMin = kind === 'ask' ? ASK_TIMEOUT_WINDOW_MINUTES : TIMEOUT_WINDOW_MINUTES;
+  const jobTimeout = kind === 'ask' ? ASK_JOB_TIMEOUT_MINUTES : JOB_TIMEOUT_MINUTES;
+  const overWindow = elapsedMin != null && elapsedMin >= windowMin;
   const log = String(i.logText ?? '');
-  const resumeHint = `评论 \`${cmd}\` 从断点续跑（已完成批次不会重${kind === 'translate' ? '译' : '做'}）`;
-  const residual = '残留兜底步已把本 run 已 commit 未推的批次与工作区半成品补推上分支';
+  const resumeHint = kind === 'ask'
+    ? '再次在本 issue 评论你的问题即可重新触发问答（CI 每次都基于最新 master 重新作答，无断点）'
+    : `评论 \`${cmd}\` 从断点续跑（已完成批次不会重${kind === 'translate' ? '译' : '做'}）`;
+  // 问答只读无分支无残留兜底——残留说明仅写 run 型管线适用
+  const residual = kind === 'ask' ? '' : '残留兜底步已把本 run 已 commit 未推的批次与工作区半成品补推上分支';
+  const residualTxt = residual ? `（${residual}）` : '';
   const elapsedTxt = elapsedMin != null ? `，已运行 ${fmtElapsed(elapsedMin)}` : '';
 
   // 取消形态（job.status == 'cancelled'）是地面真相，最先判——长 run 早期的瞬时 429
@@ -96,21 +108,21 @@ export function attributeFailure(i) {
     return {
       kind: 'cancelled-superseded', label: '',
       reason: `本 run 被新触发的 run 顶掉（并发组 cancel-in-progress：同一工作流有更新的 run 接管并发槽，本 run 被强制取消${elapsedTxt}）——${noun}本身没出错`,
-      next: `新 run 正在处理对应 issue，以其回帖为准；若其完成后本 issue 仍有缺口，${resumeHint}（${residual}）。`,
+      next: `新 run 正在处理对应 issue，以其回帖为准；若其完成后本 issue 仍有缺口，${resumeHint}${residualTxt}。`,
     };
   }
   if (cancelCause === 'manual') {
     return {
       kind: 'cancelled-manual', label: '',
       reason: `CI run 被手动取消（Actions 页面停止或 gh run cancel${elapsedTxt}）——${noun}进程被中断，非本身出错`,
-      next: `确认无需继续即可忽略本回帖；若要恢复，${resumeHint}（${residual}）。`,
+      next: `确认无需继续即可忽略本回帖；若要恢复，${resumeHint}${residualTxt}。`,
     };
   }
   if (cancelCause === 'unknown') {
     return {
       kind: 'cancelled-unknown', label: '',
       reason: `CI run 被取消（手动停止或被并发组顶掉——继任 run 探测未得出结论${elapsedTxt}）`,
-      next: `${resumeHint}（${residual}）。`,
+      next: `${resumeHint}${residualTxt}。`,
     };
   }
 
@@ -125,14 +137,18 @@ export function attributeFailure(i) {
     return {
       kind: 'quota', label: 'quota-blocked',
       reason: '额度/限流耗尽（claude 日志见 API Error 429/限流/credit 不足）',
-      next: `等额度恢复后在本 issue 评论 \`${cmd}\`，CI 会从最后一次 checkpoint 断点续跑，已完成批次不会重${kind === 'translate' ? '译' : '做'}。`,
+      next: kind === 'ask'
+        ? '等额度恢复后再次在本 issue 评论你的问题，CI 会重新作答（问答无断点，基于最新 master 重算）。'
+        : `等额度恢复后在本 issue 评论 \`${cmd}\`，CI 会从最后一次 checkpoint 断点续跑，已完成批次不会重${kind === 'translate' ? '译' : '做'}。`,
     };
   }
   if (!numeric && overWindow) {
     return {
       kind: 'hard-timeout', label: 'blocked',
-      reason: `job 达到硬超时上限（${JOB_TIMEOUT_MINUTES} 分钟）被强制取消（已运行 ${fmtElapsed(elapsedMin)}）——${noun}步中途被杀，退出码未及写入`,
-      next: `评论 \`${cmd}\` 从断点续跑，最后 checkpoint 之后的部分重做（残留兜底步已把已 commit 未推的批次与工作区半成品补推上分支）。`,
+      reason: `job 达到硬超时上限（${jobTimeout} 分钟）被强制取消（已运行 ${fmtElapsed(elapsedMin)}）——${noun}步中途被杀，退出码未及写入`,
+      next: kind === 'ask'
+        ? '再次评论你的问题即可重跑（问答无断点，本次作废的回答以重跑的新回答为准）。'
+        : `评论 \`${cmd}\` 从断点续跑，最后 checkpoint 之后的部分重做（残留兜底步已把已 commit 未推的批次与工作区半成品补推上分支）。`,
     };
   }
   if (code === '0' && !terminal) {
@@ -164,8 +180,12 @@ export function attributeFailure(i) {
     kind: 'finalize-failed', label: 'blocked',
     reason: kind === 'translate'
       ? '翻译进程正常退出，但收尾阶段失败（产物校验 / 兜底提交 / 合并或 PR 创建之一）'
-      : 'claude 正常退出，但收尾阶段失败（提案机械校验 / 合并或 PR 创建之一）',
-    next: `常见三种：① 交付物问题——\`${cmd}\` 从断点续跑修复；② 合并冲突——\`${cmd}\` 后 CI 解冲突（双方${kind === 'translate' ? '条目' : '改动'}并存）；③ 若日志见 GitHub Actions is not permitted to create or approve pull requests——仓库 Settings → Actions → General 取消勾选「Forbid GitHub Actions from creating or approving pull requests」后重跑。看 run 日志定位。`,
+      : kind === 'ask'
+        ? '问答进程正常退出，但收尾阶段失败（回答标记机械校验——回帖缺 ask:base= 标记是最常见形态）'
+        : 'claude 正常退出，但收尾阶段失败（提案机械校验 / 合并或 PR 创建之一）',
+    next: kind === 'ask'
+      ? '再次评论你的问题重新触发；反复失败看 run 日志定位。'
+      : `常见三种：① 交付物问题——\`${cmd}\` 从断点续跑修复；② 合并冲突——\`${cmd}\` 后 CI 解冲突（双方${kind === 'translate' ? '条目' : '改动'}并存）；③ 若日志见 GitHub Actions is not permitted to create or approve pull requests——仓库 Settings → Actions → General 取消勾选「Forbid GitHub Actions from creating or approving pull requests」后重跑。看 run 日志定位。`,
   };
 }
 
@@ -234,7 +254,7 @@ export function gatherCheckpoint(branch) {
  * propose 阶段无分支无 progress，不产出上下文块。
  */
 export function composeBody({ kind, phase = '', a, checkpoint = null, pending = null, runUrl = '', logText = '', hasLog = false }) {
-  const noun = kind === 'translate' ? '翻译' : (phase === 'propose' ? '提案' : '需求执行');
+  const noun = kind === 'translate' ? '翻译' : (kind === 'ask' ? '仓库问答' : (phase === 'propose' ? '提案' : '需求执行'));
   const cancelHead = {
     'cancelled-superseded': `${noun} run 被新触发的 run 顶掉 ⏸`,
     'cancelled-manual': `${noun} run 被手动取消 ⏸`,
@@ -242,7 +262,7 @@ export function composeBody({ kind, phase = '', a, checkpoint = null, pending = 
   }[a?.kind];
   const head = cancelHead ?? (kind === 'translate'
     ? '翻译中断 ⛔'
-    : (phase === 'propose' ? '需求提案中断 ⛔' : '需求执行中断 ⛔'));
+    : (kind === 'ask' ? '仓库问答中断 ⛔' : (phase === 'propose' ? '需求提案中断 ⛔' : '需求执行中断 ⛔')));
   const lines = [`${head} ${a.reason}`, '', a.next, ''];
   if (checkpoint) {
     // %ci 自带时区偏移（runner 恒为 +0000），不再补 UTC 后缀
@@ -269,7 +289,7 @@ function parseArgs(argv) {
   const a = {};
   for (let i = 0; i < argv.length; i += 2) {
     if (!argv[i]?.startsWith('--') || argv[i + 1] === undefined) {
-      console.error('用法：--kind translate|request [--phase p] [--claude-code v] [--claude-status s] [--run-started iso] [--log f] [--progress f] [--branch b] [--run-url u] [--out f] [--now epoch秒] [--cancel-cause superseded|manual|unknown]（参数均须成对）');
+      console.error('用法：--kind translate|request|ask [--phase p] [--claude-code v] [--claude-status s] [--run-started iso] [--log f] [--progress f] [--branch b] [--run-url u] [--out f] [--now epoch秒] [--cancel-cause superseded|manual|unknown]（参数均须成对）');
       process.exit(2);
     }
     a[argv[i].slice(2)] = argv[i + 1];
@@ -279,14 +299,15 @@ function parseArgs(argv) {
 
 if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
   const a = parseArgs(process.argv.slice(2));
-  const kind = a.kind === 'request' ? 'request' : 'translate';
+  const kind = a.kind === 'request' || a.kind === 'ask' ? a.kind : 'translate';
   if (!a.kind) {
     console.error('缺少 --kind');
     process.exit(2);
   }
   const phase = a.phase || '';
-  // propose 阶段工作树是 master，git log 展示 master commit 会误导——不产出上下文块
-  const withContext = !(kind === 'request' && phase === 'propose');
+  // propose 阶段工作树是 master，git log 展示 master commit 会误导——不产出上下文块；
+  // ask 只读无分支无 checkpoint，上下文块同样不适用
+  const withContext = kind !== 'ask' && !(kind === 'request' && phase === 'propose');
   const logText = safeRead(a.log);
   const now = a.now ? Number(a.now) : undefined;
   const result = attributeFailure({

@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  route, isCommandComment, titlePrefix, AWAITING_DEPLOY_LABEL,
+  route, isCommandComment, titlePrefix, AWAITING_DEPLOY_LABEL, ASK_LABEL,
 } from './ci-route-issue.mjs';
 
 const L = (names) => JSON.stringify(names);
@@ -38,6 +38,22 @@ test('issue_comment：非命令评论跳过', () => {
   for (const c of ['looks good', '', '   ', '/approved', '/continue-foo', 'continue']) {
     assert.equal(route({ event: 'issue_comment', comment: c, title: '[sync] x' }).skip, true, JSON.stringify(c));
   }
+});
+
+test('issue_comment #50 实录预防：ask 问答单 /continue /reply → 跳过（归 ask-on-issue 管线）', () => {
+  for (const c of ['/continue', '/reply 先回答 A', 'C:/Program Files/Git/continue']) {
+    const r = route({ event: 'issue_comment', comment: c, title: '[ask] 仓库问题', issueLabelsJson: L([ASK_LABEL]) });
+    assert.equal(r.skip, true, c);
+    assert.match(r.reason, /ask/);
+  }
+  // 非命令的追问评论本就被「非命令」规则跳过——双保险不改变行为
+  assert.equal(route({ event: 'issue_comment', comment: '追问：B1 之后呢', issueLabelsJson: L([ASK_LABEL]) }).skip, true);
+});
+
+test('issues：ask 标签非 translate/sync/design 触发标签 → 跳过', () => {
+  const r = route({ event: 'issues', label: ASK_LABEL });
+  assert.equal(r.skip, true);
+  assert.match(r.reason, /非 translate\/sync\/design/);
 });
 
 test('isCommandComment：/continue 与 /reply…，容忍 MSYS 路径转换前缀与首尾空白', () => {

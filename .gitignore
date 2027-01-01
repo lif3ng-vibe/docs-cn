@@ -7,6 +7,8 @@ orca-main/
 worktrunk-main/
 gstack-main/
 .request-state/
+# 问答管线（ask-on-issue，issue #50）run 瞬时文件：STATUS 契约文件 + 新鲜度笔记/变更摘要
+.ask-state/
 
 # CI 管线瞬时文件（run 步中间产物，绝不入库；残留兜底 WIP commit 靠它防污染，issue #31）
 claude-run.log

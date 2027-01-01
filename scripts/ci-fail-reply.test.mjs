@@ -7,11 +7,13 @@ import { join } from 'node:path';
 import {
   attributeFailure, isTerminalStatus, pickPendingBatches, fmtElapsed, composeBody,
   JOB_TIMEOUT_MINUTES, TIMEOUT_WINDOW_MINUTES, TIME_BUDGET_MINUTES,
+  ASK_JOB_TIMEOUT_MINUTES, ASK_TIMEOUT_WINDOW_MINUTES,
 } from './ci-fail-reply.mjs';
 
 // now = run 开始后正好 TIMEOUT_WINDOW_MINUTES 分钟（硬超时窗口边界）
 const T0 = 1766569200; // 任意 epoch 秒
 const AT_WINDOW = T0 + TIMEOUT_WINDOW_MINUTES * 60;
+const AT_ASK_WINDOW = T0 + ASK_TIMEOUT_WINDOW_MINUTES * 60;
 const ISO = (t) => new Date(t * 1000).toISOString().replace(/\.\d{3}Z$/, 'Z');
 
 test('阈值常量：硬超时窗口低于 job 上限（保守），临期收敛阈值合理', () => {
@@ -288,4 +290,92 @@ test('CLI e2e：--cancel-cause manual → stdout 空 label 一行、正文 ⏸ �
   assert.match(body, /^翻译 run 被手动取消 ⏸ /);
   assert.match(body, /已运行 2h 0m/);
   assert.match(body, /`\/continue`/);
+});
+
+// —— kind=ask（issue #50 仓库问答管线：只读无分支无 checkpoint，90 分钟口径）——
+
+test('ask 常量：问答 job 超时 90 分钟，窗口低于上限保守', () => {
+  assert.equal(ASK_JOB_TIMEOUT_MINUTES, 90);
+  assert.ok(ASK_TIMEOUT_WINDOW_MINUTES < ASK_JOB_TIMEOUT_MINUTES);
+});
+
+test('ask isTerminalStatus：ANSWERED/BLOCKED 终态，done/paused 不认', () => {
+  assert.equal(isTerminalStatus('ask', '', 'ANSWERED'), true);
+  assert.equal(isTerminalStatus('ask', '', 'BLOCKED'), true);
+  assert.equal(isTerminalStatus('ask', '', 'done'), false);
+  assert.equal(isTerminalStatus('ask', '', 'paused:needs-input'), false);
+  assert.equal(isTerminalStatus('ask', '', ''), false);
+});
+
+test('ask 硬超时：90 分钟口径 + 无断点恢复指引（残留兜底说明不出现）', () => {
+  const r = attributeFailure({ kind: 'ask', claudeCode: '', runStarted: ISO(T0), now: AT_ASK_WINDOW + 300 });
+  assert.equal(r.label, 'blocked');
+  assert.equal(r.kind, 'hard-timeout');
+  assert.match(r.reason, /硬超时上限（90 分钟）/);
+  assert.match(r.reason, /仓库问答/);
+  assert.match(r.next, /再次评论你的问题/);
+  assert.doesNotMatch(r.next, /checkpoint|残留兜底|从断点续跑/);
+});
+
+test('ask 429 → quota-blocked + 无断点恢复指引', () => {
+  const r = attributeFailure({ kind: 'ask', claudeCode: '0', claudeStatus: '', logText: 'x\nAPI Error: 429 rate_limit_error\ny' });
+  assert.equal(r.label, 'quota-blocked');
+  assert.match(r.next, /再次在本 issue 评论你的问题/);
+  assert.doesNotMatch(r.next, /checkpoint/);
+});
+
+test('ask 静默退出与终态：STATUS 契约外判静默；ANSWERED 落收尾失败（回答标记口径）', () => {
+  const silent = attributeFailure({ kind: 'ask', claudeCode: '0', claudeStatus: 'running' });
+  assert.equal(silent.label, 'quota-blocked');
+  assert.match(silent.reason, /静默退出/);
+  const fin = attributeFailure({ kind: 'ask', claudeCode: '0', claudeStatus: 'ANSWERED' });
+  assert.equal(fin.kind, 'finalize-failed');
+  assert.match(fin.reason, /ask:base= 标记/);
+  assert.match(fin.next, /再次评论你的问题/);
+  const blocked = attributeFailure({ kind: 'ask', claudeCode: '0', claudeStatus: 'BLOCKED' });
+  assert.equal(blocked.kind, 'finalize-failed'); // 终态仍进收尾失败分支 = 有失败要报
+});
+
+test('ask 取消归因：手动取消 ⏸ 词汇与恢复指引，无残留兜底句', () => {
+  const r = attributeFailure({ kind: 'ask', claudeCode: '', runStarted: ISO(T0), now: T0 + 20 * 60, cancelCause: 'manual' });
+  assert.equal(r.kind, 'cancelled-manual');
+  assert.equal(r.label, '');
+  assert.match(r.reason, /仓库问答进程被中断|手动取消/);
+  assert.match(r.next, /再次在本 issue 评论你的问题/);
+  assert.doesNotMatch(r.next, /残留兜底/);
+});
+
+test('composeBody ask：标题「仓库问答中断 ⛔」，无 checkpoint 不产出上下文块', () => {
+  const a = attributeFailure({ kind: 'ask', claudeCode: '1' });
+  const body = composeBody({ kind: 'ask', a, runUrl: 'https://github.com/o/r/actions/runs/77', logText: 'boom', hasLog: true });
+  assert.match(body, /^仓库问答中断 ⛔ /);
+  assert.doesNotMatch(body, /断点续跑上下文/);
+  assert.match(body, /\[日志\]\(https:\/\/github\.com\/o\/r\/actions\/runs\/77\)/);
+});
+
+test('composeBody ask 取消标题：「仓库问答 run 被手动取消 ⏸」', () => {
+  const a = { kind: 'cancelled-manual', label: '', reason: '原因', next: '下一步' };
+  const body = composeBody({ kind: 'ask', a });
+  assert.match(body, /^仓库问答 run 被手动取消 ⏸ /);
+  assert.doesNotMatch(body, /⛔/);
+});
+
+test('CLI e2e：--kind ask 硬超时场景 stdout=label、正文 90 分钟口径', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'ci-fail-reply-ask-'));
+  const out = join(dir, 'fail-body.md');
+  const stdout = execFileSync(process.execPath, [
+    join(process.cwd(), 'scripts', 'ci-fail-reply.mjs'),
+    '--kind', 'ask',
+    '--claude-code', '',
+    '--claude-status', '',
+    '--run-started', ISO(T0),
+    '--now', String(AT_ASK_WINDOW + 300),
+    '--run-url', 'https://github.com/o/r/actions/runs/321',
+    '--out', out,
+  ], { cwd: dir, encoding: 'utf8' });
+  assert.equal(stdout, 'blocked\n');
+  const body = readFileSync(out, 'utf8');
+  assert.match(body, /硬超时上限（90 分钟）/);
+  assert.match(body, /^仓库问答中断 ⛔ /m);
+  assert.doesNotMatch(body, /断点续跑上下文/);
 });

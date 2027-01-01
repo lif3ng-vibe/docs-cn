@@ -15,6 +15,10 @@ export const TRIGGER_LABELS = ['translate', 'sync', 'design'];
 export const AWAITING_DEPLOY_LABEL = 'awaiting-deploy';
 // request 需求单（repo-request 表单 + request label）归 request-on-issue.yml 管线
 export const REQUEST_LABEL = 'request';
+// 仓库问答单（ask-repo 表单 + ask label）归 ask-on-issue.yml 管线（issue #50）：其触发词 =
+// 任意非命令评论——/continue、/reply 对问答单无意义，落进翻译解析器只会回噪音——
+// 与 request 单同款让路
+export const ASK_LABEL = 'ask';
 const MODES = ['run', 'sync', 'design', 'compare'];
 
 // Windows Git Bash 下 gh CLI 发的 /continue 会被 MSYS 路径转换成 C:/Program Files/Git/continue
@@ -67,6 +71,9 @@ export function route({ event, label = '', comment = '', mode = 'run', title = '
     // request 需求单由 request-on-issue.yml 管线处理（其续跑词是裸 continue/继续）：
     // 防止 /continue 在需求单上误触本管线回「表单解析失败」噪音并误打 blocked label
     if (labels.includes(REQUEST_LABEL)) return skip('request 需求单，由 request-on-issue 管线处理');
+    // ask 问答单由 ask-on-issue.yml 管线处理（其触发词 = 任意非命令评论，issue #50）：
+    // 防止 /continue /reply 在问答单上误触翻译解析器回「表单解析失败」噪音并误打 label
+    if (labels.includes(ASK_LABEL)) return skip('ask 问答单，由 ask-on-issue 管线处理');
   } else if (event !== 'workflow_dispatch') {
     return skip(`未知事件 ${event}`);
   }
