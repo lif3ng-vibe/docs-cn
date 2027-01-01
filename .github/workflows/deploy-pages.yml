@@ -15,7 +15,8 @@ permissions:
   pages: write
   id-token: write
 
-# 同一时间只跑一条部署
+# 同一时间只跑一条部署。保持取消而非排队（issue #46 口径：排队只给 claude 需求/翻译管线）
+# ——部署是幂等重建、最新 push 赢即可，取消旧部署零损失，排队反而白白推迟上线
 concurrency:
   group: pages
   cancel-in-progress: true
