@@ -16,6 +16,7 @@
 | `concepts/`、`decisions/`、`gotchas/`、`procedures/`、`_rules/`、`sessions/`、`log.md` 等 wiki 目录/文件名 | 不译 |
 | token、embedding（键名/取值/参数不译；行文可作「嵌入」） | 不译（行文用「嵌入」） |
 | RRF、TLS、OAuth、OIDC、SSE、stdio、HTTP、JSON、TOML | 不译 |
+| launchd、LaunchAgent、plist、launchctl、Full Disk Access | macOS 专有名不译 |
 | Karpathy-style LLM wiki | 译作「Karpathy 式 LLM wiki」；wiki 一词不译（见下） |
 
 ## 译名（英文 → 中文）
@@ -115,6 +116,51 @@
 | circuit breaker | 熔断器（circuit breaker） |
 | experience pass | 经验环节（experience pass） |
 | harvest | 采收（harvest） |
+| lineage | 谱系（lineage） |
+| post-compaction anchor | 压缩后锚点（post-compaction anchor） |
+| compaction recap | 压缩回顾（compaction recap） |
+| inbox / outbox | 收件箱 / 发件箱（inbox / outbox） |
+| enqueue | 入队（enqueue） |
+| hybrid ranker | 混合排序器（hybrid ranker） |
+| recall trace | 召回轨迹（recall trace） |
+| grant | 授权（grant） |
+| cursor（分页语境） | 游标（cursor） |
+| unified diff | 统一 diff（unified diff） |
+| wire name | 传输名（wire name） |
+| bootstrap | 引导（bootstrap） |
+| service wrapper | 服务包装器（service wrapper） |
+| logon entry | 登录项（logon entry） |
+| job object | 作业对象（job object） |
+| rename-aside | 改名让位（rename-aside） |
+| junction | 目录联接（junction） |
+| fire-and-forget | 即发即忘（fire-and-forget） |
+| dubious ownership | 可疑属主（dubious ownership） |
+| managed launch | 托管启动（managed launch） |
+| relay | 中继（relay） |
+| orchestrator | 编排器（orchestrator） |
+| three-way comparison | 三方比较（three-way comparison） |
+| page family | 页面族（page family） |
+| clean-room | 净室实现（clean-room） |
+| trusted publishing | 受信任发布（trusted publishing） |
+| version skew | 版本偏差（version skew） |
+| receipt | 回执（receipt） |
+| management console | 管理控制台（management console） |
+| web session | Web 会话（web session） |
+| native API key | 原生 API key（native API key） |
+| access mode | 访问模式（access mode） |
+| last-write-wins | 后写胜出（last-write-wins） |
+| choke point | 收口点（choke point） |
+| session-less bridge | 无会话桥（session-less bridge） |
+| thin CLI | 薄 CLI（thin CLI） |
+| ingest key | 摄取键（ingest key） |
+| read-side fallback slot | 读侧回退槽位（read-side fallback slot） |
+| retention sweep | 保留清理（retention sweep） |
+| backpressure | 背压（backpressure） |
+| session-aware bridge | 会话感知桥（session-aware bridge） |
+| abandoned-session sweep | 废弃会话清扫（abandoned-session sweep） |
+| on-start brief | 启动简报（on-start brief） |
+| envelope reserve | 信封预留（envelope reserve） |
+| invocation digest | 调用摘要（invocation digest） |
 
 ## 排版与风格
 

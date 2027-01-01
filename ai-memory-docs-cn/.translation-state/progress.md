@@ -26,7 +26,7 @@
 | B0 | removed 2 页 + astro.config sidebar 清理 + 构建演练 | 2 | ✅ |
 | B1 | updates·入口三件套：README 落地页 + install + mcp-install | 3 | ✅ |
 | B2 | updates·机制大页：ARCHITECTURE + lifecycle-ops + managed-workstreams + marker-file | 4 | ✅ |
-| B3 | updates·中改 10：frontend-api usage windows companion-crates users macos deploy auto-improvement-loop auto-scope https-via-proxy | 10 | ⬜ |
+| B3 | updates·中改 10：frontend-api usage windows companion-crates users macos deploy auto-improvement-loop auto-scope https-via-proxy | 10 | ✅ |
 | B4 | updates·小改 17：admission-webhooks llm-provider-comparison auto-improve-eval-gates issues×4 research×4 design-decisions prior-art managed-harness auto-improve-eval(示例) shell-completions wiki-migrations | 17 | ⬜ |
 | B5 | 新增·使用与功能 14：agent-messaging backup cookbook features llm-providers llm-provider-fallback programmatic-memory session-management self-service-keys sso management-ui temporal typed-edges okf | 14 | ⬜ |
 | B6 | 新增·安全与对比 12：security security-boundaries code-signing-policy comparison competitive-parity support-matrix cross-project-profile use-cases upgrading-to-3.0 MIGRATION-2.0 airgapped-install diagnostics | 12 | ⬜ |
