@@ -1,0 +1,16 @@
+# B9 锚点映射——design-backup-agent-assets.md（B9 新增页翻译，无既有中文版）
+
+行格式：`原英文标题 | 中文标题 | 新锚点`（新锚点 = 中文标题的 github-slugger slug：CJK 保留、拉丁小写、空格转 -、去全角标点；已用项目内 node_modules/github-slugger 按成品页实测提取，标题内行内代码反引号被去除）。
+上游 docs/design-backup-agent-assets.md（235 行英文，段落硬换行）为新增页：H1 `Backup and Restore of AI Agent Assets (Skills, MCP, Plugins)` 落进 frontmatter title「AI 智能体资产的备份与恢复（技能、MCP、插件）」，H1 不在正文重复。结构 = 页首状态粗体段 1 段 + 6 个 ## 节，节间保留上游 4 条 `---` 分节横线（§1 引言段 + 3 项列表；§2 18 行目标矩阵表 + 8 段；§3 1 个 ###（1 段）+ 1 个 ####（1 个 bash 命令清单代码块，`#` 注释已译、命令与旗标不译）；§4 1 句 + 1 个 `manifest.json` JSON 代码块（原样保留不译）；§5 5 项编号（机密脱敏 3 子项、符号链接安全 2 子项、路径穿越防护 5 子项、原子恢复 4 子项、活动内容 1 子项）；§6 3 项编号），全部逐段完整翻译，无跳段、无删行；无 mermaid 图。
+本页自锚链接 0 处。站内出链 0 处；上游外链 3 处保留绝对 URL：`https://dev.opencode.ai/docs/troubleshooting/`（OpenCode 官方排障指南）、`https://moonshotai.github.io/kimi-code/en/configuration/data-locations.html`（Kimi Code CLI 数据布局）、`https://docs.devin.ai/cli/reference/configuration/global-vs-local`（Devin 配置指南）；JSON 内 `$schema` 的 `https://ai-memory.dev/schemas/agent-backup-v1.json` 为代码块内容原样保留。
+术语：智能体资产（agent assets）、外壳（harness）、技能（skill）、插件（plugin）、说明（instructions，Claude Desktop/Copilot 的 instructions 译「说明」）、归档（archive）／清单（manifest）、脱敏（redaction）/净化（sanitized）、恢复（restore）／往返（roundtrip）、dry run（不译）、路径穿越（path traversal）、符号链接（symlink）、原子恢复（atomic restore）、临时文件（tempfile）、尾标（trailer）、白名单（allowlist）、托管（managed）、宿主机（host）、守护进程（daemon）；`ai-memory backup-agents`/`restore-agents`/`--agents`/`--scope`/`-o`/`-i`/`--include-secrets`/`--apply`/`--force`/`install-mcp`/`install-skills`/`install-hooks`/`ai-memory backup`/`ai-memory serve`/`POST /admin/backup` 等 CLI 不译；`memory.sqlite`/`wiki/`/`config.toml`/`install_mcp.rs`/`install_skills.rs`/`install_hooks.rs`/`uninstall.rs`/`agent_backup`/`AgentAssetKind`/`AgentAssetScope`/`AgentBackupEntry`/`AgentBackupManifest`/`BackupAgents(BackupAgentsArgs)`/`RestoreAgents(RestoreAgentsArgs)`/`ai-memory-hooks::sanitizer`/`ai_memory_wiki::write_atomic`/`follow_symlinks(false)`/`credentials/` 等符号与路径不译；`CLAUDE_CONFIG_DIR`/`CODEX_HOME`/`COPILOT_HOME`/`KIMI_CODE_HOME`/`GROK_HOME`/`KIRO_HOME`/`QWEN_HOME`/`HERMES_HOME`/`HERMES_DATA_DIR_SUFFIX`/`MINIMAX_DATA_DIR`/`JUNIE_HOME`/`XDG_CONFIG_HOME`/`LOCALAPPDATA`/`USERPROFILE`/`APPDATA` 等环境变量不译；`~/.claude.json`、`.cursorrules`、`.windsurf` 类全部路径不译；0600、1 MiB、SHA-256、set-id、sticky、ACL、UTF-8、TOML、JSON、tar/tarball、gzip 不译。
+粗体闭合红线核对：状态段「**状态：已实现。** 已交付的命令是……」闭合 ** 后接半角空格再接正文（合法）；§1 列表「**服务器备份：**」「**客户端配置知识：**」「**缺口：**」闭合后接全角冒号（标点，合法）；§2 表格外壳列「**Claude Code / Desktop**」等行尾粗体后无正文（合法）；§5 编号引导粗体（「**机密脱敏：**」「**符号链接安全：**」「**路径穿越防护：**」「**原子恢复：**」「**活动内容：**」）闭合后接全角冒号（合法）；§6 「**`crates/ai-memory-core`**：」「**`crates/ai-memory-cli`**：」「**测试**：」闭合后接全角冒号（合法）；「过滤恢复时**用那个智能体**」等行内强调此页无；无 `**……。**后文` 违规。
+
+## 1. Context and Motivation | 1. 背景与动机 | 1-背景与动机
+## 2. Target Matrix by Agent Harness | 2. 按智能体外壳划分的目标矩阵 | 2-按智能体外壳划分的目标矩阵
+## 3. Architecture & CLI Design | 3. 架构与 CLI 设计 | 3-架构与-cli-设计
+### Dedicated Host CLI Subcommands: `backup-agents` and `restore-agents` | 专用宿主机 CLI 子命令：`backup-agents` 与 `restore-agents` | 专用宿主机-cli-子命令backup-agents-与-restore-agents
+#### CLI Command Specification | CLI 命令规格 | cli-命令规格
+## 4. Archive Manifest Schema (`manifest.json`) | 4. 归档清单 schema（`manifest.json`） | 4-归档清单-schemamanifestjson
+## 5. Security & Invariants | 5. 安全与不变量 | 5-安全与不变量
+## 6. Implementation Map | 6. 实现地图 | 6-实现地图

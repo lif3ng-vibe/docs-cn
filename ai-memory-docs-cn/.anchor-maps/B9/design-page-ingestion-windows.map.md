@@ -1,0 +1,18 @@
+# B9 锚点映射——design-page-ingestion-windows.md（B9 新增页翻译，无既有中文版）
+
+行格式：`原英文标题 | 中文标题 | 新锚点`（新锚点 = 中文标题的 github-slugger slug：CJK 保留、拉丁小写、空格转 -、去全角标点；已用项目内 node_modules/github-slugger 按成品页实测提取，标题内行内代码反引号被去除）。
+上游 docs/design-page-ingestion-windows.md（244 行英文，段落硬换行）为新增页：H1 `Design: Page-grain ingestion windows + version-filtered `as_of` (issue #656)` 落进 frontmatter title「设计：页面粒度摄取窗口与按版本过滤的 `as_of`（issue #656）」，H1 不在正文重复。结构 = 页首状态斜体长段 1 段 + 后续（#776）斜体长段 1 段 + 9 个 ## 节（§1 引言 + 3 项编号；§2 2 段 + 3 行术语表 + 1 个 ###（3 项列表）；§3 引言 + 3 项编号 + 收束段；§4 引言段 + 视图/连接与物化两组优缺点（各 2 项）+ 推荐段 + 收束段；§5 引言 + 3 项长列表；§6 2 段 + 4 项列表 + 收束段；§7 3 项列表；§8 4 项列表；§9 3 项编号），全部逐段完整翻译，无跳段、无删行；上游无 `---` 分节横线、无代码块、无 mermaid 图。
+本页自锚链接 0 处（§N 均为行文编号引用）。站内出链 0 处：`docs/temporal.md` ×3 为上游行内代码指名（沿用现网 research-hindsight.md 口径，不作链接）；`AGENTS.md`、`server.rs`、`reader.rs`、`upsert_page_in_tx` 等均为行内代码。
+术语：摄取窗口（ingestion window）／摄取时间（ingestion time）、有效时间（valid time）／世界时间（world time）、双时态精简版（bi-temporal-lite）、页面粒度（page grain）／链接粒度（link grain）、取代（supersede/supersession）、退役（retire）／退役而无后继（retire without successor）、墓碑（tombstone）／衰减墓碑、遗忘清扫（forget sweep）、墓园合并（graveyard merge）、清除-重生成（purge-regenerate）、视窗关闭（window close）、可走索引（sargable）、覆盖索引（covering index）、自连接（self-join）、腿（leg，FTS 腿/实体腿）、裸回退（bare fallback）、裸观察回退（raw-observation fallback）、时间旅行（time travel）、改写盲区（paraphrase blindness）、审计模式（audit mode）、检查点（checkpoint）、校验和（checksum）、备份门（backup gate）、回滚（rollback）、幂等（idempotent）、表驱动（table-driven）、对照（control）、夹具；`valid_from`/`valid_to`/`superseded_at`/`supersedes`/`created_at`/`is_latest`/`entity_page_links`/`idx_pages_validity`/`pages_fts`/`pages_fts_*`/`as_of`/`streams_active`/`not_expired`/`true_from`/`true_until`/`PageAuthority`/`ops::backfill_page_windows`/`Store::open`/`migrations::run`/`ALTER TABLE pages ADD COLUMN`/`COALESCE(updated_at)`/`TRUNCATE`/`valid_from <= T AND (valid_to IS NULL OR valid_to > T)`/`superseded → 0.65`/`historical → 0.80`/`is_latest = 1`/`entities:`/`tags:`/`postgres → sqlite → postgres`/`[Unreleased]`/`### Added`/`(#656)` 等符号与谓词不译；V03/V56/V58/V62、#656/#776/#1443/#633、2.0 第 4 项、v2.1.0/v2.2.1/2.2.0、`release/2.1`/`release/2.2`、Phase A/Phase B、cut（截止）、OKF、RRF、FTS/FTS5/BM25、TTL、Graphiti、refinery、CHANGELOG、minor、Linux CI 不译。
+粗体闭合红线核对：两段斜体状态段内无行内粗体（仅斜体包整段，合法）；§2 「**摄取时间（ingestion time）**：」闭合后接全角冒号（标点，合法）；「**摄取窗口（页面粒度）**」「**摄取窗口（链接粒度）**」「**valid time／世界时间**」为表格首列粗体、行尾无后文（合法）；「**`valid_to` 而不是 `superseded_at`**，」闭合后接全角逗号（合法）；§3 「**取代**：」「**退役而无后继**：」「**开启**：」闭合后接全角冒号（合法）；§4 「**视图/连接。**」「**物化（`ALTER TABLE pages ADD COLUMN valid_from/valid_to` + 索引 + 一次性回填）。**」「**推荐：物化。**」独立成段或闭合后无紧跟文字（合法）；「**仍在 `as_of` 之外：**」「**默认路径不变：**」闭合后接空格（合法）；§7 「**Phase B（世界时间 frontmatter `true_from`/`true_until` + 置信度）** 」闭合后接空格（合法）、「**默认路径的排名变更。** 」闭合后空格（合法）、「**不做任何默认路径的排名变更**；」闭合后接全角分号（合法）；§8 「经实体流**与**经按版本过滤 FTS」闭合前后均为汉字（合法）；无 `**……。**后文` 违规。
+
+## 1. The problem, and why entity-link windows are not enough | 1. 问题，以及实体链接窗口为什么不够 | 1-问题以及实体链接窗口为什么不够
+## 2. Vocabulary: this is ingestion time, not valid time | 2. 词汇表：这是摄取时间，不是有效时间 | 2-词汇表这是摄取时间不是有效时间
+### Column names: `valid_from` / `valid_to` | 列名：`valid_from` / `valid_to` | 列名valid_from--valid_to
+## 3. The window end: supersede, retire, or open | 3. 窗口终点：取代、退役或开启 | 3-窗口终点取代退役或开启
+## 4. Materialized columns vs. a view/join | 4. 物化列对照视图/连接 | 4-物化列对照视图连接
+## 5. Migration: backup-gated, and stated plainly | 5. 迁移：备份门控，并且明说 | 5-迁移备份门控并且明说
+## 6. `as_of` gains version-filtered FTS: the explicit reversal | 6. `as_of` 获得按版本过滤的 FTS：显式的反转 | 6-as_of-获得按版本过滤的-fts显式的反转
+## 7. Explicitly out of Phase A | 7. 明确在 Phase A 之外 | 7-明确在-phase-a-之外
+## 8. Acceptance for the implementation PR (Phase A only) | 8. 实现 PR 的验收（仅 Phase A） | 8-实现-pr-的验收仅-phase-a
+## 9. Questions resolved during implementation | 9. 实现期间解决的问题 | 9-实现期间解决的问题

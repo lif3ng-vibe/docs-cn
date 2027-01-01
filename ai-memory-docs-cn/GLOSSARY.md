@@ -213,6 +213,25 @@
 | live descriptor | 活跃描述符（live descriptor） |
 | connectors | 连接器（connectors） |
 | tray | 托盘（tray） |
+| primitives | 原语（primitives） |
+| soft fill / soft tier | 衬底填充 / 衬底层 |
+| vivid | 鲜明（vivid） |
+| capture-to-recall rule | 捕获到召回分隔线 |
+| spill ceiling | 溢出上限（spill ceiling） |
+| kicker | kicker（不译，版式术语） |
+| flake | 抖动（flake） |
+| entrenchment | 固化（entrenchment） |
+| keep-token | 保留 token（keep-token） |
+| copy-on-write | 写时复制（copy-on-write） |
+| fail safe | 失效安全（fail safe） |
+| verbatim residue | 逐字残留（verbatim residue） |
+| extractive | 抽取式（extractive） |
+| launcher | 启动器（launcher） |
+| allowlist | 允许清单（allowlist） |
+| coverage-first | 覆盖优先（coverage-first） |
+| branded type | 品牌化类型（branded type） |
+| directory index | 目录索引（directory index） |
+| spike | 探针（spike） |
 | reviewer（auto-improve 语境） | 评审器（reviewer） |
 | judge（评测语境） | 评审器（judge） |
 | source of truth | 事实来源（source of truth） |
