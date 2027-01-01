@@ -133,6 +133,23 @@ export default defineConfig({
 					],
 				},
 				{
+					label: '设计提案',
+					items: [
+						{ label: '分层 L0/L1/L2 SessionStart 简报', slug: 'design-tiered-session-brief' },
+						{ label: '市场插件（#1166）', slug: 'design-marketplace-plugins' },
+						{ label: '客户端 SDK（#1165）', slug: 'design-client-sdk' },
+						{ label: '整编提示词的逐字残留（#1215）', slug: 'design-verbatim-residue' },
+						{ label: '文件路径索引（#1843）', slug: 'design-file-path-index' },
+						{ label: '更安全的 --yolo 与 ai-jail', slug: 'design-yolo-safety-ai-jail' },
+						{ label: '记忆老化', slug: 'design-memory-aging' },
+						{ label: 'Windows 快速测试回路', slug: 'design-windows-ci' },
+						{ label: '消息上的决策请求与回复（#1281）', slug: 'design-message-decisions' },
+						{ label: '按项目授权（#708）', slug: 'design-per-project-authz' },
+						{ label: '跨项目画像设计', slug: 'design-cross-project-profile' },
+						{ label: '启动时回填', slug: 'design-boot-backfill' },
+					],
+				},
+				{
 					label: '托管工作流',
 					items: [
 						{ label: '托管跨外壳工作流', slug: 'managed-workstreams' },
