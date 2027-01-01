@@ -11,7 +11,7 @@ source: "https://www.aihero.dev/ai-coding-dictionary/human-in-the-loop"
 
 有些工作天然在回路里，因为你的反应就是输入。[追问](/terms/grilling)只有你在场回答问题才成立；[原型](/terms/prototyping)只有你在场对产物作出反应才成立。
 
-留在回路花的是你的注意力，而那是稀缺资源。与 agent 协作变好的一部分，就是把更多工作安全地移出回路——用计划、[自动化检查](/terms/automated-check)、和收尾时的一次[人工评审](/terms/human-review)，代替全程监督。
+留在回路花的是你的注意力，而那是稀缺资源。与 agent 协作变好的一部分，就是把更多工作安全地移出回路——用计划、[自动化检查](/terms/automated-check)、和收尾时的一次[人工评审](/terms/human-review)，代替全程监督。[软件工厂](/terms/software-factory)更进一层：会话由触发器启动，连启动工作都不需要你。
 
 用法：
 

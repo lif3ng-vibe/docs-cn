@@ -49,8 +49,8 @@ source: "https://www.aihero.dev/ai-coding-dictionary"
 
 ### Section 6 — 记忆与转向（Memory and Steering）
 
-[Memory system](/terms/memory-system) · [AGENTS.md](/terms/agents-md) · [Progressive disclosure](/terms/progressive-disclosure) · [Context pointer](/terms/context-pointer) · [Skill](/terms/skill) · [Subagent](/terms/subagent)
+[Memory system](/terms/memory-system) · [AGENTS.md](/terms/agents-md) · [Progressive disclosure](/terms/progressive-disclosure) · [Context pointer](/terms/context-pointer) · [Skill](/terms/skill) · [Subagent](/terms/subagent) · [Home Repo](/terms/home-repo)
 
 ### Section 7 — 工作模式（Patterns of Work）
 
-[Human-in-the-loop](/terms/human-in-the-loop) · [AFK](/terms/afk) · [Automated check](/terms/automated-check) · [Automated review](/terms/automated-review) · [Human review](/terms/human-review) · [Vibe coding](/terms/vibe-coding) · [Design concept](/terms/design-concept) · [Grilling](/terms/grilling) · [Prototyping](/terms/prototyping) · [DX](/terms/dx) · [AX](/terms/ax)
+[Human-in-the-loop](/terms/human-in-the-loop) · [AFK](/terms/afk) · [Automated check](/terms/automated-check) · [Automated review](/terms/automated-review) · [Human review](/terms/human-review) · [Vibe coding](/terms/vibe-coding) · [Design concept](/terms/design-concept) · [Grilling](/terms/grilling) · [Prototyping](/terms/prototyping) · [DX](/terms/dx) · [AX](/terms/ax) · [Software factory](/terms/software-factory) · [Dark factory](/terms/dark-factory)

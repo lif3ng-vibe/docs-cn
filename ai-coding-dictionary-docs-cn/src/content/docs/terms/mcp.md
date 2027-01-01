@@ -3,7 +3,7 @@ title: "MCP（模型上下文协议）"
 source: "https://www.aihero.dev/ai-coding-dictionary/mcp"
 ---
 
-**Model Context Protocol（模型上下文协议）。**把外部工具服务器插进[harness](/terms/harness)的协议——[agent](/terms/agent)借此获得 harness 自带之外的[工具](/terms/tool)。agent 从不"调用 MCP"；它调用一个工具，而 harness 恰好是从一个 MCP 服务器拿到那个工具的。协议也暴露资源（只读数据）和提示（可复用模板），但工具供给是主要用途。
+**Model Context Protocol（模型上下文协议）**。把外部工具服务器插进[harness](/terms/harness)的协议——[agent](/terms/agent)借此获得 harness 自带之外的[工具](/terms/tool)。agent 从不"调用 MCP"；它调用一个工具，而 harness 恰好是从一个 MCP 服务器拿到那个工具的。协议也暴露资源（只读数据）和提示（可复用模板），但工具供给是主要用途。
 
 协议解决的是集成问题。没有标准的话，每个 harness 都要自己的 Linear 集成、自己的 Slack 集成、自己的数据库集成——各自编写、各自维护。有了 MCP，集成一次写成一个服务器，任何兼容 MCP 的 harness 都能用。harness 连上服务器，服务器报出它提供哪些工具，这些工具就和内置工具一起对 agent 可用。
 

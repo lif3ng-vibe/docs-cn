@@ -12,7 +12,7 @@
 | Matt Pocock Skills | `mattpocock-skills-docs-cn/` | https://www.aihero.dev/skills | https://github.com/mattpocock/skills（增量同步 2027-01-01） | 2027-01-01 |
 | Agency Agents | `agency-agents-docs-cn/` | 无（仓库即源） | https://github.com/msitarzewski/agency-agents（快照 `fd23acf`） | 2026-10-08 |
 | Agency Agents (EN) | `agency-agents-docs-en/` | 无（仓库即源，对照 origin 侧） | https://github.com/msitarzewski/agency-agents（快照 `fd23acf`） | 2026-10-08 |
-| AI 编码词典 | `ai-coding-dictionary-docs-cn/` | https://www.aihero.dev/ai-coding-dictionary | https://github.com/mattpocock/dictionary-of-ai-coding | 2026-08-20 |
+| AI 编码词典 | `ai-coding-dictionary-docs-cn/` | https://www.aihero.dev/ai-coding-dictionary | https://github.com/mattpocock/dictionary-of-ai-coding（增量同步 2027-01-01） | 2027-01-01 |
 | ai-memory | `ai-memory-docs-cn/` | 无（仓库即源） | https://github.com/akitaonrails/ai-memory | 2026-08-21 |
 | ai-memory (EN) | `ai-memory-docs-en/` | 无（仓库即源） | https://github.com/akitaonrails/ai-memory | 2026-08-25 |
 | Nimbus | `nimbus-docs-cn/` | https://nimbus-docs.com | https://github.com/cloudflare/nimbus | 2026-09-28 |

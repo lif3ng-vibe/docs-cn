@@ -3,7 +3,7 @@ title: "Agent mode（智能体模式）"
 source: "https://www.aihero.dev/ai-coding-dictionary/agent-mode"
 ---
 
-一组塑造[agent](/terms/agent)运行时表现的预设——把一个[权限模式](/terms/permission-mode)和注入[系统提示词](/terms/system-prompt)的行为指令捆在一起。例子：危险调用时询问的默认模式、阻止编辑并把 agent 引向调研的**计划模式（plan mode）**、自动批准编辑的**接受编辑（accept-edits）**模式、自动批准一切的**绕过权限（bypass permissions）**模式（俗称 **YOLO 模式**）。可以[会话](/terms/session)中途切换。
+一组塑造[agent](/terms/agent)运行时表现的预设——把一个[权限模式](/terms/permission-mode)和注入[系统提示词](/terms/system-prompt)的行为指令捆在一起。例子：危险调用时询问的默认模式、阻止编辑并把 agent 引向调研的**计划模式（plan mode）**、自动批准编辑的**接受编辑**（accept-edits）模式、自动批准一切的**绕过权限**（bypass permissions）模式（俗称 **YOLO 模式**）。可以[会话](/terms/session)中途切换。
 
 这个捆绑正是模式区别于裸权限设置的地方。权限模式只是一道闸门：它决定哪些[工具调用](/terms/tool-call)放行。光有闸门会得到一个想编辑却不能的 agent——它提议写入、被拦、再试别的路。注入的指令把"想"拿掉：计划模式不只是拦编辑，它告诉 agent 自己处在规划阶段，于是它去读、去问、去提议，而不是顶着闸门较劲。闸门和转向指向同一个方向。
 
