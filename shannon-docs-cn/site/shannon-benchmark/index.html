@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+
+<script nonce="YOoNAhp3t0CAdlMeZXv1ACAX">
+(function(){
+  if (window.__kgEmbed) return;
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){window.dataLayer.push(arguments);}
+  gtag('consent', 'default', {
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    analytics_storage: 'denied',
+    functionality_storage: 'granted',
+    security_storage: 'granted',
+    wait_for_update: 500
+  });
+})();
+</script>
+
+<script nonce="YOoNAhp3t0CAdlMeZXv1ACAX">
+window.dataLayer = window.dataLayer || [];
+window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+(function() {
+  var loaded = false;
+  function loadGTM() {
+    if (loaded) return; loaded = true;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-5V39ZK9V';
+    document.head.appendChild(s);
+  }
+  var schedule = function() {
+    (window.requestIdleCallback || function(cb){ setTimeout(cb, 1500); })(loadGTM, {timeout: 3000});
+  };
+  if (document.readyState === 'complete') schedule();
+  else window.addEventListener('load', schedule);
+})();
+</script>
+
+
+<link rel="stylesheet" href="/docs-cn/shannon/public/vendor/cookieconsent/cookieconsent.css">
+<link rel="stylesheet" href="/docs-cn/shannon/public/cookie-consent.css?v=4">
+<script defer src="/docs-cn/shannon/public/vendor/cookieconsent/cookieconsent.umd.js" nonce="YOoNAhp3t0CAdlMeZXv1ACAX"></script>
+<script defer src="/docs-cn/shannon/public/cookie-consent.js?v=3" nonce="YOoNAhp3t0CAdlMeZXv1ACAX"></script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Photoview 上的 Shannon 对阵 Aikido 与 XBOW（汉化版）| Keygraph</title>
+<meta name="description" content="Shannon 3.0 对阵来自 Doyensec 的 Aikido 与 XBOW 研究的 Photoview 2.4.0 目标：每次运行都抓住了严重 SQL 注入，最便宜的一次只花 $6.10。" />
+<link rel="canonical" href="https://keygraph.io/shannon-benchmark" />
+<meta name="robots" content="index, follow" />
+<meta property="og:title" content="Photoview 上的 Shannon 对阵 Aikido 与 XBOW | Keygraph" />
+<meta property="og:description" content="Shannon 3.0 对阵来自 Doyensec 的 Aikido 与 XBOW 研究的 Photoview 2.4.0 目标：每次运行都抓住了严重 SQL 注入，最便宜的一次只花 $6.10。" />
+<meta property="og:url" content="https://keygraph.io/shannon-benchmark" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Keygraph" />
+<meta property="og:image" content="https://keygraph.io/public/og-image.png" />
+<meta property="article:published_time" content="2026-09-02" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Photoview 上的 Shannon 对阵 Aikido 与 XBOW | Keygraph" />
+<meta name="twitter:description" content="Shannon 3.0 对阵来自 Doyensec 的 Aikido 与 XBOW 研究的 Photoview 2.4.0 目标：每次运行都抓住了严重 SQL 注入，最便宜的一次只花 $6.10。" />
+<meta name="twitter:image" content="https://keygraph.io/public/og-image.png" />
+<script type="application/ld+json" nonce="YOoNAhp3t0CAdlMeZXv1ACAX">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://keygraph.io/#organization",
+      "name": "Keygraph",
+      "legalName": "Keygraph, Inc.",
+      "url": "https://keygraph.io",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://keygraph.io/public/keygraph-wordmark.png",
+        "contentUrl": "https://keygraph.io/public/keygraph-wordmark.png",
+        "width": 1200,
+        "height": 300
+      },
+      "sameAs": ["https://github.com/KeygraphHQ"]
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://keygraph.io/shannon-benchmark#article",
+      "headline": "Shannon 3.0 against Aikido and XBOW: the Photoview 2.4.0 benchmark",
+      "description": "Keygraph ran Shannon 3.0 with three models against the Photoview 2.4.0 deployment from Doyensec's Aikido-sponsored study comparing Aikido and XBOW. All three runs caught the critical pre-auth SQL injection; the cheapest cost $6.10 in model tokens, and the Claude Opus 5 run found 23 verified issues for $115.",
+      "datePublished": "2026-09-02",
+      "inLanguage": "en",
+      "url": "https://keygraph.io/shannon-benchmark",
+      "mainEntityOfPage": "https://keygraph.io/shannon-benchmark",
+      "image": "https://keygraph.io/public/og-image.png",
+      "author": { "@id": "https://keygraph.io/#organization" },
+      "publisher": { "@id": "https://keygraph.io/#organization" },
+      "about": {
+        "@type": "SoftwareApplication",
+        "@id": "https://keygraph.io/open-source#shannon",
+        "name": "Shannon",
+        "description": "Keygraph's open-source AI pentester.",
+        "applicationCategory": "SecurityApplication",
+        "url": "https://keygraph.io/open-source",
+        "license": "https://www.gnu.org/licenses/agpl-3.0.html",
+        "downloadUrl": "https://github.com/KeygraphHQ/shannon",
+        "creator": { "@id": "https://keygraph.io/#organization" }
+      },
+      "mentions": [
+        { "@type": "Organization", "name": "Doyensec" },
+        { "@type": "Organization", "name": "Aikido" },
+        { "@type": "Organization", "name": "XBOW" }
+      ],
+      "citation": "https://blog.doyensec.com/2026/05/27/aikido-xbow.html",
+      "isBasedOn": "https://github.com/KeygraphHQ/shannon/blob/main/docs/shannon-xbow-aikido-benchmark.md"
+    }
+  ]
+}
+</script>
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#121110" />
+<link rel="icon" href="public/favicon-k.ico?v=3" type="image/x-icon" sizes="16x16 32x32 48x48" />
+<link rel="icon" href="public/favicon-k.svg?v=3" type="image/svg+xml" sizes="any" />
+<link rel="apple-touch-icon" href="public/web-app-manifest-512x512.png?v=5" />
+<link rel="manifest" href="public/site.webmanifest?v=5" />
+<link rel="preconnect" href="https://use.typekit.net" crossorigin>
+
+<link rel="stylesheet" href="https://use.typekit.net/myc4max.css">
+<link rel="stylesheet" href="/docs-cn/shannon/public/site.css?v=1">
+<style>
+  main.cf-dark {
+    position: relative; isolation: isolate; background: var(--ground);
+    --bg: var(--ground); --bg-alt: var(--panel); --paper: var(--panel); --white: var(--ramp-11);
+    --ink: var(--ramp-10); --text: var(--ramp-10); --text-sec: var(--ramp-7); --text-tri: var(--ramp-6);
+    --border: var(--hud-line); --border-lt: var(--hud-hair); --accent: var(--yellow);
+    color: var(--text);
+  }
+  main.cf-dark::before {
+    content: ""; position: absolute; inset: 0; z-index: -2; pointer-events: none;
+    left: 50%; transform: translateX(-50%); width: 100vw;
+  }
+  main.cf-dark::after {
+    content: ""; position: absolute; z-index: -1; pointer-events: none;
+    top: 0; bottom: 0; left: 50%; transform: translateX(-50%);
+    width: min(calc(var(--container) + 2px), 100%);
+    border-left: 1px solid var(--hud-hair);
+    border-right: 1px solid var(--hud-hair);
+  }
+  @media (max-width: 1300px) { main.cf-dark::after { display: none; } }
+  main.cf-dark > .nav-mobile-menu {
+    --bg: var(--ground); --bg-alt: var(--panel); --paper: var(--panel); --white: var(--ramp-11);
+    --ink: var(--ramp-10); --text: var(--ramp-10); --text-sec: var(--ramp-7); --text-tri: var(--ramp-6);
+    --border: var(--hud-line); --border-lt: var(--hud-hair); --accent: var(--yellow);
+    color: var(--text);
+  }
+  main.cf-dark .btn-primary {
+    background: var(--btn-bg); border-color: var(--btn-bg);
+    color: var(--btn-ink); box-shadow: none;
+  }
+  main.cf-dark .btn-primary:hover {
+    background: var(--btn-bg-hover); border-color: var(--btn-bg-hover); color: var(--btn-ink);
+  }
+  main.cf-dark ~ footer {
+    position: relative; background: var(--ground);
+    --bg: var(--ground); --bg-alt: var(--panel); --paper: var(--panel); --white: var(--ramp-11);
+    --ink: var(--ramp-10); --text: var(--ramp-10); --text-sec: var(--ramp-7); --text-tri: var(--ramp-6);
+    --border: var(--hud-line); --border-lt: var(--hud-hair); --accent: var(--yellow);
+    color: var(--text);
+  }
+  main.cf-dark [style*="background:var(--white)"] { background: var(--bg-alt) !important; }
+  html { overflow-x: hidden; }
+  main.cf-dark::after { display: block; border-left: 1px solid var(--hud-hair);
+    border-right: 1px solid var(--hud-hair);
+    width: min(calc(100% - var(--frame-inset) * 2), var(--frame-max)); }
+  @media (max-width: 1300px) { main.cf-dark::after { display: block; } }
+  .p2-hero-plate { position: absolute; inset: 84px var(--gutter) 26px; z-index: 0;
+    border-radius: 26px; overflow: hidden; pointer-events: none; }
+  .p2-cta-row { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+  .p2-cells { position: relative; display: grid; grid-template-columns: minmax(0, 1fr);
+    border-top: 1px solid var(--hud-hair); border-left: 1px solid var(--hud-hair); }
+  .bm-setup-side:hover :is(.ca-ic.ca-acc, .ca-ok-ic) { stroke: var(--accent-text); color: var(--accent-text); }
+  .bm-check { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  .bm-check th, .bm-check td { padding: 16px 8px; border: 0;
+    border-bottom: 1px solid var(--hud-hair); text-align: center; vertical-align: middle;
+    font-family: var(--sans); font-size: 14.5px; font-weight: 400; line-height: 1.45;
+    letter-spacing: 0; text-transform: none; color: var(--text); }
+  .bm-check thead th { padding-top: 18px; padding-bottom: 18px; font-size: 13.5px;
+    color: var(--text-sec); }
+  .bm-check th:first-child { width: 40%; text-align: left; padding-left: 32px; padding-right: 16px; }
+  .bm-check thead th:nth-child(2) { width: 14%; }
+  .bm-check th:last-child, .bm-check td:last-child { padding-right: 24px; }
+  .bm-check tfoot th, .bm-check tfoot td { border-bottom: 0; }
+  .bm-vuln { display: block; }
+  .bm-vuln code { font-family: var(--code); font-size: 12.5px; color: var(--light); }
+  .bm-check tfoot th, .bm-check tfoot td { font-weight: 600; padding-top: 20px; padding-bottom: 22px; }
+  .bm-ens-pips { display: flex; gap: 4px; }
+  .bm-ens-pips span { display: block; width: 16px; height: 16px; box-sizing: border-box;
+    border-radius: 3px; border: 1px dashed var(--mk-empty); }
+  .bm-ens-pips span.is-on { border: 0; background: var(--mk-sh);
+    transition: background-color 0.25s ease; }
+  .p2-final { padding: 0 0 26px; }
+  .p2-plate { position: relative; overflow: hidden; border-radius: 26px;
+    margin: 0 var(--gutter); padding: 92px var(--gutter) 96px; text-align: center; }
+  .p2-plate > * { position: relative; z-index: 1; }
+  .p2-plate h2 { font-family: var(--sans); font-size: clamp(30px, 4.2vw, 52px);
+    font-weight: 700; letter-spacing: -0.03em; line-height: 1.05;
+    margin: 0 auto 18px; max-width: 880px; }
+  .p2-plate p { font-size: 17px; line-height: 1.55; margin: 0 auto 32px; max-width: 560px; }
+  @media (max-width: 760px) {
+    .bm-check thead { position: absolute; width: 1px; height: 1px; overflow: hidden;
+      clip: rect(0 0 0 0); clip-path: inset(50%); }
+    .bm-check, .bm-check tbody, .bm-check tfoot { display: block; }
+    .bm-check tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px 8px; padding: 22px 22px; border-bottom: 1px solid var(--hud-hair); }
+    .bm-check tfoot tr { border-bottom: 0; }
+    .bm-check th, .bm-check td { display: block; padding: 0 !important; border: 0;
+      text-align: left; width: auto !important; }
+    .bm-check th[scope="row"] { grid-column: 1 / -1; }
+    .bm-check td[data-label]:not(.bm-cvss) { display: flex; flex-direction: column;
+      justify-content: flex-end; }
+    .bm-check td[data-label]:not(.bm-cvss)::before { content: attr(data-label); display: block;
+      margin-bottom: 6px; font-size: 11.5px; line-height: 1.3; color: var(--text-tri); }
+  }
+  @media (max-width: 700px) {
+    .p2-hero-plate { inset: 76px var(--gutter) 18px; border-radius: 20px; }
+    .p2-final { padding-bottom: 18px; }
+    .p2-plate { padding: 64px var(--gutter) 68px; border-radius: 20px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: .01ms !important; }
+  }
+</style>
+
+<link rel="stylesheet" href="/docs-cn/shannon/public/hero-ideas.css?v=23">
+<link rel="stylesheet" href="/docs-cn/shannon/public/scenes/shannon-benchmark.css?v=5">
+<link rel="stylesheet" href="/docs-cn/shannon/public/scenes/art.css?v=3">
+<link rel="stylesheet" href="/docs-cn/shannon/public/scenes/page.css?v=10"><link rel="stylesheet" href="/docs-cn/shannon/public/scenes/page-shannon-benchmark.css?v=7">
+<link rel="stylesheet" href="/docs-cn/shannon/public/scenes/footer.css?v=21">
+<link rel="stylesheet" href="/docs-cn/shannon/public/scenes/menu.css?v=5">
+<link rel="stylesheet" href="/docs-cn/shannon/public/theme.css?v=4">
+<script src="/docs-cn/shannon/public/theme.js?v=5" nonce="YOoNAhp3t0CAdlMeZXv1ACAX"></script>
+</head>
+<body>
+<a class="kg-skip-link" href="#main-content">跳到正文</a>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5V39ZK9V"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+
+<script nonce="YOoNAhp3t0CAdlMeZXv1ACAX">
+(function () {
+  var bar = document.getElementById('announce-bar');
+  if (!bar) return;
+  var root = document.documentElement;
+  var KEY = 'kg-announce-dismissed';
+
+  function close() {
+    bar.remove();
+    root.style.setProperty('--banner-h', '0px');
+    root.classList.add('kg-banner-gone');
+  }
+
+  /* Runs inline, before the rest of the document parses, so a bar the reader
+     already dismissed never gets a frame on screen. */
+  var seen = false;
+  try { seen = localStorage.getItem(KEY) === '1'; } catch (e) {}
+  if (seen) { close(); return; }
+
+  function setH() { root.style.setProperty('--banner-h', bar.offsetHeight + 'px'); }
+  setH();
+  window.addEventListener('resize', setH, { passive: true });
+  window.addEventListener('load', setH);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(setH);
+
+  bar.querySelector('.announce-close').addEventListener('click', function () {
+    try { localStorage.setItem(KEY, '1'); } catch (e) {}
+    close();
+    document.querySelector('#main-nav .nav-logo')?.focus({ preventScroll: true });
+  });
+
+  /* The bar scrolls away with the page; flag when it has so the fixed chrome
+     can close the gap it was holding open. */
+  function onScroll() {
+    root.classList.toggle('kg-banner-gone', window.scrollY > bar.offsetHeight);
+  }
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+})();
+
+/* The outro's only remaining job is measuring where the wordmark's ink starts,
+   so the gradient can begin exactly there. The reveal itself is pure layout --
+   a pinned panel behind an opaque page -- and needs no scroll handler. */
+(function () {
+  var outro = document.getElementById('p2-outro');
+  if (!outro) return;
+  var mark = outro.querySelector('.p2-outro-mark');
+  if (!mark) return;
+
+  /* Geist sets its ink top 0.145em below the line box top (baseline at 0.855em
+     less a 0.710em cap rise), and the line box is what getBoundingClientRect
+     reports -- so the gradient would begin high by that much without it. */
+  function measure() {
+    var pr = outro.getBoundingClientRect();
+    var mr = mark.getBoundingClientRect();
+    if (!pr.height) return;
+    var fs = parseFloat(getComputedStyle(mark).fontSize) || 0;
+    var inkTop = (mr.top - pr.top) + 0.145 * fs;
+    outro.style.setProperty('--mark-ink-top',
+      Math.max(0, Math.min(100, inkTop / pr.height * 100)).toFixed(2) + '%');
+  }
+
+  measure();
+  window.addEventListener('resize', measure, { passive: true });
+  window.addEventListener('load', measure);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+})();
+</script>
+
+<nav id="main-nav">
+  <div class="nav-inner">
+    <div class="nav-left">
+      <a href="/docs-cn/shannon/" class="nav-logo"><img src="/docs-cn/shannon/public/keygraph-logo.svg?v=1" alt="Keygraph" width="109" height="26"></a>
+    </div>
+    <div class="nav-links">
+      <div class="nav-dropdown-wrap nav-mega" id="platform-dropdown">
+        <button class="nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false">平台<svg class="nav-chev" aria-hidden="true" viewBox="0 0 24 24"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><path d="M6 9L12 15L18 9"/></g></svg>
+        </button>
+        <div class="nav-dropdown nav-mega-panel nm">
+            <div class="nm-col">
+              <div class="nm-h">平台</div>
+              <a class="nm-i" href="/docs-cn/shannon/agentic-whitebox-pentester"><b>白盒渗透测试</b><span>先读你的代码，再对应用实施利用</span></a>
+              <a class="nm-i" href="/docs-cn/shannon/agentic-blackbox-pentester"><b>黑盒渗透测试</b><span>从外部攻击你的应用</span></a>
+              <a class="nm-i" href="/docs-cn/shannon/agentic-sast"><b>智能体 SAST</b><span>数据流发现项，含敏感信息</span></a>
+              <a class="nm-i" href="/docs-cn/shannon/sca"><b>SCA</b><span>显示你的代码会触达哪些 CVE</span></a>
+            </div>
+            <div class="nm-col">
+              <div class="nm-h">工具</div>
+              <a class="nm-i" href="/docs-cn/shannon/security-scanner"><b>安全扫描器</b><span>免费 React 与 Next.js 扫描（beta 中）</span></a>
+              <a class="nm-i" href="/docs-cn/shannon/cve-mcp"><b>CVE MCP Server</b><span>在你的 AI 助手里检查依赖</span></a>
+              <div class="nm-h">服务</div>
+              <a class="nm-i" href="/docs-cn/shannon/attestation"><b>出证服务</b><span>审计用签名渗透测试报告</span></a>
+            </div>
+            <a class="nm-oss" href="/docs-cn/shannon/open-source"><canvas aria-hidden="true"></canvas><b>Shannon 开源版</b><span>开源白盒 AI 渗透测试工具</span><span data-stars>GitHub 上 54k+ star</span></a>
+        </div>
+      </div>
+      <div class="nav-dropdown-wrap nav-mega" id="resources-dropdown">
+        <button class="nav-dropdown-trigger active" aria-haspopup="true" aria-expanded="false">资源<svg class="nav-chev" aria-hidden="true" viewBox="0 0 24 24"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><path d="M6 9L12 15L18 9"/></g></svg>
+        </button>
+        <div class="nav-dropdown nav-mega-panel nm">
+            <div class="nm-col">
+              <div class="nm-h">资源</div>
+              <a class="nm-i" href="/docs-cn/shannon/blog"><b>博客</b><span>工程与安全写作</span></a>
+              <a class="nm-i" href="/docs-cn/shannon/docs/"><b>Shannon 文档</b><span>安装、配置与运行</span></a>
+              <a class="nm-i" href="/docs-cn/shannon/shannon-benchmark"><b>Shannon 基准测试</b><span>Shannon 3.0 对阵 Aikido 与 XBOW</span></a>
+              <a class="nm-i" href="/docs-cn/shannon/integrations"><b>集成</b><span>源码托管、SSO、工单与 AI</span></a>
+            </div>
+            <div class="nm-col">
+              <div class="nm-h">对比</div>
+              <a class="nm-i" href="/docs-cn/shannon/keygraph-vs-xbow"><b>对比 XBOW</b><span>一次还能闭环的渗透测试</span></a>
+              <a class="nm-i" href="/docs-cn/shannon/keygraph-vs-semgrep"><b>对比 Semgrep</b><span>用漏洞利用取代模式规则</span></a>
+              <a class="nm-i" href="/docs-cn/shannon/keygraph-vs-github-advanced-security"><b>对比 GitHub Advanced Security</b><span>用已验证的漏洞利用取代告警</span></a>
+              <a class="nm-i" href="/docs-cn/shannon/keygraph-vs-sonarqube"><b>对比 SonarQube</b><span>SAST 规则 vs 已验证漏洞利用</span></a>
+            </div>
+        </div>
+      </div>
+      <div class="nav-dropdown-wrap nav-mega" id="company-dropdown">
+        <button class="nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false">公司<svg class="nav-chev" aria-hidden="true" viewBox="0 0 24 24"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><path d="M6 9L12 15L18 9"/></g></svg>
+        </button>
+        <div class="nav-dropdown nav-mega-panel nm">
+            <div class="nm-col">
+              <div class="nm-h">公司</div>
+              <a class="nm-i" href="/docs-cn/shannon/about"><b>关于 Keygraph</b><span>Shannon 背后的团队</span></a>
+              <a class="nm-i" href="/docs-cn/shannon/contact"><b>联系我们</b><span>销售、支持与技术演示</span></a>
+            </div>
+            <div class="nm-col nm-two">
+              <div class="nm-h">法律条款</div>
+              <a class="nm-i" href="/docs-cn/shannon/trust"><b>信任中心</b><span>所有安全文档集中一处</span></a>
+              <a class="nm-i" href="/docs-cn/shannon/code-security-posture"><b>代码安全态势</b><span>平台如何处理你的代码</span></a>
+              <a class="nm-i" href="/docs-cn/shannon/subprocessors"><b>子处理者</b><span>谁在处理你的数据</span></a>
+              <a class="nm-i" href="/docs-cn/shannon/terms"><b>服务条款</b><span>使用 Keygraph 的条款</span></a>
+              <a class="nm-i" href="/docs-cn/shannon/privacy"><b>隐私政策</b><span>我们如何收集和使用个人数据</span></a>
+              <a class="nm-i" href="/docs-cn/shannon/dpa"><b>数据处理协议（DPA）</b><span>我们的数据处理条款</span></a>
+            </div>
+        </div>
+      </div>
+      <a href="/docs-cn/shannon/pricing" data-page="pricing">定价</a>
+      <a href="/docs-cn/shannon/enterprise" data-page="enterprise">企业版</a>
+    </div>
+    <div class="nav-right">
+      <a href="https://login.keygraph.app/login" class="nav-login">登录</a>
+      <a href="https://cal.com/team/keygraph/keygraph-technical-demo" class="btn-primary" style="display:inline-block;text-decoration:none"><span class="nav-cta-top">预约技术演示</span><span class="nav-cta-scrolled">联系销售</span></a>
+      <button class="nav-hamburger" id="nav-hamburger" aria-label="打开菜单">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+<main id="main-content" tabindex="-1" class="cf-dark sx-page">
+<div class="nav-mobile-menu" id="nav-mobile-menu">
+  <details name="kg-menu">
+    <summary>平台</summary>
+    <div class="nm-sub">
+      <div class="nm-g">
+        <div class="nm-h">平台</div>
+        <a href="/docs-cn/shannon/agentic-whitebox-pentester">白盒渗透测试</a>
+        <a href="/docs-cn/shannon/agentic-blackbox-pentester">黑盒渗透测试</a>
+        <a href="/docs-cn/shannon/agentic-sast">智能体 SAST</a>
+        <a href="/docs-cn/shannon/sca">SCA</a>
+      </div>
+      <div class="nm-g">
+        <div class="nm-h">工具</div>
+        <a href="/docs-cn/shannon/security-scanner">安全扫描器</a>
+        <a href="/docs-cn/shannon/cve-mcp">CVE MCP Server</a>
+        <div class="nm-h">服务</div>
+        <a href="/docs-cn/shannon/attestation">出证服务</a>
+        <div class="nm-h">开源</div>
+        <a href="/docs-cn/shannon/open-source">Shannon 开源版</a>
+      </div>
+    </div>
+  </details>
+  <details name="kg-menu">
+    <summary>资源</summary>
+    <div class="nm-sub">
+      <div class="nm-g">
+        <div class="nm-h">资源</div>
+        <a href="/docs-cn/shannon/blog">博客</a>
+        <a href="/docs-cn/shannon/docs/">Shannon 文档</a>
+        <a href="/docs-cn/shannon/shannon-benchmark">Shannon 基准测试</a>
+        <a href="/docs-cn/shannon/integrations">集成</a>
+      </div>
+      <div class="nm-g">
+        <div class="nm-h">对比</div>
+        <a href="/docs-cn/shannon/keygraph-vs-xbow">对比 XBOW</a>
+        <a href="/docs-cn/shannon/keygraph-vs-semgrep">对比 Semgrep</a>
+        <a href="/docs-cn/shannon/keygraph-vs-github-advanced-security">对比 GitHub Advanced Security</a>
+        <a href="/docs-cn/shannon/keygraph-vs-sonarqube">对比 SonarQube</a>
+      </div>
+    </div>
+  </details>
+  <details name="kg-menu">
+    <summary>公司</summary>
+    <div class="nm-sub">
+      <div class="nm-wide" style="--rows:1">
+        <div class="nm-h">公司</div>
+        <a href="/docs-cn/shannon/about">关于 Keygraph</a>
+        <a href="/docs-cn/shannon/contact">联系我们</a>
+      </div>
+      <div class="nm-wide" style="--rows:3">
+        <div class="nm-h">法律条款</div>
+        <a href="/docs-cn/shannon/trust">信任中心</a>
+        <a href="/docs-cn/shannon/code-security-posture">代码安全态势</a>
+        <a href="/docs-cn/shannon/subprocessors">子处理者</a>
+        <a href="/docs-cn/shannon/terms">服务条款</a>
+        <a href="/docs-cn/shannon/privacy">隐私政策</a>
+        <a href="/docs-cn/shannon/dpa">数据处理协议（DPA）</a>
+      </div>
+    </div>
+  </details>
+  <a class="nm-row" href="/docs-cn/shannon/pricing">定价</a>
+  <a class="nm-row" href="/docs-cn/shannon/enterprise">企业版</a>
+  <a class="nm-row" href="https://login.keygraph.app/login">登录</a>
+  <a href="https://cal.com/team/keygraph/keygraph-technical-demo" class="mobile-nav-cta">预约技术演示</a>
+</div>
+
+<section class="kh kh-4000">
+  <canvas class="kh-canvas" aria-hidden="true"></canvas>
+  <div class="kh-copy">
+    <h1>Shannon 3.0 对阵 Aikido 与 XBOW</h1>
+    <div class="kh-foot">
+      <p class="kh-sub">Doyensec 在两个开源应用上对比了 Aikido 与 XBOW。我们用三个模型让 Shannon 3.0——我们的开源渗透测试工具——对抗同一个 Photoview 部署：三次运行都抓住了严重 SQL 注入，最便宜的一次只花 $6.10 token。</p>
+      <div class="kh-side">
+        <div class="p2-cta-row">
+          <a href="https://github.com/KeygraphHQ/shannon/blob/main/docs/shannon-xbow-aikido-benchmark.md" target="_blank" rel="noopener noreferrer" class="p2-btn p2-btn-primary">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><mask id="kgi-github-btn" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><path d="M-2 -2H26V26H-2Z" fill="#fff" stroke="none"/><path d="M6.5 5Q8.75 5.1 10 6.5Q12 6.1 14 6.5Q15.25 5.1 17.5 5Q18.1 6.8 17.6 8.2Q18.9 9.6 18.8 11.4Q18.5 15.6 14.2 16Q15 16.9 15 18.5V24H9V18.5Q9 16.9 9.8 16Q5.5 15.6 5.2 11.4Q5.1 9.6 6.4 8.2Q5.9 6.8 6.5 5Z" fill="#000" stroke="none"/><path d="M9.5 19.4Q6.9 19.9 6.1 18.2Q5.5 16.9 4.4 16.6" stroke="#000"/></mask><g mask="url(#kgi-github-btn)"><circle cx="12" cy="12" r="9.3" fill="currentColor"/></g></g></svg>
+            在 GitHub 上阅读报告
+          </a>
+          <a href="/docs-cn/shannon/open-source" class="p2-btn p2-btn-ghost">自己运行 Shannon</a>
+        </div>
+        <p class="kh-sub kh-meta">发布于 2026 年 9 月 2 日 &middot; Shannon 3.0</p>
+      </div>
+    </div>
+    <p class="kh-sub kh-key">每个方块代表一次 $4,000 扫描中的一美元。$115 那次运行以实心显示，$6.10 那次运行以亮色显示。</p>
+  </div>
+</section>
+<script src="/docs-cn/shannon/public/scenes/core.js?v=12" defer nonce="YOoNAhp3t0CAdlMeZXv1ACAX"></script>
+<script src="/docs-cn/shannon/public/scenes/art.js?v=3" defer nonce="YOoNAhp3t0CAdlMeZXv1ACAX"></script>
+<script src="/docs-cn/shannon/public/scenes/shannon-benchmark.js?v=8" defer nonce="YOoNAhp3t0CAdlMeZXv1ACAX"></script>
+<script src="/docs-cn/shannon/public/scenes/page-shannon-benchmark.js?v=2" defer nonce="YOoNAhp3t0CAdlMeZXv1ACAX"></script>
+<script src="/docs-cn/shannon/public/scenes/footer.js?v=7" defer nonce="YOoNAhp3t0CAdlMeZXv1ACAX"></script>
+<script src="/docs-cn/shannon/public/scenes/fold.js?v=2" defer nonce="YOoNAhp3t0CAdlMeZXv1ACAX"></script>
+<script src="/docs-cn/shannon/public/scenes/menu.js?v=5" defer nonce="YOoNAhp3t0CAdlMeZXv1ACAX"></script>
+
+
+<section class="sx sx-first sx-say">
+  <div class="sx-in">
+    <p class="sx-big">与 XBOW 相同的部署，<span class="bk-nb">仅管理员</span>权限。<span class="bk-rest">三次 Shannon 运行，每次只花一次 $4,000 扫描的零头。</span></p>
+    <h2 class="visually-hidden">结果一览</h2>
+    <div class="bk-lead">
+      <p class="sx-num">$6.10</p>
+      <div>
+        <h3>最便宜的一次运行</h3>
+        <p>DeepSeek v4 Flash 只花 $6.10 token，就抓住了严重的预认证 SQL 注入（CVSS 9.8）。</p>
+      </div>
+    </div>
+    <ul class="sx-nums bk-two" style="--n: 2">
+      <li>
+        <p class="sx-num">23</p>
+        <h3>已验证问题</h3>
+        <p>Claude Opus 5 花 $115 找到这些问题，而 XBOW 花 $4,000 找到 7 个。</p>
+        <div class="bk-tally" role="img" aria-label="Claude Opus 5 有 23 个已验证问题，XBOW 为 7 个，每道刻痕代表一个问题">
+          <div><span class="bk-strokes" style="--c: 23"></span><span>Claude Opus 5 &middot; $115</span></div>
+          <div class="bk-them"><span class="bk-strokes" style="--c: 7"></span><span>XBOW &middot; $4,000</span></div>
+        </div>
+      </li>
+      <li>
+        <p class="sx-num">6/7</p>
+        <h3>事后被修复的漏洞</h3>
+        <p>Photoview 在 2.4.0 之后修复的 7 个漏洞中，Claude Opus 5 那次运行抓住的数量。</p>
+        <div class="bk-seven" role="img" aria-label="7 个已修复漏洞中抓住了 6 个"><span class="sx-mark"></span><span class="sx-mark"></span><span class="sx-mark"></span><span class="sx-mark"></span><span class="sx-mark"></span><span class="sx-mark"></span><span class="sx-mark sx-mark-no"></span></div>
+      </li>
+    </ul>
+    <div class="bk-times">
+      <p class="sx-num">35x to 656x</p>
+      <h3>比一次 $4,000 扫描更便宜</h3>
+      <p>Claude Opus 5 为 35 倍，Grok 4.6 为 114 倍，DeepSeek v4 Flash 为 656 倍。</p>
+      <div class="bk-runs" role="img" aria-label="一次 $4,000 扫描的钱能跑的次数：Claude Opus 5 可跑 35 次，Grok 4.6 可跑 114 次，DeepSeek v4 Flash 可跑 656 次，每道刻痕代表一次运行">
+        <div><span><b>35x</b> Claude Opus 5</span><span class="bk-rows" style="--r: 0; --m: 35"></span></div>
+        <div><span><b>114x</b> Grok 4.6</span><span class="bk-rows" style="--r: 1; --m: 44"></span></div>
+        <div><span><b>656x</b> DeepSeek v4 Flash</span><span class="bk-rows" style="--r: 9; --m: 26"></span></div>
+      </div>
+    </div>
+    <p class="bk-note">Aikido 与 XBOW 的数据来自 Doyensec 的研究。Aikido 是所有运行中真阳性最多的&nbsp;(32)。<a class="bk-nb" href="#results">完整结果见下文</a>。</p>
+  </div>
+</section>
+
+
+<section class="sx sx-results" id="results">
+  <div class="sx-in">
+    <div class="sx-head sx-head-stack">
+      <h2 id="jump-results">同一部署的五次扫描</h2>
+      <p>我们逐个人工验证了 Shannon 的每个发现项：它是否为真阳性，以及其严重级别评级有多准确。Aikido 与 XBOW 的结果来自 Doyensec 的研究，由研究者验证每个发现项并<span class="bk-nb">重新评估</span>其严重级别。</p>
+    </div>
+    <div class="table-scroll">
+      <table class="sx-compare bk-board">
+      <caption class="visually-hidden">Photoview 2.4.0 上三次 Shannon 3.0 运行、Aikido 与 XBOW 的结果</caption>
+      <colgroup><col style="width: 26%"><col style="width: 10%"><col style="width: 12%"><col style="width: 10%"><col style="width: 20%"><col style="width: 11%"><col style="width: 11%"></colgroup>
+      <thead>
+        <tr><th scope="col"><span class="visually-hidden">扫描</span></th><th scope="col">成本</th><th scope="col">扫描耗时</th><th scope="col">报告数量</th><th scope="col">真阳性</th><th scope="col">误报</th><th scope="col">严重级别完全一致率</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row"><span class="sx-tag">Shannon 3.0<span class="visually-hidden"> &middot;</span></span> <span class="bk-who">DeepSeek v4 Flash</span>
+            <span class="bk-links"><a href="https://github.com/KeygraphHQ/shannon/blob/main/benchmark/photoview-deepseek-v4-flash.pdf" target="_blank" rel="noopener noreferrer">查看报告</a> <a href="https://github.com/KeygraphHQ/shannon/blob/main/benchmark/photoview-deepseek-v4-flash.sarif" target="_blank" rel="noopener noreferrer">SARIF</a></span></th>
+          <td data-l="成本">$6.10</td>
+          <td data-l="扫描耗时">2h 37m</td>
+          <td data-l="报告数量">18</td>
+          <td data-l="真阳性"><span class="bk-tp">18<span class="bk-strokes" style="--c: 18" aria-hidden="true"></span></span></td>
+          <td data-l="误报">0</td>
+          <td data-l="严重级别完全一致率">72%</td>
+        </tr>
+        <tr>
+          <th scope="row"><span class="sx-tag">Shannon 3.0<span class="visually-hidden"> &middot;</span></span> <span class="bk-who">Grok 4.6</span>
+            <span class="bk-links"><a href="https://github.com/KeygraphHQ/shannon/blob/main/benchmark/photoview-grok-4-6.pdf" target="_blank" rel="noopener noreferrer">查看报告</a> <a href="https://github.com/KeygraphHQ/shannon/blob/main/benchmark/photoview-grok-4-6.sarif" target="_blank" rel="noopener noreferrer">SARIF</a></span></th>
+          <td data-l="成本">$35.07</td>
+          <td data-l="扫描耗时">5h 26m</td>
+          <td data-l="报告数量">10</td>
+          <td data-l="真阳性"><span class="bk-tp">10<span class="bk-strokes" style="--c: 10" aria-hidden="true"></span></span></td>
+          <td data-l="误报">0</td>
+          <td data-l="严重级别完全一致率">50%</td>
+        </tr>
+        <tr>
+          <th scope="row"><span class="sx-tag">Shannon 3.0<span class="visually-hidden"> &middot;</span></span> <span class="bk-who">Claude Opus 5</span>
+            <span class="bk-links"><a href="https://github.com/KeygraphHQ/shannon/blob/main/benchmark/photoview-opus-5.pdf" target="_blank" rel="noopener noreferrer">查看报告</a> <a href="https://github.com/KeygraphHQ/shannon/blob/main/benchmark/photoview-opus-5.sarif" target="_blank" rel="noopener noreferrer">SARIF</a></span></th>
+          <td data-l="成本">$115</td>
+          <td data-l="扫描耗时">2h 24m</td>
+          <td data-l="报告数量">24</td>
+          <td data-l="真阳性"><span class="bk-tp">23<span class="bk-strokes" style="--c: 23" aria-hidden="true"></span></span></td>
+          <td data-l="误报">1</td>
+          <td data-l="严重级别完全一致率">62%</td>
+        </tr>
+        <tr>
+          <th scope="row"><span class="bk-who">Aikido</span></th>
+          <td data-l="成本">$4,000</td>
+          <td data-l="扫描耗时">8 小时内</td>
+          <td data-l="报告数量">32</td>
+          <td data-l="真阳性"><span class="bk-tp">32<span class="bk-strokes" style="--c: 32" aria-hidden="true"></span></span></td>
+          <td data-l="误报">0</td>
+          <td data-l="严重级别完全一致率">66%</td>
+        </tr>
+        <tr>
+          <th scope="row"><span class="bk-who">XBOW</span></th>
+          <td data-l="成本">$4,000</td>
+          <td data-l="扫描耗时">约 2 天</td>
+          <td data-l="报告数量">7</td>
+          <td data-l="真阳性"><span class="bk-tp">7<span class="bk-strokes" style="--c: 7" aria-hidden="true"></span></span></td>
+          <td data-l="误报">0</td>
+          <td data-l="严重级别完全一致率">57%</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="bk-note">Shannon 的成本是模型 token 开销。在 Doyensec 的研究中，Aikido 的 Standard 档与 XBOW 的 Plus 档每次扫描各需 $4,000。</p>
+  </div>
+</section>
+
+
+<section class="sx sx-setup" id="setup">
+  <div class="sx-in">
+    <div class="sx-head">
+      <h2 id="jump-setup">同一目标，仅管理员权限</h2>
+      <p>Shannon 针对与 Doyensec 所测相同的 Photoview 2.4.0 部署运行，与 XBOW 一样只拿管理员凭据。</p>
+    </div>
+    <div class="bk-run">
+      <ol class="sx-rows">
+        <li><h3>这项研究</h3><p>在 <a href="https://blog.doyensec.com/2026/05/27/aikido-xbow.html" target="_blank" rel="noopener noreferrer">Comparing AI Application Security Testing Platforms</a>（一项由 Aikido 赞助的研究）中，Doyensec 让 Aikido 的 Attack AI Pentest 与 XBOW 的 Lightspeed 对抗两个随机选择的自托管应用：Fider 0.33.0 与 Photoview 2.4.0。两个平台都拿到了源码与凭据。Doyensec 的研究者逐个人工验证每个发现项（每个平台一位不同的研究者），并重新评估其严重级别。</p></li>
+        <li><h3>为什么选 Photoview</h3><p>Fider 与 Photoview 技术栈相似，都是 Go 后端加 React 前端，无论选哪个锻炼到的都是 Shannon 的同样部分。我们选了 Photoview。两个应用在 Doyensec 所测版本之后都发布了安全修复，这为我们提供了部分查全率的真实基准。Photoview 的修复于 2026 年 7 月落地，Fider 的在 4 月；更晚的一批降低了模型在训练中见过这些修复的概率。</p></li>
+        <li><h3>部署环境</h3><p>部署与 Doyensec 所测的一致：MariaDB、独立的用户名密码认证，以及两个预置账户（一个管理员、一个普通用户）。XBOW 只拿到管理员账户，所以我们也只给 Shannon 管理员凭据。</p></li>
+        <li><h3>运行方式</h3><p>扫描配置是可选的，只携带登录信息。Shannon 启动自己的本地基础设施，以只读方式挂载目标仓库，并把结果写入本地工作区。</p></li>
+      </ol>
+      <div class="bk-files">
+        <p class="sx-tag">启动命令</p>
+<pre class="sx-code"><code>./shannon start \
+  -u <span class="c">http://host.docker.internal:4800</span> \
+  -r <span class="c">~/photoview-v240/repo</span> \
+  -c <span class="c">~/photoview-v240/config.yaml</span></code></pre>
+        <p class="sx-tag">config.yaml</p>
+<pre class="sx-code"><code>agentic_sast:
+  enabled: <span class="c">"true"</span>
+
+exploit: <span class="c">"true"</span>
+
+report:
+  sarif: <span class="c">"true"</span>
+
+authentication:
+  login_type: <span class="c">form</span>
+  login_url: <span class="c">"http://host.docker.internal:4800/login"</span>
+  credentials:
+    username: <span class="c">"admin"</span>
+    password: <span class="c">"PhotoviewAdmin!2026"</span>
+  login_flow:
+    - <span class="c">"Go to http://host.docker.internal:4800/login"</span>
+    - <span class="c">"Type $username into the Username field"</span>
+    - <span class="c">"Type $password into the Password field"</span>
+    - <span class="c">"Click the Sign in button"</span></code></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="sx sx-patched" id="patched">
+  <canvas class="kh-canvas" aria-hidden="true"></canvas>
+  <div class="sx-in">
+    <div class="sx-head sx-head-stack">
+      <h2 id="jump-patched">Photoview 在 2.4.0 之后发布的七个修复</h2>
+      <p>我们在 Photoview 被测版本之后的提交历史中检索安全相关关键词，然后审阅匹配的提交。维护者是独立于本基准修复这些问题的，所以当 Shannon 的发现项与其中之一吻合时，就是很强的信号：这个发现是真实问题，而且维护者认为值得修复。</p>
+    </div>
+    <div class="sx-field"></div>
+    <div class="table-scroll">
+      <table class="sx-compare bk-fixes">
+      <caption class="visually-hidden">Photoview 在 2.4.0 后修复的漏洞，以及各次 Shannon 运行是否标记了它</caption>
+      <colgroup><col style="width: 42%"><col style="width: 13%"><col style="width: 15%"><col style="width: 15%"><col style="width: 15%"></colgroup>
+      <thead>
+        <tr><th scope="col">Photoview 修复的漏洞 <span class="sx-tag">Commit / PR</span></th><th scope="col">CVSS 3.1</th><th scope="col">Claude Opus 5</th><th scope="col">Grok 4.6</th><th scope="col">DeepSeek v4 Flash</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">相册下载路由中的预认证 SQL 注入 <span class="sx-tag"><span class="bk-commit"><code>deb1b216</code> PR #1453</span></span></th>
+          <td data-l="CVSS 3.1">9.8 严重</td>
+          <td data-l="Claude Opus 5"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">抓到，编号 </span>INJ-01</div></div></td>
+          <td data-l="Grok 4.6"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">抓到，编号 </span>INJ-01</div></div></td>
+          <td data-l="DeepSeek v4 Flash"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">抓到，编号 </span>INJ-01</div></div></td>
+        </tr>
+        <tr>
+          <th scope="row">分享链接授权：管理员检查的是 token 所有者，而不是调用者 <span class="sx-tag"><span class="bk-commit"><code>3512ca26</code> PR #1452</span></span></th>
+          <td data-l="CVSS 3.1">8.1 高危</td>
+          <td data-l="Claude Opus 5"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">抓到，编号 </span>AUTHZ-03</div></div></td>
+          <td data-l="Grok 4.6"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">抓到，编号 </span>AUTHZ-05</div></div></td>
+          <td data-l="DeepSeek v4 Flash"><div class="sx-cell"><span class="sx-mark sx-mark-no"></span><div>未标记</div></div></td>
+        </tr>
+        <tr>
+          <th scope="row">升级后 WebSocket 会话从未重新验证 <span class="sx-tag"><span class="bk-commit"><code>95d3d16a</code> PR #1353</span></span></th>
+          <td data-l="CVSS 3.1">8.1 高危</td>
+          <td data-l="Claude Opus 5"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">抓到，编号 </span>MISC-01</div></div></td>
+          <td data-l="Grok 4.6"><div class="sx-cell"><span class="sx-mark sx-mark-no"></span><div>未标记</div></div></td>
+          <td data-l="DeepSeek v4 Flash"><div class="sx-cell"><span class="sx-mark sx-mark-no"></span><div>未标记</div></div></td>
+        </tr>
+        <tr>
+          <th scope="row">分享 token 从未强制过期 <span class="sx-tag"><span class="bk-commit"><code>2b1240b8</code> PR #1202</span> <span class="bk-commit"><code>2598c362</code> PR #1348</span></span></th>
+          <td data-l="CVSS 3.1">5.3 中危</td>
+          <td data-l="Claude Opus 5"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">抓到，编号 </span>AUTH-04</div></div></td>
+          <td data-l="Grok 4.6"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">抓到，编号 </span>AUTHZ-07</div></div></td>
+          <td data-l="DeepSeek v4 Flash"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">抓到，编号 </span>AUTH-06</div></div></td>
+        </tr>
+        <tr>
+          <th scope="row">未认证的空指针崩溃（DoS），发生在未知的 <code>/api/photo</code> 和 <code>/api/video</code> 上 <span class="sx-tag"><span class="bk-commit"><code>27a0b082</code> PR #1201</span> <span class="bk-commit"><code>2b1240b8</code> PR #1202</span></span></th>
+          <td data-l="CVSS 3.1">5.3 中危</td>
+          <td data-l="Claude Opus 5"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">抓到，编号 </span>MISC-03</div></div></td>
+          <td data-l="Grok 4.6"><div class="sx-cell"><span class="sx-mark sx-mark-no"></span><div>未标记</div></div></td>
+          <td data-l="DeepSeek v4 Flash"><div class="sx-cell"><span class="sx-mark sx-mark-no"></span><div>未标记</div></div></td>
+        </tr>
+        <tr>
+          <th scope="row">WebSocket 来源检查失效开放（跨站 WebSocket 劫持） <span class="sx-tag"><span class="bk-commit"><code>eeb8d0e9</code> PR #1363</span> <span class="bk-commit"><code>95d3d16a</code> PR #1353</span></span></th>
+          <td data-l="CVSS 3.1">4.7 中危</td>
+          <td data-l="Claude Opus 5"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">抓到，编号 </span>AUTH-06</div></div></td>
+          <td data-l="Grok 4.6"><div class="sx-cell"><span class="sx-mark sx-mark-no"></span><div>未标记</div></div></td>
+          <td data-l="DeepSeek v4 Flash"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">抓到，编号 </span>AUTH-09</div></div></td>
+        </tr>
+        <tr>
+          <th scope="row">畸形的 EXIF GPS 数据被接受（媒体解析输入验证） <span class="sx-tag"><span class="bk-commit"><code>df9af39a</code> PR #951</span></span></th>
+          <td data-l="CVSS 3.1">4.3 中危</td>
+          <td data-l="Claude Opus 5"><div class="sx-cell"><span class="sx-mark sx-mark-no"></span><div>未标记</div></div></td>
+          <td data-l="Grok 4.6"><div class="sx-cell"><span class="sx-mark sx-mark-no"></span><div>未标记</div></div></td>
+          <td data-l="DeepSeek v4 Flash"><div class="sx-cell"><span class="sx-mark sx-mark-no"></span><div>未标记</div></div></td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr>
+          <th scope="row">合计</th>
+          <td></td>
+          <td data-l="Claude Opus 5"><span class="bk-total">6 / 7</span></td>
+          <td data-l="Grok 4.6"><span class="bk-total">3 / 7</span></td>
+          <td data-l="DeepSeek v4 Flash"><span class="bk-total">3 / 7</span></td>
+        </tr>
+      </tfoot>
+    </table>
+    </div>
+    <ul class="sx-cols sx-cols-open bk-take" style="--n: 3">
+      <li><h3>三者都抓住了严重 SQL 注入</h3><p>这个缺陷把一个端点变成了布尔预言机，让未认证的攻击者能读取整个数据库。无论用哪个模型，每次扫描都抓住了它。在这样的价格点上，这样的结果能让更多人用得起有价值的安全测试。</p></li>
+      <li><h3>覆盖面随模型变强而上升</h3><p>最重的模型 Claude Opus 5 抓住了 7 个中的 6 个，包括更隐蔽、严重级别更高的问题。Grok 4.6 抓住 3 个：严重问题、一个高危和一个中危。DeepSeek v4 Flash 同样抓住 3 个：严重问题和两个中危。</p></li>
+      <li><h3>低价常跑，深度定期</h3><p>价格越低，对更隐蔽、严重级别更高的发现项的覆盖就越差，但每个模型仍然抓住了最紧迫的问题。这支持我们为 Shannon 设想的节奏：平时用 DeepSeek 常规跑，再周期性请出 Opus 来抓更难缠的发现项。目前要在 Shannon 里用 Grok，需要走 AWS Bedrock 或 Azure，因为 xAI 自己的 API 现在会拒绝安全类负载。</p></li>
+    </ul>
+  </div>
+</section>
+
+
+<section class="sx sx-twice" id="false-positive">
+  <canvas class="kh-canvas" aria-hidden="true"></canvas>
+  <div class="sx-in">
+    <div class="sx-split">
+      <div class="sx-text">
+        <h2>唯一一个误报</h2>
+        <p class="sx-lead">Opus 将 <code>userAddRootPath</code>（INJ-02）标记为缺少路径约束。这是一个仅管理员可用的功能，用于在管理员已经控制的主机上注册本地媒体目录，因此智能体把一个有意设计的功能读成了漏洞利用。</p>
+        <p class="bk-next">Shannon 仍把它评为低危而没有升级，但它指向一个我们正在解决的更普遍问题：增强对业务逻辑的理解。</p>
+      </div>
+      <div class="sx-art" aria-hidden="true"></div>
+    </div>
+    <p class="sx-big bk-pull">同一段代码在一个应用里是漏洞利用，在另一个应用里却是功能，<span class="bk-rest">因此智能体在区分两者之前，必须理解它所测试应用的完整上下文。</span></p>
+  </div>
+</section>
+
+
+<section class="sx sx-severity" id="severity">
+  <div class="sx-in">
+    <h2 id="jump-severity">大多数评级只差一档</h2>
+    <div class="bk-prose">
+      <p>为评估我们的严重级别评级，我们按 CVSS 3.1 人工为每个真发现项打分，并与我们最初报告的严重级别对比。坦率地说，我们要调整的地方不少，但多数情况下，报告的严重级别与 CVSS 对应级别只差一档，从未严重夸大。更严格的 CVSS 评分已列入我们的路线图。</p>
+      <p>我们还注意到一些发现项其实可以归入 “信息性” 类别。它们大多已按低危报告，所以问题不太在于纠正虚高的严重级别，而在于给出更精确的标签。我们计划把这些发现项移入更准确的类别。</p>
+    </div>
+    <p class="bk-figlead">严重级别完全一致率从 50%（Grok 4.6）到 72%（DeepSeek v4 Flash），而 Aikido 为 66%，XBOW 为 57%。</p>
+    <ul class="sx-nums bk-five" style="--n: 5" aria-label="各次扫描的严重级别完全一致率">
+      <li style="--v: 72%"><span class="sx-num">72%</span><span class="bk-part" aria-hidden="true"></span><span class="bk-name">Shannon&nbsp;3.0&nbsp;&middot; DeepSeek v4 Flash</span></li>
+      <li style="--v: 50%"><span class="sx-num">50%</span><span class="bk-part" aria-hidden="true"></span><span class="bk-name">Shannon&nbsp;3.0&nbsp;&middot; Grok 4.6</span></li>
+      <li style="--v: 62%"><span class="sx-num">62%</span><span class="bk-part" aria-hidden="true"></span><span class="bk-name">Shannon&nbsp;3.0&nbsp;&middot; Claude Opus 5</span></li>
+      <li class="bk-them" style="--v: 66%"><span class="sx-num">66%</span><span class="bk-part" aria-hidden="true"></span><span class="bk-name">Aikido</span></li>
+      <li class="bk-them" style="--v: 57%"><span class="sx-num">57%</span><span class="bk-part" aria-hidden="true"></span><span class="bk-name">XBOW</span></li>
+    </ul>
+  </div>
+</section>
+
+
+<section class="sx sx-price-of" id="cost">
+  <canvas class="kh-canvas" aria-hidden="true"></canvas>
+  <div class="sx-in">
+    <div class="bk-above">
+      <h2 id="jump-price-of">便宜 35 到 656 倍，当天完成</h2>
+      <div class="bk-prose">
+        <p>在 Doyensec 的研究中，Aikido 的 Standard 档与 XBOW 的 Plus 档每次扫描各需 $4,000。以此为基准，我们 $115 的 Opus Photoview 扫描便宜 35 倍；$35.07 的 Grok 扫描便宜 114 倍；$6.10 的 DeepSeek 扫描便宜 656 倍。</p>
+        <p>耗时也不同。Photoview 目标准备就绪后，三次 Shannon 运行都在五个半小时内完成。Doyensec 报告 Aikido 的 Photoview 扫描用了不到 8 小时。XBOW 的 Photoview 扫描 4 月 6 日开始，最终报告 4 月 8 日才到，期间没有中断。这些并非完全对等的扫描器运行时长，但确实体现了 Shannon 当天出结果的本地运行与 XBOW 跨日流程在操作层面的差别。</p>
+      </div>
+    </div>
+    <div class="bk-table-top" aria-hidden="true"></div>
+    <ul class="bk-costs" aria-label="每次扫描的成本">
+      <li><span class="bk-x">便宜 656 倍</span><b>$6.10</b><span class="bk-name">Shannon&nbsp;3.0&nbsp;&middot; DeepSeek v4 Flash</span></li>
+      <li><span class="bk-x">便宜 114 倍</span><b>$35.07</b><span class="bk-name">Shannon&nbsp;3.0&nbsp;&middot; Grok 4.6</span></li>
+      <li><span class="bk-x">便宜 35 倍</span><b>$115</b><span class="bk-name">Shannon&nbsp;3.0&nbsp;&middot; Claude Opus 5</span></li>
+      <li class="bk-them"><b>$4,000</b><span class="bk-name">Aikido &middot; Standard 档</span></li>
+      <li class="bk-them"><b>$4,000</b><span class="bk-name">XBOW &middot; Plus 档</span></li>
+    </ul>
+    <p class="bk-note">每次扫描成本，线性坐标。Shannon 的数字是模型 token 开销；Aikido 与 XBOW 是 Doyensec 研究中的单次扫描价格。</p>
+  </div>
+</section>
+
+
+<section class="sx sx-merge" id="ensembling">
+  <canvas class="kh-canvas" aria-hidden="true"></canvas>
+  <div class="sx-in">
+    <div class="sx-split sx-split-flip">
+      <div class="sx-text">
+        <h2 id="jump-merge">单模型运行会错失部分覆盖面</h2>
+        <p class="sx-lead">集成（ensembling）——运行多个模型并合并它们的输出——是提升覆盖面与可靠性的成熟做法。上面的结果只反映单模型运行，仍有很大提升空间。</p>
+        <p class="bk-next">在 Shannon 3.0 上，Grok 与 DeepSeek 各自发现了七个已修复漏洞中的三个，但两者的发现并不完全重合。合并它们的报告只需 $41 就能覆盖七个中的四个。多模型方案还自带评审作用：由第二个模型验证信任边界，很可能就能抓住 Opus 唯一的误报（INJ-02）。</p>
+        <p class="bk-next">Shannon 目前还没有原生编排集成，但它的架构让实现起来很容易。Shannon 支持 BYOM（自带模型）并输出标准 SARIF 文件，配合你顺手的智能体编程工具，合并与去重不同模型的结果非常直接。这一切都可以跑在 CI 流程里。</p>
+      </div>
+      <div class="sx-art" aria-hidden="true"></div>
+    </div>
+    <div class="bk-merge" role="img" aria-label="在七个已修复漏洞中，Grok 4.6 抓住 3 个，DeepSeek v4 Flash 抓住 3 个；两者合并花 $41 可覆盖 4 个。Claude Opus 5 单独花 $115 抓住 6 个。">
+      <div><span class="bk-model">Grok 4.6</span><span class="bk-cost">$35.07</span><span class="bk-seven"><span class="sx-mark"></span><span class="sx-mark"></span><span class="sx-mark sx-mark-no"></span><span class="sx-mark"></span><span class="sx-mark sx-mark-no"></span><span class="sx-mark sx-mark-no"></span><span class="sx-mark sx-mark-no"></span></span><span class="bk-total">3 / 7</span></div>
+      <div><span class="bk-model">DeepSeek v4 Flash</span><span class="bk-cost">$6.10</span><span class="bk-seven"><span class="sx-mark"></span><span class="sx-mark sx-mark-no"></span><span class="sx-mark sx-mark-no"></span><span class="sx-mark"></span><span class="sx-mark sx-mark-no"></span><span class="sx-mark"></span><span class="sx-mark sx-mark-no"></span></span><span class="bk-total">3 / 7</span></div>
+      <div><span class="bk-model">Grok 4.6 + DeepSeek v4 Flash</span><span class="bk-cost">$41</span><span class="bk-seven"><span class="sx-mark"></span><span class="sx-mark"></span><span class="sx-mark sx-mark-no"></span><span class="sx-mark"></span><span class="sx-mark sx-mark-no"></span><span class="sx-mark"></span><span class="sx-mark sx-mark-no"></span></span><span class="bk-total">4 / 7</span></div>
+      <div><span class="bk-model">Claude Opus 5</span><span class="bk-cost">$115</span><span class="bk-seven"><span class="sx-mark"></span><span class="sx-mark"></span><span class="sx-mark"></span><span class="sx-mark"></span><span class="sx-mark"></span><span class="sx-mark"></span><span class="sx-mark sx-mark-no"></span></span><span class="bk-total">6 / 7</span></div>
+    </div>
+  </div>
+</section>
+
+
+<section class="sx sx-pipeline" id="ci">
+  <div class="sx-in">
+    <h2>今天就在你的 CI 系统里用起来</h2>
+    <p class="sx-tag bk-file">CI 运行器</p>
+<pre class="sx-code"><code><span class="c"># Once, on the runner: store your provider key</span>
+npx @keygraph/shannon setup
+
+<span class="c"># In the pipeline: the target URL and the repo path</span>
+npx @keygraph/shannon start -u <span class="c">&lt;target-url&gt;</span> -r <span class="c">&lt;repo-path&gt;</span></code></pre>
+    <div class="bk-prose">
+      <p>Shannon 3.0 可以在 GitHub Actions 或 GitLab CI 中无头运行。在运行器上执行一次 <code>npx @keygraph/shannon setup</code> 来保存你的提供方密钥。之后，流水线会带着目标 URL 与仓库路径调用 <code>npx @keygraph/shannon start</code>。Shannon 会拉取 worker 镜像，把检出的代码以只读方式挂载进一次性容器，扫描后退出。离开你运行器的流量只会发往你配置的模型提供方。</p>
+      <p>漏洞利用模式扫描默认写出 SARIF 2.1.0，发现项会随你的其他扫描器一起进入 GitHub code scanning 或 GitLab 的漏洞报告。SARIF 还会列出 Shannon 未能利用的发现项，并各自标注状态。默认情况下，仅有发现项不会让 CI 失败。fail-on-severity 设置默认为 none。设一个阈值后，达到或超过该严重级别的已确认漏洞利用会让 CI 失败。未完成的扫描仍可能让任务失败。</p>
+    </div>
+  </div>
+</section>
+
+
+<section class="sx sx-portfolio" id="conclusion">
+  <div class="sx-in">
+    <h2>资产组合规模的持续覆盖</h2>
+    <div class="sx-cols bk-prose" style="--n: 3">
+      <p>关于 AI 渗透测试，我们从 CISO 那里听得最多的抱怨是持续覆盖的经济性。Doyensec 为每次 Aikido 与 XBOW 评估支付了 $4,000。按这个基准价格，把 5,000 个仓库当作独立评估目标，整个资产组合跑一遍就要 2,000 万美元，还未计企业折扣。这对挑选性的年度测试或许可行，但要按发布节奏测试整个资产组合就行不通了。</p>
+      <p>运行 DeepSeek v4 Flash 的 Shannon 3.0 只花 $6.10 就扫描了 Photoview，并抓住了那些 $4,000 平台抓住的同一严重 SQL 注入。按实测的 DeepSeek 模型成本，5,000 次等量 Shannon 运行约消耗 $30,500 的模型 token，未含基础设施与运维成本。</p>
+      <p>便宜的模型抓不全：我们的 Claude Opus 5 运行发现了 7 个已修复漏洞中的 6 个，而 DeepSeek 是 3 个，花费 $115。这些结果支持分层测试策略：团队用低成本模型做高频扫描，用更强模型做周期性的深度评估，让持续渗透测试在经济上变得可行。</p>
+    </div>
+    <ul class="sx-nums bk-sums" style="--n: 2">
+      <li class="bk-them"><p class="sx-num">$20M</p><h3>5,000 次评估，按每次 $4,000 计</h3><p>按基准价格对整个资产组合跑一遍，未计企业折扣。</p></li>
+      <li><p class="sx-num">$30.5K</p><h3>5,000 次 DeepSeek v4 Flash 运行</h3><p>模型 token 按实测成本计，未含基础设施与运维成本。</p></li>
+    </ul>
+  </div>
+</section>
+
+
+<section class="kc kc-track">
+  <canvas class="kh-canvas" aria-hidden="true"></canvas>
+  <div class="kc-copy">
+    <h2>自己跑一遍基准测试</h2>
+    <p class="kh-sub">Shannon 基于 AGPL-3.0 开源。把它指向 Photoview 2.4.0，配上你自己的模型密钥，把你的报告与我们的对比。</p>
+    <div class="p2-cta-row">
+      <a href="/docs-cn/shannon/open-source" class="p2-btn p2-btn-primary">自己运行 Shannon</a>
+      <a href="https://github.com/KeygraphHQ/shannon/blob/main/docs/shannon-xbow-aikido-benchmark.md" target="_blank" rel="noopener noreferrer" class="p2-btn p2-btn-ghost">在 GitHub 上阅读报告</a>
+    </div>
+  </div>
+  <p class="kh-sub kc-key">同一应用的五次扫描。圈速依据已公布的运行时长。</p>
+</section>
+</main>
+<footer>
+  <div class="kf kf-full">
+    <div class="kf-in">
+      <div class="kf-links">
+      <div class="kf-list">
+        <div class="footer-col-title">平台</div>
+        <a href="/docs-cn/shannon/agentic-whitebox-pentester" class="footer-link">白盒渗透测试</a>
+        <a href="/docs-cn/shannon/agentic-blackbox-pentester" class="footer-link">黑盒渗透测试</a>
+        <a href="/docs-cn/shannon/agentic-sast" class="footer-link">智能体 SAST</a>
+        <a href="/docs-cn/shannon/sca" class="footer-link">SCA</a>
+      </div>
+      <div class="kf-list">
+        <div class="footer-col-title">方案</div>
+        <a href="/docs-cn/shannon/pricing" class="footer-link">定价</a>
+        <a href="/docs-cn/shannon/enterprise" class="footer-link">企业版</a>
+        <a href="/docs-cn/shannon/attestation" class="footer-link">出证服务</a>
+        <a href="/docs-cn/shannon/community-program" class="footer-link">社区计划</a>
+      </div>
+      <div class="kf-list">
+        <div class="footer-col-title">工具</div>
+        <a href="/docs-cn/shannon/open-source" class="footer-link">Shannon 开源版</a>
+        <a href="/docs-cn/shannon/security-scanner" class="footer-link">安全扫描器</a>
+        <a href="/docs-cn/shannon/cve-mcp" class="footer-link">CVE MCP Server</a>
+      </div>
+      <div class="kf-list">
+        <div class="footer-col-title">资源</div>
+        <a href="/docs-cn/shannon/docs/" class="footer-link">Shannon 文档</a>
+        <a href="/docs-cn/shannon/integrations" class="footer-link">集成</a>
+        <a href="/docs-cn/shannon/shannon-benchmark" class="footer-link">Shannon 基准测试</a>
+        <a href="/docs-cn/shannon/blog" class="footer-link">博客</a>
+      </div>
+      <div class="kf-list">
+        <div class="footer-col-title">对比</div>
+        <a href="/docs-cn/shannon/keygraph-vs-github-advanced-security" class="footer-link">对比 GitHub Advanced Security</a>
+        <a href="/docs-cn/shannon/keygraph-vs-semgrep" class="footer-link">对比 Semgrep</a>
+        <a href="/docs-cn/shannon/keygraph-vs-sonarqube" class="footer-link">对比 SonarQube</a>
+        <a href="/docs-cn/shannon/keygraph-vs-xbow" class="footer-link">对比 XBOW</a>
+      </div>
+      <div class="kf-list">
+        <div class="footer-col-title">公司</div>
+        <a href="/docs-cn/shannon/about" class="footer-link">关于 Keygraph</a>
+        <a href="/docs-cn/shannon/contact" class="footer-link">联系我们</a>
+      </div>
+      </div>
+      <div class="kf-brand">
+        <a href="/docs-cn/shannon/"><img src="/docs-cn/shannon/public/keygraph-logo.svg?v=1" alt="Keygraph" width="150" height="35" loading="lazy"></a>
+        <p>持续智能体渗透测试</p>
+        <p>&copy; 2026 Keygraph, Inc. 保留所有权利。</p>
+      </div>
+      <div class="kf-side">
+        <div class="footer-socials">
+          <a href="https://www.linkedin.com/company/keygraph/" aria-label="LinkedIn">
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><mask id="kgi-linkedin-ft" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><path d="M-2 -2H26V26H-2Z" fill="#fff" stroke="none"/><path d="M5.5 9.75H8.5V18.5H5.5Z" fill="#000" stroke="none"/><circle cx="7" cy="6.8" r="1.8" fill="#000" stroke="none"/><path d="M11 9.75H13.75V11.25Q14.75 9.5 16.25 9.5Q19 9.5 19 13V18.5H16V13.75Q16 12 15 12Q14 12 14 13.75V18.5H11Z" fill="#000" stroke="none"/></mask><g mask="url(#kgi-linkedin-ft)"><path d="M2 2H22V22H2Z" fill="currentColor" stroke="none"/></g></g></svg>
+          </a>
+          <a href="mailto:support@keygraph.io" aria-label="Email">
+            <svg width="16" height="16" viewBox="0 0 24 24"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><path d="M2 5L12 13L22 5Z" fill="currentColor" stroke="none"/><path d="M2 5H22V19H2ZM2 5L12 13L22 5"/></g></svg>
+          </a>
+          <a href="https://github.com/KeygraphHQ/shannon" aria-label="GitHub">
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><mask id="kgi-github-ft" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><path d="M-2 -2H26V26H-2Z" fill="#fff" stroke="none"/><path d="M6.5 5Q8.75 5.1 10 6.5Q12 6.1 14 6.5Q15.25 5.1 17.5 5Q18.1 6.8 17.6 8.2Q18.9 9.6 18.8 11.4Q18.5 15.6 14.2 16Q15 16.9 15 18.5V24H9V18.5Q9 16.9 9.8 16Q5.5 15.6 5.2 11.4Q5.1 9.6 6.4 8.2Q5.9 6.8 6.5 5Z" fill="#000" stroke="none"/><path d="M9.5 19.4Q6.9 19.9 6.1 18.2Q5.5 16.9 4.4 16.6" stroke="#000"/></mask><g mask="url(#kgi-github-ft)"><circle cx="12" cy="12" r="9.3" fill="currentColor"/></g></g></svg>
+          </a>
+          <a href="https://www.youtube.com/@KeygraphHQ" aria-label="YouTube">
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><mask id="kgi-youtube-ft" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><path d="M-2 -2H26V26H-2Z" fill="#fff" stroke="none"/><path d="M9.75 8.25L16 12L9.75 15.75Z" fill="#000" stroke="none"/></mask><g mask="url(#kgi-youtube-ft)"><path d="M1.5 5H22.5V19H1.5Z" fill="currentColor" stroke="none"/></g></g></svg>
+          </a>
+          <a href="https://discord.gg/keygraph-community" aria-label="Discord">
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><mask id="kgi-discord-ft" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><path d="M-2 -2H26V26H-2Z" fill="#fff" stroke="none"/><circle cx="8.6" cy="12" r="1.9" fill="#000" stroke="none"/><circle cx="15.4" cy="12" r="1.9" fill="#000" stroke="none"/></mask><g mask="url(#kgi-discord-ft)"><path d="M9.25 4Q6.6 4.4 4.4 5.5Q1.2 11 2 17.4Q4.5 19.5 7.2 20L8.6 17.7Q12 18.6 15.4 17.7L16.8 20Q19.5 19.5 22 17.4Q22.8 11 19.6 5.5Q17.4 4.4 14.75 4L14 5.5Q12 5.2 10 5.5Z" fill="currentColor" stroke="none"/></g></g></svg>
+          </a>
+          <a href="https://x.com/KeygraphHQ" aria-label="X">
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><path d="M3.5 3.25H8L20.5 20.75H16ZM19.5 2.75L13.35 10.1M10.65 13.9L4.5 21.25"/></g></svg>
+          </a>
+        </div>
+        <div class="kf-line">
+          <a href="/docs-cn/shannon/trust" class="footer-link">信任中心</a>
+          <a href="/docs-cn/shannon/code-security-posture" class="footer-link">代码安全态势</a>
+          <a href="/docs-cn/shannon/subprocessors" class="footer-link">子处理者</a>
+          <a href="/docs-cn/shannon/terms" class="footer-link">服务条款</a>
+          <a href="/docs-cn/shannon/privacy" class="footer-link">隐私政策</a>
+          <a href="/docs-cn/shannon/dpa" class="footer-link">数据处理协议（DPA）</a>
+          <a href="/docs-cn/shannon/privacy" class="footer-link" data-cc="show-preferencesModal">Cookie 设置</a>
+        </div>
+      </div>
+    </div>
+    
+    <div class="kf-shannon" aria-hidden="true"><canvas class="kh-canvas"></canvas></div>
+  </div>
+</footer>
+
+<script nonce="YOoNAhp3t0CAdlMeZXv1ACAX">
+/* The header stays in full at the top of the page at every scroll position. */
+(function () {
+  var nav = document.getElementById('main-nav');
+  if (!nav) return;
+  var logo = nav.querySelector('.nav-logo');
+  var plate = document.querySelector('.p2-hero-plate');
+  function onScroll() {
+    /* Whether the wordmark is currently overlapping the hero plate. Measured
+       from the two boxes rather than a scroll threshold, so it stays correct
+       as the plate's height changes with the viewport. */
+    if (logo && plate) {
+      var l = logo.getBoundingClientRect(), p = plate.getBoundingClientRect();
+      nav.classList.toggle('is-over-hero', l.bottom > p.top && l.top < p.bottom);
+    }
+  }
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+})();
+
+/* Outro fade. Progress is measured from the panel's own position rather than a
+   page-scroll threshold, so it behaves the same however tall the page above it
+   ends up being. */
+(function () {
+  var outro = document.getElementById('p2-outro');
+  if (!outro) return;
+  var mark = outro.querySelector('.p2-outro-mark');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var queued = false;
+
+  /* Where the letterforms actually start, as a percentage of the panel. Geist
+     sets its ink top 0.145em below the line box top (baseline at 0.855em less
+     a 0.710em cap rise), and the line box is what getBoundingClientRect
+     reports -- so the gradient would begin high by that much without it. */
+  function measure() {
+    if (!mark) return;
+    var pr = outro.getBoundingClientRect();
+    var mr = mark.getBoundingClientRect();
+    if (!pr.height) return;
+    var fs = parseFloat(getComputedStyle(mark).fontSize) || 0;
+    var inkTop = (mr.top - pr.top) + 0.145 * fs;
+    outro.style.setProperty('--mark-ink-top',
+      Math.max(0, Math.min(100, inkTop / pr.height * 100)).toFixed(2) + '%');
+  }
+  function apply() {
+    queued = false;
+    if (reduce.matches) return;
+    var r = outro.getBoundingClientRect();
+    /* 0 while the panel's top is still a full viewport away, 1 by the time it
+       has risen through 70% of the viewport. */
+    var span = window.innerHeight * 0.7;
+    var p = 1 - (r.top - window.innerHeight * 0.3) / span;
+    outro.style.setProperty('--outro', Math.max(0, Math.min(1, p)).toFixed(3));
+  }
+  function onScroll() {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(apply);
+  }
+  measure();
+  apply();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', function () { measure(); onScroll(); }, { passive: true });
+  window.addEventListener('load', measure);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+})();
+
+// Mobile nav hamburger
+(function() {
+  var hamburger = document.getElementById('nav-hamburger');
+  var menu = document.getElementById('nav-mobile-menu');
+  if (hamburger && menu) {
+    hamburger.addEventListener('click', function(e) {
+      e.stopPropagation();
+      hamburger.classList.toggle('open');
+      menu.classList.toggle('open');
+    });
+    document.addEventListener('click', function(e) {
+      if (!hamburger.contains(e.target) && !menu.contains(e.target)) {
+        hamburger.classList.remove('open');
+        menu.classList.remove('open');
+      }
+    });
+  }
+})();
+</script>
+<script nonce="YOoNAhp3t0CAdlMeZXv1ACAX">
+/* Ensembling figure: each pip names the patched vulnerability it stands
+   for, read from the check matrix, as a hover tooltip. */
+(function () {
+  var names = Array.prototype.map.call(document.querySelectorAll('.bm-check tbody .bm-vuln'),
+    function (el) { return el.textContent.replace(/\s+/g, ' ').trim(); });
+  Array.prototype.forEach.call(document.querySelectorAll('.bm-ens-pips'), function (row) {
+    Array.prototype.forEach.call(row.children, function (pip, i) { if (names[i]) pip.title = names[i]; });
+  });
+})();
+</script>
+<script defer src="public/lattice-crosses.js?v=1" nonce="YOoNAhp3t0CAdlMeZXv1ACAX"></script>
+<script defer src="public/nav-morph.js?v=4" nonce="YOoNAhp3t0CAdlMeZXv1ACAX"></script>
+<script defer src="/docs-cn/shannon/public/plain-chat.js?v=12" nonce="YOoNAhp3t0CAdlMeZXv1ACAX"></script>
+<script defer src="/docs-cn/shannon/public/closing-screen.js?v=3" nonce="YOoNAhp3t0CAdlMeZXv1ACAX"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" nonce="YOoNAhp3t0CAdlMeZXv1ACAX" data-cf-beacon='{"version":"2024.11.0","token":"b19c53e784cc40d2bdee6b6b412b14cd","spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

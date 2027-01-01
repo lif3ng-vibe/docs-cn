@@ -1,0 +1,42 @@
+/* Scanner hero: the copy stands in the dark over the horizon; the relief owns
+   everything under it and bleeds off three edges. */
+.kh-relief { --run: 150px; --fade: 10px; }
+.kh-relief .kh-copy { position: relative; z-index: 1; box-sizing: border-box; width: 100%; max-width: 1200px; margin: 0 auto; padding: 104px 24px 0; pointer-events: none; }
+.kh-relief .kh-copy a { pointer-events: auto; }
+.kh-relief h1 { font-size: clamp(56px, 7.1vw, 102px); line-height: 0.92; letter-spacing: -0.052em; margin-left: -0.05em; }
+.kh-relief h1 span { display: block; width: max-content; max-width: 100%; }
+.kh-relief .kh-foot { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 48px; align-items: center; margin-top: 30px; }
+.kh-relief .kh-sub { max-width: 56ch; order: -1; }
+.kh-relief .os-chip { display: inline-flex; align-items: center; gap: 8px; padding: 0; border: 0; background: none; color: var(--kg-ink); text-decoration: none; justify-self: end;
+  font-family: var(--sans); font-size: 13px; line-height: 1.3; font-weight: 500; letter-spacing: 0; text-transform: none; }
+.kh-relief .os-chip:is(:hover, :focus-visible) { color: var(--kg-copy); }
+@media (min-width: 1080px) { .kh-relief .os-chip { white-space: nowrap; } }
+.kh-relief .p2-cta-row { flex-wrap: nowrap; }
+@media (max-width: 1079px) {
+  .kh-relief .kh-foot { gap: 20px; }
+}
+@media (max-width: 600px) {
+  .kh-relief { --run: 80px; min-height: calc(860px + var(--run)); }
+  .kh-relief .kh-copy { padding: 92px 16px 0; }
+  .kh-relief h1 { font-size: 50px; line-height: 0.94; }
+}
+.p2-section:has(+ .kc) { padding-bottom: 80px; }
+
+/* Scanner closing: the copy stands under the rail of the blind. */
+.kc-blinds { display: flex; align-items: flex-end; }
+.kc-blinds .kc-copy { width: 100%; max-width: 1200px; margin: 0 auto; padding: 40px 24px 56px; }
+:is(#main-content, main) .kc-blinds h2 { max-width: 9.4em; font-size: clamp(38px, 4.6vw, 68px); line-height: 0.98; margin-left: -0.04em; letter-spacing: -0.048em; }
+.kc-blinds .kh-sub { margin-top: 24px; }
+.kc-blinds .p2-cta-row { margin-top: 28px; }
+@media (max-width: 600px) {
+  .kc-blinds { min-height: 780px; }
+  .kc-blinds .kc-copy { padding: 26px 16px 40px; }
+  :is(#main-content, main) .kc-blinds h2 { font-size: 54px; line-height: 0.94; }
+  .kc-blinds .kh-sub { margin-top: 18px; }
+}
+
+@media (max-width: 1000px) {
+  html #main-content .kh-relief .kh-foot { grid-template-columns: 1.2fr .75fr 1.65fr; }
+  html #main-content .kh-relief .os-chip { font-size: 11px; gap: 2px; }
+  html #main-content .kh-relief .p2-btn { padding-inline: 1vw; font-size: 11px; }
+}

@@ -1,0 +1,16 @@
+/* 联系我们: three ways in, each a word at full size. The whole row is the link. */
+.sx-ways { padding: 72px 0 48px; }
+.sx-ways li { border-top: 1px solid var(--kg-rule); }
+.sx-ways li:last-child { border-bottom: 1px solid var(--kg-rule); }
+.sx-ways li a { display: grid; grid-template-columns: minmax(0, 1fr) min(360px, 36%); gap: 24px 48px; align-items: end; padding: 44px 0 48px; color: inherit; text-decoration: none; transition: opacity 0.3s ease; }
+:is(#main-content, main) .sx-ways h2 { font-size: clamp(62px, 9.4vw, 142px); line-height: 0.86; letter-spacing: -0.048em; margin-left: -0.05em; max-width: none; white-space: nowrap; }
+.sx-go { display: inline-block; margin-top: 18px; font-size: 15px; line-height: 1.5; color: var(--kg-ink); text-decoration: underline; text-decoration-color: var(--kg-guide); text-decoration-thickness: 1px; text-underline-offset: 4px; transition: text-decoration-color 0.2s ease; }
+.sx-ways a:is(:hover, :focus-visible) .sx-go { text-decoration-color: var(--kg-ink); }
+.sx-go > span { display: inline-block; margin-left: 5px; transition: transform 0.3s ease; }
+.sx-ways a:hover .sx-go > span { transform: translateX(4px); }
+.sx-ways a:focus-visible { outline: 1px solid var(--kg-ink); outline-offset: 4px; }
+@media (max-width: 760px) { .sx-ways { padding: 48px 0 24px; } .sx-ways li a { padding: 30px 0 34px; gap: 20px; } .sx-go { padding: 4px 0; } }
+
+@media (max-width: 1000px) {
+  html #main-content .sx-ways li a h2 { font-size: 9.4vw; }
+}

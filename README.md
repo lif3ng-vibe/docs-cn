@@ -57,6 +57,7 @@
 | Claude Code 最佳实践 | `claude-code-best-practice-docs-cn/` | https://github.com/shanraisshan/claude-code-best-practice（上游无 web 文档站） | https://github.com/shanraisshan/claude-code-best-practice（快照 `cee187ab`，v2.1.348；纯 Markdown 仓库 124 篇 md 自建 Astro 7 + Starlight 0.41 站（issue #20 设计方向 M「手绘速写本」，默认标准可读字体 + 头部「字体：标准/手写」切换）：文档核心 48 篇 + CLAUDE.md + README 全译，changelog 12 篇（2.48MB）与播客/演示逐字稿 9 篇英文收录加未译说明条，附录 `.claude/`/`.codex/` 等工具配置 53 篇围栏原样收录；内链/徽章按 `](/`、`src="/`、`href="/` 三形态根绝对化，CI 三模式 sed 补前缀；非官方中文翻译） | 2026-12-17 |
 | n8n | `n8n-docs-cn/` | https://docs.n8n.io | https://github.com/n8n-io/n8n-docs（GitBook SaaS 托管、仓库仅 markdown 无站点工程，以官方 `.md` 页面导出为源——llms.txt 503 页核心 + integrations sitemap 967 页；Astro 7 + Starlight 0.42 重建中文镜像，全站 1471 页，除 4 个 release-notes 历史长卷按口径保留英文 + 页首中文导读外全部翻译；GitBook 显式锚点 4098 处保留使英文旧锚点不失效，跨页锚点全站回修至 15 处且均为上游固有坏链；Pagefind 离线搜索替代托管搜索；正文内链由 base-links rehype 插件构建期加前缀免 sed；License 为 Commons Clause + Apache 2.0（禁售卖、不禁衍生分发）；非官方中文镜像） | 2026-12-24 |
 | raea | `raea-docs-cn/` | https://raea.io | https://github.com/shinyobjectz/raea（站点工程未开源，线上 HTML 产物 2026-12-30 快照；157 页全量：营销 ~22 + 文档 135 含 CLI/SDK 参考 + 更新日志 17；SPA base shim + bundle 文案替换见该站 README；非官方中文镜像） | 2026-12-30 |
+| Shannon（线上镜像） | `shannon-docs-cn/` | https://keygraph.io/ | https://github.com/KeygraphHQ/shannon（站点工程未开源，线上构建产物 2026-12-31 快照；营销 31 页 + Starlight docs 35 页全量汉化，parse5 对子管线原位翻译、动效与交互零损伤，pagefind 搜索索引保持英文；非官方中文镜像） | 2026-12-31 |
 
 > OpenUI 子站亦为 pnpm monorepo（docs 子包 = Next.js 16 + Fumadocs 16，上游即 www.openui.com 源码）：`pnpm install → build:packages → docs build`，Next 按 `NEXT_BASE_PATH` 自动加前缀**无需 sed**，canonical/sitemap/llms.txt 由 `NEXT_PUBLIC_SITE_URL` 注入；静态导出后 `export-stubs.mjs` 补 redirects 桩页与 /demo/* 桩页（`NEXT_PUBLIC_DEMOS_DISABLED=1`）；产物在 `docs/out/`（见 CI 的 openui 构建段与其 README）。
 > Nimbus 子站与其他不同：上游是 pnpm monorepo（Astro 7 + 自研框架包），构建走 `pnpm install → 框架包 build → apps/www build`（见 `nimbus-docs-cn/README.md` 与 CI 的 nimbus 构建段）。
@@ -178,6 +179,7 @@ docs-cn/
 ├── claude-code-best-practice-docs-cn/  # Claude Code 最佳实践中文版（纯 md 上游自建 Astro 7 + Starlight 0.41，124 篇 md：50 篇中文页 + 21 篇英文收录 + 附录 53 篇原样收录；锚点映射在 .translation-state/anchor-maps/）
 ├── n8n-docs-cn/                        # n8n 官方文档全站中文镜像（Starlight 0.42 重建，1471 页，官方 .md 导出源；集成页统一译法在 .translation-state/integration-conventions.md，锚点映射在 .anchor-maps/）
 ├── raea-docs-cn/                       # raea 官网中文镜像（SSR+React SPA 混合站 HTML 产物镜像汉化，157 页 + hero-stage 应用；SPA base shim + bundle 文案 TM 替换，工具在 tools/）
+├── shannon-docs-cn/                    # Keygraph Shannon 官网中文镜像（营销站+Starlight docs 产物原位翻译 66 页，parse5 对子管线在 tools/，对子存档在 pairs/）
 └── docs/                  # 翻译流程的设计文档与实施计划
 ```
 
@@ -245,6 +247,7 @@ npm run build        # dist/ 可直接用 npm run preview 预览
 - LiteLLM：https://lif3ng-vibe.github.io/docs-cn/litellm/
 - Coolify：https://lif3ng-vibe.github.io/docs-cn/coolify/
 - raea：https://lif3ng-vibe.github.io/docs-cn/raea/
+- Shannon（线上镜像）：https://lif3ng-vibe.github.io/docs-cn/shannon/
 - Hallmark：https://lif3ng-vibe.github.io/docs-cn/hallmark/
 - AI Hero：https://lif3ng-vibe.github.io/docs-cn/aihero/
 - Agent Skills：https://lif3ng-vibe.github.io/docs-cn/agent-skills/
@@ -281,7 +284,25 @@ npm run build        # dist/ 可直接用 npm run preview 预览
 
 检查源站更新：Actions「检查源站更新」手动 dispatch（site=all 或选单站）；发现更新后可开「更新已收录站点」issue 增量跟进（见下行）。
 增量同步更新：检出变更后开「更新已收录站点」issue（check summary 有一键命令），打 sync label 后 CI 只译变更页并重新上线（>200 页回帖分批；上游删页跟随删除）。
+Trending 扫描：每日 CI 自动抓 [GitHub Trending](https://github.com/trending) 逐仓判断「是否已有中文文档」，月度 issue 日报（label `trending-report`，跨月自动开新单）；每周一 Claude 周度收录推荐榜（见下节）。
 任意需求：开「任意需求（全库修改）」issue 描述任何仓库级需求（管线/工具链/文档/工作流皆可），打 `request` label 后 CI 全库分析并回帖 2-3 个修改方案；回复 `continue`（可带方案号与修订，如 `continue 2`）CI 在 `request/issue-<编号>` 分支自动执行，完成后按表单「执行方式」自动合并 master 或开 PR——全程 CI 运行不占本地算力（触发词与翻译管线的 `/continue` 区分：这里是裸 `continue`）。
+
+## Trending 扫描（中文文档缺口日报）
+
+`.github/workflows/trending-scan.yml` 每天（北京时间上午）抓 [GitHub Trending](https://github.com/trending)，对榜单逐仓给出四档结论并按日追加到带 `trending-report` label 的月度 issue（标题「Trending 扫描月报 YYYY-MM」，跨月自动开新单）：
+
+- ✅ **本库已收录**：仓库命中 `sites.json` 的 `repo` 字段——已有中文文档
+- 🟡 **上游自带中文**：仓库树有 zh 文档路径（`README.zh-CN.md`、`docs/zh*`、`i18n/zh*` 等）或简介/homepage 中文信号；或**站点级探测**命中——homepage/docs 子域的 `hreflang` 中文候选、语言切换 `/zh` 链接、raw README 中文站直链，抓页面本体确证（`lang=zh*` 或 CJK ≥200 字且占比 ≥2%）后认定（覆盖文档在独立站点、源码不在仓库的形态，如 docs.firecrawl.dev/zh）
+- ⚪ **未确定**：git 树截断或 API 失败，需人工复核
+- 🔴 **无中文文档且未收录**：收录候选；trending 解析失败自动回落 GitHub Search API（报告标注来源）；同月已报过的 🔴 转「持续上榜」紧凑重列并标注连续上榜天数
+
+每周一追加 Claude 周度收录推荐榜（近 7 天 🔴 候选按文档规模/工具链/翻译可行性/优先级评估，Top ≤10）；只作推荐，绝不自动打 `request`/`translate` label，收录由人工确认后另开需求单。手动触发时可调 `since`（daily/weekly/monthly）、`limit`、`min_stars`，或勾选 `dry_run` 演练（报告只进 run summary 不回帖）。本地跑：
+
+```bash
+node scripts/trending-scan.mjs --dry-run                          # 联机演练：真实扫描，报告打 stdout 不回帖
+node scripts/trending-scan.mjs --fixture f.html --no-api --dry-run # 完全离线：本地 HTML 直接解析
+npm test                                                           # scripts/trending-scan.test.mjs 全链路单测
+```
 
 ## 许可
 

@@ -1,0 +1,6 @@
+[
+  { "s": "<strong>检测到（检测到（Detected））</strong>", "cn": "<strong>检测到（Detected）</strong>" },
+  { "s": "<strong>未检测到（未检测到（Not detected））</strong>", "cn": "<strong>未检测到（Not detected）</strong>" },
+  { "s": "<strong>无法判定（无法判定（Inconclusive））</strong>", "cn": "<strong>无法判定（Inconclusive）</strong>" },
+  { "s": ", signal ", "cn": "，信号 " }
+]

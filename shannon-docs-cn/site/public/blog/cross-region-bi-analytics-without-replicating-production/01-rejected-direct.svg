@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="59 14 620 268" width="806" height="348" role="img" aria-label="Rejected design: BI tool connected directly to both production cells and the CRM">
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9A968E"/></marker>
+<marker id="aht" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#F2ECE0"/></marker>
+</defs>
+<rect width="760" height="300" fill="#121110"/>
+<text x="380" y="34" font-family="'neue-haas-grotesk-text','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#C5C0B6" text-anchor="middle">Rejected: one tool, live credentials to three sensitive systems</text>
+<rect x="60" y="70" width="200" height="54" rx="6" fill="#121110" stroke="#64615C" stroke-width="1.25"/>
+<text x="160" y="91" font-family="'neue-haas-grotesk-text','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" font-weight="500" fill="#F2ECE0" text-anchor="middle">NA production</text>
+<text x="160" y="110" font-family="'neue-haas-grotesk-text','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#9A968E" text-anchor="middle">PostgreSQL</text>
+<line x1="268" y1="97" x2="470" y2="165" stroke="#9A968E" stroke-width="1" stroke-linecap="round" marker-end="url(#ah)"/>
+<rect x="60" y="138" width="200" height="54" rx="6" fill="#121110" stroke="#64615C" stroke-width="1.25"/>
+<text x="160" y="159" font-family="'neue-haas-grotesk-text','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" font-weight="500" fill="#F2ECE0" text-anchor="middle">EU production</text>
+<text x="160" y="178" font-family="'neue-haas-grotesk-text','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#9A968E" text-anchor="middle">PostgreSQL</text>
+<line x1="268" y1="165" x2="470" y2="165" stroke="#9A968E" stroke-width="1" stroke-linecap="round" marker-end="url(#ah)"/>
+<rect x="60" y="206" width="200" height="54" rx="6" fill="#121110" stroke="#64615C" stroke-width="1.25"/>
+<text x="160" y="227" font-family="'neue-haas-grotesk-text','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" font-weight="500" fill="#F2ECE0" text-anchor="middle">Attio</text>
+<text x="160" y="246" font-family="'neue-haas-grotesk-text','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#9A968E" text-anchor="middle">CRM</text>
+<line x1="268" y1="233" x2="470" y2="165" stroke="#9A968E" stroke-width="1" stroke-linecap="round" marker-end="url(#ah)"/>
+<rect x="478" y="135" width="200" height="60" rx="6" fill="#121110" stroke="#64615C" stroke-width="1.25"/>
+<text x="578" y="159" font-family="'neue-haas-grotesk-text','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" font-weight="500" fill="#F2ECE0" text-anchor="middle">Metabase</text>
+<text x="578" y="178" font-family="'neue-haas-grotesk-text','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#9A968E" text-anchor="middle">queries production directly</text>
+<text x="380" y="273" font-family="'neue-haas-grotesk-text','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#9A968E" text-anchor="middle">every dashboard author is one bad JOIN from a much larger blast radius</text>
+</svg>

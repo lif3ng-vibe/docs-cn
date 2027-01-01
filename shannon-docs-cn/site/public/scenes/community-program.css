@@ -1,0 +1,38 @@
+/* Community hero: the words stand clear of the seed head, beside it, or under
+   it where the frame is narrow. */
+.kh-rings { --run: 170px; --fade: 70px; display: flex; align-items: center; }
+.kh-rings .kh-copy { position: relative; z-index: 1; box-sizing: border-box; width: 100%; max-width: 1200px; margin: 0 auto; padding: 88px 24px 40px; pointer-events: none; }
+.kh-rings .kh-copy a { pointer-events: auto; }
+.kh-rings h1 { font-size: clamp(56px, min(6.6vw, 11.6svh), 100px); line-height: 0.92; letter-spacing: -0.052em; margin-left: -0.05em; }
+.kh-rings h1 span { display: block; width: max-content; max-width: 100%; }
+.kh-rings .kh-sub { margin-top: 28px; max-width: 54ch; text-wrap: pretty; }
+.kh-rings .p2-cta-row { margin-top: 28px; }
+@media (max-width: 900px) { .kh-rings { align-items: flex-end; } }
+@media (max-width: 600px) {
+  .kh-rings { --run: 0px; min-height: calc(790px + var(--run)); }
+  .kh-rings .kh-copy { padding: 24px 16px 36px; }
+  .kh-rings h1 { font-size: 46px; }
+  .kh-rings .kh-sub { margin-top: 20px; }
+  .kh-rings .p2-cta-row { margin-top: 20px; }
+}
+.p2-section:has(+ .kc) { padding-bottom: 80px; }
+
+/* Community closing: the copy stands in the opening, on the ground line. */
+.kc-mesh { display: flex; align-items: flex-end; }
+.kc-mesh .kc-copy { width: 100%; max-width: 1200px; margin: 0 auto; padding: 120px 24px 64px; pointer-events: none; }
+.kc-mesh .kc-copy a { pointer-events: auto; }
+.kc-mesh .kc-copy > * { margin-left: 38%; }
+:is(#main-content, main) .kc-mesh h2 { max-width: 8.4em; font-size: clamp(44px, 5.3vw, 78px); letter-spacing: -0.048em; line-height: 0.96; text-wrap: balance; }
+.kc-mesh .kh-sub { margin-top: 22px; max-width: 44ch; text-wrap: pretty; }
+.kc-mesh .p2-cta-row { margin-top: 26px; }
+@media (max-width: 900px) { .kc-mesh .kc-copy > * { margin-left: 16%; } }
+@media (max-width: 600px) {
+  .kc-mesh { min-height: 720px; }
+  .kc-mesh .kc-copy { padding: 120px 42px 44px; }
+  .kc-mesh .kc-copy > * { margin-left: 0; }
+  :is(#main-content, main) .kc-mesh h2 { font-size: 46px; }
+}
+
+/* In-page drawings (art-community-program.js): the size of each frame. */
+.sh-ag-art { height: 320px; background: var(--kg-page); }
+@media (max-width: 640px) { .sh-ag-art { height: 320px; } }

@@ -1,0 +1,178 @@
+[
+ {
+  "s": "FAQ | Shannon 文档",
+  "cn": "FAQ（汉化版）| Shannon 文档"
+ },
+ {
+  "s": "content=\"Common questions about self-hosting, BYOK, SARIF, AI providers, local models, and how Shannon exploits.\"",
+  "cn": "content=\"关于自托管、BYOK、SARIF、AI 提供方、本地模型，以及 Shannon 如何利用漏洞的常见问题。\""
+ },
+ {
+  "s": "Section titled “Can I self-host Shannon?”",
+  "cn": "小节 “Shannon 可以自托管吗？”"
+ },
+ {
+  "s": "Section titled “Does Shannon support bring your own key (BYOK)?”",
+  "cn": "小节 “Shannon 支持自带密钥（BYOK）吗？”"
+ },
+ {
+  "s": "Section titled “Does Shannon output SARIF?”",
+  "cn": "小节 “Shannon 会输出 SARIF 吗？”"
+ },
+ {
+  "s": "Section titled “Which AI providers does Shannon support?”",
+  "cn": "小节 “Shannon 支持哪些 AI 提供方？”"
+ },
+ {
+  "s": "Section titled “Can I run Shannon on a local or self-hosted model?”",
+  "cn": "小节 “Shannon 可以使用本地或自托管模型吗？”"
+ },
+ {
+  "s": "Section titled “Does Shannon actually exploit vulnerabilities, or just scan?”",
+  "cn": "小节 “Shannon 是真的会利用漏洞，还是只做扫描？”"
+ },
+ {
+  "s": "Section titled “How long does a scan take?”",
+  "cn": "小节 “一次扫描需要多长时间？”"
+ },
+ {
+  "s": "Section titled “Can I resume a scan that was interrupted?”",
+  "cn": "小节 “中断的扫描可以恢复吗？”"
+ },
+ {
+  "s": "Can I self-host Shannon?",
+  "cn": "Shannon 可以自托管吗？"
+ },
+ {
+  "s": "Does Shannon support bring your own key (BYOK)?",
+  "cn": "Shannon 支持自带密钥（BYOK）吗？"
+ },
+ {
+  "s": "Does Shannon output SARIF?",
+  "cn": "Shannon 会输出 SARIF 吗？"
+ },
+ {
+  "s": "Which AI providers does Shannon support?",
+  "cn": "Shannon 支持哪些 AI 提供方？"
+ },
+ {
+  "s": "Can I run Shannon on a local or self-hosted model?",
+  "cn": "Shannon 可以使用本地或自托管模型吗？"
+ },
+ {
+  "s": "Does Shannon actually exploit vulnerabilities, or just scan?",
+  "cn": "Shannon 是真的会利用漏洞，还是只做扫描？"
+ },
+ {
+  "s": "How long does a scan take?",
+  "cn": "一次扫描需要多长时间？"
+ },
+ {
+  "s": "Can I resume a scan that was interrupted?",
+  "cn": "中断的扫描可以恢复吗？"
+ },
+ {
+  "s": "Yes. Shannon runs inside your infrastructure in an ephemeral worker container. It mounts the repository read-only and writes results to a local workspace.",
+  "cn": "可以。Shannon 在你的基础设施内以一次性 worker 容器运行。它以只读方式挂载仓库，并把结果写入本地工作区。"
+ },
+ {
+  "s": "Keygraph never receives your source code and never proxies your model traffic. Your model requests go straight to the provider or endpoint you configure, and they carry source and application context with them. Point Shannon at a locally hosted endpoint and that traffic stays inside your environment too.",
+  "cn": "Keygraph 永远不会收到你的源码，也从不代理你的模型流量。你的模型请求直达你所配置的提供方或端点，且请求中会携带源码与应用上下文。把 Shannon 指向本地托管的端点，这部分流量同样会留在你的环境之内。"
+ },
+ {
+  "s": "Yes, always. You provide the LLM credentials in every deployment, open source and commercial. Shannon 开源版 sends model requests straight to the provider or endpoint you configure, and Keygraph never proxies them. In self-hosted 企业版 deployments, model requests never touch Keygraph’s infrastructure: they leave your environment only to reach the endpoint you configure. In Shannon Pro, which Keygraph hosts, model requests are routed through Keygraph’s LLM gateway.",
+  "cn": "始终如此。无论部署的是开源版还是商业版，LLM 凭据都由你提供。Shannon 开源版把模型请求直接发送到你所配置的提供方或端点，Keygraph 从不代理这些请求。在自托管的 Enterprise 部署中，模型请求绝不经过 Keygraph 的基础设施：它们只在访问你所配置端点时离开你的环境。在由 Keygraph 托管的 Shannon Pro 中，模型请求经由 Keygraph 的 LLM 网关路由。"
+ },
+ {
+  "s": "Yes. Shannon emits SARIF 2.1.0, the OASIS standard format for static analysis results, alongside structured JSON. Any SARIF consumer reads it: code scanning services, vulnerability management platforms, security dashboards, and CI/CD pipelines. SARIF also lists findings Shannon couldn’t exploit, each marked with its status.",
+  "cn": "会。Shannon 输出 SARIF 2.1.0（OASIS 静态分析结果标准格式），同时输出结构化 JSON。任何 SARIF 消费方都能读取：代码扫描服务、漏洞管理平台、安全仪表板与 CI/CD 流水线。SARIF 还会列出 Shannon 未能利用的发现项，每项都标注其状态。"
+ },
+ {
+  "s": "It is written by default on exploit-mode scans. To opt out, set ",
+  "cn": "漏洞利用模式扫描默认会写出 SARIF。如需关闭，请在配置文件中把 "
+ },
+ {
+  "s": " in your configuration file. See <a href=\"/docs/how-to/configuration/#sarif-output\">SARIF output</a>.",
+  "cn": "。参见<a href=\"/docs/how-to/configuration/#sarif-output\">SARIF 输出</a>。"
+ },
+ {
+  "s": "Anthropic, OpenAI, xAI, and AWS Bedrock are built in and configured directly by provider ID. xAI’s own API currently declines security workloads, so run Grok models through AWS Bedrock or Azure for now. Beyond those, Shannon runs on any provider in the Pi harness catalogue, named the same ",
+  "cn": "Anthropic、OpenAI、xAI 与 AWS Bedrock 已内建，并直接以提供方 ID 配置。xAI 自己的 API 目前拒绝安全类负载，所以现阶段请通过 AWS Bedrock 或 Azure 运行 Grok 模型。除此之外，Shannon 可运行在 Pi harness 目录中的任何提供方上，以同样的 "
+ },
+ {
+  "s": " way.",
+  "cn": " 方式命名。"
+ },
+ {
+  "s": "Any provider can be pointed at a proxy or LLM gateway through a ",
+  "cn": "任何提供方都可以通过 "
+ },
+ {
+  "s": "<a href=\"/docs/how-to/ai-providers/#custom-base-url\">custom base URL</a>",
+  "cn": "<a href=\"/docs/how-to/ai-providers/#custom-base-url\">自定义 base URL</a>"
+ },
+ {
+  "s": ", which overrides only the endpoint and keeps that provider’s API dialect. A model the catalogue does not carry, such as one a router or gateway serves under its own ID, or a self-hosted model, is described in a ",
+  "cn": "指向代理或 LLM 网关——这只会覆盖端点，并保留该提供方的 API 方言。目录未收录的模型（例如路由器或网关用自己的 ID 提供的模型，或自托管模型）则在一个 "
+ },
+ {
+  "s": "<a href=\"/docs/how-to/ai-providers/#custom-model-configuration\">custom model configuration</a>",
+  "cn": "<a href=\"/docs/how-to/ai-providers/#custom-model-configuration\">自定义模型配置</a>"
+ },
+ {
+  "s": " file and passed with ",
+  "cn": " 文件中描述，并通过 "
+ },
+ {
+  "s": ". Shannon uses a single model setting throughout a pentest.",
+  "cn": " 传入。Shannon 在整场渗透测试中使用单一模型设置。"
+ },
+ {
+  "s": "Yes. Shannon works with local models served through Ollama, vLLM, or LM Studio, which expose an OpenAI-compatible endpoint, as well as routers such as OpenRouter and LLM gateways. Most self-hosted models are not in the harness catalogue, so describe them in a custom model configuration file passed with ",
+  "cn": "可以。Shannon 可配合通过 Ollama、vLLM 或 LM Studio 提供的本地模型（它们暴露 OpenAI 兼容端点），以及 OpenRouter 之类的路由器与 LLM 网关使用。harness 目录未收录的模型（多数自托管模型属于此类）在自定义模型配置文件中描述，并通过 "
+ },
+ {
+  "s": "Capability varies. The server and the model must both support tool calling, because Shannon runs every step as a tool call. A model that does not follow Shannon’s instructions or tool-use constraints reliably will produce weaker pentests than a frontier model, so take this path only if you know how your chosen model behaves. See <a href=\"/docs/how-to/ai-providers/#local-and-self-hosted-models\">Local and self-hosted models</a>.",
+  "cn": "能力因模型而异。服务器与模型必须都支持工具调用，因为 Shannon 的每一步都以工具调用运行。如果模型不能稳定遵守 Shannon 的指令或工具使用约束，其渗透测试效果会弱于前沿模型，因此只有在你了解所选模型行为时才走这条路。参见<a href=\"/docs/how-to/ai-providers/#local-and-self-hosted-models\">本地与自托管模型</a>。"
+ },
+ {
+  "s": "Shannon executes real exploits. It reports a finding only when it has produced a working proof-of-concept, and discards hypotheses it cannot prove. It is a pentester, not a passive scanner, so run it only against systems you are authorized to test, and never against production. See <a href=\"/docs/explanations/safety/\">Safety &#x26; Limitations</a>.",
+  "cn": "Shannon 会执行真实漏洞利用。只有产出可运行的概念验证（PoC）时它才会报告发现项，无法证实的假设会被丢弃。它是渗透测试工具，不是被动扫描器，因此只对获得授权测试的系统运行，绝不针对生产环境。参见<a href=\"/docs/explanations/safety/\">安全与局限</a>。"
+ },
+ {
+  "s": "A full run typically takes a few hours, and longer on large repositories, slower models, or with ",
+  "cn": "一次完整运行通常需要数小时；仓库较大、模型较慢或启用 "
+ },
+ {
+  "s": "<a href=\"/docs/how-to/configuration/#security-code-analysis\">security code analysis</a>",
+  "cn": "<a href=\"/docs/how-to/configuration/#security-code-analysis\">安全代码分析</a>"
+ },
+ {
+  "s": " enabled. Check progress with ",
+  "cn": " 时耗时更长。用 "
+ },
+ {
+  "s": ", or tail the log with ",
+  "cn": " 查看进度，用 "
+ },
+ {
+  "s": ". See <a href=\"/docs/tutorials/quick-start/#monitor-progress\">Monitor progress</a>.",
+  "cn": " 跟踪日志。参见<a href=\"/docs/tutorials/quick-start/#monitor-progress\">监控进度</a>。"
+ },
+ {
+  "s": "Yes. Re-run ",
+  "cn": "可以。重新运行 "
+ },
+ {
+  "s": " with the same URL and the same ",
+  "cn": "，并使用相同的 URL 与相同的 "
+ },
+ {
+  "s": " workspace name, and Shannon skips the agents that already completed. Use ",
+  "cn": " 工作区名，Shannon 会跳过已完成的智能体。用 "
+ },
+ {
+  "s": " to find the name of an auto-named workspace. See <a href=\"/docs/how-to/workspaces/\">Workspaces &#x26; Resuming</a>.",
+  "cn": " 查找自动命名工作区的名称。参见<a href=\"/docs/how-to/workspaces/\">工作区与恢复</a>。"
+ }
+]

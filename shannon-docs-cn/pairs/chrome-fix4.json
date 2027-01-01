@@ -1,0 +1,9 @@
+[
+  { "s": "aria-label=\"Open menu\"", "cn": "aria-label=\"打开菜单\"" },
+  { "s": "aria-label=\"Search\"", "cn": "aria-label=\"搜索\"" },
+  { "s": "aria-label=\"Main\"", "cn": "aria-label=\"主内容\"" },
+  { "s": "aria-label=\"Menu\"", "cn": "aria-label=\"菜单\"" },
+  { "s": "Skip to main content", "cn": "跳到正文" },
+  { "s": "title=\"Copy to clipboard\"", "cn": "title=\"复制到剪贴板\"" },
+  { "s": "<span class=\"title\"></span><span class=\"sr-only\">Terminal window</span>", "cn": "<span class=\"title\"></span><span class=\"sr-only\">终端窗口</span>" }
+]

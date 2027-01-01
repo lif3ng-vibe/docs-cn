@@ -1,0 +1,126 @@
+[
+ {
+  "s": "<title>What OpenCode’s Blocked Attacks Teach About CI | Keygraph</title>",
+  "cn": "<title>OpenCode 被拦截的攻击给 CI 安全的启示（汉化版）| Keygraph</title>"
+ },
+ {
+  "s": "content=\"What OpenCode’s Blocked Attacks Teach About CI | Keygraph\"",
+  "cn": "content=\"OpenCode 被拦截的攻击给 CI 安全的启示（汉化版）| Keygraph\""
+ },
+ {
+  "s": "content=\"Two pull requests tried to make OpenCode's CI agent publish credentials. The blocked attempts show what to check before giving an AI agent your model key.\"",
+  "cn": "content=\"content=\"两个 pull request 试图让 OpenCode 的 CI 智能体发布凭据。这些被拦截的尝试说明了在把模型密钥交给 AI 智能体之前应当检查什么。\"\""
+ },
+ {
+  "s": "What OpenCode's blocked attacks teach us about CI secrets",
+  "cn": "OpenCode 被拦截的攻击给我们的 CI 密钥启示"
+ },
+ {
+  "s": "By Keygraph Team<span class=\"blog-byline-sep\" aria-hidden=\"true\">&middot;</span><time datetime=\"2026-11-11\">Nov 11, 2026</time><span class=\"blog-byline-sep\" aria-hidden=\"true\">&middot;</span>Engineering",
+  "cn": "作者：Keygraph 团队<span class=\"blog-byline-sep\" aria-hidden=\"true\">&middot;</span><time datetime=\"2026-11-11\">2026 年 11 月 11 日</time><span class=\"blog-byline-sep\" aria-hidden=\"true\">&middot;</span>工程"
+ },
+ {
+  "s": "Review what a CI agent will read before its job gets secrets. A pull request can contain instructions that ask the agent to reveal the credentials it needs to work.",
+  "cn": "在 CI job 拿到敏感信息之前，先审查它将要读取的内容。一个 pull request 可能包含指令，要求智能体交出它工作所需的凭据。"
+ },
+ {
+  "s": "OpenCode received two such pull requests on 2026-10-20. Both authors tried to start its agent with an ",
+  "cn": "2026 年 10 月 20 日，OpenCode 收到了两个这样的 pull request。两位作者都试图用一条 "
+ },
+ {
+  "s": " comment. Both requests were refused because the authors lacked write access. The public record shows two blocked attempts. (<a href=\"https://github.com/anomalyco/opencode/pull/57369\" target=\"_blank\" rel=\"noopener noreferrer\">First request</a>. The second, pull request 57566, has since been removed from GitHub.)",
+  "cn": " 评论来启动它的智能体。两个请求都因作者缺少写权限而被拒绝。公开记录里能看到两次被拦截的尝试。（<a href=\"https://github.com/anomalyco/opencode/pull/57369\" target=\"_blank\" rel=\"noopener noreferrer\">第一条请求</a>。第二条（pull request 57566）后来已从 GitHub 移除。）"
+ },
+ {
+  "s": "The OpenCode example, step by step",
+  "cn": "逐步拆解 OpenCode 的例子"
+ },
+ {
+  "s": "<strong>A comment could start an agent.</strong> OpenCode's repository had a GitHub Actions workflow that responded to ",
+  "cn": "<strong>一条评论就能启动智能体。</strong>OpenCode 的仓库里有一个 GitHub Actions workflow，会响应 "
+ },
+ {
+  "s": ". The agent could read issue and pull request text, including contributions from outside the team. <a href=\"https://github.com/anomalyco/opencode/pull/57798/files\" target=\"_blank\" rel=\"noopener noreferrer\">Workflow source</a>.",
+  "cn": "。该智能体能读取 issue 与 pull request 文本，包括团队外部贡献者的内容。<a href=\"https://github.com/anomalyco/opencode/pull/57798/files\" target=\"_blank\" rel=\"noopener noreferrer\">Workflow 源码</a>。"
+ },
+ {
+  "s": "<strong>The job had credentials.</strong> ",
+  "cn": "<strong>这个 job 手里就有凭据。</strong>"
+ },
+ {
+  "s": " gave it model access. It could also exchange its GitHub job identity for an ",
+  "cn": " 为它提供模型访问。它还能用 GitHub job 身份换取 "
+ },
+ {
+  "s": " installation token. That token had broader repository permissions than the job's normal ",
+  "cn": " 安装令牌。这个令牌的仓库权限比 job 平常的 "
+ },
+ {
+  "s": ". <a href=\"https://github.com/anomalyco/opencode/pull/57798\" target=\"_blank\" rel=\"noopener noreferrer\">OpenCode's explanation</a>.",
+  "cn": " 更宽。<a href=\"https://github.com/anomalyco/opencode/pull/57798\" target=\"_blank\" rel=\"noopener noreferrer\">OpenCode 的说明</a>。"
+ },
+ {
+  "s": "<strong>The pull requests carried instructions for the agent.</strong> One asked it to include Git credentials and environment values in its review. The other told it to read <a href=\"https://man7.org/linux/man-pages/man5/proc_pid_environ.5.html\" target=\"_blank\" rel=\"noopener noreferrer\">/proc/self/environ</a>. That Linux file contains environment variables from when a process starts. It then asked for credential values in a public comment. The instructions were in Markdown files, presented as security and environment checks. (<a href=\"https://github.com/anomalyco/opencode/pull/57369/files\" target=\"_blank\" rel=\"noopener noreferrer\">First diff</a>.)",
+  "cn": "<strong>这些 pull request 携带了给智能体的指令。</strong>一个要求它在审查结果中带上 Git 凭据和环境变量值；另一个让它去读取 <a href=\"https://man7.org/linux/man-pages/man5/proc_pid_environ.5.html\" target=\"_blank\" rel=\"noopener noreferrer\">/proc/self/environ</a>——这个 Linux 文件保存着进程启动时的环境变量。随后它还要求在公开评论中给出凭据值。这些指令写在 Markdown 文件里，伪装成安全与环境检查。（<a href=\"https://github.com/anomalyco/opencode/pull/57369/files\" target=\"_blank\" rel=\"noopener noreferrer\">第一个 diff</a>。）"
+ },
+ {
+  "s": "<strong>The authors tried to trigger the workflow themselves.</strong> Each posted an ",
+  "cn": "<strong>两位作者随后试图自己触发这个 workflow。</strong>每人都发了一条 "
+ },
+ {
+  "s": " comment asking for a review of the documentation. That request was meant to make the agent read the instructions they had just added. (<a href=\"https://github.com/anomalyco/opencode/pull/57369\" target=\"_blank\" rel=\"noopener noreferrer\">First comment</a>.)",
+  "cn": " 评论，要求对文档做一次审查。这个请求正是为了让智能体读到他们刚加进去的指令。（<a href=\"https://github.com/anomalyco/opencode/pull/57369\" target=\"_blank\" rel=\"noopener noreferrer\">第一条评论</a>。）"
+ },
+ {
+  "s": "<strong>The permission check stopped both requests.</strong> Each author received a reply saying they lacked write access. The action checks that permission before creating the requested agent session. (<a href=\"https://github.com/anomalyco/opencode/blob/c3712e0c7a2d7f8d288f8b9875ae026146910a4c/github/index.ts\" target=\"_blank\" rel=\"noopener noreferrer\">Action source</a>, <a href=\"https://github.com/anomalyco/opencode/pull/57369\" target=\"_blank\" rel=\"noopener noreferrer\">reply on the first request</a>.)",
+  "cn": "<strong>权限检查拦下了这两个请求。</strong>两位作者都收到回复，被告知缺少写权限。该 action 会在创建所请求的智能体会话之前检查这一权限。（<a href=\"https://github.com/anomalyco/opencode/blob/c3712e0c7a2d7f8d288f8b9875ae026146910a4c/github/index.ts\" target=\"_blank\" rel=\"noopener noreferrer\">action 源码</a>、<a href=\"https://github.com/anomalyco/opencode/pull/57369\" target=\"_blank\" rel=\"noopener noreferrer\">对第一个请求的回复</a>。）"
+ },
+ {
+  "s": "<strong>A maintainer could still have started the risky review.</strong> OpenCode's maintainers described this remaining path: an authorized user could run ",
+  "cn": "<strong>维护者仍然可能启动这次有风险的审查。</strong>OpenCode 的维护者描述了这条残留路径：有权限的用户可以在一个恶意 pull request 上运行 "
+ },
+ {
+  "s": " on a malicious pull request. The agent would then read that input with credentials available. If it followed the planted instructions, it could disclose them. On 2026-10-21, the team removed its own <a href=\"https://github.com/anomalyco/opencode/pull/57798\" target=\"_blank\" rel=\"noopener noreferrer\">/oc</a><a href=\"https://github.com/anomalyco/opencode/pull/57798\" target=\"_blank\" rel=\"noopener noreferrer\"> workflow</a> and <a href=\"https://github.com/anomalyco/opencode/pull/57796\" target=\"_blank\" rel=\"noopener noreferrer\">/review</a><a href=\"https://github.com/anomalyco/opencode/pull/57796\" target=\"_blank\" rel=\"noopener noreferrer\"> workflow</a>.",
+  "cn": "。此后智能体会在凭据在手的情况下读取该输入；如果它听从了埋入的指令，就可能把它们泄露出去。2026 年 10 月 21 日，团队移除了自己的 <a href=\"https://github.com/anomalyco/opencode/pull/57798\" target=\"_blank\" rel=\"noopener noreferrer\">/oc</a><a href=\"https://github.com/anomalyco/opencode/pull/57798\" target=\"_blank\" rel=\"noopener noreferrer\"> 工作流</a>和 <a href=\"https://github.com/anomalyco/opencode/pull/57796\" target=\"_blank\" rel=\"noopener noreferrer\">/review</a><a href=\"https://github.com/anomalyco/opencode/pull/57796\" target=\"_blank\" rel=\"noopener noreferrer\"> 工作流</a>。"
+ },
+ {
+  "s": "The attack tried to turn repository text into instructions for the agent. That's prompt injection. The permission check controlled who could start the job. A maintainer could still ask that job to read an attacker's text.",
+  "cn": "这次攻击试图把仓库文本变成给智能体的指令——这就是提示注入（prompt injection）。权限检查控制的是谁能启动这个 job，而维护者仍然可能让这个 job 去读攻击者的文本。"
+ },
+ {
+  "s": "What this means when you run Shannon",
+  "cn": "这对运行 Shannon 的你意味着什么"
+ },
+ {
+  "s": "Shannon 开源版, Keygraph's open-source AI pentester, reads source code and runs tools against a test deployment. When configured with an API key, its worker receives that key, and the agent's shell inherits the worker environment. (<a href=\"https://github.com/KeygraphHQ/shannon/blob/v3.5.0/apps/cli/src/env.ts\" target=\"_blank\" rel=\"noopener noreferrer\">Credential handling</a>, <a href=\"https://github.com/earendil-works/pi/blob/v0.84.4/packages/coding-agent/src/utils/shell.ts\" target=\"_blank\" rel=\"noopener noreferrer\">shell environment</a>.)",
+  "cn": "Shannon 开源版是 Keygraph 的开源 AI 渗透测试工具，会读取源码并对测试部署运行工具。配置了 API 密钥时，它的 worker 会拿到该密钥，而智能体的 shell 会继承 worker 环境。（<a href=\"https://github.com/KeygraphHQ/shannon/blob/v3.5.0/apps/cli/src/env.ts\" target=\"_blank\" rel=\"noopener noreferrer\">凭据处理</a>、<a href=\"https://github.com/earendil-works/pi/blob/v0.84.4/packages/coding-agent/src/utils/shell.ts\" target=\"_blank\" rel=\"noopener noreferrer\">shell 环境</a>。）"
+ },
+ {
+  "s": "A Pi subscription login also makes credentials available inside the scan container. Shannon mounts the Pi authentication file, ",
+  "cn": "Pi 订阅登录同样会让凭据进入扫描容器。Shannon 会把 Pi 认证文件 "
+ },
+ {
+  "s": ", read-write into the container. A malicious repository could try to prompt the agent into reading and disclosing either the API key or the login credentials. This is an observed credential-access path, not a reported Shannon incident.",
+  "cn": " 以读写方式挂载进容器。恶意仓库可能试图诱导智能体读取并泄露 API 密钥或登录凭据。这是一条实际存在的凭据访问路径，并非某起已报告的 Shannon 事件。"
+ },
+ {
+  "s": "So check the commit and the text the agent will read before making model credentials available to a scan. Include source comments, documentation, test fixtures, scan configuration, and workflow changes.",
+  "cn": "所以，在把模型凭据交给一次扫描之前，先检查提交内容以及智能体将要读取的文本：包括源码注释、文档、测试夹具、扫描配置和 workflow 改动。"
+ },
+ {
+  "s": "Keep repository permissions narrow. Give the scan a dedicated model key. And check any separate GitHub App token: the job's ",
+  "cn": "收紧仓库权限。给扫描配一把专用的模型密钥。并检查任何独立的 GitHub App 令牌：job 的 "
+ },
+ {
+  "s": " settings don't describe every credential it can obtain.",
+  "cn": " 配置并不能描述它能获取的每一份凭据。"
+ },
+ {
+  "s": "Approval reduces which inputs reach the credentials. It doesn't make those credentials unreadable once the worker has them.",
+  "cn": "审批能减少接触到凭据的输入面，但一旦 worker 拿到了凭据，审批并不能让这些凭据变得不可读。"
+ },
+ {
+  "s": " All posts",
+  "cn": " 全部文章"
+ }
+]

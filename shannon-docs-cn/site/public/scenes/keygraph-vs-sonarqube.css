@@ -1,0 +1,32 @@
+/* SonarQube hero: two huge words on the ground, the small text beside them,
+   the pendulums over everything. */
+.kh-pendulum { display: flex; align-items: flex-end; min-height: clamp(720px, calc(100svh - 54px), 920px); }
+.kh-pendulum .kh-copy { position: relative; z-index: 1; box-sizing: border-box; width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px 48px; display: flex; justify-content: space-between; align-items: flex-end; gap: 48px; }
+.kh-pendulum h1 { flex: none; font-size: clamp(72px, min(10vw, 17.5svh), 148px); line-height: 1; letter-spacing: -0.055em; margin: 0 0 -0.16em -0.05em; white-space: nowrap; }
+.kh-pendulum .kh-foot { flex: 0 1 300px; }
+.kh-pendulum .kh-sub { max-width: none; text-wrap: pretty; }
+.kh-pendulum .p2-cta-row { margin-top: 24px; }
+@media (max-width: 1100px) {
+  .kh-pendulum .kh-copy { gap: 3vw; }
+  .kh-pendulum h1 { font-size: 6.5vw; }
+  .kh-pendulum .kh-foot { flex: 1; min-width: 0; }
+}
+@media (max-width: 600px) {
+  .kh-pendulum { min-height: 880px; }
+  .kh-pendulum .kh-copy { padding: 0 16px 32px; }
+  html #main-content .kh-pendulum .p2-btn { font-size: 11px; padding: 5px 1vw; }
+}
+
+/* SonarQube closing: the copy stands right of the middle, in the open under
+   the curve where the strings end. */
+.kc-strings { display: flex; align-items: flex-end; }
+:is(#main-content, main) .kc-strings h2 { width: max-content; max-width: 100%; font-size: clamp(38px, 4.5vw, 66px); line-height: 0.98; margin-left: -0.04em; text-wrap: wrap; }
+.kc-strings .kc-copy { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px 84px 480px; }
+.kc-strings .kh-sub { margin-top: 24px; }
+.kc-strings .p2-cta-row { margin-top: 28px; }
+@media (max-width: 1099px) { .kc-strings .kc-copy { padding-left: 24px; } }
+@media (max-width: 600px) {
+  .kc-strings { min-height: 820px; }
+  .kc-strings .kc-copy { padding: 0 16px 48px; }
+  :is(#main-content, main) .kc-strings h2 { font-size: min(13.2vw, 56px); max-width: 6.5em; }
+}

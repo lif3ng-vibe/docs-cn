@@ -1,0 +1,20 @@
+/* 联系我们: copy on the ground line, the two ripples above it and to the right. */
+.kh-two { display: flex; align-items: flex-end; min-height: clamp(560px, 78svh, 820px); }
+.kh-two .kh-copy { position: relative; z-index: 1; box-sizing: border-box; width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px 48px; }
+.kh-two .kh-copy > div { width: max-content; max-width: 100%; }
+.kh-two h1 { font-size: clamp(72px, 13vw, 190px); line-height: 0.86; letter-spacing: -0.055em; margin-left: -0.05em; }
+.kh-two .kh-sub { margin-top: 24px; max-width: 48ch; }
+@media (max-width: 600px) { .kh-two { min-height: clamp(520px, 81svh, 620px); } .kh-two .kh-copy { padding: 0 16px 32px; } .kh-two h1 { font-size: 76px; } }
+
+/* 联系我们, closing: copy top left, the run of slabs comes round under it. */
+.kc-domino { min-height: clamp(652px, 90svh, 975px); }
+.kc-domino::after { height: 10%; }
+.kc-domino .kc-copy { width: 100%; max-width: 1200px; margin: 0 auto; padding: 72px 24px 0; }
+:is(#main-content, main) .kc-domino h2 { font-size: clamp(46px, 6.4vw, 96px); letter-spacing: -0.05em; line-height: 0.92; max-width: 7.2em; margin-left: -0.04em; }
+.kc-domino .kh-sub { margin-top: 28px; }
+.kc-domino .p2-cta-row { margin-top: 28px; }
+@media (max-width: 600px) {
+  .kc-domino { min-height: 774px; }
+  .kc-domino .kc-copy { padding: 72px 16px 0; }
+  :is(#main-content, main) .kc-domino h2 { font-size: 50px; }
+}

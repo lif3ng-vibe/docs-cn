@@ -1,0 +1,39 @@
+/* GitHub Advanced 安全 hero: the copy stands at the right like a station
+   building, and every track in the yard comes round under it. */
+.kh-yard .kh-copy { position: relative; z-index: 1; box-sizing: border-box; width: 100%; max-width: 1200px; margin: 0 auto;
+  padding: clamp(96px, 13.5svh, 132px) 24px 0; display: grid; grid-template-columns: max-content; justify-content: end; }
+.kh-yard h1 { font-size: clamp(40px, 5.1vw, 76px); line-height: 0.96; letter-spacing: -0.045em; margin-left: -0.04em; }
+.kh-yard .kh-foot { width: 0; min-width: 100%; margin-top: 32px; }
+.kh-yard .kh-sub { max-width: 54ch; }
+.kh-yard .kh-sub b { font-weight: inherit; color: inherit; }
+.kh-yard .p2-cta-row { margin-top: 28px; }
+.kh-yard { --fade: 20px; min-height: clamp(780px, calc(100svh - 54px), 920px); }
+@media (max-width: 600px) {
+  .kh-yard { min-height: 980px; }
+  .kh-yard .kh-copy { padding: 104px 16px 0; grid-template-columns: 100%; }
+  .kh-yard h1 { font-size: min(10.1vw, 46px); }
+  .kh-yard h1 br { display: none; }
+  .kh-yard .kh-foot { margin-top: 24px; }
+}
+
+/* GitHub Advanced 安全 closing: the copy is a band across the top, the
+   headline at the left and the rest at the right, and the board runs on under
+   it. The last tenth is left to the fade into the footer. */
+.kc-galton { min-height: clamp(960px, 116svh, 1140px); }
+.kc-galton::after { height: 9.5%; }
+.kc-galton .kc-copy { width: 100%; max-width: 1200px; margin: 0 auto; padding: clamp(84px, 12svh, 108px) 24px 0; }
+:is(#main-content, main) .kc-galton h2 { font-size: clamp(40px, 5vw, 72px); line-height: 0.96; margin-left: -0.04em; text-wrap: wrap; }
+.kc-galton .kh-sub { max-width: 60ch; margin-top: 24px; }
+.kc-galton .p2-cta-row { margin-top: 28px; }
+@media (max-width: 1000px) {
+}
+@media (max-width: 600px) {
+  .kc-galton { min-height: 1002px; }
+  .kc-galton .kc-copy { padding: 56px 16px 0; }
+  .kc-galton .kh-sub { max-width: 330px; }
+  :is(#main-content, main) .kc-galton h2 { font-size: min(13.2vw, 56px); max-width: 6.5em; }
+}
+
+/* In-page drawings (art-keygraph-vs-github-advanced-security.js): the size of each frame. */
+.kgx-ag .sh-ag-art, .kgx-ag.is-panels .sh-ag-art { height: 350px; aspect-ratio: auto; background: var(--kg-page); }
+@media (max-width: 640px) { .kgx-ag .sh-ag-art, .kgx-ag.is-panels .sh-ag-art { height: 330px; } }

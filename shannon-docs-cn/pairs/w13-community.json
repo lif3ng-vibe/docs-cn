@@ -1,0 +1,114 @@
+[
+ {
+  "s": "Community & Support | Shannon 文档",
+  "cn": "社区与支持（汉化版）| Shannon 文档"
+ },
+ {
+  "s": "content=\"License, community office hours, Discord, acknowledgements, and where to report issues.\"",
+  "cn": "content=\"许可证、社区办公时间、Discord、致谢，以及问题反馈渠道。\""
+ },
+ {
+  "s": "Section titled “License”",
+  "cn": "小节 “许可证”"
+ },
+ {
+  "s": "Section titled “Community office hours”",
+  "cn": "小节 “社区办公时间”"
+ },
+ {
+  "s": "Section titled “Issues and feature requests”",
+  "cn": "小节 “问题与功能请求”"
+ },
+ {
+  "s": "Section titled “Stay connected”",
+  "cn": "小节 “保持联系”"
+ },
+ {
+  "s": "Section titled “Acknowledgements”",
+  "cn": "小节 “致谢”"
+ },
+ {
+  "s": "Section titled “For AI agents”",
+  "cn": "小节 “面向 AI 智能体”"
+ },
+ {
+  "s": ">License<",
+  "cn": ">许可证<"
+ },
+ {
+  "s": "Community office hours",
+  "cn": "社区办公时间"
+ },
+ {
+  "s": "Issues and feature requests",
+  "cn": "问题与功能请求"
+ },
+ {
+  "s": "Stay connected",
+  "cn": "保持联系"
+ },
+ {
+  "s": "Acknowledgements",
+  "cn": "致谢"
+ },
+ {
+  "s": "For AI agents",
+  "cn": "面向 AI 智能体"
+ },
+ {
+  "s": "Shannon 开源版 is licensed under the <a href=\"https://github.com/KeygraphHQ/shannon/blob/main/LICENSE\">GNU Affero General Public License v3.0</a>.",
+  "cn": "Shannon 开源版采用 <a href=\"https://github.com/KeygraphHQ/shannon/blob/main/LICENSE\">GNU Affero General Public License v3.0</a> 许可证。"
+ },
+ {
+  "s": "Commercial and enterprise licensing is available for organizations that need different license terms, commercial support, private redistribution, managed-service use, or broader deployment options. This includes <a href=\"/docs/explanations/keygraph-platform/\">Shannon Pro and 企业版</a>. For commercial licensing, contact <a href=\"mailto:shannon@keygraph.io\">shannon@keygraph.io</a>.",
+  "cn": "对于需要不同许可条款、商业支持、私有再分发、托管服务使用或更广部署选项的组织，我们提供商业与企业授权，其中包括 <a href=\"/docs/explanations/keygraph-platform/\">Shannon Pro 与 Enterprise</a>。如需商业授权，请联系 <a href=\"mailto:shannon@keygraph.io\">shannon@keygraph.io</a>。"
+ },
+ {
+  "s": "Community office hours are available for hands-on help with bugs, deployments, and configuration questions.",
+  "cn": "社区办公时间可为缺陷、部署与配置问题提供上手实操的帮助。"
+ },
+ {
+  "s": "<strong>US/EU:</strong> Thursday, 10:00 AM PT",
+  "cn": "<strong>美国/欧洲：</strong>周四 上午 10:00（太平洋时间）"
+ },
+ {
+  "s": "<strong>Asia:</strong> Thursday, 2:00 PM IST",
+  "cn": "<strong>亚洲：</strong>周四 下午 2:00（印度标准时间）"
+ },
+ {
+  "s": "<a href=\"https://cal.com/george-flores-keygraph/shannon-community-office-hours\">Book a slot</a>",
+  "cn": "<a href=\"https://cal.com/george-flores-keygraph/shannon-community-office-hours\">预约时段</a>"
+ },
+ {
+  "s": "<a href=\"https://discord.gg/keygraph-community\">Join Discord</a> to ask questions, share feedback, and connect with other Shannon users.",
+  "cn": "<a href=\"https://discord.gg/keygraph-community\">加入 Discord</a>，提问、分享反馈，并与其他 Shannon 用户交流。"
+ },
+ {
+  "s": "At this time, Keygraph is not accepting external code contributions. Issues are welcome for bug reports and feature requests:",
+  "cn": "目前 Keygraph 不接受外部代码贡献。欢迎通过 Issue 提交缺陷报告与功能请求："
+ },
+ {
+  "s": "<a href=\"https://github.com/KeygraphHQ/shannon/issues\">Report bugs</a>",
+  "cn": "<a href=\"https://github.com/KeygraphHQ/shannon/issues\">报告缺陷</a>"
+ },
+ {
+  "s": "<a href=\"https://github.com/KeygraphHQ/shannon/discussions\">Suggest features</a>",
+  "cn": "<a href=\"https://github.com/KeygraphHQ/shannon/discussions\">建议新功能</a>"
+ },
+ {
+  "s": "<a href=\"https://keygraph.io\">Keygraph website</a>",
+  "cn": "<a href=\"https://keygraph.io\">Keygraph 网站</a>"
+ },
+ {
+  "s": "Shannon builds on <a href=\"https://github.com/earendil-works/pi\">Pi</a>, the open-source agent harness that runs its agents, <a href=\"https://github.com/microsoft/playwright-cli\">Playwright CLI</a>, and <a href=\"https://github.com/google/mantis\">Mantis</a>. Thanks to their maintainers.",
+  "cn": "Shannon 构建在 <a href=\"https://github.com/earendil-works/pi\">Pi</a>（运行其智能体的开源智能体框架）、<a href=\"https://github.com/microsoft/playwright-cli\">Playwright CLI</a> 与 <a href=\"https://github.com/google/mantis\">Mantis</a> 之上。感谢这些项目的维护者。"
+ },
+ {
+  "s": "See <a href=\"https://github.com/KeygraphHQ/shannon/blob/main/THIRD_PARTY_NOTICES.md\">THIRD_PARTY_NOTICES.md</a> for licensing and attribution details.",
+  "cn": "许可与署名详情参见 <a href=\"https://github.com/KeygraphHQ/shannon/blob/main/THIRD_PARTY_NOTICES.md\">THIRD_PARTY_NOTICES.md</a>。"
+ },
+ {
+  "s": "Shannon’s repository includes machine-readable maps for LLMs and AI agents: <a href=\"https://github.com/KeygraphHQ/shannon/blob/main/llms.txt\">llms.txt</a> for a concise repository map, and <a href=\"https://github.com/KeygraphHQ/shannon/blob/main/llms-full.txt\">llms-full.txt</a> for the README and docs combined into one file.",
+  "cn": "Shannon 仓库为 LLM 与 AI 智能体提供了机器可读的地图：<a href=\"https://github.com/KeygraphHQ/shannon/blob/main/llms.txt\">llms.txt</a> 是精简版仓库地图，<a href=\"https://github.com/KeygraphHQ/shannon/blob/main/llms-full.txt\">llms-full.txt</a> 则将 README 与文档合并为一个文件。"
+ }
+]

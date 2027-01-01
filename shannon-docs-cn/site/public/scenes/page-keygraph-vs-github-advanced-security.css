@@ -1,0 +1,60 @@
+/* Only what the GitHub Advanced 安全 comparison needs on top of page.css. */
+:is(#main-content, main) .sx b { font-weight: 500; color: var(--kg-ink); }
+:is(#main-content, main) .sx-lead-say .sx-big + p { max-width: 68ch; }
+
+/* The skyline: the heading stands in the sky at the left, the tallest tower
+   rises beside it. Each tower's name is drawn under the street. */
+.sx-reach .sx-field { height: clamp(380px, 30vw, 560px); }
+:is(#main-content, main) .sx-reach .sx-head p { max-width: 52ch; }
+.sx-reach .sx-pair { margin-top: 112px; }
+:is(#main-content, main) .sx.sx-reach .sx-pair h3 { font-size: clamp(32px, 3.1vw, 46px); }
+.sx-marks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(4, auto); grid-auto-flow: column; gap: 8px 24px; margin-top: 36px !important; }
+.sx-marks li { position: relative; padding-left: 25px; font-size: 15px; line-height: 1.5; color: var(--kg-ink); }
+.sx-marks li:has(.sx-mark-no) { color: var(--kg-muted); }
+.sx-marks .sx-mark { position: absolute; left: 0; top: 5px; }
+:is(#main-content, main) .sx .sx-reach .sx-pair p:not(.sx-tag), :is(#main-content, main) .sx-reach .sx-pair p:not(.sx-tag) { margin-top: 32px; }
+:is(#main-content, main) .sx.sx-reach .sx-pair h3 + .sx-tag { margin-top: 12px; }
+
+/* The chains: one link per stage, the stage's name inside its own link. */
+.sx-loop .sx-head { grid-template-columns: minmax(0, 1fr) min(360px, 36%); }
+.sx-side { display: grid; grid-template-columns: minmax(0, 1fr) min(360px, 36%); gap: 0 48px; align-items: end; margin-top: 88px; }
+.sx-side h3 { grid-column: 1; }
+:is(#main-content, main) .sx .sx-side .sx-score { grid-column: 1; margin: 12px 0 0 -0.05em; font-family: 'neue-haas-grotesk-display', var(--sans); word-spacing: 0.07em; font-size: clamp(64px, 7vw, 108px); line-height: 0.86; letter-spacing: -0.06em; color: var(--kg-ink); max-width: none; white-space: nowrap; }
+:is(#main-content, main) .sx .sx-ghas :is(h3, .sx-score) { color: var(--kg-muted); }
+.sx-side p:last-child { grid-column: 2; grid-row: 1 / 3; }
+.sx .sx-chain { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); height: var(--link, clamp(200px, 17vw, 330px)); margin-top: 60px; align-items: center; }
+.sx-chain li { text-align: center; font-size: 15px; line-height: 1.4; font-weight: 500; color: var(--kg-ink); }
+.sx-loop .sx-cols { margin-top: 96px; }
+
+/* Two paragraphs under a statement. */
+.sx-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 48px; margin-top: 48px; }
+:is(#main-content, main) .sx-two p { max-width: 52ch; }
+
+/* The calculator, and its last line at the size of a claim. */
+.sx-cost .sx-head { grid-template-columns: minmax(0, 1fr) min(360px, 36%); }
+.sx-sum > div > p:last-child { margin-top: 20px !important; }
+:is(#main-content, main) .sx .sx-sum .sx-tag { margin-top: 2px; }
+.sx-verdict { margin-top: 96px; }
+:is(#main-content, main) .sx .sx-verdict .sx-big { max-width: 19em; line-height: 1.02; text-wrap: pretty; font-variant-numeric: tabular-nums; }
+.sx-verdict strong { font-weight: inherit; color: inherit; }
+.sx-acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 40px; }
+:is(#main-content, main) .sx-cost .sx-fine { margin-top: 64px; }
+
+/* Four claims, big enough to skim. */
+:is(#main-content, main) .sx-four .sx-cols h3 { font-family: 'neue-haas-grotesk-display', var(--sans); word-spacing: 0.07em; font-weight: 400; font-size: clamp(24px, 2vw, 30px); line-height: 1.12; letter-spacing: -0.025em; margin-left: -0.02em; max-width: 15em; text-wrap: balance; }
+:is(#main-content, main) .sx-four .sx-cols .sx-tag { margin-top: 12px; }
+:is(#main-content, main) .sx-four .sx-cols .sx-tag + p { margin-top: 14px; max-width: 58ch; }
+
+:is(#main-content, main) .sx-more .sx-cols h3 { text-wrap: balance; }
+:is(#main-content, main) .sx-more .sx-cols p + p { margin-top: 14px; }
+:is(#main-content, main) .sx-refs h2 { font-size: clamp(40px, 4.7vw, 70px); }
+:is(#main-content, main) .sx-refs h2 + p { margin-top: 28px; }
+html main#main-content .sx-sources span { display: block; color: var(--kg-muted); overflow-wrap: anywhere; }
+@media (max-width: 760px) {
+  .sx .sx-side { margin-top: 56px; }
+  :is(#main-content, main) .sx .sx-side p:last-child { margin-top: 20px; }
+  /* The chains hang beside the stages, so the names inside them are not needed. */
+  .sx .sx-chain { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
+  .sx-loop .sx-cols { margin-top: 120px; }
+  .sx-loop .sx-cols li { justify-content: center; padding: 18px 0; }
+}

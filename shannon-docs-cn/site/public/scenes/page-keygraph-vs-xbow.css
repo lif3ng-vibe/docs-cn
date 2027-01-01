@@ -1,0 +1,63 @@
+/* Only what the Keygraph 对比 XBOW page needs on top of page.css. */
+:is(#main-content, main) .sx b { font-weight: 500; color: var(--kg-ink); }
+:is(#main-content, main) .sx-first .vx-rest { max-width: 72ch; }
+/* Labels that began in lower case inside their old boxes. */
+.sx .vx-kind::first-letter, .sx-lap .sx-cols .sx-tag::first-letter { text-transform: uppercase; }
+
+/* Two sides beside the iceberg: the water runs between the heading and the
+   lists, the ice goes down on the right and off the page. */
+.sx-sides { padding-bottom: clamp(96px, 8vw, 220px); }
+:is(#main-content, main) .sx-sides .sx-head p { max-width: 70ch; }
+.sx-sides .sx-pair { width: 61%; margin-top: 132px; gap: 64px 40px; }
+.vx-marks { margin: 34px 0 0 !important; display: grid; gap: 14px; }
+.vx-marks li { font-size: 15px; line-height: 1.5; color: var(--kg-copy); transition: opacity 0.3s ease; text-wrap: balance; }
+.vx-keep { white-space: nowrap; }
+.vx-marks .sx-mark { margin-top: 5px; }
+:is(#main-content, main) .sx .sx-sides .vx-kind, :is(#main-content, main) .sx-sides .sx-pair .vx-kind { margin-top: 14px; }
+:is(#main-content, main) .sx .sx-pair p.vx-sum { margin-top: 30px; }
+.sx-sides .sx-art { display: none; }
+
+/* The lap. The scores stand on the infield. */
+.sx-lap .sx-head { grid-template-columns: minmax(0, 1fr) min(360px, 36%); }
+.sx-lap .sx-field { height: clamp(700px, 49.5vw, 1120px); padding-bottom: clamp(50px, 4.6vw, 130px); box-sizing: border-box; display: grid; align-items: center; justify-content: center; pointer-events: none; }
+.vx-scores { display: grid; grid-template-columns: repeat(2, max(264px, 18vw)); gap: 32px; }
+:is(#main-content, main) .sx .vx-scores .sx-big { margin-top: 10px; font-size: clamp(34px, 4.7vw, 112px); line-height: 0.94; letter-spacing: -0.052em; white-space: nowrap; }
+:is(#main-content, main) .sx .vx-scores > :first-child .sx-big { color: var(--kg-muted); }
+:is(#main-content, main) .sx-lap .vx-cap { margin: 24px 0 72px; max-width: 72ch; }
+
+.sx-closure .sx-cols { margin-top: 88px; }
+:is(#main-content, main) .sx-closure .sx-cols p { margin-top: 0; }
+
+/* The price. */
+.sx-cost .sx-head { grid-template-columns: minmax(0, 1fr) min(360px, 36%); }
+:is(#main-content, main) .sx .vx-verdict { margin-top: 88px; max-width: 19em; line-height: 1.02; text-wrap: pretty; font-variant-numeric: tabular-nums; }
+.sx .vx-verdict strong { font-weight: 400; color: inherit; }
+.vx-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 40px; }
+:is(#main-content, main) .sx .sx-fine { margin-top: 64px; }
+
+:is(#main-content, main) .sx-cols .sx-tag + p { margin-top: 12px; }
+:is(#main-content, main) .sx-four .sx-cols h3 { font-family: 'neue-haas-grotesk-display', var(--sans); word-spacing: 0.07em; font-weight: 400; font-size: clamp(24px, 2vw, 30px); line-height: 1.12; letter-spacing: -0.025em; margin-left: -0.02em; max-width: 15em; text-wrap: balance; }
+:is(#main-content, main) .sx-four .sx-cols .sx-tag { margin-top: 12px; }
+:is(#main-content, main) .sx-four .sx-cols .sx-tag + p { margin-top: 14px; max-width: 58ch; }
+:is(#main-content, main) .sx-more .sx-cols h3 { text-wrap: balance; }
+:is(#main-content, main) .sx-more .sx-cols p + p { margin-top: 14px; }
+:is(#main-content, main) .sx-refs h2 { font-size: clamp(40px, 4.7vw, 70px); }
+:is(#main-content, main) .sx-refs h2 + p { margin-top: 24px; }
+.vx-url { display: block; color: var(--kg-muted); overflow-wrap: anywhere; }
+
+@media (max-width: 1000px) {
+  .sx-sides .sx-pair { width: auto; margin-top: 64px; }
+  .sx-lap .sx-field { height: calc(49vw + 48px); padding-bottom: calc(6.4vw - 16px); }
+}
+@media (max-width: 760px) {
+  .vx-scores { gap: 24px; }
+}
+@media (max-width: 560px) {
+  .sx-lap .sx-field { height: calc(157.5vw + 52px); padding-bottom: calc(13.8vw - 20px); }
+  .vx-scores { gap: 22px; }
+}
+
+@media (max-width: 1000px) {
+  html #main-content .vx-scores { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2vw; }
+  html #main-content .sx .vx-scores .sx-big { font-size: 4vw; }
+}

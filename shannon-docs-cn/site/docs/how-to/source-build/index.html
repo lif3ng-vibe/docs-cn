@@ -1,0 +1,480 @@
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar class="astro-bguv2lll"> <head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>源码构建与 CLI（汉化版）| Shannon 文档</title><link rel="canonical" href="https://keygraph.io/docs/how-to/source-build/"/><link rel="sitemap" href="/docs-cn/shannon/docs/sitemap-index.xml"/><script nonce="IMWAVbuUZmfOd9YO1VeJk6k2">(function(){function w(){document.querySelectorAll('.sl-markdown-content table').forEach(function(t){var p=t.parentElement;if(p&&p.classList.contains('table-scroll'))return;var d=document.createElement('div');d.className='table-scroll';t.replaceWith(d);d.appendChild(t);var h=[].map.call(t.querySelectorAll('thead th'),function(x){return [].map.call(x.childNodes,function(n){return n.textContent;}).join(' ').replace(/\s+/g,' ').trim();});t.querySelectorAll('tbody tr').forEach(function(r){[].forEach.call(r.children,function(c,i){if(i&&h[i])c.setAttribute('data-l',h[i]);});});});document.querySelectorAll('.sl-markdown-content :not(pre) > code').forEach(function(c){if(c.textContent.length<=(c.closest('td:first-child')?36:c.closest('td')?22:28))c.classList.add('kg-nb');});}if(document.readyState!=='loading')w();else document.addEventListener('DOMContentLoaded',w);document.addEventListener('astro:page-load',w);})();</script><link rel="shortcut icon" href="/docs-cn/shannon/docs/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v6.4.8"/><meta name="generator" content="Starlight v0.40.0"/><meta property="og:title" content="源码构建与 CLI"/><meta property="og:type" content="article"/><meta property="og:url" content="https://keygraph.io/docs/how-to/source-build/"/><meta property="og:locale" content="en"/><meta property="og:description" content="从本地克隆运行 Shannon，附常用 CLI 命令与输出路径。"/><meta property="og:site_name" content="Shannon 文档"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="从本地克隆运行 Shannon，附常用 CLI 命令与输出路径。"/><meta property="og:image" content="https://keygraph.io/public/og-image.png"/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta name="twitter:image" content="https://keygraph.io/public/og-image.png"/>  <script nonce="IMWAVbuUZmfOd9YO1VeJk6k2">
+  (function () {
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { window.dataLayer.push(arguments); }
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied',
+      functionality_storage: 'granted',
+      security_storage: 'granted',
+      wait_for_update: 500,
+    });
+  })();
+</script>  <script nonce="IMWAVbuUZmfOd9YO1VeJk6k2">
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+  (function () {
+    var loaded = false;
+    function loadGTM() {
+      if (loaded) return;
+      loaded = true;
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-5V39ZK9V';
+      document.head.appendChild(s);
+    }
+    var schedule = function () {
+      (window.requestIdleCallback || function (cb) { setTimeout(cb, 1500); })(loadGTM, { timeout: 3000 });
+    };
+    if (document.readyState === 'complete') schedule();
+    else window.addEventListener('load', schedule);
+  })();
+</script>  <link rel="preconnect" href="https://use.typekit.net" crossorigin> <link rel="stylesheet" href="https://use.typekit.net/myc4max.css">  <link rel="stylesheet" href="/docs-cn/shannon/public/vendor/cookieconsent/cookieconsent.css"> <link rel="stylesheet" href="/docs-cn/shannon/public/cookie-consent.css?v=4"> <script defer src="/docs-cn/shannon/public/vendor/cookieconsent/cookieconsent.umd.js" nonce="IMWAVbuUZmfOd9YO1VeJk6k2"></script> <script defer src="/docs-cn/shannon/public/cookie-consent.js?v=3" nonce="IMWAVbuUZmfOd9YO1VeJk6k2"></script>  <link rel="stylesheet" href="/docs-cn/shannon/public/scenes/footer.css?v=21"> <link rel="stylesheet" href="/docs-cn/shannon/public/scenes/menu.css?v=5"> <link rel="stylesheet" href="/docs-cn/shannon/public/theme.css?v=4"> <script defer src="/docs-cn/shannon/public/scenes/core.js?v=12" nonce="IMWAVbuUZmfOd9YO1VeJk6k2"></script> <script defer src="/docs-cn/shannon/public/scenes/footer.js?v=7" nonce="IMWAVbuUZmfOd9YO1VeJk6k2"></script> <script defer src="/docs-cn/shannon/public/scenes/fold.js?v=2" nonce="IMWAVbuUZmfOd9YO1VeJk6k2"></script> <script defer src="/docs-cn/shannon/public/scenes/menu.js?v=5" nonce="IMWAVbuUZmfOd9YO1VeJk6k2"></script>  <script defer src="/docs-cn/shannon/public/plain-chat.js?v=12" nonce="IMWAVbuUZmfOd9YO1VeJk6k2"></script><script src="/docs-cn/shannon/public/theme.js?v=5" nonce="IMWAVbuUZmfOd9YO1VeJk6k2"></script> <script nonce="IMWAVbuUZmfOd9YO1VeJk6k2">
+  window.StarlightThemeProvider = { updatePickers: function () {} };
+</script><link rel="stylesheet" href="/docs-cn/shannon/docs/_astro/print.DNXP8c50.css" media="print"><link rel="stylesheet" href="/docs-cn/shannon/docs/_astro/common.B-Ib7f0A.css"><link rel="stylesheet" href="/docs-cn/shannon/docs/_astro/Badge.Cg333Tsh.css"><script type="module" src="/docs-cn/shannon/docs/_astro/page.B_tncCx8.js" nonce="IMWAVbuUZmfOd9YO1VeJk6k2"></script><style>@layer starlight.components{starlight-tabs:where(.astro-esqgolmp){display:block}.tablist-wrapper:where(.astro-esqgolmp){overflow-x:auto}:where(.astro-esqgolmp)[role=tablist]{display:flex;list-style:none;border-bottom:2px solid var(--sl-color-gray-5);padding:0}.tab:where(.astro-esqgolmp){display:flex}.tab:where(.astro-esqgolmp)>:where(.astro-esqgolmp)[role=tab]{--sl-tab-color-border: var(--sl-color-gray-5);display:flex;align-items:center;gap:.5rem;line-height:var(--sl-line-height-headings);padding:.275rem 1.25rem;text-decoration:none;box-shadow:0 2px 0 var(--sl-tab-color-border);color:var(--sl-color-gray-3);outline-offset:var(--sl-outline-offset-inside);overflow-wrap:initial}.tab:where(.astro-esqgolmp) :where(.astro-esqgolmp)[role=tab][aria-selected=true]{--sl-tab-color-border: var(--sl-color-text-accent);color:var(--sl-color-white);font-weight:600}.tablist-wrapper:where(.astro-esqgolmp)~[role=tabpanel]{margin-top:1rem}}@layer starlight.components{.sl-steps{--bullet-size: calc(var(--sl-line-height) * 1rem);--bullet-margin: .375rem;list-style:none;counter-reset:steps-counter var(--sl-steps-start, 0);padding-inline-start:0}.sl-steps>li{counter-increment:steps-counter;position:relative;padding-inline-start:calc(var(--bullet-size) + 1rem);padding-bottom:1px;min-height:calc(var(--bullet-size) + var(--bullet-margin))}.sl-steps>li+li{margin-top:0}.sl-steps>li:before{content:counter(steps-counter);position:absolute;top:0;inset-inline-start:0;width:var(--bullet-size);height:var(--bullet-size);line-height:var(--bullet-size);font-size:var(--sl-text-xs);font-weight:600;text-align:center;color:var(--sl-color-white);background-color:var(--sl-color-gray-6);border-radius:99rem;box-shadow:inset 0 0 0 1px var(--sl-color-gray-5)}.sl-steps>li:after{--guide-width: 1px;content:"";position:absolute;top:calc(var(--bullet-size) + var(--bullet-margin));bottom:var(--bullet-margin);inset-inline-start:calc((var(--bullet-size) - var(--guide-width)) / 2);width:var(--guide-width);background-color:var(--sl-color-hairline-light)}}@layer starlight.content{.sl-steps>li>:first-child{--lh: calc(1em * var(--sl-line-height));--shift-y: calc(.5 * (var(--bullet-size) - var(--lh)));transform:translateY(var(--shift-y));margin-bottom:var(--shift-y)}.sl-steps>li>:first-child:where(h1,h2,h3,h4,h5,h6){--lh: calc(1em * var(--sl-line-height-headings))}@supports (--prop: 1lh){.sl-steps>li>:first-child{--lh: 1lh}}}
+</style></head> <body class="astro-bguv2lll"> <a href="#_top" class="astro-7q3lir66">跳到正文</a> <div class="page sl-flex astro-4toy2ex6"> <header class="header astro-4toy2ex6"><nav id="main-nav">
+  <div class="nav-inner">
+    <div class="nav-left">
+      <a href="/docs-cn/shannon/" class="nav-logo"><img src="/docs-cn/shannon/public/keygraph-logo.svg?v=1" alt="Keygraph" width="109" height="26"></a>
+    </div>
+    <div class="nav-links">
+      <div class="nav-dropdown-wrap nav-mega" id="platform-dropdown">
+        <button class="nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false">平台<svg class="nav-chev" aria-hidden="true" viewBox="0 0 24 24"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><path d="M6 9L12 15L18 9"/></g></svg>
+        </button>
+        <div class="nav-dropdown nav-mega-panel nm">
+            <div class="nm-col">
+              <div class="nm-h">平台</div>
+              <a class="nm-i" href="/docs-cn/shannon/agentic-whitebox-pentester"><b>白盒渗透测试</b><span>先读你的代码，再对应用实施利用</span></a>
+              <a class="nm-i" href="/docs-cn/shannon/agentic-blackbox-pentester"><b>黑盒渗透测试</b><span>从外部攻击你的应用</span></a>
+              <a class="nm-i" href="/docs-cn/shannon/agentic-sast"><b>智能体 SAST</b><span>数据流发现项，含敏感信息</span></a>
+              <a class="nm-i" href="/docs-cn/shannon/sca"><b>SCA</b><span>显示你的代码会触达哪些 CVE</span></a>
+            </div>
+            <div class="nm-col">
+              <div class="nm-h">工具</div>
+              <a class="nm-i" href="/docs-cn/shannon/security-scanner"><b>安全扫描器</b><span>免费 React 与 Next.js 扫描（beta 中）</span></a>
+              <a class="nm-i" href="/docs-cn/shannon/cve-mcp"><b>CVE MCP Server</b><span>在你的 AI 助手里检查依赖</span></a>
+              <div class="nm-h">服务</div>
+              <a class="nm-i" href="/docs-cn/shannon/attestation"><b>出证服务</b><span>审计用签名渗透测试报告</span></a>
+            </div>
+            <a class="nm-oss" href="/docs-cn/shannon/open-source"><canvas aria-hidden="true"></canvas><b>Shannon 开源版</b><span>开源白盒 AI 渗透测试工具</span><span data-stars>GitHub 上 54k+ star</span></a>
+        </div>
+      </div>
+      <div class="nav-dropdown-wrap nav-mega" id="resources-dropdown">
+        <button class="nav-dropdown-trigger active" aria-haspopup="true" aria-expanded="false">资源<svg class="nav-chev" aria-hidden="true" viewBox="0 0 24 24"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><path d="M6 9L12 15L18 9"/></g></svg>
+        </button>
+        <div class="nav-dropdown nav-mega-panel nm">
+            <div class="nm-col">
+              <div class="nm-h">资源</div>
+              <a class="nm-i" href="/docs-cn/shannon/blog"><b>博客</b><span>工程与安全写作</span></a>
+              <a class="nm-i" href="/docs-cn/shannon/docs/"><b>Shannon 文档</b><span>安装、配置与运行</span></a>
+              <a class="nm-i" href="/docs-cn/shannon/shannon-benchmark"><b>Shannon 基准测试</b><span>Shannon 3.0 对阵 Aikido 与 XBOW</span></a>
+              <a class="nm-i" href="/docs-cn/shannon/integrations"><b>集成</b><span>源码托管、SSO、工单与 AI</span></a>
+            </div>
+            <div class="nm-col">
+              <div class="nm-h">对比</div>
+              <a class="nm-i" href="/docs-cn/shannon/keygraph-vs-xbow"><b>对比 XBOW</b><span>一次还能闭环的渗透测试</span></a>
+              <a class="nm-i" href="/docs-cn/shannon/keygraph-vs-semgrep"><b>对比 Semgrep</b><span>用漏洞利用取代模式规则</span></a>
+              <a class="nm-i" href="/docs-cn/shannon/keygraph-vs-github-advanced-security"><b>对比 GitHub Advanced Security</b><span>用已验证的漏洞利用取代告警</span></a>
+              <a class="nm-i" href="/docs-cn/shannon/keygraph-vs-sonarqube"><b>对比 SonarQube</b><span>SAST 规则 vs 已验证漏洞利用</span></a>
+            </div>
+        </div>
+      </div>
+      <div class="nav-dropdown-wrap nav-mega" id="company-dropdown">
+        <button class="nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false">公司<svg class="nav-chev" aria-hidden="true" viewBox="0 0 24 24"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><path d="M6 9L12 15L18 9"/></g></svg>
+        </button>
+        <div class="nav-dropdown nav-mega-panel nm">
+            <div class="nm-col">
+              <div class="nm-h">公司</div>
+              <a class="nm-i" href="/docs-cn/shannon/about"><b>关于 Keygraph</b><span>Shannon 背后的团队</span></a>
+              <a class="nm-i" href="/docs-cn/shannon/contact"><b>联系我们</b><span>销售、支持与技术演示</span></a>
+            </div>
+            <div class="nm-col nm-two">
+              <div class="nm-h">法律条款</div>
+              <a class="nm-i" href="/docs-cn/shannon/trust"><b>信任中心</b><span>所有安全文档集中一处</span></a>
+              <a class="nm-i" href="/docs-cn/shannon/code-security-posture"><b>代码安全态势</b><span>平台如何处理你的代码</span></a>
+              <a class="nm-i" href="/docs-cn/shannon/subprocessors"><b>子处理者</b><span>谁在处理你的数据</span></a>
+              <a class="nm-i" href="/docs-cn/shannon/terms"><b>服务条款</b><span>使用 Keygraph 的条款</span></a>
+              <a class="nm-i" href="/docs-cn/shannon/privacy"><b>隐私政策</b><span>我们如何收集和使用个人数据</span></a>
+              <a class="nm-i" href="/docs-cn/shannon/dpa"><b>数据处理协议（DPA）</b><span>我们的数据处理条款</span></a>
+            </div>
+        </div>
+      </div>
+      <a href="/docs-cn/shannon/pricing" data-page="pricing">定价</a>
+      <a href="/docs-cn/shannon/enterprise" data-page="enterprise">企业版</a>
+    </div>
+    <div class="nav-right">
+      <site-search class=" astro-v37mnknz" data-translations="{&quot;placeholder&quot;:&quot;搜索&quot;}"> <button data-open-modal disabled aria-label="搜索" aria-keyshortcuts="Control+K" class="astro-v37mnknz"> <svg aria-hidden="true" class="astro-v37mnknz astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21.71 20.29 18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/></svg> <span class="sl-hidden md:sl-block astro-v37mnknz" aria-hidden="true">搜索</span> <kbd class="sl-hidden md:sl-flex astro-v37mnknz" style="display: none;"> <kbd class="astro-v37mnknz">Ctrl</kbd><kbd class="astro-v37mnknz">K</kbd> </kbd> </button> <dialog style="padding:0" aria-label="搜索" class="astro-v37mnknz"> <div class="dialog-frame sl-flex astro-v37mnknz">  <button data-close-modal class="sl-flex md:sl-hidden astro-v37mnknz">取消</button> <div class="search-container astro-v37mnknz"> <div id="starlight__search" class="astro-v37mnknz"></div> </div> </div> </dialog> </site-search>  <script nonce="IMWAVbuUZmfOd9YO1VeJk6k2">
+	(() => {
+		const openBtn = document.querySelector('button[data-open-modal]');
+		const shortcut = openBtn?.querySelector('kbd');
+		if (!openBtn || !(shortcut instanceof HTMLElement)) return;
+		const platformKey = shortcut.querySelector('kbd');
+		if (platformKey && /(Mac|iPhone|iPod|iPad)/i.test(navigator.platform)) {
+			platformKey.textContent = '⌘';
+			openBtn.setAttribute('aria-keyshortcuts', 'Meta+K');
+		}
+		shortcut.style.display = '';
+	})();
+</script> <script type="module" src="/docs-cn/shannon/docs/_astro/Search.astro_astro_type_script_index_0_lang.OorBge6x.js" nonce="IMWAVbuUZmfOd9YO1VeJk6k2"></script> <a href="https://login.keygraph.app/login" class="nav-login">登录</a>
+      <a href="https://cal.com/team/keygraph/keygraph-technical-demo" class="btn-primary" style="display:inline-block;text-decoration:none"><span class="nav-cta-top">预约技术演示</span><span class="nav-cta-scrolled">联系销售</span></a>
+      <button class="nav-hamburger" id="nav-hamburger" aria-label="打开菜单">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav><div class="nav-mobile-menu" id="nav-mobile-menu">
+  <details name="kg-menu">
+    <summary>平台</summary>
+    <div class="nm-sub">
+      <div class="nm-g">
+        <div class="nm-h">平台</div>
+        <a href="/docs-cn/shannon/agentic-whitebox-pentester">白盒渗透测试</a>
+        <a href="/docs-cn/shannon/agentic-blackbox-pentester">黑盒渗透测试</a>
+        <a href="/docs-cn/shannon/agentic-sast">智能体 SAST</a>
+        <a href="/docs-cn/shannon/sca">SCA</a>
+      </div>
+      <div class="nm-g">
+        <div class="nm-h">工具</div>
+        <a href="/docs-cn/shannon/security-scanner">安全扫描器</a>
+        <a href="/docs-cn/shannon/cve-mcp">CVE MCP Server</a>
+        <div class="nm-h">服务</div>
+        <a href="/docs-cn/shannon/attestation">出证服务</a>
+        <div class="nm-h">开源</div>
+        <a href="/docs-cn/shannon/open-source">Shannon 开源版</a>
+      </div>
+    </div>
+  </details>
+  <details name="kg-menu">
+    <summary>资源</summary>
+    <div class="nm-sub">
+      <div class="nm-g">
+        <div class="nm-h">资源</div>
+        <a href="/docs-cn/shannon/blog">博客</a>
+        <a href="/docs-cn/shannon/docs/">Shannon 文档</a>
+        <a href="/docs-cn/shannon/shannon-benchmark">Shannon 基准测试</a>
+        <a href="/docs-cn/shannon/integrations">集成</a>
+      </div>
+      <div class="nm-g">
+        <div class="nm-h">对比</div>
+        <a href="/docs-cn/shannon/keygraph-vs-xbow">对比 XBOW</a>
+        <a href="/docs-cn/shannon/keygraph-vs-semgrep">对比 Semgrep</a>
+        <a href="/docs-cn/shannon/keygraph-vs-github-advanced-security">对比 GitHub Advanced Security</a>
+        <a href="/docs-cn/shannon/keygraph-vs-sonarqube">对比 SonarQube</a>
+      </div>
+    </div>
+  </details>
+  <details name="kg-menu">
+    <summary>公司</summary>
+    <div class="nm-sub">
+      <div class="nm-wide" style="--rows:1">
+        <div class="nm-h">公司</div>
+        <a href="/docs-cn/shannon/about">关于 Keygraph</a>
+        <a href="/docs-cn/shannon/contact">联系我们</a>
+      </div>
+      <div class="nm-wide" style="--rows:3">
+        <div class="nm-h">法律条款</div>
+        <a href="/docs-cn/shannon/trust">信任中心</a>
+        <a href="/docs-cn/shannon/code-security-posture">代码安全态势</a>
+        <a href="/docs-cn/shannon/subprocessors">子处理者</a>
+        <a href="/docs-cn/shannon/terms">服务条款</a>
+        <a href="/docs-cn/shannon/privacy">隐私政策</a>
+        <a href="/docs-cn/shannon/dpa">数据处理协议（DPA）</a>
+      </div>
+    </div>
+  </details>
+  <a class="nm-row" href="/docs-cn/shannon/pricing">定价</a>
+  <a class="nm-row" href="/docs-cn/shannon/enterprise">企业版</a>
+  <a class="nm-row" href="https://login.keygraph.app/login">登录</a>
+  <a href="https://cal.com/team/keygraph/keygraph-technical-demo" class="mobile-nav-cta">预约技术演示</a>
+</div><script nonce="IMWAVbuUZmfOd9YO1VeJk6k2">
+// Mobile nav hamburger (the site's own script, copied from the site pages).
+(function() {
+  var hamburger = document.getElementById('nav-hamburger');
+  var menu = document.getElementById('nav-mobile-menu');
+  if (hamburger && menu) {
+    hamburger.addEventListener('click', function(e) {
+      e.stopPropagation();
+      hamburger.classList.toggle('open');
+      menu.classList.toggle('open');
+    });
+    document.addEventListener('click', function(e) {
+      if (!hamburger.contains(e.target) && !menu.contains(e.target)) {
+        hamburger.classList.remove('open');
+        menu.classList.remove('open');
+      }
+    });
+  }
+})();
+</script><script defer src="/docs-cn/shannon/public/nav-morph.js?v=4" nonce="IMWAVbuUZmfOd9YO1VeJk6k2"></script></header> <nav class="sidebar print:hidden astro-4toy2ex6" aria-label="主内容"> <starlight-menu-button class="print:hidden astro-jif73yzw"> <button aria-expanded="false" aria-label="菜单" aria-controls="starlight__sidebar" class="sl-flex md:sl-hidden astro-jif73yzw"> <svg aria-hidden="true" class="open-menu astro-jif73yzw astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg> <svg aria-hidden="true" class="close-menu astro-jif73yzw astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg> </button> </starlight-menu-button> <script type="module" nonce="IMWAVbuUZmfOd9YO1VeJk6k2">class s extends HTMLElement{constructor(){super(),this.btn=this.querySelector("button"),this.btn.addEventListener("click",()=>this.toggleExpanded());const t=this.closest("nav");t&&t.addEventListener("keyup",e=>this.closeOnEscape(e))}setExpanded(t){this.setAttribute("aria-expanded",String(t)),document.body.toggleAttribute("data-mobile-menu-expanded",t)}toggleExpanded(){this.setExpanded(this.getAttribute("aria-expanded")!=="true")}closeOnEscape(t){t.code==="Escape"&&(this.setExpanded(!1),this.btn.focus())}}customElements.define("starlight-menu-button",s);</script>  <div id="starlight__sidebar" class="sidebar-pane astro-4toy2ex6"> <div class="sidebar-content sl-flex astro-4toy2ex6"> <sl-sidebar-state-persist data-hash="015cf20" class="astro-kku4brbg"> <script aria-hidden="true" nonce="IMWAVbuUZmfOd9YO1VeJk6k2">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script>  <ul class="top-level astro-3ii7xxms"> <li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Shannon</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="0"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">教程</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="1"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/docs-cn/shannon/docs/tutorials/quick-start/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">快速开始</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs-cn/shannon/docs/tutorials/ci-weekly-scan/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">在 CI 中每周扫描</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs-cn/shannon/docs/tutorials/subscription-scan/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">用 ChatGPT 订阅运行 Shannon</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">操作指南</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="2"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/docs-cn/shannon/docs/how-to/source-build/" aria-current="page" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">源码构建与 CLI</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs-cn/shannon/docs/how-to/configuration/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">配置</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs-cn/shannon/docs/how-to/authenticated-testing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">认证测试</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs-cn/shannon/docs/how-to/check-login/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">检查登录状态</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs-cn/shannon/docs/how-to/ai-providers/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">AI 提供方</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs-cn/shannon/docs/how-to/llm-gateway/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">LLM 网关</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs-cn/shannon/docs/how-to/internal-registry/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">内部制品仓库</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs-cn/shannon/docs/how-to/platforms/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">平台与网络</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs-cn/shannon/docs/how-to/workspaces/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">工作区与恢复</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs-cn/shannon/docs/how-to/ci-cd/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">CI/CD 集成</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs-cn/shannon/docs/how-to/github-actions-model-key/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">保护你的模型密钥</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs-cn/shannon/docs/how-to/verify-php-upgrade/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">验证 PHP 升级已生效</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">参考</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="3"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/docs-cn/shannon/docs/reference/cli/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">CLI 命令</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs-cn/shannon/docs/reference/environment-variables/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">环境变量</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs-cn/shannon/docs/reference/configuration-schema/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">配置 Schema</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs-cn/shannon/docs/reference/keygraph-cli/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Keygraph CLI 与 CI</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">原理说明</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="4"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/docs-cn/shannon/docs/explanations/introduction/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">简介</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs-cn/shannon/docs/explanations/which-edition/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">选哪个版本？</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs-cn/shannon/docs/explanations/editions/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">版本</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs-cn/shannon/docs/explanations/model-keys/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">模型密钥</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs-cn/shannon/docs/explanations/safety/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">安全与局限</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs-cn/shannon/docs/explanations/coverage-roadmap/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">覆盖面</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs-cn/shannon/docs/explanations/keygraph-platform/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Shannon Pro 与 Enterprise</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs-cn/shannon/docs/explanations/community/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">社区与支持</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs-cn/shannon/docs/explanations/faq/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">FAQ</span>  </a> </li> </ul> </details> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">安全</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="5"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/docs-cn/shannon/docs/security/cve-2026-29023-shannon/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">CVE-2026-29023</span>  </a> </li> </ul> </details> </li> </ul>  <script aria-hidden="true" nonce="IMWAVbuUZmfOd9YO1VeJk6k2">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script> </sl-sidebar-state-persist> <div class="md:sl-hidden"> <div class="nav-mobile-menu kg-mobile-inline"> 
+  <details name="kg-menu">
+    <summary>平台</summary>
+    <div class="nm-sub">
+      <div class="nm-g">
+        <div class="nm-h">平台</div>
+        <a href="/docs-cn/shannon/agentic-whitebox-pentester">白盒渗透测试</a>
+        <a href="/docs-cn/shannon/agentic-blackbox-pentester">黑盒渗透测试</a>
+        <a href="/docs-cn/shannon/agentic-sast">智能体 SAST</a>
+        <a href="/docs-cn/shannon/sca">SCA</a>
+      </div>
+      <div class="nm-g">
+        <div class="nm-h">工具</div>
+        <a href="/docs-cn/shannon/security-scanner">安全扫描器</a>
+        <a href="/docs-cn/shannon/cve-mcp">CVE MCP Server</a>
+        <div class="nm-h">服务</div>
+        <a href="/docs-cn/shannon/attestation">出证服务</a>
+        <div class="nm-h">开源</div>
+        <a href="/docs-cn/shannon/open-source">Shannon 开源版</a>
+      </div>
+    </div>
+  </details>
+  <details name="kg-menu">
+    <summary>资源</summary>
+    <div class="nm-sub">
+      <div class="nm-g">
+        <div class="nm-h">资源</div>
+        <a href="/docs-cn/shannon/blog">博客</a>
+        <a href="/docs-cn/shannon/docs/">Shannon 文档</a>
+        <a href="/docs-cn/shannon/shannon-benchmark">Shannon 基准测试</a>
+        <a href="/docs-cn/shannon/integrations">集成</a>
+      </div>
+      <div class="nm-g">
+        <div class="nm-h">对比</div>
+        <a href="/docs-cn/shannon/keygraph-vs-xbow">对比 XBOW</a>
+        <a href="/docs-cn/shannon/keygraph-vs-semgrep">对比 Semgrep</a>
+        <a href="/docs-cn/shannon/keygraph-vs-github-advanced-security">对比 GitHub Advanced Security</a>
+        <a href="/docs-cn/shannon/keygraph-vs-sonarqube">对比 SonarQube</a>
+      </div>
+    </div>
+  </details>
+  <details name="kg-menu">
+    <summary>公司</summary>
+    <div class="nm-sub">
+      <div class="nm-wide" style="--rows:1">
+        <div class="nm-h">公司</div>
+        <a href="/docs-cn/shannon/about">关于 Keygraph</a>
+        <a href="/docs-cn/shannon/contact">联系我们</a>
+      </div>
+      <div class="nm-wide" style="--rows:3">
+        <div class="nm-h">法律条款</div>
+        <a href="/docs-cn/shannon/trust">信任中心</a>
+        <a href="/docs-cn/shannon/code-security-posture">代码安全态势</a>
+        <a href="/docs-cn/shannon/subprocessors">子处理者</a>
+        <a href="/docs-cn/shannon/terms">服务条款</a>
+        <a href="/docs-cn/shannon/privacy">隐私政策</a>
+        <a href="/docs-cn/shannon/dpa">数据处理协议（DPA）</a>
+      </div>
+    </div>
+  </details>
+  <a class="nm-row" href="/docs-cn/shannon/pricing">定价</a>
+  <a class="nm-row" href="/docs-cn/shannon/enterprise">企业版</a>
+  <a class="nm-row" href="https://login.keygraph.app/login">登录</a>
+  <a href="https://cal.com/team/keygraph/keygraph-technical-demo" class="mobile-nav-cta">预约技术演示</a>
+ </div> </div> </div> </div> </nav> <div class="main-frame astro-4toy2ex6">  <script type="module" nonce="IMWAVbuUZmfOd9YO1VeJk6k2">const a=document.getElementById("starlight__sidebar"),n=a?.querySelector("sl-sidebar-state-persist"),o="sl-sidebar-state",i=()=>{let t=[];const e=n?.dataset.hash||"";try{const s=sessionStorage.getItem(o),r=JSON.parse(s||"{}");Array.isArray(r.open)&&r.hash===e&&(t=r.open)}catch{}return{hash:e,open:t,scroll:a?.scrollTop||0}},c=t=>{try{sessionStorage.setItem(o,JSON.stringify(t))}catch{}},d=()=>c(i()),l=(t,e)=>{const s=i();s.open[e]=t,c(s)};n?.addEventListener("click",t=>{if(!(t.target instanceof Element))return;const e=t.target.closest("summary")?.closest("details");if(!e)return;const s=e.querySelector("sl-sidebar-restore"),r=parseInt(s?.dataset.index||"");isNaN(r)||l(!e.open,r)});addEventListener("visibilitychange",()=>{document.visibilityState==="hidden"&&d()});addEventListener("pageHide",d);</script> <div class="lg:sl-flex astro-67yu43on"> <aside class="right-sidebar-container print:hidden astro-67yu43on"> <div class="right-sidebar astro-67yu43on"> <div class="lg:sl-hidden astro-pb3aqygn"><mobile-starlight-toc data-min-h="2" data-max-h="3" class="astro-doynk5tl"><nav aria-labelledby="starlight__on-this-page--mobile" class="astro-doynk5tl"><details id="starlight__mobile-toc" class="astro-doynk5tl"><summary id="starlight__on-this-page--mobile" class="sl-flex astro-doynk5tl"><span class="toggle sl-flex astro-doynk5tl">本页目录<svg aria-hidden="true" class="caret astro-doynk5tl astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current astro-doynk5tl"></span></summary><div class="dropdown astro-doynk5tl"><ul class="isMobile astro-gnoq344e" style="--depth: 0;"> <li class="astro-gnoq344e" style="--depth: 0;"> <a href="#_top" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">概览</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#prerequisites" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">前提条件</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#clone-and-build" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">克隆与构建</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#prepare-your-repository" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">准备你的仓库</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#common-commands" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">常用命令</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#usage-examples" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">用法示例</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#output-and-results" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">输出与结果</span> </a>  </li> </ul></div></details></nav></mobile-starlight-toc><script type="module" src="/docs-cn/shannon/docs/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.hwBsy0Mo.js" nonce="IMWAVbuUZmfOd9YO1VeJk6k2"></script></div><div class="right-sidebar-panel sl-hidden lg:sl-block astro-pb3aqygn"><div class="sl-container astro-pb3aqygn"><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">本页目录</h2><ul class="astro-gnoq344e" style="--depth: 0;"> <li class="astro-gnoq344e" style="--depth: 0;"> <a href="#_top" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">概览</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#prerequisites" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">前提条件</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#clone-and-build" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">克隆与构建</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#prepare-your-repository" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">准备你的仓库</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#common-commands" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">常用命令</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#usage-examples" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">用法示例</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#output-and-results" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">输出与结果</span> </a>  </li> </ul></nav></starlight-toc><script type="module" src="/docs-cn/shannon/docs/_astro/TableOfContents.astro_astro_type_script_index_0_lang.FuRcXuRY.js" nonce="IMWAVbuUZmfOd9YO1VeJk6k2"></script></div></div> </div> </aside> <div class="main-pane astro-67yu43on">  <main data-pagefind-body class="astro-bguv2lll" lang="en" dir="ltr">    <div class="content-panel astro-7nkwcw3z"> <div class="sl-container astro-7nkwcw3z"> <h1 id="_top" class="astro-j6tvhyss">源码构建与 CLI</h1> </div> </div> <div class="content-panel astro-7nkwcw3z"> <div class="sl-container astro-7nkwcw3z"> <div class="sl-markdown-content"> <p>本指南介绍源码构建工作流、常用 CLI 命令、仓库路径与输出位置。想最快跑通第一次扫描，请用 <code dir="auto">npx</code> 工作流，见<a href="/docs-cn/shannon/docs/tutorials/quick-start/">快速开始</a>。</p>
+<p>全站的命令示例都以标签页展示。选定 <strong>npx</strong> 或 <strong>源码构建</strong> 一次，你的选择会在每个页面被记住。</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="prerequisites">前提条件</h2><a class="sl-anchor-link" href="#prerequisites"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore>小节 “前提条件”</span></a></div>
+<ul>
+<li>Docker</li>
+<li>Node.js 22+</li>
+<li>pnpm</li>
+<li>AI 提供方凭据</li>
+</ul>
+<div class="sl-heading-wrapper level-h2"><h2 id="clone-and-build">克隆与构建</h2><a class="sl-anchor-link" href="#clone-and-build"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore>小节 “克隆与构建”</span></a></div>
+<p>如果你想从本地克隆运行 Shannon、修改开源 CLI，或让 worker 镜像在本地构建，请使用源码构建工作流。</p>
+<ol role="list" class="sl-steps">
+<li>
+<p><strong>克隆 Shannon：</strong></p>
+<div class="expressive-code"><link rel="stylesheet" href="/docs-cn/shannon/docs/_astro/ec.slb1s.css"><script type="module" src="/docs-cn/shannon/docs/_astro/ec.0vx5m.js" nonce="IMWAVbuUZmfOd9YO1VeJk6k2"></script><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">终端窗口</span></figcaption><pre data-language="bash" class="wrap" style="--ecMaxLine:51ch"><code><div class="ec-line"><div class="code"><span style="--0:#F2ECE0;--0fw:bold;--1:#1D1C19;--1fw:bold">git</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">clone</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">https://github.com/KeygraphHQ/shannon.git</span></div></div><div class="ec-line"><div class="code"><span style="--0:#F2ECE0;--0fw:bold;--1:#1D1C19;--1fw:bold">cd</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">shannon</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="复制到剪贴板" data-copied="已复制！" data-code="git clone https://github.com/KeygraphHQ/shannon.gitcd shannon"><div></div></button></div></figure></div>
+</li>
+<li>
+<p><strong>配置凭据：</strong></p>
+<div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">终端窗口</span></figcaption><pre data-language="bash" class="wrap" style="--ecMaxLine:20ch"><code><div class="ec-line"><div class="code"><span style="--0:#F2ECE0;--0fw:bold;--1:#1D1C19;--1fw:bold">cp</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">.env.example</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">.env</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="复制到剪贴板" data-copied="已复制！" data-code="cp .env.example .env"><div></div></button></div></figure></div>
+</li>
+<li>
+<p><strong>安装依赖并构建：</strong></p>
+<div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">终端窗口</span></figcaption><pre data-language="bash" class="wrap" style="--ecMaxLine:12ch"><code><div class="ec-line"><div class="code"><span style="--0:#F2ECE0;--0fw:bold;--1:#1D1C19;--1fw:bold">pnpm</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">install</span></div></div><div class="ec-line"><div class="code"><span style="--0:#F2ECE0;--0fw:bold;--1:#1D1C19;--1fw:bold">pnpm</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">build</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="复制到剪贴板" data-copied="已复制！" data-code="pnpm installpnpm build"><div></div></button></div></figure></div>
+</li>
+<li>
+<p><strong>运行渗透测试：</strong></p>
+<div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">终端窗口</span></figcaption><pre data-language="bash" class="wrap" style="--ecMaxLine:61ch"><code><div class="ec-line"><div class="code"><span style="--0:#F2ECE0;--0fw:bold;--1:#1D1C19;--1fw:bold">./shannon</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">start</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">-u</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">https://your-app.com</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">-r</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">/path/to/your-repo</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="复制到剪贴板" data-copied="已复制！" data-code="./shannon start -u https://your-app.com -r /path/to/your-repo"><div></div></button></div></figure></div>
+</li>
+</ol>
+<p>你的 <code dir="auto">.env</code> 文件至少应包含一个受支持的 AI 提供方凭据，例如：</p>
+<div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">终端窗口</span></figcaption><pre data-language="bash" class="wrap" style="--ecMaxLine:30ch"><code><div class="ec-line"><div class="code"><span style="--0:#E6DDCB;--1:#282623">ANTHROPIC_API_KEY=</span><span style="--0:#C5C0B6;--1:#3F3D39">your-api-key</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="复制到剪贴板" data-copied="已复制！" data-code="ANTHROPIC_API_KEY=your-api-key"><div></div></button></div></figure></div>
+<p>环境变量也可以直接导出：</p>
+<div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">终端窗口</span></figcaption><pre data-language="bash" class="wrap" style="--ecMaxLine:39ch"><code><div class="ec-line"><div class="code"><span style="--0:#F2ECE0;--0fw:bold;--1:#1D1C19;--1fw:bold">export</span><span style="--0:#E6DDCB;--1:#282623"> ANTHROPIC_API_KEY=</span><span style="--0:#E6DDCB;--1:#282623">"</span><span style="--0:#C5C0B6;--1:#3F3D39">your-api-key</span><span style="--0:#E6DDCB;--1:#282623">"</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="复制到剪贴板" data-copied="已复制！" data-code="export ANTHROPIC_API_KEY=&#x22;your-api-key&#x22;"><div></div></button></div></figure></div>
+<p>选择模型，以及设置 OpenAI、xAI、AWS Bedrock、自定义 LLM 网关或本地模型，见<a href="/docs-cn/shannon/docs/how-to/ai-providers/">AI 提供方</a>。</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="prepare-your-repository">准备你的仓库</h2><a class="sl-anchor-link" href="#prepare-your-repository"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore>小节 “准备你的仓库”</span></a></div>
+<p>Shannon 可以扫描你机器上的任何仓库。用 <code dir="auto">-r</code> 传入绝对或相对路径。目标仓库会在 worker 容器内以只读方式挂载。</p>
+<script nonce="IMWAVbuUZmfOd9YO1VeJk6k2">
+(() => {
+	class StarlightTabsRestore extends HTMLElement {
+		connectedCallback() {
+			const starlightTabs = this.closest('starlight-tabs');
+			if (!(starlightTabs instanceof HTMLElement) || typeof localStorage === 'undefined') return;
+			const syncKey = starlightTabs.dataset.syncKey;
+			if (!syncKey) return;
+			const label = localStorage.getItem(`starlight-synced-tabs__${syncKey}`);
+			if (!label) return;
+			const tabs = [...starlightTabs?.querySelectorAll('[role="tab"]')];
+			const tabIndexToRestore = tabs.findIndex(
+				(tab) => tab instanceof HTMLAnchorElement && tab.textContent?.trim() === label
+			);
+			const panels = starlightTabs?.querySelectorAll(':scope > [role="tabpanel"]');
+			const newTab = tabs[tabIndexToRestore];
+			const newPanel = panels[tabIndexToRestore];
+			if (tabIndexToRestore < 1 || !newTab || !newPanel) return;
+			tabs[0]?.setAttribute('aria-selected', 'false');
+			tabs[0]?.setAttribute('tabindex', '-1');
+			panels?.[0]?.setAttribute('hidden', 'true');
+			newTab.removeAttribute('tabindex');
+			newTab.setAttribute('aria-selected', 'true');
+			newPanel.removeAttribute('hidden');
+		}
+	}
+	customElements.define('starlight-tabs-restore', StarlightTabsRestore);
+})()
+</script><starlight-tabs data-sync-key="run-method" class="astro-esqgolmp"> <div class="tablist-wrapper not-content astro-esqgolmp"> <ul role="tablist" class="astro-esqgolmp"> <li role="presentation" class="tab astro-esqgolmp"> <a role="tab" href="#tab-panel-98" id="tab-98" aria-selected="true" tabindex="0" class="astro-esqgolmp">  npx（推荐） </a> </li><li role="presentation" class="tab astro-esqgolmp"> <a role="tab" href="#tab-panel-99" id="tab-99" aria-selected="false" tabindex="-1" class="astro-esqgolmp">  源码构建 </a> </li> </ul> </div> <div id="tab-panel-98" aria-labelledby="tab-98" role="tabpanel"> <div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">终端窗口</span></figcaption><pre data-language="bash" class="wrap" style="--ecMaxLine:67ch"><code><div class="ec-line"><div class="code"><span style="--0:#F2ECE0;--0fw:bold;--1:#1D1C19;--1fw:bold">npx</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">@keygraph/shannon</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">start</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">-u</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">https://example.com</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">-r</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">/path/to/repo</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="复制到剪贴板" data-copied="已复制！" data-code="npx @keygraph/shannon start -u https://example.com -r /path/to/repo"><div></div></button></div></figure></div> </div><div id="tab-panel-99" aria-labelledby="tab-99" role="tabpanel" hidden> <div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">终端窗口</span></figcaption><pre data-language="bash" class="wrap" style="--ecMaxLine:57ch"><code><div class="ec-line"><div class="code"><span style="--0:#F2ECE0;--0fw:bold;--1:#1D1C19;--1fw:bold">./shannon</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">start</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">-u</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">https://example.com</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">-r</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">./relative/path</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="复制到剪贴板" data-copied="已复制！" data-code="./shannon start -u https://example.com -r ./relative/path"><div></div></button></div></figure></div> </div> <starlight-tabs-restore class="astro-esqgolmp"></starlight-tabs-restore> </starlight-tabs>  <script type="module" nonce="IMWAVbuUZmfOd9YO1VeJk6k2">class r extends HTMLElement{static#e=new Map;#t;#n="starlight-synced-tabs__";constructor(){super();const t=this.querySelector('[role="tablist"]');if(this.tabs=[...t.querySelectorAll('[role="tab"]')],this.panels=[...this.querySelectorAll(':scope > [role="tabpanel"]')],this.#t=this.dataset.syncKey,this.#t){const i=r.#e.get(this.#t)??[];i.push(this),r.#e.set(this.#t,i)}this.tabs.forEach((i,c)=>{i.addEventListener("click",e=>{e.preventDefault();const n=t.querySelector('[aria-selected="true"]');e.currentTarget!==n&&this.switchTab(e.currentTarget,c)}),i.addEventListener("keydown",e=>{const n=this.tabs.indexOf(e.currentTarget),s=e.key==="ArrowLeft"?n-1:e.key==="ArrowRight"?n+1:e.key==="Home"?0:e.key==="End"?this.tabs.length-1:null;s!==null&&this.tabs[s]&&(e.preventDefault(),this.switchTab(this.tabs[s],s))})})}switchTab(t,i,c=!0){if(!t)return;const e=c?this.getBoundingClientRect().top:0;this.tabs.forEach(s=>{s.setAttribute("aria-selected","false"),s.setAttribute("tabindex","-1")}),this.panels.forEach(s=>{s.hidden=!0});const n=this.panels[i];n&&(n.hidden=!1),t.removeAttribute("tabindex"),t.setAttribute("aria-selected","true"),c&&(t.focus(),r.#r(this,t),window.scrollTo({top:window.scrollY+(this.getBoundingClientRect().top-e),behavior:"instant"}))}#i(t){!this.#t||typeof localStorage>"u"||localStorage.setItem(this.#n+this.#t,t)}static#r(t,i){const c=t.#t,e=r.#s(i);if(!c||!e)return;const n=r.#e.get(c);if(n){for(const s of n){if(s===t)continue;const a=s.tabs.findIndex(o=>r.#s(o)===e);a!==-1&&s.switchTab(s.tabs[a],a,!1)}t.#i(e)}}static#s(t){return t.textContent?.trim()}}customElements.define("starlight-tabs",r);</script>
+<div class="sl-heading-wrapper level-h2"><h2 id="common-commands">常用命令</h2><a class="sl-anchor-link" href="#common-commands"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore>小节 “常用命令”</span></a></div>
+<p>监控进度：</p>
+<starlight-tabs data-sync-key="run-method" class="astro-esqgolmp"> <div class="tablist-wrapper not-content astro-esqgolmp"> <ul role="tablist" class="astro-esqgolmp"> <li role="presentation" class="tab astro-esqgolmp"> <a role="tab" href="#tab-panel-100" id="tab-100" aria-selected="true" tabindex="0" class="astro-esqgolmp">  npx（推荐） </a> </li><li role="presentation" class="tab astro-esqgolmp"> <a role="tab" href="#tab-panel-101" id="tab-101" aria-selected="false" tabindex="-1" class="astro-esqgolmp">  源码构建 </a> </li> </ul> </div> <div id="tab-panel-100" aria-labelledby="tab-100" role="tabpanel"> <div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">终端窗口</span></figcaption><pre data-language="bash" class="wrap" style="--ecMaxLine:117ch"><code><div class="ec-line"><div class="code"><span style="--0:#F2ECE0;--0fw:bold;--1:#1D1C19;--1fw:bold">npx</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">@keygraph/shannon</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">logs</span><span style="--0:#E6DDCB;--1:#282623"> [&#x3C;workspace>]                 </span><span style="--0:#A09C94;--1:#64615C"># Defaults to the single running scan, else the most recent.</span></div></div><div class="ec-line"><div class="code"><span style="--0:#F2ECE0;--0fw:bold;--1:#1D1C19;--1fw:bold">npx</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">@keygraph/shannon</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">logs</span><span style="--0:#E6DDCB;--1:#282623"> [&#x3C;workspace>] --agent &#x3C;name>  </span><span style="--0:#A09C94;--1:#64615C"># Tail one agent only; --list-agents lists them.</span></div></div><div class="ec-line"><div class="code"><span style="--0:#F2ECE0;--0fw:bold;--1:#1D1C19;--1fw:bold">npx</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">@keygraph/shannon</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">status</span><span style="--0:#E6DDCB;--1:#282623"> [&#x3C;workspace>]               </span><span style="--0:#A09C94;--1:#64615C"># Same default; add --json for a machine-readable snapshot.</span></div></div><div class="ec-line"><div class="code"><span style="--0:#F2ECE0;--0fw:bold;--1:#1D1C19;--1fw:bold">npx</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">@keygraph/shannon</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">scans</span><span style="--0:#E6DDCB;--1:#282623">                              </span><span style="--0:#A09C94;--1:#64615C"># List running and completed scans.</span></div></div><div class="ec-line"><div class="code"><span style="--0:#F2ECE0;--0fw:bold;--1:#1D1C19;--1fw:bold">npx</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">@keygraph/shannon</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">version</span><span style="--0:#E6DDCB;--1:#282623">                            </span><span style="--0:#A09C94;--1:#64615C"># Print the Shannon version.</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="复制到剪贴板" data-copied="已复制！" data-code="npx @keygraph/shannon logs [<workspace>]                 # Defaults to the single running scan, else the most recent.npx @keygraph/shannon logs [<workspace>] --agent <name>  # Tail one agent only; --list-agents lists them.npx @keygraph/shannon status [<workspace>]               # Same default; add --json for a machine-readable snapshot.npx @keygraph/shannon scans                              # List running and completed scans.npx @keygraph/shannon version                            # Print the Shannon version."><div></div></button></div></figure></div> </div><div id="tab-panel-101" aria-labelledby="tab-101" role="tabpanel" hidden> <div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">终端窗口</span></figcaption><pre data-language="bash" class="wrap" style="--ecMaxLine:105ch"><code><div class="ec-line"><div class="code"><span style="--0:#F2ECE0;--0fw:bold;--1:#1D1C19;--1fw:bold">./shannon</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">logs</span><span style="--0:#E6DDCB;--1:#282623"> [&#x3C;workspace>]                 </span><span style="--0:#A09C94;--1:#64615C"># Defaults to the single running scan, else the most recent.</span></div></div><div class="ec-line"><div class="code"><span style="--0:#F2ECE0;--0fw:bold;--1:#1D1C19;--1fw:bold">./shannon</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">logs</span><span style="--0:#E6DDCB;--1:#282623"> [&#x3C;workspace>] --agent &#x3C;name>  </span><span style="--0:#A09C94;--1:#64615C"># Tail one agent only; --list-agents lists them.</span></div></div><div class="ec-line"><div class="code"><span style="--0:#F2ECE0;--0fw:bold;--1:#1D1C19;--1fw:bold">./shannon</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">status</span><span style="--0:#E6DDCB;--1:#282623"> [&#x3C;workspace>]               </span><span style="--0:#A09C94;--1:#64615C"># Same default; add --json for a machine-readable snapshot.</span></div></div><div class="ec-line"><div class="code"><span style="--0:#F2ECE0;--0fw:bold;--1:#1D1C19;--1fw:bold">./shannon</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">scans</span><span style="--0:#E6DDCB;--1:#282623">                              </span><span style="--0:#A09C94;--1:#64615C"># List running and completed scans.</span></div></div><div class="ec-line"><div class="code"><span style="--0:#F2ECE0;--0fw:bold;--1:#1D1C19;--1fw:bold">./shannon</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">version</span><span style="--0:#E6DDCB;--1:#282623">                            </span><span style="--0:#A09C94;--1:#64615C"># Print the Shannon version.</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="复制到剪贴板" data-copied="已复制！" data-code="./shannon logs [<workspace>]                 # Defaults to the single running scan, else the most recent../shannon logs [<workspace>] --agent <name>  # Tail one agent only; --list-agents lists them../shannon status [<workspace>]               # Same default; add --json for a machine-readable snapshot../shannon scans                              # List running and completed scans../shannon version                            # Print the Shannon version."><div></div></button></div></figure></div> </div> <starlight-tabs-restore class="astro-esqgolmp"></starlight-tabs-restore> </starlight-tabs>  
+<p>没有指定工作区时，<code dir="auto">logs</code> and <code dir="auto">status</code> 跟随当前唯一在跑的扫描；多个同时在跑时需指明其一。每次扫描都会写出一个合并的 <code dir="auto">.shannon/workflow.log</code>，外加每个 agent 的日志，位于 <code dir="auto">.shannon/agents/</code> 目录，由 <code dir="auto">--agent</code> 读取。</p>
+<p>打开 Temporal Web UI 进行详细监控：</p>
+<div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">终端窗口</span></figcaption><pre data-language="bash" class="wrap" style="--ecMaxLine:26ch"><code><div class="ec-line"><div class="code"><span style="--0:#F2ECE0;--0fw:bold;--1:#1D1C19;--1fw:bold">open</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">http://localhost:8233</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="复制到剪贴板" data-copied="已复制！" data-code="open http://localhost:8233"><div></div></button></div></figure></div>
+<p>停止 Shannon：</p>
+<starlight-tabs data-sync-key="run-method" class="astro-esqgolmp"> <div class="tablist-wrapper not-content astro-esqgolmp"> <ul role="tablist" class="astro-esqgolmp"> <li role="presentation" class="tab astro-esqgolmp"> <a role="tab" href="#tab-panel-102" id="tab-102" aria-selected="true" tabindex="0" class="astro-esqgolmp">  npx（推荐） </a> </li><li role="presentation" class="tab astro-esqgolmp"> <a role="tab" href="#tab-panel-103" id="tab-103" aria-selected="false" tabindex="-1" class="astro-esqgolmp">  源码构建 </a> </li> </ul> </div> <div id="tab-panel-102" aria-labelledby="tab-102" role="tabpanel"> <div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">终端窗口</span></figcaption><pre data-language="bash" class="wrap" style="--ecMaxLine:132ch"><code><div class="ec-line"><div class="code"><span style="--0:#F2ECE0;--0fw:bold;--1:#1D1C19;--1fw:bold">npx</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">@keygraph/shannon</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">stop</span><span style="--0:#E6DDCB;--1:#282623"> [&#x3C;workspace>]   </span><span style="--0:#A09C94;--1:#64615C"># Stop one scan (defaults to the single running scan; confirms first, add --yes to skip).</span></div></div><div class="ec-line"><div class="code"><span style="--0:#F2ECE0;--0fw:bold;--1:#1D1C19;--1fw:bold">npx</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">@keygraph/shannon</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">stop</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">--all</span><span style="--0:#E6DDCB;--1:#282623">           </span><span style="--0:#A09C94;--1:#64615C"># Stop every scan (Temporal stays up).</span></div></div><div class="ec-line"><div class="code"><span style="--0:#F2ECE0;--0fw:bold;--1:#1D1C19;--1fw:bold">npx</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">@keygraph/shannon</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">reset</span><span style="--0:#E6DDCB;--1:#282623">                </span><span style="--0:#A09C94;--1:#64615C"># Stop everything and permanently remove all Temporal data (you must type confirm).</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="复制到剪贴板" data-copied="已复制！" data-code="npx @keygraph/shannon stop [<workspace>]   # Stop one scan (defaults to the single running scan; confirms first, add --yes to skip).npx @keygraph/shannon stop --all           # Stop every scan (Temporal stays up).npx @keygraph/shannon reset                # Stop everything and permanently remove all Temporal data (you must type confirm)."><div></div></button></div></figure></div> </div><div id="tab-panel-103" aria-labelledby="tab-103" role="tabpanel" hidden> <div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">终端窗口</span></figcaption><pre data-language="bash" class="wrap" style="--ecMaxLine:120ch"><code><div class="ec-line"><div class="code"><span style="--0:#F2ECE0;--0fw:bold;--1:#1D1C19;--1fw:bold">./shannon</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">stop</span><span style="--0:#E6DDCB;--1:#282623"> [&#x3C;workspace>]   </span><span style="--0:#A09C94;--1:#64615C"># Stop one scan (defaults to the single running scan; confirms first, add --yes to skip).</span></div></div><div class="ec-line"><div class="code"><span style="--0:#F2ECE0;--0fw:bold;--1:#1D1C19;--1fw:bold">./shannon</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">stop</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">--all</span><span style="--0:#E6DDCB;--1:#282623">           </span><span style="--0:#A09C94;--1:#64615C"># Stop every scan (Temporal stays up).</span></div></div><div class="ec-line"><div class="code"><span style="--0:#F2ECE0;--0fw:bold;--1:#1D1C19;--1fw:bold">./shannon</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">reset</span><span style="--0:#E6DDCB;--1:#282623">                </span><span style="--0:#A09C94;--1:#64615C"># Stop everything and permanently remove all Temporal data (you must type confirm).</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="复制到剪贴板" data-copied="已复制！" data-code="./shannon stop [<workspace>]   # Stop one scan (defaults to the single running scan; confirms first, add --yes to skip)../shannon stop --all           # Stop every scan (Temporal stays up)../shannon reset                # Stop everything and permanently remove all Temporal data (you must type confirm)."><div></div></button></div></figure></div> </div> <starlight-tabs-restore class="astro-esqgolmp"></starlight-tabs-restore> </starlight-tabs>  
+<div class="sl-heading-wrapper level-h2"><h2 id="usage-examples">用法示例</h2><a class="sl-anchor-link" href="#usage-examples"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore>小节 “用法示例”</span></a></div>
+<starlight-tabs data-sync-key="run-method" class="astro-esqgolmp"> <div class="tablist-wrapper not-content astro-esqgolmp"> <ul role="tablist" class="astro-esqgolmp"> <li role="presentation" class="tab astro-esqgolmp"> <a role="tab" href="#tab-panel-104" id="tab-104" aria-selected="true" tabindex="0" class="astro-esqgolmp">  npx（推荐） </a> </li><li role="presentation" class="tab astro-esqgolmp"> <a role="tab" href="#tab-panel-105" id="tab-105" aria-selected="false" tabindex="-1" class="astro-esqgolmp">  源码构建 </a> </li> </ul> </div> <div id="tab-panel-104" aria-labelledby="tab-104" role="tabpanel"> <div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">终端窗口</span></figcaption><pre data-language="bash" class="wrap" style="--ecMaxLine:94ch"><code><div class="ec-line"><div class="code"><span style="--0:#A09C94;--1:#64615C"># Basic pentest.</span></div></div><div class="ec-line"><div class="code"><span style="--0:#F2ECE0;--0fw:bold;--1:#1D1C19;--1fw:bold">npx</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">@keygraph/shannon</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">start</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">-u</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">https://example.com</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">-r</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">/path/to/repo</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span style="--0:#A09C94;--1:#64615C"># With a configuration file.</span></div></div><div class="ec-line"><div class="code"><span style="--0:#F2ECE0;--0fw:bold;--1:#1D1C19;--1fw:bold">npx</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">@keygraph/shannon</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">start</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">-u</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">https://example.com</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">-r</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">/path/to/repo</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">-c</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">/path/to/my-config.yaml</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span style="--0:#A09C94;--1:#64615C"># Custom output directory.</span></div></div><div class="ec-line"><div class="code"><span style="--0:#F2ECE0;--0fw:bold;--1:#1D1C19;--1fw:bold">npx</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">@keygraph/shannon</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">start</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">-u</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">https://example.com</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">-r</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">/path/to/repo</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">-o</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">./my-reports</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span style="--0:#A09C94;--1:#64615C"># Named workspace.</span></div></div><div class="ec-line"><div class="code"><span style="--0:#F2ECE0;--0fw:bold;--1:#1D1C19;--1fw:bold">npx</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">@keygraph/shannon</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">start</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">-u</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">https://example.com</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">-r</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">/path/to/repo</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">-w</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">q1-audit</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span style="--0:#A09C94;--1:#64615C"># Stream the log until the scan finishes, then exit on its outcome (useful in CI).</span></div></div><div class="ec-line"><div class="code"><span style="--0:#F2ECE0;--0fw:bold;--1:#1D1C19;--1fw:bold">npx</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">@keygraph/shannon</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">start</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">-u</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">https://example.com</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">-r</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">/path/to/repo</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">--follow</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span style="--0:#A09C94;--1:#64615C"># List running and completed scans.</span></div></div><div class="ec-line"><div class="code"><span style="--0:#F2ECE0;--0fw:bold;--1:#1D1C19;--1fw:bold">npx</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">@keygraph/shannon</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">scans</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="复制到剪贴板" data-copied="已复制！" data-code="npx @keygraph/shannon start -u https://example.com -r /path/to/reponpx @keygraph/shannon start -u https://example.com -r /path/to/repo -c /path/to/my-config.yamlnpx @keygraph/shannon start -u https://example.com -r /path/to/repo -o ./my-reportsnpx @keygraph/shannon start -u https://example.com -r /path/to/repo -w q1-auditnpx @keygraph/shannon start -u https://example.com -r /path/to/repo --follownpx @keygraph/shannon scans"><div></div></button></div></figure></div> </div><div id="tab-panel-105" aria-labelledby="tab-105" role="tabpanel" hidden> <div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">终端窗口</span></figcaption><pre data-language="bash" class="wrap" style="--ecMaxLine:82ch"><code><div class="ec-line"><div class="code"><span style="--0:#F2ECE0;--0fw:bold;--1:#1D1C19;--1fw:bold">./shannon</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">start</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">-u</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">https://example.com</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">-r</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">/path/to/repo</span></div></div><div class="ec-line"><div class="code"><span style="--0:#F2ECE0;--0fw:bold;--1:#1D1C19;--1fw:bold">./shannon</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">start</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">-u</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">https://example.com</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">-r</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">/path/to/repo</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">-c</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">/path/to/my-config.yaml</span></div></div><div class="ec-line"><div class="code"><span style="--0:#F2ECE0;--0fw:bold;--1:#1D1C19;--1fw:bold">./shannon</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">start</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">-u</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">https://example.com</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">-r</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">/path/to/repo</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">-o</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">./my-reports</span></div></div><div class="ec-line"><div class="code"><span style="--0:#F2ECE0;--0fw:bold;--1:#1D1C19;--1fw:bold">./shannon</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">start</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">-u</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">https://example.com</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">-r</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">/path/to/repo</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">-w</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">q1-audit</span></div></div><div class="ec-line"><div class="code"><span style="--0:#F2ECE0;--0fw:bold;--1:#1D1C19;--1fw:bold">./shannon</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">start</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">-u</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">https://example.com</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">-r</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">/path/to/repo</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">--follow</span></div></div><div class="ec-line"><div class="code"><span style="--0:#F2ECE0;--0fw:bold;--1:#1D1C19;--1fw:bold">./shannon</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">scans</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span style="--0:#A09C94;--1:#64615C"># Rebuild the worker image.</span></div></div><div class="ec-line"><div class="code"><span style="--0:#F2ECE0;--0fw:bold;--1:#1D1C19;--1fw:bold">./shannon</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">build</span><span style="--0:#E6DDCB;--1:#282623"> </span><span style="--0:#C5C0B6;--1:#3F3D39">--no-cache</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="复制到剪贴板" data-copied="已复制！" data-code="./shannon start -u https://example.com -r /path/to/repo./shannon start -u https://example.com -r /path/to/repo -c /path/to/my-config.yaml./shannon start -u https://example.com -r /path/to/repo -o ./my-reports./shannon start -u https://example.com -r /path/to/repo -w q1-audit./shannon start -u https://example.com -r /path/to/repo --follow./shannon scans./shannon build --no-cache"><div></div></button></div></figure></div> </div> <starlight-tabs-restore class="astro-esqgolmp"></starlight-tabs-restore> </starlight-tabs>  
+<p>全部命令与标志的完整列表见<a href="/docs-cn/shannon/docs/reference/cli/">CLI 参考</a>。</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="output-and-results">输出与结果</h2><a class="sl-anchor-link" href="#output-and-results"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore>小节 “输出与结果”</span></a></div>
+<p>结果保存到工作区目录：</p>
+<ul>
+<li><code dir="auto">./workspaces/</code>（源码构建模式）</li>
+<li><code dir="auto">~/.shannon/workspaces/</code> in <code dir="auto">npx</code> mode</li>
+</ul>
+<p>用 <code dir="auto">-o &#x3C;path></code> 在运行完成后把交付物复制到自定义输出目录。</p>
+<p>输出结构。运行目录顶层放着最终报告（PDF 与 Markdown）；其余全部嵌在隐藏的 <code dir="auto">.shannon/</code> 目录下：</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text" class="wrap" style="--ecMaxLine:79ch"><code><div class="ec-line"><div class="code"><span style="--0:#e6ddcb;--1:#282623">workspaces/{hostname}_{sessionId}/</span></div></div><div class="ec-line"><div class="code"><span style="--0:#e6ddcb;--1:#282623">|-- Security-Assessment-Report.pdf  # the final report (PDF)</span></div></div><div class="ec-line"><div class="code"><span style="--0:#e6ddcb;--1:#282623">|-- Security-Assessment-Report.md   # the final report (Markdown)</span></div></div><div class="ec-line"><div class="code"><span style="--0:#e6ddcb;--1:#282623">`-- .shannon/                       # internals</span></div></div><div class="ec-line" style="--ecIndent:4ch"><div class="code"><span class="indent"><span style="--0:#e6ddcb;--1:#282623">    </span></span><span style="--0:#e6ddcb;--1:#282623">|-- deliverables/               # report source, per-phase analysis, queues</span></div></div><div class="ec-line" style="--ecIndent:4ch"><div class="code"><span class="indent"><span style="--0:#e6ddcb;--1:#282623">    </span></span><span style="--0:#e6ddcb;--1:#282623">|-- agents/                     # per-agent logs</span></div></div><div class="ec-line" style="--ecIndent:4ch"><div class="code"><span class="indent"><span style="--0:#e6ddcb;--1:#282623">    </span></span><span style="--0:#e6ddcb;--1:#282623">|-- prompts/                    # rendered prompts</span></div></div><div class="ec-line" style="--ecIndent:4ch"><div class="code"><span class="indent"><span style="--0:#e6ddcb;--1:#282623">    </span></span><span style="--0:#e6ddcb;--1:#282623">|-- scratchpad/                 # screenshots, scripts</span></div></div><div class="ec-line" style="--ecIndent:4ch"><div class="code"><span class="indent"><span style="--0:#e6ddcb;--1:#282623">    </span></span><span style="--0:#e6ddcb;--1:#282623">|-- session.json                # resume state</span></div></div><div class="ec-line" style="--ecIndent:4ch"><div class="code"><span class="indent"><span style="--0:#e6ddcb;--1:#282623">    </span></span><span style="--0:#e6ddcb;--1:#282623">`-- workflow.log</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="复制到剪贴板" data-copied="已复制！" data-code="workspaces/{hostname}_{sessionId}/|-- 安全-Assessment-Report.pdf  # the final report (PDF)|-- 安全-Assessment-Report.md   # the final report (Markdown)&#x60;-- .shannon/                       # internals    |-- deliverables/               # report source, per-phase analysis, queues    |-- agents/                     # per-agent logs    |-- prompts/                    # rendered prompts    |-- scratchpad/                 # screenshots, scripts    |-- session.json                # resume state    &#x60;-- workflow.log"><div></div></button></div></figure></div>
+<p>工作区命名与恢复被中断的运行，见<a href="/docs-cn/shannon/docs/how-to/workspaces/">工作区与恢复</a>。</p> </div>  </div> </div>  </main> </div> </div> </div> <footer class="kg-site-footer">
+  <div class="kf kf-full">
+    <div class="kf-in">
+      <div class="kf-links">
+      <div class="kf-list">
+        <div class="footer-col-title">平台</div>
+        <a href="/docs-cn/shannon/agentic-whitebox-pentester" class="footer-link">白盒渗透测试</a>
+        <a href="/docs-cn/shannon/agentic-blackbox-pentester" class="footer-link">黑盒渗透测试</a>
+        <a href="/docs-cn/shannon/agentic-sast" class="footer-link">智能体 SAST</a>
+        <a href="/docs-cn/shannon/sca" class="footer-link">SCA</a>
+      </div>
+      <div class="kf-list">
+        <div class="footer-col-title">方案</div>
+        <a href="/docs-cn/shannon/pricing" class="footer-link">定价</a>
+        <a href="/docs-cn/shannon/enterprise" class="footer-link">企业版</a>
+        <a href="/docs-cn/shannon/attestation" class="footer-link">出证服务</a>
+        <a href="/docs-cn/shannon/community-program" class="footer-link">社区计划</a>
+      </div>
+      <div class="kf-list">
+        <div class="footer-col-title">工具</div>
+        <a href="/docs-cn/shannon/open-source" class="footer-link">Shannon 开源版</a>
+        <a href="/docs-cn/shannon/security-scanner" class="footer-link">安全扫描器</a>
+        <a href="/docs-cn/shannon/cve-mcp" class="footer-link">CVE MCP Server</a>
+      </div>
+      <div class="kf-list">
+        <div class="footer-col-title">资源</div>
+        <a href="/docs-cn/shannon/docs/" class="footer-link">Shannon 文档</a>
+        <a href="/docs-cn/shannon/integrations" class="footer-link">集成</a>
+        <a href="/docs-cn/shannon/shannon-benchmark" class="footer-link">Shannon 基准测试</a>
+        <a href="/docs-cn/shannon/blog" class="footer-link">博客</a>
+      </div>
+      <div class="kf-list">
+        <div class="footer-col-title">对比</div>
+        <a href="/docs-cn/shannon/keygraph-vs-github-advanced-security" class="footer-link">对比 GitHub Advanced Security</a>
+        <a href="/docs-cn/shannon/keygraph-vs-semgrep" class="footer-link">对比 Semgrep</a>
+        <a href="/docs-cn/shannon/keygraph-vs-sonarqube" class="footer-link">对比 SonarQube</a>
+        <a href="/docs-cn/shannon/keygraph-vs-xbow" class="footer-link">对比 XBOW</a>
+      </div>
+      <div class="kf-list">
+        <div class="footer-col-title">公司</div>
+        <a href="/docs-cn/shannon/about" class="footer-link">关于 Keygraph</a>
+        <a href="/docs-cn/shannon/contact" class="footer-link">联系我们</a>
+      </div>
+      </div>
+      <div class="kf-brand">
+        <a href="/docs-cn/shannon/"><img src="/docs-cn/shannon/public/keygraph-logo.svg?v=1" alt="Keygraph" width="150" height="35" loading="lazy"></a>
+        <p>持续智能体渗透测试</p>
+        <p>&copy; 2026 Keygraph, Inc. 保留所有权利。</p>
+      </div>
+      <div class="kf-side">
+        <div class="footer-socials">
+          <a href="https://www.linkedin.com/company/keygraph/" aria-label="LinkedIn">
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><mask id="kgi-linkedin-ft" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><path d="M-2 -2H26V26H-2Z" fill="#fff" stroke="none"/><path d="M5.5 9.75H8.5V18.5H5.5Z" fill="#000" stroke="none"/><circle cx="7" cy="6.8" r="1.8" fill="#000" stroke="none"/><path d="M11 9.75H13.75V11.25Q14.75 9.5 16.25 9.5Q19 9.5 19 13V18.5H16V13.75Q16 12 15 12Q14 12 14 13.75V18.5H11Z" fill="#000" stroke="none"/></mask><g mask="url(#kgi-linkedin-ft)"><path d="M2 2H22V22H2Z" fill="currentColor" stroke="none"/></g></g></svg>
+          </a>
+          <a href="mailto:support@keygraph.io" aria-label="Email">
+            <svg width="16" height="16" viewBox="0 0 24 24"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><path d="M2 5L12 13L22 5Z" fill="currentColor" stroke="none"/><path d="M2 5H22V19H2ZM2 5L12 13L22 5"/></g></svg>
+          </a>
+          <a href="https://github.com/KeygraphHQ/shannon" aria-label="GitHub">
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><mask id="kgi-github-ft" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><path d="M-2 -2H26V26H-2Z" fill="#fff" stroke="none"/><path d="M6.5 5Q8.75 5.1 10 6.5Q12 6.1 14 6.5Q15.25 5.1 17.5 5Q18.1 6.8 17.6 8.2Q18.9 9.6 18.8 11.4Q18.5 15.6 14.2 16Q15 16.9 15 18.5V24H9V18.5Q9 16.9 9.8 16Q5.5 15.6 5.2 11.4Q5.1 9.6 6.4 8.2Q5.9 6.8 6.5 5Z" fill="#000" stroke="none"/><path d="M9.5 19.4Q6.9 19.9 6.1 18.2Q5.5 16.9 4.4 16.6" stroke="#000"/></mask><g mask="url(#kgi-github-ft)"><circle cx="12" cy="12" r="9.3" fill="currentColor"/></g></g></svg>
+          </a>
+          <a href="https://www.youtube.com/@KeygraphHQ" aria-label="YouTube">
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><mask id="kgi-youtube-ft" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><path d="M-2 -2H26V26H-2Z" fill="#fff" stroke="none"/><path d="M9.75 8.25L16 12L9.75 15.75Z" fill="#000" stroke="none"/></mask><g mask="url(#kgi-youtube-ft)"><path d="M1.5 5H22.5V19H1.5Z" fill="currentColor" stroke="none"/></g></g></svg>
+          </a>
+          <a href="https://discord.gg/keygraph-community" aria-label="Discord">
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><mask id="kgi-discord-ft" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><path d="M-2 -2H26V26H-2Z" fill="#fff" stroke="none"/><circle cx="8.6" cy="12" r="1.9" fill="#000" stroke="none"/><circle cx="15.4" cy="12" r="1.9" fill="#000" stroke="none"/></mask><g mask="url(#kgi-discord-ft)"><path d="M9.25 4Q6.6 4.4 4.4 5.5Q1.2 11 2 17.4Q4.5 19.5 7.2 20L8.6 17.7Q12 18.6 15.4 17.7L16.8 20Q19.5 19.5 22 17.4Q22.8 11 19.6 5.5Q17.4 4.4 14.75 4L14 5.5Q12 5.2 10 5.5Z" fill="currentColor" stroke="none"/></g></g></svg>
+          </a>
+          <a href="https://x.com/KeygraphHQ" aria-label="X">
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><path d="M3.5 3.25H8L20.5 20.75H16ZM19.5 2.75L13.35 10.1M10.65 13.9L4.5 21.25"/></g></svg>
+          </a>
+        </div>
+        <div class="kf-line">
+          <a href="/docs-cn/shannon/trust" class="footer-link">信任中心</a>
+          <a href="/docs-cn/shannon/code-security-posture" class="footer-link">代码安全态势</a>
+          <a href="/docs-cn/shannon/subprocessors" class="footer-link">子处理者</a>
+          <a href="/docs-cn/shannon/terms" class="footer-link">服务条款</a>
+          <a href="/docs-cn/shannon/privacy" class="footer-link">隐私政策</a>
+          <a href="/docs-cn/shannon/dpa" class="footer-link">数据处理协议（DPA）</a>
+          <a href="/docs-cn/shannon/privacy" class="footer-link" data-cc="show-preferencesModal">Cookie 设置</a>
+        </div>
+      </div>
+    </div>
+    
+    <div class="kf-shannon" aria-hidden="true"><canvas class="kh-canvas"></canvas></div>
+  </div>
+</footer> </div> <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" nonce="IMWAVbuUZmfOd9YO1VeJk6k2" data-cf-beacon='{"version":"2024.11.0","token":"b19c53e784cc40d2bdee6b6b412b14cd","spa":2}' crossorigin="anonymous"></script>
+</body></html>

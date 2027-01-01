@@ -1,0 +1,582 @@
+[
+ {
+  "s": "Coverage | Shannon 文档",
+  "cn": "覆盖面（汉化版）| Shannon 文档"
+ },
+ {
+  "s": "content=\"Coverage\"",
+  "cn": "content=\"覆盖面\""
+ },
+ {
+  "s": "content=\"Shannon's current vulnerability coverage and reporting philosophy.\"",
+  "cn": "content=\"Shannon 当前的漏洞覆盖面与报告理念。\""
+ },
+ {
+  "s": ">Coverage<",
+  "cn": ">覆盖面<"
+ },
+ {
+  "s": "Section titled “Current coverage”",
+  "cn": "小节 “当前覆盖面”"
+ },
+ {
+  "s": "Section titled “Reporting philosophy”",
+  "cn": "小节 “报告理念”"
+ },
+ {
+  "s": "Section titled “OWASP WSTG coverage”",
+  "cn": "小节 “OWASP WSTG 覆盖面”"
+ },
+ {
+  "s": "Section titled “Beyond Shannon 开源版”",
+  "cn": "小节 “Shannon 开源版之外”"
+ },
+ {
+  "s": "Current coverage",
+  "cn": "当前覆盖面"
+ },
+ {
+  "s": "Reporting philosophy",
+  "cn": "报告理念"
+ },
+ {
+  "s": "OWASP WSTG coverage",
+  "cn": "OWASP WSTG 覆盖面"
+ },
+ {
+  "s": "Beyond Shannon 开源版",
+  "cn": "Shannon 开源版之外"
+ },
+ {
+  "s": "Shannon focuses on exploitable findings that can be validated against a running application.",
+  "cn": "Shannon 专注于可对照运行中的应用加以验证的可利用发现项。"
+ },
+ {
+  "s": "Broken Authentication",
+  "cn": "认证失效"
+ },
+ {
+  "s": "Broken Authorization",
+  "cn": "授权失效"
+ },
+ {
+  "s": "Injection",
+  "cn": "注入"
+ },
+ {
+  "s": "Cross-Site Scripting",
+  "cn": "跨站脚本"
+ },
+ {
+  "s": "Server-Side Request Forgery",
+  "cn": "服务端请求伪造"
+ },
+ {
+  "s": "Shannon 3.0 also runs a sixth exploit agent for findings that fall outside these five classes (reported as Miscellaneous), and each SARIF result is tagged with its OWASP Top Ten 2025 category.",
+  "cn": "Shannon 3.0 还会运行第六个漏洞利用智能体，处理这五个类目之外的发现项（报告为杂项 Miscellaneous），且每条 SARIF 结果都会标注其所属的 OWASP Top Ten 2025 类目。"
+ },
+ {
+  "s": "Shannon follows a proof-by-exploitation model. Findings that cannot be demonstrated with a working proof of concept are not included in the final report.",
+  "cn": "Shannon 遵循以利用为证（proof-by-exploitation）的模型。无法用可运行的概念验证加以演示的发现项不会进入最终报告。"
+ },
+ {
+  "s": "This reduces speculative noise, but it also means Shannon does not aim to report every possible security issue in a repository. It does not report on issues it cannot actively exploit, such as vulnerable third-party libraries, weak encryption algorithms, insecure configurations, and broad policy or static-analysis findings. Shannon 3.0 can also run optional security code analysis, but only findings it can exploit enter the pentest report. Broader static-analysis coverage is the focus of 智能体 SAST on <a href=\"/docs/explanations/keygraph-platform/\">Shannon Pro and 企业版</a>.",
+  "cn": "这减少了推测性的噪音，但也意味着 Shannon 并不追求报告仓库中每一个可能的安全问题。它不会报告无法主动利用的问题，例如存在漏洞的第三方库、弱加密算法、不安全的配置，以及宽泛的策略类或静态分析类发现项。Shannon 3.0 也可以运行可选的安全代码分析，但只有它能利用的发现项才会进入渗透测试报告。更广的静态分析覆盖面由 <a href=\"/docs/explanations/keygraph-platform/\">Shannon Pro 与 Enterprise</a> 上的智能体 SAST 负责。"
+ },
+ {
+  "s": "This is the full <a href=\"https://owasp.org/www-project-web-security-testing-guide/\">OWASP Web 安全 Testing Guide</a> checklist. A <strong>Yes</strong> marks controls Shannon reliably addresses. In practice detection often reaches beyond the marked rows, so the table understates coverage rather than overstating it. This table mirrors <a href=\"https://github.com/KeygraphHQ/shannon/blob/main/COVERAGE.md\">",
+  "cn": "这是一份完整的 <a href=\"https://owasp.org/www-project-web-security-testing-guide/\">OWASP Web 安全测试指南</a>清单。标记 <strong>是</strong> 的行表示 Shannon 能够稳定覆盖的控制项。实际检测范围往往超出所标记的行，因此这张表低估而非高估了覆盖面。此表对应仓库中的 <a href=\"https://github.com/KeygraphHQ/shannon/blob/main/COVERAGE.md\">"
+ },
+ {
+  "s": "</a> in the repository.",
+  "cn": "</a>。"
+ },
+ {
+  "s": "Test ID",
+  "cn": "测试 ID"
+ },
+ {
+  "s": "Test Name",
+  "cn": "测试名称"
+ },
+ {
+  "s": "Covered",
+  "cn": "已覆盖"
+ },
+ {
+  "s": "Yes",
+  "cn": "是"
+ },
+ {
+  "s": "<strong>Information Gathering</strong>",
+  "cn": "<strong>信息收集</strong>"
+ },
+ {
+  "s": "Fingerprint Web Server",
+  "cn": "识别 Web 服务器指纹"
+ },
+ {
+  "s": "搜索 Engine Discovery for Information Leakage",
+  "cn": "通过搜索引擎发现信息泄露"
+ },
+ {
+  "s": "Review Webserver Metafiles for Information Leakage",
+  "cn": "检查 Web 服务器元文件中的信息泄露"
+ },
+ {
+  "s": "Enumerate Applications on Webserver",
+  "cn": "枚举 Web 服务器上的应用"
+ },
+ {
+  "s": "Review Webpage Content for Information Leakage",
+  "cn": "检查网页内容中的信息泄露"
+ },
+ {
+  "s": "Identify Application Entry Points",
+  "cn": "识别应用入口点"
+ },
+ {
+  "s": "Map Execution Paths Through Application",
+  "cn": "梳理应用执行路径"
+ },
+ {
+  "s": "Fingerprint Web Application Framework",
+  "cn": "识别 Web 应用框架指纹"
+ },
+ {
+  "s": "Fingerprint Web Application",
+  "cn": "识别 Web 应用指纹"
+ },
+ {
+  "s": "Map Application Architecture",
+  "cn": "梳理应用架构"
+ },
+ {
+  "s": "<strong>Configuration and Deploy Management</strong>",
+  "cn": "<strong>配置与部署管理</strong>"
+ },
+ {
+  "s": "Test Network Infrastructure Configuration",
+  "cn": "测试网络基础设施配置"
+ },
+ {
+  "s": "Test Application 平台 Configuration",
+  "cn": "测试应用平台配置"
+ },
+ {
+  "s": "Test File Extensions Handling for Sensitive Information",
+  "cn": "测试敏感信息文件扩展名的处理"
+ },
+ {
+  "s": "Review Old Backup and Unreferenced Files",
+  "cn": "检查旧备份与未引用文件"
+ },
+ {
+  "s": "Enumerate Infrastructure and Application Admin Interfaces",
+  "cn": "枚举基础设施与应用管理接口"
+ },
+ {
+  "s": "Test HTTP Methods",
+  "cn": "测试 HTTP 方法"
+ },
+ {
+  "s": "Test HTTP Strict Transport 安全",
+  "cn": "测试 HTTP 严格传输安全"
+ },
+ {
+  "s": "Test RIA Cross Domain Policy",
+  "cn": "测试 RIA 跨域策略"
+ },
+ {
+  "s": "Test File Permission",
+  "cn": "测试文件权限"
+ },
+ {
+  "s": "Test for Subdomain Takeover",
+  "cn": "测试子域名接管"
+ },
+ {
+  "s": "Test Cloud Storage",
+  "cn": "测试云存储"
+ },
+ {
+  "s": "Testing for Content 安全 Policy",
+  "cn": "测试内容安全策略"
+ },
+ {
+  "s": "Test Path Confusion",
+  "cn": "测试路径混淆"
+ },
+ {
+  "s": "Test Other HTTP 安全 Header Misconfigurations",
+  "cn": "测试其他 HTTP 安全响应头配置错误"
+ },
+ {
+  "s": "<strong>Identity Management</strong>",
+  "cn": "<strong>身份管理</strong>"
+ },
+ {
+  "s": "Test Role Definitions",
+  "cn": "测试角色定义"
+ },
+ {
+  "s": "Test User Registration Process",
+  "cn": "测试用户注册流程"
+ },
+ {
+  "s": "Test Account Provisioning Process",
+  "cn": "测试账户开通流程"
+ },
+ {
+  "s": "Account Enumeration and Guessable User Account",
+  "cn": "账户枚举与可猜测的用户账户"
+ },
+ {
+  "s": "Weak or Unenforced Username Policy",
+  "cn": "用户名策略薄弱或未强制执行"
+ },
+ {
+  "s": "<strong>Authentication</strong>",
+  "cn": "<strong>身份认证</strong>"
+ },
+ {
+  "s": "Credentials Transported over an Encrypted Channel",
+  "cn": "凭据通过加密通道传输"
+ },
+ {
+  "s": "Default Credentials",
+  "cn": "默认凭据"
+ },
+ {
+  "s": "Weak Lock Out Mechanism",
+  "cn": "弱锁定机制"
+ },
+ {
+  "s": "Bypassing Authentication Schema",
+  "cn": "绕过认证方案"
+ },
+ {
+  "s": "Vulnerable Remember Password",
+  "cn": "记住密码功能存在漏洞"
+ },
+ {
+  "s": "Browser Cache Weakness",
+  "cn": "浏览器缓存弱点"
+ },
+ {
+  "s": "Weak Password Policy",
+  "cn": "弱密码策略"
+ },
+ {
+  "s": "Weak 安全 Question Answer",
+  "cn": "弱安全问题答案"
+ },
+ {
+  "s": "Weak Password Change or Reset Functionalities",
+  "cn": "弱密码修改或重置功能"
+ },
+ {
+  "s": "Weaker Authentication in Alternative Channel",
+  "cn": "备用通道中较弱的认证"
+ },
+ {
+  "s": "Multi-Factor Authentication (MFA)",
+  "cn": "多因素认证（MFA）"
+ },
+ {
+  "s": "<strong>Authorization</strong>",
+  "cn": "<strong>授权</strong>"
+ },
+ {
+  "s": "Directory Traversal File Include",
+  "cn": "目录遍历与文件包含"
+ },
+ {
+  "s": "Bypassing Authorization Schema",
+  "cn": "绕过授权方案"
+ },
+ {
+  "s": "Privilege Escalation",
+  "cn": "权限提升"
+ },
+ {
+  "s": "Insecure Direct Object 参考s",
+  "cn": "不安全的直接对象引用"
+ },
+ {
+  "s": "OAuth Weaknesses",
+  "cn": "OAuth 弱点"
+ },
+ {
+  "s": "<strong>Session Management</strong>",
+  "cn": "<strong>会话管理</strong>"
+ },
+ {
+  "s": "Session Management Schema",
+  "cn": "会话管理方案"
+ },
+ {
+  "s": "Cookies Attributes",
+  "cn": "Cookie 属性"
+ },
+ {
+  "s": "Session Fixation",
+  "cn": "会话固定"
+ },
+ {
+  "s": "Exposed Session Variables",
+  "cn": "会话变量暴露"
+ },
+ {
+  "s": "Cross Site Request Forgery",
+  "cn": "跨站请求伪造"
+ },
+ {
+  "s": "Logout Functionality",
+  "cn": "注销功能"
+ },
+ {
+  "s": "Session Timeout",
+  "cn": "会话超时"
+ },
+ {
+  "s": "Session Puzzling",
+  "cn": "会话混乱"
+ },
+ {
+  "s": "Session Hijacking",
+  "cn": "会话劫持"
+ },
+ {
+  "s": "Concurrent Sessions",
+  "cn": "并发会话"
+ },
+ {
+  "s": "<strong>Input Validation</strong>",
+  "cn": "<strong>输入验证</strong>"
+ },
+ {
+  "s": "Reflected Cross Site Scripting",
+  "cn": "反射型跨站脚本"
+ },
+ {
+  "s": "Stored Cross Site Scripting",
+  "cn": "存储型跨站脚本"
+ },
+ {
+  "s": "HTTP Verb Tampering",
+  "cn": "HTTP 动词篡改"
+ },
+ {
+  "s": "HTTP Parameter Pollution",
+  "cn": "HTTP 参数污染"
+ },
+ {
+  "s": "SQL Injection",
+  "cn": "SQL 注入"
+ },
+ {
+  "s": "LDAP Injection",
+  "cn": "LDAP 注入"
+ },
+ {
+  "s": "XML Injection",
+  "cn": "XML 注入"
+ },
+ {
+  "s": "SSI Injection",
+  "cn": "SSI 注入"
+ },
+ {
+  "s": "XPath Injection",
+  "cn": "XPath 注入"
+ },
+ {
+  "s": "IMAP SMTP Injection",
+  "cn": "IMAP SMTP 注入"
+ },
+ {
+  "s": "Code Injection",
+  "cn": "代码注入"
+ },
+ {
+  "s": "Command Injection",
+  "cn": "命令注入"
+ },
+ {
+  "s": "Format String Injection",
+  "cn": "格式化字符串注入"
+ },
+ {
+  "s": "Incubated Vulnerabilities",
+  "cn": "潜伏漏洞"
+ },
+ {
+  "s": "HTTP Splitting Smuggling",
+  "cn": "HTTP 拆分与走私"
+ },
+ {
+  "s": "HTTP Incoming Requests",
+  "cn": "HTTP 传入请求"
+ },
+ {
+  "s": "Host Header Injection",
+  "cn": "Host 头注入"
+ },
+ {
+  "s": "Server-Side Template Injection",
+  "cn": "服务端模板注入"
+ },
+ {
+  "s": "Mass Assignment",
+  "cn": "批量赋值"
+ },
+ {
+  "s": "<strong>Error Handling</strong>",
+  "cn": "<strong>错误处理</strong>"
+ },
+ {
+  "s": "Improper Error Handling",
+  "cn": "错误处理不当"
+ },
+ {
+  "s": "Stack Traces",
+  "cn": "堆栈跟踪"
+ },
+ {
+  "s": "<strong>Cryptography</strong>",
+  "cn": "<strong>密码学</strong>"
+ },
+ {
+  "s": "Weak Transport Layer 安全",
+  "cn": "弱传输层安全"
+ },
+ {
+  "s": "Sensitive Information Sent Via Unencrypted Channels",
+  "cn": "敏感信息通过未加密通道传输"
+ },
+ {
+  "s": "Weak Encryption",
+  "cn": "弱加密"
+ },
+ {
+  "s": "<strong>Business Logic</strong>",
+  "cn": "<strong>业务逻辑</strong>"
+ },
+ {
+  "s": "Test Business Logic Data Validation",
+  "cn": "测试业务逻辑数据验证"
+ },
+ {
+  "s": "Test Ability to Forge Requests",
+  "cn": "测试伪造请求的能力"
+ },
+ {
+  "s": "Test Integrity Checks",
+  "cn": "测试完整性校验"
+ },
+ {
+  "s": "Test for Process Timing",
+  "cn": "测试流程时序"
+ },
+ {
+  "s": "Test Number of Times a Function Can Be Used Limits",
+  "cn": "测试函数可使用次数的限制"
+ },
+ {
+  "s": "Test Circumvention of Work Flows",
+  "cn": "测试绕过工作流程"
+ },
+ {
+  "s": "Test Defenses Against Application Misuse",
+  "cn": "测试针对应用滥用的防御"
+ },
+ {
+  "s": "Test Upload of Unexpected File Types",
+  "cn": "测试上传非预期文件类型"
+ },
+ {
+  "s": "Test Upload of Malicious Files",
+  "cn": "测试上传恶意文件"
+ },
+ {
+  "s": "Test Payment Functionality",
+  "cn": "测试支付功能"
+ },
+ {
+  "s": "<strong>Client-side</strong>",
+  "cn": "<strong>客户端</strong>"
+ },
+ {
+  "s": "DOM Based Cross Site Scripting",
+  "cn": "基于 DOM 的跨站脚本"
+ },
+ {
+  "s": "JavaScript Execution",
+  "cn": "JavaScript 执行"
+ },
+ {
+  "s": "HTML Injection",
+  "cn": "HTML 注入"
+ },
+ {
+  "s": "Client-Side URL Redirect",
+  "cn": "客户端 URL 重定向"
+ },
+ {
+  "s": "CSS Injection",
+  "cn": "CSS 注入"
+ },
+ {
+  "s": "Client-Side Resource Manipulation",
+  "cn": "客户端资源操纵"
+ },
+ {
+  "s": "Test Cross Origin Resource Sharing",
+  "cn": "测试跨源资源共享"
+ },
+ {
+  "s": "Cross Site Flashing",
+  "cn": "跨站 Flash"
+ },
+ {
+  "s": "Clickjacking",
+  "cn": "点击劫持"
+ },
+ {
+  "s": "Testing WebSockets",
+  "cn": "测试 WebSocket"
+ },
+ {
+  "s": "Test Web Messaging",
+  "cn": "测试 Web 消息传递"
+ },
+ {
+  "s": "Test Browser Storage",
+  "cn": "测试浏览器存储"
+ },
+ {
+  "s": "Cross Site Script Inclusion",
+  "cn": "跨站脚本包含"
+ },
+ {
+  "s": "Reverse Tabnabbing",
+  "cn": "反向标签劫持"
+ },
+ {
+  "s": "API Reconnaissance",
+  "cn": "API 侦察"
+ },
+ {
+  "s": "API Broken Object Level Authorization",
+  "cn": "API 对象级授权失效"
+ },
+ {
+  "s": "Testing GraphQL",
+  "cn": "测试 GraphQL"
+ },
+ {
+  "s": "For organizations that need broader static and organizational coverage, <a href=\"/docs/explanations/keygraph-platform/\">Shannon Pro and 企业版</a> add Code Property Graph SAST, SCA with reachability, secrets scanning, black-box and grey-box testing, finding management, remediation, and verification.",
+  "cn": "对于需要更广静态与组织级覆盖面的组织，<a href=\"/docs/explanations/keygraph-platform/\">Shannon Pro 与 Enterprise</a> 提供代码属性图 SAST、带可达性分析的 SCA、敏感信息扫描、黑盒与灰盒测试、发现项管理、修复与验证。"
+ }
+]

@@ -1,0 +1,98 @@
+[
+ {
+  "s": "博客 | Keygraph",
+  "cn": "博客（汉化版）| Keygraph"
+ },
+ {
+  "s": "content=\"Product, engineering, and research from the Keygraph team, the continuous agentic pentesting platform.\"",
+  "cn": "content=\"Keygraph 团队的产品、工程与研究内容，来自持续智能体渗透测试平台。\""
+ },
+ {
+  "s": "Product",
+  "cn": "产品"
+ },
+ {
+  "s": "Engineering",
+  "cn": "工程"
+ },
+ {
+  "s": "placeholder=\"搜索 posts\"",
+  "cn": "placeholder=\"搜索文章\""
+ },
+ {
+  "s": "aria-label=\"搜索 posts\"",
+  "cn": "aria-label=\"搜索文章\""
+ },
+ {
+  "s": "Nov 11, 2026",
+  "cn": "2026 年 11 月 11 日"
+ },
+ {
+  "s": "Jul 29, 2026",
+  "cn": "2026 年 7 月 29 日"
+ },
+ {
+  "s": "Product, engineering, and research from the Keygraph team.",
+  "cn": "Keygraph 团队的产品、工程与研究内容。"
+ },
+ {
+  "s": "All posts",
+  "cn": "全部文章"
+ },
+ {
+  "s": "Did your PHP upgrade land? Check it with one command",
+  "cn": "你的 PHP 升级到位了吗？一条命令即可检查"
+ },
+ {
+  "s": "After upgrading PHP for php2shell, use an experimental check to look for signs of exposure on your staging server.",
+  "cn": "为 php2shell 升级 PHP 之后，用一项实验性检查来排查预发服务器上的暴露迹象。"
+ },
+ {
+  "s": "By Keygraph Team",
+  "cn": "作者：Keygraph 团队"
+ },
+ {
+  "s": "Secure your app for free with Shannon and your AI subscription",
+  "cn": "用 Shannon 和你的 AI 订阅免费加固应用"
+ },
+ {
+  "s": "Use ChatGPT Plus or Pro to run Shannon, test a staging app, and work through the findings without a separate model API bill.",
+  "cn": "用 ChatGPT Plus 或 Pro 运行 Shannon、测试预发应用并逐条处理发现项，无需单独支付模型 API 账单。"
+ },
+ {
+  "s": "What OpenCode's blocked attacks teach us about CI secrets",
+  "cn": "OpenCode 被拦截的攻击给我们的 CI 密钥启示"
+ },
+ {
+  "s": "Two pull requests tried to make OpenCode's CI agent publish credentials. The blocked attempts show what to check before giving an AI agent your model key.",
+  "cn": "两个 pull request 试图让 OpenCode 的 CI 智能体发布凭据。这些被拦截的尝试说明了在把模型密钥交给 AI 智能体之前应当检查什么。"
+ },
+ {
+  "s": "How We Built <span class=\"blog-nb\">Cross-Region</span> BI Analytics Without Replicating Production",
+  "cn": "我们如何在不复制生产环境的情况下构建<span class=\"blog-nb\">跨区域</span> BI 分析"
+ },
+ {
+  "s": "Transform and minimize before the boundary, not after: how we answer business questions across two isolated production cells without giving our BI stack access to either one.",
+  "cn": "在边界之前完成转换与最小化，而不是之后：我们如何在两个相互隔离的生产单元之间回答业务问题，同时不让 BI 技术栈接触其中任何一方。"
+ },
+ {
+  "s": "By Parathan Thiyagalingam",
+  "cn": "作者：Parathan Thiyagalingam"
+ },
+ {
+  "s": "No posts match your search.",
+  "cn": "没有符合搜索条件的文章。"
+ },
+ {
+  "s": "Read enough? Run it.",
+  "cn": "读够了？上手试试。"
+ },
+ {
+  "s": "Shannon 开源版 is free and runs on your own machine.",
+  "cn": "Shannon 开源版免费，可在你自己的机器上运行。"
+ },
+ {
+  "s": "View on GitHub",
+  "cn": "在 GitHub 上查看"
+ }
+]

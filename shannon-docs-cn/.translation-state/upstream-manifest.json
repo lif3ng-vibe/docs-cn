@@ -1,0 +1,131 @@
+{
+  "origin": "https://keygraph.io/",
+  "generatedAt": "2027-01-01",
+  "pages": {
+    "agentic-whitebox-pentester": {
+      "url": "https://keygraph.io/agentic-whitebox-pentester",
+      "hash": "9b5e6c3f2bd800a20ad47fba16891d719d79b14900ed075d2bf60898d862630a"
+    },
+    "agentic-sast": {
+      "url": "https://keygraph.io/agentic-sast",
+      "hash": "1a267622d682d19e38c1087cfcbfdfbcfbbd3648190e6e142596d5c873f7a7e8"
+    },
+    "agentic-blackbox-pentester": {
+      "url": "https://keygraph.io/agentic-blackbox-pentester",
+      "hash": "7e2e4e3cec8818d2c3ea10aed72738f3de13e64493c21d546a32b1f81c64c5f4"
+    },
+    "sca": {
+      "url": "https://keygraph.io/sca",
+      "hash": "ce69e3afe89bb85385c00b3d912beb0903a639a08f57c82284d762da9986b3e9"
+    },
+    "enterprise": {
+      "url": "https://keygraph.io/enterprise",
+      "hash": "bb3c2c997e6fc4480d798f91392df8f22ccc6e14cdf4cd91651f013d1409480d"
+    },
+    "attestation": {
+      "url": "https://keygraph.io/attestation",
+      "hash": "81f39d0baaa5837f4ee902a406eb16c1688e5fc2fcec786ca9b072da5291510d"
+    },
+    "integrations": {
+      "url": "https://keygraph.io/integrations",
+      "hash": "cbd17d74c93ac904a88f5c37bafc60c6d3eab8e1188a264d1193fa44a1a95183"
+    },
+    "open-source": {
+      "url": "https://keygraph.io/open-source",
+      "hash": "81a18e08e78d32af5b063a45afd0c4ac9ca2c774cfc953dcd1a3785b4f0ef17a"
+    },
+    "security-scanner": {
+      "url": "https://keygraph.io/security-scanner",
+      "hash": "dfddea490b966d3d9c940668b7379140f948c13b602b3328f6f607716c025cbd"
+    },
+    "cve-mcp": {
+      "url": "https://keygraph.io/cve-mcp",
+      "hash": "9f02f7b5a39506392ae20bd564e5704ab2632bdf3b753132e9c90ef5e450958d"
+    },
+    "shannon-benchmark": {
+      "url": "https://keygraph.io/shannon-benchmark",
+      "hash": "97b0f6255ec7814b406ec5887bcee4bfd92c1a11117907f4c6f013ba4e731a7e"
+    },
+    "contact": {
+      "url": "https://keygraph.io/contact",
+      "hash": "561b13ba3f5ce0cb0ad2c351eac5ac9151734bba699a9854717de28bd0ad04f1"
+    },
+    "about": {
+      "url": "https://keygraph.io/about",
+      "hash": "7c3027ebd8963934acd8b9c6c2e5b3d663862ad1986be5cf15b806cdeac30fd0"
+    },
+    "terms": {
+      "url": "https://keygraph.io/terms",
+      "hash": "48df6df3e5425791cf5238bff1b2c517ff9f96476a3e9ef6855873ffcb4a6da0"
+    },
+    "privacy": {
+      "url": "https://keygraph.io/privacy",
+      "hash": "4581804718937cf419f90e358c5d972f9fa8dbb6727ab0961c30e6e3da2e90c6"
+    },
+    "dpa": {
+      "url": "https://keygraph.io/dpa",
+      "hash": "f8ac204643857caa3b426d0838f1b92c0ded6b49930a5e1e803d7ca491d2e894"
+    },
+    "trust": {
+      "url": "https://keygraph.io/trust",
+      "hash": "df8738700c22cfa130197f3cab7a56e4c6f7b3525019c52be252caacf6e42a4e"
+    },
+    "code-security-posture": {
+      "url": "https://keygraph.io/code-security-posture",
+      "hash": "dbfa800661475c7eb53ea5fa4a38dea7f86685f8e2202d7d6e013bb028c7c2bc"
+    },
+    "subprocessors": {
+      "url": "https://keygraph.io/subprocessors",
+      "hash": "5810103d2d2eb5e5808244e7330f70adca5bb8d6d4c24c060162df32d41d0d71"
+    },
+    "keygraph-vs-github-advanced-security": {
+      "url": "https://keygraph.io/keygraph-vs-github-advanced-security",
+      "hash": "ad75e8d1d66962b1a4841295c2431766b57392d1d22d7aad7b47fa60f629a57e"
+    },
+    "keygraph-vs-semgrep": {
+      "url": "https://keygraph.io/keygraph-vs-semgrep",
+      "hash": "6ccebd899806935f6283f044884b8342fa2c0b79ecea4eddfafa998507c04e3d"
+    },
+    "keygraph-vs-sonarqube": {
+      "url": "https://keygraph.io/keygraph-vs-sonarqube",
+      "hash": "206f8a05f8c2797330578f0de93424f701f8c3544fc6d71cf7b1c593622daf21"
+    },
+    "keygraph-vs-xbow": {
+      "url": "https://keygraph.io/keygraph-vs-xbow",
+      "hash": "3e5c04669fc8eaecc056d7597db4952244cd925b9621edfb4b622ed07f6dbff1"
+    },
+    "pricing": {
+      "url": "https://keygraph.io/pricing",
+      "hash": "d595c30ca5f6e4a53217d5dc723d53e81f1522940380df15f4dc7852d21fe9fa"
+    },
+    "community-program": {
+      "url": "https://keygraph.io/community-program",
+      "hash": "7340a91e9aeed313f4d3deb44f6b1e56c3feae36be0982efe05d265b9b2ea5a9"
+    },
+    "docs": {
+      "url": "https://keygraph.io/docs/",
+      "hash": "43b6a037551918c191776269203f9fe94508bd7c2ff012dcd87dd598ea270637"
+    },
+    "blog": {
+      "url": "https://keygraph.io/blog",
+      "hash": "de8c9692912bc945289d75df3b5de02f7491bd40154d379ae6a1dfb13fe5fc6b"
+    },
+    "blog/did-your-php-upgrade-land": {
+      "url": "https://keygraph.io/blog/did-your-php-upgrade-land",
+      "hash": "083c5f4bc799f69111c6f50236f2d98f76c566f20ee7b1c9f89cdef53960f00d"
+    },
+    "blog/secure-your-app-for-free-with-shannon-and-your-ai-subscription": {
+      "url": "https://keygraph.io/blog/secure-your-app-for-free-with-shannon-and-your-ai-subscription",
+      "hash": "a69e538766c2a5d2cb1ae72adc8a29be04c7c207f972bbd838b8cb5a6c6b5b08"
+    },
+    "blog/what-opencodes-blocked-attacks-teach-us-about-ci-secrets": {
+      "url": "https://keygraph.io/blog/what-opencodes-blocked-attacks-teach-us-about-ci-secrets",
+      "hash": "58d80cc207ab9ea8d191ecbbffdaf04c723c394fd56e170dd8e322d76974fed3"
+    },
+    "blog/cross-region-bi-analytics-without-replicating-production": {
+      "url": "https://keygraph.io/blog/cross-region-bi-analytics-without-replicating-production",
+      "hash": "3355ef1b5bf444faa3a9e3c9bffd9ce43a70aa7b7bf18b3cfafc092db21c4eda"
+    }
+  },
+  "failed": 1
+}

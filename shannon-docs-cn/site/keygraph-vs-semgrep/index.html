@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+
+<script nonce="f9HmrGTnD5mGRzw4JNEylPcy">
+(function(){
+  if (window.__kgEmbed) return;
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){window.dataLayer.push(arguments);}
+  gtag('consent', 'default', {
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    analytics_storage: 'denied',
+    functionality_storage: 'granted',
+    security_storage: 'granted',
+    wait_for_update: 500
+  });
+})();
+</script>
+
+<script nonce="f9HmrGTnD5mGRzw4JNEylPcy">
+window.dataLayer = window.dataLayer || [];
+window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+(function() {
+  var loaded = false;
+  function loadGTM() {
+    if (loaded) return; loaded = true;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-5V39ZK9V';
+    document.head.appendChild(s);
+  }
+  var schedule = function() {
+    (window.requestIdleCallback || function(cb){ setTimeout(cb, 1500); })(loadGTM, {timeout: 3000});
+  };
+  if (document.readyState === 'complete') schedule();
+  else window.addEventListener('load', schedule);
+})();
+</script>
+
+
+<link rel="stylesheet" href="/docs-cn/shannon/public/vendor/cookieconsent/cookieconsent.css">
+<link rel="stylesheet" href="/docs-cn/shannon/public/cookie-consent.css?v=4">
+<script defer src="/docs-cn/shannon/public/vendor/cookieconsent/cookieconsent.umd.js" nonce="f9HmrGTnD5mGRzw4JNEylPcy"></script>
+<script defer src="/docs-cn/shannon/public/cookie-consent.js?v=3" nonce="f9HmrGTnD5mGRzw4JNEylPcy"></script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Keygraph 对比 Semgrep：静态分析 vs 漏洞利用（汉化版）| Keygraph</title>
+<meta name="description" content="Semgrep 是一款快速的静态扫描器。Keygraph 同样运行静态分析，然后通过对运行中的应用实际利用来验证发现项。一份有出处的对比。" />
+<link rel="canonical" href="https://keygraph.io/keygraph-vs-semgrep" />
+<meta name="robots" content="index, follow" />
+<meta property="og:title" content="Keygraph 对比 Semgrep：静态分析 vs 漏洞利用（汉化版）| Keygraph" />
+<meta property="og:description" content="Semgrep 是一款快速的静态扫描器。Keygraph 同样运行静态分析，然后通过对运行中的应用实际利用来验证发现项。一份有出处的对比。" />
+<meta property="og:url" content="https://keygraph.io/keygraph-vs-semgrep" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Keygraph" />
+<meta property="og:image" content="https://keygraph.io/public/og-image.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Keygraph 对比 Semgrep：静态分析 vs 漏洞利用（汉化版）| Keygraph" />
+<meta name="twitter:description" content="Semgrep 是一款快速的静态扫描器。Keygraph 同样运行静态分析，然后通过对运行中的应用实际利用来验证发现项。一份有出处的对比。" />
+<meta name="twitter:image" content="https://keygraph.io/public/og-image.png" />
+<script type="application/ld+json" nonce="f9HmrGTnD5mGRzw4JNEylPcy">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://keygraph.io/#organization",
+      "name": "Keygraph",
+      "legalName": "Keygraph, Inc.",
+      "url": "https://keygraph.io",
+      "description": "Continuous agentic pentesting platform for the enterprise.",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://keygraph.io/public/keygraph-wordmark.png",
+        "width": 1200,
+        "height": 300
+      },
+      "sameAs": [
+        "https://github.com/KeygraphHQ"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://keygraph.io"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Keygraph vs Semgrep",
+          "item": "https://keygraph.io/keygraph-vs-semgrep"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does Keygraph replace Semgrep?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It depends on your workflow. Keygraph combines static analysis with pentesting against your running app. Keep Semgrep alongside Keygraph if you rely on custom rules, editor feedback or existing CI checks."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Semgrep have DAST, or test my running application?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. As of November 24, 2026, Semgrep's scanning products are Code (SAST), Supply Chain (SCA), and Secrets, with Semgrep Multimodal adding AI detection, triage, and remediation and Semgrep Guardian scanning code as AI coding agents write it. Semgrep scans source without executing it. Its answer for dynamic testing is a partner: the StackHawk integration, announced in October 2025, correlates Semgrep findings with StackHawk's DAST results. Keygraph does both: it reads the code, then exploits the running app."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Shannon find broken access control?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Its authorization agents test horizontal and vertical access control against the running app, such as a user reaching records that belong to someone else, or a regular user reaching admin functions. Shannon Pro adds business-logic invariants such as tenant isolation and approval limits."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can Shannon run offline or air-gapped?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, with a local model served through Ollama, vLLM, or LM Studio. Fetch the Shannon CLI and its Docker images, or build it from source, before you disconnect. Shannon Enterprise runs in your own AWS, GCP, or Azure account or on premises, air-gapped if needed. Offline use requires a local endpoint. Installs and upgrades need access to the Keygraph registry."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Shannon output SARIF, and does it run in GitLab CI?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Shannon writes SARIF 2.1.0, and it has a GitHub Action and a GitLab component. SARIF also lists findings Shannon couldn't exploit, each marked with its status. The GitLab component needs a self-hosted runner with the shell executor. On any other CI, run Shannon headlessly from the CLI on a runner with Docker and Docker Compose v2 that can reach staging, with your model key in SHANNON_AI_API_KEY. Shannon Pro connects to repositories in GitHub, GitLab, Azure DevOps, and Bitbucket."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Shannon need rules?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Shannon has no rule language. Its config file takes focus and avoid rules that steer where it spends effort, by URL path, header, parameter, or code path."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Shannon use credits?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. You pay your model provider, or nothing beyond the plan on a ChatGPT subscription. With Anthropic or OpenAI models, ChatGPT included, first complete the cyber verification each vendor asks of security testers (AI providers guide, subscription guide). Shannon Pro is $50 per active developer per month with every module included."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What's the difference between Semgrep Multimodal and Keygraph's exploitation?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Triage and validation are different assessment steps. Semgrep Multimodal (formerly Semgrep Assistant) uses AI to triage and prioritize candidate findings so you review less noise; it does not attack the app. Keygraph performs vulnerability validation: it exploits the finding against the running application and records a reproducible proof-of-concept."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Semgrep's free tier really enough?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For up to 10 contributors and 10 private repos, the free tier includes Semgrep Code with the Pro Engine and Pro rules, Supply Chain, and 60 AI credits a month. Secrets isn't in it (pricing as of November 24, 2026). Keygraph's Community Program gives Shannon Pro, every module included, at no cost to seed or pre-Series-A startups with 20 or fewer active developers and to U.S. 501(c)(3) nonprofits."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Semgrep open source, and what is Opengrep?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The engine is. Semgrep CE is LGPL 2.1. On December 13, 2024, Semgrep moved the rules it maintains, Community and Pro, to the Semgrep Rules License v1.0, which allows internal business use only, and Semgrep's licensing docs say vendors cannot use those rules in competing products or SaaS offerings. Opengrep is a fork of Semgrep CE at v1.100.0, also LGPL 2.1. It maintains no active ruleset of its own (its opengrep-rules repository is archived), so you bring your own rules. Shannon, Keygraph's open-source AI pentester, is AGPL-3.0 with 54k+ GitHub stars, and it needs no rules: it attacks the running app and, by default, reports only what it exploited."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does my source code or model traffic leave my environment?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It depends on how you deploy. With Shannon OSS, reports go to a local workspace and model requests go straight to the provider or endpoint you configure, so Keygraph never receives your source or your model traffic. Shannon Pro deletes the working copy after each scan and retains encrypted findings, snippets and analysis artifacts. Pro logs prompts and responses in your US or EU region. These logs may contain code and are deleted after 45 days. With Enterprise, you control retention and choose the model endpoint. With a local model, it runs fully offline. Semgrep Multimodal (formerly Semgrep Assistant) sends code to OpenAI, Amazon Bedrock, and Cloudflare Workers AI by default, under zero-data-retention agreements that bar training on it, and its AI-powered detection scans send full file contents."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is Keygraph priced compared to Semgrep's per-contributor model?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Keygraph is priced per active developer, a comparable unit to Semgrep's per-contributor metering (Teams: Code and Supply Chain $30 per contributor per month each, Secrets $15, as of November 24, 2026); current rates are on the pricing page. We frame the value on the whole program rather than seat-vs-seat because a static-only buyer still pays separately for running-app pentesting. Shannon, the open-source engine, is free under AGPL-3.0."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="icon" href="public/favicon-k.ico?v=3" type="image/x-icon" sizes="16x16 32x32 48x48">
+<link rel="icon" href="public/favicon-k.svg?v=3" type="image/svg+xml" sizes="any">
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#121110" />
+<link rel="apple-touch-icon" href="public/web-app-manifest-512x512.png?v=5" />
+<link rel="manifest" href="public/site.webmanifest?v=5" />
+<link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+<link rel="preconnect" href="https://use.typekit.net" crossorigin>
+
+<link rel="stylesheet" href="https://use.typekit.net/myc4max.css">
+<link rel="stylesheet" href="/docs-cn/shannon/public/site.css?v=1">
+<style>
+  html { overflow-x: hidden; }
+  h1 { font-family: var(--sans); font-size: clamp(34px, 4.5vw, 62px); letter-spacing: -0.025em; line-height: 1.04; font-weight: 700; margin: 0 0 26px; max-width: 1060px; }
+  h1 em { font-style: normal; font-weight: inherit; color: var(--text-tri); text-decoration: none; }
+  .flow-chart-animated, .flow-chart-animated * {
+    opacity: 1 !important;
+    animation: none !important;
+    transition: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+
+  .d0 { animation-delay: 0s !important; }
+  .d1 { animation-delay: 0.15s !important; }
+  .d2 { animation-delay: 0.3s !important; }
+  footer .nav-logo { color: var(--text); }
+  .footer-link:hover { color: var(--text); }
+  html { background: var(--bg); }
+  body { min-height: 100vh !important; display: flex !important; flex-direction: column !important; }
+  body > footer { margin-top: auto !important; }
+  .footer-socials a:hover { color: var(--text); }
+
+  @media (max-width: 640px) {
+    nav { padding: 0; }
+    footer { padding: 48px 0 20px; }
+  }
+  main.cf-dark {
+    position: relative; isolation: isolate; background: var(--ground);
+    --bg: var(--ground); --bg-alt: var(--panel); --paper: var(--panel); --white: var(--ramp-11);
+    --ink: var(--ramp-10); --text: var(--ramp-10); --text-sec: var(--ramp-7); --text-tri: var(--ramp-6);
+    --border: var(--hud-line); --border-lt: var(--hud-hair); --accent: var(--yellow);
+    color: var(--text);
+  }
+  main.cf-dark::before { content: none; }
+  main.cf-dark::after {
+    content: ""; position: absolute; z-index: -1; pointer-events: none;
+    top: 0; bottom: 0; left: 50%; transform: translateX(-50%);
+    width: min(calc(var(--container) + 2px), 100%);
+    border-left: 1px solid var(--hud-hair);
+    border-right: 1px solid var(--hud-hair);
+  }
+  @media (max-width: 1300px) { main.cf-dark::after { display: none; } }
+  main.cf-dark > .nav-mobile-menu {
+    --bg: var(--ground); --bg-alt: var(--panel); --paper: var(--panel); --white: var(--ramp-11);
+    --ink: var(--ramp-10); --text: var(--ramp-10); --text-sec: var(--ramp-7); --text-tri: var(--ramp-6);
+    --border: var(--hud-line); --border-lt: var(--hud-hair); --accent: var(--yellow);
+    color: var(--text);
+  }
+  main.cf-dark .btn-primary {
+    background: var(--btn-bg); border-color: var(--btn-bg); color: var(--btn-ink); box-shadow: none;
+  }
+  main.cf-dark .btn-primary:hover {
+    background: var(--btn-bg-hover); border-color: var(--btn-bg-hover); color: var(--btn-ink);
+  }
+  main.cf-dark ~ footer {
+    position: relative; background: var(--ground);
+    --bg: var(--ground); --bg-alt: var(--panel); --paper: var(--panel); --white: var(--ramp-11);
+    --ink: var(--ramp-10); --text: var(--ramp-10); --text-sec: var(--ramp-7); --text-tri: var(--ramp-6);
+    --border: var(--hud-line); --border-lt: var(--hud-hair); --accent: var(--yellow);
+    color: var(--text);
+  }
+  main.cf-dark [style*="background:var(--white)"] { background: var(--bg-alt) !important; }
+</style>
+
+<style>
+  :root { --cmp-pos: var(--accent-text); }
+  .kg-skip-link { background: var(--btn-bg); color: var(--btn-ink); }
+  #main-content code { font-family: var(--code); font-size: 0.9em; background: var(--paper); border: 1px solid var(--hud-line); border-radius: var(--radius-sm); padding: 1px 5px; color: var(--text); }
+  @media (max-width: 980px) { html, body { overflow-x: hidden; max-width: 100vw; } }
+  @media (min-width: 761px) { main#main-content.cf-dark::after { display: block; } }
+  .kgx-body :is(i, em) { font-style: normal; }
+  .p2-hero-plate { position: absolute; inset: 84px var(--gutter) 26px; z-index: 0;
+    border-radius: 26px; overflow: hidden; pointer-events: none; }
+  .p2-cta-row { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+  @media (max-width: 760px) { .p2-plate h2 br { display: none; } }
+  .p2-cells { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 1px solid var(--hud-hair); border-left: 1px solid var(--hud-hair); }
+  .p2-final { padding: 0 0 26px; }
+  .p2-plate { position: relative; overflow: hidden; border-radius: 26px; margin: 0 var(--gutter);
+    padding: 92px var(--gutter) 96px; text-align: center; }
+  .p2-plate > * { position: relative; z-index: 1; }
+  .p2-plate h2 { font-family: var(--sans); font-size: clamp(30px, 4.2vw, 52px); font-weight: 700;
+    letter-spacing: -0.03em; line-height: 1.05; margin: 0 auto 18px; max-width: 880px; }
+  .p2-plate p { font-size: 17px; line-height: 1.55; margin: 0 auto 32px; max-width: 560px; }
+  @media (max-width: 700px) {
+    .p2-hero-plate { inset: 76px var(--gutter) 18px; border-radius: 20px; }
+    .p2-final { padding-bottom: 18px; }
+    .p2-plate { padding: 64px var(--gutter) 68px; border-radius: 20px; }
+  }
+  .kgx-card:hover .cp-art :is(.ca-tile.ca-acc, .ca-pill.ca-acc, .ca-zone.ca-acc, .ca-win.ca-acc) {
+    stroke: var(--yellow); }
+  .kgx-card:hover .cp-art :is(.ca-m.ca-acc, .ca-t.ca-acc, .ca-h.ca-acc) { fill: var(--accent-text); }
+  .kgx-ag .cp-art :is(.ca-ok, .ca-ok-ic, .ca-no, .ca-no-x, .ca-head) { transform-box: fill-box;
+    transform-origin: center; }
+  .kgx-card:hover .cp-art :is(.ca-ok, .ca-ok-ic) { animation: ca-pop 0.6s cubic-bezier(0.3, 1.6, 0.4, 1) 0.1s both; }
+  .kgx-card:hover .cp-art :is(.ca-no, .ca-no-x) { animation: ca-shake 0.55s ease-in-out 0.1s both; }
+  @keyframes ca-pop { 0% { transform: scale(1); } 45% { transform: scale(1.32); } 100% { transform: scale(1); } }
+  @keyframes ca-shake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-3px); }
+    40% { transform: translateX(3px); } 60% { transform: translateX(-2px); } 80% { transform: translateX(2px); } }
+  @media (prefers-reduced-motion: reduce) {
+    .kgx-card:hover .cp-art :is(.ca-ok, .ca-ok-ic, .ca-no, .ca-no-x, .ca-head) { animation: none; } }
+  @media (max-width: 600px) {
+    .p2-plate h2 { font-size: clamp(26px, 6.9vw, 28px); }
+  }
+  @media (max-width: 700px) {
+    .kgx-body > .p2-section:has(> .kgx-spec-frame) { display: flex; flex-direction: column; }
+  }
+  @media (max-width: 700px) {
+    html #main-content :is(.kgx-link-cells, .p2-cells-3.kgx-prose-cells) {
+      grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    html #main-content :is(.kgx-link-cells, .p2-cells-3.kgx-prose-cells) > .p2-cell {
+      padding: 22px 16px 26px; }
+    html #main-content :is(.kgx-link-cells, .p2-cells-3.kgx-prose-cells) > .p2-cell h3 { font-size: 15px; }
+    html #main-content :is(.kgx-link-cells, .p2-cells-3.kgx-prose-cells) > .p2-cell p { font-size: 13px; }
+    html #main-content :is(.kgx-link-cells, .p2-cells-3.kgx-prose-cells) > .p2-cell .p2-cell-icon {
+      margin-bottom: 12px; }
+    html #main-content :is(.kgx-link-cells, .p2-cells-3.kgx-prose-cells) > .p2-cell::after { display: none; }
+    html #main-content :is(.kgx-link-cells, .p2-cells-3.kgx-prose-cells) > .p2-cell:nth-child(2n)::after { display: block; }
+    html #main-content :is(.kgx-link-cells, .p2-cells-3.kgx-prose-cells) > .p2-cell:last-of-type:nth-child(odd) {
+      grid-column: 1 / -1; }
+    html #main-content :is(.kgx-link-cells, .p2-cells-3.kgx-prose-cells) > .p2-cell:last-of-type:nth-child(odd)::after {
+      display: block; }
+    html #main-content :is(.kgx-link-cells, .p2-cells-3.kgx-prose-cells)::after {
+      background:
+      linear-gradient(var(--hud-mark), var(--hud-mark)) left 4px / 11px 2px no-repeat,
+      linear-gradient(var(--hud-mark), var(--hud-mark)) left 4px top 0 / 2px 11px no-repeat,
+      linear-gradient(var(--hud-mark), var(--hud-mark)) 50% 4px / 11px 2px no-repeat,
+      linear-gradient(var(--hud-mark), var(--hud-mark)) 50% 0 / 2px 11px no-repeat,
+      linear-gradient(var(--hud-mark), var(--hud-mark)) right 4px / 11px 2px no-repeat,
+      linear-gradient(var(--hud-mark), var(--hud-mark)) right 4px top 0 / 2px 11px no-repeat; } }
+</style>
+
+<link rel="stylesheet" href="/docs-cn/shannon/public/hero-ideas.css?v=23">
+<link rel="stylesheet" href="/docs-cn/shannon/public/scenes/keygraph-vs-semgrep.css?v=9">
+<link rel="stylesheet" href="/docs-cn/shannon/public/scenes/art.css?v=3">
+<link rel="stylesheet" href="/docs-cn/shannon/public/scenes/page.css?v=10">
+<link rel="stylesheet" href="/docs-cn/shannon/public/scenes/page-keygraph-vs-semgrep.css?v=8">
+<link rel="stylesheet" href="/docs-cn/shannon/public/scenes/footer.css?v=21">
+<link rel="stylesheet" href="/docs-cn/shannon/public/scenes/menu.css?v=5">
+<link rel="stylesheet" href="/docs-cn/shannon/public/theme.css?v=4">
+<script src="/docs-cn/shannon/public/theme.js?v=5" nonce="f9HmrGTnD5mGRzw4JNEylPcy"></script>
+</head>
+<body>
+<a class="kg-skip-link" href="#main-content">跳到正文</a>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5V39ZK9V"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+
+<script nonce="f9HmrGTnD5mGRzw4JNEylPcy">
+(function () {
+  var bar = document.getElementById('announce-bar');
+  if (!bar) return;
+  var root = document.documentElement;
+  var KEY = 'kg-announce-dismissed';
+
+  function close() {
+    bar.remove();
+    root.style.setProperty('--banner-h', '0px');
+    root.classList.add('kg-banner-gone');
+  }
+
+  /* Runs inline, before the rest of the document parses, so a bar the reader
+     already dismissed never gets a frame on screen. */
+  var seen = false;
+  try { seen = localStorage.getItem(KEY) === '1'; } catch (e) {}
+  if (seen) { close(); return; }
+
+  function setH() { root.style.setProperty('--banner-h', bar.offsetHeight + 'px'); }
+  setH();
+  window.addEventListener('resize', setH, { passive: true });
+  window.addEventListener('load', setH);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(setH);
+
+  bar.querySelector('.announce-close').addEventListener('click', function () {
+    try { localStorage.setItem(KEY, '1'); } catch (e) {}
+    close();
+    document.querySelector('#main-nav .nav-logo')?.focus({ preventScroll: true });
+  });
+
+  /* The bar scrolls away with the page; flag when it has so the fixed chrome
+     can close the gap it was holding open. */
+  function onScroll() {
+    root.classList.toggle('kg-banner-gone', window.scrollY > bar.offsetHeight);
+  }
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+})();
+
+/* The outro's only remaining job is measuring where the wordmark's ink starts,
+   so the gradient can begin exactly there. The reveal itself is pure layout --
+   a pinned panel behind an opaque page -- and needs no scroll handler. */
+(function () {
+  var outro = document.getElementById('p2-outro');
+  if (!outro) return;
+  var mark = outro.querySelector('.p2-outro-mark');
+  if (!mark) return;
+
+  /* Geist sets its ink top 0.145em below the line box top (baseline at 0.855em
+     less a 0.710em cap rise), and the line box is what getBoundingClientRect
+     reports -- so the gradient would begin high by that much without it. */
+  function measure() {
+    var pr = outro.getBoundingClientRect();
+    var mr = mark.getBoundingClientRect();
+    if (!pr.height) return;
+    var fs = parseFloat(getComputedStyle(mark).fontSize) || 0;
+    var inkTop = (mr.top - pr.top) + 0.145 * fs;
+    outro.style.setProperty('--mark-ink-top',
+      Math.max(0, Math.min(100, inkTop / pr.height * 100)).toFixed(2) + '%');
+  }
+
+  measure();
+  window.addEventListener('resize', measure, { passive: true });
+  window.addEventListener('load', measure);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+})();
+</script>
+
+<nav id="main-nav">
+  <div class="nav-inner">
+    <div class="nav-left">
+      <a href="/docs-cn/shannon/" class="nav-logo"><img src="/docs-cn/shannon/public/keygraph-logo.svg?v=1" alt="Keygraph" width="109" height="26"></a>
+    </div>
+    <div class="nav-links">
+      <div class="nav-dropdown-wrap nav-mega" id="platform-dropdown">
+        <button class="nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false">平台<svg class="nav-chev" aria-hidden="true" viewBox="0 0 24 24"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><path d="M6 9L12 15L18 9"/></g></svg>
+        </button>
+        <div class="nav-dropdown nav-mega-panel nm">
+            <div class="nm-col">
+              <div class="nm-h">平台</div>
+              <a class="nm-i" href="/docs-cn/shannon/agentic-whitebox-pentester"><b>白盒渗透测试</b><span>先读你的代码，再对应用实施利用</span></a>
+              <a class="nm-i" href="/docs-cn/shannon/agentic-blackbox-pentester"><b>黑盒渗透测试</b><span>从外部攻击你的应用</span></a>
+              <a class="nm-i" href="/docs-cn/shannon/agentic-sast"><b>智能体 SAST</b><span>数据流发现项，含敏感信息</span></a>
+              <a class="nm-i" href="/docs-cn/shannon/sca"><b>SCA</b><span>显示你的代码会触达哪些 CVE</span></a>
+            </div>
+            <div class="nm-col">
+              <div class="nm-h">工具</div>
+              <a class="nm-i" href="/docs-cn/shannon/security-scanner"><b>安全扫描器</b><span>免费 React 与 Next.js 扫描（beta 中）</span></a>
+              <a class="nm-i" href="/docs-cn/shannon/cve-mcp"><b>CVE MCP Server</b><span>在你的 AI 助手里检查依赖</span></a>
+              <div class="nm-h">服务</div>
+              <a class="nm-i" href="/docs-cn/shannon/attestation"><b>出证服务</b><span>审计用签名渗透测试报告</span></a>
+            </div>
+            <a class="nm-oss" href="/docs-cn/shannon/open-source"><canvas aria-hidden="true"></canvas><b>Shannon 开源版</b><span>开源白盒 AI 渗透测试工具</span><span data-stars>GitHub 上 54k+ star</span></a>
+        </div>
+      </div>
+      <div class="nav-dropdown-wrap nav-mega" id="resources-dropdown">
+        <button class="nav-dropdown-trigger active" aria-haspopup="true" aria-expanded="false">资源<svg class="nav-chev" aria-hidden="true" viewBox="0 0 24 24"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><path d="M6 9L12 15L18 9"/></g></svg>
+        </button>
+        <div class="nav-dropdown nav-mega-panel nm">
+            <div class="nm-col">
+              <div class="nm-h">资源</div>
+              <a class="nm-i" href="/docs-cn/shannon/blog"><b>博客</b><span>工程与安全写作</span></a>
+              <a class="nm-i" href="/docs-cn/shannon/docs/"><b>Shannon 文档</b><span>安装、配置与运行</span></a>
+              <a class="nm-i" href="/docs-cn/shannon/shannon-benchmark"><b>Shannon 基准测试</b><span>Shannon 3.0 对阵 Aikido 与 XBOW</span></a>
+              <a class="nm-i" href="/docs-cn/shannon/integrations"><b>集成</b><span>源码托管、SSO、工单与 AI</span></a>
+            </div>
+            <div class="nm-col">
+              <div class="nm-h">对比</div>
+              <a class="nm-i" href="/docs-cn/shannon/keygraph-vs-xbow"><b>对比 XBOW</b><span>一次还能闭环的渗透测试</span></a>
+              <a class="nm-i" href="/docs-cn/shannon/keygraph-vs-semgrep"><b>对比 Semgrep</b><span>用漏洞利用取代模式规则</span></a>
+              <a class="nm-i" href="/docs-cn/shannon/keygraph-vs-github-advanced-security"><b>对比 GitHub Advanced Security</b><span>用已验证的漏洞利用取代告警</span></a>
+              <a class="nm-i" href="/docs-cn/shannon/keygraph-vs-sonarqube"><b>对比 SonarQube</b><span>SAST 规则 vs 已验证漏洞利用</span></a>
+            </div>
+        </div>
+      </div>
+      <div class="nav-dropdown-wrap nav-mega" id="company-dropdown">
+        <button class="nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false">公司<svg class="nav-chev" aria-hidden="true" viewBox="0 0 24 24"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><path d="M6 9L12 15L18 9"/></g></svg>
+        </button>
+        <div class="nav-dropdown nav-mega-panel nm">
+            <div class="nm-col">
+              <div class="nm-h">公司</div>
+              <a class="nm-i" href="/docs-cn/shannon/about"><b>关于 Keygraph</b><span>Shannon 背后的团队</span></a>
+              <a class="nm-i" href="/docs-cn/shannon/contact"><b>联系我们</b><span>销售、支持与技术演示</span></a>
+            </div>
+            <div class="nm-col nm-two">
+              <div class="nm-h">法律条款</div>
+              <a class="nm-i" href="/docs-cn/shannon/trust"><b>信任中心</b><span>所有安全文档集中一处</span></a>
+              <a class="nm-i" href="/docs-cn/shannon/code-security-posture"><b>代码安全态势</b><span>平台如何处理你的代码</span></a>
+              <a class="nm-i" href="/docs-cn/shannon/subprocessors"><b>子处理者</b><span>谁在处理你的数据</span></a>
+              <a class="nm-i" href="/docs-cn/shannon/terms"><b>服务条款</b><span>使用 Keygraph 的条款</span></a>
+              <a class="nm-i" href="/docs-cn/shannon/privacy"><b>隐私政策</b><span>我们如何收集和使用个人数据</span></a>
+              <a class="nm-i" href="/docs-cn/shannon/dpa"><b>数据处理协议（DPA）</b><span>我们的数据处理条款</span></a>
+            </div>
+        </div>
+      </div>
+      <a href="/docs-cn/shannon/pricing" data-page="pricing">定价</a>
+      <a href="/docs-cn/shannon/enterprise" data-page="enterprise">企业版</a>
+    </div>
+    <div class="nav-right">
+      <a href="https://login.keygraph.app/login" class="nav-login">登录</a>
+      <a href="https://cal.com/team/keygraph/keygraph-technical-demo" class="btn-primary" style="display:inline-block;text-decoration:none"><span class="nav-cta-top">预约技术演示</span><span class="nav-cta-scrolled">联系销售</span></a>
+      <button class="nav-hamburger" id="nav-hamburger" aria-label="打开菜单">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+<main id="main-content" tabindex="-1" class="cf-dark sx-page">
+<div class="nav-mobile-menu" id="nav-mobile-menu">
+  <details name="kg-menu">
+    <summary>平台</summary>
+    <div class="nm-sub">
+      <div class="nm-g">
+        <div class="nm-h">平台</div>
+        <a href="/docs-cn/shannon/agentic-whitebox-pentester">白盒渗透测试</a>
+        <a href="/docs-cn/shannon/agentic-blackbox-pentester">黑盒渗透测试</a>
+        <a href="/docs-cn/shannon/agentic-sast">智能体 SAST</a>
+        <a href="/docs-cn/shannon/sca">SCA</a>
+      </div>
+      <div class="nm-g">
+        <div class="nm-h">工具</div>
+        <a href="/docs-cn/shannon/security-scanner">安全扫描器</a>
+        <a href="/docs-cn/shannon/cve-mcp">CVE MCP Server</a>
+        <div class="nm-h">服务</div>
+        <a href="/docs-cn/shannon/attestation">出证服务</a>
+        <div class="nm-h">开源</div>
+        <a href="/docs-cn/shannon/open-source">Shannon 开源版</a>
+      </div>
+    </div>
+  </details>
+  <details name="kg-menu">
+    <summary>资源</summary>
+    <div class="nm-sub">
+      <div class="nm-g">
+        <div class="nm-h">资源</div>
+        <a href="/docs-cn/shannon/blog">博客</a>
+        <a href="/docs-cn/shannon/docs/">Shannon 文档</a>
+        <a href="/docs-cn/shannon/shannon-benchmark">Shannon 基准测试</a>
+        <a href="/docs-cn/shannon/integrations">集成</a>
+      </div>
+      <div class="nm-g">
+        <div class="nm-h">对比</div>
+        <a href="/docs-cn/shannon/keygraph-vs-xbow">对比 XBOW</a>
+        <a href="/docs-cn/shannon/keygraph-vs-semgrep">对比 Semgrep</a>
+        <a href="/docs-cn/shannon/keygraph-vs-github-advanced-security">对比 GitHub Advanced Security</a>
+        <a href="/docs-cn/shannon/keygraph-vs-sonarqube">对比 SonarQube</a>
+      </div>
+    </div>
+  </details>
+  <details name="kg-menu">
+    <summary>公司</summary>
+    <div class="nm-sub">
+      <div class="nm-wide" style="--rows:1">
+        <div class="nm-h">公司</div>
+        <a href="/docs-cn/shannon/about">关于 Keygraph</a>
+        <a href="/docs-cn/shannon/contact">联系我们</a>
+      </div>
+      <div class="nm-wide" style="--rows:3">
+        <div class="nm-h">法律条款</div>
+        <a href="/docs-cn/shannon/trust">信任中心</a>
+        <a href="/docs-cn/shannon/code-security-posture">代码安全态势</a>
+        <a href="/docs-cn/shannon/subprocessors">子处理者</a>
+        <a href="/docs-cn/shannon/terms">服务条款</a>
+        <a href="/docs-cn/shannon/privacy">隐私政策</a>
+        <a href="/docs-cn/shannon/dpa">数据处理协议（DPA）</a>
+      </div>
+    </div>
+  </details>
+  <a class="nm-row" href="/docs-cn/shannon/pricing">定价</a>
+  <a class="nm-row" href="/docs-cn/shannon/enterprise">企业版</a>
+  <a class="nm-row" href="https://login.keygraph.app/login">登录</a>
+  <a href="https://cal.com/team/keygraph/keygraph-technical-demo" class="mobile-nav-cta">预约技术演示</a>
+</div>
+
+<section class="kh kh-moire">
+  <canvas class="kh-canvas" aria-hidden="true"></canvas>
+  <div class="kh-copy">
+    <h1>Keygraph 对比 Semgrep：<br>先静态分析，<br>再用漏洞利用<br>证明它</h1>
+    <div class="kh-foot">
+      <p class="kh-sub">把基于规则的代码扫描，与 Keygraph 的源码分析和实时渗透测试放在一起对比。</p>
+      <div class="p2-cta-row">
+        <a href="https://cal.com/team/keygraph/keygraph-technical-demo" class="p2-btn p2-btn-primary">预约技术演示&nbsp;&rarr;</a>
+        <a href="https://github.com/KeygraphHQ/shannon" class="p2-btn p2-btn-ghost" target="_blank" rel="noopener noreferrer">GitHub 上的 Shannon</a>
+      </div>
+    </div>
+  </div>
+</section>
+<script src="/docs-cn/shannon/public/scenes/core.js?v=12" defer nonce="f9HmrGTnD5mGRzw4JNEylPcy"></script>
+<script src="/docs-cn/shannon/public/scenes/art.js?v=3" defer nonce="f9HmrGTnD5mGRzw4JNEylPcy"></script>
+<script src="/docs-cn/shannon/public/scenes/keygraph-vs-semgrep.js?v=10" defer nonce="f9HmrGTnD5mGRzw4JNEylPcy"></script>
+<script src="/docs-cn/shannon/public/scenes/page-keygraph-vs-semgrep.js?v=3" defer nonce="f9HmrGTnD5mGRzw4JNEylPcy"></script>
+<script src="/docs-cn/shannon/public/scenes/footer.js?v=7" defer nonce="f9HmrGTnD5mGRzw4JNEylPcy"></script>
+<script src="/docs-cn/shannon/public/scenes/menu.js?v=5" defer nonce="f9HmrGTnD5mGRzw4JNEylPcy"></script>
+<script src="/docs-cn/shannon/public/scenes/fold.js?v=2" defer nonce="f9HmrGTnD5mGRzw4JNEylPcy"></script>
+
+
+<section class="sx sx-first sx-say sx-lead-say">
+  <div class="sx-in">
+    <p class="sx-big">Semgrep 用规则检查代码。<span class="en-quiet">Keygraph 还会测试运行中的应用。</span></p>
+    <div class="sx-cols" style="--n: 3">
+      <p>Semgrep 标记出匹配其规则库规则、或你团队自定义规则的代码。</p>
+      <p>一次匹配给开发者一个具体的模式去复查。下一个问题是：这个问题能否被利用。</p>
+      <p>Keygraph 的白盒渗透测试会在预发环境中验证可疑缺陷。每个已验证的发现项都附带可运行的漏洞利用。</p>
+    </div>
+  </div>
+</section>
+
+
+<section class="sx sx-sides">
+  <canvas class="kh-canvas" aria-hidden="true"></canvas>
+  <div class="sx-in">
+    <div class="sx-head">
+      <h2>模式匹配找到的是已知问题。推理找到的是其余问题。</h2>
+      <p>Semgrep 把源码解析成 AST，并匹配那些照着所捕获代码的样子写出来的规则，Pro Engine 还支持跨文件污点分析。这种设计正是它快速、确定、易于扩展的原因，但也构成了上限：检测被规则集所描述的范围框住，而且一次匹配不带任何可达性或影响的证据。Keygraph 则对程序行为做推理，然后通过实际利用来验证每个候选。</p>
+    </div>
+    <div class="sx-field" aria-hidden="true"></div>
+    <div class="sx-pair sg-row">
+      <div>
+        <p class="sx-tag">Semgrep</p>
+        <h3>匹配一个模式</h3>
+        <p class="sx-tag">基于规则</p>
+        <ol class="sg-steps"><li>把源码解析为 AST</li><li>匹配规则库与自定义规则 + 跨文件污点（Semgrep Code）</li><li>输出发现项供分诊</li></ol>
+        <p><strong>输出：静态匹配结果，未经验证。</strong></p>
+        <p>对已知漏洞类别确定性强、CI 中速度快，可用自定义规则与 policy-as-code 扩展。受签名集合所限：严重级别由规则假定，而不是对目标演示出来。</p>
+      </div>
+      <div>
+        <p class="sx-tag">Keygraph</p>
+        <h3>证明它真的可行</h3>
+        <p class="sx-tag">推理 + 漏洞利用</p>
+        <ol class="sg-steps"><li>构建代码属性图</li><li>跨信任边界与数据流的 LLM 推理</li><li>利用运行中的应用 &middot; 留存 PoC</li></ol>
+        <p><strong>输出：经漏洞利用验证的漏洞。</strong></p>
+        <p>把签名无法描述的跨过程、多步骤与业务逻辑缺陷找出来，然后给每个结果标注 exploited、potential 或 false positive，附可复现 PoC，并做静态-动态关联，每个漏洞一条发现项。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="sx sx-truth">
+  <canvas class="kh-canvas" aria-hidden="true"></canvas>
+  <div class="sx-in sx-split">
+    <div class="sx-text">
+      <h2>漏洞利用是可复现的客观事实</h2>
+      <p class="sx-lead">Semgrep 最有力的论点是：规则是确定性的，AI 是概率性的，而安全团队要的是可复现、可审计的结果。这话说得有理，也正是 Keygraph 不把一切押在推理上的原因：它对依赖与敏感信息运行<strong>确定性引擎</strong>，把推理用在规则不够用的地方。</p>
+      <p>但最深层意义上的可复现不是模式匹配，而是可运行的漏洞利用。<strong>它要么触发，要么不触发，每次都一样。</strong>复现出的漏洞利用证明影响；规则命中只证明存在。而且业界早已同意只靠规则不够：Semgrep 自己现在也推出了针对 IDOR、失效授权这类缺陷的 AI 检测。</p>
+    </div>
+    <div class="sx-art" aria-hidden="true"></div>
+  </div>
+  <div class="sx-in">
+    <p class="sx-big sg-claim"><span class="en-quiet">真正的问题从来不是规则与 AI 之争。</span>而是谁把推理和证据放在一起。</p>
+  </div>
+</section>
+
+
+<section class="sx sx-spans">
+  <canvas class="kh-canvas" aria-hidden="true"></canvas>
+  <div class="sx-in">
+    <div class="sx-head">
+      <h2>Semgrep 和 Keygraph 都能在你的代码里找到候选漏洞。<br>差别在检测之后的每一步。</h2>
+      <p>发现之后，Semgrep 把队列交给你的团队去分诊、修复、再扫描。Keygraph 把每个发现项一路带到证明、修复与验证：漏洞利用验证、交付供你复核的修复，以及再次利用以确认闭环。</p>
+    </div>
+    <div class="sx-field">
+      <div class="sg-tool"><p class="sx-tag">Semgrep</p><p class="sx-big">1 of 4</p><p class="visually-hidden">发现：是。证明：否。修复：否。验证：否。</p></div>
+      <div class="sg-tool"><p class="sx-tag">Keygraph</p><p class="sx-big">4 of 4</p><p class="visually-hidden">发现：是。证明：是。修复：是。验证：是。</p></div>
+    </div>
+    <ol class="sx-cols">
+      <li><h3>发现</h3><p class="sx-tag">两者都能</p><p>覆盖代码侧面的检测：SAST、SCA 与敏感信息。Semgrep 通过 Semgrep Multimodal 给规则配上 AI 检测；Keygraph 在每个节点上运行 CPG 加 LLM 推理。</p></li>
+      <li><h3>证明</h3><p class="sx-tag">Keygraph</p><p>Keygraph 对运行中的应用逐个利用每个发现项，并交付可复现的 PoC，给每个结果标注 exploited、potential 或 false positive。Semgrep 把候选交回分诊；它不会利用运行中的应用。</p></li>
+      <li><h3>修复</h3><p class="sx-tag">Keygraph</p><p>Keygraph 推动修复落地：源码级修复以可复核的 pull request 交付，统一管理在一份去重、同步 Jira 的发现项列表上，带 SLA 跟踪，而不是丢给团队一列候选。</p></li>
+      <li><h3>验证</h3><p class="sx-tag">Keygraph</p><p>修复部署之后，Keygraph 可以重放原始测试，记录问题是否仍可复现。</p></li>
+    </ol>
+  </div>
+</section>
+
+
+<section class="sx sx-say sx-presence">
+  <div class="sx-in">
+    <h2 class="sx-big">存在不等于影响。</h2>
+    <p class="sx-big en-quiet">识别是扫描器的活；验证是渗透测试的活。正是这道分界线，让一个会验证并复验的平台，把只交回候选结果的扫描器甩在身后。</p>
+  </div>
+</section>
+
+
+<section class="sx sx-table-sec">
+  <div class="sx-in">
+    <h2 id="jump-table-sec">Keygraph 与 Semgrep 的对比</h2>
+    <div class="table-scroll">
+      <table class="sx-compare">
+      <caption class="visually-hidden">能力对比：Keygraph 与 Semgrep</caption>
+      <colgroup><col style="width: 25.7%"><col><col></colgroup>
+      <thead>
+        <tr><th scope="col">能力</th><th scope="col">Keygraph</th><th scope="col">Semgrep</th></tr>
+      </thead>
+      <tbody>
+        <tr class="sx-band"><th colspan="3" scope="colgroup">静态分析</th></tr>
+        <tr><th scope="row">SAST<span class="sx-tag">推理，不只是模式</span></th><td data-l="Keygraph"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">完整支持</span> CPG 加上每个节点上的 LLM 推理</div></div></td><td data-l="Semgrep"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">完整支持</span> 基于规则/模式；Pro Engine 增加跨文件数据流与 Pro 规则（JavaScript 250+、TypeScript 230+、Python 710+）；每个档位都通过 Semgrep Multimodal 提供 AI 检测、分诊与修复，按 AI 点数计费（Free 每月 60 点，Teams 每位贡献者每月 20 点，企业版每位贡献者每月 50 点，截至 2026 年 11 月 24 日）</div></div></td></tr>
+        <tr><th scope="row">SCA + 可达性<span class="sx-tag">优先可达的 CVE</span></th><td data-l="Keygraph"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">完整支持</span> 从公告到函数再到真实调用链，然后通过实际利用确认可达性</div></div></td><td data-l="Semgrep"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">完整支持</span> Supply Chain 优先排列可达的依赖漏洞</div></div></td></tr>
+        <tr><th scope="row">敏感信息扫描<span class="sx-tag">抓住泄露的凭据</span></th><td data-l="Keygraph"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">完整支持</span> 40+ 种类型 + LLM 上下文检查；支持打码</div></div></td><td data-l="Semgrep"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">完整支持</span> 语义 + 熵分析，并带验证</div></div></td></tr>
+        <tr><th scope="row">AI 误报分诊<span class="sx-tag">要复核的噪音更少</span></th><td data-l="Keygraph"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">完整支持</span></div></div></td><td data-l="Semgrep"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">完整支持</span></div></div></td></tr>
+        <tr class="sx-band"><th colspan="3" scope="colgroup">动态测试与漏洞利用</th></tr>
+        <tr><th scope="row">对运行中的应用做动态渗透测试<span class="sx-tag">攻击在线应用</span></th><td data-l="Keygraph"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">完整支持</span> 自主智能体在真实浏览器中攻击在线应用</div></div></td><td data-l="Semgrep"><div class="sx-cell"><span class="sx-mark sx-mark-no"></span><div><span class="visually-hidden">不提供</span> 仅静态；DAST 需要第三方集成</div></div></td></tr>
+        <tr><th scope="row">黑盒测试<span class="sx-tag">外部攻击者视角，零知识</span></th><td data-l="Keygraph"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">完整支持</span> 零知识智能体从外部发起攻击，不接触代码</div></div></td><td data-l="Semgrep"><div class="sx-cell"><span class="sx-mark sx-mark-no"></span><div><span class="visually-hidden">不提供</span> 仅静态分析</div></div></td></tr>
+        <tr><th scope="row">灰盒测试<span class="sx-tag">黑盒加上你提供的上下文与可控引导</span></th><td data-l="Keygraph"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">完整支持</span> 可选凭据、关注范围、业务上下文与 OpenAPI 规范为智能体引导方向</div></div></td><td data-l="Semgrep"><div class="sx-cell"><span class="sx-mark sx-mark-no"></span><div><span class="visually-hidden">不提供</span></div></div></td></tr>
+        <tr><th scope="row">漏洞利用验证 / PoC<span class="sx-tag">证据，而非推测</span></th><td data-l="Keygraph"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">完整支持</span> 每个渗透测试发现项都经过利用验证，附可复现 PoC；静态发现项单独报告</div></div></td><td data-l="Semgrep"><div class="sx-cell"><span class="sx-mark sx-mark-no"></span><div><span class="visually-hidden">不提供</span> 发现项只是待分诊的候选</div></div></td></tr>
+        <tr><th scope="row">业务逻辑测试<span class="sx-tag">不变量发现 + PoC</span></th><td data-l="Keygraph"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">完整支持</span> 不变量发现 + 违例 + PoC</div></div></td><td data-l="Semgrep"><div class="sx-cell"><span class="sx-mark sx-mark-part"></span><div><b>部分支持</b>自定义规则，外加通过 Semgrep Multimodal（2026 年推出）的 AI IDOR/失效认证检测；不会对运行中的应用做动态利用</div></div></td></tr>
+        <tr class="sx-band"><th colspan="3" scope="colgroup">关联与修复</th></tr>
+        <tr><th scope="row">静态-动态关联<span class="sx-tag">源码地图指挥渗透测试</span></th><td data-l="Keygraph"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">完整支持</span> 静态地图指挥渗透测试；一套关联后的结果</div></div></td><td data-l="Semgrep"><div class="sx-cell"><span class="sx-mark sx-mark-no"></span><div><span class="visually-hidden">不提供</span></div></div></td></tr>
+        <tr><th scope="row">发现项记录系统<span class="sx-tag">一份权威记录</span></th><td data-l="Keygraph"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">完整支持</span> 每个漏洞跨工具只有一份去重后的权威发现项，带 SLA 跟踪与双向 Jira 同步</div></div></td><td data-l="Semgrep"><div class="sx-cell"><span class="sx-mark sx-mark-part"></span><div><b>部分支持</b>只在自家套件内整合；没有跨厂商的权威记录或修复 SLA 策略</div></div></td></tr>
+        <tr class="sx-band"><th colspan="3" scope="colgroup">部署与信任</th></tr>
+        <tr><th scope="row">可物理隔离运行<span class="sx-tag">引擎运行在你的边界内</span></th><td data-l="Keygraph"><div class="sx-cell"><span class="sx-mark"></span><div>Shannon 开源版和企业版在完成安装后可以搭配本地模型离线运行。企业版的安装与升级需要访问 Keygraph 制品仓库。</div></div></td><td data-l="Semgrep"><div class="sx-cell"><span class="sx-mark sx-mark-part"></span><div><b>部分支持</b>Semgrep CE 可用本地规则离线运行，并且 <code>--metrics off</code>; <code>semgrep ci</code> 只把发现项（绝不是源代码）送到云端 AppSec 平台，而 Semgrep Multimodal 默认会把代码发送给 OpenAI、Amazon Bedrock 与 Cloudflare Workers AI</div></div></td></tr>
+        <tr><th scope="row">BYOK：自带模型密钥<span class="sx-tag">你的密钥，你的提供方</span></th><td data-l="Keygraph"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">完整支持</span> 每个版本都支持自带模型密钥：Anthropic、OpenAI 或 AWS Bedrock，Shannon 开源版还支持 xAI（现阶段经 AWS Bedrock 或 Azure 运行 Grok）。在 Shannon Pro 中，模型请求经由 Keygraph 的 LLM 网关、使用你自己的密钥运行。Shannon 开源版和 Shannon 企业版还可以使用你自建的 OpenAI 或 Anthropic 兼容网关，或通过 Ollama、vLLM、LM Studio 使用本地模型</div></div></td><td data-l="Semgrep"><div class="sx-cell"><span class="sx-mark sx-mark-part"></span><div><b>部分支持</b>默认使用 OpenAI、Amazon Bedrock 与 Cloudflare Workers AI；自带密钥仅限企业版，可选 OpenAI、Amazon Bedrock、Microsoft Foundry、Google Gemini、xAI 或 Anthropic。换成你自己的 OpenAI 密钥会失去 Semgrep 微调过的模型，AI 检测扫描仍消耗 AI 点数，而且提供方列表里没有本地模型</div></div></td></tr>
+        <tr class="sx-band"><th colspan="3" scope="colgroup">开源 &amp; pricing</th></tr>
+        <tr><th scope="row">开源<span class="sx-tag">买之前先读它</span></th><td data-l="Keygraph"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">完整支持</span> Shannon，AGPL-3.0，54k+ star</div></div></td><td data-l="Semgrep"><div class="sx-cell"><span class="sx-mark sx-mark-part"></span><div><b>部分支持</b>CE 引擎为 LGPL 2.1；Semgrep 维护的规则已于 2024 年 12 月 13 日迁到 Semgrep Rules License v1.0，仅限内部商业使用；Opengrep 在 v1.100.0 处分叉了引擎</div></div></td></tr>
+        <tr><th scope="row">定价（公开、有出处）<span class="sx-tag">你实际要付的钱</span></th><td data-l="Keygraph"><div class="sx-cell"><span></span><div>Pro 每位活跃开发者每月 $50 外加模型用量；企业版另行报价。Shannon 开源版免费</div></div></td><td data-l="Semgrep"><div class="sx-cell"><span></span><div>Free：最多 10 名贡献者与 10 个私有仓库可用 Code 与 Supply Chain。Teams：每位贡献者每月 Code $30、Supply Chain $30、Secrets $15，最多 500 个私有仓库。企业版：另行报价（截至 2026 年 11 月 24 日）</div></div></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <ul class="sx-key">
+      <li><span class="sx-mark" aria-hidden="true"></span>完整支持</li>
+      <li><span class="sx-mark sx-mark-part" aria-hidden="true"></span>部分支持、有限或仅间接覆盖</li>
+      <li><span class="sx-mark sx-mark-no" aria-hidden="true"></span>不提供</li>
+    </ul>
+  </div>
+</section>
+
+
+<section class="sx sx-runs">
+  <div class="sx-in">
+    <div class="sx-head">
+      <h2 id="jump-runs">两者的运行方式</h2>
+      <p><strong>仅限获授权使用。</strong>Shannon 会真实执行漏洞利用。只对你拥有、或已获得明确书面授权测试的应用与环境运行它，绝不针对生产系统。Semgrep 只读取源代码，从不执行它。</p>
+    </div>
+    <div class="sx-pair sg-row">
+      <div>
+        <p class="sx-tag">Semgrep</p>
+        <h3>用规则匹配源码</h3>
+        <p class="sx-tag">不接触运行中的应用</p>
+        <pre class="sx-code" tabindex="0">semgrep scan --config p/default \
+  --metrics off --sarif-output=semgrep.sarif</pre>
+        <p><code>--config p/default</code> 会从 <a href="https://semgrep.dev/explore" rel="noopener noreferrer" target="_blank">Semgrep Registry</a> 拉取规则集。社区版的污点跟踪<a href="https://docs.semgrep.dev/semgrep-pro-vs-oss" rel="noopener noreferrer" target="_blank">仅限单个函数内</a>。有账号时，<code>semgrep ci</code> 会执行你所在组织的策略，并可启用<a href="https://docs.semgrep.dev/semgrep-code/semgrep-pro-engine-intro" rel="noopener noreferrer" target="_blank">跨文件分析</a>。</p>
+        <p><strong>输出：</strong>text、JSON、SARIF、GitLab SAST 或 JUnit XML（<a href="https://docs.semgrep.dev/getting-started/cli" rel="noopener noreferrer" target="_blank">格式</a>）。</p>
+      </div>
+      <div>
+        <p class="sx-tag">Shannon 开源版</p>
+        <h3>源码、运行中的应用与一个模型</h3>
+        <p class="sx-tag">开源 AI 渗透测试工具</p>
+        <pre class="sx-code" tabindex="0">npx @keygraph/shannon@latest start \
+  -u https://staging.example.com \
+  -r /absolute/path/to/source</pre>
+        <p>智能体会阅读代码并探索运行中的应用，覆盖五类问题：注入、XSS、认证、授权与 SSRF。第六个利用智能体处理这五类之外的代码分析发现项。利用智能体随后会为每个候选尝试真实的概念验证；在默认的 exploit 模式下，只有成功的那些才会进入报告。</p>
+        <p><strong>输出：</strong>报告支持 PDF、Markdown、JSON 与 SARIF。SARIF 也会列出 Shannon 未能利用的发现项，并标注各自状态。<a href="https://github.com/KeygraphHQ/shannon-action" rel="noopener noreferrer" target="_blank">GitHub Action</a> 可以按你设定的严重级别使构建失败，还能区分“评估不完整”与“干净通过”。一次完整运行<a href="/docs-cn/shannon/docs/explanations/faq/">通常需要几个小时</a>。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="sx sx-from">
+  <div class="sx-in">
+    <h2 id="jump-from">从 Semgrep 过来</h2>
+    <div class="sg-groups">
+      <div>
+        <h3>Shannon 开源版也能做到</h3>
+        <ul>
+          <li><h4>离线扫描</h4><p>Shannon 开源版可以通过由 Ollama、vLLM 或 LM Studio 提供的<a href="/docs-cn/shannon/docs/how-to/ai-providers/">本地模型</a>物理隔离运行，Keygraph 永远不会收到你的源代码。断网之前，先获取 Shannon CLI 与它的 Docker 镜像，或者<a href="/docs-cn/shannon/docs/how-to/source-build/">从源码构建</a>。</p></li>
+          <li><h4>CI 中的 SARIF</h4><p><a href="/docs-cn/shannon/docs/how-to/ci-cd/">GitHub Action 与 GitLab 组件</a>会写出 SARIF，并可按你设定的严重级别使构建失败。</p></li>
+          <li><h4>免费上手</h4><p>Shannon 采用 AGPL-3.0，无需账号，也没有点数。你为自己的模型提供方付费，或者使用你已有的 ChatGPT 订阅。使用 Anthropic 或 OpenAI 模型（包括 ChatGPT）时，先要完成各厂商对安全测试人员要求的 cyber 验证（<a href="/docs-cn/shannon/docs/how-to/ai-providers/#cyber-safeguards-do-this-before-your-first-scan">AI 提供方指南</a>、<a href="/docs-cn/shannon/docs/tutorials/subscription-scan/">订阅使用指南</a>）。</p></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Shannon Pro 在此之上增加</h3>
+        <ul>
+          <li><h4>每个 pull request 都扫描</h4><p>Pro 的静态分析运行在 pull request、发布与定时计划上，并在<a href="/docs-cn/shannon/docs/explanations/keygraph-platform/">代码属性图</a>上做污点跟踪。</p></li>
+          <li><h4>依赖与敏感信息</h4><p>带可达性判断的 SCA，以及覆盖仓库历史的敏感信息扫描。</p></li>
+          <li><h4>小团队零成本</h4><p><a href="/docs-cn/shannon/community-program">社区计划</a>向活跃开发者不超过 20 人的 seed 轮或 pre-Series-A 初创公司，以及美国 501(c)(3) 非营利组织，免费提供包含全部模块的 Pro。</p></li>
+          <li><h4>分诊集中在一处</h4><p>任务指派、误报与风险接受决定、SLA，以及双向 Jira 同步。</p></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="sx sx-fits">
+  <div class="sx-in sx-ask">
+    <h2>Semgrep 仍然合适的场景</h2>
+    <ul class="sg-fits">
+      <li><p>你想把自己的编码规范做成规则来强制执行，而且规则要<a href="https://github.com/semgrep/semgrep" rel="noopener noreferrer" target="_blank">长得像它所匹配的代码</a>。</p></li>
+      <li><p>代码不是能跑起来的 Web 应用，比如一个库或 Terraform。</p></li>
+    </ul>
+  </div>
+</section>
+
+
+<section class="sx sx-两者都能">
+  <div class="sx-in sg-file">
+    <div>
+      <h2>两者一起跑</h2>
+      <p>Shannon 适合对着预发环境按发布或定时计划运行，Semgrep 适合每个 pull request。Shannon 任务不放在 pull request 上，这样不受信任的 pull request 永远不会与你的模型密钥一起运行；而且它必须从私有仓库运行：Action 会拒绝公开仓库，因为它的报告描述的是你的漏洞。</p>
+      <p>Action 默认运行 Shannon 3.0.0，默认模型是 <code>anthropic:claude-sonnet-4-6</code>，所以密钥里放的是 Anthropic 密钥。设置更新的 <a href="/docs-cn/shannon/docs/how-to/ci-cd/">CI/CD 文档</a> 之前，请先参阅。之后若要换更新的 <code>version</code> 或其他 <code>model</code>.</p>
+      <p>Semgrep 任务改编自 Semgrep 的 <a href="https://docs.semgrep.dev/semgrep-ci/sample-ci-configs" rel="noopener noreferrer" target="_blank">社区版示例</a>。从私有仓库向 GitHub code scanning 上传 SARIF <a href="https://docs.github.com/en/code-security/code-scanning/introduction-to-code-scanning/about-code-scanning" rel="noopener noreferrer" target="_blank">需要 GitHub Code Security 许可证</a>。没有许可证时，请把 <code>upload-sarif</code> 设为 <code>false</code>（Action 仍会把它的报告与 SARIF 保存为 workflow 工件），并把 Semgrep 的上传步骤换成 <code>actions/upload-artifact</code>.</p>
+    </div>
+    <pre class="sx-code" tabindex="0">name: Security checks
+
+on:
+  pull_request:
+  release:
+    types: [published]
+  schedule:
+    - cron: '20 3 * * 1'
+
+permissions:
+  contents: read
+  actions: read
+  security-events: write
+
+jobs:
+  shannon:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: KeygraphHQ/shannon-action@v1
+        with:
+          url: https://staging.example.com
+          api-key: ${{ secrets.SHANNON_AI_API_KEY }}
+          fail-on-severity: high
+          upload-sarif: true
+
+  semgrep:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    container:
+      image: semgrep/semgrep
+    steps:
+      - uses: actions/checkout@v6
+      - run: semgrep scan --config p/default --metrics off --error --sarif-output=semgrep.sarif
+      - uses: github/codeql-action/upload-sarif@v4
+        if: always()
+        with:
+          sarif_file: semgrep.sarif</pre>
+  </div>
+</section>
+
+
+<section class="sx sx-cost">
+  <div class="sx-in">
+    <div class="sx-head">
+      <h2 id="jump-cost">比较安全预算，而不是座位单价</h2>
+      <p>拿一个扫描器座位去对一个平台座位，是比较错了对象。真正的比较是：一个平台，对一个扫描器加上它仍然需要的独立渗透测试，再加上两者之间的差距。Semgrep 只有静态能力，所以需要对运行中的应用获得把握的团队，仍然要在这之上另购第三方渗透测试。</p>
+    </div>
+    <div class="sx-dial">
+      <label for="kg-calc-team">贡献者数：<strong id="kg-calc-team-val">50</strong></label>
+      <input type="range" id="kg-calc-team" min="1" max="200" value="50" step="1" aria-label="贡献者数量">
+    </div>
+    <div class="sx-sum">
+      <div>
+        <p class="sx-tag">Semgrep + 年度渗透测试</p>
+        <p class="sx-total"><span id="c-comp-total">$32,000 到 $57,000</span></p>
+        <p class="sx-tag">每年</p>
+        <div class="sx-lines">
+          <div><span>Teams：Code + Secrets，每位贡献者每月 $45</span><span id="c-lic">$27,000</span></div>
+          <div><span>一次 Web 应用渗透测试，一个时间点</span><span>$5,000 到 $30,000</span></div>
+        </div>
+        <p>静态扫描，外加一次针对运行中的应用的测试委托。</p>
+      </div>
+      <div>
+        <p class="sx-tag">Keygraph &middot; 全包</p>
+        <p class="sx-total"><span id="c-kg-total">$30,000</span></p>
+        <p class="sx-tag">每年</p>
+        <div class="sx-lines">
+          <div><span>Pro，每位活跃开发者每月 $50</span><span id="c-kg-devs">50 名开发者</span></div>
+          <div><span>每次构建都扫描与渗透测试</span><span>已包含</span></div>
+        </div>
+        <p>Pro 用你自己的模型密钥（BYOK）覆盖整个云平台：白盒与黑盒渗透测试、业务逻辑测试、智能体 SAST、SCA、敏感信息扫描与代码修复。没有附加费用。</p>
+      </div>
+    </div>
+    <p class="sx-big sg-verdict" id="c-verdict" aria-live="polite">Shannon Pro 每年 $30,000 外加模型用量。渗透测试已包含。<span class="en-quiet">在 50 名贡献者的规模下，Semgrep 加一次年度渗透测试每年要花 $32,000 到 $57,000。</span></p>
+    <div class="p2-cta-row">
+      <a class="p2-btn p2-btn-ghost" href="/docs-cn/shannon/pricing">查看完整定价</a>
+      <a class="p2-btn p2-btn-primary" href="https://cal.com/team/keygraph/keygraph-technical-demo">预约技术演示&nbsp;&rarr;</a>
+    </div>
+    <p class="sx-fine">贡献者指过去 90 天内至少向一个被 Semgrep 扫描的私有仓库提交过一次 commit 的人。定价来源：Semgrep Teams：Code 每位贡献者每月 $30、Supply Chain 每位贡献者每月 $30（按产品分别销售），Secrets $15（semgrep.dev/pricing，2026 年 11 月 24 日核对）。第三方 Web 应用渗透测试通常每次 $5,000 到 $30,000（TCM Security，2024 年 7 月；DeepStrike，2026 年 11 月 24 日核对）。Shannon Pro 为<a href="/docs-cn/shannon/pricing">每位活跃开发者每月 $50</a> 外加模型用量，此处按相同人数计算。估算仅用于对比；实际成本因范围而异。</p>
+  </div>
+    <script nonce="f9HmrGTnD5mGRzw4JNEylPcy">
+    (function(){
+      var SEM=45, KG=50, PLO=5000, PHI=30000; // Semgrep = 30 (Teams: Code) + 15 (Secrets); pentest range sourced in the note above
+      var t=document.getElementById('kg-calc-team');
+      if(!t) return;
+      function f(n){return '$'+Math.round(n).toLocaleString('en-US');}
+      function upd(){
+        var n=+t.value, lic=SEM*n*12, kg=KG*n*12;
+        t.style.setProperty('--fill',((n-t.min)/(t.max-t.min)*100)+'%');
+        document.getElementById('kg-calc-team-val').textContent=n;
+        document.getElementById('c-lic').textContent=f(lic);
+        document.getElementById('c-comp-total').textContent=f(lic+PLO)+' to '+f(lic+PHI);
+        document.getElementById('c-kg-devs').textContent=n+(n===1?' developer':' developers');
+        document.getElementById('c-kg-total').textContent=f(kg);
+        document.getElementById('c-verdict').innerHTML='Shannon Pro costs '+f(kg)+' a year plus model usage. Pentesting is included. <span class="en-quiet">At '+n+' contributor'+(n===1?'':'s')+', Semgrep plus one annual pentest runs '+f(lic+PLO)+' to '+f(lic+PHI)+' a year.</span>';
+      }
+      t.addEventListener('input',upd); upd();
+    })();
+    </script>
+</section>
+
+
+<section class="sx sx-four">
+  <div class="sx-in">
+    <h2>扫描器错过的四件事</h2>
+    <ul class="sx-cols sx-cols-open" style="--n: 2">
+      <li><h3>给你的是待分诊的候选，不是已确认的缺陷</h3><p class="sx-tag">是模式，不是证据</p><p>当代码长得像已知漏洞时，Semgrep 规则就会命中，所以你的团队仍然要在真发现与误报之间分拣。Keygraph 会<strong>对运行中的应用逐个利用每个发现项</strong>，只有经利用验证、每个都带可复现 PoC 的发现项才进入渗透测试报告。规则命中说明存在；漏洞利用证明影响。</p></li>
+      <li><h3>发现只是起点，不是终点</h3><p class="sx-tag">检测，然后闭环</p><p>Semgrep 把候选和分诊交给你；修复与修复有效的证明发生在别处。Keygraph 则<strong>推动修复并再次利用以确认</strong>：发现、证明、修复、验证在同一处完成，送进去的是发现项，交出来的是闭环。修复与验证这一半作为受跟踪的工作运行：每个响应都被选定、排定优先级并跟进到闭环。</p></li>
+      <li><h3>任何规则都不会命中的风险</h3><p class="sx-tag">运行中的应用</p><p>新颖的缺陷，或从组件交互中产生的缺陷，不会命中任何规则，因为没有人想到为它写规则；而静态扫描器也无法把它拿去对已部署的应用做利用。Keygraph 运行<strong>数据流与行为分析，然后对在线应用验证</strong>，得到的是可达、可利用的风险，而不是一列候选。</p></li>
+      <li><h3>在你的边界内完成验证闭环</h3><p class="sx-tag">规则通过不等于缺陷关闭</p><p>重新扫描只能确认模式不再命中，一个取巧的补丁不用真正修复缺陷也能满足这一点。Keygraph 可以<strong>在你部署修复之后复测运行中的应用</strong>。自托管测试留在你的环境里，使用你配置的模型端点。</p></li>
+    </ul>
+  </div>
+</section>
+
+
+<section class="sx sx-more">
+  <div class="sx-in">
+    <h2>用 Keygraph 得到更多</h2>
+    <ul class="sx-cols sx-cols-open">
+      <li><h3>利用运行中的应用，而不只是标记代码</h3><p>Keygraph 的智能体渗透测试工具在真实浏览器中攻击在线应用，并为每个结果标注 EXPLOITED、POTENTIAL 或 FALSE POSITIVE，附可复现 PoC。Semgrep 只有静态能力；动态测试需要第三方 DAST 集成。</p><p><a href="/docs-cn/shannon/agentic-blackbox-pentester">了解更多</a></p></li>
+      <li><h3>静态-动态关联</h3><p>静态地图指挥渗透测试，两个阶段合并为每个漏洞一条关联结果。Semgrep 没有可与之关联的动态侧。</p><p><a href="/docs-cn/shannon/agentic-sast">了解更多</a></p></li>
+      <li><h3>业务逻辑测试，动态证明</h3><p>Keygraph 发现应用的不变量，然后对运行中的应用利用 IDOR、失效认证与租户隔离缺陷。Semgrep Multimodal 现在能用 AI 推理在静态层面标记这些问题，但绝不会通过在运行中的应用上实际利用来证明它们是真的。</p><p><a href="/docs-cn/shannon/agentic-whitebox-pentester#business-logic">了解更多</a></p></li>
+      <li><h3>规则通过不等于漏洞关闭</h3><p>重新扫描只能确认模式不再命中，一个取巧的补丁不用真正修复缺陷也能满足这一点。部署之后，Keygraph 可以对运行中的应用重放原始测试来检验修复。</p><p><a href="/docs-cn/shannon/agentic-whitebox-pentester#fixes">了解更多</a></p></li>
+    </ul>
+  </div>
+</section>
+
+
+<section class="sx sx-questions">
+  <div class="sx-in sx-ask">
+    <h2 id="jump-questions">FAQ</h2>
+    <div class="sx-faq">
+      <details>
+        <summary>Keygraph 能取代 Semgrep 吗？</summary>
+        <div class="sx-a"><p>取决于你的工作流。Keygraph 把静态分析与针对运行中的应用的渗透测试结合在一起。如果你依赖自定义规则、编辑器反馈或既有 CI 检查，可以让 Semgrep 与 Keygraph 并存。</p></div>
+      </details>
+      <details>
+        <summary>Semgrep 有 DAST 吗？会测试我运行中的应用吗？</summary>
+        <div class="sx-a"><p>不。截至 2026 年 11 月 24 日，Semgrep 的<a href="https://semgrep.dev/llms.txt" rel="noopener noreferrer" target="_blank">扫描产品</a>是 Code（SAST）、Supply Chain（SCA）与 Secrets；Semgrep Multimodal 增加 AI 检测、分诊与修复，Semgrep Guardian 则在 AI 编码智能体写代码的同时扫描代码。Semgrep <a href="https://docs.semgrep.dev/introduction" rel="noopener noreferrer" target="_blank">扫描源码而不执行它</a>。它对动态测试给出的答案是找伙伴：<a href="https://semgrep.dev/blog/2025/sast-dast-finally-in-sync-how-semgrep-stackhawk-help-appsec-teams-prioritize-real-risks/" rel="noopener noreferrer" target="_blank">StackHawk 集成</a>于 2025 年 10 月发布，把 Semgrep 发现项与 StackHawk 的 DAST 结果关联起来。Keygraph 两样都做：读代码，然后利用运行中的应用。</p></div>
+      </details>
+      <details>
+        <summary>Shannon 能发现失效的访问控制吗？</summary>
+        <div class="sx-a"><p>能。它的授权智能体会对运行中的应用测试横向与纵向访问控制，比如用户访问属于他人的记录，或普通用户访问管理员功能。Shannon Pro 还增加<a href="/docs-cn/shannon/docs/explanations/keygraph-platform/">业务逻辑不变量</a>，例如租户隔离与审批限额。</p></div>
+      </details>
+      <details>
+        <summary>Shannon 能离线或物理隔离运行吗？</summary>
+        <div class="sx-a"><p>能，通过 Ollama、vLLM 或 LM Studio 提供的<a href="/docs-cn/shannon/docs/how-to/ai-providers/">本地模型</a>即可。断网之前，先获取 Shannon CLI 与它的 Docker 镜像，或者<a href="/docs-cn/shannon/docs/how-to/source-build/">从源码构建</a>。Shannon 企业版运行在你自己的 AWS、GCP 或 Azure 账号中，或本地部署，需要时可物理隔离。离线使用需要本地端点。安装与升级需要访问 Keygraph 制品仓库。</p></div>
+      </details>
+      <details>
+        <summary>Shannon 能输出 SARIF 吗？能在 GitLab CI 中运行吗？</summary>
+        <div class="sx-a"><p>能。Shannon 输出 SARIF 2.1.0，并且提供<a href="/docs-cn/shannon/docs/how-to/ci-cd/">GitHub Action 与 GitLab 组件</a>。SARIF 也会列出 Shannon 未能利用的发现项，并标注各自状态。GitLab 组件需要带 shell executor 的自托管 runner。在<a href="/docs-cn/shannon/docs/how-to/ci-cd/#other-ci-systems">其他任何 CI</a> 上，用 CLI 以 headless 方式在能访问预发环境、装有 Docker 与 Docker Compose v2 的 runner 上运行 Shannon，模型密钥放在 <code>SHANNON_AI_API_KEY</code>。Shannon Pro 可连接 GitHub、GitLab、Azure DevOps 与 Bitbucket 中的仓库。</p></div>
+      </details>
+      <details>
+        <summary>Shannon 需要规则吗？</summary>
+        <div class="sx-a"><p>不需要。Shannon 没有规则语言。它的配置文件接受<a href="/docs-cn/shannon/docs/how-to/configuration/">focus 与 avoid 规则</a>，按 URL 路径、header、参数或代码路径引导它把精力花在哪里。</p></div>
+      </details>
+      <details>
+        <summary>Shannon 用点数吗？</summary>
+        <div class="sx-a"><p>不用。你为自己的模型提供方付费，或者使用 ChatGPT 订阅的套餐额度、此外无需再付。使用 Anthropic 或 OpenAI 模型（包括 ChatGPT）时，先要完成各厂商对安全测试人员要求的 cyber 验证（<a href="/docs-cn/shannon/docs/how-to/ai-providers/#cyber-safeguards-do-this-before-your-first-scan">AI 提供方指南</a>、<a href="/docs-cn/shannon/docs/tutorials/subscription-scan/">订阅使用指南</a>）。Shannon Pro 每位活跃开发者每月 $50，包含全部模块。</p></div>
+      </details>
+      <details>
+        <summary>Semgrep Multimodal 与 Keygraph 的漏洞利用有什么区别？</summary>
+        <div class="sx-a"><p>分诊与验证是两个不同的评估步骤。Semgrep Multimodal（前身为 Semgrep Assistant）用 AI 分诊并排序候选发现项，让你复核的噪音更少；它不攻击应用。Keygraph 做的是漏洞验证：对运行中的应用实际利用该发现项，并记录可复现的概念验证。</p></div>
+      </details>
+      <details>
+        <summary>Semgrep 的免费档真的够用吗？</summary>
+        <div class="sx-a"><p>对最多 10 名贡献者与 10 个私有仓库，免费档包含带 Pro Engine 与 Pro 规则的 Semgrep Code、Supply Chain，以及每月 60 个 AI 点数。Secrets 不在其中（<a href="https://semgrep.dev/pricing/" rel="noopener noreferrer" target="_blank">2026 年 11 月 24 日的定价</a>）。Keygraph 的<a href="/docs-cn/shannon/community-program">社区计划</a>向活跃开发者不超过 20 人的 seed 轮或 pre-Series-A 初创公司，以及美国 501(c)(3) 非营利组织，免费提供包含全部模块的 Shannon Pro。</p></div>
+      </details>
+      <details>
+        <summary>Semgrep 开源吗？Opengrep 是什么？</summary>
+        <div class="sx-a"><p>引擎开源。Semgrep CE 是<a href="https://docs.semgrep.dev/licensing" rel="noopener noreferrer" target="_blank">LGPL 2.1</a>。2024 年 12 月 13 日，Semgrep 把它维护的规则（Community 与 Pro）<a href="https://semgrep.dev/blog/2024/important-updates-to-semgrep-oss/" rel="noopener noreferrer" target="_blank">迁移</a>到<a href="https://semgrep.dev/legal/rules-license/" rel="noopener noreferrer" target="_blank">Semgrep Rules License v1.0</a>，该许可只允许内部商业使用，而且 Semgrep 的许可文档写明厂商不得在竞争产品或 SaaS 服务中使用这些规则。<a href="https://github.com/opengrep/opengrep" rel="noopener noreferrer" target="_blank">Opengrep</a> 是 Semgrep CE 在 v1.100.0 处的分叉，同为 LGPL 2.1。它没有维护自己的活跃规则集（其<a href="https://github.com/opengrep/opengrep-rules" rel="noopener noreferrer" target="_blank">opengrep-rules 仓库</a>已归档），所以规则要你自己带。Shannon 是 Keygraph 的开源 AI 渗透测试工具，AGPL-3.0，GitHub 上 54k+ star，而且不需要规则：它攻击运行中的应用，默认只报告它真正利用成功的部分。</p></div>
+      </details>
+      <details>
+        <summary>我的源代码或模型流量会离开我的环境吗？</summary>
+        <div class="sx-a"><p>取决于你怎么部署。使用 Shannon 开源版时，报告写入本地工作区，模型请求直达你配置的提供方或端点，Keygraph 永远不会收到你的源代码或模型流量。Shannon Pro 在每次扫描后删除工作副本，加密保留发现项、代码片段与分析产物。Pro 在你的美国或欧洲区域记录提示词与响应；这些日志可能包含代码，45 天后删除。使用企业版时，保留策略由你控制，模型端点由你选择。用本地模型则可完全离线运行。Semgrep Multimodal（前身为 Semgrep Assistant）默认会把代码<a href="https://docs.semgrep.dev/semgrep-multimodal/privacy" rel="noopener noreferrer" target="_blank">发送</a>给 OpenAI、Amazon Bedrock 与 Cloudflare Workers AI，虽有零数据保留协议、禁止用于训练，但其 AI 检测扫描会发送完整文件内容。</p></div>
+      </details>
+      <details>
+        <summary>与 Semgrep 的按贡献者计费相比，Keygraph 如何定价？</summary>
+        <div class="sx-a"><p>Keygraph 按活跃开发者定价，与 Semgrep 的按贡献者计量是可比的单位（Teams：Code 与 Supply Chain 每位贡献者每月各 $30，Secrets $15，截至 2026 年 11 月 24 日）；现行价格见<a href="/docs-cn/shannon/pricing">定价页</a>。我们从整体方案而不是座位对座位的角度讲价值，因为只买静态能力的客户仍要为运行应用的渗透测试单独付费。开源引擎 Shannon 在 AGPL-3.0 下免费。</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+
+<section class="sx sx-refs" aria-labelledby="cmp-sources-h">
+  <div class="sx-in">
+    <h2 id="cmp-sources-h">出处</h2>
+    <p>本页关于 Semgrep 的论断均取自下方一手参考资料，核对于 2026 年 11 月 24 日。</p>
+    <details class="kg-more">
+      <summary>查看全部 29 条参考</summary>
+      <ol class="sx-sources">
+        <li>Semgrep，定价（Free：最多 10 名贡献者与 10 个私有仓库可用 Code 与 Supply Chain，含 Pro Engine、Pro 规则与 60 个 AI 点数；Teams：每位贡献者 Code $30、Supply Chain $30、Secrets $15，每位贡献者 20 个 AI 点数，最多 500 个私有仓库；企业版：另行报价，每位贡献者 50 个 AI 点数；自定义 AI 模型提供方仅限企业版）。 <span class="sg-url">https://semgrep.dev/pricing/</span></li>
+        <li>Semgrep Docs，Usage and billing（贡献者定义；各套餐的 AI 点数；AI 检测扫描针对 IDOR、失效授权等问题，且使用你自己的密钥时同样消耗 AI 点数）。 <span class="sg-url">https://docs.semgrep.dev/usage-and-billing/overview</span></li>
+        <li>Semgrep Docs，Semgrep Multimodal（前身为 Assistant）概览。 <span class="sg-url">https://docs.semgrep.dev/semgrep-multimodal/overview</span></li>
+        <li>Semgrep，Introducing Semgrep Multimodal（AI IDOR/失效认证检测）。 <span class="sg-url">https://semgrep.dev/blog/2026/attackers-cant-have-all-the-advantage-introducing-semgrep-multimodal/</span></li>
+        <li>Semgrep，Semgrep Supply Chain（基于可达性的 SCA）。 <span class="sg-url">https://semgrep.dev/products/semgrep-supply-chain/</span></li>
+        <li>Semgrep，Semgrep Secrets（语义与熵分析并带验证）。 <span class="sg-url">https://semgrep.dev/products/semgrep-secrets/</span></li>
+        <li>Semgrep，Semgrep OSS 的重要更新（2024 年 12 月规则许可变更）。 <span class="sg-url">https://semgrep.dev/blog/2024/important-updates-to-semgrep-oss/</span></li>
+        <li>Opengrep，repository（Semgrep CE v1.100.0 的分叉，LGPL 2.1）。 <span class="sg-url">https://github.com/opengrep/opengrep</span></li>
+        <li>Opengrep，opengrep-rules 仓库（已归档）。 <span class="sg-url">https://github.com/opengrep/opengrep-rules</span></li>
+        <li>Semgrep Docs，Semgrep 与 Opengrep 的对比（Opengrep 没有发布自己的规则集）。 <span class="sg-url">https://docs.semgrep.dev/faq/comparisons/opengrep</span></li>
+        <li>Semgrep，Semgrep Rules License v1.0（最后更新于 2024 年 12 月 13 日）。 <span class="sg-url">https://semgrep.dev/legal/rules-license/</span></li>
+        <li>Semgrep Docs，Licensing（LGPL 2.1 引擎；厂商不得在竞争产品或 SaaS 服务中使用 Semgrep 维护的规则；第三方规则库规则保留各自许可）。 <span class="sg-url">https://docs.semgrep.dev/licensing</span></li>
+        <li>Semgrep，入选 2025 年 Gartner 应用安全测试魔力象限。 <span class="sg-url">https://semgrep.dev/blog/2025/semgrep-recognized-in-gartner-magic-quadrant/</span></li>
+        <li>Semgrep，SAST + DAST in sync with StackHawk（DAST 是第三方集成）。 <span class="sg-url">https://semgrep.dev/blog/2025/sast-dast-finally-in-sync-how-semgrep-stackhawk-help-appsec-teams-prioritize-real-risks/</span></li>
+        <li>Semgrep Docs，Customize Semgrep Multimodal（自带密钥需要含 BYOK 的套餐；换成自己的 OpenAI 密钥会失去 Semgrep 微调过的模型；检测扫描仍消耗 AI 点数）。 <span class="sg-url">https://docs.semgrep.dev/semgrep-multimodal/customize</span></li>
+        <li>Semgrep Docs，Triage and remediation（发现项整合在 AppSec 平台内；发现项是待分诊的候选）。 <span class="sg-url">https://docs.semgrep.dev/semgrep-code/triage-remediation</span></li>
+        <li>Semgrep Docs，Semgrep Multimodal privacy（默认 OpenAI、Amazon Bedrock 与 Cloudflare Workers AI；自带密钥可选 Amazon Bedrock、OpenAI、Microsoft Foundry、Google Gemini、xAI、Anthropic；零数据保留协议；AI 检测扫描会发送完整文件内容）。 <span class="sg-url">https://docs.semgrep.dev/semgrep-multimodal/privacy</span></li>
+        <li>Semgrep，开源仓库（规则长得像你已经在写的代码；LGPL 2.1 CE 引擎）。 <span class="sg-url">https://github.com/semgrep/semgrep</span></li>
+        <li>Semgrep Docs，Rule ideas（针对具体、可复现模式的确定性手写规则）。 <span class="sg-url">https://docs.semgrep.dev/writing-rules/rule-ideas</span></li>
+        <li>Semgrep，llms.txt（产品列表；用本地规则文件并加 --metrics off 可离线扫描）。 <span class="sg-url">https://semgrep.dev/llms.txt</span></li>
+        <li>Semgrep Docs，Introduction（扫描源代码而不执行它）。 <span class="sg-url">https://docs.semgrep.dev/introduction</span></li>
+        <li>Semgrep Docs，AppSec 平台与 Community Edition 的对比（CE 只有单函数污点分析）。 <span class="sg-url">https://docs.semgrep.dev/semgrep-pro-vs-oss</span></li>
+        <li>Semgrep Docs，Supported languages（Pro 规则数：JavaScript 250+、TypeScript 230+、Python 710+）。 <span class="sg-url">https://docs.semgrep.dev/semgrep-ce-languages</span></li>
+        <li>Semgrep Docs，Semgrep metrics（--metrics off、SEMGREP_SEND_METRICS；semgrep ci 绝不发送源代码）。 <span class="sg-url">https://docs.semgrep.dev/metrics</span></li>
+        <li>Semgrep Docs，Local CLI scans（text、JSON、SARIF、GitLab SAST 与 JUnit XML 输出）。 <span class="sg-url">https://docs.semgrep.dev/getting-started/cli</span></li>
+        <li>Semgrep Docs，Sample CI configurations（Community Edition 的 GitHub Actions 示例）。 <span class="sg-url">https://docs.semgrep.dev/semgrep-ci/sample-ci-configs</span></li>
+        <li>GitHub Docs，About code scanning（私有仓库的 code scanning 需要 GitHub Code Security 许可证）。 <span class="sg-url">https://docs.github.com/en/code-security/code-scanning/introduction-to-code-scanning/about-code-scanning</span></li>
+        <li>DeepStrike，Penetration testing cost（单个 Web 应用通常 $5,000 到 $30,000，2026 年 11 月 24 日核对）。 <span class="sg-url">https://deepstrike.io/blog/penetration-testing-cost</span></li>
+        <li>TCM Security，How much does a penetration test cost?（Web 应用测试 $5,000 到 $30,000，发布于 2024 年 7 月 12 日）。 <span class="sg-url">https://tcm-sec.com/how-much-does-a-penetration-test-cost/</span></li>
+      </ol>
+    </details>
+  </div>
+</section>
+
+
+<section class="kc kc-rule">
+  <canvas class="kh-canvas" aria-hidden="true"></canvas>
+  <div class="kc-copy">
+    <h2>别只听我们说。<br> 在你自己的应用上检验 Keygraph。</h2>
+    <p class="kh-sub">在你的环境里运行 Keygraph，让证据说话：对你的运行应用拿出可运行的漏洞利用，并用再次利用证明修复已经闭环。</p>
+    <div class="p2-cta-row">
+      <a href="https://cal.com/team/keygraph/keygraph-technical-demo" class="p2-btn p2-btn-primary">预约技术演示&nbsp;&rarr;</a>
+      <a href="https://github.com/KeygraphHQ/shannon" class="p2-btn p2-btn-ghost" target="_blank" rel="noopener noreferrer">在 GitHub 上试试 Shannon</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="kf kf-full">
+    <div class="kf-in">
+      <div class="kf-links">
+      <div class="kf-list">
+        <div class="footer-col-title">平台</div>
+        <a href="/docs-cn/shannon/agentic-whitebox-pentester" class="footer-link">白盒渗透测试</a>
+        <a href="/docs-cn/shannon/agentic-blackbox-pentester" class="footer-link">黑盒渗透测试</a>
+        <a href="/docs-cn/shannon/agentic-sast" class="footer-link">智能体 SAST</a>
+        <a href="/docs-cn/shannon/sca" class="footer-link">SCA</a>
+      </div>
+      <div class="kf-list">
+        <div class="footer-col-title">方案</div>
+        <a href="/docs-cn/shannon/pricing" class="footer-link">定价</a>
+        <a href="/docs-cn/shannon/enterprise" class="footer-link">企业版</a>
+        <a href="/docs-cn/shannon/attestation" class="footer-link">出证服务</a>
+        <a href="/docs-cn/shannon/community-program" class="footer-link">社区计划</a>
+      </div>
+      <div class="kf-list">
+        <div class="footer-col-title">工具</div>
+        <a href="/docs-cn/shannon/open-source" class="footer-link">Shannon 开源版</a>
+        <a href="/docs-cn/shannon/security-scanner" class="footer-link">安全扫描器</a>
+        <a href="/docs-cn/shannon/cve-mcp" class="footer-link">CVE MCP Server</a>
+      </div>
+      <div class="kf-list">
+        <div class="footer-col-title">资源</div>
+        <a href="/docs-cn/shannon/docs/" class="footer-link">Shannon 文档</a>
+        <a href="/docs-cn/shannon/integrations" class="footer-link">集成</a>
+        <a href="/docs-cn/shannon/shannon-benchmark" class="footer-link">Shannon 基准测试</a>
+        <a href="/docs-cn/shannon/blog" class="footer-link">博客</a>
+      </div>
+      <div class="kf-list">
+        <div class="footer-col-title">对比</div>
+        <a href="/docs-cn/shannon/keygraph-vs-github-advanced-security" class="footer-link">对比 GitHub Advanced Security</a>
+        <a href="/docs-cn/shannon/keygraph-vs-semgrep" class="footer-link">对比 Semgrep</a>
+        <a href="/docs-cn/shannon/keygraph-vs-sonarqube" class="footer-link">对比 SonarQube</a>
+        <a href="/docs-cn/shannon/keygraph-vs-xbow" class="footer-link">对比 XBOW</a>
+      </div>
+      <div class="kf-list">
+        <div class="footer-col-title">公司</div>
+        <a href="/docs-cn/shannon/about" class="footer-link">关于 Keygraph</a>
+        <a href="/docs-cn/shannon/contact" class="footer-link">联系我们</a>
+      </div>
+      </div>
+      <div class="kf-brand">
+        <a href="/docs-cn/shannon/"><img src="/docs-cn/shannon/public/keygraph-logo.svg?v=1" alt="Keygraph" width="150" height="35" loading="lazy"></a>
+        <p>持续智能体渗透测试</p>
+        <p>&copy; 2026 Keygraph, Inc. 保留所有权利。</p>
+      </div>
+      <div class="kf-side">
+        <div class="footer-socials">
+          <a href="https://www.linkedin.com/company/keygraph/" aria-label="LinkedIn">
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><mask id="kgi-linkedin-ft" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><path d="M-2 -2H26V26H-2Z" fill="#fff" stroke="none"/><path d="M5.5 9.75H8.5V18.5H5.5Z" fill="#000" stroke="none"/><circle cx="7" cy="6.8" r="1.8" fill="#000" stroke="none"/><path d="M11 9.75H13.75V11.25Q14.75 9.5 16.25 9.5Q19 9.5 19 13V18.5H16V13.75Q16 12 15 12Q14 12 14 13.75V18.5H11Z" fill="#000" stroke="none"/></mask><g mask="url(#kgi-linkedin-ft)"><path d="M2 2H22V22H2Z" fill="currentColor" stroke="none"/></g></g></svg>
+          </a>
+          <a href="mailto:support@keygraph.io" aria-label="Email">
+            <svg width="16" height="16" viewBox="0 0 24 24"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><path d="M2 5L12 13L22 5Z" fill="currentColor" stroke="none"/><path d="M2 5H22V19H2ZM2 5L12 13L22 5"/></g></svg>
+          </a>
+          <a href="https://github.com/KeygraphHQ/shannon" aria-label="GitHub">
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><mask id="kgi-github-ft" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><path d="M-2 -2H26V26H-2Z" fill="#fff" stroke="none"/><path d="M6.5 5Q8.75 5.1 10 6.5Q12 6.1 14 6.5Q15.25 5.1 17.5 5Q18.1 6.8 17.6 8.2Q18.9 9.6 18.8 11.4Q18.5 15.6 14.2 16Q15 16.9 15 18.5V24H9V18.5Q9 16.9 9.8 16Q5.5 15.6 5.2 11.4Q5.1 9.6 6.4 8.2Q5.9 6.8 6.5 5Z" fill="#000" stroke="none"/><path d="M9.5 19.4Q6.9 19.9 6.1 18.2Q5.5 16.9 4.4 16.6" stroke="#000"/></mask><g mask="url(#kgi-github-ft)"><circle cx="12" cy="12" r="9.3" fill="currentColor"/></g></g></svg>
+          </a>
+          <a href="https://www.youtube.com/@KeygraphHQ" aria-label="YouTube">
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><mask id="kgi-youtube-ft" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><path d="M-2 -2H26V26H-2Z" fill="#fff" stroke="none"/><path d="M9.75 8.25L16 12L9.75 15.75Z" fill="#000" stroke="none"/></mask><g mask="url(#kgi-youtube-ft)"><path d="M1.5 5H22.5V19H1.5Z" fill="currentColor" stroke="none"/></g></g></svg>
+          </a>
+          <a href="https://discord.gg/keygraph-community" aria-label="Discord">
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><mask id="kgi-discord-ft" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><path d="M-2 -2H26V26H-2Z" fill="#fff" stroke="none"/><circle cx="8.6" cy="12" r="1.9" fill="#000" stroke="none"/><circle cx="15.4" cy="12" r="1.9" fill="#000" stroke="none"/></mask><g mask="url(#kgi-discord-ft)"><path d="M9.25 4Q6.6 4.4 4.4 5.5Q1.2 11 2 17.4Q4.5 19.5 7.2 20L8.6 17.7Q12 18.6 15.4 17.7L16.8 20Q19.5 19.5 22 17.4Q22.8 11 19.6 5.5Q17.4 4.4 14.75 4L14 5.5Q12 5.2 10 5.5Z" fill="currentColor" stroke="none"/></g></g></svg>
+          </a>
+          <a href="https://x.com/KeygraphHQ" aria-label="X">
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><path d="M3.5 3.25H8L20.5 20.75H16ZM19.5 2.75L13.35 10.1M10.65 13.9L4.5 21.25"/></g></svg>
+          </a>
+        </div>
+        <div class="kf-line">
+          <a href="/docs-cn/shannon/trust" class="footer-link">信任中心</a>
+          <a href="/docs-cn/shannon/code-security-posture" class="footer-link">代码安全态势</a>
+          <a href="/docs-cn/shannon/subprocessors" class="footer-link">子处理者</a>
+          <a href="/docs-cn/shannon/terms" class="footer-link">服务条款</a>
+          <a href="/docs-cn/shannon/privacy" class="footer-link">隐私政策</a>
+          <a href="/docs-cn/shannon/dpa" class="footer-link">数据处理协议（DPA）</a>
+          <a href="/docs-cn/shannon/privacy" class="footer-link" data-cc="show-preferencesModal">Cookie 设置</a>
+        </div>
+      </div>
+    </div>
+    
+    <div class="kf-shannon" aria-hidden="true"><canvas class="kh-canvas"></canvas></div>
+  </div>
+</footer>
+
+<script nonce="f9HmrGTnD5mGRzw4JNEylPcy">
+(function() {
+  function activateCharts() {
+    document.querySelectorAll('.flow-chart-animated:not(.active)').forEach(el => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.88) {
+        el.classList.add('active');
+      }
+    });
+  }
+  window.addEventListener('scroll', activateCharts, { passive: true });
+  window.addEventListener('load', activateCharts);
+  activateCharts();
+})();
+</script>
+
+<script nonce="f9HmrGTnD5mGRzw4JNEylPcy">
+/* The header stays in full at the top of the page at every scroll position. */
+(function () {
+  var nav = document.getElementById('main-nav');
+  if (!nav) return;
+  var logo = nav.querySelector('.nav-logo');
+  var plate = document.querySelector('.p2-hero-plate');
+  function onScroll() {
+    /* Whether the wordmark is currently overlapping the hero plate. Measured
+       from the two boxes rather than a scroll threshold, so it stays correct
+       as the plate's height changes with the viewport. */
+    if (logo && plate) {
+      var l = logo.getBoundingClientRect(), p = plate.getBoundingClientRect();
+      nav.classList.toggle('is-over-hero', l.bottom > p.top && l.top < p.bottom);
+    }
+  }
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+})();
+
+/* Outro fade. Progress is measured from the panel's own position rather than a
+   page-scroll threshold, so it behaves the same however tall the page above it
+   ends up being. */
+(function () {
+  var outro = document.getElementById('p2-outro');
+  if (!outro) return;
+  var mark = outro.querySelector('.p2-outro-mark');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var queued = false;
+
+  /* Where the letterforms actually start, as a percentage of the panel. Geist
+     sets its ink top 0.145em below the line box top (baseline at 0.855em less
+     a 0.710em cap rise), and the line box is what getBoundingClientRect
+     reports -- so the gradient would begin high by that much without it. */
+  function measure() {
+    if (!mark) return;
+    var pr = outro.getBoundingClientRect();
+    var mr = mark.getBoundingClientRect();
+    if (!pr.height) return;
+    var fs = parseFloat(getComputedStyle(mark).fontSize) || 0;
+    var inkTop = (mr.top - pr.top) + 0.145 * fs;
+    outro.style.setProperty('--mark-ink-top',
+      Math.max(0, Math.min(100, inkTop / pr.height * 100)).toFixed(2) + '%');
+  }
+  function apply() {
+    queued = false;
+    if (reduce.matches) return;
+    var r = outro.getBoundingClientRect();
+    /* 0 while the panel's top is still a full viewport away, 1 by the time it
+       has risen through 70% of the viewport. */
+    var span = window.innerHeight * 0.7;
+    var p = 1 - (r.top - window.innerHeight * 0.3) / span;
+    outro.style.setProperty('--outro', Math.max(0, Math.min(1, p)).toFixed(3));
+  }
+  function onScroll() {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(apply);
+  }
+  measure();
+  apply();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', function () { measure(); onScroll(); }, { passive: true });
+  window.addEventListener('load', measure);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+})();
+
+// Mobile nav hamburger
+(function() {
+  var hamburger = document.getElementById('nav-hamburger');
+  var menu = document.getElementById('nav-mobile-menu');
+  if (hamburger && menu) {
+    hamburger.addEventListener('click', function(e) {
+      e.stopPropagation();
+      hamburger.classList.toggle('open');
+      menu.classList.toggle('open');
+    });
+    document.addEventListener('click', function(e) {
+      if (!hamburger.contains(e.target) && !menu.contains(e.target)) {
+        hamburger.classList.remove('open');
+        menu.classList.remove('open');
+      }
+    });
+  }
+})();
+</script>
+<script defer src="public/lattice-crosses.js?v=1" nonce="f9HmrGTnD5mGRzw4JNEylPcy"></script>
+<script defer src="public/nav-morph.js?v=4" nonce="f9HmrGTnD5mGRzw4JNEylPcy"></script>
+<script defer src="/docs-cn/shannon/public/plain-chat.js?v=12" nonce="f9HmrGTnD5mGRzw4JNEylPcy"></script>
+<script defer src="/docs-cn/shannon/public/closing-screen.js?v=3" nonce="f9HmrGTnD5mGRzw4JNEylPcy"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" nonce="f9HmrGTnD5mGRzw4JNEylPcy" data-cf-beacon='{"version":"2024.11.0","token":"b19c53e784cc40d2bdee6b6b412b14cd","spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

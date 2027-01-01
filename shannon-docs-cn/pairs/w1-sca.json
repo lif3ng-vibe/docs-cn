@@ -1,0 +1,318 @@
+[
+ {
+  "s": "content=\"See which vulnerable packages your code can reach. Keygraph checks direct and transitive dependencies and keeps each CVE’s published severity visible.\"",
+  "cn": "content=\"查看你的代码能触达哪些含漏洞的软件包。Keygraph 会检查直接与传递依赖，并保留每个 CVE 公开的严重级别。\""
+ },
+ {
+  "s": "<span>Software</span> <span>Composition</span> <span>Analysis</span>",
+  "cn": "<span>软件</span> <span>组成</span> <span>分析</span>"
+ },
+ {
+  "s": "See which vulnerable dependencies your application can reach.",
+  "cn": "看看你的应用能触达哪些含漏洞的依赖。"
+ },
+ {
+  "s": "Explore whitebox pentesting",
+  "cn": "探索白盒渗透测试"
+ },
+ {
+  "s": "Beyond the lockfile",
+  "cn": "不止于 lockfile"
+ },
+ {
+  "s": "A version match tells you a package has a known vulnerability. Three questions help you decide what to fix first.",
+  "cn": "版本匹配只说明某个软件包存在已知漏洞。三个问题帮你决定先修什么。"
+ },
+ {
+  "s": "Which packages are affected?",
+  "cn": "哪些软件包受影响？"
+ },
+ {
+  "s": "Coverage",
+  "cn": "覆盖面"
+ },
+ {
+  "s": "Check direct dependencies and the packages they pull in.",
+  "cn": "检查直接依赖以及它们拉入的软件包。"
+ },
+ {
+  "s": "Does your code use them?",
+  "cn": "你的代码是否用到它们？"
+ },
+ {
+  "s": "Reachability",
+  "cn": "可达性"
+ },
+ {
+  "s": "An AI agent checks how your application uses each affected package.",
+  "cn": "AI 智能体会检查你的应用如何使用每个受影响的软件包。"
+ },
+ {
+  "s": "What should you fix first?",
+  "cn": "该先修哪个？"
+ },
+ {
+  "s": "Priority",
+  "cn": "优先级"
+ },
+ {
+  "s": "Review reachable findings first, alongside each CVE’s published severity.",
+  "cn": "优先审阅可达的发现项，同时参考每个 CVE 公开的严重级别。"
+ },
+ {
+  "s": "Prioritize reachable CVEs.",
+  "cn": "优先处理可达的 CVE。"
+ },
+ {
+  "s": "Keygraph ranks them first and keeps every advisory visible.",
+  "cn": "Keygraph 把它们排在最前，同时保留每条安全公告。"
+ },
+ {
+  "s": "CVEs hidden",
+  "cn": "CVE 不会被隐藏"
+ },
+ {
+  "s": "Every CVE keeps its published severity and counts toward your CI gate. Filter by reachability when you triage.",
+  "cn": "每个 CVE 都保留其公开的严重级别并计入 CI 门禁。分诊时可按可达性筛选。"
+ },
+ {
+  "s": "Repository",
+  "cn": "仓库"
+ },
+ {
+  "s": "Scan from source alone, without a running app.",
+  "cn": "只需源码即可扫描，无需运行中的应用。"
+ },
+ {
+  "s": "Reachability labels",
+  "cn": "可达性标签"
+ },
+ {
+  "s": "Reachable, Not reachable or Not analyzed.",
+  "cn": "可达、不可达或未分析。"
+ },
+ {
+  "s": "Without an AI provider, reachability is marked “Not analyzed.” <a href=\"#how-it-works\">See how it works</a>.",
+  "cn": "没有配置 AI 提供方时，可达性会标记为“未分析”。<a href=\"#how-it-works\">了解运作方式</a>。"
+ },
+ {
+  "s": "How reachability works",
+  "cn": "可达性如何运作"
+ },
+ {
+  "s": "A scan starts with your dependency tree and ends with a ranked list of findings.",
+  "cn": "扫描从你的依赖树开始，最终产出一份排好序的发现项列表。"
+ },
+ {
+  "s": "Scan",
+  "cn": "扫描"
+ },
+ {
+  "s": "Dependencies",
+  "cn": "依赖"
+ },
+ {
+  "s": "Read the repository",
+  "cn": "阅读仓库"
+ },
+ {
+  "s": "Check npm, pip, Maven, RubyGems, Go modules and Cargo dependencies.",
+  "cn": "检查 npm、pip、Maven、RubyGems、Go modules 与 Cargo 依赖。"
+ },
+ {
+  "s": "Match",
+  "cn": "匹配"
+ },
+ {
+  "s": "Advisories",
+  "cn": "安全公告"
+ },
+ {
+  "s": "Identify CVEs",
+  "cn": "识别 CVE"
+ },
+ {
+  "s": "Match package versions to published advisories.",
+  "cn": "把软件包版本与已发布的安全公告比对。"
+ },
+ {
+  "s": "Review",
+  "cn": "审阅"
+ },
+ {
+  "s": "Usage",
+  "cn": "用法"
+ },
+ {
+  "s": "Check the code",
+  "cn": "检查代码"
+ },
+ {
+  "s": "An AI agent reviews how your code uses the affected package.",
+  "cn": "AI 智能体审阅你的代码如何使用受影响的软件包。"
+ },
+ {
+  "s": "Label",
+  "cn": "标注"
+ },
+ {
+  "s": "Label each finding",
+  "cn": "为每个发现项标注"
+ },
+ {
+  "s": "Show whether the package is reachable or still needs analysis.",
+  "cn": "标明软件包是否可达，或仍需分析。"
+ },
+ {
+  "s": "Sort",
+  "cn": "排序"
+ },
+ {
+  "s": "Rank the results",
+  "cn": "给结果排序"
+ },
+ {
+  "s": "Move reachable findings to the top without changing severity.",
+  "cn": "把可达的发现项排到最前，且不改动严重级别。"
+ },
+ {
+  "s": "Which dependencies are covered?",
+  "cn": "覆盖哪些依赖？"
+ },
+ {
+  "s": "Reachability checks cover both kinds of dependencies in your project.",
+  "cn": "可达性检查覆盖项目中的两类依赖。"
+ },
+ {
+  "s": "Direct dependencies",
+  "cn": "直接依赖"
+ },
+ {
+  "s": "Your project",
+  "cn": "你的项目"
+ },
+ {
+  "s": "Packages your team adds to the application.",
+  "cn": "你的团队添加到应用中的软件包。"
+ },
+ {
+  "s": "Transitive dependencies",
+  "cn": "传递依赖"
+ },
+ {
+  "s": "Other packages",
+  "cn": "其他软件包"
+ },
+ {
+  "s": "Libraries installed because another package depends on them.",
+  "cn": "因其他软件包依赖而随之安装的库。"
+ },
+ {
+  "s": "Severity and reachability",
+  "cn": "严重级别与可达性"
+ },
+ {
+  "s": "Every CVE keeps its published score. Reachability helps you decide what to review first.",
+  "cn": "每个 CVE 都保留其公开评分。可达性帮你决定先审阅什么。"
+ },
+ {
+  "s": "CVE severity",
+  "cn": "CVE 严重级别"
+ },
+ {
+  "s": "In your findings",
+  "cn": "在发现项中"
+ },
+ {
+  "s": "Reachable",
+  "cn": "可达"
+ },
+ {
+  "s": "As published",
+  "cn": "与公开评级一致"
+ },
+ {
+  "s": "Sorted first. Use the reachability filter to see only these findings.",
+  "cn": "排在最前。使用可达性筛选器只看这些发现项。"
+ },
+ {
+  "s": "Not reachable",
+  "cn": "不可达"
+ },
+ {
+  "s": "Still visible and counted toward your CI gate.",
+  "cn": "仍然可见，并计入 CI 门禁。"
+ },
+ {
+  "s": "Not analyzed",
+  "cn": "未分析"
+ },
+ {
+  "s": "Listed without a reachability assessment until you connect an AI provider.",
+  "cn": "在接入 AI 提供方之前，只列出而不做可达性评估。"
+ },
+ {
+  "s": "Related scans",
+  "cn": "相关扫描"
+ },
+ {
+  "s": "SCA ranks dependency risk separately from pentesting. Pro and 企业版 bring the results together in one queue.",
+  "cn": "SCA 单独对依赖风险排序。Pro 与企业版则把所有结果汇入同一个队列。"
+ },
+ {
+  "s": "Pentesting",
+  "cn": "渗透测试"
+ },
+ {
+  "s": "<a href=\"/agentic-whitebox-pentester\">白盒渗透测试</a><span>Code-aware exploit validation</span>",
+  "cn": "<a href=\"/agentic-whitebox-pentester\">白盒渗透测试</a><span>懂代码的漏洞利用验证</span>"
+ },
+ {
+  "s": "<a href=\"/agentic-blackbox-pentester\">黑盒渗透测试</a><span>No source access required</span>",
+  "cn": "<a href=\"/agentic-blackbox-pentester\">黑盒渗透测试</a><span>无需访问源码</span>"
+ },
+ {
+  "s": "<a href=\"/open-source\">Shannon 开源版</a><span>The open-source engine</span>",
+  "cn": "<a href=\"/open-source\">Shannon 开源版</a><span>开源引擎</span>"
+ },
+ {
+  "s": "Code analysis",
+  "cn": "代码分析"
+ },
+ {
+  "s": "<a href=\"/agentic-sast\">智能体 SAST</a><span>Static analysis, secrets included</span>",
+  "cn": "<a href=\"/agentic-sast\">智能体 SAST</a><span>静态分析，含敏感信息扫描</span>"
+ },
+ {
+  "s": "<a href=\"/sca\" aria-current=\"page\">SCA</a><span>Dependency vulnerabilities</span>",
+  "cn": "<a href=\"/sca\" aria-current=\"page\">SCA</a><span>依赖漏洞</span>"
+ },
+ {
+  "s": "<a href=\"/code-security-posture\">代码安全态势</a><span>Coverage across repositories</span>",
+  "cn": "<a href=\"/code-security-posture\">代码安全态势</a><span>跨仓库覆盖面</span>"
+ },
+ {
+  "s": "Findings &amp; platform",
+  "cn": "发现项与平台"
+ },
+ {
+  "s": "<a href=\"/integrations\">集成</a><span>CI, SCM, and ticketing</span>",
+  "cn": "<a href=\"/integrations\">集成</a><span>CI、SCM 与工单</span>"
+ },
+ {
+  "s": "<a href=\"/enterprise\">Shannon 企业版</a><span>Self-hosted and BYOK</span>",
+  "cn": "<a href=\"/enterprise\">Shannon 企业版</a><span>自托管与 BYOK</span>"
+ },
+ {
+  "s": "See which CVEs your code reaches",
+  "cn": "看看你的代码触达了哪些 CVE"
+ },
+ {
+  "s": "Walk through a dependency finding and its reachability verdict.",
+  "cn": "走一遍一个依赖发现项及其可达性判定。"
+ },
+ {
+  "s": "SCA with Reachability Analysis | Keygraph",
+  "cn": "具备可达性分析的 SCA（汉化版）| Keygraph"
+ }
+]

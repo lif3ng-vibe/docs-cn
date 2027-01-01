@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+
+<script nonce="tCB8cWDL0uog/DbZLVmzOd7S">
+(function(){
+  if (window.__kgEmbed) return;
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){window.dataLayer.push(arguments);}
+  gtag('consent', 'default', {
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    analytics_storage: 'denied',
+    functionality_storage: 'granted',
+    security_storage: 'granted',
+    wait_for_update: 500
+  });
+})();
+</script>
+
+<script nonce="tCB8cWDL0uog/DbZLVmzOd7S">
+window.dataLayer = window.dataLayer || [];
+window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+(function() {
+  var loaded = false;
+  function loadGTM() {
+    if (loaded) return; loaded = true;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-5V39ZK9V';
+    document.head.appendChild(s);
+  }
+  var schedule = function() {
+    (window.requestIdleCallback || function(cb){ setTimeout(cb, 1500); })(loadGTM, {timeout: 3000});
+  };
+  if (document.readyState === 'complete') schedule();
+  else window.addEventListener('load', schedule);
+})();
+</script>
+
+
+<link rel="stylesheet" href="/docs-cn/shannon/public/vendor/cookieconsent/cookieconsent.css">
+<link rel="stylesheet" href="/docs-cn/shannon/public/cookie-consent.css?v=4">
+<script defer src="/docs-cn/shannon/public/vendor/cookieconsent/cookieconsent.umd.js" nonce="tCB8cWDL0uog/DbZLVmzOd7S"></script>
+<script defer src="/docs-cn/shannon/public/cookie-consent.js?v=3" nonce="tCB8cWDL0uog/DbZLVmzOd7S"></script>
+
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>用 Shannon 与 ChatGPT 测试你的应用（汉化版）| Keygraph</title>
+<meta name="description" content="用 ChatGPT Plus 或 Pro 运行 Shannon、测试预发应用并逐条处理发现项，无需单独支付模型 API 账单。" />
+<link rel="canonical" href="https://keygraph.io/blog/secure-your-app-for-free-with-shannon-and-your-ai-subscription" />
+<meta name="robots" content="index, follow" />
+<meta property="og:title" content="用 Shannon 与 ChatGPT 测试你的应用（汉化版）| Keygraph" />
+<meta property="og:description" content="用 ChatGPT Plus 或 Pro 运行 Shannon、测试预发应用并逐条处理发现项，无需单独支付模型 API 账单。" />
+<meta property="og:url" content="https://keygraph.io/blog/secure-your-app-for-free-with-shannon-and-your-ai-subscription" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Keygraph" />
+<meta property="og:image" content="https://keygraph.io/public/og-image.png" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://keygraph.io/public/og-image.png" />
+<meta name="twitter:title" content="用 Shannon 与 ChatGPT 测试你的应用（汉化版）| Keygraph" />
+<meta name="twitter:description" content="用 ChatGPT Plus 或 Pro 运行 Shannon、测试预发应用并逐条处理发现项，无需单独支付模型 API 账单。" />
+<script type="application/ld+json" nonce="tCB8cWDL0uog/DbZLVmzOd7S">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://keygraph.io/#organization",
+      "name": "Keygraph",
+      "legalName": "Keygraph, Inc.",
+      "url": "https://keygraph.io",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://keygraph.io/public/keygraph-wordmark.png",
+        "width": 1200,
+        "height": 300
+      },
+      "sameAs": [
+        "https://github.com/KeygraphHQ"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://keygraph.io"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://keygraph.io/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Secure your app for free with Shannon and your AI subscription",
+          "item": "https://keygraph.io/blog/secure-your-app-for-free-with-shannon-and-your-ai-subscription"
+        }
+      ]
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Secure your app for free with Shannon and your AI subscription",
+      "description": "Use ChatGPT Plus or Pro to run Shannon, test a staging app, and work through the findings without a separate model API bill.",
+      "datePublished": "2026-11-11",
+      "dateModified": "2026-12-18",
+      "author": {
+        "@type": "Person",
+        "name": "Keygraph Team"
+      },
+      "publisher": {
+        "@id": "https://keygraph.io/#organization"
+      },
+      "image": "https://keygraph.io/public/og-image.png",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://keygraph.io/blog/secure-your-app-for-free-with-shannon-and-your-ai-subscription"
+      },
+      "url": "https://keygraph.io/blog/secure-your-app-for-free-with-shannon-and-your-ai-subscription",
+      "articleSection": "Product"
+    }
+  ]
+}
+</script>
+<link rel="icon" href="/docs-cn/shannon/public/favicon-k.ico?v=3" type="image/x-icon" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/docs-cn/shannon/public/favicon-k.svg?v=3" type="image/svg+xml" sizes="any">
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#121110" />
+<link rel="apple-touch-icon" href="/docs-cn/shannon/public/web-app-manifest-512x512.png?v=5" />
+<link rel="manifest" href="/docs-cn/shannon/public/site.webmanifest?v=5" />
+<link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+<link rel="preconnect" href="https://use.typekit.net" crossorigin>
+
+<link rel="stylesheet" href="https://use.typekit.net/myc4max.css">
+<link rel="stylesheet" href="/docs-cn/shannon/public/site.css?v=1">
+<style>
+  
+  footer .nav-logo { color: var(--text); }
+  .footer-link:hover { color: var(--text); }
+  html { background: var(--bg); }
+  body { min-height: 100vh !important; display: flex !important; flex-direction: column !important; }
+  body > footer { margin-top: auto !important; }
+  .footer-socials a:hover { color: var(--text); }
+  @media (max-width: 640px) {
+    nav { padding: 0; }
+    footer { padding: 48px 0 20px; }
+    .footer-bottom { flex-direction: column; gap: 12px; }
+  }
+
+  
+  
+  html #main-content.sx-page { background: var(--kg-page); }
+  html #main-content.sx-page ::selection { background: var(--kg-ink); color: var(--kg-page); }
+
+  
+  html #main-content.sx-page .blog-search { display: block; width: 100%; margin-bottom: 6px; }
+  html #main-content.sx-page .blog-search input { appearance: none; -webkit-appearance: none;
+    display: block; box-sizing: border-box; width: 100%; height: 44px; margin: 0; padding: 0;
+    border: 0; border-bottom: 1px solid var(--kg-guide); border-radius: 0; outline: 0; background: none;
+    color-scheme: inherit; font: 400 15px/1.4 var(--sans); letter-spacing: 0; color: var(--kg-ink);
+    transition: border-color 0.2s ease; }
+  html #main-content.sx-page .blog-search input:is(:hover, :focus) { border-bottom-color: var(--kg-ink); }
+  html #main-content.sx-page .blog-search input::placeholder { color: var(--kg-muted); opacity: 1; }
+  .blog-search input::-webkit-search-cancel-button { filter: grayscale(1); }
+  .blog-list { margin-top: 88px; }
+  .blog-list [hidden] { display: none !important; }
+  html #main-content.sx-page .blog-row { display: grid; align-items: start;
+    grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto auto 1fr;
+    column-gap: 32px; padding: 26px 0 48px; border-top: 1px solid var(--kg-rule);
+    color: var(--kg-copy); text-decoration: none; }
+  html #main-content.sx-page .blog-row-title { grid-area: 1 / 1 / 4 / 2;
+    font-family: 'neue-haas-grotesk-display', var(--sans); word-spacing: 0.07em; font-weight: 400; color: var(--kg-ink);
+    font-size: clamp(24px, 2vw, 30px); line-height: 1.12; letter-spacing: -0.025em;
+    margin: 0 0 0 -0.02em; max-width: 17em; text-wrap: balance; }
+  .blog-nb { white-space: nowrap; }
+  .blog-row-meta { grid-column: 2; display: flex; flex-wrap: wrap; gap: 0 20px;
+    padding-top: 4px; font-size: 15px; line-height: 1.5; color: var(--kg-muted); }
+  html #main-content.sx-page .blog-row-excerpt { grid-column: 2; margin: 14px 0 0; max-width: 56ch; }
+  html #main-content.sx-page .blog-row-author { grid-column: 2; margin: 14px 0 0; color: var(--kg-muted); }
+  html #main-content.sx-page .blog-row:focus-visible { outline: 1px solid var(--kg-ink); outline-offset: 10px; }
+  html #main-content.sx-page .blog-row:is(:hover, :focus-visible) .blog-row-title { text-decoration: underline;
+    text-decoration-thickness: 1px; text-underline-offset: 5px; }
+  html #main-content.sx-page .blog-empty { padding: 34px 0 72px; border-top: 1px solid var(--kg-rule); }
+
+  
+  .blog-article { box-sizing: border-box; width: 100%; max-width: 1200px; margin: 0 auto;
+    padding: 168px 24px 152px; text-align: left;
+    
+    --read: 608px; --wide: 800px; }
+  html #main-content.sx-page .blog-post-title { font-family: 'neue-haas-grotesk-display', var(--sans); word-spacing: 0.07em;
+    font-weight: 400; font-size: clamp(42px, 5.7vw, 86px); line-height: 0.96; letter-spacing: -0.05em;
+    color: var(--kg-ink); margin: 0 0 0 -0.04em; max-width: 12.6em; text-wrap: balance; }
+  html #main-content.sx-page .blog-byline { margin: 36px 0 0; font-size: 15px; line-height: 1.5; color: var(--kg-muted); }
+  .blog-byline-sep { margin: 0 8px; }
+  .blog-cover { margin: 88px 0 0; }
+  .blog-cover img { display: block; width: 100%; height: auto; }
+  .blog-prose { margin-top: 96px; font-size: 17px; line-height: 1.6; color: var(--kg-copy); }
+  .blog-prose > * { max-width: var(--read); }
+  .blog-prose > :first-child { margin-top: 0; }
+  .blog-prose p { margin: 0 0 22px; text-wrap: pretty; }
+  html #main-content.sx-page .blog-prose :is(h2, h3, h4, h5, h6) { font-weight: 400; color: var(--kg-ink);
+    text-transform: none; text-align: left; text-wrap: balance; scroll-margin-top: 96px; }
+  html #main-content.sx-page .blog-prose :is(h2, h3) { font-family: 'neue-haas-grotesk-display', var(--sans); word-spacing: 0.07em; }
+  html #main-content.sx-page .blog-prose h2 { font-size: clamp(34px, 3.9vw, 58px); line-height: 0.98;
+    letter-spacing: -0.045em; margin: 112px 0 32px -0.04em; max-width: 15em; }
+  html #main-content.sx-page .blog-prose h3 { font-size: clamp(24px, 2vw, 30px); line-height: 1.12;
+    letter-spacing: -0.025em; margin: 72px 0 18px -0.02em; max-width: 24em; }
+  html #main-content.sx-page .blog-prose h2 + h3 { margin-top: 48px; }
+  html #main-content.sx-page .blog-prose :is(h4, h5, h6) { font-family: var(--sans); font-weight: 500;
+    font-size: 17px; line-height: 1.4; letter-spacing: 0; margin: 40px 0 8px; }
+  .blog-prose strong { font-weight: 500; color: var(--kg-ink); }
+  .blog-prose em { font-style: normal; color: var(--kg-ink); }
+  .blog-prose del { color: var(--kg-muted); }
+  .blog-prose a { color: var(--kg-ink); text-decoration: underline; text-decoration-color: var(--kg-guide);
+    text-decoration-thickness: 1px; text-underline-offset: 4px; transition: text-decoration-color 0.2s ease; }
+  .blog-prose a:is(:hover, :focus-visible) { text-decoration-color: var(--kg-ink); }
+  .blog-article a:focus-visible { outline: 1px solid var(--kg-ink); outline-offset: 3px; }
+  
+  .blog-prose :is(ul, ol) { list-style: none; margin: 32px 0 36px; padding: 0; }
+  .blog-prose li { margin: 0; padding: 15px 0 17px; border-top: 1px solid var(--kg-rule); }
+  .blog-prose > :is(ul, ol) > li:last-child { border-bottom: 1px solid var(--kg-rule); }
+  .blog-prose ol { counter-reset: blog-ol; }
+  .blog-prose ol > li { counter-increment: blog-ol; position: relative; padding-left: 44px; }
+  .blog-prose ol > li::before { content: counter(blog-ol); position: absolute; left: 0; color: var(--kg-muted);
+    font-variant-numeric: tabular-nums; }
+  .blog-prose li > :is(ul, ol) { margin: 14px 0 0; }
+  .blog-prose li > :is(ul, ol) > li:last-child { padding-bottom: 0; }
+  .blog-prose hr { height: 0; border: 0; border-top: 1px solid var(--kg-rule); margin: 72px 0 40px; }
+  html #main-content.sx-page .blog-prose blockquote { margin: 40px 0; padding: 22px 0 24px; border: 0;
+    border-top: 1px solid var(--kg-rule); border-bottom: 1px solid var(--kg-rule); border-radius: 0; background: none;
+    color: var(--kg-ink); }
+  .blog-prose blockquote > :last-child { margin-bottom: 0; }
+  
+  html #main-content.sx-page .blog-prose code { font-family: var(--code); font-size: 0.88em; color: var(--kg-ink);
+    background: none; border: 0; border-radius: 0; padding: 0; }
+  .blog-prose p code, .blog-prose li code { overflow-wrap: break-word; }
+  html #main-content.sx-page .blog-prose pre { max-width: var(--wide); margin: 36px 0 40px; padding: 24px 0 26px;
+    background: none; border: 0; border-top: 1px solid var(--kg-rule); border-bottom: 1px solid var(--kg-rule);
+    border-radius: 0; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  
+  html #main-content.sx-page .blog-prose pre code { display: block; font-size: 14px; line-height: 1.7;
+    color: var(--kg-code); white-space: pre; word-break: normal; }
+  
+  .blog-prose pre .tok-k, .blog-prose pre .tok-o { color: var(--kg-ink); font-weight: 600; }
+  .blog-prose pre .tok-f, .blog-prose pre .tok-n, .blog-prose pre .tok-v { color: var(--kg-ink); }
+  .blog-prose pre .tok-s { color: var(--kg-copy); }
+  .blog-prose pre .tok-c { color: var(--kg-muted); font-style: normal; }
+  .blog-prose .blog-figure { max-width: none; margin: 56px 0 60px; }
+  .blog-figure :is(img, svg) { display: block; max-width: 100%; height: auto; }
+  .blog-figure figcaption { margin-top: 32px; max-width: var(--read); text-wrap: pretty; font-size: 15px; line-height: 1.5;
+    color: var(--kg-muted); }
+  .blog-prose .blog-embed { position: relative; max-width: none; margin: 56px 0; aspect-ratio: 16 / 9;
+    overflow: hidden; background: var(--kg-panel); }
+  .blog-embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  
+  .blog-prose .blog-table-wrap { max-width: var(--wide); margin: 36px 0 40px; overflow-x: auto;
+    -webkit-overflow-scrolling: touch; }
+  .blog-table { width: 100%; border-collapse: collapse; background: none; }
+  html #main-content.sx-page .blog-table :is(th, td) { padding: 17px 32px 19px 0; border: 0;
+    border-top: 1px solid var(--kg-rule); background: none; text-align: left; vertical-align: top;
+    font-family: var(--sans); font-size: 15px; line-height: 1.5; font-weight: 400; letter-spacing: 0;
+    text-transform: none; color: var(--kg-copy); }
+  html #main-content.sx-page .blog-table thead th { border-top: 0; font-weight: 500; color: var(--kg-ink); }
+  .blog-table tbody tr:last-child td { border-bottom: 1px solid var(--kg-rule) !important; }
+  .blog-article-foot { margin-top: 112px; }
+  html #main-content.sx-page .blog-article-foot .p2-btn-ghost { background: var(--kg-page); color: var(--kg-ink);
+    border-color: var(--kg-guide); }
+  html #main-content.sx-page .blog-article-foot .p2-btn-ghost:is(:hover, :focus-visible) {
+    background: #B8450D; border-color: #B8450D; color: #F2ECE0; }
+
+  
+  @media (max-width: 1000px) {
+    
+    .blog-byline { text-wrap: balance; }
+    .blog-byline time { white-space: nowrap; }
+    .blog-byline-sep::after { content: "\200B"; }
+  }
+  @media (max-width: 760px) {
+    
+    html #main-content.sx-page .blog-search input { font-size: 16px; }
+    html #main-content.sx-page .blog-index { padding-top: 32px; }
+    html #main-content.sx-page .blog-index .sx-head { gap: 18px; }
+    .blog-list { margin-top: 26px; }
+    html #main-content.sx-page .blog-row { column-gap: 4vw; padding: 22px 0 32px; }
+    html #main-content.sx-page .blog-row-title { font-size: clamp(18px, 4.4vw, 32px); overflow-wrap: anywhere; }
+    .blog-row-meta { padding-top: 0; font-size: clamp(11px, 3vw, 13px); gap: 2vw; flex-wrap: nowrap; }
+    html #main-content.sx-page .blog-row p { font-size: 13px; }
+    html #main-content.sx-page .blog-empty { padding: 22px 0 44px; }
+    .blog-article { padding: 120px 16px 88px; }
+    html #main-content.sx-page .blog-byline { margin-top: 26px; }
+    .blog-prose { margin-top: 56px; }
+    html #main-content.sx-page .blog-prose h2 { margin-top: 80px; margin-bottom: 24px; }
+    html #main-content.sx-page .blog-prose h3 { margin-top: 52px; }
+    .blog-prose ol > li { padding-left: 32px; }
+    
+    html #main-content.sx-page .blog-table :is(th, td) { min-width: 8.5em; padding-right: 24px; }
+    .blog-article-foot { margin-top: 72px; }
+    
+    .blog-figure { overflow-x: auto; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+    .blog-figure :is(img, svg) { width: auto; max-width: none; }
+    .blog-figure figcaption { position: sticky; left: 0; padding-right: 24px; }
+  }
+  
+  @property --blog-x-cue-l { syntax: '<length>'; inherits: false; initial-value: 0px; }
+  @property --blog-x-cue-r { syntax: '<length>'; inherits: false; initial-value: 0px; }
+  @keyframes blog-x-cue {
+    0% { --blog-x-cue-l: 0px; --blog-x-cue-r: 44px; }
+    8% { --blog-x-cue-l: 28px; }
+    92% { --blog-x-cue-r: 44px; }
+    100% { --blog-x-cue-l: 28px; --blog-x-cue-r: 0px; }
+  }
+  @media (max-width: 1000px) {
+    @supports (animation-timeline: scroll(self inline)) {
+      .blog-prose pre, .blog-table-wrap, .blog-figure {
+        animation: blog-x-cue linear both; animation-timeline: scroll(self inline);
+        -webkit-mask-image: linear-gradient(to right, transparent 0, #000 var(--blog-x-cue-l),
+          #000 calc(100% - var(--blog-x-cue-r)), transparent 100%);
+        mask-image: linear-gradient(to right, transparent 0, #000 var(--blog-x-cue-l),
+          #000 calc(100% - var(--blog-x-cue-r)), transparent 100%); }
+    }
+  }
+  
+</style>
+<link rel="stylesheet" href="/docs-cn/shannon/public/scenes/page.css?v=10">
+<link rel="stylesheet" href="/docs-cn/shannon/public/scenes/footer.css?v=21">
+<link rel="stylesheet" href="/docs-cn/shannon/public/scenes/menu.css?v=5">
+<link rel="stylesheet" href="/docs-cn/shannon/public/theme.css?v=4">
+<script src="/docs-cn/shannon/public/theme.js?v=5" nonce="tCB8cWDL0uog/DbZLVmzOd7S"></script>
+</head>
+<body>
+<a class="kg-skip-link" href="#main-content">跳到正文</a>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5V39ZK9V"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+
+<script nonce="tCB8cWDL0uog/DbZLVmzOd7S">
+(function () {
+  var bar = document.getElementById('announce-bar');
+  if (!bar) return;
+  var root = document.documentElement;
+  var KEY = 'kg-announce-dismissed';
+
+  function close() {
+    bar.remove();
+    root.style.setProperty('--banner-h', '0px');
+    root.classList.add('kg-banner-gone');
+  }
+
+  /* Runs inline, before the rest of the document parses, so a bar the reader
+     already dismissed never gets a frame on screen. */
+  var seen = false;
+  try { seen = localStorage.getItem(KEY) === '1'; } catch (e) {}
+  if (seen) { close(); return; }
+
+  function setH() { root.style.setProperty('--banner-h', bar.offsetHeight + 'px'); }
+  setH();
+  window.addEventListener('resize', setH, { passive: true });
+  window.addEventListener('load', setH);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(setH);
+
+  bar.querySelector('.announce-close').addEventListener('click', function () {
+    try { localStorage.setItem(KEY, '1'); } catch (e) {}
+    close();
+    document.querySelector('#main-nav .nav-logo')?.focus({ preventScroll: true });
+  });
+
+  /* The bar scrolls away with the page; flag when it has so the fixed chrome
+     can close the gap it was holding open. */
+  function onScroll() {
+    root.classList.toggle('kg-banner-gone', window.scrollY > bar.offsetHeight);
+  }
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+})();
+
+/* The outro's only remaining job is measuring where the wordmark's ink starts,
+   so the gradient can begin exactly there. The reveal itself is pure layout --
+   a pinned panel behind an opaque page -- and needs no scroll handler. */
+(function () {
+  var outro = document.getElementById('p2-outro');
+  if (!outro) return;
+  var mark = outro.querySelector('.p2-outro-mark');
+  if (!mark) return;
+
+  /* Geist sets its ink top 0.145em below the line box top (baseline at 0.855em
+     less a 0.710em cap rise), and the line box is what getBoundingClientRect
+     reports -- so the gradient would begin high by that much without it. */
+  function measure() {
+    var pr = outro.getBoundingClientRect();
+    var mr = mark.getBoundingClientRect();
+    if (!pr.height) return;
+    var fs = parseFloat(getComputedStyle(mark).fontSize) || 0;
+    var inkTop = (mr.top - pr.top) + 0.145 * fs;
+    outro.style.setProperty('--mark-ink-top',
+      Math.max(0, Math.min(100, inkTop / pr.height * 100)).toFixed(2) + '%');
+  }
+
+  measure();
+  window.addEventListener('resize', measure, { passive: true });
+  window.addEventListener('load', measure);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+})();
+</script>
+
+<nav id="main-nav">
+  <div class="nav-inner">
+    <div class="nav-left">
+      <a href="/docs-cn/shannon/" class="nav-logo"><img src="/docs-cn/shannon/public/keygraph-logo.svg?v=1" alt="Keygraph" width="109" height="26"></a>
+    </div>
+    <div class="nav-links">
+      <div class="nav-dropdown-wrap nav-mega" id="platform-dropdown">
+        <button class="nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false">平台<svg class="nav-chev" aria-hidden="true" viewBox="0 0 24 24"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><path d="M6 9L12 15L18 9"/></g></svg>
+        </button>
+        <div class="nav-dropdown nav-mega-panel nm">
+            <div class="nm-col">
+              <div class="nm-h">平台</div>
+              <a class="nm-i" href="/docs-cn/shannon/agentic-whitebox-pentester"><b>白盒渗透测试</b><span>先读你的代码，再对应用实施利用</span></a>
+              <a class="nm-i" href="/docs-cn/shannon/agentic-blackbox-pentester"><b>黑盒渗透测试</b><span>从外部攻击你的应用</span></a>
+              <a class="nm-i" href="/docs-cn/shannon/agentic-sast"><b>智能体 SAST</b><span>数据流发现项，含敏感信息</span></a>
+              <a class="nm-i" href="/docs-cn/shannon/sca"><b>SCA</b><span>显示你的代码会触达哪些 CVE</span></a>
+            </div>
+            <div class="nm-col">
+              <div class="nm-h">工具</div>
+              <a class="nm-i" href="/docs-cn/shannon/security-scanner"><b>安全扫描器</b><span>免费 React 与 Next.js 扫描（beta 中）</span></a>
+              <a class="nm-i" href="/docs-cn/shannon/cve-mcp"><b>CVE MCP Server</b><span>在你的 AI 助手里检查依赖</span></a>
+              <div class="nm-h">服务</div>
+              <a class="nm-i" href="/docs-cn/shannon/attestation"><b>出证服务</b><span>审计用签名渗透测试报告</span></a>
+            </div>
+            <a class="nm-oss" href="/docs-cn/shannon/open-source"><canvas aria-hidden="true"></canvas><b>Shannon 开源版</b><span>开源白盒 AI 渗透测试工具</span><span data-stars>GitHub 上 54k+ star</span></a>
+        </div>
+      </div>
+      <div class="nav-dropdown-wrap nav-mega" id="resources-dropdown">
+        <button class="nav-dropdown-trigger active" aria-haspopup="true" aria-expanded="false">资源<svg class="nav-chev" aria-hidden="true" viewBox="0 0 24 24"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><path d="M6 9L12 15L18 9"/></g></svg>
+        </button>
+        <div class="nav-dropdown nav-mega-panel nm">
+            <div class="nm-col">
+              <div class="nm-h">资源</div>
+              <a class="nm-i" href="/docs-cn/shannon/blog"><b>博客</b><span>工程与安全写作</span></a>
+              <a class="nm-i" href="/docs-cn/shannon/docs/"><b>Shannon 文档</b><span>安装、配置与运行</span></a>
+              <a class="nm-i" href="/docs-cn/shannon/shannon-benchmark"><b>Shannon 基准测试</b><span>Shannon 3.0 对阵 Aikido 与 XBOW</span></a>
+              <a class="nm-i" href="/docs-cn/shannon/integrations"><b>集成</b><span>源码托管、SSO、工单与 AI</span></a>
+            </div>
+            <div class="nm-col">
+              <div class="nm-h">对比</div>
+              <a class="nm-i" href="/docs-cn/shannon/keygraph-vs-xbow"><b>对比 XBOW</b><span>一次还能闭环的渗透测试</span></a>
+              <a class="nm-i" href="/docs-cn/shannon/keygraph-vs-semgrep"><b>对比 Semgrep</b><span>用漏洞利用取代模式规则</span></a>
+              <a class="nm-i" href="/docs-cn/shannon/keygraph-vs-github-advanced-security"><b>对比 GitHub Advanced Security</b><span>用已验证的漏洞利用取代告警</span></a>
+              <a class="nm-i" href="/docs-cn/shannon/keygraph-vs-sonarqube"><b>对比 SonarQube</b><span>SAST 规则 vs 已验证漏洞利用</span></a>
+            </div>
+        </div>
+      </div>
+      <div class="nav-dropdown-wrap nav-mega" id="company-dropdown">
+        <button class="nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false">公司<svg class="nav-chev" aria-hidden="true" viewBox="0 0 24 24"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><path d="M6 9L12 15L18 9"/></g></svg>
+        </button>
+        <div class="nav-dropdown nav-mega-panel nm">
+            <div class="nm-col">
+              <div class="nm-h">公司</div>
+              <a class="nm-i" href="/docs-cn/shannon/about"><b>关于 Keygraph</b><span>Shannon 背后的团队</span></a>
+              <a class="nm-i" href="/docs-cn/shannon/contact"><b>联系我们</b><span>销售、支持与技术演示</span></a>
+            </div>
+            <div class="nm-col nm-two">
+              <div class="nm-h">法律条款</div>
+              <a class="nm-i" href="/docs-cn/shannon/trust"><b>信任中心</b><span>所有安全文档集中一处</span></a>
+              <a class="nm-i" href="/docs-cn/shannon/code-security-posture"><b>代码安全态势</b><span>平台如何处理你的代码</span></a>
+              <a class="nm-i" href="/docs-cn/shannon/subprocessors"><b>子处理者</b><span>谁在处理你的数据</span></a>
+              <a class="nm-i" href="/docs-cn/shannon/terms"><b>服务条款</b><span>使用 Keygraph 的条款</span></a>
+              <a class="nm-i" href="/docs-cn/shannon/privacy"><b>隐私政策</b><span>我们如何收集和使用个人数据</span></a>
+              <a class="nm-i" href="/docs-cn/shannon/dpa"><b>数据处理协议（DPA）</b><span>我们的数据处理条款</span></a>
+            </div>
+        </div>
+      </div>
+      <a href="/docs-cn/shannon/pricing" data-page="pricing">定价</a>
+      <a href="/docs-cn/shannon/enterprise" data-page="enterprise">企业版</a>
+    </div>
+    <div class="nav-right">
+      <a href="https://login.keygraph.app/login" class="nav-login">登录</a>
+      <a href="https://cal.com/team/keygraph/keygraph-technical-demo" class="btn-primary" style="display:inline-block;text-decoration:none"><span class="nav-cta-top">预约技术演示</span><span class="nav-cta-scrolled">联系销售</span></a>
+      <button class="nav-hamburger" id="nav-hamburger" aria-label="打开菜单">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+<main id="main-content" tabindex="-1" class="p2-main sx-page">
+<div class="nav-mobile-menu" id="nav-mobile-menu">
+  <details name="kg-menu">
+    <summary>平台</summary>
+    <div class="nm-sub">
+      <div class="nm-g">
+        <div class="nm-h">平台</div>
+        <a href="/docs-cn/shannon/agentic-whitebox-pentester">白盒渗透测试</a>
+        <a href="/docs-cn/shannon/agentic-blackbox-pentester">黑盒渗透测试</a>
+        <a href="/docs-cn/shannon/agentic-sast">智能体 SAST</a>
+        <a href="/docs-cn/shannon/sca">SCA</a>
+      </div>
+      <div class="nm-g">
+        <div class="nm-h">工具</div>
+        <a href="/docs-cn/shannon/security-scanner">安全扫描器</a>
+        <a href="/docs-cn/shannon/cve-mcp">CVE MCP Server</a>
+        <div class="nm-h">服务</div>
+        <a href="/docs-cn/shannon/attestation">出证服务</a>
+        <div class="nm-h">开源</div>
+        <a href="/docs-cn/shannon/open-source">Shannon 开源版</a>
+      </div>
+    </div>
+  </details>
+  <details name="kg-menu">
+    <summary>资源</summary>
+    <div class="nm-sub">
+      <div class="nm-g">
+        <div class="nm-h">资源</div>
+        <a href="/docs-cn/shannon/blog">博客</a>
+        <a href="/docs-cn/shannon/docs/">Shannon 文档</a>
+        <a href="/docs-cn/shannon/shannon-benchmark">Shannon 基准测试</a>
+        <a href="/docs-cn/shannon/integrations">集成</a>
+      </div>
+      <div class="nm-g">
+        <div class="nm-h">对比</div>
+        <a href="/docs-cn/shannon/keygraph-vs-xbow">对比 XBOW</a>
+        <a href="/docs-cn/shannon/keygraph-vs-semgrep">对比 Semgrep</a>
+        <a href="/docs-cn/shannon/keygraph-vs-github-advanced-security">对比 GitHub Advanced Security</a>
+        <a href="/docs-cn/shannon/keygraph-vs-sonarqube">对比 SonarQube</a>
+      </div>
+    </div>
+  </details>
+  <details name="kg-menu">
+    <summary>公司</summary>
+    <div class="nm-sub">
+      <div class="nm-wide" style="--rows:1">
+        <div class="nm-h">公司</div>
+        <a href="/docs-cn/shannon/about">关于 Keygraph</a>
+        <a href="/docs-cn/shannon/contact">联系我们</a>
+      </div>
+      <div class="nm-wide" style="--rows:3">
+        <div class="nm-h">法律条款</div>
+        <a href="/docs-cn/shannon/trust">信任中心</a>
+        <a href="/docs-cn/shannon/code-security-posture">代码安全态势</a>
+        <a href="/docs-cn/shannon/subprocessors">子处理者</a>
+        <a href="/docs-cn/shannon/terms">服务条款</a>
+        <a href="/docs-cn/shannon/privacy">隐私政策</a>
+        <a href="/docs-cn/shannon/dpa">数据处理协议（DPA）</a>
+      </div>
+    </div>
+  </details>
+  <a class="nm-row" href="/docs-cn/shannon/pricing">定价</a>
+  <a class="nm-row" href="/docs-cn/shannon/enterprise">企业版</a>
+  <a class="nm-row" href="https://login.keygraph.app/login">登录</a>
+  <a href="https://cal.com/team/keygraph/keygraph-technical-demo" class="mobile-nav-cta">预约技术演示</a>
+</div>
+
+<article class="blog-article">
+  <header>
+    <h1 class="blog-post-title">用 Shannon 和你的 AI 订阅免费加固应用</h1>
+    <p class="blog-byline">作者：Keygraph 团队<span class="blog-byline-sep" aria-hidden="true">&middot;</span><time datetime="2026-11-11">2026 年 11 月 11 日</time><span class="blog-byline-sep" aria-hidden="true">&middot;</span>产品</p>
+  </header>
+  <div class="blog-prose">
+<p>你可以把 ChatGPT Plus 或 Pro 订阅与 Shannon 搭配起来测试你的应用。Shannon 是 Keygraph 的开源 AI 渗透测试工具，它利用这份模型访问能力读取你的代码、攻击一个测试部署，并报告它真正能利用（exploit）的问题。</p>
+<p><strong>Shannon 免费。使用受支持的订阅时，模型调用计入你套餐自带的用量。</strong>你无需购买渗透测试许可证，也无需单独设置一张单独计费的模型 API 密钥，就可以运行扫描。你的订阅限额以及运行测试环境的成本仍然照常生效。</p>
+<p>从你即将上线的功能入手：一个登录流程、一个文件上传，或一次关于“谁能读取某条记录”的改动。</p>
+<h2 id="give-the-model-a-way-to-test-your-app">给模型一条测试你应用的途径</h2>
+<p>Shannon 阅读源码，找出路由、输入和访问控制点，然后由它的智能体测试运行中的应用。当漏洞利用真正跑通时，疑似问题才成为渗透测试发现项。</p>
+<p>这款开源渗透测试工具覆盖注入、跨站脚本（XSS）、服务端请求伪造（SSRF），以及失效的认证与授权。你会得到一份附带证据的报告，供检查与复现。<a href="https://keygraph.io/docs/explanations/editions/">查看 Shannon 的覆盖面</a>。</p>
+<p>如果你的应用有登录，就给 Shannon 一个一次性的测试账号，以及它测试该账号可用功能所需的示例记录。</p>
+<h2 id="connect-the-subscription-you-already-have">接入你已有的订阅</h2>
+<p>Shannon 通过 Pi（负责处理其模型连接的智能体软件）支持 ChatGPT Plus 和 Pro。本文命令基于 Shannon 3.5.0。<a href="https://github.com/KeygraphHQ/shannon/blob/v3.5.0/docs/ai-providers.md#openai-codex-chatgpt-pluspro-subscription" target="_blank" rel="noopener noreferrer">订阅设置</a>。</p>
+<div class="blog-table-wrap"><table class="blog-table">
+<thead><tr><th>账户</th><th>Shannon 模型</th></tr></thead>
+<tbody>
+<tr><td>ChatGPT Plus 或 Pro</td><td><code class="blog-nb">openai-codex:gpt-6-sol</code></td></tr>
+</tbody>
+</table></div>
+<p><strong>2026 年 12 月 8 日更新</strong>——xAI 现已拒绝通过其 API 处理安全类工作负载。Grok 订阅不再能用于 Shannon 扫描。参见<a href="/docs-cn/shannon/docs/how-to/ai-providers/">受支持的提供方</a>。</p>
+<p>安装 <a href="https://pi.dev" target="_blank" rel="noopener noreferrer">Pi</a>，运行 <code class="blog-nb">pi</code>，输入 <code class="blog-nb">/login</code>，选择你的提供方并用订阅登录。Pi 会把你的登录信息保存在 <code class="blog-nb">~/.pi/agent/auth.json</code>。设置 <code class="blog-nb">SHANNON_USE_PI_AUTH=1</code> 后，Shannon 会复用该登录来访问你的订阅。对于 ChatGPT，请选择 <strong>Sign in with an account → OpenAI Codex</strong>（部分旧版本的 Pi 中称其为 <strong>OpenAI Codex (legacy)</strong>）。这里的 Shannon 3.5.0 说明使用的是 <code class="blog-nb">openai-codex</code> 提供方，而不是单独的 <code class="blog-nb">openai</code> 提供方（由 &quot;Sign in with ChatGPT&quot;，即“使用 ChatGPT 登录”提供）。</p>
+<p>在终端里选择 ChatGPT 模型。</p>
+<pre tabindex="0"><code class="language-bash"><span class="tok-k">export</span> SHANNON_USE_PI_AUTH=<span class="tok-n">1</span>
+<span class="tok-k">export</span> SHANNON_AI_MODEL=openai-codex:gpt-<span class="tok-n">6</span>-sol</code></pre>
+<p>请在导出这些变量的同一个终端里运行以下命令。</p>
+<p>ChatGPT 用户还需要所选模型要求的 cyber 访问权限。可以从 <a href="https://chatgpt.com/cyber" target="_blank" rel="noopener noreferrer">Daybreak 申请</a>开始。企业版用户可参考 <a href="https://learn.chatgpt.com/use-cases/getting-started-with-daybreak-blue" target="_blank" rel="noopener noreferrer">OpenAI 的工作区设置指南</a>。</p>
+<h2 id="choose-an-app-to-test">选择要测试的应用</h2>
+<p>选择一个你拥有或获授权测试、运行在预发环境、沙箱或本地开发环境中的 Web 应用或 API。可以复用现有环境。同时准备好已部署版本对应的源码仓库，让 Shannon 在测试运行中的应用时也能分析代码。</p>
+<p>你需要让 Docker 保持运行，并安装 <a href="https://github.com/earendil-works/pi/blob/v0.84.4/packages/coding-agent/package.json" target="_blank" rel="noopener noreferrer">Node.js 22.19 或更高版本</a>。确保目标 URL 可以从 Shannon 的 Docker 容器访问。本地应用请参阅<a href="https://github.com/KeygraphHQ/shannon/blob/v3.5.0/docs/platforms.md" target="_blank" rel="noopener noreferrer">平台与网络指南</a>。</p>
+<p>如果你的应用需要认证，请按照<a href="https://github.com/KeygraphHQ/shannon/blob/v3.5.0/docs/configuration.md" target="_blank" rel="noopener noreferrer">配置指南</a>提供测试账号凭据、登录步骤和登录成功校验。使用高权限测试账号（例如管理员），让 Shannon 能触达更多功能和 API 端点。权限受限的账号会限制它能测试的应用范围。</p>
+<p>使用一次性的测试账号与数据，并为想被测试的功能或权限补充示例记录。Shannon 会执行真实的漏洞利用，所以只测试你拥有或已获得明确评估授权的系统。不要对生产环境运行。</p>
+<p>不要把登录配置提交进 Git。请把 Pi 的 <code class="blog-nb">auth.json</code>、扫描日志和报告都当作敏感信息对待，在分享之前先脱敏其中的凭据与未公开的发现项。</p>
+<h2 id="check-access-then-start-the-scan">先检查访问，再启动扫描</h2>
+<p>仓库与配置路径可以是绝对路径，也可以是相对当前目录的路径。</p>
+<p>在你选择了订阅的那个终端里，用你的目标 URL 和路径运行模型与登录检查：</p>
+<pre tabindex="0"><code class="language-bash">npx @keygraph/shannon@<span class="tok-n">3.5</span>.<span class="tok-n">0</span> start -u <span class="tok-s">&quot;https://staging.example.com&quot;</span> -r <span class="tok-s">&quot;./my-app&quot;</span> --validate-model --follow
+npx @keygraph/shannon@<span class="tok-n">3.5</span>.<span class="tok-n">0</span> start -u <span class="tok-s">&quot;https://staging.example.com&quot;</span> -r <span class="tok-s">&quot;./my-app&quot;</span> -c <span class="tok-s">&quot;./shannon.yaml&quot;</span> --validate-auth --follow</code></pre>
+<p>这些检查会发出模型请求，让你在完整扫描之前就发现访问或登录问题。登录检查会登录真实的测试应用，并在渗透测试开始前停止。继续之前请确认认证校验已成功；它并不能证明账号具备预期角色，也不能证明授权检查已运行。<a href="https://github.com/KeygraphHQ/shannon/blob/v3.5.0/docs/ai-providers.md#validation" target="_blank" rel="noopener noreferrer">校验细节</a>。</p>
+<p>然后运行扫描：</p>
+<pre tabindex="0"><code class="language-bash">npx @keygraph/shannon@<span class="tok-n">3.5</span>.<span class="tok-n">0</span> start \
+  -u <span class="tok-s">&quot;https://staging.example.com&quot;</span> \
+  -r <span class="tok-s">&quot;./my-app&quot;</span> \
+  -c <span class="tok-s">&quot;./shannon.yaml&quot;</span> \
+  --follow</code></pre>
+<p>打开 <code>Security-Assessment-Report.md</code> or <code>Security-Assessment-Report.pdf</code>（位于 Shannon 显示的报告位置中）。<a href="https://keygraph.io/docs/how-to/workspaces/">工作区行为</a>。</p>
+<h2 id="turn-the-findings-into-fixes">把发现项变成修复</h2>
+<p>改代码之前先读漏洞利用证据。在测试部署上复现问题，做一次聚焦的修复，然后再测一遍。把失败的请求和预期行为交给编码智能体，它可以帮你打补丁。</p>
+<p>用最终报告审阅发现项与漏洞利用证据。想了解扫描过程中更详细的经过，可以阅读 <code class="blog-nb">.shannon/workflow.log</code>（位于扫描的工作区内）。<a href="https://github.com/KeygraphHQ/shannon/blob/v3.5.0/docs/development.md#output-and-results" target="_blank" rel="noopener noreferrer">输出位置</a>。</p>
+<h2 id="when-your-team-needs-continuous-checks">当团队需要持续检查时</h2>
+<p>Shannon 让开发者能够运行渗透测试并依据报告开展工作。当这项工作铺开到多个仓库时，<a href="https://keygraph.io/docs/explanations/keygraph-platform/">Shannon Pro 与企业版</a>会提供共享的发现项历史、负责人、修复 PR 与修复验证，并增加依赖与敏感信息扫描。</p>
+<p>完整的模型、登录与范围配置请参阅 Shannon 的<a href="https://github.com/KeygraphHQ/shannon/blob/v3.5.0/docs/ai-providers.md" target="_blank" rel="noopener noreferrer">提供方指南</a>和<a href="https://github.com/KeygraphHQ/shannon/blob/v3.5.0/docs/configuration.md" target="_blank" rel="noopener noreferrer">配置指南</a>。</p>
+  </div>
+  <div class="blog-article-foot">
+    <a class="p2-btn p2-btn-ghost" href="/docs-cn/shannon/blog"><span aria-hidden="true">&larr;</span> 全部文章</a>
+  </div>
+</article>
+
+</main>
+<footer>
+  <div class="kf kf-full">
+    <div class="kf-in">
+      <div class="kf-links">
+      <div class="kf-list">
+        <div class="footer-col-title">平台</div>
+        <a href="/docs-cn/shannon/agentic-whitebox-pentester" class="footer-link">白盒渗透测试</a>
+        <a href="/docs-cn/shannon/agentic-blackbox-pentester" class="footer-link">黑盒渗透测试</a>
+        <a href="/docs-cn/shannon/agentic-sast" class="footer-link">智能体 SAST</a>
+        <a href="/docs-cn/shannon/sca" class="footer-link">SCA</a>
+      </div>
+      <div class="kf-list">
+        <div class="footer-col-title">方案</div>
+        <a href="/docs-cn/shannon/pricing" class="footer-link">定价</a>
+        <a href="/docs-cn/shannon/enterprise" class="footer-link">企业版</a>
+        <a href="/docs-cn/shannon/attestation" class="footer-link">出证服务</a>
+        <a href="/docs-cn/shannon/community-program" class="footer-link">社区计划</a>
+      </div>
+      <div class="kf-list">
+        <div class="footer-col-title">工具</div>
+        <a href="/docs-cn/shannon/open-source" class="footer-link">Shannon 开源版</a>
+        <a href="/docs-cn/shannon/security-scanner" class="footer-link">安全扫描器</a>
+        <a href="/docs-cn/shannon/cve-mcp" class="footer-link">CVE MCP Server</a>
+      </div>
+      <div class="kf-list">
+        <div class="footer-col-title">资源</div>
+        <a href="/docs-cn/shannon/docs/" class="footer-link">Shannon 文档</a>
+        <a href="/docs-cn/shannon/integrations" class="footer-link">集成</a>
+        <a href="/docs-cn/shannon/shannon-benchmark" class="footer-link">Shannon 基准测试</a>
+        <a href="/docs-cn/shannon/blog" class="footer-link">博客</a>
+      </div>
+      <div class="kf-list">
+        <div class="footer-col-title">对比</div>
+        <a href="/docs-cn/shannon/keygraph-vs-github-advanced-security" class="footer-link">对比 GitHub Advanced Security</a>
+        <a href="/docs-cn/shannon/keygraph-vs-semgrep" class="footer-link">对比 Semgrep</a>
+        <a href="/docs-cn/shannon/keygraph-vs-sonarqube" class="footer-link">对比 SonarQube</a>
+        <a href="/docs-cn/shannon/keygraph-vs-xbow" class="footer-link">对比 XBOW</a>
+      </div>
+      <div class="kf-list">
+        <div class="footer-col-title">公司</div>
+        <a href="/docs-cn/shannon/about" class="footer-link">关于 Keygraph</a>
+        <a href="/docs-cn/shannon/contact" class="footer-link">联系我们</a>
+      </div>
+      </div>
+      <div class="kf-brand">
+        <a href="/docs-cn/shannon/"><img src="/docs-cn/shannon/public/keygraph-logo.svg?v=1" alt="Keygraph" width="150" height="35" loading="lazy"></a>
+        <p>持续智能体渗透测试</p>
+        <p>&copy; 2026 Keygraph, Inc. 保留所有权利。</p>
+      </div>
+      <div class="kf-side">
+        <div class="footer-socials">
+          <a href="https://www.linkedin.com/company/keygraph/" aria-label="LinkedIn">
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><mask id="kgi-linkedin-ft" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><path d="M-2 -2H26V26H-2Z" fill="#fff" stroke="none"/><path d="M5.5 9.75H8.5V18.5H5.5Z" fill="#000" stroke="none"/><circle cx="7" cy="6.8" r="1.8" fill="#000" stroke="none"/><path d="M11 9.75H13.75V11.25Q14.75 9.5 16.25 9.5Q19 9.5 19 13V18.5H16V13.75Q16 12 15 12Q14 12 14 13.75V18.5H11Z" fill="#000" stroke="none"/></mask><g mask="url(#kgi-linkedin-ft)"><path d="M2 2H22V22H2Z" fill="currentColor" stroke="none"/></g></g></svg>
+          </a>
+          <a href="mailto:support@keygraph.io" aria-label="Email">
+            <svg width="16" height="16" viewBox="0 0 24 24"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><path d="M2 5L12 13L22 5Z" fill="currentColor" stroke="none"/><path d="M2 5H22V19H2ZM2 5L12 13L22 5"/></g></svg>
+          </a>
+          <a href="https://github.com/KeygraphHQ/shannon" aria-label="GitHub">
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><mask id="kgi-github-ft" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><path d="M-2 -2H26V26H-2Z" fill="#fff" stroke="none"/><path d="M6.5 5Q8.75 5.1 10 6.5Q12 6.1 14 6.5Q15.25 5.1 17.5 5Q18.1 6.8 17.6 8.2Q18.9 9.6 18.8 11.4Q18.5 15.6 14.2 16Q15 16.9 15 18.5V24H9V18.5Q9 16.9 9.8 16Q5.5 15.6 5.2 11.4Q5.1 9.6 6.4 8.2Q5.9 6.8 6.5 5Z" fill="#000" stroke="none"/><path d="M9.5 19.4Q6.9 19.9 6.1 18.2Q5.5 16.9 4.4 16.6" stroke="#000"/></mask><g mask="url(#kgi-github-ft)"><circle cx="12" cy="12" r="9.3" fill="currentColor"/></g></g></svg>
+          </a>
+          <a href="https://www.youtube.com/@KeygraphHQ" aria-label="YouTube">
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><mask id="kgi-youtube-ft" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><path d="M-2 -2H26V26H-2Z" fill="#fff" stroke="none"/><path d="M9.75 8.25L16 12L9.75 15.75Z" fill="#000" stroke="none"/></mask><g mask="url(#kgi-youtube-ft)"><path d="M1.5 5H22.5V19H1.5Z" fill="currentColor" stroke="none"/></g></g></svg>
+          </a>
+          <a href="https://discord.gg/keygraph-community" aria-label="Discord">
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><mask id="kgi-discord-ft" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><path d="M-2 -2H26V26H-2Z" fill="#fff" stroke="none"/><circle cx="8.6" cy="12" r="1.9" fill="#000" stroke="none"/><circle cx="15.4" cy="12" r="1.9" fill="#000" stroke="none"/></mask><g mask="url(#kgi-discord-ft)"><path d="M9.25 4Q6.6 4.4 4.4 5.5Q1.2 11 2 17.4Q4.5 19.5 7.2 20L8.6 17.7Q12 18.6 15.4 17.7L16.8 20Q19.5 19.5 22 17.4Q22.8 11 19.6 5.5Q17.4 4.4 14.75 4L14 5.5Q12 5.2 10 5.5Z" fill="currentColor" stroke="none"/></g></g></svg>
+          </a>
+          <a href="https://x.com/KeygraphHQ" aria-label="X">
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><path d="M3.5 3.25H8L20.5 20.75H16ZM19.5 2.75L13.35 10.1M10.65 13.9L4.5 21.25"/></g></svg>
+          </a>
+        </div>
+        <div class="kf-line">
+          <a href="/docs-cn/shannon/trust" class="footer-link">信任中心</a>
+          <a href="/docs-cn/shannon/code-security-posture" class="footer-link">代码安全态势</a>
+          <a href="/docs-cn/shannon/subprocessors" class="footer-link">子处理者</a>
+          <a href="/docs-cn/shannon/terms" class="footer-link">服务条款</a>
+          <a href="/docs-cn/shannon/privacy" class="footer-link">隐私政策</a>
+          <a href="/docs-cn/shannon/dpa" class="footer-link">数据处理协议（DPA）</a>
+          <a href="/docs-cn/shannon/privacy" class="footer-link" data-cc="show-preferencesModal">Cookie 设置</a>
+        </div>
+      </div>
+    </div>
+    
+    <div class="kf-shannon" aria-hidden="true"><canvas class="kh-canvas"></canvas></div>
+  </div>
+</footer>
+
+<script nonce="tCB8cWDL0uog/DbZLVmzOd7S">
+/* The header stays in full at the top of the page at every scroll position. */
+(function () {
+  var nav = document.getElementById('main-nav');
+  if (!nav) return;
+  var logo = nav.querySelector('.nav-logo');
+  var plate = document.querySelector('.p2-hero-plate');
+  function onScroll() {
+    /* Whether the wordmark is currently overlapping the hero plate. Measured
+       from the two boxes rather than a scroll threshold, so it stays correct
+       as the plate's height changes with the viewport. */
+    if (logo && plate) {
+      var l = logo.getBoundingClientRect(), p = plate.getBoundingClientRect();
+      nav.classList.toggle('is-over-hero', l.bottom > p.top && l.top < p.bottom);
+    }
+  }
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+})();
+
+/* Outro fade. Progress is measured from the panel's own position rather than a
+   page-scroll threshold, so it behaves the same however tall the page above it
+   ends up being. */
+(function () {
+  var outro = document.getElementById('p2-outro');
+  if (!outro) return;
+  var mark = outro.querySelector('.p2-outro-mark');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var queued = false;
+
+  /* Where the letterforms actually start, as a percentage of the panel. Geist
+     sets its ink top 0.145em below the line box top (baseline at 0.855em less
+     a 0.710em cap rise), and the line box is what getBoundingClientRect
+     reports -- so the gradient would begin high by that much without it. */
+  function measure() {
+    if (!mark) return;
+    var pr = outro.getBoundingClientRect();
+    var mr = mark.getBoundingClientRect();
+    if (!pr.height) return;
+    var fs = parseFloat(getComputedStyle(mark).fontSize) || 0;
+    var inkTop = (mr.top - pr.top) + 0.145 * fs;
+    outro.style.setProperty('--mark-ink-top',
+      Math.max(0, Math.min(100, inkTop / pr.height * 100)).toFixed(2) + '%');
+  }
+  function apply() {
+    queued = false;
+    if (reduce.matches) return;
+    var r = outro.getBoundingClientRect();
+    /* 0 while the panel's top is still a full viewport away, 1 by the time it
+       has risen through 70% of the viewport. */
+    var span = window.innerHeight * 0.7;
+    var p = 1 - (r.top - window.innerHeight * 0.3) / span;
+    outro.style.setProperty('--outro', Math.max(0, Math.min(1, p)).toFixed(3));
+  }
+  function onScroll() {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(apply);
+  }
+  measure();
+  apply();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', function () { measure(); onScroll(); }, { passive: true });
+  window.addEventListener('load', measure);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+})();
+
+// Mobile nav hamburger
+(function() {
+  var hamburger = document.getElementById('nav-hamburger');
+  var menu = document.getElementById('nav-mobile-menu');
+  if (hamburger && menu) {
+    hamburger.addEventListener('click', function(e) {
+      e.stopPropagation();
+      hamburger.classList.toggle('open');
+      menu.classList.toggle('open');
+    });
+    document.addEventListener('click', function(e) {
+      if (!hamburger.contains(e.target) && !menu.contains(e.target)) {
+        hamburger.classList.remove('open');
+        menu.classList.remove('open');
+      }
+    });
+  }
+})();
+</script>
+<script defer src="/docs-cn/shannon/public/nav-morph.js?v=4" nonce="tCB8cWDL0uog/DbZLVmzOd7S"></script>
+<script defer src="/docs-cn/shannon/public/plain-chat.js?v=12" nonce="tCB8cWDL0uog/DbZLVmzOd7S"></script>
+<script defer src="/docs-cn/shannon/public/scenes/core.js?v=12" nonce="tCB8cWDL0uog/DbZLVmzOd7S"></script>
+<script defer src="/docs-cn/shannon/public/scenes/footer.js?v=7" nonce="tCB8cWDL0uog/DbZLVmzOd7S"></script>
+<script defer src="/docs-cn/shannon/public/scenes/fold.js?v=2" nonce="tCB8cWDL0uog/DbZLVmzOd7S"></script>
+<script defer src="/docs-cn/shannon/public/scenes/menu.js?v=5" nonce="tCB8cWDL0uog/DbZLVmzOd7S"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" nonce="tCB8cWDL0uog/DbZLVmzOd7S" data-cf-beacon='{"version":"2024.11.0","token":"b19c53e784cc40d2bdee6b6b412b14cd","spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

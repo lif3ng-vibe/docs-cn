@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+
+<script nonce="nRVzGZLRbjVWkE1fMFnkbOIw">
+(function(){
+  if (window.__kgEmbed) return;
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){window.dataLayer.push(arguments);}
+  gtag('consent', 'default', {
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    analytics_storage: 'denied',
+    functionality_storage: 'granted',
+    security_storage: 'granted',
+    wait_for_update: 500
+  });
+})();
+</script>
+
+<script nonce="nRVzGZLRbjVWkE1fMFnkbOIw">
+window.dataLayer = window.dataLayer || [];
+window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+(function() {
+  var loaded = false;
+  function loadGTM() {
+    if (loaded) return; loaded = true;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-5V39ZK9V';
+    document.head.appendChild(s);
+  }
+  var schedule = function() {
+    (window.requestIdleCallback || function(cb){ setTimeout(cb, 1500); })(loadGTM, {timeout: 3000});
+  };
+  if (document.readyState === 'complete') schedule();
+  else window.addEventListener('load', schedule);
+})();
+</script>
+
+
+<link rel="stylesheet" href="/docs-cn/shannon/public/vendor/cookieconsent/cookieconsent.css">
+<link rel="stylesheet" href="/docs-cn/shannon/public/cookie-consent.css?v=4">
+<script defer src="/docs-cn/shannon/public/vendor/cookieconsent/cookieconsent.umd.js" nonce="nRVzGZLRbjVWkE1fMFnkbOIw"></script>
+<script defer src="/docs-cn/shannon/public/cookie-consent.js?v=3" nonce="nRVzGZLRbjVWkE1fMFnkbOIw"></script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Keygraph 对比 XBOW（汉化版）| Keygraph</title>
+<meta name="description" content="XBOW 证明了自主进攻可行。Keygraph 在你自己的密钥上自托管运行经漏洞利用验证的渗透测试，能复测已部署的修复，并增加 SAST、SCA 与敏感信息扫描。" />
+<link rel="canonical" href="https://keygraph.io/keygraph-vs-xbow" />
+<meta name="robots" content="index, follow" />
+<meta property="og:title" content="Keygraph 对比 XBOW（汉化版）| Keygraph" />
+<meta property="og:description" content="XBOW 证明了自主进攻可行。Keygraph 在你自己的密钥上自托管运行经漏洞利用验证的渗透测试，能复测已部署的修复，并增加 SAST、SCA 与敏感信息扫描。" />
+<meta property="og:url" content="https://keygraph.io/keygraph-vs-xbow" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Keygraph" />
+<meta property="og:image" content="https://keygraph.io/public/og-image.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Keygraph 对比 XBOW（汉化版）| Keygraph" />
+<meta name="twitter:description" content="XBOW 证明了自主进攻可行。Keygraph 在你自己的密钥上自托管运行经漏洞利用验证的渗透测试，能复测已部署的修复，并增加 SAST、SCA 与敏感信息扫描。" />
+<meta name="twitter:image" content="https://keygraph.io/public/og-image.png" />
+<script type="application/ld+json" nonce="nRVzGZLRbjVWkE1fMFnkbOIw">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://keygraph.io/#organization",
+      "name": "Keygraph",
+      "legalName": "Keygraph, Inc.",
+      "url": "https://keygraph.io",
+      "description": "Continuous agentic pentesting platform for the enterprise.",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://keygraph.io/public/keygraph-wordmark.png",
+        "width": 1200,
+        "height": 300
+      },
+      "sameAs": [
+        "https://github.com/KeygraphHQ"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://keygraph.io"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Keygraph vs XBOW",
+          "item": "https://keygraph.io/keygraph-vs-xbow"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is Keygraph just another XBOW?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "They share a conviction (only proven, exploitable findings should ship) and both run autonomous penetration tests that identify vulnerabilities and validate them by exploitation. The difference is shape and control. XBOW is autonomous blackbox offense, delivered as a hosted service. Keygraph adds a whitebox pentester that reads your source, correlates static and dynamic findings, runs the rest of the AppSec suite, deploys inside your perimeter with BYOK, and is open-core."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does XBOW analyze source code (whitebox)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "As of September 18, 2026, XBOW is blackbox by default: it can take uploaded source code as context to refine its attacks, but it does not market source-side SAST/SCA/secrets scanning or standalone whitebox analysis. Keygraph runs both whitebox (source-aware) and blackbox (zero-code) modes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I run it in my own environment, on my own keys?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Shannon Enterprise runs in your cloud or data center. Model requests go to the endpoint you choose. Shannon OSS and Enterprise can run offline after setup with a local model. Enterprise installs and upgrades need access to the Keygraph registry."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is either one open source?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Shannon Pro and Enterprise are built on Shannon OSS, our open-source AI pentester, released under AGPL-3.0 with 54k+ GitHub stars. You can read and run it before buying. XBOW is proprietary."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is Keygraph priced compared to XBOW?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "XBOW no longer publishes list prices. Its pricing page describes usage-based pricing that is scoped to your environment and sold by quote, and XBOW retired its per-test Lightspeed offer ($4,000 Plus, $8,000 Premium) in July 2026 (xbow.com/pricing, checked September 18, 2026). Keygraph is priced per active developer, with current rates on the pricing page and unlimited scans on your own model keys, and its open-source engine, Shannon, is free under AGPL-3.0."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="icon" href="public/favicon-k.ico?v=3" type="image/x-icon" sizes="16x16 32x32 48x48">
+<link rel="icon" href="public/favicon-k.svg?v=3" type="image/svg+xml" sizes="any">
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#121110" />
+<link rel="apple-touch-icon" href="public/web-app-manifest-512x512.png?v=5" />
+<link rel="manifest" href="public/site.webmanifest?v=5" />
+<link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+<link rel="preconnect" href="https://use.typekit.net" crossorigin>
+
+<link rel="stylesheet" href="https://use.typekit.net/myc4max.css">
+<link rel="stylesheet" href="/docs-cn/shannon/public/site.css?v=1">
+<style>
+  html { overflow-x: hidden; }
+  h1 { font-family: var(--sans); font-size: clamp(30px, 3.75vw, 48px); letter-spacing: -0.025em; line-height: 1.06; font-weight: 700; margin: 0 0 26px; max-width: 1060px; }
+  h1 em { font-style: normal; font-weight: inherit; color: var(--text-tri); text-decoration: none; }
+  .flow-chart-animated, .flow-chart-animated * {
+    opacity: 1 !important;
+    animation: none !important;
+    transition: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+
+  .d0 { animation-delay: 0s !important; }
+  .d1 { animation-delay: 0.15s !important; }
+  .d2 { animation-delay: 0.3s !important; }
+  footer .nav-logo { color: var(--text); }
+  .footer-link:hover { color: var(--text); }
+  html { background: var(--bg); }
+  body { min-height: 100vh !important; display: flex !important; flex-direction: column !important; }
+  body > footer { margin-top: auto !important; }
+  .footer-socials a:hover { color: var(--text); }
+
+  @media (max-width: 640px) {
+    nav { padding: 0; }
+    footer { padding: 48px 0 20px; }
+  }
+  main.cf-dark {
+    position: relative; isolation: isolate; background: var(--ground);
+    --bg: var(--ground); --bg-alt: var(--panel); --paper: var(--panel); --white: var(--ramp-11);
+    --ink: var(--ramp-10); --text: var(--ramp-10); --text-sec: var(--ramp-7); --text-tri: var(--ramp-6);
+    --border: var(--hud-line); --border-lt: var(--hud-hair); --accent: var(--yellow);
+    color: var(--text);
+  }
+  main.cf-dark::before {
+    content: ""; position: absolute; inset: 0; z-index: -2; pointer-events: none;
+    left: 50%; transform: translateX(-50%); width: 100vw;
+    background-image: radial-gradient(var(--hud-hair) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+  main.cf-dark::after {
+    content: ""; position: absolute; z-index: -1; pointer-events: none;
+    top: 0; bottom: 0; left: 50%; transform: translateX(-50%);
+    width: min(calc(var(--container) + 2px), 100%);
+    border-left: 1px solid var(--hud-hair);
+    border-right: 1px solid var(--hud-hair);
+  }
+  @media (max-width: 1300px) { main.cf-dark::after { display: none; } }
+  main.cf-dark > .nav-mobile-menu {
+    --bg: var(--ground); --bg-alt: var(--panel); --paper: var(--panel); --white: var(--ramp-11);
+    --ink: var(--ramp-10); --text: var(--ramp-10); --text-sec: var(--ramp-7); --text-tri: var(--ramp-6);
+    --border: var(--hud-line); --border-lt: var(--hud-hair); --accent: var(--yellow);
+    color: var(--text);
+  }
+  main.cf-dark .btn-primary {
+    background: var(--st-orange); border-color: var(--st-orange);
+    color: var(--ink-deep); box-shadow: none;
+  }
+  main.cf-dark .btn-primary:hover {
+    background: var(--yellow); border-color: var(--yellow); color: var(--ink-deep);
+  }
+  main.cf-dark ~ footer {
+    position: relative; background: var(--ground);
+    --bg: var(--ground); --bg-alt: var(--panel); --paper: var(--panel); --white: var(--ramp-11);
+    --ink: var(--ramp-10); --text: var(--ramp-10); --text-sec: var(--ramp-7); --text-tri: var(--ramp-6);
+    --border: var(--hud-line); --border-lt: var(--hud-hair); --accent: var(--yellow);
+    color: var(--text);
+  }
+  main.cf-dark [style*="background:var(--white)"] { background: var(--bg-alt) !important; }
+</style>
+
+<style>
+  :root { --cmp-pos: var(--accent-text); }
+  .kg-skip-link { background: var(--btn-bg); color: var(--btn-ink); }
+  #main-content code { font-family: var(--code); font-size: 0.9em; background: var(--paper); border: 1px solid var(--hud-line); border-radius: var(--radius-sm); padding: 1px 5px; color: var(--text); }
+  @media (max-width: 980px) { html, body { overflow-x: hidden; max-width: 100vw; } }
+  @media (min-width: 761px) { main#main-content.cf-dark::after { display: block; } }
+  .kgx-body :is(i, em) { font-style: normal; }
+  .p2-hero-plate { position: absolute; inset: 84px var(--gutter) 26px; z-index: 0;
+    border-radius: 26px; overflow: hidden; pointer-events: none; }
+  .p2-cta-row { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+  @media (max-width: 760px) { .p2-plate h2 br { display: none; } }
+  .p2-cells { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 1px solid var(--hud-hair); border-left: 1px solid var(--hud-hair); }
+  .p2-final { padding: 0 0 26px; }
+  .p2-plate { position: relative; overflow: hidden; border-radius: 26px; margin: 0 var(--gutter);
+    padding: 92px var(--gutter) 96px; text-align: center; }
+  .p2-plate > * { position: relative; z-index: 1; }
+  .p2-plate h2 { font-family: var(--sans); font-size: clamp(30px, 4.2vw, 52px); font-weight: 700;
+    letter-spacing: -0.03em; line-height: 1.05; margin: 0 auto 18px; max-width: 880px; }
+  .p2-plate p { font-size: 17px; line-height: 1.55; margin: 0 auto 32px; max-width: 560px; }
+  @media (max-width: 700px) {
+    .p2-hero-plate { inset: 76px var(--gutter) 18px; border-radius: 20px; }
+    .p2-final { padding-bottom: 18px; }
+    .p2-plate { padding: 64px var(--gutter) 68px; border-radius: 20px; }
+  }
+  .kgx-card:hover .cp-art :is(.ca-tile.ca-acc, .ca-pill.ca-acc, .ca-zone.ca-acc, .ca-win.ca-acc) {
+    stroke: var(--yellow); }
+  .kgx-card:hover .cp-art :is(.ca-m.ca-acc, .ca-t.ca-acc, .ca-h.ca-acc) { fill: var(--accent-text); }
+  .kgx-ag .cp-art :is(.ca-ok, .ca-ok-ic, .ca-no, .ca-no-x, .ca-head) { transform-box: fill-box;
+    transform-origin: center; }
+  .kgx-card:hover .cp-art :is(.ca-ok, .ca-ok-ic) { animation: ca-pop 0.6s cubic-bezier(0.3, 1.6, 0.4, 1) 0.1s both; }
+  .kgx-card:hover .cp-art :is(.ca-no, .ca-no-x) { animation: ca-shake 0.55s ease-in-out 0.1s both; }
+  @keyframes ca-pop { 0% { transform: scale(1); } 45% { transform: scale(1.32); } 100% { transform: scale(1); } }
+  @keyframes ca-shake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-3px); }
+    40% { transform: translateX(3px); } 60% { transform: translateX(-2px); } 80% { transform: translateX(2px); } }
+  @media (prefers-reduced-motion: reduce) {
+    .kgx-card:hover .cp-art :is(.ca-ok, .ca-ok-ic, .ca-no, .ca-no-x, .ca-head) { animation: none; } }
+  @media (max-width: 600px) {
+    .p2-plate h2 { font-size: clamp(26px, 6.9vw, 28px); }
+  }
+  @media (max-width: 700px) {
+    .kgx-body > .p2-section:has(> .kgx-spec-frame) { display: flex; flex-direction: column; }
+  }
+  @media (max-width: 700px) {
+    html #main-content :is(.kgx-link-cells, .p2-cells-3.kgx-prose-cells) {
+      grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    html #main-content :is(.kgx-link-cells, .p2-cells-3.kgx-prose-cells) > .p2-cell {
+      padding: 22px 16px 26px; }
+    html #main-content :is(.kgx-link-cells, .p2-cells-3.kgx-prose-cells) > .p2-cell h3 { font-size: 15px; }
+    html #main-content :is(.kgx-link-cells, .p2-cells-3.kgx-prose-cells) > .p2-cell p { font-size: 13px; }
+    html #main-content :is(.kgx-link-cells, .p2-cells-3.kgx-prose-cells) > .p2-cell .p2-cell-icon {
+      margin-bottom: 12px; }
+    html #main-content :is(.kgx-link-cells, .p2-cells-3.kgx-prose-cells) > .p2-cell::after { display: none; }
+    html #main-content :is(.kgx-link-cells, .p2-cells-3.kgx-prose-cells) > .p2-cell:nth-child(2n)::after { display: block; }
+    html #main-content :is(.kgx-link-cells, .p2-cells-3.kgx-prose-cells) > .p2-cell:last-of-type:nth-child(odd) {
+      grid-column: 1 / -1; }
+    html #main-content :is(.kgx-link-cells, .p2-cells-3.kgx-prose-cells) > .p2-cell:last-of-type:nth-child(odd)::after {
+      display: block; }
+    html #main-content :is(.kgx-link-cells, .p2-cells-3.kgx-prose-cells)::after {
+      background:
+      linear-gradient(var(--hud-mark), var(--hud-mark)) left 4px / 11px 2px no-repeat,
+      linear-gradient(var(--hud-mark), var(--hud-mark)) left 4px top 0 / 2px 11px no-repeat,
+      linear-gradient(var(--hud-mark), var(--hud-mark)) 50% 4px / 11px 2px no-repeat,
+      linear-gradient(var(--hud-mark), var(--hud-mark)) 50% 0 / 2px 11px no-repeat,
+      linear-gradient(var(--hud-mark), var(--hud-mark)) right 4px / 11px 2px no-repeat,
+      linear-gradient(var(--hud-mark), var(--hud-mark)) right 4px top 0 / 2px 11px no-repeat; } }
+</style>
+
+<link rel="stylesheet" href="/docs-cn/shannon/public/hero-ideas.css?v=23">
+<link rel="stylesheet" href="/docs-cn/shannon/public/scenes/keygraph-vs-xbow.css?v=9">
+<link rel="stylesheet" href="/docs-cn/shannon/public/scenes/art.css?v=3">
+<link rel="stylesheet" href="/docs-cn/shannon/public/scenes/page.css?v=10"><link rel="stylesheet" href="/docs-cn/shannon/public/scenes/page-keygraph-vs-xbow.css?v=8">
+<link rel="stylesheet" href="/docs-cn/shannon/public/scenes/footer.css?v=21">
+<link rel="stylesheet" href="/docs-cn/shannon/public/scenes/menu.css?v=5">
+<link rel="stylesheet" href="/docs-cn/shannon/public/theme.css?v=4">
+<script src="/docs-cn/shannon/public/theme.js?v=5" nonce="nRVzGZLRbjVWkE1fMFnkbOIw"></script>
+</head>
+<body>
+<a class="kg-skip-link" href="#main-content">跳到正文</a>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5V39ZK9V"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+
+<script nonce="nRVzGZLRbjVWkE1fMFnkbOIw">
+(function () {
+  var bar = document.getElementById('announce-bar');
+  if (!bar) return;
+  var root = document.documentElement;
+  var KEY = 'kg-announce-dismissed';
+
+  function close() {
+    bar.remove();
+    root.style.setProperty('--banner-h', '0px');
+    root.classList.add('kg-banner-gone');
+  }
+
+  /* Runs inline, before the rest of the document parses, so a bar the reader
+     already dismissed never gets a frame on screen. */
+  var seen = false;
+  try { seen = localStorage.getItem(KEY) === '1'; } catch (e) {}
+  if (seen) { close(); return; }
+
+  function setH() { root.style.setProperty('--banner-h', bar.offsetHeight + 'px'); }
+  setH();
+  window.addEventListener('resize', setH, { passive: true });
+  window.addEventListener('load', setH);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(setH);
+
+  bar.querySelector('.announce-close').addEventListener('click', function () {
+    try { localStorage.setItem(KEY, '1'); } catch (e) {}
+    close();
+    document.querySelector('#main-nav .nav-logo')?.focus({ preventScroll: true });
+  });
+
+  /* The bar scrolls away with the page; flag when it has so the fixed chrome
+     can close the gap it was holding open. */
+  function onScroll() {
+    root.classList.toggle('kg-banner-gone', window.scrollY > bar.offsetHeight);
+  }
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+})();
+
+/* The outro's only remaining job is measuring where the wordmark's ink starts,
+   so the gradient can begin exactly there. The reveal itself is pure layout --
+   a pinned panel behind an opaque page -- and needs no scroll handler. */
+(function () {
+  var outro = document.getElementById('p2-outro');
+  if (!outro) return;
+  var mark = outro.querySelector('.p2-outro-mark');
+  if (!mark) return;
+
+  /* Geist sets its ink top 0.145em below the line box top (baseline at 0.855em
+     less a 0.710em cap rise), and the line box is what getBoundingClientRect
+     reports -- so the gradient would begin high by that much without it. */
+  function measure() {
+    var pr = outro.getBoundingClientRect();
+    var mr = mark.getBoundingClientRect();
+    if (!pr.height) return;
+    var fs = parseFloat(getComputedStyle(mark).fontSize) || 0;
+    var inkTop = (mr.top - pr.top) + 0.145 * fs;
+    outro.style.setProperty('--mark-ink-top',
+      Math.max(0, Math.min(100, inkTop / pr.height * 100)).toFixed(2) + '%');
+  }
+
+  measure();
+  window.addEventListener('resize', measure, { passive: true });
+  window.addEventListener('load', measure);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+})();
+</script>
+
+<nav id="main-nav">
+  <div class="nav-inner">
+    <div class="nav-left">
+      <a href="/docs-cn/shannon/" class="nav-logo"><img src="/docs-cn/shannon/public/keygraph-logo.svg?v=1" alt="Keygraph" width="109" height="26"></a>
+    </div>
+    <div class="nav-links">
+      <div class="nav-dropdown-wrap nav-mega" id="platform-dropdown">
+        <button class="nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false">平台<svg class="nav-chev" aria-hidden="true" viewBox="0 0 24 24"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><path d="M6 9L12 15L18 9"/></g></svg>
+        </button>
+        <div class="nav-dropdown nav-mega-panel nm">
+            <div class="nm-col">
+              <div class="nm-h">平台</div>
+              <a class="nm-i" href="/docs-cn/shannon/agentic-whitebox-pentester"><b>白盒渗透测试</b><span>先读你的代码，再对应用实施利用</span></a>
+              <a class="nm-i" href="/docs-cn/shannon/agentic-blackbox-pentester"><b>黑盒渗透测试</b><span>从外部攻击你的应用</span></a>
+              <a class="nm-i" href="/docs-cn/shannon/agentic-sast"><b>智能体 SAST</b><span>数据流发现项，含敏感信息</span></a>
+              <a class="nm-i" href="/docs-cn/shannon/sca"><b>SCA</b><span>显示你的代码会触达哪些 CVE</span></a>
+            </div>
+            <div class="nm-col">
+              <div class="nm-h">工具</div>
+              <a class="nm-i" href="/docs-cn/shannon/security-scanner"><b>安全扫描器</b><span>免费 React 与 Next.js 扫描（beta 中）</span></a>
+              <a class="nm-i" href="/docs-cn/shannon/cve-mcp"><b>CVE MCP Server</b><span>在你的 AI 助手里检查依赖</span></a>
+              <div class="nm-h">服务</div>
+              <a class="nm-i" href="/docs-cn/shannon/attestation"><b>出证服务</b><span>审计用签名渗透测试报告</span></a>
+            </div>
+            <a class="nm-oss" href="/docs-cn/shannon/open-source"><canvas aria-hidden="true"></canvas><b>Shannon 开源版</b><span>开源白盒 AI 渗透测试工具</span><span data-stars>GitHub 上 54k+ star</span></a>
+        </div>
+      </div>
+      <div class="nav-dropdown-wrap nav-mega" id="resources-dropdown">
+        <button class="nav-dropdown-trigger active" aria-haspopup="true" aria-expanded="false">资源<svg class="nav-chev" aria-hidden="true" viewBox="0 0 24 24"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><path d="M6 9L12 15L18 9"/></g></svg>
+        </button>
+        <div class="nav-dropdown nav-mega-panel nm">
+            <div class="nm-col">
+              <div class="nm-h">资源</div>
+              <a class="nm-i" href="/docs-cn/shannon/blog"><b>博客</b><span>工程与安全写作</span></a>
+              <a class="nm-i" href="/docs-cn/shannon/docs/"><b>Shannon 文档</b><span>安装、配置与运行</span></a>
+              <a class="nm-i" href="/docs-cn/shannon/shannon-benchmark"><b>Shannon 基准测试</b><span>Shannon 3.0 对阵 Aikido 与 XBOW</span></a>
+              <a class="nm-i" href="/docs-cn/shannon/integrations"><b>集成</b><span>源码托管、SSO、工单与 AI</span></a>
+            </div>
+            <div class="nm-col">
+              <div class="nm-h">对比</div>
+              <a class="nm-i" href="/docs-cn/shannon/keygraph-vs-xbow"><b>对比 XBOW</b><span>一次还能闭环的渗透测试</span></a>
+              <a class="nm-i" href="/docs-cn/shannon/keygraph-vs-semgrep"><b>对比 Semgrep</b><span>用漏洞利用取代模式规则</span></a>
+              <a class="nm-i" href="/docs-cn/shannon/keygraph-vs-github-advanced-security"><b>对比 GitHub Advanced Security</b><span>用已验证的漏洞利用取代告警</span></a>
+              <a class="nm-i" href="/docs-cn/shannon/keygraph-vs-sonarqube"><b>对比 SonarQube</b><span>SAST 规则 vs 已验证漏洞利用</span></a>
+            </div>
+        </div>
+      </div>
+      <div class="nav-dropdown-wrap nav-mega" id="company-dropdown">
+        <button class="nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false">公司<svg class="nav-chev" aria-hidden="true" viewBox="0 0 24 24"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><path d="M6 9L12 15L18 9"/></g></svg>
+        </button>
+        <div class="nav-dropdown nav-mega-panel nm">
+            <div class="nm-col">
+              <div class="nm-h">公司</div>
+              <a class="nm-i" href="/docs-cn/shannon/about"><b>关于 Keygraph</b><span>Shannon 背后的团队</span></a>
+              <a class="nm-i" href="/docs-cn/shannon/contact"><b>联系我们</b><span>销售、支持与技术演示</span></a>
+            </div>
+            <div class="nm-col nm-two">
+              <div class="nm-h">法律条款</div>
+              <a class="nm-i" href="/docs-cn/shannon/trust"><b>信任中心</b><span>所有安全文档集中一处</span></a>
+              <a class="nm-i" href="/docs-cn/shannon/code-security-posture"><b>代码安全态势</b><span>平台如何处理你的代码</span></a>
+              <a class="nm-i" href="/docs-cn/shannon/subprocessors"><b>子处理者</b><span>谁在处理你的数据</span></a>
+              <a class="nm-i" href="/docs-cn/shannon/terms"><b>服务条款</b><span>使用 Keygraph 的条款</span></a>
+              <a class="nm-i" href="/docs-cn/shannon/privacy"><b>隐私政策</b><span>我们如何收集和使用个人数据</span></a>
+              <a class="nm-i" href="/docs-cn/shannon/dpa"><b>数据处理协议（DPA）</b><span>我们的数据处理条款</span></a>
+            </div>
+        </div>
+      </div>
+      <a href="/docs-cn/shannon/pricing" data-page="pricing">定价</a>
+      <a href="/docs-cn/shannon/enterprise" data-page="enterprise">企业版</a>
+    </div>
+    <div class="nav-right">
+      <a href="https://login.keygraph.app/login" class="nav-login">登录</a>
+      <a href="https://cal.com/team/keygraph/keygraph-technical-demo" class="btn-primary" style="display:inline-block;text-decoration:none"><span class="nav-cta-top">预约技术演示</span><span class="nav-cta-scrolled">联系销售</span></a>
+      <button class="nav-hamburger" id="nav-hamburger" aria-label="打开菜单">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+<main id="main-content" tabindex="-1" class="cf-dark sx-page">
+<div class="nav-mobile-menu" id="nav-mobile-menu">
+  <details name="kg-menu">
+    <summary>平台</summary>
+    <div class="nm-sub">
+      <div class="nm-g">
+        <div class="nm-h">平台</div>
+        <a href="/docs-cn/shannon/agentic-whitebox-pentester">白盒渗透测试</a>
+        <a href="/docs-cn/shannon/agentic-blackbox-pentester">黑盒渗透测试</a>
+        <a href="/docs-cn/shannon/agentic-sast">智能体 SAST</a>
+        <a href="/docs-cn/shannon/sca">SCA</a>
+      </div>
+      <div class="nm-g">
+        <div class="nm-h">工具</div>
+        <a href="/docs-cn/shannon/security-scanner">安全扫描器</a>
+        <a href="/docs-cn/shannon/cve-mcp">CVE MCP Server</a>
+        <div class="nm-h">服务</div>
+        <a href="/docs-cn/shannon/attestation">出证服务</a>
+        <div class="nm-h">开源</div>
+        <a href="/docs-cn/shannon/open-source">Shannon 开源版</a>
+      </div>
+    </div>
+  </details>
+  <details name="kg-menu">
+    <summary>资源</summary>
+    <div class="nm-sub">
+      <div class="nm-g">
+        <div class="nm-h">资源</div>
+        <a href="/docs-cn/shannon/blog">博客</a>
+        <a href="/docs-cn/shannon/docs/">Shannon 文档</a>
+        <a href="/docs-cn/shannon/shannon-benchmark">Shannon 基准测试</a>
+        <a href="/docs-cn/shannon/integrations">集成</a>
+      </div>
+      <div class="nm-g">
+        <div class="nm-h">对比</div>
+        <a href="/docs-cn/shannon/keygraph-vs-xbow">对比 XBOW</a>
+        <a href="/docs-cn/shannon/keygraph-vs-semgrep">对比 Semgrep</a>
+        <a href="/docs-cn/shannon/keygraph-vs-github-advanced-security">对比 GitHub Advanced Security</a>
+        <a href="/docs-cn/shannon/keygraph-vs-sonarqube">对比 SonarQube</a>
+      </div>
+    </div>
+  </details>
+  <details name="kg-menu">
+    <summary>公司</summary>
+    <div class="nm-sub">
+      <div class="nm-wide" style="--rows:1">
+        <div class="nm-h">公司</div>
+        <a href="/docs-cn/shannon/about">关于 Keygraph</a>
+        <a href="/docs-cn/shannon/contact">联系我们</a>
+      </div>
+      <div class="nm-wide" style="--rows:3">
+        <div class="nm-h">法律条款</div>
+        <a href="/docs-cn/shannon/trust">信任中心</a>
+        <a href="/docs-cn/shannon/code-security-posture">代码安全态势</a>
+        <a href="/docs-cn/shannon/subprocessors">子处理者</a>
+        <a href="/docs-cn/shannon/terms">服务条款</a>
+        <a href="/docs-cn/shannon/privacy">隐私政策</a>
+        <a href="/docs-cn/shannon/dpa">数据处理协议（DPA）</a>
+      </div>
+    </div>
+  </details>
+  <a class="nm-row" href="/docs-cn/shannon/pricing">定价</a>
+  <a class="nm-row" href="/docs-cn/shannon/enterprise">企业版</a>
+  <a class="nm-row" href="https://login.keygraph.app/login">登录</a>
+  <a href="https://cal.com/team/keygraph/keygraph-technical-demo" class="mobile-nav-cta">预约技术演示</a>
+</div>
+
+<section class="kh kh-edge">
+  <canvas class="kh-canvas" aria-hidden="true"></canvas>
+  <div class="kh-copy">
+    <h1>Keygraph：渗透测试，<br>走得更远，<br>超过 XBOW</h1>
+    <div class="kh-foot">
+      <p class="kh-sub">对比渗透测试证据、代码覆盖面，以及发现项之后你的团队能做什么。</p>
+      <div class="p2-cta-row">
+        <a href="https://cal.com/team/keygraph/keygraph-technical-demo" class="p2-btn p2-btn-primary">预约技术演示&nbsp;&rarr;</a>
+        <a href="https://github.com/KeygraphHQ/shannon" class="p2-btn p2-btn-ghost" target="_blank" rel="noopener noreferrer">GitHub 上的 Shannon</a>
+      </div>
+    </div>
+  </div>
+</section>
+<script src="/docs-cn/shannon/public/scenes/core.js?v=12" defer nonce="nRVzGZLRbjVWkE1fMFnkbOIw"></script>
+<script src="/docs-cn/shannon/public/scenes/art.js?v=3" defer nonce="nRVzGZLRbjVWkE1fMFnkbOIw"></script>
+<script src="/docs-cn/shannon/public/scenes/keygraph-vs-xbow.js?v=13" defer nonce="nRVzGZLRbjVWkE1fMFnkbOIw"></script>
+<script src="/docs-cn/shannon/public/scenes/page-keygraph-vs-xbow.js?v=3" defer nonce="nRVzGZLRbjVWkE1fMFnkbOIw"></script>
+<script src="/docs-cn/shannon/public/scenes/footer.js?v=7" defer nonce="nRVzGZLRbjVWkE1fMFnkbOIw"></script>
+<script src="/docs-cn/shannon/public/scenes/menu.js?v=5" defer nonce="nRVzGZLRbjVWkE1fMFnkbOIw"></script>
+<script src="/docs-cn/shannon/public/scenes/fold.js?v=2" defer nonce="nRVzGZLRbjVWkE1fMFnkbOIw"></script>
+
+
+<section class="sx sx-first sx-say">
+  <div class="sx-in">
+    <p class="sx-big">两款工具都能在运行中的应用里验证漏洞。<span class="en-quiet">然后呢？</span></p>
+    <p class="vx-rest">Keygraph 把渗透测试与代码和依赖检查结合在一起。你的团队可以在一处完成发现项分诊、复核建议修复并发起复测。</p>
+  </div>
+</section>
+
+
+<section class="sx sx-sides">
+  <canvas class="kh-canvas" aria-hidden="true"></canvas>
+  <div class="sx-in">
+    <div class="sx-head sx-head-stack">
+      <h2 id="jump-sides">一次出色的渗透测试不等于整个 AppSec 项目</h2>
+      <p>XBOW 的目标是把黑盒渗透测试自动化。然而渗透测试无论多强，都只是更完整的安全评估项目中的一种评估手段：你的团队仍然要覆盖测试从未触达的攻击面、修复它发现的问题，并通过复测验证修复。Keygraph 把同样的自主攻击性测试与承担其余工作的平台配成一套：它是安全团队与渗透测试人员的力量放大器，不是替代品。</p>
+    </div>
+    <div class="sx-art" aria-hidden="true"></div>
+    <div class="sx-pair">
+      <div>
+        <p class="sx-tag">XBOW</p>
+        <h3>专精的攻击者</h3>
+        <p class="sx-tag vx-kind">自主进攻</p>
+        <ul class="vx-marks">
+          <li class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">覆盖：</span>对运行中的应用做机器规模的自主测试</div></li>
+          <li class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">覆盖：</span>经验证的 PoC 与合规可用的渗透测试报告</div></li>
+          <li class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">覆盖：</span>默认黑盒，可选上传源码作为上下文</div></li>
+          <li class="sx-cell"><span class="sx-mark sx-mark-no"></span><div><span class="visually-hidden">不覆盖：</span>没有持续的 SAST、SCA 或敏感信息扫描</div></li>
+          <li class="sx-cell"><span class="sx-mark sx-mark-no"></span><div><span class="visually-hidden">不覆盖：</span>不编写修复，也不会在你的 SDLC 中把修复跟到闭环</div></li>
+          <li class="sx-cell"><span class="sx-mark sx-mark-no"></span><div><span class="visually-hidden">不覆盖：</span>托管平台；自托管部署未见公开说明</div></li>
+        </ul>
+        <p class="vx-sum">一个强悍的自主<b>攻击者</b>，为利用而生。</p>
+      </div>
+      <div class="vx-kg">
+        <p class="sx-tag">Keygraph</p>
+        <h3>整个项目</h3>
+        <p class="sx-tag vx-kind">AppSec 平台</p>
+        <ul class="vx-marks">
+          <li class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">覆盖：</span>利用运行中的应用，黑盒与白盒兼备</div></li>
+          <li class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">覆盖：</span>持续的 SAST、SCA 与敏感信息扫描</div></li>
+          <li class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">覆盖：</span>发现项关联到代码，并做静态-动态关联</div></li>
+          <li class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">覆盖：</span>推动修复并<span class="vx-keep">重放</span> 该漏洞利用加以验证</div></li>
+          <li class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">覆盖：</span>在你的边界内自托管，用你自己的密钥</div></li>
+          <li class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">覆盖：</span>从发现项到已验证闭环的一套记录系统</div></li>
+        </ul>
+        <p class="vx-sum">利用只是其中一项能力，<b>不是全部工作。</b></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="sx sx-lap">
+  <canvas class="kh-canvas" aria-hidden="true"></canvas>
+  <div class="sx-in">
+    <div class="sx-head">
+      <h2>两者都会发现并证明。只有一方能闭环。</h2>
+      <p>XBOW 与 Keygraph 都做进攻这一半：自主识别漏洞、真实利用、以可复现证据完成验证。差别在利用之外与之后的一切：谁来评估其余攻击面，谁推动修复，谁来复测以证明修复有效。</p>
+    </div>
+    <div class="sx-field">
+      <div class="vx-scores">
+        <div><p class="sx-tag">XBOW</p><p class="sx-big">2.5 of 4</p><p class="visually-hidden">发现：全。证明：全。修复：不提供。验证：部分。</p></div>
+        <div><p class="sx-tag">Keygraph</p><p class="sx-big">4 of 4</p><p class="visually-hidden">发现：全。证明：全。修复：全。验证：全。</p></div>
+      </div>
+    </div>
+    <p class="vx-cap">XBOW 会针对运行中的应用识别并验证漏洞，也能按需复测修复，但编写与跟踪修复留给了你的团队。Keygraph 则继续走完修复与验证：修复以可复核的 pull request 落地，并重放原始漏洞利用来确认修复有效。</p>
+    <ol class="sx-cols">
+      <li><h3>发现</h3><span class="sx-tag">两者都能</span><p>两者都自主发现漏洞。XBOW 摸清运行中的应用；Keygraph 还会扫它背后的代码：SAST、SCA 与敏感信息。</p></li>
+      <li><h3>证明</h3><span class="sx-tag">两者都能</span><p>真实可运行的漏洞利用，附可复现 PoC。这是 XBOW 的主场，而 Keygraph 与之看齐：No Exploit, No Report——只有存在可运行的概念验证，才会提交发现项。双方都是验证，而非预测。</p></li>
+      <li><h3>修复</h3><span class="sx-tag">Keygraph</span><p>Keygraph 推动修复落地：源码级修复以可复核的 pull request 提出，在一份去重、同步 Jira 的发现项列表上跟踪到闭环，带 SLA 跟踪，而不是丢给你的团队一份报告。</p></li>
+      <li><h3>验证</h3><span class="sx-tag">Keygraph，XBOW 部分</span><p>XBOW 可在你提出请求时复测修复。修复发布之后，Keygraph 可以复测运行中的应用并记录结果。</p></li>
+    </ol>
+  </div>
+</section>
+
+
+<section class="sx sx-closure sx-say">
+  <div class="sx-in">
+    <h2 class="sx-big"><span class="en-quiet">进攻能力正在商品化。</span>闭环能力没有。</h2>
+    <div class="sx-cols" style="--n: 3">
+      <p>XBOW 证明了自主利用可以规模化运作，而且在生产目标上登顶 HackerOne 美国榜单确实是件很难的事。Keygraph 具备同样的能力：以可运行的漏洞利用来验证的自主测试。在纯进攻层面，证据是公开的。</p>
+      <p>在 Doyensec 受 Aikido 赞助的 Photoview 2.4.0 研究中，一次 $4,000 的 XBOW 评估在约两天内报告了 7 个已验证发现项（Aikido 的 $4,000 扫描报告了 32 个）。Keygraph 让 Shannon 3.0——Shannon Pro 与企业版所基于的开源渗透测试工具——对同一部署运行：搭配 Claude Opus 5，它<b>在 2 小时 24 分钟内以 $115 的模型 token 找到 23 个已验证问题</b>；一次 $6.10 的 DeepSeek v4 Flash 运行也抓到了 Photoview 后来修补的那个 pre-auth SQL 注入严重漏洞（CVSS 9.8）。<a href="/docs-cn/shannon/shannon-benchmark">阅读完整基准测试</a>。</p>
+      <p>但随着进攻型 AI 成熟，<b>成功落地一次利用不再是最主要的差异点。</b>现在区分产品的是它周围的一切：评估单次测试永远触达不到的攻击面，推动修复走完评审与合并，再复测确认问题保持关闭。平台正是在这里把只做渗透测试的产品甩开。</p>
+    </div>
+  </div>
+</section>
+
+
+<section class="sx sx-table-sec">
+  <div class="sx-in">
+    <div class="sx-head sx-head-stack">
+      <h2 id="jump-table-sec">Keygraph 与 XBOW 的对比</h2>
+    </div>
+    <div class="table-scroll">
+      <table class="sx-compare">
+      <caption class="visually-hidden">能力对比：Keygraph 与 XBOW</caption>
+      <colgroup><col style="width: 30%"><col style="width: 38%"><col style="width: 32%"></colgroup>
+      <thead>
+        <tr><th scope="col">能力</th><th scope="col">Keygraph</th><th scope="col">XBOW</th></tr>
+      </thead>
+      <tbody>
+        <tr class="sx-band"><th colspan="3" scope="colgroup">自主进攻</th></tr>
+        <tr>
+          <th scope="row">对运行中的应用做自主渗透测试<span class="sx-tag">机器规模的真实攻击</span></th>
+          <td data-l="Keygraph"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">完整支持</span></div></div></td>
+          <td data-l="XBOW"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">完整支持</span></div></div></td>
+        </tr>
+        <tr>
+          <th scope="row">黑盒测试<span class="sx-tag">外部攻击者视角，零知识</span></th>
+          <td data-l="Keygraph"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">完整支持：</span> 零知识智能体从外部发起攻击，不接触代码</div></div></td>
+          <td data-l="XBOW"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">完整支持：</span>它的看家本领；外部攻击者视角</div></div></td>
+        </tr>
+        <tr>
+          <th scope="row">灰盒测试<span class="sx-tag">黑盒加上你提供的上下文与可控引导</span></th>
+          <td data-l="Keygraph"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">完整支持：</span> 可选凭据、关注范围、业务上下文与 OpenAPI 规范为智能体引导方向</div></div></td>
+          <td data-l="XBOW"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">完整支持：</span>可选上传源码与上下文为它的攻击引导方向</div></div></td>
+        </tr>
+        <tr>
+          <th scope="row">漏洞利用验证 / 可复现 PoC<span class="sx-tag">可复现，而非纸上谈兵。渗透测试级证据。</span></th>
+          <td data-l="Keygraph"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">完整支持</span></div></div></td>
+          <td data-l="XBOW"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">完整支持</span></div></div></td>
+        </tr>
+        <tr class="sx-band"><th colspan="3" scope="colgroup">覆盖面与关联</th></tr>
+        <tr>
+          <th scope="row">白盒（感知源码）测试<span class="sx-tag">智能体会读你的源码</span></th>
+          <td data-l="Keygraph"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">完整支持：</span>智能体阅读你的源码并生成精准的漏洞利用</div></div></td>
+          <td data-l="XBOW"><div class="sx-cell"><span class="sx-mark sx-mark-part"></span><div><b>部分支持</b> 默认黑盒；可选上传源码作为上下文，而不是源码分析器</div></div></td>
+        </tr>
+        <tr>
+          <th scope="row">源码侧 SAST / SCA / 敏感信息<span class="sx-tag">代码这一侧的攻击面</span></th>
+          <td data-l="Keygraph"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">完整支持：</span>完整的源码侧套件</div></div></td>
+          <td data-l="XBOW"><div class="sx-cell"><span class="sx-mark sx-mark-no"></span><div><span class="visually-hidden">不提供：</span>未作为产品提供（只做进攻）</div></div></td>
+        </tr>
+        <tr>
+          <th scope="row">静态-动态关联<span class="sx-tag">源码地图指挥渗透测试</span></th>
+          <td data-l="Keygraph"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">完整支持：</span> 静态地图指挥渗透测试</div></div></td>
+          <td data-l="XBOW"><div class="sx-cell"><span class="sx-mark sx-mark-part"></span><div><b>部分支持</b> 把上传的源码与动态测试合并；没有公开说明的持久关联记录</div></div></td>
+        </tr>
+        <tr>
+          <th scope="row">业务逻辑测试<span class="sx-tag">不变量发现 + PoC</span></th>
+          <td data-l="Keygraph"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">完整支持：</span>基于源码信息的不变量发现 + PoC</div></div></td>
+          <td data-l="XBOW"><div class="sx-cell"><span class="sx-mark sx-mark-part"></span><div><b>部分支持</b> 黑盒探索可能发现一部分</div></div></td>
+        </tr>
+        <tr class="sx-band"><th colspan="3" scope="colgroup">部署与信任</th></tr>
+        <tr>
+          <th scope="row">可物理隔离运行<span class="sx-tag">引擎运行在你的边界内</span></th>
+          <td data-l="Keygraph"><div class="sx-cell"><span class="sx-mark"></span><div>Shannon 开源版和企业版在完成安装后可以搭配本地模型离线运行。企业版的安装与升级需要访问 Keygraph 制品仓库。</div></div></td>
+          <td data-l="XBOW"><div class="sx-cell"><span class="sx-mark sx-mark-part"></span><div><b>部分支持</b> 托管服务；自托管或物理隔离部署未见公开说明</div></div></td>
+        </tr>
+        <tr>
+          <th scope="row">BYOK：自带模型密钥<span class="sx-tag">你的密钥，你的提供方</span></th>
+          <td data-l="Keygraph"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">完整支持：</span> 每个版本都支持自带模型密钥：Anthropic、OpenAI 或 AWS Bedrock，Shannon 开源版还支持 xAI（现阶段经 AWS Bedrock 或 Azure 运行 Grok）。在 Shannon Pro 中，模型请求经由 Keygraph 的 LLM 网关、使用你自己的密钥运行。Shannon 开源版和 Shannon 企业版还可以使用你自建的 OpenAI 或 Anthropic 兼容网关，或通过 Ollama、vLLM、LM Studio 使用本地模型</div></div></td>
+          <td data-l="XBOW"><div class="sx-cell"><span class="sx-mark sx-mark-no"></span><div><span class="visually-hidden">不提供：</span>未见公开说明</div></div></td>
+        </tr>
+        <tr class="sx-band"><th colspan="3" scope="colgroup">开放核心、修复与定价</th></tr>
+        <tr>
+          <th scope="row">开源<span class="sx-tag">买之前先读它</span></th>
+          <td data-l="Keygraph"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">完整支持：</span> Shannon，AGPL-3.0，54k+ star</div></div></td>
+          <td data-l="XBOW"><div class="sx-cell"><span class="sx-mark sx-mark-no"></span><div><span class="visually-hidden">不提供：</span>专有平台</div></div></td>
+        </tr>
+        <tr>
+          <th scope="row">修复 PR 与复测 + 记录系统<span class="sx-tag">评审、部署、复测</span></th>
+          <td data-l="Keygraph"><div class="sx-cell"><span class="sx-mark"></span><div><span class="visually-hidden">完整支持：</span>复核一个带标签的 PR，部署并复测。在一份同步 Jira 的列表中跟踪发现项与 SLA。</div></div></td>
+          <td data-l="XBOW"><div class="sx-cell"><span class="sx-mark sx-mark-part"></span><div><b>部分支持</b> 以进攻为中心：发现&nbsp;&rarr; 验证&nbsp;&rarr; 记录&nbsp;&rarr; 建议修复&nbsp;&rarr; 按请求复测</div></div></td>
+        </tr>
+        <tr>
+          <th scope="row">定价（公开、有出处）<span class="sx-tag">你实际要付的钱</span></th>
+          <td data-l="Keygraph"><div class="sx-cell"><span></span><div>Pro 每位活跃开发者每月 $50 外加模型用量；Shannon 开源版免费；企业版另行报价，按年一口价</div></div></td>
+          <td data-l="XBOW"><div class="sx-cell"><span></span><div>按用量计费、逐环境报价；没有公开牌价（按次收费的 Lightspeed 套餐已于 2026 年 7 月停售）</div></div></td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="sx-key">
+      <span><span class="sx-mark"></span>完整支持</span>
+      <span><span class="sx-mark sx-mark-part"></span><b>部分支持</b>（有限或仅间接覆盖）</span>
+      <span><span class="sx-mark sx-mark-no"></span>不提供</span>
+    </div>
+  </div>
+</section>
+
+
+<section class="sx sx-cost">
+  <div class="sx-in">
+    <div class="sx-head">
+      <h2 id="jump-cost">持续进攻到底要花多少钱</h2>
+      <p>XBOW 按用量计费并为每个环境单独报价，成本随测试量增长；唯一的公开数字是 Doyensec 为一次 XBOW Plus 评估支付的 $4,000。Keygraph 是统一的按开发者定价，覆盖每个应用的持续测试，还包括 XBOW 不提供的源码侧扫描。</p>
+    </div>
+    <div class="sx-dial">
+      <label for="kg-calc-team">每个应用每年的渗透测试次数：<strong id="kg-calc-team-val">12</strong></label>
+      <input type="range" id="kg-calc-team" min="1" max="24" value="12" step="1" aria-label="每年渗透测试次数">
+    </div>
+    <div class="sx-sum">
+      <div>
+        <p class="sx-tag">XBOW &middot; 按次评估</p>
+        <p class="sx-total" id="c-comp-total">$48,000</p>
+        <div class="sx-lines">
+          <div>每年，一个应用</div>
+          <div>按每次评估 $4,000 计，只有进攻</div>
+        </div>
+      </div>
+      <div>
+        <p class="sx-tag">Keygraph &middot; 持续</p>
+        <p class="sx-total">$50</p>
+        <div class="sx-lines">
+          <div>每位活跃开发者 / 月</div>
+          <div>每次构建，每个应用</div>
+          <div>+ 自带密钥（BYOK）的 LLM token 费用</div>
+          <div>包含白盒与黑盒渗透测试、业务逻辑测试、SAST、SCA、敏感信息与修复；没有附加费用</div>
+        </div>
+      </div>
+    </div>
+    <p class="sx-big vx-verdict" id="c-verdict" aria-live="polite">Shannon Pro 每位活跃开发者每月 $50 外加模型用量。<span class="en-quiet">按每年 12 次渗透测试、每次 $4,000 计算，XBOW 单个应用就要花 $48,000。</span></p>
+    <div class="vx-cta">
+      <a href="/docs-cn/shannon/pricing" class="p2-btn p2-btn-ghost">查看完整定价</a>
+      <a href="https://cal.com/team/keygraph/keygraph-technical-demo" class="p2-btn p2-btn-primary">预约技术演示&nbsp;&rarr;</a>
+    </div>
+    <p class="sx-fine">定价来源：XBOW 已不再公布牌价；它按用量计费并为每个环境单独报价（xbow.com/pricing，2026 年 9 月 18 日核对），因此你的报价可能不同。XBOW 的数字采用 Doyensec 在其受 Aikido 赞助的研究中为 XBOW Plus 支付的每次评估 $4,000（见<a href="/docs-cn/shannon/shannon-benchmark">基准测试</a>）。Shannon Pro 为<a href="/docs-cn/shannon/pricing">每位活跃开发者每月 $50</a> 外加模型用量。估算仅用于对比。</p>
+    <script nonce="nRVzGZLRbjVWkE1fMFnkbOIw">
+    (function(){var PT=4000,t=document.getElementById('kg-calc-team');if(!t)return;function f(n){return '$'+Math.round(n).toLocaleString('en-US');}function u(){var n=+t.value,c=PT*n;t.style.setProperty('--fill',((n-t.min)/(t.max-t.min)*100)+'%');document.getElementById('kg-calc-team-val').textContent=n;document.getElementById('c-comp-total').textContent=f(c);document.getElementById('c-verdict').innerHTML='Shannon Pro costs $50 per active developer per month plus model usage. <span class="en-quiet">At '+n+(n===1?' pentest':' pentests')+' a year and $4,000 per assessment, XBOW runs '+f(c)+' for one app.</span>';}t.addEventListener('input',u);u();})();
+    </script>
+  </div>
+</section>
+
+
+<section class="sx sx-four">
+  <div class="sx-in">
+    <div class="sx-head sx-head-stack">
+      <h2>攻击者错过的四件事</h2>
+    </div>
+    <ul class="sx-cols sx-cols-open" style="--n: 2">
+      <li><h3>一台渗透测试引擎，不是整个项目</h3><span class="sx-tag">进攻只是一项工作</span><p>XBOW 是一位专精选手：对运行中的应用做机器规模的自主利用。Keygraph 在此之上<b>还</b>运行项目的其余部分：覆盖整个攻击面的持续检测、关联到你代码库的发现项，以及被推动到闭环的流程。渗透测试找出漏洞利用；AppSec 平台运行整个项目。</p></li>
+      <li><h3>发现ing it is the start, not the finish</h3><span class="sx-tag">利用，然后闭环</span><p>XBOW 交给你经验证的漏洞利用和一份报告，并按请求复测；编写修复、把修复跟到闭环仍是你团队的工作。Keygraph 则<b>推动修复并再次利用以验证</b>：发现&nbsp;&rarr; 证明&nbsp;&rarr; 修复&nbsp;&rarr; 验证在同一处完成，送进去的是发现项，交出来的是闭环。</p></li>
+      <li><h3>从不会以 Web 漏洞利用形式出现的风险</h3><span class="sx-tag">整个攻击面</span><p>一个有漏洞的依赖、一处泄露的密钥、埋在旧 commit 里的凭据：这些都不会以运行应用漏洞利用的形式暴露，而利用引擎也不是为扫描它们而造的。Keygraph 同时覆盖<b>代码侧攻击面</b>与攻击者在运行时触达的那一层。</p></li>
+      <li><h3>From finding to verified closure, self-hosted</h3><span class="sx-tag">在你的边界内闭环</span><p>XBOW 是以托管服务交付的进攻能力。Shannon 企业版运行在你的环境里，只把模型请求发往你选择的端点。配合本地模型即可完全离线运行。</p></li>
+    </ul>
+  </div>
+</section>
+
+
+<section class="sx sx-more">
+  <div class="sx-in">
+    <div class="sx-head sx-head-stack">
+      <h2>用 Keygraph 得到更多</h2>
+    </div>
+    <ul class="sx-cols sx-cols-open">
+      <li><h3>感知源码的进攻，不止黑盒</h3><p>Keygraph 的白盒智能体会阅读你的全部源码来生成精准的漏洞利用，同时还有一支零代码权限的黑盒渗透测试队伍。XBOW 默认黑盒，可以吞入源码来引导攻击，但不会对你的代码库做独立的白盒分析。</p><p><a href="/docs-cn/shannon/agentic-whitebox-pentester">了解更多</a></p></li>
+      <li><h3>完整的源码侧 AppSec 套件</h3><p>Keygraph 还运行 CPG 与 LLM SAST、按可达性排序的 SCA，以及敏感信息分析。XBOW 以进攻为先，不提供源码侧扫描套件（SAST/SCA/secrets）。</p><p><a href="/docs-cn/shannon/sca">了解更多</a></p></li>
+      <li><h3>静态-动态关联</h3><p>Keygraph 的静态地图指挥渗透测试，所以一个已证实可执行的 CVE 或静态 IDOR 会变成一次定向利用，并在多次扫描间保持为一条关联记录。XBOW 可以用上传的源码引导单次攻击，但不维护持久的源码到运行时记录。</p><p><a href="/docs-cn/shannon/agentic-sast">了解更多</a></p></li>
+      <li><h3>构建在开源渗透测试工具之上</h3><p>Shannon Pro 与企业版构建在 Shannon 开源版——我们的开源 AI 渗透测试工具（AGPL-3.0，54k+ star）——之上，所以你可以在购买之前读它的代码、在你自己的应用上运行它。XBOW 是专有平台。</p><p><a href="/docs-cn/shannon/open-source">了解更多</a></p></li>
+    </ul>
+  </div>
+</section>
+
+
+<section class="sx sx-questions">
+  <div class="sx-in sx-ask">
+    <h2 id="jump-questions">FAQ</h2>
+    <div class="sx-faq">
+      <details>
+        <summary>Keygraph 只是又一个 XBOW 吗？</summary>
+        <div class="sx-a"><p>它们有共同的信念（只交付已被证明可利用的发现项），也都运行自主渗透测试来识别漏洞并通过利用加以验证。差别在形态与掌控。XBOW 是自主黑盒进攻，以托管服务交付。Keygraph 在此之上增加了一支会读你源码的白盒渗透测试队伍，做静态与动态发现项的关联，运行 AppSec 套件的其余部分，在你的边界内以 BYOK 部署，而且是开放核心。</p></div>
+      </details>
+      <details>
+        <summary>XBOW 会分析源代码吗（白盒）？</summary>
+        <div class="sx-a"><p>截至 2026 年 9 月 18 日，XBOW 默认黑盒：它可以接收上传的源代码作为打磨攻击的上下文，但未把源码侧 SAST/SCA/secrets 扫描或独立白盒分析作为产品提供。Keygraph 同时运行白盒（感知源码）与黑盒（零代码权限）两种模式。</p></div>
+      </details>
+      <details>
+        <summary>我能在我自己的环境里、用我自己的密钥运行它吗？</summary>
+        <div class="sx-a"><p>Shannon 企业版运行在你的云或数据中心。模型请求发往你选择的端点。Shannon 开源版和企业版在完成安装后可以搭配本地模型离线运行。企业版的安装与升级需要访问 Keygraph 制品仓库。</p></div>
+      </details>
+      <details>
+        <summary>这两家有任何一方开源吗？</summary>
+        <div class="sx-a"><p>Shannon Pro 与企业版构建在 Shannon 开源版——我们的开源 AI 渗透测试工具——之上，AGPL-3.0，GitHub 上 54k+ star。你可以在购买之前阅读并运行它。XBOW 是专有的。</p></div>
+      </details>
+      <details>
+        <summary>与 XBOW 相比，Keygraph 如何定价？</summary>
+        <div class="sx-a"><p>XBOW 已不再公布牌价。它的定价页描述的是按用量计费、按你的环境划定范围并逐家报价的模式，而且 XBOW 已于 2026 年 7 月停售按次收费的 Lightspeed 套餐（$4,000 Plus、$8,000 Premium）（xbow.com/pricing，2026 年 9 月 18 日核对）。Keygraph 按活跃开发者定价，现行价格见<a href="/docs-cn/shannon/pricing">定价页</a>，在你自己的模型密钥上扫描不限量，其开源引擎 Shannon 在 AGPL-3.0 下免费。</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+
+<section class="sx sx-refs" aria-labelledby="cmp-sources-h">
+  <div class="sx-in">
+    <h2 id="cmp-sources-h">出处</h2>
+    <p>本页关于 XBOW 的论断均取自下方一手参考资料，核对于 2026 年 9 月 18 日。</p>
+    <details class="kg-more">
+      <summary>查看全部 9 条参考</summary>
+      <ol class="sx-sources">
+        <li>XBOW，Pentest（自主攻击性测试、漏洞利用验证、合规可用的报告、按需复测修复）。 <span class="vx-url">https://xbow.com/pentest</span></li>
+        <li>XBOW，定价（按用量计费、逐环境报价；没有公开牌价）。 <span class="vx-url">https://xbow.com/pricing</span></li>
+        <li>Keygraph，Shannon 3.0 在 Photoview 2.4.0 上的基准测试（发布于 2026 年 9 月 2 日），其中 XBOW 与 Aikido 结果来自 Doyensec 受 Aikido 赞助的研究《Comparing AI Application Security Testing Platforms》。 <span class="vx-url"><a href="/docs-cn/shannon/shannon-benchmark">https://keygraph.io/shannon-benchmark</a></span></li>
+        <li>XBOW，Top 1%：XBOW 如何登上 HackerOne 美国榜单第一（2025）。 <span class="vx-url">https://xbow.com/blog/top-1-how-xbow-did-it</span></li>
+        <li>XBOW，AI-driven pentesting vs DAST（默认黑盒；可选上传源码作为打磨漏洞利用的上下文）。 <span class="vx-url">https://xbow.com/blog/xbow-ai-pentesting-vs-dast</span></li>
+        <li>XBOW，How agentic AI merges static and dynamic testing（用上传的源码引导动态攻击）。 <span class="vx-url">https://xbow.com/blog/tales-from-the-trace-how-agentic-ai-merges-static-and-dynamic-testing</span></li>
+        <li>XBOW，What is AI pentesting（对运行中的应用做黑盒探索）。 <span class="vx-url">https://xbow.com/blog/what-is-ai-pentesting</span></li>
+        <li>XBOW，Platform 产品页（托管；自托管/物理隔离部署未见公开说明）。 <span class="vx-url">https://xbow.com/platform</span></li>
+        <li>XBOW，Alloy agents（模型无关；客户自带密钥未见公开说明）。 <span class="vx-url">https://xbow.com/blog/alloy-agents</span></li>
+      </ol>
+    </details>
+  </div>
+</section>
+
+
+<section class="kc kc-gap">
+  <canvas class="kh-canvas" aria-hidden="true"></canvas>
+  <div class="kc-copy">
+    <h2>别只听我们说。<br> 在你自己的应用上试用 Keygraph。</h2>
+    <p class="kh-sub">在你的环境里运行 Keygraph，让证据说话：对你的运行应用拿出可运行的漏洞利用、可复现的概念验证，以及经复测证明已闭环的修复。</p>
+    <div class="p2-cta-row">
+      <a href="https://cal.com/team/keygraph/keygraph-technical-demo" class="p2-btn p2-btn-primary">预约技术演示&nbsp;&rarr;</a>
+      <a href="https://github.com/KeygraphHQ/shannon" class="p2-btn p2-btn-ghost" target="_blank" rel="noopener noreferrer">在 GitHub 上试试 Shannon</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="kf kf-full">
+    <div class="kf-in">
+      <div class="kf-links">
+      <div class="kf-list">
+        <div class="footer-col-title">平台</div>
+        <a href="/docs-cn/shannon/agentic-whitebox-pentester" class="footer-link">白盒渗透测试</a>
+        <a href="/docs-cn/shannon/agentic-blackbox-pentester" class="footer-link">黑盒渗透测试</a>
+        <a href="/docs-cn/shannon/agentic-sast" class="footer-link">智能体 SAST</a>
+        <a href="/docs-cn/shannon/sca" class="footer-link">SCA</a>
+      </div>
+      <div class="kf-list">
+        <div class="footer-col-title">方案</div>
+        <a href="/docs-cn/shannon/pricing" class="footer-link">定价</a>
+        <a href="/docs-cn/shannon/enterprise" class="footer-link">企业版</a>
+        <a href="/docs-cn/shannon/attestation" class="footer-link">出证服务</a>
+        <a href="/docs-cn/shannon/community-program" class="footer-link">社区计划</a>
+      </div>
+      <div class="kf-list">
+        <div class="footer-col-title">工具</div>
+        <a href="/docs-cn/shannon/open-source" class="footer-link">Shannon 开源版</a>
+        <a href="/docs-cn/shannon/security-scanner" class="footer-link">安全扫描器</a>
+        <a href="/docs-cn/shannon/cve-mcp" class="footer-link">CVE MCP Server</a>
+      </div>
+      <div class="kf-list">
+        <div class="footer-col-title">资源</div>
+        <a href="/docs-cn/shannon/docs/" class="footer-link">Shannon 文档</a>
+        <a href="/docs-cn/shannon/integrations" class="footer-link">集成</a>
+        <a href="/docs-cn/shannon/shannon-benchmark" class="footer-link">Shannon 基准测试</a>
+        <a href="/docs-cn/shannon/blog" class="footer-link">博客</a>
+      </div>
+      <div class="kf-list">
+        <div class="footer-col-title">对比</div>
+        <a href="/docs-cn/shannon/keygraph-vs-github-advanced-security" class="footer-link">对比 GitHub Advanced Security</a>
+        <a href="/docs-cn/shannon/keygraph-vs-semgrep" class="footer-link">对比 Semgrep</a>
+        <a href="/docs-cn/shannon/keygraph-vs-sonarqube" class="footer-link">对比 SonarQube</a>
+        <a href="/docs-cn/shannon/keygraph-vs-xbow" class="footer-link">对比 XBOW</a>
+      </div>
+      <div class="kf-list">
+        <div class="footer-col-title">公司</div>
+        <a href="/docs-cn/shannon/about" class="footer-link">关于 Keygraph</a>
+        <a href="/docs-cn/shannon/contact" class="footer-link">联系我们</a>
+      </div>
+      </div>
+      <div class="kf-brand">
+        <a href="/docs-cn/shannon/"><img src="/docs-cn/shannon/public/keygraph-logo.svg?v=1" alt="Keygraph" width="150" height="35" loading="lazy"></a>
+        <p>持续智能体渗透测试</p>
+        <p>&copy; 2026 Keygraph, Inc. 保留所有权利。</p>
+      </div>
+      <div class="kf-side">
+        <div class="footer-socials">
+          <a href="https://www.linkedin.com/company/keygraph/" aria-label="LinkedIn">
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><mask id="kgi-linkedin-ft" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><path d="M-2 -2H26V26H-2Z" fill="#fff" stroke="none"/><path d="M5.5 9.75H8.5V18.5H5.5Z" fill="#000" stroke="none"/><circle cx="7" cy="6.8" r="1.8" fill="#000" stroke="none"/><path d="M11 9.75H13.75V11.25Q14.75 9.5 16.25 9.5Q19 9.5 19 13V18.5H16V13.75Q16 12 15 12Q14 12 14 13.75V18.5H11Z" fill="#000" stroke="none"/></mask><g mask="url(#kgi-linkedin-ft)"><path d="M2 2H22V22H2Z" fill="currentColor" stroke="none"/></g></g></svg>
+          </a>
+          <a href="mailto:support@keygraph.io" aria-label="Email">
+            <svg width="16" height="16" viewBox="0 0 24 24"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><path d="M2 5L12 13L22 5Z" fill="currentColor" stroke="none"/><path d="M2 5H22V19H2ZM2 5L12 13L22 5"/></g></svg>
+          </a>
+          <a href="https://github.com/KeygraphHQ/shannon" aria-label="GitHub">
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><mask id="kgi-github-ft" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><path d="M-2 -2H26V26H-2Z" fill="#fff" stroke="none"/><path d="M6.5 5Q8.75 5.1 10 6.5Q12 6.1 14 6.5Q15.25 5.1 17.5 5Q18.1 6.8 17.6 8.2Q18.9 9.6 18.8 11.4Q18.5 15.6 14.2 16Q15 16.9 15 18.5V24H9V18.5Q9 16.9 9.8 16Q5.5 15.6 5.2 11.4Q5.1 9.6 6.4 8.2Q5.9 6.8 6.5 5Z" fill="#000" stroke="none"/><path d="M9.5 19.4Q6.9 19.9 6.1 18.2Q5.5 16.9 4.4 16.6" stroke="#000"/></mask><g mask="url(#kgi-github-ft)"><circle cx="12" cy="12" r="9.3" fill="currentColor"/></g></g></svg>
+          </a>
+          <a href="https://www.youtube.com/@KeygraphHQ" aria-label="YouTube">
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><mask id="kgi-youtube-ft" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><path d="M-2 -2H26V26H-2Z" fill="#fff" stroke="none"/><path d="M9.75 8.25L16 12L9.75 15.75Z" fill="#000" stroke="none"/></mask><g mask="url(#kgi-youtube-ft)"><path d="M1.5 5H22.5V19H1.5Z" fill="currentColor" stroke="none"/></g></g></svg>
+          </a>
+          <a href="https://discord.gg/keygraph-community" aria-label="Discord">
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><mask id="kgi-discord-ft" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><path d="M-2 -2H26V26H-2Z" fill="#fff" stroke="none"/><circle cx="8.6" cy="12" r="1.9" fill="#000" stroke="none"/><circle cx="15.4" cy="12" r="1.9" fill="#000" stroke="none"/></mask><g mask="url(#kgi-discord-ft)"><path d="M9.25 4Q6.6 4.4 4.4 5.5Q1.2 11 2 17.4Q4.5 19.5 7.2 20L8.6 17.7Q12 18.6 15.4 17.7L16.8 20Q19.5 19.5 22 17.4Q22.8 11 19.6 5.5Q17.4 4.4 14.75 4L14 5.5Q12 5.2 10 5.5Z" fill="currentColor" stroke="none"/></g></g></svg>
+          </a>
+          <a href="https://x.com/KeygraphHQ" aria-label="X">
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><g class="kgi" fill="none" stroke="currentColor" stroke-width="1.472" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><path d="M3.5 3.25H8L20.5 20.75H16ZM19.5 2.75L13.35 10.1M10.65 13.9L4.5 21.25"/></g></svg>
+          </a>
+        </div>
+        <div class="kf-line">
+          <a href="/docs-cn/shannon/trust" class="footer-link">信任中心</a>
+          <a href="/docs-cn/shannon/code-security-posture" class="footer-link">代码安全态势</a>
+          <a href="/docs-cn/shannon/subprocessors" class="footer-link">子处理者</a>
+          <a href="/docs-cn/shannon/terms" class="footer-link">服务条款</a>
+          <a href="/docs-cn/shannon/privacy" class="footer-link">隐私政策</a>
+          <a href="/docs-cn/shannon/dpa" class="footer-link">数据处理协议（DPA）</a>
+          <a href="/docs-cn/shannon/privacy" class="footer-link" data-cc="show-preferencesModal">Cookie 设置</a>
+        </div>
+      </div>
+    </div>
+    
+    <div class="kf-shannon" aria-hidden="true"><canvas class="kh-canvas"></canvas></div>
+  </div>
+</footer>
+
+<script nonce="nRVzGZLRbjVWkE1fMFnkbOIw">
+(function() {
+  function activateCharts() {
+    document.querySelectorAll('.flow-chart-animated:not(.active)').forEach(el => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.88) {
+        el.classList.add('active');
+      }
+    });
+  }
+  window.addEventListener('scroll', activateCharts, { passive: true });
+  window.addEventListener('load', activateCharts);
+  activateCharts();
+})();
+</script>
+
+<script nonce="nRVzGZLRbjVWkE1fMFnkbOIw">
+/* The header stays in full at the top of the page at every scroll position. */
+(function () {
+  var nav = document.getElementById('main-nav');
+  if (!nav) return;
+  var logo = nav.querySelector('.nav-logo');
+  var plate = document.querySelector('.p2-hero-plate');
+  function onScroll() {
+    /* Whether the wordmark is currently overlapping the hero plate. Measured
+       from the two boxes rather than a scroll threshold, so it stays correct
+       as the plate's height changes with the viewport. */
+    if (logo && plate) {
+      var l = logo.getBoundingClientRect(), p = plate.getBoundingClientRect();
+      nav.classList.toggle('is-over-hero', l.bottom > p.top && l.top < p.bottom);
+    }
+  }
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+})();
+
+/* Outro fade. Progress is measured from the panel's own position rather than a
+   page-scroll threshold, so it behaves the same however tall the page above it
+   ends up being. */
+(function () {
+  var outro = document.getElementById('p2-outro');
+  if (!outro) return;
+  var mark = outro.querySelector('.p2-outro-mark');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var queued = false;
+
+  /* Where the letterforms actually start, as a percentage of the panel. Geist
+     sets its ink top 0.145em below the line box top (baseline at 0.855em less
+     a 0.710em cap rise), and the line box is what getBoundingClientRect
+     reports -- so the gradient would begin high by that much without it. */
+  function measure() {
+    if (!mark) return;
+    var pr = outro.getBoundingClientRect();
+    var mr = mark.getBoundingClientRect();
+    if (!pr.height) return;
+    var fs = parseFloat(getComputedStyle(mark).fontSize) || 0;
+    var inkTop = (mr.top - pr.top) + 0.145 * fs;
+    outro.style.setProperty('--mark-ink-top',
+      Math.max(0, Math.min(100, inkTop / pr.height * 100)).toFixed(2) + '%');
+  }
+  function apply() {
+    queued = false;
+    if (reduce.matches) return;
+    var r = outro.getBoundingClientRect();
+    /* 0 while the panel's top is still a full viewport away, 1 by the time it
+       has risen through 70% of the viewport. */
+    var span = window.innerHeight * 0.7;
+    var p = 1 - (r.top - window.innerHeight * 0.3) / span;
+    outro.style.setProperty('--outro', Math.max(0, Math.min(1, p)).toFixed(3));
+  }
+  function onScroll() {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(apply);
+  }
+  measure();
+  apply();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', function () { measure(); onScroll(); }, { passive: true });
+  window.addEventListener('load', measure);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+})();
+
+// Mobile nav hamburger
+(function() {
+  var hamburger = document.getElementById('nav-hamburger');
+  var menu = document.getElementById('nav-mobile-menu');
+  if (hamburger && menu) {
+    hamburger.addEventListener('click', function(e) {
+      e.stopPropagation();
+      hamburger.classList.toggle('open');
+      menu.classList.toggle('open');
+    });
+    document.addEventListener('click', function(e) {
+      if (!hamburger.contains(e.target) && !menu.contains(e.target)) {
+        hamburger.classList.remove('open');
+        menu.classList.remove('open');
+      }
+    });
+  }
+})();
+</script>
+<script defer src="public/lattice-crosses.js?v=1" nonce="nRVzGZLRbjVWkE1fMFnkbOIw"></script>
+<script defer src="public/nav-morph.js?v=4" nonce="nRVzGZLRbjVWkE1fMFnkbOIw"></script>
+<script defer src="/docs-cn/shannon/public/plain-chat.js?v=12" nonce="nRVzGZLRbjVWkE1fMFnkbOIw"></script>
+<script defer src="/docs-cn/shannon/public/closing-screen.js?v=3" nonce="nRVzGZLRbjVWkE1fMFnkbOIw"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" nonce="nRVzGZLRbjVWkE1fMFnkbOIw" data-cf-beacon='{"version":"2024.11.0","token":"b19c53e784cc40d2bdee6b6b412b14cd","spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

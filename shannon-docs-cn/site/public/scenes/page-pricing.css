@@ -1,0 +1,70 @@
+/* 定价: the four plans, what each one has, the questions, and how a seat
+   is counted. */
+
+/* 方案. One row each, the price at full size. */
+.sx-plans { padding: 72px 0 24px; }
+.sx-plans .sx-table { margin-top: 0; }
+.sx-plans .sx-table tr:last-child :is(th, td) { border-bottom: 1px solid var(--kg-rule); }
+.sx-plans .sx-table :is(th, td) { box-sizing: border-box; padding: 40px 0 44px; vertical-align: top; }
+.sx-nb { white-space: nowrap; }
+.sx-c1 { width: 30%; }
+.sx-c3 { width: 32%; }
+.sx-plans .sx-table tbody th { width: auto; padding-right: 24px; }
+.sx-plans .sx-table td:last-child { width: auto; }
+:is(#main-content, main) .sx-plans h2 { font-size: clamp(24px, 2vw, 30px); line-height: 1.12; letter-spacing: -0.025em; max-width: none; }
+:is(#main-content, main) .sx-plans th p { margin-top: 12px; max-width: 26ch; }
+.sx-plans .sx-price span { display: block; line-height: 0.74; font-size: clamp(72px, 7.8vw, 118px); }
+.sx-plans .sx-price small { display: block; margin: 26px 0 0; max-width: none; }
+.sx-plans td li { padding: 0 0 7px; text-wrap: pretty; }
+.sx-plans td a { display: inline-block; margin-top: 14px; }
+
+/* The matrix. The table is the picture: solid where a plan has it, a ring
+   where it does not. The plan names stay at the top while it passes. */
+html #main-content .sx-matrix { overflow: clip; }
+#compare { scroll-margin-top: 96px; }
+.sx-matrix .sx-compare { margin-top: 8px; }
+.sx-matrix .sx-compare thead td { border-top: 0; }
+.sx-matrix .sx-compare thead th { padding-right: 12px; overflow-wrap: anywhere; }
+@media (min-width: 761px) and (max-width: 1000px) {
+  .sx-matrix :is(thead td, tbody th) { width: 36%; }
+}
+.sx-matrix thead :is(th, td) { position: sticky; top: 0; z-index: 2; height: 126px; box-sizing: border-box; padding-top: 0; padding-bottom: 18px; vertical-align: bottom; background: var(--kg-page); box-shadow: inset 0 -1px 0 var(--kg-guide); }
+.sx-matrix .sx-compare :is(th, td) { padding-top: 17px; padding-bottom: 18px; }
+@media (min-width: 1001px) { .sx-matrix :is(thead td, tbody th) { width: 44%; } }
+.sx-matrix th .sx-tag { max-width: 54ch; text-wrap: pretty; }
+.sx-matrix .sx-compare .sx-band th { padding-top: 72px; }
+.sx-matrix .sx-compare .sx-band:first-child th { padding-top: 36px; }
+.sx-matrix tbody .sx-mark { width: 17px; height: 17px; vertical-align: -3px; }
+
+/* The questions. The abacus lies across the page, and its bar stands between
+   the two lists under it: the general questions and the billing ones. */
+.sx-questions { padding-top: 40px; }
+.sx-abacus { position: relative; height: 600px; }
+.sx-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 64px; align-items: start; }
+:is(#main-content, main) .sx .sx-two h2 { font-size: clamp(40px, 4.7vw, 70px); }
+:is(#main-content, main) .sx .sx-two h2 + p { margin-top: 18px; max-width: none; }
+.sx-two .sx-faq { margin-top: 44px; }
+.sx-two .sx-faq summary { font-size: 24px; }
+.sx-two .sx-faq summary::before, .sx-two .sx-faq summary::after { top: 37px; }
+.sx-a p strong { font-weight: 500; color: var(--kg-ink); }
+.sx-a .sx-lines { margin: 4px 0 18px; max-width: 68ch; }
+.sx-a .sx-lines > div > :last-child { white-space: normal; }
+.sx-a .sx-lines i { font-style: normal; margin-left: 18px; white-space: nowrap; }
+
+@media (max-width: 1000px) {
+  .sx-c3 { width: 34%; }
+  .sx-abacus { height: 480px; }
+  .sx-two { gap: 88px 0; }
+}
+@media (max-width: 760px) {
+  .sx-plans { padding: 40px 0 0; }
+  .sx-matrix .sx-compare :is(thead td, tbody th) { width: 32%; }
+  .sx-matrix thead :is(th, td) { height: auto; }
+  .sx-questions { padding-top: 24px; }
+  .sx-a .sx-lines > div > :last-child { text-align: left; }
+  .sx-a .sx-lines i { margin: 0 14px 0 0; }
+  .sx-abacus { height: 400px; }
+  .sx-two { gap: 72px 0; }
+  .sx-two .sx-faq { margin-top: 32px; }
+  .sx-two .sx-faq summary::before, .sx-two .sx-faq summary::after { top: 33px; }
+}

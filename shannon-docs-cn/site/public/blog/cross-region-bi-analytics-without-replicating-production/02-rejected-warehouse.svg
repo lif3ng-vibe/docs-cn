@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="39 14 824 268" width="1005" height="327" role="img" aria-label="Rejected design: replicating production tables into a central warehouse">
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9A968E"/></marker>
+<marker id="aht" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#F2ECE0"/></marker>
+</defs>
+<rect width="900" height="300" fill="#121110"/>
+<text x="450" y="34" font-family="'neue-haas-grotesk-text','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#C5C0B6" text-anchor="middle">Rejected: replicate the tables, then guard the copy</text>
+<rect x="40" y="70" width="190" height="54" rx="6" fill="#121110" stroke="#64615C" stroke-width="1.25"/>
+<text x="135" y="91" font-family="'neue-haas-grotesk-text','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" font-weight="500" fill="#F2ECE0" text-anchor="middle">NA production</text>
+<text x="135" y="110" font-family="'neue-haas-grotesk-text','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#9A968E" text-anchor="middle">PostgreSQL</text>
+<line x1="238" y1="97" x2="350" y2="165" stroke="#9A968E" stroke-width="1" stroke-linecap="round" marker-end="url(#ah)"/>
+<rect x="40" y="138" width="190" height="54" rx="6" fill="#121110" stroke="#64615C" stroke-width="1.25"/>
+<text x="135" y="159" font-family="'neue-haas-grotesk-text','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" font-weight="500" fill="#F2ECE0" text-anchor="middle">EU production</text>
+<text x="135" y="178" font-family="'neue-haas-grotesk-text','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#9A968E" text-anchor="middle">PostgreSQL</text>
+<line x1="238" y1="165" x2="350" y2="165" stroke="#9A968E" stroke-width="1" stroke-linecap="round" marker-end="url(#ah)"/>
+<rect x="40" y="206" width="190" height="54" rx="6" fill="#121110" stroke="#64615C" stroke-width="1.25"/>
+<text x="135" y="227" font-family="'neue-haas-grotesk-text','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" font-weight="500" fill="#F2ECE0" text-anchor="middle">Attio</text>
+<text x="135" y="246" font-family="'neue-haas-grotesk-text','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#9A968E" text-anchor="middle">CRM</text>
+<line x1="238" y1="233" x2="350" y2="165" stroke="#9A968E" stroke-width="1" stroke-linecap="round" marker-end="url(#ah)"/>
+<rect x="358" y="128" width="220" height="74" rx="6" fill="#121110" stroke="#64615C" stroke-width="1.25"/>
+<text x="468" y="159" font-family="'neue-haas-grotesk-text','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" font-weight="500" fill="#F2ECE0" text-anchor="middle">central copy</text>
+<text x="468" y="178" font-family="'neue-haas-grotesk-text','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#9A968E" text-anchor="middle">of production</text>
+<line x1="586" y1="165" x2="678" y2="165" stroke="#9A968E" stroke-width="1" stroke-linecap="round" marker-end="url(#ah)"/>
+<rect x="686" y="135" width="176" height="60" rx="6" fill="#121110" stroke="#64615C" stroke-width="1.25"/>
+<text x="774" y="170" font-family="'neue-haas-grotesk-text','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" font-weight="500" fill="#F2ECE0" text-anchor="middle">Metabase</text>
+<text x="450" y="273" font-family="'neue-haas-grotesk-text','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#9A968E" text-anchor="middle">a full pile of production-derived data, reachable by more tools than production ever was</text>
+</svg>

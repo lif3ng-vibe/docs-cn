@@ -1,0 +1,874 @@
+[
+ {
+  "s": "<title>Shannon | Autonomous AI Pentester for Web Apps and APIs</title>",
+  "cn": "<title>Shannon（汉化版）| 面向 Web 应用与 API 的自主 AI 渗透测试工具</title>"
+ },
+ {
+  "s": "content=\"Shannon | Autonomous AI Pentester for Web Apps and APIs\"",
+  "cn": "content=\"Shannon | 面向 Web 应用与 API 的自主 AI 渗透测试工具\""
+ },
+ {
+  "s": "content=\"Shannon is an open-source autonomous AI pentester for web apps and APIs. It executes real exploits and reports only proven vulnerabilities.\"",
+  "cn": "content=\"Shannon 是一款面向 Web 应用与 API 的开源自主 AI 渗透测试工具。它会执行真实的漏洞利用，只报告已被证实的漏洞。\""
+ },
+ {
+  "s": "Shannon, an autonomous AI pentester for web applications and APIs",
+  "cn": "Shannon，一款面向 Web 应用与 API 的自主 AI 渗透测试工具"
+ },
+ {
+  "s": "aria-label=\"Shannon stars on GitHub\"",
+  "cn": "aria-label=\"Shannon 在 GitHub 上的 star 数\""
+ },
+ {
+  "s": "Stars on GitHub",
+  "cn": "GitHub star 数"
+ },
+ {
+  "s": "Open-source pentesting for web apps and APIs.",
+  "cn": "面向 Web 应用与 API 的开源渗透测试。"
+ },
+ {
+  "s": "View on GitHub&nbsp;&rarr;",
+  "cn": "在 GitHub 上查看&nbsp;&rarr;"
+ },
+ {
+  "s": "Join the Discord&nbsp;&rarr;",
+  "cn": "加入 Discord&nbsp;&rarr;"
+ },
+ {
+  "s": "Launch Shannon",
+  "cn": "启动 Shannon"
+ },
+ {
+  "s": ">Terminal<",
+  "cn": ">终端<"
+ },
+ {
+  "s": "aria-label=\"Copy command\"",
+  "cn": "aria-label=\"复制命令\""
+ },
+ {
+  "s": "aria-label=\"Copy commands\"",
+  "cn": "aria-label=\"复制命令\""
+ },
+ {
+  "s": "Run Shannon locally. See the <a href=\"#quick-start\">requirements</a> or <a href=\"#editions\">compare editions</a>.",
+  "cn": "在本地运行 Shannon。查看<a href=\"#quick-start\">运行要求</a>或<a href=\"#editions\">对比各版本</a>。"
+ },
+ {
+  "s": "Run the CLI locally or in CI/CD. Export findings as PDF or SARIF.",
+  "cn": "在本地或 CI/CD 中运行 CLI。把发现项导出为 PDF 或 SARIF。"
+ },
+ {
+  "s": "Every confirmed finding comes with proof.",
+  "cn": "每个已确认的发现项都附带证据。"
+ },
+ {
+  "s": "The report shows how to reproduce each issue in the running app.",
+  "cn": "报告会展示如何在运行中的应用里复现每个问题。"
+ },
+ {
+  "s": "Where Shannon fits",
+  "cn": "Shannon 的定位"
+ },
+ {
+  "s": "Why the name?",
+  "cn": "为什么叫这个名字？"
+ },
+ {
+  "s": "Claude Shannon founded information theory. Each test reduces uncertainty about how the app behaves.",
+  "cn": "Claude Shannon 创立了信息论。每一次测试都会减少关于应用行为的不确定性。"
+ },
+ {
+  "s": "One agent, three editions",
+  "cn": "同一个智能体，三个版本"
+ },
+ {
+  "s": "Run Shannon 开源版 yourself. Pro and 企业版 use the same agent and add shared workflows.",
+  "cn": "自己运行 Shannon 开源版。Pro 与企业版使用同一个智能体，并增加共享的工作流。"
+ },
+ {
+  "s": "Code and runtime",
+  "cn": "代码与运行时"
+ },
+ {
+  "s": "Shannon compares what it finds in the source with how the app and its APIs behave in practice.",
+  "cn": "Shannon 会把源码中的发现与应用及其 API 的实际行为进行比对。"
+ },
+ {
+  "s": "Release coverage",
+  "cn": "发布覆盖"
+ },
+ {
+  "s": "Test staging builds as you ship, including internal apps and APIs that rarely get a dedicated pentest.",
+  "cn": "在发布时测试预发构建，包括很少有机会做专门渗透测试的内部应用与 API。"
+ },
+ {
+  "s": "Expert review",
+  "cn": "专家审阅"
+ },
+ {
+  "s": "Human pentesters bring business context and judgment to critical systems and unexpected attack paths.",
+  "cn": "人类渗透测试专家为关键系统与意想不到的攻击路径带来业务语境与判断。"
+ },
+ {
+  "s": "Sample reports",
+  "cn": "示例报告"
+ },
+ {
+  "s": "We tested Photoview 2.4.0 separately from Doyensec’s Aikido-sponsored study of Aikido and XBOW.",
+  "cn": "我们单独测试了 Photoview 2.4.0，与 Doyensec 受 Aikido 委托开展的 Aikido 与 XBOW 对比研究相互独立。"
+ },
+ {
+  "s": "<span class=\"sx-num\">$6.10</span> in tokens for the lowest-cost run",
+  "cn": "最低成本一次运行的 token 开销：<span class=\"sx-num\">$6.10</span>"
+ },
+ {
+  "s": "Shannon 3.0 benchmark",
+  "cn": "Shannon 3.0 基准测试"
+ },
+ {
+  "s": "All three runs found the critical pre-auth SQL injection (CVSS 9.8). Token costs ranged from $6.10 to $115. The Claude Opus 5 run verified 23 issues, including six of the seven Photoview later patched.",
+  "cn": "三次运行都发现了严重的预认证 SQL 注入（CVSS 9.8）。token 开销从 $6.10 到 $115 不等。Claude Opus 5 那次运行验证了 23 个问题，其中六个属于 Photoview 后来修复的七个问题之列。"
+ },
+ {
+  "s": "<a href=\"/shannon-benchmark\">See the benchmark&nbsp;&rarr;</a>",
+  "cn": "<a href=\"/shannon-benchmark\">查看基准测试&nbsp;&rarr;</a>"
+ },
+ {
+  "s": ">View report&nbsp;&rarr;<",
+  "cn": ">查看报告&nbsp;&rarr;<"
+ },
+ {
+  "s": "Read the <a href=\"https://doyensec.com/resources/ComparingAIApplication安全Testing平台s_Doyensec.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">Doyensec study</a> and our <a href=\"https://github.com/KeygraphHQ/shannon/blob/main/docs/shannon-xbow-aikido-benchmark.md\" target=\"_blank\" rel=\"noopener noreferrer\">follow-up comparison</a> for methodology and limitations.",
+  "cn": "阅读 <a href=\"https://doyensec.com/resources/ComparingAIApplicationSecurityTestingPlatforms_Doyensec.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">Doyensec 研究</a>与我们的<a href=\"https://github.com/KeygraphHQ/shannon/blob/main/docs/shannon-xbow-aikido-benchmark.md\" target=\"_blank\" rel=\"noopener noreferrer\">后续对比</a>，了解方法与局限。"
+ },
+ {
+  "s": "Quick start",
+  "cn": "快速开始"
+ },
+ {
+  "s": "Shannon pulls a temporary worker from Docker Hub, mounts your repository read-only and saves results locally.",
+  "cn": "Shannon 会从 Docker Hub 拉取一个临时 worker，以只读方式挂载你的仓库，并把结果保存在本地。"
+ },
+ {
+  "s": ">Required<",
+  "cn": ">必需<"
+ },
+ {
+  "s": "<a href=\"https://docs.docker.com/get-docker/\" target=\"_blank\" rel=\"noopener noreferrer\">Get Docker&nbsp;&rarr;</a>",
+  "cn": "<a href=\"https://docs.docker.com/get-docker/\" target=\"_blank\" rel=\"noopener noreferrer\">获取 Docker&nbsp;&rarr;</a>"
+ },
+ {
+  "s": "<p>For ",
+  "cn": "<p>供 "
+ },
+ {
+  "s": ". <a href=\"https://nodejs.org/\" target=\"_blank\" rel=\"noopener noreferrer\">Get Node.js&nbsp;&rarr;</a>",
+  "cn": "。<a href=\"https://nodejs.org/\" target=\"_blank\" rel=\"noopener noreferrer\">获取 Node.js&nbsp;&rarr;</a>"
+ },
+ {
+  "s": "AI provider credentials",
+  "cn": "AI 提供方凭据"
+ },
+ {
+  "s": "Your own key",
+  "cn": "使用你自己的密钥"
+ },
+ {
+  "s": "Anthropic, OpenAI, xAI (Grok through AWS Bedrock or Azure for now), AWS Bedrock, and any other provider in the harness catalogue. Keygraph never proxies your model traffic. <a href=\"/docs/how-to/ai-providers/\">AI providers&nbsp;&rarr;</a>",
+  "cn": "Anthropic、OpenAI、xAI（Grok 目前经由 AWS Bedrock 或 Azure 提供）、AWS Bedrock，以及 Pi harness 目录中的任何其他提供方。Keygraph 绝不代理你的模型流量。<a href=\"/docs/how-to/ai-providers/\">AI 提供方&nbsp;&rarr;</a>"
+ },
+ {
+  "s": "Cyber safeguards cleared",
+  "cn": "已确认提供商的安全护栏"
+ },
+ {
+  "s": "Before your first run",
+  "cn": "首次运行之前"
+ },
+ {
+  "s": "Anthropic and OpenAI safeguards can interrupt a scan. Review their guidance for authorized testers first.",
+  "cn": "Anthropic 与 OpenAI 的安全护栏可能中断扫描。请先阅读它们面向授权测试者的指引。"
+ },
+ {
+  "s": "Quickstart",
+  "cn": "快速开始"
+ },
+ {
+  "s": "Shannon actively executes exploits",
+  "cn": "Shannon 会主动执行漏洞利用"
+ },
+ {
+  "s": "Run it only against applications and environments you own or have explicit written authorization to test. Do not run Shannon against production systems.",
+  "cn": "只对你拥有或已获得明确书面授权测试的应用与环境运行它。不要对生产系统运行 Shannon。"
+ },
+ {
+  "s": "You can also use <a href=\"/docs/how-to/ai-providers/\">OpenAI Codex (ChatGPT Plus and Pro) subscriptions</a>. Grok subscriptions are currently unsupported. For setup details, see the <a href=\"/docs/\">documentation</a>.",
+  "cn": "你还可以使用 <a href=\"/docs/how-to/ai-providers/\">OpenAI Codex（ChatGPT Plus 与 Pro）订阅</a>。Grok 订阅目前不受支持。配置细节见<a href=\"/docs/\">文档</a>。"
+ },
+ {
+  "s": "What’s included",
+  "cn": "包含哪些能力"
+ },
+ {
+  "s": "Authenticated testing, resumable scans, release checks and reports in PDF, Markdown, JSON and SARIF.",
+  "cn": "认证测试、可恢复的扫描、发布检查，以及 PDF、Markdown、JSON 与 SARIF 报告。"
+ },
+ {
+  "s": "All 12 capabilities",
+  "cn": "全部 12 项能力"
+ },
+ {
+  "s": "Verified findings",
+  "cn": "已验证的发现项"
+ },
+ {
+  "s": "Each confirmed vulnerability includes a reproducible proof of concept.",
+  "cn": "每个已确认的漏洞都包含可复现的概念验证（PoC）。"
+ },
+ {
+  "s": "Advanced code analysis",
+  "cn": "深度代码分析"
+ },
+ {
+  "s": "Maps architecture, trust boundaries, interfaces, data flows, and critical assets before sending credible attack paths to live pentesting agents.",
+  "cn": "在把可信的攻击路径交给在线渗透测试智能体之前，先梳理架构、信任边界、接口、数据流与关键资产。"
+ },
+ {
+  "s": "Automated testing",
+  "cn": "自动化测试"
+ },
+ {
+  "s": "Runs reconnaissance, analysis, exploitation, and reporting from a single command.",
+  "cn": "一条命令即可完成侦察、分析、利用与报告。"
+ },
+ {
+  "s": "Live progress",
+  "cn": "实时进度"
+ },
+ {
+  "s": "Follow the scan and review results in your terminal.",
+  "cn": "在终端里跟进扫描进度并审阅结果。"
+ },
+ {
+  "s": "Authenticated testing",
+  "cn": "认证测试"
+ },
+ {
+  "s": "Supports credentials, login flows, TOTP, email authentication, focus areas, and rules of engagement through configuration.",
+  "cn": "通过配置支持凭据、登录流程、TOTP、邮件认证、重点区域与交战规则。"
+ },
+ {
+  "s": "OWASP-focused coverage",
+  "cn": "聚焦 OWASP 的覆盖面"
+ },
+ {
+  "s": "Tests for exploitable injection, XSS, SSRF, broken authentication, and broken authorization.",
+  "cn": "测试可利用的注入、XSS、SSRF、失效的认证与失效的授权。"
+ },
+ {
+  "s": "Resumable workspaces",
+  "cn": "可恢复的工作区"
+ },
+ {
+  "s": "Resumes interrupted scans without repeating completed work.",
+  "cn": "恢复被中断的扫描，不重复已完成的工作。"
+ },
+ {
+  "s": "Keep report artifacts and gate releases in GitHub Actions or GitLab CI/CD.",
+  "cn": "在 GitHub Actions 或 GitLab CI/CD 中保留报告产物并把关发布。"
+ },
+ {
+  "s": "<h3>Reports</h3>",
+  "cn": "<h3>报告</h3>"
+ },
+ {
+  "s": "PDF, Markdown, JSON and SARIF 2.1.0. SARIF is on by default for exploit-mode scans and labels unconfirmed findings separately.",
+  "cn": "PDF、Markdown、JSON 与 SARIF 2.1.0。漏洞利用模式扫描默认写出 SARIF，并单独标注未能确认的发现项。"
+ },
+ {
+  "s": "Model choice",
+  "cn": "模型选择"
+ },
+ {
+  "s": "Supports Anthropic, OpenAI, xAI (Grok through AWS Bedrock or Azure for now), AWS Bedrock, compatible APIs and LLM gateways, and local models served through Ollama, vLLM, or LM Studio.",
+  "cn": "支持 Anthropic、OpenAI、xAI（Grok 目前经由 AWS Bedrock 或 Azure 提供）、AWS Bedrock、兼容 API 与 LLM 网关，以及通过 Ollama、vLLM 或 LM Studio 提供的本地模型。"
+ },
+ {
+  "s": "Local storage",
+  "cn": "本地存储"
+ },
+ {
+  "s": "Results stay local. Model requests go directly to the endpoint you choose.",
+  "cn": "结果保存在本地。模型请求直接发往你选择的端点。"
+ },
+ {
+  "s": "Isolation",
+  "cn": "隔离"
+ },
+ {
+  "s": "Each scan gets a temporary Docker container and its own workspace.",
+  "cn": "每次扫描都有独立的临时 Docker 容器与自己的工作区。"
+ },
+ {
+  "s": "CI/CD integrations",
+  "cn": "CI/CD 集成"
+ },
+ {
+  "s": "Test staging and development builds in GitHub Actions or GitLab CI/CD.",
+  "cn": "在 GitHub Actions 或 GitLab CI/CD 中测试预发与开发构建。"
+ },
+ {
+  "s": "Artifacts",
+  "cn": "产物"
+ },
+ {
+  "s": "Keep PDF, Markdown and SARIF reports, plus scan and agent logs, even for incomplete runs.",
+  "cn": "保留 PDF、Markdown 与 SARIF 报告，以及扫描与智能体日志，未完成的运行也不例外。"
+ },
+ {
+  "s": "Triggers",
+  "cn": "触发方式"
+ },
+ {
+  "s": "Run on pull requests, releases or a schedule. Incomplete scans are distinct from clean runs.",
+  "cn": "可在 pull request、发布或定时任务时运行。未完成的扫描与干净的运行会明确区分。"
+ },
+ {
+  "s": "Severity gates",
+  "cn": "严重级别门槛"
+ },
+ {
+  "s": "Only findings marked ",
+  "cn": "只有标记为 "
+ },
+ {
+  "s": " count toward your optional severity threshold.",
+  "cn": " 的发现项才计入你可选的严重级别门槛。"
+ },
+ {
+  "s": "Official integrations",
+  "cn": "官方集成"
+ },
+ {
+  "s": "<a href=\"https://github.com/KeygraphHQ/shannon-action\" target=\"_blank\" rel=\"noopener noreferrer\">Shannon GitHub Action&nbsp;&rarr;</a><br><a href=\"https://github.com/marketplace/actions/shannon-ai-pentester\" target=\"_blank\" rel=\"noopener noreferrer\">GitHub Marketplace listing&nbsp;&rarr;</a><br><a href=\"https://gitlab.com/KeygraphHQ/shannon-ci\" target=\"_blank\" rel=\"noopener noreferrer\">GitLab CI/CD component&nbsp;&rarr;</a>",
+  "cn": "<a href=\"https://github.com/KeygraphHQ/shannon-action\" target=\"_blank\" rel=\"noopener noreferrer\">Shannon GitHub Action&nbsp;&rarr;</a><br><a href=\"https://github.com/marketplace/actions/shannon-ai-pentester\" target=\"_blank\" rel=\"noopener noreferrer\">GitHub Marketplace 页面&nbsp;&rarr;</a><br><a href=\"https://gitlab.com/KeygraphHQ/shannon-ci\" target=\"_blank\" rel=\"noopener noreferrer\">GitLab CI/CD 组件&nbsp;&rarr;</a>"
+ },
+ {
+  "s": "GitHub Actions example and requirements",
+  "cn": "GitHub Actions 示例与要求"
+ },
+ {
+  "s": ">Requirements<",
+  "cn": ">要求<"
+ },
+ {
+  "s": "How findings are verified",
+  "cn": "发现项如何被验证"
+ },
+ {
+  "s": "Shannon compares code analysis with live testing. Only confirmed findings count toward release gates.",
+  "cn": "Shannon 将代码分析与在线实测相互印证。只有已确认的发现项才计入发布门槛。"
+ },
+ {
+  "s": "Application behavior",
+  "cn": "应用行为"
+ },
+ {
+  "s": "Shannon compares the running application with its source.",
+  "cn": "Shannon 会把运行中的应用与它的源码进行比对。"
+ },
+ {
+  "s": "Code analysis",
+  "cn": "代码分析"
+ },
+ {
+  "s": "It maps architecture, trust boundaries, interfaces, dependencies, data flows and critical assets.",
+  "cn": "它会梳理架构、信任边界、接口、依赖、数据流与关键资产。"
+ },
+ {
+  "s": "Deduplication",
+  "cn": "去重"
+ },
+ {
+  "s": "Shannon combines both sets of results and removes duplicates.",
+  "cn": "Shannon 合并两组结果并去除重复项。"
+ },
+ {
+  "s": "Live testing",
+  "cn": "实测"
+ },
+ {
+  "s": "The agents check suspected flaws in the running application.",
+  "cn": "智能体会在运行中的应用里核查可疑缺陷。"
+ },
+ {
+  "s": "Validation",
+  "cn": "验证"
+ },
+ {
+  "s": "Only issues with a working proof of concept count as confirmed.",
+  "cn": "只有具备可运行概念验证（PoC）的问题才算已确认。"
+ },
+ {
+  "s": "Reporting",
+  "cn": "报告输出"
+ },
+ {
+  "s": "PDF and Markdown include evidence. JSON and SARIF feed downstream tools.",
+  "cn": "PDF 与 Markdown 包含证据。JSON 与 SARIF 供下游工具使用。"
+ },
+ {
+  "s": "aria-label=\"The Shannon run, top to bottom: source code splits into recon with vulnerability analysis and agentic code analysis; both merge at finding reconciliation; the exploitation agents attack the running app; validation passes proven findings down to reporting and the CI/CD gate and sends the rest to discard.\"",
+  "cn": "aria-label=\"Shannon 的运行流程，自上而下：源码分成侦察与漏洞分析、智能体代码分析两路；两路在发现项对账处汇合；漏洞利用智能体攻击运行中的应用；验证环节把已证实的发现项交给报告与 CI/CD 门槛，其余则丢弃。\""
+ },
+ {
+  "s": "对比 editions",
+  "cn": "对比各版本"
+ },
+ {
+  "s": "Choose a local workflow or a shared platform.",
+  "cn": "选择本地工作流，或共享平台。"
+ },
+ {
+  "s": "Self-hosted · AGPL-3.0",
+  "cn": "自托管 · AGPL-3.0"
+ },
+ {
+  "s": "Run pentests locally or in CI/CD.",
+  "cn": "在本地或 CI/CD 中运行渗透测试。"
+ },
+ {
+  "s": "Shannon Pro and 企业版",
+  "cn": "Shannon Pro 与企业版"
+ },
+ {
+  "s": "Commercial · For teams",
+  "cn": "商业版 · 面向团队"
+ },
+ {
+  "s": "Share findings, review fixes and manage reporting across teams and repositories.",
+  "cn": "跨团队与仓库共享发现项、审阅修复并统一管理报告。"
+ },
+ {
+  "s": "对比 features by edition",
+  "cn": "按版本对比功能"
+ },
+ {
+  "s": "<th scope=\"col\">Capability</th>",
+  "cn": "<th scope=\"col\">能力</th>"
+ },
+ {
+  "s": "Pro and 企业版",
+  "cn": "Pro 与企业版"
+ },
+ {
+  "s": "Attack domains",
+  "cn": "攻击域"
+ },
+ {
+  "s": "Injection, XSS, SSRF, Auth, Authz, plus a miscellaneous exploit agent",
+  "cn": "注入、XSS、SSRF、认证、授权，外加一个杂项利用智能体"
+ },
+ {
+  "s": "The same five, plus SCA and secrets",
+  "cn": "同上五类，外加 SCA 与敏感信息"
+ },
+ {
+  "s": "Proof by exploitation",
+  "cn": "以漏洞利用为证明"
+ },
+ {
+  "s": "Included",
+  "cn": "包含"
+ },
+ {
+  "s": "Deployment",
+  "cn": "部署"
+ },
+ {
+  "s": "Ephemeral Docker container you run",
+  "cn": "由你运行的临时 Docker 容器"
+ },
+ {
+  "s": "Self-hosted in your VPC, or Keygraph cloud",
+  "cn": "在你的 VPC 中自托管，或使用 Keygraph 云端"
+ },
+ {
+  "s": "Model keys",
+  "cn": "模型密钥"
+ },
+ {
+  "s": "Bring your own",
+  "cn": "自带"
+ },
+ {
+  "s": "Output",
+  "cn": "输出"
+ },
+ {
+  "s": "PDF and Markdown reports, JSON, SARIF 2.1.0",
+  "cn": "PDF 与 Markdown 报告、JSON、SARIF 2.1.0"
+ },
+ {
+  "s": "The same, plus dashboard, history, and trends",
+  "cn": "同上，外加仪表盘、历史与趋势"
+ },
+ {
+  "s": "Within each run: candidates are merged and deduplicated before exploitation",
+  "cn": "单次运行内：候选项在利用之前先合并去重"
+ },
+ {
+  "s": "Content hash and LLM semantic comparison",
+  "cn": "内容哈希与 LLM 语义比对"
+ },
+ {
+  "s": "智能体 SAST identifies paths to test during a whitebox pentest",
+  "cn": "智能体 SAST 在白盒渗透测试中识别待测路径"
+ },
+ {
+  "s": "Standalone agentic SAST with secrets scanning and linked pentest results",
+  "cn": "独立的智能体 SAST，含敏感信息扫描，并与渗透测试结果关联"
+ },
+ {
+  "s": "Remediation",
+  "cn": "修复"
+ },
+ {
+  "s": "Not included",
+  "cn": "不包含"
+ },
+ {
+  "s": "Reviewable pull requests from validated findings",
+  "cn": "从已验证的发现项生成可审阅的修复 PR"
+ },
+ {
+  "s": "Cadence",
+  "cn": "节奏"
+ },
+ {
+  "s": "On demand, or in CI through the official GitHub Action and GitLab CI/CD component",
+  "cn": "按需运行，或通过官方 GitHub Action 与 GitLab CI/CD 组件在 CI 中运行"
+ },
+ {
+  "s": "Continuous, on every build",
+  "cn": "持续进行，随每次构建运行"
+ },
+ {
+  "s": "<th scope=\"row\">License</th>",
+  "cn": "<th scope=\"row\">许可证</th>"
+ },
+ {
+  "s": ">Commercial</td>",
+  "cn": ">商业版</td>"
+ },
+ {
+  "s": "<a href=\"/docs/explanations/keygraph-platform/\">Read the edition guide&nbsp;&rarr;</a>",
+  "cn": "<a href=\"/docs/explanations/keygraph-platform/\">阅读版本指南&nbsp;&rarr;</a>"
+ },
+ {
+  "s": "<h2>Documentation</h2>",
+  "cn": "<h2>文档</h2>"
+ },
+ {
+  "s": "Choose a guide for your setup.",
+  "cn": "为你的环境选择一份指南。"
+ },
+ {
+  "s": "<th scope=\"col\">Guide</th>",
+  "cn": "<th scope=\"col\">指南</th>"
+ },
+ {
+  "s": "Use it for",
+  "cn": "适用场景"
+ },
+ {
+  "s": "<a href=\"/docs/how-to/source-build/\">Source build and CLI commands</a>",
+  "cn": "<a href=\"/docs/how-to/source-build/\">源码构建与 CLI 命令</a>"
+ },
+ {
+  "s": "Cloning, building, common commands, output paths, and local development.",
+  "cn": "克隆、构建、常用命令、输出路径与本地开发。"
+ },
+ {
+  "s": "<a href=\"/docs/how-to/configuration/\">Configuration</a>",
+  "cn": "<a href=\"/docs/how-to/configuration/\">配置</a>"
+ },
+ {
+  "s": "Authenticated testing, login flows, rules of engagement, and report filters.",
+  "cn": "认证测试、登录流程、交战规则与报告过滤。"
+ },
+ {
+  "s": "<a href=\"/docs/how-to/ai-providers/\">AI providers</a>",
+  "cn": "<a href=\"/docs/how-to/ai-providers/\">AI 提供方</a>"
+ },
+ {
+  "s": "Selecting the model, the supported providers, and custom LLM gateways.",
+  "cn": "选择模型、受支持的提供方与自定义 LLM 网关。"
+ },
+ {
+  "s": "<a href=\"/docs/how-to/platforms/\">平台s and networking</a>",
+  "cn": "<a href=\"/docs/how-to/platforms/\">平台与网络</a>"
+ },
+ {
+  "s": "Windows and WSL2, Linux, macOS, Docker networking, local apps, and custom hostnames.",
+  "cn": "Windows 与 WSL2、Linux、macOS、Docker 网络、本地应用与自定义主机名。"
+ },
+ {
+  "s": "<a href=\"/docs/how-to/workspaces/\">Workspaces and resuming</a>",
+  "cn": "<a href=\"/docs/how-to/workspaces/\">工作区与恢复扫描</a>"
+ },
+ {
+  "s": "Naming workspaces, resuming interrupted scans, and workspace storage.",
+  "cn": "命名工作区、恢复被中断的扫描与工作区存储。"
+ },
+ {
+  "s": "<a href=\"/docs/explanations/safety/\">Safety and limitations</a>",
+  "cn": "<a href=\"/docs/explanations/safety/\">安全与限制</a>"
+ },
+ {
+  "s": "Authorized-use requirements, non-production guidance, mutative effects, cost, and model caveats.",
+  "cn": "授权使用要求、非生产环境指引、有改动性的操作、成本与模型注意事项。"
+ },
+ {
+  "s": "<a href=\"/docs/explanations/coverage-roadmap/\">Coverage and roadmap</a>",
+  "cn": "<a href=\"/docs/explanations/coverage-roadmap/\">覆盖面与路线图</a>"
+ },
+ {
+  "s": "Current vulnerability coverage and planned work.",
+  "cn": "当前的漏洞覆盖面与计划中的工作。"
+ },
+ {
+  "s": "<a href=\"/docs/explanations/keygraph-platform/\">Pro and 企业版</a>",
+  "cn": "<a href=\"/docs/explanations/keygraph-platform/\">Pro 与企业版</a>"
+ },
+ {
+  "s": "Exhaustive agentic SAST, continuous pentesting, full-lifecycle finding management, remediation, targeted verification, enterprise governance, and on-premises deployment.",
+  "cn": "穷尽式智能体 SAST、持续渗透测试、全生命周期发现项管理、修复、定向复验、企业治理与本地化部署。"
+ },
+ {
+  "s": "Safety, scope, and limitations",
+  "cn": "安全、范围与限制"
+ },
+ {
+  "s": "Shannon can create users, submit forms, change data and trigger outbound requests. Use a local, sandboxed or staging environment with disposable data. Never test production.",
+  "cn": "Shannon 可能创建用户、提交表单、改动数据并触发对外请求。请使用带有一次性数据的本地、沙箱或预发环境。绝不测试生产环境。"
+ },
+ {
+  "s": "Scope of OSS",
+  "cn": "OSS 的范围"
+ },
+ {
+  "s": "OSS focuses on pentesting. Pro, 企业版 and the 社区计划 add deeper SAST, more scanners and shared findings management.",
+  "cn": "OSS 专注于渗透测试。Pro、企业版与社区计划则提供更深入的 SAST、更多扫描器与共享的发现项管理。"
+ },
+ {
+  "s": "Review the report",
+  "cn": "审阅报告"
+ },
+ {
+  "s": "Models can generate inaccurate or weakly supported details.",
+  "cn": "模型可能生成不准确或依据不足的细节。"
+ },
+ {
+  "s": "Model capability varies",
+  "cn": "模型能力参差"
+ },
+ {
+  "s": "Results depend on how reliably a model follows instructions and uses tools. See the <a href=\"/docs/how-to/ai-providers/\">provider guide</a> for compatibility.",
+  "cn": "结果取决于模型遵循指令与使用工具的可靠程度。兼容性请见<a href=\"/docs/how-to/ai-providers/\">提供方指南</a>。"
+ },
+ {
+  "s": "Time and cost",
+  "cn": "时间与成本"
+ },
+ {
+  "s": "Run time and model fees vary with the provider and app complexity.",
+  "cn": "运行时长与模型费用因提供方和应用复杂度而异。"
+ },
+ {
+  "s": "Do not scan untrusted code",
+  "cn": "不要扫描不受信任的代码"
+ },
+ {
+  "s": "Untrusted repositories can expose AI tools to prompt injection.",
+  "cn": "不受信任的仓库会让 AI 工具暴露于提示注入。"
+ },
+ {
+  "s": "Authorized targets only",
+  "cn": "仅限已授权的目标"
+ },
+ {
+  "s": "Test only systems and repositories you own or have explicit written permission to test.",
+  "cn": "只测试你拥有或有明确书面许可测试的系统与仓库。"
+ },
+ {
+  "s": "Read the full <a href=\"/docs/explanations/safety/\">Safety and limitations</a> guide before running Shannon in a new environment.",
+  "cn": "在新环境中运行 Shannon 之前，请先阅读完整的<a href=\"/docs/explanations/safety/\">安全与限制</a>指南。"
+ },
+ {
+  "s": "License and acknowledgements",
+  "cn": "许可证与致谢"
+ },
+ {
+  "s": "Shannon 开源版 uses the GNU Affero General Public License v3.0. Commercial licenses offer alternative terms, support, private redistribution, managed-service use and more deployment options.",
+  "cn": "Shannon 开源版采用 GNU Affero General Public License v3.0。商业许可提供替代条款、支持、私有再分发、托管服务使用以及更多部署选项。"
+ },
+ {
+  "s": "For commercial licensing, contact <a href=\"mailto:shannon@keygraph.io\">shannon@keygraph.io</a>.",
+  "cn": "商业授权请联系 <a href=\"mailto:shannon@keygraph.io\">shannon@keygraph.io</a>。"
+ },
+ {
+  "s": "Acknowledgements",
+  "cn": "致谢"
+ },
+ {
+  "s": "Open-source projects",
+  "cn": "开源项目"
+ },
+ {
+  "s": "Thanks to <a href=\"https://github.com/earendil-works/pi\" target=\"_blank\" rel=\"noopener noreferrer\">Pi</a>, <a href=\"https://github.com/microsoft/playwright-cli\" target=\"_blank\" rel=\"noopener noreferrer\">Playwright CLI</a>, and <a href=\"https://github.com/google/mantis\" target=\"_blank\" rel=\"noopener noreferrer\">Mantis</a>.",
+  "cn": "感谢 <a href=\"https://github.com/earendil-works/pi\" target=\"_blank\" rel=\"noopener noreferrer\">Pi</a>、<a href=\"https://github.com/microsoft/playwright-cli\" target=\"_blank\" rel=\"noopener noreferrer\">Playwright CLI</a> 与 <a href=\"https://github.com/google/mantis\" target=\"_blank\" rel=\"noopener noreferrer\">Mantis</a>。"
+ },
+ {
+  "s": "See <a href=\"https://github.com/KeygraphHQ/shannon/blob/main/THIRD_PARTY_NOTICES.md\" target=\"_blank\" rel=\"noopener noreferrer\">THIRD_PARTY_NOTICES.md</a> for licensing and attribution details.",
+  "cn": "许可与署名细节见 <a href=\"https://github.com/KeygraphHQ/shannon/blob/main/THIRD_PARTY_NOTICES.md\" target=\"_blank\" rel=\"noopener noreferrer\">THIRD_PARTY_NOTICES.md</a>。"
+ },
+ {
+  "s": "Community and support",
+  "cn": "社区与支持"
+ },
+ {
+  "s": "Get help with bugs, deployment and configuration.",
+  "cn": "获取关于缺陷、部署与配置的帮助。"
+ },
+ {
+  "s": "Office hours",
+  "cn": "办公时间"
+ },
+ {
+  "s": "Every Thursday",
+  "cn": "每周四"
+ },
+ {
+  "s": "US and EU: 10:00 AM PT<br>Asia: 2:00 PM IST",
+  "cn": "美国与欧洲：太平洋时间上午 10:00<br>亚洲：印度时间下午 2:00"
+ },
+ {
+  "s": "<a href=\"https://cal.com/george-flores-keygraph/shannon-community-office-hours\" target=\"_blank\" rel=\"noopener noreferrer\">Book a slot&nbsp;&rarr;</a>",
+  "cn": "<a href=\"https://cal.com/george-flores-keygraph/shannon-community-office-hours\" target=\"_blank\" rel=\"noopener noreferrer\">预约时段&nbsp;&rarr;</a>"
+ },
+ {
+  "s": "Community chat",
+  "cn": "社区聊天"
+ },
+ {
+  "s": "Ask questions and share feedback with other users.",
+  "cn": "向其他用户提问并分享反馈。"
+ },
+ {
+  "s": "Issues and ideas",
+  "cn": "Issue 与想法"
+ },
+ {
+  "s": "Keygraph builds Shannon",
+  "cn": "Keygraph 打造 Shannon"
+ },
+ {
+  "s": "We welcome bug reports and feature requests. External code contributions are closed for now.",
+  "cn": "欢迎提交缺陷报告与功能请求。外部代码贡献目前暂不开放。"
+ },
+ {
+  "s": "<a href=\"https://github.com/KeygraphHQ/shannon/issues\" target=\"_blank\" rel=\"noopener noreferrer\">Report a bug&nbsp;&rarr;</a><br><a href=\"https://github.com/KeygraphHQ/shannon/discussions\" target=\"_blank\" rel=\"noopener noreferrer\">Suggest a feature&nbsp;&rarr;</a>",
+  "cn": "<a href=\"https://github.com/KeygraphHQ/shannon/issues\" target=\"_blank\" rel=\"noopener noreferrer\">报告缺陷&nbsp;&rarr;</a><br><a href=\"https://github.com/KeygraphHQ/shannon/discussions\" target=\"_blank\" rel=\"noopener noreferrer\">建议功能&nbsp;&rarr;</a>"
+ },
+ {
+  "s": "Common questions",
+  "cn": "常见问题"
+ },
+ {
+  "s": "Can I self-host Shannon?",
+  "cn": "Shannon 可以自托管吗？"
+ },
+ {
+  "s": "Yes. A temporary worker mounts your repository read-only and saves results locally.",
+  "cn": "可以。临时 worker 以只读方式挂载你的仓库，并把结果保存在本地。"
+ },
+ {
+  "s": "Keygraph never receives your source code. Model requests include source and app context and go directly to your endpoint. Use a local endpoint to keep that traffic inside your network.",
+  "cn": "Keygraph 绝不会收到你的源码。模型请求包含源码与应用上下文，并直接发往你的端点。使用本地端点可让这些流量留在你的网络之内。"
+ },
+ {
+  "s": "Does Shannon support bring your own key (BYOK)?",
+  "cn": "Shannon 支持自带密钥（BYOK）吗？"
+ },
+ {
+  "s": "Yes. All editions use your credentials. OSS and self-hosted 企业版 send model requests directly to your endpoint. Pro routes them through Keygraph’s gateway.",
+  "cn": "支持。所有版本都使用你自己的凭据。OSS 与自托管企业版把模型请求直接发往你的端点。Pro 则经由 Keygraph 的网关转发。"
+ },
+ {
+  "s": "Does Shannon output SARIF?",
+  "cn": "Shannon 会输出 SARIF 吗？"
+ },
+ {
+  "s": "Can I run Shannon on a local or self-hosted model?",
+  "cn": "Shannon 能用本地或自托管模型吗？"
+ },
+ {
+  "s": "Which AI providers does Shannon support?",
+  "cn": "Shannon 支持哪些 AI 提供方？"
+ },
+ {
+  "s": "Does Shannon actually exploit vulnerabilities, or just scan?",
+  "cn": "Shannon 是真的会利用漏洞，还是只扫描？"
+ },
+ {
+  "s": "Shannon verifies findings against a running app. Each confirmed finding includes a working proof of concept.",
+  "cn": "Shannon 会对照运行中的应用验证发现项。每个已确认的发现项都包含可运行的概念验证（PoC）。"
+ },
+ {
+  "s": "Try Shannon 开源版",
+  "cn": "试用 Shannon 开源版"
+ },
+ {
+  "s": "Free to self-host. You cover model costs.",
+  "cn": "自托管免费。模型费用由你承担。"
+ },
+ {
+  "s": "Yes. Shannon emits SARIF 2.1.0, the OASIS standard format for static analysis results, alongside structured JSON. Any SARIF consumer reads it: code scanning services, vulnerability management platforms, security dashboards, and CI/CD pipelines. SARIF also lists findings Shannon couldn&rsquo;t exploit, each marked with its status. It is written by default on exploit-mode scans; set ",
+  "cn": "会。Shannon 输出 SARIF 2.1.0——OASIS 的静态分析结果标准格式——同时提供结构化 JSON。任何 SARIF 消费端都能读取：代码扫描服务、漏洞管理平台、安全仪表盘与 CI/CD 流水线。SARIF 还会列出 Shannon 未能利用的发现项，并各自标注状态。漏洞利用模式扫描默认写出 SARIF；要关闭，在配置文件中把 "
+ },
+ {
+  "s": "\u000021\u0000 to ",
+  "cn": "\u000021\u0000 设为 "
+ },
+ {
+  "s": " in your configuration file to opt out.",
+  "cn": "。"
+ },
+ {
+  "s": "Anthropic, OpenAI, xAI, and AWS Bedrock are built in and configured directly by provider ID. xAI&rsquo;s own API currently declines security workloads, so run Grok models through AWS Bedrock or Azure for now. Beyond those, Shannon runs on any provider in the Pi harness catalogue, named the same ",
+  "cn": "Anthropic、OpenAI、xAI 与 AWS Bedrock 已内建，并直接以提供方 ID 配置。xAI 自己的 API 目前拒绝安全类负载，所以现阶段请通过 AWS Bedrock 或 Azure 运行 Grok 模型。除此之外，Shannon 可运行在 Pi harness 目录中的任何提供方上，以同样的 "
+ },
+ {
+  "s": " way. Any provider can be pointed at a proxy or LLM gateway through a custom base URL, which overrides only the endpoint and keeps that provider&rsquo;s API dialect. A model the catalogue does not carry, such as one a router or gateway serves under its own ID, or a self-hosted model, is described in a custom model configuration file and passed with ",
+  "cn": " 方式命名。任何提供方都可以通过自定义 base URL 指向代理或 LLM 网关——这只会覆盖端点，并保留该提供方的 API 方言。目录未收录的模型（例如路由器或网关用自己的 ID 提供的模型，或自托管模型）则在自定义模型配置文件中描述，并通过 "
+ },
+ {
+  "s": ". Shannon uses a single unified model setting throughout a pentest.",
+  "cn": " 传入。Shannon 在整个渗透测试过程中使用单一的统一模型设置。"
+ },
+ {
+  "s": "Shannon works with local models served through Ollama, vLLM, or LM Studio, which expose an OpenAI-compatible endpoint, as well as routers such as OpenRouter and LLM gateways. A model the harness catalogue does not carry, which most self-hosted models are, is described in a custom model configuration file passed with ",
+  "cn": "Shannon 可配合通过 Ollama、vLLM 或 LM Studio 提供的本地模型（它们暴露 OpenAI 兼容端点），以及 OpenRouter 之类的路由器与 LLM 网关使用。harness 目录未收录的模型（多数自托管模型属于此类）在自定义模型配置文件中描述，并通过 "
+ },
+ {
+  "s": "; routers and gateways can also be reached with a custom base URL. A local model server must be OpenAI-compatible, and the server and model must support tool calling, since Shannon runs every step as a tool call. Capability varies, and a model that does not follow Shannon&rsquo;s instructions or tool-use constraints reliably will produce weaker pentests than a frontier model, so take this path only if you know how your chosen model behaves.",
+  "cn": " 传入；路由器与网关也可以通过自定义 base URL 访问。本地模型服务器必须兼容 OpenAI，且服务器与模型必须支持工具调用，因为 Shannon 的每一步都以工具调用运行。模型能力参差：不能稳定遵循 Shannon 的指令或工具使用约束的模型，产出的渗透测试会比前沿模型弱，所以只有在你了解所选模型的行为时才走这条路。"
+ },
+ {
+  "s": "data-l=\"Report\"",
+  "cn": "data-l=\"报告\""
+ }
+]

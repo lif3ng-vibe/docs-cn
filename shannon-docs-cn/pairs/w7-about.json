@@ -1,0 +1,74 @@
+[
+ {
+  "s": "content=\"Keygraph builds continuous, automated application pentesting that validates every vulnerability with a working exploit. Built by the team behind Shannon.\"",
+  "cn": "content=\"Keygraph 打造持续、自动化的应用渗透测试，用可运行的漏洞利用验证每一个漏洞。由 Shannon 背后的团队打造。\""
+ },
+ {
+  "s": "About Us",
+  "cn": "关于我们"
+ },
+ {
+  "s": "\n    <span class=\"sh-blurb-bright\">Keygraph is building continuous, automated penetration testing for enterprise application security: proof of what is exploitable, on every build.</span>\n    <span class=\"sh-blurb-dim\"> We are the team behind Shannon, the open-source whitebox AI pentester.</span>\n    ",
+  "cn": "\n    <span class=\"sh-blurb-bright\">Keygraph 正在为企业应用安全打造持续、自动化的渗透测试：在每次构建上证明什么可被利用。</span>\n    <span class=\"sh-blurb-dim\"> 我们是 Shannon 背后的团队，Shannon 是一款开源白盒 AI 渗透测试工具。</span>\n    "
+ },
+ {
+  "s": "Why we are building Keygraph",
+  "cn": "我们为什么要打造 Keygraph"
+ },
+ {
+  "s": "Founder's note",
+  "cn": "创始人手记"
+ },
+ {
+  "s": "Founder &amp; CEO, Keygraph",
+  "cn": "Keygraph 创始人兼 CEO"
+ },
+ {
+  "s": "Before Keygraph, I led engineering for the HRIS and Payroll divisions at Lattice. We handled some of the most sensitive data a company can have: employee salaries, social security numbers, banking information. 安全 wasn't a side concern; it was the concern.",
+  "cn": "在 Keygraph 之前，我在 Lattice 负责 HRIS 与 Payroll 两条产品线的工程。我们处理的是一家公司所能拥有的最敏感的数据：员工薪资、社会安全号、银行信息。安全从来不是次要顾虑，它就是全部的重点。"
+ },
+ {
+  "s": "And yet, keeping that data secure meant managing 14 disconnected tools. My team spent more time wrangling integrations, triaging duplicate alerts, and maintaining security plumbing than we did on the actual security decisions that mattered. It was clear that the problem wasn't a lack of tools; it was the absence of a system that could think across all of them.",
+  "cn": "然而，保护好这些数据意味着要管理 14 个互不连通的工具。我的团队花在折腾集成、分诊重复告警、维护安全管道上的时间，比花在真正重要的安全决策上的还多。很明显，问题不在于缺少工具，而在于缺一个能跨所有工具进行思考的系统。"
+ },
+ {
+  "s": "That experience is why Keygraph exists. We wanted to build the thing I wished I'd had at Lattice: a system that understands your environment holistically and makes real security decisions with full context. We started by building products across identity, device management, and compliance. That work gave us a deep understanding of the security landscape, but we converged on AppSec because it's where the pain is sharpest and the technology is ready.",
+  "cn": "这段经历正是 Keygraph 存在的原因。我们想打造的是当年在 Lattice 时我希望拥有的东西：一个能整体理解你的环境、并带着完整上下文做出真实安全决策的系统。我们最初做的是身份、设备管理与合规方向的产品。那些工作让我们深入理解了安全领域的格局，但最终我们聚焦到 AppSec，因为这里的痛点最尖锐，技术也已就绪。"
+ },
+ {
+  "s": "Today, Shannon is doing work that would have saved me hundreds of hours at Lattice. That's the bet. That's what we're building.",
+  "cn": "今天，Shannon 正在做的工作，本可以在我身处 Lattice 时为我省下数百个小时。这就是我们的赌注，也是我们正在打造的东西。"
+ },
+ {
+  "s": "Our Investors",
+  "cn": "我们的投资方"
+ },
+ {
+  "s": "Venture Capital",
+  "cn": "风险投资"
+ },
+ {
+  "s": "Angel investor",
+  "cn": "天使投资人"
+ },
+ {
+  "s": "Pilot.com Founder",
+  "cn": "Pilot.com 创始人"
+ },
+ {
+  "s": "See Shannon in action",
+  "cn": "看 Shannon 实战"
+ },
+ {
+  "s": "Get a live technical walkthrough from our team: vulnerability identification, exploit validation, and evidence-backed reporting.",
+  "cn": "与我们的团队来一场实时技术走读：漏洞识别、漏洞利用验证，以及有证据支撑的报告。"
+ },
+ {
+  "s": "关于 Keygraph | The Team Behind Shannon</title>",
+  "cn": "关于 Keygraph：Shannon 背后的团队（汉化版）| Keygraph</title>"
+ },
+ {
+  "s": "content=\"关于 Keygraph | The Team Behind Shannon\"",
+  "cn": "content=\"关于 Keygraph | Shannon 背后的团队\""
+ }
+]

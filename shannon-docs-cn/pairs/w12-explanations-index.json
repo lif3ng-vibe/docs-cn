@@ -1,0 +1,102 @@
+[
+ {
+  "s": "content=\"Understanding-oriented background on how Keygraph works and why.\"",
+  "cn": "content=\"面向理解的背景说明：Keygraph 如何运作，以及为何这样设计。\""
+ },
+ {
+  "s": "原理说明 are <strong>understanding-oriented</strong>: they illuminate concepts, architecture, and the reasoning behind design choices. They give context, not steps. To actually do something, see <a href=\"/docs/how-to/\">操作指南</a> or <a href=\"/docs/tutorials/\">教程</a>.",
+  "cn": "原理说明是<strong>面向理解</strong>的：它们阐明概念、架构与设计选择背后的理由，提供的是背景，而不是步骤。要真正动手做某件事，请参阅<a href=\"/docs/how-to/\">操作指南</a>或<a href=\"/docs/tutorials/\">教程</a>。"
+ },
+ {
+  "s": "Available explanations",
+  "cn": "可用原理说明"
+ },
+ {
+  "s": "Section titled “Available explanations”",
+  "cn": "小节 “可用原理说明”"
+ },
+ {
+  "s": "<strong><a href=\"/docs/explanations/introduction/\">Introduction</a></strong>: what Shannon is, why it exists, and how a scan works, stage by stage.",
+  "cn": "<strong><a href=\"/docs/explanations/introduction/\">简介</a></strong>：Shannon 是什么、为何存在，以及一次扫描如何逐阶段进行。"
+ },
+ {
+  "s": "<strong><a href=\"/docs/explanations/which-edition/\">Which edition do you need?</a></strong>: pick Shannon, the 社区计划, Pro, or 企业版 by what you need to run, where it runs, and who it fits.",
+  "cn": "<strong><a href=\"/docs/explanations/which-edition/\">选哪个版本？</a></strong>：根据你要运行的内容、运行的位置以及适合的人群，选择 Shannon、社区计划、Pro 还是 Enterprise。"
+ },
+ {
+  "s": "<strong><a href=\"/docs/explanations/editions/\">Editions</a></strong>: how Shannon 开源版 compares to Shannon Pro and 企业版.",
+  "cn": "<strong><a href=\"/docs/explanations/editions/\">版本</a></strong>：Shannon 开源版与 Shannon Pro 和 Enterprise 的对比。"
+ },
+ {
+  "s": "<strong><a href=\"/docs/explanations/model-keys/\">How Keygraph protects your model key</a></strong>: where you set your model key in each edition, where model requests go, and the controls around the key.",
+  "cn": "<strong><a href=\"/docs/explanations/model-keys/\">Keygraph 如何保护你的模型密钥</a></strong>：在每个版本中你在哪里设置模型密钥、模型请求发往何处，以及围绕密钥的各项控制。"
+ },
+ {
+  "s": "<strong><a href=\"/docs/explanations/safety/\">Safety and limitations</a></strong>: authorized-use requirements, mutative effects, cost, and model caveats.",
+  "cn": "<strong><a href=\"/docs/explanations/safety/\">安全与局限</a></strong>：授权使用要求、有改动性的影响、成本与模型注意事项。"
+ },
+ {
+  "s": "<strong><a href=\"/docs/explanations/coverage-roadmap/\">Coverage</a></strong>: current vulnerability coverage, the proof-by-exploitation philosophy, and the OWASP WSTG matrix.",
+  "cn": "<strong><a href=\"/docs/explanations/coverage-roadmap/\">覆盖面</a></strong>：当前的漏洞覆盖面、以利用为证的理念，以及 OWASP WSTG 矩阵。"
+ },
+ {
+  "s": "<strong><a href=\"/docs/explanations/keygraph-platform/\">Shannon Pro and 企业版</a></strong>: continuous pentesting on an enhanced build of the Shannon engine.",
+  "cn": "<strong><a href=\"/docs/explanations/keygraph-platform/\">Shannon Pro 与 Enterprise</a></strong>：在 Shannon 引擎的增强构建上进行的持续渗透测试。"
+ },
+ {
+  "s": "<strong><a href=\"/docs/explanations/community/\">Community and support</a></strong>: license, office hours, Discord, acknowledgements, and where to report issues.",
+  "cn": "<strong><a href=\"/docs/explanations/community/\">社区与支持</a></strong>：许可证、办公时间、Discord、致谢，以及问题反馈渠道。"
+ },
+ {
+  "s": "<strong><a href=\"/docs/explanations/faq/\">FAQ</a></strong>: self-hosting, BYOK, SARIF, providers, local models, scan duration, and resuming.",
+  "cn": "<strong><a href=\"/docs/explanations/faq/\">FAQ</a></strong>：自托管、BYOK、SARIF、提供方、本地模型、扫描时长与恢复扫描。"
+ },
+ {
+  "s": "Coming soon",
+  "cn": "即将推出"
+ },
+ {
+  "s": "Section titled “Coming soon”",
+  "cn": "小节 “即将推出”"
+ },
+ {
+  "s": "<strong>How Keygraph proves exploitability</strong>: the shape of the work, from hypothesis to attack to artifact to verdict.",
+  "cn": "<strong>Keygraph 如何证明可利用性</strong>：这项工作的形态——从假设到攻击，再到产物与结论。"
+ },
+ {
+  "s": "<strong>The Code Property Graph</strong>: how source-aware analysis maps your application.",
+  "cn": "<strong>代码属性图</strong>：感知源码的分析如何映射你的应用程序。"
+ },
+ {
+  "s": "<strong>Whitebox vs. blackbox</strong>: code-aware exploitation vs. zero-code-access pentesting.",
+  "cn": "<strong>白盒与黑盒</strong>：感知代码的漏洞利用与零代码访问的渗透测试。"
+ },
+ {
+  "s": "<strong>The verdict layer</strong>: adjudicating exploitable vs. confirmed non-exploitable.",
+  "cn": "<strong>判定层</strong>：裁决“可利用”还是“确认不可利用”。"
+ },
+ {
+  "s": "<strong>Architecture and data handling</strong>: in-perimeter, stateless, bring-your-own-keys, read-only by default.",
+  "cn": "<strong>架构与数据处理</strong>：边界内运行、无状态、自带密钥、默认只读。"
+ },
+ {
+  "s": "aria-label=\"Note\"",
+  "cn": "aria-label=\"备注\""
+ },
+ {
+  "s": "Note",
+  "cn": "备注"
+ },
+ {
+  "s": "Shannon 原理说明 | Shannon 文档",
+  "cn": "Shannon 原理说明（汉化版）| Shannon 文档"
+ },
+ {
+  "s": "More explanations are on the way. Authoring one? Follow ",
+  "cn": "更多原理说明正在路上。想自己写一篇？请参照 "
+ },
+ {
+  "s": ".</p></div></aside>",
+  "cn": "。</p></div></aside>"
+ }
+]

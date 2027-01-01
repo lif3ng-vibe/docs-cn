@@ -1,0 +1,76 @@
+/* Keep the Shannon wordmark horizontal as the viewport narrows. */
+.kh-apart { --run: 0px; --fade: 0px; display: flex; align-items: flex-end; }
+/* Leave the controls on screen in short desktop windows. The canvas fits the space above them. */
+@media (min-width: 901px) and (max-height: 694px) {
+  main .kh-apart { min-height: max(520px, 100svh - 54px); }
+}
+:is(#main-content, main) .kh-apart .kh-copy { position: relative; z-index: 1; box-sizing: border-box; width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px 44px; pointer-events: none; }
+.kh-apart .kh-copy a { pointer-events: auto; }
+.kh-apart .kh-sub a { color: inherit; text-decoration: underline; text-underline-offset: .2em; }
+:is(#main-content, main) .kh-apart h1 { font-size: min(6.6vw, 94px); line-height: 0.95; letter-spacing: -0.052em; margin-left: -0.05em; width: max-content; max-width: none; white-space: nowrap; }
+.kh-apart h1 .hero-h1-nowrap { white-space: nowrap; }
+html[data-wide-spacing] #main-content .kh-apart h1, html[data-wide-spacing] .kh-apart h1 .hero-h1-nowrap { width: auto; white-space: normal; }
+.kh-apart .kh-foot { display: flex; justify-content: space-between; align-items: center; gap: 32px; margin-top: 30px; }
+.kh-apart .p2-cta-row { flex: none; }
+/* The Shannon chip: one pill, the live star count split off by a hairline. */
+.kh-apart .kh-shannon { padding: 0; gap: 0; align-items: stretch; }
+.kh-apart .kh-shannon > span { display: inline-flex; align-items: center; padding: 0 18px; white-space: nowrap; }
+.kh-apart .hero-shannon-logo { height: 0.86em; width: auto; margin-left: 0.42em; filter: brightness(0) invert(1); }
+.kh-apart .hero-stars { gap: 7px; border-left: 1px solid var(--kg-guide); font-variant-numeric: tabular-nums; }
+.kh-apart .hero-stars svg { width: 13px; height: 13px; flex: none; }
+.kh-apart .kh-shannon:is(:hover, :focus-visible) .hero-stars { border-left-color: var(--kg-ink); }
+@media (max-width: 900px) {
+  /* Reserve a proportional frame for the artwork. Larger text can grow below it. */
+  main .kh-apart { min-height: 0; padding-top: calc(64px + 52vw); }
+}
+@media (max-width: 600px) {
+  :is(#main-content, main) .kh-apart .kh-copy { padding: 0 16px 28px; }
+}
+
+/* Home closing: the second sentence runs out into the one straight line. */
+.kc-walks { display: flex; align-items: center; }
+:is(#main-content, main) .kc-walks .kc-copy { width: 100%; max-width: 1200px; margin: 0 auto; padding: 96px 24px 72px; }
+:is(#main-content, main) .kc-walks h2 { font-size: clamp(44px, 5.2vw, 78px); line-height: 1; letter-spacing: -0.045em; margin-left: -0.04em; width: max-content; max-width: 10em; text-wrap: initial; }
+.kc-walks h2 span { display: block; color: var(--kg-guide); width: max-content; max-width: 100%; }
+.kc-walks h2 .kc-is { color: var(--kg-ink); }
+.kc-walks .p2-cta-row { margin-top: 44px; }
+@media (max-width: 700px) {
+  .kc-walks { min-height: 760px; align-items: flex-end; }
+  :is(#main-content, main) .kc-walks .kc-copy { padding: 0 16px 40px; }
+  :is(#main-content, main) .kc-walks h2 { font-size: min(10.8vw, 52px); max-width: none; width: auto; }
+  .kc-walks .p2-cta-row { margin-top: 28px; }
+}
+
+/* In-page drawings (art-index.js): the size of each frame. */
+#main-content .kg-onep-stage { aspect-ratio: 1000 / 580; }
+#main-content .kg-run { background: var(--kg-page); box-shadow: inset 0 0 0 1px var(--kg-step); }
+#main-content .kg-run-shot { aspect-ratio: 560 / 300; }
+#main-content .kg-stage .kg-flowcell { padding: 0; background: var(--kg-page); overflow: hidden; height: clamp(380px, 34vw, 410px); }
+#main-content .kg-ops .kg-ops-shot { background: var(--kg-page); min-height: 360px; }
+#main-content .kg-ops-shot .kd { position: absolute; inset: 0; }
+@media (max-width: 900px) { #main-content .kg-run-shot { aspect-ratio: auto; height: 310px; } }
+@media (max-width: 700px) {
+  #main-content .kg-onep-stage { aspect-ratio: 1 / 1.12; width: 100%; margin-left: 0; }
+  #main-content .kg-ops .kg-ops-shot { min-height: 400px; }
+  #main-content .kg-stage .kg-flowcell { height: 400px; } }
+
+/* Keep the headline, then one row of supporting copy and actions. */
+@media (max-width: 1000px) {
+  html #main-content .kh-apart .kh-foot { gap: 1.8vw; margin-top: 3vw; }
+  html #main-content .kh-apart .kh-sub { min-width: 0; font-size: clamp(11px, 1.8vw, 15px); line-height: 1.35; }
+  html #main-content .kh-apart .p2-cta-row { flex: 0 1 auto; min-width: 64%; align-items: stretch; }
+  html #main-content .kh-apart .p2-btn { font-size: clamp(10px, 1.65vw, 15px); padding: 5px 1.8vw; line-height: 1.22; }
+  html #main-content .kh-apart .kh-shannon { flex: none; padding: 0; }
+  html #main-content .kh-apart .kh-shannon > span { padding: 0 1.5vw; }
+  .kh-apart .hero-stars { gap: .6vw; }
+}
+@media (max-width: 700px) {
+  html #main-content .kh-apart .kh-foot .p2-cta-row { flex: 0 0 66%; }
+  html #main-content .kh-apart .p2-btn-primary { padding-inline: 1vw; }
+  html #main-content .kh-apart .kh-shannon > span { padding-inline: 1.1vw; }
+}
+@media (max-width: 560px) {
+  .kh-apart .hero-credit { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+  .kh-apart .hero-shannon-logo { margin-left: 0; }
+  .kh-apart .hero-stars svg { width: 1em; height: 1em; }
+}

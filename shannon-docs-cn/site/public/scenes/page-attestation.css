@@ -1,0 +1,30 @@
+/* Only what the 出证服务 page needs on top of page.css. */
+
+/* 定价: one number as wide as the layout. --w is that width. */
+.sx-cost { --w: min(1152px, 100vw - 48px); }
+:is(#main-content, main) .sx-cost .at-price { display: flex; align-items: baseline; gap: 19px; margin: 76px 0 0; white-space: nowrap; line-height: 1; }
+.at-price span { font-family: 'neue-haas-grotesk-display', var(--sans); word-spacing: 0.07em; font-weight: 400; font-size: calc((var(--w) - 70px) * 0.3725); line-height: 0.8; letter-spacing: -0.058em; margin-left: -0.028em; }
+.at-price small { font-size: 15px; line-height: 1.4; font-weight: 400; color: var(--kg-copy); }
+.at-terms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 32px; margin-top: 72px; }
+:is(#main-content, main) .sx .at-terms p { max-width: 48ch; }
+:is(#main-content, main) .sx .at-terms :is(h3, p) { margin-top: 6px; }
+.sx-cost strong { font-weight: 500; color: var(--kg-ink); }
+
+.sx-weeks .sx-field { height: clamp(400px, 34vw, 560px); }
+
+/* The book needs more room than the words beside it. */
+.sx-report .sx-split { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+.at-sample { margin-top: 44px !important; }
+:is(#main-content, main) .sx .at-sample a { text-decoration: none; }
+@media (max-width: 760px) {
+  .sx-cost { --w: calc(100vw - 32px); }
+  :is(#main-content, main) .sx-cost .at-price { margin-top: 64px; }
+  .at-price span { font-size: calc(var(--w) * 0.372); }
+  .at-price small { margin-top: 26px; }
+  .at-terms { margin-top: 44px; }
+}
+
+@media (max-width: 1000px) {
+  html #main-content .sx-cost .at-price { gap: 2vw; }
+  html #main-content .sx-cost .at-price span { font-size: 25vw; }
+}

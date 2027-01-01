@@ -1,0 +1,70 @@
+[
+ {
+  "s": "<title>Check Your PHP Upgrade With One Command | Keygraph</title>",
+  "cn": "<title>一条命令检查你的 PHP 升级是否到位（汉化版）| Keygraph</title>"
+ },
+ {
+  "s": "content=\"Check Your PHP Upgrade With One Command | Keygraph\"",
+  "cn": "content=\"一条命令检查你的 PHP 升级是否到位（汉化版）| Keygraph\""
+ },
+ {
+  "s": "content=\"After upgrading PHP for php2shell, use an experimental check to look for signs of exposure on your staging server.\"",
+  "cn": "content=\"为 php2shell 升级 PHP 之后，用一项实验性检查来排查预发服务器上的暴露迹象。\""
+ },
+ {
+  "s": "Did your PHP upgrade land? Check it with one command",
+  "cn": "你的 PHP 升级到位了吗？一条命令即可检查"
+ },
+ {
+  "s": "By Keygraph Team<span class=\"blog-byline-sep\" aria-hidden=\"true\">&middot;</span><time datetime=\"2026-11-11\">Nov 11, 2026</time><span class=\"blog-byline-sep\" aria-hidden=\"true\">&middot;</span>Product",
+  "cn": "作者：Keygraph 团队<span class=\"blog-byline-sep\" aria-hidden=\"true\">&middot;</span><time datetime=\"2026-11-11\">2026 年 11 月 11 日</time><span class=\"blog-byline-sep\" aria-hidden=\"true\">&middot;</span>产品"
+ },
+ {
+  "s": "After upgrading PHP for php2shell, you can run an experimental exposure check against a staging server with one command:",
+  "cn": "为 php2shell 升级 PHP 之后，你可以用一条命令对预发服务器运行一项实验性的暴露检查："
+ },
+ {
+  "s": "php2shell is a pair of flaws in the PHP interpreter, disclosed on 21 October. Together they allow unauthenticated remote code execution against any reachable PHP endpoint. Upgrading is the fix: 8.2.35, 8.3.36, 8.4.27, or 8.5.12. Upgrades don't always reach every server, though, and a package pin or an old container image can leave one behind.",
+  "cn": "php2shell 是 PHP 解释器中的一对缺陷，于 2026 年 10 月 21 日披露。两者叠加可对任何可达的 PHP 端点实施未经认证的远程代码执行。修复办法就是升级：8.2.35、8.3.36、8.4.27 或 8.5.12。不过升级并不总能覆盖每台服务器，一个被固定的包版本或一份旧容器镜像就可能让某台机器漏网。"
+ },
+ {
+  "s": "The command checks one server. It can make multiple probe attempts designed to crash a PHP worker on an affected release, checks the response and version header, and reports Detected, Not detected, or Inconclusive. It needs no Docker, model key, or source code. It's a scripted probe that ships in the Shannon CLI, separate from a Shannon pentest.",
+  "cn": "该命令检查一台服务器。它会发起多次旨在让受影响版本上的 PHP worker 崩溃的探测，检查响应与版本头，并给出 Detected（已检测到）、Not detected（未检测到）或 Inconclusive（无法判定）三种结论。它不需要 Docker、模型密钥或源码，是随 Shannon CLI 附带的一个脚本化探测器，与 Shannon 渗透测试相互独立。"
+ },
+ {
+  "s": "Before you run it:",
+  "cn": "运行之前请了解："
+ },
+ {
+  "s": "<strong>Staging only. Authorized use only.</strong> Run it only against staging servers you own or have explicit written authorization to test. It is designed to crash a PHP worker on an affected release, so it isn't a read-only check. Do not run it against production.",
+  "cn": "<strong>仅限预发环境，仅限授权使用。</strong>只对你拥有、或已获得明确书面授权测试的预发服务器运行。它的设计目的就是让受影响版本上的 PHP worker 崩溃，因此这不是只读检查。不要对生产环境运行。"
+ },
+ {
+  "s": "<strong>It's experimental.</strong> It may change or be removed without notice, and it won't get long-term maintenance.",
+  "cn": "<strong>这是实验性功能。</strong>它可能在不另行通知的情况下变更或移除，也不会获得长期维护。"
+ },
+ {
+  "s": "<strong>Not detected has a weak form.</strong> With ",
+  "cn": "<strong>“Not detected”（未检测到）也有弱形态。</strong>当 "
+ },
+ {
+  "s": " both off, a crash leaves nothing visible from outside, so run ",
+  "cn": " 都关闭时，崩溃不会从外部留下任何可见痕迹，因此需要在服务器上运行 "
+ },
+ {
+  "s": " on the server. On Debian, Ubuntu, or RHEL, a backported fix can also show as Detected, so read the distribution's advisory.",
+  "cn": "。在 Debian、Ubuntu 或 RHEL 上，发行版 backport 的修复也可能显示为 Detected，因此请阅读该发行版的公告。"
+ },
+ {
+  "s": "The probe stops at the crash check and never attempts the second step of the chain. A Not detected result does not prove that the upgrade landed or that the application is secure. Upgrade whatever it reports.",
+  "cn": "该探测止步于崩溃检查，绝不会去尝试利用链的第二步。“Not detected”并不能证明升级已经到位，也不能证明应用是安全的。无论结果如何，都请把版本升级到位。"
+ },
+ {
+  "s": "The verdict table, exit codes, and pipeline setup are in the docs: <a href=\"https://keygraph.io/docs/how-to/verify-php-upgrade/\">Verify that your PHP upgrade landed</a>.",
+  "cn": "判定结果表、退出码和流水线配置见文档：<a href=\"https://keygraph.io/docs/how-to/verify-php-upgrade/\">验证你的 PHP 升级是否到位</a>。"
+ },
+ {
+  "s": " All posts",
+  "cn": " 全部文章"
+ }
+]

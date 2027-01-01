@@ -1,0 +1,30 @@
+[
+ {
+  "s": "content=\"安全 advisories and clarifications for Shannon and Keygraph.\"",
+  "cn": "content=\"Shannon 与 Keygraph 的安全公告与澄清说明。\""
+ },
+ {
+  "s": "安全 | Shannon 文档",
+  "cn": "安全（汉化版）| Shannon 文档"
+ },
+ {
+  "s": " <a href=\"#advisories-and-clarifications\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">Advisories and clarifications</span> </a>  ",
+  "cn": " <a href=\"#advisories-and-clarifications\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">公告与澄清说明</span> </a>  "
+ },
+ {
+  "s": "安全 advisories and clarifications for Shannon and Keygraph.",
+  "cn": "Shannon 与 Keygraph 的安全公告与澄清说明。"
+ },
+ {
+  "s": "Advisories and clarifications",
+  "cn": "公告与澄清说明"
+ },
+ {
+  "s": "Section titled “Advisories and clarifications”",
+  "cn": "小节 “公告与澄清说明”"
+ },
+ {
+  "s": "<strong><a href=\"/docs/security/cve-2026-29023-shannon/\">CVE-2026-29023</a></strong>: a local Docker routing token in retired Shannon v1, not a real API key. Addressed and obsolete.",
+  "cn": "<strong><a href=\"/docs/security/cve-2026-29023-shannon/\">CVE-2026-29023</a></strong>：Shannon v1（已退役版本）中的一个本地 Docker 路由令牌，不是真正的 API 密钥。已处理，且该版本已废弃。"
+ }
+]

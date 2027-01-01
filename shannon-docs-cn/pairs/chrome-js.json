@@ -1,0 +1,214 @@
+[
+ {
+  "s": "'We use required cookies to run this site. With your choice, we also use marketing cookies.'",
+  "cn": "'本站运行需要必需 Cookie。在你选择之后，我们还会使用营销 Cookie。'"
+ },
+ {
+  "s": "'Accept All'",
+  "cn": "'全部接受'"
+ },
+ {
+  "s": "'Only Required'",
+  "cn": "'仅必需'"
+ },
+ {
+  "s": "'Manage Preferences'",
+  "cn": "'管理偏好'"
+ },
+ {
+  "s": "'Cookie consent'",
+  "cn": "'Cookie 同意'"
+ },
+ {
+  "s": "'Cookie Settings'",
+  "cn": "'Cookie 设置'"
+ },
+ {
+  "s": "'Save Choices'",
+  "cn": "'保存选择'"
+ },
+ {
+  "s": "'Close'",
+  "cn": "'关闭'"
+ },
+ {
+  "s": "'Required'",
+  "cn": "'必需'"
+ },
+ {
+  "s": "'Marketing'",
+  "cn": "'营销'"
+ },
+ {
+  "s": "'Keep the site secure and working, remember your cookie choice, and run the support chat. Always on.'",
+  "cn": "'保持站点安全可用、记住你的 Cookie 选择，并运行支持聊天。始终开启。'"
+ },
+ {
+  "s": "'Measure our LinkedIn ads and identify the companies and people who visit, so our sales team can follow up.'",
+  "cn": "'衡量我们的 LinkedIn 广告效果，识别访问我们的公司与人员，便于销售团队跟进。'"
+ },
+ {
+  "s": "'Choose whether we can use optional marketing cookies. Required cookies stay on because the site needs them. You can change your choice at any time from Cookie Settings in the footer.'",
+  "cn": "'选择我们是否可以使用可选的营销 Cookie。必需 Cookie 因站点运行需要而保持开启。你随时可以在页脚的 Cookie 设置中更改选择。'"
+ },
+ {
+  "s": "'Read our <a href=\"/privacy.html\">Privacy Policy</a> for the tools we use, including the cookie-free analytics that counts visits, which these settings do not cover.'",
+  "cn": "'阅读我们的 <a href=\"/privacy.html\">隐私政策</a>，了解我们使用的工具，包括统计访问量的无 Cookie 分析（这些设置不覆盖它）。'"
+ },
+ {
+  "s": "'<a href=\"/privacy.html\">Privacy Policy</a>'",
+  "cn": "'<a href=\"/privacy.html\">隐私政策</a>'"
+ },
+ {
+  "s": "'Mobile navigation'",
+  "cn": "'移动端导航'"
+ },
+ {
+  "s": "'Close menu'",
+  "cn": "'关闭菜单'"
+ },
+ {
+  "s": "'Open menu'",
+  "cn": "'打开菜单'"
+ },
+ {
+  "s": "'Schedule a Technical Demo'",
+  "cn": "'预约技术演示'"
+ },
+ {
+  "s": "'Contact Sales'",
+  "cn": "'联系销售'"
+ },
+ {
+  "s": "'Talk to sales'",
+  "cn": "'联系销售'"
+ },
+ {
+  "s": "'Ask a question'",
+  "cn": "'提问'"
+ },
+ {
+  "s": "'Share feedback'",
+  "cn": "'反馈意见'"
+ },
+ {
+  "s": "'Light mode'",
+  "cn": "'浅色模式'"
+ },
+ {
+  "s": "'Reduce motion'",
+  "cn": "'减弱动效'"
+ },
+ {
+  "s": "'Reduced motion (system)'",
+  "cn": "'减弱动效（跟随系统）'"
+ },
+ {
+  "s": "'The running app'",
+  "cn": "'运行中的应用'"
+ },
+ {
+  "s": "'Pentest'",
+  "cn": "'渗透测试'"
+ },
+ {
+  "s": "'Its source code'",
+  "cn": "'它的源代码'"
+ },
+ {
+  "s": "'SAST · Whitebox'",
+  "cn": "'SAST · 白盒'"
+ },
+ {
+  "s": "'Its dependencies and secrets'",
+  "cn": "'它的依赖与敏感信息'"
+ },
+ {
+  "s": "'SCA · Secrets'",
+  "cn": "'SCA · 敏感信息'"
+ },
+ {
+  "s": "'Critical'",
+  "cn": "'严重'"
+ },
+ {
+  "s": "'High'",
+  "cn": "'高危'"
+ },
+ {
+  "s": "'Whitebox'",
+  "cn": "'白盒'"
+ },
+ {
+  "s": "'Blackbox'",
+  "cn": "'黑盒'"
+ },
+ {
+  "s": "'Injection'",
+  "cn": "'注入'"
+ },
+ {
+  "s": "'Auth'",
+  "cn": "'认证'"
+ },
+ {
+  "s": "'Authz'",
+  "cn": "'授权'"
+ },
+ {
+  "s": "'Misc'",
+  "cn": "'杂项'"
+ },
+ {
+  "s": "'Pre-Recon'",
+  "cn": "'侦察前'"
+ },
+ {
+  "s": "'Code Analyst'",
+  "cn": "'代码分析师'"
+ },
+ {
+  "s": "'Recon Specialist'",
+  "cn": "'侦察专员'"
+ },
+ {
+  "s": "'Recon'",
+  "cn": "'侦察'"
+ },
+ {
+  "s": "'Analyst'",
+  "cn": "'分析师'"
+ },
+ {
+  "s": "'Exploiter'",
+  "cn": "'利用'"
+ },
+ {
+  "s": "'Reporting Agent'",
+  "cn": "'报告智能体'"
+ },
+ {
+  "s": "'Reporting'",
+  "cn": "'报告'"
+ },
+ {
+  "s": "'Self-hosted SCMs'",
+  "cn": "'自托管源码托管'"
+ },
+ {
+  "s": "'The running app'",
+  "cn": "'运行中的应用'"
+ },
+ {
+  "s": "'Find'",
+  "cn": "'发现'"
+ },
+ {
+  "s": "'Prove'",
+  "cn": "'证明'"
+ },
+ {
+  "s": "'Verify'",
+  "cn": "'验证'"
+ }
+]

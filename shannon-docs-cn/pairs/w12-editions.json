@@ -1,0 +1,286 @@
+[
+ {
+  "s": "content=\"Editions\"",
+  "cn": "content=\"版本\""
+ },
+ {
+  "s": "content=\"How Shannon 开源版 compares to Shannon Pro, Shannon 企业版, and the 社区计划.\"",
+  "cn": "content=\"Shannon 开源版与 Shannon Pro、Shannon Enterprise 及社区计划的对比。\""
+ },
+ {
+  "s": " <a href=\"/docs/explanations/editions/\" aria-current=\"page\" class=\"astro-3ii7xxms\"> <span class=\"astro-3ii7xxms\">Editions</span>  </a> ",
+  "cn": " <a href=\"/docs/explanations/editions/\" aria-current=\"page\" class=\"astro-3ii7xxms\"> <span class=\"astro-3ii7xxms\">版本</span>  </a> "
+ },
+ {
+  "s": " <a href=\"#side-by-side-comparison\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">Side-by-side comparison</span> </a>  ",
+  "cn": " <a href=\"#side-by-side-comparison\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">并排对比</span> </a>  "
+ },
+ {
+  "s": " <a href=\"#learn-more\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">Learn more</span> </a>  ",
+  "cn": " <a href=\"#learn-more\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">了解更多</span> </a>  "
+ },
+ {
+  "s": "Editions",
+  "cn": "版本"
+ },
+ {
+  "s": "<strong>Shannon 开源版</strong> is the open-source pentester you run yourself. <strong>Shannon Pro</strong> and <strong>Shannon 企业版</strong> are Keygraph’s commercial editions, powered by an enhanced, enterprise-grade version of the Shannon engine and run continuously across many teams and repositories. The <strong>社区计划</strong> is Pro at no cost for organizations that qualify.",
+  "cn": "<strong>Shannon 开源版</strong>是你自行运行的开源渗透测试工具。<strong>Shannon Pro</strong> 与 <strong>Shannon Enterprise</strong> 是 Keygraph 的商业版本，由 Shannon 引擎的企业级增强版本驱动，跨多个团队与仓库持续运行。<strong>社区计划</strong>为符合条件的组织免费提供 Pro。"
+ },
+ {
+  "s": "Section titled “Shannon”",
+  "cn": "小节 “Shannon”"
+ },
+ {
+  "s": "Shannon is a complete autonomous pentester, not a trial edition. It is well suited to individual developers and small teams running focused security tests locally or in CI/CD. It reads your source, maps routes and data flows, runs real attacks against a live target, and writes PDF, Markdown, JSON, and SARIF reports. It runs locally, in CI, or air-gapped with your own model.",
+  "cn": "Shannon 是一个完整的自主渗透测试工具，不是试用版。它非常适合在本地或 CI/CD 中运行聚焦安全测试的个人开发者与小团队。它读取你的源码、映射路由与数据流，对存活目标发起真实攻击，并写出 PDF、Markdown、JSON 与 SARIF 报告。它可以在本地、CI 中或物理隔离（air-gapped）环境下配合你自己的模型运行。"
+ },
+ {
+  "s": "Shannon Pro and 企业版",
+  "cn": "Shannon Pro 与 Enterprise"
+ },
+ {
+  "s": "Section titled “Shannon Pro and 企业版”",
+  "cn": "小节 “Shannon Pro 与 Enterprise”"
+ },
+ {
+  "s": "Pro and 企业版 are for organizations that need continuous pentesting and AppSec across many teams, repositories, and environments. They centralize deeper analysis, vulnerability management, remediation, verification, governance, and reporting so teams do not have to assemble and maintain those workflows themselves.",
+  "cn": "Pro 与 Enterprise 面向需要跨多个团队、仓库与环境进行持续渗透测试和 AppSec 的组织。它们把更深入的分析、漏洞管理、修复、验证、治理与报告集中到一处，团队无需自行搭建并维护这些工作流。"
+ },
+ {
+  "s": "Every module is included in Pro, 企业版, and the 社区计划. They differ in price, eligibility, hosting, and support. Current prices are at <a href=\"https://keygraph.io/pricing\">keygraph.io/pricing</a>.",
+  "cn": "Pro、Enterprise 与社区计划都包含全部模块。它们的差异在于价格、资格条件、托管方式与支持。当前价格见<a href=\"https://keygraph.io/pricing\">keygraph.io/pricing</a>。"
+ },
+ {
+  "s": "Every edition is BYOK: you bring your own model key and pay your provider directly. Shannon runs from your machine or CI runner, so with Shannon, Keygraph never receives your source or your model traffic. The 社区计划 and Pro are cloud-hosted and managed by Keygraph, in a US or EU region. 企业版 deploys inside your cloud or data center, including fully air-gapped.",
+  "cn": "每个版本都是 BYOK：你自带模型密钥，并直接向提供方付费。Shannon 从你的机器或 CI runner 运行，因此使用 Shannon 时，Keygraph 永远不会收到你的源码或模型流量。社区计划与 Pro 由 Keygraph 云端托管与管理，位于美国或欧盟区域。Enterprise 则部署在你的云或数据中心内，包括完全物理隔离（air-gapped）部署。"
+ },
+ {
+  "s": "No source code? Use the <a href=\"https://keygraph.io/agentic-blackbox-pentester\">黑盒渗透测试</a>.",
+  "cn": "没有源码？使用<a href=\"https://keygraph.io/agentic-blackbox-pentester\">智能体黑盒渗透测试</a>。"
+ },
+ {
+  "s": "Side-by-side comparison",
+  "cn": "并排对比"
+ },
+ {
+  "s": "Section titled “Side-by-side comparison”",
+  "cn": "小节 “并排对比”"
+ },
+ {
+  "s": "Feature",
+  "cn": "特性"
+ },
+ {
+  "s": "Shannon<br>(open source)",
+  "cn": "Shannon<br>（开源）"
+ },
+ {
+  "s": "Community<br>Program",
+  "cn": "社区<br>计划"
+ },
+ {
+  "s": "Price",
+  "cn": "价格"
+ },
+ {
+  "s": "开源 under AGPL-3.0. You pay only your own model costs",
+  "cn": "开源，基于 AGPL-3.0。你只需支付自己的模型费用"
+ },
+ {
+  "s": "$0 in cloud service fees while you qualify. You pay only your own AI provider usage",
+  "cn": "资格存续期间云服务费 $0。你只需支付自己的 AI 提供方用量费用"
+ },
+ {
+  "s": "$50 per active developer per month, every module included, no add-ons",
+  "cn": "每位活跃开发者每月 $50，包含全部模块，无附加费"
+ },
+ {
+  "s": "Custom",
+  "cn": "定制"
+ },
+ {
+  "s": "Best for",
+  "cn": "适合"
+ },
+ {
+  "s": "Developers and teams running repository-level pentests locally or in CI",
+  "cn": "在本地或 CI 中运行仓库级渗透测试的开发者与团队"
+ },
+ {
+  "s": "U.S.-based 501(c)(3) nonprofits (no developer cap), and seed or pre-Series-A startups with 20 or fewer active developers",
+  "cn": "总部美国的 501(c)(3) 非营利组织（无开发者上限），以及活跃开发者不超过 20 人的种子轮或 A 轮前初创公司"
+ },
+ {
+  "s": "Teams that want every module, cloud-hosted and managed by Keygraph",
+  "cn": "想要全部模块、由 Keygraph 云端托管与管理的团队"
+ },
+ {
+  "s": "安全 organizations running continuous AppSec across many teams and repositories that need it inside their own environment",
+  "cn": "需要在自己的环境内运行、并跨多个团队与仓库开展持续 AppSec 的安全组织"
+ },
+ {
+  "s": "Code analysis",
+  "cn": "代码分析"
+ },
+ {
+  "s": "Agent pass over architecture, entry points, and data flows to seed the pentest, plus optional multi-stage security code analysis, sized to finish inside a CI run",
+  "cn": "智能体遍历架构、入口点与数据流为渗透测试提供种子，外加可选的多阶段安全代码分析，规模控制在一次 CI 运行内完成"
+ },
+ {
+  "s": "Same as Pro",
+  "cn": "同 Pro"
+ },
+ {
+  "s": "Persistent code property graph plus a long-running analysis harness with interprocedural taint, sanitizer modeling, cross-repo context, exploit chains, and multi-pass review",
+  "cn": "持久化的代码属性图，加上长时运行的分析框架，具备过程间污点分析、净化器建模、跨仓库上下文、漏洞利用链与多轮审查"
+ },
+ {
+  "s": "White-box pentesting",
+  "cn": "白盒渗透测试"
+ },
+ {
+  "s": "On-demand, source-aware white-box pentesting with optional authenticated testing, focused on injection, XSS, SSRF, broken authentication, and broken authorization, with proof by exploitation",
+  "cn": "按需的、感知源码的白盒渗透测试，支持可选认证测试，聚焦注入、XSS、SSRF、认证失效与授权失效，以利用为证"
+ },
+ {
+  "s": "The enterprise-grade Shannon engine, run continuously against white-box and grey-box targets, with proof by exploitation",
+  "cn": "企业级 Shannon 引擎，持续对白盒与灰盒目标运行，以利用为证"
+ },
+ {
+  "s": "Black-box pentesting (no source code)",
+  "cn": "黑盒渗透测试（无需源码）"
+ },
+ {
+  "s": "Not included. Shannon needs the target’s source code",
+  "cn": "不包含。Shannon 需要目标的源码"
+ },
+ {
+  "s": "Agents attack the running application from the outside with no source access, with up to 4 login credentials for multi-role testing. Findings are validated with working exploits",
+  "cn": "智能体从外部攻击运行中的应用，无需源码访问，最多使用 4 组登录凭据做多角色测试。发现项均以可运行的漏洞利用验证"
+ },
+ {
+  "s": "SCA and secrets",
+  "cn": "SCA 与敏感信息"
+ },
+ {
+  "s": "Not included",
+  "cn": "不包含"
+ },
+ {
+  "s": "SCA with reachability and secrets scanning, including repository history",
+  "cn": "SCA 含可达性分析与敏感信息扫描，包括仓库历史"
+ },
+ {
+  "s": "Findings management",
+  "cn": "发现项管理"
+ },
+ {
+  "s": "Per-run PDF, Markdown, JSON, and SARIF 2.1.0, with SARIF upload to GitHub code scanning",
+  "cn": "每次运行生成 PDF、Markdown、JSON 与 SARIF 2.1.0，支持将 SARIF 上传到 GitHub code scanning"
+ },
+ {
+  "s": "One record per vulnerability per repository across scans and scanners, with status history, auto-reopen, ownership, SLAs, dashboards, and audit evidence",
+  "cn": "跨扫描与扫描器，每个仓库的每个漏洞一条记录，带状态历史、自动重开、责任人、SLA、仪表盘与审计证据"
+ },
+ {
+  "s": "Fix pull requests and retests",
+  "cn": "修复 PR 与复测"
+ },
+ {
+  "s": "Fix manually from the report, then re-run the scan to verify",
+  "cn": "根据报告手动修复，然后重跑扫描验证"
+ },
+ {
+  "s": "Fix pull requests for a developer to review and apply, verified by re-analysis and exploit replay without a full rescan",
+  "cn": "生成修复 PR 供开发者评审并应用，通过重新分析与漏洞利用重放来验证，无需完整重扫"
+ },
+ {
+  "s": "Ticketing",
+  "cn": "工单"
+ },
+ {
+  "s": "Two-way Jira sync",
+  "cn": "双向 Jira 同步"
+ },
+ {
+  "s": "CI/CD and source control",
+  "cn": "CI/CD 与源码托管"
+ },
+ {
+  "s": "GitHub, GitLab, Azure DevOps, and Bitbucket with organization-wide policy and centrally managed integrations",
+  "cn": "GitHub、GitLab、Azure DevOps 与 Bitbucket，带组织级策略与集中管理的集成"
+ },
+ {
+  "s": "Deployment and models",
+  "cn": "部署与模型"
+ },
+ {
+  "s": "Runs locally or on a CI runner with BYOK to any Anthropic- or OpenAI-compatible endpoint or local model",
+  "cn": "在本地或 CI runner 上运行，BYOK 连接任何 Anthropic 或 OpenAI 兼容端点或本地模型"
+ },
+ {
+  "s": "Cloud-hosted and managed by Keygraph, in a US or EU region. BYOK: inference runs under your own model key and provider account",
+  "cn": "由 Keygraph 云端托管与管理，位于美国或欧盟区域。BYOK：推理在你的模型密钥与提供方账户下运行"
+ },
+ {
+  "s": "Deployed in your AWS, GCP, Azure, or on-premises environment, including fully air-gapped. Customer-hosted services and stored platform data remain inside your environment. Model requests go directly to the provider, private endpoint, gateway, or local model you configure. A model you host supports fully disconnected deployments",
+  "cn": "部署在你的 AWS、GCP、Azure 或本地（on-premises）环境中，包括完全物理隔离（air-gapped）部署。客户托管的服务与存储的平台数据都保留在你的环境之内。模型请求直接发往你配置的提供方、私有端点、网关或本地模型。自己托管的模型支持完全断网的部署形态"
+ },
+ {
+  "s": "Governance and compliance",
+  "cn": "治理与合规"
+ },
+ {
+  "s": "SSO via SAML 2.0 or OIDC with SCIM, RBAC, audit logs, SOC 2 Type II report under NDA, and a standard 数据处理协议（DPA）",
+  "cn": "经 SAML 2.0 或 OIDC 的 SSO，配 SCIM、RBAC 与审计日志，签署 NDA 后提供 SOC 2 Type II 报告，以及标准数据处理协议（DPA）"
+ },
+ {
+  "s": "Same as Pro, plus a custom SLA and a security patch SLA",
+  "cn": "同 Pro，另加定制 SLA 与安全补丁 SLA"
+ },
+ {
+  "s": "License and support",
+  "cn": "许可与支持"
+ },
+ {
+  "s": "AGPL-3.0, community support on Discord",
+  "cn": "AGPL-3.0，Discord 社区支持"
+ },
+ {
+  "s": "Community support on Discord, with no SLA or uptime commitment",
+  "cn": "Discord 社区支持，无 SLA 或正常运行时间承诺"
+ },
+ {
+  "s": "Commercial license, with email and Slack support",
+  "cn": "商业许可，含电子邮件与 Slack 支持"
+ },
+ {
+  "s": "Commercial license, with a support engineer, 24x7 Severity 1 support, quarterly business reviews, and white-glove onboarding",
+  "cn": "商业许可，含一名支持工程师、24x7 Severity 1 支持、季度业务回顾与白手套式入职引导"
+ },
+ {
+  "s": "Learn more",
+  "cn": "了解更多"
+ },
+ {
+  "s": "Section titled “Learn more”",
+  "cn": "小节 “了解更多”"
+ },
+ {
+  "s": "For a one-minute guide, see <a href=\"/docs/explanations/which-edition/\">Which edition do you need?</a>. For where your model key lives and where model requests go in each edition, see <a href=\"/docs/explanations/model-keys/\">How Keygraph protects your model key</a>.",
+  "cn": "想要一分钟速选指南，参见<a href=\"/docs/explanations/which-edition/\">选哪个版本？</a>。想了解每个版本中模型密钥的位置与模型请求的去向，参见<a href=\"/docs/explanations/model-keys/\">Keygraph 如何保护你的模型密钥</a>。"
+ },
+ {
+  "s": "Read the <a href=\"/docs/explanations/keygraph-platform/\">Shannon Pro and 企业版 overview</a>, see <a href=\"https://keygraph.io/pricing\">pricing</a>, apply to the <a href=\"https://keygraph.io/community-program\">社区计划</a>, book a <a href=\"/demo?to=https%3A%2F%2Fcal.com%2Fteam%2Fkeygraph%2Fkeygraph-technical-demo\">demo</a>, or contact <a href=\"mailto:shannon@keygraph.io\">shannon@keygraph.io</a>.",
+  "cn": "阅读<a href=\"/docs/explanations/keygraph-platform/\">Shannon Pro 与 Enterprise 概览</a>，查看<a href=\"https://keygraph.io/pricing\">定价</a>，申请<a href=\"https://keygraph.io/community-program\">社区计划</a>，预约<a href=\"/demo?to=https%3A%2F%2Fcal.com%2Fteam%2Fkeygraph%2Fkeygraph-technical-demo\">演示</a>，或联系 <a href=\"mailto:shannon@keygraph.io\">shannon@keygraph.io</a>。"
+ },
+ {
+  "s": "Editions | Shannon 文档",
+  "cn": "版本（汉化版）| Shannon 文档"
+ },
+ {
+  "s": "<a href=\"/docs/how-to/ci-cd/\">GitHub Action and GitLab CI/CD component</a> for pull-request, release, and scheduled runs, with gates on ",
+  "cn": "<a href=\"/docs/how-to/ci-cd/\">GitHub Action 与 GitLab CI/CD 组件</a>，用于拉取请求、发布与定时运行，并以 "
+ }
+]

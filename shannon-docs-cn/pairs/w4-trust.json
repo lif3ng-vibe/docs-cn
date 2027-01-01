@@ -1,0 +1,518 @@
+[
+ {
+  "s": "content=\"Request Keygraph's SOC 2 Type II report and find every security document: how we handle your code, what we keep, where it runs, subprocessors and contacts.\"",
+  "cn": "content=\"索取 Keygraph 的 SOC 2 Type II 报告，并获取每一份安全文档：我们如何处理你的代码、保留哪些内容、运行在哪里，以及子处理者与联系方式。\""
+ },
+ {
+  "s": "content=\"信任中心: SOC 2, Data Handling and 安全 | Keygraph\"",
+  "cn": "content=\"信任中心：SOC 2、数据处理与安全（汉化版）| Keygraph\""
+ },
+ {
+  "s": "信任中心: SOC 2, Data Handling and 安全 | Keygraph",
+  "cn": "信任中心：SOC 2、数据处理与安全（汉化版）| Keygraph"
+ },
+ {
+  "s": "<span>Trust</span> <span>Center</span>",
+  "cn": "<span>信任</span> <span>中心</span>"
+ },
+ {
+  "s": "How Keygraph protects your code and data, and where to get the documents your security team needs.",
+  "cn": "Keygraph 如何保护你的代码与数据，以及你的安全团队所需文档的获取途径。"
+ },
+ {
+  "s": "Request the SOC 2 report",
+  "cn": "索取 SOC 2 报告"
+ },
+ {
+  "s": "See every document",
+  "cn": "查看全部文档"
+ },
+ {
+  "s": "An independent auditor reviews Keygraph&rsquo;s controls every year for SOC&nbsp;2&nbsp;Type&nbsp;II.",
+  "cn": "独立审计师每年就 SOC&nbsp;2&nbsp;Type&nbsp;II 审查 Keygraph 的各项控制措施。"
+ },
+ {
+  "s": "The report covers how those controls worked over the audit period.",
+  "cn": "报告涵盖这些控制在审计期间的实际运行情况。"
+ },
+ {
+  "s": "You can read the current report <a href=\"mailto:security@keygraph.io?subject=SOC%202%20report%20request&amp;body=Hi%20Keygraph%20team%2C%0A%0APlease%20send%20us%20the%20current%20SOC%202%20Type%20II%20report.%0A%0A公司%3A%0AMy%20name%20and%20role%3A%0ADo%20we%20already%20have%20an%20NDA%20with%20Keygraph%20%28yes%20or%20no%29%3A%0A%0AThank%20you%2C\">under NDA</a>.",
+  "cn": "你可以在<a href=\"mailto:security@keygraph.io?subject=SOC%202%20report%20request&amp;body=Hi%20Keygraph%20team%2C%0A%0APlease%20send%20us%20the%20current%20SOC%202%20Type%20II%20report.%0A%0ACompany%3A%0AMy%20name%20and%20role%3A%0ADo%20we%20already%20have%20an%20NDA%20with%20Keygraph%20%28yes%20or%20no%29%3A%0A%0AThank%20you%2C\">NDA 保密前提下</a>阅读当前报告。"
+ },
+ {
+  "s": "Documents",
+  "cn": "文档"
+ },
+ {
+  "s": "Read the public ones now. For the rest, write to <a href=\"mailto:security@keygraph.io\">security@keygraph.io</a>.",
+  "cn": "公开文档现已可阅读。其余文档请写信至 <a href=\"mailto:security@keygraph.io\">security@keygraph.io</a>。"
+ },
+ {
+  "s": "安全 and legal documents, what each covers and how to get it",
+  "cn": "安全与法务文档：各自涵盖什么、如何获取"
+ },
+ {
+  "s": "<th scope=\"col\">Document</th>",
+  "cn": "<th scope=\"col\">文档</th>"
+ },
+ {
+  "s": "<th scope=\"col\">What it covers</th>",
+  "cn": "<th scope=\"col\">涵盖内容</th>"
+ },
+ {
+  "s": "<th scope=\"col\">How to get it</th>",
+  "cn": "<th scope=\"col\">获取方式</th>"
+ },
+ {
+  "s": "<th scope=\"rowgroup\" colspan=\"3\">On request</th>",
+  "cn": "<th scope=\"rowgroup\" colspan=\"3\">按需索取</th>"
+ },
+ {
+  "s": "SOC 2 Type II report",
+  "cn": "SOC 2 Type II 报告"
+ },
+ {
+  "s": "The independent auditor&rsquo;s report on our security controls",
+  "cn": "独立审计师对我们安全控制措施出具的报告"
+ },
+ {
+  "s": "<a href=\"mailto:security@keygraph.io?subject=SOC%202%20report%20request&amp;body=Hi%20Keygraph%20team%2C%0A%0APlease%20send%20us%20the%20current%20SOC%202%20Type%20II%20report.%0A%0A公司%3A%0AMy%20name%20and%20role%3A%0ADo%20we%20already%20have%20an%20NDA%20with%20Keygraph%20%28yes%20or%20no%29%3A%0A%0AThank%20you%2C\">Request under NDA</a>",
+  "cn": "<a href=\"mailto:security@keygraph.io?subject=SOC%202%20report%20request&amp;body=Hi%20Keygraph%20team%2C%0A%0APlease%20send%20us%20the%20current%20SOC%202%20Type%20II%20report.%0A%0ACompany%3A%0AMy%20name%20and%20role%3A%0ADo%20we%20already%20have%20an%20NDA%20with%20Keygraph%20%28yes%20or%20no%29%3A%0A%0AThank%20you%2C\">经 NDA 索取</a>"
+ },
+ {
+  "s": "安全 documentation",
+  "cn": "安全文档"
+ },
+ {
+  "s": "Material for vendor reviews, including key management and incident response procedures",
+  "cn": "供供应商安全评审使用的材料，含密钥管理与事件响应流程"
+ },
+ {
+  "s": "<a href=\"mailto:security@keygraph.io?subject=安全%20documentation%20request\">Request by email</a>",
+  "cn": "<a href=\"mailto:security@keygraph.io?subject=Security%20documentation%20request\">邮件索取</a>"
+ },
+ {
+  "s": "Your security questionnaire",
+  "cn": "你的安全问卷"
+ },
+ {
+  "s": "Send us yours and our team will answer it",
+  "cn": "把你的问卷发给我们，我们的团队会逐项作答"
+ },
+ {
+  "s": "<a href=\"mailto:security@keygraph.io?subject=安全%20questionnaire\">Send it to us</a>",
+  "cn": "<a href=\"mailto:security@keygraph.io?subject=Security%20questionnaire\">发给我们</a>"
+ },
+ {
+  "s": "<th scope=\"rowgroup\" colspan=\"3\">Public</th>",
+  "cn": "<th scope=\"rowgroup\" colspan=\"3\">公开</th>"
+ },
+ {
+  "s": "What happens to source code during a scan, and exactly what is kept after",
+  "cn": "扫描期间源代码会经历什么，以及扫描后确切保留了什么"
+ },
+ {
+  "s": "<a href=\"/code-security-posture\">Read</a>",
+  "cn": "<a href=\"/code-security-posture\">阅读</a>"
+ },
+ {
+  "s": "<th scope=\"row\">Data Processing Addendum</th>",
+  "cn": "<th scope=\"row\">数据处理协议（DPA）</th>"
+ },
+ {
+  "s": "Our data protection terms, with the EU Standard Contractual Clauses and UK Addendum",
+  "cn": "我们的数据保护条款，附欧盟标准合同条款（Standard Contractual Clauses）与英国附录（UK Addendum）"
+ },
+ {
+  "s": "<a href=\"/dpa\">Read</a>",
+  "cn": "<a href=\"/dpa\">阅读</a>"
+ },
+ {
+  "s": "Every company that processes customer data for us, and why",
+  "cn": "为我们处理客户数据的每一家公司，以及原因"
+ },
+ {
+  "s": "<a href=\"/subprocessors\">Read</a>",
+  "cn": "<a href=\"/subprocessors\">阅读</a>"
+ },
+ {
+  "s": "How we handle account and website data",
+  "cn": "我们如何处理账户与网站数据"
+ },
+ {
+  "s": "<a href=\"/privacy\">Read</a>",
+  "cn": "<a href=\"/privacy\">阅读</a>"
+ },
+ {
+  "s": "The agreement for using Keygraph",
+  "cn": "使用 Keygraph 的协议"
+ },
+ {
+  "s": "<a href=\"/terms\">Read</a>",
+  "cn": "<a href=\"/terms\">阅读</a>"
+ },
+ {
+  "s": "Shannon source code",
+  "cn": "Shannon 源代码"
+ },
+ {
+  "s": "Our open-source pentester, so you can check how it works yourself",
+  "cn": "我们的开源渗透测试工具，你可以自行查验其工作原理"
+ },
+ {
+  "s": "<a href=\"https://github.com/KeygraphHQ/shannon\" target=\"_blank\" rel=\"noopener noreferrer\">Read on GitHub</a>",
+  "cn": "<a href=\"https://github.com/KeygraphHQ/shannon\" target=\"_blank\" rel=\"noopener noreferrer\">在 GitHub 上阅读</a>"
+ },
+ {
+  "s": "Your code gets a room of its own",
+  "cn": "你的代码拥有独立空间"
+ },
+ {
+  "s": "One scan, one container",
+  "cn": "一次扫描，一个容器"
+ },
+ {
+  "s": "Every scan runs in a new, isolated container. It&rsquo;s never shared between customers or used twice, and it&rsquo;s destroyed when the scan ends.",
+  "cn": "每次扫描都在全新的隔离容器中运行。容器从不在客户之间共享，也不会重复使用，扫描结束即销毁。"
+ },
+ {
+  "s": "Read-only by default",
+  "cn": "默认只读"
+ },
+ {
+  "s": "We ask for read access to the repositories you choose. Write access is only needed if you turn on Code Remediation, and you can revoke either at any time.",
+  "cn": "我们只请求你所选仓库的读取权限。只有开启「代码修复」（Code Remediation）时才需要写入权限，两者都可随时撤销。"
+ },
+ {
+  "s": "Never used for training",
+  "cn": "绝不用于训练"
+ },
+ {
+  "s": "Your code, findings, prompts and model responses are not used to train any shared AI model.",
+  "cn": "你的代码、发现项、提示词与模型响应不会被用于训练任何共享 AI 模型。"
+ },
+ {
+  "s": "What we keep, and for how long",
+  "cn": "我们保留什么，保留多久"
+ },
+ {
+  "s": "This is for Shannon Pro, in our cloud. On Shannon 企业版, all of it stays with you.",
+  "cn": "下表适用于我们云上的 Shannon Pro。在 Shannon 企业版中，这些数据全部留在你手中。"
+ },
+ {
+  "s": "Customer data, whether it is kept and for how long",
+  "cn": "客户数据：是否保留、保留多久"
+ },
+ {
+  "s": "<th scope=\"col\">Data</th>",
+  "cn": "<th scope=\"col\">数据</th>"
+ },
+ {
+  "s": "<th scope=\"col\">Do we keep it?</th>",
+  "cn": "<th scope=\"col\">是否保留？</th>"
+ },
+ {
+  "s": "<th scope=\"col\">For how long</th>",
+  "cn": "<th scope=\"col\">保留多久</th>"
+ },
+ {
+  "s": "Your full source code",
+  "cn": "你的完整源代码"
+ },
+ {
+  "s": "<td data-l=\"Do we keep it?\">No</td>",
+  "cn": "<td data-l=\"Do we keep it?\">否</td>"
+ },
+ {
+  "s": "Wiped with the container when the scan ends",
+  "cn": "扫描结束时随容器一并清除"
+ },
+ {
+  "s": "Code snippets in findings",
+  "cn": "发现项中的代码片段"
+ },
+ {
+  "s": "Yes: the lines behind a finding and a few around them, encrypted",
+  "cn": "会：发现项对应的代码行及其上下几行，已加密"
+ },
+ {
+  "s": "With the finding",
+  "cn": "随发现项保存"
+ },
+ {
+  "s": "Working files from a scan",
+  "cn": "扫描产生的工作文件"
+ },
+ {
+  "s": "Yes: such as dependency graphs and code structure, encrypted and kept apart for each customer",
+  "cn": "会：如依赖图与代码结构，已加密并按客户隔离存放"
+ },
+ {
+  "s": "Your data retention policy sets the limit",
+  "cn": "以你的数据保留策略为准"
+ },
+ {
+  "s": "Proposed fixes",
+  "cn": "建议的修复"
+ },
+ {
+  "s": "Only with Code Remediation on: the files a fix changes, before and after",
+  "cn": "仅开启「代码修复」时：修复改动前后的文件"
+ },
+ {
+  "s": "AI prompts and responses",
+  "cn": "AI 提示词与响应"
+ },
+ {
+  "s": "Yes: logged in your region, and they can include code",
+  "cn": "会：记录在你所在区域，其中可能包含代码"
+ },
+ {
+  "s": "Deleted after 45 days",
+  "cn": "45 天后删除"
+ },
+ {
+  "s": "Everything, after you leave",
+  "cn": "你离开之后的一切"
+ },
+ {
+  "s": "Available to export if you ask within 30 days",
+  "cn": "30 天内提出即可导出"
+ },
+ {
+  "s": "Deleted from production within 60 days",
+  "cn": "60 天内从生产环境中删除"
+ },
+ {
+  "s": "Read the full 代码安全态势&nbsp;&rarr;",
+  "cn": "阅读完整的代码安全态势&nbsp;&rarr;"
+ },
+ {
+  "s": "Run it in our cloud, or in yours",
+  "cn": "在我们或你自己的云上运行"
+ },
+ {
+  "s": "<h3>Our cloud</h3>",
+  "cn": "<h3>我们的云</h3>"
+ },
+ {
+  "s": "Hosted on AWS, in the US or the EU. You choose at setup.",
+  "cn": "托管于 AWS，可选美国或欧盟区域，在配置时选定。"
+ },
+ {
+  "s": "Customer data isn&rsquo;t copied between regions.",
+  "cn": "客户数据不会在区域之间复制。"
+ },
+ {
+  "s": "You bring your own AI model key, so the provider is your vendor, under your agreement.",
+  "cn": "你使用自己的 AI 模型密钥，因此 AI 提供方是你自己的供应商，受你与它的协议约束。"
+ },
+ {
+  "s": "Requests to that model go through our gateway, in your region.",
+  "cn": "对该模型的请求经由我们的网关转发，且位于你所在区域。"
+ },
+ {
+  "s": "<h3>Your cloud</h3>",
+  "cn": "<h3>你自己的云</h3>"
+ },
+ {
+  "s": "You host the platform and choose the model endpoint. Use a local model to run fully offline.",
+  "cn": "平台由你托管，模型端点由你选择。使用本地模型即可完全离线运行。"
+ },
+ {
+  "s": "Code, findings and encryption keys stay under your control.",
+  "cn": "代码、发现项与加密密钥都在你的控制之下。"
+ },
+ {
+  "s": "Model requests go straight to the endpoint you configure.",
+  "cn": "模型请求直达你所配置的端点。"
+ },
+ {
+  "s": "No usage data or telemetry comes back to us.",
+  "cn": "不会有使用数据或遥测数据回传给我们。"
+ },
+ {
+  "s": "How we protect it",
+  "cn": "我们如何保护这些数据"
+ },
+ {
+  "s": "<h3>Encryption</h3>",
+  "cn": "<h3>加密</h3>"
+ },
+ {
+  "s": "AES-256 at rest, with keys managed in your region. Sensitive finding data is also encrypted separately for each organization. TLS 1.2 or higher in transit.",
+  "cn": "静态存储采用 AES-256，密钥在你所在区域管理。敏感发现项数据还会按组织单独加密。传输采用 TLS 1.2 或更高版本。"
+ },
+ {
+  "s": "<h3>Access</h3>",
+  "cn": "<h3>访问控制</h3>"
+ },
+ {
+  "s": "Our staff get the least access they need, with multi-factor sign-in and regular reviews. Production access needs approval for elevated rights, expires, and is logged.",
+  "cn": "员工仅获得完成工作所需的最小访问权限，配合多因素登录与定期审查。生产环境访问需审批提权、会过期、且有日志记录。"
+ },
+ {
+  "s": "<h3>Your sign-in</h3>",
+  "cn": "<h3>你的登录</h3>"
+ },
+ {
+  "s": "Roles and permissions for your team, plus single sign-on through your identity provider. Tokens for connected tools are encrypted and can be revoked.",
+  "cn": "为你的团队提供角色与权限，并支持经由你的身份提供商单点登录（SSO）。已连接工具的令牌均加密存储，可随时撤销。"
+ },
+ {
+  "s": "<h3>Testing</h3>",
+  "cn": "<h3>测试</h3>"
+ },
+ {
+  "s": "We scan for vulnerabilities regularly and pentest our own cloud continuously, with our own platform and our own security team.",
+  "cn": "我们定期扫描漏洞，并用自己的平台与安全团队对我们自己的云做持续渗透测试。"
+ },
+ {
+  "s": "<h3>People</h3>",
+  "cn": "<h3>人员</h3>"
+ },
+ {
+  "s": "Background checks where the law allows, confidentiality agreements, and required security and privacy training.",
+  "cn": "在法律允许的地区进行背景调查、签署保密协议，并完成强制的安全与隐私培训。"
+ },
+ {
+  "s": "<h3>Monitoring and recovery</h3>",
+  "cn": "<h3>监控与恢复</h3>"
+ },
+ {
+  "s": "Central logs, alerts on unusual activity, backups, and a disaster recovery process.",
+  "cn": "集中日志、异常活动告警、备份，以及灾难恢复流程。"
+ },
+ {
+  "s": "What we commit to",
+  "cn": "我们的承诺"
+ },
+ {
+  "s": "<h3>Hours, at most</h3>",
+  "cn": "<h3>至多按小时计</h3>"
+ },
+ {
+  "s": "If a security incident affects your data, we tell you without undue delay, and no later than 72 hours after we learn of it.",
+  "cn": "若安全事件影响到你的数据，我们会在无不当延迟的情况下告知你，最迟不超过我们得知后的 72 小时。"
+ },
+ {
+  "s": "<h3>Days</h3>",
+  "cn": "<h3>按天计</h3>"
+ },
+ {
+  "s": "Then logs of your AI prompts and responses are deleted.",
+  "cn": "随后，你的 AI 提示词与响应日志将被删除。"
+ },
+ {
+  "s": "<h3>Business days</h3>",
+  "cn": "<h3>按工作日计</h3>"
+ },
+ {
+  "s": "The notice we post before a new subprocessor starts handling customer data.",
+  "cn": "在新的子处理者开始处理客户数据之前，我们会提前发布公告。"
+ },
+ {
+  "s": "Who else is involved",
+  "cn": "还有哪些参与方"
+ },
+ {
+  "s": "The full list, with what each one does and where, is on the <a href=\"/subprocessors\">子处理者 page</a>.",
+  "cn": "完整清单（各参与方的职责与所在地）见 <a href=\"/subprocessors\">子处理者</a>页面。"
+ },
+ {
+  "s": "To run the service",
+  "cn": "用于运行本服务"
+ },
+ {
+  "s": "Only when you contact support",
+  "cn": "仅在你联系支持时"
+ },
+ {
+  "s": "Found a security problem in Keygraph? Tell us.",
+  "cn": "发现 Keygraph 的安全问题？请告诉我们。"
+ },
+ {
+  "s": "Email <a href=\"mailto:security@keygraph.io\">security@keygraph.io</a> with what you found and how to reproduce it. Our contact details are also in <a href=\"/.well-known/security.txt\">security.txt</a>.",
+  "cn": "发送邮件至 <a href=\"mailto:security@keygraph.io\">security@keygraph.io</a>，附上你发现的问题及复现方法。我们的联系方式也收录于 <a href=\"/.well-known/security.txt\">security.txt</a>。"
+ },
+ {
+  "s": "Common questions",
+  "cn": "常见问题"
+ },
+ {
+  "s": "Is Keygraph SOC&nbsp;2 compliant?",
+  "cn": "Keygraph 是否符合 SOC&nbsp;2？"
+ },
+ {
+  "s": "Keygraph is audited against SOC 2 Type II every year by an independent third-party auditor. You can read the current report under NDA.",
+  "cn": "Keygraph 每年都由独立第三方审计机构按 SOC 2 Type II 审计。你可以在 NDA 保密前提下阅读当前报告。"
+ },
+ {
+  "s": "How do I get the SOC&nbsp;2 report?",
+  "cn": "如何获取 SOC&nbsp;2 报告？"
+ },
+ {
+  "s": "Email <a href=\"mailto:security@keygraph.io?subject=SOC%202%20report%20request&amp;body=Hi%20Keygraph%20team%2C%0A%0APlease%20send%20us%20the%20current%20SOC%202%20Type%20II%20report.%0A%0A公司%3A%0AMy%20name%20and%20role%3A%0ADo%20we%20already%20have%20an%20NDA%20with%20Keygraph%20%28yes%20or%20no%29%3A%0A%0AThank%20you%2C\">security@keygraph.io</a> with your company, your name and role, and whether you already have an NDA with us. If there isn&rsquo;t one yet, we start with that.",
+  "cn": "发送邮件至 <a href=\"mailto:security@keygraph.io?subject=SOC%202%20report%20request&amp;body=Hi%20Keygraph%20team%2C%0A%0APlease%20send%20us%20the%20current%20SOC%202%20Type%20II%20report.%0A%0ACompany%3A%0AMy%20name%20and%20role%3A%0ADo%20we%20already%20have%20an%20NDA%20with%20Keygraph%20%28yes%20or%20no%29%3A%0A%0AThank%20you%2C\">security@keygraph.io</a>，请附上公司名称、你的姓名与职务，以及是否已与我们签署 NDA。若尚未签署，我们会先从 NDA 开始。"
+ },
+ {
+  "s": "Do you train AI models on our code or findings?",
+  "cn": "你们会用我们的代码或发现项训练 AI 模型吗？"
+ },
+ {
+  "s": "No. Your code, findings, prompts and model responses are not used to train or fine-tune any shared model, ours or a third party&rsquo;s.",
+  "cn": "不会。你的代码、发现项、提示词与模型响应不会被用于训练或微调任何共享模型，无论是我们自己的还是第三方的。"
+ },
+ {
+  "s": "Where is our data stored?",
+  "cn": "我们的数据存储在哪里？"
+ },
+ {
+  "s": "On Shannon Pro, in AWS, in the US or the EU. You choose at account setup, and the choice is permanent. The EU option covers your content at rest in the production database and file storage; account details, billing, support messages and operational logs are handled separately, as the <a href=\"/dpa\">Data Processing Addendum</a> explains. On Shannon 企业版, data stays in your own environment.",
+  "cn": "Shannon Pro 托管在 AWS 的美国或欧盟区域，由你在账户设置时选择，且选定后不可更改。欧盟选项覆盖生产数据库与文件存储中静态保存的内容；账户信息、账单、支持消息与运维日志则单独处理，详见<a href=\"/dpa\">数据处理协议（DPA）</a>。在 Shannon 企业版中，数据留在你自己的环境里。"
+ },
+ {
+  "s": "Which AI provider sees our code?",
+  "cn": "哪家 AI 提供方能看到我们的代码？"
+ },
+ {
+  "s": "The one you choose. Keygraph runs on your own model key, so the provider is your vendor, under your agreement with them. On Shannon Pro, requests pass through Keygraph&rsquo;s gateway on the way. On Shannon 企业版, they go straight to the endpoint you configure.",
+  "cn": "由你选择的那一家。Keygraph 使用你自己的模型密钥运行，因此提供方是你的供应商，受你与它的协议约束。Shannon Pro 上请求会途经 Keygraph 的网关；Shannon 企业版上则直达你所配置的端点。"
+ },
+ {
+  "s": "Can we run Keygraph without sending anything out?",
+  "cn": "我们能否在完全不外发数据的情况下运行 Keygraph？"
+ },
+ {
+  "s": "Shannon 企业版 runs in your own cloud account. With a local model, it runs fully offline. See <a href=\"/enterprise\">企业版</a>.",
+  "cn": "Shannon 企业版运行在你自己的云账户中。使用本地模型即可完全离线运行。参见<a href=\"/enterprise\">企业版</a>。"
+ },
+ {
+  "s": "Do you sign a data processing agreement?",
+  "cn": "你们签署数据处理协议吗？"
+ },
+ {
+  "s": "Our <a href=\"/dpa\">Data Processing Addendum</a> is public, and includes the EU Standard Contractual Clauses and the UK Addendum. For questions about it, email <a href=\"mailto:legal@keygraph.io\">legal@keygraph.io</a>.",
+  "cn": "我们的<a href=\"/dpa\">数据处理协议（DPA）</a>是公开的，包含欧盟标准合同条款与英国附录。相关疑问可发送邮件至 <a href=\"mailto:legal@keygraph.io\">legal@keygraph.io</a>。"
+ },
+ {
+  "s": "What happens to our data if we leave?",
+  "cn": "如果我们不再使用，数据会怎样？"
+ },
+ {
+  "s": "Ask within 30 days of the agreement ending and we&rsquo;ll make your data available to export. After that, it&rsquo;s deleted from active production systems within 60 days, unless the law requires us to keep it. Routine backups expire on their own schedule.",
+  "cn": "在协议终止后 30 天内提出，我们会把你的数据提供导出。此后 60 天内从活跃生产系统中删除，法律要求留存的除外。常规备份按其自身周期到期失效。"
+ },
+ {
+  "s": "<h2>Ask us anything</h2>",
+  "cn": "<h2>尽管提问</h2>"
+ },
+ {
+  "s": "安全 questions go to <a href=\"mailto:security@keygraph.io\">security@keygraph.io</a>. Contract and privacy questions go to <a href=\"mailto:legal@keygraph.io\">legal@keygraph.io</a>.",
+  "cn": "安全问题请发送至 <a href=\"mailto:security@keygraph.io\">security@keygraph.io</a>。合同与隐私问题请发送至 <a href=\"mailto:legal@keygraph.io\">legal@keygraph.io</a>。"
+ },
+ {
+  "s": "Talk to our team",
+  "cn": "与我们的团队交流"
+ }
+]

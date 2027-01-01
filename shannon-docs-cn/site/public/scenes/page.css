@@ -1,0 +1,328 @@
+/* The layout every product page shares between its hero and its closing scene:
+   no boxes, no icon cards, no centered titles. One big statement flush left,
+   small evidence beside it, and one drawing per section that runs off the
+   page. Two type sizes, hairlines only, named colors only. What belongs to one
+   page alone lives in page-<name>.css. */
+html main#main-content.sx-page::after { display: none !important; }
+.sx-page > .kh, .sx-page .kh { border-bottom: 0; }
+.sx { position: relative; overflow: hidden; background: var(--kg-page); color: var(--kg-ink); padding: 152px 0 72px; }
+.sx-first { padding-top: 168px; }
+.sx .kh-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.sx-in { position: relative; z-index: 1; box-sizing: border-box; width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+.sx :is(ul, ol) { list-style: none; margin: 0; padding: 0; }
+:is(#main-content, main) .sx :is(h2, h3, p) { margin: 0; text-align: left; text-transform: none; }
+:is(#main-content, main) .sx h2 { font-family: 'neue-haas-grotesk-display', var(--sans); word-spacing: 0.07em; font-weight: 400; color: var(--kg-ink);
+  font-size: clamp(42px, 5.7vw, 86px); line-height: 0.94; letter-spacing: -0.05em; margin-left: -0.04em; text-wrap: balance; max-width: 9.4em; }
+:is(#main-content, main) .sx p { font-family: var(--sans); font-size: 15px; line-height: 1.5; font-weight: 400; letter-spacing: 0; color: var(--kg-copy); max-width: 44ch; text-wrap: pretty; }
+:is(#main-content, main) .sx h3 { font-family: var(--sans); font-size: 15px; line-height: 1.4; font-weight: 500; letter-spacing: 0; color: var(--kg-ink); max-width: none; }
+.sx .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.sx-head { display: grid; grid-template-columns: minmax(0, 1fr) min(264px, 32%); gap: 24px 48px; align-items: end; }
+.sx-head-stack { grid-template-columns: minmax(0, 1fr); }
+:is(#main-content, main) .sx p a, .sx td a, .sx .sx-links a { color: var(--kg-ink); text-decoration: underline; text-decoration-color: var(--kg-guide); text-decoration-thickness: 1px; text-underline-offset: 4px; transition: text-decoration-color 0.2s ease; }
+:is(#main-content, main) .sx p a:is(:hover, :focus-visible), .sx td a:is(:hover, :focus-visible), .sx .sx-links a:is(:hover, :focus-visible) { text-decoration-color: var(--kg-ink); }
+.sx .p2-btn-ghost { justify-self: start; padding-right: 20px; background: var(--kg-page); color: var(--kg-ink); border-color: var(--kg-guide); }
+.sx .p2-btn-ghost:is(:hover, :focus-visible) { background: #B8450D; border-color: #B8450D; color: #F2ECE0; }
+
+/* Room for a drawing that spans the page. --h is its height. */
+.sx-field { height: var(--h, 460px); }
+
+/* Small columns, under a drawing or on their own. --n is how many. */
+.sx-cols { display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: 40px 32px; }
+.sx-cols-open { margin-top: 96px !important; gap: 64px 32px; }
+:is(#main-content, main) .sx-cols p, :is(#main-content, main) .sx-rows p { margin-top: 6px; }
+.sx-cols li, .sx-rows li, .sx-list li > div, .sx-nums li { transition: opacity 0.3s ease; }
+/* A second, quieter line: a category or a label that goes with a name. */
+:is(#main-content, main) .sx .sx-tag { display: block; margin: 0; color: var(--kg-muted); font-size: 15px; line-height: 1.4; font-weight: 400; }
+/* Hover never dims a list. The one exception is a short set beside its own
+   drawing, where pointing at a part lights that part of the drawing. */
+@media (hover: hover) {
+  .sx:has(> .kh-canvas) :is(.sx-cols, .sx-rows):not(.sx-cols-open, :has(> li:nth-child(7))):has(li:hover) li:not(:hover) { opacity: 0.45; }
+}
+/* A long list: names bright, what they do quiet. Nothing changes on hover. */
+:is(#main-content, main) .sx :is(.sx-cols, .sx-rows):has(> li:nth-child(5)) p { color: var(--kg-muted); }
+
+/* A small fact or term: one row under a hairline, on the grid above it. The
+   name is the size of a name in a list, its text stands beside it. */
+.sx-claim { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 32px; align-items: baseline; margin-top: 88px; padding-top: 32px; border-top: 1px solid var(--kg-rule); }
+:is(#main-content, main) .sx .sx-claim > :is(h2, h3) { font-family: 'neue-haas-grotesk-display', var(--sans); word-spacing: 0.07em; font-weight: 400; font-size: clamp(24px, 2vw, 30px); line-height: 1.12; letter-spacing: -0.025em; color: var(--kg-ink); max-width: 17em; text-wrap: balance; }
+:is(#main-content, main) .sx-claim > p { max-width: 56ch; }
+:is(#main-content, main) .sx .sx-big { font-family: 'neue-haas-grotesk-display', var(--sans); word-spacing: 0.07em; font-weight: 400; font-size: clamp(34px, 3.9vw, 58px); line-height: 0.98; letter-spacing: -0.045em; margin-left: -0.04em; color: var(--kg-ink); max-width: none; }
+
+/* A statement that stands alone: one block of type at one size. The claim is
+   bright, the reason right after it is dark (en-quiet, for 24px and up). */
+:is(#main-content, main) .sx-say .sx-big { font-size: clamp(38px, 5.2vw, 78px); line-height: 1; max-width: 15.5em; text-wrap: balance; }
+:is(#main-content, main) .sx-say .sx-big + p { margin-top: 36px; }
+:is(#main-content, main) .sx .en-quiet { color: var(--kg-muted); }
+:is(#main-content, main) .sx-say .sx-big + .en-quiet { margin-top: 0.14em; }
+
+/* A list where the name is the image and a strip of drawing runs off the right. */
+.sx-list { margin-top: 96px !important; }
+.sx-list li { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: 48px; align-items: center; min-height: 184px; }
+:is(#main-content, main) .sx-list h3 { font-family: 'neue-haas-grotesk-display', var(--sans); word-spacing: 0.07em; font-weight: 400; font-size: clamp(24px, 2vw, 30px); line-height: 1.12; letter-spacing: -0.025em; margin-left: -0.02em; text-wrap: balance; }
+:is(#main-content, main) .sx-list p { margin-top: 10px; max-width: 46ch; }
+.sx-strip { display: block; height: 136px; }
+
+/* Words on one side, the drawing on the other, off the page. */
+.sx-split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 0 72px; align-items: center; min-height: 780px; }
+.sx-split-flip { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 48px; }
+.sx-split-flip .sx-text { order: 2; }
+.sx-art { height: 100%; min-height: 640px; }
+:is(#main-content, main) .sx-split h2 { font-size: clamp(40px, 4.7vw, 70px); }
+:is(#main-content, main) .sx-split .sx-lead { margin-top: 28px; }
+.sx-rows { margin-top: 64px !important; display: grid; gap: 26px; }
+
+/* Numbers side by side: the number is the picture. */
+.sx-nums { display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: 56px 32px; margin-top: 96px !important; align-items: end; }
+.sx-num, .sx-price span { font-family: 'neue-haas-grotesk-display', var(--sans); word-spacing: 0.07em; font-size: clamp(84px, 9.8vw, 150px); line-height: 0.86; letter-spacing: -0.06em; color: var(--kg-ink); font-variant-numeric: tabular-nums; }
+.sx-num { display: block; margin: 0 0 26px -0.05em; white-space: nowrap; }
+
+/* 方案: one row per plan, the price at full size. */
+.sx-table { width: 100%; border-collapse: collapse; margin-top: 88px; font-family: var(--sans); table-layout: fixed; }
+.sx-table :is(th, td) { padding: 26px 0 30px; border: 0; border-top: 1px solid var(--kg-rule); background: none; text-align: left; vertical-align: baseline; font-size: 15px; line-height: 1.5; letter-spacing: 0; text-transform: none; color: var(--kg-copy); font-weight: 400; transition: color 0.3s ease; }
+.sx-table tbody th { width: 24%; font-weight: 500; color: var(--kg-ink); }
+.sx-table td:last-child { width: 23%; }
+.sx-price span { margin-left: -0.05em; transition: color 0.3s ease; }
+.sx-price small { display: inline-block; font-size: 15px; line-height: 1.4; max-width: 10em; margin-left: 12px; text-wrap: balance; }
+.sx-foot { display: grid; grid-template-columns: 24% minmax(0, 1fr) 24%; align-items: start; padding-top: 28px; border-top: 1px solid var(--kg-rule); }
+.sx-foot > * { padding-right: 32px; }
+:is(#main-content, main) .sx-foot p { max-width: 34ch; }
+
+/* Comparison tables retain their headings and cells at every width. */
+.sx-compare { width: 100%; border-collapse: collapse; margin-top: 80px; font-family: var(--sans); table-layout: fixed; background: none; }
+.sx-compare :is(th, td) { padding: 20px 32px 22px 0; border: 0; border-top: 1px solid var(--kg-rule); background: none; text-align: left; vertical-align: top; font-size: 15px; line-height: 1.5; letter-spacing: 0; text-transform: none; font-weight: 400; color: var(--kg-copy); transition: color 0.3s ease; }
+.sx-compare :is(thead th, tbody th) { font-weight: 500; color: var(--kg-ink); }
+.sx-compare thead th { border-top: 0; }
+
+/* Questions: big enough to skim, one hairline between them. */
+.sx-ask { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 56px 48px; align-items: start; }
+:is(#main-content, main) .sx-ask h2 { font-size: clamp(40px, 4.7vw, 70px); }
+.sx-faq details { border-top: 1px solid var(--kg-rule); }
+.sx-faq details:last-child { border-bottom: 1px solid var(--kg-rule); }
+/* Some pages still carry an old rule that clears these borders. */
+html main#main-content.sx-page .sx-faq details { border-color: var(--kg-rule) !important; }
+.sx-faq summary { position: relative; list-style: none; cursor: pointer; padding: 24px 56px 26px 0; font-family: 'neue-haas-grotesk-display', var(--sans); word-spacing: 0.07em; font-size: clamp(24px, 2vw, 30px); line-height: 1.12; letter-spacing: -0.025em; font-weight: 400; color: var(--kg-ink); text-wrap: balance; }
+.sx-faq summary::-webkit-details-marker { display: none; }
+.sx-faq summary::before, .sx-faq summary::after { content: ''; position: absolute; right: 4px; top: 41px; width: 17px; height: 1px; background: var(--kg-ink); transition: transform 0.3s ease; }
+.sx-faq summary::after { transform: rotate(90deg); }
+.sx-faq details[open] summary::after { transform: rotate(0deg); }
+.sx-faq summary:focus-visible { outline: 1px solid var(--kg-ink); outline-offset: 4px; }
+.sx-a { padding: 0 56px 34px 0; }
+:is(#main-content, main) .sx-a p { max-width: 68ch; }
+:is(#main-content, main) .sx-a p + p { margin-top: 14px; }
+
+/* Links to the other parts of the platform, in plain columns. */
+.sx-links { display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: 48px 32px; margin-top: 88px; padding-top: 28px; border-top: 1px solid var(--kg-rule); }
+.sx-links li { margin-top: 18px; }
+.sx-links li > span { display: block; margin-top: 2px; font-size: 15px; line-height: 1.5; color: var(--kg-copy); }
+.sx-links a { font-size: 15px; line-height: 1.4; }
+
+/* A command or a file. Code keeps its own typeface and nothing around it. */
+.sx-code { position: relative; margin: 0; padding: 26px 0 30px; border-top: 1px solid var(--kg-rule); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; line-height: 1.7; color: var(--kg-ink); background: none; overflow-x: auto; white-space: pre; }
+.sx-code .c { color: var(--kg-muted); }
+.sx-tabs { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 16px -14px; }
+.sx-tabs button, .sx-copy { appearance: none; border: 0; border-radius: 999px; background: none; color: var(--kg-muted); font: 500 15px/1.4 var(--sans); letter-spacing: 0; text-transform: none; padding: 6px 14px; cursor: pointer; transition: color 0.2s ease, background 0.2s ease; }
+.sx-tabs button[aria-selected="true"], .sx-tabs button:hover, .sx-copy:hover { color: var(--kg-ink); background: var(--kg-step); }
+.sx-copy { color: var(--kg-ink); }
+.sx :is(button, a):focus-visible { outline: 1px solid var(--kg-ink); outline-offset: 3px; }
+
+/* Two sides of a comparison: the other tool first and quieter, Keygraph second. */
+.sx-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 64px 48px; margin-top: 88px; }
+:is(#main-content, main) .sx .sx-pair h3 { font-family: 'neue-haas-grotesk-display', var(--sans); word-spacing: 0.07em; font-weight: 400; font-size: clamp(34px, 3.9vw, 58px); line-height: 0.98; letter-spacing: -0.045em; margin: 10px 0 0 -0.04em; text-wrap: balance; }
+:is(#main-content, main) .sx .sx-pair > :first-child h3 { color: var(--kg-muted); }
+:is(#main-content, main) .sx .sx-pair p:not(.sx-tag) { margin-top: 18px; }
+
+/* Full, partial, not offered: a solid disc, a half disc, a ring. Each one
+   carries a visually hidden word, unless the word is printed beside it. */
+.sx-mark { display: inline-block; box-sizing: border-box; width: 13px; height: 13px; border: 1px solid var(--kg-ink); border-radius: 50%; background: var(--kg-ink); vertical-align: -1px; transition: opacity 0.3s ease; }
+.sx-mark-part { background: linear-gradient(90deg, var(--kg-ink) 50%, var(--kg-page) 50%); }
+.sx-mark-no { background: none; border-color: var(--kg-guide); }
+.sx-cell { display: grid; grid-template-columns: 13px minmax(0, 1fr); gap: 0 12px; }
+.sx-cell .sx-mark { margin-top: 5px; }
+.sx-cell b { display: block; font-weight: 500; color: var(--kg-ink); transition: color 0.3s ease; }
+.sx-key { display: flex; flex-wrap: wrap; gap: 8px 32px; margin-top: 24px !important; font-size: 15px; line-height: 1.5; color: var(--kg-copy); }
+.sx-key .sx-mark { margin-right: 10px; }
+/* A row that names a group of rows. */
+.sx-compare .sx-band :is(th, td) { padding: 64px 0 16px; border-top: 0; color: var(--kg-muted); font-weight: 400; }
+.sx-compare .sx-band + tr :is(th, td) { border-top-color: var(--kg-guide); }
+.sx-compare th .sx-tag { margin-top: 2px !important; }
+
+/* A slider with the number it sets at full size, and the two totals under it. */
+.sx-dial { margin-top: 88px; }
+.sx-dial label { display: block; font-size: 15px; line-height: 1.4; color: var(--kg-copy); }
+.sx-dial label strong { display: block; margin: 16px 0 0 -0.05em; font-family: 'neue-haas-grotesk-display', var(--sans); word-spacing: 0.07em; font-weight: 400; font-size: clamp(84px, 9.8vw, 150px); line-height: 0.86; letter-spacing: -0.06em; color: var(--kg-ink); font-variant-numeric: tabular-nums; }
+.sx-dial input[type="range"] { appearance: none; -webkit-appearance: none; display: block; width: 100%; height: 44px; margin: 20px 0 0; padding: 0; border: 0; background: none; cursor: grab; }
+.sx-dial input[type="range"]:active { cursor: grabbing; }
+.sx-dial input[type="range"]::-webkit-slider-runnable-track { height: 1px; border: 0; background: linear-gradient(90deg, var(--kg-ink) var(--fill, 50%), var(--kg-guide) var(--fill, 50%)); }
+.sx-dial input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px; margin-top: -14px; border: 0; border-radius: 50%; background: var(--kg-ink); box-shadow: none; transition: transform 0.2s ease; }
+.sx-dial input[type="range"]::-moz-range-track { height: 1px; border: 0; background: var(--kg-guide); }
+.sx-dial input[type="range"]::-moz-range-progress { height: 1px; background: var(--kg-ink); }
+.sx-dial input[type="range"]::-moz-range-thumb { width: 28px; height: 28px; border: 0; border-radius: 50%; background: var(--kg-ink); transition: transform 0.2s ease; }
+.sx-dial input[type="range"]:hover::-webkit-slider-thumb { transform: scale(1.15); }
+.sx-dial input[type="range"]:hover::-moz-range-thumb { transform: scale(1.15); }
+.sx-dial input[type="range"]:focus-visible { outline: 1px solid var(--kg-ink); outline-offset: 4px; }
+.sx-sum { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px 48px; margin-top: 56px; }
+:is(#main-content, main) .sx .sx-sum .sx-total { margin: 12px 0 0 -0.04em; font-family: 'neue-haas-grotesk-display', var(--sans); word-spacing: 0.07em; font-weight: 400; font-size: clamp(34px, 3.5vw, 52px); line-height: 1; letter-spacing: -0.045em; color: var(--kg-ink); font-variant-numeric: tabular-nums; max-width: none; }
+.sx-lines { margin: 32px 0 0; }
+.sx-lines > div { display: flex; justify-content: space-between; gap: 24px; padding: 12px 0 14px; border-top: 1px solid var(--kg-rule); font-size: 15px; line-height: 1.5; color: var(--kg-copy); }
+.sx-lines > div > :last-child { color: var(--kg-ink); text-align: right; white-space: nowrap; }
+:is(#main-content, main) .sx .sx-fine { max-width: 92ch; color: var(--kg-muted); }
+
+/* Product names set big, each with its own logo in one color. The logo comes
+   from --logo, a mask, so it always takes the ink color. */
+.sx-names { margin-top: 88px; }
+.sx-names > * { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 24px 48px; padding: 30px 0 44px; border-top: 1px solid var(--kg-rule); }
+.sx-names ul { display: flex; flex-wrap: wrap; gap: 14px 44px; }
+.sx-names li { font-family: 'neue-haas-grotesk-display', var(--sans); word-spacing: 0.07em; font-size: clamp(30px, 3.3vw, 50px); line-height: 1.1; letter-spacing: -0.04em; color: var(--kg-ink); }
+.sx-names li a { display: inline-flex; align-items: center; gap: 0.34em; color: inherit; text-decoration: none; transition: opacity 0.3s ease; }
+.sx-names .sx-logo { flex: none; width: 0.72em; height: 0.72em; background: var(--kg-ink); -webkit-mask: var(--logo) center / contain no-repeat; mask: var(--logo) center / contain no-repeat; }
+.sx-names .sx-logo img { display: block; width: 100%; height: 100%; opacity: 0; }
+
+/* Where the claims come from. */
+.sx-sources { margin-top: 48px !important; columns: 2; column-gap: 48px; }
+.sx-sources li { break-inside: avoid; padding: 0 0 18px; font-size: 15px; line-height: 1.5; color: var(--kg-copy); }
+.sx-sources a { color: var(--kg-muted); text-decoration: underline; text-decoration-color: var(--kg-rule); text-decoration-thickness: 1px; text-underline-offset: 4px; overflow-wrap: anywhere; }
+.sx-sources a:is(:hover, :focus-visible) { color: var(--kg-ink); text-decoration-color: var(--kg-ink); }
+@media (max-width: 760px) {
+  .sx, .sx-first { padding: clamp(52px, 13vw, 80px) 0 28px; }
+  .sx-in { padding: 0 16px; }
+  .sx-list { margin-top: 36px !important; }
+  .sx-list li { gap: 20px; min-height: 0; padding-bottom: 32px; }
+  .sx-strip { height: 112px; }
+  .sx-cols { gap: 28px; }
+  .sx-cols-open { margin-top: 36px !important; gap: 32px; }
+  .sx-nums { gap: 32px; margin-top: 36px !important; }
+  .sx-num { font-size: 96px; margin-bottom: 14px; }
+  .sx-claim { margin-top: 36px; padding-top: 24px; }
+  :is(#main-content, main) .sx-say .sx-big { font-size: min(9.2vw, 38px); }
+  .sx-rows { margin-top: 32px !important; }
+  .sx-foot { gap: 14px; }
+  .sx-links { margin-top: 32px; }
+  .sx-faq summary { padding: 20px 44px 22px 0; }
+  .sx-faq summary::before, .sx-faq summary::after { top: 34px; }
+  .sx-a { padding-right: 0; }
+  .sx-pair, .sx-sum { margin-top: 36px; gap: 48px; }
+  .sx-dial { margin-top: 36px; }
+  .sx-names { margin-top: 32px; }
+  .sx-names > * { padding: 24px 0 32px; }
+  .sx-sources { column-gap: 4vw; }
+}
+
+/* A long list in three groups: the group's name at list size, names bright,
+   what they do quiet. */
+.en-all { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 48px; margin-top: 88px; }
+.en-all > div { display: grid; grid-row: span 2; grid-template-rows: subgrid; align-content: start; }
+:is(#main-content, main) .en-all h3 { font-family: 'neue-haas-grotesk-display', var(--sans); word-spacing: 0.07em; font-weight: 400; font-size: clamp(24px, 2vw, 30px); line-height: 1.12; letter-spacing: -0.025em; }
+.en-all ul { display: grid; gap: 26px; align-content: start; }
+:is(#main-content, main) .en-all h4 { margin: 0; font-family: var(--sans); font-size: 15px; line-height: 1.4; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--kg-ink); }
+:is(#main-content, main) .en-all p { margin-top: 6px; color: var(--kg-muted); }   /* names bright, what they do quiet; nothing changes on hover */
+@media (max-width: 1000px) {
+  .en-all ul { gap: 32px; }
+}
+@media (max-width: 760px) { .en-all { margin-top: 56px; } .en-all ul { gap: 26px; } }
+
+/* A last line under three columns, on the same grid. */
+.en-terms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 48px; padding-top: 36px; border-top: 1px solid var(--kg-rule); }
+
+/* Names the reader looks for: one column for each job, a quiet label, the
+   names one per line, then one small note. --n is how many columns. */
+.en-plugs { display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); grid-template-rows: auto auto auto; gap: 0 32px; margin-top: 88px; }
+.en-plugs > div { display: grid; grid-row: span 3; grid-template-rows: subgrid; align-content: start; padding-top: 20px; border-top: 1px solid var(--kg-rule); }
+:is(#main-content, main) .en-plugs h3 { font-weight: 400; color: var(--kg-muted); }
+.en-plugs ul { display: grid; gap: 14px; align-content: start; margin: 26px 0 44px; }
+.en-plugs li .sx-name { display: inline-flex; align-items: center; gap: 0.42em; }
+.en-plugs li { font-family: 'neue-haas-grotesk-display', var(--sans); word-spacing: 0.07em; font-size: clamp(24px, 1.9vw, 28px); line-height: 1.15; letter-spacing: -0.03em; color: var(--kg-ink); }
+.en-plugs li a { display: inline-flex; align-items: center; gap: 0.42em; color: inherit; text-decoration: none; white-space: nowrap; }
+.en-plugs li a:is(:hover, :focus-visible) { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+.en-plugs .sx-logo { flex: none; width: 0.82em; height: 0.82em; background: var(--kg-ink); -webkit-mask: var(--logo) center / contain no-repeat; mask: var(--logo) center / contain no-repeat; }
+.en-plugs .sx-logo img { display: block; width: 100%; height: 100%; opacity: 0; }
+:is(#main-content, main) .en-plugs p { max-width: 34ch; }
+/* CI/CD: one row under the four columns. */
+.en-plugs > .en-ci { display: block; grid-column: 1 / -1; grid-row: auto; margin-top: 72px; }
+.en-plugs .en-ci ul { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px 32px; margin-bottom: 26px; }
+:is(#main-content, main) .en-plugs .en-ci p { max-width: none; }
+@media (max-width: 1000px) { .en-plugs { gap: 0 32px; } .en-plugs > .en-ci { margin-top: 0; } .en-plugs .en-ci ul { justify-content: flex-start; } }
+@media (max-width: 760px) { .en-plugs { margin-top: 48px; } .en-plugs ul { margin: 20px 0 24px; } }
+
+/* One of the logos is a figure cut out of a disc, in two inks. A mask would
+   fill it in, so the picture itself is turned over and laid on the cream. */
+.en-plugs .en-two { isolation: isolate; }
+.en-plugs .en-two img { opacity: 1; filter: invert(1) contrast(1.7); mix-blend-mode: multiply; }
+.en-nb { white-space: nowrap; }
+
+/* Additional technical detail, with a native keyboard and no-script fallback. */
+main .kg-more { border-top: 1px solid var(--kg-rule); color: var(--kg-ink); }
+main .kg-more:last-child { border-bottom: 1px solid var(--kg-rule); }
+main .sx-refs .kg-more { margin-top: 28px; }
+main .sx-refs .kg-more .sx-sources { margin-top: 16px !important; }
+main .kg-more > summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 20px; list-style: none;
+  padding: 22px 0; cursor: pointer; color: var(--kg-ink);
+  font: 400 clamp(18px, 1.6vw, 22px)/1.25 var(--sans); letter-spacing: -.018em;
+}
+main .kg-more > summary::-webkit-details-marker { display: none; }
+main .kg-more > summary::after { content: '+'; font: 400 24px/1 var(--sans); }
+main .kg-more[open] > summary::after { content: '−'; }
+main .kg-more[open] { padding-bottom: 18px; }
+main .kg-more > summary:focus-visible { outline: 1px solid var(--kg-ink); outline-offset: 3px; }
+main .kg-more > summary:hover { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+
+main .sx-ci .sx-cols a { display: inline-block; padding-block: 6px; }
+main pre[tabindex]:focus-visible { outline: 2px solid var(--kg-ink); outline-offset: 3px; }
+main .sx-sources li { overflow-wrap: anywhere; }
+
+/* Track counts and reading order stay the same as on desktop. Allow the copy
+   inside each track to wrap as the gutters and display type scale down. */
+@media (max-width: 1000px) {
+  .sx-page { --column-gap: clamp(8px, 2.6vw, 26px); --small-copy: clamp(12px, 1.95vw, 15px); }
+  #main-content .sx :is(.sx-head, .sx-cols, .sx-nums, .sx-split, .sx-list li, .sx-ask, .sx-links,
+      .sx-pair, .sx-sum, .sx-names > *, .sx-claim, .ix-two, .ix-order, .ix-quick, .ix-mods li,
+      .sx-two, .en-all, .en-terms, .en-plugs, .cp-desk, .bk-runs, .bk-lead, .bk-prose,
+      .cm-talk, .cm-panel, .sq-why li, .os-under, .os-file, .sx-ways li a) { column-gap: var(--column-gap); }
+  #main-content .sx .sx-in { overflow-wrap: anywhere; hyphens: auto; }
+  #main-content .sx .sx-split { min-height: 0; }
+  .sx:has(> .sx-split) > .kh-canvas { width: 53%; left: auto; }
+  .sx:has(> .sx-split-flip) > .kh-canvas { width: 49%; left: 0; right: auto; }
+  #main-content .sx :is(.p2-cta-row, .sx-next, .sx-acts, .vx-cta, .sx-key, .sx-tabs, .en-ci ul) {
+    flex-wrap: nowrap; gap: 1.8vw; min-width: 0;
+  }
+  #main-content .sx :is(.sx-tabs, .en-ci ul) { overflow-x: auto; padding: 5px; margin-inline: -5px; }
+  #main-content .sx :is(.sx-tabs, .en-ci ul) > * { flex: none; }
+  #main-content .sx .sx-key { font-size: var(--small-copy); }
+  #main-content .sx .sx-key > * { min-width: 0; }
+  #main-content .sx :is(.p2-cta-row, .sx-next, .sx-acts, .vx-cta) .p2-btn {
+    text-align: center; white-space: normal; height: auto; min-height: 44px; line-height: 1.25;
+  }
+  #main-content .sx .sx-split .sx-art { min-height: min(70vw, 570px); }
+  html #main-content .sx :is(.sx-head, .sx-split, .sx-ask, .sx-two) h2 { font-size: clamp(20px, 5.1vw, 46px); line-height: 1.03; }
+  html #main-content .sx :is(p:where(:not(.sx-big, .sx-num, .sx-total)), .sx-tag, .sx-sources li, h4, pre, .sx-names li, .en-plugs li) { font-size: var(--small-copy); }
+  html #main-content .sx :is(h3:where(:not(.blog-row-title)), .sx-table h2, .sx-faq summary) { font-size: clamp(14px, 2.35vw, 22px); line-height: 1.2; }
+  html #main-content .sx .sx-cols h3 { font-size: clamp(12px, 2vw, 15px); }
+  html #main-content .sx .sx-big { font-size: clamp(21px, 5vw, 44px); }
+  html #main-content .sx .sx-num { font-size: 8vw; }
+  .sx .sx-rows { min-width: 0; grid-auto-columns: minmax(0, 1fr); column-gap: var(--column-gap); }
+  html #main-content .sx .sx-text h2 { max-width: 100%; }
+  html #main-content .sx .sx-sum .sx-total { font-size: clamp(16px, 4vw, 32px); }
+  html #main-content .sx .sx-lines > div { font-size: var(--small-copy); gap: 2vw; }
+  html #main-content .sx .sx-lines > div :is(:last-child, i) { white-space: normal; margin-inline: 0; }
+  #main-content .sx .sx-copy { margin-right: 0; padding-inline: 4px; font-size: var(--small-copy); }
+  .sx-foot > * { padding-right: 1vw; }
+  #main-content .sx .sx-foot .p2-btn { font-size: clamp(11px, 1.75vw, 15px); padding-inline: 1vw; white-space: normal; line-height: 1.2; height: auto; }
+  #main-content .sx :is(.sq-from > div, .sq-from ul, .sx-backers li, .cp-side, .cp-lead, .cp-kept, .sx-letter, .sg-row) { column-gap: var(--column-gap); }
+  #main-content .sx .sx-backers li { grid-template-columns: 10% 1fr 22% 22%; }
+  #main-content .sx .sx-backers img { max-width: 100%; }
+  #main-content .sx :is(.sx-nb, .en-plugs li a, .sx-names li a) { white-space: normal; }
+  #main-content .sx .p2-btn { min-width: 0; padding: 8px 2vw; font-size: var(--small-copy); text-wrap: balance; }
+  .sx-faq summary { padding-right: 22px; }
+  .sx-faq summary::before, .sx-faq summary::after { width: 14px; }
+  #main-content .sx :is(.sx-table, .sx-compare) :is(th, td) {
+    font-size: var(--small-copy); padding: 16px 2vw 18px 0; overflow-wrap: anywhere;
+  }
+  #main-content .sx :is(.sx-table, .sx-compare) tr > :last-child { padding-right: 0; }
+  #main-content .sx .sx-table .sx-price span { font-size: 7vw; }
+  .sx .table-scroll { overflow-x: auto; max-width: 100%; }
+  .sx .table-scroll .sx-compare { min-width: 480px; margin-top: 24px; }
+  .sx .table-scroll .bk-board { min-width: 920px; }
+  .sx .table-scroll .bk-fixes { min-width: 660px; }
+  .sx .table-scroll .sx-compare:has(.sx-cell) { min-width: 590px; }
+  #main-content .sx .sx-table .sx-price small { margin: 12px 0 0; font-size: var(--small-copy); }
+}

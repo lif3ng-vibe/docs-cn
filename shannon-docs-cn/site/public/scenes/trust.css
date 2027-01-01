@@ -1,0 +1,25 @@
+/* Hero: the straight rods open toward the right of the page, the copy stands in
+   the black under their narrow end. */
+.kh-straight { --run: 160px; --fade: 40px; display: flex; align-items: flex-end; }
+.kh-straight .kh-copy { position: relative; z-index: 1; box-sizing: border-box; width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px calc(var(--run) + 40px); pointer-events: none; }
+.kh-straight .kh-copy a { pointer-events: auto; }
+:is(#main-content, main) .kh-straight h1 { font-size: clamp(84px, min(10.4vw, 18svh), 172px); line-height: 0.86; letter-spacing: -0.055em; margin: 0 0 0 -0.05em; }
+.kh-straight h1 span { display: block; width: max-content; }
+.kh-straight .kh-sub { margin-top: 34px; max-width: 42ch; }
+.kh-straight .p2-cta-row { margin-top: 28px; }
+@media (max-width: 600px) {
+  .kh-straight { --run: 60px; min-height: calc(800px + var(--run)); }
+  .kh-straight .kh-copy { padding: 0 16px calc(var(--run) + 24px); }
+  :is(#main-content, main) .kh-straight h1 { font-size: min(23vw, 96px); }
+}
+
+/* Closing: the lattice runs off the left, the copy stands on the right. */
+.kc-through { display: flex; align-items: center; }
+.kc-through .kc-copy { width: 100%; max-width: none; margin: 0; padding: 72px max(24px, calc((100% - 1152px) / 2)) 72px calc(50% + clamp(24px, 50vw - 552px, 120px)); pointer-events: none; }
+.kc-through .kc-copy a { pointer-events: auto; }
+:is(#main-content, main) .kc-through h2 { font-size: clamp(46px, 5.8vw, 88px); text-align: left; }
+.kc-through .kh-sub { margin-top: 28px; max-width: 42ch; }
+.kc-through .kh-sub a { color: var(--kg-ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.kc-through .p2-cta-row { margin-top: 28px; }
+@media (max-width: 900px) { .kc-through { align-items: flex-end; min-height: 840px; } .kc-through .kc-copy { padding: 0 24px 48px; } }
+@media (max-width: 600px) { .kc-through .kc-copy { padding: 0 16px 40px; } :is(#main-content, main) .kc-through h2 { font-size: 50px; } }

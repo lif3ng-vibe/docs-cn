@@ -1,0 +1,9 @@
+{
+  "name": "shannon-docs-cn-tools",
+  "private": true,
+  "type": "module",
+  "description": "keygraph.io 镜像汉化管线工具（抓取/对子提取/对子应用/改写/校验）",
+  "dependencies": {
+    "parse5": "^7.2.1"
+  }
+}

@@ -1,0 +1,24 @@
+/* Only what the 企业版 page needs on top of page.css. */
+:is(#main-content, main) .sx-inside h2 { width: min(600px, 100vw - 48px); max-width: none; }
+.sx-inside .sx-split { min-height: clamp(820px, 46vw, 1180px); }
+
+/* Air gap: the words stand above the horizon, the ground runs under them. */
+.sx-gap .sx-split { min-height: clamp(900px, 58vw, 1240px); align-items: start; }
+
+:is(#main-content, main) .sx-gap .sx-lead { max-width: 58ch; }
+.sx-gap .sx-cols { margin-top: 56px; }
+
+/* Everything: the fan beside the heading, then three quiet columns. */
+.sx-all .sx-split { min-height: clamp(840px, 58vw, 1240px); align-items: start; }
+@media (max-width: 1000px) {
+  .sx-inside .sx-split, .sx-gap .sx-split, .sx-all .sx-split { min-height: 0; }
+  .sx-inside .sx-art { height: 760px; } .sx-gap .sx-art { height: 700px; margin-top: 24px; } .sx-all .sx-art { height: 860px; }
+}
+@media (max-width: 760px) {
+  .sx-inside .sx-art { height: 470px; } .sx-gap .sx-art { height: 400px; } .sx-all .sx-art { height: 420px; }
+}
+
+/* One license: a last line under the three columns, on the same grid. */
+.sx-none { padding: 0 0 96px; }
+:is(#main-content, main) .sx-none h2 { font-size: clamp(24px, 2vw, 30px); line-height: 1.12; letter-spacing: -0.025em; margin: 0; max-width: none; }
+@media (max-width: 760px) { .sx-none { padding-bottom: 64px; } }

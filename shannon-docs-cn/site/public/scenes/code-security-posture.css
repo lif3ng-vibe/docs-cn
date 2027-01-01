@@ -1,0 +1,25 @@
+/* Hero: the page of code and the slit run edge to edge on top, the headline
+   stands under the short strips, the long ones fall beside it. */
+.kh-shred { --run: 170px; --fade: 60px; display: flex; align-items: flex-end; }
+.kh-shred .kh-copy { position: relative; z-index: 1; box-sizing: border-box; width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px 52px; pointer-events: none; }
+:is(#main-content, main) .kh-shred h1 { font-size: clamp(88px, min(11.6vw, 18.4svh), 176px); line-height: 0.84; letter-spacing: -0.055em; margin: 0 0 0 -0.05em; }
+.kh-shred h1 span { display: block; width: max-content; }
+@media (max-width: 600px) {
+  .kh-shred { --run: 0px; min-height: calc(700px + var(--run)); }
+  .kh-shred .kh-copy { padding: 0 16px 36px; }
+  :is(#main-content, main) .kh-shred h1 { font-size: min(23.5vw, 96px); }
+}
+
+/* Closing: the lock fills the left and runs off three edges, the copy stands
+   on the right. */
+.kc-lock { display: flex; align-items: center; }
+.kc-lock .kc-copy { width: 100%; max-width: none; margin: 0; padding: 72px max(24px, calc((100% - 1152px) / 2)) 72px calc(50% + clamp(48px, 50vw - 552px, 168px)); }
+:is(#main-content, main) .kc-lock h2 { font-size: clamp(36px, 3.6vw, 56px); line-height: 1; white-space: nowrap; }
+.kc-lock .kh-sub { margin-top: 28px; max-width: 40ch; }
+.kc-lock .kh-sub a { color: var(--kg-ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.kc-lock .p2-cta-row { margin-top: 28px; }
+@media (max-width: 900px) {
+  .kc-lock { align-items: flex-end; min-height: 800px; }
+  .kc-lock .kc-copy { padding: 0 24px 48px; }
+}
+@media (max-width: 600px) { .kc-lock .kc-copy { padding: 0 16px 40px; } :is(#main-content, main) .kc-lock h2 { font-size: min(11.4vw, 46px); } }

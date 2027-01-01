@@ -1,0 +1,4 @@
+[
+  { "s": "data-copied=\"Copied!\"", "cn": "data-copied=\"已复制！\"", "note": "copy-feedback-attr" },
+  { "s": "<strong>把 <code dir=\"auto\">login_type</code> to <code dir=\"auto\">form</code> or <code dir=\"auto\">sso</code>。</strong>", "cn": "<strong>把 <code dir=\"auto\">login_type</code> 设为 <code dir=\"auto\">form</code> 或 <code dir=\"auto\">sso</code>。</strong>", "note": "mixed-sentence-fix" }
+]

@@ -1,0 +1,294 @@
+[
+ {
+  "s": "content=\"AI agents read your code and follow untrusted input across files to the line where it does damage. Leaked keys and tokens surface in the same scan.\"",
+  "cn": "content=\"AI 智能体阅读你的代码，跨文件追踪不可信输入，直达造成危害的那一行。泄露的密钥与令牌也在同一次扫描中浮现。\""
+ },
+ {
+  "s": "<span>Agentic static</span> <span>application</span> <span>security testing</span>",
+  "cn": "<span>智能体静态</span> <span>应用</span> <span>安全测试</span>"
+ },
+ {
+  "s": "Trace untrusted input from its entry point to the vulnerable line of code.",
+  "cn": "追踪不可信输入，从入口点一路到存在漏洞的代码行。"
+ },
+ {
+  "s": "Explore whitebox pentesting",
+  "cn": "探索白盒渗透测试"
+ },
+ {
+  "s": "Scan without a running app",
+  "cn": "无需运行应用即可扫描"
+ },
+ {
+  "s": "Shannon checks your repository for these common flaws.",
+  "cn": "Shannon 会在你的仓库中检查这些常见缺陷。"
+ },
+ {
+  "s": "SQL injection",
+  "cn": "SQL 注入"
+ },
+ {
+  "s": "Unescaped input reaching a query.",
+  "cn": "未经转义的输入进入查询。"
+ },
+ {
+  "s": "Unencoded input rendered in the DOM.",
+  "cn": "未经编码的输入被渲染进 DOM。"
+ },
+ {
+  "s": "User-controlled URLs reaching outbound HTTP clients.",
+  "cn": "用户可控的 URL 进入出站 HTTP 客户端。"
+ },
+ {
+  "s": "Path traversal, command injection",
+  "cn": "路径穿越与命令注入"
+ },
+ {
+  "s": "Input reaching file I/O or shell execution without normalization or sanitization.",
+  "cn": "未经规范化或清洗的输入进入文件 I/O 或 shell 执行。"
+ },
+ {
+  "s": "Weak crypto and timing",
+  "cn": "弱加密与时序问题"
+ },
+ {
+  "s": "MD5 passwords, ECB mode, weak RNG and non-constant-time comparisons in security-relevant paths.",
+  "cn": "安全相关路径中的 MD5 密码、ECB 模式、弱随机数与非常数时间比较。"
+ },
+ {
+  "s": "Cookies and CORS",
+  "cn": "Cookie 与 CORS"
+ },
+ {
+  "s": "Missing Secure, HttpOnly or SameSite cookie flags, and permissive CORS policies.",
+  "cn": "缺失 Secure、HttpOnly 或 SameSite 的 Cookie 属性，以及过于宽松的 CORS 策略。"
+ },
+ {
+  "s": "How Shannon reviews findings",
+  "cn": "Shannon 如何复核发现项"
+ },
+ {
+  "s": "A second agent checks the evidence for each issue.",
+  "cn": "第二个智能体会核查每个问题的证据。"
+ },
+ {
+  "s": "Find where input enters",
+  "cn": "找到输入进入的位置"
+ },
+ {
+  "s": "The finding cites the source of untrusted input.",
+  "cn": "发现项会注明不可信输入的来源。"
+ },
+ {
+  "s": "Follow it across files",
+  "cn": "跨文件追踪它"
+ },
+ {
+  "s": "Follow the path to the affected line.",
+  "cn": "沿路径追踪到受影响的代码行。"
+ },
+ {
+  "s": "Check the sanitizer",
+  "cn": "检查清洗逻辑"
+ },
+ {
+  "s": "Check whether sanitization or another control blocks the issue.",
+  "cn": "检查是否有清洗或其他防护措施挡住了该问题。"
+ },
+ {
+  "s": "Drop what fails review",
+  "cn": "未通过复核的即丢弃"
+ },
+ {
+  "s": "The review agent discards findings the code doesn’t support.",
+  "cn": "复核智能体会丢弃代码无法支持的发现项。"
+ },
+ {
+  "s": "What counts as proof?",
+  "cn": "什么才算实证？"
+ },
+ {
+  "s": "A static finding becomes a pentest finding only after a whitebox test confirms it in staging.",
+  "cn": "静态发现项只有在预发环境经白盒测试确认后，才成为渗透测试发现项。"
+ },
+ {
+  "s": "Find exposed credentials",
+  "cn": "找出暴露的凭据"
+ },
+ {
+  "s": "Secrets scanning runs with every 智能体 SAST scan.",
+  "cn": "每次智能体 SAST 扫描都会同时运行敏感信息扫描。"
+ },
+ {
+  "s": "Tokens and signing keys",
+  "cn": "令牌与签名密钥"
+ },
+ {
+  "s": "GitHub tokens, Slack webhooks, Stripe and vendor API keys, plus webhook and JWT signing secrets.",
+  "cn": "GitHub 令牌、Slack webhook、Stripe 与各厂商 API 密钥，以及 webhook 和 JWT 签名密钥。"
+ },
+ {
+  "s": "Config and URLs",
+  "cn": "配置与 URL"
+ },
+ {
+  "s": "Secrets in Dockerfile ENV lines, config files and URLs.",
+  "cn": "Dockerfile ENV 行、配置文件与 URL 中的敏感信息。"
+ },
+ {
+  "s": "Encoded or obfuscated",
+  "cn": "编码或混淆过的"
+ },
+ {
+  "s": "Base64, hex and JWT payloads, credentials built by concatenation, and high-entropy strings.",
+  "cn": "Base64、hex 与 JWT payload，拼接而成的凭据，以及高熵字符串。"
+ },
+ {
+  "s": "Placeholders dropped",
+  "cn": "占位符会被剔除"
+ },
+ {
+  "s": "A model filters out placeholders, fixtures and examples in documentation.",
+  "cn": "模型会过滤掉占位符、测试夹具与文档中的示例。"
+ },
+ {
+  "s": "Severity",
+  "cn": "严重级别"
+ },
+ {
+  "s": "Cloud credentials and private keys rank Critical. Database credentials and API keys rank High.",
+  "cn": "云凭据与私钥定为 Critical，数据库凭据与 API 密钥定为 High。"
+ },
+ {
+  "s": "Review and retest fixes",
+  "cn": "审阅并复测修复"
+ },
+ {
+  "s": "Shannon can open a pull request for a confirmed code flaw. Retest the change on your branch.",
+  "cn": "对已确认的代码缺陷，Shannon 可以开出拉取请求。在你的分支上复测改动。"
+ },
+ {
+  "s": "What gets patched",
+  "cn": "哪些会出补丁"
+ },
+ {
+  "s": "Code issues such as injection and weak cryptography.",
+  "cn": "注入、弱加密等代码问题。"
+ },
+ {
+  "s": "Secrets excluded",
+  "cn": "敏感信息暂不包含"
+ },
+ {
+  "s": "Patch generation doesn’t cover exposed secrets yet.",
+  "cn": "补丁生成暂不覆盖暴露的敏感信息。"
+ },
+ {
+  "s": "Supported platforms",
+  "cn": "支持的平台"
+ },
+ {
+  "s": "Review patches in GitHub Cloud, GitHub 企业版 Cloud, GitLab or Azure DevOps. GitHub 企业版 Server doesn’t support fixes yet.",
+  "cn": "在 GitHub Cloud、GitHub Enterprise Cloud、GitLab 或 Azure DevOps 中审阅补丁。GitHub Enterprise Server 暂不支持修复。"
+ },
+ {
+  "s": "Triage each issue once",
+  "cn": "每个问题只需分诊一次"
+ },
+ {
+  "s": "Review findings from all four scan types in one queue.",
+  "cn": "在一个队列中审阅全部四种扫描类型的发现项。"
+ },
+ {
+  "s": "Duplicate detection",
+  "cn": "重复检测"
+ },
+ {
+  "s": "Keygraph groups matching findings across scanners and remembers dismissals.",
+  "cn": "Keygraph 跨扫描器归并相互匹配的发现项，并记住已忽略的项。"
+ },
+ {
+  "s": "Immutable audit trail",
+  "cn": "不可篡改的审计轨迹"
+ },
+ {
+  "s": "Each status change records who made it and when.",
+  "cn": "每次状态变更都记录操作者与时间。"
+ },
+ {
+  "s": "Two-way Jira sync",
+  "cn": "Jira 双向同步"
+ },
+ {
+  "s": "Create a ticket and see status and assignee updates in Keygraph.",
+  "cn": "创建工单后，在 Keygraph 中即可看到状态与负责人的更新。"
+ },
+ {
+  "s": "Related scans",
+  "cn": "相关扫描"
+ },
+ {
+  "s": "See how dependency scans and pentests complement static analysis.",
+  "cn": "了解依赖扫描与渗透测试如何补足静态分析。"
+ },
+ {
+  "s": "Choose your edition",
+  "cn": "选择你的版本"
+ },
+ {
+  "s": "Community, Pro and 企业版 include standalone SAST and unlimited use of all four scan types.",
+  "cn": "开源版、Pro 与企业版均可独立使用 SAST，并无限制使用全部四种扫描类型。"
+ },
+ {
+  "s": "Plan",
+  "cn": "方案"
+ },
+ {
+  "s": "Price",
+  "cn": "价格"
+ },
+ {
+  "s": "What you get",
+  "cn": "包含内容"
+ },
+ {
+  "s": "Pro at no cost for U.S. 501(c)(3) nonprofits and pre-Series-A startups.",
+  "cn": "美国 501(c)(3) 非营利组织与 Pre-Series-A 初创公司可免费使用 Pro。"
+ },
+ {
+  "s": "<span>$50</span> <small>per active developer per month</small>",
+  "cn": "<span>$50</span> <small>每位活跃开发者每月</small>"
+ },
+ {
+  "s": "Hosted by Keygraph in a US or EU region.",
+  "cn": "由 Keygraph 托管在美国或欧盟区域。"
+ },
+ {
+  "s": "<span>Custom</span>",
+  "cn": "<span>定制</span>"
+ },
+ {
+  "s": "Self-hosted in your cloud or data center.",
+  "cn": "自托管在你的云或数据中心。"
+ },
+ {
+  "s": "Shannon 开源版 runs SAST within a whitebox pentest and requires a running app.",
+  "cn": "Shannon 开源版在白盒渗透测试中运行 SAST，且需要运行中的应用。"
+ },
+ {
+  "s": "You supply the model key. Keygraph never trains models on your code.",
+  "cn": "模型密钥由你提供。Keygraph 绝不用你的代码训练模型。"
+ },
+ {
+  "s": "See pricing&nbsp;&rarr;",
+  "cn": "查看定价&nbsp;&rarr;"
+ },
+ {
+  "s": "See a code finding",
+  "cn": "查看一个代码发现项"
+ },
+ {
+  "s": "智能体 SAST, secrets scanning included | Keygraph",
+  "cn": "智能体 SAST，包含敏感信息扫描（汉化版）| Keygraph"
+ }
+]

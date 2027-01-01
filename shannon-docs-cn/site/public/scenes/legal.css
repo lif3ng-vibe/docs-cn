@@ -1,0 +1,61 @@
+/* The legal pages (terms, privacy, 数据处理协议（DPA）, subprocessors). The opening: the knot
+   takes the right, the title stands low on the left. Then the document: every
+   section's name on the left, which stays in view while its text is read on
+   the right. Two sizes of type, hairlines between sections, nothing boxed. */
+.kh-knot { display: flex; align-items: flex-end; --fade: 70px; min-height: clamp(600px, 78svh, 820px); }
+.kh-knot .kh-copy { position: relative; z-index: 1; box-sizing: border-box; display: flex; flex-direction: column; width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px 56px; pointer-events: none; }
+:is(#main-content, main) .kh-knot h1 { font-size: clamp(60px, min(7.6vw, 14svh), 118px); line-height: 0.9; letter-spacing: -0.052em; margin: 0 0 0 -0.05em; max-width: 5.6em; }
+.kh-knot .kh-sub { order: 2; margin-top: 28px; }
+html #main-content.sx-page .kh-knot .kh-sub { color: var(--kg-muted); }
+
+.lg { box-sizing: border-box; width: 100%; max-width: 1200px; margin: 0 auto; padding: 88px 24px 168px; }
+.lg-part { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 20px 48px; align-items: start; padding: 30px 0 76px; border-top: 1px solid var(--kg-rule); }
+.lg-intro { border-top: 0; padding-top: 0; }
+html #main-content.sx-page .lg-part h2 { position: sticky; top: 108px; margin: 0 0 0 -0.02em; font-family: 'neue-haas-grotesk-display', var(--sans); word-spacing: 0.07em; font-weight: 400; font-size: clamp(24px, 2vw, 30px); line-height: 1.12; letter-spacing: -0.025em; text-align: left; text-transform: none; color: var(--kg-ink); max-width: 13em; text-wrap: balance; }
+.lg-part .sec-num { color: var(--kg-muted); }
+.lg-text { grid-column: 2; min-width: 0; padding-top: 4px; font-size: 17px; line-height: 1.6; color: var(--kg-copy); }
+.lg-text > :is(p, ul, blockquote) { max-width: 68ch; }
+html #main-content.sx-page .lg-text p { margin: 0 0 20px; font-size: inherit; line-height: inherit; color: inherit; text-wrap: pretty; }
+.lg-text > :last-child, html #main-content.sx-page .lg-text > p:last-child { margin-bottom: 0; }
+html #main-content.sx-page .lg-text :is(h3, h4) { margin: 44px 0 10px; font-family: var(--sans); font-size: 17px; line-height: 1.4; font-weight: 500; letter-spacing: 0; text-transform: none; text-align: left; color: var(--kg-ink); }
+html #main-content.sx-page .lg-text > :is(h3, h4):first-child { margin-top: 0; }
+.lg-text strong { font-weight: 500; color: var(--kg-ink); }
+.lg-text em { font-style: normal; }
+.lg-text a { color: var(--kg-ink); text-decoration: underline; text-decoration-color: var(--kg-guide); text-decoration-thickness: 1px; text-underline-offset: 4px; transition: text-decoration-color 0.2s ease; overflow-wrap: anywhere; }
+.lg-text a:is(:hover, :focus-visible) { text-decoration-color: var(--kg-ink); }
+.lg-text a:focus-visible { outline: 1px solid var(--kg-ink); outline-offset: 3px; }
+/* Lists: a hairline between items instead of a bullet. A run of one-item
+   lists, the way the definitions are written, reads as one list. */
+.lg-text ul { list-style: none; margin: 28px 0 32px; padding: 0; border-bottom: 1px solid var(--kg-rule); }
+.lg-text ul:has(+ ul) { margin-bottom: 0; border-bottom: 0; }
+.lg-text ul + ul { margin-top: 0; }
+.lg-text li { margin: 0; padding: 14px 0 16px; border-top: 1px solid var(--kg-rule); }
+.lg-text li ul { margin: 12px 0 0; border-bottom: 0; }
+.lg-text li li:last-child { padding-bottom: 0; }
+html #main-content.sx-page .lg-text blockquote { margin: 40px 0; padding: 22px 0 24px; border: 0; border-top: 1px solid var(--kg-rule); border-bottom: 1px solid var(--kg-rule); border-radius: 0; background: none; color: var(--kg-copy); overflow-wrap: anywhere; }
+html #main-content.sx-page .lg-text .legal-updated { margin-top: 44px; font-size: 15px; color: var(--kg-muted); }
+/* Privacy and 数据处理协议（DPA） show the date first: their own text says it is at the top. */
+html #main-content.sx-page .lg-text .legal-updated:first-child { margin: 0 0 28px; }
+/* Tables: hairline rows, header words in normal case. */
+.lg-table { margin: 32px 0 36px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.lg-table table { width: 100%; border-collapse: collapse; background: none; }
+html #main-content.sx-page .lg-table :is(th, td) { padding: 16px 28px 18px 0; border: 0; border-top: 1px solid var(--kg-rule); background: none; text-align: left; vertical-align: top; font-family: var(--sans); font-size: 15px; line-height: 1.5; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--kg-copy); }
+html #main-content.sx-page .lg-table :is(th, td):last-child { padding-right: 0; }
+html #main-content.sx-page .lg-table thead th { border-top: 0; font-weight: 500; color: var(--kg-ink); }
+html #main-content.sx-page .lg-table tbody td:first-child { color: var(--kg-ink); }
+html #main-content.sx-page .lg-table tbody tr:last-child td { border-bottom: 1px solid var(--kg-rule); }
+
+@media (max-width: 900px) {
+  .lg { padding-top: 64px; padding-bottom: 112px; }
+  .lg-part { gap: 22px; padding: 26px 0 60px; }
+  html #main-content.sx-page .lg-part h2 { position: static; max-width: 20em; }
+}
+@media (max-width: 600px) {
+  .kh-knot { min-height: 640px; }
+  .kh-knot .kh-copy { padding: 0 16px 40px; }
+  :is(#main-content, main) .kh-knot h1 { font-size: min(14.6vw, 60px); }
+  .lg { padding: 48px 16px 88px; }
+  /* Tables keep a readable width and pan sideways. */
+  html #main-content.sx-page .lg-table :is(th, td) { min-width: 9em; padding-right: 22px; }
+}
+@media print { .lg-part { display: block; } html #main-content.sx-page .lg-part h2 { position: static; } }

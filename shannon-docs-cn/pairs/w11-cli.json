@@ -1,0 +1,334 @@
+[
+ {
+  "s": "CLI Commands | Shannon 文档",
+  "cn": "CLI 命令（汉化版）| Shannon 文档"
+ },
+ {
+  "s": "content=\"CLI Commands\"",
+  "cn": "content=\"CLI 命令\""
+ },
+ {
+  "s": "content=\"参考 for Shannon's command-line interface, commands, and flags.\"",
+  "cn": "content=\"Shannon 命令行界面、命令与标志的参考。\""
+ },
+ {
+  "s": " <a href=\"/docs/reference/cli/\" aria-current=\"page\" class=\"astro-3ii7xxms\"> <span class=\"astro-3ii7xxms\">CLI Commands</span>  </a> ",
+  "cn": " <a href=\"/docs/reference/cli/\" aria-current=\"page\" class=\"astro-3ii7xxms\"> <span class=\"astro-3ii7xxms\">CLI 命令</span>  </a> "
+ },
+ {
+  "s": " <a href=\"#commands\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">Commands</span> </a>  ",
+  "cn": " <a href=\"#commands\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">命令</span> </a>  "
+ },
+ {
+  "s": " <a href=\"#start-flags\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">start flags</span> </a>  ",
+  "cn": " <a href=\"#start-flags\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">start 标志</span> </a>  "
+ },
+ {
+  "s": " <a href=\"#examples\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">Examples</span> </a>  ",
+  "cn": " <a href=\"#examples\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">示例</span> </a>  "
+ },
+ {
+  "s": " <a href=\"#monitoring\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">Monitoring</span> </a>  ",
+  "cn": " <a href=\"#monitoring\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">监控</span> </a>  "
+ },
+ {
+  "s": "CLI Commands",
+  "cn": "CLI 命令"
+ },
+ {
+  "s": "Shannon exposes the same commands through two entry points. Pick your entry point. The choice is remembered across the site.",
+  "cn": "Shannon 通过两个入口提供同一套命令。选择你的入口，这个选择会在全站被记住。"
+ },
+ {
+  "s": " <a role=\"tab\" href=\"#tab-panel-108\" id=\"tab-108\" aria-selected=\"true\" tabindex=\"0\" class=\"astro-esqgolmp\">  npx (recommended) </a> ",
+  "cn": " <a role=\"tab\" href=\"#tab-panel-108\" id=\"tab-108\" aria-selected=\"true\" tabindex=\"0\" class=\"astro-esqgolmp\">  npx（推荐） </a> "
+ },
+ {
+  "s": " <a role=\"tab\" href=\"#tab-panel-110\" id=\"tab-110\" aria-selected=\"true\" tabindex=\"0\" class=\"astro-esqgolmp\">  npx (recommended) </a> ",
+  "cn": " <a role=\"tab\" href=\"#tab-panel-110\" id=\"tab-110\" aria-selected=\"true\" tabindex=\"0\" class=\"astro-esqgolmp\">  npx（推荐） </a> "
+ },
+ {
+  "s": " <a role=\"tab\" href=\"#tab-panel-112\" id=\"tab-112\" aria-selected=\"true\" tabindex=\"0\" class=\"astro-esqgolmp\">  npx (recommended) </a> ",
+  "cn": " <a role=\"tab\" href=\"#tab-panel-112\" id=\"tab-112\" aria-selected=\"true\" tabindex=\"0\" class=\"astro-esqgolmp\">  npx（推荐） </a> "
+ },
+ {
+  "s": " <a role=\"tab\" href=\"#tab-panel-109\" id=\"tab-109\" aria-selected=\"false\" tabindex=\"-1\" class=\"astro-esqgolmp\">  Build from source </a> ",
+  "cn": " <a role=\"tab\" href=\"#tab-panel-109\" id=\"tab-109\" aria-selected=\"false\" tabindex=\"-1\" class=\"astro-esqgolmp\">  源码构建 </a> "
+ },
+ {
+  "s": " <a role=\"tab\" href=\"#tab-panel-111\" id=\"tab-111\" aria-selected=\"false\" tabindex=\"-1\" class=\"astro-esqgolmp\">  Build from source </a> ",
+  "cn": " <a role=\"tab\" href=\"#tab-panel-111\" id=\"tab-111\" aria-selected=\"false\" tabindex=\"-1\" class=\"astro-esqgolmp\">  源码构建 </a> "
+ },
+ {
+  "s": " <a role=\"tab\" href=\"#tab-panel-113\" id=\"tab-113\" aria-selected=\"false\" tabindex=\"-1\" class=\"astro-esqgolmp\">  Build from source </a> ",
+  "cn": " <a role=\"tab\" href=\"#tab-panel-113\" id=\"tab-113\" aria-selected=\"false\" tabindex=\"-1\" class=\"astro-esqgolmp\">  源码构建 </a> "
+ },
+ {
+  "s": "Prefix every command with ",
+  "cn": "每条命令都要加上前缀 "
+ },
+ {
+  "s": "Use ",
+  "cn": "请用 "
+ },
+ {
+  "s": " so npx runs the current release, not a cached older CLI. Run it with no command to open the interactive launcher, which prompts you to run ",
+  "cn": "，这样 npx 运行的才是当前发布版，而不是缓存中的旧版 CLI。不带任何命令直接运行会打开交互式启动器；首次运行时它会提示你执行 "
+ },
+ {
+  "s": " the first time.",
+  "cn": "。"
+ },
+ {
+  "s": "Run ",
+  "cn": "在你的本地克隆中运行 "
+ },
+ {
+  "s": " from your local clone:",
+  "cn": "："
+ },
+ {
+  "s": "Commands",
+  "cn": "命令"
+ },
+ {
+  "s": "Section titled “Commands”",
+  "cn": "小节 “命令”"
+ },
+ {
+  "s": "Command",
+  "cn": "命令"
+ },
+ {
+  "s": "Description",
+  "cn": "说明"
+ },
+ {
+  "s": "Interactive wizard to configure AI provider credentials (",
+  "cn": "配置 AI 提供方凭据的交互式向导（"
+ },
+ {
+  "s": " mode).",
+  "cn": " 模式）。"
+ },
+ {
+  "s": "Run a pentest against a target. See flags below.",
+  "cn": "对目标运行一次渗透测试。可用标志见下文。"
+ },
+ {
+  "s": "Show live phase-by-phase progress. Defaults to the single running scan; add ",
+  "cn": "实时显示逐阶段的进度。默认指向唯一在运行的扫描；加上 "
+ },
+ {
+  "s": " for a machine-readable snapshot.",
+  "cn": " 即可获得机器可读的快照。"
+ },
+ {
+  "s": "Tail a scan’s live log. Defaults to the single running scan, or the most recent workspace when none is running.",
+  "cn": "跟踪一次扫描的实时日志。默认指向唯一在运行的扫描；没有扫描在运行时，指向最近的工作区。"
+ },
+ {
+  "s": "Tail one agent’s own log. Add ",
+  "cn": "跟踪某个 agent 自己的日志。改用 "
+ },
+ {
+  "s": " instead to list the available names.",
+  "cn": " 即可列出可用名称。"
+ },
+ {
+  "s": "List running and completed scans and where each report lives.",
+  "cn": "列出正在运行与已完成的扫描，以及每份报告所在的位置。"
+ },
+ {
+  "s": "Stop one scan (defaults to the single running scan). Prompts for confirmation; add ",
+  "cn": "停止一个扫描（默认为唯一在运行的扫描）。会提示确认；加上 "
+ },
+ {
+  "s": " (or ",
+  "cn": "（或 "
+ },
+ {
+  "s": ") to skip.",
+  "cn": "）即可跳过。"
+ },
+ {
+  "s": "Stop every scan. Temporal stays up. Prompts for confirmation; add ",
+  "cn": "停止所有扫描。Temporal 保持运行。会提示确认；加上 "
+ },
+ {
+  "s": " to skip.",
+  "cn": " 即可跳过。"
+ },
+ {
+  "s": "Stop everything and permanently remove all Temporal data. You must type ",
+  "cn": "停止一切，并永久删除所有 Temporal 数据。你必须输入 "
+ },
+ {
+  "s": " to proceed.",
+  "cn": " 才能继续。"
+ },
+ {
+  "s": "Build the worker image (source-build mode). Add ",
+  "cn": "构建 worker 镜像（源码构建模式）。加上 "
+ },
+ {
+  "s": " to skip the Docker layer cache.",
+  "cn": " 以跳过 Docker 层缓存。"
+ },
+ {
+  "s": "Print the Shannon version (also ",
+  "cn": "打印 Shannon 版本（也可用 "
+ },
+ {
+  "s": ").",
+  "cn": "）。"
+ },
+ {
+  "s": "Show usage help, or one command’s help page. Every command also accepts ",
+  "cn": "显示用法帮助，或某条命令的帮助页。每条命令也接受 "
+ },
+ {
+  "s": "aria-label=\"Changed in recent releases\"",
+  "cn": "aria-label=\"近期版本中的变更\""
+ },
+ {
+  "s": "Changed in recent releases",
+  "cn": "近期版本中的变更"
+ },
+ {
+  "s": " is now ",
+  "cn": " 现已改为 "
+ },
+ {
+  "s": " are gone: use ",
+  "cn": " 已被移除：请用 "
+ },
+ {
+  "s": " to stop every scan, or ",
+  "cn": " 停止所有扫描，或改用 "
+ },
+ {
+  "s": " to wipe all local Temporal data. The ",
+  "cn": " 清空所有本地 Temporal 数据。"
+ },
+ {
+  "s": " flag on ",
+  "cn": " 标志在 "
+ },
+ {
+  "s": " flags",
+  "cn": " 标志"
+ },
+ {
+  "s": "Section titled “start flags”",
+  "cn": "小节 “start 标志”"
+ },
+ {
+  "s": "Most flags have a short and a long form.",
+  "cn": "大多数标志都有短、长两种写法。"
+ },
+ {
+  "s": "Flag",
+  "cn": "标志"
+ },
+ {
+  "s": "Argument",
+  "cn": "参数"
+ },
+ {
+  "s": "Target application URL (required). Use ",
+  "cn": "目标应用的 URL（必填）。访问本地应用时请使用 "
+ },
+ {
+  "s": " for local apps.",
+  "cn": "。"
+ },
+ {
+  "s": "Path to the target’s source repository (required, mounted read-only). Absolute or relative; a bare repo name also works in source-build mode.",
+  "cn": "目标源码仓库的路径（必填，以只读方式挂载）。绝对或相对路径均可；在源码构建模式下只写仓库名也可以。"
+ },
+ {
+  "s": "Path to a configuration YAML file.",
+  "cn": "一个配置 YAML 文件的路径。"
+ },
+ {
+  "s": "Pi model config (",
+  "cn": "Pi 模型配置（"
+ },
+ {
+  "s": ") for a model the harness catalogue does not carry.",
+  "cn": "），用于测试架目录未收录的模型。"
+ },
+ {
+  "s": "Copy deliverables to a custom output directory after the run.",
+  "cn": "运行结束后把交付物复制到自定义的输出目录。"
+ },
+ {
+  "s": "Named workspace (auto-resumes if it exists).",
+  "cn": "命名工作区（若已存在则自动恢复）。"
+ },
+ {
+  "s": "Stream the scan log until it finishes, then exit 0 if the scan ran (a partial run included) or 1 if it failed. Findings don’t change the exit code. Useful in CI.",
+  "cn": "持续输出扫描日志直到扫描结束；扫描运行过（包括部分运行）则退出 0，失败则退出 1。发现项不影响退出码。在 CI 中很有用。"
+ },
+ {
+  "s": "Use minimal prompts for a fast test run.",
+  "cn": "使用最少的提示来完成一次快速测试运行。"
+ },
+ {
+  "s": "Preserve the worker container after exit for log inspection.",
+  "cn": "退出后保留 worker 容器，便于查看日志。"
+ },
+ {
+  "s": "Run preflight and the cyber-access check, then stop. No pentest or report.",
+  "cn": "运行预检与 cyber-access 检查，然后停止。不做渗透测试，也不产出报告。"
+ },
+ {
+  "s": "Run preflight and the login check, then stop. The check can sign in more than once: see ",
+  "cn": "运行预检与登录检查，然后停止。该检查可能不止登录一次：见 "
+ },
+ {
+  "s": "<a href=\"/docs/how-to/check-login/\">Check your login</a>",
+  "cn": "<a href=\"/docs/how-to/check-login/\">检查登录状态</a>"
+ },
+ {
+  "s": ". Needs an ",
+  "cn": "。需要配置里有 "
+ },
+ {
+  "s": " block in the config.",
+  "cn": " 块。"
+ },
+ {
+  "s": "Examples",
+  "cn": "示例"
+ },
+ {
+  "s": "Section titled “Examples”",
+  "cn": "小节 “示例”"
+ },
+ {
+  "s": "Monitoring",
+  "cn": "监控"
+ },
+ {
+  "s": "Section titled “Monitoring”",
+  "cn": "小节 “监控”"
+ },
+ {
+  "s": "Every scan writes one combined ",
+  "cn": "每次扫描都会写出一个合并的 "
+ },
+ {
+  "s": " and a per-agent projection of it under ",
+  "cn": "，并在 "
+ },
+ {
+  "s": ", one file per pipeline agent and per security code analysis stage. The combined log is canonical; the per-agent files are best-effort projections.",
+  "cn": " 下保留按 agent 拆分的投影：每个流水线 agent、每个安全代码分析阶段各一个文件。合并日志是权威版本；按 agent 的文件是尽力而为的投影。"
+ },
+ {
+  "s": "Open the Temporal Web UI for detailed monitoring:",
+  "cn": "打开 Temporal Web UI 进行详细监控："
+ }
+]

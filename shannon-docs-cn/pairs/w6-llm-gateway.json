@@ -1,0 +1,866 @@
+[
+ {
+  "s": "Run Shannon through your company's LLM gateway | Shannon 文档",
+  "cn": "通过公司的 LLM 网关运行 Shannon（汉化版）| Shannon 文档"
+ },
+ {
+  "s": "content=\"Run Shannon through your company's LLM gateway\"",
+  "cn": "content=\"通过公司的 LLM 网关运行 Shannon\""
+ },
+ {
+  "s": "content=\"Send Shannon's model requests through your company's LLM gateway with SHANNON_AI_BASE_URL, and check that the gateway speaks the right API and passes through what Shannon sends.\"",
+  "cn": "content=\"通过 SHANNON_AI_BASE_URL 让 Shannon 的模型请求经由你公司的 LLM 网关发出，并确认网关说对 API、原样透传 Shannon 发送的内容。\""
+ },
+ {
+  "s": " <a href=\"/docs/how-to/llm-gateway/\" aria-current=\"page\" class=\"astro-3ii7xxms\"> <span class=\"astro-3ii7xxms\">LLM Gateway</span>  </a> ",
+  "cn": " <a href=\"/docs/how-to/llm-gateway/\" aria-current=\"page\" class=\"astro-3ii7xxms\"> <span class=\"astro-3ii7xxms\">LLM 网关</span>  </a> "
+ },
+ {
+  "s": " <a href=\"#which-editions-this-covers\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">Which editions this covers</span> </a>  ",
+  "cn": " <a href=\"#which-editions-this-covers\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">适用的版本</span> </a>  "
+ },
+ {
+  "s": " <a href=\"#before-you-start\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">Before you start</span> </a>  ",
+  "cn": " <a href=\"#before-you-start\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">开始之前</span> </a>  "
+ },
+ {
+  "s": " <a href=\"#step-1-match-the-provider-prefix-to-your-gateways-api\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">Step 1. Match the provider prefix to your gateway’s API</span> </a>  ",
+  "cn": " <a href=\"#step-1-match-the-provider-prefix-to-your-gateways-api\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">第 1 步：让提供方前缀与网关的 API 匹配</span> </a>  "
+ },
+ {
+  "s": " <a href=\"#step-2-set-the-variables\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">Step 2. Set the variables</span> </a>  ",
+  "cn": " <a href=\"#step-2-set-the-variables\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">第 2 步：设置变量</span> </a>  "
+ },
+ {
+  "s": " <a href=\"#step-3-describe-models-your-gateway-names-differently\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">Step 3. Describe models your gateway names differently</span> </a>  ",
+  "cn": " <a href=\"#step-3-describe-models-your-gateway-names-differently\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">第 3 步：描述网关以其他名称提供的模型</span> </a>  "
+ },
+ {
+  "s": " <a href=\"#step-4-let-the-cyber-access-check-through\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">Step 4. Let the cyber-access check through</span> </a>  ",
+  "cn": " <a href=\"#step-4-let-the-cyber-access-check-through\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">第 4 步：放行 cyber-access 检查</span> </a>  "
+ },
+ {
+  "s": " <a href=\"#step-5-check-the-gateway-before-a-full-scan\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">Step 5. Check the gateway before a full scan</span> </a>  ",
+  "cn": " <a href=\"#step-5-check-the-gateway-before-a-full-scan\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">第 5 步：完整扫描前检查网关</span> </a>  "
+ },
+ {
+  "s": " <a href=\"#reach-the-gateway-from-the-scan-container\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">Reach the gateway from the scan container</span> </a>  ",
+  "cn": " <a href=\"#reach-the-gateway-from-the-scan-container\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">从扫描容器访问网关</span> </a>  "
+ },
+ {
+  "s": " <a href=\"#not-supported-in-shannon-370\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">Not supported in Shannon 3.7.0</span> </a>  ",
+  "cn": " <a href=\"#not-supported-in-shannon-370\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">Shannon 3.7.0 尚不支持的功能</span> </a>  "
+ },
+ {
+  "s": " <a href=\"#slow-or-rate-limited-gateways\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">Slow or rate-limited gateways</span> </a>  ",
+  "cn": " <a href=\"#slow-or-rate-limited-gateways\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">缓慢或受限速的网关</span> </a>  "
+ },
+ {
+  "s": " <a href=\"#ci-the-github-action-and-the-gitlab-component\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">CI: the GitHub Action and the GitLab component</span> </a>  ",
+  "cn": " <a href=\"#ci-the-github-action-and-the-gitlab-component\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">CI：GitHub Action 与 GitLab 组件</span> </a>  "
+ },
+ {
+  "s": " <a href=\"#troubleshooting\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">Troubleshooting</span> </a>  ",
+  "cn": " <a href=\"#troubleshooting\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">故障排除</span> </a>  "
+ },
+ {
+  "s": " <a href=\"#related\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">Related</span> </a>  ",
+  "cn": " <a href=\"#related\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">相关内容</span> </a>  "
+ },
+ {
+  "s": "Run Shannon through your company&#39;s LLM gateway",
+  "cn": "通过公司的 LLM 网关运行 Shannon"
+ },
+ {
+  "s": "Shannon is not tied to Anthropic: it runs on Anthropic, OpenAI, xAI, AWS Bedrock, and other providers in the Pi harness catalogue. Set ",
+  "cn": "Shannon 不绑定 Anthropic：它可以运行在 Anthropic、OpenAI、xAI、AWS Bedrock 以及 Pi 测试架目录中的其他提供方上。设置 "
+ },
+ {
+  "s": " and Shannon sends its model requests to your company’s LLM gateway instead of the provider’s public endpoint. This page is the checklist for that setup: which API your gateway must speak, what it must pass through, how to check it before a full scan, and how the scan container reaches it. The basic settings are under ",
+  "cn": "，Shannon 就会把模型请求发往你公司的 LLM 网关，而不是提供方的公共端点。本页就是这套配置的检查清单：网关必须支持哪种 API、必须透传哪些内容、完整扫描前如何检查，以及扫描容器如何访问网关。基础设置见 "
+ },
+ {
+  "s": "<a href=\"/docs/how-to/ai-providers/#custom-base-url\">Custom base URL</a> on the AI providers page.",
+  "cn": "<a href=\"/docs/how-to/ai-providers/#custom-base-url\">自定义 base URL</a>（见 AI 提供方页面）。"
+ },
+ {
+  "s": "This guide covers gateways that speak Anthropic Messages, OpenAI Responses, or OpenAI Chat Completions.",
+  "cn": "本指南适用于支持 Anthropic Messages、OpenAI Responses 或 OpenAI Chat Completions 的网关。"
+ },
+ {
+  "s": "Which editions this covers",
+  "cn": "适用的版本"
+ },
+ {
+  "s": "Section titled “Which editions this covers”",
+  "cn": "小节 “适用的版本”"
+ },
+ {
+  "s": "This page covers Shannon 开源版. With Shannon 开源版, reports go to a local workspace and model requests go straight to the provider or endpoint you configure, so Keygraph never receives your source or your model traffic. Point that endpoint at your gateway and Shannon’s model requests go through it.",
+  "cn": "本页适用于 Shannon 开源版。使用 Shannon 开源版时，报告写入本地工作区，模型请求直达你配置的提供方或端点，Keygraph 永远不会收到你的源代码或模型流量。把这个端点指向你的网关，Shannon 的模型请求就会经由它发出。"
+ },
+ {
+  "s": "Shannon 企业版 deploys in your AWS, GCP, Azure, or on-premises environment, and its model requests never touch Keygraph’s infrastructure: they leave your environment only to reach the endpoint you configure. That endpoint can be your company’s gateway. Shannon Pro is hosted by Keygraph in a US or EU region. Scans clone your repository into single-use containers, and model requests run through Keygraph’s LLM gateway under your own key. The settings on this page apply to Shannon 开源版.",
+  "cn": "Shannon 企业版部署在你自己的 AWS、GCP、Azure 或本地环境中，其模型请求绝不触碰 Keygraph 的基础设施：流量只在访问你所配置的端点时才离开你的环境。该端点可以是你公司的网关。Shannon Pro 由 Keygraph 托管在美国或欧洲地区。扫描会把你的仓库克隆进一次性容器，模型请求则经由 Keygraph 的 LLM 网关、使用你自己的密钥运行。本页的设置适用于 Shannon 开源版。"
+ },
+ {
+  "s": "Before you start",
+  "cn": "开始之前"
+ },
+ {
+  "s": "Section titled “Before you start”",
+  "cn": "小节 “开始之前”"
+ },
+ {
+  "s": "You need:",
+  "cn": "你需要："
+ },
+ {
+  "s": "The gateway’s base URL. The scan runs in a container, so the URL must work from inside that container. See <a href=\"#reach-the-gateway-from-the-scan-container\">Reach the gateway from the scan container</a>.",
+  "cn": "网关的 base URL。扫描在容器中运行，因此该 URL 必须能从容器内部访问。参见<a href=\"#reach-the-gateway-from-the-scan-container\">从扫描容器访问网关</a>。"
+ },
+ {
+  "s": "The API your gateway speaks for the model you want: Anthropic Messages, OpenAI Responses, or OpenAI Chat Completions.",
+  "cn": "你的网关针对目标模型所支持的 API：Anthropic Messages、OpenAI Responses 或 OpenAI Chat Completions。"
+ },
+ {
+  "s": "A key the gateway accepts.",
+  "cn": "网关接受的密钥。"
+ },
+ {
+  "s": "The model ID the gateway expects.",
+  "cn": "网关所期望的模型 ID。"
+ },
+ {
+  "s": "Your gateway sees everything Shannon sends the model: your source code, responses from the target, and, on <a href=\"/docs/how-to/authenticated-testing/\">authenticated scans</a>, the test account’s login details. Treat its request logs as sensitive. If your gateway applies its own content filters, expect exploit plans and attack payloads in the requests, since a pentest needs them. A filter that blocks them can stop the scan.",
+  "cn": "你的网关能看到 Shannon 发给模型的一切：你的源代码、来自目标的响应，以及在<a href=\"/docs/how-to/authenticated-testing/\">认证扫描</a>中测试账号的登录凭据。请把网关的请求日志当作敏感信息对待。如果你的网关有自带的内容过滤，要预料到请求中会出现漏洞利用计划和攻击载荷，因为渗透测试离不开这些内容。拦截它们的过滤器会导致扫描中断。"
+ },
+ {
+  "s": "Step 1. Match the provider prefix to your gateway’s API",
+  "cn": "第 1 步：让提供方前缀与网关的 API 匹配"
+ },
+ {
+  "s": "Section titled “Step 1. Match the provider prefix to your gateway’s API”",
+  "cn": "小节 “第 1 步：让提供方前缀与网关的 API 匹配”"
+ },
+ {
+  "s": "The provider half of ",
+  "cn": "在 "
+ },
+ {
+  "s": " decides which API Shannon speaks and how it sends the key. The base URL changes only the address.",
+  "cn": " 中，提供方的那一半决定 Shannon 使用哪种 API、如何发送密钥。base URL 只改变地址。"
+ },
+ {
+  "s": "Your gateway speaks",
+  "cn": "你的网关支持的 API"
+ },
+ {
+  "s": "Key sent as",
+  "cn": "密钥的发送方式"
+ },
+ {
+  "s": "The URL your gateway serves ",
+  "cn": "你的网关提供 "
+ },
+ {
+  "s": " under, without the ",
+  "cn": " 的 URL（去掉末尾的 "
+ },
+ {
+  "s": ", for example ",
+  "cn": "），例如 "
+ },
+ {
+  "s": " under, usually ending in ",
+  "cn": " 的 URL（通常以 "
+ },
+ {
+  "s": " header<",
+  "cn": " 请求头<"
+ },
+ {
+  "s": "OpenAI Chat Completions only",
+  "cn": "仅限 OpenAI Chat Completions"
+ },
+ {
+  "s": ", defined in a model configuration file (Step 3)",
+  "cn": "，在一个模型配置文件中定义（见第 3 步）"
+ },
+ {
+  "s": "Set in that file",
+  "cn": "在该文件中设置"
+ },
+ {
+  "s": "An ",
+  "cn": ""
+ },
+ {
+  "s": " model always speaks the Responses API, even behind a base URL. A gateway that serves only Chat Completions is reached through a model configuration file instead.",
+  "cn": " 模型始终使用 Responses API，即使配置了 base URL 也一样。只支持 Chat Completions 的网关则要通过模型配置文件来接入。"
+ },
+ {
+  "s": "Use a key your gateway issues. A Claude Pro or Max subscription token from ",
+  "cn": "请使用你的网关签发的密钥。通过 "
+ },
+ {
+  "s": " doesn’t go out as ",
+  "cn": " 取得的 Claude Pro 或 Max 订阅令牌不会以 "
+ },
+ {
+  "s": ": Shannon sends it as ",
+  "cn": " 的形式发出：Shannon 会把它作为 "
+ },
+ {
+  "s": ", with Claude Code headers.",
+  "cn": " 发送，并附带 Claude Code 的请求头。"
+ },
+ {
+  "s": "Step 2. Set the variables",
+  "cn": "第 2 步：设置变量"
+ },
+ {
+  "s": "Section titled “Step 2. Set the variables”",
+  "cn": "小节 “第 2 步：设置变量”"
+ },
+ {
+  "s": "Anthropic Messages gateway:",
+  "cn": "Anthropic Messages 网关："
+ },
+ {
+  "s": "OpenAI Responses gateway:",
+  "cn": "OpenAI Responses 网关："
+ },
+ {
+  "s": "In source-build mode, put the same lines, without ",
+  "cn": "在源码构建模式下，把相同的几行（不带 "
+ },
+ {
+  "s": ", in ",
+  "cn": "）写进 "
+ },
+ {
+  "s": "Unset ",
+  "cn": "请在同一个 shell 中取消设置 "
+ },
+ {
+  "s": " in the same shell. A provider’s own variable takes precedence over ",
+  "cn": "。提供方自己的变量优先于 "
+ },
+ {
+  "s": ", so it would be sent to your gateway in place of the gateway key.",
+  "cn": "，否则它会被发送到你的网关、顶替网关密钥。"
+ },
+ {
+  "s": "Shannon forwards only the selected provider’s credential into the scan container, and passes it by name so the value stays out of the ",
+  "cn": "Shannon 只会把所选提供方的凭据传入扫描容器，并且按名称传递，因此该值不会出现在 "
+ },
+ {
+  "s": " command line.",
+  "cn": " 命令行里。"
+ },
+ {
+  "s": "To save the settings instead, run ",
+  "cn": "如果想把这些设置保存下来，改为运行 "
+ },
+ {
+  "s": ", choose ",
+  "cn": "，选择 "
+ },
+ {
+  "s": "<strong>Custom Base URL</strong>, then <strong>Anthropic Messages</strong> or <strong>OpenAI Responses</strong>. The wizard writes ",
+  "cn": "<strong>Custom Base URL</strong>，再选<strong>Anthropic Messages</strong>或<strong>OpenAI Responses</strong>。向导会写入 "
+ },
+ {
+  "s": ". Shannon refuses to read that file if other users on the machine can read it, and exported variables take precedence over it.",
+  "cn": "。如果机器上的其他用户能读取该文件，Shannon 会拒绝读取它；导出的环境变量优先于该文件。"
+ },
+ {
+  "s": "Step 3. Describe models your gateway names differently",
+  "cn": "第 3 步：描述网关以其他名称提供的模型"
+ },
+ {
+  "s": "Section titled “Step 3. Describe models your gateway names differently”",
+  "cn": "小节 “第 3 步：描述网关以其他名称提供的模型”"
+ },
+ {
+  "s": "The model ID must resolve in the Pi harness catalogue, with or without a base URL. If your gateway serves a model under its own name, or speaks only Chat Completions, describe the model in a ",
+  "cn": "无论是否设置 base URL，模型 ID 都必须能在 Pi 测试架目录中解析。如果你的网关以自己的名称提供某个模型，或只支持 Chat Completions，请在"
+ },
+ {
+  "s": "<a href=\"/docs/how-to/ai-providers/#custom-model-configuration\">custom model configuration</a>",
+  "cn": "<a href=\"/docs/how-to/ai-providers/#custom-model-configuration\">自定义模型配置</a>"
+ },
+ {
+  "s": " file and pass it with ",
+  "cn": " 文件中描述该模型，并使用 "
+ },
+ {
+  "s": ". Shannon merges the file over the catalogue, and the key still comes from your environment, never from the file.",
+  "cn": " 传入。Shannon 会把该文件合并覆盖到目录之上；密钥仍然来自你的环境，绝不会来自文件。"
+ },
+ {
+  "s": "Where the model is in the catalogue, copy its full entry rather than writing it by hand. Fields you leave out take Pi’s defaults, not the model’s own values: a 128,000-token context window, 16,384 output tokens, reasoning off, and a price of zero, so the run’s cost figures come out as zero. On ",
+  "cn": "如果模型已在目录中，请直接复制它的完整条目，不要手写。省略的字段会取 Pi 的默认值，而不是模型自身的值：上下文窗口 128,000 token、输出 16,384 token、推理关闭、价格为 0，因此这次运行的费用统计会是 0。在 "
+ },
+ {
+  "s": ", open the model’s page, expand ",
+  "cn": " 上打开该模型的页面，展开 "
+ },
+ {
+  "s": ", copy the model entry, and change only its ",
+  "cn": "，复制模型条目，只修改其中的 "
+ },
+ {
+  "s": ". The first example below shows only the two token limits; add the rest from that entry.",
+  "cn": " 字段。下面的第一个示例只给出了两个 token 上限；其余字段请从该条目补齐。"
+ },
+ {
+  "s": "A gateway alias for an Anthropic model, kept on the ",
+  "cn": "为 Anthropic 模型设置网关别名，并保留在 "
+ },
+ {
+  "s": " provider so the Anthropic dialect and the ",
+  "cn": " 提供方上，这样 Anthropic 方言和 "
+ },
+ {
+  "s": "<a href=\"#step-4-let-the-cyber-access-check-through\">cyber-access check</a>",
+  "cn": "<a href=\"#step-4-let-the-cyber-access-check-through\">cyber-access 检查</a>"
+ },
+ {
+  "s": " still apply:",
+  "cn": " 仍然生效："
+ },
+ {
+  "s": "A gateway that speaks only Chat Completions, described as a provider of your own:",
+  "cn": "只支持 Chat Completions 的网关，描述为你自己的提供方："
+ },
+ {
+  "s": "The provider name is yours to choose, but do not use ",
+  "cn": "提供方名称可以自定，但不要使用 "
+ },
+ {
+  "s": ": Shannon’s built-in ",
+  "cn": "：Shannon 内置的 "
+ },
+ {
+  "s": " provider always speaks Responses.",
+  "cn": " 提供方始终使用 Responses。"
+ },
+ {
+  "s": "Leave ",
+  "cn": "将 "
+ },
+ {
+  "s": " as it is. Shannon sends ",
+  "cn": " 原样保留。Shannon 发送的是 "
+ },
+ {
+  "s": ", which takes precedence over the file.",
+  "cn": "，它的优先级高于该文件。"
+ },
+ {
+  "s": "If ",
+  "cn": "如果同时设置了 "
+ },
+ {
+  "s": " is also set, it overrides the ",
+  "cn": "，它会覆盖文件中的 "
+ },
+ {
+  "s": " in the file.",
+  "cn": "。"
+ },
+ {
+  "s": "Step 4. Let the cyber-access check through",
+  "cn": "第 4 步：放行 cyber-access 检查"
+ },
+ {
+  "s": "Section titled “Step 4. Let the cyber-access check through”",
+  "cn": "小节 “第 4 步：放行 cyber-access 检查”"
+ },
+ {
+  "s": "Before every scan, and under ",
+  "cn": "每次扫描之前，以及在 "
+ },
+ {
+  "s": ", Shannon checks that the model will accept security work. What your gateway receives depends on the provider.",
+  "cn": " 下，Shannon 都会检查模型是否接受安全类工作。你的网关会收到什么，取决于所用的提供方。"
+ },
+ {
+  "s": " models.</strong> Shannon sends one streamed request to ",
+  "cn": " 模型。</strong>Shannon 会以流式向 "
+ },
+ {
+  "s": ") with this field in the body:",
+  "cn": "），并在请求体中带上这个字段："
+ },
+ {
+  "s": "If OpenAI answers that the program is not enabled, Shannon repeats the request with ",
+  "cn": "如果 OpenAI 回应说该计划未启用，Shannon 会以 "
+ },
+ {
+  "s": ". Shannon sets only the ",
+  "cn": " 重发该请求。在这个请求上，Shannon 只会设置 "
+ },
+ {
+  "s": " headers on this request (plus ",
+  "cn": " 这两个头（"
+ },
+ {
+  "s": "Your gateway must forward ",
+  "cn": "你的网关必须将 "
+ },
+ {
+  "s": " to OpenAI unchanged and stream the response back.",
+  "cn": " 原样转发给 OpenAI，并将响应以流式传回。"
+ },
+ {
+  "s": "If the gateway rejects the field, or the request fails, the scan stops with ",
+  "cn": "如果网关拒绝该字段，或请求失败，扫描会以 "
+ },
+ {
+  "s": ". Timeouts, 429 responses, and 5xx responses are retried first.",
+  "cn": " 终止。超时、429 响应与 5xx 响应会先进行重试。"
+ },
+ {
+  "s": "If your gateway forwards unknown body fields only when a setting or header turns that on, turn it on in the gateway itself. Shannon cannot add headers to this request.",
+  "cn": "如果你的网关只有在某个设置或请求头开启后才转发未知正文字段，请直接在网关上开启它。Shannon 无法为这个请求添加请求头。"
+ },
+ {
+  "s": " skips this check.",
+  "cn": " 会跳过这项检查。"
+ },
+ {
+  "s": " models.</strong> Shannon sends one request through your gateway containing a short slice of an exploitation task and a tool definition. Only a confirmed safeguard decline stops the scan. Any other error is logged and the scan continues. xAI’s own API currently declines security workloads: when it does, the scan stops with ",
+  "cn": " 模型。</strong>Shannon 会经由你的网关发送一个请求，其中包含一小段漏洞利用任务和一个工具定义。只有确认的安全防护拒绝才会终止扫描；其他任何错误都会被记录，扫描继续进行。xAI 自己的 API 目前会拒绝安全类工作负载：一旦发生，扫描会以 "
+ },
+ {
+  "s": ", and xAI has no verification program to apply for, so run Grok models through AWS Bedrock or Azure for now.",
+  "cn": " 终止，而 xAI 没有可申请的验证计划，所以现阶段请通过 AWS Bedrock 或 Azure 运行 Grok 模型。"
+ },
+ {
+  "s": "<strong>Other providers</strong>, including a provider you define in a model configuration file: no check runs.",
+  "cn": "<strong>其他提供方</strong>（包括你在模型配置文件中定义的提供方）：不会运行任何检查。"
+ },
+ {
+  "s": "Step 5. Check the gateway before a full scan",
+  "cn": "第 5 步：完整扫描前检查网关"
+ },
+ {
+  "s": "Section titled “Step 5. Check the gateway before a full scan”",
+  "cn": "小节 “第 5 步：完整扫描前检查网关”"
+ },
+ {
+  "s": "Add ",
+  "cn": "加上 "
+ },
+ {
+  "s": " if you use one. The run performs Shannon’s preflight checks, which include one real request to the model through your gateway and a check that the target URL answers, then the cyber-access check, then stops. No pentest or report is produced. Leave out ",
+  "cn": "（如果你在用）。这次运行会执行 Shannon 的预检，包括经由你的网关向模型发一次真实请求、确认目标 URL 有响应，然后是 cyber-access 检查，随后停止。不会执行渗透测试，也不会产出报告。不要带 "
+ },
+ {
+  "s": ": a validation run needs a fresh workspace.",
+  "cn": "：验证运行需要一个全新的工作区。"
+ },
+ {
+  "s": "Reach the gateway from the scan container",
+  "cn": "从扫描容器访问网关"
+ },
+ {
+  "s": "Section titled “Reach the gateway from the scan container”",
+  "cn": "小节 “从扫描容器访问网关”"
+ },
+ {
+  "s": "The scan runs in a Docker container on its own network, so the base URL must work from inside that container.",
+  "cn": "扫描在独立网络上的 Docker 容器中运行，因此 base URL 必须能从该容器内部访问。"
+ },
+ {
+  "s": " point at the container itself. For a gateway on your own machine, use ",
+  "cn": " 指向容器自身。网关跑在你自己的机器上时，请使用 "
+ },
+ {
+  "s": ". Shannon adds that name to the container on Linux (unless Podman is installed), and Docker Desktop on macOS provides it.",
+  "cn": "。在 Linux 上，Shannon 会把这个名称加入容器（未安装 Podman 时），macOS 上的 Docker Desktop 则自带该名称。"
+ },
+ {
+  "s": "Shannon does not check the base URL for this mistake, so a ",
+  "cn": "Shannon 不会为这种错误检查 base URL，所以 "
+ },
+ {
+  "s": " URL shows up as a failed credential check.",
+  "cn": " URL 会表现为凭据检查失败。"
+ },
+ {
+  "s": "On Linux, a gateway on the same machine must listen on an address the container can reach. A gateway that listens only on ",
+  "cn": "在 Linux 上，与容器同机的网关必须监听容器能访问到的地址。只监听 "
+ },
+ {
+  "s": " is not reachable through ",
+  "cn": " 的网关无法通过 "
+ },
+ {
+  "s": "Custom hostnames in your ",
+  "cn": "你"
+ },
+ {
+  "s": " file are copied into the container at scan start, with loopback addresses rewritten to point at your machine. Set ",
+  "cn": " 文件中定义的自定义主机名会在扫描开始时复制进容器，回环地址会被改写为指向你的机器。设置 "
+ },
+ {
+  "s": " to turn this off.",
+  "cn": " 可关闭此行为。"
+ },
+ {
+  "s": "At scan start, Shannon also refreshes its model catalogue from pi.dev. That request goes straight to pi.dev, not through your gateway. If pi.dev cannot be reached, each lookup falls back to the built-in catalogue after at most 10 seconds.",
+  "cn": "扫描开始时，Shannon 还会从 pi.dev 刷新它的模型目录。该请求直达 pi.dev，不经过你的网关。如果 pi.dev 无法访问，每次查询最多在 10 秒后回退到内置目录。"
+ },
+ {
+  "s": "Not supported in Shannon 3.7.0",
+  "cn": "Shannon 3.7.0 尚不支持的功能"
+ },
+ {
+  "s": "Section titled “Not supported in Shannon 3.7.0”",
+  "cn": "小节 “Shannon 3.7.0 尚不支持的功能”"
+ },
+ {
+  "s": "<strong>An outbound proxy.</strong> Shannon has no proxy setting and does not pass ",
+  "cn": "<strong>出站代理。</strong>Shannon 没有代理设置，也不会把 "
+ },
+ {
+  "s": " into the scan container.",
+  "cn": " 传入扫描容器。"
+ },
+ {
+  "s": "<strong>A private CA.</strong> Shannon has no setting for a custom CA certificate and does not pass ",
+  "cn": "<strong>私有 CA。</strong>Shannon 没有自定义 CA 证书的设置，也不会把 "
+ },
+ {
+  "s": " into the scan container. A gateway whose TLS certificate chains to a private CA is not supported.",
+  "cn": " 传入扫描容器。TLS 证书链到私有 CA 的网关不受支持。"
+ },
+ {
+  "s": "<strong>Extra request headers.</strong> Shannon has no setting that adds headers to model requests, and on the OpenAI cyber-access check it sets only ",
+  "cn": "<strong>额外的请求头。</strong>Shannon 没有为模型请求添加请求头的设置；在 OpenAI 的 cyber-access 检查上，它只会设置 "
+ },
+ {
+  "s": ". A gateway that requires another header fails that check.",
+  "cn": "。需要其他请求头的网关无法通过该检查。"
+ },
+ {
+  "s": "Slow or rate-limited gateways",
+  "cn": "缓慢或受限速的网关"
+ },
+ {
+  "s": "Section titled “Slow or rate-limited gateways”",
+  "cn": "小节 “缓慢或受限速的网关”"
+ },
+ {
+  "s": "If your gateway answers slowly or accepts only a few requests at a time, two settings help a scan finish:",
+  "cn": "如果你的网关响应缓慢，或一次只接受少量请求，有两个设置能帮助扫描完成："
+ },
+ {
+  "s": "Variable",
+  "cn": "变量"
+ },
+ {
+  "s": "Effect",
+  "cn": "作用"
+ },
+ {
+  "s": "Accepted values",
+  "cn": "可接受的取值"
+ },
+ {
+  "s": "Unset",
+  "cn": "未设置时"
+ },
+ {
+  "s": "The most pentest agents running at once",
+  "cn": "同时运行的渗透测试 agent 数上限"
+ },
+ {
+  "s": "A whole number from 1 to 6",
+  "cn": "1 到 6 的整数"
+ },
+ {
+  "s": "Up to 6 at once",
+  "cn": "最多同时 6 个"
+ },
+ {
+  "s": "How long one agent attempt may run before it is retried",
+  "cn": "单次 agent 尝试在重试之前最长可运行的时间"
+ },
+ {
+  "s": "A whole number from 1 to 12",
+  "cn": "1 到 12 的整数"
+ },
+ {
+  "s": "2 hours",
+  "cn": "2 小时"
+ },
+ {
+  "s": "Requests that fail with a 408, 409, 429, or 5xx status are retried inside the session by the provider’s SDK, up to 8 times.",
+  "cn": "以 408、409、429 或 5xx 状态失败的请求会在会话内由提供方的 SDK 重试，最多 8 次。"
+ },
+ {
+  "s": "CI: the GitHub Action and the GitLab component",
+  "cn": "CI：GitHub Action 与 GitLab 组件"
+ },
+ {
+  "s": "Section titled “CI: the GitHub Action and the GitLab component”",
+  "cn": "小节 “CI：GitHub Action 与 GitLab 组件”"
+ },
+ {
+  "s": "Both integrations default to Shannon 3.0.0, which handles gateways differently from later releases:",
+  "cn": "两种集成默认使用 Shannon 3.0.0，它在网关的处理上与更新的版本不同："
+ },
+ {
+  "s": "Set the gateway with the ",
+  "cn": "通过 "
+ },
+ {
+  "s": " input. On GitLab it defaults to the ",
+  "cn": " 输入项设置网关。在 GitLab 上，其默认值是 "
+ },
+ {
+  "s": " CI/CD variable. One base URL applies to whichever provider ",
+  "cn": " 这个 CI/CD 变量。无论 "
+ },
+ {
+  "s": " selects, as in later releases.",
+  "cn": " 选择了哪个提供方，都适用同一个 base URL，与更新的版本相同。"
+ },
+ {
+  "s": "For an ",
+  "cn": "对于"
+ },
+ {
+  "s": " model behind a base URL, 3.0.0 speaks Chat Completions by default. Set ",
+  "cn": " 模型（位于 base URL 之后），3.0.0 默认使用 Chat Completions。对于 Responses 网关，请设置 "
+ },
+ {
+  "s": " for a Responses gateway. The input works only with an ",
+  "cn": "。该输入项只对 "
+ },
+ {
+  "s": " model and a base URL, and any other combination fails the run. Later releases ignore it.",
+  "cn": " 模型加 base URL 的组合有效；其他任何组合都会让运行失败。更新的版本会忽略它。"
+ },
+ {
+  "s": " model speaks Anthropic Messages, as in later releases.",
+  "cn": " 模型使用 Anthropic Messages，与更新的版本相同。"
+ },
+ {
+  "s": "3.0.0 has no cyber-access check, so it never sends ",
+  "cn": "3.0.0 没有 cyber-access 检查，因此绝不会发送 "
+ },
+ {
+  "s": ". The model vendor’s safeguards still apply.",
+  "cn": "。模型厂商自己的安全防护仍然适用。"
+ },
+ {
+  "s": "3.0.0 has no ",
+  "cn": "3.0.0 没有 "
+ },
+ {
+  "s": ", and neither integration has an input for a model configuration file.",
+  "cn": "，而且两种集成都没有用于模型配置文件的输入项。"
+ },
+ {
+  "s": "3.0.0 checks models against the catalogue bundled with it, which predates ",
+  "cn": "3.0.0 用它自带的目录校验模型，该目录早于 "
+ },
+ {
+  "s": ". Behind a base URL it accepts an ID its catalogue lacks, but borrows another model’s settings, so cost figures are approximate. Use a model 3.0.0 ships with, such as ",
+  "cn": "。在配置了 base URL 时，它接受目录中没有的 ID，但会借用另一个模型的设置，因此费用数字只是近似值。请使用 3.0.0 自带的模型，例如 "
+ },
+ {
+  "s": " (the default) or ",
+  "cn": "（默认值）或 "
+ },
+ {
+  "s": "The scan container runs on the runner’s Docker daemon, so the runner must be able to reach the gateway.",
+  "cn": "扫描容器运行在 runner 的 Docker 守护进程上，因此 runner 必须能访问到网关。"
+ },
+ {
+  "s": "GitHub Actions, OpenAI Responses gateway:",
+  "cn": "GitHub Actions，OpenAI Responses 网关："
+ },
+ {
+  "s": "GitLab CI/CD, Anthropic Messages gateway (store the gateway key as the masked variable ",
+  "cn": "GitLab CI/CD，Anthropic Messages 网关（把网关密钥保存为掩码变量 "
+ },
+ {
+  "s": "):",
+  "cn": "）："
+ },
+ {
+  "s": "To run a later release through either integration, set ",
+  "cn": "要通过这两种集成运行更新的版本，请设置 "
+ },
+ {
+  "s": ". See ",
+  "cn": "。其余输入项见 "
+ },
+ {
+  "s": "<a href=\"/docs/how-to/ci-cd/\">CI/CD integrations</a>",
+  "cn": "<a href=\"/docs/how-to/ci-cd/\">CI/CD 集成</a>"
+ },
+ {
+  "s": " for the rest of the inputs.",
+  "cn": "。"
+ },
+ {
+  "s": "Troubleshooting",
+  "cn": "故障排除"
+ },
+ {
+  "s": "Section titled “Troubleshooting”",
+  "cn": "小节 “故障排除”"
+ },
+ {
+  "s": "When a run fails, Shannon prints a short reason and a reference name, such as ",
+  "cn": "运行失败时，Shannon 会打印一条简短的原因和一个参考名称，例如 "
+ },
+ {
+  "s": ". For the first three rows, the full message is on the failed step of the scan in the Temporal dashboard at ",
+  "cn": "。对前三行，完整消息见 Temporal 控制台（地址 "
+ },
+ {
+  "s": ". You can also run with ",
+  "cn": "）中该扫描失败的那一步上。你也可以在运行时加上 "
+ },
+ {
+  "s": " and read the worker container’s log with ",
+  "cn": "，并用 "
+ },
+ {
+  "s": "What you see",
+  "cn": "你看到的信息"
+ },
+ {
+  "s": "What to check",
+  "cn": "要检查什么"
+ },
+ {
+  "s": " while preflight runs",
+  "cn": "（预检运行期间）"
+ },
+ {
+  "s": "The one real request through the gateway failed. The full message starts ",
+  "cn": "经由网关的那一次真实请求失败了。完整消息以 "
+ },
+ {
+  "s": ". Check the URL and its path (",
+  "cn": " 开头。请检查 URL 及其路径（"
+ },
+ {
+  "s": " or not, per Step 1), the key, the API the gateway speaks, and that the container can reach it.",
+  "cn": " 与否，见第 1 步）、密钥、网关所用的 API，以及容器能否访问到网关。"
+ },
+ {
+  "s": "The model ID is not in the catalogue (full message: ",
+  "cn": "模型 ID 不在目录中（完整消息："
+ },
+ {
+  "s": "). Check the spelling, or describe the model with ",
+  "cn": "）。请检查拼写，或通过 "
+ },
+ {
+  "s": " (Step 3).",
+  "cn": " 描述该模型（见第 3 步）。"
+ },
+ {
+  "s": "The ",
+  "cn": "这个 "
+ },
+ {
+  "s": " file does not parse or does not match Pi’s format. The full message, which starts ",
+  "cn": " 文件无法解析，或与 Pi 的格式不符。完整消息以 "
+ },
+ {
+  "s": ", gives Pi’s parse or schema error.",
+  "cn": " 开头，其中会给出 Pi 的解析或 schema 错误。"
+ },
+ {
+  "s": "The cyber-access request did not get through. The code in parentheses after it, such as ",
+  "cn": "cyber-access 请求没有打通。其后括号里的代码（例如 "
+ },
+ {
+  "s": ", carries the HTTP status your gateway returned. Check that the gateway forwards ",
+  "cn": "）表示你的网关返回的 HTTP 状态。请确认网关转发了 "
+ },
+ {
+  "s": " and streams the response (Step 4), and look for a ",
+  "cn": " 并以流式传回响应（见第 4 步），并在其日志中查找 "
+ },
+ {
+  "s": " in its log.",
+  "cn": "。"
+ },
+ {
+  "s": "OpenAI declined: your OpenAI organization must be approved for cyber use. Apply at ",
+  "cn": "OpenAI 拒绝了：你的 OpenAI 组织需要获得 cyber 用途的批准。请到 "
+ },
+ {
+  "s": ", or use ",
+  "cn": " 申请，或改用 "
+ },
+ {
+  "s": "Anthropic declined: complete Anthropic’s ",
+  "cn": "Anthropic 拒绝了：请完成 Anthropic 的 "
+ },
+ {
+  "s": "<a href=\"https://support.claude.com/en/articles/14604842-real-time-cyber-safeguards-on-claude-opus-and-sonnet\">cyber verification</a>",
+  "cn": "<a href=\"https://support.claude.com/en/articles/14604842-real-time-cyber-safeguards-on-claude-opus-and-sonnet\">cyber 验证</a>"
+ },
+ {
+  "s": "xAI declined the security workload, and xAI has no verification program to apply for. Run Grok through AWS Bedrock or Azure, or choose a model from another provider with ",
+  "cn": "xAI 拒绝了该安全工作负载，而 xAI 没有可申请的验证计划。请通过 AWS Bedrock 或 Azure 运行 Grok，或用 "
+ },
+ {
+  "s": "You saved a gateway with ",
+  "cn": "你通过 "
+ },
+ {
+  "s": " and also exported the provider’s own key. Unset that key, or set ",
+  "cn": " 保存了网关，同时又导出了提供方自己的密钥。请取消该密钥的设置，或在你的环境中设置 "
+ },
+ {
+  "s": " in your environment to override both.",
+  "cn": " 来把两者都覆盖掉。"
+ },
+ {
+  "s": "Shannon runs one provider per scan. Unset the other providers’ keys.",
+  "cn": "Shannon 每次扫描只运行一个提供方。请取消设置其他提供方的密钥。"
+ },
+ {
+  "s": "Related",
+  "cn": "相关内容"
+ },
+ {
+  "s": "Section titled “Related”",
+  "cn": "小节 “相关内容”"
+ },
+ {
+  "s": "How-to: <a href=\"/docs/how-to/ai-providers/\">AI providers</a>, including <a href=\"/docs/how-to/ai-providers/#custom-base-url\">Custom base URL</a> and <a href=\"/docs/how-to/ai-providers/#custom-model-configuration\">Custom model configuration</a>",
+  "cn": "操作指南：<a href=\"/docs/how-to/ai-providers/\">AI 提供方</a>，包括<a href=\"/docs/how-to/ai-providers/#custom-base-url\">自定义 base URL</a>与<a href=\"/docs/how-to/ai-providers/#custom-model-configuration\">自定义模型配置</a>"
+ },
+ {
+  "s": "How-to: <a href=\"/docs/how-to/platforms/\">平台s &#x26; Networking</a>",
+  "cn": "操作指南：<a href=\"/docs/how-to/platforms/\">平台与网络</a>"
+ },
+ {
+  "s": "How-to: <a href=\"/docs/how-to/ci-cd/\">CI/CD integrations</a>",
+  "cn": "操作指南：<a href=\"/docs/how-to/ci-cd/\">CI/CD 集成</a>"
+ },
+ {
+  "s": "How-to: <a href=\"/docs/how-to/internal-registry/\">Pull Shannon’s images from an internal registry</a>",
+  "cn": "操作指南：<a href=\"/docs/how-to/internal-registry/\">从内部制品仓库拉取 Shannon 镜像</a>"
+ },
+ {
+  "s": "参考: <a href=\"/docs/reference/environment-variables/\">Environment variables</a>",
+  "cn": "参考：<a href=\"/docs/reference/environment-variables/\">环境变量</a>"
+ }
+]

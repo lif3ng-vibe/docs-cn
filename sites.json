@@ -962,5 +962,25 @@
       "updatedAt": "2026-12-30"
     },
     "check": "html"
+  },
+  {
+    "name": "Shannon（线上镜像）",
+    "slug": "shannon",
+    "desc": "Keygraph Shannon 官网中文镜像（非官方翻译）——开源 AI 白盒渗透测试 CLI：读你的源码、对运行中的应用实施真实漏洞利用，只报已验证的发现项。营销站 31 页 + Starlight 文档 35 页全量汉化，动效与交互零损伤。",
+    "tags": [
+      "ai-agent",
+      "cli-tool",
+      "testing"
+    ],
+    "orig": "https://keygraph.io/",
+    "repo": "https://github.com/KeygraphHQ/shannon",
+    "meta": {
+      "pages": "66 页（营销 31 + docs 35）+ pagefind 搜索索引",
+      "stack": "手写静态营销站 + Starlight 构建产物镜像汉化（parse5 对子管线，产物入库零构建）",
+      "snap": "2027-01-01",
+      "translatedAt": "2027-01-01",
+      "updatedAt": "2027-01-01"
+    },
+    "check": "html"
   }
 ]

@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="39 26 822 736" width="1003" height="898" role="img" aria-label="Standard product ETL receives pseudonymous records from two production cells; separate Windmill workflows handle selected identity fields from production and Attio, emit a token-pair bridge to the mart, and keep identity mapping separately permissioned">
+<defs>
+<marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#F2ECE0"/></marker>
+<marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9A968E"/></marker>
+<marker id="arrow-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9A968E"/></marker>
+</defs>
+<rect width="900" height="800" fill="#121110"/>
+
+<rect x="40" y="28" width="380" height="166" rx="6" fill="#121110" stroke="#3F3D39" stroke-width="1.25"/>
+<text x="56" y="52" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#C5C0B6">NORTH AMERICA CELL</text>
+<rect x="60" y="66" width="340" height="38" rx="6" fill="#121110" stroke="#3F3D39" stroke-width="1.25"/>
+<text x="230" y="90" font-family="'neue-haas-grotesk-text','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="14" font-weight="500" fill="#F2ECE0" text-anchor="middle">application tables</text>
+<line x1="230" y1="104" x2="230" y2="112" stroke="#9A968E" stroke-width="1"/>
+<line x1="140" y1="112" x2="317" y2="112" stroke="#9A968E" stroke-width="1"/>
+<line x1="140" y1="112" x2="140" y2="118" stroke="#9A968E" stroke-width="1"/>
+<line x1="317" y1="112" x2="317" y2="118" stroke="#9A968E" stroke-width="1"/>
+<rect x="60" y="120" width="160" height="54" rx="6" fill="#F2ECE0" stroke="#F2ECE0" stroke-width="1.25"/>
+<text x="140" y="142" font-family="'neue-haas-grotesk-text','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" font-weight="500" fill="#121110" text-anchor="middle">analytics-safe view</text>
+<text x="140" y="160" font-family="'neue-haas-grotesk-text','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9.5" fill="#3F3D39" text-anchor="middle">pseudonymous fields only</text>
+<rect x="235" y="120" width="165" height="54" rx="6" fill="#121110" stroke="#9A968E" stroke-width="1.25" stroke-dasharray="5 4"/>
+<text x="317.5" y="142" font-family="'neue-haas-grotesk-text','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" font-weight="500" fill="#C5C0B6" text-anchor="middle">restricted lookup</text>
+<text x="317.5" y="160" font-family="'neue-haas-grotesk-text','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9.5" fill="#C5C0B6" text-anchor="middle">product token + raw domain</text>
+
+<rect x="480" y="28" width="380" height="166" rx="6" fill="#121110" stroke="#3F3D39" stroke-width="1.25"/>
+<text x="496" y="52" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#C5C0B6">EUROPE CELL</text>
+<rect x="500" y="66" width="340" height="38" rx="6" fill="#121110" stroke="#3F3D39" stroke-width="1.25"/>
+<text x="670" y="90" font-family="'neue-haas-grotesk-text','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="14" font-weight="500" fill="#F2ECE0" text-anchor="middle">application tables</text>
+<line x1="670" y1="104" x2="670" y2="112" stroke="#9A968E" stroke-width="1"/>
+<line x1="580" y1="112" x2="757" y2="112" stroke="#9A968E" stroke-width="1"/>
+<line x1="580" y1="112" x2="580" y2="118" stroke="#9A968E" stroke-width="1"/>
+<line x1="757" y1="112" x2="757" y2="118" stroke="#9A968E" stroke-width="1"/>
+<rect x="500" y="120" width="160" height="54" rx="6" fill="#F2ECE0" stroke="#F2ECE0" stroke-width="1.25"/>
+<text x="580" y="142" font-family="'neue-haas-grotesk-text','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" font-weight="500" fill="#121110" text-anchor="middle">analytics-safe view</text>
+<text x="580" y="160" font-family="'neue-haas-grotesk-text','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9.5" fill="#3F3D39" text-anchor="middle">pseudonymous fields only</text>
+<rect x="675" y="120" width="165" height="54" rx="6" fill="#121110" stroke="#9A968E" stroke-width="1.25" stroke-dasharray="5 4"/>
+<text x="757.5" y="142" font-family="'neue-haas-grotesk-text','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" font-weight="500" fill="#C5C0B6" text-anchor="middle">restricted lookup</text>
+<text x="757.5" y="160" font-family="'neue-haas-grotesk-text','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9.5" fill="#C5C0B6" text-anchor="middle">product token + raw domain</text>
+
+<rect x="40" y="230" width="480" height="530" rx="6" fill="#121110" stroke="#3F3D39" stroke-width="1.25"/>
+<text x="58" y="258" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" font-weight="500" fill="#F2ECE0">STANDARD PRODUCT ETL</text>
+<line x1="140" y1="174" x2="140" y2="196" stroke="#F2ECE0" stroke-width="2"/>
+<line x1="580" y1="174" x2="580" y2="196" stroke="#F2ECE0" stroke-width="2"/>
+<line x1="140" y1="196" x2="580" y2="196" stroke="#F2ECE0" stroke-width="2"/>
+<line x1="280" y1="196" x2="280" y2="283" stroke="#F2ECE0" stroke-width="2" marker-end="url(#arrow-teal)"/>
+<rect x="190" y="225" width="180" height="24" rx="6" fill="#121110"/>
+<text x="280" y="241" font-family="'neue-haas-grotesk-text','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9.5" fill="#F2ECE0" text-anchor="middle">pseudonymous product records</text>
+<rect x="130" y="285" width="300" height="68" rx="6" fill="#121110" stroke="#F2ECE0" stroke-width="1.25"/>
+<text x="280" y="311" font-family="'neue-haas-grotesk-text','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" font-weight="500" fill="#F2ECE0" text-anchor="middle">Meltano, run by Windmill</text>
+<text x="280" y="333" font-family="'neue-haas-grotesk-text','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11" fill="#C5C0B6" text-anchor="middle">incremental extract and load · no raw identity</text>
+<line x1="280" y1="353" x2="280" y2="391" stroke="#9A968E" stroke-width="1.25" marker-end="url(#arrow-gray)"/>
+<rect x="80" y="395" width="400" height="112" rx="6" fill="#121110" stroke="#3F3D39" stroke-width="1.25"/>
+<text x="98" y="419" font-family="'neue-haas-grotesk-text','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" fill="#9A968E">Analytics PostgreSQL · separate AWS account</text>
+<rect x="100" y="440" width="96" height="38" rx="6" fill="#121110" stroke="#3F3D39" stroke-width="1.25"/>
+<text x="148" y="464" font-family="'neue-haas-grotesk-text','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" fill="#F2ECE0" text-anchor="middle">landing</text>
+<text x="213" y="464" font-family="'neue-haas-grotesk-text','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="13" fill="#9A968E" text-anchor="middle">→</text>
+<rect x="230" y="440" width="96" height="38" rx="6" fill="#121110" stroke="#3F3D39" stroke-width="1.25"/>
+<text x="278" y="464" font-family="'neue-haas-grotesk-text','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" fill="#F2ECE0" text-anchor="middle">staging</text>
+<text x="343" y="464" font-family="'neue-haas-grotesk-text','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="13" fill="#9A968E" text-anchor="middle">→</text>
+<rect x="360" y="440" width="96" height="38" rx="6" fill="#F2ECE0" stroke="#F2ECE0" stroke-width="1.25"/>
+<text x="408" y="464" font-family="'neue-haas-grotesk-text','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" fill="#121110" text-anchor="middle">mart</text>
+<text x="280" y="495" font-family="'neue-haas-grotesk-text','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="10" fill="#C5C0B6" text-anchor="middle">pseudonymous records and aggregates</text>
+<line x1="280" y1="507" x2="280" y2="621" stroke="#F2ECE0" stroke-width="1.25" marker-end="url(#arrow-teal)"/>
+<rect x="140" y="625" width="280" height="58" rx="6" fill="#121110" stroke="#F2ECE0" stroke-width="1.25"/>
+<text x="280" y="650" font-family="'neue-haas-grotesk-text','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" font-weight="500" fill="#F2ECE0" text-anchor="middle">Metabase · standard role</text>
+<text x="280" y="669" font-family="'neue-haas-grotesk-text','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11" fill="#C5C0B6" text-anchor="middle">mart only · no raw identity</text>
+<rect x="120" y="704" width="320" height="30" rx="6" fill="#121110"/>
+<text x="280" y="723" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" font-weight="500" fill="#F2ECE0" text-anchor="middle">STANDARD ANALYTICS ACCESS</text>
+
+<rect x="540" y="230" width="320" height="530" rx="6" fill="#121110" stroke="#64615C" stroke-width="1.25"/>
+<text x="558" y="258" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" font-weight="500" fill="#C5C0B6">RESTRICTED CRM + IDENTITY PATH</text>
+<line x1="317.5" y1="174" x2="317.5" y2="214" stroke="#9A968E" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="757.5" y1="174" x2="757.5" y2="214" stroke="#9A968E" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="317.5" y1="214" x2="757.5" y2="214" stroke="#9A968E" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="548" y1="214" x2="548" y2="397" stroke="#9A968E" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="548" y1="397" x2="568" y2="397" stroke="#9A968E" stroke-width="2" marker-end="url(#arrow-orange)" stroke-dasharray="5 4"/>
+<rect x="590" y="285" width="220" height="54" rx="6" fill="#121110" stroke="#3F3D39" stroke-width="1.25"/>
+<text x="700" y="308" font-family="'neue-haas-grotesk-text','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="14" font-weight="500" fill="#F2ECE0" text-anchor="middle">Attio API</text>
+<text x="700" y="326" font-family="'neue-haas-grotesk-text','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="10" fill="#C5C0B6" text-anchor="middle">selected CRM fields</text>
+<line x1="700" y1="339" x2="700" y2="371" stroke="#9A968E" stroke-width="1.25" marker-end="url(#arrow-orange)" stroke-dasharray="5 4"/>
+<rect x="570" y="375" width="260" height="80" rx="6" fill="#121110" stroke="#9A968E" stroke-width="1.25" stroke-dasharray="5 4"/>
+<text x="700" y="400" font-family="'neue-haas-grotesk-text','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="14" font-weight="500" fill="#F2ECE0" text-anchor="middle">Windmill · restricted workflows</text>
+<text x="700" y="422" font-family="'neue-haas-grotesk-text','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="10.5" fill="#C5C0B6" text-anchor="middle">raw domains from production + Attio</text>
+<text x="700" y="440" font-family="'neue-haas-grotesk-text','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="10.5" fill="#C5C0B6" text-anchor="middle">production HMAC keys stay inside their cells</text>
+<line x1="700" y1="455" x2="700" y2="480" stroke="#9A968E" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="630" y1="480" x2="780" y2="480" stroke="#9A968E" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="630" y1="480" x2="630" y2="498" stroke="#9A968E" stroke-width="2" marker-end="url(#arrow-orange)" stroke-dasharray="5 4"/>
+<line x1="780" y1="480" x2="780" y2="498" stroke="#9A968E" stroke-width="2" marker-end="url(#arrow-orange)" stroke-dasharray="5 4"/>
+<rect x="555" y="500" width="145" height="68" rx="6" fill="#121110" stroke="#9A968E" stroke-width="1.25" stroke-dasharray="5 4"/>
+<text x="627.5" y="522" font-family="'neue-haas-grotesk-text','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" font-weight="500" fill="#C5C0B6" text-anchor="middle">bridge table</text>
+<text x="627.5" y="541" font-family="'neue-haas-grotesk-text','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9.5" fill="#F2ECE0" text-anchor="middle">product token ↔</text>
+<text x="627.5" y="556" font-family="'neue-haas-grotesk-text','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9.5" fill="#F2ECE0" text-anchor="middle">CRM token only</text>
+<rect x="710" y="500" width="135" height="68" rx="6" fill="#121110" stroke="#9A968E" stroke-width="1.25" stroke-dasharray="5 4"/>
+<text x="777.5" y="522" font-family="'neue-haas-grotesk-text','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" font-weight="500" fill="#C5C0B6" text-anchor="middle">identity mapping</text>
+<text x="777.5" y="541" font-family="'neue-haas-grotesk-text','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9.5" fill="#F2ECE0" text-anchor="middle">CRM token ↔</text>
+<text x="777.5" y="556" font-family="'neue-haas-grotesk-text','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9.5" fill="#F2ECE0" text-anchor="middle">name / domain</text>
+<line x1="555" y1="534" x2="512" y2="534" stroke="#F2ECE0" stroke-width="2"/>
+<line x1="512" y1="534" x2="512" y2="459" stroke="#F2ECE0" stroke-width="2"/>
+<line x1="512" y1="459" x2="458" y2="459" stroke="#F2ECE0" stroke-width="2" marker-end="url(#arrow-teal)"/>
+<text x="508" y="523" font-family="'neue-haas-grotesk-text','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9" fill="#F2ECE0" text-anchor="middle">token pair only</text>
+<line x1="777.5" y1="568" x2="777.5" y2="598" stroke="#9A968E" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="777.5" y1="598" x2="700" y2="598" stroke="#9A968E" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="700" y1="598" x2="700" y2="621" stroke="#9A968E" stroke-width="2" marker-end="url(#arrow-orange)" stroke-dasharray="5 4"/>
+<rect x="590" y="625" width="220" height="58" rx="6" fill="#121110" stroke="#9A968E" stroke-width="1.25" stroke-dasharray="5 4"/>
+<text x="700" y="650" font-family="'neue-haas-grotesk-text','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" font-weight="500" fill="#F2ECE0" text-anchor="middle">Metabase · restricted role</text>
+<text x="700" y="669" font-family="'neue-haas-grotesk-text','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11" fill="#C5C0B6" text-anchor="middle">mart + separately permissioned mapping</text>
+<rect x="570" y="704" width="260" height="30" rx="6" fill="#121110"/>
+<text x="700" y="723" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" font-weight="500" fill="#C5C0B6" text-anchor="middle">RESTRICTED IDENTITY RESOLUTION</text>
+</svg>

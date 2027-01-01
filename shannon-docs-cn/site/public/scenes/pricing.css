@@ -1,0 +1,23 @@
+/* 定价 hero: short, because the plans start right under it. The word stands
+   over the low end of the skyline. */
+.kh-flat { --run: 150px; --fade: 0px; display: flex; align-items: flex-end; min-height: calc(clamp(440px, 61svh, 640px) + var(--run)); }
+:is(#main-content, main) .kh-flat .kh-copy { position: relative; z-index: 1; box-sizing: border-box; width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px 116px; pointer-events: none; }
+:is(#main-content, main) .kh-flat h1 { font-size: clamp(96px, min(16vw, 29svh), 250px); line-height: 0.9; letter-spacing: -0.06em; margin-left: -0.065em; width: max-content; }
+@media (max-width: 600px) {
+  .kh-flat { --run: 40px; min-height: calc(clamp(260px, 34svh, 330px) + var(--run)); align-items: flex-start; }
+  :is(#main-content, main) .kh-flat .kh-copy { padding: 104px 16px 0; }
+  :is(#main-content, main) .kh-flat h1 { font-size: min(27vw, 118px); }
+}
+
+/* 定价 closing: copy on the left, the whirl turns to the right of it. */
+.kc-nest { display: flex; align-items: center; }
+:is(#main-content, main) .kc-nest .kc-copy { width: 100%; max-width: 1200px; margin: 0 auto; padding: 88px 24px 72px; }
+:is(#main-content, main) .kc-nest h2 { font-size: clamp(52px, 7.4vw, 112px); line-height: 0.9; letter-spacing: -0.055em; margin-left: -0.05em; width: max-content; max-width: 100%; }
+.kc-nest .kh-sub { margin-top: 32px; max-width: 46ch; text-wrap: balance; }
+.kc-nest .p2-cta-row { margin-top: 28px; }
+@media (max-width: 700px) {
+  .kc-nest { min-height: 780px; align-items: flex-end; }
+  :is(#main-content, main) .kc-nest .kc-copy { padding: 0 16px 40px; }
+  :is(#main-content, main) .kc-nest h2 { font-size: min(14.5vw, 64px); }
+  .kc-nest .kh-sub { margin-top: 20px; }
+}

@@ -1,0 +1,1410 @@
+[
+ {
+  "s": "Keygraph CLI and CI | Shannon 文档",
+  "cn": "Keygraph CLI 与 CI（汉化版）| Shannon 文档"
+ },
+ {
+  "s": "</svg>Shannon Pro and 企业版</p>",
+  "cn": "</svg>Shannon Pro 与 Enterprise</p>"
+ },
+ {
+  "s": "</svg>Note</p>",
+  "cn": "</svg>备注</p>"
+ },
+ {
+  "s": "style=\"--depth: 0;\">Install</span>",
+  "cn": "style=\"--depth: 0;\">安装</span>"
+ },
+ {
+  "s": "<h2 id=\"install\">Install</h2>",
+  "cn": "<h2 id=\"install\">安装</h2>"
+ },
+ {
+  "s": "<h3 id=\"repositories\">Repositories</h3>",
+  "cn": "<h3 id=\"repositories\">仓库</h3>"
+ },
+ {
+  "s": "<p>The ",
+  "cn": "<p>"
+ },
+ {
+  "s": "<p>A ",
+  "cn": "<p>一次 "
+ },
+ {
+  "s": "<p>Without ",
+  "cn": "<p>不传 "
+ },
+ {
+  "s": "<thead><tr><th>code</th><th>meaning</th></tr></thead>",
+  "cn": "<thead><tr><th>退出码</th><th>含义</th></tr></thead>"
+ },
+ {
+  "s": "<thead><tr><th>code</th><th>HTTP</th><th>meaning</th><th>retry?</th></tr></thead>",
+  "cn": "<thead><tr><th>错误码</th><th>HTTP</th><th>含义</th><th>是否可重试</th></tr></thead>"
+ },
+ {
+  "s": "<thead><tr><th>flag</th><th>notes</th></tr></thead>",
+  "cn": "<thead><tr><th>标志</th><th>说明</th></tr></thead>"
+ },
+ {
+  "s": "<thead><tr><th>filter</th><th>values</th></tr></thead>",
+  "cn": "<thead><tr><th>筛选器</th><th>取值</th></tr></thead>"
+ },
+ {
+  "s": "<td>default ",
+  "cn": "<td>默认 "
+ },
+ {
+  "s": "<thead><tr><th>Field</th><th>Limit</th></tr></thead>",
+  "cn": "<thead><tr><th>字段</th><th>上限</th></tr></thead>"
+ },
+ {
+  "s": "<td>credentials</td>",
+  "cn": "<td>凭据</td>"
+ },
+ {
+  "s": "<td>repositories</td>",
+  "cn": "<td>仓库</td>"
+ },
+ {
+  "s": "<thead><tr><th>section</th><th>fields</th></tr></thead>",
+  "cn": "<thead><tr><th>配置段</th><th>字段</th></tr></thead>"
+ },
+ {
+  "s": "<thead><tr><th>provider</th><th>trigger</th></tr></thead>",
+  "cn": "<thead><tr><th>提供方</th><th>触发条件</th></tr></thead>"
+ },
+ {
+  "s": "<td>env ",
+  "cn": "<td>环境变量 "
+ },
+ {
+  "s": "<td>no</td>",
+  "cn": "<td>否</td>"
+ },
+ {
+  "s": "<td>yes</td>",
+  "cn": "<td>是</td>"
+ },
+ {
+  "s": "content=\"Keygraph CLI and CI\"",
+  "cn": "content=\"Keygraph CLI 与 CI\""
+ },
+ {
+  "s": "content=\"The keygraph command for Shannon Pro and 企业版. Install it, authenticate, run scans and pentests, gate a build on its exit code, and set up CI.\"",
+  "cn": "content=\"面向 Shannon Pro 与 Enterprise 的 keygraph 命令。安装、认证、运行扫描与渗透测试、用退出码给构建设门禁，并配置 CI。\""
+ },
+ {
+  "s": " <a href=\"/docs/reference/keygraph-cli/\" aria-current=\"page\" class=\"astro-3ii7xxms\"> <span class=\"astro-3ii7xxms\">Keygraph CLI and CI</span>  </a> ",
+  "cn": " <a href=\"/docs/reference/keygraph-cli/\" aria-current=\"page\" class=\"astro-3ii7xxms\"> <span class=\"astro-3ii7xxms\">Keygraph CLI 与 CI</span>  </a> "
+ },
+ {
+  "s": "aria-label=\"Shannon Pro and 企业版\"",
+  "cn": "aria-label=\"Shannon Pro 与 Enterprise\""
+ },
+ {
+  "s": "aria-label=\"Note\"",
+  "cn": "aria-label=\"备注\""
+ },
+ {
+  "s": " <a href=\"#verify-the-download-optional-recommended\" class=\"astro-gnoq344e\" style=\"--depth: 1;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 1;\">Verify the download (optional, recommended)</span> </a>  ",
+  "cn": " <a href=\"#verify-the-download-optional-recommended\" class=\"astro-gnoq344e\" style=\"--depth: 1;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 1;\">校验下载（可选，建议执行）</span> </a>  "
+ },
+ {
+  "s": " <a href=\"#create-a-key\" class=\"astro-gnoq344e\" style=\"--depth: 1;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 1;\">Create a key</span> </a>  ",
+  "cn": " <a href=\"#create-a-key\" class=\"astro-gnoq344e\" style=\"--depth: 1;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 1;\">创建密钥</span> </a>  "
+ },
+ {
+  "s": " <a href=\"#point-the-cli-at-your-instance\" class=\"astro-gnoq344e\" style=\"--depth: 1;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 1;\">Point the CLI at your instance</span> </a>  ",
+  "cn": " <a href=\"#point-the-cli-at-your-instance\" class=\"astro-gnoq344e\" style=\"--depth: 1;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 1;\">将 CLI 指向你的实例</span> </a>  "
+ },
+ {
+  "s": " <a href=\"#named-contexts-local-use\" class=\"astro-gnoq344e\" style=\"--depth: 1;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 1;\">Named contexts (local use)</span> </a>  ",
+  "cn": " <a href=\"#named-contexts-local-use\" class=\"astro-gnoq344e\" style=\"--depth: 1;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 1;\">命名上下文（本地使用）</span> </a>  "
+ },
+ {
+  "s": " <a href=\"#verify-before-building-on-it\" class=\"astro-gnoq344e\" style=\"--depth: 1;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 1;\">Verify before building on it</span> </a>  ",
+  "cn": " <a href=\"#verify-before-building-on-it\" class=\"astro-gnoq344e\" style=\"--depth: 1;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 1;\">依赖它之前先验证</span> </a>  "
+ },
+ {
+  "s": " <a href=\"#exit-codes\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">Exit codes</span> </a>  ",
+  "cn": " <a href=\"#exit-codes\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">退出码</span> </a>  "
+ },
+ {
+  "s": " <a href=\"#core-flags\" class=\"astro-gnoq344e\" style=\"--depth: 1;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 1;\">Core flags</span> </a>  ",
+  "cn": " <a href=\"#core-flags\" class=\"astro-gnoq344e\" style=\"--depth: 1;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 1;\">核心标志</span> </a>  "
+ },
+ {
+  "s": " <a href=\"#four-things-worth-knowing-up-front\" class=\"astro-gnoq344e\" style=\"--depth: 1;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 1;\">Four things worth knowing up front</span> </a>  ",
+  "cn": " <a href=\"#four-things-worth-knowing-up-front\" class=\"astro-gnoq344e\" style=\"--depth: 1;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 1;\">提前值得知道的四件事</span> </a>  "
+ },
+ {
+  "s": " <a href=\"#other-scan-commands\" class=\"astro-gnoq344e\" style=\"--depth: 1;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 1;\">Other scan commands</span> </a>  ",
+  "cn": " <a href=\"#other-scan-commands\" class=\"astro-gnoq344e\" style=\"--depth: 1;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 1;\">其他扫描命令</span> </a>  "
+ },
+ {
+  "s": " <a href=\"#gating-a-build\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">Gating a build</span> </a>  ",
+  "cn": " <a href=\"#gating-a-build\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">为构建设置门禁</span> </a>  "
+ },
+ {
+  "s": " <a href=\"#findings\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">Findings</span> </a>  ",
+  "cn": " <a href=\"#findings\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">发现项</span> </a>  "
+ },
+ {
+  "s": " <a href=\"#monorepos-boundaries\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">Monorepos (boundaries)</span> </a>  ",
+  "cn": " <a href=\"#monorepos-boundaries\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">Monorepo（边界）</span> </a>  "
+ },
+ {
+  "s": " <a href=\"#sast-enrichment\" class=\"astro-gnoq344e\" style=\"--depth: 1;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 1;\">SAST enrichment</span> </a>  ",
+  "cn": " <a href=\"#sast-enrichment\" class=\"astro-gnoq344e\" style=\"--depth: 1;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 1;\">SAST 增强</span> </a>  "
+ },
+ {
+  "s": " <a href=\"#profiles-as-code\" class=\"astro-gnoq344e\" style=\"--depth: 1;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 1;\">Profiles as code</span> </a>  ",
+  "cn": " <a href=\"#profiles-as-code\" class=\"astro-gnoq344e\" style=\"--depth: 1;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 1;\">Profile 即代码</span> </a>  "
+ },
+ {
+  "s": " <a href=\"#before-the-first-run\" class=\"astro-gnoq344e\" style=\"--depth: 1;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 1;\">Before the first run</span> </a>  ",
+  "cn": " <a href=\"#before-the-first-run\" class=\"astro-gnoq344e\" style=\"--depth: 1;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 1;\">首次运行之前</span> </a>  "
+ },
+ {
+  "s": " <a href=\"#configuration-file\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">Configuration file</span> </a>  ",
+  "cn": " <a href=\"#configuration-file\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">配置文件</span> </a>  "
+ },
+ {
+  "s": " <a href=\"#the-quick-way-set-up-ci\" class=\"astro-gnoq344e\" style=\"--depth: 1;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 1;\">The quick way: Set up CI</span> </a>  ",
+  "cn": " <a href=\"#the-quick-way-set-up-ci\" class=\"astro-gnoq344e\" style=\"--depth: 1;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 1;\">最快捷的方式：Set up CI</span> </a>  "
+ },
+ {
+  "s": " <a href=\"#choosing-when-scans-run-pull-request-commit-schedule\" class=\"astro-gnoq344e\" style=\"--depth: 1;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 1;\">Choosing when scans run: pull request, commit, schedule</span> </a>  ",
+  "cn": " <a href=\"#choosing-when-scans-run-pull-request-commit-schedule\" class=\"astro-gnoq344e\" style=\"--depth: 1;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 1;\">选择扫描何时运行：拉取请求、提交、定时</span> </a>  "
+ },
+ {
+  "s": " <a href=\"#output-format\" class=\"astro-gnoq344e\" style=\"--depth: 1;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 1;\">Output format</span> </a>  ",
+  "cn": " <a href=\"#output-format\" class=\"astro-gnoq344e\" style=\"--depth: 1;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 1;\">输出格式</span> </a>  "
+ },
+ {
+  "s": " <a href=\"#other-providers\" class=\"astro-gnoq344e\" style=\"--depth: 1;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 1;\">Other providers</span> </a>  ",
+  "cn": " <a href=\"#other-providers\" class=\"astro-gnoq344e\" style=\"--depth: 1;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 1;\">其他提供方</span> </a>  "
+ },
+ {
+  "s": " <a href=\"#scheduled-pentest\" class=\"astro-gnoq344e\" style=\"--depth: 1;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 1;\">Scheduled pentest</span> </a>  ",
+  "cn": " <a href=\"#scheduled-pentest\" class=\"astro-gnoq344e\" style=\"--depth: 1;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 1;\">定时渗透测试</span> </a>  "
+ },
+ {
+  "s": " <a href=\"#global-flags\" class=\"astro-gnoq344e\" style=\"--depth: 1;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 1;\">Global flags</span> </a>  ",
+  "cn": " <a href=\"#global-flags\" class=\"astro-gnoq344e\" style=\"--depth: 1;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 1;\">全局标志</span> </a>  "
+ },
+ {
+  "s": " <a href=\"#repositories\" class=\"astro-gnoq344e\" style=\"--depth: 1;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 1;\">Repositories</span> </a>  ",
+  "cn": " <a href=\"#repositories\" class=\"astro-gnoq344e\" style=\"--depth: 1;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 1;\">仓库</span> </a>  "
+ },
+ {
+  "s": " <a href=\"#routing-profiles\" class=\"astro-gnoq344e\" style=\"--depth: 1;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 1;\">Routing profiles</span> </a>  ",
+  "cn": " <a href=\"#routing-profiles\" class=\"astro-gnoq344e\" style=\"--depth: 1;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 1;\">路由 Profile</span> </a>  "
+ },
+ {
+  "s": " <a href=\"#error-reference\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">Error reference</span> </a>  ",
+  "cn": " <a href=\"#error-reference\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">错误参考</span> </a>  "
+ },
+ {
+  "s": " <a href=\"#troubleshooting\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">Troubleshooting</span> </a>  ",
+  "cn": " <a href=\"#troubleshooting\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">故障排查</span> </a>  "
+ },
+ {
+  "s": " <a href=\"#quick-reference\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">Quick reference</span> </a>  ",
+  "cn": " <a href=\"#quick-reference\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">速查参考</span> </a>  "
+ },
+ {
+  "s": "Keygraph CLI and CI",
+  "cn": "Keygraph CLI 与 CI"
+ },
+ {
+  "s": "Verify the download (optional, recommended)",
+  "cn": "校验下载（可选，建议执行）"
+ },
+ {
+  "s": "Authentication",
+  "cn": "认证"
+ },
+ {
+  "s": "Create a key",
+  "cn": "创建密钥"
+ },
+ {
+  "s": "Point the CLI at your instance",
+  "cn": "将 CLI 指向你的实例"
+ },
+ {
+  "s": "Named contexts (local use)",
+  "cn": "命名上下文（本地使用）"
+ },
+ {
+  "s": "Verify before building on it",
+  "cn": "依赖它之前先验证"
+ },
+ {
+  "s": "Exit codes",
+  "cn": "退出码"
+ },
+ {
+  "s": "Scans",
+  "cn": "扫描"
+ },
+ {
+  "s": "Core flags",
+  "cn": "核心标志"
+ },
+ {
+  "s": "Four things worth knowing up front",
+  "cn": "提前值得知道的四件事"
+ },
+ {
+  "s": "Other scan commands",
+  "cn": "其他扫描命令"
+ },
+ {
+  "s": "Gating a build",
+  "cn": "为构建设置门禁"
+ },
+ {
+  "s": "Findings",
+  "cn": "发现项"
+ },
+ {
+  "s": "Monorepos (boundaries)",
+  "cn": "Monorepo（边界）"
+ },
+ {
+  "s": "Pentests",
+  "cn": "渗透测试"
+ },
+ {
+  "s": "SAST enrichment",
+  "cn": "SAST 增强"
+ },
+ {
+  "s": "Profiles as code",
+  "cn": "Profile 即代码"
+ },
+ {
+  "s": "Before the first run",
+  "cn": "首次运行之前"
+ },
+ {
+  "s": "Configuration file",
+  "cn": "配置文件"
+ },
+ {
+  "s": "CI recipes",
+  "cn": "CI 配方"
+ },
+ {
+  "s": "The quick way: Set up CI",
+  "cn": "最快捷的方式：Set up CI"
+ },
+ {
+  "s": "Choosing when scans run: pull request, commit, schedule",
+  "cn": "选择扫描何时运行：拉取请求、提交、定时"
+ },
+ {
+  "s": "Output format",
+  "cn": "输出格式"
+ },
+ {
+  "s": "Other providers",
+  "cn": "其他提供方"
+ },
+ {
+  "s": "Scheduled pentest",
+  "cn": "定时渗透测试"
+ },
+ {
+  "s": "Command reference",
+  "cn": "命令参考"
+ },
+ {
+  "s": "Global flags",
+  "cn": "全局标志"
+ },
+ {
+  "s": "Routing profiles",
+  "cn": "路由 Profile"
+ },
+ {
+  "s": "Error reference",
+  "cn": "错误参考"
+ },
+ {
+  "s": "Troubleshooting",
+  "cn": "故障排查"
+ },
+ {
+  "s": "Quick reference",
+  "cn": "速查参考"
+ },
+ {
+  "s": "Section titled “Install”",
+  "cn": "小节 “安装”"
+ },
+ {
+  "s": "Section titled “Verify the download (optional, recommended)”",
+  "cn": "小节 “校验下载（可选，建议执行）”"
+ },
+ {
+  "s": "Section titled “Authentication”",
+  "cn": "小节 “认证”"
+ },
+ {
+  "s": "Section titled “Create a key”",
+  "cn": "小节 “创建密钥”"
+ },
+ {
+  "s": "Section titled “Point the CLI at your instance”",
+  "cn": "小节 “将 CLI 指向你的实例”"
+ },
+ {
+  "s": "Section titled “Named contexts (local use)”",
+  "cn": "小节 “命名上下文（本地使用）”"
+ },
+ {
+  "s": "Section titled “Verify before building on it”",
+  "cn": "小节 “依赖它之前先验证”"
+ },
+ {
+  "s": "Section titled “Exit codes”",
+  "cn": "小节 “退出码”"
+ },
+ {
+  "s": "Section titled “Scans”",
+  "cn": "小节 “扫描”"
+ },
+ {
+  "s": "Section titled “Core flags”",
+  "cn": "小节 “核心标志”"
+ },
+ {
+  "s": "Section titled “Four things worth knowing up front”",
+  "cn": "小节 “提前值得知道的四件事”"
+ },
+ {
+  "s": "Section titled “Other scan commands”",
+  "cn": "小节 “其他扫描命令”"
+ },
+ {
+  "s": "Section titled “Gating a build”",
+  "cn": "小节 “为构建设置门禁”"
+ },
+ {
+  "s": "Section titled “Findings”",
+  "cn": "小节 “发现项”"
+ },
+ {
+  "s": "Section titled “Monorepos (boundaries)”",
+  "cn": "小节 “Monorepo（边界）”"
+ },
+ {
+  "s": "Section titled “Pentests”",
+  "cn": "小节 “渗透测试”"
+ },
+ {
+  "s": "Section titled “SAST enrichment”",
+  "cn": "小节 “SAST 增强”"
+ },
+ {
+  "s": "Section titled “Profiles as code”",
+  "cn": "小节 “Profile 即代码”"
+ },
+ {
+  "s": "Section titled “Before the first run”",
+  "cn": "小节 “首次运行之前”"
+ },
+ {
+  "s": "Section titled “Configuration file”",
+  "cn": "小节 “配置文件”"
+ },
+ {
+  "s": "Section titled “CI recipes”",
+  "cn": "小节 “CI 配方”"
+ },
+ {
+  "s": "Section titled “The quick way: Set up CI”",
+  "cn": "小节 “最快捷的方式：Set up CI”"
+ },
+ {
+  "s": "Section titled “Choosing when scans run: pull request, commit, schedule”",
+  "cn": "小节 “选择扫描何时运行：拉取请求、提交、定时”"
+ },
+ {
+  "s": "Section titled “Output format”",
+  "cn": "小节 “输出格式”"
+ },
+ {
+  "s": "Section titled “GitHub Actions”",
+  "cn": "小节 “GitHub Actions”"
+ },
+ {
+  "s": "Section titled “GitLab CI”",
+  "cn": "小节 “GitLab CI”"
+ },
+ {
+  "s": "Section titled “Other providers”",
+  "cn": "小节 “其他提供方”"
+ },
+ {
+  "s": "Section titled “Scheduled pentest”",
+  "cn": "小节 “定时渗透测试”"
+ },
+ {
+  "s": "Section titled “Command reference”",
+  "cn": "小节 “命令参考”"
+ },
+ {
+  "s": "Section titled “Global flags”",
+  "cn": "小节 “全局标志”"
+ },
+ {
+  "s": "Section titled “Repositories”",
+  "cn": "小节 “仓库”"
+ },
+ {
+  "s": "Section titled “Routing profiles”",
+  "cn": "小节 “路由 Profile”"
+ },
+ {
+  "s": "Section titled “Error reference”",
+  "cn": "小节 “错误参考”"
+ },
+ {
+  "s": "Section titled “Troubleshooting”",
+  "cn": "小节 “故障排查”"
+ },
+ {
+  "s": "Section titled “Quick reference”",
+  "cn": "小节 “速查参考”"
+ },
+ {
+  "s": " CLI is how a build pipeline drives Keygraph: trigger scans, run AI pentests, read findings, and fail a build when a policy says it should.",
+  "cn": " CLI 就是构建流水线驱动 Keygraph 的方式：触发扫描、运行 AI 渗透测试、读取发现项，并在策略要求时让构建失败。"
+ },
+ {
+  "s": "This page covers ",
+  "cn": "本页介绍 "
+ },
+ {
+  "s": ", the CLI for Shannon Pro (hosted by Keygraph) and Shannon 企业版 (self-hosted). Shannon 开源版, the open-source pentester, has its own CLI: see <a href=\"/docs/reference/cli/\">CLI commands</a>.",
+  "cn": "——它是 Shannon Pro（由 Keygraph 托管）与 Shannon Enterprise（自托管）的 CLI。Shannon 开源版这款开源渗透测试工具有自己的 CLI：参见 <a href=\"/docs/reference/cli/\">CLI 命令</a>。"
+ },
+ {
+  "s": "Two facts shape everything below:",
+  "cn": "两个事实决定了下面的所有内容："
+ },
+ {
+  "s": "<strong>An API key reaches the REST API only.</strong> The web console authenticates a browser session; the API authenticates a key. Neither credential works on the other surface.",
+  "cn": "<strong>API 密钥只能访问 REST API。</strong>Web 控制台认证的是浏览器会话，API 认证的是密钥，两种凭据互不通用。"
+ },
+ {
+  "s": "<strong>Console administration is deliberately not in the CLI.</strong> Users, groups, invitations, integrations, billing and the boundary editor stay in the console. The CLI covers builds, gates, scans, pentests and findings.",
+  "cn": "<strong>控制台管理功能有意不放进 CLI。</strong>用户、群组、邀请、集成、计费以及边界编辑器都留在控制台里。CLI 覆盖的是构建、门禁、扫描、渗透测试和发现项。"
+ },
+ {
+  "s": "The CLI ships as a single static binary, installed from a stable ",
+  "cn": "CLI 以单个静态二进制文件发布，从一个稳定的 "
+ },
+ {
+  "s": " URL. There is no version to pin: every install pulls the current release, and a build with a known defect is retired centrally (the CLI checks a published minimum version at startup and refuses to run below it), so a pipeline is never stranded on a bad one.",
+  "cn": " URL 安装。没有需要锁定的版本：每次安装都会拉取当前发行版，带有已知缺陷的构建会被集中下架（CLI 会在启动时检查已公布的最低版本，低于它就拒绝运行），因此流水线永远不会被坏版本困住。"
+ },
+ {
+  "s": "Available as ",
+  "cn": "可用文件名形如 "
+ },
+ {
+  "s": " for Linux and macOS, ",
+  "cn": "（Linux 与 macOS 用），"
+ },
+ {
+  "s": " for Windows. The exact download URL for your instance is the one the console’s <strong>Set up CI</strong> dialog fills into its snippet (a self-hosted instance may serve the binary from its own mirror).",
+  "cn": "（Windows 用）。你的实例的确切下载地址，就是控制台 <strong>Set up CI</strong> 对话框填入其代码片段的那一个（自托管实例可能从自己的镜像提供该二进制文件）。"
+ },
+ {
+  "s": " reports your version against the published floor.",
+  "cn": " 会把你的版本与已公布的最低版本线进行比对。"
+ },
+ {
+  "s": "Every release publishes a SHA-256 manifest, a signature over it, and a CycloneDX SBOM per artifact, under that release’s versioned prefix.",
+  "cn": "每个发行版都会在该发行版的版本化前缀下发布一份 SHA-256 清单、对其的签名，以及每个构件一份 CycloneDX SBOM。"
+ },
+ {
+  "s": "The manifest is signed with <a href=\"https://docs.sigstore.dev/\">cosign</a> keyless. The signing identity is the release workflow itself, recorded in a public transparency log, so there is no key to distribute or rotate. Verifying the manifest covers every archive it lists:",
+  "cn": "清单用 <a href=\"https://docs.sigstore.dev/\">cosign</a> 无密钥（keyless）方式签名。签名身份就是发布工作流本身，记录在公开的透明日志中，因此没有需要分发或轮换的密钥。校验清单即可覆盖它列出的每个压缩包："
+ },
+ {
+  "s": "A mismatch on either step means the archive is not the one we published. Stop and contact support rather than retrying.",
+  "cn": "任一步骤不匹配都意味着该压缩包不是我们发布的那个。请停止并联系支持团队，不要重试。"
+ },
+ {
+  "s": "In the console, a Workspace Admin creates a key on the <strong>API keys</strong> page with a name and, optionally, an expiry. The key is shown once.",
+  "cn": "在控制台中，Workspace Admin 在 <strong>API keys</strong> 页面创建密钥，设置名称和可选的过期时间。密钥只显示一次。"
+ },
+ {
+  "s": "A key acts as its workspace’s <strong>Workspace Admin</strong>, whoever created it, until it is revoked or expires. It reaches every repository and pentest profile in that workspace, for the products your organization has, and nothing in another workspace. There is no narrower key, and nothing to tick: one key runs scans and pentests alike. A repository or profile added later is in scope automatically, so the key never needs reissuing.",
+  "cn": "无论由谁创建，密钥在被撤销或过期前都等同于其工作区的 <strong>Workspace Admin</strong>。对于你组织拥有的产品，它能触达该工作区内的每个仓库和每个渗透测试 Profile，且触达不了其他工作区的任何内容。没有更窄权限的密钥，也没有可勾选的选项：一把密钥既能跑扫描也能跑渗透测试。之后新增的仓库或 Profile 会自动纳入其范围，因此密钥无需重新签发。"
+ },
+ {
+  "s": "<strong>This is your own organization’s host</strong>: the address your console is on, e.g. ",
+  "cn": "<strong>这是你自己组织的主机</strong>：即你的控制台所在地址，例如 "
+ },
+ {
+  "s": ", not the login host you sign in through. The hostname routes the request to your region, so a key is only accepted on its own host.",
+  "cn": "，而不是你登录时所用的登录主机。主机名会把请求路由到你的区域，因此密钥只在它所属的主机上被接受。"
+ },
+ {
+  "s": "For switching between environments on a workstation. Stored in ",
+  "cn": "用于在工作站上切换不同环境。存储在 "
+ },
+ {
+  "s": "Precedence: ",
+  "cn": "优先级："
+ },
+ {
+  "s": " → the ",
+  "cn": " → "
+ },
+ {
+  "s": " field in ",
+  "cn": " 字段位于 "
+ },
+ {
+  "s": ". <strong>In CI, skip contexts</strong> and use the environment variables.",
+  "cn": "。<strong>在 CI 中请跳过 contexts</strong>，直接使用环境变量。"
+ },
+ {
+  "s": "Make ",
+  "cn": "把 "
+ },
+ {
+  "s": " the first step of any CI job. It turns a bad secret into one readable line instead of a 403 three steps later.",
+  "cn": " 设为任何 CI 任务的第一步。它能把一个坏密钥变成一行可读的报错，而不是三步之后的 403。"
+ },
+ {
+  "s": "Key off these, not on stdout.",
+  "cn": "请依据这些退出码做判断，不要去解析 stdout。"
+ },
+ {
+  "s": "success, or gate passed (including warn-only)",
+  "cn": "成功，或门禁通过（含仅警告）"
+ },
+ {
+  "s": "<strong>gate failed</strong>, the primary CI failure signal",
+  "cn": "<strong>门禁失败</strong>，CI 失败的首要信号"
+ },
+ {
+  "s": "error: bad flags, auth, network, a 5xx, repository not resolved, invalid input",
+  "cn": "错误：标志错误、认证失败、网络问题、5xx、仓库未能解析、输入无效"
+ },
+ {
+  "s": "cancelled mid-run",
+  "cn": "运行中途被取消"
+ },
+ {
+  "s": "<strong>gave up waiting for a verdict</strong>: the queue or run budget elapsed (see <a href=\"#scans\">Scans</a>)",
+  "cn": "<strong>等待判定超时放弃</strong>：队列或运行预算已耗尽（参见 <a href=\"#scans\">扫描</a>）"
+ },
+ {
+  "s": "Only ",
+  "cn": "只有 "
+ },
+ {
+  "s": " means your code has a problem. ",
+  "cn": " 表示你的代码有问题。"
+ },
+ {
+  "s": " means the tool or the environment does. ",
+  "cn": " 表示工具或环境出了问题。"
+ },
+ {
+  "s": " means Keygraph never reached a verdict in the time allowed, distinct from ",
+  "cn": " 表示 Keygraph 在允许的时间内未能得出判定，与 "
+ },
+ {
+  "s": " so you can tell “we stopped waiting” from “the scan broke.”",
+  "cn": " 有所区别，这样你就能分清“是我们不再等了”还是“扫描坏了”。"
+ },
+ {
+  "s": "full name, e.g. ",
+  "cn": "完整名称，例如 "
+ },
+ {
+  "s": ", resolved server-side",
+  "cn": "，在服务端解析"
+ },
+ {
+  "s": "the UUID, if you have it; skips a round trip",
+  "cn": "如果手头有 UUID 就填它；可省去一次往返"
+ },
+ {
+  "s": "<strong>exactly one</strong>: ",
+  "cn": "<strong>只能填一个</strong>："
+ },
+ {
+  "s": " (default) or ",
+  "cn": "（默认）或 "
+ },
+ {
+  "s": "leave out (see below)",
+  "cn": "留空不填（见下文）"
+ },
+ {
+  "s": "auto-detected in CI",
+  "cn": "在 CI 中自动检测"
+ },
+ {
+  "s": "<strong>literal directory prefixes, not globs</strong>",
+  "cn": "<strong>字面目录前缀，不是通配符模式</strong>"
+ },
+ {
+  "s": "scope to named parts of a monorepo (see <a href=\"#monorepos-boundaries\">Monorepos</a>)",
+  "cn": "限定到 monorepo 中具名的一部分（参见 <a href=\"#monorepos-boundaries\">Monorepo</a>）"
+ },
+ {
+  "s": ". Deep runs 10+ hours and is not offered on every deployment",
+  "cn": "。deep 要跑 10 小时以上，且并非所有部署都提供"
+ },
+ {
+  "s": "which AI models to use; omit for the organization default",
+  "cn": "使用哪些 AI 模型；省略则用组织默认值"
+ },
+ {
+  "s": "max wait once the scan is <strong>running</strong> (default ",
+  "cn": "扫描进入 <strong>running</strong> 后的最长等待（默认 "
+ },
+ {
+  "s": "); does not count queue time",
+  "cn": "）；不含排队时间"
+ },
+ {
+  "s": "max wait while <strong>queued</strong> behind the repo’s other scans (default ",
+  "cn": "在同仓库其他扫描后面处于 <strong>queued</strong> 状态时的最长等待（默认 "
+ },
+ {
+  "s": " = wait as long as the line takes)",
+  "cn": " = 队伍排多久就等多久）"
+ },
+ {
+  "s": "on timeout, cancel the scan this command started so it stops holding the queue (default on)",
+  "cn": "超时后，取消本命令启动的那次扫描，让它不再占着队列（默认开启）"
+ },
+ {
+  "s": "trigger and exit immediately; gate in a later step",
+  "cn": "触发后立即退出；在后续步骤里做门禁判断"
+ },
+ {
+  "s": "how often to poll while waiting (default ",
+  "cn": "等待期间轮询的间隔(默认 "
+ },
+ {
+  "s": "after completion, write each run’s artifact into this directory",
+  "cn": "扫描完成后，把每次运行的产物写入该目录"
+ },
+ {
+  "s": "<strong>One scan type per launch.</strong> SAST and SCA cannot share one. A repository needing both is two invocations: run them as a CI matrix.",
+  "cn": "<strong>每次启动只能跑一种扫描类型。</strong>SAST 与 SCA 不能共用一次扫描。两类都需要的仓库要分两次调用：用 CI matrix 跑。"
+ },
+ {
+  "s": "<strong>Leave out ",
+  "cn": "<strong>不要传 "
+ },
+ {
+  "s": ".</strong> <strong>One SAST scan covers every language in the repository</strong>, and the server ignores the flag.",
+  "cn": "。</strong><strong>一次 SAST 扫描会覆盖仓库中的所有语言</strong>，服务器会忽略这个标志。"
+ },
+ {
+  "s": " is prefix matching, not globbing.</strong> ",
+  "cn": " 是前缀匹配，不是通配符匹配。</strong>"
+ },
+ {
+  "s": " excludes ",
+  "cn": " 会排除 "
+ },
+ {
+  "s": " but <strong>not</strong> ",
+  "cn": "，但 <strong>不会</strong>排除 "
+ },
+ {
+  "s": ". Name every tree in full.",
+  "cn": "。每个目录树都要写全名。"
+ },
+ {
+  "s": "<strong>Scans of one repository run one at a time.</strong> A second scan for the same repository is <strong>queued</strong>, not refused. Queue time and run time have separate budgets: ",
+  "cn": "<strong>同一仓库的扫描一次只跑一个。</strong>同一仓库的第二次扫描会被 <strong>排队</strong>，而不是被拒绝。排队时间与运行时间各有独立预算："
+ },
+ {
+  "s": " bounds the wait in line (default ",
+  "cn": " 限定排队等待的时长（默认 "
+ },
+ {
+  "s": " = wait, so a busy repository still gets a verdict), and ",
+  "cn": " = 一直等，繁忙的仓库也终会拿到判定），而 "
+ },
+ {
+  "s": " bounds the run once it starts. If either elapses the command exits <strong>4</strong> (not 2), says whether it was still queued or still running, and cancels the scan it started. Triggering a new scan for a branch <strong>supersedes</strong> the repository’s older queued or running scans of the same type on that branch, so a burst of pushes leaves only the latest in the queue.",
+  "cn": " 限定开始运行后的时长。任一预算耗尽，命令就以 <strong>4</strong>（而不是 2）退出，并说明当时是在排队还是在运行，同时取消它启动的那次扫描。为某分支触发新扫描会 <strong>顶替</strong> 该仓库在该分支上同类型的较旧排队或运行中的扫描，因此一波密集推送后队列里只剩最新的一次。"
+ },
+ {
+  "s": " defaults to the run’s native format (SARIF for SAST, CycloneDX for SCA) and writes to stdout unless ",
+  "cn": " 默认使用该运行的原生格式（SAST 为 SARIF、SCA 为 CycloneDX），未指定 "
+ },
+ {
+  "s": " is given.",
+  "cn": " 时写到 stdout。"
+ },
+ {
+  "s": " waits for the scan to finish and returns the policy verdict, even when other scans on the same repository are ahead of it in the queue, so you can gate inline:",
+  "cn": " 会等待扫描完成并返回策略判定，即使同一仓库的其他扫描在队列里排在它前面也是如此，因此你可以就地设门禁："
+ },
+ {
+  "s": "For a very long scan, or to avoid holding a CI runner while it waits, trigger without waiting and gate in a later job or stage:",
+  "cn": "对于特别长的扫描，或者为避免让 CI 执行器干等，可以不等待直接触发，然后在后续的 job 或 stage 里设门禁："
+ },
+ {
+  "s": " is read-only and always exits 0. Scans run on your organization’s own worker, not the CI runner.",
+  "cn": " 是只读的，且总是以 0 退出。扫描运行在你组织自己的 worker 上，而不是 CI 执行器上。"
+ },
+ {
+  "s": "free text",
+  "cn": "自由文本"
+ },
+ {
+  "s": "matches title, rule id, file path, repository, canonical id, package name",
+  "cn": "匹配标题、规则 ID、文件路径、仓库、规范 ID、包名"
+ },
+ {
+  "s": "Paging: ",
+  "cn": "分页："
+ },
+ {
+  "s": " (1 to 200, default 50) with ",
+  "cn": "（1 到 200，默认 50）配合 "
+ },
+ {
+  "s": " to walk to the end and emit one document. ",
+  "cn": " 来走到末尾并输出一份文档。"
+ },
+ {
+  "s": " are mutually exclusive.",
+  "cn": " 互斥，不能同时使用。"
+ },
+ {
+  "s": "A boundary is a named slice of a repository (a service, an app, a library), so a scan analyses one coherent unit instead of the whole tree. <strong>Boundaries are authored in the console.</strong> The CLI reads them and scopes scans to them.",
+  "cn": "边界是仓库的一个具名切片（一个服务、一个应用、一个库），这样扫描分析的就是一个内聚的单元，而不是整棵目录树。<strong>边界在控制台中创建。</strong>CLI 读取它们并把扫描限定到其范围。"
+ },
+ {
+  "s": "<strong>A boundary-scoped scan carries no exclusions.</strong> ",
+  "cn": "<strong>按边界限定的扫描不携带任何排除项。</strong>"
+ },
+ {
+  "s": " is superseded when boundaries are selected, because a boundary set already states its own paths. Generated code must be excluded by not listing it in the boundary.",
+  "cn": " 在选择了边界时会被顶替，因为边界集本身已经声明了自己的路径。要排除生成的代码，就不要把它列进边界。"
+ },
+ {
+  "s": "<strong>A branch with no authored set returns an error</strong>; an unknown boundary id is named back to you.",
+  "cn": "<strong>分支上没有已创建的边界集时会返回错误</strong>；如果边界 ID 不存在，错误里会告诉你是哪个。"
+ },
+ {
+  "s": "<strong>Paths are validated against the real tree only at scan time.</strong> The editor catches syntax and unsafe paths; “this path matches nothing” is only discoverable by running a scan. Run a cheap one after authoring.",
+  "cn": "<strong>路径只有在扫描时才会对照真实目录树校验。</strong>编辑器能查出语法错误和不安全路径；“这个路径什么都匹配不到”只有跑一次扫描才能发现。创建完边界后先跑一次便宜的扫描。"
+ },
+ {
+  "s": "An AI pentest drives a live target. Everything about <strong>how</strong> lives in a server-stored <strong>profile</strong>; the run just names it.",
+  "cn": "AI 渗透测试驱动的是一个真实目标。所有关于<strong>怎么做</strong>的配置都保存在服务端存储的 <strong>profile</strong> 中；运行时只需给出它的名字。"
+ },
+ {
+  "s": "name (resolved server-side) or UUID",
+  "cn": "名称（服务端解析）或 UUID"
+ },
+ {
+  "s": " (source-linked) or ",
+  "cn": "（关联源码）或 "
+ },
+ {
+  "s": " (target only), <strong>required</strong>",
+  "cn": "（仅目标），<strong>必填</strong>"
+ },
+ {
+  "s": "whitebox runs are enriched with SAST findings by default (see below). ",
+  "cn": "whitebox 运行默认用 SAST 发现项增强（见下文）。"
+ },
+ {
+  "s": " turns it off",
+  "cn": " 可将其关闭"
+ },
+ {
+  "s": "omit to use the profile’s setting. A profile that disables exploitation cannot be widened here",
+  "cn": "省略则用 profile 里的设置。禁用了漏洞利用的 profile 不能在这里放宽"
+ },
+ {
+  "s": "omit: whitebox uses the profile’s first credential, blackbox its first four",
+  "cn": "省略：whitebox 用 profile 的第一个凭据，blackbox 用前四个"
+ },
+ {
+  "s": "omit: the server resolves your active LLM integration",
+  "cn": "省略：服务器会解析你当前启用的 LLM 集成"
+ },
+ {
+  "s": "omit for the organization default",
+  "cn": "省略则用组织默认值"
+ },
+ {
+  "s": "trigger and exit",
+  "cn": "触发后即退出"
+ },
+ {
+  "s": "max wait once the pentest is <strong>running</strong> (default ",
+  "cn": "渗透测试进入 <strong>running</strong> 后的最长等待（默认 "
+ },
+ {
+  "s": "max wait while <strong>queued</strong> behind other runs of the same target (default ",
+  "cn": "在同一目标的其他运行后面处于 <strong>queued</strong> 状态时的最长等待（默认 "
+ },
+ {
+  "s": "on timeout, cancel the pentest this command started (default on). Set ",
+  "cn": "超时后取消本命令启动的那次渗透测试（默认开启）。传 "
+ },
+ {
+  "s": " to leave it running and check it later with ",
+  "cn": " 让它继续运行，稍后再用 "
+ },
+ {
+  "s": " only narrow authorization. The repositories a whitebox run scans come from the profile.",
+  "cn": " 只会收窄授权范围。whitebox 运行要扫描的仓库来自 profile。"
+ },
+ {
+  "s": "A whitebox pentest is enriched with SAST findings, as one started in the console is. The server reuses SAST scans finished at each repository’s branch head, starts a scan for whatever has none, and starts the pentest once they finish, so the findings always match the commit under test. If such a scan doesn’t complete with usable results, the pentest fails. An organization without SAST runs the pentest without enrichment.",
+  "cn": "whitebox 渗透测试会用 SAST 发现项增强，和在控制台里启动的一样。服务器会复用已在各仓库分支顶端完成的 SAST 扫描，为没有的启动新扫描，等它们完成后再启动渗透测试，因此发现项总是与被测提交一致。如果这类扫描没能以可用结果完成，渗透测试就失败。没有 SAST 的组织会不带增强地运行渗透测试。"
+ },
+ {
+  "s": "Each new scan spends one from your concurrency limit and lengthens the run. Scans run at ",
+  "cn": "每个新扫描都会占用一个并发额度并拉长运行时间。扫描默认以 "
+ },
+ {
+  "s": " depth unless you pass ",
+  "cn": " 深度运行，除非你传 "
+ },
+ {
+  "s": " (10+ hours; the command then detaches unless ",
+  "cn": "（10 小时以上；此时命令会转为后台运行，除非设置 "
+ },
+ {
+  "s": " is set).",
+  "cn": "）。"
+ },
+ {
+  "s": " turns enrichment off.",
+  "cn": " 会关闭增强。"
+ },
+ {
+  "s": " uses only scans that have already finished at the branch head, with the profile’s boundary selection. A pentest started before its pipeline’s own scan finishes usually gets none, and an empty selection is not an error.",
+  "cn": " 只会使用已在分支顶端完成的扫描，并沿用 profile 的边界选择。若渗透测试在其流水线自己的扫描完成之前启动，通常拿不到任何增强；选择为空也不是错误。"
+ },
+ {
+  "s": "<strong>Creating a profile needs ",
+  "cn": "<strong>创建 profile 需要 "
+ },
+ {
+  "s": "</strong>: at least one group granted the profile, each already granted every repository it tests. Open the group on the console’s <strong>Groups</strong> page and copy its ID from the last part of the URL. Updates ignore ",
+  "cn": "</strong>：至少一个被授予该 profile 的群组，且每个群组要已被授予它所测试的每个仓库。在控制台的 <strong>Groups</strong> 页面打开该群组，从 URL 的最后一段复制其 ID。更新会忽略 "
+ },
+ {
+  "s": "<strong>An update replaces what the file sets.</strong> What the file leaves out is reset, except these, which keep their saved values as an edit in the console does: ",
+  "cn": "<strong>更新会替换文件里设置的内容。</strong>文件里没写的会被重置，但以下几项除外——它们像在控制台里编辑一样保留已保存的值："
+ },
+ {
+  "s": ", the OpenAPI spec uploaded in the console, and each repository’s branch and boundary selection unless the file lists ",
+  "cn": "，以及控制台里上传的 OpenAPI 规范，还有每个仓库的分支与边界选择——除非文件在 "
+ },
+ {
+  "s": " with them.",
+  "cn": " 里把它们列了出来。"
+ },
+ {
+  "s": "Secrets use ",
+  "cn": "敏感信息用 "
+ },
+ {
+  "s": " references interpolated at apply time; an unset variable is a hard error, never a silent empty, so the file is safe to commit. ",
+  "cn": " 引用，在应用配置时插值；变量未设置就是硬错误，绝不会静默变成空值，因此该文件可以放心提交。"
+ },
+ {
+  "s": " don’t take ",
+  "cn": " 不接受 "
+ },
+ {
+  "s": ": put such a value in ",
+  "cn": "：把这类值放进 "
+ },
+ {
+  "s": " and use it in a step as ",
+  "cn": "，并在步骤里以 "
+ },
+ {
+  "s": "Placeholders substituted into ",
+  "cn": "可替换进 "
+ },
+ {
+  "s": " for magic-link and email-OTP flows, and the key of any ",
+  "cn": "（用于魔法链接与邮件 OTP 流程），以及任意 "
+ },
+ {
+  "s": " entry.",
+  "cn": " 条目的键名。"
+ },
+ {
+  "s": "<strong>Field limits</strong> (exceeding one returns an error):",
+  "cn": "<strong>字段上限</strong>（超出任一项都会报错）："
+ },
+ {
+  "s": "rule ",
+  "cn": "规则 "
+ },
+ {
+  "s": "10 steps, 256 each",
+  "cn": "10 个步骤，每个 256 字符"
+ },
+ {
+  "s": "rules per list",
+  "cn": "每个列表的规则数"
+ },
+ {
+  "s": "custom headers",
+  "cn": "自定义请求头"
+ },
+ {
+  "s": "header value",
+  "cn": "请求头值"
+ },
+ {
+  "s": "<strong>Verify the target domain.</strong> On the console’s <strong>Domains</strong> page, add the domain, create the ",
+  "cn": "<strong>验证目标域名。</strong>在控制台的 <strong>Domains</strong> 页面添加域名，按它给出的内容创建 "
+ },
+ {
+  "s": " TXT record it gives you, then verify. A profile whose target is on an unverified domain is rejected.",
+  "cn": " 这条 TXT 记录，然后验证。目标位于未验证域名上的 profile 会被拒绝。"
+ },
+ {
+  "s": "<strong>Run Test 登录 from the console.</strong> The login flow is the most fragile part of a pentest; verifying it takes seconds and saves a failed run.",
+  "cn": "<strong>先在控制台运行一次 “Test login”。</strong>登录流程是渗透测试中最脆弱的部分；花几秒验证它能省掉一次失败的运行。"
+ },
+ {
+  "s": "<strong>TOTP secrets are base32.</strong> Paste only the secret, <strong>not</strong> the whole ",
+  "cn": "<strong>TOTP 密钥是 base32 编码。</strong>只粘贴密钥本身，<strong>不要</strong>粘贴整条 "
+ },
+ {
+  "s": " URL.",
+  "cn": " URL。"
+ },
+ {
+  "s": "<strong>Use a dedicated account</strong>, not a person’s. The agent drives 2FA every run and acts as whoever it signs in as.",
+  "cn": "<strong>使用专用账号</strong>，不要用个人的。agent 每次运行都要过 2FA，并以它登录的身份行事。"
+ },
+ {
+  "s": "Commit the settings identical across every run. The CLI walks up from the working directory to the repository root looking for ",
+  "cn": "把每次运行都相同的设置提交进仓库。CLI 会从工作目录向上走到仓库根目录，寻找 "
+ },
+ {
+  "s": "<strong>Precedence:</strong> explicit flag → ",
+  "cn": "<strong>优先级：</strong>显式标志 → "
+ },
+ {
+  "s": " → CI auto-detection → built-in default. Point elsewhere with ",
+  "cn": " → CI 自动检测 → 内置默认值。可用 "
+ },
+ {
+  "s": ", or disable the search with ",
+  "cn": "，或用 "
+ },
+ {
+  "s": "<strong>Set up CI</strong> is a per-item action in the console, so it generates a snippet already filled in for that repository or profile.",
+  "cn": "<strong>Set up CI</strong> 是控制台里针对每个条目的操作，因此它生成的代码片段已针对该仓库或 profile 填好内容。"
+ },
+ {
+  "s": "<strong>For a repository</strong>: open the <strong>Repositories</strong> list (under AppSec), find your repository, and choose <strong>Set up CI</strong> from its row (the row’s actions menu / ”⋯”). Under <strong>Run</strong>, tick what the workflow runs: <strong>SAST</strong>, <strong>SCA</strong> and, for GitHub Actions and GitLab CI, optionally <strong>Pentest</strong> with one of the profiles that test this repository. At least one scan always runs.",
+  "cn": "<strong>对于仓库</strong>：打开 <strong>Repositories</strong> 列表（在 AppSec 下），找到你的仓库，在其行上选择 <strong>Set up CI</strong>（该行的操作菜单 / ”⋯”）。在 <strong>Run</strong> 下勾选工作流要运行的内容：<strong>SAST</strong>、<strong>SCA</strong>，以及（对 GitHub Actions 与 GitLab CI）可选的 <strong>Pentest</strong>——从测试该仓库的那些 profile 中选一个。至少会有一种扫描运行。"
+ },
+ {
+  "s": "<strong>For a pentest on its own</strong>: open the <strong>Pentest Profiles</strong> list, find your profile, and choose <strong>Set up CI</strong> from its row.",
+  "cn": "<strong>对于单独的渗透测试</strong>：打开 <strong>Pentest Profiles</strong> 列表，找到你的 profile，在其行上选择 <strong>Set up CI</strong>。"
+ },
+ {
+  "s": "If you don’t see the action, your role doesn’t include it. Ask a Workspace Admin.",
+  "cn": "如果你看不到该操作，说明你的角色不包含它。请找 Workspace Admin。"
+ },
+ {
+  "s": "The dialog generates a ready-to-paste snippet for your provider and platform, with the download URL, the run command (already carrying that repository’s or profile’s id), and the names of the ",
+  "cn": "该对话框会为你的提供方和平台生成一个可直接粘贴的代码片段，内含下载地址、运行命令（已带上该仓库或 profile 的 id），以及要添加的 "
+ },
+ {
+  "s": " secrets to add. The CLI auto-detects its CI environment and fills in repository, branch and commit from the provider’s own variables. Supported providers: <strong>GitHub Actions, GitLab CI, Bitbucket Pipelines, CircleCI, Buildkite, Azure DevOps, AWS CodeBuild, Jenkins, Drone CI / Woodpecker, Travis CI, TeamCity</strong>, and a generic shell script for any other runner. ",
+  "cn": " 密钥名称。CLI 会自动检测其所在的 CI 环境，并从提供方自己的变量中填入仓库、分支和提交。支持的提供方：<strong>GitHub Actions, GitLab CI, Bitbucket Pipelines, CircleCI, Buildkite, Azure DevOps, AWS CodeBuild, Jenkins, Drone CI / Woodpecker, Travis CI, TeamCity</strong>，以及对任何其他执行器通用的 shell 脚本。"
+ },
+ {
+  "s": " prints what it detected.",
+  "cn": " 会打印它检测到的内容。"
+ },
+ {
+  "s": "The CLI reads the branch and commit from your CI provider’s environment, so the <strong>same ",
+  "cn": "CLI 从你的 CI 提供方的环境中读取分支和提交，因此<strong>同一条 "
+ },
+ {
+  "s": " command</strong> scans whatever the triggering event points at. You decide when it runs in your pipeline config, not in the command.",
+  "cn": " 命令</strong>扫描的总是触发事件所指向的内容。扫描何时运行由你在流水线配置里决定，而不是在命令里。"
+ },
+ {
+  "s": "<strong>On a pull request</strong>: scan every PR when it opens and on each new push to it, and gate the merge on the verdict. This is the usual setup for catching issues before merge.",
+  "cn": "<strong>在拉取请求上</strong>：每个 PR 在创建时以及每次有新推送时都扫描，并用判定结果为合并设门禁。这是在合并前拦住问题的常见配置。"
+ },
+ {
+  "s": "<strong>On a commit / push</strong>: scan commits as they land on a branch (for example, the default branch after a merge).",
+  "cn": "<strong>在提交 / 推送上</strong>：提交落到一个分支时就扫描（例如合并后落到默认分支上的提交）。"
+ },
+ {
+  "s": "<strong>Both</strong> is common: PRs get gated, and the default branch is re-scanned after merge. <strong>Narrow ",
+  "cn": "<strong>两者都配</strong>很常见：PR 有门禁把关，默认分支在合并后重新扫描。<strong>把 "
+ },
+ {
+  "s": " to the default branch</strong> (",
+  "cn": " 收窄到默认分支</strong>（"
+ },
+ {
+  "s": ") so a push to a PR branch isn’t scanned twice, once for the push and once for the pull request. Pair it with a concurrency group (see the recipe below) so a newer push cancels the superseded run.",
+  "cn": "），这样推送到 PR 分支的提交就不会被扫描两次——一次因推送，一次因拉取请求。再配一个并发组（见下文配方），让较新的推送取消被顶替的运行。"
+ },
+ {
+  "s": "<strong>On a schedule</strong>: a nightly or weekly scan of the branch head. GitHub: ",
+  "cn": "<strong>定时运行</strong>：对分支顶端做每晚或每周扫描。GitHub："
+ },
+ {
+  "s": "; GitLab: ",
+  "cn": "；GitLab："
+ },
+ {
+  "s": ". Pentests are usually run this way, on their own schedule (see <a href=\"#pentests\">Pentests</a>).",
+  "cn": "。渗透测试通常就这样跑，用自己单独的定时（参见 <a href=\"#pentests\">渗透测试</a>）。"
+ },
+ {
+  "s": "<strong>Manually</strong>: ",
+  "cn": "<strong>手动触发</strong>："
+ },
+ {
+  "s": " (GitHub) or a “Run pipeline” button (GitLab/Bitbucket) for an on-demand scan.",
+  "cn": "（GitHub）或 “Run pipeline” 按钮（GitLab/Bitbucket），用于按需扫描。"
+ },
+ {
+  "s": "<strong>Override explicitly</strong>: to scan a specific commit from a script, pass ",
+  "cn": "<strong>显式覆盖</strong>：要在脚本里扫描特定提交，传 "
+ },
+ {
+  "s": "; these win over whatever the CI environment reports.",
+  "cn": "；它们优先于 CI 环境报告的任何值。"
+ },
+ {
+  "s": " (the default) emits a table on a terminal and <strong>JSON when piped</strong>, so ",
+  "cn": "（默认）在终端上输出表格，在管道中则输出 <strong>JSON</strong>，因此 "
+ },
+ {
+  "s": " works without flags. Pass ",
+  "cn": " 不加标志就能用。在 CI 中还是显式传 "
+ },
+ {
+  "s": " explicitly in CI anyway: it documents intent. ",
+  "cn": " 为好：明确表达意图。"
+ },
+ {
+  "s": " are also available for list commands.",
+  "cn": " 也可用于列表类命令。"
+ },
+ {
+  "s": "SAST, SCA and a pentest, as the Set up CI dialog generates them with all three ticked:",
+  "cn": "SAST、SCA 和一个渗透测试——即 Set up CI 对话框在三项全勾时生成的内容："
+ },
+ {
+  "s": "<strong>Configure once:</strong> the secrets ",
+  "cn": "<strong>只需配置一次：</strong>密钥 "
+ },
+ {
+  "s": ". The recipe uses ",
+  "cn": "。本配方使用 "
+ },
+ {
+  "s": ", which the dialog fills in for you; ",
+  "cn": "，对话框会替你填好；"
+ },
+ {
+  "s": " work too if you’d rather use names.",
+  "cn": " 也行，如果你更想用名称。"
+ },
+ {
+  "s": "<strong>One job per scan type.</strong> SAST and SCA can’t share a scan, so the matrix runs one job each; each is its own check on the pull request, and ",
+  "cn": "<strong>每种扫描类型一个 job。</strong>SAST 与 SCA 无法共用一次扫描，所以 matrix 每个 job 跑一种；每个在拉取请求上都是独立的检查项，而 "
+ },
+ {
+  "s": " keeps a failed gate from cancelling the other. Drop ",
+  "cn": " 能避免一个门禁失败取消另一个。从 matrix 里去掉 "
+ },
+ {
+  "s": " (or ",
+  "cn": "（或 "
+ },
+ {
+  "s": ") from the matrix to run only one.",
+  "cn": "）就只跑一种。"
+ },
+ {
+  "s": "<strong>The pentest runs nightly and when started by hand</strong> (Actions → Run workflow), after that run’s scans finish whatever their verdict. It runs neither per push nor per pull request: it attacks the deployed app for hours, and a whitebox pentest holds the repository while it runs, so your pull requests’ scans would wait behind it. Running after the scans, it reuses the SAST scan the run just finished when the profile scans the same code. Change the ",
+  "cn": "<strong>渗透测试在每晚和手动启动时运行</strong>（Actions → Run workflow），在那次运行的扫描全部结束后再跑，无论判定结果如何。它既不随推送也不随拉取请求运行：它会连续数小时攻击已部署的应用，而 whitebox 渗透测试运行期间会占住仓库，你拉取请求的扫描只能排在它后面。由于在扫描之后运行，当 profile 扫的是同一份代码时，它会复用该运行刚完成的 SAST 扫描。修改 "
+ },
+ {
+  "s": " to move it, or delete the ",
+  "cn": " 可调整时间；不想要的话，删除 "
+ },
+ {
+  "s": " job if you don’t want one.",
+  "cn": " job 即可。"
+ },
+ {
+  "s": "<strong>Nightly and hand-started runs are never cancelled</strong> by a newer push, so a pentest in progress always finishes. The job waits up to 5 hours (",
+  "cn": "<strong>夜间运行和手动启动的运行永远不会被较新的推送取消</strong>，进行中的渗透测试总能跑完。该 job 最多等 5 小时（"
+ },
+ {
+  "s": ", inside GitHub’s 6-hour job limit); a job that stops waiting leaves the pentest to finish in Keygraph (",
+  "cn": "，在 GitHub 的 6 小时 job 上限之内)；停止等待的 job 会把渗透测试留给 Keygraph 完成 ("
+ },
+ {
+  "s": "Concurrent pull requests on one repository queue behind one another and each get their own verdict; the concurrency group cancels a superseded run when a new commit lands on the same branch.",
+  "cn": "同一仓库上的并发拉取请求会彼此排队，各自拿到自己的判定；当同一分支上有新提交落地时，并发组会取消被顶替的运行。"
+ },
+ {
+  "s": " as a masked, protected CI/CD variable, and ",
+  "cn": " 设为 masked、受保护的 CI/CD 变量，把 "
+ },
+ {
+  "s": " as a variable. As on GitHub, each scan type is its own job. The pentest runs in scheduled pipelines and ones started by hand: add a schedule under <strong>Build → Pipeline schedules</strong>.",
+  "cn": " 设为普通变量。与 GitHub 一样，每种扫描类型都是独立的 job。渗透测试在定时流水线和手动启动的流水线中运行：在 <strong>Build → Pipeline schedules</strong> 下添加一条定时。"
+ },
+ {
+  "s": "For the other providers the dialog runs the scans one after another in a single step, carries on past a failed gate so every verdict is printed, and fails the step at the end with the last failure’s exit code. Their repository workflows don’t include a pentest: set one up from the profile’s own <strong>Set up CI</strong>, in a pipeline you run on a schedule, for the reasons above.",
+  "cn": "对其他提供方，对话框会在单个步骤里依次运行各扫描，遇到门禁失败也继续跑完以便打印每个判定，最后以上一次失败的退出码让该步骤失败。它们的仓库工作流不含渗透测试：出于上述原因，请从 profile 自己的 <strong>Set up CI</strong> 设置一个，放进你按定时运行的流水线里。"
+ },
+ {
+  "s": "Run pentests on a <strong>schedule, apart from your pull request scans</strong>. A pentest claims its target host for the whole run, so two against the same host cannot overlap, and a whitebox pentest holds its repositories while it runs, so scans of them queue behind it.",
+  "cn": "把渗透测试放在与拉取请求扫描<strong>分开的定时上运行</strong>。渗透测试在整个运行期间会占住其目标主机，因此针对同一主机的两个渗透测试无法重叠；whitebox 渗透测试运行期间还会占住它的仓库，这些仓库的扫描只能排在它后面。"
+ },
+ {
+  "s": "path to ",
+  "cn": "指向 "
+ },
+ {
+  "s": " disables the search",
+  "cn": " 表示禁用查找"
+ },
+ {
+  "s": "per-request, default ",
+  "cn": "按请求计，默认 "
+ },
+ {
+  "s": "; long-running commands override internally",
+  "cn": "；长时间运行的命令会在内部自行覆盖"
+ },
+ {
+  "s": "suppress stdout; the exit code remains the signal",
+  "cn": "抑制 stdout 输出；退出码仍是信号"
+ },
+ {
+  "s": "request/response trace to stderr",
+  "cn": "请求/响应追踪输出到 stderr"
+ },
+ {
+  "s": "A routing profile chooses which AI models serve each feature size. An organization admin manages them in the console; the CLI lists them so you can pass an id to ",
+  "cn": "路由 Profile 决定每种功能规模由哪些 AI 模型服务。组织管理员在控制台中管理它们；CLI 会列出它们，方便你把 id 传给 "
+ },
+ {
+  "s": "Every non-2xx response carries the same envelope:",
+  "cn": "每个非 2xx 响应都携带相同的信封结构："
+ },
+ {
+  "s": " is a stable code to branch on; ",
+  "cn": " 是可用于分支判断的稳定代码；"
+ },
+ {
+  "s": " is safe-for-clients text. The CLI prints the message with the code and HTTP status in parentheses.",
+  "cn": " 是可安全展示给客户端的文本。CLI 打印消息时会附上括号里的代码与 HTTP 状态。"
+ },
+ {
+  "s": "a field failed validation",
+  "cn": "某个字段未通过校验"
+ },
+ {
+  "s": "no, fix the request",
+  "cn": "否，先修正请求"
+ },
+ {
+  "s": " must be ",
+  "cn": " 必须是 "
+ },
+ {
+  "s": " must parallel ",
+  "cn": " 的数量必须对应 "
+ },
+ {
+  "s": "no such resource, or not visible to this key",
+  "cn": "资源不存在，或对该密钥不可见"
+ },
+ {
+  "s": "no pentest profile by that name or id",
+  "cn": "该名称或 id 对应的渗透测试 profile 不存在"
+ },
+ {
+  "s": "a repository, profile or target the request needs is held by other work. <strong>Nothing was started.</strong> (Ordinary scans queue instead of returning this.)",
+  "cn": "请求所需的仓库、profile 或目标正被其他工作占用。<strong>没有启动任何东西。</strong>（普通扫描会排队而不是返回这个。）"
+ },
+ {
+  "s": "yes, when free",
+  "cn": "是，等空闲后"
+ },
+ {
+  "s": "the full name matches more than one integration; pass ",
+  "cn": "全名匹配到多个集成；请传 "
+ },
+ {
+  "s": "the scan already finished",
+  "cn": "该扫描已经结束"
+ },
+ {
+  "s": "too many pentests running",
+  "cn": "正在运行的渗透测试太多"
+ },
+ {
+  "s": "yes, later",
+  "cn": "是，稍后"
+ },
+ {
+  "s": "something required is missing, e.g. no boundary set on that branch",
+  "cn": "缺少必要条件，例如该分支上没有边界集"
+ },
+ {
+  "s": "the pentest target did not respond",
+  "cn": "渗透测试目标没有响应"
+ },
+ {
+  "s": "after fixing the target",
+  "cn": "修复目标之后"
+ },
+ {
+  "s": "organization concurrency limit reached",
+  "cn": "已达到组织并发上限"
+ },
+ {
+  "s": "a fault on our side",
+  "cn": "我们这边出了故障"
+ },
+ {
+  "s": "a dependency is temporarily unavailable",
+  "cn": "某个依赖暂时不可用"
+ },
+ {
+  "s": "the artifact is not ready yet",
+  "cn": "产物还没准备好"
+ },
+ {
+  "s": "yes, shortly",
+  "cn": "是，很快"
+ },
+ {
+  "s": "Rate limits: 100 requests per minute, 10 exports per minute. The CLI retries idempotent reads automatically; a write is never replayed.",
+  "cn": "速率限制：每分钟 100 个请求、每分钟 10 次导出。CLI 会自动重试幂等的读操作；写操作绝不会重放。"
+ },
+ {
+  "s": " (401)</strong>: the key is wrong, revoked, or belongs to a different Keygraph instance than the one you are pointed at. Run ",
+  "cn": "（401）</strong>：密钥错误、已被撤销，或者属于另一个 Keygraph 实例而非你当前指向的实例。运行 "
+ },
+ {
+  "s": " to see which instance, and ",
+  "cn": " 查看是哪个实例，再运行 "
+ },
+ {
+  "s": " to confirm the key is live against it.",
+  "cn": " 确认密钥在该实例上有效。"
+ },
+ {
+  "s": "<strong>The key authenticates but a command returns 403</strong>: usually your organization doesn’t have that product (for example a pentest command without AI Pentester). ",
+  "cn": "<strong>密钥认证通过但命令返回 403</strong>：通常是你组织没有那个产品（例如没有 AI Pentester 却运行渗透测试命令）。"
+ },
+ {
+  "s": " shows what the key can do.",
+  "cn": " 会显示这把密钥能做什么。"
+ },
+ {
+  "s": "<strong>Concurrent pull requests on one repository</strong>: scans of one repository run one at a time and queue; each gets its own verdict. If a scan gives up while waiting it exits <strong>4</strong> (not 2) and says it was still queued. Raise ",
+  "cn": "<strong>同一仓库上有并发拉取请求</strong>：同一仓库的扫描一次只跑一个并会排队；每个都拿到自己的判定。如果扫描在等待中放弃，会以 <strong>4</strong>（不是 2）退出并说明它当时仍在排队。调高 "
+ },
+ {
+  "s": ", or leave it at ",
+  "cn": "，或保持 "
+ },
+ {
+  "s": " to wait. A new push supersedes the older scan for that branch, so only the latest commit is scanned.",
+  "cn": " 不变让它一直等。新推送会顶替该分支上较旧的扫描，因此只有最新提交会被扫描。"
+ },
+ {
+  "s": "<strong>A scan gave up with exit 4</strong>: the ",
+  "cn": "<strong>扫描以退出码 4 放弃</strong>："
+ },
+ {
+  "s": " elapsed while queued, or ",
+  "cn": " 在排队中耗尽，或 "
+ },
+ {
+  "s": " elapsed while running. This is distinct from exit 2 (a broken scan). Raise the relevant budget in ",
+  "cn": " 在运行中耗尽。这与退出码 2（扫描本身坏了）不同。请在 "
+ },
+ {
+  "s": ", or use ",
+  "cn": " 里调高相应预算，或改用 "
+ },
+ {
+  "s": " and gate separately.",
+  "cn": " 并单独设门禁。"
+ },
+ {
+  "s": "<strong>A pentest’s SAST enrichment found nothing</strong>: with ",
+  "cn": "<strong>渗透测试的 SAST 增强一无所获</strong>：在 "
+ },
+ {
+  "s": ", it needs a scan finished at the same commit with the profile’s boundary selection. Leave ",
+  "cn": " 模式下，它需要一个在相同提交上完成、且带 profile 边界选择的扫描。把 "
+ },
+ {
+  "s": " at its default, ",
+  "cn": " 保持默认值 "
+ },
+ {
+  "s": ", to have the server scan what’s missing.",
+  "cn": "，让服务器补扫缺失的部分。"
+ },
+ {
+  "s": " isn’t excluding</strong>: it is prefix matching, not globs, and it is ignored entirely when ",
+  "cn": " 没有排除掉东西</strong>：它是前缀匹配而非通配符，而且在使用 "
+ },
+ {
+  "s": " is used.",
+  "cn": " 时会被完全忽略。"
+ },
+ {
+  "s": "<strong>A validation error doesn’t say which field</strong>: check the field limits in <a href=\"#profiles-as-code\">Profiles as code</a> and the flag values in <a href=\"#command-reference\">Command reference</a>. ",
+  "cn": "<strong>校验错误没说哪个字段</strong>：请在 <a href=\"#profiles-as-code\">Profile 即代码</a> 中核对字段上限，在 <a href=\"#command-reference\">命令参考</a> 中核对标志取值。 "
+ },
+ {
+  "s": " prints the request and response.",
+  "cn": " 会打印请求与响应。"
+ }
+]

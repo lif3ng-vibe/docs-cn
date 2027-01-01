@@ -1,0 +1,46 @@
+/* Only what the security scanner page needs on top of page.css. */
+.sx-finds .sx-field { height: clamp(700px, 49vw, 960px); }
+.sx-crawl, .sx-limits { padding-top: 120px; }
+.sx-crawl .sx-split { min-height: 940px; }
+.sx-limits .sx-split { min-height: 860px; }
+
+/* Sorted by proof: the three columns step as wide as the discs, so every group
+   starts under its own. --m is the page margin, --s one step. */
+.sx-proof { --m: max(24px, calc((100vw - 1200px) / 2 + 24px)); --s: min(34.9vw, calc((100vw - 276px - var(--m)) / 2)); }
+.sx-proof .sx-field { height: calc(var(--s) * 0.98 + 92px); }
+.sx-proof .sx-cols { grid-template-columns: repeat(3, var(--s)); gap: 0; width: max-content; }
+.sx-proof .sx-cols li { width: min(252px, calc(var(--s) - 24px)); }
+.sx-kind { display: block; margin: 0 0 18px -0.04em; font-family: 'neue-haas-grotesk-display', var(--sans); word-spacing: 0.07em; font-size: clamp(34px, 3.9vw, 58px); line-height: 0.98; letter-spacing: -0.045em; color: var(--kg-ink); }
+
+/* Scan by stack: the name is the link. */
+.sx-stacks .sx-list { margin-top: 80px !important; }
+.sx-stacks .sx-list li { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 32px; min-height: 0; padding: 26px 0 32px; border-top: 1px solid var(--kg-rule); align-items: start; }
+.sx-stacks .sx-list li:last-child { border-bottom: 1px solid var(--kg-rule); }
+:is(#main-content, main) .sx-stacks .sx-list h3 { font-size: clamp(24px, 2vw, 30px); line-height: 1.12; letter-spacing: -0.025em; margin-left: -0.02em; }
+.sx-stacks h3 a { color: var(--kg-ink); text-decoration: none; }
+:is(#main-content, main) .sx-stacks .sx-list p { margin-top: 0; }
+:is(#main-content, main) .sx-stacks .sx-list p + p { margin-top: 14px; }
+.sx-page .sx code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13.5px; color: var(--kg-ink); background: none; border: 0; padding: 0; }
+
+.sx-next { display: flex; flex-wrap: wrap; gap: 12px; padding-top: 32px; border-top: 1px solid var(--kg-rule); }
+
+@media (max-width: 1000px) {
+  .sx-proof { --s: calc((100vw - 24px) / 3); }
+  .sx-finds .sx-field { height: 620px; }
+  .sx-crawl .sx-split, .sx-limits .sx-split { min-height: 0; }
+  .sx-crawl .sx-art { height: 720px; }
+}
+/* Narrow: every disc stands over its own words. */
+@media (max-width: 760px) {
+  .sx-crawl, .sx-limits { padding-top: 96px; }
+  .sx-finds .sx-field { height: 470px; }
+  .sx-crawl .sx-art { height: 520px; }
+  .sx-stacks .sx-list { margin-top: 48px !important; }
+  .sx-stacks .sx-list li { padding: 24px 0 30px; gap: 18px; }
+}
+
+@media (max-width: 1000px) {
+  html #main-content .sx-proof .sx-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); width: auto; }
+  html #main-content .sx-proof .sx-cols li { width: auto; }
+  html #main-content .sx-kind { font-size: clamp(18px, 4vw, 34px); }
+}

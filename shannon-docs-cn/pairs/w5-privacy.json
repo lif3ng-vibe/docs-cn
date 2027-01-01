@@ -1,0 +1,614 @@
+[
+ {
+  "s": "content=\"Keygraph's privacy policy. How we collect, use, and protect customer and visitor data across our agentic AppSec platform and marketing site.\"",
+  "cn": "content=\"Keygraph 隐私政策：说明我们在智能体 AppSec 平台与营销网站上如何收集、使用和保护客户与访客数据。\""
+ },
+ {
+  "s": "content=\"隐私政策 | Keygraph\"",
+  "cn": "content=\"隐私政策（汉化版）| Keygraph\""
+ },
+ {
+  "s": "Last Updated: November 23, 2026 · Effective Date: May 30, 2026",
+  "cn": "最后更新：2026 年 11 月 23 日 · 生效日期：2026 年 5 月 30 日"
+ },
+ {
+  "s": "Keygraph, Inc. (\"<strong>Keygraph</strong>,\" \"<strong>we</strong>,\" \"<strong>us</strong>,\" or \"<strong>our</strong>\") provides cybersecurity, compliance, and security automation software to businesses. This 隐私政策 explains how we collect, use, disclose, and protect personal information when you:",
+  "cn": "Keygraph, Inc.（“<strong>Keygraph</strong>”、“<strong>我们</strong>”、“<strong>我方</strong>”或“<strong>我们的</strong>”）向企业客户提供网络安全、合规与安全自动化软件。当你进行以下活动时，本隐私政策说明我们如何收集、使用、披露并保护个人信息："
+ },
+ {
+  "s": "visit our websites, including <strong>keygraph.io</strong>, <strong>keygraph.app</strong>, and any other website we own or operate that links to this 隐私政策 (the \"<strong>Sites</strong>\");",
+  "cn": "访问我们的网站，包括 <strong>keygraph.io</strong>、<strong>keygraph.app</strong> 以及由我们拥有或运营并链接至本隐私政策的任何其他网站（“<strong>网站</strong>（Sites）”）；"
+ },
+ {
+  "s": "communicate with us by email, chat, phone, or web form, or attend our events, webinars, or demos;",
+  "cn": "通过电子邮件、聊天、电话或网络表单与我们联系，或参加我们的活动、网络研讨会或演示；"
+ },
+ {
+  "s": "create an account for or use our cloud-hosted software-as-a-service offering (the \"<strong>Cloud Service</strong>\"); or",
+  "cn": "为我们的云端托管软件即服务产品创建账户或使用该产品（“<strong>云服务</strong>（Cloud Service）”）；或"
+ },
+ {
+  "s": "receive marketing or transactional emails from us.",
+  "cn": "接收我们发送的营销或交易类电子邮件。"
+ },
+ {
+  "s": "We refer to the Sites, Cloud Service, and related communications collectively as the \"<strong>服务</strong>.\"",
+  "cn": "我们将网站、云服务及相关沟通统称为“<strong>服务</strong>”。"
+ },
+ {
+  "s": "This 隐私政策 describes our practices with respect to personal information we handle in our role as a controller of that information, and is written with reference to applicable U.S. federal and state privacy laws.",
+  "cn": "本隐私政策描述我们在作为该等信息控制者（controller）的角色下处理个人信息的相关做法，并参照适用的美国联邦及州隐私法律编写。"
+ },
+ {
+  "s": "<span class=\"sec-num\">1.</span> Scope and How This Policy Relates to Our Customer Agreements",
+  "cn": "<span class=\"sec-num\">1.</span> 适用范围及本政策与客户协议的关系"
+ },
+ {
+  "s": "This 隐私政策 describes how Keygraph handles personal information in its own right with respect to:",
+  "cn": "本隐私政策描述 Keygraph 就以下对象以自身名义处理个人信息的方式："
+ },
+ {
+  "s": "visitors to our Sites;",
+  "cn": "访问我们网站的用户；"
+ },
+ {
+  "s": "prospects, leads, and recipients of our marketing communications;",
+  "cn": "潜在客户、销售线索以及我们营销通讯的接收者；"
+ },
+ {
+  "s": "attendees at our events, webinars, and demos; and",
+  "cn": "参加我们活动、网络研讨会和演示的人员；以及"
+ },
+ {
+  "s": "account administrators, billing contacts, and authorized users of our customers, with respect to their account, authentication, billing, and support information.",
+  "cn": "我们客户的账户管理员、账单联系人与授权用户（涉及其账户、身份验证、账单与支持信息）。"
+ },
+ {
+  "s": "When we provide the Cloud Service to a business customer, that customer determines what personal information is uploaded to or processed in the Cloud Service tenant (\"<strong>Customer Personal Data</strong>\"). For Customer Personal Data, the customer is the controller and Keygraph acts as a processor (or, where applicable, a \"service provider\") under the applicable customer agreement and the <a href=\"https://keygraph.io/dpa\">Keygraph Data Processing Addendum</a> (the \"<strong>数据处理协议（DPA）</strong>\"), unless a separately signed data processing agreement or addendum applies. This 隐私政策 does <strong>not</strong> govern Customer Personal Data. If you are an end user of a Keygraph customer and want to exercise rights with respect to Customer Personal Data, please contact that customer; we will support them in responding to your request.",
+  "cn": "当我们向企业客户提供云服务时，由该客户决定上传到云服务租户或在其中处理哪些个人信息（“<strong>客户个人数据</strong>（Customer Personal Data）”）。就客户个人数据而言，客户是控制者，Keygraph 则依据适用的客户协议及 <a href=\"https://keygraph.io/dpa\">Keygraph 数据处理附录</a>（即“<strong>数据处理协议（DPA）</strong>”）担任处理者（processor）（或在适用时担任“服务提供者”），除非另行签署的数据处理协议或附录另有适用。本隐私政策<strong>不</strong>适用于客户个人数据。如果你是 Keygraph 客户的最终用户并希望就客户个人数据行使权利，请联系该客户；我们将协助其回应你的请求。"
+ },
+ {
+  "s": "Keygraph may act as a controller in its own right with respect to account, billing, support, and certain operational information about authorized users, administrators, and billing contacts. We may also process aggregated, de-identified, or otherwise non-identifying usage, telemetry, and security information for our own purposes of operating, securing, maintaining, and improving the Cloud Service, subject to our customer agreements and 数据处理协议（DPA） where applicable.",
+  "cn": "对于授权用户、管理员及账单联系人的账户、账单、支持及某些运营信息，Keygraph 可自行作为控制者。我们还可为运营、保护、维护和改进云服务这一自身目的，处理聚合的、去标识化或以其他方式无法识别身份的使用、遥测与安全信息，并在适用时遵守我们的客户协议及数据处理协议（DPA）。"
+ },
+ {
+  "s": "<span class=\"sec-num\">2.</span> 联系我们 Details",
+  "cn": "<span class=\"sec-num\">2.</span> 联系方式"
+ },
+ {
+  "s": "<strong>Keygraph, Inc.</strong> Mailing Address: 2261 Market Street, STE 22013, San Francisco, CA 94114, USA. Email: <strong>privacy@keygraph.io</strong>",
+  "cn": "<strong>Keygraph, Inc.</strong> 邮寄地址：2261 Market Street, STE 22013, San Francisco, CA 94114, USA。电子邮箱：<strong>privacy@keygraph.io</strong>"
+ },
+ {
+  "s": "<span class=\"sec-num\">3.</span> Personal Information We Collect",
+  "cn": "<span class=\"sec-num\">3.</span> 我们收集的个人信息"
+ },
+ {
+  "s": "We collect personal information in the following ways:",
+  "cn": "我们通过以下方式收集个人信息："
+ },
+ {
+  "s": "<span class=\"sec-num\">3.1</span> Information you provide to us",
+  "cn": "<span class=\"sec-num\">3.1</span> 你向我们提供的信息"
+ },
+ {
+  "s": "<strong>Account and contact information:</strong> name, business email address, business phone number, employer, job title, and country, when you create an account, request a demo, download content, register for an event, or contact us.",
+  "cn": "<strong>账户与联系信息：</strong>当你创建账户、申请演示、下载内容、注册活动或联系我们时提供的姓名、企业电子邮箱、企业电话、雇主、职位与国家/地区。"
+ },
+ {
+  "s": "Authentication identifiers:",
+  "cn": "身份验证标识符："
+ },
+ {
+  "s": " identifiers and metadata associated with how you sign in to the Cloud Service. Sign-in is performed exclusively via:",
+  "cn": " 与你登录云服务方式相关联的标识符与元数据。登录仅通过以下方式进行："
+ },
+ {
+  "s": "<strong>Single sign-on (SSO):</strong> Google, Microsoft, or your organization's SAML identity provider; or",
+  "cn": "<strong>单点登录（SSO）：</strong>Google、Microsoft 或你所在组织的 SAML 身份提供方；或"
+ },
+ {
+  "s": "<strong>Magic link:</strong> a one-time, time-limited sign-in link sent to your business email address.",
+  "cn": "<strong>魔法链接：</strong>发送到你企业电子邮箱的一次性、限时登录链接。"
+ },
+ {
+  "s": "We process information necessary to authenticate you (such as your email address, your SSO subject identifier, session tokens, sign-in timestamps, and IP address used to sign in).",
+  "cn": "我们处理验证你的身份所必需的信息（例如你的电子邮箱、SSO 主体标识符、会话令牌、登录时间戳以及登录时所用的 IP 地址）。"
+ },
+ {
+  "s": "<strong>Billing and commercial information:</strong> billing contact, billing address, and the last four digits of a payment card. We do <strong>not</strong> receive or store full payment card numbers; these are processed directly by our payment processor.",
+  "cn": "<strong>账单与商业信息：</strong>账单联系人、账单地址以及支付卡的最后四位数字。我们<strong>不会</strong>接收或存储完整的支付卡号；卡号由我们的支付处理方直接处理。"
+ },
+ {
+  "s": "<strong>Support communications:</strong> the content of emails, chats, support tickets, and screenshots or attachments you provide when you contact our support team. <strong>Please do not send us passwords, private keys, access tokens, secrets, government identifiers, payment card numbers, health information, or other highly sensitive information through support channels unless we specifically request it through an approved secure channel.</strong>",
+  "cn": "<strong>支持沟通：</strong>你联系我们的支持团队时提供的电子邮件、聊天、支持工单内容以及截图或附件。<strong>除非我们通过经批准的安全渠道专门要求，否则请不要通过支持渠道向我们发送密码、私钥、访问令牌、密钥凭据（secrets）、政府身份证件号码、支付卡号、健康信息或其他高度敏感的信息。</strong>"
+ },
+ {
+  "s": "<strong>Marketing preferences:</strong> subscription, unsubscribe, and consent records.",
+  "cn": "<strong>营销偏好：</strong>订阅、退订与同意记录。"
+ },
+ {
+  "s": "<span class=\"sec-num\">3.2</span> Information collected automatically",
+  "cn": "<span class=\"sec-num\">3.2</span> 自动收集的信息"
+ },
+ {
+  "s": "When you interact with the Sites or the Cloud Service, we and certain third parties automatically collect:",
+  "cn": "当你与网站或云服务交互时，我们及某些第三方会自动收集："
+ },
+ {
+  "s": "<strong>Device and connection data:</strong> IP address, browser type and version, operating system, device identifiers, language preference, and time zone.",
+  "cn": "<strong>设备与连接数据：</strong>IP 地址、浏览器类型与版本、操作系统、设备标识符、语言偏好和时区。"
+ },
+ {
+  "s": "<strong>Usage data:</strong> pages or screens viewed, links clicked, referring URL, dates and times of access, session duration, and feature interactions.",
+  "cn": "<strong>使用数据：</strong>浏览的页面或屏幕、点击的链接、来源 URL、访问日期与时间、会话时长以及功能交互情况。"
+ },
+ {
+  "s": "<strong>Cookies and similar technologies:</strong> see Section 6 (\"Cookies, Analytics, and Advertising\").",
+  "cn": "<strong>Cookie 与类似技术：</strong>见第 6 节（“Cookie、分析与广告”）。"
+ },
+ {
+  "s": "<span class=\"sec-num\">3.3</span> Information from third parties",
+  "cn": "<span class=\"sec-num\">3.3</span> 来自第三方的信息"
+ },
+ {
+  "s": "<strong>Business contact databases and B2B data enrichment providers</strong>: companies that maintain databases of business professionals and business organizations, which we use to identify and qualify potential business prospects.",
+  "cn": "<strong>商业联系人数据库与 B2B 数据增强提供方</strong>：维护商务人士与商业组织数据库的公司，我们用其识别并评估潜在商机。"
+ },
+ {
+  "s": "<strong>Referrals and shared accounts</strong>: when a colleague invites you to a Keygraph account.",
+  "cn": "<strong>推荐与共享账户</strong>：当同事邀请你加入 Keygraph 账户时。"
+ },
+ {
+  "s": "<strong>Public sources</strong>: such as company websites, public registries, and professional social media profiles.",
+  "cn": "<strong>公开来源</strong>：例如公司网站、公共登记信息以及职业社交媒体资料。"
+ },
+ {
+  "s": "We do <strong>not</strong> intentionally collect sensitive personal information through this 隐私政策. Please do not provide such information to us through the Sites or in support communications.",
+  "cn": "我们<strong>不会</strong>通过本隐私政策有意收集敏感个人信息。请不要通过网站或支持沟通向我们提供此类信息。"
+ },
+ {
+  "s": "<span class=\"sec-num\">4.</span> How We Use Personal Information",
+  "cn": "<span class=\"sec-num\">4.</span> 我们如何使用个人信息"
+ },
+ {
+  "s": "We use personal information for the following purposes:",
+  "cn": "我们将个人信息用于以下目的："
+ },
+ {
+  "s": "<strong>Operating the Sites</strong> and providing basic security (e.g., rate limiting, anti-abuse).",
+  "cn": "<strong>运营网站</strong>并提供基础安全防护（例如速率限制、反滥用）。"
+ },
+ {
+  "s": "<strong>Responding to demo requests, sales inquiries, and pre-contract communications.</strong>",
+  "cn": "<strong>回应演示请求、销售咨询与合同前沟通。</strong>"
+ },
+ {
+  "s": "<strong>Creating and administering Keygraph accounts;</strong> authenticating users; providing the Cloud Service.",
+  "cn": "<strong>创建与管理 Keygraph 账户；</strong>验证用户身份；提供云服务。"
+ },
+ {
+  "s": "<strong>Billing, invoicing, collections, and tax/accounting recordkeeping.</strong>",
+  "cn": "<strong>账单、开票、催收以及税务/会计记录留存。</strong>"
+ },
+ {
+  "s": "<strong>Customer support and troubleshooting.</strong>",
+  "cn": "<strong>客户支持与问题排查。</strong>"
+ },
+ {
+  "s": "<strong>Direct marketing</strong> of our products and services to business contacts, including newsletters, product updates, and event invitations. You may opt out at any time (see Section 8).",
+  "cn": "<strong>向商务联系人直接营销</strong>我们的产品与服务，包括新闻通讯、产品更新与活动邀请。你可随时选择退出（见第 8 节）。"
+ },
+ {
+  "s": "<strong>Advertising and remarketing</strong> on third-party platforms, including LinkedIn.",
+  "cn": "<strong>在第三方平台（包括 LinkedIn）上进行广告与再营销</strong>。"
+ },
+ {
+  "s": "<strong>Product analytics</strong>: understanding how the Sites and Cloud Service are used to improve features, fix bugs, and prioritize the roadmap.",
+  "cn": "<strong>产品分析</strong>：了解网站与云服务的使用情况，以改进功能、修复缺陷并确定路线图优先级。"
+ },
+ {
+  "s": "<strong>安全 monitoring, fraud prevention, and abuse detection.</strong>",
+  "cn": "<strong>安全监控、欺诈防范与滥用检测。</strong>"
+ },
+ {
+  "s": "<strong>Compliance with law and enforcement of our agreements;</strong> defense of legal claims.",
+  "cn": "<strong>遵守法律并执行我们的协议；</strong>抗辩法律主张。"
+ },
+ {
+  "s": "<strong>Corporate transactions</strong> (financing, M&amp;A, reorganization, or asset sale).",
+  "cn": "<strong>公司交易</strong>（融资、并购、重组或资产出售）。"
+ },
+ {
+  "s": "We will not use your personal information for materially new or incompatible purposes without first providing notice and, where required by law, obtaining your consent.",
+  "cn": "未经事先通知并在法律要求时取得你的同意，我们不会将你的个人信息用于实质上全新的或不兼容的目的。"
+ },
+ {
+  "s": "<strong>A note about AI training.</strong> We do not use personal information collected under this 隐私政策, Customer Personal Data, Customer Content, or customer-specific AI inputs, outputs, retrieved context, embeddings, or agent traces to train or fine-tune generalized large language models, foundation models, or other shared AI or machine learning models. Cloud Service AI features operate on a Bring-Your-Own-Key (\"<strong>BYOK</strong>\") basis against customer-designated LLM services or gateway operators, which are the customer's vendors and not Keygraph 子处理者. Subject to our customer agreements and 数据处理协议（DPA） where applicable, we may use aggregated, de-identified, or otherwise non-identifying Usage Data and operational telemetry to improve the Cloud Service without identifying the customer or users or revealing Customer Content.",
+  "cn": "<strong>关于 AI 训练的说明。</strong>我们不会使用依据本隐私政策收集的个人信息、客户个人数据、客户内容或客户特定的 AI 输入、输出、检索上下文、嵌入向量或智能体轨迹来训练或微调通用大语言模型、基础模型或其他共享的 AI 或机器学习模型。云服务的 AI 功能按“自带密钥”（“<strong>BYOK</strong>”）方式运行，对接客户指定的 LLM 服务或网关运营方——它们是客户的供应商，而非 Keygraph 的子处理者（subprocessor）。在遵守我们的客户协议及适用的数据处理协议（DPA）的前提下，我们可以使用聚合的、去标识化或以其他方式无法识别身份的使用数据与运营遥测数据来改进云服务，且不识别客户或用户身份，也不泄露客户内容。"
+ },
+ {
+  "s": "<span class=\"sec-num\">5.</span> How We Disclose Personal Information",
+  "cn": "<span class=\"sec-num\">5.</span> 我们如何披露个人信息"
+ },
+ {
+  "s": "We share personal information only with the categories of recipients described below, and only as necessary for the purposes in Section 4.",
+  "cn": "我们仅与下文所述类别的接收方共享个人信息，且仅在第 4 节目的所必需的范围内进行。"
+ },
+ {
+  "s": "<strong>Service providers acting on our behalf,</strong> including providers of cloud hosting, content delivery, email delivery, customer support tools, CRM, marketing automation, analytics, advertising attribution, payment processing, billing, accounting, and security tools. These providers are contractually bound to process personal information only on our instructions and to maintain appropriate safeguards.",
+  "cn": "<strong>代表我们行事的服务提供方，</strong>包括云托管、内容分发、电子邮件投递、客户支持工具、CRM、营销自动化、分析、广告归因、支付处理、账单、会计及安全工具的提供方。这些提供方受合同约束，只能按照我们的指示处理个人信息，并须维持适当的保障措施。"
+ },
+ {
+  "s": "<strong>Professional advisors,</strong> such as auditors, lawyers, accountants, insurers, and bankers, where necessary for compliance, audits, or the establishment, exercise, or defense of legal claims.",
+  "cn": "<strong>专业顾问，</strong>例如审计师、律师、会计师、保险人与银行，仅在合规、审计或设立、行使或抗辩法律主张所必需时。"
+ },
+ {
+  "s": "<strong>Public authorities,</strong> where required by law, court order, or other valid legal process, or to protect the rights, safety, or property of Keygraph, our customers, or others.",
+  "cn": "<strong>公共机关，</strong>在法律、法院命令或其他有效法律程序要求时，或为保护 Keygraph、我们的客户或他人的权利、安全或财产时。"
+ },
+ {
+  "s": "<strong>Affected third parties, platform operators, or security contacts,</strong> where reasonably necessary to investigate, prevent, or respond to abuse, unauthorized scanning, security incidents, or misuse of the 服务.",
+  "cn": "<strong>受影响的第三方、平台运营方或安全联系人，</strong>在为调查、防范或应对滥用行为、未经授权的扫描、安全事件或对服务的误用而合理必需时。"
+ },
+ {
+  "s": "<strong>Acquirers and counterparties in corporate transactions,</strong> including in connection with a proposed or actual financing, merger, acquisition, reorganization, sale of assets, or bankruptcy. We will require recipients to honor commitments materially equivalent to this 隐私政策 with respect to personal information transferred.",
+  "cn": "<strong>公司交易中的收购方与交易对手，</strong>包括与拟定或实际进行的融资、合并、收购、重组、资产出售或破产相关的情形。我们将要求接收方就所转移的个人信息遵守与本隐私政策实质等同的承诺。"
+ },
+ {
+  "s": "<strong>With your consent or at your direction.</strong>",
+  "cn": "<strong>经你同意或按你的指示。</strong>"
+ },
+ {
+  "s": "Except for the use of advertising and B2B marketing technologies on our marketing Sites as described in Section 6, we do not sell or share personal information as those terms are defined under applicable privacy laws. We do not sell personal information for money. You can opt out of these tools as described in Section 6.2.",
+  "cn": "除第 6 节所述在我们的营销网站上使用广告与 B2B 营销技术外，我们不会按适用隐私法律中这些术语的定义出售或共享个人信息。我们不会为金钱出售个人信息。你可以按照第 6.2 节的说明选择退出这些工具。"
+ },
+ {
+  "s": "A list of our current subprocessors for the Cloud Service is available at <strong><a href=\"https://keygraph.io/subprocessors\">keygraph.io/subprocessors</a></strong>. We can provide a current list of vendors that process personal information we control on request to <strong>privacy@keygraph.io</strong>.",
+  "cn": "我们当前用于云服务的子处理者清单见 <strong><a href=\"https://keygraph.io/subprocessors\">keygraph.io/subprocessors</a></strong>。如有请求，我们可通过 <strong>privacy@keygraph.io</strong> 提供处理我们所控制个人信息的供应商的最新清单。"
+ },
+ {
+  "s": "<span class=\"sec-num\">6.</span> Cookies, Analytics, and Advertising",
+  "cn": "<span class=\"sec-num\">6.</span> Cookie、分析与广告"
+ },
+ {
+  "s": "We use cookies and similar technologies (such as pixels, SDKs, local storage, and tags) on the Sites and within the Cloud Service. We classify these technologies by purpose:",
+  "cn": "我们在网站及云服务内使用 Cookie 与类似技术（如像素、SDK、本地存储和标签），并按用途对这些技术进行分类："
+ },
+ {
+  "s": "<strong>Strictly necessary cookies and technologies</strong>: required to deliver, secure, support, and maintain the 服务 (e.g., authenticating users, maintaining session state, load balancing, basic security, remembering cookie choices, consent-aware tag management, and customer-support chat where offered).",
+  "cn": "<strong>严格必要的 Cookie 与技术</strong>：交付、保护、支持与维护服务所必需（例如验证用户身份、维持会话状态、负载均衡、基础安全防护、记住 Cookie 选择、感知同意的标签管理，以及在提供该功能的页面上启用的客户支持聊天）。"
+ },
+ {
+  "s": "<strong>Functional / preference cookies</strong>: enable optional site functionality or remember your preferences (e.g., language settings or other site preferences).",
+  "cn": "<strong>功能性 / 偏好性 Cookie</strong>：启用可选的网站功能或记住你的偏好（例如语言设置或其他网站偏好）。"
+ },
+ {
+  "s": "<strong>Analytics / performance cookies</strong>: help us understand how the Sites are used so we can improve them.",
+  "cn": "<strong>分析 / 性能 Cookie</strong>：帮助我们了解网站的使用情况，以便改进网站。"
+ },
+ {
+  "s": "<strong>Advertising / targeting / marketing cookies</strong>: used to deliver, measure, and attribute advertising on third-party platforms, including remarketing and business-to-business visitor identification.",
+  "cn": "<strong>广告 / 定向 / 营销 Cookie</strong>：用于在第三方平台上投放、衡量与归因广告，包括再营销与企业访客识别。"
+ },
+ {
+  "s": "<strong>Tag managers / loaders</strong>: tools used to deploy, sequence, block, and manage other tags, including enforcing consent choices. We classify Google Tag Manager itself as strictly necessary because we use it to operate consent-aware tag management. The tags loaded through it remain governed by their applicable purpose category above.",
+  "cn": "<strong>标签管理器 / 加载器</strong>：用于部署、排序、阻止和管理其他标签的工具，包括执行同意选择。我们将 Google Tag Manager 本身归类为严格必要，因为我们用它来运行感知同意的标签管理。通过其加载的标签仍受上文相应用途类别的约束。"
+ },
+ {
+  "s": "<span class=\"sec-num\">6.1</span> 工具 we use today",
+  "cn": "<span class=\"sec-num\">6.1</span> 我们目前使用的工具"
+ },
+ {
+  "s": "We use different cookies and tracking technologies on our marketing website (<strong>keygraph.io</strong>) and within the authenticated Cloud Service (<strong>keygraph.app</strong>). The two surfaces serve different functions and have different audiences, so we describe them separately below.",
+  "cn": "我们在营销网站（<strong>keygraph.io</strong>）与需登录的云服务（<strong>keygraph.app</strong>）中使用不同的 Cookie 与跟踪技术。这两类环境功能不同、受众不同，因此我们在下文分别说明。"
+ },
+ {
+  "s": "6.1.1 On our marketing website (keygraph.io)",
+  "cn": "6.1.1 在我们的营销网站（keygraph.io）上"
+ },
+ {
+  "s": "The following tools are deployed on the marketing website via <strong>Google Tag Manager</strong>. Non-essential tags are configured to run based on the choices available in our cookie banner:",
+  "cn": "以下工具通过 <strong>Google Tag Manager</strong> 部署在营销网站上。非必要标签经配置后会依据你 Cookie 横幅中的选择运行："
+ },
+ {
+  "s": "Third-party tools and cookies on the Keygraph public website",
+  "cn": "Keygraph 公开网站上的第三方工具与 Cookie"
+ },
+ {
+  "s": "Tool",
+  "cn": "工具"
+ },
+ {
+  "s": "Provider",
+  "cn": "提供方"
+ },
+ {
+  "s": "Purpose",
+  "cn": "用途"
+ },
+ {
+  "s": "Category",
+  "cn": "类别"
+ },
+ {
+  "s": "Consent-aware tag deployment and tag management, including loading, sequencing, blocking, and controlling the tags listed below based on cookie choices and site configuration.",
+  "cn": "感知同意的标签部署与标签管理，包括依据 Cookie 选择与网站配置来加载、排序、阻止和控制下列标签。"
+ },
+ {
+  "s": "Strictly necessary",
+  "cn": "严格必要"
+ },
+ {
+  "s": "B2B website visitor identification for sales prospecting. Identifies the companies and, where possible, the individuals who visit our website (such as name, job title, and email address) by matching your visit, your activity on our Sites, and details you enter in forms on our Sites against data held by Leadpipe and its partners.",
+  "cn": "用于销售线索挖掘的 B2B 网站访客识别。通过将你的访问、你在我们网站上的活动以及你在我们网站表单中填写的详情，与 Leadpipe 及其合作伙伴持有的数据进行匹配，识别访问我们网站的公司，并在可能时识别具体个人（例如姓名、职位和电子邮箱）。"
+ },
+ {
+  "s": "Advertising / targeting / marketing",
+  "cn": "广告 / 定向 / 营销"
+ },
+ {
+  "s": "Ad conversion tracking, retargeting on LinkedIn, and audience building.",
+  "cn": "广告转化跟踪、LinkedIn 重定向与受众构建。"
+ },
+ {
+  "s": "Customer-support chat on pages where chat is offered. Plain may use cookies or similar technologies, such as local/session storage or SDK identifiers, to provide support chat, session continuity, and conversation history.",
+  "cn": "在提供聊天功能的页面上提供客户支持聊天。Plain 可能使用 Cookie 或类似技术（例如本地/会话存储或 SDK 标识符），以提供支持聊天、会话保持与对话历史。"
+ },
+ {
+  "s": "Content delivery, DNS, DDoS and bot protection, and edge security.",
+  "cn": "内容分发、DNS、DDoS 与机器人防护以及边缘安全。"
+ },
+ {
+  "s": "We also use <strong>Plausible Analytics</strong> (Plausible Insights OÜ) for analytics / performance: our servers send Plausible the address of each page you request (including any campaign tags), the referring website, your browser's user agent, and your IP address, so we can see which pages are viewed, where visits come from, and when a demo link is clicked. Plausible processes this on our behalf to produce aggregate statistics and does not store your IP address or user agent. It places no cookies or similar technologies on your device, so it is not controlled by the cookie banner.",
+  "cn": "我们还使用 <strong>Plausible Analytics</strong>（Plausible Insights OÜ）进行分析 / 性能统计：我们的服务器会向 Plausible 发送你请求的每个页面的地址（包括任何活动标签）、来源网站、你浏览器的 user agent 以及你的 IP 地址，以便我们了解哪些页面被浏览、访问来自何处以及演示链接何时被点击。Plausible 代表我们处理这些信息以生成汇总统计，不会存储你的 IP 地址或 user agent。它不会在你的设备上放置任何 Cookie 或类似技术，因此不受 Cookie 横幅控制。"
+ },
+ {
+  "s": "6.1.2 Within the Cloud Service (keygraph.app)",
+  "cn": "6.1.2 在云服务（keygraph.app）内"
+ },
+ {
+  "s": "The Cloud Service is a paid, authenticated B2B product accessed by our customers' personnel. Within the Cloud Service, we use only cookies and tracking technologies that are strictly necessary to deliver, secure, support, and maintain the product. These technologies are <strong>not used for advertising or marketing</strong>:",
+  "cn": "云服务是一款由我们客户的人员使用的付费、需登录的 B2B 产品。在云服务内，我们只使用交付、保护、支持与维护该产品所严格必需的 Cookie 与跟踪技术。这些技术<strong>不用于广告或营销</strong>："
+ },
+ {
+  "s": "Cookies and storage used in the Keygraph Cloud Service",
+  "cn": "Keygraph 云服务中使用的 Cookie 与存储"
+ },
+ {
+  "s": "<strong>Authentication and session cookies</strong>",
+  "cn": "<strong>身份验证与会话 Cookie</strong>"
+ },
+ {
+  "s": "Sign-in, session maintenance, security (e.g., CSRF protection), and account-level functionality. Required to use the Cloud Service.",
+  "cn": "登录、会话维持、安全防护（例如 CSRF 防护）与账户级功能。使用云服务所必需。"
+ },
+ {
+  "s": "DDoS and bot protection, and edge security for the Cloud Service.",
+  "cn": "为云服务提供 DDoS 与机器人防护以及边缘安全。"
+ },
+ {
+  "s": "In-product customer-support chat, including session continuity and conversation history for support and account-level service communications.",
+  "cn": "产品内客户支持聊天，包括用于支持及账户级服务沟通的会话保持与对话历史。"
+ },
+ {
+  "s": "We do <strong>not</strong> load the LinkedIn Insight Tag, Leadpipe, or any other marketing, advertising, or third-party product-analytics tag within the Cloud Service. If we add any new tracking or analytics technology to the Cloud Service in the future, we will update this 隐私政策 and, where applicable, update our public subprocessor list at <a href=\"https://keygraph.io/subprocessors\">keygraph.io/subprocessors</a> and provide notice to customers with a separately signed data processing agreement or addendum in accordance with that agreement or addendum.",
+  "cn": "我们<strong>不会</strong>在云服务内加载 LinkedIn Insight Tag、Leadpipe 或任何其他营销、广告或第三方产品分析标签。如果未来我们向云服务添加新的跟踪或分析技术，我们将更新本隐私政策，并在适用时更新 <a href=\"https://keygraph.io/subprocessors\">keygraph.io/subprocessors</a> 上的公开子处理者清单，并按照该协议或附录向已另行签署数据处理协议或附录的客户发出通知。"
+ },
+ {
+  "s": "<span class=\"sec-num\">6.2</span> Your choices",
+  "cn": "<span class=\"sec-num\">6.2</span> 你的选择"
+ },
+ {
+  "s": "<strong>On our marketing website (keygraph.io):</strong> You can:",
+  "cn": "<strong>在我们的营销网站（keygraph.io）上：</strong>你可以："
+ },
+ {
+  "s": "accept all non-essential cookies, reject non-essential cookies, or manage choices by category through our cookie banner, where applicable;",
+  "cn": "在适用时，通过我们的 Cookie 横幅接受全部非必要 Cookie、拒绝非必要 Cookie，或按类别管理选择；"
+ },
+ {
+  "s": "manage advertising / targeting / marketing cookies at any time through Cookie 设置 in the footer of our Sites;",
+  "cn": "随时通过我们网站页脚中的 Cookie 设置管理广告 / 定向 / 营销 Cookie；"
+ },
+ {
+  "s": "configure your browser to block or delete cookies (note that this may impair some features of the Sites);",
+  "cn": "将浏览器配置为阻止或删除 Cookie（注意这可能影响网站的某些功能）；"
+ },
+ {
+  "s": "opt out of LinkedIn advertising through your <a href=\"https://www.linkedin.com/psettings/advertising\">LinkedIn ad settings</a>;",
+  "cn": "通过你的 <a href=\"https://www.linkedin.com/psettings/advertising\">LinkedIn 广告设置</a>选择退出 LinkedIn 广告；"
+ },
+ {
+  "s": "request to opt out of disclosures to advertising partners (including LinkedIn) by emailing <strong>privacy@keygraph.io</strong>.",
+  "cn": "发送电子邮件至 <strong>privacy@keygraph.io</strong>，请求选择退出向广告合作伙伴（包括 LinkedIn）的披露。"
+ },
+ {
+  "s": "<strong>Within the Cloud Service (keygraph.app):</strong> As described in Section 6.1.2, the cookies used within the Cloud Service are strictly necessary to deliver, secure, support, and maintain the product, and we do not load advertising, marketing, or third-party product-analytics tags. This 隐私政策 is accessible from within the Cloud Service via the <strong>Privacy</strong> link in the user menu.",
+  "cn": "<strong>在云服务（keygraph.app）内：</strong>如第 6.1.2 节所述，云服务内使用的 Cookie 均为交付、保护、支持与维护该产品所严格必需，且我们不加载广告、营销或第三方产品分析标签。你可以在云服务内通过用户菜单中的 <strong>隐私政策</strong> 链接访问本隐私政策。"
+ },
+ {
+  "s": "Cookie durations and specific cookie names may change as we update our tools. For the most current information, refer to this 隐私政策 and the cookie banner shown on our Sites.",
+  "cn": "随着我们更新工具，Cookie 的有效期与具体 Cookie 名称可能发生变化。欲知最新信息，请参阅本隐私政策及我们网站上显示的 Cookie 横幅。"
+ },
+ {
+  "s": "<span class=\"sec-num\">7.</span> Data Retention",
+  "cn": "<span class=\"sec-num\">7.</span> 数据保留"
+ },
+ {
+  "s": "We retain personal information only for as long as necessary for the purposes described in this 隐私政策, including to satisfy our legal, accounting, tax, or reporting obligations and to establish, exercise, or defend legal claims.",
+  "cn": "我们仅在实现本隐私政策所述目的所必需的期限内保留个人信息，包括为履行我们的法律、会计、税务或报告义务，以及为设立、行使或抗辩法律主张。"
+ },
+ {
+  "s": "<strong>Visitor, prospect, and marketing data we control:</strong> We retain marketing contact information (such as records in our customer relationship management system, marketing email lists, and signup or demo-request records) for as long as is reasonably necessary to operate our marketing program and respond to your communications with us. You may:",
+  "cn": "<strong>我们控制的访客、潜在客户与营销数据：</strong>我们将在合理必要的期限内保留营销联系信息（例如客户关系管理系统中的记录、营销邮件列表以及注册或演示请求记录），以运营我们的营销计划并回应你与我们的沟通。你可以："
+ },
+ {
+  "s": "<strong>unsubscribe from marketing emails</strong> at any time using the unsubscribe link in any marketing email; and",
+  "cn": "<strong>随时退订营销邮件</strong>，使用任何营销电子邮件中的退订链接即可；以及"
+ },
+ {
+  "s": "<strong>request deletion of your contact record from our marketing systems</strong> at any time by emailing <strong>privacy@keygraph.io</strong>. Upon request, we will delete the record from the systems we directly control within a reasonable period, except where we need to retain limited information for legal, security, fraud-prevention, suppression-list, or recordkeeping purposes (for example, to ensure you are not re-added from third-party data sources after you opt out).",
+  "cn": "<strong>随时请求从我们的营销系统中删除你的联系人记录</strong>，发送电子邮件至 <strong>privacy@keygraph.io</strong> 即可。收到请求后，我们将在合理期限内从我们直接控制的系统中删除该记录；但为法律、安全、欺诈防范、抑制列表或记录留存目的而需要保留少量信息的情形除外（例如确保你选择退出后不会被第三方数据源重新加入）。"
+ },
+ {
+  "s": "<strong>Data held by third-party analytics and advertising providers:</strong> Some information about your visit to our website is collected and processed by third-party providers identified in Section 6 (such as LinkedIn and Leadpipe) under their own privacy practices and retention policies. We do not control how those providers retain or delete that data. To exercise choices over data held by those providers, please use the opt-out and choice mechanisms described in Section 6.2 and the providers' own privacy controls.",
+  "cn": "<strong>第三方分析与广告提供方持有的数据：</strong>关于你访问我们网站的某些信息，由第 6 节所述的第三方提供方（如 LinkedIn 和 Leadpipe）按照其自身的隐私做法与保留政策收集和处理。我们无法控制这些提供方如何保留或删除该数据。如需对这些提供方持有的数据行使选择权，请使用第 6.2 节所述的选择退出机制以及这些提供方自身的隐私控制。"
+ },
+ {
+  "s": "<strong>Customer account information and Customer Content within the Cloud Service:</strong> Retained for the duration of the customer agreement. Upon termination, Customer Content is handled under the applicable customer agreement and 数据处理协议（DPA）, including limited export rights, deletion or rendering inaccessible from active production systems, and exceptions for applicable law, legal holds, disputes, and routine backups.",
+  "cn": "<strong>云服务内的客户账户信息与客户内容：</strong>在客户协议存续期间保留。协议终止后，客户内容按适用的客户协议及数据处理协议（DPA）处理，包括有限的导出权利、从活跃生产系统中删除或使之不可访问，以及对适用法律、法律保全、争议和例行备份的例外情形。"
+ },
+ {
+  "s": "<strong>Billing and transactional records:</strong> Retained for the period required to comply with applicable U.S. federal and California tax, accounting, and recordkeeping obligations and applicable statutes of limitation.",
+  "cn": "<strong>账单与交易记录：</strong>按遵守适用的美国联邦与加利福尼亚州税务、会计及记录留存义务以及适用诉讼时效所需的期限保留。"
+ },
+ {
+  "s": "<strong>Support communications:</strong> Retained for as long as is reasonably necessary to provide support, evaluate service quality, and address related claims.",
+  "cn": "<strong>支持沟通：</strong>在合理必要的期限内保留，以便提供支持、评估服务质量并处理相关主张。"
+ },
+ {
+  "s": "<strong>Operational records (server logs, security logs, audit logs, and backups):</strong> Retained in accordance with our internal information-security policies, applicable contractual commitments, and our backup-rotation schedule. Logs related to active security incidents or subject to legal hold are preserved until the matter is resolved.",
+  "cn": "<strong>运营记录（服务器日志、安全日志、审计日志与备份）：</strong>依据我们的内部信息安全政策、适用的合同承诺以及备份轮换计划保留。与活跃安全事件相关或受法律保全约束的日志将保存至相关事项解决为止。"
+ },
+ {
+  "s": "Where personal information is no longer required, we delete it or irreversibly anonymize it within a reasonable period.",
+  "cn": "当不再需要个人信息时，我们会在合理期限内将其删除或进行不可逆的匿名化处理。"
+ },
+ {
+  "s": "<span class=\"sec-num\">8.</span> Marketing Communications",
+  "cn": "<span class=\"sec-num\">8.</span> 营销通讯"
+ },
+ {
+  "s": "We may send marketing communications to business contacts who have requested information from us, who use our 服务, or who we reasonably believe may be interested in our business products based on their role, employer, or professional context. You can opt out of marketing emails at any time by:",
+  "cn": "我们可能向以下商务联系人发送营销通讯：曾向我们索取信息的人、使用我们服务的人，或基于其角色、雇主或职业背景我们有合理理由认为可能对我们的企业产品感兴趣的人。你可以随时通过以下方式退出营销邮件："
+ },
+ {
+  "s": "clicking the <strong>\"unsubscribe\"</strong> link in any marketing email; or",
+  "cn": "点击任何营销电子邮件中的<strong>“退订”</strong>链接；或"
+ },
+ {
+  "s": "emailing <strong>privacy@keygraph.io</strong>.",
+  "cn": "发送电子邮件至 <strong>privacy@keygraph.io</strong>。"
+ },
+ {
+  "s": "Opting out of marketing will not affect transactional or service-related communications (e.g., account, billing, security, or support messages), which are necessary for us to deliver the 服务.",
+  "cn": "退出营销不会影响交易类或服务相关通讯（例如账户、账单、安全或支持消息），这些通讯是我们交付服务所必需的。"
+ },
+ {
+  "s": "We comply with the federal CAN-SPAM Act and applicable U.S. state laws governing commercial email.",
+  "cn": "我们遵守联邦《CAN-SPAM 法案》及适用于商业电子邮件的美国各州法律。"
+ },
+ {
+  "s": "<span class=\"sec-num\">9.</span> Your Privacy Choices",
+  "cn": "<span class=\"sec-num\">9.</span> 你的隐私选择"
+ },
+ {
+  "s": "Several U.S. states have enacted privacy laws that grant residents certain rights regarding their personal information, including the right to know, access, correct, and delete personal information, and to opt out of certain disclosures for advertising purposes. The specific rights available to you depend on your state of residence and applicable law.",
+  "cn": "美国多个州已颁布隐私法律，赋予居民就其个人信息享有的若干权利，包括知情、访问、更正和删除个人信息的权利，以及选择退出某些广告目的披露的权利。你可享有的具体权利取决于你的居住州及适用法律。"
+ },
+ {
+  "s": "Regardless of where you reside, you may exercise the following choices by emailing <strong>privacy@keygraph.io</strong>:",
+  "cn": "无论你居住在何处，你都可以发送电子邮件至 <strong>privacy@keygraph.io</strong> 行使以下选择："
+ },
+ {
+  "s": "Ask what information we hold about you;",
+  "cn": "询问我们持有关于你的哪些信息；"
+ },
+ {
+  "s": "Ask us to delete your information from systems we control (see Section 7 for further details on marketing data deletion);",
+  "cn": "请求我们从我们控制的系统中删除你的信息（营销数据删除的更多细节见第 7 节）；"
+ },
+ {
+  "s": "Ask us to correct inaccurate information;",
+  "cn": "请求我们更正不准确的信息；"
+ },
+ {
+  "s": "Unsubscribe from marketing communications (you may also use the unsubscribe link in any marketing email); and",
+  "cn": "退订营销通讯（你也可以使用任何营销电子邮件中的退订链接）；以及"
+ },
+ {
+  "s": "Request that we not share your information with advertising partners for cross-context behavioral advertising (you may also use the third-party opt-outs described in Section 6.2).",
+  "cn": "请求我们不与广告合作伙伴共享你的信息用于跨语境行为广告（你也可以使用第 6.2 节所述的第三方选择退出方式）。"
+ },
+ {
+  "s": "We will review requests in good faith and respond as promptly as we reasonably can. We do not discriminate against you for exercising these choices.",
+  "cn": "我们将本着善意审核请求，并在合理范围内尽快回应。我们不会因为你行使这些选择而对你进行歧视。"
+ },
+ {
+  "s": "If you are an end user of a Keygraph customer (i.e., your employer or another organization uses Keygraph and your personal information appears in their tenant), please direct your request to that customer in the first instance. As a processor / service provider under our customer agreements, we will support that customer in responding to you.",
+  "cn": "如果你是 Keygraph 客户的最终用户（即你的雇主或其他组织使用 Keygraph，而你的个人信息出现在其租户中），请首先向该客户提出请求。作为我们客户协议下的处理者 / 服务提供者，我们将协助该客户回应你。"
+ },
+ {
+  "s": "<span class=\"sec-num\">10.</span> Users in the European Economic Area, the United Kingdom, and Switzerland",
+  "cn": "<span class=\"sec-num\">10.</span> 欧洲经济区、英国与瑞士的用户"
+ },
+ {
+  "s": "Keygraph is based in the United States. Our 服务 are offered to global enterprise customers, including customers in the European Economic Area (EEA), the United Kingdom, and Switzerland. Customers may elect an <strong>EU Data Residency</strong> option at account setup. If elected, Customer Content stored at rest in the production tenant database and object storage of the Cloud Service is stored in Amazon Web 服务 regions located within the EEA; other processing is governed by our customer agreements and 数据处理协议（DPA）. Further detail is available in our <a href=\"https://keygraph.io/dpa\">Keygraph Data Processing Addendum</a> and on our <a href=\"https://keygraph.io/subprocessors\">子处理者 page</a>.",
+  "cn": "Keygraph 总部位于美国。我们的服务面向全球企业客户，包括欧洲经济区（EEA）、英国和瑞士的客户。客户可在账户设置时选择<strong>欧盟数据驻留</strong>（EU Data Residency）选项。如果选择该选项，存储在云服务生产租户数据库与对象存储中静态保存的客户内容将存储于位于 EEA 境内的 Amazon Web Services 区域；其他处理活动受我们的客户协议及数据处理协议（DPA）约束。更多细节见我们的 <a href=\"https://keygraph.io/dpa\">Keygraph 数据处理附录</a>及 <a href=\"https://keygraph.io/subprocessors\">子处理者</a>页面。"
+ },
+ {
+  "s": "If you are located in the EEA, the United Kingdom, or Switzerland, the <strong>EU General Data Protection Regulation (GDPR)</strong> or <strong>UK GDPR</strong> may apply to our processing of your personal information.",
+  "cn": "如果你位于 EEA、英国或瑞士，<strong>欧盟《通用数据保护条例》（GDPR）</strong>或<strong>英国 GDPR</strong> 可能适用于我们对你的个人信息的处理。"
+ },
+ {
+  "s": "<strong>Roles and the 数据处理协议（DPA）.</strong> Where Keygraph processes Customer Personal Data within the Cloud Service tenant on behalf of a customer, the customer is the controller and Keygraph is the processor; that processing is governed by our 数据处理协议（DPA）, not by this 隐私政策. Where Keygraph processes personal information described in this 隐私政策 (such as visitor, prospect, account-administrator, billing, and operational/telemetry data), Keygraph acts as the controller.",
+  "cn": "<strong>角色与数据处理协议（DPA）。</strong>当 Keygraph 代表客户在云服务租户内处理客户个人数据时，客户是控制者，Keygraph 是处理者；该处理活动由我们的数据处理协议（DPA）管辖，而非本隐私政策。当 Keygraph 处理本隐私政策所述的个人信息（例如访客、潜在客户、账户管理员、账单及运营/遥测数据）时，Keygraph 担任控制者。"
+ },
+ {
+  "s": "<strong>Lawful basis.</strong> When we act as a controller and process the personal information of individuals in the EEA, UK, or Switzerland, we generally rely on the following lawful bases under Article 6 of the GDPR/UK GDPR: <strong>performance of a contract</strong> (e.g., providing the Cloud Service or responding to pre-contractual inquiries); <strong>legitimate interests</strong> (e.g., operating, securing, and improving our Sites and Cloud Service, and conducting business-to-business marketing; interests that we believe are not overridden by the rights of the affected individuals); <strong>compliance with a legal obligation</strong> (e.g., tax and accounting recordkeeping); and <strong>consent</strong> (e.g., for non-essential cookies and certain marketing communications where consent is required).",
+  "cn": "<strong>合法性基础。</strong>当我们作为控制者处理位于 EEA、英国或瑞士的个人的个人信息时，我们通常依据 GDPR/UK GDPR 第 6 条规定的以下合法性基础：<strong>合同履行</strong>（例如提供云服务或回应合同前咨询）；<strong>正当利益</strong>（例如运营、保护和改进我们的网站与云服务，以及开展企业对企业的营销；我们认为这些利益不会被相关个人的权利所压倒）；<strong>履行法律义务</strong>（例如税务与会计记录留存）；以及<strong>同意</strong>（例如在需要同意的非必要 Cookie 和某些营销通讯方面）。"
+ },
+ {
+  "s": "<strong>International transfers.</strong> Personal information may be transferred to and processed in the United States and other jurisdictions where Keygraph or its service providers operate. For transfers from the EEA, UK, or Switzerland to jurisdictions without an adequacy decision, we implement appropriate safeguards consistent with applicable law. Where we process personal data on behalf of a customer that is itself transferring data from the EEA, UK, or Switzerland, those transfers are governed by the <a href=\"https://keygraph.io/dpa\">Keygraph Data Processing Addendum</a>, including the EU Standard Contractual Clauses and, where applicable, the UK International Data Transfer Addendum. The EU Data Residency option stores Customer Content at rest in Amazon Web 服务 regions located within the EEA as described above, but administrative, operational, support, security, and troubleshooting processing and access from other jurisdictions may occur under the safeguards described in our 数据处理协议（DPA）.",
+  "cn": "<strong>国际传输。</strong>个人信息可能被传输至 Keygraph 或其服务提供方所在的其他司法辖区并在那里处理。对于从 EEA、英国或瑞士传输至未获充分性认定的司法辖区的情形，我们会按照适用法律实施适当的保障措施。当我们代表客户处理个人数据，而该客户自身正从 EEA、英国或瑞士传输数据时，此类传输受 <a href=\"https://keygraph.io/dpa\">Keygraph 数据处理附录</a>管辖，包括欧盟标准合同条款（EU Standard Contractual Clauses）以及在适用时的英国国际数据传输附录。如上所述，欧盟数据驻留选项会将静态保存的客户内容存储于 EEA 境内的 Amazon Web Services 区域；但在其他司法辖区进行的行政、运营、支持、安全与故障排查处理和访问，可依据我们的数据处理协议（DPA）所述的保障措施进行。"
+ },
+ {
+  "s": "<strong>Your rights.</strong> Subject to applicable law, individuals in the EEA, UK, or Switzerland may have the following rights with respect to personal information for which Keygraph is the controller: the right of access, the right to rectification, the right to erasure, the right to restriction of processing, the right to data portability, the right to object to processing (including processing based on legitimate interests and processing for direct marketing), and the right to withdraw consent where processing is based on consent. To exercise these rights or to ask any question about how we process your personal information, please contact <strong>privacy@keygraph.io</strong>. You also have the right to lodge a complaint with your local supervisory authority; we would, however, appreciate the opportunity to address your concerns first.",
+  "cn": "<strong>你的权利。</strong>在适用法律允许的范围内，EEA、英国或瑞士的个人就 Keygraph 作为控制者的个人信息可能享有以下权利：访问权、更正权、删除权、限制处理权、数据可携权、反对处理权（包括基于正当利益的处理和直接营销处理），以及在处理基于同意时撤回同意的权利。如需行使这些权利或就我们如何处理你的个人信息提出任何问题，请联系 <strong>privacy@keygraph.io</strong>。你也有权向当地监管机构投诉；不过，我们希望能有机会先行解决你的疑虑。"
+ },
+ {
+  "s": "<strong>End users of customers.</strong> If you are an end user of a Keygraph customer (i.e., your employer or another organization uses Keygraph and your personal information appears in their Cloud Service tenant), the customer is the controller of that data. Please direct rights requests to that customer; we will support them in responding.",
+  "cn": "<strong>客户的最终用户。</strong>如果你是 Keygraph 客户的最终用户（即你的雇主或其他组织使用 Keygraph，而你的个人信息出现在其云服务租户中），该客户是这些数据的控制者。请将权利请求直接提交给该客户；我们将协助其回应。"
+ },
+ {
+  "s": "We maintain administrative, technical, and physical safeguards designed to protect personal information against unauthorized or unlawful processing and accidental loss, destruction, damage, or disclosure. These include encryption in transit and at rest where appropriate, access controls, logging and monitoring, vendor security reviews, employee training, and an incident response program. Further details for customers of the Cloud Service are available in our 数据处理协议（DPA） and security documentation. No system is perfectly secure; we cannot guarantee absolute security.",
+  "cn": "我们维持旨在保护个人信息免遭未经授权或非法处理以及意外丢失、毁损、破坏或泄露的管理、技术与物理保障措施。这些措施包括在适当情况下的传输与静态加密、访问控制、日志与监控、供应商安全审查、员工培训以及事件响应计划。云服务客户的更多细节见我们的数据处理协议（DPA）与安全文档。任何系统都无法做到绝对安全；我们无法保证绝对的安全。"
+ },
+ {
+  "s": "<span class=\"sec-num\">12.</span> Children",
+  "cn": "<span class=\"sec-num\">12.</span> 儿童"
+ },
+ {
+  "s": "The 服务 are intended for use by businesses and their authorized personnel. They are not directed to, and we do not knowingly collect personal information from, anyone under the age of 16. If you believe a minor has provided personal information to us, please contact <strong>privacy@keygraph.io</strong> and we will take steps to delete it.",
+  "cn": "服务面向企业及其授权人员使用。我们不面向 16 岁以下的任何人，也不会在知情的情况下收集其个人信息。如果你认为有未成年人向我们提供了个人信息，请联系 <strong>privacy@keygraph.io</strong>，我们将采取措施予以删除。"
+ },
+ {
+  "s": "<span class=\"sec-num\">13.</span> Changes to This 隐私政策",
+  "cn": "<span class=\"sec-num\">13.</span> 本隐私政策的变更"
+ },
+ {
+  "s": "We may update this 隐私政策 from time to time. The \"<strong>Last Updated</strong>\" date at the top reflects the latest version. If we make material changes, we will provide additional notice (such as by email or a prominent notice on the Sites). The updated 隐私政策 will apply from its effective date. Where required by law, we will obtain your consent before applying material changes to processing activities that require consent.",
+  "cn": "我们可能不时更新本隐私政策。顶部的“<strong>最后更新</strong>”日期反映最新版本。如果我们作出重大变更，我们将提供额外通知（例如通过电子邮件或网站上的显著公告）。更新后的隐私政策自其生效日期起适用。在法律要求的范围内，对于需要同意的处理活动，我们会在实施重大变更前取得你的同意。"
+ },
+ {
+  "s": "<span class=\"sec-num\">14.</span> How to 联系我们 Us",
+  "cn": "<span class=\"sec-num\">14.</span> 如何联系我们"
+ },
+ {
+  "s": "For questions, requests, or complaints about this 隐私政策 or our handling of your personal information, contact:",
+  "cn": "如对本隐私政策或我们对你的个人信息的处理有任何问题、请求或投诉，请联系："
+ },
+ {
+  "s": "<strong>Keygraph, Inc.</strong> Attn: Privacy Mailing Address: 2261 Market Street, STE 22013, San Francisco, CA 94114, USA. Email: <strong>privacy@keygraph.io</strong>",
+  "cn": "<strong>Keygraph, Inc.</strong> 收件：隐私事务 邮寄地址：2261 Market Street, STE 22013, San Francisco, CA 94114, USA。电子邮箱：<strong>privacy@keygraph.io</strong>"
+ },
+ {
+  "s": "<em>Keygraph, Inc. | © 2026 All rights reserved.</em>",
+  "cn": "<em>Keygraph, Inc. | © 2026 保留所有权利。</em>"
+ },
+ {
+  "s": "<title>隐私政策 | Keygraph</title>",
+  "cn": "<title>隐私政策（汉化版）| Keygraph</title>"
+ }
+]

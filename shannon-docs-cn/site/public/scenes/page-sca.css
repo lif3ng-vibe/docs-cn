@@ -1,0 +1,53 @@
+/* Only what the SCA page needs on top of page.css. */
+.sx-misses .sx-head, .sx-steps .sx-head, .sx-table-sec .sx-head { grid-template-columns: minmax(0, 1fr) min(360px, 36%); }
+
+/* The shelf: books over their own columns, the ribbon under them. */
+.sx-misses .sx-field { height: clamp(470px, 34vw, 620px); }
+.sx-misses .sx-cols { margin-top: 112px; }
+:is(#main-content, main) .sx-misses .sx-cols h3 { max-width: 22em; text-wrap: balance; }
+
+/* The noise, in numbers. */
+.sx-verdicts .sx-nums { align-items: start; margin-top: 128px !important; }
+:is(#main-content, main) .sx-verdicts .sx-nums p { margin-top: 6px; }
+:is(#main-content, main) .sx-verdicts .sx-after { margin-top: 88px; }
+
+/* The five stages: the stage names are the line under the drawing. */
+.sx-steps .sx-field { height: clamp(500px, 37vw, 680px); }
+.sx-steps .sx-cols { margin-top: 44px; }
+.sx-stage { margin-bottom: 26px; }
+:is(#main-content, main) .sx-stage strong { display: block; font-family: 'neue-haas-grotesk-display', var(--sans); word-spacing: 0.07em; font-weight: 400; font-size: clamp(24px, 2vw, 30px); line-height: 1.12; letter-spacing: -0.025em; margin: 0 0 8px -0.04em; color: var(--kg-ink); white-space: nowrap; }
+
+/* One magnet. The heading stands in the empty corner over its traced half. */
+.sx-modes .sx-in { pointer-events: none; }
+.sx-modes .sx-cols { pointer-events: auto; }
+.sx-modes .sx-field { height: clamp(430px, 34vw, 600px); }
+.sx-modes .sx-cols { margin-top: 56px; }
+:is(#main-content, main) .sx-modes h2 { max-width: 6.4em; }
+:is(#main-content, main) .sx-modes h3 { font-family: 'neue-haas-grotesk-display', var(--sans); word-spacing: 0.07em; font-weight: 400; font-size: clamp(24px, 2vw, 30px); line-height: 1.12; letter-spacing: -0.025em; margin-left: -0.02em; max-width: 15em; }
+:is(#main-content, main) .sx-modes .sx-cols .sx-tag { margin-top: 16px; }
+:is(#main-content, main) .sx-modes .sx-cols p { max-width: 58ch; }
+
+/* The product's own verdict codes keep the code typeface. */
+.sx-compare code { font-family: var(--code); font-size: 15px; font-weight: 500; color: inherit; background: none; border: 0; padding: 0; white-space: normal; word-break: normal; }
+.sx-platform .sx-links { margin-top: 96px; }
+
+@media (min-width: 761px) and (max-width: 1000px) {
+  :is(#main-content, main) .sx-modes .sx-head p { max-width: calc(50% - 44px); }
+}
+@media (max-width: 760px) {
+  .sx-misses .sx-field { height: 350px; }
+  .sx-misses .sx-cols { margin-top: 88px; }
+  .sx-verdicts .sx-nums { margin-top: 72px !important; }
+  :is(#main-content, main) .sx-verdicts .sx-after { margin-top: 56px; }
+  .sx-steps .sx-field { height: 400px; }
+  .sx-steps .sx-cols { margin-top: 36px; gap: 40px; }
+  .sx-stage { margin-bottom: 14px; }
+  .sx-modes .sx-field { height: 450px; }
+  .sx-modes .sx-cols { margin-top: 40px; gap: 48px; }
+  .sx-platform .sx-links { margin-top: 48px; }
+}
+
+@media (max-width: 1000px) {
+  .sx-steps .sx-cols { overflow-x: auto; grid-template-columns: repeat(5, minmax(100px, 1fr)); }
+  html #main-content .sx-stage strong { font-size: clamp(12px, 2.4vw, 22px); white-space: normal; }
+}

@@ -1,0 +1,7 @@
+# Keygraph Security Policy
+# https://securitytxt.org/
+
+Contact: mailto:security@keygraph.io
+Expires: 2027-03-22T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://keygraph.io/.well-known/security.txt

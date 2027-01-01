@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="69 38 602 328" width="783" height="426" role="img" aria-label="Only minimized, pseudonymized operational data enters the analytics database">
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9A968E"/></marker>
+<marker id="aht" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#F2ECE0"/></marker>
+</defs>
+<rect width="720" height="400" fill="#121110"/>
+<rect x="200" y="40" width="320" height="56" rx="6" fill="#121110" stroke="#3F3D39" stroke-width="1.25"/>
+<text x="360" y="73" font-family="'neue-haas-grotesk-text','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" font-weight="500" fill="#F2ECE0" text-anchor="middle">EU / NA production cell</text>
+<line x1="360" y1="96" x2="360" y2="150" stroke="#9A968E" stroke-width="1" stroke-linecap="round" marker-end="url(#ah)"/>
+<rect x="70" y="104" width="250" height="40" rx="6" fill="#121110" stroke="#9A968E" stroke-width="1.25" stroke-dasharray="5 4"/>
+<text x="195" y="121" font-family="'neue-haas-grotesk-text','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="10" font-weight="400" fill="#C5C0B6" text-anchor="middle">source code and security</text>
+<text x="195" y="134" font-family="'neue-haas-grotesk-text','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="10" font-weight="400" fill="#C5C0B6" text-anchor="middle">artifacts never enter the pipeline</text>
+<rect x="200" y="152" width="320" height="56" rx="6" fill="#F2ECE0" stroke="#F2ECE0" stroke-width="1.25"/>
+<text x="360" y="182" font-family="'neue-haas-grotesk-text','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" font-weight="500" fill="#121110" text-anchor="middle">minimized analytics view</text>
+<line x1="360" y1="208" x2="360" y2="262" stroke="#F2ECE0" stroke-width="1" stroke-linecap="round" marker-end="url(#aht)"/>
+<rect x="430" y="214" width="240" height="44" rx="6" fill="#121110" stroke="#F2ECE0" stroke-width="1.25"/>
+<text x="550" y="229" font-family="'neue-haas-grotesk-text','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="10" font-weight="400" fill="#F2ECE0" text-anchor="middle">pseudonymous identifiers</text>
+<text x="550" y="243" font-family="'neue-haas-grotesk-text','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="10" font-weight="400" fill="#F2ECE0" text-anchor="middle">aggregate usage and status</text>
+<rect x="200" y="264" width="320" height="56" rx="6" fill="#121110" stroke="#3F3D39" stroke-width="1.25"/>
+<text x="360" y="297" font-family="'neue-haas-grotesk-text','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" font-weight="500" fill="#F2ECE0" text-anchor="middle">consolidated analytics database</text>
+<text x="360" y="359" font-family="'neue-haas-grotesk-text','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#9A968E" text-anchor="middle">counts and operational state, not findings or customer content</text>
+</svg>

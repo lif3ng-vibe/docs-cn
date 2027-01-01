@@ -1,0 +1,139 @@
+/* Only what the Keygraph 对比 Semgrep page needs on top of page.css. The page is
+   long, so its type-only sections sit closer together than the drawn ones. */
+.sx :is(pre, code) { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+html main#main-content.sx-page .sx :is(p, li, td) code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; line-height: inherit; letter-spacing: -0.01em; color: var(--kg-ink); background: none; border: 0; border-radius: 0; padding: 0; white-space: normal; overflow-wrap: anywhere; }
+.sx strong { font-weight: 500; color: var(--kg-ink); }
+.sx .sx-tag::first-letter, .sg-steps li::first-letter { text-transform: uppercase; }
+.sx:is(.sx-table-sec, .sx-runs, .sx-from, .sx-fits, .sx-both, .sx-cost, .sx-four, .sx-more, .sx-questions, .sx-refs) { padding-top: 112px; }
+
+/* Long leads get a wider column beside the title. */
+.sx:is(.sx-sides, .sx-spans, .sx-runs, .sx-cost) .sx-head { grid-template-columns: minmax(0, 1fr) min(360px, 36%); }
+.sx-lead-say { padding-bottom: 56px; }
+.sx-lead-say .sx-cols { margin-top: 64px; }
+:is(#main-content, main) .sx-lead-say .sx-cols p { margin: 0; }
+
+/* Two sides in step: the same part of each stands on the same line. */
+.sg-row > div { display: grid; grid-template-rows: subgrid; grid-row: span 6; align-content: start; }
+.sg-row { row-gap: 0; }
+.sg-row > div > * { min-width: 0; }
+:is(#main-content, main) .sx .sg-row > div > h3 { max-width: 9em; }
+:is(#main-content, main) .sx .sg-row > div > h3 + .sx-tag { margin-top: 12px; }
+.sx .sg-steps { margin: 40px 0 0; border-bottom: 1px solid var(--kg-rule); }
+.sg-steps li { padding: 14px 0 16px; border-top: 1px solid var(--kg-rule); font-size: 15px; line-height: 1.5; color: var(--kg-ink); }
+.sg-row > :first-child .sg-steps li { color: var(--kg-copy); }
+:is(#main-content, main) .sx .sg-row > div > p:not(.sx-tag) { max-width: 58ch; }
+:is(#main-content, main) .sx .sg-row > div > .sg-steps + p { margin-top: 24px; }
+:is(#main-content, main) .sx .sg-row > div > .sg-steps + p + p { margin-top: 12px; }
+
+.sx-sides .sx-field { height: clamp(540px, 37.5vw, 900px); margin-top: 40px; }
+.sx-sides .sx-pair { margin-top: 64px; }
+
+/* The same peak on every line. */
+.sx-truth { padding-top: 120px; }
+.sx-truth .sx-split { min-height: 900px; }
+:is(#main-content, main) .sx-truth .sx-lead + p { margin-top: 18px; }
+:is(#main-content, main) .sx .sg-claim { margin-top: 72px; max-width: 15em; text-wrap: balance; }
+
+/* The bridge: every span stands over its own words. --m is the page margin,
+   --s one span. */
+.sx-spans { --m: max(24px, calc((100vw - 1200px) / 2 + 24px)); --s: calc((100vw - var(--m) - 24px) / 4); }
+:is(#main-content, main) .sx-spans h2 { font-size: clamp(38px, 4.4vw, 66px); line-height: 0.97; max-width: 12.6em; }
+.sx-spans .sx-field { position: relative; height: clamp(600px, 45vw, 860px); margin-top: 24px; }
+.sx-spans .sg-tool { position: absolute; left: calc(var(--s) + 64px); top: 15%; }
+.sx-spans .sg-tool + .sg-tool { left: calc(var(--s) * 3); top: auto; bottom: 59%; }
+:is(#main-content, main) .sx .sg-tool .sx-big { margin: 6px 0 0 -0.04em; white-space: nowrap; }
+:is(#main-content, main) .sx .sg-tool:first-child .sx-big { color: var(--kg-muted); }
+.sx-spans .sx-cols { grid-template-columns: repeat(4, var(--s)); gap: 0; width: max-content; }
+.sx-spans .sx-cols li { width: min(272px, calc(var(--s) - 28px)); }
+:is(#main-content, main) .sx-spans .sx-cols h3 { font-family: 'neue-haas-grotesk-display', var(--sans); word-spacing: 0.07em; font-weight: 400; font-size: clamp(24px, 2vw, 30px); line-height: 1.12; letter-spacing: -0.025em; margin-left: -0.02em; }
+:is(#main-content, main) .sx-spans .sx-cols .sx-tag { margin-top: 8px; }
+:is(#main-content, main) .sx-spans .sx-cols .sx-tag + p { margin-top: 12px; }
+
+/* The line the whole page turns on. */
+
+.sx-table-sec .sx-cell > :empty:not(.sx-mark) { display: block; }
+
+/* Code under its own name. */
+.sx-runs .sx-pair { margin-top: 72px; }
+:is(#main-content, main) .sx-runs .sx-pair h3 { font-size: clamp(28px, 2.75vw, 42px); line-height: 1.02; letter-spacing: -0.038em; max-width: 10.5em; }
+.sx-runs .sx-code { margin-top: 32px; border-bottom: 1px solid var(--kg-rule); padding: 22px 0 24px; }
+:is(#main-content, main) .sx-runs .sg-row > div > .sx-code + p { margin-top: 24px; }
+:is(#main-content, main) .sx-runs .sg-row > div > .sx-code + p + p { margin-top: 14px; }
+
+/* Two groups of short entries: the group on the left, its entries beside it. */
+.sg-groups { margin-top: 72px; }
+.sg-groups > div { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 32px 48px; padding: 28px 0 24px; border-top: 1px solid var(--kg-rule); }
+.sg-groups > div:last-child { padding-bottom: 0; }
+:is(#main-content, main) .sx .sg-groups h3 { font-family: 'neue-haas-grotesk-display', var(--sans); word-spacing: 0.07em; font-weight: 400; font-size: clamp(24px, 2vw, 30px); line-height: 1.12; letter-spacing: -0.025em; margin-left: -0.02em; max-width: 15em; }
+.sg-groups ul { columns: 2; column-gap: 32px; padding-top: 6px; }
+.sg-groups li { break-inside: avoid; padding-bottom: 32px; }
+:is(#main-content, main) .sx .sg-groups h4 { margin: 0; font-family: var(--sans); font-size: 15px; line-height: 1.4; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--kg-ink); }
+:is(#main-content, main) .sx .sg-groups li p { margin-top: 6px; }
+
+.sg-fits li { padding: 18px 0 20px; border-top: 1px solid var(--kg-rule); }
+.sg-fits li:last-child { padding-bottom: 0; }
+:is(#main-content, main) .sx .sg-fits p { max-width: 56ch; }
+
+/* One file, its reasons beside it. */
+.sg-file { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 48px; align-items: start; }
+:is(#main-content, main) .sx .sg-file h2 { font-size: clamp(40px, 4.7vw, 70px); margin-bottom: 36px; }
+:is(#main-content, main) .sx .sg-file p + p { margin-top: 14px; }
+.sg-file .sx-code { font-size: 12.8px; line-height: 1.66; padding-bottom: 0; }
+
+/* The budget. */
+:is(#main-content, main) .sx .sx-sum .sx-total + .sx-tag { margin-top: 10px; }
+:is(#main-content, main) .sx .sx-sum > :first-child .sx-total { color: var(--kg-copy); }
+.sx-sum .sx-lines { border-bottom: 1px solid var(--kg-rule); }
+:is(#main-content, main) .sx .sx-sum .sx-lines + p { margin-top: 20px; max-width: 58ch; }
+:is(#main-content, main) .sx .sg-verdict { margin-top: 88px; max-width: 19em; line-height: 1.02; text-wrap: pretty; font-variant-numeric: tabular-nums; }
+.sx .sg-verdict strong { font-weight: 400; }
+.sx-cost .p2-cta-row { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 12px; margin: 40px 0 0; }
+:is(#main-content, main) .sx-cost .sx-fine { margin-top: 64px; }
+
+.sx-four .sx-cols-open { margin-top: 72px !important; }
+:is(#main-content, main) .sx-four .sx-cols h3 { font-family: 'neue-haas-grotesk-display', var(--sans); word-spacing: 0.07em; font-weight: 400; font-size: clamp(24px, 2vw, 30px); line-height: 1.12; letter-spacing: -0.025em; margin-left: -0.02em; max-width: 15em; text-wrap: balance; }
+:is(#main-content, main) .sx-four .sx-cols .sx-tag { margin-top: 12px; }
+:is(#main-content, main) .sx-four .sx-cols .sx-tag + p { margin-top: 14px; max-width: 58ch; }
+
+.sx-more .sx-cols-open { margin-top: 72px !important; }
+:is(#main-content, main) .sx-more .sx-cols h3 { text-wrap: balance; }
+:is(#main-content, main) .sx-more .sx-cols p + p { margin-top: 14px; }
+
+:is(#main-content, main) .sx-refs h2 { font-size: clamp(40px, 4.7vw, 70px); }
+:is(#main-content, main) .sx-refs h2 + p { margin-top: 24px; }
+.sg-url { color: var(--kg-muted); overflow-wrap: anywhere; }
+
+/* Short commands stay in one piece, and a price starts with a capital. */
+.sx:is(.sx-table-sec, .sx-both) :is(p, td, li, span) > code { white-space: nowrap; }
+.sx-cost .sx-total { display: block; }
+.sx-cost .sx-total::first-letter { text-transform: capitalize; }
+
+@media (max-width: 1000px) {
+  .sx-truth .sx-split { min-height: 0; }
+  .sx-spans .sx-cols { gap: 40px 32px; width: auto; }
+  .sx-spans .sx-cols li { width: auto; }
+  .sx-spans { --s: calc((100vw - 48px) / 4); }
+  .sx-spans .sg-tool + .sg-tool { left: 0; bottom: 53%; }
+  .sx-spans .sx-field + .sx-cols { margin-top: 40px; }
+}
+@media (max-width: 760px) {
+  .sx-lead-say .sx-cols { margin-top: 36px; gap: 14px; }
+  .sg-row { row-gap: 56px; }
+  .sx-sides .sx-field { height: 420px; }
+  .sx-sides .sx-pair, .sx-runs .sx-pair { margin-top: 48px; }
+  .sx-spans .sx-field { height: 560px; }
+  .sx-spans .sx-cols { gap: 32px; }
+  .sg-groups, .sx-four .sx-cols-open, .sx-more .sx-cols-open { margin-top: 48px !important; }
+  .sg-groups > div { padding: 22px 0 16px; gap: 22px; }
+  .sg-groups ul { columns: 1; }
+  .sg-groups li { padding-bottom: 24px; }
+  :is(#main-content, main) .sx .sg-claim { margin-top: 48px; }
+  :is(#main-content, main) .sx .sg-verdict { margin-top: 64px; }
+  .sx-runs .sx-code, .sg-file .sx-code { font-size: 12.8px; }
+}
+html main#main-content.sx-page .sx .sx-cell code { white-space: nowrap; }
+
+@media (max-width: 1000px) {
+  html #main-content .sx-spans .sx-cols { grid-template-columns: repeat(4, minmax(0, 1fr)); width: auto; }
+  html #main-content .sx-spans .sx-cols li { width: auto; }
+}

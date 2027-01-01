@@ -1,0 +1,354 @@
+[
+ {
+  "s": "content=\"How Keygraph protects your model key\"",
+  "cn": "content=\"Keygraph 如何保护你的模型密钥\""
+ },
+ {
+  "s": "content=\"Every Keygraph edition runs on your own model key and provider account. Where you set the key, where each model request goes, and the security controls on every path.\"",
+  "cn": "content=\"每个 Keygraph 版本都运行在你自己的模型密钥与提供方账户上。密钥设置在哪里、每个模型请求去向何方，以及每条路径上的安全控制。\""
+ },
+ {
+  "s": " <a href=\"/docs/explanations/model-keys/\" aria-current=\"page\" class=\"astro-3ii7xxms\"> <span class=\"astro-3ii7xxms\">Model keys</span>  </a> ",
+  "cn": " <a href=\"/docs/explanations/model-keys/\" aria-current=\"page\" class=\"astro-3ii7xxms\"> <span class=\"astro-3ii7xxms\">模型密钥</span>  </a> "
+ },
+ {
+  "s": " <a href=\"#next\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">Next</span> </a>  ",
+  "cn": " <a href=\"#next\" class=\"astro-gnoq344e\" style=\"--depth: 0;\"> <span class=\"astro-gnoq344e\" style=\"--depth: 0;\">下一步</span> </a>  "
+ },
+ {
+  "s": "How Keygraph protects your model key",
+  "cn": "Keygraph 如何保护你的模型密钥"
+ },
+ {
+  "s": "Keygraph is built so your model key stays yours. Every edition runs on your own key and your own provider account, and you pay that provider directly at their rates. Keygraph adds no markup and never meters or resells inference. Keygraph never uses your code or findings to train a model, and what your provider does with the requests it receives is set by your account with that provider. In Shannon 开源版 and 企业版, model requests never touch Keygraph. In Pro, Keygraph’s LLM gateway routes them under your key, inside Keygraph’s security controls, and Keygraph’s SOC 2 Type II report is available under NDA.",
+  "cn": "Keygraph 的设计让你的模型密钥始终属于你。每个版本都运行在你自己的密钥与你自己的提供方账户上，你按提供方的费率直接向它付费。Keygraph 不加价，也从不计量或转售推理用量。Keygraph 绝不使用你的代码或发现项来训练模型；你的提供方如何处理它收到的请求，由你与该提供方的账户条款决定。使用 Shannon 开源版与 Enterprise 时，模型请求绝不经过 Keygraph。在 Pro 中，Keygraph 的 LLM 网关在你的密钥下路由这些请求，处于 Keygraph 的安全控制之内，且签署 NDA 后可提供 Keygraph 的 SOC 2 Type II 报告。"
+ },
+ {
+  "s": "Edition",
+  "cn": "版本"
+ },
+ {
+  "s": "Where you set the key",
+  "cn": "密钥设置在哪里"
+ },
+ {
+  "s": "Where model requests go",
+  "cn": "模型请求发往何处"
+ },
+ {
+  "s": "Does Keygraph see the traffic?",
+  "cn": "Keygraph 能看到流量吗？"
+ },
+ {
+  "s": "On your machine, or as a CI secret",
+  "cn": "在你的机器上，或作为 CI secret"
+ },
+ {
+  "s": "Straight to the provider or endpoint you configure",
+  "cn": "直接发往你配置的提供方或端点"
+ },
+ {
+  "s": "Never",
+  "cn": "绝不"
+ },
+ {
+  "s": "In your own deployment, with credentials you hold",
+  "cn": "在你自己的部署中，凭据由你持有"
+ },
+ {
+  "s": "Only to the endpoint you configure",
+  "cn": "只发往你配置的端点"
+ },
+ {
+  "s": "Shannon 开源版 or 企业版 with a local model",
+  "cn": "Shannon 开源版或 Enterprise 配合本地模型"
+ },
+ {
+  "s": "Nowhere outside your network",
+  "cn": "不离开你的网络"
+ },
+ {
+  "s": "To your Ollama, vLLM, or LM Studio server",
+  "cn": "发往你的 Ollama、vLLM 或 LM Studio 服务器"
+ },
+ {
+  "s": "Never. Model requests stay on your network",
+  "cn": "绝不。模型请求留在你的网络内"
+ },
+ {
+  "s": "Pro and the 社区计划",
+  "cn": "Pro 与社区计划"
+ },
+ {
+  "s": "An Org Admin saves it in Keygraph, for each workspace",
+  "cn": "由组织管理员（Org Admin）保存在 Keygraph 中，每个工作区一份"
+ },
+ {
+  "s": "Through Keygraph’s LLM gateway, under your key, to your provider",
+  "cn": "经由 Keygraph 的 LLM 网关，在你的密钥下发往你的提供方"
+ },
+ {
+  "s": "Yes. The gateway makes the calls under your key and logs prompts and responses, kept in your region and deleted after 45 days",
+  "cn": "是。网关在你的密钥下发起调用，并记录提示与响应，保存在你所在区域，45 天后删除"
+ },
+ {
+  "s": "Supported models",
+  "cn": "支持的模型"
+ },
+ {
+  "s": "Section titled “Supported models”",
+  "cn": "小节 “支持的模型”"
+ },
+ {
+  "s": "<strong>Built in:</strong> Anthropic, OpenAI, xAI, and AWS Bedrock, configured by provider ID. xAI’s own API currently declines security workloads, and Shannon 3.7.0 stops the scan at startup when it does, so run Grok models through AWS Bedrock or Azure for now.",
+  "cn": "<strong>内置：</strong>Anthropic、OpenAI、xAI 与 AWS Bedrock，按提供方 ID 配置。xAI 自家的 API 目前会拒绝安全类工作负载，遇到时 Shannon 3.7.0 会在启动时停止扫描，所以目前请经由 AWS Bedrock 或 Azure 运行 Grok 模型。"
+ },
+ {
+  "s": "<strong>Gateways and routers:</strong> any OpenAI- or Anthropic-compatible gateway you run, through a custom base URL (Shannon 开源版 and 企业版), or a router such as OpenRouter (Shannon 开源版). Your own routing and policy apply. In Pro, model requests run through Keygraph’s LLM gateway under your key.",
+  "cn": "<strong>网关与路由器：</strong>你自建的任何 OpenAI 或 Anthropic 兼容网关，通过自定义 base URL 使用（Shannon 开源版与 Enterprise），或 OpenRouter 之类的路由器（Shannon 开源版）。适用你自己的路由与策略。在 Pro 中，模型请求在你的密钥下经由 Keygraph 的 LLM 网关运行。"
+ },
+ {
+  "s": "Shannon: Keygraph never receives your key",
+  "cn": "Shannon：Keygraph 永远不会收到你的密钥"
+ },
+ {
+  "s": "Section titled “Shannon: Keygraph never receives your key”",
+  "cn": "小节 “Shannon：Keygraph 永远不会收到你的密钥”"
+ },
+ {
+  "s": "Each run sends model requests straight from that machine to the provider or endpoint you configured. Keygraph never receives your source, your model traffic, or your key. A custom model configuration file describes the model and never has to hold a secret, because Shannon reads the credential from the environment.",
+  "cn": "每次运行都把模型请求从那台机器直接发送到你配置的提供方或端点。Keygraph 永远不会收到你的源码、模型流量或密钥。自定义模型配置文件只描述模型，从不需要保存机密，因为 Shannon 从环境中读取凭据。"
+ },
+ {
+  "s": "In CI, the key lives in your platform’s secret store:",
+  "cn": "在 CI 中，密钥保存在你平台的机密存储里："
+ },
+ {
+  "s": "<strong>GitHub Actions:</strong> store the key as a repository or environment secret and pass the Action a secret reference, never a literal. Run the workflow from a private repository, and keep the key off workflows triggered by pull requests from forks.",
+  "cn": "<strong>GitHub Actions：</strong>把密钥存为仓库或环境 secret，并给 Action 传递 secret 引用，而不是字面量。从私有仓库运行工作流，并确保密钥不出现在由 fork 的拉取请求触发的工作流中。"
+ },
+ {
+  "s": "<strong>GitLab CI:</strong> store the key as a masked CI/CD variable.",
+  "cn": "<strong>GitLab CI：</strong>把密钥存为掩码的 CI/CD 变量。"
+ },
+ {
+  "s": "Model requests go only to the provider or endpoint you configured, and attack traffic goes only to the target you name. The runner also downloads Shannon itself (the npm package and its Docker images) and a model catalogue from pi.dev. Model requests carry source and application context, so point Shannon at a model you host to keep that context inside your network too.",
+  "cn": "模型请求只发往你配置的提供方或端点，攻击流量只发往你指名的目标。runner 还会下载 Shannon 本身（npm 包及其 Docker 镜像）以及来自 pi.dev 的模型目录。模型请求会携带源码与应用上下文，因此若要把这些上下文也留在你的网络内，请把 Shannon 指向你自托管的模型。"
+ },
+ {
+  "s": "企业版: model requests never touch Shannon 企业版 runs inside your AWS, GCP, or Azure account or your own network, with no Keygraph-managed control plane. It uses model credentials you hold, and model requests leave your environment only to reach the endpoint you configure: a provider, a private cloud endpoint such as Bedrock, your own gateway, or a local model.",
+  "cn": "Enterprise：模型请求绝不经过 Keygraph——Shannon Enterprise 运行在你的 AWS、GCP 或 Azure 账户或你自己的网络中，没有 Keygraph 管理的控制平面。它使用你持有的模型凭据，模型请求只在访问你所配置的端点时才离开你的环境：某个提供方、私有云端点（如 Bedrock）、你自己的网关或本地模型。"
+ },
+ {
+  "s": "Section titled “企业版: model requests never touch Shannon 企业版 runs inside your AWS, GCP, or Azure account or your own network, with no Keygraph-managed control plane. It uses model credentials you hold, and model requests leave your environment only to reach the endpoint you configure: a provider, a private cloud endpoint such as Bedrock, your own gateway, or a local model.”",
+  "cn": "小节 “Enterprise：模型请求绝不经过 Keygraph——Shannon Enterprise 运行在你的 AWS、GCP 或 Azure 账户或你自己的网络中，没有 Keygraph 管理的控制平面。它使用你持有的模型凭据，模型请求只在访问你所配置的端点时才离开你的环境：某个提供方、私有云端点（如 Bedrock）、你自己的网关或本地模型。”"
+ },
+ {
+  "s": "Source, scan results, and stored platform data are stored inside your security perimeter.",
+  "cn": "源码、扫描结果与存储的平台数据都保存在你的安全边界之内。"
+ },
+ {
+  "s": "Saved model keys are stored encrypted, entirely inside your environment. For encryption details, contact <a href=\"mailto:security@keygraph.io\">security@keygraph.io</a>.",
+  "cn": "已保存的模型密钥加密存储，完全在你的环境之内。加密细节请联系 <a href=\"mailto:security@keygraph.io\">security@keygraph.io</a>。"
+ },
+ {
+  "s": "企业版 can be installed air-gapped. Once installed, it runs with no internet access. Installs and upgrades reach Keygraph’s registry, over AWS PrivateLink, Azure Private Endpoint, or Private Google Access if you prefer, and there’s no license server, check-in, or telemetry to Keygraph.",
+  "cn": "Enterprise 可以物理隔离（air-gapped）安装。安装后无需互联网接入即可运行。安装与升级可按你的偏好经由 AWS PrivateLink、Azure Private Endpoint 或 Private Google Access 访问 Keygraph 的制品仓库，且没有许可证服务器、签到校验或发往 Keygraph 的遥测。"
+ },
+ {
+  "s": "Pro and the 社区计划: your key, Keygraph’s controls",
+  "cn": "Pro 与社区计划：你的密钥，Keygraph 的控制"
+ },
+ {
+  "s": "Section titled “Pro and the 社区计划: your key, Keygraph’s controls”",
+  "cn": "小节 “Pro 与社区计划：你的密钥，Keygraph 的控制”"
+ },
+ {
+  "s": "Pro and the 社区计划 are hosted by Keygraph on AWS, in a US or EU region, with no cross-region replication of customer data. You add your own model key, and Keygraph’s LLM gateway routes each request to your provider under that key. Your provider bills you directly, and Keygraph runs the control plane for provider limits, budgets, retries, and failed scans, so bringing your own key adds no platform for you to operate.",
+  "cn": "Pro 与社区计划由 Keygraph 托管在 AWS 上，位于美国或欧盟区域，客户数据不做跨区域复制。你添加自己的模型密钥，Keygraph 的 LLM 网关在该密钥下把每个请求路由到你的提供方。你的提供方直接向你计费，而 Keygraph 运行提供方限额、预算、重试与失败扫描的控制平面，因此自带密钥不会给你增加需要运维的平台。"
+ },
+ {
+  "s": "How Keygraph stores your key:",
+  "cn": "Keygraph 如何存储你的密钥："
+ },
+ {
+  "s": "Keygraph stores your model key encrypted, and Keygraph’s LLM gateway keeps a second encrypted copy because it makes the model calls. Scan and pentest workers never see your model key. For encryption details, contact <a href=\"mailto:security@keygraph.io\">security@keygraph.io</a>.",
+  "cn": "Keygraph 加密存储你的模型密钥；Keygraph 的 LLM 网关因为要发起模型调用，会保留第二份加密副本。扫描与渗透测试 worker 永远看不到你的模型密钥。加密细节请联系 <a href=\"mailto:security@keygraph.io\">security@keygraph.io</a>。"
+ },
+ {
+  "s": "<strong>Never shown again.</strong> A saved key is never shown again, in the UI or the API.",
+  "cn": "<strong>永不再显示。</strong>已保存的密钥不会再显示，无论是在 UI 还是 API 中。"
+ },
+ {
+  "s": "<strong>Admins only.</strong> Only Org Admins can add, replace, or remove keys. An API key can’t be given that permission, so a CI pipeline can’t read or change them. Each workspace has its own keys.",
+  "cn": "<strong>仅管理员可操作。</strong>只有组织管理员可以添加、替换或删除密钥。API key 无法被授予该权限，因此 CI 流水线无法读取或更改它们。每个工作区有自己的密钥。"
+ },
+ {
+  "s": "<strong>Rotation and removal.</strong> To rotate, an Org Admin replaces the key, and both stored copies change right away. Removing the provider deletes both copies.",
+  "cn": "<strong>轮换与删除。</strong>轮换时，由组织管理员替换密钥，两份存储副本立即同步更换。删除提供方会同时删除两份副本。"
+ },
+ {
+  "s": "The controls around your key and your code:",
+  "cn": "围绕你的密钥与代码的控制："
+ },
+ {
+  "s": "<strong>Isolated compute.</strong> Each pentest runs in its own isolated, single-use container, never shared across tenants. When the run ends, the container is terminated and its storage is wiped.",
+  "cn": "<strong>隔离计算。</strong>每次渗透测试都在自己的隔离、一次性容器中运行，从不在租户之间共享。运行结束后，容器被终止，其存储被清空。"
+ },
+ {
+  "s": "<strong>Minimal retention.</strong> The full source tree is never persisted. The code-derived data a feature needs is encrypted at rest.",
+  "cn": "<strong>最小保留。</strong>完整源码树绝不持久化保存。功能所需的代码派生数据在静态存储时加密。"
+ },
+ {
+  "s": "<strong>Gateway logs.</strong> Keygraph’s LLM gateway logs full prompts and responses, plus the model, token counts, cost, and latency of each request. Logs stay in your region and are deleted after 45 days.",
+  "cn": "<strong>网关日志。</strong>Keygraph 的 LLM 网关记录完整的提示与响应，以及每次请求的模型、token 数、成本与延迟。日志保留在你所在区域，45 天后删除。"
+ },
+ {
+  "s": "<strong>Encrypted in transit.</strong> All integration and API traffic uses TLS 1.2 or higher.",
+  "cn": "<strong>传输加密。</strong>所有集成与 API 流量使用 TLS 1.2 或更高版本。"
+ },
+ {
+  "s": "<strong>Least privilege.</strong> Source control integrations default to read-only access on the repositories you select.",
+  "cn": "<strong>最小权限。</strong>源码托管集成对你选择的仓库默认只读访问。"
+ },
+ {
+  "s": "<strong>Audited.</strong> A SOC 2 Type II report is available under NDA.",
+  "cn": "<strong>经过审计。</strong>签署 NDA 后可提供 SOC 2 Type II 报告。"
+ },
+ {
+  "s": "The <a href=\"https://keygraph.io/code-security-posture\">code security posture</a> page lists the controls Keygraph applies to your source code. For vendor security assessments, <a href=\"mailto:security@keygraph.io\">security@keygraph.io</a> provides audit-ready documentation, including key management and incident response procedures.",
+  "cn": "<a href=\"https://keygraph.io/code-security-posture\">代码安全态势</a>页面列出了 Keygraph 对你的源码实施的各项控制。如需供应商安全评估，<a href=\"mailto:security@keygraph.io\">security@keygraph.io</a> 可提供面向审计的文档，包括密钥管理与事件响应流程。"
+ },
+ {
+  "s": "Fully disconnected: a model you host",
+  "cn": "完全断网：你自托管的模型"
+ },
+ {
+  "s": "Section titled “Fully disconnected: a model you host”",
+  "cn": "小节 “完全断网：你自托管的模型”"
+ },
+ {
+  "s": "Serve a model on Ollama, vLLM, or LM Studio inside your network, and no model request leaves it. Shannon 开源版 and 企业版 can both run this way. 企业版 also installs fully air-gapped. It runs with no internet access once installed, and its installs and upgrades reach Keygraph’s registry, over AWS PrivateLink, Azure Private Endpoint, or Private Google Access if you prefer.",
+  "cn": "在你的网络内用 Ollama、vLLM 或 LM Studio 服务一个模型，模型请求就不会离开你的网络。Shannon 开源版与 Enterprise 都可以这样运行。Enterprise 还支持完全物理隔离（air-gapped）安装：安装后无需互联网接入即可运行，安装与升级可按你的偏好经由 AWS PrivateLink、Azure Private Endpoint 或 Private Google Access 访问 Keygraph 的制品仓库。"
+ },
+ {
+  "s": "The server must expose an OpenAI-compatible API with tool calling, and the model must support tool calling: Shannon runs every step as a tool call, so a text-only model can’t drive a scan. Test your model on a staging app before you rely on it.",
+  "cn": "该服务器必须提供支持工具调用的 OpenAI 兼容 API，且模型本身必须支持工具调用：Shannon 把每一步都作为工具调用来运行，纯文本模型无法驱动扫描。在依赖它之前，先在预发布应用上测试你的模型。"
+ },
+ {
+  "s": "Section titled “FAQ”",
+  "cn": "小节 “FAQ”"
+ },
+ {
+  "s": "Does Keygraph ever see my model key?",
+  "cn": "Keygraph 能看到我的模型密钥吗？"
+ },
+ {
+  "s": "Section titled “Does Keygraph ever see my model key?”",
+  "cn": "小节 “Keygraph 能看到我的模型密钥吗？”"
+ },
+ {
+  "s": "With Shannon 开源版 and 企业版, no. The key stays in your environment, and every model request goes straight to your provider or endpoint. In Pro and the 社区计划, Keygraph’s LLM gateway uses your key to make the model calls and keeps its own encrypted copy for that purpose. Scan and pentest workers never see the key, a saved key is never shown again in the UI or the API, and only Org Admins can add, replace, or remove it. Keygraph’s audit documentation covers its key management procedures: ask <a href=\"mailto:security@keygraph.io\">security@keygraph.io</a>.",
+  "cn": "使用 Shannon 开源版与 Enterprise 时，看不到。密钥留在你的环境中，每个模型请求都直接发往你的提供方或端点。在 Pro 与社区计划中，Keygraph 的 LLM 网关用你的密钥发起模型调用，并为此保留自己的加密副本。扫描与渗透测试 worker 永远看不到密钥，已保存的密钥不会再在 UI 或 API 中显示，且只有组织管理员可以添加、替换或删除它。Keygraph 的审计文档涵盖其密钥管理流程：请联系 <a href=\"mailto:security@keygraph.io\">security@keygraph.io</a>。"
+ },
+ {
+  "s": "Do I pay Keygraph for model usage?",
+  "cn": "模型用量需要付钱给 Keygraph 吗？"
+ },
+ {
+  "s": "Section titled “Do I pay Keygraph for model usage?”",
+  "cn": "小节 “模型用量需要付钱给 Keygraph 吗？”"
+ },
+ {
+  "s": "No. In every edition you pay your model provider directly, and Keygraph adds no markup. Pro is $50 per active developer per month, and the 社区计划 is $0 in cloud service fees.",
+  "cn": "不需要。在每个版本中你都直接向模型提供方付费，Keygraph 不加价。Pro 为每位活跃开发者每月 $50，社区计划云服务费为 $0。"
+ },
+ {
+  "s": "Is my code used to train models?",
+  "cn": "我的代码会被用来训练模型吗？"
+ },
+ {
+  "s": "Section titled “Is my code used to train models?”",
+  "cn": "小节 “我的代码会被用来训练模型吗？”"
+ },
+ {
+  "s": "Not by Keygraph, in any edition. Keygraph never uses your code or findings to train a model. What your model provider does with the requests it receives is set by your account with that provider, so check its data settings.",
+  "cn": "Keygraph 不会，任何版本都不会。Keygraph 绝不使用你的代码或发现项来训练模型。你的模型提供方如何处理它收到的请求，由你与该提供方的账户条款决定，请查看其数据设置。"
+ },
+ {
+  "s": "Can I review Keygraph’s security documentation?",
+  "cn": "我可以查阅 Keygraph 的安全文档吗？"
+ },
+ {
+  "s": "Section titled “Can I review Keygraph’s security documentation?”",
+  "cn": "小节 “我可以查阅 Keygraph 的安全文档吗？”"
+ },
+ {
+  "s": "Yes. Keygraph’s own SOC 2 Type II report is available under NDA, and <a href=\"mailto:security@keygraph.io\">security@keygraph.io</a> sends audit documentation for security reviews.",
+  "cn": "可以。Keygraph 自己的 SOC 2 Type II 报告可在签署 NDA 后提供，<a href=\"mailto:security@keygraph.io\">security@keygraph.io</a> 会为安全评审发送审计文档。"
+ },
+ {
+  "s": "Which edition keeps my code and model requests inside my network?",
+  "cn": "哪个版本能把我的代码与模型请求留在我的网络内？"
+ },
+ {
+  "s": "Section titled “Which edition keeps my code and model requests inside my network?”",
+  "cn": "小节 “哪个版本能把我的代码与模型请求留在我的网络内？”"
+ },
+ {
+  "s": "Shannon 开源版 or 企业版 with a model you host. 企业版 can also reach your own Bedrock or Azure OpenAI over a private endpoint. Either way, Shannon downloads its package and images unless they’re already on the host, and 企业版 installs and upgrades reach Keygraph’s registry, over AWS PrivateLink, Azure Private Endpoint, or Private Google Access if you prefer.",
+  "cn": "Shannon 开源版或 Enterprise 配合你自托管的模型。Enterprise 还可以经由私有端点访问你自己的 Bedrock 或 Azure OpenAI。无论哪种方式，Shannon 都会下载它的软件包与镜像（除非主机上已有），Enterprise 的安装与升级则可按你的偏好经由 AWS PrivateLink、Azure Private Endpoint 或 Private Google Access 访问 Keygraph 的制品仓库。"
+ },
+ {
+  "s": "Section titled “Next”",
+  "cn": "小节 “下一步”"
+ },
+ {
+  "s": "<a href=\"/docs/how-to/ai-providers/\">Configure your AI provider</a>",
+  "cn": "<a href=\"/docs/how-to/ai-providers/\">配置你的 AI 提供方</a>"
+ },
+ {
+  "s": "<a href=\"/docs/explanations/which-edition/\">Which edition do you need?</a>",
+  "cn": "<a href=\"/docs/explanations/which-edition/\">选哪个版本？</a>"
+ },
+ {
+  "s": "<a href=\"https://keygraph.io/code-security-posture\">Code security posture</a>",
+  "cn": "<a href=\"https://keygraph.io/code-security-posture\">代码安全态势</a>"
+ },
+ {
+  "s": "<a href=\"/demo?to=https%3A%2F%2Fcal.com%2Fteam%2Fkeygraph%2Fkeygraph-technical-demo\">Book a technical demo</a>",
+  "cn": "<a href=\"/demo?to=https%3A%2F%2Fcal.com%2Fteam%2Fkeygraph%2Fkeygraph-technical-demo\">预约技术演示</a>"
+ },
+ {
+  "s": "How Keygraph protects your model key | Shannon 文档",
+  "cn": "Keygraph 如何保护你的模型密钥（汉化版）| Shannon 文档"
+ },
+ {
+  "s": "<h2 id=\"next\">Next</h2>",
+  "cn": "<h2 id=\"next\">下一步</h2>"
+ },
+ {
+  "s": "<strong>Local models (Shannon 开源版 and 企业版):</strong> Ollama, vLLM, or LM Studio. In Shannon, describe the server in a custom model configuration file passed with ",
+  "cn": "<strong>本地模型（Shannon 开源版与 Enterprise）：</strong>Ollama、vLLM 或 LM Studio。在 Shannon 中，用一个自定义模型配置文件描述该服务器，配置文件通过 "
+ },
+ {
+  "s": ". The server must expose an OpenAI-compatible API with tool calling.",
+  "cn": " 传入。该服务器必须提供支持工具调用的 OpenAI 兼容 API。"
+ },
+ {
+  "s": "Shannon runs where you run it, and so does your key. The interactive setup stores your provider and key on that machine, in ",
+  "cn": "Shannon 在你运行它的地方运行，你的密钥也是如此。交互式设置会把你的提供方与密钥存储在那台机器上的 "
+ },
+ {
+  "s": ", readable only by your user:",
+  "cn": " 中，仅你的用户可读："
+ },
+ {
+  "s": "<strong>Any other CI:</strong> keep the key in your CI’s secret store and expose it to the job as ",
+  "cn": "<strong>其他任何 CI：</strong>把密钥保存在你 CI 的机密存储中，并以 "
+ },
+ {
+  "s": ", then run Shannon headlessly from the CLI on a runner with Docker and Docker Compose v2 that can reach staging. See <a href=\"/docs/how-to/ci-cd/#other-ci-systems\">Other CI systems</a>.",
+  "cn": " 暴露给作业，然后在一台能访问预发布环境、装有 Docker 与 Docker Compose v2 的 runner 上，从 CLI 无界面运行 Shannon。参见<a href=\"/docs/how-to/ci-cd/#other-ci-systems\">其他 CI 系统</a>。"
+ }
+]
