@@ -23,7 +23,7 @@
 
 | 批 | 内容 | 页数 | 状态 |
 |---|---|---|---|
-| B0 | removed 2 页 + astro.config sidebar 清理 + 构建演练 | 2 | ⬜ |
+| B0 | removed 2 页 + astro.config sidebar 清理 + 构建演练 | 2 | ✅ |
 | B1 | updates·入口三件套：README 落地页 + install + mcp-install | 3 | ⬜ |
 | B2 | updates·机制大页：ARCHITECTURE + lifecycle-ops + managed-workstreams + marker-file | 4 | ⬜ |
 | B3 | updates·中改 10：frontend-api usage windows companion-crates users macos deploy auto-improvement-loop auto-scope https-via-proxy | 10 | ⬜ |

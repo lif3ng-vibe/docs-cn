@@ -81,7 +81,6 @@ export default defineConfig({
 						{ label: '自动改进循环调研', slug: 'auto-improvement-loop' },
 						{ label: '自动改进评审门（Eval Gates）', slug: 'auto-improve-eval-gates' },
 						{ label: '自动改进示例评分器', slug: 'auto-improve-eval' },
-						{ label: '自动改进 SkillOpt 路线图', slug: 'auto-improve-skillopt-roadmap' },
 					],
 				},
 				{
@@ -96,13 +95,6 @@ export default defineConfig({
 						{ label: 'cognee 调研报告', slug: 'research-cognee' },
 						{ label: 'cognee 问题与 PR 痛点', slug: 'issues-cognee' },
 						{ label: 'MemPalace 问题与架构综合', slug: 'issues-mempalace' },
-					],
-				},
-				{
-					label: '项目',
-					items: [
-						// 文件名与 slug 保持 v03-roadmap（Astro slug 会剥点，v0.3-roadmap.md 曾导致文件名与线上 URL 不一致）
-						{ label: 'v0.3 路线图', slug: 'v03-roadmap' },
 					],
 				},
 			],
