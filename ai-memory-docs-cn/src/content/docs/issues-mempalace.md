@@ -8,7 +8,7 @@ source: "https://github.com/akitaonrails/ai-memory/blob/main/docs/issues-mempala
 > **历史快照（2026-05-24）。** 保留本文件是因为架构文档引用了这些具体失败模式；下文的 issue 状态与版本论断不是当前的产品指引。最新经评审的竞争者状态见 [`research-2026-landscape.md`](/research-2026-landscape/)。
 
 > 来源：GitHub `MemPalace/mempalace`。
-> 2026-05-24 抓取。仓库：52.7k star、MIT、Python、2026-04-05 创建、v3.3.5、241 个开放 issue、约 7 周 1600 个 PR。维护者发布异常坦诚的历史笔记（见 `docs/HISTORY.md`，他们在这里公开撤回过度宣称）。主导主题：**ChromaDB/HNSW/FTS5 在并发写入下的损坏**、**静默持久化失败**、**毁数据的修复工具**、**嵌入模型漂移**。
+> 2026-05-24 抓取。仓库：52.7k star、MIT、Python、2026-04-05 创建、v3.3.5、241 个开放 issue、约 7 周 1600 个 PR。维护者发布异常坦诚的历史笔记（见 `docs/HISTORY.md`，他们在这里公开撤回过度宣称）。主导主题：**ChromaDB/HNSW/FTS5 在并发写入下的损坏****静562默持久化失败****毁574数据的修复工具****嵌587入模型漂移**。
 
 ## MemPalace 是什么（一段话）
 
@@ -22,7 +22,7 @@ source: "https://github.com/akitaonrails/ai-memory/blob/main/docs/issues-mempala
 
 - **#1596**：*「Claude Code Stop 钩子每次会话结束异步孵化 `mempalace mine`。多个 Claude 会话同时关闭时……多个 mine 进程在无互斥守卫下启动。这些重叠进程并发写 FTS5 影子表，其中一个中途被杀时……留下畸形的 `embedding_fulltext_search`。」*`PRAGMA integrity_check` 返回 `ok`（行完好）但 `quick_check` 失败（FTS5 索引畸形）→ `repair` 拒绝运行。
 - **#1599**：本应修复它的瞬态向量失败缓解之后，活跃写入下 FTS5 损坏依旧复发。
-- **#1581**：**单个 Claude Code 会话内**并发 ChromaDB 客户端（MCP 服务器 + 钩子子进程 + 自动摄取 mine）造成的 HNSW 损坏。
+- **#1581****单1598个 Claude Code 会话内**并发 ChromaDB 客户端（MCP 服务器 + 钩子子进程 + 自动摄取 mine）造成的 HNSW 损坏。
 - **#1253**：PreCompact 钩子双摄取竞态损坏 HNSW：*「没有 palace 级写锁。」*
 - **#1564**：连单写入者清扫都能触发过期 HNSW 隔离。
 - **#1514**（社区补丁，中文）：双客户端并发读写：用户自己发布了 `flock + threading.Lock` 双锁补丁。
@@ -124,7 +124,7 @@ ChromaDB 拖进 `onnxruntime`、`grpcio`、`numpy` 与一层 Rust 绑定。
 2. **LongMemEval 作一等公民的诚实评测（我们的 M10）。** MemPalace 接好了评测框架并在 `docs/HISTORY.md` 里*发布留出集 R@5 与撤回*。他们的 `tests/test_readme_claims.py`（公开宣称没有代码背书就让构建失败的测试）是值得照抄的模式。建 M10 时采纳该方法论（留出集切分、不追头条数字）。
 3. **幂等、可续跑摄取的确定性 ID。** MemPalace 的清扫器用 `session_id + message_uuid` 确定性抽屉 ID 加游标，让崩溃的 mine 无重复续跑。我们的钩子摄取可为重放安全采纳同样的。
 4. **轻量时间知识图谱三元组**（主/谓/宾 + 显式失效的 `valid_from`/`valid_to`）。我们有 `links` 表；MemPalace 的 KG（`knowledge_graph.py`）及其 #1416「每天结束时把抽屉论断晋升进 KG 三元组」与我们的整编押韵。可以是「随时间变化的事实」（现在谁拥有 X vs 以前）的未来层。
-5. **索引健康监控 + 修复路径，安全地做。** sqlite-vec 在 v0.2 落地时，监控索引健康（MemPalace 的链接数据比守卫是个好范本）**并**让修复坟场先行。他们的 #1394/#1595 展示了哪里会出问题：毁行的修复、解析错字段而放过万亿级损坏的健康检查。
+5. **索引健康监控 + 修复路径，安全地做。** sqlite-vec 在 v0.2 落地时，监控索引健康（MemPalace 的链接数据比守卫是个好范本**并7491**让修复坟场先行。他们的 #1394/#1595 展示了哪里会出问题：毁行的修复、解析错字段而放过万亿级损坏的健康检查。
 6. **透明的基准/宣称文化。** 记录更正的 `HISTORY.md` 比干净的营销页建立更多信任，我们也该这么做。
 
 ## MemPalace 踩过、要避开的坑（给我们 v0.2 向量工作的告诫）

@@ -82,7 +82,7 @@ export type ConsolidationTier = "working" | "episodic" | "semantic" | "procedura
 - **钩子（Claude Code、Codex）**：`src/hooks/` 里 12 个钩子脚本，独立 Node 脚本，从 stdin 读 JSON 并以 3s 超时 POST 到 `/agentmemory/observe`。`plugin/hooks/hooks.json` 注册全部 12 个（SessionStart、UserPromptSubmit、PreToolUse、PostToolUse、PostToolUseFailure、PreCompact、SubagentStart/Stop、Notification、TaskCompleted、Stop、SessionEnd）。Codex 得到 6 钩子的子集（`README.md:419`）。
 - **MCP 工具**：`src/mcp/tools-registry.ts` 里 53 个：`memory_recall`、`memory_smart_search`、`memory_save`、`memory_sessions`、`memory_consolidate`、`memory_action_create`、`memory_lease`、`memory_signal_send`、`memory_crystallize` 等。默认只 8 个可见（`AGENTMEMORY_TOOLS=all` 暴露其余，AGENTS.md:114）。
 - **技能**（斜杠命令）：`plugin/skills/{recall,remember,handoff,recap,forget,session-history,commit-context,commit-history}/SKILL.md`；每个是宿主解析 frontmatter 的 markdown 文件。
-- **系统提示词注入**：pre-tool-use 与 session-start 钩子可向 stdout 写至多 4000 字符的记忆上下文，Claude Code 把它前置到下一回合。**默认关闭**（`AGENTMEMORY_INJECT_CONTEXT=false`），因为 token 燃烧抱怨（#143，见 `src/hooks/pre-tool-use.ts:9-22`）。
+- **系统提示词注入**：pre-tool-use 与 session-start 钩子可向 stdout 写至多 4000 字符的记忆上下文，Claude Code 把它前置到下一回合**默6540认关闭**（`AGENTMEMORY_INJECT_CONTEXT=false`），因为 token 燃烧抱怨（#143，见 `src/hooks/pre-tool-use.ts:9-22`）。
 
 ## 6. 跨智能体交接
 

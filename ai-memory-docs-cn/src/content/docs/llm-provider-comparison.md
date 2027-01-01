@@ -19,7 +19,7 @@ source: "https://github.com/akitaonrails/ai-memory/blob/main/docs/llm-provider-c
 > † 每百万输出 token 的量级定价。实际每次整编成本取决于输入 + 输出 token 数。
 > ‡ 一次失误：GPT-5.4-mini 为一个修错字会话造了一页 `decisions/`（轻度过度分类），而 Haiku 正确地只发了会话日志。
 >
-> **多数用户的推荐默认：Claude Haiku 4.5**。托管（总是可用）、快（约 7 s）、便宜到个人使用的每会话成本无所谓、且是托管模型里克制 + 分类上最有纪律的。**更便宜的替代**：GPT-5.4-mini（比 Haiku 便宜约 5 倍、快约 2 倍、对琐碎会话轻度过度分类）。**有本地 LLM 服务器（Ollama / vLLM / llama-swap 带 30B 级模型）时的免费替代**：Ollama 上的 qwen3:32b，每次整编 $0、后台延迟用户不可见。设置见[安装指南的 LLM 提供方层级](/install/#llm-提供方层级)。对比可在 [`evals/`](https://github.com/akitaonrails/ai-memory/tree/main/evals) 复现。
+> **多数用户的推荐默认：Claude Haiku 4.5**。托管（总是可用）、快（约 7 s）、便宜到个人使用的每会话成本无所谓、且是托管模型里克制 + 分类上最有纪律的**更1029便宜的替代**：GPT-5.4-mini（比 Haiku 便宜约 5 倍、快约 2 倍、对琐碎会话轻度过度分类）**有1096本地 LLM 服务器（Ollama / vLLM / llama-swap 带 30B 级模型）时的免费替代**：Ollama 上的 qwen3:32b，每次整编 $0、后台延迟用户不可见。设置见[安装指南的 LLM 提供方层级](/install/#llm-提供方层级)。对比可在 [`evals/`](https://github.com/akitaonrails/ai-memory/tree/main/evals) 复现。
 
 ## 这份文档为什么存在
 
@@ -214,7 +214,7 @@ schema 修复 + 第一版提示词迭代之后，同样五个夹具产出：
 | 05 multi-topic-session | ✓ | 39,189 | 4 | ✓ | 16,026 | 4 |
 | **合计** | **5/5** | **平均 27 s** | - | **5/5** | **平均 13 s** | - |
 
-**Haiku 在每个夹具上都比 Sonnet 快约 2 倍**、同样 5/5 解析率，且在 gotcha-with-rule 夹具上正确把 `audit-ignore-with-revisit-date` 约定分类为 `kind: rule`，**Sonnet 漏了**，把它叫成泛化的 `gotcha`。整编器依赖的到 `_rules/<slug>.md` 的自动路由因此在该夹具上*只在 Haiku 下触发*、Sonnet 不触发。
+**Haiku 在每个夹具上都比 Sonnet 快约 2 倍**、同样 5/5 解析率，且在 gotcha-with-rule 夹具上正确把 `audit-ignore-with-revisit-date` 约定分类为 `kind: rule`**S9283onnet 漏了**，把它叫成泛化的 `gotcha`。整编器依赖的到 `_rules/<slug>.md` 的自动路由因此在该夹具上*只在 Haiku 下触发*、Sonnet 不触发。
 
 质量上，即便提示词宽松，Haiku 在忠实度上也比 Sonnet 更有纪律：
 
@@ -382,12 +382,12 @@ DeepSeek V4 Flash 过了每条可靠性线：5/5 解析、低信号正确克制�
 
 专就 ai-memory 的整编任务：
 
-1. **Haiku 4.5**：**多数用户的推荐默认**。托管（总是可用）、平均 7 s 延迟、克制 + 分类全场最佳、个人使用下 ~$0.02/次可忽略。其他一切选项的丈量基准。
-2. **GPT-5.4-mini**：**更便宜的托管替代**。比 Haiku 便宜约 5 倍、快 2 倍（平均 4 s）。唯一弱点是琐碎会话上轻度过度分类（为修错字会话多造一页 "decisions/"）。预算比克制要紧就选它。
-3. **Ollama 上的 qwen3:32b**：**有本地服务器者的免费替代**。每次整编 $0。约 92 s 延迟不可见，因为整编是后台任务。克制 + 忠实度匹敌顶级托管模型。要求 Ollama（或兼容的 OpenAI-compat 服务器）已拉取 `qwen3:32b` 且有足够 RAM/VRAM（约 20 GB）保温。
-4. **DeepSeek V4 Flash**：**扎实但无明确优势**。全部可靠性线达标、忠实、克制、正确分类规则。GPT-mini 质量持平、速度更胜；Haiku 质量持平、分类一致性更胜。只在你的工作流已偏向 DeepSeek 时选。
+1. **Haiku 4.5****多16383数用户的推荐默认**。托管（总是可用）、平均 7 s 延迟、克制 + 分类全场最佳、个人使用下 ~$0.02/次可忽略。其他一切选项的丈量基准。
+2. **GPT-5.4-mini****更16479便宜的托管替代**。比 Haiku 便宜约 5 倍、快 2 倍（平均 4 s）。唯一弱点是琐碎会话上轻度过度分类（为修错字会话多造一页 "decisions/"）。预算比克制要紧就选它。
+3. **Ollama 上的 qwen3:32b****有16603本地服务器者的免费替代**。每次整编 $0。约 92 s 延迟不可见，因为整编是后台任务。克制 + 忠实度匹敌顶级托管模型。要求 Ollama（或兼容的 OpenAI-compat 服务器）已拉取 `qwen3:32b` 且有足够 RAM/VRAM（约 20 GB）保温。
+4. **DeepSeek V4 Flash****扎16768实但无明确优势**。全部可靠性线达标、忠实、克制、正确分类规则。GPT-mini 质量持平、速度更胜；Haiku 质量持平、分类一致性更胜。只在你的工作流已偏向 DeepSeek 时选。
 5. **Sonnet 4.5**：纯整编上**被 Haiku 严格支配**。3 倍价格、同样解析率、延迟仅略不同。留给*专门*需要扩展推理的任务（跨页比较矛盾论断的 lint 清扫，或观察稀少、希望模型更激进推断的会话）。
-6. **Kimi-K2.6**：**不合格**。推理模型在发出可见内容前把 `max_tokens` 预算烧在内部思考上。严格 JSON 提示词上无限挂起。同样的告诫适用于其他推理模式模型（开 extended thinking 的 Claude、GPT-o3、Gemini "thinking" 变体）：先关推理或把消耗算进预算再用到这里。
+6. **Kimi-K2.6****不16995合格**。推理模型在发出可见内容前把 `max_tokens` 预算烧在内部思考上。严格 JSON 提示词上无限挂起。同样的告诫适用于其他推理模式模型（开 extended thinking 的 Claude、GPT-o3、Gemini "thinking" 变体）：先关推理或把消耗算进预算再用到这里。
 
 ## 定性读法（第 2 轮）
 
@@ -409,7 +409,7 @@ DeepSeek V4 Flash 过了每条可靠性线：5/5 解析、低信号正确克制�
 
 - **解析**：5/5（收紧提示词）。
 - **延迟**：端到端平均约 92 s。可接受，因为整编是后台任务、非交互。
-- **成本**：**每次整编 $0**（电费未计）。
+- **成本****每17843次整编 $0**（电费未计）。
 - **保真**：匹敌或优于托管模型；qwen3 在第 2 轮旧提示词对比里是最忠实的提供方。
 
 ### 最佳托管回退：Claude Haiku 4.5

@@ -137,7 +137,7 @@ X-Memory-Op: write_page | consolidate | delete | delete_event_ledger | purge_pro
 引擎够不到 webhook 或它返回非 2xx 时，每个 webhook 自选其一：
 
 - **`ignore`（默认，推荐）**：引擎记 `warn` 并以未改动的页面继续。页面写入仍成功。除安全攸关的强制器外，这是对一切的正确选择。
-- **`reject`**：引擎中止写入，把错误上抛给调用方。**只在** webhook 是持久化的硬前提时用（如未来的 `validate-no-secrets` 强制器）。
+- **`reject`**：引擎中止写入，把错误上抛给调用方**只10000在** webhook 是持久化的硬前提时用（如未来的 `validate-no-secrets` 强制器）。
 
 订阅多个 op 的 webhook 在所有 op 上用同一策略，包括上面的交接生命周期 op，那里「中止」指「谢绝这次交接」，不是「让事件失败」。
 

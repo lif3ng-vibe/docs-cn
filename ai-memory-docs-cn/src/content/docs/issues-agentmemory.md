@@ -26,7 +26,7 @@ source: "https://github.com/akitaonrails/ai-memory/blob/main/docs/issues-agentme
 - **状态持久化缓冲在 5s 的 `IndexPersistence` 防抖后面**。`state::set` 30s 超时时，未捕获的 `IIIInvocationError` 让 Node 进程崩溃，丢掉上次防抖冲刷以来的全部内存 BM25/向量更新（#204）。
 - **BM25 索引 `mem%3Aindex%3Abm25.bin` 停在约 96 字节**，因为万条观察的语料上每个 `state::set` 都 180s 超时；每次重启付 5 分钟重建（#309，OPEN）。
 - **Ctrl-C / SSH 掉线 / 笔记本休眠时会话永不结束**，于是整编 + 图提取管线从不触发，然后驱逐清扫删掉整个会话（#308，「图本可提取的内容永久丢失」）。
-- **`.env` 里的 `AGENTMEMORY_DROP_STALE_INDEX=true` 毫无作用**：维度守卫直接读 `process.env` 而其他一切读 `getMergedEnv()`。**同一代码库两条配置读取路径**（#456）。叠加 #469（磁盘上 2048 维向量索引 vs 提供方 384 维），用户被困且无可用的恢复路径。
+- **`.env` 里的 `AGENTMEMORY_DROP_STALE_INDEX=true` 毫无作用**：维度守卫直接读 `process.env` 而其他一切读 `getMergedEnv()`**同1950一代码库两条配置读取路径**（#456）。叠加 #469（磁盘上 2048 维向量索引 vs 提供方 384 维），用户被困且无可用的恢复路径。
 - **会话从未创建、观察却创建了**：分开的 KV scope；OpenClaw 插件只写观察，于是 `GET /sessions` 返回 `[]`（#522，OPEN）。被 `postJson({fallback_on_error:true})` 吞掉 4xx 掩盖。
 - **`session.summary` 与 `session.firstPrompt` 被设成同一个截断标题**（#276，OPEN，标记 CRITICAL）。
 
