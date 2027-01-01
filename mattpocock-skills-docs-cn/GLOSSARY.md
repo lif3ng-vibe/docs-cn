@@ -8,7 +8,7 @@
 | Claude Code、Codex、Cursor CLI、GitHub、Linear、GitLab | 产品名不译 |
 | ADR | 不译，首现注「架构决策记录（ADR）」 |
 | CONTEXT.md、CLAUDE.md、AGENTS.md | 文件名不译 |
-| red-green（红-绿） | 译作「红-绿」，保留 red-green 注释一次 |
+| red-green（红-绿） | 译作「红绿」（2027-01 issue #47 终检统一：tdd.md 主体用法是「红绿」，多数派定稿；落地页 index.md 两处「红-绿-重构」系其上游页面旧文，source 未变不随改） |
 | tracer bullet | 译作「曳光弹（tracer bullet）」 |
 | AFK | 不译（away from keyboard 缩写已是行话） |
 | vibe coding | 译作「氛围编程（vibe coding）」 |
@@ -87,3 +87,30 @@
 - 引号用 ""（不用「」）；破折号——不带空格
 - 代码、命令、路径、环境变量、配置键、API 名不译
 - `#` 开头的 cli 命令清单注释要译；代码块内工具输出保留原样
+
+## 终检补充（2027-01 issue #47 增量同步 B1：新增页 implement-spec / pr / retro / agents-triage-labels）
+
+| 英文 | 中文 |
+|---|---|
+| integration branch | 集成分支（integration branch） |
+| task graph | 任务图（task graph） |
+| frontier（grilling/implement-spec） | 前沿（frontier） |
+| implementer | 实现者（implementer） |
+| orchestrator | 编排者（orchestrator） |
+| fast-forward | 快进（fast-forward） |
+| PR body | PR 正文（PR body） |
+| Summary / Evidence / Merge Danger（pr 模板三段） | 摘要（Summary）/ 证据（Evidence）/ 合并风险（Merge Danger） |
+| one-way door / two-way door | 单向门（one-way door）/ 双向门（two-way door） |
+| blast radius | 爆炸半径（blast radius） |
+| draft PR | 草稿 PR（draft PR） |
+| retro | 复盘（retro） |
+| triage role（agents/triage-labels） | 分诊角色（triage role） |
+| navigation pointer | 导航指针（navigation pointer） |
+| automated check | 自动化检查（automated check） |
+| steering（文件） | 引导内容 / 引导文件（steering） |
+| hook | 钩子（hook） |
+| dry-run | 试运行（dry-run） |
+
+> 注：上游 2026-12 起把 grill-with-docs 体系写的领域文档 `CONTEXT.md` 改名为 `GLOSSARY.md`
+> （`CONTEXT-MAP.md` → `GLOSSARY-MAP.md`）——正文合并时按新名保留文件名原文。
+> red-green 统一见上方不译名单改动。

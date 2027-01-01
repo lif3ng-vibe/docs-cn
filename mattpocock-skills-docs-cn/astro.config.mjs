@@ -40,9 +40,11 @@ export default defineConfig({
 								{ label: 'to-spec：把对话落成规格', slug: 'engineering/to-spec' },
 								{ label: 'to-tickets：拆成曳光弹工单', slug: 'engineering/to-tickets' },
 								{ label: 'implement：按规格实现', slug: 'engineering/implement' },
+								{ label: 'implement-spec：整规格并行落地', slug: 'engineering/implement-spec' },
 								{ label: 'wayfinder：规划大块工作', slug: 'engineering/wayfinder' },
 								{ label: 'triage：工单分诊', slug: 'engineering/triage' },
 								{ label: 'improve-codebase-architecture：改进架构', slug: 'engineering/improve-codebase-architecture' },
+								{ label: 'retro：会话复盘沉淀检查', slug: 'engineering/retro' },
 							],
 						},
 						{
@@ -50,6 +52,7 @@ export default defineConfig({
 							items: [
 								{ label: 'tdd：测试驱动开发', slug: 'engineering/tdd' },
 								{ label: 'code-review：两轴代码评审', slug: 'engineering/code-review' },
+								{ label: 'pr：按模板写 PR 正文', slug: 'engineering/pr' },
 								{ label: 'codebase-design：深模块设计', slug: 'engineering/codebase-design' },
 								{ label: 'domain-modeling：领域建模', slug: 'engineering/domain-modeling' },
 								{ label: 'diagnosing-bugs：诊断 bug', slug: 'engineering/diagnosing-bugs' },
@@ -74,6 +77,12 @@ export default defineConfig({
 							items: [
 								{ label: 'grilling：可复用的追问原语', slug: 'productivity/grilling' },
 								{ label: 'writing-for-agents：为智能体写作', slug: 'productivity/writing-for-agents' },
+							],
+						},
+						{
+							label: '智能体配置 · 参考',
+							items: [
+								{ label: 'triage-labels：分诊标签对照表', slug: 'agents/triage-labels' },
 							],
 						},
 					],
