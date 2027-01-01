@@ -1,1 +1,2 @@
 [claude-code:unrecognized_model] {"model":"glm-5.3-flash[1m]","query_source":"sdk"}
+API Error: Request rejected (429) · [1308][已达到 5 小时的使用上限。您的限额将在 2027-01-01 17:15:13 重置。][202701011638495481f2b386274cec]

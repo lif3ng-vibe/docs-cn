@@ -81,7 +81,7 @@ pub fn registry() -> Vec<Box<dyn WikiMigration>> {
 
 同时在 `mod.rs` 顶部附近加 `mod m2026_06_01_1200_rename_logs_dir;`。
 
-**绝不重排或删除条目。** 运行器把注册顺序与 `wiki_migrations` 表一起使用。
+**绝不重排或删除条目**。运行器把注册顺序与 `wiki_migrations` 表一起使用。
 
 ### 4. 加单元测试
 
@@ -141,7 +141,7 @@ std::fs::rename(wiki_root.join("_tmp"), graveyard.join("_tmp"))?;
 
 ### 不许在写入器 actor 之外直连 SQL
 
-迁移需要在文件搬动之外更新 SQLite 索引时，用 `WriterHandle` 方法。绝不打开第二个 `Connection`；绝不在迁移里直接调 `ops::*`。这维护 `CLAUDE.md` 里的不变量 #2（单写入器 actor）。
+迁移需要在文件搬动之外更新 SQLite 索引时，用 `WriterHandle` 方法。绝不打开第二个 `Connection`；绝不在迁移里直接调 `ops::*`。这维护 `AGENTS.md` 里的不变量 #2（单写入器 actor）。
 
 ## 跟踪
 

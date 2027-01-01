@@ -448,7 +448,7 @@ Get-CimInstance Win32_Service -Filter "Name='ai-memory'" |
 
 `StartName` 必须指名你想要的那个账户，而不是 `LocalSystem`。只有当数据目录在一个该账户完全拥有的位置（例如由服务账户创建并拥有的专用 `C:\ProgramData\ai-memory`）时，`LocalSystem` 才合适。
 
-> **WinSW 报错 1069 / 密码失效**：如果 `start` 失败并报「服务由于登录失败而无法启动」（错误 1069），就是 `<serviceaccount>` 凭据错了或过期了**微22884软账户、PIN 与 Windows Hello** 用户尤其容易中招：WinSW 的 `<password>` 必须是你的*账户密码*——微软账户的话就是你微软在线密码（不是 PIN，也不是 Hello 手势），而且那个密码一改就得更新服务配置里的它，因为 Windows 不会替你滚动。无人值守的服务可以考虑本地账户，或者带不过期密码的专用服务账户。
+> **WinSW 报错 1069 / 密码失效**：如果 `start` 失败并报「服务由于登录失败而无法启动」（错误 1069），就是 `<serviceaccount>` 凭据错了或过期了。**微软账户、PIN 与 Windows Hello** 用户尤其容易中招：WinSW 的 `<password>` 必须是你的*账户密码*——微软账户的话就是你微软在线密码（不是 PIN，也不是 Hello 手势），而且那个密码一改就得更新服务配置里的它，因为 Windows 不会替你滚动。无人值守的服务可以考虑本地账户，或者带不过期密码的专用服务账户。
 
 `install-mcp` 与 `install-hooks` 要继续**以你自己的用户**运行，不要以服务身份。它们写的是每用户的智能体配置，本页顶部的规则依然适用。
 

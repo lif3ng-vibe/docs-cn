@@ -12,7 +12,7 @@ source: "https://github.com/akitaonrails/ai-memory/blob/main/docs/design-decisio
 一个自包含的 Rust 二进制：
 
 1. 作为编码智能体 CLI（Claude Code、OpenAI Codex、Cursor、Gemini CLI、Antigravity CLI、OpenClaw、OpenCode、OMP 及支持 MCP 的客户端）的 **MCP 服务器**（stdio + HTTP/SSE）运行。
-2. **自动**捕获净化后的、有界的生命周期观察——没有 `write_note` 仪式——经智能体 CLI 调用的钩子脚本或生成的扩展。用户提示词与压缩后摘要保留至多 16 KiB；通知与工具摘录保留至多 2 KB；每个净化后的持久体有 16 KiB 兜底。可选的 `ai-memory run` 工作流额外经宿主侧只读适配器读取可见的原生转录尾部。
+2. **自动**捕获净化后的、有界的生命周期观察（没有 `write_note` 仪式），经智能体 CLI 调用的钩子脚本或生成的扩展。用户提示词与压缩后摘要保留至多 16 KiB；通知与工具摘录保留至多 2 KB；每个净化后的持久体有 16 KiB 兜底。可选的 `ai-memory run` 工作流额外经宿主侧只读适配器读取可见的原生转录尾部。
 3. 维护一个 **Karpathy 式 wiki**：增量编译的 markdown 页面，带交叉链接、取代（supersession）、`index.md` 与 `log.md`。
 4. 经 MCP `tools/list` 向编码智能体提供检索：少数几个*窄*工具，不是 50 个。
 5. 发布 **Docker 镜像**（`docker run -v ai-memory-data:/data -p 49374:49374 ai-memory`），可在桌面与家庭实验室之间移动。
@@ -24,11 +24,11 @@ source: "https://github.com/akitaonrails/ai-memory/blob/main/docs/design-decisio
 - Cargo 格式干净。
 - 可 Docker 部署、易备份、桌面↔家庭实验室易迁移。
 - 面向编码智能体的 MCP 服务器。
-- **自动**记忆捕获/取数——最少的手工工具调用。
+- **自动**记忆捕获/取数，最少的手工工具调用。
 - 按时间区分**短期**与**长期**记忆（类似 agentmemory）。
 - 自愈的记忆管理。
 - 帮助智能体 CLI 之间的交接（从 Claude Code 停下的地方在 Codex 里恢复）。
-- 迭代式规划——每个功能在下一个开始前可用。没有死代码。
+- 迭代式规划：每个功能在下一个开始前可用。没有死代码。
 
 ## 3. 存储模型——最大的架构决策
 
@@ -40,12 +40,12 @@ source: "https://github.com/akitaonrails/ai-memory/blob/main/docs/design-decisio
 | **B. markdown-in-git 为主** | 仓库中的文件 | 派生索引 | 可 diff、可 grep、可移植、忠于 Karpathy | 监视器正确性（basic-memory #580/#758/#798）、inode 竞态（#765）、启动成本 |
 | **C. DB 为主加按需导出** | SQLite | 一切 | 两全其美 | 两种格式要保持一致；用户必须记得导出 |
 
-**决策：选项 B——git 仓库里的 markdown 是事实源，SQLite 是派生索引。**
+**决策：选项 B。git 仓库里的 markdown 是事实源，SQLite 是派生索引。**
 
 **为什么：**
-- 备份/迁移故事平凡——`git clone` 或 `rsync` 一个目录。用户明确要求这一点。
+- 备份/迁移很平凡：`git clone` 或 `rsync` 一个目录。用户明确要求这一点。
 - Karpathy 的模式*就是*磁盘上的 wiki。用导出步骤伪造它就失去了用 Obsidian 检视的属性。
-- DB 可以从文件重建——损坏可恢复。
+- DB 可以从文件重建，所以损坏可恢复。
 - 免费的跨工具兼容：任何读 `~/.ai-memory/wiki/*.md` 的智能体无需 MCP 集成就能工作。
 
 **我们如何避免 basic-memory 的监视器之痛：**
@@ -74,13 +74,13 @@ source: "https://github.com/akitaonrails/ai-memory/blob/main/docs/design-decisio
 - SurrealDB：重、多模式存储；我们会继承一大堆用不上的面。
 - SQLite 里的打包向量让 v1 依赖轻；暴力余弦不够用时 `sqlite-vec` 仍是扩容路径。
 
-**图就是 SQL 表。** 一张 `wiki_pages` 表、一张 `wiki_links (from_id, to_id, link_type)` 表、可选的 `wiki_concepts (page_id, concept)`。图查询是 SQLite 里的递归 CTE。批量遍历用 Petgraph 内存图。避开 cognee 栽进去的整个「内嵌图数据库」雷区。
+**图就是 SQL 表**。一张 `wiki_pages` 表、一张 `wiki_links (from_id, to_id, link_type)` 表、可选的 `wiki_concepts (page_id, concept)`。图查询是 SQLite 里的递归 CTE。批量遍历用 Petgraph 内存图。这避开了 cognee 栽进去的「内嵌图数据库」雷区。
 
 **crate 选型**（调研支撑的选择）：
 
 - `rusqlite` 做内嵌 SQLite 访问。以后要加密用 `bundled-sqlcipher`。
 - `refinery` 做 SQL 迁移。
-- `tantivy` 初期*不*用——预期语料规模（每项目数百到低千页面）下 SQLite FTS5 足够。只有 FTS5 排序被证明不够时再重新考虑。
+- `tantivy` 初期*不*用；预期语料规模（每项目数百到低千页面）下 SQLite FTS5 足够。只有 FTS5 排序被证明不够时再重新考虑。
 - `petgraph` 做整编期间的内存图算法。
 
 ## 5. 嵌入与 LLM
@@ -93,16 +93,16 @@ source: "https://github.com/akitaonrails/ai-memory/blob/main/docs/design-decisio
 
 **整编用的 LLM：**
 - **默认关闭**，行为类似 #138 修复后的 agentmemory。没有提供方时系统照常工作：合成压缩（基于规则）、无 LLM 生成的摘要、无 `memory_consolidate` 页面重写。
-- 有提供方时，LLM 整编在 PreCompact 时、经 `memory_consolidate` 按需、以及仅在 `AI_MEMORY_CONSOLIDATE_ON_SESSION_END=true`（默认关）时会话结束时运行。有实质内容的会话结束无论如何都写规则摘要页 + 交接；只含 `SessionStart` / `SessionEnd` 边界的会话不带任何工件或提供方工作即关闭，并释放绑定到该接收者的启动交接。SessionEnd 的提供方工作按观察代际持久化，由一个有界的重试 worker 在钩子请求之外消费，所以客户端排放取消不了它。自动交接与已完成结束的水位线在一个 SQLite 事务里提交；已结束的带键重放收敛剩余的 wiki 提交、提供方入队与摄取键完成。已完成结束还存储它覆盖的观察数；恢复的会话只在该计数前进后才重进结束路径，避免不收敛的墙钟比较。可选的 6 小时维护定时器。
+- 有提供方时，LLM 整编在 PreCompact / PostCompaction 时、经 `memory_consolidate` 按需、以及仅在 `AI_MEMORY_CONSOLIDATE_ON_SESSION_END=true`（默认关）时会话结束时运行。有实质内容的会话结束无论如何都写规则摘要页 + 交接，例外是：智能体自己经 `memory_write_page` 用该会话 id 写下的会话页（`consolidated_by: agent`）会取代摘要保留下来、整编 worker 跳过它——即便智能体是在 worker 收尾运行期间写下它也一样（worker 写入以其检查前读到的页面版本为条件）；只含 `SessionStart` / `SessionEnd` 边界的会话不带任何工件或提供方工作即关闭，并释放绑定到该接收者的启动交接。PreCompact / PostCompaction 在钩子请求上写规则式 `sessions/<id>.md` 检查点（智能体已写过该页时同时跳过合成与队列）。这些检查点以及选择启用的 SessionEnd 的提供方工作按观察代际持久化，由一个有界的重试 worker 在钩子请求之外消费，所以客户端排放取消不了它。配置了整编器 worker 就启动；SessionEnd 入队仍留在选择启用标志后面。检查点作业无论会话是否已结束都入队，因为恢复的会话在再次捕获时仍带着 `ended_at`，而它的检查点刚刚取代了页面；SessionEnd 作业仍要求会话已结束，两者由代际排序。重投的检查点若其代际正在或已被重写，则不动页面。有提供方时，检查点写入保留 `consolidate` 准入操作，所以拒绝策略让页面不落地、也不入队。入队失败让钩子事件失败并留下不完整的摄取键，所以重投会把重写入队。会话结束时仍未跑的检查点作业只会被选择启用的 SessionEnd 作业取代；没有选择启用时它对已结束的会话跑一次。会话结束时已在运行的检查点作业保住其租约并在 SessionEnd 摘要之后写入；没有选择启用时它之后什么都不跑，所以最新页面可能漏掉会话结尾，而摘要作为被取代版本仍可达。worker 以会话开始时记录的会话所有者运行每个作业（SessionEnd 也不例外），所以准入、`last_modified_by` 与逐用户槽位命名空间看到的是那个所有者而非匿名 actor。自动交接与已完成结束的水位线在一个 SQLite 事务里提交；已结束的带键重放收敛剩余的 wiki 提交、提供方入队与摄取键完成。已完成结束还存储它覆盖的观察数；恢复的会话只在该计数前进后才重进结束路径，避免不收敛的墙钟比较。可选的 6 小时维护定时器。
 - 提供方实现 `LlmProvider { complete(...); complete_structured(...) }`。当前提供方与认证矩阵在[架构](/architecture/)；这个设计边界也覆盖 Ollama、vLLM、LM Studio 等 OpenAI 兼容端点。
-- **每个提供方原生 HTTP**——不做 LiteLLM 等价物。cognee 的 issue 跟踪（#2412/#2430/#2537/#2608/#2749/#2782/#2840/#2842）表明通用网关的静默 kwarg 丢弃是提供方 bug 的头号来源。每个提供方类型化 JSON、未知字段报错。手写但正确。
-- **结构化输出用 JSON schema，不用 XML、不用 Instructor 式包装。** 可用时用各提供方原生 JSON 模式；对 Anthropic，请求带类型化 schema 的工具使用响应。用 `serde_json` + `schemars` 派生 schema 校验。
+- **每个提供方原生 HTTP**，不做 LiteLLM 等价物。cognee 的 issue 跟踪（#2412/#2430/#2537/#2608/#2749/#2782/#2840/#2842）表明通用网关的静默 kwarg 丢弃是提供方 bug 的头号来源。每个提供方拿到类型化 JSON、未知字段报错。手写，但正确。
+- **结构化输出用 JSON schema，不用 XML、不用 Instructor 式包装**。可用时用各提供方原生 JSON 模式；对 Anthropic，请求带类型化 schema 的工具使用响应。用 `serde_json` + `schemars` 派生 schema 校验。
 
 ## 6. 捕获模型——自动，绝不 `write_note`
 
 三个捕获面，按优先级：
 
-1. **生命周期钩子/扩展。** 当前客户端列在 README 支持矩阵里。它们快、可靠、结构化。我们发布用户装一次的钩子脚本或生成的 TypeScript 集成。agentmemory 的教训：
+1. **生命周期钩子/扩展**。当前客户端列在 README 支持矩阵里。它们快、可靠、结构化。我们发布用户装一次的钩子脚本或生成的 TypeScript 集成。agentmemory 的教训：
   - 钩子必须**即发即忘**（#221）。没有 `await fetch()` 阻塞会话启动。
   - 写入侧亚秒级硬超时（`tokio::time::timeout`）。
   - 所有钩子 → 单一 HTTP/Unix socket POST → 服务器排队 → 立即返回 202，饱和时 429。
@@ -110,11 +110,11 @@ source: "https://github.com/akitaonrails/ai-memory/blob/main/docs/design-decisio
 
 2. **托管工作流转录导入**（经 `ai-memory run` 选择启用）。每个受支持的适配器在托管启动后读取其关联的原生会话，把可移植的可见事件追加进共享台账。ai-memory 不发布监视私有外壳存储的通用后台监视器。
 
-3. **手工 MCP 工具**（`memory_write_page`）——只用于用户显式的持久项目知识（「记住这个」）。例行会话捕获保持自动。
+3. **手工 MCP 工具**（`memory_write_page`），只用于用户显式的持久项目知识（「记住这个」）。例行会话捕获保持自动。
 
 ### 捕获策略边界（#194）
 
-最近的 `.ai-memory.toml` 可以用 `[capture] ignore_paths` 在客户端暂存或传输之前排除已识别的文件工具事件。这是严格的、schema 专属的词法边界，不是通用的内容或 DLP 过滤器：私有模式与候选绝不离开客户端，但 shell/补丁文本、别名与不可按路径归因的体不在其范围内。权威语法、限额、受支持的集成与 `--check-capture` 手段见[标记文件参考](/marker-file/#捕获排除capture-exclusions)。它不增加 MCP 工具、不需要 DB 迁移；新客户端/旧服务器安全，旧客户端保持其原有捕获行为。
+最近的 `.ai-memory.toml` 可以用 `[capture] ignore_paths` 在客户端暂存或传输之前排除已识别的文件工具事件。这是严格的、schema 专属的词法边界，不是通用的内容或 DLP 过滤器：私有模式与候选绝不离开客户端，但 shell/补丁文本、别名与不可按路径归因的体不在其范围内。权威语法、限额、受支持的集成与 `--check-capture` 手段见[标记文件参考](/marker-file/#捕获排除capture-exclusions)。它不增加 MCP 工具、不需要 DB 迁移。新客户端/旧服务器对文件工具安全，但在无效标记下，新客户端还会把 shell 调用按仅元数据发送，旧服务器会丢弃它们；先升级服务器。旧客户端保持其原有捕获行为。
 
 ## 7. 记忆模型（时间维度）
 
@@ -124,7 +124,7 @@ source: "https://github.com/akitaonrails/ai-memory/blob/main/docs/design-decisio
 |---|---|---|---|
 | **工作** | 当前会话：最近 N 条观察、最近的用户提示词、当前文件 | 到会话结束 | 会话结束即丢弃（DB 留档供取证，但默认召回不含） |
 | **情节** | 按会话的摘要，带概念标签、动过的文件、做过的决策 | 30 天热、180 天冷，冷分低于阈值则驱逐 | `salience · exp(-λ · age_days) + σ · log(1 + access_count) · exp(-μ · days_since_access)`。权威代码：[`crates/ai-memory-store/src/decay.rs`](https://github.com/akitaonrails/ai-memory/blob/main/crates/ai-memory-store/src/decay.rs)。 |
-| **语义** | 蒸馏出的事实/偏好/架构笔记——即 wiki 页面本身 | 无限期、可被取代 | 就地版本化：旧的 `is_latest=false`，新的 `supersedes=old_id` |
+| **语义** | 蒸馏出的事实/偏好/架构笔记，即 wiki 页面本身 | 无限期、可被取代 | 就地版本化：旧的 `is_latest=false`，新的 `supersedes=old_id` |
 | **程序** | 从情节簇提取的重复模式（频次 ≥ 2 的 `pattern` 类型） | 无限期 | N 天未再观察到则按频次衰减 |
 
 **实现注记：** 四个层级映射到一张 `pages` 表加 `tier` 枚举列，加一张 `observations` 表做有界的工作/情节投影，不是四张独立表。让 schema 迁移保持清醒。
@@ -171,7 +171,7 @@ agentmemory 有个非正式版本（`/handoff` 技能）；我们从第一天就
 
 ## 10. MCP 工具面——刻意收窄
 
-basic-memory 约 25 个工具，agentmemory 53 个。两者都因此产生用户困惑。当前 v1 的面仍然刻意收窄：
+basic-memory 约 25 个工具，agentmemory 53 个。两者都因此产生用户困惑。原始 v1 的面刻意收窄；当前的累加面列在[架构](/architecture/#mcp-工具面27-个工具)里：
 
 | 工具 | 用途 | 标注 |
 |---|---|---|
@@ -202,9 +202,11 @@ basic-memory 约 25 个工具，agentmemory 53 个。两者都因此产生用户
 
 basic-memory v0.20 创伤的教训：`(workspace, project, page_path)`。即使 v1 单 workspace 发布，schema 与每个 API/工具参数都编码完整三元组。不返工。
 
-项目解析链：显式参数 → 服务器默认 → 基于 cwd 的启发（匹配仓库根）→ 报错。
+项目解析用共享的类型化 `ScopeResolver`；各路由族选择显式创建或不创建行为，而不是手搓查找链。钩子从其事件的 cwd 与标记解析。MCP 调用方遵循两种契约之一：把真实生命周期会话 id 随每个请求转发的会话感知客户端可用逐 actor 的当前项目指针，而静态客户端必须把 `workspace` 与 `project` 一起传入。显式作用域永远胜出，部分作用域失败关闭，读取绝不创建缺失的作用域。
 
-**安装时 `project_strategy` 默认（#128）。** `basename(cwd)` 保持 v1 默认，但 `cd` 进子目录并待在那里的智能体外壳会静默把会话剩余部分分叉进以子目录命名的幽灵项目。带 `project_strategy = "repo-root"` 的 `.ai-memory.toml` 标记修复这一点（#16、#23、#111），但需要每个仓库（或其上）都有标记；#16 刻意否决了*用户*设置的运行时环境变量回退。`install-hooks --project-strategy repo-root` 改为在安装时把策略**固化**进生成的钩子命令（以及 OpenCode / OMP / OpenClaw 插件）——与已固化的 `AI_MEMORY_AUTH_TOKEN` / `AI_MEMORY_HOOK_URL` / `--data-dir` 同等地位，不是用户运行时覆盖。这是仅客户端/安装时的变更：服务器已解析 `project_strategy=repo-root`。标记自己的 `project_strategy` / `project` 仍然优先，默认保持 `basename`（不固化任何东西），所以既有安装字节不变。
+**保留会话感知自动路由（#943）**。要求每次 MCP 调用都显式作用域、并移除活跃项目指针的方案被否决。它会消除静态客户端的静默歧义，但这些客户端本就要求发送显式作用域；把这个破坏应用到真正的会话感知客户端上，会丢掉一项核心的跨外壳便利，并移除用于隔离并行会话的路由坐标。这个区分看的是能力，不是客户端牌子：只有客户端把真实生命周期会话 id 接进每个 MCP 请求时才允许自动路由。没有那座桥的生命周期钩子不够格。指针仍按 actor/会话为键，是路由数据，绝不是认证；不匹配时失败关闭，而不是落到另一个带键会话上。诊断与回退行为不授权无作用域写入。未来任何 schema 简化可以改进显式/静态路径，但必须保留会话感知路径，除非另一个独立的大版本决策替换其 UX 与并发保证。
+
+**安装时 `project_strategy` 默认（#128）**。对没有有效远端的检出，`basename(cwd)` 仍是回退，但 `cd` 进子目录并待在那里的智能体外壳在其他情况下会把会话剩余部分分叉进以子目录命名的幽灵项目。#1033 默认现在在该策略生效之前，先从归一化的 `upstream`、再从 `origin` 为带远端的仓库命名。带 `project_strategy = "repo-root"` 的 `.ai-memory.toml` 标记修复无远端的情况（#16、#23、#111），但需要每个仓库（或其上）都有标记；#16 刻意否决了*用户*设置的运行时环境变量回退。`install-hooks --project-strategy repo-root` 改为在安装时把策略**固化**进生成的钩子命令（以及 OpenCode / OMP / OpenClaw 插件）。这给了它与已固化的 `AI_MEMORY_AUTH_TOKEN` / `AI_MEMORY_HOOK_URL` / `--data-dir` 同等地位，不是用户运行时覆盖。这是仅客户端/安装时的变更：服务器已解析 `project_strategy=repo-root`。标记显式的 `project` 或 `identity` 与操作者主目录路由仍然优先；未钉住的标记 `project_strategy` 只改无有效远端回退。
 
 ## 12. 可运维性
 
@@ -229,7 +231,7 @@ basic-memory v0.20 创伤的教训：`(workspace, project, page_path)`。即使 
 - 无替代图数据库（仅 SQL 递归 CTE）。
 - 无多模态（仅文本）。
 - v1 无通用「技能」/斜杠命令包（agentmemory 插件格式）。窄例外是为智能体打包路由指引的托管 ai-memory 智能体技能；钩子 + MCP 仍是产品面。
-- v1 无 LongMemEval 式基准框架——v0.4 再加。
+- v1 无 LongMemEval 式基准框架；v0.4 再加。
 
 ## 14. 避坑清单（来自 issue 调研）
 
@@ -253,12 +255,12 @@ basic-memory v0.20 创伤的教训：`(workspace, project, page_path)`。即使 
 16. 配置上无 `lru_cache`（cognee #2228/#2853）。
 17. 数据集/项目是查询时过滤器，不按编排模式条件化（cognee #2867）。
 18. LLM 默认关闭；经环境变量选择启用（agentmemory #138/#143）。
-19. `cargo deny` 做传递许可审计（cognee #2807——FastEmbed 因许可移除）。
+19. `cargo deny` 做传递许可审计（cognee #2807：FastEmbed 因许可移除）。
 20. 钉住上游原生依赖；发布 lockfile（agentmemory #555/#540）。
 
 ## 15. 托管工作流用可移植台账，不做原生格式转换
 
-托管跨外壳连续性经 `ai-memory run` 显式选择启用。直接启动 Claude Code、Codex、OpenCode、Pi、Crush、Kimi Code、Command Code、Kiro CLI、OMP、Grok Build CLI 与 Antigravity CLI 保持既有的钩子与一次性交接行为。没有进程级全局模式或手工外壳切换：包装器选择当前仓库/worktree 的工作流，每个适配器应用那个外壳的原生创建/恢复语法。
+托管跨外壳连续性经 `ai-memory run` 显式选择启用。直接启动 Claude Code、Codex、OpenCode、Pi、Crush、Kimi Code、Command Code、Kiro CLI、OMP、Grok Build CLI、Antigravity CLI 与 GitHub Copilot CLI 保持既有的钩子与一次性交接行为。没有进程级全局模式或手工外壳切换：包装器选择当前仓库/worktree 的工作流，每个适配器应用那个外壳的原生创建/恢复语法。
 
 一个逻辑工作流每个外壳拥有一个原生会话，加一个只追加的可移植事件台账。我们否决了把 Claude 转录转换成假的 Codex rollout（以及反向）：原生存储包含私有的、版本化的状态、提供方专属记录与 ai-memory 不拥有的完整性假设。因此适配器读原生存储而不修改、只归一化可见消息/已完成工具/压缩边界、并分开保持源游标与投递游标。隐藏推理与提供方私有记录被显式排除。
 

@@ -17,6 +17,7 @@
 | token、embedding（键名/取值/参数不译；行文可作「嵌入」） | 不译（行文用「嵌入」） |
 | RRF、TLS、OAuth、OIDC、SSE、stdio、HTTP、JSON、TOML | 不译 |
 | launchd、LaunchAgent、plist、launchctl、Full Disk Access | macOS 专有名不译 |
+| OKF | 不译（产品概念名） |
 | Karpathy-style LLM wiki | 译作「Karpathy 式 LLM wiki」；wiki 一词不译（见下） |
 
 ## 译名（英文 → 中文）
@@ -161,6 +162,7 @@
 | on-start brief | 启动简报（on-start brief） |
 | envelope reserve | 信封预留（envelope reserve） |
 | invocation digest | 调用摘要（invocation digest） |
+| reranker | 重排器（reranker） |
 
 ## 排版与风格
 

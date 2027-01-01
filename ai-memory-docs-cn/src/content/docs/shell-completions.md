@@ -5,7 +5,7 @@ source: "https://github.com/akitaonrails/ai-memory/blob/main/docs/shell-completi
 ---
 
 
-`ai-memory completions <shell>` 为 `bash`、`zsh`、`fish`、`powershell` 或 `elvish` 向 stdout 打印补全脚本。脚本由二进制自身的命令树生成，所以覆盖产出它的那个版本的每个子命令与标志——包括 `user rotate-token` 与 `auth login` 这类嵌套命令。
+`ai-memory completions <shell>` 为 `bash`、`zsh`、`fish`、`powershell` 或 `elvish` 向 stdout 打印补全脚本。脚本由二进制自身的命令树生成，所以覆盖产出它的那个版本的每个子命令与标志，包括 `user reset-password`、`api-key rotate` 与 `auth login` 这类嵌套命令。
 
 Docker 包装器的 `upgrade` 命令是包装器自有的、不属于原生 clap 命令树，所以它是唯一不出现在生成补全里的子命令。
 
@@ -22,7 +22,7 @@ mkdir -p ~/.config/fish/completions
 ai-memory completions fish > ~/.config/fish/completions/ai-memory.fish
 ```
 
-Fish 在首次使用时惰性加载该路径——不用重启 shell，不用改 `config.fish`。
+Fish 在首次使用时惰性加载该路径，所以既不用重启 shell，也不用改 `config.fish`。
 
 ### zsh
 
@@ -84,7 +84,7 @@ ai-memory completions elvish > ~/.config/elvish/lib/ai-memory.elv
 
 ## 升级
 
-脚本是生成那一刻命令树的快照。升级 `ai-memory` 后重跑同一命令，让补全拿到新的子命令与标志。仓库刻意不签入任何脚本，正是为了让过期脚本不会伴随更新的二进制分发。
+脚本是生成那一刻命令树的快照。升级 `ai-memory` 后重跑同一命令，让补全拿到新的子命令与标志。仓库不签入任何脚本，为的是让过期脚本不会伴随更新的二进制分发。
 
 Docker 用户无需本地安装即可生成脚本：
 

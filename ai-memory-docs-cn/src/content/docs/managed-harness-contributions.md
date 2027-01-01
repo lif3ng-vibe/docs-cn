@@ -1,11 +1,11 @@
 ---
 title: "新增托管外壳（harness）"
-description: "托管工作流的支持面比 MCP 或生命周期钩子窄。本版本可托管 Claude Code、Codex、OpenCode、Pi、Crush、Kimi Code、Command Code、Kiro CLI v2/v3、OMP、Grok Build CLI 与 Antigravity CLI。"
+description: "托管工作流的支持面比 MCP 或生命周期钩子窄。本版本可托管 Claude Code、Codex、OpenCode、Pi、Crush、Kimi Code、Command Code、Kiro CLI v2/v3、OMP、Grok Build CLI、Antigravity CLI、GitHub Copilot CLI、Gemini CLI、Qwen Code 与 JetBrains Junie CLI。"
 source: "https://github.com/akitaonrails/ai-memory/blob/main/docs/managed-harness-contributions.md"
 ---
 
 
-托管工作流的支持面比 MCP 或生命周期钩子窄。本版本可托管 Claude Code、Codex、OpenCode、Pi、Crush、Kimi Code、Command Code、Kiro CLI v2/v3、OMP、Grok Build CLI 与 Antigravity CLI。Gemini CLI、Devin CLI、Cursor 及 README 支持矩阵里的其他集成，不会因为 ai-memory 能捕获它们的钩子就自动变成托管的。
+托管工作流的支持面比 MCP 或生命周期钩子窄。本版本可托管 Claude Code、Codex、OpenCode、Pi、Crush、Kimi Code、Command Code、Kiro CLI v2/v3、OMP、Grok Build CLI、Antigravity CLI、GitHub Copilot CLI、Gemini CLI、Qwen Code 与 JetBrains Junie CLI。IBM Bob、Devin CLI、Cursor 及 README 支持矩阵里的其他集成，不会因为 ai-memory 能捕获它们的钩子就自动变成托管的。
 
 一个托管适配器必须：保留外壳真实的原生会话、恰好一次地投递可移植工作流增量（delta）、且只导入可见历史而不写外壳的私有存储。要新增另一个外壳的贡献者请遵循本协议。
 
@@ -64,6 +64,8 @@ source: "https://github.com/akitaonrails/ai-memory/blob/main/docs/managed-harnes
 - 只归一化可见的用户/助手消息、已完成的工具调用/结果与压缩摘要；以及
 - 排除 system/developer 提示词、隐藏推理、二进制 payload、凭据、提供方元数据与不支持的记录。
 
+同一个导出器还用于跨外壳切换时构建本地上一会话卷宗（dossier）。因此它必须支持从 `None` 游标做有界的全会话读取，在返回任何事件之前对照确切检出校验原生会话，并在原生存储被多个项目共享时保持安全。服务器必须只收到类型化的外壳/会话身份：绝不把工作站路径或卷宗内容加进任何请求、运行、事件、页面或裸片段。贡献者应加一个切换测试，证明外来检出的会话产不出卷宗，同时配一个合法的对照。
+
 提取缺口应变成有界的损失标注。对话 payload 不透明或无文档时，返回这样的标注并依赖净化后的生命周期钩子捕获，而不是瞎猜。绝不「以防万一」地复制私有记录。
 
 ## 5. 先投递上下文再确认
@@ -99,6 +101,6 @@ source: "https://github.com/akitaonrails/ai-memory/blob/main/docs/managed-harnes
 ```bash
 cargo fmt --check
 git diff --check
-TAILWIND_SKIP=1 cargo test --workspace
-TAILWIND_SKIP=1 cargo clippy --workspace --all-targets -- -D warnings
+cargo test --workspace
+cargo clippy --workspace --all-targets -- -D warnings
 ```

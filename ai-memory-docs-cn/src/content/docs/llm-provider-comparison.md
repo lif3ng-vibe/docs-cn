@@ -1,6 +1,6 @@
 ---
 title: "LLM 提供方对比：本地 Ollama vs 托管 OpenRouter"
-description: "家庭实验室部署把 ai-memory 从计费的 OpenAI / OpenRouter 提供方切到本地托管的 Ollama 服务器时，我们需要实证——不是凭感觉的宣称。"
+description: "家庭实验室部署把 ai-memory 从计费的 OpenAI / OpenRouter 提供方切到本地托管的 Ollama 服务器时，我们需要实证整编质量没有退化。"
 source: "https://github.com/akitaonrails/ai-memory/blob/main/docs/llm-provider-comparison.md"
 ---
 
@@ -14,16 +14,16 @@ source: "https://github.com/akitaonrails/ai-memory/blob/main/docs/llm-provider-c
 > | Haiku 4.5（OpenRouter） | 5/5 | 7.3 s | 高 | ~$5 | 托管里克制度最佳 |
 > | DeepSeek V4 Flash（OpenRouter） | 5/5 | 21.7 s | 高 | ~$0.40 | 比 GPT-mini 慢、价格相当 |
 > | Sonnet 4.5（OpenRouter） | 5/5 | 10.8 s | 高（提示词修复后） | ~$15 | 此任务被 Haiku 取代 |
-> | Kimi-K2.6（OpenRouter） | 挂起 | 无 | 无 | 无 | 推理模型——不合格 |
+> | Kimi-K2.6（OpenRouter） | 挂起 | 无 | 无 | 无 | 推理模型，不合格 |
 >
 > † 每百万输出 token 的量级定价。实际每次整编成本取决于输入 + 输出 token 数。
 > ‡ 一次失误：GPT-5.4-mini 为一个修错字会话造了一页 `decisions/`（轻度过度分类），而 Haiku 正确地只发了会话日志。
 >
-> **多数用户的推荐默认：Claude Haiku 4.5。**托管（总是可用）、快（约 7 s）、便宜到个人使用的每会话成本无所谓、且是托管模型里克制 + 分类上最有纪律的。**更便宜的替代**：GPT-5.4-mini（比 Haiku 便宜约 5 倍、快约 2 倍、对琐碎会话轻度过度分类）。**有本地 LLM 服务器（Ollama / vLLM / llama-swap 带 30B 级模型）时的免费替代**：Ollama 上的 qwen3:32b——每次整编 $0、后台延迟用户不可见。设置见[安装指南的 LLM 提供方层级](/install/#llm-提供方层级)。对比可在 [`evals/`](https://github.com/akitaonrails/ai-memory/tree/main/evals) 复现。
+> **多数用户的推荐默认：Claude Haiku 4.5**。托管（总是可用）、快（约 7 s）、便宜到个人使用的每会话成本无所谓、且是托管模型里克制 + 分类上最有纪律的。**更便宜的替代**：GPT-5.4-mini（比 Haiku 便宜约 5 倍、快约 2 倍、对琐碎会话轻度过度分类）。**有本地 LLM 服务器（Ollama / vLLM / llama-swap 带 30B 级模型）时的免费替代**：Ollama 上的 qwen3:32b，每次整编 $0、后台延迟用户不可见。设置见[安装指南的 LLM 提供方层级](/install/#llm-提供方层级)。对比可在 [`evals/`](https://github.com/akitaonrails/ai-memory/tree/main/evals) 复现。
 
 ## 这份文档为什么存在
 
-家庭实验室部署把 ai-memory 从计费的 OpenAI / OpenRouter 提供方切到本地托管的 Ollama 服务器时，我们需要实证——不是凭感觉的宣称——*整编质量没有退化*。ai-memory 的整编器把一个会话的原始观察变成 1-5 页分类为 `concept`、`decision`、`gotcha` 或 `rule` 的 wiki 页面；质量的小幅下滑在数百个会话上快速复利。
+家庭实验室部署把 ai-memory 从计费的 OpenAI / OpenRouter 提供方切到本地托管的 Ollama 服务器时，我们需要实证*整编质量没有退化*。ai-memory 的整编器把一个会话的原始观察变成 1-5 页分类为 `concept`、`decision`、`gotcha` 或 `rule` 的 wiki 页面；质量的小幅下滑在数百个会话上快速复利。
 
 本文档记录：
 
@@ -51,7 +51,7 @@ source: "https://github.com/akitaonrails/ai-memory/blob/main/docs/llm-provider-c
 
 ### 精确的请求
 
-逐夹具，运行器调 [`ai_memory_consolidate::build_batch_request(session_id, &observations)`](https://github.com/akitaonrails/ai-memory/blob/main/crates/ai-memory-consolidate/src/consolidator.rs)——与活跃整编器每次 `memory_consolidate` 调用用的**同一**函数。该请求再经 [`ai_memory_llm::complete_structured`](https://github.com/akitaonrails/ai-memory/blob/main/crates/ai-memory-llm/src/lib.rs)（同样是活跃路径）发出。构造上苹果对苹果。
+逐夹具，运行器调 [`ai_memory_consolidate::build_batch_request(session_id, &observations)`](https://github.com/akitaonrails/ai-memory/blob/main/crates/ai-memory-consolidate/src/consolidator.rs)，即活跃整编器每次 `memory_consolidate` 调用用的**同一**函数。该请求再经 [`ai_memory_llm::complete_structured`](https://github.com/akitaonrails/ai-memory/blob/main/crates/ai-memory-llm/src/lib.rs)（同样是活跃路径）发出，因此每个提供方拿到完全相同的请求。
 
 ### 六个提供方
 
@@ -64,7 +64,7 @@ source: "https://github.com/akitaonrails/ai-memory/blob/main/docs/llm-provider-c
 | **DeepSeek** | OpenRouter（openai-compat） | `deepseek/deepseek-v4-flash` | `https://openrouter.ai/api/v1` |
 | **qwen3** | Ollama（openai-compat） | `qwen3:32b`（Q4_K_M，约 20 GB） | `http://192.168.0.90:11434/v1` |
 
-家用服务器（`192.168.0.90`）是 Ryzen AI MAX+ 395（Strix Halo / gfx1151）、96 GB 统一内存、ROCm 背书的 Ollama，带 `OLLAMA_KEEP_ALIVE=20m` + `OLLAMA_FLASH_ATTENTION=1` + `OLLAMA_KV_CACHE_TYPE=q8_0`。模型一旦载入统一内存就保温 20 分钟——第一个请求付 30-60 s 冷加载税、后续低于 3 s。
+家用服务器（`192.168.0.90`）是 Ryzen AI MAX+ 395（Strix Halo / gfx1151）、96 GB 统一内存、ROCm 背书的 Ollama，带 `OLLAMA_KEEP_ALIVE=20m` + `OLLAMA_FLASH_ATTENTION=1` + `OLLAMA_KV_CACHE_TYPE=q8_0`。模型一旦载入统一内存就保温 20 分钟，第一个请求付 30-60 s 冷加载税、后续低于 3 s。
 
 ## 第 1 轮——坏提示词 + schema（修复前基线）
 
@@ -78,9 +78,9 @@ source: "https://github.com/akitaonrails/ai-memory/blob/main/docs/llm-provider-c
 | 04-low-signal-session | ❌ *response is not valid JSON* | ❌ *integer 1, expected string* |
 | 05-multi-topic-session | ❌ *response is not valid JSON* | ❌ *integer 2, expected string* |
 
-但*原始响应*讲的是很不同的故事：两个模型在内容上都做了**出色**的整编工作。它们正确识别了每个夹具的多张独立页面、提取了忠实的摘要、遵守了路径约定。失败**仅在格式**：
+不过，*原始响应*显示两个模型在内容上都做了**出色**的整编工作。它们正确识别了每个夹具的多张独立页面、提取了忠实的摘要、遵守了路径约定。失败**仅在格式**：
 
-- **Kimi** 输出排版精美的 markdown（`### Update 1` / `**path:**` / `**body:**`）——完全无视 JSON 请求。
+- **Kimi** 输出排版良好的 markdown（`### Update 1` / `**path:**` / `**body:**`），完全无视 JSON 请求。
 - **qwen3** 在代码围栏里输出干净 JSON，但 `tier: 1` / `tier: 2` / `tier: 3`（整数）而非文档化的字符串值，偶尔还有发明的 `kind` 值如 `"session"`（不在 `PageKind` 枚举里）。
 
 ## 根因
@@ -100,11 +100,11 @@ pub struct ConsolidatedPageUpdate {
 }
 ```
 
-`schemars` 无法为 `tier` 产出枚举约束，因为 `Tier`（`ai-memory-core` 里的真正枚举）没有 `JsonSchema` derive。生成的 schema 字段只是 `{ "type": "string" }`——没有 `enum` 约束——所以模型可以随便猜。Kimi 和 qwen3 都猜了数字索引。
+`schemars` 无法为 `tier` 产出枚举约束，因为 `Tier`（`ai-memory-core` 里的真正枚举）没有 `JsonSchema` derive。生成的 schema 字段只是 `{ "type": "string" }`、没有 `enum` 约束，所以模型可以随便猜。Kimi 和 qwen3 都猜了数字索引。
 
 ### Bug B——提示词描述了取值、没有强制
 
-[`build_batch_request`](https://github.com/akitaonrails/ai-memory/blob/main/crates/ai-memory-consolidate/src/consolidator.rs) 里的系统提示词用散文列出合法的 `tier` 与 `kind` 值，但从没说「用这些精确字符串值、绝不整数、绝不同义词、绝不代码围栏」。本地指令微调模型——尤其在没有 `response_format: json_schema` 支持可强制时——会漂到顺手的形式。
+[`build_batch_request`](https://github.com/akitaonrails/ai-memory/blob/main/crates/ai-memory-consolidate/src/consolidator.rs) 里的系统提示词用散文列出合法的 `tier` 与 `kind` 值，但从没说「用这些精确字符串值、绝不整数、绝不同义词、绝不代码围栏」。本地指令微调模型，尤其在没有 `response_format: json_schema` 支持来强制 schema 时，会漂到顺手的形式。
 
 运行时加剧这一点：openai-compat 提供方（Ollama、OpenRouter 透传）当时用 ai-memory 的宽容解析器路径，所以 schema 是描述性的、不是强制性的。提供方对强制结构化输出的选择启用记录如下。
 
@@ -112,7 +112,7 @@ pub struct ConsolidatedPageUpdate {
 
 `openai-compat` 默认发送 `response_format={ type: "json_schema", strict: true }`。解析形状失败（上游返回了响应但不是有效 JSON 对象）、或显式点名 `response_format`/`json_schema`/结构化输出的 400/422 拒绝时，ai-memory 回退宽容解析器。其他 HTTP / 认证 / 传输错误不重试直接传播。设 `AI_MEMORY_LLM_COMPAT_STRICT=false` 退出。
 
-**成本。**上游尊重 `response_format` 时严格模式是一次 HTTP 调用。不尊重时，你为宽容回退付第二次调用。按引擎选：
+**成本**。上游尊重 `response_format` 时严格模式是一次 HTTP 调用。不尊重时，你为宽容回退付第二次调用。按引擎选：
 
 | 引擎类别 | 设置 |
 |---|---|
@@ -141,7 +141,7 @@ pub struct ConsolidatedPageUpdate {
 pub enum Tier { Working, Episodic, Semantic, Procedural }
 ```
 
-给 `ai-memory-core` 加 `schemars` 依赖（可接受——schemars 已是 workspace 依赖、被每个跨 LLM 边界的类型使用）。
+给 `ai-memory-core` 加 `schemars` 依赖（可接受，因为 schemars 已是 workspace 依赖、被每个跨 LLM 边界的类型使用）。
 
 ### 2. 字段类型改为 `Tier` 而非 `String`
 
@@ -180,7 +180,7 @@ very last `}`. Strings must be JSON strings (with double quotes), not numbers
 and not bare identifiers.
 ```
 
-双保险：schema 现在*拒绝*坏值，提示词也让模型一开始就难以产出它们。
+两处修复有意重叠：schema 现在*拒绝*坏值，提示词也让模型一开始就不太可能产出它们。
 
 ## 第 2 轮——schema + 第一版提示词修复
 
@@ -197,9 +197,9 @@ schema 修复 + 第一版提示词迭代之后，同样五个夹具产出：
 | 05 multi-topic-session | ✓ | 47,249 | 4 | ✗* | 133,178 | - |
 | **合计** | **5/5** | **平均 26 s** | - | **4/5** | **平均 103 s** | - |
 
-*qwen3 唯一的失败：发明 `kind: "concept"`（不在 `PageKind` 枚举——合法值是 `decision`/`gotcha`/`rule`/`fact`）。尽管提示词提到合法集合，模型还是漂了。**第 3 轮修复。**
+*qwen3 唯一的失败：发明 `kind: "concept"`（不在 `PageKind` 枚举；合法值是 `decision`/`gotcha`/`rule`/`fact`）。尽管提示词提到合法集合，模型还是漂了。**第 3 轮修复。**
 
-两个模型都在夹具 04（低信号会话）上**正确克制**、只产出一条更新——这是 schema 坏掉的第 1 轮根本够不到的非平凡测试。
+两个模型都在夹具 04（低信号会话）上**正确克制**、只产出一条更新，这是 schema 坏掉的第 1 轮根本够不到的非平凡测试。
 
 ### Haiku 4.5（OpenRouter）vs Sonnet 4.5（OpenRouter）
 
@@ -214,14 +214,14 @@ schema 修复 + 第一版提示词迭代之后，同样五个夹具产出：
 | 05 multi-topic-session | ✓ | 39,189 | 4 | ✓ | 16,026 | 4 |
 | **合计** | **5/5** | **平均 27 s** | - | **5/5** | **平均 13 s** | - |
 
-**Haiku 在每个夹具上都比 Sonnet 快约 2 倍**、同样 5/5 解析率，且在 gotcha-with-rule 夹具上正确把 `audit-ignore-with-revisit-date` 约定分类为 `kind: rule`——**Sonnet 漏了**，把它叫成泛化的 `gotcha`。整编器依赖的到 `_rules/<slug>.md` 的自动路由因此在该夹具上*只在 Haiku 下触发*、Sonnet 不触发。
+**Haiku 在每个夹具上都比 Sonnet 快约 2 倍**、同样 5/5 解析率，且在 gotcha-with-rule 夹具上正确把 `audit-ignore-with-revisit-date` 约定分类为 `kind: rule`，**Sonnet 漏了**，把它叫成泛化的 `gotcha`。整编器依赖的到 `_rules/<slug>.md` 的自动路由因此在该夹具上*只在 Haiku 下触发*、Sonnet 不触发。
 
 质量上，即便提示词宽松，Haiku 在忠实度上也比 Sonnet 更有纪律：
 
-- **Sonnet** 在夹具 5 两次发明 `Date: 2025-01-23`（源观察里没有日期）；捏造了整段列出 Alpine/Scratch/Debian-slim 的 `## Alternatives considered`——会话里一个都没提；加 "Better long-term solutions" / "When NOT to ignore" 填充。
+- **Sonnet** 在夹具 5 两次发明 `Date: 2025-01-23`（源观察里没有日期）；捏造了整段列出 Alpine/Scratch/Debian-slim 的 `## Alternatives considered`，会话里一个都没提；加 "Better long-term solutions" / "When NOT to ignore" 填充。
 - **Haiku** 有几条发明的 "Options considered" 条目（Alpine、激进优化标志）但其余贴近观察。
 
-对整编，Sonnet 相对 Haiku 的余量表现为*更多幻觉*、不是更好保真。
+对整编，Sonnet 相对 Haiku 的余量表现为*更多幻觉*、而非更好保真。
 
 ### Kimi-K2.6（OpenRouter）——此任务不合格
 
@@ -244,15 +244,15 @@ Kimi-K2.6 是**推理模型**：它在发出可见 `content` 之前把 `max_toke
 
 `max_tokens: 4000` 的整编提示词下，Kimi 会对着严格 JSON 指令愉快地推理很多分钟，*要么*最终发出 JSON、*要么*预算耗尽无内容。评测在夹具 1 上观察到 16 分钟无进展后被杀。
 
-这**不是可修复的提示词或 schema 问题**——是模型响应风格的属性。第 1 轮在 Kimi 上「工作」（产出*某种东西*的意义上）只因宽松提示词让 Kimi 发散文 markdown、自然地用了 `content`。修复后的严格 JSON 提示词激发 Kimi 的推理模式并饿死可见响应。
+这**不是可修复的提示词或 schema 问题**。它是模型响应风格的属性。第 1 轮在 Kimi 上「工作」（产出*某种东西*的意义上）只因宽松提示词让 Kimi 发散文 markdown、自然地用了 `content`。修复后的严格 JSON 提示词激发 Kimi 的推理模式并饿死可见响应。
 
-**Kimi-K2.6 不适合 ai-memory 的整编工作负载。**它适合更宽的「帮我总结这个」场景——格式化散文无妨——只是不适合我们 JSON-schema 校验的路径。
+**Kimi-K2.6 不适合 ai-memory 的整编工作负载**。它适合更宽的「帮我总结这个」场景——格式化散文无妨——但不适合我们 JSON-schema 校验的路径。
 
 其他推理模式模型（开 extended thinking 的 Claude、GPT-o3、Gemini "thinking" 变体）需要同样的告诫：关掉推理模式，或把推理消耗算进 token 预算。
 
 ## 第 3 轮——收紧的反幻觉系统提示词
 
-上面第 2 轮的证据表明 Sonnet 在幻觉日期、捏造 "Alternatives considered" 表、发明教程小节——观察里没有的内容。连 Haiku 也偶尔失手。修复不是换模型；是收紧**系统提示词**、显式要求忠实：
+上面第 2 轮的证据表明 Sonnet 在幻觉日期、捏造 "Alternatives considered" 表、发明观察里没有的教程小节。连 Haiku 也偶尔失手。修复没有换模型，而是收紧**系统提示词**、显式要求忠实：
 
 ```text
 ## FAITHFULNESS — the most important rule
@@ -315,9 +315,9 @@ Do:
 | 05 multi-topic-session | ✓ | 9,681 | 3 | ✓ | 122,220 | 5 |
 | **合计** | **5/5** | **平均 8 s** | - | **5/5** | **平均 92 s** | - |
 
-**qwen3 从 4/5 → 5/5**——合法 `kind` 值的逐字段显式列举消除了破坏第 2 轮的 "concept" 漂移。
+**qwen3 从 4/5 → 5/5**：合法 `kind` 值的逐字段显式列举消除了破坏第 2 轮的 "concept" 漂移。
 
-收紧提示词的改动是整个调查里最有用的 diff。同样模型、零基础设施变更、约 60% 延迟降低、Sonnet 日期幻觉完全消除、qwen3 解析率恢复持平。
+收紧提示词是整个调查里效果最大的改动。同样模型、零基础设施变更，它把延迟砍掉约 60%、消除了 Sonnet 的日期幻觉、并让 qwen3 的解析率恢复持平。
 
 ## 第 4 轮——预算档托管对比
 
@@ -349,7 +349,7 @@ Do:
 | 05 multi-topic-session | ✓ | 15,543 | 5 | ✓ | 7,616 | 3 |
 | **合计** | **5/5** | **平均 21.7 s** | - | **5/5** | **平均 7.4 s** | - |
 
-DeepSeek V4 Flash 过了每条可靠性线——5/5 解析、低信号正确克制、无幻觉日期（其输出里的 "2026-08"*确实*在源观察里）、正确的 `kind: rule` 分类。注：夹具 3 花了 54 s，暗示负载下方差或扩展推理。多主题上它产出 5 条更新、多于其他模型收敛的 3 条——比 Haiku 略奔放。
+DeepSeek V4 Flash 过了每条可靠性线：5/5 解析、低信号正确克制、无幻觉日期（其输出里的 "2026-08"*确实*在源观察里）、正确的 `kind: rule` 分类。注：夹具 3 花了 54 s，暗示负载下方差或扩展推理。多主题上它产出 5 条更新、多于其他模型收敛的 3 条，比 Haiku 略奔放。
 
 ## 综合排名——全部六个提供方
 
@@ -366,14 +366,14 @@ DeepSeek V4 Flash 过了每条可靠性线——5/5 解析、低信号正确克�
 
 † 成本分从 $/M 输出 token 量级派生：$0（qwen3）= 5；~$0.40（DeepSeek）= 4；~$1（GPT-mini）= 按摊销的每任务成本算 5；~$5（Haiku）= 3；~$15（Sonnet）= 1。
 
-‡ Sonnet 宽松提示词下忠实度 2/5（发明日期、捏造备选小节）。收紧提示词后恢复到 4——但 Haiku 不那么依赖提示词改动就达到同一水平，说明 Haiku 在此任务上有更好的默认。
+‡ Sonnet 宽松提示词下忠实度 2/5（发明日期、捏造备选小节）。收紧提示词后恢复到 4，但 Haiku 不那么依赖提示词改动就达到同一水平，说明 Haiku 在此任务上有更好的默认。
 
 ### 每列为什么重要
 
 - **解析**：结构可靠性。低于 5/5 意味着生产整编可能静默失败并丢观察。
 - **速度**：对整编不那么要紧（后台任务），但在多页 lint 清扫上复利、且影响对提示词本身的开发迭代。
 - **成本**：对每天 N 会话 × 365 天积分。便宜选项把成本从月度经常性变成可忽略。
-- **忠实度**：模型是否只写观察里有的东西？对*记忆* wiki 至关重要——捏造腐蚀长期记录。
+- **忠实度**：模型是否只写观察里有的东西？对*记忆* wiki 至关重要——捏造会腐蚀长期记录。
 - **克制**：会话低信号时模型是否抵得住制造页面？缺克制用稀薄的、制造的「决策」页污染 wiki、盖过真实内容。
 - **分类**：模型是否正确把规则标 `kind: rule`、决策标 `kind: decision` 等？错误分类破坏整编器到 `_rules/<slug>.md` 的自动路由。
 - **对 ai-memory 的适配**：每个提供方对这个具体整编工作负载的整体裁决。不是通用 LLM 基准。
@@ -382,24 +382,24 @@ DeepSeek V4 Flash 过了每条可靠性线——5/5 解析、低信号正确克�
 
 专就 ai-memory 的整编任务：
 
-1. **Haiku 4.5**——**多数用户的推荐默认。**托管（总是可用）、平均 7 s 延迟、克制 + 分类全场最佳、个人使用下 ~$0.02/次可忽略。其他一切选项的丈量基准。
-2. **GPT-5.4-mini**——**更便宜的托管替代。**比 Haiku 便宜约 5 倍、快 2 倍（平均 4 s）。唯一弱点是琐碎会话上轻度过度分类（为修错字会话多造一页 "decisions/"）。预算比克制要紧就选它。
-3. **Ollama 上的 qwen3:32b**——**有本地服务器者的免费替代。**每次整编 $0。约 92 s 延迟不可见，因为整编是后台任务。克制 + 忠实度匹敌顶级托管模型。要求 Ollama（或兼容的 OpenAI-compat 服务器）已拉取 `qwen3:32b` 且有足够 RAM/VRAM（约 20 GB）保温。
-4. **DeepSeek V4 Flash**——**扎实但无明确优势。**全部可靠性线达标、忠实、克制、正确分类规则。但 GPT-mini 质量持平、速度更胜；Haiku 质量持平、分类一致性更胜。只在你的工作流已偏向 DeepSeek 时选。
-5. **Sonnet 4.5**——纯整编上**被 Haiku 严格支配**。3 倍价格、同样解析率、延迟仅略不同。留给*专门*需要扩展推理的任务（跨页比较矛盾论断的 lint 清扫，或观察稀少、希望模型更激进推断的会话）。
-6. **Kimi-K2.6**——**不合格。**推理模型在发出可见内容前把 `max_tokens` 预算烧在内部思考上。严格 JSON 提示词上无限挂起。同样的告诫适用于其他推理模式模型（开 extended thinking 的 Claude、GPT-o3、Gemini "thinking" 变体）——先关推理或把消耗算进预算再用到这里。
+1. **Haiku 4.5**：**多数用户的推荐默认**。托管（总是可用）、平均 7 s 延迟、克制 + 分类全场最佳、个人使用下 ~$0.02/次可忽略。其他一切选项的丈量基准。
+2. **GPT-5.4-mini**：**更便宜的托管替代**。比 Haiku 便宜约 5 倍、快 2 倍（平均 4 s）。唯一弱点是琐碎会话上轻度过度分类（为修错字会话多造一页 "decisions/"）。预算比克制要紧就选它。
+3. **Ollama 上的 qwen3:32b**：**有本地服务器者的免费替代**。每次整编 $0。约 92 s 延迟不可见，因为整编是后台任务。克制 + 忠实度匹敌顶级托管模型。要求 Ollama（或兼容的 OpenAI-compat 服务器）已拉取 `qwen3:32b` 且有足够 RAM/VRAM（约 20 GB）保温。
+4. **DeepSeek V4 Flash**：**扎实但无明确优势**。全部可靠性线达标、忠实、克制、正确分类规则。GPT-mini 质量持平、速度更胜；Haiku 质量持平、分类一致性更胜。只在你的工作流已偏向 DeepSeek 时选。
+5. **Sonnet 4.5**：纯整编上**被 Haiku 严格支配**。3 倍价格、同样解析率、延迟仅略不同。留给*专门*需要扩展推理的任务（跨页比较矛盾论断的 lint 清扫，或观察稀少、希望模型更激进推断的会话）。
+6. **Kimi-K2.6**：**不合格**。推理模型在发出可见内容前把 `max_tokens` 预算烧在内部思考上。严格 JSON 提示词上无限挂起。同样的告诫适用于其他推理模式模型（开 extended thinking 的 Claude、GPT-o3、Gemini "thinking" 变体）：先关推理或把消耗算进预算再用到这里。
 
 ## 定性读法（第 2 轮）
 
 并排读原始 `.md` 输出揭示解析率数字捕捉不到的实质风格差异：
 
-- **Sonnet 写长而全面的条目。**一个 Docker 多阶段构建的概念页会有 3 KB 组织良好的散文，含 "When to use" / "When NOT to use" / "Gotchas" 小节——*观察里没有的*内容。模型在生成有用的教程式内容、不是严格整编发生过的事。Sonnet 的夹具 05 页发明了观察里无来源的 `Date: 2025-01-23` 字段。
+- **Sonnet 写长而全面的条目**。一个 Docker 多阶段构建的概念页会有 3 KB 组织良好的散文，含 "When to use" / "When NOT to use" / "Gotchas" 小节，没有一个*在观察里*。模型在生成有用的教程式内容，而不是严格整编发生过的事。Sonnet 的夹具 05 页发明了观察里无来源的 `Date: 2025-01-23` 字段。
 
-- **qwen3 写简短、忠实的条目。**每页约 500-800 字符捕捉会话实际包含的东西。无发明元数据、无泛型教程填充。同一 Docker 页 qwen3 保持贴近「我们把 Dockerfile 改成两段、镜像从 380→67 MB」而不发散到更宽的最佳实践讨论。
+- **qwen3 写简短、忠实的条目**。每页约 500-800 字符捕捉会话实际包含的东西。无发明元数据、无泛型教程填充。同一 Docker 页 qwen3 保持贴近「我们把 Dockerfile 改成两段、镜像从 380→67 MB」而不发散到更宽的最佳实践讨论。
 
-对 **wiki 整编**（*本项目*的忠实长期记忆、不是通用最佳实践的知识图谱），**qwen3 的克制可以说优于** Sonnet 的奔放。wiki 的意义是记录项目里发生过的事，不是托管模型已经知道的再生成教程内容。
+对 **wiki 整编**（*本项目*的忠实长期记忆、不是通用最佳实践的知识图谱），**qwen3 的克制可以说优于** Sonnet 的奔放。wiki 存在的意义是记录项目里发生过的事；模型已经知道的再生成教程内容不属于这里。
 
-不过，项目记忆真的稀疏、且模型被要求浮出持久知识时，Sonnet 的「补上显然的」倾向可能有用。任务不同 → 偏好不同。
+不过，项目记忆稀疏、且模型被要求浮出持久知识时，Sonnet 的「补上显然的」倾向可能有用。
 
 ## 裁决
 
@@ -410,11 +410,11 @@ DeepSeek V4 Flash 过了每条可靠性线——5/5 解析、低信号正确克�
 - **解析**：5/5（收紧提示词）。
 - **延迟**：端到端平均约 92 s。可接受，因为整编是后台任务、非交互。
 - **成本**：**每次整编 $0**（电费未计）。
-- **保真**：匹敌或优于托管模型——qwen3 在第 2 轮旧提示词对比里是最忠实的提供方。
+- **保真**：匹敌或优于托管模型；qwen3 在第 2 轮旧提示词对比里是最忠实的提供方。
 
 ### 最佳托管回退：Claude Haiku 4.5
 
-家庭实验室够不到、或一次性复杂整编时，**Haiku 4.5 是正确的托管选择——不是 Sonnet 4.5**：
+家庭实验室够不到、或一次性复杂整编时，**Haiku 4.5 是正确的托管选择，不是 Sonnet 4.5**：
 
 - 每个夹具上都比 Sonnet **快 2 倍**。
 - 每 token **便宜约 3 倍**（Anthropic 公布价：Haiku 4.5 ≈ $1/$5 每百万输入/输出 token，Sonnet 4.5 ≈ $3/$15）。
@@ -428,7 +428,7 @@ Sonnet 的推理余量帮不了整编。宽松提示词下它表现为*更多幻
 
 ### Kimi-K2.6——不合格
 
-推理模型——发出可见内容前内部烧 `max_tokens` 预算。严格 JSON 提示词下运行在夹具 1 挂了 16 分钟以上。直接探测证实：`content: null`、整个 token 预算被 `reasoning` 消耗。不是提示词问题；该模型在结构上就不适合严格 JSON 输出。同样的告诫适用于其他推理模式模型用在这条管线上时。
+推理模型在发出可见内容前内部烧 `max_tokens` 预算。严格 JSON 提示词下运行在夹具 1 挂了 16 分钟以上。直接探测证实：`content: null`、整个 token 预算被 `reasoning` 消耗。不是提示词问题；该模型在结构上就不适合严格 JSON 输出。同样的告诫适用于其他推理模式模型用在这条管线上时。
 
 ### 成本 / 延迟快照
 
@@ -439,7 +439,7 @@ Sonnet 的推理余量帮不了整编。宽松提示词下它表现为*更多幻
 | DeepSeek V4 Flash（OpenRouter） | ~$0.005 | ~22 s | 便宜但比 GPT-mini 慢 |
 | Haiku 4.5（OpenRouter） | ~$0.02 | ~7 s | 克制/分类最佳 |
 | Sonnet 4.5（OpenRouter） | ~$0.06 | ~11 s | 同样任务 3 倍于 Haiku 的价格 |
-| Kimi-K2.6（OpenRouter） | 无 | ✗ 挂起 | 推理模型——不合格 |
+| Kimi-K2.6（OpenRouter） | 无 | ✗ 挂起 | 推理模型，不合格 |
 
 \* 量级估计；收紧提示词下 ai-memory 整编产出约 2-3 KB。每次的 $ 是 $/M-token 乘以输入 + 输出 token 预算。
 
@@ -458,7 +458,7 @@ Sonnet 的推理余量帮不了整编。宽松提示词下它表现为*更多幻
 ### 前提
 
 - 仓库检出 + `cargo` 工具链（Rust 1.95+，按 `rust-toolchain.toml` 钉住）。
-- OpenRouter API key，export 为 `OPENROUTER_API_KEY`——支付 Kimi + Sonnet 腿。
+- OpenRouter API key，export 为 `OPENROUTER_API_KEY`，用于支付 Kimi + Sonnet 腿。
 - 可达的 Ollama 且已拉取 `qwen3:32b`。文档里的默认 URL 假设家庭实验室；换成你自己的。
 
 ### 跑框架
@@ -492,7 +492,7 @@ evals/runs/<timestamp>/
     └── ...
 ```
 
-解析失败时 `.raw.txt` 文件信息量最大——它们展示模型说的*精确内容*，让你分清失败是格式（模型发了散文）、schema（模型用了整数枚举）、还是实质（模型没产出有用的东西）。
+解析失败时 `.raw.txt` 文件信息量最大，因为它们展示模型说的*精确内容*，让你分清失败是格式（模型发了散文）、schema（模型用了整数枚举）、还是实质（模型没产出有用的东西）。
 
 并排阅读时运行器打印提示：
 
@@ -520,16 +520,16 @@ compare with: diff -ru <run>/baseline <run>/candidate
 
 争取命中四个硬情形之一：
 
-1. **多页提取**——模型是否把会话切成正确的片？
-2. **克制**——没有持久内容时是否抵得住制造页面？
-3. **分类**——项目规则是否正确选 `kind: rule`？
-4. **主题分离**——是否按无关主题产出独立页面而不是揉在一起？
+1. **多页提取**：模型是否把会话切成正确的片？
+2. **克制**：没有持久内容时是否抵得住制造页面？
+3. **分类**：项目规则是否正确选 `kind: rule`？
+4. **主题分离**：是否按无关主题产出独立页面而不是揉在一起？
 
 ## 本框架还没有的（暂时）
 
-- **自动化质量打分。**运行器只报告客观增量（延迟、解析率、更新数）。更细微的（忠实度、幻觉、范围）需要人读。
-- **嵌入 A/B。**本文档仅限 LLM。嵌入提供方切换（OpenAI text-embedding-3-small → Ollama nomic-embed-text）等页面侧数据够度量检索质量时单独成文。
-- **LLM 当裁判。**加第三个「裁判」模型按 rubric 给候选输出打分可以自动化质量度量。未建；本框架被常态化使用后的下一层。
+- **自动化质量打分**。运行器只报告客观增量（延迟、解析率、更新数）。更细微的（忠实度、幻觉、范围）需要人读。
+- **嵌入 A/B**。本文档仅限 LLM。嵌入提供方切换（OpenAI text-embedding-3-small → Ollama nomic-embed-text）等页面侧数据够度量检索质量时单独成文。
+- **LLM 当裁判**。加第三个「裁判」模型按 rubric 给候选输出打分可以自动化质量度量。未建；本框架被常态化使用后的下一层。
 
 ## 未来工作
 
