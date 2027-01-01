@@ -218,5 +218,28 @@
     ],
     "skipped": [],
     "firstPrompt": "你是本仓库（docs-cn hub）的文档站增量同步执行器。先读 .claude/skills/publishing-docs-cn/SKILL.md 的「CI 模式」节与目标站点项目内构建配方（README/SKILL），再读仓库根 sync-changes.json（检查脚本已算好的变更清单）。 任务参数： - 站点 slug：mattpocock-skills（项目目录 ./mattpocock-skills-docs-cn/；分支 translate/mattpoco…"
+  },
+  {
+    "workflow": "translate",
+    "issue": "49",
+    "runId": "53092520548",
+    "phase": "sync",
+    "archivedAt": "2027-01-01T05:14:56.444Z",
+    "sessionCount": 1,
+    "sid": [
+      "0967c84f-598a-4ed5-a905-72a7df3a34c7"
+    ],
+    "sessions": [
+      {
+        "projectKey": "-home-runner-work-docs-cn-docs-cn",
+        "file": "0967c84f-598a-4ed5-a905-72a7df3a34c7.jsonl",
+        "bytes": 942068,
+        "kind": "main",
+        "mtimeMs": 1798780496332.6924,
+        "firstPrompt": "你是本仓库（docs-cn hub）的文档站增量同步执行器。先读 .claude/skills/publishing-docs-cn/SKILL.md 的「CI 模式」节与目标站点项目内构建配方（README/SKILL），再读仓库根 sync-changes.json（检查脚本已算好的变更清单）。 任务参数： - 站点 slug：ai-memory（项目目录 ./ai-memory-docs-cn/；分支 translate/ai-memory 已就绪） - 站点形态：gi…"
+      }
+    ],
+    "skipped": [],
+    "firstPrompt": "你是本仓库（docs-cn hub）的文档站增量同步执行器。先读 .claude/skills/publishing-docs-cn/SKILL.md 的「CI 模式」节与目标站点项目内构建配方（README/SKILL），再读仓库根 sync-changes.json（检查脚本已算好的变更清单）。 任务参数： - 站点 slug：ai-memory（项目目录 ./ai-memory-docs-cn/；分支 translate/ai-memory 已就绪） - 站点形态：gi…"
   }
 ]
