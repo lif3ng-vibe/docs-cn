@@ -28,7 +28,7 @@ docs/ 范围内实际变更（git diff 基线→HEAD 逐一核对）：
 | 批 | 内容 | 状态 |
 |---|---|---|
 | B1 | 4 篇新增页全译（implement-spec / pr / retro / agents/triage-labels）+ astro.config sidebar 补条目 + GLOSSARY 补术语 + sync-changes.json 出库（git rm --cached，gitignore 本意 transient，根治 preflight 冲掉清单的坑） | ✅ |
-| B2 | productivity/ 7 篇修改页增量合并（grill-me、grilling、handoff、teach、to-questionnaire、wait-what、writing-for-agents） | ⬜ |
+| B2 | productivity/ 7 篇修改页增量合并（grill-me、grilling、handoff、teach、to-questionnaire、wait-what、writing-for-agents） | ✅ |
 | B3 | engineering/ 修改页上半（ask-matt、code-review、codebase-design、diagnosing-bugs、domain-modeling、grill-with-docs、implement、improve-codebase-architecture、prototype） | ⬜ |
 | B4 | engineering/ 修改页下半（research、resolving-merge-conflicts、setup-matt-pocock-skills、tdd、to-spec、to-tickets、triage、wayfinder、wizard） | ⬜ |
 | B5 | 收官：带 base 构建演练（复刻 CI sed+npm build）+ dist 残留/粗体闭合检查 + GLOSSARY 终检补充 + progress.md 对齐 + STATUS=done | ⬜ |
@@ -45,7 +45,15 @@ docs/ 范围内实际变更（git diff 基线→HEAD 逐一核对）：
 
 ## 下一步
 
-B2：productivity/ 7 篇修改页增量合并（每页只动 diff 触及段落，含 CONTEXT.md→GLOSSARY.md 改名落地）。
+B3：engineering/ 修改页上半 9 篇（ask-matt、code-review、codebase-design、diagnosing-bugs、domain-modeling、grill-with-docs、implement、improve-codebase-architecture、prototype）。
+
+## B2 备注（终稿口径）
+
+- 7 页逐文件 diff 行数与上游逐一对应（36/33/38/40/40/18/42），全部为 diff 触及段落的重译，未触及段落逐字幸存
+- CONTEXT.md→GLOSSARY.md 改名在 productivity 全部落地（CONTEXT.md 残留 0）
+- 上游删除内容随删：teach 的 #559（GLOSSARY-FORMAT 不再被链）与 #377 长解释段
+- 已知遗留：teach 未触及段落仍保留旧直引号（增量纪律：未触及不动；全站引号统一留专项）
+- writing-for-agents 顺带修复旧译一处粗体未闭合笔误（`*曳光弹（tracer bullet）**`）
 
 ## B1 备注（终稿口径）
 
