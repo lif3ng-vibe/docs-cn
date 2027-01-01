@@ -7,7 +7,7 @@ source: "https://www.aihero.dev/skills-wizard"
 
 `wizard` 生成一个交互式 bash 脚本，带着一个人一步步走完一道手工流程：接第三方服务、跑一次性的迁移、把一个项目从状态 A 搬到状态 B。它打开每个 URL，告诉你点什么、复制什么，捕获回来的东西，并把它写进 `.env` 文件和 GitHub Actions secrets。
 
-[智能体](https://www.aihero.dev/ai-coding-dictionary/agent)写脚本；它从不运行脚本。运行的人是你，在你自己的机器上。所以一个 wizard 不是一张你照着做的指令清单；它是一个驱动流程、掌管状态的程序，你的戏份是点击、粘贴和按回车。
+[智能体](https://www.aihero.dev/ai-coding-dictionary/agent)写脚本；它从不运行脚本。运行的人是你，在你自己的机器上。wizard 是一个程序，不是一张指令清单。脚本按顺序执行每一步，并保管你输入的值。你的戏份是点击、粘贴和按回车。
 
 ## 什么时候该用它
 
@@ -20,21 +20,21 @@ source: "https://www.aihero.dev/skills-wizard"
 | 新开发者要在应用能启动前配好六个服务 | 按序打开每个仪表盘，捕获密钥，写进 `.env` 和 CI |
 | 一次迁移需要按特定顺序扳开关 | 把不可逆步骤排在确认闸门之后 |
 | 一个项目要从状态 A 一次性搬到状态 B | 走完转换，并报告它办不到的部分 |
-| 你正要把这些步骤写进 README | 改写一个可执行的版本，它没法烂得那么悄无声息 |
+| 你正要把这些步骤写进 README | 改写一个可执行的版本，某一步过时它会响亮地失败 |
 
 不要用它来*决定*建什么；那是 [grill-with-docs](/engineering/grill-with-docs) 和 [to-spec](/engineering/to-spec) 的活。
 
 ## 前置条件
 
-生成一个没有任何前置。它写出的 wizard 跑在 bash 上，并在某个阶段要设置 GitHub secret 或变量时使用 `gh`。`gh` 缺失或未认证时，那个阶段降为警告，收尾摘要告诉你哪些要手工设置，而不是让整个运行失败。
+生成一个没有任何前置。它写出的 wizard 跑在 bash 上，并在某个阶段要设置 GitHub secret 或变量时使用 `gh`。`gh` 缺失或未认证时，运行不会失败：那个阶段显示一条警告，收尾摘要告诉你哪些要手工设置。
 
 ## 阶段
 
 一个**阶段（stage）**是一块屏幕上的一个聚焦任务。脚本在阶段之间清屏，所以一个超出屏幕的阶段会丢掉滚走的部分。你按依赖顺序编排阶段并设置 `TOTAL_STAGES`，由它驱动进度显示。
 
-圈定范围发生在落笔之前。[技能](https://www.aihero.dev/ai-coding-dictionary/skill)读仓库而不是冷启动发问：`.env*`、`docker-compose*`、框架配置，以及 `.github/workflows/` 里每一处 `secrets.*` / `vars.*` 引用——每一个都是 wizard 必须产出的值。然后它把排好序的阶段清单给你确认，之后才把每个阶段映射到人要走的精确路径（"仪表盘 → Developers → API keys → 显示测试密钥 → 复制"）。在不知道当前 UI 的地方，它问你或查文档，而不是发明点击。
+在写出任何脚本之前，[技能](https://www.aihero.dev/ai-coding-dictionary/skill)先圈定流程。它读仓库而不是冷启动发问：`.env*`、`docker-compose*`、框架配置，以及 `.github/workflows/` 里每一处 `secrets.*` / `vars.*` 引用。每一处引用都是 wizard 必须产出的值。然后它把排好序的阶段清单给你确认。你确认之后，它才把每个阶段映射到人要走的精确路径（"仪表盘 → Developers → API keys → 显示测试密钥 → 复制"）。在不知道当前 UI 的地方，它问你或查文档，而不是发明点击。
 
-对每个要捕获的值，圈定阶段还要定下它落在哪：
+对每个要捕获的值，圈定阶段决定它去哪：
 
 | 去处 | 什么时候 |
 | --- | --- |
@@ -46,9 +46,9 @@ source: "https://www.aihero.dev/skills-wizard"
 
 ## 模板已经解好了 UX
 
-[模板](https://github.com/mattpocock/skills/blob/main/skills/engineering/wizard/template.sh)随附整个体验：带剩余时间的进度、确认闸门、含 WSL 的跨平台开 URL、密钥的隐藏输入、幂等的 `.env` upsert、`gh secret` / `gh variable` 写入，以及一份"被迫跳过了什么"的收尾摘要。`STAGES` 标记以上的部分是一个固定库，每个 wizard 一模一样，从不手改。一致性就是意义所在。你的活只是圈定流程、编排阶段。
+[模板](https://github.com/mattpocock/skills/blob/main/skills/engineering/wizard/template.sh)随附整个体验：带剩余时间的进度、确认闸门、含 WSL 的跨平台开 URL、密钥的隐藏输入、幂等的 `.env` upsert、`gh secret` / `gh variable` 写入，以及一份"被迫跳过了什么"的收尾摘要。`STAGES` 标记以上的部分是一个固定库，每个 wizard 一模一样，从不手改。正因为这个库从不改变，每个 wizard 的行为方式都一样。每个 wizard 唯一的活，是圈定流程、编排阶段。
 
-写 wizard 的智能体从不端到端运行它，因为它要开浏览器、等人的输入。它改做静态验证：`bash -n`、有 `shellcheck` 就跑，并核对每个值都落在圈定阶段说的地方、每个 `set_secret` 名字都对得上 CI 里真实的 `secrets.*` 引用。据此调整预期：第一次运行是你的，那次运行就是测试。
+写 wizard 的智能体从不端到端运行它，因为脚本要开浏览器、等人的输入。智能体改做静态检查：`bash -n`、有 `shellcheck` 就跑，并核对每个值都落在圈定阶段说的地方、每个 `set_secret` 名字都对得上 CI 里真实的 `secrets.*` 引用。所以第一次运行是你的，那次运行就是测试。
 
 ## 默认即抛
 
@@ -61,29 +61,27 @@ source: "https://www.aihero.dev/skills-wizard"
 
 **我的 API 密钥会进模型的上下文吗？**
 
-不会。智能体写脚本；它不运行。你自己跑脚本，脚本用隐藏的终端输入捕获密钥，并直写 `.env` 或 `gh secret`。wizard 是个 CLI，模型没连在它上面。一条注意事项：这只对 wizard 运行时捕获的值成立。如果你在圈定流程时把密钥粘进了聊天，它就和其他粘贴文本一样进了[上下文](https://www.aihero.dev/ai-coding-dictionary/context)。
+不会。智能体写脚本；它不运行。你自己跑脚本，脚本用隐藏的终端输入捕获密钥，并直写 `.env` 或 `gh secret`。wizard 是个 CLI，模型没连在它上面。这只对 wizard 运行时捕获的值成立。如果你在圈定流程时把密钥粘进了聊天，它就和其他粘贴文本一样进了[上下文](https://www.aihero.dev/ai-coding-dictionary/context)。
 
 **打错一个值，能退回去改吗？**
 
-运行中不能。没有后退键：阶段向前跑，第 3 阶段答错意味着 Ctrl-C 重来。重跑在设计上就便宜：已写进 `.env` 的值会作为默认值递回来，于是你对的步骤一路按回车，只重打错的那一个。这在发布周就被提出，至今没有关闭："很喜欢！不过有个问题，有办法回去改已经输入的东西吗？"
-
-还有一个相关的开放 bug。`ask` 提示里按方向键会插入 `^[[D` / `^[[C` 而不是移动光标，因为提示用的是 `read -r` 而不是 Readline（[issue #741](https://github.com/mattpocock/skills/issues/741)）。退格键能用；方向键不能。往回删到错处，别把光标挪进去。
+运行中不能。没有后退键：阶段向前跑，第 3 阶段答错意味着 Ctrl-C 重来。重跑很便宜，因为已写进 `.env` 的值会作为默认值递回来，于是你对的步骤一路按回车，只重打错的那一个。发布周就有用户提出这个需求，至今仍然开放："很喜欢！不过有个问题，有办法回去改已经输入的东西吗？"
 
 **它知道我已经配好了什么吗？**
 
-部分知道，比发布时的反应所设想的少。它先读仓库再发问（你的 `.env` 文件、`docker-compose`、框架配置、CI 里的 `secrets.*` 引用），所以它圈定的是真正缺的值，而不是像 README 那样从零开始。它不做的是查第三方服务那头。`.env` 里已有的钥匙，wizard 递回来，回车保留；Stripe 账号早就建了但密钥从没存过，wizard 照样把你派去仪表盘。
+部分知道，比发布时的反应所设想的少。它先读仓库再发问（你的 `.env` 文件、`docker-compose`、框架配置、CI 里的 `secrets.*` 引用），所以它圈定的是缺的值，而不是像 README 那样从零开始。它不做的是查第三方服务那头。`.env` 里已有的钥匙，wizard 递回来，回车保留；Stripe 账号早就建了但密钥从没存过，wizard 照样把你派去仪表盘。
 
 **它在工作流里站在哪，追问和规格之后吗？**
 
-没有特定位置。它是独立技能，不是链条一步。常见的猜测是 `/grill-with-docs → /to-spec → /wizard`，这个序列没问题，但触发条件是"一道手工流程出现了"，而那可以发生在任何时点：开工前、构建中、上线很久之后。它也能当勘察工具用：圈定阶段会把一项任务的隐藏前置翻出来——比如你没想过的那三把 API 钥匙——在你押上这项工作之前。
+没有特定位置。它是独立技能，不是链条一步。常见的猜测是 `/grill-with-docs → /to-spec → /wizard`，这个序列没问题，但触发条件是"一道手工流程出现了"，而那可以发生在任何时点：开工前、构建中、上线很久之后。它也能当勘察工具用。圈定阶段会找出一项任务的隐藏前置——比如你没想过的那三把 API 钥匙——在你押上这项工作之前。
 
 **它在 Claude Code 之外能用吗？**
 
-产物无条件能：它是个普通的 bash 脚本，不关心是哪个[框架](https://www.aihero.dev/ai-coding-dictionary/harness)生成的。技能本身是模型调用的，所以到处都在列表里：在 Claude Code 里敲 `/wizard`，在 Codex 里敲 `$wizard`，或者直接描述你卡住的配置。模型调用也让它躲开了 [#693](https://github.com/mattpocock/skills/issues/693)——Claude 的桌面和网页端会把*用户调用*技能从[模型](https://www.aihero.dev/ai-coding-dictionary/model)的列表里丢掉，并报告为未安装。
+脚本无条件能：它是普通的 bash，不管哪个[框架](https://www.aihero.dev/ai-coding-dictionary/harness)生成的，跑起来都一样。技能本身是模型调用的，所以到处都在列表里：在 Claude Code 里敲 `/wizard`，在 Codex 里敲 `$wizard`，或者直接描述你卡住的配置。模型调用也让它躲开了 [#693](https://github.com/mattpocock/skills/issues/693)——Claude 的桌面和网页应用会把*用户调用*技能从[模型](https://www.aihero.dev/ai-coding-dictionary/model)的列表里丢掉，并报告为未安装。
 
 **它以前不是用户调用的吗？**
 
-是的。现在是模型调用的，于是智能体撞上必须由你做的步骤时会不请自来地够到它。你以前能做的没有一样失效：模型调用*增加*智能体的够及，从不拿走你的，所以 `/wizard` 的行为一如往常。变的是它退役的失败模式：智能体在构建中途撞上凭证墙，往聊天里倾倒六条编号步骤等你手工照做。
+是的。现在是模型调用的，于是智能体撞上必须由你做的步骤时会不请自来地够到它。你以前能做的没有一样失效。模型调用让智能体和你一样能调用这个技能，`/wizard` 的行为一如往常。这个变化修掉了一种失败：以前，构建中途撞上凭证墙的智能体会往聊天里倾倒六条编号步骤等你手工照做；现在，它写一个 wizard。
 
 **它以前在 `in-progress/` 里，现在去哪了？**
 
@@ -100,4 +98,4 @@ source: "https://www.aihero.dev/skills-wizard"
 
 ## 它在全局中的位置
 
-`wizard` 是一个随时可单独够到的独立技能，坐在自动化止步、必须由人来点击的那条线上。它最近的邻居是 [setup-matt-pocock-skills](/engineering/setup-matt-pocock-skills)，因为两者都为把一个仓库带进可用状态而存在：那一个配置本技能集，`wizard` 为其余一切生成配置路径。它也和 [implement](/engineering/implement) 搭配：当一次构建落下一个需要凭证或手工切换的特性时，人的那一半靠 wizard 完成。拿不准当下该用哪个技能时，[ask-matt](/engineering/ask-matt) 为你路由。
+`wizard` 是一个随时可单独够到的独立技能，坐在自动化止步、必须由人来点击的那条线上。它最近的邻居是 [setup-matt-pocock-skills](/engineering/setup-matt-pocock-skills)，因为两者都为把一个仓库带进可用状态而存在：那一个配置本技能集，`wizard` 为其余一切生成配置路径。它也和 [implement](/engineering/implement) 搭配：当一次构建落下一个需要凭证或手工切换的特性时，只有人能做的那部分步骤由 wizard 覆盖。拿不准当下该用哪个技能时，[ask-matt](/engineering/ask-matt) 为你路由。

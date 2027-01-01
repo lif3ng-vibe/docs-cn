@@ -30,7 +30,7 @@ docs/ 范围内实际变更（git diff 基线→HEAD 逐一核对）：
 | B1 | 4 篇新增页全译（implement-spec / pr / retro / agents/triage-labels）+ astro.config sidebar 补条目 + GLOSSARY 补术语 + sync-changes.json 出库（git rm --cached，gitignore 本意 transient，根治 preflight 冲掉清单的坑） | ✅ |
 | B2 | productivity/ 7 篇修改页增量合并（grill-me、grilling、handoff、teach、to-questionnaire、wait-what、writing-for-agents） | ✅ |
 | B3 | engineering/ 修改页上半（ask-matt、code-review、codebase-design、diagnosing-bugs、domain-modeling、grill-with-docs、implement、improve-codebase-architecture、prototype） | ✅ |
-| B4 | engineering/ 修改页下半（research、resolving-merge-conflicts、setup-matt-pocock-skills、tdd、to-spec、to-tickets、triage、wayfinder、wizard） | ⬜ |
+| B4 | engineering/ 修改页下半（research、resolving-merge-conflicts、setup-matt-pocock-skills、tdd、to-spec、to-tickets、triage、wayfinder、wizard） | ✅ |
 | B5 | 收官：带 base 构建演练（复刻 CI sed+npm build）+ dist 残留/粗体闭合检查 + GLOSSARY 终检补充 + progress.md 对齐 + STATUS=done | ⬜ |
 
 ## 约定（子代理注入用）
@@ -45,7 +45,14 @@ docs/ 范围内实际变更（git diff 基线→HEAD 逐一核对）：
 
 ## 下一步
 
-B4：engineering/ 修改页下半 9 篇（research、resolving-merge-conflicts、setup-matt-pocock-skills、tdd、to-spec、to-tickets、triage、wayfinder、wizard）。
+B5 收官：带 base 构建演练（复刻 CI sed+npm build）+ dist 检查 + GLOSSARY 终检补充 + progress.md 对齐 + STATUS=done。
+
+## B4 备注（终稿口径）
+
+- **resolving-merge-conflicts 上游已归档**（v1.3.0 从插件移除，无接替者）——页首照译归档横幅，页面保留供参考（上游同款），sidebar 不动
+- 上游删除段随删：wizard 的 #741 方向键 bug 段、triage 的 #468 毛边句、research 的 #576 草稿 PR 坑
+- to-tickets 的 sub-issues 问题上游由「已知未修复」改为「已修复」，triage Q4 问句标点随上游调整，均已照译
+- CONTEXT.md 残留仅 2 处均属有意：index.md:82（落地页，source 未变不动）、domain-modeling 改名史问答（上游原文如此）
 
 ## B3 备注（终稿口径）
 
