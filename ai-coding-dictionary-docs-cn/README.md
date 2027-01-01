@@ -1,9 +1,9 @@
 # AI 编码词典中文版
 
-[Matt Pocock 的 AI Coding Dictionary](https://github.com/mattpocock/dictionary-of-ai-coding)完整中文翻译——69 个词条，把 AI 编码的词汇译成平实的语言。
+[Matt Pocock 的 AI Coding Dictionary](https://github.com/mattpocock/dictionary-of-ai-coding)完整中文翻译——72 个词条，把 AI 编码的词汇译成平实的语言。
 
 > **非官方翻译。** 原站：https://www.aihero.dev/ai-coding-dictionary · 源仓库：https://github.com/mattpocock/dictionary-of-ai-coding
-> 快照日期：2026-08-20（上游 main 分支）。此后上游的变更不会自动同步——需要时对照词条页 frontmatter 的 `source` 链接手动 diff。
+> 快照日期：2026-08-20（上游 main 分支），增量同步至 2027-01-01（上游 `8a56b8a`：新增 Home Repo、Software factory、Dark factory 三个词条）。此后上游的变更不会自动同步——需要时对照词条页 frontmatter 的 `source` 链接手动 diff。
 
 ## 形式约定
 
@@ -33,7 +33,7 @@ npm run preview # 本地预览构建产物
 ## 目录结构
 
 ```
-src/content/docs/terms/   69 个词条（URL 化 slug：Agent mode → agent-mode）
+src/content/docs/terms/   72 个词条（URL 化 slug：Agent mode → agent-mode）
 src/content/docs/index.md 落地页（README 引言翻译 + 全部 7 个 Section 的目录）
 astro.config.mjs          Starlight 配置（7 个 Section 分组 sidebar）
 ```

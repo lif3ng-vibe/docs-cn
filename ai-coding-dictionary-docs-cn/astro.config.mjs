@@ -3,7 +3,7 @@ import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 
 // AI Coding Dictionary 中文版（非官方翻译）。原站：https://www.aihero.dev/ai-coding-dictionary
-// 源仓库：https://github.com/mattpocock/dictionary-of-ai-coding（dictionary/ 目录 69 词条）
+// 源仓库：https://github.com/mattpocock/dictionary-of-ai-coding（dictionary/ 目录 72 词条）
 // sidebar 沿用原站 7 个 Section 分类与顺序（internal/Curriculum.md）。
 // Starlight 单语言中文：defaultLocale 'root' + locales.root.lang 'zh-CN'。
 export default defineConfig({
@@ -96,6 +96,7 @@ export default defineConfig({
 					{ label: 'Context pointer（上下文指针）', slug: 'terms/context-pointer' },
 					{ label: 'Skill（技能）', slug: 'terms/skill' },
 					{ label: 'Subagent（子智能体）', slug: 'terms/subagent' },
+					{ label: 'Home Repo（主仓库）', slug: 'terms/home-repo' },
 				]},
 				{ label: 'Section 7 — 工作模式（Patterns of Work）', items: [
 					{ label: 'Human-in-the-loop（人在回路）', slug: 'terms/human-in-the-loop' },
@@ -109,6 +110,8 @@ export default defineConfig({
 					{ label: 'Prototyping（原型法）', slug: 'terms/prototyping' },
 					{ label: 'DX（开发者体验）', slug: 'terms/dx' },
 					{ label: 'AX（智能体体验）', slug: 'terms/ax' },
+					{ label: 'Software factory（软件工厂）', slug: 'terms/software-factory' },
+					{ label: 'Dark factory（黑灯工厂）', slug: 'terms/dark-factory' },
 				]},
 			],
 		}),
