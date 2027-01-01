@@ -14,7 +14,7 @@
 | `AI_MEMORY_*` 等环境变量、`.ai-memory.toml`、`ai-memory.toml` | 不译 |
 | SessionStart、SessionEnd、UserPromptSubmit、PostToolUse、PreInvocation、PostCompaction、Stop 等钩子事件名 | 不译（PascalCase 事件名） |
 | `concepts/`、`decisions/`、`gotchas/`、`procedures/`、`_rules/`、`sessions/`、`log.md` 等 wiki 目录/文件名 | 不译 |
-| token、embedding（可注「嵌入向量」一次） | 不译 |
+| token、embedding（键名/取值/参数不译；行文可作「嵌入」） | 不译（行文用「嵌入」） |
 | RRF、TLS、OAuth、OIDC、SSE、stdio、HTTP、JSON、TOML | 不译 |
 | Karpathy-style LLM wiki | 译作「Karpathy 式 LLM wiki」；wiki 一词不译（见下） |
 
@@ -80,6 +80,29 @@
 | kv / KV store | KV 存储 |
 | catch-up | 补跑（catch-up） |
 | parking lot | 停车场（暂存待办清单，parking lot） |
+| static client | 静态客户端（static client） |
+| transcript backfill | 转录补跑（transcript backfill） |
+| marketplace plugin | 市场插件（marketplace plugin） |
+| first-turn rule | 首回合规则（first-turn rule） |
+| checkpoint（回合检查点语境） | 回合检查点（checkpoint）；git checkpoint 语境仍译「检查点」 |
+| flavor marker | 风味标记（flavor marker） |
+| actor session | 行为者会话（actor session） |
+| drainer | 排放器（drainer） |
+| marketplace | 插件市场（marketplace） |
+| menu bar app | 菜单栏应用（menu bar app） |
+| break-glass | 破窗恢复（break-glass） |
+| cloud thread | 云端线程（cloud thread） |
+| session store | 会话存储（session store） |
+| plan digest | 不译（保留英文） |
+| claim-once | 认领一次（claim-once） |
+| dream | 做梦（dream） |
+| profile（跨项目语境） | 画像（profile） |
+| lease | 租约（lease） |
+| projection | 投影（projection） |
+| origin trust class | 来源信任类别（origin trust class） |
+| redaction | 脱敏（redaction） |
+| mutation probe | 变异探针（mutation probe） |
+| believe-strength | 信念强度（belief-strength） |
 
 ## 排版与风格
 
