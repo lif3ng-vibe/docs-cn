@@ -89,6 +89,24 @@ export default defineConfig({
 					],
 				},
 				{
+					label: '桌面端',
+					items: [
+						{ label: '桌面端全景', slug: 'desktop/desktop-landscape' },
+						{ label: '安装器与 CLI 共存', slug: 'desktop/installer-and-coexistence' },
+						{ label: '无钩子捕获与去重', slug: 'desktop/capture-and-dedup' },
+						{ label: '分阶段计划', slug: 'desktop/plan' },
+						{ label: 'Claude Desktop（研究笔记）', slug: 'desktop/claude-desktop' },
+						{ label: 'Codex 桌面端（研究笔记）', slug: 'desktop/codex-desktop' },
+						{ label: 'ChatGPT 桌面端（研究笔记）', slug: 'desktop/chatgpt-desktop' },
+						{ label: 'Cursor 桌面端（研究笔记）', slug: 'desktop/cursor' },
+						{ label: 'Antigravity 桌面端（研究笔记）', slug: 'desktop/antigravity' },
+						{ label: 'Grok 桌面端（研究笔记）', slug: 'desktop/grok-desktop' },
+						{ label: 'Zed 桌面端（研究笔记）', slug: 'desktop/zed' },
+						{ label: '扩展与插件面', slug: 'desktop/extensions' },
+						{ label: '2026-10 验证报告', slug: 'desktop/verification-2026-10' },
+					],
+				},
+				{
 					label: '开发与质量',
 					items: [
 						{ label: '开发', slug: 'development' },

@@ -18,6 +18,7 @@
 | RRF、TLS、OAuth、OIDC、SSE、stdio、HTTP、JSON、TOML | 不译 |
 | launchd、LaunchAgent、plist、launchctl、Full Disk Access | macOS 专有名不译 |
 | dry run（`--dry-run` 等） | 不译 |
+| scratch workspace、streamable HTTP、rollout（Codex 术语）、originator、fail open | 不译 |
 | OKF | 不译（产品概念名） |
 | Karpathy-style LLM wiki | 译作「Karpathy 式 LLM wiki」；wiki 一词不译（见下） |
 
@@ -206,6 +207,12 @@
 | paraphrase recall | 释义召回（paraphrase recall） |
 | contention probe | 争用探针（contention probe） |
 | prompt surface | 提示面（prompt surface） |
+| trust review | 信任评审（trust review） |
+| shim | 垫片（shim） |
+| affordance | 示能（affordance） |
+| live descriptor | 活跃描述符（live descriptor） |
+| connectors | 连接器（connectors） |
+| tray | 托盘（tray） |
 | reviewer（auto-improve 语境） | 评审器（reviewer） |
 | judge（评测语境） | 评审器（judge） |
 | source of truth | 事实来源（source of truth） |
