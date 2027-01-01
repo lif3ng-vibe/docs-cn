@@ -40,7 +40,7 @@ export default defineConfig({
 								{ label: 'to-spec：把对话落成规格', slug: 'engineering/to-spec' },
 								{ label: 'to-tickets：拆成曳光弹工单', slug: 'engineering/to-tickets' },
 								{ label: 'implement：按规格实现', slug: 'engineering/implement' },
-								{ label: 'implement-spec：整规格并行落地', slug: 'engineering/implement-spec' },
+								{ label: 'implement-spec：并行落地整份规格', slug: 'engineering/implement-spec' },
 								{ label: 'wayfinder：规划大块工作', slug: 'engineering/wayfinder' },
 								{ label: 'triage：工单分诊', slug: 'engineering/triage' },
 								{ label: 'improve-codebase-architecture：改进架构', slug: 'engineering/improve-codebase-architecture' },

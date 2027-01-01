@@ -110,6 +110,9 @@
 | steering（文件） | 引导内容 / 引导文件（steering） |
 | hook | 钩子（hook） |
 | dry-run | 试运行（dry-run） |
+| bounded context | 限界上下文（bounded context）（domain-modeling / setup 页口径） |
+| native blocking links | 原生阻塞链接（wayfinder 口径） |
+| ready frontier | 就绪前沿（implement 口径） |
 
 > 注：上游 2026-12 起把 grill-with-docs 体系写的领域文档 `CONTEXT.md` 改名为 `GLOSSARY.md`
 > （`CONTEXT-MAP.md` → `GLOSSARY-MAP.md`）——正文合并时按新名保留文件名原文。

@@ -1,9 +1,9 @@
 # Matt Pocock Skills 中文文档
 
-[Matt Pocock 的智能体技能集](https://github.com/mattpocock/skills)的完整中文翻译——他每天用来做真正工程的 AI 技能（不是氛围编程）：追问对齐、领域建模、TDD、两轴代码评审、架构勘察等 25 个技能的逐篇详解。
+[Matt Pocock 的智能体技能集](https://github.com/mattpocock/skills)的完整中文翻译——他每天用来做真正工程的 AI 技能（不是氛围编程）：追问对齐、领域建模、TDD、两轴代码评审、架构勘察等 29 篇技能文档的逐篇详解。
 
 > **非官方翻译。** 原站：https://www.aihero.dev/skills · 源仓库：https://github.com/mattpocock/skills
-> 快照日期：2026-08-20（上游 main 分支，版本 1.2.3）。此后上游的变更不会自动同步——需要时对照源 URL 手动 diff。
+> 初始快照 2026-08-20（上游 main，v1.2.3）；2027-01-01 增量同步至上游 558baad（docs/ 全量 29 篇：4 新增 + 25 更新）。此后的上游变更通过增量同步单跟进。
 
 ## 本地运行
 
@@ -27,7 +27,7 @@ npm run preview # 本地预览构建产物
 ## 目录结构
 
 ```
-src/content/docs/        25 篇技能文档（engineering/ + productivity/）+ 落地页
+src/content/docs/        29 篇技能文档（engineering/ + productivity/ + agents/）+ 落地页
 GLOSSARY.md              术语表（翻译统一口径，也是全文检索术语一致性的清单）
 astro.config.mjs         Starlight 配置（中文单语 sidebar）
 ```
