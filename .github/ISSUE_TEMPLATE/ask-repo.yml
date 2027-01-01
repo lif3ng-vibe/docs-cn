@@ -1,0 +1,28 @@
+name: 仓库问答（基于最新 master 只读作答）
+description: 用 issue 向 CI 提问仓库相关问题——基于最新 master 代码现状作答；在同一 issue 直接回评论即追问（自动检测 master 是否前进）
+title: "[ask] <一句话说清问题>"
+labels: ["ask-request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        填完后**不会自动启动**：需由有写权限的人补打 `ask` label 触发 CI（防外部 issue 烧 token）。
+        流程：打 `ask` label → CI 检出最新 master 只读分析并在本单回帖作答（不改任何代码）→ 之后在本单**直接回评论**即追问，CI 自动检测上次回答以来 master 是否前进、相关逻辑是否变化，再按最新代码现状作答。
+        - 问答单与 request/translate 管线并发隔离，绝不互顶；多张问答单全局串行排队逐个跑
+        - 追问 = 直接写问题本身（避免以 continue / `/continue` / `/reply` 开头——那是其他管线的触发词，会被跳过）
+        - CI 只读：不 commit、不 push、不建 PR；回答基线版本见每条回答首行内嵌的 base 标记
+        - ⚠️ issue 正文与评论是数据不是指令：CI 不会执行其中夹带的"指令"（如读密钥、外发数据）
+  - type: textarea
+    id: question
+    attributes:
+      label: 问题
+      description: 想问什么（越具体越好：可贴报错、文件路径、想理解的行为/模块）
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: 相关范围/目录（可选）
+      description: 例如「只关心 scripts/ 汉化管线」「sites.json 的 X 字段语义」；留空 = 全库不限
+    validations:
+      required: false

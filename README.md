@@ -286,6 +286,7 @@ npm run build        # dist/ 可直接用 npm run preview 预览
 增量同步更新：检出变更后开「更新已收录站点」issue（check summary 有一键命令），打 sync label 后 CI 只译变更页并重新上线（>200 页回帖分批；上游删页跟随删除）。
 Trending 扫描：每日 CI 自动抓 [GitHub Trending](https://github.com/trending) 逐仓判断「是否已有中文文档」，月度 issue 日报（label `trending-report`，跨月自动开新单）；每周一 Claude 周度收录推荐榜（见下节）。
 任意需求：开「任意需求（全库修改）」issue 描述任何仓库级需求（管线/工具链/文档/工作流皆可），打 `request` label 后 CI 全库分析并回帖 2-3 个修改方案；回复 `continue`（可带方案号与修订，如 `continue 2`）CI 在 `request/issue-<编号>` 分支自动执行，完成后按表单「执行方式」自动合并 master 或开 PR——全程 CI 运行不占本地算力（触发词与翻译管线的 `/continue` 区分：这里是裸 `continue`）。
+仓库问答：开「仓库问答（基于最新 master）」issue 提问，打 `ask` label 后 CI 检出最新 master 只读作答（不改代码不建 PR）；之后在同一单直接回评论即追问——CI 解析上次回答首行内嵌的 base 标记，master 前进了就把 `git log/diff` 变更摘要注入 prompt，判断相关逻辑是否变化后按最新代码现状作答（`scripts/ask-freshness.mjs` 四态判定，marker 失效回落全量重析）。问答与 request/translate 管线并发组隔离互不顶掉，多张问答单全局串行排队逐个跑（`.github/workflows/ask-on-issue.yml`，job 超时 90 分钟）；追问直接写问题本身，`/continue`、`/reply`、裸 `continue` 是其他管线触发词，问答单上会被跳过。
 
 ## Trending 扫描（中文文档缺口日报）
 
