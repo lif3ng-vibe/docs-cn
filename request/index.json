@@ -1276,5 +1276,28 @@
     ],
     "skipped": [],
     "firstPrompt": "你是本仓库（docs-cn hub）的需求执行器。当前为「执行阶段」，分支 request/issue-46 已检出（RESUME=0），任务 issue #46。 上下文重建（开工必做）： 1. gh issue view 46 --comments 通读全部评论：找 <!-- request-proposal --> 提案评论；用户最新的 continue 评论 = 选定与修订指令（带方案号按其选，带修订要求逐条落实；裸 continue = 推荐方案；若是对你此前 ne…"
+  },
+  {
+    "workflow": "request",
+    "issue": "50",
+    "runId": "53175966208",
+    "phase": "execute",
+    "archivedAt": "2027-01-01T18:11:27.309Z",
+    "sessionCount": 1,
+    "sid": [
+      "ae619884-12cf-47e2-b504-dfb8246d8488"
+    ],
+    "sessions": [
+      {
+        "projectKey": "-home-runner-work-docs-cn-docs-cn",
+        "file": "ae619884-12cf-47e2-b504-dfb8246d8488.jsonl",
+        "bytes": 1605826,
+        "kind": "main",
+        "mtimeMs": 1798827087199.1724,
+        "firstPrompt": "你是本仓库（docs-cn hub）的需求执行器。当前为「执行阶段」，分支 request/issue-50 已检出（RESUME=0），任务 issue #50。 上下文重建（开工必做）： 1. gh issue view 50 --comments 通读全部评论：找 <!-- request-proposal --> 提案评论；用户最新的 continue 评论 = 选定与修订指令（带方案号按其选，带修订要求逐条落实；裸 continue = 推荐方案；若是对你此前 ne…"
+      }
+    ],
+    "skipped": [],
+    "firstPrompt": "你是本仓库（docs-cn hub）的需求执行器。当前为「执行阶段」，分支 request/issue-50 已检出（RESUME=0），任务 issue #50。 上下文重建（开工必做）： 1. gh issue view 50 --comments 通读全部评论：找 <!-- request-proposal --> 提案评论；用户最新的 continue 评论 = 选定与修订指令（带方案号按其选，带修订要求逐条落实；裸 continue = 推荐方案；若是对你此前 ne…"
   }
 ]
