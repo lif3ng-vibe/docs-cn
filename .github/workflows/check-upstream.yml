@@ -64,6 +64,7 @@ on:
           - agentic-awesome-skills
           - n8n
           - raea
+          - shannon
           # CHECK_SITE_OPTIONS:END
 
 concurrency:

@@ -977,9 +977,9 @@
     "meta": {
       "pages": "66 页（营销 31 + docs 35）+ pagefind 搜索索引",
       "stack": "手写静态营销站 + Starlight 构建产物镜像汉化（parse5 对子管线，产物入库零构建）",
-      "snap": "2026-12-31",
-      "translatedAt": "2026-12-31",
-      "updatedAt": "2026-12-31"
+      "snap": "2027-01-01",
+      "translatedAt": "2027-01-01",
+      "updatedAt": "2027-01-01"
     },
     "check": "html"
   }
