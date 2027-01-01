@@ -289,7 +289,7 @@ ai-memory install-hooks --agent  claude-code --apply
 
 示例用 `docker`；在 Podman 宿主上把它换成 `podman`。未装 Docker 时包装器自动改用 Podman。两个引擎都在时，设 `AI_MEMORY_DOCKER=podman` 强制用 Podman。
 
-到这里 Linux/macOS 上的安装就完成了。照常开一个 Claude Code 会话——每条提示词与每次工具调用现在都落进 ai-memory，你在这个项目里开的下一个会话将看到一份「你上次做到哪了」的交接。macOS 上不需要 Docker 时，推荐走原生二进制路径：用上面的[菜单栏应用](/#macos菜单栏应用)或一份[发布 tarball / launchd 代理](/macos/)。该路径之后的更新用 `ai-memory upgrade`（经校验和核验的 GitHub 发布替换 + 钩子刷新）；见[安装指南的保持最新一节](/install/#保持-ai-memory-最新)。同一条原生升级路径也覆盖可写前缀下的 Windows x86_64 zip 安装（见 [Windows 支持](/windows/) 的场景 C）。要把任何一种 2.x 安装升到 3.0？先读[升级到 3.0](/upgrading-to-3.0/)。
+到这里 Linux/macOS 上的安装就完成了。照常开一个 Claude Code 会话——每条提示词与每次工具调用现在都落进 ai-memory，你在这个项目里开的下一个会话将看到一份「你上次做到哪了」的交接。macOS 上不需要 Docker 时，推荐走原生二进制路径：用上面的[菜单栏应用](/#macos菜单栏应用)或一份[发布 tarball / launchd 代理](/macos/)。该路径之后的更新用 `ai-memory upgrade`（经校验和核验的 GitHub 发布替换 + 钩子刷新）；见[安装指南的保持最新一节](/install/#保持-ai-memory-最新)。同一条原生升级路径也覆盖可写前缀下的 Windows x86_64 zip 安装（见 [Windows 支持](/windows/) 的场景 C）。要把任何一种 2.x 安装升到 3.0？先读[升级到 3.0](/upgrading-to-30/)。
 
 接另一个智能体是同样两条命令换个名字：`--client codex`、`--agent codex`，支持矩阵的每一行都如此。OpenCode 由宿主侧命令做版本检测；在容器里生成它的产物时，用 `setup-agent --agent opencode --opencode-dialect v1|v2 --to /tmp/unused`，因为容器无法检查宿主可执行文件。旧别名 `opencode2`、`opencode-v2` 与 `open-code2` 仍是给老脚本用的强制 V2 兼容拼写；新命令用 `opencode`。包含 Windows 与远程服务器的逐智能体完整指南在[安装指南](/install/)。
 
@@ -465,8 +465,8 @@ ai-memory resume --all       # 在所有关联检出里挑选
 | [DATA_HANDLING.md](https://github.com/akitaonrails/ai-memory/blob/main/DATA_HANDLING.md) | **面向安全/法务审查的数据流参考**。存了什么、什么只在本地、选择启用的外部路径，以及删除/留存如何工作。 |
 | [SSO](/sso/) | 企业身份：OIDC 设备认证流程、其作用范围，以及如何用 OIDC 感知的网关前置服务器。 |
 | [离线／气隙安装](/airgapped-install/) | 离线／气隙（air-gapped）安装：自包含构建、经校验和核验的发布二进制，以及离线本地嵌入模型。 |
-| [升级到 3.0](/upgrading-to-3.0/) | 把 2.x 安装升到 3.0：改了什么、被移除的 token 命令及其替代、升级步骤与回滚。 |
-| [2.0 迁移](/migration-2-0/) | 把既有存储升到 2.0：由备份把关的自动迁移，以及如何恢复。 |
+| [升级到 3.0](/upgrading-to-30/) | 把 2.x 安装升到 3.0：改了什么、被移除的 token 命令及其替代、升级步骤与回滚。 |
+| [2.0 迁移](/migration-20/) | 把既有存储升到 2.0：由备份把关的自动迁移，以及如何恢复。 |
 | [基准测试报告](https://github.com/akitaonrails/ai-memory/blob/main/docs/benchmarks/README.md) | 已发布的检索质量数字及其出处，可从仓库内的评测框架（harness）复现。 |
 | [OKF](/okf/) | wiki 原生就是开放知识格式（Open Knowledge Format，OKF v0.3）打包；设计与字段映射。 |
 

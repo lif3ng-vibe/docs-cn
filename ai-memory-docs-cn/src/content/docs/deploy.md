@@ -172,7 +172,7 @@ ai-memory 的托管 OpenAI 系提供方对结构化输出用 `json_schema` 严�
 
 ## 备份
 
-> **2.0 升级提示：** 2.0 镜像的首次启动会运行 OKF 格式迁移：它在碰任何东西之前，先把整个数据目录归档到卷上的 `/data/backups/`（自动检测容器；`AI_MEMORY_BACKUP_DIR` 可覆盖归档位置）。wiki 首页会显示归档的位置，直到你把它删掉。见[2.0 迁移](/migration-2-0/)。
+> **2.0 升级提示：** 2.0 镜像的首次启动会运行 OKF 格式迁移：它在碰任何东西之前，先把整个数据目录归档到卷上的 `/data/backups/`（自动检测容器；`AI_MEMORY_BACKUP_DIR` 可覆盖归档位置）。wiki 首页会显示归档的位置，直到你把它删掉。见[2.0 迁移](/migration-20/)。
 
 数据目录就是你在 `docker-compose.prod.yml` 里挂载的（默认：`/var/opt/docker/utils/ai-memory/data/`）。包含：
 

@@ -2532,7 +2532,7 @@ docker exec ai-memory ai-memory llm-test --provider <provider> --model <model> -
 
 ### 升级到 3.0
 
-3.0 移除 1.x 的 `user add`、`user expire`、`user revive` 与 `user rotate-token` 命令；它们签发的 token 继续作为 API key 工作。[`upgrading-to-3.0.md`](/upgrading-to-3.0/) 覆盖变化内容、升级步骤与如何回退。
+3.0 移除 1.x 的 `user add`、`user expire`、`user revive` 与 `user rotate-token` 命令；它们签发的 token 继续作为 API key 工作。[`upgrading-to-3.0.md`](/upgrading-to-30/) 覆盖变化内容、升级步骤与如何回退。
 
 ### 升级到 2.3.0
 

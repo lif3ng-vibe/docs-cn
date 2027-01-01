@@ -17,6 +17,7 @@
 | token、embedding（键名/取值/参数不译；行文可作「嵌入」） | 不译（行文用「嵌入」） |
 | RRF、TLS、OAuth、OIDC、SSE、stdio、HTTP、JSON、TOML | 不译 |
 | launchd、LaunchAgent、plist、launchctl、Full Disk Access | macOS 专有名不译 |
+| dry run（`--dry-run` 等） | 不译 |
 | OKF | 不译（产品概念名） |
 | Karpathy-style LLM wiki | 译作「Karpathy 式 LLM wiki」；wiki 一词不译（见下） |
 
@@ -179,8 +180,23 @@
 | pin | 置顶（pin） |
 | forget-sweep | 遗忘清扫（forget-sweep） |
 | half-life | 半衰期（half-life） |
-| attribution | 归属标注（attribution） |
+| attribution | 归因（attribution） |
+| guard | 守卫（guard） |
+| adversarial test | 对抗性测试（adversarial test） |
+| coverage | 覆盖度（coverage） |
+| fail-closed | 失败即拒绝（fail-closed） |
+| bite | 咬合（bite） |
+| provenance | 出处（provenance） |
+| boundary map | 边界地图（boundary map） |
 | reviewer（auto-improve 语境） | 评审器（reviewer） |
+| judge（评测语境） | 评审器（judge） |
+| source of truth | 事实来源（source of truth） |
+| auth ladder | 认证阶梯（auth ladder） |
+| fleet | 机队（fleet） |
+| observer | 观察者（observer） |
+| eval harness | 评测框架（eval harness） |
+| air-gap | 气隙（air-gap） |
+| auth posture | 认证姿态（auth posture） |
 
 ## 排版与风格
 

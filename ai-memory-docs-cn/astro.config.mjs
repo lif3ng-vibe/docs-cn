@@ -37,6 +37,7 @@ export default defineConfig({
 						{ label: '跨项目智能体消息（收件箱/队列）', slug: 'agent-messaging' },
 						{ label: '功能与开启方式', slug: 'features' },
 						{ label: '使用食谱（cookbook）', slug: 'cookbook' },
+						{ label: '使用场景', slug: 'use-cases' },
 					],
 				},
 				{
@@ -62,6 +63,26 @@ export default defineConfig({
 						{ label: 'LLM 提供方', slug: 'llm-providers' },
 						{ label: 'LLM 提供方对比：本地 Ollama vs 托管 OpenRouter', slug: 'llm-provider-comparison' },
 						{ label: '向量后端策略', slug: 'vector-backend-policy' },
+						{ label: '离线／气隙（air-gapped）安装', slug: 'airgapped-install' },
+						{ label: '诊断报告呈现', slug: 'diagnostics' },
+						{ label: '升级到 3.0', slug: 'upgrading-to-30' },
+						{ label: '升级到 2.0（迁移指南）', slug: 'migration-20' },
+					],
+				},
+				{
+					label: '安全',
+					items: [
+						{ label: '安全', slug: 'security' },
+						{ label: '安全与隔离边界', slug: 'security-boundaries' },
+						{ label: '代码签名政策', slug: 'code-signing-policy' },
+					],
+				},
+				{
+					label: '对比',
+					items: [
+						{ label: 'ai-memory 与同类工具的对比', slug: 'comparison' },
+						{ label: '竞争对位与迁移价值', slug: 'competitive-parity' },
+						{ label: '支持矩阵', slug: 'support-matrix' },
 					],
 				},
 				{
@@ -78,6 +99,7 @@ export default defineConfig({
 						{ label: '类型化关系边（typed edges）', slug: 'typed-edges' },
 						{ label: '时间有效性（bi-temporal-lite）', slug: 'temporal' },
 						{ label: 'OKF 一致性（2.0）', slug: 'okf' },
+						{ label: '跨项目画像（profile）', slug: 'cross-project-profile' },
 					],
 				},
 				{
