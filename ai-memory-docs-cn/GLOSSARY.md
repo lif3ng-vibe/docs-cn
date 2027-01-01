@@ -152,7 +152,7 @@
 | last-write-wins | 后写胜出（last-write-wins） |
 | choke point | 收口点（choke point） |
 | session-less bridge | 无会话桥（session-less bridge） |
-| thin CLI | 薄 CLI（thin CLI） |
+| thin CLI | 瘦客户端（thin CLI） |
 | ingest key | 摄取键（ingest key） |
 | read-side fallback slot | 读侧回退槽位（read-side fallback slot） |
 | retention sweep | 保留清理（retention sweep） |
@@ -163,11 +163,29 @@
 | envelope reserve | 信封预留（envelope reserve） |
 | invocation digest | 调用摘要（invocation digest） |
 | reranker | 重排器（reranker） |
+| tombstone | 墓碑（tombstone） |
+| ownerless | 无所有者（ownerless） |
+| folksonomy | 民间分类法（folksonomy） |
+| environment label | 环境标签（environment label） |
+| pop（消息出队） | 弹出（pop） |
+| bi-temporal-lite | 双时态精简版（bi-temporal-lite） |
+| bundle | 包（bundle） |
+| reconcile | 对账（reconcile） |
+| conformance | 一致性（conformance） |
+| embedder | 嵌入器（embedder） |
+| reasoning effort | 推理力度（reasoning effort） |
+| wire API | 线协议（wire API） |
+| page authority | 页面权威度（page authority） |
+| pin | 置顶（pin） |
+| forget-sweep | 遗忘清扫（forget-sweep） |
+| half-life | 半衰期（half-life） |
+| attribution | 归属标注（attribution） |
+| reviewer（auto-improve 语境） | 评审器（reviewer） |
 
 ## 排版与风格
 
 - 中文全角标点（，。：；？！、（）""——）；中英文/数字之间一个半角空格。
-- 引号统一用 ""（不用「」）；破折号——不带空格。
+- 引号统一用「」（现网 36+ 页实际口径；初版写 "" 系笔误）；破折号——不带空格。
 - 代码块、命令、配置键、路径、报错原文不译；cli 命令清单的 `#` 注释要译。
 - 表格中 Method/命令/取值列保留原文，表头与说明列翻译。
 - frontmatter title/description 翻译（description 一句话保持一句话）。
