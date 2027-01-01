@@ -5,7 +5,7 @@ source: "https://github.com/akitaonrails/ai-memory/blob/main/docs/managed-workst
 ---
 
 
-`ai-memory run` 是一个选择启用的启动器，让一个逻辑编码会话在 Claude Code、Codex、OpenCode、Pi、Crush、Kimi Code、Command Code、Kiro CLI v2/v3、OMP、Grok Build CLI、Antigravity CLI、GitHub Copilot CLI、Gemini CLI、Qwen Code 与 JetBrains Junie CLI 之间移动。除非仓库在 `.ai-memory.toml` 里选择启用[钩子驱动的工作流挂接](/#直接启动-claude-的钩子驱动挂接)，直接启动智能体保持其既有 ai-memory 行为。没有全局模式开关、没有 `switch` 命令：用 `run` 就选择了当前工作流（workstream），并透明地为所请求的外壳创建或恢复正确的原生会话。
+`ai-memory run` 是一个选择启用的启动器，让一个逻辑编码会话在 Claude Code、Codex、OpenCode、Pi、Crush、Kimi Code、Command Code、Kiro CLI v2/v3、OMP、Grok Build CLI、Antigravity CLI、GitHub Copilot CLI、Gemini CLI、Qwen Code 与 JetBrains Junie CLI 之间移动。除非仓库在 `.ai-memory.toml` 里选择启用[钩子驱动的工作流挂接](/managed-workstreams/#直接启动-claude-的钩子驱动挂接)，直接启动智能体保持其既有 ai-memory 行为。没有全局模式开关、没有 `switch` 命令：用 `run` 就选择了当前工作流（workstream），并透明地为所请求的外壳创建或恢复正确的原生会话。
 
 `show` 选中另一个检出时，启动器在探测或打开工作流之前先解析那个检出的服务器 profile。本地状态与转录写入和它的钩子使用同一端点与 profile token。`AI_MEMORY_SERVER_URL` 仍然优先，无效的 profile 失败关闭。`resume` 与 `continue` 还会检查已保存的链接仍属于该检出所选的服务器，含其挂载路径。路由变了就在那个检出里跑一次 `ai-memory run` 以建立新链接。
 
@@ -233,7 +233,7 @@ ai-memory show --json --no-scan
 
 默认选择器把有效的已保存链接与当前目录的有界深度 1 扫描合并。扫描识别常见项目标记、忽略符号链接与依赖/构建目录，并用与 `run` 相同的标记与仓库规则解析每个候选。`--no-scan` 只用已保存链接，`--workspace NAME` 过滤两个来源。选择器在合并两份列表之前跳过过期、改指向或作用域不匹配的链接。如果你在 `.ai-memory.toml` 里改了检出的项目，即使旧项目还在服务器上存在，扫描也能在新名字下列出它。一次成功的 `run` 保存新链接。
 
-服务器暂时不可用时，已保存链接与扫描结果仍可选。来自选择器的基于名字的启动可以离线继续。按项目 ID 选中的启动要求可达的服务器。见[降级离线启动](/#降级离线启动)。
+服务器暂时不可用时，已保存链接与扫描结果仍可选。来自选择器的基于名字的启动可以离线继续。按项目 ID 选中的启动要求可达的服务器。见[降级离线启动](/managed-workstreams/#降级离线启动)。
 
 `rename-project` 之后，检出的 marker 可能仍写着旧项目名。选择器在新名字下列出已保存链接、并按检出绑定里保存的项目 ID 启动它，正如 `run` 在那个检出里的做法。与任何按 ID 选中的启动一样，那次启动需要服务器，所以服务器不可达时选择器拒绝它而不是降级。marker 改成了没有任何绑定能映射到所列项目的名字时仍被拒绝。`show`、`continue` 与 `resume` 把检出自己的 marker 名字连同 ID 一起传，这样它们从另一个目录运行时刷新的绑定仍与该检出匹配。
 

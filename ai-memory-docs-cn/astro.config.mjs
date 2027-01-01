@@ -86,6 +86,7 @@ export default defineConfig({
 						{ label: 'ai-memory 与同类工具的对比', slug: 'comparison' },
 						{ label: '竞争对位与迁移价值', slug: 'competitive-parity' },
 						{ label: '支持矩阵', slug: 'support-matrix' },
+						{ label: '基准测试（benchmarks）', slug: 'benchmarks' },
 					],
 				},
 				{

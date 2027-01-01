@@ -1,0 +1,19 @@
+# B10 锚点映射——benchmarks.md（B10 新增页翻译，无既有中文版）
+
+行格式：`原英文标题 | 中文标题 | 新锚点`（新锚点 = 中文标题的 github-slugger slug：CJK 保留、拉丁小写、空格转 -、去全角标点；已用项目内 node_modules/github-slugger 对成品页实测提取）。
+上游 docs/benchmarks/README.md（424 行英文，段落硬换行）为新增页：H1 `Benchmarks` 落进 frontmatter title「基准测试（benchmarks）」，H1 不在正文重复。结构 = 页首引言段（provenance 说明）+ 1 个 bash 代码块（cargo 命令原样）+ 6 个 ## 节：基线（53 行数据表：表头译、数据集/日期/版本号/数字列一律不译、模式列译作「零 LLM FTS + 观察流（X 发布）」等、文件列改上游 blob 链接；经脚本逐行核对，日期/hit@5/目标文件三元组与上游 53 行完全一致，FTS/本地嵌入模式配对逐位一致）+ 表后 19 段逐 release 说明；分解：管线 vs 组件（1 段）；A/B 对比（R2）（2 段）；怎么读这些数字（5 项列表）；跑得更快（1 段 + 5 个 ###：跳过 wiki 检查点 1 段 + 2 组 `ai-memory-eval retrieval` 命令代码块原样、跨运行复用 haystack 嵌入 3 段 + 表前引句 + 4 行延迟表（表头译、数字列原样、右对齐标记保留）+ 表后 1 段、背靠背 1 段、迭代跑 1 段、可以预期什么 1 段）；本地构建者的测量（2 段）。全部逐段完整翻译，无跳段、无删段。
+链接处理：docs/benchmarks/ 下 33 份报告文件（24 份逐 release longmemeval-s-*.md + retrieval-ab-r2.md + 3 份 2026-09-01 基线 + longmemeval-s-decomposition-2026-10-12.md + consolidation-literal-fidelity-2026-10-15.md + query-answer-context-draft.md + raw-rag-local-2026-11-05.md + raw-rag-local-2026-11-05.csv）的链接一律改写为上游 blob 绝对链接 `https://github.com/akitaonrails/ai-memory/blob/main/docs/benchmarks/<文件名>`（共 76 处）；`[evals/README.md](../../evals/README.md)` → `https://github.com/akitaonrails/ai-memory/blob/main/evals/README.md`（1 处）；`[#1263]` 的 GitHub issues 绝对链接保留（1 处）；`[comparison.md](../comparison.md)` → 站内 [`comparison.md`](/comparison/)（comparison 在已落地 slug 清单内）；正文行内代码 `evals/README.md`（引言、迭代跑两处）按上游原样保留为行内代码、不转链接；本页自锚链接 0 处；#3143/#1922/#1854/#1255/#1684/#2017 等裸 issue 号按原文保留为纯文本。
+术语：评测框架（harness，eval 语境统一此译）、出处（provenance）、观察流（observation stream）、零 LLM（zero-llm）、本地嵌入（local embeddings）、嵌入器（embedder）、重排器（reranker）、选择启用（opt-in）、候选发布（release candidate）、切片（slice）、cutoff 不译（与「阈值 threshold」区分）、噪声带（noise band）、逐次运行方差/逐次运行噪声（run-to-run variance/noise）、预登记（pre-registration / pre-registered）、墙上时间（wall clock）、摘录（excerpt）/摘录片段（snippet）、停用词（stopword）、冒烟（smoke）、伪影（artifact）、三元组（triple）、逐字残留（verbatim residue）、投影（projection）、整编（consolidation）、事实来源（source of truth）、留出（held-out）、弃答（abstention）、老化（aging）；hit@k/hit@5/hit@1/hit@10/recall@k/recall-all@k/recall_any@5/R@5/p50/p95/baseline→candidate、LongMemEval-S (v1)、all-MiniLM、FTS5、BM25、RRF、sha256、masked-mean、padded-attention、OR-joins、RFC 3339 UTC、`2026-11-04T17:26:19Z`、Ryzen 9 7950X3D、coding-v1、raw-rag、haystack、AGENTS.md、TMPDIR、config.toml、report.json、`embedding_cache`、`recall_all_at`、`base recall-all`/`cand recall-all`/`Δ recall-all`/`all +/−`、`0.0 <-> 1.0`、`embedding_provider = "none"` 等指标名、模型名、键名、数字、版本号、日期一律不译；`AI_MEMORY_EVAL_SKIP_WIKI_CHECKPOINTS`/`AI_MEMORY_EVAL_EMBEDDING_CACHE_DIR`/`AI_MEMORY_RETRIEVAL__OBSERVATION_STREAM` 环境变量与 `ai-memory-eval retrieval`/`retrieval-compare`/`--server-env`/`--candidate-server-env`/`--server-bin`/`--concurrency`/`--http-timeout-secs`/`--embeddings`/`--no-embedding-cache`/`--sample`/`--stratify`/`--question-id`/`commit_all`/`SessionEnd`/`log.md`/`evals/.cache/embeddings/` 等 CLI、代码符号、路径不译。
+粗体闭合红线核对：基线表 48 行模式列「**零 LLM FTS + 观察流（3.8.5 发布）**」与「**0.953**」闭合 ** 后均接「 | 」（合法）；「怎么读这些数字」5 项引导粗体（「**证据覆盖度。**」「**可比性。**」「**发布政策。**」「**预登记（pre-registration）。**」及行中「**mode: local embeddings**」「**mode: zero-llm**」）闭合 ** 后均接半角空格再接正文（句号在粗体内、闭合后有空格，合法，与 B9 页「**状态：已实现。** 已交付……」同型）；正文其余粗体（0.666/0.951/0.945 等数字强调在 comparison.md 风格的散文段落中未使用，本页粗体仅限表格与上述引导词）；经 grep 正则加人工逐处核对，无 `**……。**后文` 违规。
+
+## Baselines | 基线 | 基线
+## Decomposition: pipeline vs component | 分解：管线 vs 组件 | 分解管线-vs-组件
+## A/B comparisons (R2) | A/B 对比（R2） | ab-对比r2
+## Reading the numbers | 怎么读这些数字 | 怎么读这些数字
+## Running it fast | 跑得更快 | 跑得更快
+### Skip wiki checkpoints (release runs) | 跳过 wiki 检查点（发布跑） | 跳过-wiki-检查点发布跑
+### Reuse haystack embeddings across runs (local mode) | 跨运行复用 haystack 嵌入（本地模式） | 跨运行复用-haystack-嵌入本地模式
+### Run the two modes back to back, not at the same time | 两种模式背靠背跑，不要同时跑 | 两种模式背靠背跑不要同时跑
+### Iteration runs (never the release comparison) | 迭代跑（绝不用于发布对比） | 迭代跑绝不用于发布对比
+### What to expect | 可以预期什么 | 可以预期什么
+## Local builder measurements | 本地构建者的测量 | 本地构建者的测量
