@@ -11,10 +11,10 @@
 - `crawl.mjs`：抓取器（双 sitemap 种子 + HTML/CSS/JS 资源发现 + pagefind hash 解析补抓）✅
 - `extract-nodes.mjs`：parse5 可译单元提取（block/text/attr 三类，--global 跨页去重）✅
 - `apply-pairs.mjs`：对子回放器（script/style/pre/code vault 隔离，长串优先，ZERO-HIT 报告）✅
-- `rewrite-base.mjs`：部署前根相对 → /docs-cn/shannon/ 前缀（/demo → 官方 cal.com）⬜ 翻译完后跑
+- `rewrite-base.mjs`：部署前根相对 → /docs-cn/shannon/ 前缀（/demo → 官方 cal.com）✅ B14 已跑（base 9273+root 132+demo 202+wellknown 1，864350515）
 - `serve.mjs`：本地带前缀预览（:4173）✅
-- `residue-check.mjs`：英文残留扫描（Shannon/keygraph 白名单）⬜
-- `sync-check.mjs`：逐页部署校验（链接可解析/CJK/title 汉化版标记/粗体残留）⬜
+- `residue-check.mjs`：英文残留扫描（Shannon/keygraph 白名单）✅ B14 已跑（纯英文行终扫仅剩刻意保留项）
+- `sync-check.mjs`：逐页部署校验（链接可解析/CJK/title 汉化版标记/粗体残留）✅ B14 已跑（66 页 ALL PASS，864350515）
 
 ## 批次表
 
