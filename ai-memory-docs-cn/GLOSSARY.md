@@ -103,6 +103,18 @@
 | redaction | 脱敏（redaction） |
 | mutation probe | 变异探针（mutation probe） |
 | believe-strength | 信念强度（belief-strength） |
+| dossier | 卷宗（dossier） |
+| auto-wire | 自动接线（auto-wire） |
+| attach | 挂接（attach） |
+| recovery journal | 恢复日志（recovery journal） |
+| degraded launch | 降级启动（degraded launch） |
+| force-unlock | 强制解锁（force-unlock） |
+| handoff baton | 交接接力棒（baton） |
+| cross-encoder | 交叉编码器（cross-encoder） |
+| tier-down | 降层（tier-down） |
+| circuit breaker | 熔断器（circuit breaker） |
+| experience pass | 经验环节（experience pass） |
+| harvest | 采收（harvest） |
 
 ## 排版与风格
 
