@@ -195,5 +195,28 @@
     ],
     "skipped": [],
     "firstPrompt": "你是本仓库（docs-cn hub）的文档站汉化执行器。先读 .claude/skills/publishing-docs-cn/SKILL.md 与 .claude/skills/translate-docs-site/SKILL.md，按 publishing-docs-cn 的「CI 模式」执行阶段 A+B+C：翻译 → 带 base 构建演练 → 五处同步入 hub。不要创建 PR，不要 push master，不要动 docs-compare；PR 由 workfl…"
+  },
+  {
+    "workflow": "translate",
+    "issue": "47",
+    "runId": "53083979241",
+    "phase": "sync",
+    "archivedAt": "2027-01-01T04:55:15.045Z",
+    "sessionCount": 1,
+    "sid": [
+      "058ac1f1-719f-4fdc-b617-b3f57b2077f4"
+    ],
+    "sessions": [
+      {
+        "projectKey": "-home-runner-work-docs-cn-docs-cn",
+        "file": "058ac1f1-719f-4fdc-b617-b3f57b2077f4.jsonl",
+        "bytes": 4663553,
+        "kind": "main",
+        "mtimeMs": 1798779314928.8633,
+        "firstPrompt": "你是本仓库（docs-cn hub）的文档站增量同步执行器。先读 .claude/skills/publishing-docs-cn/SKILL.md 的「CI 模式」节与目标站点项目内构建配方（README/SKILL），再读仓库根 sync-changes.json（检查脚本已算好的变更清单）。 任务参数： - 站点 slug：mattpocock-skills（项目目录 ./mattpocock-skills-docs-cn/；分支 translate/mattpoco…"
+      }
+    ],
+    "skipped": [],
+    "firstPrompt": "你是本仓库（docs-cn hub）的文档站增量同步执行器。先读 .claude/skills/publishing-docs-cn/SKILL.md 的「CI 模式」节与目标站点项目内构建配方（README/SKILL），再读仓库根 sync-changes.json（检查脚本已算好的变更清单）。 任务参数： - 站点 slug：mattpocock-skills（项目目录 ./mattpocock-skills-docs-cn/；分支 translate/mattpoco…"
   }
 ]
