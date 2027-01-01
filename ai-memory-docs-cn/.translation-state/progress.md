@@ -30,7 +30,7 @@
 | B4 | updates·小改 17：admission-webhooks llm-provider-comparison auto-improve-eval-gates issues×4 research×4 design-decisions prior-art managed-harness auto-improve-eval(示例) shell-completions wiki-migrations | 17 | ✅ |
 | B5 | 新增·使用与功能 14：agent-messaging backup cookbook features llm-providers llm-provider-fallback programmatic-memory session-management self-service-keys sso management-ui temporal typed-edges okf | 14 | ✅ |
 | B6 | 新增·安全与对比 12：security security-boundaries code-signing-policy comparison competitive-parity support-matrix cross-project-profile use-cases upgrading-to-30 MIGRATION-20 airgapped-install diagnostics | 12 | ✅ |
-| B7 | 新增·运维/研究/示例 15：config-properties localization local-embeddings experience external-lifecycle development releasing testing-dashboard jev-reranker-adapter example-backup research-2026-landscape research-anthropic-agent-memory research-codebase-memory-mcp research-ecc research-hindsight | 15 | ⬜ |
+| B7 | 新增·运维/研究/示例 15：config-properties localization local-embeddings experience external-lifecycle development releasing testing-dashboard jev-reranker-adapter example-backup research-2026-landscape research-anthropic-agent-memory research-codebase-memory-mcp research-ecc research-hindsight | 15 | ✅ |
 | B8 | 新增·desktop/ 13 篇 | 13 | ⬜ |
 | B9 | 新增·design+ui 25 篇（内部再拆 a/b 两个 commit） | 25 | ⬜ |
 | B10 | benchmarks/README + sidebar 终排 + 全站构建 + progress 对齐 + done | 1 | ⬜ |

@@ -188,6 +188,24 @@
 | bite | 咬合（bite） |
 | provenance | 出处（provenance） |
 | boundary map | 边界地图（boundary map） |
+| eval gate | 评测门（eval gate） |
+| rejection buffer | 拒绝缓冲（rejection buffer） |
+| preflight | 预检（preflight） |
+| front door | 前门（front door） |
+| camp | 阵营（camp） |
+| proxy fan-in | 代理扇入（proxy fan-in） |
+| peer | 对端（peer） |
+| theory-of-mind | 心智理论（theory-of-mind） |
+| sleep-time compute | 睡眠时间计算（sleep-time compute） |
+| surprisal | 惊讶度（surprisal） |
+| ground truth | 真值来源（ground truth） |
+| mental model | 心智模型（mental model） |
+| disposition traits | 处置特质（disposition traits） |
+| checksum-pinned | 校验和钉住（checksum-pinned） |
+| progressive enhancement | 渐进增强（progressive enhancement） |
+| paraphrase recall | 释义召回（paraphrase recall） |
+| contention probe | 争用探针（contention probe） |
+| prompt surface | 提示面（prompt surface） |
 | reviewer（auto-improve 语境） | 评审器（reviewer） |
 | judge（评测语境） | 评审器（judge） |
 | source of truth | 事实来源（source of truth） |

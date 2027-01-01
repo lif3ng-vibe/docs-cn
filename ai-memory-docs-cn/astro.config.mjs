@@ -67,6 +67,9 @@ export default defineConfig({
 						{ label: '诊断报告呈现', slug: 'diagnostics' },
 						{ label: '升级到 3.0', slug: 'upgrading-to-30' },
 						{ label: '升级到 2.0（迁移指南）', slug: 'migration-20' },
+						{ label: '备份示例：远程 git 镜像', slug: 'example-backup' },
+						{ label: '本地嵌入', slug: 'local-embeddings' },
+						{ label: 'JEV 重排器适配器', slug: 'jev-reranker-adapter' },
 					],
 				},
 				{
@@ -83,6 +86,15 @@ export default defineConfig({
 						{ label: 'ai-memory 与同类工具的对比', slug: 'comparison' },
 						{ label: '竞争对位与迁移价值', slug: 'competitive-parity' },
 						{ label: '支持矩阵', slug: 'support-matrix' },
+					],
+				},
+				{
+					label: '开发与质量',
+					items: [
+						{ label: '开发', slug: 'development' },
+						{ label: '发布与维护', slug: 'releasing' },
+						{ label: '测试仪表盘', slug: 'testing-dashboard' },
+						{ label: '界面语言', slug: 'localization' },
 					],
 				},
 				{
@@ -129,6 +141,11 @@ export default defineConfig({
 						{ label: 'cognee 调研报告', slug: 'research-cognee' },
 						{ label: 'cognee 问题与 PR 痛点', slug: 'issues-cognee' },
 						{ label: 'MemPalace 问题与架构综合', slug: 'issues-mempalace' },
+						{ label: '2026 智能体记忆全景调研', slug: 'research-2026-landscape' },
+						{ label: 'Anthropic「智能体记忆的组成要素」调研报告', slug: 'research-anthropic-agent-memory' },
+						{ label: 'Hindsight（Vectorize）调研报告', slug: 'research-hindsight' },
+						{ label: 'codebase-memory-mcp 调研报告', slug: 'research-codebase-memory-mcp' },
+						{ label: 'ECC 调研报告', slug: 'research-ecc' },
 					],
 				},
 			],

@@ -269,7 +269,7 @@ max_output_tokens = 1000
 
 `reranker = "decisions-choice"`（或 `AI_MEMORY_RERANKER=decisions-choice`）为每个符合条件的查询向 OpenAI 发一个类型化的 `POST /v1/decisions` 请求。它要求经既有配置认证解析器提供 `OPENAI_API_KEY`，并显式设 `llm_model`；不需要生成式提供方。请求包含一个针对候选 ID 的 Choice 问题，使用同样的 query/title/snippet 预算与 30 候选上限。请求体上限 64 KiB，响应上限 1 MiB。适配器共享服务器的前台 LLM 槽位，重排期限包含等待槽位的时间。超时、拒绝、HTTP 错误与畸形概率都保留本地顺序，不重试、不重定向。密钥只发往 `https://api.openai.com:443`；`llm_base_url` 可为测试选择一个 HTTP 环回 IP 来源，该来源不会收到 Authorization 头部。客户端忽略继承的代理设置，环回流量保持本地。
 
-Choice 概率表达的是候选池内部的相对竞争，不是校准过的相关度。使用该后端时，全局、项目标记与单次调用都不要设 `min_relevance`。既有过滤行为不变；池子大小变化时，固定下限可能移除不同的命中。要改用外部裁判端点，见 [Jev 适配器](https://github.com/akitaonrails/ai-memory/blob/main/docs/jev-reranker-adapter.md)。
+Choice 概率表达的是候选池内部的相对竞争，不是校准过的相关度。使用该后端时，全局、项目标记与单次调用都不要设 `min_relevance`。既有过滤行为不变；池子大小变化时，固定下限可能移除不同的命中。要改用外部裁判端点，见 [Jev 适配器](/jev-reranker-adapter/)。
 
 要经网关到达 Decisions，添加一张 [`[rerank_endpoint]`](https://github.com/akitaonrails/ai-memory/blob/main/docs/config-properties.md#rerank_endpoint) 表，写上网关完整 `url`、要请求的 `model`（或别名）与 `api_key_env`（持有网关凭据的变量名）。URL 按原样使用（含路径），必须是 `https`，或指向环回 IP 的 `http`；除非是环回 IP，`api_key_env` 必填。这条路径上只发送指名的凭据，不读 `OPENAI_API_KEY` 与 `llm_model`，响应里出现的模型与请求别名不同也接受（网关负责解析别名）并以 debug 级别记录。没有这张表时一切照旧：密钥仍只发往 `https://api.openai.com:443`，响应模型必须匹配 `llm_model`。
 
