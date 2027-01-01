@@ -418,26 +418,40 @@ test('live.html 运行时冒烟：stub DOM/fetch 驱动页面 IIFE——列表/r
       'JSONL 拉取 URL 形态正确（不带 issue-issue- 重复前缀）',
     );
 
-    // 消息类型筛选（issue #35 修改）：chips 带计数，单选页内生效，切回全部恢复
+    // 消息类型筛选（issue #35 修改）：多选（全部 + 任意多个类型，并集显示）、chips 带计数
     const ftBar = els['ft-bar'];
     assert.ok(ftBar, '筛选条容器就位');
     assert.match(ftBar.innerHTML, /全部 6/, '「全部」chip 带计数');
     assert.match(ftBar.innerHTML, /工具调用 1/, '各类型 chip 带计数');
     const mount = global.window.__sess.mount();
     assert.ok(mount && mount.setFilter, '滚动/筛选控制器句柄');
+    assert.ok((ftBar.listeners.click || []).length >= 1, 'chips 点击事件已绑定（2026-12-31「点击无筛选作用」根因回归）');
+    assert.match(live, /\.ft-bar \{ position: sticky/, '筛选条吸顶');
+
     mount.setFilter('user');
     await new Promise((r) => setTimeout(r, 10));
-    assert.ok(!els['vblocks'].innerHTML.includes('工具调用 · Bash'), '筛选「用户」滤除工具块');
-    assert.match(els['vblocks'].innerHTML, /class="msg user"/, '筛选「用户」保留用户气泡');
-    assert.equal(mount.filter(), 'user');
+    assert.deepEqual(mount.selected(), ['user']);
+    assert.match(els['vblocks'].innerHTML, /class="msg user"/, '选中「用户」显示用户气泡');
+    assert.ok(!els['vblocks'].innerHTML.includes('工具调用 · Bash'), '未选类型不显示');
+
     mount.setFilter('tool-use');
     await new Promise((r) => setTimeout(r, 10));
-    assert.match(els['vblocks'].innerHTML, /工具调用 · Bash/, '筛选「工具调用」只留工具块');
-    assert.ok(!els['vblocks'].innerHTML.includes('class="msg user"'), '筛选「工具调用」滤除用户气泡');
+    assert.deepEqual(mount.selected(), ['user', 'tool-use'], '任意多选');
+    assert.match(els['vblocks'].innerHTML, /class="msg user"/, '多选并集：用户气泡保留');
+    assert.match(els['vblocks'].innerHTML, /工具调用 · Bash/, '多选并集：工具块显示');
+
+    mount.setFilter('user');
+    await new Promise((r) => setTimeout(r, 10));
+    assert.deepEqual(mount.selected(), ['tool-use'], '再点一次取消选中');
+    assert.ok(!els['vblocks'].innerHTML.includes('class="msg user"'), '取消后用户气泡消失');
+    assert.match(els['vblocks'].innerHTML, /工具调用 · Bash/, '仍选中的类型保留');
+
     mount.setFilter('all');
     await new Promise((r) => setTimeout(r, 10));
-    assert.match(els['vblocks'].innerHTML, /工具调用 · Bash/, '切回全部恢复');
-    assert.match(els['ft-bar'].innerHTML, /class="ft-chip on" data-ft="all"/, '激活态 chip 标记');
+    assert.deepEqual(mount.selected(), [], '「全部」清空选择');
+    assert.match(els['vblocks'].innerHTML, /class="msg user"/, '全部：用户气泡恢复');
+    assert.match(els['vblocks'].innerHTML, /工具调用 · Bash/, '全部：工具块恢复');
+    assert.match(els['ft-bar'].innerHTML, /class="ft-chip on" data-ft="all"/, '「全部」chip 激活态');
 
     // 回到顶部按钮（issue #35 修改）：滚动超一屏出现、点击回顶
     const toTop = (docBody.kids || bodyKids).filter((el) => el.id === 'to-top')[0];
@@ -481,7 +495,7 @@ test('live.html 会话级深链 + 虚拟滚动：5 段 hash 直达指定 JSONL�
     const els = {};
     const fetchedUrls = [];
     const bodyKids = [];
-    const makeEl = () => ({ innerHTML: '', textContent: '', listeners: {}, addEventListener() {}, offsetTop: 100000, querySelectorAll() { return []; }, insertAdjacentHTML(_pos, html) { this.innerHTML += html; } });
+    const makeEl = () => ({ innerHTML: '', textContent: '', listeners: {}, addEventListener(t, f) { (this.listeners[t] ||= []).push(f); }, offsetTop: 100000, querySelectorAll() { return []; }, insertAdjacentHTML(_pos, html) { this.innerHTML += html; } });
     const location = { hash: '' };
     const scrollHandlers = [];
     const entry = { workflow: 'request', issue: 35, runId: '200', phase: 'execute', archivedAt: '2026-12-28T11:00:00Z', sessionCount: 2, firstPrompt: '实时提示词', sessions: [
@@ -519,6 +533,7 @@ test('live.html 会话级深链 + 虚拟滚动：5 段 hash 直达指定 JSONL�
     assert.match(appHtml, /<h1>side<\/h1>/, '会话页标题');
     assert.match(appHtml, /chips-bar/, '会话切换条（同 run 全部会话）');
     assert.match(appHtml, /子代理 side/, '切换条含子代理项');
+    assert.ok((els['ft-bar'].listeners.click || []).length >= 1, '筛选条点击委托已绑定');
     const sideUrl = fetchedUrls.find((u) => u.endsWith('.jsonl'));
     assert.equal(
       sideUrl,

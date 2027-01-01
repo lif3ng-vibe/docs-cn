@@ -324,9 +324,10 @@
     });
   }
 
-  // 虚拟滚动 + 类型筛选挂载：初始 CHUNK 条，滚动近底部增量补全；筛选单选页内生效
+  // 虚拟滚动 + 类型筛选挂载：初始 CHUNK 条，滚动近底部增量补全；筛选为多选（全部 + 任意
+  // 多个类型，并集显示），筛选条吸顶带底色，滚动中随时可改（改完滚回筛选行位置）
   function mountVirtual(container, blocksAll, head, malformed, blobUrl) {
-    var filter = 'all';
+    var selected = []; // 选中的消息类型；空 = 全部
     var pos = 0, used = 0, rendered = 0, pending = false;
     container.innerHTML = head +
       '<div class="ft-bar" id="ft-bar"></div>' +
@@ -334,16 +335,17 @@
     var blocksEl = document.getElementById('vblocks');
     var prog = document.getElementById('vprog');
     var sentinel = document.getElementById('vsentinel');
+    var bar = document.getElementById('ft-bar');
     function activeBlocks() {
-      if (filter === 'all') return blocksAll;
-      return blocksAll.filter(function (b) { return b.type === filter; });
+      if (!selected.length) return blocksAll;
+      return blocksAll.filter(function (b) { return selected.indexOf(b.type) >= 0; });
     }
     function drawChips() {
-      var bar = document.getElementById('ft-bar');
       if (!bar) return;
       bar.innerHTML = FT.map(function (f) {
         var n = f.key === 'all' ? blocksAll.length : blocksAll.filter(function (b) { return b.type === f.key; }).length;
-        return '<button type="button" class="ft-chip' + (f.key === filter ? ' on' : '') + '" data-ft="' + f.key + '">' + f.label + ' ' + n + '</button>';
+        var on = f.key === 'all' ? selected.length === 0 : selected.indexOf(f.key) >= 0;
+        return '<button type="button" class="ft-chip' + (on ? ' on' : '') + '" data-ft="' + f.key + '">' + f.label + ' ' + n + '</button>';
       }).join('');
     }
     function appendChunk() {
@@ -359,21 +361,42 @@
       return pos < list.length && used < PAGE_BUDGET;
     }
     function updateProgress(list) {
-      if (filter !== 'all') {
-        prog.innerHTML = '筛选「' + esc((FT.filter(function (f) { return f.key === filter; })[0] || {}).label || filter) + '」：已渲染 ' + rendered + '/' + list.length + ' 条' + (pos < list.length && used < PAGE_BUDGET ? '（向下滚动加载更多）' : '');
+      if (selected.length) {
+        prog.innerHTML = '筛选 ' + selected.length + ' 类：已渲染 ' + rendered + '/' + list.length + ' 条' + (pos < list.length && used < PAGE_BUDGET ? '（向下滚动加载更多）' : '');
         return;
       }
       if (pos < list.length && used < PAGE_BUDGET) prog.textContent = '已渲染 ' + rendered + '/' + list.length + ' 条消息（虚拟滚动：向下滚动加载更多）';
       else if (used >= PAGE_BUDGET && rendered < list.length) prog.innerHTML = '⚠️ 会话较长：已渲染 ' + rendered + '/' + list.length + ' 条' + (malformed > 0 ? '（另跳过 ' + malformed + ' 行无法解析）' : '') + '（页面预算 ' + fmtBytes(PAGE_BUDGET) + '）。完整内容见 <a href="' + esc(blobUrl) + '" target="_blank" rel="noopener">分支原始 JSONL</a>';
       else prog.textContent = '共 ' + rendered + ' 条消息' + (malformed > 0 ? '（另跳过 ' + malformed + ' 行无法解析）' : '');
     }
-    function setFilter(f) {
-      filter = f;
+    function applyFilter() {
       pos = 0; used = 0; rendered = 0;
       blocksEl.innerHTML = '';
       drawChips();
       appendChunk();
+      // 改筛选后回到筛选行位置——滚动中随时改也立刻看到新列表开头
+      if (bar && typeof bar.scrollIntoView === 'function') {
+        try { bar.scrollIntoView({ block: 'start' }); } catch (e3) { /* 旧浏览器忽略 */ }
+      }
       fill();
+    }
+    // 点「全部」清空选择（显示全部）；点类型 chip 切换其选中态（可任意多选，并集显示）
+    function toggleFilter(key) {
+      if (key === 'all') selected = [];
+      else {
+        var i = selected.indexOf(key);
+        if (i >= 0) selected.splice(i, 1); else selected.push(key);
+      }
+      applyFilter();
+    }
+    // chips 点击用事件委托绑在筛选条上（drawChips 只重绘 innerHTML，监听器不丢）
+    if (bar && typeof bar.addEventListener === 'function') {
+      bar.addEventListener('click', function (ev) {
+        var t = ev.target && ev.target.closest ? ev.target.closest('[data-ft]') : (ev.target && ev.target.getAttribute ? ev.target : null);
+        if (!t) return;
+        var k = t.getAttribute('data-ft');
+        if (k) toggleFilter(k);
+      });
     }
     function nearBottom() {
       var top = sentinel.offsetTop || 0;
@@ -394,8 +417,9 @@
     appendChunk();
     fill();
     currentMount = {
-      setFilter: setFilter,
-      filter: function () { return filter; },
+      setFilter: toggleFilter, // 语义 = 点击对应 chip（多选切换）
+      toggleFilter: toggleFilter,
+      selected: function () { return selected.slice(); },
       counts: function () {
         return FT.map(function (f) {
           return { key: f.key, n: f.key === 'all' ? blocksAll.length : blocksAll.filter(function (b) { return b.type === f.key; }).length };
