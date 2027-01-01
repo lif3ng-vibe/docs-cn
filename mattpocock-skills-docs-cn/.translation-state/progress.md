@@ -29,7 +29,7 @@ docs/ 范围内实际变更（git diff 基线→HEAD 逐一核对）：
 |---|---|---|
 | B1 | 4 篇新增页全译（implement-spec / pr / retro / agents/triage-labels）+ astro.config sidebar 补条目 + GLOSSARY 补术语 + sync-changes.json 出库（git rm --cached，gitignore 本意 transient，根治 preflight 冲掉清单的坑） | ✅ |
 | B2 | productivity/ 7 篇修改页增量合并（grill-me、grilling、handoff、teach、to-questionnaire、wait-what、writing-for-agents） | ✅ |
-| B3 | engineering/ 修改页上半（ask-matt、code-review、codebase-design、diagnosing-bugs、domain-modeling、grill-with-docs、implement、improve-codebase-architecture、prototype） | ⬜ |
+| B3 | engineering/ 修改页上半（ask-matt、code-review、codebase-design、diagnosing-bugs、domain-modeling、grill-with-docs、implement、improve-codebase-architecture、prototype） | ✅ |
 | B4 | engineering/ 修改页下半（research、resolving-merge-conflicts、setup-matt-pocock-skills、tdd、to-spec、to-tickets、triage、wayfinder、wizard） | ⬜ |
 | B5 | 收官：带 base 构建演练（复刻 CI sed+npm build）+ dist 残留/粗体闭合检查 + GLOSSARY 终检补充 + progress.md 对齐 + STATUS=done | ⬜ |
 
@@ -45,7 +45,13 @@ docs/ 范围内实际变更（git diff 基线→HEAD 逐一核对）：
 
 ## 下一步
 
-B3：engineering/ 修改页上半 9 篇（ask-matt、code-review、codebase-design、diagnosing-bugs、domain-modeling、grill-with-docs、implement、improve-codebase-architecture、prototype）。
+B4：engineering/ 修改页下半 9 篇（research、resolving-merge-conflicts、setup-matt-pocock-skills、tdd、to-spec、to-tickets、triage、wayfinder、wizard）。
+
+## B3 备注（终稿口径）
+
+- 内容级变化照译并点名：code-review「是否评审未提交工作」上游答案反转（不会→会）；ask-matt 主流程加入 implement-spec/retro；多处链路 txt 补 `→ retro`
+- domain-modeling 顺带修正一处旧译方向反了的句子（在被触及段内，随重译纠正）
+- grill-with-docs 无 CONTEXT.md 残留（上游该页未提旧名）；domain-modeling 的「为什么改名」问答按上游有意保留旧名对照
 
 ## B2 备注（终稿口径）
 
