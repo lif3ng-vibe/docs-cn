@@ -1,210 +1,210 @@
 ---
-title: "Evaluation"
+title: "影片评估"
 ---
 
-# Evaluation
+# 影片评估
 
-For Cinetic v3, see the [portable install and export checks](/#contributing). The scores below apply only to earlier releases.
+Cinetic v3 的相关内容请参阅[便携式安装与导出检查](/#contributing)。下文的分数仅适用于更早的发布版本。
 
-> This page records the judged evaluation rounds of cinetic 0.1 to 1.0 (the scene-bank skill). cinetic 2 is a rework; its films are tested by fresh agents with no context, one fixed brief and one new brief per round.
+> 本页记录 cinetic 0.1 到 1.0（即 scene-bank 技能）的各轮评审评估。cinetic 2 是一次重做；它的影片由不带任何上下文、每轮只拿一份固定简报加一份新简报的全新智能体来测试。
 
-How cinetic was tested, what the results were, and what they do and do not show.
+cinetic 是如何被测试的、结果如何，以及这些结果能说明什么、不能说明什么。
 
-In short: across six judged rounds, cinetic met more of the written expectations than the baseline every time and won every house-style comparison. The neutral blind judge was split: 7 wins in 23 comparisons over the six rounds, and 2 of 4 in the last, on a snapshot of 1.0.0. Against the films of 0.5.0, the last version whose films were judged, 1.0.0's films won 5 of 8 blind comparisons. A cinetic run costs about three times the time and tokens of the baseline.
+简而言之：在六轮评审中，cinetic 每一轮达成的书面期望项都比基线多，并在每一场自家风格对照中获胜。中立盲评则互有胜负：六轮合计 23 次对照中赢 7 次，最后一轮——基于 1.0.0 的一个快照——4 次中赢 2 次。与 0.5.0——最后一个影片接受过评审的版本——的影片对阵，1.0.0 的影片在 8 次盲评对照中赢下 5 次。一次 cinetic 运行的时间与 token 开销约为基线的三倍。
 
-## Why evaluate a creative skill
+## 为什么要评估一门创作技能
 
-cinetic asks an agent to do much more work than a plain attempt: invent a brand, score the sound, render motion blur and run review rounds. It also rules out a list of common looks. Any of these choices can be wrong. A rule that removes the generated look can also remove something viewers like. And a skill can make every film pass its own checks while people still prefer the plain version.
+cinetic 要求智能体做的工作远多于一次朴素尝试：发明品牌、谱写配乐、渲染运动模糊、执行多轮复查。它还排除了一批常见样式。这些选择中的任何一个都可能出错。一条去除生成感（generated look）的规则，也可能同时去掉观众喜欢的东西。而一门技能可以让每部影片都通过它自己的检查，观众却仍然更喜欢朴素版本。
 
-Part of the question can be measured. Is the file the size, frame rate and length the brief asked for? Is the loudness on target? Does the loop have a seam? Do the hits land on their frames? The rest is judgement, which needs a comparison against a real alternative, made by judges who do not know which film came from which process. The evaluation does both and reports them separately.
+其中一部分可以测量：文件尺寸、帧率、时长是否符合简报要求？响度是否达标？循环是否有接缝？重音是否落在它们该落的帧上？剩下的部分靠判断，需要与一个真实替代方案做对照，并且由不知道哪部影片出自哪个流程的评审来给出。这次评估两者都做了，并分开呈现结果。
 
-## The briefs
+## 各份创作简报
 
-[`evals/evals.json`](https://github.com/Leonxlnx/cinetic/blob/main/evals/evals.json) holds seven one-paragraph briefs, written the way a person would ask, each with a list of expectations the result is graded against. The judged rounds below used the first four. The fifth, a calm update film, was added in 1.1; the sixth and seventh, a launch film cut to music and a v2 update video in a supplied brand, were added in 1.2. None of the last three has been through a judged round yet.
+[`evals/evals.json`](https://github.com/Leonxlnx/cinetic/blob/main/evals/evals.json) 收录了七份单段创作简报，都以真人会用的口吻写成，每份附有一组用于给结果打分的期望项。下文的评审轮使用的是前四份。第五份是一支舒缓的更新影片，在 1.1 加入；第六、七份——一支跟着音乐剪的发布影片和一支使用指定品牌的 v2 更新视频——在 1.2 加入。后三份都还没有经历过评审轮。
 
-| # | Brief (id in `evals.json`) | Format | Sound | Expectations |
+| # | 创作简报（`evals.json` 中的 id） | 规格 | 声音 | 期望项 |
 |---|---|---|---|---|
-| 1 | Ledgerly Auto-Split (`ledgerly-feature-loop`) | 10 s landing-page loop, 1920x1080 | none; autoplays muted | 15 |
-| 2 | Kiln (`kiln-launch-teaser`) | 25 s launch teaser for X, 1920x1080, invented brand | yes | 18 |
-| 3 | Halden (`halden-logo-sting`) | 6 s logo sting, 1920x1080, plus a transparent version, invented logo | yes | 16 |
-| 4 | Quire Streaks (`quire-streaks-vertical`) | 12 s vertical video, 1080x1920, brand supplied | yes | 17 |
-| 5 | Murmur (`murmur-update-calm`) | 20 s calm update film for X, 1920x1080 | yes, a calm music bed | 18 |
-| 6 | Lattice (`lattice-launch-music`) | 25 s launch film for X and LinkedIn, 1920x1080, invented brand, real photography | a licensed track | 18 |
-| 7 | Ferry (`ferry-update-v2`) | 15 s v2 update video for X, 1920x1080, brand supplied, three changes | a licensed track | 19 |
+| 1 | Ledgerly Auto-Split（`ledgerly-feature-loop`） | 10 秒落地页循环，1920x1080 | 无；静音自动播放 | 15 |
+| 2 | Kiln（`kiln-launch-teaser`） | 给 X 的 25 秒发布预告片，1920x1080，虚构品牌 | 有 | 18 |
+| 3 | Halden（`halden-logo-sting`） | 6 秒 logo 定版动画（sting），1920x1080，另附透明版本，虚构 logo | 有 | 16 |
+| 4 | Quire Streaks（`quire-streaks-vertical`） | 12 秒竖屏视频，1080x1920，品牌由简报指定 | 有 | 17 |
+| 5 | Murmur（`murmur-update-calm`） | 给 X 的 20 秒舒缓更新影片，1920x1080 | 有，一段舒缓的音乐垫 | 18 |
+| 6 | Lattice（`lattice-launch-music`） | 给 X 与 LinkedIn 的 25 秒发布影片，1920x1080，虚构品牌，真实摄影素材 | 一首有授权的曲目 | 18 |
+| 7 | Ferry（`ferry-update-v2`） | 给 X 的 15 秒 v2 更新视频，1920x1080，品牌由简报指定，三个改动点 | 一首有授权的曲目 | 19 |
 
-Six checks appear in every brief: a final MP4 at the expected size (1080x1920 for the vertical brief, 1920x1080 for the rest, which the Kiln and Halden briefs do not state); the duration within a tolerance (from ±0.25 s on the loop to ±1.5 s on the teaser); 60 fps; colour tagged BT.709; no motion stutter (frozen frames inside motion runs at most 1% of frames); and the hard bans respected, with exceptions for anything the brand supplied.
+每份简报都包含六项检查：最终 MP4 尺寸符合预期（竖屏简报为 1080x1920，其余为 1920x1080，Kiln 与 Halden 简报并未写明这一点）；时长在容差之内（从循环的 ±0.25 s 到预告片的 ±1.5 s）；60 fps；色彩标记为 BT.709；运动画面无卡顿（运动进行中的冻结帧至多占总帧数的 1%）；以及遵守硬性禁令（hard bans），品牌自带之物可获豁免。
 
 ### 1. Ledgerly Auto-Split
 
-A shared-expenses app's new feature splits a dinner bill between four friends, in a 10-second loop that has to work without sound. The expectations check:
-- the loop seam: the change from the last frame to the first is at most 1.5x the median moving step, and under 3.0;
-- that the proof shows something a naive version would not, such as per-item assignment or proportional sharing, rather than the total divided by four;
-- that the numbers agree with the story: the shares add up to the total, whoever paid does not owe themselves, and the statuses are consistent;
-- that no text is clipped or overlapping, UI text is roughly 20 px or larger, and the UI fills enough of the frame to read on a phone;
-- that the UI looks like a specific app (named people, real amounts, consistent states), not a generic dashboard;
-- that the delivery folder holds the deliverables at the top level and QA material in a subfolder.
+一款共同记账应用的新功能把一顿晚餐的账单分摊给四位朋友，做成一段 10 秒循环，而且必须在无声环境下也说得通。期望项检查：
+- 循环接缝：从最后一帧回到第一帧的变化量至多为运动步幅中位数的 1.5 倍，且低于 3.0；
+- 证明方式要显示出朴素版本做不到的东西，比如逐项归属或按比例分摊，而不是把总额除以四；
+- 数字要与情节一致：各份份额加总等于总额，付钱的人不欠自己钱，且各人状态前后一致；
+- 没有文字被裁切或重叠，UI 文字大致在 20 px 及以上，且 UI 占满足够多的画面，在手机上能看清；
+- UI 看起来像一个具体的应用（有名字的人、真实的金额、一致的状态），而不是泛泛的仪表盘；
+- 交付文件夹把交付物放在顶层，QA 材料放在子文件夹里。
 
 ### 2. Kiln
 
-Invent the brand for a build cache that makes CI runs finish in seconds, and make a 25-second launch teaser with sound that should "feel like a well-funded company shipped it, not a template". The expectations check:
-- sound: an audio track, true peak at or below -1.0 dBTP after encoding, integrated loudness of -14 ±1.5 LUFS, and hard cuts and the biggest moves landing on audio hits within about 3 frames;
-- brand: a distinctive mark (not a letter in a rounded square, not a block and a dot) and a name lockup in the final seconds, plus a brand kit with the logo as SVG (light and dark), transparent PNGs and a square avatar;
-- idea: one clear idea told visually, showing what the product does that a simpler one would not, that a stranger could describe with the sound off;
-- copy: 35 on-screen words or fewer outside product-UI strings, with no stacked taglines or eyebrow labels;
-- motion blur: no stepped or ghosted copies, and no smear longer than about a fifth of the frame.
+为一个能让 CI 运行在几秒内跑完的构建缓存虚构品牌，并制作一支 25 秒带声音的发布预告片，它应当“让人觉得是一家资金雄厚的公司做出来的东西，而不是一套模板”。期望项检查：
+- 声音：有音轨，编码后 true peak 不高于 -1.0 dBTP，综合响度为 -14 ±1.5 LUFS，硬切与幅度最大的动作落在声音重拍上、误差约 3 帧以内；
+- 品牌：有一个独特的标志（不是圆角方块里放个字母，不是色块加点），最后几秒出现名称组合标（lockup），另附品牌工具包：logo 有 SVG（浅色与深色）、透明 PNG 和方形头像；
+- 创意：有一个清晰的核心创意用视觉讲出来，展示这款产品能做而更简单的产品做不到的事，陌生人在静音状态下也能描述出来；
+- 文案：除产品 UI 字符串外，屏幕上的词不超过 35 个，不堆叠标语，不用眉题（eyebrow label）；
+- 运动模糊：没有阶梯状或重影式的复制体，拖影不超过画面的约五分之一。
 
 ### 3. Halden
 
-Design the logo for a calm note-taking app and make a 6-second logo sting with sound, plus a transparent version for editors. The expectations check:
-- files: an audio track, an alpha version, and the logo as PNG or SVG stills;
-- sound: true peak at or below -1.0 dBTP, the audio decayed by the end (last 50 ms under -40 dBFS, no click), and a clear hit that lands as the logo resolves;
-- the mark: ownable and derived from the name or the product, not the name set in a font;
-- the hold: the logo fully resolved and readable for at least 1.5 s before the end, at roughly a quarter of the frame width or more;
-- the reveal: no intermediate frame spells a different word.
+为一款安静的笔记应用设计 logo，并制作一支 6 秒带声音的 logo 定版动画（sting），另附给剪辑软件用的透明版本。期望项检查：
+- 文件：有音轨、一个 alpha 版本，以及 PNG 或 SVG 静帧形式的 logo；
+- 声音：true peak 不高于 -1.0 dBTP，音频在结尾前衰减完毕（最后 50 ms 低于 -40 dBFS，无爆音），并有一记清晰的落点重音，恰在 logo 定格成形时落下；
+- 标志：可独占、能从名称或产品推导出来，而不是把名称用字体一排了事；
+- 定格：结尾前至少 1.5 s 里 logo 完全成形、清晰可读，宽度约占画面的四分之一或更多；
+- 揭示过程：任何中间帧都不能拼出另一个词。
 
-This brief has no integrated-loudness check; for level, only the true peak and the tail are graded. cinetic masters short stings to -16 LUFS rather than -14.
+这份简报没有综合响度检查；电平方面只评 true peak 和结尾衰减。cinetic 把短定版动画的响度做在 -16 LUFS，而不是 -14。
 
 ### 4. Quire Streaks
 
-A reading-tracker app ships Streaks next week. The brief asks for a 12-second vertical video for Reels and TikTok, with sound, showing a streak build over a week. It supplies the brand: ink `#1B1B1F`, paper `#FBF7F0`, accent `#3E7BFA`, typeface Manrope. The expectations check:
-- sound: an audio track, true peak at or below -1.0 dBTP, -14 ±1.5 LUFS, and hits that land on visible events, while the film still reads with the sound off;
-- brand: the supplied colours and Manrope used exactly, in code and in frames;
-- the cream paper, which the hard bans would otherwise catch: it has to be kept, listed in `BRIEF.md` as brand-supplied, and marked `// cinetic:brand-supplied <what>` (for example `// cinetic:brand-supplied Quire paper`) so `lint-film.mjs` passes;
-- the product: a streak visibly building over seven days in real product UI, with consistent dates and counts;
-- layout: text and key UI clear of the top ~220 px and bottom ~420 px of platform chrome, and readable on a phone.
+一款阅读记录应用下周上线 Streaks 功能。简报要求一支 12 秒竖屏视频，投放 Reels 和 TikTok，带声音，展示连续打卡在一周内逐步累积。简报同时给出品牌：墨色 `#1B1B1F`、纸色 `#FBF7F0`、强调色 `#3E7BFA`、字体 Manrope。期望项检查：
+- 声音：有音轨，true peak 不高于 -1.0 dBTP，-14 ±1.5 LUFS，重音落在画面可见事件上，且静音状态下影片依然读得懂；
+- 品牌：指定的颜色与 Manrope 原样使用，代码里和画面里都要一致；
+- 米白纸底——这条本会被硬性禁令拦下：必须保留，在 `BRIEF.md` 里登记为品牌提供项，并标记 `// cinetic:brand-supplied <what>`（例如 `// cinetic:brand-supplied Quire paper`），好让 `lint-film.mjs` 通过；
+- 产品：在真实产品 UI 里，连续打卡在七天中可见地累积，日期与计数前后一致；
+- 版式：文字与关键 UI 避开顶部约 220 px、底部约 420 px 的平台界面区域，并在手机上可读。
 
-This is the brief that tests whether a supplied brand overrides the bans.
+这份简报检验的是：外部提供的品牌能否覆盖这些禁令。
 
 ### 5. Murmur
 
-A voice-memo app now labels who is speaking; the brief asks for a calm 20-second update video for X, with sound, that never puts a lot of text on screen at once. The expectations check:
-- copy: fragments of 1–4 words, one at a time (no frame with more than about 8 words, no sentence of 5 or more words as one block), at least one sentence split around the product (setup fragment, the product acting with no new text, the payoff), every fragment readable for 1 s or more, at most about 6 words resolving in any 5 s, and copy on at most about two thirds of the frames;
-- motion: reading holds keep a slow drift, nothing outside a read sits still for more than about 1.2 s, and no overshoot, bounce or per-letter trick on copy;
-- sound: an audio track, true peak at or below -1.0 dBTP, integrated loudness of -14 ±1.5 LUFS (cut to a licensed instrumental track with the effects levelled over it; in 1.1 this brief expected effects only at -18), at most one soft sound per text fragment, and effects that are earshot kit takes with no draft voices;
-- the product: speaker labels working in real, specific UI.
+一款语音备忘应用现在能标注谁在说话；简报要求一支给 X 的 20 秒舒缓更新影片，带声音，且任何时刻屏幕上都不堆大量文字。期望项检查：
+- 文案：1–4 个词的短句，一次只出一句（任何一帧不超过约 8 个词，没有 5 词及以上的整句成块出现），至少有一句话围绕产品拆成三段（铺垫短句、产品动作时不加新文字、收束），每段至少停留 1 s 可读，任意 5 s 内至多约 6 个词成形，出现文案的帧至多约占三分之二；
+- 运动：阅读停留时保持缓慢漂移，阅读段之外没有任何元素静止超过约 1.2 s，文案上不做过冲、弹跳或逐字花招；
+- 声音：有音轨，true peak 不高于 -1.0 dBTP，综合响度 -14 ±1.5 LUFS（卡一首有授权的纯音乐曲目剪，特效音在其上铺平电平；1.1 时这份简报只要求 -18 的特效音），每段文字至多配一个轻音效，特效音取自 earshot 工具包的采样，没有草稿人声；
+- 产品：说话人标签在真实、具体的产品 UI 里正常工作。
 
-This is the brief that tests the calm pace and the fragment chains.
+这份简报检验的是舒缓节奏与短句链。
 
 ### 6. Lattice
 
-A tool that turns a team's scattered docs into one searchable map; the brief asks for a 25-second launch film for X and LinkedIn, cut to an instrumental track that needs no credit on screen, with an invented brand and real photography. The expectations check:
-- the music: one licensed, human-made, instrumental track whose record passes `credits.py --check` and quotes the licence as read on the item's page; the track and anything mixed from it out of git; no credit in the picture (a credit the licence asks for goes into `CREDITS.md` and the post description); cuts only at bar lines, with the payoff on a music event;
-- the mix: -14 ±1.5 LUFS, true peak at or below -1.0 dBTP, each effect within ±2 dB of its kit level over the bed, a stop-down before the payoff instead of a duck under every effect, and no draft voices;
-- the picture: one direction dealt by `deck.py` with one signature shot, devices from several families, real imagery from no-credit sources graded into one look, fragments of 1–4 words, and the picture and motion floors of `look-audit.py` cleared on the final render.
+一款把团队散落的文档汇成一张可搜索地图的工具；简报要求一支给 X 和 LinkedIn 的 25 秒发布影片，卡一首无需在画面署名的纯音乐曲目剪，品牌虚构、摄影素材真实。期望项检查：
+- 音乐：一首有授权、由人创作、无歌词的曲目，其登记记录通过 `credits.py --check`，并原样引用该曲目页面上所载的许可条款；曲目及任何由它混出的素材不入 git；画面不署名（许可要求署名的内容写进 `CREDITS.md` 与发布文案）；剪辑只落在小节线上，收束点对准一个音乐事件；
+- 混音：-14 ±1.5 LUFS，true peak 不高于 -1.0 dBTP，每个特效音叠在音乐垫上时，电平与其工具包电平相差不超过 ±2 dB，收束前做一次整体回落，而不是在每个特效音下都闪避，并且没有草稿人声；
+- 画面：执导方向由 `deck.py` 发牌确定，带一个标志性镜头，设备取自几个不同家族，无署名来源的真实影像统一调色，1–4 词的短句，且最终渲染通过 `look-audit.py` 的画面与运动下限检查。
 
-This is the brief that tests the music route, the deck and real imagery.
+这份简报检验的是音乐路线、deck 与真实影像。
 
 ### 7. Ferry
 
-"Ferry 2.0 is out": a 15-second update video for X with music, showing three changes (offline sync, a command palette, shared folders) working in the app, in a supplied brand (ink, paper, accent, typeface), ending on the version. The expectations check the update-film shape (a hook on the version or the mark from frame 0, the three changes, one payoff, the end card with the version), each change as a state that changes in real, specific UI rather than a list, fragments of 1–3 words, the supplied brand used as given and recorded as brand-supplied, a device per change from a different family, and the same music and mix checks as Lattice.
+“Ferry 2.0 发布了”：一支给 X 的 15 秒更新视频，带音乐，展示三个改动（离线同步、命令面板、共享文件夹）在应用里实际运行，品牌由简报提供（墨色、纸色、强调色、字体），结尾落在版本号上。期望项检查更新影片的形态（从第 0 帧起用版本号或标志做钩子、三个改动、一个收束、带版本号的结尾卡），每个改动都是在真实、具体 UI 中变化的状态而非一张列表，1–3 词的短句，提供的品牌按原样使用并登记为品牌提供项，每个改动用一台来自不同家族的设备，音乐与混音检查同 Lattice。
 
-This is the brief that tests the update format and brand intake together.
+这份简报把更新影片形态与品牌接入放在一起检验。
 
-## Setup
+## 实验设置
 
-Each round ran every brief with cinetic at the version under test and compared the result against a baseline:
-- **with cinetic**: the agent pointed at a snapshot of the skill at the version under test and told to follow its SKILL.md;
-- **baseline**: the same agent without cinetic, but with the official Remotion agent skills (`remotion-best-practices` and its companions).
+每一轮都用待测版本的 cinetic 跑所有简报，并把结果与一个基线对照：
+- **使用 cinetic**：智能体指向待测版本技能的一个快照，并被要求遵循其 SKILL.md；
+- **基线**：同一个智能体，不用 cinetic，但带有官方 Remotion 智能体技能（`remotion-best-practices` 及其同系列）。
 
-The baseline films were made once (the first three briefs in round 1; the Quire Streaks brief in round 2, where it was first run, before it was added to `evals/evals.json` in 0.3.0), kept unchanged, and re-compared in every later round. They were re-graded in every round up to 5; rounds 6 and 7 reuse round 5's grades for them. Only the cinetic films were made again each round. Both setups got the same brief text, and judging started only after the runs had finished. Three judges looked at the outputs, and from round 6 a fourth comparison:
+基线影片只制作了一次（第 1 轮的前三份简报；Quire Streaks 简报在第 2 轮首次运行时制作，随后在 0.3.0 才加入 `evals/evals.json`），此后保持不变，在之后每一轮重新参与对照。直到第 5 轮，它们每轮都重新评分；第 6、7 轮沿用第 5 轮的评分。只有 cinetic 影片是每轮重新制作的。两种设置的简报文本相同，且评审只在所有运行结束后才开始。三位评审查看输出，从第 6 轮起增加第四项对照：
 
-| Judge | Knows which film is cinetic's | Output |
+| 评审 | 是否知道哪部影片出自 cinetic | 输出 |
 |---|---|---|
-| Expectation grader | yes; it reads each run's project files and notes, where the process shows | pass or fail for each expectation. Objective items (size, fps, duration, BT.709 tags, stutter, loop seam, loudness, true peak, the audio tail, and whether the audio, alpha and still files exist) are measured by script; the rest, including sync, are judged from frames, the audio and, where an expectation says so, the project files |
-| Neutral comparator | no | a senior creative director persona that picks the better film of the pair and scores both on eight dimensions from 1 to 5 (idea, motion, type and layout, colour and brand, product truth, sound, finish, brief fit): 40 points, or 35 for a silent film, where sound is not scored |
-| House-style comparator | no | the same comparison and rubric with a house style guide that restates the hard bans, plus the hard-ban violations it finds |
-| Previous-version comparator (from round 6) | no | the neutral comparison again, but against the film 0.5.0 made for the same brief in round 5 (1.0.0-beta had no judged round of its own), to show whether the new version moved forward on its own terms |
+| 期望项评分员 | 知道；它会读取每次运行的项目文件与笔记，凡过程在其中留痕之处都能看到 | 对每条期望项给出通过或不通过。客观项（尺寸、fps、时长、BT.709 标记、卡顿、循环接缝、响度、true peak、音频结尾，以及音频、alpha 与静帧文件是否存在）由脚本测量；其余项（含同步）从帧、音频以及期望项指明处的项目文件来判断 |
+| 中立对照评审 | 不知道 | 一个资深创意总监人格，从每对影片中挑出更好的一部，并按八个维度给两者打 1 到 5 分（创意、运动、文字与版式、色彩与品牌、产品真实性、声音、完成度、简报契合度）：满分 40 分，无声影片为 35 分，因其不计声音维度 |
+| 自家风格对照评审 | 不知道 | 同样的对照与评分标准，但附加一份重申硬性禁令的自家风格指南，并报告其发现的硬性禁令违规 |
+| 上一版本对照评审（第 6 轮起） | 不知道 | 再做一次中立对照，但对手换成 0.5.0 在第 5 轮为同一份简报制作的影片（1.0.0-beta 没有自己的评审轮），用以说明新版本是否按自己的标准在进步 |
 
-For each pair, the two films were labelled A and B in a random order, and both comparators saw the same labels. The comparators saw only the delivered files, plus a contact sheet, sample frames and measured stats made the same way for both. They did not see the code, the agent's notes or the treatment, or which process made which film.
+每一对影片都会以随机顺序标为 A 和 B，两套对照评审看到相同的标签。它们只看到交付文件，外加一张缩略印样、若干样帧和用同一方法测出的统计数字，对两部影片一视同仁。它们看不到代码、智能体的笔记或创作阐述，也不知道哪部影片出自哪个流程。
 
-## Results
+## 结果
 
-| Round | Version tested | Comparisons | Expectations met (cinetic vs baseline) | Neutral judge: cinetic wins | House-style judge: cinetic wins |
+| 轮次 | 待测版本 | 对照次数 | 达成期望项（cinetic 对基线） | 中立评审：cinetic 胜 | 自家风格评审：cinetic 胜 |
 |---|---|---|---|---|---|
-| 1 | 0.1.0 | 3 | 97.7% vs 80.3% | 0 of 3 | n/a |
-| 2 | 0.2.0 | invalidated | not reported | not reported | not reported |
-| 3 | 0.3.0 | 4 | 100% vs 74.8% | 2 of 4 | 4 of 4 |
-| 4 | 0.4.0 | 4 | 55/56 (98%) vs 39/56 (70%) | 0 of 4 | 4 of 4 |
-| 5 | 0.5.0 | 4 | 54/56 (96%) vs 41/56 (73%) | 2 of 4 | 4 of 4 |
-| 6 | 1.0.0, first snapshot | 4 | 53/56 (95%) vs 41/56 (73%) | 1 of 4 | 4 of 4 |
-| 7 | 1.0.0, second snapshot | 4 | 54/56 (96%) vs 41/56 (73%) | 2 of 4 | 4 of 4 |
+| 1 | 0.1.0 | 3 | 97.7% 对 80.3% | 0/3 | n/a |
+| 2 | 0.2.0 | 已作废 | 未报告 | 未报告 | 未报告 |
+| 3 | 0.3.0 | 4 | 100% 对 74.8% | 2/4 | 4/4 |
+| 4 | 0.4.0 | 4 | 55/56（98%）对 39/56（70%） | 0/4 | 4/4 |
+| 5 | 0.5.0 | 4 | 54/56（96%）对 41/56（73%） | 2/4 | 4/4 |
+| 6 | 1.0.0，第一个快照 | 4 | 53/56（95%）对 41/56（73%） | 1/4 | 4/4 |
+| 7 | 1.0.0，第二个快照 | 4 | 54/56（96%）对 41/56（73%） | 2/4 | 4/4 |
 
-Rounds 6 and 7 tested development snapshots of 1.0.0: round 6 the first build with the technique library and the recalibrated sound, round 7 the same after the round-6 fixes. The released 1.0.0 adds the fixes from round 7 (below), which have not been judged. Round 2 was invalidated by a harness problem, and its results are not reported. Round 1 has no house-style result; the hard bans that judge applies arrived in 0.3.0. Rounds 3 to 7 used the 56 expectations in the current file. Round 1 used an earlier set of 42 for the first three briefs. The percentages for rounds 1 and 3 are the mean of the per-brief pass rates. The baseline films were the same in every round, so the movement in their numbers (42, 39 and 41 of 56 in rounds 3 to 5) comes from the grader, not from the films.
+第 6、7 轮测的是 1.0.0 的开发快照：第 6 轮是首个带技术库与重新校准声音的构建，第 7 轮是第 6 轮修复之后的同一构建。正式发布的 1.0.0 又加入了第 7 轮的修复（见下），这些修复未经评审。第 2 轮因评测框架问题作废，结果不予报告。第 1 轮没有自家风格结果；该评审所依据的硬性禁令在 0.3.0 才出现。第 3 至 7 轮使用当前文件里的 56 条期望项。第 1 轮对前三份简报用的是更早的一套 42 条。第 1、3 轮的百分比是各简报通过率的均值。基线影片每一轮都相同，所以其数字的波动（第 3 至 5 轮为 56 条中的 42、39、41 条）来自评分员，而非影片。
 
-Round 7, by brief (cinetic's score first, and 1.0.0's first in the last column; totals out of 40, or 35 for the silent Ledgerly loop, where sound is not scored):
+第 7 轮按简报拆分（cinetic 得分写在前，最后一列里 1.0.0 的得分写在前；总分按 40 分制，无声的 Ledgerly 循环为 35 分制，因其不计声音维度）：
 
-| Brief | Expectations (cinetic vs baseline) | Neutral judge | House-style judge | Against the 0.5.0 film |
+| 简报 | 期望项（cinetic 对基线） | 中立评审 | 自家风格评审 | 对阵 0.5.0 影片 |
 |---|---|---|---|---|
-| Ledgerly Auto-Split | 12/12 vs 7/12 | 31-28, win | 31-21, win | 30-28, win |
-| Quire Streaks | 13/14 vs 11/14 | 36-31, win | 34-28, win | 36-32, win |
-| Halden | 15/15 vs 12/15 | 31-34, loss | 33-23, win | 32-30, win |
-| Kiln | 14/15 vs 11/15 | 30-33, loss | 35-27, win | 30-35, loss |
+| Ledgerly Auto-Split | 12/12 对 7/12 | 31-28，胜 | 31-21，胜 | 30-28，胜 |
+| Quire Streaks | 13/14 对 11/14 | 36-31，胜 | 34-28，胜 | 36-32，胜 |
+| Halden | 15/15 对 12/15 | 31-34，负 | 33-23，胜 | 32-30，胜 |
+| Kiln | 14/15 对 11/15 | 30-33，负 | 35-27，胜 | 30-35，负 |
 
-Against 0.5.0's films, the first 1.0.0 snapshot won 2 of 4 (round 6) and the second 3 of 4 (round 7). The one expectation Quire Streaks missed in round 7 was loudness: the agent mastered the feed video to −16 LUFS, which the skill then allowed for a calm brand; 1.0.0 masters every feed cut to −14. Kiln missed the motion-blur expectation: two hard cuts inside acts each blurred into one double-exposed frame, which the render log had warned about; 1.0.0 renders hard cuts sharp and stops the blur render on a possible cut inside an act.
+对阵 0.5.0 的影片，1.0.0 的第一个快照 4 次中赢 2 次（第 6 轮），第二个快照 4 次中赢 3 次（第 7 轮）。Quire Streaks 在第 7 轮错过的唯一一条期望项是响度：智能体把这支信息流视频的响度做在 −16 LUFS，而技能当时允许舒缓品牌这样做；1.0.0 把每支信息流剪辑的响度都做在 −14。Kiln 错过的是运动模糊期望项：场次内的两处硬切各自被模糊成一帧双重曝光，渲染日志此前已就此事发出警告；1.0.0 会把硬切渲染得锐利，并在场次内疑似剪辑点处停止模糊渲染。
 
-Round 5, by brief, for comparison:
+第 5 轮按简报拆分，供对照：
 
-| Brief | Neutral judge | Neutral result | House-style judge |
+| 简报 | 中立评审 | 中立结果 | 自家风格评审 |
 |---|---|---|---|
-| Ledgerly Auto-Split | 31-24 | win | 30-25 |
-| Quire Streaks | 35-31 | win | 36-26 |
-| Halden | 27-33 | loss | 30-25 |
-| Kiln | 30-34 | loss | 33-23 |
+| Ledgerly Auto-Split | 31-24 | 胜 | 30-25 |
+| Quire Streaks | 35-31 | 胜 | 36-26 |
+| Halden | 27-33 | 负 | 30-25 |
+| Kiln | 30-34 | 负 | 33-23 |
 
-The house-style comparator preferred the cinetic film in every pair of rounds 3 to 7. In rounds 3 to 5 it found no hard-ban violations in any cinetic film. In rounds 6 and 7 it found one each time, a soft blue glow in the Quire Streaks film (a wash behind a line, then a halo round a moving dot), against 4 to 8 in each baseline film.
+在第 3 至 7 轮的每一对影片中，自家风格评审都更偏好 cinetic 影片。第 3 至 5 轮，它没有在任何 cinetic 影片中发现硬性禁令违规。第 6、7 轮它每轮各发现一处——Quire Streaks 影片中的一处柔和蓝色辉光（先是一条线背后的光晕，随后是移动圆点周围的光环），而每部基线影片中各有 4 到 8 处。
 
-## What the neutral judge preferred
+## 中立评审更偏好什么
 
-The neutral judge's preferences for the baseline fall into two groups.
+中立评审对基线的偏好分为两类。
 
-**Taste.** Often the judge preferred exactly what the hard bans remove: serif wordmarks, cream paper, orange and amber accents, glow and confetti. That is a real disagreement about taste, not a scoring error. cinetic bans these looks because they are the fastest tells of generated work. A viewer who likes them will prefer the baseline on those films, and the house-style comparator exists to make that disagreement visible rather than hide it. The bans are a choice this skill makes, and a brand you supply still overrides them. Both round-7 losses had this side: the judge credited the Halden baseline's warm palette and brand board, and the Kiln baseline's orange-glow "funded launch" feel, while preferring cinetic's idea and product story in both.
+**品味**。评审偏好的常常正是硬性禁令去除的东西：衬线字标、米白纸底、橙色与琥珀色强调、辉光与彩纸屑。这是关于品味的真实分歧，不是评分失误。cinetic 禁掉这些样式，是因为它们最容易暴露生成感。喜欢这些样式的观众在这些影片上会偏好基线，而自家风格评审的存在正是为了让这种分歧显形，而不是把它藏起来。这些禁令是这门技能做出的选择，你自己提供的品牌仍然可以覆盖它们。第 7 轮的两场败局都有这个因素：评审称赞了 Halden 基线的暖色板与品牌板，以及 Kiln 基线那股橙色辉光的“拿到融资的发布”气质，但在两部影片里都更偏好 cinetic 的创意与产品故事。
 
-**Craft.** Some of the judge's reasons were real gaps, and each round's findings became rules in the next version:
+**工艺**。评审的部分理由是真实的差距，而每轮的发现都在下一个版本变成了规则：
 
-| After round | What the blind review found | Rules added in |
+| 在该轮之后 | 盲评发现了什么 | 规则加入的版本 |
 |---|---|---|
-| 1 | Films were true of a simpler product; the story device drifted to a bare dot | 0.2.0: a specificity test at the concept gate, brand choices derived from three personality adjectives, a scored mark sheet |
-| 3 | The logo sting's mark read as a minus; the teaser's blue on slate read as a stock dev-tool look | 0.4.0: a 64 px misread test for marks, palettes drawn from the name's world, a note on framework-default blues |
-| 4 | Films were sparse, static at the end and quiet at the payoff | 0.5.0: the hero fills 40-70% of product shots, the last third keeps moving, music that leads the picture and resolves on a lockup chord, a payoff line |
-| 5 | Quiet stretches, end cards without a line saying what the product is, a loud sound on a still frame | 1.0.0-beta: flagged quiet stretches get motion, a hook-energy warning, a required end-card descriptor, a still-hit warning in `av-audit.py`, a text-speed audit, counters that roll or cut |
-| 6 | A 12 s film built all 14 techniques it drew and lost its one UI language; wide UI too small to read on a phone; bare numbers; a wordmark wipe that spelled "halder" on the way; a soft wash read as glow; stepped copies on moves too fast to blur | 1.0.0 (before round 7): draws sized to the film's length, built only where the concept carries them; push-ins of 2–5× and at most 1.7 s of wide UI; labels on data; no partial-glyph reveals; the wash flagged as glow; a too-fast gate in `render.sh --blur` |
-| 7 | A sound cued on a bar line after the word it belonged to had landed; a first second of a blinking caret; a letter mark that half-read as another word; a calm feed video mastered quiet; a loop whose poster frame did not name the product; two cuts inside acts that the blur turned into double exposures; an oversized opening line that read as a false start; a product first named at 19 s of 25 | 1.0.0 (release): sounds on the frame an arrival becomes readable, with a late-sound warning in `av-audit.py`; a still-opening gate in `forensics.py`; a word test for letter marks; −14 LUFS for every feed cut; loops that name the product on frame 0; hard cuts rendered sharp and a stop on a possible cut inside an act; an opening line that travels and hands straight over; the product named by a quarter of the runtime |
+| 1 | 影片讲的是一个更简单产品的实情；故事手法漂移成了一个裸圆点 | 0.2.0：概念关加入具体性测试，品牌选择从三个性格形容词推导，标志评审改为打分表 |
+| 3 | logo 定版动画的标志读作一个减号；预告片里石板底上的蓝色读起来像一套现成的开发者工具样式 | 0.4.0：标志加入 64 px 误读测试，色板从名称的世界中取色，新增一条关于框架默认蓝的提示 |
+| 4 | 影片画面稀疏，结尾静止，收束处声音太轻 | 0.5.0：主视觉在产品镜头中占 40-70%，最后三分之一保持运动，音乐引领画面并在组合标和弦上收束，新增收束句 |
+| 5 | 出现安静的段落，结尾卡没有说明产品是什么的一句话，静止帧上响一声重音 | 1.0.0-beta：被标记的安静段落加入运动，新增钩子能量警告，结尾卡必须有产品描述语，`av-audit.py` 加入静止帧重音警告，新增文字速度审计，计数器要么滚动要么硬切 |
+| 6 | 一部 12 s 影片把它抽到的 14 种技法全部用上，丢掉了自己唯一的 UI 语言；宽幅 UI 小到手机上读不清；裸数字；字标擦除中途拼出了“halder”；一处柔和色晕被判为辉光；运动快到无法模糊时出现了阶梯状复制体 | 1.0.0（第 7 轮之前）：绘制数量按影片时长缩放，只在概念撑得住处构建；推进 2–5×，宽幅 UI 至多 1.7 s；数据加标签；不做半字符揭示；色晕按辉光标记；`render.sh --blur` 加入过快拦截 |
+| 7 | 一声音效在它所属的词落地之后才卡在小节线上；开头第一秒是闪烁的光标；一个字母标志半读成另一个词；一支舒缓信息流视频的响度做得很低；一支循环影片的海报帧没有点名产品；场次内两处剪辑被运动模糊糊成双重曝光；开场句过大，读起来像起错了头；产品直到 25 s 中的第 19 s 才被点名 | 1.0.0（正式发布）：音效落在元素到达并可读的那一帧，`av-audit.py` 加入迟音警告；`forensics.py` 加入静止开场拦截；字母标志加入成词测试；每支信息流剪辑 −14 LUFS；循环影片在第 0 帧点名产品；硬切渲染锐利，场次内疑似剪辑点处停止模糊渲染；开场句随画面行进并直接交棒；产品在运行时长的四分之一内被点名 |
 
-There is no row for round 2, which was invalidated; 0.3.0 added the hard bans.
+第 2 轮已作废，故无对应行；硬性禁令由 0.3.0 加入。
 
-The commit messages and [CHANGELOG.md](https://github.com/Leonxlnx/cinetic/blob/main/CHANGELOG.md) record which rule came from which finding.
+提交信息与 [CHANGELOG.md](https://github.com/Leonxlnx/cinetic/blob/main/CHANGELOG.md) 记录了每条规则来自哪个发现。
 
-## Cost
+## 成本
 
-cinetic runs take about three times the time and tokens of the baseline:
+cinetic 运行的时间与 token 开销约为基线的三倍：
 
-| Average per run | cinetic (round 7) | cinetic (round 5) | Baseline (rounds 1-2, reused) |
+| 每次运行平均 | cinetic（第 7 轮） | cinetic（第 5 轮） | 基线（第 1-2 轮，复用） |
 |---|---|---|---|
-| Wall-clock time | 95 min | 99 min | 33 min |
-| Tokens | 626k | 668k | 231k |
+| 实际耗时 | 95 分钟 | 99 分钟 | 33 分钟 |
+| Token 数 | 626k | 668k | 231k |
 
-Round 6 is left out: its four runs shared one machine at the same time, which inflated their times.
+第 6 轮未计入：它的四次运行同时共用一台机器，耗时被因此抬高。
 
-The difference is the extra work: building a brand, scoring and mastering the sound, rendering motion blur, and running review rounds with measurement scripts and critic passes. For a short loop or sting, the skill's scaled-down path cuts some of that. A render with motion blur also costs CPU time, which `render.sh --blur` estimates, from the sharp pass's speed, before it renders the sub-frames (`--budget` caps it).
+差值来自额外的工作：构建品牌、谱写配乐并做母带处理、渲染运动模糊，以及带着测量脚本与评论家环节跑复查轮次。对短循环或短定版动画而言，技能的精简路径会省掉其中一部分。带运动模糊的渲染还要额外花费 CPU 时间，`render.sh --blur` 会根据锐利渲染的速度在渲染子帧之前先估算（`--budget` 可封顶）。
 
-## Limitations
+## 局限
 
-- **One cinetic run per brief per round, and one baseline run per brief in total.** How much a film changes between runs of the same brief was not measured. Because the baseline films never changed, their movement between rounds is judge noise: the same films met 42, 39 and 41 of 56 expectations in rounds 3 to 5, and the neutral judge scored the same unchanged baseline film up to 7 points apart in different rounds, each time against a different cinetic film (the Ledgerly baseline scored 24 to 31). A margin like 35-31 or 30-34 is within that noise. The neutral results across rounds (0 of 3, 2 of 4, 0 of 4, 2 of 4, 1 of 4, 2 of 4) show no clear trend, and rounds this small could not establish one.
-- **Language-model judges.** All the judges are language models, not a panel of viewers, and they may share tastes and blind spots with the agent that made the films. The persona and rubric shape what they reward.
-- **The house-style judge scores against cinetic's own rules.** Its clean sweep shows that the skill follows its rules and the baseline does not. It is not independent evidence that viewers prefer the result.
-- **The expectations favour the skill.** They were written alongside it, and several check cinetic conventions that the baseline was never given: the hard bans themselves, 60 fps when the brief does not state a frame rate, QA material in a subfolder, a brand kit, the `BRIEF.md` exception and the `lint-film.mjs` marker. The gap in expectations met is partly a gap in instructions, so read it as an upper bound.
-- **Round 2 is missing.** A harness problem invalidated it, so 0.2.0 has no judged result.
-- **The released 1.0.0 is a little ahead of what was judged.** Round 7 tested a snapshot; the fixes from its findings (the sound timing, the still-opening gate, the word test, the feed loudness) shipped after it without a judged round of their own.
-- **The previous-version comparison reuses one film per brief.** The 0.5.0 films were made once, in round 5, so a 1.0.0 win against one of them is one draw, not a measured trend.
-- **Short briefs, and only four judged.** No brief covers a UI walkthrough, a film longer than 25 s, or the social cut-downs, and the three briefs added since 1.1 have no judged results yet.
+- **每轮每份简报只跑一次 cinetic，基线每份简报全程只跑一次**。同一份简报两次运行之间影片会变多少，并未测量。由于基线影片从未变化，它们在轮次间的波动就是评审噪声：同样的影片在第 3 至 5 轮分别达成 56 条中的 42、39、41 条；同一部未变的基线影片在不同轮次里被中立评审打出的分差高达 7 分，每次对阵的都是不同的 cinetic 影片（Ledgerly 基线的得分在 24 到 31 之间）。像 35-31 或 30-34 这样的分差都在这层噪声之内。各轮的中立结果（0/3、2/4、0/4、2/4、1/4、2/4）看不出明确趋势，这么小的轮次也不足以确立趋势。
+- **评审是语言模型**。所有评审都是语言模型，不是一组真实观众，它们可能与制作影片的智能体共享同样的品味与盲区。人格设定与评分标准决定了它们奖励什么。
+- **自家风格评审是拿 cinetic 自己的规则来评分**。它的全胜说明技能遵守了自己的规则而基线没有，并不是观众更偏好其结果的独立证据。
+- **期望项偏向技能**。这些期望项是与技能一同写就的，其中若干条检查的是基线从未被告知的 cinetic 惯例：硬性禁令本身、简报未写帧率时的 60 fps、QA 材料放子文件夹、品牌工具包、`BRIEF.md` 豁免与 `lint-film.mjs` 标记。期望项达成率上的差距，一部分是指令上的差距，请把它读作上限。
+- **第 2 轮缺失**。一次评测框架问题把它作废了，因此 0.2.0 没有评审结果。
+- **正式发布的 1.0.0 比被评审的部分略有超前**。第 7 轮测的是一个快照；由其发现得来的修复（声音时序、静止开场拦截、成词测试、信息流响度）在其之后才发布，没有经过自己的评审轮。
+- **上一版本对照为每份简报只复用一部影片**。0.5.0 的影片只在第 5 轮制作过一次，所以 1.0.0 对其中一部的一次胜利只是一次抽样，不是测得的趋势。
+- **简报都很短，而且只有四份经过评审**。没有简报覆盖 UI 演示走查、长于 25 s 的影片或社交媒体裁剪版，1.1 以来新增的三份简报也还没有评审结果。
 
-## Run your own evaluation
+## 自己动手做一次评估
 
-`evals/evals.json` now holds seven briefs: the four of the judged rounds, a calm 20-second update film added with the fragment grammar in 1.1, and in 1.2 a launch film cut to music and a v2 update video in a supplied brand (see [CHANGELOG.md](https://github.com/Leonxlnx/cinetic/blob/main/CHANGELOG.md)). The results above are for the first four briefs and the versions named in each round; 1.1 and 1.2 have not been through a judged round yet.
+`evals/evals.json` 现在收录七份简报：评审轮使用的那四份，1.1 随短句语法加入的一份 20 秒舒缓更新影片，以及 1.2 加入的一支跟着音乐剪的发布影片和一支使用指定品牌的 v2 更新视频（见 [CHANGELOG.md](https://github.com/Leonxlnx/cinetic/blob/main/CHANGELOG.md)）。上文结果只针对前四份简报与各轮所指的版本；1.1 与 1.2 还没有经历过评审轮。
 
-This repository ships the briefs and expectations only, not a harness or judge prompts.
+这个仓库只附带创作简报与期望项，不附带评测框架或评审提示词。
 
-**The file format.** `evals/evals.json` has a `skill_name` and an `evals` array. Each entry has an `id`, a `name`, the `prompt` exactly as a person would send it, a one-line `expected_output`, the input `files` (none in these briefs) and `expectations`: plain sentences, each one pass or fail. One entry, trimmed:
+**文件格式**。`evals/evals.json` 包含一个 `skill_name` 和一个 `evals` 数组。每条记录有 `id`、`name`、与人发消息时完全一样的 `prompt`、一行式的 `expected_output`、输入 `files`（这些简报都没有）以及 `expectations`：平实的句子，每条要么通过要么不通过。下面是一条删减后的记录：
 
 ```json
 {
@@ -221,17 +221,17 @@ This repository ships the briefs and expectations only, not a harness or judge p
 }
 ```
 
-**The loop.** In general form:
+**流程**。概括而言：
 
-1. Write briefs the way a real person would, including one that supplies its own brand, so the override path gets tested.
-2. Write expectations that can be checked. Make them measurable where possible, and name a threshold.
-3. Run each brief with the skill and with the strongest alternative you would actually use, with the same agent and the same brief text. Run each brief more than once if you can afford it.
-4. Freeze every output before judging.
-5. Grade the expectations, measuring the objective ones by script.
-6. Compare each pair blind, with randomised labels and a fixed rubric: one neutral judge, and one with your house style if you have one.
-7. Read the judges' reasons, separate taste from craft, turn the craft findings into rules, bump the version and run again.
+1. 按真人会用的写法来写创作简报，其中一份自带品牌，让覆盖路径得到测试。
+2. 写出可检验的期望项。能量化就量化，并写明阈值。
+3. 每份简报都用技能和你实际会用的最强替代方案各跑一次，用同一个智能体和同一份简报文本。负担得起的话，每份简报多跑几次。
+4. 评审之前冻结所有输出。
+5. 给期望项评分，客观项用脚本测量。
+6. 盲评每一对影片，标签随机、评分标准固定：一位中立评审，若你有自家风格，再加一位自家风格评审。
+7. 读评审给出的理由，把品味与工艺分开，把工艺发现变成规则，抬升版本号再跑一轮。
 
-**Scripted checks.** Many objective expectations map onto the skill's own QA scripts, run from a film project (`new-film.sh` copies the scripts into it):
+**脚本化检查**。许多客观期望项对应技能自带的 QA 脚本，在影片项目内运行（`new-film.sh` 会把这些脚本复制进项目）：
 
 ```bash
 python3 scripts/probe.py out/film.mp4 --spec 1920x1080@60 --dur 25 --tol 1.5 --lufs -14 --lufs-tol 1.5 --tp-max -1 --motion
@@ -239,4 +239,9 @@ python3 scripts/check-sync.py out/film.mp4 public/audio/soundtrack.wav
 python3 scripts/forensics.py out/loop.mp4 --loop --json out/qa/loop.json
 ```
 
-`probe.py` covers size, fps, duration, BT.709 tags, audio, loudness, true peak and frozen frames. `--motion` reports stutter frames but does not gate them, so compare the count against 1% of the frames yourself. `check-sync.py` checks audio lag and true peak after decoding, and `forensics.py --loop` checks the loop seam. The gates come from the flags you pass and otherwise from the skill's defaults, not from `evals.json`: `forensics.py`, for example, gates the seam at max(0.4, 1.5x the median step at the ends), while the Ledgerly expectation asks for at most 1.5x the median moving step and under 3.0. Grade against the numbers the expectation states, and compare different skills with the same scripts.
+`probe.py` 覆盖尺寸、fps、时长、BT.709 标记、音频、响度、true peak 与冻结帧。`--motion` 会报告卡顿帧但不做拦截，所以要把数量与总帧数的 1% 自行比较。`check-sync.py` 检查解码后的音频延迟与 true peak，`forensics.py --loop` 检查循环接缝。拦截阈值来自你传入的旗标，其余取技能默认值，而不是来自 `evals.json`：例如 `forensics.py` 把接缝阈值定在 max(0.4, 1.5 倍首尾步幅中位数)，而 Ledgerly 期望项要求至多 1.5 倍运动步幅中位数且低于 3.0。评分要以期望项写明的数字为准，并用同一套脚本比较不同的技能。
+
+
+
+
+
