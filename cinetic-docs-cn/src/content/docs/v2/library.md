@@ -18,7 +18,7 @@ title: "动效素材库：默认词汇表"
 | `camera` | `camera/`、`catalog/camera.ts`、`library-camera` | 当作素材件的摄影机运动：推近、横移、俯冲、视差、焦点转换 | [library-camera.md](/v2/library-camera) |
 | `ui` | `ui/`、`catalog/ui.ts`、`library-ui` | 按上线产品标准设计的界面素材件（层层堆起的通知、卡片扇形、展开的行、漂移到某一行的色板、看板拖拽、任务执行、被回答的提示框、聊天、设置卡片、精心制作的指针），以及每段影片 UI 都要达到的设计基准 | [library-ui.md](/v2/library-ui) |
 | `host` | `hosts/`、`catalog/host.ts`、`library-hosts` | 对影片最常出现的第三方界面的忠实重建（GitHub pull request、GitHub Projects 列、双主题的 VS Code 窗口），以及设计画布应用的外壳 | [library-hosts.md](/v2/library-hosts) |
-| `object` | `objects/`、`catalog/object.ts`、`library-objects` | 物件与标志：会动或被搭建起来的形状、图标、图片与标识 | [library-objects.md](/v2/library-objects) |
+| `object` | `objects/`、`catalog/object.ts`、`library-objects` | 物件与标识：会动或被搭建起来的形状、图标、图片与标识 | [library-objects.md](/v2/library-objects) |
 | `ground` | `grounds/`、`catalog/ground.ts`、`library-grounds` | 经过设计的背景，以及它们如何运动 | [library-grounds.md](/v2/library-grounds) |
 | `design` | `designs/`、`catalog/design.ts`、`library-designs` | 设计预设：以类型化 token 记录的命名外观（色板、底面、字号层级与字重、圆角、阴影、描边、纹理），影片将其铺进自己的 token，每一款都在 `DesignSwatch` 上展示 | [library-designs.md](/v2/library-designs) |
 
@@ -41,8 +41,8 @@ node scripts/frames.mjs library --category type --purpose exit    # a line that 
    `library-ui`、`library-hosts`、`library-objects`、`library-grounds`、`library-designs`），快速浏览可用 `sheet --film library-ui`。由 `new-film.mjs` 创建的项目已注册全部样片带。
 2. **按叙事挑选；素材库是默认选项**。 在 `BEATS.md` 的 Devices 块里，为每个接场、每个文字动作、每个 UI 动作写明背后的素材件（`- join 3: DiveInto into the rota card (carry the subject)`），或写明为何无一合用（`- join 5: hand-built, the receipt tears along its own perforation`）。一件素材凭什么入选，凭的是那一刻叙事需要什么，而不是因为它在样片带里。`frames.mjs check` 会打印影片源码导入了多少已编目素材、每件被放置多少次，一件都没导入时打印 LOOK 行，某件文字或转场素材被放置超过两次时也打印一行。
 3. **改编，不要粘贴**。 每件素材按帧完全确定，并以 props 接收内容、颜色、尺寸与时序：给它这部影片的真实内容（名字、数据、产品自己的界面）、它的色板与它的文字声腔，并按影片时间线 `T` 设定帧位。转场与 UI 素材还接受 `speed`。
-4. **重复的要变化**。 一部影片里同类转场只用一次；一个动作至多出现两次，且第二次要有不同（[devices](/v2/film-grammar#devices)）。
-5. **就地检验**。 素材件放进影片后与其他东西一样受审：它的帧条、接场测试（[film-grammar.md](/v2/film-grammar#the-join-test)）、打磨循环（[taste.md](/v2/taste#5-the-polish-loop)）。
+4. **重复的要变化**。 一部影片里同类转场只用一次；一个动作至多出现两次，且第二次要有不同（[devices](/v2/film-grammar#手法devices)）。
+5. **就地检验**。 素材件放进影片后与其他东西一样受审：它的帧条、接场测试（[film-grammar.md](/v2/film-grammar#接场测试)）、打磨循环（[taste.md](/v2/taste#5-打磨循环)）。
 
 像其他东西一样从工具包导入（`import { DiveInto, RowExpand, TrackedType } from '../../kit';`）。
 
@@ -65,7 +65,7 @@ node scripts/frames.mjs library --category type --purpose exit    # a line that 
 
 ## 按任务挑选
 
-从节拍要做什么出发，而不是从样片带出发。在下表找到任务，再看格子：每格点名几件素材并说明差异；`library --show <Name>` 给出其余信息，`library --strip <Name>` 让它动起来。一部影片里同一格取两件，通常已经多了一件。注意事项说明一件素材的可信程度（"仅在静帧上检验过"、"只对比过一次"、"只在半尺寸下检验过"）：依赖这类素材前，先在影片里以全尺寸渲染它的帧条。竖幅影片见[竖幅画面里](#in-a-vertical-frame#in-a-vertical-frame)，并以影片自身格式渲染帧条。
+从节拍要做什么出发，而不是从样片带出发。在下表找到任务，再看格子：每格点名几件素材并说明差异；`library --show <Name>` 给出其余信息，`library --strip <Name>` 让它动起来。一部影片里同一格取两件，通常已经多了一件。注意事项说明一件素材的可信程度（"仅在静帧上检验过"、"只对比过一次"、"只在半尺寸下检验过"）：依赖这类素材前，先在影片里以全尺寸渲染它的帧条。竖幅影片见[竖幅画面里](#竖幅画面里)，并以影片自身格式渲染帧条。
 
 ### 开场
 
@@ -73,7 +73,7 @@ node scripts/frames.mjs library --category type --purpose exit    # a line that 
 |---|---|
 | 产品 | `PullTilt`（贴近卡片一角，拉远并回旋：把界面当物件）；`DotCaret`（圆点变成搜索框光标：请求发出前的一刻）；`PhoneDrop`（手机带着通知落下：移动产品）；`HandleGather`（用选择手柄圈出一个名字：设计或智能体工具）；`HostType`（在产品切换环绕的同时敲出一句陈述） |
 | 一句陈述 | `InkLine`（随旁白逐词浮现，安静）；`WeightLine`（逐词带字重，有力）；`CornerLine`（一行加框的字，影片论点）；`CaretFollow`（唯一那条提示框，巨大地敲出）；`GiantTruck`（切镜后一条巨字已在掠过） |
-| 一件物件 | `WireTetra`（抽象：近黑底上一个想法成形）；`MarkDolly`（标志作为实体的极近景，拉远）；`BlobMerge`（两团软性 blob 合而为一：圆形标志）；`CubeSplit`（立方体裂成像素标志：方块、数据）；`SquareTunnel`（从画面上的正方形扎进纵深） |
+| 一件物件 | `WireTetra`（抽象：近黑底上一个想法成形）；`MarkDolly`（标识作为实体的极近景，拉远）；`BlobMerge`（两团软性 blob 合而为一：圆形标识）；`CubeSplit`（立方体裂成像素标识：方块、数据）；`SquareTunnel`（从画面上的正方形扎进纵深） |
 | 一张图片 | `TilePop`（多图同现，双色转彩色）；`BentoFly`（切镜时瓦片刹车排成 bento 网格）；`PhotoPlate`（一张照片即世界，其上勾出轮廓线）；`SplitWord`（文字绕图拆分）；`RackFocus`（图片模糊而来，骤然清晰） |
 
 ### 必须立住的陈述
@@ -98,7 +98,7 @@ node scripts/frames.mjs library --category type --purpose exit    # a line that 
 
 ### 接场：按它携带的东西
 
-接场类别见 [film-grammar.md](/v2/film-grammar#joins)；每件转场素材的 `use` 都以它携带什么开头。
+接场类别见 [film-grammar.md](/v2/film-grammar#接场)；每件转场素材的 `use` 都以它携带什么开头。
 
 | 携带物 | 素材 |
 |---|---|
@@ -129,7 +129,7 @@ node scripts/frames.mjs library --category type --purpose exit    # a line that 
 | 任务 | 素材 |
 |---|---|
 | 一句话带出的集成 | `HubPill`（文字追加进胶囊，每件工具一枚 tile）；`ChipRoll`（句中的芯片在各工具间滚动） |
-| 一整套工具 | `GhostFill`（幽灵槽位围绕一个标志取得颜色）；`OrbitRing`（tile 沿椭圆环绕产品）；`SpiralFan`（卡片从一物沿螺旋扇出）；`DepthField`（带纵深的芯片向中心围拢）；`PillBurst`（工具太多，然后全部坠落：问题节拍） |
+| 一整套工具 | `GhostFill`（幽灵槽位围绕一个标识取得颜色）；`OrbitRing`（tile 沿椭圆环绕产品）；`SpiralFan`（卡片从一物沿螺旋扇出）；`DepthField`（带纵深的芯片向中心围拢）；`PillBurst`（工具太多，然后全部坠落：问题节拍） |
 | 它们的真实界面 | `GitHubPullRequest`、`GitHubIssueColumn`、`GitHubIssueCard`、`VSCodeWindow`、`VSCodeNotice`（忠实重建）；产品自己的画布用 `CanvasChrome` 配 `DotCanvas` |
 
 ### 一个数字
@@ -138,20 +138,20 @@ node scripts/frames.mjs library --category type --purpose exit    # a line that 
 
 ### 图片
 
-只在影片里真的有图片时用：用户自己的，或产品内容，且过了[图片基准](/v2/motion-imagery#house-rules)。以下没有一件能把库存照片变成底面。
+只在影片里真的有图片时用：用户自己的，或产品内容，且过了[图片基准](/v2/motion-imagery#通用守则)。以下没有一件能把库存照片变成底面。
 
 | 任务 | 素材 |
 |---|---|
 | 多图同现 | `TilePop`（瓦片逐一弹出，再一条缎带）；`BentoFly`（切镜时瓦片刹车排成网格）；`BlockPrint`（拼贴自己印出来，从粉彩色块到照片）；`DiagonalStream`（一个词背后的两条卡片带）；`CurlRing`（一行图片卷成旋转圆环） |
-| 单图处理 | `PhotoPlate`（满幅出血，勾轮廓线，重新调色）；`SliceShift`（切成条带并下滑错位）；`GradeResolve`（逐格渐变映射：产品在读图）；`PixelatePortrait`（碎成像素标志）；`RackFocus`（由糊转锐） |
+| 单图处理 | `PhotoPlate`（满幅出血，勾轮廓线，重新调色）；`SliceShift`（切成条带并下滑错位）；`GradeResolve`（逐格渐变映射：产品在读图）；`PixelatePortrait`（碎成像素标识）；`RackFocus`（由糊转锐） |
 | 一个产品多处出现或持续运转 | `BackdropSwap`（驻留的手机，世界在其背后切换）；`FourUp`（四块面板各放各的循环）；`RowTrack`（摄影机横移跟拍一排作品） |
 
 ### 物件与 3D 实体
 
 | 任务 | 素材 |
 |---|---|
-| 实体 | `MarkDolly`（标志作为挤出实体，拉远）；`WireTetra`（线框四面体被玻璃填满）；`CubeSplit`（等距立方体裂成像素标志）；`Cursor3D`（挤出的光标）；`PullTilt`（平面卡片在透视中转身） |
-| 会搭建的平面物件 | `DotRing`（圆点飞成一个环：一次连接达成）；`BlobMerge`（blob 融合成标志）；`CellStack`（方块堆成 loader）；`DotWave`（一个点展开成电平表） |
+| 实体 | `MarkDolly`（标识作为挤出实体，拉远）；`WireTetra`（线框四面体被玻璃填满）；`CubeSplit`（等距立方体裂成像素标识）；`Cursor3D`（挤出的光标）；`PullTilt`（平面卡片在透视中转身） |
+| 会搭建的平面物件 | `DotRing`（圆点飞成一个环：一次连接达成）；`BlobMerge`（blob 融合成标识）；`CellStack`（方块堆成 loader）；`DotWave`（一个点展开成电平表） |
 | 环绕中心悬挂之物 | `OrbitRing`（一圈椭圆上的 tile，前后都有）；`CardDrift`（卡片在不同深度向外漂移，安静）；`DepthField`（芯片到来、漂移，随一次推送飞出）；`SpiralFan`（一副卡牌在旋转螺旋上扇开） |
 
 ### 摄影机运动
@@ -159,7 +159,7 @@ node scripts/frames.mjs library --category type --purpose exit    # a line that 
 | 运动 | 素材 |
 |---|---|
 | 推近 | `DiveInto`（转场：扎进物件）；`CaretCam`（切进输入条，跟随光标）；`RackFocus`（缓慢推近下模糊的到访骤然变锐）；`LensBulge`（透过一枚镜头看整个段落） |
-| 拉远 | `PullReveal`（一次硬拉露出全貌）；`PullTilt`（拉远并绕卡片回旋）；`MarkDolly`（离开实体标志）；`PlanetPull`（网格地板拉成一颗行星）；`FractalPull`（一个网格拉成一片无数个） |
+| 拉远 | `PullReveal`（一次硬拉露出全貌）；`PullTilt`（拉远并绕卡片回旋）；`MarkDolly`（离开实体标识）；`PlanetPull`（网格地板拉成一颗行星）；`FractalPull`（一个网格拉成一片无数个） |
 | 横移 | `RowTrack`（沿一行侧移，逐渐减速）；`TiltScroll`（一页倾斜的页面滚过）；`GiantTruck`（沿一条巨字横移）；`CaretFollow`（锁定巨型提示框的光标） |
 | 进入一处 | `FloorTilt`（地面倾斜成俯视的地板）；`IsoFloor`（海报色场倾斜成等距视角）；`ExposureRamp`（暗的世界转成亮的世界） |
 
@@ -195,15 +195,15 @@ node scripts/frames.mjs library --category type --purpose exit    # a line that 
 
 ### 奇观
 
-那些永远做不成幻灯片的镜头（[film-grammar.md](/v2/film-grammar#spectacle)），从影片一路携带的母题上启动：`SquareTunnel`（从一个正方形扎进层层纵深）；`PlanetPull`（强色天空下地板长成行星）；`SpiralFan`（产品触及的一切沿螺旋迸出）；`CurlRing`（图片卷成一个向内坍缩的环）；`DotDive`（一个字母变成摄影机穿行的点阵场）。
+那些永远做不成幻灯片的镜头（[film-grammar.md](/v2/film-grammar#奇观)），从影片一路携带的母题上启动：`SquareTunnel`（从一个正方形扎进层层纵深）；`PlanetPull`（强色天空下地板长成行星）；`SpiralFan`（产品触及的一切沿螺旋迸出）；`CurlRing`（图片卷成一个向内坍缩的环）；`DotDive`（一个字母变成摄影机穿行的点阵场）。
 
 ### 片尾字标
 
 | 收在 | 素材 |
 |---|---|
-| 标志之后是名字 | `LockupType`（默认项：名字逐字母落在标志旁）；`TumbleLockup`（彩色应用 tile，字母翻滚：消费级应用）；`ConstructType`（名字敲进一个带手柄的方框：工具类） |
-| 一个被搭出来的标志 | `MarkCondense`（从蓝图里凝聚）；`PixelMark`（方块试错拼装）；`CubeSplit`（从一个立方体）；`BlobMerge`（从两团 blob）；`MarkDolly`（离开实体） |
-| 一片携带的色场或图片 | `PlateSqueeze`（品牌色场压进图标底板）；`PixelatePortrait`（一张照片变成像素标志）；`PixelIris`（一圈像素落到字标上）；`PlanetRim`（名字下方升起一道行星边弧） |
+| 标识之后是名字 | `LockupType`（默认项：名字逐字母落在标识旁）；`TumbleLockup`（彩色应用 tile，字母翻滚：消费级应用）；`ConstructType`（名字敲进一个带手柄的方框：工具类） |
+| 一个被搭出来的标识 | `MarkCondense`（从蓝图里凝聚）；`PixelMark`（方块试错拼装）；`CubeSplit`（从一个立方体）；`BlobMerge`（从两团 blob）；`MarkDolly`（离开实体） |
+| 一片携带的色场或图片 | `PlateSqueeze`（品牌色场压进图标底板）；`PixelatePortrait`（一张照片变成像素标识）；`PixelIris`（一圈像素落到字标上）；`PlanetRim`（名字下方升起一道行星边弧） |
 
 ### 跨类别的近邻
 

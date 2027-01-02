@@ -14,20 +14,20 @@ title: "素材库：宿主界面"
 
 | 素材 | 用途 | 时长 | 外观 | 何时用它 |
 |---|---|---|---|---|
-| [GitHubIssueColumn](#githubissuecolumn-githubissuecard#githubissuecolumn-githubissuecard) | build | 30 f | GitHub Projects 的状态列：卡片升起进入，可以取走一张，下面的卡片合拢空缺 | 工作在 GitHub 上被跟踪：issue 到来，一张被拾起 |
-| [GitHubIssueCard](#githubissuecolumn-githubissuecard#githubissuecolumn-githubissuecard) | build | 6 f | 一张 GitHub Projects 卡片（状态图形、仓库与编号、标题、标签、指派人），可以抬起并骑上指针 | 一张被带出所在列的卡片 |
-| [GitHubPullRequest](#githubpullrequest#githubpullrequest) | build | 120 f | GitHub 画出的 pull request Conversation 页：检查逐个跑完，merge 按钮把它染紫 | 代码被评审、检查并合并 |
-| [VSCodeWindow](#vscodewindow-vscodenotice#vscodewindow-vscodenotice) | build | 60 f | 今天的 VS Code 窗口，Dark Modern 或 Light Modern，代码逐行写出并高亮 | 代码在编辑器里被写出或被阅读 |
-| [VSCodeNotice](#vscodewindow-vscodenotice#vscodewindow-vscodenotice) | enter | 10 f | VS Code 的通知浮窗，装产品的消息，带来源与按钮 | 产品在编辑器里说话 |
-| [CanvasChrome](#canvaschrome-dotcanvas#canvaschrome-dotcanvas) | idle | 60 f | 设计画布应用的固定浮动外壳（文件胶囊、成员、工具栏、缩放），盖在移动的画布上 | 产品自己的画布：设计工具、白板、编辑器 |
-| [DotCanvas](#canvaschrome-dotcanvas#canvaschrome-dotcanvas) | idle | 60 f | 设计画布的点阵网格，随镜头在外壳下方移动 | 设计画布场景的底面 |
+| [GitHubIssueColumn](#githubissuecolumn-githubissuecard) | build | 30 f | GitHub Projects 的状态列：卡片升起进入，可以取走一张，下面的卡片合拢空缺 | 工作在 GitHub 上被跟踪：issue 到来，一张被拾起 |
+| [GitHubIssueCard](#githubissuecolumn-githubissuecard) | build | 6 f | 一张 GitHub Projects 卡片（状态图形、仓库与编号、标题、标签、指派人），可以抬起并骑上指针 | 一张被带出所在列的卡片 |
+| [GitHubPullRequest](#githubpullrequest) | build | 120 f | GitHub 画出的 pull request Conversation 页：检查逐个跑完，merge 按钮把它染紫 | 代码被评审、检查并合并 |
+| [VSCodeWindow](#vscodewindow-vscodenotice) | build | 60 f | 今天的 VS Code 窗口，Dark Modern 或 Light Modern，代码逐行写出并高亮 | 代码在编辑器里被写出或被阅读 |
+| [VSCodeNotice](#vscodewindow-vscodenotice) | enter | 10 f | VS Code 的通知浮窗，装产品的消息，带来源与按钮 | 产品在编辑器里说话 |
+| [CanvasChrome](#canvaschrome-dotcanvas) | idle | 60 f | 设计画布应用的固定浮动外壳（文件胶囊、成员、工具栏、缩放），盖在移动的画布上 | 产品自己的画布：设计工具、白板、编辑器 |
+| [DotCanvas](#canvaschrome-dotcanvas) | idle | 60 f | 设计画布的点阵网格，随镜头在外壳下方移动 | 设计画布场景的底面 |
 
 <!-- /library:pieces -->
 
 ## 它们怎么搭建
 
 - **宿主的外壳仍是宿主的**。布局、间距、颜色、图标与措辞都跟真实产品当前的界面走（GitHub 的 Primer 浅色配色，VS Code 的 Dark Modern 与 Light Modern 主题及其语法配色和彩色括号对）。内容经 props 改，外壳不改。GitHub 与 VS Code 用系统字体（Segoe UI、San Francisco）画 UI：以 `HOST_FONT`（Inter）顶替，代码用 `HOST_MONO`（Geist Mono）。
-- **宿主的像素，放大来画**。每块界面按真实产品自己的像素尺寸排布（GitHub 的 14 px 正文，VS Code 的 13 px UI 与 14 px 编辑器字体），再按 `scale` 倍画出（默认 2：960 px 宽的页面占满 1920 px），比例保持真实。scale 2 下正文字号在屏幕上是 28 px：对重要的部分把镜头推近 1.1-1.4x，让观众读到的字达到 30 px 以上（[cards-ui.md](/v2/motion-cards-ui#house-rules)）。
+- **宿主的像素，放大来画**。每块界面按真实产品自己的像素尺寸排布（GitHub 的 14 px 正文，VS Code 的 13 px UI 与 14 px 编辑器字体），再按 `scale` 倍画出（默认 2：960 px 宽的页面占满 1920 px），比例保持真实。scale 2 下正文字号在屏幕上是 28 px：对重要的部分把镜头推近 1.1-1.4x，让观众读到的字达到 30 px 以上（[cards-ui.md](/v2/motion-cards-ui#通用守则)）。
 - **影片的内容就是产品的**。仓库、标题、人物、标签、文件、代码行、检查：听着真实、具体，每行都不同。产品自己的标识可以放在宿主允许的位置（VS Code 里的一个扩展、检查行里的一个 bot 或应用、卡片上的一件附件），绝不伪装成宿主的功能。
 - **标识**：每件素材用 `<Brand>`（`github`、`vscode`）画出宿主的真实标识；影片用到该素材时 `sfx.mjs credits` 会把它们列出。
 - 一切逐帧确定；时间用影片帧（传 `T` 值）。

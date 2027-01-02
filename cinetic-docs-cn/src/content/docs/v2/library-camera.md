@@ -5,9 +5,9 @@ title: "素材库：摄影机运动"
 # 素材库：摄影机运动
 
 **用途**： 移动镜头：推近、拉远、横移，或进入一处。优先考虑 `PullReveal`（某物身在何处）、`RackFocus`（接下来要读的东西）、`RowTrack`（一行当作一个整体）、`PullTilt`（表面当作物件）与 `FloorTilt`（陈述变成场所）。不在本册：扎进物件（`DiveInto` 是[转场](/v2/library-turns)）、沿巨字横移（`GiantTruck` 在 [type](/v2/library-type)）、透过镜头看段落（`LensBulge` 在 [fx](/v2/library-fx)）。别处的近邻：`CaretCam` 与 `CaretFollow`（type）、`FloorTilt` 与 `IsoFloor`（ground）、`DepthField` 与 `CardDrift` 及 `OrbitRing`（object）、`PlanetPull` 与 `PlanetRim`（ground）、`RackFocus` 与 `BackdropFocus`（fx）相邻；见
-[library.md](/v2/library#near-neighbours-across-categories)。
+[library.md](/v2/library#跨类别的近邻)。
 
-以成品素材呈现的摄影机运动：推近、横移、俯冲、层间视差、焦点转换。每件都包住它所移动的场景，接受 `at`、`dur` 或 `speed` 以及各项距离作为 props；它从 `useVideoConfig()` 读画幅尺寸。每件素材住在 `src/kit/library/camera/`（一件一文件，以它命名），目录条目在 `src/kit/library/catalog/camera.ts`（`category: 'camera'`），并在 `library-camera` 样片带里占一个 segment（`src/films/library/ReelCamera.tsx`）；`frames.mjs library --category camera` 会列出它们。新增素材按 [library.md](/v2/library#how-to-add-a-piece) 的清单来；下面两张表由目录生成。
+以成品素材呈现的摄影机运动：推近、横移、俯冲、层间视差、焦点转换。每件都包住它所移动的场景，接受 `at`、`dur` 或 `speed` 以及各项距离作为 props；它从 `useVideoConfig()` 读画幅尺寸。每件素材住在 `src/kit/library/camera/`（一件一文件，以它命名），目录条目在 `src/kit/library/catalog/camera.ts`（`category: 'camera'`），并在 `library-camera` 样片带里占一个 segment（`src/films/library/ReelCamera.tsx`）；`frames.mjs library --category camera` 会列出它们。新增素材按 [library.md](/v2/library#如何新增素材) 的清单来；下面两张表由目录生成。
 
 ## 一览
 
@@ -15,17 +15,17 @@ title: "素材库：摄影机运动"
 
 | 素材 | 用途 | 时长 | 外观 | 何时用它 |
 |---|---|---|---|---|
-| [CaretCam](#caretcam#caretcam) | enter, emphasis | 80 f | 一条提示框在小输入条里逐字敲出，视角切入输入条，同样的字以巨大字号敲出，摄影机跟随光标，每敲一词跳一下，然后切回 | 影片中唯一那条需要逐词读出的提示框：产品要回答的那个请求 |
-| [PullReveal](#pullreveal#pullreveal) | enter, join | 4 f | 从某物的近景硬拉远到它的全貌，唯一那帧快帧带模糊，然后继续缓缓后退 | 展示某物身在何处：信息流里的一张卡、对话串里的一条消息、桌面上的一扇窗口 |
-| [DepthField](#depthfield#depthfield) | enter, exit, idle | 20 f | 一片不同深度的芯片场：它们从画外以大尺寸到来、按各自速度缩入位置，随后彼此漂开，一次推送时飞出画面边缘 | 产品连接的诸多事物（团队、工具、来源）围拢向一个中心，又离开它 |
-| [FloorTilt](#floortilt#floortilt) | build, join | 13 f | 一行字所坐的平坦地面倾斜成俯视并旋转的地板，那行字躺在上面，后续物件落在上面 | 把陈述变成场所：后续物件所立足的地板 |
-| [PullTilt](#pulltilt#pulltilt) | enter, idle | 11 f | 从贴近卡片一角开始，摄影机拉远并绕它回旋，卡片在透视中转开、露出页脚，然后继续漂移后退 | 把一个产品表面当作物件来介绍：撰写器、窗口、对话框 |
-| [RackFocus](#rackfocus#rackfocus) | enter, emphasis | 8 f | 镜头找到它的主体：缓慢推近下画面模糊到来、骤然变锐，或画面短暂变软后重新对焦 | 观众接下来要读的屏幕或图片的到访；一次状态变化 |
-| [ExposureRamp](#exposureramp#exposureramp) | join | 32 f | 不切镜，整个世界一起从石墨色变亮到柔白，同时摄影机保持移动；发光之物保持自己的颜色 | 从一个世界的暗部走到同一世界的亮部（夜景棚变成日景棚） |
-| [TiltScroll](#tiltscroll#tiltscroll) | idle, exit | 60 f | 在暗底上略微 3D 转动的一页长页像海报掠过镜头般稳定上滚，随后带着纵向拖影冲进剪辑点 | 顺带展示产品做出的整个站点或文档 |
-| [RowTrack](#rowtrack#rowtrack) | idle, build | 100 f | 摄影机以恒定高度沿一排槽位、卡片或年份侧移，稳定减速，让每一个轮流走到中心 | 属于彼此的一排事物（托盘、时间线、货架）作为一个长条整体呈现，而不是靠切镜 |
-| [PlanetPull](#planetpull#planetpull) | join, exit | 18 f | 一片深色网格地板拉远成一颗网格行星的顶部：四角张开露出强烈的天空，受亮的边弧沉成低地平线 | 从近景的抽象地板到宏大的世界；给卡片或一行字一个可以升起的地平线 |
-| [FractalPull](#fractalpull#fractalpull) | build, exit | 46 f | 一片逐行扫描的小网格向外复制，先是一个十字，然后是一片场，同时摄影机不停拉远，直到画面成为一片逐行闪烁的细密场 | 一个进程变成许多：规模化、并行工作、一支舰队 |
+| [CaretCam](#caretcam) | enter, emphasis | 80 f | 一条提示框在小输入条里逐字敲出，视角切入输入条，同样的字以巨大字号敲出，摄影机跟随光标，每敲一词跳一下，然后切回 | 影片中唯一那条需要逐词读出的提示框：产品要回答的那个请求 |
+| [PullReveal](#pullreveal) | enter, join | 4 f | 从某物的近景硬拉远到它的全貌，唯一那帧快帧带模糊，然后继续缓缓后退 | 展示某物身在何处：信息流里的一张卡、对话串里的一条消息、桌面上的一扇窗口 |
+| [DepthField](#depthfield) | enter, exit, idle | 20 f | 一片不同深度的芯片场：它们从画外以大尺寸到来、按各自速度缩入位置，随后彼此漂开，一次推送时飞出画面边缘 | 产品连接的诸多事物（团队、工具、来源）围拢向一个中心，又离开它 |
+| [FloorTilt](#floortilt) | build, join | 13 f | 一行字所坐的平坦地面倾斜成俯视并旋转的地板，那行字躺在上面，后续物件落在上面 | 把陈述变成场所：后续物件所立足的地板 |
+| [PullTilt](#pulltilt) | enter, idle | 11 f | 从贴近卡片一角开始，摄影机拉远并绕它回旋，卡片在透视中转开、露出页脚，然后继续漂移后退 | 把一个产品表面当作物件来介绍：撰写器、窗口、对话框 |
+| [RackFocus](#rackfocus) | enter, emphasis | 8 f | 镜头找到它的主体：缓慢推近下画面模糊到来、骤然变锐，或画面短暂变软后重新对焦 | 观众接下来要读的屏幕或图片的到访；一次状态变化 |
+| [ExposureRamp](#exposureramp) | join | 32 f | 不切镜，整个世界一起从石墨色变亮到柔白，同时摄影机保持移动；发光之物保持自己的颜色 | 从一个世界的暗部走到同一世界的亮部（夜景棚变成日景棚） |
+| [TiltScroll](#tiltscroll) | idle, exit | 60 f | 在暗底上略微 3D 转动的一页长页像海报掠过镜头般稳定上滚，随后带着纵向拖影冲进剪辑点 | 顺带展示产品做出的整个站点或文档 |
+| [RowTrack](#rowtrack) | idle, build | 100 f | 摄影机以恒定高度沿一排槽位、卡片或年份侧移，稳定减速，让每一个轮流走到中心 | 属于彼此的一排事物（托盘、时间线、货架）作为一个长条整体呈现，而不是靠切镜 |
+| [PlanetPull](#planetpull) | join, exit | 18 f | 一片深色网格地板拉远成一颗网格行星的顶部：四角张开露出强烈的天空，受亮的边弧沉成低地平线 | 从近景的抽象地板到宏大的世界；给卡片或一行字一个可以升起的地平线 |
+| [FractalPull](#fractalpull) | build, exit | 46 f | 一片逐行扫描的小网格向外复制，先是一个十字，然后是一片场，同时摄影机不停拉远，直到画面成为一片逐行闪烁的细密场 | 一个进程变成许多：规模化、并行工作、一支舰队 |
 
 <!-- /library:pieces -->
 

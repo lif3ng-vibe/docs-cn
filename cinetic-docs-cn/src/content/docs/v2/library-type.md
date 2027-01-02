@@ -4,7 +4,7 @@ title: "素材库：文字"
 
 # 素材库：文字
 
-**用途**： 把文字变成事件：一句陈述落地、一行字到来、离开、原地变化或被标记、以文字承载图片。优先取用 `RiseLine`（干净的默认项）、`InkLine`（随旁白逐词说出的一行字）、`WeightLine`（有力的陈述）、`MarkPhrase`（标记一个短语）与 `CutAway`（把一行字拆开）。不在本册：盖满全帧的接场（[turns](/v2/library-turns)）、在产品里敲字的界面（[ui](/v2/library-ui) 里的 `PromptAnswer`、`ChatThread`）、字标与组合字标（[objects](/v2/library-objects)）。别处的近邻：`CaretFollow` 与 `CaretCam`（camera）相邻，`TrackedType` 与 `TrackOverlay`（fx）相邻，`DotWord` 与 `DotScreen`（fx）相邻，`PushApart` 与 `DotIris`（turn）相邻，`InlineChip` 与 `ChipBloom`（turn）及 `SlotSwap`（object）相邻，`PartStack` 与 `DealtStack`（object）相邻，`CornerLine` 与 `CornerHunt`（fx）相邻，`BlockOut` 与 `StampHop`（turn）相邻；何时用哪件见 [library.md](/v2/library#near-neighbours-across-categories)，按任务挑选见 [library.md](/v2/library#pick-by-job)。
+**用途**： 把文字变成事件：一句陈述落地、一行字到来、离开、原地变化或被标记、以文字承载图片。优先取用 `RiseLine`（干净的默认项）、`InkLine`（随旁白逐词说出的一行字）、`WeightLine`（有力的陈述）、`MarkPhrase`（标记一个短语）与 `CutAway`（把一行字拆开）。不在本册：盖满全帧的接场（[turns](/v2/library-turns)）、在产品里敲字的界面（[ui](/v2/library-ui) 里的 `PromptAnswer`、`ChatThread`）、字标与组合字标（[objects](/v2/library-objects)）。别处的近邻：`CaretFollow` 与 `CaretCam`（camera）相邻，`TrackedType` 与 `TrackOverlay`（fx）相邻，`DotWord` 与 `DotScreen`（fx）相邻，`PushApart` 与 `DotIris`（turn）相邻，`InlineChip` 与 `ChipBloom`（turn）及 `SlotSwap`（object）相邻，`PartStack` 与 `DealtStack`（object）相邻，`CornerLine` 与 `CornerHunt`（fx）相邻，`BlockOut` 与 `StampHop`（turn）相邻；何时用哪件见 [library.md](/v2/library#跨类别的近邻)，按任务挑选见 [library.md](/v2/library#按任务挑选)。
 
 一组成品动画，把文字变成事件：落得有分量的一行行字、带质感或处理手法的文字、俏皮的字母、敲进产品里的一句陈述，以及干净的退场。像其他东西一样从工具包导入（`import { WeightLine, BarStack, LightWord } from '../../kit';`）。样片带 `library-type` 播放每一件素材，名字标在画面角落；`frames.mjs library --category type` 会列出它们。
 
@@ -18,49 +18,49 @@ title: "素材库：文字"
 
 | 素材 | 用途 | 时长 | 外观 | 何时用它 |
 |---|---|---|---|---|
-| [WeightLine](#weightline#weightline) | enter, emphasis | 40 f | 词一次一两个带着分量落地：巨大、模糊而温暖，在整行重新居中的同时收落到字号 | 一句踩着节拍逐词说出的陈述；可选地把一个词压在一块色块上 |
-| [BarStack](#barstack#barstack) | enter, exit | 25 f | 三行大字错峰滑入，一条实色条在一行背后擦入，那行字便在色条上读作反白，随后各行缓缓漂开 | 一句三行的短主张，其中一个词要强调 |
-| [ScaleJump](#scalejump#scalejump) | enter, emphasis | 30 f | 一个词巨大、被画幅裁切，持续推近；硬切到中间尺寸，再切到行尺寸，行的其余部分逐词加入 | 尺寸即含义：一个词应当先于它的句子砸中 |
-| [BlockOut](#blockout#blockout) | exit, join | 14 f | 一行字被一个等宽的实色块取代，色块长大盖满画幅，或向右干脆合拢 | 一次退场，同时是切进封面色镜头的一次转场 |
-| [RiseLine](#riseline#riseline) | enter, exit | 20 f | 每个词从自己的基线遮罩后升起；一个词可原地滚动换成另一个；离开时遮罩合拢 | 一行字干净的默认进场；原地换词；干净的退场 |
-| [MarkPhrase](#markphrase#markphrase) | emphasis | 14 f | 一片平的高亮在短语背后扫过（扫过之处文字转成它的墨色），或一条下划线在短语下方画出 | 已经在画面上的一行字，需要标记其中一个短语 |
-| [BlurSweep](#blursweep#blursweep) | enter | 45 f | 一行字从左到右对焦，每个字母在一道柔软前缘里从重模糊变锐 | 一条讯息、一句引文、一行应当读起来像口说的话 |
-| [RollType](#rolltype#rolltype) | enter, emphasis | 30 f | 一行字以不均匀的节奏原地敲出，随后末位数字像计数器一样整步滚动，带着一道短划落定 | 一个年份变成下一年、一个版本、一个计数 |
-| [TrackedType](#trackedtype#trackedtype) | enter, idle | 40 f | 一个词弯在浅浅的波峰上，每个字母在转动的描边框里带着实时坐标，字母之间有带箭头的虚线环绕 | 叠在文字上的运动跟踪：技术感、分析感的声腔 |
-| [LightWord](#lightword#lightword) | enter, emphasis | 60 f | 一面鼓起的彩灯墙拉远，中央的标签正在解码，随后彩灯逐列退去、变成白灯 | 一个年份、一个数字或一个短词，只一次，响亮 |
-| [TileWord](#tileword#tileword) | enter, emphasis | 30 f | 一个巨字在倾斜平面上由描边格子组成的格阵中搭出来，随后硬切成平面，每格带一枚圆点 | 论证的转折，满幅呈现，一两个短词 |
-| [DotWord](#dotword#dotword) | enter | 20 f | 一个点阵字逐字母敲出，圆点是柔和的方形 LED；故障帧把点行横向滑移 | 一个短词，数字化、信号般的声腔 |
-| [DotDive](#dotdive#dotdive) | join, exit | 34 f | 一个素字母切成点阵，朝镜头长大，变成一片摄影机穿行的纵深点场 | 以一个字母作为进入下一个镜头的通道 |
-| [HostType](#hosttype#hosttype) | build, enter | 60 f | 一句陈述敲进提示输入框，周围的产品每隔几帧以硬切变换 | 一句陈述同时就是产品在运转，横跨多个宿主 |
-| [DropWord](#dropword#dropword) | enter, exit | 40 f | 粗壮的小写字母逐个坠落，压扁、弹跳，周围有小角色蹦出驻留；随后字母四散 | 一个俏皮的品牌词，自带角色 |
-| [ArcToss](#arctoss#arctoss) | enter, exit | 20 f | 一个词被抛进来：字母沿弧线在一阵快波中落下，像一条缎带展开就位，随后轻轻回落 | 一个应当轻巧到场的词，一个标题 |
-| [PushApart](#pushapart#pushapart) | exit, join | 28 f | 一行短句中的空隙被撑开，一枚圆点在其中长大，随后切到完整的物件，两半滑出 | 一行字让位于产品的图标、角色或设备 |
-| [InkLine](#inkline#inkline) | enter, build | 45 f | 一行居中的字逐词搭建：每个词以一层淡色切入（灰色、色相路径、暖光），整行重新居中时上墨，动作大多落在词到场的那一帧 | 旁白行：随声音或节拍逐词说出的一句陈述 |
-| [ScrambleType](#scrambletype#scrambletype) | enter, emphasis | 20 f | 错误字形每隔几帧变换，逐字母锁定成真正的词，可选地框在角括号里并滚动到下一个词 | 一个被计算、解码或选出的词：一个状态、一个标签、一个步骤名 |
-| [FaceCycle](#facecycle#facecycle) | enter, emphasis | 30 f | 字幕的每个新词先以像素字体到场，切成粗斜体，再落进无衬线体；一个词可以翻回斜体 | 图片或产品旁一句俏皮创客声腔的字幕 |
-| [CornerLine](#cornerline#cornerline) | enter, build | 40 f | 一行字逐词搭建，四个小角标随行变宽向外跳出；角标以成对短划到场，收拢成方块 | 一句加框的陈述：一句标语、一个定义、影片点题的那行字 |
-| [CutAway](#cutaway#cutaway) | exit | 4 f | 一行驻留的字以剪切失去整词，从尾部（重新居中）或从开头（其余保持原位），每一两帧一步 | 把一行字拆开，好让下一个短语占住它的位置 |
-| [GradientPass](#gradientpass#gradientpass) | enter, emphasis | 60 f | 一道被裁进字形的颜色渐变沿一行字走过：字母在琥珀色的柔和前缘出现，经过橙色到砖红，再在更慢的前缘之后落定为墨色 | 一句收尾的话或一个标题，说出口时应当像被照亮 |
-| [TypeHead](#typehead#typehead) | enter | 30 f | 一行字逐字母敲出，最新的字母（或正在敲的词）是强调色、随后冷却成墨色，一道彩色头部随光标推进 | 正在敲出的查询、名字或标题，在产品外或产品内 |
-| [CaretFollow](#caretfollow#caretfollow) | enter | 60 f | 光标闪烁两次后，一条提示以巨大字号敲出，放得下时保持居中；随后摄影机改为锁定光标，以短促拖影跳步跟随，行的开头离开画幅 | 一部影片点题的那条提示或那个问题，巨大地说出 |
-| [InlineChip](#inlinechip#inlinechip) | emphasis | 30 f | 一枚圆角图片在句子里从一条细缝展开到自己的宽度，把词向两侧推开；图片每隔几帧切换，还能长大 | 一句点名值得一看之物的陈述：那些照片、那个产品、那些人 |
-| [EchoStack](#echostack#echostack) | emphasis, exit | 40 f | 一个词重复成一叠完整而更暗的回声（上下各一行，两侧各滑出一份拷贝）；旁边蹦出标签；随后回声清散，完整的词以剪切逐步逼近，直到一个字母的碎片充满画幅 | 一个表示增长或数量的词，只说一次且响亮，引入下一个场景 |
-| [TagSlap](#tagslap#tagslap) | emphasis | 40 f | 小而倾斜的标签牌一张接一张拍到一个大词上，每张在三帧内从中心展开 | 一件事物的多个属性（一间工作室做什么、一个产品干什么）贴在它身上 |
-| [GatherLine](#gatherline#gatherline) | enter | 30 f | 一行字的词或字母散落画幅各处缓缓漂移，然后在单独一帧上、或以一次短促滑移聚成一行排定的字 | 一行字聚拢成形：整理、收集、把散乱的想法归一 |
-| [LightStreak](#lightstreak#lightstreak) | enter, exit | 8 f | 一条字幕从一道水平光痕中诞生：细光痕线、词被横向拖出重影、随后变锐；又死回光痕里去 | 素材画面或暗场景上的一条字幕，应当有广播感或追忆感 |
-| [ClipExit](#clipexit#clipexit) | exit, join | 8 f | 一件物件横穿一行驻留的字，字母在它的前缘处被裁掉，整行字消失在它背后 | 一行字把画幅交给产品：它的图标、一个窗口、一张故事将扎进的卡片 |
-| [SplitWord](#splitword#splitword) | enter, emphasis | 12 f | 一个大词绕着一幅图片拆成两半：两半从图片背后滑出，内侧字母收进它的边缘之下，图片同时拖影并切换 | 主语是一幅图片的词：地点、人物、正在展示的作品 |
-| [HingeWord](#hingeword#hingeword) | enter, emphasis | 10 f | 一个词从平躺在自己的基线上翻起，上升并加深为墨色；换词时它退回灰色、向后翻倒，下一个词翻起 | 图片或设备旁槽位里的一个词，变换两三次 |
-| [StepWhip](#stepwhip#stepwhip) | enter | 30 f | 每个词在自己的槽位内切入，右移并被裁切，然后在 12 fps 的时钟上以逐半的步子向左跳，直到落定；没有词被画离自己的位置，整行从不重新居中，字距轻轻呼吸 | 一句分短语说出的短行的手作、步进声腔 |
-| [PartStack](#partstack#partstack) | emphasis | 24 f | 一行驻留的字里两个词分开让出槽位，小图片一张接一张切入其中，松散地交叠成一簇 | 一行关于应当被看见的人、地或物的字：图片在句子内部到场 |
-| [SlideOff](#slideoff#slideoff) | exit | 10 f | 一行驻留的字侧向滑出，越走越快、拖影越重，在运动中被剪切；两行字可以剪切开 | 退进一个以同样方式开始运动的镜头 |
-| [EatSquares](#eatsquares#eatsquares) | exit, join | 18 f | 一个名字从左侧被吃掉，一帧一个字形，一列实心方块在其位置上长大，每颗从一粒微点开始，直到只剩方块 | 一个变成标识的名字，或一片方块组成的网格 |
-| [OutlineFill](#outlinefill#outlinefill) | enter | 90 f | 一个标题先以细双重轮廓被写出来（画在字母外侧，绝不是字体的内部轮廓），再逐字形以手写速度推进，然后从左到右填色，每个字形从模糊中绽放、轮廓淡去 | 一个标题或一个名字，落定之前应当像被画出来 |
-| [WordTicker](#wordticker#wordticker) | enter, build | 40 f | 每个新词从右侧滑入并把整行推向左边，最老的词掉落出列；偶尔有一块发光的方块在一个词上闪过 | 一句像滚动条目一样快速说出的句子，只保留末尾几个词 |
-| [RandomFill](#randomfill#randomfill) | enter | 10 f | 一行短句按打乱的顺序逐字母出现，最新的字母带淡色 | 一个仿佛被计算出来的状态或标签 |
-| [LetterRewrite](#letterrewrite#letterrewrite) | emphasis | 24 f | 一个词在原地被改写：它的字母从末尾逐个退场，然后新词的字母逐个升起，整行重新居中 | 一个词变成另一个词（一个状态、一个版本、一个名字） |
-| [TokenBlocks](#tokenblocks#tokenblocks) | enter | 30 f | 代码以方块长出、再变成词：每个 token 先以自己宽度的着色方块出现，随后文字在其内切入，方块清散 | 产品正在写出的代码或查询 |
-| [GiantTruck](#gianttruck#gianttruck) | enter, join | 30 f | 切到一条被画幅裁切的巨字，它已在运动：摄影机沿它横移，起初又快又拖影，在它的最后一个词上落定 | 切镜之后，一句主张在掠过中被读完，巨大 |
+| [WeightLine](#weightline) | enter, emphasis | 40 f | 词一次一两个带着分量落地：巨大、模糊而温暖，在整行重新居中的同时收落到字号 | 一句踩着节拍逐词说出的陈述；可选地把一个词压在一块色块上 |
+| [BarStack](#barstack) | enter, exit | 25 f | 三行大字错峰滑入，一条实色条在一行背后擦入，那行字便在色条上读作反白，随后各行缓缓漂开 | 一句三行的短主张，其中一个词要强调 |
+| [ScaleJump](#scalejump) | enter, emphasis | 30 f | 一个词巨大、被画幅裁切，持续推近；硬切到中间尺寸，再切到行尺寸，行的其余部分逐词加入 | 尺寸即含义：一个词应当先于它的句子砸中 |
+| [BlockOut](#blockout) | exit, join | 14 f | 一行字被一个等宽的实色块取代，色块长大盖满画幅，或向右干脆合拢 | 一次退场，同时是切进封面色镜头的一次转场 |
+| [RiseLine](#riseline) | enter, exit | 20 f | 每个词从自己的基线遮罩后升起；一个词可原地滚动换成另一个；离开时遮罩合拢 | 一行字干净的默认进场；原地换词；干净的退场 |
+| [MarkPhrase](#markphrase) | emphasis | 14 f | 一片平的高亮在短语背后扫过（扫过之处文字转成它的墨色），或一条下划线在短语下方画出 | 已经在画面上的一行字，需要标记其中一个短语 |
+| [BlurSweep](#blursweep) | enter | 45 f | 一行字从左到右对焦，每个字母在一道柔软前缘里从重模糊变锐 | 一条讯息、一句引文、一行应当读起来像口说的话 |
+| [RollType](#rolltype) | enter, emphasis | 30 f | 一行字以不均匀的节奏原地敲出，随后末位数字像计数器一样整步滚动，带着一道短划落定 | 一个年份变成下一年、一个版本、一个计数 |
+| [TrackedType](#trackedtype) | enter, idle | 40 f | 一个词弯在浅浅的波峰上，每个字母在转动的描边框里带着实时坐标，字母之间有带箭头的虚线环绕 | 叠在文字上的运动跟踪：技术感、分析感的声腔 |
+| [LightWord](#lightword) | enter, emphasis | 60 f | 一面鼓起的彩灯墙拉远，中央的标签正在解码，随后彩灯逐列退去、变成白灯 | 一个年份、一个数字或一个短词，只一次，响亮 |
+| [TileWord](#tileword) | enter, emphasis | 30 f | 一个巨字在倾斜平面上由描边格子组成的格阵中搭出来，随后硬切成平面，每格带一枚圆点 | 论证的转折，满幅呈现，一两个短词 |
+| [DotWord](#dotword) | enter | 20 f | 一个点阵字逐字母敲出，圆点是柔和的方形 LED；故障帧把点行横向滑移 | 一个短词，数字化、信号般的声腔 |
+| [DotDive](#dotdive) | join, exit | 34 f | 一个素字母切成点阵，朝镜头长大，变成一片摄影机穿行的纵深点场 | 以一个字母作为进入下一个镜头的通道 |
+| [HostType](#hosttype) | build, enter | 60 f | 一句陈述敲进提示输入框，周围的产品每隔几帧以硬切变换 | 一句陈述同时就是产品在运转，横跨多个宿主 |
+| [DropWord](#dropword) | enter, exit | 40 f | 粗壮的小写字母逐个坠落，压扁、弹跳，周围有小角色蹦出驻留；随后字母四散 | 一个俏皮的品牌词，自带角色 |
+| [ArcToss](#arctoss) | enter, exit | 20 f | 一个词被抛进来：字母沿弧线在一阵快波中落下，像一条缎带展开就位，随后轻轻回落 | 一个应当轻巧到场的词，一个标题 |
+| [PushApart](#pushapart) | exit, join | 28 f | 一行短句中的空隙被撑开，一枚圆点在其中长大，随后切到完整的物件，两半滑出 | 一行字让位于产品的图标、角色或设备 |
+| [InkLine](#inkline) | enter, build | 45 f | 一行居中的字逐词搭建：每个词以一层淡色切入（灰色、色相路径、暖光），整行重新居中时上墨，动作大多落在词到场的那一帧 | 旁白行：随声音或节拍逐词说出的一句陈述 |
+| [ScrambleType](#scrambletype) | enter, emphasis | 20 f | 错误字形每隔几帧变换，逐字母锁定成真正的词，可选地框在角括号里并滚动到下一个词 | 一个被计算、解码或选出的词：一个状态、一个标签、一个步骤名 |
+| [FaceCycle](#facecycle) | enter, emphasis | 30 f | 字幕的每个新词先以像素字体到场，切成粗斜体，再落进无衬线体；一个词可以翻回斜体 | 图片或产品旁一句俏皮创客声腔的字幕 |
+| [CornerLine](#cornerline) | enter, build | 40 f | 一行字逐词搭建，四个小角标随行变宽向外跳出；角标以成对短划到场，收拢成方块 | 一句加框的陈述：一句标语、一个定义、影片点题的那行字 |
+| [CutAway](#cutaway) | exit | 4 f | 一行驻留的字以剪切失去整词，从尾部（重新居中）或从开头（其余保持原位），每一两帧一步 | 把一行字拆开，好让下一个短语占住它的位置 |
+| [GradientPass](#gradientpass) | enter, emphasis | 60 f | 一道被裁进字形的颜色渐变沿一行字走过：字母在琥珀色的柔和前缘出现，经过橙色到砖红，再在更慢的前缘之后落定为墨色 | 一句收尾的话或一个标题，说出口时应当像被照亮 |
+| [TypeHead](#typehead) | enter | 30 f | 一行字逐字母敲出，最新的字母（或正在敲的词）是强调色、随后冷却成墨色，一道彩色头部随光标推进 | 正在敲出的查询、名字或标题，在产品外或产品内 |
+| [CaretFollow](#caretfollow) | enter | 60 f | 光标闪烁两次后，一条提示以巨大字号敲出，放得下时保持居中；随后摄影机改为锁定光标，以短促拖影跳步跟随，行的开头离开画幅 | 一部影片点题的那条提示或那个问题，巨大地说出 |
+| [InlineChip](#inlinechip) | emphasis | 30 f | 一枚圆角图片在句子里从一条细缝展开到自己的宽度，把词向两侧推开；图片每隔几帧切换，还能长大 | 一句点名值得一看之物的陈述：那些照片、那个产品、那些人 |
+| [EchoStack](#echostack) | emphasis, exit | 40 f | 一个词重复成一叠完整而更暗的回声（上下各一行，两侧各滑出一份拷贝）；旁边蹦出标签；随后回声清散，完整的词以剪切逐步逼近，直到一个字母的碎片充满画幅 | 一个表示增长或数量的词，只说一次且响亮，引入下一个场景 |
+| [TagSlap](#tagslap) | emphasis | 40 f | 小而倾斜的标签牌一张接一张拍到一个大词上，每张在三帧内从中心展开 | 一件事物的多个属性（一间工作室做什么、一个产品干什么）贴在它身上 |
+| [GatherLine](#gatherline) | enter | 30 f | 一行字的词或字母散落画幅各处缓缓漂移，然后在单独一帧上、或以一次短促滑移聚成一行排定的字 | 一行字聚拢成形：整理、收集、把散乱的想法归一 |
+| [LightStreak](#lightstreak) | enter, exit | 8 f | 一条字幕从一道水平光痕中诞生：细光痕线、词被横向拖出重影、随后变锐；又死回光痕里去 | 素材画面或暗场景上的一条字幕，应当有广播感或追忆感 |
+| [ClipExit](#clipexit) | exit, join | 8 f | 一件物件横穿一行驻留的字，字母在它的前缘处被裁掉，整行字消失在它背后 | 一行字把画幅交给产品：它的图标、一个窗口、一张故事将扎进的卡片 |
+| [SplitWord](#splitword) | enter, emphasis | 12 f | 一个大词绕着一幅图片拆成两半：两半从图片背后滑出，内侧字母收进它的边缘之下，图片同时拖影并切换 | 主语是一幅图片的词：地点、人物、正在展示的作品 |
+| [HingeWord](#hingeword) | enter, emphasis | 10 f | 一个词从平躺在自己的基线上翻起，上升并加深为墨色；换词时它退回灰色、向后翻倒，下一个词翻起 | 图片或设备旁槽位里的一个词，变换两三次 |
+| [StepWhip](#stepwhip) | enter | 30 f | 每个词在自己的槽位内切入，右移并被裁切，然后在 12 fps 的时钟上以逐半的步子向左跳，直到落定；没有词被画离自己的位置，整行从不重新居中，字距轻轻呼吸 | 一句分短语说出的短行的手作、步进声腔 |
+| [PartStack](#partstack) | emphasis | 24 f | 一行驻留的字里两个词分开让出槽位，小图片一张接一张切入其中，松散地交叠成一簇 | 一行关于应当被看见的人、地或物的字：图片在句子内部到场 |
+| [SlideOff](#slideoff) | exit | 10 f | 一行驻留的字侧向滑出，越走越快、拖影越重，在运动中被剪切；两行字可以剪切开 | 退进一个以同样方式开始运动的镜头 |
+| [EatSquares](#eatsquares) | exit, join | 18 f | 一个名字从左侧被吃掉，一帧一个字形，一列实心方块在其位置上长大，每颗从一粒微点开始，直到只剩方块 | 一个变成标识的名字，或一片方块组成的网格 |
+| [OutlineFill](#outlinefill) | enter | 90 f | 一个标题先以细双重轮廓被写出来（画在字母外侧，绝不是字体的内部轮廓），再逐字形以手写速度推进，然后从左到右填色，每个字形从模糊中绽放、轮廓淡去 | 一个标题或一个名字，落定之前应当像被画出来 |
+| [WordTicker](#wordticker) | enter, build | 40 f | 每个新词从右侧滑入并把整行推向左边，最老的词掉落出列；偶尔有一块发光的方块在一个词上闪过 | 一句像滚动条目一样快速说出的句子，只保留末尾几个词 |
+| [RandomFill](#randomfill) | enter | 10 f | 一行短句按打乱的顺序逐字母出现，最新的字母带淡色 | 一个仿佛被计算出来的状态或标签 |
+| [LetterRewrite](#letterrewrite) | emphasis | 24 f | 一个词在原地被改写：它的字母从末尾逐个退场，然后新词的字母逐个升起，整行重新居中 | 一个词变成另一个词（一个状态、一个版本、一个名字） |
+| [TokenBlocks](#tokenblocks) | enter | 30 f | 代码以方块长出、再变成词：每个 token 先以自己宽度的着色方块出现，随后文字在其内切入，方块清散 | 产品正在写出的代码或查询 |
+| [GiantTruck](#gianttruck) | enter, join | 30 f | 切到一条被画幅裁切的巨字，它已在运动：摄影机沿它横移，起初又快又拖影，在它的最后一个词上落定 | 切镜之后，一句主张在掠过中被读完，巨大 |
 
 <!-- /library:pieces -->
 

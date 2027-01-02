@@ -21,7 +21,7 @@ library-fx.md: Library: finishing effects | library-fx.md：素材库：收尾�
 library-camera.md: Library: camera moves | library-camera.md：素材库：摄影机运动 | library-cameramd素材库摄影机运动
 library-ui.md: Library: product UI | library-ui.md：素材库：产品界面 | library-uimd素材库产品界面
 library-hosts.md: Library: host screens | library-hosts.md：素材库：宿主界面 | library-hostsmd素材库宿主界面
-library-objects.md: Library: objects and logos | library-objects.md：素材库：物件与标志 | library-objectsmd素材库物件与标志
+library-objects.md: Library: objects and logos | library-objects.md：素材库：物件与标识 | library-objectsmd素材库物件与标识
 library-grounds.md: Library: grounds | library-grounds.md：素材库：底面 | library-groundsmd素材库底面
 library-designs.md: Library: design presets | library-designs.md：素材库：设计预设 | library-designsmd素材库设计预设
 kit.md: The kit: API reference | kit.md：工具包：API 参考 | kitmd工具包api-参考

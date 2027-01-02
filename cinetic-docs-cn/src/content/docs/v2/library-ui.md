@@ -4,7 +4,7 @@ title: "素材库：产品界面"
 
 # 素材库：产品界面
 
-**用途**： 正在运转的产品，按一款已上线产品的标准来设计：打字、发送、一张列表、一张卡片打开、一次状态变化、一次指针动作、同时发生的许多事、集成。优先考虑 `Pointer`（任何按压或拖拽）、`PromptAnswer`（一个智能助手被提问并作答）、`RowExpand`（一条列表项展开成它的详情）、`ActionMorph`（一个场景的那一次动作）与 `NoticePile`（它不断涌来）。不在本册：其他公司的真实界面（[hosts](/v2/library-hosts)）、`SendLaunch` 之外的按压接场（[turns](/v2/library-turns) 里的 `WindowOpen`、`GrowIris`）、产品的标志（[objects](/v2/library-objects)）。别处的近邻：`ActionMorph` 与 `MorphBox`（fx）及 `CollapsePill`（turn）相邻，`SelectFrame`、`HandleGather` 与 `CornerHunt`（fx）及 `CornerLine`（type）相邻；类别之内，`TaskRun` 与 `RowCool` 相邻；见 [library.md](/v2/library#near-neighbours-across-categories) 与 [展示产品运转](/v2/library#showing-the-product-at-work)。
+**用途**： 正在运转的产品，按一款已上线产品的标准来设计：打字、发送、一张列表、一张卡片打开、一次状态变化、一次指针动作、同时发生的许多事、集成。优先考虑 `Pointer`（任何按压或拖拽）、`PromptAnswer`（一个智能助手被提问并作答）、`RowExpand`（一条列表项展开成它的详情）、`ActionMorph`（一个场景的那一次动作）与 `NoticePile`（它不断涌来）。不在本册：其他公司的真实界面（[hosts](/v2/library-hosts)）、`SendLaunch` 之外的按压接场（[turns](/v2/library-turns) 里的 `WindowOpen`、`GrowIris`）、产品的标识（[objects](/v2/library-objects)）。别处的近邻：`ActionMorph` 与 `MorphBox`（fx）及 `CollapsePill`（turn）相邻，`SelectFrame`、`HandleGather` 与 `CornerHunt`（fx）及 `CornerLine`（type）相邻；类别之内，`TaskRun` 与 `RowCool` 相邻；见 [library.md](/v2/library#跨类别的近邻) 与 [展示产品运转](/v2/library#展示产品运转)。
 
 一组成品动画，负责影片里产品界面的种种：层层堆起的通知、扇出兄弟卡的卡片、从图标里长出的横幅、展开成消息的收件箱行、列表漂到某一行的色板、在看板上被拖动的卡片、阶梯式列表、一次任务执行、变成自己进度条的按钮、发出并被回答的提示框、一段聊天往来、由指针驱动的设置卡片、以波纹填满的一周、落下的手机；涌向某一行后刹住的信息流、取得各自颜色的幽灵槽位、带着光脉冲进入面板的连接线、计数中的统计卡、带工具 tile 的集成胶囊、像老虎机滚轮一样滚动的芯片、便利贴标签、聚拢的手柄、变成光标的圆点、挂在摆动钟摆上的文件、挤出的光标、冷凝下来的进度日志、扫成文字的骨架条、飞入 bento 网格的瓦片、启动下一个窗口的发送动作、背景在其身后切换的手机，以及被颜色淹没又被吹散的卡片。像其他东西一样从工具包导入（`import { RowExpand, Pointer, lookLight } from '../../kit';`）。样片带 `library-ui` 带着名字播放每一件素材；渲染它就能看到它们动起来。
 
@@ -14,41 +14,41 @@ title: "素材库：产品界面"
 
 | 素材 | 用途 | 时长 | 外观 | 何时用它 |
 |---|---|---|---|---|
-| [NoticePile](#noticepile#noticepile) | build | 90 f | 一条通知独自落下、被按住，随后更多、越来越快，堆成一摞带纵深的通知堆；可以再折叠收回 | “它不断涌来”的节拍：订单、消息或注册越来越快地到来 |
-| [CardFan](#cardfan#cardfan) | enter, exit | 80 f | 一张卡片收缩着落下，把兄弟卡从身后扇出，按住，再把它们折回，然后向上离开 | “它与其余部分相连”的节拍：一张卡片在兄弟卡之中亮相 |
-| [BannerPop](#bannerpop#bannerpop) | enter | 54 f | 一条横幅从图标里长出，一枚徽标弹出，标题与正文逐词到来，一道光泽横穿一次 | 一条重要的通知 |
-| [RowExpand](#rowexpand#rowexpand) | emphasis, build | 80 f | 一条收件箱行在原地展开成它的消息：同一个头像、发件人与主题移到页眉 | 一条展开成详情的列表项 |
-| [PickList](#picklist#picklist) | emphasis | 70 f | 一块命令色板：敲入一个查询，列表一口气漂移，直到目标行落进高亮带，回车 | 在许多之中找到那一个 |
-| [BoardDrag](#boarddrag#boarddrag) | build | 80 f | 一块项目看板；指针提起一张卡片，沿一条弧线带着它，放进另一列 | 工作在看板上向前推进 |
-| [StepList](#steplist#steplist) | build, emphasis | 70 f | 一列阶梯式列表的轮播：活跃标签放大在图标 tile 旁，邻项按距离淡出，步进不断加速 | “每一种格式、每一种类型”的节拍：一长串类型逐一报出 |
-| [TaskRun](#taskrun#taskrun) | build | 80 f | 各行带一个步进的 spinner 逐一加入卡片，spinner 收拢成一个弹出的勾，节奏不断加快 | 一个智能体或一次配置在逐步推进 |
-| [ActionMorph](#actionmorph#actionmorph) | emphasis, build | 100 f | 一枚按钮变成自己的进度条，再收拢成一个勾，完成的标签从旁边滑出 | 一个场景的那一次动作：发布、发送、部署 |
-| [Pointer](#pointer#pointer) | emphasis | 40 f | 一枚看起来对的指针：弧线行进、减速、抬起的影子、按压压扁、一圈柔光 | 产品场景里的任何按压、拖拽或悬停 |
-| [PromptAnswer](#promptanswer#promptanswer) | build | 150 f | 敲出并发送一个提示，文字飞进它的气泡，一张答复卡片从输入框里逐词长出 | 一个智能助手被提问并作答 |
-| [ChatThread](#chatthread#chatthread) | build | 180 f | 窗口里的一段聊天：输入中的圆点涨成消息，从输入框敲出并发送一条回复，“已读”落定 | 两个人之间的对话 |
-| [SettingsCard](#settingscard-toggleswitch-valueslider-selectframe#settingscard-toggleswitch-valueslider-selectframe) | build | 130 f | 一张由指针驱动的设置卡片：开关、分段控件与滑块依次被改 | 配置产品，一次一个控件 |
-| [ToggleSwitch](#settingscard-toggleswitch-valueslider-selectframe#settingscard-toggleswitch-valueslider-selectframe) | emphasis | 9 f | 一枚开关：旋钮带拉伸与一点小过冲滑到位，轨道染上强调色 | 打开或关闭一项设置 |
-| [ValueSlider](#settingscard-toggleswitch-valueslider-selectframe#settingscard-toggleswitch-valueslider-selectframe) | emphasis | 24 f | 滑块圆钮沿缓动关键帧跟随，拖动时胀起一圈柔和的强调色光晕，数值收在胶囊里 | 一个值被拖到新的设定 |
-| [CalendarWave](#calendarwave#calendarwave) | build | 60 f | 一周以波纹填满：日程先以浅色幽灵斜穿过一周出现，然后取得各自的色调 | 一张自己填满的日程表 |
-| [PhoneDrop](#phonedrop#phonedrop) | enter, build, exit | 140 f | 一部手机带着分量落下，一条通知落定，镜头推进它的回复框，发出一条回复，手机离开 | 手机上收到并回复一条消息 |
-| [SelectFrame](#settingscard-toggleswitch-valueslider-selectframe#settingscard-toggleswitch-valueslider-selectframe) | emphasis | 18 f | 一圈 2 px 的强调色选框从左上角拖开，手柄逐一弹出 | 画布上的某样东西被选中 |
-| [HubPill](#hubpill#hubpill) | build | 75 f | 文字追加进一枚随内容加宽、从彩色走回墨色的胶囊；每个词带来一枚带连接圆点的工具 tile；tile 从镜头前飞出 | 集成用一句话说出（“它连接你用的那些工具”），一件工具一枚 tile |
-| [GhostFill](#ghostfill#ghostfill) | build | 60 f | 围着标志的幽灵槽位逐枚取得颜色（一次一枚应用 tile），散落各处，越来越快，少数几枚旁边弹出标签胶囊 | “一整套工具在一个地方”的节拍：一个注册表、一套套件、模板 |
-| [FeedRush](#feedrush#feedrush) | emphasis | 80 f | 一条评论信息流逐行填满，涌成一道竖向拖影，同时读数狂奔，然后猛刹车，停在高亮的中间一行 | “它读完了全部，并找到重要的那一条”的节拍 |
-| [StatCount](#statcount#statcount) | enter, emphasis | 60 f | 玻璃质感的统计卡硬切在一片画面之上的空白处，数字出现并以整数计数，各自速度不同 | 用数字讲一个问题的代价或规模 |
-| [HandleGather](#handlegather#handlegather) | emphasis | 26 f | 一个词以鲜墨色敲出，同时小方块从画幅四周跳进来，锁定成它选择框的手柄 | 在画布上圈出一个名字或标题：设计或智能体工具的开场 |
-| [DotCaret](#dotcaret#dotcaret) | enter | 40 f | 一枚圆点落进浏览器地址栏并拉伸成光标；占位文字消失，输入框加宽，视图推进 | 一次搜索或请求的开始：敲字前的一刻 |
-| [ChipRoll](#chiproll#chiproll) | emphasis | 45 f | 句子里的一枚应用芯片像老虎机滚轮一样滚到下一件工具，上下邻项淡出，整行合拢 | “它与这一切都能配合”的节拍，在一行之内说出 |
-| [LinkPanel](#linkpanel#linkpanel) | build | 70 f | 一列来源以括号连接线接到面板的各行，光脉冲沿线跑过，每行在自己那道脉冲到达时点亮并落定，总数逐级累加 | “一切汇入同一个地方”的节拍：跟踪、同步、各来源汇成一个结果 |
-| [BentoFly](#bentofly#bentofly) | enter | 20 f | 切镜时，照片瓦片、色块瓦片、圆盘与胶囊从四面八方带着已有的动量到来，刹车排成 bento 网格 | 一个世界或一组故事同时组装起来：一个章节的开场 |
-| [SendLaunch](#sendlaunch#sendlaunch) | join | 24 f | 发送按钮抬起飞走，输入框落出画幅；切镜时，暗底上一小簇像素火花把应用窗口以拖影引入 | 一个提示被发送、产品开始运转：从请求到结果 |
-| [FileDrop](#filedrop#filedrop) | build | 40 f | 指针沿弧线把一份文件带进来，文件像钟摆一样从针尖下摆动，放进输入框，发送按钮出现 | 一份文档交给产品：一份合同、一份简报、一张表格 |
-| [Cursor3D](#cursor3d#cursor3d) | emphasis | 20 f | 一枚厚实的挤出箭头光标（缎面顶面、侧壁与柔和影子）滑到按钮上，按压并在缓慢倾斜中停住 | 柔和三维产品世界里的一次按压 |
-| [BackdropSwap](#backdropswap#backdropswap) | emphasis | 35 f | 一部手机停在画面中心，身后的图片每五帧硬切一次，手机随每次切换挪动几像素 | “无论你在哪里”的节拍：一个产品出现在许多地方 |
-| [FloodAway](#floodaway#floodaway) | exit | 30 f | 一行字四周的卡片逐张被饱和色淹没，保持形状与圆角，然后一次性向外吹散，外围的先走，途中转为侧立 | 清空画面只留一行字：“太多了”，然后是答案 |
-| [StickyType](#stickytype#stickytype) | emphasis | 16 f | 一枚便利贴标签以方形出现，随文字敲入而拉伸，并画一条连接线指向它标注的东西 | 钉在设计、页面、计划上的一条评论或便签 |
-| [RowCool](#rowcool#rowcool) | build | 60 f | 一条微光页眉下的进度日志：每行带着自己的动词、以图标的颜色落下，随下一行到来冷凝成墨色，整块被轻轻上推 | 一个智能体在逐步推进，每一步的类型都看得见 |
-| [SkeletonSweep](#skeletonsweep#skeletonsweep) | build | 34 f | 染色的骨架条一帧一行地级联，然后一道暖色光带扫过，把它们变成身后的真实文字 | 一份答复或文档被一口气写出 |
+| [NoticePile](#noticepile) | build | 90 f | 一条通知独自落下、被按住，随后更多、越来越快，堆成一摞带纵深的通知堆；可以再折叠收回 | “它不断涌来”的节拍：订单、消息或注册越来越快地到来 |
+| [CardFan](#cardfan) | enter, exit | 80 f | 一张卡片收缩着落下，把兄弟卡从身后扇出，按住，再把它们折回，然后向上离开 | “它与其余部分相连”的节拍：一张卡片在兄弟卡之中亮相 |
+| [BannerPop](#bannerpop) | enter | 54 f | 一条横幅从图标里长出，一枚徽标弹出，标题与正文逐词到来，一道光泽横穿一次 | 一条重要的通知 |
+| [RowExpand](#rowexpand) | emphasis, build | 80 f | 一条收件箱行在原地展开成它的消息：同一个头像、发件人与主题移到页眉 | 一条展开成详情的列表项 |
+| [PickList](#picklist) | emphasis | 70 f | 一块命令色板：敲入一个查询，列表一口气漂移，直到目标行落进高亮带，回车 | 在许多之中找到那一个 |
+| [BoardDrag](#boarddrag) | build | 80 f | 一块项目看板；指针提起一张卡片，沿一条弧线带着它，放进另一列 | 工作在看板上向前推进 |
+| [StepList](#steplist) | build, emphasis | 70 f | 一列阶梯式列表的轮播：活跃标签放大在图标 tile 旁，邻项按距离淡出，步进不断加速 | “每一种格式、每一种类型”的节拍：一长串类型逐一报出 |
+| [TaskRun](#taskrun) | build | 80 f | 各行带一个步进的 spinner 逐一加入卡片，spinner 收拢成一个弹出的勾，节奏不断加快 | 一个智能体或一次配置在逐步推进 |
+| [ActionMorph](#actionmorph) | emphasis, build | 100 f | 一枚按钮变成自己的进度条，再收拢成一个勾，完成的标签从旁边滑出 | 一个场景的那一次动作：发布、发送、部署 |
+| [Pointer](#pointer) | emphasis | 40 f | 一枚看起来对的指针：弧线行进、减速、抬起的影子、按压压扁、一圈柔光 | 产品场景里的任何按压、拖拽或悬停 |
+| [PromptAnswer](#promptanswer) | build | 150 f | 敲出并发送一个提示，文字飞进它的气泡，一张答复卡片从输入框里逐词长出 | 一个智能助手被提问并作答 |
+| [ChatThread](#chatthread) | build | 180 f | 窗口里的一段聊天：输入中的圆点涨成消息，从输入框敲出并发送一条回复，“已读”落定 | 两个人之间的对话 |
+| [SettingsCard](#settingscard-toggleswitch-valueslider-selectframe) | build | 130 f | 一张由指针驱动的设置卡片：开关、分段控件与滑块依次被改 | 配置产品，一次一个控件 |
+| [ToggleSwitch](#settingscard-toggleswitch-valueslider-selectframe) | emphasis | 9 f | 一枚开关：旋钮带拉伸与一点小过冲滑到位，轨道染上强调色 | 打开或关闭一项设置 |
+| [ValueSlider](#settingscard-toggleswitch-valueslider-selectframe) | emphasis | 24 f | 滑块圆钮沿缓动关键帧跟随，拖动时胀起一圈柔和的强调色光晕，数值收在胶囊里 | 一个值被拖到新的设定 |
+| [CalendarWave](#calendarwave) | build | 60 f | 一周以波纹填满：日程先以浅色幽灵斜穿过一周出现，然后取得各自的色调 | 一张自己填满的日程表 |
+| [PhoneDrop](#phonedrop) | enter, build, exit | 140 f | 一部手机带着分量落下，一条通知落定，镜头推进它的回复框，发出一条回复，手机离开 | 手机上收到并回复一条消息 |
+| [SelectFrame](#settingscard-toggleswitch-valueslider-selectframe) | emphasis | 18 f | 一圈 2 px 的强调色选框从左上角拖开，手柄逐一弹出 | 画布上的某样东西被选中 |
+| [HubPill](#hubpill) | build | 75 f | 文字追加进一枚随内容加宽、从彩色走回墨色的胶囊；每个词带来一枚带连接圆点的工具 tile；tile 从镜头前飞出 | 集成用一句话说出（“它连接你用的那些工具”），一件工具一枚 tile |
+| [GhostFill](#ghostfill) | build | 60 f | 围着标识的幽灵槽位逐枚取得颜色（一次一枚应用 tile），散落各处，越来越快，少数几枚旁边弹出标签胶囊 | “一整套工具在一个地方”的节拍：一个注册表、一套套件、模板 |
+| [FeedRush](#feedrush) | emphasis | 80 f | 一条评论信息流逐行填满，涌成一道竖向拖影，同时读数狂奔，然后猛刹车，停在高亮的中间一行 | “它读完了全部，并找到重要的那一条”的节拍 |
+| [StatCount](#statcount) | enter, emphasis | 60 f | 玻璃质感的统计卡硬切在一片画面之上的空白处，数字出现并以整数计数，各自速度不同 | 用数字讲一个问题的代价或规模 |
+| [HandleGather](#handlegather) | emphasis | 26 f | 一个词以鲜墨色敲出，同时小方块从画幅四周跳进来，锁定成它选择框的手柄 | 在画布上圈出一个名字或标题：设计或智能体工具的开场 |
+| [DotCaret](#dotcaret) | enter | 40 f | 一枚圆点落进浏览器地址栏并拉伸成光标；占位文字消失，输入框加宽，视图推进 | 一次搜索或请求的开始：敲字前的一刻 |
+| [ChipRoll](#chiproll) | emphasis | 45 f | 句子里的一枚应用芯片像老虎机滚轮一样滚到下一件工具，上下邻项淡出，整行合拢 | “它与这一切都能配合”的节拍，在一行之内说出 |
+| [LinkPanel](#linkpanel) | build | 70 f | 一列来源以括号连接线接到面板的各行，光脉冲沿线跑过，每行在自己那道脉冲到达时点亮并落定，总数逐级累加 | “一切汇入同一个地方”的节拍：跟踪、同步、各来源汇成一个结果 |
+| [BentoFly](#bentofly) | enter | 20 f | 切镜时，照片瓦片、色块瓦片、圆盘与胶囊从四面八方带着已有的动量到来，刹车排成 bento 网格 | 一个世界或一组故事同时组装起来：一个章节的开场 |
+| [SendLaunch](#sendlaunch) | join | 24 f | 发送按钮抬起飞走，输入框落出画幅；切镜时，暗底上一小簇像素火花把应用窗口以拖影引入 | 一个提示被发送、产品开始运转：从请求到结果 |
+| [FileDrop](#filedrop) | build | 40 f | 指针沿弧线把一份文件带进来，文件像钟摆一样从针尖下摆动，放进输入框，发送按钮出现 | 一份文档交给产品：一份合同、一份简报、一张表格 |
+| [Cursor3D](#cursor3d) | emphasis | 20 f | 一枚厚实的挤出箭头光标（缎面顶面、侧壁与柔和影子）滑到按钮上，按压并在缓慢倾斜中停住 | 柔和三维产品世界里的一次按压 |
+| [BackdropSwap](#backdropswap) | emphasis | 35 f | 一部手机停在画面中心，身后的图片每五帧硬切一次，手机随每次切换挪动几像素 | “无论你在哪里”的节拍：一个产品出现在许多地方 |
+| [FloodAway](#floodaway) | exit | 30 f | 一行字四周的卡片逐张被饱和色淹没，保持形状与圆角，然后一次性向外吹散，外围的先走，途中转为侧立 | 清空画面只留一行字：“太多了”，然后是答案 |
+| [StickyType](#stickytype) | emphasis | 16 f | 一枚便利贴标签以方形出现，随文字敲入而拉伸，并画一条连接线指向它标注的东西 | 钉在设计、页面、计划上的一条评论或便签 |
+| [RowCool](#rowcool) | build | 60 f | 一条微光页眉下的进度日志：每行带着自己的动词、以图标的颜色落下，随下一行到来冷凝成墨色，整块被轻轻上推 | 一个智能体在逐步推进，每一步的类型都看得见 |
+| [SkeletonSweep](#skeletonsweep) | build | 34 f | 染色的骨架条一帧一行地级联，然后一道暖色光带扫过，把它们变成身后的真实文字 | 一份答复或文档被一口气写出 |
 
 <!-- /library:pieces -->
 
@@ -61,8 +61,8 @@ title: "素材库：产品界面"
 - 文字层级：一个标题字重（600-660），正文 400-560，弱化的次级行；1080p 下主 UI 文字 30 px 或更大，次级行 24 px 或更大。
 - 表面：同一个家族（`surfaceStyle(L, level, radius)`：一条发丝线、一条受光的顶边、一层染成底色的层叠阴影、唯一一束来自上方的光）；圆角每件素材一个刻度；四周内边距均匀；胶囊有内边距（上下各四分之一文字尺寸，左右 0.7：用 `Pill`）。
 - 什么都不被裁切：行与标签的尺寸容得下自己的文字，滚动列表只在卡片边缘处变软。
-- 标志：每一件展示应用的素材都接受 `mark`（一个 React 节点，例如一枚 `<Brand>`）；没有时它画一枚中性字形 tile。绝不重画真实产品标志的仿制品。
-- 第三方真实界面（GitHub、VS Code、Figma、Slack、一款邮件应用）：要么只展示产品的标志（`<Brand>`、`<BrandTile>`），要么忠实而细致地重建它的真实界面——它自己的布局、颜色、图标与措辞，并装入影片的内容。从[宿主界面](/v2/library-hosts)（`GitHubPullRequest`、`GitHubIssueColumn`、`VSCodeWindow`）出发；缺的宿主就按真实产品当下的截图逐一元素重建。绝不要粗糙的假模型（一个写着宿主名字、带标题栏和两条线的灰盒子）。
+- 标识：每一件展示应用的素材都接受 `mark`（一个 React 节点，例如一枚 `<Brand>`）；没有时它画一枚中性字形 tile。绝不重画真实产品标识的仿制品。
+- 第三方真实界面（GitHub、VS Code、Figma、Slack、一款邮件应用）：要么只展示产品的标识（`<Brand>`、`<BrandTile>`），要么忠实而细致地重建它的真实界面——它自己的布局、颜色、图标与措辞，并装入影片的内容。从[宿主界面](/v2/library-hosts)（`GitHubPullRequest`、`GitHubIssueColumn`、`VSCodeWindow`）出发；缺的宿主就按真实产品当下的截图逐一元素重建。绝不要粗糙的假模型（一个写着宿主名字、带标题栏和两条线的灰盒子）。
 
 绝不要：按压时的屏幕抖动或闪光、一张边上升边淡出的卡片离场、某样东西突然变成强调色、毫无缘由的变色或明暗切换、若有若无的渐变底面或壁纸、只亮了一半的按钮、一行字边敲边把剩下的词一次性落齐。
 
@@ -71,7 +71,7 @@ title: "素材库：产品界面"
 ## 共享部件
 
 ### 表面与小部件
-`surfaceStyle(L, level, radius)`；`<AppPane L w h title mark icon sidebar sideW right size>` 一个桌面窗口（三枚中性圆点、标志与名字、右侧一枚节点、一个可选侧栏；子元素填满内容区，`paneBar(size)` 是栏高）；`<PaneSidebar L items active heading more>`；`<SearchField L w placeholder hint>`；`<Pill L label color icon size>` 一枚有内边距的标签；`<KeyHint L k size>` 一枚键帽；`<Face name color size>` 一枚中性字母头像，`<Presence L color size>` 是它的在线圆点；`<MarkSlot mark icon colors size>` 传入的标志或一枚字形 tile；`<Notice L n w size>` 一张通知卡片（`n = { title, body, time, app, icon | letter, colors, mark }`）。
+`surfaceStyle(L, level, radius)`；`<AppPane L w h title mark icon sidebar sideW right size>` 一个桌面窗口（三枚中性圆点、标识与名字、右侧一枚节点、一个可选侧栏；子元素填满内容区，`paneBar(size)` 是栏高）；`<PaneSidebar L items active heading more>`；`<SearchField L w placeholder hint>`；`<Pill L label color icon size>` 一枚有内边距的标签；`<KeyHint L k size>` 一枚键帽；`<Face name color size>` 一枚中性字母头像，`<Presence L color size>` 是它的在线圆点；`<MarkSlot mark icon colors size>` 传入的标识或一枚字形 tile；`<Notice L n w size>` 一张通知卡片（`n = { title, body, time, app, icon | letter, colors, mark }`）。
 
 ### Pointer
 一枚看起来对的指针：一支 macOS 比例的箭头（笔直的左缘、缺口、尾巴），近黑色、顶面受光，白色描边为高度的十分之一，两层阴影在行进时散开、落定时合拢，快速横移时身体前倾，静止时 2 px 的游移，按压压扁，一圈柔光。
@@ -124,7 +124,7 @@ title: "素材库：产品界面"
 ```tsx
 <RowExpand L={lookLight('#2B5BFF', '#E9EBEF')} rows={mail} index={1} at={T.inbox} openAt={46} closeAt={124} toLine="to me · Tuesday 14 May" detail={[<Para />, <LineItems />, <Attachment />]} w={1680} h={900} size={31} mark={<Brand ... />} />
 ```
-- 行：`{ from, color, time, subject, preview, unread, tag: { label, color }, attach, mark }`；900 px 的窗格里 size 31 时 4 行。`mark` 在头像的位置画一枚标志或图标（一家公司的标志、一枚应用 tile），行里与展开后的页眉里都如此。
+- 行：`{ from, color, time, subject, preview, unread, tag: { label, color }, attach, mark }`；900 px 的窗格里 size 31 时 4 行。`mark` 在头像的位置画一枚标识或图标（一家公司的标识、一枚应用 tile），行里与展开后的页眉里都如此。
 - `rowExpandGeometry({ index, x, y, w, h, size }, frameW, frameH)` 以画幅 px 返回收拢时的 `row` 方框、展开后的 `card` 方框与 `reply` 按钮的中心，供自带的指针或一件你自己的转场使用（`pointer={false}` 隐藏内建指针）：`const g = rowExpandGeometry({ index: 1, w: 1680, h: 900, size: 31 }, 1920, 1080);`
 - 数字：悬停填充 4 f，从展开前 12 f 开始；按压提前 2 f；展开 20 f，走 `cubic-bezier(0.3, 0, 0.1, 1)`（位置、尺寸、圆角从尺寸的 0.5 到 0.95、阴影等级 1 到 6）；主题放大 1.45 倍；详情块从 +10 f 起上升 18 px，间隔 3 f；指针在 +48 f 到达 Reply；收拢 18 f。
 - 注意事项：给消息真实的内容（一个金额、几行条目、一个附件）；预览保持短到能一行放下。
@@ -164,7 +164,7 @@ title: "素材库：产品界面"
 - 注意事项：`doneAt` 之后留 10 f 再切。
 
 ### CalendarWave
-一周以波纹填满：一张日历卡片（标志、月份、Today、Day / Week / Month 切换、星期表头、小时线、横过今天的一条当前线）；每个日程先以自己颜色的浅色幽灵出现，随一道波斜穿过这一周，然后取得各自的色调、色条、标题与时间。
+一周以波纹填满：一张日历卡片（标识、月份、Today、Day / Week / Month 切换、星期表头、小时线、横过今天的一条当前线）；每个日程先以自己颜色的浅色幽灵出现，随一道波斜穿过这一周，然后取得各自的色调、色条、标题与时间。
 ```tsx
 <CalendarWave L={lookLight('#2B5BFF', '#E9EBEF')} events={[{ day: 0, start: 9, len: 1, title: 'Stand-up', color: '#3D6BFF' }, ...]} at={T.week} wave={24} w={1680} h={900} size={33} />
 ```
@@ -174,7 +174,7 @@ title: "素材库：产品界面"
 ## 输入与状态
 
 ### PromptAnswer
-一个提示在两行高的输入框里敲出（工具胶囊、模型胶囊、麦克风、发送），一枚指针在最后几个词落位时弧线落到发送上，发送圆盘回应一次按压，文字飞出输入框、进入它自己的中性气泡，一张答复卡片从输入框里长出：智能助手的标志与一道微光掠过的状态，答复逐词到来，一行结果（一份文件与两个动作），状态落定为所花的时间。
+一个提示在两行高的输入框里敲出（工具胶囊、模型胶囊、麦克风、发送），一枚指针在最后几个词落位时弧线落到发送上，发送圆盘回应一次按压，文字飞出输入框、进入它自己的中性气泡，一张答复卡片从输入框里长出：智能助手的标识与一道微光掠过的状态，答复逐词到来，一行结果（一份文件与两个动作），状态落定为所花的时间。
 ```tsx
 <PromptAnswer L={lookLight('#E8572A', '#EFEDEA')} at={T.prompt} prompt="Draft a launch note for Friday" answer="Field kit 2 ships Friday: ..." status="Writing" y={850} w={1360} size={34} mark={<Brand ... />} />
 ```
@@ -224,7 +224,7 @@ title: "素材库：产品界面"
 - 注意事项：停上的那一行文字要短到能整行读完；计数器每帧都是整数。
 
 ### GhostFill
-围着标志的幽灵槽位（比底面深一个色阶，向场地边缘淡出）逐枚取得颜色，一次一枚应用 tile，散落各处，间隔不断缩短；少数几枚旁边弹出标签胶囊。用于“一整套工具在一个地方”。
+围着标识的幽灵槽位（比底面深一个色阶，向场地边缘淡出）逐枚取得颜色，一次一枚应用 tile，散落各处，间隔不断缩短；少数几枚旁边弹出标签胶囊。用于“一整套工具在一个地方”。
 ```tsx
 <GhostFill L={lookLight('#2B5BFF', '#F7F5F0')} at={T.suite} items={[{ c: 0, r: -2, icon: 'Music', colors: [...] }, ...]} cols={5} rows={3} center={<Mark />} labels={[{ item: 2, text: 'Beat sync', f: 52 }]} />
 ```
@@ -255,10 +255,10 @@ title: "素材库：产品界面"
 <HubPill L={lookLight('#1D1F24', '#F6F4EF')} at={T.hub} words={['Works', 'inside', 'your', 'stack']} tiles={[{ mark: <Brand name="figma" size={62} />, dot: '#F2B33D', dx: -0.31, dy: -0.21, word: 0 }, ...]} flyAt={62} />
 ```
 - 数字：词每隔 12、14、9 f；胶囊 3 f 内步进到新宽度；颜色行走为金、玫瑰、珊瑚、鼠尾草绿、蓝、藏青、墨，每步 2 f；tile 3 f 内从 0.6 弹到 1，为画幅高的 0.11，圆角 22 %；飞出 12 f ease-in，到 1.35。
-- 注意事项：三到五个词；tile 用工具的真实标志。
+- 注意事项：三到五个词；tile 用工具的真实标识。
 
 ### ChipRoll
-句子里的一枚应用芯片（标志与名字）像老虎机滚轮一样竖向滚动；下一枚芯片在下方以 30 % 露头，滚轮先蠕行，再步进，一次比一次快；芯片的宽度跟随自己的名字，整行合拢。
+句子里的一枚应用芯片（标识与名字）像老虎机滚轮一样竖向滚动；下一枚芯片在下方以 30 % 露头，滚轮先蠕行，再步进，一次比一次快；芯片的宽度跟随自己的名字，整行合拢。
 ```tsx
 <ChipRoll L={lookLight('#2B5BFF', '#F0F0F0')} at={T.roll} before="find every" after="file you made" chips={[{ name: 'Figma', mark: <Brand name="figma" size={40} /> }, ...]} steps={[22, 34]} stepDur={[6, 4]} size={64} />
 ```

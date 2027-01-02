@@ -4,9 +4,9 @@ title: "素材库：设计预设"
 
 # 素材库：设计预设
 
-**用途**： 把整套外观记成 token，连同与之配套的底面和素材。优先取用 `Quiet`（一句逐渐长出的陈述）、`Drafting`（结构与一个响亮的颜色）、`Cream`（做一件事的助手）、`Ember`（黑暗与一道光）与 `Gallery`（人及其作品）。不在本册：运动（预设什么也不动；它的 `moves` 点名素材）、紫色或绿色的外观、淡渐变底面。预设只在设计样片带上展示，还没有在整部影片上试过。每款配哪些底面与文字动作：[底面与外观](/v2/library#a-ground-and-a-look)。
+**用途**： 把整套外观记成 token，连同与之配套的底面和素材。优先取用 `Quiet`（一句逐渐长出的陈述）、`Drafting`（结构与一个响亮的颜色）、`Cream`（做一件事的助手）、`Ember`（黑暗与一道光）与 `Gallery`（人及其作品）。不在本册：运动（预设什么也不动；它的 `moves` 点名素材）、紫色或绿色的外观、淡渐变底面。预设只在设计样片带上展示，还没有在整部影片上试过。每款配哪些底面与文字动作：[底面与外观](/v2/library#底面与外观)。
 
-命名的外观，记成带类型的 token 对象（`Design`：palette、grounds、type scale 与 weights、radii、shadow recipe、stroke、texture），影片将其铺进自己的 token（`const W = { ...Quiet.palette, radius: Quiet.radii.card }`）。一个预设就是一件素材：`designs/Quiet.ts` 里的 `export const Quiet: Design = { ... }`。每件素材住在 `src/kit/library/designs/`（一件一文件，以它命名），目录条目在 `src/kit/library/catalog/design.ts`（`category: 'design'`），并在 `library-designs` 样片带里占一个 segment（`src/films/library/ReelDesigns.tsx`）；`frames.mjs library --category design` 会列出它们。新增素材按 [library.md](/v2/library#how-to-add-a-piece) 的清单来；下面两张表由目录生成。
+命名的外观，记成带类型的 token 对象（`Design`：palette、grounds、type scale 与 weights、radii、shadow recipe、stroke、texture），影片将其铺进自己的 token（`const W = { ...Quiet.palette, radius: Quiet.radii.card }`）。一个预设就是一件素材：`designs/Quiet.ts` 里的 `export const Quiet: Design = { ... }`。每件素材住在 `src/kit/library/designs/`（一件一文件，以它命名），目录条目在 `src/kit/library/catalog/design.ts`（`category: 'design'`），并在 `library-designs` 样片带里占一个 segment（`src/films/library/ReelDesigns.tsx`）；`frames.mjs library --category design` 会列出它们。新增素材按 [library.md](/v2/library#如何新增素材) 的清单来；下面两张表由目录生成。
 
 它的样片带 segment 把它放在 `<DesignSwatch design={Quiet} />` 上展示（预设的底面、一张用它的 surface 的卡、用它的墨色的字号层级、色板化作芯片）；`Design` 与 `DesignSwatch` 在 `designs/_shared.tsx` 里。预设是一副起手外观，绝不是影片的想法：世界仍然来自产品（[worlds.md](/v2/worlds)）。
 
@@ -16,20 +16,20 @@ title: "素材库：设计预设"
 
 | 素材 | 用途 | 时长 | 外观 | 何时用它 |
 |---|---|---|---|---|
-| [Drafting](#drafting#drafting) | build | 75 f | 一块白色画布，安静的细线画出格律，黑字，一种饱和强调色只当工具标记，加一次满铺 | 想要结构与一个响亮颜色的产品或开发者品牌 |
-| [Blockprint](#blockprint#blockprint) | build | 75 f | 按章节更换的平涂海报色场，更深一档的网格倾斜成等距地板，板材靠自己的面受光，小写词 | 用方块与色场讲述的基础设施或数据产品 |
-| [Nightdesk](#nightdesk#nightdesk) | build | 75 f | 一张黑色制图台：虚线规则线、方形刻度、一枚细环、白色的技术感文字、极小的数据标签、一种信号色 | 有照片与仪表盘要框住的开发者、活动或夜晚影片 |
-| [Ember](#ember#ember) | build | 75 f | 纯黑与一道可见光源的暖光，白字，带细线边的深色玻璃芯片，关键词上琥珀色 | 用黑暗与一道光讲述的语音、模型或高端产品 |
-| [Gallery](#gallery#gallery) | build | 75 f | 米色底面，一种调色的暖调纪实照片，一种深墨，平涂胶囊与圆角瓦片，照片上绘出的白色轮廓，一种细体字 | 讲人及其作品的品牌影片 |
-| [Quiet](#quiet#quiet) | build | 75 f | 白色或中性灰的舞台，中线上放一句话，图片嵌进行内，带柔阴影的轻量 UI，一个蓝词 | 故事是一句逐渐长出的陈述的说明影片 |
-| [Cream](#cream#cream) | build | 75 f | 暖米色底面，安静的 grotesk 陈述，问候语用正文衬线体，忠实的浅色 UI，一种大地色强调，两枚缓转的淡圆 | 展示做完一件事全过程的助手或写作产品 |
-| [Folio](#folio#folio) | build | 75 f | 纸灰底上淡网格中的大字衬线声腔，编辑感图片满幅出血，角标与手柄用一种陶土色强调 | 以衬线体为声腔的图像或时尚产品 |
-| [Pixel](#pixel#pixel) | build | 75 f | 每个场景都用同一种屏幕材料：黑底上的圆点、一片半调场、点阵写出的词，一个场景内点距恒定 | 一支短的表达性文字影片，或一支关于屏幕的钩子短片 |
-| [Sketchbook](#sketchbook#sketchbook) | build | 75 f | 暖纸，百叶窗阴影下的板岩色裁切垫，一种干刷马克笔色，带短阴影的瓦片与贴纸，正中央一个主字 | 该有手工感的黑客松、创客或拼贴影片 |
-| [Cobalt](#cobalt#cobalt) | build | 75 f | 一整块平涂群青作底面，带淡弧，带细线边的白色玻璃卡，句首大写的大标题 | 品牌就是一种饱和蓝的创作者或电商产品 |
-| [Frost](#frost#frost) | build | 75 f | 用户给的照片或实拍作底面，其上覆磨砂玻璃胶囊与面板、透出图片，白字，一枚黑色发送按钮 | 用户给了图片时的消费级助手，落在世界里（天空、旅行、健康） |
-| [Tray](#tray#tray) | build | 75 f | 浅灰虚空上看起来真实的物件：一只带受光斜边的白托盘、方圆插槽，细体衬线引句下的加粗 grotesk 词 | 把应用与工具当作物件的开场，收在组合字标上 |
-| [Shout](#shout#shout) | build | 75 f | 紧凑的加粗 grotesk，行与行叠压并被画幅裁切，用小字衬出尺度，平涂标签旋转 -3 度，一次红色满铺，一幅坐标网格 | 文字即画面的机构或发布片收尾 |
+| [Drafting](#drafting) | build | 75 f | 一块白色画布，安静的细线画出格律，黑字，一种饱和强调色只当工具标记，加一次满铺 | 想要结构与一个响亮颜色的产品或开发者品牌 |
+| [Blockprint](#blockprint) | build | 75 f | 按章节更换的平涂海报色场，更深一档的网格倾斜成等距地板，板材靠自己的面受光，小写词 | 用方块与色场讲述的基础设施或数据产品 |
+| [Nightdesk](#nightdesk) | build | 75 f | 一张黑色制图台：虚线规则线、方形刻度、一枚细环、白色的技术感文字、极小的数据标签、一种信号色 | 有照片与仪表盘要框住的开发者、活动或夜晚影片 |
+| [Ember](#ember) | build | 75 f | 纯黑与一道可见光源的暖光，白字，带细线边的深色玻璃芯片，关键词上琥珀色 | 用黑暗与一道光讲述的语音、模型或高端产品 |
+| [Gallery](#gallery) | build | 75 f | 米色底面，一种调色的暖调纪实照片，一种深墨，平涂胶囊与圆角瓦片，照片上绘出的白色轮廓，一种细体字 | 讲人及其作品的品牌影片 |
+| [Quiet](#quiet) | build | 75 f | 白色或中性灰的舞台，中线上放一句话，图片嵌进行内，带柔阴影的轻量 UI，一个蓝词 | 故事是一句逐渐长出的陈述的说明影片 |
+| [Cream](#cream) | build | 75 f | 暖米色底面，安静的 grotesk 陈述，问候语用正文衬线体，忠实的浅色 UI，一种大地色强调，两枚缓转的淡圆 | 展示做完一件事全过程的助手或写作产品 |
+| [Folio](#folio) | build | 75 f | 纸灰底上淡网格中的大字衬线声腔，编辑感图片满幅出血，角标与手柄用一种陶土色强调 | 以衬线体为声腔的图像或时尚产品 |
+| [Pixel](#pixel) | build | 75 f | 每个场景都用同一种屏幕材料：黑底上的圆点、一片半调场、点阵写出的词，一个场景内点距恒定 | 一支短的表达性文字影片，或一支关于屏幕的钩子短片 |
+| [Sketchbook](#sketchbook) | build | 75 f | 暖纸，百叶窗阴影下的板岩色裁切垫，一种干刷马克笔色，带短阴影的瓦片与贴纸，正中央一个主字 | 该有手工感的黑客松、创客或拼贴影片 |
+| [Cobalt](#cobalt) | build | 75 f | 一整块平涂群青作底面，带淡弧，带细线边的白色玻璃卡，句首大写的大标题 | 品牌就是一种饱和蓝的创作者或电商产品 |
+| [Frost](#frost) | build | 75 f | 用户给的照片或实拍作底面，其上覆磨砂玻璃胶囊与面板、透出图片，白字，一枚黑色发送按钮 | 用户给了图片时的消费级助手，落在世界里（天空、旅行、健康） |
+| [Tray](#tray) | build | 75 f | 浅灰虚空上看起来真实的物件：一只带受光斜边的白托盘、方圆插槽，细体衬线引句下的加粗 grotesk 词 | 把应用与工具当作物件的开场，收在组合字标上 |
+| [Shout](#shout) | build | 75 f | 紧凑的加粗 grotesk，行与行叠压并被画幅裁切，用小字衬出尺度，平涂标签旋转 -3 度，一次红色满铺，一幅坐标网格 | 文字即画面的机构或发布片收尾 |
 
 <!-- /library:pieces -->
 
@@ -69,7 +69,7 @@ const ui = { ...lightUI, accent: D.palette.accent, ink: D.palette.ink, font: D.t
 | Tray | 0.09 | 0.14 | 0.19 |
 | Shout | 0.12 | 0.185 | 0.21 |
 
-这些比例是各外观的倾向，不是影片的字号：在影片里，陈述按词数取 [type.md](/v2/type#2-size-by-word-count) 的字号（绝不低于 64 px），这些比例只说明一款外观偏向哪边。画面繁杂时，陈述移到底面上或画面的一条平静色带上；绝不在它下面垫底板（[不需要的卡一律不做](/v2/motion-cards-ui#house-rules)）。
+这些比例是各外观的倾向，不是影片的字号：在影片里，陈述按词数取 [type.md](/v2/type#2-按词数定字号) 的字号（绝不低于 64 px），这些比例只说明一款外观偏向哪边。画面繁杂时，陈述移到底面上或画面的一条平静色带上；绝不在它下面垫底板（[不需要的卡一律不做](/v2/motion-cards-ui#通用守则)）。
 
 ### Drafting
 
@@ -89,7 +89,7 @@ const ui = { ...lightUI, accent: D.palette.accent, ink: D.palette.ink, font: D.t
 
 ### Gallery
 
-米色 #F2ECE3，深墨 #1D2B45，一种细体字（Inter 300，钩子句 88 px），一种调色的暖调照片，胶囊与瓦片圆角 28 px，照片上绘出的细白轮廓（PhotoPlate `shapes`），杏色与天蓝作平涂形状；无阴影。注意事项：只配用户自己的照片或过了[图片基准](/v2/motion-imagery#house-rules)的产品图片；每张照片共用一种调色；影片里陈述字号在 430 以上。
+米色 #F2ECE3，深墨 #1D2B45，一种细体字（Inter 300，钩子句 88 px），一种调色的暖调照片，胶囊与瓦片圆角 28 px，照片上绘出的细白轮廓（PhotoPlate `shapes`），杏色与天蓝作平涂形状；无阴影。注意事项：只配用户自己的照片或过了[图片基准](/v2/motion-imagery#通用守则)的产品图片；每张照片共用一种调色；影片里陈述字号在 430 以上。
 
 ### Quiet
 
@@ -117,7 +117,7 @@ const ui = { ...lightUI, accent: D.palette.accent, ink: D.palette.ink, font: D.t
 
 ### Frost
 
-一张照片或一段实拍当作底面（PhotoPlate），其上覆磨砂玻璃（16 % 白、20 px 背景模糊、30 % 白的 1 px 边缘），胶囊高为画幅高的 6 %，面板圆角 30 px，白字 Inter 500、64 px，一枚黑色圆形发送按钮。注意事项：只配用户给的或过了[图片基准](/v2/motion-imagery#house-rules)的产品图片；玻璃是真实界面（助手的输入框、它的答复），绝不当一行字的底板；没有这样的图片就换一款外观。
+一张照片或一段实拍当作底面（PhotoPlate），其上覆磨砂玻璃（16 % 白、20 px 背景模糊、30 % 白的 1 px 边缘），胶囊高为画幅高的 6 %，面板圆角 30 px，白字 Inter 500、64 px，一枚黑色圆形发送按钮。注意事项：只配用户给的或过了[图片基准](/v2/motion-imagery#通用守则)的产品图片；玻璃是真实界面（助手的输入框、它的答复），绝不当一行字的底板；没有这样的图片就换一款外观。
 
 ### Tray
 

@@ -4,21 +4,21 @@ title: "图形工具"
 
 # 图形工具
 
-在影片里[选定交接](/studio/motion-design#choose-the-handoff)。用下面的简短搭建配**一个**示例即可。每一节都可以单独尝试。把示例文案、时序、手势和画面美术换成你自己的。Python 辅助函数是可选的。
+在影片里[选定交接](/studio/motion-design#选择交接)。用下面的简短搭建配**一个**示例即可。每一节都可以单独尝试。把示例文案、时序、手势和画面美术换成你自己的。Python 辅助函数是可选的。
 
 | 任务 | 示例 |
 | --- | --- |
-| 引导阅读 | [跟随一个短语](/studio/graphic-tools#follow-a-phrase)、[给入场加一道快门](/studio/graphic-tools#keep-the-word-sharp-at-rest)、[错开一次动作](/studio/graphic-tools#vary-just-the-starts) |
-| 让句子保持连贯 | [打开一个空位](/studio/graphic-tools#make-an-opening)、[重写两处文字](/studio/graphic-tools#rewrite-a-line)、[改变一个词的字重](/studio/graphic-tools#let-pressure-change-one-word) |
-| 让笔画动起来 | [让一行文字贴合路径](/studio/graphic-tools#let-the-line-follow-the-subject)、[边画边修正一笔](/studio/graphic-tools#revise-a-stroke-while-it-is-being-drawn)、[印上一条弯带](/studio/graphic-tools#keep-artwork-and-lettering-on-one-surface)、[作画](/studio/graphic-tools#draw-part-of-a-textured-stroke)、[摊平](/studio/graphic-tools#unroll-a-painting-into-a-control) |
-| 把一个形状带进新画面 | [对齐轮廓](/studio/graphic-tools#give-a-stroke-another-job)、[保住字腔](/studio/graphic-tools#keep-the-opening-inside-a-letter)、[从一笔撑满画面](/studio/graphic-tools#fill-the-frame-from-a-stroke)、[在一条边上换掉两层](/studio/graphic-tools#coordinate-a-crossing)、[融合墨迹](/studio/graphic-tools#paint-moving-ink) |
-| 用字形绘制承载镜头 | [托住投影](/studio/tools#play-footage-through-type)、[换掉印刷网点里的墨色](/studio/effects#hold-the-edge-on-type) |
-| 排布一组元素 | [守住阅读空间](/studio/graphic-tools#move-a-collection-around-the-read) |
-| 检查一次转场 | [找出碰撞与被盖住的字母](/studio/graphic-tools#check-a-moving-line)、[量一量接缝](/studio/graphic-tools#compare-both-sides-of-a-cut) |
+| 引导阅读 | [跟随一个短语](/studio/graphic-tools#跟随一个短语)、[给入场加一道快门](/studio/graphic-tools#让词静止时依然锐利)、[错开一次动作](/studio/graphic-tools#只让起点错开) |
+| 让句子保持连贯 | [打开一个空位](/studio/graphic-tools#打开一个空位)、[重写两处文字](/studio/graphic-tools#重写一行)、[改变一个词的字重](/studio/graphic-tools#让压感改变一个词) |
+| 让笔画动起来 | [让一行文字贴合路径](/studio/graphic-tools#让线条跟随主体)、[边画边修正一笔](/studio/graphic-tools#边画边修正一笔)、[印上一条弯带](/studio/graphic-tools#让画面与字形绘制共处一个表面)、[作画](/studio/graphic-tools#只画有质感笔画的一段)、[摊平](/studio/graphic-tools#把一幅画摊平成一个控件) |
+| 把一个形状带进新画面 | [对齐轮廓](/studio/graphic-tools#给一笔派上别的用场)、[保住字腔](/studio/graphic-tools#让开口留在字母内部)、[从一笔撑满画面](/studio/graphic-tools#从一笔撑满画面)、[在一条边上换掉两层](/studio/graphic-tools#协调一次穿越)、[融合墨迹](/studio/graphic-tools#绘制流动的墨迹) |
+| 用字形绘制承载镜头 | [托住投影](/studio/tools#让影像从文字中透出)、[换掉印刷网点里的墨色](/studio/effects#在文字上守住边缘) |
+| 排布一组元素 | [守住阅读空间](/studio/graphic-tools#围绕阅读内容重排一组元素) |
+| 检查一次转场 | [找出碰撞与被盖住的字母](/studio/graphic-tools#检查一条移动的线)、[量一量接缝](/studio/graphic-tools#比较一个剪辑点的两侧) |
 
 ## 搭建绘图环境
 
-本项目请使用[本地 Python 环境](/studio/tools#keep-type-sharp-through-a-camera-move)。把已安装技能的 `scripts` 目录加进 Python 路径。下面的绘图都以像素为单位，画在 1920 × 1080 画布上。请自备一款有授权的常规宽度无衬线字体。每个示例共用的变量与导入如下。
+本项目请使用[本地 Python 环境](/studio/tools#让文字在镜头运动中保持锐利)。把已安装技能的 `scripts` 目录加进 Python 路径。下面的绘图都以像素为单位，画在 1920 × 1080 画布上。请自备一款有授权的常规宽度无衬线字体。每个示例共用的变量与导入如下。
 
 Skia 场景请以不透明背景作为每帧的起点。把 `g.rgb(surface.makeImageSnapshot())` 返回给 `stage.render`。它会直接从 CPU 栅格读取 RGBA 或 BGRA，并返回一份新打包的 RGB 数组。绘图表面用普通的 8 位 sRGB 即可。通道转换可以用 OpenCV，但并非必需。在共享机器上，给它分配的 worker 线程要和 FFmpeg 的线程一起纳入预算。改动任何渲染路径之前，先按最终尺寸量一个运动镜头，并逐像素比较几帧。
 
@@ -56,7 +56,7 @@ def focus(canvas, frame):
 
 `box` 会给出整行过程中可见的 LTRB 边界。它可以驱动移动的选区、聚焦遮罩或开场。字母组保持成整体。要控制单个词，就绘制当时返回的 `groups`。每一组都有塑形好的 `ink`、共享的 `dx`，以及一个从零（聚焦中）到一（静止时）的 `remaining` 值。
 
-短句可以让文字在 `span` 内保持不动。要走一次从容的长距离横移，就用[字形绘制](/studio/tools#keep-type-sharp-through-a-camera-move)塑形单个 run，并设一个更窄的阅读区间。这样整行文字就能以连续速度在提示点之间移动。`span` 控制活动位置。周围文字的裁剪请自己设置。检查第一个词和最后一个词、每次交接的两侧，以及任何被裁到的上下文。如果观众得追着名词跑，就改写句子。
+短句可以让文字在 `span` 内保持不动。要走一次从容的长距离横移，就用[字形绘制](/studio/tools#让文字在镜头运动中保持锐利)塑形单个 run，并设一个更窄的阅读区间。这样整行文字就能以连续速度在提示点之间移动。`span` 控制活动位置。周围文字的裁剪请自己设置。检查第一个词和最后一个词、每次交接的两侧，以及任何被裁到的上下文。如果观众得追着名词跑，就改写句子。
 
 ## 让词静止时依然锐利
 
@@ -80,11 +80,11 @@ def enter(canvas, frame):
 
 这里的 `frame` 是帧号，可以带小数部分。`path_at` 为每个瞬间提供一条填充路径。墨迹可以带一个静止的着色器。相同的姿态保持矢量级锐利。曝光缓冲会跟随可见的裁剪范围。如果某一帧移动了 70 像素，0.4 的快门会把墨迹摊开约 28 像素。本地试试 14–28 个采样，并检查最细的主干笔画。在剪辑点上用 `cut=True`，让全部采样都取自入场一侧。
 
-满幅标题要用未经缩放的绘图画布。如果父级把画面放大了，就把 `density` 调高到匹配。遇到遮挡变化、移动的颜料、动画相机或多层叠压，就用 [stage](/studio/tools#render-and-mix) 对它们的**合成结果**采样。每个运动层各选一种曝光。把两种曝光套在同一个动作上，会让它过于发糊。
+满幅标题要用未经缩放的绘图画布。如果父级把画面放大了，就把 `density` 调高到匹配。遇到遮挡变化、移动的颜料、动画相机或多层叠压，就用 [stage](/studio/tools#渲染与混音) 对它们的**合成结果**采样。每个运动层各选一种曝光。把两种曝光套在同一个动作上，会让它过于发糊。
 
 ## 只让起点错开
 
-在[第四个实时习作](/studio/motion-design#try-the-live-studies)里，把九个相同跳跃的起点错开，就让一个词变成了波浪。在两种不同的延迟下比较**同一时刻的同一画面**。对这句话来说，动作本身就是重点。在普通行文里，口播语组要保持在一起。
+在[第四个实时习作](/studio/motion-design#试试实时习作)里，把九个相同跳跃的起点错开，就让一个词变成了波浪。在两种不同的延迟下比较**同一时刻的同一画面**。对这句话来说，动作本身就是重点。在普通行文里，口播语组要保持在一起。
 
 先把整行文字塑形完成。在基线上看起来严丝合缝的一对字母，等其中一个越过另一个时可能相撞。在抬升**之前**只把过紧的缝隙打开，整个交叉期间保留这个空间，最后一个字母落定后再还回去。这里的 `step` 是 60 fps 下以帧计的非负延迟。
 
@@ -113,7 +113,7 @@ def lift(canvas, frame, step=3):
     g.expose(canvas, moving, frame, black, shutter=.36, samples=8)
 ```
 
-用 `step=0` 看 24 帧和 36 帧，再用 `step=3` 看一遍。下一次变化的时刻从上一次落定开始起算。比如，把延迟转移到某个标记中三条笔带的起点上。用 `dict(enumerate(passes(f, 3)))` [检查真实接触](/studio/graphic-tools#check-a-moving-line)。一个塑形簇可能包含不止一个字符。对连写文字，要按视觉顺序使用连续的词组，并保持连接处完好。
+用 `step=0` 看 24 帧和 36 帧，再用 `step=3` 看一遍。下一次变化的时刻从上一次落定开始起算。比如，把延迟转移到某个标记中三条笔带的起点上。用 `dict(enumerate(passes(f, 3)))` [检查真实接触](/studio/graphic-tools#检查一条移动的线)。一个塑形簇可能包含不止一个字符。对连写文字，要按视觉顺序使用连续的词组，并保持连接处完好。
 
 ## 让线条跟随主体
 
@@ -161,7 +161,7 @@ def correct(canvas, f):
         canvas.drawCircle(x0, y0, 16, blue)
 ```
 
-两条线都从第一个点走到最后一个点。只提供内部对位点，且在两条路径上都按递增顺序给出。每个数字都是从零起的顶点索引。如果某条线的笔尖走向不对，先把它反转。`run` 是沿原始线的分数距离。每一段都保留两份画法中的每个拐角。检查各对位点之间的手势是否仍然成立。封闭形状请用[对齐的轮廓](/studio/graphic-tools#give-a-stroke-another-job)。
+两条线都从第一个点走到最后一个点。只提供内部对位点，且在两条路径上都按递增顺序给出。每个数字都是从零起的顶点索引。如果某条线的笔尖走向不对，先把它反转。`run` 是沿原始线的分数距离。每一段都保留两份画法中的每个拐角。检查各对位点之间的手势是否仍然成立。封闭形状请用[对齐的轮廓](/studio/graphic-tools#给一笔派上别的用场)。
 
 ### 让画面与字形绘制共处一个表面
 
@@ -283,7 +283,7 @@ def expand(canvas, frame):
 
 尺寸可以不同。保留的字形和两个替换都会跟随这个尺寸变化。字体和字重要保持一致。试着把标题里的动词移交到对应的 UI 控件上。如果离开的字母看起来会顶着动词拼出新词，就在基线上方或下方把**整个**离开的组遮掉。逐帧过一遍它最后六帧，读一读实际出现的字。横向移动可能让 “draw it” 一瞬间变成 “drawit”。
 
-对重复出现的词，用 `("day", 0, 1)` 这样的元组把第一次出现接到第二次。子串匹配要显式处理。塑形后的字形要保持同样的视觉顺序。字母不得不交叉穿过时，就另选锚点，或在变化处剪开。想让动的东西更少，就保留[一个短短的短语](/studio/type-and-vfx#keep-the-letters-that-do-both-jobs)。
+对重复出现的词，用 `("day", 0, 1)` 这样的元组把第一次出现接到第二次。子串匹配要显式处理。塑形后的字形要保持同样的视觉顺序。字母不得不交叉穿过时，就另选锚点，或在变化处剪开。想让动的东西更少，就保留[一个短短的短语](/studio/type-and-vfx#保住身兼两职的字母)。
 
 ### 让压感改变一个词
 
@@ -327,7 +327,7 @@ def speak(canvas, p):
 
 每条路径只用一条闭合轮廓。在屏幕像素上对齐拐角，并在每一处功能变化上加一对点，比如竖笔变成弧肩的地方。轮廓可以从任意位置开始，绕向也不限。默认的 `step=2` 以像素为单位采样。调小它可以细化曲线。每一对点都必须在 `tolerance=4` 内吸附到真实点上。首尾两帧**运动中的**画面和中间姿态都要检查。
 
-不对称的运动，可以用 `cursor.pair.start` 的 x 或 y 分量让一部分变化延后，并给 `at` 提供逐顶点的相位。相邻延迟要足够接近，避免出现折叠。零和一两个端点就是原始路径。孔洞要单独配对；开口数量变化时，改用[覆盖绘制](/studio/graphic-tools#paint-moving-ink)。
+不对称的运动，可以用 `cursor.pair.start` 的 x 或 y 分量让一部分变化延后，并给 `at` 提供逐顶点的相位。相邻延迟要足够接近，避免出现折叠。零和一两个端点就是原始路径。孔洞要单独配对；开口数量变化时，改用[覆盖绘制](/studio/graphic-tools#绘制流动的墨迹)。
 
 ### 让开口留在字母内部
 
@@ -375,7 +375,7 @@ def open_quote(canvas, p):
     return path
 ```
 
-用返回的路径去裁剪第二种颜色或下一幅图。`lt.ink_window(path, aspect=16/9)` 会在可见填充中搜索，容许孔洞和分离的碎块，再把结果对照矢量做校验。想指定某一笔，就只传那个剪影。描边路径则用 `paint.getFillPath` 得到的填充轮廓。字母的中空部分用 `glyph.opening()` 取[字腔](/studio/tools#keep-type-sharp-through-a-camera-move)。多留一点边框，并在交付分辨率下检查接合处。纤细或繁复的画面可能需要 `resolution=768`。拟合出的框是轴对齐的。任何转弯都要在测量的那一刻之前完成。
+用返回的路径去裁剪第二种颜色或下一幅图。`lt.ink_window(path, aspect=16/9)` 会在可见填充中搜索，容许孔洞和分离的碎块，再把结果对照矢量做校验。想指定某一笔，就只传那个剪影。描边路径则用 `paint.getFillPath` 得到的填充轮廓。字母的中空部分用 `glyph.opening()` 取[字腔](/studio/tools#让文字在镜头运动中保持锐利)。多留一点边框，并在交付分辨率下检查接合处。纤细或繁复的画面可能需要 `resolution=768`。拟合出的框是轴对齐的。任何转弯都要在测量的那一刻之前完成。
 
 ## 协调一次穿越
 
@@ -420,7 +420,7 @@ python "<S>/graphic_study.py" --font "fonts/Regular.ttf" --ink "close" --size 96
 
 看 i 上的点、e 的开口，以及靠得最近的一对竖笔。哪些需要保持可见？选出能达成连接的最小半径，再在运动帧上验证。在遮罩像素与输出像素之间换算时，2× 栅格要把遮罩半径乘以 2。
 
-剪影需要对位时用 [InkFlow](/studio/type-and-vfx#let-one-stroke-open-into-letters)。用 `g.cover(canvas, coverage, paint, (x, y, x + width, y + height))` 从 `flow.at(progress)` 绘制覆盖。目标区域是 LTRB，即使源遮罩用的是 `(x, y, width, height)`。遮罩可以承载纯色或着色器。静止时要回到锐利的矢量。进行到一半时，字腔和字母间隙都要检查。词移动之后墨迹还在漂移的情况，试试[从字形绘制本身拖出一条尾迹](/studio/effects#leave-a-trail)。粗壮的形状或幅度极大的变化，则把对形状的直接裁切与完整变形比较一下。
+剪影需要对位时用 [InkFlow](/studio/type-and-vfx#让一笔展开成字母)。用 `g.cover(canvas, coverage, paint, (x, y, x + width, y + height))` 从 `flow.at(progress)` 绘制覆盖。目标区域是 LTRB，即使源遮罩用的是 `(x, y, width, height)`。遮罩可以承载纯色或着色器。静止时要回到锐利的矢量。进行到一半时，字腔和字母间隙都要检查。词移动之后墨迹还在漂移的情况，试试[从字形绘制本身拖出一条尾迹](/studio/effects#留下拖尾)。粗壮的形状或幅度极大的变化，则把对形状的直接裁切与完整变形比较一下。
 
 ## 围绕阅读内容重排一组元素
 
@@ -452,9 +452,9 @@ def watch(frame):
 
 `sites` 和 `assign` 依赖 SciPy。白色遮罩给出画面可用的区域，黑色遮罩排除区域。可以试试取自场景的一个剪影。可选的 `origin` 把裁剪换算到输出坐标。半径要能框住画面在最偏转角度下的样子。单一半径或每项一个半径都行。尺寸不等的瓦片，要么在尺寸组内部分配，要么打乱之前就用最大的半径。
 
-`Routes` 和 `encounters` 只需要 NumPy。保护矩形只留一个，`pad` 里要给条目本身、阴影和曝光留出余量。单独一条通道可以用更大的 `pad`。两端本来就必须避开这块区域。直线航线在可能时保持直线。太紧的端点会让转弯的余量变小。检查各转弯处方向的变化。在快门两侧采样 `collect`，得到用于[运动模糊](/studio/effects#passing-images)的移动量。
+`Routes` 和 `encounters` 只需要 NumPy。保护矩形只留一个，`pad` 里要给条目本身、阴影和曝光留出余量。单独一条通道可以用更大的 `pad`。两端本来就必须避开这块区域。直线航线在可能时保持直线。太紧的端点会让转弯的余量变小。检查各转弯处方向的变化。在快门两侧采样 `collect`，得到用于[运动模糊](/studio/effects#掠过的图像)的移动量。
 
-被保护的行保持无遮挡。条目之间仍可能互相**覆盖**。每次相遇都会报告 `pair`、该步内最接近的 `phase`，以及假定该步内直线移动时带符号的边缘 `clearance`（以像素计）。曲线上要采样得更细。有意安排的遮挡要维护好深度顺序。选定的图像被淹没时，就给抢位的到达重新计时，或改它的路径。用 [contacts](/studio/graphic-tools#check-a-moving-line) 核对真实墨迹。
+被保护的行保持无遮挡。条目之间仍可能互相**覆盖**。每次相遇都会报告 `pair`、该步内最接近的 `phase`，以及假定该步内直线移动时带符号的边缘 `clearance`（以像素计）。曲线上要采样得更细。有意安排的遮挡要维护好深度顺序。选定的图像被淹没时，就给抢位的到达重新计时，或改它的路径。用 [contacts](/studio/graphic-tools#检查一条移动的线) 核对真实墨迹。
 
 ## 检查一条移动的线
 
@@ -469,7 +469,7 @@ def check(frame, park_name, river_name, route, route_paint):
         print(frame, hits)
 ```
 
-返回的一对意味着间隙内（含边界）存在前景像素。直接重叠用 `gap=0`。只检查本应分开的图层。有意的穿越要在合成结果上做可见性测试。任何被标记的帧都要在完整尺寸和手机宽度下查看。参见[对比度测试](/studio/type-and-vfx#protect-a-line-while-something-crosses-it)。
+返回的一对意味着间隙内（含边界）存在前景像素。直接重叠用 `gap=0`。只检查本应分开的图层。有意的穿越要在合成结果上做可见性测试。任何被标记的帧都要在完整尺寸和手机宽度下查看。参见[对比度测试](/studio/type-and-vfx#有东西穿过时保护文字行)。
 
 在**有意揭示**的过程中，采样每个必要组还剩多少没被盖住。检查是否对一个已经能读的词又咬了一口。比如两个圆形图片窗口分开时，直边裁剪的缓动收得太早，可能让首尾字母又被盖住两帧。
 
@@ -484,7 +484,7 @@ def check_reveal(word_at, foreground_at, start, stop):
 
 用一个覆盖整个揭示过程的非空区间，并在计划离场之前结束。`word_at` 返回填充后的墨迹。`foreground_at` 提供同坐标系下的一条或多条**不透明**路径，包括它们真实的裁剪。损失为零也可能意味着这个词从未变得可见，最后一个值也要看。细节重要时按字母逐个重复。亚像素的变化和有意中断的阅读需要人来判断。在最终合成上检查模糊和对比度。
 
-在一部已有的影片上，[测量一行文字内部及周边的变化](/studio/tools#read-every-other-frame)。找一对帧，让大部分移动发生在文字之外，看看观众还在读什么。再研究一对文字本身发生变化的帧：那一帧里，视觉上是靠什么把含义传递过去的？
+在一部已有的影片上，[测量一行文字内部及周边的变化](/studio/tools#隔帧阅读)。找一对帧，让大部分移动发生在文字之外，看看观众还在读什么。再研究一对文字本身发生变化的帧：那一帧里，视觉上是靠什么把含义传递过去的？
 
 ### 比较一个剪辑点的两侧
 

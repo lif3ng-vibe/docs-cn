@@ -15,7 +15,7 @@ python evals/release.py --tag v3.1.0 --out dist/package --package-only
 (cd dist/package/assets && sha256sum --check SHA256SUMS.txt)
 ```
 
-打包器只使用 Python 标准库。便携版安装检查还需要 FFmpeg、ffprobe 和 [Studio 依赖](/#install-studio)。
+打包器只使用 Python 标准库。便携版安装检查还需要 FFmpeg、ffprobe 和 [Studio 依赖](/#安装-studio)。
 
 ```sh
 python evals/studio.py --pack dist/tested.zip
@@ -26,7 +26,7 @@ cmp dist/tested.zip dist/package/assets/cinetic-studio.skill
 
 两个下载内容是完全相同的 ZIP 压缩包。它们的文件列表是显式声明的，且每个路径都以 `cinetic-studio/` 开头。要校验某个具体的下载文件，可将它的 SHA-256 与发布版本中 `SHA256SUMS.txt` 的对应条目比对。在 macOS 上使用 `shasum -a 256 -c SHA256SUMS.txt`。在 Windows 上对每个文件使用 `Get-FileHash -Algorithm SHA256`，再把结果与清单比对。
 
-要试用离线播放器和 Canvas 导出器，可在安装[可选的浏览器依赖](/guides/studio#check-the-standalone-pages)后运行 `python evals/studio_browser.py --export`。这些检查使用本地浏览器和临时项目。
+要试用离线播放器和 Canvas 导出器，可在安装[可选的浏览器依赖](/guides/studio#检查独立页面)后运行 `python evals/studio_browser.py --export`。这些检查使用本地浏览器和临时项目。
 
 ## 验证 3.1 更新影片
 

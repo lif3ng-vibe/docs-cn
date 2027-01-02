@@ -8,7 +8,6 @@ import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
 const GithubSlugger = require('github-slugger').default;
-const slugger = new GithubSlugger();
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const DOCS = path.join(ROOT, 'src/content/docs');
@@ -23,9 +22,26 @@ function* walk(dir) {
     else if (e.name.endsWith('.map.md')) yield p;
   }
 }
+// 映射文件名 → 页面 slug（投放命名：<name>-v2 表 v2/<name>；批目录定前缀）
+function pageSlugOfMap(rel) {
+  const raw = rel.replace(/\.map\.md$/, ''); // 如 t4/skill-v2、t2/setup
+  if (/^-v2$|v2$/.test(raw.replace(/^t\d+\//, '')) && raw.replace(/^t\d+\//, '').endsWith('-v2')) {
+    // <name>-v2 → v2/<name>（先于 index 判定，避免 t6/index-v2 覆盖首页映射）
+    return 'v2/' + raw.replace(/^t\d+\//, '').replace(/-v2$/, '');
+  }
+  const base = raw.replace(/^t\d+\//, '');
+  if (base === 'index') return 'index'; // 首页（marketing README 映射）
+  if (['setup', 'release', 'brand', 'studio', 'studio-previews', 'evaluation'].includes(base)) return `guides/${base}`;
+  if (rel.startsWith('t2/')) return `guides/${base}`;
+  if (rel.startsWith('t3/')) return `studio/${base}`;
+  if (rel.startsWith('t4/')) return `v2/${base}`;
+  return `v2/${base}`; // t5 / t6 全在 v2/
+}
+
 for (const f of walk(MAPS)) {
   const rel = path.relative(MAPS, f).replaceAll('\\', '/');
-  const slug = rel.replace(/\.map\.md$/, '');
+  const slug = pageSlugOfMap(rel);
+  const slugger = new GithubSlugger(); // 每文件独立实例：旧锚点按目标页各自的标题序列去重
   const m = new Map();
   for (const line of fs.readFileSync(f, 'utf8').split('\n')) {
     const parts = line.split('|').map((s) => s.trim());
@@ -58,9 +74,12 @@ const missing = new Map(); // 未命中的旧锚点（用于人工检查）
 for (const f of walkDocs(DOCS)) {
   const rel = path.relative(DOCS, f).replaceAll('\\', '/').replace(/\.md$/, '');
   let text = fs.readFileSync(f, 'utf8');
-  // 剥代码块与行内 code，避免改到示例
+  // 剥代码块与行内 code（占位还原），避免改到示例
   const fences = [];
-  const stripped = text.replace(/```[\s\S]*?```/g, (m) => `\u0000F${fences.push(m) - 1}\u0000`).replace(/`[^`\n]*`/g, '__CODE__');
+  const codes = [];
+  const stripped = text
+    .replace(/```[\s\S]*?```/g, (m) => `\u0000F${fences.push(m) - 1}\u0000`)
+    .replace(/`[^`\n]*`/g, (m) => `\u0000C${codes.push(m) - 1}\u0000`);
 
   const rewrite = (full, pre, target, anchor, post) => {
     const sitePath = target.split('#')[0];
@@ -73,10 +92,11 @@ for (const f of walkDocs(DOCS)) {
       return full;
     }
     const na = m.get(anchor);
-    if (!na || na === anchor) {
-      missing.set(`${slug}#${anchor}`, '映射里没有这条旧锚点');
+    if (!na) {
+      if (/^[a-z0-9-]+$/.test(anchor)) missing.set(`${slug}#${anchor}`, '映射里没有这条旧锚点');
       return full;
     }
+    if (na === anchor) return full; // 新旧锚点相同（英文标题保留项），空转
     fixed++;
     return pre + target + '#' + na + post;
   };
@@ -85,8 +105,8 @@ for (const f of walkDocs(DOCS)) {
     .replace(/(\]\()([^)\s]*)(#[^)\s]+)(\))/g, (m0, pre, t, a, post) => rewrite(m0, pre, t, a.slice(1), post))
     .replace(/(href=")([^"]*)(#)([^"]+)(")/g, (m0, pre, t, h, a, post) => rewrite(m0, pre, t, a, post));
 
-  // 还原代码块
-  out = out.replace(/\u0000F(\d+)\u0000/g, (m0, i) => fences[+i]);
+  // 还原代码块与行内 code
+  out = out.replace(/\u0000F(\d+)\u0000/g, (m0, i) => fences[+i]).replace(/\u0000C(\d+)\u0000/g, (m0, i) => codes[+i]);
   if (out !== text) fs.writeFileSync(f, out);
 }
 console.log(`rewrote ${fixed} anchors`);

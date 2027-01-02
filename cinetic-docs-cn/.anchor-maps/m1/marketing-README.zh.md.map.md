@@ -1,6 +1,6 @@
 # 锚点映射 — marketing/README.zh.md（m1 批）
 
-行格式：`原英文标题 | 中文标题 | 新锚点`（github-slugger 口径；站点建好构建后以实际生成 id 复核）
+行格式：`原英文标题 | 中文标题 | 中文标题
 
 Install Studio | 安装 Studio | 安装-studio
 Codex and Claude Code plugins | Codex 与 Claude Code 插件 | codex-与-claude-code-插件

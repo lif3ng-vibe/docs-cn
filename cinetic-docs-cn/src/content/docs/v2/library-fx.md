@@ -4,7 +4,7 @@ title: "素材库：收尾特效"
 
 # 素材库：收尾特效
 
-**用途**： 为已经成立的画面收尾的图层：光、一次冲击、一种屏幕材质、一枚分析式标识。优先考虑 `LightSweep`（表面接住光）、`ChromaHit`（一次落定）、`GlyphSheen`（点题词）、`ShimmerText`（产品在运转）与 `BackdropFocus`（来客压在它的屏幕上）。不在本册：接场（`MorphBox` 是唯一兼做接场的特效，其余都是[转场](/v2/library-turns)）、摄影机运动（[camera](/v2/library-camera)）、底面（[grounds](/v2/library-grounds)；`GlowBars` 是唯一可当底面用的特效）。别处的近邻：`TrackOverlay` 与 `TrackedType`（type）、`DotScreen` 与 `DotWord`（type）及 `DotLattice`（ground）、`MorphBox` 与 `CollapsePill`（turn）及 `ActionMorph`（ui）、`StepScan` 与 `CellStack`（object）、`CornerHunt` 与 `CornerLine`（type）及 `SelectFrame`（ui）、`BackdropFocus` 与 `RackFocus`（camera）、`GlowBars` 与 `PlanetRim`（ground）相邻；见 [library.md](/v2/library#near-neighbours-across-categories)。
+**用途**： 为已经成立的画面收尾的图层：光、一次冲击、一种屏幕材质、一枚分析式标识。优先考虑 `LightSweep`（表面接住光）、`ChromaHit`（一次落定）、`GlyphSheen`（点题词）、`ShimmerText`（产品在运转）与 `BackdropFocus`（来客压在它的屏幕上）。不在本册：接场（`MorphBox` 是唯一兼做接场的特效，其余都是[转场](/v2/library-turns)）、摄影机运动（[camera](/v2/library-camera)）、底面（[grounds](/v2/library-grounds)；`GlowBars` 是唯一可当底面用的特效）。别处的近邻：`TrackOverlay` 与 `TrackedType`（type）、`DotScreen` 与 `DotWord`（type）及 `DotLattice`（ground）、`MorphBox` 与 `CollapsePill`（turn）及 `ActionMorph`（ui）、`StepScan` 与 `CellStack`（object）、`CornerHunt` 与 `CornerLine`（type）及 `SelectFrame`（ui）、`BackdropFocus` 与 `RackFocus`（camera）、`GlowBars` 与 `PlanetRim`（ground）相邻；见 [library.md](/v2/library#跨类别的近邻)。
 
 让画面变得丰富的收尾图层：掠过表面的光、光源上的辉光、移动物体上的跟踪标识、点阵屏、落定时的通道分离，以及一个变成下一物的圆角形状。像其他东西一样从工具包导入（`import { LightSweep, Bloom, MorphBox } from '../../kit';`）。样片带 `library-fx` 带着名字播放每一件素材；`frames.mjs library --category fx` 会列出它们。
 
@@ -16,27 +16,27 @@ title: "素材库：收尾特效"
 
 | 素材 | 用途 | 时长 | 外观 | 何时用它 |
 |---|---|---|---|---|
-| [LightSweep](#lightsweep#lightsweep) | emphasis | 12 f | 一道光泽掠过表面一次，一道柔和的钟形光、没有硬边（只有 `edge` 才有炽热的前导线），裁剪进方框内 | 卡片、按钮或玻璃面板在重要的那一刻 |
-| [Bloom](#bloom#bloom) | emphasis, idle | 17 f | 光以自身颜色漫溢：在上面叠加一份模糊拷贝，受击时鼓胀一次 | 暗底上应该发光、或该脉冲一次的明亮之物 |
-| [TrackOverlay](#trackoverlay#trackoverlay) | idle, emphasis | 60 f | 覆在移动物体上的动作跟踪：随它转动的方框、中心圆点、实时坐标，以及目标之间绘制的虚线弧 | 覆在移动物体上的分析感、技术感图层 |
-| [DotScreen](#dotscreen#dotscreen) | idle, join | 30 f | 内容透过一张圆点网格呈现，像 LED 屏或粗网点的半调；动画改变点径即可做转场 | 一个大词或一张图片化作 LED 屏；两个画面穿过同一张网格的转场 |
-| [ChromaHit](#chromahit#chromahit) | emphasis | 2 f | 受击时颜色通道分离两帧再瞬间归位 | 观众看得见的一次落定：包住落地的那件东西 |
-| [MorphBox](#morphbox#morphbox) | build, join | 14 f | 一个圆角形状变成下一个（胶囊、卡片、窗口），每个阶段的内容在柔和边缘后擦入 | 承载对象：一个改变形状的表面留住视线；用于思考变成答案、胶囊变成卡片再变成窗口 |
-| [GradeResolve](#graderesolve#graderesolve) | build, emphasis | 9 f | 画面切换到一张渐变映射（暖调、冷调、热成像、双色）或回到自然色，按打乱顺序逐格进行，每格都是一次硬切 | 产品在读图：分析、分割、整理一个图库；或素材逐区还原到真实颜色 |
-| [Stepped](#stepped#stepped) | idle, build | 60 f | 套在任何运动上的一种处理：绘制图形一拍二，或像定格动画那样一步停 3-5 帧，每步偏出一丝，颗粒每帧都在动 | 要有手作感的拼贴或绘制场景；落定后微微晃动的剪纸 |
-| [ShimmerText](#shimmertext#shimmertext) | loop | 30 f | 一行小状态字，一道更亮或更暗的光带循环掠过；词与词在各次循环之间靠硬切更换 | 产品在运转：读取、思考、构建，观众在等待 |
-| [GlyphSheen](#glyphsheen#glyphsheen) | emphasis | 26 f | 光穿过字母：一条裁剪在字形内的柔和亮带掠过巨大的词一次，其下的字母提亮近白，后方一字母处带一道更淡的高光 | 巨字呈现的点题词或名字，完成的那个瞬间 |
-| [PenMarks](#penmarks#penmarks) | emphasis | 7 f | 一支笔在画面上：绕着某点的手绘圈、一个圆环、带头部的弯箭头、一段折线、一个勾，以发光光线或干性马克笔一拍二画出，再按顺序收回 | 指向画面中线条款所指的那一件事 |
-| [LensBulge](#lensbulge#lensbulge) | idle, enter | 14 f | 整个场景透过一面桶形镜头：中心鼓胀，边缘弯折且变暗，一丝色散边，可选加上被拍摄屏幕的像素网格 | 要让段落各镜头读作同一块正在被拍摄的屏幕的段落（设备上的鱼眼、显示器质感收尾） |
-| [GlowBars](#glowbars#glowbars) | enter, idle | 34 f | 一团浓烈的彩色光从暗底一角升起，透过条纹玻璃看去：窄而柔和的光柱在光漂移时缓缓倾斜 | 暗底上单一驻留物（对话框、输入区、字标）的底面 |
-| [BlobKnock](#blobknock#blobknock) | emphasis | 10 f | 一团软边色块滑入一行粗体字之下并落定；落定时整行字同时转白，没有任何字母被劈成两种颜色 | 浅底上加粗放大、道出变化的那行字 |
-| [CornerHunt](#cornerhunt#cornerhunt) | idle | 45 f | 一个取景框围着一句短语游走：隐形方框四角上的小方块，每帧点亮 1-4 个，方框在三种尺寸间跳变，从不补间 | 关于寻找、取景或选择的短语，驻留期间 |
-| [StepScan](#stepscan#stepscan) | loop | 16 f | 一个小方格网格，一行醒目的行按硬切逐级下移，离开的行退为中调，其余保持浅色；一个全浅的节拍，然后重新开始 | 机器逐行读取，放在说明它所读内容的那行字旁边 |
-| [FrostEdge](#frostedge#frostedge) | idle, exit | 40 f | 滚动列顶部的磨砂条带：滑入的东西变柔变淡，如同隔磨砂玻璃；或整个表面从磨砂中变清晰 | 聊天或信息流在页头之下滚走，没有生硬的截断边缘 |
-| [DriftField](#driftfield#driftfield) | build, idle | 70 f | 细小的发光圆点在种子位置逐一蹦现，漂移成一团松散的云；或短促的发丝线段闪现、存活几帧再滑走 | 夜底上安静的节拍；产品收集的诸多细小信号 |
-| [RingBurst](#ringburst#ringburst) | emphasis | 16 f | 按下时一圈半调网点从按钮上长出并逐渐稀疏，圆点在环顶处最大；没有闪光 | 启动某事的那一次按压（录制、发送、运行） |
-| [BackdropFocus](#backdropfocus#backdropfocus) | emphasis | 10 f | 提示条或对话框到来时，身后的场景略微放大、变柔、变暗，来客在其上保持清晰；来客离开时场景重新对焦 | 压在它所指屏幕上的确认、结果或通知 |
-| [SliceShift](#sliceshift#sliceshift) | emphasis, exit | 40 f | 白色发丝线从顶部与底部成镜像对滑入，把一张图片切成各自下滑不同距离的横条 | 主体清晰、需要破碎或下沉的照片 |
+| [LightSweep](#lightsweep) | emphasis | 12 f | 一道光泽掠过表面一次，一道柔和的钟形光、没有硬边（只有 `edge` 才有炽热的前导线），裁剪进方框内 | 卡片、按钮或玻璃面板在重要的那一刻 |
+| [Bloom](#bloom) | emphasis, idle | 17 f | 光以自身颜色漫溢：在上面叠加一份模糊拷贝，受击时鼓胀一次 | 暗底上应该发光、或该脉冲一次的明亮之物 |
+| [TrackOverlay](#trackoverlay) | idle, emphasis | 60 f | 覆在移动物体上的动作跟踪：随它转动的方框、中心圆点、实时坐标，以及目标之间绘制的虚线弧 | 覆在移动物体上的分析感、技术感图层 |
+| [DotScreen](#dotscreen) | idle, join | 30 f | 内容透过一张圆点网格呈现，像 LED 屏或粗网点的半调；动画改变点径即可做转场 | 一个大词或一张图片化作 LED 屏；两个画面穿过同一张网格的转场 |
+| [ChromaHit](#chromahit) | emphasis | 2 f | 受击时颜色通道分离两帧再瞬间归位 | 观众看得见的一次落定：包住落地的那件东西 |
+| [MorphBox](#morphbox) | build, join | 14 f | 一个圆角形状变成下一个（胶囊、卡片、窗口），每个阶段的内容在柔和边缘后擦入 | 承载对象：一个改变形状的表面留住视线；用于思考变成答案、胶囊变成卡片再变成窗口 |
+| [GradeResolve](#graderesolve) | build, emphasis | 9 f | 画面切换到一张渐变映射（暖调、冷调、热成像、双色）或回到自然色，按打乱顺序逐格进行，每格都是一次硬切 | 产品在读图：分析、分割、整理一个图库；或素材逐区还原到真实颜色 |
+| [Stepped](#stepped) | idle, build | 60 f | 套在任何运动上的一种处理：绘制图形一拍二，或像定格动画那样一步停 3-5 帧，每步偏出一丝，颗粒每帧都在动 | 要有手作感的拼贴或绘制场景；落定后微微晃动的剪纸 |
+| [ShimmerText](#shimmertext) | loop | 30 f | 一行小状态字，一道更亮或更暗的光带循环掠过；词与词在各次循环之间靠硬切更换 | 产品在运转：读取、思考、构建，观众在等待 |
+| [GlyphSheen](#glyphsheen) | emphasis | 26 f | 光穿过字母：一条裁剪在字形内的柔和亮带掠过巨大的词一次，其下的字母提亮近白，后方一字母处带一道更淡的高光 | 巨字呈现的点题词或名字，完成的那个瞬间 |
+| [PenMarks](#penmarks) | emphasis | 7 f | 一支笔在画面上：绕着某点的手绘圈、一个圆环、带头部的弯箭头、一段折线、一个勾，以发光光线或干性马克笔一拍二画出，再按顺序收回 | 指向画面中线条款所指的那一件事 |
+| [LensBulge](#lensbulge) | idle, enter | 14 f | 整个场景透过一面桶形镜头：中心鼓胀，边缘弯折且变暗，一丝色散边，可选加上被拍摄屏幕的像素网格 | 要让段落各镜头读作同一块正在被拍摄的屏幕的段落（设备上的鱼眼、显示器质感收尾） |
+| [GlowBars](#glowbars) | enter, idle | 34 f | 一团浓烈的彩色光从暗底一角升起，透过条纹玻璃看去：窄而柔和的光柱在光漂移时缓缓倾斜 | 暗底上单一驻留物（对话框、输入区、字标）的底面 |
+| [BlobKnock](#blobknock) | emphasis | 10 f | 一团软边色块滑入一行粗体字之下并落定；落定时整行字同时转白，没有任何字母被劈成两种颜色 | 浅底上加粗放大、道出变化的那行字 |
+| [CornerHunt](#cornerhunt) | idle | 45 f | 一个取景框围着一句短语游走：隐形方框四角上的小方块，每帧点亮 1-4 个，方框在三种尺寸间跳变，从不补间 | 关于寻找、取景或选择的短语，驻留期间 |
+| [StepScan](#stepscan) | loop | 16 f | 一个小方格网格，一行醒目的行按硬切逐级下移，离开的行退为中调，其余保持浅色；一个全浅的节拍，然后重新开始 | 机器逐行读取，放在说明它所读内容的那行字旁边 |
+| [FrostEdge](#frostedge) | idle, exit | 40 f | 滚动列顶部的磨砂条带：滑入的东西变柔变淡，如同隔磨砂玻璃；或整个表面从磨砂中变清晰 | 聊天或信息流在页头之下滚走，没有生硬的截断边缘 |
+| [DriftField](#driftfield) | build, idle | 70 f | 细小的发光圆点在种子位置逐一蹦现，漂移成一团松散的云；或短促的发丝线段闪现、存活几帧再滑走 | 夜底上安静的节拍；产品收集的诸多细小信号 |
+| [RingBurst](#ringburst) | emphasis | 16 f | 按下时一圈半调网点从按钮上长出并逐渐稀疏，圆点在环顶处最大；没有闪光 | 启动某事的那一次按压（录制、发送、运行） |
+| [BackdropFocus](#backdropfocus) | emphasis | 10 f | 提示条或对话框到来时，身后的场景略微放大、变柔、变暗，来客在其上保持清晰；来客离开时场景重新对焦 | 压在它所指屏幕上的确认、结果或通知 |
+| [SliceShift](#sliceshift) | emphasis, exit | 40 f | 白色发丝线从顶部与底部成镜像对滑入，把一张图片切成各自下滑不同距离的横条 | 主体清晰、需要破碎或下沉的照片 |
 
 <!-- /library:pieces -->
 
@@ -224,7 +224,7 @@ title: "素材库：收尾特效"
 - 注意事项：只用于照片与视频素材，且每条带里都要有形状（地平线、主体、岩石）：平坦天空上只剩发丝线，会被读成扫描线故障；用在 UI 或文字上则像渲染错误。
 
 ## 辅助件
-这些特效使用素材库的 SVG 滤镜（`PixelFilter`、`SmearFilter`、`SplitFilter`，位于 `src/kit/library/_shared.tsx`；见 [library-turns.md](/v2/library-turns#helpers)）。
+这些特效使用素材库的 SVG 滤镜（`PixelFilter`、`SmearFilter`、`SplitFilter`，位于 `src/kit/library/_shared.tsx`；见 [library-turns.md](/v2/library-turns#辅助件)）。
 
 ## 样片带里
 

@@ -6,7 +6,7 @@ title: "文字与特效"
 
 一个强有力的特效能让产品更容易被理解。它可以展示一次变更之后留下了什么，揭示一个有用的细节，或让某种关系变得可见。从一个真实的控件、主体或结果出发，落在一个不同的可用状态上。在挑选技法之前，先把两张画面都描述清楚。如果你想到了一个壮观的转场，却还叫不出其中任何一个状态的名字，就把它留给另一个项目。
 
-[图形叙事](/studio/motion-design) · [阅读位置](/studio/type-and-vfx#one-place-to-read) · [行内的一幅小图](/studio/type-and-vfx#let-a-small-picture-take-over) · [深度](/studio/type-and-vfx#introduce-depth-around-the-line) · [声音](/studio/type-and-vfx#let-a-sound-move-one-part) · [净空](/studio/type-and-vfx#protect-a-line-while-something-crosses-it) · [几何](/studio/type-and-vfx#specialist-geometry) · [最终检查](/studio/type-and-vfx#sign-off-on-movement)
+[图形叙事](/studio/motion-design) · [阅读位置](/studio/type-and-vfx#把阅读集中在一处) · [行内的一幅小图](/studio/type-and-vfx#让一幅小图接管) · [深度](/studio/type-and-vfx#在文字行周围引入深度) · [声音](/studio/type-and-vfx#让声音带动一处局部) · [净空](/studio/type-and-vfx#有东西穿过时保护文字行) · [几何](/studio/type-and-vfx#专业几何) · [最终检查](/studio/type-and-vfx#对运动做最终签收)
 
 ## 决定视线的去处
 
@@ -103,11 +103,11 @@ def dent(x, y, t):
     return -.018 * np.maximum(0, 1 - r*r) * skin.at(t - .016*r)
 ```
 
-在你自己的分轨（stem）上挑出可闻的频段。这里的数值只适合一个示意性的慢动作插入。比较自由衰减、阻尼回弹与静止帧三种做法。如果这个特效会震到文字、遮住操作本身，或对背景音乐起反应，就收敛它。参见[时序与测量](/studio/tools#drive-a-small-motion-with-a-recording)。
+在你自己的分轨（stem）上挑出可闻的频段。这里的数值只适合一个示意性的慢动作插入。比较自由衰减、阻尼回弹与静止帧三种做法。如果这个特效会震到文字、遮住操作本身，或对背景音乐起反应，就收敛它。参见[时序与测量](/studio/tools#用录音驱动一段小动效)。
 
 ## 动态排印
 
-要做[短语内部的一幅活动图像](/studio/graphic-tools#make-an-opening)、[一条轻重不匀的连续线](/studio/graphic-tools#follow-a-phrase)或[前景与背景沿同一条边切换](/studio/graphic-tools#coordinate-a-crossing)，请把这里的成形字形绘制（lettering）与 [graphic.py](https://github.com/Leonxlnx/cinetic/blob/main/skills/cinetic-studio/scripts/graphic.py) 结合起来。
+要做[短语内部的一幅活动图像](/studio/graphic-tools#打开一个空位)、[一条轻重不匀的连续线](/studio/graphic-tools#跟随一个短语)或[前景与背景沿同一条边切换](/studio/graphic-tools#协调一次穿越)，请把这里的成形字形绘制（lettering）与 [graphic.py](https://github.com/Leonxlnx/cinetic/blob/main/skills/cinetic-studio/scripts/graphic.py) 结合起来。
 
 ### 把阅读集中在一处
 
@@ -115,7 +115,7 @@ def dent(x, y, t):
 
 在 1920 × 1080 下，为一个中心想法尝试 54–86 px 的可见高度。许多字体在这里对应约 76–106 em 像素。测量实际的轮廓，包括下延部（descender）。在 390 像素宽度下检查最终图像。让熟悉的 UI 标签保持从属地位。在更安静的相邻镜头旁，试一次更大的强调。避免粗重的海报字体、巨大的堆叠行、贴死左缘的口号、双重阴影、成串描边、RGB 错位、彩色重影和巨大的 3D 数字。保持产品的标识完整。
 
-可选的 [kinetic.py](https://github.com/Leonxlnx/cinetic/blob/main/skills/cinetic-studio/scripts/kinetic.py) 与[字形绘制工具](/studio/tools#keep-type-sharp-through-a-camera-move)使用同一个 scripts 目录、NumPy、Skia 与 HarfBuzz。用 `kinetic.title` 做展示行，`lettering.caption` 做小幅编辑叠字，`lettering.shape` 做忠实的 UI 文字或自定义几何。在最终的字体、字号、字重、字距与语言下对整段文本成形（shape）。前两个函数会检查元数据，以及（在可用时）H 的表观字重。它们把实际可见的墨迹收进安全区，溢出时会要求换一种排版。它们从不会背着你偷偷改变句子的大小。用 `lettering.py --specimen` 检查新字体。未归类的字体需要人工检查。
+可选的 [kinetic.py](https://github.com/Leonxlnx/cinetic/blob/main/skills/cinetic-studio/scripts/kinetic.py) 与[字形绘制工具](/studio/tools#让文字在镜头运动中保持锐利)使用同一个 scripts 目录、NumPy、Skia 与 HarfBuzz。用 `kinetic.title` 做展示行，`lettering.caption` 做小幅编辑叠字，`lettering.shape` 做忠实的 UI 文字或自定义几何。在最终的字体、字号、字重、字距与语言下对整段文本成形（shape）。前两个函数会检查元数据，以及（在可用时）H 的表观字重。它们把实际可见的墨迹收进安全区，溢出时会要求换一种排版。它们从不会背着你偷偷改变句子的大小。用 `lettering.py --specimen` 检查新字体。未归类的字体需要人工检查。
 
 `title` 与 `alternates` 目前的默认值是在 1080 像素短边上的 88 em 像素。要沿用此前设计的尺度，请显式设置 `size`。同一个字号对短小写词、大写字母与下延部给出的可见高度可能差别很大。
 
@@ -147,7 +147,7 @@ def draw_balanced(canvas, f):
         group.draw(canvas, 0xFF151722, blur=4)
 ```
 
-使用 `balance=True` 时，`move` 控制整行重新居中所花的时间。每次移位都以零速开始、零速结束。这里从第 19 帧开始，到第 35 帧结束。快速而重叠的移位会叠加。省略 `move` 时，移位也使用新到墨迹的半衰期。[对着同一段声音比较两种时序](/studio/tools#time-a-single-line)。
+使用 `balance=True` 时，`move` 控制整行重新居中所花的时间。每次移位都以零速开始、零速结束。这里从第 19 帧开始，到第 35 帧结束。快速而重叠的移位会叠加。省略 `move` 时，移位也使用新到墨迹的半衰期。[对着同一段声音比较两种时序](/studio/tools#为单行文字计时)。
 
 `Phrase.read` 返回视野内的组。每个组暴露它成形后的原始 `ink`、放置偏移 `dx` 与 `dy`、平移后的墨迹边界 `box`，以及剩余比例 `remaining`。起始、提前量与半衰期要用同一套时间单位。剩余距离每过 `half` 个单位大约减半，到七个半衰期时恰好为零。曝光采样请使用小数时间。初始的局部 `offset` 也会影响第一个词。留意快速追加进入的过程，尤其在边缘处。旧行里的一处空隙，可能在抵达前几帧就派上用场。对非常长的追加，改为预留它的位置。`group.draw` 中可选的 `blur` 以像素为单位给该组一个初始柔焦。请节制使用。
 
@@ -170,7 +170,7 @@ def draw_choice(canvas, f):
 
 #### 让一幅小图接管
 
-一个小形状就能赢得一次全屏切换。在[波形例子](/studio/type-and-vfx#put-a-real-take-on-a-timeline)中，把录制声音的一小段视图放进短语的*内部*。在起音接近时，给声音多留一点空间。起音那一刻，放下文字，以特写揭示同一个峰值。峰值的位置比在每一级尺度间平滑过渡更重要。
+一个小形状就能赢得一次全屏切换。在[波形例子](/studio/type-and-vfx#把一条真实素材放上时间线)中，把录制声音的一小段视图放进短语的*内部*。在起音接近时，给声音多留一点空间。起音那一刻，放下文字，以特写揭示同一个峰值。峰值的位置比在每一级尺度间平滑过渡更重要。
 
 这段延续波形例子及其默认的 720 列。两个镜头使用相同的 `body`、`focus` 与时钟。这里敲击落在 60 fps 的第 52 帧上。`f` 是以帧计的小数曝光时间，`index` 是整数的输出帧号。请选择你录音中真实的敲击位置。
 
@@ -214,7 +214,7 @@ def on_time(canvas, f, index, body, focus, ink, color):
 
 在中间帧处，检查每个平面上实际的内容。一行进入 diff 的真实代码、该 diff 内部的一块有色区域，以及预览中最早出现的变化，可以提供三种速度。引入一个建模物体来充当第三层会改变主题。把材质、表面与光照的习作留给那些确实需要实体图像的创作简报。
 
-比较可读性的最后时刻与新信息的第一帧。一个形状可以在高速中一帧内切入，而它的铺垫与收尾各自持续半秒。沿同一方向继续。把中段过程一路逐帧检查过去。围绕实际墨迹[检查净空](/studio/type-and-vfx#protect-a-line-while-something-crosses-it)，包括曝光状态。如果转场变得比结果更抢眼，就回到干脆的硬切。
+比较可读性的最后时刻与新信息的第一帧。一个形状可以在高速中一帧内切入，而它的铺垫与收尾各自持续半秒。沿同一方向继续。把中段过程一路逐帧检查过去。围绕实际墨迹[检查净空](/studio/type-and-vfx#有东西穿过时保护文字行)，包括曝光状态。如果转场变得比结果更抢眼，就回到干脆的硬切。
 
 ### 会腾出空间的短语
 

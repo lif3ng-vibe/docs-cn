@@ -33,7 +33,7 @@ python skills/cinetic-studio/scripts/review.py --plan examples/launch/edit.json 
 
 ## 检查成片里的帧
 
-把这份 [60 秒的 MP4](https://github.com/Leonxlnx/cinetic/releases/download/v3.0.0/cinetic-v3-launch.mp4) 保存为仓库根目录下的 `cinetic-v3-launch.mp4`。[装好工具](/#rendering-locally)之后，运行下面的命令并打开 `out/review/index.html`。影片文件要留在原处，复查页才能播放它。
+把这份 [60 秒的 MP4](https://github.com/Leonxlnx/cinetic/releases/download/v3.0.0/cinetic-v3-launch.mp4) 保存为仓库根目录下的 `cinetic-v3-launch.mp4`。[装好工具](/#本地渲染)之后，运行下面的命令并打开 `out/review/index.html`。影片文件要留在原处，复查页才能播放它。
 
 ```sh
 python skills/cinetic-studio/scripts/review.py cinetic-v3-launch.mp4 --fps 60 --seconds 60 --size 1920x1080 --web --strict-cadence --launch --edit examples/launch/edit.json --cues examples/launch/contact.json --frame 214 850 1192 1665 2425 2550 2798 3479 --radius 4 --html --out out/review

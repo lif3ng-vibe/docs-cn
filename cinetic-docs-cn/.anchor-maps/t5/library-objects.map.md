@@ -1,5 +1,5 @@
 # anchor map: v2/library-objects.md
-Library: objects and logos | 素材库：物件与标志 | 素材库物件与标志
+Library: objects and logos | 素材库：物件与标识 | 素材库物件与标识
 At a glance | 一览 | 一览
 Pieces | 各个素材件 | 各个素材件
 TilePop | TilePop | tilepop

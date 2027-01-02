@@ -8,35 +8,35 @@ title: "执导一个图形故事"
 
 ## 选择交接
 
-先勾画[故事](/studio/motion-design#find-the-idea-people-can-retell)、[一个短语内的运动](/studio/motion-design#put-the-words-inside-the-action)和[阅读时间](/studio/motion-design#run-two-clocks)。涉及多个功能时，使用[发布阐述](/studio/motion-design#direct-a-launch-with-several-features)。可以[逐步查看四个实时习作](/studio/motion-design#try-the-live-studies)，观看[色彩习作](/studio/motion-design#watch-a-complete-example)，或直接跳到某个操作。
+先勾画[故事](/studio/motion-design#找到人们能转述的想法)、[一个短语内的运动](/studio/motion-design#把文字放进动作里)和[阅读时间](/studio/motion-design#跑两只钟)。涉及多个功能时，使用[发布阐述](/studio/motion-design#执导一个多功能的发布)。可以[逐步查看四个实时习作](/studio/motion-design#试试实时习作)，观看[色彩习作](/studio/motion-design#看一个完整示例)，或直接跳到某个操作。
 
 | 必须在剪辑后存活的 | 试试 |
 | --- | --- |
-| 强调与节奏 | [跟随一个短语](/studio/graphic-tools#follow-a-phrase)、[露出运动中的墨迹](/studio/graphic-tools#keep-the-word-sharp-at-rest) |
-| 一个标记的路径 | [把文字放在曲线上](/studio/graphic-tools#let-the-line-follow-the-subject)、[画一段笔画](/studio/graphic-tools#draw-part-of-a-textured-stroke)、[把它展开](/studio/graphic-tools#unroll-a-painting-into-a-control) |
-| 句子的大部分 | [张开一道间隙](/studio/graphic-tools#make-an-opening)、[改动多个词组](/studio/graphic-tools#rewrite-a-line) |
-| 一段笔画或剪影 | [匹配它的角点](/studio/graphic-tools#give-a-stroke-another-job)、[让墨流动](/studio/graphic-tools#paint-moving-ink)、[带起一道细拖尾](/studio/effects#leave-a-trail) |
-| 一个选中项 | [围绕文字重排一个集合](/studio/graphic-tools#move-a-collection-around-the-read) |
-| 一段录像中的动作 | [让画面从文字中穿过](/studio/tools#play-footage-through-type)，然后让同一帧铺满屏幕。 |
-| 颜色变化期间的清晰阅读 | [让网点避开文字](/studio/effects#hold-the-edge-on-type) |
-| 一个接触瞬间 | [用一条边驱动图层](/studio/graphic-tools#coordinate-a-crossing)、[测试间隙](/studio/graphic-tools#check-a-moving-line)、[匹配两个镜头](/studio/graphic-tools#compare-both-sides-of-a-cut)、[复查接缝](/studio/tools#inspect-a-join) |
+| 强调与节奏 | [跟随一个短语](/studio/graphic-tools#跟随一个短语)、[露出运动中的墨迹](/studio/graphic-tools#让词静止时依然锐利) |
+| 一个标记的路径 | [把文字放在曲线上](/studio/graphic-tools#让线条跟随主体)、[画一段笔画](/studio/graphic-tools#只画有质感笔画的一段)、[把它展开](/studio/graphic-tools#把一幅画摊平成一个控件) |
+| 句子的大部分 | [张开一道间隙](/studio/graphic-tools#打开一个空位)、[改动多个词组](/studio/graphic-tools#重写一行) |
+| 一段笔画或剪影 | [匹配它的角点](/studio/graphic-tools#给一笔派上别的用场)、[让墨流动](/studio/graphic-tools#绘制流动的墨迹)、[带起一道细拖尾](/studio/effects#留下拖尾) |
+| 一个选中项 | [围绕文字重排一个集合](/studio/graphic-tools#围绕阅读内容重排一组元素) |
+| 一段录像中的动作 | [让画面从文字中穿过](/studio/tools#让影像从文字中透出)，然后让同一帧铺满屏幕。 |
+| 颜色变化期间的清晰阅读 | [让网点避开文字](/studio/effects#在文字上守住边缘) |
+| 一个接触瞬间 | [用一条边驱动图层](/studio/graphic-tools#协调一次穿越)、[测试间隙](/studio/graphic-tools#检查一条移动的线)、[匹配两个镜头](/studio/graphic-tools#比较一个剪辑点的两侧)、[复查接缝](/studio/tools#检查一处接缝) |
 
 ## 试试实时习作
 
-在较新的浏览器中把[动态习作](/studio-assets/studies.html)作为本地文件打开。这些无声的草图按需绘制，离线也能运行。用停靠点跳转，用方向键逐帧，按 Shift 加方向键一次移动六帧，用图层菜单把文字或图形作品单独显示。数字是 60 fps 下的帧号。在繁忙的机器上回放可能跳过某些绘制。用滑块检查每一帧，或[导出特定区段](/studio/tools#export-a-canvas-by-frame)。
+在较新的浏览器中把[动态习作](/studio-assets/studies.html)作为本地文件打开。这些无声的草图按需绘制，离线也能运行。用停靠点跳转，用方向键逐帧，按 Shift 加方向键一次移动六帧，用图层菜单把文字或图形作品单独显示。数字是 60 fps 下的帧号。在繁忙的机器上回放可能跳过某些绘制。用滑块检查每一帧，或[导出特定区段](/studio/tools#逐帧导出画布)。
 
 | 习作 | 检查点 | 调整这种关系 |
 | --- | --- | --- |
-| 色板 | 第 60 帧，一处印刷占住了缺失的名词。第 162 帧，五个样本各自触及自己的墨色。第 270 帧，同样的颜色已可取用。 | 试着围绕一个真实选区[张开一行](/studio/graphic-tools#make-an-opening)。让对其内容的操作取代那句话。 |
-| 时区 | 逐帧查看 180–186。同一条边改变了天空和一个数字。后缀保持不动。 | [用一条边剪切两个图层](/studio/graphic-tools#coordinate-a-crossing)。保留共享的单位。让两个地点与那个时刻都保持准确。 |
-| 撤销 | 第 64 帧，墨迹在文字合拢之前离开。第 147 帧，它形成的标记被按下。第 187 帧，墨迹沿一条新路径返回。 | [用真实墨迹](/studio/effects#leave-a-trail)形成一个控件。让移动的素材先清空那一行，再[改变间距](/studio/graphic-tools#rewrite-a-line)。 |
-| 交错 | 第 350 帧，把 **Delay per letter** 从 0 改成 5 帧。跳回第 246 帧。在关键帧、跳跃、波浪与标记的三个部分中看到同样的偏移。 | 先给一个动作计时。[错开起点](/studio/graphic-tools#vary-just-the-starts)。让交错揭示一种真实的关系。当墨迹离开共享基线时，[检查间隙](/studio/graphic-tools#check-a-moving-line)。 |
+| 色板 | 第 60 帧，一处印刷占住了缺失的名词。第 162 帧，五个样本各自触及自己的墨色。第 270 帧，同样的颜色已可取用。 | 试着围绕一个真实选区[张开一行](/studio/graphic-tools#打开一个空位)。让对其内容的操作取代那句话。 |
+| 时区 | 逐帧查看 180–186。同一条边改变了天空和一个数字。后缀保持不动。 | [用一条边剪切两个图层](/studio/graphic-tools#协调一次穿越)。保留共享的单位。让两个地点与那个时刻都保持准确。 |
+| 撤销 | 第 64 帧，墨迹在文字合拢之前离开。第 147 帧，它形成的标记被按下。第 187 帧，墨迹沿一条新路径返回。 | [用真实墨迹](/studio/effects#留下拖尾)形成一个控件。让移动的素材先清空那一行，再[改变间距](/studio/graphic-tools#重写一行)。 |
+| 交错 | 第 350 帧，把 **Delay per letter** 从 0 改成 5 帧。跳回第 246 帧。在关键帧、跳跃、波浪与标记的三个部分中看到同样的偏移。 | 先给一个动作计时。[错开起点](/studio/graphic-tools#只让起点错开)。让交错揭示一种真实的关系。当墨迹离开共享基线时，[检查间隙](/studio/graphic-tools#检查一条移动的线)。 |
 
 这个时间示例使用 2026 年 2 月 6 日 06:00 UTC 的一个时刻。参见[夏威夷标准时间](https://www.nist.gov/pml/time-and-frequency-division/local-time-faqs)与[日本标准时间](https://www.nict.go.jp/en/sts/jst.html)。天空是示意性的。
 
-把[你自己的台词](/studio/tools#time-a-single-line)对着录像试一试。旧词能否恰好在新的声音出现前腾出空间？在那个帧上暂停，决定画面要用这个空间做什么。
+把[你自己的台词](/studio/tools#为单行文字计时)对着录像试一试。旧词能否恰好在新的声音出现前腾出空间？在那个帧上暂停，决定画面要用这个空间做什么。
 
-做一部新影片时，找一个不同的主体、素材和节奏。让声音在变化中扮演角色。想在可编辑的渲染中看到同样的原则，请[把颜色问题做成动画](/studio/motion-design#watch-a-complete-example)。
+做一部新影片时，找一个不同的主体、素材和节奏。让声音在变化中扮演角色。想在可编辑的渲染中看到同样的原则，请[把颜色问题做成动画](/studio/motion-design#看一个完整示例)。
 
 ## 找到人们能转述的想法
 
@@ -58,11 +58,11 @@ title: "执导一个图形故事"
 
 勾画出**第一个清晰的读取、最快的变更和第一个清晰的结果**。写下眼睛在这三者之间跟随什么，以及哪个声音落在那里。允许一句话跨越几个镜头。一块有用的分镜板可以短如"找到那行字 → 第一个匹配的音节亮起 → 就在那个声音上切到说话者"。每一行都应该补充画面无法同样快地提供的信息。
 
-- **搭起一句话**。先定下它的最终基线与间距。让相关的词作为一个整体进入。让一个短小的起音为更长的补充腾出空间。非重读的词少动。在变化的一行上[跟随强调](/studio/graphic-tools#follow-a-phrase)。一个柔和的前沿可以在前面的词保持清晰的同时，把一个短语带入焦点。想要快速入场，请[只露出运动中的墨迹](/studio/graphic-tools#keep-the-word-sharp-at-rest)。参见[为读取定位](/studio/type-and-vfx#reserve-the-final-positions)。
-- **在原地改变含义**。当想法转折时，保留主语、单位、后缀或标点。给变化的部分一个真实的原因，例如一个被选中的选项、一段录像的结束或一次校正。变化落定之后就停止移动字母。一个移入另一句话的词，用[共享轮廓](/studio/type-and-vfx#keep-the-letters-that-do-both-jobs)。当动作有两个后果时，[改写两个词组](/studio/graphic-tools#rewrite-a-line)。让一个手势[改变单个词的字重](/studio/graphic-tools#let-pressure-change-one-word)。
-- **张开这一行**。让两个词之间的空间围绕一幅真实图像、一个图形或一段实拍而扩张。让它在词与词之间保持可读，或让它接管整个构图。当它收回来时，把句子重新拢住。有两个需要存活的侧边时，用 [Slot](/studio/graphic-tools#make-an-opening)。
-- **跟随主体**。地图上一条标记过的路径可以承载[一行可读的文字](/studio/graphic-tools#let-the-line-follow-the-subject)。一列或一行可以成为文字进入的方向。选一个真实的关系，让字形绘制落在一条清晰的基线上。
-- **冲出句子**。文字里的一个形状可以变成一整片颜色。一簇火柴可以重组成一个标记。用 [InkFlow](/studio/type-and-vfx#let-one-stroke-open-into-letters)、[一条移动的边](/studio/graphic-tools#coordinate-a-crossing)或[一次材质变化](/studio/tools#lead-with-the-change-in-material)，把一条轮廓、一个样本或一个选区变成新的画面。在要求下一次读取之前，先展示一个可触知的结果。
+- **搭起一句话**。先定下它的最终基线与间距。让相关的词作为一个整体进入。让一个短小的起音为更长的补充腾出空间。非重读的词少动。在变化的一行上[跟随强调](/studio/graphic-tools#跟随一个短语)。一个柔和的前沿可以在前面的词保持清晰的同时，把一个短语带入焦点。想要快速入场，请[只露出运动中的墨迹](/studio/graphic-tools#让词静止时依然锐利)。参见[为读取定位](/studio/type-and-vfx#预留最终位置)。
+- **在原地改变含义**。当想法转折时，保留主语、单位、后缀或标点。给变化的部分一个真实的原因，例如一个被选中的选项、一段录像的结束或一次校正。变化落定之后就停止移动字母。一个移入另一句话的词，用[共享轮廓](/studio/type-and-vfx#保住身兼两职的字母)。当动作有两个后果时，[改写两个词组](/studio/graphic-tools#重写一行)。让一个手势[改变单个词的字重](/studio/graphic-tools#让压感改变一个词)。
+- **张开这一行**。让两个词之间的空间围绕一幅真实图像、一个图形或一段实拍而扩张。让它在词与词之间保持可读，或让它接管整个构图。当它收回来时，把句子重新拢住。有两个需要存活的侧边时，用 [Slot](/studio/graphic-tools#打开一个空位)。
+- **跟随主体**。地图上一条标记过的路径可以承载[一行可读的文字](/studio/graphic-tools#让线条跟随主体)。一列或一行可以成为文字进入的方向。选一个真实的关系，让字形绘制落在一条清晰的基线上。
+- **冲出句子**。文字里的一个形状可以变成一整片颜色。一簇火柴可以重组成一个标记。用 [InkFlow](/studio/type-and-vfx#让一笔展开成字母)、[一条移动的边](/studio/graphic-tools#协调一次穿越)或[一次材质变化](/studio/tools#以材质变化为先导)，把一条轮廓、一个样本或一个选区变成新的画面。在要求下一次读取之前，先展示一个可触知的结果。
 
 文案宜短、居中、单行，用 regular 或 medium 字重的无衬线体。字距保持原生或略微收紧。在手机宽度下检查标点与接合处周围的空隙。即使构图再密，也只用一个焦点短语。给最有力的动词一个有表现力的动作。在每个名词上重复同一招会让节奏变平。
 
@@ -87,7 +87,7 @@ title: "执导一个图形故事"
 
 例如，一幅图跟随指针。第一个转向确立了规则。现在把字形绘制放进同一条规则。图里一对圆形细节可以充当"follow"里的两个 o。把它们贴合到真实的字腔与基线，再放开这一行的其余部分。让指针拽住短语的一端。一小段延迟沿字母往回传。即使在静音状态下，观众也能看到还有什么在响应。
 
-从排版完成的成品倒推。用预定字体测量最终的字母形状。在开始动画**之前**，把中心、宽度和字洞对齐到源细节。给各部分不同的释放时间。当字母变得可辨时，把周围的画面移出去。为读取带回那条精确成形的行。试试[匹配的轮廓](/studio/graphic-tools#give-a-stroke-another-job)或在匹配剪影处的剪辑。检查移动字母之间的间隙以及指针的路径。
+从排版完成的成品倒推。用预定字体测量最终的字母形状。在开始动画**之前**，把中心、宽度和字洞对齐到源细节。给各部分不同的释放时间。当字母变得可辨时，把周围的画面移出去。为读取带回那条精确成形的行。试试[匹配的轮廓](/studio/graphic-tools#给一笔派上别的用场)或在匹配剪影处的剪辑。检查移动字母之间的间隙以及指针的路径。
 
 如果产品只支持一种特定的交互，就忠实于这个限制。第二个结果可以是一次编辑性的比较，或是换一种眼光看到的原始输入。一个教程可能需要在同一视图里再走一遍。
 
@@ -131,7 +131,7 @@ python "<S>/launch_study.py" --font "fonts/Medium.ttf" --movie conversation.mp4 
 
 试着把名字从句子里拿掉。你还剩下什么指派证据？在选择转场之前，先为你的产品找到那一件重要的证据。
 
-做教程时，保留完整的[工作流](/studio/directing)。面对真实物体或摄影类创作简报，使用[实物执导](/studio/launch#let-the-product-lead)。尊重明确指定的视觉处理。比例取决于创作简报。
+做教程时，保留完整的[工作流](/studio/directing)。面对真实物体或摄影类创作简报，使用[实物执导](/studio/launch#让产品主导)。尊重明确指定的视觉处理。比例取决于创作简报。
 
 ## 在绘制中构建深度
 
@@ -170,4 +170,4 @@ python "<S>/graphic_study.py" --font "fonts/Medium.ttf" --movie study.mp4
 - **感觉慢**。让下一个提示压在现有读取之下前进。消除镜头之间的复位。为新信息保留足够多的清晰帧。
 - **感觉慌乱**。让一个答案穿过多个运动保持不动。简化离读取最近的背景。在拉伸整部影片之前，先去掉一个冗余的词或效果。
 
-图形类发布请使用[发布复查](/studio/tools#review-a-delivered-file)。标出真实行的第一个清晰帧和最后一个有用时刻。使用真实运动并带入剪辑映射。[循环播放接近、接触与结果](/studio/tools#inspect-a-join)，包括剪辑点两侧紧邻的画面。把最弱的段落与同一音轨上的第二个剪辑点比较。重新检查渲染出的文件。
+图形类发布请使用[发布复查](/studio/tools#检查交付文件)。标出真实行的第一个清晰帧和最后一个有用时刻。使用真实运动并带入剪辑映射。[循环播放接近、接触与结果](/studio/tools#检查一处接缝)，包括剪辑点两侧紧邻的画面。把最弱的段落与同一音轨上的第二个剪辑点比较。重新检查渲染出的文件。

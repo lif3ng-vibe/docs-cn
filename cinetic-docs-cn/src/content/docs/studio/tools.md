@@ -6,9 +6,9 @@ title: "常用命令"
 
 以下命令都在影片项目中运行。把本技能 `scripts` 目录的绝对路径代入 `<S>`。路径中包含空格时请加引号。本地音频索引、网格与复查只需 Python 3.10+、带 libx264 的 FFmpeg 与 ffprobe。测量时序与可选渲染器、混音器需要 NumPy。请使用项目环境。技能本身无需安装任何东西。
 
-想做图形影片，先读[字形绘制（lettering）中的故事](/studio/motion-design)。[八秒习作](/studio/motion-design#watch-a-complete-example)用到 NumPy、skia-python 与 uharfbuzz。[特效与节奏工具](/studio/effects)在合成器与预览中要用 NumPy 与 OpenCV。节奏检查用到 NumPy、FFmpeg 与 ffprobe。
+想做图形影片，先读[字形绘制（lettering）中的故事](/studio/motion-design)。[八秒习作](/studio/motion-design#看一个完整示例)用到 NumPy、skia-python 与 uharfbuzz。[特效与节奏工具](/studio/effects)在合成器与预览中要用 NumPy 与 OpenCV。节奏检查用到 NumPy、FFmpeg 与 ffprobe。
 
-直达入口：[源帧](/studio/tools#read-every-other-frame)、[试听](/studio/tools#listen-against-one-picture)、[相机](/studio/tools#keep-the-camera-and-event-in-agreement)、[字形绘制](/studio/tools#keep-type-sharp-through-a-camera-move)、[渲染](/studio/tools#render-and-mix)、[画布导出](/studio/tools#export-a-canvas-by-frame)、[脚本](/studio/tools#read-the-script-on-its-own)、[转场示例](/studio/tools#choreograph-a-line-and-a-change-of-shape)或[比较](/studio/tools#compare-two-moments)。
+直达入口：[源帧](/studio/tools#隔帧阅读)、[试听](/studio/tools#对照画面试听)、[相机](/studio/tools#让相机与事件保持一致)、[字形绘制](/studio/tools#让文字在镜头运动中保持锐利)、[渲染](/studio/tools#渲染与混音)、[画布导出](/studio/tools#逐帧导出画布)、[脚本](/studio/tools#单独审视文案)、[转场示例](/studio/tools#编排一行文字与一次形状变化)或[比较](/studio/tools#比较两个瞬间)。
 
 ## 找到配乐与合适的录音版本
 
@@ -56,7 +56,7 @@ python <S>/sound.py credits music theme --edits "Excerpt edited to picture, fade
 
 ## 用录音驱动一段小动效
 
-次级动效请使用[单次加载与阻尼响应](/studio/type-and-vfx#let-a-sound-move-one-part)。先从一条分轨（stem）开始。`rhythm.decode(path, rate=48000, stereo=True)` 在立体声时保留两个声道，单声道时保留一个。`rhythm.pressure(samples, (low_hz, high_hz))` 接收 48 kHz 浮点 PCM，在变换后对两声道功率取平均，再把该频段的 RMS 从 `floor_db` 到 `top_db`（默认 −50 到 −20 dBFS）映射到 0–1。阈值请靠耳朵，并结合最响与最轻的目标事件来定。这里测量的是录音中的一个频段，不是房间里的校准声压。
+次级动效请使用[单次加载与阻尼响应](/studio/type-and-vfx#让声音带动一处局部)。先从一条分轨（stem）开始。`rhythm.decode(path, rate=48000, stereo=True)` 在立体声时保留两个声道，单声道时保留一个。`rhythm.pressure(samples, (low_hz, high_hz))` 接收 48 kHz 浮点 PCM，在变换后对两声道功率取平均，再把该频段的 RMS 从 `floor_db` 到 `top_db`（默认 −50 到 −20 dBFS）映射到 0–1。阈值请靠耳朵，并结合最响与最轻的目标事件来定。这里测量的是录音中的一个频段，不是房间里的校准声压。
 
 把 `start` 设为第一个样本的剪辑时间。传给 `.at(seconds)` 的时间可以是单个快门时刻，也可以是任意顺序的数组。尾随的 Hann 窗（`window_ms=30`）会带来约半个窗宽的延迟。更长的窗能更好地区分相近的音高。频段内要留出若干个频率 bin，彼此间隔 1000 / window_ms Hz。起音与释放时间常数是 `attack_ms=4` 与 `release_ms=55`。主接触点请使用实际起音。这种滞后的响应刻画的是材质在撞击之后的运动。
 
@@ -288,7 +288,7 @@ if (new URLSearchParams(location.search).get("cinetic") === "render") {
 
 使用尺寸为偶数的固定画布、正整数帧率与帧数。第一帧为零。用 `n` 选择文案、计数器与镜头。运动用小数帧 `f`。每个 pose 都从其帧号推导，包括纹理的种子。多采样时，`--shutter .42` 覆盖帧间隔的 42%。把每个新镜头的首帧列入 `cuts`，让采样停留在剪辑的同一侧。导出器在浏览器内以黑色为底平均各次曝光。其他类型的遮罩请自行绘制不透明背景。
 
-影片渲染会先画中间帧，跳回起点，再核对一次中间帧。如果它明显变化，查找某个时钟、某个加载偏晚的资源、某个未清空的缓冲，或依赖先前帧的模拟。同时以正常速度检查所请求的镜头。MP4 包含无声的 Rec.709 画面。在同一时钟上[完成混音](/studio/tools#render-and-mix)，然后[复查编码](/studio/tools#review-a-delivered-file)。
+影片渲染会先画中间帧，跳回起点，再核对一次中间帧。如果它明显变化，查找某个时钟、某个加载偏晚的资源、某个未清空的缓冲，或依赖先前帧的模拟。同时以正常速度检查所请求的镜头。MP4 包含无声的 Rec.709 画面。在同一时钟上[完成混音](/studio/tools#渲染与混音)，然后[复查编码](/studio/tools#检查交付文件)。
 
 ## 渲染与混音
 
@@ -410,8 +410,8 @@ python <S>/review.py --plan edit.json --seconds 6 --fps 60
 - **Into focus** 让每组文字以完整尺寸上屏，并解析其上浮、颜色与模糊。**Under an edge** 让字形绘制从遮罩下浮现。**Lead** 控制前面的词多早开始腾出空间，**Centering** 控制移位持续多久。较长的补充要注意右边缘。
 - 选择你的 TTF 或 OTF 以核对近似间距。配合 **Add sound**，选择最长三分钟、48 MB 以内的本地单声道或立体声文件。**Clip start** 选定 2.5 秒循环的首帧。录音按预览速度播放，慢放会降低音高。
 - 选择 **Save A**。只改一处，然后在输入框外按 **A** 或使用 **Show A**。两个版本都保留当前帧并使用同一段音频。试试更早的移位，并在正常速度下听。哪个版本能让你读完最后一组而不必回追第一组？
-- **Save HTML** 把当前版本保存为一个无声、可播放的 1920 × 1080 镜头。保存前先在 Phrasing 里改好文字或字体。文件包含文字、时序以及每组一个透明光栅遮罩，不含字体文件与录音。空格播放或暂停，方向键逐帧步进。该输出可直接配合[画布导出](/studio/tools#export-a-canvas-by-frame)。合成时，await `window.cinetic.ready` 后调用 `window.cinetic.words(ctx, f)`，即可在 1920 × 1080 表面上只画文字。改色或重新计时可以复用现有遮罩。
-- **Copy Python** 给出 [`kinetic.Phrase`](/studio/type-and-vfx#balance-across-a-short-addition) 的整形行设置、入点与绘制函数。把 `font` 设为同一款已获授权的字体，在 1920 × 1080 下以局部帧号调用 `words(canvas, f)`。它只绘制墨迹。所选声音请另行混音。录音中使用相同起音。该页面离线运行。重置或关闭页面前，先保存镜头或代码。
+- **Save HTML** 把当前版本保存为一个无声、可播放的 1920 × 1080 镜头。保存前先在 Phrasing 里改好文字或字体。文件包含文字、时序以及每组一个透明光栅遮罩，不含字体文件与录音。空格播放或暂停，方向键逐帧步进。该输出可直接配合[画布导出](/studio/tools#逐帧导出画布)。合成时，await `window.cinetic.ready` 后调用 `window.cinetic.words(ctx, f)`，即可在 1920 × 1080 表面上只画文字。改色或重新计时可以复用现有遮罩。
+- **Copy Python** 给出 [`kinetic.Phrase`](/studio/type-and-vfx#短追加时的平衡) 的整形行设置、入点与绘制函数。把 `font` 设为同一款已获授权的字体，在 1920 × 1080 下以局部帧号调用 `words(canvas, f)`。它只绘制墨迹。所选声音请另行混音。录音中使用相同起音。该页面离线运行。重置或关闭页面前，先保存镜头或代码。
 
 在一条从左到右的短行上保留一至八组文字。浏览器测量可能与最终整形不同。实际间距、交叉与停留时间要在渲染中检查。要同时检查多行，请使用对照图（map）。
 
@@ -455,7 +455,7 @@ python <S>/review.py launch.mp4 --fps 60 --size 1920x1080 --seconds 40 --max-pea
 - `Frames` 在当前位置打开总览或某张印样。选择一张印样后点击瓷贴即可跳转。配合 `--detail FRAME X Y`，原生印样会把固定裁剪居中在像素 X,Y 上，并钳制在图像边界内。裁剪宽度用 `--width`。扫描线 PNG 把原始的第 Y 行随时间堆叠，每帧占六个显示行，最上最早。一次运行请求多个点可共享一次解码。
 - `overview.png` 在整段时长上采样剪辑。每张 `strip-*.png` 按阅读顺序显示相邻帧。琥珀色边框标记所请求的帧。`--radius 12` 给出每条最多 25 张画面。`--at` 接受秒数。高分辨率的单帧可用 FFmpeg 加 `select` 滤镜提取。
 - `report.json` 列出精确索引、检测到的异常与技术错误。`delta.csv` 把每帧的视觉变化与亮度同单声道音频峰值配对。立体声时它是文件采样率下 (left + right) / 2 的峰值。反相声道可能互相抵消。响度与真实峰值读数使用原始声道。`--cues` 接受 JSON 数组或含 `frame,action` 列的 CSV。接触点偏移比较邻近的**混音**峰值与整帧变化，两者都不能指认具体声音。请核对单独的版本。可选加上来自源匹配的 `evidence,delay_ms,correlation`。两项测量都有时用 `match`；测量不可用时留空并标注 `weak` 或 `ambiguous`。
-- `--web` 可选检查特定交付预设：逐行 H.264、yuv420p、受限 Rec.709、方形像素、恒定节奏，以及起点匹配的 48 kHz 立体声 AAC。其他规格请省略它。要以 RGB 交付到该预设，请做显式转换，并标记最终的 matrix、range、transfer 与 primaries。参见[短样片色彩检查](/studio/tools#check-color-on-a-short-proof)。
+- `--web` 可选检查特定交付预设：逐行 H.264、yuv420p、受限 Rec.709、方形像素、恒定节奏，以及起点匹配的 48 kHz 立体声 AAC。其他规格请省略它。要以 RGB 交付到该预设，请做显式转换，并标记最终的 matrix、range、transfer 与 primaries。参见[短样片色彩检查](/studio/tools#在短样片上检查色彩)。
 - `--minimum 40` 测试一个下限。`--strict-cadence` 拒绝清晰运动期间持续的重复模式，包括常见的 24、25、30 与 50 fps 到 60 的转换。极慢的运动、叠化或移动的叠加层可能掩盖重复帧。有意的定格动画请目检。`--silent` 允许有意的无声剪辑。`--auto` 保留你选定的条带，并在其之外寻找额外事件。列出的其他事件要逐项检查。
 - 复查建议不同于技术故障。低运动的字标属正常。闪现是刻意剪辑、移动对象还是损坏帧，需要剪辑师判断。任何修复之后都要重新检查最终封装的完整文件。
 
@@ -520,7 +520,7 @@ def print_exchange(canvas, paint, seconds, frame):
 
 ### 让影像从文字中透出
 
-让一段素材的某个部分在一个单词内部可见。字母张开时，让同一动作以完整尺寸继续。用一段较短且已通过的版本，并[找到它的帧号](/studio/tools#read-every-other-frame)。配合 [footage.py](https://github.com/Leonxlnx/cinetic/blob/main/skills/cinetic-studio/scripts/footage.py)，**first 为闭区间、stop 为开区间**。该版本遵循源素材的呈现时间戳，包括可变的帧时长。曝光用小数遮罩位置，画面在整个输出帧内使用同一个保持时刻。
+让一段素材的某个部分在一个单词内部可见。字母张开时，让同一动作以完整尺寸继续。用一段较短且已通过的版本，并[找到它的帧号](/studio/tools#隔帧阅读)。配合 [footage.py](https://github.com/Leonxlnx/cinetic/blob/main/skills/cinetic-studio/scripts/footage.py)，**first 为闭区间、stop 为开区间**。该版本遵循源素材的呈现时间戳，包括可变的帧时长。曝光用小数遮罩位置，画面在整个输出帧内使用同一个保持时刻。
 
 ```python
 import footage as ft
@@ -551,7 +551,7 @@ with ft.clip("team.mp4", 42, 108) as take:
     stage.render(shot, "proof.mp4", 1, samples=3, threads=2)
 ```
 
-这个一秒的示例假设源素材为 60 fps。开口要对准单词内有意义的一点。用并集保留字洞，直到开口触及它们。完全覆盖后，用[接缝](/studio/graphic-tools#compare-both-sides-of-a-cut)把结果与同一源帧对照。动画覆盖遮罩用 `g.cover(canvas, alpha, ft.paint(picture, screen))`。
+这个一秒的示例假设源素材为 60 fps。开口要对准单词内有意义的一点。用并集保留字洞，直到开口触及它们。完全覆盖后，用[接缝](/studio/graphic-tools#比较一个剪辑点的两侧)把结果与同一源帧对照。动画覆盖遮罩用 `g.cover(canvas, alpha, ft.paint(picture, screen))`。
 
 - **固定画面**。复用同一框。源上的归一化 `focus` 在裁剪允许的范围内对准框内的 `pin`。`zoom=1` 是最小覆盖。移出框外的部分会被 `fill` 裁掉。
 - **移动画面**。省略框，让画面贴合变化的墨迹边界。若裁剪应保持不动，给窗口保留固定宽高比。
@@ -731,7 +731,7 @@ python <S>/study.py wide.mp4 narrow.mp4 --pair 75 118 --before .45 --after .75 -
 - 时间线覆盖两段摘录的重叠部分，任一文件出现新画面就步进。较慢或变速的来源可以在另一侧前进时保持不动。两个事件相差在两微秒以内且两帧都保留时，可共享一次步进。PNG 印样按阅读顺序显示配对，琥珀色边框标记起点。`pair.json` 记录相对时间、帧号、印样位置与测量值。
 - 图表与可选圆点使用相邻的原生呈现，长边最多缩到 544 像素；较长的段落用更小的图像以限制内存。图表两行共用一个刻度。任一 8 位通道变化至少 22 级的像素计入。圆点显示变化像素的中心。叠化或两个相反的运动可能让它远离主体。请在原始文件中核对实际的运动边缘。
 - 框在预览尺寸下吸附到六像素网格。每个百分比使用其区域内的实际像素数，包括边缘上的部分单元格。固定位置的框也会把背景变化计入。这些数值不识别字母，也不测量其速度。`pair.json` 中每个源轨道都有按帧号索引的 `tiles` 映射，从 base64 解码为每格一个无符号字节、按行优先排列。缺失条目表示未测得变化；保持不动的步进不新增条目。
-- 音频读数是每个区间的峰值，包括画面保持不动的时段。循环只是听的辅助。浏览器可能跳过画面，音轨也可能落后于屏幕。声音测量与全尺寸细节请使用[复查工作流](/studio/tools#review-a-delivered-file)。
+- 音频读数是每个区间的峰值，包括画面保持不动的时段。循环只是听的辅助。浏览器可能跳过画面，音轨也可能落后于屏幕。声音测量与全尺寸细节请使用[复查工作流](/studio/tools#检查交付文件)。
 - 把比较限定在一次运动之内。工具最多接受六秒，并可能要求更小的窗口以限制内存。需要 FFmpeg、ffprobe 与 NumPy。光流跟踪对一般研究是可选项，这里不使用。
 
 ## 测量一段运动参考

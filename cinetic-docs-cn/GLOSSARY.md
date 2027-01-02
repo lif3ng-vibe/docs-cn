@@ -71,6 +71,14 @@ Cinetic、Cinetic Studio、Studio、Cinetic 2、Remotion、FFmpeg、libx264、ff
 - 代码块、命令、CLI 子命令、环境变量、配置键、API 名、路径、报错原文一律不译；sh/bash 代码块内的 `#` 注释要译
 - 一次性快照翻译；README 记源 URL + 快照日期
 
-## 终检补充批次
+## 终检补充批次（T7 定稿）
 
-（终检后回写：术语分歧统计与定稿）
+| 事项 | 定稿 |
+|---|---|
+| mark（品牌标志义） | **标识**（多数派：29 文件 vs 13 文件，全站 139 处统一；`标志性`、`用心的标志`（迹象义）、`full-range 标志`（flag 位义）三处非品牌义保留原词） |
+| mark（UI 语境 logo） | 标识（assets.md 口径）；wordmark→字标、lockup→组合字标 全站统一 |
+| turn | v2 语境按内容分译：运动/素材库分册→转场，叙事（film-grammar）→转折 |
+| join | 接场（全站统一） |
+| 上游硬换行段落 | 按渲染等价并行为整段（表格/标题/列表结构不动） |
+| 上游 `#x#x` 双锚点怪癖 | 全站归一为 `#x`（188+22 处），hosts 分册映射按 dist 实际 id 校正 |
+| 质检终态 | verify-anchors 4318 锚点 0 断链；audit-links 1592 条 CLEAN；check-bold-cjk 47 文件 CLEAN；residue 70 处均为行内 code/UI 原文/引语约定保留；dist 字面 `**` 仅 1 处（Python `**style` kwargs 语法误报） |

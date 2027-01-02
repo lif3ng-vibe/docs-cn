@@ -72,7 +72,7 @@ const q = accel(f, T.cardOut - 10, 10);           // leave at speed
 const style = { transform: `translateY(${mix(p, 80, 0) - q * 900}px) scale(${mix(p, 0.94, 1)})`, filter: `blur(${mix(p, 8, 0) + q * 20}px)` };
 ```
 
-用 `transform` 移动，绝不用 `left`/`top`/`margin`/`width` 或变化的 `fontSize`：布局值会吸附到整像素，所以慢速移动会走台阶（60 帧里移动 20 px，一半的帧是静止的）。用 `node scripts/frames.mjs motion out/main-preview.mp4` 测量渲染；规则见 [motion/entrances.md，平滑运动](/v2/motion-entrances#smooth-motion)。
+用 `transform` 移动，绝不用 `left`/`top`/`margin`/`width` 或变化的 `fontSize`：布局值会吸附到整像素，所以慢速移动会走台阶（60 帧里移动 20 px，一半的帧是静止的）。用 `node scripts/frames.mjs motion out/main-preview.mp4` 测量渲染；规则见 [motion/entrances.md，平滑运动](/v2/motion-entrances#平滑运动)。
 
 ## 2. 文字
 
@@ -95,7 +95,7 @@ const style = { transform: `translateY(${mix(p, 80, 0) - q * 900}px) scale(${mix
 **`<Build words={['Your', 'work,', 'handled.']} times={[T.a, T.b, T.c]} born="#hex" style={{ fontSize, color }} />`** 是一种追加式 build：每个词在自己那帧加入居中的行（把它们放在音乐的拨弦上），整行随之重新居中，大部分位移发生在最初几帧，新词随行一起进来。宽度按真实字体测量。一个词可以是一个槽位，在行里容纳一件物件：`{ slot: 190, node: <Brand name="claude" size={170} /> }`（宽度以 px 计；标识像词一样加入句子）。`swaps={[{ at: T.draw, index: 0, word: 'Draw' }]}` 在其所在帧就地替换一个词（"Snap it" 变成 "Draw it"）：旧词像 `<Swap>` 里那样滚出，新词滚入（`swapDur`，默认 10 f），整行按新宽度重新居中；槽位也能换。与 `<Words>` 相同，着色词的标点保持整行的颜色。
 **`<SlotLine before="Lands in" items={[{ mark, name }]} times after="." nameStyle slot enter style />`** 一句话的槽位会在标识之间滚动，是集成的整合形态：槽位之前的词保持不动，在 `times` 的每一帧，标识与名字滚到下一项，同时整行重新居中（`times[0]` 是行已就位的那一帧；`enter` 先构建槽位之前的词）。标识的尺寸取字号的大约 0.85（`slot` 默认是其 1.15 倍）。
 **`<Swap items={['design', 'code', 'ship']} start every={24} dur={12} times />`** 一个槽位，它的词滚向下一个（items 可以是节点：一个标识加一个名字；`times` 设定每一项接管的那一帧；`enter` 让第一项进来）。
-**`<Typing text start cps={17} caret placeholder />`** 与 **`useTyped(text, start, cps)`**（返回 `{ shown, done, doneAt }`）：一路可信到结尾的节奏（名义 17，算上带 seed 的迟疑以及空格与标点之后的停顿，约每秒 15 个字符）；时间不够时，把前缀显示为已敲出、只敲剩余部分，或者缩短整句。`burst`（剩余部分一次落下）已弃用（[第 11 节](#11-deprecated#11-deprecated)）：绝不用它。`keyFrames` 是每个键的帧（给其中一些放按键音，用它驱动一台跟随光标的摄影机）。
+**`<Typing text start cps={17} caret placeholder />`** 与 **`useTyped(text, start, cps)`**（返回 `{ shown, done, doneAt }`）：一路可信到结尾的节奏（名义 17，算上带 seed 的迟疑以及空格与标点之后的停顿，约每秒 15 个字符）；时间不够时，把前缀显示为已敲出、只敲剩余部分，或者缩短整句。`burst`（剩余部分一次落下）已弃用（[第 11 节](#11-已弃用)）：绝不用它。`keyFrames` 是每个键的帧（给其中一些放按键音，用它驱动一台跟随光标的摄影机）。
 **`typingTimes(text, start, fps, cps)`** 以纯函数给出同样的节奏（组件之外做按键音、摄影机）。
 **`<Scramble text start per={1.5} flicker={8} />`** 字母从字形中解码出来，自左向右：只用于短标签。
 **`<Odometer value from start dur prefix suffix sep decimals roll />`** 用滚轮计数；低位数字变化快，高位最后进位，每一位数字都清晰。`roll="step"`（默认）在每一帧都显示完整的数字，所以没有哪一帧的数字停在滚动中途被裁切；`roll="smooth"` 是旧的连续滚轮（`blur` 给它加运动模糊；保持 0：数字拖影会被读作故障）（`decimals={1}` 用于 92.4）。
@@ -111,7 +111,7 @@ const style = { transform: `translateY(${mix(p, 80, 0) - q * 900}px) scale(${mix
 **`<Camera keys={[{ f, x, y, zoom, rx, ry, rz, curve, cut }]} perspective={2200}>`** 把一个 1920x1080 的世界包进一个 3D 舞台。`x, y` 是平移（px），`zoom`（log 空间），`rx` 把世界向后倾（俯视），`ry` 转动，`rz` 滚转。每个关键帧的 `curve` 塑造到达它的行程（默认 `ease.inOut`），或分别用 `curves: { pan, zoom, rot }`（一次先 in-out 摆动再 ease-in 缩近的俯冲）；`cut: true` 在那一帧直接跳变（猛推、硬取景）。`cam={...}` 设定一台固定摄影机；`origin="x% y%"` 设定缩放与环绕所绕的点（默认中心）；`perspective`（默认 2200 px）决定纵深被读出的强度：以世界内部为铰链的大物件（一扇门、一个盖子）在短 perspective 下会朝镜头摆过来，所以给它自己的一层，用更长的 perspective。要给关键帧化的摄影机加一个偏移，就加在 `camAt(frame, keys)` 返回的值上（`cam={{ ...c, x: c.x + dx }}`）；直接替换 `x`/`y` 会把关键帧化的平移丢掉。
 **`<At x y z rx ry rz scale anchor>`** 把子元素放进世界（z 朝向摄影机）。
 **特写里的 CSS 3D 方块**：`Camera` 用 2D 的 `scale()` 缩放，所以 `<Box>` 的高度（它朝向镜头的纵深）不随缩放增长：底面积变成三倍，高度不变，顶面会相对侧面漂移并倾斜。把方块摆放成顶面贴在世界平面上（`<At z={-h}>`：顶面在 z 0，侧面在它之下向后退）；这样那个面就与平坦的世界完全一样地缩放，在任何缩放下都保持平坦。要拍侧面的特写，按特写的尺寸搭建方块并用平移取景，或者用 `z` 把它移向镜头，绝不靠缩放摄影机。
-**`safeBox(frameW, frameH)`** 主体与方框文字都留在框内（竖幅影片：避开顶部与底部的平台 UI）。**`camSmear(frame, keys)`** 按摄影机自身的速度给出 px 计的运动模糊（快速移动时施加到世界组上）。**`fillZoom(w, h, frac = 0.8)`** 让一个 w x h 方框充满画幅的缩放。**`diveZoom(w, h)`** 一个方框恰好盖满画幅的缩放（扎进一个元素，在该帧切到它的内部）。**`toScreen(cam, x, y, z?, { perspective, frameW, frameH })`** 世界里的一个点在 `<Camera>` 下落在屏幕哪里，倾斜或转动也算（返回 `{ x, y, scale }`：让一张飞卡、一场泛洪、一次 `Relay enter` 或一个指针恰好从物件所在处出发）。**`drift(frame, dur, push, turn)`** 加给驻留摄影机的一次活的推进与转动。`shake()` 已弃用（[第 11 节](#11-deprecated#11-deprecated)）：绝不让屏幕抖动，落定时刻也不例外。
+**`safeBox(frameW, frameH)`** 主体与方框文字都留在框内（竖幅影片：避开顶部与底部的平台 UI）。**`camSmear(frame, keys)`** 按摄影机自身的速度给出 px 计的运动模糊（快速移动时施加到世界组上）。**`fillZoom(w, h, frac = 0.8)`** 让一个 w x h 方框充满画幅的缩放。**`diveZoom(w, h)`** 一个方框恰好盖满画幅的缩放（扎进一个元素，在该帧切到它的内部）。**`toScreen(cam, x, y, z?, { perspective, frameW, frameH })`** 世界里的一个点在 `<Camera>` 下落在屏幕哪里，倾斜或转动也算（返回 `{ x, y, scale }`：让一张飞卡、一场泛洪、一次 `Relay enter` 或一个指针恰好从物件所在处出发）。**`drift(frame, dur, push, turn)`** 加给驻留摄影机的一次活的推进与转动。`shake()` 已弃用（[第 11 节](#11-已弃用)）：绝不让屏幕抖动，落定时刻也不例外。
 
 ```tsx
 <Camera keys={[{ f: 0, zoom: 1.6, rx: 18 }, { f: 30, zoom: 1, rx: 8, curve: ease.out }, { f: 90, zoom: 1.04, rx: 6, curve: ease.glide }]}>
@@ -149,10 +149,10 @@ const style = { transform: `translateY(${mix(p, 80, 0) - q * 900}px) scale(${mix
 - **`<Phone w frame screen>`** 与 **`<Laptop w frame base screen>`**：平坦而精确的设备外框，屏幕是任何 UI 的槽位（`children` 按屏幕尺寸摆放：手机是 2.8 % 边框内的 `w x w * 2.167`，笔记本是 `w x w * 0.625`）。用 transform 或放进 `<Camera>` 来摆姿势；当实拍镜头没有面向镜头的屏幕时，切到其中之一。
 - **`<LockSwap anchor artefact hosts={[{ f, node }]} end push>`**：物件锁定的切换：产物定在原地（给它一个 `live` 闲置），各宿主踩着节拍在它背后切换，且每个都已带着推进，于是每次切换的两侧都在动；`artefact` 可以是 `(i) => node`，按宿主重新着色。
 - **`<Relay anchor={{ x, y }} artefact={node} hosts={[{ f, node }]} lift>`**：作为接力的集成：产物钉在屏幕上的一点，各宿主（每个都是你搭的一段满帧构图：一张满出血的页面、一块倾斜的平面、一个微距裁切）在它们各自的帧上于它背后变换，每次切换带一个小落定（宿主上的 `pose` 会在宿主倾斜时让产物一起倾斜）。
-  `enter={{ f, from: { x, y, scale } }}` 让产物从产品造出它的地方飞进来，落在第一个宿主上。产物会被放大到跨过画幅的 `minWidth`（默认 0.55；0 关闭此功能）：它是要读的东西。见 [cards-ui.md](/v2/motion-cards-ui#relay)。
+  `enter={{ f, from: { x, y, scale } }}` 让产物从产品造出它的地方飞进来，落在第一个宿主上。产物会被放大到跨过画幅的 `minWidth`（默认 0.55；0 关闭此功能）：它是要读的东西。见 [cards-ui.md](/v2/motion-cards-ui#接力)。
 - **`<PartnerSurface t brand file kind="chat|tracker|mail|doc" title items={[{ f, who, text, meta }]} landAt>`**：产品的产物落进另一个产品（频道里的一条消息、看板里的一项）：一个通用表面，头部放着那个产品真实的标识；`landAt` 处的那一项带着点亮到达。集成要演成"在使用"，不是标识行列。
 - **`<Spinner start doneAt size color done>`**：工作中 -> 完成：一道每帧走 45 度、最终合拢成勾的圆弧。
-- **`<Wall cols rows w h gap start wave from event={{ at }} render={(i, e) => ...}>`**：同一件事的多数，从中心以一道收紧的波填满；做数量主张时，配一次摄影机拉远（几个奇观之一，见 [cards-ui.md](/v2/motion-cards-ui#wall)；不是默认项）。每一项都必须是真实内容（真实的标题、真实的行），绝不用灰色占位条。`event={{ at, wave }}` 从同一原点启动第二道波，`render(i, e)` 接收该项在这道波里的进度（0-1）：每一项只做一件事（从草图翻成实物、染上强调色、点亮自己的行），正是这一点让数量有了意义。`start` 设在很久以前时整面墙完整显示。
+- **`<Wall cols rows w h gap start wave from event={{ at }} render={(i, e) => ...}>`**：同一件事的多数，从中心以一道收紧的波填满；做数量主张时，配一次摄影机拉远（几个奇观之一，见 [cards-ui.md](/v2/motion-cards-ui#墙)；不是默认项）。每一项都必须是真实内容（真实的标题、真实的行），绝不用灰色占位条。`event={{ at, wave }}` 从同一原点启动第二道波，`render(i, e)` 接收该项在这道波里的进度（0-1）：每一项只做一件事（从草图翻成实物、染上强调色、点亮自己的行），正是这一点让数量有了意义。`start` 设在很久以前时整面墙完整显示。
 - **`<ChatStack t msgs={[{ f, from, text }]} w bottom size fadeAbove>`**：锚定在底部的聊天；每条消息硬切进入并上升，越旧的越靠上、按新旧程度变糊。
 - **`focusStyles(p, accent)`** 返回 `{ chosen, rest }` 两种样式，用来隔离一个元素（圆环 + 抬升，对比模糊 + 调暗）。
 
@@ -166,9 +166,9 @@ const style = { transform: `translateY(${mix(p, 80, 0) - q * 900}px) scale(${mix
 - **`<Pixelate max>`** 马赛克化加重，在峰值处切换，再解出（满帧转场：它的滤镜在小的裁切元素上不生效）。**`<Push dir smear>`** 两个镜头作为一条整带移动。
 - **`<ZoomThrough x y depth>`** 飞进一个点直到它充满画幅，然后下一镜从轻微放大处落定。
 - **`<TileFlip front back w h start cols rows wave bg>`** 一个物件逐瓦片翻成另一个（从草图翻成真实的卡片）。
-- **`<Flood from={{ x, y, w, h, r }} start dur color under to>`** 一个衔接，从一个物件自己的方框（一个按钮、一张卡）里长出来，直到充满画幅；`to`（下一镜）出现在它内部（`reveal` 以完全不透明显示它，像一扇窗打开）；`source` 让那个物件（一个 URL、一个标签）在泛洪时保持在上面可读。一部影片至多一次泛洪，只在故事改变地点时用，且只在它盖满整帧时用（[film-grammar.md](/v2/film-grammar#ground-changes)）。
+- **`<Flood from={{ x, y, w, h, r }} start dur color under to>`** 一个衔接，从一个物件自己的方框（一个按钮、一张卡）里长出来，直到充满画幅；`to`（下一镜）出现在它内部（`reveal` 以完全不透明显示它，像一扇窗打开）；`source` 让那个物件（一个 URL、一个标签）在泛洪时保持在上面可读。一部影片至多一次泛洪，只在故事改变地点时用，且只在它盖满整帧时用（[film-grammar.md](/v2/film-grammar#底面更换)）。
   `gather` 把它倒着放：地面排进方框并变成那个物件（一个芯片、一个按钮、一块瓦片；把该物件画在 `under` 的同一个方框里），同时揭开 `under`。
-- `<Flash>` 已弃用（[第 11 节](#11-deprecated#11-deprecated)）：绝不用闪光遮住一次剪辑。素材库的转场优先（[library-turns.md](/v2/library-turns)）；最强的手搓转场携带着场景自己的主体（变成下一块屏幕的卡片、摄影机扎进去的手机）：见 [turns.md](/v2/motion-turns)。
+- `<Flash>` 已弃用（[第 11 节](#11-已弃用)）：绝不用闪光遮住一次剪辑。素材库的转场优先（[library-turns.md](/v2/library-turns)）；最强的手搓转场携带着场景自己的主体（变成下一块屏幕的卡片、摄影机扎进去的手机）：见 [turns.md](/v2/motion-turns)。
 
 ## 6b. 图像（`imagery.tsx`）
 

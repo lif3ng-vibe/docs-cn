@@ -8,27 +8,27 @@ export default [
     "label": "开始",
     "items": [
       {
-        "label": "Studio field guide",
+        "label": "Studio 实战指南",
         "slug": "guides/studio"
       },
       {
-        "label": "Cinetic 2 · Remotion setup",
+        "label": "Cinetic 2 · Remotion 环境搭建",
         "slug": "guides/setup"
       },
       {
-        "label": "Cinetic v3 development notes",
+        "label": "Cinetic v3 开发笔记",
         "slug": "guides/studio-previews"
       },
       {
-        "label": "Evaluation",
+        "label": "影片评估",
         "slug": "guides/evaluation"
       },
       {
-        "label": "The cinetic mark",
+        "label": "cinetic 标识",
         "slug": "guides/brand"
       },
       {
-        "label": "Build and verify a release",
+        "label": "构建并验证发布版本",
         "slug": "guides/release"
       }
     ]
@@ -41,31 +41,31 @@ export default [
         "slug": "studio/skill"
       },
       {
-        "label": "Directing from the product",
+        "label": "从产品出发执导",
         "slug": "studio/directing"
       },
       {
-        "label": "Direct a graphic story",
+        "label": "执导一个图形故事",
         "slug": "studio/motion-design"
       },
       {
-        "label": "Direct a launch",
+        "label": "发布执导",
         "slug": "studio/launch"
       },
       {
-        "label": "Visual effects and type",
+        "label": "文字与特效",
         "slug": "studio/type-and-vfx"
       },
       {
-        "label": "Effects for a moving edit",
+        "label": "运动剪辑的特效",
         "slug": "studio/effects"
       },
       {
-        "label": "Graphic tools",
+        "label": "图形工具",
         "slug": "studio/graphic-tools"
       },
       {
-        "label": "Working commands",
+        "label": "常用命令",
         "slug": "studio/tools"
       }
     ]
@@ -74,15 +74,15 @@ export default [
     "label": "示例影片",
     "items": [
       {
-        "label": "Make the word jump",
+        "label": "让词跳起来",
         "slug": "examples/jump"
       },
       {
-        "label": "Inside the Cinetic v3 launch film",
+        "label": "Cinetic v3 发布影片内幕",
         "slug": "examples/launch"
       },
       {
-        "label": "Change the cover",
+        "label": "换一张封面",
         "slug": "examples/loop"
       }
     ]
@@ -95,70 +95,70 @@ export default [
         "slug": "v2/skill"
       },
       {
-        "label": "Index: every recipe and section",
+        "label": "索引：所有配方与章节",
         "slug": "v2"
       },
       {
-        "label": "Film grammar: how a film is built",
+        "label": "电影语法：一部影片如何搭建",
         "slug": "v2/film-grammar"
       },
       {
-        "label": "Formats: when the film is not a launch film",
+        "label": "规格：当影片不是发布影片时",
         "slug": "v2/formats"
       },
       {
-        "label": "Type for a product film",
+        "label": "产品影片的文字",
         "slug": "v2/type"
       },
       {
-        "label": "Worlds: the graphic languages a film can live in",
+        "label": "世界：一部影片可以栖身的图形语言",
         "slug": "v2/worlds"
       },
       {
-        "label": "Taste: what separates a premium film from a generated one",
+        "label": "品味：高端影片与生成影片的分野",
         "slug": "v2/taste"
       },
       {
-        "label": "The motion library: the default vocabulary",
+        "label": "动效素材库：默认词汇表",
         "slug": "v2/library"
       },
       {
         "label": "素材库分册",
         "items": [
           {
-            "label": "Library: camera moves",
+            "label": "素材库：摄影机运动",
             "slug": "v2/library-camera"
           },
           {
-            "label": "Library: design presets",
+            "label": "素材库：设计预设",
             "slug": "v2/library-designs"
           },
           {
-            "label": "Library: finishing effects",
+            "label": "素材库：收尾特效",
             "slug": "v2/library-fx"
           },
           {
-            "label": "Library: grounds",
+            "label": "素材库：底面",
             "slug": "v2/library-grounds"
           },
           {
-            "label": "Library: host screens",
+            "label": "素材库：宿主界面",
             "slug": "v2/library-hosts"
           },
           {
-            "label": "Library: objects and logos",
+            "label": "素材库：物件与标识",
             "slug": "v2/library-objects"
           },
           {
-            "label": "Library: turns",
+            "label": "素材库：转场",
             "slug": "v2/library-turns"
           },
           {
-            "label": "Library: type",
+            "label": "素材库：文字",
             "slug": "v2/library-type"
           },
           {
-            "label": "Library: product UI",
+            "label": "素材库：产品界面",
             "slug": "v2/library-ui"
           }
         ]
@@ -167,49 +167,49 @@ export default [
         "label": "动态参考",
         "items": [
           {
-            "label": "Camera",
+            "label": "摄影机",
             "slug": "v2/motion-camera"
           },
           {
-            "label": "Big entrances",
+            "label": "大入场",
             "slug": "v2/motion-entrances"
           },
           {
-            "label": "Exits",
+            "label": "出场",
             "slug": "v2/motion-exits"
           },
           {
-            "label": "Turns: how one section becomes the next",
+            "label": "“转场：一个段落如何变成下一个段落”",
             "slug": "v2/motion-turns"
           },
           {
-            "label": "Text in motion",
+            "label": "动起来的文字",
             "slug": "v2/motion-text"
           },
           {
-            "label": "Imagery: photos, footage and 3D renders",
+            "label": "图像：照片、素材与 3D 渲染",
             "slug": "v2/motion-imagery"
           },
           {
-            "label": "Cards and UI",
+            "label": "卡片与 UI",
             "slug": "v2/motion-cards-ui"
           },
           {
-            "label": "Effects, with a job",
+            "label": "特效，各有其职",
             "slug": "v2/motion-effects"
           }
         ]
       },
       {
-        "label": "Rendering: previews, finals, and keeping the machine alive",
+        "label": "渲染：预览、终稿与让机器持续运转",
         "slug": "v2/rendering"
       },
       {
-        "label": "Sound design: placing sound on picture",
+        "label": "声音设计：把声音放到画面上",
         "slug": "v2/sound-design"
       },
       {
-        "label": "The kit: API reference",
+        "label": "工具包：API 参考",
         "slug": "v2/kit"
       }
     ]

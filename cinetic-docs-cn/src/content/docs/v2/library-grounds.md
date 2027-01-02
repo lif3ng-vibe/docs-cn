@@ -4,9 +4,9 @@ title: "素材库：底面"
 
 # 素材库：底面
 
-**用途**： 影片各场景立足的底面及其运动方式，每一款都是一个设计预设的底面。优先取用 `HairlineGrid`（干净浅色的产品）、`TechGrid`（夜晚与技术感）、`PhotoPlate`（只用于用户给的或产品自己的图片，且过了[图片基准](/v2/motion-imagery#house-rules)）、`OrbitLines`（米色底上的安静陈述）与 `IsoFloor`（带方块的海报色场）。不在本册：作为接场的底面更换（`TileFlood`、`PixelStair` 在 [turns](/v2/library-turns)）、辉光（`GlowBars` 在 [fx](/v2/library-fx)）、淡渐变与壁纸。本册多数底面只在静帧上检验过；各自的注意事项有注明。别处的近邻：`IsoFloor` 与 `FloorTilt`（camera）、`PlanetRim` 与 `PlanetPull`（camera）及 `GlowBars`（fx）、`DotLattice` 与 `DotScreen`（fx）相邻；见 [library.md](/v2/library#near-neighbours-across-categories) 与 [底面与外观](/v2/library#a-ground-and-a-look)。
+**用途**： 影片各场景立足的底面及其运动方式，每一款都是一个设计预设的底面。优先取用 `HairlineGrid`（干净浅色的产品）、`TechGrid`（夜晚与技术感）、`PhotoPlate`（只用于用户给的或产品自己的图片，且过了[图片基准](/v2/motion-imagery#通用守则)）、`OrbitLines`（米色底上的安静陈述）与 `IsoFloor`（带方块的海报色场）。不在本册：作为接场的底面更换（`TileFlood`、`PixelStair` 在 [turns](/v2/library-turns)）、辉光（`GlowBars` 在 [fx](/v2/library-fx)）、淡渐变与壁纸。本册多数底面只在静帧上检验过；各自的注意事项有注明。别处的近邻：`IsoFloor` 与 `FloorTilt`（camera）、`PlanetRim` 与 `PlanetPull`（camera）及 `GlowBars`（fx）、`DotLattice` 与 `DotScreen`（fx）相邻；见 [library.md](/v2/library#跨类别的近邻) 与 [底面与外观](/v2/library#底面与外观)。
 
-经过设计的背景及其运动方式：随物件变化的平坦底面、会呼吸的网格或图案、用影片自己的材料搭出的底面。绝不是淡渐变，也绝不是漂移的壁纸。每件素材住在 `src/kit/library/grounds/`（一件一文件，以它命名），目录条目在 `src/kit/library/catalog/ground.ts`（`category: 'ground'`），并在 `library-grounds` 样片带里占一个 segment（`src/films/library/ReelGrounds.tsx`）；`frames.mjs library --category ground` 会列出它们。新增素材按 [library.md](/v2/library#how-to-add-a-piece) 的清单来；下面两张表由目录生成。
+经过设计的背景及其运动方式：随物件变化的平坦底面、会呼吸的网格或图案、用影片自己的材料搭出的底面。绝不是淡渐变，也绝不是漂移的壁纸。每件素材住在 `src/kit/library/grounds/`（一件一文件，以它命名），目录条目在 `src/kit/library/catalog/ground.ts`（`category: 'ground'`），并在 `library-grounds` 样片带里占一个 segment（`src/films/library/ReelGrounds.tsx`）；`frames.mjs library --category ground` 会列出它们。新增素材按 [library.md](/v2/library#如何新增素材) 的清单来；下面两张表由目录生成。
 
 ## 一览
 
@@ -14,18 +14,18 @@ title: "素材库：底面"
 
 | 素材 | 用途 | 时长 | 外观 | 何时用它 |
 |---|---|---|---|---|
-| [HairlineGrid](#hairlinegrid#hairlinegrid) | build, idle | 40 f | 一块白色画布，1 px 细线从中心交叉点长出，交叉点上有微小标记，强调色方块随剪辑逐格跳跃 | 干净的产品或开发者品牌，唯一强调色是一件工具标记；衬线外观下用纸纹网格，巨字下用坐标网格 |
-| [TechGrid](#techgrid#techgrid) | build, idle | 48 f | 黑底，虚线从中心画出，交叉点上是方形刻度（几处用同一信号色），还有一枚绕主体自绘的细环 | 夜晚的技术感或活动影片：一个词、一张照片或一张卡被制图台框住 |
-| [DotLattice](#dotlattice#dotlattice) | build, idle | 30 f | 黑底上环形、圆形或方形圆点的细密点阵，从一点成波填满，内部被缓慢移动的光斑点亮，为文字留出一块柔圆空地，圆点朝它缩小 | 屏幕材料的影片（LED、像素）：一行字或一页纸下的底面，或用圆点搭出的第一个节拍 |
-| [HalftoneField](#halftonefield#halftonefield) | idle, emphasis | 46 f | 浅色场，单一平涂墨色的圆形半调网点，带黑色簇团；每次更换时簇团改变，墨色缓变到下一种 | 垫在一行驻留的字下面，旁边之物按驻留的节拍变化（色场取每一步的颜色） |
-| [PlanetRim](#planetrim#planetrim) | enter, exit | 30 f | 黑底上，一颗深色行星自画面下缘升起：一线细桃色边弧、内侧一道焦痕色带、边弧上方一点暖光；按 ease-in 沉下 | 黑色影片里垫在产品名或一句主张之下，只用一次（片头字幕或片尾卡） |
-| [OrbitLines](#orbitlines#orbitlines) | enter, idle | 22 f | 暖色平涂底上，两枚大于画幅的细线圆先合为一体，再分开，成对旋转并持续缓慢转动 | 米色底上垫在安静陈述之下，让空底面从不静止 |
-| [CobaltArcs](#cobaltarcs#cobaltarcs) | idle | 60 f | 一块平涂饱和蓝，画幅下方一点周围有安静的同心细线弧，缓慢向外扩宽 | 玻璃卡片与通知的品牌色底面 |
-| [PhotoPlate](#photoplate#photoplate) | idle, emphasis | 60 f | 一张满幅出血的照片缓慢推近，细白轮廓形状在其上绘出，一次随事件缓入的重新调色 | 用户给的或产品自己的照片作为世界：玻璃界面之下，平静色带上的文字之下，轮廓线框住主体 |
-| [CuttingMat](#cuttingmat#cuttingmat) | idle | 60 f | 俯视的桌面：带网格的板岩色裁切垫、一条桌沿、横过两者的百叶窗阴影，缓慢推移 | 拼贴或纸感外观：瓦片、贴纸与卡片摆在一张看起来真实的桌上 |
-| [GhostWord](#ghostword#ghostword) | idle | 30 f | 浅色平涂底面，一个比底面浅几个百分点的巨字，被画幅裁切并横向漂移 | 长片的常驻底面，品牌词成为小字之下的纹理 |
-| [FourUp](#fourup#fourup) | loop | 120 f | 画幅分成四块面板，各自按自己的循环长度与相位播放自己的场景，四者永不同时切换 | 作品集 tile 或社交循环画面，一眼看尽一批作品 |
-| [IsoFloor](#isofloor#isofloor) | build | 24 f | 平涂海报色场，画深一档的网格，从正对镜头倾斜成等距地板，瓦片躺在上面或隆起成方块 | 海报色影片里方块、板材与标签立在底面上的一段 |
+| [HairlineGrid](#hairlinegrid) | build, idle | 40 f | 一块白色画布，1 px 细线从中心交叉点长出，交叉点上有微小标记，强调色方块随剪辑逐格跳跃 | 干净的产品或开发者品牌，唯一强调色是一件工具标记；衬线外观下用纸纹网格，巨字下用坐标网格 |
+| [TechGrid](#techgrid) | build, idle | 48 f | 黑底，虚线从中心画出，交叉点上是方形刻度（几处用同一信号色），还有一枚绕主体自绘的细环 | 夜晚的技术感或活动影片：一个词、一张照片或一张卡被制图台框住 |
+| [DotLattice](#dotlattice) | build, idle | 30 f | 黑底上环形、圆形或方形圆点的细密点阵，从一点成波填满，内部被缓慢移动的光斑点亮，为文字留出一块柔圆空地，圆点朝它缩小 | 屏幕材料的影片（LED、像素）：一行字或一页纸下的底面，或用圆点搭出的第一个节拍 |
+| [HalftoneField](#halftonefield) | idle, emphasis | 46 f | 浅色场，单一平涂墨色的圆形半调网点，带黑色簇团；每次更换时簇团改变，墨色缓变到下一种 | 垫在一行驻留的字下面，旁边之物按驻留的节拍变化（色场取每一步的颜色） |
+| [PlanetRim](#planetrim) | enter, exit | 30 f | 黑底上，一颗深色行星自画面下缘升起：一线细桃色边弧、内侧一道焦痕色带、边弧上方一点暖光；按 ease-in 沉下 | 黑色影片里垫在产品名或一句主张之下，只用一次（片头字幕或片尾卡） |
+| [OrbitLines](#orbitlines) | enter, idle | 22 f | 暖色平涂底上，两枚大于画幅的细线圆先合为一体，再分开，成对旋转并持续缓慢转动 | 米色底上垫在安静陈述之下，让空底面从不静止 |
+| [CobaltArcs](#cobaltarcs) | idle | 60 f | 一块平涂饱和蓝，画幅下方一点周围有安静的同心细线弧，缓慢向外扩宽 | 玻璃卡片与通知的品牌色底面 |
+| [PhotoPlate](#photoplate) | idle, emphasis | 60 f | 一张满幅出血的照片缓慢推近，细白轮廓形状在其上绘出，一次随事件缓入的重新调色 | 用户给的或产品自己的照片作为世界：玻璃界面之下，平静色带上的文字之下，轮廓线框住主体 |
+| [CuttingMat](#cuttingmat) | idle | 60 f | 俯视的桌面：带网格的板岩色裁切垫、一条桌沿、横过两者的百叶窗阴影，缓慢推移 | 拼贴或纸感外观：瓦片、贴纸与卡片摆在一张看起来真实的桌上 |
+| [GhostWord](#ghostword) | idle | 30 f | 浅色平涂底面，一个比底面浅几个百分点的巨字，被画幅裁切并横向漂移 | 长片的常驻底面，品牌词成为小字之下的纹理 |
+| [FourUp](#fourup) | loop | 120 f | 画幅分成四块面板，各自按自己的循环长度与相位播放自己的场景，四者永不同时切换 | 作品集 tile 或社交循环画面，一眼看尽一批作品 |
+| [IsoFloor](#isofloor) | build | 24 f | 平涂海报色场，画深一档的网格，从正对镜头倾斜成等距地板，瓦片躺在上面或隆起成方块 | 海报色影片里方块、板材与标签立在底面上的一段 |
 
 <!-- /library:pieces -->
 

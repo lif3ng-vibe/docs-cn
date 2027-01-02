@@ -26,12 +26,12 @@
 | M1 探边+营销页 | GLOSSARY.md + marketing/README.zh.md + 锚点映射 | 1 | ✅ d6934c382 |
 | M2 设计稿 | impeccable 3 方向 mockup + Playwright 截图（design-a/b/c）+ 设计回帖 | 3 稿 | ✅ c06e323bc |
 | T1 建站骨架 | place.mjs 投放 47 页（链接改写+审计 CLEAN 1595 条）+ 主题 A custom.css + 定制首页 + 依赖安装 + 基线构建绿（48 页）+ dist-en 快照 | 47 | ✅ 本 commit |
-| T2 guides 翻译 | guides/ 6 页（setup/release/brand/studio/studio-previews/evaluation，667 行） | 6 | ⬜ |
-| T3 studio 技能翻译 | studio/ 8 页（SKILL + 7 参考，2334 行，tools.md 760 最大） | 8 | ⬜ |
-| T4 examples+v2 小件 | examples/ 3 页 + v2 SKILL/type/formats/assets/rendering/sound-design（874 行） | 8 | ⬜ |
-| T5 v2 library 翻译 | v2/ library 系 9 页 + taste/kit/worlds（3221 行） | 12 | ⬜ |
-| T6 v2 motion+大件 | v2/ motion 系 8 页 + INDEX/film-grammar（3583 行） | 10 | ⬜ |
-| T7 终检 | 锚点回修 + 残留/粗体/字面 ** 检查 + sidebar 生成 + 术语终检 | - | ⬜ |
+| T2 guides 翻译 | guides/ 6 页（setup/release/brand/studio/studio-previews/evaluation，667 行） | 6 | ✅ 2126dec5e + 8c04c7b38 |
+| T3 studio 技能翻译 | studio/ 8 页（SKILL + 7 参考，2334 行，tools.md 760 最大） | 8 | ✅ 3f227126c + ed6e433d0 + 73ff0ef44 |
+| T4 examples+v2 小件 | examples/ 3 页 + v2 SKILL/type/formats/assets/rendering/sound-design（874 行） | 8 | ✅ 8c04c7b38 + 73ff0ef44 + c4f98c1e1 |
+| T5 v2 library 翻译 | v2/ library 系 9 页 + taste/kit/worlds（3221 行） | 12 | ✅ c4f98c1e1 + d8851eddf + f6d5a197c + c26839e3e + db28cd30e |
+| T6 v2 motion+大件 | v2/ motion 系 8 页 + INDEX/film-grammar（3583 行） | 10 | ✅ c903b84d3 + 1e6790be9 + cf748b865 + f9acb35b7 + bd298aa15 |
+| T7 终检 | mark 术语统一 139 处 + gen-sidebar 再生 + 锚点回修（双锚点怪癖归一 210 处）+ verify-anchors 4318 锚点 0 断链 + 残留/粗体 CLEAN + dist 字面 ** 1 处误报 + audit-links 1592 CLEAN | - | ✅ 本 commit |
 | T8 阶段 B | DOCS_BASE=/docs-cn/cinetic/ 构建演练 + 前缀验证 | - | ⬜ |
 | T9 阶段 C | 五处同步（sites.json/deploy-pages.yml/README×3/gen-index）+ merge master + done | - | ⬜ |
 

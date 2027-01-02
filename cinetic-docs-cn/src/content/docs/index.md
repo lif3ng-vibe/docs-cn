@@ -72,9 +72,9 @@ codex plugin add cinetic@cinetic
 python -m pip install numpy scipy skia-python uharfbuzz opencv-python-headless
 ```
 
-要做[逐帧 Canvas 导出](/studio/tools#export-a-canvas-by-frame)，另装 Python Playwright 和一个本地 Chromium 浏览器。播放交互习作只需要一个浏览器。
+要做[逐帧 Canvas 导出](/studio/tools#逐帧导出画布)，另装 Python Playwright 和一个本地 Chromium 浏览器。播放交互习作只需要一个浏览器。
 
-[安装细节与首批命令](/guides/studio#start-small) · [阅读技能本体](/studio/skill) · [使用自己的渲染器](/studio/tools) · [更新日志（上游原文）](https://github.com/Leonxlnx/cinetic/blob/main/CHANGELOG.md)
+[安装细节与首批命令](/guides/studio#从小处着手) · [阅读技能本体](/studio/skill) · [使用自己的渲染器](/studio/tools) · [更新日志（上游原文）](https://github.com/Leonxlnx/cinetic/blob/main/CHANGELOG.md)
 
 ## 3.1 更新内幕
 
@@ -107,25 +107,25 @@ Studio 手头没有参考素材也能开工。有素材的话，告诉智能体�
 | 创作决策 | Studio 交给智能体的工具 |
 | --- | --- |
 | 文字如何改变画面？ | [图形叙事](/studio/motion-design)，附[八秒习作](https://github.com/Leonxlnx/cinetic/blob/main/skills/cinetic-studio/scripts/graphic_study.py)，可在本地修改 |
-| 什么先动？ | [发布执导](/studio/launch)和[带时序的脚本排练](/studio/tools#play-the-words-before-there-is-a-movie) |
+| 什么先动？ | [发布执导](/studio/launch)和[带时序的脚本排练](/studio/tools#在影片诞生前先演练文字) |
 | 剪辑点前后什么保持不动？ | [字形与运动](/studio/type-and-vfx)，基线、轮廓与间距均有实测 |
 | 一个镜头如何变成另一个镜头？ | [八种合成特效](/studio/effects)，附可运行示例、遮罩与时序 |
-| 哪段配乐与画面相配？ | [本地试听室](/studio/tools#listen-against-one-picture)，可对齐响度、切换曲目、单看特效 |
-| 剪辑在哪里慢了下来？ | [节奏复查](/studio/effects#review-the-weak-seconds)、[并排回放](/studio/tools#compare-two-moments)与[导出检查](/studio/tools#review-a-delivered-file) |
+| 哪段配乐与画面相配？ | [本地试听室](/studio/tools#对照画面试听)，可对齐响度、切换曲目、单看特效 |
+| 剪辑在哪里慢了下来？ | [节奏复查](/studio/effects#复查薄弱秒段)、[并排回放](/studio/tools#比较两个瞬间)与[导出检查](/studio/tools#检查交付文件) |
 
 ### 看特效动起来
 
-**四个开箱即玩的习作。** 在浏览器里本地打开 [studies.html](/studio-assets/studies.html)：看一幅画落进一句话、一个数字随天色变换、一个缺失的词变成撤销箭头。在 **Stagger** 习作里改一个时序控制，看一个词化作波浪。[逐个剪辑点查看](/guides/studio#open-a-study)，或把文字藏起来，看画面自己在讲什么。
+**四个开箱即玩的习作。** 在浏览器里本地打开 [studies.html](/studio-assets/studies.html)：看一幅画落进一句话、一个数字随天色变换、一个缺失的词变成撤销箭头。在 **Stagger** 习作里改一个时序控制，看一个词化作波浪。[逐个剪辑点查看](/guides/studio#打开一份习作)，或把文字藏起来，看画面自己在讲什么。
 
 **怎么为一句词找声音？** 打开 [Phrasing](/studio-assets/phrasing.html)，换上你自己的词、字体和录音。把词拖到它的提示点，在同一拍上比较两种时序。可以存成可播放的 HTML 镜头，也可以把 Python 动画带进你的影片。
 
-**哪个蓝看起来更浅？** 看一个词分成两份一模一样的样本，它们背后的颜色互换位置。在检出目录里用本地工具渲染这个[习作](/guides/studio#animate-a-question)，把字体路径换成你自己的无衬线字体。输出落在当前目录的 `out/` 里。
+**哪个蓝看起来更浅？** 看一个词分成两份一模一样的样本，它们背后的颜色互换位置。在检出目录里用本地工具渲染这个[习作](/guides/studio#让一个问题动起来)，把字体路径换成你自己的无衬线字体。输出落在当前目录的 `out/` 里。
 
 ```sh
 python skills/cinetic-studio/scripts/graphic_study.py --font "fonts/Medium.ttf" --sheet out/Blue.png --movie out/Blue.mp4
 ```
 
-**我们决定了什么？** 在 [Threadway](/guides/studio#follow-a-decision) 里，一句对话变成一条决策、一个指向原消息的链接，以及一个指派给 Sam 的跟进事项。换上你自己的字体，试试这段 14 秒的发布影片。
+**我们决定了什么？** 在 [Threadway](/guides/studio#跟随一个决定) 里，一句对话变成一条决策、一个指向原消息的链接，以及一个指派给 Sam 的跟进事项。换上你自己的字体，试试这段 14 秒的发布影片。
 
 ```sh
 python skills/cinetic-studio/scripts/launch_study.py --font "fonts/Medium.ttf" --sheet out/Threadway.png --movie out/Threadway.mp4
@@ -143,7 +143,7 @@ python skills/cinetic-studio/scripts/tempo.py out/FX.mp4 --out out/pace.json --t
 
 ## 参与贡献
 
-运行 `python evals/studio.py` 可对 Studio 的一份隔离副本做测试，覆盖合成器、字形绘制、音频对比、编码与导出复查。加 `--pack cinetic-studio.zip` 可把测试过的文件夹存到新路径。CI 也会检查既有的 Remotion 工具包。[实地测试](/guides/studio-previews#studio-31-field-tests)包含四段粗剪与一种试跑新简报的方法；[发布检查](/guides/release)说明如何在本地构建并校验下载包。
+运行 `python evals/studio.py` 可对 Studio 的一份隔离副本做测试，覆盖合成器、字形绘制、音频对比、编码与导出复查。加 `--pack cinetic-studio.zip` 可把测试过的文件夹存到新路径。CI 也会检查既有的 Remotion 工具包。[实地测试](/guides/studio-previews#studio-31-实地测试)包含四段粗剪与一种试跑新简报的方法；[发布检查](/guides/release)说明如何在本地构建并校验下载包。
 
 ## 许可证
 

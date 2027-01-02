@@ -35,7 +35,7 @@ Smooth motion | 平滑运动 | 平滑运动
 4.3 Pre-punched footage | 4.3 预打孔的素材 | 43-预打孔的素材
 4.4 Diagonal wave | 4.4 对角波 | 44-对角波
 4.5 Placement without motion | 4.5 无运动的落位 | 45-无运动的落位
-5. Logos and marks | 5. 标识与标志 | 5-标识与标志
+5. Logos and marks | 5. 标识与标识 | 5-标识与标识
 5.1 Fraction spin | 5.1 小半圈旋转 | 51-小半圈旋转
 5.2 Slam | 5.2 砸定 | 52-砸定
 5.3 Converge | 5.3 收拢 | 53-收拢

@@ -4,7 +4,7 @@ title: "Cinetic 2 · Remotion 环境搭建"
 
 # Cinetic 2 · Remotion 环境搭建
 
-如果要使用独立的 Cinetic v3 技能，请参阅 [Studio 安装指南](/#install-studio)。本页介绍的是较早的 Remotion 项目工具包。
+如果要使用独立的 Cinetic v3 技能，请参阅 [Studio 安装指南](/#安装-studio)。本页介绍的是较早的 Remotion 项目工具包。
 
 cinetic 2 需要 **Node 22+**、**ffmpeg 6+**（含 ffprobe），首次渲染时还需要 Remotion 自带的无头 Chromium（会自动下载）。除此之外别无其他。
 
