@@ -1,0 +1,137 @@
+```tsx
+<WeightLine text="Every invoice sent tonight" times={[T.a, T.b, T.b, T.c]} size={130} color={INK} born={ACCENT}
+  block={{ index: 3, color: INK, ink: '#fff', at: T.c + 16 }} />
+```
+```tsx
+<RiseLine text="Made for designers" at={T.line} swap={{ at: T.swap, index: 2, word: 'founders' }} swapColor={ACCENT} leaveAt={T.out} size={130} />
+```
+```tsx
+<MarkPhrase text="Reviews take minutes, not days" at={T.line} size={110} marks={[
+  { from: 2, to: 2, at: T.mark, kind: 'highlight', color: INK, ink: '#fff' },
+  { from: 3, to: 4, at: T.under, kind: 'underline', color: ACCENT },
+]} />
+```
+```tsx
+<BlurSweep text="See you at the studio at nine?" at={T.msg} speed={0.8} soft={7} size={96} />
+```
+```tsx
+<ScaleJump text="Shipping every week" at={T.jump} times={[T.every, T.week]} size={150} />
+```
+```tsx
+<GiantTruck text="Plan any trip" at={T.claim} />
+```
+```tsx
+<RollType text="Spring 2027" from="3" at={T.year} size={160} />
+```
+```tsx
+<TrackedType text="Signal" at={T.word} size={400} glitch={[T.word + 44, T.word + 46]} />
+```
+```tsx
+<TileWord text="Next" at={T.turn} size={720} cell={28} />
+```
+```tsx
+<DotWord text="slow" at={T.word} size={460} cell={22} glitch={[T.word + 39]} />
+```
+```tsx
+<LightWord text="2030" at={T.year} resolveAt={T.year + 40} size={260} />
+```
+```tsx
+<DotDive char="o" at={T.dive} dur={34} size={460} />
+```
+```tsx
+<DropWord text="blip" at={T.mark} size={600} leaveAt={T.out} />
+```
+```tsx
+<ArcToss text="Schedule" at={T.title} size={230} />
+```
+```tsx
+<BarStack lines={['plan', 'your', 'launch']} at={T.stack} size={270} leaveAt={T.out} />
+```
+```tsx
+<HostType text="Anyone can build a shop tonight" at={T.type} hosts={myHosts} />
+```
+```tsx
+<PushApart left="Meet" right="Pico" from={T.line} at={T.push} objSize={420} size={130} node={<AppIcon size={420} ... />} />
+```
+```tsx
+<BlockOut text="Done in seconds" from={T.line} at={T.out} block={INK} cover={NIGHT} size={130} />
+```
+```tsx
+<CutAway text="Your files sit in six different apps" at={T.out} />
+<CutAway text="Get data from anywhere" at={T.out} from="start" per={2} />
+```
+```tsx
+<SlideOff lines={['Plan less', 'ship more']} at={T.out} dur={14} dir="shear" size={150} />
+```
+```tsx
+<EatSquares text="Gridwork Studio" at={T.eat} size={96} color={ACCENT} />
+```
+```tsx
+<ClipExit text="Your team in one view" at={T.out} w={150} h={150} node={<AppIcon size={150} ... />} />
+```
+```tsx
+<InkLine text="Your plans live in one place" times={[T.a, T.b, T.c, T.d, T.e]} size={104} color={INK} />
+<InkLine text="What if your week planned itself" at={T.q} gap={7} tint={HUE_PATH} />
+<InkLine text="Notes that write themselves" at={T.n} tint="heat" space="close" />
+```
+```tsx
+<CornerLine text="Plans that keep themselves" at={T.tag} gap={9} size={92} flash={ACCENT} />
+```
+```tsx
+<FaceCycle text="Every draft finds its reader" at={T.cap} gap={4} size={72} accent={ACCENT} flip={{ index: 1, at: T.cap + 40 }} />
+```
+```tsx
+<TypeHead text="Find the slides from Tuesday" at={T.q} size={84} accent={ACCENT} caret />
+```
+```tsx
+<CaretFollow text="Plan a dinner for twelve on Friday" at={T.prompt} accentFrom={5} accent={ACCENT} />
+```
+```tsx
+<LightStreak text="Everyone has a story" at={T.cap} leaveAt={T.capOut} size={76} />
+```
+```tsx
+<StepWhip text="Your inbox is a little full" times={[T.a, T.a + 2, T.a + 4, T.b, T.b + 2, T.b + 4]} still={T.b + 30} />
+```
+```tsx
+<WordTicker text="Sorting every note by hand" times={[T.a, T.b, T.c, T.d, T.e]} keep={3} flashes={[{ at: T.d + 4, index: 3 }]} />
+```
+```tsx
+<TokenBlocks lines={[[{ text: 'const', color: KEYWORD }, { text: ' ' }, { text: 'route', color: NAME }]]} at={T.code} size={48} />
+```
+```tsx
+<OutlineFill text="Field notes" at={T.title} size={240} color={ACCENT} ground={PAPER} />
+```
+```tsx
+<RandomFill text="Syncing your calendars" at={T.status} size={70} />
+```
+```tsx
+<LetterRewrite from="Draft" to="Final" at={T.swap} size={150} />
+```
+```tsx
+<ScrambleType text="Draft" at={T.step} brackets swaps={[{ at: T.s2, text: 'Review', size: 132 }]} closeAt={T.end} />
+<ScrambleType text="Routing" at={T.label} step={1} per={1} lockAfter={2} order="left" glow={false} size={40} />
+```
+```tsx
+<GradientPass text="Keep every idea without losing the thread" at={T.close} size={78} />
+```
+```tsx
+<TagSlap tags={[{ text: 'Launch films', at: T.a, x: 0.34, y: 0.44 }, { text: 'Product demos', at: T.b, x: 0.6, y: 0.58, rot: 2 }]} />
+```
+```tsx
+<EchoStack text="Growing" at={T.grow} labels={['team of four', 'first hundred users']} zoomAt={T.grow + 33} ground={DARK} />
+```
+```tsx
+<InlineChip text="We map the coast from above every morning" after={3} at={T.chip} pictures={['img/a.jpg', 'img/b.jpg']} every={12} />
+```
+```tsx
+<PartStack text="Every coast matters" after={0} at={T.part} pictures={['img/a.jpg', 'img/b.jpg', 'img/c.jpg']} />
+```
+```tsx
+<SplitWord text="Mapping" split={3} at={T.word} pictures={['img/a.jpg', 'img/b.jpg']} swaps={[T.word + 30]} size={210} />
+```
+```tsx
+<HingeWord words={['Coastlines', 'Harbours', 'Islands']} times={[T.a, T.b, T.c]} x={940} size={84} />
+```
+```tsx
+<GatherLine text="Every note finds its place" at={T.a} gatherAt={T.a + 26} size={84} />
+```

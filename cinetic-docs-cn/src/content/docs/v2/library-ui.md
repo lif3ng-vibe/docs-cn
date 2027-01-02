@@ -1,552 +1,370 @@
 ---
-title: "Library: product UI"
+title: "素材库：产品界面"
 ---
 
-# Library: product UI
+# 素材库：产品界面
 
-**What it is for:** the product at work, designed like a shipped product: typing, sending, a list, a card opening, a
-state change, a pointer action, many things at once, integrations. Reach first for `Pointer` (any press or drag),
-`PromptAnswer` (an assistant asked and answering), `RowExpand` (an item opening into its detail), `ActionMorph` (the one
-action of a scene) and `NoticePile` (it keeps coming). Not here: other companies' real screens
-([hosts](/v2/library-hosts)), joins out of a press other than `SendLaunch` (`WindowOpen`, `GrowIris` in
-[turns](/v2/library-turns)), the product's mark ([objects](/v2/library-objects)). Near neighbours elsewhere: `ActionMorph`
-beside `MorphBox` (fx) and `CollapsePill` (turn), `SelectFrame` and `HandleGather` beside `CornerHunt` (fx) and
-`CornerLine` (type); inside the category, `TaskRun` beside `RowCool`; see
-[library.md](/v2/library#near-neighbours-across-categories) and [the product at
-work](/v2/library#showing-the-product-at-work).
+**用途**： 正在运转的产品，按一款已上线产品的标准来设计：打字、发送、一张列表、一张卡片打开、一次状态变化、一次指针动作、同时发生的许多事、集成。优先考虑 `Pointer`（任何按压或拖拽）、`PromptAnswer`（一个智能助手被提问并作答）、`RowExpand`（一条列表项展开成它的详情）、`ActionMorph`（一个场景的那一次动作）与 `NoticePile`（它不断涌来）。不在本册：其他公司的真实界面（[hosts](/v2/library-hosts)）、`SendLaunch` 之外的按压接场（[turns](/v2/library-turns) 里的 `WindowOpen`、`GrowIris`）、产品的标志（[objects](/v2/library-objects)）。别处的近邻：`ActionMorph` 与 `MorphBox`（fx）及 `CollapsePill`（turn）相邻，`SelectFrame`、`HandleGather` 与 `CornerHunt`（fx）及 `CornerLine`（type）相邻；类别之内，`TaskRun` 与 `RowCool` 相邻；见 [library.md](/v2/library#near-neighbours-across-categories) 与 [展示产品运转](/v2/library#showing-the-product-at-work)。
 
-Finished animations for product interface in a film: notices that pile up, a card that fans out its siblings, a banner
-that grows out of its icon, an inbox row that opens into its message, a palette whose list travels to one row, a card
-dragged across a board, a stepped list, a task run, a button that becomes its own progress bar, a prompt sent and
-answered, a chat exchange, a settings card driven by a pointer, a week that fills in a wave, a phone that drops in; a
-feed that rushes to one row, ghost slots that take their colours, connectors with pulses into a panel, stat cards that
-count, a hub pill with tool tiles, a chip that rolls like a slot, a sticky label, handles that gather, a dot that becomes
-the caret, a file carried on a swinging pendulum, an extruded cursor, a progress log that cools, skeleton bars swept
-into text, tiles flying into a bento grid, a send that launches the next window, a phone before swapping backdrops, and
-cards that flood and blow away.
-Import them from the kit (`import { RowExpand, Pointer, lookLight } from '../../kit';`). The reel `library-ui` shows
-every piece with its name: render it to see them move.
+一组成品动画，负责影片里产品界面的种种：层层堆起的通知、扇出兄弟卡的卡片、从图标里长出的横幅、展开成消息的收件箱行、列表漂到某一行的色板、在看板上被拖动的卡片、阶梯式列表、一次任务执行、变成自己进度条的按钮、发出并被回答的提示框、一段聊天往来、由指针驱动的设置卡片、以波纹填满的一周、落下的手机；涌向某一行后刹住的信息流、取得各自颜色的幽灵槽位、带着光脉冲进入面板的连接线、计数中的统计卡、带工具 tile 的集成胶囊、像老虎机滚轮一样滚动的芯片、便利贴标签、聚拢的手柄、变成光标的圆点、挂在摆动钟摆上的文件、挤出的光标、冷凝下来的进度日志、扫成文字的骨架条、飞入 bento 网格的瓦片、启动下一个窗口的发送动作、背景在其身后切换的手机，以及被颜色淹没又被吹散的卡片。像其他东西一样从工具包导入（`import { RowExpand, Pointer, lookLight } from '../../kit';`）。样片带 `library-ui` 带着名字播放每一件素材；渲染它就能看到它们动起来。
 
-## At a glance
+## 一览
 
 <!-- library:pieces (written by scripts/library-docs.mjs from src/kit/library/catalog/; edit the catalogue, not this table) -->
 
-| Piece | Does | About | Looks like | Reach for it for |
+| 素材 | 用途 | 时长 | 外观 | 何时用它 |
 |---|---|---|---|---|
-| [NoticePile](#noticepile#noticepile) | build | 90 f | one notice lands alone and is held, then more, faster and faster, in a pile with depth; it can fold back | the "it keeps coming" beat: orders, messages or sign-ups arriving faster and faster |
-| [CardFan](#cardfan#cardfan) | enter, exit | 80 f | a card lands by shrinking and fans its siblings out from behind it, holds, folds them back and leaves upward | the "it is connected to the rest" beat: one card shown among its siblings |
-| [BannerPop](#bannerpop#bannerpop) | enter | 54 f | a banner grows out of its icon, a badge pops, title and body arrive by word, a sheen crosses it once | one notification that matters |
-| [RowExpand](#rowexpand#rowexpand) | emphasis, build | 80 f | an inbox row opens in place into its message: the same avatar, sender and subject travel to the header | one item in a list that opens into its detail |
-| [PickList](#picklist#picklist) | emphasis | 70 f | a command palette: a query typed, the list travels in one move until the target row sits in the band, Enter | finding one thing among many |
-| [BoardDrag](#boarddrag#boarddrag) | build | 80 f | a project board; the pointer lifts one card, carries it along an arc and drops it into another column | work moving forward on a board |
-| [StepList](#steplist#steplist) | build, emphasis | 70 f | a stepped list carousel: the active label big beside an icon tile, neighbours fading by distance, steps accelerating | the "every format, every kind" beat: a long list of kinds said one after another |
-| [TaskRun](#taskrun#taskrun) | build | 80 f | rows join a card one by one with a spinner that closes to a check as the next arrives, the cadence accelerating | an agent or a setup working through its steps |
-| [ActionMorph](#actionmorph#actionmorph) | emphasis, build | 100 f | a button becomes its own progress bar and closes into a check, the done label sliding out beside it | the one action of a scene: publish, send, deploy |
-| [Pointer](#pointer#pointer) | emphasis | 40 f | a pointer that looks right: arcing, decelerating travel, a lifting shadow, a squash press and a soft ring | any press, drag or hover in a product scene |
-| [PromptAnswer](#promptanswer#promptanswer) | build | 150 f | a prompt typed and sent, the text travels to its bubble, an answer card grows out of the composer word by word | an assistant asked and answering |
-| [ChatThread](#chatthread#chatthread) | build | 180 f | a chat in its window: typing dots widen into messages, a reply typed and sent from the composer, Read settles | a conversation between two people |
-| [SettingsCard](#settingscard-toggleswitch-valueslider-selectframe#settingscard-toggleswitch-valueslider-selectframe) | build | 130 f | a settings card driven by a pointer: a toggle, a segment and a slider changed one after another | configuring the product, one control at a time |
-| [ToggleSwitch](#settingscard-toggleswitch-valueslider-selectframe#settingscard-toggleswitch-valueslider-selectframe) | emphasis | 9 f | a switch whose knob travels with a stretch and a small overshoot while the track takes the accent | a setting turned on or off |
-| [ValueSlider](#settingscard-toggleswitch-valueslider-selectframe#settingscard-toggleswitch-valueslider-selectframe) | emphasis | 24 f | a slider thumb follows eased keys, swelling with a soft accent halo while dragged, its value in a pill | a value dragged to a new setting |
-| [CalendarWave](#calendarwave#calendarwave) | build | 60 f | a week fills in a wave: events appear as pale ghosts crossing the week diagonally, then take their colour | a schedule that fills itself |
-| [PhoneDrop](#phonedrop#phonedrop) | enter, build, exit | 140 f | a phone drops in with weight, a notice settles, the camera pushes into its reply field, a reply is sent, it leaves | a message received and answered on a phone |
-| [SelectFrame](#settingscard-toggleswitch-valueslider-selectframe#settingscard-toggleswitch-valueslider-selectframe) | emphasis | 18 f | a 2 px accent selection frame dragged open from its top-left corner, handles popping on one after another | a thing on a canvas being selected |
-| [HubPill](#hubpill#hubpill) | build | 75 f | words append into a hub pill that widens to fit and inks in from colour; each word brings a tool tile with a connector dot; the tiles fly out past the camera | integrations said as a line ("it connects to the tools you use"), one tool tile a word |
-| [GhostFill](#ghostfill#ghostfill) | build | 60 f | ghost slots round a mark take their colours one app tile at a time, scattered, faster and faster, label pills popping beside a few | the "a whole set of tools in one place" beat: a registry, a suite, templates |
-| [FeedRush](#feedrush#feedrush) | emphasis | 80 f | a comment feed fills row by row, rushes into a vertical smear while a reading counter races, then brakes and lands on one highlighted row | the "it read all of it and found the one that matters" beat |
-| [StatCount](#statcount#statcount) | enter, emphasis | 60 f | glass stat cards cut on blank over a picture, their figures appear and count up in whole numbers, each at its own rate | the cost or the scale of a problem, told in figures |
-| [HandleGather](#handlegather#handlegather) | emphasis | 26 f | a word types in fresh ink while small squares hop in from round the frame and lock as the handles of its selection box | a name or a title being picked out on a canvas: the opening of a design or agent tool |
-| [DotCaret](#dotcaret#dotcaret) | enter | 40 f | a dot drops into a browser address field and stretches into the caret; the placeholder goes, the field widens, the view pushes in | a search or a request starting: the moment before typing |
-| [ChipRoll](#chiproll#chiproll) | emphasis | 45 f | an app chip inside a sentence rolls like a slot reel to the next tool, its neighbours faint above and below, the line closing up | the "it works with all of these" beat, said inside one line |
-| [LinkPanel](#linkpanel#linkpanel) | build | 70 f | a column of sources joined to the rows of a panel by bracket connectors, light pulses run along them, each row lights as its pulse arrives and settles, the totals count up | the "everything flows into one place" beat: tracking, syncing, sources feeding one result |
-| [BentoFly](#bentofly#bentofly) | enter | 20 f | on a cut, photo tiles, solid tiles, discs and a pill arrive from every side already moving and brake into a bento grid | a world or a set of stories assembling at once: the open of a section |
-| [SendLaunch](#sendlaunch#sendlaunch) | join | 24 f | the send button lifts away and the composer falls out of frame; on the cut a small spark of pixels on a dark ground leads the app window in with a smear | a prompt sent and the product starting to work: from the request to the result |
-| [FileDrop](#filedrop#filedrop) | build | 40 f | the pointer carries a file in on an arc, the file swinging from its tip like a pendulum, drops it into the composer, the send button appears | a document handed to the product: a contract, a brief, a spreadsheet |
-| [Cursor3D](#cursor3d#cursor3d) | emphasis | 20 f | a chunky extruded arrowhead cursor with a satin top, a side wall and a soft shadow glides onto a button, presses and rests with a slow tilt | a press in a soft, three-dimensional product world |
-| [BackdropSwap](#backdropswap#backdropswap) | emphasis | 35 f | a phone holds its place at the centre while the pictures behind it hard-cut every five frames, the phone shifting a few pixels with each | the "wherever you are" beat: one product in many places |
-| [FloodAway](#floodaway#floodaway) | exit | 30 f | the cards round a line flood one by one with a saturated colour, keeping their shape and corners, then blow away outward, the outer ones first, turning edge-on | clearing a frame of clutter to leave one line: "too much of this", then the answer |
-| [StickyType](#stickytype#stickytype) | emphasis | 16 f | a sticky label appears as a square, stretches while its words type into it and draws a connector to what it annotates | a comment or a note pinned on a design, a page, a plan |
-| [RowCool](#rowcool#rowcool) | build | 60 f | a progress log under a shimmering header: each row lands with its verb in its icon's colour, cools to the ink as the next arrives, the block nudging up | an agent working through its steps, with each step's kind visible |
-| [SkeletonSweep](#skeletonsweep#skeletonsweep) | build | 34 f | tinted skeleton bars cascade in a row a frame, then a warm band sweeps across and turns them into the real text behind it | an answer or a document being written in one go |
+| [NoticePile](#noticepile#noticepile) | build | 90 f | 一条通知独自落下、被按住，随后更多、越来越快，堆成一摞带纵深的通知堆；可以再折叠收回 | “它不断涌来”的节拍：订单、消息或注册越来越快地到来 |
+| [CardFan](#cardfan#cardfan) | enter, exit | 80 f | 一张卡片收缩着落下，把兄弟卡从身后扇出，按住，再把它们折回，然后向上离开 | “它与其余部分相连”的节拍：一张卡片在兄弟卡之中亮相 |
+| [BannerPop](#bannerpop#bannerpop) | enter | 54 f | 一条横幅从图标里长出，一枚徽标弹出，标题与正文逐词到来，一道光泽横穿一次 | 一条重要的通知 |
+| [RowExpand](#rowexpand#rowexpand) | emphasis, build | 80 f | 一条收件箱行在原地展开成它的消息：同一个头像、发件人与主题移到页眉 | 一条展开成详情的列表项 |
+| [PickList](#picklist#picklist) | emphasis | 70 f | 一块命令色板：敲入一个查询，列表一口气漂移，直到目标行落进高亮带，回车 | 在许多之中找到那一个 |
+| [BoardDrag](#boarddrag#boarddrag) | build | 80 f | 一块项目看板；指针提起一张卡片，沿一条弧线带着它，放进另一列 | 工作在看板上向前推进 |
+| [StepList](#steplist#steplist) | build, emphasis | 70 f | 一列阶梯式列表的轮播：活跃标签放大在图标 tile 旁，邻项按距离淡出，步进不断加速 | “每一种格式、每一种类型”的节拍：一长串类型逐一报出 |
+| [TaskRun](#taskrun#taskrun) | build | 80 f | 各行带一个步进的 spinner 逐一加入卡片，spinner 收拢成一个弹出的勾，节奏不断加快 | 一个智能体或一次配置在逐步推进 |
+| [ActionMorph](#actionmorph#actionmorph) | emphasis, build | 100 f | 一枚按钮变成自己的进度条，再收拢成一个勾，完成的标签从旁边滑出 | 一个场景的那一次动作：发布、发送、部署 |
+| [Pointer](#pointer#pointer) | emphasis | 40 f | 一枚看起来对的指针：弧线行进、减速、抬起的影子、按压压扁、一圈柔光 | 产品场景里的任何按压、拖拽或悬停 |
+| [PromptAnswer](#promptanswer#promptanswer) | build | 150 f | 敲出并发送一个提示，文字飞进它的气泡，一张答复卡片从输入框里逐词长出 | 一个智能助手被提问并作答 |
+| [ChatThread](#chatthread#chatthread) | build | 180 f | 窗口里的一段聊天：输入中的圆点涨成消息，从输入框敲出并发送一条回复，“已读”落定 | 两个人之间的对话 |
+| [SettingsCard](#settingscard-toggleswitch-valueslider-selectframe#settingscard-toggleswitch-valueslider-selectframe) | build | 130 f | 一张由指针驱动的设置卡片：开关、分段控件与滑块依次被改 | 配置产品，一次一个控件 |
+| [ToggleSwitch](#settingscard-toggleswitch-valueslider-selectframe#settingscard-toggleswitch-valueslider-selectframe) | emphasis | 9 f | 一枚开关：旋钮带拉伸与一点小过冲滑到位，轨道染上强调色 | 打开或关闭一项设置 |
+| [ValueSlider](#settingscard-toggleswitch-valueslider-selectframe#settingscard-toggleswitch-valueslider-selectframe) | emphasis | 24 f | 滑块圆钮沿缓动关键帧跟随，拖动时胀起一圈柔和的强调色光晕，数值收在胶囊里 | 一个值被拖到新的设定 |
+| [CalendarWave](#calendarwave#calendarwave) | build | 60 f | 一周以波纹填满：日程先以浅色幽灵斜穿过一周出现，然后取得各自的色调 | 一张自己填满的日程表 |
+| [PhoneDrop](#phonedrop#phonedrop) | enter, build, exit | 140 f | 一部手机带着分量落下，一条通知落定，镜头推进它的回复框，发出一条回复，手机离开 | 手机上收到并回复一条消息 |
+| [SelectFrame](#settingscard-toggleswitch-valueslider-selectframe#settingscard-toggleswitch-valueslider-selectframe) | emphasis | 18 f | 一圈 2 px 的强调色选框从左上角拖开，手柄逐一弹出 | 画布上的某样东西被选中 |
+| [HubPill](#hubpill#hubpill) | build | 75 f | 文字追加进一枚随内容加宽、从彩色走回墨色的胶囊；每个词带来一枚带连接圆点的工具 tile；tile 从镜头前飞出 | 集成用一句话说出（“它连接你用的那些工具”），一件工具一枚 tile |
+| [GhostFill](#ghostfill#ghostfill) | build | 60 f | 围着标志的幽灵槽位逐枚取得颜色（一次一枚应用 tile），散落各处，越来越快，少数几枚旁边弹出标签胶囊 | “一整套工具在一个地方”的节拍：一个注册表、一套套件、模板 |
+| [FeedRush](#feedrush#feedrush) | emphasis | 80 f | 一条评论信息流逐行填满，涌成一道竖向拖影，同时读数狂奔，然后猛刹车，停在高亮的中间一行 | “它读完了全部，并找到重要的那一条”的节拍 |
+| [StatCount](#statcount#statcount) | enter, emphasis | 60 f | 玻璃质感的统计卡硬切在一片画面之上的空白处，数字出现并以整数计数，各自速度不同 | 用数字讲一个问题的代价或规模 |
+| [HandleGather](#handlegather#handlegather) | emphasis | 26 f | 一个词以鲜墨色敲出，同时小方块从画幅四周跳进来，锁定成它选择框的手柄 | 在画布上圈出一个名字或标题：设计或智能体工具的开场 |
+| [DotCaret](#dotcaret#dotcaret) | enter | 40 f | 一枚圆点落进浏览器地址栏并拉伸成光标；占位文字消失，输入框加宽，视图推进 | 一次搜索或请求的开始：敲字前的一刻 |
+| [ChipRoll](#chiproll#chiproll) | emphasis | 45 f | 句子里的一枚应用芯片像老虎机滚轮一样滚到下一件工具，上下邻项淡出，整行合拢 | “它与这一切都能配合”的节拍，在一行之内说出 |
+| [LinkPanel](#linkpanel#linkpanel) | build | 70 f | 一列来源以括号连接线接到面板的各行，光脉冲沿线跑过，每行在自己那道脉冲到达时点亮并落定，总数逐级累加 | “一切汇入同一个地方”的节拍：跟踪、同步、各来源汇成一个结果 |
+| [BentoFly](#bentofly#bentofly) | enter | 20 f | 切镜时，照片瓦片、色块瓦片、圆盘与胶囊从四面八方带着已有的动量到来，刹车排成 bento 网格 | 一个世界或一组故事同时组装起来：一个章节的开场 |
+| [SendLaunch](#sendlaunch#sendlaunch) | join | 24 f | 发送按钮抬起飞走，输入框落出画幅；切镜时，暗底上一小簇像素火花把应用窗口以拖影引入 | 一个提示被发送、产品开始运转：从请求到结果 |
+| [FileDrop](#filedrop#filedrop) | build | 40 f | 指针沿弧线把一份文件带进来，文件像钟摆一样从针尖下摆动，放进输入框，发送按钮出现 | 一份文档交给产品：一份合同、一份简报、一张表格 |
+| [Cursor3D](#cursor3d#cursor3d) | emphasis | 20 f | 一枚厚实的挤出箭头光标（缎面顶面、侧壁与柔和影子）滑到按钮上，按压并在缓慢倾斜中停住 | 柔和三维产品世界里的一次按压 |
+| [BackdropSwap](#backdropswap#backdropswap) | emphasis | 35 f | 一部手机停在画面中心，身后的图片每五帧硬切一次，手机随每次切换挪动几像素 | “无论你在哪里”的节拍：一个产品出现在许多地方 |
+| [FloodAway](#floodaway#floodaway) | exit | 30 f | 一行字四周的卡片逐张被饱和色淹没，保持形状与圆角，然后一次性向外吹散，外围的先走，途中转为侧立 | 清空画面只留一行字：“太多了”，然后是答案 |
+| [StickyType](#stickytype#stickytype) | emphasis | 16 f | 一枚便利贴标签以方形出现，随文字敲入而拉伸，并画一条连接线指向它标注的东西 | 钉在设计、页面、计划上的一条评论或便签 |
+| [RowCool](#rowcool#rowcool) | build | 60 f | 一条微光页眉下的进度日志：每行带着自己的动词、以图标的颜色落下，随下一行到来冷凝成墨色，整块被轻轻上推 | 一个智能体在逐步推进，每一步的类型都看得见 |
+| [SkeletonSweep](#skeletonsweep#skeletonsweep) | build | 34 f | 染色的骨架条一帧一行地级联，然后一道暖色光带扫过，把它们变成身后的真实文字 | 一份答复或文档被一口气写出 |
 
 <!-- /library:pieces -->
 
-## The design bar
+## 设计基准
 
-Product UI in a film reads as real only when it is detailed: a generic white card with two grey lines reads as cheap.
-Every piece here is built that way, and anything you add beside them should be too.
+影片里的产品 UI 只有在细节充足时才读起来真实：一张画着两条灰线的通用白卡片读起来廉价。这里的每一件素材都按这个标准搭建，你在它们旁边添加的任何东西也应当如此。
 
-- Context: the focal component sits in its app (a window with a title bar and sidebar, a palette, a phone, a panel with
-  a header and a composer), not alone on the ground.
-- Density inside the focal component: avatars, names, timestamps, states and counts, small icons, hairline dividers,
-  keyboard hints, hover and focus states. Believable data (real names, amounts, file names, times), different in
-  every row.
-- Type hierarchy: one title weight (600-660), body 400-560, muted secondary lines; primary UI text 30 px or more at
-  1080p, secondary lines 24 px or more.
-- Surfaces: one family (`surfaceStyle(L, level, radius)`: a hairline, a lit top edge, a layered shadow tinted to the
-  ground, one light from above); radii in one scale per piece; even padding all round; pills padded (a quarter of the
-  text size top and bottom, 0.7 at the sides: use `Pill`).
-- Nothing cut: rows and labels are sized for their text, scrolling lists soften only at the card's edges.
-- Logos: every piece that shows an app takes `mark` (a React node, for example a `<Brand>`); without one it draws a
-  neutral glyph tile. Never draw a look-alike of a real product's mark.
-- Real third-party screens (GitHub, VS Code, Figma, Slack, a mail app): show either the product's mark alone (`<Brand>`,
-  `<BrandTile>`) or a faithful, detailed rebuild of its real screen, its own layout, colours, icons and wording, with
-  the film's content in it. Start from the [host screens](/v2/library-hosts) (`GitHubPullRequest`, `GitHubIssueColumn`,
-  `VSCodeWindow`); for a host they lack, rebuild it from a current screenshot of the real product, element by element.
-  Never a rough mock (a grey box with the host's name, a title bar and two lines).
+- 语境：焦点组件待在它的应用里（带标题栏与侧栏的窗口、一块色板、一部手机、带页眉与输入框的面板），而不是独自悬在空底面上。
+- 焦点组件内部的密度：头像、名字、时间戳、状态与计数、小图标、发丝分隔线、键盘提示、悬停与聚焦状态。可信的数据（真实的名字、金额、文件名、时间），每一行都不同。
+- 文字层级：一个标题字重（600-660），正文 400-560，弱化的次级行；1080p 下主 UI 文字 30 px 或更大，次级行 24 px 或更大。
+- 表面：同一个家族（`surfaceStyle(L, level, radius)`：一条发丝线、一条受光的顶边、一层染成底色的层叠阴影、唯一一束来自上方的光）；圆角每件素材一个刻度；四周内边距均匀；胶囊有内边距（上下各四分之一文字尺寸，左右 0.7：用 `Pill`）。
+- 什么都不被裁切：行与标签的尺寸容得下自己的文字，滚动列表只在卡片边缘处变软。
+- 标志：每一件展示应用的素材都接受 `mark`（一个 React 节点，例如一枚 `<Brand>`）；没有时它画一枚中性字形 tile。绝不重画真实产品标志的仿制品。
+- 第三方真实界面（GitHub、VS Code、Figma、Slack、一款邮件应用）：要么只展示产品的标志（`<Brand>`、`<BrandTile>`），要么忠实而细致地重建它的真实界面——它自己的布局、颜色、图标与措辞，并装入影片的内容。从[宿主界面](/v2/library-hosts)（`GitHubPullRequest`、`GitHubIssueColumn`、`VSCodeWindow`）出发；缺的宿主就按真实产品当下的截图逐一元素重建。绝不要粗糙的假模型（一个写着宿主名字、带标题栏和两条线的灰盒子）。
 
-Never: a screen shake or a flash on a press, a card that leaves by fading while it rises, a thing that suddenly turns
-the accent colour, a colour or light-dark switch with no reason, a faint gradient ground or wallpaper, a button only
-partly highlighted, a line that lands the rest of its words at once while typing.
+绝不要：按压时的屏幕抖动或闪光、一张边上升边淡出的卡片离场、某样东西突然变成强调色、毫无缘由的变色或明暗切换、若有若无的渐变底面或壁纸、只亮了一半的按钮、一行字边敲边把剩下的词一次性落齐。
 
-Every piece takes a look `L` (`lookLight(accent, ground)` or `lookDark(accent, ground)`), `at` (its first frame), its
-content and `speed` (1 is the measured timing; it reaches the pointer, caret and checks inside). Times inside a piece
-are relative to `at`. All are deterministic from the frame.
+每件素材都接受一个外观 `L`（`lookLight(accent, ground)` 或 `lookDark(accent, ground)`）、`at`（它的首帧）、自己的内容与 `speed`（1 即实测时序；素材内部的指针、光标与勾都随之伸缩）。素材内部的时间以 `at` 为基准。全部逐帧确定。
 
-## Shared parts
+## 共享部件
 
-### Surfaces and small parts
-`surfaceStyle(L, level, radius)`; `<AppPane L w h title mark icon sidebar sideW right size>` a desktop window (three
-neutral dots, the mark and name, a node at the right, an optional sidebar; children fill the content area, `paneBar(size)`
-is the bar's height); `<PaneSidebar L items active heading more>`; `<SearchField L w placeholder hint>`; `<Pill L label
-color icon size>` a padded tag; `<KeyHint L k size>` a key cap; `<Face name color size>` a neutral letter avatar and
-`<Presence L color size>` its dot; `<MarkSlot mark icon colors size>` the passed logo or a glyph tile; `<Notice L n w
-size>` a notification card (`n = { title, body, time, app, icon | letter, colors, mark }`).
+### 表面与小部件
+`surfaceStyle(L, level, radius)`；`<AppPane L w h title mark icon sidebar sideW right size>` 一个桌面窗口（三枚中性圆点、标志与名字、右侧一枚节点、一个可选侧栏；子元素填满内容区，`paneBar(size)` 是栏高）；`<PaneSidebar L items active heading more>`；`<SearchField L w placeholder hint>`；`<Pill L label color icon size>` 一枚有内边距的标签；`<KeyHint L k size>` 一枚键帽；`<Face name color size>` 一枚中性字母头像，`<Presence L color size>` 是它的在线圆点；`<MarkSlot mark icon colors size>` 传入的标志或一枚字形 tile；`<Notice L n w size>` 一张通知卡片（`n = { title, body, time, app, icon | letter, colors, mark }`）。
 
 ### Pointer
-A pointer that looks right: a macOS-proportioned arrow (straight left edge, notch, tail) in near-black with a lit top,
-a white outline a tenth of its height, a two-layer shadow that drifts away while it travels and closes when it lands, a
-lean into fast horizontal travel, a 2 px idle drift at rest, a squash press and a soft ring.
+一枚看起来对的指针：一支 macOS 比例的箭头（笔直的左缘、缺口、尾巴），近黑色、顶面受光，白色描边为高度的十分之一，两层阴影在行进时散开、落定时合拢，快速横移时身体前倾，静止时 2 px 的游移，按压压扁，一圈柔光。
 ```tsx
 <Pointer keys={[{ f: 8, x: 1500, y: 1000 }, { f: 30, x: 990, y: 560 }]} clicks={[32]} size={66} ring="#9DB6FF" exitAt={60} />
 ```
-- `keys` are `{ f, x, y, curve, bow }` (x, y = the tip); between keys it arcs (`bow`, 0.14 of the distance, at most
-  120 px; a key's own `bow: 0` makes the move into it straight, for a drag along a track) and decelerates long onto the
-  target (`cubic-bezier(0.3, 0.05, 0.12, 1)`). `pointerAt(frame, keys)` gives its position, for a thing it carries.
-- Numbers: press in 3 f to 0.84, springs back over 7 f with a small overshoot; the ring grows from 0.25 to 1.5 of its
-  size in 20 f, fading, 1 to 5 px blur. `pressOf(frame, clicks)` gives the press (0-1) for the target to answer with.
-- Exit: from `exitAt` it slides down-right (520, 380 px) on an ease-in and fades, gone after `exitDur` frames (14). It
-  is still on screen for most of that: set `exitAt` `exitDur` frames before the next scene arrives, or shorten
-  `exitDur` (`exitAt={T.tap} exitDur={8}`).
-- `touch`: a finger on a touch screen instead of the arrow: a soft round contact dot `size` across, translucent so the
-  label under it still reads, centred on the point (`keys` give its centre). It shows faintly while it travels (the
-  finger above the glass), settles as it lands, deepens and shrinks 14 % as it presses, the ring blooms from it, and on
-  `exitAt` it lifts (grows a little and fades where it is). `<Pointer touch keys={...} clicks={[T.tap]} size={84} />`
-- Which form: the arrow for a desktop app or a web page under a mouse; `hand` only for a link under a mouse; `touch` on
-  any phone or tablet screen (an arrow or a hand on a phone reads as fake and covers the label it taps).
-- Caution: the target must answer the press (a hover fill before it, a dip, a state change); keep it 56-80 px tall.
+- `keys` 是 `{ f, x, y, curve, bow }`（x、y 为针尖）；关键帧之间它走弧线（`bow`，距离的 0.14，至多 120 px；某个关键帧自己的 `bow: 0` 让进入它的那段变直，用于沿轨道的拖拽），并早早开始向目标减速（`cubic-bezier(0.3, 0.05, 0.12, 1)`）。`pointerAt(frame, keys)` 给出它的位置，供它携带之物使用。
+- 数字：3 f 内压到 0.84，7 f 内带着一点小过冲弹回；圆环 20 f 内从尺寸的 0.25 长到 1.5，同时淡出，模糊 1 到 5 px。`pressOf(frame, clicks)` 给出按压量（0-1），供目标作出回应。
+- 离场：从 `exitAt` 起它向右下滑出（520、380 px），ease-in 并淡出，`exitDur`（14）帧后消失。这期间的大部分时间它还在画面上：把 `exitAt` 设在下一个场景到来前 `exitDur` 帧，或缩短 `exitDur`（`exitAt={T.tap} exitDur={8}`）。
+- `touch`：触屏上的一根手指代替箭头：一枚柔软的圆形接触点，直径 `size`，半透明，因此它下面的标签仍然可读，以触点为中心（`keys` 给出它的中心）。行进时淡淡地显示（手指在玻璃之上），落定时沉下，按压时加深并缩小 14 %，圆环从它绽放，到 `exitAt` 时抬起（在原地略微长大并淡出）。`<Pointer touch keys={...} clicks={[T.tap]} size={84} />`
+- 用哪一种形态：鼠标下的桌面应用或网页用箭头；`hand` 只用于鼠标下的链接；任何手机或平板屏幕都用 `touch`（手机上的箭头或手读起来像假的，还会盖住它点按的标签）。
+- 注意事项：目标必须回应按压（之前先有悬停填充、一次下沉、一次状态变化）；把它保持 56-80 px 高。
 
 ### Caret, InkTyped, InkWords
-`<Caret color height typing since />` a bar, solid while typing, blinking every 15 f when idle. `<InkTyped text times
-color born />` typed characters on their key frames (`typingTimes(text, start, fps, cps, seed)`, never with a burst),
-each born in the accent and cooling to the ink over 6 f. `<InkWords text start every color born />` words every 2 f,
-born at 45 % in the accent with 3 px blur, settling in 5 f (streamed answers).
+`<Caret color height typing since />` 一条竖线，敲字时为实线，空闲时每 15 f 闪烁。`<InkTyped text times color born />` 敲出的字符落在各自的关键帧上（`typingTimes(text, start, fps, cps, seed)`，绝无爆发式成串出现），每个字符以强调色诞生，6 f 内冷凝成墨色。`<InkWords text start every color born />` 每两 f 一个词，以强调色、带 3 px 模糊在 45 % 处诞生，5 f 内落定（流式答复）。
 
-## Stacks
+## 堆叠
 
 ### NoticePile
-One notice lands alone and is held, then a second, then faster and faster in a pile with depth; optionally the pile
-folds back into one with two lips. For "it keeps coming" (orders, messages, sign-ups).
+一条通知独自落下并被按住，然后第二条，再越来越快地堆成一摞带纵深的通知堆；可选地，整摞再收合成一张露出两条唇边的卡。用于“它不断涌来”（订单、消息、注册）。
 ```tsx
 <NoticePile L={lookDark('#FF7A3D', '#0E0F13')} items={orders} at={T.pile} hold={40} collapseAt={128} y={300} w={1080} size={40} />
 ```
-- Numbers: the first lands by shrinking 1.30 to 1.0 over 12 f with blur 28 to 0; each later one rises 120 px into the
-  front slot along 59, 76, 87, 93, 96, 98, 100 % (6 f) from scale 0.95 and 6 px blur; older ones step back a slot:
-  scale 1, 0.943, 0.894, 0.849, 0.807, blur 0, 1.2, 2, 2.8, 5, dimmer, and lower by a step that shows each one's whole
-  text (title and body) below the one in front, only its top padding under it. Gaps after the first: hold, 18, 11, 8,
-  6, 5, 4, 4, 3. Collapse: back to front, 2 f apart, 9 f ease-in each.
-- `stack="lips"`: a tight pile instead, each one behind showing only a rim of its card, no text. `pitch` sets the step
-  in px (never so that a text line is half hidden).
-- Caution: hold the first one 30-45 f; keep every item's text real and different.
+- 数字：第一条在 12 f 内从 1.30 收缩到 1.0 落下，模糊 28 到 0；其后每条上升 120 px 进入前排槽位，走过 59、76、87、93、96、98、100 %（6 f），从 0.95 的缩放与 6 px 模糊起步；更早的逐级退后一个槽位：缩放 1、0.943、0.894、0.849、0.807，模糊 0、1.2、2、2.8、5，更暗，且各降一级，让每条的全部文字（标题与正文）都显在前一条之下，自己只露出顶部的内边距。第一条之后的间隔：按住，18、11、8、6、5、4、4、3。收合：从后向前，间隔 2 f，每条 9 f ease-in。
+- `stack="lips"`：改为紧密的一摞，身后每条只露出卡片的一条边，不带文字。`pitch` 以 px 设定级差（绝不能让一行文字被遮住一半）。
+- 注意事项：第一条按住 30-45 f；每条的文字都要真实且各不相同。
 
 ### CardFan
-A card lands by shrinking and fans its siblings out from behind it, holds, folds them back and leaves upward. For "it
-is connected to the rest".
+一张卡片收缩着落下，把兄弟卡从身后扇出，按住，再把它们折回，然后向上离开。用于“它与其余部分相连”。
 ```tsx
 <CardFan at={T.fan} w={1000} h={204} lift={0.46} cards={[<Notice ... />, <Notice ... />, <Notice ... />]} fanAt={26} foldAt={72} exitAt={86} />
 ```
-- Numbers: landing as NoticePile's first, gliding 340 px in from the left on an exponential tail (half-life 3.5 f), out
-  of a focus blur of `blur` px (12) that halves every 2.5 f (sharp in about 8 f, never a smear); each card behind slides
-  out 8 f, 4 f apart, up `lift` of the card's height and left 0.07 of its width, the group turning `turn` degrees (1.5;
-  0 keeps it square to the frame); fold 9 f ease-in; exit up, each step 1.5x the last (12 f), with a vertical smear.
-- Caution: short titles on the cards behind; their bodies stay hidden.
+- 数字：落法同 NoticePile 的第一条，从左侧滑入 340 px，走指数尾巴（半衰期 3.5 f），从 `blur` px（12）的对焦模糊中出来，模糊每 2.5 f 减半（约 8 f 变锐，绝不是一团拖影）；身后每张卡 8 f 滑出，间隔 4 f，上移卡片高度的 `lift`、左移宽度的 0.07，整组转 `turn` 度（1.5；取 0 则与画幅保持平行）；折回 9 f ease-in；向上离场，每级是上一级的 1.5 倍（12 f），带一道竖向拖影。
+- 注意事项：身后卡片用短标题；它们的正文保持隐藏。
 
 ### BannerPop
-A banner grows out of its icon: a blurred pill with only the glyph (or `n.mark`) widens to the right in 4 f as it
-sharpens, a badge pops, the title and body arrive by word (each word rises 0.3 em into place in its own ink: no blur
-and no colour smear; `born="#hex"` brings back words born in a colour that de-blur), the banner rises 56 px and a
-sheen crosses it once. Placed by transform.
+一条横幅从图标里长出：一枚只有图标的模糊胶囊 4 f 内向右加宽、同时变锐，一枚徽标弹出，标题与正文逐词到来（每个词上升 0.3 em、以自己的墨色落位：无模糊、无颜色拖影；`born="#hex"` 让词以某种颜色诞生并去模糊），横幅上升 56 px，一道光泽横穿一次。用 transform 定位。
 ```tsx
 <BannerPop L={lookDark('#5B86FF', '#111216')} at={T.banner} n={{ title: 'Assistant', body: 'Want me to test a lower price this week?', time: 'now', icon: 'Tag' }} w={1340} size={42} />
 ```
-- Numbers: width 0.15, 0.3, 0.62, 0.9, 1 on frames 0-4, blur 8 to 0; badge at +3 f; words every 2 f from +4 f; rise
-  56 px on an exponential tail (half-life 4 f); sheen at `sheenAt` (44 f), 10 f.
-- `leaveAt` and `leaveTo` (`'right'`, `'left'`, `'up'`): it leaves whole, accelerating over 14 f (each step 1.3x the
-  last), fully clear of the frame on its last drawn frame, never fading and never removed mid-flight. Sideways when a line sits above it: `<BannerPop ... leaveAt={T.cue + 50} leaveTo="left" />`.
-- `badge` defaults to notification red: set it in an invented palette.
-- Caution: one line of body; for more, open it (RowExpand).
+- 数字：宽度在 0-4 帧走过 0.15、0.3、0.62、0.9、1，模糊 8 到 0；徽标在 +3 f；词从 +4 f 起每 2 f 一个；上升 56 px，走指数尾巴（半衰期 4 f）；光泽在 `sheenAt`（44 f），历时 10 f。
+- `leaveAt` 与 `leaveTo`（`'right'`、`'left'`、`'up'`）：整条离开，14 f 内不断加速（每级是上一级的 1.3 倍），在最后一个绘制帧上完全离开画幅，绝不淡出，绝不在半途被移除。上方有一行字时走侧向：`<BannerPop ... leaveAt={T.cue + 50} leaveTo="left" />`。
+- `badge` 默认取通知红：在使用虚构色板时自行设定。
+- 注意事项：正文一行；更多内容就展开它（RowExpand）。
 
-## Lists and grids
+## 列表与网格
 
 ### RowExpand
-An inbox in its window (folders and labels in the sidebar, a list header with a count and search) whose row opens in
-place into the message: a pointer arcs onto the row, the whole row takes the hover fill, the press dips it 1 %, and the
-row's own box grows into the message card over the list; the avatar, sender, time and subject are the same objects and
-travel to the header, the unread dot clears, then the body blocks and the action bar (Reply with its key hint) rise in.
-The pointer moves on to Reply and hovers it. `closeAt` folds it back.
+窗口里的一只收件箱（侧栏是文件夹与标签，列表页眉带计数与搜索），其中一行在原地展开成消息：一枚指针弧线落到这一行上，整行染上悬停填充，按压使它下沉 1 %，这一行自己的方框越过列表长成消息卡；头像、发件人、时间与主题是同一批对象，移到页眉，未读圆点清掉，随后正文块与操作栏（带按键提示的 Reply）升起。指针接着移到 Reply 上并悬停。`closeAt` 把它折回。
 ```tsx
 <RowExpand L={lookLight('#2B5BFF', '#E9EBEF')} rows={mail} index={1} at={T.inbox} openAt={46} closeAt={124} toLine="to me · Tuesday 14 May" detail={[<Para />, <LineItems />, <Attachment />]} w={1680} h={900} size={31} mark={<Brand ... />} />
 ```
-- Rows: `{ from, color, time, subject, preview, unread, tag: { label, color }, attach, mark }`; 4 rows at size 31 in a 900 px
-  pane. `mark` draws a logo or icon in the avatar's place (a company's mark, an app tile), in the row and in the opened
-  header.
-- `rowExpandGeometry({ index, x, y, w, h, size }, frameW, frameH)` returns the closed `row` box, the opened `card` box
-  and the `reply` button's centre in frame px, for a pointer or a turn of your own (`pointer={false}` hides the built-in
-  one): `const g = rowExpandGeometry({ index: 1, w: 1680, h: 900, size: 31 }, 1920, 1080);`
-- Numbers: hover fill 4 f from 12 f before the open; press 2 f before; open 20 f along `cubic-bezier(0.3, 0, 0.1, 1)`
-  (position, size, radius 0.5 to 0.95 of the size, shadow level 1 to 6); subject grows 1.45x; detail blocks rise 18 px,
-  3 f apart, from +10 f; pointer on Reply at +48 f; close 18 f.
-- Caution: give the message real content (an amount, line items, an attachment); keep previews short enough for one line.
+- 行：`{ from, color, time, subject, preview, unread, tag: { label, color }, attach, mark }`；900 px 的窗格里 size 31 时 4 行。`mark` 在头像的位置画一枚标志或图标（一家公司的标志、一枚应用 tile），行里与展开后的页眉里都如此。
+- `rowExpandGeometry({ index, x, y, w, h, size }, frameW, frameH)` 以画幅 px 返回收拢时的 `row` 方框、展开后的 `card` 方框与 `reply` 按钮的中心，供自带的指针或一件你自己的转场使用（`pointer={false}` 隐藏内建指针）：`const g = rowExpandGeometry({ index: 1, w: 1680, h: 900, size: 31 }, 1920, 1080);`
+- 数字：悬停填充 4 f，从展开前 12 f 开始；按压提前 2 f；展开 20 f，走 `cubic-bezier(0.3, 0, 0.1, 1)`（位置、尺寸、圆角从尺寸的 0.5 到 0.95、阴影等级 1 到 6）；主题放大 1.45 倍；详情块从 +10 f 起上升 18 px，间隔 3 f；指针在 +48 f 到达 Reply；收拢 18 f。
+- 注意事项：给消息真实的内容（一个金额、几行条目、一个附件）；预览保持短到能一行放下。
 
 ### PickList
-A command palette: a query typed at a believable pace, and from the first key the list travels in one decelerating move
-until the `target` row sits in the fixed highlight band (which spans the whole row); on landing the band rings, the row
-shows its Enter hint, the palette pushes in 3 %, then the footer's Enter key presses and a check pops.
+一块命令色板：查询以可信的节奏敲出，从第一个键起，列表一次减速运动漂移，直到 `target` 行落进固定的高亮带（横贯整行）；落定时高亮带泛起一圈光环，该行显示自己的回车提示，色板推进 3 %，随后底栏的 Enter 键按下，一个勾弹出。
 ```tsx
 <PickList L={lookLight('#2B5BFF', '#E9EBEF')} rows={people} target={11} query="lea" at={T.pick} dur={36} w={1320} size={30} />
 ```
-- Rows: `{ name, role, color, presence, status: { label, color }, trail }`.
-- Numbers: typing at 8 characters a second from +12 f; travel `dur` along `cubic-bezier(0.25, 0.6, 0.1, 1)` from the
-  first key + 2 f, rows blurred at most 1.6 px while fast; ring 2 px over 8 f plus a second ring 14 px out fading; push
-  1 to 1.03 over 24 f; Enter at `pickAt` (16 f) after landing.
-- Caution: 12 rows or more so the travel reads as a search; the query should match the target's name.
+- 行：`{ name, role, color, presence, status: { label, color }, trail }`。
+- 数字：从 +12 f 起以每秒 8 个字符敲字；从第一个键 + 2 f 起漂移 `dur`，走 `cubic-bezier(0.25, 0.6, 0.1, 1)`，快速时各行模糊至多 1.6 px；光环 2 px、8 f，外加一圈 14 px 外的第二环淡出；24 f 内从 1 推进到 1.03；落定后 `pickAt`（16 f）按 Enter。
+- 注意事项：12 行以上，漂移才读作一次搜索；查询应匹配目标的名字。
 
 ### BoardDrag
-A project board in its window; the pointer picks up one card and drops it in another column. The card lifts (scale
-1.04, tilt 2.5 degrees, top shadow), its column closes the gap, it rides the pointer along an arc, the target column
-opens a dashed placeholder and the cards below step down, and on release it settles into the slot while both column
-counts change.
+窗口里的一块项目看板；指针拿起一张卡片，放进另一列。卡片抬起（缩放 1.04、倾斜 2.5 度、顶部阴影），原列合拢空缺，它沿弧线跟着指针走，目标列张开一个虚线占位、下面的卡片依次下移，松手时它落进槽位，两列的计数同时变化。
 ```tsx
 <BoardDrag L={lookLight('#E8572A', '#ECEBE8')} columns={columns} from={[0, 0]} to={[1, 0]} at={T.board} pressAt={42} dur={30} w={1680} h={900} size={30} />
 ```
-- Cards: `{ id, title, tag: { label, color }, who, whoColor, due, comments, checks }`; three per column at most (four
-  after the drop) at size 30 in 900 px.
-- Numbers: hover 4 f from 10 f before the press; lift 8 f; gap closes 10 f from +4 f; drag `dur` along
-  `cubic-bezier(0.4, 0, 0.15, 1)`; placeholder opens 10 f from 45 % of the drag; settle 10 f.
-- Caution: keep titles to one line at the column's width.
+- 卡片：`{ id, title, tag: { label, color }, who, whoColor, due, comments, checks }`；900 px 下 size 30 时每列至多三张（放入后四张）。
+- 数字：悬停 4 f，从按压前 10 f 开始；抬起 8 f；空缺从 +4 f 起用 10 f 合拢；拖拽 `dur`，走 `cubic-bezier(0.4, 0, 0.15, 1)`；占位从拖拽的 45 % 起用 10 f 张开；落定 10 f。
+- 注意事项：标题在列宽内保持一行。
 
 ### StepList
-A stepped list carousel: a tile with four accent star ticks shows the active item's icon; beside it the active label is
-big in the ink and its neighbours fade by distance. Steps accelerate. For "every format, every kind".
+一列阶梯式列表的轮播：一枚带四道强调色星形勾的 tile 显示活跃项的图标；旁边活跃标签以墨色放大，邻项按距离淡出。步进不断加速。用于“每一种格式、每一种类型”。
 ```tsx
 <StepList L={lookLight('#E8572A', '#F4F4F2')} items={[{ label: 'Video', icon: 'Video' }, ...]} at={T.formats} every={[10, 8, 7, 6, 5, 5, 4, 4, 4]} size={84} />
 ```
-- Numbers: each step one pitch (1.25 of the size) on an exponential arrival (half-life 1.1 f: 70 % in 2 f, the tail
-  running on through the hold); the icon swaps by cut; neighbours at 55, 28, 10 %, blended by distance, with up to
-  1.4 px blur.
-- Caution: 8 items or more, short labels; under 4 f a step the labels stop being readable.
+- 数字：每步走一个间距（尺寸的 1.25），以指数式到达（半衰期 1.1 f：2 f 内走 70 %，尾巴在按住期间继续跑）；图标以硬切换；邻项为 55、28、10 %，按距离混合，模糊至多 1.4 px。
+- 注意事项：8 项以上，标签要短；一步低于 4 f 时标签就不再可读。
 
 ### TaskRun
-Rows join a card one by one with a stepping spinner; when the next arrives the previous closes (spinner to a check that
-pops, the label to the done word, the title to the ink); the cadence accelerates, the card scrolls once full, the header
-(with `mark`, or a glyph tile in the accent with `icon`; with neither the title stands alone) counts "n of N". The card
-grows with its rows from its top edge (`grow`, default true), so it never opens as a half-empty slab.
+各行带一个步进的 spinner 逐一加入一张卡片；下一行到来时前一行收拢（spinner 收成一个弹出的勾，标签换成完成词，标题变成墨色）；节奏不断加快，卡片满了一整屏就滚动一次，页眉（带 `mark`，或用 `icon` 的一枚强调色字形 tile；两者都没有时标题独立成行）计数“n of N”。卡片随自己的行从顶边一起长高（`grow`，默认 true），因此绝不会以半空的板子打开。
 ```tsx
 <TaskRun L={lookDark('#4F7BFF', '#0B0C10')} at={T.build} title="Setting up your store" working="Setting up" done="Created" doneAt={78} tasks={tasks} w={1180} size={38} />
 ```
-- Numbers: gaps 12, 11, 10, 8, 6, 5, 4, 3, 3; a row fades and rises 20 px in 4 f while the card grows a row height on a
-  settle (half-life 3 f); a closing row shows its check already drawing on its first frame (no bare dot), then the done
-  word and the ink cross in over 4 f; scroll one row in 6 f.
-- Caution: leave 10 f after `doneAt` before cutting.
+- 数字：间隔 12、11、10、8、6、5、4、3、3；一行在 4 f 内淡入并上升 20 px，同时卡片在落定中长高一行（半衰期 3 f）；收拢中的行在第一帧上就开始画勾（没有裸圆点），随后完成词与墨色 4 f 内划入；滚动一行 6 f。
+- 注意事项：`doneAt` 之后留 10 f 再切。
 
 ### CalendarWave
-A week fills in a wave: a calendar card (mark, month, Today, a Day / Week / Month switch, day heads, hour lines, a now
-line across today); each event appears as a pale ghost of its colour in a wave crossing the week diagonally, then takes
-its tint, colour bar, title and time.
+一周以波纹填满：一张日历卡片（标志、月份、Today、Day / Week / Month 切换、星期表头、小时线、横过今天的一条当前线）；每个日程先以自己颜色的浅色幽灵出现，随一道波斜穿过这一周，然后取得各自的色调、色条、标题与时间。
 ```tsx
 <CalendarWave L={lookLight('#2B5BFF', '#E9EBEF')} events={[{ day: 0, start: 9, len: 1, title: 'Stand-up', color: '#3D6BFF' }, ...]} at={T.week} wave={24} w={1680} h={900} size={33} />
 ```
-- Numbers: event start `at + (distance ^ 0.85) * wave`; ghost scale 0.92 to 1 in 5 f, colour and text 6 f, 5 f later;
-  the now line draws across today in 10 f after the wave.
-- Caution: one-hour blocks hold a title and a time at size 33 in 900 px; no purple or green unless they are the
-  product's own colours.
+- 数字：日程开始于 `at + (distance ^ 0.85) * wave`；幽灵 5 f 内从 0.92 缩放到 1，颜色与文字 6 f、再晚 5 f；当前线在波之后 10 f 内横过今天画出。
+- 注意事项：900 px 下 size 33 时一小时格能放下一个标题与一个时间；除非紫与绿是产品自己的颜色，否则不用。
 
-## Input and state
+## 输入与状态
 
 ### PromptAnswer
-A prompt typed in a two-row composer (tools pill, model pill, microphone, send), a pointer that arcs onto send while
-the last words land, a press the send disc answers, the text travels out of the composer into its own neutral bubble,
-and an answer card grows out of the composer: the assistant's mark with a shimmering status, the answer by word, a
-result row (a file and two actions), and the status settling to the time it took.
+一个提示在两行高的输入框里敲出（工具胶囊、模型胶囊、麦克风、发送），一枚指针在最后几个词落位时弧线落到发送上，发送圆盘回应一次按压，文字飞出输入框、进入它自己的中性气泡，一张答复卡片从输入框里长出：智能助手的标志与一道微光掠过的状态，答复逐词到来，一行结果（一份文件与两个动作），状态落定为所花的时间。
 ```tsx
 <PromptAnswer L={lookLight('#E8572A', '#EFEDEA')} at={T.prompt} prompt="Draft a launch note for Friday" answer="Field kit 2 ships Friday: ..." status="Writing" y={850} w={1360} size={34} mark={<Brand ... />} />
 ```
-- Numbers: typing from +8 f at `cps` (17); press `pressDelay` (12) f after the last key; pointer from 24 f before the
-  end of typing; text to bubble 16 f along `cubic-bezier(0.3, 0, 0.1, 1)`; card grows 16 f from +10 f; status 34 f;
-  words every 2 f; the result row rises 12 f after the words.
-- Caution: the prompt fits the composer on one line; two or three lines of answer.
+- 数字：从 +8 f 起以 `cps`（17）敲字；最后一个键后 `pressDelay`（12）f 按压；指针从敲字结束前 24 f 出发；文字到气泡 16 f，走 `cubic-bezier(0.3, 0, 0.1, 1)`；卡片从 +10 f 起长 16 f；状态 34 f；词每 2 f 一个；结果行在词之后 12 f 升起。
+- 注意事项：提示在输入框里一行放下；答复两三行。
 
 ### ChatThread
-A chat in its window: a header (avatar with presence, name, "Active now", call icons, `mark`), a day divider, the thread
-and a composer. A received message is announced by typing dots in a bubble that then widens into the message, its words
-washing in; a sent message is typed into the composer, the send disc lights and presses, and the text travels out of
-the field into its bubble at the right; "Read" settles under the last. Messages with a negative `f` are history.
+窗口里的一段聊天：页眉（带在线点的头像、名字、“当前在线”、通话图标、`mark`）、一条日期分隔线、消息串与输入框。收到的消息由气泡里的输入圆点预告，气泡随即涨成消息，词像水洗一样漫入；发出的消息敲进输入框，发送圆盘点亮并按压，文字飞出输入框、进入右侧自己的气泡；“已读”在最后一条下落定。`f` 为负的消息是历史消息。
 ```tsx
 <ChatThread L={lookLight('#2B7BFF', '#E9EBEF')} at={T.chat} macro={1.9} msgs={[{ f: -60, text: 'Did the samples arrive?' }, { f: 26, text: 'Are you free tomorrow at ten?', typing: 22 }, { f: 92, text: 'Yes, works for me', me: true }]} />
 ```
-- Numbers: dots bubble unfolds 7 f (blur 7 to 0), dots bounce on a 20 f cycle; widening into the message 9 f; ghost and
-  ink washes 10 f each from +2 f and +6 f; composer typing at 15 characters a second, ending 10 f before the send; the
-  sent text travels 14 f; the thread rises 10 f per message; macro pull-back 22 f in log-space.
-- `push={{ at, to, dur, back }}` pushes in on the composer while someone types: from `at` (relative to the piece's
-  `at`) the view scales 1 to `to` over `dur` (24) frames, ease in-out in log-space, and eases back from `back`.
-  `<ChatThread ... push={{ at: 60, to: 1.3, back: 96 }} />`
-- `fit` (default true): the window is never taller than the whole thread needs (header, day line, every message,
-  "Read", composer), so `h` is a most and three or four messages get a short window, not an empty third over them;
-  `fit={false}` keeps exactly `h`.
-- Caution: one line per message; three to six messages.
+- 数字：圆点气泡 7 f 展开（模糊 7 到 0），圆点以 20 f 的周期弹跳；涨成消息 9 f；幽灵与墨色两道水洗各 10 f，分别从 +2 f 与 +6 f 起；输入框以每秒 15 个字符敲字，在发送前 10 f 结束；发出的文字飞行 14 f；消息串每条消息升起 10 f；整体拉远 22 f，走对数空间。
+- `push={{ at, to, dur, back }}` 在有人敲字时向输入框推进：从 `at`（相对素材自己的 `at`）起，视图 `dur`（24）帧内从 1 缩放到 `to`，对数空间里的 ease in-out，并从 `back` 起缓动退回。`<ChatThread ... push={{ at: 60, to: 1.3, back: 96 }} />`
+- `fit`（默认 true）：窗口绝不高过整段消息串所需（页眉、日期线、每条消息、“已读”、输入框），因此 `h` 是上限，三四条消息得到一个矮窗口，而不是头顶留出空空的三分之一；`fit={false}` 则严格保持 `h`。
+- 注意事项：每条消息一行；三到六条。
 
 ### ActionMorph
-A button that becomes its own progress bar and closes into a check: the pointer's arrival darkens the whole pill
-(`hoverAt`), the press dips it, it widens into a bar whose colour eases to a pale track of the same hue (a deep one on a
-dark look) while the fill, the accent at full strength, grows from the left, the live status in two inks cut at the
-fill's edge; then it contracts into a disc, a check draws and the done label slides out beside it. The progress reads
-on any accent, a light yellow too.
+一枚变成自己进度条、再收拢成一个勾的按钮：指针到达使整枚胶囊变暗（`hoverAt`），按压使它下沉，它加宽成一根进度条，颜色缓变成同色相的浅色轨道（暗色外观下是深色轨道），填充——全强度的强调色——从左侧生长，实时状态以两种墨色在填充边缘处硬切；随后它收缩成一枚圆盘，勾画出，完成标签从旁边滑出。任何强调色上都读得清，浅黄也一样。
 ```tsx
 <ActionMorph L={lookLight('#2B5BFF', '#E9EBEF')} label="Publish" working="Publishing" doneLabel="Live on field.studio" at={T.publish} pressAt={64} hoverAt={55} dur={44} size={40} w={400} trackW={1100} />
 ```
-- Numbers: hover 4 f, the pill 10 % darker; dip 4 % over 3 f; widen 14 f (`cubic-bezier(0.3, 0, 0.1, 1)`); progress
-  `dur` frames with small holds; contract 12 f; check 7 f; done label 14 f.
-- The working label stands alone ("Creating link"); `percent` adds the running figure ("Creating link 76%"), only when the number is the point.
-- Caution: put it at the foot of a real card (what is being published) and drive it with a `Pointer` click on
-  `at + pressAt`.
+- 数字：悬停 4 f，胶囊暗 10 %；下沉 4 %，3 f；加宽 14 f（`cubic-bezier(0.3, 0, 0.1, 1)`）；进度 `dur` 帧，带小停顿；收缩 12 f；勾 7 f；完成标签 14 f。
+- 进行中的标签独立成行（"Creating link"）；`percent` 加上滚动的数字（"Creating link 76%"），只在数字本身是重点时用。
+- 注意事项：把它放在一张真实卡片的底部（正在发布的东西），并用 `Pointer` 在 `at + pressAt` 上的一次点击驱动它。
 
 ### SettingsCard, ToggleSwitch, ValueSlider, SelectFrame
-`<SettingsCard L rows at title sub mark>` a settings card driven by a pointer: rows of icon tile, title, description and
-a control (`{ kind: 'toggle', on, clickAt }`, `{ kind: 'segment', options, active, to, clickAt }`, `{ kind: 'slider',
-keys, format }`); the pointer visits the controls in time order and presses each, and drags the slider's thumb along its
-track (a straight move). `<ToggleSwitch L onAt offAt size />` the knob travels with a stretch (30 % wider mid-way, 9 f,
-a small overshoot), the track takes the accent over 6 f (its state). `<ValueSlider L keys w size format pill />` the
-thumb follows eased keys, swelling 10 % with a soft accent halo while dragged. `<SelectFrame L at left top w h tag />`
-a 2 px accent frame dragged open from its top-left corner (12 f), handles popping on 2 f apart.
-- Caution: one control changes at a time; everything else in the card holds its state (the card keeps a slow idle).
+`<SettingsCard L rows at title sub mark>` 一张由指针驱动的设置卡片：每行为图标 tile、标题、说明与一个控件（`{ kind: 'toggle', on, clickAt }`、`{ kind: 'segment', options, active, to, clickAt }`、`{ kind: 'slider', keys, format }`）；指针按时间顺序走访各控件并逐一按压，并沿轨道直线拖动滑块的圆钮。`<ToggleSwitch L onAt offAt size />` 旋钮带拉伸滑到位（中途宽 30 %，9 f，一点小过冲），轨道 6 f 内染上强调色（即它的状态）。`<ValueSlider L keys w size format pill />` 圆钮沿缓动关键帧跟随，拖动时胀起 10 %、带一圈柔和的强调色光晕。`<SelectFrame L at left top w h tag />` 一圈 2 px 的强调色选框从左上角拖开（12 f），手柄每隔 2 f 逐一弹出。
+- 注意事项：一次只改一个控件；卡片里其余一切都保持自己的状态（卡片保留一个缓慢的闲置动作）。
 
 ### PhoneDrop
-A phone drops in with weight onto a lock screen (status icons, date, time, two older notices as lips, torch and camera,
-home bar), a new notice slides in blurred and settles on top, the camera pushes into its reply field where a reply is
-typed and sent, pulls back, and the phone leaves upward accelerating.
+一部手机带着分量落到一块锁屏上（状态图标、日期、时间、两条旧通知作唇边、手电与相机、主屏条），一条新通知带着模糊滑入并在顶部落定，镜头推进它的回复框，一条回复敲出并发送，镜头拉回，手机向上加速离开。
 ```tsx
 <PhoneDrop L={lookLight('#2B5BFF', '#E6E8EC')} at={T.phone} n={{ title: 'Rosa Diaz', body: 'Can we move it to tomorrow?', time: 'now', letter: 'R' }} reply="Sure, see you at ten" w={480} />
 ```
-- Numbers: drop 18 f along `cubic-bezier(0.15, 0.7, 0.1, 1)` from 12 degrees back; notice 8 f from +20 f, blur 10 to 0;
-  push x2 over 22 f from +36 f (`cubic-bezier(0.6, 0, 0.1, 1)`); typing from +56 f; send 10 f after the last key; back
-  at +100 f (16 f); leave at +122 f, each step 1.45x the last.
-- Caution: `screen` is the wallpaper: a solid colour or a real picture, never a faint gradient.
+- 数字：落下 18 f，走 `cubic-bezier(0.15, 0.7, 0.1, 1)`，从后仰 12 度起步；通知从 +20 f 起 8 f，模糊 10 到 0；从 +36 f 起 22 f 内推进两倍（`cubic-bezier(0.6, 0, 0.1, 1)`）；从 +56 f 起敲字；最后一个键后 10 f 发送；+100 f 拉回（16 f）；+122 f 离开，每级是上一级的 1.45 倍。
+- 注意事项：`screen` 是壁纸：一种纯色或一张真实图片，绝不用若有若无的渐变。
 
-## Feeds, fills and links
+## 信息流、填充与连线
 
 ### FeedRush
-A comment feed in its panel (title, a "reading" counter with a spinner) fills one row at a time, then scrolls faster and
-faster into a vertical smear while the counter races, brakes hard and lands with one row highlighted in the middle.
-For "it read all of it and found the one that matters".
+面板里的一条评论信息流（标题、一个带 spinner 的“正在读取”计数器）一次填一行，然后越滚越快、涌成一道竖向拖影，计数器狂奔，猛地刹车，停在中间一行高亮上。用于“它读完了全部，并找到重要的那一条”。
 ```tsx
 <FeedRush L={lookLight('#2B5BFF', '#E9EBEF')} rows={feed} target={9} at={T.feed} intro={3} every={8} dur={54} pass={24} total={3412} />
 ```
-- Rows: `{ name, color, time, text }`; 12 or more, all different; `target` is the one it lands on.
-- Numbers: intro rows every 8 f (fade-up 6 f, 6 px blur to 0); the rush (54 f, 24 rows) accelerates over its first
-  quarter, cruises a fifth at about a row a frame, brakes over the rest; vertical smear 0.11 of the speed in px (at
-  most 34 px); the counter is geometric with the travel; the highlight fills over the last 8 f; a 2 % push after
-  landing.
-- Caution: the landed row's text must be short enough to read whole; the counter is a whole number on every frame.
+- 行：`{ name, color, time, text }`；12 行以上，各不相同；`target` 是它停上的那一行。
+- 数字：开头各行每 8 f 一行（淡入上升 6 f，模糊 6 px 到 0）；冲刺（54 f，24 行）在前四分之一加速，中间五分之一以约一行一帧巡航，其余路程刹车；竖向拖影为速度的 0.11，以 px 计（至多 34 px）；计数器与行进同呈几何级数；高亮在最后 8 f 内填满；落定后再推进 2 %。
+- 注意事项：停上的那一行文字要短到能整行读完；计数器每帧都是整数。
 
 ### GhostFill
-Ghost slots round a mark (a shade darker than the ground, fading towards the field's edge) take their colours one app
-tile at a time, scattered, the interval shrinking; label pills pop beside a few. For "a whole set of tools in one
-place".
+围着标志的幽灵槽位（比底面深一个色阶，向场地边缘淡出）逐枚取得颜色，一次一枚应用 tile，散落各处，间隔不断缩短；少数几枚旁边弹出标签胶囊。用于“一整套工具在一个地方”。
 ```tsx
 <GhostFill L={lookLight('#2B5BFF', '#F7F5F0')} at={T.suite} items={[{ c: 0, r: -2, icon: 'Music', colors: [...] }, ...]} cols={5} rows={3} center={<Mark />} labels={[{ item: 2, text: 'Beat sync', f: 52 }]} />
 ```
-- Numbers: a tile from a pale tint to full colour, critically damped (half-way in 2.5 f, settled by about 10 f; scale
-  0.94 to 1); the field keeps a slow push and drift from `at` (`idle`, 0.8 % a second); intervals 6, 5, 5, 4, 4, 3, 3, 2, 2, 2, 1 f;
-  ghosts 4 % darker than the ground, radius 28 %; tiles 6.2 % of the frame height, pitch 1.42 of a tile.
-- Caution: 12-20 filled of 50-70 slots; real tools (`mark`) or distinct glyphs with one colour pair each.
+- 数字：一枚 tile 从浅色调到全色，临界阻尼（2.5 f 走完一半，约 10 f 落定；缩放 0.94 到 1）；场地从 `at` 起保持缓慢的推进与漂移（`idle`，每秒 0.8 %）；间隔 6、5、5、4、4、3、3、2、2、2、1 f；幽灵比底面暗 4 %，圆角 28 %；tile 为画幅高的 6.2 %，间距是一个 tile 的 1.42 倍。
+- 注意事项：50-70 个槽位里填 12-20 个；真实的工具（`mark`），或各有辨识度的字形、每个配一对颜色。
 
 ### LinkPanel
-Sources stand in a column and the panel rises with its rows waiting (names, blank figures); a bracket connector joins
-each source to its row, light pulses run along them, each row lights in the accent as its first pulse arrives, its
-figures land and it settles to the surface, and the totals count up in steps.
-For "everything flows into one place".
+各来源立成一列，面板带着等待中的行升起（名字、空白数字）；一条括号连接线把每个来源接到它的行上，光脉冲沿线跑过，每行在自己第一道脉冲到达时以强调色点亮，数字落位，行落回表面，总数逐级累加。用于“一切汇入同一个地方”。
 ```tsx
 <LinkPanel L={lookDark('#3D8BFF', '#08090C')} at={T.links} sources={[{ title, thumb, chip: '1,204 clicks', row: { label, meta, value } }, ...]} totals={[{ label: 'Revenue', from: 3330, step: 37, steps: 9, prefix: '$' }, ...]} />
 ```
-- Numbers: sources drop in with blur on an exponential arrival (half-life 2 f); each connector comes in whole, node to row with a port at each end, over
-  6 f, 2 f apart, from +8 f, following the panel as it settles (no end ever in mid-air); pulses 12 f source to row,
-  3 f apart, every 24 f, from +10 f; rows light at +22 f, 3 f apart, lit 6 f then settle over 10 f; totals step every
-  3 f.
-- Caution: three to five sources; the totals must agree with the rows.
+- 数字：来源带模糊落下，走指数式到达（半衰期 2 f）；每条连接线整条到来，从节点到行、两端各一个端口，6 f，间隔 2 f，从 +8 f 起，随面板落定而跟随（线端绝不在半空中）；脉冲从来源到行 12 f，间隔 3 f，每 24 f 一次，从 +10 f 起；行在 +22 f 点亮，间隔 3 f，亮 6 f 再用 10 f 落定；总数每 3 f 走一级。
+- 注意事项：三到五个来源；总数必须与各行对得上。
 
 ### StatCount
-Glass stat cards cut on blank over a picture; the figure appears three frames later and counts up in whole numbers at
-a steady rate; smaller cards join round it, each at its own rate. For the cost or the scale of a problem.
+玻璃质感的统计卡硬切在画面之上的空白处；数字三帧后出现，以稳定的速率按整数累加；更小的卡片围在四周加入，各自速率不同。用于一个问题的代价或规模。
 ```tsx
 <StatCount L={lookLight('#1F8A8A', '#E9EBEF')} at={T.cost} cards={[{ label: 'Onboarding cost', sub: 'Last month', from: 10, to: 1240, rate: 27, prefix: '$', pill: { label: 'Paid' }, f: 0, cx: 0.24, cy: 0.66, w: 0.21 }, ...]} />
 ```
-- Numbers: a card arrives in 3 f (blur 10 to 0, scale 1.05 to 1); figure at +3 f, `rate` units a frame to `to`; pill at
-  +12 f; later cards 11 f and 7 f after; glass: white at 74 % with a 22 px backdrop blur, a 1 px white rim, an accent
-  bloom in the lower left; radius 9 % of the card's height.
-- Caution: over a picture or a scene; different rates per card.
+- 数字：一张卡 3 f 到位（模糊 10 到 0，缩放 1.05 到 1）；数字在 +3 f，每帧走 `rate` 个单位直到 `to`；胶囊在 +12 f；后面的卡片分别晚 11 f 与 7 f；玻璃：白色 74 %，带 22 px 的背景模糊，一圈 1 px 的白边，左下一团强调色光晕；圆角为卡片高的 9 %。
+- 注意事项：放在图片或场景之上；每张卡速率不同。
 
-## Pieces of a sentence
+## 句子里的零件
 
 ### HubPill
-Words append into a hub pill that widens to fit them, each word inking in through a short colour walk; with each word a
-tool tile pops in round the pill with a coloured dot under it, and the same dot lands on the pill's edge; at `flyAt` the
-tiles fly out past the camera. For integrations said as a line.
+各词追加进一枚随内容加宽的集成胶囊，每个词经一段短促的颜色行走上墨；每个词都有一枚工具 tile 在胶囊周围弹出、下方带一颗彩点，同一颗点落在胶囊边缘；到 `flyAt`，tile 从镜头前飞出。用于集成，一句话说出。
 ```tsx
 <HubPill L={lookLight('#1D1F24', '#F6F4EF')} at={T.hub} words={['Works', 'inside', 'your', 'stack']} tiles={[{ mark: <Brand name="figma" size={62} />, dot: '#F2B33D', dx: -0.31, dy: -0.21, word: 0 }, ...]} flyAt={62} />
 ```
-- Numbers: words every 12, 14, 9 f; the pill steps to its new width in 3 f; the walk gold, rose, coral, sage, blue, navy,
-  ink at 2 f a step; tiles pop 0.6 to 1 in 3 f, 0.11 of the frame height, radius 22 %; fly-out 12 f ease-in to 1.35.
-- Caution: three to five words; the tiles are the tools' real marks.
+- 数字：词每隔 12、14、9 f；胶囊 3 f 内步进到新宽度；颜色行走为金、玫瑰、珊瑚、鼠尾草绿、蓝、藏青、墨，每步 2 f；tile 3 f 内从 0.6 弹到 1，为画幅高的 0.11，圆角 22 %；飞出 12 f ease-in，到 1.35。
+- 注意事项：三到五个词；tile 用工具的真实标志。
 
 ### ChipRoll
-An app chip (mark and name) inside a sentence rolls vertically like a slot reel; the next chip peeks below at 30 %, the
-reel creeps, then steps, faster each time; the chip's width follows its name and the line closes up.
+句子里的一枚应用芯片（标志与名字）像老虎机滚轮一样竖向滚动；下一枚芯片在下方以 30 % 露头，滚轮先蠕行，再步进，一次比一次快；芯片的宽度跟随自己的名字，整行合拢。
 ```tsx
 <ChipRoll L={lookLight('#2B5BFF', '#F0F0F0')} at={T.roll} before="find every" after="file you made" chips={[{ name: 'Figma', mark: <Brand name="figma" size={40} /> }, ...]} steps={[22, 34]} stepDur={[6, 4]} size={64} />
 ```
-- Numbers: pitch 1.1 em; neighbours 30 % with 2 px blur; a creep of 0.15 pitch before the first step; steps 6 then 4 f
-  ease-in-out.
-- Caution: one-word names, three or four chips.
+- 数字：间距 1.1 em；邻项 30 %，带 2 px 模糊；第一步之前先蠕行 0.15 个间距；步进先 6 后 4 f，ease-in-out。
+- 注意事项：名字一个词，三或四枚芯片。
 
 ### StickyType
-A sticky label appears as a small square and stretches as its words type into it, while a connector draws to what it
-annotates.
+一枚便利贴标签以小方形出现，随文字敲入而拉伸，同时一条连接线画向它标注的东西。
 ```tsx
 <StickyType L={L} text="Make the title shorter" at={T.note} x={1160} y={150} to={{ x: 1200, y: 335 }} color="#FFD8BC" ink="#4A2A14" />
 ```
-- Numbers: the square pops in 2 f; letters from +3 f at 1.3 a frame, the label's edge two frames behind the text;
-  connector 5 f from +2 f, straight unless `bow`; label 1.9 times the text size tall, radius 18 %.
-- Caution: three or four words; a colour that means a note in the product, never a random yellow.
+- 数字：方形 2 f 弹出；字母从 +3 f 起每帧 1.3 个，标签边缘比文字晚两帧；连接线从 +2 f 起 5 f，除非设 `bow` 否则为直线；标签高为文字尺寸的 1.9 倍，圆角 18 %。
+- 注意事项：三或四个词；用产品里表示便签的颜色，绝不用随手一个黄色。
 
 ### HandleGather
-A word types in fresh ink while four small squares appear scattered round the frame, hop every two frames, close in late and
-lock as the handles of a selection box round it; the box takes a pale fill.
+一个词以鲜墨色敲出，同时四枚小方块散落出现在画幅四周，每隔两帧跳动，迟到地收拢，锁定成围着它的选择框的手柄；选择框染上一层浅色填充。
 ```tsx
 <HandleGather L={lookLight('#2B5BFF', '#FFFFFF')} text="Your release notes" at={T.select} size={56} />
 ```
-- Numbers: letters 1 a frame from +2 f, cooling from the accent over 4 f; squares appear at +0, +2, +4, +5 f and lock at
-  +14 to +20 f; fill at +23 f; squares 0.9 % of the frame height; box padding 0.35 by 0.25 em.
-- Caution: one short word or name.
+- 数字：字母从 +2 f 起每帧 1 个，4 f 内从强调色冷凝；方块在 +0、+2、+4、+5 f 出现，在 +14 到 +20 f 锁定；填充在 +23 f；方块为画幅高的 0.9 %；方框内边距 0.35 x 0.25 em。
+- 注意事项：一个短词或名字。
 
-## Inputs and pointers
+## 输入与指针
 
 ### DotCaret
-A dot hovering over a browser toolbar drops into the address field and stretches into the caret; the placeholder and tab
-icon go, the field widens and the view pushes in; then a query types in fresh ink.
+一枚悬在浏览器工具栏上的圆点落进地址栏，拉伸成光标；占位文字与标签页图标退场，输入框加宽，视图推进；随后一个查询以鲜墨色敲出。
 ```tsx
 <DotCaret L={lookLight('#2B5BFF', '#F0F0F0')} at={T.search} dropAt={10} text="brand assets from the spring shoot" typeAt={30} />
 ```
-- Numbers: the drop 3 f ease-in, stretching 2.2 times tall; the caret thins to 2.5 px in 3 f; the field widens 1.7
-  times over 6 f from +3 f; the bar pushes 1 to 1.15 over 8 f.
-- Caution: the dot should come from the shot before (a full stop, a ball, a cursor).
+- 数字：落下 3 f ease-in，拉长到 2.2 倍高；光标 3 f 内细到 2.5 px；输入框从 +3 f 起 6 f 内加宽到 1.7 倍；工具栏 8 f 内从 1 推进到 1.15。
+- 注意事项：圆点应来自前一镜（一个句号、一颗球、一枚光标）。
 
 ### FileDrop
-The pointer brings a file in from the lower right on a decelerating arc; the file hangs from its tip and swings as a
-damped pendulum, then drops into the composer's attachment slot; the send button cuts on and the box grows taller.
+指针从右下沿一条减速弧线把一份文件带进来；文件挂在针尖下，像阻尼钟摆一样摆动，然后落进输入框的附件槽；发送按钮硬切出现，输入框长高。
 ```tsx
 <FileDrop L={lookLight('#C4623E', '#F3F1EC')} at={T.attach} file={{ name: 'Lease agreement.pdf', size: '2.4 MB · 18 pages' }} greeting="What should we look at?" />
 ```
-- Numbers: travel 9 f on the pointer's arc, settle 6 f; the swing's period 12 f, about 30 degrees in flight, settled in
-  20 f; drop 5 f (scale 1 to 0.9); send button and growth 8 f later (22 % upward in 4 f).
-- Caution: one file with a real name.
+- 数字：沿指针弧线飞行 9 f，落定 6 f；摆动周期 12 f，飞行中约 30 度，20 f 内停稳；投放 5 f（缩放 1 到 0.9）；发送按钮与长高晚 8 f（4 f 内向上 22 %）。
+- 注意事项：一份文件，名字要真实。
 
 ### Cursor3D
-A chunky extruded arrowhead (satin top, a darker side wall, a contact shadow tinted to the ground) that glides onto its
-target, presses into its wall and rests with a slow tilt. Takes the same `keys` and `clicks` as `Pointer`.
+一枚厚实的挤出箭头（缎面顶面、更暗的侧壁、染成底色的接触阴影）滑到目标上，压进它的侧壁，带着缓慢的倾斜停住。接受与 `Pointer` 相同的 `keys` 与 `clicks`。
 ```tsx
 <Cursor3D keys={[{ f: 10, x: 1300, y: 1070 }, { f: 30, x: 1080, y: 730 }]} clicks={[34]} color="#9FB0F7" ground="#33407A" />
 ```
-- Numbers: press 3 f in, 6 f back: scale 0.9, the wall to 0.55 of its depth, the shadow's offset halved; wall 13 % of
-  its size; shadow (+0.11, +0.2) of its size; idle tilt 4 degrees; size 5.5 % of the frame height.
-- Caution: one per film, for a soft three-dimensional look; the target changes state on the press.
+- 数字：按压 3 f 进、6 f 回：缩放 0.9，侧壁到深度的 0.55，影子偏移减半；侧壁为尺寸的 13 %；影子偏移为尺寸的 (+0.11, +0.2)；闲置倾斜 4 度；尺寸为画幅高的 5.5 %。
+- 注意事项：一部影片一枚，用于柔和的三维观感；目标在按压时改变状态。
 
 ### RowCool
-A progress log under a shimmering header: rows step on one at a time (an outline icon on a thin rule, a verb, a grey
-line of detail); each verb lands in its icon's colour and cools to the ink, and each arrival nudges the block up.
+一条微光掠过的页眉下的进度日志：各行一次一行地步进进场（细线上一枚轮廓图标、一个动词、一行灰色的细节）；每个动词以自己图标的颜色落下、冷凝成墨色，每一次到来把整块轻轻上推。
 ```tsx
 <RowCool L={lookLight('#2B5BFF', '#EEF0F3')} at={T.work} card rows={[{ icon: 'Search', color: '#2B6BE8', verb: 'Searching', detail: '42 shots across three shoot days' }, ...]} />
 ```
-- Numbers: arrivals every 10, 8, 12, 10, 9, 8 f; a row fades in over 8 f (exponential out); the verb holds its colour
-  3 f and cools over 9 f; the block stays centred, so it glides up half a row per arrival (critically damped from rest,
-  half-way in 3 f); on its `card` the new row is revealed by the card's growing edge; the shimmer crosses in 24 f.
-- Caution: one colour per kind of step, four to seven rows. Put it on its own `card` (it grows with the log): a fixed
-  card drawn round it sits empty while the first rows arrive.
+- 数字：到访间隔 10、8、12、10、9、8 f；一行 8 f 内淡入（指数衰减）；动词保持自己的颜色 3 f，再 9 f 冷凝；整块保持居中，因此每次到来上滑半行（从静止起临界阻尼，3 f 走完一半）；在 `card` 上，新行由卡片长出的边缘揭示；微光 24 f 内掠过。
+- 注意事项：一种步骤一个颜色，四到七行。放在它自己的 `card` 上（它随日志一起长）：围着它画一张固定卡片，前几行到访时会空着。
 
 ### SkeletonSweep
-Tinted skeleton bars, measured to the text that will replace them, cascade in one row a frame; a warm band then sweeps
-across, warming the bars ahead of it and turning them into the text behind it.
+染色的骨架条，按将替换它们的文字量取尺寸，一帧一行地级联；随后一道暖色光带扫过，把它前方的条烘暖，把它们变成身后的文字。
 ```tsx
 <SkeletonSweep L={lookLight('#E07A2E', '#FFFFFF')} at={T.answer} lines={[{ text: 'Brief: spring campaign', scale: 1.3, weight: 640 }, { text: '...', bullet: true }]} />
 ```
-- Numbers: a row a frame, each widening 0.2 to 1 in 3 f; the sweep at rows + 8 f (rows + 1 f for one or two lines, so
-  a lone bar never holds), 14 f ease-in-out; bars warm within 0.3 of the block ahead of the band.
-- `plate` (true: the look's surface; or a colour): a card behind the block, padded one text size, that opens with the
-  first bar and grows down with the rows, never standing empty. With a plate of your own (a notice's box), start `at`
-  on its first frame, not when it has finished growing.
-- Caution: never leave the bars standing as content. It is a loading state for a drafted answer, not a way to set a
-  claim: a single bar on a plate reads as an empty slab with a loading bar; set a claim with a type piece.
+- 数字：一帧一行，每行 3 f 内从 0.2 加宽到 1；扫过在 rows + 8 f（一两行时为 rows + 1 f，绝不让孤零零的一条久等），14 f ease-in-out；条在光带前方 0.3 个块内烘暖。
+- `plate`（true：外观的表面；或一种颜色）：整块背后的一张卡片，四周留一个文字尺寸的内边距，随第一条骨架条张开、随各行向下生长，绝不空着。用自己的底板（一张通知的盒子）时，把 `at` 设在它的第一帧，而不是它长完的时刻。
+- 注意事项：绝不把骨架条留着当内容。它是起草中答复的加载状态，不是提出论点的方式：底板上孤零零一条骨架读作一块带加载条的空板；提出论点用一件文字素材。
 
-## Scenes and joins
+## 场景与接场
 
 ### BentoFly
-On a cut, photo tiles, solid tiles, discs and a pill arrive from every side already moving and brake into a bento grid.
+切镜时，照片瓦片、色块瓦片、圆盘与一枚胶囊从四面八方带着已有的运动到来，刹车排成 bento 网格。
 ```tsx
 <BentoFly L={lookLight('#1E3A5F', '#F4F1EA')} at={T.world} cols={4} rows={3} tiles={[{ c: 0, r: 0, cw: 2, kind: 'photo', src: 'img/...', from: 'left' }, ...]} />
 ```
-- Numbers: 70 % of the travel done on the first frame (less for late tiles), the rest in 12 f expo-out; delays 0-7 f;
-  radius 20 % of a tile's height; gutter 1.4 % of the frame width.
-- Caution: put the cut on its first frame; real pictures; one or two solid tiles.
+- 数字：行程的 70 % 在第一帧上完成（晚到的瓦片更少），其余 12 f expo-out；延迟 0-7 f；圆角为 tile 高的 20 %；沟槽为画幅宽的 1.4 %。
+- 注意事项：把切镜放在它的第一帧；图片要真实；一或两块色块瓦片。
 
 ### SendLaunch
-The send button is pressed and lifts away up and to the right while the composer falls out of the bottom of the frame;
-on the cut a small spark of square pixels glows low on a dark ground and leads the next window in from the lower right.
+发送按钮被按下，向上向右抬起飞走，输入框同时从画幅底部落出；切镜时，一小簇方形像素的火花在暗底低处亮起，把下一个窗口从右下引入。
 ```tsx
 <SendLaunch L={lookDark('#E8E8EA', '#0F0F10')} at={T.send} prompt="Build a booking app for a climbing gym" window={<AppPane ... />} winW={1190} winH={756} />
 ```
-- Numbers: press 3 f; the button rises 0.27 of the frame over 8 f (ease-in); the composer falls from +2 f over 6 f with
-  a 20 px smear; the cut at +8 f; the spark's light fades in 9 f, its squares fall out by +20 f; the window enters at
-  +11 f, 70 % in by +17 f, settled at +24 f, a 30 px horizontal smear clearing.
-- Caution: the window is the answer to the prompt, in the same product chrome.
+- 数字：按压 3 f；按钮 8 f 内上升画幅的 0.27（ease-in）；输入框从 +2 f 起 6 f 内落出，带 20 px 拖影；切镜在 +8 f；火花的光 9 f 内淡入，方形在 +20 f 前落出；窗口 +11 f 进场，+17 f 前进入 70 %，+24 f 落定，30 px 的横向拖影清散。
+- 注意事项：窗口是提示的答案，用同一套产品外壳。
 
 ### BackdropSwap
-A phone holds its place at the centre while the pictures behind it hard-cut every five frames; the phone shifts a few
-pixels and a degree with each (so both sides of every cut move), and its shadow falls on every one.
+一部手机停在画面中心，身后的图片每五帧硬切一次；手机随每次切换挪动几像素、转一度（于是每次切镜两侧都在动），它的影子落在每一次切换上。
 ```tsx
 <BackdropSwap at={T.world} every={5} backdrops={[{ src: 'img/...' }, { color: '#1E4E8C' }, ...]}><Wallet /></BackdropSwap>
 ```
-- Numbers: exactly `every` frames each; at most 0.4 % of the frame, 1.5 degrees and 2 % of scale per backdrop.
-- Caution: backdrops that share a colour with the screen; at most eight.
+- 数字：每张恰好 `every` 帧；每张背景至多挪画幅的 0.4 %、转 1.5 度、缩放 2 %。
+- 注意事项：别用与屏幕同色的背景；至多八张。
 
 ### FloodAway
-The cards round a line flood one by one with a saturated colour, keeping their shape and corners, then blow away
-outward at once, the outer ones first, turning edge-on as they go. It clears the frame and leaves the line.
+一行字四周的卡片逐张被一种饱和色淹没，保持形状与圆角，然后一次性向外吹散，外围的先走，途中转为侧立。它清空画幅，只留下那行字。
 ```tsx
 <FloodAway cards={[{ node: <Notice ... style={{ width: '100%', height: '100%' }} />, x: 0.17, y: 0.2, w: 0.29, h: 0.13, rot: -3 }, ...]} at={T.clear} color="#2F45D0" radius={31.5 / 140} />
 ```
-- Numbers: a card floods in 3 f (its own corners, a lit top edge, no defocus), 1-3 f apart; from `blowAt` (6 f) outer
-  cards first, 1 f apart, never before a card has flooded, 12 f quadratic ease-in (moving from the first frame), 0.28
-  of the frame width outward, turning 80 degrees, a motion blur of at most 4 px; no card holds flooded more than 8 f.
-- Caution: the cards must already be there; the line stays sharp; each node fills its w x h box and `radius` matches
-  its corner, or the flood will not cover the card exactly.
+- 数字：一张卡 3 f 内被淹没（自己的圆角、受光的顶边、无失焦），间隔 1-3 f；从 `blowAt`（6 f）起外围的卡先走，间隔 1 f，绝不在任何卡被淹没之前，12 f 二次 ease-in（从第一帧就开始移动），向外 0.28 个画幅宽，转 80 度，运动模糊至多 4 px；没有一张卡被淹没后停留超过 8 f。
+- 注意事项：卡片必须已在画面上；那行字保持清晰；每个节点要填满自己的 w x h 方框、`radius` 与它的圆角一致，否则淹没不会恰好盖住卡片。
 
-## In the reel
+## 样片带里
 
-Every piece's frames in the reel (`--film library-ui`), and the one command that shows just that piece: its frames in
-one still (run it in a film project; `render --film library-ui --range a-b` for the piece in motion).
+每一件素材的帧段都在样片带里（`--film library-ui`），另有只看那一件的命令：它的帧合成一张静帧（在影片项目里运行；要看动起来的版本用 `render --film library-ui --range a-b`）。
 
 <!-- library:reel (written by scripts/library-docs.mjs from src/kit/library/catalog/; edit the catalogue, not this table) -->
 
-| Piece | Reel | Frames | Strip of just this piece |
+| 素材 | 样片带 | 帧段 | 只看这一件的帧条 |
 |---|---|---|---|
 | NoticePile | `library-ui` | 0-169 | `node scripts/frames.mjs library --strip NoticePile` |
 | CardFan | `library-ui` | 170-281 | `node scripts/frames.mjs library --strip CardFan` |
