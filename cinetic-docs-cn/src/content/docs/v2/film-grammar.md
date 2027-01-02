@@ -1,51 +1,28 @@
 ---
-title: "Film grammar: how a film is built"
+title: "电影语法：一部影片如何搭建"
 ---
 
-# Film grammar: how a film is built
+# 电影语法：一部影片如何搭建
 
-A film is not a list of slides or features. It tells what happens to someone, in beats, where each beat does one job,
-each beat hands something to the next, and the pace changes on purpose. This file is the structure layer: the story, the
-concepts a film can take, what the sections are, how long they run, how ideas chain, how joins are built, how rhythm and
-escalation are shaped, and four worked beat tables you can adapt. Everything is at 30 fps. Motion recipes live in
-`motion/*.md` and the [library](/v2/library); formats other than the launch film in [formats.md](/v2/formats); this file
-decides *what happens when*.
+影片不是一张幻灯片或一份功能清单。它讲述一个人身上发生了什么，以节拍推进：每个节拍只做一件事，每个节拍都把东西交给下一个节拍，而且节奏的变化是有意图的。本文件是结构层：故事、一部影片可以采用的概念、分段是什么、各段跑多久、想法如何链起、接场如何搭、节奏与递进如何塑形，以及四张可以改写的完整节拍表。一切都以 30 fps 计。运动配方收在 `motion/*.md` 与[素材库](/v2/library)里；发布影片以外的格式见 [formats.md](/v2/formats)；本文件决定的是*什么时刻发生什么*。
 
 ---
 
-## Story
+## 故事
 
-A film tells what happens to someone, not what a product does. A list says "it does A, B and C"; a story says "this
-was the situation, then this happened, so now this". Before the concept, write the story in five lines as the first
-block of `BEATS.md`:
+影片讲述一个人身上发生了什么，而不是一个产品做什么。清单说"它能做 A、B 和 C"；故事说"原本是这样的处境，然后发生了这件事，于是现在成了这样"。在概念之前，先把故事写成五行，作为 `BEATS.md` 的第一个板块：
 
-1. **Who.** One person, one team or one object the viewer follows from the first second (a user with a name and a job,
-   a character, the thing being made). For a tool the hero is the person using it or the thing they make, never the
-   product's logo.
-2. **The want and the cost.** What they want and what it costs them today, as one concrete picture that gets worse (a
-   pile that grows, a clock that runs, a counter that climbs). One picture escalating, not three different problems.
-3. **The turn.** The moment it changes, at 20-30 % of the film: a "but", a rival who does it differently, the product
-   taking over the same object. It lands on the music and is the clearest frame of the film.
-4. **The steps.** Three to five things done to the same object after the turn, each a cause and its effect (pressed,
-   worked on, changed, handed on). Every step re-uses the result of the one before.
-5. **The payoff.** A visible change in the hero's life or world that pays back the cost picture, never a statement alone
-   (the evening back, the shelf sold out, the message sent), with one image from the opening that returns changed (the
-   empty cell filled, the pile gone, the same question with the other answer).
+1. **主角**。观众从第一秒起就追随的一个人、一个团队或一件物体（一个有名字有职务的用户、一个角色、正在被造出来的东西）。对一款工具而言，主角是使用它的人或他们造出的东西，绝不是产品的标识。
+2. **渴求与代价**。他们想要什么，以及今天它让他们付出什么代价，写成一幅会恶化的具体画面（一堆越堆越高的东西、一块越走越快的表、一个不断攀升的计数器）。是一幅不断升级的画面，不是三个不同的问题。
+3. **转折**。事情改变的那一刻，落在影片的 20-30 %：一个"但是"、一个做法不同的对手、产品接管同一件物体的那一刻。它踩在音乐上落下，是全片最清晰的一帧。
+4. **步骤**。转折之后对同一件物体做的三到五件事，每件都是一次原因与其结果（被按下、被处理、被改变、被交出去）。每一步都复用上一步的结果。
+5. **回报**。主角的生活或世界里一个看得见的变化，用来偿还那幅代价画面，绝不能只是一句陈述（晚上回到了家里、货架卖空了、消息发了出去），并有一幅来自开场的画面带着变化回归（空着的格子被填上、那堆东西不见了、同一个问题换了一个答案）。
 
-**Turns are shown, not told.** The turn, the second turn and every claim are an event in a real surface: the product
-acting (a reply arrives, a check goes green, the file is written), someone sending or breaking something, the picture
-changing. Never a headline alone on an empty frame ("Then the whole page", "On a phone?"), and never the text inside one
-card swapped while the card stays. Each step happens in a real surface too: the product, a named integration, the
-user's device or place.
+**转折要演出来，不要说出来**。转折、第二次转折与每一个论断都是真实界面上的一个事件：产品在动作（一条回复到达、一项检查变绿、文件被写出），有人在发送或弄坏什么东西，画面在改变。绝不是一个空画幅上孤零零的大标题（"然后是整个页面"、"在手机上呢？"），也绝不在卡片停着不动时换掉卡片里的文字。每一步同样发生在真实界面上：产品、一个有名字的集成、用户的设备或场所。
 
-Test before building: tell the film aloud in one sentence with "until", "then" and "so" in it. If it is a list joined by
-"and", rewrite line 4. A film of 45 s or more adds a second turn at 55-70 % (a new obstacle, a joke, the stakes raised)
-and a "many" climax at 80-88 % ([acts](#1-lengths-and-acts#1-lengths-and-acts)). Every later choice (the concept, the devices, the joins,
-the world) is picked to tell this story; a device picked by counting letters, by habit or to satisfy a rule is not a
-reason.
+动工之前先测试：用一句带"直到"、"然后"和"于是"的话把影片讲出来。如果它只是一串用"和"连起来的清单，就重写第 4 行。45 秒或更长的影片在 55-70 % 处加第二次转折（一个新的障碍、一个玩笑、赌注加码），并在 80-88 % 处加一个"众多"高潮（[幕](#1-lengths-and-acts#1-lengths-and-acts)）。此后每一个选择（概念、手法、接场、世界）都是为讲好这个故事而挑的；靠数字母挑的、靠习惯挑的、或为了满足某条规则而挑的手法都不是理由。
 
-Three worked mini-stories on invented products (the products and names are examples; never reuse them):
-
+三个写在虚构产品上的完整小故事（产品与名字都是示例；绝不复用）：
 ```
 Product: Harbor, a shift-swap app for nurses (30 s)
 Who: Maya, a night nurse.
@@ -81,268 +58,168 @@ Payoff: 16:58 on the same clock, "Merged", the laptop lid closes on a sunny wind
 
 ---
 
-## Concepts
+## 概念
 
-A concept is the form that tells the story: the idea that decides a film's opening, middle and end. Sixteen cover most launch
-and brand films; the familiar arc of problem, demo, proof and lockup carries only about one in five, and
-"one task, start to finish" is the most common single concept, not the rule. Choose by the procedure in SKILL.md step 3
-(after the story) and write it under the story block in `BEATS.md`; the devices then serve the concept instead of
-standing in for one.
+概念是讲述故事的形态：决定影片开场、中段与结尾的那个想法。十六个概念覆盖了大多数发布影片与品牌影片；问题、演示、证据加组合字标这条熟悉的弧线只占大约五分之一，而"一件事从开始做到结束"是最常见的单一概念，不是通则。按 SKILL.md 第 3 步（故事之后）的流程来选，把它写在 `BEATS.md` 的故事板块之下；此后手法为概念服务，而不是顶替概念。
 
-1. **One task, start to finish.** One real use from the first input to the result out in the world: open on the input
-   already being made, a chain of states each handing its object to the next, the result living somewhere real, then
-   the name. The core demo gets about half the film. Only when the brief is literally one flow.
-2. **The shape that becomes everything.** One primitive from the brand (a square, a stroke, a bar, a dot, a letter)
-   turns into every next element with no cut: 6-10 transformations of 0.3-0.8 s, each a claim, ending as the mark.
-   Brands with a strong shape; products that bring things into one.
-3. **Built from a point.** A dot becomes a line, a shape, a solid, then the mark or the product's first frame, at one
-   centre under one camera, in 4-8 stages that speed up. Stings, teasers, models and APIs with nothing on screen yet.
-4. **One object, many worlds.** One simple hero object stays near the centre while the world round it changes; each
-   world is one benefit, said by something that attaches to the object (a ring, a bar, a box); the object ends as part of
-   the mark (section 3.4). Abstract platforms, agents, brand films; best lit in 3D.
-5. **One unbroken camera.** The whole film is one move along, around or into one object or surface, with 4-6 stops;
-   content arrives into it, light changes instead of cuts, the camera stops on the name. Openers, physical products,
-   anything with a place (a desk, a shelf, a map).
-6. **One sentence.** The film says one sentence a few words at a time; its key nouns turn into pictures, chips or the
-   product, and the picture inside the line becomes the next scene (section 3.2); the last word is the name or the
-   promise. Consumer apps, content products, events; with or without UI.
-7. **The case.** An argument in 3-5 lines that overturns what the viewer assumes, each line given one performance, with
-   one piece of proof; it ends on the call to action, not necessarily a mark. Services, challengers, paid social, 8-20 s.
-8. **Before and after.** Two acts in two opposite worlds: the mess, then the same job done with the product. One clear
-   device turns it, the same object appears in both, the second world carries the claim. Anything that consolidates,
-   cleans or saves time; the one concept where changing worlds is the point.
-9. **The number.** One real figure from the brief is the spine: it appears in motion (rolling, being typed, too big for
-   the frame), is questioned, is broken into what makes it, and lands as the claim with the mark small. Savings, speed,
-   scale, accuracy.
-10. **A conversation.** Questions and replies, as type or as chat, between a person and the product or between two
-    people it helps; the replies get bigger and better, and the last one is the claim. Assistants, support, tutoring,
-    community products.
-11. **A day.** Time is the spine: morning to night (or a week, a season), each hour one moment the product handles, the
-    ground's light changing with it; night ends on the mark. Calendars, health, family, travel, habits.
-12. **One artefact, many verbs.** One plausible thing the user makes (a campaign, a menu, a report), every feature run
-    on it as a verb that re-uses the last result, ending out in the world on real surfaces (section 3.5). Editors,
-    generators, creative tools.
-13. **Map and dive.** Three parts of a platform as objects on a map; the camera dives into each and snaps back; at the
-    end they connect and frame the name (section 3.3). Platforms with three pillars, 40-70 s.
-14. **Manifesto with pictures.** A few lines of belief over the brand's own photographs in one grade (never stock), the identity applied to
-    real surfaces, the product barely shown, a long quiet end card. Rebrands, company and recruiting films.
-15. **Four clocks.** A gutterless grid of 2-4 cells, each looping one small action on its own length, cells handing
-    pictures to each other; no start and no end. Landing-page heroes, social loops.
-16. **Montage on the beat.** 12-20 micro-scenes, one a beat, each a different use and one finished object, one small
-    line of type running through them; it ends as the sentence completes and the mark lands on the music's cut. Products
-    with many uses, marketplaces, sizzles.
+1. **一件事从开始做到结束**。一次真实的使用，从第一次输入到结果走进世界：开场时输入已经在进行，一连串状态把各自的物件交给下一个，结果活在一个真实的地方，然后是名字。核心演示约占影片的一半。只有当简报字面上就是一条流程时才用。
+2. **一个形状变成一切**。品牌的一个原语（一个方块、一笔笔画、一根横条、一个圆点、一个字母）无剪辑地变成接下来的每个元素：6-10 次变形，每次 0.3-0.8 秒，每一次都是一句宣言，最终变成标识。形状强烈的品牌；把东西聚到一处的产品。
+3. **从一个点建起**。一个圆点变成一条线、一个形状、一个实体，然后变成标识或产品的第一帧，同一个中心、同一台摄影机，4-8 个逐渐加速的阶段。片头快闪、预告片、屏幕上还没有任何东西的模型与 API。
+4. **一件物件，多个世界**。一件简单的主角物件停在中心附近，周围的世界不断变换；每个世界是一样好处，由某件附着在物件上的东西说出来（一枚圆环、一根横条、一个方框）；物件最终成为标识的一部分（见 3.4 节）。抽象的平台、智能体、品牌影片；用 3D 打光最好。
+5. **一镜到底**。整部影片是沿、绕或进入一件物体或一个表面的一次运动，带 4-6 个停点；内容不断到达其中，光在变化而不是剪辑，摄影机最后停在名字上。开场片、实体产品、一切有场所的东西（一张书桌、一个货架、一张地图）。
+6. **一句话**。影片分几次、每次几个词地说出一句话；它的关键名词变成画面、芯片或产品，行中的那幅画面成为下一个场景（见 3.2 节）；最后一个词是名字或承诺。消费级应用、内容产品、活动；有无 UI 皆可。
+7. **论辩**。一段 3-5 行、推翻观众默认假设的论证，每一行给一次表演，附一件证据；它收在行动号召上，不一定收在标识上。服务商、挑战者、付费社交，8-20 秒。
+8. **前后对比**。两个相反的世界里的两幕：乱象，然后用产品把同一件事做好。用一个清晰的手法完成转折，同一件物件出现在两个世界里，第二个世界承载宣言。一切做整合、清理或省时间的东西；唯一一个换世界本身就是要点的概念。
+9. **数字**。简报里一个真实的数字作为脊柱：它在运动中出现（滚动、被敲出、大到超出画幅），被质疑，被拆成它的组成部分，然后作为宣言落下，标识缩得很小。省钱、提速、规模、精度。
+10. **一场对话**。问题与回答，以文字或聊天的形式，发生在一个人与产品之间，或它所帮助的两个人之间；回答越来越大、越来越好，最后一句就是宣言。助手、客服、辅导、社区产品。
+11. **一天**。时间是脊柱：从早到晚（或一周、一季），每个小时是产品处理掉的一个时刻，底面的光随之变化；夜收在标识上。日历、健康、家庭、旅行、习惯。
+12. **一件产物，多个动词**。一件可信的、用户造出的东西（一场营销活动、一份菜单、一份报告），每个功能都以一个动词在它身上运行并复用上一个结果，最终以真实表面走进世界（见 3.5 节）。编辑器、生成器、创意工具。
+13. **地图与俯冲**。平台的三部分作为地图上的物件；摄影机逐个扎进去又弹回来；最后它们连起来，围出名字（见 3.3 节）。有三根支柱的平台，40-70 秒。
+14. **带画面的信念宣言**。几行信念，压在品牌自己的照片上，统一一种调色（绝不用素材图库照片），把身份应用到真实表面上，产品几乎不露面，收一张长长的安静片尾卡。品牌重塑、公司与招聘影片。
+15. **四格时钟**。一块无间距的 2-4 格网格，每格按自己的长度循环一个小动作，格子之间互递画面；没有开始，也没有结束。落地页首屏、社交循环。
+16. **踩在节拍上的蒙太奇**。12-20 个微场景，一拍一个，每个是一种不同的用法和一件完成了的物件，一行小字贯穿其间；话说完时收束，标识踩着音乐的切点落下。用途很多的产品、市场、混剪宣传片。
 
-**By claim:** one flow 1; a shape or the brand itself 2, 3; an abstract model or platform 3, 4; a place or a physical
-thing 5, 11; content or people 6, 16; the opposite of what people assume 7; order out of a mess 8; something
-measurable 9; a dialogue 10; a habit 11; making things 12; three pillars 13; a belief or an identity 14; many uses
-15, 16. **By format:** [formats.md](/v2/formats) lists the concepts each format allows.
+**按宣言挑**：一条完整流程用 1；一个形状或品牌本身用 2、3；抽象的模型或平台用 3、4；一个场所或一件实体的东西用 5、11；内容或人用 6、16；与人们的假设相反的用 7；从乱象中理出秩序的用 8；可度量的东西用 9；一场对话用 10；一个习惯用 11；制造东西用 12；三根支柱用 13；一种信念或身份用 14；用途众多用 15、16。**按格式挑**：[formats.md](/v2/formats) 列出每种格式允许的概念。
 
-**How the product is shown follows the concept:** its UI really used (task, artefact, update and explainer films), its
-output or its object (shape, point, object and number films), or its words (sentence, case and manifesto films). UI is
-used by a real pointer or by visible state changes.
+**产品如何出场跟随概念**：要么它的 UI 被真实使用（任务、产物、更新与说明影片），要么它的产出或物件（形状、点、物件与数字影片），要么它的话语（一句话、论辩与信念宣言影片）。UI 由一支真实的指针或可见的状态变化来操作。
 
 ---
 
-## 1. Lengths and acts
+## 1. 时长与幕
 
-A launch film needs room for a story: 30-45 s by default, up to 60 s; shorter only when the user asks. Every other
-format's length and spec is in [formats.md](/v2/formats), which wins where this table is shorter.
+一部发布影片需要讲故事的余地：默认 30-45 秒，最长 60 秒；只有用户要求时才更短。其他格式的时长与规格都在 [formats.md](/v2/formats) 里，本表与之冲突时以它为准。
 
-| Format | Length | Beats | Typical use |
+| 格式 | 时长 | 节拍 | 典型用途 |
 |---|---|---|---|
-| Logo sting | 3-5 s (7 at most) | 4-6 stages | a mark reveal, the head of a longer video |
-| Loop | 4-12 s | one cycle a cell | a landing-page hero |
-| Update (8-20 s), vertical teaser (8-15 s) | 8-20 s | 5-12 | "version N is out", social, "coming soon" |
-| Feature film | 20-30 s | 12-20 | one feature with its own small story |
-| Launch film | 30-45 s (up to 60 s) | 15-35 | a new product or a major version |
-| Brand film | 25-50 s | 15-30 | a rebrand, a company or recruiting film |
-| Explainer | 45-90 s | 30-50 | an abstract product that needs a demo act |
+| Logo 快闪 | 3-5 秒（至多 7 秒） | 4-6 个阶段 | 一次标识揭晓，较长视频的开头 |
+| 循环 | 4-12 秒 | 每格一个循环 | 落地页首屏 |
+| 更新片（8-20 秒）、竖屏预告（8-15 秒） | 8-20 秒 | 5-12 | "版本 N 发布了"、社交、"即将上线" |
+| 功能影片 | 20-30 秒 | 12-20 | 一个自带小故事的功能 |
+| 发布影片 | 30-45 秒（最长 60 秒） | 15-35 | 一款新产品或一个大版本 |
+| 品牌影片 | 25-50 秒 | 15-30 | 品牌重塑、公司或招聘影片 |
+| 说明影片 | 45-90 秒 | 30-50 | 需要一段演示幕的抽象产品 |
 
-A **beat** is one idea the viewer takes in (a word lands, a card rewrites itself, a counter settles). A **shot** is what
-lies between two real cuts. Beats run 1.4-2.2 s on average and are joined so well that the viewer remembers "one
-continuous camera". Count both when you plan. A beat's length is set by its action (before, during, after:
-[action](#action-and-escalation#action-and-escalation)), not by a cap; one feature is one action and one visible result, and a beat that needs
-a sentence to explain is two beats.
+一个**节拍**是观众消化的一件事（一个词落下、一张卡片重写自己、一个计数器落定）。一个**镜头**是两次真实剪辑之间的东西。节拍平均跑 1.4-2.2 秒，衔接得好到观众记住的是"一台连续的摄影机"。规划时两者都要数。节拍的长度由它的动作决定（之前、之中、之后：[动作](#action-and-escalation#action-and-escalation)），不设上限；一个功能就是一次动作加一个看得见的结果，需要一个句子来解释的节拍其实是两个节拍。
+**按长度分幕**（占影片的比例）：
 
-**Acts by length** (shares of the film):
-
-| Length | Acts | Turn | Climax | Sections | How the middle stays alive |
+| 时长 | 幕 | 转折 | 高潮 | 分段 | 中段如何保持活力 |
 |---|---|---|---|---|---|
-| ~30 s | the want and the cost 0-20 % / turn and name 20-35 % / the product doing 3-4 things to one object 35-80 % / the "many" climax 80-88 % / mark | 18-30 % | 78-88 % | 12-17, mean 1.8-2.2 s | one artefact carried through every step; a sentence ladder ("from ... into ... onto"); a change of place when the story moves |
-| ~45 s | set-up 0-15 % / turn 15-30 % / the process in 4-6 steps 30-65 % / a second turn or a joke 55-70 % / climax 80-90 % / mark | 15-30 %, then 55-70 % | 80-90 % | 19-31, mean 1.5-2.4 s | **a second turn in the middle** (a new obstacle, a joke, "live" and then more proof); the same artefact carried further (made, sold, shipped) |
-| ~60 s | the problem 0-25 % / reveal / features / **the problem restated harder** at 45-50 % / features / climax 85 % / mark | 25 %, then about 46 % | 85-88 % | 18-45, mean 1.5-4 s | a hub that recurs (dive into each part, snap back); a change of mode (explainer to live demo); a breakdown in the music |
+| 约 30 秒 | 渴求与代价 0-20 % / 转折与名字 20-35 % / 产品对一件物体做 3-4 件事 35-80 % / "众多"高潮 80-88 % / 标识 | 18-30 % | 78-88 % | 12-17 段，平均 1.8-2.2 秒 | 一件产物贯穿每一步；一句阶梯式的句子（"从……变成……落到……"）；故事移动时换一次地点 |
+| 约 45 秒 | 铺垫 0-15 % / 转折 15-30 % / 4-6 步的过程 30-65 % / 第二次转折或一个玩笑 55-70 % / 高潮 80-90 % / 标识 | 15-30 %，然后 55-70 % | 80-90 % | 19-31 段，平均 1.5-2.4 秒 | **中段的第二次转折**（一个新的障碍、一个玩笑、"上线"然后更多证据）；同一件产物走得更远（造出来、卖出去、发出去） |
+| 约 60 秒 | 问题 0-25 % / 揭晓 / 功能 / **问题在 45-50 % 处被更狠地重述** / 功能 / 高潮 85 % / 标识 | 25 %，然后约 46 % | 85-88 % | 18-45 段，平均 1.5-4 秒 | 一个反复出现的枢纽（逐个俯冲、弹回）；换一次模式（说明片切到现场演示）；音乐里的一段骤停 |
 
-At every length: the turn at 20-30 %; at 45 s and more a second turn or re-ignition at 55-70 %; the climax at 80-88 % is
-the "many" (a wall, a reel, everything connected, the result in the world); the mark in the last 2.5 s at most; no stretch
-longer than about 8 s without a change of place, mode or stakes.
+无论多长：转折落在 20-30 %；45 秒及以上在 55-70 % 有第二次转折或重新点燃；高潮落在 80-88 %，就是那个"众多"（一堵墙、一段卷带、万物相连、结果走进世界）；标识至多占最后 2.5 秒；没有哪一段在换地点、换模式或加赌注之前超过约 8 秒。
 
 ---
 
-## 2. Sections and structures
+## 2. 分段与结构
 
-### Structures
+### 结构
 
-The concept decides the order of a film's sections. There are eleven orders:
+概念决定影片分段的次序。共有十一种次序：
 
-| Structure | Section order | Concepts |
+| 结构 | 分段次序 | 概念 |
 |---|---|---|
-| Journey | hook on the input > steps > result live > claim > mark | 1, 12 |
-| Problem, reveal, features | problem pile > held turn > name > features > proof > mark (the table below) | 1, 8, 13 |
-| Name first, then proof | the name in the first 6 s > what it does > breadth > end card | 6, 9, updates |
-| Transformation only | primitive > stages > the mark, or an end mid-move | 2, 3 |
-| World relay | one object through 6-10 worlds > the mark | 4 |
-| Loop or panels | no start, no end | 15 |
-| Montage | hook > 12-20 beats > the mark on the music's cut | 16 |
-| Argument | provocation > turn > call to action, no mark | 7 |
-| Narrated explainer | premise > what it is > how, on one canvas > proof > a long end card | 13, 1 |
-| Cold open | a picture whose caption becomes the image, or a date > the offer | 6, 11, 14 |
-| Identity reel | thesis > mark > image world > applications > manifesto > mark | 14 |
+| 历程 | 输入上的钩子 > 步骤 > 活着的结果 > 宣言 > 标识 | 1, 12 |
+| 问题、揭晓、功能 | 问题越堆越高 > 悬住的转折 > 名字 > 功能 > 证据 > 标识（见下表） | 1, 8, 13 |
+| 先亮名字，再给证据 | 名字出现在头 6 秒 > 它做什么 > 广度 > 片尾卡 | 6, 9, 更新片 |
+| 只有变形 | 原语 > 各阶段 > 标识，或运动中途收尾 | 2, 3 |
+| 世界接力 | 一件物件穿过 6-10 个世界 > 标识 | 4 |
+| 循环或多格 | 没有开始，没有结束 | 15 |
+| 蒙太奇 | 钩子 > 12-20 个节拍 > 标识踩着音乐的切点落下 | 16 |
+| 论辩 | 挑衅 > 转折 > 行动号召，无标识 | 7 |
+| 带解说的说明影片 | 前提 > 它是什么 > 怎么做（同一块画布） > 证据 > 一张长长的片尾卡 | 13, 1 |
+| 冷开场 | 一幅说明文字变成画面的图片，或一个日期 > 它提供的东西 | 6, 11, 14 |
+| 身份混剪 | 论点 > 标识 > 图像世界 > 应用 > 信念宣言 > 标识 | 14 |
 
-### Sections of a problem-reveal launch film (one structure of eleven)
+### 问题-揭晓式发布影片的分段（十一种结构之一）
 
-| Section | Job | Share of runtime | Length at 30 fps | Enters by | Leaves by |
+| 分段 | 职责 | 占运行时长 | 30 fps 下的长度 | 如何进入 | 如何离开 |
 |---|---|---|---|---|---|
-| **Hook** | stop the scroll; show the hero, the cost or the story's object, one thing first | 5-12 % | 45-120 f | first frame already moving | a carried cut or a dive |
-| **Problem** | make the cost felt, escalating | 10-20 % | 90-360 f | hard cut on a beat, or the hook's object carried | a held question |
-| **Pivot / held question** | the one designed quiet before the answer: nothing new arrives, the frame still creeps | 3-5 % | 45-75 f | resolve of the problem device | breath gap, then hit |
-| **Reveal** | name and mark, born from the film's own devices | 5-10 % | 45-120 f | lands on the biggest hit so far | grows into the feature map |
-| **Features** | 3-5 chapters, each one action and one result | 40-55 % | 75-240 f each | dive, carry, or hub | state change, then carry |
-| **Proof** | numbers, real logos, the result in the world | 8-15 % | 60-180 f | from the last feature's result | gathers into the climax |
-| **Climax** | everything connects; the fastest or biggest beat | 5-8 % | 45-90 f | assembly, scatter, scale-out | snaps into the lockup |
-| **Lockup / CTA** | mark, name, one line, URL; the only true rest | 2.5 s at most | 45-75 f; with the claim at most a fifth of the film (105 f under 18 s) | grows out of an object already on screen | music decays under it |
+| **钩子** | 让人停下滚动；展示主角、代价或故事的物件，先给一件事 | 5-12 % | 45-120 f | 第一帧已在运动 | 一次承接剪辑点或一次俯冲 |
+| **问题** | 让代价被感觉到，逐级升级 | 10-20 % | 90-360 f | 踩在节拍上的硬切，或钩子的物件被携带过来 | 一句悬住的问题 |
+| **蓄势 / 悬置的一问** | 答案之前那处刻意设计的安静：没有新东西到来，画幅仍在缓慢爬行 | 3-5 % | 45-75 f | 问题手法的余韵 | 一口呼吸的空隙，然后一记重击 |
+| **揭晓** | 名字与标识，从影片自己的手法中诞生 | 5-10 % | 45-120 f | 落在迄今最大的一记重击上 | 长成功能地图 |
+| **功能** | 3-5 个章节，每章一次动作加一个结果 | 40-55 % | 各 75-240 f | 俯冲、携带或枢纽 | 状态变化，然后携带 |
+| **证据** | 数字、真实的标识、走进世界的结果 | 8-15 % | 60-180 f | 从最后一个功能的结果来 | 汇成高潮 |
+| **高潮** | 万物相连；最快或最大的节拍 | 5-8 % | 45-90 f | 组装、散开、拉远 | 收进组合字标 |
+| **组合字标 / 行动号召** | 标识、名字、一行字、URL；唯一的真正休息 | 至多 2.5 秒 | 45-75 f；带宣言时至多占影片五分之一（18 秒以下为 105 f） | 从画面上已有的物件中长出 | 音乐在其下消散 |
+这一结构的规则：
 
-Rules for this structure:
-
-- **Open on a device, not a company introduction.** The first 2-3 s are motion with an idea in it: a mark that assembles
-  from pieces, a seed glyph that opens an iris onto a world, a hairline that becomes a shape. A brand sting under 2 s is
-  fine if it *moves into* the film. A static logo card is never fine. Pick the opening from the [menu](#openings#openings).
-- **When the concept shows the product, show it or its artefact by 3-5 s** (an input field, a result, a card) unless
-  the film is a teaser.
-- **The problem act escalates** in pace and in quantity: one thing first, then more, then many, the camera pulling back
-  so the count can grow ([escalation](#action-and-escalation#action-and-escalation)). It ends on **one** held beat of 45-75 f that keeps
-  a slow push or breath: a single unresolved line, an empty field, a number that will not settle.
-- **The reveal lands on the biggest audio hit so far**, after a breath gap (see `sound-design.md`).
-- **Features are chapters, not slides.** Each enters by a dive, a hub or a carried object; each shows a real state change
-  (an Add pill flips to Added, a check lands, a counter settles); each leaves on motion.
-- **The centrepiece feature gets the most time** (the one the product exists for: 1.5-2x the others).
-- **The climax re-uses the film's own objects**: bring every hub object together, wire them to the product, scatter them
-  to the frame edges where they become the lockup's frame.
-- **The lockup is the only real rest.** Everything before it moves. The lockup may still creep 3-5 % over its 1.5-2.5 s, then the film ends;
-  the music decays, and the last 0.5-1 s is silence or near silence.
-- **CTA is one line**: a URL or "Available today", cut on (no fade) 20-40 f after the mark settles.
+- **以一个手法开场，而不是公司介绍**。头 2-3 秒是带着想法的运动：一块由碎片组装的标识、一粒种子字形张开一道光圈望进一个世界、一条发丝线变成一个形状。2 秒以下的品牌快闪没问题，只要它*接着运动进入*影片。静态标识卡永远不行。从[菜单](#openings#openings)里挑开场。
+- **当概念要展示产品时，在 3-5 秒内展示它或它的产物**（一个输入框、一个结果、一张卡片），除非影片是预告片。
+- **问题一幕在速度与数量上都逐级升级**：先一件事，再多几件，然后众多，摄影机拉远好让数量涨起来（[递进](#action-and-escalation#action-and-escalation)）。它收在**一**个 45-75 f 的停留节拍上，保持一次慢推或一次呼吸：一句没有着落的话、一个空着的输入框、一个不肯落定的数字。
+- **揭晓落在迄今最大的一记声音重击上**，先留一口呼吸的空隙（见 `sound-design.md`）。
+- **功能是章节，不是幻灯片**。每章以一次俯冲、一个枢纽或一件被携带的物件进入；每章展示一次真实的状态变化（一枚 Add 胶囊翻成 Added、一项检查落下、一个计数器落定）；每章以运动离开。
+- **核心功能拿到最多时间**（产品为之而存在的那个功能：其他功能的 1.5-2 倍）。
+- **高潮复用影片自己的物件**：把每个枢纽物件聚到一起，接到产品上，撒向画幅边缘，在那里变成组合字标的边框。
+- **组合字标是唯一的真正休息**。在它之前的一切都在运动。组合字标在它的 1.5-2.5 秒里仍可蠕动 3-5 %，然后影片结束；音乐消散，最后 0.5-1 秒是寂静或近乎寂静。
+- **行动号召只有一行**：一个 URL 或"今天上线"，在标识落定后 20-40 f 处直接切出（不淡出）。
 
 ---
 
-## 3. How ideas chain
+## 3. 想法如何环环相扣
 
-The single biggest difference between a premium launch film and a template is that **every beat is caused by the one
-before it**. Pick at least two of these chaining devices per film.
+一部高级的发布影片与一个模板之间最大的区别在于：**每个节拍都由它前面的那个节拍引起**。每部影片至少从下面这些衔接手法里挑两个。
 
-### 3.1 Shared element (the object becomes the next beat)
-The element that matters in beat N physically becomes the element of beat N+1. A highlighted item in a feed becomes the
-insight pill of the next beat. The selected option collapses into the progress bar. A confirmation line blooms into the next
-button. A caption collapses into the icon of the action it names. A send button drains and becomes the window the
-answer appears in. The viewer reads cause and effect without being told. Recipes: `motion/turns.md` (object hand-off).
+### 3.1 共享元素（物件成为下一个节拍）
+第 N 拍里要紧的那个元素，物理上变成第 N+1 拍的元素。信息流里一条高亮的条目变成下一拍的洞见胶囊。选中的选项塌缩成进度条。一行确认绽开成下一个按钮。一行说明塌缩成它所指动作的图标。发送按钮排空自己，变成答案出现的窗口。观众不用人教就读出了因果。配方：`motion/turns.md`（物件交接）。
 
-### 3.2 Sentence relay (the line carries across cuts)
-A sentence is split across shots: the outer words keep their positions and directions across a hard cut while the middle
-word is replaced by the thing it describes (a word becomes a picture). Or the last word of shot A is the first word of
-shot B on a new ground (carried word). The line is the thread; grounds, sizes and colours may all change.
+### 3.2 句子接力（一句话跨过剪辑点）
+一句话被拆到多个镜头里：硬切的两侧，外围的词保住各自的位置与方向，中间的词被它所描述的东西替换（一个词变成一幅画面）。或者，镜头 A 的最后一个词就是镜头 B 在新底面上的第一个词（被携带的词）。这句话是那根线；底面、字号与颜色都可以变。
 
-### 3.3 Recurring hub (chapters)
-A map of N objects, one per feature (N = 3 is ideal, 4 maximum), that recurs at the start of each chapter. Each time,
-the camera centres a different object and **dives into it**: its interior becomes the chapter's ground. The way out is a
-snap zoom-out back to the hub. For the climax the hub reassembles with the product wired into every object. This is how
-a 60 s, five-feature film feels like one place instead of a deck. Recipe: `motion/turns.md` (hub and dive).
+### 3.3 反复出现的枢纽（章节）
+一张 N 件物件的地图，每个功能一件（N = 3 最理想，至多 4），在每个章节开场时反复出现。每一次，摄影机把另一件物件放到中心并**扎进它**：它的内部成为该章节的底面。出来的路是一记瞬时拉远，弹回枢纽。到高潮，枢纽重新组装，产品接进每一件物件。一部 60 秒、五个功能的影片就是这样让人觉得身处同一个地方，而不是一套幻灯片。配方：`motion/turns.md`（枢纽与俯冲）。
 
-### 3.4 Hero relay (one through-line object)
-One simple, instantly recognisable shape (a disc, a sphere, a rounded tile, a cursor, the product mark) sits at or near
-frame centre in every scene and is *re-meant* by what attaches to it: a selection box, a progress bar docking into it, a
-loading ring around it, an avatar inside it, finally the logo built from it. Keep its screen position and radius identical
-(within ~5 px) on both sides of every join.
+### 3.4 主角接力（一件贯穿始终的物件）
+一个简单、一眼可辨的形状（一个圆盘、一个球、一块圆角砖、一个指针、产品标识）在每个场景里坐在中心或近中心，并被附着到它身上的东西*重新赋义*：一个选择框、一条停靠进来的进度条、一圈加载环、里面的一枚头像，最后是由它建成的标识。在每一次接场的两侧，它的屏幕位置与半径保持一致（误差约 5 px 之内）。
 
-### 3.5 One invented product carried through every feature (verb ladder)
-For a tool (an editor, a generator, a builder), invent one plausible artefact (a campaign, a store, a report) and run every
-feature on it: select it, change it, annotate it, ship it, see it in the world. Each verb section re-uses the previous
-result, so the demo is one production story with a beginning and an end. Use the client's real domain; never reuse an
-artefact from someone else's film.
+### 3.5 一件虚构产品贯穿每个功能（动词阶梯）
+对一款工具（一个编辑器、一个生成器、一个搭建器），虚构一件可信的产物（一场营销活动、一家店、一份报告），让每个功能都在它身上运行：选中它、修改它、批注它、发布它、看它走进世界。每个动词段落复用上一个结果，于是演示成了有头有尾的一段生产故事。用客户真实的领域；绝不复用别人影片里的产物。
 
-### 3.6 Recurring word or shape (the rhyme)
-A key word returns 2-3 times in new roles (the question, the answer, the outcome). A device that opened the film closes
-it (the opening mosaic returns as the end transition; the opening mark replays; the selection grammar converges into the
-logo). Bookends tell the viewer "this is the end" without a title card.
+### 3.6 反复出现的词或形状（押韵）
+一个关键词以新的身份回归 2-3 次（问题、答案、结局）。一个开了场的手法来收尾（开场的马赛克回来变成收尾转场；开场的标识重演；选择的语法汇聚成标识）。首尾呼应让观众知道"这是结尾"，不需要标题卡。
 
-### 3.7 Grounds follow the story
-A film may stay on one ground. The ground, the colour mode (light or dark) and the accent change only when the story
-changes place or state (evening to morning, the problem to the answer, the desk to the city), and then the whole frame
-changes at once, covered by one clean turn ([ground changes](#ground-changes#ground-changes)). Never the ground first and the card
-after it, never an object that suddenly turns the accent colour, never a cross-dissolve between two grounds of
-different tone (the midpoint is mud).
-
+### 3.7 底面跟随故事
+一部影片可以自始至终待在一个底面上。底面、颜色模式（浅色或深色）与强调色只在故事改变地点或状态时才变（晚上到早晨、问题到答案、书桌到城市），而且一旦要变，整个画幅在一次干净的转场之下同时改变（[底面更换](#ground-changes#ground-changes)）。绝不先变底面再换卡片，绝不让一件物件突然变成强调色，绝不在两种不同调子的底面之间交叉叠化（中点会糊成一团）。
 ---
 
-## Joins
+## 接场
 
-Every join carries the thing the viewer is watching, large (the object, the sentence being read, the card, the
-picture), or it is a hard cut on a musical event. Never a token (a full stop, a small pill, a dot) carried while
-everything else changes: the eye sees the colour jump, not the continuation. A join is one move: A's exit is B's
-entrance, with no moment where A has stopped and B has not started ([stay in motion](#stay-in-motion#stay-in-motion)). The best joins are made of the scene's own
-stuff and usually carry two things at once (an object and a camera move, a word and a beat). Start from the library's
-turns ([library-turns.md](/v2/library-turns)) and adapt them; build by hand what it lacks
-([motion/turns.md](/v2/motion-turns)).
+每一个接场都把观众正看着的东西大大地携带过去（那件物件、正在被读的句子、那张卡片、那幅画面），否则它就是踩在某个音乐事件上的一次硬切。绝不让一个小符号（一个句号、一枚小胶囊、一个圆点）在其余一切都在变时被携带过关：眼睛看到的是颜色跳变，而不是延续。接场是一次运动：A 的离场就是 B 的入场，不存在 A 已停下而 B 尚未开始的那一刻（[保持运动](#stay-in-motion#stay-in-motion)）。最好的接场由场景自己的素材构成，而且通常一次携带两样东西（一件物件和一次镜头运动、一个词和一拍）。从素材库的转场起步（[library-turns.md](/v2/library-turns)）加以改适配；它缺的才手工搭（[motion/turns.md](/v2/motion-turns)）。
 
-| Join | How to build it |
+| 接场 | 怎么搭 |
 |---|---|
-| **Carry the subject** | The object the eye is on at the end of A (about a sixth of the frame tall or more) is the object at the start of B, at the same screen spot and within 10 % of its size; the new world assembles under or around it, or arrives while it moves (`MorphBox`, `DiveInto`). |
-| **Match on shape** | End A on a silhouette (a phone edge-on, a dark card, a ring, a bar) and start B with a different object of the same silhouette at the same place and size; hold it 4-8 f before it changes (`ShapeMatch`). |
-| **The word still being read** | The sentence continues across the cut at the same baseline (the second half arrives on the new picture), or the line stays fixed while what is behind it swaps, or the key word lifts out of the line and becomes the next scene. |
-| **Movement through the cut** | Cut on the fastest frame of an accelerating exit (whip, rise, pull-back); B starts moving the same way at the same speed and decelerates; motion blur on both sides; the whole frame moves (`WhipGate`, `Shove`). |
-| **Cause and effect** | A ends on the action (a press, a send, a drop); B is its result forming (6-20 f of development) where the action happened (`WindowOpen` from the pressed button into its window, `GrowIris` into a full scene). |
-| **Camera into or out of the object** | Dive through a shape until the frame is fully covered, rack focus between two layers over a background that stays, or pull back from a detail until it is one of many (`DiveInto`). |
-| **Material bridge** | Only with the film's own texture, and only when it builds the next image (the pile's cells become the next word); never generic noise (`DotReveal`, `BlockBurst`). |
-| **Hard cut on the beat** | Right on the story's turn, the second turn and the cut into the mark; elsewhere only on a music event (a kick, a drop, a stop) or a new act in a tour that opens mid-action, and there the join carries the subject wherever it can. Both sides move: A on its fastest frame, B already moving ([cut on motion](#45-cut-on-motion#45-cut-on-motion)). Never two in a row. |
+| **承载主体** | A 结尾时眼睛正落在上面的那件物件（约画幅高度的六分之一或更高）就是 B 开头的那件物件，屏幕位置相同、尺寸相差在 10 % 之内；新的世界在它之下或周围组装，或趁它运动时到来（`MorphBox`、`DiveInto`）。 |
+| **按形状匹配** | A 结束在一个剪影上（一部侧对镜头的手机、一张深色卡片、一枚圆环、一根横条），B 以同一剪影、同一位置同一尺寸的另一件物件开场；在它变化之前保持 4-8 f（`ShapeMatch`）。 |
+| **还在被读的那个词** | 句子跨过剪辑点、在同一基线上继续（后半句落在新的画面上），或那行字停住不动而它背后的东西在换，或关键词从行里被提出来，变成下一个场景。 |
+| **穿过剪辑点的运动** | 在一次加速离场最快的那一帧上切（甩镜、升起、拉远）；B 以同样的方式、同样的速度开始运动并减速；两侧都有运动模糊；整个画幅都在动（`WhipGate`、`Shove`）。 |
+| **因果** | A 结束在那个动作上（一次按压、一次发送、一次坠落）；B 就是它在动作发生之处成形的结果（6-20 f 的显影）（从被按的按钮扎进它的窗口用 `WindowOpen`，扎进完整场景用 `GrowIris`）。 |
+| **摄影机进出于物件** | 扎进一个形状直到画幅被完全盖住，在驻留的背景上于两层之间拉焦点，或从一处细节拉远直到它成为众多之中的一件（`DiveInto`）。 |
+| **材质桥** | 只用影片自己的质感，且只在它搭建下一幅画面时才用（那堆东西的格子变成下一个词）；绝不用通用的噪点（`DotReveal`、`BlockBurst`）。 |
+| **踩在节拍上的硬切** | 正落在故事的转折、第二次转折与切进标识的那一刀上；其余地方只落在音乐事件上（一记底鼓、一次 drop、一次骤停），或用在动作中途开场的一场导览的新一幕上，此时接场尽量承载主体。两侧都在运动：A 在它最快的那一帧，B 已在运动（[剪在运动上](#45-cut-on-motion#45-cut-on-motion)）。绝不连续两次。 |
 
-Never: a ground colour change around a small object; the ground changing first and the object after it; a flood or iris
-that ends before it covers the frame; a window that opens to the full frame with anything of the old scene left round
-its edge (it replaces the old scene: by its last frame no title bar, sidebar or plate of the old one shows); a light or dark switch without a story reason; a screen flash to hide a cut.
+绝不：围着一件小物件改底面颜色；底面先变、物件后变；一道没盖住画幅就收尾的泛滥或光圈；一扇开到满画幅的窗口、其边缘还留着旧场景的任何东西（它替换掉旧场景：到它最后一帧，旧场景的标题栏、侧栏或底板一格都不剩）；没有故事理由的浅色深色切换；一次用闪光来遮掩的剪辑。
 
-A card whose text drops out while new text rises in, the card staying put, is a token join (the eye sees the same box):
-once a film at most. The second time, change the object: a notification arrives, a reply lands, another surface takes
-over.
+一张卡片里的文字掉出去、新文字升上来、卡片停着不动，这是一个符号接场（眼睛看到的是同一个盒子）：一部影片至多一次。第二次就换物件：一条通知到来、一条回复落下、另一块表面接管。
 
-### The join test
+### 接场测试
 
-A required step before the final: list every join in `BEATS.md` as
-`frame | last subject of A | first subject of B | what is carried | class | on a beat?`, then:
-1. A join with nothing carried is on a beat and is one of the four allowed hard cuts; otherwise rebuild it.
-2. The carried thing is the subject of A's last frame and about a sixth of the frame tall or more; a dot, a full stop or
-   a chip is rebuilt.
-3. At the switch frame the whole frame is covered (by the object, by motion blur, by the dive): no partial circle, no
-   gap, no ground before the object.
-4. Every change of ground, colour mode or accent has its story reason written next to it (a new place, a time of day,
-   the turn).
-5. Two joins of the same class in a row are fine; three in a row is a pattern: vary the third.
-6. Every join is exported at real size with `node scripts/frames.mjs joins` (the whole move, from 2 frames before its
-   first to 4 after its last, 960 px cells in rows of six, one image a join; `--full` for 1920 px cells) before the
-   final and after every fix that touches it, and every cell is clean:
-   nothing cut by the frame or its container, no overlapping or overprinted text, no empty slab, no one-frame pop or
-   flip of ground, no camera snap, no misaligned parts, nothing leaving before the cut. A join that cannot be made clean
-   becomes a simpler one: a hard cut on the beat beats a broken transition.
+最终版之前的必要步骤：把 `BEATS.md` 里的每个接场按 `frame | last subject of A | first subject of B | what is carried | class | on a beat?` 列出来，然后：
+1. 一个什么都没携带的接场必须踩在节拍上，且是四种被允许的硬切之一；否则重搭。
+2. 被携带的东西是 A 最后一帧的主体，约画幅高度的六分之一或更高；一个圆点、一个句号或一枚芯片就重搭。
+3. 在切换的那一帧，整个画幅被盖住（被物件、被运动模糊、被俯冲）：没有半个圆、没有缝隙、没有物件出现之前的底面。
+4. 底面、颜色模式或强调色的每一次改变，旁边都写明它的故事理由（一个新的地点、一天中的另一个时刻、转折）。
+5. 同一类接场连续两个没问题；连续三个就成了套路：第三个要变。
+6. 每个接场都要以真实尺寸用 `node scripts/frames.mjs joins` 导出（整个动作，从它首帧之前 2 帧到最后一帧之后 4 帧，960 px 的格子、每行六格，一个接场一张图；1920 px 的格子用 `--full`），在最终版之前、以及每次涉及它的修复之后都要做，且每一格都干净：没有被画幅或容器裁掉的东西，没有重叠或叠印的文字，没有空板，没有底面的单帧突现或翻转，没有摄影机突跳，没有错位的部件，没有任何东西抢在剪辑之前离开。一个做不干净的接场就换一个更简单的：踩在节拍上的硬切胜过一个坏掉的转场。
 
-The film exports its joins beside `T`, so the command needs no list: `export const JOINS = [{ at: T.turn, len: 14 },
-{ at: T.dive, len: 20 }];` (each move's first frame, where anything of the join starts to move, and how many frames it
-runs until the new scene has landed; plain numbers or fields of a `T` made of plain numbers, arithmetic allowed).
-`--at 120+14,245+20` overrides it. A bare frame (`T.cut`) gives only the nine frames round it, and the command lists
-it: faults sit before and after a join's planned frame, so give every move its length. A move over 36 f is sampled
-evenly and the image says so: split it to see every frame.
-
+影片把它的接场列在 `T` 旁边导出，所以命令不需要清单：`export const JOINS = [{ at: T.turn, len: 14 }, { at: T.dive, len: 20 }];`（每个动作的首帧，也就是接场的任何东西开始运动之处，以及它跑多少帧、直到新场景落定；纯数字或由纯数字组成的 `T` 的字段，允许算术）。`--at 120+14,245+20` 会覆盖它。一个裸帧（`T.cut`）只给环绕它的九帧，而且命令会提示：毛病落在接场计划帧的前后，所以给每个动作都写上长度。超过 36 f 的动作会被均匀采样，图上会注明：拆开来才能逐帧看。
 ---
 
-## 4. Rhythm
+## 4. 节奏
 
-### 4.1 The pace curve
-Plan the film as a curve of beats per second, not a list (here for the problem-reveal structure; pace is how often
-things change and how much the viewer can follow, not how much is in the frame):
+### 4.1 节奏曲线
+把影片规划成一条每秒节拍数的曲线，而不是一张清单（下面是问题-揭晓结构的；节奏是多快变一次东西、观众能跟上多少，而不是画幅里塞了多少）：
 
 ```
 problem  ████████████  fast, piling up (0.6-0.9 s per beat)
@@ -354,293 +231,221 @@ climax   ██████████    fastest
 lockup   ██            slow; the only rest
 ```
 
-Alternate tension and release: FAST, SLOW, FAST, SLOW, FAST, HOLD. Put a deliberate pause (a breath gap of 6-18 f,
-sometimes a held beat that keeps its idle) right before the climax and right before the reveal.
+张与弛交替：快、慢、快、慢、快、停住。在高潮之前、揭晓之前，各放一次刻意的停顿（一段 6-18 f 的呼吸空隙，有时是一个保持闲置的停留节拍）。
 
-### 4.2 Shot and beat lengths (30 fps)
-- Pace: a new beat every 0.8-2.2 s (a 30 s film has 15-30 beats). Inside a beat something larger than a caret changes
-  at least every 0.5 s (a word joins, a block lands, the crop changes, a value steps), except while something is read.
-  A statement or a result rests for its reading time, and while it rests it still moves (a drift, a push, a breath:
-  [stay in motion](#stay-in-motion#stay-in-motion)). The flaw is a hold with nothing to read, and the opposite flaw is a beat too fast
-  to follow: a viewer can say what happened in every beat.
-- Statement: 30-45 f. Titles are 2-4 words; nothing on screen should need more than 1.5 s to read.
-- Reading hold for a line: `words / 3 + 0.5` s minimum (a 9-word line: 105 f). Read it aloud at speed to check.
-  At the end the budget wins: the claim with its full reading time, read while its image still moves, then a lockup of
-  at most 2.5 s (the claim may stay on as its subline); the claim and the lockup together take at most a fifth of the
-  film (3.5 s in a film under 18 s). When they do not fit, shorten the middle or the claim, never the claim's reading
-  time, and never pad the middle to earn a longer ending.
-- Feature chapter: as long as its action (before, during, after), usually 75-180 f, the centrepiece up to 300 f.
-- Genre montages: 9-18 f per shot; holographic texture cuts 2-8 f.
-- Transition beats: 6-12 f (they exist, but you should not notice them as beats).
-- Lockup: 75 f (2.5 s) at most, from the last move to the last frame; claim and lockup together at most a fifth of the
-  film (105 f in a film under 18 s).
+### 4.2 镜头与节拍长度（30 fps）
+- 节奏：每 0.8-2.2 秒一个新节拍（一部 30 秒的影片有 15-30 个节拍）。一拍之内，比光标大的东西至少每 0.5 秒变化一次（一个词加入、一块板落下、裁切变了、一个数值走了一步），除非正在被阅读。一句陈述或一个结果按它的阅读时间停留，停留时仍在运动（一次漂移、一次推进、一次呼吸：[保持运动](#stay-in-motion#stay-in-motion)）。毛病是无可阅读内容的停留，反过来的毛病是快到跟不上的节拍：观众要能说出每一拍里发生了什么。
+- 陈述：30-45 f。标题 2-4 个词；屏幕上没有任何东西需要超过 1.5 秒来读。
+- 一行的阅读停留：`words / 3 + 0.5` 秒起步（一行 9 个词：105 f）。用正常语速读出声来核对。结尾时预算说了算：宣言拿到完整的阅读时间，它的画面仍在运动时被读完，然后至多 2.5 秒的组合字标（宣言可以留下来当它的副标题）；宣言加组合字标至多占影片的五分之一（18 秒以下为 3.5 秒）。装不下时，缩短中段或宣言，绝不缩短宣言的阅读时间，也绝不用注水的中段去换一个更长的结尾。
+- 功能章节：跟它的动作一样长（之前、之中、之后），通常 75-180 f，核心功能至多 300 f。
+- 题材蒙太奇：每个镜头 9-18 f；全息质感的切换 2-8 f。
+- 转场节拍：6-12 f（它们存在，但不该被察觉为节拍）。
+- 组合字标：至多 75 f（2.5 秒），从最后一次运动到最后一帧；宣言加组合字标至多占影片的五分之一（18 秒以下为 105 f）。
 
-### 4.3 Accelerating cadence
-Lists, swaps and builds must **compress**, never march. Measured cadences that work:
-- build list rows: 9, 9, 9, 7, 5, 4, 3, 3 frames between rows;
-- example swaps in a field: 7, 7, 7, 7, 7, 5, 5, 5, 3, 3, 3, 3, 3, 3, 4 frames;
-- deck entries alternating front and back every 7-8 frames.
-Items the viewer must read stay about 0.15-0.2 s (5-6 f) apart and show at most about five readable steps; past that, the
-rest arrives as one compressing run, not more single steps.
-The kit's `stagger(i, base)` compresses with `pow(i, 0.82)`; for a stronger ramp, hand-write the interval array.
-Decelerating cadence is the counterpart for emphasis: a colour wave across a word that *slows* letter by letter (2, 2,
-2, 2, 3, 4, 4, 4 f) makes the last letters feel weighty; holding back the final word of a line by ~14 f is the punch.
+### 4.3 加速的节奏
+清单、轮换与构建必须**收紧**，绝不齐步走。实测有效的节奏：
+- 构建清单行：行与行之间 9、9、9、7、5、4、3、3 帧；
+- 输入框里的示例轮换：7、7、7、7、7、5、5、5、3、3、3、3、3、3、4 帧；
+- 卡组入场，每 7-8 帧前后交替。
+观众必须读的条目彼此间隔约 0.15-0.2 秒（5-6 f），且至多呈现约五步可读的内容；超过之后，其余的作为一段不断收紧的连续跑动到来，而不是更多单步。
+工具包的 `stagger(i, base)` 按 `pow(i, 0.82)` 收紧；要更陡的斜坡就手写间隔数组。
+减速的节奏是强调用的另一半：一道横过一个词的颜色波逐字母*放慢*（2、2、2、2、3、4、4、4 f），最后的字母便有了分量；把一行的最后一个词压后约 14 f，就是那一拳。
 
-### 4.4 Designed silences
-- A near-silent opener (1-3 s) that "earns" the music: the bed enters on the first word, not on frame 0.
-- Breath gaps: the bed drops 10-20 dB for 6-18 f before each act's hit.
-- A breakdown in long films: the beat stops for 5-10 s in the middle under the most intimate beat, so the drop that ends
-  it lands hard.
-- The end: a 0.4-0.7 s drop-out before the final kick, or a hard stop of the music under a lockup of 2.5 s at most.
+### 4.4 设计好的静默
+- 一段近乎无声的开场（1-3 秒）"挣来"音乐：配乐床随第一个词进入，不在第 0 帧进入。
+- 呼吸空隙：每一幕的重击之前，配乐床压低 10-20 dB，历时 6-18 f。
+- 长影片里的一段骤停：在中段最私密的一拍之下，节拍停 5-10 秒，让收尾的那次 drop 落得狠。
+- 结尾：最后一记底鼓之前 0.4-0.7 秒的 drop-out，或音乐在至多 2.5 秒的组合字标之下硬停。
 
-### 4.5 Cut on motion
-Hard cuts land **while something moves**: on the fastest frame of an accelerating exit, never after a settle, and B
-enters already moving the same way. A cut after a dead stop reads as "next slide"; that includes the cut into the
-lockup, whose mark enters mid-move.
+### 4.5 剪在运动上
+硬切落在**有东西在动的时候**：一次加速离场最快的那一帧上，绝不在落定之后，而且 B 入场时已朝同一方向运动。死停之后的切读起来是"下一张幻灯片"；切进组合字标的那一刀也算：组合字标的标识在运动中途进入。
 
-### 4.6 Holds that are read
-A hold is never a still frame ([stay in motion](#stay-in-motion#stay-in-motion)): every element keeps a slow life after it settles (a
-creep of 0.5-1 % scale over 20 f, a drift of 0.5-2 px/f, a breathing light, a counter, a caret). Only the lockup's
-last moments may freeze, after it has crept (`check` leaves the last 1.5 s out of its stillness count).
+### 4.6 供阅读的停留
+停留绝不是静帧（[保持运动](#stay-in-motion#stay-in-motion)）：每个元素落定之后都保持一种缓慢的生命（20 f 内 0.5-1 % 的缩放蠕动、每帧 0.5-2 px 的漂移、一盏呼吸的灯、一个计数器、一个光标）。只有组合字标的最后时刻可以在蠕动之后冻结（`check` 把最后 1.5 秒排除在静止统计之外）。
 
-### Stay in motion
-A film that stops reads as a slideshow, and a move that starts or ends with a jerk reads as buggy. So:
-- **Nothing is ever fully still.** This is the one statement of the limits; every other page links here.
-  `frames.mjs check` fails a film with more than 15 fully still frames in a row (half a second at 30 fps) before its
-  last 1.5 s, or with more than 15 % of its frames fully still, and names still runs of 9-15 frames to look at.
-  Well-made films have about 7 % of their frames still. Fix a still stretch with an idle (`live`, a drift with a
-  direction, a slow push, a breath), never by a wiggle. A held beat (a read, a designed silence) keeps that idle.
-- **Nothing stops dead.** Every landing has a tail: it covers most of its distance in the first frames and settles over
-  12-20 more (an exponential approach), so its speed reaches zero gently, never in one frame.
-- **Exponential and logarithmic curves are the house way.** An entrance arrives fast and settles long (expo-out); a move
-  that starts from rest eases in and out; a zoom changes scale by a constant ratio per frame (`logScale`), never a
-  linear scale; when two moves follow each other, the second starts at the speed the first ends with, so the path has
-  no corner. Never a linear ramp, a value stepped in whole pixels, a one-frame pop, a camera snap. The stepped clock
-  ([two clocks](#5-two-clocks#5-two-clocks)) is for content that is digital by nature (a pixel mosaic, a spinner), never for
-  position, scale or the camera.
-- **Every exit is the next entrance.** A scene does not stop and then cut: its last move hands its speed and its
-  subject to the next scene ([joins](#joins#joins)).
-- **Judge motion on every frame,** never on a sheet: strips of consecutive frames, the join images and
-  `frames.mjs motion` (pops, dead stops, hard starts from rest, stepping, stillness). The curves and helpers are in
-  [motion/entrances.md, Smooth motion](/v2/motion-entrances#smooth-motion).
+### 保持运动
+一部停下来的影片读起来像幻灯片，一个带着抽动开始或结束的运动读起来像 bug。所以：
+- **没有任何东西是完全静止的**。这是关于限值的一句话；其他每一页都链接到这里。`frames.mjs check` 会判一部影片不通过：在它最后 1.5 秒之前出现连续超过 15 个完全静止的帧（30 fps 下的半秒），或有超过 15 % 的帧完全静止；它还会点名 9-15 帧的静止段供检查。做得好的影片大约有 7 % 的帧是静止的。修复一段静止要用闲置运动（`live`、一次带方向的漂移、一次慢推、一次呼吸），绝不用抖动。一个停留节拍（一次阅读、一段设计好的静默）保持那份闲置。
+- **没有任何东西戛然而止**。每一次落定都有余韵：它在头几帧里走过大部分距离，再花 12-20 帧安顿下来（一条指数逼近的曲线），速度温和地归零，绝不在一帧里归零。
+- **指数与对数曲线是本门的手法**。入场快速到达、久久安顿（expo-out）；从静止出发的运动两端缓入缓出；缩放按每帧恒定比率变化（`logScale`），绝不用线性缩放；两个运动相接时，第二个以第一个结束时的速度起步，路径上没有棱角。绝不用线性斜坡，绝不用按整数像素步进的数值，绝不用单帧突现，绝不用摄影机突跳。阶梯时钟（[两座时钟](#5-two-clocks#5-two-clocks)）只给天生数字的内容（像素马赛克、一个 spinner）用，绝不用于位置、缩放或摄影机。
+- **每一次离场都是下一次入场**。一个场景不先停下再切：它最后一次运动把速度与主体交给下一个场景（[接场](#joins#joins)）。
+- **逐帧评判运动**，绝不在一张印样上评判：连续帧条带、接场图和 `frames.mjs motion`（突现、死停、从静止的硬启动、阶梯感、静止）。曲线与辅助函数在 [motion/entrances.md 的平滑运动](/v2/motion-entrances#smooth-motion)里。
 
-**A result is held until it is read** (0.7-1.5 s, longer for a line by its reading time) with idle life, then it becomes
-the next object. What may not happen is a hold with nothing to read: an empty field waiting, a finished state that says
-nothing new, a camera parked on a frame already understood.
+**一个结果要停到被读懂为止**（0.7-1.5 秒，一行字按它的阅读时间更长），带着闲置的生命，然后它变成下一个物件。不可发生的是无可阅读的停留：一个空等着的输入框、一个不说新话的完成状态、一台停在早已看懂的画幅上的摄影机。
 
 ---
 
-## Action and escalation
+## 动作与递进
 
-### Clarity of action
-Every action shows before, during and after, so the viewer can tell what happened:
-- **Before (8-15 f):** the actor (pointer, finger, character, caret) and the target in one frame; the actor travels to it
-  on an arc; the camera may push toward the target.
-- **During (1-3 f contact, then 10-30 f of work):** one frame where the target visibly flips state (the button's colour,
-  the toggle, the check), then a working state that says what it does in words or a counter ("Reading 3,412
-  comments", plan lines; a percentage only when the number is the point).
-- **After (20-45 f):** the result appears where the action happened, large enough to read (UI text 30 px or more), held
-  until it is read, then it becomes the next scene's object. A press is answered by its target.
-- **Scrolls and lists** have a reader (a counter or a marker that says what the scroll is) and a stop with a reason (it
-  travels to the one row that matters and picks it out). No scroll without both.
+### 动作的清晰
+每个动作都展示之前、之中与之后，让观众看得懂发生了什么：
+- **之前**（8-15 f）：施动者（指针、手指、角色、光标）与目标同框；施动者沿一条弧线走向目标；摄影机可以朝目标推进。
+- **之中**（接触 1-3 f，然后 10-30 f 的工作）：一帧上目标可见地翻转状态（按钮的颜色、开关、勾选），然后一个用文字或计数器说明自己在做什么的工作状态（"正在读取 3,412 条评论"、计划行；只有数字本身是要点时才用百分比）。
+- **之后**（20-45 f）：结果出现在动作发生之处，大到能读（UI 文字 30 px 或更大），保持到被读完，然后它变成下一个场景的物件。一次按压得到目标的回应。
+- **滚动与清单**要有一个读数（说明这次滚动内容的计数器或标记）和一个有理由的停点（它走到那唯一重要的一行并把它挑出来）。两者缺一就不滚动。
 
-### Escalation: one, then more, then many
-- An opening shows one thing first, designed with care, alone, large, near and held 1.5-2 s; the second for 0.8-1 s;
-  then the cadence compresses (9, 7, 5, 4, 3, 3 f) while the camera pulls back, so the count grows without any single
-  frame losing its subject.
-- The run ends in a "many" frame that is dense on purpose (a wall, a pile, a reel), then gathers into one object (the
-  turn's word, the result, the mark).
-- One escalation an act; a film of 30 s or more has two (the problem and the product) or three.
+### 递进：一件，再多，然后众多
+- 开场先展示一件事，用心设计，独自、大、近，保持 1.5-2 秒；第二件 0.8-1 秒；然后节奏收紧（9、7、5、4、3、3 f），摄影机拉远，数量涨起来而任何单帧都不丢主体。
+- 这一跑收在一个刻意密集的"众多"画幅上（一堵墙、一堆、一段卷带），然后聚成一件物件（转折的词、结果、标识）。
+- 一幕一次递进；30 秒或更长的影片有两段（问题与产品）或三段。
+---
+
+## 5. 两座时钟
+
+动效手艺里最有用的想法之一：**数字之物步进，物理之物缓动**。
+
+- **平滑时钟**（每一帧）：摄影机、实拍素材、光、有质量的物件。用 `ease.out` / `ease.inOut`、弹簧缓动。
+- **阶梯时钟**（一拍二或一拍三）：像素、马赛克、细胞生长、体素、标识的步进组装、乱码字形、手柄、每帧转 45 度的 spinner、sprite（每张 2-3 f）、定格剪纸（每步 5 f = 6 fps）。
+
+把两者放进同一个镜头：一次平滑推进之下的一块步进马赛克，一次平滑缩放之下按 6 fps 步进的剪纸拼贴。这种反差正是让代码搭出的画面读起来像手工打造的原因。实现：步进元素按 `fe = Math.floor(frame / 2) * 2`（一拍二）或 `Math.floor(frame / 5) * 5`（6 fps）求值，摄影机按 `frame` 求值。
+
+品牌气质偏编辑或手作时，可以让**全部图形**一拍二（15 fps），只有照片与实拍素材逐帧运动。品牌是玻璃与光时，让一切逐帧运动，只留一个步进元素（坠落的像素、一个 spinner）作手作点缀。
 
 ---
 
-## 5. Two clocks
+## 6. 四个完整的示范结构
 
-One of the most useful ideas in motion craft: **digital things step, physical things ease.**
+帧数以 30 fps 计。手法名指 `motion/*.md` 里的配方。这些是十六个概念中四个（A：地图与俯冲，B：一句话，C：一件事，D：一件物件多个世界）的骨架：换进客户的产品、名词与世界；保留职责、比例与接场。
 
-- **Smooth clock (every frame):** the camera, footage, light, objects with mass. Eased with `ease.out` / `ease.inOut`, springs.
-- **Stepped clock (on twos or threes):** pixels, mosaics, cell growth, voxels, the mark assembling, scramble glyphs,
-  handles, a spinner rotating 45 deg per frame, sprites (2-3 f per cel), stop-motion paper (5 f per step = 6 fps).
+### A. 枢纽与俯冲（平台发布影片，60 秒，无旁白）
+最适合：有三根支柱的基础设施或平台产品。世界：方块网格、深色舞台、终端。
 
-Put both in one shot: a stepped mosaic under a smooth push, a paper collage on 6 fps steps under a smooth zoom. The
-contrast is what makes code-built imagery read as crafted. Implementation: evaluate the stepped elements on
-`fe = Math.floor(frame / 2) * 2` (on twos) or `Math.floor(frame / 5) * 5` (6 fps), and the camera on `frame`.
-
-When the brand is editorial or handmade, you may run **all graphics** on twos (15 fps) and keep only photos/footage on
-every frame. When the brand is glass and light, run everything on ones and keep a single stepped element (falling pixels,
-a spinner) as a hand-made accent.
-
----
-
-## 6. Four worked structures
-
-Frames are at 30 fps. Device names refer to recipes in `motion/*.md`. These are skeletons for four of the concepts
-(A: map and dive, B: one sentence, C: one task, D: one object, many worlds): swap in the client's product, nouns and
-world; keep the jobs, the proportions and the joins.
-
-### A. Hub and dive (platform launch, 60 s, no voice-over)
-Best for: an infrastructure or platform product with three pillars. Worlds: block grid, dark stage, terminal.
-
-| # | f | Beat | Job | Device |
+| # | f | 节拍 | 职责 | 手法 |
 |---|---|---|---|---|
-| 1 | 0-45 | a seed device (the mark, a cell, a line) assembles on the stepped clock in near silence | hook | stepped assembly |
-| 2 | 45-90 | the device grows into the film's world; the camera dives into one part of it | hook -> problem | zoom-through |
-| 3 | 90-200 | the problem in 2-3 short lines set on a surface; each line larger; music enters on the first word | problem | type on a surface |
-| 4 | 200-300 | the problem multiplies (tools, costs, requests fan out), cadence quickening, the camera pulling back | problem | momentum entry, accelerating cadence |
-| 5 | 300-360 | **held**: one unresolved line or an empty state; a footnote chip types beside it | pivot | the hold |
-| 6 | 360-480 | 2-3 questions on one object seen at three distances, hard cuts on beats | problem | framing escalation |
-| 7 | 480-600 | breath gap; the product object arrives on the biggest hit; its name resolves | reveal | stepped grow, decode |
-| 8 | 600-700 | one-line claim; the three pillars appear along a camera move | feature map | pan reveal |
-| 9 | 700-760 | the story moves from the problem to the platform: a dive into the first pillar covers the frame | transition | dive |
-| 10 | 760-860 | **the hub**: three objects with labels, drifting | map | hub |
-| 11 | 860-1250 | dive into object 1: its interior is the chapter; real UI, flat and large, with state changes | feature 1 | hub dive |
-| 12 | 1250-1500 | snap back to the hub; dive into object 2 | feature 2 | snap zoom-out, hub dive |
-| 13 | 1500-1780 | object 3 in macro; live events stream into it | feature 3, proof | push into macro |
-| 14 | 1780-1880 | the hub reassembles; the product connects to all three; they fly to the frame edges | climax | fly to edges |
-| 15 | 1880-1940 | lockup framed by the flattened objects | lockup | cut-on letters |
-| 16 | 1940-2040 | the opening device returns as the end transition; URL decodes; music decays to silence | CTA, bookend | rhyme |
+| 1 | 0-45 | 一粒种子手法（标识、一个细胞、一条线）在近乎寂静中以阶梯时钟组装 | 钩子 | 步进组装 |
+| 2 | 45-90 | 手法长成影片的世界；摄影机扎进它的一部分 | 钩子 -> 问题 | 穿屏缩放 |
+| 3 | 90-200 | 问题写成 2-3 行短句，落在一个表面上；一行比一行大；音乐随第一个词进入 | 问题 | 印在面上的文字 |
+| 4 | 200-300 | 问题成倍增加（工具、成本、请求呈扇面铺开），节奏加快，摄影机拉远 | 问题 | 惯性入场，加速节奏 |
+| 5 | 300-360 | **悬住**：一句没有着落的话或一个空状态；旁边一枚脚注芯片敲出来 | 蓄势 | 停留 |
+| 6 | 360-480 | 一件物件上从三个距离看到的 2-3 个问题，踩着节拍硬切 | 问题 | 取景递进 |
+| 7 | 480-600 | 呼吸空隙；产品物件随最大的一记重击到来；它的名字解码显形 | 揭晓 | 步进长大，解码 |
+| 8 | 600-700 | 一行宣言；三根支柱沿一次镜头运动出现 | 功能地图 | 横移揭晓 |
+| 9 | 700-760 | 故事从问题移到平台：扎进第一根支柱的一记俯冲盖住画幅 | 转场 | 俯冲 |
+| 10 | 760-860 | **枢纽**：三件带标签的物件，缓缓漂移 | 地图 | 枢纽 |
+| 11 | 860-1250 | 扎进物件 1：它的内部就是章节；真实 UI，扁平而大，带状态变化 | 功能 1 | 枢纽俯冲 |
+| 12 | 1250-1500 | 瞬时拉远回枢纽；扎进物件 2 | 功能 2 | 瞬时拉远，枢纽俯冲 |
+| 13 | 1500-1780 | 物件 3 的微距；实时事件流入它 | 功能 3、证据 | 推进到微距 |
+| 14 | 1780-1880 | 枢纽重新组装；产品接上全部三件；它们飞向画幅边缘 | 高潮 | 飞向边缘 |
+| 15 | 1880-1940 | 被压平的物件围出的组合字标 | 组合字标 | 逐字母切上 |
+| 16 | 1940-2040 | 开场的手法回来充当收尾转场；URL 解码；音乐消散至寂静 | 行动号召、首尾呼应 | 押韵 |
 
-### B. Sentence relay (consumer spot, 15 s)
-Best for: a product whose content is pictures, places or people. Worlds: ink on white, editorial paper.
+### B. 句子接力（消费级广告片，15 秒）
+最适合：内容是画面、地点或人的产品。世界：白纸上的墨迹、编辑风格的纸张。
 
-| # | f | Beat | Job | Device |
+| # | f | 节拍 | 职责 | 手法 |
 |---|---|---|---|---|
-| 1 | 0-30 | a short question builds word by word; each word arrives hot and cools; the line re-centres | hook | born tint, re-centre |
-| 2 | 30-38 | the words drift apart, making room in the middle | hook | make-room exit |
-| 3 | 38-75 | cut: the sentence continues, but its key noun is now a picture; more pictures multiply from it | the product appears inside the sentence | word becomes picture, deck |
-| 4 | 75-120 | a full-bleed plate breathes out; the mark arrives mid-motion and settles | brand moment | carried entry |
-| 5 | 120-200 | the scale claim: a layout passes through the frame and leaves accelerating | feature: scale | direction carry |
-| 6 | 200-270 | the variety claim: a stream of content decelerates, cruises, then accelerates into streaks | feature: variety | speed carry |
-| 7 | 270-360 | a calm plate; three 2-word benefits, one per second | benefit | counter-zoom phrase |
-| 8 | 360-450 | lockup; it keeps growing ~5 % to the last frame | lockup | creep |
+| 1 | 0-30 | 一个短问题逐词建成；每个词带着热度到来并冷却；整行重新居中 | 钩子 | 诞生色调，重新居中 |
+| 2 | 30-38 | 词彼此漂开，在中间腾出地方 | 钩子 | 腾位离场 |
+| 3 | 38-75 | 切：句子继续，但它的关键名词变成了一幅画面；更多画面从它成倍涌出 | 产品出现在句子之内 | 词变成画面，卡组 |
+| 4 | 75-120 | 一块满出血的版面呼出一口气；标识在运动中途到来并落定 | 品牌时刻 | 被携带的入场 |
+| 5 | 120-200 | 规模宣言：一个版面穿过画幅，加速离开 | 功能：规模 | 方向携带 |
+| 6 | 200-270 | 多样性宣言：一股内容流减速、巡航，然后加速成流光 | 功能：多样性 | 速度携带 |
+| 7 | 270-360 | 一块安静的版面；三句两词的好处，一秒一句 | 好处 | 反向缩放缓句 |
+| 8 | 360-450 | 组合字标；它到最后一帧仍以约 5 % 继续长大 | 组合字标 | 蠕动 |
 
-### C. UI chain (feature launch, 45 s, with voice-over)
-Best for: an AI product with a real flow: input, processing, result, action. Worlds: product colour / dark stage / white.
+### C. UI 链（功能发布影片，45 秒，带旁白）
+最适合：有真实流程的 AI 产品：输入、处理、结果、动作。世界：产品色 / 深色舞台 / 白。
 
-| # | f | Beat | Job | Device |
+| # | f | 节拍 | 职责 | 手法 |
 |---|---|---|---|---|
-| 1 | 0-16 | a 2-3 word title snaps to full size on one frame | hook | cut inside text |
-| 2 | 16-47 | the user's starting thing, big and in perspective, rises; pulls back accelerating | setup | perspective rise, carried cut |
-| 3 | 47-150 | the same thing, flat and smaller, rewrites itself into the product; checklist rows tick | reveal | one container many identities, punch-in |
-| 4 | 136-182 | proof stacks up under it | proof | depth ladder |
-| 5 | 182-217 | a panel wipes up carrying the claim | claim | carrier wipe |
-| 6 | 217-320 | input: a value typed with a human cadence; a press | how 1 | realistic typing, press |
-| 7 | 320-450 | processing: results materialise in the brand tint; a counter climbs by cuts | how 2 | develop, cut counter |
-| 8 | 450-490 | the important item becomes the next beat's object | insight | highlight-to-object |
-| 9 | 490-560 | options; one is chosen; it collapses into the progress element | decision | select-focus-collapse |
-| 10 | 560-790 | the result builds; a list accelerates | creation | accelerating cadence |
-| 11 | 790-1000 | the result goes live; a confirmation becomes the next action | features | bloom-morph |
-| 12 | 1000-1300 | more proof; the product proposes the next step on its own | proof, climax | notification expand |
-| 13 | 1300-1440 | tagline in giant type, one key word recoloured | tagline | giant type, colour wave |
-| 14 | 1440-1477 | the tagline's last word travels into the wordmark | lockup | closing line becomes the mark |
+| 1 | 0-16 | 一行 2-3 个词的标题在一帧内跳到全尺寸 | 钩子 | 文字内切 |
+| 2 | 16-47 | 用户的起点之物，大而带透视，升起；加速拉远 | 铺垫 | 透视升起，承接剪辑点 |
+| 3 | 47-150 | 同一之物，扁平而小，重写成产品；清单行逐一打勾 | 揭晓 | 一容器多身份，急推 |
+| 4 | 136-182 | 证据在它之下堆叠 | 证据 | 纵深阶梯 |
+| 5 | 182-217 | 一块面板向上擦除，携着宣言 | 宣言 | 承载擦除 |
+| 6 | 217-320 | 输入：一个值以人的节奏敲出；一次按压 | 做法 1 | 逼真敲字，按压 |
+| 7 | 320-450 | 处理：结果以品牌色调显形；计数器随剪辑攀升 | 做法 2 | 显影，剪辑计数器 |
+| 8 | 450-490 | 要紧的那条变成下一拍的物件 | 洞见 | 高亮变物件 |
+| 9 | 490-560 | 选项；选中一个；它塌缩成进度元素 | 抉择 | 选择-聚焦-塌缩 |
+| 10 | 560-790 | 结果建成；一份清单加速 | 造物 | 加速节奏 |
+| 11 | 790-1000 | 结果上线；一条确认变成下一个动作 | 功能 | 绽开变形 |
+| 12 | 1000-1300 | 更多证据；产品自己提出下一步 | 证据、高潮 | 通知展开 |
+| 13 | 1300-1440 | 巨字标语，一个关键词重新着色 | 标语 | 巨字，颜色波浪 |
+| 14 | 1440-1477 | 标语的最后一个词走进字标 | 组合字标 | 收束一行变成标识 |
 
-### D. Hero relay (brand or agent film, 35-45 s, very few cuts)
-Best for: a personal, creative or calm product. Worlds: soft air, dark stage with glass.
+### D. 主角接力（品牌或智能体影片，35-45 秒，剪辑极少）
+最适合：个人的、有创意的或安静的产品。世界：柔软空气、带玻璃的深色舞台。
 
-| # | f | Beat | Job | Device |
+| # | f | 节拍 | 职责 | 手法 |
 |---|---|---|---|---|
-| 1 | 0-55 | the category line in cut-on words; it re-lays out to two lines | hook | cut-on stack |
-| 2 | 55-120 | the camera moves; a foreground occluder passes; the world changes behind it | world | occluder wipe |
-| 3 | 120-200 | the product metaphor as an object with satellites; orbit; focus by depth | metaphor | orbit |
-| 4 | 200-280 | the hero shape is born and becomes the anchor of the interface | pivot | object hand-off |
-| 5 | 280-560 | the core interaction: ask, think, answer | feature | thinking-to-answer morph |
-| 6 | 560-700 | push into the input; the cursor lands; typing with a following camera | interaction | zoom-through, caret follow |
-| 7 | 700-860 | the action: the pressed control becomes the window for the payoff | action -> payoff | button-to-window |
-| 8 | 860-1060 | the window returns to the interface; result; an iris opens under the UI onto the world | proof | iris under UI |
-| 9 | 1060-1160 | the brand promise flies through the lens and settles | promise | type fly-through |
-| 10 | 1160-1260 | the mark draws on during its own entrance, settles, keeps shrinking | lockup | trim-path draw |
+| 1 | 0-55 | 类别一行逐词切上；重排成两行 | 钩子 | 切上叠行 |
+| 2 | 55-120 | 摄影机移动；一件前景遮挡物掠过；世界在它身后改变 | 世界 | 遮挡物擦除 |
+| 3 | 120-200 | 产品隐喻作为一件带卫星的物件；环绕；按纵深对焦 | 隐喻 | 环绕 |
+| 4 | 200-280 | 主角形状诞生，成为界面的锚点 | 蓄势 | 物件交接 |
+| 5 | 280-560 | 核心交互：提问、思考、回答 | 功能 | 思考变回答的变形 |
+| 6 | 560-700 | 推进输入框；指针落下；摄影机跟随的敲字 | 交互 | 穿屏缩放，光标跟随 |
+| 7 | 700-860 | 动作：被按的控件变成回报的窗口 | 动作 -> 回报 | 按钮变窗口 |
+| 8 | 860-1060 | 窗口回到界面；结果；UI 之下一道光圈开向世界 | 证据 | UI 之下的光圈 |
+| 9 | 1060-1160 | 品牌承诺穿过镜头飞来并落定 | 承诺 | 文字穿行 |
+| 10 | 1160-1260 | 标识在它自己的入场中被描画成形，落定，继续缩小 | 组合字标 | trim-path 描画 |
 
-A verb-ladder film (concept 12) runs: a fast list hook (one word per full-bleed still, 12-18 f each), promise, name,
-3-4 imperative verbs on one invented artefact, a light human beat, the artefact out in the world, lockup. The explainer's
-order is in [formats.md](/v2/formats#explainer).
+动词阶梯影片（概念 12）这样跑：一个快速清单钩子（每个满出血静帧一个词，各 12-18 f）、承诺、名字、在一件虚构产物上的 3-4 个祈使动词、一个轻盈的人味节拍、产物走进世界、组合字标。说明影片的次序在 [formats.md](/v2/formats#explainer) 里。
 
-### Update film
+### 更新片
 
-"Version N is out" for people who already use the product: 8-20 s, one beat per change (2-4 changes), no problem act.
+给已经在用产品的人看"版本 N 发布了"：8-20 秒，每个变化一拍（2-4 个变化），没有问题一幕。
 
-| Beat | Frames (30 fps) | What it does |
+| 节拍 | 帧数（30 fps） | 它做什么 |
 |---|---|---|
-| version mark | 0-36 | the product's mark or name with the version number arriving as an event (an odometer to the new number, the old number pushed out by the new one, a badge stamped on) |
-| change 1..n | 60-110 each | one change = one action and its visible result on the real UI: the toggle flips and the thing happens, the list sorts itself, the report draws. A 2-4 word line names it (cut-on or rise), beside or above the UI, never over it |
-| hand-offs | inside each change | the result of one change is the start of the next (the synced transaction is the receipt that gets sorted, the sorted receipts become the report's bars) |
-| ending | 45-75 | mark, version, one line ("Update now" or what it unlocks), the URL or store badge; or the product left working with the name small |
+| 版本标识 | 0-36 | 产品的标识或名字，版本号作为一个事件到来（滚到新数字的里程表、被新数字推出去的旧数字、盖上来的一枚徽章） |
+| 变化 1..n | 各 60-110 | 一个变化 = 真实 UI 上的一次动作及其可见结果：开关翻开、事情发生，清单自己排好序，报告画出来。一行 2-4 个词给它命名（逐词切上或升起），放在 UI 旁边或上方，绝不压在 UI 上 |
+| 交接 | 在每个变化之内 | 一个变化的结果是下一个变化的起点（同步好的交易就是要被排序的收据，排好序的收据变成报告的柱条） |
+| 结尾 | 45-75 | 标识、版本、一行字（"立即更新"或它解锁了什么）、URL 或商店徽章；或让产品继续工作、名字缩小收尾 |
 
-Rules: show the change, not a feature list; the UI is shown as one calm component at a time (camera at 1.2-1.6x on it);
-no intro longer than 1.2 s; the version number is the only number that animates for its own sake. Full spec:
-[formats.md](/v2/formats#feature-update).
+规则：展示变化，不是功能清单；UI 一次只以一个安静的组件出现（摄影机在它上面 1.2-1.6 倍）；没有超过 1.2 秒的开场；版本号是唯一一个为动画而动画的数字。完整规格：[formats.md](/v2/formats#feature-update)。
 
 ---
 
-## Compositions
+## 构图
 
-Tag every row of `BEATS.md` with one of these. No two adjacent rows share a composition and a film uses at least four.
-In films of 15 s or more one row also carries the tag `spectacle` (the shot that could never be a slide, 1.5-2.5 s,
-chosen from the [spectacle menu](#spectacle#spectacle); in a continuous concept, the concept itself). In the one-task, number and
-one-artefact concepts and in updates, one row carries `output-big` (the product's result in macro or as giant type, key
-words 120 px or more; a number is one option, a word, a picture or a state can be the giant output too).
+给 `BEATS.md` 的每一行打上下列标签之一。相邻两行不得共用同一个构图，一部影片至少用四种。15 秒或更长的影片里，有一行还要带上 `spectacle` 标签（那个永远不可能是幻灯片的镜头，1.5-2.5 秒，从[奇观菜单](#spectacle#spectacle)里挑；在连续概念里，就是概念本身）。在一件事、数字与一件产物概念以及更新片里，有一行带 `output-big`（产品的结果以微距或巨字出现，关键词 120 px 或更大；数字是一种选项，一个词、一幅画面或一个状态也可以是那个巨大的产出）。
 
-A film may follow one artefact through several real places and steps when the story needs it (the sketch becomes the
-card, the code, the merged request); it never shows two unrelated demos. Lengths by format are in section 1.
+故事需要时，影片可以让一件产物穿过几个真实场所与步骤（草图变成卡片、代码、被合并的请求）；它绝不展示两个互不相关的演示。各格式的长度见第 1 节。
 
-Every film has one scale jump (a giant word cut small, a dive, a pull-back), and every film that shows UI has a macro
-moment; neither has to open the film. A series rotates its compositions: three features, three metrics, two hosts,
-each in a different composition (macro, giant type, split, surface), never the same layout three times with the label
-swapped. The `output-big` row lands the result before or instead of at UI size (`<Output>` lands the words giant, then
-carries them into the UI). Explaining is one claim a shot, set on or along the object, never a column of text beside it.
+每部影片都有一次尺度跳变（一个巨词切成小词、一次俯冲、一次拉远），每部展示 UI 的影片都有一个微距时刻；两者都不必开场就出现。系列片轮换它的构图：三个功能、三个指标、两位主持人，各用一个不同的构图（微距、巨字、分屏、表面），绝不用同一个版式只换标签地来三次。`output-big` 一行在 UI 尺寸之前或代替 UI 尺寸把结果落下（`<Output>` 让词以巨字落下，再把它们带进 UI）。讲解是一个镜头一句宣言，落在物件上或沿物件排布，绝不是它旁边的一列文字。
 
-### One thing at a time
+### 一次一件事
 
-A viewer reads one thing at a time; a frame full of small information reads as noise, however well made.
-- **A shot has one subject and one thing to read.** Everything else is ground, light or depth, quiet and unreadable on
-  purpose, never a second message.
-- **Interface is shown one component at a time,** large enough to read on a phone (UI text 30 px or more on a 1920
-  frame, 40 px or more on a 1080-wide one, after the camera's zoom), built in steps (the frame, then the row that matters,
-  then its state), never a whole dense screen of small text at once. Its context (a title bar, a status bar) may be
-  there, quiet and partly off frame; the component carries the detail.
-- **A number or a claim gets its own shot,** not a corner of a busy one.
-- **The world is designed in code:** grounds, the product's surfaces, objects, type and light. A photograph appears
-  only by the bar in [imagery](/v2/motion-imagery#house-rules); a frame without one is not "plain" when its ground, light
-  and object are designed. A statement alone on its ground is fine when the ground is designed and moving.
+观众一次只读一件事；一幅塞满小信息的画幅，做得再好也读作噪声。
+- **一个镜头有一个主体、一件要读的东西**。其余一切都是底面、光或纵深，刻意安静且读不清，绝不是第二条信息。
+- **界面一次只展示一个组件**，大到在手机上也读得清（1920 画幅上 UI 文字 30 px 或更大，1080 宽的画幅上 40 px 或更大，按摄影机缩放之后计），分步骤搭建（先是画幅，然后要紧的那一行，然后它的状态），绝不同时铺开一整屏密密的小字。它的语境（标题栏、状态栏）可以在场，安静且部分出画；细节由那个组件承载。
+- **一个数字或一句宣言独占一个镜头**，而不是热闹镜头里的一角。
+- **世界用代码设计**：底面、产品的表面、物件、文字与光。照片只有过了 [imagery](/v2/motion-imagery#house-rules) 的门槛才出现；一幅没有照片的画幅，只要它的底面、光与物件是被设计过的，就不是"素"。一句陈述独自待在它的底面上没问题，只要底面是被设计过的且在运动。
 
-### The tags
+### 标签
 
-| Tag | What is in the frame | Typical use |
+| 标签 | 画幅里有什么 | 典型用途 |
 |---|---|---|
-| `full-ui` | the product's UI as one component, large, camera 1.2-1.6x; one edge may leave the frame while the camera follows it | the core action |
-| `macro` | one detail at 3-6x: a caret, a button, a number, a row | the moment of the action |
-| `giant-type` | 1-3 words at 20-40 % of the frame height, alone; only a lone word of 280 px or more may crop, on one side | promise, claim, the result of a turn already shown |
-| `type-on-surface` | words laid on an object or plane in perspective (a block's face, a floor, a card) | hooks, chapter titles |
-| `ground` | one object or picture fills the frame, by any carrier (older beat sheets call it `flood`) | a join between places |
-| `statement` | a line that must land: alone on a flat ground, over a calm area of a picture, or beside its object | a claim that answers what was just shown (the turn itself is an event, [story](#story#story)) |
-| `split` | two grounds or two states side by side (before / after, input / output) | proof, comparison |
-| `quantity` | many of a thing (twenty documents, a hundred runs), by any spectacle in the menu (older beat sheets call it `wall`) | "all of it", scale |
-| `panels` | a gutterless grid of 2-4 panels, each on its own clock (`motion/camera.md` 6.6) | the product doing several things at once |
-| `object` | one hero object large, lit, turning (a device, a mark, a glass solid, a block) | reveal, climax |
-| `surface` | the product's artefact landing inside another product (a message in a chat, a row in a tracker) | integrations |
-| `stack` | a depth ladder or pile, tilted, nothing set over it | the problem (too much), history |
-| `picture` | a photograph the user supplied or the product's own picture content, by the bar in [imagery](/v2/motion-imagery#house-rules) | the content the product acts on, the user's own world |
+| `full-ui` | 产品的 UI 作为一个组件，大，摄影机 1.2-1.6 倍；摄影机跟随它时一条边可以出画 | 核心动作 |
+| `macro` | 3-6 倍的一处细节：一个光标、一个按钮、一个数字、一行 | 动作发生的时刻 |
+| `giant-type` | 1-3 个词，占画幅高度的 20-40 %，独自；只有 280 px 或更大的孤词可以在一侧被裁切 | 承诺、宣言、已展示过的转折结果 |
+| `type-on-surface` | 以透视印在物件或平面上的词（一块方块的表面、一片地板、一张卡片） | 钩子、章节标题 |
+| `ground` | 一件物件或一幅画面充满画幅，用任何载体（更早的节拍表叫它 `flood`） | 地点之间的接场 |
+| `statement` | 必须落下的一句话：独自在平坦底面上、压在一幅画面的安静区域上、或在它的物件旁边 | 回答刚刚展示之物的宣言（转折本身是一个事件，[故事](#story#story)） |
+| `split` | 两个底面或两个状态并排（之前 / 之后，输入 / 输出） | 证据、对比 |
+| `quantity` | 一件事的众多（二十份文档、一百次运行），用菜单里任何奇观（更早的节拍表叫它 `wall`） | "全部"、规模 |
+| `panels` | 一块无间距的 2-4 格网格，每格按自己的时钟走（`motion/camera.md` 6.6） | 产品同时做几件事 |
+| `object` | 一件主角物件，大、受光、转动（一台设备、一个标识、一块玻璃实体、一个方块） | 揭晓、高潮 |
+| `surface` | 产品的产物落进另一个产品（聊天里的一条消息、跟踪器里的一行） | 集成 |
+| `stack` | 一座纵深阶梯或一堆，倾斜，上面不压任何东西 | 问题（太多）、历史 |
+| `picture` | 用户提供的照片或产品自己的图片内容，按 [imagery](/v2/motion-imagery#house-rules) 的门槛 | 产品所作用的内容、用户自己的世界 |
 
-"Caption + centred card" on every row is the template look. If rows read like that, make the card the frame
-(`full-ui`), push in on its detail (`macro`) or put the caption on the ground itself (`statement`), never on a plate.
+每一行都是"说明文字 + 居中卡片"就是模板脸。如果各行读起来都像那样，就让卡片成为画幅（`full-ui`）、扎进它的细节（`macro`），或把说明放在底面本身上（`statement`），绝不放在底板上。
 
 ---
 
-## Devices
+## 手法（Devices）
 
-Films that look alike share their concept and their devices, not their content. After the story and the concept line
-of `BEATS.md`, write a **Devices** block: one line for each slot your concept has, each picked from the library first
-([library.md](/v2/library)) and the menus below, by what the story needs, not by habit and not by what the examples or
-the worked films did. The slots follow the concept:
+长得像的影片共享的是概念与手法，不是内容。在 `BEATS.md` 的故事与概念行之后，写一个 **Devices** 板块：概念里的每个槽位一行，每一项先从[素材库](/v2/library)与下面的菜单里按故事所需来挑，不按习惯，也不按示例或成品影片做过什么。槽位跟随概念：
 
-| Concept family | Slots |
+| 概念家族 | 槽位 |
 |---|---|
-| launch-shaped (one task, the number, before and after, map and dive, one artefact, a conversation, a day) | signature, opening, text arrivals, type treatment, joins, spectacle (15 s or more), output-big where required, integrations, ending |
-| continuous (the shape that becomes everything, built from a point, one unbroken camera, one object through many worlds) | signature (the primitive or object), stages or stops, text arrivals, type treatment, the light changes on one ground, ending |
-| type-led (one sentence, the case, manifesto) | the sentence, text arrivals, type treatment, joins, the picture inside the line, ending |
-| loops and montage (four clocks, montage on the beat) | signature, cells or scenes, relays between them, text arrivals, ending (none for a loop) |
+| 发布片式（一件事、数字、前后对比、地图与俯冲、一件产物、一场对话、一天） | 签名手法、开场、文字入场、文字处理、接场、奇观（15 秒或更长）、需要的 output-big、集成、结尾 |
+| 连续型（一个形状变成一切、从一个点建起、一镜到底、一件物件穿过多个世界） | 签名手法（那个原语或物件）、阶段或停点、文字入场、文字处理、同一底面上的光变、结尾 |
+| 以文字为主导（一句话、论辩、信念宣言） | 那句话、文字入场、文字处理、接场、行内嵌画面、结尾 |
+| 循环与蒙太奇（四格时钟、踩在节拍上的蒙太奇） | 签名手法、格子或场景、它们之间的接力、文字入场、结尾（循环片没有） |
 
-Three short examples for three invented products and three concepts; they share no device with each other, to show
-the range, not a pick:
+三个写在三件虚构产品与三个概念上的简短示例；它们彼此不共享任何手法，展示的是跨度，不是推荐：
 
 ```
 Concept: the number, because the brief's one fact is a match to the cent; rejected: one task, before and after
@@ -687,175 +492,109 @@ Devices (Keepsake, an app that restores old family photos; the claim: any photo,
 - lockup: the mark over the last restored photo
 ```
 
-Rules for the block:
-- **One family of moves, varied each time it recurs.** No move repeats identically, and none appears more than twice
-  in a film; a move and its own return (a dive and the snap back out) count as one. The signature is the film's one
-  visual idea (step 4 of the skill), an object or motif taken from the story or its world ([worlds.md](/v2/worlds)),
-  that returns 3-8 times (the hook, a few joins, the output or the lockup), each time by a different move. Type
-  arrivals count as moves: no line arrival (a word cut-on, a rise, one library type piece) is used more than twice, and
-  the claim arrives differently from the statements (`frames.mjs check` names a type or turn piece placed more than
-  twice, and a `<Words arrive>` repeated on more than two lines).
-- **Budget:** one colour flood at most; a wall only when the claim is literally a quantity; two odometers at most.
-- **Strong moves often** (below).
+板块的规则：
+- **一族动作，每次重现都有变化**。没有任何动作一模一样地重复，也没有哪个在一部影片里出现超过两次；一个动作与它自己的回归（一次俯冲与弹出去的拉远）算一次。签名手法是影片唯一的视觉想法（技能的第 4 步），一件取自故事或其世界的物件或母题（[worlds.md](/v2/worlds)），回归 3-8 次（钩子、几处接场、产出或组合字标），每次用不同的动作。文字入场也算动作：任何一行文字入场（逐词切上、一次升起、一件素材库文字组件）用得不超过两次，宣言到来的方式与诸陈述不同（`frames.mjs check` 会点名被用了超过两次的文字或转场组件，以及在超过两行上重复的 `<Words arrive>`）。
+- **预算**：至多一次颜色泛滥；只有当宣言字面上就是一个数量时才用墙；里程表至多两个。
+- **高密度动作**（见下）。
 
-### Strong moves often
+### 高密度动作
 
-A film is carried by designed moves, and a film of plain rises and fades reads as cheap however clean it is. A designed
-move is one a slide could never do: the camera travelling through the product, an object that becomes the next scene,
-type that builds and transforms, a 3D turn, a library showpiece ([pick by job](/v2/library#pick-by-job)).
-- **One every 3-4 s at least:** a 15 s film carries four or more, a 30 s film eight, a 45 s film twelve; list them in
-  the Devices block with the frame each starts on. Joins count when they are designed moves.
-- **Linked:** each one ends where the next begins (its object, its direction, its speed), so the film reads as one
-  continuous piece, never a set of tricks.
-- **Plain rises and fades of text are the exception,** at most two lines a film; the library's showpieces are the
-  default vocabulary.
-- **Varied:** no entrance (a type piece, a turn, a `<Words arrive>`) is used more than twice in a film.
-- **Polished, not rushed:** a strong move half done is worse than a plain one. Each gets the motion pass
-  ([taste.md](/v2/taste#the-motion-pass)) until every frame of it is smooth.
-- **Joins by class.** Name each join's class ([joins](#joins#joins)); at least two are built from the scene's own objects (its
-  cells, its words, its shape), and the [join test](#the-join-test#the-join-test) passes.
-- **Not the default chain.** The worked films lean on a flood, a three-host relay, a wall pulled back from and a mark
-  gathered out of it. Use one of those only when the story calls for it, never most of them in one film, never in that
-  order.
-- **Not the examples either.** Never copy an example's sequence. Compare the finished block with each example block and
-  worked film; when more than two slots match one of them, re-pick the slots the story cares least about.
-- **Pick by the story, with a reason.** Write one reason next to each pick
-  (`- joins: ... (the receipt is what she is watching, so it stays)`).
+一部影片由设计过的动作承载，一部只有平淡升起与淡出的影片，再干净也读起来廉价。设计过的动作是幻灯片永远做不到的动作：摄影机穿过产品、一件物件变成下一个场景、文字搭建并变形、一次 3D 转场、一件素材库招牌组件（[按用途挑选](/v2/library#pick-by-job)）。
+- **每 3-4 秒至少一个**：15 秒的影片有四个或更多，30 秒八个，45 秒十二个；在 Devices 板块里列出它们，写明各自从哪一帧开始。设计过的接场也算在内。
+- **互相咬合**：每个动作结束在下一个开始的地方（它的物件、方向、速度），影片读起来是一整块连续的作品，不是一堆花招。
+- **平淡的文字升起与淡出是例外**，一部影片至多两行；素材库的招牌组件是默认词汇。
+- **有变化**：没有任何入场（一件文字组件、一次转场、一个 `<Words arrive>`）在一部影片里用超过两次。
+- **打磨到位，不是赶工**：一个半成品的高密度动作比一个平淡的更糟。每个动作都过一遍[运动打磨](/v2/taste#the-motion-pass)，直到它的每一帧都平滑。
+- **按类别接场**。写出每个接场的类别（[接场](#joins#joins)）；至少两个由场景自己的物件构成（它的格子、它的词、它的形状），并且[接场测试](#the-join-test#the-join-test)通过。
+- **不走默认链**。成品影片倚赖的是：一次泛滥、一场三宿主接力、一堵被拉远的墙、以及从墙里聚出的标识。只有故事需要时才用其中之一，绝不在一部影片里用掉大多数，绝不按那个次序。
+- **也别抄示例**。绝不照抄示例的序列。把写好的板块与每个示例板块及成品影片对照；有超过两个槽位与其中之一吻合时，重挑故事最不在乎的那几个槽位。
+- **按故事挑，并写理由**。每个挑选旁边写一条理由（`- joins: ...（收据正是她在看的东西，所以它留下来）`）。
 
-### Type treatment
+### 文字处理
 
-One per film, repeated on its statements from the hook to the claim ([type.md](/v2/type#8-few-words-built)): a light
-sweep through the line, a heat glow that cools, a decode, a word swap in place, type set on a surface, a picture inside
-the line, or the born tint. Take it from the product's object or world (a kiln's heat, a scanner's light, a receipt's
-paper). The born tint is one option, not the default.
+每部影片一种，从钩子到宣言在它的各句陈述上反复出现（[type.md](/v2/type#8-few-words-built)）：一道掠过整行的光、一段冷却的热光、一次解码、一次原位换词、印在面上的文字、行内嵌画面，或诞生色调。从产品的物件或世界取材（一座窑炉的热、一台扫描仪的光、一张收据的纸）。诞生色调是选项之一，不是默认。
 
-### Openings
+### 开场
 
-Frame 0 is never empty and already moving; the story decides what is there (the hero, the cost already visible, the
-story's object, the first words, the mark in a sting). The opening shows one thing first, designed with care and held
-long enough to read, then a second, then more ([escalation](#action-and-escalation#action-and-escalation)). Pick one:
-- **The hero and the cost:** the person or object we follow with the cost already visible (a phone at 18:40 with 63
-  unread, a bin lid's tally, a queue counter), in the product's UI or a designed object; a photograph only by the bar in
-  [imagery](/v2/motion-imagery#house-rules), never a stock picture with a card laid on it.
-- **Macro pull-back:** one detail at 3-6x pulls back in log space to the whole product (`motion/camera.md` 5.5). Only when
-  that detail is the story.
-- **Cut-on stack:** the category line in cut-on words, re-laid out to two lines (`motion/text.md` 1.1).
-- **Hot question:** a short question builds word by word in born tint and re-centres (`motion/text.md` 1.2, 2.1).
-- **Fast list hook:** one word per full-bleed still, 12-18 f each, hard cuts on hits (`motion/imagery.md` 8.1).
-- **Drop-in:** the product's object falls into frame and lands with weight (`motion/turns.md` 5.1, `motion/camera.md` 7.3).
-- **Four clocks:** panels of the product working, each on its own loop (`motion/camera.md` 6.6).
-- **Giant cropped word:** one word at 40-60 % of the frame height pans through (`motion/text.md` 8.2).
-- **Point to object:** a dot is born and becomes the first object (`motion/entrances.md` 1.3, `motion/turns.md` 5.8).
-- **Blueprint:** the product's UI draws on as construction lines and fills (`motion/entrances.md` 1.9).
+第 0 帧绝不空白，而且已经在运动；那里有什么由故事决定（主角、已经可见的代价、故事的物件、头几个词、快闪里的标识）。开场先展示一件事，用心设计、保持到能读完，然后第二件，然后更多（[递进](#action-and-escalation#action-and-escalation)）。挑一个：
+- **主角与代价**：我们追随的人或物件，代价已经可见（一部 18:40 的手机、63 条未读，一个垃圾桶盖上的计数，一个队列计数器），在产品的 UI 或一个设计过的物件里；照片只有过了 [imagery](/v2/motion-imagery#house-rules) 的门槛才用，绝不用现成图库照片上面盖卡片。
+- **微距拉远**：3-6 倍的一处细节在对数空间里拉远到整个产品（`motion/camera.md` 5.5）。只有当那处细节就是故事时才用。
+- **切上叠行**：类别一行逐词切上，重排成两行（`motion/text.md` 1.1）。
+- **热问**：一个短问题逐词建成，带诞生色调并重新居中（`motion/text.md` 1.2、2.1）。
+- **快速清单钩子**：每个满出血静帧一个词，各 12-18 f，踩着重击硬切（`motion/imagery.md` 8.1）。
+- **坠落入场**：产品的物件坠入画幅，带着分量落地（`motion/turns.md` 5.1、`motion/camera.md` 7.3）。
+- **四格时钟**：产品工作的多块面板，各自按自己的循环走（`motion/camera.md` 6.6）。
+- **巨幅裁切词**：一个占画幅高度 40-60 % 的词横移穿过（`motion/text.md` 8.2）。
+- **点变物件**：一个圆点诞生，变成第一件物件（`motion/entrances.md` 1.3、`motion/turns.md` 5.8）。
+- **蓝图**：产品的 UI 以构造线画出并填充（`motion/entrances.md` 1.9）。
 
-### Ground changes
+### 底面更换
 
-A film may stay on one ground from start to end. The ground, the colour mode and the accent change only when the story
-changes place or state, and then the whole frame changes at once under one clean turn that carries the subject
-([joins](#joins#joins)); write the story reason next to it in the join test. A ground is a flat clean colour, a real picture or
-a bold designed scene, never a faint gradient ([palette rules](/v2/worlds#palette-rules-all-worlds)). Turns that change
-the whole frame at once:
-- **Dive** into an object whose inside is the new place (`DiveInto`; `motion/turns.md` 2.3).
-- **Iris or grow** from the object the action happened on, ending with every corner covered (`GrowIris`;
-  `motion/turns.md` 3).
-- **The subject stays, the place changes:** a large subject (the card, the phone, the sentence) holds its spot while the
-  new place assembles under it (`motion/turns.md` 9.1).
-- **Movement through the cut** (`WhipGate`, `Shove`), or a **material bridge** in the film's own texture (`DotReveal`).
-- **Flood from an object** (`Flood` in [kit.md](/v2/kit)): once in a film at most, and only when it covers the frame.
-Never the ground first and the object after it, never an object that suddenly turns the accent, never a colour flip on
-a beat with nothing carried, never a flash.
+一部影片可以从头到尾待在一个底面上。底面、颜色模式与强调色只在故事改变地点或状态时才变，而且一旦要变，整个画幅在一次携带主体的干净转场之下同时改变（[接场](#joins#joins)）；在接场测试里把故事理由写在它旁边。底面是一种平坦干净的颜色、一幅真实的画面，或一个大胆设计过的场景，绝不是一片若有若无的渐变（[色板规则](/v2/worlds#palette-rules-all-worlds)）。一次改变整个画幅的转场：
+- **俯冲**扎进一件内部就是新地点的物件（`DiveInto`；`motion/turns.md` 2.3）。
+- **光圈或长大**从动作发生的那件物件上长出，结束时每个角落都被盖住（`GrowIris`；`motion/turns.md` 3）。
+- **主体不动，地点更换**：一个大主体（卡片、手机、那句话）按住自己的位置，新地点在它之下组装（`motion/turns.md` 9.1）。
+- **穿过剪辑点的运动**（`WhipGate`、`Shove`），或影片自己质感里的**材质桥**（`DotReveal`）。
+- **从物件泛滥**（[kit.md](/v2/kit) 里的 `Flood`）：一部影片至多一次，且只在它盖住画幅时。
+绝不先变底面再换物件，绝不让物件突然变成强调色，绝不在节拍上来一次什么都没携带的颜色翻转，绝不闪光。
 
-### Spectacle
+### 奇观
 
-The one shot that could never be a slide (1.5-2.5 s, the row tagged `spectacle`, in films of 15 s or more). Pick it from
-what the product claims; a wall is right only when the claim is literally a quantity. It is usually the "many" climax
-at 80-88 % of the film. Count its frames in `T`. One spectacle, not two.
+那个永远不可能是幻灯片的镜头（1.5-2.5 秒，打了 `spectacle` 标签的那一行，15 秒或更长的影片）。从产品宣称的东西里挑；只有当宣言字面上就是一个数量时，墙才合适。它通常是影片 80-88 % 处的"众多"高潮。在 `T` 里数它的帧。一个奇观，不是两个。
 
-| The product claims | Spectacle | What the shot is |
+| 产品宣称 | 奇观 | 镜头是什么 |
 |---|---|---|
-| quantity ("all of it", "every PR") | a wall, pulled back from | many real items, about 40 in view at the widest, one event crossing them (`motion/cards-ui.md` wall) |
-| speed, automation | cascade | one action ripples through 20-40 objects in a chain, 4 f apart at first and accelerating, the camera riding the front (`motion/camera.md` 8.1) |
-| variety ("anything you ask") | accelerating montage | 10-16 full-bleed examples on hard cuts at 7, 7, 5, 5, 4, 3, 3 f, each in a different composition (`motion/camera.md` 8.2) |
-| works everywhere | object-lock swap | the artefact fixed at frame centre while 5-7 host worlds swap behind it at 4-6 f each (`motion/cards-ui.md` object-lock swap) |
-| reach, in the world | scale-out finale | the product on 4-6 real surfaces, each shot a pull-back to 0.42-0.83 (`motion/camera.md` 3.3) |
-| transformation | morph chain | one element becomes 5-8 things in a row with no cut (`motion/turns.md` 5.8) |
-| a model, an engine | hero object in light | a lit 3D object, a beam splitting, or a tunnel of replicas the camera flies through (`motion/camera.md` 8.3) |
-| places, pictures | imagery in type | letters as windows, the picture inside changing every 4-8 f (`motion/text.md` 7.1) |
-| precision | the dive to the detail | three hard-cut steps (x4, x16, x64) down to the one digit, pixel or line it got right (`motion/camera.md` 8.4) |
-| a platform with pillars | hub and dive | three objects visited by dives, snapping back to the hub between them (`motion/turns.md` 10) |
-| a bold claim | type spectacle | a marquee pair or a giant type pan crossing the frame, the product held between the lines (`motion/text.md` 8.1-8.2) |
+| 数量（"全部"、"每个 PR"） | 一堵被拉远的墙 | 约 40 件真实条目在最宽处进入画幅，一件事件横穿它们（`motion/cards-ui.md` 墙） |
+| 速度、自动化 | 级联 | 一次动作在链上荡过 20-40 件物件，起初间隔 4 f 并加速，摄影机骑在前沿上（`motion/camera.md` 8.1） |
+| 多样（"你问什么都行"） | 加速蒙太奇 | 10-16 个满出血示例踩硬切，间隔 7、7、5、5、4、3、3 f，每个构图不同（`motion/camera.md` 8.2） |
+| 到处能用 | 物件锁定替换 | 产物固定在画幅中心，背后 5-7 个宿主世界以各 4-6 f 轮换（`motion/cards-ui.md` 物件锁定替换） |
+| 覆盖面、走进世界 | 拉远终章 | 产品出现在 4-6 块真实表面上，每个镜头拉远到 0.42-0.83（`motion/camera.md` 3.3） |
+| 转变 | 变形链 | 一个元素无剪辑地连变成 5-8 样东西（`motion/turns.md` 5.8） |
+| 模型、引擎 | 受光的主角物件 | 一件受光的 3D 物件、一道被劈开的光束，或摄影机飞过的一条复制品隧道（`motion/camera.md` 8.3） |
+| 地点、画面 | 字母里的图像 | 字母作窗，里面的画面每 4-8 f 一换（`motion/text.md` 7.1） |
+| 精度 | 扎向细节的俯冲 | 三次硬切（x4、x16、x64）下到它做对的那个数字、像素或线条（`motion/camera.md` 8.4） |
+| 有支柱的平台 | 枢纽与俯冲 | 三件物件被逐一俯冲造访，之间瞬时拉远回枢纽（`motion/turns.md` 10） |
+| 一句大胆的宣言 | 文字奇观 | 一对跑马灯或一次巨字横移穿过画幅，产品被捧在两行之间（`motion/text.md` 8.1-8.2） |
 
-Whichever it is, it starts on the artefact the film has carried, large, so it reads, and its widest frame stays graphic:
-- the accent is present as shapes you can see on a thumbnail, not a few specks (and still at most about a tenth of the
-  frame);
-- the smallest label is 28 px or more, and every item is real content;
-- a spectacle made of lines (routes, arcs, a network) shows at most about 16 endpoints, each a filled object (a chip, a
-  disc, a mark) with its label; the lines may be hairlines, with a filled object riding the one that matters, never a glow;
-- never hundreds of tiny pale cells, never a web of hairlines as the whole subject.
+无论哪一个，它都从影片一路携带的那件产物开始，而且是大的，好让它读得懂；它最宽的一帧保持图形感：
+- 强调色以缩略图上就看得见的形状存在，不是几粒碎屑（同时至多约占画幅的十分之一）；
+- 最小的标签 28 px 或更大，每个条目都是真实内容；
+- 由线构成的奇观（路线、弧线、一张网络）至多呈现约 16 个端点，每个端点是一件带标签的实心物（一枚芯片、一个圆盘、一个标识）；线可以是发丝线，要紧的那条上骑着一个实心物，绝不是一团辉光；
+- 绝不几百个苍白的小格子，绝不用一张发丝线的网当作全部主体。
 
-### Integrations
+### 集成
 
-Never a row of logo tiles. One form, or none when the brief does not hinge on integrations (`motion/cards-ui.md`
-integrations): the artefact followed through real places as part of the story (each host a real act with a real state
-change, its screen a faithful, detailed rebuild), an object-lock swap, a sentence whose slot swaps partner marks on the
-beat, or one host used for real in macro. A quick tour of hosts that only shows logos takes at most 15 % of the film;
-the artefact is the largest text in each host (60 px or more). Other products appear as their real, current,
-full-colour marks (`<Brand>`) or as faithful rebuilds of their real screens, never as rough mocks.
+绝不是一排标识瓦片。一种形态，或者简报不以集成为支柱时干脆没有（`motion/cards-ui.md` 集成）：产物作为故事的一部分穿过真实场所（每个宿主是一场带真实状态变化的真实一幕，它的屏幕是一次忠实、细致的重建）、一次物件锁定替换、一句槽位踩着节拍轮换伙伴标识的句子，或一次微距下真实使用的宿主。一场只展示标识的宿主快览至多占影片的 15 %；产物是每个宿主里最大的文字（60 px 或更大）。其他产品以它们真实的、当下的、全彩的标识（`<Brand>`）出现，或以对其真实屏幕的忠实重建出现，绝不用粗糙的假模型。
 
-### Lockups
+### 组合字标
 
-The mark is born from what is on screen and, in a launch or feature film, settles within 2.5 s (other formats:
-[formats.md](/v2/formats)). An invented product's mark has an idea (a glyph drawn from the product's object, an
-`AppIcon` tile with depth, a custom wordmark), and the lockup varies from film to film: the mark alone, the mark built in
-3D then flattened, the wordmark alone, the mark over the last image; never the same glyph, wordmark and small line,
-centred, by habit. The letters keep their spacing from the first frame (never spaced wide and pulled together). Pick
-the way that suits the signature:
-1. **Glyph birth in light:** one glyph every 3 f, each born glowing and cooling to the ink (`motion/text.md` 10).
-2. **Trim-path draw:** the mark draws itself while flying in large and blurred, then keeps shrinking (`motion/entrances.md` 5.4).
-3. **Quarter-spin:** a hard cut mid-spin; the mark un-rotates from 60-84 deg, settles, creeps 5 % (`motion/entrances.md` 5.1).
-4. **Swell and stop:** a hard cut to the ground; the wordmark swells to 1.22x on a long settle under one sheen; the music
-   drops out for 0.7 s before the last kick (`motion/text.md` 10).
-5. **Scale-jump to tiny:** the claim giant and cropped, then a hard cut to the same words small under the mark
-   (`motion/text.md` 10).
-6. **Bookend:** the opening device plays again, reversed or completed, and leaves the mark (section 3.6).
-7. **Out of a dive or a letter:** the camera snaps out of the object it went into, and that object is the mark
-   (`motion/turns.md` 2.5).
-8. **Gathered from the film's pieces:** only when the pieces are the signature device (its tiles, its handles, its strokes),
-   never a wall that just had a wave (`motion/entrances.md` 5.3, 5.6).
-9. **The closing line becomes the mark:** a letter or a word of the claim travels into the mark while the rest of the
-   line leaves (`useGlyphBox` in [kit.md](/v2/kit) finds where it sits); never its punctuation. Not after a dive to a
-   giant figure and the accent filling the frame, since that whole chain in every film is a tell ([taste.md](/v2/taste) 30).
-10. **The mark over the payoff:** the mark settles small on the story's last image (the product's result, a designed
-    scene, or a picture that passed the bar in [imagery](/v2/motion-imagery#house-rules)), which keeps moving; the mark
-    stands on the image itself, never on a plate or card over it.
+标识从画面上的东西中诞生，而且在发布影片或功能影片里在 2.5 秒内落定（其他格式：[formats.md](/v2/formats)）。一件虚构产品的标识有一个想法（一个从产品物件画出的字形、一块有纵深的 `AppIcon` 瓦片、一个定制的字标），而且组合字标一部影片一个样：单独的标识、3D 建成再压平的标识、单独的字标、压在最后一幅画面上的标识；绝不出于习惯永远用同一个字形、字标加小字居中收场。字母从第一帧起就保持自己的字距（绝不先拉开字距再收拢）。挑与签名手法相配的方式：
+1. **光中诞生的字形**：每 3 f 一个字形，每个都带着辉光诞生并冷却成墨色（`motion/text.md` 10）。
+2. **trim-path 描画**：标识在巨大而模糊的飞行中被描画成形，然后继续缩小（`motion/entrances.md` 5.4）。
+3. **四分之一旋转**：旋转中途一次硬切；标识从 60-84 度转回来，落定，蠕动 5 %（`motion/entrances.md` 5.1）。
+4. **膨胀与停住**：一次切到底面的硬切；字标在一道光泽之下的漫长落定中膨胀到 1.22 倍；最后一记底鼓之前音乐消失 0.7 秒（`motion/text.md` 10）。
+5. **尺度跳变到微小**：宣言巨大而被裁切，然后一次硬切，同一句话缩在标识之下（`motion/text.md` 10）。
+6. **首尾呼应**：开场的手法再演一次，反向或补完，留下标识（3.6 节）。
+7. **从俯冲或一个字母中出来**：摄影机从它扎进去的那件物件里弹出来，而那件物件就是标识（`motion/turns.md` 2.5）。
+8. **从影片的碎片聚成**：只有当那些碎片就是签名手法时（它的瓦片、它的手柄、它的笔画），绝不是一堵刚荡过一道波的墙（`motion/entrances.md` 5.3、5.6）。
+9. **收束一行变成标识**：宣言的一个字母或一个词走进标识，行的其余部分离开（[kit.md](/v2/kit) 的 `useGlyphBox` 找出它落在哪里）；绝不是它的标点。不要用在"俯冲到一个巨大的数字、强调色铺满画幅"之后——那整条链在每部影片里都是一个露怯的痕迹（[taste.md](/v2/taste) 第 30 条）。
+10. **标识压在回报画面上**：标识以小尺寸落在故事的最后一幅画面上（产品的结果、一个设计过的场景，或一幅过了 [imagery](/v2/motion-imagery#house-rules) 门槛的画面），画面继续运动；标识站在画面本身之上，绝不是压在它上面的底板或卡片。
 
-The wordmark's soft scan (`motion/text.md` 10) is a finish beside the mark, not a way for the mark to be born.
+字标的柔光扫掠（`motion/text.md` 10）是标识旁边的一道收尾处理，不是标识诞生的方式。
 
-- **Never a static logo card, never a fade to blank.** A centred wordmark on a plain ground is the commonest ending of
-  all: prefer the mark over the last image, the name as the last word of the sentence, the mark beside the product at
-  rest, or the product itself where the format allows.
-- **The claim** sits on a designed ground or a calm area of the payoff image, never on a plate, and is fully readable for its reading time
-  (when it needs longer, it stays on as the lockup's line); a line of the claim is said once.
-- **A name revealed mid-film** is fine when it is the film's turn; then the end is the mark small with the CTA, not a
-  second reveal.
-- **Explainers, brand films and event promos** end on an end card of up to 4 s, still creeping.
-- **The product's own mark** is the user's file or, for an invented product, a mark with an idea (the glyph drawn from
-  the product's object is built once in the film). Two or three primitive rectangles are a placeholder, not a mark.
+- **绝不用静态标识卡，绝不淡出到空白**。平坦底面上居中的字标是一切结尾里最常见的：宁可让标识压在最后一幅画面上、让名字成为那句话的最后一个词、让标识待在静止的产品旁边，或在格式允许时就是产品本身。
+- **宣言**落在一个设计过的底面或回报画面的安静区域上，绝不在底板上，并且在它的阅读时间内完整可读（需要更久时，它留下来作为组合字标的一行）；宣言的每一行只说一次。
+- **片中揭示名字**没问题，只要它就是影片的转折；那时结尾是小小的标识加行动号召，不是第二次揭示。
+- **说明影片、品牌影片与活动宣传片**收在至多 4 秒的片尾卡上，仍在蠕动。
+- **产品自己的标识**就是用户的文件；对虚构产品，则是一个有想法的标识（从产品物件画出的那个字形在影片里只搭建一次）。两三个原语矩形是占位符，不是标识。
 
 ---
 
-## 7. Planning discipline
+## 7. 规划纪律
 
-1. Write the story block ([story](#story#story)), then the concept line, then the beat list, before any motion.
-2. Put every beat in one `timeline.ts` (seconds -> frames once) that drives picture **and** sound cues, so one edit moves
-   both. Total duration = sum of sequences minus overlaps.
-3. For every join, write its class and what it carries ([the join test](#the-join-test#the-join-test)). "Cut" alone is not an
-   answer. No move repeats identically, and none more than twice ([Devices](#devices#devices)).
-4. Mark the held beats (at most one per act, each with its idle), the breath gaps and which elements run on the stepped clock.
-5. Name the poster frame in `BEATS.md` before building: the one frame you would use as the film's thumbnail. It is a
-   crafted image (an object with material and light, a figure with a real contrast of scale, the product's
-   result at full size), never a centred line on a ground. Build it first, render it as a still and judge it alone; the
-   film holds it for 1.5 s or more.
-6. Copy: titles 2-4 words, sentence case, real nouns, never lorem; a statement ends without a full stop unless the
-   sentence needs one. Render stills per beat and a sheet before a full render; review with `taste.md`, then run the
-   [polish loop](/v2/taste#5-the-polish-loop): the first cut is never the film.
+1. 先写故事板块（[故事](#story#story)），然后概念行，然后节拍清单，在任何运动之前。
+2. 把每个节拍都放进一个 `timeline.ts`（秒 -> 帧只换算一次），由它驱动画面**与**声音提示，于是一处剪辑声画同动。总时长 = 各段之和减去重叠。
+3. 为每个接场写下它的类别与它携带什么（[接场测试](#the-join-test#the-join-test)）。只写"切"不是答案。没有任何动作一模一样地重复，也没有超过两次的（[手法](#devices#devices)）。
+4. 标出停留节拍（每幕至多一个，各带自己的闲置）、呼吸空隙，以及哪些元素跑在阶梯时钟上。
+5. 动工之前在 `BEATS.md` 里点名海报帧：你会拿来当影片缩略图的那一帧。它是一张精心制作的画面（一件有材质有光的物件、一个有真实尺度对比的主体、全尺寸的产品结果），绝不是底面上居中的一行字。最先搭它，渲染成静帧，单独评判它；影片为它保留 1.5 秒或更长。
+6. 文案：标题 2-4 个词，句子式大小写，用真实的名词，绝不用 lorem；一句陈述结尾不带句号，除非那个句子需要。全片渲染之前，先逐节拍渲染静帧并出一张缩略印样；用 `taste.md` 复盘，然后跑[打磨循环](/v2/taste#5-the-polish-loop)：第一版剪辑从来不是成品。
