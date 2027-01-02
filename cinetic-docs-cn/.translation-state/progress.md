@@ -1,9 +1,9 @@
-# cinetic 汉化进度（issue #51）——from-md 自建模式
+# cinetic 汉化进度（issue #51）——from-md 自建模式 · 第 3 轮（RESUME=1）
 
 - 上游：Leonxlnx/cinetic @ 07e41b2（Release Cinetic Studio 3.1.0，MIT）
-- 模式：from-md（上游仅仓库 Markdown，无线上站）→ 营销页先行翻译 + impeccable 设计稿回帖等用户选向
-- 技术栈判定：上游**无站点工程**（无 astro.config/.vitepress/docusaurus/mkdocs）→ 默认 **Astro Starlight**（设计确认后建站）
-- 本 run：RESUME=0 全新开工
+- 用户选向：**/reply 选 A「暗场放映厅」**（05:36 回帖）；CHANGELOG 口径未答 → 默认执行（不进站、链上游原版；kit 内部 3 数据文件不进站）
+- 技术栈：**Astro Starlight**（标准变体，同 openshell 范本：astro ^7.2.10 + @astrojs/starlight ^0.42.4，root locale zh-CN）
+- 本 run：建站 + 全量翻译 + 阶段 B/C
 
 ## 探边清点（上游 51 个 md，14748 行）
 
@@ -24,24 +24,33 @@
 | 批 | 内容 | 页数 | 状态 |
 |---|---|---|---|
 | M1 探边+营销页 | GLOSSARY.md + marketing/README.zh.md + 锚点映射 | 1 | ✅ d6934c382 |
-| M2 设计稿 | impeccable 3 方向 mockup + Playwright 截图（design-a/b/c）+ 设计回帖 | 3 稿 | ✅ 本 commit |
+| M2 设计稿 | impeccable 3 方向 mockup + Playwright 截图（design-a/b/c）+ 设计回帖 | 3 稿 | ✅ c06e323bc |
+| T1 建站骨架 | place.mjs 投放 47 页（链接改写+审计 CLEAN 1595 条）+ 主题 A custom.css + 定制首页 + 依赖安装 + 基线构建绿（48 页）+ dist-en 快照 | 47 | ✅ 本 commit |
+| T2 guides 翻译 | guides/ 6 页（setup/release/brand/studio/studio-previews/evaluation，667 行） | 6 | ⬜ |
+| T3 studio 技能翻译 | studio/ 8 页（SKILL + 7 参考，2334 行，tools.md 760 最大） | 8 | ⬜ |
+| T4 examples+v2 小件 | examples/ 3 页 + v2 SKILL/type/formats/assets/rendering/sound-design（874 行） | 8 | ⬜ |
+| T5 v2 library 翻译 | v2/ library 系 9 页 + taste/kit/worlds（3221 行） | 12 | ⬜ |
+| T6 v2 motion+大件 | v2/ motion 系 8 页 + INDEX/film-grammar（3583 行） | 10 | ⬜ |
+| T7 终检 | 锚点回修 + 残留/粗体/字面 ** 检查 + sidebar 生成 + 术语终检 | - | ⬜ |
+| T8 阶段 B | DOCS_BASE=/docs-cn/cinetic/ 构建演练 + 前缀验证 | - | ⬜ |
+| T9 阶段 C | 五处同步（sites.json/deploy-pages.yml/README×3/gen-index）+ merge master + done | - | ⬜ |
 
-## 设计确认后（下一 run，RESUME=1）
+## 设计定案与建站口径（第 3 轮执行中）
 
-1. 按选定方向建 Astro Starlight 站（~49 内容页 + 首页；CHANGELOG 按 /reply 口径）
-2. md 全量翻译入站（子代理 ≤2 并发，每文件一回复 + 锚点映射）
-3. 主题层按选定设计定制（CSS 变量/字体/首页布局与 config，不 fork 框架）
-4. 阶段 B 带 base 构建演练（DOCS_BASE=/docs-cn/cinetic/）→ 阶段 C 五处同步 → done
+- 选定：方向 A 暗场放映厅（mockup 源 design-drafts/src/design-a.html）；主题层走 Starlight custom.css 变量/字体/首页 splash 布局，不 fork 框架
+- 收录：46 内容页 + 定制首页 = 47 页（docs 6 / studio skill 8 / examples 3 / v2 29 / 首页 1）
+- CHANGELOG：不进站，站内链接指上游原版（用户未另答，按默认）；kit 内部 3 数据文件不进站
+- 链接口径：投放时统一改写为本站绝对路径（/guides/… /studio/… /v2/… /examples/…），媒体拷 public/media，studio 交互 HTML（studies/phrasing 等 8 个）拷 public/studio-assets；.py/.zip/CHANGELOG/LICENSE/kit 指上游 GitHub blob
+- 页面 slug 映射：docs/studio.md→/guides/studio、docs/setup.md→/guides/setup、studio-previews→/guides/studio-previews、evaluation→/guides/evaluation、brand/README→/guides/brand、release/README→/guides/release；skills/cinetic-studio/**→/studio/*；skills/cinetic/**→/v2/*（motion/X→v2/motion-X，references/INDEX→v2/index）；examples/*/README→/examples/*
+- 检查脚本入库：scripts/place.mjs（投放）、audit-links.mjs（1595 条链接 CLEAN）、check-bold-cjk.cjs / verify-anchors.mjs（自 gstack 入库）、residue-check.cjs（translate-docs-site skill 版）
 
-## 设计稿（M2 交付，等用户选向）
+## 下一步
+
+T2 起按波次翻译（2 子代理并发、小组≤600 行、每波 commit+push+回帖），T7 终检 → T8 阶段 B → T9 阶段 C → done。
+
+## 设计稿三方向存档（第 2 轮交付，用户选 A）
 
 - 方向 A「暗场放映厅」：近黑片场底 + 钨丝灯琥珀 + 胶片齿孔顶栏 + 场记板代码块；Archivo/Noto Sans SC + JetBrains Mono。design-a.png / src/design-a.html
-- 方向 B「印样台」：暖纸洗印所 + Serif 印刷嗓音 + 红蜡笔标记 + 接触印样帧条 + 蓝铅笔导航标记；Spectral/Noto Serif SC + IBM Plex Mono。design-b.png / src/design-b.html
-- 方向 C「墨色样张」：冷白瑞士样张 + 巨型标题 + Cinetic 自己的墨色系（Cobalt/Coral/Lagoon 色卡条）+ 发丝线表格；Inter Tight/Noto Sans SC 900 + Fragment Mono。design-c.png / src/design-c.html
+- 方向 B「印样台」：暖纸洗印所 + Serif 印刷嗓音 + 红蜡笔标记 + 接触印样帧条；Spectral/Noto Serif SC + IBM Plex Mono。design-b.png / src/design-b.html
+- 方向 C「墨色样张」：冷白瑞士样张 + Cinetic 墨色系（Cobalt/Coral/Lagoon）色卡条 + 发丝线表格；Inter Tight/Noto Sans SC 900 + Fragment Mono。design-c.png / src/design-c.html
 - 截图工具链备忘：本 CI 环境用 `npx playwright screenshot --browser chromium --channel=chrome --full-page --wait-for-timeout=3500`（系统 Chrome，Playwright 装不了 chromium）
-- 三方向均按 impeccable Read mode：世界只占框架（标头/侧栏/代码块/表格/提示条），正文栏保持安静（~15px、70ch 实测宽、真实对比度）
-
-## 下一步（paused:needs-input，等 /reply 选向）
-
-用户 `/reply 选 A/B/C`（可带修改意见与 CHANGELOG 口径）后新 run 续跑：按选定方向建 Astro Starlight 站 → md 全量翻译入站 → 主题层定制 → 阶段 B 带 base 构建 → 阶段 C 五处同步 → done。
-若用户未提 CHANGELOG 口径，默认：docs/skills/examples 共 49 页进站，CHANGELOG.md 链接上游原版，kit 内部 3 个数据文件（BEATS/CREDITS/films README）不进站。
