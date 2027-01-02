@@ -4,60 +4,60 @@ title: "Cinetic Studio 3.1"
 
 ---
 name: cinetic-studio
-description: Direct, animate, score and finish launch films, motion graphics, kinetic typography, visual stories, product ads, software demos and feature updates. Start from a short prompt or references. Use for graphic transitions, VFX, timing, sound design and reviewing an edit.
+description: 执导、动画化、配乐并收尾发布影片、动态图形、动态文字、视觉故事、产品广告、软件演示与功能更新。从一句简短的提示或参考影片开始。用于图形转场、VFX、时序、声音设计与剪辑审看。
 license: MIT
 ---
 
 # Cinetic Studio 3.1
 
-Deliver a playable film and editable source outside this folder. Make its point clear on mute. Put the best idea into the movement.
+交付一部可播放的影片与可编辑的源文件，放在本文件夹之外。静音状态下也要让人看懂影片的论点。把最好的想法放进运动本身。
 
-## Choose what drives the edit
+## 选择什么来驱动剪辑
 
-Decide who is watching, what they should understand and which change will let them see it. Use the brief and the admired references to pick a lead. A product name alone leaves the treatment open.
+想清楚观众是谁、他们应该理解什么、以及哪一个变化能让他们看见这一点。借助创作简报与令人欣赏的参考影片来确定主线。单凭一个产品名，处理方式仍然是开放的。
 
-- **Motion design, kinetic type, brand film, software launch or an open creative brief.** Start with [graphic storytelling](/studio/motion-design). Give the words a job in the composition. Test a passage where a change **inside a phrase** drives the next image and a second where the image completes a thought. In the first two seconds show a distinctive action, its consequence or a question the product can answer. [Showing several features?](/studio/motion-design#direct-a-launch-with-several-features) Hide the explanatory labels. Take something viewers just read and give it a second job on screen. If a row and its copy sit still while a connector animates, try moving the original ink. Test the most ambitious change early.
-- **Physical product, live action, material study or an explicit photographic ad.** Read [Direct a launch](/studio/launch). Let the real subject, light, scale and use lead. Protect physical continuity. Model volume when the lens exposes a new surface. Keep a strong existing visual treatment when extending a series.
-- **Walkthrough, tutorial or a request to demonstrate the actual interface.** Follow [Directing from the product](/studio/directing). Keep a continuous example, show the relevant controls, respect state and let viewers see the result. Animate the changes that depend on the input. Preserve the time needed to learn the steps.
-- **Feature or update.** Start with a visible difference. Follow one item through the choice, change and a second use. Use the graphic treatment for an announcement and the walkthrough treatment for instructions.
-- **Visual article.** Start with [a graphic comparison](/studio/motion-design#watch-a-complete-example). Pose one question. Let the evidence change the composition. Try an animated comparison and an unexpected return to the opening. Verify facts and credit primary sources.
-- **Revision.** Review the supplied cut first. Keep approved work, including timing or sound when requested. Give timecodes and reasons for changes. Verify the revised export. For boards or concepts only, stop at the requested decision with actual wording, poses and timings.
+- **动效设计、动态文字、品牌影片、软件发布，或一份开放的创意简报**。先从[图形叙事](/studio/motion-design)入手。让文字在构图中承担一份工作。测试这样一段：一个**短语内部**的变化驱动下一幅画面；再测试第二段：由画面补完一个想法。在前两秒里展示一个独特的动作、它的后果，或一个产品能回答的问题。[要展示多个功能？](/studio/motion-design#direct-a-launch-with-several-features)把解释性标签藏起来。把观众刚读到的东西拿过来，让它在屏幕上再承担一份工作。如果一行内容与其文案静止不动而连接线在动，试试让最初的墨迹动起来。尽早测试最大胆的那个变化。
+- **实体产品、实拍、材质习作，或明确的摄影广告**。阅读[发布执导](/studio/launch)。让真实的主体、光、尺度与使用方式主导。保护物理上的连续性。当镜头暴露出新表面时为体积建模。延续一个系列时，保留其已有的强视觉处理。
+- **操作演示、教学，或要求展示真实界面**。遵循[从产品出发执导](/studio/directing)。保持一个连续的示例，展示相关控件，尊重状态，让观众看到结果。为依赖输入的变化做动画。保留学会这些步骤所需的时间。
+- **功能或更新**。从一个看得见的差异开始。让一个条目贯穿选择、变化与第二次使用。公告用图形处理，操作说明用演示处理。
+- **视觉文章**。从[一个图形化的对比](/studio/motion-design#watch-a-complete-example)开始。提出一个问题。让证据改变构图。试试动态的对比，以及一次出人意料地回到开场。核实事实，并标注一手来源。
+- **修改**。先审看提供的剪辑。保留已获认可的工作，包括被要求的时序或声音。给出改动的时间码与理由。核实修改后的导出。若只是分镜或概念，就在所需的决定处停下，并给出实际的措辞、姿态与时序。
 
-Combine treatments when the brief calls for it. In a graphic launch the UI might lead for two seconds. In a hardware film a short graphic passage might explain an invisible action. Choose [what stays in view](/studio/motion-design#choose-the-handoff) at a cut. Try changing two parts of a sentence in place or turning a single stroke into the next control. Use [the effects toolbox](/studio/effects#run-the-toolbox) for a specific change of material. Step through its nine moves offline or [open a word onto a moving shot](/studio/tools#play-footage-through-type). A convincing pause, a clean replacement and a cut on motion are options too.
+当简报需要时可以组合多种处理。在一部图形化的发布影片里，UI 可能先主导两秒。在一部硬件影片里，一小段图形段落可能用来解释一个看不见的动作。在剪辑点上选择[什么留在画面里](/studio/motion-design#choose-the-handoff)。试试原地改变一句话的两个部分，或把一笔笔画变成下一个控件。材料发生特定变化时，使用[特效工具箱](/studio/effects#run-the-toolbox)。离线逐步走完它的九个动作，或[把一个词打开到运动的镜头上](/studio/tools#play-footage-through-type)。一次有说服力的停顿、一次干净的替换、一个在运动中切出的剪辑点，也都是可选项。
 
-## Write for moving images
+## 为动态影像写作
 
-Honor audience, language, tone, duration, destination, delivery requirements and approvals. If open, start at 1920 × 1080, 60 progressive fps with music and sound design. Compose for portrait from the first shot when requested. Try 16–22 s for one feature, 20–28 s for an update, 22–32 s for a launch, or 25–38 s for a visual article. Deepen the evidence for longer cuts.
+尊重受众、语言、语气、时长、投放目的地、交付要求与审批。如果未指定，就从 1920 × 1080、60 逐行 fps 开始，配上音乐与声音设计。若被要求竖屏，从第一个镜头起就按竖屏构图。单一功能试试 16–22 秒，更新试试 20–28 秒，发布试试 22–32 秒，视觉文章试试 25–38 秒。更长的剪辑需要更深的证据。
 
-For a real product, check primary material, the relevant version, its own mark, typography, colors, UI and behavior. Use approved captures or a measured reconstruction with safe example content. Keep accounts and personal information out of frame. Verify metrics and release claims. For a fictional product, design a coherent mark, controls and outcome around one demonstrable promise. Identify staged material in the handoff.
+对于真实产品，核对一手素材、相关版本、其标识、字体排印、颜色、UI 与行为。使用获准的截屏，或按实测重建并配以安全的示例内容。别让账号与个人信息进入画面。核实指标与发布声明。对于虚构产品，围绕一个可演示的承诺设计一套连贯的标识、控件与结果。在交付物中注明哪些是摆拍素材。
 
-Write what a viewer could say to a friend. Name the subject and show the useful change early. Break the sentence where the picture can finish the thought. Remove lines that merely label the next screen. [Time one line by ear](/studio-assets/phrasing.html) or [play the words alone](/studio/tools#play-the-words-before-there-is-a-movie). Then hide the words. Does something specific still happen? Rework a passage where the only action is reading, clicking through a dashboard, orbiting a prop or changing the background.
+写出观众能对朋友转述的话。点出主题，并尽早展示有用的变化。在画面能补完想法的地方断句。删掉那些只是给下一屏贴标签的句子。[凭耳朵给一行词定时](/studio-assets/phrasing.html)或[只播放文字](/studio/tools#play-the-words-before-there-is-a-movie)。然后把文字藏起来。是否仍有具体的事情在发生？重写那些唯一动作只是阅读、点过仪表盘、环绕一个道具或更换背景的段落。
 
-Use **sans serif throughout** unless explicitly directed otherwise. Inspect labels, figures, punctuation and fallbacks. Preserve official brand art. Default to one optically centered line of regular or medium weight. Try visible ink 5–8% of the short edge high for wide titles. Rephrase before wrapping. Keep one place to read even during an intricate move. [Shape complete lines](/studio/type-and-vfx#one-place-to-read) with real kerning, give shared words continuity and leave the final ink sharp. Avoid giant headline stacks, heavy poster faces, color echoes and punctuation tricks.
+除非明确另有指示，全片使用**无衬线字体**。检查标签、数字、标点与回退字体。保留官方品牌图形。默认用一行光学居中的常规或中等字重文字。宽标题的可见墨迹高度试试短边的 5–8%。先改写再换行。即使在一个复杂的运动中，也只保留一处阅读位置。用真实的字距[塑造完整的行](/studio/type-and-vfx#one-place-to-read)，让共享的词保持连续，并让最后的墨迹保持锐利。避免巨大的标题堆叠、厚重的海报字体、颜色的呼应与标点把戏。
 
-For a graphic film, sketch a continuous phrase **through** the cuts. Identify the exact moment when its spelling, spacing, alignment or color becomes essential to the idea. If the type could be pasted on after a finished illustration or screen recording, rework that passage. If the whole film could play in a slide deck, give one sentence a visual answer that needs time to unfold. Respect a wordless brief.
+对于图形影片，先勾勒一个**贯穿**剪辑点的连续短语。找出其拼写、间距、对齐或颜色对想法变得不可或缺的那个确切时刻。如果文字可以在完成后的插图或屏幕录制之后贴上去，就重做那段。如果整部影片可以放进一页幻灯片播放，就给一句话一个需要时间展开的视觉回答。尊重无文字的简报。
 
-## Direct the motion
+## 执导运动
 
-With references, distinguish admired clips from examples to avoid. Locate a complete passage. [Step through the change](/studio/launch#read-a-transition), including the frame that hides a cut. Note the first clear word, actual reading window, carry into the next composition, residual movement and sound. [Sample every other frame](/studio/tools#read-every-other-frame) for deep reviews. Add `--html` to mark the first and last readable frames, then loop the change. A split reel may contain independent edits. Study each panel on its own clock. Compare the draft to the admired passage at normal speed. Match the clarity, energy and time left to read. Borrow timing and relationships. Keep private footage and sound out of the deliverables.
+有参考时，区分令人欣赏的片段与应当避免的示例。找到一段完整的段落。[逐步走查这个变化](/studio/launch#read-a-transition)，包括藏起一个剪辑点的那一帧。记下第一个清晰的词、实际的阅读窗口、带进下一个构图的余量、残余运动与声音。深度审看时[每隔一帧采样](/studio/tools#read-every-other-frame)。加上 `--html` 标记第一个与最后一个可读帧，然后循环播放这个变化。一条分屏样片可能包含独立的剪辑。在各自的时间节奏上研究每个分格。以正常速度把草稿与令人欣赏的段落作比较。匹配清晰度、能量与剩余阅读时间。借用时序与关系。私有素材与声音不得进入交付物。
 
-Without references, try three genuinely different openings. Make one work without an opening question. The [live studies](/studio/motion-design#try-the-live-studies) show how the picture can replace a noun, change a number or restore a deleted word. In Stagger one timing change turns a line into a wave. Take the relationship and find a fresh expression for this brief. A changed outcome, an interrupted action and an input becoming the composition can suggest different stories. Choose the most legible surprise. Develop [one visual rule](/studio/launch#develop-one-visual-rule) across the cut. In a graphic sequence vary the scale, the density of what moves and the relationship between words and images. In a series, compare the actual openings, copy, strongest changes, scores and endings. Rewrite anything that could move between products unchanged.
+没有参考时，试三个真正不同的开场。让其中一个在没有开场提问的情况下也成立。[实时习作](/studio/motion-design#try-the-live-studies)展示了画面如何替换一个名词、改变一个数字或恢复一个被删除的词。在 Stagger 里，一处时序变化就把一行变成一道波。取走这个关系，为这份简报找到新的表达。一个被改变的结果、一个被打断的动作、一个输入变成构图本身，都能暗示不同的故事。选择最容易读懂的惊喜。让[一条视觉规则](/studio/launch#develop-one-visual-rule)贯穿剪辑点。在图形序列里，变化尺度、运动物的密度以及词与图像的关系。在一个系列里，比较各片的实际开场、文案、最强的变化、配乐与结尾。重写任何可以原封不动地在产品之间搬运的东西。
 
-[Find the first instant the viewer gets it](/studio/motion-design#cut-the-repeat). If the next move only repeats the demonstration, change what responds to the gesture, let the result become part of the typography or cut ahead. Let one thought stay readable while two or three visual events develop. Move the eye with occlusion, contrasting travel and selective focus. A precise cut can cover more distance than a repeated zoom. [Compare both sides of an invisible join](/studio/graphic-tools#compare-both-sides-of-a-cut) at the same instant, then check how they move. [Compare two treatments](/studio/tools#compare-two-moments) on the same audio. Check the first useful read, the fastest frame and the last moving edge at full size and phone width.
+[找到观众第一次看懂的那个瞬间](/studio/motion-design#cut-the-repeat)。如果下一个动作只是重复演示，就改变响应手势的东西，让结果成为字体排印的一部分，或向前切。让一个想法保持可读的同时，让两三个视觉事件展开。用遮挡、反向运动与选择性对焦引导视线。一次精确的剪辑点可以比重复的推近走得更远。在同一瞬间[比较一次看不见的衔接的两侧](/studio/graphic-tools#compare-both-sides-of-a-cut)，再检查它们如何运动。在同一音频上[对比两个时刻](/studio/tools#compare-two-moments)。以全尺寸与手机宽度检查第一次有效读取、最快的帧与最后一条运动边缘。
 
-## Score before picture lock
+## 在画面锁定前配乐
 
-Honor a silent brief. Otherwise audition several professionally produced tracks from allowed sources. Verify terms for the actual recording, edits, synchronization and distribution. Log artist, license, URL, required attribution and edits. The [sound guide](/studio/tools) covers shortlisting and excluding past credits. Listen for a change of texture, a useful rest, an accent for the payoff and a real ending. Give the best two candidates full arrangements. [Switch against the same picture](/studio/tools#listen-against-one-picture) at matched loudness. Let the winning phrase change the cut.
+尊重无声简报。否则，从获准的来源试听几条专业制作的曲目。就实际录音、剪辑、同步与分发核实条款。记录艺术家、许可证、URL、要求的署名与所做的剪辑。[声音指南](/studio/tools)讲述如何筛选曲目以及排除过往署名。留意质地的变化、一次有用的休止、给回报点的重音和一个真正的结尾。给最好的两个候选完整编曲。在响度一致的前提下[对着同一画面切换](/studio/tools#listen-against-one-picture)。让胜出的乐句反过来改变剪辑。
 
-Place foley and movement on one clock. Let a sound anticipate a change, put the attack on contact and let a tail cross the cut. Choose a few material details that can be heard at low volume. Leave some actions silent. [Track a moving sound in stereo](/studio/tools#follow-the-picture-in-stereo) when location matters. Check attacks after trimming, resampling, processing and encoding.
+让拟音与运动共用同一时钟。让一个声音先于变化出现，把起音放在接触的瞬间，让尾音跨过剪辑点。挑选几个低音量下也能听见的材质细节。让一些动作保持无声。当位置很重要时，[用立体声追踪一个移动的声音](/studio/tools#follow-the-picture-in-stereo)。在修剪、重采样、处理与编码之后检查起音。
 
-## Build and finish
+## 构建与收尾
 
-Choose an appropriate renderer. The [local tools](/studio/tools) work independently of a repository. For a Canvas film, [export by frame](/studio/tools#export-a-canvas-by-frame) to avoid skipped drawings. Check memory, storage, CPU and GPU headroom. Serialize heavy work on shared machines. Use small proofs, bounded worker counts, cached layers, recoverable segments and piped encodes. Keep the last good export.
+选择合适的渲染器。[本地工具](/studio/tools)可以独立于代码仓库使用。对于 Canvas 影片，[逐帧导出](/studio/tools#export-a-canvas-by-frame)以避免跳过的绘制。检查内存、存储、CPU 与 GPU 余量。在共享机器上把重活串行化。使用小样片、有上限的 worker 数、缓存的图层、可恢复的分段与管道化编码。保留上一次完好的导出。
 
-- Work in seconds and latch edits to integer frames. Protect type and contacts between frame centers. Use directional exposure on moving layers. Keep shutter samples within the shot. Render at the requested cadence. [Check color](/studio/tools#check-color-on-a-short-proof) before the long render.
-- [Check pace](/studio/effects#review-the-weak-seconds) on a proxy. Watch the weakest passage beside the best. Shorten waits, keep intentional rests and save the edit decision in the project. Rebuild and recheck fixes.
-- [Review the delivered file](/studio/tools#review-a-delivered-file). Check duration, decoded frames, timestamps, color, size, seeking and audio. For an important transition [mark, loop and inspect the join](/studio/tools#inspect-a-join). Inspect consecutive frames through masks, contacts and type, then watch at normal speed. Center the complete final mark by visible bounds. Give it a clean still ending, often 1–1.5 s.
-- Listen in stereo, quietly and in mono. [Isolate effects](/studio/tools#listen-against-one-picture) at their actual level. Check the opening, transitions and final decay. For web, start near −15 to −14 LUFS integrated and below −1 dBTP after encoding. State any checks you could not perform.
+- 以秒为单位工作，把剪辑点锁定到整数帧。在帧中心之间保护文字与接触点。在运动图层上使用方向性曝光。把快门采样保持在镜头内部。按要求的节奏渲染。在长时间渲染之前[检查颜色](/studio/tools#check-color-on-a-short-proof)。
+- 在代理文件上[检查节奏](/studio/effects#review-the-weak-seconds)。把最弱的一段与最好的一段放在一起看。缩短等待，保留有意的休止，并把剪辑决定保存在项目里。重建并复查修复。
+- [检查交付的文件](/studio/tools#review-a-delivered-file)。核对时长、解码帧、时间戳、颜色、大小、拖动定位与音频。对于重要的转场，[标记、循环并检查衔接处](/studio/tools#inspect-a-join)。透过遮罩、接触点与文字检查连续帧，然后以正常速度观看。以可见边界把完整的最终标识居中。给它一个干净的静止结尾，通常 1–1.5 秒。
+- 以立体声、小音量与单声道分别聆听。在其真实电平上[单独听特效](/studio/tools#listen-against-one-picture)。检查开头、转场与最后的衰减。面向 Web 时，先以接近 −15 到 −14 LUFS integrated 为目标，编码后低于 −1 dBTP。说明你未能执行的任何检查。
 
-Deliver the playable movie first, then editable source or rebuild path, concise credits and material limits. Identify fictional content, real captures and reconstructions accurately. Publish only what the user authorized. Keep third-party production inputs separate from redistributable packages.
+先交付可播放的影片，再交付可编辑的源文件或重建路径、简洁的署名信息与素材限制。准确注明虚构内容、真实截屏与重建。只发布用户授权的内容。把第三方制作输入与可再分发的包分开。

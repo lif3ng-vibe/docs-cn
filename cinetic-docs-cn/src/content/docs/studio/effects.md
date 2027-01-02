@@ -1,44 +1,44 @@
 ---
-title: "Effects for a moving edit"
+title: "运动剪辑的特效"
 ---
 
-# Effects for a moving edit
+# 运动剪辑的特效
 
-Start with two useful images. Draw the frame halfway between them. Which part could only have come from this product? Keep that part recognizable. Change the surrounding scale, density, depth or material decisively. Choose the fastest transfer that still allows the viewer to connect the two states.
+从两张有用的画面开始。画出介于两者之间的那一帧。哪一部分只可能来自这个产品？让那部分保持可辨认。果断改变周围的尺度、密度、深度或材质。选择仍然能让观众把两个状态联系起来的最快转移方式。
 
-## Cut for momentum
+## 为动势而剪
 
-**Give the first two seconds a miniature story.** A viewer sees the specific material, an intervention, then a different state. One of those pictures can carry the name. A setup sentence on a bare field is expensive. Try opening halfway through the action. Use one clear subject and leave a path into the next image.
+**给开头两秒一个微型故事**。观众看到具体的素材、一次介入，然后是一个不同的状态。其中一张画面可以承载名字。在空旷背景上放一句铺垫代价很高。试着从动作进行到一半时开场。使用一个清晰的主体，并为下一张画面留出路径。
 
-**Plan the busy part and the quiet part together.** Speak the copy once. Put a mark at each new idea. Between consecutive marks, draw the *additional* visual events the eye can follow without reading again. A phrase may need 1.2–1.8 s. The edit can deliver three consequential changes underneath it. For a lively passage, try an arrival within 0.25 s, a variation 0.25–0.55 s later, a full composition change within 0.8–1.4 s, then one longer payoff. Give a genuinely hard read more time. Break the pattern as soon as it becomes predictable.
+**把繁忙段与安静段一起规划**。把文案念一遍。在每个新想法处做一个标记。在相邻标记之间，画出眼睛无需重读就能跟上的*额外*视觉事件。一个短语可能需要 1.2–1.8 秒。剪辑可以在它下面交付三个有因果关系的变更。对于一段快节奏内容，试着让一次抵达落在 0.25 秒内，0.25–0.55 秒后一次变化，0.8–1.4 秒内一次完整构图变更，然后留一个更长的兑现。给真正难读的内容更多时间。模式一旦变得可预测就打破它。
 
-**Vary the size of the change.** A useful sequence might have a tiny ink change, an edge taking the entire frame, several tightly spaced choices in a fixed location and a clean hold on an unexpected result. Alternate full-bleed motion with precise detail. Constant small movement inside a stationary panel will still feel slow. A cut can replace a second of travel when a viewer already knows the destination.
+**改变变化的幅度**。一个有效的序列可能包含一次极小的墨迹变化、一个占满整个画面的边缘、在固定位置上几个紧凑排列的选择，以及对一个意外结果的干净停驻。让满幅运动与精确细节交替出现。静止面板内部持续的小幅运动仍然会显得慢。当观众已经知道目的地时，一个剪辑点可以取代一秒的移动。
 
-**Build an original sequence.** Choose complementary operations below. Design one central transformation specific to the brief and let other effects prepare it, finish it or answer it later. Use the actual photograph, mark, note, number, material, graph or selection as the input. Preserve the typography and interface of the product. A string of unrelated effects is easy to recognize.
+**构建一个原创序列**。从下文中选择互补的操作。针对创作简报设计一个核心变换，让其他特效为它做铺垫、收尾，或在稍后回应它。使用真实的照片、标记、便签、数字、材质、图表或选区作为输入。保留产品的排印与界面。一串互不相关的特效很容易被认出来。
 
-## Choose a movement
+## 选择一个运动
 
-These timings come from stepping through motion graphics at source cadence. They are trials at 60 fps. Scale through seconds. Use the same decisions in a different renderer if the project calls for it.
+这些时序来自以原始节奏逐帧查看动态图形的过程。它们是在 60 fps 下的试验。按秒进行缩放。如果项目需要，也可以在另一个渲染器中做同样的决策。
 
-| Job | Motion to try | Tool |
+| 任务 | 可尝试的运动 | 工具 |
 | --- | --- | --- |
-| Connect two views of one thing | Match an internal detail. Collapse the old view over 6–8 frames. Cut on the coarsest grid. Recover detail over the next 8–12 frames. | [Resolution cut](/studio/effects#resolution-cut) |
-| Grow an action into a whole scene | Use the actual selection to order a broken edge. Let an accent ride just ahead of it. Settle the destination while its edge is still leaving. | [Advancing matte](/studio/effects#advancing-matte) |
-| Let content take over a line | Open a measured gap over about 10 frames. Cut to the new item already inside it. Drive the sides apart rapidly while the item stays sharp. | [Open a seam](/studio/effects#open-a-seam) |
-| Resolve many changes in quick succession | Start related columns or rows several frames apart. Move the longest distance at maximum blur. Let them arrive in new positions within 16–30 frames. | [Moving bands](/studio/effects#moving-bands) |
-| Show that the same material is used again | Release actual ink from one contour. Carry it across a short distance. Resolve precisely into the new shape over 18–30 frames. | [Ink transfer](/studio/effects#ink-transfer) |
-| Add emphasis without moving the whole sentence | Arrive at near-final size. Resolve a small shift and local softness over 6–12 frames. Let the next group start before the last one fully settles. | [Focus](/studio/effects#focus) |
-| Present variety under a single thought | Accelerate actual examples past the edges of a protected read, one every 5–12 frames. Interrupt the flow on the choice. | [Passing images](/studio/effects#passing-images) |
-| Make a small event travel | Charge a real contour in 3–5 frames. Start the response at contact. Let light fall off across 10–18 frames while the response continues. | [Light on contact](/studio/effects#light-on-contact) |
-| Let a new color travel through a word | Keep its edge continuous on the letters while the margins break up into printed dots. | [Hold the edge on type](/studio/effects#hold-the-edge-on-type) |
+| 连接同一事物的两个视图 | 对齐一个内部细节。用 6–8 帧收起旧视图。在最粗的网格上切换剪辑。再用接下来的 8–12 帧找回细节。 | [分辨率剪辑](/studio/effects#resolution-cut) |
+| 让一个动作长成一整个场景 | 用真实选区来整顿一条破碎的边缘。让一个点缀恰好跑在它前面。趁它的边缘还在离开时安顿好目的地。 | [推进遮罩](/studio/effects#advancing-matte) |
+| 让内容接管一行文字 | 用大约 10 帧张开一段有度量的间隙。切到已经位于其中的新条目。趁条目保持清晰时迅速把两侧撑开。 | [开一道缝](/studio/effects#open-a-seam) |
+| 在快速连续中处理多个变更 | 让相关的列或行错开几帧启动。以最大模糊移动最长距离。让它们在 16–30 帧内抵达新位置。 | [移动条带](/studio/effects#moving-bands) |
+| 表明同一素材被再次使用 | 从一条轮廓释放真实的墨迹。把它带过一小段距离。在 18–30 帧内精确聚合成新形状。 | [墨迹转移](/studio/effects#ink-transfer) |
+| 不移动整句话就加上强调 | 以接近最终的尺寸抵达。用 6–12 帧化解一次小幅偏移与局部柔化。让下一组在上一组完全落定之前就开始。 | [焦点](/studio/effects#focus) |
+| 在单一想法下呈现多样性 | 让真实例子加速掠过一段受保护阅读的边缘，每 5–12 帧一个。在选择处打断这股流动。 | [掠过的图像](/studio/effects#passing-images) |
+| 让一个小事件传播开去 | 用 3–5 帧为一条真实轮廓充电。在接触的一刻启动响应。让光在 10–18 帧间衰减，同时响应继续。 | [接触时的光](/studio/effects#light-on-contact) |
+| 让一种新颜色穿过一个词 | 在字母上保持它的边缘连续，同时让边缘以外碎裂成印刷网点。 | [在文字上守住边缘](/studio/effects#hold-the-edge-on-type) |
 
-### Run the toolbox
+### 运行工具箱
 
-The standalone [compositor](https://github.com/Leonxlnx/cinetic/blob/main/skills/cinetic-studio/scripts/fx.py) takes matching NumPy `uint8` RGB or **premultiplied** RGBA crops. Supply masks as 2D float coverage in [0,1]. Use tight crops with room for travel and blur. A hold on either side gets exact source pixels. Use the unmodified letters and logo at rest. Add fixed controls or text **after** warping imagery. The examples below assume `import fx` from the skill's `scripts` folder. Build reusable objects once per shot.
+这个独立的[合成器](https://github.com/Leonxlnx/cinetic/blob/main/skills/cinetic-studio/scripts/fx.py)接受相互匹配的 NumPy `uint8` RGB 或**预乘**（premultiplied）RGBA 裁剪块。遮罩以 [0,1] 中的二维 float 覆盖度提供。使用留有移动与模糊余量的紧凑裁剪。任一侧的停驻会得到精确的源像素。静止状态使用未经修改的字母与 logo。在扭曲图像**之后**再添加固定控件或文字。以下示例假设从该技能的 `scripts` 文件夹执行 `import fx`。每个镜头只需构建一次可复用的对象。
 
-Use NumPy and OpenCV (e.g. `opencv-python-headless`) to [generate a local effects player](https://github.com/Leonxlnx/cinetic/blob/main/skills/cinetic-studio/scripts/fx_preview.py) or a contact sheet. Add FFmpeg for a silent MP4. Use new paths. Each operation gets 96 frames at 60 fps. The long holds help compare frames. Choose your own timing for the finished film and replace the test plates with the product’s material.
+用 NumPy 与 OpenCV（例如 `opencv-python-headless`）[生成一个本地特效播放器](https://github.com/Leonxlnx/cinetic/blob/main/skills/cinetic-studio/scripts/fx_preview.py)或一份缩略印样。加上 FFmpeg 即可输出无声 MP4。使用新的路径。每个操作获得 60 fps 下的 96 帧。较长的停驻有助于比较帧。成片时请自行决定时序，并把测试底板换成产品的素材。
 
-Open `moves.html` in a browser. Use 1–9 to select an operation, space to pause, arrows to step or Shift and an arrow to move six frames. The buttons under the timeline jump to three useful moments. Pause to keep the current frame in the address, e.g. `#halftone/43`. The HTML includes all its frames as WebP sheets, up to 640 pixels wide per pose. For a smaller file use `--width 320` or preview just one operation with `--case transfer`.
+在浏览器中打开 `moves.html`。按 1–9 选择一个操作，空格暂停，方向键逐帧，或按 Shift 加方向键一次移动六帧。时间轴下方的按钮可跳到三个有用的时刻。暂停时当前帧会保留在地址里，例如 `#halftone/43`。这份 HTML 把所有帧打包为 WebP 图集，每个姿态最宽 640 像素。想要更小的文件可用 `--width 320`，或用 `--case transfer` 只预览一个操作。
 
 ```sh
 python "<S>/fx_preview.py" --html moves.html
@@ -47,18 +47,18 @@ python "<S>/fx_preview.py" --movie operations.mp4 --width 960
 python "<S>/fx_preview.py" --case transfer --movie one.mp4
 ```
 
-### Resolution cut
+### 分辨率剪辑
 
-A montage can become a single image without dissolving the two pictures together. Register the detail the viewer cares about and keep the grid origin there. At frame 7 switch both the plate and the sound texture. Do not mix samples from opposite sides of the cut. For a small selection moving across one image use [a local pixel pass](/studio/type-and-vfx#a-different-job-for-each-effect).
+一段蒙太奇可以变成单一图像，而不必把两幅画面溶解在一起。登记观众关心的那个细节，并把网格原点固定在那里。在第 7 帧同时切换画面与声音质感。不要把剪辑点两侧的采样混在一起。若是一个小选区在单幅图像上移动，请使用[一次局部像素处理](/studio/type-and-vfx#a-different-job-for-each-effect)。
 
 ```python
 # i is the output frame relative to the beginning of the change.
 plate = fx.coarse_cut(old, new, i / 17, origin=(cx, cy), cell=48, peak=7/17)
 ```
 
-### Advancing matte
+### 推进遮罩
 
-A small matrix can turn into an image, then back into one selected value. Begin in a real shape. A value field from the product can replace the silhouette. Use `fx.Front(order)` where a smaller value goes first. Use a short edge. Keep any accent in the actual palette.
+一个小矩阵可以变成一幅图像，再变回某个选中的值。从真实形状开始。来自产品的数值场可以替代剪影。使用 `fx.Front(order)`，其中较小的值先走。使用一条短边。任何点缀色都保持在真实色板内。
 
 ```python
 front = fx.Front.from_mask(selection, cell=13, jitter=.065, seed=7)
@@ -67,9 +67,9 @@ plate = front.cut(old, new, t, softness=.025, width=.055, ink=accent_plate)
 plate = fx.matte(old, plate, editable_region)
 ```
 
-### Hold the edge on type
+### 在文字上守住边缘
 
-The edge of a color change can break into print dots at the margins. Where it crosses lettering, keep one clean boundary. Prepare two aligned frames with the **same type** in opposite colors, then use one field on both the words and their surroundings.
+颜色变化的边缘可以在空白处碎裂成印刷网点。在它穿过字形绘制的地方，保持一条干净的边界。准备两个对齐的画面，上面的**同一套文字**使用相反的颜色，然后把同一个场同时作用在文字和它的周围。
 
 ```python
 # Once per shot. Protect the whole vertical reach of the moving text.
@@ -82,28 +82,28 @@ coverage = print_edge.at(t, protect=read)
 plate = fx.matte(dark_on_light, light_on_dark, coverage)
 ```
 
-A protection value of 1 keeps the original edge. Color still changes there. A value of 0 lets the dots grow freely. `cell` sets the pitch in pixels. `spread` controls how long a dot takes to fill its cell relative to the field's time range. Check the narrowest strokes on a phone and watch for moiré after encoding. [Preview this move](https://github.com/Leonxlnx/cinetic/blob/main/skills/cinetic-studio/scripts/fx_preview.py) with `--case halftone`.
+保护值为 1 时保留原始边缘。那里的颜色仍然会变化。值为 0 时网点自由生长。`cell` 设定以像素为单位的间距。`spread` 控制一个网点填满自己格子所需的时间，相对于该场的时间范围。在手机上检查最细的笔画，并在编码后留意摩尔纹。[预览这个动作](https://github.com/Leonxlnx/cinetic/blob/main/skills/cinetic-studio/scripts/fx_preview.py)，用 `--case halftone`。
 
-### Open a seam
+### 开一道缝
 
-For a line of type, [reserve a real slot](/studio/tools#exchange-a-word-and-an-image-at-native-scale). The surrounding words begin moving first. Change the contents of that slot on a cut. Let the artwork itself open onto a large view of the same subject. Match the first exposed detail to the old position. The new image stays in register. Lower the bend for a precise mechanical joint.
+对于一行文字，先[预留一个真实的槽位](/studio/tools#exchange-a-word-and-an-image-at-native-scale)。周围的词先开始移动。在一个剪辑点上更换该槽位的内容。让图形作品本身张开，露出同一主体的一个大视图。让第一个露出的细节对准旧位置。新图像保持套准。想要精确的机械接合，就把 bend 调低。
 
 ```python
 plate = fx.split(artwork, inside, t, pivot=.46, axis="x", bend=.32, roll=.25)
 ```
 
-### Moving bands
+### 移动条带
 
-Cut along measured edges. A chart, a contact sheet or a strip of frames can drive its own replacement. Give a lead to the selected region. The cut list holds the **interior** boundaries in pixels. With `axis="x"` use horizontal rows moving horizontally. With `axis="y"` use vertical columns moving vertically. A soft slicing sound can bridge several impacts.
+沿着有度量的边缘剪切。一张图表、一份缩略印样或一条帧带可以驱动自己的替换。给被选中的区域一点领先量。剪辑列表保存的是**内部**边界，以像素计。`axis="x"` 时使用水平移动的水平行。`axis="y"` 时使用垂直移动的垂直列。一声轻柔的切割声可以桥接多次撞击。
 
 ```python
 plate = fx.bands(old, new, t, cuts=[row1_y, row2_y, row3_y],
                  order=[.45, 0, .35, 1], lag=.43, blur=24, direction=-1)
 ```
 
-### Ink transfer
+### 墨迹转移
 
-Use matching padded alpha crops. Match scale and optical weight before beginning. Set the trajectory from the direction the new material needs to travel. During flight the shape may stop reading for a few frames. Avoid long stretches of unrecognizable points. Use `move.points(t)` to emit your own tiny strokes or squares. Keep points clear of adjacent copy.
+使用相互匹配、带留白的 alpha 裁剪块。开始之前先匹配尺度与视觉重量。根据新素材需要移动的方向来设定轨迹。飞行途中形状可能有几帧读不出来。避免长时间出现无法辨认的点。用 `move.points(t)` 发射你自己的微小笔画或方块。让点避开相邻的文案。
 
 ```python
 move = fx.Transfer(alpha_a, alpha_b, count=4400, bend=(32, -24),
@@ -111,9 +111,9 @@ move = fx.Transfer(alpha_a, alpha_b, count=4400, bend=(32, -24),
 plate = fx.matte(ground, foreground, move.at(t, sigma=1.35))
 ```
 
-### Leave a trail
+### 留下拖尾
 
-Choose one physical consequence of the action. A dragged word can leave thin streaks behind the actual strokes. A whispered syllable might shed a little of its ink as it falls silent. Keep the settled title sharp. Isolate a padded crop and reuse the same samples through the shot.
+选择这个动作的一个物理后果。一个被拖动的词可以在真实笔画后面留下细长的条纹。一个耳语的音节可能在归于寂静时掉落一点墨迹。保持已落定的标题清晰。分离出一个带留白的裁剪块，并在整个镜头中复用同一批采样。
 
 ```python
 import numpy as np
@@ -134,13 +134,13 @@ def weather(alpha):
     return np.maximum(behind - alpha, 0), lift
 ```
 
-`wake` uses one distance per row, measured in pixels for a fall to 1/e. A single distance also works. A rightward move trails to the left. For upward motion set `axis="y", direction=-1` and use one distance per column. Travel with the moving outline and ramp the effect down as speed falls.
+`wake` 对每一行使用一个距离，以像素计，表示衰减到 1/e 的行程。单个距离也可以。向右移动时拖尾在左侧。向上运动时设置 `axis="y", direction=-1`，并对每一列使用一个距离。跟随移动的轮廓，并随着速度下降把效果减弱。
 
-`ink_points` returns fractional pixel indices (x, y). The center of the upper left pixel is (0, 0). `deposit` distributes them over neighboring pixels in a (height, width) crop. Overlaps can exceed one. The example compresses that density to coverage. Use one nonnegative weight or a weight per point. Make room for drift, including any blur. Use [graphic.cover](/studio/graphic-tools#paint-moving-ink) for colored ink or `fx.matte` for two image plates. Check the compressed preview for flicker and lost fine detail.
+`ink_points` 返回小数像素索引 (x, y)。左上像素的中心是 (0, 0)。`deposit` 把它们分布到一个 (height, width) 裁剪块的相邻像素上。重叠可以超过 1。示例把该密度压缩成覆盖度。使用一个非负权重，或每个点一个权重。为漂移留出空间，包括任何模糊。彩色墨迹用 [graphic.cover](/studio/graphic-tools#paint-moving-ink)，两块图像画面用 `fx.matte`。在压缩预览中检查闪烁与丢失的细节。
 
-### Focus
+### 焦点
 
-For a new word group, give its last position to the typesetter first. Bring in the grouped ink on the established baseline. Keep the rest of the line sharp. For a larger change in depth, finish the focus shift on a selection as something nearer passes out of frame. Keep the incoming layer absent until its start frame. At zero it is already visible. For a run crossing another element, [check the actual ink](/studio/type-and-vfx#protect-a-line-while-something-crosses-it).
+对于一个新的词组，先把它的最终位置交给排版。让成组的墨迹沿既定基线进入。保持这一行的其余部分清晰。对于较大的深度变化，让选区上的焦点转移在更近的东西移出画面时完成。让进入的图层在它的起始帧之前不存在。零值时它已经可见。当一段文字穿过另一个元素时，[检查真实墨迹](/studio/type-and-vfx#protect-a-line-while-something-crosses-it)。
 
 ```python
 if frame >= arrival:
@@ -148,9 +148,9 @@ if frame >= arrival:
     plate = fx.over(plate, patch, (left, top))
 ```
 
-### Passing images
+### 掠过的图像
 
-Use actual content. Send two sets of images on separate paths at different depths. The first can accelerate while the other brakes. Vary velocity on a phrase boundary. One anchored word can stay almost completely still. Cut directly from a moving selection to the same full image. `stamp` expects centered, premultiplied tiles. Use pixel travel over **one frame**. Draw far to near and check the smallest projected gap.
+使用真实内容。让两组图像沿不同的路径、在不同的深度上行进。第一组可以加速，另一组刹车。在短语边界处改变速度。一个锚定的词可以保持几乎完全静止。从移动的选区直接切到同一幅完整图像。`stamp` 期望居中的预乘瓦片。让像素位移发生在**一帧**之内。由远及近绘制，并检查最小的投影间隙。
 
 ```python
 x, y = path(frame)
@@ -159,9 +159,9 @@ plate = fx.stamp(plate, tile, (x, y), scale=.84, angle=-4, travel=(dx, dy),
                  shutter=.42, sigma=1.3)
 ```
 
-### Light on contact
+### 接触时的光
 
-Put the light where two materials touch. An edge drawn from the subject can illuminate a nearby surface. Use `spill` on an opaque sRGB plate. It spreads energy in linear light from a mask. Give the first active state a separate exposure so the light cannot obscure it. Fade the emitter completely and compare the last frame to the clean UI.
+把光放在两种材质相触的地方。一条从主体画出的边缘可以照亮附近的表面。在不透明的 sRGB 画面上使用 `spill`。它从遮罩出发，在线性光中扩散能量。给第一个激活状态单独一次曝光，让光无法遮蔽它。把发光体完全淡出，再把最后一帧与干净的 UI 比较。
 
 ```python
 coverage, rim = front.at(t, width=.06)
@@ -169,12 +169,12 @@ plate = fx.matte(old, new, coverage)
 plate = fx.spill(plate, rim * silhouette, (91, 158, 255), radius=42, gain=.8)
 ```
 
-## Review the weak seconds
+## 复查薄弱秒段
 
 ```sh
 python "<S>/tempo.py" proof.mp4 --out pace.json --tail 1.2
 ```
 
-[The tempo check](https://github.com/Leonxlnx/cinetic/blob/main/skills/cinetic-studio/scripts/tempo.py) samples a 192-pixel preview every 100 ms using presentation timestamps. It compares frames 200 ms apart. A pixel counts if any channel changes by more than 16 code values. The reported medians describe frame area, not edit counts. `--tail` excludes the stated final hold. `--window` sets the length of the suggested review passages. The JSON includes frame numbers and a central half-width, half-height region.
+[节奏检查](https://github.com/Leonxlnx/cinetic/blob/main/skills/cinetic-studio/scripts/tempo.py)使用呈现时间戳，每 100 ms 采样一次 192 像素的预览。它比较相隔 200 ms 的帧。任一通道变化超过 16 个码值的像素即计入。报告的中位数描述的是画面面积，不是剪辑次数。`--tail` 排除指定的结尾停驻。`--window` 设定建议复查段落的长度。JSON 中包含帧号以及中央半宽、半高的区域。
 
-Watch the two weakest windows at speed beside the strongest. Find where the viewer has already understood the shot. Cut there, start the next event underneath the read, or show a second consequence. Keep deliberate rests. Several seconds of the same structure with only a timer, caret or tiny local edit deserve a new composition. Test a rapid passage without sound too. If the words become hard to follow, shorten the sentence or give it a fixed place. A pan, noise or pulsing background can inflate motion and add no information. Inspect any flashing or repeated high-contrast reversals. The measurement is an editing aid, never a quality target.
+把最弱的两个窗口与最强的一个并排快速观看。找出观众已经看懂这个镜头的位置。在那里剪，把下一个事件压在读取之下启动，或者展示第二个后果。保留有意的停顿。连续几秒都是同一结构、只有计时器、光标或微小局部编辑的画面，值得换一个新构图。也请在无声状态下测试快节奏段落。如果文字变得难以跟上，就缩短句子或给它一个固定位置。横摇、噪点或脉动的背景会夸大运动却不增加信息。检查任何闪烁或反复出现的高对比反转。这个度量只是剪辑辅助，永远不是质量目标。

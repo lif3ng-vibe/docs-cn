@@ -1,173 +1,173 @@
 ---
-title: "Direct a graphic story"
+title: "执导一个图形故事"
 ---
 
-# Direct a graphic story
+# 执导一个图形故事
 
-Use this route for motion design, kinetic type and software launches. It works with a fixed camera and a short brief. Build one striking passage in the actual medium before committing to the rest of the film. Keep the edit independent of this folder.
+这条路线适用于动效设计、动态文字与软件发布。它使用固定机位和一份简短的创作简报。在投入影片其余部分之前，先在真实媒介中打造一个抓人的段落。让剪辑独立于这个文件夹之外。
 
-## Choose the handoff
+## 选择交接
 
-Sketch the [story](/studio/motion-design#find-the-idea-people-can-retell), [movement in a phrase](/studio/motion-design#put-the-words-inside-the-action) and [time to read](/studio/motion-design#run-two-clocks) first. Use the [launch treatment](/studio/motion-design#direct-a-launch-with-several-features) for several features. [Step through four live studies](/studio/motion-design#try-the-live-studies), watch the [color study](/studio/motion-design#watch-a-complete-example) or jump straight to one operation.
+先勾画[故事](/studio/motion-design#find-the-idea-people-can-retell)、[一个短语内的运动](/studio/motion-design#put-the-words-inside-the-action)和[阅读时间](/studio/motion-design#run-two-clocks)。涉及多个功能时，使用[发布阐述](/studio/motion-design#direct-a-launch-with-several-features)。可以[逐步查看四个实时习作](/studio/motion-design#try-the-live-studies)，观看[色彩习作](/studio/motion-design#watch-a-complete-example)，或直接跳到某个操作。
 
-| What has to survive the cut | Try |
+| 必须在剪辑后存活的 | 试试 |
 | --- | --- |
-| Emphasis and pace | [Follow a phrase](/studio/graphic-tools#follow-a-phrase), [expose the moving ink](/studio/graphic-tools#keep-the-word-sharp-at-rest) |
-| The path of a mark | [Place type on a curve](/studio/graphic-tools#let-the-line-follow-the-subject), [paint a stroke](/studio/graphic-tools#draw-part-of-a-textured-stroke), [unroll it](/studio/graphic-tools#unroll-a-painting-into-a-control) |
-| Most of the sentence | [Open one gap](/studio/graphic-tools#make-an-opening), [change several groups](/studio/graphic-tools#rewrite-a-line) |
-| A stroke or silhouette | [Match its corners](/studio/graphic-tools#give-a-stroke-another-job), [let the ink run](/studio/graphic-tools#paint-moving-ink), [lift a fine trail](/studio/effects#leave-a-trail) |
-| A selected item | [Rearrange a collection around the words](/studio/graphic-tools#move-a-collection-around-the-read) |
-| An action in a recording | [Play it through a word](/studio/tools#play-footage-through-type), then let the same frame fill the screen. |
-| A sharp read during a color change | [Keep the dots clear of the type](/studio/effects#hold-the-edge-on-type) |
-| One moment of contact | [Drive layers with one edge](/studio/graphic-tools#coordinate-a-crossing), [test clearances](/studio/graphic-tools#check-a-moving-line), [match two shots](/studio/graphic-tools#compare-both-sides-of-a-cut), [review the join](/studio/tools#inspect-a-join) |
+| 强调与节奏 | [跟随一个短语](/studio/graphic-tools#follow-a-phrase)、[露出运动中的墨迹](/studio/graphic-tools#keep-the-word-sharp-at-rest) |
+| 一个标记的路径 | [把文字放在曲线上](/studio/graphic-tools#let-the-line-follow-the-subject)、[画一段笔画](/studio/graphic-tools#draw-part-of-a-textured-stroke)、[把它展开](/studio/graphic-tools#unroll-a-painting-into-a-control) |
+| 句子的大部分 | [张开一道间隙](/studio/graphic-tools#make-an-opening)、[改动多个词组](/studio/graphic-tools#rewrite-a-line) |
+| 一段笔画或剪影 | [匹配它的角点](/studio/graphic-tools#give-a-stroke-another-job)、[让墨流动](/studio/graphic-tools#paint-moving-ink)、[带起一道细拖尾](/studio/effects#leave-a-trail) |
+| 一个选中项 | [围绕文字重排一个集合](/studio/graphic-tools#move-a-collection-around-the-read) |
+| 一段录像中的动作 | [让画面从文字中穿过](/studio/tools#play-footage-through-type)，然后让同一帧铺满屏幕。 |
+| 颜色变化期间的清晰阅读 | [让网点避开文字](/studio/effects#hold-the-edge-on-type) |
+| 一个接触瞬间 | [用一条边驱动图层](/studio/graphic-tools#coordinate-a-crossing)、[测试间隙](/studio/graphic-tools#check-a-moving-line)、[匹配两个镜头](/studio/graphic-tools#compare-both-sides-of-a-cut)、[复查接缝](/studio/tools#inspect-a-join) |
 
-## Try the live studies
+## 试试实时习作
 
-Open [Motion studies](/studio-assets/studies.html) as a local file in a recent browser. The silent sketches draw on demand, even offline. Use the stops to jump, the arrows to step, Shift with an arrow to move six frames, and the layer menu to isolate type or artwork. The numbers are frames at 60 fps. Playback can skip drawings on a busy machine. Use the slider to inspect every frame or [export a specific section](/studio/tools#export-a-canvas-by-frame).
+在较新的浏览器中把[动态习作](/studio-assets/studies.html)作为本地文件打开。这些无声的草图按需绘制，离线也能运行。用停靠点跳转，用方向键逐帧，按 Shift 加方向键一次移动六帧，用图层菜单把文字或图形作品单独显示。数字是 60 fps 下的帧号。在繁忙的机器上回放可能跳过某些绘制。用滑块检查每一帧，或[导出特定区段](/studio/tools#export-a-canvas-by-frame)。
 
-| Study | Inspect | Adapt the relationship |
+| 习作 | 检查点 | 调整这种关系 |
 | --- | --- | --- |
-| Palette | At 60 a print occupies the missing noun. At 162 five samples touch their own inks. At 270 the same colors are ready to use. | Try [opening a line](/studio/graphic-tools#make-an-opening) around a real selection. Let an operation on its contents replace the sentence. |
-| Time zones | Step through 180–186. The same edge changes the sky and one digit. The suffix stays still. | [Cut both layers with one edge](/studio/graphic-tools#coordinate-a-crossing). Preserve the shared unit. Keep the two places and the instant accurate. |
-| Undo | At 64 the ink leaves before the words close up. At 147 the mark it formed is pressed. At 187 the ink returns along a new path. | [Use the real ink](/studio/effects#leave-a-trail) to form a control. Let the moving material clear the line before [changing the spacing](/studio/graphic-tools#rewrite-a-line). |
-| Stagger | At 350 change **Delay per letter** from 0 to 5 frames. Jump back to 246. See the same offsets in the keyframes, the jump, the wave and the three pieces of the mark. | Time one action first. [Shift the starts](/studio/graphic-tools#vary-just-the-starts). Let the stagger reveal an actual relationship. [Check gaps](/studio/graphic-tools#check-a-moving-line) when ink leaves a shared baseline. |
+| 色板 | 第 60 帧，一处印刷占住了缺失的名词。第 162 帧，五个样本各自触及自己的墨色。第 270 帧，同样的颜色已可取用。 | 试着围绕一个真实选区[张开一行](/studio/graphic-tools#make-an-opening)。让对其内容的操作取代那句话。 |
+| 时区 | 逐帧查看 180–186。同一条边改变了天空和一个数字。后缀保持不动。 | [用一条边剪切两个图层](/studio/graphic-tools#coordinate-a-crossing)。保留共享的单位。让两个地点与那个时刻都保持准确。 |
+| 撤销 | 第 64 帧，墨迹在文字合拢之前离开。第 147 帧，它形成的标记被按下。第 187 帧，墨迹沿一条新路径返回。 | [用真实墨迹](/studio/effects#leave-a-trail)形成一个控件。让移动的素材先清空那一行，再[改变间距](/studio/graphic-tools#rewrite-a-line)。 |
+| 交错 | 第 350 帧，把 **Delay per letter** 从 0 改成 5 帧。跳回第 246 帧。在关键帧、跳跃、波浪与标记的三个部分中看到同样的偏移。 | 先给一个动作计时。[错开起点](/studio/graphic-tools#vary-just-the-starts)。让交错揭示一种真实的关系。当墨迹离开共享基线时，[检查间隙](/studio/graphic-tools#check-a-moving-line)。 |
 
-The time example uses a single instant on 6 February 2026 at 06:00 UTC. See [Hawaii Standard Time](https://www.nist.gov/pml/time-and-frequency-division/local-time-faqs) and [Japan Standard Time](https://www.nict.go.jp/en/sts/jst.html). The skies are illustrations.
+这个时间示例使用 2026 年 2 月 6 日 06:00 UTC 的一个时刻。参见[夏威夷标准时间](https://www.nist.gov/pml/time-and-frequency-division/local-time-faqs)与[日本标准时间](https://www.nict.go.jp/en/sts/jst.html)。天空是示意性的。
 
-[Try your own line](/studio/tools#time-a-single-line) against a recording. Can the old words make room just before the new sound? Pause at that frame and decide what the picture will do with the space.
+把[你自己的台词](/studio/tools#time-a-single-line)对着录像试一试。旧词能否恰好在新的声音出现前腾出空间？在那个帧上暂停，决定画面要用这个空间做什么。
 
-For a new film, find a different subject, artwork and rhythm. Give the sound a role in the change. To see the same principles in an editable render, [animate the color question](/studio/motion-design#watch-a-complete-example).
+做一部新影片时，找一个不同的主体、素材和节奏。让声音在变化中扮演角色。想在可编辑的渲染中看到同样的原则，请[把颜色问题做成动画](/studio/motion-design#watch-a-complete-example)。
 
-## Find the idea people can retell
+## 找到人们能转述的想法
 
-Finish the sentence “I used to have to … Now I can …” in plain speech. Circle the **change**. Give it a visible form that could only belong to this subject. A long pause occupies horizontal space. A duplicate sentence speaks over itself. A color correction changes which words can be seen. Test whether a viewer could reconstruct the action by watching the middle of the film with the headlines hidden.
+用平实的口语补完这句话："我以前不得不……现在我可以……"。把**变化**圈出来。给它一个只可能属于这个主体的可见形式。一个长停顿占据水平空间。一句重复的话在自言自语。一次颜色校正会改变哪些词能被看见。测试一下：把标题藏起来，只看影片中段，观众能否重建这个动作。
 
-Write one thought aloud. Try cutting it in three different places. At one cut, let a picture take over a word. At another, hold the word while its meaning changes around it. At a third, surprise the viewer with a simple hard cut. Choose the most immediate opening. A well timed direct cut frees time for a more elaborate connection later.
+把一个想法大声说出来。试着在三个不同的位置剪它。在其中一个剪辑点，让画面接管一个词。在另一个，按住这个词，让它的含义在周围发生变化。在第三个，用一个简单的硬切给观众惊喜。选择最直接的开场。一个时机精准的直切，能为后面更精巧的衔接省出时间。
 
-**Stop the rough cut two seconds in.** What could a stranger say the film is about? For a collection tool, three beautiful images in a row could be an ad for almost anything. Let the first image get saved on the opening beat. Carry the selected color into a running search as the others arrive. If the hook needs a longer setup, make the question itself specific enough to remember. Watch again without explanatory overlays.
+**在粗剪开始两秒处停下来**。一个陌生人会说这部影片是关于什么的？对一个收藏工具来说，三张漂亮的图连成一排，几乎可以是任何东西的广告。让第一张图像在开场节拍上就被保存。当其他图像到达时，把选中的颜色带进一次正在进行的搜索。如果这个钩子需要更长的铺垫，就让问题本身具体到可以被记住。再看一遍，去掉所有解释性叠层。
 
-| Brief | Possible opening | Movement that proves it | Return |
+| 创作简报 | 可能的开场 | 能证明它的运动 | 兑现 |
 | --- | --- | --- | --- |
-| Find a spoken quote in hours of footage | Hear the last two words of the missing line | A playhead runs through a page of transcript. Matching words stay sharp. The chosen occurrence opens into its exact source frames. | The entire line plays once, uninterrupted. |
-| Show a collection of publishing tools | Begin with the correction a reader spotted | Keep the corrected word still while a headline, a cover and a narrow notification recompose around it. A brief real control explains what changed all three. | Compare the three finished editions at the same instant. |
-| Explain a time difference | Two people say “tomorrow” at the same moment | Slide a date boundary through the sentence. Keep both local times attached to that instant. | The two replies agree on an actual date. |
+| 在数小时的素材中找到一句口头引言 | 听见缺失那句话的最后两个词 | 播放头扫过一页转录稿。匹配的词保持清晰。被选中的那处展开成它的确切源帧。 | 整句话完整地播放一次，不受打断。 |
+| 展示一组出版工具 | 从读者发现的那处校正开始 | 让被校正的词保持不动，同时一条标题、一个封面和一条窄通知围绕它重新构图。一个简短的真实控件解释了是什么改变了这三者。 | 在同一时刻比较三个成品版本。 |
+| 解释一个时差 | 两个人在同一时刻说出"明天" | 让一条日期边界滑过这句话。让两个当地时间都附着在那个时刻上。 | 两个回复在真实日期上一致。 |
 
-These are alternative structures. Invent the one for this film. If the example inside the app is another product, name the subject of the film before the audience could mistake the example for it.
+这些是备选结构。请为这部影片发明一个。如果应用内的示例是另一个产品，要在观众可能把示例误当作影片主题之前，先说出影片的主题。
 
-## Put the words inside the action
+## 把文字放进动作里
 
-Sketch the **first clear read, fastest change and first clear result**. Write down what the eye follows between them and which sound lands there. Allow a sentence to span several shots. A useful board can be as short as “Find that line → the first matching syllable lights up → cut to its speaker on that exact sound”. Every line should add information the image cannot supply as quickly.
+勾画出**第一个清晰的读取、最快的变更和第一个清晰的结果**。写下眼睛在这三者之间跟随什么，以及哪个声音落在那里。允许一句话跨越几个镜头。一块有用的分镜板可以短如"找到那行字 → 第一个匹配的音节亮起 → 就在那个声音上切到说话者"。每一行都应该补充画面无法同样快地提供的信息。
 
-- **Build a sentence.** Set its final baseline and spacing first. Bring related words in as one unit. Let a short pickup make room for a longer addition. Give unstressed words less movement. [Follow the emphasis](/studio/graphic-tools#follow-a-phrase) on a changing line. A soft leading edge can bring one phrase into focus while the preceding words stay sharp. [Expose just the moving ink](/studio/graphic-tools#keep-the-word-sharp-at-rest) for a fast entrance. See [positioning a read](/studio/type-and-vfx#reserve-the-final-positions).
-- **Change the meaning in place.** Retain the subject, unit, suffix or punctuation when the thought turns. Give the changing part a real cause such as a selected option, the end of a recording or a correction. Stop moving the letters once the change lands. Use [shared outlines](/studio/type-and-vfx#keep-the-letters-that-do-both-jobs) for a word that moves into a different sentence. [Rewrite two groups](/studio/graphic-tools#rewrite-a-line) when the action has two consequences. Let a gesture [change the weight of a single word](/studio/graphic-tools#let-pressure-change-one-word).
-- **Open the line.** Let the space between two words expand around a real image, a figure or a live action. Make it readable between the words or let it take over the entire composition. Hold the sentence together when it returns. Use [Slot](/studio/graphic-tools#make-an-opening) for two surviving sides.
-- **Follow the subject.** A marked path on a map can carry [a readable line](/studio/graphic-tools#let-the-line-follow-the-subject). A column or a row can become the direction the words arrive from. Pick a real relationship and let the lettering finish on a clear baseline.
-- **Break out of the sentence.** A shape in the type can become a full field of color. A cluster of matches can reorganize into one mark. Turn a contour, sample or selection into the new picture with [InkFlow](/studio/type-and-vfx#let-one-stroke-open-into-letters), [a moving edge](/studio/graphic-tools#coordinate-a-crossing) or [a material change](/studio/tools#lead-with-the-change-in-material). Show a tangible result before asking for the next read.
+- **搭起一句话**。先定下它的最终基线与间距。让相关的词作为一个整体进入。让一个短小的起音为更长的补充腾出空间。非重读的词少动。在变化的一行上[跟随强调](/studio/graphic-tools#follow-a-phrase)。一个柔和的前沿可以在前面的词保持清晰的同时，把一个短语带入焦点。想要快速入场，请[只露出运动中的墨迹](/studio/graphic-tools#keep-the-word-sharp-at-rest)。参见[为读取定位](/studio/type-and-vfx#reserve-the-final-positions)。
+- **在原地改变含义**。当想法转折时，保留主语、单位、后缀或标点。给变化的部分一个真实的原因，例如一个被选中的选项、一段录像的结束或一次校正。变化落定之后就停止移动字母。一个移入另一句话的词，用[共享轮廓](/studio/type-and-vfx#keep-the-letters-that-do-both-jobs)。当动作有两个后果时，[改写两个词组](/studio/graphic-tools#rewrite-a-line)。让一个手势[改变单个词的字重](/studio/graphic-tools#let-pressure-change-one-word)。
+- **张开这一行**。让两个词之间的空间围绕一幅真实图像、一个图形或一段实拍而扩张。让它在词与词之间保持可读，或让它接管整个构图。当它收回来时，把句子重新拢住。有两个需要存活的侧边时，用 [Slot](/studio/graphic-tools#make-an-opening)。
+- **跟随主体**。地图上一条标记过的路径可以承载[一行可读的文字](/studio/graphic-tools#let-the-line-follow-the-subject)。一列或一行可以成为文字进入的方向。选一个真实的关系，让字形绘制落在一条清晰的基线上。
+- **冲出句子**。文字里的一个形状可以变成一整片颜色。一簇火柴可以重组成一个标记。用 [InkFlow](/studio/type-and-vfx#let-one-stroke-open-into-letters)、[一条移动的边](/studio/graphic-tools#coordinate-a-crossing)或[一次材质变化](/studio/tools#lead-with-the-change-in-material)，把一条轮廓、一个样本或一个选区变成新的画面。在要求下一次读取之前，先展示一个可触知的结果。
 
-Prefer short, centered, single-line copy in a regular or medium sans. Keep the letter spacing native or gently tight. Check the spaces around punctuation and joins at phone width. Use one focal phrase, even in a dense composition. Give the strongest verb a single expressive move. Repeating the same trick on every noun flattens the rhythm.
+文案宜短、居中、单行，用 regular 或 medium 字重的无衬线体。字距保持原生或略微收紧。在手机宽度下检查标点与接合处周围的空隙。即使构图再密，也只用一个焦点短语。给最有力的动词一个有表现力的动作。在每个名词上重复同一招会让节奏变平。
 
-**Try the caption test.** Hide all editorial words and play the action. If you could put the same caption back anywhere, the typography still has no role. Look for an action the lettering can perform. In a train app, “Which car?” might part around a train diagram. The selected car number stays put as the word “Which” rolls away to reveal the answer. Preserve a clear word and an actual result on either side. Give the next shot a different job. Preserve a good silent demonstration when language would get in its way.
+**试试字幕测试**。藏起所有编辑性词语，播放动作。如果同一条字幕可以放回任何位置，那么排印仍然没有发挥作用。寻找字形绘制能够执行的动作。在一个列车应用里，"哪节车厢？"可以沿一张列车图分开。被选中的车厢号保持原位，而"哪节"一词滚开，露出答案。在两侧各保留一个清晰的词和一个真实的结果。给下一个镜头一份不同的工作。当语言会成为障碍时，保留一个出色的无声演示。
 
-### Compose a sentence across shots
+### 跨镜头组织一句话
 
-Try these in sketches. Pick the one that best fits the subject.
+在草图里试试这些。选出最贴合主体的一种。
 
-| What changes | First read | At the cut | After the cut |
+| 变化的是什么 | 第一次读取 | 剪辑点上 | 剪辑点后 |
 | --- | --- | --- | --- |
-| A choice | A whole question appears in two spoken groups. | Place two true options inside the sentence. Change focus once. | Start the answer with the chosen word in exactly that position. Move it into a real result. |
-| A number | Hold the quantity and unit on a common baseline. | Keep one column visible as the quantity changes. Let the moving part come from measured data. | The surviving digits become a count on the actual item. Clear the surrounding words once. |
-| Many to one | A query stays sharp. Related items accumulate in the margins. | Run a fast series of cuts around a single match. Let its neighbors leave on different depths. | The selected item opens to show a detail the viewer recognizes from the question. |
-| One to many | A correction appears inside the original sentence. | Keep the edited word sharp as the surrounding layout changes size. | Reveal other real destinations carrying that same edit. Let one take the whole frame. |
+| 一个选择 | 一个完整的问题分两个口语组出现。 | 把两个真实选项放进句子里。只变换一次焦点。 | 让答案以被选中的词开始，位置与之前完全一致。把它移进一个真实结果。 |
+| 一个数字 | 让数量与单位共享一条基线。 | 数量变化时保持一列可见。让移动的部分来自实测数据。 | 存活的数字变成实际物品上的一个计数。把周围的词清理一次。 |
+| 多到一 | 一个查询保持清晰。相关条目在页边累积。 | 围绕唯一一个匹配快速连续剪辑。让它的邻居在不同的深度离开。 | 被选中的条目展开，露出一个观众能从问题里认出的细节。 |
+| 一到多 | 一处校正出现在原句之中。 | 周围版式改变尺寸时，被编辑的词保持清晰。 | 展示其他承载同一处编辑的真实目的地。让其中一个占满整个画面。 |
 
-Read each line aloud with the sound off. Replace feature names with the thing a person can now do. Cut trailing words when an actual picture finishes the sentence. Hold every part needed for a first viewing. If a sequence contains several consecutive independent headings, join two with a verb, then show that verb happening.
+关掉声音，把每一行读出来。把功能名换成一个人现在能做到的事。当一幅真实的画面能补完句子时，剪掉句尾的词。保留首次观看所需的每一个部分。如果一个序列里有几个连续的独立标题，就用一个动词把其中两个连起来，然后展示这个动词正在发生。
 
-## Cut the repeat
+## 剪掉重复
 
-Stop at the **first frame that proves the behavior**. Play the next two seconds twice. What else has the viewer learned, felt or had time to read? A turn, a different camera angle or a second trip across an illustration can consume a whole sentence while saying the same thing. Keep the extra time when it lets someone compare, anticipate or understand. Otherwise try a different consequence of the same action.
+停在**第一个证明该行为的帧**上。把接下来两秒播放两遍。观众还学到了、感受到了或有时间读到了什么？一个转向、一个不同的机位或第二次掠过一幅插画，都可能消耗掉一整句话却只说了同一件事。如果多出的时间能让人比较、预期或理解，就保留它。否则，试试同一动作的另一个后果。
 
-For example, a drawing follows the pointer. The first turn establishes the rule. Now put the lettering under the same rule. A pair of circular details in the drawing can supply the two o’s in “follow”. Fit them to the actual counters and baseline, then release the rest of the line. Let the pointer tug one end of the phrase. A short delay travels back through the letters. The viewer can see what else responds, even on mute.
+例如，一幅图跟随指针。第一个转向确立了规则。现在把字形绘制放进同一条规则。图里一对圆形细节可以充当"follow"里的两个 o。把它们贴合到真实的字腔与基线，再放开这一行的其余部分。让指针拽住短语的一端。一小段延迟沿字母往回传。即使在静音状态下，观众也能看到还有什么在响应。
 
-Work backwards from the typeset result. Measure the final letter shapes in the intended face. Match the centers, widths and holes to the source details **before** animating. Give the parts different release times. Move the surrounding picture out as the letters become distinct. Bring back the exact shaped line for the read. Try [matched contours](/studio/graphic-tools#give-a-stroke-another-job) or a cut at the matching silhouette. Check the gaps between moving letters and the path of the pointer.
+从排版完成的成品倒推。用预定字体测量最终的字母形状。在开始动画**之前**，把中心、宽度和字洞对齐到源细节。给各部分不同的释放时间。当字母变得可辨时，把周围的画面移出去。为读取带回那条精确成形的行。试试[匹配的轮廓](/studio/graphic-tools#give-a-stroke-another-job)或在匹配剪影处的剪辑。检查移动字母之间的间隙以及指针的路径。
 
-If the product only supports one specific interaction, stay faithful to that limit. A second result can be an editorial comparison or the original input seen in a new light. A tutorial may need a second pass in the same view.
+如果产品只支持一种特定的交互，就忠实于这个限制。第二个结果可以是一次编辑性的比较，或是换一种眼光看到的原始输入。一个教程可能需要在同一视图里再走一遍。
 
-## Run two clocks
+## 跑两只钟
 
-The audience needs time to understand the thought. The picture can move much faster around it. Try a short phrase readable for 0.9–1.6 seconds while a selection passes, a second detail arrives and the background clears. Read it aloud in context. Hold longer for unfamiliar language. Keep movement out of the area the viewer still needs to read.
+观众需要时间理解这个想法。画面可以在它周围移动得快得多。试着让一个短语保持 0.9–1.6 秒可读，在此期间一个选区经过、第二个细节到达、背景清理干净。在上下文中把它读出来。对不熟悉的语言停留更久。让运动避开观众仍需要阅读的区域。
 
-Here is one **local** timing test at 60 fps. Time zero is the instant an edge hits a word. Negative offsets are pickups. Adapt to the distance, sound and type size.
+下面是一个在 60 fps 下的**局部**时序测试。零时刻是一条边撞上一个词的瞬间。负偏移是起音。请根据距离、声音和文字大小做调整。
 
-| Frames | Action |
+| 帧 | 动作 |
 | --- | --- |
-| −18 to −7 | Already readable. A selected object accelerates toward the line. |
-| −6 to −1 | A nearby space opens. The subject stays sharp. Let the ear hear the pickup. |
-| 0 to +4 | The crossing swaps foreground and ground. Place a brief displacement or coarse patch only where the two meet. |
-| +5 to +14 | The object decelerates at its destination. Its interior resolves to the actual answer. |
-| +15 onward | Protect the result. A secondary element can finish moving at the edge while the next sound begins. |
+| −18 到 −7 | 已经可读。一个被选中的对象向这行字加速。 |
+| −6 到 −1 | 附近的一个空间张开。主体保持清晰。让耳朵听见那个起音。 |
+| 0 到 +4 | 这次交叠交换了前景与底。只在两者相遇之处放置一个短暂的位移或粗糙补丁。 |
+| +5 到 +14 | 对象在目的地减速。它的内部化解为真实的答案。 |
+| +15 起 | 保护结果。下一个声音开始时，一个次要元素可以在边缘处继续完成移动。 |
 
-For a different rhythm, cut directly on contact. Let one frame cover a large change of scale. Keep either the moving direction or the recognition point continuous. Contrast a cluster of short events with a genuinely quiet hold.
+想要不同的节奏，就在接触的瞬间直接切。让一帧覆盖一次大幅度的尺度变化。保持运动方向或识别点中的至少一个连续。把一组短事件与一个真正安静的停驻放在一起对比。
 
-## Direct a launch with several features
+## 执导一个多功能的发布
 
-Give the audience one reason to care about all of them. A question can set off a search. The matching word can select a clip, the clip can become a caption and the caption can move into a finished export. Carry the actual content through each action. If the features are independent, keep one organizing device such as the same destination, a fixed reading point or a repeated sound with a new response.
+给观众一个关心所有这些功能的理由。一个问题可以引发一次搜索。匹配的词可以选中一个片段，片段可以变成一条字幕，字幕可以移动进一个完成的导出。让真实内容贯穿每个动作。如果各功能彼此独立，就保留一个组织手段，例如同一个目的地、一个固定的阅读点，或一个以新响应反复出现的声音。
 
-Move between **the idea, the interaction and its consequence**. An overview can show several destinations in rapid succession. Hold the one that explains the benefit. Go into the real UI for the decisive action, large enough to recognize its controls and neighbors. Let the result move beyond the interface. Check logos and colors against primary assets. Use captured or measured UI whenever authenticity matters. A graphic interpretation outside the interface should be clearly editorial.
+在**想法、交互与它的后果**之间移动。一个总览可以快速连续展示几个目的地。停在解释收益的那一个上。进入真实 UI 完成决定性的动作，大到足以认出它的控件与相邻元素。让结果移动到界面之外。对照原始素材检查 logo 与颜色。凡是真实性重要的地方，就用截取或实测的 UI。界面之外的图形演绎应当明显是编辑性的。
 
-**Test the middle of the film without its explanatory labels.** Leave real UI strings in place. Can someone still tell which words were selected, where they went and what changed? A reveal can stall if an unchanged panel stays on screen while the editor adds a second copy, a badge and an arrow. Try letting the selection itself leave. Preserve its spelling, baseline or color as it takes on a new function. Show enough context at the destination for the new role to be clear. A comparison may genuinely need both versions visible.
+**在去掉解释性标签的情况下测试影片中段**。保留真实的 UI 字符串。别人还能说出哪些词被选中、它们去了哪里、什么变了？如果一个未曾变化的面板一直留在屏幕上，而编辑者又添加了第二份副本、一个徽标和一支箭头，那么一次揭示可能会卡住。试着让选区自己离开。当它承担新功能时，保留它的拼写、基线或颜色。在目的地展示足够的上下文，让新角色一目了然。一次比较可能确实需要两个版本同时可见。
 
-Try a passage where the density changes sharply. A conversation could fill a silhouette with its many replies. One of those lines can swell to fill the screen. The audience only needs to read the chosen reply. Keep the directing idea visible at phone size, even if the fine detail drops away. Use the actual subject to find a fresh silhouette and a different action.
+试试一个密度急剧变化的段落。一场对话可以用它的许多回复填满一个剪影。其中一行可以胀大并铺满屏幕。观众只需要读到被选中的那条回复。即使细节淡去，也要让执导的构想保持手机尺寸下可见。用真实主体去寻找一个新鲜的剪影和一个不同的动作。
 
-Follow the [Threadway launch](https://github.com/Leonxlnx/cinetic/blob/main/skills/cinetic-studio/scripts/launch_study.py) at frames 40, 116, 192, 351, 411, 470, 594 and 704. Watch how long the same sentence stays on screen as its role changes. The two speakers, conversation and app are original to this example. Supply a regular or medium sans with a single enclosed space in both p and P. Choose fresh paths and replace `<S>` with the skill’s `scripts` directory.
+在第 40、116、192、351、411、470、594 和 704 帧跟随这个 [Threadway 发布](https://github.com/Leonxlnx/cinetic/blob/main/skills/cinetic-studio/scripts/launch_study.py)。观察同一句话随着角色变化在屏幕上停留多久。两位说话者、这段对话和这个应用都是本示例原创。提供一个 regular 或 medium 字重的无衬线体，其 p 与 P 都带有一个封闭内空间。选择新的路径，并把 `<S>` 替换为该技能的 `scripts` 目录。
 
 ```sh
 python "<S>/launch_study.py" --font "fonts/Medium.ttf" --sheet conversation.png
 python "<S>/launch_study.py" --font "fonts/Medium.ttf" --movie conversation.mp4 --height 540 --samples 2
 ```
 
-- **From conversation to decision.** Read the question first. The chatter in the two profiles can go by too quickly to read. A single reply flattens out on its baseline as all the others recede.
-- **From decision to source.** The closing quote grows behind the words. A solid area inside its stroke grows to cover the frame. The decision stays sharp as its ink reverses and the original message appears around it.
-- **From source to follow-up.** The second clause leaves the conversation. The name and the action change places. The lowercase p turns into a capital P while the rest of the action holds together. The crossing falls outside the two pieces of type, even as the distance between them changes.
-- **From task to signature.** The empty checkbox unspools into the mark. A check would have claimed the task was done.
+- **从对话到决定**。先读那个问题。两个头像里的闲聊可能快到来不及读。当所有其他回复后退时，一条单独的回复在它的基线上摊平。
+- **从决定到来源**。收尾的引号在文字后面长大。它笔画内部的一块实心区域长大到覆盖画面。当它的墨迹反转、原始消息在周围出现时，决定保持清晰。
+- **从来源到跟进**。第二个分句离开对话。名字与动作交换位置。小写 p 变成大写 P，动作的其余部分保持连贯。即使两者之间的距离在变化，交叠也落在两块文字之外。
+- **从任务到签名**。空的复选框舒展开来变成那个标记。一个对勾会宣告任务已经完成。
 
-Try taking the name out of the sentence. What evidence of assignment would you have left? Find the one piece of evidence that matters for your own product before choosing a transition.
+试着把名字从句子里拿掉。你还剩下什么指派证据？在选择转场之前，先为你的产品找到那一件重要的证据。
 
-For a tutorial, keep the full [workflow](/studio/directing). For a real object or a photography brief, use [physical direction](/studio/launch#let-the-product-lead). Respect an explicit visual treatment. The proportions depend on the brief.
+做教程时，保留完整的[工作流](/studio/directing)。面对真实物体或摄影类创作简报，使用[实物执导](/studio/launch#let-the-product-lead)。尊重明确指定的视觉处理。比例取决于创作简报。
 
-## Build depth in the drawing
+## 在绘制中构建深度
 
-Pick a foreground, a reading plane and a background. Let them overlap at different speeds. Try a sharp foreground occlusion, a defocused incoming shape and an immediate cut back to sharp artwork. In a flat brand system, depth can come entirely from cropping and the order in which shapes cover one another. Keep the same color logic, silhouette and timing across cuts.
+选定一个前景、一个阅读平面和一个背景。让它们以不同的速度相互交叠。试试一个清晰的前景遮挡、一个失焦的进入形状，以及一次立刻切回清晰图形作品的剪辑。在一个扁平的品牌系统中，深度可以完全来自裁切以及形状相互覆盖的顺序。在各个剪辑点保持相同的颜色逻辑、剪影与时序。
 
-A shape with a useful **inside** can reveal actual material. A graphic selection can become a wide aperture. For a live waveform, derive its profile from the recording. For a grid, let one correct result stay put while the remaining cells accelerate away. For a pixel transition, sample the source around the active contour and restore the target at native resolution. Leave clear detail on either side of the change. See [local effects](/studio/effects) for focus, color, masks and motion exposure.
+一个拥有可用**内部**的形状可以露出真实素材。一个图形选区可以变成一个宽大的孔径。对于实时波形，从录像中推导它的轮廓。对于网格，让一个正确结果留在原地，其余单元格加速离去。对于像素转场，围绕活动轮廓采样源图像，并以原生分辨率恢复目标。在变化两侧留下清晰的细节。焦点、颜色、遮罩与运动曝光，参见[局部特效](/studio/effects)。
 
-If the effect still works unchanged after swapping in an unrelated product, test a simpler cut. Remove ornamental geometry, arbitrary light leaks, blurred duplicates, lens moves over static screens and props invented to fill time. A memorable visual often comes from making one small, truthful action very large.
+如果换上一个无关产品后这个效果依然原样成立，那就测试一个更简单的剪辑。移除装饰性几何、任意的漏光、模糊的复本、在静态屏幕上的运镜，以及为填充时间而发明的道具。一个令人难忘的视觉，往往来自把一个微小而真实的动作放得非常大。
 
-## Watch a complete example
+## 看一个完整示例
 
-The [eight-second study](https://github.com/Leonxlnx/cinetic/blob/main/skills/cinetic-studio/scripts/graphic_study.py) is a silent visual question. Run it in a new project with a local, regular-width sans. `<S>` is the path to this skill’s `scripts` directory. The sheet needs NumPy, Skia and HarfBuzz. The movie also uses FFmpeg.
+这个[八秒习作](https://github.com/Leonxlnx/cinetic/blob/main/skills/cinetic-studio/scripts/graphic_study.py)是一个无声的视觉提问。在一个新项目中用一个本地、regular 宽度的无衬线体运行它。`<S>` 是本技能 `scripts` 目录的路径。生成图集需要 NumPy、Skia 和 HarfBuzz。影片还需要 FFmpeg。
 
 ```sh
 python "<S>/graphic_study.py" --font "fonts/Medium.ttf" --sheet study.png
 python "<S>/graphic_study.py" --font "fonts/Medium.ttf" --movie study.mp4
 ```
 
-At 60 fps, compare four moments. Watch how the same piece of lettering changes its job.
+在 60 fps 下比较四个时刻。观察同一段字形绘制如何改变自己的职责。
 
-- Frame 52. Read the question on one baseline. The word “blue” already has the color it will use throughout.
-- Frames 76–123. The neighboring words leave. The two samples come from the **same** shaped word.
-- Frames 163–219. Compare the fixed samples while the grounds trade places. Keep the samples identical.
-- Frames 245–358. Ink from both samples meets in the middle. One connected shape supplies the answer. Its color becomes the next ground.
+- 第 52 帧。在一条基线上读那个问题。词 "blue" 已经带上它贯穿全片将使用的颜色。
+- 第 76–123 帧。相邻的词离开。两个样本来自**同一个**已整形的词。
+- 第 163–219 帧。在底色交换位置时比较固定不变的样本。保持样本完全一致。
+- 第 245–358 帧。两个样本的墨迹在中间相遇。一个连通的形状给出答案。它的颜色成为下一块底色。
 
-For a new sequence, pick an action from the [graphic tools](/studio/graphic-tools) or work in your own renderer. Test the first readable image and the fastest transition at the intended size before building the rest.
+做一个新序列时，从[图形工具](/studio/graphic-tools)中挑一个动作，或在你自己的渲染器中工作。在构建其余部分之前，先在预期尺寸下测试第一幅可读图像与最快的转场。
 
-## Review the weak passage
+## 复查薄弱段落
 
-Watch once without sound. Can you name the subject and say what changed? Then play just the sound. Does the rhythm still have a setup, a change and a landing? Finally watch both at phone width. Inspect the moment of maximum overlap and the first still frame after it.
+无声看一遍。你能说出主体是什么、什么变了吗？然后只放声音。节奏是否仍然有铺垫、变化和落点？最后在手机宽度下把两者一起看。检查交叠最大的时刻以及它之后的第一帧静止画面。
 
-- **All words.** Remove a line and replace the missing idea with an action the viewer can follow. Keep a small language cue if the result could be ambiguous.
-- **All screens.** Take the result out of the UI for one passage. Move it into another context while it still means the same thing.
-- **All illustration.** Cut to the first response. Try carrying a meaningful part of the drawing into a phrase the viewer needs next. Keep decorative scenery out of that exchange.
-- **All effects.** Pause in the middle. If you have lost the subject, preserve one letter, color, edge or position and cut sooner.
-- **Feels slow.** Advance the next cue under the existing read. Eliminate resets between shots. Keep enough clear frames for new information.
-- **Feels frantic.** Hold one answer through multiple movements. Simplify the background nearest the read. Remove a redundant word or effect before stretching the entire film.
+- **全部文字**。删掉一行，用一个观众能跟上的动作替换缺失的想法。如果结果可能有歧义，保留一个小的语言提示。
+- **全部屏幕**。在一个段落里把结果从 UI 中拿出来。在它仍然表达同一含义时，把它移进另一个语境。
+- **全部插画**。切到第一个响应。试着把绘制中有意义的一部分带进观众接下来需要的一个短语。别让装饰性的布景进入那次交换。
+- **全部特效**。在中途暂停。如果你已经失去了主体，就保住一个字母、一种颜色、一条边或一个位置，并更早地剪。
+- **感觉慢**。让下一个提示压在现有读取之下前进。消除镜头之间的复位。为新信息保留足够多的清晰帧。
+- **感觉慌乱**。让一个答案穿过多个运动保持不动。简化离读取最近的背景。在拉伸整部影片之前，先去掉一个冗余的词或效果。
 
-Use the [launch review](/studio/tools#review-a-delivered-file) for a graphic launch. Mark the first clear frame and last useful moment of the real line. Use the actual motion and carry in the edit map. [Loop the approach, contact and result](/studio/tools#inspect-a-join) including the images just outside a cut. Compare the weakest passage to a second cut on the same soundtrack. Recheck the rendered file.
+图形类发布请使用[发布复查](/studio/tools#review-a-delivered-file)。标出真实行的第一个清晰帧和最后一个有用时刻。使用真实运动并带入剪辑映射。[循环播放接近、接触与结果](/studio/tools#inspect-a-join)，包括剪辑点两侧紧邻的画面。把最弱的段落与同一音轨上的第二个剪辑点比较。重新检查渲染出的文件。

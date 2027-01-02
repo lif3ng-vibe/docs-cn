@@ -1,220 +1,220 @@
 ---
-title: "Direct a launch"
+title: "发布执导"
 ---
 
-# Direct a launch
+# 发布执导
 
-A launch film makes a case for the product. Someone watching with the sound off should be able to repeat the case. Someone turning it back on should feel why the movement works. Spend the production effort on the handful of seconds where language, visual invention and product behavior become the same thing.
+一部发布影片为产品提出一个论点。静音观看的人应该能复述这个论点。重新打开声音的人应该感受到运动为何成立。把制作精力花在那几秒钟上——语言、视觉发明与产品行为在那里变成同一件事。
 
-[Graphic storytelling](/studio/motion-design) · [Effects and timing](/studio/effects) · [Writing](/studio/launch#write-the-film-before-the-shot-list) · [Motion](/studio/launch#put-the-words-in-motion) · [Reading a reference](/studio/launch#read-a-transition) · [Without a reference](/studio/launch#invent-from-a-product-alone) · [Sound](/studio/launch#let-a-recording-change-the-picture) · [Review](/studio/launch#decide-whether-the-cut-deserves-to-ship)
+[图形叙事](/studio/motion-design) · [特效与时序](/studio/effects) · [写作](/studio/launch#write-the-film-before-the-shot-list) · [运动](/studio/launch#put-the-words-in-motion) · [读一次参考](/studio/launch#read-a-transition) · [没有参考时](/studio/launch#invent-from-a-product-alone) · [声音](/studio/launch#let-a-recording-change-the-picture) · [复查](/studio/launch#decide-whether-the-cut-deserves-to-ship)
 
-## Choose the subject of the movement
+## 选择运动的主体
 
-For a physical product, plan around a real change in use. Show which surface moves, where weight transfers and how contact changes the silhouette. Use lighting to keep scale, features and orientation clear. Let the cut reveal what is newly possible. A profile seen in the opening might fit a new space in the closing shot. A graphic explanation can make an internal action visible between them.
+对于实体产品，围绕使用中的一次真实变化来规划。展示哪个表面在动、重量向哪里转移、接触如何改变剪影。用灯光保持尺度、特征与朝向清晰。让剪辑点揭示新的可能性。开场里看到的侧面轮廓，也许在结尾镜头里嵌入一个新空间。中间可以用一段图形化的解释让一个内部动作可见。
 
-For software, spend the big visual moments on **what changes on screen**. In [a launch with several features](/studio/motion-design#direct-a-launch-with-several-features), make the actions depend on one another. A word becomes the query. A query fans into real matches. The correct phrase remains sharp while surrounding lines accelerate past it. On a cut the phrase is already in its destination. The camera can stay still through the entire passage.
+对于软件，把大的视觉时刻花在**屏幕上改变了什么**。在[一部有多个功能的发布影片](/studio/motion-design#direct-a-launch-with-several-features)里，让动作相互依赖。一个词变成查询框。一次查询散开成真实的匹配结果。正确的短语保持清晰，周围的行加速掠过它。到一个剪辑点上，这个短语已经在它的目的地。整段过程中相机可以保持不动。
 
-Make one strip of five beats sampled **at equal times** from an admired passage and one from the new film. Then take the fastest three consecutive frames from each. Ask two different questions.
+从一个令人欣赏的段落与这部新影片里，各做一条按**等时距**采样、含五个节拍的条带。再从每条里取出最快的连续三帧。问两个不同的问题。
 
-- What would someone remember looking at? A prop that appears for an instant in the first strip should not become the main character of the second. Treat background photography, illustrated content and examples inside apps as supporting material. Keep them within their role.
-- What actually produces the impression of speed? Look for the first completely readable group, the movement past its edges and the cut hiding between the two extremes. Try those decisions using the product’s own content. Copy no artwork.
+- 看过之后，人们会记住什么？在第一条带里只出现一瞬的道具，不应成为第二条带的主角。把背景摄影、插画内容与应用内的示例当作支撑素材。让它们守在本分之内。
+- 到底是什么制造了速度感？寻找第一个完全可读的组、越过其边缘的运动，以及藏在两个极端之间的剪辑点。用产品自己的内容试这些决定。不要照搬任何图形作品。
 
-Keep the editorial line short and singular even as the imagery gets rich. A film about writing can spend a few frames inside a precise text selection. It need not become a film about pens, paper or desks. For hardware the physical product can itself be the reason to look. Follow the subject the viewer came to see.
+即使画面变得丰富，剪辑主线也要保持短促且单一。一部关于写作的影片可以在一次精确的文字选区里停留几帧。它不必变成一部关于钢笔、纸或书桌的影片。对硬件而言，实体产品本身就可以是观看的理由。跟随观众前来观看的那个主体。
 
-### Let the product lead
+### 让产品主导
 
-Make the most ambitious shot understandable with the headline hidden. Put the task in the actual app first. Identify the element a person will act on, its starting state, what happens during the action and what visibly changes. Keep the input or the user’s choice visible long enough to make the result feel earned. A pause on that result can be more convincing than a confirmation line.
+把最大胆的镜头做到藏起大标题也能看懂。先把任务放进真实的应用里。辨认出人要操作的元素、它的初始状态、动作过程中发生什么、以及什么可见地改变了。让输入或用户的选择在画面里停留足够久，使结果显得来之不易。在那个结果上的一次停顿，可能比一行确认文字更有说服力。
 
-For instance, a user removes duplicate contacts. Two identical names in a real list move together. The name that stays in place inherits the missing row’s details. Pull back as the other pairs resolve. The viewer sees why the number at the top falls. Show that same total when the user selects the audience. A cut from the falling count to the new total can do more than another sweep through the list.
+比如，一个用户删除重复联系人。真实列表里两个相同的名字向一起移动。留在原地的名字继承了消失那一行的详情。随着其余各对逐一消解，镜头后拉。观众看清了顶部的数字为什么会下降。当用户选择受众时，再展示同一个总数。从正在下降的计数切到新总数，可能比再扫一遍列表更有力。
 
-- **Distinguish the product from its parent and its integrations.** Identify the correct mark from a primary source. Compare it to the app launcher, navigation, product site and current docs. Reproduce the interaction in the surface where it actually happens. Preserve what makes the active object clear, including the header, selected item, neighboring content and control states.
-- **Compose for the smallest screen.** First make the interface large enough to read. Crop toward the active area when necessary. Keep a familiar landmark as you change scale. Show the real cursor, gesture, pressed state and consequence only where the product uses them. Check the click target at the moment of contact.
-- **Choreograph depth inside the action.** Move one edge toward the camera. Reveal the thing it occluded. Let its material, focus and shadow change with its angle. A rearranging grid needs orderly rows and a clear destination. Follow a complex pass with an unambiguous cut or a nearly still read. A constant wave, tunnel, halo or trail makes every event feel the same.
-- **Respect the contour.** Compare native marks against the projected shapes when they first read, while passing each other and at rest. Preserve holes and proportions. Space visible edges after projection. Apply the same transform to the fill, mask and contact shadow. Keep final brand lettering intact through its reveal.
-- **Make room for both language and picture.** Hide the large copy, freeze the camera and remove the pointer. Can someone still tell what changed? Restore the line, hide the example and read aloud. Does the line give the change a purpose? If most of the film becomes empty in either test, move an action from the copy into the image or let the words clarify what is at stake. These tests are for direction. They do not impose a quota.
+- **把产品与其母品牌及集成区分开**。从一手来源辨认正确的标识。把它与应用启动器、导航、产品网站与现行文档比较。在交互真实发生的表面上复现它。保留让活动对象清晰的一切，包括页头、选中项、相邻内容与控件状态。
+- **为最小的屏幕构图**。先让界面大到能读。必要时向活动区域裁切。改变尺度时保留一个熟悉的地标。只在产品真实使用它们的地方展示真实的指针、手势、按下状态与后果。在接触的那一刻检查点击目标。
+- **在动作内部调度纵深**。把一条边缘向相机移来。揭示它曾遮挡的东西。让它的材质、焦点与阴影随角度变化。一个重排的网格需要整齐的行与清晰的目的地。一个复杂的横移之后，接一个不含歧义的剪辑点或一次近乎静止的读取。持续的波浪、隧道、光环或拖尾会让每个事件都感觉一样。
+- **尊重轮廓**。在第一次可读时、彼此掠过时与静止时，把原生标识与投影后的形状作比较。保留孔洞与比例。投影之后再安排可见边缘的间距。对填充、遮罩与接触阴影应用同一个变换。在最终品牌字形的揭示过程中保持其完整。
+- **给语言和画面都留出空间**。藏起大段文案，冻结相机，移走指针。还有人能说出什么变了吗？恢复这行字，藏起示例，读出声。这行字给了变化一个目的吗？如果在任一测试里影片的大部分都变空了，就把一个动作从文案挪进画面，或让文字讲清利害关系。这些测试服务于执导。它们不设配额。
 
-When a viewer flags an intermediate frame, locate that phase in the source timeline. Check the approach and exit one frame at a time. Fix the trajectory, visibility, content or draw order causing the defect. Compare both versions at the original cadence with the same audio. Keep the parts the viewer liked.
+当观众指出一个中间帧有问题时，在源时间轴上定位那个阶段。逐帧检查进入与退出。修掉造成缺陷的轨迹、可见性、内容或绘制顺序。在原始节奏、同一音频下比较两个版本。保留观众喜欢的部分。
 
-## Write the film before the shot list
+## 在镜头清单之前写好影片
 
-**Start with a human sentence.** Who needs what, what does the product change and why does the difference matter? Explain it to someone who has never heard the name. Use specific verbs and nouns from their work. Highlight the part that would be surprising to them. Check the claim against the real product. A release video may introduce something genuinely new. For a concept ad about an established feature, demonstrate its usefulness without inventing news.
+**从一个说给另一个人听的句子开始**。谁需要什么、产品改变了什么、这个差别为什么重要？向一个从没听过这个名字的人解释它。使用其工作中具体的动词与名词。高亮会让他们吃惊的部分。对照真实产品核实这个声明。一部发布影片可以介绍真正的新东西。对于围绕既有功能的概念广告，演示它的用处，不要编造新闻。
 
-**Now write only the words people will see.** Write continuous copy in the audience’s language. Read it aloud in one pass. Draw boundaries around small units of meaning. A word can arrive by itself when the preceding phrase tells the eye exactly where to look. A long product name, an unfamiliar term or a real number needs more time. Mark the words the visuals can say better. A film with narration can let the voice bridge more of the sentence. Without narration, check each missing subject, pronoun, connector and unfinished thought.
+**现在只写观众会看到的词**。用受众的语言写连续的文案。一口气读出声。围绕小的意义单元画出边界。当前面的短语已告诉眼睛该看哪里时，一个词可以独自出现。一个长的产品名、一个陌生的术语或一个真实的数字需要更多时间。标出画面能说得更好的词。有旁白的影片可以让声音跨接句子的更多部分。没有旁白时，逐一检查每个缺失的主语、代词、连接词与没说完的想法。
 
-**Get to the point early.** For a launch, establish the category and distinctive promise in the first few seconds and identify the product in the opening phrase or its immediate answer. A beautiful anonymous introduction can cost the most valuable part of the ad. A surprising visual question works when its answer arrives while the question is fresh. A build to a later name reveal can work when the viewer already knows what is being offered.
+**尽早切入要点**。对于发布影片，在前几秒确立品类与独特承诺，并在开场的短语或它的直接回应中认出产品。一段美丽却匿名的开场，可能赔掉广告最有价值的部分。一个出人意料的视觉提问，在其答案趁问题还新鲜时到达才成立。一个铺垫到后面才揭示名字的做法，在观众已经知道要提供什么时才成立。
 
-**Develop the claim.** Give the viewer two or three consequences of the same useful change. Design a compact demonstration for each assertion that needs evidence. Use the actual product vocabulary where it helps recognition. Show the difference in an example someone could plausibly use. Carry the consequence into the next sentence. Find one objection or special case that makes the second half more interesting. End on the benefit the opening made us want. Remove explanations that simply repeat the picture.
+**发展这个论点**。给观众两三个同一有用变化带来的后果。为每个需要证据的主张设计一个紧凑的演示。在有助于辨认时使用产品自己的词汇。在一个人们真可能用到的示例里展示差异。把后果带进下一句话。找到一个反对意见或特例，让后半段更有意思。在开场让我们期待的那个好处上收尾。删掉只是重复画面的解释。
 
-### Edit at the word level
+### 在词的层面剪辑
 
-| Draft problem | Stronger writing decision | Motion opportunity |
+| 草稿问题 | 更强的写作决定 | 运动机会 |
 | --- | --- | --- |
-| “Meet the future of work” | Name the task someone can finish. For a scheduling tool, try “Find a time all six can make”. | Six different openings move into alignment around a single time. |
-| “Incredible precision” | Point at the detail a person actually wants to control. For a caption editor, try “Keep the pause before the punchline”. | Two groups of words hold apart while a trim closes every other gap. |
-| “Connect. Organize. Deliver.” | Give the verbs an object and a consequence. For a proofing tool, try “Leave a note on this frame” followed by “The editor lands right here”. | A note travels with one exact frame through a change in scale and view. |
-| A question about the example, followed by its answer | Give the product the consequential verb. An image search ad could open on “Find the original from a crop”. | The original picture grows out of a fragment. A recognizable search result confirms its source. |
-| Three feature names followed by a slogan | Make a short promise, show the conditions, prove the hard part. For a translation tool the condition might be an approved name that must survive every version. | The name stays perfectly sharp while two languages exchange places around it. |
+| “迎接工作的未来” | 说出一个人们能完成的任务。对一个排期工具，试试“找一个六个人都有空的时间”。 | 六个不同的开场围绕同一个时刻对齐。 |
+| “难以置信的精准” | 指向人们真正想控制的那个细节。对一个字幕编辑器，试试“留住笑点前的那次停顿”。 | 两组词保持分开，同时一次修剪合拢了其余所有间隙。 |
+| “连接。整理。交付。” | 给动词一个对象和一个后果。对一个审片工具，试试“在这一帧上留个便签”，接着“编辑者正好落在这里”。 | 一张便签随着一个确切的帧穿过尺度与视图的变化。 |
+| 一个关于示例的问题，紧跟着它的答案 | 把有后果的动词给产品。一个图片搜索广告可以从“从局部找到原图”开场。 | 原图从一个碎片里长出来。一个可辨认的搜索结果确认了它的来源。 |
+| 三个功能名加一句口号 | 做一个短承诺，展示条件，证明最难的部分。对一个翻译工具，条件可能是一个必须在每个版本里保留原样的获批名称。 | 两个语言在它周围互换位置，这个名字始终保持完全清晰。 |
 
-Read each pair of neighboring fragments as a single sentence. This catches accidental double meanings and verbs that lose their object across a cut. Then inspect each half in isolation. If a phrase could be read the wrong way for a whole beat, keep the qualifying word with it or use a clearer verb.
+把相邻的两个片段当作一句话来读。这能抓住意外的双关与跨剪辑点丢失宾语的动词。然后单独审视每一半。如果一个短语可能在一整拍里被误读，就把限定词跟它放在一起，或换一个更清楚的动词。
 
-These illustrate decisions. Write fresh language. Avoid an opening question in every film, recycled “from X to Y” formulas, empty imperatives, cryptic fragments, strained puns, filler adverbs, a dramatic final period or a claim that could just as well sell a different app. If the example’s title is easier to recall than the product’s purpose, shorten the example and sharpen the claim.
+这些只是决策的示例。写出新鲜的语言。避免每部影片都用开场提问、循环使用的“从 X 到 Y”套路、空洞的祈使句、晦涩的残句、勉强的双关、填充用的副词、戏剧化的句号，以及一个拿去卖别的应用也照样成立的声明。如果示例的标题比产品的用途更容易被记住，就缩短示例、磨尖论点。
 
-### Rehearse without pictures
+### 没有画面也排练
 
-Put each complete thought on its own line. Mark the words held across shots, the moment each new group first reads and the last unobstructed frame. Read the resulting sequence at normal speed to a metronome or the proposed track. Then listen to yourself say what the film was about. Compare with the brief.
+把每个完整的想法放在单独一行。标出跨镜头保留的词、每个新组第一次可读的时刻与最后一个无遮挡的帧。以正常速度、对着节拍器或候选曲目读出整个序列。然后听听你自己说出这部影片讲了什么。与简报对照。
 
-For a scored edit, place the exact visible language in the optional [script fields](/studio/tools#read-the-script-on-its-own). Use the script view to catch long stretches with no explanatory copy, changes that arrive on top of a new claim and words that get too little time. The editor must verify these windows on the exported picture. A counter, a prompt inside an app and a line written on a mock poster are usually evidence or content, separate from the ad’s own language.
+对于配乐的剪辑，把确切的可见文字放进可选的[脚本字段](/studio/tools#read-the-script-on-its-own)。用脚本视图抓住长时间没有解释性文案的段落、叠在新主张之上的变化，以及时间太少的词。剪辑师必须在导出的画面上核实这些窗口。一个计数器、应用内的一句提示、写在模拟海报上的一行字，通常属于证据或内容，与广告自己的语言分开。
 
-## Put the words in motion
+## 让文字进入运动
 
-**Write for the actual number of seconds of attention.** Subtract the time spent looking at the product, the result and the final mark. Read each remaining line once, allow time to see the action it qualifies, then cut redundant adjectives and repeated claims. A line of three words can stay for a bar while three different pictures act on it. A fast edit can have remarkably little copy. Never add filler to make a text percentage.
+**为注意力真实的秒数写作**。减去看产品、看结果与看最终标识的时间。把剩下的每一行只读一遍，留出看清它所限定动作的时间，然后删掉冗余的形容词与重复的主张。一行三个词可以停留一小节，同时三幅不同的画面在它上面演出。一部节奏很快的影片可以只有极少的文案。绝不为凑文字比例而添加填充。
 
-Place the finished line on the shot first. In a wide frame begin around x 50%, y 46–53% by visible bounds. When the subject fills the middle, try a centered line above it with a real margin. Give it contrast and breathing space throughout the read. If part of the wording would spill onto a second row, shorten the thought or place the next clause after a visual answer.
+先把定稿的那行字放到镜头上。在宽画幅里，按可见边界从 x 50%、y 46–53% 附近开始。当主体占满中间时，试着在它上方放一行居中的文字，留出真实的边距。让它在整个阅读过程中都有对比与呼吸空间。如果部分措辞会溢出到第二行，就缩短这个想法，或把下一个从句放在一个视觉答案之后。
 
-**Choose how the next idea arrives.** For a new phrase, compare a direct cut against one small change in position, color or focus. For an addition, choose final slots or a balanced shift of the existing group. For a substitution, hold the shared prefix and baseline. For a transition, free a place for a real result or move the phrase with its surface. One of these decisions can be enough. Keep punctuation with its word. Leave wordplay out unless language itself is the feature. [Measure the actual type](/studio/type-and-vfx#one-place-to-read).
+**选择下一个想法如何到来**。对一个新短语，比较直接切与位置、颜色或焦点上的一处小变化。对一个新增，选择最终槽位，或让现有组做一次平衡的移动。对一个替换，保住共享的前缀与基线。对一个转场，腾出一个真实结果的位置，或让短语连同它的表面一起移动。其中一项决定就可能足够。标点跟着它的词走。除非语言本身就是产品特性，否则不要玩文字游戏。[测量真实的文字](/studio/type-and-vfx#one-place-to-read)。
 
-- **Stage a reveal around the phrase.** The old replies are still clearing when the new line appears. Let two adjacent columns move in opposite directions and at different speeds. One fast row can occlude the old view for just a frame. Test a straight cut through its fastest moment.
-- **Hand a value to the interface.** Once understood, a highlighted value stays as its neighbors clear. The genuine control takes over that value. Animate the input, neighboring state, actual change and dependent result in their proper order. Read the change with the pointer hidden.
-- **Interrupt and return.** Keep a phrase open across a very short visual proof. Return to the same words at the same coordinates with one precise difference. Or hold the phrase still and replace the material going through it.
-- **Change the scale of the idea.** Establish one relationship, show it operating on several items, then resolve the hardest case in a more intimate view. Build density with real details of the result. A repeated wall of windows rarely says anything.
-- **Separate the clocks.** Finish moving a selection into place just as the result begins to expand. Show some of the next scene inside the active silhouette before it covers the frame. Let the next line read while a peripheral edge finishes. Give light, velocity and focus different peaks.
+- **围绕短语布置一次揭示**。新的一行出现时，旧的回复还在清场。让相邻两列向相反方向、以不同速度移动。一个快速掠过的行可以只在一帧里遮住旧视图。测试一次穿过其最快时刻的直切。
+- **把一个值交给界面**。一旦被读懂，高亮的值在邻居清空后保持住。真实的控件接管这个值。按正确的顺序为输入、相邻状态、实际变化与依赖它的结果做动画。藏起指针读一遍这个变化。
+- **打断并返回**。让一个短语跨越一个非常短的视觉证明保持展开。以同样的坐标回到同样的词，只带一处精确的差异。或者让短语保持不动，替换穿过它的材质。
+- **改变想法的尺度**。确立一个关系，展示它作用于几个条目，然后在一个更贴近的视图里解决最难的例子。用结果的真实细节构建密度。一面反复出现的窗口墙很少说明任何事。
+- **把时钟分开**。让一个选区就位的同时，结果恰好开始展开。在活动剪影盖满画面之前，把下一场景的一部分显示在它内部。让一行新的文字在一个边缘完成收尾时被读出。给光、速度与焦点不同的峰值。
 
-### Test the motion on the board
+### 在分镜板上测试运动
 
-A row of attractive stills can hide a static edit. Put five small drawings under the most challenging image. Show the start of the move, the instant of peak speed, the hidden join, the first useful read and the last moving edge. Mark the frames, the moving contour, the real text and the part that stays fixed. Include the occluded middle even when it would make a poor poster. Test whether a viewer could follow the same subject through all five.
+一排漂亮的静帧可以藏住一个静态的剪辑。把五张小图放在最具挑战的那幅画面之下。展示运动的开始、峰值速度的一瞬、藏起的衔接、第一次有效读取与最后一条运动边缘。标出帧号、运动的轮廓、真实的文字与保持不动的部分。即使被遮挡的中段做不成一张好海报，也要把它画进去。测试观众能否穿过全部五张跟上同一个主体。
 
-For example, consider the command that applies an edit to a photograph. A specific rectangular selection is already visible. The photograph changes in that region. A full-size example takes its place. Keep the same point on the edge in all three views. Try two approaches, a cut when the sharp edge matches or a few frames of local exposure moving outward. Which gets the eye to the result sooner? Keep actual product animation distinct from the editorial enlargement.
+比如，考虑那个把一次编辑应用到照片上的命令。一个具体的矩形选区已经可见。照片在该区域发生变化。一个全尺寸的示例取而代之。在三幅视图里保持边缘上同一个点。试两种做法：在锐利边缘匹配时切，或让几帧局部曝光向外移动。哪种让眼睛更快到达结果？把真实的产品动画与剪辑层面的放大手段区分开。
 
-For a series compare the openings, strongest midpoints and returns with the labels hidden. Check more than palette. If the films all follow a small sentence, a diagram, a screen, another sentence and the same musical stop, change how the subjects move, when they appear and how the sound develops.
+对于一个系列，藏起标签比较各片的开场、最强的中段与回归。别只查色板。如果这些影片都遵循一个小句子、一张图示、一块屏幕、另一个句子和同一个音乐终止式，就改变主体的运动方式、出现时机与声音的发展。
 
-### Choose the mix for this brief
+### 为这份简报选择配比
 
-In a launch, let graphic movement do most of the explaining. Words can lead a sequence even when they travel only a few pixels. Several brief, fully animated glimpses of operation give credibility. A few literal frames can supply scale or texture. For a typography-led reference, start with zero literal inserts. Earn each one by showing which question it answers instantly. Cut away as soon as the answer reads.
+在一部发布影片里，让图形运动承担大部分解释。即使只移动几个像素，词也可以领导一个序列。几个简短而完全动画化的操作一瞥能给出可信度。少数几个写实的帧可以提供尺度或质感。对一个以字体排印主导的参考，从零个写实插帧开始。每加一个都要证明它瞬间回答了哪个问题。答案一被读懂就切走。
 
-Compose each interface glimpse from primary evidence. Preserve the recognizable surface around the action. Match type, icon proportions, color, spacing, focus states, selection logic, cursor and timing. Deliberately animate a few interdependent parts. For instance, an edit can change the selection, make the neighboring content reflow and adjust the summary as it commits. A hero control floating on an unrelated gradient can look invented. Rehearse the proof with both camera and pointer disabled. Can the viewer still point to what happened?
+用一手证据构成每个界面一瞥。保住动作周围可辨认的表面。匹配文字、图标比例、颜色、间距、焦点状态、选择逻辑、指针与时序。有意地让几个相互依赖的部分动起来。比如，一次编辑可以改变选区、让相邻内容重排，并在提交时调整摘要。一个漂在无关渐变上的主角控件会显得像是编造的。在禁用相机与指针的情况下排练这个证明。观众还能指认发生了什么吗？
 
-### Tempo has more than one clock
+### 节奏不止一个时钟
 
-A new thought, a new emphasis and a new scene are three different things. Compose the next thought while the previous action is resolving. For a brisk passage, [choreograph several visual changes within a readable phrase](/studio/effects#cut-for-momentum). Try a brief run of half-second consequences. Let the third consequence change the entire layout while the viewer still knows where to look. A fresh idea can stay in view through all three changes. Break the pattern before it becomes mechanical.
+一个新想法、一次新强调与一个新场景是三件不同的事。在上一个动作收束的同时构成下一个想法。对一个轻快的段落，[在一个可读的短语内部编排几个视觉变化](/studio/effects#cut-for-momentum)。试一小串持续半秒的后果。让第三个后果改变整个布局，而观众仍然知道该看哪里。一个新鲜的想法可以在全部三个变化中都留在画面里。在模式变成机械之前打破它。
 
-| Moment | A useful trial at 60 fps | What to watch |
+| 时刻 | 60 fps 下一次有用的尝试 | 要看什么 |
 | --- | --- | --- |
-| Making room | Start 5–12 frames before the new word | Will the eye know where it goes? |
-| An emphatic arrival | Reach most of the distance in 4–8 frames, settle over the next 8–16 | Does it stay easy to read on the way in? |
-| An accent inside a read | Resolve blur or color in 6–14 frames | Does the next word get a clean turn? |
-| Passing information to another form | Use a precise cut, or 8–22 frames around the shared edge | Is the most obscured image intentional? |
-| An echo in the periphery | Start a second motion as the first becomes clear | Does it guide the next glance or steal the current one? |
+| 腾出空间 | 在新词之前 5–12 帧开始 | 眼睛会知道它要去哪里吗？ |
+| 一次有力的到达 | 在 4–8 帧里走完大部分距离，随后 8–16 帧安顿下来 | 进入途中它仍然容易读吗？ |
+| 一次读取内的重音 | 在 6–14 帧里解除模糊或完成变色 | 下一个词能得到一个干净的转场吗？ |
+| 把信息传给另一种形态 | 用一次精确的剪辑，或在共享边缘前后共 8–22 帧 | 被遮得最厉害的那幅画面是有意的吗？ |
+| 视野边缘的一次回声 | 在第一个运动变清晰时启动第二个运动 | 它引导了下一次一瞥，还是偷走了当前这一次？ |
 
-Convert through seconds. Avoid a universal stagger. Place a group earlier when it needs space to acquire meaning, later when it gives an answer. One clip may want a dry editorial cut. Another may need a long curved recovery. A quiet word surrounded by moving detail can feel much faster than a whole desktop sliding past.
+换算要经过秒。避免万能的错峰。需要空间获得含义的组放早些，给出答案的组放晚些。一个片段可能想要一个干脆利落的剪辑切换。另一个可能需要一段长长的弧线收尾。一个安静的词被运动细节包围时，感觉上比一整个桌面滑过快得多。
 
-## Read a transition
+## 读一次转场
 
-With references, watch at speed once with the sound, then once muted. Identify where the film names its subject, offers a reason to care and pays it off. A reel, cropped work-in-progress, tutorial and complete advertisement serve different purposes. Borrow a pacing decision from a reel without importing its disconnected copy. Notice where a voice says something missing from the picture. Keep a separate list of disliked details.
+有参考时，先带声音以原速看一遍，再静音看一遍。找出影片在哪里点出主体、给出在意的理由、并兑现它。一条样片集、一段裁剪的半成品、一个教程与一支完整广告各有不同用途。从样片集借一个节奏决定，但不把它的散乱文案一起搬来。留意画面里缺失、却由声音说出的地方。把不喜欢的细节单独记一张清单。
 
-Step through native frames in the important windows. Use the actual presentation times. Keep the last clear pose, onset of movement, most obscured frame, first useful new state and residual motion. Check the frames between them. A two-frame handover can vanish completely on a sparse overview.
+在重要的窗口里逐帧走查原生帧。使用实际的呈现时间。记下最后一个清晰姿态、运动的起点、遮挡最重的一帧、第一个有用的新状态与残余运动。检查它们之间的帧。一次两帧的交接在一份稀疏的总览上可能完全消失。
 
-| Question | What to record |
+| 问题 | 要记录什么 |
 | --- | --- |
-| Which words do you really see? | Write just the visible line, which parts survive and the first and last frame you can read each new word group. |
-| Where do you look first? | Mark an edge, an opening, a letter, a point of light or part of the subject. Measure its position as fractions of the frame. |
-| What moves first? | Check whether a background, type or object made a place for the next subject before it appeared. |
-| What makes the change? | Distinguish an aligned cut, wipe, reveal, rack of focus and true change of shape. Look for an abrupt switch at maximum occlusion. |
-| When can you understand it? | Note when the new detail reads, when the final moving part stops and how long understanding has before the next demand. |
-| What hits the ear? | Note the first audible movement, attack, strongest motion and tail. A percussive sound can prepare the cut, coincide with it or land on the final contact. |
-| What will you keep? | Transfer one idea about timing, focus or construction to fresh imagery. Identify deliberate departures from the reference. |
+| 你真正看到的词是哪些？ | 只写下可见的那一行、哪些部分存活下来，以及每个新词组可读的第一帧与最后一帧。 |
+| 你先看哪里？ | 标出一条边缘、一个开口、一个字母、一个光点或主体的一部分。以帧的比例测量它的位置。 |
+| 什么先动？ | 检查背景、文字或对象是否在下一个主体出现之前为它腾出了位置。 |
+| 是什么造成了变化？ | 区分对齐的剪辑、划像、揭示、焦点转换与真正的形状变化。在遮挡最大处寻找突然的切换。 |
+| 你什么时候能理解它？ | 记下新细节何时可读、最后一个运动部分何时停下，以及理解在下一个要求到来之前还有多少时间。 |
+| 什么打在耳朵上？ | 记下第一个可听见的运动、起音、最强的运动与尾音。一个打击乐声音可以预备剪辑点、与之重合，或落在最终接触上。 |
+| 你会留下什么？ | 把一个关于时序、焦点或构造的想法迁移到新的画面上。辨认出对参考的有意背离。 |
 
-### Distinguish the decisions
+### 分辨这些决定
 
-In a detailed study, [make numbered sheets](/studio/tools#read-every-other-frame) every other source frame and revisit short windows at **every** frame, including odd frames at the ends. Check for presentation offsets, variable cadence and duplicate frames before timing a cut. A 2 × 2 reel often presents four independent jobs. Crop the panels. Watch for different loop lengths. For a montage study repeated subjects without assuming that two excerpts are independent evidence. Separate what the eye sees from hypotheses about how it was made.
+在一项细致的研究里，每隔一个源帧[制作编号的印样](/studio/tools#read-every-other-frame)，并在**每一**帧（包括首尾的奇数帧）重新查看短窗口。在给剪辑点定时之前，检查呈现偏移、可变节奏与重复帧。一个 2 × 2 样片集往往展示四个独立的作品。裁开各个分格。留意不同的循环长度。对于蒙太奇，研究反复出现的主体，但不要假定两个节选是相互独立的证据。把眼睛看到的与关于制作方式的假设分开。
 
-The following observations come from individual frames, using fractions of a wide image. They form a starting point for a brief **without** supplied references. Choose the decision that solves the current cut. Preserve the logic in new artwork, copy and timing.
+下面的观察来自单帧，以宽画幅的比例来描述。它们构成一份**没有**附带参考的简报的起点。选择能解决当前剪辑点的那个决定。在新的图形、文案与时序中保留其逻辑。
 
-| Observed at source rate | Why it works | Trial in a 60 fps edit |
+| 在源帧率下观察到 | 为什么成立 | 在 60 fps 剪辑中的试验 |
 | --- | --- | --- |
-| At about 24 fps a ready-to-read word joins a clearing image ring. Its horizontal center over five frames is about 52.7, 51.3, 50.7, 50.5 and 50.2%. Its vertical center stays at 50%. | The eye can read while the movement resolves. The nearest objects travel much farther. | Start within 3% of the reading position. Halve the remaining horizontal distance about every 2–3 frames. Let near edges keep moving past the center. |
-| At 60 fps whole words enter at offsets 0, 8, 16, 23. Their final slots are reserved. Each moves less than 1.2% W. A rectangular accent clears briefly between words. | The accent shows when to look. A value survives and becomes part of a diagram. | Check the last word as a single value. Grow the real UI around that position. Choose the stagger by speech or contact. |
-| At 30 fps successive endings start at the same horizontal position, even as the last word gets shorter. The first is absent for one frame before a new one resolves in roughly three. | A short replacement feels quick because the reader keeps the beginning. | Use one baseline, remove the old value and try 4–8 frames to the new ink. Keep a familiar prefix stationary. |
-| A line above the product adds four words seven frames apart at 30 fps. The first rises about 2% H over five frames. The whole line later travels with the picture. | The words and the surface share a space. | Test an entrance of 10 frames and 14-frame spacing. Move the entire group on exit. Give the product the center. |
-| A small picture uses around 9% W inside a line at 30 fps. Its width reaches 17%, then nearly fills the screen on the next cut. | No long drive through all the intervening scales. | Reserve a real gap for the image. Carry one exact detail into a new full-frame view on the fast part of the move. |
-| At 60 fps two sets of photographs speed up along different paths on either side of one sharp word. A hard cut places new text over a darker patch of another image. | A change of scene keeps the same place to read. | Compare stationary and slowly moving type. Keep focus local. Match the destination's contrast before timing the cut. |
-| A dark tooltip near (81%, 29%) travels to (50%, 48%) over 16 frames at 30 fps. Width goes from 8 to 22%, then rapidly to 90% over another nine frames. | Travel and growth peak separately. The next surface is already visible inside the shape. | Use independent progress curves. Look for an incoming detail inside the old space before it reaches full coverage. |
-| One small object in the corner is visible almost three seconds before the camera needs it. The next caption appears on its face. | The turn looks believable because the destination was established. | Compose the following shot into the edge of the current one. Keep its lighting and the direction of the shared plane consistent. |
+| 在约 24 fps 下，一个即将可读的词加入一个正在清场的图像环。五帧里它的水平中心约为 52.7、51.3、50.7、50.5 与 50.2%。垂直中心保持在 50%。 | 眼睛能在运动收束的同时阅读。最近的物体要移动得多得多。 | 从距阅读位置 3% 以内开始。大约每 2–3 帧把剩余的水平距离减半。让近处的边缘继续越过中心。 |
+| 在 60 fps 下，整词在偏移 0、8、16、23 帧入场。它们的最终槽位已被预留。每个移动小于 1.2% W。一个矩形装饰块在词与词之间短暂让开。 | 这个装饰块提示何时去看。一个值存活下来并成为图表的一部分。 | 把最后一个词当作一个单独的值来检查。围绕那个位置长出真实的 UI。按语音或接触来决定错峰。 |
+| 在 30 fps 下，接连的结尾从同一水平位置开始，即使最后一个词变得更短。旧词消失一帧后，新词约在三帧内成形。 | 短的替换显得快，因为读者保住了开头。 | 用同一条基线，移除旧值，试试 4–8 帧到新墨迹。保持一个熟悉的前缀不动。 |
+| 在 30 fps 下，产品上方的一行以七帧间隔加入四个词。第一个词在五帧里上升约 2% H。整行随后随画面一起移动。 | 词与表面共享一个空间。 | 测试 10 帧入场与 14 帧间隔。出场时整组一起移动。把中心留给产品。 |
+| 在 30 fps 下，一张小图占行内约 9% W。它的宽度达到 17%，然后在下一个剪辑点几乎占满屏幕。 | 不用穿过中间所有尺度做漫长的推进。 | 为图像预留一个真实的空位。在运动的快速段，把一个确切的细节带进新的全画幅视图。 |
+| 在 60 fps 下，两组合照在一个锐利的词两侧沿不同路径加速。一次硬切把新文字放在另一张图像较暗的区域上。 | 场景变了，阅读的位置不变。 | 比较静止与缓慢移动的文字。让焦点保持局部。在给剪辑点定时之前，先匹配目的地的对比度。 |
+| 在 30 fps 下，一个深色提示框从 (81%, 29%) 附近出发，16 帧内移动到 (50%, 48%)。宽度从 8% 到 22%，再在另外九帧里迅速到 90%。 | 位移与增长分开到达峰值。下一个表面在形状内部已经可见。 | 使用相互独立的进度曲线。在新细节达到全覆盖之前，在旧空间里找它。 |
+| 角落里的一个小对象在相机需要它之前近三秒就已可见。下一个字幕出现在它的表面。 | 这个转折显得可信，因为目的地早已确立。 | 把下一个镜头构进当前镜头的边缘。保持它的光照与共享平面的方向一致。 |
 
-**Be selective.** A voice-led explanation can leave a claim off screen. A silent cut cannot. A montage can change topic every half second. A launch needs a single case the viewer can follow. A demo may include a large cursor, a dense grid, a decorative face or a fragmented title. Study the timing even when that composition conflicts with the brief. If an effect risks flashing, test fewer reversals and smaller regions.
+**要有取舍**。由声音主导的解释可以把一个主张留在画面之外。静音的剪辑不行。一段蒙太奇可以每半秒换一个话题。一部发布影片需要观众能跟得住的一个论点。一段演示可能包含巨大的指针、密集的网格、装饰性的字体或碎裂的标题。即使那种构图与简报冲突，也要研究它的时序。如果特效有闪烁风险，就测试更少的反转与更小的区域。
 
-A few more timing studies for different kinds of change.
+再看几个针对不同变化的时序研究。
 
-- At 60 fps, three words enter around frames 0, 27 and 54. One word briefly picks up the brand color at a time. Between frames 64 and 74 the words open a gap. Exactly on frame 75, a picture and two new text groups replace them. The picture spends another eight frames seating itself. Anticipation makes a hard cut feel continuous.
-- At 30 fps, a phrase grows on frames 3, 13, 23 and 35. Four tiny corners mark out the huge area the next thought will need. In the next beat, a central symbol and two streams of images complete the thought. Later an outline opens into light over only four frames. The light recedes for more than half a second while the new input is already active. Animate area, intensity and response separately.
-- At 30 fps, four pictures turn into a name on frames 131, 133, 135 and 138. Later, words move into the same places as the sides of a selection and wait an extra beat for the final correction. One mechanism carries two different rhythms.
-- On a 25 fps timeline, nine frames take a symbol from its first few surrounding cells to a nearly full image. The new phrase arrives before the last cells touch the perimeter. All the color comes from the incoming image.
-- A 31-frame full-bleed insert at 60 fps interrupts an unfinished visual sentence. The line resumes with one new image in the place left open. Both joins are hard cuts. The short excursion works because the viewer knows where to return.
-- A projected panel breaks into pieces derived from its visible faces. As the pieces separate, paths appear on a dark field. About 0.37 seconds later the paths reach a new image. Draw the frame with both worlds present.
-- Four small actions share a single background. One is landing as the next reaches peak speed. The animated title is already complete when the first two actions reach their marks. This works when each small view communicates without reading a paragraph.
-- A paper cutout and the lit ridge in a different medium occupy the same part of the frame. A brief drop in resolution bridges their remaining differences. Later, a single changing verb turns a collection of pictures into a full image.
-- In one 60 fps study a small high attack anticipates the change to black by about two frames. Nine images then succeed one another about eight frames apart under one increasingly readable word. No nine extra impacts. The largest change in orchestration comes as most of the picture empties. At the end an earlier transition repeats on an entirely different body in motion. The music stops on the return, leaving room to hear the smallest moving part wind down.
-- Two filled circles establish a spacing rule, become containers, then meet twice on progressively smaller arcs. One circle becomes negative space in the mark on the final sound. The name joins in the decay. Direct this backwards from the final vector artwork.
+- 在 60 fps 下，三个词在约第 0、27 与 54 帧入场。一次只有一个词短暂染上品牌色。第 64 到 74 帧之间，词与词之间打开一道缝隙。恰好在第 75 帧，一幅画面与两个新的文字组取代了它们。画面又用八帧安顿自己。预备动作让一次硬切感觉连续。
+- 在 30 fps 下，一个短语在第 3、13、23 与 35 帧生长。四个极小的角标出下一个想法将需要的巨大区域。下一拍里，一个中心符号与两股图像流补完这个想法。稍后，一个轮廓只用四帧就打开成光。光褪去超过半秒，而新的输入已经激活。把面积、强度与响应分开做动画。
+- 在 30 fps 下，四幅画面在第 131、133、135 与 138 帧变成一个名字。稍后，词移入与一个选区各边相同的位置，并为最后的校正多等一拍。同一个机制承载两种不同的节奏。
+- 在一条 25 fps 的时间轴上，九帧让一个符号从最初的几个周围格子变成接近完整的图像。新短语在最后的格子触到周界之前到达。所有颜色都来自进入的图像。
+- 在 60 fps 下，一段 31 帧的满画幅插片打断一个未完成的视觉句子。这句话在留出的空位上带一幅新图像继续。两处衔接都是硬切。这段短小的岔路之所以成立，是因为观众知道要回到哪里。
+- 一块被投影的面板碎成由其可见面推导出的碎片。碎片散开时，路径出现在深色底面上。约 0.37 秒后，路径抵达一幅新图像。画出这一帧时，让两个世界同时在场。
+- 四个小动作共享同一个背景。前一个正在落定，下一个已达到峰值速度。前两个动作到位时，动画标题已经完成。这在每个小视图无需读一段话就能传达时成立。
+- 一个剪纸贴片与另一种介质里被照亮的山脊占据画面的同一区域。一次短暂的分辨率下降弥合了它们剩下的差异。稍后，一个不断变化的动词把一组图片变成一幅完整的图像。
+- 在一项 60 fps 研究里，一个小而高的起音比画面转黑提前约两帧。随后九幅图像在一个越来越可读的词下方、以约八帧的间隔相继出现。没有九次额外的撞击。编排上最大的变化出现在画面大部分被清空之时。结尾处，一个更早的转场在完全不同的运动物体上重演。音乐在回归处停下，留出空间听最小的运动部件慢慢停下。
+- 两个实心圆确立一条间距规则，变成容器，然后在逐渐变小的弧线上相遇两次。在最后一个声音上，一个圆变成标识里的负空间。名字在衰减中加入。从最终的矢量图形倒推来执导这一段。
 
-Use [study.py](https://github.com/Leonxlnx/cinetic/blob/main/skills/cinetic-studio/scripts/study.py) to locate windows and inspect possible scale changes. Compare the shortlist by eye. A high pixel count can come from camera travel, texture, changing exposure or noise. A nearly static frame can carry the most important change in the film. [Compare two moments](/studio/tools#compare-two-moments) handles different source rates and offsets.
+用 [study.py](https://github.com/Leonxlnx/cinetic/blob/main/skills/cinetic-studio/scripts/study.py) 定位窗口并检查可能的尺度变化。用眼睛比较入围名单。高像素差异可能来自相机移动、纹理、变化的曝光或噪声。一个近乎静止的帧可能承载全片最重要的变化。[对比两个时刻](/studio/tools#compare-two-moments)可以处理不同的源帧率与偏移。
 
-## Invent from a product alone
+## 只凭一个产品去发明
 
-1. **Find a particular fact.** Inspect the output, mark, smallest meaningful control, an important behavior and an exception. For an invented tool make the input and result concrete enough to design a credible interaction.
-2. **Propose three routes.** For each, sketch what moves first, the actual words, the hardest change and the last picture. Compare specificity, clarity on mute, originality of the mechanism, ability to sustain the entire film and payoff in the logo. Try more than one scale for the typography.
-3. **Prove the premise.** Author original, persuasive example content. Keep what demonstrates real leverage. In the board cover the name, then cover the example. If each version could be selling something different, correct the central sentence.
-4. **Create contrast.** Plan one sustained transformation, a compressed series and a very easy read. Break up equal-length scenes. Balance negative space against rich detail. Change the medium or the relationship while a stable part ties it together. Save one consequence for the end.
-5. **Score the idea.** Place a melodic or textural return at the visual return. Give a large movement a smaller companion sound. Use room tone or a breath of silence where the eye is already busy. Cut the cue and story together, retaining a deliberate finish.
+1. **找到一个具体的事实**。检查输出、标识、最小的有意义控件、一个重要行为与一个例外。对一个发明的工具，把输入与结果做得足够具体，才能设计出可信的交互。
+2. **提出三条路线**。为每条勾出什么先动、真实的文字、最难的变化与最后一幅画面。比较具体性、静音下的清晰度、机制的原创性、支撑整部影片的能力，以及落在标识上的回报。为文字排印尝试不止一个尺度。
+3. **证明这个前提**。创作原创、有说服力的示例内容。留下能证明真实杠杆作用的东西。在分镜板上先盖住名字，再盖住示例。如果每个版本都可能是在卖不同的东西，就修正中心句。
+4. **制造对比**。规划一次持续的形变、一个压缩的系列与一次非常容易的读取。打散等长的场景。让负空间与繁密细节互相平衡。在变化介质或关系的同时，让一个稳定的部分把整体系住。把一个后果留到最后。
+5. **为想法配乐**。把一次旋律或质感的回归放在视觉回归处。给一个大动作一个更小的伴随声。在眼睛已经忙碌的地方使用房间底噪或一瞬静默。把配乐与故事剪在一起，保留一个从容的收尾。
 
-### Develop one visual rule
+### 发展一条视觉规则
 
-Take an actual relationship in the product. Demonstrate the relationship once very clearly. Show it again under a new condition. Use the same visual language to set one word on white and to choreograph a whole screen of results.
+从产品里取一个真实的关系。把这一关系非常清楚地演示一次。再在一个新条件下展示它。用同一套视觉语言，既在白底上放一个词，也为整屏结果编排动作。
 
-| Premise | First read | A harder variation | What proves the idea |
+| 前提 | 第一次读取 | 一个更难的变体 | 什么证明了这个想法 |
 | --- | --- | --- | --- |
-| The selection determines the count | One mark per item | Reorganize the same marks by a new condition. Keep their identities and sample a few by eye. | The marks form the new value and return to the correct rows. |
-| A search can reach inside several apps | A short query | Open a narrow band of matching lines around the last word. Leave room for it while everything else passes. | A match registers exactly with the phrase in its cited source. |
-| A question follows a thought | A short word replaces a long question | A tiny part of the answer grows into the next question. The material of the source survives the scale change. | A later answer depends on exactly the context that word carried. |
-| A timing edit changes the music | A selected interval on the real track | Cut from a small selection to the same waveform across the screen. Put the beat, cursor and word on the same frame. | Hold the picture steady during the replay so the change can be heard. |
+| 选区决定计数 | 每个条目一个标识 | 按一个新条件重排同样的标识。保留它们的身份，并抽样目测几个。 | 标识构成新的数值，并回到正确的行。 |
+| 一次搜索可以深入几个应用 | 一个短的查询 | 在最后一个词周围打开一条窄的匹配行带。在其余内容掠过时为它留出空间。 | 一条匹配与其引用来源中的短语精确对应。 |
+| 一个问题跟着一个想法 | 一个短词替换一个长问题 | 答案的一小部分长成下一个问题。来源的材质在尺度变化中存活。 | 后面的一个答案恰好依赖那个词所携带的上下文。 |
+| 一次时序编辑改变音乐 | 真实轨道上的一段选中区间 | 从一个小选区切到横跨屏幕的同一段波形。把节拍、光标与词放在同一帧。 | 回放时稳住画面，让变化能被听见。 |
 
-Keep examples from turning into templates. At phone size, check that the first word and the decisive change survive. At arm’s length, inspect spacing, overlap, relative speed, focus and negative space. At full size check the clearance of text, local blur, smooth subpixel motion, interim colors and what happens to fine strokes under compression. Use dedicated lighting, surface and contact tests only when the brief involves physical subject matter. Inspect the compressed moving image.
+别让示例变成模板。在手机尺寸下，检查第一个词与决定性的变化是否存活。在一臂距离下，检查间距、重叠、相对速度、焦点与负空间。在全尺寸下检查文字的间隙、局部模糊、平滑的亚像素运动、中间色，以及细笔画在压缩下的遭遇。只有当简报涉及实体题材时，才做专门的灯光、表面与接触测试。检查压缩后的动态画面。
 
-As a practical test, name the subject on both sides of each ambitious transition. Name what stayed put or moved continuously. A light traveling down a groove can be the source of the next reflection. A full-screen texture that has nothing to do with either subject needs another reason to be there. Try one cut with the cleverest effect removed and check which version makes the product easier to remember.
+作为一个实用的测试，为每个最大胆的转场两侧各说出主体是什么。说出什么保持不动或连续运动。一道沿凹槽行进的光可以是下一次反射的来源。一块与两个主体都无关的全屏纹理，需要另一个留在那里的理由。试着剪掉最聪明的特效做一版，看哪个版本让产品更容易被记住。
 
-### Let a recording change the picture
+### 让一段录音改变画面
 
-Choose a passage that can determine a real movement. Listen past the first drop or the loudest bar. Two interlocking voices may suggest two edges, a borrowed breath an interruption, a quick run the exact number of changes in a series. A room, breath or resonant tail can make the smallest frame feel physical.
+选择一段能决定真实运动的录音。听到第一记重音之外、最响的小节之外。两个相互咬合的声部可能暗示两条边缘，一次借来的换气暗示一次打断，一段急促的音列暗示一个系列里确切的变化次数。一个房间、一次呼吸或一个共鸣的尾音，可以让最小的一帧也有实体感。
 
-1. Find an opening you would play twice. Audition at least two distinct musical directions. For a distinctive score compare performed instruments, composed electronic detail and a less obvious choice that changes the idea. Check both the composition and the exact performance. A public-domain composition alone says little about a modern recording.
-2. Place the end first. Find a complete cadence with its release. Mark a change in instrumentation and at least one place the music can give way to the product. Play the entire arrangement without picture or foley. Check harmony, phrase lengths, note attacks and the decay across each edit. Preserve natural fluctuation in a performance.
-3. Put the opening, change of scale, hardest cut, most delicate action and ending against the recording. Compare a position just before the beat with one just after. Let the ear anticipate at least one visible event. Keep sustained motion over some accents. A musical change can animate an almost still picture.
-4. Build a few recognizable sounds from specific sources. Choose a material, its excitation and the response of the space. Design a sound for a change that actually happens. Give the entrance and the return different weight. Move high frequencies or the room further back for a distant view. Let some motions stay completely silent.
-5. [Hear the full alternatives](/studio/tools#listen-against-one-picture), then just the weakest four seconds. Listen to music alone, effects alone, together and in a bandwidth-limited mono check. If a delicate sound vanishes, first make space in the competing voice. If the combined version feels slower, remove explicit hits and compare again. Recheck the encoded master.
+1. 找一个你会重播两遍的开场。至少试听两个真正不同的音乐方向。对一个有个性的配乐，比较演奏的乐器、编排的电子细节，以及一个会改变想法的不太显眼的选择。作曲与具体演奏都要检查。仅凭一首公有领域的作品，说明不了一部现代录音的品质。
+2. 先放好结尾。找到一个带解决的完整终止式。标出一次配器变化，以及至少一处音乐可以让位给产品的地方。不开画面、不加拟音，播放整段编曲。在每个剪辑点两侧检查和声、乐句长度、音符起音与衰减。保留演奏中自然的起伏。
+3. 把开场、尺度变化、最难的剪辑点、最细腻的动作与结尾对上录音。把紧贴节拍之前的位置与紧贴节拍之后的位置作比较。让耳朵至少预期到一个可见事件。在一些重音上保留持续的运动。一次音乐变化可以让一幅近乎静止的画面动起来。
+4. 从具体的来源构建几个可辨认的声音。选择一种材质、它的激励方式与空间的响应。为真实发生的变化设计一个声音。给入场与回归不同的分量。在远景里把高频或房间感放得更靠后。让一些动作完全无声。
+5. [听完所有备选](/studio/tools#listen-against-one-picture)，然后只听最弱的四秒。分别听纯音乐、纯特效、两者合在一起，以及一次带宽受限的单声道检查。如果一个细腻的声音消失了，先在竞争的声部里腾出空间。如果合在一起的版本显得更慢，就去掉明显的打击点再比较一次。复查编码后的母带。
 
-### Direct the hardest second
+### 执导最难的那一秒
 
-Draw five small silhouettes. Show the outgoing word or mechanism in the first drawing, the incoming product state or phrase in the fifth and the exact moment when they coexist in the middle. In the other two, show what must happen to get there. Identify what will move at a different speed and the point where it hands off attention.
+画五张小的剪影。第一张展示出场的词或机制，第五张展示入场的产品状态或短语，中间那张展示两者共存的那个确切时刻。另外两张，展示要到达那里必须发生什么。辨认什么会以不同速度运动，以及它在哪一点交出注意力。
 
-Compare two routes at the same duration, music level and scale. For a sound being sampled, one might separate a waveform into playable keys. Another could match the sampled transient directly to a tile of type that plays a chord. Prefer the idea that conveys the source and consequence in one glance. Restore precise lighting, texture and type once the timing holds up.
+以相同的时长、音乐电平与尺度比较两条路线。对一个正在被采样的声音，一条路线可能把波形拆成可以演奏的琴键。另一条可能把采样到的瞬态直接对上一块演奏和弦的文字贴片。优先选择一眼就能同时传达来源与后果的想法。当时序站得住之后，再恢复精确的灯光、质感与文字。
 
-Use [motion.py](https://github.com/Leonxlnx/cinetic/blob/main/skills/cinetic-studio/scripts/motion.py) and [the geometry guide](/studio/tools#choreograph-a-line-and-a-change-of-shape) where appropriate. Match path landmarks, winding and visible corners. Check occlusion, holes, projected thickness, blur and travel by distance. [Drive a mask from actual contact](/studio/tools#let-the-tip-leave-the-mark) or [fit type to a moving edge](/studio/tools#let-a-line-of-type-travel-with-the-material). A clean cut under cover is often stronger than a long twist through unrelated shapes.
+在合适之处使用 [motion.py](https://github.com/Leonxlnx/cinetic/blob/main/skills/cinetic-studio/scripts/motion.py) 与[几何指南](/studio/tools#choreograph-a-line-and-a-change-of-shape)。匹配路径地标、绕向与可见的角点。检查遮挡、孔洞、投影厚度、模糊与按距离计算的位移。[用真实接触驱动一个遮罩](/studio/tools#let-the-tip-leave-the-mark)，或[让一行文字贴合一条运动边缘](/studio/tools#let-a-line-of-type-travel-with-the-material)。在遮蔽之下的一个干净剪辑点，往往强过穿过无关形状的一次漫长扭转。
 
-**Finish the proof.** Check the next ten seconds. Give the consequence room to develop. Repeating the same trick with different nouns can turn a campaign into interchangeable demos. Change how the next idea becomes clear. Design the last change from the final mark backwards. Keep the signature intact, center its complete visible extent, inspect at phone size and let it rest on an uncluttered ground.
+**完成这个证明**。检查接下来的十秒。给后果留出发展的空间。用不同的名词重复同一个把戏，会让一场系列宣传变成可以互换的演示。改变下一个想法变清晰的方式。从最终标识倒推设计最后一次变化。保持签名动作完整，把它的完整可见范围居中，在手机尺寸下检查，并让它停在一块不杂乱的底面上。
 
-## Decide whether the cut deserves to ship
+## 判断这个剪辑是否值得发布
 
-Try a [first impression without context](/studio/tools#test-the-opening-without-a-title-or-a-soundtrack) before showing the complete cut. A viewer who guesses the category but misses the benefit may need the consequence sooner. If the audience can already explain the benefit, save the technical detail for the proof.
+在展示完整剪辑之前，先试一次[没有上下文的第一印象](/studio/tools#test-the-opening-without-a-title-or-a-soundtrack)。猜中了品类却没抓住好处的观众，可能需要更早看到后果。如果受众已经能解释这个好处，就把技术细节留给证明环节。
 
-Review the complete first pass, the weakest passage and the closing seconds against the intended ambition. Use the same playback width, time scale and perceived loudness for each comparison. Save a brief record of what changed after review.
+对照预期的抱负，复查完整的第一版、最弱的段落与结尾几秒。每次比较都使用相同的回放宽度、时间尺度与感知响度。留一份简要记录：复查之后改了什么。
 
-| Check | Reason to revise | Useful intervention |
+| 检查项 | 需要修改的理由 | 有用的干预 |
 | --- | --- | --- |
-| First impression | The opening could sell any other app | Start with a specific promise in the product’s own language. |
-| Silent story | The viewer remembers the demo mascot or example but cannot name the product’s purpose | Shorten the detour. Put a plain, memorable phrase over a transformation only this tool can explain. |
-| Small change | The viewer can name the app but misses what the action changed | Pull the changing values out of the interface. Show their relationship in motion. Return each value to its actual control and prove the result. |
-| Movement | The camera is the only actor for a whole passage | Lock it. Move words, masks, relationships, light and the state that proves the claim. |
-| Type | All words fade or rise with identical timing | Give a key word a new job. Protect the rest of the line where it can be read. |
-| Effects | A technique appears once and leaves the story unchanged | Turn the transformed thing into a useful object in the next shot, or cut it. |
-| Pace | Every part finishes before another starts | Advance the next preparation under a clear read. Cut navigation. Preserve the last essential word. |
-| Sound | The score stays at one intensity | Cut around a break, a quieter gesture and a returning musical idea. |
-| Series | A new logo could be pasted onto the previous cut | Change the argument and the most ambitious movement. |
-| Finish | The brand is drifting or the last sound is cut | Lock the entire visible group, recheck center and give the sound time to decay. |
+| 第一印象 | 开场拿去卖任何别的应用都成立 | 用产品自己的语言，从一个具体的承诺开始。 |
+| 无声的故事 | 观众记住了演示吉祥物或示例，却说不出产品的用途 | 缩短绕路。在一个只有这个工具能解释的形变上，放一句朴素而好记的话。 |
+| 变化太小 | 观众说得出应用名，却说不出动作改变了什么 | 把变化中的值从界面里抽出来。在运动中展示它们的关系。再把每个值送回它真实的控件，并证明结果。 |
+| 运动 | 整段过程里相机是唯一的演员 | 把它锁住。让词、遮罩、关系、光与证明主张的那个状态去动。 |
+| 文字 | 所有词以完全相同的时序淡入或上升 | 给一个关键词一份新工作。在行内其余部分可读的地方保护它。 |
+| 特效 | 一个技法出现一次，故事却没有改变 | 让被变形的东西在下一个镜头里成为有用的对象，或者剪掉它。 |
+| 节奏 | 每一部分都等前一个结束才开始 | 在一个清晰的读取之下提前推进下一个准备。剪掉导航。保住最后一个必要的词。 |
+| 声音 | 配乐始终维持同一个强度 | 围绕一个停顿、一个更轻的手势与一个回归的音乐想法来剪辑。 |
+| 系列 | 换个标识就能直接贴到上一支影片上 | 改变论证与最大胆的那个运动。 |
+| 收尾 | 品牌在漂移，或最后一个声音被切断 | 锁定整个可见组，复查居中，并给声音留出衰减的时间。 |

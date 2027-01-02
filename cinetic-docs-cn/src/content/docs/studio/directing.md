@@ -1,101 +1,101 @@
 ---
-title: "Directing from the product"
+title: "从产品出发执导"
 ---
 
-# Directing from the product
+# 从产品出发执导
 
-Use this guide for product evidence, walkthroughs and interaction. For a graphic launch or creative showcase, [start with the words and movement](/studio/motion-design). For a physical ad, [follow the subject](/studio/launch#choose-the-subject-of-the-movement). Decide where direct evidence is most persuasive. Reconstruct only the surfaces needed for those shots. Let the outcomes, kinetic type and changes of material carry the rest of the idea.
+本指南适用于产品证据、操作演示与交互。对于图形化的发布影片或创意展示，[从文字与运动开始](/studio/motion-design)。对于实体产品广告，[跟随运动的主体](/studio/launch#choose-the-subject-of-the-movement)。判断直接证据在哪里最有说服力。只重建这些镜头所需的表面。让结果、动态文字与材质变化承担其余的想法。
 
-Imagine one person at the end of the session. What can they play, compare, send, hold or decide now? Make the first picture of that result. Work backwards to the earliest input that still makes sense on screen. Build the route between them from real, distinct product actions. For [an overview](/studio/motion-design#direct-a-launch-with-several-features), borrow the part of each action that changes the story. For instructions, preserve every necessary step. Use one product version throughout. Check official documentation, UI strings and reference material before committing the shot list.
+想象一个人在这次使用结束时：现在他能播放、比较、发送、保存或决定什么？把那个结果做成第一幅画面。往回推到屏幕上仍然说得通的最早输入。用真实、可区分的产品动作搭建两者之间的路线。对于[一览式影片](/studio/motion-design#direct-a-launch-with-several-features)，借用每个动作中改变故事的那一部分。对于操作说明，保留每个必要步骤。全片使用同一个产品版本。在敲定镜头清单之前，核对官方文档、UI 字符串与参考资料。
 
-## Find the story in the product
+## 在产品里找到故事
 
-Write down the opening image, what stays recognizable across edits, and the moment when that thing becomes useful. Then choose a way to film the route. These examples describe how shots can depend on one another. Invent fresh subject matter for the brief.
+写下开场画面、在多次剪辑之间保持可辨认的东西，以及那个东西变得有用的时刻。然后选择一种把这条路线拍出来的方式。下面的例子说明镜头之间如何相互依赖。为这份简报发明新鲜的题材。
 
-| User’s aim | A route through the product | A possible visual event |
+| 用户的目标 | 穿过产品的一条路线 | 一个可能的视觉事件 |
 | --- | --- | --- |
-| Find out which of two drawings is newer | Search the archive, preview a match, compare revisions, tag a difference, send a marked view | A distinctive corner in the drawing stays still while the comparison divider crosses it. The changed detail is the only part that moves. |
-| Build a playable piece of music | Record a few notes, correct the timing, select a take, arrange a part, automate a texture, play it | The same three transients stay aligned in a view of the waveform and the arranged track. The sound opens exactly when the filter moves. |
-| Print a part that actually fits | Bring in measurements, sketch a profile, shape the solid, test the fit in section, choose material, inspect the result | The measured cutaway is so well registered to the finished part that two shots can trade places on one moving edge. |
-| Get a project out the door | Find yesterday’s version, restore an object, edit its animation, preview a responsive layout, make a release, open it on another display | A feature in the design crosses the glass bezel at the exact angle and speed of the cutting edge. Follow that feature into the second display. |
+| 弄清两张图纸哪一张更新 | 检索档案，预览匹配项，比较修订，标注差异，发送一张带标记的视图 | 图纸上一个独特的角在对比分隔线扫过时保持不动。被改动的细节是唯一运动的部分。 |
+| 做出一段可以播放的音乐 | 录几个音符，修正时序，选一条录音，编排一个声部，为音色做自动化，播放 | 在波形视图与编排好的轨道里，同样三个瞬态保持对齐。滤波器一动，声音恰好打开。 |
+| 打印一个真正合适的零件 | 导入测量数据，勾画轮廓，塑造实体，在剖面上测试配合，选择材料，检查结果 | 剖切视图与成品零件对位如此精确，两个镜头可以在一条运动边缘上互换位置。 |
+| 把一个项目交付出去 | 找到昨天的版本，恢复一个对象，编辑它的动画，预览响应式布局，做一个发布版本，在另一台显示器上打开 | 设计中的某个特征以与剪辑运动边缘完全一致的角度和速度划过玻璃边框。跟着这个特征走进第二块屏幕。 |
 
-Each verb buys a change a viewer can point at. A subtle action deserves a much closer lens. Several related alternatives can be seen as a group. One moment may need the entire screen and a pause in the music. For a brief about a single feature, use the same test to find a genuine before, the choice and a clear consequence. Keep the requested scope.
+每个动词都换来一个观众能指认的变化。一个细微的动作值得更近的镜头。几个相关的备选项可以作为一组来呈现。某一刻可能需要整个屏幕和音乐的一次停顿。对于单一功能的简报，用同样的测试找出真实的“之前”、那个选择与一个清晰的后果。守住所要求的范围。
 
-**Test three routes.** For the same brief try an immediate outcome and a return to the start, an investigation in which each answer prompts the next action, or a continuous build that accumulates changes. Sketch the first image, the interaction worth replaying and the final proof for each. Prefer the route that makes the product recognizable early and has a convincing reason for the last image. Avoid borrowed metaphors. A solitary prop or a decorative loop can cost an entire useful action.
+**测试三条路线**。针对同一份简报，试试立即给出结果再回到起点、一次层层追问的调查（每个答案引出下一个动作），或一条不断累积变化的连续构建。为每条路线勾出第一幅画面、值得重放的交互与最终的证明。优先选择让产品早点被认出来、并为最后一幅画面给出可信理由的路线。避免借来的比喻。一个孤零零的道具或一段装饰性的循环，可能赔上一个完整的有效动作。
 
-**Decide what the viewer should feel.** A continuous curve and clean dry contact can feel smooth and deliberate. A burst of related alternatives at a fixed point and an abrupt shift into a quiet, measured comparison can feel fast. A precise mechanical close can be worth a longer hold. Test the choice with a short moving excerpt, at the same volume as the other candidates.
+**决定观众应该感受到什么**。一条连续的曲线与一次干净的干接触可以显得平滑而从容。在一个固定点爆发出一组相关备选项、随即猛然转入一段安静而有节制的对比，可以显得很快。一次精确的机械收合值得停留更久。用一个短小的动态片段来测试这个选择，音量与其他候选保持一致。
 
-## Read the best few frames
+## 读懂最好的几帧
 
-A reference folder can describe a taste without prescribing a template. Separate admired moments from disliked ones, including alternate cuts of the same film. Record a few details from each strong join. Count the source frames, write the source fps, mark the last clear outgoing state and first readable destination, and name the moving edge or sound that guides the eye. A sheet at two frames per second can miss an entire transition. Play its immediate neighborhood with and without sound.
+一个参考文件夹可以描述一种品味，而不规定一个模板。把令人欣赏的时刻与不喜欢的分开，包括同一部影片的其他剪辑版本。为每个强有力的衔接记录几个细节。数出源帧数，写明源 fps，标出最后一个清晰的出画状态与第一个可读的入画状态，并说出引导视线的运动边缘或声音。一张每秒两帧的缩略印样可能漏掉一整个转场。把它紧邻的前后帧配上声音与不带声音各播放一遍。
 
-Examples of useful observations from a launch-film study follow. Adapt the short event to the material in front of you.
+下面是研究一部发布影片时有用的观察示例。把其中的短小事件适配到你面前的素材上。
 
-- Nine related output choices pass one fixation point in 36 frames at 24 fps. The viewer can name their common job before the run starts. At 60 fps that span is 90 frames. Use one stationary anchor for the alternatives and land on the one that changes the project.
-- A completed page becomes part of a larger set in about 0.6 seconds. Its contents survive at the new scale, so the relationship reads without explanation. Give the main feature a deliberate screen path and compress the move into its middle.
-- A grid becomes a conversation. A brief change of speed and ground hides the handover. The new message is already sharp where the eye lands. Try a direct cut through the strongest motion before adding more effects.
-- A checked state completes a precise pointer approach. The successful action is legible for only a beat. The edit can now leave. A separate confirmation title would move the eye away from the proof.
+- 在 24 fps 下，九个相关的输出选项在 36 帧内经过同一个注视点。观众在这串队列开始之前就能说出它们共同的职责。换算到 60 fps，这段跨度是 90 帧。为这些选项用一个静止的锚点，最后落在一个改变项目结果的选项上。
+- 一页完成的内容在约 0.6 秒内成为更大集合的一部分。它的内容在新尺度下保留下来，所以这种关系无需解释就能读懂。给主要功能一条精心设计的屏幕路径，并把移动压缩进其中段。
+- 一个网格变成一场对话。速度与地面的一次短暂变化藏住了交接。目光落点处，新消息已经清晰。在添加更多特效之前，先试试从最强的运动中直接切过去。
+- 一个选中状态完成了一次精确的指针接近。成功动作清晰可辨的时间只有一拍。剪辑此刻可以离开了。再放一个单独的确认字幕只会把视线从证明上移开。
 
-Use sound as evidence. Note whether the actual transient is the recorded click, an empty beat, a drum fill, a change in harmony or the start of a new environment. Listen to the tonal tail on headphones. Compare several professional recordings against an eight-second cut, then audition the entire assembled score before designing secondary effects. Save the source, license, permitted uses, credit, excerpt boundaries, speed change and edited duration. Where synchronization is unclear, change the recording. Keep paid or privately licensed sources out of shared packages.
+把声音当作证据。记下真实的瞬态到底是录下来的点击声、一个空拍、一段鼓点过门、一次和声变化，还是新环境的开始。用耳机听它的音色尾音。先拿几段专业录音与一个八秒剪辑作比较，再在设计次要特效之前试听整段合成的配乐。保存来源、许可证、允许的用途、署名、节选边界、变速与剪辑后的时长。同步关系不明确时，换掉那段录音。付费或私有授权的来源不得进入共享的包。
 
-## Four tests before a long render
+## 长渲染前的四项测试
 
-1. **Five pictures.** Compare the opening, three working states and the completed result at thumbnail size. Cover the logo. The effect should belong to the job. The pictures need clearly different scale, density or perspective. Put any necessary new copy on a quiet field in a single regular-weight line with visible margins. Try a second crop that changes where the eye enters.
-2. **The decisive second.** Export from the approach through the first new state. Check the last untouched frame, contact, first response and settled frame at 360 px wide. Keep labels readable even with the pointer down. Make sure a photographed control has not survived underneath its animated twin. Compare the smallest and largest framing against the reference UI.
-3. **The impossible handoff.** Render the two sides with a shared anchor, then test the join with the most oblique camera. Watch at normal speed and quarter speed. A frame-perfect match can still kick if the speed or rotation changes sharply. Inspect three frames on either side. If the subject changes shape, preserve a recognizable contour or an internal feature while it transforms.
-4. **The loudest moment.** Put the main contact against the isolated recording, then restore music. Is it audible in both? If the mix is busy, take something away. A mounting mechanism deserves a heavier seat than a hover. Leave some movements entirely visual.
+1. **五张画面**。以缩略图尺寸比较开场、三个工作状态与完成的结果。盖住标识。特效应当属于这项工作本身。这些画面需要有明显不同的尺度、密度或透视。把任何必要的新文案放在安静的底面上，一行常规字重、留有可见边距。再试一个改变视线入口的第二种裁切。
+2. **决定性的一秒**。导出从接近到第一个新状态的部分。以 360 px 宽检查最后一个未被触碰的帧、接触、第一次响应与安定下来的帧。即使指针按着，标签也要保持可读。确认被拍摄下来的控件没有残留在它的动画孪生体底下。把最小与最大的取景和参考 UI 作比较。
+3. **不可能的交接**。以一个共享锚点渲染两侧，然后用最斜的机位测试这个衔接。以正常速度与四分之一速度观看。即使逐帧都匹配，速度或旋转的急剧变化仍可能造成跳动。检查两侧各三帧。如果主体改变形状，在形变过程中保住一个可辨认的轮廓或内部特征。
+4. **最响亮的时刻**。把主要接触点对上单独的录音，再放回音乐。两种情况下都能听见吗？如果混音太满，就减掉一些东西。一个安装机构值得比一次悬停更重的落座。让一些动作完全由视觉承担。
 
-For each weak test, change one substantial thing such as the object, lens, choreography, composition or sound perspective. Compare both versions against the same question. Pretty grading cannot repair an unclear action.
+对每一项不达标的测试，改一个实质性的东西，比如对象、镜头、调度、构图或声音视角。让两个版本回答同一个问题。再漂亮的调色也修不好一个不清楚的动作。
 
-## Build from accurate material
+## 用准确的素材构建
 
-**UI.** Start with a surface you can legitimately use. Measure the live geometry or first-party screenshot at its original dimensions, including pixel ratio. Record the normal, selected, pressed and resulting states. Keep an unscaled copy of the visual source. Animate each control in its own local coordinates. For a rotated device, put the entire interface on the same textured plane before projection. A pin that tracks the center but misses the top edge means a scale or projection is wrong. If you need a close-up beyond source resolution, rebuild those glyphs and strokes at final size and compare an overlay. Keep the genuine order, spacing and text of settings. A simplified crop can be faithful with only the minimum context needed to orient someone.
+**UI**。从一块你能合法使用的表面开始。按原始尺寸（包括像素比）测量真实几何，或使用第一方截图。记录常态、选中态、按下态与由此产生的状态。保留视觉来源一份未缩放的副本。让每个控件在自己的局部坐标里做动画。对于旋转过的设备，先把整个界面放到同一块有纹理的平面上再做投影。一个能跟踪中心却错过顶边的图钉，说明缩放或投影有错。如果需要超出源分辨率的特写，就按最终尺寸重建那些字形与笔画，并比较叠加图。保持设置的原始顺序、间距与文字。一个简化裁切可以做到忠实，只要保留让人辨明方位所需的最少上下文。
 
-**Type.** Choose sans serif for every run. Match the current product. Compare regular and medium at real size before adding motion. New editorial copy should feel at home next to the actual interface. Avoid thick display letters, stacked slogans, color echoes, left-edge captions and toy keycaps. Inspect the resolved glyphs, especially fallback punctuation and mono labels. Test the widest actual string, including a changing value. Measure glyphs with the production font. Reserve the bounds for every digit or use tabular figures. Check punctuation, leading, baseline, optical centering, overshoot on curves and a few pixels of mask padding for antialiasing. Keep a cursor off the last important word by aiming at open space within the control. If a pan must crop a line, move through that edge decisively. Avoid parking on half a word.
+**文字**。每一段文字都用无衬线字体。匹配当前产品。在加入运动之前，先按真实尺寸比较常规与中等字重。新的编辑文案应当与真实界面放在一起也显得融洽。避免厚重的展示字母、堆叠的口号、颜色的呼应、贴左边缘的字幕与玩具般的键帽。检查解析后的字形，尤其是回退的标点与等宽标签。测试最宽的实际字符串，包括会变化的值。用生产字体测量字形。为每个数字预留边界，或使用等宽数字。检查标点、行距、基线、光学居中、曲线上的过冲，以及为抗锯齿预留的几个像素遮罩边距。把光标引向控件内部的空白处，让它远离最后一个重要的词。如果一个横移镜头必须裁到一行文字，就果断地从那条边缘穿过。避免停在一个词的半截上。
 
-**Check the whole path.** For every visible frame, project the four corners of each important label through its actual parent and camera. Include the first frame of a moving mask and its last edge. Inspect the smallest clearance to the trim. An upright title can be perfectly centered at rest and lose half its first letter while entering. If a dot, pointer or ball passes through a word, render a mask of the actual letters. Measure the distance from the moving center to the nearest ink minus the object’s radius. Sample through the shutter. A negative gap means an overlap, which may be desired at contact. Delay the entrance until the path is clear. Move the lens to protect the size of the subject.
+**检查整条路径**。对每个可见帧，把每个重要标签的四个角点沿其真实的父级与相机投影出来。包括运动遮罩的第一帧与它的最后一条边。检查到裁切边的最小间隙。一个正立的标题在静止时可以完美居中，却在入画时丢掉首字母的一半。如果一个点、指针或球要穿过一个词，就为真实的字母渲染一个遮罩。测量运动中心到最近墨迹的距离，再减去对象的半径。穿过快门采样。负的间隙意味着重叠，而在接触时刻这可能是想要的。在路径清空之前推迟入场。移动镜头以保护主体的尺寸。
 
-**Physical products.** Look for a manufacturer media kit or public product viewer with usable 3D geometry. Check axes, scale, hinge pivots, UV orientation, normal direction, front and back faces and where two parts actually meet. Give rigid bodies a shared parent. A contact shadow should narrow as the gap closes. Let the reflected environment establish the location. A long soft highlight can describe curvature better than a bright outline. Check dark silhouettes against both black and white. Clamp dot products before fractional powers and inspect finite colors before every bloom or mipmap pass.
+**实体产品**。寻找制造商的媒体资料包或公开的产品查看器里可用的 3D 几何。检查坐标轴、比例、铰链枢轴、UV 朝向、法线方向、正反面，以及两个部件实际相接的位置。给刚体一个共享的父级。接触阴影应随间隙闭合而变窄。让反射的环境确立所在位置。一道长长的柔和高光比一条明亮的轮廓线更能描述曲面。把暗色剪影放在黑底与白底上各检查一次。在做分数次幂之前先夹住点积，在每一次 bloom 或 mipmap 处理之前检查颜色是否有限。
 
-**Procedural surfaces.** Anchor textures in material coordinates. Vary density and orientation within a coherent physical system. Use broad shape first, then material response, then the small detail visible at delivery size. Thin fibers should follow the surface and catch grazing light at the rim. Terrain needs real occlusion, scale falloff and atmospheric perspective. Paper benefits from slight thickness and shadows where creases lift. Give reflective liquid a source to mirror. Use separate focus planes and avoid smearing the point of contact.
+**程序化表面**。把纹理锚定在材质坐标里。在一个连贯的物理系统内变化密度与朝向。先用大形，再要材质响应，最后才是交付尺寸下可见的小细节。细纤维应顺着表面走，并在边缘捕捉掠射光。地形需要真实的遮挡、尺度衰减与大气透视。纸受益于一点厚度，以及折痕翘起处的阴影。给反光的液体一个可映照的来源。使用分开的焦平面，避免把接触点糊掉。
 
-**Use more than one sense.** Sound can demonstrate an invisible change. Put a close, recognizable environment before the control moves, keep one quiet mechanical contact, then selectively remove the masking sound. Let the recovered detail enter in its own space. For a tool that makes music, play the pictured sequence and change the audible loop exactly when its steps change. Test it against the bed and again in isolation. If a listener cannot hear a change, carve a small opening in the arrangement first.
+**动用不止一种感官**。声音可以演示一个看不见的变化。在控件移动之前放一个近距离、可辨认的环境声，保留一次安静的机械接触，然后有选择地撤掉掩蔽声。让被找回的细节进入它自己的空间。对于一个制造音乐的工具，播放图中所示的序列，并在其步进变化的同一时刻改变可听到的循环。对着伴奏床测一遍，再单独测一遍。如果听众听不出变化，先在编曲里挖一个小开口。
 
-## Solve continuity numerically
+## 用数字解决连续性
 
-Represent a mark by two local points, for example the center of a knob and a point at twelve o’clock on its rim. Project both to the image. Give the incoming object two equivalent anchors. Matching both fixes the position, scale and orientation of a flat handoff. For 3D, set the camera and pose, then compare the projected coordinates of several recognizable details.
+用两个局部点表示一个标识，例如旋钮的中心与它边缘上十二点钟方向的一点。把两者都投影到图像上。给入场的对象两个等效的锚点。两者都对上，就固定了一次平面交接的位置、比例与朝向。对 3D，先设定相机与姿态，再比较几个可辨认细节的投影坐标。
 
-- Match the essential silhouette first. Check centers and apparent radii before matching shading.
-- If two curved shapes seem to slip at a cut, sample boundary points at corresponding angles or distances along the outline. Match the entire bend and examine the largest residual. Fitting a few corners can miss the middle of the curve. Keep rigid products rigid. Use the camera, crop or a shift in the reflected environment for the remaining work.
-- Evaluate the same anchors two frames earlier and later. Compare displacement direction, speed and angular velocity. Smooth the tangent if one side brakes or accelerates unexpectedly.
-- When switching parents, use the inverse of the new parent to express the old world pose locally. Apply the new parent exactly once. Rotate and scale the parent in a test. Identity transforms can hide double transforms.
-- A shutter crossing a hard cut blends unrelated objects for one frame. Select the shot by integer frame. Subsample movement only within it. On a continuous match, let the incoming trajectory extend half a shutter before the boundary. Holding that pose for half the samples can give one frame of unnaturally sharp detail. Either simulate that extra time or open the shutter on the cut.
+- 先匹配关键的剪影。在匹配明暗之前，先检查中心与表观半径。
+- 如果两个曲面形状在剪辑点看似滑动，就沿轮廓在对应的角度或距离上采样边界点。匹配整段弯曲，并检查最大残差。只拟合几个角点会漏掉曲线的中段。刚体产品保持刚体。剩下的工作交给相机、裁切或反射环境的变化。
+- 对同样的锚点，向前向后各两帧再评估一次。比较位移方向、速度与角速度。如果一侧意外刹车或加速，就把切线抹平。
+- 切换父级时，用新父级的逆变换把旧的世界姿态做局部化表达。新父级只应用一次。在测试中旋转并缩放父级。恒等变换可能掩盖双重变换。
+- 快门跨过硬剪辑点时，会把无关的对象混合一帧。按整数帧选择镜头。只在镜头内部对运动做子采样。在连续匹配中，让入场轨迹在边界之前延伸半个快门。把那个姿态保持一半的采样数，会得到一帧不自然锐利的细节。要么模拟这段额外的时间，要么在剪辑点上打开快门。
 
-For a flight into a phone screen, compare one point in world space, on the glass and in the final picture. Give the map or canvas a moving, off-axis projection matching the visible part of the display. Render that region at its projected pixel density. The point should keep its position and direction when the glass leaves. For an effect made of particles, save a few actual particle positions from the simulation. Use these to steer a close pass, then let the camera rise and reveal what they are making.
+对于飞入手机屏幕的镜头，比较同一个点在世界空间、玻璃面上与最终画面中的位置。给地图或画布一个移动的、离轴的投影，与显示器可见部分匹配。按该区域投影出的像素密度渲染它。玻璃面离开时，这个点应保持位置与方向。对于由粒子构成的特效，从模拟中保存几个真实的粒子位置。用它们引导一次近距离掠过，再让相机升起，揭示它们正在构成什么。
 
-**Force a meaningful A/B decision.** Ask one question and keep timing, framing and music consistent where possible. Can you tell that contact reverses the object? Compare a frontal view to an angle that shows the surface deflecting and the object compressing. Turn off the impact sound. Check that the gap closes once, the outgoing spin is credible and the object never returns to the surface during follow-through. For a walking or running character, compare each planted point against the ground through the camera. Intentional overlap, stance and lift should differ on near and far limbs.
+**强制一个有意义的 A/B 决定**。问一个问题，并在可能的地方保持时序、取景与音乐一致。你能看出接触让对象反转了吗？把一个正面视角与一个能同时看到表面偏折和对象受压的角度作比较。关掉撞击声。确认间隙只闭合一次、出场的旋转可信、对象在跟随动作中绝不再回到表面。对于走或跑的角色，把每个落地点透过相机与地面作比较。有意的重叠、站立与抬起在近侧与远侧肢体上应当不同。
 
-**A one-pixel detail can ruin a move.** A thin wire, spoke or hairline repeated at discrete positions can look like several separate objects. Measure the speed of the fastest visible edge in final pixels per frame. Multiply by the open fraction of the shutter. If that path is 36 pixels, four exposures are nine pixels apart. Test enough samples for a 1–2 px gap on fine edges. Compare against a shorter exposure and a less aggressive move. Sample only moving layers when expensive, with correct premultiplied alpha, occlusion and changing light. Never average labels across a state change. For shimmer, stack the same native horizontal pixel row from successive frames. A continuous trace should follow the predicted movement. Isolated bright specks, stair steps or alternating lines deserve a 1:1 inspection.
+**一个一像素的细节能毁掉一个动作**。一根细线、辐条或发丝状线条按离散位置重复出现，可能被看成几个分离的对象。以最终画面的每帧像素数测量最快可见边缘的速度。乘以快门打开的比例。如果这条路径是 36 像素，四次曝光彼此相距九像素。为精细边缘上 1–2 px 的间隙测试足够的采样数。与更短的曝光、更克制的运动各比较一次。开销大时只对运动图层采样，并使用正确的预乘 alpha、遮挡与变化的光照。绝不在状态变化上对标签做平均。检查闪烁时，把连续各帧同一行原生水平像素叠起来。一条连续的轨迹应跟随预期的运动。孤立的亮点、阶梯或交替的线条值得一次 1:1 的检查。
 
-**Worked timing at 60 fps.** An audio editor needs to rescue one word. The cursor reaches the waveform at f28, presses at f31, selects through f55 and releases at f57. Keep one selected peak under the eye during a 4× camera move from f48 to f94. The selection becomes a pair of editing handles. At f110, remove the noise. Return to the original clip from f129 to f168. Repeat the same word so the change can be heard. Derive clicks and markers from those frame numbers. Adjust for the actual product, music and copy.
+**60 fps 下的一份完整时序**。一个音频编辑器需要挽救一个词。光标在 f28 到达波形，f31 按下，选择持续到 f55，f57 松开。在 f48 到 f94 的一次 4× 相机移动中，让一个选中的峰值始终在视野里。这个选区变成一对剪辑手柄。f110，去掉噪声。从 f129 到 f168 回到原始片段。重复同一个词，让变化能被听见。从这些帧号推导点击与标记。再按实际的产品、音乐与文案调整。
 
-## Diagnose the weak frame
+## 诊断有缺陷的那一帧
 
-| Symptom | First thing to test | A concrete fix |
+| 症状 | 首先要测什么 | 一个具体的修法 |
 | --- | --- | --- |
-| Large changes, slow story | Mute the film and describe each change in a verb. | Give the frames spent on repeated flourishes to another product action and its visible outcome. |
-| Identical angles across scenes | Compare four consecutive crops as silhouettes. | Let one actual control fill the shot, then let its result take the whole display. Cut back to context when it matters. |
-| A title fights the interface | Hide it. Can the viewer still name the change? | Delete a redundant line. Use a short regular or medium line with breathing room for information the product cannot convey. |
-| Blurry isolated switch, knob seems to float | Hide all glow and motion blur. Stop at both extremes. | Seat the thumb, constrain travel to the track, restore a narrow contact shadow and one directional reflection. |
-| A busy spinning device feels cheap | Squint at a 360 px proof. Can you see what is moving? | Show the actual process changing what the viewer cares about. Remove any decorative rings. |
-| The hero effect becomes wallpaper | Compare frames three seconds apart with copy hidden. | Restore the product’s spatial relationships and the task. End the effect as soon as the relevant edge has handed over. |
-| A polished interface feels fabricated | Compare against the actual idle and selected states. | Restore the specific row names, spacing, icon paths and target response. Remove invented chrome. |
-| One-frame kick at a handoff | Overlay the two poses and compare projected anchors. | Correct the parent, velocity or lens. Match light direction as well as coordinates. |
-| Sparkling bevels, rippling fine lines | Disable bloom and inspect the native frame, then a short encode. | Use filtered normals, mipmaps, slightly higher roughness on high curvature, or extra spatial samples. |
-| Hot dots only on the edge of a product | Under multisample antialiasing compare the pixel center to the samples the triangle covers. | With GLSL try `centroid` interpolation of positions, normals and UVs on that surface. Renormalize before lighting. Inspect the same pixels again before increasing bloom. |
-| A label vanishes where a meter passes | Compare the contrast inside the glyph over the complete exposure. | Finish sampling the moving fill, then composite stationary lettering using a mask derived from the resulting light and dark portions. Check the boundary on the intermediate frames. |
-| Bright square inside a soft field | Check the shader before averaging, blur and tonemapping. | Look for a negative base with a fractional power, division by zero or a zero vector being normalized. Guard and re-render the exact interval. |
-| Great beat, late effect | Check the recorded attack inside the take and filter delay. | Retain lead-in, align the attack, check reverse and speed edits, audition in the full mix. |
-| Minutes to produce a few frames | Measure wall time and thread time by operation. | Cache static textures and shaped text, bound blur layers, move an expensive repeated texture into a material shader, stream pictures to the encoder. |
+| 变化很大，故事却慢 | 静音播放影片，用一个动词描述每个变化。 | 把花在重复花式上的帧数，让给另一个产品动作及其可见结果。 |
+| 各场景角度雷同 | 把连续四个裁切当作剪影来比较。 | 让一个真实的控件占满镜头，再让它的结果占据整个屏幕。在重要时刻切回上下文。 |
+| 标题与界面打架 | 把它藏起来。观众还能说出变化是什么吗？ | 删掉冗余的一行。产品自己说不清的信息，用一行留白充足、常规或中等字重的短句来呈现。 |
+| 孤立的开关发虚，旋钮像悬空 | 隐藏所有辉光与运动模糊。停在两个极端处。 | 让拇指落座，把行程约束在轨道内，恢复一道窄的接触阴影与一个方向性反射。 |
+| 一个忙乱的旋转设备显得廉价 | 眯眼看 360 px 的样片。你能看出什么在动吗？ | 展示真实的过程如何改变观众在意的东西。去掉所有装饰性的环。 |
+| 主打特效变成了墙纸 | 藏起文案，比较相隔三秒的帧。 | 恢复产品的空间关系与任务。相关边缘完成交接后立即结束特效。 |
+| 一个精致的界面显得失真 | 与真实的空闲态与选中态比较。 | 恢复具体的行名、间距、图标路径与目标响应。去掉编造出来的界面装饰。 |
+| 交接处出现一帧跳动 | 叠加两个姿态，比较投影后的锚点。 | 修正父级、速度或镜头。除了坐标，光照方向也要匹配。 |
+| 斜边闪烁，细线起浪 | 关掉 bloom，检查原生帧，再检查一次短编码。 | 使用过滤后的法线、mipmap、在高曲率处略微提高粗糙度，或增加空间采样。 |
+| 热点只出现在产品边缘 | 在多重采样抗锯齿下，比较像素中心与三角形覆盖的采样点。 | 在 GLSL 中对该表面尝试位置、法线与 UV 的 `centroid` 插值。光照前重新归一化。在加大 bloom 之前再次检查同一批像素。 |
+| 标签在仪表经过处消失 | 在完整曝光过程内比较字形内部的对比度。 | 先完成运动填充的采样，再用由明暗两部分得出的遮罩合成静止的字形绘制。在中间帧上检查边界。 |
+| 柔和场里出现一个亮方块 | 在平均、模糊与色调映射之前检查着色器。 | 查找带分数次幂的负底数、除以零，或被归一化的零向量。加上保护并重新渲染确切的那段区间。 |
+| 节拍很棒，特效迟到 | 检查录音条内的起音与滤波器延迟。 | 保留前置导入，对齐起音，检查倒放与变速剪辑，在完整混音中试听。 |
+| 生成几帧要花几分钟 | 按操作测量墙钟时间与线程时间。 | 缓存静态纹理与排好版的文字，限制模糊图层数，把开销大的重复纹理移进材质着色器，把画面流式送进编码器。 |
 
-A successful review can also leave a shot alone. Record which details worked so later fixes preserve them.
+一次成功的复查也可以让某个镜头保持原样。记下哪些细节起了作用，让后来的修复保住它们。
