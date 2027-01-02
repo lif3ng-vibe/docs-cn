@@ -1,95 +1,95 @@
 ---
-title: "Cinetic v3 development notes"
+title: "Cinetic v3 开发笔记"
 ---
 
-# Cinetic v3 development notes
+# Cinetic v3 开发笔记
 
-The 3.1 field tests are followed by the seven previews that led to [Cinetic v3](https://github.com/Leonxlnx/cinetic/blob/main/CHANGELOG.md). The previews are listed from newest to oldest.
+3.1 的实地测试之后，是最终汇聚成 [Cinetic v3](https://github.com/Leonxlnx/cinetic/blob/main/CHANGELOG.md) 的七个预览版本。预览按从新到旧排列。
 
-## Studio 3.1 field tests
+## Studio 3.1 实地测试
 
-Four short briefs went to fresh agent contexts with working copies of Studio at different points in development. Each agent got its own workspace, a brief, local tools and access to typefaces. No reference reel or earlier conversation was supplied. The cuts were silent. We looked for editorial decisions that were easy to miss in a test of the renderer.
+四份简短的创作简报被派给全新的智能体上下文，它们拿到的是开发进度各不相同的 Studio 工作副本。每个智能体都有自己的工作区、一份简报、本地工具和字体资源的访问权限。没有提供任何参考样片或先前的对话。所有剪辑都是无声的。我们寻找的，是在渲染器测试里容易被漏掉的剪辑决策。
 
-| Draft | What came across | Where the cut lost energy | Change to Studio |
+| 草稿 | 传达了什么 | 剪辑在哪里泄了劲 | 对 Studio 的修改 |
 | --- | --- | --- | --- |
-| Looplane · 10 s | A chosen train car opened onto the right exit. | The words mostly captioned a complete illustration. | Hide the copy. Look for an action the lettering can carry across the cut. |
-| Foliojet · 12 s | Three red circles connected the saved images to a color search. | The opening spent three shots establishing the same fact. | Check what someone can name after two seconds. Try moving the first consequence earlier. |
-| Threadway · 14 s | A clear reply identified a decision and its owner. | The same quote appeared twice while a line connected the two copies. | Test the middle without explanatory labels. Turn the selected words themselves into a task. |
-| Glide · 14 s | The word “you” became a cursor label. The illustration followed it. | More turns demonstrated the same behavior. | After the first turn, try the interaction on the rest of the sentence. Check clearances at every crossing. |
+| Looplane · 10 s | 选定的车厢打开了通往正确出口的那一侧。 | 文字大多只是在给一幅完整的插画配说明。 | 收起文案。寻找一个字形绘制能带过剪辑点的动作。 |
+| Foliojet · 12 s | 三个红色圆点把保存的图像和一次颜色搜索连了起来。 | 开头花了三个镜头反复交代同一个事实。 | 检查两秒之后观众能说出什么。试着把第一个结果提前。 |
+| Threadway · 14 s | 一条清晰的回复指出了一个决定及其负责人。 | 同一段引用出现了两次，其间只有一条线把两份拷贝连起来。 | 在没有解释性标签的情况下测试中段。让被选中的文字本身成为一个任务。 |
+| Glide · 14 s | “you” 一词变成了一个光标标签，插画跟着它走。 | 更多的转场只是在重复演示同一种行为。 | 第一次转场之后，试着把这种交互用到句子的其余部分。在每一处交叉检查间距。 |
 
-These observations informed the [graphic direction guide](/studio/motion-design). The [Threadway source](https://github.com/Leonxlnx/cinetic/blob/main/skills/cinetic-studio/scripts/launch_study.py) is a directed revision. It uses the same premise and timing as the first rough cut. The tests used different revisions and render settings and received editorial review. They establish no win rate or benchmark for a particular model.
+这些观察促成了[图形执导指南](/studio/motion-design)。[Threadway 源码](https://github.com/Leonxlnx/cinetic/blob/main/skills/cinetic-studio/scripts/launch_study.py)是一次有执导意图的修订，与第一版粗剪使用相同的前提和时序。这些测试使用了不同的修订版本和渲染设置，并经过了剪辑层面的评审。它们不构成任何模型的胜率或基准。
 
-### Try a fresh brief
+### 试一份全新的简报
 
-For a new test, give the agent only the unpacked skill and one prompt. Keep the product constant across the first two runs. Give both runs the same tools, time budget and font choices. Use a fresh directory and conversation each time. The third prompt checks that the graphic treatment leaves room for an explicit physical brief.
+做一次新测试时，只给智能体解包后的技能和一条提示。前两次运行保持产品不变。两次运行使用相同的工具、时间预算和字体选择。每次都使用全新的目录和对话。第三条提示用来检验图形处理是否给一份明确的实体产品简报留出了空间。
 
-1. *Use Cinetic Studio to make a 20-second launch film in English for Margin. It’s a fictional reader that turns highlights into flashcards. Show one example I can remember. Include music and sound effects.*
-2. *Use Cinetic Studio to show a new reader how to select a sentence in Margin, turn it into a flashcard, edit the question and test the card. Show each step in the fictional app. Make a 20-second English tutorial.*
-3. *Make a 15-second photographic ad for the fictional Margin Light. A slim reading light unfolds from a bookmark. Show how the light falls on the page. No headlines. End on the mark.*
+1. *用 Cinetic Studio 为 Margin 制作一部 20 秒的英文发布影片。Margin 是一个虚构的阅读器，能把划线重点变成闪卡。展示一个我能记住的例子。加入音乐和音效。*
+2. *用 Cinetic Studio 演示一位新读者如何在 Margin 里选中一个句子、把它变成闪卡、编辑问题并测试这张卡。在虚构应用中展示每一步。制作一部 20 秒的英文教程。*
+3. *为虚构的 Margin Light 制作一支 15 秒的实拍广告。一盏纤细的阅读灯从一枚书签里展开。展示灯光如何落在页面上。不要标题字幕。收在标识上。*
 
-Watch the first pass on mute at phone width. Write down what happens, then check against the brief. For the launch, can you repeat a specific question and answer? What did the animation contribute? For the tutorial, can you point to the controls in order? For the physical ad, does the unfolding light change the page in a way that follows the hinge? Listen again for a moment when sound makes an action clearer.
+把第一遍成片静音、放到手机宽度下观看。写下发生了什么，再对照简报核查。发布影片：你能否复现出一组具体的一问一答？动效贡献了什么？教程：你能否按顺序指认各个控件？实体广告：展开的灯改变页面的方式，是否贴合铰链？再听一遍，找一个让声音把动作讲得更清楚的时刻。
 
-Pick the weakest second. Save its first clear frame, the busiest frame and the first visible result. Make one change, then [compare both edits](/studio/tools#compare-two-moments) on the same clock. Keep the original and the revision distinct in the record. [Automated checks](/guides/studio#check-the-standalone-pages) cover timing and delivery. A viewer still has to judge the story.
+挑出最弱的一秒。保存它第一帧清晰的画面、最忙碌的一帧和第一个可见的结果。只做一处修改，然后在同一时间轴上[比较两个版本](/studio/tools#compare-two-moments)。在记录中把原版与修订版区分清楚。[自动化检查](/guides/studio#check-the-standalone-pages)覆盖时序与交付，而故事好坏仍要靠观看者判断。
 
-## Studio preview 7
+## Studio 预览 7
 
-- Studio chooses a running time from the actual story for open briefs. An explicit length stays in force.
-- The effects toolbox includes eight operations with runnable examples, from a resolution cut through a moving field to a transfer of real ink between two masks. The examples generate original plates locally.
-- A pace review locates quiet intervals in an exported movie and compares changes at its center and edges on a common time scale.
+- 对开放式简报，Studio 会从真实故事出发确定片长。明确指定的时长仍然生效。
+- 特效工具箱包含八种带可运行示例的操作，从运动画面中的分辨率切换，到两个遮罩之间真实墨迹的转移。示例在本地生成原创底板。
+- 节奏复查会定位导出影片里的安静区间，并在统一的时间轴上比较区间中心与边缘处的变化。
 
-## Studio preview 6
+## Studio 预览 6
 
-- Launch direction tests what the product can communicate with the headline hidden. It covers app identity, interface detail, controlled depth and feedback on intermediate frames.
-- `stage.row_offsets` keeps the visible edges of moving shapes apart. It can center a row with uniform gaps or make the smallest corrections to independent paths.
-- `Cue.follow` balances an effect against a projected path on the film clock. Mix, contact and sync checks use the same positions after a change of speed or direction.
+- 发布执导检验的是：把标题藏起来之后，产品还能传达什么。它涵盖应用身份、界面细节、有控制的纵深，以及中间帧上的反馈。
+- `stage.row_offsets` 让运动形状的可见边缘互不挤靠。它可以让一行以均匀间距居中，也可以对各条独立路径做最小幅度的修正。
+- `Cue.follow` 在影片时钟上把特效与一条投影路径配平。在速度或方向改变之后，混音、接触与同步检查使用的仍是同一组位置。
 
-## Studio preview 5
+## Studio 预览 5
 
-- A reading line can keep its position as a word changes. The guide shows how to compare movement in two parts of the frame and organize the cut around the actual product.
-- The local listening room supports soundtrack comparisons over one picture and a separate effects pass. The audio tools can use attacks in a recording to drive motion.
+- 一行阅读文字可以在词语变化时保持自己的位置。指南展示了如何比较画面两个区域的运动，并围绕真实产品组织剪辑。
+- 本地试听室支持在同一画面之上比较多版配乐，也支持单独的特效版对比。音频工具可以利用录音中的起音来驱动运动。
 
-## Studio preview 4
+## Studio 预览 4
 
-- The launch guide starts with the visible script. It covers distinct approaches for a series, matching brand typography, changing pace within a shot and designing a transition around what the words mean.
-- `kinetic.py` fits a phrase by its shaped bounds and composes word-level motion, focus, split masks, rolling replacements and a local pixel effect. Smaller captions retain their original controls.
-- `review.py --plan` reads the edit before a render. It checks explicit reading windows and reports the length and position of planned reads. The offline player adds script navigation and a timed **Words only** rehearsal.
-- Before making the first movie, play the words at speed with a local score or compare the same instant across multiple scripts. Identify repeated lines in a series.
-- Scrubbing the script now takes the position from the slider before pausing playback. Select the clock to link to a specific script and frame.
-- `study.py --first-look` samples the opening and remainder in two separate, unlabelled grids. Editors can check what survives at phone size before revealing the brief.
-- After export, review each line in five decoded frames. Inspect the moment before the line clears, the first clear frame, the midpoint, the last clear frame and the picture that follows.
-- `SharedText` follows a continuous set of letters through two complete lines. It checks the outlines, accounts for spacing and lets the surrounding words change independently.
-- `InkFlow` transfers ink within the columns of a pair of shapes. It preserves empty space, holes in the letters and partial edge coverage.
-- Eight more compositions and one more artist bring the searchable music index to 59 pieces by 15 artists.
-- The standalone evaluation checks the new lettering tools, the plan and an annotated export from a clean copy of the folder.
+- 发布指南从可见的文案开始。它涵盖为系列片采用不同做法、贴合品牌排印、在镜头内部改变节奏，以及围绕词语含义设计转场。
+- `kinetic.py` 按整形的边界适配短语，并组合词级运动、聚焦、拆分遮罩、滚动替换和局部像素特效。较小的字幕保留原有的控制项。
+- `review.py --plan` 在渲染之前读取剪辑。它检查显式的阅读窗口，并报告各处计划阅读的长度与位置。离线播放器新增了文案导航和带时序的 **Words only** 排练。
+- 在制作第一部影片之前，配着本地配乐以正常速度把文字过一遍，或在多份文案之间比较同一时刻。找出系列片里重复出现的句子。
+- 现在拖动文案进度时，会先从滑块取位置再暂停回放。选中时钟即可关联到特定的文案与帧。
+- `study.py --first-look` 把开头与其余部分分别抽样成两张不带标注的网格。剪辑者在展示简报之前，就能检查什么能在手机尺寸下留存。
+- 导出之后，用五张解码帧复查每一行文字：行让位之前的时刻、第一帧干净画面、中点、最后一帧干净画面，以及随后的画面。
+- `SharedText` 让一组连续的字母贯穿两行完整文字。它核对轮廓，把间距计入计算，并允许周围的词独立变化。
+- `InkFlow` 在一对形状的列内转移墨迹。它保留空白区域、字母的字腔以及部分边缘覆盖。
+- 新增八首乐曲和一位艺术家之后，可检索的音乐索引达到 15 位艺术家的 59 首乐曲。
+- 独立评估会从一份干净的文件夹副本出发，检查新的字形绘制工具、排练方案和一次带标注的导出。
 
-## Studio preview 3
+## Studio 预览 3
 
-- A dedicated launch guide brings kinetic type, material transformations and musical timing into the first storyboards. Real and fictional products take separate routes through the brief.
-- The new motion module fits images between shaped words, pairs contour landmarks, staggers arrivals and centers the visible bounds of a complete signature.
-- A local film study tool identifies broad changes of scale, short reversals and possible issues on a flat closing frame. Optical tracking is optional.
-- `study.py --pair` aligns two moments in an offline player. Step through both cuts at their source timings, compare local changes or listen to the same event on each track.
-- Launch review in the local player supports notes on the dominant movement, the connection between shots and the first readable frame. Reading intervals can cross an action boundary. Compare two cuts locally at the same position or replay a chosen passage.
-- Follow a drawn path by distance and test clearance between moving labels, even on tilted surfaces.
-- Check the color tags in a short H.264 proof before rendering the full film. Web review reports differences between the MP4 container and the first coded picture.
-- `motion.imprint` follows moving tips between frames. Pressure, contact time and drying determine the two masks. A worked example covers two bristles moving over the same page.
-- Nine more tracks and nine more sound sources join the offline catalog. Music searches can rank soft preferences and exclude source pages linked in earlier credit sheets.
+- 一份专门的发布指南把动态文字、材质变换和音乐时序带进最初的故事板。真实产品与虚构产品在简报里走各自的路线。
+- 新的运动模块把图像嵌进整形的词语之间、配对轮廓地标、错开各元素到位的时间，并把完整签名的可见边界居中。
+- 本地影片研读工具能识别大幅尺度变化、短暂回退，以及平坦收尾帧上可能存在的问题。光学跟踪是可选的。
+- `study.py --pair` 在离线播放器里对齐两个时刻。可以按各自的源时序逐帧走过两个剪辑点，比较局部变化，或聆听每条音轨上的同一事件。
+- 本地播放器中的发布复查支持为主导演动、镜头之间的衔接和第一个可读帧写下备注。阅读区间可以跨越动作边界。可以在本地同一位置比较两个剪辑点，或重放选定的段落。
+- 按距离贴合一条画出的路径，并测试运动标签之间的间距，即使表面倾斜也适用。
+- 渲染完整影片之前，先在一段简短的 H.264 打样里检查色彩标记。网页复查会报告 MP4 容器与第一张已编码画面之间的差异。
+- `motion.imprint` 在帧间跟踪运动的尖端。压力、接触时间与干燥程度决定这两张遮罩。一份完整示例涵盖两根笔毛在同一页面上移动的情形。
+- 离线曲库新增九首曲目和九个声音来源。音乐检索可以按软偏好排序，并排除早期署名表里链接的来源页面。
 
-## Studio preview 2
+## Studio 预览 2
 
-- Studio now directs a complete task across several product capabilities, with an early product reveal, restrained typography and effects tied to visible changes.
-- A single-line caption helper measures margins, weight, width and actual stem shape while retaining the separate low-level controls for native labels.
-- Moving thumbnails can blend cached image sizes according to their projected dimensions. A Skia example and a shutter spacing test cover two common sources of flicker and double edges.
-- Layer reveals accept antialiased selections and timing fields. Optional local cells let a short effect follow the source geometry.
-- Audition two to eight licensed local excerpts at matched loudness with a shared headroom constraint. The offline source guide now includes 42 compositions by eight artists.
-- A frame-indexed edit list adds decoded beat sheets, a loop for each beat and questions about time spent away from the product to the offline review player.
-- The Remotion guidance also defaults to restrained product typography. Existing renders and project APIs are unchanged.
+- Studio 现在能执导一个贯穿多项产品能力的完整任务：产品早早亮相，排印保持克制，特效与可见变化绑定。
+- 单行字幕辅助工具会测量边距、字重、字宽和真实的竖笔形状，同时为原生标签保留独立的底层控制项。
+- 运动中的缩略图能按投影尺寸混合缓存的图像尺寸。一个 Skia 示例和一项快门间距测试覆盖了闪烁与重边的两个常见来源。
+- 图层揭示可以接受抗锯齿选区和时序字段。可选的局部单元格让一段短特效贴合源几何。
+- 在响度对齐、共享余量约束的条件下，试听两到八段已获授权的本地节选。离线素材指南现在收录八位艺术家的 42 首乐曲。
+- 按帧索引的剪辑清单为离线复查播放器增加了解码后的节拍表、每个节拍的循环，以及关于离开产品画面时长的问题。
+- Remotion 指南同样默认使用克制的产品排印。既有的渲染输出和项目 API 保持不变。
 
-## Studio preview 1
+## Studio 预览 1
 
-- The standalone skill lives in `skills/cinetic-studio`. A single folder holds the directing method, tools and local review player. It can start from a product brief alone.
-- New films use sans serif throughout. A type check reads font metadata and produces an outline specimen. The lettering tool supports variable axes, complete shaped runs, contour traces, measured counter openings and distance fields for real depth.
-- The stage supports camera registration, subframe exposure, resumable segments, music edits, ducking, measured cue timing and two-pass mastering.
-- Every resumed join checks both presentation and decode timing, including short final segments. A separate click check measures the onset and peak after trim, speed, direction and pan, before testing placement in the final mix.
-- An offline source guide, audio receipts, pulse analysis, cadence checks, native detail strips and a local frame player support final review.
-- The player measures its mono waveform at the source sample rate and averages the left and right channels. Loudness and true peak readings use the original mix.
-- The Remotion kit and its project workflow remain available under `skills/cinetic`.
+- 独立技能位于 `skills/cinetic-studio`。一个文件夹装下执导方法、工具和本地复查播放器。它可以仅凭一份产品简报起步。
+- 新影片全片使用无衬线字体。字体检查读取字体元数据并生成轮廓样张。字形绘制工具支持可变轴、完整的整形文本串、轮廓描迹、量准的字腔开口，以及用于真实景深的距离场。
+- 舞台支持镜头配准、亚帧曝光、可续接的分段、音乐剪辑、闪避、量准的提示时序和两遍母带处理。
+- 每一处续接点都同时检查呈现时序与解码时序，包括较短的结尾分段。一项独立的咔哒声检查会在修剪、变速、变向和平移之后测量起音与峰值，再测试它在最终混音中的位置。
+- 离线素材指南、音频凭证、脉冲分析、节奏检查、原生细节条和本地帧播放器共同支持终审。
+- 播放器以源采样率测量单声道波形，并对左右声道取平均。响度与真峰值读数使用原始混音。
+- Remotion 工具包及其项目工作流仍可在 `skills/cinetic` 下使用。

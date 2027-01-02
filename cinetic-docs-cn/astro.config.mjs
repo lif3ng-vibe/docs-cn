@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
+import sidebar from './sidebars.generated.mjs';
 
 // hub Pages 部署注入（无 env 时本地开发走根路径）
 const DOCS_SITE = process.env.DOCS_SITE || 'http://localhost:4321';
@@ -26,7 +27,8 @@ export default defineConfig({
         { icon: 'github', label: 'GitHub', href: 'https://github.com/Leonxlnx/cinetic' },
       ],
       customCss: ['./src/styles/custom.css'],
-      // 译文定稿后由 scripts/gen-sidebar.cjs 从各页 frontmatter title 机械生成，保证两边一致
+      // 侧栏由 scripts/gen-sidebar.mjs 从各页 frontmatter title 机械生成，保证两边一致
+      sidebar,
     }),
   ],
 });

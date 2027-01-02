@@ -1,50 +1,43 @@
 ---
-title: "The cinetic mark"
+title: "cinetic 标识"
 ---
 
-# The cinetic mark
+# cinetic 标识
 
-A lowercase c drawn as a ring, its upper end breaking into two film frames, and a caret standing in
-its opening.
+一个小写的 c，画成一个圆环，环体上端散开成两个影片帧，开口处立着一个插入符（caret）。
 
-- **The ring** is a zoetrope seen from above, the oldest machine for making pictures move: cine + kinetic.
-- **The two frames** coming off its end are what it makes. They are red and teal.
-- **The caret** is the coding agent. It is azure.
+- **圆环**是一只从上方俯视的走马灯（zoetrope），这是让画面动起来的最古老机器：cine + kinetic。
+- **两个帧**从环的末端脱落，正是它创作出的成果。一红一青绿。
+- **插入符**代表编码智能体。它是蔚蓝色的。
 
-The mark was made with the skill itself, for the cinetic 1.0 announcement film (brand step: nine
-directions on a sheet, a blind misread test at 64 px, a lockup sheet).
+这个标识就是用该技能本身为 cinetic 1.0 发布影片制作的（品牌步骤：一张印样上呈现九个设计方向、64 px 尺寸下的盲读误认测试、一张组合标识（lockup）印样）。
 
-## Files
+## 文件
 
-| File | Use |
+| 文件 | 用途 |
 |---|---|
-| `mark-light.svg`, `mark-dark.svg` | the mark, for light and dark grounds |
-| `lockup-light.svg`, `lockup-dark.svg` | mark and name; the name is outlined, no font needed |
-| `lockup-light.png`, `lockup-dark.png` | the same, transparent |
-| `mark-16.png`, `mark-32.png` | favicon sizes |
-| `mark-512.png`, `mark-512-dark.png` | transparent, for light and dark grounds |
-| `avatar.png` | 400 x 400, for a profile picture |
+| `mark-light.svg`、`mark-dark.svg` | 标识本身，分别用于浅色和深色底 |
+| `lockup-light.svg`、`lockup-dark.svg` | 标识与名称；名称已转曲，无需字体 |
+| `lockup-light.png`、`lockup-dark.png` | 同上，透明背景 |
+| `mark-16.png`、`mark-32.png` | favicon 尺寸 |
+| `mark-512.png`、`mark-512-dark.png` | 透明，用于浅色和深色底 |
+| `avatar.png` | 400 x 400，用作头像 |
 | `x-header.png` | 1500 x 500 |
 
-## Drawing
+## 绘制
 
-On a 100-unit box: the ring is centred at (42, 50), outer radius 40, inner radius 23, open 84 degrees
-on the right. Clockwise from the lower lip: the body (164 degrees), then two frames of 38 degrees,
-with gaps of 18 degrees. The caret is 14 x 88 units at x 84, with round ends.
+在一个 100 单位的方框内：圆环圆心位于（42, 50），外半径 40，内半径 23，右侧留出 84 度的开口。从下唇起顺时针：环体占 164 度，接着是各占 38 度的两个帧，帧与帧之间相隔 18 度。插入符尺寸为 14 x 88 单位，位于 x 84 处，两端为圆头。
 
-| Colour | Hex |
+| 颜色 | 十六进制值 |
 |---|---|
-| Ink | `#0D1012` |
-| Paper | `#FCFDFE` |
-| Azure (the caret) | `#0574C7` |
-| Red (the first frame) | `#D8413C` |
-| Teal (the second frame) | `#11938C` |
+| 墨迹（Ink） | `#0D1012` |
+| 纸色（Paper） | `#FCFDFE` |
+| 蔚蓝（插入符） | `#0574C7` |
+| 红色（第一个帧） | `#D8413C` |
+| 青绿（第二个帧） | `#11938C` |
 
-The name is set in Hanken Grotesk 600, tracked -0.04 em. In a lockup the mark is 1.1 times the
-height of the name's ascenders and sits a third of its own width from the name.
+名称字体为 Hanken Grotesk 600，字距收紧 -0.04 em。在组合标识中，标识的高度是名称上伸部（ascender）高度的 1.1 倍，与名称之间留出自身宽度三分之一的距离。
 
-## Use
+## 使用
 
-Keep the caret azure, the frames red and teal, and the body of the c in ink on light grounds and
-paper on dark ones. Leave clear space of at least the caret's width around the mark. Do not rotate
-the ring or redraw the caret as a square cursor.
+插入符保持蔚蓝，两个帧保持红色与青绿，c 的环体在浅色底上用墨迹色、在深色底上用纸色。标识四周至少留出插入符宽度的净空。不要旋转圆环，也不要把插入符改画成方形光标。
