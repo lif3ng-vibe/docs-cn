@@ -360,5 +360,37 @@
     ],
     "skipped": [],
     "firstPrompt": "你是本仓库（docs-cn hub）的文档站汉化执行器。先读 .claude/skills/publishing-docs-cn/SKILL.md 与 .claude/skills/translate-docs-site/SKILL.md，按 publishing-docs-cn 的「CI 模式」执行阶段 A+B+C：翻译 → 带 base 构建演练 → 五处同步入 hub。不要创建 PR，不要 push master，不要动 docs-compare；PR 由 workfl…"
+  },
+  {
+    "workflow": "translate",
+    "issue": "51",
+    "runId": "53254976613",
+    "phase": "run",
+    "archivedAt": "2027-01-02T08:11:03.960Z",
+    "sessionCount": 2,
+    "sid": [
+      "771727b5-e145-4de9-ab18-d34fa0c6c2b1",
+      "e415e27f-9101-4c91-ab85-1f905b754d81"
+    ],
+    "sessions": [
+      {
+        "projectKey": "-home-runner-work-docs-cn-docs-cn",
+        "file": "771727b5-e145-4de9-ab18-d34fa0c6c2b1.jsonl",
+        "bytes": 5302189,
+        "kind": "main",
+        "mtimeMs": 1798865917375.999,
+        "firstPrompt": "你是本仓库（docs-cn hub）的文档站汉化执行器。先读 .claude/skills/publishing-docs-cn/SKILL.md 与 .claude/skills/translate-docs-site/SKILL.md，按 publishing-docs-cn 的「CI 模式」执行阶段 A+B+C：翻译 → 带 base 构建演练 → 五处同步入 hub。不要创建 PR，不要 push master，不要动 docs-compare；PR 由 workfl…"
+      },
+      {
+        "projectKey": "-home-runner-work-docs-cn-docs-cn",
+        "file": "e415e27f-9101-4c91-ab85-1f905b754d81.jsonl",
+        "bytes": 8035525,
+        "kind": "main",
+        "mtimeMs": 1798877463863.0513,
+        "firstPrompt": "你是本仓库（docs-cn hub）的文档站汉化执行器。先读 .claude/skills/publishing-docs-cn/SKILL.md 与 .claude/skills/translate-docs-site/SKILL.md，按 publishing-docs-cn 的「CI 模式」执行阶段 A+B+C：翻译 → 带 base 构建演练 → 五处同步入 hub。不要创建 PR，不要 push master，不要动 docs-compare；PR 由 workfl…"
+      }
+    ],
+    "skipped": [],
+    "firstPrompt": "你是本仓库（docs-cn hub）的文档站汉化执行器。先读 .claude/skills/publishing-docs-cn/SKILL.md 与 .claude/skills/translate-docs-site/SKILL.md，按 publishing-docs-cn 的「CI 模式」执行阶段 A+B+C：翻译 → 带 base 构建演练 → 五处同步入 hub。不要创建 PR，不要 push master，不要动 docs-compare；PR 由 workfl…"
   }
 ]
