@@ -1,367 +1,211 @@
 ---
-title: "Taste: what separates a premium film from a generated one"
+title: "品味：高端影片与生成影片的分野"
 ---
 
-# Taste: what separates a premium film from a generated one
+# 品味：高端影片与生成影片的分野
 
-A generated or template film is recognisable in two seconds, even muted, even as a contact sheet. The tells are not
-exotic; they are defaults. This file lists them, the qualities that replace them, and a 20-point rubric (look first,
-then the film) to score your own contact sheets before you render a final.
+一部生成出来的或套模板的影片，两秒内就能被认出来——静音能认出来，缩略印样上也能认出来。这些破绽并不冷僻；它们全是默认项。本文件把它们列出，给出取代它们的品质，以及一份 20 分的评分细则（先看画面，再看影片），让你在渲染终稿之前给自己的缩略印样打分。
 
-Five things are never acceptable, whatever the brief: uppercase monospace labels, eyebrow kickers, sloppy colour (more
-than one accent, off-hue tints, coloured punctuation), the generic AI-app look (a purple-to-blue gradient, dark mode
-with grey text, a glowing orb, a sparkle for "AI", glass on everything), and a serif font picked at random.
+无论创作简报是什么，有五样东西绝不可接受：大写等宽标签、眉题与引题、马虎的颜色（多于一种强调色、跑色相的染色、带颜色的标点）、千篇一律的 AI 应用观感（紫到蓝的渐变、灰字深色模式、发光圆球、代表 “AI” 的星芒、处处玻璃拟态），以及随手挑的衬线字体。
 
-The other failure is the opposite of clutter: a film that is clean, calm and plain, with no story, generic UI and empty
-frames, reads as cheap. Craft, depth, designed motion and detail inside the one thing on screen matter more than
-restraint; clean composition stays, and richness never means more information at once.
+另一种失败与杂乱相反：一部干净、安静、平淡的影片，没有故事、UI 平庸、画面空洞，读起来一样廉价。屏幕上那一件东西内部的工艺、纵深、设计过的运动与细节，比克制更重要；干净的构图要保留，而丰富从来不代表一次塞进更多信息。
 
-## Never
+## 绝不允许
 
-Hard rules from review; each is a tell on sight. The file named after each owns the detail.
-- No screen shake, not even a small one on a landing ([camera](/v2/motion-camera)); no screen flash
-  ([turns](/v2/motion-turns)).
-- Text never leaves by fading out while rising; exits are a hard cut, a wipe by what arrives, a mask that closes, or
-  pushed out ([exits](/v2/motion-exits)).
-- No letters that start widely spaced and pull together ([text](/v2/motion-text)).
-- A statement ends without a full stop unless the sentence needs one; punctuation is never animated or turned into an
-  object ([type.md](/v2/type#9-emphasis-by-colour)).
-- Typing runs at a believable speed to the end (about 15-18 characters a second); no burst where the rest lands at once:
-  when time is short, show a prefix as already typed ([type.md](/v2/type#12-labels-figures-and-mono)).
-- Rolling numbers stay sharp and move in whole digits: no smear, no pixelated digits, no digit clipped mid-roll on a
-  held frame ([type.md](/v2/type#12-labels-figures-and-mono)).
-- A turn or a claim is shown by an event in a real surface, never a headline alone on an empty frame or the text of one
-  card swapped in place ([story](/v2/film-grammar#story)).
-- No faint gradient grounds (a pale gradient field, a dark ground with a soft bloom): a ground is a flat clean colour,
-  a real picture or a bold designed scene ([palette rules](/v2/worlds#palette-rules-all-worlds)).
-- No eyebrow lines; use sans throughout ([type.md](/v2/type#10-serif-only-with-a-reason)).
-- Nothing too fast to follow: a viewer can say what happened in every beat; no move repeated more than twice
-  ([rhythm](/v2/film-grammar#4-rhythm), [devices](/v2/film-grammar#devices)).
-- Colour only with meaning; the ground, colour mode or accent change only when the story changes place or state, the
-  whole frame at once ([joins](/v2/film-grammar#joins)).
-- No bell, chime, glass, coin or jingle sound, no harsh or exaggerated effect, and no effect on the ending: music only
-  ([sound-design.md](/v2/sound-design)).
-- No stock photograph as wallpaper, no picture that fails the bar, no card or plate over a photograph, no lockup on a
-  plate ([imagery](/v2/motion-imagery#house-rules), [cards-ui](/v2/motion-cards-ui#house-rules)).
-- No motion that stops dead, starts with a jerk or steps in whole pixels; no dead hold (limits in [stay in motion](/v2/film-grammar#stay-in-motion)); no screen
-  full of small information at once ([stay in motion](/v2/film-grammar#stay-in-motion),
-  [one thing](/v2/film-grammar#one-thing-at-a-time)).
-- Other products only as their real, current, full-colour marks or faithful rebuilds of their real screens; never a
-  one-colour silhouette of a colour mark, never a rough mock of a product people know ([assets.md](/v2/assets)).
+审片得来的硬规则；每一条都是一眼可见的破绽。细节归各自的文件管。
+- 不许屏幕震动，哪怕落地页上小小一下也不行（[镜头](/v2/motion-camera)）；不许屏幕闪光（[转场](/v2/motion-turns)）。
+- 文字退场绝不淡出着上升；退场是硬切、被后到之物擦除、遮罩合拢，或被推出画面（[退场](/v2/motion-exits)）。
+- 不许字母从宽字距开始再向内收紧（[文字](/v2/motion-text)）。
+- 陈述结尾不加句号，除非句子本身需要；标点绝不做动画，也绝不变成一件物件（[type.md](/v2/type#9-emphasis-by-colour)）。
+- 打字要按可信的速度打到底（约每秒 15-18 个字符）；不许突然爆发、剩下的文字一次落齐：时间不够时，把一段前缀显示为已打出（[type.md](/v2/type#12-labels-figures-and-mono)）。
+- 滚动数字保持锐利、按整数位移动：不许拖影、不许像素化的数字、不许数字在静置帧的滚动中途被裁（[type.md](/v2/type#12-labels-figures-and-mono)）。
+- 转场或宣言要靠真实表面上的一个事件来呈现，绝不是空画面上一行孤零零的标题，也绝不是一张卡片的文字原地换掉（[故事](/v2/film-grammar#story)）。
+- 不许若有若无的渐变底面（淡淡的一片渐变、带柔泛光的深色底面）：底面要么是干净的纯色，要么是真实画面，要么是大胆设计过的场景（[色板规则](/v2/worlds#palette-rules-all-worlds)）。
+- 不许眉题；全片用无衬线体（[type.md](/v2/type#10-serif-only-with-a-reason)）。
+- 不许快到看不清：观众说得出每个节拍里发生了什么；同一动作至多重复两次（[节奏](/v2/film-grammar#4-rhythm)、[手法](/v2/film-grammar#devices)）。
+- 颜色只在有意义时使用；底面、色彩模式或强调色只在故事换地点或换状态时改变，且整个画面一次完成（[衔接](/v2/film-grammar#joins)）。
+- 不许铃声、风铃、玻璃、硬币或广告短旋律，不许刺耳或夸张的音效，结尾不加音效：只用音乐（[sound-design.md](/v2/sound-design)）。
+- 不许图库照片当壁纸，不许不过门槛的图片，不许在照片上压卡片或底板，不许把组合字标放在底板上（[图像](/v2/motion-imagery#house-rules)、[卡片与 UI](/v2/motion-cards-ui#house-rules)）。
+- 不许戛然而止、猛然启动或按整像素跳进的运动；不许无内容可读的死停留（限值见[停留在运动中](/v2/film-grammar#stay-in-motion)）；不许一块屏幕同时塞满细碎信息（[停留在运动中](/v2/film-grammar#stay-in-motion)、[一次一件事](/v2/film-grammar#one-thing-at-a-time)）。
+- 别家产品只以它们真实、当下、全彩的标识出现，或忠实重建它们的真实界面；绝不把彩色标识画成单色剪影，绝不做知名产品的粗糙样机（[assets.md](/v2/assets)）。
 
 ---
 
-## 1. The tells (avoid every one)
+## 1. 破绽（一条也不要沾）
 
-### Look
-1. **No focal subject.** A heading, a list, a blurred layer, cropped UI, a chip and a label in one frame with nothing
-   leading; three things competing for the eye. Keep one focal subject in every frame and let the rest support it.
-   The opposite fails too: a small UI token or a short line alone on a dead ground beat after beat, generic cards with
-   two grey lines, nothing specific, no designed light, no depth, nothing moving. A frame is calm when the eye knows
-   where to look, not when it is empty.
-2. **Text as fog.** Blurred, ghosted, faded or tiny unreadable copies of words, rows or code behind or around a
-   statement; a wall of tiny pale rows; a full-frame screen of code nobody can read; tiny captions on tiles and corners.
-3. **Crops that read as mistakes.** Mid-size lines and UI cut on two or three edges at once; a word cut mid-word at
-   rest; the title of the beat cut by the top edge; a line crossed by an object.
-4. **The house palette.** Warm cream or warm near-black with a hot accent from the yellow-orange-red arc in every film;
-   the accent flooding the frame beat after beat; a coloured full stop; a statement in two colours (half in the accent,
-   half in the ink); a brown or sepia-dimmed stage.
-5. **Muddy or cheap grounds.** Grain on light paper, a dark-edged vignette, dimmed and blurred UI under a claim, a
-   dark-brown stage, a saturated swirl of distant hues, a faint gradient (a pale gradient field, a dark ground with a
-   soft bloom).
-6. **Cheap material.** Flat CSS boxes, black chrome lit by hard strips, wireframe edges, a pasted shadow; one grey drop
-   shadow on a flat card; light coming from a different side on each object; fake glass (a translucent rectangle with a
-   backdrop blur over a flat colour, nothing behind it, no lit rim).
-7. **Generic or busy UI.** Flat cards with no content, pills without padding, text cut inside its container, a
-   simple-looking pointer, a button only partly highlighted; overlapping windows at angles, a chip pasted on a small mock
-   at another scale, a phone or laptop mock floating as a wrapper, illegible charts, emoji as icons, lorem, round
-   numbers; a rough mock of a real product.
-8. **Placeholder marks.** A product mark of two or three primitive rectangles, a stock glyph or handwriting; the same
-   glyph + wordmark + small line lockup every time; look-alike partner logos, or a colour mark drawn as a one-colour
-   silhouette.
-9. **Kickers through the back door.** A label above a figure, a product name in small type above a UI element, a
-   category line over a number.
-10. **Template decoration.** Three or six identical icon cards in a row, a bento tour, a pill badge above a title, an
-    accent stripe on card edges, a sparkle for "AI", a glowing orb or particle brain, floating code that is not the
-    product's, glow on every card, glass on every panel, a neon route on a black grid, a hand-drawn squiggle in the accent.
-11. **Effects stacked.** Bokeh, particles, lens flares, light leaks, motion blur on every move (or none on a 250 px/f
-    whip), pure black with banding gradients.
-12. **Random stock.** Pictures from five different shoots and grades; stock used as wallpaper behind text; a picture
-    added because a film "needs visuals"; a white card or plate laid on a photograph.
+### 画面
 
-### Type
-13. **Scale from the product.** Compare an action in macro with its full result. A repeated title treatment, a long left-edge line or a large stacked slogan is a reason to revise the shot.
-14. **Template type.** Eyebrows and kickers over a heading, uppercase mono labels, letter-spaced small caps, ALL CAPS or
-    Title Case statements, weights of 800-900, a serif or script accent word by habit, a trend display face used as a
-    default, two faces in one line, a mono statement; gradient fills on headlines, decorative glows, outlines, drop
-    shadows, per-letter bouncing staggers, letters that start wide and pull together, a full stop on every statement or
-    an animated one (`type.md` tells).
-15. **Too many words.** Full sentences on screen (more than six words at once), generic claims ("Revolutionize your
-    workflow", "Seamless", "Unlock", "Supercharge", "Powered by AI", "The future is here", "Next-gen"), invented "10x"
-    figures, round-number stat banners, exclamation marks.
-16. **Scramble on whole sentences**; matrix rain; random glyph noise without a rule.
+1. **没有视觉主体**。一个标题、一张列表、一层模糊、裁切的 UI、一枚芯片与一个标签挤在同一帧里，没有谁在引导视线；三样东西争夺眼睛。每帧保持一个视觉主体，让其余的辅助它。反过来也不行：一个小的 UI 元素或短短一行字，节拍接节拍地孤零零待在死底面上；平庸的卡片配两条灰线，毫无具体内容，没有设计过的光，没有纵深，没有运动。画面安静，是眼睛知道该看哪里，而不是画面空无一物。
+2. **文字当雾用**。陈述的周围或背后出现模糊、重影、变淡或小到读不清的词、行或代码的复本；一堵淡色小字的墙；满屏没人读得懂的代码；瓦片与角落上的小字注记。
+3. **看起来像失误的裁切**。中等尺寸的行与 UI 同时在两三条边上被切；静置时一个词从词中间被切断；节拍的标题被上边缘切掉；一条线被物件横穿。
+4. **人人都用的那套色板**。每部影片都是暖米色或暖近黑，配黄-橙-红区间里挑的一种灼热强调色；强调色节拍接节拍地满铺全帧；带颜色的句号；一句陈述用两种颜色（一半强调色、一半墨色）；褐色或泛黄的暗舞台。
+5. **浑浊或廉价的底面**。浅色纸上的颗粒、暗边的暗角、宣言底下压暗又模糊的 UI、深褐色舞台、远处色相搅成的饱和漩涡、若有若无的渐变（淡淡的一片渐变、带柔泛光的深色底面）。
+6. **廉价的材质**。扁平的 CSS 方盒、被硬质条灯打亮的黑色电镀面、线框边缘、一张贴上去的阴影；扁平卡片上的一层灰色投影；每个物件的光来自不同方向；假玻璃（一块半透明矩形叠着背景模糊，压在纯色上，背后什么都没有，也没有受光的边）。
+7. **平庸或拥挤的 UI**。没有内容的扁平卡片、没有内边距的药丸、文字在容器里被切断、看着简陋的指针、只高亮一半的按钮；斜角叠放的窗口、按另一比例贴在小样机上的芯片、当包装壳漂浮的手机或笔记本样机、读不清的图表、拿 emoji 当图标、lorem、凑整的数字；真实产品的粗糙样机。
+8. **占位式标识**。产品标识由两三个原始矩形拼成，或用现成字形、手写体；每次都是同一套字形 + 字标 + 小字行的组合字标；长得差不多的伙伴标识，或把彩色标识画成单色剪影。
+9. **变相的引题**。图表上方的一行标签、UI 元素上方的小字产品名、数字上方的一行类目。
+10. **模板式装饰**。一排三张或六张一模一样的图标卡片、bento 巡礼、标题上方的药丸徽章、卡片边缘的强调色条纹、代表 “AI” 的星芒、发光圆球或粒子大脑、不是本产品代码的漂浮代码、每张卡片都发光、每个面板都玻璃拟态、黑网格上的霓虹路线、强调色的手绘涂鸦线。
+11. **特效堆叠**。散景、粒子、镜头光晕、漏光，每个移动都加运动模糊（而 250 px/f 的甩镜反而没有），纯黑配出色带的渐变。
+12. **随手混用的图库图**。五次不同拍摄、不同调色的图片混在一起；图库图当文字背后的壁纸；因为影片“需要点视觉”就塞一张图；在照片上摆一张白卡片或白底板。
 
-### Motion
-17. **Fades everywhere.** Text fades up 20 px with a 100 ms stagger, text fades out while it rises, scenes crossfade,
-    logos fade from black.
-18. **Symmetric easing at every join.** Everything eases to a stop, holds, then the next thing eases from rest: a
-    slideshow. Exits that decelerate.
-19. **One entrance for everything,** and every child of a panel with its own entrance; staggers past five visible steps,
-    like a metronome.
-20. **Bounce and overshoot on everything,** including data, prices, progress bars and the pointer; a 360-degree logo
-    spin; a bouncing CTA; a screen shake on a landing; a screen flash.
-21. **Dead holds and aimless float.** A frame frozen past the limit `check` enforces, a move that stops dead or starts
-    with a jerk, a value stepping in whole pixels; or the opposite, a camera drifting under
-    everything with no direction and no reason.
-22. **Generic transitions.** Zoom-blur, glitch, slide-wipe, spin, the same one on every cut; a token (a full stop, a
-    pill, a dot) carried while the whole ground changes colour around it; a flood that does not cover the frame; the
-    ground changing first and the card after it.
-23. **Showing the wait, or skipping the act.** Spinners looping with no state, progress bars as filler; or the
-    opposite: a typing burst where the rest of the line lands at once, a scroll with no reader and no reason to stop, a
-    press nothing answers.
-24. **The literal cursor.** A small system pointer gliding in straight lines, teleporting, freezing between clicks, clicking
-    with no visible state change; a camera that chases every twitch of it, or zooms out before the result is read.
+### 文字
 
-### Sound
-25. **Wall of music** from frame 0 to the end; upbeat electropop with drum drops or a riser-and-drop trailer bed under a
-    product film.
-26. **A whoosh on every cut**, a bell, chime, glass, coin or jingle anywhere, harsh or exaggerated hits, sounds a few
-    frames late because the file's lead-in was ignored; any effect on the ending.
+13. **尺度要来自产品**。把一个操作的微距与它的完整结果放在一起比较。反复出现的同一套标题处理、贴着左边缘的长线，或大号堆叠的口号，都是重做这一镜头的理由。
+14. **模板式文字**。标题上方的眉题与引题、大写等宽标签、拉开字距的小型大写字、全大写或标题式大小写的陈述、800-900 的字重、习惯性用衬线或手写体点一个强调词、把流行展示字体当默认项、一行里混两种字体、用等宽字体写陈述；标题上渐变填色、装饰性辉光、描边、投影、逐字母弹跳的错峰、从宽字距收紧的字母、每句都带句号或句号做动画（`type.md` 里的破绽）。
+15. **字太多**。屏幕上放完整句子（一次超过六个词），空洞的宣言（“Revolutionize your workflow”、“Seamless”、“Unlock”、“Supercharge”、“Powered by AI”、“The future is here”、“Next-gen”），编造的 “10x” 数字、凑整数字的数据横幅、感叹号。
+16. **整句乱码解谜**；矩阵雨；毫无规则的随机字形噪声。
 
-### Structure and habit
-27. **A title card first, or no story.** A logo card or "Introducing ..." before anything moves; a feature list with no
-    one it happens to: no want, no cost, no turn, a payoff that is a statement ([story](/v2/film-grammar#story)).
-28. **Features as equal slides.** Identical cards ("Fast / Secure / Smart") with the same animation; every beat a fresh
-    layout with nothing carried from the last; no through-line, no bookend.
-29. **Monotone or unreadable pace.** Every beat the same length; no held beat before the reveal; no rest at the end;
-    beats too fast to follow; one move repeated three times or more; a change of colour or mode with no reason.
-30. **The same film every time.** The same concept (one task, start to finish), the same opening (a macro pull-back, a
-    prompt box being typed into), the same back half (a flood out of a button, a relay of three hosts, a wall pulled
-    back from, the wall draining into the mark), the same ending chain in film after film (a dive to a giant figure, then
-    the accent filling the frame, then the object becoming the mark), every line born in a tint, a recipe's timings
-    copied number for number. Each is fine once (a closing line that becomes the mark is a lockup form); as a default it
-    is a template.
-31. **A logo tour in every film.** The artefact swapped through other companies' products as word swaps with logos,
-    nothing happening in any of them. A journey through real places is a story; a tour of marks is at most 15 % of the
-    film.
-32. **A claim you cannot read.** The claim or the benefit fully on screen for less than its reading time
-    (words / 3 + 0.5 s).
-33. **A turn told, not shown.** The turn or the second turn as a headline on an empty frame; the same card's text
-    swapped again and again as the join; a step that happens nowhere real.
-34. **Bugs left in.** Text cut by the frame or a mask, an overlap or overprint, an empty slab during a reflow, a
-    one-frame pop, a digit half-rolled on a held frame, a fix row closed as "accepted"; an interface line or card cut
-    by the frame on two sides, at any length (`check`'s "cut on 2+ sides" names the stretches over a second: each is a
-    bug to fix, not information; shorter ones need the full-size stills).
+### 运动
 
-### Overused now
+17. **到处都在淡变**。文字带 100 ms 错峰上浮 20 px 淡入、文字上升中淡出、场景交叉淡化、标识从黑场淡入。
+18. **每个衔接都是对称缓动**。一切先缓动停住、停留，然后下一件事再从静止缓动出发：一场幻灯片。退场还在减速。
+19. **万物共用一种入场**，面板里每个子元素又各有各的入场；错峰超过五个可见步骤，像节拍器。
+20. **处处弹跳与过冲**，数据、价格、进度条与指针也不例外；标识 360 度旋转；弹跳的 CTA；落地页上的屏幕震动；屏幕闪光。
+21. **死停留与漫无目的的漂浮**。一帧冻结超过 `check` 强制的限值，一个戛然而止或猛然启动的移动，一个按整像素跳进的数值；或者反过来，一台摄影机在一切之下毫无方向、毫无理由地漂移。
+22. **平庸的转场**。缩放模糊、故障、滑擦、旋转，每个剪辑点都是同一个；一枚小记号（一个句号、一颗药丸、一个圆点）被携带穿过整个剪辑点，而四周整个底面都在变色；一次没盖满全帧的满铺；底面先变、卡片后变。
+23. **把等待演出来，或把动作跳过去**。转圈动画不带状态地空转、进度条当凑数；或者反过来：打字突然爆发、一行字剩下的部分一次落齐、一次没有阅读者也没有停驻理由的滚动、一次没有任何东西回应的按压。
+24. **照搬系统光标**。一个小小的系统指针沿直线滑行、瞬移、在两次点击之间冻住、点击后状态毫无可见变化；摄影机追着它的每一次抽动，或在结果还没被读到时就拉远。
 
-Each reads as generic today even when it is well made: an animated mesh of distant hues as the whole ground; glass and
-frosted panels everywhere; rows of glossy 3D icons as decoration (one crafted tile for the product's own mark is fine),
-and clay 3D as a default; bento-grid tours and three-card feature rows; a
-centred mid-size headline fading up; a prompt box being typed into as the opener; a fast feature montage nobody can
-read; dark mode with grey text and tracked labels; neon accents; trend display faces used as defaults; floating device
-mockups; electropop with drum drops; motion for its own sake (random pushes, a float with no direction, everything
-bouncing). A slow idle with a direction under a hold is not this: it is required.
-Use one only when the brief truly asks for it.
+### 声音
+
+25. **一堵音乐墙**，从第 0 帧铺到结尾；产品影片底下垫着欢快的电子流行，带鼓点落拍，或是先上扬后落拍的预告片式配乐底。
+26. **每个剪辑点一声呼啸**，铃声、风铃、玻璃、硬币或广告短旋律到处都是，刺耳或夸张的重音，因为无视了音频文件的前导而晚了几帧的声音；结尾加任何音效。
+
+### 结构与习惯
+
+27. **先上标题卡，或干脆没有故事**。任何东西动起来之前先来一张标识卡或 “Introducing ...”；一份不知道发生在谁身上的功能清单：没有渴求、没有代价、没有转场，回报只是一句陈述（[故事](/v2/film-grammar#story)）。
+28. **功能变成均等的幻灯片**。一模一样的卡片（“Fast / Secure / Smart”）配同一种动画；每个节拍都是全新版面，上一拍的东西一样都没带过来；没有主线，没有首尾呼应。
+29. **节奏单调或读不过来**。每个节拍一样长；揭示之前没有留一拍；结尾没有休止；节拍快到跟不上；同一动作重复三次以上；毫无理由地换颜色或换模式。
+30. **每次都是同一部影片**。同一个概念（一件事从开始做到结束）、同一个开场（微距拉远、往提示框里打字）、同一个后半段（从按钮里涌出的满铺、三个宿主界面的接力、从一面墙上拉远、墙排空变成标识）、一部接一部影片雷同的结尾链条（俯冲到一个巨大的数字，然后强调色充满画面，然后物件变成标识）、每行字都在染色中诞生、配方里的时序一比一照抄。每一种单独用一次都行（收尾一句变成标识就是一种组合字标形态）；当成默认项就是模板。
+31. **每部影片都是标识巡礼**。产物在各家公司的产品之间换来换去，变成带标识的词句切换，哪一站都没有事件发生。穿过真实场所的旅程才是故事；标识巡礼至多占影片的 15 %。
+32. **来不及读的宣言**。宣言或收益点完整出现在屏幕上的时间不足它的阅读时间（词数 / 3 + 0.5 秒）。
+33. **转场只说不演**。转场或第二次转折成了空画面上的一行标题；同一张卡片的文字一次又一次原地替换，充当衔接；一个不发生在任何真实场所的步骤。
+34. **带着 Bug 交付**。文字被画幅或遮罩切断、重叠或叠印、重排过程中的空板、单帧突现、静置帧上滚了一半的数字、一条修复行以“已接受”关闭；一行界面文字或一张卡片在任意长度下被画幅从两侧切边（`check` 的 “cut on 2+ sides” 点名的是超过一秒的段落：每一段都是要修的 Bug，不是信息；更短的要用全尺寸静帧查）。
+
+### 如今已用滥的手法
+
+如今这些东西即使做得好，也读起来千篇一律：整块底面用远处色相的动态网格；到处玻璃与磨砂面板；成排的光泽 3D 图标当装饰（给产品自己的标识做一块精心制作的瓦片没问题），默认就用黏土 3D；bento 网格巡礼与三卡功能行；居中的中等字号标题淡入；往提示框里打字当开场；没人读得清的快速功能蒙太奇；灰字深色模式加拉字距的标签；霓虹强调色；把流行展示字体当默认；漂浮的设备样机；带鼓点落拍的电子流行；为动而动（随机的推移、没有方向的漂浮、什么都弹跳）。停留之下带方向的缓慢闲置不属于此类：那是必需的。只有创作简报真的要求时，才用其中一样。
 
 ---
 
-## 2. The qualities (hit every one)
+## 2. 品质（每一条都要做到）
 
-1. **A story, one concept, chained.** The film tells what happens to someone (`film-grammar.md` story): it can be told
-   in one sentence with "until", "then" and "so", and its concept was chosen to tell it, against two rejected ones.
-   Every beat is caused by the previous one: an object becomes the next beat, a word carries across a cut, a hub is
-   re-entered, one artefact runs through every feature. At least two chaining devices a film (`film-grammar.md` section 3).
-2. **One thing at a time, a designed world.** Each shot has one subject and one thing to read, in a world designed in
-   code (ground, light, the product's surfaces, objects); interface one component, large, built in steps; a resting
-   line and the focal component sit 8 % or more from the edges ([one thing](/v2/film-grammar#one-thing-at-a-time)).
-3. **One world, held strictly.** One ground system (a flat clean colour, a real picture, or a bold designed scene),
-   one palette (one accent, used for meaning, on a tenth of the frame or less), one sans voice
-   for statements and UI, mono only for code and data, one material family
-   under one light direction. Thirty images look like one shoot (`worlds.md`).
-4. **The product is real.** UI premium, detailed and specific, designed like a shipped product (`motion/cards-ui.md`),
-   plausible named data with irregular numbers, real full-colour logos, state changes that carry the story.
-5. **Joins carry the subject.** Each join carries the thing the viewer is watching, large, or is a hard cut on a
-   musical event (`film-grammar.md` joins); cuts land on motion; morphs, irises and dives are made of the scene's own
-   geometry and cover the frame. Almost no dissolves.
-6. **Smooth, exponential motion.** Arrivals put most of their travel in the first frames and settle long (expo-out);
-   moves from rest ease in and out; zooms by a constant ratio; two moves in a row meet without a corner; springs at
-   bounce 0 unless the object is playful; re-centres glide fast and settle; the camera brakes without bounce
-   ([stay in motion](/v2/film-grammar#stay-in-motion)).
-7. **Two clocks.** Content that is digital by nature (a pixel mosaic, a spinner) may step; position, scale and the
-   camera never step.
-8. **Always in motion.** A result or a line is held until it is read, and while held it moves (a drift, a push, a
-   breath); no hold with nothing to read; every exit is the next entrance. The ending is the only rest.
-9. **Type with a decision.** A necessary line fits in one centered row with breathing room. Verify a regular or medium product-matched sans. Preserve the native type size relationships of the controls (`type.md`).
-10. **Effects with a job.** The world's effect budget respected (`motion/effects.md`); glow and glass at most once a
-    shot, on the accent, glows in their own hue and sized to their source; blur only on fast frames and on shapes.
-11. **Designed sound.** A quiet opener, music entering on the first word, few, dry, quiet effects with transients on
-    the frame, breath gaps before hits, no effect on the ending, a silent last half-second.
-12. **Copy a person would say.** 2-6 words on screen at once (most titles 2-4), concrete nouns, the product's real
-    vocabulary.
+1. **有故事、一个概念、环环相扣**。影片讲述某个人身上的遭遇（`film-grammar.md` 的故事）：能用一句话、借 “until”、“then”、“so” 讲完，而它的概念正是为了讲这个故事而选的，另有两条被否掉的候选。每个节拍都由上一个引发：一件物件变成下一个节拍、一个词穿过剪辑点、回到同一个枢纽、一件产物贯穿每个功能。每部影片至少两个串联手法（`film-grammar.md` 第 3 节）。
+2. **一次一件事，一个设计过的世界**。每个镜头有一个主体、一件要读的东西，处在用代码设计的世界里（底面、光、产品的表面、物件）；界面一次一个组件、尺寸放大、分步构建；静置的行与焦点组件距每条边 8 % 或更多（[一次一件事](/v2/film-grammar#one-thing-at-a-time)）。
+3. **一个世界，严格执行**。一套底面系统（干净的纯色、真实画面，或大胆设计过的场景）、一套色板（一种强调色，只在有意义时使用，占画幅十分之一或更少）、一个无衬线声腔写陈述与 UI、等宽只给代码与数据、一个材质家族、一个光照方向。三十张图看起来像同一次拍摄（`worlds.md`）。
+4. **产品是真实的**。UI 高级、细致、具体，按已上线产品的标准设计（`motion/cards-ui.md`），数据有名字、数字不规则而可信，标识是真实的全彩，状态变化承载着故事。
+5. **衔接带走主体**。每个衔接把观众正注视的东西放大着带走，或是落在音乐事件上的硬切（`film-grammar.md` 的衔接）；剪辑点落在运动上；形变、光圈与俯冲由场景自己的几何构成，并盖满全帧。几乎不用溶解。
+6. **平滑、指数型的运动**。入场把大部分行程放在头几帧，然后久久安顿（指数缓出）；从静止出发的移动两端缓入缓出；缩放按恒定比率推进；连续两个移动相遇时不出现棱角；弹簧的 bounce 为 0，除非物件本身俏皮；重新居中快速滑入再安顿；摄影机刹车不带回弹（[停留在运动中](/v2/film-grammar#stay-in-motion)）。
+7. **两个时钟**。本性是数字的内容（像素马赛克、转圈动画）可以跳变；位置、缩放与摄影机绝不跳变。
+8. **始终在运动**。一个结果或一行字停留到被读完为止，停留期间仍在动（漂移、推移、呼吸）；没有无内容可读的停留；每次退场都是下一次入场。结尾是唯一的休止。
+9. **文字带着决断**。必要的行放在居中的一行里，留出呼吸空间。核实用的是 regular 或 medium 字重、与产品一致的无衬线体。保留控件原本的字号比例关系（`type.md`）。
+10. **特效各有其职**。尊重这个世界的特效预算（`motion/effects.md`）；辉光与玻璃每个镜头至多一次、用在强调色上，辉光用自己的色相、大小与其光源相称；模糊只给快速帧与形状。
+11. **设计过的声音**。安静的开场、音乐在第一个词上进、音效少而干且轻、瞬态落在帧上、重音前留呼吸空隙、结尾不加音效、最后半秒无声。
+12. **人会说出来的文案**。屏幕上一次 2-6 个词（多数标题 2-4 个）、具体的名词、产品自己的真实词汇。
 
 ---
 
-## 3. Fixes for the most common failures
+## 3. 常见失误的修法
 
-Typical misses: no story, a plain frame, generic UI, a frame with no focal subject, text used as texture, a line cut by
-the frame edge, dead frames, UI text under 30 px, the same layout beat after beat, a join with nothing carried, a
-change of colour with no reason.
+典型的失误：没有故事、画面平淡、UI 平庸、画面没有视觉主体、文字当纹理用、一行字被画幅边缘切掉、死画面、UI 文字小于 30 px、版面节拍接节拍雷同、衔接什么都没带走、毫无理由地换颜色。
 
-| Symptom on the sheet | Fix |
+| 印样上的症状 | 修法 |
 |---|---|
-| no story | write the five lines (`film-grammar.md` story) and rebuild the beats from them |
-| a plain or empty frame | design the world: the product's detailed surface, a lit object, depth in layers, a designed move; never a stock photograph or a card added to fill it |
-| a dense screen, too much at once | one component, large, built in steps; a number or claim in its own shot |
-| a move that jerks, stops dead or pops | rebuild it on exponential curves with a long tail ([Smooth motion](/v2/motion-entrances#smooth-motion)); re-measure with `frames.mjs motion` |
-| generic UI | start from the library's UI ([library-ui.md](/v2/library-ui)); real names, states, small icons, even padding, its app context |
-| no focal subject | pick the one thing to read; set the rest behind it by scale, focus or depth, or give it its own beat |
-| text behind or around a statement | delete it; the line sits on a flat ground, a calm area of a picture, or beside its object |
-| a line cut by the frame edge | move it back into the safe area, shorten it, or let the visible result carry the meaning |
-| a beat looks like a slide | find what the previous beat can hand it (object, word, direction, shape); rebuild the join |
-| a crossfade between two scenes | a join that carries the subject, or a hard cut on a music event (`film-grammar.md` joins) |
-| identical feature cards | turn them into chapters: hub and dive, or one artefact through every verb |
-| a still stretch (9 f or more; `check` fails over 15) | add a slow idle with a direction (a creep of 0.8 % over 20 f, a drift, a breath) if it is read; cut it if nothing is read |
-| text fades in | cut on, a swap or a decode, or a masked rise; keep 2-4 f fades only inside words |
-| everything springs | springs at bounce 0, or `ease.out` / `ease.inOut` on cards and camera; keep one pop family |
-| UI unreadable or busy | one component, flat, 1.4x camera; the rest reduced to quiet shapes; or a punch-in |
-| type looks templated | one sans at 430-550, sentence case, sized by word count, centred or set beside its object; no kicker, no caps labels (`type.md`) |
-| palette looks "AI" or warm by habit | derive from the brand; an invented accent takes its hue from the product's object, off the yellow-orange-red arc by default; neutral or cool white, or a deep tone of the accent's hue; one accent on a tenth of the frame |
-| a muddy or gradient ground | remove grain, vignette, blooms and dimmed under-layers; a flat clean colour, a real picture, or a bold designed scene |
-| flat or cheap 3D | `softStudio`, `Box` with `bevel` and a matte or frosted `material`, a soft contact shadow, one light direction |
-| glass looks fake | lit top rim + moving specular; on a plain ground use a lit gradient instead of backdrop blur |
-| sound feels pasted | measure `leadMs`; remove half the effects; no effect on the ending; add breath gaps; move the kick 2 f after the cut |
+| 没有故事 | 写下那五行（`film-grammar.md` 的故事），再从它们重建节拍 |
+| 画面平淡或空洞 | 设计这个世界：产品细致的表面、一件受光的物件、分层的纵深、一个设计过的动作；绝不用图库照片或加一张卡片来填 |
+| 屏幕拥挤，一次塞太多 | 一个组件、放大、分步构建；数字或宣言给它自己的镜头 |
+| 移动发愣、戛然而止或突现 | 在带长余韵的指数曲线上重建（[平滑运动](/v2/motion-entrances#smooth-motion)）；用 `frames.mjs motion` 重测 |
+| UI 平庸 | 从素材库的 UI 起步（[library-ui.md](/v2/library-ui)）；真实的名字、状态、小图标、均匀内边距、它的应用语境 |
+| 没有视觉主体 | 选定那一件要读的东西；其余的按尺度、焦点或纵深退到它身后，或者给它单独一拍 |
+| 陈述背后或四周有文字 | 删掉；那行字坐在纯色底面上、画面安静的区域，或它物件的旁边 |
+| 一行字被画幅边缘切断 | 挪回安全区内、缩短它，或让可见的结果承载含义 |
+| 某一拍看起来像幻灯片 | 找出上一拍能交给它的东西（物件、词、方向、形状）；重建这个衔接 |
+| 两个场景之间交叉淡化 | 换成带走主体的衔接，或落在音乐事件上的硬切（`film-grammar.md` 的衔接） |
+| 一模一样的功能卡片 | 把它们改成章节：枢纽与俯冲，或一件产物贯穿每个动词 |
+| 一段静止（9 f 或更长；超过 15 f 时 `check` 判不合格） | 若画面上有东西要读，加一个带方向的缓慢闲置（20 f 内 0.8 % 的缓慢爬移、一次漂移、一次呼吸）；没东西可读就剪掉 |
+| 文字淡入 | 改为切上、替换或解码，或遮罩升起；2-4 f 的淡变只留在词的内部 |
+| 什么都用弹簧 | 弹簧 bounce 设 0，或卡片与摄影机用 `ease.out` / `ease.inOut`；只保留一个弹跳家族 |
+| UI 读不清或太挤 | 一个组件、平放、1.4 倍摄影机；其余化为安静的形状；或一次推近 |
+| 文字像模板 | 一款无衬线体、字重 430-550、句首大写、按词数定字号、居中或放在它物件旁边；不要引题、不要大写标签（`type.md`） |
+| 色板像 “AI” 或习惯性偏暖 | 从品牌推导；虚构的强调色从产品的物件取色相，默认避开黄-橙-红区间；中性或偏冷的白，或强调色色相的深调；一种强调色占画幅十分之一 |
+| 浑浊或渐变的底面 | 去掉颗粒、暗角、泛光与压暗的底层；干净的纯色、真实画面，或大胆设计过的场景 |
+| 扁平或廉价的 3D | `softStudio`、带 `bevel` 的 `Box` 配哑光或磨砂 `material`、柔和的接触阴影、一个光照方向 |
+| 玻璃看着假 | 受光的顶边 + 移动的高光；纯色底面上用受光渐变代替背景模糊 |
+| 声音像贴上去的 | 量 `leadMs`；砍掉一半音效；结尾不加音效；加呼吸空隙；把底鼓挪到剪辑点后 2 f |
 
-When you ask for a fix (from yourself or another agent), name **the frame, the problem, the allowed change and what must
-stay the same**. Otherwise unrelated parts get "improved".
+当你请人修（请你自己或另一个智能体），要指明**哪一帧、什么问题、允许改什么、什么必须保持不变**。否则不相干的部分会被“顺手改进”。
 
 ---
 
-## 4. The contact-sheet rubric (20 points)
+## 4. 缩略印样评分细则（20 分）
 
-Make two sheets before any final render: an **overview** (`node scripts/frames.mjs sheet`: 36 frames spread over the
-film) and a **beat sheet** (`node scripts/frames.mjs sheet --frames ...`: one still per beat at its most important frame,
-plus the first and last frame of every join). Judge motion from strips of a preview (`frames.mjs strip`). Score each
-point 0 or 1. **17-20: go to the polish loop. 13-16: fix the failing points, re-sheet. 12 or less: restructure before
-touching motion.** Run `node scripts/frames.mjs check` on the preview first: it measures pace, holds, empty frames and
-crowding; its `air` and coverage figures are information, not targets (a rich frame is not a crowded one). Look points come first because a film can pass every
-film point and still look generated.
+任何终稿渲染之前先做两张印样：一张**总览**（`node scripts/frames.mjs sheet`：铺满全片的 36 帧）和一张**节拍印样**（`node scripts/frames.mjs sheet --frames ...`：每个节拍在其最重要的一帧各出一张静帧，外加每个衔接的首帧与末帧）。运动从预览的帧条上判断（`frames.mjs strip`）。每条按 0 或 1 计分。**17-20 分**：进入打磨循环；**13-16 分**：修掉失分的条目，重出印样；**12 分或以下**：先重构结构，再谈运动。先对预览跑 `node scripts/frames.mjs check`：它量的是节奏、停留、空帧与拥挤；它的 `air` 与覆盖率数字是信息，不是目标（丰富的画面不等于拥挤的画面）。画面类条目排在前面，因为一部影片可以通过所有影片类条目，却仍然看起来像生成的。
 
-**Score on the right evidence.** The sheet samples too rarely to see a join or a crop: points 3 (clean crops) and 13
-(joins) are scored only on the whole-move join images (`frames.mjs joins`, every join given as `{ at, len }`) and on
-full-size stills of every interface state (`still --frame N --full`), never on the sheet. **A bug caps the score:** a
-film with one blocking bug open (text cut by the frame, a mask or its own box; an overprint; an empty slab or a plate
-without its text; a one-frame pop; the old scene left round the new one; a clipped digit) scores 14 at most and does not
-ship, whatever its points add up to.
+**用对的证据打分**。印样抽样太稀，看不到衔接与裁切：第 3 条（干净裁切）与第 13 条（衔接）只在整段移动的衔接图（`frames.mjs joins`，每个衔接以 `{ at, len }` 给出）与每个界面状态的全尺寸静帧（`still --frame N --full`）上打分，绝不在印样上。**一个 Bug 就封顶**：只要有一个挡路的 Bug 未修（文字被画幅、遮罩或它自己的方框切断；叠印；空板或没有文字的底板；单帧突现；旧场景留在新场景四周；被裁掉的数字），无论总分多少，至多 14 分，且不得交付。
 
-A film can pass every point and still be forgettable. Before the final, answer four questions in one line each: which
-frame is the poster (a crafted image, not a centred line); what is the film's one material or picture; where is its
-contrast of scale; what is the story in one sentence. If an answer is missing, the film is not ready, whatever it scores.
+一部影片可以每条都过、却依然让人记不住。终稿之前，每个问题用一行回答：哪一帧是海报（一张匠心画面，不是居中的一行字）；影片的那一种材质或画面是什么；它的尺度对比在哪里；故事的一句话是什么。有一个答不上来，影片就没准备好，无论它得多少分。
 
-| # | Point | Pass when |
+| # | 条目 | 达标标准 |
 |---|---|---|
-| 1 | **One focal subject** | in 80 % or more of the frames one element is clearly the subject (the brightest, most contrasted thing) and everything else supports it |
-| 2 | **One thing, designed** | one subject and one thing to read a shot, in a designed world (ground, light, the product's surface, depth); interface one component, text 30 px or more; no stock picture, no picture that fails the bar, no card that is not real interface; a resting statement and the focal component sit 8 % or more from every edge |
-| 3 | **Clean crops** | check the full-size stills and joins. Keep every essential label intact at rest and through contact. Use the close-up on a product detail |
-| 4 | **Readable or absent** | no blurred, ghosted or faded text behind or around statements; no walls of unreadable rows or code; dense UI shown at a readable crop while an action happens in it |
-| 5 | **Clean grounds** | a flat clean colour, a real picture or a bold designed scene; no faint gradient, no soft bloom as a ground, no grain on flat grounds, no vignette corners, no dimmed UI as a ground, no banding |
-| 6 | **Light and material** | one light direction; soft layered shadows and contact shadows; depth of field on shapes only; 3D soft-lit and rounded; glow and glass at most once a shot, on the accent; motion blur on fast moves |
-| 7 | **Colour** | one accent, used only with meaning, on a tenth of the frame or less; no object that suddenly turns the accent; no two-colour statements, no coloured punctuation; for an invented brand no purple, no green, no default gradient, and not the warm-cream + hot-accent or neon-on-black default |
-| 8 | **UI craft** | designed like a shipped product: its app context, density inside the focal component, real names and data, states, small icons, even padding, nothing cut inside its container, a crafted pointer; flat or 12° or less, one radius family, UI text 30 px or more on screen |
-| 9 | **Marks** | the product mark has an idea and finish (a drawn glyph, a crafted tile, a custom wordmark); partner logos real; the lockup is not the glyph + wordmark + small line template |
-| 10 | **Type** | statements sized by word count, no word under 64 px, 7:1 against what is behind it, sentence case, centred or deliberately placed; no kicker over a heading, a figure or UI; needed labels a third of their line and 40 px or more |
-| 11 | **A story, one world** | `BEATS.md` opens with the five-line story and the concept line; the one-sentence test passes ("until", "then", "so"); the payoff is visible and an opening image returns changed; every thumbnail could only belong to this film |
-| 12 | **A first frame with an idea** | frame 0 is the concept's subject already moving (the product, the primitive, the first words, the mark); when the concept shows the product, it or its artefact is on screen by 5 s |
-| 13 | **Joins** | on the whole-move join images, every cell clean; the join test in `BEATS.md` passes: every join carries the subject (a sixth of the frame or more) or is an allowed hard cut on a beat; the frame is covered at every switch; every change of ground, mode or accent has a story reason |
-| 14 | **Smooth and always moving** | on the motion pass's strips and `frames.mjs motion`, not the sheet: no pop, no dead stop, no hard start from rest, no stepping of position or scale, no still run `check` fails (over 15 f) and none of the 9-15 f runs it names left unread; every join one move; every action shows before, during and after |
-| 15 | **Strong moves, varied** | against the Devices block: a designed move every 3-4 s, linked; plain text rises or fades on two lines at most; no entrance more than twice; 1 overshoot family, no flash, no shake; at most 1 flood |
-| 16 | **Pace** | every hold read and moving; mean beat 1.4-2.2 s; one thing first, then more, then many; a viewer can say what happened in every beat |
-| 17 | **Composition variety** | no two adjacent beats share a composition; at least 4 compositions; the ground changes only with the story |
-| 18 | **The camera goes to the event** | a held framing carries a large change about every 0.7 s; when something happens elsewhere the camera is on it or travelling; it moves on the machine's turn and holds while the person acts |
-| 19 | **The output and the spectacle** | let a real product result fill the frame. Check that the clearest moment has time to register and still makes sense on mute |
-| 20 | **An ending that suits the format** | the ending its format allows (formats.md); the claim fully readable for its reading time; in a launch or feature film the lockup is born from an object on screen, at most 2.5 s, claim and lockup at most a fifth of the film (3.5 s under 18 s) |
+| 1 | **一个视觉主体** | 在 80 % 或更多的帧里，有一个元素显然是主体（最亮、对比最强之物），其余一切都在辅助它 |
+| 2 | **一件事，设计过** | 每个镜头一个主体、一件要读的东西，处在设计过的世界里（底面、光、产品的表面、纵深）；界面一次一个组件，文字 30 px 或以上；没有图库图、没有不过门槛的图片、没有不是真实界面的卡片；静置的陈述与焦点组件距每条边 8 % 或更多 |
+| 3 | **干净的裁切** | 查全尺寸静帧与衔接图。每个必要的标签在静置时与接触中都完好无损。产品细节就用特写 |
+| 4 | **要么可读，要么不存在** | 陈述背后或四周没有模糊、重影或变淡的文字；没有读不清的成排文字或代码墙；密集的 UI 以读得清的裁切呈现，同时其中正发生一个操作 |
+| 5 | **干净的底面** | 干净的纯色、真实画面，或大胆设计过的场景；没有若有若无的渐变、没有当底面用的柔泛光、纯色底面上没有颗粒、没有暗角、没有当底面用的压暗 UI、没有色带 |
+| 6 | **光与材质** | 一个光照方向；柔和的分层阴影与接触阴影；景深只给形状；3D 受软光、边缘圆润；辉光与玻璃每个镜头至多一次、用在强调色上；快速移动加运动模糊 |
+| 7 | **颜色** | 一种强调色，只在有意义时使用，占画幅十分之一或更少；没有突然变色的物件；没有双色的陈述、没有带颜色的标点；虚构品牌不用紫、不用绿、不用默认渐变，也不用暖米色 + 灼热强调色或黑底霓虹的默认套路 |
+| 8 | **UI 工艺** | 按已上线产品的标准设计：处在它的应用语境中、密度集中在焦点组件里、真实的名字与数据、状态、小图标、均匀内边距、容器内无一被切断、一个匠心指针；平放或倾斜不超过 12°、一套圆角、屏幕上 UI 文字 30 px 或以上 |
+| 9 | **标识** | 产品标识有想法也有完成度（一个绘制的字形、一块匠心的瓦片、一个定制字标）；伙伴标识是真的；组合字标不是字形 + 字标 + 小字行的模板 |
+| 10 | **文字** | 陈述按词数定字号，没有小于 64 px 的词，与背景对比 7:1，句首大写，居中或刻意安放；标题、图表或 UI 上方没有引题；必要的标签是其所在行的三分之一、40 px 或以上 |
+| 11 | **一个故事，一个世界** | `BEATS.md` 以五行故事与概念行开篇；一句话测试通过（“until”、“then”、“so”）；回报清晰可见，开场画面变化后回归；每张缩略图都只可能属于这部影片 |
+| 12 | **有想法的第一帧** | 第 0 帧就是概念的主体、已经在动（产品、基本形、头几个词、标识）；当概念展示产品时，产品或它的产物在 5 秒内上屏 |
+| 13 | **衔接** | 在整段移动的衔接图上，每个单元格都干净；`BEATS.md` 里的衔接测试通过：每个衔接都带走主体（占画幅六分之一或更多），或是节拍上允许的硬切；每次切换都盖满全帧；底面、模式或强调色的每一次变化都有故事上的理由 |
+| 14 | **平滑且始终在动** | 在运动轮的帧条与 `frames.mjs motion` 上看，不在印样上看：没有突现、没有戛然静止、没有从静止的硬启动、位置或缩放没有跳变、没有 `check` 判不合格的静止段（超过 15 f）、它点名的 9-15 f 静止段也没有哪段未被读过；每个衔接是一次移动；每个操作都展示之前、之中与之后 |
+| 15 | **有力的移动，且有变化** | 对照 Devices 块：每 3-4 秒一个设计过的移动，彼此相连；普通文字的升起或淡变至多两行；没有一种入场超过两次；1 个过冲家族，没有闪光，没有震动；满铺至多 1 次 |
+| 16 | **节奏** | 每次停留都有东西可读且仍在动；平均节拍 1.4-2.2 秒；先一件事，再多一点，然后许多；观众说得出每个节拍里发生了什么 |
+| 17 | **构图的多样性** | 相邻两拍不共用同一构图；至少 4 种构图；底面只随故事变化 |
+| 18 | **摄影机走向事件** | 一个停留的机位大约每 0.7 秒承载一次大变化；别处发生事情时，摄影机在它上面或在赶路上；轮到机器时它移动，人操作时它停住 |
+| 19 | **产物与奇观** | 让真实的产品结果充满画面。确认最清晰的一刻有时间被记住，且静音时依然讲得通 |
+| 20 | **合乎格式的结尾** | 结尾遵循其格式所允许的方式（formats.md）；宣言获得完整的阅读时间；发布影片与功能影片里，组合字标从画面上的一个物件中诞生，至多 2.5 秒，宣言与组合字标合计至多占影片的五分之一（18 秒以下的影片为 3.5 秒） |
 
-`frames.mjs check` passing is necessary, not sufficient. It measures pixels, so it cannot see what a viewer sees at
-once: a hold with nothing to read, a token carried across a join, a camera parked while small things change inside the
-shot, the same layout three beats in a row with the label swapped, two unrelated demos, a biggest word that names the
-problem or the input, ghost text that raises its reach, a film with no story. Look for each on strips and on the sheet
-before you render the final.
+`frames.mjs check` 通过是必要条件，不是充分条件。它量的是像素，所以看不见观众一眼看见的东西：无内容可读的停留、被带过衔接的一枚小记号、摄影机停在原地而镜头内部细碎的东西在变、同一版面连续三拍只换了标签、两个互不相关的演示、点名问题或输入的那个最大的词、抬升存在感的重影文字、没有故事的影片。渲染终稿之前，在帧条与印样上逐条找。
 
-Also note three numbers for every film, they catch most problems: **mean beat length** (1.4-2.2 s), **number of hard
-cuts vs carried joins** (hard cuts on the turn, the second turn and into the lockup; any other hard cut sits on a music event; never two in a row), and **frames moving > 10 px/f at
-each cut** (every cut except the one into the ending).
+另外为每部影片记下三个数字，它们能抓住大多数问题：**平均节拍长度**（1.4-2.2 秒）、**硬切数与带主体衔接数的对比**（硬切用在转场、第二次转折与进入组合字标处；其余任何硬切都落在音乐事件上；绝不连续两个）、以及**每个剪辑点上移动超过 10 px/f 的帧数**（进入结尾的那一刀除外）。
 
 ---
 
-## 5. The polish loop
+## 5. 打磨循环
 
-A film is not finished after the first cut, and its motion takes the most time of all.
+影片在第一版剪辑之后并没有完成，而运动是其中最花时间的部分。
 
-### The motion pass
+### 运动打磨轮
 
-Before the bug passes, at least two motion passes. Motion that is merely correct reads as angular and laggy; it has to
-be smooth and satisfying, and that takes rework.
-1. List every join and every entrance with its first frame and length (`JOINS` covers the joins).
-2. Render each as consecutive frames (`frames.mjs joins`, `strip --at <s>`) and measure the preview with
-   `frames.mjs motion out/main-preview.mp4` (pops, dead stops, hard starts from rest, stepping, stillness, a curve image).
-3. For each, write in `BEATS.md` (`frame | move | what is not smooth | the change | re-checked on`): a corner between
-   two moves, a landing with no tail, a start from rest with a jerk, a linear ramp, a value stepping in pixels, a still
-   stretch, a join where A stops before B starts, a move too fast to follow. Rebuild it on exponential curves (the
-   [Smooth motion](/v2/motion-entrances#smooth-motion) section), re-render, re-measure.
-4. Two passes is the minimum, and a pass that finds nothing is not a reason to stop: look again at the three moves that
-   carry the film and make each one better (a longer tail, a better hand-off, a cleaner curve). Never stop at "it
-   passes"; stop when every join and entrance is one you would show on its own.
+在 Bug 清理轮之前，至少两轮运动打磨。仅仅“正确”的运动读起来生硬而滞后；它必须平滑且令人满足，而这需要返工。
+1. 列出每个衔接与每个入场，附上起始帧与长度（衔接由 `JOINS` 覆盖）。
+2. 把每一个按连续帧渲染（`frames.mjs joins`、`strip --at <s>`），并用 `frames.mjs motion out/main-preview.mp4` 量预览（突现、戛然静止、从静止的硬启动、跳变、静止、一张曲线图）。
+3. 逐项写进 `BEATS.md`（`frame | move | what is not smooth | the change | re-checked on`）：两个移动之间的棱角、没有余韵的落定、从静止猛然启动、线性斜坡、按像素跳变的数值、一段静止、A 在 B 开始前就停住的衔接、快到跟不上的移动。在指数曲线上重建（[平滑运动](/v2/motion-entrances#smooth-motion)一节），重渲染、重量测。
+4. 两轮是最低要求，而一轮一无所获也不是停下来的理由：再看一遍承载全片的三个移动，把每一个做得更好（更长的余韵、更好的交接、更干净的曲线）。绝不在“它过关了”就停下；停下，是在每个衔接与入场都值得单独展示的时候。
 
-### Bug passes
+### Bug 清理轮
 
-After it scores 17 or more, run at least two polish passes:
-1. Render a preview and make strips of consecutive frames (`frames.mjs strip <video> --at <s>`) of every beat, and the
-   join images of every join (`frames.mjs joins`, below), not only the 36-frame sheet. Step through the first twelve
-   frames of every plate, card and window as it arrives (`sheet --frames N,N+1,...,N+11`, or its join image): no plate
-   without its text, no window half empty, no card that lands blank and fills later.
-2. Write a list of up to ten concrete fixes in `BEATS.md` (`frame | what is wrong | the fix | re-checked on`): a pill
-   without padding, a press its target does not answer, a join whose frame is not covered, a hold with nothing to read,
-   a repeated move, a sound too loud. List only faults you can point to on a frame: a short film may have six, and a
-   fix invented to reach a count makes a new fault. "Re-checked on" names the image the fix was closed on (for a join, its join image:
-   `out/joins/main-join-245.png`). A row closes only on an image exported from the FINAL render: `frames.mjs joins
-   --file out/main.mp4` (`out/joins/main-final-join-245.png`) or `strip out/main.mp4 --at <s>`, never only on the
-   composition's image, which is what the code meant and not what the encode shipped.
-3. Do every fix, re-render, and re-check each one on its strip or join image; tick it off.
-4. Run the pass again with a fresh list. Two passes is the minimum; stop when a pass finds fewer than five real faults.
-   Each pass lists the bugs it found by frame (`f618-623 overprint at the dive; f782-786 claim past the safe margin`),
-   never as a count ("3 bugs fixed").
+在它得 17 分或以上之后，至少再跑两轮打磨：
+1. 渲染一份预览，为每个节拍出连续帧的帧条（`frames.mjs strip <video> --at <s>`），并为每个衔接出衔接图（`frames.mjs joins`，见下），别只看那 36 帧的印样。逐帧走查每个底板、卡片与窗口到达后的头十二帧（`sheet --frames N,N+1,...,N+11`，或它的衔接图）：没有不带文字的底板、没有半空的窗口、没有先落成空白后补内容的卡片。
+2. 在 `BEATS.md` 里列出至多十条具体修复（`frame | what is wrong | the fix | re-checked on`）：没有内边距的药丸、目标不回应的按压、没盖满全帧的衔接、无内容可读的停留、重复的移动、太大声的声音。只列能在某一帧上指认的毛病：一部短片可能只有六条，为凑数编出的修复会制造新毛病。“Re-checked on” 写明这条修复是靠哪张图关单的（衔接就写它的衔接图：`out/joins/main-join-245.png`）。一行只有在终稿（FINAL）渲染导出的图像上才能关单：`frames.mjs joins --file out/main.mp4`（`out/joins/main-final-join-245.png`）或 `strip out/main.mp4 --at <s>`，绝不仅凭合成输出的图像——那是代码想表达的画面，不是编码成品真正交付的画面。
+3. 执行每一条修复，重渲染，并在各自的帧条或衔接图上复查；逐条勾掉。
+4. 换一份新清单再跑一轮。两轮是最低要求；当一轮找到的真实毛病少于五个时才停。每轮按帧列出它找到的 Bug（`f618-623 overprint at the dive; f782-786 claim past the safe margin`），绝不用数量表示（“修好了 3 个 Bug”）。
 
-**Joins are judged at real size, every frame.** A small strip hides what breaks a join, and a fix made on one frame
-often breaks the frames beside it (a third of the fixes in one tested polish pass made a new fault at a join). So every
-join is exported with `node scripts/frames.mjs joins` (the whole move, from 2 frames before its first to 4 after its
-last, 960 px each; the film exports `JOINS` beside `T`, each `{ at, len }`: the frame where anything of the join starts
-to move and how long it runs until the new scene has landed) before the final and again after every fix that touches it, and every cell is looked at for: anything cut by the
-frame or its container, overlapping or overprinted text, an empty slab, a one-frame pop or flip of ground, a camera
-snap, misaligned parts, a thing leaving before the cut. A fix is closed only when its join image is clean. Clean means: every frame of the join is looked at, one by one with no frame skipped (every frame `joins` exports; a join given as a bare frame shows only nine round it,
-and a fault before or after them is not on the image); nothing of the old scene is left on screen once the new one has landed; nothing pops in a frame late; no cell is waved through as an intended smear unless it is motion blur on the one thing that is moving. A move that
-cannot be made clean is replaced by a simpler one: a hard cut on the beat beats a broken transition.
+**衔接按真实尺寸逐帧评判**。小帧条会藏住破坏衔接的东西，而修一帧常常会弄坏旁边的帧（某次实测的打磨轮里，三分之一的修复在衔接处制造了新毛病）。所以每个衔接都要在终稿之前、以及每次触及它的修复之后，用 `node scripts/frames.mjs joins` 导出（整段移动，从首帧前 2 帧到末帧后 4 帧，每帧 960 px；影片在 `T` 旁边导出 `JOINS`，每个 `{ at, len }`：衔接中任何东西开始移动的帧，以及到新场景落定为止的时长），并逐格查看：有没有东西被画幅或容器切断、有没有重叠或叠印的文字、有没有空板、有没有单帧突现或底面翻转、摄影机有没有跳切、部件有没有错位、有没有东西在剪辑点之前就离开。只有当它的衔接图干净时，修复才算关单。干净意味着：衔接的每一帧都被看过，逐帧过、不跳帧（`joins` 导出的每一帧；只给裸帧的衔接只显示它周围九帧，前后更远处的毛病不在图上）；新场景落定后，旧场景的任何东西都不留在屏上；没有东西晚一帧才出现；没有任何一格被当作“故意的拖影”放过，除非那是唯一在动之物上的运动模糊。一个修不干净的移动，就换成一个更简单的：节拍上的硬切胜过坏掉的转场。
 
-**Bugs are blockers.** Before the final, render a full-size still of every beat with type and of every interface state
-(each state a screen, card or window passes through: `frames.mjs still --frame N --full`), the join image of every join and a strip of every reflow or layout change, and fix every cut
-text (by the frame, a mask or its own box), overlap, overprint, empty slab, one-frame pop and clipped digit. Each one
-blocks the final, whatever the rubric says. A row of the fix table is closed only by a fix or a redesign of the beat,
-re-checked on its frame: never "accepted", "noted", "minor" or "later".
+**Bug 是拦路石**。终稿之前，为每个带文字的节拍、每个界面状态（一块屏幕、一张卡片或一个窗口经过的每个状态：`frames.mjs still --frame N --full`）渲染全尺寸静帧，为每个衔接出衔接图，为每次重排或版面变化出一条帧条，并修掉每一处被切断的文字（被画幅、遮罩或它自己的方框切断）、每一处重叠、叠印、空板、单帧突现与被裁的数字。每一条都拦下终稿，无论评分细则怎么说。修复表的每一行只有靠一次修复或一次节拍重设计才能关单，并在它的帧上复查：绝不写“已接受”、“已记录”、“小问题”或“以后再说”。
 
-The effort checklist: add at least eight of these ten, deliberately, and tick them in `BEATS.md`.
-1. **Idle life:** everything that has landed keeps a small life of its own (a bob, a blink, a breathing light, a sheen
-   travelling along an edge), never a frozen card.
-2. **Local reactions:** the target reacts on the contact frame (a 2-4 px dip, a highlight, a ripple, letters near the
-   pointer change).
-3. **Specific content:** real names, prices, counts and places that belong to this story (no "Project A", no rounded
-   numbers); the real, current, full-colour marks of other products.
-4. **A texture family:** one material across the film (grain on photographs, halftone, dither, a lens, tracking marks,
-   paper) used as join material at least twice.
-5. **A designed world:** a ground, light and objects built for this film (a picture only when it passed the bar in
-   [imagery](/v2/motion-imagery#house-rules)).
-6. **Variation:** a recurring device changes every time it returns (timing, direction, size, what it reveals); no
-   identical repeat, nothing more than twice.
-7. **Sound on picture:** every cut on the music's grid; one musical event (a drop, a stop) used as a join; effects only
-   where something physical happens; nothing on the ending.
-8. **One surprise:** a joke, a visual pun or a match nobody expects (an object that turns out to be the next thing).
-9. **Optics:** motion blur on every fast move, focus used to direct the eye, depth by layers moving at different rates.
-10. **Bespoke joins:** at least two joins made from the scene's own objects (its cells, its words, its shape).
+用心清单：这十条里刻意加上至少八条，并在 `BEATS.md` 里勾选。
+1. **闲置的生命**：每样已落定的东西都保有自己的一点小生命（轻晃、眨眼、呼吸的灯、沿边缘流动的流光），绝没有冻住的卡片。
+2. **局部反应**：目标在接触帧上回应（2-4 px 的下陷、一处高光、一圈涟漪、指针附近的字母变化）。
+3. **具体的内容**：属于这个故事的真实名字、价格、数量与场所（没有 “Project A”、没有凑整的数字）；别家产品真实、当下、全彩的标识。
+4. **一个纹理家族**：全片一种材质（照片上的颗粒、半调、抖动、一枚镜头、跟踪标记、纸），至少两次被用作衔接的材质。
+5. **一个设计过的世界**：为这部影片搭建的底面、光与物件（图片只在它通过[图像](/v2/motion-imagery#house-rules)的门槛时使用）。
+6. **变化**：反复出现的手法每次回归都有变化（时序、方向、尺寸、它揭示什么）；没有一模一样的重复，任何东西不超过两次。
+7. **声音贴着画面**：每个剪辑点都落在音乐的网格上；一个音乐事件（一次落拍、一次骤停）被用作衔接；音效只出现在有物理事件发生的地方；结尾什么都没有。
+8. **一处惊喜**：一个玩笑、一个视觉双关，或一个没人预料到的匹配（一件物件原来是下一件事物）。
+9. **光学**：每个快速移动都有运动模糊、用焦点引导视线、以不同速率移动的分层制造纵深。
+10. **定制的衔接**：至少两个衔接由场景自己的物件构成（它的单元格、它的词、它的形状）。
