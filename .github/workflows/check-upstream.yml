@@ -65,6 +65,7 @@ on:
           - n8n
           - raea
           - shannon
+          - cinetic
           # CHECK_SITE_OPTIONS:END
 
 concurrency:

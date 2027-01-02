@@ -982,5 +982,25 @@
       "updatedAt": "2027-01-01"
     },
     "check": "html"
+  },
+  {
+    "name": "Cinetic",
+    "slug": "cinetic",
+    "desc": "Cinetic 中文文档（非官方翻译）——给编码智能体的动效设计技能：Cinetic Studio 3.1 从简报到成片全流程（写脚本、图形叙事、动态字形、合成特效、试听室、导出复查）加 Cinetic 2 Remotion 工具包 29 篇参考，46 页全量汉化。",
+    "tags": [
+      "ai-agent",
+      "skills"
+    ],
+    "orig": "https://github.com/Leonxlnx/cinetic",
+    "repo": "https://github.com/Leonxlnx/cinetic",
+    "meta": {
+      "pages": "47 页",
+      "stack": "Starlight 自建站（上游无文档站工程；impeccable 设计方向 A「暗场放映厅」，issue #51 用户选定；CI sed 加前缀）",
+      "snap": "2026-12-26",
+      "translatedAt": "2027-01-02",
+      "updatedAt": "2026-12-26",
+      "upstreamSha": "07e41b240ad41e3831732b2257e491882b6c4ef3",
+      "upstreamDocs": "md"
+    }
   }
 ]

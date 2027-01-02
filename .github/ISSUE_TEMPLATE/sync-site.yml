@@ -65,6 +65,7 @@ body:
         - n8n
         - raea
         - shannon
+        - cinetic
         # SYNC_SITE_OPTIONS:END
     validations:
       required: true
