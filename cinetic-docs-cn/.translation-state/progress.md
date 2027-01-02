@@ -32,7 +32,7 @@
 | T5 v2 library 翻译 | v2/ library 系 9 页 + taste/kit/worlds（3221 行） | 12 | ✅ c4f98c1e1 + d8851eddf + f6d5a197c + c26839e3e + db28cd30e |
 | T6 v2 motion+大件 | v2/ motion 系 8 页 + INDEX/film-grammar（3583 行） | 10 | ✅ c903b84d3 + 1e6790be9 + cf748b865 + f9acb35b7 + bd298aa15 |
 | T7 终检 | mark 术语统一 139 处 + gen-sidebar 再生 + 锚点回修（双锚点怪癖归一 210 处）+ verify-anchors 4318 锚点 0 断链 + 残留/粗体 CLEAN + dist 字面 ** 1 处误报 + audit-links 1592 CLEAN | - | ✅ 本 commit |
-| T8 阶段 B | DOCS_BASE=/docs-cn/cinetic/ 构建演练 + 前缀验证 | - | ⬜ |
+| T8 阶段 B | DOCS_BASE=/docs-cn/cinetic/ 构建演练：裸 base 证明需 sed（48 内链未前缀）→ CI 口径 sed 后重建 0 残留，canonical/_astro/studio-assets 全前缀，verify-anchors 4318 锚点 0 断链；sed 已还原（CI 构建时统一加前缀） | - | ✅ 本 commit |
 | T9 阶段 C | 五处同步（sites.json/deploy-pages.yml/README×3/gen-index）+ merge master + done | - | ⬜ |
 
 ## 设计定案与建站口径（第 3 轮执行中）
