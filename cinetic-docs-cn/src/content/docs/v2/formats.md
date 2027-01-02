@@ -1,111 +1,111 @@
 ---
-title: "Formats: when the film is not a launch film"
+title: "规格：当影片不是发布影片时"
 ---
 
-# Formats: when the film is not a launch film
+# 规格：当影片不是发布影片时
 
-The default path in SKILL.md builds a 30-45 s launch film (up to 60 s) or a 20-30 s feature film. Other requests are other formats with their own
-length, sections and ending. Set the format in `BRIEF.md` first; it decides which concepts fit (the numbers refer to the
-[concept menu](/v2/film-grammar#concepts)) and how the film may end.
+SKILL.md 里的默认流程构建的是 30-45 秒的发布影片（最长 60 秒），或 20-30 秒的功能影片。其他需求对应其他规格，各有自己的
+时长、分段和收尾。先在 `BRIEF.md` 里定下规格；它决定哪些概念适用（其中的编号指
+[概念菜单](/v2/film-grammar#concepts)），也决定影片可以怎样收尾。
 
-What never changes with the format: a story the viewer can follow (even a sting has a want and a payoff in one
-image), one focal subject in a rich frame, readable or absent text, clean grounds, the palette rules, joins that carry
-the subject, no cross-fades, no hold with nothing to read before the end, legibility sizes and contrast, real marks,
-pictures only when they pass the bar (never stock wallpaper), licensed sound, no generated images, and the never list ([taste.md](/v2/taste#never)).
+无论什么规格都不变的：一个观众能跟住的故事（哪怕一支 Logo 快闪也要在同一个画面里给出渴望与回报），丰富画面里只有
+一个焦点主体，文字要么可读要么不出现，干净的底面，色板规则，承住主体的衔接，不用交叉叠化，结尾之前不留没有东西
+可读的停顿，可读性字号与对比度，真实标识，图片只有过了门槛才用（绝不用素材图库壁纸），获授权的声音，不用生成的
+图像，以及 never 清单（[taste.md](/v2/taste#never)）。
 
-| Format | Length | Concepts that fit | Ending |
+| 规格 | 时长 | 适用的概念 | 收尾 |
 |---|---|---|---|
-| Launch film | 30-45 s, up to 60 s (15-20 s only when the user asks) | any that tells the story; one task only when it is literally one flow | lockup at most 2.5 s, claim and lockup at most a fifth of the film (3.5 s under 18 s) |
-| Feature film | 20-30 s | any that tells the feature's small story | as a launch film |
-| Feature update | 8-20 s | 12, 2, 1, 9 | the name small with the CTA, or the product left working |
-| Loop | 4-12 s | 15, 2, 6 | none: the last frame is the first |
-| Logo sting | 3-5 s (7 at most) | 3, 2, 5 | the mark is the film |
-| Vertical teaser | 8-15 s | 3, 6, 7, 9, 16 | the name and a date or CTA |
-| Explainer | 45-90 s (30 s short form) | 13, 8, 12, 1 | an end card of 3-4 s with the CTA |
-| Brand film | 25-50 s | 14, 4, 6, 3 | a quiet end card of 3-4 s |
-| Series opener | 5-20 s | 5, 3, 2 | a still title the episode cuts from |
+| 发布影片 | 30-45 秒，最长 60 秒（仅当用户要求时才 15-20 秒） | 任何能讲出故事的概念；只有当它确实是一条完整流程时才用单一任务 | 组合字标至多 2.5 秒，宣言加组合字标至多占影片五分之一（18 秒以下为 3.5 秒） |
+| 功能影片 | 20-30 秒 | 任何能讲出该功能小故事的概念 | 同发布影片 |
+| 功能更新 | 8-20 秒 | 12、2、1、9 | 名字缩小挨着 CTA，或让产品留在运作中 |
+| 循环 | 4-12 秒 | 15、2、6 | 无：最后一帧就是第一帧 |
+| Logo 快闪 | 3-5 秒（至多 7 秒） | 3、2、5 | 标识本身就是影片 |
+| 竖屏预告片 | 8-15 秒 | 3、6、7、9、16 | 名字加一个日期或 CTA |
+| 说明影片 | 45-90 秒（30 秒短版） | 13、8、12、1 | 一张带 CTA 的 3-4 秒定版卡 |
+| 品牌影片 | 25-50 秒 | 14、4、6、3 | 一张安静的 3-4 秒定版卡 |
+| 系列片头 | 5-20 秒 | 5、3、2 | 一张静止的标题卡，正片从它剪开 |
 
 ---
 
-## Loop
+## 循环
 
-A landing-page hero that plays forever beside the page's own headline.
-- **Length:** 4-12 s. In panels (concept 15), each cell loops one action on its own period, and every period divides the
-  loop's length (a 12 s loop with cells of 3 and 4 s; a 10 s loop with 2 and 5 s), so the whole file repeats cleanly.
-- **Sections:** none. One action and its result a cell (a card dragged to done, a list ticked, a prompt typed, a mark
-  turning), or one cycle in a single frame that resets through its own shape (the result folds back into the input).
-  Cells relay: one cell's last picture is another's first, so the eye wanders.
-- **Seamless technique:** render frames 0 to N-1, where frame N would equal frame 0. Every periodic motion uses a period
-  that divides N (`Math.sin((2 * Math.PI * f) / N)` or a multiple of it); noise is sampled on a circle
-  (`noise(x, y, cos(2πf/N) r, sin(2πf/N) r)`) so it returns to its start. A constant cycle (a rotation, a scroll, a
-  conveyor) runs at constant speed across the seam, with no ease-in-out to hesitate on; every move inside the cycle
-  still eases. Check by rendering frames N-1, 0 and 1 side by side, and run `frames.mjs check <video> --format loop`:
-  it skips the sound, ending and music lines and fails when the last frame differs visibly from the first.
-- **Different from a launch:** no hook, no problem, no claim, no lockup, no music; type small and few; legible at half
-  size; no flashes and no hard ground cuts (on repeat they read as a glitch).
-- **Deliver:** muted H.264 mp4 and a WebM, at most 1080p and about 5 MB, plus a poster frame.
+在落地页自己的标题旁边永远播放的首屏主视觉。
+- **时长**：4-12 秒。在分格面板（概念 15）里，每个格子按自己的周期循环一个动作，且每个周期都能整除
+  循环的时长（12 秒循环配 3 秒和 4 秒的格子；10 秒循环配 2 秒和 5 秒的格子），整个文件才能干净地重复。
+- **分段**：无。一个动作及其结果构成一格（一张卡片被拖到完成、一份清单被勾完、一段提示词被敲完、一个标识
+  转动起来），或单帧里的一个循环，靠自身形状完成复位（结果折回输入）。
+  格子接力：一个格子的最后一幅画面就是另一个格子的第一幅，视线因此游走起来。
+- **无缝技法**：渲染第 0 到 N-1 帧，此时第 N 帧将与第 0 帧相同。每个周期性运动都使用能整除 N 的周期
+  （`Math.sin((2 * Math.PI * f) / N)` 或它的倍数）；噪声在圆上采样
+  （`noise(x, y, cos(2πf/N) r, sin(2πf/N) r)`），因而能回到起点。一个恒定循环（一次旋转、一次滚动、
+  一条传送带）以恒定速度穿过接缝，不用会让它迟疑的缓入缓出；循环内部的每个动作仍然做缓动。把第
+  N-1、0、1 帧并排渲染出来检查，再运行 `frames.mjs check <video> --format loop`：
+  它会跳过声音、收尾和配乐检查项，并在最后一帧与第一帧肉眼可见地不同时报错。
+- **与发布影片的区别**：没有钩子、没有问题、没有宣言、没有组合字标、没有配乐；文字小而少；缩到一半
+  仍可读；没有闪光，也没有生硬的底面切换（重复播放时它们看起来像故障）。
+- **交付**：静音的 H.264 mp4 和一份 WebM，至多 1080p、约 5 MB，外加一张海报帧。
 
-## Logo sting
+## Logo 快闪
 
-- **Length:** 3-5 s, 7 at most when it opens a longer video; 4-6 stages; at most one hard cut.
-- **Sections:** the primitive (0-0.8 s) > construction (object, geometry, mark, wordmark: 0.5-0.8 s each) > a hold of
-  0.5-1.5 s > an optional exit (a smear, a push) or a 1-2 s glimpse of the product.
-- **Different:** the mark is the subject from frame 0; no UI beyond that one glimpse; construction lines may be the
-  signature; one sound hit and its tail, or silence; motion blur on the fast frames; no second logo in the frame. It may
-  end mid-move when it opens a longer video. The invented mark must have an idea (SKILL.md, real marks).
-- **Check:** `frames.mjs check <video> --format sting`: no pace gate under 8 s, and the ending may hold.
+- **时长**：3-5 秒；为更长的视频开场时至多 7 秒；4-6 个阶段；硬切至多一次。
+- **分段**：图元（0-0.8 秒）> 构建（物件、几何、标识、字标：各 0.5-0.8 秒）> 停留
+  0.5-1.5 秒 > 可选的出场（一道拖影、一次推进）或 1-2 秒的产品惊鸿一瞥。
+- **不同点**：从第 0 帧起标识就是主体；除那一次惊鸿一瞥外不出现 UI；构建线条可以成为签名式手法；一记声音重击
+  及其尾音，或完全无声；快速帧加运动模糊；画面里不出现第二个 logo。为更长的视频开场时，它可以在动作中途结束。
+  虚构出的标识必须有一个想法（SKILL.md 的 real marks 一节）。
+- **检查**：`frames.mjs check <video> --format sting`：8 秒以下不设节奏门槛，且收尾可以停住。
 
-## Vertical teaser
+## 竖屏预告片
 
-- **Length:** 8-15 s at 1080x1920 (layout rules in SKILL.md, "Vertical").
-- **Sections:** the hook in frame 0 (a word or the object, already moving, readable muted) > 2-4 beats of one idea > a
-  tease of the thing (withhold the full product: a glimpse, a silhouette, a number) > the name and a date or the CTA.
-- **Different:** captions on, since most watch muted; stacked compositions; lines of 2-3 words; subject and type out of
-  the top 12 % and the bottom 20 %; cuts on the beat. One concept from its list, never a launch film squeezed into a
-  tall frame.
-- **Ending:** the teaser's job is the name and the date or CTA, so it ends on them, held for their reading time; it does
-  not have to loop into its first frame (platforms replay it, and the hook in frame 0 restarts it well enough). A
-  seamless last-to-first frame is the [Loop](#loop#loop) format's rule, not this one's.
-- **Under the 15 s cap:** every line still gets its reading time (words / 3 + 0.5 s); when the claim, the spectacle and
-  the captions do not fit, the words give way (fewer captions, 2-3 words each, the claim cut to its noun and verb),
-  never the holds, and never the spectacle's own seconds.
+- **时长**：8-15 秒，1080x1920（版式规则见 SKILL.md 的 “Vertical” 一节）。
+- **分段**：第 0 帧就是钩子（一个词或那个物件，已经在动，静音也读得懂）> 同一个想法的 2-4 个节拍 > 对那件东西
+  的撩拨（藏住完整产品：一瞥、一个剪影、一个数字）> 名字加日期或 CTA。
+- **不同点**：字幕常开，因为多数人静音观看；上下堆叠的构图；每行 2-3 个词；主体和文字避开顶部 12% 和
+  底部 20%；在节拍上切换。从它自己的清单里选一个概念，绝不把发布影片
+  硬塞进竖长画幅。
+- **收尾**：预告片的任务就是名字和日期或 CTA，所以它结束在这上面，并停留够阅读时间；它不必循环回它的
+  第一帧（平台会重播它，第 0 帧的钩子也足以让它重新开始）。末帧无缝接回首帧是
+  [循环](#loop#loop)规格的规矩，不是这一条的。
+- **15 秒上限之内**：每一行仍要拿到阅读时间（词数 / 3 + 0.5 秒）；当宣言、奇观和字幕装不下时，
+  让文字让路（更少的字幕，每条 2-3 个词，宣言剪到只剩名词和动词），
+  但停顿不让，奇观自己的秒数也不让。
 
-## Feature update
+## 功能更新
 
-For people who already use the product. The beat table is in [film-grammar.md](/v2/film-grammar#update-film).
-- **Length:** 8-20 s.
-- **Sections:** the name and the version by 2 s (the update is the news) > 2-4 changes, each one action and its result
-  on the real UI, each result handing to the next > the product left working, or the name small with "Available today"
-  or the URL.
-- **Different:** no problem act; the name comes first, not last; the version number is the only number animated for its
-  own sake; the output-big row is required (the change seen big once).
+给已经在使用产品的人看。节拍表见 [film-grammar.md](/v2/film-grammar#update-film)。
+- **时长**：8-20 秒。
+- **分段**：名字和版本号在 2 秒内出现（更新本身就是新闻）> 2-4 处变化，每处都是真实 UI 上的一次动作
+  及其结果，每个结果交棒给下一处 > 产品留在运作中，或名字缩小配上
+  “Available today” 或 URL。
+- **不同点**：没有问题幕；名字打头，不压轴；版本号是唯一一个为动而动的数字；必须有“结果放大”那一行
+  （这次变化至少有一次被放大呈现）。
 
-## Explainer
+## 说明影片
 
-- **Length:** 45-90 s (a 30 s short form exists); a voice the user supplies, or captions that read as if voiced (about
-  130-150 spoken words a minute).
-- **Sections:** premise 15-25 % (a question or the pain) > what it is (the name and one line) > how it works in three
-  steps on one UI canvas under one camera, typing time hidden inside zooms > proof (a chart, the scale) > one claim > an
-  end card of 3-4 s with the CTA.
-- **Different:** the words on screen are the words spoken, built word by word; one type build repeated, varied about
-  every 20 s so it does not turn mechanical; the demo act runs slower (beats of 3-4 s) than the premise (1-1.5 s), so the
-  launch film's beat lengths apply to the premise only; every zoom starts from a context frame with a landmark both share;
-  the music drops for 5-10 s before the main reveal.
+- **时长**：45-90 秒（另有 30 秒短版）；用户提供的配音，或读起来像有人配过音的字幕
+  （每分钟约 130-150 个口语词）。
+- **分段**：前提占 15-25%（一个问题或那份痛点）> 它是什么（名字加一句话）> 它如何工作：在同一块 UI 画布、
+  同一个镜头下走完三步，键入时间藏在推拉变焦里 > 证据（一张图表、那个量级）> 一句宣言 >
+  一张带 CTA 的 3-4 秒定版卡。
+- **不同点**：屏幕上的字就是说出口的话，逐词构建；只用一种文字构建手法反复使用，每隔约 20 秒变一次奏，
+  免得变得机械；演示幕的节奏更慢（每拍 3-4 秒），前提幕更快（1-1.5 秒），发布影片的节拍时长
+  只适用于前提幕；每次变焦都从一幅双方共享地标的上下文帧出发；
+  主揭示之前配乐压低 5-10 秒。
 
-## Brand film
+## 品牌影片
 
-A rebrand, a company or a recruiting film.
-- **Length:** 25-50 s; 3-6 lines of belief.
-- **Sections:** a line over its designed ground (or the brand's own photograph, past the picture bar) > the identity in the world (signage, print, screens built in code, the brand's own
-  photographs in one grade, or a lit 3D world) > the product at most once > the belief completed > a quiet end card of
-  3-4 s, still creeping.
-- **Different:** fewer, longer shots (beats of 1.5-3 s); the subtle, unexpected choice beats the busy one; no spectacle
-  row is required; the product UI appears once or not at all.
+品牌重塑、企业宣传或招聘影片。
+- **时长**：25-50 秒；3-6 句信念。
+- **分段**：一句话悬在它设计好的底面上（或品牌自己的照片，须过图片门槛）> 标识活在真实世界里（招牌、印刷品、
+  用代码构建的屏幕、统一调色的品牌实拍照片，或一个打了光的 3D 世界）> 产品至多出现一次 > 信念说完 >
+  一张安静的定版卡，3-4 秒，仍在缓缓推进。
+- **不同点**：镜头更少、更长（每拍 1.5-3 秒）；细微而出人意料的选胜过繁杂的选；不要求奇观行；
+  产品 UI 出现一次或完全不出现。
 
-## Series opener
+## 系列片头
 
-A title for a recurring video (an episode, a podcast, a talk series).
-- **Length:** 5-20 s; one camera; the title built from the episode's own material (its object, its words, its place).
-- **Ending:** a still title card that the episode cuts from; it is the one format whose last second may hold still.
-- **Different:** the same opener plays every episode, so it carries no claim and no date; one music phrase, cut to end
-  on its downbeat.
+为定期更新的视频做的片头（一集节目、一期播客、一个演讲系列）。
+- **时长**：5-20 秒；单一镜头；标题由那一集自己的素材构成（它的物件、它的话、它的场所）。
+- **收尾**：一张静止的标题卡，正片从它剪开；它是唯一一种最后一秒可以完全静止的规格。
+- **不同点**：每一集播放的都是同一段片头，所以它不带宣言、不带日期；一段配乐乐句，
+  剪到在它的强拍上结束。

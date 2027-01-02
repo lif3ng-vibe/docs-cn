@@ -1,79 +1,79 @@
 ---
-title: "Type for a product film"
+title: "产品影片的文字"
 ---
 
-# Type for a product film
+# 产品影片的文字
 
-A viewer should recognize what just changed even if all editorial copy vanishes. When a sentence adds essential information give it one clean line of its own. Use the actual product's language and the space it leaves. These new-film defaults apply across the older Remotion examples and reference library.
+就算所有文案都消失，观众也应该认得出刚刚变化的是什么。一句话承载关键信息时，就给它独占的干净一行。使用真实产品的语言，以及它留出的空间。这些新影片的默认做法，同样适用于较早的 Remotion 示例和参考库。
 
-## 1. One sans voice
+## 1. 一种无衬线声音
 
-Use the approved product typeface when available. Choose a compatible sans when it is unavailable. `fonts.inter` is one option for neutral editorial copy. Inspect the resolved family at runtime, including punctuation, code and any fallback glyphs. Keep real marks intact. Use the product's own labels and avoid imitating a wordmark with a loosely similar font.
+有经过核准的产品字体时就用它；拿不到时，选一款兼容的无衬线字体。`fonts.inter` 是中性文案的一个选项。在运行时检查实际解析出的字族，包括标点、代码和任何回退字形。保持真实标识完整。使用产品自己的标签文字，不要用一款大致相似的字体去模仿它的字标（wordmark）。
 
-## 2. Size by word count
+## 2. 按词数定字号
 
-For a 1920 × 1080 launch film, try 50–78 px for a short new line. A shorter phrase buys breathing room. A longer thought can be edited. The number of words alone says little about their actual width. Always measure the live run with the loaded face. Reserve about 10% horizontal margin on each side. Check it at 360 px wide.
+1920 × 1080 的发布影片，一句新写的话先试 50–78 px。更短的措辞能换来呼吸空间。更长的话可以剪短。光是词数并不能说明实际宽度。永远用已加载的字体实测真实排出的效果。两侧各预留约 10% 的水平边距。在 360 px 宽度下检查。
 
-For portrait or square, compose on the intended canvas. Keep a single readable line inside the destination's safe area and shorten it to fit. Account for captions and player controls above and below. Resist the urge to fill a wide or tall space with multiple large lines. Position the subject first.
+竖屏或方形画幅，就按目标画布构图。让一行可读的文字落在目的端的安全区内，放不下就缩短它。把上下两处的字幕与播放器控件算进去。克制住用多行大字填满宽画幅或长画幅的冲动。先安放主体。
 
 <a id="3-one-spectacle-size-in-a-film"></a>
 
-## 3. Scale through the subject
+## 3. 借主体完成尺度变化
 
-Use a closer lens on the physical detail or a full-bleed view of the actual result for the most striking change in scale. Let new copy stay modest. A real selected pixel, thumbnail, track or object can bring the eye into the next composition. Do not rely on an oversized word or numeral for emphasis.
+想要最惊人的尺度变化，就对实体的细节凑近取景，或让真实的结果满版呈现。让新文案保持低调。一个真实被选中的像素、缩略图、轨道或物件，都能把视线带进下一个构图。不要靠一个超大号的词或数字来做强调。
 
-## 4. Weight
+## 4. 字重
 
-Try regular and medium, about 400–550 in a variable sans. Compare the actual shapes on a live frame. A condensed display face can appear heavy even if the embedded weight says regular. Check stem thickness, counters and spacing at phone size. Native interface labels use their real proportions.
+先试 regular 和 medium，在可变无衬线字体里大约是 400–550。在一帧真实画面上对比实际字形。一款窄体展示字体，即使内嵌字重写着 regular，看起来也可能很重。在手机尺寸下检查笔画主干厚度、字腔和间距。原生界面标签使用它们真实的比例。
 
-Translate a direction like energetic, bold or quiet into observable choices. For more energy, interleave a fast run of related details with a slower decision. For confidence, cut precisely on contact and give the result the frame. For quiet, take away simultaneous changes and expose a little of the recording's natural tail.
+把有劲、笃定、安静这类方向性描述转译成可观察的选择。想要更多能量，就把一组快速展开的相关细节与一次较慢的决定穿插起来。想要笃定，就在接触的瞬间精准下剪，并把完整的一帧留给结果。想要安静，就减少同时发生的变化，让素材天然的尾巴多露一会儿。
 
-## 5. Tracking by size
+## 5. 按字号定字距
 
-Keep kerning enabled. Start from the font's real tracking and compare the closest pairs by eye. For short editorial lines, try normal spacing and a version at −0.01 em. Leave product labels at their proper setting. Avoid exaggerated letter spacing, stretched outlines and mechanical compression to rescue overflow.
+保持字距微调（kerning）开启。从字体真实的字距出发，用眼睛对比最紧凑的几对字母。短的文案行可以先试默认间距，再试一版 −0.01 em。产品标签保持在它应有的设置上。不要靠夸张的字距、拉伸的轮廓或机械压缩去拯救溢出。
 
-## 6. Sentence case
+## 6. 句首大写
 
-New copy uses sentence case. Respect product names, acronyms and the platform's capitalization. Treat code and typed queries as working content.
+新文案使用句首大写。尊重产品名、缩写词和平台自身的大小写规则。把代码和键入的查询当作工作内容对待。
 
-## 7. Centred, one line at a time
+## 7. 居中，一次一行
 
-Center a horizontal line by visible ink within a clear part of the picture. Give punctuation and rounded characters an optical check. Compare the first frame where a word can be read with the last frame where it matters. Keep that interval stable. Try roughly a third of a second per word plus a short pause. Check by actually watching the shot.
+以可见墨迹为准，把水平的一行居中放进画面里干净的部位。给标点和圆弧字符做一次光学校验。把一个词第一次可读的那一帧，和它最后一次还重要的那一帧相对比。保持这段区间稳定。可以试每词约三分之一秒，再加一个短暂停顿。靠真正看这条镜头来检验。
 
-### Over a busy photograph
+### 在繁杂的照片上
 
-First try hiding the overlay. If it is needed, pick a quieter part of the original shot or a moment when the subject has moved away. Place the words on a field with clean contrast. Keep crucial details of the photograph visible. A new caption needs enough space to be read without artificial plates, outlines, echoes or glows.
+先试试把叠字藏起来。如果确实需要，就挑原镜头里更安静的部位，或主体已经离开的时刻。把文字放在对比干净的区域上。让照片的关键细节依然可见。新字幕要有足够的空间被读清，而不需要人造底板、描边、残影或发光。
 
-## 8. Few words, built
+## 8. 少量文字，构建而成
 
-A typed search can show its last few characters and a responsive caret. A changing value can retain its baseline and right edge. A selected item can mask a short label as it passes. A final message can simply be there at the cut. Follow the actual operation and preserve the order of the words, glyph clusters and original spacing. Use [the type library](/v2/library-type) by explicit need. Earlier showreels are technical demonstrations of optional pieces.
+一个正在键入的搜索框可以露出最后几个字符和一根会回应的光标。一个变化中的数值可以保住它的基线和右缘。一个被选中的条目可以在滑过时短暂遮住一枚小标签。一条收尾的信息可以就在剪辑点处静静存在。跟随真实的操作，保住词的顺序、字形簇和原始间距。只在明确需要时才用[文字库](/v2/library-type)。更早的 showreel 是对可选部件的技术演示。
 
-## 9. Emphasis by colour
+## 9. 用颜色做强调
 
-Take color from a real active state. A high-contrast line of ordinary text is often enough. On a working surface, let emphasis follow the selection, caret or edited value. Keep the product's original palette and minimize simultaneous accents.
+从真实的激活状态里取色。一行高对比的普通文字往往就够。在工作界面上，让强调跟随选区、光标或被编辑的值。保留产品原本的色板，把同时出现的强调色减到最少。
 
 <a id="10-serif-only-with-a-reason"></a>
 
-## 10. Sans throughout
+## 10. 全程无衬线
 
-Use a sans family for all new work, including UI, figures, captions, labels and code. Check visually for a fallback
-to a serif, slab or script when a character is missing. For a registered wordmark with conflicting typography,
-choose an approved symbol or a different product state. Keep every mark intact.
+所有新作品都用无衬线字族，包括 UI、图表、字幕、标签和代码。用眼睛检查某个字符缺失时
+是否回退到了衬线体、粗衬线体或手写体。对排印方式相冲突的注册字标，
+选一个经过核准的符号，或换一种产品状态。保持每一个标识完整。
 
-The kit retains additional faces for earlier projects. Older recipes describe them for compatibility.
-For a new film, choose a sans treatment or a different recipe. Apply another direction only on explicit request.
+工具包里还保留着面向早期项目的其他字面。较早的配方为了兼容仍会提到它们。
+新影片请选择无衬线处理，或换一份配方。只有在明确要求时才采用其他方向。
 
-## 11. No eyebrows, no kickers
+## 11. 不要眉题，不要引题
 
-Skip category labels above a statement, extra feature numbers, launch badges and duplicate explanations. Preserve labels that belong to the interface. A figure deserves its real unit and enough time to read it.
+不要在陈述句上方加类别标签、多余的功能编号、发布徽章和重复的解释。属于界面本身的标签要保留。一个数字配得上它真实的单位和足够的阅读时间。
 
-## 12. Labels, figures and mono
+## 12. 标签、数字与等宽
 
-Use the UI family and case for controls. Keep changing figures aligned with tabular digits where the font supports them. For code, choose a sans monospace compatible with the editor. Verify the zero, one, vertical bar and braces by eye. Show an important number or control up close rather than distorting the host surface. Check contrast and clipping through the full move.
+控件使用 UI 字族和它的大小写。字体支持等宽数字时，让变化中的数字以等宽数字对齐。代码选一款与编辑器兼容的无衬线等宽字体。用眼睛核对 0、1、竖线和花括号。要展示重要的数字或控件，就凑近展示，而不是扭曲它所在的界面。在整个运动过程中检查对比度和裁切。
 
-## 13. In code
+## 13. 在代码里
 
-For a short closing message in the kit, use the same parent and baseline for the entire phrase. Confirm the font has loaded before measuring. Recheck the outer transform if the parent moves.
+工具包里的短收尾信息，让整句共用同一个父容器和基线。测量之前确认字体已加载。父容器移动时，重新核对外层变换。
 
 ```tsx
 import { At, Words, fonts } from '../../kit';
@@ -87,30 +87,30 @@ const voice = { fontFamily: fonts.inter, color: INK };
 
 <a id="tells-what-makes-type-look-generated"></a>
 
-## Review the copy
+## 检查文案
 
-- A title which repeats a visible interaction, pushes the product aside or needs a heavy display face to carry the scene.
-- A full sentence on screen at once, or two lines where one would do.
-- An eyebrow or kicker over a heading: a category label, a "New" pill, a feature number.
-- Uppercase mono labels, letter-spaced small caps, any tracking above +0.03 em.
-- ALL CAPS or Title Case statements.
-- New statements in a heavy or condensed face. Check stems as well as declared weight.
-- A serif or script accent word dropped into a sans line by habit; two faces in one line; a mono statement for a
-  "developer" feel; an extended techno face.
-- Large type at UI spacing (tracking 0, optical sizing off): it reads as interface text blown up.
-- A heading alone in a top-left corner, or a left-aligned line on an empty ground with nothing beside it to answer;
-  every line alone on an empty ground, beat after beat.
-- Contrast under 7:1. Blurred, ghosted or faded copies of words behind a line, or a claim over dimmed, blurred UI.
-- A resting line cut by the frame edge, or cut on two sides with the UI around it.
-- A label above a figure; a full stop on every statement, a coloured or animated one; a statement in two colours.
-- Letters that start widely spaced and pull together; a typing burst; a rolling number that smears, pixelates or holds a
-  digit clipped mid-roll.
-- A turn or a claim told by a headline alone on an empty frame, or by the text inside one card swapped while the card
-  stays ([turns are shown](/v2/film-grammar#story)).
-- A statement over a busy photograph with no clean band, on a plate over the picture, or the whole picture dimmed or
-  blurred behind it.
-- The same treatment in every film: one flat accent word, the born tint on every statement.
-- Gradient fills on every headline, decorative glows (anything beyond the accent word's own soft light), outlines, drop
-  shadows, letters bouncing one by one.
-- Two accents in one line (a colour word plus a bold word plus an underline).
-- A label the viewer needs at 20 px; text cropped inside its own chip or field.
+- 一个重复画面中可见交互的标题，一个把产品挤到一边的标题，或需要一款重磅展示字体才能撑住场面的标题。
+- 一句完整的话一次全部上屏，或一行就够却排成两行。
+- 标题上方的眉题或引题：类别标签、“New” 胶囊标签、功能编号。
+- 全大写等宽标签、拉开字距的小型大写字母，以及任何高于 +0.03 em 的字距。
+- 全大写（ALL CAPS）或词首大写（Title Case）的陈述句。
+- 新陈述句使用重磅或窄体的字体。除了声明的字重，还要检查笔画主干。
+- 习惯性往无衬线句子里塞一个衬线或手写体的强调词；一行里混用两种字体；为了
+  “开发者”的感觉用等宽体写陈述句；一款加宽的科技感字体。
+- UI 间距下的大字号（字距 0、关闭光学尺寸）：读起来就是被放大的界面文字。
+- 标题孤零零待在左上角；空旷底面上放一行左对齐文字，旁边没有任何东西与它呼应；
+  一个节拍接一个节拍，每行文字都独自悬在空底面上。
+- 对比度低于 7:1。一行文字背后垫着模糊、重影或褪色的字词副本，或把宣言压在调暗、模糊的 UI 上。
+- 一行静止的文字被画面边缘裁切，或两侧被裁、四周还围着 UI。
+- 数字上方加标签；每个陈述句都以句号收尾，句号还是彩色的或带动画的；一个陈述句里用两种颜色。
+- 字母从宽字距开始再收拢；一次猛敲式打字；滚动数字发生拖影、像素化，或在滚动
+  中途裁掉半个数字还停在那里。
+- 让一次转场或一句宣言只靠空画面上孤零零的标题来讲，或只靠一张卡片里的文字在卡片
+  原地不动时切换（[转场的呈现](/v2/film-grammar#story)）。
+- 陈述句压在繁杂照片上却没有干净的横带可用；把文字垫在画面上方的底板上；或让整张
+  照片在文字背后被调暗或虚化。
+- 每部影片都是同一套处理：同一个扁平的强调词，每句陈述都套着与生俱来的色调。
+- 每条标题都用渐变填充、装饰性发光（超出强调词自身柔光的任何东西）、描边、投影，
+  以及字母一个个蹦跳。
+- 一行里出现两处强调（一个彩色词加一个加粗词再加一条下划线）。
+- 观众要有 20 px 才读得清的标签；文字在自己的胶囊框或输入框内被裁切。

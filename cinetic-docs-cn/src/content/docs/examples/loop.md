@@ -1,24 +1,24 @@
 ---
-title: "Change the cover"
+title: "换一张封面"
 ---
 
-# Change the cover
+# 换一张封面
 
-Change a line of [cover.py](https://github.com/Leonxlnx/cinetic/blob/main/examples/loop/cover.py) to swap the artwork on a record and its sleeve. The four-second animation returns to its starting pose on every pass. For the ink edit in the Cinetic v3 film, see [Jump](/examples/jump).
+改掉 [cover.py](https://github.com/Leonxlnx/cinetic/blob/main/examples/loop/cover.py) 里的一行，就能换掉一张唱片及其封套上的美术图案。这段四秒的动画每一轮都会回到起始姿态。想了解 Cinetic v3 影片里的墨色剪辑，请看 [Jump 示例](/examples/jump)。
 
-From a checkout of this repository, with Python 3.10+ and FFmpeg with libx264 on your path, run these commands from the repository root. Use your project’s Python environment.
+签出本仓库后，只要 PATH 上有 Python 3.10+ 和带 libx264 的 FFmpeg，就从仓库根目录运行这些命令。请使用你项目自己的 Python 环境。
 
 ```sh
 python -m pip install numpy skia-python opencv-python-headless
 python examples/loop/cover.py
 ```
 
-You’ll get `Bloom.mp4` in your current directory. Change `cover = "Bloom"` to `cover = "Ripple"` or `cover = "Orbit"` and run the script again. Existing files are kept. Each take is a silent 1920 × 1080 loop at 60 fps.
+你会在当前目录得到 `Bloom.mp4`。把 `cover = "Bloom"` 改成 `cover = "Ripple"` 或 `cover = "Orbit"`，再运行一次脚本。已有文件会被保留。每一条都是 60 fps 的无声 1920 × 1080 循环。
 
 | Bloom | Ripple | Orbit |
 | :---: | :---: | :---: |
-| ![Orange flower on pink](/media/examples/loop/bloom.svg) | ![Coral rings over blue waves](/media/examples/loop/ripple.svg) | ![Yellow planet with a red orbit](/media/examples/loop/orbit.svg) |
+| ![粉色底上的橙色花朵](/media/examples/loop/bloom.svg) | ![蓝色波浪上的珊瑚色圆环](/media/examples/loop/ripple.svg) | ![带着红色轨道的黄色行星](/media/examples/loop/orbit.svg) |
 
-The [drawing code](https://github.com/Leonxlnx/cinetic/blob/main/examples/loop/artwork.py) reads the three local SVGs and computes a pose from time. It switches the drawing order while the record and sleeve are apart, so the disc can pass in front on the way out and disappear behind the print on its way back. The bundled [Studio stage](https://github.com/Leonxlnx/cinetic/blob/main/skills/cinetic-studio/scripts/stage.py) samples the motion and encodes the result.
+[绘图代码](https://github.com/Leonxlnx/cinetic/blob/main/examples/loop/artwork.py)读取三份本地 SVG，并根据时间计算出一个姿态。在唱片与封套分开的期间，它会切换绘制顺序，让碟片出去时能走在前面，回来时又隐没到印迹后面。随附的 [Studio 舞台](https://github.com/Leonxlnx/cinetic/blob/main/skills/cinetic-studio/scripts/stage.py)对运动采样并编码出结果。
 
-All three designs are original illustrations for the fictional record *Loop*. The artwork contains outlined lettering set in [Space Grotesk](https://github.com/floriankarsten/space-grotesk). There are no font files or network requests at render time.
+三幅设计都是为虚构唱片 *Loop* 绘制的原创插画。美术图案包含以 [Space Grotesk](https://github.com/floriankarsten/space-grotesk) 排版的描边字形绘制（lettering）。渲染时不需要任何字体文件，也不发出任何网络请求。

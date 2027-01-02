@@ -1,12 +1,12 @@
 ---
-title: "Make the word jump"
+title: "让词跳起来"
 ---
 
-# Make the word jump
+# 让词跳起来
 
-In the [Cinetic v3 film](https://raw.githubusercontent.com/Leonxlnx/cinetic/media/cinetic-v3-launch.mp4), an underline bends under the weight of the last word. Watch the dot on the **j**. It leaves the page a moment after the letters, follows a higher arc and brings down a sheet of ink.
+在 [Cinetic v3 影片](https://raw.githubusercontent.com/Leonxlnx/cinetic/media/cinetic-v3-launch.mp4)里，一条下划线在最后一个词的重量下弯了下去。看 **j** 上的那个点。它在字母离开页面片刻之后才离开，划出一道更高的弧线，并带下一整片墨迹。
 
-At 00:46, the editor changes one word. Try that edit in [ink.py](https://github.com/Leonxlnx/cinetic/blob/main/examples/jump/ink.py).
+在 00:46，剪辑师换掉了一个词。在 [ink.py](https://github.com/Leonxlnx/cinetic/blob/main/examples/jump/ink.py) 里试试这处剪辑。
 
 ```python
 ink = "Coral"
@@ -14,33 +14,33 @@ ink = "Coral"
 
 | Cobalt | Coral | Lagoon |
 | :---: | :---: | :---: |
-| ![Blue ink with tangerine droplets](/media/examples/jump/cobalt.webp) | ![Red ink with violet droplets](/media/examples/jump/coral.webp) | ![Turquoise ink with pink droplets](/media/examples/jump/lagoon.webp) |
+| ![蓝色墨迹带着橘色水珠](/media/examples/jump/cobalt.webp) | ![红色墨迹带着紫色水珠](/media/examples/jump/coral.webp) | ![青绿色墨迹带着粉色水珠](/media/examples/jump/lagoon.webp) |
 
-## Start with one frame
+## 从一帧开始
 
-From the repository root, use a Python 3.10+ environment. The artwork and letter outlines are local.
+在仓库根目录下操作，使用 Python 3.10+ 环境。美术图案和字母轮廓都是本地的。
 
 ```sh
 python -m pip install numpy skia-python opencv-python-headless
 python examples/jump/ink.py --frame 270
 ```
 
-The unedited file produces `Cobalt-270.png` in your current directory. With the change above, the result is `Coral-270.png`. To try the third ink without editing the file, run `python examples/jump/ink.py --ink Lagoon --frame 270`.
+不做修改的文件会在当前目录产出 `Cobalt-270.png`。做了上面的改动后，结果就是 `Coral-270.png`。想不改动文件就试第三种墨色，可以运行 `python examples/jump/ink.py --ink Lagoon --frame 270`。
 
-## Render five seconds
+## 渲染五秒
 
-With FFmpeg and libx264 on your path, run the example again without `--frame`.
+只要 PATH 上有 FFmpeg 和 libx264，去掉 `--frame` 再运行一次这个示例。
 
 ```sh
 python examples/jump/ink.py --output out/Jump.mp4
 ```
 
-This produces 300 silent frames at 1920 × 1080 and 60 fps. The [Studio renderer](https://github.com/Leonxlnx/cinetic/blob/main/skills/cinetic-studio/scripts/stage.py) samples extra poses around the impact to smooth the movement. Use a fresh output name for each render. The film adds its own camera move, transition, music and sound effects.
+这会产出 300 帧无声画面，1920 × 1080、60 fps。[Studio 渲染器](https://github.com/Leonxlnx/cinetic/blob/main/skills/cinetic-studio/scripts/stage.py)会在撞击前后额外采样一些姿态，让运动更顺滑。每次渲染都换一个新的输出文件名。影片会加上它自己的镜头运动、转场、配乐和音效。
 
-## Look at the landing
+## 看看落地
 
-- At frame 80, the underline pushes the letters off the page.
-- Compare frames 224 and 225. The word compresses just before impact. Where would you put the sound of the ink striking the paper?
-- At frame 270, inspect the edge of the print. In [spring.py](https://github.com/Leonxlnx/cinetic/blob/main/examples/jump/spring.py), the six colors in each palette run from shadow to highlight, followed by two accents for the droplets. Try swapping just those last two values.
+- 第 80 帧：下划线把字母推出页面。
+- 对比第 224 帧和第 225 帧。词在撞击前一刻被压扁了。墨水砸在纸面上的声音，你会放在哪里？
+- 第 270 帧：检查印迹的边缘。在 [spring.py](https://github.com/Leonxlnx/cinetic/blob/main/examples/jump/spring.py) 里，每个色板的六种颜色从阴影排到高光，随后是给水珠的两个点缀色。试试只调换最后那两个值。
 
-Frame 225 here corresponds to frame 850 of [the full film](/examples/launch). All frames in the example are numbered from zero. The [outline data](https://github.com/Leonxlnx/cinetic/blob/main/examples/jump/print.json) was drawn from [Hanken Grotesk](https://github.com/google/fonts/tree/main/ofl/hankengrotesk). The animation does not need a font installation or network access.
+这里的第 225 帧对应[完整影片](/examples/launch)的第 850 帧。示例中的所有帧都从零开始编号。[轮廓数据](https://github.com/Leonxlnx/cinetic/blob/main/examples/jump/print.json)取自 [Hanken Grotesk](https://github.com/google/fonts/tree/main/ofl/hankengrotesk)。动画不需要安装字体，也不需要访问网络。

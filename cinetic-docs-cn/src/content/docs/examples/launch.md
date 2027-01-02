@@ -1,44 +1,44 @@
 ---
-title: "Inside the Cinetic v3 launch film"
+title: "Cinetic v3 发布影片内幕"
 ---
 
-# Inside the Cinetic v3 launch film
+# Cinetic v3 发布影片内幕
 
-[Watch with sound](https://raw.githubusercontent.com/Leonxlnx/cinetic/media/cinetic-v3-launch.mp4) · [Change the ink](/examples/jump) · [English captions](https://github.com/Leonxlnx/cinetic/blob/media/cinetic-v3-launch.en.vtt) · [Credits](https://github.com/Leonxlnx/cinetic/blob/media/cinetic-v3-launch.credits.md)
+[带声音观看](https://raw.githubusercontent.com/Leonxlnx/cinetic/media/cinetic-v3-launch.mp4) · [换一种墨色](/examples/jump) · [英文字幕](https://github.com/Leonxlnx/cinetic/blob/media/cinetic-v3-launch.en.vtt) · [署名信息](https://github.com/Leonxlnx/cinetic/blob/media/cinetic-v3-launch.credits.md)
 
-Watch the last zero in **1,200** at 00:27. It stays behind when the other digits leave. The zero becomes the **O** in *Or an explainer*, then the rim of the Sun as the Moon crosses it. Three scenes share a single shape.
+在 00:27 处看 **1,200** 的最后一个零。其他数字都离开时，它留在了原地。这个零先变成 *Or an explainer* 里的 **O**，又在月亮掠过时变成太阳的边缘。三个场景共用同一个形状。
 
-The film uses [Cinetic Studio](/studio/skill) with original motion design and silent selections from earlier projects. The [edit map](https://github.com/Leonxlnx/cinetic/blob/main/examples/launch/edit.json) identifies 67 changes in the picture and marks 27 windows for reading. The [contact list](https://github.com/Leonxlnx/cinetic/blob/main/examples/launch/contact.json) pairs 64 of the visual events with sounds. Frames start at zero and the end of each reading window is exclusive.
+这部影片使用 [Cinetic Studio](/studio/skill)，配以原创动效设计，以及从早期项目中选取的无声片段。[剪辑地图](https://github.com/Leonxlnx/cinetic/blob/main/examples/launch/edit.json)标出画面里的 67 处变化，并划出 27 个阅读窗口。[对照清单](https://github.com/Leonxlnx/cinetic/blob/main/examples/launch/contact.json)把其中 64 个视觉事件与声音配成对。帧从零开始编号，每个阅读窗口的终点不计在内。
 
-## Rehearse the words
+## 排练文字
 
-In a checkout of this repository, run the following from the root with Python 3.10 or later. This step works without downloading the film.
+签出本仓库后，在根目录下用 Python 3.10 或更高版本运行下面的命令。这一步无需下载影片就能完成。
 
 ```sh
 python skills/cinetic-studio/scripts/review.py --plan examples/launch/edit.json --name "Cinetic v3" --fps 60 --seconds 60 --html --out out/timing
 ```
 
-Open `out/timing/index.html` and play it once. Halfway through, can you tell a launch from a feature demo, an update and an explainer? Check the picture next. Reading times here measure when a whole phrase is visible. The start of a phrase can be legible much earlier, as it is when the prompt is typed.
+打开 `out/timing/index.html`，完整播放一遍。播到一半时，你能把发布影片和功能演示、更新影片、说明影片区分开吗？接下来再对照画面检查。这里的阅读时间衡量的是一句完整可见的时刻。一句话的开头可能早得多就能读清，提示词被逐字敲出的那段就是如此。
 
-## Inspect six decisions
+## 检查六个决定
 
-| Time | What to follow | How to try it in another film |
+| 时间 | 该跟着看什么 | 换一部影片时怎么试 |
 | --- | --- | --- |
-| 00:03.33 | Earth takes the top left of a four-picture arrangement. The original four stay together as more rows enter. | Decide where the eye should land before adding a second image. Keep the action moving in every tile. |
-| 00:14.17 | The word lands on frame 850. The ink spreads around the letters. | [Render the jump](/examples/jump) at frames 224, 225 and 230. Compare each silhouette. |
-| 00:19.87 | A river meets a line of type. The baseline follows its contour. | Animate an actual boundary from the design. Hold the camera still while the feature becomes clear. |
-| 00:27.75 | The last zero starts reading as a letter. | Match the inner contour and the center. Check the in-between frames for a jump in weight. |
-| 00:40.42 | Ice cracks, a burner flares and a neon tube hits water. The three panels become a strip above the waveform. | Give the sounds different positions. Listen without looking, then check whether the ear and eye agree. |
-| 00:46.63 | The word `Coral` is complete. A wave of new ink travels through the same print. | Render two palettes at the same time and reveal the second through the first. Keep the type stationary. |
+| 00:03.33 | 地球占住四幅画面排布的左上角。更多行进入时，最初的四幅仍聚在一起。 | 在加入第二张图之前，先决定视线该落在哪里。让每个格子里都有动作在走。 |
+| 00:14.17 | 词在第 850 帧落地。墨迹在字母四周晕开。 | 在第 224、225、230 帧[渲染 Jump 示例](/examples/jump)。逐个对比剪影。 |
+| 00:19.87 | 一条河流遇上一行文字。基线顺着它的轮廓走。 | 把设计里一条真实的边界做成动画。在特征变清晰的过程中保持镜头不动。 |
+| 00:27.75 | 最后那个零开始被读作一个字母。 | 对齐内轮廓和圆心。检查中间帧里字重有没有跳变。 |
+| 00:40.42 | 冰面碎裂，炉头蹿起火苗，一支霓虹灯管落进水里。三块画面变成波形上方的一条横带。 | 给这些声音安排不同的方位。闭着眼听，再核对耳朵和眼睛是否一致。 |
+| 00:46.63 | `Coral` 一词完整成形。一波新墨迹流过同一副印迹。 | 同时渲染两种色板，让第二种透过第一种显现。保持文字不动。 |
 
-## Inspect the delivered frames
+## 检查成片里的帧
 
-Save the [60-second MP4](https://github.com/Leonxlnx/cinetic/releases/download/v3.0.0/cinetic-v3-launch.mp4) as `cinetic-v3-launch.mp4` in the repository root. With [the tools installed](/#rendering-locally), run the command below and open `out/review/index.html`. Keep the movie in place so the review can play it.
+把这份 [60 秒的 MP4](https://github.com/Leonxlnx/cinetic/releases/download/v3.0.0/cinetic-v3-launch.mp4) 保存为仓库根目录下的 `cinetic-v3-launch.mp4`。[装好工具](/#rendering-locally)之后，运行下面的命令并打开 `out/review/index.html`。影片文件要留在原处，复查页才能播放它。
 
 ```sh
 python skills/cinetic-studio/scripts/review.py cinetic-v3-launch.mp4 --fps 60 --seconds 60 --size 1920x1080 --web --strict-cadence --launch --edit examples/launch/edit.json --cues examples/launch/contact.json --frame 214 850 1192 1665 2425 2550 2798 3479 --radius 4 --html --out out/review
 ```
 
-Try a nearby frame on either side of a sound cue. A peak in a finished mix may belong to a different layer. Listen for the attack and follow the shape that caused it.
+在一个声音提示点的前后各试几帧附近的画面。成品混音里的一个峰值可能属于另一层。去听那个起音，再顺着找出造成它的形状。
 
-To build a new transition, start with [the effects guide](/studio/effects). Music, voice, footage and brand artwork are separate from the reusable Studio folder.
+想构建新的转场，从[特效指南](/studio/effects)入手。配乐、人声、实拍素材和品牌美术都与可复用的 Studio 文件夹分开存放。
