@@ -1,13 +1,10 @@
 ---
-title: "Sound design: placing sound on picture"
+title: "声音设计：把声音放到画面上"
 ---
 
-# Sound design: placing sound on picture
+# 声音设计：把声音放到画面上
 
-Sound is half of what makes motion feel physical, and the cheapest way to make a film sound cheap. Measured on top launch
-films, effects are **few, short, dry and quiet**: soft taps, ticks, paper and cloth, a muted tap, a short breath of
-air. They answer a picture event on its exact frame and die within a fifth of a second; the music carries everything
-else, the ending included. This file pairs with the kit's `Sfx`, `Cues` and `Music` (`sound.tsx`). Frames at 30 fps.
+声音是动效显得有物理感的一半原因，也是让一部影片听上去廉价的最廉价的手段。对顶级发布影片实测，音效**少、短、干而轻**：轻柔的敲击、滴答、纸张与布料、一声闷击、一小口空气。它们在画面事件的精确帧上作出回应，并在五分之一秒内消散；其余一切交给配乐，结尾也包括在内。本文件与工具包的 `Sfx`、`Cues` 与 `Music`（`sound.tsx`）配套。帧率 30 fps。
 
 ```tsx
 import { Cues, Music, db, type Cue } from './kit';
@@ -23,103 +20,75 @@ export const cues: Cue[] = [
 
 ---
 
-## 1. Principles
+## 1. 原则
 
-1. **A modern, clean palette is dry.** Every effect is a short unpitched transient: a click, a tick, a tap, a paper slice,
-   a cloth swish, a muted tap. Nothing rings, nothing sings, nothing swells. A sound is what the picture's object would
-   make: never a footstep as an interface impact (it reads as someone walking), a footstep only for feet on screen, and
-   never an air whoosh (a sweep reads as a trailer move).
-2. **The transient lands on the frame.** A sound's attack, not its file start, sits on the visual event (`leadMs` from
-   `sfx.mjs get`; peak-aligned whooshes land their loudest point). Never retime the picture to fix audio.
-3. **Fewer and quieter.** Sound the events that carry meaning (a press, a landing, the one main hit); leave routine motion,
-   most cuts and every repeat of a series silent. An effect sits a few dB over the bed, never on top of it.
-4. **The music does the big moments.** A breath of silence before the main hit and the bed coming back on it is the hit;
-   an effect under it is a muted tap at most. The biggest moment is never the loudest effect. The story's turn is carried
-   by the music's lift or register change (5.4), not by a whoosh: the turn takes no whoosh.
-5. **The ending is music only.** No effect under the claim's last word, the mark, the wordmark or the URL.
-6. **The bed fits the film's temperature.** A warm, quiet or family film takes a sparse bed: soft percussion or none, no
-   kick or hit on every beat. Listen for a constant train of transients (`sfx.mjs analyze` shows a track with no quiet
-   stretch as even); pick another track rather than a pulse under every beat.
-7. **Never silent by accident.** A film whose code plays cues or music and whose file is silent lost its sound on the way
-   (a part rendered `--muted`, parts joined without `--audio`): `frames.mjs check` fails it. A film meant to be silent
-   says so with `check --silent`.
+1. **现代、干净的色板是干声**。 每个音效都是短促的无音高瞬态：一声咔嗒、一记滴答、一次轻敲、一片纸张、一记布料拂动、一声闷击。没有铃振，没有鸣唱，没有渐强。声音就是画面里那个物体会发出的声音：绝不用脚步声当界面冲击（会被读成有人在走），脚步声只给画面里的脚，也绝不用气流呼啸（一次扫掠会被读成预告片手法）。
+2. **瞬态落在帧上**。 坐在视觉事件上的是声音的起音，而不是文件的开头（`sfx.mjs get` 给出 `leadMs`；按峰值对齐的呼啸落的是它最响的一点）。绝不为修音频而重排画面的时序。
+3. **更少、更轻**。 给承载意义的事件配音（一次按压、一次落定、那一次主重音）；例行动作、大多数剪辑点、以及一个系列里的每一次重复都保持无声。音效只比配乐底高出几个 dB，绝不压在它上面。
+4. **大时刻交给配乐**。 主重音前那一口寂静，加上配乐底在此刻回归，本身就是这次重音；垫在其下的音效至多是一声闷击。最大的时刻绝不是最响的音效。故事的转折由配乐的上扬或音区变化（5.4）承载，而不是一声呼啸：转折不用呼啸。
+5. **结尾只有配乐**。 宣言最后一个词、标识、字标或 URL 之下不放任何音效。
+6. **配乐底契合影片的温度**。 温暖、安静或亲子向的影片要一条稀疏的配乐底：柔和的打击乐或没有，绝不在每一拍上都放底鼓或重音。留意连绵不断的瞬态串（`sfx.mjs analyze` 会把没有安静区段的曲目判定为均衡）；宁可换一条曲目，也不要让每一拍底下都有脉动。
+7. **绝不允许意外无声**。 代码在播提示点或配乐、成片文件却无声的影片，是声音在途中丢了（某个分段以 `--muted` 渲染、各分段合成时没带 `--audio`）：`frames.mjs check` 会判它不通过。有意无声的影片用 `check --silent` 声明。
 
 ---
 
-## 2. The palette, measured
+## 2. 声音色板：实测
 
-Measured on launch films by top studios: every onset over the music bed, its level over the 400 ms before it, its decay
-to -30 dB, its brightness and whether it holds a stable pitched partial. Every sound of the catalogue was measured the
-same way on its own.
+按顶级工作室的发布影片实测：每一次落在配乐底之上的起振、它相对之前 400 ms 的电平、它衰减到 -30 dB 的时长、它的亮度，以及它是否保有稳定的带音高分音。目录里的每一个声音也都用同一方法单独测量过。
 
-| Measure | Top launch films | Rule for a film |
+| 测量项 | 顶级发布影片 | 对一部影片的规则 |
 |---|---|---|
-| pitched ringing effects (bells, chimes, glass, coins, notification tones) | none found; every flagged moment checked by eye on the spectrogram was the music's own note or pad | **none, ever** |
-| decay of a dry event (peak to -30 dB) | median 90 ms, 90 % under 175 ms (as heard in the mix) | effects die in 60-180 ms; a whoosh's tail under 400 ms; nothing longer |
-| level of an effect over the bed (its attack over the 400 ms before) | dry events median +6 dB, 75 % under +8.5 dB, 90 % under +11.5 dB; salient non-music events median +9.6 dB | UI events +3 to +9 dB; the one main hit at most +12 dB; nothing over +14 dB |
-| brightness (spectral centroid) of dry events | median about 1 kHz in the mix, 2-3 kHz on their own | clicks and ticks 1-4 kHz on their own; nothing bright and long (over 3 kHz and over 400 ms) |
-| salient non-music events a second | median 1.5, a quarter of the measured set under 0.7 (an upper bound: it counts voice syllables and fills) | about one audible effect a second averaged; a typing run may cluster, then silence |
-| the last second | median 6.7 dB under the average level; close to half carry no salient effect in the last 2.5 s, the rest only the music's own kicks | music only; the bed rings out or fades |
+| 带音高的铃振类音效（铃铛、风铃、玻璃、硬币、通知音） | 一例未发现；在频谱图上逐一目检的每个标记时刻都是配乐自己的音符或铺底音色 | **一个都不用，永远** |
+| 干声事件的衰减（峰值到 -30 dB） | 中位数 90 ms，90 % 在 175 ms 以内（按混音中的听感） | 音效在 60-180 ms 内消散；呼啸的尾巴短于 400 ms；没有更长的 |
+| 音效相对配乐底的电平（起音相对之前 400 ms） | 干声事件中位数 +6 dB，75 % 低于 +8.5 dB，90 % 低于 +11.5 dB；显著的非配乐事件中位数 +9.6 dB | UI 事件 +3 到 +9 dB；那一次主重音至多 +12 dB；没有超过 +14 dB 的 |
+| 干声事件的亮度（频谱质心） | 混音中中位数约 1 kHz，单独播放时 2-3 kHz | 咔嗒与滴答单独播放时 1-4 kHz；没有又亮又长的（超过 3 kHz 且超过 400 ms） |
+| 每秒显著的非配乐事件 | 中位数 1.5，测量集的四分之一低于 0.7（一个上界：它把人声音节与填充音也算进去） | 平均下来每秒约一个可闻音效；打字的一段可以聚簇，然后静默 |
+| 最后一秒 | 中位数比平均电平低 6.7 dB；接近一半在最后 2.5 s 内没有显著的音效，其余只有配乐自己的底鼓 | 只有配乐；配乐底延续消散或淡出 |
 
-How reliable this is: onsets in a full mix are mostly the music's. The measures separate an effect from the bed by level,
-by whether the same sound repeats a beat or a bar away, and by a stable pitched partial; on test mixes of known sounds over
-our beds this finds about 60 % of the effects with 0.4 false events a second, and calls about 40 % of real chimes "pitched"
-while the beds alone produce 0.15 false pitched events a second. The absence of bells is the solid finding (no film shows
-more pitched events than its music explains, and every hand-checked one was music); the event rate is an upper bound.
+可靠程度如何：完整混音里的起振大多属于配乐。这些测量靠电平、靠同一声音是否在一拍或一小节之外重复、靠稳定的带音高分音，来把音效从配乐底里分离出来；在已知声音叠到我们的配乐底上的测试混音里，它能找出约 60 % 的音效、每秒 0.4 个误报事件，并把约 40 % 的真风铃判成“带音高”，而配乐底单独就会产生每秒 0.15 个带音高的误报事件。“没有铃铛”是可靠的结论（没有哪部影片的带音高事件多到配乐解释不了，逐一人工核过的也都是配乐）；事件率只是一个上界。
 
 ---
 
-## 3. Hard rules
+## 3. 硬性规则
 
-- **Never a bell, chime, glass, coin, ding, sparkle, shimmer, notification tone, success jingle, kalimba or guitar note,
-  bubble or bloop.** Not for a confirmation, not for a card, not for a number landing, not reversed into a swell. A
-  confirmation is the visible state change, with a dry click at most.
-- **Never a trailer sound:** no reverse impacts, risers, sub booms with a long tail, braams, "cinematic" whooshes, tape
-  rewinds, horror drums. A product film is not a trailer: these read as harsh and exaggerated.
-- **No effect on the ending.** From the lockup on (the claim's last word, the mark, the wordmark, the URL) the music alone.
-- **No effect under a screen shake or a flash** (neither belongs in the picture either).
-- **No footstep and no air whoosh** in anything an interface event or a join plays (principle 1), and **no whoosh on
-  the story's turn** (principle 4). The catalogue's roles hold neither: the footsteps and the air sweeps are in its
-  `rejected` list; a fast exit takes a cloth swish (`kenney-rpg-cloth1`, `kenney-rpg-clothbelt`) or nothing.
-- **Clicks sit under the big moments:** every interface click, tick and key peaks at least 6 dB under the film's
-  loudest moment (the music's lift, the main hit). The loudest event of a film is never a click.
-- **A double click never plays under a single press;** one press, one click.
-- `scripts/sfx.mjs` only offers sounds that pass these rules; the rest sit in the catalogue's `rejected` list with the
-  measure that failed. Never fetch a rejected sound by URL.
+- **绝不用铃铛、风铃、玻璃、硬币、叮声、闪光音、微光音、通知音、成功小曲、卡林巴（kalimba）或吉他单音、气泡音或嘟声**。不用于确认，不用于卡片，不用于数字落定，也不倒放成渐强来用。确认就是看得见的状态变化，至多配一声干咔嗒。
+- **绝不用预告片音效**：不用反向冲击、上扬蓄势（riser）、带长尾的低频轰鸣、braam 音、“电影感”的呼啸、磁带倒带、恐怖鼓点。产品影片不是预告片：这些会被读得刺耳而夸张。
+- **结尾不放音效**。 从组合字标起（宣言最后一个词、标识、字标、URL），只有配乐。
+- **屏幕抖动或闪光之下不放音效**（这两样本身也不该出现在画面里）。
+- **界面事件或接场发出的任何声音里都没有脚步声与气流呼啸**（原则 1），也**绝不在故事的转折上用呼啸**（原则 4）。目录的各个角色两者都不收录：脚步声与气流扫掠都在它的 `rejected` 名单里；快速退场用一记布料拂动（`kenney-rpg-cloth1`、`kenney-rpg-clothbelt`）或干脆没有。
+- **咔嗒声伏在大时刻之下**：每个界面咔嗒、滴答与键盘音的峰值至少比影片最响的时刻（配乐的上扬、主重音）低 6 dB。影片最响的事件绝不是一声咔嗒。
+- **一次按压绝不播放双击声**；一次按压，一声咔嗒。
+- `scripts/sfx.mjs` 只提供通过这些规则的声音；其余的连同未通过的那项测量一起躺在目录的 `rejected` 名单里。绝不要用 URL 去取被拒绝的声音。
 
 ---
 
-## 4. Placement
+## 4. 摆放位置
 
-| Event | Sound | Where exactly |
+| 事件 | 声音 | 具体位置 |
 |---|---|---|
-| press / click / send | one dry click (`kenney-interface-click_001`, `mixkit-3124`) | on the visible press (the dip frame) |
-| state change (a check, a toggle, a counter step) | a tiny tick (`kenney-interface-tick_001`), on one step in two or three | on the frame the state flips |
-| typing | soft key sounds (`mixkit-2533`) on every second or third key, `rate` 0.9-1.1, -14 to -18 dB | on the characters; silent when typing pauses |
-| a card or sheet lands | a paper slice or a muted tap (`mixkit-2384`, `kenney-interface-bong_001`) | on the landing frame |
-| the main hit | the bed's breath and return; under it one muted tap or cloth landing (`kenney-interface-bong_001`, `kenney-rpg-cloth3`) or nothing | the first frame after the gap |
-| the story's turn | the music's lift or register change; no effect | on the downbeat inside the cut |
-| a fast exit or a whip (not the turn) | a cloth swish (`kenney-rpg-cloth1`, `kenney-rpg-clothbelt`) or nothing; never an air sweep | its peak on the cut frame |
-| a carried cut in a music-only film | the bed's own kick | 2-3 f after the cut |
-| the ending | nothing | |
+| 按压 / 咔嗒 / 发送 | 一声干咔嗒（`kenney-interface-click_001`、`mixkit-3124`） | 在看得见的按压上（下凹的那一帧） |
+| 状态变化（一次勾选、一个开关、计数器走一步） | 一记轻微的滴答（`kenney-interface-tick_001`），每两三步用一次 | 在状态翻转的那一帧上 |
+| 打字 | 柔和的键盘音（`mixkit-2533`），每第二或第三个键用一次，`rate` 0.9-1.1，-14 到 -18 dB | 落在字符上；打字停顿时保持无声 |
+| 一张卡片或浮层落定 | 一片纸张声或一声闷击（`mixkit-2384`、`kenney-interface-bong_001`） | 在落定的那一帧上 |
+| 主重音 | 配乐底的呼吸与回归；其下至多一声闷击或一次布料落定（`kenney-interface-bong_001`、`kenney-rpg-cloth3`），或什么都没有 | 空隙后的第一帧 |
+| 故事的转折 | 配乐的上扬或音区变化；没有音效 | 在剪辑点内的强拍上 |
+| 快速退场或甩镜（不是转折） | 一记布料拂动（`kenney-rpg-cloth1`、`kenney-rpg-clothbelt`）或没有；绝不用气流扫掠 | 峰值落在切镜的那一帧上 |
+| 纯配乐影片里的承接剪辑点 | 配乐底自己的底鼓 | 切镜后 2-3 f |
+| 结尾 | 无 | |
 
-**What gets no sound:** routine moves, cursor glides, most cuts, every member of a series after the first few, processing
-loops, hover states, drifts and creeps, a colour change, a number that rolls.
+**不给声音的**：例行动作、光标滑移、大多数剪辑点、一个系列头几个之后的每一个成员、处理中的循环、悬停状态、漂移与蠕动、一次变色、一个滚动的数字。
 
-**Never:** the same whoosh on two consecutive cuts; two effects stacked on one frame (a whoosh and a hit and a click);
-sound as the only evidence of an event (it must be visible too).
+**绝不**：连续两个剪辑点用同一声呼啸；一帧上叠两个音效（一声呼啸加一次重音再加一声咔嗒）；把声音当作一个事件的唯一证据（它必须也能被看见）。
 
 ---
 
-## 5. Designed silences
+## 5. 设计好的寂静
 
-### 5.1 The opener
-The first 1-3 s are near silent or carried by the bed alone; the bed enters with the first idea. A row of taps under an
-opening pile is fine if it is quiet and thins out.
+### 5.1 开场
+头 1-3 s 接近无声，或只由配乐底承载；配乐底随第一个想法进入。开场堆叠物下面的一串轻敲可以接受，只要它足够轻并逐渐稀疏。
 
-### 5.2 Breath gaps before the hit
-Before the main hit the bed drops out for 6-18 f (`breaths`); the hit is the bed coming back. Smaller gaps of 2-8 f may sit
-before a dock or a hard cut. These are drops, not fades (in 1-2 f, out on the hit).
+### 5.2 主重音前的呼吸空隙
+主重音之前，配乐底让位 6-18 f（`breaths`）；重音就是配乐底的回归。2-8 f 的更小空隙可以放在一次停靠或一次硬切之前。这些是骤然抽走，不是淡入淡出（1-2 f 内进入，在重音上退出）。
 
 ```tsx
 <Music src="music/bed.mp3" startFrom={12.4} volume={0.5} enterAt={T.firstWord} breaths={[T.reveal]} breathLen={10} />
@@ -127,44 +96,40 @@ const g = beats(120, 6);           // 120 BPM, first downbeat at frame 6
 <Cues cues={[{ at: g.snap(T.dock), ...sfx['kenney-interface-click_001'], volume: db(-6) }]} />
 ```
 
-### 5.3 The breakdown
-In films over ~40 s, a 5-10 s stretch where the beat stops under the most precise beat, with dry clicks on its UI moments;
-the bed's return lands on the strongest picture moment.
+### 5.3 音乐抽空段
+超过约 40 s 的影片里，安排一段 5-10 s 的段落：节拍在最精准的一拍处停下，其 UI 时刻配以干咔嗒；配乐底的回归落在画面最强的一刻。
 
-### 5.4 Register change at the story's turn
-When the story turns, the music changes register on a downbeat hidden inside a cut. One change per film.
+### 5.4 故事转折处的音区变化
+故事转折时，配乐在藏在一次切镜之内的强拍上改变音区。一部影片一次变化。
 
-### 5.5 The ending
-Music only. Pick one: the bed rings out under the end card and fades to silence before the last frame; or it stops dead a
-few seconds before the end and the card holds in silence; or a quiet tail. The last 0.5-1 s is silence or near silence.
+### 5.5 结尾
+只有配乐。三选一：配乐底在结尾卡下延续消散、在最后一帧之前淡入寂静；或它在结束前几秒戛然而止，结尾卡在寂静中停住；或一段安静的尾声。最后 0.5-1 s 是寂静或接近寂静。
 
 ---
 
-## 6. Levels
+## 6. 电平
 
-| Element | Level |
+| 元素 | 电平 |
 |---|---|
-| integrated loudness, web delivery | -14 to -19 LUFS; quiet, premium mixes sit at -19 to -22 |
-| true peak | ≤ -1 dBTP |
-| bed under a voice | 8-12 dB under the voice |
-| UI effects (clicks, ticks, paper, taps) | +3 to +9 dB over the bed at their attack, and at least 6 dB under the film's loudest moment (start a click at `db(-14)`, a key at `db(-18)`) |
-| typing | +0 to +4 dB over the bed; quieter than the clicks |
-| the main hit's knock | at most +12 dB over the bed (it lands from the breath, so less is needed) |
-| anything | never over +14 dB; nothing that rings past 400 ms |
+| 综合响度，web 交付 | -14 到 -19 LUFS；安静、高级的混音落在 -19 到 -22 |
+| 真实峰值 | ≤ -1 dBTP |
+| 旁白之下的配乐底 | 比旁白低 8-12 dB |
+| UI 音效（咔嗒、滴答、纸张、敲击） | 起音处比配乐底高 +3 到 +9 dB，且至少比影片最响的时刻低 6 dB（咔嗒从 `db(-14)` 起步，键盘音从 `db(-18)` 起步） |
+| 打字 | 比配乐底高 +0 到 +4 dB；比咔嗒更轻 |
+| 主重音的那一击 | 至多比配乐底高 +12 dB（它从呼吸空隙中落下，所需更少） |
+| 任何东西 | 绝不超过 +14 dB；没有铃振超过 400 ms 的 |
 
-`Sfx` and `Music` take **linear** gain: `db(-6)` = 0.5, `db(-12)` = 0.25, `db(-20)` = 0.1. Catalogue files differ by up to
-20 dB in loudness (`l50_db` in the catalogue): set each cue by ear-free numbers, then render the audio alone
-(`node scripts/frames.mjs audio`) and check the cues' peaks against the bed before the final render.
+`Sfx` 与 `Music` 接收**线性**增益：`db(-6)` = 0.5、`db(-12)` = 0.25、`db(-20)` = 0.1。目录里的文件响度相差至多 20 dB（目录中的 `l50_db`）：先按不靠耳朵的数字设定每个提示点，再单独渲染音频（`node scripts/frames.mjs audio`），在最终渲染前核对各提示点的峰值与配乐底的相对关系。
 
-Mix order: voice first (if any), then the bed, then only purposeful effects. If two sounds fight, remove one.
+混音顺序：先旁白（如有），再配乐底，最后只加有目的的音效。两个声音打架时，去掉一个。
 
 ---
 
-## 7. The sync grid
+## 7. 同步网格
 
-Frames per beat at 30 fps = `1800 / BPM`:
+30 fps 下每拍的帧数 = `1800 / BPM`：
 
-| BPM | f / beat | f / bar (4/4) |
+| BPM | 帧 / 拍 | 帧 / 小节（4/4） |
 |---|---|---|
 | 90 | 20 | 80 |
 | 100 | 18 | 72 |
@@ -173,40 +138,34 @@ Frames per beat at 30 fps = `1800 / BPM`:
 | 128 | 14.06 | 56.25 |
 | 150 | 12 | 48 |
 
-- **Music-only films:** cut on the beat or half-beat grid; put the kick 2-3 f after carried cuts. `node scripts/sfx.mjs fit
-  public/music/<file> --hit <frame> --len <frames> [--enter <frame>]` lists the starts that land the main hit on a beat and prints the
-  grid in the film's frames (`beats(bpm, offset)`). Each start says whether the hit lands on the first beat of a bar or
-  only on a beat: land the main hit on a bar's first beat.
-- **Voice-over films:** the picture follows the voice, the effects follow the picture.
-- Round per beat from a float grid; never accumulate rounded beats.
+- **纯配乐影片**：按拍点或半拍网格切镜；把底鼓放在承接剪辑点后 2-3 f。`node scripts/sfx.mjs fit public/music/<file> --hit <frame> --len <frames> [--enter <frame>]` 列出能把主重音落在拍点上的各起点，并打印以影片帧计的网格（`beats(bpm, offset)`）。每个起点都说明重音落的是小节的第一拍还是仅仅落在某一拍：把主重音落在小节的第一拍上。
+- **有旁白的影片**：画面跟随旁白，音效跟随画面。
+- 从浮点网格逐拍取整；绝不让取整后的拍累积误差。
 
 ---
 
-## 8. What to fetch
+## 8. 要获取什么
 
-A small, consistent palette per film (4-8 files), all short and dry:
-- **one click** for presses (`kenney-interface-click_001`, `kenney-interface-click_003`, `mixkit-3124`);
-- **one tick** for state changes (`kenney-interface-tick_001`);
-- **soft key sounds** for typing (`mixkit-2533`, `mixkit-1125`);
-- **paper or cloth** for landings and slides (`mixkit-2384`, `kenney-rpg-cloth3`, `kenney-rpg-bookflip3`);
-- **one muted tap** for the main hit, or none (`kenney-interface-bong_001`, `kenney-rpg-cloth3`,
-  `kenney-rpg-handlesmallleather`); the two Kenney footsteps are rejected for interface use (they read as steps);
-- **one cloth swish** for a fast exit, or none (`kenney-rpg-cloth1`, `kenney-rpg-clothbelt`); the air whooshes are
-  rejected for every role.
+每部影片一套小而一致的色板（4-8 个文件），全都短促而干：
+- **一声咔嗒**给按压（`kenney-interface-click_001`、`kenney-interface-click_003`、`mixkit-3124`）；
+- **一记滴答**给状态变化（`kenney-interface-tick_001`）；
+- **柔和的键盘音**给打字（`mixkit-2533`、`mixkit-1125`）；
+- **纸张或布料**给落定与滑动（`mixkit-2384`、`kenney-rpg-cloth3`、`kenney-rpg-bookflip3`）；
+- **一声闷击**给主重音，或不用（`kenney-interface-bong_001`、`kenney-rpg-cloth3`、`kenney-rpg-handlesmallleather`）；那两个 Kenney 脚步声已被拒绝用于界面（它们会被听成走路）；
+- **一记布料拂动**给快速退场，或不用（`kenney-rpg-cloth1`、`kenney-rpg-clothbelt`）；气流呼啸在任何角色下都被拒绝。
 
-`node scripts/sfx.mjs list <role>` shows what is left in each role; `get` fetches into `public/sfx` and writes `src/sfx.ts`.
-Licences: CC0 or royalty-free with commercial use; never redistribute a pack.
+`node scripts/sfx.mjs list <role>` 显示每个角色还剩哪些声音；`get` 取入 `public/sfx` 并写出 `src/sfx.ts`。许可：CC0 或可商用的免版税；绝不再分发任何一个包。
 
 ---
 
-## 9. Checklist before render
+## 9. 渲染前清单
 
-- Every cue's `at` is a named timeline event.
-- No cue uses a pitched, ringing, swelling or trailer sound (the catalogue's `rejected` list); no cue sits on the ending.
-- About one audible effect a second at most; series sounded on one member in two or three.
-- The main hit lands from a breath; its tap (if any) is at most +12 dB over the bed.
-- No footstep and no air whoosh anywhere, no whoosh on the turn; a warm or quiet film's bed has no hit on every beat.
-- Every click, tick and key peaks 6 dB or more under the film's loudest moment.
-- The track was chosen for this film's world (`sfx.mjs shortlist --mood`), never a worked example's bed.
-- `frames.mjs check` on the muxed file shows sound (it fails a silent file whose code plays sound).
-- The audio rendered alone: integrated loudness, true peak and the loudest cues' level over the bed measured.
+- 每个提示点的 `at` 都是一个有名字的时间线事件。
+- 没有提示点使用带音高、铃振、渐强或预告片式的声音（目录的 `rejected` 名单）；没有提示点压在结尾上。
+- 每秒至多约一个可闻音效；系列里每两三个成员才给一个配上声音。
+- 主重音从一次呼吸空隙中落下；它的敲击（如有）至多比配乐底高 +12 dB。
+- 任何地方都没有脚步声与气流呼啸，转折上没有呼啸；温暖或安静的影片，配乐底不在每一拍上都加重音。
+- 每个咔嗒、滴答与键盘音的峰值都比影片最响的时刻低 6 dB 或更多。
+- 曲目是为这部影片的世界选的（`sfx.mjs shortlist --mood`），绝不是习作示例的配乐底。
+- 对 mux 合成后的文件运行 `frames.mjs check` 能看到声音（代码在播音的文件无声时它会判不通过）。
+- 音频已单独渲染：综合响度、真实峰值以及最响提示点相对配乐底的电平都已测量。

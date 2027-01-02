@@ -1,80 +1,50 @@
 ---
-title: "Library: host screens"
+title: "素材库：宿主界面"
 ---
 
-# Library: host screens
+# 素材库：宿主界面
 
-**What it is for:** another company's product shown as its real screen, or the product's own design canvas. Reach first
-for `GitHubPullRequest` (code reviewed and merged), `VSCodeWindow` (code written), `GitHubIssueColumn` (work tracked)
-and `CanvasChrome` with `DotCanvas` (the product's own canvas). Not here: the product's own interface
-([ui](/v2/library-ui)), integrations said as marks (`HubPill`, `ChipRoll`, `GhostFill` in [ui](/v2/library-ui)),
-look-alike screens of any kind. It has no near neighbours in other categories.
+**用途**： 另一家的产品以它的真实界面呈现，或产品自己的设计画布。优先取用 `GitHubPullRequest`（代码被评审并合并）、`VSCodeWindow`（代码被写出）、`GitHubIssueColumn`（工作被跟踪）与 `CanvasChrome` 配 `DotCanvas`（产品自己的画布）。不在本册：产品自己的界面（[ui](/v2/library-ui)）、以标识带出的集成（`HubPill`、`ChipRoll`、`GhostFill` 在 [ui](/v2/library-ui)）、任何形式的仿造界面。它在其他类别里没有近邻。
 
-Faithful rebuilds of the third-party screens a film shows most, and a design-canvas app chrome for the product's own
-canvas. A film shows another company's product in one of two ways only: its real mark alone (`<Brand>`), or a faithful,
-detailed rebuild of its real screen with the film's content in it. These pieces are the second way, built once so a film
-never hand-rolls a rough mock. Import them from the kit (`import { GitHubPullRequest, VSCodeWindow } from '../../kit';`).
-The reel `library-hosts` plays each one with its name.
+对影片最常出现的第三方界面的忠实重建，以及产品自己画布的设计画布应用外壳。影片展示另一家的产品只有两种方式：只用它的真实标识（`<Brand>`），或对它的真实界面做一次忠实的细致重建、装进影片的内容。这些素材是第二种方式，一次搭好，让影片绝不再手搓粗糙的假界面。像其他东西一样从工具包导入（`import { GitHubPullRequest, VSCodeWindow } from '../../kit';`）。`library-hosts` 样片带会带着名字播放每一件。
 
-## At a glance
+## 一览
 
 <!-- library:pieces (written by scripts/library-docs.mjs from src/kit/library/catalog/; edit the catalogue, not this table) -->
 
-| Piece | Does | About | Looks like | Reach for it for |
+| 素材 | 用途 | 时长 | 外观 | 何时用它 |
 |---|---|---|---|---|
-| [GitHubIssueColumn](#githubissuecolumn-githubissuecard#githubissuecolumn-githubissuecard) | build | 30 f | a GitHub Projects status column: cards rise in, one can be taken out and the cards below close the gap | work tracked on GitHub: issues arriving, one picked up |
-| [GitHubIssueCard](#githubissuecolumn-githubissuecard#githubissuecolumn-githubissuecard) | build | 6 f | one GitHub Projects card (state glyph, repo and number, title, labels, assignees) that can lift and ride a pointer | a card carried out of its column |
-| [GitHubPullRequest](#githubpullrequest#githubpullrequest) | build | 120 f | a pull request's Conversation page as GitHub draws it: checks finish one by one, the merge button turns it purple | code reviewed, checked and merged |
-| [VSCodeWindow](#vscodewindow-vscodenotice#vscodewindow-vscodenotice) | build | 60 f | a VS Code window as it looks today, Dark Modern or Light Modern, the code written line by line and highlighted | code being written or read in an editor |
-| [VSCodeNotice](#vscodewindow-vscodenotice#vscodewindow-vscodenotice) | enter | 10 f | VS Code's notification toast for the product's message, with its source and buttons | the product speaking inside the editor |
-| [CanvasChrome](#canvaschrome-dotcanvas#canvaschrome-dotcanvas) | idle | 60 f | the fixed floating chrome of a design-canvas app (file pill, people, tool rail, zoom) over its moving canvas | the product's own canvas: a design tool, a whiteboard, an editor |
-| [DotCanvas](#canvaschrome-dotcanvas#canvaschrome-dotcanvas) | idle | 60 f | a design canvas's dot grid, moved under the chrome with the camera | the ground of a design-canvas scene |
+| [GitHubIssueColumn](#githubissuecolumn-githubissuecard#githubissuecolumn-githubissuecard) | build | 30 f | GitHub Projects 的状态列：卡片升起进入，可以取走一张，下面的卡片合拢空缺 | 工作在 GitHub 上被跟踪：issue 到来，一张被拾起 |
+| [GitHubIssueCard](#githubissuecolumn-githubissuecard#githubissuecolumn-githubissuecard) | build | 6 f | 一张 GitHub Projects 卡片（状态图形、仓库与编号、标题、标签、指派人），可以抬起并骑上指针 | 一张被带出所在列的卡片 |
+| [GitHubPullRequest](#githubpullrequest#githubpullrequest) | build | 120 f | GitHub 画出的 pull request Conversation 页：检查逐个跑完，merge 按钮把它染紫 | 代码被评审、检查并合并 |
+| [VSCodeWindow](#vscodewindow-vscodenotice#vscodewindow-vscodenotice) | build | 60 f | 今天的 VS Code 窗口，Dark Modern 或 Light Modern，代码逐行写出并高亮 | 代码在编辑器里被写出或被阅读 |
+| [VSCodeNotice](#vscodewindow-vscodenotice#vscodewindow-vscodenotice) | enter | 10 f | VS Code 的通知浮窗，装产品的消息，带来源与按钮 | 产品在编辑器里说话 |
+| [CanvasChrome](#canvaschrome-dotcanvas#canvaschrome-dotcanvas) | idle | 60 f | 设计画布应用的固定浮动外壳（文件胶囊、成员、工具栏、缩放），盖在移动的画布上 | 产品自己的画布：设计工具、白板、编辑器 |
+| [DotCanvas](#canvaschrome-dotcanvas#canvaschrome-dotcanvas) | idle | 60 f | 设计画布的点阵网格，随镜头在外壳下方移动 | 设计画布场景的底面 |
 
 <!-- /library:pieces -->
 
-## How they are built
+## 它们怎么搭建
 
-- **The host's chrome stays the host's.** Layout, spacing, colours, icons and wording follow the real product's current
-  screen (GitHub's Primer light colours, VS Code's Dark Modern and Light Modern themes with their syntax colours and
-  coloured bracket pairs). Change the content through the props, not the chrome. GitHub and VS Code draw their UI in the
-  system face (Segoe UI, San Francisco): `HOST_FONT` (Inter) stands in, `HOST_MONO` (Geist Mono) for code.
-- **The host's pixels, drawn larger.** Each screen is laid out in the real product's own pixel sizes (GitHub's 14 px
-  body, VS Code's 13 px UI and 14 px editor font) and drawn `scale` times (default 2: a 960 px wide page fills 1920 px),
-  so its proportions stay true. At scale 2 the body text is 28 px on screen: push the camera in 1.1-1.4x on the part that
-  matters so the words the viewer reads reach 30 px or more ([cards-ui.md](/v2/motion-cards-ui#house-rules)).
-- **The film's content is the product's.** Repo, title, people, labels, files, code lines, checks: real-sounding, specific,
-  different in every row. The product's own mark can sit where the host allows one (an extension in VS Code, a bot or an
-  app in a check row, an attachment on a card), never as a fake host feature.
-- **Marks:** each piece draws the host's real mark with `<Brand>` (`github`, `vscode`); `sfx.mjs credits` lists them
-  when the film uses the piece.
-- Everything is deterministic from the frame; times are film frames (pass `T` values).
+- **宿主的外壳仍是宿主的**。布局、间距、颜色、图标与措辞都跟真实产品当前的界面走（GitHub 的 Primer 浅色配色，VS Code 的 Dark Modern 与 Light Modern 主题及其语法配色和彩色括号对）。内容经 props 改，外壳不改。GitHub 与 VS Code 用系统字体（Segoe UI、San Francisco）画 UI：以 `HOST_FONT`（Inter）顶替，代码用 `HOST_MONO`（Geist Mono）。
+- **宿主的像素，放大来画**。每块界面按真实产品自己的像素尺寸排布（GitHub 的 14 px 正文，VS Code 的 13 px UI 与 14 px 编辑器字体），再按 `scale` 倍画出（默认 2：960 px 宽的页面占满 1920 px），比例保持真实。scale 2 下正文字号在屏幕上是 28 px：对重要的部分把镜头推近 1.1-1.4x，让观众读到的字达到 30 px 以上（[cards-ui.md](/v2/motion-cards-ui#house-rules)）。
+- **影片的内容就是产品的**。仓库、标题、人物、标签、文件、代码行、检查：听着真实、具体，每行都不同。产品自己的标识可以放在宿主允许的位置（VS Code 里的一个扩展、检查行里的一个 bot 或应用、卡片上的一件附件），绝不伪装成宿主的功能。
+- **标识**：每件素材用 `<Brand>`（`github`、`vscode`）画出宿主的真实标识；影片用到该素材时 `sfx.mjs credits` 会把它们列出。
+- 一切逐帧确定；时间用影片帧（传 `T` 值）。
 
 ## GitHub
 
 ### GitHubIssueColumn, GitHubIssueCard
-A status column of a GitHub Projects board: the status circle, the name and its count, the cards (state glyph, `repo
-#number`, title, labels as GitHub colours them from their hex, assignees), "Add item" at the foot. `times` brings each
-card in (a rise of 8 px over 7 f; the cards below glide down to make room); `gone` takes one card out on a frame (it is
-being dragged: draw it yourself with `GitHubIssueCard` riding a `Pointer`) and the cards below close the gap over 12 f,
-the count following.
+GitHub Projects 看板的一个状态列：状态圆圈、名称及其计数、卡片（状态图形、`repo #number`、标题、标签按 GitHub 的方式从 hex 着色、指派人），脚部一行 "Add item"。`times` 让每张卡片进入（7 f 内升起 8 px；下面的卡片下滑让位）；`gone` 在某一帧取走一张卡（它正被拖走：自己用 `GitHubIssueCard` 骑在 `Pointer` 上画出来），下面的卡片在 12 f 内合拢空缺，计数跟着变。
 ```tsx
 <GitHubIssueColumn name="To do" items={issues} times={[4, 10, 15, 19]} gone={{ index: 0, at: T.grab }} w={340} h={480} />
 <GitHubIssueCard issue={issues[0]} w={322} lift={at(f, T.grab, 6, ease.out)} />
 ```
-- Props: `name`, `items` (`{ repo, number, title, labels: [{ name, color }], state: 'open' | 'closed' | 'pr' | 'draft' |
-  'merged', assignees: [{ login, color }], thumb }`), `color` (the status circle), `count`, `times`, `gone`, `w`, `h`
-  (GitHub px), `scale`. `gitHubColumnCardBox(items, i, w, scale)` gives card i's box for a pointer or a carried card;
-  `gitHubIssueCardHeight(issue)` its height.
-- Caution: titles fit one line at the card's width (nothing wraps); `thumb` is the product's own attachment, not part of
-  GitHub's card, so use it only when the story attaches something.
+- Props：`name`、`items`（`{ repo, number, title, labels: [{ name, color }], state: 'open' | 'closed' | 'pr' | 'draft' | 'merged', assignees: [{ login, color }], thumb }`）、`color`（状态圆圈）、`count`、`times`、`gone`、`w`、`h`（GitHub px）、`scale`。`gitHubColumnCardBox(items, i, w, scale)` 给出第 i 张卡的方框，供指针或被带走的卡用；`gitHubIssueCardHeight(issue)` 给出它的高度。
+- 注意事项：标题在卡片宽度内只占一行（不换行）；`thumb` 是产品自己的附件，不属于 GitHub 的卡片，只在剧情真的附了东西时才用。
 
 ### GitHubPullRequest
-A pull request's Conversation page as GitHub draws it: the header (menu, the mark, `owner / repo`, search, the repo tabs
-with the Pull requests tab underlined), the title with its number and the Edit and Code buttons, the Open badge and
-"wants to merge n commits into main from branch", the PR tabs with counters and the diff stat, the opening comment, a
-commit with Verified and its sha, the merge box (Changes reviewed, the checks finishing one by one, No conflicts, the
-green Merge pull request button with its split arrow) and the sidebar. On `mergeAt` the badge, the box and its badge
-turn purple: "Pull request successfully merged and closed".
+GitHub 画出的 pull request Conversation 页：页头（菜单、标识、`owner / repo`、搜索、仓库标签页，Pull requests 一项带下划线）、标题及其编号与 Edit、Code 按钮、Open 徽章与 "wants to merge n commits into main from branch"、PR 标签页带计数与 diff stat、开楼评论、一条带 Verified 与其 sha 的提交、merge 框（Changes reviewed、检查逐个跑完、No conflicts、带分叉箭头的绿色 Merge pull request 按钮）以及侧栏。在 `mergeAt` 上徽章、merge 框及框内徽章转紫："Pull request successfully merged and closed"。
 ```tsx
 const pr = { owner: 'ledger', repo: 'web', number: 482, title: 'Add PlanPicker with a yearly toggle', author: { login: 'maya-okafor', color: '#7B5CC4' },
   branch: 'plan-picker', body: ['Builds the plan picker from the design file.', 'Closes #481'], commit: { message: 'Add PlanPicker', sha: '4e1c9a2' },
@@ -83,25 +53,14 @@ const g = gitHubPRGeometry(pr);           // g.merge = the Merge button's centre
 <GitHubPullRequest {...pr} />
 <Pointer keys={[{ f: T.c2, x: g.merge.x + 500, y: g.merge.y + 260 }, { f: T.merge - 4, x: g.merge.x, y: g.merge.y }]} clicks={[T.merge - 3]} />
 ```
-- Props: `owner`, `repo`, `number`, `title`, `author` (`{ login, color, avatar }`), `branch`, `base` (main), `commits`,
-  `body` (one string per line), `commit`, `checks`, `checksAt`, `mergeAt`, `pressAt` (default 3 f before `mergeAt`),
-  `counts`, `diff`, `sidebar`, `repoCounts`, `header`, `w` (GitHub px, 960), `scale` (2), `start`.
-- Numbers: the page is about 1300 px tall at scale 2: ride the camera down to the merge box (or crop with `header={false}`)
-  while the checks finish; the press dips the button 4 % over 3 f.
-- Caution: each body line fits the comment's width; the title fits beside the two buttons.
+- Props：`owner`、`repo`、`number`、`title`、`author`（`{ login, color, avatar }`）、`branch`、`base`（main）、`commits`、`body`（每行一个字符串）、`commit`、`checks`、`checksAt`、`mergeAt`、`pressAt`（默认在 `mergeAt` 前 3 f）、`counts`、`diff`、`sidebar`、`repoCounts`、`header`、`w`（GitHub px，960）、`scale`（2）、`start`。
+- 数字：scale 2 下页面约 1300 px 高：检查跑完的同时让镜头下移到 merge 框（或用 `header={false}` 裁掉页头）；按压让按钮下沉 4 %，3 f。
+- 注意事项：正文每行都装进评论的宽度；标题装进两个按钮旁边。
 
 ## VS Code
 
 ### VSCodeWindow, VSCodeNotice
-A VS Code window as it looks today: the title bar (the mark, the menus, folding into "..." in a narrow window, the
-command centre with the workspace's name, the layout controls, the window buttons), the activity bar (Explorer, Search,
-Source Control, Run and Debug, Extensions, the account and the gear), the explorer with its tree, the tabs (the active
-one with its top accent line, a dot for unsaved), the breadcrumb, the editor (line numbers, the active line, syntax
-colours and coloured bracket pairs of the default themes, selection bands) and the status bar (the remote button, the
-branch, problems, Ln and Col, the language). `theme="dark"` is Dark Modern, VS Code's default; `theme="light"` Light
-Modern. `revealAt` writes the code line by line; `highlights` grow selection bands; `extension` lights the product's own
-mark in the activity bar and puts its name in the status bar; `VSCodeNotice` is VS Code's notification for the product's
-message.
+今天的 VS Code 窗口：标题栏（标识、菜单、窄窗口里折叠成 "..."、带工作区名字的命令中心、布局控件、窗口按钮），活动栏（Explorer、Search、Source Control、Run and Debug、Extensions、账户与齿轮），带文件树的资源管理器，标签页（活动项顶部有强调线，未保存带圆点），面包屑，编辑器（行号、活动行、默认主题的语法配色与彩色括号对、选区条带）以及状态栏（远程按钮、分支、问题数、Ln 与 Col、语言）。`theme="dark"` 是 Dark Modern，VS Code 的默认主题；`theme="light"` 是 Light Modern。`revealAt` 逐行写出代码；`highlights` 长出选区条带；`extension` 在活动栏点亮产品自己的标识并把它的名字放进状态栏；`VSCodeNotice` 是 VS Code 装产品消息的通知。
 ```tsx
 <VSCodeWindow theme="dark" workspace="ledger-web" files={tree} tabs={[{ name: 'PlanPicker.tsx', active: true, modified: true }]}
   breadcrumb={['src', 'components', 'PlanPicker.tsx']} code={lines} revealAt={T.write} perLine={2}
@@ -109,50 +68,35 @@ message.
   <VSCodeNotice message="PlanPicker.tsx uses 4 components" source="Ledger UI" buttons={['Open pull request', 'Review']} at={T.toast} />
 </VSCodeWindow>
 ```
-- Props: `theme`, `workspace`, `tabs` (`{ name, active, modified }`), `breadcrumb`, `code` (one string per line), `lineStart`,
-  `revealAt`, `perLine`, `highlights` (`{ line, at, color }`), `activeLine`, `files` (`{ name, depth, folder, open, active,
-  modified }`; omit for no explorer), `status` (`{ branch, problems, right }`), `extension`, `w`, `h` (VS Code px, 960 x
-  540), `scale` (2), `codeSize` (14), `children` (over the editor). `vsCodeGeometry(props)` gives the code area and a
-  line's centre for the camera or a pointer; `vsTokens` and `VS_THEMES` colour code elsewhere; `VSFileIcon` draws a
-  file's icon. `VSCodeNotice`: `theme`, `message`, `source`, `buttons`, `at`, `pressAt`, `mark`, `w`.
-- Caution: write the code the product would write, 15-25 lines; the camera pushes in to the lines that matter (code at
-  scale 2 is 28 px on screen). Lines longer than the editor are cut by it, as in VS Code: keep the lines that are read
-  short.
+- Props：`theme`、`workspace`、`tabs`（`{ name, active, modified }`）、`breadcrumb`、`code`（每行一个字符串）、`lineStart`、`revealAt`、`perLine`、`highlights`（`{ line, at, color }`）、`activeLine`、`files`（`{ name, depth, folder, open, active, modified }`；省略即无资源管理器）、`status`（`{ branch, problems, right }`）、`extension`、`w`、`h`（VS Code px，960 x 540）、`scale`（2）、`codeSize`（14）、`children`（编辑器之上）。`vsCodeGeometry(props)` 给出代码区与某行中心，供镜头或指针用；`vsTokens` 与 `VS_THEMES` 在别处给代码着色；`VSFileIcon` 画出文件的图标。`VSCodeNotice`：`theme`、`message`、`source`、`buttons`、`at`、`pressAt`、`mark`、`w`。
+- 注意事项：写产品自己会写的代码，15-25 行；镜头推近到重要的几行（scale 2 下代码在屏幕上是 28 px）。超出编辑器的行会像 VS Code 里一样被裁掉：要读的行保持短。
 
-## A design canvas
+## 设计画布
 
 ### CanvasChrome, DotCanvas
-The fixed chrome of a design-canvas app (the product's own canvas: a design tool, a whiteboard, an editor) over its
-moving canvas, in floating panels the way current design tools draw it: the file pill (the product's mark and name, the
-path, the file), the people and an action (Synced, Share) at the top right, the tool rail at the left or a tool bar at
-the bottom centre (`toolbar="bottom"`), the zoom at the bottom right. `DotCanvas` is the canvas's dot grid. Pass the
-product's colours (`colours`), its mark, and move the canvas under the chrome with the camera; the chrome stays.
+设计画布应用的固定外壳（产品自己的画布：设计工具、白板、编辑器）盖在移动的画布上，以浮动面板画成当下设计工具的样子：文件胶囊（产品的标识与名字、路径、文件），右上角成员与一个动作（Synced、Share），左侧工具竖栏或底部居中的工具条（`toolbar="bottom"`），右下角缩放。`DotCanvas` 是画布的点阵网格。传入产品的颜色（`colours`）与它的标识，用镜头让画布在外壳下方移动；外壳不动。
 ```tsx
 <DotCanvas w={4000} h={3000} style={{ left: -2000, top: -1500 }} />
 <CanvasChrome mark={<Mark size={30} />} product="Ledger" path={['web']} file="pricing.fig" people={[{ initials: 'MO', color: '#5B6B8C' }]}
   action={{ label: 'Synced', icon: <Brand name="vscode" size={22} /> }} activeTool={1} zoom={z} />
 ```
-- Props: `mark`, `product`, `path`, `file`, `people`, `action` (`{ label, icon, dark }`), `tools` (Lucide names),
-  `activeTool`, `toolbar`, `zoom`, `colours` (`{ ground, surface, ink, muted, line, accent, accentPale, font }`), `size`
-  (text px, 25), `w`, `h`.
-- Caution: this is the product's chrome, so its colours are the film's; for Figma itself show the real mark, or rebuild
-  Figma's own screen from a current screenshot.
+- Props：`mark`、`product`、`path`、`file`、`people`、`action`（`{ label, icon, dark }`）、`tools`（Lucide 名称）、`activeTool`、`toolbar`、`zoom`、`colours`（`{ ground, surface, ink, muted, line, accent, accentPale, font }`）、`size`（文字 px，25）、`w`、`h`。
+- 注意事项：这是产品自己的外壳，它的颜色就是影片的颜色；要展示 Figma 本尊，就亮出真实标识，或照当前截图重建 Figma 自己的界面。
 
-## In the reel
+## 样片带里
 
-Every piece's frames in the reel (`--film library-hosts`), and the one command that shows just that piece: its frames in
-one still (run it in a film project; `render --film library-hosts --range a-b` for the piece in motion).
+每一件素材的帧段都在样片带里（`--film library-hosts`），以及只看那一件的命令：它的帧合在一张静帧里（在影片项目里运行；要看动起来的版本用 `render --film library-hosts --range a-b`）。
 
 <!-- library:reel (written by scripts/library-docs.mjs from src/kit/library/catalog/; edit the catalogue, not this table) -->
 
-| Piece | Reel | Frames | Strip of just this piece |
+| 素材 | 样片带 | 帧段 | 只看这一件的帧条 |
 |---|---|---|---|
 | GitHubIssueColumn | `library-hosts` | 0-129 | `node scripts/frames.mjs library --strip GitHubIssueColumn` |
-| GitHubIssueCard (in GitHubIssueColumn) | `library-hosts` | 50-90 | `node scripts/frames.mjs library --strip GitHubIssueCard` |
+| GitHubIssueCard（在 GitHubIssueColumn 里） | `library-hosts` | 50-90 | `node scripts/frames.mjs library --strip GitHubIssueCard` |
 | GitHubPullRequest | `library-hosts` | 130-289 | `node scripts/frames.mjs library --strip GitHubPullRequest` |
 | VSCodeWindow | `library-hosts` | 290-489 | `node scripts/frames.mjs library --strip VSCodeWindow` |
-| VSCodeNotice (in VSCodeWindow) | `library-hosts` | 375-429 | `node scripts/frames.mjs library --strip VSCodeNotice` |
+| VSCodeNotice（在 VSCodeWindow 里） | `library-hosts` | 375-429 | `node scripts/frames.mjs library --strip VSCodeNotice` |
 | CanvasChrome | `library-hosts` | 490-589 | `node scripts/frames.mjs library --strip CanvasChrome` |
-| DotCanvas (in CanvasChrome) | `library-hosts` | 490-589 | `node scripts/frames.mjs library --strip DotCanvas` |
+| DotCanvas（在 CanvasChrome 里） | `library-hosts` | 490-589 | `node scripts/frames.mjs library --strip DotCanvas` |
 
 <!-- /library:reel -->

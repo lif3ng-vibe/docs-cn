@@ -1,216 +1,165 @@
 ---
-title: "Library: grounds"
+title: "素材库：底面"
 ---
 
-# Library: grounds
+# 素材库：底面
 
-**What it is for:** the ground a film's scenes stand on and how it moves, each the ground of a design preset. Reach
-first for `HairlineGrid` (a clean light product), `TechGrid` (night and technical), `PhotoPlate` (only for a picture the
-user gave or the product's own, past the [picture bar](/v2/motion-imagery#house-rules)), `OrbitLines` (quiet statements on cream) and `IsoFloor` (poster fields with blocks). Not here: a ground change
-as a join (`TileFlood`, `PixelStair` in [turns](/v2/library-turns)), a glow (`GlowBars` in [fx](/v2/library-fx)), faint
-gradients or wallpapers. Most grounds here were checked on stills only; their cautions say so. Near neighbours
-elsewhere: `IsoFloor` beside `FloorTilt` (camera), `PlanetRim` beside `PlanetPull` (camera) and `GlowBars` (fx),
-`DotLattice` beside `DotScreen` (fx); see [library.md](/v2/library#near-neighbours-across-categories) and [a ground and a
-look](/v2/library#a-ground-and-a-look).
+**用途**： 影片各场景立足的底面及其运动方式，每一款都是一个设计预设的底面。优先取用 `HairlineGrid`（干净浅色的产品）、`TechGrid`（夜晚与技术感）、`PhotoPlate`（只用于用户给的或产品自己的图片，且过了[图片基准](/v2/motion-imagery#house-rules)）、`OrbitLines`（米色底上的安静陈述）与 `IsoFloor`（带方块的海报色场）。不在本册：作为接场的底面更换（`TileFlood`、`PixelStair` 在 [turns](/v2/library-turns)）、辉光（`GlowBars` 在 [fx](/v2/library-fx)）、淡渐变与壁纸。本册多数底面只在静帧上检验过；各自的注意事项有注明。别处的近邻：`IsoFloor` 与 `FloorTilt`（camera）、`PlanetRim` 与 `PlanetPull`（camera）及 `GlowBars`（fx）、`DotLattice` 与 `DotScreen`（fx）相邻；见 [library.md](/v2/library#near-neighbours-across-categories) 与 [底面与外观](/v2/library#a-ground-and-a-look)。
 
-Designed backgrounds and how they move: a flat ground that changes by an object, a grid or a pattern that breathes, a
-ground built from the film's own material. Never a faint gradient or a drifting wallpaper. Each piece lives in
-`src/kit/library/grounds/` (one file a piece, named after it), with its catalogue entry in
-`src/kit/library/catalog/ground.ts` (`category: 'ground'`) and one segment in the `library-grounds` reel
-(`src/films/library/ReelGrounds.tsx`); `frames.mjs library --category ground` lists them. Add one by the checklist in
-[library.md](/v2/library#how-to-add-a-piece); the two tables below are written from the catalogue.
+经过设计的背景及其运动方式：随物件变化的平坦底面、会呼吸的网格或图案、用影片自己的材料搭出的底面。绝不是淡渐变，也绝不是漂移的壁纸。每件素材住在 `src/kit/library/grounds/`（一件一文件，以它命名），目录条目在 `src/kit/library/catalog/ground.ts`（`category: 'ground'`），并在 `library-grounds` 样片带里占一个 segment（`src/films/library/ReelGrounds.tsx`）；`frames.mjs library --category ground` 会列出它们。新增素材按 [library.md](/v2/library#how-to-add-a-piece) 的清单来；下面两张表由目录生成。
 
-## At a glance
+## 一览
 
 <!-- library:pieces (written by scripts/library-docs.mjs from src/kit/library/catalog/; edit the catalogue, not this table) -->
 
-| Piece | Does | About | Looks like | Reach for it for |
+| 素材 | 用途 | 时长 | 外观 | 何时用它 |
 |---|---|---|---|---|
-| [HairlineGrid](#hairlinegrid#hairlinegrid) | build, idle | 40 f | a white canvas ruled by 1 px hairlines that grow out of the centre crossing, tiny marks at the crossings, accent blocks hopping cell to cell by cuts | a clean product or developer brand whose one accent is a tool mark; paper grid for a serif look, graph grid under loud type |
-| [TechGrid](#techgrid#techgrid) | build, idle | 48 f | black with dashed rules drawn from the centre, square ticks at the crossings (a few in one signal colour) and a thin ring that draws itself round the subject | a technical or event film at night: a word, a photo or a card framed by the drafting table |
-| [DotLattice](#dotlattice#dotlattice) | build, idle | 30 f | a fine lattice of ring, round or square dots on black, filled in a wave from a point, lit from inside by slow pools, with a soft rounded clearing for the type, the dots shrinking toward it | a screen-material film (LED, pixels): the ground under a line or a page, or the first beat built from dots |
-| [HalftoneField](#halftonefield#halftonefield) | idle, emphasis | 46 f | a light field of round halftone dots in one flat ink with black clusters; on each swap the clusters change and the ink eases to the next one | behind a held line while the thing beside it changes in held steps (the field takes the colour of each) |
-| [PlanetRim](#planetrim#planetrim) | enter, exit | 30 f | on black, a dark planet rises from the foot: a thin peach rim, a burnt band inside, warm light just above the rim; it sinks on an ease-in | under a product name or a claim on a black film, once (the opening title or the end card) |
-| [OrbitLines](#orbitlines#orbitlines) | enter, idle | 22 f | on a warm flat ground two hairline circles larger than the frame start as one, part, turn as a pair and keep turning slowly | under quiet statements on cream, so an empty ground never stands still |
-| [CobaltArcs](#cobaltarcs#cobaltarcs) | idle | 60 f | one flat saturated blue with quiet concentric hairline arcs round a point under the frame, widening slowly outward | a brand-colour ground for glass cards and notices |
-| [PhotoPlate](#photoplate#photoplate) | idle, emphasis | 60 f | a full-bleed photograph pushing in slowly, thin white outline shapes drawing onto it, a re-grade that eases in on an event | a photograph the user gave, or a product picture, as the world: under glass interface, under words on a calm band, with outlines that frame the subject |
-| [CuttingMat](#cuttingmat#cuttingmat) | idle | 60 f | a tabletop from above: a slate cutting mat with its grid, a strip of desk, window-blind shadows across it, tracking slowly | a collage or paper look: tiles, stickers and cards laid on a real-looking table |
-| [GhostWord](#ghostword#ghostword) | idle | 30 f | a flat light ground with one giant word a few percent lighter than it, cropped by the frame and drifting sideways | the home ground of a long film whose brand word is the texture under small type |
-| [FourUp](#fourup#fourup) | loop | 120 f | the frame split into four panels, each playing its own scene on its own loop length and phase, so the four never cut together | a showreel tile or a social loop that shows a body of work at once |
-| [IsoFloor](#isofloor#isofloor) | build | 24 f | a flat poster field ruled a shade darker that tilts from facing the lens into an isometric floor, with tiles lying on it or raised into blocks | a section of a poster-colour film where blocks, slabs and tags stand on the ground |
+| [HairlineGrid](#hairlinegrid#hairlinegrid) | build, idle | 40 f | 一块白色画布，1 px 细线从中心交叉点长出，交叉点上有微小标记，强调色方块随剪辑逐格跳跃 | 干净的产品或开发者品牌，唯一强调色是一件工具标记；衬线外观下用纸纹网格，巨字下用坐标网格 |
+| [TechGrid](#techgrid#techgrid) | build, idle | 48 f | 黑底，虚线从中心画出，交叉点上是方形刻度（几处用同一信号色），还有一枚绕主体自绘的细环 | 夜晚的技术感或活动影片：一个词、一张照片或一张卡被制图台框住 |
+| [DotLattice](#dotlattice#dotlattice) | build, idle | 30 f | 黑底上环形、圆形或方形圆点的细密点阵，从一点成波填满，内部被缓慢移动的光斑点亮，为文字留出一块柔圆空地，圆点朝它缩小 | 屏幕材料的影片（LED、像素）：一行字或一页纸下的底面，或用圆点搭出的第一个节拍 |
+| [HalftoneField](#halftonefield#halftonefield) | idle, emphasis | 46 f | 浅色场，单一平涂墨色的圆形半调网点，带黑色簇团；每次更换时簇团改变，墨色缓变到下一种 | 垫在一行驻留的字下面，旁边之物按驻留的节拍变化（色场取每一步的颜色） |
+| [PlanetRim](#planetrim#planetrim) | enter, exit | 30 f | 黑底上，一颗深色行星自画面下缘升起：一线细桃色边弧、内侧一道焦痕色带、边弧上方一点暖光；按 ease-in 沉下 | 黑色影片里垫在产品名或一句主张之下，只用一次（片头字幕或片尾卡） |
+| [OrbitLines](#orbitlines#orbitlines) | enter, idle | 22 f | 暖色平涂底上，两枚大于画幅的细线圆先合为一体，再分开，成对旋转并持续缓慢转动 | 米色底上垫在安静陈述之下，让空底面从不静止 |
+| [CobaltArcs](#cobaltarcs#cobaltarcs) | idle | 60 f | 一块平涂饱和蓝，画幅下方一点周围有安静的同心细线弧，缓慢向外扩宽 | 玻璃卡片与通知的品牌色底面 |
+| [PhotoPlate](#photoplate#photoplate) | idle, emphasis | 60 f | 一张满幅出血的照片缓慢推近，细白轮廓形状在其上绘出，一次随事件缓入的重新调色 | 用户给的或产品自己的照片作为世界：玻璃界面之下，平静色带上的文字之下，轮廓线框住主体 |
+| [CuttingMat](#cuttingmat#cuttingmat) | idle | 60 f | 俯视的桌面：带网格的板岩色裁切垫、一条桌沿、横过两者的百叶窗阴影，缓慢推移 | 拼贴或纸感外观：瓦片、贴纸与卡片摆在一张看起来真实的桌上 |
+| [GhostWord](#ghostword#ghostword) | idle | 30 f | 浅色平涂底面，一个比底面浅几个百分点的巨字，被画幅裁切并横向漂移 | 长片的常驻底面，品牌词成为小字之下的纹理 |
+| [FourUp](#fourup#fourup) | loop | 120 f | 画幅分成四块面板，各自按自己的循环长度与相位播放自己的场景，四者永不同时切换 | 作品集 tile 或社交循环画面，一眼看尽一批作品 |
+| [IsoFloor](#isofloor#isofloor) | build | 24 f | 平涂海报色场，画深一档的网格，从正对镜头倾斜成等距地板，瓦片躺在上面或隆起成方块 | 海报色影片里方块、板材与标签立在底面上的一段 |
 
 <!-- /library:pieces -->
 
-## The grounds
+## 各个底面
 
-Every ground is a full-frame layer: put it first in the scene, the content above it. Sizes come from the frame
-(`useVideoConfig`), so each works in a vertical film too. `at` is the frame its build starts (`-1` on the line grids
-shows it whole from frame 0).
+每个底面都是一层满幅图层：放在场景最前，内容置于其上。尺寸来自画幅（`useVideoConfig`），因此竖幅影片同样可用。`at` 是搭建开始的帧（线网格上的 `-1` 表示从第 0 帧起整幅呈现）。
 
 ### HairlineGrid
 
-A white canvas ruled by 1 px hairlines that grow out of the centre crossing (centre lines first, each next line 2 f
-later, 16 f each), with tiny marks at the crossings (`diamond`, `dot`, `cross`, `none`). `blocks` accent squares fill
-single cells and hop to a neighbouring cell every `step` frames (6), each on its own beat, keeping out of the `clear`
-box round the centre where the type sits. `cell` 0.13 of the height is a layout grid, 0.028-0.031 graph or paper grid;
-`dash` (px at 1080) dashes the lines; `drift` slides the canvas like a camera over it.
+一块白色画布，1 px 细线从中心交叉点长出（先画中线，其后每条晚 2 f，各 16 f），交叉点上有微小标记（`diamond`、`dot`、`cross`、`none`）。`blocks` 个强调色方块填进单个格子，每 `step` 帧（6）跳到相邻格子，各踩各的节拍，避开中心附近文字所在的 `clear` 框。`cell` 取画幅高 0.13 是版式网格，0.028-0.031 是坐标或纸纹网格；`dash`（1080 下的 px）让线变虚线；`drift` 让画布像镜头掠过般滑动。
 
 ```tsx
 <HairlineGrid at={T.open} blocks={5} accent={ACCENT} clear={[2, 1]} />
 ```
 
-Caution: the lines stay about 10 % off the ground; one accent, used as a mark.
+注意事项：线条与底面保持约 10 % 的色差；只用一种强调色，当作标记用。
 
 ### TechGrid
 
-Black (#050506) with dashed 6/6 rules on cells 0.22 of the height, drawn out of the centre, 3 px square ticks at the
-crossings (one in `signalEvery` in the `signal` colour) and an optional `ring` (1 px, radius 0.45 of the height) that
-draws to `sweep` degrees over 30 f. Frame a word, a corner-ticked photo or a terminal card on it.
+黑底（#050506），格子取画幅高 0.22，虚线规则线 6/6 从中心画出，交叉点上是 3 px 方形刻度（每 `signalEvery` 处有一个用 `signal` 色），可选 `ring`（1 px，半径为画幅高 0.45）在 30 f 内画到 `sweep` 度。在它上面框住一个词、一张角上有刻度的照片或一张终端卡。
 
 ```tsx
 <TechGrid at={0} color="#4A4E57" tick="#F0F0F0" ring={{ at: 18, r: 0.42, sweep: 300, color: '#E3A04E' }} />
 ```
 
-Caution: one signal colour, under 3 % of the frame; labels beside it tiny and in sentence case.
+注意事项：只用一种信号色，占画幅不到 3 %；旁边标签要小，用句首大写。
 
 ### DotLattice
 
-A dot screen as a ground: ring, round or square dots 12 px apart at 1080 (`pitch` 0.011), 0.6 of the pitch, unlit at
-9 % of `color`; `pools` lit areas (0.35 of the height) lift the dots to `lit` and wander slowly; `fill` brings the
-dots in as a wave from a point (the front crosses in `dur` 24 f, each dot pops in 4 f); `hole` clears a rounded
-clearing at the centre for the line (shares of the frame, opens in 10 f): no dots inside it, and past its edge the dots
-grow back to full size over 0.7 of its half size, so the line sits in the lattice, never on a black box.
+点阵屏当作底面：环形、圆形或方形圆点在 1080 下相距 12 px（`pitch` 0.011），直径为间距的 0.6，未点亮时是 `color` 的 9 %；`pools` 个点亮区域（0.35 个画幅高）把圆点提到 `lit` 并缓慢游移；`fill` 让圆点从一点成波涌入（波前在 `dur` 24 f 内穿过，每颗圆点 4 f 内弹出）；`hole` 在中心为那行字清出一块圆角空地（以画幅比例给出，10 f 内张开）：其中没有圆点，越过边缘圆点在 0.7 倍半尺寸的距离内长回全尺寸，让那行字坐在点阵里，绝不坐在黑盒上。
 
 ```tsx
 <DotLattice color="#FFB25C" shape="round" base={0.26} lit={0.65} fill={{ at: 0, dur: 24 }} hole={{ at: 30, w: 0.4, h: 0.17 }} />
 ```
 
-Caution: the light is in the dots, never a haze over them.
+注意事项：光在圆点里，绝不在其上罩一层雾。
 
 ### HalftoneField
 
-A light grey field (#E6E6E6) of round halftone dots 27 px apart at 1080, sized by a soft tone, in the ink of the
-current palette (one flat ink by default; two or three run from top left to bottom right), with black clusters on about
-`coverage` of the field. On each frame in `swaps` a new set of clusters cuts in and the ink eases to the next palette
-over `blend` frames (6); swaps held 12 f or more carry a held line while the thing beside it changes.
+浅灰色场（#E6E6E6），圆形半调网点在 1080 下相距 27 px，大小由柔和色调给出，用当前色板的墨色（默认一种平涂墨色；两三种时从左上走向右下），场内约 `coverage` 面积上有黑色簇团。`swaps` 列出的每一帧，一组新簇团切入，墨色在 `blend` 帧（6）内缓变到下一套色板；驻留 12 f 以上的更换能撑住一行驻留的字，让旁边之物在其中变化。
 
 ```tsx
 <HalftoneField swaps={[24, 40, 56, 72]} />
 ```
 
-Caution: the line sits on a plain backing box, never on the dots; inks of one lightness, swaps 12 f or more apart (faster
-swaps, or a light ink after a dark one, strobe).
+注意事项：那行字坐在一块素净的背板上，绝不坐在网点上；各墨色明度相近，更换间隔 12 f 以上（更快的更换，或深墨后接浅墨，会频闪）。
 
 ### PlanetRim
 
-On black, a dark planet (radius 1.1 of the height) rises from the foot: its rim top reaches 60 % of the travel in 4 f,
-75 % at 12 f, 85 % at 18 f and rests at 30 f (`top` 0.80 under a statement, 0.62 under an end card); a warm haze
-above the rim, fading out about 0.2 of the height up, builds from 4 f over 20 f; `radius` 2.4 gives the gentler arc
-of an opening title; a burnt band peaks 0.11 of the height inside the rim; `sinkAt` sends it
-down in 11 f (ease-in). `fromX` raises it from a corner.
+黑底上，一颗深色行星（半径为画幅高的 1.1 倍）自画面下缘升起：边弧顶端 4 f 内走完行程的 60 %，12 f 到 75 %，18 f 到 85 %，30 f 落定（陈述之下 `top` 0.80，片尾卡之下 0.62）；边弧上方一道暖雾，向上约 0.2 个画幅高处淡出，从 4 f 起在 20 f 内成形；`radius` 2.4 给出片头字幕更平缓的弧；焦痕色带在边弧内侧峰值处达画幅高的 0.11；`sinkAt` 让它在 11 f 内沉下（ease-in）。`fromX` 让它从一个角落升起。
 
 ```tsx
 <PlanetRim at={6} top={0.62} sinkAt={84} />
 ```
 
-Caution: one planet a film, under the name or the claim; never a glow on its own.
+注意事项：一部影片一颗行星，垫在名字或主张之下；绝不单独当辉光用。
 
 ### OrbitLines
 
-Two 1 px circles (#D9D7D2 on cream, radius 0.32 of the width) fade in as one over 2 f, part vertically to 0.7 of the
-height apart in 7 f (expo out), turn as a pair 60 degrees over 11 f (expo out) and keep turning 0.15 degree a frame. The ground under quiet statements on cream.
+两枚 1 px 圆（米色上是 #D9D7D2，半径为画幅宽的 0.32）在 2 f 内作为一体淡入，7 f 内（expo out）纵向分开到相距画幅高的 0.7，11 f 内（expo out）成对旋转 60 度，然后每帧继续转 0.15 度。米色上安静陈述的底面。
 
 ```tsx
 <OrbitLines at={2} color="#BEB9AE" count={3} />
 ```
 
-Caution: faint and mostly off-frame; the line of type is the subject.
+注意事项：极淡且多半在画外；文字那一行才是主体。
 
 ### CobaltArcs
 
-One flat saturated blue (#2140D9) with concentric hairline arcs (2 px white at 22 %, 0.12 of the height apart) round a
-point 0.25 of the height under the foot, widening 0.0016 of the height a frame; on `at` they draw out from the centre
-over about 20 f. Glass cards on it: white at 14 %, a 1 px white rim at 25 %, `softShadow(5, ground)`.
+一块平涂饱和蓝（#2140D9），画幅下缘下方 0.25 个画幅高的一点周围有同心细线弧（22 % 白的 2 px，相距 0.12 个画幅高），每帧扩宽 0.0016 个画幅高；在 `at` 上它们从中心向外画出，约 20 f。其上的玻璃卡片：14 % 白、25 % 白的 1 px 边缘、`softShadow(5, ground)`。
 
 ```tsx
 <CobaltArcs at={0} />
 ```
 
-Caution: keep the blue flat; no lighter centre, no glow at the foot.
+注意事项：蓝色保持平涂；中心不要更亮，下缘不要辉光。
 
 ### PhotoPlate
 
-A full-bleed photograph pushing in (scale 1.04, +0.006 a second), graded by `grade` (one CSS filter for every picture
-of the film). `shapes` draw 1.5 px white outlines onto it in 14 f each (a rectangle beside a circle, a pill, a ring:
-shares of the frame); `tint` multiplies a colour over it from `tint.at` to `tint.until` (a state: an error, a
-warning), easing in and out over `tint.fade` frames (10, never under 8) at `amount` 0.45, so the light never jumps. The ground for glass panels (Frost) and editorial words (Gallery), with the same
-picture rule: never a stock photograph as wallpaper, and words over it sit on a calm band, never on a plate.
+一张满幅出血的照片推近（scale 1.04，每秒 +0.006），由 `grade` 调色（影片每张图片共用一个 CSS filter）。`shapes` 在其上绘出 1.5 px 白色轮廓，各 14 f（一个矩形旁边一个圆、一枚胶囊、一环：以画幅比例给出）；`tint` 从 `tint.at` 到 `tint.until` 在其上叠乘一种颜色（一种状态：错误、警告），在 `tint.fade` 帧（10，绝不低于 8）内缓入缓出，`amount` 取 0.45，让光线从不跳变。玻璃面板（Frost）与编辑感文字（Gallery）的底面，遵守同一条图片规则：库存照片绝不当作壁纸，其上的文字坐在一条平静色带上，绝不坐在底板上。
 
 ```tsx
 <PhotoPlate src={photo} at={0} shapes={[{ kind: 'rect', x: 0.43, y: 0.5, w: 0.13, h: 0.3, at: 10 }, { kind: 'circle', x: 0.57, y: 0.5, w: 0.15, h: 0.27, at: 16 }]} tint={{ at: 54, until: 78, color: '#C8321E', amount: 0.5, fade: 10 }} />
 ```
 
-Caution: a re-grade needs a reason on screen; the outlines frame the subject, never a word.
+注意事项：重新调色需要画面上的理由；轮廓线框住主体，绝不框一个词。
 
 ### CuttingMat
 
-A slate cutting mat seen from above (grid every 3.7 % of the height, every fifth line stronger, a 45-degree guide),
-turned 3 degrees, a strip of warm desk at one edge, window-blind shadows across both (bands 8 % of the height at
-`blinds` 0.32, edges soft), the whole table tracking 0.6 % of the height a second. Lay tiles, stickers and cards on it
-with a short contact shadow from the same window.
+俯视的板岩色裁切垫（网格每 3.7 % 画幅高一道，每第五条更粗，一道 45 度辅助线），转过 3 度，一边留一条暖色桌沿，百叶窗阴影横过垫子与桌沿（`blinds` 0.32，条带宽 8 % 画幅高，边缘柔和），整张桌面每秒推移 0.6 % 画幅高。把瓦片、贴纸与卡片摆在上面，配上同一扇窗投下的短接触阴影。
 
 ```tsx
 <CuttingMat />
 ```
 
-Caution: keep words off the shadow bands.
+注意事项：文字不要落在阴影条带上。
 
 ### GhostWord
 
-A flat light ground with one giant word (`size` 1.15 of the height, the serif italic by default) a few percent lighter
-than the ground, cropped by the frame, drifting 0.5 px a frame, softened by 2 px. The home ground of a long film with
-small type in front.
+浅色平涂底面，一个巨字（`size` 为画幅高的 1.15 倍，默认衬线斜体）比底面浅几个百分点，被画幅裁切，每帧漂移 0.5 px，柔化 2 px。长片的常驻底面，前面摆小字。
 
 ```tsx
 <GhostWord text="harbour" at={0} />
 ```
 
-Caution: if the ghost can be read before the line in front, it is too strong.
+注意事项：如果幽灵字比前面那行字还先被读出来，就是太重了。
 
 ### FourUp
 
-Four half-size panels, each a full-frame scene of yours, on its own loop length (`loops`, 90-150 f) and phase
-(`phases`), butted (`gutter` 0) or with 4 px gutters and 8 px corners. The offsets keep the four from ever cutting
-together.
+四块半尺寸面板，各放一个你自己的满幅场景，各按自己的循环长度（`loops`，90-150 f）与相位（`phases`），可以紧贴（`gutter` 0）或留 4 px 沟槽与 8 px 圆角。这些偏移让四块面板永不同帧切换。
 
 ```tsx
 <FourUp loops={[96, 120, 84, 108]} phases={[0, 31, 57, 14]} panels={[<PanelA key="a" />, <PanelB key="b" />, <PanelC key="c" />, <PanelD key="d" />]} />
 ```
 
-Caution: one panel carries the words; spread the phases so no two cuts fall within 6 f.
+注意事项：一块面板承载文字；把相位铺开，任何两处切换不落在 6 f 之内。
 
 ### IsoFloor
 
-A flat poster field ruled by a grid 12 % darker (cells 1/6 of the height) that tilts into an isometric floor (55
-degrees back, -22 round, scale 1 to 0.9) over 12 f in-out (about 60 % of it in the middle 4 f), through a long lens so
-it reads nearly orthographic; `flatAt` tilts it
-back; `tiles` lie on it (cells from the centre crossing; `lift` in cells raises one into a block with sides a shade darker),
-`pan` slides it; drawn as a projected SVG, so it renders fast.
+平涂海报色场，网格深 12 %（格子为画幅高的 1/6），12 f 内 in-out 倾斜成等距地板（后仰 55 度，环转 -22 度，scale 1 到 0.9；中间 4 f 走完约 60 %），隔一枚长焦镜头看，近乎正交；`flatAt` 把它倾回来；`tiles` 躺在地板上（格子从中心交叉点数起；格子里的 `lift` 把一块隆起成方块，侧面深一档），`pan` 平移它；以投影 SVG 绘制，渲染很快。
 
 ```tsx
 <IsoFloor at={14} field="#FF6B1A" tiles={[{ x: -2, y: -2, color: '#0B0B0C' }, { x: 0, y: -2, color: '#FFFFFF', lift: 0.8 }, { x: 1, y: 0, w: 2, color: '#0B0B0C' }]} />
 ```
 
-Caution: change the field by a cut or a flood, never a fade; depth from the faces of what stands on it, no shadows.
+注意事项：色场经剪辑或满铺改变，绝不淡变；纵深来自其上之物的各个面，不要阴影。
 
-## In the reel
+## 样片带里
 
-Every piece's frames in the reel (`--film library-grounds`), and the one command that shows just that piece: its frames
-in one still (run it in a film project; `render --film library-grounds --range a-b` for the piece in motion).
+每一件素材的帧段都在样片带里（`--film library-grounds`），以及只看那一件的命令：它的帧合在一张静帧里（在影片项目里运行；要看动起来的版本用 `render --film library-grounds --range a-b`）。
 
 <!-- library:reel (written by scripts/library-docs.mjs from src/kit/library/catalog/; edit the catalogue, not this table) -->
 
-| Piece | Reel | Frames | Strip of just this piece |
+| 素材 | 样片带 | 帧段 | 只看这一件的帧条 |
 |---|---|---|---|
 | HairlineGrid | `library-grounds` | 0-95 | `node scripts/frames.mjs library --strip HairlineGrid` |
 | TechGrid | `library-grounds` | 96-191 | `node scripts/frames.mjs library --strip TechGrid` |
