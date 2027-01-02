@@ -337,5 +337,28 @@
     ],
     "skipped": [],
     "firstPrompt": "你是本仓库（docs-cn hub）的文档站增量同步执行器。先读 .claude/skills/publishing-docs-cn/SKILL.md 的「CI 模式」节与目标站点项目内构建配方（README/SKILL），再读仓库根 sync-changes.json（检查脚本已算好的变更清单）。 任务参数： - 站点 slug：ai-coding-dictionary（项目目录 ./ai-coding-dictionary-docs-cn/；分支 translate/ai…"
+  },
+  {
+    "workflow": "translate",
+    "issue": "51",
+    "runId": "53250133454",
+    "phase": "run",
+    "archivedAt": "2027-01-02T04:58:37.468Z",
+    "sessionCount": 1,
+    "sid": [
+      "771727b5-e145-4de9-ab18-d34fa0c6c2b1"
+    ],
+    "sessions": [
+      {
+        "projectKey": "-home-runner-work-docs-cn-docs-cn",
+        "file": "771727b5-e145-4de9-ab18-d34fa0c6c2b1.jsonl",
+        "bytes": 5302189,
+        "kind": "main",
+        "mtimeMs": 1798865917376.8699,
+        "firstPrompt": "你是本仓库（docs-cn hub）的文档站汉化执行器。先读 .claude/skills/publishing-docs-cn/SKILL.md 与 .claude/skills/translate-docs-site/SKILL.md，按 publishing-docs-cn 的「CI 模式」执行阶段 A+B+C：翻译 → 带 base 构建演练 → 五处同步入 hub。不要创建 PR，不要 push master，不要动 docs-compare；PR 由 workfl…"
+      }
+    ],
+    "skipped": [],
+    "firstPrompt": "你是本仓库（docs-cn hub）的文档站汉化执行器。先读 .claude/skills/publishing-docs-cn/SKILL.md 与 .claude/skills/translate-docs-site/SKILL.md，按 publishing-docs-cn 的「CI 模式」执行阶段 A+B+C：翻译 → 带 base 构建演练 → 五处同步入 hub。不要创建 PR，不要 push master，不要动 docs-compare；PR 由 workfl…"
   }
 ]
