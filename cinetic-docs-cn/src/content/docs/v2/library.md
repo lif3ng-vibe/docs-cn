@@ -1,42 +1,30 @@
 ---
-title: "The motion library: the default vocabulary"
+title: "动效素材库：默认词汇表"
 ---
 
-# The motion library: the default vocabulary
+# 动效素材库：默认词汇表
 
-The library is a set of finished animations, measured and built to the bar, that a film takes whole and adapts: type
-moves, turns, finishing effects, camera moves, product UI, host screens, objects, grounds and design presets. Pick from
-it first; hand-build a move only for what it
-lacks, and then build it to the same standard (the motion references in `motion/*.md` have the recipes).
+素材库（library）是一组成型的动画，按基准逐帧测量、逐帧构建，影片整体取用并就地改编：文字动作、转场、收尾特效、摄影机运动、产品 UI、宿主界面、物件、底面与设计预设。先从库里挑；只有库缺的才手搓一个动作，并按同一标准搓（`motion/*.md` 里的动效参考手册有配方）。
 
-## The categories
+## 类别划分
 
-Each category has its own folder of `src/kit/library/` (one file a piece, named after it), its own catalogue file
-`src/kit/library/catalog/<category>.ts` (one entry a piece: what it does, what it acts on, its mood, its length, where
-its reel plays it; `catalog/index.ts` merges them), its own reel (`src/films/library/Reel<Name>.tsx`, a list of
-segments) and its own section file with every piece's props, numbers and cautions. So a category's pieces are added
-without touching another category's files.
+每个类别在 `src/kit/library/` 下有自己的文件夹（一类一文件，以类别命名）、自己的目录文件 `src/kit/library/catalog/<category>.ts`（一件一条：它做什么、作用于什么、气质、时长、它在哪条样片带里播放；`catalog/index.ts` 负责合并）、自己的样片带（`src/films/library/Reel<Name>.tsx`，一段 segment 列表），以及自己的分册文档，写有每件素材的 props、关键数字与注意事项。这样，新增一件素材不会碰到别的类别的文件。
 
-| Category | Folder, catalogue, reel | What is in it | Reference |
+| 类别 | 文件夹、目录、样片带 | 收录内容 | 参考手册 |
 |---|---|---|---|
-| `type` | `type/`, `catalog/type.ts`, `library-type` | words performed as events: rolls, tracking, words made of tiles or dots, a dive into a letter, words that bounce, stack or sweep, a line typed into a host, clean exits | [library-type.md](/v2/library-type) |
-| `turn` | `turns/`, `catalog/turn.ts`, `library-turns` | joins that carry a real object or picture through the cut and cover the whole frame: a dot reveal, a block burst, a grow iris, a dive into a card, a whip, a shove, a shape match, a glitch cut, a window opening out of its button | [library-turns.md](/v2/library-turns) |
-| `fx` | `fx/`, `catalog/fx.ts`, `library-fx` | finishing layers: a light sweep, bloom on a light source, tracking marks, a dot screen, a channel split on a landing, a morphing box | [library-fx.md](/v2/library-fx) |
-| `camera` | `camera/`, `catalog/camera.ts`, `library-camera` | camera moves as pieces: pushes, pans, dives, parallax, focus pulls | [library-camera.md](/v2/library-camera) |
-| `ui` | `ui/`, `catalog/ui.ts`, `library-ui` | interface pieces designed like a shipped product (notices that pile up, a card fan, a row that opens, a palette that travels to one row, a board drag, a task run, a prompt answered, a chat, a settings card, a crafted pointer) and the design bar every UI in a film meets | [library-ui.md](/v2/library-ui) |
-| `host` | `hosts/`, `catalog/host.ts`, `library-hosts` | faithful rebuilds of the third-party screens films show most (a GitHub pull request, a GitHub Projects column, a VS Code window in both themes) and a design-canvas app chrome | [library-hosts.md](/v2/library-hosts) |
-| `object` | `objects/`, `catalog/object.ts`, `library-objects` | objects and logos: shapes, icons, pictures and marks that move or are built | [library-objects.md](/v2/library-objects) |
-| `ground` | `grounds/`, `catalog/ground.ts`, `library-grounds` | designed backgrounds and how they move | [library-grounds.md](/v2/library-grounds) |
-| `design` | `designs/`, `catalog/design.ts`, `library-designs` | design presets: named looks as typed tokens (palette, grounds, type scale and weights, radii, shadow, stroke, texture) a film spreads into its tokens, each shown on a `DesignSwatch` | [library-designs.md](/v2/library-designs) |
+| `type` | `type/`、`catalog/type.ts`、`library-type` | 把文字当事件来演：翻滚、字距推进、用瓦片或点阵拼字、一头扎进字母、弹跳／堆叠／横扫的文字、在宿主界面里敲出的一行字、干净的退场 | [library-type.md](/v2/library-type) |
+| `turn` | `turns/`、`catalog/turn.ts`、`library-turns` | 让真实物件或画面穿过剪辑点并盖满全帧的接场：圆点显现、方块迸发、扩张光圈、扎进卡片、甩镜、推移、形状匹配、故障剪辑、从按钮里长出的窗口 | [library-turns.md](/v2/library-turns) |
+| `fx` | `fx/`、`catalog/fx.ts`、`library-fx` | 收尾图层：扫光、光源上的辉光、跟踪标记、点阵屏、落定时的通道分离、形变方框 | [library-fx.md](/v2/library-fx) |
+| `camera` | `camera/`、`catalog/camera.ts`、`library-camera` | 当作素材件的摄影机运动：推近、横移、俯冲、视差、焦点转换 | [library-camera.md](/v2/library-camera) |
+| `ui` | `ui/`、`catalog/ui.ts`、`library-ui` | 按上线产品标准设计的界面素材件（层层堆起的通知、卡片扇形、展开的行、漂移到某一行的色板、看板拖拽、任务执行、被回答的提示框、聊天、设置卡片、精心制作的指针），以及每段影片 UI 都要达到的设计基准 | [library-ui.md](/v2/library-ui) |
+| `host` | `hosts/`、`catalog/host.ts`、`library-hosts` | 对影片最常出现的第三方界面的忠实重建（GitHub pull request、GitHub Projects 列、双主题的 VS Code 窗口），以及设计画布应用的外壳 | [library-hosts.md](/v2/library-hosts) |
+| `object` | `objects/`、`catalog/object.ts`、`library-objects` | 物件与标志：会动或被搭建起来的形状、图标、图片与标识 | [library-objects.md](/v2/library-objects) |
+| `ground` | `grounds/`、`catalog/ground.ts`、`library-grounds` | 经过设计的背景，以及它们如何运动 | [library-grounds.md](/v2/library-grounds) |
+| `design` | `designs/`、`catalog/design.ts`、`library-designs` | 设计预设：以类型化 token 记录的命名外观（色板、底面、字号层级与字重、圆角、阴影、描边、纹理），影片将其铺进自己的 token，每一款都在 `DesignSwatch` 上展示 | [library-designs.md](/v2/library-designs) |
 
-## Find a piece
+## 找一件素材
 
-`node scripts/frames.mjs library` lists the pieces as a table (name, category, purpose, length, what it looks like).
-Filter by `--category` (the first column above), `--purpose` (`enter`, `exit`, `join`, `emphasis`, `idle`, `loop`,
-`build`), `--subject` (what it acts on: `line`, `word`, `letter`, `number`, `card`, `list`, `window`, `phone`, `photo`,
-`frame`, `icon`, `logo`, `button`, `pointer`, `control`, `page`, `code`, `canvas`, `shape`, `scene`, `layer`, `mark`,
-`device`, `pattern`, `texture`, `palette`, `type`) and `--mood` (`calm`, `bold`, `playful`, `technical`, `editorial`); a
-filter takes several values joined by commas, `--json` prints the entries.
+`node scripts/frames.mjs library` 以表格列出所有素材件（名称、类别、用途、时长、外观）。可按 `--category`（上表第一列）、`--purpose`（`enter`、`exit`、`join`、`emphasis`、`idle`、`loop`、`build`）、`--subject`（作用于什么：`line`、`word`、`letter`、`number`、`card`、`list`、`window`、`phone`、`photo`、`frame`、`icon`、`logo`、`button`、`pointer`、`control`、`page`、`code`、`canvas`、`shape`、`scene`、`layer`、`mark`、`device`、`pattern`、`texture`、`palette`、`type`）与 `--mood`（`calm`、`bold`、`playful`、`technical`、`editorial`）过滤；一个过滤器可接多个以逗号连接的值，`--json` 则打印条目。
 
 ```
 node scripts/frames.mjs library --category turn --mood calm       # a quiet join
@@ -44,284 +32,222 @@ node scripts/frames.mjs library --subject card --purpose enter    # a card that 
 node scripts/frames.mjs library --category type --purpose exit    # a line that leaves cleanly
 ```
 
-`library --show DiveInto` prints one piece in full: when to reach for it, its caution, its import line, its props
-(required and optional, read from the types, so a prop name is never a guess), its file, its section and its reel
-frames. `library --strip DiveInto` renders its frames from its reel as one still (16 frames). To look at several
-pieces, one job is cheaper than many: `sheet --film library-<category> --frames a,b,c,...` with frames from each piece's
-reel range (`library --show` prints it) renders them all in one still, where every `--strip` is a job of its own.
+`library --show DiveInto` 完整打印一件素材：什么时候用它、注意事项、import 行、props（必选与可选，从类型读取，prop 名从不靠猜）、它的文件、所在分册与样片带帧段。`library --strip DiveInto` 从样片带渲染它的帧，合成一张静帧（16 帧）。要同时看几件素材，一个任务比多个便宜：用各素材样片带帧段里的帧号执行 `sheet --film library-<category> --frames a,b,c,...`（`library --show` 会打印帧段），即可在一张静帧里全部渲染；每个 `--strip` 都是一个独立任务。
 
-## How to use it
+## 怎么用它
 
-1. **See it first.** `library --strip <Name>` for one piece; each category's reel plays every piece with its name:
-   `node scripts/frames.mjs render --film library-turns` (also `library-type`, `library-fx`, `library-camera`,
-   `library-ui`, `library-hosts`, `library-objects`, `library-grounds`, `library-designs`), or `sheet --film library-ui` for a quick look. A project made by `new-film.mjs` has the reels
-   registered.
-2. **Pick by the story; the library is the default.** In `BEATS.md`'s Devices block, name the library piece behind each
-   join, each type move and each UI action (`- join 3: DiveInto into the rota card (carry the subject)`), or write why
-   none fits (`- join 5: hand-built, the receipt tears along its own perforation`). A piece earns its place by what the
-   story needs at that moment, never because it is in the reel. `frames.mjs check` prints how many catalogued pieces
-   the film's source imports and how often each is placed, a LOOK line when it imports none and one when a type or turn
-   piece is placed more than twice.
-3. **Adapt, do not paste.** Every piece is deterministic by frame and takes its content, colours, sizes and timing as
-   props: give it this film's real content (names, data, the product's own surfaces), its palette and its type voice,
-   and set its frames from the film's timeline `T`. Turns and UI pieces also take `speed`.
-4. **Vary what recurs.** One turn of a kind in a film; a move appears at most twice, and differently the second time
-   ([devices](/v2/film-grammar#devices)).
-5. **Check it in place.** A library piece in a film is judged like anything else: strips of its frames, the join test
-   ([film-grammar.md](/v2/film-grammar#the-join-test)), the polish loop ([taste.md](/v2/taste#5-the-polish-loop)).
+1. **先看它动**。 单件素材用 `library --strip <Name>`；每个类别的样片带会带着名字播放每一件：
+   `node scripts/frames.mjs render --film library-turns`（另有 `library-type`、`library-fx`、`library-camera`、
+   `library-ui`、`library-hosts`、`library-objects`、`library-grounds`、`library-designs`），快速浏览可用 `sheet --film library-ui`。由 `new-film.mjs` 创建的项目已注册全部样片带。
+2. **按叙事挑选；素材库是默认选项**。 在 `BEATS.md` 的 Devices 块里，为每个接场、每个文字动作、每个 UI 动作写明背后的素材件（`- join 3: DiveInto into the rota card (carry the subject)`），或写明为何无一合用（`- join 5: hand-built, the receipt tears along its own perforation`）。一件素材凭什么入选，凭的是那一刻叙事需要什么，而不是因为它在样片带里。`frames.mjs check` 会打印影片源码导入了多少已编目素材、每件被放置多少次，一件都没导入时打印 LOOK 行，某件文字或转场素材被放置超过两次时也打印一行。
+3. **改编，不要粘贴**。 每件素材按帧完全确定，并以 props 接收内容、颜色、尺寸与时序：给它这部影片的真实内容（名字、数据、产品自己的界面）、它的色板与它的文字声腔，并按影片时间线 `T` 设定帧位。转场与 UI 素材还接受 `speed`。
+4. **重复的要变化**。 一部影片里同类转场只用一次；一个动作至多出现两次，且第二次要有不同（[devices](/v2/film-grammar#devices)）。
+5. **就地检验**。 素材件放进影片后与其他东西一样受审：它的帧条、接场测试（[film-grammar.md](/v2/film-grammar#the-join-test)）、打磨循环（[taste.md](/v2/taste#5-the-polish-loop)）。
 
-Import from the kit like everything else (`import { DiveInto, RowExpand, TrackedType } from '../../kit';`).
+像其他东西一样从工具包导入（`import { DiveInto, RowExpand, TrackedType } from '../../kit';`）。
 
-## In a vertical frame
+## 竖幅画面里
 
-A piece takes its size from the frame's short side (`Math.min(width, height)`, the height in 16:9), and its position
-from its own axis, so it keeps its 16:9 size in a 1080 x 1920 film: type sizes, strokes, radii, tiles, cards, meters
-and grid pitches (DotWave's meter, TumbleLockup's and LockupType's default text, every UI piece's default `size`,
-the turns' blur and stroke units, the grounds' pitch). Pieces that keep a share of each axis on purpose (a box given
-as shares of the frame: DealtStack's card, BentoFly's and FloodAway's boxes; a ground that bleeds, GhostWord,
-PlanetRim) want their props set for the tall frame.
+素材件的尺寸取自画幅短边（`Math.min(width, height)`，16:9 下即高度），位置取自自身轴向，因此它在 1080 x 1920 影片里保持 16:9 的尺寸：文字尺寸、描边、圆角、瓦片、卡片、仪表与网格间距（DotWave 的仪表、TumbleLockup 与 LockupType 的默认文字、每个 UI 素材的默认 `size`、转场的模糊与描边单位、底面的间距）。刻意按轴比例取尺寸的素材（以画幅比例给出的方框：DealtStack 的卡片、BentoFly 与 FloodAway 的盒子；会出血的底面、GhostWord、PlanetRim）则需要为竖幅单独设定 props。
 
-- Type: the [sizes for a 1080-wide frame](/v2/type); a statement wraps in one piece with `RiseLine maxWidth` (one
-  placement, not one RiseLine a line).
-- Stacked lines sit close in a vertical layout: RollType's faint neighbour digits (1.08 em above and below) print over
-  them; set `ghosts={0}`. A banner that must leave goes sideways (`BannerPop leaveTo`), not up through the line above.
-- PullReveal's default `from` 2.4 is tuned for a card about 40 % of a 16:9 frame wide. Choose it from the card: the
-  close view fills the frame with the card when `from` is the frame's width over the card's width, a little more to push
-  its rounded corners out (a board card a quarter of a 1920 frame: 4; a 270 px pin card in a 1080-wide frame: 4.6);
-  less leaves the neighbours' text cut at both edges ([PullReveal](/v2/library-camera#pullreveal)).
-- Positions given as shares (`x`, `y` defaults at the centre) stay on their own axis: place a piece by px in a tall
-  frame when it must sit in a band.
+- 文字：参考 [1080 宽画幅的字号](/v2/type)；一段陈述用 `RiseLine maxWidth` 在一件素材内换行（一次放置，而不是一行一个 RiseLine）。
+- 堆叠的行在竖排里挨得很近：RollType 的淡邻位数字（上下各 1.08 em）会压在它们上面；设 `ghosts={0}`。必须退场的横幅走侧向（`BannerPop leaveTo`），不要向上穿过上一行。
+- PullReveal 的默认 `from` 2.4 是按约占 16:9 画幅宽 40 % 的卡片调校的。按卡片选它：当 `from` 等于画幅宽除以卡片宽时，近景恰好让卡片充满画幅，再大一点可把圆角推出去（1920 画幅里四分之一宽的看板卡片：4；1080 宽画幅里 270 px 的置顶卡片：4.6）；更小则两侧邻位的文字会被切边（[PullReveal](/v2/library-camera#pullreveal)）。
+- 以比例给出的位置（`x`、`y` 默认在中心）留在各自轴上：当素材必须落在某一条带内时，在竖幅里用 px 定位。
 
-## Naming rules
+## 命名规则
 
-- **A piece** is one exported component named for what it does (`DiveInto`, `NoticePile`, `RollType`), in a file of the
-  same name in its category's folder, with one catalogue entry. A small family that only makes sense together may share
-  a file; each exported component in it is a piece with its own entry.
-- **Helpers** that go with a piece live in its file: lower camel case for functions (`dotRevealEnd`, `pointerAt`),
-  upper camel case for types (`TurnBox`, `MailData`). **Parts** (static building blocks: surfaces, pills, avatars, the
-  notification card) and helpers two pieces share live in `<folder>/_shared.tsx`; they have no catalogue entry. What
-  several categories share (the SVG filters, a move's progress) lives in `library/_shared.tsx`.
-- **Props** have the same names everywhere: `at` the first frame, `dur` the length in frames or `speed` (1 the
-  measured timing), `seed` for anything random (never `Math.random`), `color` / `ink` / `ground` for the piece's colour,
-  the colour on it and the colour behind it, `x` and `y` the centre (by default the frame's centre), `size` the text
-  size in px. Older names stay, with the common name beside them: `Pointer` and `GitHubPullRequest` take `at` beside
-  `start`, `BlockBurst` takes `color` beside `edge`, `GrowIris` beside `rim`, `WindowOpen` beside `surface`.
-- **Any frame size.** A piece reads the frame's size from `useVideoConfig()`, never 1920 x 1080 written in, so it lays
-  out right in a vertical film, a sheet and a join image.
-- **Every file opens with the same header:** the piece, its category and purpose, what it looks like, its key numbers
-  and its caution.
+- **素材件**是一个导出组件，以它做的事命名（`DiveInto`、`NoticePile`、`RollType`），放在类别文件夹下的同名文件里，并带一条目录条目。只有合在一起才成立的小家族可共用一个文件；其中每个导出组件都是一件素材，各有条目。
+- 与素材件配套的**辅助件**就住在它的文件里：函数用小驼峰（`dotRevealEnd`、`pointerAt`），类型用大驼峰（`TurnBox`、`MailData`）**。部件**（静态构件：表面、胶囊、头像、通知卡片）与两件素材共用的辅助件放在 `<folder>/_shared.tsx`；它们没有目录条目。跨类别共享的东西（SVG 滤镜、动作进度）放在 `library/_shared.tsx`。
+- **Props** 在所有素材里同名：`at` 是首帧，`dur` 是帧数时长或 `speed`（1 即实测时序），`seed` 用于一切随机（绝不用 `Math.random`），`color` / `ink` / `ground` 分别是素材自身颜色、其上颜色与其后颜色，`x`、`y` 是中心（默认画幅中心），`size` 是 px 文字尺寸。旧名保留，常用名并列：`Pointer` 与 `GitHubPullRequest` 在 `start` 旁接受 `at`，`BlockBurst` 在 `edge` 旁接受 `color`，`GrowIris` 在 `rim` 旁，`WindowOpen` 在 `surface` 旁。
+- **任意画幅尺寸**。 素材件从 `useVideoConfig()` 读画幅尺寸，绝不写死 1920 x 1080，因此在竖幅影片、印样与接场图里都排布正确。
+- **每个文件以同一段文件头开场**： 素材名、类别与用途、外观、关键数字与注意事项。
 
-## Pick by job
+## 按任务挑选
 
-Start from what the beat must do, not from a reel. Find the job below, then the cell: each names a few pieces and how
-they differ; `library --show <Name>` gives the rest, `library --strip <Name>` shows it. Two pieces from one cell in one
-film is usually one too many. A caution says how sure a piece is ("checked on stills only", "compared once only",
-"checked at half size only"): strip such a piece at full size in place before you rely on it. In a vertical film see
-[In a vertical frame](#in-a-vertical-frame#in-a-vertical-frame) and strip the piece in the film's own format.
+从节拍要做什么出发，而不是从样片带出发。在下表找到任务，再看格子：每格点名几件素材并说明差异；`library --show <Name>` 给出其余信息，`library --strip <Name>` 让它动起来。一部影片里同一格取两件，通常已经多了一件。注意事项说明一件素材的可信程度（"仅在静帧上检验过"、"只对比过一次"、"只在半尺寸下检验过"）：依赖这类素材前，先在影片里以全尺寸渲染它的帧条。竖幅影片见[竖幅画面里](#in-a-vertical-frame#in-a-vertical-frame)，并以影片自身格式渲染帧条。
 
-### Opening a film
+### 开场
 
-| Opens on | Pieces |
+| 开场对象 | 素材 |
 |---|---|
-| the product | `PullTilt` (close on a card's corner, pulls back and swings: the surface as an object); `DotCaret` (a dot becomes the caret of a search field: the moment before a request); `PhoneDrop` (a phone drops in with a notice: a mobile product); `HandleGather` (a name picked out with selection handles: a design or agent tool); `HostType` (one statement typed while the product cuts round it) |
-| a statement | `InkLine` (word by word on the voice, calm); `WeightLine` (word by word with weight, bold); `CornerLine` (one framed line, the film's thesis); `CaretFollow` (the one prompt, typed giant); `GiantTruck` (a giant line already passing after a cut) |
-| an object | `WireTetra` (abstract: an idea taking form on near-black); `MarkDolly` (extreme close on the mark as a solid, pulling back); `BlobMerge` (two soft blobs become one: a round mark); `CubeSplit` (a cube splits into a pixel mark: blocks, data); `SquareTunnel` (out of a square on screen into depth) |
-| a picture | `TilePop` (many photos at once, two-tone to colour); `BentoFly` (tiles brake into a bento grid on a cut); `PhotoPlate` (one photograph as the world, outlines drawn on it); `SplitWord` (a word split round a picture); `RackFocus` (the picture arrives soft and snaps sharp) |
+| 产品 | `PullTilt`（贴近卡片一角，拉远并回旋：把界面当物件）；`DotCaret`（圆点变成搜索框光标：请求发出前的一刻）；`PhoneDrop`（手机带着通知落下：移动产品）；`HandleGather`（用选择手柄圈出一个名字：设计或智能体工具）；`HostType`（在产品切换环绕的同时敲出一句陈述） |
+| 一句陈述 | `InkLine`（随旁白逐词浮现，安静）；`WeightLine`（逐词带字重，有力）；`CornerLine`（一行加框的字，影片论点）；`CaretFollow`（唯一那条提示框，巨大地敲出）；`GiantTruck`（切镜后一条巨字已在掠过） |
+| 一件物件 | `WireTetra`（抽象：近黑底上一个想法成形）；`MarkDolly`（标志作为实体的极近景，拉远）；`BlobMerge`（两团软性 blob 合而为一：圆形标志）；`CubeSplit`（立方体裂成像素标志：方块、数据）；`SquareTunnel`（从画面上的正方形扎进纵深） |
+| 一张图片 | `TilePop`（多图同现，双色转彩色）；`BentoFly`（切镜时瓦片刹车排成 bento 网格）；`PhotoPlate`（一张照片即世界，其上勾出轮廓线）；`SplitWord`（文字绕图拆分）；`RackFocus`（图片模糊而来，骤然清晰） |
 
-### A statement that must land
+### 必须立住的陈述
 
-| Mood | Pieces |
+| 气质 | 素材 |
 |---|---|
-| calm | `RiseLine` (the clean default, word by word from a mask); `InkLine` (words tinted then inked on the voice); `BlurSweep` (focuses in left to right: spoken, slow, once); `GradientPass` (a colour front lights the line: a closing line) |
-| bold | `WeightLine` (big blurred words dropping to size); `ScaleJump` (one word hits giant before its sentence); `BarStack` (three lines, one reversed on a bar); `TileWord` (the turn of the argument, full width); `LightWord` (a year or a number on a wall of lights, once) |
-| playful | `DropWord` (heavy lowercase letters bounce in with characters); `ArcToss` (one word tossed on curves); `StepWhip` (words jump in stepped on 12 fps); `FaceCycle` (a pixel face, a serif, then the sans); `GatherLine` (scattered words gather into the line) |
-| technical | `ScrambleType` (wrong glyphs lock into the word); `DotWord` (dot-matrix LEDs, typed); `RandomFill` (letters in shuffled order); `TrackedType` (each letter in a tracking box); `TokenBlocks` (code as blocks becoming words) |
-| editorial | `CornerLine` (framed by four corner marks); `OutlineFill` (a title drawn as a contour, then filled); `GiantTruck` (the camera trucks along a giant cropped line); `SplitWord` (a word split round a picture); `LightStreak` (a caption born from a streak over footage) |
+| calm | `RiseLine`（干净默认项，从遮罩后逐词浮现）；`InkLine`（词先着色再随旁白上墨）；`BlurSweep`（从左到右对焦显现：口播、缓慢、只用一次）；`GradientPass`（一道颜色从正面照亮整行：适合收尾句） |
+| bold | `WeightLine`（巨大的模糊字落下收紧到字号）；`ScaleJump`（句子还没到，某个词先砸成巨字）；`BarStack`（三行文字，其中一行倒置在色条上）；`TileWord`（论证的转折点，满幅呈现）；`LightWord`（一面灯墙上的年份或数字，只此一次） |
+| playful | `DropWord`（粗壮小写字母随字符弹跳入场）；`ArcToss`（一个词沿弧线抛出）；`StepWhip`（文字以 12 fps 逐级跳入）；`FaceCycle`（像素脸、衬线体，再到无衬线体）；`GatherLine`（散落的词聚拢成行） |
+| technical | `ScrambleType`（错误字形锁定成词）；`DotWord`（点阵 LED，逐字敲出）；`RandomFill`（字母按打乱顺序出现）；`TrackedType`（每个字母各带一个字距框）；`TokenBlocks`（代码化作方块再变成词） |
+| editorial | `CornerLine`（四个角标围出边框）；`OutlineFill`（标题先勾轮廓再填色）；`GiantTruck`（摄影机沿一条被裁切的巨字横移）；`SplitWord`（文字绕图拆分）；`LightStreak`（字幕从画面上一道光痕中诞生） |
 
-### Words that arrive, leave, change or are marked
+### 文字的进场、退场、变化与标记
 
-| Job | Pieces |
+| 任务 | 素材 |
 |---|---|
-| arrive | `RiseLine` (the default); `TypeHead` (typed, a coloured head running with the caret); `WordTicker` (a running ticker keeping the last words); `GatherLine` (pieces gather into the line); `HingeWord` (one word flips up in a slot) |
-| leave | `CutAway` (whole words cut away from one end); `SlideOff` (slides off smearing, into a shot moving the same way); `BlockOut` (a block of the line's width covers it or snaps shut); `ClipExit` (an object crosses and clips the letters); `EatSquares` (a name eaten into a row of squares that lead on) |
-| change in place | `LetterRewrite` (letters go, the next word rises in); `HingeWord` (tips back, the next flips up); `ScrambleType` (with brackets, rolls to the next word); `StampHop` (a turn: a box hops along the line, new words under it) |
-| marked | `MarkPhrase` (a highlight or an underline behind a phrase); `BlobKnock` (a blurred blob under a bold line, letters turn white); `GlyphSheen` (light through a huge payoff word); `TagSlap` (label tags slap on a word); `PenMarks` (a hand loop, ring or arrow at one thing) |
-| pictures inside the line | `InlineChip` (one picture chip opens in the sentence); `PartStack` (a cluster of small pictures in a slot); `DealtStack` (photo cards dealt into the gap, fanning up); `SlotSwap` (one card cutting faster and faster, new sizes); `ChipBloom` (a turn: the chip opens to the next scene) |
+| 进场 | `RiseLine`（默认项）；`TypeHead`（逐字敲出，彩色头部随光标推进）；`WordTicker`（滚动条目，保留末尾几个词）；`GatherLine`（碎块聚拢成行）；`HingeWord`（一个词在槽位里翻起） |
+| 退场 | `CutAway`（整词从一端切走）；`SlideOff`（拖尾滑出，进入同向运动的镜头）；`BlockOut`（一行字宽的色块盖住它或干脆合拢）；`ClipExit`（一件物件横穿并裁掉字母）；`EatSquares`（名字被吃进一列方格，方格继续引路） |
+| 原地变化 | `LetterRewrite`（字母退场，下一个词升起）；`HingeWord`（向后翻倒，下一个词翻起）；`ScrambleType`（带括号，滚动到下一个词）；`StampHop`（一种转场：方框沿线跳行，新词在框下） |
+| 标记 | `MarkPhrase`（短语背后的高亮或下划线）；`BlobKnock`（粗体字下一团模糊色块，字母转白）；`GlyphSheen`（光穿过巨大的点题词）；`TagSlap`（标签牌拍在一个词上）；`PenMarks`（手绘圈、环或箭头指向某物） |
+| 行内图片 | `InlineChip`（句子里的一枚图片芯片展开）；`PartStack`（槽位里一小簇图片）；`DealtStack`（照片卡被发进空隙，扇形展开）；`SlotSwap`（一张卡越切越快，尺寸各异）；`ChipBloom`（一种转场：芯片展开成下一个场景） |
 
-### A join, by what it carries
+### 接场：按它携带的东西
 
-The join classes are in [film-grammar.md](/v2/film-grammar#joins); every turn's `use` starts with what it carries.
+接场类别见 [film-grammar.md](/v2/film-grammar#joins)；每件转场素材的 `use` 都以它携带什么开头。
 
-| Carries | Pieces |
+| 携带物 | 素材 |
 |---|---|
-| the object | `DiveInto` (the camera into a card, window or picture); `FaceDive` (through one face of a diagram that holds the next scene); `ChipBloom` (a picture chip in a sentence opens to the frame); `MorphBox` (one surface changes shape: pill, card, window); `DotReveal` (the next scene swells as dots out of a small object) |
-| the press (cause and effect) | `WindowOpen` (the pressed button grows into its window); `GrowIris` (a button or card grows into the scene it promises); `SendLaunch` (send, then the app window leads in on a dark cut); `BlockBurst` (an icon bursts into its world in square cells) |
-| the line being read | `DotIris` (opens from the gap between two words); `CrossFall` (the next title lands where the line was read); `StampHop` (only the words change under a hopping box); `StepTear` (the paper tears in steps, a word a step); `PushApart` (the line prises open onto the object) |
-| a shape | `ShapeMatch` (the same shape in both scenes travels); `CollapsePill` (a row becomes the pill of the job it starts); `LensIris` (two discs close and open a lens); `SquareTunnel` (a square on screen becomes rings, then the ground); `PlateSqueeze` (a colour field squeezes into the app icon plate) |
-| a colour field | `PixelStair` (the next ground arrives as cells in the old picture's tints); `FrameCollapse` (the frame shrinks to a panel on the brand field); `BlockOut` (a block of the line's width covers the frame); `TiltLift` (the next ground floods up behind a rising card); `PixelIris` (a ring of pixels onto a brand scene) |
-| the motion | `VelocityCut` (the speed doubles each frame, the next brakes); `WhipGate` (a whip with a two-frame gate, one ground tone); `Shove` (the old scene shoved off in bands); `SlideOff` (a line slides off into a shot moving the same way); `TiltScroll` (a page rushes up into the cut) |
-| a held layer | `TileFlood` (the objects stay while the ground floods); `ExposureRamp` (the same world brightens under a moving camera); `FloorTilt` (the ground under a line tilts into a floor); `PullReveal` (the thing stays as the camera pulls back to its world) |
-| nothing: a hard cut on the music | `GlitchCut` (the picture breaks for a few frames, once); `Interleave` (old and new alternate on single frames, the old scene's own material); `StampHop` (box hops on the beats); `BackdropSwap` (the backdrop hard-cuts every five frames under a held phone) |
+| 物件 | `DiveInto`（摄影机扎进卡片、窗口或图片）；`FaceDive`（穿过 diagram 中承载下一场景的一面）；`ChipBloom`（句中图片芯片展开成画面）；`MorphBox`（同一表面改变形状：胶囊、卡片、窗口）；`DotReveal`（下一场景以圆点从一个小物件中胀出） |
+| 按压（因果） | `WindowOpen`（被按的按钮长成它的窗口）；`GrowIris`（按钮或卡片长成它许诺的场景）；`SendLaunch`（发送，然后应用窗口在暗切中引入）；`BlockBurst`（图标以方块单元迸裂成它的世界） |
+| 正在阅读的行 | `DotIris`（从两个词之间的空隙张开）；`CrossFall`（下一个标题落在刚才那行字的位置）；`StampHop`（方框跳行，只有词在变）；`StepTear`（纸张逐级撕开，一撕一个词）；`PushApart`（那行字被撑开，露出物件） |
+| 一个形状 | `ShapeMatch`（两个场景里同一形状在移动）；`CollapsePill`（一行收成它所启动任务的胶囊）；`LensIris`（两片圆盘合拢又张开一枚镜头）；`SquareTunnel`（画面上的正方形变成同心环，再变成底面）；`PlateSqueeze`（一片色场压进应用图标底板） |
+| 一片色场 | `PixelStair`（下一层底面以旧画面的色调逐格到来）；`FrameCollapse`（画面收成品牌色场上的一块面板）；`BlockOut`（一行字宽的色块盖住画面）；`TiltLift`（下一层底面在升起的卡片背后涌上）；`PixelIris`（一圈像素落到品牌场景上） |
+| 运动 | `VelocityCut`（速度逐帧翻倍，下一镜刹车）；`WhipGate`（带两帧闸门的甩镜，单一底色）；`Shove`（旧场景被成条推走）；`SlideOff`（一行字滑出，进入同向运动的镜头）；`TiltScroll`（一页纸冲上进剪辑点） |
+| 一层驻留 | `TileFlood`（物件不动，底面涌来）；`ExposureRamp`（同一世界在移动的摄影机下变亮）；`FloorTilt`（一行字下的地面倾斜成地板）；`PullReveal`（物件不动，摄影机拉远露出它的世界） |
+| 什么都不带：随音乐硬切 | `GlitchCut`（画面碎裂几帧，只一次）；`Interleave`（新旧逐帧交替，用的是旧场景自己的素材）；`StampHop`（方框踩着节拍跳行）；`BackdropSwap`（背景在驻留的手机下方每五帧硬切） |
 
-### Showing the product at work
+### 展示产品运转
 
-| Action | Pieces |
+| 动作 | 素材 |
 |---|---|
-| typing | `TypeHead` (typed with a coloured head); `CaretCam` (cuts into the bar and follows the caret); `HostType` (one statement typed across many hosts); `TokenBlocks` (code grown as blocks); `VSCodeWindow` (code written in a real editor) |
-| sending | `PromptAnswer` (sent, the text travels to its bubble, an answer grows); `SendLaunch` (the send launches the next window); `ChatThread` (a conversation in its window); `PhoneDrop` (a reply sent on a phone); `RingBurst` (the one press, a ring of dots) |
-| a list | `PickList` (a palette travels to one row); `TaskRun` (rows with a spinner closing to a check); `RowCool` (a log whose verbs cool to ink); `FeedRush` (a feed rushes and lands on one row); `StepList` (a stepped carousel of kinds) |
-| a card opening | `RowExpand` (a row opens into its message); `BannerPop` (a banner grows out of its icon); `CardFan` (a card fans out its siblings); `WindowOpen` (a press opens a window); `MorphBox` (a pill becomes a card becomes a window) |
-| a state change | `ActionMorph` (a button becomes its progress bar and a check); `ToggleSwitch` (one switch); `ValueSlider` (one value dragged); `SettingsCard` (three controls in turn); `GitHubPullRequest` (checks finish, the merge turns it purple) |
-| a pointer action | `Pointer` (the default for any press, drag or hover); `Cursor3D` (an extruded cursor in a soft 3D world); `FileDrop` (carries a file in on a pendulum); `BoardDrag` (lifts a card into another column); `SelectFrame` (drags a selection open on a canvas) |
-| many things at once | `NoticePile` (one notice, then more, faster); `CalendarWave` (a week fills in a wave); `SkeletonSweep` (bars swept into a whole answer); `LinkPanel` (sources flow into one panel); `FractalPull` (one process becomes a field of many) |
-| the product working | `ShimmerText` (a status line with a passing band); `StepScan` (a grid read row by row); `CellStack` (a loader with character); `DotWave` (a voice or a signal as a level meter) |
+| 输入 | `TypeHead`（逐字敲出，带彩色头部）；`CaretCam`（切进输入条，跟随光标）；`HostType`（同一句陈述横跨多个宿主敲出）；`TokenBlocks`（代码以方块长出）；`VSCodeWindow`（代码在真实编辑器里写出） |
+| 发送 | `PromptAnswer`（已发送，文字飞进气泡，答复长出）；`SendLaunch`（发送动作启动下一个窗口）；`ChatThread`（窗口里的对话）；`PhoneDrop`（手机上发出一条回复）；`RingBurst`（那一次按压，一圈圆点） |
+| 列表 | `PickList`（色板漂到某一行）；`TaskRun`（带 spinner 的行收拢成勾）；`RowCool`（日志里的动词冷凝成墨色）；`FeedRush`（信息流涌来，停在某一行）；`StepList`（分类的阶梯式轮播） |
+| 卡片展开 | `RowExpand`（一行展开成它的消息）；`BannerPop`（横幅从图标里长出）；`CardFan`（卡片扇出它的兄弟卡）；`WindowOpen`（一次按压开出一个窗口）；`MorphBox`（胶囊变卡片再变窗口） |
+| 状态变化 | `ActionMorph`（按钮变成进度条和一个勾）；`ToggleSwitch`（一个开关）；`ValueSlider`（一个值被拖动）；`SettingsCard`（三个控件依次切换）；`GitHubPullRequest`（检查跑完，merge 把它染紫） |
+| 指针动作 | `Pointer`（任何按压、拖拽、悬停的默认项）；`Cursor3D`（柔和 3D 世界里的挤出光标）；`FileDrop`（用钟摆送进一个文件）；`BoardDrag`（把卡片提进另一列）；`SelectFrame`（在画布上拖出选区） |
+| 同时发生许多事 | `NoticePile`（一条通知，然后更多、更快）；`CalendarWave`（一周在波纹中填满）；`SkeletonSweep`（骨架条扫成一个完整答案）；`LinkPanel`（来源汇入同一块面板）；`FractalPull`（一个进程变成一片无数个） |
+| 产品在运转 | `ShimmerText`（带掠过光带的状态行）；`StepScan`（网格逐行读取）；`CellStack`（有个性的 loader）；`DotWave`（语音或信号化作电平表） |
 
-### Other products and integrations
+### 其他产品与集成
 
-| Job | Pieces |
+| 任务 | 素材 |
 |---|---|
-| integrations said in a line | `HubPill` (words append into a pill, a tool tile each); `ChipRoll` (a chip in the sentence rolls through the tools) |
-| a whole set of tools | `GhostFill` (ghost slots take colours round a mark); `OrbitRing` (tiles ride an ellipse round the product); `SpiralFan` (cards fan out of one thing on a spiral); `DepthField` (chips at depth gather round a centre); `PillBurst` (too many tools, then all falling: the problem beat) |
-| their real screens | `GitHubPullRequest`, `GitHubIssueColumn`, `GitHubIssueCard`, `VSCodeWindow`, `VSCodeNotice` (faithful rebuilds); `CanvasChrome` with `DotCanvas` for the product's own canvas |
+| 一句话带出的集成 | `HubPill`（文字追加进胶囊，每件工具一枚 tile）；`ChipRoll`（句中的芯片在各工具间滚动） |
+| 一整套工具 | `GhostFill`（幽灵槽位围绕一个标志取得颜色）；`OrbitRing`（tile 沿椭圆环绕产品）；`SpiralFan`（卡片从一物沿螺旋扇出）；`DepthField`（带纵深的芯片向中心围拢）；`PillBurst`（工具太多，然后全部坠落：问题节拍） |
+| 它们的真实界面 | `GitHubPullRequest`、`GitHubIssueColumn`、`GitHubIssueCard`、`VSCodeWindow`、`VSCodeNotice`（忠实重建）；产品自己的画布用 `CanvasChrome` 配 `DotCanvas` |
 
-### A number
+### 一个数字
 
-`RollType` (the last digit rolls in whole steps: a year, a version); `StatCount` (glass stat cards counting over a
-picture: the cost or the scale); `LightWord` (one number on a wall of lights, loud, once); `FeedRush` (a reading counter
-races while a feed rushes); `LinkPanel` (totals count up from the sources).
+`RollType`（末位数字整步滚入：年份、版本）；`StatCount`（玻璃质感统计卡在图片上计数：成本或规模）；`LightWord`（灯墙上的一串数字，响亮，只一次）；`FeedRush`（信息流涌来的同时读数狂奔）；`LinkPanel`（总数从来源处不断累加）。
 
-### Pictures
+### 图片
 
-Only when the film has pictures: the user's own, or the product's content, past the
-[picture bar](/v2/motion-imagery#house-rules). None of these makes a stock photograph a ground.
+只在影片里真的有图片时用：用户自己的，或产品内容，且过了[图片基准](/v2/motion-imagery#house-rules)。以下没有一件能把库存照片变成底面。
 
-| Job | Pieces |
+| 任务 | 素材 |
 |---|---|
-| many at once | `TilePop` (tiles pop on, then a ribbon); `BentoFly` (tiles brake into a grid on a cut); `BlockPrint` (a collage prints itself, pastel blocks to photos); `DiagonalStream` (two bands of cards behind a word); `CurlRing` (a row curls into a spinning ring) |
-| one picture, treated | `PhotoPlate` (full bleed, outlines drawn on, a re-grade); `SliceShift` (cut into bands that slip down); `GradeResolve` (a gradient map cell by cell: the product reading pictures); `PixelatePortrait` (breaks into a pixel mark); `RackFocus` (soft to sharp) |
-| one product, many places or works | `BackdropSwap` (a held phone, the world cutting behind it); `FourUp` (four panels on their own loops); `RowTrack` (the camera tracks a row of works) |
+| 多图同现 | `TilePop`（瓦片逐一弹出，再一条缎带）；`BentoFly`（切镜时瓦片刹车排成网格）；`BlockPrint`（拼贴自己印出来，从粉彩色块到照片）；`DiagonalStream`（一个词背后的两条卡片带）；`CurlRing`（一行图片卷成旋转圆环） |
+| 单图处理 | `PhotoPlate`（满幅出血，勾轮廓线，重新调色）；`SliceShift`（切成条带并下滑错位）；`GradeResolve`（逐格渐变映射：产品在读图）；`PixelatePortrait`（碎成像素标志）；`RackFocus`（由糊转锐） |
+| 一个产品多处出现或持续运转 | `BackdropSwap`（驻留的手机，世界在其背后切换）；`FourUp`（四块面板各放各的循环）；`RowTrack`（摄影机横移跟拍一排作品） |
 
-### An object or a 3D solid
+### 物件与 3D 实体
 
-| Job | Pieces |
+| 任务 | 素材 |
 |---|---|
-| a solid | `MarkDolly` (the mark as an extruded solid, pulling back); `WireTetra` (a wire tetrahedron filling with glass); `CubeSplit` (an isometric cube into a pixel mark); `Cursor3D` (an extruded cursor); `PullTilt` (a flat card turned in perspective) |
-| a flat object that builds | `DotRing` (dots fly into a ring: a connection made); `BlobMerge` (blobs merge into a mark); `CellStack` (cells into a loader); `DotWave` (a dot opens into a level meter) |
-| things held round a centre | `OrbitRing` (an ellipse of tiles, front and back); `CardDrift` (cards drifting outward at depths, quiet); `DepthField` (chips arrive, drift and fly out on a push); `SpiralFan` (a deck fanned on a spinning spiral) |
+| 实体 | `MarkDolly`（标志作为挤出实体，拉远）；`WireTetra`（线框四面体被玻璃填满）；`CubeSplit`（等距立方体裂成像素标志）；`Cursor3D`（挤出的光标）；`PullTilt`（平面卡片在透视中转身） |
+| 会搭建的平面物件 | `DotRing`（圆点飞成一个环：一次连接达成）；`BlobMerge`（blob 融合成标志）；`CellStack`（方块堆成 loader）；`DotWave`（一个点展开成电平表） |
+| 环绕中心悬挂之物 | `OrbitRing`（一圈椭圆上的 tile，前后都有）；`CardDrift`（卡片在不同深度向外漂移，安静）；`DepthField`（芯片到来、漂移，随一次推送飞出）；`SpiralFan`（一副卡牌在旋转螺旋上扇开） |
 
-### A camera move
+### 摄影机运动
 
-| Move | Pieces |
+| 运动 | 素材 |
 |---|---|
-| in | `DiveInto` (a turn: into the object); `CaretCam` (cuts into the bar, follows the caret); `RackFocus` (a soft arrival snaps sharp under a slow push); `LensBulge` (the section seen through one lens) |
-| back | `PullReveal` (one hard pull to the whole); `PullTilt` (pulls back and swings round a card); `MarkDolly` (off the solid mark); `PlanetPull` (a grid floor into a planet); `FractalPull` (one grid into a field of many) |
-| along | `RowTrack` (sideways along a row, slowing); `TiltScroll` (a tilted page scrolls past); `GiantTruck` (along a giant line); `CaretFollow` (holds the caret of a giant prompt) |
-| into a place | `FloorTilt` (the ground tilts into a floor seen from above); `IsoFloor` (a poster field tilts to isometric); `ExposureRamp` (the dark world turns to the light one) |
+| 推近 | `DiveInto`（转场：扎进物件）；`CaretCam`（切进输入条，跟随光标）；`RackFocus`（缓慢推近下模糊的到访骤然变锐）；`LensBulge`（透过一枚镜头看整个段落） |
+| 拉远 | `PullReveal`（一次硬拉露出全貌）；`PullTilt`（拉远并绕卡片回旋）；`MarkDolly`（离开实体标志）；`PlanetPull`（网格地板拉成一颗行星）；`FractalPull`（一个网格拉成一片无数个） |
+| 横移 | `RowTrack`（沿一行侧移，逐渐减速）；`TiltScroll`（一页倾斜的页面滚过）；`GiantTruck`（沿一条巨字横移）；`CaretFollow`（锁定巨型提示框的光标） |
+| 进入一处 | `FloorTilt`（地面倾斜成俯视的地板）；`IsoFloor`（海报色场倾斜成等距视角）；`ExposureRamp`（暗的世界转成亮的世界） |
 
-### A finishing effect
+### 收尾特效
 
-| Kind | Pieces |
+| 类型 | 素材 |
 |---|---|
-| light | `LightSweep` (a band crosses a surface once); `GlyphSheen` (light through a huge word); `Bloom` (a light source glows on dark); `GlowBars` (a coloured glow through reeded glass behind one thing) |
-| impact | `ChromaHit` (channels split two frames on a landing); `RingBurst` (a halftone ring off a press); `BackdropFocus` (the scene softens behind an arrival) |
-| a screen or a hand | `DotScreen` (through LED dots or a halftone); `LensBulge` (one barrel lens over a section); `Stepped` (on twos, stop-motion steps, grain); `FrostEdge` (a frosted band over a scrolling column) |
-| analytic | `TrackOverlay` (tracking boxes over a moving object); `CornerHunt` (a viewfinder hunting round a phrase); `PenMarks` (a hand mark at one thing); `DriftField` (many small signals gathering) |
+| 光 | `LightSweep`（一道光带横穿表面一次）；`GlyphSheen`（光穿过巨大的字）；`Bloom`（暗底上光源发光）；`GlowBars`（彩光穿过某物背后的棱纹玻璃） |
+| 冲击 | `ChromaHit`（落定时通道分离两帧）；`RingBurst`（按压处炸出一圈半调环）；`BackdropFocus`（到访物背后场景变软） |
+| 屏幕 or 手作 | `DotScreen`（透过 LED 点阵或半调网点看）；`LensBulge`（一段画面罩上一枚桶形镜头）；`Stepped`（二拍一格，定格动画步进，带颗粒）；`FrostEdge`（滚动栏上的磨砂条） |
+| 分析感 | `TrackOverlay`（运动物体上的跟踪框）；`CornerHunt`（取景框绕一个短语搜索）；`PenMarks`（手绘标记指向某物）；`DriftField`（许多微小信号聚拢） |
 
-### A ground and a look
+### 底面与外观
 
-A design preset is the look; its `groundPiece` is the ground that goes with it and its `moves` the pieces whose motion
-fits ([library-designs.md](/v2/library-designs)).
+设计预设是外观；它的 `groundPiece` 是与之配套的底面，它的 `moves` 是运动方式契合的素材件（[library-designs.md](/v2/library-designs)）。
 
-| Preset | Ground | Type moves and pieces that fit |
+| 预设 | 底面 | 契配的文字动作与素材 |
 |---|---|---|
-| `Drafting` | `HairlineGrid` | `MarkPhrase`, `SelectFrame`, `BlockBurst`, `CornerLine` |
-| `Blockprint` | `IsoFloor` | `TileWord`, `CubeSplit`, `BlockBurst`, `EatSquares` |
-| `Nightdesk` | `TechGrid` | `ScrambleType`, `TrackOverlay`, `GlitchCut`, `RandomFill` |
-| `Ember` | `PlanetRim` | `RiseLine`, `Bloom`, `ChipBloom`, `GlowBars` |
-| `Gallery` | `PhotoPlate` | `DealtStack`, `GrowIris`, `BlobMerge`, `InlineChip` |
-| `Quiet` | `GhostWord` (or a flat stage) | `InkLine`, `ScaleJump`, `PromptAnswer`, `PartStack` |
-| `Cream` | `OrbitLines` | `RiseLine`, `Pointer`, `WindowOpen`, `TypeHead` |
-| `Folio` | `HairlineGrid` (a fine grid) | `ScaleJump`, `FaceCycle`, `SelectFrame`, `OutlineFill` |
-| `Pixel` | `DotLattice` or `HalftoneField` | `DotWord`, `LightWord`, `DotScreen`, `DotReveal` |
-| `Sketchbook` | `CuttingMat` | `DealtStack`, `TilePop`, `Stepped`, `PenMarks` |
-| `Cobalt` | `CobaltArcs` | `NoticePile`, `FeedRush`, `VelocityCut`, `StatCount` |
-| `Frost` | `PhotoPlate` | `PromptAnswer`, `WindowOpen`, `GrowIris`, `BackdropFocus` |
-| `Tray` | a flat grey void | `GhostFill`, `TilePop`, `LockupType`, `HingeWord` |
-| `Shout` | `HairlineGrid` (a graph grid) | `ScaleJump`, `BarStack`, `PushApart`, `TagSlap` |
+| `Drafting` | `HairlineGrid` | `MarkPhrase`、`SelectFrame`、`BlockBurst`、`CornerLine` |
+| `Blockprint` | `IsoFloor` | `TileWord`、`CubeSplit`、`BlockBurst`、`EatSquares` |
+| `Nightdesk` | `TechGrid` | `ScrambleType`、`TrackOverlay`、`GlitchCut`、`RandomFill` |
+| `Ember` | `PlanetRim` | `RiseLine`、`Bloom`、`ChipBloom`、`GlowBars` |
+| `Gallery` | `PhotoPlate` | `DealtStack`、`GrowIris`、`BlobMerge`、`InlineChip` |
+| `Quiet` | `GhostWord`（或平坦舞台） | `InkLine`、`ScaleJump`、`PromptAnswer`、`PartStack` |
+| `Cream` | `OrbitLines` | `RiseLine`、`Pointer`、`WindowOpen`、`TypeHead` |
+| `Folio` | `HairlineGrid`（细网格） | `ScaleJump`、`FaceCycle`、`SelectFrame`、`OutlineFill` |
+| `Pixel` | `DotLattice` 或 `HalftoneField` | `DotWord`、`LightWord`、`DotScreen`、`DotReveal` |
+| `Sketchbook` | `CuttingMat` | `DealtStack`、`TilePop`、`Stepped`、`PenMarks` |
+| `Cobalt` | `CobaltArcs` | `NoticePile`、`FeedRush`、`VelocityCut`、`StatCount` |
+| `Frost` | `PhotoPlate` | `PromptAnswer`、`WindowOpen`、`GrowIris`、`BackdropFocus` |
+| `Tray` | 一片平坦灰域 | `GhostFill`、`TilePop`、`LockupType`、`HingeWord` |
+| `Shout` | `HairlineGrid`（坐标网格） | `ScaleJump`、`BarStack`、`PushApart`、`TagSlap` |
 
-### The spectacle
+### 奇观
 
-The shot that could never be a slide ([film-grammar.md](/v2/film-grammar#spectacle)), started on the artefact the film
-has carried: `SquareTunnel` (out of a square into rings of depth); `PlanetPull` (a floor becomes a planet under a strong
-sky); `SpiralFan` (everything the product reaches bursts out on a spiral); `CurlRing` (pictures curl into a ring that
-implodes); `DotDive` (a letter becomes a field of dots the camera flies through).
+那些永远做不成幻灯片的镜头（[film-grammar.md](/v2/film-grammar#spectacle)），从影片一路携带的母题上启动：`SquareTunnel`（从一个正方形扎进层层纵深）；`PlanetPull`（强色天空下地板长成行星）；`SpiralFan`（产品触及的一切沿螺旋迸出）；`CurlRing`（图片卷成一个向内坍缩的环）；`DotDive`（一个字母变成摄影机穿行的点阵场）。
 
-### The lockup
+### 片尾字标
 
-| Ending on | Pieces |
+| 收在 | 素材 |
 |---|---|
-| a mark, then its name | `LockupType` (the default: the name letter by letter beside the mark); `TumbleLockup` (a coloured app tile, letters tumbling: consumer apps); `ConstructType` (the name typed into a box with handles: tools) |
-| a mark that is built | `MarkCondense` (out of its blueprint); `PixelMark` (cells assembling by trial); `CubeSplit` (from a cube); `BlobMerge` (from two blobs); `MarkDolly` (off the solid) |
-| a carried field or picture | `PlateSqueeze` (the brand field squeezes into the icon plate); `PixelatePortrait` (a photograph into a pixel mark); `PixelIris` (a ring of pixels onto the wordmark); `PlanetRim` (a planet rim under the name) |
+| 标志之后是名字 | `LockupType`（默认项：名字逐字母落在标志旁）；`TumbleLockup`（彩色应用 tile，字母翻滚：消费级应用）；`ConstructType`（名字敲进一个带手柄的方框：工具类） |
+| 一个被搭出来的标志 | `MarkCondense`（从蓝图里凝聚）；`PixelMark`（方块试错拼装）；`CubeSplit`（从一个立方体）；`BlobMerge`（从两团 blob）；`MarkDolly`（离开实体） |
+| 一片携带的色场或图片 | `PlateSqueeze`（品牌色场压进图标底板）；`PixelatePortrait`（一张照片变成像素标志）；`PixelIris`（一圈像素落到字标上）；`PlanetRim`（名字下方升起一道行星边弧） |
 
-### Near neighbours across categories
+### 跨类别的近邻
 
-Six builders made these categories apart, so some pieces do nearly the same thing. Use one of a pair, never both in a
-film, and pick by this:
+六位 builder 分头造出了这些类别，所以有些素材做的事几乎一样。一对里只用一件，绝不在同一部影片里都用，按下面这张表挑：
 
-| Pieces | Which to use when |
+| 素材 | 何时用哪件 |
 |---|---|
-| `CaretFollow` (type) / `CaretCam` (camera) | `CaretFollow`: the prompt is the shot: typed giant from the start, the line's start leaving the frame; `CaretCam`: the prompt starts in the product's own small bar and the view must snap back to it |
-| `FloorTilt` (camera) / `IsoFloor` (ground) | `FloorTilt`: a line's flat ground becomes a floor in perspective, seen from above and turned; `IsoFloor`: a poster-colour section (`Blockprint`) needs an isometric floor with flat tiles, no perspective |
-| `PushApart` (type) / `DotIris` (turn) | `PushApart`: the gap in the line opens onto the product's object, shown whole; `DotIris`: the gap opens onto a whole next scene, the line carried into it |
-| `InlineChip` (type) / `ChipBloom` (turn) / `SlotSwap` (object) | `InlineChip`: the chip stays in the sentence; `ChipBloom`: the chip's picture becomes the next scene; `SlotSwap`: the slot's pictures are the proof, cut faster and faster |
-| `PartStack` (type) / `DealtStack` (object) | `PartStack`: a loose cluster of small pictures in the line; `DealtStack`: cards dealt one on another, fanning up and pushing the words |
-| `TrackedType` (type) / `TrackOverlay` (fx) | `TrackedType`: the word itself is the tracked subject; `TrackOverlay`: the tracking lies over a moving picture or object |
-| `DotWord` (type) / `DotScreen` (fx) / `DotLattice` (ground) | `DotWord`: a short word typed in dot matrix; `DotScreen`: any word or picture seen through dots; `DotLattice`: the ground itself is the screen material |
-| `FrameCollapse` (turn) / `PlateSqueeze` (object) | `FrameCollapse`: a chapter closes: the frame shrinks to a panel, its line still readable; `PlateSqueeze`: the brand field squeezes into the app icon for the lockup |
-| `GrowIris` (turn) / `PixelIris` (object) / `DotIris` (turn) | `GrowIris`: a smooth shape grows from the pressed thing; `PixelIris`: a pixel ring onto a brand scene, digital; `DotIris`: a dot opening by a constant ratio from a point in a line |
-| `MorphBox` (fx) / `CollapsePill` (turn) / `ActionMorph` (ui) | `MorphBox`: one surface grows through stages into a window; `CollapsePill`: a row collapses into the pill of its job; `ActionMorph`: a button becomes its own progress bar |
-| `DepthField` (camera) / `CardDrift` (object) / `OrbitRing` (object) | `DepthField`: chips arrive, drift and leave on a push; `CardDrift`: a quiet field drifting outward while a line holds; `OrbitRing`: tiles orbit one centre object |
-| `PlanetPull` (camera) / `PlanetRim` (ground) | `PlanetPull`: the move: a floor pulls back into a planet; `PlanetRim`: the held ground: a rim rising under a name |
-| `StepScan` (fx) / `CellStack` (object) | `StepScan`: a small grid read row by row beside a line; `CellStack`: cells building into a loader under a line |
-| `CornerHunt` (fx) / `CornerLine` (type) / `SelectFrame` (ui) / `HandleGather` (ui) | `CornerHunt`: corners hunting round a held phrase; `CornerLine`: corners framing one line as it builds; `SelectFrame`: a selection dragged open on a canvas; `HandleGather`: handles locking round a typed name |
-| `RackFocus` (camera) / `BackdropFocus` (fx) | `RackFocus`: the subject itself comes into focus; `BackdropFocus`: the scene behind softens under an arrival |
-| `GlowBars` (fx) / `PlanetRim` (ground) | `GlowBars`: a coloured glow behind one held thing; `PlanetRim`: a warm rim under a name on black |
-| `TaskRun` (ui) / `RowCool` (ui) | `TaskRun`: steps checked off in a card; `RowCool`: a log whose verbs show each step's kind |
-| `BlockOut` (type) / `StampHop` (turn) | `BlockOut`: a block of the line covers the frame or snaps shut: an exit; `StampHop`: a box hops along the line and swaps its words |
+| `CaretFollow`（type） / `CaretCam`（camera） | `CaretFollow`：提示框本身就是镜头：从一开始就巨大地敲出，行的开头正离开画幅；`CaretCam`：提示框起于产品自己的小输入条，且视角必须切回它 |
+| `FloorTilt`（camera） / `IsoFloor`（ground） | `FloorTilt`：一行字下的平坦地面变成透视地板，俯视并旋转；`IsoFloor`：海报色段落（`Blockprint`）需要等距地板，瓦片平坦、不带透视 |
+| `PushApart`（type） / `DotIris`（turn） | `PushApart`：行中空隙撑开，露出完整的产品物件；`DotIris`：空隙撑开成一整个下一场景，那行字被带进其中 |
+| `InlineChip`（type） / `ChipBloom`（turn） / `SlotSwap`（object） | `InlineChip`：芯片留在句子里；`ChipBloom`：芯片的图片变成下一场景；`SlotSwap`：槽位里的图片就是证据，越切越快 |
+| `PartStack`（type） / `DealtStack`（object） | `PartStack`：行内一小簇松散的小图片；`DealtStack`：卡片一张张叠发，扇形展开并推开文字 |
+| `TrackedType`（type） / `TrackOverlay`（fx） | `TrackedType`：词本身就是被跟踪的主体；`TrackOverlay`：跟踪框叠在运动的画面或物件之上 |
+| `DotWord`（type） / `DotScreen`（fx） / `DotLattice`（ground） | `DotWord`：短词以点阵敲出；`DotScreen`：任何词或图片透过点阵看；`DotLattice`：底面本身就是点阵材料 |
+| `FrameCollapse`（turn） / `PlateSqueeze`（object） | `FrameCollapse`：一个章节收束：画面缩成面板，其上文字仍可读；`PlateSqueeze`：品牌色场压进应用图标，用于片尾字标 |
+| `GrowIris`（turn） / `PixelIris`（object） / `DotIris`（turn） | `GrowIris`：平滑形状从被按之物长出；`PixelIris`：像素环落到品牌场景上，数字感；`DotIris`：圆点从行内一点按恒定比例张开 |
+| `MorphBox`（fx） / `CollapsePill`（turn） / `ActionMorph`（ui） | `MorphBox`：同一表面逐级长大成窗口；`CollapsePill`：一行收成它任务的胶囊；`ActionMorph`：按钮变成自己的进度条 |
+| `DepthField`（camera） / `CardDrift`（object） / `OrbitRing`（object） | `DepthField`：芯片到来、漂移，随推送离去；`CardDrift`：一行字驻留时安静的向外漂移场；`OrbitRing`：tile 环绕一个中心物件 |
+| `PlanetPull`（camera） / `PlanetRim`（ground） | `PlanetPull`：运动本身：地板拉远成行星；`PlanetRim`：驻留底面：名字下方升起一道边弧 |
+| `StepScan`（fx） / `CellStack`（object） | `StepScan`：一行字旁的小网格逐行读取；`CellStack`：方块在一行字下堆成 loader |
+| `CornerHunt`（fx） / `CornerLine`（type） / `SelectFrame`（ui） / `HandleGather`（ui） | `CornerHunt`：角标绕驻留短语搜寻；`CornerLine`：角标在成行过程中围出边框；`SelectFrame`：画布上拖出选区；`HandleGather`：手柄锁上敲出的名字 |
+| `RackFocus`（camera） / `BackdropFocus`（fx） | `RackFocus`：主体自身完成对焦；`BackdropFocus`：到访物背后的场景变软 |
+| `GlowBars`（fx） / `PlanetRim`（ground） | `GlowBars`：驻留之物背后的彩光；`PlanetRim`：黑底上名字下方的暖色边弧 |
+| `TaskRun`（ui） / `RowCool`（ui） | `TaskRun`：卡片里的步骤逐项打勾；`RowCool`：日志里的动词显示每一步的类型 |
+| `BlockOut`（type） / `StampHop`（turn） | `BlockOut`：一行字宽的色块盖住画面或合拢：退场；`StampHop`：方框沿行跳进并换词 |
 
-## How to add a piece
+## 如何新增素材
 
-A builder adds a piece by touching exactly five files, all of its own category, and nothing else (no shared file, no
-registry: every category's folder, catalogue file, reel and doc already exist and are registered):
+builder 新增一件素材，恰好只碰五个文件，全部属于它自己的类别，别的一概不碰（不碰共享文件，不碰注册表：每个类别的文件夹、目录文件、样片带与文档都已存在并已注册）：
 
-1. **its piece file**, `src/kit/library/<folder>/<Name>.tsx` (a design preset: `designs/<Name>.ts`);
-2. **its folder's `index.ts`**, one export line;
-3. **its catalogue file**, `src/kit/library/catalog/<category>.ts`, one entry appended;
-4. **its reel's segment list**, `SEGMENTS` in `src/films/library/Reel<Name>.tsx`, one segment appended (with its demo
-   beside it in the same file);
-5. **its doc**, `references/library-<category>.md`: its hand-written section; `node scripts/library-docs.mjs` writes the
-   tables in the same file.
+1. **素材文件**，`src/kit/library/<folder>/<Name>.tsx`（设计预设：`designs/<Name>.ts`）；
+2. **所在文件夹的 `index.ts`**，加一行 export；
+3. **目录文件**，`src/kit/library/catalog/<category>.ts`，追加一条条目；
+4. **样片带的 segment 列表**，`src/films/library/Reel<Name>.tsx` 里的 `SEGMENTS`，追加一个 segment（demo 放在同一文件里它旁边）；
+5. **它的文档**，`references/library-<category>.md`：写它手写的段落；`node scripts/library-docs.mjs` 会在同一文件里生成表格。
 
-The checklist:
+核对清单：
 
-- [ ] **Measured from a strip of the source.** `frames.mjs strip <source.mp4> --at <s> --dur 1.5 --fps 30` over the
-      move; write its numbers in frames (lengths, distances, curves, sizes) before writing code.
-- [ ] **Built** in its piece file, opening with the header, using the common prop names, its size from
-      `useVideoConfig()`, seeded randomness; exported from its folder's `index.ts`. Helpers two of the category's pieces
-      share go in `<folder>/_shared.tsx` (the category's own file).
-- [ ] **Compared side by side** with the source strip (the same frames, the same scale) until they match.
-- [ ] **A reel segment** appended to `SEGMENTS`: `{ name: '<Name>', from: <the last segment's from + dur>, dur: <its
-      length>, render: <its demo> }`, the demo with real content.
-- [ ] **A catalogue entry** appended to `catalog/<category>.ts`: name, category, purpose, subject, mood, frames, a
-      summary, when to use it, its caution, and `reel: { film, from, to }` with the segment's frames (`to = from + dur - 1`).
-- [ ] **Its join image clean on every frame** when it crosses a cut (`frames.mjs joins --film <reel> --at <frame>`):
-      nothing of the old scene left once the new one has landed, nothing a frame late; and its strip clean
-      (`library --strip <Name>`).
-- [ ] **`node scripts/library-docs.mjs`** writes its section file's tables; add its hand-written section there (props,
-      numbers, caution, one usage line in a `tsx` block); `library-docs.mjs --check` (the catalogue, the exports, the
-      segments and the docs agree), `library-props.mjs --check` (every prop a usage line names exists) and
-      `npx tsc --noEmit` pass.
+- [ ] **从源片帧条实测**。 `frames.mjs strip <source.mp4> --at <s> --dur 1.5 --fps 30` 对着动作量；写代码前先把数字写下来（时长、距离、曲线、尺寸）。
+- [ ] **搭建**在素材文件里，以文件头开场，用通用 prop 名，尺寸取自 `useVideoConfig()`，随机必须带 seed；从所在文件夹的 `index.ts` 导出。类别内两件素材共享的辅助件放进 `<folder>/_shared.tsx`（类别自己的文件）。
+- [ ] **与源片帧条并排对比**（同样的帧、同样的缩放），直到吻合。
+- [ ] **追加样片带 segment** 到 `SEGMENTS`：`{ name: '<Name>', from: <the last segment's from + dur>, dur: <its length>, render: <its demo> }`，demo 用真实内容。
+- [ ] **追加目录条目**到 `catalog/<category>.ts`：name、category、purpose、subject、mood、frames、一句摘要、何时使用、注意事项，以及带 segment 帧段的 `reel: { film, from, to }`（`to = from + dur - 1`）。
+- [ ] **接场图每一帧都干净**（若它跨越剪辑点，`frames.mjs joins --film <reel> --at <frame>`）：新场景落定后旧场景不留残影，也不晚一帧；它的帧条也要干净（`library --strip <Name>`）。
+- [ ] **`node scripts/library-docs.mjs`** 生成分册文件的表格；在同一处加上它手写的段落（props、数字、注意事项、`tsx` 代码块里的一行用法）；`library-docs.mjs --check`（目录、导出、segment 与文档一致）、`library-props.mjs --check`（用法行里的每个 prop 都存在）与 `npx tsc --noEmit` 都要过。
 
-A new subject, purpose or mood value is the one change outside these files: add it to the type in
-`src/kit/library/catalog/types.ts` (the check names it).
+新增一个 subject、purpose 或 mood 取值是这些文件之外的唯一例外：把它加进 `src/kit/library/catalog/types.ts` 的类型里（check 会点名它）。

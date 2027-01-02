@@ -1,108 +1,58 @@
 ---
-title: "Rendering: previews, finals, and keeping the machine alive"
+title: "渲染：预览、终稿与让机器持续运转"
 ---
 
-# Rendering: previews, finals, and keeping the machine alive
+# 渲染：预览、终稿与让机器持续运转
 
-Rendering a film is the heaviest thing the skill does: a headless browser draws every frame, then ffmpeg encodes them.
-Treat the user's machine with care.
+渲染影片是这项技能最吃机器的活：一个无头浏览器绘制每一帧，再由 ffmpeg 编码。请善待用户的机器。
 
-## The loop
+## 循环
 
-| Step | Command | Cost |
+| 步骤 | 命令 | 开销 |
 |---|---|---|
-| storyboard | `node scripts/frames.mjs sheet` | one still: 36 frozen frames, ~1-2 min with bundling |
-| a moment | `node scripts/frames.mjs sheet --frames 200,203,206,...` (up to 36 frames of one turn) | same |
-| one frame, full size | `node scripts/frames.mjs still --frame 240 --full` | seconds |
-| motion preview | `node scripts/frames.mjs render` (half size) | ~0.2-0.4 s per frame on a laptop CPU |
-| motion check | `node scripts/frames.mjs strip out/main-preview.mp4 --at 7.5 --dur 2` | seconds |
-| every join at real size | `node scripts/frames.mjs joins` (the film's `JOINS`, or `--at 120+14,245+20`; `--full` for 1920 px cells) | one render call: ~1-3 min with bundling for a few joins (every frame of each move) |
-| every join, from the final | `node scripts/frames.mjs joins --file out/main.mp4` (same joins, cut from the rendered file: what ships) | ffmpeg only, seconds to a minute |
-| final | `node scripts/frames.mjs final` (picture + sound + loudness in one pass) | ~0.5-2.5 s per frame on software GL (textures, blurs and photos are the slow ones) |
+| 分镜 | `node scripts/frames.mjs sheet` | 一张静帧：36 个冻结帧，含打包约 1-2 分钟 |
+| 某一时刻 | `node scripts/frames.mjs sheet --frames 200,203,206,...`（一个转场至多 36 帧） | 同上 |
+| 单帧，全尺寸 | `node scripts/frames.mjs still --frame 240 --full` | 数秒 |
+| 动态预览 | `node scripts/frames.mjs render`（半尺寸） | 笔记本 CPU 上每帧约 0.2-0.4 s |
+| 动态检查 | `node scripts/frames.mjs strip out/main-preview.mp4 --at 7.5 --dur 2` | 数秒 |
+| 每个衔接，真实尺寸 | `node scripts/frames.mjs joins`（取影片的 `JOINS`，或 `--at 120+14,245+20`；`--full` 得到 1920 px 的单元格） | 一次渲染调用：几个衔接含打包约 1-3 分钟（每个移动的每一帧） |
+| 每个衔接，取自终稿 | `node scripts/frames.mjs joins --file out/main.mp4`（同样的衔接，从渲染出的文件里截取：即交付之物） | 仅 ffmpeg，数秒到一分钟 |
+| 终稿 | `node scripts/frames.mjs final`（画面 + 声音 + 响度一次完成） | 软件 GL 下每帧约 0.5-2.5 s（纹理、模糊与照片最慢） |
 
-Read every sheet and strip you make (they are images): that is how you see the film. A sheet of many frames is a
-preview: small cells hide small faults, so a full-size still (`still --frame N --full`) or a join image is the proof of a
-frame. Each cell of a sheet or join image keeps its own SVG ids (gradients, masks, clips, filters), so a cell draws
-what a still of that frame draws; if a cell and a still ever differ, the still is right.
+你做出的每张印样、每条帧条都要读（它们是图片）：这就是你看见影片的方式。一张多帧印样只是预览：小单元格会藏住小毛病，所以一帧的证据是全尺寸静帧（`still --frame N --full`）或一张衔接图。印样或衔接图的每个单元格都保留着自己的 SVG id（渐变、遮罩、裁剪、滤镜），所以单元格画出的与该帧静帧画出的一致；如果单元格与静帧有出入，以静帧为准。
 
-A project remembers the kit it was made from (`cinetic-kit.json`, written by `new-film.mjs`). When the skill's kit has
-changed since, `check` prints a WARN line (never a failure): copy the skill's `src/kit`, `src/Sheet.tsx` and `scripts`
-over the project's to take the fixes, or scaffold a new project. Judge motion from strips of a rendered
-preview, not from single frames.
-- `sheet` renders the whole film as 36 frozen frames in one still; `--safe` outlines the 8 % margin in every cell.
-  `--frames` zooms in on one moment (a turn, a morph). The sheet shows composition and rhythm, not small type: for any
-  beat with UI text or a label, also render `still --frame N` at full size and read the words.
-- `strip` shows a moment of the preview at 15 frames a second, so you can judge motion, not just layout.
-- `joins` renders, for each join given as its move's first frame and length (`{ at, len }` in `JOINS`, `120+14` with
-  `--at`), every frame from 2 before the move to 4 after it at 960 px, in rows of six (one image a join, frame numbers on
-  the cells, the move outlined; over 36 f the move is sampled and the image says so) from the source in one browser:
-  what a strip is too small to show (a sliver left by a turn, a one-frame pop, overprinted text, a claim spilling out of
-  a shrinking plate). A bare frame gives the nine frames round it and is listed as given without a length. Look at
-  every cell before the final and after every fix that touches a join.
-- `check` measures the preview (how crowded the frames are, change every half second, empty frames, ending length) and
-  prints what to fix. Its `air` line says how much of the frame is sharp detail, how often three or more things share a
-  frame and how often the frame cuts on two sides: information, never a target (a rich frame is not a crowded one; a film
-  fails as crowded only when detail covers 35 % or more of the frame in over a quarter of its samples; the texture of
-  one full-bleed photograph or footage is not counted, only the layer above it (a `picture` line says where), so the
-  payoff picture stays sharp: never blur it to pass, move the text to the ground or drop what crowds it). A LOOK line names
-  every stretch over 1 s cut on 2+ sides: an interface line cut on two sides is a bug at any length (look on a
-  full-size still), though the measure alone fails nothing. The coverage
-  figure is information too. Still half-seconds are named past a quarter (each hold must have something to read). It
-  fails a still run of more than 15 frames or more than 15 % of frames still
-  ([stay in motion](/v2/film-grammar#stay-in-motion)). `--format loop` drops the sound, ending and music lines and fails when the last
-  frame does not match the first; `--format sting` has no pace gate under 8 s and lets the ending hold. Its `library`
-  line counts the motion-library pieces the film's source imports and how often each is placed (a LOOK line when none,
-when a type or turn piece is placed more than twice, and when a words-led `BRIEF.md` imports no type piece). The
-ending is measured from the film's `LOCKUP` or `T.lockup` frame when it has one ([kit.md](/v2/kit#10-project-layout-and-scripts)). It fails a file that is
-  silent (under about -45 LUFS, or no sound at all) while the film's code plays cues or music: the sound insert failed;
-  `--silent` for a film meant to be silent.
-- `mux` joins parts and lays one sound under them, cut to the picture's length (joining never lengthens the film); an
-  mp4 passed as `--audio` is the sound source, not a picture part.
+项目会记住它出自哪个工具包（`cinetic-kit.json`，由 `new-film.mjs` 写入）。若技能的工具包自那以后变了，`check` 会打印一行 WARN（绝不是失败）：把技能的 `src/kit`、`src/Sheet.tsx` 与 `scripts` 覆盖到项目里以获得修复，或者脚手架一个新项目。判断动态要看渲染预览的帧条，不看单个帧。
+- `sheet` 把整部影片渲染成一张含 36 个冻结帧的静帧；`--safe` 会在每个单元格里勾出 8 % 的边距。`--frames` 放大到某一个时刻（一个转场、一次形变）。印样呈现的是构图与节奏，不是小字：凡含 UI 文字或标签的节拍，还要全尺寸渲染 `still --frame N` 并读那些字。
+- `strip` 以每秒 15 帧展示预览中的某个时刻，让你能判断动态，而不只是版式。
+- `joins` 针对每个衔接——以移动的起始帧与长度给出（`JOINS` 中的 `{ at, len }`，`--at` 写作 `120+14`）——在 960 px 下渲染从移动前 2 帧到移动后 4 帧的每一帧，每行六帧（一个衔接一张图，单元格上标着帧号，移动范围有勾边；超过 36 f 时对移动抽样，图上会注明），全部取自源文件、在同一个浏览器里完成：这些都是帧条小到看不清的东西（一个转场留下的一线残影、单帧突现、叠印的文字、一句从正在收缩的底板里溢出的论断）。只给一个裸帧时，会渲染它周围的九帧，并按"给定了帧但无长度"原样列出。终稿之前、以及每次触及衔接的修复之后，都要看遍每个单元格。
+- `check` 测量预览（帧有多拥挤、每半秒的变化量、空帧、结尾长度），并打印需要修的内容。它的 `air` 行说明画面里有多少清晰细节、三件或更多东西同框的频率，以及画面在两侧被切断的频率：这是信息，绝不是目标（丰富的帧不等于拥挤的帧；只有当细节在超过四分之一的采样里覆盖画面 35 % 或更多时，影片才判为拥挤；整幅出血照片或实拍素材本身的纹理不计入，只计入它上面的图层（一行 `picture` 会指出位置），这样收束画面（payoff）保持清晰：绝不为过检而把它模糊，把文字移到底层，或去掉拥挤它的东西）。LOOK 行会点名每一段超过 1 s、在 2 个以上侧边被切断的片段：一条在两侧被切断的界面行无论多长都是 bug（在全尺寸静帧上看），尽管单凭这项测量不会判任何失败。覆盖数值同样只是信息。静止半秒在超过四分之一后会被点名（每个停顿都必须有可读的东西）。超过 15 帧的连续静止，或超过 15 % 的帧静止，会判不通过（[保持运动](/v2/film-grammar#stay-in-motion)）。`--format loop` 去掉声音、结尾与音乐行，并在最后一帧与第一帧不匹配时判不通过；`--format sting` 在 8 s 内没有节奏门槛，并允许结尾保持。它的 `library` 行统计影片源码导入了动效库的哪些组件、每个被放置了多少次（当一个都没有、某个 type 或 turn 组件被放置超过两次、以及以文字为主的 `BRIEF.md` 没有导入任何 type 组件时，各出一行 LOOK）。若影片有 `LOCKUP` 或 `T.lockup` 帧，结尾就从那一帧起测量（[kit.md](/v2/kit#10-project-layout-and-scripts)）。当影片代码播放提示音或音乐，而文件却无声（低于约 -45 LUFS，或完全没有声音）时会判不通过：声音插入失败了；本就应无声的影片用 `--silent`。
+- `mux` 拼接各部分并在下面铺一条声音，剪齐到画面的长度（拼接绝不会拉长影片）；作为 `--audio` 传入的 mp4 是声音源，不是画面部件。
 
-## Safety
+## 安全
 
-- **One render at a time.** Never start a second render while one runs; never run renders in parallel agents.
-- **Half size while iterating**, the full-size final once, when the rubric (scored on stills, join images and strips)
-  reaches 17.
-- **Unstable GPU** (driver resets, blue screens, a laptop iGPU): render on the CPU with `CINETIC_GL=swangle`. It is slower and
-  safe. If the user tells you their machine has such a rule or a wrapper for heavy jobs, use it for every render.
-- **Concurrency:** `CINETIC_CONCURRENCY` (default 2). Higher is faster and hotter; keep 1-2 on laptops. A render that
-  fails at once with "concurrency 2 > 1 core" runs on a machine (or a wrapper) that offers one thread: set it to 1.
-- **A failed job is retried, not fixed.** A browser start that times out ("Timed out ... connect to the browser") or a
-  footage frame that misses its wait under load is the machine, not the film: run the same job again without changing
-  code. When footage frames keep timing out, raise the wait with `CINETIC_TIMEOUT` (milliseconds, default 30000).
-- **Batch frames into one job.** Each job pays the start-up (a bundle and a browser, a minute or more on a shared
-  queue): one `sheet --frames a,b,c,...` (or one `sheet --film library-<category> --frames ...` for library pieces)
-  shows many moments for the cost of one, where seven separate `--strip` or `still` jobs cost seven waits.
-- **Long finals** (or a machine that limits how long one job may run): render the picture in silent parts, the sound once,
-  and mux them:
+- **一次只跑一个渲染**。绝不在一个渲染运行时启动第二个；绝不在并行智能体里跑渲染。
+- **迭代用半尺寸**，全尺寸终稿只来一次，等评分细则（以静帧、衔接图与帧条打分）达到 17 时。
+- **不稳定的 GPU**（驱动重置、蓝屏、笔记本 iGPU）：用 `CINETIC_GL=swangle` 在 CPU 上渲染。更慢，但安全。如果用户告诉你他们的机器有这样的规则，或有承载重型任务的包装器，那么每次渲染都用它。
+- **并发**：`CINETIC_CONCURRENCY`（默认 2）。更高则更快也更热；笔记本上保持 1-2。一个一启动就报 "concurrency 2 > 1 core" 失败的渲染，说明机器（或包装器）只提供一个线程：把它设为 1。
+- **失败的任务靠重试，不靠修**。浏览器启动超时（"Timed out ... connect to the browser"），或实拍素材帧在负载下错过等待，都是机器的问题，不是影片的问题：不改代码，原样重跑同一个任务。当实拍素材帧持续超时时，用 `CINETIC_TIMEOUT`（毫秒，默认 30000）调高等待。
+- **把帧批量并入一个任务**。每个任务都要付出启动成本（一次打包加一个浏览器，在共享队列上要一分钟或更久）：一个 `sheet --frames a,b,c,...`（库组件则用一个 `sheet --film library-<category> --frames ...`）以一份成本看到许多时刻；七个独立的 `--strip` 或 `still` 任务则要等七次。
+- **漫长的终稿**（或限制单个任务运行时长的机器）：把画面分成无声的几段来渲染，声音只渲染一次，然后 mux 拼合：
   ```
   node scripts/frames.mjs render --final --muted --range 0-199   --out out/part-a.mp4
   node scripts/frames.mjs render --final --muted --range 200-399 --out out/part-b.mp4
   node scripts/frames.mjs audio                                   # out/audio.wav, the whole mix
   node scripts/frames.mjs mux out/part-a.mp4 out/part-b.mp4      # out/main.mp4
   ```
-  `audio` still steps through every frame (about as long as a half-size preview, ~0.3-0.5 s a frame on a CPU): give it
-  its own job. `mux` joins the parts without re-encoding, lays the sound on the picture's own start time (encoders shift the first
-  frame by a few ms; joined parts with their own sound drift and click at every seam), and sets the loudness to -16 LUFS
-  with true peaks under -1.5 dBTP. It prints the master's loudness. Split on a scene's first frame, and size parts by
-  measured speed: time the first part and keep each one under ~70 % of any per-job limit (150-250 frames on a CPU
-alone). Under a shared CPU queue (several agents or jobs taking turns on one machine) a part of 100-140 frames is the
-safe size.
+  `audio` 仍要逐帧走一遍（约与半尺寸预览一样久，CPU 上每帧约 0.3-0.5 s）：给它单独一个任务。`mux` 拼接各部分而不重新编码，把声音对齐到画面自己的起始时间（编码器会把第一帧挪动几毫秒；各带声音的拼接片段会在每个接缝处漂移并发出咔哒声），并把响度设为 -16 LUFS、真峰值压到 -1.5 dBTP 以下。它会打印母带的响度。在场景的第一帧处分段，并按实测速度决定各段大小：给第一段计时，让每段保持在任何单任务限额的约 70 % 以下（只用 CPU 时为 150-250 帧）。在共享 CPU 队列下（多个智能体或多个任务轮流使用一台机器），100-140 帧的一段是安全尺寸。
 
-## Master settings
+## 母带设置
 
-`remotion.config.ts`: H.264, CRF 16, yuv420p, BT.709, JPEG frames at quality 92. 1920x1080, 30 fps by default; use 60 fps
-only if the film has fast UI scrolling and the machine can afford twice the frames. For vertical films give the film
-`width: 1080, height: 1920` in `src/films.ts` (and lay the film out for it).
+`remotion.config.ts`：H.264、CRF 16、yuv420p、BT.709，JPEG 帧质量 92。默认 1920x1080、30 fps；只有当影片有快速 UI 滚动、且机器负担得起两倍帧数时才用 60 fps。竖版影片在 `src/films.ts` 里给影片设 `width: 1080, height: 1920`（并据此为影片排版）。
 
-## Cost of effects (software GL)
+## 特效的开销（软件 GL）
 
-Cheap: transforms, opacity, solid fills, gradients, text, SVG. Moderate: `filter: blur()` on large layers (keep blurs under
-~30 px and on as few layers as possible), `backdrop-filter`, many shadows. Expensive: blurs on full-frame layers every frame,
-hundreds of DOM nodes with filters, WebGL scenes. If a preview crawls, find the full-frame blur first.
+便宜：变换、透明度、纯色填充、渐变、文字、SVG。中等：大图层上的 `filter: blur()`（模糊保持在约 30 px 以下、图层尽可能少）、`backdrop-filter`、大量阴影。昂贵：每一帧都在全幅图层上做模糊、数百个带滤镜的 DOM 节点、WebGL 场景。如果预览慢得像爬，先找全幅模糊。
 
-## Delivery
+## 交付
 
-`out/main.mp4` (the master), the latest sheet, `BRIEF.md`, `BEATS.md`, `CREDITS.md`. Never commit `public/sfx`,
-`public/music` or rendered videos to a repository.
+`out/main.mp4`（母带）、最新一张印样、`BRIEF.md`、`BEATS.md`、`CREDITS.md`。绝不把 `public/sfx`、`public/music` 或渲染出的视频提交进仓库。

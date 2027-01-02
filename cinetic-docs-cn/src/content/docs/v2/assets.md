@@ -1,121 +1,64 @@
 ---
-title: "Assets: marks, icons, fonts, pictures, footage, sound and music"
+title: "素材：标识、图标、字体、图片、实拍素材、声音与音乐"
 ---
 
-# Assets: marks, icons, fonts, pictures, footage, sound and music
+# 素材：标识、图标、字体、图片、实拍素材、声音与音乐
 
-Everything a film shows or plays is either code, the user's own material, or a file whose licence you have read and
-recorded. Keep a `CREDITS.md` in the film folder from the first fetched file.
+影片展示或播放的一切，要么是代码，要么是用户自己的材料，要么是一份你已读过并记录其许可的文件。从取回第一个文件起，就在影片文件夹里维护一份 `CREDITS.md`。
 
-## Contents
-1. Company marks (logos)
-2. Interface icons
-3. Fonts
-4. Photos and footage
-5. Sound effects
-6. Music
+## 目录
+1. 公司标识
+2. 界面图标
+3. 字体
+4. 照片与实拍素材
+5. 音效
+6. 音乐
 7. CREDITS.md
 
 ---
 
-## 1. Company marks
+## 1. 公司标识
 
-A film about a product that works with other products shows them as they are: the mail app's own mark, the code host's
-own mark, the model's own mark. Never redraw one, never stand a generic envelope or spark in for a real logo.
+一部讲述某产品与其他产品协作的影片，要把那些产品照原样呈现：邮件应用自己的标识、代码托管平台自己的标识、模型自己的标识。绝不重绘任何标识，也绝不让一个通用的信封或星火图形顶替真实 logo。
 
-- **The default is the real mark.** `<Brand name="gmail" />` draws the current official file in its own colours from
-  `public/logos/` (the index `src/logos.ts` finds it by any of its names: `googlecalendar`, `google-calendar` and
-  `Google Calendar` are one mark). The kit ships the 50 or so marks films show most (Google's 2026 Workspace icons, the
-  2025 Microsoft 365 icons, Figma, Slack, Linear, Notion, GitHub, the AI labs, the social apps ...), each compared with the
-  brand's own current logo; `public/logos/CREDITS.md` lists every one with its source, licence and owner.
-- **Any other brand:** `node scripts/logos.mjs get <name...> --film .` (several at once: `get loom miro canva`). It takes the
-  newest full-colour file from open collections, in this order: SVG Logos (gilbarbara/logos, CC0, full colour, kept
-  current), svgl (MIT, light and dark files), Wikimedia Commons (public domain or CC0 files only), and Simple Icons only as
-  the last resort (CC0, one colour). The brand table (`scripts/logo-brands.json`) names each listed brand's current mark and
-  the marks and colours it retired, so a retired file is never taken. Source, licence and owner go into
-  `public/logos/logos.json` and `CREDITS.md`; nothing else to pass: `<Brand name="loom" />` then draws it.
-- **Before the final:** `node scripts/logos.mjs verify` lists every mark the film's code shows that is still a one-colour
-  fallback or missing (exit 1); `node scripts/logos.mjs check` flags retired marks, unverified brands and drawn stand-ins.
-- **When a mark is missing:**
-  - no file in any collection, or only a retired one: download the brand's own SVG from its brand, press or site page and
-    run `get <name> --file <svg> --from <where>`; never redraw it, never recolour another file.
-  - no vector anywhere (Zoom's "zm" app icon): show the brand's wordmark, which the brand does publish.
-  - no mark at all (an OS feature, a sub-app like a health or wallet app): the parent brand's mark with the product's name
-    set in type beside it; never draw the icon.
-- **Colour and ground:** a full-colour mark always draws in its own colours, whatever `color` says. A mark drawn in black
-  (GitHub, Notion, X, Vercel, Apple, OpenAI, Linear) takes its white file on a dark ground: `on="dark"`, or
-  `color="white"`. Only a name with no file falls back to Simple Icons' one-colour glyph: black or white by ground for a
-  neutral mark, the brand's own hex otherwise; never an invented tint.
-- **Tiles:** `<BrandTile name="slack" />` shows a mark the way its app icon looks: a mark that is its own tile (Jira,
-  Trello, Stripe, Zapier, Instagram) fills it; every other mark sits on a white tile (Gmail, Calendar, Slack, Figma). Never
-  invent a coloured tile for a product that has none.
-- **Use marks nominatively:** a logo is its owner's trademark whatever the licence of the file. Show a product's own mark
-  only to name that product (what it works with, imports from, runs on), unaltered, and never imply an endorsement or
-  partnership the user did not state. One presentation per film (tiles in a row, chips in a line, a wall).
+- **默认使用真实标识**。`<Brand name="gmail" />` 会以品牌自身配色从 `public/logos/` 绘制当前的官方文件（索引 `src/logos.ts` 能按它的任意名称找到它：`googlecalendar`、`google-calendar` 与 `Google Calendar` 是同一个标识）。工具包内置了影片最常展示的约 50 个标识（Google 2026 Workspace 图标、2025 Microsoft 365 图标、Figma、Slack、Linear、Notion、GitHub、各家 AI 实验室、各社交应用……），每一个都与品牌当前的真实 logo 比对过；`public/logos/CREDITS.md` 逐一记录其来源、许可与持有者。
+- **其他任何品牌**：`node scripts/logos.mjs get <name...> --film .`（一次取多个：`get loom miro canva`）。它按以下顺序从开放素材库取最新的全彩文件：SVG Logos（gilbarbara/logos，CC0，全彩，持续更新）、svgl（MIT，含浅色与深色文件）、Wikimedia Commons（仅限公有领域或 CC0 文件），Simple Icons 只作最后手段（CC0，单色）。品牌表（`scripts/logo-brands.json`）记录了每个已收录品牌当前的标识，以及它弃用过的标识与配色，因此绝不会取到已弃用的文件。来源、许可与持有者写入 `public/logos/logos.json` 与 `CREDITS.md`；除此之外无需再传任何东西：随后 `<Brand name="loom" />` 即可绘制它。
+- **终稿之前**：`node scripts/logos.mjs verify` 会列出影片代码所展示的全部仍是单色兜底或缺失的标识（退出码 1）；`node scripts/logos.mjs check` 会标记已弃用的标识、未核验的品牌和手绘的替身。
+- **找不到标识时**：
+  - 任何素材库都没有文件，或只有已弃用的文件：从该品牌的品牌页、新闻页或官网页面下载其官方 SVG，然后运行 `get <name> --file <svg> --from <where>`；绝不重绘，也绝不给另一个文件改色。
+  - 到处都找不到矢量文件（Zoom 的 "zm" 应用图标）：改用品牌确实公开发布的字标（wordmark）。
+  - 完全没有标识（某个操作系统功能，或健康、钱包这类子应用）：用母品牌的标识，旁边以文字排布产品名；绝不手绘图标。
+- **颜色与底色**：无论 `color` 写了什么，全彩标识始终以自身配色绘制。以黑色绘制的标识（GitHub、Notion、X、Vercel、Apple、OpenAI、Linear）在深色底上取用其白色文件：`on="dark"`，或 `color="white"`。只有找不到文件的名称才回退到 Simple Icons 的单色字形：中性标识按底色取黑或白，其余取品牌自身的 hex 值；绝不用凭空发明的色调。
+- **磁贴**（tile）：`<BrandTile name="slack" />` 按该品牌应用图标的样式展示标识：本身就是一整块磁贴的标识（Jira、Trello、Stripe、Zapier、Instagram）会铺满整格；其余标识都坐在白色磁贴上（Gmail、Calendar、Slack、Figma）。绝不为一个本没有彩色磁贴的产品发明一个。
+- **标识只作指称之用**：无论文件用什么许可，标识都是其持有者的商标。展示某产品的标识，只为指称该产品本身（与谁协作、从哪里导入、运行在什么之上），且不作改动；绝不暗示用户未曾声明的背书或合作关系。每部影片只作一次集中呈现（磁贴排成一行、徽章排成一列，或一面标识墙）。
 
-## 2. Interface icons
+## 2. 界面图标
 
-`<Icon name="Search" />` from Lucide (ISC licence, no attribution needed): https://lucide.dev/icons. Use them inside UI
-(rows, buttons, chips, toolbars) at 1.5-2.5 px stroke at film size. Never emoji as icons in product UI.
+`<Icon name="Search" />` 来自 Lucide（ISC 许可，无需署名）：https://lucide.dev/icons。在 UI 内部（行、按钮、徽章、工具栏）使用它们，按影片尺寸取 1.5-2.5 px 线宽。绝不用 emoji 充当产品 UI 的图标。
 
-## 3. Fonts
+## 3. 字体
 
-Bundled (SIL OFL, local, no network): Inter (with optical sizing), Geist, Geist Mono, Newsreader (the serif, with
-optical sizing), Caveat. More from Fontsource (`npm install @fontsource/<family>`; nearly all OFL). A brand font the user
-supplies goes in `public/fonts/` with an `@font-face` rule. One sans voice per film (Inter unless the brand has its own);
-Inter or the brand's UI face for product screens; a serif only when it is the brand's voice or wordmark; mono for code
-and data only, never for labels ([type.md](/v2/type)).
+内置字体（SIL OFL，本地加载，不联网）：Inter（带光学尺寸）、Geist、Geist Mono、Newsreader（衬线体，带光学尺寸）、Caveat。更多字体来自 Fontsource（`npm install @fontsource/<family>`；几乎全部为 OFL）。用户提供的品牌字体放入 `public/fonts/`，并配上 `@font-face` 规则。每部影片只用一种无衬线声音（除非品牌有自己的字体，否则用 Inter）；产品屏幕用 Inter 或品牌的 UI 字体；衬线体只在它是品牌的声音或字标时使用；等宽字体只用于代码与数据，绝不用于标签（[type.md](/v2/type)）。
 
-## 4. Photos and footage
+## 4. 照片与实拍素材
 
-Never generated images. A photograph or clip appears only when the user gave it or it is the product's content (what
-the product makes, finds, sells or acts on, shown being acted on), and passes the picture bar
-([imagery.md](/v2/motion-imagery#house-rules)); otherwise the film has none. In order of preference:
-1. The user's screenshots, product photos, team photos, customer footage.
-2. Code: UI, type, geometry and light carry most launch films.
-3. When the product's input is human (someone speaking, writing, cooking, paying), a licensed clip or photo of a real
-   person doing it may make the film human, but only one that passes the picture bar ([imagery.md](/v2/motion-imagery)):
-   no picture beats a stock wallpaper, and a weak one is left out. `node scripts/assets.mjs recipe "<the input>"` finds clips for 40 common inputs
-   (`assets.mjs search` and `get` for anything else; with Python, numpy and opencv it also screens thumbnails for people
-   and text; without them it says so and still works). Keyless open collections are thin for everyday subjects (food,
-   interiors): if nothing fits, build the subject in code (words on shelves, objects as type) rather than force a poor
-   picture. Resize with `assets.mjs grade --width 1600` (`get --width` does not shrink every source). Check the framing fits your use (a webcam tile needs someone facing the lens).
-4. Licensed stock, under the same rule (the product's content, past the bar), downloaded by hand or script and recorded:
-   - Unsplash (https://unsplash.com/license): free for commercial use, no attribution required (credit appreciated); not
-     for building a competing service, not to sell unaltered copies.
-   - Pexels photos and videos (https://www.pexels.com/license/): free for commercial use, no attribution required; do not
-     imply endorsement by people shown; not to sell unaltered copies.
-   - Mixkit video (https://mixkit.co/license/#videoFree): free stock video for commercial projects.
-   Grade every picture into the film's world (one look across all of them), show it with intent (bare cards on paper, a
-   window in type, a parallax plate), never as wallpaper behind text.
+绝不使用生成式图片。照片或片段只在两种情况下出现：用户提供了它，或它本就是产品的内容（产品所制造、查找、售卖或处理的对象，并以正被处理的状态呈现），且通过了图片门槛（[imagery.md](/v2/motion-imagery#house-rules)）；否则影片中一张也没有。按优先级排列：
+1. 用户提供的截屏、产品照片、团队照片、客户实拍素材。
+2. 代码：界面、文字、几何与光，足以撑起大多数发布影片。
+3. 当产品的输入来自人（有人在说话、书写、烹饪、付款）时，一段已获许可的真实人物片段或照片可以让影片更有人味，但前提是它必须通过图片门槛（[imagery.md](/v2/motion-imagery)）：图片必须胜过一张泛泛的库存壁纸，弱图一律弃用。`node scripts/assets.mjs recipe "<the input>"` 能为 40 种常见输入找到片段（其余输入用 `assets.mjs search` 与 `get`；装有 Python、numpy 和 opencv 时，它还会筛查缩略图中的人物与文字；没有这些依赖时它会说明，并照常工作）。无需密钥的开放素材库在日常题材（食物、室内）上储备薄弱：若找不到合适的，就用代码构建对象（货架上的文字、以文字构成之物），也不要硬塞一张劣质图片。用 `assets.mjs grade --width 1600` 调整尺寸（`get --width` 并不能缩小所有来源）。检查取景是否契合你的用途（摄像头磁贴里需要有人正对镜头）。
+4. 已获许可的库存素材，同样遵循上述规则（须为产品内容，且过得了门槛），手工或用脚本下载并记录在案：
+   - Unsplash（https://unsplash.com/license）：可免费商用，无需署名（欢迎署名）；不得用于构建竞争性服务，不得原样出售副本。
+   - Pexels 照片与视频（https://www.pexels.com/license/）：可免费商用，无需署名；不得暗示画面中出现的人物为其背书；不得原样出售副本。
+   - Mixkit 视频（https://mixkit.co/license/#videoFree）：可免费商用的库存视频。
+   每张图片都要调色并入影片的世界（所有图片一个整体观感），带着意图去呈现（纸上素净的卡片、文字中的一扇窗、视差底板），绝不用作文字后面的壁纸。
 
-**When a film has pictures, they are its world, not decoration.** Choose them before the beats are written, from what the story needs:
-the same people and the same place through the whole film, one shoot where you can (a collection's photographer often
-has a series of one family or one studio). Check every picture's people against the cast: never a different adult or
-child standing in for a named character, never a second kitchen for the first. A film uses a photograph only when it
-passes the picture bar; when one does and is the world, it gets its own full-frame beats, never as a wallpaper under a
-white card or plate (a card or a lockup plate over a photograph is never right). Prints inside UI (an avatar, an
-attachment) are the product's content. Credit
-every one in `CREDITS.md` (page, author, licence), and write a statement over a busy picture by the
-[recipe in type.md](/v2/type#over-a-busy-photograph).
+**当影片出现图片时，它们是影片的世界，而不是装饰**。要在节拍写就之前、从故事的需要出发选定它们：全片用同一批人物、同一个地点，可能的话用同一次拍摄（素材库的摄影师往往有一组同一家人或同一工作室的系列照片）。对照角色名单逐一核对图片中的人物：绝不让另一个大人或孩子顶替有名有姓的角色，绝不让第二个厨房顶替第一个。影片只有在照片通过图片门槛时才使用它；当它通过并构成世界时，要给它自己的全幅节拍，绝不用作白卡片或底板下面的壁纸（在照片上盖一张卡片或组合字标底板永远是错的）。UI 内的照片（头像、附件）属于产品内容。每一张都在 `CREDITS.md` 里记录（页面、作者、许可），在繁杂的照片上书写论断时，遵循 [type.md 中的配方](/v2/type#over-a-busy-photograph)。
 
-**The payoff picture is the film's own.** It shows the film's person (the face seen, or a detail seen earlier in the
-film) and the product's own object: composite the product's label, tape or screen onto the object when the photograph
-lacks it. Never another brand's packaging, sticker or mark in the picture, never a person cut off at the neck by the
-crop unless the crop is the idea (an anonymous torso is a stock photo, not a payoff). Check every picture at full size
-(`frames.mjs still --frame N --full`) for marks, labels and text that are not the film's, and crop, retouch or replace
-the picture when one shows. Every picture shows what its words claim: a dish after the steps contains what the steps
-named, a room shown as "after" has the change in it; a picture that contradicts its caption is replaced, not captioned
-around.
+**收束画面（payoff）是影片自己的**。它呈现的是影片中的人（见过的那张脸，或影片前文见过的细节）和产品自己的物件：当照片缺少它们时，把产品的标签、胶带或屏幕合成到物件上。绝不让别的品牌的包装、贴纸或标识出现在画面里，也绝不让人被裁切齐颈截断，除非裁切本身就是创意（一具无名的躯干是库存图，不是收束）。全尺寸检查每张图片（`frames.mjs still --frame N --full`），看有没有不属于影片的标识、标签与文字，一经出现就裁切、修图或换图。每张图片都要印证其文字的宣称：步骤之后的菜品要包含步骤点名的食材，标注为"after"的房间要真的呈现了改动；与说明相矛盾的图片要换掉，而不是绕着它写说明。
 
-## 5. Sound effects
+## 5. 音效
 
-`scripts/sfx-catalogue.json` lists recorded effects whose licence allows commercial films without credit (the Mixkit Sound
-Effects Free License, https://mixkit.co/license/#sfxFree, and Kenney's CC0 packs), each judged by ear on the job it does
-in a film and measured (onset, peak, loudness, decay, pitch) so it lands on the frame. It offers a dry palette only: clicks,
-ticks, keys, paper and cloth, muted taps and a cloth swish. Bells, chimes, glass, coins, notification tones,
-bubbles, swells, risers, sub booms and trailer hits are in its `rejected` list with the measure that failed, and `get`
-refuses them ([sound-design.md](/v2/sound-design#3-hard-rules)).
+`scripts/sfx-catalogue.json` 收录了一批已录制的音效，其许可允许用于商业影片而无需署名（Mixkit Sound Effects Free License，https://mixkit.co/license/#sfxFree，以及 Kenney 的 CC0 音效包），每一个都经人耳评判其在影片中的功用，并做了测量（起振、峰值、响度、衰减、音高），以保证它恰好落在帧上。它只提供一套干声色板：咔嗒、滴答、键盘、纸张与布料、闷击和布料拂动。铃铛、风铃、玻璃、硬币、通知音、气泡、渐强、上扬、低频轰鸣与预告片重击都在它的 `rejected` 名单里，并附上未通过的那项测量，`get` 会拒绝它们（[sound-design.md](/v2/sound-design#3-hard-rules)）。
 
 ```
 node scripts/sfx.mjs roles                  # click.hard click.soft key typing paper tick impact shutter whoosh.short
@@ -124,57 +67,40 @@ node scripts/sfx.mjs get kenney-interface-click_001 mixkit-2384 ...   # -> publi
 node scripts/sfx.mjs pick paper 2 --seed <film>       # a different pick per film
 ```
 
-Other sources, if the catalogue lacks the sound you need (read the licence page and record it):
-- Freesound (https://freesound.org): CC0 is free to use; CC BY needs the credit; never CC BY-NC in a commercial film.
-- Pixabay sound effects (https://pixabay.com/service/license-summary/): commercial use, no credit; the file may not be
-  redistributed on its own, so never commit it.
-- Kenney audio packs (https://kenney.nl/assets, CC0) for UI clicks and foley; many of their interface sounds are
-  synthesized beeps: measure and listen before you add one.
-Whatever the source, the rules of [sound-design.md](/v2/sound-design#3-hard-rules) hold: nothing pitched, ringing or swelling.
-Never rip a sound from a game, an operating system or a brand (notification tones of a known device, a game's UI sounds).
+若素材库缺你需要的声音，可用其他来源（阅读许可页面并记录）：
+- Freesound（https://freesound.org）：CC0 可自由使用；CC BY 需要署名；商业影片绝不用 CC BY-NC。
+- Pixabay 音效（https://pixabay.com/service/license-summary/）：可商用、无需署名；但文件不得单独再分发，因此绝不提交进仓库。
+- Kenney 音频包（https://kenney.nl/assets，CC0）适合 UI 咔嗒与拟音；它们的许多界面音是合成的蜂鸣：加入之前先测量并试听。
+无论声音来自哪里，[sound-design.md](/v2/sound-design#3-hard-rules) 的规则都成立：不要有音高的、鸣响的、渐强的。绝不从游戏、操作系统或品牌里扒声音（知名设备的通知音、游戏的 UI 音效）。
 
-## 6. Music
+## 6. 音乐
 
-A launch film needs a licensed bed with a clear pulse (95-128 BPM for most products), modern production, no vocals unless
-the brief wants them, and a moment where it "arrives" that you can line up with the first idea.
+一部发布影片需要一段已获许可的配乐底（bed）：律动清晰（多数产品适用 95-128 BPM）、制作现代，除非创作简报要求，否则不带人声；还要有一个能与第一个创意对齐的"到来"时刻。
 
-`scripts/music-shortlist.json` lists licensed tracks that can be fetched by script, each measured: tempo, the second the beat
-is established (start the bed there), a 4-second energy profile, mood and what it suits.
+`scripts/music-shortlist.json` 收录了可通过脚本取回的已授权曲目，每条都做过测量：速度、律动确立的那一秒（配乐底从那里起）、4 秒能量曲线、情绪与适用场景。
 ```
 node scripts/sfx.mjs shortlist --mood "warm quiet family" --energy 2   # ordered by fit; filter by --vibe, --energy, --bpm, --for
 node scripts/sfx.mjs music mixkit-tech-house-vibes-130       # -> public/music/bed.mp3 + its licence and credit
 node scripts/sfx.mjs music <url> --as bed --page <page you read> --licence cc-by-4.0 --credit "..."   # any other track
 ```
-Moods in the shortlist were tagged from catalogue data. `sfx.mjs music` measures the tempo and the first beat from the
-fetched file itself and prints them (use that number for `beats()`, not a rounded one: a grid 1 % off drifts half a beat in
-25 s). Then place the track against the picture:
+短名单中的情绪标签来自素材库数据。`sfx.mjs music` 会从取回的文件本身测量速度与第一拍并打印出来（`beats()` 要用这个数，不要用取整后的：网格偏 1 %，25 s 内就会漂移半拍）。然后把曲目对到画面上：
 ```
 node scripts/sfx.mjs analyze public/music/bed.mp3                                  # its sections: the quiet stretch, the lift
 node scripts/sfx.mjs fit public/music/bed.mp3 --hit 112 --len 530 --cuts 50,96,187   # the start for this film
 ```
-`fit` lists the starts that put the film's main hit (the reveal, the flood, the name) on a beat, best first: the music lifts
-there, there is music under the whole film, the opening is not silence. With `--cuts` it shows which cuts sit off the beat
-grid (move a cut a frame or two, or let a sound carry it). For a bed that enters late (`<Music enterAt={f}>`), pass
-`--enter f`: the track plays from `startFrom` at that frame, and the printed grid is in the film's frames. Choose the track for the film's world: an editorial paper film and
-a dark-stage film should not share a bed. `shortlist --mood "<the film's world in words>"` orders the tracks by fit to
-it, ties in an order of this project's own, and puts the worked examples' beds last: never reuse a worked example's
-track or the track of your last film. `frames.mjs check` fails a film whose music runs out before it ends.
-Licences that work for a published launch film:
-- Mixkit Stock Music Free License (https://mixkit.co/license/#musicFree): web, social, ads; no credit needed; never
-  redistribute the file or register it with a Content ID service.
-- CC BY 4.0 (e.g. Kevin MacLeod / incompetech.com): free with the credit in the composer's form, in the video description.
-- Paid libraries (Artlist, Musicbed, Epidemic Sound, Uppbeat Premium): only if the user holds the subscription; their
-  licence covers what is published while it is active.
-Never synthesized or AI-generated music. Avoid tracks so popular viewers know them.
+`fit` 会列出能把影片的主重音（揭示、倾泻、片名）落在拍点上的各个起点，最优者在前：音乐在那里扬起，全片都有音乐垫底，开场不再是寂静。加上 `--cuts` 它会显示哪些剪辑点落在拍点网格之外（把剪辑点挪一两帧，或让一个声音把它带过去）。对于晚进的配乐底（`<Music enterAt={f}>`），传入 `--enter f`：曲目从该帧的 `startFrom` 处开始播放，打印出的网格也以影片帧计。按影片的世界选曲目：一部纸面编辑风格的影片与一部暗色舞台的影片不该共用一段配乐底。`shortlist --mood "<the film's world in words>"` 会按契合度排序，平局按本项目自己的次序处理，并把习作示例的配乐垫放在最后：绝不复用习作示例的曲目，也不复用你上一部影片的曲目。若影片的音乐在影片结束前就放完了，`frames.mjs check` 会判它不通过。
 
-Cut the music to the film: `startFrom` from `fit` (or at a bar where the beat is already established), cues on its
-downbeats where you can (at 120 BPM a beat is 15 frames at 30 fps), a breath (`breaths`) before the reveal, and let it ring out under the end
-card rather than stopping dead.
+以下许可适用于公开发布的发布影片：
+- Mixkit Stock Music Free License（https://mixkit.co/license/#musicFree）：网页、社交、广告；无需署名；绝不再分发该文件，也绝不把它注册进 Content ID 服务。
+- CC BY 4.0（如 Kevin MacLeod / incompetech.com）：署名即可免费使用，署名须按作曲家要求的格式写在视频描述里。
+- 付费曲库（Artlist、Musicbed、Epidemic Sound、Uppbeat Premium）：仅当用户持有订阅时使用；订阅有效期内，其许可覆盖已发布的内容。
+绝不使用合成或 AI 生成的音乐。避开热门到观众一听就认出的曲目。
+
+把音乐剪进影片：用 `fit` 给出的 `startFrom`（或在律动已确立的小节处），尽量把提示点放在它的强拍上（120 BPM 时，30 fps 下一拍是 15 帧），在揭示前留一口呼吸（`breaths`），并让音乐在片尾卡下自然余响消散，而不是戛然而止。
 
 ## 7. CREDITS.md
 
 ```
 node scripts/sfx.mjs credits > CREDITS.md     # sounds, music, pictures and every mark the film draws, with pages and licences
 ```
-then add the fonts (name, OFL) and any photo or footage the script did not fetch (page, author, licence). Deliver it with
-the film.
+然后补上字体（名称、OFL）以及脚本未取回的照片或实拍素材（页面、作者、许可）。随影片一并交付。
