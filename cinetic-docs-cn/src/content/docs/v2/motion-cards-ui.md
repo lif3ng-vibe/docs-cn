@@ -1,82 +1,38 @@
 ---
-title: "Cards and UI"
+title: "卡片与 UI"
 ---
 
-# Cards and UI
+# 卡片与 UI
 
-The product's interface is the hero of most launch films, so it has to be **real**: built in code at film size,
-legible, with specific copy and plausible data, and shown changing state. A blurry dashboard in a tilted laptop is
-decoration; a card that rewrites itself into the product is a story. All numbers at 30 fps, 1920x1080.
+产品的界面是多数发布影片的主角，所以它必须**真实**：用代码按影片尺寸搭出来、清晰可读、带着具体的文案与可信的数据，并展示出状态的变化。一台倾斜笔记本里模糊的仪表盘只是装饰；一张把自己改写成产品的卡片才是一个故事。所有数字均以 30 fps、1920x1080 计。
 
-**Start from the library.** The motion library's UI pieces ([library-ui.md](/v2/library-ui): `NoticePile`, `CardFan`,
-`BannerPop`, `RowExpand`, `PickList`, `BoardDrag`, `StepList`, `TaskRun`, `CalendarWave`, `PromptAnswer`, `ChatThread`,
-`ActionMorph`, `SettingsCard`, `PhoneDrop`, and the crafted `Pointer`) are built to the design bar in that file: take one,
-give it this product's names, data and colours, and adapt its timing. The recipes below are for what the library lacks,
-and whatever you build beside them meets the same bar.
+**从素材库起步**。motion 素材库的 UI 素材（[library-ui.md](/v2/library-ui)：`NoticePile`、`CardFan`、`BannerPop`、`RowExpand`、`PickList`、`BoardDrag`、`StepList`、`TaskRun`、`CalendarWave`、`PromptAnswer`、`ChatThread`、`ActionMorph`、`SettingsCard`、`PhoneDrop`，以及手工打磨的 `Pointer`）就是按那个文件里的设计标准打造的：挑一件，换上这个产品的名字、数据与颜色，再调整它的时序。下面的配方留给素材库缺的东西；你在它们旁边搭建的一切也要达到同样的标准。
 
-Kit (`ui.tsx`): `Theme` (`lightUI`, `darkUI`), `useArrive`, `Card`, `Window`, `Bubble`, `Thinking`, `InputBar`, `Cursor`
-(+ `cursorAt`), `Button`, `Row`, `Chip`, `Toast`, `Terminal`, `Progress`, `Avatar`. Icons: `Icon` (Lucide), `Brand`,
-`BrandTile` (real marks). Type: `Typing`, `useTyped`, `Odometer`.
+工具包（`ui.tsx`）：`Theme`（`lightUI`、`darkUI`）、`useArrive`、`Card`、`Window`、`Bubble`、`Thinking`、`InputBar`、`Cursor`（+ `cursorAt`）、`Button`、`Row`、`Chip`、`Toast`、`Terminal`、`Progress`、`Avatar`。图标：`Icon`（Lucide）、`Brand`、`BrandTile`（真实标志）。文字：`Typing`、`useTyped`、`Odometer`。
 
-## House rules
+## 通用守则
 
-1. **Real strings.** File names, version numbers, prices, counts with irregular digits (3,412 not 3,000), real
-   integrations shown with their real logos (`BrandTile`). Never lorem, never "Feature 1".
-2. **Native fonts for borrowed surfaces.** The product's UI in its own face; a third-party surface (a store, a calendar,
-   a payment sheet) in its native face so it reads as real. Kit fonts: Inter for UI, Geist for technical products, a mono
-   for code and data only (labels are sentence case in the UI face).
-3. **One focal component at a time, large, built in steps**, flat or at one gentle tilt (12° or less), or **one canvas
-   under one camera** (see `camera.md` 6.1). The component is large enough to read on a phone (UI text 30 px or more on
-   a 1920 frame, 40 px or more on a 1080-wide one, after the camera's zoom) and arrives in steps (its frame, the row that
-   matters, its state), never a whole dense screen of small text at once. Its app context (a title bar, a status bar)
-   may show, quiet and partly off frame; the focal component carries the detail. Never two windows overlapping at an
-   angle, never a chip pasted on a mock at another scale or light, not a dozen panels flying separately.
-4. **Designed like a shipped product.** Inside the focal component: avatars, names, timestamps, states and counts, small
-   icons (`Icon`), hairline dividers, hover and focus states, one title weight and muted secondary lines, even padding on
-   every pill and row, nothing cut inside its container (fit it with `useTextWidth` or shorten it). A generic white card
-   with two grey lines reads as cheap. A floating phone or laptop mock as a wrapper is not context: use a device only
-   when the device is the point.
-5. **Interaction is state change.** Check marks land, a pill flips from Add to Added, digits settle, a field becomes a
-   button. A cursor is optional; when it appears it is a character, not a pointer (section 6).
-6. **One radius family, soft shadows from one light.** Radii from one scale (e.g. 14 / 22 / 34 / pill); shadows layered
-   and soft (`softShadow`), all falling the same way, or none on flat worlds; glass only when there is something behind
-   it to blur, once a shot (`effects.md`). A card is real interface (rule 13), never decoration.
-7. **Show the work.** Processing is a working state that says what it is doing ("Reading 3,412 comments", plan lines,
-   skeletons resolved by a band; a percentage only when the number is the point, such as an upload the story waits on:
-   set `ActionMorph`'s `percent` to match) and resolves in one decisive pass; typing runs at a believable speed to the
-   end (`text.md` 4.1), with a prefix already typed when time is short.
-8. **Pixel-real where it matters.** The region the beat is about is at full detail, filled with plausible named data
-   (real-sounding people, companies and prices, different in every row, never "John Doe"). Dense UI and code are shown
-   at a readable crop, the camera going to the part that matters, for as long as an action is happening in it.
-9. **Data lands exactly.** Values, prices, progress bars and the pointer's target never overshoot; UI states change at
-   product speed (150-250 ms) while the camera and the type carry the film's pace.
-10. **Before, during, after** ([action and escalation](/v2/film-grammar#action-and-escalation)). Before (8-15 f): the
-    actor (pointer, finger, caret) and the target in one frame, the actor travelling to it on an arc. During: one contact
-    frame where the target visibly flips state (the whole button, not part of it), then 10-30 f of a working state with a
-    reason. After (20-45 f): the result where the action happened, UI text 30 px or more, held until read, then it becomes
-    the next object.
-11. **Scrolls have a reader and a stop.** A counter or a fixed marker says what the scroll is ("Reading 3,412 comments", a
-    highlight bar); the scroll stops because it found the one item that matters, which lights up. No scroll without both.
-12. **A real third-party product** appears as its real full-colour mark (`<Brand>`) or as a faithful, detailed rebuild of
-    its real screen ([entrances.md 5.7](/v2/motion-entrances#57-real-third-party-logos)); never a rough mock of a product people know.
-13. **No card that is not needed.** Type sits on the ground itself. A card, plate, pill or window appears only when it is
-    a real piece of the product's interface or does a real job in the story (a notification that arrives, a sheet the
-    user acts on); never as a box round a statement, never a white plate to make text readable over a picture
-    ([imagery](/v2/motion-imagery#house-rules) 8), never the lockup on a plate over a photograph: the lockup stands on a
-    designed ground. A needless card reads as sloppy, and over a photograph it reads as a template.
+1. **真实的字符串**。文件名、版本号、价格、位数不规整的计数（3,412 而不是 3,000），以及用真实标志（`BrandTile`）展示的真实集成。绝不用 lorem，绝不用 "Feature 1"。
+2. **借来的界面用原生字体**。产品自己的 UI 用它自己的字体；第三方界面（一家商店、一个日历、一张支付单）用它原生的字体，这样才读起来真实。工具包字体：UI 用 Inter，技术产品用 Geist，等宽字体只给代码与数据（UI 字体下的标签用句首大写）。
+3. **一次一个焦点组件，够大，分步搭建**，平放或只带一个轻缓的倾角（12 度以内），或者**一块画布在一台摄影机之下**（见 `camera.md` 6.1）。组件要大到在手机上也读得清（1920 画幅上 UI 文字 30 px 或更大，1080 宽的画幅上 40 px 或更大，按摄影机缩放之后计），并分步到来（它的边框、要紧的那一行、它的状态），绝不一次甩出一整屏密密麻麻的小字。它的应用语境（一根标题栏、一根状态栏）可以出现，安静地、部分在画外；细节由焦点组件承载。绝不两个窗口斜着交叠，绝不把一枚芯片按另一种比例或光贴在样机上，也不要十几块面板各自乱飞。
+4. **按已上线产品的标准设计**。焦点组件内部：头像、名字、时间戳、状态与计数、小图标（`Icon`）、发丝级分隔线、悬停与焦点状态、一种标题字重与弱化的次要行、每枚胶囊与每一行都均匀的内边距，没有任何东西被自己的容器裁掉（用 `useTextWidth` 适配或缩短它）。一张带两道灰线的通用白卡片读起来廉价。漂浮的手机或笔记本样机不是语境：只有当设备本身是重点时才用设备。
+5. **交互即状态变化**。对勾落定，一枚胶囊从 Add 翻成 Added，数字收尾，一个输入框变成按钮。光标可有可无；它一旦出现，就是一个角色，而不是一枚箭头（第 6 节）。
+6. **一族圆角，来自同一盏光的柔影**。圆角出自同一套尺度（如 14 / 22 / 34 / 胶囊）；阴影分层而柔和（`softShadow`），全部落向同一个方向；平坦世界里干脆不用；玻璃只在背后真有东西可模糊时用，一个镜头至多一次（`effects.md`）。卡片是真实界面（守则 13），绝不是装饰。
+7. **把工作亮出来**。处理过程是一种工作状态，要说明自己正在做什么（"Reading 3,412 comments"、计划行、由一条色带解决的骨架；只有当数字本身就是重点时才用百分比，比如故事在等待的一次上传：把 `ActionMorph` 的 `percent` 设成对应的值），并一口气果断地收尾；打字以可信的速度一路跑到结束（`text.md` 4.1），时间不够时前缀已经敲好。
+8. **要紧的地方做到像素级真实**。节拍所关涉的区域以全细节呈现，填满可信的具名数据（听上去真实的人名、公司与价格，每一行都不同，绝不用 "John Doe"）。密集的 UI 与代码以读得清的裁切呈现，摄影机推向要紧的那部分，只要那里还有动作在发生就停在那儿。
+9. **数据精确落位**。数值、价格、进度条与指针的目标从不过冲；UI 状态按产品的速度变化（150-250 ms），影片的节奏交给摄影机与文字。
+10. **之前、之中、之后**（[动作与递进](/v2/film-grammar#action-and-escalation)）。之前（8-15 f）：施动者（指针、手指、插入符）与目标同框，施动者沿一条弧线走向它。之中：一帧接触帧，目标可见地翻转状态（整个按钮，而不是它的一部分），随后 10-30 f 带着理由的工作状态。之后（20-45 f）：结果出现在动作发生的地方，UI 文字 30 px 或更大，停留到被读完，然后它变成下一个物件。
+11. **滚动有读者，也有停点**。一个计数器或一根固定的标记条说明这次滚动在做什么（"Reading 3,412 comments"、一根高亮条）；滚动停下来，是因为它找到了那一件要紧的内容，而它亮了起来。两者缺一，就不滚动。
+12. **真实的第三方产品**以它真实的全彩标志（`<Brand>`）出现，或以对其真实屏幕的忠实而细致的重建出现（[entrances.md 5.7](/v2/motion-entrances#57-real-third-party-logos)）；绝不用人们熟悉的产品的粗糙样机。
+13. **不需要的卡片绝不出现**。文字直接坐在底面上。卡片、底版、胶囊或窗口只在两种情况下出现：它是产品界面的真实一块，或在故事里真有一份工作（一条到来的通知、一张用户要操作的面板）；绝不做包着一句陈述的盒子，绝不做垫在图片上让文字可读的白底版（[imagery](/v2/motion-imagery#house-rules) 8），也绝不让组合字标坐在照片上的底版上：组合字标站在设计过的底面上。多余的卡片读起来潦草，在照片上则读起来像模板。
 
 ---
 
-## 1. Depth, stacks and fans
+## 1. 纵深、堆叠与扇形
 
-### 1.1 Depth ladder (notification stack)
-**What:** a stack of toasts in fixed **slots**; each further slot is smaller, higher-cropped, blurrier and darker. Toasts move
-between slots; the slots never move. Reads as "it keeps happening".
-**Numbers:** 5 slots, scale 1.000 / 0.943 / 0.894 / 0.849 / 0.807; visible strip of each card below the one in front 195 /
-170 / 145 / 120 px; blur 0 / 2.5 / 3 / 3.5 / 9 px; brightness 100 / 92 / 85 / 78 / 70 %. A new toast every 4 f (later 9 f):
-it starts 120 px below slot 0 at scale 0.95, opacity 0.6, blur 6 px and reaches the slot in 6 f on 0.59, 0.76, 0.87, 0.93,
-0.96, 0.98, 1.0; every older toast moves to slot + 1 on the same curve. The stack anchor climbs while arrivals happen, then
-drifts up 1.5 px/f with a +3 % push.
+### 1.1 纵深阶梯（通知堆叠）
+**是什么**：一摞停在固定**槽位**上的通知（toast）；越靠后的槽位越小、裁切越高、越模糊、越暗。通知在槽位之间移动；槽位从不移动。读起来是"它还在不断发生"。
+**数字**：5 个槽位，缩放 1.000 / 0.943 / 0.894 / 0.849 / 0.807；每张卡在前一张之下露出的可见条带 195 / 170 / 145 / 120 px；模糊 0 / 2.5 / 3 / 3.5 / 9 px；亮度 100 / 92 / 85 / 78 / 70 %。每 4 f 来一条新通知（之后 9 f）：它从槽位 0 下方 120 px 处出发，缩放 0.95、不透明度 0.6、模糊 6 px，用 6 f 走 0.59、0.76、0.87、0.93、0.96、0.98、1.0 到达槽位；每条更旧的通知沿同一曲线移到槽位 + 1。有通知到达时，堆叠锚点向上爬，随后以 1.5 px/f 上漂，再带一次 +3 % 的推进。
 
 ```tsx
 const SLOT = [{ s: 1, y: 0, b: 0, l: 1 }, { s: 0.943, y: -195, b: 2.5, l: 0.92 }, { s: 0.894, y: -365, b: 3, l: 0.85 },
@@ -91,47 +47,34 @@ toasts.map((t, i) => {
     <Toast t={darkUI} start={t.at} icon={<BrandTile name="stripe" size={52} />} title={`Order #${t.id}`} body={t.body} /></div>;
 });
 ```
-**Avoid:** fading toasts in; equal spacing; every toast sharp; per-toast blur (blur belongs to the slot); a statement set
-over the pile (set it beside the pile, or carry the top toast into the line's beat).
+**避免**：把通知淡入；等距排列；每一条都清晰；逐条设模糊（模糊属于槽位）；一句陈述压在通知堆上（放到堆的旁边，或把最上面的通知带进这行字的节拍）。
 
-### 1.2 Deck spread (fan from behind)
-**What:** three identical cards; the back two slide out from **exactly behind** the front one into a tilted fan, with lag,
-then collapse back, and the front card flies off.
-**Numbers:** back offsets at full spread (-284, -68) and (-517, -125) px; the second lags the first by 2 f; spread curve
-circ-in over 13 f into a peak with 24 px motion blur; stack tilt 0 -> -6.6 deg with a 0.6 deg settle back; per-card
-`rotateY` +4 deg (perspective 1600); back cards x0.85 brightness; camera +7.8 % quart-out over 9 f after the peak. Hold 8 f,
-collapse with the reverse ease-in over 11 f, then the front card accelerates up (x1.5 per frame) and leaves the frame at
-full speed, no fade, as the next title arrives under it.
-**Avoid:** cards from the frame edges; uniform timing for all cards.
+### 1.2 牌堆展开（从背后扇出）
+**是什么**：三张相同的卡片；后面两张从正面那张**的正后方**滑出，带滞后地展开成一个倾斜的扇形，随后收拢回去，最后正面那张飞走。
+**数字**：完全展开时后面两张的偏移 (-284, -68) 与 (-517, -125) px；第二张比第一张滞后 2 f；展开曲线 circ-in 用 13 f 冲到峰值，带 24 px 运动模糊；牌堆倾斜 0 -> -6.6 度，带回 0.6 度的落定；每张卡 `rotateY` +4 度（透视 1600）；后面的卡亮度 x0.85；峰值之后摄影机 +7.8 %，quart-out 用 9 f。停留 8 f，用反向 ease-in 在 11 f 内收拢，然后正面那张加速向上（每帧 x1.5）、全速离开画面，不淡出，此时下一个标题在它下方到来。
+**避免**：卡片从画幅边缘飞入；所有卡片同一个时序。
 
-### 1.3 Self-dealing deck
-Picture or content cards that grow in both directions (front cards out of the top card, back cards from under the deck),
-alternating every 7-8 f. Recipe in `entrances.md` 2.7.
+### 1.3 自发牌的牌堆
+图片卡或内容卡向两个方向生长（前面的卡从最顶上那张里长出，后面的卡从牌堆底下长出），每 7-8 f 交替一次。配方见 `entrances.md` 2.7。
 
-### 1.4 Dealt deck
-**What:** cards are dealt onto a pile, one every 4 f, each landing a little off the one below and revealed by a block
-dissolve, while the pile grows toward the lens.
-**Numbers:** each card offset (-0.3 %, -0.9 %) of the frame and +3 deg from the one below; it lands in one frame, and its face
-appears in a 2 f block dissolve (a 6 x 4 grid of blocks, half on the first frame, all on the second, seeded order); the
-stack scales 1.0 -> 1.3 over the deal on `ease.in`, accelerating into the cut; 6-12 cards; a soft paper tick per card.
-**Sells it:** the rhythm (every 4 f, locked to the beat) and the stack swelling.
-**Avoid:** cards flying in from the frame edges; easing each card into place.
+### 1.4 发牌堆
+**是什么**：卡片被一张张发到一堆上，每 4 f 一张，每张落得比下一张偏一点点，由一次块状叠化显形，同时牌堆朝镜头长高。
+**数字**：每张卡相对画幅偏移 (-0.3 %, -0.9 %)，相对下一张转 +3 度；它在一帧内落位，卡面用 2 f 的块状叠化显现（6 x 4 的块网格，第一帧盖住一半，第二帧全部盖住，顺序按种子打散）；发牌期间牌堆以 `ease.in` 从 1.0 缩放到 1.3，朝剪辑点加速；6-12 张卡；每张卡配一声轻柔的纸响。
+**卖点**：节奏（每 4 f 一张，锁定节拍）与牌堆的隆起。
+**避免**：卡片从画幅边缘飞入；让每张卡缓缓缓入到位。
 
 ---
 
-## 2. One container, many identities
+## 2. 一个容器，多种身份
 
-**What:** one card changes what it is, in place: the user's starting thing (a profile, a document, a repo) becomes the
-product, and the product becomes a task list.
-The container never moves while its content rewrites; the viewer sees it is *the same thing* becoming something new.
-**When:** the reveal beat of any "turns X into Y" product. The best single device for an AI product.
-**Numbers:**
-- Media swap: crossfade 2 f while `border-radius` goes 50 % -> 22 % (avatar circle becomes a product tile).
-- Title swap: remove old words **one per frame** (cut, no fade), then add new words: first word 40 % + 3 px blur -> sharp the
-  next frame, then the rest of the line 70 % -> 100 % over 2 f. A meta line swaps word groups with 2 f fades.
-- An action pill collapses from both ends to its centre (width x1.0, 0.85, 0.66) while fading (1, 0.75, 0.45) over 3 f.
-- A media row fades 0.6 -> 0.25 -> 0, sinks 12 px, blurs 6 px over 3 f.
-- Then the empty lower half fills with checklist rows (3.2), ~20 f apart.
+**是什么**：一张卡片在原地改变它是什么：用户的起点之物（一份资料、一份文档、一个仓库）变成产品，产品又变成一张任务清单。内容改写期间容器从不移动；观众看见的是*同一样东西*变成了新的东西。
+**何时**：任何"把 X 变成 Y"的产品的揭示节拍。对 AI 产品而言，这是最好用的单个手法。
+**数字**：
+- 媒体替换：交叉叠化 2 f，同时 `border-radius` 从 50 % 走到 22 %（头像圆变成产品瓦片）。
+- 标题替换：旧词**每帧移除一个**（硬切，不淡出），然后加入新词：第一个词以 40 % + 3 px 模糊出现，下一帧变锐，随后行的其余部分用 2 f 从 70 % 走到 100 %。一行元信息以 2 f 的淡变整组整组地换词。
+- 一枚动作胶囊从两端向中心塌缩（宽度 x1.0、0.85、0.66），同时淡出（1、0.75、0.45），共 3 f。
+- 一行媒体在 3 f 内淡出 0.6 -> 0.25 -> 0，下沉 12 px，模糊 6 px。
+- 然后空白下半部用清单行填满（3.2），彼此相隔约 20 f。
 
 ```tsx
 const shape = mix(at(frame, 58, 2, ease.linear), 50, 22);
@@ -141,21 +84,18 @@ const shape = mix(at(frame, 58, 2, ease.linear), 50, 22);
   <Title words={frame < 58 ? oldWords.slice(Math.max(0, frame - 58)) : newWords} />
 </Card>
 ```
-**Avoid:** rebuilding the card from scratch, or cutting to a new card.
+**避免**：从头重建这张卡片，或切到一张新卡。
 
 ---
 
-## 3. Process, status and lists
+## 3. 过程、状态与列表
 
-### 3.1 Status rows push
-**What:** a block of status rows ("Reading 41 files", "Drafting outline") grows from the bottom; each new row **pushes the
-block up from rest over 6-8 f** (`settle`, half-life 2-3 f): smooth, never a one-frame jump. The newest word of a typing status is tinted for 1-2 f.
-Rows every 20 f for a calm process; after completion, the header takes the accent and the rows vanish top-down, one every 2 f.
+### 3.1 状态行上推
+**是什么**：一块状态行（"Reading 41 files"、"Drafting outline"）从底部生长；每个新行**把整块从静止向上推起，历时 6-8 f**（`settle`，半衰期 2-3 f）：平滑，绝无单帧跳变。敲字中状态最新的那个词着色 1-2 f。
+从容的过程每 20 f 来一行；完成之后，标题取强调色，各行自上而下消失，每 2 f 一行。
 
-### 3.2 Spinner to check
-**What:** a 300 deg arc (stroke 2.5 px) rotates in **45 deg steps per frame** (stepped, not smooth) for ~10 f, closes to a full
-circle over 2-3 f, then becomes a check-circle; on that same frame the row's text goes full white and one weight heavier.
-A tick sound per check, a low thump when the last one completes.
+### 3.2 加载圈变成对勾
+**是什么**：一段 300 度的弧（描边 2.5 px）以**每帧 45 度的步进**旋转（有步进，不平滑）约 10 f，用 2-3 f 合拢成一个完整的圆，然后变成一个带勾的圆；在同一帧上，该行的文字变成纯白并加粗一档字重。每个对勾配一声滴答，最后一个完成时配一声低沉的闷响。
 
 ```tsx
 const turns = Math.floor((frame - s) ) * 45;            // stepped rotation
@@ -167,47 +107,32 @@ const close = at(frame, s + 10, 3, ease.out);
 {frame >= s + 13 && <Icon name="CircleCheck" size={36} color={t.accent} />}
 ```
 
-### 3.3 Build list with an accelerating cadence
-**What:** rows "Installing ..." (accent spinner) flip to "Done" (grey check) with a 2 f crossfade; new rows fade in over 3 f
-sliding up 20 px; the list scrolls ~62 px per row on an ease-out. Row intervals **9, 9, 9, 7, 5, 4, 3, 3 f**: the montage
-accelerates into its result.
+### 3.3 节奏加速的构建列表
+**是什么**："Installing ..." 行（强调色加载圈）以 2 f 交叉叠化翻成 "Done"（灰色对勾）；新行在 3 f 内淡入并上滑 20 px；列表以缓出每行滚约 62 px。行间隔 **9、9、9、7、5、4、3、3 f**：蒙太奇加速冲向它的结果。
 
-### 3.4 Skeleton cascade, resolved by a band
-**What:** the result's real layout first appears as skeleton bars (12 px tall, radius 6, in a light tint of the accent), one row
-per frame, each widening 30 % -> 100 % over 3-4 f (ease-in). Then a colour band sweeps left to right at ~90-110 px/f: ahead of
-it the bars, inside it (~60 px) the bars turn a warmer tint for 2 f, behind it the real text. Then zoom 1.0 -> 1.2 and scroll
-over the result. One decisive pass shows layout before content.
-**Avoid:** grey skeletons with an endless shimmer loop.
+### 3.4 骨架级联，由一条色带解决
+**是什么**：结果的真实版式先以骨架条出现（高 12 px，圆角 6，强调色的浅色调），每帧一行，每条在 3-4 f 内从 30 % 展宽到 100 %（ease-in）。然后一条色带以约 90-110 px/f 从左扫到右：它前方是骨架条，带内（约 60 px）骨架条变暖 2 f，它身后是真实文字。随后缩放 1.0 -> 1.2，在结果上方滚动。一次果断的扫过，先版式后内容。
+**避免**：灰色骨架配一段无尽循环的微光。
 
-### 3.5 Skeleton cards with sheen, then develop
-Three glass cards show grey bars and a pill; a 135-deg pale sheen pulses across all three in sync twice (~25 f per pulse,
-30 f apart); then real content develops in layers over 12 f (icon, text crossfading from the bars, photo fading up from white,
-a badge last). The winner then grows 1.24x over 11 f while the losers blur 12 px and fade over 7 f.
+### 3.5 带光泽的骨架卡片，随后显影
+三张玻璃卡上先是灰条与一枚胶囊；一道 135 度的浅色光泽在三者上同步脉动两次（每次脉动约 25 f，相隔 30 f）；然后真实内容在 12 f 内分层显影（图标、文字从灰条上交叉叠化、照片从白色中浮起、徽章最后）。随后胜者用 11 f 长到 1.24 倍，败者则用 7 f 模糊 12 px 并淡出。
 
-### 3.6 Placeholder-first rows and connectors
-Dashboard rows first appear as solid accent bars and crossfade into real rows 4 f later. Connectors draw on (line head
-~70 px/f) in the accent with a 10 px glow, stay lit ~10 f, then fade to idle grey, except the winning one. Data in motion:
-small filled dots travelling along lines or rails.
+### 3.6 占位先行的行与连接线
+仪表盘的行先以实心强调色条出现，4 f 之后交叉叠化成真实的行。连接线以强调色描画生长（线头约 70 px/f），带 10 px 辉光，亮约 10 f，随后淡成闲置的灰色，胜出的那根除外。运动中的数据：小实心圆点沿线或轨道行进。
 
-### 3.7 Event list
-Rows arrive first as a darker slab with two more slabs stacked beneath (a deck), then the top turns white and its status tag
-colours in (one colour per status); the stack below shortens by one per row. ~15 f per row.
+### 3.7 事件列表
+行先以一块更深的厚板到来，底下再叠两块厚板（一副牌堆），然后最上面那块变白，它的状态标签上色（每种状态一种颜色）；下方的牌堆随之每行减少一张。每行约 15 f。
 
-### 3.8 Flow diagram that grows
-Each step is a rectangle growing out of the previous one along one axis (a tab extends right, a connector steps, a card grows
-down from its top edge in ~6 f), with small square nodes at every joint and percentages ticking in mono a few % per frame. The
-camera pans with the growth.
+### 3.8 生长的流程图
+每个步骤都是一个矩形，沿一条轴从上一步里长出来（一个标签块向右延伸，一根连接线跨一步，一张卡片在约 6 f 内从它的顶边向下生长），每个交点上都有小方块节点，百分比用等宽字体逐帧跳动几个百分点。摄影机随生长横移。
 
 ---
 
-## 4. Chat and generation
+## 4. 聊天与生成
 
-### 4.1 Bottom-anchored chat on the ground
-**What:** no device frame: avatar and name pill at the top, items stack from the bottom. Every new item **cuts on at full
-opacity 40-70 px below its slot and slides up** with an ease-out over 11-18 f; the stack auto-scrolls one line pitch in 3-5 f
-when content grows; when crowded, items rising past a threshold blur 0 -> 3-6 px and fade to 0.38 or 0 (recency blur); the
-avatar stays sharp. A slow pull-back underneath (1.00 -> 0.95 over ~100 f).
-**Numbers:** user bubble a light tint of the accent, ink dark; assistant bubble near-white; shadows 6-10 % at 18-50 px blur.
+### 4.1 坐在底面上、底部锚定的聊天
+**是什么**：没有设备边框：头像与名字胶囊在顶部，内容项自底部向上堆叠。每个新内容项**以全不透明度在槽位下方 40-70 px 处硬切出现并上滑**，用缓出跑 11-18 f；内容长高时，堆叠在 3-5 f 内自动滚动一个行距；拥挤时，越过阈值继续上升的内容项模糊 0 -> 3-6 px，淡至 0.38 或 0（按新旧模糊）；头像保持清晰。底下带一次缓慢的拉远（约 100 f 内从 1.00 到 0.95）。
+**数字**：用户气泡用强调色的浅色调，墨迹深色；助手气泡近白；阴影 6-10 %，模糊 18-50 px。
 
 ```tsx
 const rise = (s: number) => ({ transform: `translateY(${mix(at(frame, s, 14, ease.out), 56, 0)}px)`,
@@ -217,90 +142,65 @@ const rise = (s: number) => ({ transform: `translateY(${mix(at(frame, s, 14, eas
   <div style={rise(60)}><Bubble t={t} start={-99}><Thinking /></Bubble></div>
 </div>
 ```
-The kit `Bubble` springs in from its corner (scale 0.6 -> 1); for the cut-on rise, pass `start` in the past and animate the
-wrapper as above.
+工具包的 `Bubble` 从它的角落弹入（缩放 0.6 -> 1）；要做硬切式升起，把 `start` 传到过去，并像上面那样给 wrapper 做动画。
 
-### 4.2 Thinking becomes the answer
-**What:** the typing indicator *is* the answer being born. (1) The dots pill tints toward the accent and its right edge starts
-creeping (+5 px/f, f0-5). (2) The dots vanish; the pill stretches right to the card width on a decelerating curve and a little
-down, becoming a soft horizontal gradient of the accent (f4-14). (3) A near-white front sweeps left to right across it with a
-~300 px gradient band ahead (f11-25) while the card grows **upward** (bottom anchored). (4) Text streams in behind the front:
-first lines by a soft wipe with an 80 px blurred leading edge; list rows icon first, then ~4 chars/f; the closing question
-slower, 1-2 chars/f with 2 f stalls.
-**Avoid:** dots fading out and a card fading in; an answer typed at a person's speed (a machine's answer streams).
+### 4.2 思考变成答案
+**是什么**：打字指示器*就是*正在诞生的答案。（1）圆点胶囊向强调色着色，右缘开始爬行（+5 px/f，f0-5）。（2）圆点消失；胶囊沿一条减速曲线向右拉长到卡片宽度，并略微下沉，变成强调色的一道柔和横向渐变（f4-14）。（3）一道近白的前锋从左到右扫过它，前方带着约 300 px 的渐变带（f11-25），同时卡片**向上**生长（底部锚定）。（4）文字在前锋身后流入：最初几行用软擦除，前缘带 80 px 模糊；列表行先来图标，随后约 4 字符/帧；收尾的问句更慢，1-2 字符/帧，带 2 f 的停顿。
+**避免**：圆点淡出、卡片淡入这种切换；把答案按人的速度敲出来（机器的答案是流式吐出的）。
 
-### 4.3 Send glow
-The input blurs 0 -> 16 px over 5 f and becomes a blurred pill of moving warm colour blobs (in the brand's light tints) that
-travels up to the sent bubble's place; the bubble re-sharpens over 5 f, still tinted, cooling to its normal colours by +6 f.
-The status header starts typing under it 1 f later. The send made visible.
+### 4.3 发送辉光
+输入框在 5 f 内模糊 0 -> 16 px，变成一枚由流动暖色块组成的模糊胶囊（用品牌的浅色调），旅行到已发送气泡的位置；气泡在 5 f 内重新变锐，色调仍在，到 +6 f 冷却回正常颜色。状态标题在 1 f 之后开始在它下方敲字。把"发送"这件事做成了看得见的东西。
 
-### 4.4 Streaming answers
-One block per frame top-down (header, sentence, row, row, feedback icons), each block 0.5 -> 1 opacity over 2 f; thumbnails
-inside answers arrive in the "processing" tint and turn true colour over ~5 f. A 6 % breath zoom of the camera while it streams.
+### 4.4 流式回答
+自上而下每帧一块（标题、句子、行、行、反馈图标），每块用 2 f 从 0.5 走到 1 的不透明度；回答里的缩略图以"处理中"色调到来，约 5 f 内转为真实颜色。流式输出期间摄影机做一次 6 % 的呼吸缩放。
 
 ---
 
-## 5. Inputs and presses
+## 5. 输入与按压
 
-### 5.1 Input field
-Use `InputBar` for prompts: typed text with a human cadence, a caret, a send button that lights up when text exists and dips
-when pressed (`sendAt`).
+### 5.1 输入框
+提示词用 `InputBar`：按人的节奏敲出的文字、一支插入符（caret）、一个在有文字时点亮、按下时下沉的发送按钮（`sendAt`）。
 
 ```tsx
 <InputBar t={darkUI} text="Summarise last week's churn by plan" start={20} cps={15} sendAt={96} w={1140} size={34} />
 ```
-Delete-and-retype for a URL or handle field (one char per frame deleted, a 1 f beat, then the real value typed unevenly).
-In macro, put the camera on the caret (`camera.md` 6.2).
+URL 或账号输入框用"删掉重打"（每帧删一个字符，停 1 f，再以不均匀的节奏敲入真实值）。
+微距时，把摄影机放在插入符上（`camera.md` 6.2）。
 
-### 5.2 Press
-- **Button:** dips 6 % with a brief brightening (`Button pressAt`), or 2-4 % and slightly darker for 2-3 f; release; often a
-  one-frame glow on release (fill toward white + 40-60 px glow in the accent).
-- **Send button without a cursor:** it turns the accent (or darkens) for 2 f; the input drifts up (2, 3, 5, 12 px/f) and a
-  hidden cut lands in the conversation.
-- **Drain:** the pressed control shrinks (r x0.77 over 6 f), its fill drains from the bottom up over 4 f, and the remaining
-  shape becomes the next window (`turns.md` 5.2).
-- **Copy pill:** the pill runs through the brand's colour ramp over ~9 f and lands dark with a check.
+### 5.2 按压
+- **按钮**：下沉 6 % 并短暂变亮（`Button pressAt`），或下沉 2-4 % 并略变暗 2-3 f；然后释放；释放时常常带一帧辉光（填充向白靠 + 40-60 px 的强调色辉光）。
+- **没有光标的发送按钮**：它变成强调色（或变暗）2 f；输入框上漂（2、3、5、12 px/f），一次隐藏剪辑落进对话里。
+- **排空**：被按下的控件缩小（半径 6 f 内 x0.77），填充在 4 f 内从下往上排空，剩下的形状变成下一个窗口（`turns.md` 5.2）。
+- **复制胶囊**：胶囊用约 9 f 走完品牌的色阶，最后落在深色上，带一个对勾。
 
 ```tsx
 <Button t={t} label="Deploy" pressAt={951} size={30} />
 ```
 
-### 5.3 Click feedback
-Pick one in a film and keep it:
-- **Glow bloom:** a light radial bloom (core in the light accent, half-intensity radius ~150 px, gone by ~290 px) under the
-  text and over the field's fill, appearing 2 f after the click, growing for 4 f, fading over 6 f. No sound needed.
-- **Dot + ring + wash:** a dot blooms to ~18 px with a soft halo over 3 f, a thin ring expands to ~40 px and fades over 6 f, a
-  pale ~200 px wash tints the area; **the dot persists** and is seen again in later shots (state continuity).
-**Avoid:** generic ripple rings on every click.
+### 5.3 点击反馈
+一部影片挑一种并坚持用它：
+- **辉光泛开**：一团轻的放射泛光（核心用浅强调色，半强度半径约 150 px，约 290 px 处消失），垫在文字之下、压在输入框的填充之上，在点击后 2 f 出现，生长 4 f，6 f 内淡出。不需要声音。
+- **圆点 + 圆环 + 淡染**：一个圆点在 3 f 内绽到约 18 px，带一圈柔晕；一道细环扩到约 40 px 并在 6 f 内淡出；一片约 200 px 的浅染给该区域上色；**圆点存留下来**，在后面的镜头里再次出现（状态连续性）。
+**避免**：每次点击都来一圈通用的涟漪。
 
-### 5.4 Field becomes button
-An input finishes (an odometer value settles); the box widens ~10 % and fills with the accent in 4 f; its label becomes the verb
-("Save limit"). One element, two roles.
+### 5.4 输入框变成按钮
+一个输入框完成输入（滚动数字的值落定）；方框在 4 f 内加宽约 10 % 并填上强调色；它的标签变成动词（"Save limit"）。一个元素，两个角色。
 
 ---
 
-## 6. The cursor as a character
+## 6. 作为角色的光标
 
-A cursor is optional (many great films have none: the UI acts on its own, which suits agent products). When present it has
-mass, intention and a personality.
+光标可有可无（许多优秀影片根本没有它：UI 自己行动，这很适合智能体产品）。一旦出现，它就要有分量、有意图、有性格。
 
-**Rules:**
-- **Never teleport, never glide in a straight line at constant speed.** The kit's `cursorAt` arcs every segment (bow up to
-  80 px, 12 % of the length) and eases in-out.
-- **Approach on expo-out** (peak 40-130 px/f), **dwell** 5-16 f on the target before pressing, **press** with a 2 f dip
-  (scale 0.92, plus a 4 px push toward the target), then **keep drifting** ~1-3 px/f (and ±4 deg tilt over ~1.5 s); it never
-  freezes.
-- **Enter from a frame edge** (usually the bottom) in 3-4 f with heavy blur clearing (80 -> 0 px), never pop in mid-frame.
-- **Hover the alternatives first.** Hovering two options (each lighting its hover state in 2 f) before clicking the third tells
-  the viewer there were choices.
-- **The tip leads travel**: on fast diagonals tilt it a few degrees into the direction of travel.
-- **Size is a decision:** realistic (30-46 px, 1 px outline, small shadow) for tool demos; **oversized** (cap ~1/4 of the
-  frame, white with an 8 px rounded black outline) as a playful character that hovers *above* the UI, with a same-shape grey
-  shadow far below-right (+160, +165 px) that **converges** toward it as it lands (+90/+110, +25/+50, +16/+40): the landing is
-  sold by the shadow. Over a text field it may switch to an I-beam (tilted +15 deg on its first frame, upright 3 f later).
-- It can pass *behind* a giant word for a few frames: it lives in the same space as the type.
-- **On a phone it is a touch, never a desktop cursor:** a soft fingertip disc (or a ripple) that presses and lifts, set
-  beside or below the label it taps so the label stays readable; never an arrow or a mouse hand on a phone screen.
+**守则**：
+- **绝不瞬移，也绝不以匀速沿直线滑行**。工具包的 `cursorAt` 给每一段都走弧线（弓高至多 80 px，即长度的 12 %）并缓入缓出。
+- **以指数缓出接近**（峰值 40-130 px/f），按下之前在目标上**停留** 5-16 f，**按下**时带 2 f 的下沉（缩放 0.92，外加朝目标的 4 px 推移），随后**继续漂移**约 1-3 px/f（并在约 1.5 s 内做 ±4 度的倾斜摆动）；它从不冻住。
+- **从画幅边缘进入**（通常是底边），3-4 f，重模糊随之清掉（80 -> 0 px），绝不在画面中间凭空蹦出。
+- **先悬停其他选项**。在点击第三个之前先悬停两个选项（各自在 2 f 内点亮悬停状态），等于告诉观众这里有过选择。
+- **尖端领先行进**：在快速斜向移动时，让它朝行进方向倾斜几度。
+- **尺寸是一个决定**：工具演示用写实尺寸（30-46 px，1 px 描边，小阴影）；**超大号**（上限约画幅的 1/4，白色配 8 px 圆角黑描边）则作为一个俏皮的角色悬在 UI *上方*，右下方远处有一道同形状的灰色阴影（+160, +165 px），随它落定而**汇聚**向它（+90/+110、+25/+50、+16/+40）：落地感由这道阴影卖出。悬在文本框上时可换成 I 形光标（第一帧倾斜 +15 度，3 f 后立直）。
+- 它可以从一个巨词*背后*穿过几帧：它与文字活在同一个空间里。
+- **在手机上它是触摸，绝不是桌面光标**：一片柔软的指尖圆盘（或一圈涟漪），按下并抬起，放在它所点击的标签旁边或下方，让标签保持可读；手机屏幕上绝不用箭头或鼠标手。
 
 ```tsx
 <Cursor start={226} size={44} clicks={[262]} keys={[
@@ -311,36 +211,26 @@ mass, intention and a personality.
   { f: 290, x: 1352, y: 626 },                       // keeps drifting after the click
 ]} />
 ```
-**Avoid:** a cursor in every scene; system-cursor realism in a stylised world; clicks without a visible state change.
+**避免**：每个场景都有光标；在风格化的世界里追求系统光标的写实；点击却没有可见的状态变化。
 
 ---
 
-## 7. Selection and focus
+## 7. 选择与焦点
 
-- **Focus by isolation:** others blur 4 -> 10 px and drop to 25 % brightness over 4 f; the chosen item's title and value turn
-  the accent over 3 f; a focus ring 24 px outside (2 px + 14 px glow) and a second faint ring 60 px further out for 5 f; the
-  camera pushes x1.05 -> 1.46 with one peak-speed frame and centres the chosen item.
-- **Focus by growth:** the chosen card grows 1.24x over 11 f (`cubic-bezier(0.33,0.23,0.05,0.87)`) while the others blur 12 px and
-  fade over 7 f. No checkmark, no highlight colour.
-- **Hover states** change in 2 f: ghost button -> filled; a row gains a 2 px accent outline and a 6 % accent tint.
-- **Design-tool grammar** (only when the product is an editor or builder): a 1 px selection box with square handles that snaps
-  to its content's width in one frame; handles that cut on one at a time (TL, TR, BL, BR over 6 f) and a "blink" that travels
-  around them (2 f per state); handles that stretch into bars while the box resizes, then contract; a marquee drag (translucent
-  white rectangle from a fixed corner) whose release lights a 2-3 px white outline round the selected subject for 3 f ("mask
-  applied").
+- **靠隔离来聚焦**：其余内容在 4 f 内模糊 4 -> 10 px、亮度降到 25 %；被选项的标题与数值在 3 f 内转为强调色；外侧 24 px 处一圈焦点环（2 px + 14 px 辉光），再往外 60 px 处第二圈更淡的环持续 5 f；摄影机以 x1.05 -> 1.46 推进，带一个峰值速度帧，并把被选项居中。
+- **靠生长来聚焦**：被选的卡片用 11 f 长到 1.24 倍（`cubic-bezier(0.33,0.23,0.05,0.87)`），其余卡片在 7 f 内模糊 12 px 并淡出。没有对勾，没有高亮颜色。
+- **悬停状态**在 2 f 内变化：幽灵按钮 -> 实心；一行获得 2 px 的强调色描边与 6 % 的强调色着色。
+- **设计工具的语法**（只在产品是编辑器或搭建器时用）：一个 1 px 选框带方形手柄，在一帧内吸附到内容的宽度；手柄逐个硬切出现（TL、TR、BL、BR 共 6 f），一道"眨眼"绕着它们行进（每个状态 2 f）；方框改尺寸时手柄拉伸成长条，随后收回；一次框选拖拽（从固定角落拉出的半透明白色矩形），松开时给被选主体点亮一圈 2-3 px 的白描边，持续 3 f（"遮罩已应用"）。
 
 ---
 
-## 8. Toasts, terminals and code
+## 8. 通知、终端与代码
 
-### 8.1 Toasts
-`Toast` drops in from above with a spring. Use real app icons (`BrandTile`) and plausible copy. Sound, if any, is one soft dry
-tick, quieter for each later toast; never a ding, chime or bell (`sound-design.md`). For many, use the depth ladder (1.1).
-For a pill that expands from its icon, see `entrances.md` 2.8.
+### 8.1 通知
+工具包的 `Toast` 以弹簧从上方落下。应用图标用真实的（`BrandTile`），文案要可信。若有声音，就是一声轻而干的滴答，越往后的通知越轻；绝不用叮、铃或钟声（`sound-design.md`）。数量多时用纵深阶梯（1.1）。从图标展开的胶囊见 `entrances.md` 2.8。
 
-### 8.2 Terminal
-`Terminal` prints lines on their frames: `cmd` lines type with a block caret, `out` / `ok` / `dim` lines rise 6 px and fade in
-over 6 f.
+### 8.2 终端
+`Terminal` 把各行打印在它们的帧上：`cmd` 行带方块插入符敲出，`out` / `ok` / `dim` 行上升 6 px 并在 6 f 内淡入。
 
 ```tsx
 <Terminal t={darkUI} w={1100} h={560} title="zsh" size={24} lines={[
@@ -350,57 +240,42 @@ over 6 f.
   { f: 60, text: '→ https://acme.dev', kind: 'out' },
 ]} />
 ```
-Upgrades for a CLI flow: a multi-select whose bullets become check marks one per ~5 f, a `>` marker stepping down the options,
-a Yes/No where Yes turns the accent, then the machine's output streams line by line. Push the camera in ~1.8x so the text is
-legible, pull back after. Keep the type real (real commands, real flags, real versions).
+CLI 流程的升级：一个多选，圆点每约 5 f 变成一个对勾；一个 `>` 标记沿选项逐格下移；一个 Yes/No，Yes 变成强调色；然后机器的输出逐行流式打印。把摄影机推进约 1.8 倍让文字可读，之后再拉远。文字保持真实（真实的命令、真实的旗标、真实的版本号）。
 
-### 8.3 Code card
-Code streams as a machine writes it (1-2 lines a frame), while the camera holds the one line that matters at a readable size
-(26 px or more on screen) and lights it; a pull-out afterwards may show the volume. Syntax colours from a familiar dark theme;
-one "Copy" pill pressed at the end. A code card can **peek** 30 px at the bottom before rising (`entrances.md` 2.3).
+### 8.3 代码卡片
+代码像机器书写那样流式出现（每帧 1-2 行），摄影机把要紧的那一行保持在可读尺寸（屏上 26 px 或更大）并点亮它；之后的拉远可以交代代码量。语法配色取自一个熟悉的深色主题；结尾按下一次 "Copy" 胶囊。代码卡片可以先在底部**探头** 30 px 再升起（`entrances.md` 2.3）。
 
 ---
 
-## 9. Worlds for UI
+## 9. 承载 UI 的世界
 
-- **Light UI on a clean ground:** white cards and pills (`lightUI`), real interface only, on a flat white or a designed ground, soft blue-grey shadows,
-  a light-tint user bubble, one accent that is born light and deepens. Depth of field as recency.
-- **Dark glass:** `darkUI` cards with `glass` over a picture or a scene that is really behind them, a lit top rim, a moving
-  specular streak (see `effects.md`). A flat deep tone of the accent's hue, never pure black, never a soft bloom as the ground.
-- **Product-colour stage:** flat glass cards (diagonal gradient sheen + 1 px rim at ~16 % white, no backdrop blur) on a
-  flat saturated brand ground; the ground changes only when the story changes place or state.
-- **Grid world:** UI shown flat, big and one component at a time on the same grid as the abstract shapes; sentence-case labels in the
-  UI face on chips with a coloured square bullet (20-28 px as texture, 40 px or more when read); corner handles as a recurring motif.
+- **干净底面上的浅色 UI**：白色卡片与胶囊（`lightUI`），只放真实界面，坐在平坦的白色或设计过的底面上，柔和的蓝灰阴影，浅色调的用户气泡，一个生来浅、随后加深的强调色。景深按新旧分配。
+- **深色玻璃**：`darkUI` 卡片加 `glass`，垫在真正在其身后的图片或场景上，一道受光的顶部轮廓，一道移动的镜面光条（见 `effects.md`）。底面用强调色色相的平坦深色调，绝不用纯黑，也绝不用柔泛光当底面。
+- **产品色舞台**：平坦的玻璃卡片（对角渐变光泽 + 约 16 % 白的 1 px 轮廓，不加背景模糊）坐在平坦而饱和的品牌底面上；底面只在故事改变地点或状态时更换。
+- **网格世界**：UI 平放、放大、一次一个组件，与抽象形状共用同一张网格；芯片上放着 UI 字体的句首大写标签，配一颗彩色的方形项目符号（当作纹理时 20-28 px，要读时 40 px 或更大）；角上的手柄作为反复出现的母题。
 
 ---
 
-## Integrations
+## 集成
 
-"It works with everything" is never a row of logo tiles or a stack of same-layout cards. Pick one form, by how much the
-brief hinges on it; skip the beat entirely when it does not. In every form the artefact (a line of text, a task, a chart,
-an endpoint) is the thing to read: 55 % of the frame's width or more, the largest text on screen (60 px or more), set on
-the accent or made tall rather than left as a thin strip on a white plate.
+"它与一切兼容"绝不是一排标志瓦片，也不是一摞同版式的卡片。按创作简报在多大程度上系于它来挑一种形式；若系不上，就整个跳过这个节拍。无论哪种形式，产物（一行文字、一个任务、一张图表、一个端点）都是要读的东西：占画幅宽度的 55 % 或更多，是屏上最大的文字（60 px 或更大），坐在强调色上或做得很高，而不是留在白底版上的一条细带。
 
-| Form | When | What it is |
+| 形式 | 何时 | 它是什么 |
 |---|---|---|
-| relay | two partner products matter, and how the artefact looks in each | the artefact pinned, two hosts cut round it (below) |
-| object-lock swap | "works everywhere": the number of places is the point | the artefact fixed while 5-7 host worlds swap behind it, 4-6 f each (below) |
-| sentence slot | the integrations are a list, not a demo | "Posts to [slot].": the slot swaps partner marks on the beat (below) |
-| one host, deep | one integration carries the brief | that host used for real in macro, the others in a passing line (below) |
+| 接力 | 两个伙伴产品都重要，以及产物在各自里的样子 | 产物钉在原地，两个宿主绕着它切换（见下） |
+| 物体锁定切换 | "到处都能用"：地方的数量本身就是重点 | 产物固定不动，它背后 5-7 个宿主世界轮换，每个 4-6 f（见下） |
+| 句中槽位 | 集成是一份清单，不是一次演示 | "Posts to [slot]."：槽位在节拍上轮换伙伴标志（见下） |
+| 单一宿主，做深 | 一个集成扛起整份简报 | 该宿主在微距里被真实使用，其余宿主一笔带过（见下） |
 
-### Relay
+### 接力
 
-**What:** one artefact travelling through the host products. It stays at one place on screen; around it, the host changes
-on the beat, each in a different composition.
+**是什么**：一件产物穿行于各宿主产品。它停在屏上同一个位置；环绕它，宿主在节拍上更换，每次用不同的构图。
 
-**Recipe (30 fps, 2 hosts in 1.1-1.4 s):**
-1. Host A, `full-ui`: the artefact lands in a full-bleed chat (`PartnerSurface kind="chat"` at w 2200, cropped by the frame,
-   camera 1.3x on the landed item, `landAt` lights it). 18-24 f.
-2. Cut on the beat to host B, `macro`: the same artefact as a row in a tracker, the camera at 2.5-3x so only the row, its
-   check and the tracker's mark read; the artefact's screen position is unchanged (a match cut on it). 14-18 f.
-3. A third host only when the brief names three partners and the film has the time; give it a composition neither of the
-   first two used (a split, type on a surface), on another of the world's grounds. 18-24 f.
-4. Leave on the artefact: a velocity cut, a dive into it, or a morph into the next beat's object.
+**配方**（30 fps，1.1-1.4 s 内 2 个宿主）：
+1. 宿主 A，`full-ui`：产物落位在一次满幅聊天里（`PartnerSurface kind="chat"`，宽 2200，被画幅裁切，摄影机以 1.3 倍对准落位的条目，`landAt` 点亮它）。18-24 f。
+2. 在节拍上切到宿主 B，`macro`：同一件产物作为看板里的一行，摄影机 2.5-3 倍，画面里只有这一行、它的对勾与看板的标志可读；产物的屏幕位置不变（以它为匹配剪辑）。14-18 f。
+3. 只有当简报点出三个伙伴且影片有时间时才有第三个宿主；给它一个前两者都没用过的构图（一个分屏、一块表面上的文字），底面用这个世界里的另一种。18-24 f。
+4. 在产物上离场：一次速度剪辑、一次向它的俯冲，或一次变成下一节拍物件的变形。
 
 ```tsx
 // the artefact sits at the same screen point in every host; only the host around it changes
@@ -411,34 +286,20 @@ const AT = { x: 960, y: 560 };
 ]} />
 ```
 
-**Into the relay (the artefact is born in the beat before):** the thing the product just made (the rewritten sentence, the
-generated chart) arrives at the anchor by one of: a flight from where it was made (it lifts off its page as a plate and
-flies in 12-16 f, `ease.inOut`, a small arc, scaling to its relay size; `<Relay enter={{ f, from: { x, y, scale } }}>`), a
-match cut on its box, a morph from the UI element that made it (`turns.md` 5.8), or a hard cut on the beat. The first host
-cuts in the frame it lands. A flood out of the plate's box (`<Flood from={box} to={<FirstHost />} reveal>`) is allowed only if the film has not spent its one flood elsewhere.
+**进入接力**（产物诞生在前一个节拍）：产品刚做出的东西（被改写的那句话、生成的图表）以下列方式之一到达锚点：从它诞生之处飞来（它作为一块底版从自己的页面上抬起，12-16 f 内飞来，`ease.inOut`，一条小弧线，缩放到它的接力尺寸；`<Relay enter={{ f, from: { x, y, scale } }}>`）、以它的方框为匹配剪辑、从造出它的那个 UI 元素变形而来（`turns.md` 5.8），或在节拍上一次硬切。第一个宿主在它落位的那一帧切入。从底版方框里泛滥而出（`<Flood from={box} to={<FirstHost />} reveal>`）只有在影片还没把唯一一次泛滥花在别处时才允许。
 
-**Following one artefact through real places.** When the story is a journey (a sketch that becomes a frame, then code, then a
-merged pull request), give each place its own act: the artefact arrives, a real state change happens there (converted,
-streamed, checks pass, merged), the result is held until read, and the camera travels on to the next place carrying the
-artefact. That is one demo told through several places; two unrelated demos in one film are not.
+**让一件产物穿过真实的地方**。当故事是一段旅程（一张草图变成一帧设计，再变成代码，再变成一个已合并的 pull request），给每个地方自己的幕次：产物到达，一次真实的状态变化在那里发生（被转换、被流式输出、检查通过、被合并），结果停留到被读完，然后摄影机带着产物赶往下一个地方。那是一个演示被讲过几个地方；一部影片里的两个不相干演示不是。
 
-**Avoid:** three cards of one component on one ground (a carousel); logos as decoration; a host that only shows a mark and
-moves on with nothing happening in it; the same three compositions (full-bleed, macro, tilted plane) every time.
+**避免**：一个组件的三张卡片坐在同一底面上（一部轮播）；标志当装饰；一个宿主只亮一下标志就走、里面什么都没发生；每次都是同样三个构图（满幅、微距、倾斜平面）。
 
-### Object-lock swap
+### 物体锁定切换
 
-**What:** the artefact sits fixed at frame centre, large, while the world behind it hard-cuts through 5-7 hosts (a chat, a
-tracker, a phone's lock screen, a doc, a terminal), each its own full-frame composition and ground. The swap rate says
-"everywhere". It also serves as the spectacle for a "works everywhere" claim.
-**Numbers:** 4-6 f per host, hard cuts on the beat or on its eighths, accelerating slightly (6, 6, 5, 5, 4, 4 f); each host
-pushes 1.00 -> 1.02 over its own frames; the artefact (outside the camera, `camera.md` 6.5) re-tints its plate for each
-ground in the cut frame and creeps 0.5 % across the whole run; the last host holds 12-18 f so it reads. A tick per cut.
-**Sells it:** the artefact holding its place (its slow creep, never a jump) while everything behind it changes, every
-host already pushing when it cuts in, so both sides of each cut move; each host recognisable at a glance by
-its real mark and its layout, not by reading.
-**Avoid:** hosts that share a layout; text in the hosts that must be read; moving the artefact between hosts.
+**是什么**：产物固定在画面中心，很大，而它背后的世界以硬切换过 5-7 个宿主（一次聊天、一块看板、一部手机的锁屏、一份文档、一台终端），每个宿主都有自己的满幅构图与底面。更换的速率本身就在说"到处都能用"。它也可以充当"到处都能用"这一主张的奇观。
+**数字**：每个宿主 4-6 f，硬切落在节拍或它的八分点上，略有加速（6、6、5、5、4、4 f）；每个宿主在自己的帧内推进 1.00 -> 1.02；产物（在摄影机之外，`camera.md` 6.5）在切换的那一帧为每个底面重新给自己的底版上色，并在整个过程中缓慢爬行 0.5 %；最后一个宿主停留 12-18 f 让它被读到。每次切配一声滴答。
+**卖点**：产物守住自己的位置（缓慢爬行，绝无跳变）而身后一切都在变；每个宿主切入时已经在推进，于是每次切的两侧都在动；每个宿主靠真实的标志与版式一眼可辨，不用去读。
+**避免**：共享同一版式的宿主；宿主里必须去读的文字；让产物在宿主之间移动。
 
-The kit's `<LockSwap anchor artefact={(i) => <Plate tint={PLATES[i]} />} hosts={[{ f, node }]} end>` does this; by hand:
+工具包的 `<LockSwap anchor artefact={(i) => <Plate tint={PLATES[i]} />} hosts={[{ f, node }]} end>` 做的就是这件事；手工版：
 
 ```tsx
 const hosts = [<HostChat />, <HostTracker />, <HostPhone />, <HostDoc />, <HostTerminal />], durs = [6, 6, 5, 5, 4];
@@ -448,53 +309,36 @@ while (i < durs.length - 1 && t >= durs[i]) t -= durs[i++];
 <At x={960} y={540}><Artefact plate={PLATES[i]} /></At>   {/* locked: outside the camera */}
 ```
 
-### Sentence slot
+### 句中槽位
 
-**What:** one line, "Posts to [slot]." or "Works with [slot].", whose slot swaps partner marks (each mark plus its name) on the
-beat, 3-5 of them, the last held. The integrations become one claim instead of a beat.
-**Numbers:** `<SlotLine before="Posts to" items={[{ mark, name }, ...]} times after="." />` (kit.md): the mark and the name
-roll to the next item on each frame and the centred line re-centres with a jump, so give each item 12 f or more. For a
-faster run (8-14 f a mark) the line does not re-centre: left-align it on its prefix and roll the slot with
-`<Swap items={[node, node, ...]} times>` (items may be a mark and a name; `text.md` 3.5).
+**是什么**：一行字，"Posts to [slot]." 或 "Works with [slot]."，它的槽位在节拍上轮换伙伴标志（每个标志配它的名字），共 3-5 个，最后一个停留。集成变成了一个主张，而不是一个节拍。
+**数字**：`<SlotLine before="Posts to" items={[{ mark, name }, ...]} times after="." />`（kit.md）：标志与名字逐帧滚到下一个条目，居中的整行带一次跳变重新居中，所以每个条目至少给 12 f。要更快的一轮（每个标志 8-14 f）就不重新居中：让整行按前缀左对齐，用 `<Swap items={[node, node, ...]} times>` 滚动槽位（条目可以是一个标志加一个名字；`text.md` 3.5）。
 
-### One host, deep
+### 单一宿主，做深
 
-**What:** the one integration the brief hinges on, used for real: the artefact arrives in that product in macro, a real
-state change happens there (it is posted, assigned, merged), and the other partners pass as one line of real marks on a
-moving band under it, never as tiles.
+**是什么**：简报所系的那一个集成，被真实地使用：产物在微距里到达那个产品，一次真实的状态变化在那里发生（被发布、被指派、被合并），其余伙伴作为一行真实标志在它下方的一条移动带上经过，绝不做瓦片。
 
-## Wall
+## 墙
 
-**What:** the same thing in quantity, pulled back from: the right spectacle only when the product's claim is literally a
-quantity ("every PR", "all your documents"). Otherwise pick another from the spectacle menu (`film-grammar.md` spectacle).
-**Numbers:** start on one real item, large (often the artefact the film has carried); pull back in log space and tilt while
-the other items resolve in a wave from the centre (delay = distance from the centre x 1.5-2 f, `Wall wave`); then one event
-crosses them all (`Wall event`: every item flips, lights up or takes the artefact), which is what makes the quantity mean
-something. Keep the widest frame graphic: about 40 items or fewer in view, every third or fourth on the inverse ground,
-the accent on about a quarter at the peak, the smallest label 28 px or more, a count set large on it if there is one.
-Every item is real content, never grey bars; never hundreds of tiny pale cells. The same holds for any spectacle at its
-widest frame (`film-grammar.md` spectacle).
-**Out of a relay into a wall:** start the wall on its centre item at the artefact's exact screen size (wall zoom = 1 / the
-item's scale, pivot on the item) so the cut matches on the artefact, then pull back as above. Never in a film that also floods into the relay, and never followed by the wall draining into the mark: end
-some other way (`film-grammar.md` lockups).
-**Avoid:** a wall as the default spectacle; a wall and a relay and a flood in one film; a wall whose items are all alike.
+**是什么**：同一件事以数量呈现，然后从它拉远：只有当产品的主张字面上就是一个数量（"每一个 PR"、"你所有的文档"）时，这才是对的奇观。否则从奇观菜单里另挑一个（`film-grammar.md` spectacle）。
+**数字**：从一个真实的条目开始，很大（往往就是影片一路携带的那件产物）；在对数空间里拉远并侧转，同时其余条目从中心以一道波显形（延迟 = 到中心的距离 x 1.5-2 f，`Wall wave`）；然后一个事件横扫它们全部（`Wall event`：每个条目翻转、点亮或接住产物），正是这一步让数量有了含义。最宽画幅保持图形化：视野里约 40 个条目以内，每第三或第四个放在反色底面上，峰值时约四分之一带强调色，最小的标签 28 px 或更大，若有计数就把它大字放在上面。每个条目都是真实内容，绝不是灰条；绝不是成百上千个细小的浅色格子。任何奇观在最宽画幅上同样如此（`film-grammar.md` spectacle）。
+**从接力转入墙**：让墙从它的中心条目开始，尺寸取产物的精确屏幕尺寸（墙缩放 = 1 / 该条目的缩放，支点在该条目上），让剪辑在产物上匹配，然后按上文拉远。绝不在同时泛滥进入接力的影片里用，也绝不让墙随后排空成一个标志：换一种方式收尾（`film-grammar.md` lockups）。
+**避免**：把墙当默认奇观；一部影片里既有墙又有接力又有泛滥；条目全都一个样的墙。
 
-## Not in the kit yet (build these by hand from the recipes above)
+## 尚未进工具包的（按上文配方手工搭建）
 
-- **`Fan`:** cards from behind with lag, tilt, rotateY, darkening, collapse and fly-off.
-- **`Bubble` arrival option:** `arrive="rise"` (cut on at full opacity, 40-70 px below, ease-out) besides the corner spring.
-- **`ThinkingMorph`:** dots pill -> tinted stretch -> sweeping white front -> card growing upward -> streamed text.
-- **`SendGlow`:** input -> blurred colour pill -> sent bubble.
-- **`StatusRows`:** 3-frame push, tinted newest word, top-down collapse.
-- **`Skeleton`** with a band resolve and synced sheen pulses; **`Develop`** layers for cards.
-- **`Cursor` upgrades:** idle drift and tilt wobble, dwell before clicks, a push toward the target on press, tilt into travel,
-  enter-from-edge blur, a landing shadow that converges, variants (`arrow` | `hand` | `ibeam` | `character`), and an `end` frame.
-- **`ClickBloom`** and **`ClickDot`** (dot + ring + wash, persistent).
-- **`Handles`** (blink, stretch, converge) and **`Marquee`** (the kit has `Selection`, a box with corner handles).
-- **`FieldToButton`** (the kit has `StatePill` for Add -> Added swaps).
-- **`Connector`:** line draw-on with glow, idle fade, travelling dots.
-- **`Terminal` additions:** a multi-select / confirm prompt line type, and a `cursorStep` marker.
-- **`CodeCard`:** syntax-coloured code that can stream N chars or N lines per frame.
-- **`Window`:** the traffic-light chrome is hard-coded; needs `chrome="mac" | "none" | "browser"` (URL bar) and a `radius`.
-- **Theme accent default:** `lightUI.accent` is a generic blue; films should always pass the brand's accent (a lint warning
-  when the default accent is used would help).
+- **`Fan`**：从背后出来的卡片，带滞后、倾斜、rotateY、变暗、收拢与飞离。
+- **`Bubble` 的到达选项**：除了角落弹簧，还有 `arrive="rise"`（以全不透明度硬切出现，在槽位下方 40-70 px，缓出）。
+- **`ThinkingMorph`**：圆点胶囊 -> 着色拉长 -> 扫过的白色前锋 -> 向上生长的卡片 -> 流式文字。
+- **`SendGlow`**：输入框 -> 模糊的颜色胶囊 -> 已发送气泡。
+- **`StatusRows`**：3 帧上推、最新词着色、自上而下收起。
+- **`Skeleton`** 带色带收尾与同步的光泽脉动；卡片的 **`Develop`** 分层显影。
+- **`Cursor` 升级**：闲置漂移与倾斜摆动、点击前的停留、按下时朝目标的推移、朝行进方向倾斜、从边缘进入的模糊、会汇聚的落地阴影、多种变体（`arrow` | `hand` | `ibeam` | `character`），以及一个 `end` 帧。
+- **`ClickBloom`** 与 **`ClickDot`**（圆点 + 圆环 + 淡染，持久留存）。
+- **`Handles`**（眨眼、拉伸、汇聚）与 **`Marquee`**（工具包已有 `Selection`，一个带角手柄的方框）。
+- **`FieldToButton`**（Add -> Added 的替换，工具包已有 `StatePill`）。
+- **`Connector`**：带辉光的线条描画、闲置淡出、行进的圆点。
+- **`Terminal` 增补**：多选 / 确认提示的行类型，以及一个 `cursorStep` 标记。
+- **`CodeCard`**：带语法配色的代码，可按每帧 N 个字符或 N 行流式输出。
+- **`Window`**：红绿灯窗饰是硬编码的；需要 `chrome="mac" | "none" | "browser"`（URL 栏）与一个 `radius`。
+- **主题强调色默认值**：`lightUI.accent` 是一个通用蓝色；影片应当始终传入品牌的强调色（默认强调色被使用时给一个 lint 警告会有帮助）。

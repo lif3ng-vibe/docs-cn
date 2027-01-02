@@ -1,110 +1,45 @@
 ---
-title: "Worlds: the graphic languages a film can live in"
+title: "世界：一部影片可以栖身的图形语言"
 ---
 
-# Worlds: the graphic languages a film can live in
+# 世界：一部影片可以栖身的图形语言
 
-A film lives in **one world**: one ground system, one palette, one type pairing, one family of materials, one motion
-character and a small set of signature devices. Switching worlds mid-film is the fastest way to look generated, unless
-the concept is two worlds (before and after) or a montage: then each world is complete (its own ground, light and
-grade) and the type voice stays the same across all of them. A world may have two or three grounds, but a film changes
-ground only when its story changes place or state, the whole frame at once ([joins](/v2/film-grammar#joins)); a film
-may stay on one ground.
+一部影片栖身于**一个世界**：一套地面系统、一套色板、一组文字搭配、一个材质家族、一种运动气质，以及一小撮标志性手法。影片中途换世界是最快显得"生成味"的办法——除非概念就是两个世界（之前与之后）或一次蒙太奇：那样每个世界都是完整的（有自己的地面、光与调色），而文字的声音在所有世界里保持一致。一个世界可以有两三种地面，但影片只在故事改变地点或状态时才换地面，且整幅画面同时改变（[衔接](/v2/film-grammar#joins)）；一部影片也可以自始至终停在同一个地面上。
 
-Each world below lists: when it fits, ground (and how it is lit), palette rules, type, materials, motion character, signature devices (with
-links to recipes), the effect budget, the kit pieces that build it, and what to avoid. A film takes one of its world's
-signature devices as its own and repeats it; the others may appear once each (`film-grammar.md` devices).
+下面每个世界都列出：适合什么、地面（以及如何打光）、色板规则、文字、材质、运动气质、标志性手法（附配方链接）、特效预算、搭建它的工具包组件，以及要避免什么。一部影片会从其世界的标志性手法中取一件据为己有并反复使用；其余的每种至多出现一次（`film-grammar.md` 的手法）。
 
-## Palette rules (all worlds)
+## 色板规则（所有世界）
 
-1. **If the product has a brand, derive everything from it**: its accent, its neutrals, its face. Read the real values from
-   the live site or the press kit; a slightly wrong shade is noticeable.
-2. **For an invented brand: no purple, no violet, no green, and no default "AI" gradient** (purple-to-blue, rainbow, neon on
-   near-black). Take the one accent's hue from the product's own object or domain: name three candidate
-   objects with their hues in `BRIEF.md`, then pick the one this product alone could own (a blueprint's blue, a pool's
-   cyan, a buoy's orange, a highlighter's yellow, a darkroom's red, a peony's pink, sealing wax, honey, terracotta,
-   sand, graphite). No hue family is the safe pick: orange on cream, cobalt on cool white and wine red on white are the
-   three commonest looks and need the strongest reason. A film may also carry no accent at all: ink, white and one
-   grey. Then two neutrals and at most one secondary.
-3. **Neutral grounds by default.** The light ground is neutral or cool white (#FFFFFF to #F4F5F7); cream and warm paper
-   only for paper and print products. The dark ground is a deep tone of the accent's own hue (navy for a blue, a deep
-   teal for a cyan, an oxblood for a red), not warm black or brown.
-4. **One accent, used only for meaning** (the newest word, the selected item, the live state, the mark), on about a
-   tenth of the frame or less. Never on punctuation; at most one emphasised word or phrase a statement. An object never
-   turns the accent without a reason the viewer sees (it was selected, it went live). If the accent is everywhere, it
-   means nothing.
-5. **Gradients carry light or meaning, never decoration**: a colour ramp that encodes a state, the light on a 3D
-   object, one gradient token reused by every beam, a bold designed sweep of a brand's own colour. Never a faint gradient
-   as a ground (a pale gradient field, a dark ground with a soft bloom), never a saturated swirl of distant hues, never a
-   gradient "because it looks nice".
-6. **Dark grounds are never pure black** while content is visible (#08090C-#141414 or a deep tone of the accent), and
-   flat: the light belongs to the objects in the scene, not to a soft bloom on the ground.
-7. Real third-party logos keep their own colours (or their sanctioned mono version) inside the world's UI.
-8. **Clean grounds.** A ground is a flat clean colour (`<Ground>` is flat by default), a real picture that passes the
-   picture bar ([imagery.md](/v2/motion-imagery); never a stock wallpaper), or a bold designed scene (a lit 3D stage, a full brand field, the product's own
-   surface). Never a faint gradient field, never a dark ground with a soft bloom, no vignette, no dark corners, no
-   visible grain on a flat ground; the film's one texture family (grain on photographs, halftone, dither, a lens) lives
-   on pictures and in joins ([effects](/v2/motion-effects)). `<Ground light>` is opt-in, for a 3D stage whose object needs
-   a floor of light. Each world's **Ground** line below says what its grounds are. Never dimmed or blurred UI used as a
-   ground. A line may be a hairline when it
-   is structure (construction lines, circles, a curve to a label); a line that is the subject carries a filled object
-   riding it, not a glow.
+1. **产品有品牌时，一切从它推导**：它的强调色、它的中性色、它的字体。去线上官网或媒体资料包里读真实数值；色号稍偏一点就会被看出来。
+2. **自创品牌：不用紫色、不用紫罗兰色、不用绿色，也没有默认的"AI"渐变**（紫到蓝、彩虹、近黑底上的霓虹）。唯一强调色的色相取自产品自己的对象或领域：在 `BRIEF.md` 里列出三个候选对象及其色相，然后挑出只有这个产品才配拥有的那一个（蓝图的蓝、泳池的青、浮标的橙、荧光笔的黄、暗房的红、牡丹的粉、火漆、蜂蜜、赤陶、沙、石墨）。没有任何一个色相家族是安全牌：奶油底上的橙、冷白底上的钴蓝、白底上的酒红是三种最常见的样子，要用就得给出最充分的理由。一部影片也可以完全不用强调色：墨色、白与一种灰。此时用两种中性色，至多再有一种次级色。
+3. **默认用中性的地面**。浅色地面是中性白或冷白（#FFFFFF 到 #F4F5F7）；奶油色与暖纸色只给纸张与印刷类产品。深色地面是强调色自己色相的一种深色调（蓝品牌用海军蓝、青品牌用深蓝绿、红品牌用牛血红），而不是暖黑或棕色。
+4. **强调色只有一个，且只用来表意**（最新的那个词、被选中的那一项、正在进行的实时状态、那个标志），占画幅约十分之一或更少。绝不用在标点上；一句陈述至多强调一个词或短语。物体绝不在观众看不出理由的情况下变成强调色（它被选中了、它上线了）。强调色若无处不在，就什么也不意味。
+5. **渐变承载光或含义，绝不承担装饰**：一条编码状态的色阶、照在 3D 物体上的光、每道光束共用的一枚渐变 token、品牌自家颜色的一次大胆而有设计的扫掠。绝不用若有若无的渐变当地面（一片苍白的渐变场、深色地面上的一团柔泛光），绝不用远处色相拼成的饱和漩涡，绝不"因为好看"就上渐变。
+6. **深色地面绝不用纯黑**（内容可见期间），用 #08090C-#141414 或强调色的一种深色调，且保持平坦：光属于场景里的物体，而不是地面上的一团柔泛光。
+7. 真实的第三方标识在世界内的 UI 里保持自己的颜色（或其核准的单色版本）。
+8. **地面要干净**。地面是一片平坦干净的纯色（`<Ground>` 默认是平的）、一张过得了图片门槛的真实图片（[imagery.md](/v2/motion-imagery)；绝不用图库壁纸），或一个大胆设计过的场景（一座打了光的 3D 舞台、一整片品牌色场、产品自己的表面）。绝不是一片若有若无的渐变场，绝不是带柔泛光的深色地面，不要暗角，不要发暗的四角，平坦地面上不要可见的颗粒；影片那一个纹理家族（照片上的颗粒、半调、抖动、一枚镜头）只活在图片与衔接里（[特效](/v2/motion-effects)）。`<Ground light>` 是可选项，给物件需要一片光地板的 3D 舞台用。下面每个世界的**地面**一行写明它有哪些地面。绝不把调暗或模糊的 UI 当地面。线可以是发丝线，只要它是结构（构造线、圆、指向标签的一条曲线）；一条成为主体的线，上面要骑着一个实心物体，而不是一团辉光。
 
-**Light and material (all worlds).** One light direction for the whole film: every shadow falls the same way, soft and
-layered (`softShadow`: several shadows with offsets and blurs doubling, each faint, tinted to the ground). Cards and
-objects sit in that light with a contact shadow, or on a clean flat rule in flat worlds. 3D is soft-lit, rounded and matte
-or frosted (`softStudio` for `GLView`, `Box` with `bevel` and `material`), never flat unlit boxes or chrome lit by hard
-strips. Glow and glass at most once a shot, and only on the accent, and light that is timed. Depth of field blurs shapes
-(`Defocus`: cards, icons, photographs, objects), never text. Depth comes from layers of real things (the product's
-surfaces, a picture the film really needs, secondary elements that react), one light direction, soft layered shadows, depth of
-field on shapes and scale jumps (a giant word cut to a small one, a dive). Every beat has two planes moving at different
-rates; the second is a picture, a layer of the product or a reacting element.
-A card is there only when it is real interface the story needs; never a white card or plate over a photograph.
+**光与材质（所有世界）**。整部影片只有一个光照方向：每道阴影都以同样的方式落下，柔和而分层（`softShadow`：几层阴影的偏移与模糊逐层加倍，每层都很淡，色调朝地面偏）。卡片与物体坐在那道光里，带一道接触阴影；扁平世界里则落在一条干净平坦的细线上。3D 是柔光下的、圆润的、哑光或磨砂的（`GLView` 配 `softStudio`，`Box` 配 `bevel` 与 `material`），绝不是没打光的扁平盒子，也绝不是被硬光条照亮的镀铬。辉光与玻璃每个镜头至多一次，只落在强调色上，且光是按节拍计时的。景深模糊形状（`Defocus`：卡片、图标、照片、物件），绝不模糊文字。纵深来自一层层真实的东西（产品的表面、影片真正需要的一张图片、会起反应的次级元素）、一个光照方向、柔和的分层阴影、形状上的景深，以及尺寸的跳变（一个巨词切到一个小词、一次俯冲）。每个节拍都有两个以不同速率运动的平面；第二个平面是一张图片、产品的一层界面，或一个起反应的元素。卡片只有在故事需要真实界面时才出现；绝不在照片上盖白卡片或底板。
 
-### Depth and the world (all worlds)
+### 纵深与世界（所有世界）
 
-One flat ground for half a film reads as cheap, however clean it is. A product's world has depth: a surface it sits on
-(a desk, a table, a shelf, the device), light from one direction with soft layered shadows on the objects, a material
-(paper, matte plastic, glass, wood), and the opening's real place (a desk, a room: built in code, or a picture that passes the bar) returning
-between the UI moments and in the payoff. Depth comes from objects, light on objects and pictures, never
-from a gradient behind them: the ban on faint gradient grounds stands. Decorative concentric arcs, diagonal hairlines
-and stray rules laid over a ground as "texture" read as filler; a line is structure or it is gone.
+半部影片都坐在一片平坦地面上，无论多干净都显得廉价。产品的世界有纵深：一个它坐落的表面（书桌、桌子、货架、设备）、来自一个方向并在物体上投下柔和分层阴影的光、一种材质（纸、哑光塑料、玻璃、木头），以及开场那处真实场所（一张书桌、一个房间：用代码搭出，或用一张过得了门槛的图片）在 UI 片段之间与收束时刻反复回归。纵深来自物体、物体与图片上的光，绝不来自它们背后的一片渐变：对若有若无的渐变地面的禁令依然有效。作为"纹理"铺在地面上的装饰性同心弧、斜向发丝线与散乱细线读作填充物；一条线要么是结构，要么消失。
 
-Kit fonts (`fonts`): `inter` (the default voice for statements and UI, with optical sizing), `geist` (a tighter
-technical sans for a developer brand, then the whole voice), `serif` (Newsreader: only for a brand whose voice is a serif,
-then every statement, or a serif wordmark), `mono` (Geist Mono: code and data inside UI or a terminal, never a statement,
-never uppercase labels), `hand` (Caveat: a sketch inside a product only). A brand's own face replaces the statement face
-when provided. Every world sets its words by [type.md](/v2/type): sentence case, statements at 430-550 sized by word
-count, one spectacle size, labels in the UI face; the **Type** lines below give each world's face and character.
+工具包字体（`fonts`）：`inter`（陈述与 UI 的默认声音，带光学字号）、`geist`（更紧凑的技术无衬线，给开发者品牌，之后整部影片的声音都用它）、`serif`（Newsreader：只给声音本就是衬线的品牌，之后每一句陈述都用它，或用作衬线字标）、`mono`（Geist Mono：UI 或终端里的代码与数据，绝不做陈述，绝不做大写标签）、`hand`（Caveat：只作产品内的一处手绘草图）。品牌自带字体在提供时替换陈述字体。每个世界都按 [type.md](/v2/type) 排文字：句首大写、陈述句按词数定于 430-550、一个奇观字号、标签用 UI 字体；下面的**文字**一行给出每个世界的字体与气质。
 
 ---
 
-## 1. Block grid
+## 1. 方块网格
 
-**Fits:** infrastructure, developer platforms, data and security products: anything that is a "system".
-**Ground:** colour fields, each place in the story owning one colour; a ground may carry a crisp 1 px grid (6-10 % contrast; e.g. 80 px
-pitch), sometimes a coarser second grid of section lines. White, a deep tone of the accent and the accent alternate as
-grounds, each flat; the blocks carry the light.
-**Palette:** a deep ink #0E1420 / white #F4F5F7 as the two main grounds; one accent (e.g. signal blue #2F5BFF, or a
-signal red #FF3B30) as the "live" colour and, when the story arrives somewhere new, a full-frame ground; 1-2 quiet secondaries for the hub
-objects (e.g. pale grey #DADDE3, sky #CFE0FF); spot red for alerts only. No gradients except one light beam and each
-object's own light.
-**Type:** one neo-grotesk (`inter`, or `geist` for a developer brand, 450-550, tracking by size), sentence case, printed
-on floors and block faces or centred; object names on white chips with a small coloured square bullet, sentence case in
-the same face at tracking 0 (40 px or more when the viewer must read them, 20-28 px as texture); `mono` only for code and
-data inside a terminal or on a block's face.
-**Materials:** isometric blocks with a small bevel, a top-lit face gradient (top lightest, left mid, right darkest) and a
-soft contact shadow (`Box bevel material="matte"`), in an orderly grid with air round the cluster; slabs, cubes, voxels;
-hairline connectors with travelling dots; halftone patches as texture.
-**Motion character:** two clocks. Digital things (mosaics, cell growth, voxels, the mark) step on twos/threes with no easing;
-the camera eases smoothly. Orthographic for system diagrams, perspective for emotional beats.
-**Signature devices:** cell bloom into a dive (`turns.md` 4.4); type printed on tilted floors and on object faces (`text.md`
-6.1-6.2); hub and dive chapters (`turns.md` 10); tile flood between grounds (`turns.md` 4.2); cipher decode on labels and the
-URL (`text.md` 5.1); cells growing by notched steps; corner collapse; UI shown flat, big, one component at a time with state
-changes and no cursor; selection boxes with corner handles; a mosaic bookend.
-**Effects:** none. One 3-frame glow in the whole film at most. No grain, no blur, no vignette.
-**Kit:** `Ground`, `GridLines`, `Box`, `shade`, `Camera` (iso: huge perspective), `At`, `Words`, `Scramble`, `Row`, `Chip`,
-`Terminal`, `Tiles`.
+**适合**：基础设施、开发者平台、数据与安全产品：一切属于"系统"的东西。
+**地面**：色场，故事里的每个地方拥有一种颜色；地面上可以有一副清晰的 1 px 网格（对比 6-10 %；例如 80 px 间距），有时再加一副更粗的分区线网格。白、强调色的一种深色调与强调色三者轮流做地面，各自平坦；光由方块承载。
+**色板**：深墨 #0E1420 / 白 #F4F5F7 作两个主地面；一种强调色（如信号蓝 #2F5BFF，或信号红 #FF3B30）作"活跃"色，并在故事到达新地方时充当满幅地面；1-2 种安静的次级色给枢纽物件（如浅灰 #DADDE3、天蓝 #CFE0FF）；点睛红只给警报。除一道光束和每个物体自己的光之外，不用任何渐变。
+**文字**：一款新怪诞体（neo-grotesk，`inter`，开发者品牌用 `geist`，450-550，字距随字号调整），句首大写，印在地板与方块面上或居中；物件名称放在带一枚小方形色点的白色芯片上，同一字体、句首大写、字距 0（观众必须读到时 40 px 或更大，作纹理时 20-28 px）；`mono` 只用于终端内或方块面上的代码与数据。
+**材质**：带小倒角的等距方块，顶光的面渐变（顶最亮、左居中、右最暗）与一道柔和的接触阴影（`Box bevel material="matte"`），排成整齐的网格，簇群四周留出空气；板、立方体、体素；带行进圆点的发丝连接线；半调色块作纹理。
+**运动气质**：两座时钟。数字性的东西（马赛克、细胞生长、体素、标志）按两帧/三帧硬步进、毫无缓动；摄影机平滑缓动。系统图用正交视角，情感节拍用透视。
+**标志性手法**：单元迸现接俯冲（`turns.md` 4.4）；文字印在倾斜地板与物体面上（`text.md` 6.1-6.2）；枢纽与俯冲章节（`turns.md` 10）；底面之间的瓦片泛滥（`turns.md` 4.2）；标签与 URL 上的密码解码（`text.md` 5.1）；细胞按缺口阶梯生长；角落塌缩；UI 以扁平、巨大、一次一个组件的方式呈现，带状态变化、不带光标；带角手柄的选择框；一个马赛克首尾呼应。
+**特效**：无。整部影片至多一处 3 帧的辉光。无颗粒、无模糊、无暗角。
+**工具包**：`Ground`、`GridLines`、`Box`、`shade`、`Camera`（iso：巨大透视）、`At`、`Words`、`Scramble`、`Row`、`Chip`、`Terminal`、`Tiles`。
 
 ```tsx
 <Ground color="#F4F5F7">
@@ -115,32 +50,21 @@ changes and no cursor; selection boxes with corner handles; a mosaic bookend.
   </Camera>
 </Ground>
 ```
-**Avoid:** flat unlit boxes, a random scatter of blocks cropping every edge, glows, glass, labels on faces under 40 px.
+**避免**：没打光的扁平盒子、每条边都被裁到的方块乱撒、辉光、玻璃、小于 40 px 的面上的标签。
 
 ---
 
-## 2. Editorial paper
+## 2. 纸面编辑
 
-**Fits:** image, design, publishing, creative tools; products whose output is pictures or pages.
-**Ground:** clean white (#FFFFFF) or, for a print or paper product, an off-white paper (#F2F1EE), flat, no grain and no
-darkened edges, sometimes a 1 px grey graph grid (120 px pitch); the product's own pictures, full bleed, as the
-alternate ground when they pass the picture bar.
-**Palette:** paper, near-black ink #0D0D0D, white type on pictures; **one accent saved for the tool grammar** (handles, corner
-squares, the brand tile): e.g. vermilion #E4472B or ultramarine #2A3FD6. The pictures carry all other colour.
-**Type:** statements in one sans (`inter` 430-500), centred, sentence case. When the brand's own voice is a serif (a
-publisher, a magazine), that serif sets every statement instead: `serif` (Newsreader) 400-600 or the brand's licensed
-serif, tracking 0 to -0.01 em, never mixed with sans statements. Large and confident, no shadows, no outlines, no glow;
-optional letterpress speckle on a serif; `inter` for UI and for labels, sentence case.
-**Materials:** bare picture cards (no radius, border or shadow) on a grid; cut-outs used for layer order; print mock-ups.
-**Motion character:** crisp and decisive: short orthogonal moves that land on a `settle` tail (half-life 2-3 f), nothing
-fades, scale changes are cuts on the beat with both sides moving; glyph rerolls may run on a stepped clock, positions
-never; slow pushes as breaths.
-**Signature devices:** tracking snap with corner markers (`text.md`); orthogonal-step grid with tint develop (`imagery.md` 2.1,
-3.1); glyph reroll and font cycle for names; staircase settle over a picture montage; type hides the swap; canvas return
-(`turns.md` 8.5); letters as windows; outpaint window; selection handles that blink, stretch and converge into the mark;
-before/after by cut on one picture; the artefact in the world (pull-backs on print and screens).
-**Effects:** grain on photographs only, never on the paper; a texture montage once if the claim needs it. No glow, no motion blur.
-**Kit:** `Ground`, `GridLines`, `Photo`, `Words` (cut/rise), `Scramble`, `Camera`, `CornerMarks`, `chain`.
+**适合**：图像、设计、出版、创意工具；产出是图片或页面的产品。
+**地面**：干净的白（#FFFFFF），印刷或纸张类产品则用米白纸色（#F2F1EE），平坦、无颗粒、四角不发暗，有时一副 1 px 灰色方格网格（120 px 间距）；产品自己的图片满出血铺开，过得了图片门槛时充当替换地面。
+**色板**：纸色、近黑的墨 #0D0D0D、图片上的白字；**一种强调色专留给工具语法**（手柄、角上的方点、品牌 tile）：如朱红 #E4472B 或群青 #2A3FD6。其余颜色全部由图片承载。
+**文字**：陈述用一款无衬线（`inter` 430-500），居中，句首大写。当品牌自己的声音是衬线（出版社、杂志）时，改由那款衬线排每一句陈述：`serif`（Newsreader）400-600 或品牌授权的衬线体，字距 0 到 -0.01 em，绝不与无衬线陈述混用。大而自信，无阴影、无描边、无辉光；衬线上可加凸版印刷斑点；UI 与标签用 `inter`，句首大写。
+**材质**：网格上的素面图片卡（无圆角、无边框、无阴影）；剪影用来交代图层顺序；印刷样机。
+**运动气质**：干脆利落：短促的正交移动，落在 `settle` 尾巴上（半衰期 2-3 f），什么都不淡出，尺寸变化是踩在节拍上的硬切且两侧都在动；字形重掷可以跑在阶梯时钟上，位置绝不可以；慢推当作呼吸。
+**标志性手法**：带角标记的字距吸附（`text.md`）；正交步进网格配色调显影（`imagery.md` 2.1、3.1）；名字的字形重掷与字体轮换；图片蒙太奇之上的阶梯落定；文字藏住替换；画布回位（`turns.md` 8.5）；字母作窗；外扩窗；会眨眼、拉伸并汇聚成标志的选择手柄；同一张图上以硬切呈现的前后对比；实物件在世界之中（印刷品与屏幕上的拉远）。
+**特效**：颗粒只加在照片上，绝不加在纸面；论断需要时可做一次纹理蒙太奇。无辉光、无运动模糊。
+**工具包**：`Ground`、`GridLines`、`Photo`、`Words`（cut/rise）、`Scramble`、`Camera`、`CornerMarks`、`chain`。
 
 ```tsx
 <Ground color="#FFFFFF">
@@ -149,143 +73,92 @@ before/after by cut on one picture; the artefact in the world (pull-backs on pri
   <Photo src="img/product-04.jpg" x={chain(frame, [[0, 1500], [6, 1380], [12, 1380], [18, 1260]])} y={300} w={360} h={450} />
 </Ground>
 ```
-**Avoid:** rounded shadowed photo cards, glass, gradients in UI, soft floaty tweens on graphics, a stepped position, a
-different grade per feature.
+**避免**：带圆角与阴影的照片卡、玻璃、UI 里的渐变、图形上软绵绵的补间、阶梯式的位置、每个功能一套调色。
 
 ---
 
-## 3. Paper collage
+## 3. 纸面拼贴
 
-**Fits:** brand identities, creative and "idea" products, manifestos; when the film should feel handmade.
-**Ground:** white or cream paper with its real fibre, flat; a flat deep tone of the accent for the mark; torn paper layers
-over each other (photographic only with the user's or the product's pictures).
-**Palette:** white #FFFFFF (cream #F8F1E6 only for a paper or print product), ink #16181C, one accent (e.g. ultramarine
-#2A3FD6 or vermilion #E4412B); all imagery through **one**
-gradient-map grade derived from the palette (`imagery.md` 1).
-**Type:** one voice for every statement: `inter` 430-550, or, when the brand's voice is a serif, that serif (`serif`
-400-600) and never both; sentence case, no caps lines. Resting lines stay modest next to the pieces (84-100 px for a
-5-6 word line), with one giant word as the spectacle; the cream label strip carries one sentence-case line in the same
-face.
-**Materials:** cut-out engravings recoloured into the palette, one 3D render, torn paper with white fibre fringes, a cream label
-strip, frosted glass for the one UI moment.
-**Motion character:** **mixed clocks**: pieces on 6 fps steps (hold 5 f), sprites on 2-3 f per cel, a smooth camera on every
-frame; pieces cut on, never slide.
-**Signature devices:** paper build (`imagery.md` 4.1); torn steps with text on each layer (`turns.md` 9); develop from white;
-edge dots; pixel bridge if the mark has pixel heritage; glyph-append wordmark with re-centring by cuts; orbit tiles with bloom
-ends; card flip swap for stationery.
-**Effects:** grain on photos only; flat grounds; glow only on the end card, if at all.
-**Kit:** `Photo`, `Words` (cut), `Camera`, `Pixelate`, stop-motion clock, `Grain` scoped to photos.
-**Avoid:** drop shadows on pieces, smooth slides of paper, a different grade per picture.
+**适合**：品牌视觉、创意与"点子"类产品、宣言；想要影片有手工感时。
+**地面**：带真实纤维的白色或奶油色纸张，平坦；标志放在强调色的一种平坦深色调上；撕纸层层相叠（若用照片，只能用用户或产品自己的图片）。
+**色板**：白 #FFFFFF（奶油色 #F8F1E6 只给纸张或印刷类产品）、墨 #16181C、一种强调色（如群青 #2A3FD6 或朱红 #E4412B）；所有图像都过一道从色板推导的**唯一**渐变映射调色（`imagery.md` 1）。
+**文字**：每句陈述一个声音：`inter` 430-550；品牌声音是衬线时用那款衬线（`serif` 400-600），两者绝不同时出现；句首大写，没有全大写的行。静置的行在拼贴件旁保持克制（5-6 词的行用 84-100 px），用一个巨词作奇观；奶油色标签条用同一字体写一行句首大写的字。
+**材质**：重新上色进色板的剪贴版画、一个 3D 渲染、带白色纤维毛边的撕纸、一条奶油色标签条、磨砂玻璃留给唯一一处 UI 时刻。
+**运动气质**：**混合时钟**：拼贴件按 6 fps 步进（停留 5 f），精灵图每格 2-3 f，摄影机每帧都平滑；拼贴件硬切入场，绝不滑入。
+**标志性手法**：纸面搭建（`imagery.md` 4.1）；撕纸阶梯、每层带文字（`turns.md` 9）；从白色显影；边缘圆点；标志有像素血统时的像素桥；逐字形追加的字标、以硬切重新居中；带迸现收尾的环绕瓦片；文具场景的卡片翻转替换。
+**特效**：颗粒只加在照片上；地面平坦；辉光至多给片尾卡，有也仅此一处。
+**工具包**：`Photo`、`Words`（cut）、`Camera`、`Pixelate`、定格时钟、限定在照片上的 `Grain`。
+**避免**：拼贴件上的投影、纸张的平滑滑动、每张图一套调色。
 
 ---
 
-## 4. Soft air
+## 4. 柔和空气
 
-**Fits:** personal assistants, consumer AI, calm productivity, wellbeing; products that should feel light and kind.
-**Ground:** a flat pale ground (#F4F6F8) and soft daylight built in code (light falling across the frame, the product's
-own surfaces); a daylight photograph only when it passes the picture bar, never with a card or UI plate laid over it;
-never a blurred-blob sky field.
-**Palette:** sky, white, charcoal ink #2B2F33, **one accent that is born light and deepens** (e.g. a clear blue #2F7BF6
-born at #A9CBFB, or a rose #E8576F born at #F6B5C0), one cool secondary (a pale sky blue) used sparingly.
-**Type:** one soft neo-grotesk for everything (`inter` 450-500 statements, 400 UI) in the ink, centred; accent words
-born light; resting lines at the low end of their size range.
-**Materials:** white pills, bubbles and cards with very soft layered blue-grey shadows (`softShadow`); white glass tiles
-with a 1 px rim (one a shot); matte clay or soft CG objects under `softStudio`, with shallow depth of field
-(`Defocus`); no device chrome.
-**Motion character:** few cuts (6-10 in 35 s), one continuous camera through morphs; cut-on words with rising second lines;
-ease-out arrivals with no overshoot; depth of field as recency.
-**Signature devices:** cut-on stack; occluder crane; orbit with per-object focus; bottom-anchored chat with recency blur;
-thinking-to-answer morph; caret-follow camera; button-to-window; iris under the UI; type fly-through; mark drawn during its own
-entrance. A recurring shape (the circle) as the through-line.
-**Effects:** depth of field, one click glow bloom, one rim light; motion blur on fast moves only. No grain, no vignette.
-**Kit:** `Photo`, `Ground`, `Card`, `Bubble`, `Thinking`, `InputBar`, `Cursor` (on a phone, `Pointer touch`), `Words`, `Typing`, `Camera`, the library's UI
-pieces, `lightUI` with the brand accent.
+**适合**：个人助理、消费级 AI、从容的效率工具、身心健康产品；应该显得轻盈而友善的产品。
+**地面**：平坦的浅色地面（#F4F6F8），配用代码搭出的柔和日光（光斜落过画幅、落在产品自己的表面上）；日光照片只在过得了图片门槛时用，且绝不在上面盖卡片或 UI 底板；绝不用模糊光斑拼成的天空场。
+**色板**：天蓝、白、炭墨 #2B2F33、**一种生来浅、随后加深的强调色**（如清澈蓝 #2F7BF6 生于 #A9CBFB，或玫瑰红 #E8576F 生于 #F6B5C0），一种冷调次级色（浅天蓝）节制使用。
+**文字**：一切都用一款柔和的新怪诞体（陈述 `inter` 450-500，UI 400），用墨色、居中；强调词生来浅色；静置的行取其字号区间的低端。
+**材质**：白色胶囊、气泡与卡片，带极柔和的分层蓝灰阴影（`softShadow`）；带 1 px 边圈的白玻璃瓦片（每镜头一块）；`softStudio` 之下的哑光陶土或柔和 CG 物件，配浅景深（`Defocus`）；没有设备外壳。
+**运动气质**：剪辑很少（35 s 里 6-10 次），一次连续摄影机穿过变形；硬切入场的词、第二行升起；缓出抵达、绝不过冲；以景深标记最新。
+**标志性手法**：硬切入场的堆叠；遮挡物升降；逐物件对焦的环绕；底部锚定的聊天流、旧消息被景深柔化；从思考到答案的变形；跟随光标的摄影机；按钮变成窗口；UI 之下的光圈；文字穿行飞行；标志在自己的入场中被画出。用一个反复出现的形状（圆）作贯穿线。
+**特效**：景深、一次点击辉光泛光、一道轮廓光；运动模糊只给快速移动。无颗粒、无暗角。
+**工具包**：`Photo`、`Ground`、`Card`、`Bubble`、`Thinking`、`InputBar`、`Cursor`（手机上是 `Pointer touch`）、`Words`、`Typing`、`Camera`、素材库的 UI 组件、带品牌强调色的 `lightUI`。
 
 ```tsx
 <Photo src="img/morning-room.jpg" grade={{ dark: '#2B2F33', light: '#F4F6F8' }} zoom={1.04} />
 ```
-**Avoid:** phone mocks, blurred-blob or gradient fields, dark gradients, neon, glass with heavy blur, many cuts.
+**避免**：手机样机、模糊光斑或渐变场、深色渐变、霓虹、重模糊的玻璃、频繁的剪辑。
 
 ---
 
-## 5. Dark stage, shaped light and glass
+## 5. 暗色舞台、塑形光与玻璃
 
-**Fits:** brand films for platforms and tools that want spectacle; launches of a "flagship"; wordless films with a voice-over.
-**Ground:** a flat deep tone of the brand's hue (a navy #0A1226 for a blue brand, never #000); the light is the hero's
-own (shaped beams, the object's glow, a lit floor under it in a 3D stage), never a soft bloom on the ground.
-**Palette:** one **gradient token** (three neighbouring hues from the brand, e.g. cobalt #2F5BFF -> sky #7FB2FF -> ice
-#E3F0FF, or red #FF3B30 -> coral #FF7A66 -> blush #FFE1DA) reused in every beam, bar and glow; white for light cores; the
-dark ground. For invented brands avoid the magenta-violet "synthwave" family entirely.
-**Type:** almost none on screen: the one word or the wordmark in `inter` or `geist` 600-700, sentence case; any other
-line at 430-550. Restraint is the point after the spectacle.
-**Materials:** one hero object, soft-lit (`softStudio`), smooth and rounded, matte or frosted glass (per-face tints, a
-fresnel rim, interior light, frost-to-clear states), with a real contact shadow; additive shaped light (pillars,
-hard-edged cones, arcs that thin with distance); no faceted chrome, no wireframe edges.
-**Motion character:** one continuous flight; few hard cuts, each on motion; pull-backs establish, accelerating pushes leave;
-light timed as events (a charge, a dock, a beam opening).
-**Signature devices:** hero relay (one object in every scene, `film-grammar.md` 3.4); light first (glow, solid, rig); z-fly
-entrance; two-shape lens iris; snap morph hidden in motion blur; docking flow bar; locked hero over a drifting world
-(night, then day, when the story's time changes); screen becomes world; lights-out exit; the mark assembled from the
-motifs.
-**Effects:** bloom on each light source in its own hue, glows sized to source (one a shot), motion blur on the 4-6
-fastest frames; no flash; dither, never visible grain.
-**Kit:** `Ground`, `GLView` + `softStudio`, `Defocus`, `Camera`, `At`, `Sheen`, `Card glass`, `darkUI` with the brand accent.
+**适合**：想要奇观的平台与工具的品牌影片；"旗舰"的发布；无对白、只有旁白的影片。
+**地面**：品牌色相的一种平坦深色调（蓝品牌用海军蓝 #0A1226，绝不用 #000）；光是主角自己的（塑形光束、物体的辉光、3D 舞台里它脚下那片受光的地板），绝不是地面上的一团柔泛光。
+**色板**：一枚**渐变 token**（品牌自己的三个相邻色相，如钴蓝 #2F5BFF -> 天蓝 #7FB2FF -> 冰白 #E3F0FF，或红 #FF3B30 -> 珊瑚 #FF7A66 -> 霞红 #FFE1DA），每道光束、光条与辉光都复用它；白色给光核；再加上深色地面。自创品牌完全避开品红-紫罗兰的"合成波"家族。
+**文字**：画面上几乎不放：那一个词或字标用 `inter` 或 `geist` 600-700，句首大写；其余任何行都在 430-550。奇观之后，克制才是重点。
+**材质**：一件主角物件，柔光照明（`softStudio`），平滑圆润，哑光或磨砂玻璃（逐面着色、菲涅耳轮廓、内部的光、由磨砂转通透的状态），带一道真实的接触阴影；加色的塑形光（光柱、硬边光锥、随距离变细的弧）；不要多面切割的镀铬，不要线框边。
+**运动气质**：一次连续的飞行；硬切很少，每次都切在运动上；拉远用来建立场景，加速的推近用来离开；光作为事件被计时（一次蓄能、一次停靠、一道光束张开）。
+**标志性手法**：主角接力（每个场景都有同一件物体，`film-grammar.md` 3.4）；光先到（辉光、实体、灯架）；沿 Z 轴飞入；两形镜头光圈；藏在运动模糊里的利落变形；停靠进度条；世界漂移而主角锁定（故事的时间改变时，先夜后昼）；屏幕变成世界；熄灯退场；由母题拼装出的标志。
+**特效**：每个光源以自己的色相泛光，辉光与光源相称（每镜头一处），运动模糊只给最快的 4-6 帧；不闪光；用抖动，绝不用可见颗粒。
+**工具包**：`Ground`、`GLView` + `softStudio`、`Defocus`、`Camera`、`At`、`Sheen`、`Card glass`、带品牌强调色的 `darkUI`。
 
 ```tsx
 <Ground color="#0A1226">
   <Camera keys={[{ f: 0, zoom: 1 }, { f: 70, zoom: 0.9, curve: ease.out }]}><StageLights /><Hero /></Camera>
 </Ground>
 ```
-**Avoid:** white glows on coloured light, fog cones, a different hero per scene, pure black, warm black or brown stages,
-neon on black, text on every beat.
+**避免**：彩色光上的白色泛光、雾锥、每个场景一个不同的主角、纯黑、暖黑或棕色的舞台、黑底霓虹、每个节拍都压文字。
 
 ---
 
-## 6. Footage + glass UI
+## 6. 实拍素材 + 玻璃 UI
 
-**Fits:** consumer and health/finance apps with a human story; products used in real life.
-**Only with footage the user gave or the product's own** that passes the
-[picture bar](/v2/motion-imagery#house-rules); without it, choose another world. The glass is real interface, never a
-plate for a line.
-**Ground:** that footage (low saturation, always slowly pushing), shown through masks and glass; flat
-deep or pale grounds between plates; the ground changes when the story changes place.
-**Palette:** a deep tone of the accent (e.g. #0A1622) and a bright pale (#F6F7F9) as the two poles; one accent family
-(e.g. cyan #22B8E8 -> deep teal-blue #0E6E9C, or amber when the product's object is warm); colour temperature contrast
-comes from the footage (one warm human shot is the warmest frame in the film).
-**Type:** one sans (`inter` 430-550, 600-700 only for the one headline word), centred, sentence case, sized by word count
-(most lines 84-150 px); key lines with a light left-to-right gradient that sweeps and parks on the key word (lit from one
-side); a blurred copy as glow only on hero words.
-**Materials:** frosted glass pills, bubbles, cards and windows, each blurring **what is really behind it** (6-28 px scaled to
-the slab), rims lit from above, the primary control opaque (black); thin outline icons (`Icon`).
-**Motion character:** every hold drifts; transitions motivated by motion or light; UI planes are objects (rise, yaw, whip) and
-square up only to be read; 3D only for one model inside an app card.
-**Signature devices:** iris from a seed glyph onto a plate; velocity-matched jump cut; accelerating example cycle; tint band
-headline; carried word; staged push wipe from footage to product; light flood cut; decode + beat shimmer status; skeleton cards
-that develop; selection by growth; white fly-through panel; manifesto line built word by word; wordmark slam and swell.
-**Effects:** backdrop blur scaled to slab size, lit rims, text glow on hero words, sheens on the beat, motion blur on fast
-frames. No flash, no vignette; grain only on the footage.
-**Kit:** `OffthreadVideo`, `Photo`, `Card glass`, `InputBar`, `Cursor` (on a phone, `Pointer touch`), `Words`, `Swap`, `Iris`, `Push`, `Sheen`.
-**Avoid:** footage as wallpaper; glass over flat colour; a flat screenshot sliding in; gradient fields as grounds.
+**适合**：有人味故事的消费级与健康/金融应用；在真实生活里被使用的产品。
+**只在用户提供的或产品自己的实拍素材**过得了[图片门槛](/v2/motion-imagery#house-rules)时才用；没有素材，就另选一个世界。玻璃是真实界面，绝不是垫一行字的底板。
+**地面**：就是那些实拍素材（低饱和、始终缓慢推近），透过遮罩与玻璃展示；各底板之间用平坦的深色或浅色地面；故事换地方时地面跟着换。
+**色板**：强调色的一种深色调（如 #0A1622）与一种明亮的浅色（#F6F7F9）作两极；一个强调色家族（如青 #22B8E8 -> 深蓝绿 #0E6E9C；产品的对象偏暖时用琥珀色）；色温对比来自实拍素材（一张温暖的人物镜头是全片最暖的一帧）。
+**文字**：一款无衬线（`inter` 430-550，600-700 只给那一个标题词），居中，句首大写，按词数定字号（多数行 84-150 px）；关键行带一道从左到右的浅渐变，扫过并停在关键词上（从一侧受光）；模糊副本充当辉光，只给主角词。
+**材质**：磨砂玻璃的胶囊、气泡、卡片与窗口，各自模糊**真正在它背后的东西**（6-28 px，随玻璃板尺寸缩放），边圈从上方受光，主控件不透明（黑色）；细线描边图标（`Icon`）。
+**运动气质**：每个停留都在漂移；转场由运动或光驱动；UI 平面是物体（升起、偏航、甩动），只在要被阅读时才摆正；3D 只用于应用卡内的一件模型。
+**标志性手法**：从一枚种子字形开出的光圈落向底板；速度匹配的跳切；加速的示例循环；色带标题；被携带的词；从实拍素材到产品的分段推移擦除；光泛剪辑；解码 + 节拍微光的状态行；会显影的骨架卡；以生长完成选择；白色穿行面板；逐词搭起的宣言行；字标砸定与涨满。
+**特效**：随玻璃板尺寸缩放的背景模糊、受光的边圈、主角词上的文字辉光、踩着节拍的光泽、快速帧上的运动模糊。不闪光、无暗角；颗粒只加在实拍素材上。
+**工具包**：`OffthreadVideo`、`Photo`、`Card glass`、`InputBar`、`Cursor`（手机上是 `Pointer touch`）、`Words`、`Swap`、`Iris`、`Push`、`Sheen`。
+**避免**：实拍素材当壁纸；玻璃盖在纯色上；一张扁平截图滑进来；渐变场当地面。
 
 ---
 
-## 7. Swiss poster type
+## 7. 瑞士海报文字
 
-**Fits:** bold launches, developer tools with attitude, events, short social spots; when copy is the hero.
-**Ground:** white and full-bleed colour fields, flat; no texture; strict margins and a visible or implied column grid.
-**Palette:** black, white, and **one loud colour** (red-orange #FF3B1F, cobalt #1F3BFF or yellow #FFD400) used as full grounds
-and for one word per scene.
-**Type:** a neo-grotesk at extremes: the spectacle word giant and cropped by the frame (`inter` or `geist` 600-700,
-tracking -0.03 to -0.05 em, line height 0.85-0.95), statements at 500-550; captions 40 px or more when they carry
-meaning, 20-28 px only as texture; sentence case; flush-left on the column grid (the one world where lines leave the
-centre); numbers in tabular figures.
-**Materials:** none beyond type, rules (2-4 px), solid blocks and real logos.
-**Motion character:** hard cuts on the beat, masked rises, marquee pans, size steps as cuts; fast cadence in lists (6-12 f
-beats, every word still readable) and a long final hold.
-**Signature devices:** masked rise (`Words arrive="rise"`); marquee pair (`text.md` 8.1); giant type pan; size steps
-as cuts; colour wave on the payoff word; a full colour field when the story turns; push turns between same-tone grounds; corner collapse.
-**Effects:** none. No blur except smear on the 2-3 fastest frames of a pan.
-**Kit:** `Ground`, `Words`, `Swap`, `Push`, `Marker`, `Camera` (pans), `Brand`.
+**适合**：大胆的发布、有个性的开发者工具、活动、短社交媒体广告；文案当主角时。
+**地面**：白与满出血色场，平坦；无纹理；严格的页边距与一副可见或隐含的栏网格。
+**色板**：黑、白，与**一种响亮的颜色**（橘红 #FF3B1F、钴蓝 #1F3BFF 或黄 #FFD400），用作满幅地面，且每个场景只落在一个词上。
+**文字**：一款新怪诞体用到极致：奇观词巨大并被画幅裁切（`inter` 或 `geist` 600-700，字距 -0.03 到 -0.05 em，行高 0.85-0.95），陈述用 500-550；说明文字承载含义时 40 px 或更大，只作纹理时 20-28 px；句首大写；在栏网格上齐左排（唯一一个行离开居中的世界）；数字用等宽数字。
+**材质**：文字、规则线（2-4 px）、实心色块与真实标识之外一无所有。
+**运动气质**：踩着节拍的硬切、遮罩升起、跑马灯横移、以硬切完成的尺寸步进；列表里节奏飞快（6-12 f 一拍，每个词仍读得清），结尾停留很长。
+**标志性手法**：遮罩升起（`Words arrive="rise"`）；跑马灯对（`text.md` 8.1）；巨型文字横移；尺寸步进当硬切；收束词上的颜色波浪；故事转折时一整片色场铺满；同色调地面之间的推移转场；角落塌缩。
+**特效**：无。除横移最快 2-3 帧上的拖影外，无任何模糊。
+**工具包**：`Ground`、`Words`、`Swap`、`Push`、`Marker`、`Camera`（横移）、`Brand`。
 
 ```tsx
 <Ground color="#FF3B1F">
@@ -294,27 +167,21 @@ as cuts; colour wave on the payoff word; a full colour field when the story turn
   </Camera>
 </Ground>
 ```
-**Avoid:** centring everything, decorative gradients, glass, soft shadows, more than one accent.
+**避免**：一切都居中、装饰性渐变、玻璃、柔阴影、超过一种强调色。
 
 ---
 
-## 8. Terminal
+## 8. 终端
 
-**Fits:** CLIs, APIs, SDKs, databases, infrastructure; audiences that live in a terminal.
-**Ground:** flat graphite (#111214), optionally a crisp 1 px grid or a dot screen; panes and windows as the shapes;
-optional halftone patches as the film's texture.
-**Palette:** off-white text #E8E6E1, dim grey #7C8391, **one accent** (amber #FFB000 or cyan #4FD1FF); status colours chosen
-off-green for invented brands (cyan for ok, amber for warn, coral for error); real syntax colours inside code.
-**Type:** statements in one sans (`geist` or `inter` 450-550, sentence case), centred on the graphite or set beside the
-window they answer; `mono` only inside the terminal and windows (commands, output, file names, numbers), as written,
-26-40 px on screen after the push. Never a mono statement, never uppercase labels.
-**Materials:** windows (`Window` or chrome-less panes), block carets, ASCII rules and boxes, progress bars, real command output.
-**Motion character:** stepped: characters, carets, spinners (45 deg steps), counters by cuts; the camera smooth (push 1.4-1.8x
-to make text legible, pull back after).
-**Signature devices:** commands typed with real cadence; cipher-settle labels; multi-select checklists ticking; output bursts;
-random-order status reveals; cut counters; hidden cuts inside zoom whips; a URL that decodes on the end card.
-**Effects:** none, or a faint scanline/halftone texture. A glow only on the cursor block if the brand wants it.
-**Kit:** `Terminal`, `Typing`, `Scramble`, `Odometer`, `Progress`, `Window`, `Camera`, `GridLines`.
+**适合**：CLI、API、SDK、数据库、基础设施；住在终端里的受众。
+**地面**：平坦的石墨色（#111214），可选一副清晰的 1 px 网格或一块网点屏；窗格与窗口就是形状；可选半调色块作影片的纹理。
+**色板**：米白文字 #E8E6E1、暗灰 #7C8391、**一种强调色**（琥珀 #FFB000 或青 #4FD1FF）；自创品牌的状态色避开绿色（正常用青、警告用琥珀、错误用珊瑚色）；代码内用真实的语法高亮色。
+**文字**：陈述用一款无衬线（`geist` 或 `inter` 450-550，句首大写），居中排在石墨色上，或排在它所回应的窗口旁边；`mono` 只出现在终端与窗口内部（命令、输出、文件名、数字），按原样书写，推近后屏幕上 26-40 px。绝不用 mono 排陈述，绝不用大写标签。
+**材质**：窗口（`Window` 或无外壳的窗格）、方块光标、ASCII 规则线与框线、进度条、真实的命令输出。
+**运动气质**：步进：字符、光标、加载转轮（45 度一步）、计数器靠硬切；摄影机平滑（推近 1.4-1.8x 让文字读得清，之后拉回）。
+**标志性手法**：以真实节奏敲出的命令；密码落定的标签；逐项打勾的多选清单；成串迸出的输出；乱序出现的状态；靠硬切变化的计数器；藏在缩放甩镜里的剪辑；片尾卡上解码的 URL。
+**特效**：无，或一层极淡的扫描线/半调纹理。品牌想要时光标方块上可有一道辉光。
+**工具包**：`Terminal`、`Typing`、`Scramble`、`Odometer`、`Progress`、`Window`、`Camera`、`GridLines`。
 
 ```tsx
 <Ground color="#111214">
@@ -323,181 +190,146 @@ random-order status reveals; cut counters; hidden cuts inside zoom whips; a URL 
   </Camera>
 </Ground>
 ```
-**Avoid:** matrix rain, green-on-black hacker clichés, fake commands, unreadable tiny output.
+**避免**：矩阵字符雨、黑底绿字的黑客陈词滥调、假命令、读不清的蝇头输出。
 
 ---
 
-## 9. Pixel and dither
+## 9. 像素与抖动
 
-**Fits:** products with pixel or retro heritage, creative AI, games, identity reels.
-**Ground:** flat graphite (#121212) or a deep tone of the accent; clean white for collage; photographs graded into one
-world.
-**Palette:** off-white, graphite, one hot accent (electric blue #2D5BFF or signal red #FF3B30); the image world's gradient map
-derived from the palette; a light glow colour reserved for the end card.
-**Type:** one clean sans for every statement (`geist` or `inter` 450-550, sentence case); a serif only when the brand's
-wordmark is one; pixel faces rendered at 1/6-1/9 scale and upscaled without smoothing for single moments (a word
-resolving, the mark), never a whole statement.
-**Materials:** 1-bit sprites on a cel clock (2-3 f per cel), mosaics, ring-dot edges, halftone; one glass panel for UI.
-**Motion character:** mixed clocks: sprites and mosaics stepped, camera smooth; mosaic bridges as the cut.
-**Signature devices:** sprite resolve from coarse blocks in bursts; pixel bridge (`turns.md` 4.3); dither flare before a
-mosaic; develop from white; glyph-append wordmark; glyph birth in a travelling glow on the end card; an exact replay of the
-mark's clip as the bookend.
-**Effects:** pixel devices, grain on photos only, one end-card glow.
-**Kit:** `Pixelate`, `Photo`, `Words`, `Camera`, `Grain`, canvas upscaling for pixel faces.
-**Avoid:** generic "glitch" (RGB tearing, VHS noise), square-only mosaics on non-pixel brands, dither on flat UI.
+**适合**：有像素或复古血统的产品、创意 AI、游戏、品牌形象集锦片。
+**地面**：平坦的石墨色（#121212）或强调色的一种深色调；拼贴用干净的白；照片调色进同一个世界。
+**色板**：米白、石墨、一种炽烈的强调色（电光蓝 #2D5BFF 或信号红 #FF3B30）；图像世界用从色板推导的渐变映射；一种浅色辉光色专留给片尾卡。
+**文字**：每句陈述都一款干净的无衬线（`geist` 或 `inter` 450-550，句首大写）；衬线只在品牌字标本就是衬线时用；像素字体按 1/6-1/9 比例渲染、不经平滑地放大，只给单一时刻（一个词的显形、标志），绝不排整句陈述。
+**材质**：格时钟上的 1-bit 精灵图（每格 2-3 f）、马赛克、环点边缘、半调；UI 用一块玻璃面板。
+**运动气质**：混合时钟：精灵图与马赛克步进，摄影机平滑；马赛克桥充当剪辑。
+**标志性手法**：精灵图从粗糙方块成阵迸出、分批显形；像素桥（`turns.md` 4.3）；马赛克之前的抖动炸亮；从白色显影；逐字形追加的字标；片尾卡上一道行进辉光里的字形诞生；以标志片段的精确重放作首尾呼应。
+**特效**：像素手法、颗粒只加在照片上、片尾卡一处辉光。
+**工具包**：`Pixelate`、`Photo`、`Words`、`Camera`、`Grain`、给像素字体用的画布放大。
+**避免**：通用的"故障"风（RGB 撕裂、VHS 噪点）、非像素品牌上的纯方块马赛克、平坦 UI 上的抖动。
 
 ---
 
-## 10. Ink on white
+## 10. 白底墨迹
 
-**Fits:** AI products that should feel serious and quiet; explainers with a voice-over; abstract products (agents, indexing,
-understanding).
-**Ground:** white and nothing else: #FFFFFF, flat. No texture, no shapes. Chapters end on white, never on black.
-**Palette:** black ink #000/#111 and **colour only as state**: a ramp derived from the brand
-that every new word cools through on arrival and every outgoing element heats through on exit (for a blue brand: pale sky ->
-cobalt -> navy -> ink); pictures in a brand duotone while "processing", true colour when "found", washed out as "the archive".
-**Type:** one neo-grotesk at a regular weight (`inter` 430-450 or the brand face), black, centred captions sized by word
-count; text never scales, bounces or blurs; only colour moves.
-**Materials:** real UI on one canvas; rounded 16:9 picture cards; design-tool metaphors (selection boxes with handles,
-segmentation silhouettes, wireframes); an optional branded cursor as a character.
-**Motion character:** front-loaded: lead-heavy re-centres (60-70 % on the first frame), whips that creep then burst and cut at
-peak, entries already moving; one camera over one UI canvas in the demo act.
-**Signature devices:** ramp print (`text.md` 2.3); lead-heavy re-centre; hinge drum swaps; collapse to icon; doors part; loaded
-snap; skeleton cascade resolved by a colour band; send glow; lens-only demo with hidden cuts; state grade on footage; a
-scale-out finale; a hard music stop and silent end card.
-**Effects:** none: no grain, no bloom, no vignette, no motion blur. Light effects are colour (ramps, warm pulses, shimmers).
-**Kit:** `Ground`, `Words` (cut + `born`), `Swap`, `Typing`, `InputBar`, `Cursor` (on a phone, `Pointer touch`), `Camera`, `lightUI` with soft shadows.
+**适合**：应该显得严肃而安静的 AI 产品；带旁白的说明影片；抽象产品（智能体、索引、理解）。
+**地面**：除了白什么都没有：#FFFFFF，平坦。无纹理，无形状。章节收在白上，绝不收在黑上。
+**色板**：黑墨 #000/#111，且**颜色只作为状态**：一道从品牌推导的色阶，每个新词抵达时沿它冷却而入，每个离场元素退场时沿它升温而出（蓝品牌：浅天蓝 -> 钴蓝 -> 海军蓝 -> 墨色）；图片在"处理中"用品牌双色调，"找到"时是真彩，"归档"时洗白褪色。
+**文字**：一款常规字重的新怪诞体（`inter` 430-450 或品牌字体），黑色，居中的字幕按词数定字号；文字绝不缩放、弹跳或模糊；动的只有颜色。
+**材质**：一块画布上的真实 UI；圆角 16:9 图片卡；设计工具的隐喻（带手柄的选择框、分割剪影、线框）；一枚可选的品牌光标作为一个角色。
+**运动气质**：前重：铅坠般的重新居中（第一帧走完 60-70 %）、先蠕动再迸发并在峰值处切断的甩镜、带着运动入场的元素；演示幕里一台摄影机对准一块 UI 画布。
+**标志性手法**：色阶印字（`text.md` 2.3）；铅坠式重新居中；铰链滚筒替换；塌缩成图标；门扇分开；蓄力吸附；由一道色带收束的骨架级联；发送辉光；只在镜头里完成的演示、剪辑藏在其中；实拍素材上的状态调色；缩小式终局；一次硬性音乐停止与无声的片尾卡。
+**特效**：无：无颗粒、无泛光、无暗角、无运动模糊。光效就是颜色（色阶、暖色脉冲、微光）。
+**工具包**：`Ground`、`Words`（cut + `born`）、`Swap`、`Typing`、`InputBar`、`Cursor`（手机上是 `Pointer touch`）、`Camera`、带柔影的 `lightUI`。
 
 ```tsx
 <Ground color="#FFFFFF">
   <Words text="Know what your team knows" arrive="cut" gap={6} born="#3D6BFF" settle={7} style={{ fontFamily: fonts.inter, fontSize: 88, fontWeight: 430, letterSpacing: '-0.015em', color: '#000000' }} />
 </Ground>
 ```
-**Avoid:** any decoration; colour that does not mean a state; easing that is symmetric (it looks late on white).
+**避免**：任何装饰；不表意的颜色；对称的缓动（在白底上它显得迟）。
 
 ---
 
-## 11. Photo plates
+## 11. 照片底板
 
-**Fits:** consumer, travel, food, health and place products; manifesto and brand films; only a brief that brings its own
-strong photographs (the user's or the product's), never fetched stock.
-**Ground:** those stills as full-bleed plates, all through one gradient-map grade (`Photo grade`), each slowly
-pushing (0.2-0.6 % a frame); clean white or a deep tone of the accent as the base between them.
-**Palette:** the grade's two or three tones plus one accent for the line's key word; the pictures carry the colour.
-**Type:** one sans, centred on a calm area of the plate or on a clean band across it, never over detail; never on a
-pill, plate or card laid over the picture.
-**Materials:** pictures masked into rounded shapes (pills, circles, squircles) beside flat colour shapes; UI on the clean
-base between the plates, never over them.
-**Signature devices:** an organic iris (a cloud or scallop mask) opening from a glyph onto a plate; letters as windows;
-a duotone that develops to true colour; a slow push carried across a hard cut.
-**Avoid:** pictures from different shoots and grades; type over faces or busy detail; stock as wallpaper.
+**适合**：消费、旅行、食物、健康与地点类产品；宣言影片与品牌影片；只给自带有力照片（用户的或产品的）的简报，绝不现找图库。
+**地面**：那些静帧作满出血底板，全部过同一道渐变映射调色（`Photo grade`），每张都在缓慢推近（每帧 0.2-0.6 %）；它们之间用干净的白或强调色的一种深色调作基底。
+**色板**：调色的两三种色调，外加一种强调色给那行字的关键词；颜色由图片承载。
+**文字**：一款无衬线，居中排在底板平静的区域或横贯画面的一条干净横带上，绝不在细节之上；绝不压在盖住图片的胶囊、底板或卡片上。
+**材质**：图片被遮罩成圆角形状（胶囊、圆、方圆角），与平坦的色块并置；UI 放在底板之间的干净基底上，绝不压在底板上。
+**标志性手法**：有机光圈（云朵或扇贝遮罩）从一枚字形张开、落向底板；字母作窗；由双色调显影到真彩；一次慢推跨过一次硬切继续。
+**避免**：来自不同拍摄批次与调色的图片；文字压在人脸或繁杂细节上；图库素材当壁纸。
 
-## 12. Daylight set
+## 12. 日光布景
 
-**Fits:** consumer AI, assistants, playful products, brand films that want warmth without paper.
-**Ground:** a three.js diorama under overcast light (`GLView` + `softStudio`): a flat pale backdrop or a soft sky built in code
-behind, a floor that catches soft contact shadows.
-**Palette:** pastel neighbours of the accent (sky, peach, rose; never lilac or mint for an invented brand) on white.
-**Type:** one soft sans, centred above or beside the object with air; never on the object.
-**Materials:** matte clay, frosted glass and rounded solids with ambient occlusion and shallow depth of field
-(`Defocus`); one character or hero object at a time.
-**Signature devices:** the object turning to show a new face for each benefit; a camera orbit that stops on the name;
-a 3D mark built from small solids, then flattened into the 2D glyph.
-**Avoid:** hard shadows, chrome, black rooms, more than one hero in frame.
+**适合**：消费级 AI、助理、俏皮的产品、想要温暖而不要纸感的品牌影片。
+**地面**：阴天光下的一座 three.js 微缩场景（`GLView` + `softStudio`）：身后是用代码搭出的平坦浅色幕布或一片柔和天空，一块接得住柔和接触阴影的地板。
+**色板**：强调色的粉彩近邻（天蓝、蜜桃、玫瑰；自创品牌绝不用丁香紫或薄荷绿），铺在白上。
+**文字**：一款柔和的无衬线，居中排在物件上方或旁边，留出空气感；绝不在物件上。
+**材质**：哑光陶土、磨砂玻璃与圆润实体，带环境光遮蔽与浅景深（`Defocus`）；一次只有一个角色或主角物件。
+**标志性手法**：物件转动、每个卖点露出一个新面；停在名字上的环绕摄影机；由小实体搭成的 3D 标志，随后压平成 2D 字形。
+**避免**：硬阴影、镀铬、黑房间、画幅里超过一个主角。
 
-## 13. Brand field
+## 13. 品牌色场
 
-**Fits:** a supplied brand with one strong colour; bold launches where the colour is the identity.
-**Ground:** the brand colour as a full, bold field: flat and saturated, or a crisp designed sweep from white at the top
-into the saturated colour below (a designed scene, never a faint wash).
-**Palette:** the brand colour, white, and one ink; nothing else.
-**Type:** white or ink, centred, at 7:1 against the part of the field it sits on.
-**Materials:** white or frosted glass cards and pills on the colour, soft layered shadows tinted to the field.
-**Signature devices:** cards rising out of the field's light; reflective light bands with cropped giant type over them;
-the field's arc becoming the mark's curve.
-**Avoid:** for an invented brand, a purple or green field; a second saturated colour; type on the brightest band.
+**适合**：自带一种强色的品牌；颜色本身就是识别度的大胆发布。
+**地面**：品牌颜色作为一整片大胆的色场：平坦而饱和，或一道干净而有设计的扫掠，从顶部的白落入下方的饱和色（一个设计过的场景，绝不是一层若有若无的淡染）。
+**色板**：品牌颜色、白，与一种墨色；没有别的。
+**文字**：白或墨色，居中，与它所在的那块色场保持 7:1 的对比。
+**材质**：颜色之上的白卡或磨砂玻璃卡与胶囊，柔影分层、色调朝色场偏。
+**标志性手法**：卡片从色场的光里升起；反光的光带、上面压着被裁切的巨型文字；色场的弧变成标志的曲线。
+**避免**：自创品牌用紫色或绿色的色场；第二种饱和色；文字压在最亮的光带上。
 
-## 14. Marker on grid
+## 14. 网格上的马克笔
 
-**Fits:** planning, education, analytics and note products; films that should feel thought through by a person.
-**Ground:** clean white with a precise grid (1 px, 6-10 % contrast) or hairline construction lines.
-**Palette:** ink, one accent for the marker strokes, a pale tint of it for highlight blocks.
-**Type:** one sans, centred or on the grid; `fonts.hand` only for the marks a person makes inside the product.
-**Materials:** a ragged marker stroke (circles, underlines, arrows, a flat highlight block behind one word, a little
-offset) over precise type and UI.
-**Signature devices:** the marker circling the one thing that matters; a highlight block wiping behind the key word;
-the grid folding into a chart.
-**Avoid:** handwriting as a statement, more than one marker colour, scribbles as decoration.
+**适合**：规划、教育、分析与笔记产品；应该让人感到被一个人认真想过的影片。
+**地面**：干净的白，配一副精确的网格（1 px，对比 6-10 %）或发丝构造线。
+**色板**：墨色、一种强调色给马克笔笔触，它的浅色调给高亮色块。
+**文字**：一款无衬线，居中或排在网格上；`fonts.hand` 只用于人在产品内做出的标记。
+**材质**：一道毛边的马克笔笔触（圈、下划线、箭头、一个词背后微微错位的平坦高亮块），盖在精确的文字与 UI 之上。
+**标志性手法**：马克笔圈出唯一要紧的东西；高亮色块在关键词背后擦入；网格折叠成一张图表。
+**避免**：手写体当陈述、超过一种马克笔颜色、涂鸦作装饰。
 
-## 15. Design canvas
+## 15. 设计画布
 
-**Fits:** design, whiteboard, no-code and editing tools; products whose world is a canvas.
-**Ground:** a light-grey canvas (#F4F5F7) or a deep tone of the accent, flat, with guides appearing only while used.
-**Palette:** canvas, ink, one selection accent; the user's content carries other colour.
-**Type:** one sans for statements; labels on handles in the UI face at 40 px or more when they must be read.
-**Materials:** frames, selection boxes with corner handles, measurement guides, multiplayer pointers with names, all
-pixel-real at film size.
-**Signature devices:** a selection that resizes into the next scene; guides snapping as an object lands; handles that
-converge into the mark; `CornerMarks` framing a line.
-**Avoid:** dashed wireframes as the opening, overlapping tilted editor windows, a dozen pointers at once.
+**适合**：设计、白板、无代码与剪辑工具；世界就是一块画布的产品。
+**地面**：浅灰画布（#F4F5F7）或强调色的一种深色调，平坦，参考线只在被使用时出现。
+**色板**：画布色、墨色、一种选择强调色；其他颜色由用户的内容承载。
+**文字**：陈述用一款无衬线；手柄上的标签用 UI 字体，必须被读清时 40 px 或更大。
+**材质**：画框、带角手柄的选择框、测量参考线、带名字的多人协作指针，全部在影片尺寸下像素级真实。
+**标志性手法**：一个选择框改变尺寸变成下一场景；物件落定时参考线吸附；汇聚成标志的手柄；`CornerMarks` 框住一行字。
+**避免**：以虚线线框开场、倾斜的编辑器窗口层层相叠、十几个指针同时出现。
 
 ---
 
-## Looks inside a world
+## 世界之内的样貌
 
-A world sets the rules; a look is one way to make it. Pick one look for a film, from its world or from this list:
-- the hero's world (a desk at dusk, a kitchen at 4 am, a ward corridor) built in code or from the user's own photographs,
-  the product's UI beside or inside it, never a card over a photograph;
-- a clay or plush hero in soft key light and shallow focus;
-- glossy app tiles standing on a frosted shelf, shallow focus, cool grey ground;
-- the user's own photographs of people at work, graded, past the picture bar, the line on a clean band of the picture;
-- a flat deep navy with glossy outlined pills and a lit 3D object as the only light;
-- cool white falling into a saturated brand colour, the product's interface as white glass cards on it;
-- hairline construction: thin circles and guides as structure behind a short line;
-- liquid light bands: reflective stripes in one hue family, cropped giant type over them;
-- a field of small squares in tints of the accent, filling and draining;
-- a wall of identical soft objects in perspective with depth of field, one pointer among them;
-- a calm architectural room where the product's screen lives;
-- public-domain engraving collage on white (photographs only the user's), recoloured into the palette;
-- the product's own surface (a paper rota, a bake list, a code diff) filling the frame, detailed and real;
-- a highlight block in the accent behind one word, slightly offset;
-- the mark assembled from small solids in 3D, then flattened into the 2D glyph.
+一个世界定规则；一个样貌是把它做出来的一种方式。为影片挑一个样貌，从它的世界里挑，或从这份清单里挑：
+- 主角的世界（黄昏的书桌、凌晨 4 点的厨房、病房走廊），用代码搭出或取自用户自己的照片，产品的 UI 放在旁边或嵌在其中，绝不在照片上盖卡片；
+- 柔光主光与浅焦下的陶土或毛绒主角；
+- 立在磨砂搁板上的光亮应用瓦片，浅焦，冷灰地面；
+- 用户自己拍的、人们工作中的照片，调过色、过了图片门槛，那行字压在图片一条干净的横带上；
+- 平坦的深海军蓝，配上光亮的描边胶囊，以及一件受光的 3D 物件充当唯一的光；
+- 冷白落入一种饱和的品牌色，产品的界面作白玻璃卡片放在上面；
+- 发丝构造：细圆与参考线作一行短句背后的结构；
+- 液态光带：一个色相家族里的反光条纹，上面压着被裁切的巨型文字；
+- 一片以强调色深浅变化的小方块场，填满又排空；
+- 一面透视里的同款柔和物件墙，带景深，其中有一枚指针；
+- 一间安静的建筑感房间，产品的屏幕就住在里面；
+- 白底上的公有领域版画拼贴（照片只用用户的），重新上色进色板；
+- 产品自己的表面（一张纸质排班表、一份烘焙清单、一段代码 diff）填满画幅，细节充分而真实；
+- 一个词背后的强调色高亮块，微微错位；
+- 小实体在 3D 里拼装出标志，随后压平成 2D 字形。
 
 ---
 
-## Choosing a world
+## 挑选一个世界
 
-| Product / brief | First choice | Second choice |
+| 产品 / 简报 | 首选 | 次选 |
 |---|---|---|
-| infra, platform, security, data | block grid | terminal |
-| developer tool, CLI, API | terminal | Swiss poster type |
-| image / design / publishing tool | editorial paper | paper collage |
-| brand identity reel, creative AI | paper collage | pixel and dither |
-| personal assistant, consumer AI | soft air | footage + glass UI |
-| flagship platform brand film | dark stage, light and glass | block grid |
-| app with a human use case | footage + glass UI (with the user's footage) | soft air |
-| abstract AI (agents, indexing) | ink on white | block grid |
-| bold short social launch | Swiss poster type | brand field |
-| consumer, travel, food, place; brand film | photo plates (with the user's or the product's pictures) | daylight set |
-| playful consumer AI, assistants | daylight set | soft air |
-| a supplied brand with one strong colour | brand field | ink on white |
-| planning, education, notes | marker on grid | ink on white |
-| design, whiteboard, editing tools | design canvas | editorial paper |
+| 基础设施、平台、安全、数据 | 方块网格 | 终端 |
+| 开发者工具、CLI、API | 终端 | 瑞士海报文字 |
+| 图像 / 设计 / 出版工具 | 纸面编辑 | 纸面拼贴 |
+| 品牌形象集锦、创意 AI | 纸面拼贴 | 像素与抖动 |
+| 个人助理、消费级 AI | 柔和空气 | 实拍素材 + 玻璃 UI |
+| 旗舰平台的品牌影片 | 暗色舞台、光与玻璃 | 方块网格 |
+| 有真实使用场景的应用 | 实拍素材 + 玻璃 UI（用用户自己的素材） | 柔和空气 |
+| 抽象 AI（智能体、索引） | 白底墨迹 | 方块网格 |
+| 大胆的短社交媒体发布 | 瑞士海报文字 | 品牌色场 |
+| 消费、旅行、食物、地点；品牌影片 | 照片底板（用用户的或产品的图片） | 日光布景 |
+| 俏皮的消费级 AI、助理 | 日光布景 | 柔和空气 |
+| 自带一种强色的品牌 | 品牌色场 | 白底墨迹 |
+| 规划、教育、笔记 | 网格上的马克笔 | 白底墨迹 |
+| 设计、白板、剪辑工具 | 设计画布 | 纸面编辑 |
 
-If the brand already has a strong visual system, the world is the brand's system translated into motion with these rules;
-the table is for when it does not.
+品牌已有一套强视觉系统时，世界就是这套系统按这些规则译成的运动；这张表是给它没有系统的时候用的。
 
 ---
 
-## Not in the kit yet (build these by hand from the recipes above)
+## 尚未进工具包的（按上文配方手工搭建）
 
-- **`World` presets:** a `world` object per language (ground, palette roles, fonts, radius, shadow, effect budget) that the
-  `Theme`, `Ground` and effects read from, so a film cannot drift between worlds.
-- **Fonts:** the kit bundles five families (Inter, Geist, Geist Mono, Newsreader, Caveat). Missing: a rounder geometric
-  sans for friendlier consumer brands (e.g. Manrope), a tight display grotesk for poster worlds (e.g. Inter Tight) and a
-  pixel face for pixel worlds. Add licensed open faces (e.g. via `@fontsource`) and say in `fonts.ts` when each is allowed.
-- **`Grade` (a gradient map), `HorizonGlow`, `LightCone`, `Halftone`, `EdgeDots`, `TileFlood`:** world-defining pieces listed in the
-  motion files' kit gaps.
-- **Palette guard:** a check that warns when an invented brand's palette contains purple/violet or green hues, or a default
-  purple-to-blue gradient.
-- **`lightUI` / `darkUI` defaults:** the default accent is a generic blue; worlds should require an explicit accent.
+- **`World` 预设**：每种语言一个 `world` 对象（地面、色板角色、字体、圆角、阴影、特效预算），`Theme`、`Ground` 与特效都从它读取，影片就不会在世界之间漂移。
+- **字体**：工具包捆了五个字族（Inter、Geist、Geist Mono、Newsreader、Caveat）。还缺：一款更圆润的几何无衬线给更亲和的消费品牌（如 Manrope）、一款紧凑的展示怪诞体给海报世界（如 Inter Tight）、一款像素字体给像素世界。加入获授权的开放字体（如经 `@fontsource`），并在 `fonts.ts` 里写明各自何时可用。
+- **`Grade`（渐变映射）、`HorizonGlow`、`LightCone`、`Halftone`、`EdgeDots`、`TileFlood`**：定义世界的关键组件，已列在各运动文件的工具包缺口里。
+- **色板守卫**：当自创品牌的色板含紫色/紫罗兰或绿色色相，或含默认的紫到蓝渐变时发出警告的检查。
+- **`lightUI` / `darkUI` 默认值**：默认强调色是一种泛泛的蓝；各世界应要求显式指定强调色。
