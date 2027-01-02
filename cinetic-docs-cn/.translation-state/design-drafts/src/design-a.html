@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>设计 A — 暗场放映厅</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Noto+Sans+SC:wght@400;500;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ground:#0c0d11; --panel:#14161d; --panel2:#191c25; --line:#2a2e3a;
+    --ink:#e8eaf0; --body:#c3c7d4; --mut:#8a90a3;
+    --amber:#ffb454; --amber-dim:#d98f2e; --screen:#7fb0ff;
+    --disp:'Archivo','Noto Sans SC',sans-serif;
+    --sans:'Noto Sans SC',sans-serif;
+    --mono:'JetBrains Mono','Noto Sans SC',monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{overflow-x:hidden}
+  body{background:var(--ground);color:var(--body);font-family:var(--sans);font-size:15px;line-height:1.85}
+  .page{width:1280px;margin:0 auto}
+  ::selection{background:rgba(255,180,84,.28)}
+  a{color:inherit}
+  svg{display:block}
+
+  /* 放映厅灯牌顶栏 + 胶片齿孔 */
+  .rail{
+    position:sticky;top:0;z-index:9;background:rgba(12,13,17,.94);backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .sprocket{height:12px;background-image:radial-gradient(circle 3.2px at 14px 6px, #1f232e 98%, transparent 100%);background-size:28px 12px;background-position:8px 0;border-bottom:1px solid #1a1d26}
+  .railrow{display:flex;align-items:center;gap:26px;height:60px;padding:0 34px}
+  .logo{display:flex;align-items:center;gap:11px;text-decoration:none}
+  .logo .reel{width:30px;height:30px;color:var(--amber)}
+  .logo b{font-family:var(--disp);font-weight:900;font-size:20px;letter-spacing:.01em;color:var(--ink)}
+  .logo span{font-size:12.5px;color:var(--mut);margin-top:3px;letter-spacing:.14em}
+  .nav{display:flex;gap:4px;margin-left:18px}
+  .nav a{display:flex;align-items:center;gap:7px;text-decoration:none;font-size:13.5px;color:var(--body);padding:7px 13px;border-radius:8px;border:1px solid transparent}
+  .nav a svg{width:15px;height:15px;color:var(--mut)}
+  .nav a:hover{border-color:var(--line);background:var(--panel)}
+  .nav a.on{color:var(--amber);background:rgba(255,180,84,.08);border-color:rgba(255,180,84,.32)}
+  .nav a.on svg{color:var(--amber)}
+  .grow{flex:1}
+  .playing{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;color:var(--mut)}
+  .playing i{width:7px;height:7px;border-radius:50%;background:var(--amber);box-shadow:0 0 8px rgba(255,180,84,.9)}
+  .ghbtn{display:flex;align-items:center;gap:8px;text-decoration:none;font-size:13px;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 13px;background:var(--panel)}
+  .ghbtn svg{width:15px;height:15px}
+
+  /* ===== 落地页 ===== */
+  .hero{position:relative;padding:74px 34px 66px;overflow:hidden}
+  .hero::before{ /* 放映机光束 */
+    content:"";position:absolute;top:-140px;left:50%;transform:translateX(-50%);
+    width:1000px;height:560px;
+    background:radial-gradient(ellipse 50% 46% at 50% 12%, rgba(255,180,84,.13), transparent 68%);
+    pointer-events:none}
+  .hero::after{ /* 颗粒 */
+    content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E")}
+  .hero .in{position:relative;z-index:1;max-width:940px;margin:0 auto;text-align:center}
+  h1.hero-t{font-family:var(--disp);font-weight:900;font-size:56px;line-height:1.22;color:var(--ink);letter-spacing:.005em}
+  h1.hero-t em{font-style:normal;color:var(--amber)}
+  .hero-lead{max-width:640px;margin:18px auto 0;font-size:16px;color:var(--body)}
+  .hero-lead b{color:var(--ink);font-weight:700}
+  .install{display:flex;align-items:center;gap:0;margin:30px auto 0;width:680px;border:1px solid var(--line);border-radius:11px;background:var(--panel);overflow:hidden}
+  .install .tag{flex:none;display:flex;align-items:center;gap:8px;padding:13px 16px;font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;color:var(--amber);background:rgba(255,180,84,.07);border-right:1px solid var(--line)}
+  .install .tag svg{width:14px;height:14px}
+  .install code{flex:1;text-align:left;padding:0 18px;font-family:var(--mono);font-size:13.5px;color:var(--ink);white-space:nowrap}
+  .install button{flex:none;border:none;background:transparent;color:var(--mut);padding:13px 15px;font-size:12.5px;font-family:var(--mono);cursor:pointer;border-left:1px solid var(--line)}
+  .hero-links{display:flex;justify-content:center;gap:10px;margin-top:26px}
+  .hero-links a{display:flex;align-items:center;gap:8px;text-decoration:none;font-size:14px;color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:9px 18px;background:var(--panel);transition:border-color .15s}
+  .hero-links a svg{width:15px;height:15px;color:var(--amber)}
+  .hero-links a.pri{background:var(--amber);border-color:var(--amber);color:#171208;font-weight:700}
+  .hero-links a.pri svg{color:#171208}
+
+  /* 简报→影片 工作流条（非等宽卡片栅格） */
+  .flow{max-width:980px;margin:44px auto 0;position:relative;z-index:1;text-align:left;
+    border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,var(--panel2),var(--panel));padding:26px 30px 24px}
+  .flow h3{font-family:var(--disp);font-size:15px;font-weight:700;color:var(--ink);letter-spacing:.02em;display:flex;align-items:center;gap:9px;margin-bottom:16px}
+  .flow h3 svg{width:17px;height:17px;color:var(--amber)}
+  .steps{display:flex;align-items:stretch;gap:0}
+  .step{flex:1;padding-right:18px;position:relative}
+  .step+.step{padding-left:34px;border-left:1px dashed var(--line)}
+  .step .n{font-family:var(--mono);font-size:11px;color:var(--amber);letter-spacing:.14em;margin-bottom:6px}
+  .step b{display:block;font-size:14.5px;color:var(--ink);font-weight:700;margin-bottom:5px}
+  .step p{font-size:13px;color:var(--mut);line-height:1.7}
+  .step code{font-family:var(--mono);font-size:12px;color:var(--screen)}
+
+  /* ===== 文档页 ===== */
+  .doc{display:grid;grid-template-columns:268px minmax(0,1fr);border-top:1px solid var(--line)}
+  .side{border-right:1px solid var(--line);padding:26px 0 40px;background:linear-gradient(180deg,#101218,var(--ground))}
+  .side .grp{font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--mut);padding:0 26px;margin:22px 0 8px;display:flex;align-items:center;gap:8px}
+  .side .grp:first-child{margin-top:0}
+  .side .grp svg{width:12px;height:12px;color:var(--amber-dim)}
+  .side a{display:flex;align-items:center;gap:9px;text-decoration:none;font-size:13.5px;color:var(--body);padding:7px 26px;border-left:2px solid transparent}
+  .side a:hover{color:var(--ink);background:rgba(255,255,255,.025)}
+  .side a.on{color:var(--amber);background:linear-gradient(90deg,rgba(255,180,84,.1),transparent 78%);border-left-color:var(--amber);font-weight:500}
+  .side a .pg{margin-left:auto;font-family:var(--mono);font-size:10.5px;color:var(--mut)}
+
+  .main{padding:40px 56px 70px;min-width:0}
+  .crumb{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;color:var(--mut);margin-bottom:14px}
+  .crumb svg{width:13px;height:13px;color:var(--amber-dim)}
+  .crumb b{color:var(--amber);font-weight:600}
+  h1.doc-t{font-family:var(--disp);font-weight:900;font-size:37px;line-height:1.3;color:var(--ink);margin-bottom:12px}
+  .doc-lead{font-size:15.5px;color:var(--body);max-width:680px;padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:8px}
+  .doc-lead a{color:var(--screen);text-decoration:none;border-bottom:1px solid rgba(127,176,255,.35)}
+  h2{font-family:var(--disp);font-weight:700;font-size:21px;color:var(--ink);margin:30px 0 4px;display:flex;align-items:baseline;gap:12px}
+  h2 .sn{font-family:var(--mono);font-size:12px;color:var(--amber-dim);letter-spacing:.1em}
+  p{margin:10px 0;max-width:72ch}
+  p code, td code{font-family:var(--mono);font-size:.88em;color:var(--screen);background:rgba(127,176,255,.09);border:1px solid rgba(127,176,255,.2);border-radius:5px;padding:1px 6px}
+  p a{color:var(--screen);text-decoration:none;border-bottom:1px solid rgba(127,176,255,.35)}
+
+  /* 场记板代码块 */
+  .slate{border:1px solid var(--line);border-radius:12px;background:#0a0b0f;margin:20px 0 22px;overflow:hidden;max-width:760px}
+  .slate .hd{display:flex;align-items:center;gap:10px;padding:9px 16px;background:var(--panel);border-bottom:1px solid var(--line)}
+  .slate .clap{width:20px;height:12px;color:var(--amber)}
+  .slate .hd b{font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;color:var(--amber);font-weight:600}
+  .slate .hd span{font-family:var(--mono);font-size:11px;color:var(--mut);margin-left:auto}
+  .slate pre{padding:15px 18px;font-family:var(--mono);font-size:13px;line-height:1.75;color:#d7dbe6;overflow-x:auto}
+  .slate .c{color:#6f7589} /* 注释 */
+  .slate .a{color:var(--amber)} /* 命令词 */
+
+  /* 印样表 */
+  table{width:100%;max-width:760px;border-collapse:collapse;font-size:13.5px;margin:14px 0 20px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  th{font-family:var(--disp);font-size:12.5px;font-weight:700;letter-spacing:.03em;color:var(--amber);text-align:left;padding:11px 16px;background:rgba(255,180,84,.06);border-bottom:1px solid var(--line)}
+  td{padding:10px 16px;border-bottom:1px solid #1d202b;color:var(--body);vertical-align:top;line-height:1.7}
+  tr:last-child td{border-bottom:none}
+  tr:nth-child(even) td{background:rgba(255,255,255,.014)}
+  td a{color:var(--screen);text-decoration:none;border-bottom:1px solid rgba(127,176,255,.3)}
+  td b{color:var(--ink);font-weight:500}
+
+  /* 提示条 */
+  .tip{display:flex;gap:13px;max-width:760px;border:1px solid rgba(255,180,84,.3);background:rgba(255,180,84,.06);border-radius:12px;padding:15px 17px;margin:20px 0 8px}
+  .tip svg{flex:none;width:18px;height:18px;color:var(--amber);margin-top:3px}
+  .tip p{margin:0;font-size:13.5px;color:var(--body);max-width:none}
+  .tip b{color:var(--ink)}
+
+  .pager{display:flex;gap:12px;margin-top:44px;max-width:760px}
+  .pager a{flex:1;display:flex;flex-direction:column;gap:4px;text-decoration:none;border:1px solid var(--line);border-radius:11px;padding:13px 17px;background:var(--panel)}
+  .pager a .lb{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--mut)}
+  .pager a b{font-size:14px;color:var(--ink);font-weight:700}
+  .pager a.nx{border-color:rgba(255,180,84,.4);background:rgba(255,180,84,.05)}
+  .pager a.nx b{color:var(--amber)}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- 顶栏 -->
+  <div class="rail">
+    <div class="sprocket"></div>
+    <div class="railrow">
+      <a class="logo" href="#">
+        <svg class="reel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.4"/><circle cx="12" cy="6.8" r="1.7"/><circle cx="17.2" cy="12" r="1.7"/><circle cx="12" cy="17.2" r="1.7"/><circle cx="6.8" cy="12" r="1.7"/></svg>
+        <span><b>Cinetic Studio</b><br><span>动效设计技能 · 中文文档</span></span>
+      </a>
+      <nav class="nav">
+        <a class="on" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 19V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v14"/><path d="M4 19h16"/><path d="M9 8h6M9 12h6"/></svg>文档</a>
+        <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5v5l4.5-2.5z"/></svg>习作</a>
+        <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M8 6l-5 6 5 6M16 6l5 6-5 6"/></svg>示例影片</a>
+        <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3v13"/><path d="M6 11l6 6 6-6"/><path d="M5 21h14"/></svg>安装</a>
+      </nav>
+      <span class="grow"></span>
+      <span class="playing"><i></i>3.1.0</span>
+      <a class="ghbtn" href="#"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.36 1.12 2.94.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.7 0 0 .84-.28 2.75 1.05a9.36 9.36 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.4.2 2.44.1 2.7.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.8-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.6.69.49A10.02 10.02 0 0 0 22 12.25C22 6.58 17.52 2 12 2z"/></svg>Leonxlnx/cinetic</a>
+    </div>
+  </div>
+
+  <!-- 落地 hero -->
+  <section class="hero">
+    <div class="in">
+      <h1 class="hero-t">给智能体一份简报，<br>取回一部<em>可以改的影片</em></h1>
+      <p class="hero-lead">Cinetic Studio 是一款面向编码智能体的动效设计技能：它帮智能体写脚本、让画面动起来、跟着配乐剪辑、核对导出成品。你拿到的不只是影片，<b>还有改它的代码</b>。</p>
+      <div class="install">
+        <span class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 7l5 5-5 5M12 17h7"/></svg>TERMINAL</span>
+        <code>npx skills add Leonxlnx/cinetic --skill cinetic-studio</code>
+        <button>复制</button>
+      </div>
+      <div class="hero-links">
+        <a class="pri" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v13"/><path d="M6 11l6 6 6-6"/></svg>安装 Studio</a>
+        <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5v5l4.5-2.5z"/></svg>试试那处剪辑</a>
+        <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3.5 9h17M3.5 15h17M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>看懂这段剪辑</a>
+        <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V5a1 1 0 0 1 1-1h5a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 19V5a1 1 0 0 0-1-1h-5a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z"/></svg>实战指南</a>
+      </div>
+      <div class="flow">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h9M4 12h6M4 17h9"/><path d="M16 5l4 4-4 4"/><path d="M20 15c-2 3-6 3-8 1"/></svg>从简报到成片</h3>
+        <div class="steps">
+          <div class="step"><div class="n">SCENE 01</div><b>写脚本</b><p>把发布、演示或说明的意图排成带时序的台词，先排练再动笔。</p></div>
+          <div class="step"><div class="n">SCENE 02</div><b>动画面</b><p>图形叙事与动态字形，让一个词、一条基线承载画面的变化。</p></div>
+          <div class="step"><div class="n">SCENE 03</div><b>配乐剪辑</b><p>本地试听室对齐响度，节奏复查找出最弱的几秒。</p></div>
+          <div class="step"><div class="n">SCENE 04</div><b>核对导出</b><p>编码、色彩、剪辑点逐项检查，交出带署名的成片与源码。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 文档页 -->
+  <section class="doc">
+    <aside class="side">
+      <div class="grp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v13"/><path d="M6 11l6 6 6-6"/></svg>开始</div>
+      <a href="#" class="on">Studio 实战指南<span class="pg">12 分钟</span></a>
+      <a href="#">安装 Studio</a>
+      <a href="#">Cinetic 2 · Remotion 环境</a>
+      <div class="grp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V5a1 1 0 0 1 1-1h5a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 19V5a1 1 0 0 0-1-1h-5a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z"/></svg>执导参考</div>
+      <a href="#">发布执导</a>
+      <a href="#">图形叙事</a>
+      <a href="#">文字与特效</a>
+      <a href="#">合成特效</a>
+      <a href="#">工具与试听室</a>
+      <div class="grp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5v5l4.5-2.5z"/></svg>习作与示例</div>
+      <a href="#">打开一个习作</a>
+      <a href="#">Jump · 让词跳起来</a>
+      <a href="#">Launch · 剪辑地图</a>
+      <a href="#">Loop · 四秒循环</a>
+      <div class="grp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 6l-5 6 5 6M16 6l5 6-5 6"/></svg>周边</div>
+      <a href="#">影片评估</a>
+      <a href="#">品牌资产</a>
+      <a href="#">发布检查</a>
+    </aside>
+
+    <article class="main">
+      <div class="crumb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 19V5a1 1 0 0 1 1-1h5a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 19V5a1 1 0 0 0-1-1h-5a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z"/></svg>文档 / 开始 / <b>Studio 实战指南</b></div>
+      <h1 class="doc-t">Studio 实战指南</h1>
+      <p class="doc-lead">本指南覆盖从装好工具到交出成片的完整路径：<a href="#">安装 Cinetic v3</a>、看<a href="#">示例影片</a>、研究<a href="#">发布影片</a>的剪辑。以下命令默认你已克隆仓库；做影片时把路径换成你自己的 Studio 副本，输出放在独立的项目目录里。</p>
+
+      <h2><span class="sn">SCENE 01</span>文件夹里有什么</h2>
+      <p>每项工作都有明确的入口：从文字到画面、从转场到配乐，先找到对应的参考与脚本。</p>
+      <table>
+        <tr><th>要做的事</th><th>从哪里开始</th></tr>
+        <tr><td>把发布、说明或片头里的文字变成画面动作</td><td><a href="#">图形叙事</a>与 <code>graphic.py</code></td></tr>
+        <tr><td>在字形展开时让实拍动作保持对位</td><td><a href="#">让素材穿过文字播放</a></td></tr>
+        <tr><td>把选区、轮廓或图像变成主动的转场</td><td><a href="#">九种特效</a></td></tr>
+        <tr><td>找出剪辑里最弱的几秒并比较两个版本</td><td><a href="#">节奏复查</a></td></tr>
+        <tr><td>给原创发布以视觉主意，执导最难缠的转场</td><td><a href="#">发布执导</a></td></tr>
+        <tr><td>让一段词锚定不动，或围绕公共基线展开</td><td><a href="#">动态字形</a> <code>kinetic.py</code></td></tr>
+        <tr><td>按同等响度比较配乐，或单听特效</td><td><a href="#">试听室</a></td></tr>
+      </table>
+
+      <div class="tip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.8.7 1 1.5 1 2.5h6c0-1 .2-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg>
+        <p><b>全程用一款克制的无衬线字体。</b>字体助手会核对字体族线索、声明字重、宽度与可见轮廓；请在实际尺寸下检查结果。</p>
+      </div>
+
+      <h2><span class="sn">SCENE 02</span>打开一个习作</h2>
+      <p>在浏览器里打开安装目录中的 <code>studies.html</code>，离线可用，不需要 Python 或 FFmpeg。按 <b>1</b> 到 <b>4</b> 切换色板、时区、撤销与错拍四个习作；空格播放或暂停，方向键逐帧步进。选"仅文字"或"仅画面"，看看每一层凭什么留在场上。</p>
+
+      <div class="slate">
+        <div class="hd"><svg class="clap" viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 6h20v8H2zM2 6l4-4 4 4 4-4 4 4 4-4"/></svg><b>SH · 蓝色习作</b><span>sh · 2 条命令</span></div>
+        <pre><span class="a">python</span> skills/cinetic-studio/scripts/graphic_study.py \
+    --font "fonts/Medium.ttf" --sheet out/Blue.png
+<span class="a">python</span> skills/cinetic-studio/scripts/graphic_study.py \
+    --font "fonts/Medium.ttf" --movie out/Blue.mp4 --height 540</pre>
+      </div>
+      <p>输出落在当前目录的 <code>out/</code> 里。试着把比较动作往后挪六帧——从哪一帧起，观众才看清两个样本来自同一个词？从那一帧量到下一次含义变化。</p>
+
+      <div class="pager">
+        <a href="#"><span class="lb">上一页</span><b>安装 Studio</b></a>
+        <a class="nx" href="#"><span class="lb">下一页</span><b>Cinetic 2 · Remotion 环境</b></a>
+      </div>
+    </article>
+  </section>
+
+</div>
+</body>
+</html>
