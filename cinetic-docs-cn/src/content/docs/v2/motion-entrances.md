@@ -1,75 +1,47 @@
 ---
-title: "Big entrances"
+title: "大入场"
 ---
 
-# Big entrances
+# 大入场
 
-An entrance answers one question for the viewer: **where did this come from?** From the dark, from behind the card in
-front, from the camera's side of the glass, from a dot, from the previous shot's motion. "From nowhere, fading up" is the
-wrong answer, and it is the default answer of template films. All numbers at 30 fps, 1920x1080.
+一次入场要替观众回答一个问题：**这是从哪里来的**？从黑暗中、从前排那张卡片的背后、从玻璃靠摄影机的那一侧、从一个圆点、从上一个镜头的运动中。"凭空出现、缓缓淡入"是错误的答案，却也是模板影片的默认答案。所有数字均以 30 fps、1920x1080 计。
 
-Kit: `at, mix, ease, settle, approach, chain, live, logMix, springAt, springs, logScale, landBlur, clamp` from motion; `useArrive, Card, Toast, Button,
-Chip` from ui; `Camera, At` from camera; `Glow` from world; `Brand, BrandTile` from icons. For product UI start from the
-library's finished arrivals ([library-ui.md](/v2/library-ui): `PhoneDrop`, `BannerPop`, `CardFan`, `NoticePile`) and
-for words from [library-type.md](/v2/library-type); build by hand only what the library lacks.
+工具包：来自 motion 的 `at, mix, ease, settle, approach, chain, live, logMix, springAt, springs, logScale, landBlur, clamp`；来自 ui 的 `useArrive, Card, Toast, Button, Chip`；来自 camera 的 `Camera, At`；来自 world 的 `Glow`；来自 icons 的 `Brand, BrandTile`。产品 UI 从素材库做好的入场起步（[library-ui.md](/v2/library-ui)：`PhoneDrop`、`BannerPop`、`CardFan`、`NoticePile`），文字则从 [library-type.md](/v2/library-type) 起步；只手搓素材库缺的东西。
 
-## House rules
+## 通用规则
 
-1. **Arrive fast, settle long.** Position lands in 5-8 f; the long tail (focus, scale creep, drift) runs 15-30 f more.
-2. **Decouple focus from position.** An object can land in 7 f and still be sharpening at 22 f. That is a lens, not a fade.
-3. **After a cut, enter already moving** (matched to the outgoing speed) and decelerate. Entering from rest after a cut
-   reads as a new slide.
-4. **Vary by object.** Heroes fly or rise out of focus; cards land by shrinking or slide out from behind each other; UI
-   children pop in reading order; light grows from an edge; logos converge, spin a fraction of a turn or draw on.
-5. **One overshoot budget in a film.** A 3-10 % pop belongs to one small family of objects (chips, a badge, tossed letters).
-   Cameras, cards and heroes brake without bounce, and nothing that carries data overshoots: values, prices, progress
-   bars, charts and the pointer's target land exactly.
-6. **Springs by duration and bounce.** Pick how long the move should feel, then its bounce: 0 by default (no overshoot),
-   about 0.15 for a brisk UI tail, about 0.3 only for a playful accent, never above 0.4. Lighter objects bounce less.
-7. **Staggers are for reading.** Items the viewer reads arrive about 0.15-0.2 s (5-6 f) apart, with at most about five
-   visible steps; a panel, its title and its shadow arrive as one event (its children may ripple 1-2 f apart inside it).
-8. **No entrance without a reason**; a sound only where something physical happens (see `sound-design.md`), its
-   transient on the landing frame, not the start.
-9. **Weight without shake.** A landing never shakes the screen, not even a little: weight comes from the brake, a 2 f
-   squash, a contact shadow that tightens, and what is under it reacting (a 2-4 px dip). No flash on arrival either.
+1. **快速到达，久久安顿**。位置在 5-8 f 内落位；长长的余韵（对焦、缩放爬升、漂移）还要再走 15-30 f。
+2. **把对焦与位置解耦**。一个物件可以在 7 f 内落位，到 22 f 还在变锐。那是镜头在收焦，不是淡变。
+3. **剪辑点之后，带着已有的运动入场**（与出镜速度匹配）并减速。剪辑之后从静止开始进入，读起来像换了一张幻灯片。
+4. **因物件而异**。主角物件飞入或从虚焦中升起；卡片靠缩小落位，或从彼此背后滑出；UI 子元素按阅读顺序弹出；光从一条边缘长出；标识收拢、转一小半圈或被描画成形。
+5. **一部影片只有一份过冲预算**。3-10 % 的弹出只属于一小族物件（芯片、一枚徽标、抛出的字母）。摄影机、卡片与主角刹车不带回弹，凡承载数据的东西都不过冲：数值、价格、进度条、图表与指针的目标都精确落位。
+6. **弹簧按时长与弹跳来选**。先定这个移动该感觉多长，再定它的弹跳：默认 0（不过冲），轻快的 UI 余韵约 0.15，约 0.3 只留给俏皮的点缀，绝不超过 0.4。越轻的物件弹得越少。
+7. **错峰是为了阅读**。观众要读的东西彼此相隔约 0.15-0.2 s（5-6 f）到达，可见的步进至多约五步；一块面板、它的标题与它的影子作为一个事件一起到达（其子元素可在面板内部以 1-2 f 的间隔起涟漪）。
+8. **没有理由就不入场**；只有确实发生物理事件的地方才配声音（见 `sound-design.md`），其起音落在落位帧上，而不是起始帧。
+9. **有分量，无震动**。落位绝不震动屏幕，一点也不行：分量来自刹车、一次 2 f 的压扁、一圈收紧的接触阴影，以及下方之物作出的回应（下陷 2-4 px）。到场时也不用闪光。
 
-## Smooth motion
+## 平滑运动
 
-A film hangs together and stays in motion, and every move runs on a curve the eye can ride. What reads as laggy,
-angular or buggy is almost always one of five faults: a move that stops dead, a move that jerks from rest to full
-speed, a move that steps in whole pixels, a held frame that goes dead, a one-frame pop. Exponential and logarithmic
-curves avoid all five; the kit's helpers ([kit.md, Motion core](/v2/kit#1-motion-core)) are built on them.
+一部影片前后连贯、始终在动，每个移动都走在一条眼睛跟得上的曲线上。读起来迟滞、有棱角或像出了 bug 的东西，几乎总是五种毛病之一：戛然而止的移动、从静止猛拉到全速的移动、按整像素步进的移动、死掉的停留帧、单帧突现。指数与对数曲线能避开全部五种；工具包的辅助函数（[kit.md，运动核心](/v2/kit#1-motion-core)）正建立在它们之上。
 
-| The move | The curve | In the kit |
+| 移动 | 曲线 | 工具包里的实现 |
 |---|---|---|
-| An arrival that is already moving (from off frame, out of a cut, out of blur) | exponential out: the same share of the distance left, every frame | `ease.expoOut`, or `approach(f, start, halfLife)`: half-life 3-4 f for small UI, 4-7 f for a card or a word, 8-14 f for the camera |
-| A move from rest (a card slides over, a reframe, a panel grows) | critically damped: zero speed at the start, an exponential tail, no overshoot | `settle(f, start, halfLife)`, or `ease.expoInOut` over a fixed length |
-| Several moves that are one gesture (over, then up, then into place) | the speed carries through every key | `chain(f, [[f0, v0], [f1, v1], ...])`, never `keys` (it stops on each key) |
-| A target that changes while the move runs (a pointer, a camera re-aiming) | each new target a settle on top of the last | `follow(f, [[f0, v0], [f1, v1], ...], halfLife)` |
-| An exit | exponential in, at full speed on the cut or hand-off | `ease.expoIn`, `accel` |
-| A zoom, a scale, anything that multiplies | log space: the same ratio every frame | `logMix(p, from, to)`; `Camera` zooms in log space already |
-| A hold | a slow drift, push or breath | `live(f)` on the held thing or its group, or a camera `drift` |
+| 已在运动中的到达（从画外、从剪辑点、从模糊中出来） | 指数缓出：每帧走掉剩余距离的同样比例 | `ease.expoOut`，或 `approach(f, start, halfLife)`：小 UI 半衰期 3-4 f，一张卡片或一个词 4-7 f，摄影机 8-14 f |
+| 从静止出发的移动（一张卡片滑过来、一次重新取景、一块面板长出） | 临界阻尼：起步速度为零，指数式余韵，不过冲 | `settle(f, start, halfLife)`，或 `ease.expoInOut` 配固定时长 |
+| 几段移动合为一个手势（先过去，再上去，再到位） | 速度穿过每一个关键帧 | `chain(f, [[f0, v0], [f1, v1], ...])`，绝不用 `keys`（它在每个关键帧上都会停下） |
+| 移动进行中目标变化（一根指针、一台重新瞄准的摄影机） | 每个新目标在上一个之上再叠一次 settle | `follow(f, [[f0, v0], [f1, v1], ...], halfLife)` |
+| 一次退场 | 指数缓入，在剪辑点或交接时处于全速 | `ease.expoIn`、`accel` |
+| 缩放、比例，一切相乘的量 | 对数空间：每帧同一个比率 | `logMix(p, from, to)`；`Camera` 本就按对数空间缩放 |
+| 一次停留 | 缓慢的漂移、推进或呼吸 | 把 `live(f)` 放在被停留之物或其组上，或用摄影机 `drift` |
 
-Rules:
-1. **Every landing has a tail, and the tail is soft.** In well-made films a settling move keeps 84-90 % of its speed
-   from one frame to the next (a half-life of 4-7 f) and runs 12-20 f from its peak to rest; a tail under 4 f reads as
-   a dead stop. Landings that brake harder (75 % a frame, a half-life of 2.5 f: `ease.out` over 12-20 f) read as angular.
-   So: `approach` with a half-life of 4-7 f; `ease.out` only over 30 f or more (it still lands visibly in the first
-   10-12 f); `ease.expoOut` over 36-60 f, or `expo(4)` over 24-30 f.
-2. **Never start a visible thing at full speed from rest.** `approach` and `expoOut` begin at their fastest: use them
-   only when the thing enters moving (off frame, through a cut, under blur). Something already on screen starts with
-   `settle` or `expoInOut`.
-3. **Never stop dead.** A move ends on a tail, or hands its speed to the next move (`chain`, `carry`), or leaves the
-   frame. Nothing travels at speed on one frame and stands still on the next.
-4. **Never hold dead.** Every hold carries `live` (about 0.3-1 % of the frame a second: the defaults) or rides a camera
-   drift; stillness ends the film, nowhere else. The limits `check` enforces are in
-   [stay in motion](/v2/film-grammar#stay-in-motion).
-5. **Move with transforms.** `left`, `top`, `margin`, `width` and a changing `fontSize` snap to whole pixels, so a
-   slow move stands still on half its frames and jumps on the others (measured: a 20 px move over 60 frames held still
-   on 15-38 of 58 frames placed by `left`, on none placed by `translate`). Place by `transform: translate(...)`, size by
-   `scale`, draw text once at its largest size and scale it down. `Math.round` belongs on counts and labels, never on
-   an animated position.
-6. **Linear only for colour, clocks and real rates.** Never for a position, scale, rotation or blur.
+规则：
+
+1. **每次落定都有余韵，且余韵是柔软的**。在做得好的影片里，一段安顿中的移动从一帧到下一帧保住 84-90 % 的速度（半衰期 4-7 f），从峰值到静止要走 12-20 f；余韵不足 4 f 读起来就是死停。刹车更狠的落定（每帧只剩 75 %，半衰期 2.5 f：`ease.out` 跑 12-20 f）读起来有棱角。所以：用半衰期 4-7 f 的 `approach`；`ease.out` 只用在 30 f 或更长（它在头 10-12 f 内仍会明显落定）；`ease.expoOut` 跑 36-60 f，或 `expo(4)` 跑 24-30 f。
+2. **绝不让屏上可见之物从静止全速启动**。`approach` 与 `expoOut` 一开始就最快：只在物件以运动状态进入时使用（画外、穿过剪辑点、藏在模糊之下）。已在屏上的东西用 `settle` 或 `expoInOut` 起步。
+3. **绝不戛然而止**。一段移动要么结束在余韵上，要么把速度交给下一段移动（`chain`、`carry`），要么离开画面。没有任何东西能在一帧里全速行进、下一帧便静止不动。
+4. **绝不让停留死掉**。每段停留都带着 `live`（每秒约画幅的 0.3-1 %：即默认值），或乘着一次摄影机漂移；静止只属于影片结束的地方，别无他处。`check` 强制的限值见[停留在运动中](/v2/film-grammar#stay-in-motion)。
+5. **用 transform 移动**。`left`、`top`、`margin`、`width` 与变化的 `fontSize` 会吸附到整像素，于是一段缓慢的移动有一半帧静止不动、其余帧在跳（实测：60 帧里 20 px 的移动，用 `left` 定位时 58 帧中有 15-38 帧静止，用 `translate` 定位时一帧也没有）。位置用 `transform: translate(...)`，尺寸用 `scale`，文字在其最大尺寸下只画一次再缩小。`Math.round` 属于计数与标签，绝不用于动画中的位置。
+6. **线性只用于颜色、时钟与真实速率**。位置、缩放、旋转或模糊绝不用线性。
 
 ```tsx
 const f = useCurrentFrame();
@@ -79,26 +51,17 @@ const idle = live(f, { start: T.card + 40, seed: 3 });    // the hold never dies
 <div style={{ transform: `translate(${x + idle.x}px, ${mix(p, 60, 0) + idle.y}px) scale(${logMix(p, 0.9, 1) * idle.scale})` }} />
 ```
 
-**Read the curve.** `node scripts/frames.mjs motion out/film-preview.mp4` draws how much the picture changes every
-frame and marks the faults. Good motion reads as rolling hills: rises that start soft, long tails into a low floor
-that never sits on zero for long. Faults look like their names: a vertical wall (a hard start), a cliff to zero (a
-dead stop), a needle (a pop), a flat line on zero (a dead hold), a saw-tooth (stepping). Typical well-made films:
-about 7 % of frames still, a median tail of about 9-10 f at 30 fps, settles that keep 84-90 % of their speed a frame
-(a slope that falls gently, not a cliff), no stepping; pops and dead stops are candidates
-to look at, not a score. The chart does not see curve quality: for each strong move also read its consecutive frames
-(`frames.mjs strip out/film.mp4 --at <s> --fps 30`).
+**读曲线**。`node scripts/frames.mjs motion out/film-preview.mp4` 画出画面每帧变化多少，并标出毛病。好的运动读起来像连绵的丘陵：起点柔和的上升、长长的余韵落向一个低平的底部，且从不久坐于零。毛病的样子与它们的名字一致：一堵竖墙（硬启动）、一跃到零的悬崖（死停）、一根针尖（突现）、一条躺在零上的平线（死掉的停留）、一道锯齿（步进）。做得好的影片的典型数值：约 7 % 的帧静止，30 fps 下余韵中位数约 9-10 f，安顿每帧保住 84-90 % 的速度（斜率缓缓落下，而不是悬崖），没有步进；突现与死停只是待查看的对象，不是评分。这张图看不出曲线质量：每个有力的移动还要读它的连续帧（`frames.mjs strip out/film.mp4 --at <s> --fps 30`）。
 
 ---
 
-## 1. Hero objects
+## 1. 主角物件
 
-### 1.1 Lens wake (focus-pull rise)
-**What:** the hero rises out of optical blur: position lands in 7 f, focus clears over 22 f, scale creeps on. A soft glow
-under it ramps up as it arrives.
-**When:** the first product object of a dark-stage or glass film; any "here it is" moment.
-**Numbers:** y +206 px -> 0 over 7 f, `cubic-bezier(0.08,0.83,1.0,1.06)`; scale 0.845 -> 1.0 over 20 f (`ease.out`), then
-creep to 1.034 by f33; blur per frame 40, 34, 28, 22, 17, 13, 10, 8, 6.5, 5.5, 4.5, 3.8, 3.2, 2.7, 2.2, 1.8, 1.4, 1.1, 0.8,
-0.6, 0.4, 0.2, 0; opacity 0.6 -> 1 in 2 f; glow 0 -> 1 over 14 f.
+### 1.1 镜头苏醒（跟焦升起）
+
+**是什么**：主角从光学模糊中升起：位置 7 f 内落位，对焦在 22 f 内变清，缩放继续爬升。它下方一团柔光随到达而增强。
+**何时**：暗场影片或玻璃影片的第一个产品物件；任何"就是它"的时刻。
+**数字**：y 从 +206 px 到 0，历时 7 f，`cubic-bezier(0.08,0.83,1.0,1.06)`；缩放 0.845 -> 1.0 历时 20 f（`ease.out`），随后爬升，到 f33 达 1.034；逐帧模糊 40、34、28、22、17、13、10、8、6.5、5.5、4.5、3.8、3.2、2.7、2.2、1.8、1.4、1.1、0.8、0.6、0.4、0.2、0；不透明度 0.6 -> 1 用 2 f；辉光 0 -> 1 历时 14 f。
 
 ```tsx
 const y = mix(at(frame, 0, 7, ease.out), 206, 0);
@@ -111,15 +74,14 @@ const b = mix(at(frame, 0, 22, ease.out), 40, 0);
   </div>
 </>
 ```
-**Avoid:** tying the blur to the position curve (`useArrive` does this; see kit gaps); stopping dead after focus.
 
-### 1.2 Z-fly from the foreground
-**What:** the hero enters huge from the camera side (cut by the frame edge), arcs to the centre while receding, and lands
-with a small squash. A real move in depth, not a scale tween.
-**When:** the first entrance of a recurring hero shape (a sphere, a tile, the mark).
-**Numbers:** radius 255, 180, 150, 111, 87, 67, 58, 50, 46 over 10 f (an exponential shrink: use `logScale`); stretched to
-0.82 along its travel and smeared 20-40 px on the first 5 f; at landing scaleX 1.06 / scaleY 0.94 for 2 f; then a slow
-float of 20-30 px over 8 f.
+**避免**：把模糊绑在位置曲线上（`useArrive` 正是这么做的；见文末"尚未进入工具包"一节）；对焦完成后戛然而止。
+
+### 1.2 从前景沿 Z 轴飞来
+
+**是什么**：主角从摄影机一侧巨大地进入（被画幅边缘裁切），在退远的同时沿弧线到中心，带一次小小的压扁落位。这是纵深里的真实移动，不是缩放补间。
+**何时**：一个反复出现的主角形状的首次入场（一个球体、一块瓦片、那枚标志）。
+**数字**：半径 255、180、150、111、87、67、58、50、46，历时 10 f（指数式收缩：用 `logScale`）；前 5 f 沿行进方向拉伸到 0.82，并带 20-40 px 的拖影；落位时 scaleX 1.06 / scaleY 0.94 持续 2 f；随后在 8 f 内缓缓漂浮 20-30 px。
 
 ```tsx
 const p = at(frame, 0, 10, ease.out);
@@ -127,22 +89,20 @@ const r = logScale(255, 46, p);
 const squash = frame >= 10 && frame < 12 ? 'scale(1.06, 0.94)' : '';
 <At x={mix(p, 420, 960)} y={mix(p, 1020, 560)}><div style={{ width: r * 2, height: r * 2, transform: squash }}><Hero /></div></At>
 ```
-**Avoid:** fading the hero in; a different entrance each time the hero returns (after the first, it is already there).
 
-### 1.3 Point birth, material follows
-**What:** an icon is born from a dot and grows with a quarter-turn spin; its glass container inflates **one frame behind**
-it. The icon leads, the material follows.
-**When:** a product's first control (a plus, a send arrow) or a seed glyph before an iris.
-**Numbers:** glyph 4 -> 84 px in 9 f with a 90 deg spin (reads as an "x" mid-spin); bubble 40, 110, 150, 175, 186, 190 px
-over 6 f starting 1 f later; a second element draws on its outline icon with `stroke-dashoffset` over 4 f while its bubble
-fades in over 5 f and slides 90 px decelerating.
+**避免**：把主角淡入；主角每次回归都换一种入场（第一次之后，它已经在那里了）。
 
-### 1.4 Construction (line, plane, solid)
-**What:** an object is *built* on screen: a 2 px wireframe square, then a solid inner square (frame 2), then faces and
-depth (frames 3-8) while it tumbles ~45 deg on a diagonal axis, then it settles front-on.
-**When:** "structure", "order", "architecture" beats; any 3D product object.
-**Numbers:** tumble over 6 f; settle with an over-damped spring `{mass: 1, stiffness: 30, damping: 12.7}` (no wobble).
-Kit: `Box` inside `Camera`, faces' opacity keyed per frame.
+### 1.3 圆点诞生，材质跟上
+
+**是什么**：一个图标从一个圆点诞生，带着四分之一圈的旋转长大；它的玻璃容器**晚一帧**膨胀。图标领先，材质跟上。
+**何时**：产品的第一个控件（一个加号、一支发送箭头），或一次光圈展开之前的种子字形。
+**数字**：字形 4 -> 84 px，用 9 f，带 90 度旋转（转到一半时读作一个"x"）；气泡 40、110、150、175、186、190 px，历时 6 f，晚 1 f 开始；第二个元素用 `stroke-dashoffset` 在 4 f 内描画它的轮廓图标，同时它的气泡在 5 f 内淡入并减速滑动 90 px。
+
+### 1.4 构建（线、面、体）
+
+**是什么**：一个物件在屏上被*搭建*出来：先是一个 2 px 线框正方形，再是实心的内正方形（第 2 帧），然后是各个面与纵深（第 3-8 帧），期间它绕一条对角轴翻滚约 45 度，最后正对镜头落定。
+**何时**："结构"、"秩序"、"架构"的节拍；任何 3D 产品物件。
+**数字**：翻滚历时 6 f；用过阻尼弹簧落定 `{mass: 1, stiffness: 30, damping: 12.7}`（无晃动）。工具包：`Camera` 之内放 `Box`，各面的不透明度逐帧设关键帧。
 
 ```tsx
 const solid = clamp((frame - 3) / 5);
@@ -151,50 +111,43 @@ const solid = clamp((frame - 3) / 5);
 </Camera>
 ```
 
-### 1.5 Light first
-**What:** order of assembly for a lit object: a soft glow column (frame 0), then the solid (frame 2), then the light rig
-(frame 3-6): a hard-edged cone that **drops from above** (top edge reaching the frame top in 3 f) and keeps widening for
-2 s.
-**When:** dark-stage worlds; a reveal that should feel sacred rather than mechanical.
+### 1.5 光先到
 
-### 1.6 Growth from an edge
-**What:** an emissive bar grows from the bottom edge, each frame covering about half the remaining distance, widening as it
-goes, its colour cooling from white to the accent in 3 f. A secondary element trails by 2 f.
-**Numbers:** top y 620, 328, 158, 32, 0 over 5 f; half-width 32 -> 316 px over 10 f (`cubic-bezier(0.2,0.9,0.3,1)`);
-white -> light tint -> accent in 3 f; secondary lanes start 2 f later on the same curve.
+**是什么**：受光物件的组装顺序：先是一根柔光柱（第 0 帧），再是实体（第 2 帧），然后是灯架（第 3-6 帧）：一个硬边光锥**从上方落下**（顶边在 3 f 内到达画面顶部），并在 2 s 内持续变宽。
+**何时**：暗场世界；应当显得神圣而非机械的一次揭示。
 
-### 1.7 Loaded snap
-**What:** after a press, a container creeps forward, then makes **one big jump in a single frame**, then brakes. All forward
-energy, no wobble. Content rises inside it, masked.
-**Numbers:** press scale 1 -> 0.92 in 2 f, back over 5 f with a 1 px ring growing 0 -> 40 px and fading; creep +3-4 px/f for
-6 f; jump ~60 % of the total growth in one frame; brake fractions 0.75, 0.84, 0.90, 0.94, 0.97, 0.99, 1. On jump+2 the
-content rises inside: 2 f at ~120 px/f, then expo-out over 12 f.
+### 1.6 从一条边缘生长
 
-### 1.8 Camera reveal (no entrance at all)
-**What:** the element is already on screen when an occluder clears or the camera arrives; it decelerates as if carried
-by the camera: 24, 12, 5, 3, 1 px/f.
-**When:** a caption or wordmark after a dive through a structure. Zero animation is the most premium entrance of all.
+**是什么**：一根发光条从底边生长，每帧走过约一半的剩余距离，边走边变宽，颜色在 3 f 内从白色冷却为强调色。一个次要元素晚 2 f 跟上。
+**数字**：顶部 y 620、328、158、32、0，历时 5 f；半宽 32 -> 316 px，历时 10 f（`cubic-bezier(0.2,0.9,0.3,1)`）；白 -> 浅色调 -> 强调色，用 3 f；次要光道在同一条曲线上晚 2 f 启动。
 
-### 1.9 Blueprint, then fill
-**What:** the UI or the object draws itself as 1 px construction lines (its boxes, baselines, a few dimension ticks), then
-fills into the real thing on the beat.
-**When:** products about building, designing or precision; an opening; a mark with clear geometry.
-**Numbers:** lines draw on with `stroke-dashoffset`, 6-10 f each on `ease.out`, longest first, 2 f apart; dimension ticks and
-their values (mono) cut on beside them; 16-20 f in, each box fills in 2 f (60 % on the first frame, full on the second) and its
-lines fade to 20 % over 6 f, staying as a hairline trace; the camera creeps in 3-5 % throughout.
-**Sells it:** lines that match the final layout to the pixel, and the fill landing on the beat.
-**Avoid:** drawing every element (draw the 5-12 main boxes; their contents fill with them); a slow fill wipe.
+### 1.7 蓄力一跳
+
+**是什么**：一次按压之后，容器先向前爬行，接着**在单帧内完成一次大跳**，然后刹车。全部能量向前，没有晃动。内容在容器内部升起，被遮罩裁住。
+**数字**：按压把缩放从 1 压到 0.92，用 2 f，5 f 内弹回，同时一圈 1 px 的圆环从 0 长到 40 px 并淡出；爬行为 +3-4 px/f，持续 6 f；单帧跳过总行程的约 60 %；刹车比例为 0.75、0.84、0.90、0.94、0.97、0.99、1。跳后第 2 帧起内容在内部升起：以约 120 px/f 走 2 f，再在 12 f 内指数缓出。
+
+### 1.8 镜头揭示（根本不算入场）
+
+**是什么**：遮挡物散开或摄影机到达时，元素已经在屏上；它像被摄影机带着一样减速：24、12、5、3、1 px/f。
+**何时**：穿过一个结构俯冲之后的一行字幕或一枚字标。零动画是所有入场里最高级的一种。
+
+### 1.9 先蓝图，后填色
+
+**是什么**：UI 或物件先把自己画成 1 px 的构造线（它的方框、基线、几条尺寸刻度），然后在节拍上填成真实之物。
+**何时**：关于搭建、设计或精密的产品；一段开场；几何清晰的标志。
+**数字**：线条用 `stroke-dashoffset` 描画，每条 6-10 f、走 `ease.out`，最长者先画，彼此相隔 2 f；尺寸刻度与其数值（等宽）在旁边硬切出现；到第 16-20 f，每个方框在 2 f 内填充（第一帧填 60 %，第二帧填满），它的线条在 6 f 内淡到 20 %，留作发丝细的痕迹；摄影机全程爬进 3-5 %。
+**卖点**：与最终布局逐像素吻合的线条，以及落在节拍上的填充。
+**避免**：把每个元素都画出来（画 5-12 个主要方框即可；它们的内容随之填充）；缓慢的填色擦除。
 
 ---
 
-## 2. Cards and panels
+## 2. 卡片与面板
 
-### 2.1 Shrink landing
-**What:** a card arrives **larger than its rest size** (as if coming toward the glass) and lands by shrinking while it
-sharpens and slides to centre. No overshoot.
-**When:** a card that replaces another inside a camera move or a blur; notification cards; anything "landing".
-**Numbers:** scale 1.30, 1.22, 1.17, 1.13, 1.091, 1.059, 1.038, 1.023, 1.010, 1.005, 1.0 (`cubic-bezier(0.0,-0.21,0.158,1.007)`
-over 11 f); blur 28 -> 0; x +190 px -> 0 with `ease.out`.
+### 2.1 缩小落位
+
+**是什么**：一张卡片以**大于其静止尺寸**的状态到达（仿佛正朝玻璃凑近），靠缩小落位，同时变锐并滑向中心。不过冲。
+**何时**：在一次摄影机移动或一片模糊中替换另一张卡片的卡片；通知卡片；一切"落位"的东西。
+**数字**：缩放 1.30、1.22、1.17、1.13、1.091、1.059、1.038、1.023、1.010、1.005、1.0（`cubic-bezier(0.0,-0.21,0.158,1.007)`，历时 11 f）；模糊 28 -> 0；x 从 +190 px 到 0，走 `ease.out`。
 
 ```tsx
 const p = at(frame, 0, 11, ease.out);
@@ -202,12 +155,13 @@ const p = at(frame, 0, 11, ease.out);
   <Card t={darkUI} w={688} h={313} glass>{notification}</Card>
 </div>
 ```
-**Avoid:** popping up from small (reads as a notification toy, not a camera landing).
 
-### 2.2 Momentum entry
-**What:** after a carried cut, the whole incoming layout starts already moving in the outgoing direction at ~50-60 % of the
-exit speed and decays geometrically, plus a short landing blur.
-**Numbers:** v(n) = v0 x 0.62^n (e.g. 46, 28, 18, 11, 7, 4, 2, 1 px/f), then a 1 px/f drift; landing blur 6, 4, 2, 0 px.
+**避免**：从小尺寸弹出（读起来像通知玩具，不像一次摄影机落位）。
+
+### 2.2 动量入场
+
+**是什么**：一次承接了速度的剪辑之后，整个入场版面一开始就沿出镜方向运动，速度约为退场速度的 50-60 %，并按几何级数衰减，外加一段短促的落位模糊。
+**数字**：v(n) = v0 x 0.62^n（例如 46、28、18、11、7、4、2、1 px/f），随后 1 px/f 的漂移；落位模糊 6、4、2、0 px。
 
 ```tsx
 const glideIn = (f: number, v0: number, k = 0.62) => (f <= 0 ? 0 : (v0 * (1 - Math.pow(k, f))) / (1 - k));
@@ -217,21 +171,20 @@ const total = 46 / (1 - 0.62);
 </AbsoluteFill>
 ```
 
-### 2.3 Peek, then rise
-**What:** the next card peeks 30 px at the bottom edge for ~6 f (a promise), then rises with a short ease-in into a long
-expo-out brake. The cursor or another element can ride up with it.
-**Numbers:** after the peek, velocities ~67, 74, 84, 95, 112, 112, 78, 49, 34, 25, 22 ... px/f; rests ~20 f later.
+### 2.3 先探头，再升起
 
-### 2.4 Perspective hero card
-**What:** a frame-filling card, built flat then tilted `rotateX(28deg)` under perspective 2000 px, rises from below the
-frame on a very fast expo-out; the tilt never changes while it moves; it recedes slightly (scale 1.0 -> 0.98).
-**Numbers:** anchor y `330 + 245 * 2^(-t / 2.9)`; vertical motion blur 60, 40, 20, 8, 0 px over the first 5 f.
+**是什么**：下一张卡片在底边探头 30 px，约 6 f（一个预告），然后升起：一段短短的缓入接入长长的指数缓出刹车。指针或另一个元素可以随它一起升上来。
+**数字**：探头之后，速度约 67、74、84、95、112、112、78、49、34、25、22 …… px/f；约 20 f 后静止。
 
-### 2.5 Panel rise on light
-**What:** a big UI panel rises from below the frame onto a floor light established ~8 f earlier, never quite stopping;
-its children pop in reading order in the last third.
-**Numbers:** top y 1078 -> 434 over 44 f, `cubic-bezier(0.13,0.47,0.14,0.90)` (-70 px/f falling to -2 px/f); children scale
-0.92 -> 1 and opacity 0 -> 1 over 6 f, 2 f stagger.
+### 2.4 透视主角卡片
+
+**是什么**：一张满帧卡片，先平着搭好，再在 2000 px 透视下倾斜 `rotateX(28deg)`，以极快的指数缓出从画幅下方升起；移动期间倾斜从不变化；它略微退远（缩放 1.0 -> 0.98）。
+**数字**：锚点 y `330 + 245 * 2^(-t / 2.9)`；竖向运动模糊 60、40、20、8、0 px，分布在前 5 f。
+
+### 2.5 面板随光升起
+
+**是什么**：一大块 UI 面板从画幅下方升起，落到约 8 f 前就铺好的地板光上，从不停稳；它的子元素在最后三分之一按阅读顺序弹出。
+**数字**：顶部 y 从 1078 到 434，历时 44 f，`cubic-bezier(0.13,0.47,0.14,0.90)`（从 -70 px/f 落到 -2 px/f）；子元素缩放 0.92 -> 1、不透明度 0 -> 1，历时 6 f，错峰 2 f。
 
 ```tsx
 const top = mix(at(frame, 0, 44, ease.out), 1078, 434);
@@ -239,115 +192,108 @@ const child = (i: number) => { const p = at(frame, 30 + i * 2, 6, ease.out);
   return { opacity: p, transform: `scale(${mix(p, 0.92, 1)})` }; };
 ```
 
-### 2.6 Cards from behind
-**What:** secondary cards slide out from **exactly behind** the front card, never from the frame edges; the second lags the
-first; back cards are darker so the front reads first.
-**Numbers:** each slide 8 f with ~55 px/f peak blur; second card 2-22 f after the first; back cards 15 % darker; a fan adds
-a stack tilt 0 -> -6.6 deg and `rotateY` +4 deg per card (perspective 1600), camera +7.8 % quart-out after the peak. Full
-recipe: `cards-ui.md` (deck spread).
+### 2.6 从背后出来的卡片
 
-### 2.7 Self-dealing deck
-**What:** a fan of equal cards grows in **both directions**: new front cards grow out of the current top card (from ~30 %
-size, blurred, at the top card's centre, to their own rest place) and new back cards slide out from under the deck.
-**Numbers:** per-card offset (+50, -54) px and rotation 2 + 0.7i deg; front entry scale 0.3 -> 1, blur 12 -> 0, opacity
-0.4 -> 1 over 4-5 f; back entry 5 f; alternate front and back every 7-8 f; the deck scales 1 -> 0.98 over 12 f then drifts
-up-right 0.5 px/f.
+**是什么**：次要卡片从前排卡片的**正后方**滑出，绝不从画幅边缘出来；第二张比第一张滞后；后面的卡片更暗，所以前排先被读到。
+**数字**：每次滑出 8 f，峰值模糊约 55 px/f；第二张比第一张晚 2-22 f；后面的卡片暗 15 %；扇形展开另加整叠倾斜 0 -> -6.6 度、每张 `rotateY` +4 度（透视 1600），峰值之后摄影机以 quart-out 推进 +7.8 %。完整配方见 `cards-ui.md`（牌堆展开）。
 
-### 2.8 Notification expansion
-**What:** a dark pill holding only the app icon, blurred, widens to the right over 3 f (x1 1000 -> 1100 -> 1400 -> 1650);
-the icon slides 10 px; title and body type in; the banner rises 56 px expo-out. A thin sheen crosses it ~40 f later.
+### 2.7 自动发牌的牌堆
 
-### 2.9 Toast pop
-**What:** an overlay (it does not zoom with the stage) rises and sharpens with a hair of overshoot.
-**Numbers:** y +62 px -> 0, scale 0.92 -> 1.015 -> 1.0, blur 8 -> 0, opacity 0.4 -> 1, all in 7 f.
+**是什么**：一叠同款卡片的扇形朝**两个方向**生长：新的前牌从当前顶牌里长出（从约 30 % 尺寸、带模糊、在顶牌中心，长到自己的静止位置），新的背牌从牌堆底下滑出。
+**数字**：每张卡片偏移 (+50, -54) px、旋转 2 + 0.7i 度；前牌进入：缩放 0.3 -> 1、模糊 12 -> 0、不透明度 0.4 -> 1，历时 4-5 f；背牌进入 5 f；前与背每 7-8 f 交替；牌堆缩放从 1 到 0.98 历时 12 f，随后向右上漂移 0.5 px/f。
+
+### 2.8 通知展开
+
+**是什么**：一枚只装着应用图标的深色胶囊，带模糊，在 3 f 内向右变宽（x1 从 1000 -> 1100 -> 1400 -> 1650）；图标滑动 10 px；标题与正文敲入；横幅以指数缓出升起 56 px。约 40 f 之后一道薄薄的流光扫过它。
+
+### 2.9 Toast 弹出
+
+**是什么**：一块覆盖层（不随舞台一起缩放）升起并变锐，带一丝过冲。
+**数字**：y 从 +62 px 到 0、缩放 0.92 -> 1.015 -> 1.0、模糊 8 -> 0、不透明度 0.4 -> 1，全部在 7 f 内完成。
 
 ```tsx
 <Toast t={darkUI} start={324} title="Deployed" body="Build 214 is on production" />
 ```
-Kit `Toast` drops from above with `springs.card`; for an overlay rising from below pass your own wrapper.
+
+工具包的 `Toast` 用 `springs.card` 从上方落下；要从下方升起的覆盖层，请传入你自己的 wrapper。
 
 ---
 
-## 3. UI elements
+## 3. UI 元素
 
-### 3.1 Reading-order pop
-Children of a UI (hero text, input, button, cards) arrive left to right, top to bottom: scale 0.92 -> 1 and opacity 0 -> 1
-over 6 f, 2 f stagger. Use `useArrive(start + stagger(i, 2), 'ui')` for each child.
+### 3.1 阅读顺序弹出
+
+一块 UI 的子元素（主角文字、输入框、按钮、卡片）自左向右、自上而下到达：缩放 0.92 -> 1、不透明度 0 -> 1，历时 6 f，错峰 2 f。每个子元素用 `useArrive(start + stagger(i, 2), 'ui')`。
 
 ```tsx
 {items.map((it, i) => { const a = useArrive(30 + stagger(i, 2), 'ui', { y: 12, scale: 0.92, blur: 0 });
   return <div key={i} style={a.style}>{it}</div>; })}
 ```
-**Avoid:** every child sliding 40 px with blur (the panel already moved; children only pop).
 
-### 3.2 Revealed by an edge, never popped
-When a panel or wipe edge passes over UI, the UI is **clipped** by the edge and revealed by it (the icons at the right of
-an input appear as the edge passes them). Do not pop elements that a moving edge could reveal.
+**避免**：让每个子元素都带模糊滑 40 px（面板已经移动过；子元素只管弹出）。
 
-### 3.3 Cut-on placement
-Chips, model rows or picture cards can appear **at full size in one frame** at scattered positions, staggered ~4 f, with
-their state changing ~6 f later (an Add pill flips to Added: colour swap + label swap, no tween). On a beat this reads as
-confident placement. Pair each with a tick.
+### 3.2 被一条边缘揭示，绝不弹出
 
-### 3.4 Status rows push
-New rows arrive at the bottom of a block and **push the block up from rest over 6-8 f** (`settle`, half-life 2-3 f): smooth, never a one-frame jump.
-Rows every 20 f for a calm process, accelerating for a montage (see `cards-ui.md`).
+当一块面板或一道擦除边缘扫过 UI 时，UI 被**这条边缘裁切**并被它揭示（输入框右侧的图标在边缘经过它们时出现）。绝不让可能被移动边缘揭示的元素弹出。
 
-### 3.5 Pop with overshoot (budgeted)
-Small objects that spawn from a parent (icons popping out of a device as it opens; a badge on a card) may scale from 0 with ~10 % overshoot over 4-6 f, staggered 4 f. Use once or twice in a film.
+### 3.3 硬切落位
+
+芯片、模型行或图片卡可以**在单帧内以满尺寸**出现在散布的位置上，错峰约 4 f，其状态在约 6 f 后变化（一枚 Add 胶囊翻成 Added：换色 + 换标签，不做补间）。落在节拍上时，这读起来是自信的落位。每一枚配一声滴答。
+
+### 3.4 状态行推进
+
+新行到达一个区块的底部，并**在 6-8 f 内把区块从静止推上去**（`settle`，半衰期 2-3 f）：平滑，绝不做单帧跳变。从容的进程每 20 f 一行，蒙太奇则加速（见 `cards-ui.md`）。
+
+### 3.5 带过冲的弹出（有预算）
+
+从母体中生成的小物件（设备打开时从里面弹出的图标；卡片上的一枚徽标）可以从 0 开始缩放，带约 10 % 的过冲，历时 4-6 f，错峰 4 f。一部影片用一到两次。
 
 ```tsx
 const p = springAt(frame, fps, 870, springs.pop);
 <div style={{ transform: `scale(${p})` }}><Icon name="Mail" size={64} /></div>
 ```
 
-### 3.6 Burst, then heap
-**What:** small objects (pills, chips, tags) burst out of a line or a button into a ring, hang there, then fall with gravity
-into a heap below while the line above changes. Uses the film's one overshoot family (3.5).
-**Numbers:** 8-16 objects; the burst takes 8 f on `springs.pop` (~6 % overshoot) to a ring of radius 260-380 px, 1 f apart;
-the ring drifts 1 px/f and turns 0.3 deg/f for ~30 f; then each falls (dy 4, 9, 16, 26, 38 px/f, seeded starts 0-6 f apart),
-lands with one 8-14 px bounce and a 2 f squash, and comes to rest overlapping the others; the line above swaps its last word
-on the landing (`text.md` 3.5). A soft tick per landing.
-**Sells it:** gravity, and the heap's mess (seeded angles, overlaps) against the clean ring.
-**Avoid:** a second bounce; a heap that lands as a tidy grid.
+### 3.6 先迸散，后成堆
+
+**是什么**：小物件（胶囊、芯片、标签）从一行字或一个按钮里迸出，围成一圈，悬停片刻，然后受重力落到下方堆成一堆，同时上面那行字在变化。使用影片的唯一过冲家族（3.5）。
+**数字**：8-16 个物件；迸散用 `springs.pop`（约 6 % 过冲）花 8 f 到达一个半径 260-380 px 的圆环，彼此相隔 1 f；圆环漂移 1 px/f、转动 0.3 度/f，约 30 f；然后每个落下（dy 4、9、16、26、38 px/f，种子化的启动彼此错开 0-6 f），落位带一次 8-14 px 的弹跳和 2 f 的压扁，与其他叠在一起静止；上面那行字在落位时换掉它的最后一个词（`text.md` 3.5）。每次落位配一记轻滴答。
+**卖点**：重力，以及这堆东西的凌乱（种子化的角度、相互叠压）反衬那圈干净的圆环。
+**避免**：第二次弹跳；落成一格一格整齐网格的堆。
 
 ---
 
-## 4. Images
+## 4. 图像
 
-### 4.1 Card shrink-to-rest
-A photo card cuts on at 1.8x and shrinks to rest in ~5 f (`ease.out`), sharp, no shadow. Use when a picture replaces a
-word or arrives on a hit.
+### 4.1 卡片缩到静止
 
-### 4.2 Develop
-Pictures arrive in a shared tint (the brand colour as a duotone, a magenta screen, or a white veil) and develop to their
-own colours at different speeds (9-25 f). Full recipes in `imagery.md`. Combine with a rise of ~186 px expo-out and a
-vertical motion blur 30 -> 0 px for a grid.
+一张照片卡以 1.8x 硬切出现，在约 5 f 内缩到静止（`ease.out`），清晰、无阴影。当一张图片替换一个词、或踩着一次 hit 到来时使用。
 
-### 4.3 Pre-punched footage
-A footage or still plate hard-cuts in at 1.406x and eases back to 1.0 in 15 f (1.406, 1.329, 1.265, 1.214, 1.173, 1.14 ...,
-`cubic-bezier(0.16,0.60,0.33,0.88)`), with a low boom ~8 f in. A cheap and very effective impact entrance for a picture the film has.
+### 4.2 显影
 
-### 4.4 Diagonal wave
-A mosaic of thumbnails materialises as a wave from the top-left: cell onset = start + column + 1.4 x row, each a 2 f pop
-from 0 to 1 opacity in the tint, deepening to full colour over ~30 f.
+图片以一层共用的色调到达（品牌色的双色调、一面品红幕，或一层白纱），再以不同的速度（9-25 f）显影成各自的色彩。完整配方见 `imagery.md`。网格之中可配合约 186 px 的指数缓出升起与 30 -> 0 px 的竖向运动模糊。
 
-### 4.5 Placement without motion
-Picture cards cut on one per 3-5 f at fixed positions around a word: no motion at all, only placement on the beat.
+### 4.3 预打孔的素材
+
+一段素材或一张静帧底版以 1.406x 硬切进入，15 f 内缓回到 1.0（1.406、1.329、1.265、1.214、1.173、1.14 ……，`cubic-bezier(0.16,0.60,0.33,0.88)`），并在约第 8 f 配一记低沉的低频音。对影片已有的一张图片，这是便宜而非常有效的冲击式入场。
+
+### 4.4 对角波
+
+一片缩略图马赛克从左上角起以一道波成形：格子起始 = start + column + 1.4 x row，每格用 2 f 从 0 弹到不透明度 1、呈共用的色调，再在约 30 f 内加深到全彩。
+
+### 4.5 无运动的落位
+
+图片卡在一个词周围的固定位置上每 3-5 f 硬切出现一张：全无运动，只有落在节拍上的摆放。
 
 ---
 
-## 5. Logos and marks
+## 5. 标识与标志
 
-The mark is the most precious object in the film. Its entrance should come **out of the film's own devices**, be short,
-and leave room for a long settle.
+标志是影片里最珍贵的物件。它的入场应当**出自影片自己的手法**，要短，并为长长的安顿留出余地。
 
-### 5.1 Fraction spin
-The badge is on screen on the cut frame already at ~2.1x, rotated +84 deg (or -62 deg), with rotational motion blur, and
-un-rotates to 0 with a strong ease-out while shrinking and sliding to its rest spot.
-**Numbers:** 27 f, `cubic-bezier(0.12,1,0.3,1)`; rotational blur for the first ~5 f (5 copies at 0, -0.25, -0.5, -0.75,
--1 x the per-frame step, opacity 0.2 each, only while the step > 2 deg). A variant spins without scaling in 13 f, circ-out.
-The wordmark then slides out of the mark: from +180 px at 22 % opacity, sliding left over 14 f (`ease.out`).
+### 5.1 小半圈旋转
+
+徽标在剪辑帧上就已经在屏上，约 2.1x 大小，旋转 +84 度（或 -62 度），带旋转运动模糊，随后以强缓出转回 0，同时缩小并滑到它的静止位置。
+**数字**：27 f，`cubic-bezier(0.12,1,0.3,1)`；前约 5 f 带旋转模糊（5 个副本，分别取每帧步进的 0、-0.25、-0.5、-0.75、-1 倍，各不透明度 0.2，只在步进 > 2 度时）。一个变体在 13 f 内只旋转不缩放，circ-out。随后字标从标志中滑出：从 +180 px、22 % 不透明度起步，向左滑 14 f（`ease.out`）。
 
 ```tsx
 const p = at(frame, 0, 27, ease.out);
@@ -357,67 +303,59 @@ const ghosts = Math.abs(step) > 2 ? [0, 0.25, 0.5, 0.75, 1] : [0];
   transform: `translateX(${mix(p, 200, 0)}px) scale(${mix(p, 2.1, 1)}) rotate(${rot - step * k}deg)` }}>
   <Brand name="yourbrand" file="logos/yourbrand.svg" size={154} /></div>)}
 ```
-**Avoid:** 360-degree spins and bounces: a full spin is a gimmick, a fraction is a flourish.
 
-### 5.2 Slam
-The wordmark hard-cuts in at 1.34x; 47 % of the travel to 1.0 happens on the first frame, the rest over ~12 f
-(`cubic-bezier(0.08,0.38,0,0.87)`). Holds ~15 f, then recedes on an accelerating curve into the next cut (no fade-out).
+**避免**：360 度旋转与弹跳：转满一圈是把戏，转一小半圈才是点缀。
 
-### 5.3 Converge
-Four diagonal ticks (the film's selection grammar) point at a small tile; the tile becomes the glyph; the ticks lengthen,
-move outward 30-60 px and shrink into dots that vanish over 10 f; the wordmark cuts on and the whole lockup jumps ~200 px
-in one frame, then eases the remaining ~300 px over 18-22 f. A sub hit on the jump.
+### 5.2 砸定
 
-### 5.4 Draw-on during its own whip
-A single-stroke mark is drawn along its path (0.25, 0.38, 0.50, 0.55, 0.62, 0.72, 0.82, 0.88, 0.94, 0.98, 1.00 over 11 f)
-**while** it flies in from large, upper-left and blurred (14 -> 0 px) to centre (scale 1.57 -> 1.0), then keeps shrinking
-(0.97, 0.93, 0.88 over the last 40 f).
+字标以 1.34x 硬切进入；到 1.0 的行程有 47 % 在第一帧完成，其余在约 12 f 内走完（`cubic-bezier(0.08,0.38,0,0.87)`）。停留约 15 f，然后沿一条加速曲线退远，进入下一次剪辑（不淡出）。
 
-### 5.5 Stepped assembly
-The mark's parts switch on in a seeded, non-linear order, one every 3 f, with no easing (sometimes one part disappears
-again for a frame). Then a 2-frame scale step, not a tween. For pixel and grid worlds.
+### 5.3 收拢
 
-### 5.6 Built from the motifs
-The closing mark is assembled from the film's recurring objects (the hero shape, a piece of the flow element, a small
-block) while the world's light goes out. See `exits.md` (lights out).
+四道对角短刻线（影片的选择语法）指向一小块瓦片；瓦片变成字形；刻线变长、外移 30-60 px 并缩成圆点，圆点在 10 f 内消失；字标硬切出现，整个组合字标在单帧内跳约 200 px，再在 18-22 f 内缓行剩余的约 300 px。跳的那一帧配一记低频重音。
 
-### 5.7 Real third-party logos
-A real product appears either as its **real, current, full-colour mark** or as a faithful, detailed rebuild of its real
-screen; never a rough mock of a product people know. Marks: `<Brand name="gmail" />` draws the official full-colour file
-by default, `<BrandTile name="figma" />` its app icon, an official file fetched into `public/logos`
-(`<Brand name="acme" file="logos/acme.svg" />`) anything else; run `logos.mjs verify` and replace every one-colour
-fallback that matters. Arrive them as cut-on placement (3.3) or reading-order pops (3.1); never draw a look-alike, never
-a one-colour silhouette of a full-colour mark, never a generic glyph or an emoji for a logo, never animate a third-party
-mark itself (no spins, no morphs).
+### 5.4 在自己的甩镜中被描画
+
+一枚单笔画的标志沿自己的路径被描画（0.25、0.38、0.50、0.55、0.62、0.72、0.82、0.88、0.94、0.98、1.00，历时 11 f），**与此同时**它从巨大、左上方且模糊（14 -> 0 px）的状态飞向中心（缩放 1.57 -> 1.0），然后继续缩小（最后 40 f 内 0.97、0.93、0.88）。
+
+### 5.5 步进组装
+
+标志的部件以种子化的非线性顺序点亮，每 3 f 一个，不带缓动（有时一个部件会再消失一帧）。然后一次 2 帧的缩放步进，不是补间。用于像素与网格世界。
+
+### 5.6 用母题搭成
+
+收尾的标志由影片反复出现的物件搭成（主角形状、流程元素的一片、一小块方块），与此同时世界的光熄灭。见 `exits.md`（熄灯）。
+
+### 5.7 真实的第三方标识
+
+真实产品要么以它的**真实、当下、全彩的标志**出现，要么以对其真实界面的忠实、细致的重建出现；绝不用粗糙的假模型冒充人们认识的产品。标志：`<Brand name="gmail" />` 默认绘制官方的全彩文件，`<BrandTile name="figma" />` 绘制其应用图标，取入 `public/logos` 的官方文件（`<Brand name="acme" file="logos/acme.svg" />`）用于其他情况；跑一遍 `logos.mjs verify`，把每一处要紧的单色回退都换掉。让它们以硬切落位（3.3）或阅读顺序弹出（3.1）到达；绝不画相似款，绝不用全彩标志的单色剪影，绝不用通用字形或 emoji 当标识，绝不给第三方标志本身做动画（不旋转、不变形）。
 
 ---
 
-## 6. Choosing an entrance
+## 6. 选择一种入场
 
-| Object | First choice | Second choice | Never |
+| 物件 | 首选 | 次选 | 绝不 |
 |---|---|---|---|
-| hero product object | lens wake, z-fly | construction, light first | fade-up |
-| card replacing a card | shrink landing | momentum entry | pop from 0 |
-| secondary cards | from behind, deck | cut-on placement | slide from frame edge |
-| big UI panel | panel rise on light, peek-then-rise | perspective hero card | flat slide-in screenshot |
-| UI children | reading-order pop, edge reveal | cut-on placement | each child with its own 40 px blur rise |
-| chips, badges | cut-on + state flip | pop with overshoot (budgeted) | bounce on every chip |
-| footage / plates | pre-punched settle, develop | carried motion | crossfade |
-| logo | fraction spin, slam, converge, draw-on | stepped assembly | 360 spin, bounce, lens flare |
+| 主角产品物件 | 镜头苏醒、Z 轴飞来 | 构建、光先到 | 淡入升起 |
+| 卡片替换卡片 | 缩小落位 | 动量入场 | 从 0 弹出 |
+| 次要卡片 | 从背后出来、牌堆 | 硬切落位 | 从画幅边缘滑入 |
+| 大块 UI 面板 | 面板随光升起、先探头再升起 | 透视主角卡片 | 平移滑入的截图 |
+| UI 子元素 | 阅读顺序弹出、边缘揭示 | 硬切落位 | 每个子元素各带一次 40 px 模糊升起 |
+| 芯片、徽标 | 硬切 + 状态翻转 | 带过冲的弹出（有预算） | 每一枚芯片都弹跳 |
+| 素材 / 底版 | 预打孔落定、显影 | 承接的运动 | 交叉淡化 |
+| 标识 | 小半圈旋转、砸定、收拢、描画 | 步进组装 | 360 度旋转、弹跳、镜头光斑 |
 
 ---
 
-## Not in the kit yet (build these by hand from the recipes above)
+## 尚未进入工具包（按上面的配方手搓）
 
-- **`useArrive` couples focus to the spring.** Needed: separate `focusDur` and `posDur` (lens wake), a `from.scale > 1`
-  preset (`'land'`: shrink landing, no overshoot), and an optional creep tail.
-- **Momentum entry helper:** `glideIn(frame, v0, k)` / `carryIn(frame, start, {dir, v0, k})` returning the decaying offset,
-  paired with `accel` exits so seams can be velocity-matched by construction.
-- **Squash and stretch helper** for flying heroes (stretch along velocity, squash on landing).
-- **Rotational motion blur** (`spinBlur` ghost copies driven by the per-frame angle step).
-- **`Deck`** (self-dealing fan, both directions) and **`FanFromBehind`** (lagged slide-outs with tilt and darkening).
-- **`Notification`** (pill-from-icon expansion with typed title/body) and an overlay toast that rises from below.
-- **`LightBar`** (emissive bar growing from an edge with cooling colour and trailing secondary) and **`LightCone`**.
-- **`Brand` draw-on:** a `draw` progress prop that renders the mark's path as a stroke with `stroke-dashoffset`.
-- **Stepped helpers:** `onTwos(frame)` / `stepClock(frame, n)` for stepped assemblies and cut-step scale jumps.
-- **Cell-grow mask:** a component that grows a rectangle by grid cells (notched outline) instead of scaling it.
+- **`useArrive` 把对焦与弹簧绑在一起**。需要：分开的 `focusDur` 与 `posDur`（镜头苏醒）、一个 `from.scale > 1` 预设（`'land'`：缩小落位，不过冲），以及一条可选的爬行余韵。
+- **动量入场辅助函数**：`glideIn(frame, v0, k)` / `carryIn(frame, start, {dir, v0, k})` 返回衰减中的偏移，与 `accel` 退场配对，让接缝在构造上就速度匹配。
+- 供飞行主角使用的**压扁与拉伸辅助函数**（沿速度方向拉伸，落位时压扁）。
+- **旋转运动模糊**（`spinBlur` 幽灵副本，由每帧角度步进驱动）。
+- **`Deck`**（自动发牌的扇形，双向）与 **`FanFromBehind`**（带倾斜与变暗的滞后滑出）。
+- **`Notification`**（从图标展开的胶囊，标题与正文敲入），以及一块从下方升起的覆盖层 toast。
+- **`LightBar`**（从一条边缘生长的发光条，颜色冷却并带随行的次要光道）与 **`LightCone`**。
+- **`Brand` 描画**：一个 `draw` 进度 prop，把标志的路径渲染成一道 `stroke-dashoffset` 描边。
+- **步进辅助函数**：`onTwos(frame)` / `stepClock(frame, n)`，用于步进组装与硬切步进的缩放跳变。
+- **逐格生长遮罩**：一个按网格格子让矩形生长（带缺口轮廓）而不是把它缩放的组件。

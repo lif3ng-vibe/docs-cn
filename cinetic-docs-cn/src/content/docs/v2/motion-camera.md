@@ -1,16 +1,12 @@
 ---
-title: "Camera"
+title: "摄影机"
 ---
 
-# Camera
+# 摄影机
 
-There is no real camera in a code-built film, which is exactly why it must be designed: one virtual lens, with mass,
-moving through one world. A shot in the kit is a CSS 3D stage (`Camera`) that the lens moves through; even a flat layout
-gets depth, parallax and a reason to move. All numbers at 30 fps, 1920x1080.
+用代码搭建的影片里并没有一台真实摄影机，而这恰恰是它必须被设计的原因：一只虚拟镜头，带着质量，穿行于同一个世界。工具包里的一个镜头是一块 CSS 3D 舞台（`Camera`），镜头在其间运动；即便是平面的版式也由此获得纵深、视差与移动的理由。所有数字均以 30 fps、1920x1080 计。
 
-Kit (`camera.tsx`): `Camera` (keyframes `{ f, x, y, zoom, rx, ry, rz, curve }`, zoom interpolated in log space, the later
-key's curve shapes each segment, default `ease.inOut`), `At` (place a child at x, y, z with rotation), `drift(frame, dur,
-push, turn)`, `camAt`. From motion: `creep`, `logScale`, `keys`, `accel`, `ease`.
+工具包（`camera.tsx`）：`Camera`（关键帧 `{ f, x, y, zoom, rx, ry, rz, curve }`，zoom 在 log 空间插值，后一个关键帧的 curve 塑造出每一段行程，默认 `ease.inOut`）、`At`（把子元素放到 x、y、z 上并带旋转）、`drift(frame, dur, push, turn)`、`camAt`。来自运动核心：`creep`、`logScale`、`keys`、`accel`、`ease`。
 
 ```tsx
 <Camera keys={[
@@ -22,41 +18,28 @@ push, turn)`, `camAt`. From motion: `creep`, `logScale`, `keys`, `accel`, `ease`
 </Camera>
 ```
 
-## House rules
+## 通用守则
 
-1. **Never dead still** (the limits: [stay in motion](/v2/film-grammar#stay-in-motion)). Every hold carries an idle: `live` (a sub-pixel drift and a 0.6 %/s
-   push), a creep (0.5-1 % scale over 20-30 f) or a drift of 0.5-2 px/f. Only the lockup may freeze, after its own creep
-   ([Smooth motion](/v2/motion-entrances#smooth-motion)).
-2. **Pull back to establish; push in to leave.** Slow pull-backs (to 0.74-0.90 over 1-2 s) on establishing holds;
-   accelerating push-ins (x1.46-1.74, `ease.expoIn` in log space) *into* transitions.
-3. **Zoom in log space.** Every zoom over ~1.5x uses `logScale` (the `Camera` does it for you). Linear zooms rush at the
-   start and crawl at the end.
-4. **The camera has mass.** It brakes without bounce (at most 0.6-0.7 % overshoot on a pull-out); whips are asymmetric.
-5. **Motion blur only at the peaks** of whips, rushes and zooms (4-6 frames); holds are razor sharp.
-6. **No shake, ever.** No handheld wobble and no screen shake, not even a small one on a landing (`shake()` is deprecated
-   and never used): weight comes from the object itself (7.3). No roll except to sell speed.
-7. **Square-on to read, yawed to look.** A UI plane faces the lens only when it must be read or used.
-8. **Drift with a direction.** A drift moves at most 3-4 % of the frame's width a second (about 2 px/f at 1080p), points
-   somewhere that means something, and changes or stops with the story; a uniform float under everything is a tell.
-9. **Context before a zoom.** Show the whole (the window, the page, the map) before pushing into a detail, with a landmark
-   both frames share; centre on the evidence, not the click; never zoom out before the result has been read.
-10. **The machine's turn moves, the person's turn is calm.** While the person types, picks or presses, the camera only
-    creeps in on the event (a slow push, never a travel); while the product works, the camera travels.
-11. **The camera goes to the event.** A framing may hold while something large changes in it about every 0.7 s (a line
-    lands, a panel turns, the UI acts); when only a label or a detail changes, move on: a push, a ride along the object, a
-    cut to macro. When the next thing happens somewhere else, the camera is already travelling to it.
-12. **A camera that performs.** It pushes in on typing, racks focus between two layers to say which one matters, rides
-    the pointer's travel to its target, and pulls back while a count grows (one thing near and large, then many far and
-    small), so escalation never crowds a single frame.
+1. **绝无死寂**（限值见[始终运动](/v2/film-grammar#stay-in-motion)）。每一次停留都带着一种闲置运动：`live`（亚像素漂移加 0.6 %/s 的推进）、一次缓行（creep，20-30 f 内 0.5-1 % 的缩放），或一次 0.5-2 px/f 的漂移。只有组合字标可以在自己那段缓行之后冻结（[平滑运动](/v2/motion-entrances#smooth-motion)）。
+2. **拉远以定场，推近以离场**。定场停留上做缓慢拉远（1-2 s 内拉到 0.74-0.90）；把加速的推近（x1.46-1.74，log 空间的 `ease.expoIn`）用来*冲进*转场。
+3. **缩放在 log 空间里做**。凡超过约 1.5x 的缩放都用 `logScale`（`Camera` 已替你做了）。线性缩放开头猛冲、结尾爬行。
+4. **摄影机有质量**。它刹车不带回弹（拉远时至多 0.6-0.7 % 过冲）；甩镜是不对称的。
+5. **运动模糊只出现在峰值上**——甩镜、冲镜与缩放最快的那几帧（4-6 f）；停留则锐利如刀。
+6. **绝无抖动**。没有手持晃动，也没有屏幕震动，落定上连一小下都不要（`shake()` 已弃用且从未使用）：分量来自物体本身（7.3）。除非要表现速度，不做滚转。
+7. **正对以阅读，侧转以观感**。UI 平面只在必须被阅读或操作时才正对镜头。
+8. **漂移要有方向**。一次漂移每秒至多移动画幅宽的 3-4 %（1080p 下约 2 px/f），指向某个有意义的地方，并随故事改变或停下；让所有东西底下都浮着一层匀速的漂浮，就是一处露怯痕迹。
+9. **先给上下文，再缩放**。推近细节之前先给出整体（窗口、页面、地图），并让两帧共享同一个参照物；把中心放在证据上，而不是点击上；结果被读完之前绝不缩放退远。
+10. **机器的轮次在动，人的轮次安静**。人打字、挑选或按压时，摄影机只朝事件缓行逼近（一次慢推，绝不是一次大距离的移动）；产品运转时，摄影机才去长途移动。
+11. **摄影机走向事件**。只要取景内大约每 0.7 s 都有大事发生（一行字落定、一块面板翻转、UI 做出动作），这个取景就可以停留；若只有标签或细节在变，就继续走：一次推进、一次贴着物体的滑行，或一次切成微距。下一件事发生在别处时，摄影机应已在赶往它的路上。
+12. **一台会表演的摄影机**。它在打字时推近，在两层之间拉焦点以说明哪一层才重要，跟着指针滑向目标，并在计数增长时拉远（先是一件事又近又大，然后许多件事又远又小），让递进永远不挤满同一帧。
 
 ---
 
-## 1. Holds that breathe
+## 1. 会呼吸的停留
 
-### 1.1 Creep
-**What:** a held shot keeps moving a little: a push of 0.6-0.9 % over 20 f with an expo-out (fast first 5 f), or a drift
-of 0.5-2 px/f, or a slow push of 3-5 % over the whole shot.
-**When:** every hold. A hold that is a still frame reads as a broken render.
+### 1.1 缓行
+**是什么**：停留中的镜头仍在轻微运动：20 f 内 0.6-0.9 % 的推进并配 expo-out（头 5 f 最快），或一次 0.5-2 px/f 的漂移，或贯穿整个镜头的 3-5 % 慢推。
+**何时**：每一次停留。一帧完全静止的停留会被读作一次渲染失败。
 
 ```tsx
 const idle = live(frame, { start: 0, seed: 2 });          // drift + 0.6 %/s push + roll, every frame sub-pixel smooth
@@ -67,17 +50,13 @@ const s = 1 + 0.008 * creep(frame, 0, 20) + 0.0004 * Math.max(0, frame - 20);
 const d = drift(frame, 120, 0.035, 0.6);
 <Camera cam={{ zoom: d.zoom, ry: d.ry, rx: d.rx }}>{scene}</Camera>
 ```
-**Avoid:** a creep that reverses direction mid-shot (reads as indecision); creeping the type and the ground at the same
-rate (use two rates for depth, 1.6).
+**避免**：一次镜头中途反向的缓行（读作犹豫不决）；让文字与地面以同一速率缓行（要纵深就得用两个速率，1.6）。
 
-### 1.2 Breath zoom
-**What:** while an answer streams in, the camera breathes out ~2-6 % and back over ~30 f. It gives the build room without a
-new shot.
+### 1.2 呼吸缩放
+**是什么**：答案流式涌入时，摄影机在约 30 f 内先呼出约 2-6 % 再吸回来。它给内容的逐步搭建腾出空间，而不必切一个新镜头。
 
-### 1.3 Two-depth parallax in 2D
-**What:** without any 3D, two layers move at two rates: the type pushes 1.157x while the cards behind push 1.083x over 20 f;
-or a full-bleed plate **pulls back** (1.0 -> 0.843, quad-out over ~38 f, then a near-linear creep) while a phrase in front
-**grows** (0.63 -> 1.0 over ~20 f, `ease.out`, then +2 %). Opposite scale directions create depth.
+### 1.3 2D 里的两层视差
+**是什么**：不用任何 3D，让两层以两个速率运动：20 f 内文字推进 1.157x，身后的卡片推进 1.083x；或一张满出血的底板**拉远**（1.0 -> 0.843，约 38 f 内 quad-out，随后近乎线性的缓行），同时前方一个短语**放大**（约 20 f 内 0.63 -> 1.0，`ease.out`，随后 +2 %）。相反的缩放方向造出纵深。
 
 ```tsx
 const plate = 1 - 0.157 * at(frame, 0, 38, ease.out);
@@ -88,12 +67,11 @@ const phrase = mix(at(frame, 0, 20, ease.out), 0.63, 1) * (1 + 0.0007 * frame);
 
 ---
 
-## 2. Push-ins
+## 2. 推近
 
-### 2.1 Punch-in cut
-**What:** on a beat, hard-cut the camera group to x1.30-1.35 about the subject; landing blur 6, 4, 2, 0 px on the first 4 f;
-during the hold, creep +0.6-0.9 %. A second punch of x1.10-1.13 (blur 3, 1.5, 0) gives a two-step lean-in.
-**When:** the same subject gets more important (a row ticks, a number lands). The punch is a cut, never an animated zoom.
+### 2.1 急推硬切
+**是什么**：在一个节拍上，把摄影机组绕主体硬切成 x1.30-1.35；头 4 f 的落定模糊依次 6、4、2、0 px；停留期间再缓行 +0.6-0.9 %。再来一次 x1.10-1.13 的急推（模糊 3、1.5、0），便是一步两级的探近。
+**何时**：同一主体变得更重要时（一行打上勾、一个数字落定）。急推是一次剪辑，绝不是一段动画缩放。
 
 ```tsx
 const zoom = frame < 90 ? 1 : frame < 125 ? 1.347 : 1.347 * 1.126;
@@ -102,54 +80,39 @@ const zoom = frame < 90 ? 1 : frame < 125 ? 1.347 : 1.347 * 1.126;
 </Camera>
 ```
 
-### 2.2 Push into a transition
-**What:** an accelerating push (quad-in or `accel`) into the subject, ending on the cut or the dive. The cut
-feels *caused* by the push.
-**Numbers:** x1.46-1.74 over 15 f, optional roll up to 12 deg; or a stepped push 1.000, 1.020, 1.067, 1.143, 1.248, 1.379,
-1.529 into the cut; radial smear 20-60 px on the last 4 f.
+### 2.2 推进至转场
+**是什么**：一段加速的推进（quad-in 或 `accel`）冲向主体，结束在剪辑点或俯冲上。剪辑点读起来是被这次推进*造成*的。
+**数字**：15 f 内 x1.46-1.74，可选最多 12 deg 的滚转；或分步推进 1.000、1.020、1.067、1.143、1.248、1.379、1.529 直至剪辑点；最后 4 f 上 20-60 px 的放射状拖影。
 
-### 2.3 Push on a decision
-**What:** when an option is selected, push x1.05 -> 1.46 over 18 f with **one peak-speed frame** (scale jumps ~0.11 in one
-frame, 6 px blur) while the anchor drifts so the chosen item, not the frame centre, ends up centred.
+### 2.3 随抉择推进
+**是什么**：一个选项被选中时，18 f 内从 x1.05 推到 1.46，中间带**一帧峰值速度**（缩放在一帧里跳约 0.11，6 px 模糊），同时锚点漂移，让被选中的那一项而不是画幅中心最终居中。
 
 ```tsx
 <Camera keys={[{ f: 0, zoom: 1.05 }, { f: 18, zoom: 1.46, x: chosenX - 960, y: chosenY - 540, curve: ease.inOut }]}>
 ```
 
-### 2.4 Bowed push (yaw + lens)
-**What:** a push that bends: S 1.0 -> 1.575 over 17 f (`cubic-bezier(0.562,0.144,0.199,0.916)`) about a point left of centre,
-with `rotateY` 0 -> -8 deg (perspective 1400) and `rotateZ` 0 -> +1 deg ramping over 7 f, plus a barrel bulge (edges bow
-~14 px). Crisp at the peak, hold ~10 f, then whip out (accelerating pan -257 px over 7 f, stage blur 2 -> 26 px).
-**When:** a dense UI (code, a document) that should feel physical. Skip the bulge before skipping the yaw.
+### 2.4 弯弧推近（偏转 + 镜头）
+**是什么**：一段会弯的推近：17 f 内沿 S 曲线 1.0 -> 1.575（`cubic-bezier(0.562,0.144,0.199,0.916)`），绕中心偏左的一点，`rotateY` 0 -> -8 deg（perspective 1400），`rotateZ` 0 -> +1 deg 在 7 f 内渐起，再加一处桶形鼓起（边缘外弓约 14 px）。峰值处干净利落，停留约 10 f，然后甩出（7 f 内加速横移 -257 px，整层模糊 2 -> 26 px）。
+**何时**：一块该有实体感的密集 UI（代码、一份文档）。要舍就先舍鼓起，偏转留到最后。
 
 ---
 
-## 3. Pull-backs and reveals
+## 3. 拉远与揭示
 
-### 3.1 Establishing pull-back
-Slow pull-back on a hold: zoom 0.90 over 23 f in log space (`logMix`, near constant ratio), or 0.74 over 55 f with a slightly peaked middle
-(`cubic-bezier(0.35,0.1,0.65,0.9)`). Elements of the world **rise into frame** during the first 12 f, so the world builds
-as the camera leaves.
+### 3.1 定场拉远
+停留上的一次缓慢拉远：23 f 内在 log 空间缩放至 0.90（`logMix`，比率近乎恒定），或 55 f 内至 0.74、中段略带峰值（`cubic-bezier(0.35,0.1,0.65,0.9)`）。头 12 f 里世界的各元素**升入画中**，让世界在摄影机离开的同时搭建起来。
 
-### 3.2 Pull-back to reveal scope
-A grid of results pulls back to x0.62 (`ease.inOut`, peak in the middle) and reveals the progress bar and counter that were
-outside the frame. Use when the next fact is "how much": count, scale, reach.
+### 3.2 拉远揭示规模
+一片结果网格拉远到 x0.62（`ease.inOut`，峰值在中段），露出原本在画外的进度条与计数器。下一个事实是“有多少”时用它：数量、规模、触及面。
 
-### 3.3 Pull-back in the world
-When the product appears in the world (billboards, print, screens in a room), every shot is a pull-back to 0.42-0.83 of the
-start scale over 0.4-1.5 s, the last one with a -3.5 deg roll and an `ease.inOut`. Pulling back is the right move for
-"look how big this is". On photographic mock-ups, keep moves tiny instead (0.2-1.5 % push, or a ~140 px pan over 2.4 s):
-motion exposes the fakery.
+### 3.3 世界中的拉远
+产品出现在世界之中时（广告牌、印刷品、房间里的屏幕），每个镜头都是一次拉远，0.4-1.5 s 内拉到起始缩放的 0.42-0.83，最后一次带 -3.5 deg 滚转和 `ease.inOut`。“看看这有多大”，拉远就是正确的动作。在照片式样机上则把动作收小（0.2-1.5 % 的推进，或 2.4 s 内约 140 px 的一次横移）：运动会揭穿它的假。
 
-### 3.4 Pull-out with a hair of overshoot, then push
-From a close-up at 2.09x, pull out to 1.0 over 36 f (`cubic-bezier(0.719,0.157,0.309,1.11)`: 0.6 % overshoot) while content
-streams under the blurred peak; drift; then push in (2.4). A no-hold reversal: the next move starts on the frame the
-previous one lands.
+### 3.4 带一丝过冲的拉远，随后推进
+从 2.09x 的近景出发，36 f 内拉远到 1.0（`cubic-bezier(0.719,0.157,0.309,1.11)`：0.6 % 过冲），模糊峰值之下内容仍在流入；漂移；然后推近（2.4）。一次不留停留的反转：下一个动作从上一个动作落定的那一帧开始。
 
-### 3.5 Tilt-up reveal
-**What:** what the viewer took for a flat graphic is a floor seen from above; the camera tilts up and reveals the space it
-lies in. The platform's far edge descends 504 -> 860 px over 18 f, decelerating (`cubic-bezier(0.15,0.6,0.35,1)`).
-The transition reframes what you thought you saw.
+### 3.5 上摇揭示
+**是什么**：观众原以为是一张平面图形的东西，其实是一块俯视下的地板；摄影机上摇，露出它所躺卧的空间。平台的远端边缘在 18 f 内减速下降，从 504 px 到 860 px（`cubic-bezier(0.15,0.6,0.35,1)`）。这场转场重新定义了你以为自己看到的东西。
 
 ```tsx
 <Camera keys={[{ f: 0, rx: 88 }, { f: 18, rx: 58, y: -120, curve: ease.out }]} perspective={1600}>
@@ -160,38 +123,29 @@ The transition reframes what you thought you saw.
 
 ---
 
-## 4. Moves with momentum
+## 4. 带惯性的运动
 
-### 4.1 Asymmetric whip
-A reposition whip builds over 12 f and stops in 7 f with no overshoot (`cubic-bezier(0.854,0.06,0.425,0.936)`, -290 px,
-peak 50 px/f, motion blur half the step). An exit whip is pure acceleration into a cut (`exits.md` 1.3). Change content on
-the whip's peak frame (a placeholder cuts out, a state switches).
+### 4.1 不对称甩镜
+一次换位甩镜用 12 f 蓄势、7 f 停住，毫无过冲（`cubic-bezier(0.854,0.06,0.425,0.936)`，-290 px，峰值 50 px/f，运动模糊为位移的一半）。出场甩镜则是纯加速冲进剪辑点（`exits.md` 1.3）。在甩镜的峰值帧上更换内容（占位物被切走，一个状态切换）。
 
-### 4.2 Scroll whip and fast pan
-A page scrolls at ~45-60 px/f under ~40 px vertical blur, skipping the middle, and decelerates to land on the line that
-matters. Content moves 1, 2, 2, 4, 5, 8, 15, 36, 72 px/f on the way out; the new state enters braking 259, 131, 54, 30, 18.
+### 4.2 滚动甩镜与快速横移
+一页在约 40 px 纵向模糊之下以约 45-60 px/f 滚动，跳过中间的内容，然后减速停到重要的那一行。离场时内容依次以 1、2、2、4、5、8、15、36、72 px/f 移动；新状态带着刹车进场，依次 259、131、54、30、18。
 
-### 4.3 Vertical rush
-After a hard cut onto an already-moving camera, a horizon rises out of frame fast (64 px/f at the cut, 14 px/f mid,
-accelerating again to 18 px/f), continues through a dark transit (quad-in), and a new element drops in from the top
-(`cubic-bezier(0.1,0.7,0.3,1)`): one continuous upward journey that ends in a new world.
+### 4.3 纵向冲镜
+一次硬切接上一台已在运动的摄影机之后，一条地平线快速升出画外（切点处 64 px/f，中段 14 px/f，再度加速至 18 px/f），穿过一段黑暗的过渡（quad-in），一个新元素从顶部落下（`cubic-bezier(0.1,0.7,0.3,1)`）：一段连续向上的旅程，终点是一个新的世界。
 
-### 4.4 Roll for speed
-A +50 deg roll unwinding to 0 over 18 f (quart-out, peak 9 deg/f) as an object settles: the corridor rights itself. Sells
-speed without a cut. Once per film.
+### 4.4 用滚转表现速度
+一记 +50 deg 的滚转在 18 f 内回正到 0（quart-out，峰值 9 deg/f），一件物件同时落定：走廊自己摆正了自己。不靠剪辑就卖出速度。每部影片一次。
 
-### 4.5 Crane through an occluder
-The camera cranes (speed ramping 5 -> 20 px/f); a foreground occluder crosses 10x faster and fills the frame for 3-4 f; the
-camera stops dead behind it; the new subject is revealed with a focus pull. See `turns.md` 8.1.
+### 4.5 升降穿越遮挡物
+摄影机做升降移动（速度爬升 5 -> 20 px/f）；一件前景遮挡物以十倍速度掠过，占满画面 3-4 f；摄影机在它身后停死；新主体借一次拉焦点揭示。见 `turns.md` 8.1。
 
 ---
 
-## 5. Orbit, macro and distance
+## 5. 环绕、微距与距离
 
-### 5.1 Orbit with depth
-**What:** the camera orbits ~40 deg around a hero object over ~65 f while dollying in, accelerating into a push. Satellites
-in front cross the screen one way, those behind the other way (a real orbit, not a carousel); front ones grow fast near the
-lens. Blur by depth: front-centre 1-3 px, sides 4-8 px, nearest 8-12 px, background 3-4 px.
+### 5.1 带纵深的环绕
+**是什么**：摄影机在约 65 f 内绕一件主角物件环绕约 40 deg，同时推轨逼近，末段加速成一次推进。前方的卫星朝一个方向掠过画面，身后的朝另一个方向（一次真正的环绕，不是轮播）；靠近镜头的那几只急速变大。模糊按纵深分配：前中 1-3 px，两侧 4-8 px，最近处 8-12 px，背景 3-4 px。
 
 ```tsx
 <Camera keys={[{ f: 0, ry: -20, zoom: 1 }, { f: 65, ry: 20, zoom: 1.6, curve: ease.in }]} perspective={1800}>
@@ -200,45 +154,31 @@ lens. Blur by depth: front-centre 1-3 px, sides 4-8 px, nearest 8-12 px, backgro
     return <At key={i} x={960 + Math.cos(a) * 520} z={Math.sin(a) * 520} ry={0}><Tile {...t} /></At>; })}
 </Camera>
 ```
-A simpler ring: tiles on a ring of radius ~520 px viewed from ~18 deg above, perspective ~1400 px, advancing ~250 deg over
-68 f, front-loaded (40 % by frame 8), billboarded so tiles face the lens.
+更简单的一圈：瓦片摆在半径约 520 px 的圆环上，从约 18 deg 的俯角观看，perspective 约 1400 px，68 f 内转过约 250 deg，前重后轻（到第 8 帧已走完 40 %），并做公告牌化，让瓦片始终面朝镜头。
 
-### 5.2 Framing escalation on one prop
-Three shots of the same object for three beats: wide (object lying, rotating +8 deg over the shot), low pillar (stood up,
-camera low, 15 deg off a corner), macro (one face corner, slow 1.5 px/f drift, then a push through the face). Hard cuts on
-beats. The sameness of the prop makes three beats feel like one problem.
+### 5.2 一件道具上的取景递进
+同一物件拍三个镜头，给三个节拍：全景（物件躺着，整段镜头内转 +8 deg）、低位立柱（立起，摄影机放低，偏离一角 15 deg）、微距（一个面的一角，每帧 1.5 px 的慢漂移，随后穿过这个面推进）。节拍上硬切。道具不变，三个节拍便读作同一个问题。
 
-### 5.3 Macro orbit with parallax
-Behind a foreground object (a device lid, a card edge), the camera orbits a small subject: the subject moves one way
-(decelerating), the foreground the other way, the background ~2x the subject's speed; foreground 9-11 px blur, subject
-1.2-2.5 px, background 9-11 px. Intimacy without a face.
+### 5.3 带视差的微距环绕
+在一件前景物（设备盖、卡片边）之后，摄影机环绕一个小主体：主体朝一个方向移动（减速），前景朝另一个方向，背景约为主体速度的两倍；前景 9-11 px 模糊，主体 1.2-2.5 px，背景 9-11 px。不用面孔也能拍出亲密。
 
-### 5.4 Log-distance dolly
-From an extreme close-up of the mark, pull back on a log-distance curve with a roll: scale 1.0 -> 0.624 (3 f) -> 0.456 ->
-0.378 -> 0.330 -> 0.297 -> 0.278 (x3.6 distance) and roll 0 -> 17 deg. A brand hit in one move.
+### 5.4 按对数距离的推轨
+从标志的极近景出发，沿对数距离曲线拉远并带滚转：缩放 1.0 -> 0.624（3 f）-> 0.456 -> 0.378 -> 0.330 -> 0.297 -> 0.278（距离 x3.6），滚转 0 -> 17 deg。一个动作里打出一记品牌重音。
 
-### 5.5 Macro to wide
-Any feature can open in macro (a single control at 1/5 of the frame height, real depth of field) and pull back to the
-whole context, or the reverse. Macro is where materials (glass rims, type texture) are seen; wide is where structure is.
-As the film's opening it is one choice among several (`film-grammar.md` openings), right only when that detail is the
-story; once per film is plenty.
+### 5.5 从微距到全景
+任何功能都可以在微距里开场（一个控件占画幅高的 1/5，真实的景深），再拉远到完整上下文，也可以反过来。微距是看清材质的地方（玻璃边缘、文字肌理）；全景是看清结构的地方。作为影片的开场，它只是几个选项之一（`film-grammar.md` 的开场），只有当那个细节本身就是故事时才对；每部影片一次足矣。
 
 ---
 
-## 6. UI under a camera
+## 6. 镜头之下的 UI
 
-### 6.1 Lens-only demo (one canvas, one camera)
-**What:** build the app **once** at a reference layout as a single component; all whole-screen motion is one
-`translate + scale` on its parent. Content changes are state (typed substring, rows added, answers streamed); the camera
-does the rest.
-**Numbers:** close-ups at 1.40-1.48x on the input, ~1.41x on the conversation, 2.1x on a detail; pull-backs to 1.0 over
-18-22 f, near-symmetric ease-in-out (fastest frame in the middle); zoom-in whips exponential (x1.6-2.4 per frame) with hidden
-cuts (`turns.md` 7.4); a 6 % breath zoom while answers stream.
-**Avoid:** animating UI panels as separate flying layers; smooth scrolls for row pushes; showing real typing time.
+### 6.1 只动镜头的演示（一块画布，一台摄影机）
+**是什么**：按参考版式把应用**只搭一次**，做成单个组件；所有整屏运动都是它父元素上的一次 `translate + scale`。内容变化都是状态（已输入的子串、新增的行、流式涌入的答案）；其余全交给摄影机。
+**数字**：输入条上的近景 1.40-1.48x，对话区约 1.41x，一处细节 2.1x；18-22 f 内拉远到 1.0，近乎对称的 ease-in-out（最快帧在中段）；缩放进场的甩镜按指数走（每帧 x1.6-2.4）并配隐藏剪辑（`turns.md` 7.4）；答案流式涌入时做一次 6 % 的呼吸缩放。
+**避免**：把 UI 面板当作各自飞行的图层来做动画；用平滑滚动来推入新行；展示真实的打字耗时。
 
-### 6.2 Caret-follow
-**What:** while typing in a macro field, the camera scales in until the first word, then translates so the caret stays in a
-band ~65-80 % of the frame width, following with a low-pass (~8-10 px/f), accelerating at the end (-9 -> -21 px/f) into the cut.
+### 6.2 跟随光标
+**是什么**：在微距输入框里打字时，摄影机先缩放进来到第一个词，随后平移，让光标保持在画幅宽约 65-80 % 的一条带内，以低通跟随（约 8-10 px/f），末段加速（-9 -> -21 px/f）冲进剪辑点。
 
 ```tsx
 const { shown } = useTyped(text, 10, 18);
@@ -248,24 +188,17 @@ const camX = lowPass(target, frame, 0.18);           // smoothing helper (see ki
 <div style={{ transform: `translateX(${camX}px) scale(${mix(at(frame, 0, 18, ease.out), 1, 1.18)})`,
   transformOrigin: '0% 60%' }}><Composer text={shown} /></div>
 ```
-**Avoid:** a static field with text running off-frame; centred text growing symmetrically.
+**避免**：输入框静止而文字跑出画外；文字居中、对称放大。
 
-### 6.3 Square-on to read, yawed to look
-A UI card rises already yawed (~6 deg, right side ~5 % shorter); it squares up only when it must be read or clicked (push-in
-to square-on, `cubic-bezier(0.52,0.18,0.30,0.98)`), holds **still** while the cursor acts, then pulls back and turns away
-(`cubic-bezier(0.64,0.17,0.85,0.62)`). Reading planes keep ~1 deg of perspective even when "flat", which says "this is a
-surface in space".
+### 6.3 正对供阅读，侧转供观感
+一张 UI 卡片带着偏转入场（约 6 deg，右侧短约 5 %）；只有当它必须被阅读或点击时才摆正（推近至正对，`cubic-bezier(0.52,0.18,0.30,0.98)`），指针操作期间保持**静止**，然后拉远并转身离开（`cubic-bezier(0.64,0.17,0.85,0.62)`）。阅读平面即便“放平”也保留约 1 deg 的透视，这说明“这是空间中的一块表面”。
 
-### 6.4 Whip up-and-back, then yaw
-A big panel whips up 126 px while shrinking 1587 -> 1414 px wide in 9 f (heavy vertical blur on the peak 6 f), decelerates
-into place while turning ~7 deg, drifts 10 f, then yaws further and recedes on an ease-in into the next turn. The headline
-moves at ~60 % of the panel's speed and slides **behind** the panel's top rim.
+### 6.4 先上甩后收，再侧转
+一块大面板向上甩 126 px，宽度同时在 9 f 内从 1587 px 收到 1414 px（峰值 6 f 上带重纵向模糊），减速落位并转约 7 deg，漂移 10 f，随后继续偏转、按 ease-in 后退，进向下一处转场。大字标题以面板约 60 % 的速度移动，并滑到面板顶沿的**后方**。
 
-### 6.5 Product still, world moving
-**What:** the product object stays screen-locked (outside the camera group) while the environment pulls back, pans or
-rebuilds around it, like a HUD object in a 3D world. The clearest way to keep the product readable through spectacle.
-**Numbers:** world 1.0 -> 0.74 over ~55 f (`cubic-bezier(0.35,0.1,0.65,0.9)`) with a ~1 % pan; one far element at 40-60 px
-blur for depth. Re-use the same world twice (night and day) so the climax feels like an arrival.
+### 6.5 产品不动，世界在动
+**是什么**：产品物件保持屏幕锁定（在摄影机组之外），环境在它周围拉远、横移或重建，就像 3D 世界里的一件 HUD 物件。这是奇观之中让产品保持可读的最清楚的办法。
+**数字**：世界在约 55 f 内 1.0 -> 0.74（`cubic-bezier(0.35,0.1,0.65,0.9)`），带约 1 % 的横移；一个远处元素带 40-60 px 模糊以撑起纵深。同一个世界用两次（夜与昼），让高潮读起来像一次抵达。
 
 ```tsx
 <AbsoluteFill>
@@ -274,15 +207,11 @@ blur for depth. Re-use the same world twice (night and day) so the climax feels 
 </AbsoluteFill>
 ```
 
-### 6.6 Four clocks
-**What:** a gutterless 2x2 grid (or 1x3) of panels, each a small film of the product at work (typing, a list filling, a chart
-drawing, a toggle flipping), each with its own camera and its own loop, cutting on its own schedule.
-**Numbers:** loop lengths that rarely coincide (37, 43, 53, 61 f), so no two panels cut on one frame; every panel changes
-something at least every 12 f and its camera creeps 1-2 %; hard panel edges, no gaps, no radius; one panel on the accent
-ground, one on the inverse. To leave, one panel grows to full frame as a window dive (`turns.md` 2.2) while the others keep
-running under it.
-**Sells it:** the asynchrony. Four panels cutting together read as one slide split in four.
-**Avoid:** four panels showing the same thing; gutters and rounded cards (that is a dashboard); text under 30 px inside a panel.
+### 6.6 四座时钟
+**是什么**：一组无缝隙的 2x2（或 1x3）面板，每一块都是产品运转中的一部小影片（打字、列表填充、图表绘制、开关翻转），各有各的摄影机、各自的循环，按各自的日程切换。
+**数字**：循环长度几乎不重合（37、43、53、61 f），任何两块面板都不会在同一帧上切换；每块面板至少每 12 f 改变一点什么，它的摄影机缓行 1-2 %；面板硬边，无缝隙，无圆角；一块面板落在强调色地面上，一块落在反色地面上。离场时，一块面板放大成满帧，作一次窗口俯冲（`turns.md` 2.2），其余面板在它下面继续运转。
+**卖点**：那份异步感。四块面板同时切换会被读作一张切成四份的幻灯片。
+**避免**：四块面板放同一件事；留缝隙、圆角卡片（那是仪表盘）；面板内 30 px 以下的文字。
 
 ```tsx
 const loops = [37, 43, 53, 61];
@@ -294,29 +223,20 @@ const loops = [37, 43, 53, 61];
 
 ---
 
-## 7. Projection and clocks
+## 7. 投影与时钟
 
-### 7.1 Orthographic for systems, perspective for feeling
-Isometric scenes (parallel edges, `perspective` very large, e.g. 20000) read as "system diagram"; perspective planes read as
-"emotional". Swing between them on purpose (a dimension swing, `turns.md` section 9): the same object re-seen as concept
-(3D) and as interface (2D).
+### 7.1 讲系统用正交，讲感受用透视
+等轴测场景（边线平行，`perspective` 极大，如 20000）读作“系统图”；透视平面读作“情绪”。要有意地在两者之间摆荡（一次维度摆荡，`turns.md` 第 9 节）：同一物件被重新看成概念（3D）与界面（2D）。
 
 ```tsx
 <Camera perspective={20000} cam={{ rx: 54.7, rz: -45 }}>{isoBlocks}</Camera>   // isometric look
 ```
 
-### 7.2 Two clocks
-The camera always runs smooth, on every frame. Content may step: graphics on twos (`Math.floor(frame / 2) * 2`), paper on 6
-fps (hold 5 f), sprites on 2-3 f per cel. A smooth push over stepped content is the most "crafted" texture code can make.
-Footage and stills standing in for footage: let them run every frame, or step in a seeded pattern every 1-2 f; keep the
-camera smooth over them.
+### 7.2 两座时钟
+摄影机始终平滑运行，每一帧都是。内容可以走阶梯：图形一拍二（`Math.floor(frame / 2) * 2`），纸张 6 fps（停 5 f），精灵图每格 2-3 f。在阶梯式内容之上做一次平滑推进，是代码能做出的最“手工”的质地。实拍素材，以及顶替实拍素材的静帧：让它们逐帧播放，或按一个带种子的模式每 1-2 f 跳一步；摄影机在其上保持平滑。
 
-### 7.3 Landing weight, never a shake
-The frame never shakes, not even a little on a landing or on the drop. A heavy arrival sells its weight in the object
-and around it: it comes in on `ease.in` and stops on one frame, squashes 3-5 % along the fall and settles over 6-8 f
-(`ease.out`, no bounce on data); its contact shadow tightens and darkens as it touches; the thing it lands on reacts (a
-2-4 px dip, a row nudged aside, a ripple in what it lands in); a physical sound only if something physical happened
-([sound-design.md](/v2/sound-design)). The camera may brake into the landing; it never jitters.
+### 7.3 落定的分量，绝无抖动
+画面永不抖动，落定或下落时连一小下都不要。一次沉重的到来在物体本身与四周卖出分量：它以 `ease.in` 进入并在一帧上停住，沿下落方向挤压 3-5 %，在 6-8 f 内安顿下来（`ease.out`，数据上不回弹）；接触阴影在触地时收紧、变深；被落上的东西做出反应（2-4 px 的下沉、一行被挤开、落入之处的一道涟漪）；只有真的发生了物理事件，才配一声物理声音（[sound-design.md](/v2/sound-design)）。摄影机可以在落定中刹车；它绝不颤动。
 
 ```tsx
 const fall = at(frame, T.drop, 9, ease.in);                       // 0 -> 1, stops dead on the landing frame
@@ -327,21 +247,15 @@ const squash = fall < 1 ? 1 : 1 - 0.04 * (1 - settle);            // 4 % squash 
 
 ---
 
-## 8. Spectacle shots
+## 8. 奇观镜头
 
-The film's one spectacle is picked by what the product claims (`film-grammar.md` spectacle). A wall pulled back from is in
-`cards-ui.md`; these are the camera-led ones.
+影片唯一的一次奇观由产品的主张来选（`film-grammar.md` 的奇观）。一面可供拉远的墙收录在 `cards-ui.md` 里；这里收的是由摄影机主导的那几种。
 
-### 8.1 Cascade (speed, automation)
-**What:** one action ripples through 20-40 objects in a chain (rows tipping to done, folders sliding into a drive, cards
-flipping to approved), each set off by the one before, and the camera rides the front of the chain.
-**Numbers:** gaps between items compress: 4, 3, 3, 3, 2, 2, 2, 2, then 1 f; each item's own move is 6-8 f on `ease.in` into
-its hit with a 2 f settle, never a symmetric tween. The camera aims at the item that started 4-6 f ago, so it trails the front a little, pushing
-1.00 -> 1.15 as the chain speeds up; past the last item it overshoots ~120 px and brakes over 10 f. A tick per item at about
--26 dB, rising in pitch; one low hit on the last.
-**Sells it:** the acceleration (the chain outruns the eye) and one item at the front always sharp, the done ones behind it
-dimmed 15 %.
-**Avoid:** every item moving at once (that is a wave, not a chain); a locked wide camera watching the chain.
+### 8.1 连锁（速度、自动化）
+**是什么**：一个动作沿链条传过 20-40 个物件（行翻成完成态、文件夹滑进云端盘、卡片翻成已批准），每一件都由前一件触发，摄影机骑在链条前端。
+**数字**：各项之间的间隔逐级压缩：4、3、3、3、2、2、2、2，然后 1 f；每件自己的动作占 6-8 f，以 `ease.in` 进入它的 hit，随后 2 f 安顿，绝不用对称补间。摄影机对准 4-6 f 前启动的那一件，因而略落后于链条前端，随链条加速从 1.00 推进到 1.15；越过最后一件后过冲约 120 px，10 f 内刹车。每件一声 tick，约 -26 dB，音高递升；最后一件上配一声低音 hit。
+**卖点**：那份加速度（链条跑赢眼睛），以及最前那一件始终清晰、身后已完成的那些调暗 15 %。
+**避免**：所有物件同时动（那是波浪，不是链条）；一台锁死的全景摄影机旁观整条链。
 
 ```tsx
 const gaps = [4, 3, 3, 3, 2, 2, 2, 2];                              // frames between items, compressing, then 1 f
@@ -349,59 +263,45 @@ const startOf = (i: number) => s + gaps.slice(0, i).reduce((a, b) => a + b, 0) +
 const tip = (i: number) => at(frame, startOf(i), 7, ease.in);       // each item's move into its hit
 ```
 
-### 8.2 Accelerating montage (variety)
-**What:** 10-16 full-bleed examples of what the product can make or take, each in a different composition (a giant word, a
-UI crop, a photo, a chart, a split), hard-cut on the beat with shrinking intervals; one element stays fixed across every cut
-(the input field, the line "Ask for"), which is what the eye holds on to.
-**Numbers:** intervals 7, 7, 5, 5, 4, 3, 3, 3 f..., the last example held 12-20 f and carried into the next beat; each
-example enters already moving (a 1.00 -> 1.03 push over its own length, or a 20 px drift); the fixed element creeps; a tick
-per cut, the music lifting under the fastest run.
-**Sells it:** the compression and the change of composition on every cut. Same-layout examples read as a carousel.
-**Avoid:** crossfades or rolls between examples; the first two shorter than 7 f (the viewer must read what the run is).
+### 8.2 加速蒙太奇（多样性）
+**是什么**：10-16 张满出血的样例，展示产品能做出什么、能处理什么，每张用不同构图（一个巨字、一处 UI 裁切、一张照片、一幅图表、一个分屏），踩在节拍上硬切，间隔逐次收窄；一个元素贯穿每次剪辑保持不动（输入框、“Ask for”那一行），那是眼睛抓住的东西。
+**数字**：间隔 7、7、5、5、4、3、3、3 f……最后一张样例停留 12-20 f 并带进下一个节拍；每张样例入场时已在运动（在其自身时长内做一次 1.00 -> 1.03 的推进，或一次 20 px 的漂移）；固定元素持续缓行；每次剪辑一声 tick，最快的那一段之下音乐扬起。
+**卖点**：那份压缩感，以及每次剪辑上的构图变化。同版式的样例读作轮播。
+**避免**：样例之间交叉叠化或滚转；头两张短于 7 f（观众必须先读懂这一串是什么）。
 
-### 8.3 Fly-through of replicas (a model, an engine)
-**What:** 20-30 copies of the hero object in a tunnel or a field; the camera flies through them along one axis while a pulse
-of light or colour travels the other way, and brakes on the one hero.
-**Numbers:** camera speed ramps 20 -> 80 px/f in z over 30 f (`ease.in`), then brakes into the hero geometrically (x0.62 a
-frame); replicas 300-500 px apart in z, blurred by distance (nearest 8-12 px, hero 0-1 px, far 3-4 px); the pulse crosses 2-3
-replicas a frame; a roll of up to 8 deg unwinds during the brake.
-**Sells it:** near replicas whipping past the lens, and the brake landing exactly on the hero.
+### 8.3 穿行复制品（模型、引擎）
+**是什么**：20-30 个主角物件的复制品排成一条隧道或一片阵列；摄影机沿一根轴从它们中间飞过，同时一道光或颜色的脉冲朝反方向行进，最后刹停在唯一那件主角上。
+**数字**：摄影机速度在 30 f 内沿 z 从 20 爬升到 80 px/f（`ease.in`），随后以几何级数刹进主角（每帧 x0.62）；复制品沿 z 相距 300-500 px，按距离模糊（最近 8-12 px，主角 0-1 px，远处 3-4 px）；脉冲每帧越过 2-3 个复制品；最多 8 deg 的滚转在刹车过程中回正。
+**卖点**：近处的复制品从镜头旁甩过，以及刹车恰好落在主角身上。
 
-### 8.4 Dive to the detail (precision)
-**What:** three hard-cut punch-ins down the scale of one point (x4, x16, x64), each a new depth, to the one digit, pixel or line
-the product got right; a hairline marker snaps to it at the last step.
-**Numbers:** each level 10-14 f, landing blur 6, 3, 0 px, then a +1 % creep; at x64 the detail fills ~40 % of the frame; the
-marker's two 1 px ticks cut on 2 f apart and its value (mono) steps by cuts. A tick per level, rising; a click on the marker.
-**Sells it:** every level still sharp and still real: draw the detail at the scale you show it, never a blown-up bitmap.
-**Avoid:** an animated zoom through the levels (slow, and soft in the middle).
+### 8.4 俯冲至细节（精确）
+**是什么**：三次硬切急推，沿尺度逐级下潜（x4、x16、x64），每级都是新的深度，直到产品做对的那个数字、那个像素或那一行；最后一步，一条发丝细的标记吸附上去。
+**数字**：每级 10-14 f，落定模糊依次 6、3、0 px，随后 +1 % 缓行；x64 处该细节约占画幅 40 %；标记的两道 1 px 刻度相隔 2 f 硬切出现，其数值（等宽）按剪辑逐格跳变。每级一声 tick，音高递升；标记上一声 click。
+**卖点**：每一级都仍锐利、仍真实：按你展示它的尺寸绘制那个细节，绝不用一张放大的位图。
+**避免**：用一段动画缩放穿过各级（又慢，中段又软）。
 
 ---
 
-## 9. Camera checklist
+## 9. 摄影机核对清单
 
-- Every shot has a written camera: establish (pull-back), hold (creep), leave (push / whip / pull) or locked hero.
-- The fastest camera frame of each shot is where its cut or dive happens.
-- Pushes into transitions accelerate; pull-backs on establishing holds decelerate.
-- No two consecutive shots use the same move in the same direction unless it is a deliberate direction relay.
-- Blur appears only on frames moving > ~15 px/f or > ~3 %/f in scale.
-- UI is square-on only while it is being read or used.
+- 每个镜头都有一段写明的摄影机：定场（拉远）、停留（缓行）、离场（推进 / 甩镜 / 拉走），或一台锁定主角的摄影机。
+- 每个镜头里摄影机最快的那一帧，就是它的剪辑点或俯冲发生之处。
+- 冲向转场的推近在加速；定场停留上的拉远在减速。
+- 相邻两个镜头绝不在同一方向上用同一个动作，除非那是一次有意的方向接力。
+- 模糊只出现在每帧位移超过约 15 px、或缩放变化超过约 3 % 的帧上。
+- UI 只在被阅读或操作时才正对镜头。
 
 ---
 
-## Not in the kit yet (build these by hand from the recipes above)
+## 尚未进工具包的（按上文配方手工搭建）
 
-- **Camera motion blur:** `Camera` has none. Needed: a `blur` option that derives a stage blur (or a ghost-copy smear along
-  the move) from the per-frame camera delta, active only above a speed threshold.
-- **Per-property curves:** a key's `curve` applies to x, y, zoom and rotation together; a whip that pans on `ease.in` while
-  zooming on `ease.out` needs per-property curves (`curve: { zoom, x, y, r }`).
-- **Stepped camera keys:** a `step: 2` option for on-twos camera moves in editorial worlds, and hard cuts between keys
-  (`cut: true`) for punch-ins without two keys on adjacent frames.
-- **`follow` / `lowPass`:** a deterministic smoothing helper that follows a per-frame target (caret, cursor, chosen item)
-  with a given lag; it must be computed from frame 0 each time (no state), e.g. an exponential moving average over frames.
-- **Barrel bulge:** a lens-distortion wrapper (SVG `feDisplacementMap` with a radial map, `k` 0-0.06).
-- **`drift` translation:** `drift` only returns zoom and rotation; a sideways/vertical drift in px is a common need.
-- **`Camera` anchor:** a `target` that keeps a given world point centred while zooming (the "anchor drifts to the chosen
-  card" move) instead of hand-computing x and y.
-- **Orthographic preset:** `projection="iso"` that sets the iso angles and a huge perspective in one prop.
-- **`LockedLayer`:** documentation or a tiny component for layers that live outside the camera (HUD objects) but share
-  its timing.
+- **摄影机运动模糊**：`Camera` 现在没有。需要：一个 `blur` 选项，从逐帧的摄影机位移推导出整层模糊（或沿运动方向的一道重影拖影），只在超过速度阈值时生效。
+- **逐属性曲线**：关键帧的 `curve` 同时作用于 x、y、zoom 与旋转；一段横移用 `ease.in`、缩放用 `ease.out` 的甩镜需要逐属性曲线（`curve: { zoom, x, y, r }`）。
+- **阶梯式摄影机关键帧**：一个 `step: 2` 选项，供剪辑型世界里的两帧一动摄影机运动；以及关键帧之间的硬切（`cut: true`），让急推不必在相邻两帧上摆两个关键帧。
+- **`follow` / `lowPass`**：一个确定性的平滑辅助函数，以给定的滞后跟随一个逐帧目标（光标、指针、被选中的项）；它必须每次都从第 0 帧算起（无状态），例如跨帧的指数移动平均。
+- **桶形鼓起**：一个镜头畸变包装器（SVG `feDisplacementMap` 配一张径向映射，`k` 0-0.06）。
+- **`drift` 的平移**：`drift` 只返回 zoom 与旋转；横向/纵向的 px 漂移是常见需求。
+- **`Camera` 锚点**：一个 `target`，缩放时把给定的世界点保持在中心（“锚点漂向被选中卡片”的那个动作），省去手算 x 与 y。
+- **正交预设**：`projection="iso"`，用一个 prop 同时设好等轴测角度和一个极大的 perspective。
+- **`LockedLayer`**：为住在摄影机之外（HUD 物件）却共享其时序的图层准备的一份文档或一个小组件。
+```
