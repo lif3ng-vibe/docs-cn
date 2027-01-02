@@ -33,7 +33,7 @@
 | T6 v2 motion+大件 | v2/ motion 系 8 页 + INDEX/film-grammar（3583 行） | 10 | ✅ c903b84d3 + 1e6790be9 + cf748b865 + f9acb35b7 + bd298aa15 |
 | T7 终检 | mark 术语统一 139 处 + gen-sidebar 再生 + 锚点回修（双锚点怪癖归一 210 处）+ verify-anchors 4318 锚点 0 断链 + 残留/粗体 CLEAN + dist 字面 ** 1 处误报 + audit-links 1592 CLEAN | - | ✅ 本 commit |
 | T8 阶段 B | DOCS_BASE=/docs-cn/cinetic/ 构建演练：裸 base 证明需 sed（48 内链未前缀）→ CI 口径 sed 后重建 0 残留，canonical/_astro/studio-assets 全前缀，verify-anchors 4318 锚点 0 断链；sed 已还原（CI 构建时统一加前缀） | - | ✅ 本 commit |
-| T9 阶段 C | 五处同步（sites.json/deploy-pages.yml/README×3/gen-index）+ merge master + done | - | ⬜ |
+| T9 阶段 C | 五处同步完成：sites.json 追加 cinetic 条目（51 站）+ gen-index 再生 index.html + deploy-pages.yml 构建段（sed 口径含 sidebars.generated.mjs）+ README 三处（收录表/结构树/访问地址）| - | ✅ 本 commit |
 
 ## 设计定案与建站口径（第 3 轮执行中）
 
@@ -44,9 +44,13 @@
 - 页面 slug 映射：docs/studio.md→/guides/studio、docs/setup.md→/guides/setup、studio-previews→/guides/studio-previews、evaluation→/guides/evaluation、brand/README→/guides/brand、release/README→/guides/release；skills/cinetic-studio/**→/studio/*；skills/cinetic/**→/v2/*（motion/X→v2/motion-X，references/INDEX→v2/index）；examples/*/README→/examples/*
 - 检查脚本入库：scripts/place.mjs（投放）、audit-links.mjs（1595 条链接 CLEAN）、check-bold-cjk.cjs / verify-anchors.mjs（自 gstack 入库）、residue-check.cjs（translate-docs-site skill 版）
 
-## 下一步
+## 收官说明（第 3 轮完成，全链交付）
 
-T2 起按波次翻译（2 子代理并发、小组≤600 行、每波 commit+push+回帖），T7 终检 → T8 阶段 B → T9 阶段 C → done。
+T1 骨架 → T2-T6 翻译 46 页（15 波次 ×2 子代理并发，每波 checkpoint）→ T7 终检（术语统一 139 处 / 锚点回修 / verify-anchors 4318 锚点 0 断链 / 残留·粗体 CLEAN / dist 字面 ** 1 处误报 / audit-links 1592 CLEAN）→ T8 带 base 演练绿（sed 口径 0 残留 + 产物锚点 0 断链）→ T9 五处同步。STATUS=done，workflow 自动合并 master 并部署到 /docs-cn/cinetic/。
+
+迭代入口：用户可在 issue #51 `/reply 修改：…` 提迭代意见，新 run 续跑推同一分支；上游更新走常规 sync 流程（upstreamSha 07e41b240ad41e3831732b2257e491882b6c4ef3 已登记 sites.json）。
+
+设计定案记录：impeccable 三方向（A 暗场放映厅 / B 印样台 / C 墨色样张），用户 `/reply 选 A`。mockup 源文件 `design-drafts/src/design-{a,b,c}.html`，截图 `design-drafts/design-{a,b,c}.png`。主题层落在 src/styles/custom.css（CSS 变量 + 字体 + 首页 splash 布局），未 fork 框架。
 
 ## 设计稿三方向存档（第 2 轮交付，用户选 A）
 
