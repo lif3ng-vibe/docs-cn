@@ -1,58 +1,44 @@
 ---
-title: "Effects, with a job"
+title: "特效，各有其职"
 ---
 
-# Effects, with a job
+# 特效，各有其职
 
-Effects are where generated films drown: glow on everything, a gradient behind everything, grain on white, blur on every
-move, particles in every gap. Premium work uses **effects with a job**: optics (motion blur on fast moves, focus that
-directs the eye, depth by layers moving at different rates), one texture family that is the film's material, and light
-that is timed and shaped. Richness comes from real product detail, that one material and pictures only when they are
-good (the product's or the user's own), never from haze or stock. All numbers at 30 fps, 1920x1080.
+特效正是生成影片溺毙之处：处处辉光，事事衬一层渐变，白底上撒颗粒，每次移动都加模糊，每个缝隙里塞粒子。高级的作品用的是**各有其职的特效**：光学（快速移动上的运动模糊、引导视线的对焦、靠图层以不同速率运动造出的纵深），一种充当影片材质的纹理家族，以及被编排与塑形过的光。丰富感来自真实的产品细节、那一种材质，以及只在确实好看时才用的图片（产品自己的或用户自己的），绝不由雾效或图库素材充当。所有数字均以 30 fps、1920x1080 计。
 
-Kit (`world.tsx`): `Glow`, `Sheen`, `Grain`, `Defocus`, `softShadow`, `GridLines`; motion helpers `landBlur`, `speedOf`.
-The library's effects ([library-fx.md](/v2/library-fx): `LightSweep`, `Bloom`, `TrackOverlay`, `DotScreen`,
-`ChromaHit`, `MorphBox`) are finished layers: start from them. `Flash` and `shake()` are deprecated: the screen never flashes and
-never shakes. `Field` and `Aura` are not grounds (no faint gradient grounds).
+工具包（`world.tsx`）：`Glow`、`Sheen`、`Grain`、`Defocus`、`softShadow`、`GridLines`；运动辅助函数 `landBlur`、`speedOf`。素材库的特效（[library-fx.md](/v2/library-fx)：`LightSweep`、`Bloom`、`TrackOverlay`、`DotScreen`、`ChromaHit`、`MorphBox`）都是成品图层：从它们起步。`Flash` 与 `shake()` 已弃用：屏幕绝不闪光，也绝不震动。`Field` 与 `Aura` 不算底面（不许若有若无的渐变底面）。
 
-Across every world: one light direction for the whole film; glow and glass at most once a shot, only with a meaning (the
-accent, a real light source); blur on shapes and on fast frames, never on words a viewer should read; no vignette, no
-muddy noise on a flat ground. A ground is a flat clean colour, a picture that passes the bar or a bold designed scene: never a pale
-gradient field and never a dark ground with a soft bloom.
+贯穿所有世界：整部影片只有一个光照方向；辉光与玻璃每个镜头至多一次，且必须带着含义（那个强调色、一个真实光源）；模糊只加给快速帧与形状，绝不加给观众要读的文字；不要暗角，不要平坦底面上的浑浊噪点。底面要么是干净的纯色，要么是一张过得了关的画面，要么是大胆设计过的场景：绝不要一片苍白的渐变场，也绝不要带柔泛光的深色底面。
 
-## Effect budget by world
+## 各世界的特效预算
 
-| World | Texture family | Glow | Motion blur | Glass | Signature device |
+| 世界 | 纹理家族 | 辉光 | 运动模糊 | 玻璃 | 标志性母题 |
 |---|---|---|---|---|---|
-| block grid | halftone patches, dither cells | one moment | none (stepped jumps instead) | none | stepped mosaic, halftone |
-| ink on white | none, or tracking marks | none | none | none | colour state (born tint, ramps) |
-| editorial paper | grain on photographs, print speckle | none | none | none | corner markers |
-| soft air | grain on photographs | one rim | short, fast moves only | white glass, real backdrop | depth of field |
-| dark stage, light and glass | dither (invisible) | where light exists, in its own hue, one a shot | peaks only | lit rims, frosted states | shaped light |
-| footage + glass | grain on footage | text light on hero words | peaks only | backdrop blur scaled to slab | footage behind glass |
-| pixel / dither | dither, mosaic, LED dots | end card only | none | one glass panel | mosaic, edge dots |
+| 方块网格 | 半调色块、抖动格子 | 一个时刻 | 无（改用阶梯式跳变） | 无 | 阶梯马赛克、半调 |
+| 白底墨迹 | 无，或跟踪标记 | 无 | 无 | 无 | 颜色状态（与生俱来的色调、色阶） |
+| 纸面编辑 | 照片上的颗粒、印刷斑点 | 无 | 无 | 无 | 角标记号 |
+| 柔和空气 | 照片上的颗粒 | 一道轮廓光 | 只限短促快速的移动 | 白玻璃、真实背景 | 景深 |
+| 暗色舞台、光与玻璃 | 抖动（不可见） | 只在光存在之处、用光自己的色相，每镜头一处 | 只在峰值 | 受光的轮廓、磨砂状态 | 塑形光 |
+| 实拍素材 + 玻璃 | 实拍素材上的颗粒 | 主角词上的文字光 | 只在峰值 | 背景模糊随玻璃板缩放 | 玻璃背后的实拍素材 |
+| 像素 / 抖动 | 抖动、马赛克、LED 点阵 | 只在片尾卡 | 无 | 一块玻璃面板 | 马赛克、边缘点 |
 
-Flashes: none in any world. Pick the row before you add anything. If an effect is not in your row, it needs a reason you
-can say in one sentence.
+闪光：任何世界都没有。在添加任何东西之前，先选好自己那一行。如果一个特效不在你那一行里，它就需要一个你能用一句话说出来的理由。
 
 ---
 
-## 1. Glow and bloom
+## 1. 辉光与泛光
 
-### 1.1 Glow sized to its source, in its own hue
-**What:** a soft light behind or under a hero element. A glow is **never bigger than ~2x its object** and is the object's own
-colour (a coloured light blooms in its hue, never in white). It belongs to a light source the viewer can name (a lit
-screen, a beam, the accent object), never to the ground: no soft bloom spread under the hero as a lit ground.
-**Kit:** `Glow` (radial gradient, blurred 20 px, breathing `pulse` ±8 % on a ~4.5 s period).
+### 1.1 辉光与其光源相称，用自己的色相
+**是什么**：主角元素背后或下方的一团柔光。辉光**绝不超过其物体约 2 倍**，且用物体自己的颜色（彩色的光在自己的色相里泛光，绝不在白色里泛光）。它属于一个观众叫得出名字的光源（点亮的屏幕、一束光、那个强调色物件），绝不属于底面：不要在主角底下摊开一团柔泛光，充当受光的底面。
+**工具包**：`Glow`（径向渐变，模糊 20 px，`pulse` 呼吸 ±8 %，周期约 4.5 s）。
 
 ```tsx
 <Glow x={960} y={600} r={300} color={accent} strength={0.4} pulse={0.06} />  // object ~300 px wide
 ```
-**Avoid:** a white `box-shadow` glow on cards and text; a glow that is the biggest thing in the frame; glow on every element.
+**避免**：卡片与文字上一圈白色的 `box-shadow` 辉光；让辉光成为画幅里最大的东西；每个元素都来一点辉光。
 
-### 1.2 Bloom on bright things only
-**What:** only elements that are actually bright (luma > ~200: specular streaks, white buttons, light cores, a logo on dark)
-bloom: a blurred copy of the element (radius 18-40 px) added with `mix-blend-mode: screen` at 0.30-0.45.
+### 1.2 泛光只给真正明亮的东西
+**是什么**：只有确实明亮的元素（亮度 > 约 200：镜面高光条、白色按钮、发亮的内核、暗底上的标志）才泛光：元素的一份模糊副本（半径 18-40 px），以 `mix-blend-mode: screen` 叠加，不透明度 0.30-0.45。
 
 ```tsx
 const Bloom: React.FC<{ r?: number; k?: number; children: React.ReactNode }> = ({ r = 24, k = 0.38, children }) => (
@@ -61,43 +47,33 @@ const Bloom: React.FC<{ r?: number; k?: number; children: React.ReactNode }> = (
   </div>);
 ```
 
-### 1.3 Text glow
-A blurred copy of the same text behind it (r 20-30 px, in the accent) only on the hero word of a scene, often blooming as the
-word's colour changes. Never on body copy, never as a default text style.
+### 1.3 文字辉光
+同一段文字的一份模糊副本垫在它身后（半径 20-30 px，用强调色），只用在场景的主角词上，并常随词的颜色变化一同泛光。绝不用在正文上，绝不当作默认文字样式。
 
-### 1.4 Glow as an event
-Light timed as a beat, not a constant, and on the object, never over the frame: an object **charges** (fills with white
-from one end, 10 f, settling at ~70 %); a docked object's rim lights for 3 f; a warning state turns a band of glyphs the
-alert colour with a ~20 px glow for exactly 3 f (the only glow in a flat film). Never a wash over the whole frame.
+### 1.4 作为事件的辉光
+光按节拍计时，而非常亮，且落在物体上，绝不罩住整个画幅：一个物体**蓄能**（从一端充入白色，10 f，停在约 70 %）；一个停靠物体的轮廓亮起 3 f；一个警告状态让一排字形变成警报色并带约 20 px 的辉光，恰好 3 f（一部扁平影片里唯一的辉光）。绝不用罩满整个画幅的一片泛光。
 
 ---
 
-## 2. Rim light
+## 2. 轮廓光
 
-**What:** the line of light along an object's edge that makes it read as a solid in space.
-**Numbers:** 1-3 px; the **top edge brightest** (80-95 % white), sides ~50 %, bottom 60-70 % (light from above). A dark bar may
-have a glint only along the middle of its top edge (90 % fading to 20 % over ~240 px). 3D planes: white 2-3 px plus a 30-40 px
-glow in the world's colour along the leading edge. A circle may carry a crescent rim on its inner lower edge (~35 px) in the
-accent.
+**是什么**：沿物体边缘的一条光线，让它在空间里读作一个实体。
+**数字**：1-3 px；**顶边最亮**（80-95 % 白），两侧约 50 %，底部 60-70 %（光从上方来）。一根深色横条可以只在顶边中段带一道闪光（90 % 在约 240 px 内衰减到 20 %）。3D 平面：白色 2-3 px，再沿前缘加一道 30-40 px 的世界色辉光。一个圆形可以在其内下缘带一道强调色的新月形轮廓（约 35 px）。
 
 ```tsx
 <div style={{ borderRadius: 64, background: 'rgba(20,22,28,.72)',
   boxShadow: 'inset 0 1.5px 0 rgba(255,255,255,.85), inset 0 -1px 0 rgba(255,255,255,.35), inset 1px 0 0 rgba(255,255,255,.18), inset -1px 0 0 rgba(255,255,255,.18)' }} />
 ```
-**Avoid:** an even 1 px white border all round (reads as a sticker, not a lit edge).
+**避免**：四圈均匀的 1 px 白边（读起来像一张贴纸，不像一条受光的边）。
 
 ---
 
-## 3. Glass done right
+## 3. 玻璃做得对
 
-Glass is the most abused material in generated films: a translucent rounded rectangle with a blur. Real-feeling glass has
-**something behind it, a lit rim, a moving highlight, and a state**.
+玻璃是生成影片里被滥用得最厉害的材质：一块带模糊的半透明圆角矩形。有真实感的玻璃要有**它背后的东西、一条受光的轮廓、一道移动的高光，以及一个状态**。
 
-### 3.1 Blur what is really behind
-Use `backdrop-filter` only when a picture, footage or a busy world is behind the glass, and scale the blur with the slab: ~6 px
-for small bubbles, ~12 px for pills, ~24 px for big panels, ~28 px for frame-sized cards (bigger glass looks thicker, so the
-world behind is softer). The interior may flatten toward a uniform tint + 10 % white. Primary controls on glass are **opaque**
-(a solid dark send disc) so the action reads. No drop shadows on glass in a dark world.
+### 3.1 模糊真正在背后的东西
+只有当玻璃背后是图片、实拍素材或一个繁杂的世界时才用 `backdrop-filter`，并让模糊随玻璃板缩放：小气泡约 6 px，胶囊约 12 px，大面板约 24 px，满帧卡片约 28 px（玻璃越大显得越厚，背后的世界也就更柔）。内部可以摊平成统一的色调 + 10 % 白。玻璃上的主控件要**不透明**（一枚实心的深色发送圆盘），动作才读得清。暗色世界里玻璃不加投影。
 
 ```tsx
 <Card t={lightUI} w={1140} h={128} glass style={{ backdropFilter: 'blur(12px) saturate(1.2)',
@@ -105,66 +81,47 @@ world behind is softer). The interior may flatten toward a uniform tint + 10 % w
   boxShadow: 'inset 0 2px 0 rgba(255,255,255,.8), inset 0 -1px 0 rgba(255,255,255,.55)' }} />
 ```
 
-### 3.2 Glass on a flat ground: a lit gradient, not a blur
-On a flat colour ground there is nothing to blur, so backdrop blur adds nothing. Fake the glass with light:
-`linear-gradient(225deg, ...)` of 4-5 close tones of the ground (lighter in the middle band), plus a `radial-gradient(at 0% 0%,
-rgba(255,255,255,0.10), transparent 40%)` highlight, a 1 px rim at ~16 % white, radius ~7 % of the width, no shadow.
+### 3.2 干净底面上的玻璃：受光的渐变，而不是模糊
+在纯色底面上没有东西可模糊，背景模糊也就毫无贡献。用光来仿造玻璃：用底面色的 4-5 个相近色调做 `linear-gradient(225deg, ...)`（中段更亮），再加一道 `radial-gradient(at 0% 0%, rgba(255,255,255,0.10), transparent 40%)` 高光、一道约 16 % 白的 1 px 轮廓，圆角约为宽度的 7 %，不加阴影。
 
-### 3.3 The moving specular streak
-**What:** what makes a dark rectangle read as glass: a short white streak on the rim that **slides**. A 3 x 170 px white core
-whose opacity along its length is a Gaussian (sigma ~45 px), plus a 10 px soft glow, additive, clipped to the rim band (±8 px).
-One streak parked on the top rim at ~55 % of the width; one on the bottom rim sliding right to left ~25 px/f over ~24 f
-(`ease.inOut`), its brightness flickering 0.4-1.0 slowly. Bloom the core; dither it so it does not band.
-**Avoid:** a full-width shine sweeping across the face (cheap), a streak brighter than the text.
+### 3.3 会移动的镜面光条
+**是什么**：让一块深色矩形读作玻璃的东西：轮廓上一道**滑动的**白色短光条。一个 3 x 170 px 的白色内核，沿长度方向的不透明度呈高斯分布（sigma 约 45 px），再配一道 10 px 的柔光，加色混合，裁在轮廓带内（±8 px）。一道光条停在顶边轮廓约 55 % 宽度处；另一道在底边轮廓上从右向左滑，约 25 px/f，历时约 24 f（`ease.inOut`），亮度缓慢闪烁于 0.4-1.0。给内核做泛光；加抖动以免出现色带。
+**避免**：一道横扫整个正面的全宽亮光（廉价）；一道比文字更亮的光条。
 
-### 3.4 Glass solids (3D)
-Per-face tints (2-3 related hues at alpha 0.45-0.7, never uniform), white 2 px edges, a fresnel-strong rim (tint stronger at
-the silhouette, clearer in the middle), and an **interior light** (the hero's halo inside the object). Dark glass can be glass by
-rim alone (a 3-5 px coloured rim with a 20 px inner glow and a second faint rim 40 px inside for thickness).
+### 3.4 玻璃实体（3D）
+每个面各自的色调（2-3 个相近色相，alpha 0.45-0.7，绝不均匀一致）、白色 2 px 边线、一道菲涅耳式加强的轮廓（色调在剪影处更重、中部更清透），以及一盏**内部的光**（主角的光晕留在物体内部）。深色玻璃单靠轮廓也可以是玻璃（一道 3-5 px 的彩色轮廓，配 20 px 的内辉光，再在内部 40 px 处加第二道更淡的轮廓以示厚度）。
 
-### 3.5 Frost to clear (a state change as a beat)
-A frosted object (bright bevel edges, milky inside) clears over ~12-15 f into transparent glass while it straightens and recedes
-~10 %. Pair with a snap morph hidden in blur (`turns.md` 5.6).
+### 3.5 由磨砂转通透（作为节拍的状态变化）
+一个磨砂物体（明亮的斜切边缘、内部乳白）在约 12-15 f 内变清成透明玻璃，同时摆正并退远约 10 %。与藏在模糊里的一次利落变形搭配使用（`turns.md` 5.6）。
 
 ---
 
-## 4. Texture: one family in a film
+## 4. 纹理：一部影片一个家族
 
-A film may carry **one texture family** as its material, and that is a sign of care, not noise: grain on photographs and
-footage, a halftone or dot screen, dither cells, a lens (a slight barrel, a CRT curve), tracking marks with x/y tags,
-print speckle on paper. Pick one from the world's row, use it on its surfaces, and use it as transition material at least
-twice (the dots that rebuild the next picture, the halftone that eats a layer): a texture that builds the next image is
-a bespoke join ([film-grammar.md](/v2/film-grammar#joins), material bridge).
-- **Grain** (animated, fine, re-seeded each frame) on photographs and footage (~2.5 % luma), scoped to that layer. Never
-  on a flat ground or on UI: there it reads as mud.
-- **Dither** against banding is invisible (under 1 % luma); the kit adds it where a gradient needs it.
-- **Halftone, dots, tracking marks:** crisp and deliberate, on a grid, static per picture or stepped on twos; never
-  boiling, never generic glitch (RGB tearing, VHS noise).
+一部影片可以携带**一种纹理家族**作为它的材质，这是用心的标志，不是噪点：照片与实拍素材上的颗粒、半调或网点屏、抖动格子、一枚镜头（轻微的桶形畸变、CRT 弧线）、带 x/y 标记的跟踪标记、纸上的印刷斑点。从世界的那一行里选一种，用在它的表面上，并至少两次把它用作衔接材质（重建下一幅画面的那些圆点、吃掉一个图层的那个半调）：一种搭出下一幅画面的纹理是一次定制的衔接（[film-grammar.md](/v2/film-grammar#joins)，材质桥）。
+- **颗粒**（动态、细腻、每帧重播种）用在照片与实拍素材上（约 2.5 % 亮度），只限定在那个图层。绝不加在干净底面或 UI 上：在那里它读作一滩泥。
+- **抖动**用来对抗色带，本身不可见（低于 1 % 亮度）；渐变需要之处工具包会加上它。
+- **半调、圆点、跟踪标记**：清晰而有意，落在网格上，每幅画面静止或按两帧一步；绝不沸腾，绝不用通用的故障效果（RGB 撕裂、VHS 噪点）。
 
-**Kit:** `Grain` (SVG turbulence, overlay blend, 0.03-0.05), scoped to the photographic layer; the library's `DotScreen`,
-`TrackOverlay` and `DotReveal` for dots and marks.
+**工具包**：`Grain`（SVG 湍流，叠加混合，0.03-0.05），限定在照片图层；圆点与标记用素材库的 `DotScreen`、`TrackOverlay` 与 `DotReveal`。
 
 ```tsx
 <div style={{ position: 'relative', overflow: 'hidden' }}><Photo src={src} w={1200} h={800} /><Grain amount={0.04} /></div>
 ```
-**Avoid:** two texture families in one film; grain on white, paper or a flat dark ground; texture as a "cinematic" default
-with no surface under it.
+**避免**：一部影片里出现两种纹理家族；白底、纸面或平坦深色底面上的颗粒；底下没有任何表面、把纹理当作“电影感”默认值的做法。
 
 ---
 
-## 5. Motion blur only at real speed
+## 5. 运动模糊只给真实速度
 
-**What:** blur that follows real velocity, on the frames that need it.
-**Rules:**
-- Blur only frames moving faster than ~15 px/f (or ~3 %/f in scale), typically the 4-6 fastest frames of a whip, a fall, a
-  zoom-through or a fast pan. Everything else is razor sharp; that contrast is what makes the fast moves feel fast.
-- 180-degree shutter: smear length ≈ half the per-frame displacement.
-- Directional, not isotropic: CSS `blur()` is round, so for a real smear render 4-6 copies offset along the velocity at 1/n
-  opacity each (or a scale-stretch along the axis, as the kit's `Push` does, plus a light blur).
-- **Blur pulses**: a Gaussian blur on the stage group only (never the background) that peaks at velocity peaks (2 -> 26 px) and
-  is zero on holds.
-- **Landing blur**: 3-6 px clearing in 3-4 f after a carried cut (`landBlur`).
-- Remotion's motion-blur components exist but are expensive; budget render time and reserve them for a few shots.
+**是什么**：跟随真实速度、只落在需要它的帧上的模糊。
+**规则**：
+- 只模糊每帧位移超过约 15 px（或缩放每帧超过约 3 %）的帧，通常是一次甩镜、一次坠落、一次穿越缩放或一次快速横移中最快的 4-6 帧。其余一切锐利如刀；正是这份反差让快速移动显得快。
+- 180 度快门：拖影长度 ≈ 每帧位移的一半。
+- 有方向，而非各向同性：CSS `blur()` 是圆的，所以真正的拖影要沿速度方向错位渲染 4-6 份副本，各取 1/n 的不透明度（或沿该轴做缩放拉伸，如工具包的 `Push` 那样，再配一点轻度模糊）。
+- **模糊脉冲**：只加在舞台组上（绝不加在背景）的高斯模糊，在速度峰值处达到峰值（2 -> 26 px），停留时为零。
+- **落定模糊**：3-6 px，在承接式剪辑之后的 3-4 f 内清掉（`landBlur`）。
+- Remotion 的运动模糊组件确实存在，但代价高昂；要给渲染时间留出预算，只把它们留给少数几个镜头。
 
 ```tsx
 const pos = (f: number) => 960 - 420 * accel(f, 50, 8, 1.5);
@@ -174,34 +131,29 @@ const n = v > 15 ? 5 : 1;
   <div key={k} style={{ position: 'absolute', opacity: 1 / n, transform: `translateX(${pos(frame) + (k / n) * v * 0.5}px)` }}>{card}</div>
 ))}
 ```
-**Avoid:** blur on every move; blur on slow frames; motion blur on text that must be read.
+**避免**：每次移动都加模糊；慢帧上的模糊；必须被阅读的文字上的运动模糊。
 
 ---
 
-## 6. Depth of field
+## 6. 景深
 
-Depth of field is a storytelling tool, not a filter, and it blurs shapes (cards, icons, photographs, objects), never a
-block of text (`Defocus` wraps children placed at a depth and blurs each by its distance from the focus):
-- **as focus** (a rack focus between two layers says which one matters now; the other stays readable as a shape);
-- **as depth** in an orbit (front-centre 1-3 px, sides 4-8, nearest 8-12, background 3-4);
-- **as an entrance** (focus pull: 40 -> 0 px over 22 f decoupled from position);
-- **as isolation** (unchosen options blur 4-12 px).
-Never blanket-blur a whole UI for "cinematic depth", and never set a statement over blurred UI.
+景深是一件讲故事的工具，而不是滤镜，它模糊的是形状（卡片、图标、照片、物件），绝不模糊一整块文字（`Defocus` 包住放在某一深度上的子元素，并按各自离焦点的距离模糊它们）：
+- **作为焦点**（两层之间的一次拉焦点说明此刻哪一层要紧；另一层作为形状仍可读）；
+- **作为纵深**用在环绕里（前中 1-3 px，两侧 4-8，最近处 8-12，背景 3-4）；
+- **作为入场**（拉焦点：40 -> 0 px，历时 22 f，与位置解耦）；
+- **作为隔离**（未选中的选项模糊 4-12 px）。
+绝不为了“电影感纵深”把整块 UI 一刀切地模糊，也绝不把一句陈述压在模糊的 UI 上。
 
 ---
 
-## 7. Chromatic, pixel and dither: devices, not filters
+## 7. 色差、像素与抖动：手法，不是滤镜
 
-- **Chromatic fringe:** 1-2 px red/blue on the outer letters of large type, or ±20-30 px offsets inside a texture montage. Never
-  on UI, never as a global "lens" effect.
-- **Pixel mosaic:** the transition of a digital or pixel brand (`turns.md` 4.3). Non-square blocks, mean colour, anchored grid.
-- **Ring-dot edges (data leaking out of a picture):** along strong edges and over the darkest third of a graded picture, tiny
-  white rings (7-9 px, 1.5 px stroke) and dots (2-3 px) on a 10-12 px pitch, opacity 0.55-0.9, chosen per cell by a hash. Static
-  per picture (it moves with it; it must not boil). Generate offline (CPU: Sobel on a 192 x 108 copy, threshold ~0.18). Exit
-  variant: 4 f before a mosaic, double the marks' size and opacity ("pixels escape"). Never on flat UI.
-- **Halftone patches:** fine dot screens in margins and behind tables: texture without noise, ideal for flat grid worlds.
-- **Stepped time as an effect:** mosaics, voxels, cell growth and sprites on twos or threes inside a smooth film.
-- **Pixel notches:** a square tile gets a small square bite at each corner on one frame: a nod to a pixel heritage.
+- **色差镶边**：1-2 px 的红/蓝，加在大字号的边缘字母上，或在纹理蒙太奇内部做 ±20-30 px 的错位。绝不加在 UI 上，绝不当作全局的“镜头”效果。
+- **像素马赛克**：数字化或像素化品牌的转场（`turns.md` 4.3）。非正方形的块、平均色、锚定的网格。
+- **环点边缘（数据从画面里漏出来）**：沿强边缘、覆在调过色的画面最暗的三分之一上，细小的白色圆环（7-9 px，1.5 px 描边）与圆点（2-3 px），间距 10-12 px，不透明度 0.55-0.9，逐格用哈希挑出。每幅画面保持静止（它随画面移动，绝不能沸腾）。离线生成（CPU：对一份 192 x 108 的副本跑 Sobel，阈值约 0.18）。离场变体：马赛克之前 4 f，把标记的尺寸与不透明度加倍（“像素逃逸”）。绝不加在平坦 UI 上。
+- **半调色块**：边距与表格背后的细密网点屏：有纹理而无噪声，最适合扁平网格世界。
+- **把阶梯时间当作特效**：在一部平滑影片之内，让马赛克、体素、细胞生长与精灵图按两帧或三帧步进。
+- **像素缺口**：一块方形瓦片在一帧上于每个角被咬掉一小方口：向像素血统致意。
 
 ```tsx
 <div style={{ backgroundImage: 'radial-gradient(circle, rgba(0,0,0,.22) 1.2px, transparent 1.6px)',
@@ -210,14 +162,13 @@ Never blanket-blur a whole UI for "cinematic depth", and never set a statement o
 
 ---
 
-## 8. Light sweeps
+## 8. 扫光
 
-- **Sheen on glass:** a diagonal band that crosses an object once (kit `Sheen`, 22 f, 20 deg). Once per object, on a cue (the
-  object lands, a state completes). A completed row may get a 120 px white 35 % screen band at ~60 px/f.
-- **Beat-locked shimmer** on a status line (`text.md` 2.5): period = one beat.
-- **Synced sheen pulses** across skeleton cards (135 deg, twice, ~25 f each).
-- **One sheen on the wordmark** during its settle. Then nothing.
-- **A travelling bright section** along a bar or rail (data flowing).
+- **玻璃上的光泽**：一条对角光带，只穿过物体一次（工具包 `Sheen`，22 f，20 度）。每个物体一次，且有触发点（物体落定、一个状态完成）。拼完的一行可以配一条 120 px、35 % 白的 screen 光带，速度约 60 px/f。
+- **锁定节拍的微光**用在状态行上（`text.md` 2.5）：周期 = 一拍。
+- **同步的光泽脉冲**扫过骨架卡片（135 度，两次，每次约 25 f）。
+- **字标上的一次光泽**，落在它安顿的途中。此后再无。
+- **一段行进的亮区**沿一根横条或导轨移动（数据在流动）。
 
 ```tsx
 <div style={{ position: 'relative', overflow: 'hidden', borderRadius: 34 }}>
@@ -225,82 +176,66 @@ Never blanket-blur a whole UI for "cinematic depth", and never set a statement o
   <Sheen start={236} dur={22} angle={20} strength={0.35} />
 </div>
 ```
-**Avoid:** looping sheens; a sheen on every card; a sheen as an "idle animation".
+**避免**：循环播放的光泽；每张卡片都来一道光泽；把光泽当作“闲置动画”。
 
 ---
 
-## 9. No flashes
+## 9. 绝不闪光
 
-The screen never flashes: no white or tinted flash to hide a swap, no flash gate, no dip-then-flash, no impact wash, no
-release flash on a button. A swap is hidden by something the viewer watches covering the frame (`turns.md` 6); an impact
-is sold by the object (`camera.md` 7.3); a press is answered by its target (the button's own fill and state change).
+屏幕绝不闪光：不用白色或带色的闪光来遮掩一次替换，不用闪光闸，不先压暗再闪光，不用冲击光洗，按钮上也没有释放闪光。替换由观众正看着的某个东西盖住画幅来隐藏（`turns.md` 6）；冲击由物体本身卖出（`camera.md` 7.3）；按压由它的目标来回应（按钮自己的填充与状态变化）。
 
 ---
 
-## 10. Shaped light (dark-stage worlds)
+## 10. 塑形光（暗色舞台世界）
 
-**What:** light as a set of shapes that are built and retired on cue. Every light is an absolutely positioned element with
-`mix-blend-mode: screen` and a blurred copy of itself as bloom (blur 24-40 px, opacity 0.35-0.45) in its own hue.
-- **Pillar:** a quad with a horizontal Gaussian profile (`linear-gradient(90deg, transparent, #fff 45%, #fff 55%, transparent)`) and
-  a halo copy blurred 40 px in a light tint; grows from an edge (`entrances.md` 1.6).
-- **Cone:** an inverted triangle with **sharp edges** (2-4 px) and a 30-60 px inner falloff (a blurred inner polygon), dropping from
-  above in 3 f and widening slowly for 2 s; its fill hue drifts over ~60 f. Reads as stage light, not fog.
-- **Neon arc:** an SVG arc with a 30 px blurred copy; as the camera pulls back its stroke thins 40 -> 4 px and its opacity falls to
-  0.4 over 12 f: glow that behaves like a real object at a distance.
-- **A lit set, not a lit ground:** shaped light falls on objects and a floor in a designed 3D scene (`softStudio`); the
-  ground itself stays a flat clean colour. No soft light fields, drifting lobes or broad blooms as the ground.
-**Avoid:** soft fog cones; white bloom on coloured light; lights that pop in at full size; a dark ground with a soft bloom.
+**是什么**：把光当作一组随触发点搭建与退场的形状。每一道光都是一个绝对定位的元素，带 `mix-blend-mode: screen`，并以它自己的一份模糊副本作为泛光（模糊 24-40 px，不透明度 0.35-0.45），用光自己的色相。
+- **光柱**：一块横向呈高斯轮廓的四边形（`linear-gradient(90deg, transparent, #fff 45%, #fff 55%, transparent)`），再配一份模糊 40 px 的浅色光晕副本；从一条边缘生长出来（`entrances.md` 1.6）。
+- **光锥**：一个倒三角，带**锐利的边**（2-4 px）与 30-60 px 的内部衰减（一块模糊的内多边形），3 f 内从上方落下，并在 2 s 内缓慢变宽；它的填充色相在约 60 f 内漂移。读作舞台光，不是雾。
+- **霓虹弧**：一段 SVG 弧线，配一份 30 px 的模糊副本；摄影机拉远时，它的描边在 12 f 内由 40 -> 4 px 变细、不透明度降到 0.4：一道在远处表现得像真实物体的辉光。
+- **受光的布景，不是受光的底面**：塑形光落在设计好的 3D 场景里的物体与地板上（`softStudio`）；底面本身保持一种干净纯色。不用柔和的光场、漂移的光瓣或大片泛光来充当底面。
+**避免**：柔雾光锥；彩色光上的白色泛光；以满尺寸突然蹦出的光；带柔泛光的深色底面。
 
 ---
 
-## 11. Vignette, lens and particles
+## 11. 暗角、镜头与粒子
 
-- **Vignette:** none. No dark corners; a ground light lifts the centre instead of darkening the edges.
-- **Barrel bulge:** only during a push into dense UI (edges bow ~14 px, k up to 0.06), crisp at the peak (`camera.md` 2.4).
-- **Particles:** almost never. Allowed: small dots travelling along lines (data flow), ~40 star dots of 1-2 px in a deep-space
-  transit, 6-10 speed lines (2-3 px x 80-300 px at 60 %) when an object flies between two others, and a few light-painting curls
-  (2 px, 6 px glow, 40-110 px, each living 2-4 f, redrawn every frame) around converging comets before a logo. No bokeh, no dust,
-  no confetti, no lens flares.
+- **暗角**：不用。不要发暗的四角；底面光去抬亮中心，而不是压暗边缘。
+- **桶形鼓起**：只用在推近密集 UI 的途中（边缘外弓约 14 px，k 至多 0.06），峰值处干净利落（`camera.md` 2.4）。
+- **粒子**：几乎不用。允许的：沿线行进的小圆点（数据流），深空穿越中约 40 颗 1-2 px 的星点，一个物体从另两个物体之间飞过时的 6-10 条速度线（2-3 px x 80-300 px，60 % 不透明度），以及标志之前、围绕汇聚彗星的几笔光绘卷曲（2 px，6 px 辉光，40-110 px，每笔存活 2-4 f，逐帧重画）。不要散景，不要尘埃，不要彩纸屑，不要镜头光斑。
 
 ---
 
-## 12. Finish
+## 12. 收尾
 
-- **Never pure black while content is visible** on a dark stage (a flat deep tone of the accent's hue); true black only
-  after the last beat.
-- **Idle life:** things that have landed keep a small life (a bob, a blink, a sheen travelling along an edge, a counter, a
-  caret); stripes scroll. "Never two identical frames" until the lockup's final hold.
-- **Banding check:** every dark gradient on a contact sheet at 100 %; add dither (never visible grain) where it bands.
-- **Colour:** render and deliver in BT.709; check the darkest and brightest frames after encoding.
+- **暗色舞台上内容可见时绝不用纯黑**（用强调色色相的一种平坦深色调）；真正的黑只出现在最后一个节拍之后。
+- **闲置的活性**：已经落定的东西保持一点小小的活性（一次起伏、一次眨眼、一道沿边缘行进的光泽、一个计数器、一根光标）；条纹继续滚动。在组合字标的最后停留之前，“绝无两个相同的帧”。
+- **色带检查**：每一条深色渐变都放在 100 % 的缩略印样上查看；出现色带之处加抖动（绝不用可见颗粒）。
+- **色彩**：以 BT.709 渲染与交付；编码之后检查最暗与最亮的帧。
 
 ---
 
-## 13. Shadows and 3D light
+## 13. 阴影与 3D 光
 
-- **Layered soft shadows** from the film's one light (`softShadow`): 4-6 shadows whose offset and blur double (1, 2, 4, 8,
-  16 px ...), each at about 7-12 % alpha, tinted toward the ground's hue at lower lightness. One grey `box-shadow` looks
-  flat; shadows falling different ways on different objects look pasted.
-- **Contact shadow:** a short, darker shadow where an object meets its surface, spreading and softening with height.
-- **3D:** soft area light on a mid-grey environment (`softStudio`), rounded or bevelled forms, matte, clay or frosted
-  materials, depth of field on the background. Never a black room with hard light strips, never faceted chrome.
-- **Icons with depth** (`AppIcon`): 2-4 layers lit from the same side as the scene's shadows (a base fill, a lighter top,
-  a 1 px inner highlight on the lit edge, a tinted contact shadow), shown large and few, one meaningful part animated.
+- **分层柔影**出自影片唯一的那盏光（`softShadow`）：4-6 层阴影，偏移与模糊逐层加倍（1、2、4、8、16 px……），每层约 7-12 % alpha，色调朝底面色相、明度更低的方向偏。一层灰色 `box-shadow` 看着扁平；不同物体上的阴影落向不同方向则看着像贴上去的。
+- **接触阴影**：物体与表面相接之处一道更短、更深的阴影，随高度升高而扩散、变柔。
+- **3D**：中灰环境上的柔和面光（`softStudio`），圆润或倒角的形式，哑光、陶土或磨砂的材质，背景上做景深。绝不要一个装着硬光条的黑色房间，绝不要多面切割的镀铬。
+- **有纵深的图标**（`AppIcon`）：2-4 个图层，受光面与场景阴影同侧（一层基础填充、一个更亮的顶部、受光边上 1 px 的内侧高光、一道带色的接触阴影），展示时又大又少，只动一个有意义的部件。
 
 ---
 
-## Not in the kit yet (build these by hand from the recipes above)
+## 尚未进工具包的（按上文配方手工搭建）
 
-- **`Bloom`:** a component that adds a blurred screen copy of its children (thresholding is not possible in CSS; the convention
-  is "wrap only bright elements").
-- **`RimLight`** (per-side rim from a light direction) and **`RimGlint`** (the sliding specular streak clipped to a rim band).
-- **`GlassSolid`:** per-face tinted CSS 3D glass with edges, fresnel rim and an interior glow (the kit's `Box` is opaque).
-- **`Smear`:** directional motion blur by ghost copies driven by a position function, active above a speed threshold.
-- **`BlurPulse`:** a stage-group blur driven by camera speed.
-- **`HorizonGlow`**, **`LightPillar`**, **`NeonArc`**: the rest of the shaped-light set (the kit has `Beam`, a hard-edged cone,
-  `Pool` and `GlassPanel` for lit flat-ground glass), each with its own-hue bloom.
-- **`Halftone`** and **`EdgeDots`** (offline generator + static overlay + flare exit).
-- **`ChromaticSplit`:** an RGB offset wrapper for large type and texture montages.
-- **`SpeedLines`**, **`TravelDots`** (dots along a path), **`Comets`** (twin heads on a spiral with tapered trails).
-- **`Grain` scope and seed:** a sigma-style amount for photographs.
-- **`Glow` events:** `Glow` only breathes; a `charge` envelope (rise, peak, decay frames) on an object would cover
-  charge-ups and rim lights on contact.
+- **`Bloom`**：给子元素叠加一份模糊的 screen 混合副本的组件（CSS 做不了阈值筛选；约定是“只包住明亮的元素”）。
+- **`RimLight`**（按光向给各侧的轮廓光）与 **`RimGlint`**（裁在轮廓带内的滑动镜面光条）。
+- **`GlassSolid`**：逐面着色的 CSS 3D 玻璃，带边线、菲涅耳轮廓与内部辉光（工具包的 `Box` 是不透明的）。
+- **`Smear`**：由位置函数驱动的重影副本做出的方向性运动模糊，超过速度阈值时生效。
+- **`BlurPulse`**：由摄影机速度驱动的舞台组模糊。
+- **`HorizonGlow`**、**`LightPillar`**、**`NeonArc`**：塑形光家族的其余成员（工具包已有 `Beam`——一种硬边光锥——以及供受光平地玻璃用的 `Pool` 与 `GlassPanel`），各自带自己色相的泛光。
+- **`Halftone`** 与 **`EdgeDots`**（离线生成器 + 静态叠加 + 炸亮离场）。
+- **`ChromaticSplit`**：给大字号与纹理蒙太奇用的 RGB 错位包装器。
+- **`SpeedLines`**、**`TravelDots`**（沿路径行进的圆点）、**`Comets`**（螺旋上的双头，带渐细的尾迹）。
+- **`Grain` 的作用域与种子**：给照片用的 sigma 式强度。
+- **`Glow` 事件**：`Glow` 只会呼吸；物体上的一个 `charge` 包络（上升、峰值、衰减帧）就能覆盖蓄能发作与接触时亮起的轮廓光。
+
+
+

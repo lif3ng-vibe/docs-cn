@@ -1,45 +1,31 @@
 ---
-title: "Exits"
+title: "出场"
 ---
 
-# Exits
+# 出场
 
-## Why exits matter more than entrances
+## 为什么出场比入场更重要
 
-Template films design entrances and forget exits: things ease to a stop, hold, and fade, then the next scene fades up.
-That is a slideshow. In premium films **the exit is where the cut happens**, so the exit decides how the next shot is
-received:
+模板影片设计入场、忘记出场：东西缓缓停下、停留、淡去，然后下一个场景淡入。那是一场幻灯片。在高级的影片里，**剪辑点正发生在出场之中**，所以出场决定了下一个镜头会被如何接收：
 
-- **The cut lands during the exit, on its fastest frame.** The eye is still travelling when the new shot appears, so the
-  brain reads one continuous move instead of two shots.
-- **The exit hands speed and direction to the next entrance.** An exit that accelerates left licenses an entrance that
-  arrives moving left and decelerates. An exit that slows to zero licenses nothing.
-- **The exit says what mattered.** When the losers blur away and the winner stays sharp, or one layer leaves while the
-  layer under it stays, the exit is an editorial choice the viewer can feel.
-- **Almost nothing should leave on its own.** Objects are carried by the camera, covered by the next
-  object, transformed into it, pushed out by it, slid into a slot, retracted into a hero or switched off. A self-contained
-  fade-out is the rarest exit, for shapes only, 3-4 frames at most.
-- **Text never leaves by fading out while it rises.** A line leaves by a hard cut, a wipe by what arrives (the next
-  object's edge sweeps across it), a mask that closes over it, or pushed out (by the next thing or by a camera move).
-  Section 6 lists them.
+- **剪辑点落在出场之中，落在它最快的那一帧上**。新镜头出现时眼睛仍在行进，大脑于是把这段读成一个连续的运动，而不是两个镜头。
+- **出场把速度与方向交给下一次入场**。一次向左加速的出场，才准许一次向左运动着到来并减速的入场；一次减速到零的出场什么也准许不了。
+- **出场说明什么才是要紧的**。落选者虚化而去、胜出者保持清晰时，或一层离开而它下面的那层留下时，出场是观众能感觉到的一次剪辑抉择。
+- **几乎没有任何东西应该自行离开**。物件由摄影机带走、被下一个物件遮住、变成那个物件、被它推出去、滑进一个卡槽、缩回一个主角体内，或被关掉。独立完成的淡出是最罕见的出场，只用于形状，至多 3-4 帧。
+- **文字绝不在升起的同时淡出离场**。一行字靠硬切离场、靠到来之物擦除（下一个物件的边缘扫过它）、靠一道合拢的遮罩，或被推出去（被下一个东西或被一次摄影机运动）。第 6 节列出这些方式。
 
-Rule of thumb: **arrive decelerating, leave accelerating.** Entrances use `ease.out`; exits use `ease.in` or the kit's
-`accel` (each frame's step = r x the previous, r = 1.35-1.6) and end at peak speed on a cut, a wipe or a hand-off.
-All numbers at 30 fps.
+经验法则：**减速着到来，加速着离开**。入场用 `ease.out`；出场用 `ease.in` 或工具包的 `accel`（每帧的步进 = 上一帧的 r 倍，r = 1.35-1.6），并在一次剪辑、一次擦除或一次交接上结束于峰值速度。所有数字均以 30 fps 计。
 
-Kit: `accel, at, ease, mix, speedOf, envelope, clamp` from motion; `Words` (`leave`, `leaveAt`, `leaveDur`); `Push`,
-`Pixelate` from turns.
+工具包：来自 motion 的 `accel, at, ease, mix, speedOf, envelope, clamp`；`Words`（`leave`、`leaveAt`、`leaveDur`）；来自 turns 的 `Push`、`Pixelate`。
 
 ---
 
-## 1. Accelerating exits
+## 1. 加速的出场
 
-### 1.1 Peak-speed exit
-**What:** the outgoing layer (or the camera) accelerates geometrically and is cut on its fastest frame. The universal exit.
-**When:** every carried cut (see `turns.md`); any section end that hands energy forward.
-**Numbers:** a pull-back over 7 f: scale 0.977, 0.971, 0.963, 0.950, 0.932, 0.902, 0.857 (each step ~1.5x the last); a push
-into a cut: 1.000, 1.020, 1.067, 1.143, 1.248, 1.379, 1.529; a slide: 3, 5, 9, 15, 27, 47, 82 px/f. Blur grows with speed
-(2 -> 6 -> 14 px, or a horizontal smear 8, 16, 32, 60 px over the last 4 f for whips).
+### 1.1 峰值速度出场
+**是什么**：离场的图层（或摄影机）按几何级数加速，并在它最快的那一帧上被切走。万能的出场。
+**何时**：每一个承接剪辑点（见 `turns.md`）；任何要把能量向前传递的段落结尾。
+**数字**：7 f 的拉远：缩放 0.977、0.971、0.963、0.950、0.932、0.902、0.857（每步约为上一步的 1.5 倍）；推近至剪辑点：1.000、1.020、1.067、1.143、1.248、1.379、1.529；一次横滑：3、5、9、15、27、47、82 px/f。模糊随速度增长（2 -> 6 -> 14 px；甩镜则在最后 4 f 上用 8、16、32、60 px 的水平拖影）。
 
 ```tsx
 const q = accel(frame, 40, 7, 1.5);               // 0 -> 1, last step the biggest
@@ -48,13 +34,11 @@ const v = Math.abs(s - mix(accel(frame - 1, 40, 7, 1.5), 0.98, 0.857));   // per
 <AbsoluteFill style={{ transform: `scale(${s})`, filter: `blur(${Math.min(14, v * 300)}px)` }}>{scene}</AbsoluteFill>
 // cut at frame 47: the next scene enters already shrinking (momentum entry)
 ```
-**Avoid:** easing the exit out (ending slow); a crossfade after it; motion blur on the slow early frames.
+**避免**：给出场做缓出（慢结尾）；其后接交叉叠化；在前段慢帧上做运动模糊。
 
-### 1.2 Creep, then burst (velocity-doubling whip)
-**What:** the element creeps slowly for ~8 f, then its velocity roughly doubles per frame; the cut lands at 60-90 px/f.
-The long creep makes the burst feel like a decision.
-**Numbers:** creep 2-3 px/f for 8 f, then 3, 5, 9, 15, 27, 47, 82 px/f (x1.75); sub drop starting ~2 f before the cut;
-a shutter click on the cut frame. On a clean white stage no motion blur is needed.
+### 1.2 先缓行再迸发（速度翻倍的甩镜）
+**是什么**：元素以很慢的速度缓行约 8 f，随后其速度大约每帧翻倍；剪辑点落在 60-90 px/f 上。长长的缓行让这次迸发读起来像一个决定。
+**数字**：8 f 内以 2-3 px/f 缓行，然后 3、5、9、15、27、47、82 px/f（x1.75）；一声低频下潜从剪辑点前约 2 f 开始；剪辑帧上一声快门咔嗒。干净的白色舞台上不需要运动模糊。
 
 ```tsx
 const creepX = -2.5 * Math.min(frame - s, 8);
@@ -62,116 +46,91 @@ const burst = -[0, 3, 8, 17, 32, 59, 106, 188][clamp(frame - s - 8, 0, 7)];
 <div style={{ transform: `translateX(${creepX + burst}px)` }}>{line}</div>
 ```
 
-### 1.3 Asymmetric whip into the cut
-**What:** a reposition whip is asymmetric (12 f build, 7 f stop, `cubic-bezier(0.854,0.06,0.425,0.936)`); the exit whip is
-**pure acceleration** (`cubic-bezier(0.23,0,0.72,0.12)`, +245 px over 12 f, last step ~54 px/f) with a stage blur pulse
-1, 6, 12, 18 px on the last 4 f, cut on its fastest frame into a shot already moving the same way (never a flash).
+### 1.3 冲进剪辑点的不对称甩镜
+**是什么**：换位甩镜是不对称的（12 f 蓄势、7 f 停住，`cubic-bezier(0.854,0.06,0.425,0.936)`）；出场甩镜则是**纯加速**（`cubic-bezier(0.23,0,0.72,0.12)`，12 f 内 +245 px，最后一步约 54 px/f），并在最后 4 f 上给整座舞台一道 1、6、12、18 px 的模糊脉冲，在其最快的一帧上切进一个已朝同一方向运动的镜头（绝不用闪光）。
 
-### 1.4 Shrink into the cut
-**What:** a word, a line or a lockup shrinks 5-30 % on an ease-in over 10-20 f and is **cut before it finishes**.
-**When:** the most reusable text exit, because it is nearly invisible: it just makes every cut land on motion. Vary its
-amount, length and anchor each time; the same shrink identically at most twice in a film.
+### 1.4 缩小进剪辑点
+**是什么**：一个词、一行字或一个组合字标在 10-20 f 内沿 ease-in 缩小 5-30 %，并**未走完就被切走**。
+**何时**：最可复用的文字出场，因为它几乎不可见：它只是让每个剪辑点都落在运动上。每次都变换它的幅度、时长与锚点；同一种缩放在一部影片里至多以相同姿态出现两次。
 
 ```tsx
 const s = 1 - 0.11 * at(frame, end - 12, 12, ease.in);   // cut at `end`
 ```
 
-### 1.5 Lift out the top
-**What:** an input bar or card accelerates out of the top edge (-2 -> -10 px/f and faster), no fade, no blur until the last
-2 f; hard cut on a low hit. Clean and literal ("it was sent").
+### 1.5 从顶部升出
+**是什么**：一条输入栏或一张卡片加速升出顶边（-2 -> -10 px/f 并继续加快），不淡出，最后 2 f 之前也不模糊；在一记低音 hit 上硬切。干净而直白（"已发送"）。
 
-### 1.6 Rise and leave (layout passes through)
-**What:** a flat composition enters from below, nearly stops, creeps, then **accelerates up and out** with a quad-in; it
-reads like a feed scrolling past the camera.
-**Numbers:** translateY +260 px -> +3 px at f28 (circ-out `cubic-bezier(0,0.55,0.45,1)`), then quad-in to -156 px at f52
-(about -14 px/f at the cut); vertical motion blur only while |v| > 8 px/f.
+### 1.6 升起并离场（版面穿画而过）
+**是什么**：一个平面版面从下方进入，近乎停住，缓行，然后以 quad-in **加速升出画外**；读起来像一条信息流从镜头前滚过。
+**数字**：translateY 从 +260 px 到 f28 时 +3 px（circ-out `cubic-bezier(0,0.55,0.45,1)`），再以 quad-in 到 f52 时 -156 px（剪辑点处约 -14 px/f）；只在 |v| > 8 px/f 时加竖向运动模糊。
 
 ---
 
-## 2. Carried and covered exits
+## 2. 承接与遮蔽的出场
 
-### 2.1 Carried by the camera
-**What:** the element does not animate at all; the camera tilts, pans or pulls away and takes it out of frame, or a
-world-level move (a tilt up, a vertical rush) leaves it behind.
-**When:** wordmarks after their hold, UI that has done its job, any hero that should not "do" anything on its way out.
+### 2.1 被摄影机带走
+**是什么**：元素完全不做动画；摄影机上摇、平移或拉远，把它带出画幅；或一次世界级的运动（一次上摇、一次纵向冲镜）把它抛在身后。
+**何时**：停留之后的字标、已经完成使命的 UI，以及任何不该在离场路上再"做事"的主角。
 
 ```tsx
 <Camera keys={[{ f: 0 }, { f: 40 }, { f: 52, y: -520, curve: ease.in }]}>{scene}</Camera>
 ```
 
-### 2.2 Pushed out by the next element
-**What:** the next element enters and physically pushes the old one away: the first toast's top enters at the bottom and
-the card above is pushed up on an accelerating curve (centre y 529 -> 443 over 19 f), blurring 8-14 px as it leaves behind
-the stack.
+### 2.2 被下一个元素推出
+**是什么**：下一个元素进入并物理地把旧的推开：第一条 toast 的顶边从底部进入，上方的卡片沿一条加速曲线被推上去（中心 y 在 19 f 内从 529 到 443），离开这叠元素时带 8-14 px 的模糊。
 
-### 2.3 Covered (occluded)
-**What:** the next object passes in front: two large shapes close like curtains over the hero; a foreground occluder
-fills the frame for 3-4 f; a giant word rises in front of the product. Under the cover, swap anything.
+### 2.3 被遮蔽（遮挡）
+**是什么**：下一个物件从前面经过：两块大形状像幕布一样在主角上方合拢；一件前景遮挡物占满画幅 3-4 f；一个巨字在产品前方升起。趁被遮住的时候，什么都可以换。
 
-### 2.4 Demoted under the next hero
-**What:** the old hero shrinks (~25 %) and fades to 40 % over 8 f while the new hero docks over it; it is gone ~10 f later.
-The old hero is turned into background before it disappears, so the eye moves on before it notices.
+### 2.4 降位到下一个主角之下
+**是什么**：旧主角缩小约 25 % 并在 8 f 内淡到 40 %，同时新主角降落到它上方；约 10 f 后它便消失。旧主角在消失之前先被变成背景，于是眼睛在注意到之前就已移开。
 
-### 2.5 Fly to the edges, become the frame
-**What:** at the climax, the film's objects move radially outward (600-900 px over ~25 f, `ease.inOut`) and flatten into
-flat shapes docked half off-frame: the exit becomes the lockup's frame. Nothing leaves; everything is re-used.
+### 2.5 飞向边缘，化作边框
+**是什么**：在高潮处，影片的物件沿放射方向向外移动（约 25 f 内 600-900 px，`ease.inOut`），压平成停在画幅边缘、一半在画外的平面形状：出场变成了组合字标的边框。没有东西离开；一切都被复用。
 
 ---
 
-## 3. Make-room and selective exits
+## 3. 腾位与选择性出场
 
-### 3.1 Make room
-**What:** words drift apart to vacate the centre for what comes next: the left word left at a constant ~13 px/f, the right
-word right at ~15 px/f, with a 4-6 px horizontal smear, while the middle word shrinks to 0.87x about its centre. On the
-cut, the next shot's words are in the same positions moving the same ways.
+### 3.1 腾出空间
+**是什么**：词彼此漂开，为接下来的东西腾出中心：左边的词以恒定的约 13 px/f 向左，右边的词以约 15 px/f 向右，各带 4-6 px 的水平拖影，同时中间的词绕自己的中心缩到 0.87 倍。剪辑点上，下一个镜头的词处在同样的位置、朝同样的方向运动。
 
-### 3.2 One layer leaves, the other stays
-**What:** a headline is cut away (or closed by a mask from its baseline in 6 f, `ease.in`) while the input under it stays
-sharp, opaque and still; the survivor holds the eye across the cut. Never a headline that rises while it fades.
+### 3.2 一层离开，另一层留下
+**是什么**：标题被切走（或在 6 f 内被一道从它的基线合拢的遮罩关上，`ease.in`），而它下方的输入框保持清晰、不透明且静止；幸存的那层把眼睛留住，跨过剪辑点。绝不要升起的同时淡出的标题。
 
 ```tsx
 <Words text="Say what you need" leaveAt={208} />   {/* leaveAt alone: a cut on that frame */}
 <InputBar t={theme} text="" start={0} />           {/* untouched */}
 ```
 
-### 3.3 Losers blur out
-**What:** in a selection, the unchosen items blur 0 -> 12 px and fade over 7 f (or drop to 25 % brightness and blur 4 -> 10
-px) while the winner grows 1.24x and stays sharp. No checkmark needed: growth + isolation is the selection.
+### 3.3 落选者虚化而去
+**是什么**：在一次选择里，未选中的项在 7 f 内虚化 0 -> 12 px 并淡去（或亮度降到 25 %、虚化 4 -> 10 px），胜出者放大 1.24 倍并保持清晰。不需要对勾：放大 + 孤立就是选择本身。
 
-### 3.4 Defocus while moving
-**What:** a card, a picture or an object accelerates out (4 -> 18 px/f) while its blur ramps 0.3 -> 12 px over 16 f;
-**opacity stays 1**. Often paired with a foreground occluder passing in front. Shapes only: text leaves by a cut, a
-mask or a push (section 6).
+### 3.4 运动中失焦
+**是什么**：一张卡片、一张图片或一个物件加速离场（4 -> 18 px/f），同时它的模糊在 16 f 内从 0.3 爬到 12 px；**不透明度保持 1**。常与一件从前面掠过的前景遮挡物搭配。只用于形状：文字靠剪辑、遮罩或推挤离场（第 6 节）。
 
-### 3.5 Pushed out of the stack
-**What:** in a chat or a feed, older items are pushed up by the new ones and leave past the panel's top edge, clipped by
-it (the panel is the mask), sharp to the last pixel; never blurred and faded while they rise. Exit as a function of
-age, not of time.
+### 3.5 被推出堆叠
+**是什么**：在聊天或信息流里，旧条目被新条目推着向上，越过面板的顶边离场，并被它裁切（面板就是遮罩），直到最后一个像素都清晰；绝不在升起时又模糊又淡出。出场是年龄的函数，不是时间的函数。
 
 ---
 
-## 4. Transforming exits (the object becomes something)
+## 4. 变形的出场（物件变成别的东西）
 
-### 4.1 Collapse into the next element
-**What:** the chosen card loses its top (moves down 40 px), turns translucent, flattens into a 50 px bar, then becomes the
-progress pill of the next beat, arriving larger and lower and settling in 5 f. The choice becomes the progress.
+### 4.1 塌缩进下一个元素
+**是什么**：被选中的卡片失去它的顶部（下移 40 px），变为半透明，压平成一条 50 px 的横条，然后变成下一拍的进度胶囊，以更大、更低的状态到达，5 f 内落定。选择变成了进度。
 
-### 4.2 Bloom-morph
-**What:** a confirmation line brightens toward white, gains a 20 px glow, its letters squeeze horizontally into a white
-blurred bar, which re-forms as a glowing pill: the next action's button. Over ~6 f. The confirmation *becomes* the action.
+### 4.2 辉光变形
+**是什么**：一行确认文字向白色变亮，获得 20 px 的辉光，它的字母横向挤成一条白色的模糊横条，再重新组成一枚发光的胶囊：下一个动作的按钮。历时约 6 f。确认*变成*了动作。
 
-### 4.3 Retract into the hero
-**What:** a bar (a progress line, a flow) slides back into the hero object with an ease-in over 10 f, and the hero grows
-~10 % as if it had swallowed it. A low note on the last frame.
+### 4.3 缩回主角
+**是什么**：一条横条（进度线、一段流程）以 ease-in 在 10 f 内滑回主角物件之中，主角放大约 10 %，仿佛把它吞了下去。最后一帧上一记低音。
 
-### 4.4 Rows vanish top-down
-**What:** after a process completes, the block's header turns the accent colour and the rows vanish top-down, one every 2 f.
-Crisp; the list collapses into the result.
+### 4.4 各行自上而下消失
+**是什么**：一个流程完成之后，区块的标题变成强调色，各行自上而下消失，每 2 f 一行。干净利落；列表塌缩成结果。
 
-### 4.5 Corner collapse (minimise)
-**What:** the whole scene shrinks toward one corner (scale anchored at that corner), like a window being minimised in a
-design tool, revealing the next scene that was already underneath. A small handle square rides the moving corner.
-**Numbers:** `transform-origin: 0 0`, scale 1 -> 0.12 over 10 f, `cubic-bezier(0.83,0,0.17,1)`; handle 10 px.
+### 4.5 角落塌缩（最小化）
+**是什么**：整个场景朝一角缩小（缩放锚定在该角上），像设计工具里被最小化的窗口，露出早已垫在下方的下一个场景。一个小方块手柄乘在移动的角上。
+**数字**：`transform-origin: 0 0`，缩放 10 f 内 1 -> 0.12，`cubic-bezier(0.83,0,0.17,1)`；手柄 10 px。
 
 ```tsx
 const s = mix(at(frame, 0, 10, ease.inOut), 1, 0.12);
@@ -179,9 +138,8 @@ const s = mix(at(frame, 0, 10, ease.inOut), 1, 0.12);
 <AbsoluteFill style={{ transformOrigin: '0 0', transform: `scale(${s})` }}>{current}</AbsoluteFill>
 ```
 
-### 4.6 Doors part
-**What:** a split layout (caption left, panel right) parts like doors: both halves accelerate off their sides
-exponentially (x1.6-2 per frame, peaking ~256 px/f) onto a card that has been peeking from below for ~6 f.
+### 4.6 门扇分开
+**是什么**：一个分栏版式（左侧说明文字、右侧面板）像门扇一样分开：两半沿指数加速滑出各自的侧边（每帧 x1.6-2，峰值约 256 px/f），落到一张已从下方探头约 6 f 的卡片上。
 
 ```tsx
 const q = accel(frame, s, 8, 1.8);
@@ -189,10 +147,8 @@ const q = accel(frame, s, 8, 1.8);
 <div style={{ transform: `translateX(${1000 * q}px)` }}>{rightHalf}</div>
 ```
 
-### 4.7 Slot exit
-**What:** a card slides right **under a fixed vertical clip** (its container's edge never moves), on an ease-in over 8 f
-(`cubic-bezier(0.55,0,0.9,0.5)`), revealing the card stacked beneath. It reads as sliding into a slot. Put the whoosh on
-the frame it disappears, not on the first.
+### 4.7 卡槽出场
+**是什么**：一张卡片在**一道固定的竖向裁切之下**向右滑动（它容器的边缘从不移动），沿 ease-in 用 8 f（`cubic-bezier(0.55,0,0.9,0.5)`），露出叠在下面的那张卡。读起来像滑进一个卡槽。把呼啸声放在它消失的那一帧，而不是第一帧。
 
 ```tsx
 <div style={{ position: 'absolute', left: 0, width: 1300, height: 1080, overflow: 'hidden' }}>
@@ -200,111 +156,90 @@ the frame it disappears, not on the first.
 </div>
 ```
 
-### 4.8 Sink and launch
-**What:** on a click, the container sinks out of the bottom with acceleration (last steps 24, 29, 36, 44, 57, 93 px/f) while
-the key element (the send button) **launches** up-right on a J-curve: x on a cubic-out (+150 px), y on a cubic-in (-290 px),
-diameter 36 -> 62 over 21 f, vertical motion blur 30, 45, 70 px on the last 3 f. They separate: the button is the hero, the
-box is discarded. Cut, and let the button's "pixels" fall into the next shot (5.3).
+### 4.8 下沉与发射
+**是什么**：一次点击时，容器加速沉出底边（最后几步 24、29、36、44、57、93 px/f），同时关键元素（发送按钮）沿一条 J 形曲线**发射**向右上方：x 走 cubic-out（+150 px），y 走 cubic-in（-290 px），直径 21 f 内从 36 到 62，最后 3 f 上竖向运动模糊 30、45、70 px。两者分开：按钮是主角，盒子被丢弃。切，让按钮的那些"像素"落进下一个镜头（5.3）。
 
 ---
 
-## 5. Light, colour and texture exits
+## 5. 光、颜色与质感的出场
 
-### 5.1 Lights out
-**What:** when the story moves from day to night: a bright world tilts up and out **while dimming** (a multiply layer
-white -> #808090 over 6 f); the brightest block at the edge stays lit 2 extra frames (an afterglow band), and the cut
-lands on the tilt's fastest frame into the night scene, already moving. Never a fade to black.
+### 5.1 熄灯
+**是什么**：当故事从白昼走向夜晚：一个明亮的世界在上摇出画的同时**暗下来**（一层 multiply 图层在 6 f 内从 white 到 #808090）；边缘最亮的区块多亮 2 帧（一道余辉带），剪辑点落在上摇最快的那一帧上，切进已经在运动的夜景。绝不淡入黑场。
 
-### 5.2 Glow sink
-**What:** the floor glow under a line drains away (peak luma 150 -> 45, top edge 600 -> 910 px in 9 f) while the line
-pushes in: the ground leaves from under the text.
+### 5.2 辉光沉没
+**是什么**：一行字下方的地面辉光流走（峰值亮度 9 f 内从 150 到 45，顶边从 600 px 到 910 px），同时这行字推近进来：地面从文字底下离开。
 
-### 5.3 Heat out (shapes)
-**What:** tiles and pictures leave by warming through the film's light tints and bleaching toward the stage colour over
-4-8 f, cut before they are gone, while the next scene is already on screen. Shapes and pictures only, never a line of
-text, and never the frame emptying to white.
+### 5.3 受热离场（形状）
+**是什么**：瓦片与图片在 4-8 f 内经影片的浅色调渐渐变暖、向舞台颜色漂白而离场，在它们消失之前就被切走，此时下一个场景已在屏上。只用于形状与图片，绝不用于一行文字，也绝不让画幅空成白色。
 
-### 5.4 Wiped by what arrives
-**What:** the next scene's lead object (a card, a picture, a panel) sweeps across the frame and the old line is masked
-by its leading edge as it passes: the line is not animated at all, it is covered. 6-10 f, the edge on `ease.inOut`
-with a soft 20 px shadow onto the old side; the new object settles where the line was.
+### 5.4 被到来之物擦除
+**是什么**：下一个场景的主角物件（一张卡片、一张图片、一块面板）扫过画幅，旧的那行字在它经过时被它的前缘遮住：这行字完全不做动画，它是被盖住的。6-10 f，前缘走 `ease.inOut`，向旧的一侧投下一道 20 px 的柔影；新物件在原来那行字的位置落定。
 
-### 5.5 Mosaic overrun
-**What:** the lockup is not faded: it is **eaten** by spawning grid-snapped blocks (a burst every 2-3 f) until the frame is
-covered, then a hard cut. Bookends a mosaic opener.
+### 5.5 马赛克侵占
+**是什么**：组合字标不是被淡掉的：它被不断生成的吸附网格的方块**吃掉**（每 2-3 f 一阵迸发），直到画幅被盖满，然后一次硬切。与马赛克开场首尾呼应。
 
-### 5.6 Re-encode
-**What:** a decoded word runs its decode backwards (into its cipher) in 6 f and vanishes. For words that entered by decode.
+### 5.6 重新编码
+**是什么**：一个解码完成的词在 6 f 内把解码倒着走一遍（回到它的密文形态），然后消失。用于以解码方式入场的词。
 
-### 5.7 Pixels fall out
-**What:** after a hard cut, a few squares (the "pixels" of the object that just left) tumble down-left on **twos**
-(each pose held exactly 2 f, positions jumping 30-150 px, sizes changing, two merging), gone by frame 12, while the
-background decays from a lifted grey to the stage colour over 15 f. One stepped element inside a smooth film.
+### 5.7 像素坠落
+**是什么**：一次硬切之后，几个方块（刚离开的那个物件的"像素"）按**一拍二**向左下方翻滚（每个姿态精确停 2 f，位置跳 30-150 px，尺寸在变，还有两个会合并），到第 12 帧消失，同时背景在 15 f 内从提亮的灰色衰减到舞台颜色。平滑影片之内的一个阶梯式元素。
 
 ```tsx
 const fe = Math.floor(frame / 2) * 2;     // on twos
 const pose = (i: number) => ({ x: 960 - fe * (18 + i * 9), y: 420 + fe * fe * 1.4 + i * 30, s: 40 - i * 10 });
 ```
 
-### 5.8 Cut off one by one
-**What:** cards on a page vanish one at a time without a fade (one, then two on the next frame, two more 2 f later, then
-the last), timed to a push-in. A staggered vanish on the stepped clock.
+### 5.8 逐个切掉
+**是什么**：页面上的卡片一张一张消失，不做淡出（一张，下一帧两张，2 f 后再两张，然后最后一张），与一次推近同步。阶梯时钟上的一次错峰消失。
 
-### 5.9 Grey drain
-**What:** before a hard cut to the brightest scene of the film, saturation falls ~40 % and a vertical veil lightens the top
-and darkens the bottom over 9 f. The contrast reset makes the next scene land.
+### 5.9 灰度抽离
+**是什么**：在硬切进全片最亮的场景之前，饱和度下降约 40 %，一道竖向的纱幕在 9 f 内提亮顶部、压暗底部。这次对比度重置让下一个场景落得稳。
 
 ---
 
-## 6. Text exits
+## 6. 文字出场
 
-A line leaves in one of four ways, and never by fading out while it rises:
-- **A hard cut** on the beat after it has been read (`<Words leaveAt>` alone cuts on that frame: `leave="cut"` is the
-  default when `leaveAt` is given).
-- **A mask that closes:** `leave="rise" | "fall"` travels each word out behind its own mask, staggered at half the build
-  gap, at full opacity.
-- **A wipe by what arrives:** the next object's edge covers it (5.4).
-- **Pushed out:** the next element pushes it (2.2), the camera carries it (2.1), the words make room (3.1), or it shrinks
-  into the cut (1.4).
+一行字的离场只有四种方式，绝不在升起的同时淡出：
+- **一次硬切**：落在它被读完之后的那个节拍上（单用 `<Words leaveAt>` 就会在那一帧上切：给了 `leaveAt` 时，默认就是 `leave="cut"`）。
+- **一道合拢的遮罩**：`leave="rise" | "fall"` 让每个词藏在自己的遮罩后面离场，以搭建间隔的一半错峰，全程不透明。
+- **被到来之物擦除**：下一个物件的边缘盖住它（5.4）。
+- **被推出去**：下一个元素推它（2.2）、摄影机带走它（2.1）、词们腾位（3.1），或它缩小进剪辑点（1.4）。
 
-`leave="blur"` and `leave="scale"` fade as they go: for a shape or a word used as an object, never for a statement.
+`leave="blur"` 与 `leave="scale"` 边走边淡：用于形状，或被当作物件使用的词，绝不用于陈述句。
 
 ```tsx
 <Words text="Fewer tabs" arrive="rise" start={0} leaveAt={40} leave="rise" leaveDur={8} />
 ```
 
-Never a plain fade of more than 4 f, and no exit repeated identically more than twice in a film.
+绝不超过 4 f 的纯粹淡出；同一种出场在一部影片里至多以相同姿态重复两次。
 
 ---
 
-## 7. Choosing an exit
+## 7. 选择一种出场
 
-| Situation | Exit |
+| 情形 | 出场 |
 |---|---|
-| next shot shares a direction or subject | peak-speed exit -> carried cut |
-| next shot is "inside" this one | push into the object (see `turns.md`, zoom-through) |
-| a choice was made | losers blur out; the winner collapses into the next element |
-| a confirmation leads to an action | bloom-morph |
-| the element has done its job, the world continues | carried by the camera |
-| a line has been read | hard cut, a closing mask, or wiped by what arrives |
-| the story moves from day to night | lights out |
-| the old hero is replaced | demoted under the next hero |
-| a stack or list completes | rows vanish top-down, or pushed out by the next element |
-| a split layout | doors part |
-| a card reveals a card beneath | slot exit |
+| 下一个镜头共享方向或主体 | 峰值速度出场 -> 承接剪辑点 |
+| 下一个镜头在这个镜头"里面" | 推进物件之中（见 `turns.md`，zoom-through） |
+| 做出了一个选择 | 落选者虚化而去；胜出者塌缩进下一个元素 |
+| 一句确认引向一个动作 | 辉光变形 |
+| 元素已完成使命，世界仍在继续 | 被摄影机带走 |
+| 一行字已被读完 | 硬切、一道合拢的遮罩，或被到来之物擦除 |
+| 故事从白昼走向夜晚 | 熄灯 |
+| 旧主角被替换 | 降位到下一个主角之下 |
+| 一叠或一列走完 | 各行自上而下消失，或被下一个元素推出 |
+| 一个分栏版式 | 门扇分开 |
+| 一张卡片露出下面的另一张 | 卡槽出场 |
 
-Checks before render: every cut in the timeline lands on a frame where something is moving at > 10 px/f or scaling at
-> 1.5 %/f; no exit decelerates into a cut; no two consecutive seams use the same exit.
+渲染前的检查：时间线上的每个剪辑点都落在有东西正以 > 10 px/f 移动、或以 > 1.5 %/f 缩放的帧上；没有出场减速着进入剪辑点；相邻两道接缝绝不用同一种出场。
 
 ---
 
-## Not in the kit yet (build these by hand from the recipes above)
+## 尚未进工具包的（按上文配方手工搭建）
 
-- **`Exit` wrapper**: a component taking `start`, `dur`, `kind` ("accel-x", "accel-scale", "shrink", "lift", "mask")
-  and computing per-frame speed blur automatically (via `speedOf`), so peak-speed exits are one line.
-- **`speedBlur(fn, frame, k, max)`**: directional blur amount from the per-frame displacement (the kit has `speedOf` but no
-  directional blur; CSS `blur()` is isotropic, so a ghost-copy smear helper is needed for real directional blur).
-- **`Doors`**, **`SlotClip`**, **`CornerCollapse`**: small components for the three structural exits.
-- **`LightsOut`**: multiply layer + afterglow band + tilt in one component.
-- **`MosaicOverrun`**: grid-snapped block spawner that eats a layer (the kit's `Pixelate` is a symmetric transition).
-- **`Words` exits**: `wipe` (covered by an edge), `reencode`, `shrink` (ease-in scale into a cut) are missing.
+- **`Exit` 包装器**：一个接收 `start`、`dur`、`kind`（"accel-x"、"accel-scale"、"shrink"、"lift"、"mask"）并自动计算逐帧速度模糊（经 `speedOf`）的组件，让峰值速度出场一行搞定。
+- **`speedBlur(fn, frame, k, max)`**：由逐帧位移算出的方向性模糊量（工具包有 `speedOf` 但没有方向性模糊；CSS `blur()` 是各向同性的，所以要有一道重影副本拖影的辅助函数，才能实现真正的方向性模糊）。
+- **`Doors`**、**`SlotClip`**、**`CornerCollapse`**：三种结构性出场的小组件。
+- **`LightsOut`**：multiply 图层 + 余辉带 + 上摇，合在一个组件里。
+- **`MosaicOverrun`**：吃掉一个图层的吸附网格方块生成器（工具包的 `Pixelate` 是对称转场）。
+- **`Words` 出场**：缺 `wipe`（被一条边缘盖住）、`reencode`、`shrink`（ease-in 缩小进剪辑点）。

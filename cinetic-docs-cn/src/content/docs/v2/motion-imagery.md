@@ -1,67 +1,37 @@
 ---
-title: "Imagery: photos, footage and 3D renders"
+title: "图像：照片、素材与 3D 渲染"
 ---
 
-# Imagery: photos, footage and 3D renders
+# 图像：照片、素材与 3D 渲染
 
-Pictures in a launch film are either **the product's content** (what it makes, finds, sells, edits) or **pictures the
-user gave** (their product, their people, their place). In both cases they must look like one shoot, and they must be *acted on*: masked, pushed, developed, selected,
-re-coloured by state. Random stock with mixed grades, used as wallpaper behind text, is the clearest template tell there is.
-All numbers at 30 fps, 1920x1080.
+发布影片里的图片要么是**产品的内容**（它制作、找到、售卖、编辑的东西），要么是**用户给的图片**（他们的产品、他们的人、他们的地方）。无论哪种，它们都必须像同一次拍摄的产物，而且必须*被施以动作*：被遮罩、被推移、被显影、被选中、按状态重新着色。调色混杂的随机图库图被当作文字后面的壁纸，是最露怯的模板痕迹。所有数字均以 30 fps、1920x1080 计。
 
-**Pictures only when they are good.** A mediocre photograph makes a film look cheaper than no photograph: the world of
-a film is designed in code (grounds, the product's interface, objects, type, light), and a film needs no picture to be
-rich. A photograph appears only when:
-- **the user supplied it** (their product shots, their people, their place), or
-- **it is the product's content** (a photo app's photos, a recipe app's dishes, a travel app's places), shown inside the
-  product or as a designed crop the product acts on (masked, selected, developed),
-and it passes the bar in house rule 9. Never a stock photograph as wallpaper, never a picture because "a film needs
-visuals", never a picture as a breather or a metaphor. If no picture passes the bar, the film has none.
+**图片够好才用**。一张平庸的照片比没有照片更让影片显得廉价：影片的世界是用代码设计的（地面、产品的界面、物件、文字、光），一部影片不需要图片也能丰富。一张照片只在以下情况出现：
+- **用户提供了它**（他们的产品照、他们的人、他们的地方），或
+- **它是产品的内容**（照片应用的照片、菜谱应用的菜、旅行应用的地点），在产品内部展示，或作为产品施以动作的一次设计过的裁切（遮罩、选中、显影），
+并且通过了守则 9 的基准。绝不用图库照片当壁纸，绝不因为"影片需要视觉元素"而放图片，绝不用图片当喘息或隐喻。没有图片过得了基准，影片就一张不放。
 
-Kit: Remotion's `Img`, `OffthreadVideo`, `staticFile`; `Camera`, `At` (camera); `Card`, `Box`, `Grain` (on photographs only), `Defocus`
-(world); motion helpers. Most image treatments here are SVG filters or CSS layers; the reusable ones are listed as kit gaps.
+工具包：Remotion 的 `Img`、`OffthreadVideo`、`staticFile`；`Camera`、`At`（摄影机）；`Card`、`Box`、`Grain`（只用于照片）、`Defocus`（world）；运动辅助函数。这里的图像处理多半是 SVG 滤镜或 CSS 图层；可复用的那些被列为工具包缺口。
 
-## House rules
+## 通用守则
 
-1. **One image world.** Every picture, including the ones inside UI mock-ups and billboards, goes through the same grade (a
-   gradient map derived from the palette), or every picture is shot/curated to the same light and palette. 30 images must
-   read as one universe.
-2. **Content is the colour.** When pictures are the product, keep the layout around them simple (white or paper ground,
-   one ink, type sized by `type.md`) and let the photos carry the colour.
-3. **Curate like a mood board, not a stock search.** One casting, one light (e.g. bright daylight, faces large), 2-3 dominant
-   hues; every image must read at 250 px wide; reject dark or off-palette pictures.
-4. **Colour state means something.** If pictures arrive tinted, the tint always means the same thing (processing, generated,
-   claimed by the brand) and the true colour always means "found / real / done".
-5. **Pictures are acted on.** Masked by an iris, pushed by a panel, shrunk back into a card, developed, selected. A
-   full-bleed photo with nothing happening in it always pushes slowly and holds only while something on it is read.
-6. **Licences.** Use the user's own pictures, or licensed or public-domain pictures only when they are the product's
-   content and pass rule 9, listed in `CREDITS.md`; never
-   generated images, never pictures lifted from someone else's film.
-7. **One texture family.** A film may carry one material across its pictures and joins (grain on photographs, halftone,
-   dither, a lens, tracking marks, paper), used as transition material at least twice; never on a flat colour ground,
-   never several families in one film.
-8. **The payoff picture stays sharp.** Footage or a photograph under real interface may take a scrim (a 20-40 % ink
-   or ground-colour layer) so the interface reads, never a blur; a claim never sits on a dimmed picture; the picture
-   the film ends on is sharp. Blur on a picture is for a fast move or a short rack focus, never a held state. No card,
-   plate or pill is laid on a picture to make text readable: the text moves to the ground, or the picture is cropped to
-   a calm band ([cards-ui.md](/v2/motion-cards-ui#house-rules)).
-9. **The bar a fetched picture must pass.** Look at it at full size (`frames.mjs still --frame N --full`) and keep it
-   only if every answer is yes: sharp at the size it is shown (no upscale, no compression blocks); well lit, with a
-   clear subject; the exact subject of the beat (the dish the steps cook, the place the story names, the cast's own
-   people), never a near miss; one grade with every other picture in the film; nothing in it that contradicts the words
-   on screen or carries another brand's mark; it would look good with no text on it at all. One "no" and it is
-   dropped: find a better one, or build the beat in code. Write the answers for each kept picture in `BEATS.md`.
+1. **一个图像世界**。每一张图片，包括 UI 样机与广告牌里的那些，都过同一道调色（一张从色板推导的渐变映射），或每张图片都按同样的光与色板拍摄/策选。30 张图片必须读作同一个宇宙。
+2. **内容即颜色**。当图片就是产品时，把它们周围的版面保持简单（白色或纸色地面、一种墨色、字号按 `type.md`），让照片来扛颜色。
+3. **像情绪板那样策选，不像搜图那样凑数**。同一次选角、同一种光（例如明亮的日光、面部占得大）、2-3 个主导色相；每张图片在 250 px 宽下必须读得清；过暗或跑出色板的图片一律不要。
+4. **颜色状态要有含义**。如果图片带着色调到来，这色调必须永远指同一件事（处理中、生成中、已被品牌认领），而真实颜色永远指"已找到 / 真实 / 已完成"。
+5. **图片要被施以动作**。被光圈遮罩、被面板推移、缩回一张卡片、被显影、被选中。一张没有任何事情发生的满出血照片，始终在缓慢推进，且只在它上面的东西被阅读时停留。
+6. **许可**。用用户自己的图片，或已授权、公有领域的图片，且仅当它们是产品的内容并通过守则 9 时；列入 `CREDITS.md`；绝不用生成式图片，绝不用从别人影片里扒来的图片。
+7. **一族质感**。一部影片可以让一种材质贯穿它的图片与接缝（照片上的颗粒、半调、抖动（dither）、一枚镜片、跟踪标记、纸张），至少两次用作转场材质；绝不在平色地面上用，一部影片里也绝不多族并用。
+8. **压轴的图片保持清晰**。垫在真实界面之下的素材或照片可以蒙一层纱（scrim，一层 20-40 % 的墨色或地面色图层）让界面读得清，绝不模糊；主张句绝不坐在调暗的图片上；影片结尾停的那张图片是清晰的。图片上的模糊只用于快速运动或一次短促的拉焦点，绝不用作停留状态。绝不在图片上垫卡片、底版或胶囊来让文字可读：文字挪到地面上，或把图片裁成一条平静的横带（[cards-ui.md](/v2/motion-cards-ui#house-rules)）。
+9. **一张取来的图片必须通过的基准**。以全尺寸看它（`frames.mjs still --frame N --full`），只有每个问题的答案都是"是"才留下：在它被展示的尺寸下清晰（无放大、无压缩块）；光线好、主体明确；正是这个节拍的主体（步骤做出来的那道菜、故事点名的那个地方、出演者自己的人），绝不要差一点点的近似；与影片里其他每张图片同一道调色；画面里没有任何与屏上文字相矛盾、或带着别的品牌印记的东西；完全不放文字它也好看。有一个"不"就弃掉：找一张更好的，或用代码搭这个节拍。给每张留下的图片把答案写进 `BEATS.md`。
 
 ---
 
-## 1. One image world (grade)
+## 1. 一个图像世界（调色）
 
-**What:** a gradient map on luminance applied to every picture: 5-7 stops from the palette's darkest tone (never below a
-lifted black) through its mids to a warm or cool near-white, mixed ~80/20 with the original, plus a light screen tint at
-~18 % and contrast -10 %.
-**When:** any film with more than ~5 pictures from different sources.
-**How:** an SVG filter with `feColorMatrix` (to luminance) and `feComponentTransfer type="table"` per channel, applied with
-`filter: url(#world)`. Derive the stops from the brand (for invented brands: no purple, no green, no default AI gradient).
+**是什么**：一张基于亮度的渐变映射，套在每一张图片上：从色板最暗的调子（绝不低于提亮的黑色）经其中间调到暖或冷的近白，共 5-7 档，与原图按约 80/20 混合，再加一道约 18 % 的浅色 screen 调与 -10 % 的对比度。
+**何时**：任何图片多于约 5 张且来源不同的影片。
+**如何**：一个带 `feColorMatrix`（转亮度）与逐通道 `feComponentTransfer type="table"` 的 SVG 滤镜，用 `filter: url(#world)` 套上。各档从品牌推导（虚构品牌：不用紫色、不用绿色、不用默认 AI 渐变）。
 
 ```tsx
 const lut = { r: [0.10, 0.22, 0.62, 0.93, 0.98, 1.0], g: [0.08, 0.20, 0.42, 0.55, 0.72, 0.96], b: [0.10, 0.25, 0.40, 0.48, 0.55, 0.92] };
@@ -73,18 +43,16 @@ const lut = { r: [0.10, 0.22, 0.62, 0.93, 0.98, 1.0], g: [0.08, 0.20, 0.42, 0.55
 </filter></svg>
 <Img src={staticFile('img/coast.jpg')} style={{ filter: 'url(#world) contrast(0.9)' }} />
 ```
-**Avoid:** a different grade per scene; a LUT that crushes blacks to 0; grading UI along with the pictures.
+**避免**：每个场景一道不同的调色；把黑色压到 0 的 LUT；UI 跟着图片一起被调色。
 
 ---
 
-## 2. Develop and materialise
+## 2. 显影与成形
 
-The "generated / found" moment without a progress bar. Pick one family in a film.
+不用进度条就做出"生成中 / 找到了"的时刻。一部影片里只选一族。
 
-### 2.1 Tint develop
-Cards enter in one **shared tint** (a screen layer of the tint at opacity `1 - p` plus a multiply at `0.6 x (1 - p)`) and
-develop to their own colours at **different speeds** (12-30 f, ease-out, seeded per card), so the grid comes alive unevenly.
-The shared tint unifies the entry; the variety appears as it develops.
+### 2.1 色调显影
+卡片以一种**共用的色调**进入（该色调的一层 screen 图层、不透明度 `1 - p`，加一层 multiply、不透明度 `0.6 x (1 - p)`），再以**不同的速度**（12-30 f，ease-out，按卡片做种子）显影成各自的色彩，于是网格不均匀地活起来。共用的色调统一了入场；多样性在显影中出现。
 
 ```tsx
 const p = at(frame, arrive, dur, ease.out);   // dur seeded 12..30
@@ -95,33 +63,23 @@ const p = at(frame, arrive, dur, ease.out);   // dur seeded 12..30
 </div>
 ```
 
-### 2.2 Develop from white
-A white veil fades 0.76 -> 0 over 21 f (`cubic-bezier(0.2,0.6,0.35,1)`: half of it in the first 6 f) while saturation climbs
-0.4 -> 1.0. Like an instant photo developing. Portraits inside cards: luma from near-white down to normal over 8 f.
+### 2.2 从白色显影
+一层白纱在 21 f 内从 0.76 淡到 0（`cubic-bezier(0.2,0.6,0.35,1)`：前 6 f 走完一半），同时饱和度从 0.4 爬到 1.0。像一张拍立得在显影。卡片里的人像：亮度在 8 f 内从近白降到正常。
 
-### 2.3 Brand duotone, then colour
-Every new image or page appears first as a duotone in the brand colour (shadows the deep brand tone, highlights white, ~70 %
-opacity), slightly blurred, then crossfades to full colour **per tile in reading order** (3 f per tile, 2-3 f apart: a grid of
-six in ~14 f). For a page, the colour sweeps top-left to bottom-right over ~10 f. Combine with a 186 px expo-out rise and a
-vertical blur 30 -> 0 px for grids. Every picture is first "claimed" by the brand, then becomes real.
+### 2.3 品牌双色调，再上色
+每张新图片或新页面先以品牌色的双色调出现（阴影走品牌深调、高光走白色，约 70 % 不透明度），略带模糊，然后**按阅读顺序逐格**交叉叠化为全彩（每格 3 f，彼此相隔 2-3 f：六格网格约 14 f）。对整页，颜色在约 10 f 内从左上扫到右下。网格可配合 186 px 的 expo-out 升起与 30 -> 0 px 的竖向模糊。每张图片都先被品牌"认领"，再变成真的。
 
-### 2.4 Colour states as meaning
-Three filters per thumbnail: **warm or brand duotone** = in the library, being processed; **true colour** = found, selected,
-understood; **wash-out** (saturation 0.2, contrast 0.25 over white) = the background archive. Optional category gradient maps
-(one hue family per kind of understanding) with true-colour faces inside white detection boxes. A library arrives duotone,
-deepens to colour over ~36 f, recedes to wash over 15 f; a selected clip returns to true colour with a 4 % bump for 4 f. Switching category: a hard text cut + a 3 f crossfade of the map through a 50 % desaturated midpoint.
-**Avoid:** random per-clip grades; a state colour that sometimes means something else.
+### 2.4 以颜色状态表意
+每张缩略图三种滤镜：**暖调或品牌双色调** = 在图库里、处理中；**真实色** = 已找到、已选中、已理解；**洗白态**（饱和度 0.2、白色上的对比度 0.25）= 背景档案。可选的分类渐变映射（每一种理解一个色相族），真实色的人脸装在白色检测框里。一个图库以双色调到来，约 36 f 内加深为彩色，15 f 内退成洗白；被选中的片段回到真实色，带一次 4 % 的弹跳、持续 4 f。切换分类：文字一次硬切 + 映射经一个 50 % 去饱和的中点做 3 f 交叉叠化。
+**避免**：每个片段随机的调色；一个有时指别的意思的状态色。
 
-### 2.5 Printing reveal
-A cover or page is revealed top-down behind a soft 40 px edge, its colours starting washed and saturating as the edge passes.
-For "your product is being made".
+### 2.5 打印式揭示
+一张封面或页面在一道 40 px 的柔边后面自上而下揭示，颜色从洗白起步，随边缘经过而饱和起来。用于"你的产品正在被制造"。
 
-### 2.6 Seed, tile, colour
-**What:** each picture starts as a 4 px seed in the accent, springs to its tile size already showing the brand duotone, and
-cuts to true colour in 3 f. A grid of found or generated pictures arrives as a printed sheet, not a fade.
-**Numbers:** seed 4 px -> tile size over 6 f on `ease.out` (no overshoot); the duotone held 4-8 f; `develop` 0 -> 1 over 3 f;
-tiles 2 f apart in reading order; a click per tile at about -28 dB. The camera creeps over the grid.
-**Sells it:** the brand claiming every picture before it becomes real (2.3), at a pace no fade could keep.
+### 2.6 种子、瓦片、上色
+**是什么**：每张图片以强调色的 4 px 种子起步，弹到它的瓦片尺寸时已呈品牌双色调，再在 3 f 内切到真实色。一片找到或生成的图片网格以一张打印好的印张到来，而不是淡入。
+**数字**：种子 4 px -> 瓦片尺寸，6 f 走 `ease.out`（不过冲）；双色调停 4-8 f；`develop` 3 f 内 0 -> 1；瓦片按阅读顺序相隔 2 f；每格一声咔嗒，约 -28 dB。摄影机在网格上缓行。
+**卖点**：品牌在每张图片变成真的之前先认领它（2.3），这个节奏是任何淡入都跟不上的。
 
 ```tsx
 const s = start + i * 2, k = mix(at(frame, s, 6, ease.out), 4 / 420, 1);   // a 4 px seed to the full tile
@@ -132,51 +90,30 @@ const s = start + i * 2, k = mix(at(frame, s, 6, ease.out), 4 / 420, 1);   // a 
 
 ---
 
-## 3. Picture cards and layouts
+## 3. 图片卡片与版式
 
-### 3.1 Bare picture cards
-Sharp rectangles, **no radius, no border, no shadow**, 240-480 px, square or portrait, each a tight crop of one strong colour
-shape, aligned to a 120 px grid on paper with paper breathing between them. They read like prints without a frame: pure picture.
-Motion in **orthogonal moves only** (purely horizontal or vertical, 40-200 px per move, each a short `settle` with a
-half-life of 2-3 f so it lands on a tail, never a stepped position; between moves a `live` idle), staggered so 1-2
-things move at a time; cards above words, so a word slides out from under a
-photo. Pair with the tint develop (2.1) and a silent bed with a click per step.
-**Avoid:** rounded, bordered, shadowed "UI cards" for photographs on paper.
+### 3.1 素面图片卡片
+锐利的矩形，**无圆角、无边框、无阴影**，240-480 px，方形或竖幅，每张是一个强色形状的紧裁切，对齐纸面上的 120 px 网格，彼此之间留出纸面的呼吸。它们读作没有相框的印张：纯粹的图片。运动只用**正交移动**（纯水平或纯垂直，每次移动 40-200 px，每段是一次半衰期 2-3 f 的短 `settle`，落在余韵上，绝不是步进的位置；移动之间是 `live` 闲置），错峰到每次只有 1-2 个东西在动；卡片压在文字上方，于是一个词可以从一张照片底下滑出。与色调显影（2.1）搭配，垫底保持无声，每步配一声咔嗒。
+**避免**：给纸面上的照片用带圆角、边框、阴影的"UI 卡片"。
 
-### 3.2 Content-as-colour feed
-On pure white with one small ink, photo cards (~4:5, radius ~24 px, no border) carry all the colour; curated to 2-3 hues.
-A fanned deck that deals itself (`entrances.md` 2.7), a layout that rises through the frame, streams of cards.
+### 3.2 内容即颜色的信息流
+纯白底上只带一点墨色，照片卡（约 4:5，圆角约 24 px，无边框）扛起全部颜色；策选到 2-3 个色相。一副自动发牌的牌堆（`entrances.md` 2.7）、一个穿过画幅升起的版面、成流的卡片。
 
-### 3.3 Streams (rivers) of cards
-Two point-symmetric arcs (circle radius ~1040 px; one arm from the top edge to the left edge, the other from the bottom edge to
-the right edge) flow away from a centred word. Card i sits at arc length `s0 + i x spacing - D(f)`, wrapping off-screen; `D` is
-the integral of a speed profile (px/f): 100 at the cut -> 50 at f3 -> 30 at f25 -> 27 cruise to f45 -> 42 at f77 -> 56 at f81 ->
-100 at f90 -> 166 at the cut f95. Size and focus by position (240 x 300 near the word, 290 x 363 and 4-8 px blur at the outer
-ends); later cards on top; soft shadow (24 px, y 8, 12 %); motion blur only above ~80 px/f. The centre word stays sharp and is
-never covered.
+### 3.3 卡片之流（河流）
+两条点对称的弧（圆半径约 1040 px；一条臂从顶边到左边，另一条从底边到右边）从一个居中的词向外流走。第 i 张卡坐在弧长 `s0 + i x spacing - D(f)` 处，出画后绕回；`D` 是一条速度剖面（px/f）的积分：剪辑点处 100 -> f3 时 50 -> f25 时 30 -> 巡航 27 直到 f45 -> f77 时 42 -> f81 时 56 -> f90 时 100 -> f95 剪辑点处 166。尺寸与对焦按位置定（词附近 240 x 300，外端 290 x 363 并带 4-8 px 模糊）；后来的卡片在上层；柔阴影（24 px，y 8，12 %）；只在约 80 px/f 以上加运动模糊。中心的词保持清晰，绝不被盖住。
 
-### 3.4 Mosaic of thumbnails
-~100-150 rounded thumbnails materialise as a diagonal wave from the top-left (onset = start + column + 1.4 x row, a 2 f pop in
-the tint), deepen to full colour over ~30 f, then wash out to become the backdrop for the next idea (a graph, a selection).
+### 3.4 缩略图马赛克
+约 100-150 张圆角缩略图从左上角起以一道对角波成形（起始 = start + column + 1.4 x row，每格在色调里 2 f 弹现），约 30 f 内加深到全彩，然后洗白退去，成为下一个想法（一张图表、一次选择）的背景。
 
-### 3.5 Orbit tiles
-Four square photo tiles (~330 px, no radius, no shadow) on a ring of radius ~520 px around a short centred line, viewed from ~18 deg
-above; they dive in from the camera side at the top glowing white (bloom 1, 0.7, 0.45, 0.25, 0.1, 0 over 6 f) and orbit ~250 deg
-over 68 f, front-loaded; one passes in front of the line. Over the last 7 f they fly back out past the camera, and the last
-one to pass carries the cut.
+### 3.5 环绕瓦片
+四块方形照片瓦片（约 330 px，无圆角、无阴影）摆在半径约 520 px 的圆环上，环绕一条居中的短句，从约 18 deg 的俯角观看；它们从顶部镜头一侧发光地俯冲进来（bloom 在 6 f 内依次 1、0.7、0.45、0.25、0.1、0），68 f 内环绕约 250 deg，前重后轻；其中一块从短句前方经过。最后 7 f 它们飞回、掠过镜头，带走剪辑点的正是最后掠过的那块。
 
 ---
 
-## 4. Collage and paper
+## 4. 拼贴与纸张
 
-### 4.1 Paper build (stop-motion collage)
-On white or paper, 6-10 cut-out pieces (recoloured public-domain engravings, one 3D render, one tinted photo with a torn edge when the film has the user's or the product's photographs)
-and one label strip with a short line in the film's voice that is always on top. Clock: hold 5 f (6 fps). Every piece **cuts on** (never
-slides or fades), several in 2-3 steps (a torn fragment first, the whole a step later), 1-2 steps apart; the label adds a word
-every 2-3 steps and re-centres by a cut; on 3-4 steps every piece jitters by a seeded 1-2 px (re-placement wobble); a drawn
-line or contour "boils" (redrawn with a 2-4 px drift each step). The camera runs smooth on every frame: 0.96 -> 1.0 on a slow `live` push,
-then 1.0 -> 1.27 with `logMix` on `ease.expoInOut` over 30 f, a creeping hold, `ease.expoIn` back to ~1.08 into the exit.
-The stepped clock is the collage's own look (paper cut-outs placed by hand); it never moves the camera.
+### 4.1 纸面搭建（定格拼贴）
+白底或纸面上，6-10 块剪下的碎片（重新着色的公有领域版画、一个 3D 渲染、一张带撕边的调色照片——当影片有用户或产品的照片时），以及一条标签条，写一句影片语气的短句，永远在最上层。时钟：停 5 f（6 fps）。每一块都**以切的方式上场**（绝不滑动或淡入），其中几块分 2-3 步（先一块撕下的残片，整块晚一步），彼此相隔 1-2 步；标签条每 2-3 步添一个词，并靠一次剪切重新居中；在 3-4 个步上，每块碎片做一次种子化的 1-2 px 抖动（重新摆放的晃动）；一条画出的线或轮廓在"沸腾"（每步带 2-4 px 漂移地重画）。摄影机每一帧都平滑运行：在缓慢的 `live` 推进上从 0.96 到 1.0，然后用 `logMix` 配 `ease.expoInOut` 在 30 f 内从 1.0 到 1.27，一段缓行的停留，再以 `ease.expoIn` 回到约 1.08 进向出场。阶梯时钟是拼贴自己的观感（手工摆放的纸剪片）；它绝不去动摄影机。
 
 ```tsx
 const step = Math.floor(frame / 5);
@@ -185,25 +122,19 @@ const wobble = [7, 12, 15, 21].includes(step) ? (rand(step * 3.1 + i) - 0.5) * 3
   <Img key={i} src={staticFile(step >= p.full ? p.src : p.fragment)} style={{ position: 'absolute', left: p.x + wobble, top: p.y }} />
 ))}
 ```
-**Avoid:** drop shadows on pieces; smooth slides; scaling pieces individually.
+**避免**：碎片上的投影；平滑的滑动；逐块单独缩放。
 
-### 4.2 Torn layers
-Each new picture tears in over the last through a clip path whose edge advances in 4-5 steps held 5 f each, alternating sides;
-edge = seeded 1-D noise (amplitude 40-90 px, wavelength 30-120 px, plus 20-60 px jaggies) with a 4 px white fibre fringe on
-paper, or a band of edge dots between photos. Text lives on each layer (`text.md` 7.2).
+### 4.2 撕纸层
+每张新图片经一条裁切路径撕着盖在上一张之上，边缘分 4-5 步推进、每步停 5 f，左右交替；边缘 = 种子化的一维噪声（振幅 40-90 px、波长 30-120 px，外加 20-60 px 的锯齿），纸面上带 4 px 的白色纤维毛边，或照片之间一条边缘点带。文字住在每一层上（`text.md` 7.2）。
 
 ---
 
-## 5. Cut-outs
+## 5. 抠像
 
-Cut-outs exist to change **layer order or ground**, never as stickers.
-- **Type behind the subject:** a word in front of a person until the "mask" moment, then between the backdrop and the cut-out.
-- **Product locked, world swaps:** the product cut-out stays at frame centre with a slow push (1.00 -> 1.12, every frame)
-  while the ground cuts every 7-8 f (white with a soft drop shadow, then 2-3 saturated grounds built in code, or the brand's own photographs); a giant word
-  rises in front to hide a variant swap (`text.md` 7.4). With host products behind the artefact instead of textures, this
-  is the object-lock swap (`cards-ui.md`).
-- **Before / after on one picture:** pose fixed, one property changed by a cut (backdrop, garment colour, a label line). The
-  most convincing way to show an edit is no transition at all.
+抠像的存在是为了改变**层序或地面**，绝不当贴纸用。
+- **文字躲到主体后面**：一个词先在一个人前面，直到"遮罩"时刻，然后跑到背景板与抠像之间。
+- **产品锁定，世界换景**：产品抠像停在画幅中心，带缓慢推进（1.00 -> 1.12，每一帧都在动），同时地面每 7-8 f 切一次（带柔投影的白，然后 2-3 个用代码搭的高饱和地面，或品牌自己的照片）；一个巨字在前面升起来，遮住一次变体的更换（`text.md` 7.4）。若物件后面是托管产品而非纹理，这就是物件锁定换景（`cards-ui.md`）。
+- **同一张图的前后对比**：姿势固定，一个属性靠一次剪切改变（背景板、衣物颜色、一条标签线）。展示一次编辑最有说服力的方式，是根本不做转场。
 
 ```tsx
 <AbsoluteFill><Img src={staticFile(grounds[Math.floor((frame - s) / 7) % grounds.length])} /></AbsoluteFill>
@@ -212,77 +143,53 @@ Cut-outs exist to change **layer order or ground**, never as stickers.
 
 ---
 
-## 6. Parallax and depth with flat pictures
+## 6. 用平面图片做视差与纵深
 
-- **Counter-zoom:** the plate pulls back (authored at ~1.19x; 1.0 -> 0.843 quad-out over ~38 f, then a creep; a last 12 f
-  push-in to hand energy to the cut) while centred text grows (`camera.md` 1.3).
-- **Two-depth push:** type layer 1.157x, picture layer 1.083x over 20 f.
-- **Occluder crane:** far plate slow, title mid, a big blurred foreground element 10x faster passing in front (`turns.md` 8.1).
-- **Depth by size and focus:** cards further "away" are smaller and blurred 4-8 px; no 3D needed.
-- **Plates breathe:** a full-bleed still is never static: 0.2-0.6 %/f push, or a 20 px drift; footage gets the same push under
-  UI so the world always breathes.
+- **反向缩放**：底板拉远（绘制时按约 1.19x 创作；1.0 -> 0.843，约 38 f 内 quad-out，随后缓行；最后一次 12 f 的推近把能量交给剪辑点），同时居中文字放大（`camera.md` 1.3）。
+- **两层纵深的推进**：文字层 1.157x、图片层 1.083x，历时 20 f。
+- **遮挡物升降**：远处底板慢、标题居中，一件大而模糊的前景元素以十倍速度掠过前面（`turns.md` 8.1）。
+- **靠尺寸与对焦做纵深**：更"远"的卡片更小、带 4-8 px 模糊；不需要 3D。
+- **底板会呼吸**：满出血的静帧绝不静止：0.2-0.6 %/f 的推进，或一次 20 px 的漂移；界面之下的素材获得同样的推进，让世界始终在呼吸。
 
 ---
 
-## 7. Pictures inside type and windows
+## 7. 文字与窗口里的图片
 
-- **Letters as windows** onto the hero picture, filled on one frame on a hit (`text.md` 7.1).
-- **Outpaint window:** a card is an `overflow: hidden` window over a wider layout (a banner with a headline at one end and text at
-  the other); the window widens in **two eased steps** (570 -> 1135 px over 8 f with `cubic-bezier(0.3,0,0.2,1)`, then -> 1725 px
-  while the inner layout scales 0.87 so the whole banner fits), handles stretching into bars during each step; hard edges, no
-  feather; a hit on each step. The reveal of the layout's text is the payoff.
-- **Picture through a mask from the film's shapes:** an iris from a seed glyph onto a world plate (`turns.md` 3.1); a picture
-  window that the pressed button became (`turns.md` 5.2).
-- **The same picture framed three ways** (inside type, inside a growing window, full bleed) reads as one campaign.
+- **字母当窗户**：开向主角图片，在一记 hit 的那一帧填满（`text.md` 7.1）。
+- **外绘窗口**：一张卡片是架在更宽版面上的一扇 `overflow: hidden` 窗（一条横幅，一端是标题、另一端是正文）；窗口分**两步缓动加宽**（8 f 内 570 -> 1135 px，走 `cubic-bezier(0.3,0,0.2,1)`，然后 -> 1725 px，同时内部版面缩到 0.87 让整条横幅装下），拉手在每一步中拉伸成长条；硬边，不羽化；每步一记 hit。版面文字的揭示就是回报。
+- **图片经影片自己的形状做遮罩**：从一枚种子字形开出的光圈，落向一块世界底板（`turns.md` 3.1）；被按下的按钮变成的一扇图片窗（`turns.md` 5.2）。
+- **同一张图片的三种取景**（装进文字、装进一扇长大的窗、满出血）读作同一场宣传战役。
 
 ---
 
-## 8. Full-bleed stills and footage
+## 8. 满出血静帧与素材
 
-Everything in this section needs pictures the user gave or the product's own content, past the bar in house rule 9;
-without them, build the beat in code.
+本节的一切都需要用户给的图片或产品自己的内容，并通过守则 9 的基准；没有它们，就用代码搭这个节拍。
 
-### 8.1 Stills as type grounds
-For a fast list hook built from the user's or the product's pictures: one word per still, 12-18 f each, hard cuts on
-hits with both sides moving. Choose stills with **one strong mass** (an arc, a disc, a horizon) and a quiet horizontal
-band (y ~420-660) where the word sits; repeat a shape across the set (every still has an arc) for continuity. Every
-still pushes slowly; none is static.
+### 8.1 静帧作文字地面
+用用户或产品的照片搭一个快速列表钩子：每张静帧一个词，各 12-18 f，硬切落在一记 hit 上、两侧都在运动。挑带**一个强体量**（一道弧、一个圆盘、一条地平线）与一条安静横带（y 约 420-660，词坐在这里）的静帧；同一形状贯穿整组（每张静帧都有一道弧）以保持连续。每张静帧都在缓慢推进；没有一张是静止的。
 
-### 8.2 Footage, acted on
-Real footage is used by the product: seen through an iris, pushed off by the product's panel (the human moment hands the
-action to the product), or masked inside glass, held as long as it carries the story. A warm human shot in a cool film is the warmest frame in
-it, which is why it reads. Enter it pre-punched (1.406 -> 1.0 over 15 f) with a low boom; hold it clean ~15 f; then act on it.
-24 fps footage in a 30 fps film is fine under a push.
+### 8.2 素材，被施以动作
+真实素材由产品来使用：透过一枚光圈看到、被产品的面板推走（人的时刻把动作交给产品），或被遮罩进玻璃里，只要它还承载着故事就停留。冷调影片里的一个温暖的人的镜头，是全片最暖的一帧，这正是它读得出来的原因。让它预打孔进入（15 f 内 1.406 -> 1.0），配一记低沉的低频音；干净地停约 15 f；然后对它施以动作。30 fps 影片里的 24 fps 素材，在一次推进之下没问题。
 
 ```tsx
 const s = mix(at(frame, 0, 15, ease.out), 1.406, 1);
 <AbsoluteFill style={{ transform: `scale(${s})` }}><OffthreadVideo src={staticFile('footage/desk.mp4')} muted /></AbsoluteFill>
 ```
 
-### 8.3 In the world (mock-up run)
-3-4 photographic mock-ups (a wall poster in a street, a printed piece on a table, a screen in a room), 70-90 f each, hard
-cuts:
-the art corner-pinned flat (`matrix3d`), graded slightly down to sit in the photo (contrast -5 %, a touch warmer), surroundings
-in contrasting palettes so the brand art pops, one live element (a passer-by crossing as a dark silhouette). Moves are tiny
-(0.2-1.5 % push or a ~140 px pan): motion exposes fakery. For "it is big in the world", pull back instead (`camera.md` 3.3).
-**Avoid:** drop-shadowed floating devices; fast moves on mock-ups.
+### 8.3 在世界里（样机跑一遍）
+3-4 个照片式样机（街边墙上的一张海报、桌上的一件印刷品、房间里的一块屏），各 70-90 f，硬切：画面按四角钉平（`matrix3d`），调色略压以坐进照片里（对比度 -5 %、略暖一点），周边环境用对比的色板让品牌画面跳出来，一个活元素（一个行人以深色剪影穿过）。动作极小（0.2-1.5 % 的推进或一次约 140 px 的横移）：运动会揭穿它的假。要表现"它在世界里很大"，改用拉远（`camera.md` 3.3）。
+**避免**：带投影悬浮着的设备；在样机上做快速移动。
 
-### 8.4 Texture montage
-When a claim needs energy rather than content (precision, imagination), the film's own pictures can pass as texture:
-gradient-mapped, with a chromatic offset (red +20-30 px right, blue -20-30 px left), horizontal smears on 10-25 % of
-rows, cut every 2-8 f under a title that stays sharp and readable throughout and creeps slowly. The pictures are moving
-fast, never a held blurred picture (SKILL.md: never a blurred picture as a ground). Once in a film, never as a house
-look.
+### 8.4 质感蒙太奇
+当一句主张需要的是能量而非内容（精密、想象力）时，影片自己的图片可以充当质感：套渐变映射，带一次色偏（红 +20-30 px 向右、蓝 -20-30 px 向左），10-25 % 的行做水平拖影，每 2-8 f 切一次，垫在一条全程保持清晰可读、缓慢爬行的标题之下。图片在快速运动，绝不是一张停住的模糊图片（SKILL.md：绝不用模糊图片当地面）。一部影片一次，绝不当看家外观。
 
 ---
 
-## 9. 3D renders
+## 9. 3D 渲染
 
-- **Build from primitives.** A whole film can be made of ~10 primitives (sphere, cube, slab, drum, torus, disc, cone, grid
-  plane, line, octahedron); variety comes from **material and light**, not model complexity. In code, most of it is 2D layers
-  and CSS 3D (`Box`, `At`, `Camera`); reserve real 3D for one or two objects.
-- **Flat-shaded isometric** for system worlds: each face one flat colour (top lightest, left mid, right darkest), no lighting
-  gradients, no shadows, no reflections. `Box` does this with `shade()`.
+- **从基本体搭起**。一整部影片可以由约 10 种基本体构成（球体、立方体、平板、鼓形、圆环、圆盘、圆锥、网格平面、线、八面体）；多样性来自**材质与光**，而不是模型复杂度。在代码里，其中大部分是 2D 图层与 CSS 3D（`Box`、`At`、`Camera`）；真正的 3D 留给一两件物件。
+- 系统世界用**平涂等轴测**：每个面一种平色（顶面最亮、左面次之、右面最暗），无光照渐变、无阴影、无反射。`Box` 用 `shade()` 做到这一点。
 
 ```tsx
 <Camera perspective={20000} cam={{ rx: 54.7, rz: -45 }}>
@@ -290,30 +197,25 @@ look.
   <At x={1040} y={540}><Box w={220} d={220} h={140} color={accent} /></At>
 </Camera>
 ```
-- **Designer glass** for light worlds: per-face tints (2-3 related hues at alpha 0.45-0.7), white 2 px edges, a fresnel-strong
-  rim, an interior light (the hero's halo inside), no refraction. A frost-to-clear state change is a beat (`effects.md`).
-- **One soft organic thing** inside a hard system world (a soft gradient or a moving light inside a glass object) stands for the human or
-  intelligent part.
-- **A 3D render inside UI** (a model in an app card) is app content: it turns once (e.g. 180 deg in 14 f ease-in-out), then
-  serves the interaction.
-- **The hero object looks identical in every scene** (same gradient, specular spot, halo) so it is recognised instantly.
+- 轻盈世界用**设计师玻璃**：逐面色调（2-3 个相邻色相，alpha 0.45-0.7）、2 px 白边、一圈菲涅尔强边缘、一盏内灯（主角的辉光在里面）、无折射。从结霜到透明的一次状态变化就是一个节拍（`effects.md`）。
+- 硬朗的系统世界里的**一件柔软有机之物**（玻璃物件内部的一道柔渐变或一盏移动的光）代表人的部分或智能的部分。
+- **UI 之内的 3D 渲染**（应用卡片里的一个模型）是应用内容：它只转一次（例如 14 f 内 ease-in-out 转 180 deg），然后服务于交互。
+- **主角物件在每个场景里看起来一模一样**（同一道渐变、同一处高光点、同一圈辉光），于是一眼就被认出。
 
 ---
 
-## Not in the kit yet (build these by hand from the recipes above)
+## 尚未进工具包的（按上文配方手工搭建）
 
-- **`Grade`:** a gradient-map LUT component (SVG filter from a list of stops + mix + screen tint + contrast), shared by every
-  picture via one id.
-- **`Develop`:** tint / white / brand-duotone develop with per-item seeded speeds and reading-order offsets.
-- **`StateGrade`:** duotone / true / wash / category map states with crossfades through a desaturated midpoint.
-- **`PictureCard`:** a bare picture card (no radius, border or shadow) with orthogonal step motion on the stepped clock.
-- **`StopMotion`:** a clock helper (`hold` frames, wobble steps, fragment-then-full reveals) for collage pieces.
-- **`TornEdge` / `TearStep`:** seeded torn clip paths with fringe or edge-dot band, stepped advance.
-- **`EdgeDots` (ring-dot dither):** an offline script (CPU, Node) that turns a graded picture's edges into a static SVG overlay of
-  rings and dots, plus a `flare` exit (see `effects.md`).
-- **`Rivers`:** cards along arcs with a speed profile, size/blur by arc position and smear above a threshold.
-- **`ThumbMosaic`:** diagonal-wave materialise, state colours, select bump.
-- **`CornerPin`:** `matrix3d` from four corner points for compositing art into photos.
-- **`OutpaintWindow`:** stepped widening clip window with handles.
-- **`HoloTexture`:** blur + gradient map + RGB offset + row smears for texture montages.
-- **`Cutout`:** convention + helper for a full picture plus its cut-out PNG, with a layer slot between them for type.
+- **`Grade`**：一个渐变映射 LUT 组件（由一串档位 + 混合 + screen 调 + 对比度构成的 SVG 滤镜），所有图片经同一个 id 共用。
+- **`Develop`**：色调 / 白色 / 品牌双色调显影，逐项种子化的速度与按阅读顺序的偏移。
+- **`StateGrade`**：双色调 / 真实色 / 洗白 / 分类映射状态，经去饱和中点交叉叠化。
+- **`PictureCard`**：素面图片卡片（无圆角、边框或阴影），在阶梯时钟上做正交步进运动。
+- **`StopMotion`**：拼贴碎片用的时钟辅助函数（`hold` 帧数、抖动步、先残片后整块的揭示）。
+- **`TornEdge` / `TearStep`**：种子化的撕纸裁切路径，带毛边或边缘点带，分步推进。
+- **`EdgeDots`**（环点抖动）：一个离线脚本（CPU、Node），把调色后图片的边缘变成一圈环与点的静态 SVG 覆盖层，外加一次 `flare` 出场（见 `effects.md`）。
+- **`Rivers`**：沿弧线行进的卡片，带速度剖面、按弧上位置定尺寸/模糊，超过阈值后加拖影。
+- **`ThumbMosaic`**：对角波成形、状态色、选中弹跳。
+- **`CornerPin`**：由四个角点生成 `matrix3d`，把画面合成进照片。
+- **`OutpaintWindow`**：带拉手、分步加宽的裁切窗。
+- **`HoloTexture`**：质感蒙太奇用的模糊 + 渐变映射 + RGB 偏移 + 行拖影。
+- **`Cutout`**：一张完整图片加它的抠像 PNG 的约定与辅助函数，两者之间留一层给文字。
