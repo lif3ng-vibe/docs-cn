@@ -1,52 +1,33 @@
 ---
-title: "Text in motion"
+title: "动起来的文字"
 ---
 
-# Text in motion
+# 动起来的文字
 
-Type in a launch film is an **event**, not a caption. A line lands, the newest word is marked, the line makes room for
-the next, and it leaves on motion. All numbers are at 30 fps and 1920x1080. Kit imports: `import { Words, Swap, Typing,
-useTyped, Scramble, Odometer, Marker, at, mix, ease, springAt, springs, stagger, rand } from './kit'`.
+发布影片里的文字是一个**事件**，不是字幕。一行字落地，最新的词被标记，这行字为下一行腾出位置，然后在运动中离开。所有数字均以 30 fps、1920x1080 计。工具包导入：`import { Words, Swap, Typing, useTyped, Scramble, Odometer, Marker, at, mix, ease, springAt, springs, stagger, rand } from './kit'`。
 
-**Start from the library.** The motion library's type moves ([library-type.md](/v2/library-type): `RollType`,
-`TrackedType`, `TileWord`, `DotWord`, `DotDive`, `BounceWord`, `BarStack`, `BlurSweep`, `HostType`) are finished and
-judged: pick one there first and adapt its content, colour and timing. The recipes below are for what the library lacks.
+**从素材库起步**。motion 素材库的文字素材（[library-type.md](/v2/library-type)：`RollType`、`TrackedType`、`TileWord`、`DotWord`、`DotDive`、`BounceWord`、`BarStack`、`BlurSweep`、`HostType`）是成品、也经过评审：先在那里挑一件，改它的内容、颜色与时序。下面的配方留给素材库缺的东西。
 
-## House rules (read before any recipe)
+## 通用规则（读任何配方之前）
 
-1. **Pick one or two arrival styles in a film** and use them everywhere. Five styles is a template.
-2. **Emphasis is colour (at most one accent word or phrase a statement, never the punctuation) and timing. Never a second face, a heavier weight or a bounce.** Text does
-   not overshoot, wobble or spring.
-   The only overshoot allowed is a 4-7 % scale overshoot on individually tossed letters (one title in a film at most).
-3. **Never fade text alone.** A plain opacity ramp reads unsure. Cut on, or combine with blur, colour, a mask or a move.
-   Fades of 2-4 f inside a word are fine; a 20 f fade-in of a whole line is not.
-4. **Front-load every move.** Re-centres and arrivals put 50-80 % of their travel in the first 1-2 frames. A symmetric
-   ease-in-out on text always looks late.
-5. **Size is a decision** ([type.md](/v2/type)): resting lines sized by word count (84-100 px for 5-6 words, 110-150 px
-   for 3-4, 160-240 px for 1-2), and once a film one giant spectacle size (280-700 px; a lone giant word may be cropped by the frame on one side).
-   Medium-everything is the template look.
-6. **Copy**: 2-6 words at once (most titles 2-4), built 1-3 at a time, sentence case, real nouns. A line should be readable
-   in `words / 3 + 0.5` s; the film's pace decides the rest.
-7. **Decode, scramble and glitch only on short strings** (names, labels, URLs, under ~20 characters).
-8. **Readable or absent.** No blurred, ghosted or faded copies of words behind or around a line, and no line cut by the
-   frame edge except the one spectacle word; a resting line keeps 8 % from every edge. One line on screen at a time; it
-   may sit on a picture (on a calm area, 7:1) or beside the object it answers, not only on a plain ground.
-9. **Never:** letters that start widely spaced and pull together (no tracking that closes); an animated full stop or
-   punctuation turned into an object (statements end without a full stop unless the sentence needs one); text that
-   leaves by fading while it rises ([exits](#11-exits-for-text#11-exits-for-text)); a typing burst; smeared or pixelated rolling digits;
-   a move nobody can follow. No text move more than twice in a film; vary it the third time.
+1. **一部影片挑一到两种入场风格**，处处都用。五种风格就是模板。
+2. **强调靠颜色（每句陈述至多一个强调词或短语，绝不动标点）与时序，绝不是第二种字体、更重的字重或弹跳**。文字不过冲、不摇晃、不弹簧。唯一允许的过冲，是被单独抛出的字母上 4-7 % 的缩放过冲（一部影片至多一个标题）。
+3. **绝不只做淡入**。单纯的不透明度渐变读起来没底气。硬切上场，或与模糊、颜色、遮罩或移动结合。词内部 2-4 f 的淡变没问题；整行 20 f 的淡入不行。
+4. **把每个动作前置**。重新居中与入场把行程的 50-80 % 放进头 1-2 帧。文字上的对称 ease-in-out 总显得迟到。
+5. **尺寸是一个决定**（[type.md](/v2/type)）：驻留行按词数定字号（5-6 词 84-100 px，3-4 词 110-150 px，1-2 词 160-240 px），一部影片再有一次巨型奇观字号（280-700 px；孤立的巨词可以被画幅单侧裁切）。样样都是中等，就是模板脸。
+6. **文案**：一次 2-6 个词（多数标题 2-4 个），一次搭 1-3 个，句首大写，用真实的名词。一行字应能在 `words / 3 + 0.5` 秒内读完；其余由影片的节奏决定。
+7. **解码、乱码与故障只用在短字符串上**（名字、标签、URL，约 20 字符以内）。
+8. **要么可读，要么不出现**。一行字的背后或四周不放模糊、重影或淡化的词副本；除那个唯一的奇观词之外，任何一行都不被画幅边缘裁切；驻留行与每条边缘保持 8 % 的距离。一次屏上只有一行字；它可以坐在一张图片上（坐在平静区域，7:1），或坐在它所回应的物件旁边，而不是只坐在平坦底面上。
+9. **绝不**：字母从宽字距开始再收紧合拢（不要会合拢的字距）；被动画化或变成物件的句号与标点（陈述句不带句号结束，除非句子需要）；边上升边淡出离开的文字（[退场](#11-exits-for-text#11-exits-for-text)）；一口气敲完的打字突进；拖糊或像素化的滚动数字；没人跟得上的移动。一种文字移动一部影片至多两次；第三次换花样。
 
 ---
 
-## 1. Builds and re-centring
+## 1. 搭建与重新居中
 
-### 1.1 Cut-on stack
-**What:** words appear complete on their first frame (no fade, no blur), one every 2-3 f, ideally on musical plucks. The
-whole block is one group that keeps creeping (shrinks ~0.3-0.4 % per frame, drifts 0.5-1 px/f).
-**When:** hooks and category lines on calm worlds (soft air, ink on white, poster). The most confident build there is.
-**Numbers:** gap 2-3 f; block scale 1.00 -> 0.96 over 12 f, then creep. When the line must wrap: re-lay out in 3 f (block
-scale -7 % on the first), then line-2 words cut on 50 px below their slot and rise with `cubic-bezier(0.16,0.84,0.30,1)`
-over 14 f (spring `{stiffness: 210, damping: 26}` is equivalent), 2-3 f apart.
+### 1.1 硬切堆叠
+**是什么**：词在自己的第一帧上完整出现（不淡入、不模糊），每 2-3 f 一个，最好踩在音乐的拨弦上。整块是一个持续蠕动的组（每帧缩小约 0.3-0.4 %，漂移 0.5-1 px/f）。
+**何时**：平静世界（柔和空气、白纸墨迹、海报）上的钩子句与类别行。在那里，这是最有底气的搭建。
+**数字**：间隔 2-3 f；整块缩放 1.00 -> 0.96 历时 12 f，随后蠕动。当一行必须换行时：在 3 f 内重新排版（第一行的整块缩放 -7 %），然后第二行的词在各自槽位下方 50 px 处硬切出现，以 `cubic-bezier(0.16,0.84,0.30,1)` 在 14 f 内升起（弹簧 `{stiffness: 210, damping: 26}` 等价），彼此相隔 2-3 f。
 
 ```tsx
 const blockScale = 1 - 0.0035 * Math.min(frame, 40) - 0.0006 * Math.max(0, frame - 40);
@@ -54,19 +35,15 @@ const blockScale = 1 - 0.0035 * Math.min(frame, 40) - 0.0006 * Math.max(0, frame
   <Words text="Your work, handled" arrive="cut" gap={2.5} style={{ fontSize: 92, color: ink }} />
 </div>
 ```
-**Avoid:** per-letter staggers; giving line 1 the same rise as line 2 (line 1 cuts, line 2 rises: that contrast is the move).
+**避免**：逐字母错峰；让第一行走与第二行相同的升起（第一行硬切、第二行升起：这个对比本身就是动作）。
 
-### 1.2 Lead-heavy re-centre (append mode)
-**What:** a centred line grows one word at a time; on the frame a word is appended, the **whole line glides to its new
-centre**: it starts from rest (it was on screen, so no jerk), is half-way by frame 3 and settles on a long tail.
-**When:** any word-by-word build of a centred statement. This curve decides whether captions feel on time and smooth.
-**Numbers:** per-frame fractions of the move: 0, 0.12, 0.35, 0.55, 0.71, 0.82, 0.90, 0.95, 0.98, 1.0 (9 f: a critically
-damped settle, `settle` in the kit; `<Build>` does it). The new word cuts on in its final place relative to the line on the
-same frame. A jump that covers most of the move in one frame reads as the typing jump: never.
-For a swap of the last word: 3-4 f of 3-8 px creep toward the coming move while the old word heats out, then swap.
-Variant **pre-centre**: shift the line to its new centre 3-6 f *before* the word lands (`cubic-bezier(0.33,0.36,0.24,0.94)`
-per step), so the gap is waiting. Holding the last word back ~14 f is the punch.
-Variant **drawer append**: never re-centre; the left edge eases left as the line grows (the line slides open like a drawer).
+### 1.2 前重式重新居中（追加模式）
+**是什么**：一行居中的字逐词生长；在词被追加的那一帧，**整行滑向它的新中心**：从静止出发（它本就在屏上，所以没有猛拉），第 3 帧走过一半，在一条长尾上落定。
+**何时**：任何居中陈述的逐词搭建。这条曲线决定字幕读起来准不准时、顺不顺畅。
+**数字**：逐帧行程份额：0、0.12、0.35、0.55、0.71、0.82、0.90、0.95、0.98、1.0（9 f：一次临界阻尼落定，工具包的 `settle`；`<Build>` 用的就是它）。新词在同一帧上、以它相对整行的最终位置硬切出现。一帧内走完大半行程的跳变读作打字跳变：绝不。
+换掉最后一个词时：旧词发热退场的同时，先做 3-4 f、3-8 px 的蠕动来预示即将到来的移动，然后换。
+变体 **先移位**（pre-centre）：在词落地*之前* 3-6 f 就把整行移到新中心（每步走 `cubic-bezier(0.33,0.36,0.24,0.94)`），让空位等着词。把最后一个词压后约 14 f，那一拳就在这里。
+变体 **抽屉式追加**（drawer）：绝不重新居中；整行变长时左缘缓缓向左移（整行像抽屉一样滑开）。
 
 ```tsx
 // widths from @remotion/layout-utils measureText; starts = frames each word appears
@@ -76,76 +53,64 @@ let x = -widthOf(1) / 2;
 for (let i = 2; i <= shown; i++) x = mix(lead(frame - starts[i - 1]), x, -widthOf(i) / 2);
 <div style={{ transform: `translateX(${x}px)`, whiteSpace: 'pre' }}>{words.slice(0, shown).join(' ')}</div>
 ```
-**Avoid:** springs with overshoot on the line; easing the re-centre symmetrically; laying out the full line invisibly
-(then nothing re-centres, which is what `Words` does; use `<Build>` for the append re-centre).
+**避免**：给整行用带过冲的弹簧；把重新居中做成对称缓动；把整行隐形地排好版（那样就没有任何东西重新居中，`Words` 正是这么做的；追加式重新居中用 `<Build>`）。
 
-### 1.3 Masked rise
-**What:** each word slides up out of a clip mask with a few degrees of tilt settling to 0. The classic premium build.
-**When:** statements on flat grounds, lockup lines, one style in a film. Strong on poster and grid worlds.
-**Numbers:** from 105 % of the line height and 6 deg to 0 over 14 f, `ease.out`, gap 3.5 f compressing.
+### 1.3 遮罩上升
+**是什么**：每个词带着几度倾斜从裁切遮罩里滑升上来，倾斜落回 0。经典的高级搭建。
+**何时**：平坦底面上的陈述、组合字标行；一部影片里的一种风格。在海报与网格世界上很有力。
+**数字**：从行高的 105 %、6 度到 0，历时 14 f，`ease.out`，间隔 3.5 f 逐个压缩。
 
 ```tsx
 <Words text="Ship the whole thing" arrive="rise" gap={3.5} dur={14} style={{ fontSize: 120, fontWeight: 600 }} />
 ```
-**Avoid:** rising every line in the film; leaving the line static after (add a creep).
+**避免**：影片里每一行都升起；之后让整行静止（要加蠕动）。
 
-### 1.4 Staircase settle
-**What:** a line typesets itself: later words start lower on a descending staircase and rise to one baseline while the
-whole line drifts sideways.
-**When:** a claim over a busy montage (the line stays fixed in colour while the pictures cut under it).
-**Numbers:** start offsets 0, 0, 16, 70, 90 px (the last word may also be 1.1x); each rises over 30 f with
-`cubic-bezier(0.2,0.8,0.3,1)`, half done by frame 6; the whole line drifts 150 px left on the same curve over 60 f.
+### 1.4 阶梯落定
+**是什么**：一行字自己完成排版：靠后的词从一段下降阶梯上更低的位置出发，升到同一条基线上，同时整行侧向漂移。
+**何时**：繁忙蒙太奇之上的一句主张（画面在它底下切换，这行字以纯色稳稳压住）。
+**数字**：起始偏移 0、0、16、70、90 px（最后一个词也可以带 1.1x）；每个词以 `cubic-bezier(0.2,0.8,0.3,1)` 用 30 f 升起，第 6 帧走过一半；整行沿同一条曲线在 60 f 内左漂 150 px。
 
 ```tsx
 const dy = [0, 0, 16, 70, 90];
 words.map((w, i) => <span key={i} style={{ display: 'inline-block',
   transform: `translateY(${mix(at(frame, 0, 30, ease.out), dy[i], 0)}px)` }}>{w}&nbsp;</span>)
 ```
-**Avoid:** rotation, per-letter motion, blur. It is about baselines.
+**避免**：旋转、逐字母移动、模糊。这里讲究的全是基线。
 
-### 1.5 Cut inside the text
-**What:** a small line (scale ~0.45) jumps to ~0.97 on one frame as the next word appears, then settles to 1.0 with a
-blur clearing 3 -> 0 px over 6 f, anchored on one end.
-**When:** an opening title of 2-3 words; it reads like an edit, not an animation.
-**Numbers:** first words fade in 2-3 f at scale 0.447; f7-8 blur 1.5 -> 3 px and slide ~60 px; f9 jump to 0.967; f9-15
-settle to 1.0 with blur 3.0, 2.2, 1.6, 1.0, 0.5, 0.2, 0. The new word enters lighter and reaches full ink by +4 f.
+### 1.5 文字内部硬切
+**是什么**：一行小字（缩放约 0.45）在下一个词出现的那一帧跳到约 0.97，然后落定到 1.0，模糊在 6 f 内从 3 -> 0 px 清掉，一端锚定。
+**何时**：2-3 个词的片头标题；它读起来像一次剪辑，不是一段动画。
+**数字**：头几个词在缩放 0.447 下 2-3 f 淡入；f7-8 模糊 1.5 -> 3 px 并滑动约 60 px；f9 跳到 0.967；f9-15 落定到 1.0，模糊依次为 3.0、2.2、1.6、1.0、0.5、0.2、0。新词以较淡的颜色进场，+4 f 内达到全墨。
 
 ---
 
-## 2. Colour as the arrival (born tint and its family)
+## 2. 颜色即入场（诞生色及其家族）
 
-### 2.1 Born tint ("hot arrival")
-**What:** each new word is born in the accent colour (and the first one also oversized and blurred) and cools to the
-line's ink. The eye always knows where to read, with no movement at all.
-**When:** hooks, questions, any build where restraint is the look. One of the type treatments (`type.md` section 8),
-not the default for every film.
-**Numbers:** first word: scale `1 + 1.77 * exp(-f / 4.5)`, blur `10.7 * exp(-f / 4.3)` px (clamp < 0.5 to 0), accent held
-8 f then to ink by f22 with `ease.inOut`. Following words: no scale; cut on with 1 px blur for 2 f; accent for 2 f, then
-to ink over 6 f. The line re-centres (1.2) after each word. Keep the type small (cap 50-75 px).
+### 2.1 诞生色（“热入场”）
+**是什么**：每个新词以强调色诞生（第一个词还放大、带模糊），随后冷却成整行的墨色。眼睛永远知道该读哪里，全程没有任何移动。
+**何时**：钩子句、问句、任何以克制为风格的搭建。它是文字处理手法之一（`type.md` 第 8 节），不是每部影片的默认。
+**数字**：第一个词：缩放 `1 + 1.77 * exp(-f / 4.5)`，模糊 `10.7 * exp(-f / 4.3)` px（小于 0.5 归零），强调色保持 8 f，随后以 `ease.inOut` 在 f22 前转成墨色。后续词：无缩放；带 1 px 模糊硬切出现 2 f；强调色 2 f，再用 6 f 转成墨色。整行在每个词之后重新居中（1.2）。文字保持小号（大写字高 50-75 px）。
 
 ```tsx
 <Words text="Where did that file go?" arrive="cut" gap={6} born={accent} settle={8}
        style={{ fontSize: 74, color: '#222222' }} />
 ```
-`born` and `style.color` must be 6-digit hex (the kit blends hex).
-**Avoid:** combining born tint with a rise and a blur and a scale on every word. Colour is the whole effect.
+`born` 与 `style.color` 必须是 6 位十六进制（工具包按 hex 混色）。
+**避免**：给每个词同时叠加诞生色、升起、模糊与缩放。颜色就是全部效果。
 
-### 2.2 Light-to-ink arrival
-**What:** words arrive slightly enlarged (1.1-1.3x), blurred ~8 px, in a light tint of the accent, and darken to ink.
-**When:** statements on white or pale grounds; softer than 2.1.
-**Numbers:** scale 1.3 -> 1.0 and blur 8 -> 0 over 8 f (`ease.out`), colour light accent -> ink over 10 f; pre-centre the line.
+### 2.2 浅色到墨色的入场
+**是什么**：词以略微放大（1.1-1.3x）、约 8 px 模糊、强调色的浅色调到场，然后加深成墨色。
+**何时**：白色或浅色底面上的陈述；比 2.1 更柔。
+**数字**：缩放 1.3 -> 1.0、模糊 8 -> 0，用 8 f（`ease.out`）；颜色从强调色浅调 -> 墨色用 10 f；整行先移位（pre-centre）。
 
 ```tsx
 <Words text="Built for real teams" arrive="blur" dur={10} gap={6} born={accentLight} settle={10} />
 ```
 
-### 2.3 Ramp print
-**What:** the word cuts on at full size and is "printed" through a colour ramp: a gradient 3x the word's width (transparent,
-lightest tint, mid tones, darkest tone, ink) slides so the word becomes ink **from right to left** in 6-8 f. On the first
-frame only the right ~40 % has any ink.
-**When:** a world where colour enters only as a state (ink on white). Reverse it (ink -> light -> transparent, left to
-right, 5-7 f) as the exit.
-**Numbers:** 8 f, `background-position-x` on an expo-out (`1 - 2^(-6t)`); build the ramp from the brand's colours.
+### 2.3 渐变印制
+**是什么**：词以全尺寸硬切出现，再“印”过一道颜色渐变：一条宽为词宽 3 倍的渐变（透明、最浅色调、中间色调、最深色调、墨色）滑动，让这个词在 6-8 f 内**从右到左**变成墨色。第一帧上只有右侧约 40 % 带墨。
+**何时**：颜色只作为状态进入的世界（白纸墨迹）。把它反过来（墨色 -> 浅色 -> 透明，从左到右，5-7 f）就是退场。
+**数字**：8 f，`background-position-x` 走 expo-out（`1 - 2^(-6t)`）；渐变用品牌的颜色来搭。
 
 ```tsx
 const p = at(frame, s, 8, ease.out);
@@ -153,41 +118,32 @@ const p = at(frame, s, 8, ease.out);
   backgroundSize: '300% 100%', backgroundPositionX: `${mix(p, 0, 100)}%`,
   WebkitBackgroundClip: 'text', color: 'transparent' }}>{word}</span>
 ```
-**Avoid:** scaling, blurring or fading the word as well; sweeping the wrong way (the dark end leads from the right).
+**避免**：同时给词做缩放、模糊或淡化；扫错方向（深色那端从右侧领路）。
 
-### 2.4 Fresh-ink typing colour
-**What:** while text types or streams, the newest characters or words are tinted (accent, or 50 % white) and settle to
-the final colour 2-11 f later, so a moving "fresh zone" travels with the text.
-**Numbers:** each word born accent, turns to ink over 2-3 f, 4-11 f after its last character; in streamed answers the
-newest line is 70 % opacity tinted, the previous 90 %, older 100 %.
+### 2.4 敲字的新墨颜色
+**是什么**：文字敲入或流式输出时，最新的字符或词带着色调（强调色，或 50 % 白），并在 2-11 f 后落定为最终颜色，于是一个移动的“新鲜区”跟着文字走。
+**数字**：每个词以强调色诞生，在其最后一个字符之后 4-11 f、用 2-3 f 转成墨色；流式回答里，最新一行带 70 % 不透明度的色调，前一行 90 %，更早的 100 %。
 
-### 2.5 Tint band and shimmer pass
-**What (tint band):** a soft band of the light accent (one word wide, 40 px soft edges) travels left to right across a
-white headline as its words turn on, fast across the first words (~55 px/f), then **parks on the key word** for ~30 f and
-drains slowly (~5 px/f). The key word glows for a second without any motion.
-**What (shimmer):** a white band ~150 px wide with 60 px soft edges, clipped to the glyphs, sweeps a status line at
-~85 px/f (10-11 f across), rests, and repeats **on the beat** (period = frames per beat; 20 f at 90 BPM).
-**When:** tint band for a key word in a headline; shimmer for "working..." status lines and completed rows.
+### 2.5 着色带与微光扫过
+**是什么**（着色带）：一条浅强调色的柔边带（一个词宽，40 px 软边）随着白色标题的词逐个点亮而从左到右走过，在前几个词上很快（约 55 px/f），然后**停在关键词上**约 30 f，再慢慢排空（约 5 px/f）。关键词发光一秒，全程没有任何移动。
+**是什么**（微光）：一条约 150 px 宽、60 px 软边的白色带，被裁进字形里，以约 85 px/f（10-11 f 扫过整行）扫过一行状态字，停一下，再**踩着节拍**重复（周期 = 每拍帧数；90 BPM 时为 20 f）。
+**何时**：着色带用于标题里的关键词；微光用于“working...”一类的状态行与已完成的行。
 
 ```tsx
 const X = keys(frame, [[0, 520], [3, 740], [7, 990], [12, 1170], [16, 1330], [35, 1360], [47, 1500]], ease.out);
 <span style={{ backgroundImage: `linear-gradient(90deg, #fff ${X - 160}px, ${tint} ${X - 40}px, ${tint} ${X + 40}px, #fff ${X + 160}px)`,
   backgroundAttachment: 'fixed', WebkitBackgroundClip: 'text', color: 'transparent' }}>{line}</span>
 ```
-**Avoid:** a band at constant speed; tinting the whole line; a shimmer that is off the beat or loops endlessly.
+**避免**：恒速的带子；把整行都着色；不踩节拍或无限循环的微光。
 
-### 2.6 Colour wave on a word
-**What:** one word recolours letter by letter from ink to the accent, the wave **decelerating** (letter starts 0, 2, 4, 6,
-8, 11, 15, 19, 23 f), each letter cross-fading over ~4 f, while the line pulls back 1.0 -> 0.83 (expo-out).
-**When:** the payoff word of a tagline.
+### 2.6 一个词上的颜色波
+**是什么**：一个词逐字母从墨色变成强调色，波**减速**（字母起始 0、2、4、6、8、11、15、19、23 f），每个字母在约 4 f 内交叉淡化，同时整行 1.0 -> 0.83 回缩（expo-out）。
+**何时**：标语里点题的那个词。
 
-### 2.7 Colour wake
-**What:** a colour front crosses a still line: ahead of it the ink, inside it the accent, behind it the ink again, except on
-the key word, which keeps the accent. The line never moves; the colour does the arriving.
-**When:** the payoff line, or a long line whose one word must be found. Stronger than a tint band (2.5) on dark grounds.
-**Numbers:** an accent copy of the line on top, clipped by a mask whose soft head (60-80 px) crosses the line in 10 f on
-`ease.out` (fast over the first words); the tail follows ~240 px behind; the key word cuts to the accent as the head passes
-it and stays.
+### 2.7 颜色尾迹
+**是什么**：一道颜色前缘穿过一行静止的字：前缘之前是墨色，前缘之内是强调色，前缘之后又是墨色——唯独关键词保持强调色。整行从不移动；到场由颜色完成。
+**何时**：点题的那一行，或一行需要认出其中一个词的长句。在暗底面上比着色带（2.5）更有力。
+**数字**：整行的一份强调色副本叠在上层，被一道遮罩裁切，遮罩的软头部（60-80 px）以 `ease.out` 在 10 f 内穿过整行（在前几个词上很快）；尾部落后约 240 px；头部经过关键词时，关键词硬切成强调色并保持。
 
 ```tsx
 const head = mix(at(frame, s, 10, ease.out), -80, lineW + 80), tail = head - 240;   // px in the line's box
@@ -198,48 +154,38 @@ const head = mix(at(frame, s, 10, ease.out), -80, lineW + 80), tail = head - 240
     <Line ink={ACCENT} keyInk={ACCENT} /></div>
 </div>
 ```
-**Avoid:** a rainbow or a gradient left on the type; two wakes back to back.
+**避免**：彩虹色或留在文字上的渐变；两个尾迹背靠背出现。
 
-### 2.8 Hopping marker
-**What:** a highlight block hops from word to word, one hop per beat, with no tween; the marked word takes the inverse ink.
-It becomes the film's reading system: the viewer always knows which word is now.
-**Numbers:** the block cuts to the next word's box (padding 0.12 em across, 0.04 em down) in 1 f, on the beat; if the new word
-is wider its width settles in 2 f (90 % on the first); the word under it inverts on the same frame; between hops it does not
-move; 3-6 hops a line; a click per hop.
-**Sells it:** stepped graphics under a smooth camera (`film-grammar.md` section 5).
-**Avoid:** sliding the block (that is the `Marker` wipe); hopping off the beat.
+### 2.8 跳动的标记
+**是什么**：一个高亮块从词跳到词，一拍一跳，没有补间；被标记的词换成反色墨。它成为影片的阅读系统：观众永远知道现在读的是哪个词。
+**数字**：踩着节拍，块在 1 f 内硬切到下一个词的方框（左右内边距 0.12 em，上下 0.04 em）；如果新词更宽，宽度在 2 f 内落定（第一帧 90 %）；它下面的词在同一帧反色；各跳之间纹丝不动；一行 3-6 跳；每跳一声咔哒。
+**卖点**：平滑摄影机之下的步进图形（`film-grammar.md` 第 5 节）。
+**避免**：滑动这个块（那是 `Marker` 的擦除）；跳得不踩节拍。
 
 ---
 
-## 3. Swaps and slots
+## 3. 换词与槽位
 
-### 3.1 Slot roll
-**What:** one slot in a sentence rolls to the next word (old up and out, new up from below) inside a mask.
-**When:** "for X / for Y / for Z" audiences, sources or verbs.
-**Numbers:** `every` 24-30 f, roll 8-12 f `ease.inOut`, blur 10 px at mid-roll. Better: the old word heats (accent tint)
-for 3 f before the roll and the new word arrives warm and cools in 3-4 f; the slot's width snaps to the new word.
+### 3.1 槽位滚动
+**是什么**：句子里一个槽位滚动到下一个词（旧词向上滚出、新词从下方滚入），在遮罩之内进行。
+**何时**：“for X / for Y / for Z” 式的受众、来源或动词。
+**数字**：`every` 24-30 f，滚动 8-12 f 走 `ease.inOut`，滚动中点带 10 px 模糊。更好的做法：旧词在滚动前发热（强调色调）3 f，新词带着余温到场、在 3-4 f 内冷却；槽位宽度硬切对齐到新词。
 
 ```tsx
 <span>Made for <Swap items={['designers', 'studios', 'founders']} start={20} every={28} dur={10} /></span>
 ```
 
-### 3.2 Hinge drum
-**What:** words flip up about their **baseline** (`rotateX` ~70 -> 0) while rising and going grey -> ink; the exit tips
-back, rises 15-25 px and flattens while heating. For one frame old and new overlap like a drum.
-**Numbers:** arrival 10 f expo-out, `transform-origin: 50% 100%`, perspective 800 px, translateY 40 -> 0, colour #7E7E7E
--> ink. Exit 9-11 f; alternate two exit tints on successive swaps so repeats do not feel identical. A picture slot beside
-the word can drum vertically at the same time (old content accelerates up 12, 18, 27, 48, 110 px/f and is cut at peak;
-new content enters at ~50 px/f and brakes over 12 f; the tile itself never moves).
+### 3.2 铰链鼓转
+**是什么**：词绕自己的**基线**向上翻转（`rotateX` 约 70 -> 0），同时上升、从灰色转成墨色；退场时向后翻倒、上升 15-25 px 并摊平，同时发热。有一帧，旧词与新词像鼓面一样叠在一起。
+**数字**：到场 10 f expo-out，`transform-origin: 50% 100%`，透视 800 px，translateY 40 -> 0，颜色 #7E7E7E -> 墨色。退场 9-11 f；连续的换词交替使用两种退场色调，让重复不至于一模一样。词旁边的图片槽位可以同时竖向鼓转（旧内容以 12、18、27、48、110 px/f 加速上升、在峰值处被切掉；新内容以约 50 px/f 进场、在 12 f 内刹车；瓦片本身从不移动）。
 
 ```tsx
 <Words text="Invoices" arrive="flip" dur={10} born="#7E7E7E" settle={8} style={{ color: '#000000' }} />
 ```
 
-### 3.3 Accelerating example cycle
-**What:** inside an input field, example strings **hard-swap with no transition** on an accelerating schedule; the
-acceleration is the message ("it takes any request"). Slip the tagline in as one of the fast ones.
-**Numbers:** durations 7, 7, 7, 7, 7, 5, 5, 5, 3, 3, 3, 3, 3, 3, 4 f (~3.2 s); the first placeholder blurs in 6 -> 0 px
-over 3 f; a 5-8 ms tick per swap; the whole group scales 1.00 -> 1.15 on an ease-in meanwhile.
+### 3.3 加速的示例轮换
+**是什么**：输入框里的示例字符串按一条加速时间表**硬切替换、不带任何过渡**；加速本身就是讯息（“什么请求都能接”）。把标语混进最快的那几个里。
+**数字**：各段时长 7、7、7、7、7、5、5、5、3、3、3、3、3、3、4 f（约 3.2 s）；第一个占位符在 3 f 内从 6 -> 0 px 模糊进场；每次替换配一声 5-8 ms 的滴答；与此同时整个组以 ease-in 从 1.00 缩放到 1.15。
 
 ```tsx
 const durs = [7, 7, 7, 7, 7, 5, 5, 5, 3, 3, 3, 3, 3, 3, 4];
@@ -247,23 +193,18 @@ let t = frame - start, i = 0;
 while (i < durs.length - 1 && t >= durs[i]) t -= durs[i++];
 <span>{examples[i]}</span>
 ```
-**Avoid:** rolling or crossfading between examples (kills the acceleration); typing every example.
+**避免**：示例之间滚动或交叉淡化（会杀掉加速感）；把每个示例都敲出来。
 
-### 3.4 Glyph substitution
-**What:** a transition of *meaning* in place: a band of rolling digits turns, slot by slot, into the glyphs of the next
-idea; or one line's glyph slots reroll into random glyphs (some taller, some bolder, some blank) for 6-8 f and resolve into the
-next line, first in a light "generating" tint with 2-3 letters missing (2 f), complete (2 f), then ink.
-**When:** turning one idea into the next without moving the camera.
-**Avoid:** blur or opacity between glyphs; `Math.random()` (use the kit's `rand(seed)`).
+### 3.4 字形替换
+**是什么**：原地发生的*意义*转场：一排滚动的数字逐槽变成下一个想法的字形；或一行的字形槽重掷成随机字形（有的更高、有的更重、有的空白），持续 6-8 f，再解析成下一行——先是浅色的“生成中”色调、缺 2-3 个字母（2 f），补全（2 f），然后变墨色。
+**何时**：不移动摄影机，就把一个想法变成下一个。
+**避免**：字形之间的模糊或不透明度过渡；`Math.random()`（用工具包的 `rand(seed)`）。
 
-### 3.5 Last-word swap
-**What:** the line holds; only its last word is replaced, by a hard cut on the beat, two to four times. The prefix never
-moves, and the last word carries the meaning ("Your week, planned / sorted / shared").
-**Numbers:** each word holds 14-24 f; the swap is one frame: the old word cuts out, the new one cuts on born in the accent and
-cooling to ink over 6 f; the line is left-aligned on its prefix so nothing re-centres; a light tick per swap; the whole line
-creeps 0.5 % a beat. Hold the last swap back 6-10 f longer: that is the punch.
-**Sells it:** the fixed prefix. Any move in it turns a swap into a new line.
-**Avoid:** rolling or fading the word (that is the slot roll, 3.1); more than four swaps.
+### 3.5 末词替换
+**是什么**：整行驻留；只有它的最后一个词被替换，踩着节拍硬切，两到四次。前缀从不移动，意义全由最后一个词承载（“Your week, planned / sorted / shared”）。
+**数字**：每个词驻留 14-24 f；替换只占一帧：旧词切掉，新词切上、以强调色诞生并在 6 f 内冷却成墨色；整行按前缀左对齐，因此什么都不会重新居中；每次替换配一声轻滴答；整行每拍蠕动 0.5 %。把最后一次替换多压后 6-10 f：那一拳就在这里。
+**卖点**：纹丝不动的前缀。前缀里任何移动都会把一次替换变成新的一行。
+**避免**：滚动或淡化这个词（那是槽位滚动，3.1）；超过四次替换。
 
 ```tsx
 const words = ['planned', 'sorted', 'shared'], times = [0, 20, 44];
@@ -272,49 +213,34 @@ const i = Math.max(0, times.filter((t) => frame >= t).length - 1);
   Your week, <Words key={i} text={words[i]} start={times[i]} arrive="cut" born={ACCENT} settle={6} style={{ color: INK }} /></div>
 ```
 
-### 3.6 Style cycle
-**What:** once in a film, one word arrives through three or four type styles in a row (a pixel face, a serif, a mono, then
-the film's display face), 1-2 f each, and lands on the display face. It says "any style" or "it renders anything" in 6 f.
-**Numbers:** 1-2 f per style, hard cuts, every style matched to the same cap height and baseline so the word does not jump;
-the last style holds and creeps; a tick on each step. The kit's `fonts` give the serif and the mono; a pixel face must be
-licensed and listed in `CREDITS.md`.
-**Avoid:** more than once a film; using it when the product's claim is not about style (an image, type or design tool);
-styles whose widths differ so much that the word lurches.
+### 3.6 风格轮换
+**是什么**：一部影片一次，一个词接连穿过三种或四种字体风格（一款像素字体、一款衬线、一款等宽，然后是影片的展示字体），每种 1-2 f，最后落在展示字体上。它用 6 f 说完“什么风格都行”或“什么都能渲染”。
+**数字**：每种风格 1-2 f，硬切，每种风格都对齐同一个大写字高与基线，让词不跳动；最后一种风格驻留并蠕动；每一步一声滴答。工具包的 `fonts` 提供衬线与等宽；像素字体必须取得授权并列入 `CREDITS.md`。
+**避免**：一部影片用超过一次；产品的主张与风格无关时使用（它属于图片、文字或设计工具）；各风格宽度差得太多、词会踉跄的组合。
 
 ---
 
-## 4. Typing
+## 4. 敲字
 
-### 4.1 Realistic cadence
-**What:** a human types: about one character every 2 f, faster inside words, stalls of 2-4 f on a few characters,
-longer pauses after commas, never a constant rate, and never a jump: every character of the line is typed, to the end. The caret blinks on **its own clock** (10-15 f on, 10-15 f off),
-independent of typing, and is solid while typing.
-**When:** every input field, prompt and composer.
-**Numbers:** 15-18 chars/s for a person (the kit's default `cps` is 17, about 15 with its seeded hesitations and pauses
-on spaces and punctuation); a machine's output streams (4.2), it is not typed.
+### 4.1 真实节奏
+**是什么**：人在敲字：约每 2 f 一个字符，词内更快，个别字符上停顿 2-4 f，逗号后停得更久，速率绝不稳定，也绝不跳变：整行的每个字符都要敲出来，敲到最后。光标按**自己的时钟**闪烁（亮 10-15 f、灭 10-15 f），与敲字无关，敲字期间实心。
+**何时**：一切输入框、提示框与撰写框。
+**数字**：人敲 15-18 字符/秒（工具包默认 `cps` 为 17，加上它在空格与标点上的种子化迟疑与停顿后约 15）；机器的输出是流式的（4.2），不是敲出来的。
 
 ```tsx
 <InputBar t={theme} text="Draft the launch email for Friday" start={12} sendAt={80} />
 <Typing text="npm create app@latest" start={6} caretColor={accent} />
 ```
-Upgrades: **delete and retype** (placeholder deleted one char per frame with one multi-char skip, a 1 f beat, then the real
-value typed unevenly, 1 char per 1-3 f); **soft newest characters** (the newest 2 chars at
-3 px blur / 60 %, the third at 1.5 px / 85 %: text condenses onto glass); **born colour** per word (2.4).
-**Avoid:** `burst` (the rest of a line landing at once reads as a glitch); speeding up the last words. When the line is
-too long for its beat, start with a prefix already typed (4.3) or shorten the line; let the camera follow the caret so
-the typing is worth watching (see `camera.md`).
+升级玩法：**删除重敲**（占位符逐帧删一个字符、其中一次跳过多个字符，停 1 f，然后把真实值不均匀地敲出来，每 1-3 f 一个字符）；**最新字符发虚**（最新 2 个字符 3 px 模糊 / 60 %，第 3 个 1.5 px / 85 %：文字像凝在玻璃上）；逐词的**诞生色**（2.4）。
+**避免**：`burst`（一行剩余部分一次性落定，读起来像故障）；把最后几个词加速。一行对它的节拍来说太长时，先带一段已敲好的前缀（4.3）或缩短整行；让摄影机跟着光标走，敲字才值得看（见 `camera.md`）。
 
-### 4.2 Streaming answers
-**What:** an AI answer appears faster than typing: one block (header, sentence, row) per frame top-down, each block
-0.5 -> 1 opacity in 2 f; or text revealed behind a soft left-to-right wipe whose leading ~80 px edge is blurred and faded;
-list rows: icon cuts on first, then text streams ~4-5 chars/f, characters cut on; the closing question slows to 1-2
-chars/f with stalls.
-**When:** chat answers, generated documents. Fast enough to read as machine speed, slow enough to see structure.
+### 4.2 流式回答
+**是什么**：AI 回答的出现比敲字更快：自上而下每帧一个块（标题、句子、行），每个块在 2 f 内不透明度 0.5 -> 1；或文字藏在一道柔和的从左到右擦除后面显现，擦除前缘约 80 px 发虚且淡化；列表行：图标先硬切出现，随后文字流式出现，约 4-5 字符/帧，字符以硬切出现；收尾的问句放慢到 1-2 字符/帧，带停顿。
+**何时**：聊天回答、生成的文档。快到读得出机器速度，慢到看得出结构。
 
-### 4.3 A prefix already typed
-**What:** when time is short, the field opens with the first part of the line already there (caret after it) and only
-the rest is typed, at the normal pace, to the end.
-**Numbers:** keep 8-20 typed characters; the prefix is on screen from the first frame of the shot, never landing later.
+### 4.3 已敲好的前缀
+**是什么**：时间不够时，输入框打开时行的前半段已经在那里（光标跟在后面），只敲剩下的部分，按正常节奏敲到最后。
+**数字**：保留 8-20 个已敲出的字符；前缀从镜头的第一帧就在屏上，绝不在之后才落位。
 
 ```tsx
 const PREFIX = 'Draft the launch email ', REST = 'for Friday';
@@ -323,56 +249,43 @@ const PREFIX = 'Draft the launch email ', REST = 'for Friday';
 
 ---
 
-## 5. Decode, counters and numbers
+## 5. 解码、计数器与数字
 
-### 5.1 Cipher settle
-**What:** a short string first appears as a rule-based cipher of itself (each letter shifted +3 in the alphabet; spaces and
-punctuation kept) and locks letter by letter into the real word; unlocked letters are tinted (60 % ink or the accent). On
-exit it re-encodes in 6 f. Mono labels use the noisier variant: random [A-Z0-9] per slot changing every 2 f, one slot
-locking every ~3 f, left to right.
-**When:** product names, short claims, labels, the URL on the end card. The rule (encryption) can carry meaning.
-**Numbers:** lock_i = start + 2 + floor(i x 0.8) (about one character per frame for short words).
+### 5.1 密码落定
+**是什么**：一个短字符串先以按规则加密的自身形态出现（每个字母在字母表里移位 +3；空格与标点保留），再逐字母锁定成真正的词；未锁定的字母带着色调（60 % 墨色或强调色）。退场时在 6 f 内重新加密。等宽标签用更吵的变体：每个槽位随机 [A-Z0-9]、每 2 f 一换，每约 3 f 自左向右锁定一个槽位。
+**何时**：产品名、短主张、标签、片尾卡上的 URL。这条规则（加密）本身可以承载意义。
+**数字**：lock_i = start + 2 + floor(i x 0.8)（短词约每帧一个字符）。
 
 ```tsx
 <Scramble text="acme.dev" start={10} per={1.2} flicker={6} glyphs="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
           style={{ fontFamily: fonts.mono, fontSize: 36 }} />
 ```
-The kit's `Scramble` locks left to right from random glyphs; a shifted-cipher mode is a kit gap.
+工具包的 `Scramble` 从随机字形自左向右锁定；移位密码模式是工具包的一个缺口。
 
-### 5.2 Random-order reveal (no glyphs)
-**What:** the letters of a status line appear in shuffled order, ~2 per frame, accelerating, each 0 -> 0.5 -> 1 opacity
-over 2 f; no substitute glyphs, no motion; trailing dots last. 30 characters in ~16 f.
-**When:** "working..." status lines. Cleaner than any matrix effect.
+### 5.2 乱序显现（不用替身字形）
+**是什么**：一行状态字的字母按打乱的顺序出现，约每帧 2 个、逐渐加速，每个在 2 f 内不透明度 0 -> 0.5 -> 1；没有替身字形，没有移动；结尾的省略号最后出现。30 个字符约 16 f。
+**何时**：“working...”一类的状态行。比任何矩阵特效都干净。
 
-### 5.3 Viewfinder scramble
-**What:** inside L-shaped corner brackets, all glyphs change every 3 f through 6 states; exactly **one** glyph per state in
-the accent with a 14 px glow; resolved letters lock left to right from state 4; glyphs carry a soft 16 px glow that
-disappears on the frame the word resolves (crisp = done). Meanwhile the group zooms 1.44 -> 1.0 over 15 f, expo-out.
+### 5.3 取景器乱码
+**是什么**：在 L 形角括号之内，所有字形每 3 f 一变、共 6 个状态；每个状态恰好**一个**字形是强调色并带 14 px 辉光；已解析的字母从第 4 个状态起自左向右锁定；字形带一道柔和的 16 px 辉光，在词解析完成的那一帧消失（变清晰 = 完成）。与此同时整个组在 15 f 内从 1.44 推近到 1.0，expo-out。
 
-### 5.4 Counters
-- **Rolling odometer** (mechanical, each digit a reel): budgets, limits, prices. Digits stay sharp: no speed blur, no
-  smear, no pixelated digits (`<Odometer>` draws sharp reels; its `blur` prop, default 0, exists for old films only).
-  Lock the leftmost column first; ~30 f total, slow enough that the digits can be followed.
+### 5.4 计数器
+- **滚动里程表**（机械式，每位数字一个滚轮）：预算、额度、价格。数字保持清晰：没有速度模糊、没有拖影、没有像素化的数字（`<Odometer>` 画出清晰的滚轮；它的 `blur` 属性默认 0，只为老影片而存在）。先锁定最左列；总共约 30 f，慢到数字能被跟上。
 
 ```tsx
 <Odometer value={1500} from={0} start={10} dur={30} prefix="$" style={{ fontSize: 64, fontWeight: 600 }} />
 ```
-- **Cut counter** (real data): the value changes **by cuts**, never rolls, growing ~x1.08-1.12 per frame with irregular
-  steps, and lands with one final jump (e.g. 2,000 -> 3,412). Percentages step 1-2 per 1-2 f irregularly. Irregularity is
-  what makes it read as real. A light tick per change at -26 dB.
-- **Percent ticks** in diagrams: a few % per frame in mono.
-**Avoid:** odometers for everything; constant-rate counters; round numbers (use 3,412, not 3,000).
+- **硬切计数器**（真实数据）：数值**靠硬切**变化，绝不滚动，每帧约按 1.08-1.12 倍增长、步长不规则，并以最后一次跳变收尾（例如 2,000 -> 3,412）。百分比每 1-2 f 不规则地走 1-2 步。不规则正是它读起来真实的原因。每次变化配一声 -26 dB 的轻滴答。
+- 图表里的**百分比步进**：每帧走几个百分点，用等宽字体。
+**避免**：什么都用里程表；恒速计数器；整数（用 3,412，不用 3,000）。
 
 ---
 
-## 6. Type on surfaces
+## 6. 表面上的文字
 
-### 6.1 Floor sentence
-**What:** a frontal card tilts back into a floor and the words are **printed on it**: they are children of the plane, so
-they foreshorten with it. Each new word is larger (x1.4) and sits on a larger slab: the layout performs the sentence.
-**Numbers:** words fade on in place over 5 f starting at 25 % ink tinted toward the ground; the plane tilts `rotateX 0 -> 52`,
-`rotateZ 0 -> -22` over 12 f with `ease.soft`, then keeps drifting ~2 px/f and scaling 1 -> 1.15 over 70 f. Replace an old
-word by cross-dissolving the new word into the same slot (6 f).
+### 6.1 地板句
+**是什么**：一张正对镜头的卡片向后倾倒、躺进一块地板，词被**印在上面**：它们是平面的子元素，因此随平面一起透视缩短。每个新词更大（x1.4），坐在更大的石板上：排版本身在演出这句话。
+**数字**：词在原地 5 f 内淡入进场，从 25 % 墨色开始、色调向地面靠拢；平面以 `ease.soft` 在 12 f 内倾斜 `rotateX 0 -> 52`、`rotateZ 0 -> -22`，随后继续以约 2 px/f 漂移、在 70 f 内从 1 缩放到 1.15。旧词的替换，是把新词交叉溶接进同一个槽位（6 f）。
 
 ```tsx
 <Camera keys={[{ f: 0 }, { f: 15 }, { f: 27, rx: 52, rz: -22, curve: ease.soft }, { f: 100, rx: 52, rz: -22, zoom: 1.15 }]}>
@@ -380,164 +293,115 @@ word by cross-dissolving the new word into the same slot (6 f).
 </Camera>
 ```
 
-### 6.2 Words on an object's faces
-**What:** a question printed on the faces of a 3D bar, split so words sit near the face corners or wrap across an edge
-(readable only from the corner). Same prop, three framings (wide, low pillar, macro) for three questions.
-**Kit:** `Box` with `frontContent` / `topContent` / `sideContent` inside a `Camera`.
+### 6.2 物件面上的词
+**是什么**：一个问题印在一根 3D 长条的各个面上，拆分安排让词靠近面的角、或跨过一条棱（只有从那个角看才读得清）。同一个道具，三种取景（宽幅、矮柱、微距），配三个问题。
+**工具包**：`Camera` 之内放带 `frontContent` / `topContent` / `sideContent` 的 `Box`。
 
 ```tsx
 <Box w={900} d={160} h={160} color="#F2F2F2" front={shade(accent, 0.35)}
      frontContent={<div style={{ fontSize: 88, color: ground }}>Where is it stored?</div>} />
 ```
 
-### 6.3 Selection-box caption
-**What:** a caption sits inside a 1 px rectangle with four square handles; each new word cuts on and the box **snaps to the
-new width in one frame** (no tween). The snap makes it a tool, not an animation. Corner markers (four 25 px squares
-~40 px outside the ink box) may arrive doubled and contract in 2-3 f, drift outward 1 px per 2 f, and stretch into bars
-in the last 2-3 f of the shot.
+### 6.3 选择框说明
+**是什么**：说明文字坐在一个带四个方形手柄的 1 px 矩形里；每个新词硬切出现，方框**在一帧内吸附到新宽度**（无补间）。这个吸附让它成为一件工具，而不是一段动画。角标（墨色方框外约 40 px 处的四个 25 px 方块）可以成对到场、在 2-3 f 内收拢，每 2 f 向外漂 1 px，并在镜头最后 2-3 f 拉伸成长条。
 
 ---
 
-## 7. Type as material
+## 7. 作为材质的文字
 
-### 7.1 Letters as windows
-**What:** a dark line slides in, grows 1.00 -> 1.05 (ease-in), steps 1.12x on a cut, then **on one frame** its letters become
-windows onto the hero picture (picture fixed to the frame, letters as the mask). Two frames later add one row above and
-one below at 1.5x, cropped by the frame edges, filled with the same picture.
+### 7.1 字母当窗口
+**是什么**：一行深色字滑入，从 1.00 长到 1.05（ease-in），在一次剪辑上步进到 1.12x，然后**在一帧之内**它的字母变成通向主角图片的窗口（图片固定于画幅，字母作遮罩）。两帧之后，上方与下方各加一行 1.5x 的字，被画幅边缘裁切，填同一张图片。
 
 ```tsx
 <div style={{ fontSize: 310, fontWeight: 700, color: 'transparent', WebkitBackgroundClip: 'text',
   backgroundImage: `url(${staticFile('hero.jpg')})`, backgroundSize: '1920px 1080px',
   backgroundPosition: `${-left}px ${-top}px` }}>Launch day</div>
 ```
-**Avoid:** a wipe or fade into the fill; it happens on one frame, on a hit.
+**避免**：用擦除或淡化进入填充；它发生在一帧之内、踩在一记 hit 上。
 
-### 7.2 Text on torn layers
-**What:** in a montage where each picture tears in over the last, **each layer carries its own copy of the text block**,
-growing layer by layer; the torn edge passes *through* the words, so half a word belongs to the old layer and half to
-the new.
+### 7.2 撕裂层上的文字
+**是什么**：在每张图片撕开盖过前一张的蒙太奇里，**每层各带文字块自己的副本**，随层逐层生长；撕开的边缘*穿过*词的中间，半个词属于旧层，半个词属于新层。
 
-### 7.3 Type behind the subject
-**What:** a word sits in front of a subject until the moment a mask is "applied"; from that frame it is between the
-backdrop and the cut-out. The layer-order change *is* the feature demo (selection, cut-out, segmentation). Needs a
-cut-out PNG of the subject over the full picture.
+### 7.3 藏在主体背后的文字
+**是什么**：一个词坐在主体前面，直到遮罩被“应用”的那一刻；从那一帧起，它跑到背景与抠像之间。图层顺序的这一变化*就是*功能演示（选择、抠像、分割）。需要一张主体在全图上的抠像 PNG。
 
-### 7.4 Type hides the swap
-**What:** a giant word rises in front of the product (cap ~65 % of frame height, cropped by the right edge, glyph top 810,
-650, 486, 387, 346, 305, 276 px over 12 f, drifting left 220 px); while it covers the product, swap the product's variant.
-The next cut arrives before the full word is ever seen: anticipation through cropping.
+### 7.4 文字掩护替换
+**是什么**：一个巨词在产品前面升起（大写字高约为画幅高度的 65 %，被右缘裁切，字形顶部在 12 f 内依次为 810、650、486、387、346、305、276 px，同时左漂 220 px）；趁它盖住产品，换掉产品的型号变体。下一次剪辑在完整的词被看清之前就到来：靠裁切制造期待。
 
-### 7.5 One gradient through a line
-**What:** a single multi-stop gradient clipped to all glyphs of a line (`background-clip: text`) on a plain ground, with
-only a slow push. It reads as the film's imagery printed into the type. Once in a film.
+### 7.5 一条穿过整行的渐变
+**是什么**：一道多色标渐变被裁进一行的所有字形里（`background-clip: text`），放在平坦底面上，只配一次缓慢推近。它读作影片的意象被印进文字。一部影片一次。
 
-### 7.6 Letterpress speckle
-**What:** a fixed-seed mask of pinholes and specks (2-6 px, 5-12 % of the ink) and slightly rough edges on a serif. Makes
-type feel printed. Fixed per word (it must not boil).
+### 7.6 凸版斑点
+**是什么**：衬线字体上一张固定种子的针孔与斑点遮罩（2-6 px，占墨的 5-12 %），外加略微粗糙的边缘。让文字有印刷感。每个词固定不变（绝不能沸腾）。
 
 ---
 
-## 8. Giant words
+## 8. 巨词
 
-### 8.1 Marquee pair
-**What:** two giant words (cap ~150 px, often more), one top-right and one bottom-left, both partly outside the frame;
-the whole type field pans left continuously (~15-20 px/f); a new verb enters from the right as the old leaves left, and
-UI (chips, an input, a chart) lives in the gaps between the words.
-**When:** a run of 3 short features, one verb pair each.
+### 8.1 跑马灯对
+**是什么**：两个巨词（大写字高约 150 px，往往更大），一个在右上、一个在左下，都有一部分在画幅之外；整个文字场持续向左平移（约 15-20 px/f）；旧动词从左边离开时，新动词从右边进场，UI（芯片、输入框、图表）住在词与词之间的空隙里。
+**何时**：连续三个短功能，各配一对动词。
 
-### 8.2 Giant type pan
-**What:** a tagline at cap ~575 px (font ~820 px) overflowing the frame; the camera pans 140 px/f decaying to 16 px/f
-(expo-out) with ~60 px horizontal motion blur at the start, the text plane yawing ~2 deg and breathing 6 % in scale.
+### 8.2 巨字横摇
+**是什么**：一条大写字高约 575 px（字号约 820 px）的标语溢出画幅；摄影机以 140 px/f 平移、衰减到 16 px/f（expo-out），开头带约 60 px 的水平运动模糊，文字平面偏航约 2 度、缩放呼吸 6 %。
 
-### 8.3 Giant word as a camera reveal
-**What:** a giant word enters from a corner while the camera pans; as a picture blooms in behind it, the fill flips
-black -> white with a horizontal gradient sweep (white edge crossing the letters over 6 f) so it stays legible on both
-grounds. Three things at once, no cut.
+### 8.3 巨词作为镜头揭示
+**是什么**：一个巨词从角落进来，同时摄影机横摇；一张图片在它背后绽放时，字的填充随一道水平渐变扫过从黑翻成白（白色边缘在 6 f 内穿过字母），因而在两种底面上都读得清。三件事同时发生，没有剪辑。
 
-### 8.4 Size steps are cuts
-**What:** a word changes size by cutting (big for 6 f, then 0.66x for 4 f, then off), or a punch-in on the word only
-(x1.30, then x1.15) while the picture keeps its framing: type scale used as a camera move.
+### 8.4 尺寸步进就是剪辑
+**是什么**：一个词靠剪辑改变尺寸（大字 6 f，然后 0.66x 用 4 f，然后切走），或只对词推近（x1.30，再 x1.15）而画面保持取景：把文字字号当作摄影机运动来用。
 
-### 8.5 Scale-jump cut
-**What:** the same words at two scales with nothing between: giant and cropped by the frame, then a hard cut to the same
-words small and whole, with the rest of the line. The size change is the event.
-**Numbers:** giant for 15-20 f, cap at 55-60 % of the frame height, cropped on the first letter, drifting 4-8 px/f; cut on
-the beat to the same words at a cap of 3-5 % of the frame height (never under 34 px), centred; the continuation cuts on
-beside them 4-6 f later. A kick on the cut, nothing on the small frame.
-**Avoid:** a zoom between the two scales (that is a camera move, and slow); changing the words across the cut.
+### 8.5 缩放跳切
+**是什么**：同样的词以两种尺寸出现、中间什么都不隔：巨大且被画幅裁切，然后硬切到同样的词、小而完整、带上整行的其余部分。尺寸变化本身就是事件。
+**数字**：巨词 15-20 f，大写字高为画幅高度的 55-60 %，从第一个字母处被裁切，漂移 4-8 px/f；踩着节拍硬切到同样的词、大写字高为画幅高度的 3-5 %（绝不低于 34 px）、居中；整行的其余部分在 4-6 f 后在旁边硬切出现。剪辑上配一记底鼓，小字那一帧什么都不加。
+**避免**：两种尺寸之间做变焦（那是摄影机运动，而且慢）；在剪辑两侧换词。
 
 ---
 
-## 9. Words, objects and seams
+## 9. 词、物件与接缝
 
-### 9.1 Object born between words
-A two-word line; the second word cuts on and the pair re-centres (the 1.2 settle); at +10 f a small circle (d 16 px) appears in
-the gap and grows on an accelerating curve (16 -> 107 px over 13 f) **pushing the words apart** (gap x4). Then cut 5x onto
-the circle (see `turns.md`).
+### 9.1 物件诞生在词与词之间
+一行两个词；第二个词硬切出现，两者一起重新居中（1.2 的落定）；+10 f 处一个小圆（直径 16 px）出现在空隙里，沿加速曲线长大（13 f 内 16 -> 107 px），**把两个词推开**（间距 x4）。然后切到圆上、推近 5x（见 `turns.md`）。
 
-### 9.2 Words pushed by an object
-Giant lines cut on word by word *behind* a growing circle or window; as it grows (+8 % radius), the line above moves up
-and the line below moves into contact. Letters never scale on their own; only lines move.
+### 9.2 被物件推开的词
+巨行在一个长大的圆或窗口*背后*逐词硬切出现；随着它长大（半径 +8 %），上面的行向上移，下面的行移到与它相贴。字母绝不自己缩放；移动的只有整行。
 
-### 9.3 Carried word
-The last word of shot A, still fading in (~60 %), is the first word of shot B on a new ground. In B it grows 1.0 -> 1.43 over
-20 f (`cubic-bezier(0.23,0.85,1,1.02)`) and its fill sweeps to the accent over 15 f. Its neighbour words stay sharp: depth
-of field never blurs words.
+### 9.3 跨剪辑带走的词
+镜头 A 的最后一个词还在淡入（约 60 %），就成了镜头 B 在新底面上的第一个词。在 B 里，它在 20 f 内从 1.0 长到 1.43（`cubic-bezier(0.23,0.85,1,1.02)`），填充在 15 f 内扫成强调色。它相邻的词保持清晰：景深从不模糊文字。
 
-### 9.4 Letter erosion swap
-The old word erodes from its end, one letter per 1-2 f, each smearing 8-12 px horizontally as it fades in 2 f; overlapping
-it by ~5 f, the new word's letters rise 45 px with vertical motion blur, 0 -> 1 in 3 f, settling in 8 f
-(`cubic-bezier(0.15,0.64,0.27,0.97)`), 2-3 f stagger.
+### 9.4 字母侵蚀替换
+旧词从它的末端开始侵蚀，每 1-2 f 一个字母，每个字母在 2 f 内淡出的同时横向拖糊 8-12 px；新词的字母与它重叠约 5 f，带竖向运动模糊上升 45 px，3 f 内 0 -> 1，8 f 内落定（`cubic-bezier(0.15,0.64,0.27,0.97)`），错峰 2-3 f。
 
-### 9.5 Collapse to icon
-The caption heats out over 4 f, its group scales X 1 -> 0.02 about its centre (frames 2-4); on frame 4 it is two 8 px
-dots; the dots are the end points of the icon of the action it names, which draws on with `stroke-dashoffset` over 8 f;
-a rounded tile unfolds behind it from a 12 px line (scaleY 0.04 -> 1, expo-out, frames 6-18). The tile becomes the next
-shot's container.
+### 9.5 坍缩成图标
+说明字在 4 f 内发热退场，它的组绕中心把 X 从 1 缩到 0.02（第 2-4 帧）；第 4 帧它是两粒 8 px 的点；这两粒点是它所指的那个动作的图标的两个端点，图标用 `stroke-dashoffset` 在 8 f 内画出；一枚圆角瓦片从一条 12 px 的线在它背后展开（scaleY 0.04 -> 1，expo-out，第 6-18 帧）。瓦片成为下一个镜头的容器。
 
-### 9.6 Word becomes picture
-See `turns.md`: outer words keep slot and direction across a cut; the middle word is replaced by a photo card at 1.8x
-that shrinks to rest in ~5 f.
+### 9.6 词变成图片
+见 `turns.md`：跨剪辑时，外侧的词保持槽位与方向；中间的词被一张 1.8x 的照片卡替换，照片卡在约 5 f 内缩到静止。
 
-### 9.7 Picture inside the sentence
-**What:** two words part to open a slot in the line; a photo, a mark or a small UI card cuts into it and reads as a word;
-then the slot grows and the picture becomes the next shot.
-**Numbers:** the gap opens to ~110 x 60 px (about one cap height tall) as the words move apart from rest over 8 f (`settle`, half-life
-3 f); the picture cuts on in the slot at full size in 1 f and holds 10-20 f while the line is read; then the slot
-grows 1.6x in 5 f on `ease.in` and hard-cuts to the same picture full frame, already pushing in; the words leave on the cut.
-`<Build>` holds a node in a slot (`{ slot, node }`), so the line re-centres around it.
-**Sells it:** the picture sits in the line at type height, between the words, not above them.
-**Avoid:** a picture floating over the line; a slot rounder than the world's radius.
+### 9.7 句子里的图片
+**是什么**：两个词分开，在行内让出一个槽位；一张照片、一枚标志或一张小 UI 卡硬切进来，读作一个词；然后槽位长大，图片成为下一个镜头。
+**数字**：空隙张开到约 110 x 60 px（约一个大写字高），两词从静止出发在 8 f 内分开（`settle`，半衰期 3 f）；图片在槽位内以全尺寸 1 f 硬切出现，驻留 10-20 f 供人读完这一行；然后槽位以 `ease.in` 在 5 f 内长到 1.6x，硬切到同一张图片的全幅画面，且已开始推近；词在剪辑上离开。`<Build>` 能把一个节点放进槽位（`{ slot, node }`），整行便围绕它重新居中。
+**卖点**：图片坐在行内、与文字同高、在词与词之间，而不是悬在它们上方。
+**避免**：图片悬浮在行上方；槽位的圆角超过这个世界规定的圆角半径。
 
-### 9.8 Flanking words
-**What:** two words sit at the left and right edges of a central picture or object, as if holding it, and slide into place
-from behind the edge they touch.
-**Numbers:** each word slides out from behind the object, masked by its edge, 60-90 px over 10-12 f (`ease.out`, no
-overshoot), its letter-spacing fixed; the second word 2-3 f after the first; the object pushes 1.00 -> 1.04 meanwhile.
-**Sells it:** the words take their shape from what stands between them.
+### 9.8 两侧夹持的词
+**是什么**：两个词坐在中央图片或物件的左右边缘上，像把它夹住，并从它们所贴的那条边缘背后滑进位置。
+**数字**：每个词从物件背后滑出、被它的边缘遮罩，10-12 f 内走 60-90 px（`ease.out`，不过冲），字距固定；第二个词比第一个晚 2-3 f；与此同时物件从 1.00 推到 1.04。
+**卖点**：这两个词的形态由立在它们中间的东西给出。
 
 ---
 
-## 10. Lockup type
+## 10. 组合字标的文字
 
-How the mark is born is chosen from the lockup menu (`film-grammar.md` lockups); these are the type recipes for it. The
-soft scan is last on purpose: it finishes a wordmark beside a mark, it does not give birth to one.
+标识如何诞生，要从组合字标菜单（`film-grammar.md` 的 lockups）里选；这里是它的文字配方。柔光扫描特意排在最后：它是给标志旁边的字标收尾，而不是把字标生出来。
 
-Never letters that start spaced and close up, and never the claim's full stop growing into the mark.
-- **Glyph birth in light:** one glyph per 3 f, each born glowing in a light tint and cooling to white over 12 f, with a
-  large soft glow (1000 x 700 px) travelling with the newest glyph; the lockup re-centres in small cuts.
-- **Swell and stop:** a hard cut to a flat ground with the wordmark already at size; it swells 1.0 -> 1.22x on a long
-  `ease.out` (most of it in the first 6 f, settling over ~24 f, no overshoot) while one sheen crosses it (`effects.md`
-  section 8); the music drops out 0.7 s before the cut and a single kick lands on it.
-- **Scale-jump to tiny:** the claim giant and cropped for 15-20 f (8.5), then a hard cut to the same words at a cap of about
-  4 % of the frame height (40 px or more) under the mark, which is already settling.
-- **Letter toss** (one title in a film): one glyph per frame, each from (-55..-75, -60..-82) px, +35..+40 deg, scale 0.5,
-  opacity 0.6, blur 3 px; position and rotation over 5 f `cubic-bezier(0.43,1.06,0.65,1.11)`; scale 0.5, 0.63, 0.79, 0.92,
-  1.04, 1.06, 1.05, 1.03, 1.0. Only scale overshoots. 3-4 glyphs mid-flight at once.
-- **Per-letter cut-on**, left to right ~2 f per character, leading characters light grey until they lock.
-- **Soft scan:** the wordmark slides left ~154 px over 12 f (`ease.out`) while a horizontal soft mask (band ~250 px)
-  sweeps left to right *faster* than the slide (9 f, starting 1 f after), so letters inside the band read grey: ink
-  developing. No per-letter motion, no blur, no scale.
+绝不让字母从散开开始再合拢，也绝不让主张的句号长大成标识。
+- **光中诞字**：每 3 f 一个字形，每个以浅色调发光诞生、在 12 f 内冷却成白色，一大团柔光（1000 x 700 px）跟着最新的字形走；组合字标用小的硬切重新居中。
+- **胀定**：硬切到一块平坦底面，字标已到位；它以长长的 `ease.out` 从 1.0 胀到 1.22x（大部分在前 6 f，约 24 f 落定，不过冲），同时一道光泽扫过它（`effects.md` 第 8 节）；音乐在剪辑前 0.7 s 收掉，一记底鼓落在剪辑上。
+- **跳缩到极小**：主张巨大且被裁切 15-20 f（8.5），然后硬切到同样的词、大写字高约画幅高度的 4 %（40 px 或更多），放在正在落定的标识下方。
+- **抛字**（一部影片一个标题）：每帧一个字形，各自从 (-55..-75, -60..-82) px、+35..+40 度、缩放 0.5、不透明度 0.6、模糊 3 px 进场；位置与旋转在 5 f 内走 `cubic-bezier(0.43,1.06,0.65,1.11)`；缩放依次 0.5、0.63、0.79、0.92、1.04、1.06、1.05、1.03、1.0。只有缩放过冲。同一时刻 3-4 个字形在半空。
+- **逐字母硬切**：自左向右每字符约 2 f，排在前面的字符先以浅灰色示人、直到锁定。
+- **柔光扫描**：字标在 12 f 内左滑约 154 px（`ease.out`），同时一道水平柔边遮罩（带宽约 250 px）以*快于*滑动的速度从左到右扫过（9 f，晚 1 f 启动），于是带内的字母读作灰色：墨在显影。没有逐字母移动，没有模糊，没有缩放。
 
 ```tsx
 const tx = mix(at(frame, 0, 12, ease.out), 154, 0);
@@ -548,34 +412,25 @@ const p = mix(at(frame, 1, 9, ease.out), 900, 1350) - 960 + 500; // mask centre 
 
 ---
 
-## 11. Exits for text
-Text leaves by a hard cut (`<Words leaveAt>` cuts by default), a wipe by what arrives, a mask that closes (`leave="rise"`
-or `"fall"`: out behind its own mask, no fade), or pushed out by the next thing; more in `exits.md` section 6. Never a fade
-while it rises, never a plain fade longer than 4 f.
+## 11. 文字的退场
+文字的离开方式：硬切（`<Words leaveAt>` 默认硬切）、被到来之物擦除、一道合拢的遮罩（`leave="rise"` 或 `"fall"`：在自己的遮罩背后退场，不淡化），或被下一个东西推出去；更多见 `exits.md` 第 6 节。绝不边上升边淡化，也绝不用超过 4 f 的单纯淡化。
 
 ---
 
-## Not in the kit yet (build these by hand from the recipes above)
+## 尚未进入工具包（按上面的配方手搓）
 
-- **Append build re-centre styles:** `<Build>` re-centres with the 1.2 settle; the `pre`, `drawer` and `none` styles
-  described above are still built by hand.
-- **Explicit unit timing.** `Words` needs `starts?: number[]` (beat-locked builds, held-back last word) instead of only `gap`.
-- **New `Words` arrivals:** `'hot'` (oversized + blurred, exponential settle: 1.2/2.1), `'stair'` (per-word start offsets, 1.4), `'ramp'` (gradient
-  print, 2.3), `'drop'` variant from above-left with scale-to-centre.
-- **New `Words` exits:** `'heat'` (ramp out), `'erode'` (letters leave from the end with horizontal smear), `'reencode'`.
-- **`born` with non-hex colours.** `mixColor` only parses `#rrggbb`; `style.color` must be hex or blending fails silently.
-- **`Swap` schedule and modes:** `durations?: number[]` (accelerating cycle), `mode="cut" | "roll" | "flip"`, pre-swap heat
-  tint, and width animation to each word (the prop comment promises `auto-ch` but nothing implements it).
-- **`Typing` / `useTyped`:** per-word born colour + settle, soft newest characters, explicit stall list, delete-then-type
-  (`from` string), caret blink period as a prop.
-- **`Scramble` modes:** `mode="cipher"` (shift +n, re-encode exit), `mode="order"` (random-order reveal without glyphs),
-  `accentGlyph` (one accent glyph per state with glow), `glowUntilResolved`, and `reroll` from one string to another.
-- **`CutCounter`:** a counter that changes by cuts with a growth factor, seeded irregular steps and a final jump.
-- **`TintBand` / `Shimmer`:** a text-clipped gradient band with keyframed centre, park and drain; a beat-period shimmer.
-- **`ColourWave`:** per-letter recolour with a decelerating schedule.
-- **`TextWindow`:** text as a mask onto an image or video, fixed to the frame.
-- **`Speckle`:** fixed-seed letterpress texture mask for type.
-- **`Marker` block wipe:** a gradient block whose leading edge outruns its trailing edge and which can shrink onto the last
-  word and linger as a highlighter.
-- **`SelectionBox`:** a 1 px box with corner handles that snaps to its child's width per frame; corner markers that double,
-  drift and stretch.
+- **追加搭建的重新居中风格**：`<Build>` 以 1.2 的落定重新居中；上面描述的 `pre`、`drawer` 与 `none` 风格仍需手搓。
+- **显式的单元时序**。`Words` 需要 `starts?: number[]`（踩节拍的搭建、压后的最后一个词），而不是只有 `gap`。
+- **新的 `Words` 入场**：`'hot'`（放大 + 模糊，指数落定：1.2/2.1）、`'stair'`（逐词起始偏移，1.4）、`'ramp'`（渐变印制，2.3）、`'drop'` 变体（从左上方下来、缩到中心）。
+- **新的 `Words` 退场**：`'heat'`（渐变退出）、`'erode'`（字母从末端离开、横向拖糊）、`'reencode'`。
+- **`born` 接受非十六进制颜色**。`mixColor` 只解析 `#rrggbb`；`style.color` 必须是 hex，否则混色会静默失败。
+- **`Swap` 的时间表与模式**：`durations?: number[]`（加速轮换）、`mode="cut" | "roll" | "flip"`、换词前的发热色调，以及向每个词的宽度动画（属性注释承诺了 `auto-ch`，但没有任何实现）。
+- **`Typing` / `useTyped`**：逐词诞生色 + 落定、最新字符发虚、显式的停顿清单、先删后敲（`from` 字符串）、光标闪烁周期作为属性。
+- **`Scramble` 模式**：`mode="cipher"`（移位 +n，退场时重新加密）、`mode="order"`（不用替身字形的乱序显现）、`accentGlyph`（每个状态一个带辉光的强调字形）、`glowUntilResolved`，以及从一个字符串 `reroll` 到另一个。
+- **`CutCounter`**：靠硬切变化的计数器，带增长系数、种子化的不规则步长与最后一次跳变。
+- **`TintBand` / `Shimmer`**：裁进文字的渐变带，中心、停靠与排空都可设关键帧；按节拍周期重复的微光。
+- **`ColourWave`**：逐字母重新着色，带减速时间表。
+- **`TextWindow`**：文字作为遮罩对准图片或影片，固定于画幅。
+- **`Speckle`**：文字用的固定种子凸版质感遮罩。
+- **`Marker` 色块擦除**：一个前缘跑得比后缘快的渐变块，能缩小到最后一个词上、作为荧光笔驻留。
+- **`SelectionBox`**：带角手柄的 1 px 方框，每帧吸附到子内容的宽度；角标可成对、漂移与拉伸。

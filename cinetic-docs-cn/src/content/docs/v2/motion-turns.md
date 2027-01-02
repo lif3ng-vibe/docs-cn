@@ -1,22 +1,14 @@
 ---
-title: "Turns: how one section becomes the next"
+title: “转场：一个段落如何变成下一个段落”
 ---
 
-# Turns: how one section becomes the next
+# 转场：一个段落如何变成下一个段落
 
-A join is never bare. Every join carries the thing the viewer is watching, large (the object, the sentence being read,
-the card, the picture), or it is a hard cut on a musical event. Template films crossfade or slide; premium films make the
-join out of the scene's own material, so the film reads as one camera moving through one world. All numbers at 30 fps,
-1920x1080.
+接场从来不是光秃秃的。每一个接场都承载着观众正注视的东西，而且是大的（那件物件、正在被读的那句话、那张卡片、那幅图片），否则它就是踩在一个音乐事件上的一次硬切。模板影片交叉叠化或滑动；高级的影片用场景自己的素材搭出接场，于是整部影片读起来像一台摄影机穿行于同一个世界。所有数字均以 30 fps、1920x1080 计。
 
-**Start from the library.** [library-turns.md](/v2/library-turns) holds finished, clean turns (`DotReveal`,
-`BlockBurst`, `GrowIris`, `DiveInto`, `WhipGate`, `Shove`, `ShapeMatch`, `GlitchCut`, `WindowOpen`; `MorphBox` in
-[library-fx.md](/v2/library-fx)): at their peak the whole frame is covered and the next scene lands whole. Take one
-and adapt it to the scene's own objects; build a turn by hand from the recipes below only for what the library lacks.
+**从素材库起步**。[library-turns.md](/v2/library-turns) 收着做好的、干净的转场（`DotReveal`、`BlockBurst`、`GrowIris`、`DiveInto`、`WhipGate`、`Shove`、`ShapeMatch`、`GlitchCut`、`WindowOpen`；[library-fx.md](/v2/library-fx) 里的 `MorphBox`）：它们在顶点处盖住整个画幅，下一个场景完整落定。取一件，把它改适配到场景自己的物件上；只有素材库缺的东西，才按下面的配方手工搭转场。
 
-Kit (`turns.tsx`): `Iris`, `Tiles`, `Pixelate`, `Push`, `ZoomThrough`, plus `turn = { at, ease, logScale, mix }` for
-hand-built turns (`Flash` is deprecated: never flash the screen). Each component takes the outgoing shot as `from`, the
-incoming as `to`, a `start` and a `dur`; put it in a `Sequence` that spans both shots.
+工具包（`turns.tsx`）：`Iris`、`Tiles`、`Pixelate`、`Push`、`ZoomThrough`，外加供手搓转场用的 `turn = { at, ease, logScale, mix }`（`Flash` 已弃用：绝不让屏幕闪光）。每个组件都以离场镜头为 `from`、入场镜头为 `to`，接受一个 `start` 与一个 `dur`；把它放进一个横跨两个镜头的 `Sequence` 里。
 
 ```tsx
 <Sequence from={300} durationInFrames={60}>
@@ -26,64 +18,46 @@ incoming as `to`, a `start` and a `dur`; put it in a `Sequence` that spans both 
 
 ---
 
-## 0. The rule for choosing
+## 0. 挑选的法则
 
-Pick every join by what the viewer is watching at the end of A. The classes, with how to build each, are in
-[film-grammar.md](/v2/film-grammar#joins); list every join and what it carries with the
-[join test](/v2/film-grammar#the-join-test) before the final. In short:
+每一个接场都按观众在 A 结尾正注视的东西来选。各个类别及其搭法见 [film-grammar.md](/v2/film-grammar#joins)；成片之前，先用[接场测试](/v2/film-grammar#the-join-test)列出每个接场与它承载的东西。简言之：
 
-- **Carry the subject:** the thing the eye is on (about a sixth of the frame tall or more) is the first thing of B, at the
-  same screen spot and within 10 % of its size; the new world assembles round it or arrives while it moves (5, 9.1).
-- **Match on shape:** A ends on a silhouette, B starts with another object of that silhouette, same place and size (3, 5).
-- **The word still being read:** the sentence continues across the cut on the same baseline, or the line holds while
-  what is behind it changes, or the key word lifts out and becomes the next scene (9).
-- **Movement through the cut:** cut on the fastest frame of an accelerating exit; B moves on in the same direction (1, 7).
-- **Cause and effect:** A ends on the act (a press, a send, a drop); B is its result forming where it happened (5.2, 5.3).
-- **Camera into or out of the object:** a dive until the frame is covered, a rack focus, a pull-back to one of many (2, 10).
-- **Material bridge:** only the film's own texture, and only when it builds the next image (4.3, 4.4).
-- **Hard cut on the beat:** right on the story's turn, the second turn and the cut into the mark; elsewhere only on a
-  music event (a kick, a drop, a stop) or a new act that opens mid-action, where the join carries the subject if it can.
-  Never two in a row.
+- **承载主体**：眼睛正落在上面的那件东西（高约画幅的六分之一或更多）成为 B 的第一件东西，屏幕位置相同、尺寸相差在 10 % 之内；新的世界围着它搭建，或趁它运动时到来（5、9.1）。
+- **按形状匹配**：A 结束在一个剪影上，B 以同一剪影的另一件物件开场，位置与尺寸不变（3、5）。
+- **还在被读的那个词**：句子跨过剪辑点、在同一基线上继续，或那行字停驻不动而它背后的东西在换，或关键词被提出来、变成下一个场景（9）。
+- **穿过剪辑点的运动**：在一次加速出场最快的那一帧上切；B 朝同一方向接着运动（1、7）。
+- **因果**：A 结束在那个动作上（一次按压、一次发送、一次坠落）；B 就是它在原地成形的结果（5.2、5.3）。
+- **摄影机进出于物件**：一次俯冲直到盖满画幅、一次拉焦点、一次拉远到众多之中的一件（2、10）。
+- **材质桥**：只用影片自己的质感，且只在它搭建下一幅画面时才用（4.3、4.4）。
+- **踩在节拍上的硬切**：正落在故事的转折上，落在第二次转折与切进字标的那一刀上；其余地方只在音乐事件上用（一记底鼓、一次 drop、一次骤停），或用在动作中途开场的新一幕上，此时接场尽量承载主体。绝不连续两次。
 
-Never: a cross-fade, an empty frame, a token carried (a full stop, a small pill, a dot) while everything else changes, a
-flash of light, a flood or iris that ends before it covers the frame, the ground changing first and the object after
-it. At the switch frame the whole frame is covered (by the object, by motion blur, by the dive). Two joins of one class in
-a row are fine; vary the third.
+绝不：交叉叠化；空画幅；其余一切都变而一枚小符号被携带过关（一个句号、一枚小胶囊、一个圆点）；一道闪光；一次没盖满画幅就收尾的泛滥或光圈；底面先变、物件后变。在切换的那一帧上，整个画幅被盖住（被物件、被运动模糊、被俯冲）。同一类接场连续两个没问题；第三个要换。
 
-**Ground, colour mode and accent change only when the story changes place or state** (a new act, a time of day, the
-turn), and then the whole frame changes at once under one clean turn; never an object that suddenly turns the accent
-colour. A film may stay on one ground. A ground is a flat clean colour, a picture that passes the bar (never stock wallpaper) or a
-bold designed scene, never a faint gradient or a dark field with a soft bloom.
+**底面、色彩模式与强调色，只在故事改变地点或状态时才变**（新的一幕、一天中的另一时刻、故事的转折），而且一旦要变，整个画幅在一次干净的转场之下同时改变；绝不让一件物件突然变成强调色。一部影片可以自始至终只用一种底面。底面要么是一种干净的纯色，要么是一张过得了关的图片（绝不是现成的壁纸），要么是一个大胆设计过的场景；绝不要一片若有若无的渐变，也绝不要带柔泛光的深色场。
 
-| What the viewer watches at the end of A | First choice | Second choice | Never |
+| 观众在 A 结尾注视的东西 | 首选 | 次选 | 绝不 |
 |---|---|---|---|
-| a subject that is also in B, closer or further | punch-in cut, zoom cut | carried cut | crossfade |
-| a move with a direction and an energy | carried cut (velocity hand-off) | push / whip | ease to stop + cut |
-| a container B lives *inside* (a cell, a window, a card, a screen) | zoom-through / diegetic dive | window dive | iris from nowhere |
-| an action whose result is B (a choice, a press, a send) | object hand-off / morph | carrier panel | slide |
-| a shape that B shares | shape iris from A's geometry | occluder wipe | generic circle wipe |
-| a tonal jump the story needs (night to day, footage to UI) | dive or occluder that covers the frame | hard cut on the music | crossfade, a flash |
-| a feature map, a new chapter | hub and dive | hard cut on a beat into a scene mid-action | title card |
-| a time skip in a demo (typing, loading) | hidden cut inside a whip | punch-in cut | showing the wait |
-| one thing in many places | object-lock swap (`cards-ui.md`) | ground swap under the large thing (9.1) | a row of cards |
-| B is A in another form, several times | morph chain (5.8) | object hand-off (5) | cut to a fresh layout |
-| a line being read | **no transition**: the line carries, or a hard cut on the beat after the read | | any move while reading |
+| 一个在 B 里也存在的主体，或更近或更远 | 急推硬切、变焦硬切 | 承接剪辑点 | 交叉叠化 |
+| 一次带方向、带能量的移动 | 承接剪辑点（速度交接） | 推移 / 甩镜 | 缓到停住再切 |
+| 一个 B *住在里面*的容器（一个单元格、一个窗口、一张卡片、一块屏幕） | 穿屏缩放 / 剧内俯冲 | 窗口俯冲 | 凭空而来的光圈 |
+| 一个结果为 B 的动作（一次选择、一次按压、一次发送） | 物件交接 / 变形 | 承载面板 | 滑动 |
+| B 也共有的一个形状 | 从 A 的几何长出的形状光圈 | 遮挡物擦除 | 通用的圆形擦除 |
+| 故事需要的一次色调跳变（夜到昼、实拍素材到 UI） | 盖满画幅的一次俯冲或遮挡 | 踩在音乐上的硬切 | 交叉叠化、一道闪光 |
+| 一张功能地图、一个新章节 | 枢纽与俯冲 | 踩着一拍硬切进一个动作中途的场景 | 标题卡 |
+| 演示中的一次时间跳跃（打字、加载） | 甩镜中的隐藏剪辑 | 急推硬切 | 把等待演出来 |
+| 一件东西身处多处 | 物件锁定替换（`cards-ui.md`） | 大件之下的底面更换（9.1） | 一排卡片 |
+| B 是 A 的另一种形态，且不止一次 | 变形链（5.8） | 物件交接（5） | 切到一个全新版式 |
+| 正在被读的一行字 | **不做转场**：那行字自己承载过去，或读完之后踩着节拍来一次硬切 | | 阅读中的任何移动 |
 
 ---
 
-## 1. Carried cut (velocity hand-off)
+## 1. 承接剪辑点（速度交接）
 
-**What:** the outgoing shot accelerates (pull-back, push, whip, rise); on its fastest frame, hard cut; the incoming shot is
-**already moving in the same direction** at a matched speed and decelerates. The brain reads one continuous move.
-**When:** the default seam between any two shots that share a direction, a subject or an energy level. A film can use it
-for half its seams if the directions vary.
-**Numbers:**
-- Outgoing, last 6-8 f: each step = previous x 1.4-1.6 (`accel(frame, s, 7, 1.5)`), plus blur proportional to speed
-  (2 -> 6 -> 14 px, or a directional smear 8, 16, 32, 60 px for whips).
-- Incoming, first 10-30 f: starts at 50-60 % of the exit speed, decays geometrically (`v0 x 0.62^n`) or with
-  `cubic-bezier(0.16,0.8,0.3,1)`; landing blur 4-6 px clearing in 3-4 f (`landBlur`).
-- Positions and directions match within ~20 px across the cut.
-- A transient (click + sweep, a whoosh, or the music's kick 2-3 f after the cut) on the cut frame +-1.
+**是什么**：离场镜头加速（拉远、推移、甩镜、升起）；在它最快的那一帧上硬切；入场镜头以匹配的速度**已在朝同一方向运动**，随后减速。大脑把这一切读成一个连续的运动。**何时**：任何共享方向、主体或能量档的两个镜头之间默认的接缝；只要方向有所变化，一部影片可以有一半的接缝都用它。**数字**：
+- 离场侧，最后 6-8 f：每一步 = 上一步的 1.4-1.6 倍（`accel(frame, s, 7, 1.5)`），外加与速度成正比的模糊（2 -> 6 -> 14 px；甩镜则用 8、16、32、60 px 的水平拖影）。
+- 入场侧，头 10-30 f：以出场速度的 50-60 % 起步，按几何级数衰减（`v0 x 0.62^n`）或走 `cubic-bezier(0.16,0.8,0.3,1)`；落位模糊 4-6 px，在 3-4 f 内散清（`landBlur`）。
+- 剪辑点两侧的位置与方向对齐在约 20 px 之内。
+- 一声瞬态音（一声咔嗒加一声扫掠、一声呼啸，或音乐的底鼓在剪辑点后 2-3 f 落下）落在剪辑帧 ±1 上。
 
 ```tsx
 // A: last 7 frames of the outgoing shot
@@ -94,42 +68,31 @@ const g = (f: number) => (f <= 0 ? 0 : (40 * (1 - Math.pow(0.62, f))) / 0.38);
 const B = <AbsoluteFill style={{ transform: `translateX(${105 - g(frame - 60)}px)`, filter: `blur(${landBlur(frame, 60)}px)` }}><ShotB /></AbsoluteFill>;
 {frame < 60 ? A : B}
 ```
-**Variants:**
-- **Direction relay:** plan each cut as a vector (up, up, outward, forward). The lockup rising -> the next layout rising.
-- **Speed carry:** accelerating streams -> a still plate whose pull-back is quick at first, "absorbing" the speed.
-- **Scale carry:** a push-in accelerating -> a mark that arrives huge and shrinking.
-- **Zoom cut:** a wide UI drifting down-right -> next frame 2.4x closer, continuing the same drift, motion blur on 2 f.
-- **Punch-in cut:** on a beat, hard-cut the camera group to x1.30-1.35 about the subject; blur 6, 4, 2, 0 px; a second punch
-  of x1.10-1.13 gives a two-step lean-in.
-**Avoid:** easing both sides to zero (a dead stop then a dead start reads as two shots); a crossfade under the cut.
+**变体**：
+- **方向接力**：把每次剪辑都规划成一个矢量（向上、向上、向外、向前）。组合字标升起 -> 下一块版面升起。
+- **速度承接**：加速的流光 -> 一块静止的底版，它的拉远起手很快，把速度“吸收”进来。
+- **尺寸承接**：一次加速的推近 -> 一个巨大而收缩着到达的字标。
+- **变焦硬切**：一幅向右下方漂移的宽幅 UI -> 下一帧近 2.4 倍、继续同样的漂移，2 f 上带运动模糊。
+- **急推硬切**：在一拍上，把摄影机绕主体硬切到 x1.30-1.35；模糊 6、4、2、0 px；再来一次 x1.10-1.13 的急推，便是一步两级的探近。
+**避免**：两侧都缓到零（一次死停接一次死起步，读起来是两个镜头）；在剪辑点之下垫交叉叠化。
 
-### 1.1 A run of velocity cuts
-**What:** three to six shots in a row joined by velocity cuts alone, one per beat, no shared object: the film's tempo device,
-and the cheapest way to carry seams without turning each into a slow camera event.
-**Numbers:** shots of 9-20 f; every exit `accel` over its last 5-7 f, every entry at 50-60 % of that speed and decaying
-x0.62 a frame; change direction on each cut (right, up, in, left), or keep one direction for a rush; the cut on the beat,
-the kick 2 f after it.
-**Sells it:** matched speed on both sides and the beat under it. One creeping hold inside the run breaks it.
+### 1.1 一连串承接剪辑点
+
+**是什么**：三到六个镜头连成一排，仅靠承接剪辑点相连，一拍一个，没有共享物件：它是影片的节奏装置，也是不必把每条接缝都拖成一场缓慢的摄影机事件就能渡过接缝的最便宜的办法。**数字**：镜头各长 9-20 f；每次出场在它最后 5-7 f 上走 `accel`，每次入场以该速度的 50-60 % 起步、每帧衰减 x0.62；每次剪辑换一次方向（向右、向上、向里、向左），要一鼓作气也可保持同一方向；剪辑落在节拍上，底鼓在其后 2 f。**卖点**：两侧速度匹配，节拍垫在下面。这一串里只要有一个拖沓的停留，它就断了。
 
 ---
 
-## 2. Zoom-through and the diegetic dive
+## 2. 穿屏缩放与剧内俯冲
 
-**What:** the camera flies into an element (a cell, a window, a card, a cube, a screen, the centre of a bubble) until it
-fills the frame; its interior **is** the next shot.
-**When:** B lives inside A: a feature inside a hub, an app inside a device, a detail inside a picture.
+**是什么**：摄影机飞进一个元素（一个单元格、一个窗口、一张卡片、一个立方体、一块屏幕、一个气泡的中心），直到它充满画幅；它的内部**就是**下一个镜头。**何时**：B 住在 A 里面：枢纽里的一个功能、设备里的一款应用、图片里的一处细节。
 
-### 2.1 Zoom-through (kit)
-`ZoomThrough` flies into point (x, y) in log space with `ease.in` (`depth` 8-16), blurs the last 40 % up to 10 px, then the
-new shot arrives from 1.5x to 1.0 with blur 8 -> 0 over 0.9 x `dur`.
-**Numbers:** 15-22 f; for an accelerating push also add a few degrees of roll (up to 12 deg) and radial smear 20-60 px on
-the last 4 f.
+### 2.1 穿屏缩放（工具包）
 
-### 2.2 Window dive (mask grows, content grows less)
-**What:** a framed rectangle containing live content scales to cover the frame in ~4 f with an accelerating ease; the
-content inside keeps its own motion and grows **less** (~1.3x), which sells depth; on the 5th frame unmount the wrapper and
-render the next scene full-frame with identical state.
-**Numbers:** mask scale `max(1920 / w, 1080 / h) x 1.05`, `ease.in` over 4 f; a hard high click when the edges leave.
+`ZoomThrough` 以 `ease.in` 在对数空间里飞向点 (x, y)（`depth` 8-16），把最后 40 % 模糊到至多 10 px，然后新镜头从 1.5 倍缩到 1.0、模糊 8 -> 0，历时 0.9 x `dur`。**数字**：15-22 f；加速的推进另加几度滚转（至多 12 deg），最后 4 f 上另加 20-60 px 的放射状拖影。
+
+### 2.2 窗口俯冲（遮罩长大，内容长得少）
+
+**是什么**：一个装着活内容的有框矩形，以一条加速曲线在约 4 f 内放大到盖住画幅；里面的内容保持自己的运动、长得**更少**（约 1.3 倍），正是这卖出纵深；到第 5 帧卸载外层包装，以完全相同的状态把下一场景满帧渲染出来。**数字**：遮罩缩放 `max(1920 / w, 1080 / h) x 1.05`，`ease.in` 走 4 f；边缘离场时配一声又硬又高的咔嗒。
 
 ```tsx
 const p = at(frame, s, 4, ease.in);
@@ -140,144 +103,107 @@ const k = mix(p, 1, Math.max(1920 / w, 1080 / h) * 1.05);
 </div>
 ```
 
-### 2.3 Push into a face or screen
-**What:** an accelerating push (`ease.in`, x1.46-1.74 over 15 f) into a product object's face, a device's screen or a
-card until it covers the whole frame; what is on that face or screen is the next scene, already moving. "Screen
-becomes world": push into a device until its screen content fills the frame, and that content is the next world.
+### 2.3 推进一个面或一块屏幕
 
-### 2.4 Zoom-through a card onto what lies below
-From a finished answer card, push in and pan down on an accelerating exponential (width x1.00 -> 1.01 over 22 f, then 1.06,
-1.11, 1.21, 1.29, 1.55), vertical motion blur 6 -> 20 px on the last 5 f, landing on the input field at macro scale, which
-keeps scaling in (ease-out over ~50 f). The field is "below" the card in the same space; never cut to a separate screen.
+**是什么**：一次加速的推进（`ease.in`，15 f 内 x1.46-1.74）推进产品物件的一个面、一块设备屏幕或一张卡片，直到它盖住整个画幅；那个面或屏幕上的东西就是下一场景，而且已经在动。“屏幕变成世界”：推进一台设备，直到它的屏幕内容充满画幅，那内容就是下一个世界。
 
-### 2.5 Snap out
-The way back from a dive: a snap zoom-out 4x -> 1x in 5 f with `ease.out`, on a hit. Pair every dive with at most one snap out.
+### 2.4 穿屏缩放穿过卡片，落向其下之物
+
+从一张已经完成的答案卡片出发，沿一条加速的指数曲线推近并下摇（宽度 x1.00 -> 1.01 用 22 f，然后 1.06、1.11、1.21、1.29、1.55），最后 5 f 上加 6 -> 20 px 的竖向运动模糊，落到微距尺度下的输入栏上，输入栏继续放大（ease-out 用约 50 f）。输入栏与卡片处在同一个空间里，就在卡片“下方”；绝不切到一块单独的屏幕。
+
+### 2.5 瞬时拉远
+
+从俯冲里回来的路：踩在一记 hit 上，一记 4 倍 -> 1 倍的瞬时拉远，用 5 f 走 `ease.out`。每一次俯冲至多配一次瞬时拉远。
 
 ---
 
-## 3. Shape iris
+## 3. 形状光圈
 
-**What:** the next shot opens inside a growing shape. The shape must come from the film: the seed glyph, the hero's
-outline, the overlap of two objects, the mark. A generic circle wipe from nowhere is a template tell.
-**Kit:** `Iris` grows a circle, a rounded rect, or any SVG path (in a 100x100 box) from (x, y) in log space, scales the
-outgoing shot 1 -> 1.12 with blur, and brings the incoming from 1.18 -> 1.0. `ring` adds a fading outline.
+**是什么**：下一个镜头在一个长大的形状里打开。形状必须出自影片自己：种子字形、主角的轮廓、两件物件的交叠、字标。凭空而来的通用圆形擦除，是一眼可见的模板痕迹。**工具包**：`Iris` 在对数空间里从 (x, y) 长出一个圆、一个圆角矩形或任意 SVG 路径（画在 100x100 的方框里），把离场镜头从 1 放大到 1.12 并带模糊，让入场镜头从 1.18 缩到 1.0。`ring` 加一圈渐隐的轮廓。
 
 ```tsx
 <Iris from={<Seed />} to={<World />} start={21} dur={35} x={960} y={540} shape={lobedPath(12)} />
 ```
 
-### 3.1 Iris from a seed glyph (fast-slow-fast)
-**What:** a small glyph is born at frame centre and becomes the iris centre; the iris opens around it in three phases
-(explosive, slow, accelerating overfill), so the opening feels like a breath, not a wipe. The glyph then turns into a hole
-(its fill animates to the stage colour, not its opacity), holds, spins and shrinks away; the next element is born on the
-exact pixel where it vanishes.
-**Numbers:** a lobed outline (a disc of 0.80 R plus 10-16 circles of 0.265 R on a ring of 0.735 R), feathered 4 px, lobes
-rotating 1.25 deg/f; R keys 72, 223, 405, 536, 601, 646, 735, 838, 960, 1110 at f0, 3, 7, 13, 19, 24, 29, 32, 35, 36.
-**Avoid:** a plain circle (reads as a cheap wipe); linear growth; glow or particles on the seed.
+### 3.1 种子字形长出的光圈（快-慢-快）
 
-### 3.2 Two-shape overlap (lens iris)
-**What:** two large discs close like curtains (spring `{mass: 1, stiffness: 180, damping: 16}`, 4-8 px overshoot, a 3-4 f
-squash at contact), hold, then slide into each other; **their intersection is a window into the next scene**, with a
-3-4 px lit rim and a 40-80 px inner glow. Just before it opens, a rim glow slides over the subject to hide the seam.
-**Numbers:** lens half-width ~145, 354, 776 px, then off frame over 5 f (centres approach with an ease-in).
-Build: next scene clipped by circle A and masked by circle B; both arcs stroked and blurred on top.
+**是什么**：一个小字形在画面中心诞生，成为光圈的中心；光圈围着它分三个阶段张开（爆发、缓慢、加速溢满），于是这次张开读起来像一次呼吸，而不是一次擦除。随后字形变成一个洞（它的填充动到舞台颜色上，而不是动不透明度），停住、旋转、缩小离去；下一个元素恰好诞生在它消失的那个像素上。**数字**：一圈分瓣的轮廓（一片 0.80 R 的圆盘，加上 0.735 R 圆环上的 10-16 个 0.265 R 小圆），羽化 4 px，瓣以 1.25 度/f 旋转；R 的关键帧取 f0、3、7、13、19、24、29、32、35、36 处的 72、223、405、536、601、646、735、838、960、1110。**避免**：一个普通圆形（读起来像一次廉价的擦除）；线性生长；种子上的辉光或粒子。
 
-### 3.3 Iris under the UI
-**What:** the iris opens **beneath** the interface layer: chat bubbles and cards stay on top and slide over the opening
-window onto the world. Radius per frame 202, 305, 396, 472, 538, 593, 643, 688, 728, 765, 798, 828, 855 (decelerating),
-crisp edge with a 2 px white 50 % outline; remove the mask on the last frame.
+### 3.2 两形交叠（镜头光圈）
 
-### 3.4 Iris from behind
-**What:** a sharp-edged rectangle (not rounded) grows from behind a group of large objects until it covers the whole
-frame and the world behind them is the next place; the objects stay in front. Only when the story changes place.
+**是什么**：两片大圆盘像幕布一样合拢（弹簧 `{mass: 1, stiffness: 180, damping: 16}`，过冲 4-8 px，接触时压扁 3-4 f），停住，然后互相滑入；**它们的交叠就是通向下一场景的窗口**，带一圈 3-4 px 的受光亮边和一圈 40-80 px 的内辉光。在它张开之前，一道轮廓辉光掠过主体，把接缝藏起来。**数字**：镜头半宽约 145、354、776 px，然后在 5 f 内移出画幅（两圆中心以 ease-in 相互靠近）。搭法：下一场景由圆 A 裁切、由圆 B 遮罩；两条弧线描边并加模糊，盖在最上层。
 
-**Avoid (all irises):** scaling the inner scene a lot (only the mask grows; the kit's 1.18 -> 1.0 is the maximum); a fading
-mask; an iris that stops before it covers the frame; more than two irises in a film.
+### 3.3 界面之下的光圈
+
+**是什么**：光圈在界面图层的**下方**张开：聊天气泡与卡片留在顶层，滑过正在张开的窗口，落到世界之上。半径逐帧为 202、305、396、472、538、593、643、688、728、765、798、828、855（减速），边缘清晰，带一圈 2 px、50 % 白的描边；最后一帧上移除遮罩。
+
+### 3.4 从背后而来的光圈
+
+**是什么**：一个硬边矩形（不带圆角）从一组大物件的背后长大，直到盖住整个画幅，它们背后的世界便是下一个地方；物件留在前面。只在故事改变地点时使用。
+
+**避免**（所有光圈）：把内部场景放大太多（只有遮罩在长大；工具包的 1.18 -> 1.0 已是上限）；一道渐隐的遮罩；一次没盖满画幅就停下的光圈；一部影片里超过两次光圈。
 
 ---
 
-## 4. Tiles, floods and mosaics
+## 4. 瓦片、泛滥与马赛克
 
-### 4.1 Tiles (kit)
-`Tiles` breaks the frame into `cols x rows` tiles that swap in a sweep (`order`: diagonal, center, random, left);
-`color` turns the old tiles into a flat colour first. 20-30 f. Use for grid worlds and data products.
+### 4.1 瓦片（工具包）
 
-### 4.2 Tile flood
-**What:** an isometric floor of rhombus tiles flips from ground A to ground B in clusters spreading from a few seeds until
-every tile has flipped; flipping is instant (or a 2 f squash of the rhombus height). **Fast version** (4-6 f) works as a
-cut; **slow version** (25-30 f, while objects keep animating) for a change of act the story asks for.
-**Numbers:** tile ~120 x 60 px; t_i = start + distance to the nearest seed / speed + jitter 0-3 f; overlap tiles by 1 px.
-**Avoid:** dissolving the grounds; seams.
+`Tiles` 把画幅切成 `cols x rows` 块瓦片，在一次扫掠中逐块换上新内容（`order`：diagonal、center、random、left）；`color` 先把旧瓦片变成一片纯色。20-30 f。用于网格世界与数据产品。
 
-### 4.3 Pixel bridge
-**What:** the old shot pixelates up over 4 f, hard cut, the new shot pixelates down over 4 f. Blocks are **wider than tall**
-in the big phase, the grid is anchored at (0, 0), and each block shows the **mean** colour. The camera keeps moving under it.
-**Numbers:** out 12x11, 28x23, 60x44, 130x72 px; in 150x75, 46x34, 18x16, 10x10, then clean. A tiny high tonal click (13-14 kHz,
-15 ms) per mosaic frame. Announce it 4 f early with a dither flare (edge dots brighten and multiply).
-**Kit:** `Pixelate` (square blocks stepped 4, 8, 16, 32, 64, triangular in time); fine for a quick digital cut.
+### 4.2 瓦片泛滥
+
+**是什么**：一片由菱形瓦片铺成的等距地板，从几个种子点成簇扩散，把底面 A 翻成底面 B，直到每块瓦片都翻了面；翻转是瞬时的（或菱形高度的 2 f 压扁）。**快版**（4-6 f）可以当一次剪辑用；**慢版**（25-30 f，物件照常动着）用于故事要求的那次换幕。**数字**：瓦片约 120 x 60 px；t_i = start + 到最近种子点的距离 / 速度 + 0-3 f 的随机错动；瓦片相互重叠 1 px。**避免**：把两种底面叠化；露出接缝。
+
+### 4.3 像素桥
+
+**是什么**：旧镜头在 4 f 内马赛克化加重，硬切，新镜头在 4 f 内解出。大块阶段的方块**宽大于高**，网格锚定在 (0, 0)，每块显示**平均**色。摄影机在其下继续运动。**数字**：离场 12x11、28x23、60x44、130x72 px；入场 150x75、46x34、18x16、10x10，然后清晰。每个马赛克帧配一声细小的高频咔嗒（13-14 kHz，15 ms）。提前 4 f 用一道抖动闪斑预告它（边缘圆点变亮、变多）。**工具包**：`Pixelate`（方块按 4、8、16、32、64 分步，时间上呈三角分布）；用作一次快捷的数字化剪辑正合适。
 
 ```tsx
 <Pixelate from={<Collage />} to={<Photo />} start={92} dur={8} max={128} />
 ```
 
-### 4.4 Cell bloom (grid opener into a dive)
-Grid-snapped rectangles spawn in bursts every 2-3 f (on/off only, no tweens) until ~70 % of the frame is covered, retract
-to three cells on a diagonal, the layer scales 1.0 -> 1.5 about the middle cell (`ease.in`), then the middle cell fills the
-frame; its colour and grid continue as the next scene's ground and grid.
+### 4.4 单元迸现（网格开场接入俯冲）
+
+吸附网格的矩形每 2-3 f 迸发一批（只有开与关，没有补间），直到盖住约 70 % 的画幅，随后收回成对角线上的三个单元格，图层绕中间那个单元格放大 1.0 -> 1.5（`ease.in`），然后中间的单元格充满画幅；它的颜色与网格延续为下一场景的底面与网格。
 
 ---
 
-## 5. Object hand-off and morph
+## 5. 物件交接与变形
 
-**What:** the element that matters in A physically becomes the element of B. The viewer sees cause and effect. This is the
-strongest family of turns; build at least one per film.
+**是什么**：A 里要紧的那个元素在物理上变成 B 的元素。观众看见因果。这是转场里最有力量的一族；每部影片至少搭一个。
 
-### 5.1 Drop and bloom (the object carried)
-The card, the photo or the object the viewer is watching (never a full stop or a dot) is released and falls with gravity
-(dy 38, 90, 168, 270 px/f, vertical motion blur 20-40 px), squashes 6-10 % on impact without any shake, and the next scene
-opens out of the impact point as the object itself (it unfolds into the next window, its picture becomes the ground);
-at the switch frame the object or its opening covers the whole frame. No flash: the object *is* the cut.
+### 5.1 坠落与绽开（被携带的物件）
 
-### 5.2 Button becomes window
-At macro scale the send control is pressed (r 1.0 -> 0.77 over 6 f, accelerating); its fill **drains** from the bottom up
-over 4 f, taking the arrow with it; the surrounding field fades over 9 f; the remaining white circle springs back and grows
-(r x1.0 -> x1.53 over 25 f, ease-out); the next picture rises into it from below (clipped) over ~12 f, with a thin inner rim
-light on its lower edge. The payoff line then appears around it (see `text.md`, words pushed by an object).
+观众正注视的那张卡片、那张照片或那件物件（绝不是一个句号或一个圆点）被松开，随重力坠落（dy 38、90、168、270 px/f，竖向运动模糊 20-40 px），在撞击瞬间压扁 6-10 % 而不带任何震动，下一场景从撞击点里、以物件本身的形式张开（它展开成下一个窗口，它的画面变成底面）；在切换的那一帧上，物件或它的绽开盖住整个画幅。没有闪光：物件*就是*这次剪辑。
 
-### 5.3 Highlight becomes the next object
-From a feed: push in +2 % over 5 f; over 3 f desaturate everything to grey while the highlighted item saturates to the
-accent and its edges brighten; blur everything else; the highlight becomes the next scene's pill (same screen position,
-scaled up to a sixth of the frame or more, blurred), the pill settles with a tiny overshoot (0.5 deg, 6 px). The audience
-sees *which* item became the insight. The ground stays unless the story changes place.
+### 5.2 按钮变成窗口
 
-### 5.4 Choice collapses into progress; confirmation blooms into action
-See `exits.md` 4.1 and 4.2. Both should be followed by the next element arriving exactly where the old one ended.
+在微距尺度下，发送控件被按下（r 1.0 -> 0.77 用 6 f，加速）；它的填充在 4 f 内**从下往上排空**，箭头随之而去；周围的色场在 9 f 内淡去；剩下的白色圆形弹回并长大（r x1.0 -> x1.53 用 25 f，ease-out）；下一幅画面从下方（被裁切着）升进它里面，历时约 12 f，下缘带一圈细细的内轮廓光。点题的那行字随后出现在它周围（见 `text.md`，被物件推开的词）。
 
-### 5.5 Blur morph (glass handover)
-Inside a stage blur pulse (16, 26, 28, 30, 28, 18, 12, 7, 2.5, 0 px), cross-fade A out over 4 f (1, 0.6, 0.3, 0.1, 0) and B in
-over 4 f, offset by 1 f; B is already centred and lands by shrinking (1.30 -> 1.0 over 11 f). The blur hides that one object
-became another. The input-to-bubble "send glow" is the same idea: the input blurs 0, 3, 6, 10, 16 px, becomes a blurred warm
-pill of moving colour blobs that travels to the bubble's place, then re-sharpens over 5 f as the sent bubble, still tinted,
-cooling by +6 f.
+### 5.3 高亮变成下一个物件
 
-### 5.6 Snap morph hidden in blur
-An exploded object compacts (10 f) and, inside a stage blur pulse (as 5.5), becomes a *different* object (a frosted
-tile), which then sharpens over 12-15 f. The blur and the compaction license the change of shape; never a flash.
+从一条信息流：5 f 内推近 +2 %；3 f 内把一切都去饱和成灰色，同时被高亮的那一项饱和成强调色、边缘变亮；其余一切虚化；高亮变成下一场景的那枚胶囊（屏幕位置相同，放大到画幅的六分之一或更多，带模糊），胶囊落定时带一点小小的过冲（0.5 度，6 px）。观众看见*哪一项*变成了那个洞见。底面保持不变，除非故事改变了地点。
 
-### 5.7 Docking
-The hero stays; a new element shoots in from off-frame and docks into it (right end x -> the hero's edge over 6-9 f,
-`ease.out`); the hero answers the contact (a 2-4 px dip, its rim lights for 3 f). The world can change around a docked hero
-when the story moves on.
+### 5.4 选择塌缩成进度；确认绽开成动作
 
-### 5.8 Morph chain
-**What:** one element becomes the next several times running, with no cut: the send button becomes a pill, the pill a progress
-bar, the bar the answer card, the card the window of the next screen. A carrier from beat to beat that needs no ground change.
-**Numbers:** 4-8 links; each holds 6-12 f as itself while something happens in it (a label, a fill, a count). Each change
-takes 5-8 f: position, size and radius together with `lerpBox` on `ease.out` (60-70 % of it in the first 2 f), the fill
-with `mixColor` over the same frames; the old content cuts out on the change's first frame, the new content cuts on 2-3 f
-before it lands. The camera keeps the box at 40-60 % of the frame width.
-**Sells it:** the box never leaves the frame and never stops, and every link reads as itself for at least 6 f.
-**Avoid:** two links of the same shape in a row; a slow symmetric tween (the middle is mush).
+见 `exits.md` 4.1 与 4.2。两者之后，都应让下一个元素恰好到达旧元素结束的地方。
+
+### 5.5 模糊变形（玻璃交接）
+
+在一次舞台模糊脉冲之内（16、26、28、30、28、18、12、7、2.5、0 px），A 用 4 f 交叉叠化离场（1、0.6、0.3、0.1、0），B 用 4 f 叠化进场，错开 1 f；B 早已居中，靠缩小落位（1.30 -> 1.0 用 11 f）。模糊藏住了这件物件变成另一件的事实。从输入框到气泡的“发送辉光”是同一个思路：输入框依次模糊 0、3、6、10、16 px，变成一团暖色的、由流动色块组成的模糊胶囊，旅行到气泡的位置，再在 5 f 内重新变锐成已发送的气泡——色调仍在，随后的 +6 f 里逐渐冷却。
+
+### 5.6 藏在模糊里的利落变形
+
+一个拆散开的物件收拢（10 f），并在一次舞台模糊脉冲之中（同 5.5）变成一个*不同的*物件（一块磨砂瓦片），随后在 12-15 f 内变锐。模糊与收拢为这次形状的改变提供了许可；绝不用闪光。
+
+### 5.7 停靠
+
+主角不动；一个新元素从画外射入，停靠进它身上（右端 x -> 主角的边缘，用 6-9 f，`ease.out`）；主角回应这次接触（下陷 2-4 px，轮廓亮起 3 f）。故事继续前行时，世界可以在停靠的主角周围改变。
+
+### 5.8 变形链
+
+**是什么**：同一个元素连续多次变成下一个东西，中间没有剪辑：发送按钮变成一枚胶囊，胶囊变成进度条，进度条变成答案卡片，卡片变成下一屏的窗口。一件从一拍承载到另一拍的东西，不需要更换底面。**数字**：4-8 环；每环以它自己的样子停 6-12 f，期间里面有事情发生（一个标签、一次填充、一个计数）。每次变化用 5-8 f：位置、尺寸与圆角一起走 `lerpBox` 配 `ease.out`（头 2 f 走完 60-70 %），填充用 `mixColor` 在同样的帧数里走；旧内容在变化的第一帧上切掉，新内容在落位前 2-3 f 切入。摄影机让方框保持在画幅宽的 40-60 %。**卖点**：方框从不离开画幅、从不停下，而每一环都以它自己的样子至少被读 6 f。**避免**：同一形状的两环连在一起；缓慢的对称补间（中段是一团浆糊）。
 
 ```tsx
 // boxes[i] = { x, y, w, h, r } (centre x, y) of each link; starts[i] = the frame link i is complete
@@ -288,58 +214,45 @@ const b = lerpBox(p, boxes[k], boxes[n]);
   background: mixColor(fills[k], fills[n], p) }}>{p < 0.4 ? content[k] : content[n]}</div>
 ```
 
-**Avoid (all morphs):** showing the full tween of a shape morph (bubbles visibly stretching into a bar look like a template;
-cut inside it or hide it in blur or light); morphing between unrelated objects.
+**避免**（所有变形）：把一次形状变形的完整补间演出来（气泡被肉眼看着拉成一条横条，读起来就是模板；在它中间切一刀，或把它藏进模糊或光里）；在不相干的物件之间变形。
 
 ---
 
-## 6. No flash
+## 6. 绝不闪光
 
-A flash of light that hides a swap (white, tinted, a light flood, a dip then flash, a cut to white) is retired: the
-screen never flashes. Where a flash used to hide a change, cover the frame with something the viewer is watching: a dive
-into the object (2), an occluder (8.1), a carrier panel with the next hero on it (8.2), a blur morph (5.5), a hidden cut
-inside a whip (7.4), or a hard cut on the music.
+用一道闪光来遮掩更换（白色、带色调、一片光的泛滥、先压暗再闪光、切到白场）的做法已经废弃：屏幕绝不闪光。凡是过去靠闪光遮掩变化的地方，用观众正注视的东西盖住画幅：一次扎进物件的俯冲（2）、一件遮挡物（8.1）、一块载着下一个主角的承载面板（8.2）、一次模糊变形（5.5）、一次甩镜中的隐藏剪辑（7.4），或一次踩在音乐上的硬切。
 
 ---
 
-## 7. Push, whip and hidden cuts
+## 7. 推移、甩镜与隐藏剪辑
 
-### 7.1 Push (kit)
-`Push` moves both shots as one strip (`dir` left, right, up, down) with smear on the fastest frames (`smear` px). 12-18 f,
-`ease.inOut`. Join scenes of the **same tone** only; a push across a tonal jump shows a strip of mud.
+### 7.1 推移（工具包）
 
-### 7.2 Whip into the next set
-The world slides 150-250 px/f with 60-120 px horizontal smear; on the fastest frame the next set is already moving in at
-the same speed and a new object enters big from the side **carrying the momentum**; the frame is never empty between
-them.
+`Push` 把两个镜头当作一条整带移动（`dir`：left、right、up、down），最快的几帧上带拖影（`smear` px）。12-18 f，`ease.inOut`。只用来连接**同色调**的场景；跨着一次色调跳变的推移，会露出一带泥泞。
 
-### 7.3 Staged push wipe
-A solid panel with a hard vertical edge (20 px soft shadow onto the old side) pushes the old shot (footage moves at 0.5x the
-edge speed and starts moving 4 f before the edge enters). Stage 1 (21 f): edge 0 -> 0.48 W, `cubic-bezier(0.15,0.02,0.01,0.92)`;
-a near-hold of 4-6 f at centre while something happens in the new half (typing starts); stage 2 (22 f): edge -> W,
-`cubic-bezier(0.69,0.05,0.68,0.78)`. UI in the panel is revealed by the edge passing it. Motion blur only on the 4 fastest
-frames of each stage. Best for handing an action from a human moment (footage) to the product.
+### 7.2 甩进下一组布景
 
-### 7.4 Hidden cut inside a whip
-In a one-canvas demo, on the fastest frame of a zoom or scroll whip, swap the canvas state (another conversation, the text
-already typed further) while the camera's velocity continues. Zoom-in whip: per-frame scale x1.02, 1.04, 1.08, 1.15, 1.30,
-swap and jump x1.35, then expo-out x1.07, 1.027, 1.014, 1.006. Scroll whip: 1, 2, 3, 4, 6, 9, 15, 30, 60 px/f, swap, the new
-state enters at ~260 px/f decaying x0.5 per frame. This is how typing and loading time disappear.
+世界以 150-250 px/f 滑动，带 60-120 px 的水平拖影；在最快的那一帧上，下一组布景已以同样的速度运动进场，一件新物件从侧面巨大地进入，**带着这股动量**；两者之间画幅绝不空着。
+
+### 7.3 分段推移擦除
+
+一块带硬竖边的实心面板（向旧的一侧投下 20 px 柔影）推走旧镜头（实拍素材以边缘速度的 0.5 倍运动，并在边缘进入之前 4 f 就开始动）。第一段（21 f）：边缘 0 -> 0.48 W，`cubic-bezier(0.15,0.02,0.01,0.92)`；在中央近乎停住 4-6 f，新的半边里同时有事发生（开始打字）；第二段（22 f）：边缘 -> W，`cubic-bezier(0.69,0.05,0.68,0.78)`。面板里的 UI 由经过的边缘揭示。运动模糊只出现在每段最快的 4 帧上。最适合把一个动作从一个人的时刻（实拍素材）交接给产品。
+
+### 7.4 甩镜中的隐藏剪辑
+
+在单画布演示里，在一次缩放或滚动甩镜最快的那一帧上，趁摄影机的速度还在继续，更换画布状态（另一段对话、已经敲得更远的文字）。推近甩镜：逐帧缩放 x1.02、1.04、1.08、1.15、1.30，更换并跳到 x1.35，然后指数缓出 x1.07、1.027、1.014、1.006。滚动甩镜：1、2、3、4、6、9、15、30、60 px/f，更换，新状态以约 260 px/f 进场、每帧衰减 x0.5。打字与加载的时间就是这样消失的。
 
 ---
 
-## 8. Occluders and carriers
+## 8. 遮挡物与承载物
 
-### 8.1 Occluder wipe
-A large foreground element (blurred ~6 px) crosses at 10x the camera speed (200-235 px/f) and fills the frame for 3-4 f;
-swap the world and stop the camera dead behind it; as it clears, the new subject is revealed with a focus pull 10 -> 1.5 px
-over 5 f and secondary elements fading 0 -> 1 in 4 f. The occluder must be **in front of** the title in z.
+### 8.1 遮挡物擦除
 
-### 8.2 Carrier panel
-A full-frame panel (white or black) with a soft leading edge (120-200 px gradient mask) sweeps up at 300-400 px/f (5-6 f for
-the frame), slightly ease-out; **the next scene's hero is already on the panel**, blurred 7 px, sharpening 7, 4, 1.5, 0 as it
-settles. Tint the leading edge a hair toward the next ground. A reversed air swell ending on the settle.
-**Avoid:** a hard-edged slide (looks like a presentation push) or revealing an empty frame.
+一件大的前景元素（模糊约 6 px）以摄影机速度的 10 倍（200-235 px/f）横穿画幅，盖满画幅 3-4 f；趁它在，更换世界并让摄影机在它身后停死；它散开时，新的主体借一次 10 -> 1.5 px 的拉焦点在 5 f 内揭示，次要元素在 4 f 内从 0 淡到 1。遮挡物在 z 层级上必须位于标题**前方**。
+
+### 8.2 承载面板
+
+一块满帧面板（白色或黑色），前缘柔软（120-200 px 的渐变遮罩），以 300-400 px/f 向上扫过（穿过画幅用 5-6 f），略带 ease-out；**下一场景的主角已经在面板上**，模糊 7 px，随着落定依次变锐 7、4、1.5、0。前缘朝下一层底面的色调偏一丝。一声反向的空气涌升，结束在落定上。**避免**：硬边的滑动（读起来像演示文稿里的换页推移），或露出一个空画幅。
 
 ```tsx
 const y = mix(at(frame, s, 6, ease.out), 1080, 0);
@@ -349,50 +262,32 @@ const y = mix(at(frame, s, 6, ease.out), 1080, 0);
 </AbsoluteFill>
 ```
 
-### 8.3 Fly-through panel
-A frosted white rounded rectangle larger than the frame (its blurred edges visible as light bands just inside the frame)
-scales down toward the next window's rect over ~20 f (`cubic-bezier(0.2,0.8,0.25,1)`); the panel **is** the next
-window, and its content is already sharp on it as it lands (never a white-out frame).
+### 8.3 穿行面板
 
-### 8.4 Glass morph
-The next scene's frosted panel appears over the current picture at 60 % opacity (the area under it turned into a 12 px dot
-screen), slides 150 px while a tinted wash spreads from one side, and the picture dissolves away. The next UI arrives before
-the cut, as the transition object.
+一块比画幅更大的磨砂白色圆角矩形（它模糊的边缘在画幅内缘露出一条条光带），在约 20 f 内向下一个窗口的矩形缩小（`cubic-bezier(0.2,0.8,0.25,1)`）；面板**就是**下一个窗口，它落位时内容在它上面已经清晰（绝不要一帧白屏）。
 
-### 8.5 Canvas return
-For image tools: the full-frame picture scales to 0.94 inside a thin paper border, then 0.79 (cuts, not tweens); in a narrow
-centred window the next picture shows, widens into a card above the first, then snaps to full frame on the strongest hit.
-It says "these are pictures in an editor".
+### 8.4 玻璃变形
+
+下一场景的磨砂面板以 60 % 不透明度出现在当前画面之上（它下面的区域变成一面 12 px 的圆点屏），滑动 150 px，一片带色调的水洗色从一侧铺开，画面随之叠化而去。下一个 UI 在剪辑点之前就已到达，它本身就是转场物件。
+
+### 8.5 画布回位
+
+给图片工具用：满帧图片缩进一圈细纸边里，到 0.94，再到 0.79（硬切，不是补间）；一个窄窄的居中窗口里露出下一幅图片，拓宽成叠在第一幅之上的一张卡片，然后在最重的一记 hit 上满帧落定。它说的是“这些是编辑器里的图片”。
 
 ---
 
-## 9. Word and ground seams
+## 9. 词与底面的接缝
 
-- **Word becomes picture:** the outer words drift apart (constant ~13 px/f, 4-6 px smear) while the middle word shrinks to
-  0.87x; hard cut; the outer slots hold the next two words at the same positions, moving the same ways and decelerating
-  (140-230 px over ~25 f, asymmetric); the middle slot holds a picture card at 1.8x shrinking to rest in ~5 f.
-- **Carried word:** see `text.md` 9.3.
-- **Line holds, picture changes:** the line being read stays fixed while the picture behind it swaps on the beat (each
-  swap a real picture that says the line's next word); the line is the carrier.
-- **Dimension swing:** the same object re-seen in another projection: flat -> isometric (the camera swings in ~6 f), isometric
-  -> top-down (blocks flatten into rectangles over ~8 f), isometric -> front orthographic (a cube becomes a square card).
-  Use 3D for "concept" and flat for "interface".
-- **Tear step:** a new layer is revealed through a torn clip path whose edge advances in 4-5 steps held 5 f each (6 fps);
-  scalloped edge (bumps 40-90 px, jaggies 20-60 px) with a 4 px white fibre fringe on paper, or a band of edge dots between
-  photos; alternate the side on each new layer; the text lives on each layer.
-- **Corner collapse** and **doors part:** see `exits.md`.
+- **词变成图片**：外侧的词彼此漂开（恒定约 13 px/f，拖影 4-6 px），中间的词缩到 0.87 倍；硬切；外侧的槽位在同样的位置装上下两个词、朝同样的方向运动并减速（约 25 f 内 140-230 px，不对称）；中间的槽位装上一张 1.8x 的图片卡片，在约 5 f 内缩到静止。
+- **被承载的词**：见 `text.md` 9.3。
+- **行字停住，图片在换**：正在被读的那行字停在原地，它背后的图片踩着节拍更换（每次更换都是一幅说出那行字下一个词的真实图片）；那行字就是承载物。
+- **维度摆荡**：同一件物件被另一种投影重新看见：平面 -> 等轴测（摄影机在约 6 f 内荡过去）、等轴测 -> 俯视（方块在约 8 f 内压平成矩形）、等轴测 -> 正交正面（一个立方体变成一张方形卡片）。3D 用来讲“概念”，平面用来讲“界面”。
+- **撕纸步进**：新的一层借一条撕开的裁切路径揭示，边缘分 4-5 步推进、每步停 5 f（6 fps）；扇贝形的边缘（鼓包 40-90 px，锯齿 20-60 px），纸上带一圈 4 px 的白色纸纤维毛边，照片之间则用一条边缘圆点带；每揭一层换一次边；文字住在每一层上。
+- **角落塌缩**与**门扇分开**：见 `exits.md`。
 
-### 9.1 Ground swap under a layer that stays
-**What:** only when the story changes place or state: the subject (the product, the card, the picture, a line at
-statement size, about a sixth of the frame or more) stays exactly where it is and keeps moving while the whole world
-behind it is replaced on the downbeat. Never under a small token (a pill, a dot, a full stop): then the eye sees only the
-colour jump.
-**Numbers:** the change is one frame, on the beat, and everything behind the subject changes on that frame (ground,
-secondary objects, light): never the ground first and the card after it. On that frame the subject re-inks for the new
-ground over 2 f if it must; the camera's creep runs on across the cut unchanged; the new world is already moving.
-**Sells it:** the subject not flinching, and a reason in the story (write it next to the join in `BEATS.md`). Check its
-contrast on both grounds (4.5:1 for every word).
-**Avoid:** a fade between the grounds (mud); the subject re-laying out on the cut; a light/dark switch with no story reason.
+### 9.1 驻留图层之下的底面更换
+
+**是什么**：只在故事改变地点或状态时：主体（产品、卡片、图片、一行陈述句尺寸的文字，约占画幅的六分之一或更多）待在原地不动、继续运动，而它背后的整个世界在强拍上被换掉。绝不用在一枚小符号之下（一枚胶囊、一个圆点、一个句号）：那样眼睛只看见一次颜色的跳变。**数字**：更换就是一帧，落在节拍上，主体背后的一切都在那一帧上改变（底面、次要物件、光）：绝不底面先变、卡片后变。必要时，主体在那一帧上用 2 f 为新底面重新上墨；摄影机的缓行原样跑过剪辑点；新世界已经在运动。**卖点**：主体毫不畏缩，以及故事里的一个理由（把它写在 `BEATS.md` 里那条接场的旁边）。在两种底面上都核对它的对比度（每个词 4.5:1）。**避免**：两种底面之间的淡变（一团泥）；主体在剪辑点上重新排版；没有故事理由的明暗切换。
 
 ```tsx
 const world = frame < cut ? <Kitchen /> : <Market />;                   // the whole world, one frame, on the beat
@@ -400,21 +295,15 @@ const k = 1 + 0.0006 * (frame - s);                                     // the c
 <AbsoluteFill>{world}<div style={{ transform: `scale(${k})` }}><Card /></div></AbsoluteFill>
 ```
 
-### 9.2 Colour-flip cut (dropped)
-A hard swap of ground and ink on a beat (ink on paper becoming paper on ink, the accent taking the ground) was tried and
-dropped: it reads as a sudden colour change. When the story changes mode, change the whole world under a large subject
-(9.1) or dive into an object whose inside is the new world (2.3).
+### 9.2 变色翻转硬切（已弃用）
+
+在一拍上把底面与墨色硬性对调（纸上的墨变成墨上的纸、强调色占据底面）试过并被放弃：它读起来像一次突兀的变色。故事改变模式时，让整个世界在一件大主体之下更换（9.1），或扎进一个内部就是新世界的物件（2.3）。
 
 ---
 
-## 10. Hub and dive (chapter structure)
+## 10. 枢纽与俯冲（章节结构）
 
-**What:** a recurring map of N objects (one per feature, N = 3 ideal, 4 max), each with a label chip, drifting 1 px/f. At
-the start of each chapter the camera re-centres on a different object while the others slide out (~20 f, `ease.inOut`), then
-dives into it: it scales about its centre 1 -> 6+ over 18-22 f on an accelerating ease, and on the last frame its interior is
-already the chapter's ground (render the interior as the scene and the object's faces as masks). The way out is a snap
-zoom-out (5 f, `ease.out`) on a hit. For the climax, bring all N together, add the product object wired to each, then scatter
-them to the frame edges where they frame the lockup.
+**是什么**：一张反复出现的地图，上面有 N 件物件（每个功能一件，N = 3 最理想，至多 4），各带一枚标签芯片，以 1 px/f 漂移。每个章节开场时，摄影机重新居中到另一件物件上，其余物件滑出（约 20 f，`ease.inOut`），然后扎进它：它绕自己的中心、以一条加速曲线在 18-22 f 内从 1 放大到 6 倍以上，最后一帧上它的内部已经是这个章节的底面（把内部渲染成场景，把物件的各个面当作遮罩）。出来的路是一记 hit 上的瞬时拉远（5 f，`ease.out`）。到了高潮，把全部 N 件聚到一起，加上与每一件相连的产品物件，再把它们撒向画幅边缘，围住组合字标。
 
 ```tsx
 const dive = at(frame, s, 20, ease.in);
@@ -422,29 +311,21 @@ const dive = at(frame, s, 20, ease.in);
   <Hub focus={i} />
 </Camera>
 ```
-**Avoid:** a different visual for the hub each time it returns (it is a place; it must be recognised instantly).
+**避免**：枢纽每次回归都换一种视觉（它是一个地方；必须能被瞬间认出）。
 
 ---
 
-**A clip inside a scaled layer.** A `clip-path` (an iris, a window, a tile mask) is measured in its own element's box: inside a
-camera or any scaled layer it opens off target by the scale. Put the turn outside the camera, in frame pixels, and place
-it with `toScreen` (which follows the camera's pan, zoom and tilt).
+**缩放图层之内的裁切**。一条 `clip-path`（一个光圈、一个窗口、一块瓦片遮罩）按它自己元素的方框来度量：在摄影机之内或任何缩放图层之内，它会按缩放比例偏离目标张开。把转场放在摄影机之外、以画幅像素计，并用 `toScreen` 摆放（它跟随摄影机的平移、缩放与倾斜）。
 
-## Not in the kit yet (build these by hand from the recipes above)
+## 尚未进工具包的（按上文配方手工搭建）
 
-- **`CarriedCut`** (or `carry()` helpers): outgoing `accel` + speed blur and incoming geometric decay with matched velocity,
-  computed from one `v` and `dir`, so seams are matched by construction.
-- **`Iris` options:** `lobes` (lobed outline generator), `two-circle` intersection (lens iris with rims and glow), `keys` for
-  a custom radius curve (fast-slow-fast), `fromEffect={false}` (no scale/blur on the outgoing shot, needed for "iris under the
-  UI" where the UI stays on top).
-- **`Pixelate`:** non-square blocks, mean-colour averaging (the `feFlood` trick samples a point, it does not average), an
-  explicit block-size list, and a `flare` pre-roll.
-- **`TileFlood`:** isometric rhombus floor with seeded cluster flips (fast and slow modes).
-- **`CarrierWipe`**, **`PushWipe`** (two stages with a mid-hold, pushed footage at 0.5x, edge shadow), **`FlyThroughPanel`**,
-  **`GlassMorph`**, **`TearStep`**, **`CanvasReturn`**, **`CellBloom`**.
-- **`BlurMorph`:** A/B crossfade inside a stage blur pulse with B's shrink landing.
-- **`HiddenCut`:** a camera whip helper that switches `state` on its fastest frame and applies the jump and decay.
-- **`ZoomThrough` window mode:** grow a mask rect (not the whole layer) and scale the content less (depth), from a target
-  element's rect rather than a point.
-- **`Push`:** real directional smear (ghost copies) instead of `scaleX` stretch + isotropic blur.
-- **`Hub`:** a component for N labelled objects with focus, slide-out of the others, dive and snap-out.
+- **`CarriedCut`**（或 `carry()` 辅助函数）：离场侧 `accel` 与速度模糊，入场侧速度匹配的几何衰减，全部由一个 `v` 和一个 `dir` 算出，让接缝在构造上就速度匹配。
+- **`Iris` 的选项**：`lobes`（分瓣轮廓生成器）、`two-circle` 交叠（带亮边与辉光的镜头光圈）、`keys` 自定义半径曲线（快-慢-快）、`fromEffect={false}`（离场镜头不缩放、不模糊，“界面之下的光圈”这种 UI 留在顶层的场合需要它）。
+- **`Pixelate`**：非正方形的方块、平均色取色（`feFlood` 的技巧采样的是一个点，并不做平均）、一个显式的方块尺寸列表，以及一段 `flare` 预卷。
+- **`TileFlood`**：等距菱形地板，带种子化的成簇翻转（快慢两档）。
+- **`CarrierWipe`**、**`PushWipe`**（两段、中途保持、被推的实拍素材以 0.5 倍运动、边缘投影）、**`FlyThroughPanel`**、**`GlassMorph`**、**`TearStep`**、**`CanvasReturn`**、**`CellBloom`**。
+- **`BlurMorph`**：舞台模糊脉冲之内的 A/B 交叉叠化，B 靠缩小落位。
+- **`HiddenCut`**：一个摄影机甩镜辅助函数，在它最快的那一帧上切换 `state`，并施加跳变与衰减。
+- **`ZoomThrough` 的窗口模式**：长大一个遮罩矩形（而不是整层）、内容长得更少（纵深），从目标元素的矩形出发，而不是从一个点出发。
+- **`Push`**：真正的方向性拖影（重影副本），而不是 `scaleX` 拉伸 + 各向同性模糊。
+- **`Hub`**：一个承载 N 件带标签物件的组件，带焦点、其余物件滑出、俯冲与瞬时拉远。
