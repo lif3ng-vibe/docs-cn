@@ -1,28 +1,28 @@
 ---
-title: "Graphic tools"
+title: "图形工具"
 ---
 
-# Graphic tools
+# 图形工具
 
-[Choose the relationship](/studio/motion-design#choose-the-handoff) in the film. Use the short setup below with **one** example. Every section can be tried independently. Replace the sample copy, timing, gesture and art with your own. The Python helpers are optional.
+在影片里[选定交接](/studio/motion-design#choose-the-handoff)。用下面的简短搭建配**一个**示例即可。每一节都可以单独尝试。把示例文案、时序、手势和画面美术换成你自己的。Python 辅助函数是可选的。
 
-| Job | Example |
+| 任务 | 示例 |
 | --- | --- |
-| Direct the read | [Follow a phrase](/studio/graphic-tools#follow-a-phrase), [give the entrance a shutter](/studio/graphic-tools#keep-the-word-sharp-at-rest), [stagger a movement](/studio/graphic-tools#vary-just-the-starts) |
-| Keep the sentence continuous | [Open one slot](/studio/graphic-tools#make-an-opening), [rewrite two parts](/studio/graphic-tools#rewrite-a-line), [change the weight of a word](/studio/graphic-tools#let-pressure-change-one-word) |
-| Animate a stroke | [Fit a line of type](/studio/graphic-tools#let-the-line-follow-the-subject), [correct a curve](/studio/graphic-tools#revise-a-stroke-while-it-is-being-drawn), [print on a ribbon](/studio/graphic-tools#keep-artwork-and-lettering-on-one-surface), [paint](/studio/graphic-tools#draw-part-of-a-textured-stroke), [unroll](/studio/graphic-tools#unroll-a-painting-into-a-control) |
-| Carry a shape into a new image | [Match outlines](/studio/graphic-tools#give-a-stroke-another-job), [keep counters open](/studio/graphic-tools#keep-the-opening-inside-a-letter), [open a stroke](/studio/graphic-tools#fill-the-frame-from-a-stroke), [change two layers at one edge](/studio/graphic-tools#coordinate-a-crossing), [merge ink](/studio/graphic-tools#paint-moving-ink) |
-| Move a shot through lettering | [Hold the projection](/studio/tools#play-footage-through-type), [change the ink in print dots](/studio/effects#hold-the-edge-on-type) |
-| Arrange a group | [Protect the reading space](/studio/graphic-tools#move-a-collection-around-the-read) |
-| Check a transition | [Spot collisions and covered letters](/studio/graphic-tools#check-a-moving-line), [measure a join](/studio/graphic-tools#compare-both-sides-of-a-cut) |
+| 引导阅读 | [跟随一个短语](/studio/graphic-tools#follow-a-phrase)、[给入场加一道快门](/studio/graphic-tools#keep-the-word-sharp-at-rest)、[错开一次动作](/studio/graphic-tools#vary-just-the-starts) |
+| 让句子保持连贯 | [打开一个空位](/studio/graphic-tools#make-an-opening)、[重写两处文字](/studio/graphic-tools#rewrite-a-line)、[改变一个词的字重](/studio/graphic-tools#let-pressure-change-one-word) |
+| 让笔画动起来 | [让一行文字贴合路径](/studio/graphic-tools#let-the-line-follow-the-subject)、[边画边修正一笔](/studio/graphic-tools#revise-a-stroke-while-it-is-being-drawn)、[印上一条弯带](/studio/graphic-tools#keep-artwork-and-lettering-on-one-surface)、[作画](/studio/graphic-tools#draw-part-of-a-textured-stroke)、[摊平](/studio/graphic-tools#unroll-a-painting-into-a-control) |
+| 把一个形状带进新画面 | [对齐轮廓](/studio/graphic-tools#give-a-stroke-another-job)、[保住字腔](/studio/graphic-tools#keep-the-opening-inside-a-letter)、[从一笔撑满画面](/studio/graphic-tools#fill-the-frame-from-a-stroke)、[在一条边上换掉两层](/studio/graphic-tools#coordinate-a-crossing)、[融合墨迹](/studio/graphic-tools#paint-moving-ink) |
+| 用字形绘制承载镜头 | [托住投影](/studio/tools#play-footage-through-type)、[换掉印刷网点里的墨色](/studio/effects#hold-the-edge-on-type) |
+| 排布一组元素 | [守住阅读空间](/studio/graphic-tools#move-a-collection-around-the-read) |
+| 检查一次转场 | [找出碰撞与被盖住的字母](/studio/graphic-tools#check-a-moving-line)、[量一量接缝](/studio/graphic-tools#compare-both-sides-of-a-cut) |
 
-## Set up the drawing
+## 搭建绘图环境
 
-Use the [local Python environment](/studio/tools#keep-type-sharp-through-a-camera-move) for this project. Place the installed skill’s `scripts` directory on the Python path. The drawings below use pixels on a 1920 × 1080 canvas. Supply a licensed, regular-width sans. The shared variables and imports for any one of the examples are below.
+本项目请使用[本地 Python 环境](/studio/tools#keep-type-sharp-through-a-camera-move)。把已安装技能的 `scripts` 目录加进 Python 路径。下面的绘图都以像素为单位，画在 1920 × 1080 画布上。请自备一款有授权的常规宽度无衬线字体。每个示例共用的变量与导入如下。
 
-For a Skia scene, start each frame with an opaque background. Return `g.rgb(surface.makeImageSnapshot())` to `stage.render`. This reads either RGBA or BGRA directly from the CPU raster and returns a fresh, packed RGB array. Use an ordinary 8-bit sRGB drawing surface. OpenCV is optional for the channel conversion. On a shared machine, budget its worker threads along with FFmpeg's. Measure one moving shot at final size and compare a few frames pixel for pixel before changing a rendering path.
+Skia 场景请以不透明背景作为每帧的起点。把 `g.rgb(surface.makeImageSnapshot())` 返回给 `stage.render`。它会直接从 CPU 栅格读取 RGBA 或 BGRA，并返回一份新打包的 RGB 数组。绘图表面用普通的 8 位 sRGB 即可。通道转换可以用 OpenCV，但并非必需。在共享机器上，给它分配的 worker 线程要和 FFmpeg 的线程一起纳入预算。改动任何渲染路径之前，先按最终尺寸量一个运动镜头，并逐像素比较几帧。
 
-Cache shapes outside the frame loop. Substitute your own font path.
+形状要缓存在帧循环之外。字体路径换成你自己的。
 
 ```python
 import numpy as np
@@ -37,9 +37,9 @@ black = sk.Paint(AntiAlias=True, Color=0xff171612)
 blue = sk.Paint(AntiAlias=True, Color=0xff2746ed)
 ```
 
-## Follow a phrase
+## 跟随一个短语
 
-Choose this when a thought benefits from forward motion. A translation, spoken quote or moving highlight can have a **destination within the line**. Set a cue where each spoken group should come into focus. Keep one group fully readable at each cue. The eye should be able to follow the words even before the next cue. Save a long horizontal pass for a purposeful accent.
+当一个想法适合向前推进时选这一招。翻译句、口播引语或移动的高亮都可以**在行内有一个终点**。在每个口播语组应当聚焦的地方设一个提示点。每个提示点上都有一组文字完整可读。即使还没到下一个提示点，眼睛也应该能跟上文字。长距离的横向移动留给有意图的强调。
 
 ```python
 run = kt.title(font, "Can you hear the difference?", size=89)
@@ -52,15 +52,15 @@ def focus(canvas, frame):
     return read.box
 ```
 
-`holds` are optional durations in the same units as the marks. Here attention rests from 8 to 13, travels to 24 and stays there through 35. Keep a little travel time before each new mark. Without holds the reading point flows through the whole line.
+`holds` 是可选的停留时长，单位与标记点相同。在这个例子里，注意力从 8 停留到 13，移动到 24，并在 35 之前一直停在那里。每个新标记点之前要留一点移动时间。没有 holds 时，阅读点会一路滑过整行。
 
-`box` follows the visible LTRB bounds through the line. It can drive a moving selection, focus mask or opening. The letter groups stay together. For control over individual words, paint the `groups` returned at that instant. Each has a shaped `ink`, a shared `dx` and a `remaining` value from zero in focus to one at rest.
+`box` 会给出整行过程中可见的 LTRB 边界。它可以驱动移动的选区、聚焦遮罩或开场。字母组保持成整体。要控制单个词，就绘制当时返回的 `groups`。每一组都有塑形好的 `ink`、共享的 `dx`，以及一个从零（聚焦中）到一（静止时）的 `remaining` 值。
 
-For a short line, the text stays still inside `span`. For a deliberate long pass, shape a single run with [lettering](/studio/tools#keep-type-sharp-through-a-camera-move) and set a narrower reading span. The whole line can then move with continuous speed between cues. The span controls the active position. Set your own clip for the surrounding words. Check the first and last word, both sides of each transfer and any clipped context. If a viewer has to chase the noun, rephrase.
+短句可以让文字在 `span` 内保持不动。要走一次从容的长距离横移，就用[字形绘制](/studio/tools#keep-type-sharp-through-a-camera-move)塑形单个 run，并设一个更窄的阅读区间。这样整行文字就能以连续速度在提示点之间移动。`span` 控制活动位置。周围文字的裁剪请自己设置。检查第一个词和最后一个词、每次交接的两侧，以及任何被裁到的上下文。如果观众得追着名词跑，就改写句子。
 
-## Keep the word sharp at rest
+## 让词静止时依然锐利
 
-A fast entrance only needs exposure **during travel**. A long dissolve, a soft glow or several offset copies can leave the line weak even after it lands. Try a one-sided entrance under a clean edge. Translate the shaped group as one piece and expose only its actual movement.
+快速入场只需要在**移动过程中**有曝光。漫长的叠化、柔和的辉光或几层错位副本，都可能让这行字落定之后依然发虚。试试在一条干净边缘之下做单侧入场。把塑形后的组作为整体平移，只对它真实的移动量做曝光。
 
 ```python
 answer = kt.title(font, "One more turn", size=102, tracking=-.03)
@@ -78,15 +78,15 @@ def enter(canvas, frame):
     canvas.restore()
 ```
 
-Here `frame` is a frame number, including any fractional part. `path_at` supplies one filled path for each instant. The ink can have a stationary shader. Equal poses stay vector-sharp. The exposure buffer follows the visible crop. If one frame moves 70 pixels, a 0.4 shutter spreads ink over about 28 pixels. Try 14–28 samples locally and inspect the thinnest stems. At a cut use `cut=True` to take all samples on the incoming side.
+这里的 `frame` 是帧号，可以带小数部分。`path_at` 为每个瞬间提供一条填充路径。墨迹可以带一个静止的着色器。相同的姿态保持矢量级锐利。曝光缓冲会跟随可见的裁剪范围。如果某一帧移动了 70 像素，0.4 的快门会把墨迹摊开约 28 像素。本地试试 14–28 个采样，并检查最细的主干笔画。在剪辑点上用 `cut=True`，让全部采样都取自入场一侧。
 
-Use an unscaled drawing canvas for a full-size title. If a parent scales up the artwork, increase `density` to match. For changing occlusion, moving paint, an animated camera or several overlapping planes, sample their **composite** with [stage](/studio/tools#render-and-mix). Choose one exposure for each moving layer. Applying both to the same action can leave it too soft.
+满幅标题要用未经缩放的绘图画布。如果父级把画面放大了，就把 `density` 调高到匹配。遇到遮挡变化、移动的颜料、动画相机或多层叠压，就用 [stage](/studio/tools#render-and-mix) 对它们的**合成结果**采样。每个运动层各选一种曝光。把两种曝光套在同一个动作上，会让它过于发糊。
 
-## Vary just the starts
+## 只让起点错开
 
-In the [fourth live study](/studio/motion-design#try-the-live-studies), moving the starts of nine identical jumps turns one word into a wave. Compare the **same drawing at the same time** at two different delays. The motion is the point of this particular sentence. In ordinary prose keep spoken groups together.
+在[第四个实时习作](/studio/motion-design#try-the-live-studies)里，把九个相同跳跃的起点错开，就让一个词变成了波浪。在两种不同的延迟下比较**同一时刻的同一画面**。对这句话来说，动作本身就是重点。在普通行文里，口播语组要保持在一起。
 
-Shape the complete line. A pair that fits beautifully on a baseline can collide when one letter passes the other. Open only the tight gaps **before** lifting, keep that space for the whole crossing and give it back once the last letter lands. Here `step` is a nonnegative delay in frames at 60 fps.
+先把整行文字塑形完成。在基线上看起来严丝合缝的一对字母，等其中一个越过另一个时可能相撞。在抬升**之前**只把过紧的缝隙打开，整个交叉期间保留这个空间，最后一个字母落定后再还回去。这里的 `step` 是 60 fps 下以帧计的非负延迟。
 
 ```python
 title = kt.title(font, "Everybody", size=206, tracking=-.02)
@@ -113,11 +113,11 @@ def lift(canvas, frame, step=3):
     g.expose(canvas, moving, frame, black, shutter=.36, samples=8)
 ```
 
-Look at frames 24 and 36 with `step=0`, then with `step=3`. Time the next change from the last arrival. For example, transfer the delay to the starts of three bands in a mark. [Check real contacts](/studio/graphic-tools#check-a-moving-line) with `dict(enumerate(passes(f, 3)))`. A shaping cluster can contain more than one character. For connected writing, use contiguous word groups in visual order and keep the joins intact.
+用 `step=0` 看 24 帧和 36 帧，再用 `step=3` 看一遍。下一次变化的时刻从上一次落定开始起算。比如，把延迟转移到某个标记中三条笔带的起点上。用 `dict(enumerate(passes(f, 3)))` [检查真实接触](/studio/graphic-tools#check-a-moving-line)。一个塑形簇可能包含不止一个字符。对连写文字，要按视觉顺序使用连续的词组，并保持连接处完好。
 
-## Let the line follow the subject
+## 让线条跟随主体
 
-When an actual route, seam or bend matters, take a legible line through it. Keep the letters upright enough to read. A short ride onto the curve and a confident cut off it often work better than circling the whole picture.
+当真实的路线、接缝或弯曲本身很重要时，就让一条可读的线穿过去。字母要保持足够直立以便阅读。在曲线上短短骑一段，再干脆利落地离开，往往比绕着整个画面兜圈更有效。
 
 ```python
 words = kt.title(font, "By the river", size=102, tracking=-.02)
@@ -131,15 +131,15 @@ def bend(canvas, strength):
     canvas.drawPath(typeway.at(river), black)
 ```
 
-With a straight path through its center and `strength=0`, the line returns to the original ink. Rebuild a changing curve at each exposure. For a fixed one, cache it. Advance the second argument of `at` by **distance along the curve**, in output pixels. Extend open ends far enough to hold every cluster center, including the last one as it leaves the frame. For a straight exit use `typeway.at(river, distance, extend=True)` to continue on both end tangents. Check the lettering just before the cut and on the next exposure. A closed path wraps. Use `pieces` for separate colors. It returns pairs of original ink and placed path.
+让路径从文字中心直线穿过、`strength=0` 时，线条会回到原始墨迹。会变化的曲线要在每次曝光时重建；固定不变的可以缓存。`at` 的第二个实参按**沿曲线的距离**推进，单位是输出像素。开放端要延伸得足够远，能容纳每一个簇的中心，包括最后一个离开画面的。直线出画就用 `typeway.at(river, distance, extend=True)`，沿两端切线继续延伸。在剪辑点之前和下一次曝光时检查字形绘制。闭合路径会回绕。要分色就用 `pieces`，它返回原始墨迹与放置后路径的成对结果。
 
-For a drawn search, underline or highlight, use the same path for the pen and the ink. `river.segment(0, distance)` returns both tips and the corners between them. Place the nib at the last point. Delay the matching results until a distinctive stroke actually exists. A trailing section can start later or run backward. On a closed loop, continue past its length to cross the seam, up to one lap at a time.
+画出来的搜索线、下划线或高亮，让笔和墨迹用同一条路径。`river.segment(0, distance)` 返回两端笔尖以及之间的拐点。把笔尖放在最后一个点上。等一条有辨识度的笔画真正出现后，再让匹配结果登场。拖尾的部分可以晚一点开始，也可以倒着走。在闭合环线上，可以越过其长度继续前进以跨过接缝，一次最多绕一圈。
 
-Type rides the curve in shaped clusters. For connected lettering or a long word on a turn, test `g.TypeOnPath(words, groups=["By the", "river"])` to hold each group rigid. Watch the tightest inside gap. Ease the turn, increase the radius or shorten the line if letters collide. A sharp line coming home to its exact position can land on the last syllable.
+文字以塑形后的簇为单位骑在曲线上。对连写的字形绘制或转场中的长单词，试试 `g.TypeOnPath(words, groups=["By the", "river"])`，让每一组保持刚性。留意最紧的内侧间隙。字母相撞时，就放缓转弯、加大半径或缩短这行字。一条锐利的线回到它的精确位置时，可能正好落在最后一个音节上。
 
-### Revise a stroke while it is being drawn
+### 边画边修正一笔
 
-A rough mark can become its approved drawing in one pass. Keep the two tips registered. Match the top of each loop, each corner or the points where a handwritten line changes direction. Advance the change with the pen. Hold a word, file address or other evidence still to show what survives the revision.
+一道粗糙的笔迹可以在一次绘制中变成它被认可的画法。两端笔尖要对位。对齐每个环的顶部、每个拐角，或手写线改变方向的位置。修正随笔尖一起推进。让某个词、文件地址或其他证据保持不动，以展示修改之后保留下来的东西。
 
 ```python
 rough = [(320, 580), (410, 499), (587, 413), (681, 553),
@@ -161,11 +161,11 @@ def correct(canvas, f):
         canvas.drawCircle(x0, y0, 16, blue)
 ```
 
-Both lines run from the first point to the last. Supply only interior pins, in increasing order for both paths. Each number is a vertex index, starting at zero. Reverse a line first if its pen travels the wrong way. `run` is fractional distance along the original. Each section retains every corner from both drawings. Check that the gesture still makes sense between pins. For an enclosed shape use [matched outlines](/studio/graphic-tools#give-a-stroke-another-job).
+两条线都从第一个点走到最后一个点。只提供内部对位点，且在两条路径上都按递增顺序给出。每个数字都是从零起的顶点索引。如果某条线的笔尖走向不对，先把它反转。`run` 是沿原始线的分数距离。每一段都保留两份画法中的每个拐角。检查各对位点之间的手势是否仍然成立。封闭形状请用[对齐的轮廓](/studio/graphic-tools#give-a-stroke-another-job)。
 
-### Keep artwork and lettering on one surface
+### 让画面与字形绘制共处一个表面
 
-Use `TypeOnPath` when the viewer is following a route. Use `Ribbon` when the ink is **printed onto the thing that bends**. The second version distorts the actual strokes. Try both on a four-frame approach to the change, then check the longest reading hold. Use a mild bend for a long read.
+观众在跟随一条路线时用 `TypeOnPath`。墨迹是**印在会弯曲的东西上**时用 `Ribbon`。第二种会真正扭曲笔画。在靠近变化处的四帧上两种都试一遍，然后检查最长的阅读停留。长阅读用平缓的弯曲。
 
 ```python
 words = kt.title(font, "By the river", size=102, tracking=-.02)
@@ -184,11 +184,11 @@ def turn(canvas, strength, art=None):
     return strip.at(.65, .5)  # same point on the moving illustration
 ```
 
-With two independently animated edges, supply corresponding pairs to `g.Ribbon(first, second)`. A shared list of fractional `knots` places the contacts along the source. Keep every quad convex. Ease a turn or narrow the gap if edges cross. Check distant sections for overlap too. Use `band(start, stop)` to clip a section or attach a second layer. The outline, contact and image all use the same coordinates. Preserve enough detail for the largest on-screen view. Include source padding around the lettering. Compare the first and last flat frames with the original art.
+两条边各自独立动画时，给 `g.Ribbon(first, second)` 提供对应的两条边。一份共享的分数 `knots` 列表把接触点沿源线排布。每个四边形都要保持凸。两边交叉时，就放缓转弯或收窄间隙。远处的段落也要检查是否重叠。用 `band(start, stop)` 裁出一段或挂上第二层。轮廓、接触点和图像都使用同一套坐标。为最大的屏上视图保留足够的细节。字形绘制周围要带上源图留白。把展平的第一帧和最后一帧与原始画面比较。
 
-### Draw part of a textured stroke
+### 只画有质感笔画的一段
 
-Keep a print, a handwritten correction or an animated logo attached to one moving tip. Sample the center of the stroke, its width and the instant of each pass. Use the same values for the picture, the position of the tool and a sound such as bristles pressing into paper. A pause can matter as much as a flick.
+让一个印章、一处手写修改或动态 logo 贴附在移动的一端笔尖上。采样笔画的中心、宽度，以及每一遍经过的时刻。画面、工具位置，以及类似笔毛压进纸面的声音，都用同一组数值。一次停顿和一次轻扫同样重要。
 
 ```python
 def stroke_pass(image):
@@ -206,13 +206,13 @@ def stroke_pass(image):
     return paint_stroke
 ```
 
-The example crosses itself. Stop halfway. Only the first pass should be visible at the crossing. At the end the second pass covers the first. A screen-space clipping path could reveal both at the first contact. The print instead reads `start` and `stop` in the **original artwork**, so every fiber stays in its own place. Start at the current tip minus a chosen distance to leave a moving tail. To shape the tip, pass a Skia shader with an alpha edge as `mask`, in the image's own pixel coordinates.
+这个示例会自交。画到一半就停。交叉处应该只看得见第一遍。到结尾时第二遍盖住第一遍。若用屏幕空间的裁剪路径，第一次接触时两遍都会露出来。而这个印章读取的是**原始画面**中的 `start` 和 `stop`，所以每一根纤维都待在自己的位置上。从当前笔尖减去一段选定距离开始，就能留下一条移动的尾巴。要塑形笔尖，就把一个带 alpha 边缘的 Skia shader 作为 `mask` 传入，坐标用图像自身的像素坐标。
 
-Keep the cross sections convex. For a translucent image or an intentional overlap, paint transparent padding into its long edges and set `bleed=0` to avoid extra overlap. For opaque art with a hard edge use the default bleed for a smooth silhouette. Prepare again if the actual bend changes. The example uses short linear intervals to keep the pause exact. For a hand-drawn gesture use recorded times or a dense, smoothly spaced set of samples.
+横截面要保持凸。图像半透明或有意重叠时，在其长边里画入透明留白，并设 `bleed=0` 以避免额外重叠。边缘硬朗的不透明画面用默认 bleed，可以得到平滑的轮廓。实际弯曲变了就要重新 prepare。示例用短小的线性区间来保证停顿精确。手绘的手势则用录制的时间，或一组密集且间距平滑的采样。
 
-### Unroll a painting into a control
+### 把一幅画摊平成一个控件
 
-A time graph can carry the actual color and thickness of a drawing. A stroke on a map can straighten into the strip used to choose a route. Give each point a place in both images. Choose a pivot the viewer already recognizes, such as a moving pen or a station. A straight blend between points can collapse a reversing segment. `Bend` interpolates the distance and direction between stations, keeping the surface continuous through a half turn.
+时间图表可以承载一幅画的实际颜色与粗细。地图上的一笔可以拉直成用来挑选路线的条带。让每个点在两幅图像里都有位置。选择观众已经认得的枢轴，比如移动的笔或一个车站。点与点之间的直线混合会把折返的段落压塌。`Bend` 在站点之间插值距离与方向，让表面在整个半圈中都保持连续。
 
 ```python
 def unroll(image):
@@ -231,11 +231,11 @@ def unroll(image):
     return turn_page
 ```
 
-By default the pivot takes a straight path between the two drawings. Pass `pin=(x, y)` to `at` to steer it explicitly. Both surfaces need the same winding and matching artwork coordinates. Choose knots carefully when time and distance differ. Try `turns=1` or `-1` on the constructor for a different rotation. Check the entire move. If the inside of a tight turn folds, first adjust the shape. If a change in width makes sense there, try `bend.at(t, narrow=True)` to limit the local width. Distant parts may still cross. Use a fixed texture with padding and check which pass should stay on top.
+默认情况下枢轴在两份画法之间走直线。给 `at` 传 `pin=(x, y)` 可以显式掌控它的走向。两个表面需要相同的绕向和匹配的画面坐标。时间与距离不一致时要仔细选 knots。想要不同的旋转，试试构造器的 `turns=1` 或 `-1`。检查整个运动过程。急弯的内侧折叠时，先调整形状。如果在那里改变宽度说得通，就用 `bend.at(t, narrow=True)` 限制局部宽度。远处的部分仍可能交叉。使用带留白的固定纹理，并确认哪一遍应该在上层。
 
-## Make an opening
+## 打开一个空位
 
-Open a gap at the exact position of the insertion. Keep the two surviving parts of the sentence fixed on their original baseline while the words change.
+在插入内容的确切位置打开一道缺口。词句更替时，句子里保留下来的两部分要钉在原来的基线上不动。
 
 ```python
 a = kt.title(font, "Just a minute", size=98)
@@ -254,11 +254,11 @@ def draw(canvas, p, extra):
     return view
 ```
 
-`view.start` and `view.stop` follow the visible inner edges. `view.box(height, pad=…)` gives an LTRB box. Wait for enough space. Use `left_share=0` to keep expansion off the left side, or `1` to hold the right. To open and close a single line, omit `to` and animate only `extra`. For a replacement, clear the old middle, move the sides, then bring in the new middle. Pass `dy` and a `clip` box to `insert` to mask the moving insert. Omit the call for a picture. Preserve the same face, size and tracking. Keep full shaping clusters on each side.
+`view.start` 和 `view.stop` 跟随可见的内侧边缘。`view.box(height, pad=…)` 给出一个 LTRB 盒子。要等到足够的空间再动手。用 `left_share=0` 让扩张不占左侧，或用 `1` 钉住右侧。想开合同一行文字，就省略 `to`，只动画 `extra`。做替换时，先清空旧的中段，移动两侧，再引入新的中段。给 `insert` 传 `dy` 和一个 `clip` 盒子，可以为移动中的插入内容做遮罩。换成一整幅图片就省略这次调用。保持相同的字体、字号和字距。两侧都要保留完整的塑形簇。
 
-## Rewrite a line
+## 重写一行
 
-Suppose sharing expands from one photo to the entire album. Let the language change in the same gesture. Keep “Share” and “with” in view. Let the last group answer a fraction later. Keep the period with the final word. Shape both finished readings at their actual size.
+假设分享从一张照片扩展到整本相册。让文字在同一个动作里完成更替。让 “Share” 和 “with” 保持在视野内。让最后一组晚一小拍接上。句号跟住最后一个词。两份最终读法都按实际尺寸塑形。
 
 ```python
 small = kt.title(font, "Share one photo with Kim.", size=78)
@@ -279,15 +279,15 @@ def expand(canvas, frame):
         part.draw(canvas, blue, incoming=True, dy=105*(1-p), mask=view)
 ```
 
-`at` sets the spacing. Each replacement has a separate clock. The two paths, `part.old` and `part.new`, already follow their moving space in the line. To use a picture instead, follow `part.start`, `part.stop` and `part.baseline`. The top and bottom of the mask are absolute. Size it for the actual accents and descenders. Without a mask the draw call checks that the ink fits.
+`at` 负责设定间距。每个替换都有自己独立的时钟。`part.old` 和 `part.new` 两条路径已经跟随它们在这行字里移动的空间。改用图片的话，就跟随 `part.start`、`part.stop` 和 `part.baseline`。遮罩的上下边界是绝对值。要按实际的变音符号和降部来定尺寸。不给遮罩时，绘制调用会自行检查墨迹是否放得下。
 
-Sizes may differ. The held forms and both replacements follow that size change. Keep the same font and weight. Try moving a headline verb to the corresponding UI control. If a departing letter appears to form a new word against the verb, mask the **whole** departing group above or below the baseline. Step through its last six frames and read what actually appears. Horizontal travel can briefly turn “draw it” into “drawit”.
+尺寸可以不同。保留的字形和两个替换都会跟随这个尺寸变化。字体和字重要保持一致。试着把标题里的动词移交到对应的 UI 控件上。如果离开的字母看起来会顶着动词拼出新词，就在基线上方或下方把**整个**离开的组遮掉。逐帧过一遍它最后六帧，读一读实际出现的字。横向移动可能让 “draw it” 一瞬间变成 “drawit”。
 
-For repeated words, use a tuple like `("day", 0, 1)` to take the first occurrence into the second. Resolve substring matches explicitly. Keep the same shaped forms in the same visual order. Choose another anchor or cut on the change if the letters have to cross. For fewer moving parts, retain [one short phrase](/studio/type-and-vfx#keep-the-letters-that-do-both-jobs).
+对重复出现的词，用 `("day", 0, 1)` 这样的元组把第一次出现接到第二次。子串匹配要显式处理。塑形后的字形要保持同样的视觉顺序。字母不得不交叉穿过时，就另选锚点，或在变化处剪开。想让动的东西更少，就保留[一个短短的短语](/studio/type-and-vfx#keep-the-letters-that-do-both-jobs)。
 
-### Let pressure change one word
+### 让压感改变一个词
 
-A drawing tool can record pressure. Time the thickest part of the brush to a fresh impression of “hard” in the sentence “How hard did you press?” The words on either side give up exactly the space it gains. Keep the question legible through the change. Take the pressure from the gesture in the film. A second independent bounce can make it look like the hand pressed twice.
+绘图工具可以记录压感。在 “How hard did you press?” 这句话里，让笔刷最粗的一段对准 “hard” 一次新的按压显现。两侧的词恰好让出它多占的空间。变化全程问题都要保持可读。压感取自影片中的手势。再加一次独立的回弹，会让人以为手按了两次。
 
 ```python
 import lettering as lt
@@ -309,11 +309,11 @@ def pressure(canvas, value):
     canvas.drawPath(accent, blue)
 ```
 
-With a static face the accent grows a little from its baseline. Both versions use the actual outlines and spacing. `pin=0` holds the left edge of the word. At `1` the right edge stays still. For a repeated word, pass the zero-based `occurrence` in the **original** line to `emphasize`. Select the replacement from its own complete line. Keep each ligature and attached mark together. For touching neighbors include the entire group. Check the widest frame and the tallest accent with the actual crop.
+用静态字体时，强调词会从基线向上略微变高。两个版本都用真实的轮廓和间距。`pin=0` 钉住词的左边缘；`1` 则让右边缘不动。对重复的词，把**原始**行中从零起的 `occurrence` 传给 `emphasize`。替换要从它自己完整的一行中选取。每个连字和附着符号都要保持成组。相邻字母相碰时，把整组都包进来。用实际裁剪检查最宽的一帧和最高的强调。
 
-## Give a stroke another job
+## 给一笔派上别的用场
 
-A text cursor can become a play button when a transcript starts speaking. Keep its left edge still. The middle of its right edge becomes the tip. Draw the final play triangle as a real path and land on the opening syllable.
+字幕稿开始朗读时，文字光标可以变成播放按钮。左边缘保持不动。右边缘的中点变成尖端。最终的播放三角形要画成真正的路径，并落在开头的音节上。
 
 ```python
 bar = [(910, 474), (924, 474), (924, 540), (924, 606), (910, 606)]
@@ -325,13 +325,13 @@ def speak(canvas, p):
     canvas.drawPath(cursor.at(p), blue)
 ```
 
-Use one closed contour per path. Match corners in screen pixels and add a pair at every change of function, such as a stem becoming a shoulder. The outline can begin anywhere and wind in either direction. The default `step=2` samples in pixels. Reduce it to refine curves. A pair must snap to actual points within `tolerance=4`. Check the first and last **moving** frames as well as the halfway pose.
+每条路径只用一条闭合轮廓。在屏幕像素上对齐拐角，并在每一处功能变化上加一对点，比如竖笔变成弧肩的地方。轮廓可以从任意位置开始，绕向也不限。默认的 `step=2` 以像素为单位采样。调小它可以细化曲线。每一对点都必须在 `tolerance=4` 内吸附到真实点上。首尾两帧**运动中的**画面和中间姿态都要检查。
 
-For an asymmetric move, use the x or y component of `cursor.pair.start` to delay part of the change and supply a phase per vertex to `at`. Keep neighboring delays close enough to avoid folds. The endpoints at zero and one are the original paths. Pair holes separately or switch to [coverage](/studio/graphic-tools#paint-moving-ink) when the number of openings changes.
+不对称的运动，可以用 `cursor.pair.start` 的 x 或 y 分量让一部分变化延后，并给 `at` 提供逐顶点的相位。相邻延迟要足够接近，避免出现折叠。零和一两个端点就是原始路径。孔洞要单独配对；开口数量变化时，改用[覆盖绘制](/studio/graphic-tools#paint-moving-ink)。
 
-### Keep the opening inside a letter
+### 让开口留在字母内部
 
-A pair of loops on a sketch can become the two “o”s in a name. Retract the connecting strokes first. Give the two loops slightly different arrival times. Each must still have a hole on the last moving frame. Here is one loop becoming the first “o” in “book”.
+草图上的一对环可以变成名字里的两个 “o”。先把连接笔画收回去。给两个环稍微错开的到达时间。在最后一帧运动画面上，每个环都还必须留有孔洞。下面是一个环变成 “book” 里第一个 “o” 的例子。
 
 ```python
 title = kt.title(font, "book", size=144)
@@ -349,11 +349,11 @@ def ring(canvas, phase):
     canvas.drawPath(ink, black)
 ```
 
-`outlines` keeps the closed subpaths in drawing order with their Bézier controls. Some typefaces draw a hole and its outer wall with the same pen stroke. Others overlap the stem and bowl. Use `resolve=True` for the edges of the visible fill. This can change the number and order of paths. Inspect both sets before matching. Use `zip(..., strict=True)` when pairing them in Python so a missing counter never disappears silently. Sorting by width only works here because one contour sits entirely inside the other. `"extrema"` matches top, right, bottom and left. Use it for rounded shapes with four distinct sides. Give sharp or irregular shapes explicit pairs.
+`outlines` 会按绘制顺序保留闭合子路径及其贝塞尔控制点。有些字体会用同一笔画出孔洞和它的外壁；另一些则让竖笔和字碗相互叠压。要可见填充的边缘就用 `resolve=True`。这会改变路径的数量与顺序，配对之前先把两组都检查一遍。在 Python 里配对时使用 `zip(..., strict=True)`，这样缺一个字腔都不会悄悄溜掉。按宽度排序在这里行得通，是因为一条轮廓完全落在另一条之内。`"extrema"` 对齐上、右、下、左四个极值点。有四个明确边界的圆润形状可以用它。尖锐或不规则的形状则要显式给出配对。
 
-### Fill the frame from a stroke
+### 从一笔撑满画面
 
-Let a quote open to its source. Take a measured patch **inside the ink** of the punctuation. Grow the mark against a stationary sentence until there is room to cut. Keep the answer in view by painting it in paper color inside the mark and in ink outside. On the first fully covered frame continue in the new scene.
+让一个引语展开到它的出处。在标点的墨迹**内部**取一块量好的区域。让这个标记贴着静止的句子不断长大，直到有空间可以切。让答案始终可见：在标记内部把它画成纸色，在标记外画成墨色。到第一个被完全覆盖的帧，就进入新场景继续。
 
 ```python
 import lettering as lt
@@ -375,11 +375,11 @@ def open_quote(canvas, p):
     return path
 ```
 
-Use the returned path to clip the second color or the next image. `lt.ink_window(path, aspect=16/9)` searches the visible fill, allowing for holes and separate pieces, then checks the result against the vector. To choose a particular stroke, pass just that silhouette. For a stroked path use the filled outline from `paint.getFillPath`. For the empty center of a letter use [the counter](/studio/tools#keep-type-sharp-through-a-camera-move) via `glyph.opening()`. Allow extra border and inspect the join at delivery resolution. Thin or intricate art may need `resolution=768`. The fitted frame is axis aligned. Finish any turn before the measured instant.
+用返回的路径去裁剪第二种颜色或下一幅图。`lt.ink_window(path, aspect=16/9)` 会在可见填充中搜索，容许孔洞和分离的碎块，再把结果对照矢量做校验。想指定某一笔，就只传那个剪影。描边路径则用 `paint.getFillPath` 得到的填充轮廓。字母的中空部分用 `glyph.opening()` 取[字腔](/studio/tools#keep-type-sharp-through-a-camera-move)。多留一点边框，并在交付分辨率下检查接合处。纤细或繁复的画面可能需要 `resolution=768`。拟合出的框是轴对齐的。任何转弯都要在测量的那一刻之前完成。
 
-## Coordinate a crossing
+## 协调一次穿越
 
-Use one edge for a field change, local deformation and a sound cue. In this example a narrow shoulder pulls the letters forward only where the cut passes. All other ink stays in place.
+让同一条边同时承担一次画面整体变化、一处局部形变和一个声音提示。这个例子里，一道窄窄的弧肩只在剪辑经过的位置把字母向前拉。其余墨迹都原地不动。
 
 ```python
 line = kt.title(font, "Through the edit", size=102)
@@ -394,13 +394,13 @@ def cross(canvas, p):
     edge.paint(canvas, cream, black, path=path, before=black, after=cream)
 ```
 
-For horizontal travel, supply profile offsets from top to bottom. For `axis="y"` read left to right. `reverse=True` changes direction. Choose the profile from the subject. `bleed` at least equal to `reach` lets the original vector return outside the frame. Use a smaller `step` for fine detail. Limit displacement to half the reach.
+横向移动时，按从上到下的顺序提供轮廓偏移。`axis="y"` 时按从左到右读。`reverse=True` 改变方向。轮廓形状要从主体出发来选。`bleed` 至少等于 `reach`，原始矢量才能在画面外复原。精细细节用更小的 `step`。位移要限制在 `reach` 的一半以内。
 
-`arrival` gives a phase. For eased travel, locate where **the eased curve** reaches that value. For a moving word or changing `relief`, locate the zero of `edge.distance(x, y)`. The signed distance follows the direction of travel. Use `edge.path()` as a clip to reveal a full composition or `edge.phase(x, y, before=20, after=60)` to time a local response. Check contrast and the actual transient in the encoded movie.
+`arrival` 给出的是一个相位。带缓动的移动，要找到**缓动曲线**到达该值的位置。移动的词或变化的 `relief`，则要求 `edge.distance(x, y)` 的零点。带符号的距离沿移动方向计算。把 `edge.path()` 当作裁剪，可以显露一整幅合成；用 `edge.phase(x, y, before=20, after=60)` 则可以为局部响应定时。在编码后的影片里检查对比度和真实的瞬态。
 
-## Paint moving ink
+## 绘制流动的墨迹
 
-The color study joins the words with a moving front. Both the word and the front are single-channel masks. The two samples meet without a hard seam.
+色彩习作用一道移动的前锋把词连起来。词与前锋都是单通道遮罩。两个样本相遇时没有生硬的接缝。
 
 ```python
 def join(canvas, word_mask, front_mask, radius):
@@ -408,23 +408,23 @@ def join(canvas, word_mask, front_mask, radius):
     g.cover(canvas, wet, blue, (188, 348, 1732, 732))
 ```
 
-`bleed` rounds the whole silhouette over a radius in **mask pixels**. Give a thin mark too much radius and it can vanish in a few frames. Try this as a deliberate change of state after the line has been read. Ramp from zero and release to zero. Give the masks a clear border unless the edges of the crop should extend.
+`bleed` 以**遮罩像素**为单位的半径把整个剪影圆化。细窄的笔画给太大半径，几帧之内就可能消失。把这当作文字被读完之后一次有意图的状态变化来用。从零起坡，再落回零。遮罩要留出清晰的边界，除非希望裁剪边缘向外延伸。
 
-To **keep the letters intact**, replace the assignment to `wet` with `wet = g.bridge(word_mask, front_mask, radius)`. Now the two masks stay separate until contact. Both keep their original coverage. Only the area near a meeting can gain ink. The interior of an “o” can still fill as the field approaches. Use two aligned 0–1 masks with identical shape. Budget extra time for the two local coverage checks. Work inside the smallest useful crop.
+要**保住字母的完整**，就把对 `wet` 的赋值换成 `wet = g.bridge(word_mask, front_mask, radius)`。这样两个遮罩在接触之前各自独立，都保持原有的覆盖范围，只有靠近相遇处的区域可能增加墨迹。随着前锋逼近，“o” 的内孔仍可能被填满。用两幅对齐的 0–1 遮罩，形状完全一致。给两次局部覆盖检查多留些时间。在能用的最小裁剪范围内工作。
 
-Compare both on the actual word and font. Use a short word, a face with basic Latin letters for the labels, and a fresh PNG path. Use the same mask resolution you will animate at. Each panel is at 1:1.
+在实际的词和字体上比较两者。用一个短词、一款带基本拉丁字母可用于标注的字体，和一个全新的 PNG 路径。遮罩分辨率就取你之后做动画所用的分辨率。每个面板都是 1:1。
 
 ```sh
 python "<S>/graphic_study.py" --font "fonts/Regular.ttf" --ink "close" --size 96 --radii 4 9 15 --sheet ink.png
 ```
 
-Look at the dot on an i, the opening in the e and the closest pair of stems. Which need to remain visible? Choose the smallest radius that achieves the connection, then check it on moving frames. When converting between mask and output pixels, double the mask radius for a 2× raster.
+看 i 上的点、e 的开口，以及靠得最近的一对竖笔。哪些需要保持可见？选出能达成连接的最小半径，再在运动帧上验证。在遮罩像素与输出像素之间换算时，2× 栅格要把遮罩半径乘以 2。
 
-Use [InkFlow](/studio/type-and-vfx#let-one-stroke-open-into-letters) for registered silhouettes. Draw coverage from `flow.at(progress)` with `g.cover(canvas, coverage, paint, (x, y, x + width, y + height))`. The destination is LTRB, even when the source mask uses `(x, y, width, height)`. A mask can carry a solid color or a shader. Return to the sharp vector at rest. Check both the counters and the spaces between letters halfway through. For ink that drifts after a word moves, try [a trail from the lettering itself](/studio/effects#leave-a-trail). For thick shapes or a very large change, compare a direct cut on the shape with the full transformation.
+剪影需要对位时用 [InkFlow](/studio/type-and-vfx#let-one-stroke-open-into-letters)。用 `g.cover(canvas, coverage, paint, (x, y, x + width, y + height))` 从 `flow.at(progress)` 绘制覆盖。目标区域是 LTRB，即使源遮罩用的是 `(x, y, width, height)`。遮罩可以承载纯色或着色器。静止时要回到锐利的矢量。进行到一半时，字腔和字母间隙都要检查。词移动之后墨迹还在漂移的情况，试试[从字形绘制本身拖出一条尾迹](/studio/effects#leave-a-trail)。粗壮的形状或幅度极大的变化，则把对形状的直接裁切与完整变形比较一下。
 
-## Move a collection around the read
+## 围绕阅读内容重排一组元素
 
-In a launch for a search tool the results might rearrange around the query, then clear when the chosen item takes over. Start with **actual items from the same search**. Reserve the area needed by the complete line, even while the last words are arriving. Decide which item has to stay recognizable. Test the crossing before adding depth or motion blur.
+在一支搜索工具的发布影片里，结果可以围绕查询词重排，再在选中项接管时清场。从**同一次搜索的真实条目**开始。哪怕最后一个词还在落位，也要先把整行文字所需的空间预留出来。决定哪个条目必须保持可辨认。在加入纵深或运动模糊之前，先测试交叉穿越。
 
 ```python
 import reflow
@@ -448,17 +448,17 @@ def watch(frame):
     return reflow.encounters(collect(frame), collect(frame+1), 45, gap=4)
 ```
 
-These positions stay in input order. Supply your own measured destinations when the layout has meaning. Skip `assign` when the identity of **each** destination is known. Its optional pins are pairs of zero-based indices. It minimizes squared straight-line travel. Group a large set into smaller runs by role or region. Use the same assignment through the entire passage.
+这些位置保持输入顺序。版式本身有意义时，请提供你自己实测的目标位置。**每一个**目标点的身份都已知时，可以跳过 `assign`。它可选的 `pins` 是从零起的索引对。它最小化直线移动的平方和。大集合按角色或区域拆成更小的批次。整段过程中使用同一份指派结果。
 
-`sites` and `assign` use SciPy. A white mask gives an area for art. A black mask excludes it. Try a silhouette from the scene. The optional `origin` moves the crop into output coordinates. The radius encloses the artwork even at its largest angle. A single radius or one per item works. For unequal tiles, assign within size groups or use the largest radius before shuffling.
+`sites` 和 `assign` 依赖 SciPy。白色遮罩给出画面可用的区域，黑色遮罩排除区域。可以试试取自场景的一个剪影。可选的 `origin` 把裁剪换算到输出坐标。半径要能框住画面在最偏转角度下的样子。单一半径或每项一个半径都行。尺寸不等的瓦片，要么在尺寸组内部分配，要么打乱之前就用最大的半径。
 
-`Routes` and `encounters` need only NumPy. Keep one protected rectangle, with room in `pad` for the item itself, shadows and exposure. Use a larger pad for one lane. Both ends must already clear the area. A straight route stays straight when possible. A tight endpoint leaves less room to round the bend. Inspect the turns for changes of direction. Sample `collect` on both sides of a shutter to get travel for [motion blur](/studio/effects#passing-images).
+`Routes` 和 `encounters` 只需要 NumPy。保护矩形只留一个，`pad` 里要给条目本身、阴影和曝光留出余量。单独一条通道可以用更大的 `pad`。两端本来就必须避开这块区域。直线航线在可能时保持直线。太紧的端点会让转弯的余量变小。检查各转弯处方向的变化。在快门两侧采样 `collect`，得到用于[运动模糊](/studio/effects#passing-images)的移动量。
 
-The protected line stays clear. Items can still cover **each other**. Each encounter reports the `pair`, closest `phase` within the step and signed edge `clearance` in pixels assuming straight travel over that step. Sample more finely on curves. Keep intentional overlaps in depth order. Retime a competing arrival or change its path if the chosen image gets lost. Check actual ink with [contacts](/studio/graphic-tools#check-a-moving-line).
+被保护的行保持无遮挡。条目之间仍可能互相**覆盖**。每次相遇都会报告 `pair`、该步内最接近的 `phase`，以及假定该步内直线移动时带符号的边缘 `clearance`（以像素计）。曲线上要采样得更细。有意安排的遮挡要维护好深度顺序。选定的图像被淹没时，就给抢位的到达重新计时，或改它的路径。用 [contacts](/studio/graphic-tools#check-a-moving-line) 核对真实墨迹。
 
-## Check a moving line
+## 检查一条移动的线
 
-When several names, symbols or paths need to stay separate, check them in the **same output coordinates** at each frame and shutter sample. Give [contacts](https://github.com/Leonxlnx/cinetic/blob/main/skills/cinetic-studio/scripts/graphic.py) a mapping of names to filled Skia paths. For a route drawn with a stroke, pass the outline of the stroke. Include the halos around any labels when they occupy real space.
+当多个名称、符号或路径需要彼此分开时，在每一帧和每个快门采样上，用**同一套输出坐标**检查它们。给 [contacts](https://github.com/Leonxlnx/cinetic/blob/main/skills/cinetic-studio/scripts/graphic.py) 一个名称到填充 Skia 路径的映射。用描边画出的路线，传它的描边轮廓。标签周围的光晕如果占据了真实空间，也要算进去。
 
 ```python
 def check(frame, park_name, river_name, route, route_paint):
@@ -469,9 +469,9 @@ def check(frame, park_name, river_name, route, route_paint):
         print(frame, hits)
 ```
 
-A returned pair has foreground pixels within the gap, inclusive. Use `gap=0` for direct overlap. Only check layers meant to stay apart. An intentional crossing needs a visibility test on the composite. Inspect any flagged frame at full size and phone width. See the [contrast test](/studio/type-and-vfx#protect-a-line-while-something-crosses-it).
+返回的一对意味着间隙内（含边界）存在前景像素。直接重叠用 `gap=0`。只检查本应分开的图层。有意的穿越要在合成结果上做可见性测试。任何被标记的帧都要在完整尺寸和手机宽度下查看。参见[对比度测试](/studio/type-and-vfx#protect-a-line-while-something-crosses-it)。
 
-During an **intentional reveal**, sample how much of each necessary group is left uncovered. Check for a second bite out of a word that was already readable. For example, when two circular picture windows spread apart, easing the straight crop away too soon can cover the first and last letters again for two frames.
+在**有意揭示**的过程中，采样每个必要组还剩多少没被盖住。检查是否对一个已经能读的词又咬了一口。比如两个圆形图片窗口分开时，直边裁剪的缓动收得太早，可能让首尾字母又被盖住两帧。
 
 ```python
 def check_reveal(word_at, foreground_at, start, stop):
@@ -482,19 +482,19 @@ def check_reveal(word_at, foreground_at, start, stop):
     return float(times[i]), float(loss[i]), float(visible[-1])
 ```
 
-Use a nonempty interval covering the reveal, ending before the planned exit. `word_at` returns the filled ink. `foreground_at` supplies one or more **opaque** paths in the same coordinates, including their real clips. A zero loss can still mean the word never became visible. Check the last value too. Repeat per letter when a small detail matters. Subpixel changes and a deliberately interrupted read call for judgment. Inspect the final composite for blur and contrast.
+用一个覆盖整个揭示过程的非空区间，并在计划离场之前结束。`word_at` 返回填充后的墨迹。`foreground_at` 提供同坐标系下的一条或多条**不透明**路径，包括它们真实的裁剪。损失为零也可能意味着这个词从未变得可见，最后一个值也要看。细节重要时按字母逐个重复。亚像素的变化和有意中断的阅读需要人来判断。在最终合成上检查模糊和对比度。
 
-On an existing movie, [measure the change inside and around a line](/studio/tools#read-every-other-frame). Find a pair where most of the movement is off the line. Look at what the viewer is still reading. Then study a pair where the line itself changes. What visually carried the meaning across that frame?
+在一部已有的影片上，[测量一行文字内部及周边的变化](/studio/tools#read-every-other-frame)。找一对帧，让大部分移动发生在文字之外，看看观众还在读什么。再研究一对文字本身发生变化的帧：那一帧里，视觉上是靠什么把含义传递过去的？
 
-### Compare both sides of a cut
+### 比较一个剪辑点的两侧
 
-For two shots meant to meet seamlessly, draw **both at the transition instant** in the final resolution before encoding. An eight-pixel jump in a divider can hide in a good center-of-mass match and disappear in a small proof. Compare the entire frame on an invisible join, or just the shared element. Use the same lighting, subpixel origin and sample time. Select a region around the intended match when the surrounding images should be different.
+两个镜头要无缝衔接时，在编码之前按最终分辨率把**两者在转场瞬间**各画一遍。分隔线上 8 像素的跳动，可能藏在一个不错的质心匹配里，又在小幅样张里消失不见。接缝本应不可见时就比较整帧，或者只比较共享的那个元素。光照、亚像素起点和采样时刻都要一致。周围画面本应不同时，就在预定匹配处选一个区域。
 
 ```python
 def inspect_match(left, right, cut, rect, path):
     return g.seam(left(cut), right(cut), region=rect, tolerance=8, proof=path)
 ```
 
-Pass functions that return opaque RGB8 images or 8-bit coverage masks. `rect` is a pixel crop `(left, top, right, bottom)`, right and bottom exclusive, or `None` for the whole picture. Use a fresh PNG path or `None`. The proof shows both crops and their absolute difference at four times strength. Read `changed` for the count above tolerance, `bounds` for their location in the output, and `max` for the largest channel difference. Small changes in edge coverage are common with separately rasterized curves. Start at zero tolerance on identical plates. Judge the difference at full size.
+传入的函数要返回不透明 RGB8 图像或 8 位覆盖遮罩。`rect` 是像素裁剪 `(left, top, right, bottom)`，右、下为开区间；传 `None` 则表示整幅画面。PNG 路径要新给，或传 `None`。样张会展示两个裁剪区域，以及放大到四倍强度的绝对差值。`changed` 是超出容差的像素数，`bounds` 是它们在输出中的位置，`max` 是最大的通道差。分别栅格化的曲线在边缘覆盖上常有小差异。在完全相同的底版上从零容差开始。差异要在完整尺寸下判断。
 
-A perfect match can still have a hitch in velocity. Check projected landmarks with `stage.handoff`, then play the surrounding frames. For a deliberate change in color, use the opacity masks to check the shape. Check the color on the full composite.
+就算匹配完美，速度上也可能有一顿。用 `stage.handoff` 检查投影出的关键点，然后把前后几帧连起来播放。颜色是有意变化的，就用不透明度遮罩检查形状。颜色要在完整合成上检查。

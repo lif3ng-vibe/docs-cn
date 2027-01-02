@@ -1,40 +1,40 @@
 ---
-title: "Visual effects and type"
+title: "文字与特效"
 ---
 
-# Visual effects and type
+# 文字与特效
 
-A strong effect can make the product easier to understand. It can show what survived a change, uncover a useful detail or make a relationship visible. Start with a real control, subject or result and end on a different usable state. Describe both pictures before choosing a technique. If you have an idea for a spectacular transition and cannot name either state yet, save it for another project.
+一个强有力的特效能让产品更容易被理解。它可以展示一次变更之后留下了什么，揭示一个有用的细节，或让某种关系变得可见。从一个真实的控件、主体或结果出发，落在一个不同的可用状态上。在挑选技法之前，先把两张画面都描述清楚。如果你想到了一个壮观的转场，却还叫不出其中任何一个状态的名字，就把它留给另一个项目。
 
-[Graphic storytelling](/studio/motion-design) · [Reading position](/studio/type-and-vfx#one-place-to-read) · [An image in the line](/studio/type-and-vfx#let-a-small-picture-take-over) · [Depth](/studio/type-and-vfx#introduce-depth-around-the-line) · [Sound](/studio/type-and-vfx#let-a-sound-move-one-part) · [Clearance](/studio/type-and-vfx#protect-a-line-while-something-crosses-it) · [Geometry](/studio/type-and-vfx#specialist-geometry) · [Final checks](/studio/type-and-vfx#sign-off-on-movement)
+[图形叙事](/studio/motion-design) · [阅读位置](/studio/type-and-vfx#one-place-to-read) · [行内的一幅小图](/studio/type-and-vfx#let-a-small-picture-take-over) · [深度](/studio/type-and-vfx#introduce-depth-around-the-line) · [声音](/studio/type-and-vfx#let-a-sound-move-one-part) · [净空](/studio/type-and-vfx#protect-a-line-while-something-crosses-it) · [几何](/studio/type-and-vfx#specialist-geometry) · [最终检查](/studio/type-and-vfx#sign-off-on-movement)
 
-## Decide where the eye goes
+## 决定视线的去处
 
-Take the last clear frame of the outgoing action and the first readable frame of the next. Mark the detail the viewer follows on both. Draw a line between them. The destination can be exactly the same point. Use a second witness to preserve orientation, like the end of a selection and one peak inside it. In 3D, project the witnesses through both cameras. Check the center of the shutter and the most oblique view.
+取离场动作最后一个清晰的帧，和下一个动作第一个可读的帧。在两者上都标出观众追随的那个细节。在它们之间画一条线。目的地可以是完全相同的点。用第二个参照点保持方位感，比如一个选区的端点，和它内部的一个峰值。在 3D 中，让这些参照点透过两台摄影机做投影。检查快门中心与最倾斜的视角。
 
-- **Close match.** Hold the location, make a decisive scale or material change, and let the incoming detail continue the move. A visible change of texture can be enough to describe the operation.
-- **Long trip.** Lead with a real edge or pointer, accelerate through the unimportant part of the frame and slow into a crisp answer. Let the audience see the approach and the outcome. Cut travel time before sacrificing either.
-- **Concealed join.** Send a foreground object or real panel edge through both shots. Project its leading edge continuously. Exchange the hidden layer once. Keep moving highlights and shadows attached to the right surfaces.
-- **Instant cut.** If the two frames already match, compare a direct cut on the recorded attack. Try it one frame sooner. A full-screen flash can destroy the point of reference.
+- **近距离匹配**。保持位置不变，做一次果断的尺度或材质变更，让进入的细节接续这个运动。一次可见的纹理变化就足以说明这次操作。
+- **长途旅行**。用一个真实的边缘或指针领路，在画面中不重要的部分加速，然后减速落进一个清晰的答案。让观众看见接近的过程与结果。与其牺牲两者之一，不如先压缩移动时间。
+- **隐蔽的接缝**。让一个前景物体或真实的面板边缘穿过两个镜头。让它的前缘连续投影。隐藏层只交换一次。让运动中的高光与阴影始终附着在正确的表面上。
+- **即时剪辑**。如果两个帧已经吻合，比较一下在录到的起音处直接硬切的做法。试着再提前一帧。一次全屏闪光可能毁掉参照点。
 
-For a launch, design the strongest transformations first. Each should produce something the next shot needs. Let smaller transitions and sharp, quiet cuts vary the rhythm between them. For a walkthrough, give the real interaction and its outcome the most time. The rest of the film needs variety in distance, speed and density. Avoid repeatedly tilting the same floating surface or passing through the same graphic shape.
+对于发布影片，先设计最强的几次变换。每一次都应产出下一个镜头需要的东西。让更小的转场与利落、安静的剪辑点在它们之间变换节奏。对于演示走查（walkthrough），把最多的时间给真实的交互及其结果。影片的其余部分需要在距离、速度与密度上有变化。避免反复倾斜同一块悬浮表面，或反复穿过同一个图形形状。
 
-## Choose a technique that explains the action
+## 选择一种能解释动作的技法
 
-| Situation | Construct the shot | Check the illusion |
+| 情境 | 如何构建镜头 | 如何检查错觉 |
 | --- | --- | --- |
-| A small selection now belongs to a much larger project | Hold one internal feature still. Reveal the parent view by moving the camera. Let neighboring items take their real positions at slightly different times. | Does the feature still belong to exactly the same item? Do its neighbors mean something? |
-| Several options need to be understood as a set | Establish the first option in context. Replace just the changing region in a short rhythm. Slow down on the selected item. | Can you identify the alternatives as variations on one decision without reading every label? |
-| A calculation changes one region | Use the computed mask, difference field, luma or signed distance to order the reveal. Allow a few cells of uncertainty at its edge. | Protected pixels stay unchanged and the treatment leaves as soon as the result is visible. |
-| A choice changes a physical surface | Keep mesh and camera fixed as material responds to the selected value. Cut from the working view to the same part in studio light. | Check the same seam across both renderers, including normals, shadow and reflected contacts. |
-| Something crosses an interface boundary | Measure geometry in both spaces. Parent the object once and change coordinate systems behind an actual occlusion or along an identifiable contour. | A bezel can cover an edge. A transition cannot explain an extra copy or a sudden change in velocity. |
-| The product edits time or sound | Show the edit where it is audible. Let the incoming sound lead the picture by a few frames when it helps recognition. | Follow the playhead against the actual edited audio, including any rate change and the first transient. |
+| 一个小选区现在属于一个大得多的项目 | 让一个内部特征保持不动。通过移动摄影机揭示父视图。让相邻条目在略有先后的时刻各就其位。 | 这个特征是否仍属于完全同一个条目？它的邻居们是否有意义？ |
+| 若干选项需要被理解为一组 | 在上下文中确立第一个选项。以短促的节奏只替换变化的区域。在选中项上放慢。 | 不逐个读标签，你能否认出这些备选项是同一个决策的变体？ |
+| 一次计算改变了一个区域 | 用算得的遮罩、差值场、亮度（luma）或带符号距离来安排揭示的次序。允许其边缘有若干格的不确定性。 | 受保护的像素保持不变，且一旦结果可见，处理随即退场。 |
+| 一个选择改变了物理表面 | 在材质响应所选值时保持网格与摄影机固定。从工作视图切到影棚灯光下的同一部位。 | 在两个渲染器中检查同一道接缝，包括法线、阴影与反射出的接触。 |
+| 有东西穿过一条界面边界 | 在两个空间中都测量几何。只做一次父子绑定，并在真实的遮挡之后或沿一条可辨认的轮廓切换坐标系。 | 边框可以盖住一条边。转场无法解释多出的一份副本或速度的突变。 |
+| 产品在编辑时间或声音 | 在它听得见的地方展示这次编辑。当有助于辨认时，让进入的声音比画面早几帧。 | 让播放头对着真实被编辑的音频走一遍，包括任何速率变化与第一个起音（transient）。 |
 
-An effect can be extremely short. A useful experiment at 60 fps is to spend frames 0–5 on the first physical response, 6–13 on a compact transfer, 14–23 resolving the last moving edge, and the next beat on the result. A sustained camera move might take the whole bar. Try a faster and slower version with identical endpoints. Preserve an easy read on entry and exit. Layer the effect inside the product, using the product's colors and true geometry. Keep every other part of the shot quiet enough to show the change.
+一个特效可以极短。在 60 fps 下一个有用的实验是：第 0–5 帧给第一次物理响应，6–13 帧给一次紧凑的转移，14–23 帧化解最后一条还在动的边缘，下一个节拍留给结果。一次持续的摄影机运动可能占满整小节。用相同的端点试一个更快和一个更慢的版本。保住进入与离开时的易读性。把特效分层放进产品内部，使用产品的颜色与真实几何。让镜头其余部分足够安静，以衬托这次变化。
 
-## Put a real take on a timeline
+## 把一条真实素材放上时间线
 
-The following example connects a close waveform to a position in an arrangement. It needs the scripts directory on the Python path as in [Working commands](/studio/tools), plus NumPy and Skia. Supply actual mono samples from the take being heard. The example uses a measured transient as an anchor. Set the destination from the real project.
+下面的例子把一段近距离的波形连接到编曲（arrangement）中的一个位置。它需要像[可运行的命令](/studio/tools)中那样把 scripts 目录放进 Python 路径，另外还需要 NumPy 与 Skia。请传入正在播放的那条素材的真实单声道采样。这个例子用一个实测的起音作为锚点。目的地请根据真实项目设定。
 
 ```python
 import numpy as np
@@ -57,7 +57,7 @@ def waveform(samples, transient, columns=720):
     return body, focus
 ```
 
-**Pin the transient.** Render the editor under the waveform at its destination. Keep the same playhead sample visible. During the move, reveal other tracks from the editor's actual background. When the shot finishes, the placed clip can replace this layer with zero positional jump. Advance playback using the same sample clock. An early sound from the next part can suggest the wider composition just before it appears.
+**钉住起音**。在其目的地的位置上，把编辑器渲染在波形之下。让同一个播放头采样保持可见。移动过程中，从编辑器的真实背景里揭示其他轨道。镜头结束时，已放置的片段可以零位移跳变地替换这一层。用同一个采样时钟推进回放。下一部分中一个提前到来的声音，可以在它出现之前暗示更宽的构图。
 
 ```python
 def clip_pose(t, focus):
@@ -74,7 +74,7 @@ def draw_transition(canvas, t, paint, body, focus):
     canvas.restore()
 ```
 
-**A local reveal if the operation calls for it.** Suppose a second pass in a spectral editor unmasks a sound. Use the actual selection's antialiased alpha and a timing field from the pass. Order the response by the sweep of the playhead from the selected transient. Keep the time ordering stable between shutter samples. Precompute this on a tightly cropped region in local coordinates.
+**若操作需要，就做一次局部揭示**。假设在频谱编辑器中的第二遍处理揭开了一段声音。使用真实选区的抗锯齿 alpha，以及来自该遍处理的时序场。按播放头从所选起音扫过的次序安排响应。让时间次序在各快门采样之间保持稳定。在局部坐标下一块裁得很紧的区域上预计算它。
 
 ```python
 def spectral_gate(selection, transient_x):
@@ -84,11 +84,11 @@ def spectral_gate(selection, transient_x):
     return lambda t: gate(st.phase(t, .1, .3), feather=.18)
 ```
 
-This returns float32 coverage in [0,1]. It starts at zero and resolves to the exact original selection, even along its translucent edges. Apply it once to the replacement layer in the compositing space. For straight, opaque linear RGB use `before + alpha[..., None] * (after - before)`. For a softened edge with premultiplied layers, take care to avoid multiplying the same alpha twice. Keep the normal editor visible outside the selection at every instant. Scale the local cell to the source texture. At native density try a few pixels. With `cell=1` and `jitter=0` the same method follows a continuous physical field. A short regional treatment is sufficient. Leave it out if the unadorned cut works better.
+它返回 [0,1] 中的 float32 覆盖度。从零开始，并最终精确解析回原始选区，连半透明的边缘也不例外。在合成空间中把它应用到替换层上一次。对于非预乘、不透明的线性 RGB，使用 `before + alpha[..., None] * (after - before)`。若图层是预乘的且边缘被软化，注意避免把同一个 alpha 乘两次。让正常的编辑器在选区之外的每一刻都保持可见。把局部 cell 缩放到源纹理。在原生密度下试试几个像素。当 `cell=1` 且 `jitter=0` 时，同样的方法可以跟随一个连续的物理场。一小块区域性的处理就足够了。如果不加修饰的硬切效果更好，就省去它。
 
-## Let a sound move one part
+## 让声音带动一处局部
 
-Choose an element that could physically respond. On a struck membrane the center flexes and the rim stays fixed. Let a brief contact dent arrive with the heard strike. A second, softer response can travel outward from it after the attack. Here `x` and `y` are coordinates centered on a circular pad of unit radius and `t` is edit time in seconds. Use this for a small displacement of mesh vertices under a moving highlight. Compute the load and response once for the shot.
+选择一个可能在物理上做出响应的元素。被敲击的膜中央会弯折，边缘保持固定。让一个短暂的接触凹痕随听到的敲击一同到达。第二次更柔和的响应可以在起音之后从它向外传播。这里 `x` 与 `y` 是以单位半径圆形垫为圆心的坐标，`t` 是以秒计的剪辑时间。用它来实现运动高光下网格顶点的小幅位移。载荷与响应在整个镜头里只需计算一次。
 
 ```python
 import numpy as np
@@ -103,25 +103,25 @@ def dent(x, y, t):
     return -.018 * np.maximum(0, 1 - r*r) * skin.at(t - .016*r)
 ```
 
-Pick the audible band on your own stem. The numbers here suit one illustrative slow-motion insert. Compare a free decay, a damped return and the still frame. Restrain the effect if it shakes type, obscures the operation or reacts to background music. See [timing and measurement](/studio/tools#drive-a-small-motion-with-a-recording).
+在你自己的分轨（stem）上挑出可闻的频段。这里的数值只适合一个示意性的慢动作插入。比较自由衰减、阻尼回弹与静止帧三种做法。如果这个特效会震到文字、遮住操作本身，或对背景音乐起反应，就收敛它。参见[时序与测量](/studio/tools#drive-a-small-motion-with-a-recording)。
 
-## Active typography
+## 动态排印
 
-For [a live picture inside a phrase](/studio/graphic-tools#make-an-opening), [a continuous line with uneven accents](/studio/graphic-tools#follow-a-phrase) or [foreground and background changing along one edge](/studio/graphic-tools#coordinate-a-crossing), combine the shaped lettering here with [graphic.py](https://github.com/Leonxlnx/cinetic/blob/main/skills/cinetic-studio/scripts/graphic.py).
+要做[短语内部的一幅活动图像](/studio/graphic-tools#make-an-opening)、[一条轻重不匀的连续线](/studio/graphic-tools#follow-a-phrase)或[前景与背景沿同一条边切换](/studio/graphic-tools#coordinate-a-crossing)，请把这里的成形字形绘制（lettering）与 [graphic.py](https://github.com/Leonxlnx/cinetic/blob/main/skills/cinetic-studio/scripts/graphic.py) 结合起来。
 
-### One place to read
+### 把阅读集中在一处
 
-Use a regular or medium sans. Keep the main line short. Center its final ink, usually near the middle of the frame. A single centered line above a close view can do the same job. Without narration, read the line on mute at phone width while watching the action. If you have to choose which to look at, simplify or move their onsets apart.
+使用 regular 或 medium 字重的无衬线体。让主行保持简短。让它的最终墨迹居中，通常位于画面中部附近。特写视图上方单独一行居中文字也能完成同样的工作。没有旁白时，在手机宽度下、静音状态里，一边看动作一边读这行字。如果你必须在两者之间选择看哪个，就简化，或把两者的起始时刻错开。
 
-At 1920 × 1080 try a visible height of 54–86 px for a central thought. Many faces land here around 76–106 em pixels. Measure the actual outlines including descenders. Check the final image at a width of 390 pixels. Keep familiar UI labels subordinate. Try a bigger emphasis against a quieter neighboring shot. Avoid thick poster faces, enormous stacked lines, far-left slogans, doubled shadows, outline trains, RGB offsets, chromatic echoes and giant 3D numerals. Keep the product’s mark intact.
+在 1920 × 1080 下，为一个中心想法尝试 54–86 px 的可见高度。许多字体在这里对应约 76–106 em 像素。测量实际的轮廓，包括下延部（descender）。在 390 像素宽度下检查最终图像。让熟悉的 UI 标签保持从属地位。在更安静的相邻镜头旁，试一次更大的强调。避免粗重的海报字体、巨大的堆叠行、贴死左缘的口号、双重阴影、成串描边、RGB 错位、彩色重影和巨大的 3D 数字。保持产品的标识完整。
 
-The optional [kinetic.py](https://github.com/Leonxlnx/cinetic/blob/main/skills/cinetic-studio/scripts/kinetic.py) uses the same scripts directory, NumPy, Skia and HarfBuzz as the [lettering tools](/studio/tools#keep-type-sharp-through-a-camera-move). Use `kinetic.title` for a display line, `lettering.caption` for a small editorial overlay and `lettering.shape` for faithful UI type or custom geometry. Shape the complete run in its final font, size, weight, tracking and language. The first two functions check the metadata and the apparent weight of the H if available. They fit actual visible ink inside the safe area and ask for a different composition on overflow. They never resize the sentence behind your back. Inspect new faces with `lettering.py --specimen`. Unclassified fonts need a human check.
+可选的 [kinetic.py](https://github.com/Leonxlnx/cinetic/blob/main/skills/cinetic-studio/scripts/kinetic.py) 与[字形绘制工具](/studio/tools#keep-type-sharp-through-a-camera-move)使用同一个 scripts 目录、NumPy、Skia 与 HarfBuzz。用 `kinetic.title` 做展示行，`lettering.caption` 做小幅编辑叠字，`lettering.shape` 做忠实的 UI 文字或自定义几何。在最终的字体、字号、字重、字距与语言下对整段文本成形（shape）。前两个函数会检查元数据，以及（在可用时）H 的表观字重。它们把实际可见的墨迹收进安全区，溢出时会要求换一种排版。它们从不会背着你偷偷改变句子的大小。用 `lettering.py --specimen` 检查新字体。未归类的字体需要人工检查。
 
-The current defaults for `title` and `alternates` are 88 em pixels on a 1080-pixel short edge. Set `size` explicitly to preserve the scale of a previous design. The same size can give very different visible heights for short lowercase words, capitals and descenders.
+`title` 与 `alternates` 目前的默认值是在 1080 像素短边上的 88 em 像素。要沿用此前设计的尺度，请显式设置 `size`。同一个字号对短小写词、大写字母与下延部给出的可见高度可能差别很大。
 
-#### Reserve the final positions
+#### 预留最终位置
 
-Place each new **group** close to where it will be read. Let the interesting movement play out in the space it leaves. This example assumes a light ground, a local sans file and time in frames at 60 fps. It shows a phrase over an illustration of a change to an audio recording. Choose fresh words and timings for the film.
+把每个新**组**放在靠近它将被读到的地方。让有趣的运动在它腾出的空间里展开。这个例子假设浅色底、一个本地 sans 字体文件，以及以帧计的 60 fps 时间。它展示的是叠在一段音频录制变更示意之上的一句短语。请为影片另选新的词语与时序。
 
 ```python
 import kinetic as kt
@@ -135,11 +135,11 @@ def draw_line(canvas, f):
         group.draw(canvas, 0xFF151722, start_color=0xFF647182)
 ```
 
-At onset the first group is already legible, with a vertical displacement of 1.7% H. By the time the second arrives the first is effectively still. The whole line finishes centered. Make the offsets zero and omit `start_color` for a direct cut. Compare both against the same sound. To put the line on a surface, transform the whole group with the surface when it exits. Keep the type in focus while the audience reads it.
+起始那一刻第一组已经可以读清，垂直位移为 H 的 1.7%。等第二组到达时，第一组实际上已经静止。整行最终居中。要做直接硬切，就把偏移设为零并省略 `start_color`。把两者对着同一段声音做比较。要把这行字放到某个表面上，就在它离场时让整组随表面一起变换。在观众阅读时让文字保持合焦。
 
-#### Balance across a short addition
+#### 短追加时的平衡
 
-When a phrase grows from a centered word, the existing group makes room as one unit. Start moving the line three frames before the new words appear. Give the shift sixteen frames to settle. The new ink can come into focus much sooner.
+当短语从一个居中的词生长出来时，已有的组作为一个整体腾出空间。在新词出现前三帧开始移动这行字。给这次移位十六帧来落定。新墨迹可以更早进入合焦。
 
 ```python
 def draw_balanced(canvas, f):
@@ -147,13 +147,13 @@ def draw_balanced(canvas, f):
         group.draw(canvas, 0xFF151722, blur=4)
 ```
 
-With `balance=True`, `move` controls how long the whole line takes to re-center. Each shift starts and ends at zero speed. Here it starts at 19 and finishes at 35. Rapid, overlapping shifts add together. Omit `move` to use the half-life of the arriving ink for the shift too. [Compare two timings against the same sound](/studio/tools#time-a-single-line).
+使用 `balance=True` 时，`move` 控制整行重新居中所花的时间。每次移位都以零速开始、零速结束。这里从第 19 帧开始，到第 35 帧结束。快速而重叠的移位会叠加。省略 `move` 时，移位也使用新到墨迹的半衰期。[对着同一段声音比较两种时序](/studio/tools#time-a-single-line)。
 
-`Phrase.read` returns the groups in view. Each exposes its original shaped `ink`, placement offsets `dx` and `dy`, translated ink bounds `box` and residual fraction `remaining`. Use the same time units for onset, lead and half-life. The remaining distance roughly halves every `half` units, reaching exactly zero at seven half-lives. Use fractional times for exposure samples. The initial local `offset` also affects the first word. Watch fast additions on the way in, especially at the margins. An opening in the old line may be useful a few frames before an arrival. For a very long addition, reserve its place instead. The optional `blur` in `group.draw` gives that group an initial soft focus in pixels. Use it sparingly.
+`Phrase.read` 返回视野内的组。每个组暴露它成形后的原始 `ink`、放置偏移 `dx` 与 `dy`、平移后的墨迹边界 `box`，以及剩余比例 `remaining`。起始、提前量与半衰期要用同一套时间单位。剩余距离每过 `half` 个单位大约减半，到七个半衰期时恰好为零。曝光采样请使用小数时间。初始的局部 `offset` 也会影响第一个词。留意快速追加进入的过程，尤其在边缘处。旧行里的一处空隙，可能在抵达前几帧就派上用场。对非常长的追加，改为预留它的位置。`group.draw` 中可选的 `blur` 以像素为单位给该组一个初始柔焦。请节制使用。
 
-#### Replace only the ending
+#### 只替换结尾
 
-When an ending changes, center the group once using the union of the planned outlines. Hold the prefix still even when an ascender or descender changes. Use this only when successive options make a meaningful comparison.
+当结尾变化时，用计划中各轮廓的并集把组一次居中。即使上延部（ascender）或下延部发生变化，也保持前缀不动。只在相继的选项能构成有意义的对比时使用它。
 
 ```python
 import skia as sk
@@ -166,13 +166,13 @@ def draw_choice(canvas, f):
     canvas.drawPath(reads[int(f >= 54)].path, paint)
 ```
 
-`alternates` returns complete shaped runs with a common baseline. With a stable left-to-right prefix they share their origin and reserve room for the widest. You can include the prefix itself as the first reading to let an ending arrive a moment later. Without a prefix each version centers on its own ink. Use `run.select` to accent just the new word if useful. If the options vary greatly in width, compare a cut to the full new centered phrase. Keep each variant legible. Never make a viewer solve a spelling puzzle.
+`alternates` 返回共享一条基线的完整成形文本串。只要从左到右的前缀稳定，它们就共享原点，并为最宽者预留空间。你可以把前缀本身作为第一个读法收进来，让结尾晚一点抵达。没有前缀时，每个版本各自按自己的墨迹居中。若有用，可用 `run.select` 只强调新词。若各选项宽度差异很大，比较一下切到完整新居中短语的做法。让每个变体都保持易读。永远不要让观众去解一个拼写谜题。
 
-#### Let a small picture take over
+#### 让一幅小图接管
 
-One small shape can earn a full-screen cut. In the [waveform example](/studio/type-and-vfx#put-a-real-take-on-a-timeline), put a short view of the recorded sound *inside* the phrase. Give the sound a little more room as its attack approaches. On the attack, drop the words and reveal the same peak in close-up. The peak’s position matters more than a smooth ramp through every scale.
+一个小形状就能赢得一次全屏切换。在[波形例子](/studio/type-and-vfx#put-a-real-take-on-a-timeline)中，把录制声音的一小段视图放进短语的*内部*。在起音接近时，给声音多留一点空间。起音那一刻，放下文字，以特写揭示同一个峰值。峰值的位置比在每一级尺度间平滑过渡更重要。
 
-This continues the waveform example with its default 720 columns. Use the same `body`, `focus` and clock in both shots. Here the strike lands on frame 52 at 60 fps. `f` is the fractional exposure time in frames and `index` is the integer output frame. Choose the actual strike in your recording.
+这段延续波形例子及其默认的 720 列。两个镜头使用相同的 `body`、`focus` 与时钟。这里敲击落在 60 fps 的第 52 帧上。`f` 是以帧计的小数曝光时间，`index` 是整数的输出帧号。请选择你录音中真实的敲击位置。
 
 ```python
 import motion
@@ -204,21 +204,21 @@ def on_time(canvas, f, index, body, focus, ink, color):
     canvas.restore()
 ```
 
-Pass two fill paints to `on_time`. Select a take with enough signal on both sides of the attack. At rest the optically centered unit is the complete sentence including the sound. At frame 51 the peak is exactly in the middle. Frame 52 cuts to a much larger peak at the same point. The later camera move then has a different purpose. It shows where the sound landed in the arrangement.
+给 `on_time` 传入两个填充画笔。挑一条在起音两侧都有足够信号的素材。静止时，光学居中的单元是包含声音在内的完整句子。第 51 帧时峰值恰在正中。第 52 帧切到同一个点上大得多的峰值。随后的摄影机运动于是有了另一个目的：展示声音落在了编曲的哪个位置。
 
-Check whether the small view is still a recognizable sound at phone width. Test a cut with no preparation at all. For a different product, look for a similarly specific, legible detail. A selected color in a swatch can survive a cut to the finished print. An arbitrary picture inserted between two words usually slows the read down.
+检查这个小视图在手机宽度下是否仍是一段可辨认的声音。测试一次毫无铺垫的切换。对另一种产品，寻找一个同样具体、可读的细节。色板里一个被选中的颜色可以经受住切向成品印刷的剪辑点。插在两个词之间的随意图片通常会让阅读变慢。
 
-#### Introduce depth around the line
+#### 在文字行周围引入深度
 
-Design in three passes. Set the short line and the one result someone must understand. Next move one group of real information past it. For example, two groups of search results leave in 10 and 18 frames. The selected answer remains fully sharp in the lane between them. Finally, time the mask and local blur so the nearer group covers a previously read part of the old view while the new answer is already visible. See if the transition still feels deep on plain white with every shadow switched off.
+分三遍来设计。先定下那行短字，以及必须被人理解的那个结果。接着让一组真实信息从它旁边经过。比如，两组搜索结果分别在第 10 帧和第 18 帧离开。被选中的答案在两者之间的通道里保持完全清晰。最后，为遮罩与局部模糊安排好时序，让较近的一组盖住旧视图中已被读过的一部分，而新答案已经可见。在纯白底上关掉所有阴影，看看转场是否仍显得有深度。
 
-At the halfway frame, check the actual content of each plane. A real line of code entering the diff, a colored area inside that diff and the earliest change in the preview can supply three speeds. Bringing in a modeled object to provide the third layer changes the subject. Reserve material, surface and lighting studies for briefs that require physical imagery.
+在中间帧处，检查每个平面上实际的内容。一行进入 diff 的真实代码、该 diff 内部的一块有色区域，以及预览中最早出现的变化，可以提供三种速度。引入一个建模物体来充当第三层会改变主题。把材质、表面与光照的习作留给那些确实需要实体图像的创作简报。
 
-Compare the last moment of legibility and the first frame of the new information. A shape can cut in one frame at speed while its preparation and recovery last half a second. Continue in the same direction. Inspect all the way through the middle. [Check clearance](/studio/type-and-vfx#protect-a-line-while-something-crosses-it) around the actual ink, including exposure. Return to a dry cut if the transition becomes more noticeable than the outcome.
+比较可读性的最后时刻与新信息的第一帧。一个形状可以在高速中一帧内切入，而它的铺垫与收尾各自持续半秒。沿同一方向继续。把中段过程一路逐帧检查过去。围绕实际墨迹[检查净空](/studio/type-and-vfx#protect-a-line-while-something-crosses-it)，包括曝光状态。如果转场变得比结果更抢眼，就回到干脆的硬切。
 
-### A phrase that makes space
+### 会腾出空间的短语
 
-The following tools offer more conspicuous interventions. Use them when the action calls for them, after testing a direct cut and the quieter treatment above.
+下面的工具提供更醒目的干预手段。先测试直接硬切与上文更安静的处理，当动作确实需要时再使用它们。
 
 ```python
 import kinetic as kt
@@ -234,15 +234,15 @@ def draw_thought(canvas, frame):
                   accent=0xFF326AF8, mask=True)
 ```
 
-Time the new groups to the thought or music. Here the first word starts moving over at frame 13. The second group begins seven frames later, when the opening is already wide enough to notice. The last part gets its own delay. An early shift is useful only when the viewer still has time to read what was there. Compare against keeping the text in its final position. For that version use the original `word.ink.path` with a mask of your own.
+让新组跟着想法或音乐走。这里第一个词在第 13 帧开始移过去。第二组晚七帧开始，那时开口已经宽得足以被注意到。最后一部分有它自己的延迟。只有当观众还有时间读出原来那里是什么时，提前移位才有用。与让文字停在最终位置的做法比较。那个版本使用原始的 `word.ink.path`，配上你自己的遮罩。
 
-Each `Word` exposes `ink`, a horizontal `dx`, `phase` from zero to one and the resting vertical bounds in `box` at the current horizontal position. These let a designer substitute a new drawing method. The provided painter uses a clipped rise and a traveling color front when requested. A plain cut-on can use the path directly. Give the active phrase its own texture. Keep neighboring words at normal contrast. The example is a test of the spacing, not a prescribed animation.
+每个 `Word` 暴露 `ink`、一个水平 `dx`、从零到一的 `phase`，以及在当前水平位置下静止时的垂直边界 `box`。这些让设计者可以替换新的绘制方法。自带的绘制器在需要时使用一次被裁剪的升起，以及一道移动的颜色前锋。普通的显现式切入可以直接使用路径。给活动短语它自己的质感。让相邻的词保持正常对比度。这个例子是对间距的一次测试，不是一份规定好的动画。
 
-Use `line.select("take")` for a full word at its true position. `line.clusters` groups combining marks and ligatures. `Phrase` can group whole words into spoken units and handles repeated words. Keep joining scripts connected. Use a full layout engine for mixed directions or font fallback. Check the actual printed outlines.
+用 `line.select("take")` 取一个处在真实位置上的完整词。`line.clusters` 把组合附标与连字归组。`Phrase` 能把整词归组成口语单元，并处理重复的词。让连写文字保持相连。混合方向或字体回退请使用完整的排版引擎。检查实际印出的轮廓。
 
-### Keep the letters that do both jobs
+### 保住身兼两职的字母
 
-Suppose an inbox tool can speak incoming messages. Before drawing the button, try changing “unread” into “read aloud”. The viewer can follow the four letters in the middle as their meaning shifts. Shape both full phrases. Give the shared letters one continuous exposure.
+假设一个收件箱工具可以朗读收到的消息。在画按钮之前，试着把 “unread” 变成 “read aloud”。观众可以追随中间那四个字母，看着它们的意义发生转变。对两个完整短语都做成形。给共享的字母一次连续的曝光。
 
 ```python
 import skia as sk
@@ -260,15 +260,15 @@ def change_verb(canvas, frame):
     reading.draw(canvas, u, dark, accent=voice)
 ```
 
-Watch the transition with the letters the same color first. If the motion works, consider where a change of ink could help. Here, give the voice waveform the blue already held by “read”. In another brief you could put a selection around those exact letters and move them into an editable field. Break the line differently if a viewer starts reading the disappearing fragment as a separate word.
+先在字母同色的情况下看这个转场。如果运动成立，再考虑换墨色能在哪里帮忙。这里，把 “read” 已经持有的那种蓝给语音波形。换一个简报，你也可以在那几个字母周围放一个选区，把它们移进一个可编辑的字段。如果有观众开始把消失的片段读成一个独立的词，就换一种断行。
 
-`SharedText` counts occurrences from zero. For the second “in” in one line and the first in the next, use `occurrences=(1, 0)`. Choose exact text, including case. The painter uses a wipe from the left and right edges of the retained group. It needs a gap on each side. For an overhanging glyph or a different action, draw `reading.path(eased_progress)` once. It returns an interpolated Skia path. Direct the remaining `reading.leaving` and `reading.entering` clusters yourself, keeping any joining strokes intact. The optional `offset=(dx, dy)` is in output pixels. Bring that offset to zero at both ends.
+`SharedText` 从零开始计次。若一行中是第二个 “in”、下一行中是第一个，使用 `occurrences=(1, 0)`。请指定精确的文本，包括大小写。绘制器从保留组的左右两个边缘做擦除（wipe）。两侧都需要留出间隙。对于悬出边界的字形或另一种动作，直接绘制一次 `reading.path(eased_progress)`。它返回一条插值后的 Skia 路径。剩下的 `reading.leaving` 与 `reading.entering` 组请自行调度，保持所有连笔完整。可选的 `offset=(dx, dy)` 以输出像素为单位。让这个偏移在两端都归零。
 
-Construction compares full shaping clusters, contour verbs and points. Use the same face and variation settings. Some contextual forms and ligatures cannot be retained across the two phrases. Choose a stable piece or let its original outlines hand off to another shape. Avoid stretching unrelated letters into each other.
+构造在完整的成形组、轮廓与点之间做比较。使用同一款字体与相同的变体（variation）设置。某些上下文字形与连字无法在两个短语之间保留。选一个稳定的部件，或让它原来的轮廓交棒给另一个形状。避免把不相关的字母互相拉扯到一起。
 
-### Let one stroke open into letters
+### 让一笔展开成字母
 
-A drawn line has no holes. A word does. Give both shapes the same horizontal extent, then let the stroke divide where the ink of each letter needs it. In this example a proofreading underline becomes the correction itself. The right edge waits a little longer. The change is finished everywhere by frame 22.
+一条画出的线没有孔洞。一个词有。给两个形状相同的水平跨度，然后让笔画在每个字母的墨迹需要处分隔开来。在这个例子里，一条校对下划线本身变成了修改内容。右边缘多等了一会儿。到第 22 帧时，变化在各处都已完成。
 
 ```python
 import numpy as np
@@ -288,11 +288,11 @@ def proof_mask(frame):
     return reveal.at(p * p * (3 - 2 * p), stagger=.38)
 ```
 
-Use the returned coverage to composite one ink color over the crop. Draw the finished word from the original outlines at the same coordinates for a change in camera scale. With vertical travel each column can split, close or emerge from its own guide. Supply a measured highlight or curve as an array of guide heights. Set `order` to a per-column array from zero to one when both ends need to move at once or when a particular location should lead. Transpose the two masks and the output for horizontal movement. Inspect the middle frame. If the letter shapes collapse into spikes, try a different direction, a shorter transfer or a shaped cut. A registered visual relationship is essential.
+用返回的覆盖度把一种墨色合成到裁剪区上。若要改变摄影机尺度，就在同一坐标下从原始轮廓绘制完成的词。垂直移动时，每一列可以从自己的引导线分开、闭合或浮现。把实测的高光或曲线作为引导高度数组传入。当两端需要同时移动，或某个特定位置应当领先时，把 `order` 设为一个从零到一的逐列数组。水平移动时，转置两个遮罩与输出。检查中间帧。如果字母形状坍缩成尖刺，换一个方向、缩短转移，或改用一次成形的切换。一个配准好的视觉关系必不可少。
 
-### Protect a line while something crosses it
+### 有东西穿过时保护文字行
 
-An underline can skim a word for half a second and catch a descender for just one frame. Check separate alpha layers in the same output crop. For the “Wednesday” example, try lifting the line in small steps before its deliberate change into letters.
+一条下划线可以在一个词上方掠过半秒，却只在某一帧勾到下延部。在同一个输出裁剪区里分别检查各层 alpha。对于 “Wednesday” 那个例子，试着在它蓄意变成字母之前，分小步抬高这条线。
 
 ```python
 def underline_test(lift):
@@ -303,15 +303,15 @@ def underline_test(lift):
 first_tight = next((dy for dy in range(16) if underline_test(dy).any()), None)
 ```
 
-Paint the returned pixels in a contrasting proof color. Lower or shorten the line, adjust the path or start its transformation earlier. Keep the final artwork clean. Repeat the check at **each exposure sample** through the difficult movement. Two clear frame centers can conceal an overlap between them. Also check the composited blur, the decoded movie and the resized phone picture.
+用一种对比强烈的校对色绘制返回的像素。降低或缩短这条线、调整路径，或更早开始它的变形。保持最终画面干净。在困难运动的**每个曝光采样**上重复这项检查。两个清晰的帧中心可能掩盖它们之间的一次重叠。还要检查合成后的模糊、解码出的影片与缩放后的手机图片。
 
-The masks hold coverage from 0 to 1. The default threshold of 1/16 includes antialiased edges. A gap of zero flags shared pixels. A positive integer includes pixel centers within that radius of protected ink, even diagonally. Use a small crop and the visible parts of both shapes. For finer checks increase both resolution and gap together. Run this while the objects should stay separate. Deliberate overlaps need their own visual review.
+这些遮罩保存从 0 到 1 的覆盖度。默认阈值 1/16 会把抗锯齿边缘计入。间距为零会标记出共享的像素。正整数会把位于受保护墨迹该半径内的像素中心计入，斜向也不例外。使用小的裁剪区与两个形状的可见部分。想要更细的检查，就同时提高分辨率与间距。在物体应当保持分离的时候运行它。刻意的重叠需要另做一次视觉复查。
 
-#### Keep a line clear at a change of ground
+#### 底色切换时保持文字行清晰
 
-A slanted edge can transform the whole setting while the words stay put. Try setting the line in dark ink on the light surface and light ink on the dark surface. Draw each surface **with** its type. Combine the two finished plates with one coverage mask. If the camera sees the edge in motion, repeat that composite at each shutter time, then average the results. Separately blurring the background and inverting a sharp word on top can give the letters a dirty fringe. Moving the edge faster or changing its angle can clear a thin stem in less time.
+一条斜边可以在文字不动的情况下变换整个场景。试着让这行字在浅色表面上用深墨、在深色表面上用浅墨。每个表面都要**连同**它的文字一起绘制。用一张覆盖度遮罩把两块完成的底板合成起来。如果摄影机看到边缘在运动，就在每个快门时刻重复那次合成，然后把结果取平均。分别模糊背景、再把一个清晰的词反相叠在其上，会给字母带来一圈脏边。让边缘移动得更快或改变它的角度，可以用更少的时间让一条细笔画脱身。
 
-Make two registered, equally graded versions of the crop. In the second one omit just the words. Keep the same grains, positions, occluders and light. In this example `letters` is the original coverage from the previous section. Supply the actual RGB images and a width appropriate to the full movie.
+为这个裁剪区做两个配准过、调色一致的版本。第二个版本只省去文字。保持同样的颗粒、位置、遮挡物与光。在这个例子里，`letters` 是上一节得到的原始覆盖度。请传入真实的 RGB 图像，以及与整部影片相称的宽度。
 
 ```python
 def check_crossing(with_words, bare, width=1920):
@@ -322,32 +322,32 @@ def check_crossing(with_words, bare, width=1920):
     return core & (np.abs(change) < 22)
 ```
 
-Look at the indicated pixels as a temporary overlay. These example thresholds find weak parts of a stroke. A positive change means the lettering brightens the ground. A negative change means it darkens it. A brief change of sign can be deliberate. Look for an entire letter disappearing, a thin stem turning gray for several frames or a specular reflection under the type just as the viewer needs to read it. Move the hotspot, make more space or delay the next entrance before adding a text effect.
+把指示出的像素当作临时叠加层来看。这些示例阈值找出笔画上薄弱的部分。变化为正意味着字形绘制提亮了底色；为负则意味着它压暗了底色。短暂的正负号翻转可能是有意为之。要寻找的是：整个字母消失、一条细笔画连续几帧变灰，或恰在观众需要阅读时文字下方出现镜面反光。在添加文字特效之前，先移动热点、腾出更多空间或推迟下一次入场。
 
-Supply tight, matching `uint8` RGB crops. The result is a pair of 2D arrays. Coverage and the signed change in luma use the same area reduction. The second array uses 8-bit code values with Rec. 709 weights. Its sign can cancel within a single reduced pixel. The crop starts its own sampling grid. Check the actual resized and encoded frame, especially when small shifts change the result. A busy background, color, unfamiliar spelling or timing can affect a read even at high contrast.
+传入紧凑、相互匹配的 `uint8` RGB 裁剪区。结果是一对二维数组。覆盖度与带符号的亮度变化使用同一种区域归约。第二个数组使用带 Rec. 709 权重的 8 位码值。它的正负可能在单个归约像素内互相抵消。裁剪区有它自己的采样网格。请检查实际缩放并编码后的帧，尤其是微小偏移会改变结果的时候。繁忙的背景、颜色、陌生的拼写或时序，即使在高对比度下也会影响阅读。
 
-### A different job for each effect
+### 每种特效各司一职
 
-| Intent | Construction | Failure to watch for |
+| 意图 | 构建方式 | 需要提防的失败 |
 | --- | --- | --- |
-| A word opens a seam | Put the new material underneath. Apply `kt.divide(canvas, run, paint, gap, origin=(x,y), normal=(1,.24), slide=distance)` to the old ink. Measure the opening across the normal. Open a matching slit in the background. | At zero gap and zero slide draw the uncut path once. Keep the seam off thin stems until the read ends. For a break between complete words, use `motion.row`. |
-| A control changes an object in a sentence | Use `motion.exchange` to reserve sufficient width. Align two runs on the same baseline. Pass them to `kt.roll(canvas, old, new, progress, paint)` during the exchange. Keep adjacent words outside their union until the roll ends. | Early contraction clips a wide outgoing word. The moving type stays at real scale. Use `progress` from an eased curve, then hold the new value. |
-| A word reads through a moving field | Fill only its outlines with a gradient. Move a soft leading band through the stressed word. Tie the width to its cap height, remove the band and let it become a control of the same color. | Pale foreground on a bright ground costs reading time. Mark the first **legible** frame. A gradient across all text gives no emphasis. |
-| A region changes resolution | Register two crops. Order the cells by distance along the acting edge, the position of a highlight or an actual data field. Build `kt.PixelPass(old, new, order, cell=11, jitter=.07, seed=13)` once. During the short change call `.at(progress, width=.32)`. | Use a tight crop, matching RGB or premultiplied RGBA arrays and a 2D order field in the crop’s coordinates. Put protected areas back with the same mask. Do not mix straight transparent RGB or unrelated images. |
-| A movement releases tiny details | Sample the actual boundary by length. Give each piece the local tangent and a short outward impulse. Use drag on velocity. Stagger lifetimes and group sizes by distance from the initiating edge. Reuse area, color or direction from the thing that moved. | Pieces must disappear before the next important word, avoid the reading area and follow the same camera as their source. A few exact flecks can communicate a release. |
-| A graphic becomes a product proof | Match a text selection or cut in a graphic to a measured highlight or control. Keep the point in place while the surrounding state assembles. Animate dependent controls with a small delay. | Retain recognizable landmarks. Use genuine typography, values, controls and operation order. A beautiful floating icon rarely proves the function. |
+| 一个词拉开一道缝 | 把新材料放在下面。对旧墨迹应用 `kt.divide(canvas, run, paint, gap, origin=(x,y), normal=(1,.24), slide=distance)`。沿法线方向量取开口宽度。在背景中开一道相配的缝。 | 间隙与滑动都为零时，未切割的路径只绘制一次。在阅读结束之前，别让这道缝碰上细笔画。完整词之间的断开请用 `motion.row`。 |
+| 一个控件更换句中的一个对象 | 用 `motion.exchange` 预留足够的宽度。把两段成形文本串在同一基线上对齐。在交换期间把它们传给 `kt.roll(canvas, old, new, progress, paint)`。在翻卷结束前，让相邻的词留在两者并集之外。 | 过早收缩会裁掉一个较宽的离场词。运动中的文字保持真实比例。`progress` 请取自一条缓动曲线，然后保持在新值上。 |
+| 一个词穿过一片运动的场域仍可读 | 只给它的轮廓填充渐变。让一条柔和的前导条带穿过被强调的词。把宽度绑到它的大写字高（cap height）上，然后撤掉条带，让它变成同色的一个控件。 | 明亮底色上的浅色前景会耗费阅读时间。标出第一个**可读**的帧。横跨所有文字的渐变不构成任何强调。 |
+| 一个区域改变分辨率 | 配准两个裁剪区。按沿作用边缘的距离、高光的位置或某个真实数据场来为格子排序。`kt.PixelPass(old, new, order, cell=11, jitter=.07, seed=13)` 只构建一次。在短暂的变更期间调用 `.at(progress, width=.32)`。 | 请使用紧凑的裁剪区、相互匹配的 RGB 或预乘 RGBA 数组，以及处于裁剪区坐标系中的二维次序场。受保护区域用同一个遮罩放回。不要混入非预乘的透明 RGB 或不相干的图像。 |
+| 一次运动释放出细小细节 | 按长度采样真实边界。给每个碎片局部切线方向与一次短促的向外冲量。在速度上施加阻力。按离起始边缘的距离错开寿命与成组大小。从运动的东西那里复用面积、颜色或方向。 | 碎片必须赶在下一个重要词之前消失，避开阅读区域，并跟随与源相同的那台摄影机。几粒精确的碎屑足以传达一次释放。 |
+| 一幅图形变成产品实证 | 把图形中的文字选区或剪辑点对应到一个实测的高光或控件上。在周围状态聚拢时保持那个点不动。让依赖的控件带一点延迟地动起来。 | 保留可辨认的地标。使用真实的排印、数值、控件与操作顺序。一个漂亮的悬浮图标很少能证明功能。 |
 
-For a local pixel change, the order field sets the sequence. A narrow band briefly averages each cell before the registered plates exchange places. Only the cell averages cross at the coarsest point. Unaffected pixels stay sharp. Evaluate inside a short movement, often a fraction of a second. A larger band involves more cells simultaneously. A direct cut is preferable when the original and new edge already agree perfectly.
+对于一次局部像素变更，次序场决定先后。在配准好的两块底板交换位置之前，一条窄带会让每个格子先做短暂的平均。在最粗的位置只有格子均值发生交叉。未受影响的像素保持锐利。在一次短促的运动内部评估，通常不到一秒。更大的带会同时卷入更多格子。当旧边与新边已经完全吻合时，直接硬切更可取。
 
-**Frame the proof.** For small labels, measure the original control including weight, tracking, radii, glyphs and icon strokes. Show the important label legibly from the start. Give a camera move a reason beyond making the text bigger. Avoid a detached shortcut key. Compare the proof against primary imagery at equal scale.
+**给实证取景**。对小型标签，测量原始控件，包括字重、字距、圆角、字形与图标笔画。让重要的标签从一开始就清晰可读。给摄影机运动一个理由，而不只是把文字变大。避免一个脱离语境的快捷键。在同等尺度下把实证与一手图像作比较。
 
-**Check changing data.** Fix the point of alignment. For a timecode, test the widest value, separators and instant a digit rolls. For a typed search, reveal a few final characters at a plausible pace, preserve the caret width and show what the search brings back. When a selection changes, respect which letters are highlighted and how long the host needs to respond. Let secondary type move with its parent.
+**检查会变化的数据**。把对齐点固定下来。对时间码，测试最宽的值、分隔符以及数字翻动的那一瞬间。对键入的搜索，以可信的节奏显现最后几个字符，保持光标宽度，并展示搜索带回了什么。当选区变化时，尊重哪些字母被高亮，以及宿主需要多久才能响应。让次级文字随其母体一起移动。
 
-## Specialist geometry
+## 专业几何
 
-When there is a real photographed aperture, molded inset or bespoke piece of hardware, useful geometry can begin with a filled vector path. The optional helper `lettering.field(path, resolution=640)` needs SciPy. It resolves overlaps, then stores signed distance to the visible boundary in local drawing units. Inside is negative. Calculate it once. Keep several samples across a fine edge. Check the sign in openings and outside the footprint. `field.at(x,y)` and `field.solid(x,y,z,depth,bevel)` work with NumPy coordinates. Keep the bevel smaller than the thinnest half stroke. Check that the part fits its housing throughout the motion.
+当存在真实拍摄的孔径、模塑内嵌件或定制硬件部件时，有用的几何可以从一条填充的矢量路径出发。可选的辅助函数 `lettering.field(path, resolution=640)` 需要 SciPy。它先解决重叠，然后以局部绘制单位存储到可见边界的带符号距离。内部为负。只计算一次。在一条细边上保留多个采样。在开孔处与轮廓足迹之外检查正负号。`field.at(x,y)` 与 `field.solid(x,y,z,depth,bevel)` 使用 NumPy 坐标。让倒角小于最细笔画的一半。在整个运动过程中检查部件是否装得进它的外壳。
 
-For a ray marcher, upload `field.data` as a linearly filtered R32F texture clamped to edges without mipmaps. Row zero corresponds to the top of the original path. Insert `lettering.INK_GLSL` after the version declaration. Pass `field.xywh` as the rectangle. Restore normals from neighboring distances, starting with offsets around one field texel. Transform the ray into the moving object's coordinates and rotate the normal back into world space. Keep scale uniform or reduce the step by the smallest axis scale.
+对于光线步进（ray marcher），把 `field.data` 作为一张线性过滤、边缘钳制、不带 mipmap 的 R32F 纹理上传。第 0 行对应原始路径的顶部。在版本声明之后插入 `lettering.INK_GLSL`。把 `field.xywh` 作为矩形传入。从相邻的距离值恢复法线，偏移先取约一个场纹素。把光线变换到运动物体的坐标系里，再把法线旋转回世界空间。保持缩放均匀，或按最小的轴缩放来减小步长。
 
 ```glsl
 uniform sampler2D profileMap;
@@ -358,8 +358,8 @@ float panelSurface(vec3 localPoint) {
 }
 ```
 
-For an explicit lettering or logo construction brief, `Ink.trace(a,b,contour=i)` returns part of the selected outline by arc length. `perimeters` gives each contour's length. `Ink.opening(seed,aspect=16/9)` estimates clearance inside an enclosed region. Check the actual sidewalls, angle and bevel in the renderer. These are geometry utilities. A normal launch film rarely needs a camera flying through a letter.
+对于明确的字形绘制或 logo 构造简报，`Ink.trace(a,b,contour=i)` 按弧长返回所选轮廓的一部分。`perimeters` 给出每条轮廓的长度。`Ink.opening(seed,aspect=16/9)` 估算一个封闭区域内的净空。在渲染器中检查实际的侧壁、角度与倒角。这些是几何工具。一部正常的发布影片很少需要摄影机飞过一个字母。
 
-## Sign off on movement
+## 对运动做最终签收
 
-Watch on a phone without sound. Can you point to what changed in each short passage? Repeat with sound. Note the moments when something seems to happen exactly when it should. For the least convincing shot, compare the direct cut and the most ambitious treatment at equal volume. Inspect a frame on each side and a moving strip through the peak velocity. Check fine lines, color fringing, double images, text clarity, light continuity and exposure. An effect earns its place when the action reads more clearly or the result becomes extraordinary.
+在手机上静音观看。每个短小的段落里，你能指出什么变了吗？再开着声音看一遍。记下那些事情恰好在该发生的时刻发生的瞬间。对最缺乏说服力的那个镜头，在同等音量下比较直接硬切与最雄心勃勃的处理。检查两侧各一帧，以及一段穿过峰值速度的移动条带。检查细线条、彩色镶边、重影、文字清晰度、光的连续性与曝光。当动作因此读得更清楚，或结果因此变得非凡时，这个特效才配得上它的位置。
